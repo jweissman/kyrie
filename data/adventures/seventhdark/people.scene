@@ -22,26 +22,26 @@ EVENT ilsabet_up_drowned when opening_hour() and state(lamps, drowned) and not s
 (Retract at(ilsabet, kitchen).) (Retract at(ilsabet, row).) (ilsabet to rise)
 ---
 SCENE ilsabet-dimming with ilsabet
-> [once] Ask Ilsabet what the Dimming is
+> [id ilsabet_dimming] [once] Ask Ilsabet what the Dimming is
 ILSABET (CONT'D). A dark kept for moths. Every light out from nine; past midnight the lilies open, and the lampwings rise.
 *She hangs the key.*
 ILSABET. One lamp in the village then, and the moths turn for it. I saw it happen at Wennock when I was nine.
 (learn moths_known)
-> [once] Ask Ilsabet what she wants of you
+> [id ilsabet_use] [once] Ask Ilsabet what she wants of you
 ILSABET (CONT'D). I feel a candle at six paces. An oil lamp behind horn I miss. After nine, walk the Row and tell me what is lit. Don't be kind about it.
 (learn eyes_wanted)
-> [once] Ask Ilsabet which Dimmings have failed
+> [id ilsabet_failed] [once] Ask Ilsabet which Dimmings have failed
 ILSABET (CONT'D). Wennock, for a carter's lantern. Lowe, for a bride's candle. Corrin Ford, nobody knows.
 *Her face does not move.*
 ILSABET. The Ash does not hate the dark. It counts what is left in it.
 (learn dimmings_failed)
-> [once] [if you know lights_known] [unless wardenTold] Tell Ilsabet what still burns in the Row
+> [id ilsabet_report] [once] [if you know lights_known] [unless wardenTold] Tell Ilsabet what still burns in the Row
 *She hears it with her head down.*
 ILSABET (CONT'D). Hester's lantern Hester can be shouted at for. Notler's candle I will see to myself.
 *A pause.*
 ILSABET. Forty lamps that cannot go out. That girl is yours, until dawn.
 (wardenTold)
-> [once] [if you know funeral_known] [if you know spent_oil_known] [when not gleaningOpen(party)] Ask Ilsabet whether a stranger from Dun Rì may glean at dawn
+> [id ilsabet_glean] [once] [if you know funeral_known] [if you know spent_oil_known] [when not gleaningOpen(party)] Ask Ilsabet whether a stranger from Dun Rì may glean at dawn
 ILSABET (CONT'D). The Gleaning is Selve's. But I will not have a king lit out by a cut meadow.
 *Her hand goes flat on the table.*
 ILSABET. Your herald may kneel in the line, barefoot, last. If he has a hook in my meadow, I will hear it.
@@ -56,22 +56,22 @@ AGAIN:
 CRESSIDA FENDER (watching the bucket). Still here.
 ---
 SCENE cressida-lamps with cressida
-> [once] Ask Cressida what the lamps are
+> [id cressida_lamps] [once] Ask Cressida what the lamps are
 CRESSIDA (CONT'D). Everbright. Father's glass drinks the sun and gives it back till dawn, and it never goes out.
 *She laughs too much.*
 CRESSIDA. Felt holds it a while. Nothing else does.
 (learn lamps_cant)
-> [once] Ask Cressida why she has come to Selve
+> [id cressida_why] [once] Ask Cressida why she has come to Selve
 CRESSIDA (CONT'D). He died in spring. He said the Selve dark was the only dark worth sitting in.
 *She turns the bucket.*
 CRESSIDA. I wanted to see if it was true.
 (learn father_known) (Assert cressidaOpen(party).)
-> [once] [if you know father_known] Ask Cressida whether she has ever sat in the dark
+> [id cressida_dark] [once] [if you know father_known] Ask Cressida whether she has ever sat in the dark
 CRESSIDA (CONT'D). No. There has been a lamp in every room I slept in since I was nine.
 *She tries to laugh.*
 CRESSIDA. Don't tell the Warden.
 (learn fear_known)
-> [once] [if you know fear_known] [when not cressidaMoved(party)] Tell Cressida you will sit the dark with her
+> [id cressida_sit] [once] [if you know fear_known] [when not cressidaMoved(party)] Tell Cressida you will sit the dark with her
 *She looks at you a long time.*
 CRESSIDA (CONT'D). If they can't go out, they can go under. Under the Selve Water.
 *She sets the bucket down.*
@@ -87,12 +87,12 @@ AGAIN:
 MASTER (says Master Notler) (and caps his pen). Ah.
 ---
 SCENE notler-writ with notler
-> [once] Ask Notler about the cutters
+> [id notler_writ] [once] Ask Notler about the cutters
 MASTER (CONT'D). Two hired hooks on the downs. The Rì is dead, and a Rì is lit out nine nights with wake-lily oil.
 *He touches the seal.*
 MASTER. The regency gives me this meadow to cut at midnight.
 (learn funeral_known) (learn cutters_known)
-> [once] [if candle is lit] [when dimmed()] Ask Notler to put out his candle
+> [id notler_candle] [once] [if candle is lit] [when dimmed()] Ask Notler to put out his candle
 *He pinches it out.*
 MASTER (CONT'D). There. A herald in the dark with a pen.
 (candle is out)
@@ -112,15 +112,15 @@ AGAIN:
 MATTOCK. Mind the rail, (beat) I'm sitting on it.
 ---
 SCENE mattock-lead with mattock
-> [once] Ask Mattock what a leadsman does
+> [id mattock_lead] [once] Ask Mattock what a leadsman does
 MATTOCK (CONT'D). After nine no lantern shows a thing in there. I see with my feet and take you through.
 *He grins.*
 MATTOCK. Tonight every sighted person is a child.
 (learn leadsmen_known)
-> [once] Ask Mattock about his mother
+> [id mattock_mother] [once] Ask Mattock about his mother
 MATTOCK (CONT'D). Every Dimming Bet lights a lamp behind horn, so I'll know where home is. I can't see it. She says it isn't for seeing.
 (learn mother_known)
-> [once] [when dimmed() and not notlerWaits(party)] Ask Mattock whether he has heard anything on the downs road
+> [id mattock_boots] [once] [when dimmed() and not notlerWaits(party)] Ask Mattock whether he has heard anything on the downs road
 MATTOCK (CONT'D). Two pair of cheap hobnails, keeping step. Hired hands with a hook between them. Shall I go and ask?
 (learn cutters_known)
 ---
@@ -133,12 +133,12 @@ AGAIN:
 BET IBBOTSON. The dogs are fine.
 ---
 SCENE bet-lamp with bet
-> [once] [if horn_lamp is lit] [when dimmed()] Ask Bet about the lamp in her window
+> [id bet_lamp] [once] [if horn_lamp is lit] [when dimmed()] Ask Bet about the lamp in her window
 BET (CONT'D). It's behind horn. The Warden won't feel it.
 *She does not turn round.*
 BET. I'm not putting it out because you ask.
 (learn bet_stubborn)
-> [once] [if you know mother_known] [if horn_lamp is lit] Tell Bet that Mattock says the lamp is not for seeing
+> [id bet_out] [once] [if you know mother_known] [if horn_lamp is lit] Tell Bet that Mattock says the lamp is not for seeing
 *She puts down the cloth.*
 BET (CONT'D). No. It was for me.
 *She turns the wick down to nothing.*
@@ -158,10 +158,10 @@ AGAIN:
 HESTER GASKIN. Mind the chalk.
 ---
 SCENE gaskin-lodgers with gaskin
-> [once] Ask Hester who is lodging
+> [id gaskin_lodgers] [once] Ask Hester who is lodging
 HESTER (CONT'D). The herald upstairs, who pretends he isn't one. The girl with the wagon, who won't come in.
 (learn lodgers_known)
-> [once] [if lantern is lit] [when dimmed()] Tell Hester a light shows at her cellar hatch
+> [id gaskin_lantern] [once] [if lantern is lit] [when dimmed()] Tell Hester a light shows at her cellar hatch
 HESTER (CONT'D). Ah, hell.
 *She goes down, and the seam at the hatch goes dark.*
 (lantern is out)
@@ -181,18 +181,18 @@ EVENT nan_to_rise when state(bloom, faded)
 (Retract at(nan, stones).) (nan to rise)
 ---
 SCENE nan-lilies with nan
-> [once] [when not dimmed()] Ask Nan about the lilies
+> [id nan_lilies] [once] [when not dimmed()] Ask Nan about the lilies
 NAN (CONT'D). A bud is warm as a cheek an hour before it opens. I lay my palm on the stalk and know the hour.
 *She smiles.*
 NAN. The Warden knows it by ear. I am never wrong.
 (learn nan_hand)
-> [once] [when not dimmed()] Ask Nan what the spent lilies are good for
+> [id nan_oil] [once] [when not dimmed()] Ask Nan what the spent lilies are good for
 NAN (CONT'D). Oil, pressed in the hour after, with the honey in. It burns blue nine nights.
 *She sets the stone down.*
 NAN. The Gleaning is Selve's.
 (learn spent_oil_known)
 // The cycle with Ombry Steps (When the Moths Are Late), as Selve tells it: the same moths, one flight.
-> [once] [if you know moths_known] [when not dimmed()] Ask Nan where the lampwings go
+> [id nan_whither] [once] [if you know moths_known] [when not dimmed()] Ask Nan where the lampwings go
 NAN (CONT'D). To the thorn at Ombry Steps, in the hills. They sing on its scarp. They lay in the thorn and die.
 *She presses a petal flat.*
 NAN. What hatches comes down the streams to us and sleeps seven years. Ombry calls them lampmoths.

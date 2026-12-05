@@ -11,15 +11,15 @@ SITUATION road-scene at road
  *The road from Pelham runs up to a gate in a low wall. Over the wall the smoke of sixty cooking fires goes straight up.*
 ---
 SITUATION square-scene at square
- *A market square with its stalls shut. A well, a cross, and the back of every house turned to the glebe.*
-[unless long_table is laid] [as ambience] *Two soldiers carry a barrel across the square and a townsman stands aside for them, a little too early.*
+[id square_scene]  *A market square with its stalls shut. A well, a cross, and the back of every house turned to the glebe.*
+[id square_company] [unless long_table is laid] [as ambience] *Two soldiers carry a barrel across the square and a townsman stands aside for them, a little too early.*
 ---
 SITUATION kitchen-scene at kitchen
  *A long hearth, a spit nobody has turned in a week, copper pans hung by size. Nine suppers' worth of scraped plates stand in a stack.*
 ---
 SITUATION camp-scene at camp
- *Tents in rows on the glebe, a drum-head set on a barrel, boots drying on the guy-ropes. The Captain's tent has no flag and the best fire.*
-[as ambience] *A boy practises one roll on a drum, again and again, and a corporal tells him to give it a rest.*
+[id camp_scene]  *Tents in rows on the glebe, a drum-head set on a barrel, boots drying on the guy-ropes. The Captain's tent has no flag and the best fire.*
+[id camp_drill] [as ambience] *A boy practises one roll on a drum, again and again, and a corporal tells him to give it a rest.*
 ---
 SITUATION garden-scene at garden
  *A walled garden gone to seed. Sorrel stands waist-high among dead roses, and a thread of smoke comes from a chimney with no house under it but a lean-to.*

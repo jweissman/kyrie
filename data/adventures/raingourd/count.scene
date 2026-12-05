@@ -33,8 +33,8 @@ EVENT rg_seize when holding(party, full_kind) and at(party, waterfront) and at(r
 (rgSeized) (Assert assails(rg_hands, party).)
 ---
 SITUATION rg-crowd-waits at waterfront
-[if you hold full_kind] [if comesDown] [unless oyelle is at waterfront] [if rg_factor is at waterfront] *Coss looks at the full gourd, then at the crowd on the slipway, then up at the hill. He sits back down on his cask.*
-[if oyelle is at waterfront] [if rg_factor is at waterfront] *Coss sees Oyelle come down the slipway on your arm and stands up off his cask. He does not sell a jug while she is in sight.*
+[id rg_crowd_waits] [if you hold full_kind] [if comesDown] [unless oyelle is at waterfront] [if rg_factor is at waterfront] *Coss looks at the full gourd, then at the crowd on the slipway, then up at the hill. He sits back down on his cask.*
+[id rg_oyelle_shames] [if oyelle is at waterfront] [if rg_factor is at waterfront] *Coss sees Oyelle come down the slipway on your arm and stands up off his cask. He does not sell a jug while she is in sight.*
 ---
 EVENT rg_sails_unseen when state(sky, rain_sky) and at(rg_factor, waterfront) and not at(party, waterfront) and not rgFactorGone(party)
 (rgFactorGone) (Retract at(rg_factor, waterfront).) (Retract at(rg_hands, waterfront).)
@@ -49,18 +49,18 @@ SITUATION rg-triumph at headland
 [when befell(ash_triumphs)] *The grey coaster lies at anchor off the point in all weathers now. In the dry its boat comes in with casks, and Palla buys back its own rain.*
 ---
 SCENE rg-ri-sanne with sanne
-> [once] [if sanne is at waterfront] [unless rgSanneFish] [when befell(company_sworn_ri)] Tell Sanne the company is sworn to the Rì
+> [id rg_ri_sanne] [once] [if sanne is at waterfront] [unless rgSanneFish] [when befell(company_sworn_ri)] Tell Sanne the company is sworn to the Rì
 SANNE. The Rì. He is a long way off.
 *She unhooks a string of dried fish from the net-pole.*
 SANNE. So is everywhere from here. Take that for it.
 (rgSanneFish) (Increase quantity(actor, rations) by 1.)
-> [once] [if sanne is at waterfront] [unless rgSanneShut] [when befell(company_sworn_ash)] Tell Sanne the company is sworn to the Ash
+> [id rg_ash_sanne] [once] [if sanne is at waterfront] [unless rgSanneShut] [when befell(company_sworn_ash)] Tell Sanne the company is sworn to the Ash
 *Sanne takes her feet out of the bucket and empties it carefully on the stones, not toward you.*
 SANNE. There. Now you have had something of Palla's free.
 (rgSanneShut) (Assert refusesService(sanne, actor).)
 ---
 SCENE rg-tally-tobi with tobi
-> [once] [if tobi is at cove] [if you hold ash_tally] [unless rgTurtleBoard] Show Tobi the Ash's tally-board
+> [id rg_tally_tobi] [once] [if tobi is at cove] [if you hold ash_tally] [unless rgTurtleBoard] Show Tobi the Ash's tally-board
 *Tobi turns the board over twice.*
 TOBI (delighted, and swims it out to the rocks where the turtle comes in). It floats. She likes something flat to sit on.
 (rgTurtleBoard) (Spend ash_tally from actor.)

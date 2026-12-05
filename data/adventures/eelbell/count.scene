@@ -6,9 +6,9 @@ SITUATION el-coin-hint at gate_foot
 [unless elCoinFound] *Below the old tide-line on the Warden's tower, one stone has a new edge of green bronze. The gate has not closed in forty years.*
 ---
 SITUATION el-ii-road at road
-[when befell(ash_count_begun)] *A grey board stands at the sea-bank's crown. Beneath the tide marks, its clerk has chalked every boat and every hand that once went out to ring a bell.*
-[when befell(ash_broken)] *The board has gone from the bank. The sea has left its own line there, green and uneven.*
-[when befell(ash_triumphs)] *A grey board is fixed to the Warden's gate. On the water side, a clerk counts the boats before they leave.*
+[id el_ii_road] [when befell(ash_count_begun)] *A grey board stands at the sea-bank's crown. Beneath the tide marks, its clerk has chalked every boat and every hand that once went out to ring a bell.*
+[id el_broken] [when befell(ash_broken)] *The board has gone from the bank. The sea has left its own line there, green and uneven.*
+[id el_triumph] [when befell(ash_triumphs)] *A grey board is fixed to the Warden's gate. On the water side, a clerk counts the boats before they leave.*
 ---
 PERSON el_factor: Captain Sallow Brice, nowhere
 Role "an Ash fence's collector for Quillet's charcoal". Ancestry human. Calling thief. Level 4. Manner stoic.

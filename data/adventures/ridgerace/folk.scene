@@ -11,19 +11,19 @@ AGAIN:
 MOTHER WICKES. Still here. So are the roofs.
 ---
 SCENE wickes-law with wickes
-> [once] Ask Mother Wickes how the Race is run
+> [id wickes_law] [once] Ask Mother Wickes how the Race is run
 *'Noon on the second morning of the fair. Gable to cock, over the Gap,' says Mother Wickes, counting on the apple. 'Roofs only. Put a foot in the street and you are a pedestrian. I will say so aloud.' She bites. 'Whoever touches the cock wins a Wish. The town grants it. Nobody has yet asked a hard one.'*
 (learn ridge_law)
-> [once] Ask Mother Wickes about the cock on the spire
+> [id wickes_cock] [once] Ask Mother Wickes about the cock on the spire
 MOTHER WICKES. It was an eagle. It stood on a pole before a cohort that marched up the Fells to be counted. They did not march home. Their sappers came down off the hill after and roofed a barn. They bent the eagle into a cock in the second winter. A cock has to be home by morning.
 *She shrugs.*
 MOTHER. That is told. The bronze is true.
 (learn eagle_told)
-> [once] [unless entered] [when not raceOn(party) and quantity(actor, gold) >= 2] Give your name for the Race, and two coin for the flag-fund
+> [id wickes_enter] [once] [unless entered] [when not raceOn(party) and quantity(actor, gold) >= 2] Give your name for the Race, and two coin for the flag-fund
 *She writes it on the flagstaff with a nail.*
 MOTHER (CONT'D). There. Roof-born runners go free, and you are not, so it is two coin. Be at the barn gable before noon. I am past waiting.
 (Decrease quantity(actor, gold) by 2.) (entered)
-> [once] [when knows(party, window_known)] Ask Mother Wickes whose house the shuttered attic is
+> [id wickes_abel] [once] [when knows(party, window_known)] Ask Mother Wickes whose house the shuttered attic is
 *Mother Wickes stops eating.*
 MOTHER (CONT'D). Dorcas Hollin's. Her husband was Abel, who kept those hives and ran the Ridge nine times. Nine years back a boy's slate went on the slope, and Abel went back for him. He caught the boy by the collar and set him on the ridge-tile. The slate under Abel's own foot had been waiting.
 *She turns the apple.*
@@ -39,15 +39,15 @@ AGAIN:
 PIP (pleased). You are not dead.
 ---
 SCENE pip-fenn with pip
-> [once] Ask Pip who is favoured to win
+> [id pip_fenn] [once] Ask Pip who is favoured to win
 PIP (CONT'D). Fenn Peverel. Five times. He is a tiler and as handsome as a roof.
 *Pip drops her voice.*
 PIP. But he goes round the Gap by the stacks now, like a cat round a wet floor. Last year he stopped dead on the edge and a pigeon walked past him. Nobody saw it. They all watched the cock.
 (learn fenn_known)
-> [once] [when not knows(party, flue_known) and quantity(actor, gold) >= 2] Pay Pip two coin to show you the way under the tanners' slope
+> [id pip_flue] [once] [when not knows(party, flue_known) and quantity(actor, gold) >= 2] Pay Pip two coin to show you the way under the tanners' slope
 PIP (holding out a palm black to the wrist). Third stack from the barn. It was my gran's flue. At the bend you take your elbows off. It comes out under the bees. Nobody does it twice.
 (Decrease quantity(actor, gold) by 2.) (learn flue_known)
-> [once] Ask Pip why she minds so much who wins
+> [id pip_wish] [once] Ask Pip why she minds so much who wins
 PIP. Because the winner may ask the town for one thing. The Ridge runs roof-born only, and I was born in a cellar.
 *She sits on the ladder foot.*
 PIP. I am not saying what you should ask. I have a good head for heights. A cellar is a big thing to be born in.
@@ -60,12 +60,12 @@ AGAIN:
 FENN (and turns the cup the other way). Well?
 ---
 SCENE fenn-race with fenn
-> [once] Ask Fenn how he means to run the Ridge
+> [id fenn_race] [once] Ask Fenn how he means to run the Ridge
 FENN. Fast. Left foot on the slates, the other foot in front of it. Never down: it is a roof, and you know what is under it. Never up: it is the sky, and it will wait.
 *He drinks nothing.*
 FENN. Talk to nobody on the course. It slows you.
 (learn fenn_rule)
-> [once] [when knows(party, fenn_known)] Ask Fenn why he goes round the Gap
+> [id fenn_gap] [once] [when knows(party, fenn_known)] Ask Fenn why he goes round the Gap
 *The cup stops.*
 FENN. I have never, (beat) gone round.
 *Then he sets it down with care.*
@@ -74,7 +74,7 @@ FENN. Abel Hollin held me by the collar for the length of a short prayer. Then h
 FENN. Who told you?
 *Nobody, you say. You watched him instead of the cock. He nods slowly, as at a fair price.*
 (fennOpened)
-> [once] [when fennOpened(party) and hollinWants(party) and not hollinOpen(party)] Tell Fenn that Dorcas Hollin would like to have been asked, and that you will walk him there
+> [id fenn_walk] [once] [when fennOpened(party) and hollinWants(party) and not hollinOpen(party)] Tell Fenn that Dorcas Hollin would like to have been asked, and that you will walk him there
 *Fenn puts on his hat, and takes it off, and puts it on.*
 FENN. Five Races. And I never once said it to her face.
 *He stands.*
@@ -91,12 +91,12 @@ AGAIN:
 DORCAS (not unkindly). You again. The chair is still there.
 ---
 SCENE dorcas-shutter with dorcas
-> [once] [when knows(party, abel_known)] Ask Mistress Hollin about the shutter on her attic
+> [id dorcas_shutter] [once] [when knows(party, abel_known)] Ask Mistress Hollin about the shutter on her attic
 DORCAS. Two hundred years the Ridge has gone over this roof. Every Race. My husband left the dormers open so a runner could go through out of the wind. He sat them down with tea and sent them on. It was a thoroughfare.
 *She puts down the fowl.*
 DORCAS. The boy he caught has run past my roof five times since without raising his eyes. I do not want the Race. I would like to have been asked.
 (hollinWants)
-> [once] [when been(party, attic)] Ask Mistress Hollin about the boots in the attic
+> [id dorcas_boots] [once] [when been(party, attic)] Ask Mistress Hollin about the boots in the attic
 DORCAS (CONT'D). Abel's. I put them there the week after, side by side, so that he could find them. It was the only sensible thing I did that month.
 (learn abel_boots)
 ---
@@ -109,14 +109,14 @@ AGAIN:
 JESSAMY (disappointed). Still not stung?
 ---
 SCENE jessamy-cake with jessamy
-> [once] [unless cakeTaken] Take a honey-cake
+> [id jessamy_cake] [once] [unless cakeTaken] Take a honey-cake
 *It is heavy and dark and tastes of thyme. Jessamy watches you finish it and nods as though you had passed a test.*
 (cakeTaken) (Increase quantity(actor, rations) by 1.)
-> [once] [unless you hold smoke_kind] [when quantity(actor, gold) >= 2] Buy a smoke-pot for two coin
+> [id jessamy_smoke] [once] [unless you hold smoke_kind] [when quantity(actor, gold) >= 2] Buy a smoke-pot for two coin
 JESSAMY. On Race noon they come up like pepper. Runners shout, and the bees take it to heart. Light this and walk the row slowly. Say nothing rude.
 *She presses a clay pot of smouldering rag into your palm.*
 (Decrease quantity(actor, gold) by 2.) (+1 smoke_kind)
-> [once] [when knows(party, window_known)] Ask Jessamy whose grey shutter that is
+> [id jessamy_window] [once] [when knows(party, window_known)] Ask Jessamy whose grey shutter that is
 JESSAMY (CONT'D). Dorcas's. Abel's bees are mine now. I take her a comb at each new moon, and she thanks the latch.
 *Jessamy fans the smoke from her face.*
 JESSAMY. Nine years. Her roof had a Ridge through it once. It is quiet now. I do not like it.

@@ -9,8 +9,8 @@ HOT-SKY. A white sky, hot and still. Nothing has fallen out of it since the spri
 RAIN-SKY. Rain, warm and straight down, on everything.
 ---
 SITUATION headland-scene at headland
- *From the rocks under the palm the whole bay lies open: green islands standing in clear water, and the sun on the sea.*
-[as sign] *A coaster lies at anchor off the point with her sails furled. She is waiting on the wind, and the wind comes with the rains.*
+[id headland_scene]  *From the rocks under the palm the whole bay lies open: green islands standing in clear water, and the sun on the sea.*
+[id headland_ship] [as sign] *A coaster lies at anchor off the point with her sails furled. She is waiting on the wind, and the wind comes with the rains.*
 ---
 SITUATION waterfront-scene at waterfront
  *White houses with thatched roofs stand along the shore on stilts and steps. Boats lie at the jetties, and nets hang drying between poles.*

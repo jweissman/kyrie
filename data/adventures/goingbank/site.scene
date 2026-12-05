@@ -7,8 +7,8 @@ SITUATION road-scene at road
  *The road comes up through gorse to a windlass on the lip of the sky. The far side of the Gape is a long green hill with a village on it, and between you and the hill there is only wind.*
 ---
 SITUATION lip-scene at lip_end
- *A windlass, a toll-board, and a bridge of woven grass that goes out over the Gape and stops. Pipit sits on the toll-board with her feet on the Plait. Down the road's last bend the loft smells of green rope.*
-[when not dark()] *Across the Gape the Plait comes in from the east and stops too. Between the two ends the gap is the width of a house. The Grudge is a brown thread at the bottom.*
+[id lip_scene]  *A windlass, a toll-board, and a bridge of woven grass that goes out over the Gape and stops. Pipit sits on the toll-board with her feet on the Plait. Down the road's last bend the loft smells of green rope.*
+[id lip_gap] [when not dark()] *Across the Gape the Plait comes in from the east and stops too. Between the two ends the gap is the width of a house. The Grudge is a brown thread at the bottom.*
 ---
 SITUATION barn-scene at kite_barn
  *A barn with its roof taken off. In the rafters hangs a kite of sailcloth and bean-poles as wide as a cart, with a harness under it. A hay-scale stands in the doorway, and the wall beside it is chalked with names and weights.*

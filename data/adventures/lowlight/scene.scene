@@ -3,10 +3,10 @@ id: lowlight
 title: Act Three at Lowlight
 ---
 SITUATION walkers-wait at boards
-[when bears(4) and walkers()] [as sign] *The trap breathes out cold. Whoever is with you could not follow you into it; they would have to be asked to wait here.*
+[id walkers_wait] [when bears(4) and walkers()] [as sign] *The trap breathes out cold. Whoever is with you could not follow you into it; they would have to be asked to wait here.*
 // ── The Playhouse, lit and dark ──────────────────────────────────────────────────────────────────────────────────
-[if cueMended] [as sign] *Cue has trimmed the footlights; they burn along the lip of the boards, level and gold, and the painted sea on the back-cloth has colours again.*
-[when not lit()] [as sign] *There is no light on the boards but what you carry in. A scene could not be played in this.*
+[id lit_boards] [if cueMended] [as sign] *Cue has trimmed the footlights; they burn along the lip of the boards, level and gold, and the painted sea on the back-cloth has colours again.*
+[id dark_boards] [when not lit()] [as sign] *There is no light on the boards but what you carry in. A scene could not be played in this.*
 ---
 SITUATION pit-full at pit
 [if sceneDone] [as sign] *The pit is full of grey shapes, standing.*

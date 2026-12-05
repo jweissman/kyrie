@@ -14,42 +14,42 @@ JOINS:
 MARDE. If anyone asks, (beat) I am inspecting the rope.
 ---
 SCENE marde-night with marde
-> [once] Ask Marde how the night is kept
+> [id marde_night] [once] Ask Marde how the night is kept
 MARDE (CONT'D). The sea goes out at dusk and comes back at the fifth hour after the lighting, by the almanac. The almanac is a book. The sea is no scholar.
 *She turns the rope on her fist.*
 MARDE. Past the post is the sea's business, not mine. Mine is the Stair.
 (learn f_almanac)
-> [once] Ask Marde what the Stair makes by the Ebb
+> [id marde_pay] [once] Ask Marde what the Stair makes by the Ebb
 MARDE (CONT'D). Eels and beds. A crown a head for the view.
 *She counts them off.*
 MARDE. The pans are cold for want of fuel. Porthalen wants the grain money by the month's end.
 *She keeps her back to the dark.*
 MARDE. That is what the Ebb is for.
 (learn f_stair_purse)
-> [once] [when knows(party, f_last) or mardeTold(party)] Ask Marde why she keeps to the rope
+> [id marde_rope] [once] [when knows(party, f_last) or mardeTold(party)] Ask Marde why she keeps to the rope
 MARDE (CONT'D). It is a good rope. Tarred hemp, forty fathom, spliced new every Ebb. Nobody has ever got past it by accident.
 *She looks at it.*
 MARDE. I was nineteen.
 *Then she says nothing, with great effort, for as long as it takes you to leave.*
 (learn f_rope)
-> [once] [when knows(party, f_holin_lives) and not mardeTold(party)] Tell Marde that Holin is alive
+> [id marde_alive] [once] [when knows(party, f_holin_lives) and not mardeTold(party)] Tell Marde that Holin is alive
 *She does not move.*
 MARDE (CONT'D). Who has been telling you about my husband?
 *Then, quite quietly:*
 MARDE. Go and ring the bell by the post for me. Go and ring it.
 *It is not about the bell.*
 (mardeTold)
-> [once] [when holding(party, peel_kind) and not mardeSoftened(party)] Show Marde the long apple-peel
+> [id marde_peel] [once] [when holding(party, peel_kind) and not mardeSoftened(party)] Show Marde the long apple-peel
 *She takes it in both hands and runs it through her fingers to the end, and the end is a long way.*
 MARDE (she says). A week's eels. He bet me a week's eels he could not do it. I said he could not. He said I should have to say so.
 *It has not broken.*
 MARDE. Oh, you stupid, stupid fellow.
 *She sits down on a pail without looking to see whether it is a pail.*
 (Spend peel_kind from actor.) (mardeSoftened)
-> [once] [when plain() and knows(party, f_holin_lives) and not mardeSoftened(party)] Tell Marde plainly the fear the mask sees in her
+> [id marde_plain] [once] [when plain() and knows(party, f_holin_lives) and not mardeSoftened(party)] Tell Marde plainly the fear the mask sees in her
 *'You are not afraid he drowned,' you hear yourself say, and cannot stop, and would not now. 'You watched that. You are afraid he did not. That he is down there, warm, waiting thirty-one years to be told he may come home.' Marde Pelter lets the bell-rope go slack.*
 (mardeSoftened)
-> [once] [when mardeSoftened(party) and not mardeAsked(party)] Ask Marde to come out past the rope
+> [id marde_come] [once] [when mardeSoftened(party) and not mardeAsked(party)] Ask Marde to come out past the rope
 MARDE (CONT'D). Past the post.
 *She looks at the iron post, and the bell, and the dark that is going about its business behind it.*
 MARDE. I shall need a lantern, and you will walk slower than you want to.
@@ -66,24 +66,24 @@ JOINS:
 ODIOT. If I die, (beat) it is to be mentioned in the Quarterly.
 ---
 SCENE q-what with quince
-> [once] Ask Quince what he has come for
+> [id q_what] [once] Ask Quince what he has come for
 *'For twenty years I have reviewed *The Salt Wife* for the Colleges' *Quarterly*, each autumn, on its merits.' He pats a pocket.*
 ODIOT (CONT'D). It has had none. Three acts, one lost, and the other two a lecture on tides. The worst play ever conceived.
 *A pause.*
 ODIOT. I have not seen it.
 (learn f_quince)
-> [once] [when knows(party, f_quince)] Ask Quince why he will not walk out to it
+> [id q_afraid] [once] [when knows(party, f_quince)] Ask Quince why he will not walk out to it
 QUINCE. The shoes.
 *Then, when you wait:*
 ODIOT. What if it is good? Twenty years of being *correct*.
 *He takes out a handkerchief with great care and puts it away unused.*
 (quinceOpened)
-> [once] [when quinceOpened(party)] Ask Quince what is in all the pockets
+> [id q_stone] [once] [when quinceOpened(party)] Ask Quince what is in all the pockets
 ODIOT (CONT'D). Penknives, for a point. And this, for the other edge.
 *He fishes out a whetstone.*
 ODIOT. Take it. I would only be sharp.
 (+1 whet_kind)
-> [once] [when quinceOpened(party) and not travelsWith(quince, party)] Ask Quince to come and see it
+> [id q_come] [once] [when quinceOpened(party) and not travelsWith(quince, party)] Ask Quince to come and see it
 ODIOT (CONT'D). See it.
 *He says it as if it were a word in another language.*
 ODIOT. Yes. Walk close to me. On the side where the sea is.
@@ -101,27 +101,27 @@ JOINS:
 ELOWY (says Elowy). Walk where I walk. Not near. Where.
 ---
 SCENE t-sand with elowy
-> [once] Ask Elowy whether the sand is safe
+> [id t_sand] [once] Ask Elowy whether the sand is safe
 ELOWY (CONT'D). Not the sand. The line.
 *She draws it up your sleeve in eel grease.*
 ELOWY. Soft there, firm there. Never step in a pool with a star in it that goes down. Gran taught me. Gran saw the last one.
 (learn firm_known)
-> [once] Ask Elowy about the last Long Ebb
+> [id t_last] [once] Ask Elowy about the last Long Ebb
 ELOWY (CONT'D). Before me. A drum was wanted at the Playhouse, and Holin Pelter had the only one on the Stair. He went out singing. The Bore got him coming back.
 *She wipes the pail's rim.*
 ELOWY. Marde Pelter is the Reeve now. She was his wife. Don't say so to her face, she will ask you to ring the bell.
 (learn f_last)
-> [once] Ask Elowy how the Bore comes
+> [id t_bore] [once] Ask Elowy how the Bore comes
 ELOWY (CONT'D). The almanac says five hours. Mam says four. Gran says the sea never learnt its letters.
 *She tilts her head.*
 ELOWY. When the far pools start climbing their own ribs, you run. You do not turn round.
 (learn f_bore)
-> [once] Ask Elowy what a prompter is
+> [id t_prompter] [once] Ask Elowy what a prompter is
 ELOWY (CONT'D). Gran says it is a hidden voice that says the next line, so the play never has to stop.
 *She stares out at the Flats.*
 ELOWY. I would like to be good at a thing nobody notices.
 (learn f_prompter)
-> [once] [when not travelsWith(elowy, party)] Ask Elowy to come with you
+> [id t_come] [once] [when not travelsWith(elowy, party)] Ask Elowy to come with you
 ELOWY (CONT'D). To the Playhouse?
 *She is already out of the oilskin.*
 ELOWY. I'll show you the line. And I want to see a prompter.
@@ -138,21 +138,21 @@ AGAIN:
 CUE. You came back. Nobody has ever come back.
 ---
 SCENE c-play with cue
-> [once] Ask Cue what the play is
+> [id c_play] [once] Ask Cue what the play is
 CUE (CONT'D). *The Salt Wife,* a masque in three acts, by Dame Orsel Wick of the Masque Society.
 *Cue lays a hand on the book as one steadies a horse.*
 CUE. We have been through Act Two nine times, owing to the damp. The last leaf is gone. I am sure it ends well.
 (learn f_cue)
-> [once] Ask Cue which mask does what
+> [id c_plan] [once] Ask Cue which mask does what
 *'The Widow remembers. The Pilot lights. The Fool is hushed, and hushes. The Sea breathes. That is the Wardens' list.' It considers.*
 CUE (CONT'D). The sea has had three hundred years to disagree with it. The sea always disagrees.
 (learn f_plan)
-> [once] Ask Cue about the audience
+> [id c_pit] [once] Ask Cue about the audience
 CUE (CONT'D). The pit is full. They are quiet. They always are.
 *Cue looks out over the empty bowl with enormous tenderness.*
 CUE. I never see them come in, or go. They like the third act best, I am told. I would not know.
 (learn f_audience)
-> [once] Ask Cue about its shears
+> [id c_shears] [once] Ask Cue about its shears
 CUE (CONT'D). The footlights want their wicks trimmed, and the left blade will not close. One cannot play in the dark.
 *It holds the shears up and they gape, patient as a bird.*
 CUE. I have not liked to ask the visitors.
@@ -166,39 +166,39 @@ AGAIN:
 MORWY (with distaste). Still dry. I am told it improves.
 ---
 SCENE mg-play with morwy
-> [once] Ask Morwy what she thinks of the play
+> [id mg_play] [once] Ask Morwy what she thinks of the play
 MORWY (CONT'D). I have sat through two acts nine times, in the front row, in a coat that is wrong for velvet.
 *She considers the water.*
 MORWY. It is a good play until the end.
 (learn f_front_row)
-> [once] Ask Morwy how the play ends
+> [id mg_written] [once] Ask Morwy how the play ends
 MORWY (CONT'D). The Wife stands on the boards and says *I will come down.* The Husband says she will not repent it. She goes down through the floor to the sea. Nine Ebbs, nine wives. So pleased with themselves.
 *She spits, tidily, into the sea.*
 MORWY. I have never once believed it.
 (learn f_written)
-> [once] [when knows(party, f_written) and not morwyWantsKnown(party)] Ask Morwy what ending she would believe
+> [id mg_wants] [once] [when knows(party, f_written) and not morwyWantsKnown(party)] Ask Morwy what ending she would believe
 *'One that is *meant.*' She turns at last, and her eyes are far too large. 'I do not care which way it goes. I would like to hear a true sentence said on that stage to a listener who is there. We cannot manage it ourselves. We have no voices for the air.'*
 (learn f_morwy_wants) (morwyWantsKnown)
-> [once] [when knows(party, f_last) or knows(party, f_under)] Ask Morwy who is under the stage
+> [id mg_under] [once] [when knows(party, f_last) or knows(party, f_under)] Ask Morwy who is under the stage
 MORWY (CONT'D). Ah.
 *She is quiet a while.*
 MORWY. The drummer. He came down to us for love of the drum. Then the Bore came, and we kept him. He peels an apple. He is not ours. He is not hers either. I should be glad if he were told which.
 (learn f_holin_lives)
-> [once] [when knows(party, f_holin_lives) and not knows(party, f_holin_afraid)] Ask Morwy why he does not go up
+> [id mg_afraid] [once] [when knows(party, f_holin_lives) and not knows(party, f_holin_afraid)] Ask Morwy why he does not go up
 MORWY (CONT'D). He is not afraid of me. He is afraid of *her*.
 *She looks at the Stair's lanterns, small as beads.*
 MORWY. Tell him the truth and he will walk. Tell him a kindness and he will stay.
 (learn f_holin_afraid)
-> [once] [when knows(party, f_holin_lives) and not morwyMessaged(party)] Ask Morwy to tell Holin how long it has been, and that his wife keeps the rope
+> [id mg_message] [once] [when knows(party, f_holin_lives) and not morwyMessaged(party)] Ask Morwy to tell Holin how long it has been, and that his wife keeps the rope
 MORWY (CONT'D). I will tell him the truth. I will not make it kind.
 *She walks into the sea to the knee, and the waist, and is gone without a ripple. She is back before you have decided whether to wait.*
 MORWY (she says). He put down the knife. He never has before.
 (morwyMessaged) (holinKnows) (holinMoved)
-> [once] [when morwyMessaged(party) and not peelGiven(party)] Ask Morwy for something of Holin's to show his wife
+> [id mg_token] [once] [when morwyMessaged(party) and not peelGiven(party)] Ask Morwy for something of Holin's to show his wife
 *She goes down again. What comes up is a seal, for the length of a breath, with a long curl of apple-peel in its mouth, which it lays across your hands, whole, and goes under. When you look up she is a woman in the water.*
 MORWY (CONT'D). He says to say it did not break.
 (+1 peel_kind) (peelGiven)
-> [once] [when morwyMessaged(party) and not holinSent(party)] Ask Morwy to send Holin up to the stage
+> [id mg_send] [once] [when morwyMessaged(party) and not holinSent(party)] Ask Morwy to send Holin up to the stage
 MORWY (CONT'D). He will be on the boards before you are. I would walk quickly. He has been polite for thirty-one years and it will not hold.
 (holinSent) (holin to boards)
 ---
@@ -212,27 +212,27 @@ JOINS:
 HOLIN. Lead on. I should like to be seen coming.
 ---
 SCENE h-apple with holin
-> [once] Ask Holin about the apple
+> [id h_apple] [once] Ask Holin about the apple
 HOLIN (CONT'D). Marde said nobody alive could take an apple round in one piece. Eleven weeks married. I said I would bring her one in a ring, for her wrist.
 *He turns it a quarter.*
 HOLIN. I came out for the drum, mind. But I took an apple.
 (learn f_last)
-> [once] Ask Holin how long he has been peeling
+> [id h_long] [once] Ask Holin how long he has been peeling
 HOLIN (CONT'D). A week. Not even.
 *The apple is still almost whole.*
 HOLIN. They have been good about the light. It never gets dark here. I mean to go up.
 (learn f_no_dark)
-> [once] [when not holinKnows(party)] Tell Holin it has been thirty-one years
+> [id h_tell] [once] [when not holinKnows(party)] Tell Holin it has been thirty-one years
 *You tell him: thirty-one years. The knife does not stop; then does. The peel, for the first time, trembles, and does not break.*
 HOLIN (as if reading it). She would be fifty. She would have told them all to go to the devil.
 (holinKnows)
-> [once] [when holinKnows(party) and knows(party, f_last) and not holinMoved(party)] Tell Holin that Marde is the Ebb-Reeve, and keeps the rope, and has not crossed it since
+> [id h_wife] [once] [when holinKnows(party) and knows(party, f_last) and not holinMoved(party)] Tell Holin that Marde is the Ebb-Reeve, and keeps the rope, and has not crossed it since
 *He puts the knife down.*
 HOLIN (he says). Past the post. For me.
 *He is quiet.*
 HOLIN. I thought she would be angry. Angry I could have gone up to.
 (holinMoved) (learn f_holin_afraid)
-> [once] [when holinMoved(party) and not peelGiven(party)] Ask Holin if he would send her the peel
+> [id h_peel] [once] [when holinMoved(party) and not peelGiven(party)] Ask Holin if he would send her the peel
 *He lifts it in both hands and the rest of the room comes with it, unwinding from the legs of the table. He eases it off the core with a thumbnail, the way one takes a ring from a sleeping hand.*
 HOLIN (CONT'D). Tell her it did not break.
 (+1 peel_kind) (peelGiven)

@@ -28,15 +28,15 @@ SITUATION way-ambience at green
 [when risingOn() and not walkDone()] [as sign] *Down the lanes, the Way is a hillside going by, trunk after trunk, the length of the village.*
 ---
 SITUATION notler-wait at notler_step
-[when watch(clock) >= 0 and watch(clock) < 78] [as ambience] *Dusk is some hours off. Edda has laid out a stool and a bucket of sand, and the chalk marks stop at the step as if they had been told.*
-[when fated(notler_step) and standsAt(notler_step)] *Wendle's door stands, with a long scrape down the lintel at the height of a trunk, and every flagstone on the step chalked and sound.*
-[when fated(notler_step) and scarredAt(notler_step)] *Wendle's door stands, and the roof does not: a bough has had the slates off in a long stripe, and the stool is kindling.*
-[when fated(notler_step) and lostAt(notler_step)] *There is no door. There is a step, and a rectangle of broken stone where the house was, trodden to the cellar. Somebody has chalked a number on the flags anyway.*
+[id notler_wait] [when watch(clock) >= 0 and watch(clock) < 78] [as ambience] *Dusk is some hours off. Edda has laid out a stool and a bucket of sand, and the chalk marks stop at the step as if they had been told.*
+[id notler_stood] [when fated(notler_step) and standsAt(notler_step)] *Wendle's door stands, with a long scrape down the lintel at the height of a trunk, and every flagstone on the step chalked and sound.*
+[id notler_scarred] [when fated(notler_step) and scarredAt(notler_step)] *Wendle's door stands, and the roof does not: a bough has had the slates off in a long stripe, and the stool is kindling.*
+[id notler_lost] [when fated(notler_step) and lostAt(notler_step)] *There is no door. There is a step, and a rectangle of broken stone where the house was, trodden to the cellar. Somebody has chalked a number on the flags anyway.*
 ---
 SITUATION fender-stood at fender_step
-[when fated(fender_step) and standsAt(fender_step)] *The bakehouse stands with its door on and its oven warm. The sand-bucket has been kicked over in the night. Somebody has crossed out STANDING on the sill, and written it again.*
-[when fated(fender_step) and scarredAt(fender_step)] *The bakehouse stands, with the chimney gone sideways and loaves on the step in the leaf-fall.*
-[when fated(fender_step) and lostAt(fender_step)] *The bakehouse is a heap of hot brick, and the oven is open to the sky. The loaves are all over the Way, quite whole, as if somebody had been throwing them.*
+[id fender_stood] [when fated(fender_step) and standsAt(fender_step)] *The bakehouse stands with its door on and its oven warm. The sand-bucket has been kicked over in the night. Somebody has crossed out STANDING on the sill, and written it again.*
+[id fender_scarred] [when fated(fender_step) and scarredAt(fender_step)] *The bakehouse stands, with the chimney gone sideways and loaves on the step in the leaf-fall.*
+[id fender_lost] [when fated(fender_step) and lostAt(fender_step)] *The bakehouse is a heap of hot brick, and the oven is open to the sky. The loaves are all over the Way, quite whole, as if somebody had been throwing them.*
 ---
 SITUATION hollow-stood at hollow_step
 [when fated(hollow_step) and standsAt(hollow_step)] *The Hollow is unmarked, and warm, and humming a little flat.*
@@ -113,11 +113,11 @@ SITUATION porridge at hollow_step
 [if tibylGone] [unless eddaWent] [when walkDone()] [as sign] *A bowl of porridge stands on the Hollow's step, steaming a little, with a spoon in it. Nobody says who it is for.*
 ---
 SITUATION chalk-left at notler_step
-[if eddaWent] [when walkDone()] [as sign] *The chalk is on the step, on the flag with 1 on it. Next to it, on the sill, a note: THREE DOORS. THE FIRST IS YOURS NOW. E.N.*
-[unless eddaGone] [when walkDone()] [as sign] *Edda Wendle is on her stool in the doorway, grey in the face, with the chalk in her fist. She is still holding it, as if it might go off.*
+[id chalk_left] [if eddaWent] [when walkDone()] [as sign] *The chalk is on the step, on the flag with 1 on it. Next to it, on the sill, a note: THREE DOORS. THE FIRST IS YOURS NOW. E.N.*
+[id edda_home] [unless eddaGone] [when walkDone()] [as sign] *Edda Wendle is on her stool in the doorway, grey in the face, with the chalk in her fist. She is still holding it, as if it might go off.*
 ---
 SCENE haber-fund with haber
-> [once] [when walkDone() and owed(party) > 0 and not paid(party)] Ask Haber about the Way-fund
+> [id haber_fund] [once] [when walkDone() and owed(party) > 0 and not paid(party)] Ask Haber about the Way-fund
 HABER (and counts it out). Edda left it with me, (beat) in case she was not about.
 *He looks at the coins.*
 HABER. She says it is for the ones who held.

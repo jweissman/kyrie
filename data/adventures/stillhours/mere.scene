@@ -12,40 +12,40 @@ FAREWELL:
 ORRIN. Tell her I am well. Tell her I did not mind.
 ---
 SCENE orrin-work with orrin
-> [once] Ask Orrin what he does here
+> [id orrin_work] [once] Ask Orrin what he does here
 ORRIN. Teach. There are forty-one of us in the crowns. A seedling must be shown how to stand. It must be taught that a stander in a doorway is worth going round. That is the whole of the Sellow. It goes round nobody by nature. It has been taught.
 *He rubs his beard.*
 ORRIN. It comes to Haywad each time to ask if it is still welcome. Every held doorway says yes.
 (learn crowns_taught)
-> [once] [when knows(party, orrin_ran)] Ask Orrin about the doors that fell
+> [id orrin_trodden] [once] [when knows(party, orrin_ran)] Ask Orrin about the doors that fell
 ORRIN (after a long time). It does not understand that. An empty doorway. A runner. It is a wood. It has been taught a good deal, and never fear.
 *He studies his boots.*
 ORRIN. I used to call that the wood's failing.
 (learn runners_known)
-> [once] [when not eddaWent(party)] Ask Orrin about Edda
+> [id orrin_edda] [once] [when not eddaWent(party)] Ask Orrin about Edda
 ORRIN. Did she stand?
 *He does not wait.*
 ORRIN. She stood. I knew she would. I walked as slowly as I could, down the Way. I thought she might.
 *He laughs, and is quiet.*
 ORRIN. You cannot ask. It has to be the one thing a person does by themselves.
 (learn orrin_slow)
-> [once] [when not eddaWent(party) and not seedlingGiven(party)] Ask Orrin for something to take to Edda
+> [id orrin_seedling] [once] [when not eddaWent(party) and not seedlingGiven(party)] Ask Orrin for something to take to Edda
 *He reaches behind him and breaks from the Leaner's lowest limb a seedling no longer than a spoon, with a ball of mere-mud on its roots, and puts it in a bread-crock.*
 ORRIN. Tell her it is the only way I know to be on the step. It will go round her, if she stands still. It will learn her.
 (+1 seedling_kind) (seedlingGiven)
-> [once] [when tibylGone(party) and tibylKnowsOrrin(party)] Ask Orrin about the girl the wood left
+> [id orrin_tibyl] [once] [when tibylGone(party) and tibylKnowsOrrin(party)] Ask Orrin about the girl the wood left
 ORRIN. Tibyl.
 *He looks across the shallows at a woman with a bundle, who is standing in the mere to her knees, humming.*
 ORRIN. She hums at the pitch they hum. I did too. I thought it was only me.
 (learn tibyl_pitch)
-> [once] [when eddaShaken(party) and eddaAsked(party)] Ask Orrin whether Edda could have been told
+> [id orrin_wait] [once] [when eddaShaken(party) and eddaAsked(party)] Ask Orrin whether Edda could have been told
 ORRIN. Told. Yes. Had a stranger walked the whole way with a word like that, I'd have kissed them.
 *He considers.*
 ORRIN. Not to her face, though. She'd have gone for the chalk.
 (learn word_wanted)
 ---
 SCENE edda-plant with edda
-> [once] [when holding(party, seedling_kind) and walkDone()] Give Edda Orrin's seedling
+> [id edda_plant] [once] [when holding(party, seedling_kind) and walkDone()] Give Edda Orrin's seedling
 *Edda looks at the crock for as long as it takes the kettle to boil, though there is no kettle.*
 EDDA. Four leaves. All facing the same way.
 *She does not take it. She makes a place on the step, between the first and second flag, with the chalk, and then she takes it, and sets it there in the sun.*
@@ -56,7 +56,7 @@ SITUATION bare-hint at bare
 [if you know orrin_ran] [when walkDone()] [as sign] *Dunn Brank went after a cat the last time. The cat came back; the man did not. Whatever the cat was wearing is somewhere under this.*
 ---
 SCENE sorel-bell with sorel
-> [once] [when holding(party, cat_bell_kind)] Give Sorel the bell from the Bare
+> [id sorel_bell] [once] [when holding(party, cat_bell_kind)] Give Sorel the bell from the Bare
 *Sorel puts down the dough. She turns the bell over in a floury hand until she finds the letters.*
 SOREL. He bought it at the Fair. The cat never rang. It was a dreadful bell.
 *She sits on a flour sack, quite suddenly.*

@@ -19,43 +19,43 @@ SITUATION stoke
 > [id stoke] [if furnace is cold] [when at(furnace, site) and coals(furnace) < 3] Bank the furnace with a sack of charcoal
 *You pack the sack's charcoal under the crucible, black on black, and the furnace takes it like a held breath.*
 (time 6) (-1 eb_charcoal) (Increase coals(furnace) by 1.)
-> [if furnace is cold] [when at(furnace, site) and coals(furnace) >= 3] Light the furnace
+> [id light_furnace] [if furnace is cold] [when at(furnace, site) and coals(furnace) >= 3] Light the furnace
 *Sount puts the coal to it herself, with a grunt, and stands back. The bellows-boy's work is yours: for an hour you pump, and then the furnace begins to roar on its own.*
 SOUNT (says Sount). Six hours, (beat) and it will be ready to pour.
 (time 2) (furnace is roaring) (Set litAt(furnace) to watch(clock).)
 // Charging the crucible. Each thing tipped in changes what the metal will be.
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Cut up a copper kettle and put it in the crucible
+> [id charge_kettle] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Cut up a copper kettle and put it in the crucible
 *The kettle goes in, in pieces, and slumps. The crucible takes a good deal of copper without comment.*
 (time 1) (-1 eb_kettle) (Decrease temper(furnace) by 3 or to nothing.) (Increase bulk(furnace) by 3.)
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Put a piece of the Grandam in the crucible
+> [id charge_gannet] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Put a piece of the Grandam in the crucible
 *You lay the piece of the old bell on the pile. It does not look like metal about to be melted; it looks like someone going to bed.*
 (time 1) (-1 eb_gannet) (Increase temper(furnace) by 1.) (Increase bulk(furnace) by 3.)
-> [if grandam is pieces] [if dyceTold] [if eveOffered] [when at(grandam, site)] Bind the Grandam's lip into Dyce's test cradle
+> [id keep_grandam] [if grandam is pieces] [if dyceTold] [if eveOffered] [when at(grandam, site)] Bind the Grandam's lip into Dyce's test cradle
 *Dyce binds the heavy lip into the old oak cradle with three turns of rope to every oak cheek. You carry one end down the tower ladder and he carries the other. At the gate-foot he knots the cradle under the windlass.*
 ANSGAR. It is not a bell. It still knows how to make a bell heard.
 *Eve Rasp watches from the ladder until neither of you needs her hand.*
 (time 6) (grandam is cradled) (grandam to gate_foot) (actor to gate_foot) (grandamKept)
-> [if grandam is pieces] [if eveOffered] [when at(grandam, site) and at(rasp, site)] Sell Eve Rasp the Grandam's remaining pieces
+> [id sell_grandam] [if grandam is pieces] [if eveOffered] [when at(grandam, site) and at(rasp, site)] Sell Eve Rasp the Grandam's remaining pieces
 *Eve counts twelve coin into your palm, one for each hour nobody in Quillet agrees about. Her porters lift the pieces into the padded crate by the chalked marks.*
 EVE (and shuts the lid on the lip). A failure kept in the open.
 *Dyce does not help. He does not leave the tower.*
 (time 6) (grandam is sold) (grandam to staithe) (rasp to staithe) (Decrease quantity(rasp, gold) by 12.) (12 gold more) (grandamSold)
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Add a plate that rings clear to the crucible
+> [id charge_clear] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Add a plate that rings clear to the crucible
 *The plate goes in with a flash of white. Tin goes quickly and brightly into whatever it is given.*
 (time 1) (-1 eb_clear) (Increase temper(furnace) by 3.) (Increase bulk(furnace) by 1.)
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Add a plate that thuds to the crucible
+> [id charge_dull] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Add a plate that thuds to the crucible
 *The lead plate goes in and is gone at once, without a sound. Sount, watching, makes a small face.*
 (time 1) (-1 eb_dull) (Decrease temper(furnace) by 2 or to nothing.) (Increase bulk(furnace) by 1.) (Assert leaded(furnace).)
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Tip the unsorted pewter into the crucible, plates and all
+> [id charge_pewter] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Tip the unsorted pewter into the crucible, plates and all
 *All eight go in together. Five of them were tin, and three were lead, and the crucible does not distinguish.*
 (time 1) (-1 eb_pewter) (Increase temper(furnace) by 9.) (Increase bulk(furnace) by 8.) (Assert leaded(furnace).)
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Drop Maudlin Greave's spoons into the crucible
+> [id charge_spoons] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Drop Maudlin Greave's spoons into the crucible
 *The spoons slide off their ribbon and are silver for a moment, and then they are part of it. A pinch of silver, Sount says, is what the old founders put in for love.*
 (time 1) (-1 eb_spoons) (Increase bulk(furnace) by 1.) (Assert silvered(furnace).)
-> [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Feed the sea-gate chain into the crucible
+> [id charge_chain] [unless furnace is emptied] [unless bell is cast] [when at(furnace, site)] Feed the sea-gate chain into the crucible
 *The chain goes in link by link and does not so much melt as give up. A grey scum rises on the crucible, and Sount, if she could hear, would be saying something.*
 (time 1) (-1 eb_chain) (Increase bulk(furnace) by 4.) (Assert inIron(furnace).)
-> Ring the pewter plates, one by one, and sort them
+> [id ring_plates] Ring the pewter plates, one by one, and sort them
 *You ring them against the table-edge. Five sing; three go flat as a slap. You tie the two stacks in separate cloths.*
 (time 1) (-1 eb_pewter) (Give 5 eb_clear to actor.) (Give 3 eb_dull to actor.)
 ---
@@ -80,15 +80,15 @@ PERPETUA. That bell will ring once. It will ring beautifully, once.
 ---
 // ── What goes on the shoulder ─────────────────────────────────────────────────────────────────────────────────────
 SITUATION cut-names with sount
-> [if you know seven_names] [when not cutSet(bell)] Tell Sount to cut the seven names on the bell's shoulder
+> [id cut_names] [if you know seven_names] [when not cutSet(bell)] Tell Sount to cut the seven names on the bell's shoulder
 *Sount takes a stick of wax and a rule and cuts the seven names into the mould's shoulder, in capitals, with her tongue between her teeth. It takes her an hour. When she has finished she blows the wax-dust off and hands you the stick, as if it were a thing you should keep.*
 (time 1) (Assert cutSet(bell).) (Assert cutNames(bell).)
-> [if you know biscuit_named] [when not cutSet(bell)] Tell Sount to cut BISCUIT on the bell's shoulder
+> [id cut_biscuit] [if you know biscuit_named] [when not cutSet(bell)] Tell Sount to cut BISCUIT on the bell's shoulder
 SOUNT (writing it down in the air with a finger to be certain she has it). Biscuit. The bell is called Biscuit.
 YOU. It is Posy's choice.
 SOUNT. I have cast bells called Bellona and Mother Hesper, (beat) and one called Good King Dunstan by a baron who did not know him. I like Biscuit.
 (time 1) (Assert cutSet(bell).) (Assert cutBiscuit(bell).)
-> [when not cutSet(bell)] Tell Sount to leave the shoulder plain
+> [id cut_plain] [when not cutSet(bell)] Tell Sount to leave the shoulder plain
 SOUNT. Plain. Good. Bells talk enough.
 *She smooths the loam with the flat of her hand, and the shoulder is bare.*
 (time 0) (Assert cutSet(bell).) (Assert cutPlain(bell).)
@@ -128,15 +128,15 @@ PERPETUA. Say it. What did it do?
 ---
 // ── Tuning: bronze comes off, and does not go back ────────────────────────────────────────────────────────────────
 SITUATION pare-strike
-> [if bell is bare] [when at(bell, site) and not cracked(bell) and strike(bell) < 4] Pare the sound-bow to raise the strike
+> [id pare_strike] [if bell is bare] [when at(bell, site) and not cracked(bell) and strike(bell) < 4] Pare the sound-bow to raise the strike
 *You hold the bell steady while Sount sets the chisel against the sound-bow and takes off a curl of bronze as fine as a fiddle-string. It rolls across the floor, bright.*
 PERPETUA. Now strike it.
 (time 6) (Increase strike(bell) by 1.)
-> [if bell is bare] [when at(bell, site) and not cracked(bell) and hum(bell) < 3] Pare the waist to raise the hum
+> [id pare_waist] [if bell is bare] [when at(bell, site) and not cracked(bell) and hum(bell) < 3] Pare the waist to raise the hum
 *Sount scrapes the waist inside with a hook, and you hold the lamp. A bell's hum is in its waist; the bronze comes away in grey crumbs.*
 PERPETUA. Now listen under it.
 (time 6) (Increase hum(bell) by 1.)
 // ── Getting it to the tower ───────────────────────────────────────────────────────────────────────────────────────
-> [if bell is bare] [when at(bell, site) and sledgeLent(party)] Drag the bell on Rushby's mud-sledge to the sea-gate
+> [id haul_bell] [if bell is bare] [when at(bell, site) and sledgeLent(party)] Drag the bell on Rushby's mud-sledge to the sea-gate
 *Six eel-catchers and a borrowed mud-sledge take it along the bank, and you walk behind it as it goes, like a corpse at a funeral, slowly and under a good deal of criticism. They set it down at the foot of the tower and wipe their hands on their thighs and look up. Nobody says it is a good bell. Everybody has looked at it twice.*
 (time 24) (bell to gate_foot) (actor to gate_foot)

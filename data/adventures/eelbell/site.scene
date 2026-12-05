@@ -4,12 +4,12 @@ title: The Eel Bell
 description: Quillet on the Iscoed sea-bank: a staithe, a church green with a founding-pit, the weirs, the Warden's gate, and three days before the Silver Run.
 ---
 SITUATION road-scene at road
- *The road is the top of the sea-bank, grass-grown, with the washes on one hand, flat and shining to the edge of the sky, and the sea on the other, which is higher.*
-[when not been(party, staithe)] [as sign] *A little way along, a church tower stands with no bell in its louvres, and beyond it the roofs of Quillet, each with a smoke-hole and an eel-net hung to dry.*
+[id road_scene]  *The road is the top of the sea-bank, grass-grown, with the washes on one hand, flat and shining to the edge of the sky, and the sea on the other, which is higher.*
+[id road_sign] [when not been(party, staithe)] [as sign] *A little way along, a church tower stands with no bell in its louvres, and beyond it the roofs of Quillet, each with a smoke-hole and an eel-net hung to dry.*
 ---
 SITUATION staithe-scene at staithe
- *Eel-boats lie hauled on the hard in rows, black and flat as shoes. Nets hang from every rail, and the whole staithe smells of smoke and mud and something sweet.*
-[as ambience] *Above the roofs the louvres of the church tower are empty. Nobody looks up at them; everybody has learned not to.*
+[id staithe_scene]  *Eel-boats lie hauled on the hard in rows, black and flat as shoes. Nets hang from every rail, and the whole staithe smells of smoke and mud and something sweet.*
+[id staithe_gone] [as ambience] *Above the roofs the louvres of the church tower are empty. Nobody looks up at them; everybody has learned not to.*
 ---
 SITUATION green-scene at green
  *The green in front of the bell-less church has been dug into a pit as deep as a man, and a mound of loam stands over it, heaped with goat-hair and horse-dung and old sacking.*
@@ -21,8 +21,8 @@ SITUATION cottage-scene at cottage
  *One room, scrubbed. A man's boots stand by the hearth, greased, as if he were due.*
 ---
 SITUATION weirs-scene at weirs
- *Hurdles of withy run out across the channel in a long V, and in the narrow of it the eel-traps lie stacked like lobster-pots. The water is black and perfectly still.*
-[as ambience] *A boy is mending a trap with his teeth and a knife, looking at the sky.*
+[id weirs_scene]  *Hurdles of withy run out across the channel in a long V, and in the narrow of it the eel-traps lie stacked like lobster-pots. The water is black and perfectly still.*
+[id weirs_run] [as ambience] *A boy is mending a trap with his teeth and a knife, looking at the sky.*
 ---
 SITUATION old-mouth-scene at old_mouth
  *A sheet of seawater stands upright between two chalked posts, as if the tide had learned to be a wall. Eels pass through it silver-side first. On the dry side is a low stone mouth, cut with a bell-shaped arch, and a withy stake older than any map in Quillet.*

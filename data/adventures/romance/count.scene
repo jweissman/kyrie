@@ -3,8 +3,8 @@ id: romance
 title: The Rose of Orlane
 ---
 SITUATION rl-coin-hint at tower
-[unless rlCoinFound] [when dead(avarrax)] *With the dragon still, the pilgrim coin on the floor can be looked at. Most of it is gold. One disc is green.*
-[when befell(ash_count_begun) and not dead(avarrax)] *A grey board lies in the hoard, scorched black along one edge. Avarrax sees you look. 'They offered me a column,' it says. 'I asked what a column was worth, and they are still counting.'*
+[id rl_coin_hint] [unless rlCoinFound] [when dead(avarrax)] *With the dragon still, the pilgrim coin on the floor can be looked at. Most of it is gold. One disc is green.*
+[id rl_dragon_board] [when befell(ash_count_begun) and not dead(avarrax)] *A grey board lies in the hoard, scorched black along one edge. Avarrax sees you look. 'They offered me a column,' it says. 'I asked what a column was worth, and they are still counting.'*
 ---
 SITUATION rl-stripping at bridge
 [if rl_sergeant is at bridge] *Grey-coated men work along the parapet with crowbars. A cart behind them holds a dozen swords prised out of the stone, with the mortar still on them.*
@@ -33,16 +33,16 @@ SITUATION rl-triumph at bridge
 [when befell(ash_triumphs)] *Nothing is left in the parapet but the shapes of the swords, cut in the stone where they lay.*
 ---
 SCENE rl-ri-maelin with maelin
-> [once] [unless rlSwordGiven] [when befell(company_sworn_ri)] Tell Maelin the company is sworn to the Rì
+> [id rl_ri_maelin] [once] [unless rlSwordGiven] [when befell(company_sworn_ri)] Tell Maelin the company is sworn to the Rì
 *Maelin goes down to the bridge with you and works one sword loose with her own hands.*
 MAELIN. Arda said they were to be laid down. She did not say by whom they were to be picked up. Take it before the grey ones do.
 (rlSwordGiven) (+1 rl_arda_sword)
-> [once] [unless rlRopeDropped] [when befell(company_sworn_ash)] Tell Maelin the company is sworn to the Ash
+> [id rl_ash_maelin] [once] [unless rlRopeDropped] [when befell(company_sworn_ash)] Tell Maelin the company is sworn to the Ash
 *Maelin lets go of the bell-rope she has been holding for no reason all summer.*
 MAELIN. Then there is nothing in this valley I need you for.
 (rlRopeDropped) (Assert refusesService(maelin, actor).)
 ---
 SCENE rl-tally-prisoners with prisoners
-> [once] [if you hold ash_tally] [unless rlTallyBurnt] [when prisonersFreed(party)] Show the prisoners the Ash's tally-board
+> [id rl_tally_prisoners] [once] [if you hold ash_tally] [unless rlTallyBurnt] [when prisonersFreed(party)] Show the prisoners the Ash's tally-board
 *The tallest of the three reads it twice. 'We came up here for treasure,' she says. 'This is a list of what people are worth.' The one with the burnt braid puts it in the fire she has been nursing since the undercroft.*
 (rlTallyBurnt) (Spend ash_tally from actor.)

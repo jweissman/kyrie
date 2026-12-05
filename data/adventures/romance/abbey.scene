@@ -20,10 +20,10 @@ BARRED (blocking). An iron screen bars the stair. Its lock has no keyhole; two s
 OPEN. The iron screen stands open on a hinge hidden in the stone.
 ---
 SCENE prisoners-story with prisoners
-> [when not prisonersFreed(party)] Ask the prisoners how they came here
+> [id prisoners_story] [when not prisonersFreed(party)] Ask the prisoners how they came here
 *'Treasure,' says the tallest, with a rueful dignity. 'We thought the old stories meant coin. They did. They neglected to mean dragon.' A smaller prisoner points upward. 'The book is real too. Blue leather, silver corners. Avarrax cannot open it. We heard it trying.'*
 (learn book_above)
-> [if iron_screen is open] [when not prisonersFreed(party)] Lead the prisoners out of the undercroft
+> [id free_prisoners] [if iron_screen is open] [when not prisonersFreed(party)] Lead the prisoners out of the undercroft
 *They come through one at a time. The last, a young woman with a burnt braid, turns back to the cell and bows. 'We came hunting treasure,' she says. 'It is good to know what we found.'*
 (Assert prisonersFreed(party).)
 ---

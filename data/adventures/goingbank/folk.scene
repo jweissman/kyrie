@@ -20,12 +20,12 @@ AGAIN:
 PIPIT (with her mouth full). Still here. So's the gap.
 ---
 SCENE pipit-line with pipit
-> [once] Ask Pipit how she crosses
+> [id pipit_line] [once] Ask Pipit how she crosses
 PIPIT (CONT'D). Lower rope under the ball of the foot, upper rope in the palm, and look at me, not at the water.
 *She does it six steps out to show you and comes back.*
 PIPIT. It only goes wrong if you look. Mother Yarrow sells rope. If you laid a hand-line along it it'd go right for anybody.
 (learn handline_known)
-> [once] Ask Pipit about the wedding
+> [id pipit_knot] [once] Ask Pipit about the wedding
 PIPIT (CONT'D). Tamsy and Fell, on the Join, at dusk the third day, with both villages on the Plait.
 *She holds up a green cord.*
 PIPIT. I carry the knot-cord. If the Plait's not done, we do it on the poles. It's been done on the poles. Once. Nobody likes to say when.
@@ -40,18 +40,18 @@ AGAIN:
 SABRA YARROW (and does not look up from the splice). Back.
 ---
 SCENE sabra-short with sabra
-> [once] Ask Sabra why the Plait came out short
+> [id sabra_short] [once] Ask Sabra why the Plait came out short
 SABRA. Frost. The lip heaves. It heaved the year my mother plaited, and the year hers did.
 *The splice goes on.*
 SABRA. The Lip will not like the toll closed. Lay a hand-line and be quick about it, if you mean to cross.
 (learn handline_known)
-> [once] Ask Sabra about the knot-boards
+> [id sabra_boards] [once] Ask Sabra about the knot-boards
 SABRA (CONT'D). Every spring's Knotting, since my grandmother's grandmother.
 *She jerks her chin at the walls.*
 SABRA. A knot for the crew that tied it. The gap is where the Plait didn't reach, and we filled it with a plank. It's only wood.
 *You look. The gaps are small near the old boards and wide near the new.*
 (learn boards_seen)
-> [once] [if you know walker_known] [when not sabraTold(party)] Tell Sabra what breathes in the east wall
+> [id sabra_walker] [once] [if you know walker_known] [when not sabraTold(party)] Tell Sabra what breathes in the east wall
 *She puts down the splice. It is the first time.*
 SABRA. Forty-one springs I have kept that cord. My mother kept one. I thought I was keeping a mourning. I was keeping a count of its steps.
 *She gets up, goes to the rope bench, and cuts three fathoms from the best coil.*
@@ -66,12 +66,12 @@ AGAIN:
 BETTONY. Back. Still the same weight, I hope. It ruins the lift.
 ---
 SCENE bettony-wind with bettony
-> [once] Ask Bettony when the kite flies
+> [id bettony_wind] [once] Ask Bettony when the kite flies
 BETTONY (CONT'D). West wind at dusk, five till eight. Takes you east. East wind at dawn, five till eight. Takes you west. Between, there is nothing, and I don't fly in nothing.
 *She taps the wall.*
 BETTONY. It lifts one at a time. It won't lift the old, nor a child who can't be told to hold still. If you're after emptying a village, you want a different plan.
 (learn kite_known)
-> [once] Ask Bettony why she built it
+> [id bettony_husband] [once] Ask Bettony why she built it
 BETTONY (CONT'D). My husband went in the Grudge.
 *She does not stop chalking.*
 BETTONY. Could not get to him, could not get down to him, the rope was not long enough. So I thought, well, up, then.
@@ -89,17 +89,17 @@ AGAIN:
 MAGNE (he says) (polishing). Varnish.
 ---
 SCENE varnish-work with varnish
-> [once] Ask Varnish what is in the crate
+> [id varnish_work] [once] Ask Varnish what is in the crate
 MAGNE (CONT'D). Nine pins, forged to a pattern, each as long as a man. Sunk in the Ketter shelf at the cliff's edge and chained back to the Lip, so the span cannot drift.
 *He is patient and pleased.*
 MAGNE. I begin on the east shelf tomorrow at noon, and drive the nine at the hour of the wedding, because that is when the council wants it seen done.
 (learn pins_known)
-> [once] Ask Varnish about himself
+> [id varnish_boy] [once] Ask Varnish about himself
 MAGNE (CONT'D). I have a boy of six at the Lip. Never ill a day.
 *He puts the pin down, carefully.*
 MAGNE. I am not paid to like the work. I am paid to see that it holds.
 (learn varnish_son)
-> [once] [if you know pins_known] [if varnish is at taproom] [when bankGoing() and not pinsDown(party)] Ask Varnish to come and look at the river wall
+> [id varnish_look] [once] [if you know pins_known] [if varnish is at taproom] [when bankGoing() and not pinsDown(party)] Ask Varnish to come and look at the river wall
 *He looks at you, and at the pin.*
 MAGNE (he says). You think my geometry is wrong. Show me.
 *He puts on his coat.*
@@ -131,20 +131,20 @@ AGAIN:
 OSBEL (he says) (with the rod, to the terrace). Hendry.
 ---
 SCENE osbel-bell with osbel
-> [once] Ask Osbel about the church bell
+> [id osbel_bell] [once] Ask Osbel about the church bell
 OSBEL (CONT'D). The wet gets in the frame.
 *He lets the rod droop.*
 OSBEL. The well rope is longer every spring, as well. And the big terrace runs downhill the wrong way now, which a terrace has no business doing.
 *He picks the rod up.*
 OSBEL. It is the wet.
 (learn wet_said)
-> [once] [unless you know walker_known] [when bankGoing() and not reeveTold(party)] Tell Osbel the ground is going east
+> [id osbel_bank] [once] [unless you know walker_known] [when bankGoing() and not reeveTold(party)] Tell Osbel the ground is going east
 *He is angry, for as long as it takes to say a word he does not say.*
 OSBEL (he says). Going where? It is a hill. My grandfather ploughed it.
 *He looks at the cairns. He looks for a long time.*
 OSBEL (he says). Come back, (beat) when you can tell me what it is going to.
 (learn osbel_asks)
-> [once] [if you know walker_known] [when not reeveTold(party)] Tell Osbel what breathes under Ketter
+> [id osbel_walker] [once] [if you know walker_known] [when not reeveTold(party)] Tell Osbel what breathes under Ketter
 OSBEL (and you do). Say it again.
 *He puts down the rod. He walks to the church gate, without speaking, and stands at it, and begins to count the village aloud, by name, house by house, who can walk and who must be carried, the way a man counts sheep he is afraid to lose. Some of the names are children's. At sixty-one he stops.*
 OSBEL (he says). Right. Now tell me what you want of me.
@@ -163,19 +163,19 @@ AGAIN:
 MEGGAN (to the right boots). You.
 ---
 SCENE meggan-drum with meggan
-> [once] Ask Meggan what the drum is for
+> [id meggan_drum] [once] Ask Meggan what the drum is for
 MEGGAN (CONT'D). My grandmother taught me. You strike it at dawn, at dusk. The hill answers.
 *She taps the stone, once, with a knuckle, and a long note comes up through your boots from somewhere too far down to be rock.*
 MEGGAN. It has a mood, you can tell by the answer. This one is not cross. It is going somewhere.
 (learn drum_known)
-> [once] [if you know drum_known] Ask Meggan what is going somewhere
+> [id meggan_going] [once] [if you know drum_known] Ask Meggan what is going somewhere
 MEGGAN (CONT'D). The hill.
 *She says it as one says a neighbour.*
 MEGGAN. It is about ninety years since it last went, and my grandmother's grandmother kept the song for it. It goes to the sea. It has always gone to the sea, and then it lies down in the shallows and sleeps ninety years, and the people on it have a harbour.
 *She turns her face east.*
 MEGGAN. Nobody ever told it it had passengers. It might go slower.
 (learn walker_known) (learn sea_known)
-> [once] [if you know sea_known] Ask Meggan if she has ever seen the sea
+> [id meggan_sea] [once] [if you know sea_known] Ask Meggan if she has ever seen the sea
 MEGGAN. I have not seen anything for sixty years. But I should like to be present.
 (learn meggan_present)
 ---

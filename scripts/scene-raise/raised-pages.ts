@@ -10,12 +10,13 @@ import { RaisedSpeech } from './raised-speech';
 export interface RaisedPage { key: string; header: string; id: string; lines: string[]; kyr: number; spoken: number;
   passages: number; marks: Record<string, number> }
 export class RaisedPages {
-  // kept: the ids of acts something outside the module names (another module, a spec), kept as they were.
-  static raise(d: Declaration, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
+  // Every talk, act and observation keeps its stable id ([id …]): saves, replays, kept traces and the register key on
+  // it, and the lowering would otherwise number it by its page (OR-7875).
+  static raise(d: Declaration, names: SceneNames): RaisedPage | undefined {
     const flat = K.flat(d.text);
     switch (d.keyword) {
-      case 'Topic': return this.topic(flat, names, kept);
-      case 'Action': return this.action(flat, names, kept);
+      case 'Topic': return this.topic(flat, names);
+      case 'Action': return this.action(flat, names);
       case 'Rule': return this.rule(flat, names);
       case 'Observe': return this.observe(flat);
       case 'Person': return this.person(flat, names);
@@ -40,14 +41,14 @@ export class RaisedPages {
   private static page(key: string, header: string, id: string): RaisedPage {
     return { key, header, id, lines: [], kyr: 0, spoken: 0, passages: 0, marks: {} };
   }
-  private static topic(flat: string, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
+  private static topic(flat: string, names: SceneNames): RaisedPage | undefined {
     const m = K.topic.exec(flat);
     if (!m) { return undefined; }
     const [, id, who, label, when, once, says, discuss] = m;
     const page = this.page(`talk:${who}`, `SCENE ${id!.replace(/_/g, '-')} with ${who}`, id!);
     const acts = RaisedActs.raise(discuss ?? '', 'actor', []);
     page.kyr += acts.kyr;
-    const guards = [...kept.has(id!) ? [`[id ${id}]`] : [], ...once ? ['[once]'] : [],
+    const guards = [`[id ${id}]`, ...once ? ['[once]'] : [],
       ...RaisedPages.guards(K.conjuncts(when!.trim()), 'actor')];
     page.lines.push(['>', ...guards, this.label(K.unquote(label!))].join(' '), ...this.prose(K.unquote(says!), names, page),
       ...this.acts(acts.acts));
@@ -97,7 +98,7 @@ export class RaisedPages {
   private static get(parts: readonly string[], re: RegExp): RegExpExecArray | undefined {
     return parts.map(p => re.exec(p)).find(Boolean) ?? undefined;
   }
-  private static action(flat: string, names: SceneNames, kept: ReadonlySet<string>): RaisedPage | undefined {
+  private static action(flat: string, names: SceneNames): RaisedPage | undefined {
     const m = K.action.exec(flat);
     if (!m) { return undefined; }
     const parts = K.sentences(m[3]!);
@@ -120,7 +121,7 @@ export class RaisedPages {
     page.kyr += success.kyr + failure.kyr;
     const result = get(/^Result ("(?:[^"\\]|\\.)*")\.$/)?.[1];
     const otherwise = get(/^Otherwise ("(?:[^"\\]|\\.)*")\.$/)?.[1];
-    page.lines.push(`>${kept.has(m[1]!) ? ` [id ${m[1]}]` : ''}${guard.length ? ` ${RaisedPages.guards(guard, 'actor').join(' ')}` : ''}`
+    page.lines.push(`> [id ${m[1]}]${guard.length ? ` ${RaisedPages.guards(guard, 'actor').join(' ')}` : ''}`
       + ` ${this.label(K.unquote(m[2]!))}`,
       ...result ? this.prose(K.unquote(result), names, page) : [],
       ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [RaisedPages.duration(Number(time[1]), time[2]?.trim())] : [], ...success.acts]),
@@ -143,7 +144,7 @@ export class RaisedPages {
     if (!m) { return undefined; }
     const [, id, place, as, by, when, text] = m;
     const page = this.page(`seen:${place}`, `SITUATION ${id!.replace(/_/g, '-')} at ${place}`, id!);
-    const guards = [...RaisedPages.guards(K.conjuncts(when!.trim()), 'party'), ...as ? [`[as ${as.trim().slice(3)}]`] : [], ...by ? [`[by ${by.trim().slice(3)}]`] : []];
+    const guards = [`[id ${id}]`, ...RaisedPages.guards(K.conjuncts(when!.trim()), 'party'), ...as ? [`[as ${as.trim().slice(3)}]`] : [], ...by ? [`[by ${by.trim().slice(3)}]`] : []];
     page.passages++;
     page.lines.push(`${guards.join(' ')} *${K.unquote(text!)}*`);
     return page;

@@ -4,13 +4,13 @@ title: The Still Hours
 description: Haywad: sixty-three people on the road of a forest that gets up every thirty-one years, on the one night it does, and the three doors on its Way that someone must stand in.
 ---
 SITUATION road-scene at road
- *The road comes out of the trees and runs between two rows of stones painted white at the top. Each stone has a number chalked on it, up to forty-one. Beyond them is a village with its shutters open.*
-[as feature] *A signboard hangs from a post, mended with different woods: HAYWAD. THE WAY IS NOT A ROAD. KEEP TO THE LANES AFTER DARK.*
+[id road_scene]  *The road comes out of the trees and runs between two rows of stones painted white at the top. Each stone has a number chalked on it, up to forty-one. Beyond them is a village with its shutters open.*
+[id road_stones] [as feature] *A signboard hangs from a post, mended with different woods: HAYWAD. THE WAY IS NOT A ROAD. KEEP TO THE LANES AFTER DARK.*
 ---
 SITUATION green-scene at green
- *A grass green with a well on it and a rope of pewter mugs strung between two posts to dry. Lanes go down to the south, where the Way crosses the village; north of the green, the Sellow stands like a wall.*
-[as feature] *The Sellow Wood fills the west from the ground to the clouds. At the top the crowns lean east and have been leaning since the village was built.*
-[as ambience] *Every pewter mug on the line has begun to hum, very low, all in one note.*
+[id green_scene]  *A grass green with a well on it and a rope of pewter mugs strung between two posts to dry. Lanes go down to the south, where the Way crosses the village; north of the green, the Sellow stands like a wall.*
+[id green_wood] [as feature] *The Sellow Wood fills the west from the ground to the clouds. At the top the crowns lean east and have been leaning since the village was built.*
+[id green_mugs] [as ambience] *Every pewter mug on the line has begun to hum, very low, all in one note.*
 ---
 SITUATION taproom-scene at taproom
  *A low room with the shutters back and a fire not yet lit. The beams are scratched with tally-marks, thirty-one to a beam.*

@@ -283,7 +283,7 @@ SCENE wickens-clamp with wickens
 WICKENS. Twelve days. It must not flame; it must not go out. You turn the vents with the wind. If you leave it for an hour it comes up in a column of fire and you've no clamp. It's the finest charcoal in Iscoed, for the fire is going the whole time, and not showing, like a good marriage. The reeve's men took my iron rake to Porthalen for pikes. I use a spade.
 ---
 SITUATION help-clamp with wickens
-> [when not helpedWickens(party)] Mind the clamp's vents for Wickens while he walks his legs
+> [id help_clamp] [when not helpedWickens(party)] Mind the clamp's vents for Wickens while he walks his legs
 *For two hours you turn the wind-boards on the clamp, from east to north and back, and watch the smoke change colour, from white to blue, while Wickens walks the clearing's edge and talks to the trees. When he comes back he has gathered mushrooms, and he gives you three sacks of charcoal and will not hear of money.*
 (time 12) (Assert helpedWickens(party).) (Give 3 eb_charcoal to actor.)
 ---
