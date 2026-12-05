@@ -1,0 +1,66 @@
+---
+id: raingourd
+title: The Rain-Gourd
+---
+SITUATION rg-coin-glint at pool
+[if firstWater] [unless rgCoinFound] *Up where the water first comes over, a green glint is caught in a crack of the lip.*
+---
+SITUATION rg-pennant at headland
+[unless rgFactorGone] [when befell(ash_count_begun)] *The coaster off the point flies a grey pennant with twelve stripes. Her boat goes in and out of the bay all day, and comes back low in the water.*
+---
+PERSON rg_factor: Factor Imre Coss, nowhere
+Role "the Ash's water-factor, who sells Palla its own springs by the cask while the dry lasts".
+Ancestry human. Calling thief. Level 3. Manner jovial. Carries dagger.
+Arrives at waterfront when befell(ash_count_begun) and state(sky, hot_sky) and not rgFactorGone(party).
+*A round man in a grey coat sits on a water cask at the slipway with a slate on his knee. 'A copper the jug,' he says. 'I did not make the dry. I only noticed it.'*
+AGAIN:
+*Coss chalks another jug on his slate.*
+FACTOR (CONT'D). Everyone pays in the end. The thirsty sooner.
+---
+PERSON rg_hands: Coss's boat hands, nowhere
+Role "two deck hands off the Ash coaster, paid by the cask". Ancestry human. Calling warrior. Level 2.
+Numbers 2. Temperament obedient. Uses go, assail. Plans 3 steps.
+Arrives at waterfront when befell(ash_count_begun) and state(sky, hot_sky) and not rgFactorGone(party).
+---
+SITUATION rg-casks at waterfront
+[if rg_factor is at waterfront] *Six casks stand chained at the head of the slipway, by the dry rain-stone. A line of women with jugs waits for them.*
+---
+// A full gourd, carried down past the man who sells water: he wants it off the stone and into a cask. Once Oyelle has
+// said she will come down to see it poured, Palla is out on the slipway waiting for her, and he will not be seen to
+// stand in her way; a company on the Ash's board is let by.
+EVENT rg_seize when holding(party, full_kind) and at(party, waterfront) and at(rg_factor, waterfront) and not comesDown(party) and not befell(company_sworn_ash) and not rgSeized(party)
+*Coss gets off his cask. 'Water poured on a stone is water thrown away,' he says. 'The board buys it. Two coppers, since it is cold.' His hands come up the slipway either side of you.*
+(rgSeized) (Assert assails(rg_hands, party).)
+---
+SITUATION rg-crowd-waits at waterfront
+[if you hold full_kind] [if comesDown] [unless oyelle is at waterfront] [if rg_factor is at waterfront] *Coss looks at the full gourd, then at the crowd on the slipway, then up at the hill. He sits back down on his cask.*
+[if oyelle is at waterfront] [if rg_factor is at waterfront] *Coss sees Oyelle come down the slipway on your arm and stands up off his cask. He does not sell a jug while she is in sight.*
+---
+EVENT rg_sails_unseen when state(sky, rain_sky) and at(rg_factor, waterfront) and not at(party, waterfront) and not rgFactorGone(party)
+(rgFactorGone) (Retract at(rg_factor, waterfront).) (Retract at(rg_hands, waterfront).)
+---
+SITUATION rg-empty-casks at beach
+[if rgFactorGone] *Six empty casks lie in the wrack line. Tobi has already claimed one for a boat.*
+---
+SITUATION rg-broken at waterfront
+[when befell(ash_broken)] *A grey pennant hangs from the net-shed, sewn into a bag for drying beans.*
+---
+SITUATION rg-triumph at headland
+[when befell(ash_triumphs)] *The grey coaster lies at anchor off the point in all weathers now. In the dry its boat comes in with casks, and Palla buys back its own rain.*
+---
+SCENE rg-ri-sanne with sanne
+> [once] [if sanne is at waterfront] [unless rgSanneFish] [when befell(company_sworn_ri)] Tell Sanne the company is sworn to the Rì
+SANNE. The Rì. He is a long way off.
+*She unhooks a string of dried fish from the net-pole.*
+SANNE. So is everywhere from here. Take that for it.
+(rgSanneFish) (Increase quantity(actor, rations) by 1.)
+> [once] [if sanne is at waterfront] [unless rgSanneShut] [when befell(company_sworn_ash)] Tell Sanne the company is sworn to the Ash
+*Sanne takes her feet out of the bucket and empties it carefully on the stones, not toward you.*
+SANNE. There. Now you have had something of Palla's free.
+(rgSanneShut) (Assert refusesService(sanne, actor).)
+---
+SCENE rg-tally-tobi with tobi
+> [once] [if tobi is at cove] [if you hold ash_tally] [unless rgTurtleBoard] Show Tobi the Ash's tally-board
+*Tobi turns the board over twice.*
+TOBI (delighted, and swims it out to the rocks where the turtle comes in). It floats. She likes something flat to sit on.
+(rgTurtleBoard) (Spend ash_tally from actor.)

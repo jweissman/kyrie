@@ -1,0 +1,42 @@
+---
+id: ridgerace
+title: The Ridge Race
+description: Thackrow, whose roofs touch from the tithe barn to the Minster, and the Ridgeway along them: a gable, a tanners' slope, a roof-garden of hives, a gap, a widow's attic and a bronze cock.
+---
+SITUATION road-scene at road
+ *The road comes up between hayricks to a town with no streets to speak of: the roofs run together over the lanes, thatch and tile and turf, and on them, small and far up, people are walking.*
+---
+SITUATION market-scene at market
+ *A square of cobbles under a sky of roofs. Ladders lean on every second wall. Above the Tilers' Arms a boy is asleep on a chimney with his boots in the air.*
+[unless raceOn] *Bunting hangs from gable to gable. Somebody is chalking the course on the cobbles, and somebody else is rubbing it out.*
+---
+SITUATION taproom-scene at taproom
+ *A low room of black beams. Tilers drink with their hats on, from habit.*
+---
+SITUATION yard-scene at minster_yard
+ *The Minster's tower stands over a yard of flat graves. Its spire comes to a point against the sky, and on the point, very small, sits a bronze cock.*
+---
+SITUATION kitchen-scene at kitchen
+ *A scrubbed kitchen with one chair set at the table and one against the wall. A geranium on the sill has been turned to face the room.*
+---
+SITUATION attic-scene at attic
+ *A long attic under the thatch, swept bare. Two dormers face each other down its length, one shuttered grey, one open on the Minster leads. A man's boots stand side by side on a beam.*
+---
+SITUATION gable-scene at tithe_gable
+ *The tithe barn's gable, steep as a book on a lectern, with a flagpole at its peak. From here the whole Ridgeway runs away across the roofs of Thackrow to the spire.*
+---
+SITUATION slope-pre1 at tanners_slope
+[unless raceOn] [when onSlope(onSlopeMark) == 1] [as sign] *Trestles are stacked at the slope's foot, and a bride's sister is pinning ribbons to the chimney: a wedding has booked the ridge-tiles for noon on Race Day, and the Ridge has never refused a wedding.*
+[unless raceOn] [when onSlope(onSlopeMark) == 2] [as sign] *The tanners' washing is going up chimney to chimney across the slope, on the one day of the year they will hang it in a runner's way. It is a point of honour.*
+[unless raceOn] [when onSlope(onSlopeMark) == 3] [as sign] *A goose-wife's flock is penned on the barn roof, loud, waiting to be driven home across the slope at about the hour of the Race, as every year it is not told not to be.*
+[unless raceOn] [when onSlope(onSlopeMark) == 4] [as sign] *A roof-mender's tar-pot steams by the chimney. The upper courses are to be done on Race Day morning, and have never once been done on any other.*
+ *A long slope of grey tile above the tanneries, warm underfoot, smelling of bark and old leather.*
+---
+SITUATION terrace-scene at bee_terrace
+ *Roofs here have been laid with turf, and the turf with thyme. Twelve straw hives stand in a row among the beans, humming to themselves.*
+---
+SITUATION leads-scene at minster_leads
+ *Sheets of lead, silver with age, round the foot of the spire. The wind is much stronger than it was below.*
+---
+SITUATION cock-scene at cock_top
+ *The spire's last yard. The bronze cock turns slowly on its spindle, and under it a cup is wired to the rail.*

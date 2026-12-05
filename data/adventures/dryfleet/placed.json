@@ -1,9 +1,13 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "folk.scene",
     "folk.kyr",
+    "fleet.scene",
     "fleet.kyr",
+    "return.scene",
     "return.kyr",
     "placed.kyr"
   ],

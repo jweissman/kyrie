@@ -1,0 +1,37 @@
+---
+id: raingourd
+title: The Rain-Gourd
+description: Lantana Cay at the end of the dry: Palla on its bay, Oyelle Marre's house on the hill, the long beach, the cane valley and the falls at its head.
+---
+// The sky is the island's own: the dry until the gourd is poured, then the rains (the page paints Palla by it).
+THING sky: the sky over Lantana, at waterfront is scenery
+HOT-SKY. A white sky, hot and still. Nothing has fallen out of it since the spring.
+RAIN-SKY. Rain, warm and straight down, on everything.
+---
+SITUATION headland-scene at headland
+ *From the rocks under the palm the whole bay lies open: green islands standing in clear water, and the sun on the sea.*
+[as sign] *A coaster lies at anchor off the point with her sails furled. She is waiting on the wind, and the wind comes with the rains.*
+---
+SITUATION waterfront-scene at waterfront
+ *White houses with thatched roofs stand along the shore on stilts and steps. Boats lie at the jetties, and nets hang drying between poles.*
+---
+SITUATION cove-scene at cove
+ *A little bay closed in by grey rock, the water so clear that the stones on the bottom seem to float.*
+---
+SITUATION hilltop-scene at hilltop
+ *A thatched house sits in the shade of a great tree on the brow of the hill, with a hammock slung on its porch and the whole bay below it.*
+---
+SITUATION beach-scene at beach
+ *The beach runs a mile along the bay under the trees, pale and empty, the small waves coming in sideways.*
+---
+SITUATION valley-scene at valley
+ *Long grass and a few palms on the floor of a green valley, with a stream going down through stones to the sea.*
+---
+SITUATION canepath-scene at canepath
+ *A path of beaten earth winds through cane higher than your head toward the hills. Ahead, a white thread hangs down a cliff.*
+---
+SITUATION pool-scene at pool
+ *The water comes down a cliff of mossed rock into a wide pool, with a noise you feel in your teeth and a cold breath of spray.*
+---
+THING falls: the falls, at pool is scenery
+RUNNING. The water comes over the lip of the cliff in one white rope. Behind it, at the side where the fern grows thickest, a dark ledge runs in under the fall.

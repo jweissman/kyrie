@@ -5,29 +5,11 @@ Module romance "The Rose of Orlane" {
   Relation rlCoinFound(group). Relation rlBridgeKept(group). Relation rlFought(group).
   Relation rlSwordGiven(group). Relation rlRopeDropped(group). Relation rlTallyBurnt(group).
   Kind rl_arda_sword "a sword off Saint Arda's bridge" like longsword described "A plain knight's sword, the blade dark from three hundred years in mortar. The cross-guard is worn smooth where pilgrims touched it going over.".
-
-  Observe rl_coin_hint at tower when dead(avarrax) and not rlCoinFound(party)
-    "With the dragon still, the pilgrim coin on the floor can be looked at. Most of it is gold. One disc is green.".
   Action rl_find_coin "Pick the green disc out of the pilgrim coin" at tower {
     Requires dead(avarrax) and not rlCoinFound(actor).
     Time 10 minutes.
     On success { Assert rlCoinFound(actor). Give count_coin to actor. }
     Result "Bronze, not gold, with eleven strokes on one face. Some pilgrim carried it up the hill as an offering, six hundred years after it was struck, and the dragon kept it with the rest because it was round.".
-  }
-  Observe rl_dragon_board at tower when befell(ash_count_begun) and not dead(avarrax)
-    "A grey board lies in the hoard, scorched black along one edge. Avarrax sees you look. 'They offered me a column,' it says. 'I asked what a column was worth, and they are still counting.'".
-
-  Observe rl_stripping at bridge when at(rl_sergeant, bridge)
-    "Grey-coated men work along the parapet with crowbars. A cart behind them holds a dozen swords prised out of the stone, with the mortar still on them.".
-  Person rl_sergeant "Armourer-Sergeant Wenna Galt" nowhere {
-    Role "an Ash armourer sent to take the iron of the Summermark, sword by sword". Ancestry human. Calling warrior. Level 4. Manner stoic. Carries battleaxe.
-    Arrives at bridge when befell(ash_count_begun) and not rlBridgeKept(party).
-    Greets "A broad woman with a smith's forearms checks each sword's edge before it goes in the cart. 'Arda laid them down,' she says. 'Nobody said they had to stay down.'".
-    Greets again "Galt drops another sword on the pile. 'Forty more. Then the gate-hinges.'".
-  }
-  Person rl_prisers "Galt's sword-prisers" nowhere {
-    Role "Ash levies with crowbars and short swords, set to strip the bridge". Ancestry human. Calling warrior. Level 2. Numbers 4. Temperament obedient. Uses go, assail. Plans 4 steps.
-    Arrives at bridge when befell(ash_count_begun) and not rlBridgeKept(party).
   }
   Initially Assert serves(rl_prisers, rl_sergeant).
   Action rl_fight "Stop Galt's men stripping the bridge" at bridge {
@@ -55,24 +37,5 @@ Module romance "The Rose of Orlane" {
     Time 1 minute.
     On success { Assert rlFought(actor). }
     Result "Galt reads the column and nods you over the bridge. Behind you a sword comes out of the parapet with a sound like a tooth.".
-  }
-  Observe rl_kept at bridge when rlBridgeKept(party)
-    "The parapet has gaps now, a sword's width each. Children put flowers in them.".
-  Observe rl_broken at rose_road when befell(ash_broken)
-    "Someone has carried the swords back from the hill in a hay-cart. They lean against the milestones, waiting for masons.".
-  Observe rl_triumph at bridge when befell(ash_triumphs)
-    "Nothing is left in the parapet but the shapes of the swords, cut in the stone where they lay.".
-
-  Topic rl_ri_maelin with maelin "Tell Maelin the company is sworn to the Rì" when befell(company_sworn_ri) and not rlSwordGiven(actor) once {
-    Says "Maelin goes down to the bridge with you and works one sword loose with her own hands. 'Arda said they were to be laid down,' she says. 'She did not say by whom they were to be picked up. Take it before the grey ones do.'".
-    On discuss { Assert rlSwordGiven(actor). Give rl_arda_sword to actor. }
-  }
-  Topic rl_ash_maelin with maelin "Tell Maelin the company is sworn to the Ash" when befell(company_sworn_ash) and not rlRopeDropped(actor) once {
-    Says "Maelin lets go of the bell-rope she has been holding for no reason all summer. 'Then there is nothing in this valley I need you for,' she says.".
-    On discuss { Assert rlRopeDropped(actor). Assert refusesService(maelin, actor). }
-  }
-  Topic rl_tally_prisoners with prisoners "Show the prisoners the Ash's tally-board" when prisonersFreed(party) and holding(actor, ash_tally) and not rlTallyBurnt(actor) once {
-    Says "The tallest of the three reads it twice. 'We came up here for treasure,' she says. 'This is a list of what people are worth.' The one with the burnt braid puts it in the fire she has been nursing since the undercroft.".
-    On discuss { Assert rlTallyBurnt(actor). Spend ash_tally from actor. }
   }
 }

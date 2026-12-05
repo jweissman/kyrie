@@ -1,0 +1,124 @@
+---
+id: stillhours
+title: The Still Hours
+---
+EVENT still_lamp once when holding(party, lantern)
+(Decrease toBeat(stillness) by 3.)
+---
+EVENT still_breath once when eddaTaught(party)
+(Decrease toBeat(stillness) by 3.)
+---
+CHAPTER ch_day: The Day of the Rising when watch(clock) >= 0 and within(party, haywad)
+*It is the morning of the thirty-first year. In Haywad the shutters are back and the chalk is out, and nobody has said the word, though everyone has been saying it since Tuesday.*
+---
+CHAPTER ch_rising: Nine o'Clock when watch(clock) >= 78 and within(party, haywad)
+*At nine the pewter on every shelf in Haywad begins to hum, and the ground ticks like a cooling stove. At the west end of the Way the tops of the trees lean east and do not come back.*
+---
+CHAPTER ch_heart: The Heart when heartCame(party) and within(party, haywad)
+*After one in the morning the trunks thin, and the oldest of the Sellow walks down the Way alone.*
+---
+CHAPTER ch_dawn: Morning when walkDone() and within(party, haywad)
+*The last of the trees go over the rise at six, with their roots held up behind them like skirts. The light comes in level down the whole length of the Way, and it is the first time in thirty-one years that anyone has seen the end of it.*
+---
+EVENT tibyl_to_step heard within haywad once when watch(clock) >= 70 and at(tibyl, stump)
+*Tibyl Sellow comes out of the Hollow with a bundle on her shoulder and sits on the step, which she has scrubbed, with her face to the wood.*
+(Retract at(tibyl, stump).) (tibyl to hollow_step)
+---
+SITUATION way-ambience at green
+[when risingOn() and not walkDone()] [as sign] *Down the lanes, the Way is a hillside going by, trunk after trunk, the length of the village.*
+---
+SITUATION notler-wait at notler_step
+[when watch(clock) >= 0 and watch(clock) < 78] [as ambience] *Dusk is some hours off. Edda has laid out a stool and a bucket of sand, and the chalk marks stop at the step as if they had been told.*
+[when fated(notler_step) and standsAt(notler_step)] *Wendle's door stands, with a long scrape down the lintel at the height of a trunk, and every flagstone on the step chalked and sound.*
+[when fated(notler_step) and scarredAt(notler_step)] *Wendle's door stands, and the roof does not: a bough has had the slates off in a long stripe, and the stool is kindling.*
+[when fated(notler_step) and lostAt(notler_step)] *There is no door. There is a step, and a rectangle of broken stone where the house was, trodden to the cellar. Somebody has chalked a number on the flags anyway.*
+---
+SITUATION fender-stood at fender_step
+[when fated(fender_step) and standsAt(fender_step)] *The bakehouse stands with its door on and its oven warm. The sand-bucket has been kicked over in the night. Somebody has crossed out STANDING on the sill, and written it again.*
+[when fated(fender_step) and scarredAt(fender_step)] *The bakehouse stands, with the chimney gone sideways and loaves on the step in the leaf-fall.*
+[when fated(fender_step) and lostAt(fender_step)] *The bakehouse is a heap of hot brick, and the oven is open to the sky. The loaves are all over the Way, quite whole, as if somebody had been throwing them.*
+---
+SITUATION hollow-stood at hollow_step
+[when fated(hollow_step) and standsAt(hollow_step)] *The Hollow is unmarked, and warm, and humming a little flat.*
+---
+EVENT fate_notler when watch(clock) >= 98 and not fated(notler_step)
+(Assert fated(notler_step).)
+---
+EVENT fate_fender when watch(clock) >= 104 and not fated(fender_step)
+(Assert fated(fender_step).)
+---
+EVENT fate_hollow when watch(clock) >= 116 and not fated(hollow_step)
+(Assert fated(hollow_step).)
+---
+EVENT pipet_freezes heard within haywad once when watch(clock) >= 92 and pipetStands(party) and not pipetSafe(party) and not pipetOut(party)
+*A boy is thirty paces out among the trees, arms spread, laughing. Sorel says one word, quite quietly, the word she had off him this afternoon.*
+SOREL (CONT'D). Stand.
+*He freezes in mid-laugh with one foot up, and the Sellow divides around him like a river round a post; for the length of a trunk his teeth are the whitest thing in the dark. Then he walks back along the cleared line, very slowly, as along a rope.*
+(pipetSafe)
+---
+EVENT pipet_bolts heard within haywad once when watch(clock) >= 92 and not pipetStands(party) and not pipetSafe(party) and not pipetOut(party) and not pipetHurt(party)
+*Pipet is not on the step. He is thirty paces into the Way with his arms spread, laughing, among legs of trees the width of carts. His mother is calling him, and he cannot hear her, because he has never heard anything so loud.*
+(pipetOut) (Retract at(pipet, fender_step).)
+---
+EVENT pipet_trodden heard within haywad when watch(clock) >= 100 and pipetOut(party)
+*Sorel Brank goes out after her son. Neither of them is stood in the door. The wood goes through them, the way it goes through anything that moves, with no malice at all. She brings him back by the collar, broken in the arm and talking. The bakehouse door is open on nobody.*
+(no longer pipetOut) (pipetHurt) (pipet to oven) (Set residentHold(fender_step) to 0.)
+---
+EVENT edda_arrives_in_time heard at hollow_step once when eddaGone(party) and not eddaThere(party) and not eddaLate(party) and watch(clock) >= eddaArrives() and (not resolved(party) or tibylStays(party))
+*A second figure comes out of the trees at the Hollow's step, grey with leaf-dust and out of breath, with a chalk behind her ear. Tibyl has been standing very straight for an hour. She goes down like a dropped sheet.*
+(edda to hollow_step) (eddaThere)
+---
+EVENT edda_arrives_late heard at hollow_step once when eddaGone(party) and not eddaThere(party) and not eddaLate(party) and watch(clock) >= eddaArrives() and resolved(party) and tibylGone(party)
+*Edda Wendle comes out of the trees to an empty step and a flattened place in the leaf-fall where something very large has been standing. She looks at it for some time. Then she sits on the step, with her back to the Hollow, and her face to the east.*
+(edda to hollow_step) (eddaLate)
+---
+EVENT edda_arrives_unseen when eddaGone(party) and not eddaThere(party) and not eddaLate(party) and watch(clock) >= eddaArrives() and (not resolved(party) or tibylStays(party))
+(edda to hollow_step) (eddaThere)
+---
+EVENT edda_late_unseen when eddaGone(party) and not eddaThere(party) and not eddaLate(party) and watch(clock) >= eddaArrives() and resolved(party) and tibylGone(party)
+(edda to hollow_step) (eddaLate)
+---
+THING leaner: the Leaner, at hollow_step hidden until heart_seen
+Wonder natural unique for aesthetic, spiritual "It is the height of a church tower and as slow as one. The bark is white with lichen, and the crown leans east, and always has. Halfway up, a branch as thick as a bridge has come down level with the doorstep, and lies there with its leaves quite still. It is a gangway.".
+WAITING. The Leaner waits in the Way, with all the patience of the largest thing you have ever stood next to.
+TOUCHED. The Leaner stands in the Way with its branch on the Hollow's step. Where you laid your palm the bark is warm, and has begun, very slowly, to hum.
+GONE. The Leaner has gone. Where it stood is a hollow in the ground, filled with white lichen and a little water.
+Tries listening.
+Change greet "Lay your palm on the Leaner's branch" from waiting to touched at hollow_step.
+---
+EVENT heart_comes heard within haywad once when watch(clock) >= 104 and not heartCame(party)
+*The knee-glow thickens. At the far end of the Way a tree comes out of the dark that is not like the others: white-barked, the height of a tower, leaning to the east like a man into a wind. The others make room for it. It does not hurry, and it does not go round the houses, because the houses are standing. It comes down the Way at a stroll and stops at the Hollow, and lays a branch the size of a bridge on the step, level, and is still.*
+(heartCame)
+---
+SCENE tibyl-puts with tibyl
+> [id tibyl_puts] [once] [when heartCame(party) and not resolved(party)] Ask Tibyl what she means to do
+TIBYL. Everyone has told me their mind.
+*She is standing very straight, with the bundle, and the branch lies on the step beside her like a gangway.*
+TIBYL. You have been all along the Way. Which way is it? Not what you would like. What would you do?
+(tibylAsked)
+---
+EVENT tibyl_stays_final heard at hollow_step once when watch(clock) >= 124 and heartCame(party) and tibylStays(party) and not resolved(party)
+*The Leaner waits an hour, and then another, as if it had all the time that has ever been, and then it lifts its branch off the step, a hand's breadth at a time, so as not to startle anyone. It goes on down the Way. The leaves it leaves behind are the first any person in Haywad has ever been given and not had to give back.*
+(resolved) (leaner is gone)
+---
+EVENT tibyl_both_final heard at hollow_step once when watch(clock) >= 124 and heartCame(party) and eddaThere(party) and not tibylStays(party) and not resolved(party)
+*At a quarter to five the Leaner shifts its leaves. Tibyl Sellow stands, and settles the bundle, and holds out her hand without looking round, and Edda Wendle, who has not held a hand since Orrin, takes it. They walk up the branch together, rather slowly, the way you walk up a gangway when you are afraid of falling off. The branch lifts. The Leaner goes on down the Way with two women in its crown, and one of them is still holding the chalk.*
+(resolved) (tibylGone) (eddaWent) (leaner is gone) (Retract at(tibyl, hollow_step).) (Retract at(edda, hollow_step).)
+---
+EVENT tibyl_alone_final heard at hollow_step once when watch(clock) >= 124 and heartCame(party) and not eddaThere(party) and not tibylStays(party) and not resolved(party)
+*At a quarter to five the Leaner shifts its leaves. Tibyl Sellow stands, and settles the bundle. She looks up the lane, at the green, at the one lit window; she gives the doorstep a last look, as one looks at a thing one has scrubbed. Then she walks up the branch with her chin up, humming, and does not look round, and the Leaner takes her away down the Way at the pace of a stroll.*
+(resolved) (tibylGone) (leaner is gone) (Retract at(tibyl, hollow_step).)
+---
+SITUATION porridge at hollow_step
+[if tibylGone] [unless eddaWent] [when walkDone()] [as sign] *A bowl of porridge stands on the Hollow's step, steaming a little, with a spoon in it. Nobody says who it is for.*
+---
+SITUATION chalk-left at notler_step
+[if eddaWent] [when walkDone()] [as sign] *The chalk is on the step, on the flag with 1 on it. Next to it, on the sill, a note: THREE DOORS. THE FIRST IS YOURS NOW. E.N.*
+[unless eddaGone] [when walkDone()] [as sign] *Edda Wendle is on her stool in the doorway, grey in the face, with the chalk in her fist. She is still holding it, as if it might go off.*
+---
+SCENE haber-fund with haber
+> [once] [when walkDone() and owed(party) > 0 and not paid(party)] Ask Haber about the Way-fund
+HABER (and counts it out). Edda left it with me, (beat) in case she was not about.
+*He looks at the coins.*
+HABER. She says it is for the ones who held.
+(Increase quantity(actor, gold) by owed(actor).) (paid)

@@ -19,7 +19,10 @@ export class RaisedActs {
     { act: string; need?: string } | undefined {
     const w = who.replace(/[()]/g, '');
     let m: RegExpExecArray | null;
-    if ((m = new RegExp(String.raw`^Increase quantity\(${w}, gold\) by (\d+)$`).exec(s))) { return { act: `(+${m[1]} gold)` }; }
+    // "N gold more", the reading gold alone has: "+N gold" reads as given (+N of a kind) too (OR-7834).
+    if ((m = new RegExp(String.raw`^Increase quantity\(${w}, gold\) by (\d+)$`).exec(s))) {
+      return { act: `(${m[1]} gold more)` };
+    }
     if ((m = new RegExp(String.raw`^Decrease quantity\(${w}, gold\) by (\d+)$`).exec(s))) {
       const need = `quantity(${w}, gold) >= ${m[1]}`;
       return required.includes(need) ? { act: `(-${m[1]} gold)`, need } : undefined;

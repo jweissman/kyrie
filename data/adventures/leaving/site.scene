@@ -1,0 +1,44 @@
+---
+id: leaving
+title: The Leaving Supper
+description: Haddle Cross, a crossroads town with four days of grain and sixty soldiers who will leave when their captain has eaten a supper she thinks is right: a kitchen, a camp, a widow's garden, a mill and an eel-weir, and one day.
+---
+THING long_table: the long table, at square
+BARE. Three trestles lean against the wall of the Bell and Barrow, waiting for the evening.
+LAID. Trestles stand end to end across the square under a cloth, with a chair at the head and sixty stools down the sides.
+---
+SITUATION road-scene at road
+ *The road from Pelham runs up to a gate in a low wall. Over the wall the smoke of sixty cooking fires goes straight up.*
+---
+SITUATION square-scene at square
+ *A market square with its stalls shut. A well, a cross, and the back of every house turned to the glebe.*
+[unless long_table is laid] [as ambience] *Two soldiers carry a barrel across the square and a townsman stands aside for them, a little too early.*
+---
+SITUATION kitchen-scene at kitchen
+ *A long hearth, a spit nobody has turned in a week, copper pans hung by size. Nine suppers' worth of scraped plates stand in a stack.*
+---
+SITUATION camp-scene at camp
+ *Tents in rows on the glebe, a drum-head set on a barrel, boots drying on the guy-ropes. The Captain's tent has no flag and the best fire.*
+[as ambience] *A boy practises one roll on a drum, again and again, and a corporal tells him to give it a rest.*
+---
+SITUATION garden-scene at garden
+ *A walled garden gone to seed. Sorrel stands waist-high among dead roses, and a thread of smoke comes from a chimney with no house under it but a lean-to.*
+---
+SITUATION mill-scene at mill
+ *The wheel is stopped. Six army horses stand in the mill-floor with their heads together, chewing something that is not hay.*
+---
+SITUATION weir-scene at weir
+ *A timber weir across the Haddle brook, and a smoke-house of black boards. Eels hang inside on rods, in rows, like a drawn curtain.*
+---
+SITUATION long-table-up at square
+[if long_table is laid] [as sign] *The table is laid. The Company is filing in and sitting down by tens, in order, without being asked.*
+---
+EVENT table_laid when within(party, town) and hour(clock) >= 17 and state(long_table, bare)
+*Soldiers carry the trestles out of the Bell and Barrow's yard and set them end to end across the square. Someone lights lamps along the cloth. It is five in the evening, and it is the tenth supper.*
+(long_table is laid)
+---
+EVENT company_sits when hour(clock) >= 17 and at(gannick, camp)
+(Retract at(gannick, camp).) (gannick to square) (Retract at(ostrey, camp).) (ostrey to square)
+---
+EVENT imke_walks when hour(clock) >= 17 and imkeComes(party) and not at(imke, square)
+(Retract at(imke, garden).) (imke to square)

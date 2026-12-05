@@ -1,0 +1,39 @@
+---
+id: romance
+title: The Rose of Orlane
+description: A green valley, a ruined abbey and the red dragon that keeps its bell, its prisoners and its book of spells.
+---
+SCENE seat-reflection with maelin
+> [id seat_reflection] [once] [if bellReturned] [if bookRead] Ask Maelin what the returned bell teaches a king
+*Maelin takes the bell-rope in one hand.*
+MAELIN (CONT'D). The living came down. The bell came after. That is an order worth remembering.
+*She unfolds a royal banner: STEEL FOR THE PROUD.*
+MAELIN. They ran out of cloth before the open hand, apparently.
+*She laughs without letting go of the rope.*
+MAELIN. I shall bring Arda's book to Dun Rì. If a prince wants to be rescued from a dragon, he can begin by noticing the prisoners.
+(learn seat_witness)
+---
+SITUATION rose-scene at rose_road
+[as fixture] *Wild roses have taken the milestones. Beyond them the high valley is green except for one black hill, where a roofless abbey holds a red glimmer even at noon.*
+---
+SITUATION bridge-scene at bridge
+[as fixture] *Every stone in the bridge's parapet bears the cut shape of a sword. Under the arch, the river runs red with iron from the hill.*
+---
+SITUATION gate-scene at abbey_gate
+[as fixture] *Saint Arda's stands open to the sky. Its bell is gone; in the tower, something enormous breathes among the rafters.*
+---
+PERSON maelin: Maelin Vale, at rose_road
+Role "the old keeper of Orlane's empty bell-rope". Ancestry human. Peaceable. Pronouns she.
+---
+SCENE maelin-dragon with maelin
+> [when not knows(party, dragon_tale)] Ask Maelin Vale about the red light on the hill
+MAELIN. Avarrax. It came at midsummer and carried our bell off in its claws. Since then it has taken every bright thing on the road. Three young fools climbed after the bell. I heard them singing under the hill yesterday, to tell us they lived.
+*She gives the ruined abbey one hard look.*
+MAELIN. Bring the living down. Bring the bell if fortune loves you.
+(learn dragon_tale)
+> [when knows(party, dragon_tale) and not knows(party, arda_mercy)] Ask Maelin what the swords on the bridge mean
+MAELIN. The knights came armed to take the valley. Arda made them lay every sword on the bridge before she opened the gate. Her words are cut under the arch: steel for the proud, the open hand for the bound. Remember the second half.
+(learn arda_mercy)
+---
+SITUATION bridge-words at bridge
+[unless you know arda_mercy] [as sign] *Under the bridge's arch, old letters wait just above the waterline.*

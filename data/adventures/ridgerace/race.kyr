@@ -1,10 +1,4 @@
 Module ridgerace "The Ridge Race" {
-  Observe hurdle_wedding at tanners_slope as sign when onSlope(onSlopeMark) == 1 and state(slope_block, choked) "A wedding has been laid out along the ridge-tiles: trestles, a fiddler, forty guests in their best, and a bride, who sees your number and waves a ladle. The whole slope is a reel.".
-  Observe hurdle_lines at tanners_slope as sign when onSlope(onSlopeMark) == 2 and state(slope_block, choked) "The tanners have strung their washing from chimney to chimney across the slope: hides, aprons, stiff leather breeches, a hundred lines at the height of a runner's neck.".
-  Observe hurdle_geese at tanners_slope as sign when onSlope(onSlopeMark) == 3 and state(slope_block, choked) "A goose-wife is driving her flock home across the slope. Forty geese, on slates, with opinions. The goose-wife shrugs: the Race has never once been announced to the geese.".
-  Observe hurdle_tar at tanners_slope as sign when onSlope(onSlopeMark) == 4 and state(slope_block, choked) "The roof-menders have tarred the slope's upper courses that morning, and gone to dinner. It shines like a seal's back, and a pigeon is stuck by the feet in the middle of it.".
-  Observe slope_cleared at tanners_slope when state(slope_block, clear) and raceOn(party) "Behind you the slope is quiet again.".
-
   Action reel_through(actor: group, site: place) "Join the wedding's reel and dance through to the far side" at tanners_slope {
     Requires able(actor) and at(actor, site) and onSlope(onSlopeMark) == 1 and state(slope_block, choked).
     Time 20 minutes.
@@ -43,24 +37,6 @@ Module ridgerace "The Ridge Race" {
     On success { Assert state(slope_block, clear). }
     Result "A gutter-lead the width of two feet runs round the slope's lower edge, with the tannery yard sixty feet under it. It is safe, in the sense that it is long.".
   }
-
-  Rule hives_rouse when raceOn(party) and state(hives, calm) { Assert state(hives, roused). }
-  Rule hives_sting when raceOn(party) and at(party, bee_terrace) and state(hives, roused) once
-    says "The Race has woken the hives. They come off the beans in a brown sheet, and you are in it." {
-    Assert strikes(bee_sting, party).
-  }
-
-  Rule wickes_to_gable when watch(clock) >= 160 and not raceOn(party) { Assert at(wickes, tithe_gable). }
-  Rule flag when watch(clock) >= 168 and not raceOn(party) {
-    Assert raceOn(party). Assert state(slope_block, choked).
-    If entered(party) and at(party, tithe_gable), Assert running(party).
-  }
-  Observe flag_runners at tithe_gable as sign when running(party) and not raceWon(party) and watch(clock) < 175 "The flag comes down. Down the barn ridge the other runners go like spilled shot; you are among them.".
-  Observe flag_late at tithe_gable as sign when raceOn(party) and not running(party) and not raceWon(party) "The flag has fallen. The runners are gone over the ridge, and somebody has left a hat. You are not in the Race: you are only on the roof.".
-  Rule fenn_off when raceOn(party) and not fennStarted(party) and at(fenn, ?p) { Retract at(fenn, ?p). Assert fennStarted(party). }
-  Rule fenn_stalls when raceOn(party) and fennStarted(party) and not hollinOpen(party) and not fennHelped(party)
-    and watch(clock) >= 171 and not fennWon(party) and not raceWon(party) once { Assert at(fenn, bee_terrace). }
-  Observe fenn_at_gap at bee_terrace as sign when at(fenn, bee_terrace) and not fennHelped(party) "At the Gap's edge a big man in a tiler's apron stands with his toes over the drop and his eyes on the far lead. He is not moving. A pigeon walks across the gap on the plank and looks back at him.".
   Action fenn_over(actor: group, site: place) "Talk Fenn over the Gap, a hand on his belt" {
     Speaker fenn.
     Requires able(actor) and at(actor, site) and at(fenn, site) and raceOn(party) and not fennHelped(actor).
@@ -70,26 +46,7 @@ Module ridgerace "The Ridge Race" {
     Result "'Eyes on me,' you say. 'Not on it.' He looks at you. You count his steps aloud, like a child's, and at the seventh he is across and the eighth he is running, forty feet over a street, with a laugh coming out of him that sounds like something unlocked. He does not say thank you. He says, 'Go on, then,' and he is gone over the lead.".
     Otherwise "He does not hear you. You say it again, and he does not hear that either, and the minutes go by on the roofs like pigeons.".
   }
-
-  Rule grounded_foot when raceOn(party) and running(party) and at(party, minster_yard) and not grounded(party)
-    says "Mother Wickes's voice comes down from somewhere above, thin and carrying: 'That is a pedestrian.'" {
-    Assert grounded(party).
-  }
-  Observe foot_known at market when grounded(party) "Someone has chalked a small boot on the cobbles by the ladder, and crossed it out.".
-
   Observe fenn_near within ridge as sign when running(party) and not raceWon(party) and not fennWon(party) and watch(clock) >= fennAt(onSlopeMark) - 3 "Ahead, on the Minster leads, a big figure in a tiler's apron is going up the spire as if it were stairs.".
-  Rule fenn_arrives when raceOn(party) and watch(clock) >= fennAt(onSlopeMark) and not raceWon(party) and not fennWon(party) {
-    Assert fennWon(party).
-    If fennHelped(party), Assert state(shutter, open).
-  }
-  Rule company_wins when running(party) and at(party, cock_top) and not grounded(party) and not fennWon(party) and not raceWon(party)
-    says "Your hand closes on the bronze before you have decided to put it there. The cock turns under it, once. Below, in the street, a great many people have stopped doing whatever it was. And somehow, perched on the rail with her flag across her knees and an apple, is Mother Wickes." {
-    Assert raceWon(party). Assert at(wickes, cock_top).
-  }
-  Rule cheat_cock when grounded(party) and at(party, cock_top) and not raceWon(party) and not fennWon(party)
-    says "There is no one at the top but the cock. Far down in the street the crowd is still looking at the leads for a runner who is already here." {
-  }
-
   Topic wish_pip with wickes "Ask that any child of Thackrow who can climb may run the Ridge" when raceWon(party) and at(wickes, cock_top) once {
     Grave "The Wish is asked once, and the town has never said no.".
     Says "Mother Wickes spits out an apple pip, and for once she has nothing to say about it. 'The town has been asked,' she says at last. 'I shall tell it. You will want to peer down for the answer.'".
@@ -115,7 +72,6 @@ Module ridgerace "The Ridge Race" {
     Says "'Nothing,' says Mother Wickes, and for a moment the old face is entirely blank. Then it creases. 'Nobody has asked for nothing since the sappers. Hold the rail.'".
     On discuss { Assert wishCup(actor). }
   }
-
   Ending e_pip "A Cellar-Born Runner" when wishPip(party) "Next spring a girl with soot to the elbows is on the tithe barn gable at noon with a number nailed to her back, and nobody on the market steps says a word. She does not win. She finishes fourth, and comes down the sweeps' ladder trailing a goose. Mother Wickes puts a chalk mark by her name, and by the name next to hers, and the one after that.".
   Ending e_door "The Ridge Goes Through" when wishDoor(party) "The town goes to Dorcas Hollin's door in its hats, and a boy is sent to say the right thing. What she says in reply is not recorded. By evening the dormers are open and the kettle is on, and the Ridge goes through her house again: runners in at the garden, tea in the kitchen, out by the leads. She puts Abel's boots on the sill, side by side, facing the wind.".
   Ending e_cup "The Cup Goes Round" when wishCup(party) "The Cup goes round the roofs that night, passed hand to hand from gable to gable: through the tanners' slope and the bee-wife's thyme, along the leads, and last over the sill of a house with a grey shutter, where it is held for a little and passed on. Somebody is playing a fiddle. Thackrow, for one evening, is entirely roof, and nobody puts a foot in the street.".
@@ -125,9 +81,6 @@ Module ridgerace "The Ridge Race" {
   Ending e_fenn_helped "What Fenn Asked" over e_fenn when fennWon(party) and fennHelped(party) "Fenn Peverel touches the cock a breath before you, and the town roars its sixth. Asked what he wants, he is a long time answering. 'A threshold,' he says. 'Dorcas Hollin's. I have run round it five times.' The town goes quiet, and then goes in a body to a house with a grey shutter, and Fenn goes in front with his hat in his hands. You are not asked what you wanted. Mother Wickes hands you the Cup anyway, for the last six yards, and says nothing about it.".
   Ending e_fenn_door "Fenn Goes Through" over e_fenn when fennWon(party) and hollinOpen(party) "Fenn Peverel comes in through Dorcas Hollin's attic at a run, and out the far dormer without breaking stride, and takes the spire like stairs. His sixth win. Asked what he wants of the town, he says nothing at all: he climbs down and goes back to the house with the geranium, where somebody has set a second chair at the table.".
   Ending e_fenn "Six" when fennWon(party) "Fenn Peverel touches the cock first, round by the stacks and across the Gap that nobody else could stand to watch. His sixth win. He asks the town for a barrel of ale, and does not drink it. By dusk he is back on the Tilers' bench, turning a cup, and the shutter at the end of the roof-garden is still grey.".
-
-  Rule picked_catch when state(shutter, open) and not hollinOpen(party) and not wishDoor(party) and not forced(party) { Assert forced(party). }
-  Observe attic_below at attic when not hollinOpen(party) and not wishDoor(party) "Somewhere below, a chair scrapes back from a table, and does not move again.".
   Milestone ms_door "Fenn Peverel is brought in at the door" worth 50 when hollinOpen(party).
   Milestone ms_flue "Pip shows you the Picketts' flue" worth 25 when knows(party, flue_known).
   Milestone ms_cock "The cock is touched" worth 50 when raceWon(party).

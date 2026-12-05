@@ -1,0 +1,18 @@
+---
+id: leaving
+title: The Leaving Supper
+---
+THING pot: the pot, at kitchen is scenery
+EMPTY. A big iron pot hangs on the crane over a low fire, scoured and empty.
+SIMMERING. The pot sits at the back of the hearth, off the boil, thick and slow.
+---
+SITUATION pot-grain-1 at kitchen
+[when grainIn(party) == 1] [as sign] *In the pot: barley.*
+[when grainIn(party) == 2] [as sign] *In the pot: white flour.*
+[when fishIn(party) == 1] [as sign] *In the pot: smoked eel.*
+[when fishIn(party) == 2] [as sign] *In the pot: fresh trout.*
+[when greenIn(party) == 1] [as sign] *In the pot: sorrel.*
+[when greenIn(party) == 2] [as sign] *In the pot: nettles.*
+[when saltIn(party) == 1] [as sign] *In the pot: grey fen-salt.*
+[when saltIn(party) == 2] [as sign] *In the pot: white salt.*
+[when ashIn(party) == 1] [as sign] *In the pot: hearth ash.*

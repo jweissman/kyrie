@@ -1,0 +1,50 @@
+---
+id: goingbank
+title: The Going Bank
+---
+THING walkway: the walk across the gap, on span_east
+PLANKS. Lashed poles carry the walk across the gap, a hand's breadth between them, with the guide-rope beside.
+LINE (dangerous). The poles are gone. A single rope runs across the gap at foot height, and a second at the hip, and the wind sings in both.
+ROPED. A hand-line has been laid along the guide-rope, knotted every pace. Even a child could cross it, slowly.
+PARTED (blocking). The Plait is parted. The east stub swings loose over the drop, and the east bank is a long way off.
+Change rig "Rig a hand-line along the guide-rope" from line to roped needing rope.
+Hurts with gb_fall when line then line.
+---
+EVENT line_roped when state(walkway, roped)
+(lineRoped)
+---
+EVENT poles_go when day(clock) >= 2 and hour(clock) >= 6 and state(walkway, planks)
+*In the night the wind has taken the poles. Nine paces were a plank walk. Thirty are a rope.*
+(walkway is line)
+---
+EVENT plait_parts when day(clock) >= 4 and hour(clock) >= 6 and not state(walkway, parted)
+*At first light the Plait parts, not with a snap but with a long sigh, strand after strand, like a plait being undone by a patient hand. Then the east bank is a little further off than anyone had measured.*
+(walkway is parted) (dawnCame)
+---
+// ── Varnish's pins ─────────────────────────────────────────────────────────────────────────────────────────────
+THING pin_iron: Varnish's nine iron pins, nowhere
+Tries looking.
+UNSET. Nine iron pins lie bundled by the shelf's edge, each as long as a man.
+STAKED. Nine iron pins stand in the Ketter shelf at the cliff's edge, chained back across the Gape. The chains hum.
+PULLED. Nine iron pins lie scattered in the grass, drawn and bent.
+Change pull "Wrench the pins out of the shelf" from staked to pulled needing crowbar or brawn.
+---
+EVENT varnish_crosses when day(clock) >= 2 and hour(clock) >= 12 and at(varnish, taproom) and not at(varnish, landing)
+*Varnish takes his crate over the line at noon, with a boy of the Lip carrying the other end. By the time you see them they are small, and then they are on the Ketter shelf.*
+(varnish to landing) (pin_iron to landing)
+---
+EVENT pins_driven when day(clock) >= 3 and hour(clock) >= 18 and state(pin_iron, unset) and not pinsDown(party) and at(pin_iron, landing)
+*At the hour of the wedding, on the east shelf, a hammer begins. Nine times it strikes the first pin. Under all of Ketter something draws a long breath, and does not let it out.*
+(pin_iron is staked)
+---
+EVENT pins_pulled when state(pin_iron, pulled) and not pinsDown(party)
+*As the last pin comes out the bank lurches, once, the width of a hand, and every roof in Ketter shifts on its beams. Then it goes on, as if nothing had been done to it.*
+(pinsDown)
+---
+// ── The Knotting ───────────────────────────────────────────────────────────────────────────────────────────────
+EVENT knotting_gathers when day(clock) == 3 and hour(clock) >= 18 and not gathered(party)
+*At dusk both villages come out along the Plait, the Lip from the west, Ketter from the east, and meet at the end of what each has. Between them are thirty paces of wind and a single rope. A girl with a green cord runs out along it with her arms spread, and the people on both banks sing.*
+(gathered) (tamsy to join) (fell to join) (osbel to join) (sabra to join) (pipit to join)
+---
+SITUATION knotting-scene at join
+[if gathered] [unless dawnCame] *A hundred people on the span in their best, and the rest on the banks. Tamsy Hendry stands at the middle with Fell Anstey. Sabra Yarrow holds one end of the green cord and Osbel Hendry the other. Every voice on the Plait is singing a little off the note, as it does when the song is the only floor.*

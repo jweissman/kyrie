@@ -1,10 +1,15 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "foundry.scene",
     "foundry.kyr",
+    "people.scene",
     "people.kyr",
+    "night.scene",
     "night.kyr",
+    "count.scene",
     "count.kyr",
     "placed.kyr"
   ],

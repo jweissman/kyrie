@@ -1,0 +1,45 @@
+---
+id: eelbell
+title: The Eel Bell
+---
+SITUATION el-coin-hint at gate_foot
+[unless elCoinFound] *Below the old tide-line on the Warden's tower, one stone has a new edge of green bronze. The gate has not closed in forty years.*
+---
+SITUATION el-ii-road at road
+[when befell(ash_count_begun)] *A grey board stands at the sea-bank's crown. Beneath the tide marks, its clerk has chalked every boat and every hand that once went out to ring a bell.*
+[when befell(ash_broken)] *The board has gone from the bank. The sea has left its own line there, green and uneven.*
+[when befell(ash_triumphs)] *A grey board is fixed to the Warden's gate. On the water side, a clerk counts the boats before they leave.*
+---
+PERSON el_factor: Captain Sallow Brice, nowhere
+Role "an Ash fence's collector for Quillet's charcoal". Ancestry human. Calling thief. Level 4. Manner stoic.
+Carries dagger. Arrives at clearing when befell(ash_count_begun) and not elSmokeTurn(party).
+*Captain Sallow Brice has set a scale beside Wickens's clamp. 'Charcoal is a countable thing,' she says. 'So are the hands that made it.'*
+AGAIN:
+*Brice tests the wind with a wet finger, then marks another line on her slate.*
+---
+PERSON el_levy: Brice's weigh-men, nowhere
+Role "Ash collectors sent for the charcoal ridge". Ancestry human. Calling warrior. Level 2. Numbers 4.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at clearing when befell(ash_count_begun) and not elSmokeTurn(party).
+Warns "Four grey-clad men stand by the sacks with short spears. One has taken Wickens's spade.".
+---
+SITUATION el-smoke-gone at clearing
+[if elSmokeTurn] *Wickens has put his spade back by the clamp. Its handle bears a fresh grey thumbprint.*
+---
+SCENE el-ri-dyce with dyce
+> [once] [if dyce is at gate_foot] [unless elRiGift] [when befell(company_sworn_ri)] Tell Dyce the company is sworn to the Rì
+*Dyce gives you eight links of the old sea-gate chain.*
+ANSGAR. The Rì will need iron more than another prayer.
+(elRiGift) (+1 eb_chain)
+> [once] [if dyce is at gate_foot] [unless elAshWarden] [when befell(company_sworn_ash)] Tell Dyce the company is sworn to the Ash
+*Dyce looks at the empty bell-frame.*
+ANSGAR (CONT'D). I am the Warden of this gate. I am not a Warden for that board.
+*He puts the windlass key in his pocket.*
+(elAshWarden) (Retract ringer(dyce).)
+---
+SCENE el-board-wickens with wickens
+> [once] [if wickens is at clearing] [if you hold ash_tally] [unless elBoardFed] Show Wickens the Ash's tally-board
+*Wickens takes the slate and lays it under the clamp's worst vent.*
+COLL. A board is good for one thing.
+*The fire eats the twelfth column first.*
+(elBoardFed) (Spend ash_tally from actor.)

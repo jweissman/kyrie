@@ -1,0 +1,153 @@
+---
+id: ridgerace
+title: The Ridge Race
+---
+PERSON wickes: Mother Wickes, at market
+Role "the Ridge's flag-keeper, who has dropped the flag at forty Races and won three". Ancestry human.
+Pronouns she. Peaceable. Manner acerbic.
+*A very small, very old woman sits on the market steps with a flag across her knees, eating an apple with six teeth.*
+MOTHER (she says). You are staring at the roofs. Everybody does, at the start. Then they ask the price of a ladder.
+AGAIN:
+MOTHER WICKES. Still here. So are the roofs.
+---
+SCENE wickes-law with wickes
+> [once] Ask Mother Wickes how the Race is run
+*'Noon on the second morning of the fair. Gable to cock, over the Gap,' says Mother Wickes, counting on the apple. 'Roofs only. Put a foot in the street and you are a pedestrian. I will say so aloud.' She bites. 'Whoever touches the cock wins a Wish. The town grants it. Nobody has yet asked a hard one.'*
+(learn ridge_law)
+> [once] Ask Mother Wickes about the cock on the spire
+MOTHER WICKES. It was an eagle. It stood on a pole before a cohort that marched up the Fells to be counted. They did not march home. Their sappers came down off the hill after and roofed a barn. They bent the eagle into a cock in the second winter. A cock has to be home by morning.
+*She shrugs.*
+MOTHER. That is told. The bronze is true.
+(learn eagle_told)
+> [once] [unless entered] [when not raceOn(party) and quantity(actor, gold) >= 2] Give your name for the Race, and two coin for the flag-fund
+*She writes it on the flagstaff with a nail.*
+MOTHER (CONT'D). There. Roof-born runners go free, and you are not, so it is two coin. Be at the barn gable before noon. I am past waiting.
+(Decrease quantity(actor, gold) by 2.) (entered)
+> [once] [when knows(party, window_known)] Ask Mother Wickes whose house the shuttered attic is
+*Mother Wickes stops eating.*
+MOTHER (CONT'D). Dorcas Hollin's. Her husband was Abel, who kept those hives and ran the Ridge nine times. Nine years back a boy's slate went on the slope, and Abel went back for him. He caught the boy by the collar and set him on the ridge-tile. The slate under Abel's own foot had been waiting.
+*She turns the apple.*
+MOTHER. The boy won that Race. Dorcas shut the shutter that evening. The course has gone round her since, by the Gap. The Gap was meant for goats.
+(learn abel_known)
+---
+PERSON pip: Pip Pickett, at market
+Role "a chimney-sweep's apprentice of twelve, who is not old enough to run". Ancestry human. Pronouns she.
+Peaceable. Manner cheerful.
+*A sooty girl drops off a ladder and lands in front of you.*
+PIP (she says). You are entering. Nobody comes to Thackrow this week for anything else. I am Pip. I have been up every flue in town. I am twelve, so I may not run. I may only tell.
+AGAIN:
+PIP (pleased). You are not dead.
+---
+SCENE pip-fenn with pip
+> [once] Ask Pip who is favoured to win
+PIP (CONT'D). Fenn Peverel. Five times. He is a tiler and as handsome as a roof.
+*Pip drops her voice.*
+PIP. But he goes round the Gap by the stacks now, like a cat round a wet floor. Last year he stopped dead on the edge and a pigeon walked past him. Nobody saw it. They all watched the cock.
+(learn fenn_known)
+> [once] [when not knows(party, flue_known) and quantity(actor, gold) >= 2] Pay Pip two coin to show you the way under the tanners' slope
+PIP (holding out a palm black to the wrist). Third stack from the barn. It was my gran's flue. At the bend you take your elbows off. It comes out under the bees. Nobody does it twice.
+(Decrease quantity(actor, gold) by 2.) (learn flue_known)
+> [once] Ask Pip why she minds so much who wins
+PIP. Because the winner may ask the town for one thing. The Ridge runs roof-born only, and I was born in a cellar.
+*She sits on the ladder foot.*
+PIP. I am not saying what you should ask. I have a good head for heights. A cellar is a big thing to be born in.
+(learn pip_cellar)
+---
+PERSON fenn: Fenn Peverel, at taproom
+Role "five times winner of the Ridge Race". Ancestry human. Pronouns he. Peaceable. Manner proud.
+*A big handsome tiler sits with his boots on the bench, turning a cup he has not drunk from. 'Yes,' he says to the room, before you speak, 'I am Fenn. Yes, five. No, I do not sign anything.'*
+AGAIN:
+FENN (and turns the cup the other way). Well?
+---
+SCENE fenn-race with fenn
+> [once] Ask Fenn how he means to run the Ridge
+FENN. Fast. Left foot on the slates, the other foot in front of it. Never down: it is a roof, and you know what is under it. Never up: it is the sky, and it will wait.
+*He drinks nothing.*
+FENN. Talk to nobody on the course. It slows you.
+(learn fenn_rule)
+> [once] [when knows(party, fenn_known)] Ask Fenn why he goes round the Gap
+*The cup stops.*
+FENN. I have never, (beat) gone round.
+*Then he sets it down with care.*
+FENN. Abel Hollin held me by the collar for the length of a short prayer. Then he held nothing. I never face her windows. I never go through. It is a long way round the Gap by the stacks.
+*He meets your eye at last.*
+FENN. Who told you?
+*Nobody, you say. You watched him instead of the cock. He nods slowly, as at a fair price.*
+(fennOpened)
+> [once] [when fennOpened(party) and hollinWants(party) and not hollinOpen(party)] Tell Fenn that Dorcas Hollin would like to have been asked, and that you will walk him there
+*Fenn puts on his hat, and takes it off, and puts it on.*
+FENN. Five Races. And I never once said it to her face.
+*He stands.*
+FENN. Walk me there before I lose my nerve.
+(Assert acceptsEscort(fenn, actor).)
+---
+PERSON dorcas: Dorcas Hollin, at kitchen
+Role "a widow, who has kept her house shut to the Ridge for nine years". Ancestry human. Pronouns she.
+Peaceable. Manner grim.
+Greets again "'I heard the catch go,' says Dorcas. 'I have a pair of ears, and a roof I could have been asked about.'" when forced(party).
+*A woman of sixty stands at the table with her sleeves rolled, pulling a fowl. She does not stop.*
+DORCAS HOLLIN. If it is about the shutter, no. The bees are Jessamy Brisk's now, and hers to answer for. For anything else, take the chair by the wall.
+AGAIN:
+DORCAS (not unkindly). You again. The chair is still there.
+---
+SCENE dorcas-shutter with dorcas
+> [once] [when knows(party, abel_known)] Ask Mistress Hollin about the shutter on her attic
+DORCAS. Two hundred years the Ridge has gone over this roof. Every Race. My husband left the dormers open so a runner could go through out of the wind. He sat them down with tea and sent them on. It was a thoroughfare.
+*She puts down the fowl.*
+DORCAS. The boy he caught has run past my roof five times since without raising his eyes. I do not want the Race. I would like to have been asked.
+(hollinWants)
+> [once] [when been(party, attic)] Ask Mistress Hollin about the boots in the attic
+DORCAS (CONT'D). Abel's. I put them there the week after, side by side, so that he could find them. It was the only sensible thing I did that month.
+(learn abel_boots)
+---
+PERSON jessamy: Jessamy Brisk, at bee_terrace
+Role "a bee-wife, who keeps the twelve hives on the roof-garden". Ancestry halfling. Pronouns she. Peaceable.
+Manner jovial.
+*A round woman in a veil sits in the beans with her feet up on a hive.*
+JESSAMY (she says). Mind the bees. They mind everybody. Honey-cake? There is a sill of them. Take two, or you will be sick on the Gap.
+AGAIN:
+JESSAMY (disappointed). Still not stung?
+---
+SCENE jessamy-cake with jessamy
+> [once] [unless cakeTaken] Take a honey-cake
+*It is heavy and dark and tastes of thyme. Jessamy watches you finish it and nods as though you had passed a test.*
+(cakeTaken) (Increase quantity(actor, rations) by 1.)
+> [once] [unless you hold smoke_kind] [when quantity(actor, gold) >= 2] Buy a smoke-pot for two coin
+JESSAMY. On Race noon they come up like pepper. Runners shout, and the bees take it to heart. Light this and walk the row slowly. Say nothing rude.
+*She presses a clay pot of smouldering rag into your palm.*
+(Decrease quantity(actor, gold) by 2.) (+1 smoke_kind)
+> [once] [when knows(party, window_known)] Ask Jessamy whose grey shutter that is
+JESSAMY (CONT'D). Dorcas's. Abel's bees are mine now. I take her a comb at each new moon, and she thanks the latch.
+*Jessamy fans the smoke from her face.*
+JESSAMY. Nine years. Her roof had a Ridge through it once. It is quiet now. I do not like it.
+(learn comb_monthly)
+---
+THING gap: the Gap, on gap_way
+WIDE (dangerous). The roofs part for the width of a lane, forty feet above the street. A plank has been left across it by someone who knew it was a joke.
+Hurts with gap_leap when wide then wide.
+---
+THING hives: the hives, at bee_terrace
+CALM. Twelve straw hives hum in a row. They are dozing.
+SMOKED. The hives drone low and sleepy, wreathed in thyme smoke.
+ROUSED. The hives have woken. The air over the row is full of angry brown thread.
+Change smoke_early "Walk the row with the smoke-pot, before the flag" from calm to smoked needing smoke_kind.
+Change smoke_late "Walk the roused row with the smoke-pot" from roused to smoked needing smoke_kind.
+---
+THING shutter: Mistress Hollin's attic shutter, on attic_window
+SHUT (blocking). A grey shutter is barred across the window of the house at the garden's end.
+OPEN. The grey shutter stands wide, and a long attic runs through the house to a dormer on the far side.
+Change pick "Pick the catch of the attic shutter" from shut to open needing lockwork.
+---
+THING slope_block: the tanners' slope, on slope_way
+CHOKED (blocking). Something stands in the way across the slope.
+CLEAR. The tiles lie bare and warm.
+---
+THING cock: the bronze cock, at cock_top
+TURNING. The cock turns on its spindle, bronze gone green, with an eagle's heavy shoulders still showing in its wings.
+---
+SCENE seat-reflection with wickes
+> [id seat_reflection] [once] [if you know eagle_told] Ask Mother Wickes what the Ridge teaches a king
+MOTHER WICKES. Count your runners before the flag. An eagle went up the Fells to be counted. It came back a cock.
+*She bites the apple.*
+MOTHER. Tell Dun Rì the flag-keeper said so.
+(learn seat_witness)

@@ -1,0 +1,34 @@
+---
+id: romance
+title: The Rose of Orlane
+---
+SITUATION nave-scene at nave
+[as fixture] *Grass grows between the paving stones. The saints along the walls have lost their faces to claw-marks, except Arda, whose stone hands are open.*
+---
+SITUATION undercroft-scene at undercroft
+[as fixture] *The undercroft is cool, close and full of the smell of roses. Three prisoners watch from behind an iron screen.*
+---
+SITUATION tower-scene at tower
+[as fixture] *Half a tower remains. On its open floor lies the wealth of a dozen little adventures: cups, crowns, pilgrim coin and the bronze bell of Orlane.*
+---
+PERSON prisoners: the three prisoners, at undercroft
+Role "three treasure-seekers, hungry and ash-streaked, still wearing their empty sword-belts". Ancestry human.
+Numbers 3. Peaceable.
+---
+THING iron_screen: the iron screen, on stair_below
+BARRED (blocking). An iron screen bars the stair. Its lock has no keyhole; two stone hands project from the wall beside it, one closed and one open.
+OPEN. The iron screen stands open on a hinge hidden in the stone.
+---
+SCENE prisoners-story with prisoners
+> [when not prisonersFreed(party)] Ask the prisoners how they came here
+*'Treasure,' says the tallest, with a rueful dignity. 'We thought the old stories meant coin. They did. They neglected to mean dragon.' A smaller prisoner points upward. 'The book is real too. Blue leather, silver corners. Avarrax cannot open it. We heard it trying.'*
+(learn book_above)
+> [if iron_screen is open] [when not prisonersFreed(party)] Lead the prisoners out of the undercroft
+*They come through one at a time. The last, a young woman with a burnt braid, turns back to the cell and bows. 'We came hunting treasure,' she says. 'It is good to know what we found.'*
+(Assert prisonersFreed(party).)
+---
+EVENT prisoners_leave when prisonersFreed(party) and at(prisoners, undercroft)
+(Retract at(prisoners, undercroft).) (prisoners to rose_road)
+---
+EVENT book_learned when fireRead(party) and rainRead(party) and not bookRead(party)
+(bookRead)

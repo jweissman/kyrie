@@ -1,8 +1,11 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "folk.scene",
     "folk.kyr",
+    "race.scene",
     "race.kyr",
     "placed.kyr"
   ],

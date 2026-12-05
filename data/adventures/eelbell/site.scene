@@ -1,0 +1,46 @@
+---
+id: eelbell
+title: The Eel Bell
+description: Quillet on the Iscoed sea-bank: a staithe, a church green with a founding-pit, the weirs, the Warden's gate, and three days before the Silver Run.
+---
+SITUATION road-scene at road
+ *The road is the top of the sea-bank, grass-grown, with the washes on one hand, flat and shining to the edge of the sky, and the sea on the other, which is higher.*
+[when not been(party, staithe)] [as sign] *A little way along, a church tower stands with no bell in its louvres, and beyond it the roofs of Quillet, each with a smoke-hole and an eel-net hung to dry.*
+---
+SITUATION staithe-scene at staithe
+ *Eel-boats lie hauled on the hard in rows, black and flat as shoes. Nets hang from every rail, and the whole staithe smells of smoke and mud and something sweet.*
+[as ambience] *Above the roofs the louvres of the church tower are empty. Nobody looks up at them; everybody has learned not to.*
+---
+SITUATION green-scene at green
+ *The green in front of the bell-less church has been dug into a pit as deep as a man, and a mound of loam stands over it, heaped with goat-hair and horse-dung and old sacking.*
+---
+SITUATION taproom-scene at taproom
+ *A low room under smoked rafters, with wooden plates racked on the wall and, on the dresser, a gap where the pewter was.*
+---
+SITUATION cottage-scene at cottage
+ *One room, scrubbed. A man's boots stand by the hearth, greased, as if he were due.*
+---
+SITUATION weirs-scene at weirs
+ *Hurdles of withy run out across the channel in a long V, and in the narrow of it the eel-traps lie stacked like lobster-pots. The water is black and perfectly still.*
+[as ambience] *A boy is mending a trap with his teeth and a knife, looking at the sky.*
+---
+SITUATION old-mouth-scene at old_mouth
+ *A sheet of seawater stands upright between two chalked posts, as if the tide had learned to be a wall. Eels pass through it silver-side first. On the dry side is a low stone mouth, cut with a bell-shaped arch, and a withy stake older than any map in Quillet.*
+---
+SITUATION clearing-scene at clearing
+ *A mound of turf as big as a cottage smokes quietly on the ridge. It is a clamp: charcoal, under turf, burning without flame, and a man sits by it with a stool and a blanket.*
+---
+SITUATION gate-scene at gate_foot
+ *The Water-Wardens' sea-gate stands in the bank, two great leaves of black oak that have not met in forty years, with the tide-line green up the posts. A squat tower rises beside it, and a lean-to at its foot with a stove.*
+---
+SITUATION loft-scene at loft
+[if grandam is pieces] *A timber frame as wide as a barn door, with nothing hanging in it. Under the louvres a wide, flat shelf of sacking holds the shapes of a bell, in pieces, laid out in order.*
+---
+THING frame: the empty bell-frame, at loft
+EMPTY. Two oak cheeks and a headstock worn with ropes. The frame is empty.
+HUNG. The new bell hangs in the frame, its rope coiled on the floor below.
+---
+THING grandam: the Grandam in pieces, at loft
+PIECES. The cracked bell lies on sacking in sections, their neighbours chalked against each one so the pieces cannot tell a different story. Gaps in the chalk show what Dyce has already given for the new casting.
+CRADLED. The Grandam's surviving lip has been lashed into an old test cradle of oak and rope. It is an instrument no longer, and not quite scrap.
+SOLD. Eve Rasp's padded crate waits on the staithe. Chalk marks on its boards record the pieces Dyce kept from the casting pot, and the shape between them says which story was bought.
