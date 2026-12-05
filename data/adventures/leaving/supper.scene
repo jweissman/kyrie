@@ -1,0 +1,104 @@
+---
+id: leaving
+title: The Leaving Supper
+---
+SITUATION waiting-square at square
+[if from 17 o'clock] [unless served] [as sign] *The Company sits down the long table in tens. At the head the Captain sits with her hands in her lap, looking at nothing. Sixty soldiers are not looking at you. Sergeant Ostrey is looking at you.*
+---
+SITUATION waiting-kitchen at kitchen
+[if from 17 o'clock] [unless served] [if potReady] [as sign] *Meggy has had the pot covered for an hour. 'They are waiting,' she says. 'I can hear them not talking.'*
+---
+EVENT swan_comes once when within(party, town) and served(party) and not swanHeld(party)
+*Before the bowls are set down, the reeve's swan arrives on a door, borne by four men and a song about the mere. It is very large. The Captain looks at it as one looks at a relative.*
+CAPTAIN. It is a very large bird.
+*The bearers take it away again, and Hurst goes with it, saying something about carving.*
+---
+EVENT perfect once when within(party, town) and served(party) and goodness(party) >= 5
+*The Captain takes a spoon. She does not look at the bowl first, which is how Ostrey knows. The spoon goes in, and comes out, and goes in. Nobody on the square moves. When she puts it down her face has the look of a door in a house where somebody has just come home.*
+CAPTAIN (and does not finish). Who.
+*Then, to the cloth:*
+CAPTAIN. Ask me a thing. I owe it.
+(8 gold more)
+---
+EVENT perfect_imke once when within(party, town) and served(party) and goodness(party) >= 5 and imkeComes(party)
+*Imke Salter comes up the length of the table on your arm, between sixty soldiers, with something in a tea-cloth held against her chest. She stops by the Captain's chair. She unwraps it. A ladle, split down the handle, with a wire round the split.*
+IMKE (says Captain Gannick) (and puts her spoon down). You. You are the one with the ladle.
+IMKE (says Imke). I had two hundred a day. I remember the ones who licked it.
+---
+EVENT perfect_alone once when within(party, town) and served(party) and goodness(party) >= 5 and not imkeComes(party)
+THE CAPTAIN. Who made it?
+*You tell her: an old woman behind the glebe wall, who is from Skellet. The Captain stands up so fast the chair goes over. Ostrey catches it, and keeps it, and does not give it back.*
+---
+EVENT near once when within(party, town) and served(party) and goodness(party) >= 3 and goodness(party) < 5
+*The Captain eats all of it, slowly, to the scrape, and says that it is very good, and thanks the cook. Behind her chair Ostrey shuts her eyes. It is how she has heard it eleven times.*
+---
+EVENT low once when within(party, town) and served(party) and goodness(party) < 3
+*The Captain tastes it twice, as a courtesy.*
+CAPTAIN (kindly, and lays down the spoon). No. No. Thank you.
+*Somewhere down the table a soldier sighs, and tries to turn it into a cough.*
+---
+// ── What the Captain will grant ─────────────────────────────────────────────────────────────────────────────────
+SCENE boon-nat with gannick
+> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to let Nat Tuck go home to the weir
+CAPTAIN (CONT'D). The drummer?
+*The Captain turns, and finds him by the sound of him not drumming.*
+CAPTAIN (she says). He is nearly even. Tell his father that I have kept him very well fed, and that I could not make him a soldier. Go home, Nat.
+*At the end of the table a drum is put down very quietly.*
+(boonNat) (boonDone)
+> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to discharge Sergeant Ostrey
+*The Captain does not turn round.*
+CAPTAIN. Tamsin, (beat) have you been asking people to ask me things?
+*Ostrey, behind the chair, says nothing, with great intensity.*
+THE CAPTAIN (says the Captain). Eleven winters. You are discharged, with pay, and a reference that says you are the worst person I ever fed. Go and find out if you like bread.
+(boonOstrey) (boonDone)
+> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to pay for the grain the Company ate
+THE CAPTAIN. Four days of it, (beat) and the horses. The quartermaster will tell you the figure, and he will be wrong, so I will tell you.
+*She says it. It is exact, to the sack.*
+CAPTAIN. Spurrell, pay the reeve. Out of the cask.
+*At the far end of the table, a narrow man stops pretending to write.*
+(boonGrain) (boonDone)
+> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask for nothing, and ask her what Skellet tasted like
+THE CAPTAIN. Nothing. You are the first.
+*She puts the tin spoon in your hand. It is worn narrow on one side, and warm.*
+CAPTAIN (she says). It tasted of being fed by someone who was not afraid. I have been trying to taste that for forty years, in the wrong places, in the mouths of people who were terrified of me. I had forgotten it was a thing a person did, not a thing a person cooked.
+(+1 lv_spoon) (boonNothing) (boonDone)
+---
+// ── What came of it ─────────────────────────────────────────────────────────────────────────────────────────────
+EVENT fate_nat once when within(party, town) and suppered(party) and boonNat(party)
+*Nat Tuck walks home along the brook with his drum on his back, and is heard, by the weir, to be uphill.*
+---
+EVENT fate_nat_stays once when within(party, town) and suppered(party) and goodness(party) >= 3 and not boonNat(party) and natReplied(party)
+*Nat Tuck marches with the Company at dawn, with his drum, nearly even. His father stands on the weir and does not wave, and Nat looks back four times.*
+---
+EVENT fate_ostrey once when within(party, town) and suppered(party) and boonOstrey(party)
+*Tamsin Ostrey takes a room over the Bell and Barrow, and sleeps eleven hours, and wakes up afraid it is Tuesday.*
+---
+EVENT fate_grain once when within(party, town) and suppered(party) and boonGrain(party)
+*Spurrell pays the reeve out of the cask, cursing to the sack. The granary is made up to the roof by Michaelmas.*
+---
+EVENT fate_swan once when within(party, town) and suppered(party) and swanHeld(party)
+*The swan is eaten at the Bell on Sunday, by forty, and Hurst, who is not a fool, takes a drumstick out of the corner of the room and says it was the best thing he ever carried.*
+---
+EVENT fate_net once when within(party, town) and suppered(party) and spurrellCaught(party)
+*Josiah Tuck finds a quarter of his net on the quartermaster's cart in the yard at dawn, left where it would be seen, and weighted with a coin.*
+---
+EVENT fate_nothing once when within(party, town) and suppered(party) and boonNothing(party)
+*The tin spoon is the Captain's only one. She eats the rest of her life with a borrowed one, and is said to prefer it.*
+---
+EVENT fate_meggy once when within(party, town) and suppered(party) and goodness(party) >= 5
+*Dame Meggy Peake has the recipe for grey out of Imke's mouth by the end of the week, and sells it to the Bell at a penny a bowl. She says it is a penance. She makes it every Friday.*
+---
+ENDING skellet_grey: Skellet Grey when suppered(party) and goodness(party) >= 5 and imkeComes(party)
+*At the end of the night the Company stands up, by tens, and goes to its tents. The Captain stays where she is. In the morning the glebe is empty, all but one tent, which stays pitched in a widow's garden among the sorrel until the first frost. Somebody has taken the split ladle out to the step, and somebody else is holding the bowl.*
+---
+ENDING that_will_do: That Will Do when suppered(party) and goodness(party) >= 5 and not imkeComes(party)
+*At dawn the Gannick Company marches, in order, without being asked. The Captain walks round by the glebe wall before she goes, and is in the garden some time. Nobody who was on the road will say what was said. She comes out with a jar of grey ash in her coat, and for the first time in eleven towns she says, 'That will do,' and the Company, who have waited a very long time for it, does not cheer.*
+---
+ENDING near_enough: Near Enough when suppered(party) and goodness(party) >= 3 and goodness(party) < 5
+*She is very polite to the end of the week. On the eighth day she looks at the empty granary, and at the reeve, and gives the order to march, and says over her shoulder that the supper was good. It was good. It was not hers. Ostrey tells you at the gate: she leaves places that tried, and stays in places that did not, and nobody has ever known whether that is mercy.*
+---
+ENDING the_swan: The Swan when suppered(party) and goodness(party) < 3
+*The Captain says it was very good, and in the morning the Company has not marched. It does not march in the second week. By the third Hurst has stopped telling the town five days. Someone has painted the word swan on the inn door, and underneath it, smaller: not enough.*
+---
+ENDING no_supper: No Supper when hour(clock) >= 22 and not served(party)
+*The lamps go down the long table by tens and nobody has brought anything. At ten the Captain gets up, says that she will see the granary herself, and walks across the square with the Company behind her. There is a great deal of noise. In the morning the reeve says the town has three days of grain, which is a lie, but a kind one.*

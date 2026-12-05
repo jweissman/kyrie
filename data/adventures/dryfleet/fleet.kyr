@@ -6,13 +6,6 @@ Module dryfleet "The Sea Is Late" {
   Discovery skellow_knocks "Grist Skellow has knocked on every hull on the flat. He knows which ships will float.".
   Discovery periodic_known "The Rì's man with the brass drum lay a week on the Tern Light's floor, and wrote one word of the Draw: periodic.".
   Discovery lace_dull "The Brightwork's ribs answer a mallet with a dull, wet knock. They are lace.".
-
-  // ── The gardens: the one wonder of the flat ────────────────────────────────────────────────────────────────────
-  Thing garden "the clam gardens" at gardens {
-    Wonder natural unique for aesthetic, scientific "Under the grey skin of the dry sea lie beds of shellfish the size of barrels, thousands of them, in rows laid out by nothing. They closed on the night the sea left and have not eaten, or moved, in nineteen years. In the sun, one at a time, a lip lifts the width of a finger. Inside is wet, and bright, and the colour of the inside of a pearl.".
-    State asleep "The shells lie in their rows with their lips shut, all but the few that are not.".
-    Tries listening.
-  }
   Observe garden_heard near garden when tried(garden, listening) "You lay an ear against a shell. It is warm, as a flank is warm. Inside it, very far in, is a slow tick, like a clock in another house, and then a long silence, and then the tick again, from every shell in the row at once." teaches clams_known.
   Hazard clam_snap "A clam shuts" means { Deal (2d4) physical damage to ally unless dexterity save against (12). }
   Action wade_pearl(actor: group, site: place) "Wade out among the open shells for a pearl" at gardens {
@@ -24,57 +17,8 @@ Module dryfleet "The Sea Is Late" {
     Result "You put a foot on the lip of an open shell, which is warm and does not object, and reach into a wet brightness that goes in up to your shoulder. Your hand closes on something small and cold. You take it out, and the shell, very slowly, with the air of someone who has decided not to make a fuss, closes.".
     Otherwise "The shell closes on your sleeve. It is not a hard bite. It is simply a great deal of shell, and it takes a long time to explain that you did not mean it.".
   }
-
-  // ── Hull Street: Sloe ─────────────────────────────────────────────────────────────────────────────────────────
-  Person sloe "Sloe" at street {
-    Role "a salvager's boy, with a bucket of crabs". Ancestry human. Level 1. Peaceable. Pronouns he. Manner cheerful.
-    Likeness "tinker".
-    Greets "A boy of eleven with a bucket of grey crabs looks you over, and decides. 'You'll want my da,' he says. 'He's in the Brightwork, on the bath. I wasn't to tell you about the Cormorant.'".
-    Greets again "'I've told you nothing,' says Sloe, and moves the bucket to his other arm.".
-  }
-  Topic sloe_cormorant with sloe "Ask Sloe about the Cormorant" when true once {
-    Says "'When the sea comes back we're all going aboard the Cormorant,' says Sloe. 'All nine of us, with the hoard. Mother Gannel doesn't know yet.' He studies the crabs. 'Da says she'll be told in a way she can't refuse. I reckon that means a rope.'".
-    On discuss { Assert knows(actor, plot_known). }
-  }
-  Topic sloe_bucket with sloe "Ask Sloe what the crabs are for" when true once {
-    Says "'Soup,' says Sloe. 'They live down in the mud.' He peers into the bucket. 'They've started coming up. All at once. Do you suppose they know?'".
-    On discuss { Assert knows(actor, crabs_known). }
-  }
-
-  // ── Grist Skellow and the Brightwork ───────────────────────────────────────────────────────────────────────────
-  Person skellow "Grist Skellow" at lace_hold {
-    Role "master of the Brightwork's salvagers". Ancestry human. Level 3. Peaceable. Pronouns he. Manner jovial.
-    Likeness "sailor".
-    Greets "A very large man sits on a marble bath at the top of a mound of tarpaulin, eating an apple off a clasp-knife. 'Skellow,' he says. 'Grist, to my mother.' He watches you with a merry, attentive eye. 'Nineteen years of wrecks. I know what this flat weighs.'".
-    Greets again "'Skellow,' says Skellow, in case you forgot. He offers you a slice of apple.".
-    Sells lamp_oil for 6 coin from 2.
-  }
-  Thing lace_rib "the Brightwork's ribs" at lace_hold {
-    State standing "The Brightwork's ribs stand round the hold like a drawn bow, grey, split along the grain, and wet in the creases.".
-    Tries listening.
-  }
   Observe lace_knocked near lace_rib when tried(lace_rib, listening) "You tap a rib with the heel of your hand. It does not ring. It answers, a flat wet knock, like knocking on a loaf. Under your thumb the timber gives." teaches lace_dull.
-  Thing keelson "the Cormorant's keelson" at keel_hold {
-    State standing "The keelson runs the length of the hold, one black timber the thickness of a man.".
-    Tries listening.
-  }
   Observe keel_knocked near keelson when tried(keelson, listening) "You strike the keelson with the flat of your hand. It rings, one long clean note, and goes on ringing a moment after your hand has left it, down the whole length of the ship." teaches keel_rings.
-  Topic gr_hoard with skellow "Ask Skellow about the hoard" when true once {
-    Says "'Forty wrecks,' says Skellow. 'Sixty tons of lead pigs and anchors under this sheet.' He pats the bath. 'The bath was a mistake. A fellow sold it to me twice.'".
-    On discuss { Assert knows(actor, hoard_known). }
-  }
-  Topic gr_ships with skellow "Ask Skellow which ships on the flat are sound" when true once {
-    Says "'The Cormorant floats,' says Skellow. 'The Pleasance floats, but she won't stand up.' He scrapes at the apple. 'And this one?' He raps a rib. 'You couldn't float the *idea* of a cork on the Brightwork.'".
-    On discuss { Assert knows(actor, ring_known). }
-  }
-  Topic gr_why with skellow "Ask Skellow why he has not told his crew the Brightwork is lace" when knows(party, ring_known) once {
-    Says "'They live in her,' says Skellow. 'They have curtains in her.' He gazes up at the ribs. 'Knowing a home is dying is easy. Saying so is hard.' He offers you the apple. 'Find them a better deck and I'll say it.'".
-    On discuss { Assert skellowOpen(actor). }
-  }
-  Topic gr_tell with skellow "Tell Skellow you know about the Cormorant" when knows(party, plot_known) once {
-    Says "He puts the apple down. For a while he studies the boy's empty place on the plank. 'Sloe,' he says, without heat. 'Well. I've spent a year hunting a way not to do it.' He wipes his hands, one finger at a time. 'I'm a salvager. I take what's left. I'm seldom asked to take what's coming.'".
-    On discuss { Assert skellowOpen(actor). }
-  }
   Action put_ballast_open(actor: group, site: place) "Put it to Skellow: the hoard as ballast for the Pleasance, and his crew aboard her" at lace_hold {
     Speaker skellow.
     Requires at(skellow, lace_hold) and knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and skellowOpen(actor) and not skellowAgreed(actor).
@@ -96,22 +40,7 @@ Module dryfleet "The Sea Is Late" {
     On success { Assert pleasanceBallasted(actor). }
     Result "Nine salvagers, a boy, and you, a mound of lead pigs and a marble bath, across fifty feet of plank and up a gangplank that was built for gentlefolk. The stage creaks at each load and settles lower. By the last pig the proscenium stands plumb for the first time in its life. Philomel Thistlewood watches the bath go by in a state of great happiness, and quite without words.".
   }
-
-  // ── Philomel Thistlewood and the Pleasance ─────────────────────────────────────────────────────────────────────
-  Person philomel "Philomel Thistlewood" at stage {
-    Role "director of the Pleasance Players". Ancestry human. Level 2. Peaceable. Pronouns she. Manner jovial.
-    Likeness "actress".
-    Greets "A tall woman in a coat made from a curtain stands in a sea of blue silk with a prompt-book under her arm, conducting ten boys who are being waves. 'And the sea,' she says, 'returns!' The boys rise. 'Worse,' says Philomel Thistlewood. 'Again.'".
-    Greets again "'And the *sea*,' says Philomel, 'returns!' She does not turn round. 'Don't help. Watch.'".
-  }
   Observe stage_sway at stage as sign when not pleasanceBallasted(party) and not returnOn() "A boy leans on the proscenium to scratch his neck, and the whole stage leans with him, and the silk sea sways to match." teaches ballast_known.
-  Topic ph_masque with philomel "Ask Philomel about the masque" when true once {
-    Says "'The Return of the Waters,' says Philomel. 'Nineteen hundred and forty couplets with a sea of silk.' She turns a page. 'We began it to stay sane. We went mad anyway. The masque got good.'".
-    On discuss { Assert knows(actor, masque_known). }
-  }
-  Topic ph_last with philomel "Ask Philomel how the masque ends" when knows(party, masque_known) once {
-    Says "'The water comes back. The Chorus sings. Then there is a page.' She holds it up: it is blank. 'I have never once written the morning after.' She lowers the page. 'What do folk *say* afterwards? You come from a coast where it never went away.'".
-  }
   Topic ph_thanks with philomel "Say that people say thank you" answering ph_last when true {
     Says "'Thank you,' says Philomel, and writes it. She studies it. 'It's short.' 'It is a short feeling,' you say. 'No,' says Philomel. 'It is a short *word*. They differ.' She keeps it.".
     On discuss { Set masqueLine() to 1. }
@@ -128,57 +57,5 @@ Module dryfleet "The Sea Is Late" {
     Says "'Nothing,' says Philomel. 'Not a couplet.' She considers the blank page, and the sea on its poles. 'A stage direction,' she says slowly. 'Exit Chorus. They would hate it. It would be our best work.' She writes it in the margin, small.".
     On discuss { Set masqueLine() to 4. }
   }
-  Topic ph_ballast with philomel "Ask Philomel whether the Pleasance will float upright" when knows(party, ballast_known) once {
-    Says "'She has never been wet,' says Philomel. 'She went aground on the Ebb's eve with the wine still in the glasses.' She eyes the proscenium, which is leaning. 'Seven separate folk say she will roll. Each said ballast.' She spreads her hands. 'Skellow sits on sixty tons of it, they say, in the Brightwork.'".
-    On discuss { Assert knows(actor, hoard_known). }
-  }
-  Topic ph_crew with philomel "Ask Philomel whether she would take the Brightwork's crew aboard" when knows(party, ballast_known) and knows(party, ring_known) once {
-    Says "'Nine pairs of hands,' says Philomel. 'I have ten boys who cannot lift the sun.' She smooths the prompt-book. 'They would be the audience, in the pit, holding the lamps.' She puts out a hand, like a woman making a large bet. 'Bring them. Bring their load too, if it is heavy.'".
-    On discuss { Assert philomelOffers(actor). }
-  }
-  Topic ph_warn with philomel "Tell Philomel the sea comes at the third dusk" when knows(party, timing_known) once {
-    Says "Philomel does not move. The boys do not move. Then, slowly, she lays the prompt-book on the sun's pulley-rope. 'It has a date,' she says. 'A *date*.' She turns to the ten boys. 'Gentlemen. We open on the third dusk. It is a *premiere*.'".
-    On discuss { Assert philomelWarned(actor). }
-  }
-
-  // ── Ketil Auger on the Rise ─────────────────────────────────────────────────────────────────────────────────────
-  Person ketil "Ketil Auger" at light_foot {
-    Role "pilot of the Tern Light". Ancestry human. Level 2. Peaceable. Pronouns he. Manner stoic.
-    Likeness "hermit".
-    Greets "A thin man lies full length on the floor of a lighthouse with one ear against a copper bowl sunk in the flags. 'Don't speak,' says Ketil Auger. 'It's drawing.' He listens a while, then rolls onto his back and studies you like a prophet his own prophecies have let down. 'You'll be here about the clams. Don't tell me you believe me. It would upset the habit.'".
-    Greets again "'Still drawing,' says Ketil, from the floor.".
-  }
-  Thing bowl "the copper bowl" at light_foot {
-    State sunk "A copper bowl as wide as a hat is sunk into the flags, its rim level with the floor, polished by nineteen years of one cheek.".
-    Tries listening.
-  }
   Observe bowl_heard near bowl when tried(bowl, listening) "You lie down on the cold flags and put your ear to the copper. At first there is only the sound of your own blood. Then, under it, a long slow breath, taken in, a very long way off, that has no beginning and never stops. You wait for it to be over. It is not over. It is not that kind of sound." teaches draw_known.
-  Topic ke_nineteen with ketil "Ask Ketil why he keeps saying it" when true once {
-    Says "'Nineteen springs I've told Landfall the sea was coming back,' says Ketil. 'Wrong nineteen times. So I'll be correct the once, and the once will matter.' He stares at the ceiling. 'Nobody thanks you for it. Even yourself.'".
-    On discuss { Assert knows(actor, ketil_known). }
-  }
-  Topic ke_when with ketil "Ask Ketil when it comes" when knows(party, draw_known) once {
-    Says "'You heard it,' says Ketil, and for a moment he is not a man who has been wrong. 'Then you know. The third dusk. It comes at a gallop, a white wall quick as a horse.' He sits up. 'Anyone on the flat then is found in the spring. Be on a ship that floats. Or here, on the Rise. It has been an island before.'".
-    On discuss { Assert knows(actor, timing_known). }
-  }
-  Topic ke_ships with ketil "Ask Ketil which of the ships will float" when true once {
-    Says "'I listen to water,' says Ketil. 'Ask Skellow in the Brightwork. He's knocked on every board on the flat for nineteen years. Unnatural. I'm grateful.'".
-    On discuss { Assert knows(actor, skellow_knocks). }
-  }
-  Topic ke_light with ketil "Ask Ketil about the lamp" when true once {
-    Says "'Eleven years since I had oil,' says Ketil. 'A pilot without oil is a fellow shouting in a hat. Without a light on the Rise, a ship coming in at dusk goes on the Teeth past the point.' He nods at the stair. 'The lamp's cleaned. It wants oil, and a light put to it.'".
-    On discuss { Assert knows(actor, lightdark_known). }
-  }
-  Topic ke_drum with ketil "Ask Ketil about the Rì's man with the drum" when true once {
-    Says "'Brass drum on a stick,' says Ketil. 'He came from Dun Rìerdan in the eighth year and lay a week on my floor. He wrote one word. Periodic.' Ketil nearly smiles. 'I asked him how periodic. He said he'd come back in nineteen years to tell me.'".
-    On discuss { Assert knows(actor, periodic_known). }
-  }
-
-  // ── The Tern Light ─────────────────────────────────────────────────────────────────────────────────────────────
-  Thing tern_lamp "the Tern Light" at lamp_room {
-    State dark "The great lens stands under its sheet, and the lamp behind it has been cold for eleven years.".
-    State lit "The lamp burns behind the lens, and the whole glass cage throws a beam of gold out over the mud toward the Fleet, and a long way past it.".
-    Change light "Light the Tern Light" from dark to lit consuming lamp_oil.
-  }
-  Observe wall_lit at wall as sign when state(tern_lamp, lit) and hour(clock) >= 17 and not returnOn() "Far out on the mud the Tern Light is burning: a single yellow point, steady, with nothing between it and the wall.".
 }

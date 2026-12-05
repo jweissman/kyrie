@@ -1,0 +1,297 @@
+---
+id: eelbell
+title: The Eel Bell
+---
+SCENE seat-reflection with sount
+> [id seat_reflection] [once] [if you know metal_known] Ask Sount who should answer for a bad casting
+*Sount drops a sliver of the coronation bell into a cup. The note dies at once.*
+PERPETUA (CONT'D). They want my apprentice's name. He followed their recipe. The lead was their saving.
+*She holds out the cup.*
+PERPETUA. Hear him before you hear them.
+*Her mouth twitches.*
+PERPETUA. I shall mend it in Dun Rì. But the man who approved the metal can stand underneath while I test it.
+(learn seat_witness)
+---
+// ── Perpetua Sount, founder ──────────────────────────────────────────────────────────────────────────────────────
+PERSON sount: Perpetua Sount, at green
+Role "bell-founder". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman is shouting at a hole in the ground. She turns and shouts at you instead.*
+PERPETUA (CONT'D). Not from the side! I take the left ear off a man's mouth and the right ear off his hands. Stand there. Good. You have ears. I have a crucible, a pit, a mould of loam and goat-hair, and the wrong amount of everything else. We will trade.
+AGAIN:
+SOUNT (not turning round). Ears. Good.
+FAREWELL:
+SOUNT. Don't go far. Metal does not wait.
+---
+SCENE sount-job with sount
+> [once] Ask Sount what she needs
+SOUNT. Metal. Bell-metal is three of copper to one of tin, and I can tell you the colour of the right amount but not what it weighs, because I have not got any. Fuel: three sacks of charcoal to bring it up, and a night's heat. Quiet. A good deal of quiet. And someone to say what it sounds like.
+*She taps the pit with her heel.*
+PERPETUA. Bring it here and I will make it sing.
+(learn metal_known)
+> [once] Ask Sount about her ears
+SOUNT. Forty years at the furnace mouth. Above the fourth fret I hear nothing. A bell is mostly above the fourth fret. I feel the hum in my feet, if the floor is good, and I read the metal by its colour. The strike I take on trust.
+*She does not look at you.*
+PERPETUA. The bishop of Wenlow took it on trust too.
+(learn sount_deaf)
+> [once] [when knows(party, sount_deaf)] Ask Sount about Wenlow
+PERPETUA (CONT'D). It cracked at the first stroke. The bishop was holding the rope.
+*Sount looks at the pit.*
+PERPETUA. I had said it was true, and it was not, because I could not hear that it was not, and I did not say so because I did not know how. Do not look at me like that. I say so now. You will tell me the truth about this one, whatever it is, and I will not be ashamed of being told.
+(learn wenlow_known)
+> [once] Ask Sount why bronze is so dear
+*'The Founders' Exchange. Somebody sold the teeth off the Long Man's wall to their factor, which put the price of old bronze up three shillings in the hundredweight, and now every parish in the country is melting its own door-knockers. And in Porthalen the Rì's reeve has been round the smithies for iron, for pikes, so what iron there is goes north and what copper there is goes in the pot.' She sniffs.*
+PERPETUA (CONT'D). It is a pleasure to cast a bell in a country that cannot afford one.
+> [once] Ask Sount how a bell is tuned
+PERPETUA (CONT'D). It comes out of the mould a little flat, if it comes out well: a stair low in the strike, and low in the hum. You pare it up, a curl at a time, from the sound-bow for the strike and from the waist for the hum, and listen between curls. Bronze comes off; it does not go back. If it comes out sharp I can do nothing, and I do not mean that kindly.
+(learn pare_known)
+> [once] Ask Sount how long a tide-bell is rung
+PERPETUA (CONT'D). On a spring tide, from the making to the turn. Six hours. A man on a rope is good for two, a woman perhaps three if she is angry, and one on his own is good for eleven only once.
+*She looks briefly, surprisingly, tired.*
+PERPETUA. They tell me that is how the old one went.
+(learn tide_known)
+> Ask Sount what goes on the bell's shoulder
+PERPETUA (CONT'D). Whatever you like, so long as I know before the pour. A line, no longer than my arm. Names, a text, a joke. The gentry like a text. Widows like a name. Children like a name too, but not the same one.
+> [once] [when cracked(bell)] Tell Sount the bell has cracked
+*'I thought so,' says Sount. 'I felt it come up through my feet like a tooth going.' She sits down on the edge of the pit. After a while she says, to the bell, 'I am sorry,' and then, to you, 'We have not time to cast another. I think the Warden will know what to do with it.'*
+> [once] [if bell is hung] [when strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and not toldSount(party)] Tell Sount what the bell sounds like
+*You tell her the strike is clear, and goes out; that the hum under it has a floor. Sount puts her palm flat on the tower stone for a long time.*
+PERPETUA. Yes. Yes. I can feel it from here.
+*She takes her hand away and looks at it as if it were somebody else's.*
+PERPETUA. Thank you.
+(Assert toldSount(party).)
+> [once] [if bell is hung] [when not (strike(bell) == 2 and hum(bell) == 2 and not brittle(bell)) and not toldSount(party)] Tell Sount what the bell sounds like
+*You tell her, and you do not make it kinder than it is. Sount hears you out with her palm on the stone. 'Thank you,' she says at last. 'That is more than the bishop got. It will do what it does; ring it hard.'*
+(Assert toldSount(party).)
+---
+// ── Ansgar Dyce, the last Warden ─────────────────────────────────────────────────────────────────────────────────
+PERSON dyce: Ansgar Dyce, at gate_foot
+Role "the last Warden of the Quillet gate". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A man in a Warden's black coat, gone green at the seams, is oiling a gate-hinge with a feather. He has not looked up. His palms, when he turns them to wipe the feather, are scarred across in a pattern like rope.*
+ANSGAR (he says). The gate does not close. If that is why you have come.
+AGAIN:
+DYCE. Well.
+FAREWELL:
+DYCE. Mind the bank. It's the sea's side that gives.
+---
+SCENE dyce-gate with dyce
+> [once] Ask Dyce about the gate
+DYCE. It was made to close on the tide. Two leaves, and a wheel the Wardens turned, forty men to the wheel, that were taken off for the wars before my grandfather. It closes if you will give it forty men and a month.
+*He turns the feather over.*
+ANSGAR. I am the Warden. There are no Wardens. Somebody must go on being it, or the word goes.
+(learn gate_known)
+> [once] [when knows(party, gate_known)] Ask Dyce about the Grandam
+DYCE. Cracked.
+*He says no more, and in the silence there is the tide in the bank.*
+ANSGAR. You will have heard how.
+> [once] [when knows(party, gate_known)] Ask Dyce what happened the night of the Candlemas flood
+*He is silent so long you think the question is refused.*
+ANSGAR (he says). It was two in the morning when the water came over the bank at the north end. The boats were out. I rang. At the eleventh hour it cracked: you feel that, in the rope, it goes up your arms. I thought, it is done, and then I thought, it is not done, it is still a noise. A cracked bell is a terrible noise. It carries like a knife. I rang it till the light.
+*He opens his hands.*
+ANSGAR. Nineteen came in to it. Seven did not hear it in time. I have the names.
+(learn dyce_rang) (dyceTold) (learn seven_names)
+> [when not dyceTold(party)] Ask Dyce for the Grandam's pieces
+DYCE (not unkindly, and goes back to the hinge). No. No, I do not think so. It is not metal.
+> [once] [if grandam is pieces] [when dyceTold(party)] Ask Dyce for the Grandam's pieces
+*He is silent again, but it is a different silence.*
+ANSGAR (he says). A bell remembers its metal, (beat) the founders say. If you must have something of it, take three. Leave the lip.
+*You go up the ladder with him, and he lifts three pieces off the sacking one at a time, as he might lift a child off a bed, and puts them in your arms.*
+(Give 3 eb_gannet to actor.)
+> [once] Ask Dyce what iron the gate can spare
+DYCE (after consideration). The old chain. It held the sea out two hundred years. It is no use to anyone now.
+*He fetches eight links from the stove-corner and puts them down at your feet with a clank.*
+ANSGAR. If that is what you want. It is iron, and it is the gate's.
+(+1 eb_chain)
+> [once] [when knows(party, cat_found)] Ask Dyce about the cat in the loft
+DYCE. She came the morning after. I did not ask her to. She sleeps on the lip, and I put out a saucer. I have not told the child, because the child will not speak to me, and I do not know whose she is.
+> [once] [when dyceTold(party) and not ringer(dyce)] Ask Dyce for the windlass, and a turn on the rope
+DYCE. The windlass is the gate's, and the gate is mine. It will lift your bell. And I will ring it. I will ring it two hours, and not eleven.
+*He looks at his hands.*
+ANSGAR. I have been told it is not a thing to do alone.
+(dyceHelps) (Assert ringer(dyce).) (Increase rope(bell) by 2.)
+> [once] [when cracked(bell)] Tell Dyce the new bell has cracked
+*Dyce looks at you, and for the first time he seems to be present.*
+ANSGAR. Cracked. Aye. At the first stroke? Then it has said what it had to say. Bring it.
+*He is already on his feet.*
+ANSGAR. Give me the windlass and I will have it up by morning. I know what a cracked bell is for.
+(dyceHelps) (Assert ringer(dyce).) (Increase rope(bell) by 2.)
+---
+// ── Eve Rasp, dealer in failed works ─────────────────────────────────────────────────────────────────────────────
+PERSON rasp: Eve Rasp, at loft
+Role "dealer in failed works". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+*A woman in a travel coat is kneeling beside the Grandam's pieces with her cheek to the bronze, as if listening for a pulse. 'Founders' Exchange,' she says, not moving away. 'Eve Rasp. A cracked work belongs where it can be asked a second question.'*
+AGAIN:
+EVE RASP. Still here. So is your question, I notice.
+---
+SCENE rasp-offer with rasp
+> [once] [if grandam is pieces] Ask Eve Rasp what the Grandam is worth
+RASP. Twelve coin, on my own account. Thirty if I say a cathedral broke it. I prefer twelve. At twelve it is a bell that did its work and failed. At thirty it is a cathedral's story. The pieces leave today unless the Warden has a better use for them than memory.
+(eveOffered)
+> [once] Ask Eve Rasp why she buys failures
+*Rasp turns the Grandam's broken lip over.*
+EVE (CONT'D). Success gets lied about. A failure keeps the pressure on it; this one has eleven hours in it, and seven names.
+*She glances at Dyce.*
+ANSGAR (CONT'D). Melt it. Or ring it once more, badly.
+(learn rasp_failures)
+---
+SCENE dyce-grandam with dyce
+> [once] [if grandam is pieces] [when eveOffered(party)] Ask Dyce to keep the Grandam out of Eve Rasp's crate
+*Dyce keeps his hand on the gate.*
+ANSGAR (CONT'D). She is not wrong that it is not metal. She is wrong about who gets to say.
+*He points to the old test cradle under the loft shelf.*
+ANSGAR. Carry it there, and the cradle is yours.
+(learn cradle_offered)
+---
+// ── Tobias Rushby of the weirs ───────────────────────────────────────────────────────────────────────────────────
+PERSON rushby: Tobias Rushby, at weirs
+Role "who keeps the Quillet weirs". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*A big man in a leather apron is leaning on a weir-rail, and does not stop leaning.*
+TOBIAS (he says). If you have come about the bell, (beat) I have heard.
+AGAIN:
+RUSHBY (to the water). Still here.
+---
+SCENE rushby-run with rushby
+> [once] Ask Rushby about the eels
+RUSHBY. The silver eels. They go out to the sea once in a year, in the dark of the autumn, all the eels in all the fens, in a river of them, all in one night, on the highest tide. That is the Silver Run. It is the only night that pays for the year, and it is the third night from now.
+*He glances at the sky, in which nothing is happening.*
+TOBIAS. You would not credit the number. Thirty boats. Every hand in Quillet. All of them out on the washes in the dark, and a tide coming.
+(learn run_known)
+> [once] [when knows(party, run_known)] Ask Rushby about the Grandam
+RUSHBY. Racket. It rang the tide, and it hummed the eels in. Under the strike it had a note like a cow in a cellar, and the eels came to it, down the weir-channel, in a line. Everyone knows that.
+*He is silent.*
+TOBIAS. Since it cracked they come when they like. The Run last year was a sorry thing. You could have counted them.
+(learn grandam_hum)
+> [once] [when knows(party, grandam_hum)] Ask Rushby about the seven
+RUSHBY. My boy. Gil. He had the ten-foot boat with the green rail. His girl is the child on the staithe.
+*He turns his head to look at the washes.*
+TOBIAS. I will not say anything about the Warden. It is his business what he did and did not do on the bank. There was a bell and it stopped. That is all that was said to me.
+(learn seven_names)
+> [once] [when knows(party, dyce_rang) and knows(party, grandam_hum)] Tell Rushby what Dyce did that night
+*Rushby hears you out with his back to you. He says nothing for a long time, and the weir-boy, mending a trap, stops mending. Then Rushby unhooks a third copper kettle from the post, and puts it into your hands without looking at it.*
+TOBIAS. Eleven hours. He might have said.
+*He wipes his face with his apron.*
+TOBIAS. I will take a turn on the rope. I will not stand next to him. I will stand on the other side of the bell.
+(+1 eb_kettle) (rushbyKnows) (Assert ringer(rushby).) (Increase rope(bell) by 2.)
+---
+// ── Bream Rushby, Gil's other child ───────────────────────────────────────────────────────────────────────────────
+PERSON bream: Bream Rushby, at staithe
+Role "boatwright and eel-keeper". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A young woman is fitting a rib to a ten-foot boat with a green rail. She does not look at the tower.*
+BREAM (she says). That was my father's boat. If the new bell sends boats after the Grandam, I want to hear its promise beforehand.
+AGAIN:
+*Bream Rushby sets the mallet down and turns her whole head.*
+BREAM (CONT'D). Still listening?
+---
+SCENE bream-bell with bream
+> [once] Ask Bream what she wants of the new bell
+BREAM (CONT'D). Boats home, and eels without a man's grave under the price. The Grandam's hum did both.
+*She points her mallet at the green rail.*
+BREAM. My father followed it. I have spent two winters mending the boat he did not bring home.
+(learn bream_father)
+> [once] [when oldMouthMarked(party)] Ask Bream what lies beyond the east weirs
+BREAM. A route. The Exchange will own it by noon, and a boat will drown in it by spring. I want the first chart in the family's hand before Eve Rasp seals it and the Exchange tolls it.
+(learn bream_chart)
+---
+// ── Posy ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON posy: Posy Rushby, at staithe
+Role "Gil Rushby's daughter". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A girl sits on an upturned boat with her arms around nothing, in the shape of a cat. She looks at you with some hostility.*
+POSY (she says). If you want me to sing for the bell, (beat) no.
+AGAIN:
+POSY (not unfriendly). Still no.
+---
+SCENE posy-hum with posy
+> [once] Ask Posy what she hums
+POSY. To the cat. She liked it. It's just a hum. Granda says it was the bell's, but it was mine first.
+*She hugs the cat-shaped nothing.*
+POSY. She's gone. She went the morning after. I told her to go in, and she did not.
+(learn cat_missing)
+> [once] Ask Posy what the new bell should be called
+POSY (says Posy at once). Biscuit.
+YOU. That is the cat.
+POSY (with immense reasonableness). It is what she would be called if she were a bell. She is round, and she goes out and comes back.
+(learn biscuit_named)
+> [once] [when knows(party, cat_found)] Tell Posy her cat is alive, and fat, in the Warden's loft
+*Posy gets off the boat. For a moment her face is only a face.*
+POSY. In the Warden's. The Warden has her.
+*Her mouth works.*
+POSY. I will not forgive him.
+*She sits down again.*
+POSY. But I do not mind about the hum. I will do it. Only once, and not loud, and only you.
+(posyTrusts)
+> [once] [when posyTrusts(party)] Ask Posy to hum the Grandam's hum
+*She hums it with her eyes shut and her hands flat on her knees: a low note, and under it a floor you could stand on, like a boat settling on a hard. She hums it three times, to be sure, and the third time you are humming too.*
+POSY (she says). That is it. Do not tell Granda I did it for you.
+(learn hum_known)
+---
+// ── The Two Weirs ────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON pargill: Aggie Pargill, at taproom
+Role "who keeps the Two Weirs". Ancestry human. Profession innkeeper. Pronouns she. Manner jovial. Peaceable.
+Sells rations for 2 coin from 6.
+Offers lodging "a pallet in the loft, over the smoke-hole, warm as a loaf" for 2 coin.
+AGGIE PARGILL. Sit. You look like someone who has been told a bell is a good idea.
+AGAIN:
+AGGIE. More?
+---
+SCENE pargill-pewter with pargill
+> [once] Ask Aggie Pargill for her pewter
+AGGIE (CONT'D). The plates?
+*She gives a bark of laughter.*
+AGGIE. I have been eating off wood for two winters, since the price of tin went up; there are eight on the dresser for show and the gentry. Take them. Knock them before you put them in; the old pewter was cast by whoever had lead.
+*She wraps them in a dishcloth, and presses them into your hands as if they were a loaf.*
+(+1 eb_pewter)
+> [once] Ask Aggie about Quillet
+*'We live on eels,' says Aggie. 'We eat them, sell them, smoke them, and some of us have married them. The tide is higher than the land and has been for two hundred years, and the Wardens' gate was to keep it so, and now it is Ansgar Dyce, a feather and a faith. It is the finest town in the world,' she says, 'if you do not look at it from the sea side.'*
+> [once] [when knows(party, tide_known) and not ringer(pargill)] Ask Aggie to take a turn on the bell-rope
+*'Me? I'll ring till I'm sick,' says Aggie. 'After the taproom's shut. My mother rang for the Candlemas tide, and she's sworn at the bell ever since. Put me down.'*
+(Assert ringer(pargill).) (Increase rope(bell) by 2.)
+---
+// ── Maudlin Greave ──────────────────────────────────────────────────────────────────────────────────────────────
+PERSON greave: Maudlin Greave, at cottage
+Role "a widow". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A woman is sweeping a floor that does not need it.*
+MAUDLIN (she says) (to the broom, before she has seen who you are). He is not back. I mean, that is a thing I say, it is not a thing I think.
+AGAIN:
+MAUDLIN GREAVE. Come in. The floor is clean.
+---
+SCENE greave-edric with greave
+> [once] Ask Maudlin about Edric
+MAUDLIN (CONT'D). Edric Greave. Eel-man. He could whistle through his teeth so you would think there were two of him.
+*She sets the broom against the wall.*
+MAUDLIN. He was out on the washes when it came over. They have his name on the gate-post, in the Warden's hand. Seven of them. He said, Maudlin, that bell has never failed us. It was the last thing, and it was not true. I do not hold it against the bell.
+(learn seven_names)
+> [once] [when knows(party, seven_names)] Promise Maudlin that Edric's name will be cast on the bell
+*She goes to the dresser and takes down three spoons on a ribbon.*
+MAUDLIN (she says). We had them for the wedding. Silver. They put sweetness in a bell, the old woman said, who rang the Grandam. I have not had the heart to eat with them.
+*She holds them out.*
+MAUDLIN. Put his name on it. All seven, if you can. I will not have him off the bell.
+(Assert promiseMade(names_promise).) (+1 eb_spoons)
+> [once] [when knows(party, tide_known) and not ringer(greave) and not maudlinBetrayed(party)] Ask Maudlin to take a turn on the bell-rope
+MAUDLIN GREAVE. I will ring. He would have liked it to be rung by someone who knew what for.
+(Assert ringer(greave).) (Increase rope(bell) by 2.)
+---
+// ── Coll Wickens, charcoal-burner ───────────────────────────────────────────────────────────────────────────────
+PERSON wickens: Coll Wickens, at clearing
+Role "a charcoal-burner". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+Sells eb_charcoal for 3 coin from 6.
+*A man sitting on a milking-stool in a blanket looks up from the clamp with the pleased look of someone who has not spoken for two days.*
+COLL (he says). I'd get up, (beat) but it has got to be watched, and I'm watching it.
+AGAIN:
+WICKENS (delighted). Back!
+---
+SCENE wickens-clamp with wickens
+> [once] Ask Wickens about the clamp
+WICKENS. Twelve days. It must not flame; it must not go out. You turn the vents with the wind. If you leave it for an hour it comes up in a column of fire and you've no clamp. It's the finest charcoal in Iscoed, for the fire is going the whole time, and not showing, like a good marriage. The reeve's men took my iron rake to Porthalen for pikes. I use a spade.
+---
+SITUATION help-clamp with wickens
+> [when not helpedWickens(party)] Mind the clamp's vents for Wickens while he walks his legs
+*For two hours you turn the wind-boards on the clamp, from east to north and back, and watch the smoke change colour, from white to blue, while Wickens walks the clearing's edge and talks to the trees. When he comes back he has gathered mushrooms, and he gives you three sacks of charcoal and will not hear of money.*
+(time 12) (Assert helpedWickens(party).) (Give 3 eb_charcoal to actor.)
+---
+SCENE wickens-ring with wickens
+> [once] [when knows(party, tide_known) and helpedWickens(party) and not ringer(wickens)] Ask Wickens to come down for the tide
+WICKENS. The clamp will go on without me for a night, (beat) or it won't. I'll come. I haven't rung a bell since I was a boy and they put me up the rope as a counterweight.
+(Assert ringer(wickens).) (Increase rope(bell) by 2.)
+---
+// ── Biscuit ──────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON biscuit: Biscuit, at loft
+Role "a ginger cat". Species cat. Pronouns she. Peaceable.

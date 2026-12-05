@@ -1,11 +1,16 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "folk.scene",
     "folk.kyr",
+    "gape.scene",
     "gape.kyr",
     "voices.kyr",
+    "endings.scene",
     "endings.kyr",
+    "count.scene",
     "count.kyr",
     "company.kyr"
   ],

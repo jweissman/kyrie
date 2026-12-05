@@ -72,12 +72,17 @@ export class SceneRaise {
     const ids = [...kyr.matchAll(/^ {2}(?:Topic|Action) (\w+)/gm)].map(m => m[1]!), own = resolve(dir);
     const files = ['data', 'test', 'src'].flatMap(d => readdirSync(d, { recursive: true }).map(f => join(d, String(f))))
       .filter(f => /\.(kyr|ts|json)$/.test(f) && !resolve(f).startsWith(own));
-    const named = new Set<string>();
+    // An act its own module names again (a reply `answering` it, a guard on its said_ latch) keeps its id too, or
+    // the latch it lowers to is renamed and the module fails to load (OR-7830).
+    const named = new Set(ids.filter(id => SceneRaise.again(kyr, id)));
     for (const f of files) {
       const text = readFileSync(f, 'utf8');
       for (const id of ids) { if (!named.has(id) && new RegExp(`\\b${id}\\b`).test(text)) { named.add(id); } }
     }
     return named;
+  }
+  private static again(kyr: string, id: string): boolean {
+    return (kyr.match(new RegExp(`\\b(?:said_|answered_|tried_)?${id}\\b`, 'g')) ?? []).length > 1;
   }
   private static script(text: string, by: { names: SceneNames; kept: Set<string> }, counted: Counted):
     { scene: string; kyr: string } {

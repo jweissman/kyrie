@@ -1,0 +1,30 @@
+---
+id: lowlight
+title: Act Three at Lowlight
+---
+THING widow: the Widow's mask, at green_room
+Marvel.
+HUNG. The Widow's mask hangs on its hook.
+WORN. The Widow's mask is on your face.
+Tries looking.
+---
+THING pilot: the Pilot's mask, at green_room
+Marvel.
+HUNG. The Pilot's mask hangs on its hook.
+WORN. The Pilot's mask is on your face.
+Tries looking.
+---
+THING fool: the Fool's mask, at green_room
+Marvel.
+HUNG. The Fool's mask hangs on its hook.
+WORN. The Fool's mask is on your face.
+Tries looking.
+---
+THING m_sea: the Sea's mask, at green_room
+Marvel.
+HUNG. The Sea's mask hangs on its hook.
+WORN. The Sea's mask is on your face.
+Tries looking.
+---
+SITUATION lamp-face at green_room
+[when bears(2)] [as sign] *Your face throws long shadows of everything in the room.*

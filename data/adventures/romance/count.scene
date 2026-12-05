@@ -1,0 +1,48 @@
+---
+id: romance
+title: The Rose of Orlane
+---
+SITUATION rl-coin-hint at tower
+[unless rlCoinFound] [when dead(avarrax)] *With the dragon still, the pilgrim coin on the floor can be looked at. Most of it is gold. One disc is green.*
+[when befell(ash_count_begun) and not dead(avarrax)] *A grey board lies in the hoard, scorched black along one edge. Avarrax sees you look. 'They offered me a column,' it says. 'I asked what a column was worth, and they are still counting.'*
+---
+SITUATION rl-stripping at bridge
+[if rl_sergeant is at bridge] *Grey-coated men work along the parapet with crowbars. A cart behind them holds a dozen swords prised out of the stone, with the mortar still on them.*
+---
+PERSON rl_sergeant: Armourer-Sergeant Wenna Galt, nowhere
+Role "an Ash armourer sent to take the iron of the Summermark, sword by sword". Ancestry human.
+Calling warrior. Level 4. Manner stoic. Carries battleaxe.
+Arrives at bridge when befell(ash_count_begun) and not rlBridgeKept(party).
+*A broad woman with a smith's forearms checks each sword's edge before it goes in the cart. 'Arda laid them down,' she says. 'Nobody said they had to stay down.'*
+AGAIN:
+*Galt drops another sword on the pile.*
+ARMOURER-SERGEANT (CONT'D). Forty more. Then the gate-hinges.
+---
+PERSON rl_prisers: Galt's sword-prisers, nowhere
+Role "Ash levies with crowbars and short swords, set to strip the bridge". Ancestry human. Calling warrior.
+Level 2. Numbers 4. Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at bridge when befell(ash_count_begun) and not rlBridgeKept(party).
+---
+SITUATION rl-kept at bridge
+[if rlBridgeKept] *The parapet has gaps now, a sword's width each. Children put flowers in them.*
+---
+SITUATION rl-broken at rose_road
+[when befell(ash_broken)] *Someone has carried the swords back from the hill in a hay-cart. They lean against the milestones, waiting for masons.*
+---
+SITUATION rl-triumph at bridge
+[when befell(ash_triumphs)] *Nothing is left in the parapet but the shapes of the swords, cut in the stone where they lay.*
+---
+SCENE rl-ri-maelin with maelin
+> [once] [unless rlSwordGiven] [when befell(company_sworn_ri)] Tell Maelin the company is sworn to the Rì
+*Maelin goes down to the bridge with you and works one sword loose with her own hands.*
+MAELIN. Arda said they were to be laid down. She did not say by whom they were to be picked up. Take it before the grey ones do.
+(rlSwordGiven) (+1 rl_arda_sword)
+> [once] [unless rlRopeDropped] [when befell(company_sworn_ash)] Tell Maelin the company is sworn to the Ash
+*Maelin lets go of the bell-rope she has been holding for no reason all summer.*
+MAELIN. Then there is nothing in this valley I need you for.
+(rlRopeDropped) (Assert refusesService(maelin, actor).)
+---
+SCENE rl-tally-prisoners with prisoners
+> [once] [if you hold ash_tally] [unless rlTallyBurnt] [when prisonersFreed(party)] Show the prisoners the Ash's tally-board
+*The tallest of the three reads it twice. 'We came up here for treasure,' she says. 'This is a list of what people are worth.' The one with the burnt braid puts it in the fire she has been nursing since the undercroft.*
+(rlTallyBurnt) (Spend ash_tally from actor.)

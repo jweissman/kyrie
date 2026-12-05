@@ -1,0 +1,53 @@
+---
+id: goingbank
+title: The Going Bank
+description: The Gape: a gorge four hundred paces across, a grass-rope bridge, a village on each lip, and an east bank that is not standing still.
+---
+SITUATION road-scene at road
+ *The road comes up through gorse to a windlass on the lip of the sky. The far side of the Gape is a long green hill with a village on it, and between you and the hill there is only wind.*
+---
+SITUATION lip-scene at lip_end
+ *A windlass, a toll-board, and a bridge of woven grass that goes out over the Gape and stops. Pipit sits on the toll-board with her feet on the Plait. Down the road's last bend the loft smells of green rope.*
+[when not dark()] *Across the Gape the Plait comes in from the east and stops too. Between the two ends the gap is the width of a house. The Grudge is a brown thread at the bottom.*
+---
+SITUATION barn-scene at kite_barn
+ *A barn with its roof taken off. In the rafters hangs a kite of sailcloth and bean-poles as wide as a cart, with a harness under it. A hay-scale stands in the doorway, and the wall beside it is chalked with names and weights.*
+---
+SITUATION loft-scene at loft
+ *A long room that smells of green grass and goat. Knot-boards cover the walls, one for each spring's Knotting, and each knot is different. The newest board has a gap in it the width of a hand.*
+---
+SITUATION taproom-scene at taproom
+ *A low room with a settle and a crate of iron pins by the fire. A wedding supper is being argued over at the long table.*
+---
+SITUATION seam-scene at seam
+ *A ledge in the west wall, and the brown Grudge below. Across the river the east wall is not rock. It is grey-brown and ribbed, and lichen grows on it in rounds, as it does on a hide.*
+---
+SITUATION plait-west-scene at plait_west
+ *The Plait ends here in frayed grass, swaying. A line of lashed poles runs on out over the Gape, and a guide-rope on posts beside it.*
+---
+SITUATION join-scene at join
+ *The middle of the Gape, on poles lashed end to end. The wind plays the rope like a string. Both villages are small from here, and neither seems to be moving.*
+---
+SITUATION plait-east-scene at plait_east
+ *The east stub of the Plait, frayed to the same grass. Behind you the lashed walk dwindles over the drop to the Lip.*
+---
+SITUATION landing-scene at landing
+ *A post, a water trough, and a lane up to the green. The trough is full on its east side only.*
+---
+SITUATION green-scene at green
+ *A village green at a slight angle. The sundial gives the wrong hour. A cheese, put down by a cheesewife to cool, rolls gently to the east, and she goes after it without remark.*
+---
+SITUATION ridge-scene at drum_ridge
+ *A bare knoll above Ketter, and on it one hollow grey stone the size of a bed, with a bone drumstick lying across it. Past the knoll the ground ends in sky, a long way east.*
+---
+SITUATION church-scene at churchyard
+ *A little church leaning politely toward the sea. Its bell hangs a half-tone flat. Its graves lean the same way, in rows, like a congregation.*
+---
+THING cairns: the line of cairns, at green
+Tries looking.
+STANDING. A line of old cairns crosses the green, one to a generation. The oldest stands at the cliff's edge. The newest is by the well.
+---
+THING hide: the east wall, at seam
+Tries looking.
+GREY. The east wall of the Gape is ribbed grey-brown, and wet at the foot.
+Wonder natural unique for aesthetic, scientific, dangerous "Held to a lamp, the east wall is a hide. It rises, slowly, the height of a house, and falls, and a drop of warm water comes off the overhang. It is breathing.".

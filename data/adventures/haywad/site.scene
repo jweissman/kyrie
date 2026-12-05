@@ -1,0 +1,123 @@
+---
+id: haywad
+title: A Whale on Skelder Moor
+description: Stranding, a village built against a drift-whale that has lain dead on Skelder Moor for eleven years: a child counting her heart, a rope-walker come to tether her, a warden bleeding off her lift, and a harpoon-head that nobody has mentioned.
+---
+CHAPTER ch_day: The Morning of the First Day when within(party, country)
+*The road comes over the shoulder of the moor, and the moor is not all moor.*
+---
+CHAPTER ch_quick: The Heart Quickens when quickening() and within(party, country)
+*On the second morning the sandglass on the Back does not need turning twice for the count to come out wrong.*
+---
+CHAPTER ch_dark: The Third Night when racing() and within(party, country)
+*By eight in the evening the lamps of the Row are leaning, all one way, like grass.*
+---
+// ── What is seen ────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+ *The road tops a shoulder of Skelder Moor and shows a village built against a hill that is not one. The hill has a ribcage.*
+[as ambience] *Chimneys smoke out of the hill's flank, and a flock of sheep lies along its top as though somebody had spread washing.*
+---
+SITUATION row-scene at row
+ *One street, and the Dowager is its north wall: forty yards of slate-grey hide going up out of sight, with doors let into it. Blue lamps burn on iron brackets all down the Row, though it is broad day.*
+[as ambience] *Bone is what Stranding builds with: gateposts, a bench, a washing-line prop that is a rib of something smaller.*
+[when not quickening()] [as sign] *Under the noise of the village, every so often, there is a sound like a very large, very distant door.*
+[when quickening() and not racing()] [as sign] *The sound under the village has quickened, and people have stopped remarking on it.*
+[when racing() and not closing()] [as sign] *The sound under the village is a drum now. Cups walk on tables. Every lamp on the Row leans a little toward the east end.*
+---
+SITUATION back-scene at back
+ *A hump of grey hide, wide as a threshing floor, with sheep on it. A crease runs across it and goes down into the dark.*
+[as ambience] *The wind up here has a smell of salt that has no business on a moor.*
+---
+SITUATION walk-scene at walk
+ *A rope-walk runs a hundred and fifty yards down the moor from the Dowager's tail: a spinning-wheel at one end, a walking-post at the other, and between them a strand of hemp as thick as a man's arm. Coils of finished hawser stand in the heather like sleeping animals.*
+[as ambience] *Forty iron stakes have been driven into the moor in a half-circle. Each is the length of a man, and each has a ring.*
+---
+SITUATION taproom-scene at taproom
+ *A long room with a ceiling of baleen like the underside of a mushroom. A bar, six tables, a peg with a hat on it that nobody takes down.*
+[as ambience] *Nothing on the tables is quite level. Marbles are not kept here.*
+---
+SITUATION vats-scene at vats
+ *Copper vats, a furnace, a long pipe going away into the wall and out of it again in a hundred brass branches. It smells of warm fat and something sharper, like struck flint.*
+[as ambience] *One section of the north wall is bare hide, rubbed bright at head height.*
+---
+SITUATION nave-scene at nave
+ *Ribs go up on either hand into a vault, shaved flat on the inside and hung with sailcloth. The pews are rib too. Light moves on the roof of bone as the roof breathes.*
+---
+SITUATION throat-scene at throat
+ *A pink-grey passage the width of a cart, curtained with baleen as fine as hair. Wind from nowhere stirs it. At the far end the passage turns uphill, toward the windpipe.*
+---
+SITUATION airs-scene at airs
+ *A chamber as big as a barn, its walls drawn tight as a drum. The air is light and gives nothing to lean on. A dropped coin falls slowly, as if it were thinking about it.*
+[as ambience] *Cobwebs of old kite-string hang in the air without a wall to hang from.*
+---
+SITUATION wound-scene at wound
+ *A low warm cave, walled in flesh that is wet and sad. In one wall stands a barb of black iron as long as a man's forearm, and the flesh swells round it like a wrist round a cord.*
+[as ambience] *Blue light weeps from the seam round the iron and shivers up the wall.*
+---
+// ── Things with states ─────────────────────────────────────────────────────────────────────────────────────────
+THING hide: the Dowager's hide, at back
+BARE. Under the sheep the hide is the colour of wet slate, and faintly warm.
+LISTENED. You have your boots off and a hand on the Dowager.
+Change listen "Take off your boots and lay a hand on the Dowager" from bare to listened.
+Wonder natural unique for aesthetic, spiritual "A creature the length of a cathedral, lying in the wind with a heartbeat like a door a long way off.".
+---
+THING lamps: the blue lamps of the Row, at row
+BLUE. Blue lamps burn on iron brackets down the Row. They have no wick and no glass, and the flames lean a little, all in one direction.
+OUT. The lamps stand dark on their brackets. Somebody has hung a ribbon on each.
+---
+THING taps: the brass taps, at airs
+OPEN. Eleven brass taps stand open along the spine.
+SHUT. The eleven brass taps are shut, and the Airs have gone taut and light.
+Change shut_taps "Shut the eleven brass taps, one wheel at a time" from open to shut.
+---
+THING bladder: the great bladder, at airs
+FULL. The walls of the Airs are drawn tight.
+SLASHED. The walls of the Airs hang slack, and the lift is going out of them in a long rustling sigh.
+---
+THING iron: the iron, at wound
+LODGED. The iron stands in the wall.
+DRAWN. The wound lies open and clean, and has begun, very slowly, to close.
+---
+THING lift: the breath in the windpipe, on windpipe
+CALM. The windpipe breathes in and out, a long slow tide.
+HEAVING (dangerous). The windpipe heaves, in and out in a gale, and everything in it that is not nailed down goes with it.
+Hurts with breath when heaving then heaving.
+---
+EVENT windpipe_heaves when racing() and state(lift, calm)
+(lift is heaving)
+---
+THING hawsers: Moult's hawsers, at walk
+COILED. Hawser lies coiled in the heather in forty great rings, waiting for the stakes.
+LAID. Two hundred fathoms of hawser run from the Dowager's tail and fins to forty iron stakes in the moor, taut as harp-strings in the wind.
+WEAK. The hawsers are laid, and in each there is one pale splice, neater than the rest, that Moult will not let anyone look at.
+CUT. The hawsers lie in the heather in cut lengths.
+Change cut_coiled "Cut the coiled hawser into short lengths" from coiled to cut needing handaxe.
+Change cut_laid "Cut the laid hawsers at the stakes" from laid to cut needing handaxe.
+Change cut_weak "Cut through the pale splices" from weak to cut needing handaxe.
+---
+THING bell: the sleeping-bell, at nave
+SILENT. The sleeping-bell hangs in a rib-frame over the altar, and is rung at nine and at six.
+RUNG. The bell has been rung out of its hours, and the whole of Stranding has heard it.
+Change ring "Ring the sleeping-bell out of hours" from silent to rung when bellAgreed(party) "Father Isbister has not said you may.".
+---
+// ── The endings ────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING kept_down: Fat Winters when state(bladder, slashed)
+*The lift goes out of the Dowager in an hour. By evening the Airs are slack, the sheep on the Back have stopped being unsettled, and the hum under Stranding is gone. The Row keeps its lamps and the Works its vats; for a good decade there is oil for everyone, and no one says where it came from. Otty Oldroyd's chalk marks are scrubbed off the Back by a man who does not know what they are.*
+---
+ENDING moored: The Dowager on a String when closing() and moored()
+*At first light the Dowager rises. She rises to two hundred fathoms and no more, with Moult's forty stakes ringing like a struck harp and the village in her shadow. She hangs there, on a string, with the sun behind her. Every night she sings, and it comes down the chimneys of Stranding as a feeling in the teeth. The lamps burn blue, and nobody on the Row can quite say why they have stopped lighting them.*
+---
+ENDING low_sky: Ten Feet Up when closing() and lowSky()
+*She lifts, with a sound like an enormous breath drawn in, and hangs ten feet off the moor, in the wind, with her tail trailing heather. She does not rise further. Something in her is bleeding; she cannot go. Under her the Row has become a village on stilts, and the sheep graze on the grass beneath the whale. Perhaps in a year she will mend. Perhaps someone will think to look in the Airs.*
+---
+ENDING long_fall: The Long Fall when closing() and lame() and riding()
+*She rises, and tilts. You hold the line, and the moor falls away, and the whole of Skelder lies under you like a map; then the wound opens, and she turns her side to the wind. It takes three days. When the Nethersea comes up you let go together, because there is nothing else to do, and what you remember is the noise.*
+---
+ENDING crooked_rise: She Rose Crooked when closing() and lame()
+*She rises, and tilts, and goes east in the dawn with the Blowhole's lamp still lit in her mouth and the iron still in her side, and a whole village on the moor under blankets watches her out of sight. Three days later a sound comes from the direction of the sea that people in Stranding will not talk about.*
+---
+ENDING aboard: The View from the Back when closing() and whole() and riding()
+*The Dowager rises. She does it as a tide does it: the ground goes quietly away, and the hills that were above you are below you, and the sun comes up out of a floor of cloud in the east, lighting a whale the length of a cathedral, and a sheep, and you. She is not in pain. At a thousand feet she turns, very slowly, to look at the moor, and then, with the faintest tremor in the great hide, she goes on.*
+---
+ENDING first_light: First Light on the Third Day when closing() and whole()
+*The Dowager rises. She does it slowly, like a woman getting out of a chair: first the tail, then the great fins, then the whole of her, with the Blowhole's lamp lit in her mouth and the chapel's ribs standing out against the dawn. A hundred and thirty people stand on the moor in blankets and do not speak. The ground where she lay is bare, and warm. By nine she is a cloud. By noon she is the shape of one.*

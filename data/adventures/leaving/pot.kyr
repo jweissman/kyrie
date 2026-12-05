@@ -2,7 +2,6 @@ Module leaving "The Leaving Supper" {
   // The pot has four places and a fifth that has to be taught. A right thing is 1 in its place, a wrong one 2.
   Measure grainIn(group). Measure fishIn(group). Measure greenIn(group). Measure saltIn(group). Measure ashIn(group). Measure goodness(group).
   Relation potReady(group).
-
   Kind lv_barley "a sack of barley" is gear worth 0 weighing 1 described "Pearl barley, grey-brown, from behind a hopper where horses could not reach.".
   Kind lv_flour "a bag of white flour" is gear worth 0 weighing 1 described "Fine wheat flour, from the Bell and Barrow's larder.".
   Kind lv_eel "a smoked eel" is gear worth 0 weighing 1 described "A black and gold eel, hard as a belt, with dock leaf still stuck to it.".
@@ -12,23 +11,7 @@ Module leaving "The Leaving Supper" {
   Kind lv_fensalt "a twist of grey fen-salt" is gear worth 0 weighing 1 described "Damp grey salt in tarred paper. It smells of iron and low tide.".
   Kind lv_whitesalt "a twist of white salt" is gear worth 0 weighing 1 described "Fine white table salt, in a twist.".
   Kind lv_net "a cut-down weir-net" is gear worth 0 weighing 2 described "Tarred eel-mesh, a T burnt into the float, and three yards of it left.".
-
-  Thing pot "the pot" at kitchen is scenery {
-    State empty "A big iron pot hangs on the crane over a low fire, scoured and empty.".
-    State simmering "The pot sits at the back of the hearth, off the boil, thick and slow.".
-  }
   Initially Assert state(pot, empty).
-
-  Observe pot_grain_1 at kitchen as sign when grainIn(party) == 1 "In the pot: barley.".
-  Observe pot_grain_2 at kitchen as sign when grainIn(party) == 2 "In the pot: white flour.".
-  Observe pot_fish_1 at kitchen as sign when fishIn(party) == 1 "In the pot: smoked eel.".
-  Observe pot_fish_2 at kitchen as sign when fishIn(party) == 2 "In the pot: fresh trout.".
-  Observe pot_green_1 at kitchen as sign when greenIn(party) == 1 "In the pot: sorrel.".
-  Observe pot_green_2 at kitchen as sign when greenIn(party) == 2 "In the pot: nettles.".
-  Observe pot_salt_1 at kitchen as sign when saltIn(party) == 1 "In the pot: grey fen-salt.".
-  Observe pot_salt_2 at kitchen as sign when saltIn(party) == 2 "In the pot: white salt.".
-  Observe pot_ash at kitchen as sign when ashIn(party) == 1 "In the pot: hearth ash.".
-
   During not potReady(party) {
     Action add_barley "Put the barley in the pot" at kitchen {
       Requires holding(actor, lv_barley) and grainIn(actor) == 0.

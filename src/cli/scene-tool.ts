@@ -1,8 +1,9 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { ModuleParser, SceneLowering, SceneModules, type Seam, type SceneLowered } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
+import { PlaySession } from '../session/play-session';
 import { ConsequenceCensus } from './consequence-census';
 import { SceneLint } from './scene-lint';
 import { ScenePlay } from './scene-play';
@@ -27,7 +28,7 @@ export class SceneTool {
     if (mode === 'play') { return ScenePlay.main(rest); }
     if (!paths.length || !['lower', 'lint'].includes(mode ?? '')) { console.error(this.usage); return 1; }
     const files = this.files(paths);
-    if (mode === 'lint') { return this.lint(files); }
+    if (mode === 'lint') { return this.lint(files) | await this.loads(paths); }
     let lowered: SceneLowered;
     try {
       lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
@@ -48,6 +49,20 @@ export class SceneTool {
     const errors = findings.filter(f => f.level === 'error').length;
     console.log(`// ${files.length} scripts: ${errors} errors, ${findings.length - errors} to look at`);
     return errors ? 1 : 0;
+  }
+  // An adventure's scripts linted clean must also load (OR-7830): a raised line can lower to a call its module never
+  // declares, which only compiling the campaign finds. An adventure dir with a campaign of its name is loaded.
+  static async loads(paths: readonly string[]): Promise<number> {
+    let failed = 0;
+    for (const p of paths.filter(x => statSync(x).isDirectory())) {
+      const campaign = join('data/campaigns', `${basename(p)}.campaign.json`);
+      if (!existsSync(campaign)) { continue; }
+      try { await PlaySession.start(campaign, 'lint', NodeBundleSource.shared); } catch (e) {
+        console.log(`${p}: error load: the module does not load: ${(e as Error).message.split('\n')[0]}`);
+        failed = 1;
+      }
+    }
+    return failed;
   }
   // Each act whose words claim a change now (ConsequenceCensus) of a kind it writes nowhere: told, not done.
   private static claims(lowered: SceneLowered): Seam[] {

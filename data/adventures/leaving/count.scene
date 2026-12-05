@@ -1,0 +1,66 @@
+---
+id: leaving
+title: The Leaving Supper
+---
+SITUATION lea-coin-hint at weir
+[unless leaCoinFound] *The lowest plank of the eel-smokehouse has a nail driven through its head, not its point.*
+---
+SITUATION lea-count-square at square
+[when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands beside the long table. The Ash has put sixty names in the first eleven columns.*
+---
+SITUATION lea-count-camp at camp
+[when befell(ash_count_begun) and not befell(ash_broken)] *A clerk counts the Company's boots. Captain Gannick has sent the cook to ask how many supper bowls remain.*
+---
+SITUATION lea-ash-broken at square
+[when befell(ash_broken)] *The grey board has been used to level one leg of the long table.*
+---
+SITUATION lea-ash-triumphs at camp
+[when befell(ash_triumphs)] *The grey board stands at the head of the Company's camp. The Captain's fire is cold.*
+[if lea_drey is at camp] *Hollis Drey wears a grey sash. Six Ash soldiers stand in a line behind him.*
+---
+PERSON lea_drey: Captain Hollis Drey, nowhere
+Role "the turncoat captain who sold the Haddle company's colours". Ancestry human. Calling warrior. Level 8.
+Peaceable. Pronouns he. Manner acerbic. Carries battleaxe.
+Arrives at camp when befell(ash_count_begun) and not befell(turncoat_broken) and not befell(turncoat_served).
+*Hollis Drey puts a grey sash over the Company's old supper bell. 'Your colors are mine already,' he says. 'The Ash needs a company that knows how to leave.'*
+AGAIN:
+DREY. The cook still has the bell.
+*He taps the sash at his shoulder.*
+---
+PERSON lea_drey_guards: Drey's standard-men, nowhere
+Role "Hollis Drey's standard-men". Ancestry human. Calling warrior. Level 4. Numbers 6. Temperament obedient.
+Uses go, assail. Plans 4 steps.
+Warns "Six soldiers close around the camp. One carries a heavy standard, the rest short spears.".
+---
+EVENT lea_drey_guards_arrive when at(lea_drey, camp) and not leaDreyGone(party)
+(lea_drey_guards to camp)
+---
+SCENE lea-show-colour with gannick
+> [once] [if you know lea_old_colour] [if lea_drey is at camp] [unless leaDreyGone] Show Captain Gannick the colours Drey sold
+*Gannick turns the cloth over.*
+CAPTAIN. He sold a copy. He never held my company.
+*She rings the supper bell once. Drey takes his sash off and goes.*
+(leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
+---
+SCENE lea-captain-reason with lea_drey
+> [once] [if you know captain_wants_reason] [unless leaDreyGone] Tell Drey why Gannick has not marched after her nine suppers
+*Drey looks toward the table. 'A company needs a reason,' he says. 'A name on a board is not one.' He takes his men back to the road.*
+(leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
+---
+EVENT lea_drey_broken when at(lea_drey, camp) and assails(lea_drey_guards, party) and (not able(lea_drey_guards) or routed(lea_drey_guards))
+(leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
+---
+SCENE lea-ri-oath with gannick
+> [once] [unless you know lea_ri_word] [when befell(company_sworn_ri)] Tell Gannick your company is sworn to the Rì
+*Gannick puts an extra bowl beside the fire.*
+CAPTAIN. The Rì's runners eat here before they ride.
+(learn lea_ri_word)
+> [once] [unless you know lea_ash_word] [when befell(company_sworn_ash)] Tell Gannick your company is sworn to the Ash
+*Gannick lifts the supper bell from the grey board.*
+CAPTAIN. No Ash board at my table.
+*She keeps the bell.*
+(learn lea_ash_word)
+> [once] [if you hold ash_tally] [unless leaAshRefused] Show Gannick the Ash's tally-board
+*Gannick lays the board across the empty trestles.*
+CAPTAIN (and breaks it over her knee). No names at supper.
+(Spend ash_tally from actor.) (Give 2 lv_eel to actor.)

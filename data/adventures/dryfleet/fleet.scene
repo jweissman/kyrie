@@ -1,0 +1,172 @@
+---
+id: dryfleet
+title: The Sea Is Late
+---
+// ── The gardens: the one wonder of the flat ────────────────────────────────────────────────────────────────────
+THING garden: the clam gardens, at gardens
+Wonder natural unique for aesthetic, scientific "Under the grey skin of the dry sea lie beds of shellfish the size of barrels, thousands of them, in rows laid out by nothing. They closed on the night the sea left and have not eaten, or moved, in nineteen years. In the sun, one at a time, a lip lifts the width of a finger. Inside is wet, and bright, and the colour of the inside of a pearl.".
+ASLEEP. The shells lie in their rows with their lips shut, all but the few that are not.
+Tries listening.
+---
+// ── Hull Street: Sloe ─────────────────────────────────────────────────────────────────────────────────────────
+PERSON sloe: Sloe, at street
+Role "a salvager's boy, with a bucket of crabs". Ancestry human. Level 1. Peaceable. Pronouns he.
+Manner cheerful. Likeness "tinker".
+*A boy of eleven with a bucket of grey crabs looks you over, and decides.*
+SLOE (he says). You'll want my da. He's in the Brightwork, on the bath. I wasn't to tell you about the Cormorant.
+AGAIN:
+SLOE (and moves the bucket to his other arm). I've told you nothing.
+---
+SCENE sloe-cormorant with sloe
+> [once] Ask Sloe about the Cormorant
+SLOE. When the sea comes back we're all going aboard the Cormorant. All nine of us, with the hoard. Mother Gannel doesn't know yet.
+*He studies the crabs.*
+SLOE. Da says she'll be told in a way she can't refuse. I reckon that means a rope.
+(learn plot_known)
+> [once] Ask Sloe what the crabs are for
+SLOE. Soup. They live down in the mud.
+*He peers into the bucket.*
+SLOE. They've started coming up. All at once. Do you suppose they know?
+(learn crabs_known)
+---
+// ── Grist Skellow and the Brightwork ───────────────────────────────────────────────────────────────────────────
+PERSON skellow: Grist Skellow, at lace_hold
+Role "master of the Brightwork's salvagers". Ancestry human. Level 3. Peaceable. Pronouns he. Manner jovial.
+Likeness "sailor". Sells lamp_oil for 6 coin from 2.
+*A very large man sits on a marble bath at the top of a mound of tarpaulin, eating an apple off a clasp-knife.*
+GRIST (he says). Skellow. Grist, to my mother.
+*He watches you with a merry, attentive eye.*
+GRIST. Nineteen years of wrecks. I know what this flat weighs.
+AGAIN:
+SKELLOW (in case you forgot). Skellow.
+*He offers you a slice of apple.*
+---
+THING lace_rib: the Brightwork's ribs, at lace_hold
+STANDING. The Brightwork's ribs stand round the hold like a drawn bow, grey, split along the grain, and wet in the creases.
+Tries listening.
+---
+THING keelson: the Cormorant's keelson, at keel_hold
+STANDING. The keelson runs the length of the hold, one black timber the thickness of a man.
+Tries listening.
+---
+SCENE gr-hoard with skellow
+> [once] Ask Skellow about the hoard
+SKELLOW. Forty wrecks. Sixty tons of lead pigs and anchors under this sheet.
+*He pats the bath.*
+GRIST. The bath was a mistake. A fellow sold it to me twice.
+(learn hoard_known)
+> [once] Ask Skellow which ships on the flat are sound
+SKELLOW. The Cormorant floats. The Pleasance floats, but she won't stand up.
+*He scrapes at the apple.*
+GRIST. And this one?
+*He raps a rib.*
+GRIST. You couldn't float the *idea* of a cork on the Brightwork.
+(learn ring_known)
+> [once] [when knows(party, ring_known)] Ask Skellow why he has not told his crew the Brightwork is lace
+SKELLOW. They live in her. They have curtains in her.
+*He gazes up at the ribs.*
+GRIST. Knowing a home is dying is easy. Saying so is hard.
+*He offers you the apple.*
+GRIST. Find them a better deck and I'll say it.
+(skellowOpen)
+> [once] [when knows(party, plot_known)] Tell Skellow you know about the Cormorant
+*He puts the apple down. For a while he studies the boy's empty place on the plank.*
+GRIST (he says) (without heat). Sloe. Well. I've spent a year hunting a way not to do it.
+*He wipes his hands, one finger at a time.*
+GRIST. I'm a salvager. I take what's left. I'm seldom asked to take what's coming.
+(skellowOpen)
+---
+// ── Philomel Thistlewood and the Pleasance ─────────────────────────────────────────────────────────────────────
+PERSON philomel: Philomel Thistlewood, at stage
+Role "director of the Pleasance Players". Ancestry human. Level 2. Peaceable. Pronouns she. Manner jovial.
+Likeness "actress".
+*A tall woman in a coat made from a curtain stands in a sea of blue silk with a prompt-book under her arm, conducting ten boys who are being waves.*
+PHILOMEL (she says). And the sea, (beat) returns!
+*The boys rise.*
+PHILOMEL THISTLEWOOD (says Philomel Thistlewood). Worse. Again.
+AGAIN:
+PHILOMEL. And the *sea*, (beat) returns!
+*She does not turn round.*
+PHILOMEL. Don't help. Watch.
+---
+SCENE ph-masque with philomel
+> [once] Ask Philomel about the masque
+PHILOMEL. The Return of the Waters. Nineteen hundred and forty couplets with a sea of silk.
+*She turns a page.*
+PHILOMEL. We began it to stay sane. We went mad anyway. The masque got good.
+(learn masque_known)
+> [id ph_last] [once] [when knows(party, masque_known)] Ask Philomel how the masque ends
+PHILOMEL (CONT'D). The water comes back. The Chorus sings. Then there is a page.
+*She holds it up: it is blank.*
+PHILOMEL. I have never once written the morning after.
+*She lowers the page.*
+PHILOMEL. What do folk *say* afterwards? You come from a coast where it never went away.
+> [once] [when knows(party, ballast_known)] Ask Philomel whether the Pleasance will float upright
+PHILOMEL. She has never been wet. She went aground on the Ebb's eve with the wine still in the glasses.
+*She eyes the proscenium, which is leaning.*
+PHILOMEL. Seven separate folk say she will roll. Each said ballast.
+*She spreads her hands.*
+PHILOMEL. Skellow sits on sixty tons of it, they say, in the Brightwork.
+(learn hoard_known)
+> [once] [when knows(party, ballast_known) and knows(party, ring_known)] Ask Philomel whether she would take the Brightwork's crew aboard
+PHILOMEL. Nine pairs of hands. I have ten boys who cannot lift the sun.
+*She smooths the prompt-book.*
+PHILOMEL. They would be the audience, in the pit, holding the lamps.
+*She puts out a hand, like a woman making a large bet.*
+PHILOMEL. Bring them. Bring their load too, if it is heavy.
+(philomelOffers)
+> [once] [when knows(party, timing_known)] Tell Philomel the sea comes at the third dusk
+*Philomel does not move. The boys do not move. Then, slowly, she lays the prompt-book on the sun's pulley-rope.*
+PHILOMEL. It has a date. A *date*.
+*She turns to the ten boys.*
+PHILOMEL. Gentlemen. We open on the third dusk. It is a *premiere*.
+(philomelWarned)
+---
+// ── Ketil Auger on the Rise ─────────────────────────────────────────────────────────────────────────────────────
+PERSON ketil: Ketil Auger, at light_foot
+Role "pilot of the Tern Light". Ancestry human. Level 2. Peaceable. Pronouns he. Manner stoic.
+Likeness "hermit".
+*A thin man lies full length on the floor of a lighthouse with one ear against a copper bowl sunk in the flags.*
+KETIL AUGER. Don't speak. It's drawing.
+*He listens a while, then rolls onto his back and studies you like a prophet his own prophecies have let down.*
+KETIL. You'll be here about the clams. Don't tell me you believe me. It would upset the habit.
+AGAIN:
+KETIL (from the floor). Still drawing.
+---
+THING bowl: the copper bowl, at light_foot
+SUNK. A copper bowl as wide as a hat is sunk into the flags, its rim level with the floor, polished by nineteen years of one cheek.
+Tries listening.
+---
+SCENE ke-nineteen with ketil
+> [once] Ask Ketil why he keeps saying it
+KETIL. Nineteen springs I've told Landfall the sea was coming back. Wrong nineteen times. So I'll be correct the once, and the once will matter.
+*He stares at the ceiling.*
+KETIL. Nobody thanks you for it. Even yourself.
+(learn ketil_known)
+> [once] [when knows(party, draw_known)] Ask Ketil when it comes
+KETIL (and for a moment he is not a man who has been wrong). You heard it. Then you know. The third dusk. It comes at a gallop, a white wall quick as a horse.
+*He sits up.*
+KETIL. Anyone on the flat then is found in the spring. Be on a ship that floats. Or here, on the Rise. It has been an island before.
+(learn timing_known)
+> [once] Ask Ketil which of the ships will float
+KETIL. I listen to water. Ask Skellow in the Brightwork. He's knocked on every board on the flat for nineteen years. Unnatural. I'm grateful.
+(learn skellow_knocks)
+> [once] Ask Ketil about the lamp
+KETIL. Eleven years since I had oil. A pilot without oil is a fellow shouting in a hat. Without a light on the Rise, a ship coming in at dusk goes on the Teeth past the point.
+*He nods at the stair.*
+KETIL. The lamp's cleaned. It wants oil, and a light put to it.
+(learn lightdark_known)
+> [once] Ask Ketil about the Rì's man with the drum
+KETIL. Brass drum on a stick. He came from Dun Rìerdan in the eighth year and lay a week on my floor. He wrote one word. Periodic.
+*Ketil nearly smiles.*
+KETIL. I asked him how periodic. He said he'd come back in nineteen years to tell me.
+(learn periodic_known)
+---
+// ── The Tern Light ─────────────────────────────────────────────────────────────────────────────────────────────
+THING tern_lamp: the Tern Light, at lamp_room
+DARK. The great lens stands under its sheet, and the lamp behind it has been cold for eleven years.
+LIT. The lamp burns behind the lens, and the whole glass cage throws a beam of gold out over the mud toward the Fleet, and a long way past it.
+Change light "Light the Tern Light" from dark to lit consuming lamp_oil.
+---
+SITUATION wall-lit at wall
+[if tern_lamp is lit] [if from 17 o'clock] [when not returnOn()] [as sign] *Far out on the mud the Tern Light is burning: a single yellow point, steady, with nothing between it and the wall.*

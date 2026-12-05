@@ -1,13 +1,10 @@
 Module haywad "A Whale on Skelder Moor" {
-  Description "Stranding, a village built against a drift-whale that has lain dead on Skelder Moor for eleven years: a child counting her heart, a rope-walker come to tether her, a warden bleeding off her lift, and a harpoon-head that nobody has mentioned.".
-
   Place country "Skelder Moor" is region within imbar.
   Place stranding "Stranding" is settlement within country at 0, 0.
   Place dowager "the Dowager" is site within country at 1, 0.
   Place blowhole "the Blowhole" is building within stranding.
   Place works "the Trying-Works" is building within stranding.
   Place chapel "Jonah's Rest" is building within stranding.
-
   Place road "the end of the Skelder road" is room within stranding at 0, 0 outdoors.
   Place row "Ribside Row" is room within stranding at 1, 0 outdoors.
   Place back "the Dowager's back" is room within stranding at 2, 0 outdoors.
@@ -18,7 +15,6 @@ Module haywad "A Whale on Skelder Moor" {
   Place throat "the Sieve" is room within dowager at 0, 0.
   Place airs "the Airs" is room within dowager at 1, 0.
   Place wound "the Hurt" is room within dowager at 2, 0.
-
   Passage road_in "the Skelder road" is path between road and row taking 10 minutes.
   Passage flank_ladder "the rope ladder up the flank" is ladder between row and back.
   Passage tail_path "the tail path" is path between row and walk taking 10 minutes.
@@ -29,60 +25,27 @@ Module haywad "A Whale on Skelder Moor" {
   Passage windpipe "the windpipe" is passage between throat and airs taking 10 minutes.
   Passage blowhole_shaft "the Dowager's blowhole" is shaft between back and airs needing rope going to airs hidden until blowhole_known.
   Passage weeping_seam "the weeping seam" is crawl between airs and wound hidden until wound_known.
-
   // ── Time ────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The company's first morning is watch 0 (eight o'clock). The heart quickens on the second morning, races from eight
   // that evening, and the Dowager rises at six on the third day, watch 276.
   Query quickening() means watch(clock) >= 144.
   Query racing() means watch(clock) >= 216.
   Query closing() means watch(clock) >= 276.
-
   // What the world has come to by the hour of the rising.
   Query moored() means state(hawsers, laid).
   Query lowSky() means not state(hawsers, laid) and state(taps, open).
   Query lame() means not state(hawsers, laid) and state(taps, shut) and state(iron, lodged).
   Query whole() means not state(hawsers, laid) and state(taps, shut) and state(iron, drawn).
   Query riding() means aboard(party) and at(party, back).
-
   Measure wind().
   Initially Set wind() to (1d3).
-
   Relation maritAgrees(group). Relation moultWeak(group). Relation bellAgreed(group). Relation aboard(group).
   Relation letterGiven(group). Relation compassGiven(group). Relation raked(group). Relation ledbetterComes(group).
   Relation taught(group). Relation fateTold(entity).
-
-  Chapter ch_day "The Morning of the First Day" when within(party, country) "The road comes over the shoulder of the moor, and the moor is not all moor.".
-  Chapter ch_quick "The Heart Quickens" when quickening() and within(party, country) "On the second morning the sandglass on the Back does not need turning twice for the count to come out wrong.".
-  Chapter ch_dark "The Third Night" when racing() and within(party, country) "By eight in the evening the lamps of the Row are leaning, all one way, like grass.".
-
-  // ── What is seen ────────────────────────────────────────────────────────────────────────────────────────────────
-  Observe road_scene at road when true "The road tops a shoulder of Skelder Moor and shows a village built against a hill that is not one. The hill has a ribcage.".
-  Observe road_smoke at road as ambience when true "Chimneys smoke out of the hill's flank, and a flock of sheep lies along its top as though somebody had spread washing.".
-  Observe row_scene at row when true "One street, and the Dowager is its north wall: forty yards of slate-grey hide going up out of sight, with doors let into it. Blue lamps burn on iron brackets all down the Row, though it is broad day.".
-  Observe row_bones at row as ambience when true "Bone is what Stranding builds with: gateposts, a bench, a washing-line prop that is a rib of something smaller.".
-  Observe row_low at row as sign when not quickening() "Under the noise of the village, every so often, there is a sound like a very large, very distant door.".
-  Observe row_quick at row as sign when quickening() and not racing() "The sound under the village has quickened, and people have stopped remarking on it.".
-  Observe row_race at row as sign when racing() and not closing() "The sound under the village is a drum now. Cups walk on tables. Every lamp on the Row leans a little toward the east end.".
-  Observe back_scene at back when true "A hump of grey hide, wide as a threshing floor, with sheep on it. A crease runs across it and goes down into the dark.".
-  Observe back_wind at back as ambience when true "The wind up here has a smell of salt that has no business on a moor.".
-  Observe walk_scene at walk when true "A rope-walk runs a hundred and fifty yards down the moor from the Dowager's tail: a spinning-wheel at one end, a walking-post at the other, and between them a strand of hemp as thick as a man's arm. Coils of finished hawser stand in the heather like sleeping animals.".
-  Observe walk_stakes at walk as ambience when true "Forty iron stakes have been driven into the moor in a half-circle. Each is the length of a man, and each has a ring.".
-  Observe taproom_scene at taproom when true "A long room with a ceiling of baleen like the underside of a mushroom. A bar, six tables, a peg with a hat on it that nobody takes down.".
-  Observe taproom_tilt at taproom as ambience when true "Nothing on the tables is quite level. Marbles are not kept here.".
-  Observe vats_scene at vats when true "Copper vats, a furnace, a long pipe going away into the wall and out of it again in a hundred brass branches. It smells of warm fat and something sharper, like struck flint.".
-  Observe vats_wall at vats as ambience when true "One section of the north wall is bare hide, rubbed bright at head height.".
-  Observe nave_scene at nave when true "Ribs go up on either hand into a vault, shaved flat on the inside and hung with sailcloth. The pews are rib too. Light moves on the roof of bone as the roof breathes.".
-  Observe throat_scene at throat when true "A pink-grey passage the width of a cart, curtained with baleen as fine as hair. Wind from nowhere stirs it. At the far end the passage turns uphill, toward the windpipe.".
-  Observe airs_scene at airs when true "A chamber as big as a barn, its walls drawn tight as a drum. The air is light and gives nothing to lean on. A dropped coin falls slowly, as if it were thinking about it.".
-  Observe airs_hang at airs as ambience when true "Cobwebs of old kite-string hang in the air without a wall to hang from.".
-  Observe wound_scene at wound when true "A low warm cave, walled in flesh that is wet and sad. In one wall stands a barb of black iron as long as a man's forearm, and the flesh swells round it like a wrist round a cord.".
-  Observe wound_blue at wound as ambience when true "Blue light weeps from the seam round the iron and shivers up the wall.".
-
   Observe back_heart at back as sign when state(hide, listened) "Under your palm the Dowager's heart goes: one, and a long wait, and one. It is the sound of the very large door." teaches alive_known.
   Observe airs_taps at airs as sign when state(taps, open) "Along the underside of the spine eleven brass taps stand open, each whispering into the air. Somebody has bled her." teaches taps_known.
   Observe wound_iron at wound as sign when state(iron, lodged) "Cast into the barb's neck, where a hand has worn it half away: BRIGHT SUSANNAH, SKERRY QUAY." teaches susannah_known.
   Observe wound_gas at wound as sign when state(iron, lodged) "The blue seeping from the seam is the blue of the lamps on the Row. It comes out of the same breath." teaches wound_gas.
-
   // ── What can be known ──────────────────────────────────────────────────────────────────────────────────────────
   Discovery alive_known "The Dowager is not dead. She has a heart, and it beats.".
   Discovery heart_known "A girl on the Back has counted the Dowager's heart since the first of the month. It is quickening.".
@@ -99,76 +62,21 @@ Module haywad "A Whale on Skelder Moor" {
   Discovery iron_method "The iron comes out with a bar, and slowly. Pulled quick, it tears.".
   Discovery otty_wants "Otty Oldroyd wants the Dowager to go.".
   Discovery marit_secret "Marit Oldroyd is the one who put the taps in the Airs. She has told nobody.".
-
   Kind hw_letter "a letter in a postal kite's oiled wrapper" is treasure worth 0 weighing 0 described "A letter in a waxed wrapper, brown to the edges and soft as cloth. It is addressed, in a clerk's hand, to Mrs. Hesper Mullion, at the Sign of the Fox, Skelder. The seal is whole.".
   Kind hw_compass "a sky-compass of the Bright Susannah" is treasure worth 0 weighing 0 described "A brass sky-compass, its card swinging slowly where there is no wind, scratched on the lid: H. FIDLER, HIS.".
   Kind hw_iron "the Susannah's iron" is treasure worth 0 weighing 0 described "A barbed harpoon-head of black iron, as long as a forearm. It is still warm, and it is stained blue to the neck.".
   Kind hw_log "the log of the Bright Susannah" is treasure worth 0 weighing 0 described "A salt-stiff log with fourteen years of weather in it. One entry is a whole page of a woman's name, written again and again.".
-
-  // ── Things with states ─────────────────────────────────────────────────────────────────────────────────────────
-  Thing hide "the Dowager's hide" at back {
-    State bare "Under the sheep the hide is the colour of wet slate, and faintly warm.".
-    State listened "You have your boots off and a hand on the Dowager.".
-    Change listen "Take off your boots and lay a hand on the Dowager" from bare to listened.
-    Wonder natural unique for aesthetic, spiritual "A creature the length of a cathedral, lying in the wind with a heartbeat like a door a long way off.".
-  }
-
-  Thing lamps "the blue lamps of the Row" at row {
-    State blue "Blue lamps burn on iron brackets down the Row. They have no wick and no glass, and the flames lean a little, all in one direction.".
-    State out "The lamps stand dark on their brackets. Somebody has hung a ribbon on each.".
-  }
-
-  Thing taps "the brass taps" at airs {
-    State open "Eleven brass taps stand open along the spine.".
-    State shut "The eleven brass taps are shut, and the Airs have gone taut and light.".
-    Change shut_taps "Shut the eleven brass taps, one wheel at a time" from open to shut.
-  }
-
-  Thing bladder "the great bladder" at airs {
-    State full "The walls of the Airs are drawn tight.".
-    State slashed "The walls of the Airs hang slack, and the lift is going out of them in a long rustling sigh.".
-  }
-
-  Thing iron "the iron" at wound {
-    State lodged "The iron stands in the wall.".
-    State drawn "The wound lies open and clean, and has begun, very slowly, to close.".
-  }
-
-  Thing lift "the breath in the windpipe" on windpipe {
-    State calm "The windpipe breathes in and out, a long slow tide.".
-    State heaving dangerous "The windpipe heaves, in and out in a gale, and everything in it that is not nailed down goes with it.".
-    Hurts with breath when heaving then heaving.
-  }
   Hazard breath "A blow from the Dowager's breath" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
-  Rule windpipe_heaves when racing() and state(lift, calm) { Assert state(lift, heaving). }
-
-  Thing hawsers "Moult's hawsers" at walk {
-    State coiled "Hawser lies coiled in the heather in forty great rings, waiting for the stakes.".
-    State laid "Two hundred fathoms of hawser run from the Dowager's tail and fins to forty iron stakes in the moor, taut as harp-strings in the wind.".
-    State weak "The hawsers are laid, and in each there is one pale splice, neater than the rest, that Moult will not let anyone look at.".
-    State cut "The hawsers lie in the heather in cut lengths.".
-    Change cut_coiled "Cut the coiled hawser into short lengths" from coiled to cut needing handaxe.
-    Change cut_laid "Cut the laid hawsers at the stakes" from laid to cut needing handaxe.
-    Change cut_weak "Cut through the pale splices" from weak to cut needing handaxe.
-  }
   Rule hawsers_laid at walk when watch(clock) >= 216 and state(hawsers, coiled)
     says "At dusk the last hawser is made fast to the last stake, and Bartle Moult walks the whole line with his hand on it, like a man down a row of horses." { Assert state(hawsers, laid). }
   Rule hawsers_weakened at walk when moultWeak(party) and state(hawsers, coiled) and watch(clock) >= 150
     says "By noon the rope-walk is full of Moult's lads, and Moult is on his knees at the first stake, working a splice no one is allowed to look at." { Assert state(hawsers, weak). }
-
-  Thing bell "the sleeping-bell" at nave {
-    State silent "The sleeping-bell hangs in a rib-frame over the altar, and is rung at nine and at six.".
-    State rung "The bell has been rung out of its hours, and the whole of Stranding has heard it.".
-    Change ring "Ring the sleeping-bell out of hours" from silent to rung when bellAgreed(party) "Father Isbister has not said you may.".
-  }
   Rule bell_heard at row when state(bell, rung) and not fateTold(bell)
     says "The bell goes for a long time, and shutters bang open down the Row. By dark there is a cart in front of every house, and Hesper Mullion's pies are being sold on the street, for a penny, for the road." { Assert fateTold(bell). }
-
   Rule iron_out at wound when state(iron, drawn) and not fateTold(iron)
     says "The iron comes out with a sound like a very big foot coming out of mud. For a moment nothing happens. Then, a long way away, a door opens, and does not shut." { Assert fateTold(iron). }
   Rule lamps_die at row when state(iron, drawn) and state(lamps, blue)
     says "Down the Row the blue lamps shorten, one after another, and go out. A woman opens a window and says, 'What's that?' and nobody has an answer." { Assert state(lamps, out). }
-
   // ── What a company grows by here ───────────────────────────────────────────────────────────────────────────────
   Milestone m_hand "put a hand on the Dowager" worth 100 when knows(party, alive_known).
   Milestone m_moult "told Bartle Moult what he was tethering" worth 80 when knows(party, moult_shaken).
@@ -182,13 +90,4 @@ Module haywad "A Whale on Skelder Moor" {
   Milestone m_weak "had Moult make a rope that lets go" worth 200 when moultWeak(party).
   Milestone m_rode "made fast to the Dowager's back" worth 100 when aboard(party).
   Milestone m_taught "learned a trade in Stranding" worth 80 when taught(party).
-
-  // ── The endings ────────────────────────────────────────────────────────────────────────────────────────────────
-  Ending kept_down "Fat Winters" when state(bladder, slashed) "The lift goes out of the Dowager in an hour. By evening the Airs are slack, the sheep on the Back have stopped being unsettled, and the hum under Stranding is gone. The Row keeps its lamps and the Works its vats; for a good decade there is oil for everyone, and no one says where it came from. Otty Oldroyd's chalk marks are scrubbed off the Back by a man who does not know what they are.".
-  Ending moored "The Dowager on a String" when closing() and moored() "At first light the Dowager rises. She rises to two hundred fathoms and no more, with Moult's forty stakes ringing like a struck harp and the village in her shadow. She hangs there, on a string, with the sun behind her. Every night she sings, and it comes down the chimneys of Stranding as a feeling in the teeth. The lamps burn blue, and nobody on the Row can quite say why they have stopped lighting them.".
-  Ending low_sky "Ten Feet Up" when closing() and lowSky() "She lifts, with a sound like an enormous breath drawn in, and hangs ten feet off the moor, in the wind, with her tail trailing heather. She does not rise further. Something in her is bleeding; she cannot go. Under her the Row has become a village on stilts, and the sheep graze on the grass beneath the whale. Perhaps in a year she will mend. Perhaps someone will think to look in the Airs.".
-  Ending long_fall "The Long Fall" when closing() and lame() and riding() "She rises, and tilts. You hold the line, and the moor falls away, and the whole of Skelder lies under you like a map; then the wound opens, and she turns her side to the wind. It takes three days. When the Nethersea comes up you let go together, because there is nothing else to do, and what you remember is the noise.".
-  Ending crooked_rise "She Rose Crooked" when closing() and lame() "She rises, and tilts, and goes east in the dawn with the Blowhole's lamp still lit in her mouth and the iron still in her side, and a whole village on the moor under blankets watches her out of sight. Three days later a sound comes from the direction of the sea that people in Stranding will not talk about.".
-  Ending aboard "The View from the Back" when closing() and whole() and riding() "The Dowager rises. She does it as a tide does it: the ground goes quietly away, and the hills that were above you are below you, and the sun comes up out of a floor of cloud in the east, lighting a whale the length of a cathedral, and a sheep, and you. She is not in pain. At a thousand feet she turns, very slowly, to look at the moor, and then, with the faintest tremor in the great hide, she goes on.".
-  Ending first_light "First Light on the Third Day" when closing() and whole() "The Dowager rises. She does it slowly, like a woman getting out of a chair: first the tail, then the great fins, then the whole of her, with the Blowhole's lamp lit in her mouth and the chapel's ribs standing out against the dawn. A hundred and thirty people stand on the moor in blankets and do not speak. The ground where she lay is bare, and warm. By nine she is a cloud. By noon she is the shape of one.".
 }

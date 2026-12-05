@@ -1,0 +1,107 @@
+---
+id: eelbell
+title: The Eel Bell
+---
+EVENT begins when within(party, quillet) and not begun(quillet)
+(Assert begun(quillet).) (Set begunAt(quillet) to watch(clock).)
+---
+// ── The Warden's cresset: a fire, if there is no bell ───────────────────────────────────────────────────────────
+THING cresset: the Warden's cresset, at gate_foot
+COLD. On a post at the tower's foot stands an iron fire-basket, black with old fires, empty.
+LAID. The cresset is laid with charcoal and waits for a light.
+LIT. The cresset burns on its post, red, with the tide-wind tearing at it.
+Change lay "Lay a sack of charcoal in the Warden's cresset" from cold to laid consuming eb_charcoal.
+Change kindle "Kindle the Warden's cresset" from laid to lit when tideOn() "It is too early: a fire in the cresset now would be burned out by the tide.".
+---
+// ── The night itself ────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION take-turn
+> [if bell is hung] [when at(bell, site) and tideOn() and not dawnOn() and turns(bell) < 4] Take a turn on the bell-rope
+*You take the rope. The bell comes up out of the dark above you with a weight that wants your shoulders, and goes out over the washes, and you pull, and it comes again. At the end of the hour your palms are open, and you can feel your heartbeat in them.*
+(time 6) (Increase rope(bell) by 1.) (Increase turns(bell) by 1.)
+---
+EVENT tide_bell_strikes when within(party, washes) and tideOn() and state(bell, hung) and not nightTold(bell)
+*At the turn of the dusk the bell begins. Strike by strike it goes out over the washes: at first a stranger to the air, and then somebody's. Down at the staithe nobody speaks. Out on the dark water, one by one, the lanterns turn.*
+(Assert nightTold(bell).)
+---
+EVENT tide_no_bell when within(party, washes) and tideOn() and not state(bell, hung) and not nightTold(bell)
+*The tide comes up the washes and there is no bell. The louvres of the church are empty. At the gate Dyce stands with a feather and a prayer, and in Quillet nobody sleeps.*
+(Assert nightTold(bell).)
+---
+EVENT ringers_come when within(party, washes) and tideOn() and state(bell, hung) and ringer(rushby) and ringer(dyce) and not nightTold(frame)
+*Dyce and Rushby come up the ladder at the same time and find that the loft is not large. Rushby takes the rope on the east side of the bell. Dyce takes the west. Neither of them looks across. The bell, between them, begins to speak in one voice.*
+(Assert nightTold(frame).)
+---
+SITUATION ring-grandam
+> [if grandamKept] [if grandam is cradled] [if bell is hung] [unless grandamRung] [when at(grandam, site) and tideOn() and not dawnOn()] Strike the Grandam's cradled lip beneath the new bell
+*Dyce shows you where to set the hammer: not on the crack, but under it, where a bell's lip remembers the whole circumference. The blow is broad and ugly and very low. Above, the new bell answers clear. For six breaths the two voices do not agree. Then something in the water takes the lower one.*
+(time 6) (grandamRung)
+---
+EVENT eels_run when within(party, washes) and midTide() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 and not grandamRung(party) and not nightTold(weirs)
+*At two in the morning the eels come. They come down the weir-channel out of the dark in a line, silver, in a river of silver, over the sills and into the V of the withies and into the traps, as if called, which they have been. Along the bank the whole of Quillet stands in the mud with lanterns and makes no sound at all.*
+(Assert nightTold(weirs).)
+---
+EVENT old_voice_answers when within(party, washes) and grandamRung(party) and midTide() and not nightTold(weirs)
+*The lower voice goes out under the new one and the silver eels divide. Half hold for the traps. Half turn east, nose to tail, toward a cut in the bank nobody had sounded since the old bell cracked. Out over the washes, thirty lanterns keep to the clear strike above them. Quillet can hear the difference between a bell for men and a bell for eels.*
+(Assert nightTold(weirs).)
+---
+EVENT rope_fails when within(party, washes) and midTide() and state(bell, hung) and rope(bell) < 6 and not nightTold(weirs)
+*At three in the morning the rope goes slack, and the bell winds down in the dark, a note at a time, as a clock does. Nobody is left to take it.*
+(Assert nightTold(weirs).)
+---
+EVENT sount_in_loft when within(party, washes) and state(bell, hung) and not nightTold(sount)
+*Sount has come along the bank after you, slowly, in the dark, and stands in the door at the foot of the tower with one palm flat on the stone.*
+(Assert nightTold(sount).) (sount to gate_foot)
+---
+EVENT fate_maudlin when within(party, washes) and greyOn() and state(bell, hung) and ringer(greave) and cutNames(bell) and not fateTold(greave)
+*Maudlin Greave rings her turn with her left hand on the bell's shoulder, and as she rings she reads the seven names with her thumb, one at a time, as she would read a child's palm. Edric is the first.*
+(Assert fateTold(greave).)
+---
+EVENT fate_maudlin_spurned when within(party, washes) and greyOn() and state(bell, hung) and maudlinBetrayed(party) and not fateTold(greave)
+*Maudlin Greave does not come to the tower. Her spoons are in the bell, and her husband's name is not. At dawn her door is shut, and the boots by her hearth have been taken away.*
+(Assert fateTold(greave).)
+---
+EVENT fate_dyce_rushby when within(party, washes) and greyOn() and state(bell, hung) and ringer(rushby) and ringer(dyce) and not cracked(bell) and not fateTold(dyce)
+*Towards morning Rushby and Dyce have changed sides of the bell, without a word, because the east rope had a worse pull; and in the grey hour Rushby says over the sound of it, in the voice of a man talking to a rope,*
+DYCE (Dyce says). You'll want to ease your hands. (beat) Aye.
+*It is eleven words in two years.*
+(Assert fateTold(dyce).)
+---
+EVENT fate_dyce_cracked when within(party, washes) and greyOn() and state(bell, hung) and cracked(bell) and ringer(dyce) and not fateTold(dyce)
+*Dyce rings the cracked bell as though it were an old dog he had been told was dead. He does not use the word. He does not say anything until the light comes, and then he says,*
+ANSGAR. I know this voice.
+(Assert fateTold(dyce).)
+---
+EVENT fate_wickens when within(party, washes) and greyOn() and state(bell, hung) and ringer(wickens) and not fateTold(wickens)
+*Up on the ridge, unwatched for a night, Wickens's clamp has got its wind and gone: twelve days' charcoal, white ash under the turf. He is told at dawn by a boy.*
+WICKENS (says Wickens) (who had left it to ring a bell). Well. It was due.
+(Assert fateTold(wickens).)
+---
+EVENT fate_aggie when within(party, washes) and greyOn() and state(bell, hung) and ringer(pargill) and not fateTold(pargill)
+*Aggie Pargill rings from midnight to two in her good apron, swearing steadily, with a pewter pot of something on the floor beside her that is not for the rope.*
+(Assert fateTold(pargill).)
+---
+EVENT fate_posy_biscuit when within(party, washes) and greyOn() and state(bell, hung) and cutBiscuit(bell) and not fateTold(posy)
+*Posy Rushby has come to the foot of the tower to look at the name on the bell's shoulder, which she cannot read from there, and does not need to. The cat has come with her. The cat takes no notice at all.*
+(Assert fateTold(posy).)
+---
+EVENT fate_posy when within(party, washes) and greyOn() and state(bell, hung) and posyTrusts(party) and not cutBiscuit(bell) and not fateTold(posy)
+*Posy Rushby sits on the bell-loft step all night with Biscuit asleep in her arms, humming, in time, under the bell.*
+(Assert fateTold(posy).)
+---
+EVENT fate_sount when within(party, washes) and greyOn() and state(bell, hung) and toldSount(party) and not fateTold(sount)
+*Sount has not moved from the tower stair. She has her left ear against the stone and her right palm on it, and her lips are moving, as if counting.*
+(Assert fateTold(sount).)
+---
+EVENT fate_sweet when within(party, washes) and greyOn() and state(bell, hung) and silvered(furnace) and not fateTold(furnace)
+*Whoever takes the rope says the same thing, in different words: that there is a sweetness in the strike which the old bell did not have, a small high edge like the last of the light on a wet slate. Three silver spoons are somewhere in that.*
+(Assert fateTold(furnace).)
+---
+EVENT fate_grandam_sold when within(party, washes) and greyOn() and grandamSold(party) and not fateTold(grandam)
+*Before dawn Eve Rasp's cart goes up the sea-bank road with the Grandam's chalked pieces under tarpaulin. Dyce watches it pass without lifting a hand. At the bend the crate catches in a rut, the broken lip touches the board under it, and for a moment everyone on the road hears a low wrong note in a thing that has no room to speak.*
+(Retract at(grandam, staithe).) (Retract at(rasp, staithe).) (grandam to road) (rasp to road) (Assert fateTold(grandam).)
+---
+EVENT fate_rushby_bitter when within(party, washes) and greyOn() and state(bell, hung) and rushbyBitter(party) and not fateTold(rushby)
+*Rushby comes down to the foot of the tower in the grey hour and stands with his head on one side, listening, as a man listens to a stranger at his door.*
+TOBIAS. That is not the Grandam.
+*He is right, and he says it gently, which is worse.*
+(Assert fateTold(rushby).)

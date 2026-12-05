@@ -1,9 +1,13 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "gourd.scene",
     "gourd.kyr",
+    "count.scene",
     "count.kyr",
+    "company.scene",
     "company.kyr"
   ],
   "rules": [

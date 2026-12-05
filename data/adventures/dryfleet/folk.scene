@@ -1,0 +1,238 @@
+---
+id: dryfleet
+title: The Sea Is Late
+---
+CHAPTER ch_late: The Sea Is Late when within(party, country)
+*Landfall has chalked OUT on its slate for nineteen years. There is a stain at the foot of the slipway, and a pilot out on the Rise who says the sea is coming.*
+---
+CHAPTER ch_third: The Third Day when day(clock) == 3 and within(party, country)
+*The air has changed. It smells of cold stone and rust, and nothing on the flat is quite still.*
+---
+// ── Hesper Aldous, harbourmistress ──────────────────────────────────────────────────────────────────────────────
+PERSON hesper: Hesper Aldous, at wall
+Role "harbourmistress". Ancestry human. Level 3. Peaceable. Pronouns she. Manner stoic. Likeness "navigator".
+*A woman in a pilot's coat stands on the harbour wall with a stub of chalk, looking at a slate the size of a door. It says OUT.*
+HESPER ALDOUS. Don't lean on that. It has never been wrong.
+AGAIN:
+*'Still out,' says Hesper, or 'Still drawing,' as the slate has it.*
+FAREWELL:
+HESPER. Mind the edge. Thirty feet, these nineteen years.
+---
+THING slate: the tide-slate, at wall
+OUT. The slate leans on the parapet. It says OUT, in a hand worn very square.
+DRAWING. The slate says DRAWING, in the same square hand, a little larger than OUT.
+IN. The slate says IN, and under it the date, and under that a smaller word that has been rubbed out and written again.
+---
+EVENT slate_turns when hesperBelieves(party) and state(slate, out)
+(slate is drawing)
+---
+EVENT slate_in when returnOn() and not state(slate, in)
+(slate is in)
+---
+SCENE hesper-slate with hesper
+> [once] Ask Hesper about the slate
+HESPER. Six thousand nine hundred and forty mornings. I have missed none. I am not waiting. I am recording.
+*She taps the chalk on the stone.*
+HESPER. Bring me two signs of the sea and I will write them.
+(learn signs_known)
+> [once] Ask Hesper where the sea went
+HESPER (CONT'D). Out past the Tern Light, in one tide, with our moorings on its back.
+*She does not look at the mud.*
+HESPER. At Tolt they say the sea knocks, and you answer. Here it did not knock.
+*A pause.*
+HESPER. Ketil Auger on the Rise says it is coming back. He has said so every spring.
+(learn ketil_known)
+> [once] Ask Hesper about the harbour lamp
+HESPER. I trim it every dusk. A light is not hope. A light is a habit.
+*She nods at the tower out on the mud.*
+HESPER. Ketil's has been dark eleven years, for want of oil.
+(learn lightdark_known)
+> [once] [when knows(party, weep_known)] Tell Hesper the stain on the slipway tastes of salt
+HESPER. It rained in March. It rains on mud.
+*She looks down the slip all the same.*
+HESPER. It is wider than it was. I will give you that.
+(proofTold +1)
+> [once] [when knows(party, gulls_known)] Tell Hesper the gulls are back at the Tern Light
+HESPER. Gulls go where there is rubbish.
+*She lowers the chalk.*
+HESPER. There was never rubbish on the Rise. I will give you that too.
+(proofTold +1)
+> [once] [when knows(party, clams_known)] Tell Hesper the clams in the gardens are opening
+HESPER (says Hesper flatly). Ketil's clams. They have opened a finger's width every spring since the second year.
+*She does not say how many were open this time. She does not ask.*
+(proofTold +1)
+> [once] [when knows(party, crabs_known)] Tell Hesper the crabs have come up out of the mud
+HESPER. Crabs.
+*She turns the chalk over.*
+HESPER. All at once, the boy says?
+*She writes a small mark beside the slate.*
+(proofTold +1)
+> [once] [when knows(party, draw_known)] Tell Hesper you have heard the Draw yourself
+*She says nothing for a while.*
+HESPER. Nineteen springs I told him he was wrong.
+*It is not an answer.*
+(proofTold +1)
+---
+EVENT hesper_turns when at(party, wall) and proofTold() >= 2 and not hesperBelieves(party)
+*Hesper puts the chalk down on the parapet.*
+HESPER. Nineteen years I wrote what was so. I will go on.
+*She wipes the slate with her sleeve, taking a long time over the corners, and writes one word. DRAWING.*
+(hesperBelieves)
+---
+SITUATION wall-count at wall
+[if you know signs_known] [unless hesperBelieves] [when proofTold() == 1] *Beside OUT on the slate is one small chalk mark.*
+---
+SCENE hesper-oil with hesper
+> [once] [when hesperBelieves(party) and knows(party, lightdark_known)] Ask Hesper for lamp-oil for the Tern Light
+*She goes into the lamp-house behind the wall and comes out with a can, and holds it a moment before she hands it over.*
+HESPER (she says). Eleven years in there for no reason. Do not spill it.
+(+1 lamp_oil)
+---
+// ── Tamsin Lundy, who was born the night the sea left ─────────────────────────────────────────────────────────
+PERSON tamsin: Tamsin Lundy, at quay
+Role "a girl born the night the sea left". Ancestry human. Calling ranger. Level 2. Peaceable. Pronouns she.
+Manner cheerful. Likeness "beachcomber".
+*A girl of nineteen sits on the lip of the quay with her boots over thirty feet of nothing and a bucket beside her. She pours a cup of water over the edge and watches it go.*
+TAMSIN (she says). It goes down. Every time. They say the sea goes down too, only further.
+AGAIN:
+TAMSIN (pouring). Down. Still down.
+JOINS:
+*Tamsin picks up the bucket, looks into it, and puts it down again, carefully, on the quay.*
+TAMSIN. It will be there when we come back.
+LEAVES:
+TAMSIN. I'll wait here.
+*She sits down on a bollard and watches the horizon like a woman with an appointment.*
+---
+SCENE tam-bucket with tamsin
+> [once] Ask Tamsin about the bucket
+TAMSIN. Sweet water, for my gran. Samphire Gannel. She keeps the alehouse out at the Fleet, and there is none out there.
+*She pours a cupful over the edge.*
+TAMSIN. I'm learning what water does. It goes down.
+(learn tamsin_gran_known)
+> [once] Ask Tamsin about her grandmother
+TAMSIN. Samphire Gannel keeps an alehouse on a ship. Out on the flat. She sent me ashore at six, to grow up among believers in tomorrow.
+*She turns the cup in her fingers.*
+TAMSIN. I've been out three times. She makes me stay for the soup.
+(learn tamsin_gran_known)
+> [once] Ask Tamsin what she thinks the sea is like
+TAMSIN (CONT'D). Wet and salt, my gran says. It smells like the inside of a pocket.
+*She grins.*
+TAMSIN. I would like to be disappointed by it properly. I've been getting ready for nineteen years.
+(learn tamsin_gran_known)
+> [once] Ask Tamsin about the stain on the slipway
+TAMSIN. Taste it. I did. Salt.
+*She wipes the finger on her coat.*
+TAMSIN. Hesper says rain. It hasn't rained *up*.
+(learn stain_heard)
+> [once] Tell Tamsin you are going out to the Fleet
+*Tamsin is on her feet before you finish.*
+TAMSIN. Nineteen years I've waited for that.
+*She looks at the bucket.*
+TAMSIN. I know the shell way across. Take me.
+(you can recruit tamsin) (Set hire(tamsin) to 0.)
+---
+EVENT tam_gardens once when at(party, gardens) and travelsWith(tamsin, party)
+*Tamsin has stopped in the middle of the Shell Road with her mouth a little open. Along both sides, as far as there is anything to see, the great shells are breathing. A lip lifts, a finger's width, and settles. Tamsin whispers.*
+TAMSIN (CONT'D). They're *waking*. Hush. I'm going to have a feeling.
+---
+// ── Orlo Carrick, who sails the marl ────────────────────────────────────────────────────────────────────────────
+PERSON orlo: Orlo Carrick, at shed
+Role "master of the land-cutter Hare". Ancestry human. Level 2. Peaceable. Pronouns he. Manner jovial.
+Likeness "captain".
+*A young man with salt in his hair, and no sea in the world to have got it from, is polishing a boom.*
+ORLO (he says). Carrick. The Hare is mine. The marl is nobody's.
+*He looks you over.*
+ORLO. Are you the wind? No? Pity.
+AGAIN:
+ORLO (hopefully). Wind?
+*He holds up a wet finger to the shed door, and finds out for himself.*
+---
+SCENE orlo-hare with orlo
+> [once] Ask Orlo about the Hare
+ORLO. Three wheels, one sail, one idea. Forty minutes to the Fleet across the marl, when the wind is up.
+*He pats the boom.*
+ORLO. You do not stop. That is the whole instruction.
+(learn hare_known)
+> [once] Ask Orlo about the marl
+ORLO. A skin of dry mud over a bog. It holds a cutter at speed and nothing at rest. The shell way goes round it, four dull hours.
+*He holds up one finger.*
+ORLO. On the Hare, pick one mast on the skyline and fix your eye on it.
+(learn marl_known)
+---
+SITUATION orlo-wind at shed
+[unless windUp] [if you know hare_known] [if orlo is at shed] [when not returnOn()] [as sign] *Orlo has a wet finger up at the shed door. 'Not yet,' he says. 'It never comes while you stand.'*
+---
+SCENE orlo-warn with orlo
+> [once] [when knows(party, timing_known)] Tell Orlo the sea comes back at the third dusk
+ORLO (after a while). Ah.
+*He looks at the Hare on her three wheels.*
+ORLO. She won't float, you know.
+*He puts a hand flat on the mast.*
+ORLO. Third dusk. I'll have her on the Rise by noon. I'd like to see it from the *front*.
+(orloWarned)
+---
+EVENT wind_rises when not windUp(party) and dice(clock) <= 32
+(windUp)
+---
+EVENT wind_falls when windUp(party) and dice(clock) >= 66
+(no longer windUp)
+---
+// ── Samphire Gannel, who runs the Wet Bar ───────────────────────────────────────────────────────────────────────
+PERSON samphire: Samphire Gannel, at wet_bar
+Role "keeper of the Wet Bar". Ancestry human. Level 2. Peaceable. Pronouns she. Manner jovial.
+Likeness "tavernkeeper". Sells rations for 2 coin from 6.
+*A small woman with a ladle stands behind a bar made from a hatch-cover, and does not smile.*
+SAMPHIRE (she says). Gannel. Samphire. It is called the Wet Bar. It is a joke. It has matured.
+*She pulls a measure of dark ale.*
+SAMPHIRE. You'll be wanting the soup.
+AGAIN:
+SAMPHIRE. Back. Mind the lean. It's load-bearing.
+FAREWELL:
+SAMPHIRE. Mind the planks. Manners hold the Fleet together.
+---
+SCENE sam-bar with samphire
+> [once] Ask Samphire about the Wet Bar
+SAMPHIRE. The Cormorant, a Marchbank brig. Nine years in the Tolleth trade. I cut her an opening myself, with a stolen saw.
+*She raps the bar.*
+SAMPHIRE. One timber for a keel, tarred every spring.
+(learn cormorant_known)
+> [once] Ask Samphire about the sea
+SAMPHIRE. It left. In one tide. I woke up and the window was a wall of mud.
+*She wipes a clean mug.*
+SAMPHIRE. I was *furious*. I still am. It never stayed to be got over.
+(learn samphire_angry)
+> [once] [when knows(party, cormorant_known)] Ask Samphire about the Cormorant's keel
+SAMPHIRE. Knock on it. Every salvager on the flat has. It rings.
+*She nods at the hatch.*
+SAMPHIRE. She is the only ship out here I would call sound.
+(learn keel_rings)
+> [once] [when knows(party, timing_known)] Warn Samphire the sea comes back at the third dusk
+SAMPHIRE. Warn me. The sea warned me itself, nineteen years ago.
+*She does not look up.*
+SAMPHIRE. If it is coming, it can find the Wet Bar. We'll be open.
+(samphireWarned)
+---
+SITUATION sam-board at wet_bar
+[if samphireWarned] [unless samphireMoved] [when not returnOn()] *A board is chalked behind the bar: OPEN AT DUSK, THIRD DAY.*
+[if you know samphire_angry] [unless samphireMoved] [when not returnOn()] *Samphire keeps her back to the stern windows, where the flat is.*
+---
+SCENE sam-reunion with samphire
+> [once] [if party is at wet_bar] [when travelsWith(tamsin, party)] Bring Tamsin forward
+*Tamsin stands in the doorway of the Wet Bar with her bucket. Samphire Gannel puts down the ladle. For a time the only sound in the room is the stove.*
+SAMPHIRE. You've got taller. I planned for that.
+TAMSIN. You planned for me to be six. I planned for you to be *gone*, which is different.
+*She comes round the bar. She does not hug her. She takes the bucket out of her hand and looks into it, and finds it full of fresh water, carried twelve miles.*
+TAMSIN (says Tamsin). It's coming back. I tasted it.
+SAMPHIRE (very quietly). Ah. Then I had better be in a fit mood.
+(samphireMoved)
+---
+EVENT sam_lashes once when samphireMoved(party) and at(party, wet_bar) and day(clock) == 3 and hour(clock) >= 12 and not returnOn()
+*Samphire has lashed every cask on the Wet Bar's deck with her own hands, and is going from one to the next, knocking on each with a ladle.*
+SAMPHIRE. I won't be ready. I will be *dressed*.
+---
+SCENE seat-reflection with hesper
+> [id seat_reflection] [once] [if hesperBelieves] Ask Hesper what the slate teaches a king
+HESPER. Write what is so, every morning. Even OUT. Then the morning it changes, folk believe the slate.
+*She holds up the chalk.*
+HESPER. Tell Dun Rì a harbourmistress said so.
+(learn seat_witness)

@@ -1,0 +1,61 @@
+---
+id: lowlight
+title: Act Three at Lowlight
+---
+SITUATION walkers-wait at boards
+[when bears(4) and walkers()] [as sign] *The trap breathes out cold. Whoever is with you could not follow you into it; they would have to be asked to wait here.*
+// ── The Playhouse, lit and dark ──────────────────────────────────────────────────────────────────────────────────
+[if cueMended] [as sign] *Cue has trimmed the footlights; they burn along the lip of the boards, level and gold, and the painted sea on the back-cloth has colours again.*
+[when not lit()] [as sign] *There is no light on the boards but what you carry in. A scene could not be played in this.*
+---
+SITUATION pit-full at pit
+[if sceneDone] [as sign] *The pit is full of grey shapes, standing.*
+---
+EVENT curtain_quince when sceneDone(party) and travelsWith(quince, party)
+*In the pit, Odiot Quince has taken out a pen and a notebook, and put them away unused. He is weeping into the handkerchief he has been saving for something. 'Unbearable,' he says thickly. 'Five stars. I shall have to retire.'*
+---
+EVENT curtain_cue_tibyl when sceneDone(party) and cueMended(party) and travelsWith(elowy, party)
+*In the box, Cue lowers the book. 'Young person,' it says to Elowy, 'have you ever considered a career in the dark?' Elowy has. 'It is the going-quiet part,' she says, 'that I am good at.'*
+---
+EVENT curtain_cue when sceneDone(party) and cueMended(party) and not travelsWith(elowy, party)
+*From the box, a half-beat ahead of every line, Cue's whisper has never once been wrong. As the last word falls it says, to itself, 'So *that* is how it ends,' and does not move again. The shears close with a small contented click.*
+---
+// What the scene did is the world's (its endings had said so in their words alone): the Pelters walk home up the
+// Stair, or go down through the boards together; the drummer goes up alone, or back to his apple, and the Reeve pays
+// the understudy six crowns at dawn.
+EVENT home_together once when playedOwn(party)
+(Retract travelsWith(marde, party).) (Retract travelsWith(holin, party).) (Retract at(holin, boards).) (marde to market) (holin to market)
+---
+EVENT gone_down once when playedWritten(party)
+(Retract travelsWith(marde, party).) (Retract travelsWith(holin, party).) (Retract at(holin, boards).)
+---
+EVENT holin_up once when playedTrue(party)
+(Retract travelsWith(holin, party).) (Retract at(holin, boards).) (holin to rope)
+---
+EVENT holin_back once when playedUnder(party)
+(Retract travelsWith(holin, party).) (Retract at(holin, boards).) (holin to kitchen) (6 gold more)
+---
+ENDING thirty_one_years: Thirty-One Years when playedOwn(party)
+*On the boards of Lowlight, Marde Pelter does not say *I will come down.* She says, in a voice they hear in the last row of the pit, that he has been a damned fool; that she kept his side of the bed eleven years and then gave it to a dog; that she is fifty and cross and has a rope to see to; and that if he is coming home he can come up the Stair on his own two feet and have his supper like anyone. Holin says,*
+MARDE. Yes.
+*In the pit something large and grey rises, and for the first time in three hundred years the sea-folk applaud. They have never learned how. It sounds like surf in a cave. They walk up the Stair together, his arm through hers, while behind them the Bore shuts the Playhouse like a book. Every Ebb after, when someone is lost to the Bore, the Reeve rings the bell three nights running. Somebody might be listening.*
+---
+ENDING salt_wife: The Salt Wife when playedWritten(party)
+*Marde Pelter says what is written. *I will come down,* she says, and the boards are suddenly warm and wet, and a stair is there where no stair was. She goes down it on Holin's arm without looking back, in her Reeve's apron. The pit rises like a tide. They applaud, and they do not stop, and for once the sound is exactly what they wanted, which is no comfort to anyone who loved her. By morning the Stair has a new Reeve, a cousin, who rings the Bore in by the almanac and is late. Every Long Ebb since, a woman in a good grey coat stands at the sea's last inch and watches the lanterns, and does not wave.*
+---
+ENDING good_understudy: A Good Understudy when playedUnder(party)
+*You say the Wife's lines, because there is no one else, and not the written ones: what you would say to a man who has waited this long for a goodbye. Holin listens with his whole face. When you have finished he says, 'She would have said it worse,' and kisses your hand, and goes down through the boards to the table with the apple on it. In the front row Morwy blows her nose on her sleeve. 'An ending,' she says. 'Not a true one. But *meant.*' At dawn on the Stair, Marde Pelter asks what you brought from the Playhouse. 'Nothing,' you say. It is the hardest lie of your life, and she knows it, and pays you six crowns.*
+---
+ENDING true_sentence: A True Sentence when playedTrue(party)
+*You open your mouth for the Wife's lines and the mask will not let you. What comes out is only what is so: that the woman he married is fifty and has kept a rope for thirty-one years; that she has not once gone past it; that she is not waiting, because waiting is done for someone who is coming, and she has not let herself think he was. Holin listens with his whole face. 'Well,' he says. 'That is a better speech than the one in the book.' In the pit, one by one, the grey coats stand. Morwy does not clap. She says 'There,' very quietly, as to a pail at last full. At the turn Holin goes up the Stair alone, in his blue coat, ahead of the sea, and stands at the iron post until the Reeve looks round. What she says to him is hers. That night the bell rings once, and stops.*
+---
+ENDING set_down: Set Down by the Sea when borne(party)
+*The Bore comes up the Flats with a sound like a cart on a stone bridge, and then it is not a sound. It lifts you off your feet and holds you, quite gently, as one carries something over a threshold, and sets you down in the lantern light at the foot of the Stair, soaked, in front of two hundred people who are carefully not saying anything. Far out on the edge of the water a woman in a grey coat does not meet your eye. Marde Pelter rings the bell three times, because someone should.*
+MARDE. You went past the post. Well.
+*She wrings out your sleeve.*
+MARDE. What was it like?
+---
+ENDING quiet_night: A Quiet Night when boreAt() > 0 and watch(clock) >= boreAt() and not beyond() and not borne(party) and not sceneDone(party)
+*The Bore comes up the Flats a little before the almanac says, and the Stair cheers, as it does, because nothing is lost. You stay on the lantern side of the post with a hot eel and a good view. Out in the dark the sea takes the Playhouse back like a lid.*
+MARDE PELTER (to nobody, as she does every time, and sounds almost relieved). Next time.
+*In thirty-one years there will be another Ebb. The third act will not be waiting. It never is.*

@@ -10,13 +10,6 @@ Module lowlight "Act Three at Lowlight" {
   Query plain() means bears(3).
   Query silenced() means bears(5).
   Query lit() means bears(2) or cueMended(party) or holding(party, lantern).
-
-  Thing widow "the Widow's mask" at green_room {
-    Marvel.
-    State hung "The Widow's mask hangs on its hook.".
-    State worn "The Widow's mask is on your face.".
-    Tries looking.
-  }
   Observe widow_look_1 near widow when tried(widow, looking) and virtue(widow) == 1 "Held to the nose, the Widow's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
   Observe widow_look_2 near widow when tried(widow, looking) and virtue(widow) == 2 "A thread of light runs under the paint of the Widow's mask, like a vein in a wrist, and brightens when you turn it.".
   Observe widow_look_3 near widow when tried(widow, looking) and virtue(widow) == 3 "The mouth of the Widow's mask has been worn smooth by a thumb, as a mouth is worn by being asked something.".
@@ -39,13 +32,6 @@ Module lowlight "Act Three at Lowlight" {
     Time 1 minute.
     On success { Assert state(widow, hung). }
     Result "You hang the Widow's mask on its hook. The room goes back to being a room.".
-  }
-
-  Thing pilot "the Pilot's mask" at green_room {
-    Marvel.
-    State hung "The Pilot's mask hangs on its hook.".
-    State worn "The Pilot's mask is on your face.".
-    Tries looking.
   }
   Observe pilot_look_1 near pilot when tried(pilot, looking) and virtue(pilot) == 1 "Held to the nose, the Pilot's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
   Observe pilot_look_2 near pilot when tried(pilot, looking) and virtue(pilot) == 2 "A thread of light runs under the paint of the Pilot's mask, like a vein in a wrist, and brightens when you turn it.".
@@ -70,13 +56,6 @@ Module lowlight "Act Three at Lowlight" {
     On success { Assert state(pilot, hung). }
     Result "You hang the Pilot's mask on its hook. The room goes back to being a room.".
   }
-
-  Thing fool "the Fool's mask" at green_room {
-    Marvel.
-    State hung "The Fool's mask hangs on its hook.".
-    State worn "The Fool's mask is on your face.".
-    Tries looking.
-  }
   Observe fool_look_1 near fool when tried(fool, looking) and virtue(fool) == 1 "Held to the nose, the Fool's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
   Observe fool_look_2 near fool when tried(fool, looking) and virtue(fool) == 2 "A thread of light runs under the paint of the Fool's mask, like a vein in a wrist, and brightens when you turn it.".
   Observe fool_look_3 near fool when tried(fool, looking) and virtue(fool) == 3 "The mouth of the Fool's mask has been worn smooth by a thumb, as a mouth is worn by being asked something.".
@@ -99,13 +78,6 @@ Module lowlight "Act Three at Lowlight" {
     Time 1 minute.
     On success { Assert state(fool, hung). }
     Result "You hang the Fool's mask on its hook. The room goes back to being a room.".
-  }
-
-  Thing m_sea "the Sea's mask" at green_room {
-    Marvel.
-    State hung "The Sea's mask hangs on its hook.".
-    State worn "The Sea's mask is on your face.".
-    Tries looking.
   }
   Observe m_sea_look_1 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 1 "Held to the nose, the Sea's mask is damp inside and smells of a kitchen on a Sunday: roast, wet wool, somebody's soap.".
   Observe m_sea_look_2 near m_sea when tried(m_sea, looking) and virtue(m_sea) == 2 "A thread of light runs under the paint of the Sea's mask, like a vein in a wrist, and brightens when you turn it.".
@@ -130,9 +102,7 @@ Module lowlight "Act Three at Lowlight" {
     On success { Assert state(m_sea, hung). }
     Result "You hang the Sea's mask on its hook. The room goes back to being a room.".
   }
-
   Observe recall at green_room as sign when bears(1) "You remember Act Three as it was written: the Wife stands on the boards of this Playhouse and says *I will come down*, and goes down." teaches f_written.
   Observe hush_hears at green_room as sign when silenced() "Under the floor, under the silence, someone is humming over a small task. A voice says, to nobody, 'Not yet. Nearly.'" teaches f_under.
   Observe hush_hears_boards at boards as sign when silenced() "Under the boards, in the silence, a man's voice says, 'Not yet. Nearly.' It is quite close, and quite unafraid." teaches f_under.
-  Observe lamp_face at green_room as sign when bears(2) "Your face throws long shadows of everything in the room.".
 }

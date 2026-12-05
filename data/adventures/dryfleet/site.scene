@@ -1,0 +1,50 @@
+---
+id: dryfleet
+title: The Sea Is Late
+description: Landfall, a harbour town nineteen years from the sea; the Dry Fleet, five ships stranded twelve miles out on the mud; and a pilot on a lighthouse floor who says the water is coming back on the third dusk.
+---
+// ── What the places are ─────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+ *The road comes down off the last hill, and the land stops. Where the sea should be, the world goes on grey and flat to the sky, with a harbour wall standing in front of it like a man at a window.*
+---
+SITUATION wall-scene at wall
+ *A harbour wall of black stone, with a slate the size of a door leaning against its parapet. Beyond the parapet the harbour is thirty feet of cracked mud, a slipway running down into nothing, and the ribs of a pilot-boat.*
+[if from 17 o'clock] [unless tern_lamp is lit] [when not returnOn()] [as sign] *The tower out on the rise is dark. The harbour lamp on the wall behind you is lit, and has been every dusk for nineteen years.*
+---
+SITUATION quay-scene at quay
+ *The quay's stones are worn to a shine along the edge, where nineteen years of boots have come to the drop and stopped. The cutter-shed leans on one side. A stair of wet-stained steps goes down the slipway.*
+---
+SITUATION shed-scene at shed
+ *A long shed smelling of tar and tallow. In it, on three wheels as tall as a man, stands a boat with a mast and no sea.*
+[if windUp] [when not returnOn()] [as sign] *The shed's flag is standing straight out from its pole.*
+---
+SITUATION slip-scene at slip
+ *The slipway ends in grey mud. Past it a road of crushed oyster shell runs out across the flat in a white line, and is lost.*
+---
+SITUATION gardens-scene at gardens
+ *The shell road crosses a field of grey mud scattered with white boulders. They are not boulders. Each is a shell the size of a barrel, half sunk, its lips shut, in rows that run away to both horizons.*
+[when not returnOn()] [as sign] *Here and there a lip stands open the width of a finger. Inside it is wet.*
+---
+SITUATION landing-scene at landing
+ *The shell road ends at a ramp of planks, and the ships begin. Five hulls stand on the mud at all angles, linked by walkways and washing lines, with smoke going up from a chimney in a deck.*
+---
+SITUATION street-scene at street
+ *Hull Street is a boardwalk laid between the ships at the height of their rails, fenced with oars and hung with nets, lamps and wash. Doors have been cut in the planking. A cat looks down from a figurehead.*
+---
+SITUATION wet-bar-scene at wet_bar
+ *The Cormorant's main deck is a taproom under a roof of sailcloth. Barrels on cradles, a bar made from a hatch-cover, a stove in the galley skylight. The floor has a slight, comfortable lean.*
+---
+SITUATION keel-scene at keel_hold
+ *The brig's keel-hold is a wooden cave. Ribs the thickness of a man rise out of a keelson of one great timber, black with tar. The air is cold and tastes of old rope.*
+---
+SITUATION lace-scene at lace_hold
+ *The Brightwork's hold has no floor but the mud. Her ribs stand round it like a drawn bow, and between them tarpaulins, tied down with rope, cover a mound the height of a house. A marble bath stands at the top, in the open, like a throne.*
+---
+SITUATION stage-scene at stage
+ *The Pleasance's deck is a stage: a proscenium of painted boards, a sea of blue silk on poles, and in the wings a gilded sun on a pulley. The whole thing stands three storeys above a flat bottom. It sways when anyone coughs.*
+---
+SITUATION foot-scene at light_foot
+ *The Tern Light's ground floor is a round stone room with a stove, a cot, and a copper bowl as wide as a hat sunk into the flags. From the door the flat goes out grey on every side, and the Fleet is a cluster of masts at the edge of it.*
+---
+SITUATION lamp-scene at lamp_room
+ *The lamp room is a glass cage on the top of the tower. The great lens is wrapped in a sheet. From here the whole dry sea is one grey plate, and on its far side the town of Landfall is a line of black teeth.*

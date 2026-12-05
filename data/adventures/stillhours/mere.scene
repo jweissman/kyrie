@@ -1,0 +1,99 @@
+---
+id: stillhours
+title: The Still Hours
+---
+PERSON orrin: Orrin Sellow, at shore
+Role "keeper of the Sellow's young". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*An old man with a beard like moss sits on a root as thick as a road, with his boots in the mere. He is greatly surprised.*
+ORRIN SELLOW. Post. There is no post. How did you come?
+AGAIN:
+ORRIN. Still here. It is where the work is.
+FAREWELL:
+ORRIN. Tell her I am well. Tell her I did not mind.
+---
+SCENE orrin-work with orrin
+> [once] Ask Orrin what he does here
+ORRIN. Teach. There are forty-one of us in the crowns. A seedling must be shown how to stand. It must be taught that a stander in a doorway is worth going round. That is the whole of the Sellow. It goes round nobody by nature. It has been taught.
+*He rubs his beard.*
+ORRIN. It comes to Haywad each time to ask if it is still welcome. Every held doorway says yes.
+(learn crowns_taught)
+> [once] [when knows(party, orrin_ran)] Ask Orrin about the doors that fell
+ORRIN (after a long time). It does not understand that. An empty doorway. A runner. It is a wood. It has been taught a good deal, and never fear.
+*He studies his boots.*
+ORRIN. I used to call that the wood's failing.
+(learn runners_known)
+> [once] [when not eddaWent(party)] Ask Orrin about Edda
+ORRIN. Did she stand?
+*He does not wait.*
+ORRIN. She stood. I knew she would. I walked as slowly as I could, down the Way. I thought she might.
+*He laughs, and is quiet.*
+ORRIN. You cannot ask. It has to be the one thing a person does by themselves.
+(learn orrin_slow)
+> [once] [when not eddaWent(party) and not seedlingGiven(party)] Ask Orrin for something to take to Edda
+*He reaches behind him and breaks from the Leaner's lowest limb a seedling no longer than a spoon, with a ball of mere-mud on its roots, and puts it in a bread-crock.*
+ORRIN. Tell her it is the only way I know to be on the step. It will go round her, if she stands still. It will learn her.
+(+1 seedling_kind) (seedlingGiven)
+> [once] [when tibylGone(party) and tibylKnowsOrrin(party)] Ask Orrin about the girl the wood left
+ORRIN. Tibyl.
+*He looks across the shallows at a woman with a bundle, who is standing in the mere to her knees, humming.*
+ORRIN. She hums at the pitch they hum. I did too. I thought it was only me.
+(learn tibyl_pitch)
+> [once] [when eddaShaken(party) and eddaAsked(party)] Ask Orrin whether Edda could have been told
+ORRIN. Told. Yes. Had a stranger walked the whole way with a word like that, I'd have kissed them.
+*He considers.*
+ORRIN. Not to her face, though. She'd have gone for the chalk.
+(learn word_wanted)
+---
+SCENE edda-plant with edda
+> [once] [when holding(party, seedling_kind) and walkDone()] Give Edda Orrin's seedling
+*Edda looks at the crock for as long as it takes the kettle to boil, though there is no kettle.*
+EDDA. Four leaves. All facing the same way.
+*She does not take it. She makes a place on the step, between the first and second flag, with the chalk, and then she takes it, and sets it there in the sun.*
+EDDA (says Edda). It will want a stool. It needs company.
+(Spend seedling_kind from actor.) (seedlingPlanted)
+---
+SITUATION bare-hint at bare
+[if you know orrin_ran] [when walkDone()] [as sign] *Dunn Brank went after a cat the last time. The cat came back; the man did not. Whatever the cat was wearing is somewhere under this.*
+---
+SCENE sorel-bell with sorel
+> [once] [when holding(party, cat_bell_kind)] Give Sorel the bell from the Bare
+*Sorel puts down the dough. She turns the bell over in a floury hand until she finds the letters.*
+SOREL. He bought it at the Fair. The cat never rang. It was a dreadful bell.
+*She sits on a flour sack, quite suddenly.*
+SOREL. Thirty-one years I have been telling myself it was the cat he went after. It was the bell.
+*She laughs, and wipes her eyes with her wrist, and leaves flour on her cheek.*
+SOREL. Take what you like off the rack. All of it, if you like. No: three loaves. I am not a fool.
+(Spend cat_bell_kind from actor.) (sorelBell) (Give 3 rations to actor.)
+---
+SITUATION cat-bell-oven at oven
+[if sorelBell] [as ambience] *A very old cat on the flour sacks wears a brass bell, with the air of a creature wronged. It rings when he moves, and Sorel stops what she is doing every time.*
+---
+SITUATION seedling-step at notler_step
+[if seedlingPlanted] [as sign] *A bread-crock sits on the first flag, with a seedling in it the length of a spoon. All four leaves face east, and there is a second stool.*
+---
+EVENT dawn_tibyl when walkDone() and tibylGone(party) and not at(tibyl, shore)
+(tibyl to shore)
+---
+EVENT dawn_edda when walkDone() and eddaWent(party) and not at(edda, shore)
+(edda to shore)
+---
+EVENT shore_reunion heard at shore once when walkDone() and eddaWent(party) and at(party, shore)
+*Orrin Sellow stands up off his root, which takes some time. Edda Wendle is standing in the shallows with a chalk in her hand. Neither speaks. He is ninety-three. She is sixty-six.*
+ORRIN (says Edda at last). You walk slowly.
+ORRIN (says Orrin). I was trying to be caught.
+*Tibyl, beside them, looks at the sky very carefully, and hums.*
+---
+ENDING both: The Chalk on the Step when watch(clock) >= 204 and eddaWent(party) and tibylGone(party)
+*In Haywad that evening the first door on the Way has a new stander, who is a stranger from the Stile, who has not stood still in her life, and holds anyway. Rogot Lantry lights a lamp in his window for nobody and swears at it. At the Mere the Sellow has lain down in rows, and in the crown of the oldest tree three people share one stove. Edda Wendle has found it, at last, quite easy to be still. It is the other thing she is bad at, and she is learning it from a man of ninety-three.*
+---
+ENDING late: The Step That Was Empty when watch(clock) >= 204 and eddaLate(party) and tibylGone(party)
+*Edda Wendle comes home to Haywad on the evening cart, with chalk on her sleeve and nothing in her hands. She stands her own door the next time, thirty-one years on, at ninety-seven, and nobody is sure she will be there. At the Mere Tibyl Sellow hums to a seedling in the shallows, and has been told a good many things by a very old man, and writes, on the second day, her first letter, and is told there is still no post.*
+---
+ENDING carried: Porridge when watch(clock) >= 204 and tibylGone(party)
+*At dawn Edda Wendle walks the length of the Way, which takes her an hour, on the bad knee, to the Hollow. She sets a bowl of porridge on the step, as for a lodger, with a spoon in it, and sits down beside it for the whole of the morning. The Sellow lies down at the Mere. In the crown of the Leaner a woman of thirty-one hangs up a comb, and a man of ninety-three, who has been practising a sentence for thirty-one years, says it.*
+---
+ENDING longway: The Long Way Home when watch(clock) >= 204 and tibylStays(party) and eddaThere(party)
+*They walk back up the Way at sunrise, the two of them, a mile of flattened leaf-fall, not saying the weather. Edda has left her door standing. It has stood, with one stranger in it, and the knee. At the Hollow's step Tibyl stops, and says what she has not said for thirty-one years, and Edda says it back at once, quite crossly, as if it were a form. The Leaner has gone to the Mere with nobody in its crown but the old teachers, and, in a bread-crock on the step, someone has left a four-leaved seedling.*
+---
+ENDING held: Held when watch(clock) >= 204 and tibylStays(party)
+*The wood passes, and Haywad is whole. Tibyl Sellow stays, the first of her kind to be asked and say no, and the Leaner waits an hour at the Hollow and lifts its branch, and goes. By evening she and Edda have said the weather four times, and the fourth time it was about something. Haywad has more trees in its leaf-fall than it has had in thirty-one years, and, in the spring, a good many of them take root on the Way, and stand, and are let alone.*

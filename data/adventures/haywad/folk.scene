@@ -1,0 +1,233 @@
+---
+id: haywad
+title: A Whale on Skelder Moor
+---
+// ── Otty Oldroyd, who counts ───────────────────────────────────────────────────────────────────────────────────
+PERSON otty: Otty Oldroyd, at back
+Role "a girl of eleven, with a sandglass". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+*A girl sits cross-legged among the sheep with a sandglass on its side and a stick of chalk.*
+OTTY (she says). Don't talk. I'm at eleven.
+AGAIN:
+OTTY. Boots off or stay off. Those are the rules.
+FAREWELL:
+OTTY. Mind the crease.
+---
+SCENE otty-count with otty
+> [once] Ask Otty what she is counting
+OTTY (CONT'D). Her heart.
+*Otty turns the glass.*
+OTTY. Nine to the glass at the start of the month. Fourteen now. Take your boots off and you can feel it.
+(learn heart_known)
+> [once] [if you know alive_known] Ask Otty what the heart is counting down to
+OTTY (CONT'D). To when she stands up.
+*She shows you her palm, with a sum chalked on it.*
+OTTY. Gran says the wind is wrong till the third morning. Then she goes.
+(learn rises_known)
+> [once] [if you know rises_known] Ask Otty how she gets inside the Dowager
+OTTY (CONT'D). The crease goes down.
+*She points.*
+OTTY. Bring a rope, and hold your breath till you're through. It comes out in the Airs.
+(learn blowhole_known)
+> [once] Ask Otty about her gran
+OTTY (CONT'D). Gran talks to the Dowager through the vat-room wall when I'm meant to be asleep.
+*She frowns at the glass.*
+OTTY. She's stopped, this week. She only stares at it.
+(learn marit_talks)
+> [once] [if you know rises_known] Ask Otty what she hopes will happen
+*The chalk stops.*
+OTTY (CONT'D). I want her to go.
+*She does not look up.*
+OTTY. Don't tell Gran. She'd stop it.
+(learn otty_wants)
+---
+// ── Marit Oldroyd, who tends the lamps ─────────────────────────────────────────────────────────────────────────
+PERSON marit: Marit Oldroyd, at vats
+Role "warden of the Trying-Works". Ancestry human. Pronouns she. Manner grim. Peaceable.
+Sells handaxe for 6 coin from 2.
+*A short wide woman sits on an upturned vat with her back to the north wall.*
+MARIT OLDROYD. A bad evening for the Works. I sell axes and oil.
+AGAIN:
+MARIT. Well.
+FAREWELL:
+MARIT. Mind the pipes.
+---
+SCENE marit-works with marit
+> [once] Ask Marit about the Works
+MARIT (CONT'D). Fat, rendered. Oil, sold. Lamps, lit.
+*She does not turn her head.*
+MARIT. My father laid the pipes in the second winter. Forty-one homes burn them now.
+(learn works_known)
+> [once] Ask Marit what the blue lamps burn
+MARIT (she says) (as if it were a lesson). Seep-gas. It comes up under the left fin. A mercy is not asked where it comes from.
+(learn seep_known)
+> [once] [if you know alive_known] Ask Marit what she says to the wall
+*The furnace ticks for a long while.*
+MARIT (CONT'D). Eleven years I've wished her goodnight. I took it for manners.
+(learn marit_talks)
+> [once] [if you know taps_known] Ask Marit about the brass taps in the Airs
+*Marit looks at her palms.*
+MARIT (CONT'D). Eleven taps, two weeks Tuesday. Forty-one homes, and she was going to stand up.
+(learn marit_secret)
+---
+// Marit opens them again unless she has agreed.
+EVENT marit_reopens when racing() and state(taps, shut) and not maritAgrees(party) and not closing()
+*Somebody has been in the Airs: when you next look, all eleven brass taps are open again, and warm from a hand.*
+(taps is open)
+---
+SITUATION marit-on-back at back
+[if marit is at back] [when not closing()] *Marit has her palm on the hide. 'Goodnight, as always,' she tells the Dowager. 'And then, for once, good morning.'*
+---
+// ── Bartle Moult, who lays the hawsers ─────────────────────────────────────────────────────────────────────────
+PERSON moult: Bartle Moult, at walk
+Role "master ropewalker, of Skerry Quay". Ancestry human. Pronouns he. Manner proud. Peaceable.
+Sells rope for 1 coin from 6. Sells crowbar for 4 coin from 2.
+*A ropewalker is walking backwards down the rope-walk with a fistful of hemp, and does not stop.*
+BARTLE MOULT. Rope for sale. I talk walking, or not at all.
+AGAIN:
+MOULT (walking). Still here.
+FAREWELL:
+MOULT. Check your knots.
+---
+SCENE moult-rope with moult
+> [once] Ask Moult what the rope is for
+BARTLE (CONT'D). Two hundred fathoms of three-strand to forty stakes, by dusk tomorrow.
+*He walks on.*
+BARTLE. A village that lives on a beast should hold it. Skerry Quay moors three in its roads.
+(learn moult_plan)
+> [once] Ask Moult about his splices
+*He stops, the only time he does.*
+BARTLE (CONT'D). A scarf-splice is weak by design. It holds four tons and no more. Nobody asks for one.
+(learn splice_known)
+> [once] [if you know moult_plan] Tell Moult he is wrong to tether her
+MOULT. I've laid a hawser round an iceberg that wanted to be elsewhere. She is a cliff on a moor.
+(learn moult_unmoved)
+> [once] [if you know alive_known] [if you know moult_plan] Tell Moult the Dowager is alive
+*He sets the strand down on the ground, which in thirty years he has not done. He goes up the moor to the tail in his stockings and is gone a quarter of an hour. 'Rope is for what does not stare back,' he says when he returns.*
+(learn moult_shaken)
+> [once] [if you know moult_shaken] [if you know splice_known] [if hawsers is coiled] Ask Moult whether a rope could hold a cloud and let go of a whale
+MOULT (and his face changes). A scarf-splice in every hawser. She can lean on them till dawn and they hold. If she means it, they part. Clean.
+*He picks up the strand.*
+BARTLE. I'll make them tomorrow and tell nobody.
+(moultWeak)
+---
+// ── Father Cormac Isbister, who preached it ────────────────────────────────────────────────────────────────────
+PERSON isbister: Father Cormac Isbister, at nave
+Role "chaplain of Jonah's Rest". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A priest stands at a lectern made of a shoulder-blade, mid-sentence.*
+FATHER (says Father Isbister). And she shall rise, brethren, (beat) though the mountain stay.
+*He stops.*
+FATHER. Forgive me. A rehearsal.
+AGAIN:
+FATHER (says Father Isbister). Ah, (beat) the congregation.
+FAREWELL:
+FATHER (says Father Isbister) (a little late). Peace.
+---
+SCENE isb-sermon with isbister
+> [once] Ask Father Isbister about his sermon
+FATHER (CONT'D). The Resurrection. Whales included, as a figure of speech.
+*He lowers his voice.*
+FATHER. I've preached it eleven years. Please don't ask if I believe it.
+(learn sermon_known)
+> [once] Ask Father Isbister if the Dowager will rise
+*He laughs, rather high.*
+FATHER (CONT'D). Figuratively!
+*He glances up at the ribs.*
+FATHER. The floor tilted under me last Sunday. You didn't feel it.
+(learn chapel_tilts)
+> [once] [if you know alive_known] Tell Father Isbister the Dowager is alive
+*He sinks into the nearest pew, which is a rib. 'Eleven years I've preached to her, under her,' he says softly. 'I called her *the mountain*.' Then he laughs until he coughs.*
+(isbTold)
+> [once] [if isbTold] [if you know rises_known] [unless bellAgreed] Ask Father Isbister to ring the sleeping-bell out of hours
+FATHER (CONT'D). To wake Stranding past midnight and send it out to stand on the moor.
+*He stands.*
+FATHER. It is what the bell is for. You pull, and I'll say the words.
+(bellAgreed)
+---
+// ── Hesper Mullion, who runs the Blowhole ──────────────────────────────────────────────────────────────────────
+PERSON hesper: Hesper Mullion, at taproom
+Role "landlady of the Blowhole". Ancestry human. Profession innkeeper. Pronouns she. Manner acerbic.
+Peaceable. Sells rations for 2 coin from 6.
+*A woman behind the bar is wiping a pot. 'Pie's honest. The ale tastes of the cellar,' she says. 'Mind the floor. It slopes.'*
+AGAIN:
+HESPER MULLION. Well. What now?
+FAREWELL:
+HESPER. Mind the step.
+---
+SCENE hesper-hat with hesper
+> [once] Ask Hesper about the hat on the peg
+HESPER (CONT'D). Oswin's. He went to Skerry Quay twelve years ago to see about lighters. He wrote for me to sell up and come.
+*She sets the pot down.*
+HESPER. Mother was dying, and I wrote so. He never wrote again.
+(learn oswin_known)
+> [once] Ask Hesper what is behind the cellar door
+HESPER (CONT'D). The Throat. Cold and damp, and the nearest I have to a larder.
+*She eyes the cellar.*
+HESPER. It goes up toward the Airs. I stop at the sieve.
+(learn swallow_known)
+> [once] Ask Hesper about the old lodger in the corner
+HESPER (CONT'D). Ledbetter. Comes each autumn with a cough and pays ahead.
+*She wipes the bar.*
+HESPER. In his sleep he says Susannah. Nobody is that sorry about a wife.
+(learn susannah_known)
+> [once] [if letterGiven] Ask Hesper what she will do now
+HESPER (CONT'D). Go and find out.
+*She brushes the hat.*
+HESPER. If he's on the quay, I want his face. If not, I want the quay.
+(learn hesper_goes)
+---
+// ── Cyprian Ledbetter, who threw the iron ──────────────────────────────────────────────────────────────────────
+PERSON ledbetter: Cyprian Ledbetter, at taproom
+Role "a lodger, once harpooner of a sky-whaler". Ancestry human. Pronouns he. Manner grim. Peaceable.
+Known as "an old lodger in a greatcoat" when not acquainted(ledbetter, party).
+*An old lodger sits in the corner in a greatcoat, with a cough like a rusty hinge. He glances at you once, then at the window.*
+AGAIN:
+LEDBETTER. Ah.
+FAREWELL:
+LEDBETTER. Wrap up.
+---
+SCENE led-lamps with ledbetter
+> [once] Ask {ledbetter} why he comes to see the lamps
+*He glances at the lamps through the window, and quickly away.*
+CYPRIAN (CONT'D). Handsome, aren't they. At my age a fellow wants a fixed point.
+(learn ledbetter_shy)
+> [once] [if you know susannah_known] Tell {ledbetter} you know the name Susannah
+*He is quiet so long that Hesper stops drying the pot.*
+HESPER (CONT'D). Sky-whaler, of Skerry Quay. Eleven years back, in a hailstorm, I put the iron in her. The line parted, and we left her.
+*He glances at the lamps.*
+HESPER. They burn what leaks from the hole I made. I've known it ten years and said nothing.
+(learn wound_gas) (learn wound_known) (learn iron_method)
+> [once] [if you know wound_known] Ask {ledbetter} how to reach the Wound
+CYPRIAN (CONT'D). Down the Throat, up the windpipe to the Airs. A seam weeps low in the left wall.
+*He coughs.*
+CYPRIAN. Bring a crowbar, and draw it slow.
+(learn iron_method)
+> [once] [if you know wound_known] [unless ledbetterComes] Ask {ledbetter} to come down with you
+*He studies his greatcoat, and his knuckles.*
+CYPRIAN (CONT'D). Yes. Say when.
+*Getting up takes him a moment he does not seem to notice.*
+(ledbetterComes)
+> [once] [if you hold hw_compass] Give {ledbetter} Hannick's compass
+*He takes it in both palms and does not open it.*
+CYPRIAN (CONT'D). Hannick's. He had it on the line when it parted.
+*He puts it inside his coat, against the cough, and gives you the Susannah's log out of the bag at his feet.*
+(Spend hw_compass from actor.) (compassGiven) (+1 hw_log)
+---
+SITUATION led-at-wound at wound
+[if ledbetter is at wound] [if iron is lodged] *Ledbetter has a palm on the wall beside the iron. 'Like watching a sleeper I wronged,' he says. 'Go on. I'll hold the lamp.'*
+[if ledbetter is at wound] [if iron is drawn] *Ledbetter's palm is flat on the wall. 'She's not afraid,' he says, and stands straighter than he has in years. 'She never was.'*
+---
+// ── The sieve, the rope, and the iron ──────────────────────────────────────────────────────────────────────────
+SITUATION rake
+> [id rake] [if you are at throat] [unless raked] Rake through what the baleen has caught
+*In eleven years the Dowager has strained the sky: kite-strings, a goose, a woman's shoe, a bishop's hat, three barometers, a washing-line with the washing still on it. In the third curtain, wrapped in waxed cloth, is a letter, and in the fifth a brass sky-compass, scratched on the lid.*
+(time 4) (raked) (+1 hw_letter) (+1 hw_compass)
+> [if you are at wound] [if iron is lodged] [if you hold crowbar] Work the crowbar under the iron and draw it
+*You take the weight on the bar and ease it, a finger at a time, and the Dowager's whole flank shudders round you, and the iron comes.*
+(check brawn fair) (time 6) (iron is drawn) (+1 hw_iron)
+OTHERWISE:
+*The bar slips. The wall clenches round the iron, and a long tremor goes down the Dowager and out of her tail. You will have to wait for her to calm.*
+---
+SCENE seat-reflection with isbister
+> [id seat_reflection] [once] [if isbTold] Ask Father Isbister what the Dowager teaches a king
+FATHER (says Father Isbister). What lies down to heal is not dead. Tell Dun Rì the throne may stand up under whoever built on it.
+(learn seat_witness)

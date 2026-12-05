@@ -1,0 +1,6 @@
+---
+id: raingourd
+title: The Rain-Gourd
+---
+SITUATION arrival at headland
+[when watch(clock) < 1] [as fixture] *The coaster put you ashore on Lantana Cay at first light with the water-casks, to wait out the calm. Below the headland lies the village of Palla, white houses on its bay.*

@@ -1,10 +1,15 @@
 {
   "version": 1,
   "source": [
+    "valley.scene",
     "valley.kyr",
+    "abbey.scene",
     "abbey.kyr",
+    "dragon.scene",
     "dragon.kyr",
+    "endings.scene",
     "endings.kyr",
+    "count.scene",
     "count.kyr",
     "placed.kyr"
   ],

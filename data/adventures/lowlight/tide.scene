@@ -1,0 +1,18 @@
+---
+id: lowlight
+title: Act Three at Lowlight
+---
+EVENT ebb_begins once when at(party, market) and ebbAt() == 0
+(Set ebbAt() to watch(clock) + 1.) (Set boreAt() to watch(clock) + 30 - slack() * 6.)
+---
+EVENT bore_takes once when beyond() and boreAt() > 0 and watch(clock) >= boreAt() and not sceneDone(party) and not borne(party)
+*The sound is on you before you have finished turning round.*
+(borne) (party to rope)
+---
+SITUATION almanac-bell at market
+[unless borne] [when boreAt() > 0 and watch(clock) >= ebbAt() + 30] [as sign] *The Reeve's bell is ringing along the Stair: the sixth hour, by the almanac.*
+---
+THING seabed: the open sea-floor, at ribs
+Wonder natural rare for aesthetic, cultural "From the middle of the Flats the Stair is a handful of lanterns, and in every other direction there is nothing but a floor of stars, laid for one night. The ribs of the sand run away from you like the ribs of something very large, asleep.".
+OPEN. The sea-floor lies open to the sky.
+Tries looking.
