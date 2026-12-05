@@ -160,10 +160,10 @@ Feature: Wayfinding and bearings
     In: the map of the land
     Test: is copied out where books are kept, once
 
-  Scenario: is known by the company's own walking at the third level, and not before
+  Scenario: is earned by no level, the fifth included
     Spec: test/small/map-earned.test.ts
     In: the map of the land
-    Test: is known by the company's own walking at the third level, and not before
+    Test: is earned by no level, the fifth included
 
   @OR-7284 @P2 @requirement
   Scenario: The first town's surveyor found by play, and the map bought, on the reference seed
@@ -182,3 +182,8 @@ Feature: Wayfinding and bearings
       copy_map the map; the encyclopedia is earned there too, so the owner's rule on earned surfaces is asked first
     How: a town template group and a placement within the first hex; a pin that a life copies the map there
     When: M22-beta, World
+
+  Scenario: offers no row that opens the map, on every life of three seeds, followed by its gold
+    Spec: test/features/world/gold-to-the-deep.pin.test.ts
+    In: World › Gold to the deep, with no map
+    Test: offers no row that opens the map, on every life of three seeds, followed by its gold

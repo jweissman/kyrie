@@ -9,6 +9,7 @@ import { ZxPages } from './zx-pages';
 import { ZxCreation } from './zx-creation';
 import { ZxOpening } from './zx-opening';
 import { ZxPlay } from './zx-play';
+import { ZxMap } from './zx-map';
 import { ZxSides } from './zx-sides';
 import { ZxPainting } from './zx-painting';
 import { ZxTrade } from './zx-trade';
@@ -29,8 +30,9 @@ import './zx-cards';
 // the same app, the same engine and the same state, drawn by five templates in one frame (ZxScreen) when the engine's
 // settings make the Spectrum the application's theme (OpeningPages.theme), which the frame applies to every page, the
 // title too. What the Spectrum cannot draw simply is drawn by the painted page as it is, and each such place is a
-// separation finding (draws): an authored campaign's company and the campaigns for testing (OR-2414), and the world
-// map raised over the land. The end of a life is the engine's page (EndingPage, OR-2416), drawn as a page.
+// separation finding (draws): an authored campaign's company and the campaigns for testing (OR-2414). Never a page of
+// play: the map raised over the land is its own page (ZxMap, OR-7813: it had bounced play into the painted map). The
+// end of a life is the engine's page (EndingPage, OR-2416), drawn as a page.
 export class Spectrum {
   // Whether the frame dresses the page in the Spectrum: the engine's settings make it the application's theme, and
   // the Spectrum draws this page.
@@ -40,11 +42,7 @@ export class Spectrum {
   // Whether the Spectrum draws the page now: every page but those it leaves to the painted page.
   static draws(app: ReaderApp): boolean {
     const s = app.state;
-    if (s.phase === 'campaigns' || (s.phase === 'company' && !s.setting?.generated)) { return false; }
-    if (s.phase !== 'play' || !s.frame) { return true; }
-    if (Stage.prologue(app)) { return true; }
-    const mode = Stage.mode(app);
-    return !(mode === 'explore' && Stage.overworld(app)) && !Stage.mapped(app);
+    return !(s.phase === 'campaigns' || (s.phase === 'company' && !s.setting?.generated));
   }
   static View({ app }: { app: ReaderApp }) {
     // The studio's stab (Ident, OR-4851), drawn by the page before the script, is the one stab of both clients: it plays
@@ -96,6 +94,7 @@ export class Spectrum {
     if (!s.frame || Stage.prologue(app)) { return 'page'; }
     const registered = ZxTemplates.for(app);
     if (registered) { return registered.id; }
+    if (ZxMap.raised(app)) { return 'map'; }
     const mode = Stage.mode(app), talk = s.frame.question?.talk;
     return mode === 'fallen' ? 'page' : mode === 'combat' ? 'fight' : mode === 'book' ? 'book' : mode === 'talk' && talk ? talk.trading ? 'trade' : 'talk'
       : 'scene';
@@ -117,6 +116,7 @@ export class Spectrum {
     if (Stage.prologue(app)) { return <ZxScreen.View parts={ZxOpening.parts(app)} />; }
     const registered = ZxTemplates.for(app);
     if (registered) { return <registered.View app={app} />; }
+    if (ZxMap.raised(app)) { return <ZxScreen.View parts={ZxMap.parts(app)} />; }
     switch (Stage.mode(app)) {
       case 'fallen': return <ZxScreen.View parts={ZxPages.ending(app)} />;
       case 'combat': return <ZxSides.Fight app={app} />;

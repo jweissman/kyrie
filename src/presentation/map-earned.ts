@@ -9,7 +9,7 @@ import { CompanySenses } from './company-senses';
 // probably just come with one, or you could visit a surveyor, or a library etc."), each an ordinary act whose
 // consequence is a map carried, which is what earns the world map (Earned, CreatureFacts): one bought of a surveyor
 // (data/rules/belongings.kyr's buy_survey; Surveyors places them), or the country's map copied out at a library
-// (copy_map). The third, a level's own (Earned.drawn), is no act. Where the aim's step lies across the hex and no map
+// (copy_map); no level earns it (OR-7814). Where the aim's step lies across the hex and no map
 // is carried (KnownWays.across), the act here that earns one is the step, else the first known way toward where one is
 // earned (AimContinuity.mapless): the opening re-pointed within the hex, to the map that reaches the rest.
 export class MapEarned {

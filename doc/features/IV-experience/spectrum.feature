@@ -779,3 +779,13 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: open (7 Dec, register-1207)
     How: an audit of the page's URL keys, each documented as a test hook, and the renderer read from the world
     When: M22-beta, Game
+
+  Scenario: draws the map opened from the book, never the painted page
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: draws the map opened from the book, never the painted page
+
+  Scenario: draws the wild country raised as the map, its journeys rows and the map put away
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: draws the wild country raised as the map, its journeys rows and the map put away

@@ -1619,6 +1619,7 @@
     "test/features/interface/spectrum-sound.pin.test.ts": 407,
     "test/features/interface/spectrum-statbox.pin.test.ts": 269,
     "test/features/interface/spectrum-trade.pin.test.ts": 564,
+    "test/features/interface/spectrum-draws-the-map.pin.test.ts": 300,
     "test/features/interface/spectrum-weather.pin.test.ts": 2485,
     "test/features/interface/speech-in-turns.pin.test.ts": 1583,
     "test/features/interface/speech-kept.pin.test.ts": 1837,

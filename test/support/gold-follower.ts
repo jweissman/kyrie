@@ -23,12 +23,14 @@ export class GoldFollower {
   }
   // Whether the company stands on the stair under the fallen stones, the deep's mouth (RegionWoods).
   static stair(f: Frame): boolean { return /_ud$/.test(f.screen.place.id); }
-  static async walk(seed: string, origin: string, most = this.most): Promise<Followed> {
+  // each: every frame the follower stands before, for a property held at every one (OR-7814).
+  static async walk(seed: string, origin: string, most = this.most, each?: (f: Frame) => void): Promise<Followed> {
     const host = new EngineHost(() => undefined), log: string[] = [], seen = new Map<string, number>();
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin, opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (let acts = 0; acts <= most; acts++) {
+      each?.(f);
       if (this.stair(f)) { return { origin, reached: true, acts, log }; }
       const pick = this.pick(f);
       if (!pick || acts === most) {

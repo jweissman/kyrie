@@ -269,6 +269,7 @@
        "title": "Wayfinding and bearings",
        "feature": "travel",
        "pins": [
+        "World › Gold to the deep, with no map",
         "World › Navigation aid",
         "World › The way on",
         "World › The first level led on",
@@ -2325,6 +2326,7 @@
        "title": "The Spectrum: the player descaled, a rendering option",
        "feature": "page-ui",
        "pins": [
+        "Interface › The Spectrum draws its own map",
         "Interface › The Spectrum's paintings in black and white",
         "Interface › The Spectrum, a rendering of the main player",
         "Interface › The Spectrum's frame",

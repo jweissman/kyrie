@@ -23,16 +23,12 @@ export class Earned {
   static readonly surfaces: readonly Surface[] = [...Earned.lenses, 'the_map', 'the_encyclopedia', 'the_journal',
     'the_figures'];
   // The catalog's maps of the land (data/catalog/items): carried, any of them is a map found. A chart of the stars is
-  // not one.
-  static readonly maps: ReadonlySet<string> = new Set(['map', 'ancient_map', 'faded_map', 'tattered_map',
-    'dead_mans_map']);
+  // not one, nor a dead man's map (the dice origin's), which marks one door in the woods of the hex, not the land
+  // (the owner, 5 December, OR-7814: "I thought we weren't doing maps due to compactification, just the compass").
+  static readonly maps: ReadonlySet<string> = new Set(['map', 'ancient_map', 'faded_map', 'tattered_map']);
   // The end of act I (the owner, 26 November: act II, "level 4-6 at least"): every lens once any of the company
   // reaches it.
   static readonly act = 4;
-  // The map of the land, known by the company's own walking once any of it reaches the third level (the owner, 2
-  // December: "l. 3 should probably just come with one"): by then it has walked and been told enough of the country
-  // round about to find its way across it, as a map carried does (knowledge is the character's).
-  static readonly drawn = 3;
   // The lens a perk grants (data/catalog/traits.json's perks, by the Atlas's tones: OR-1243, OR-1880): the blue keen
   // eye the look lens and the search, the green haggler's the people it trades with.
   static readonly perks: Readonly<Record<string, readonly Lens[]>> = { keen_eyed: ['lens_look', 'lens_search'],
@@ -41,7 +37,9 @@ export class Earned {
   static now(world: World, company: string, at: Earning): Surface[] {
     const lenses = (at.level ?? 0) >= Earned.act ? Earned.lenses
       : Earned.lenses.filter(l => (at.perks ?? []).some(p => Earned.perks[p]?.includes(l)));
-    return [...lenses, ...at.mapped || (at.level ?? 0) >= Earned.drawn ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
+    // The map of the land only by a map in hand (found, bought or copied), never by a level: the second of December's
+    // third-level map is withdrawn under compactification (the owner, 5 December; OR-7814).
+    return [...lenses, ...at.mapped ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
       ...Earned.library(world, company) ? ['the_encyclopedia' as const] : [],
       ...(at.level ?? 0) >= Earned.act ? ['the_figures' as const] : []];
   }
