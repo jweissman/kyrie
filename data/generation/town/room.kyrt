@@ -43,3 +43,25 @@
     On success { Assert {t}_letter_read(actor). }
     Result "The letter is from {letterfrom}. You read it by the window. {letter}".
   }
+// The room bought outright, where the house will sell it (the reference game's loft, OR-7713, the found family): the
+// company's own for good, the week's rent ended. Its shelf keeps what is set on it; who is asked to stay up here waits
+// for the company; coming home from under the stones is cut in the beam, one notch a return, and said by a companion.
+--- home if homeprice
+  Relation {t}_home(group). Measure {t}_returns(group). Relation {t}_shelved(item).
+  Topic {t}_home_buy with {t}_innkeeper "Ask {{t}_innkeeper} to sell you {roomask} outright" when {t}_rented(actor) and not {t}_home(actor) and quantity(actor, gold) >= {homeprice} {
+    Says "{hometerms}".
+    On discuss { Decrease quantity(actor, gold) by {homeprice}. Assert {t}_home(actor). Set {t}_rent_until(actor) to watch(clock) + 1000000. }
+  }
+  Thing {t}_room_shelf "the shelf over the bed" at {t}_room {
+    State kept "A plank shelf runs under the thatch over the bed.".
+  }
+  Initially Assert receptacle({t}_room_shelf).
+  Observe {t}_home_owned at {t}_room as sign when {t}_home(party) "The loft is yours now: the hasp on the chest takes your own lock.".
+  Observe {t}_home_kept at {t}_room as sign when {t}_home(party) and inside(?i, {t}_room_shelf) "On the shelf over the bed stands {?i}.".
+  Observe {t}_home_waits at {t}_room as sign when {t}_home(party) and waitsHere(?r, party) and at(?r, {t}_room) "{?r} is up in the loft, waiting for you.".
+  Rule {t}_home_shelves heard at {t}_room when {t}_home(party) and inside(?i, {t}_room_shelf) and not {t}_shelved(?i) says "You set {?i} on the shelf, where anyone who climbs the ladder will see it." { Assert {t}_shelved(?i). }
+  Relation {t}_home_down(group).
+  Rule {t}_home_below when {t}_home(party) and within(party, {t}_ud) and not {t}_home_down(party) { Assert {t}_home_down(party). }
+  Rule {t}_home_back heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'Down under the stones and home again,' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_notch when {t}_home_down(party) and at(party, {t}_room) { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Observe {t}_home_notches at {t}_room as sign when {t}_home(party) and {t}_returns(party) > 0 "Notches are cut in the beam by the ladder, one for each time the company has come home from under the stones.".

@@ -53,7 +53,9 @@ export class RegionRoom {
       roomname: `the loft over ${s.innkeeper}'s house`, roomway: 'the ladder up to the loft',
       roomscene: 'A loft under the thatch, a straw bed on the boards and a chest with a hasp. Smoke from the fire below comes up between the planks.',
       roomask: 'the loft', price: '8',
-      terms: `'Eight coin the week, and your supper,' says ${k}. 'You will be going down there again. What you leave up here stays where you leave it.'` });
+      terms: `'Eight coin the week, and your supper,' says ${k}. 'You will be going down there again. What you leave up here stays where you leave it.'`,
+      homeprice: '15',
+      hometerms: `'Fifteen coin, and it is yours,' says ${k}. 'My mother slept up there. Better it holds someone who comes back.'` });
   }
   // The template's sections for these values: each that is written always, and each whose value it asks for is given.
   private static fill(values: Record<string, string>): string[] {

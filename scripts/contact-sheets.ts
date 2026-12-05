@@ -23,6 +23,7 @@ import { SheetCore } from './contact-sheet-core';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { SheetRail } from './contact-sheet-rail';
 import { SheetTurn } from './contact-sheet-turn';
+import { SheetHome } from './contact-sheet-home';
 import { SheetSure } from './contact-sheet-sure';
 import { SheetFight } from './contact-sheet-fight';
 import { SheetUndercroft } from './contact-sheet-undercroft';
@@ -52,7 +53,7 @@ export class ContactSheets {
   // the encyclopedia by the owner's emblems, its book in both renderings and its pages apart (OR-7170, OR-7171); the
   // character's page with a company of one, three and five, hurt and at act II (OR-7410, OR-7412).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
-    ['turn', SheetTurn.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
+    ['turn', SheetTurn.walk], ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
     ['oubliette', SheetOpenings.walkOubliette], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
