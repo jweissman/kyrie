@@ -1,0 +1,84 @@
+#!/usr/bin/env bun
+// The start broken into its stages (OR-7711): the golden walk's new life begun, its first frame told and its first
+// act answered, each in a process of its own, repeated; each stage's median and p95 over the runs. The stages are
+// the start's phases (Stopwatch: the world read, its people placed, the session begun) and Costs' tally within it
+// (install, compile kept, bind, kits, campaign, session, screen), then the first frame and the first act.
+//   scripts/machine/heavy.sh bun scripts/performance/start-stages.ts [--runs 5] [--json]
+//   bun scripts/performance/start-stages.ts once        (one run, its stages as JSON: what each process prints)
+//   ... --title: the terminal's New Game, Set out now at once (from the worlds made ahead where they are)
+import { spawnSync } from 'node:child_process';
+import { PlayTool } from '../../src/cli/play-tool';
+import { Runner } from '../../src/cli/runner';
+import { Costs } from '../../src/costs';
+import { Stopwatch } from '../../src/stopwatch';
+import { AsMeant } from '../../test/support/as-meant';
+import { GoldenWalk } from '../../test/support/golden-walk';
+import { EngineHost } from '../../web/engine/engine-host';
+import { TerminalAhead } from '../../src/cli/terminal-ahead';
+
+export type Stages = Record<string, number>;
+export class StartStages {
+  // Costs' stages read within the start (each includes those within it: an install its parses).
+  static readonly tallied = ['install', 'compiled kept', 'parse', 'bind', 'kits', 'world', 'campaign', 'session',
+    'screen', 'leaf', 'menu', 'observe', 'rows'] as const;
+  // One start, its stages in ms.
+  static async once(): Promise<Stages> {
+    const o = PlayTool.parse(GoldenWalk.args()), watch = new Stopwatch(undefined, true);
+    const t0 = performance.now(), mark = Costs.mark();
+    const { journey } = await PlayTool.start({ ...o, earned: false }, watch);
+    const started = performance.now() - t0, tally = Costs.since(mark), r = new Runner(journey.session);
+    const t1 = performance.now();
+    r.said();
+    const framed = performance.now() - t1, t2 = performance.now();
+    await AsMeant.ask(r, GoldenWalk.lines()[0]!);
+    const acted = performance.now() - t2, out: Stages = {};
+    for (const p of watch.phases) { out[`phase: ${p.label}`] = (out[`phase: ${p.label}`] ?? 0) + p.ms; }
+    for (const s of this.tallied) { if (tally[s]) { out[`cost: ${s}`] = tally[s].ms; } }
+    return { ...out, 'start (PlayTool.start)': started, 'first frame told': framed, 'first act answered': acted,
+      'to the first frame': started + framed, 'to the first act': started + framed + acted };
+  }
+  // The terminal's title as a player meets it (TerminalPlay): New Game's seed asked, Set out now pressed at once, its
+  // first frame told; from the worlds made ahead where they are (TerminalAhead).
+  static async title(): Promise<Stages> {
+    const ahead = TerminalAhead.open(), host = new EngineHost(() => undefined), t0 = performance.now();
+    const seed = await host.handle({ kind: 'seed' }) as string;
+    await host.handle({ kind: 'world', seed });
+    await host.handle({ kind: 'set-out', rolled: true });
+    const started = performance.now() - t0, r = new Runner(host.played!), t1 = performance.now();
+    r.said();
+    const framed = performance.now() - t1;
+    return { [`title: set out (${ahead ? 'made ahead' : 'drawn'})`]: started, 'title: first frame told': framed,
+      'title: to the first frame': started + framed };
+  }
+  static at(xs: number[], q: number): number {
+    const s = [...xs].sort((a, b) => a - b);
+    return s[Math.min(s.length - 1, Math.floor(q * s.length))]!;
+  }
+  static runs(n: number, how = 'once'): Stages[] {
+    return Array.from({ length: n }, () => {
+      const p = spawnSync('bun', [import.meta.path, how], { encoding: 'utf8', maxBuffer: 1 << 26 });
+      const line = p.stdout.split('\n').reverse().find(l => l.startsWith('{'));
+      if (!line) { throw new Error(`a run printed no stages: ${p.stderr.slice(-2000)}`); }
+      return JSON.parse(line) as Stages;
+    });
+  }
+  static table(runs: Stages[]): string {
+    const keys = [...new Set(runs.flatMap(r => Object.keys(r)))];
+    return keys.map(k => {
+      const xs = runs.map(r => r[k] ?? 0);
+      return `${k.padEnd(44)} ${this.at(xs, 0.5).toFixed(0).padStart(6)} ${this.at(xs, 0.95).toFixed(0).padStart(6)}`;
+    }).join('\n');
+  }
+}
+
+if (import.meta.main) {
+  const a = process.argv.slice(2);
+  if (a[0] === 'once' || a[0] === 'title') {
+    console.log(JSON.stringify(await (a[0] === 'once' ? StartStages.once() : StartStages.title())));
+    process.exit(0);
+  }
+  const i = a.indexOf('--runs'), n = i >= 0 ? Number(a[i + 1]) : 5;
+  const runs = a.includes('--title') ? StartStages.runs(n, 'title') : StartStages.runs(n);
+  console.log(a.includes('--json') ? JSON.stringify(runs) : `${'stage'.padEnd(44)} ${'p50'.padStart(6)} ${
+    'p95'.padStart(6)}\n${StartStages.table(runs)}`);
+}

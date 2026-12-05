@@ -21,7 +21,8 @@ import { StartSnapshotPlan } from '../start-snapshots';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
-  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind';
+  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
+  | 'compose';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -58,6 +59,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //   compile:    within the start, the modules installed (Costs' install: each loaded and compiled, parses kept), the
 //               language track's compile budget (its gate 0, 5 December)
 //   bind:       within the start, the installations' symbols bound (Costs' bind, ModuleSymbols.bind): binding's budget
+//   country:    within the start, the country drawn (Costs' world); compose, the campaign composed around it (Costs'
+//               campaign, its installs within it): the start's stages, beside its headline (OR-7711)
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
@@ -83,7 +86,7 @@ export class WalkTimings {
     } finally { step.restore(); }
     held.push(this.heap());
     const wide = depths.read();
-    return { ...this.started(begun, turns), ...this.takenAhead(ahead.dir), ...this.turned(turns),
+    return { ...this.started(begun, turns, costs), ...this.takenAhead(ahead.dir), ...this.turned(turns),
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
       ...this.compiled(costs), heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
@@ -111,8 +114,11 @@ export class WalkTimings {
     return (r as unknown as { fight: { fighting: boolean } }).fight.fighting;
   }
   // What the start spent installing and binding the reference world's modules (gate 0, 5 December).
-  private static compiled(c: ReturnType<typeof Costs.since>): Pick<Record<Walked, Reading>, 'compile' | 'bind'> {
-    return { compile: { value: Math.round(c.install?.ms ?? 0), note: `installs ${this.over(c.install)}` },
+  private static compiled(c: ReturnType<typeof Costs.since>)
+    : Pick<Record<Walked, Reading>, 'compile' | 'bind' | 'country' | 'compose'> {
+    return { country: { value: Math.round(c.world?.ms ?? 0), note: `the country drawn ${this.over(c.world)}` },
+      compose: { value: Math.round(c.campaign?.ms ?? 0), note: `the campaign composed ${this.over(c.campaign)}` },
+      compile: { value: Math.round(c.install?.ms ?? 0), note: `installs ${this.over(c.install)}` },
       bind: { value: Number((c.bind?.ms ?? 0).toFixed(1)), note: `bindings ${this.over(c.bind)}` } };
   }
   private static over(c?: { n: number; ms: number }): string {
@@ -135,9 +141,14 @@ export class WalkTimings {
     return [...parts].map(([p, ms]) => [p, ms / n] as const).filter(([, ms]) => ms >= 0.1).sort((a, b) => b[1] - a[1])
       .map(([p, ms]) => `${p} ${this.tenth(ms)}`).join(' · ') || 'nothing';
   }
-  private static started(begun: number, turns: Turn[]): Pick<Record<Walked, Reading>, 'start' | 'first'> {
-    const once = turns[0]!.ms;
-    return { start: { value: Math.round(begun), note: 'PlayTool.start and the runner\'s first frame told' },
+  // The start's stages beside it (OR-7711): Costs' tally within PlayTool.start, the largest first, each including what
+  // is within it (the campaign its installs, an install its binding); scripts/performance/start-stages.ts repeats it.
+  static readonly stages = ['world', 'campaign', 'install', 'kits', 'bind', 'screen'] as const;
+  private static started(begun: number, turns: Turn[], c: ReturnType<typeof Costs.since>)
+    : Pick<Record<Walked, Reading>, 'start' | 'first'> {
+    const once = turns[0]!.ms, by = this.stages.filter(s => c[s]).map(s => `${s} ${Math.round(c[s]!.ms)}`).join(' · ');
+    return { start: { value: Math.round(begun), note: `PlayTool.start and the runner's first frame told; by its `
+      + `stages: ${by || 'none noted'}` },
       first: { value: Math.round(begun + once), note: `the start ${Math.round(begun)} ms, the first line ${Math.round(once)}` } };
   }
   // The walk's world kept as it began, in a directory of its own, and how long the keeping took.

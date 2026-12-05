@@ -14,6 +14,7 @@ import { TerminalCreation } from './terminal-creation';
 import { TerminalMode } from './terminal-mode';
 import { TerminalSlots } from './terminal-slots';
 import { Terminal } from './terminal';
+import { TerminalAhead } from './terminal-ahead';
 
 // The terminal's title (bin/kyrie adventure with no world named): the engine's title page (OpeningPages.title,
 // OR-382), its rows asked as numbered lines where there is more than one way in. Continue takes up the game kept in the
@@ -27,6 +28,7 @@ export class TerminalPlay {
     const { input, ...played } = TerminalMode.play(all), { session, kept } = TerminalPlay.kept();
     const page = TerminalPlay.page(OpeningPages.title(kept)), creation = new TerminalCreation(input, say);
     if (page.told) { say(page.told); }
+    TerminalAhead.open();
     const host = new EngineHost(() => undefined);
     let begun: { rolled: boolean } | undefined;
     while (!begun) {
