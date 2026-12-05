@@ -37,25 +37,32 @@ class Page {
 // in the chandlery the corn-store of another aim stood alone as "your aim" under "Following: the crypt". A place an
 // aim names is findable from Go…: listed by its own name where it lies in another quarter, the aim followed's way
 // chosen first and called your aim, another aim's called so.
+// The priest's job taken in kite and followed, by Sable the cleric at the level given.
+async function taken(level: number): Promise<Glanced> {
+  const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
+    { origin: 'wanderer', party: [{ name: 'Sable', raceId: 'catfolk', classId: 'cleric', level } as never] });
+  const g = Glanced.of(await PlaySession.start(w.path, 'kite', w.source));
+  // About the town first, as a newcomer would go, so that its ways are known: the market, the waterside, the edge.
+  for (const p of ['s1_chandlery', 's1_reedbeds', 's1_fields', 's1_scriv']) { await g.to(`region__${p}`); }
+  // Then the priest's job taken, as a player takes it: the churchyard seen for oneself, and the priest asked
+  // (OR-370: a job is asked after only by one who has heard of it, or seen its trouble); the crypt key, and the aim
+  // (kite's churchyard has the bone-pickers). Not by the notice here: read, its other jobs are leads to their
+  // givers, on the market-place, and this spec is of the one aim's ways.
+  await g.to('region__s1_u_yard');
+  await g.to(g.s.campaign.world.one('at', 'region__s1_priest')!);
+  await g.s.leg('region__s1_u_pickers_job_ask');
+  await g.to('region__s1_chandlery');
+  // Followed, as the playtester followed it in the Notes.
+  Undertakings.follow(g.s.campaign, 'region__s1_u_pickers_job_aim');
+  return g;
+}
+
+// Re-premised 7 December: since OR-7700 (where help is the aim's step, the help alone is gold), Sable alone at level 1
+// reckons the bone-pickers beyond her and the gold goes to Ide Godsell, not the churchyard; the contract here is the
+// aim's place found and chosen from Go… where help is not the step, so Sable comes at level 3, the fight within reach.
 describe('Go… and the places the aims name', () => {
   let g: Glanced;
-  beforeAll(async () => {
-    const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
-      { origin: 'wanderer', party: [{ name: 'Sable', raceId: 'catfolk', classId: 'cleric' } as never] });
-    g = Glanced.of(await PlaySession.start(w.path, 'kite', w.source));
-    // About the town first, as a newcomer would go, so that its ways are known: the market, the waterside, the edge.
-    for (const p of ['s1_chandlery', 's1_reedbeds', 's1_fields', 's1_scriv']) { await g.to(`region__${p}`); }
-    // Then the priest's job taken, as a player takes it: the churchyard seen for oneself, and the priest asked
-    // (OR-370: a job is asked after only by one who has heard of it, or seen its trouble); the crypt key, and the aim
-    // (kite's churchyard has the bone-pickers). Not by the notice here: read, its other jobs are leads to their
-    // givers, on the market-place, and this spec is of the one aim's ways.
-    await g.to('region__s1_u_yard');
-    await g.to(g.s.campaign.world.one('at', 'region__s1_priest')!);
-    await g.s.leg('region__s1_u_pickers_job_ask');
-    await g.to('region__s1_chandlery');
-    // Followed, as the playtester followed it in the Notes.
-    Undertakings.follow(g.s.campaign, 'region__s1_u_pickers_job_aim');
-  }, 120000);
+  beforeAll(async () => { g = await taken(3); }, 120000);
 
   it('from the shrine, lists the churchyard itself and chooses it, not a first leg toward it', async () => {
     await g.to('region__s1_shrine');
@@ -88,6 +95,18 @@ describe('Go… and the places the aims name', () => {
     expect(page.said()).toEqual(['Another aim', 'The market-place of Newmeet']);
   }, 60000);
 
+});
+
+// The old premise, a lone cleric at level 1: the bone-pickers' fight is beyond her, the help is the step, and on the
+// market-place the one gold row is Ide Godsell's, no way toward the churchyard gilded beside it (OR-7700).
+describe('Go… where help is the aim\'s step', () => {
+  it('on the market-place, gilds the talk with Ide Godsell alone, not the churchyard\'s way', async () => {
+    const g = await taken(1);
+    await g.to('region__s1_green');
+    const c = g.glance.continuance;
+    expect(c && 'witness' in c ? c.witness : undefined).toBe('region__s1_u_hand#talk');
+    expect([g.glance.following, Page.at(g).ways().filter(w => w.aim === 'followed')]).toEqual([undefined, []]);
+  }, 120000);
 });
 
 // A place an aim names, followed or not: the old quarry pit, given with its key and its job at the inn, sat folded in
