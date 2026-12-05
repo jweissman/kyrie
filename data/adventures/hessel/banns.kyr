@@ -31,6 +31,8 @@ Module hessel "The Banns at Hessel" {
   Rule reading_begins when readingNow() and not readingBegun(ebbas) { Assert readingBegun(ebbas). Set readingWatch(ebbas) to watch(clock). }
   Query inPause() means readingBegun(ebbas) and readingNow() and watch(clock) >= readingWatch(ebbas) + 1 and watch(clock) <= readingWatch(ebbas) + 2.
   // The congregation gathers for service: those who would be in church.
+  // The reading takes precedence over each one's day: their days' rules wait while it is read (OR-7793: the two had
+  // moved them back and forth each watch, the church's winning only by being declared later).
   Rule church_cherrett when readingNow() and cherrettUp() and not at(cherrett, ebba_nave) { Assert at(cherrett, ebba_nave). }
   Rule church_ismay when readingNow() and not at(ismay, ebba_nave) and not ismayAway(ismay) { Assert at(ismay, ebba_nave). }
   Rule church_rupert when readingNow() and not at(rupert, ebba_nave) and not rupertAway(rupert) { Assert at(rupert, ebba_nave). }
