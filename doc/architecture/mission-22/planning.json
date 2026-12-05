@@ -323,14 +323,9 @@
   },
   "blockers": [
    {
-    "id": "OR-7700",
-    "owner": "the lead (sprint intake 1, urgent: an act that lies)",
-    "accept": "on seed talirawe as a thief from the wanderer's origin, following \"Put the spider down the pump room\" by gold alone reaches the pump room, never the edge of the old woods; a gold walk spec over that capture"
-   },
-   {
-    "id": "OR-7701",
-    "owner": "the lead (sprint intake 1)",
-    "accept": "no act takes up an aim the player did not choose: the talirawe turn 112 act takes up at most its own, held by a spec over that capture"
+    "id": "OR-7767",
+    "owner": "the lead (sprint intake 1, OR-7700's remainder)",
+    "accept": "on seed talirawe, following the pump-room spider by gold alone from the adit reaches the pump room: the hidden switch's way on to the crossing is led by gold; a gold walk spec over that life"
    },
    {
     "id": "OR-7728",
