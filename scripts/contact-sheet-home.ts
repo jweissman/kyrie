@@ -35,7 +35,9 @@ export class SheetHome {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
     const before = new World(save.module, save.state.world);
-    const home = save.module.relations.map(r => r.name).find(p => /_home$/.test(p)) ?? '';
+    // The loft's own relation, beside its rent (others end in _home too: a merchant's heard_home).
+    const names = new Set(save.module.relations.map(r => r.name));
+    const home = [...names].find(p => /_home$/.test(p) && names.has(p.replace(/_home$/, '_rented'))) ?? '';
     const t = home.replace(/_home$/, ''), room = `${t}_room`;
     if (!t) { throw new Error('no home in s0'); }
     const world = before.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) },
