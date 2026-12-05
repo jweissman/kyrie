@@ -15,6 +15,12 @@ type Engagement = Pick<Screen, 'warned' | 'engaged'>;
 // found again on a row under it (AT-05, AT-06: the cart in the ditch and the corn-store padlock lit worth a look,
 // every act inside them plain). These are the reasons Affordances had left with no act of their own.
 export class Leaves {
+  // With no talk to open, the act that has someone join, where they could: one that enlists them outright first (the
+  // rope thrown at Wenna's feet, OR-7728; Reading.enlists), else one not a risk, else any.
+  static joining(choices: Choice[], r: Reading): Choice | undefined {
+    const all = choices.filter(c => c.command && !c.disabled && r.willing?.has(c.command) && !r.done.has(c.command));
+    return all.find(c => r.enlists?.has(c.command!)) ?? all.find(c => !c.risk) ?? all[0];
+  }
   // The place's own act, not done yet (not a topic: what is asked of someone is theirs).
   // An act writing of the company alone (watering the drove: watered(actor)), a care and no discovery: never worth a
   // look for it (opportunity-profile-held-drove, 19 November; the golden route's promises, thread-1130).

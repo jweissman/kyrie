@@ -5,6 +5,7 @@ import { ItemUses } from './item-uses';
 import type { Filling, Row } from './grouping-types';
 import type { Act } from './screen-types';
 import type { Campaign } from '../campaign/campaign';
+import { OwnGear } from '../campaign/own-gear';
 
 // Who in the company takes something it picks up or buys, so that taking is one choice rather than a list of hands:
 // a companion already carrying something of the same kind, else the one the player plays, unless they carry far more
@@ -23,6 +24,9 @@ export class Carriers {
     const kind = world.one('itemKind', item);
     const loads = world.relatedTo('memberOf', actor).filter(r => world.test(ModuleWriter.call('awake', r.args[0]!)))
       .map(r => ({ member: r.args[0]!, items: world.relatedTo('ownedItem', r.args[0]!).map(o => o.args[0]!) }));
+    // A life's own gear taken back (OpeningHeld: restores) goes back to the life, never to one just joined: Aled, cut
+    // loose in the granary, had been handed the life's longsword, and the life went into the yard bare-handed.
+    if (OwnGear.is(world, item) && loads[0]) { return loads[0].member; }
     // Or what it goes with: a lamp's oil to whoever carries the lamp, a lamp to whoever carries its oil (OR-687: the
     // lantern had gone to Hugh and its oil to Orryn).
     const same = loads.find(l => l.items.some(i => Carriers.together(catalog, kind, world.one('itemKind', i))));

@@ -3,6 +3,7 @@ import { LevelDrain } from '../rules/level-drain';
 import { Canon } from '../canon/canon';
 import { Battle } from '../battle';
 import { Beside } from '../campaign/beside';
+import { ArrivingBeside } from '../campaign/arriving-beside';
 import { CombatProjection } from '../combat-projection';
 import { CreatureStore } from '../creature-store';
 import { Tactics } from '../tactics';
@@ -126,7 +127,9 @@ export class DangerSense {
   private static setup(campaign: Campaign, group: string): Sides | undefined {
     this.within(campaign);
     const read = campaign.readout;
-    const foes = this.standing(campaign, Beside.members(campaign.world, read.inhabitants, group));
+    // And those who would come to stand beside it were the company there (ArrivingBeside: OR-7763).
+    const coming = ArrivingBeside.of(campaign, group).flatMap(g => read.inhabitants[g] ?? []);
+    const foes = this.standing(campaign, [...Beside.members(campaign.world, read.inhabitants, group), ...coming]);
     const ours = this.standing(campaign, read.partyIds);
     if (!foes.length || !ours.length) { return undefined; }
     // What each has in hand is part of it: a sword bought since is a different fight.

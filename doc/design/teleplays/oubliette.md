@@ -51,12 +51,25 @@ leaving the yard; coin paid; the road to the town.
 
 ## Played (s0, warrior): radio/oubliette-knots-tied.* and radio/oubliette-knots-untied.*
 
-Five clicks: strike the light (threat heard), feel the straw (rope), throw Wenna the rope, ask her along, down to the
-cellar (rats). Both knots tied: Aud, Wenna and Aled against Morrow alone. Untied: the bell clangs, a rider comes out
-of the barn, and the company is beaten twice before it wins.
+Played again (allies-1207) with Morrow a warrior of the second level, as authored (OR-7729), in a riding coat of
+leather, not scale: his prose says a red coat. Tied is the gold's own path (OR-7728): the light, the straw rope, the
+rope thrown at Wenna's feet, the cellar, the granary, Aled cut loose, the gear taken back, the rats, the bell-rope cut,
+the yard. Untied: a life alone, Wenna left in the pit, Aled bound, the bell-rope whole.
+
+**The drama's change.** Before, the gold led past both allies and Morrow was lowered to a commoner one alone could
+beat; the knots changed nothing a player following the page would meet. Now the gold leads to each ally as the step,
+because the yard is reckoned beyond the company as it stands: help is sought until the fight is no match for it.
+The forecast counts whom the knots leave in the yard, the rider the uncut bell would wake included (OR-7763). On s0
+the captain reads deadly to a life alone, grave with Wenna, and hard once Aled stands with them; with the bell cut,
+before the yard, "Wenna reckons you would likely beat them, but someone could fall" (on pufopude: fair). Untied, the
+same forecast reads grave before the yard, and the attack is asked before it is joined. Tied, Aud fells Morrow with
+one blow, Aled cuts the noose down, and the ford road opens. Untied, Morrow and the rider beat Aud twice.
 
 ## Gap analysis
 
+- **Found again (allies-1207).** Untied, the third attack on Morrow is won with no blow struck, after two bouts
+  lost (the yielded-to attacked again at once, below). And mill_won has Aled open the toll-chest while he is still
+  bound in the granary: the event's prose asserts an ally the untied path never freed.
 - **Content missing.** No violet; no ration need (the pit is the need); the toll-silver Morrow asks for is never
   found or used. The knots do not interconnect (the miller does not tell of the bell-rope before it is cut).
 - **Weak prose.** The fight lines are the engine's ("uses Sweeping Strike on Rat 1"), flat against the pulp above

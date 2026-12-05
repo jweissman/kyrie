@@ -2,51 +2,59 @@
 [chooses: Strike your flint over the dry straw]
 NARRATOR. Sparks, then a coal, then a wisp of flame. Firelight climbs the wet walls. A young woman crouches against them with a rusty nail held out at you.
 NARRATOR. Boots on the boards overhead, and a voice through the grate. ‘Light down there? Good. Then hear me, miller’s girl. Noon, and your father swings from his own wheel. Unless the toll-silver turns up.’ The boots go away.
-NARRATOR. A bottle-shaped pit of wet stone, twice a man’s height, with a bed of old straw. The iron grate above is shut on the mill floor.
-NARRATOR. The walls are wet and sheer. Nothing up there to hold.
-NARRATOR. Wenna Hale keeps the nail between you. ‘They put you down here to listen,’ she says. ‘Morrow’s spy. Say one word about my father and I’ll put this in your eye.’
 [chooses: Feel through the straw]
 NARRATOR. Under the straw your hands find a coil of rope, plaited from straw and rag. The last prisoner made it, and never used it.
 NARRATOR. The straw rope reaches the grate. A bar of it is rusted through.
 
--- SCENE. the oubliette under the mill, with Wenna Hale --
-[chooses: Throw the straw rope at Wenna's feet]
-NARRATOR. Wenna looks at the rope, then at you.
-WENNA HALE. A spy would have climbed.
-[She picks up the end.]
-WENNA HALE. Then we go up together. You lead. I still don’t like your face.
-[and puts the nail in her belt.]
-
 -- SCENE. the wheel-race cellar --
 [chooses: To the wheel-race cellar]
-NARRATOR. Along the race-edge the dark moves. Three rats the size of cats come up out of the water and stand their ground, squealing.
-NARRATOR. The race rats are watching you. In a few minutes they will be on you.
+[EDITOR: nothing is told here.]
+
+-- SCENE. the mill granary --
+[chooses: Up to the mill granary]
+[EDITOR: nothing is told here.]
+[chooses: Collect your longsword for Aud]
+NARRATOR. You take your longsword.
+[chooses: Collect your ring mail for Aud]
+NARRATOR. You take your ring mail.
+[chooses: Collect your torch for Aud]
+NARRATOR. You take your torch.
+[chooses: Collect your ten-foot pole for Aud]
+NARRATOR. You take your ten-foot pole.
+[chooses: Collect your candle for Aud]
+NARRATOR. You take your candle.
+
+-- SCENE. the wheel-race cellar --
+[chooses: Down to the wheel-race cellar]
+[EDITOR: nothing is told here.]
 
 -- SCENE. the wheel-race cellar: a fight --
 [chooses: Attack the race rats]
-NARRATOR. Wenna Hale uses Sweeping Strike on Rat 1, and it lands, for 3. Rat 1 falls. Wenna Hale stands over the fallen foe: ‘As expected.’
-NARRATOR. Rat 2’s gnawing bite catches Aud, to no harm.
-NARRATOR. Aud hits Rat 2 with the longsword, for 9. It falls.
-NARRATOR. Rat 3’s gnawing bite catches Aud, to no harm.
-NARRATOR. Wenna Hale hits Rat 3 with the battleaxe, for 3. It falls.
+NARRATOR. Aud hits Rat 1 with the longsword, for 9. It falls. Aud bleeds, for 1.
+NARRATOR. Rat 2’s gnawing bite misses Aud.
+NARRATOR. Aud lands a telling blow on Rat 2 with the longsword, for 6. It falls.
 NARRATOR. The fight is won.
 
 -- SCENE. the mill yard at the ford above Oakhythe --
 [chooses: Up to the mill yard at the ford above Oakhythe]
 NARRATOR. Captain Morrow turns from the wheel with his axe already out. ‘The miller’s girl and the stranger,’ he says. ‘I did say noon.’
 NARRATOR. The bell over the gate clangs. A rider tumbles out of the barn with his belt in his hand.
-NARRATOR. Captain Morrow will give you 9 minutes, no more.
+NARRATOR. Captain Morrow will give you a few minutes, no more.
 
 -- SCENE. the mill yard at the ford above Oakhythe: a fight --
 [chooses: Attack Captain Morrow]
-NARRATOR. Morrow’s rider hits Aud with the longsword, for 9. Aud falls. Aud is beaten, and yields.
+NARRATOR. Aud uses Second Wind. Aud recovers 3.
+NARRATOR. Morrow’s rider uses Cleave on Aud, and it lands, for 2. Aud’s armour is torn open.
+NARRATOR. Captain Morrow uses Cleave on Aud, and it lands, for 8. Aud’s armour is torn open. Aud winces, and still looks round to see who else is hurt.
+NARRATOR. Captain Morrow hits Aud with the battleaxe, for 7. Aud falls. Aud is beaten, and yields.
 NARRATOR. A rider stands at the captain’s back, blade out.
-NARRATOR. Morrow’s rider will give you 9 minutes, no more.
+NARRATOR. Morrow’s rider will give you a few minutes, no more.
 [chooses: Attack Morrow's rider]
-NARRATOR. Morrow’s rider hits Aud with the longsword, for 7. Aud falls. Aud is beaten, and yields.
+NARRATOR. Aud uses Second Wind. Aud recovers 6.
+NARRATOR. Captain Morrow uses Cleave on Aud, and it lands, for 10. Aud falls. Aud is beaten, and yields.
 NARRATOR. You are beaten, and yield.
 [chooses: Attack Captain Morrow]
-NARRATOR. Aud uses Sweeping Strike on Morrow’s rider, and it lands, for 7. Morrow’s rider falls. Morrow’s rider is beaten, and yields. Aud looks away solemnly.
+NARRATOR. Aud hits Morrow’s rider with the longsword, for 9. Morrow’s rider falls. Morrow’s rider is beaten, and yields. Aud looks away solemnly.
 NARRATOR. The fight is won.
 NARRATOR. Morrow throws down his axe. ‘Enough! Take the mill.’
 NARRATOR. Morrow’s riders saddle in a hurry and splash away over the ford. Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’

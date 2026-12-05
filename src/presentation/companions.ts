@@ -37,20 +37,25 @@ export class Companions {
     return made;
   }
   private static readonly parted = new WeakMap<Predicate, Predicate>();
-  // A topic's condition, the company's being there aside (at(actor, site)).
+  // A topic's condition, the company's being there aside (at(actor, site), or the place named: at(actor, granary)).
   private static there(p: Predicate): Predicate {
     if (p.kind === 'call') {
-      return p.name === 'at' && p.args[0] === 'actor' && p.args[1] === 'site' ? { kind: 'boolean', value: true } : p;
+      return p.name === 'at' && p.args[0] === 'actor' ? { kind: 'boolean', value: true } : p;
     }
     if (p.kind === 'not') { return { kind: 'not', value: this.there(p.value) }; }
     return p.kind === 'and' || p.kind === 'or' ? { ...p, left: this.there(p.left), right: this.there(p.right) } : p;
+  }
+  // An act toward someone that brings them into the company outright (Resolve enlist(them, actor): the oubliette's
+  // rope thrown at Wenna's feet, Aled cut loose), with no asking between: they could join as surely as one willing.
+  static enlists(o: Pick<Operator, 'resolve' | 'speaker'>): boolean {
+    return o.resolve?.name === 'enlist' && o.resolve.args[0] === o.speaker;
   }
   // Those with a topic whose answer makes them willing (Assert willing(them, …)), by the module's own actions.
   private static speakers(campaign: Campaign): Operator[] {
     const module = campaign.module, kept = this.making.get(module);
     if (kept) { return kept; }
-    const made = module.actions.filter(o => o.topic && o.speaker && o.success.some(c => c.kind === 'assert'
-      && c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === o.speaker));
+    const made = module.actions.filter(o => o.speaker && ((o.topic && o.success.some(c => c.kind === 'assert'
+      && c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === o.speaker)) || this.enlists(o)));
     this.making.set(module, made);
     return made;
   }

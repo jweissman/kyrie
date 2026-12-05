@@ -324,11 +324,6 @@
   },
   "blockers": [
    {
-    "id": "OR-7728",
-    "owner": "pit-1206 (in flight: gold must lead through the opening)",
-    "accept": "a walker by gold alone frees the miller and throws Wenna the rope in the oubliette on s0 and pufopude, Wenna and Aled joining"
-   },
-   {
     "id": "OR-7703",
     "owner": "the next Game builder (sprint intake 2)",
     "accept": "a spec over a seeded terminal walk refuses any hue off an Atlas indicator"
