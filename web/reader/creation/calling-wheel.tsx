@@ -33,7 +33,7 @@ export class CallingWheel {
         {cards.map((c, i) => <CallingWheel.Emblem key={c.id} card={c} i={i} n={n} at={at} lit={lit === c.id}
           taken={taken === c.id} told={{ look, read, choose, press }} />)}
       </div>
-      <p className="wheel-name" aria-hidden="true">{Typography.curl(front?.name ?? '')}</p>
+      <p key={front?.id} className="wheel-name" aria-hidden="true">{Typography.curl(front?.name ?? '')}</p>
     </div>;
   }
   // An emblem round the ring: its place on it (a share of a turn from the first), how near it stands to the front when

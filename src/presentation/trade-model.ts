@@ -1,5 +1,7 @@
 import type { World } from 'kyr-lang';
 import type { Names } from './known-names';
+import type { ItemCatalog } from '../item-catalog';
+import { ItemKnown } from './item-known';
 import type { Screen } from './screen-types';
 
 // One merchant's side of the counter, as the world has it: what they sell (goods by the measure, and things laid
@@ -7,7 +9,7 @@ import type { Screen } from './screen-types';
 export interface Counter {
   id: string; name: string;
   // Each thing sold: its kind (a good's id, or an item's kind) and whether it is a good sold by the measure.
-  sells: { name: string; price: number; stock: number; kind: string; good?: true }[];
+  sells: { name: string; price: number; stock: number; kind: string; good?: true; use?: string }[];
   buys: { name: string; price: number }[];
   coin: number;
   // What the company carries that they would buy, by the sale's own terms, but have not the coin for now: said, not
@@ -19,7 +21,7 @@ export interface Counter {
 // Read by the world's own indexes, never by copying it (the screen had copied every fact the world held for each room
 // of a town, to find who sold what: two thirds of every command's half second, the owner's 5 November latency).
 export class TradeModel {
-  static at(world: World, here: string, names: Names): Counter[] {
+  static at(world: World, here: string, names: Names, catalog?: ItemCatalog): Counter[] {
     const present = new Set(world.relatedTo('at', here).map(r => r.args[0]!));
     if (!present.size) { return []; }
     const merchants = [...new Set([
@@ -27,7 +29,7 @@ export class TradeModel {
       ...(world.relates('soldBy') ? world.related('soldBy') : []).filter(r => present.has(r.args[1]!)).map(r => r.args[1]!),
       ...world.measured('pays').filter(m => m.value > 0 && present.has(m.call.args[0]!)).map(m => m.call.args[0]!),
     ])];
-    return merchants.map(id => this.counter(world, id, names)).filter(c => c.sells.length || c.buys.length);
+    return merchants.map(id => this.counter(world, id, names, catalog)).filter(c => c.sells.length || c.buys.length);
   }
   // The wares on a trader's counter, whose buying (and haggling) is the trader's, under Trade: not things of the place
   // each to be bought by itself (the owner's playtest, 25 November: the first town's menu overrun with its wares).
@@ -36,15 +38,16 @@ export class TradeModel {
     return new Set(screen.things.filter(t => t.acts.length && t.acts.every(a => a.label.startsWith('Buy from')))
       .map(t => t.id));
   }
-  private static counter(world: World, id: string, names: Names): Counter {
+  private static counter(world: World, id: string, names: Names, catalog?: ItemCatalog): Counter {
     const goods = world.related('sells', id).map(r => r.args[1]!)
       .map(g => ({ name: this.name(g, names), price: this.value(world, 'goodsPrice', id, g),
         stock: this.value(world, 'quantity', id, g), kind: g, good: true as const }));
     const laid = world.relatedTo('soldBy', id).map(r => r.args[0]!).filter(i => world.related('forSale', i).length > 0);
     const kinds = [...new Set(laid.map(i => this.kind(world, i)))];
     const things = kinds.map(k => {
-      const of = laid.filter(i => this.kind(world, i) === k);
-      return { name: this.name(k, names), price: this.value(world, 'price', of[0]!), stock: of.length, kind: k };
+      const of = laid.filter(i => this.kind(world, i) === k), use = catalog && ItemKnown.use(catalog, k);
+      return { name: this.name(k, names), price: this.value(world, 'price', of[0]!), stock: of.length, kind: k,
+        ...use ? { use } : {} };
     });
     const buys = world.measured('pays').filter(m => m.call.args[0] === id && m.value > 0)
       .map(m => ({ name: this.name(m.call.args[1]!, names), price: m.value })).sort((a, b) => b.price - a.price);

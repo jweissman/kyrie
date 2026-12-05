@@ -1,3 +1,5 @@
+import type { ItemCatalog } from '../item-catalog';
+import { ItemKnown } from './item-known';
 import type { Campaign } from '../campaign/campaign';
 import { type Call, type Operator, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
@@ -154,6 +156,13 @@ export class Knowing {
   // the hobs' rings in their own store after "Don't touch nothing", and brought the raiders down on a lone newcomer:
   // register M19-233).
   // Not once they have been routed from it: the Gaffer gone out of the back way from the bell, his chest is plunder.
+  // A thing seen in a place: its kind's use (ItemKnown), else, where the world counts it a valuable, that it is
+  // treasure (OR-7709).
+  static use(catalog: ItemCatalog, w: World, id: string): string | undefined {
+    const kind = w.relates('itemKind') ? w.one('itemKind', id) : undefined;
+    if (!kind) { return undefined; }
+    return ItemKnown.use(catalog, kind) ?? (this.valuable(w, id) ? 'treasure, for selling' : undefined);
+  }
   static theirs(w: World, id: string, company: string): string | undefined {
     const owner = w.relates('owns') ? w.related('owns').find(r => r.args[1] === id && r.args[0] !== company)?.args[0]
       : undefined;

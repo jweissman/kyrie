@@ -5,7 +5,9 @@ import { Attending } from '../presentation/attending';
 // What someone has for sale, each thing with the choice that buys it: a seller's wares had been a run-on line above
 // what could be said, and buying a list opened inside the replies (the owner's interim report; play 7). A thing with
 // no choice to buy it is still shown, as what is on the counter.
-export interface Ware { name: string; price: number; stock: number; kind: string; good?: true; buy?: Choice }
+export interface Ware {
+  name: string; price: number; stock: number; kind: string; good?: true; use?: string; buy?: Choice;
+}
 export class Wares {
   // Each thing on the counter with the choice that buys it, matched by what it is (the kind the choice is done with),
   // never by its words (the architecture review's P0); a choice that buys for each of the company in turn is one.

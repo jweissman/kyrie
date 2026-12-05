@@ -81,9 +81,17 @@ Feature: Looking, searching and reading a place
 
   @OR-7709 @P2 @requirement
   Scenario: A thing in a place explained where the engine knows it
-    Wanted: A thing drawn in a place says its use and its owner where the engine knows them ("scythe: used for farming",
-      Arranis's own or the house's), without meters, unless perception forbids it (dark, no darkvision) | the owner, 6
-      December (the scythe in Arranis's house)
-    Status: open (7 Dec, register-1207)
-    How: a spec over the reference town's things, each with its known use told
+    Spec: test/features/world/the-tally-board.pin.test.ts
+    In: World › The tally-board
+    Test: every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one
+
+  @OR-7790 @P3 @requirement
+  Scenario: Every common thing has a use the engine knows
+    Wanted: The kinds of thing the catalog gives no use the rules read (a rope, a crowbar, a bedroll, a sack, a pole,
+      chalk, a spyglass, a waterskin, a yoke, a wand of wonder in Oakhythe; 112 of the catalog's 541 kinds) each get
+      a use the world acts on (a need met, a tool's trade, an aid), so the thing says it beside its name | split from
+      OR-7709 (7 December): the census in its spec
+    Status: open (7 Dec)
+    How: a use given by a rule or a catalog fact (aids, tool), never prose alone; the census in
+      test/small/things-say-their-use.test.ts falls
     When: M22-beta, Game

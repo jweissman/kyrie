@@ -110,6 +110,8 @@ export interface ExitRow {
 }
 export interface TargetRow {
   id: string; kind: 'person' | 'creature' | 'animal' | 'thing' | 'feature'; name: string; note?: string; activity?: string;
+  // What a thing is known to be for, where it is seen (see ItemKnown): "a polearm, for fighting".
+  use?: string;
   // What it lies in, by name, where that is open to be seen into (a chest picked: what was in it).
   within?: string;
   // The emblem drawn for them where there is no likeness: their people's, or an animal's (see Emblems).

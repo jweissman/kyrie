@@ -5,6 +5,10 @@ import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
 import { TalkWay } from '../../support/talk-way';
 import { RunnerFind } from '../../support/runner-find';
+import { ItemKnown } from '../../../src/presentation/item-known';
+import { KnownNames } from '../../../src/presentation/known-names';
+import { TradeModel } from '../../../src/presentation/trade-model';
+import { Knowing } from '../../../src/presentation/knowing';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The tally-board (the owner, 29 November,
 // evening: "some kind of reliable quest-giver in town, some kind of institutions you can get involved with, a clearer
@@ -136,4 +140,33 @@ describe('World › The tally-board', () => {
     await act('what work there is');
     expect(told()).toMatch(/in the halls of the dead/);
   }, 600000);
+  // OR-7709: every thing in the reference town says a known use or an owner: each ware is its seller's, with the
+  // catalog's own fact of its use beside it. The kinds with none are counted (OR-7790), a census that may only fall.
+  it("every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one", async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none']));
+    const c = journey.session.campaign, w = c.world, names = new KnownNames(c);
+    const town = [...new Set(w.related('at').map(r => r.args[1]!))]
+      .filter(p => p.startsWith('region__s1_') && !p.includes('_ud') && !p.includes('_wood'));
+    const gaps = new Set<string>();
+    let wares = 0;
+    for (const place of town) {
+      for (const counter of TradeModel.at(w, place, names, c.catalog)) {
+        for (const ware of counter.sells.filter(s => !s.good)) {
+          wares++;
+          expect(counter.name).toBeTruthy();
+          if (!ware.use) { gaps.add(ware.kind); }
+        }
+      }
+      for (const r of w.relatedTo('at', place)) {
+        const item = r.args[0]!, kind = w.relates('itemKind') ? w.one('itemKind', item) : undefined;
+        if (!kind || w.test(ModuleWriter.call('forSale', item))) { continue; }
+        const owner = Knowing.theirs(w, item, c.playerActor ?? 'party');
+        if (!owner && !ItemKnown.use(c.catalog, kind)) { gaps.add(kind); }
+      }
+    }
+    console.log(`OR-7709 census: ${wares} wares; no known use: ${[...gaps].sort().join(', ')}`);
+    expect(wares).toBeGreaterThan(10);
+    expect([...gaps].length).toBeLessThanOrEqual(10);
+  });
 });

@@ -494,12 +494,9 @@ Feature: Character creation
 
   @OR-7708 @P2 @requirement
   Scenario: The callings' names fade in beneath their emblems, with no harsh black on parchment
-    Wanted: On creation's callings, each name fades in slowly beneath its emblem, if at all; no harsh black lies
-      directly on the parchment: the ink matches the emblem's shade, and the emblem may be darkened | the owner, 6
-      December
-    Status: open (7 Dec, register-1207)
-    How: a contact sheet of the calling page at 1280 and 390, its contrast held by the ratchet
-    When: M22-beta, Game
+    Spec: test/small/callings-fade.test.ts
+    In: The callings fade
+    Test: names the front emblem in the emblem's ink, fading in slowly from nothing, never the folio's black
 
   @OR-7766 @P2 @direction
   Scenario: The embers become the sky's stars, and embers again

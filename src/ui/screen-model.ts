@@ -23,7 +23,8 @@ import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from
 import { ChartModel } from '../presentation/chart-model'; import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
-import { Services } from './services'; import { Headings } from '../presentation/headings'; import { TradeModel } from '../presentation/trade-model'; import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
+import { Services } from './services'; import { Headings } from '../presentation/headings'; import { TradeModel } from '../presentation/trade-model';
+import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
 import { Seats } from '../world/seats'; import { TalkWeight } from '../presentation/talk-weight';
 import { Stakes } from '../presentation/stakes'; import { Quarters } from '../presentation/quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
@@ -96,7 +97,7 @@ export class ScreenModel {
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
       capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`),
       formations: this.formations(campaign),
-      trade: here ? TradeModel.at(world, here, names) : [], services: Services.of(campaign, names),
+      trade: here ? TradeModel.at(world, here, names, catalog) : [], services: Services.of(campaign, names),
       ...Undertakings.shown(campaign, view.objectives ?? [], here), ...Owed.shown(campaign),
       ...TalkWeight.shown(campaign, frame), ...stakes.size ? { aimed: [...stakes] } : {},
       ...charted, expedition: this.expedition(world, view, items, here),
@@ -333,11 +334,12 @@ export class ScreenModel {
     const note = p.condition && p.type !== 'scenery' ? p.condition : owner ? `${owner}'s` : p.within ? `in ${p.within}` : forSale ? 'for sale' : p.type === 'source' ? (p.intact === false ? 'destroyed' : acts.length ? 'can be read' : 'already read')
       : coin ? `${coin} coin` : food ? `${food} ration${food === 1 ? '' : 's'} left` : p.type === 'mechanism' ? 'mechanism' : undefined;
     const look = p.type === 'item' ? this.described(at.campaign.catalog, w, p) : undefined;
+    const use = p.type === 'item' && !dark ? Treasure.use(at.campaign.catalog, w, p.id) : undefined;
     const plate = p.type === 'item' ? PresentationResources.itemPlates().of(w, p.id, at.campaign.catalog) : undefined;
     // A treasure lying here, not for sale: what a delve is for, and led with (see Affordances).
     return { id: p.id, kind: ['mechanism', 'door'].includes(p.type) ? 'feature' : 'thing', name: p.name,
       ...p.within ? { within: p.within } : {}, ...(note ? { note } : {}),
-      ...(look ? { look } : {}), ...plate ? { portrait: plate } : {},
+      ...(look ? { look } : {}), ...use ? { use } : {}, ...plate ? { portrait: plate } : {},
       ...(p.type === 'item' && !forSale && !owner && Treasure.valuable(w, p.id) ? { valuable: true } : {}), acts };
   }
   // A thing is described in its kind's own words, unless those words are only its name.

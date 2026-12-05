@@ -555,10 +555,14 @@
   gap: 0; overflow: hidden; }
 .composed[data-instrument="emblems"] .composed-list { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 :root .composed[data-instrument="emblems"] .composed-list .choice-row > .row-aside { display: none; }
-/* The rows in the paper's ink, lit in ink as the Book's are, never white on the paper. */
-:root .composed[data-instrument="emblems"] .choice-row.choice-row { --row-tone: rgb(42, 33, 25); color: var(--ink); }
+/* The rows in the emblems' own sepia, darkened (--emblem-ink), lit in it as the Book's are: never white on the paper,
+   and never the harsh near-black of the folio's ink directly on it (the owner, 6 December; OR-7708). */
+.composed[data-instrument="emblems"] { --emblem-ink: #4A2E14; }
+:root .composed[data-instrument="emblems"] .choice-row.choice-row { --row-tone: var(--emblem-ink);
+  color: var(--emblem-ink); }
 :root .composed[data-instrument="emblems"]
-  .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active, [data-taken]) { color: var(--ink); }
+  .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active, [data-taken]) {
+  color: var(--emblem-ink); }
 .composed[data-instrument="emblems"] .composed-rows > .take-row { flex: none; margin-top: 8px; }
 /* The wheel: a turntable seen a little from above, its emblems on its ring (an ellipse of --rx by --ry about --cy), the
    front one whole (--s) at the ring's foot, the one behind it at two fifths and the fainter, every one by where the
@@ -574,7 +578,8 @@
   --a: calc(var(--at) + var(--wheel-turn)); --d: calc(.5 + .5 * cos(var(--a)));
   transform: translate(calc(sin(var(--a)) * var(--rx)), calc(cos(var(--a)) * var(--ry))) scale(calc(.4 + .6 * var(--d)));
   opacity: calc(.26 + .74 * var(--d) * var(--d)); transition: opacity 160ms var(--ease); }
-.wheel-emblem img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.wheel-emblem img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none;
+  -webkit-user-drag: none; filter: brightness(.8); }
 /* Attended to, an emblem behind comes up out of its distance, in place: the wheel turns only at a reading. */
 .wheel-emblem[data-considered]:not([data-front]) { opacity: calc(.62 + .38 * var(--d)); }
 /* Held, a line fills under it in ink (the press's own fill, --hold), as under a row's mark. */
@@ -582,9 +587,15 @@
   background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 160ms var(--ease); }
 .wheel-emblem[data-press="hold"][data-holding]::after { transform: scaleX(1); transition: transform var(--hold, 650ms) linear; }
 .wheel-emblem[data-press="hold"][data-committed]::after { transform: scaleX(1); transition: none; }
+/* The name under the front emblem fades in slowly once the wheel has come round (a new name each turn: it is keyed by
+   the calling), in the emblem's ink, from nothing and never past it: no flash (OR-7708). */
 .calling-wheel .wheel-name { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center;
-  font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .calling-wheel, .wheel-emblem { transition: none; } }
+  font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
+  color: var(--emblem-ink, var(--ink));
+  animation: wheel-name-in 1400ms cubic-bezier(.33, 0, .2, 1) 600ms both; }
+@keyframes wheel-name-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .calling-wheel, .wheel-emblem { transition: none; }
+  .calling-wheel .wheel-name { animation: none; } }
 /* The note: the encyclopedia's entry on the one attended to, on the page's own paper under a hairline, its running head
    and its name, then the book's parts (shared with the ancestry's page), scrolling within itself. */
 .calling-note { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 14px;

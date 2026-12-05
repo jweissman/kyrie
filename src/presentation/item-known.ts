@@ -1,0 +1,36 @@
+import type { ItemCatalog } from '../item-catalog';
+import { Conditions as ConditionSense } from '../ports/conditions';
+
+// What a thing is known to be for, from the catalog's own facts (a weapon's kind, a tool's trade, what a use does,
+// where it is worn), said short beside its name: "scythe" alone in a house had left the owner asking whether it was
+// hers, the house's or her work's (the owner, 6 December; OR-7709). Never a meter, and only what the engine knows:
+// a kind with no such fact says nothing, and is counted (test/features/world/things-say-their-use.pin.test.ts).
+export class ItemKnown {
+  static use(catalog: ItemCatalog, kind: string): string | undefined {
+    const item = catalog.find(kind) ?? catalog.find(kind.split('__').pop()!);
+    if (!item) { return undefined; }
+    if (item.weapon) {
+      const what = item.weapon.kind ? `a ${item.weapon.kind}` : 'a weapon';
+      return `${what}, for ${item.weapon.missile ? 'shooting' : 'fighting'}`;
+    }
+    if (item.category === 'armor') { return 'armour, worn in a fight'; }
+    if (item.fuel) { return `a light; it burns ${catalog.get(item.fuel).name.replace(/^flask of /i, '').toLowerCase()}`; }
+    if (item.tool?.length) { return `a tool of ${item.tool.join(' and ')}`; }
+    if (item.aids?.length) { return `for ${item.aids.join(' and ')}`; }
+    const used = this.used(catalog, kind);
+    if (used) { return used; }
+    if (item.slot && (item.modifiers || item.hooks || item.capability || item.ability || item.charm)) {
+      return 'worn for its virtue';
+    }
+    return item.category === 'treasure' ? 'treasure, for selling' : undefined;
+  }
+  private static used(catalog: ItemCatalog, kind: string): string | undefined {
+    const use = catalog.use(kind);
+    if (!use) { return undefined; }
+    if (use.effects.some(e => e.kind === 'apply' && /lit$/.test(e.status))) { return 'a light, burned in the using'; }
+    if (use.effects.length && use.effects.every(e => /enem/.test(e.target))) { return 'used against a foe'; }
+    const cures = use.effects.flatMap(e => e.kind === 'remove' ? [ConditionSense.name(e.status).toLowerCase()] : []);
+    if (use.effects.some(e => e.kind === 'heal')) { return 'for wounds'; }
+    return cures.length ? `against ${cures.join(' or ')}` : 'spent in the using';
+  }
+}
