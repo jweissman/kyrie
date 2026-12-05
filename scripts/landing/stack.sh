@@ -7,8 +7,10 @@
 L=$(cd "$(dirname "$0")" && pwd)
 owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
 [ "$(git rev-parse --show-toplevel 2> /dev/null)" = "$owner" ] && { echo "REFUSED: stack.sh in the owner's checkout"; exit 9; }
+# features.json merged by key, the stack's value kept on a clash (features-merge.ts).
+features_driver='merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B'
 for c in "$@"; do
-  if git cherry-pick "$c" > /dev/null 2>&1; then continue; fi
+  if git -c "$features_driver" cherry-pick "$c" > /dev/null 2>&1; then continue; fi
   files=$(git diff --name-only --diff-filter=U)
   [ -z "$files" ] && { git cherry-pick --skip > /dev/null 2>&1; echo "skip (empty) $c"; continue; }
   reg=$(echo "$files" | grep -E "open-register.md|bugs.md|\.feature$|registers-migration.json|features.json|register-kinds.json|test/timings.json")

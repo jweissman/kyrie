@@ -7,7 +7,8 @@ L=$(cd "$(dirname "$0")" && pwd)
 owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
 [ "$(git worktree list | wc -l)" -gt 1 ] && [ "$(git rev-parse --show-toplevel 2> /dev/null)" = "$owner" ] \
   && { echo "REFUSED: a rebase in the owner's checkout"; exit 9; }
-git fetch -q origin && git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' rebase origin/main > /dev/null 2>&1
+git fetch -q origin && git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
+  -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase origin/main > /dev/null 2>&1
 for i in $(seq 1 80); do
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ] || break
   files=$(git diff --name-only --diff-filter=U)
@@ -35,7 +36,8 @@ for i in $(seq 1 80); do
     [ -z "${features:-}" ] || bun scripts/features.ts census --write > /dev/null 2>&1
     git add doc/architecture/open-register.md doc/architecture/bugs.md doc/architecture/features.json doc/architecture/register-kinds.json doc/features test/timings.json ratchets.json 2> /dev/null; regen=; features=
   fi
-  GIT_EDITOR=true git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' rebase --continue > /dev/null 2>&1 || true
+  GIT_EDITOR=true git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
+    -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase --continue > /dev/null 2>&1 || true
 done
 git merge-base --is-ancestor origin/main HEAD || { echo "NOT REBASED (a dirty tree, or a stop)"; exit 4; }
 if [ -f ratchets.json ]; then
