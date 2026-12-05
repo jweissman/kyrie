@@ -25,10 +25,10 @@ tomes, at most nine top kinds, a page per entity with its flavour; wonders as si
 | OR-7783 | Weapon variants and singular blades mixed into the weapons | defect | closed (cyclo-1208) |
 | OR-7784 | The Locatah, a people, filed among the beasts | defect | closed (cyclo-1208) |
 | OR-7785 | A creature's abilities pushed into its see-also | defect | closed (cyclo-1208) |
-| OR-7792 | Flee and defend shown on every creature | defect | closed (cyclo-1208) |
+| OR-7810 | Flee and defend shown on every creature | defect | closed (cyclo-1208) |
 | OR-7786 | The chapters' rail on two rows; not dark glass | defect | closed (cyclo-1208) |
-| OR-7793 | Spacing busted, things cramped or pushed into one another | defect | open: the narrow tables' first cells fixed; a page-by-page spacing pass at 390 wanted |
-| OR-7787 | Creatures bereft of description | defect | closed (cyclo-1208): descriptions no longer lost, 37 bare to 1; the remainder split as OR-7794 |
-| OR-7794 | Creatures thin where no description exists (the turret; four under 120 characters) | requirement | open: file each gap, never invent |
+| OR-7811 | Spacing busted, things cramped or pushed into one another | defect | open: the narrow tables' first cells fixed; a page-by-page spacing pass at 390 wanted |
+| OR-7787 | Creatures bereft of description | defect | closed (cyclo-1208): descriptions no longer lost, 37 bare to 1; the remainder split as OR-7812 |
+| OR-7812 | Creatures thin where no description exists (the turret; four under 120 characters) | requirement | open: file each gap, never invent |
 | OR-7788 | Ordered as three books (PHB, MM, DMG), a page per entity | requirement | open: a separate pass |
 | OR-7789 | Go deeper: material presented more richly | direction | open |
