@@ -74,3 +74,8 @@ assets/bg/old
 
 # contact sheets (scripts/contact-sheets.ts)
 /contact-sheets
+
+# Westernesse Radio audio (scripts/radio.ts): never checked in
+*.wav
+*.ogg
+/radio
