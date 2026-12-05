@@ -225,23 +225,20 @@ Feature: Openings
     How: a direction; first proved as one opening of the reference game, the safehouse a place the world keeps
     When: M23, Game and World
 
-  @OR-7729 @P2 @requirement
-  Scenario: Captain Morrow a warrior again in the oubliette
-    Wanted: Morrow was reduced to a first-level commoner so that the forecast would lead the fight; restore him to a
-      warrior once Wenna and Aled join the gold chain (OR-7728), so that the untied knots make him beatable | the lead,
-      6 December (doc/design/teleplays/oubliette.md, landing as pit-1206)
-    Status: open (7 Dec, register-1207)
-    How: blocked by OR-7728
-    When: M22-beta, Game
+  Scenario: Captain Morrow a warrior again in the oubliette, beaten with the knots tied (OR-7729)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
 
-  @OR-7763 @P2 @requirement
-  Scenario: The forecast's caution before the oubliette's yard
-    Wanted: Before the yard's fight the forecast cautions as the fight truly stands: a warrior Morrow with the knots
-      tied against the company reads grave and asks before it is joined, the knots untied read kinder | the lead, 6
-      December (pit-1206)
-    Status: open (7 Dec, register-1207)
-    How: a spec over both teleplays' forecasts; after OR-7729
-    When: M22-beta, Game
+  Scenario: The forecast before the oubliette's yard reads beatable with the knots tied (OR-7763)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
+
+  Scenario: The forecast before the oubliette's yard reads grave and asks with the knots untied (OR-7763)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: reads the yard grave before it with the knots untied
 
   @OR-7744 @P1 @requirement
   Scenario: The screens to each first milestone counted

@@ -5,6 +5,10 @@ import type { Journey } from '../../../src/session/journey';
 import { EngineHost } from '../../../web/engine/engine-host';
 import type { Frame } from '../../../src/creation/protocol';
 import { GoldFollower } from '../../support/gold-follower';
+import { DangerSense } from '../../../src/presentation/danger-sense';
+import { Marks } from '../../../src/presentation/marks';
+import type { Campaign } from '../../../src/campaign/campaign';
+import { ModuleWriter } from 'kyr-lang';
 
 // A walker's act through the page's host: a fight it opens is fought on by the company's tactics, a turn at a time as
 // the page answers them ({kind: 'fight'} with no choice), and the place drawn again once it has ended. The host's
@@ -31,6 +35,7 @@ class Walked {
 // (test/lanes.json).
 const begin = async (world: string): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
+const morrow = (c: Campaign) => DangerSense.there(c, 'oubliette__captain')!;
 const pit = (j: Journey) => j.holds('at', 'party', 'region__s1_oubliette_pit');
 const into = ['Strike your flint over the dry straw', 'Feel through the straw', "Throw the straw rope at Wenna's feet",
   'To the wheel-race cellar', 'Attack'];
@@ -91,14 +96,16 @@ describe('the contested opening, the oubliette under the mill', () => {
   // The drama is the aim: led by its gold alone, a fight answered by the company's tactics as the page's turns are,
   // from the flint through the gear, the rats, the bell-rope and the yard to Morrow beaten, and the opening let go:
   // the origin's errand the company's again, to be taken up in the town (GoldFollower's walks begin with none).
-  it.each([['s0'], ['pufopude']])('leads every step by gold on %s, to Morrow beaten and the release', async world => {
+  const led = async (world: string) => {
     const host = new EngineHost(() => undefined);
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: world, origin: 'order', opening: 'oubliette',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    const aims: string[] = [];
+    const aims: string[] = [], c = () => host.played!.campaign, w = () => c().world;
+    let forecast: ReturnType<typeof morrow> | undefined;
     for (let acts = 0; acts < 30; acts++) {
       const aim = f.screen.aims?.find(a => a.followed)?.id;
       if (!aim?.startsWith('oubliette__')) { break; }
+      if (aim === 'oubliette__o_yard') { forecast = morrow(c()); }
       const step = aim.replace('oubliette__', '');
       if (aims.at(-1) !== step) { aims.push(step); }
       const gilt = GoldFollower.rows(f).filter(x => x.tone === 'gold');
@@ -107,9 +114,32 @@ describe('the contested opening, the oubliette under the mill', () => {
       f = await Walked.fought(host, gold!.command!);
     }
     expect(aims).toEqual(['o_dark', 'o_rope', 'o_pit', 'o_granary', 'o_gear', 'o_rats', 'o_bell', 'o_yard', 'o_morrow']);
+    // The knots tied by gold alone (OR-7728): Wenna won by the rope, Aled cut loose, the bell-rope cut; the captain a
+    // warrior of the second level, as authored (OR-7729); the forecast before the yard reads him beatable (OR-7763).
+    const me = c().playerActor!;
+    expect(w().test(ModuleWriter.call('travelsWith', 'oubliette__wenna', me))).toBe(true);
+    expect(w().test(ModuleWriter.call('oubliette__freed', me))).toBe(true);
+    expect(w().test(ModuleWriter.call('state', 'oubliette__bellrope', 'oubliette__cut'))).toBe(true);
+    expect(w().test(ModuleWriter.call('oubliette__beaten', me))).toBe(true);
+    expect(forecast && Marks.asks(forecast)).toBe(false);
+    expect(['slight', 'fair', 'hard']).toContain(forecast!.danger);
     expect(f.screen.aims?.some(a => a.id.startsWith('oubliette__'))).toBeFalsy();
     expect(GoldFollower.rows(f).some(x => x.row.command?.startsWith('follow:'))).toBe(true);
-  }, 120000);
+  };
+  it('leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release', () => led('s0'),
+    120000);
+  it('leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release',
+    () => led('pufopude'), 120000);
+  // Untied (OR-7763): a life alone, the bell-rope left as it is, reads the yard grave (Morrow and the rider the bell
+  // wakes), and the fight is asked before it is joined.
+  it('reads the yard grave before it with the knots untied', async () => {
+    const j = await begin('s0');
+    await armed(j);
+    expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
+    const forecast = morrow(j.campaign);
+    expect(['grave', 'deadly']).toContain(forecast.danger);
+    expect(Marks.asks(forecast)).toBe(true);
+  }, 60000);
   it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
     expect(StockOpenings.drawable).toContain('oubliette');
     expect(StockOpenings.drawable).toContain(undefined);

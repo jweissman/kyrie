@@ -52,7 +52,7 @@ export interface Reading {
   // Someone who would go along, and where, while the aim followed's fight is beyond the company alone (Outmatched).
   help?: { who: string; at: string };
   // The topics whose answer has the one asked willing to come along (Assert willing(them, …)), by choice id.
-  willing?: Set<string>;
+  willing?: Set<string>; enlists?: Set<string>;
   // What the company's last act opened, by command (see ActionFeedback.opened): led first, as what came of it.
   opened?: Set<string>;
   // The choices that teach what an aim held and not followed waits on, or where it lies (see Undertakings.serving).
@@ -135,11 +135,11 @@ export class Affordances {
     // Talking to them, or looking at it, is one choice; what is done about them stands beside it (see Attending).
     const opener = s.choices.find(c => !!c.opens);
     if (opener) { return [...this.choice(s, opener, screen, r), ...this.deeds(s, opener, r)]; }
-    // An animal, or a creature of no danger: its first gentle act, for what is new about it.
-    const gentle = this.gentle(s.choices, r);
+    // An animal, or a creature of no danger: its first gentle act, for what is new about it; or one who could join.
+    const joining = Leaves.joining(s.choices, r), gentle = joining ?? this.gentle(s.choices, r);
     if (!gentle) { return []; }
     const whys: Why[] = [...r.signs.has(s.id) ? ['sign' as const] : [], ...r.life === s.id ? ['life' as const] : [],
-      ...this.about([gentle], r) ? ['about' as const] : [], ...this.ownWhy([gentle], r)];
+      ...this.about([gentle], r) ? ['about' as const] : [], ...this.ownWhy([gentle], r), ...this.joins(s.id, r, joining)];
     return [this.candidate(gentle, { subject: s.id, kind: 'act', whys, r })];
   }
   // An opener, or the ways of a choice within it led in its place (see Alternatives); an occasion engaged in, its own
@@ -445,8 +445,8 @@ export class Affordances {
       pointed: r.pointed.has(dest) }), ...Marks.dreaded(exit.acts) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
-  private static joins(id: string, r: Reading): Why[] {
-    return [...r.companions?.has(id) ? ['companion' as const] : [], ...r.help?.who === id ? ['help' as const] : []];
+  private static joins(id: string, r: Reading, joining: unknown = true): Why[] {
+    return !joining ? [] : [...r.companions?.has(id) ? ['companion' as const] : [], ...r.help?.who === id ? ['help' as const] : []];
   }
   // A marvel of the place that can be met: the uncanny, whatever else it is. As its author declares it (`Marvel.`),
   // never by its id's spelling: the one producer had been `wonder_…`, which only the generators write, and no authored

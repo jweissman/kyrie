@@ -115,7 +115,7 @@ Module oubliette "The mill at the ford" {
   Passage cellar_yard "the stone steps up into the yard" is stair between cellar and yard.
   Observe yard_seen at yard when not beaten(party) "Full daylight. The wheel stands still over the ford. A noose hangs from its rim.".
   Person captain "Captain Morrow" at yard {
-    Role "the captain of the riders who took the mill, in a red coat gone brown with road dirt". Ancestry human. Calling commoner. Level 1. Pronouns he. Temperament territorial. Lair yard.
+    Role "the captain of the riders who took the mill, in a red coat gone brown with road dirt". Ancestry human. Calling warrior. Level 2. Carries leather. Pronouns he. Temperament territorial. Lair yard.
     Warns "Captain Morrow turns from the wheel with his axe already out. 'The miller's girl and the stranger,' he says. 'I did say noon.'".
     Comes "Morrow comes at you across the cobbles.".
     Pleads "Morrow throws down his axe. 'Enough! Take the mill.'".

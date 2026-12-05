@@ -1,47 +1,58 @@
 > Strike your flint over the dry straw
 Sparks, then a coal, then a wisp of flame. Firelight climbs the wet walls. A young woman crouches against them with a rusty nail held out at you.
 Boots on the boards overhead, and a voice through the grate. ‘Light down there? Good. Then hear me, miller’s girl. Noon, and your father swings from his own wheel. Unless the toll-silver turns up.’ The boots go away.
-A bottle-shaped pit of wet stone, twice a man’s height, with a bed of old straw. The iron grate above is shut on the mill floor.
-The walls are wet and sheer. Nothing up there to hold.
-Wenna Hale keeps the nail between you. ‘They put you down here to listen,’ she says. ‘Morrow’s spy. Say one word about my father and I’ll put this in your eye.’
 
 > Feel through the straw
 Under the straw your hands find a coil of rope, plaited from straw and rag. The last prisoner made it, and never used it.
 The straw rope reaches the grate. A bar of it is rusted through.
 
-> Throw the straw rope at Wenna's feet
-Wenna looks at the rope, then at you.
-‘A spy would have climbed,’ she says. She picks up the end.
-‘Then we go up together,’ Wenna says, and puts the nail in her belt. ‘You lead. I still don’t like your face.’
-
 > To the wheel-race cellar
-Along the race-edge the dark moves. Three rats the size of cats come up out of the water and stand their ground, squealing.
-The race rats are watching you. In a few minutes they will be on you.
+
+> Up to the mill granary
+
+> Collect your longsword for Aud
+You take your longsword.
+
+> Collect your ring mail for Aud
+You take your ring mail.
+
+> Collect your torch for Aud
+You take your torch.
+
+> Collect your ten-foot pole for Aud
+You take your ten-foot pole.
+
+> Collect your candle for Aud
+You take your candle.
+
+> Down to the wheel-race cellar
 
 > Attack the race rats
-Wenna Hale uses Sweeping Strike on Rat 1, and it lands, for 3. Rat 1 falls. Wenna Hale stands over the fallen foe: ‘As expected.’
-Rat 2’s gnawing bite catches Aud, to no harm.
-Aud hits Rat 2 with the longsword, for 9. It falls.
-Rat 3’s gnawing bite catches Aud, to no harm.
-Wenna Hale hits Rat 3 with the battleaxe, for 3. It falls.
+Aud hits Rat 1 with the longsword, for 9. It falls. Aud bleeds, for 1.
+Rat 2’s gnawing bite misses Aud.
+Aud lands a telling blow on Rat 2 with the longsword, for 6. It falls.
 The fight is won.
 
 > Up to the mill yard at the ford above Oakhythe
 Captain Morrow turns from the wheel with his axe already out. ‘The miller’s girl and the stranger,’ he says. ‘I did say noon.’
 The bell over the gate clangs. A rider tumbles out of the barn with his belt in his hand.
-Captain Morrow will give you 9 minutes, no more.
+Captain Morrow will give you a few minutes, no more.
 
 > Attack Captain Morrow
-Morrow’s rider hits Aud with the longsword, for 9. Aud falls. Aud is beaten, and yields.
+Aud uses Second Wind. Aud recovers 3.
+Morrow’s rider uses Cleave on Aud, and it lands, for 2. Aud’s armour is torn open.
+Captain Morrow uses Cleave on Aud, and it lands, for 8. Aud’s armour is torn open. Aud winces, and still looks round to see who else is hurt.
+Captain Morrow hits Aud with the battleaxe, for 7. Aud falls. Aud is beaten, and yields.
 A rider stands at the captain’s back, blade out.
-Morrow’s rider will give you 9 minutes, no more.
+Morrow’s rider will give you a few minutes, no more.
 
 > Attack Morrow's rider
-Morrow’s rider hits Aud with the longsword, for 7. Aud falls. Aud is beaten, and yields.
+Aud uses Second Wind. Aud recovers 6.
+Captain Morrow uses Cleave on Aud, and it lands, for 10. Aud falls. Aud is beaten, and yields.
 You are beaten, and yield.
 
 > Attack Captain Morrow
-Aud uses Sweeping Strike on Morrow’s rider, and it lands, for 7. Morrow’s rider falls. Morrow’s rider is beaten, and yields. Aud looks away solemnly.
+Aud hits Morrow’s rider with the longsword, for 9. Morrow’s rider falls. Morrow’s rider is beaten, and yields. Aud looks away solemnly.
 The fight is won.
 Morrow throws down his axe. ‘Enough! Take the mill.’
 Morrow’s riders saddle in a hurry and splash away over the ford. Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’

@@ -12,6 +12,7 @@ import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
 import { SiteOutsides } from './site-outsides';
+import { SituationCores } from '../campaign/situation-cores';
 
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
@@ -58,9 +59,23 @@ export class Outmatched {
   static reading(campaign: Campaign, screen: Screen): { help?: { who: string; at: string } } {
     const followed = screen.aims?.find(a => a.followed);
     const o = followed && (campaign.module.objectives ?? []).find(x => x.id === followed.id);
-    const help = o && (this.band(campaign, o) || this.spent(campaign, screen)) ? this.helper(campaign) : undefined;
+    const help = o && (this.band(campaign, o) || this.culmination(campaign, o) || this.spent(campaign, screen))
+      ? this.helper(campaign) : undefined;
     return help ? { help } : {};
   }
+  // Or the fight the aim builds toward, beyond the company as it stands, however many it is: the core of a situation
+  // its author declared, open still, of which the aim is a step (its installation's), a band whom the company has not
+  // yet met (OR-7728: the oubliette's chain, flint to yard, had led past Wenna and the bound miller, the help its yard
+  // needed, to a captain lowered to a commoner so that one alone could beat him). Recruiting is then the step, as the
+  // help is for a band the aim names.
+  static culmination(campaign: Campaign, o: Objective): string | undefined {
+    return SituationCores.open(campaign, o.id).find(id => id !== campaign.playerActor
+      && !this.settled.has(DangerSense.there(campaign, id)?.danger ?? 'slight'));
+  }
+  // A culminating fight the company as it stands would settle: help is sought, where there is help to be had, until
+  // the company reckons the fight no match for it (the owner's design: allies are knots tied against the last fight;
+  // on pufopude, Wenna beside the life, the yard had read fair, and Aled was left bound).
+  private static readonly settled = new Set(['slight']);
   // Or, one alone, where nothing more of the site the aim goes into, or stands in, is open to them as they stand, every
   // way on past what they reckon beyond them (AimLeading.spent: "more hands, or more seasoning, first"): the hands are
   // the help (OR-7363: at the cisterns' doorway, the gate-hall's band beyond a lone warrior, the need had been said
