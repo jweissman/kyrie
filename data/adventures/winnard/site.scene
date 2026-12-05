@@ -23,23 +23,23 @@ SITUATION hard-after at hard
 ---
 // ── What the places look like ─────────────────────────────────────────────────────────────────────────────────
 SITUATION road-scene at road
- *The Ebbscar road runs out onto the shingle and stops. Beyond it there is no sea: only a plain of grey mud, a mile and more of it, steaming a little, and at the far side of the plain a hill that was not there in the spring.*
-[as ambience] *The road is full of people walking out onto the mud in their best boots, in a mood like a funeral that has been told the dead man is coming.*
+[id road_scene]  *The Ebbscar road runs out onto the shingle and stops. Beyond it there is no sea: only a plain of grey mud, a mile and more of it, steaming a little, and at the far side of the plain a hill that was not there in the spring.*
+[id road_crowd] [as ambience] *The road is full of people walking out onto the mud in their best boots, in a mood like a funeral that has been told the dead man is coming.*
 ---
 SITUATION hard-scene at hard
- *A plank hard at the foot of Ebbscar, where the boats lie on their sides in the mud like sleeping dogs. The causeway starts here: two lines of black stakes striding away across the Slake toward a hill of shell, and lamp-poles on it, and bunting, and a smell of hot sugar coming back on the wind.*
-[as ambience] *Nobody has sailed from Ebbscar in eleven days. The tide has gone and taken the sea with it, and the boatmen sit and look at where it was.*
+[id hard_scene]  *A plank hard at the foot of Ebbscar, where the boats lie on their sides in the mud like sleeping dogs. The causeway starts here: two lines of black stakes striding away across the Slake toward a hill of shell, and lamp-poles on it, and bunting, and a smell of hot sugar coming back on the wind.*
+[id hard_boats] [as ambience] *Nobody has sailed from Ebbscar in eleven days. The tide has gone and taken the sea with it, and the boatmen sit and look at where it was.*
 ---
 SITUATION stakes-scene at stakes
  *Halfway out on the causeway the town is small behind you, and the hill is large in front. There is no sound but the planks, and the mud ticking, and now and then a long slow note from somewhere ahead that comes up through your boots instead of your ears.*
 ---
 SITUATION foot-scene at foot
- *The causeway ends in a ramp of barnacle plates as broad as a street, and the plates are warm. Above it the hill goes up in ribs, each one a house high, streaming with the sea it has brought up with it, and strung with lamps. A banner says THE LANDING FAIR, and under it, in smaller letters, WELCOME BACK.*
-[as ambience] *Children are lying face-down on the plates with their ears on the shell. The mothers have given up.*
+[id foot_scene]  *The causeway ends in a ramp of barnacle plates as broad as a street, and the plates are warm. Above it the hill goes up in ribs, each one a house high, streaming with the sea it has brought up with it, and strung with lamps. A banner says THE LANDING FAIR, and under it, in smaller letters, WELCOME BACK.*
+[id foot_warm] [as ambience] *Children are lying face-down on the plates with their ears on the shell. The mothers have given up.*
 ---
 SITUATION fairway-scene at fairway
- *The Fairway runs up the Winnard's spine between two rows of booths: pies, ribbons, a hoop-la, a man with a bear that is mostly rug, and a hundred pitches that have come a hundred miles. The ground is a ribbed grey shell, polished by water, and it is faintly, definitely warm.*
-[as sound] *Under the barkers and the brass and the pies, the ground hums: one long note, rising, held, and let go, once a minute, like a ship breathing.*
+[id fairway_scene]  *The Fairway runs up the Winnard's spine between two rows of booths: pies, ribbons, a hoop-la, a man with a bear that is mostly rug, and a hundred pitches that have come a hundred miles. The ground is a ribbed grey shell, polished by water, and it is faintly, definitely warm.*
+[id fairway_hum] [as sound] *Under the barkers and the brass and the pies, the ground hums: one long note, rising, held, and let go, once a minute, like a ship breathing.*
 ---
 SITUATION pitch-scene at pitch
  *A striped booth with a counter of black velvet, and on the velvet, in rows, a hundred pale stones the size of hen's eggs, each in its own dimple. A hand-lettered card says SLEEPER-PEARLS: FOR LUCK, FOR LOVE, FOR THE BURNING OF GOUT. THREE COIN.*
@@ -60,8 +60,8 @@ SITUATION gullet-scene at gullet
  *A long warm hollow under the shell, lit green from the cracks above. The floor is a hundred dimples, each the size of a bowl, each with its own sleeping weight of pale stone, and the whole place keeps a beat: a slow one, enormous, a long way off, felt in your teeth and the soles of your feet.*
 ---
 SITUATION flat-scene at flat
- *A mile of grey mud, shining wet, lying out from the Brow to a line of surf. Small cold pools lie in it like dropped coins. It is very large and quite empty.*
-[as sound] *Out on the flat you can hear the sea, far off and patient, and behind you the fair, like a party in another country.*
+[id flat_scene]  *A mile of grey mud, shining wet, lying out from the Brow to a line of surf. Small cold pools lie in it like dropped coins. It is very large and quite empty.*
+[id flat_sound] [as sound] *Out on the flat you can hear the sea, far off and patient, and behind you the fair, like a party in another country.*
 ---
 // ── Looking closely: the Winnard itself ───────────────────────────────────────────────────────────────────────
 THING shell: the Winnard's shell, at fairway

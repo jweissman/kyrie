@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
 import { readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { SceneNames } from 'kyr-lang';
 import { KyrDeclarations as K } from './scene-raise/kyr-declarations';
+import { RaisedIds } from './scene-raise/raised-ids';
 import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 
 // An adventure's Kyr raised to scene scripts (OR-5632; doc/design/direction-2026-12-01-authoring.md, the experiment):
@@ -26,13 +27,11 @@ export class SceneRaise {
       lead: [{ kind: 'fence', text: texts.join('\n'), line: 0, lines: 0 }] }]);
     const counted: Counted = { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0,
       lines: {} };
-    // --speech: the counts alone, without looking for what outside the module names its acts (the corpus's census).
-    const kept = args.includes('--speech') ? new Set<string>() : this.named(texts.join('\n'), dir);
     // A source with no page to raise (all of it Kyr: a company's start, a module's placement) stays Kyr: a script of
     // fences alone is no script, and is not counted as one.
     const raised = texts.map(t => {
       const c = SceneRaise.counted();
-      return { script: this.script(t, { names, kept }, c), c };
+      return { script: this.script(t, names, c), c };
     });
     const chosen = sources.map((s, i) => ({ s, i })).filter(({ i }) => raised[i]!.c.pages > 0);
     for (const { i } of chosen) { SceneRaise.add(counted, raised[i]!.c); }
@@ -40,6 +39,10 @@ export class SceneRaise {
       kyrLines: chosen.reduce((n, { i }) => n + texts[i]!.trimEnd().split('\n').length, 0),
       sceneLines: chosen.reduce((n, { i }) => n + raised[i]!.script.scene.trimEnd().split('\n').length, 0), ...counted },
       null, 1));
+    // A raise keeps every stable id (OR-7875): the scripts lowered, with the Kyr kept beside them, declare what the
+    // Kyr raised declared, or nothing is written.
+    const lost = args.includes('--speech') ? undefined : this.lost(dir, { sources, texts }, chosen.map(({ s, i }) => ({ s, script: raised[i]!.script })));
+    if (lost) { console.error(`scene-raise: the raise changes ids: ${JSON.stringify(lost)}`); return 1; }
     if (args.includes('--write')) {
       this.write(dir, chosen.map(x => x.s), chosen.map(({ i }) => raised[i]!.script), manifests);
     }
@@ -67,31 +70,20 @@ export class SceneRaise {
       writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
     }
   }
-  // The ids of the module's acts that something outside it names (another module's Kyr, a spec, the engine).
-  private static named(kyr: string, dir: string): Set<string> {
-    const ids = [...kyr.matchAll(/^ {2}(?:Topic|Action) (\w+)/gm)].map(m => m[1]!), own = resolve(dir);
-    const files = ['data', 'test', 'src'].flatMap(d => readdirSync(d, { recursive: true }).map(f => join(d, String(f))))
-      .filter(f => /\.(kyr|ts|json)$/.test(f) && !resolve(f).startsWith(own));
-    // An act its own module names again (a reply `answering` it, a guard on its said_ latch) keeps its id too, or
-    // the latch it lowers to is renamed and the module fails to load (OR-7830).
-    const named = new Set(ids.filter(id => SceneRaise.again(kyr, id)));
-    for (const f of files) {
-      const text = readFileSync(f, 'utf8');
-      for (const id of ids) { if (!named.has(id) && new RegExp(`\\b${id}\\b`).test(text)) { named.add(id); } }
-    }
-    return named;
+  private static lost(dir: string, from: { sources: string[]; texts: string[] },
+    raised: { s: string; script: { scene: string; kyr: string } }[]): { lost: string[]; gained: string[] } | undefined {
+    const { sources, texts } = from;
+    const scenes = raised.map(r => ({ file: join(dir, r.s.replace(/\.kyr$/, '.scene')), text: r.script.scene }));
+    const kyr = texts.filter((_, i) => !raised.some(r => r.s === sources[i])).concat(raised.map(r => r.script.kyr));
+    const d = RaisedIds.diff(RaisedIds.of(texts.join('\n')), RaisedIds.lowered(kyr, scenes, '.'));
+    return d.lost.length || d.gained.length ? d : undefined;
   }
-  private static again(kyr: string, id: string): boolean {
-    return (kyr.match(new RegExp(`\\b(?:said_|answered_|tried_)?${id}\\b`, 'g')) ?? []).length > 1;
-  }
-  private static script(text: string, by: { names: SceneNames; kept: Set<string> }, counted: Counted):
-    { scene: string; kyr: string } {
-    const { names, kept } = by;
+  private static script(text: string, names: SceneNames, counted: Counted): { scene: string; kyr: string } {
     const { id, title, declarations } = K.split(text);
     const description = declarations.find(d => /^\s*Description "/.test(d.text) && !d.text.includes('\n'));
     const front = ['---', `id: ${id}`, `title: ${title}`,
       ...description ? [`description: ${K.unquote(/"(?:[^"\\]|\\.)*"/.exec(description.text)![0])}`] : [], '---'];
-    const lead: string[] = [], pages: { page: RaisedPage; lines: string[] }[] = [];
+    const lead: string[] = [], pages: { page: RaisedPage; lines: string[]; n: number }[] = [];
     // Kyr kept between pages goes with the page after it, where its comments say what it is for.
     let pending: string[] = [];
     // What a page cannot say stays Kyr, in a companion file of the same name beside the script (the owner, 2 Dec: no
@@ -101,9 +93,9 @@ export class SceneRaise {
     // (EndingOrder), so where one cannot be a page, none is.
     const own = declarations.filter(x => x !== description);
     const endings = own.filter(d => /^(Ending|Chapter)$/.test(d.keyword));
-    const split = endings.some(d => !RaisedPages.raise(d, names, kept));
+    const split = endings.some(d => !RaisedPages.raise(d, names));
     for (const d of own) {
-      const page = split && endings.includes(d) ? undefined : RaisedPages.raise(d, names, kept);
+      const page = split && endings.includes(d) ? undefined : RaisedPages.raise(d, names);
       if (!page) {
         kyr.push(...d.comments.map(c => `  // ${c}`), d.text);
         counted.fenced++; counted.fenceLines += d.text.split('\n').length; continue;
@@ -112,13 +104,17 @@ export class SceneRaise {
       for (const [k, n] of Object.entries(page.marks)) { counted.lines[k] = (counted.lines[k] ?? 0) + n; }
       const comments = d.comments.map(c => `// ${c}`);
       if (pages.at(-1)?.page.key === page.key && !/^(event|person|ending)/.test(page.key)) {
-        pages.at(-1)!.lines.push(...pending, ...comments, ...page.lines); pending = []; continue;
+        pages.at(-1)!.lines.push(...pending, ...comments, ...page.lines); pages.at(-1)!.n++; pending = []; continue;
       }
       counted.pages++;
       if (!pages.length) { lead.push(...pending); pending = []; }
-      pages.push({ page, lines: [...comments, page.header, ...pending, ...page.lines] }); pending = [];
+      pages.push({ page, lines: [...comments, page.header, ...pending, ...page.lines], n: 1 }); pending = [];
     }
     (pages.at(-1)?.lines ?? lead).push(...pending);
+    // What a place shows alone on its page is lowered under the page's own id, which is its id already.
+    for (const p of pages.filter(x => x.n === 1 && x.page.key.startsWith('seen:'))) {
+      p.lines = p.lines.map(l => l.replace(`[id ${p.page.id}] `, ''));
+    }
     const scene = [...front, ...this.merged(lead), ...pages.flatMap((p, i) => [...i || lead.length ? ['---'] : [],
       ...this.merged(p.lines)]), ''].join('\n');
     return { scene, kyr: kyr.length ? [`Module ${id} ${JSON.stringify(title)} {`, ...kyr, '}', ''].join('\n') : '' };

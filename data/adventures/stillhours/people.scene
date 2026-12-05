@@ -12,31 +12,31 @@ FAREWELL:
 EDDA. Eat before nine. Not after.
 ---
 SCENE edda-work with edda
-> [once] Ask Edda what the work is
+> [id edda_work] [once] Ask Edda what the work is
 EDDA. Hold still. That is all of it. At nine the Sellow gets up and walks east through Haywad. It goes round what stands still and through what moves. A held doorway is a rock in a river. An empty one is a stump.
 *She chalks a number.*
 EDDA. Of the last two strangers I hired, one sneezed. One prayed. The prayer was worse.
 (learn rule_known)
-> [once] Ask Edda what is paid
+> [id edda_pay] [once] Ask Edda what is paid
 EDDA. Eight crowns a doorway, from the Way-fund, at dawn. To those who held it and are alive to be paid.
 (learn pay_known)
-> [once] Ask Edda how she stands it
+> [id edda_breath] [once] Ask Edda how she stands it
 EDDA (CONT'D). You do not stand it. You become a post.
 *She taps the stool with the chalk.*
 EDDA. Breathe out for longer than you breathe in. Fix on one thing, not the trees: the numbered stone. When a trunk comes, do not watch the trunk. It will go by. It always goes by. It is always the next one you are afraid of.
 (eddaTaught)
-> [once] Ask Edda about Tibyl
+> [id edda_tibyl] [once] Ask Edda about Tibyl
 EDDA. My daughter, (beat) by the wood's reckoning.
 *She does not look up from the chalk.*
 EDDA. It left her on this step thirty-one years ago tonight, in a nest of leaves. I took her for a cabbage. She is thirty-one at nine. She keeps the Hollow, at the far end of the Way. That is no accident.
 (learn walkborn_known)
-> [once] [when knows(party, orrin_ran)] Ask Edda about her husband
+> [id edda_orrin] [once] [when knows(party, orrin_ran)] Ask Edda about her husband
 *The chalk stops.*
 EDDA. Orrin ran.
 *It is said the way a thing is said that has been said many times, so as to be said.*
 EDDA. The wood goes through what runs. We did not find enough to bury, and I buried what there was.
 (learn buried_known)
-> [once] [when knows(party, walks_known) and not eddaShaken(party)] Tell Edda that Rogot Lantry saw Orrin walk with the wood
+> [id edda_truth] [once] [when knows(party, walks_known) and not eddaShaken(party)] Tell Edda that Rogot Lantry saw Orrin walk with the wood
 *She stands very still for rather a long time. When she speaks it is not to you.*
 EDDA. Hands in his pockets. I told myself it was the dark.
 *She takes the chalk from behind her ear and puts it back.*
@@ -62,33 +62,33 @@ FAREWELL:
 TIBYL. Mind the doorstep. It is clean.
 ---
 SCENE tibyl-hollow with tibyl
-> [once] Ask Tibyl about the Hollow
+> [id tibyl_hollow] [once] Ask Tibyl about the Hollow
 TIBYL. A tree that was late. Seventy years ago one of them could not get its roots out in time. It stood in the Way while the rest went by, and died of embarrassment. We put a roof on it.
 *She pats the wall.*
 TIBYL. It is the warmest home in Haywad. It hums when the others do. It is trying.
 (learn hollow_known)
-> [once] Ask Tibyl why she hums
+> [id tibyl_hum] [once] Ask Tibyl why she hums
 TIBYL. Since Tuesday. It is in my back teeth. It is the tune they are doing over there. I'm not the one doing it. I'm being used as a tuning fork.
 *She stops, and listens, and starts again a little lower.*
 (learn hum_known)
-> [once] [when knows(party, walkborn_known)] Ask Tibyl what a Sellow is
+> [id tibyl_sellow] [once] [when knows(party, walkborn_known)] Ask Tibyl what a Sellow is
 TIBYL. What Haywad calls a child the wood leaves on a step. Three that anyone has written down. Orrin, who ran. Me. And before Orrin a girl in the parish book who must have been carried off by wolves.
 *She smiles.*
 TIBYL. We are not asked to the dances, but we get a surname.
 (learn orrin_ran)
-> [once] [when knows(party, walkborn_known)] Ask Tibyl about the bundle by the door
+> [id tibyl_bundle] [once] [when knows(party, walkborn_known)] Ask Tibyl about the bundle by the door
 *She looks at it as if it had been left there.*
 TIBYL (CONT'D). Bread. A comb. Two clean shirts.
 *A pause.*
 TIBYL. A letter I have not written. It is the heavy part.
 *She does not say where she is going, and you do not ask her, and the kettle hums.*
 (tibylMeans)
-> [once] [when tibylMeans(party)] Ask Tibyl what she and Edda say to each other
+> [id tibyl_edda] [once] [when tibylMeans(party)] Ask Tibyl what she and Edda say to each other
 TIBYL. We say good morning. We say the weather. Thirty-one years we've said the weather, and it has never once been about the weather.
 *She smiles at the wall.*
 TIBYL. If one of us said the other thing, we would have to act on it.
 (learn weather_known)
-> [once] [when knows(party, orrin_ran)] Ask Tibyl whether she believes Orrin ran
+> [id tibyl_orrin] [once] [when knows(party, orrin_ran)] Ask Tibyl whether she believes Orrin ran
 TIBYL. No. It is not that I know. He went the hour I came. That is no coincidence. It is an arrangement. And arrangements do not end with a husband trodden on in the dark. They end with a journey.
 *She looks at the bundle.*
 TIBYL. I am not saying where.
@@ -104,10 +104,10 @@ FAREWELL:
 ROGOT. MIND THE WICK.
 ---
 SCENE rogot-lamps with rogot
-> [once] "Write to Rogot: do the lamps keep the wood off?"
+> [id rogot_lamps] [once] "Write to Rogot: do the lamps keep the wood off?"
 *'THE LAMP HOLDS THE WOOD OFF,' says Rogot, and then, because you have the sort of face that does not believe it: 'NO IT DOES NOT.' He lowers his voice, which means he shouts a little less. 'THE WOOD CANNOT SEE A LAMP. IT IS FOR YOUR HANDS. A PERSON STANDING STILL WANTS A THING TO HOLD, OR THEY SCRATCH.' He looks at his prices. 'ELEVEN CROWNS. HANDS ARE DEAR.'*
 (learn lamp_truth)
-> [once] [when knows(party, orrin_ran)] "Write to Rogot: did Orrin Wendle run?"
+> [id rogot_last] [once] [when knows(party, orrin_ran)] "Write to Rogot: did Orrin Wendle run?"
 *He looks at the slate for long enough that you think he has lost the thread.*
 ROGOT. RAN? WHO SAYS RAN?
 *He puts the lamp down.*
@@ -117,7 +117,7 @@ ROGOT. I HAVE TOLD NOBODY. I WAS TOLD NOBODY WOULD LISTEN, AND THAT WAS BEFORE I
 *He puts a lantern in your hand.*
 ROGOT. HE IS NOT HERE TO TAKE IT. YOU TAKE IT.
 (learn walks_known) (+1 lantern)
-> [once] [when knows(party, walks_known)] "Write to Rogot: why did he never tell Edda?"
+> [id rogot_edda] [once] [when knows(party, walks_known)] "Write to Rogot: why did he never tell Edda?"
 *'TELL HER WHAT?' says Rogot, and then, less loud: 'SHE WAS IN HER DOORWAY WHEN HE WENT. SHE SAW IT BETTER THAN I DID. I THOUGHT SHE KNEW.' He turns a lamp in his fists. 'I DO THAT. I ASSUME FOLK KNOW.'*
 (learn rogot_assumed)
 ---
@@ -131,19 +131,19 @@ FAREWELL:
 SOREL. Mind your feet.
 ---
 SCENE sorel-way with sorel
-> [once] Ask Sorel about the Way
+> [id sorel_way] [once] Ask Sorel about the Way
 SOREL. My Dunn ran.
 *She slaps the dough.*
 SOREL. Last time. Not from the wood, you understand. Toward it, because a cat had gone out. I have the cat. He is ancient and has no sense.
 *The dough takes a long beating.*
 SOREL. So we stand. And my boy thinks it does not apply to him, because he is twelve.
 (learn dunn_ran)
-> [once] Ask Sorel about Pipet
+> [id sorel_pipet] [once] Ask Sorel about Pipet
 SOREL. He has decided the Rising is a thing that happens to other people's children. I said the cellar. He said the cellar has no windows. I said that is the point of a cellar.
 *She hits the dough.*
 SOREL. If you know a way to make a boy stand still I will give you every loaf in this room.
 (learn pipet_wants)
-> [once] Say you could teach Pipet to stand still
+> [id sorel_allow] [once] Say you could teach Pipet to stand still
 *Sorel stops.*
 SOREL (CONT'D). How?
 *You tell her: a game, and one word.*
@@ -162,7 +162,7 @@ FAREWELL:
 PIPET (with great sincerity). I will be in the cellar.
 ---
 SCENE pipet-inside with pipet
-> [once] Ask Pipet what he wants from the inside
+> [id pipet_inside] [once] Ask Pipet what he wants from the inside
 PIPET. What is in it. Grik says nothing has a face. Grik says birds have no faces and I have seen a bird.
 *He aims a stone.*
 PIPET. It goes round if you stand still. I want to see it go round me.
@@ -178,15 +178,15 @@ FAREWELL:
 GRIK. Do not touch the bell.
 ---
 SCENE grik-pull with grik
-> [once] Ask Grik what she is measuring
+> [id grik_pull] [once] Ask Grik what she is measuring
 GRIK. The Pull. Every tree in the Sellow has leaned a degree east for each of twenty-two days. At ninety they stand up. Nobody has measured it. They only get out of its way, which is the cheap method.
 *She taps a bell on a string.*
 GRIK. I hung this at the edge of the wood. Still bell: it goes round. Swung bell: through. I have the splinters.
 (learn rule_known)
-> [once] Ask Grik when it comes
+> [id grik_time] [once] Ask Grik when it comes
 *'Nine tonight at Wendle's, to the minute. The bakehouse at ten. The Hollow at midnight, because the Way bends,' says Grik. 'The Leaner is last. It is the eldest. It takes its time. After one it will stop at the Hollow. The records say it stops, and holds out a limb.' She frowns at the tube. 'I have never believed that part.'*
 (learn timing_known)
-> [once] [when knows(party, walks_known)] Ask Grik whether anything walks with the wood
+> [id grik_crowns] [once] [when knows(party, walks_known)] Ask Grik whether anything walks with the wood
 GRIK (CONT'D). Funny you should ask.
 *She turns the tube round and shows you a smear of numbers.*
 GRIK. There is a residual. Every Rising, a few dozen warm bodies in the crowns, moving with the Sellow all the way to the Mere. Heat, motion, no pattern. I put them down as roosting herons. Herons do not light fires.
@@ -199,10 +199,10 @@ Role "innkeeper". Ancestry human. Pronouns he. Manner stoic. Profession innkeepe
 Sells rations for 2 coin from 6.
 ---
 SCENE haber-rising with haber
-> [once] Ask Haber about the Rising
+> [id haber_rising] [once] Ask Haber about the Rising
 HABER COPPLE (drying a mug that has not been wet). Sixty-three of us. Three doorways on the Way: Wendle's, the bakehouse, the Hollow. Edda stands hers. Sorel stands hers. Nobody stands the Hollow, and it is not that nobody wants to. The Hollow is for the Sellows, and a Sellow has always been away on the Rising.
 (learn hollow_unstood)
-> [once] Ask Haber about the last Rising
+> [id haber_last] [once] Ask Haber about the last Rising
 HABER. Two doors lost and two men. Dunn Brank went after a cat. Orrin Wendle ran. I was nine. I counted.
 *He puts down the mug.*
 HABER. That is why the beams are tallied. So you can see you are not the only one counting.

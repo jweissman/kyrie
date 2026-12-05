@@ -15,7 +15,7 @@ Change kindle "Kindle the Warden's cresset" from laid to lit when tideOn() "It i
 ---
 // ── The night itself ────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION take-turn
-> [if bell is hung] [when at(bell, site) and tideOn() and not dawnOn() and turns(bell) < 4] Take a turn on the bell-rope
+> [id take_turn] [if bell is hung] [when at(bell, site) and tideOn() and not dawnOn() and turns(bell) < 4] Take a turn on the bell-rope
 *You take the rope. The bell comes up out of the dark above you with a weight that wants your shoulders, and goes out over the washes, and you pull, and it comes again. At the end of the hour your palms are open, and you can feel your heartbeat in them.*
 (time 6) (Increase rope(bell) by 1.) (Increase turns(bell) by 1.)
 ---
@@ -32,7 +32,7 @@ EVENT ringers_come when within(party, washes) and tideOn() and state(bell, hung)
 (Assert nightTold(frame).)
 ---
 SITUATION ring-grandam
-> [if grandamKept] [if grandam is cradled] [if bell is hung] [unless grandamRung] [when at(grandam, site) and tideOn() and not dawnOn()] Strike the Grandam's cradled lip beneath the new bell
+> [id ring_grandam] [if grandamKept] [if grandam is cradled] [if bell is hung] [unless grandamRung] [when at(grandam, site) and tideOn() and not dawnOn()] Strike the Grandam's cradled lip beneath the new bell
 *Dyce shows you where to set the hammer: not on the crack, but under it, where a bell's lip remembers the whole circumference. The blow is broad and ugly and very low. Above, the new bell answers clear. For six breaths the two voices do not agree. Then something in the water takes the lower one.*
 (time 6) (grandamRung)
 ---

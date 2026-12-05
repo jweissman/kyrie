@@ -18,9 +18,9 @@ EVENT wedding_goes when day(clock) >= 2 and hour(clock) >= 18 and not wedGone(pa
 (wedGone) (Retract at(odile, green).) (odile to hall_green) (Retract at(odile, east_lip).) (Retract at(pauncefoot, green).) (Retract at(pauncefoot, east_lip).) (pauncefoot to hall_green) (Retract at(tobin, green).) (Retract at(tobin, east_lip).) (tobin to hall_green)
 ---
 SITUATION lip-thin at east_lip
-[if span is thin] *The Span sags in the middle. The wedding stands at the end of it and no one has put a foot on.*
-[if span is old] *Corrie stands at the stone with her hands over her mouth and her eyes shut. The Span quivers.*
-[if span is whole] [unless wedGone] *Gwenllian and Corrie stand side by side at the stone, and neither looks at the other. A third voice comes up from far down, and under it the Span stands like a held breath.*
+[id lip_thin] [if span is thin] *The Span sags in the middle. The wedding stands at the end of it and no one has put a foot on.*
+[id lip_old] [if span is old] *Corrie stands at the stone with her hands over her mouth and her eyes shut. The Span quivers.*
+[id lip_whole] [if span is whole] [unless wedGone] *Gwenllian and Corrie stand side by side at the stone, and neither looks at the other. A third voice comes up from far down, and under it the Span stands like a held breath.*
 ---
 THING pier_stone: the standing stone, at east_lip
 Tries looking.
@@ -31,23 +31,23 @@ SITUATION read-stone
 *The strokes are Stone-Singer cut: they are a musical staff. Two lines, one above the other, a hair apart. The lower is marked UNDER, THE GORGE'S. It is not what the cantors sing. It is the note the gorge sings back.*
 (20 minutes) (learn old_tuning)
 // The goose test.
-> [if span is thin] [when at(tobin, site)] Have Tobin send a goose out onto the Span
+> [id goose_thin] [if span is thin] [when at(tobin, site)] Have Tobin send a goose out onto the Span
 *The goose walks to the sag, stops, and honks once. It will not go further. It comes back at a trot and glares at Tobin.*
 TOBIN (says Tobin) (and looks at the sky). It never did that before.
 (10 minutes) (learn span_thin)
-> [when at(tobin, site) and (state(span, old) or state(span, whole))] Have Tobin send a goose out onto the Span
+> [id goose_good] [when at(tobin, site) and (state(span, old) or state(span, whole))] Have Tobin send a goose out onto the Span
 *The goose goes out at once and does not look down. Halfway it honks, a flat, comfortable note, and the Span answers it from underneath.*
 TOBIN. There. That's what I told you.
 (10 minutes) (learn wind_note)
 ---
 // Raising it.
 SITUATION hesper-sings with gwenllian
-> [if span is down] [unless wedGone] Ask Gwenllian to sing the Crossing
+> [id hesper_sings] [if span is down] [unless wedGone] Ask Gwenllian to sing the Crossing
 *Gwenllian puts down her cup and walks to the lip with her cloak over her arm. She sings the Crossing: three clean phrases in a high, true voice, every note where the guild put it. The Span comes up under it, and sags.*
 (an hour) (span is thin) (Set singAt(span) to watch(clock).) (Retract at(gwenllian, kitchen).) (gwenllian to east_lip) (Retract at(corrie, kitchen).) (corrie to east_lip)
 ---
 SITUATION corrie-sings with corrie
-> [if span is down] [if corrieSure] [unless hesperWilling] [unless wedGone] Ask Corrie to sing the gorge's note, and nothing else
+> [id corrie_sings] [if span is down] [if corrieSure] [unless hesperWilling] [unless wedGone] Ask Corrie to sing the gorge's note, and nothing else
 *Corrie walks to the lip with her fists shut. She sings the washing-up song, loud and flat and frightened, and the gorge answers it from far below. The Span comes up under her, narrow and level.*
 (30 minutes) (span is old) (Set singAt(span) to watch(clock).) (Retract at(corrie, kitchen).) (corrie to east_lip)
 ---
@@ -58,15 +58,15 @@ SITUATION duet with gwenllian
 ---
 // The wedding crosses.
 SITUATION lead-thin
-> [if span is thin] [when at(odile, site)] Lead the wedding out onto the Span as it is
+> [id lead_thin] [if span is thin] [when at(odile, site)] Lead the wedding out onto the Span as it is
 *You go first. Thirty people come after you in their good shoes. The Span holds until the harp is halfway.*
 (20 minutes) (ledThin)
-> [if span is old] [when at(odile, site)] Lead the wedding out single file along the narrow Span
+> [id lead_old] [if span is old] [when at(odile, site)] Lead the wedding out single file along the narrow Span
 *They cross one at a time. Corrie sings until she has no voice left, and then Gwenllian stands behind her and holds her up, and the last of the geese goes over.*
 (2 hours) (ledOld) (Retract at(odile, east_lip).) (odile to west_lip) (Retract at(pauncefoot, east_lip).) (pauncefoot to west_lip) (Retract at(tobin, east_lip).) (tobin to west_lip)
-> [if span is whole] [when at(odile, site)] Lead the wedding over the Span
+> [id lead_whole] [if span is whole] [when at(odile, site)] Lead the wedding over the Span
 *They cross four abreast. The harp goes over in the cart. Philomena walks the whole way with her eyes shut and the cask in her arms, and the Span hums under her feet.*
 (an hour) (ledWhole) (Retract at(odile, east_lip).) (odile to west_lip) (Retract at(pauncefoot, east_lip).) (pauncefoot to west_lip) (Retract at(tobin, east_lip).) (tobin to west_lip)
-> [if ferryRuns] [unless span is whole] [when at(odile, site)] Take the wedding down the Four Hundred Steps to Haldo's ferry
+> [id lead_rope] [if ferryRuns] [unless span is whole] [when at(odile, site)] Take the wedding down the Four Hundred Steps to Haldo's ferry
 *Thirty people go down four hundred steps in their good shoes. The ferry takes eight at a time. Forty geese go into the river and are not consulted.*
 (6 hours) (ledRope) (Retract at(odile, east_lip).) (odile to hall_green) (Retract at(pauncefoot, east_lip).) (pauncefoot to hall_green) (Retract at(tobin, east_lip).) (tobin to hall_green)

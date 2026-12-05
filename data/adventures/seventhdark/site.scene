@@ -7,8 +7,8 @@ SITUATION road-scene at road
  *The road comes off the downs to a black mere and thirty chimneys.*
 ---
 SITUATION row-scene at row
-[when not dimmed()] *One muddy street, every door open. Lamps are lit early in every window.*
-[when dimmed() and not dark_broken()] *Selve is dark. Doors stand open on black rooms, and the Row is silent.*
+[id row_scene] [when not dimmed()] *One muddy street, every door open. Lamps are lit early in every window.*
+[id row_dim] [when dimmed() and not dark_broken()] *Selve is dark. Doors stand open on black rooms, and the Row is silent.*
 ---
 SITUATION taproom-scene at taproom
  *A long table, a hatch to the cellar, and a rule chalked over the hearth: LIGHT A MATCH, LOSE YOUR DEPOSIT.*

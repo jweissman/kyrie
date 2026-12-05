@@ -39,25 +39,25 @@ CAPTAIN (kindly, and lays down the spoon). No. No. Thank you.
 ---
 // ── What the Captain will grant ─────────────────────────────────────────────────────────────────────────────────
 SCENE boon-nat with gannick
-> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to let Nat Tuck go home to the weir
+> [id boon_nat] [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to let Nat Tuck go home to the weir
 CAPTAIN (CONT'D). The drummer?
 *The Captain turns, and finds him by the sound of him not drumming.*
 CAPTAIN (she says). He is nearly even. Tell his father that I have kept him very well fed, and that I could not make him a soldier. Go home, Nat.
 *At the end of the table a drum is put down very quietly.*
 (boonNat) (boonDone)
-> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to discharge Sergeant Ostrey
+> [id boon_ostrey] [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to discharge Sergeant Ostrey
 *The Captain does not turn round.*
 CAPTAIN. Tamsin, (beat) have you been asking people to ask me things?
 *Ostrey, behind the chair, says nothing, with great intensity.*
 THE CAPTAIN (says the Captain). Eleven winters. You are discharged, with pay, and a reference that says you are the worst person I ever fed. Go and find out if you like bread.
 (boonOstrey) (boonDone)
-> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to pay for the grain the Company ate
+> [id boon_grain] [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to pay for the grain the Company ate
 THE CAPTAIN. Four days of it, (beat) and the horses. The quartermaster will tell you the figure, and he will be wrong, so I will tell you.
 *She says it. It is exact, to the sack.*
 CAPTAIN. Spurrell, pay the reeve. Out of the cask.
 *At the far end of the table, a narrow man stops pretending to write.*
 (boonGrain) (boonDone)
-> [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask for nothing, and ask her what Skellet tasted like
+> [id boon_nothing] [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask for nothing, and ask her what Skellet tasted like
 THE CAPTAIN. Nothing. You are the first.
 *She puts the tin spoon in your hand. It is worn narrow on one side, and warm.*
 CAPTAIN (she says). It tasted of being fed by someone who was not afraid. I have been trying to taste that for forty years, in the wrong places, in the mouths of people who were terrified of me. I had forgotten it was a thing a person did, not a thing a person cooked.

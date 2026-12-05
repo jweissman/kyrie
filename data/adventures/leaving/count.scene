@@ -15,8 +15,8 @@ SITUATION lea-ash-broken at square
 [when befell(ash_broken)] *The grey board has been used to level one leg of the long table.*
 ---
 SITUATION lea-ash-triumphs at camp
-[when befell(ash_triumphs)] *The grey board stands at the head of the Company's camp. The Captain's fire is cold.*
-[if lea_drey is at camp] *Hollis Drey wears a grey sash. Six Ash soldiers stand in a line behind him.*
+[id lea_ash_triumphs] [when befell(ash_triumphs)] *The grey board stands at the head of the Company's camp. The Captain's fire is cold.*
+[id lea_drey_at_camp] [if lea_drey is at camp] *Hollis Drey wears a grey sash. Six Ash soldiers stand in a line behind him.*
 ---
 PERSON lea_drey: Captain Hollis Drey, nowhere
 Role "the turncoat captain who sold the Haddle company's colours". Ancestry human. Calling warrior. Level 8.
@@ -36,14 +36,14 @@ EVENT lea_drey_guards_arrive when at(lea_drey, camp) and not leaDreyGone(party)
 (lea_drey_guards to camp)
 ---
 SCENE lea-show-colour with gannick
-> [once] [if you know lea_old_colour] [if lea_drey is at camp] [unless leaDreyGone] Show Captain Gannick the colours Drey sold
+> [id lea_show_colour] [once] [if you know lea_old_colour] [if lea_drey is at camp] [unless leaDreyGone] Show Captain Gannick the colours Drey sold
 *Gannick turns the cloth over.*
 CAPTAIN. He sold a copy. He never held my company.
 *She rings the supper bell once. Drey takes his sash off and goes.*
 (leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
 ---
 SCENE lea-captain-reason with lea_drey
-> [once] [if you know captain_wants_reason] [unless leaDreyGone] Tell Drey why Gannick has not marched after her nine suppers
+> [id lea_captain_reason] [once] [if you know captain_wants_reason] [unless leaDreyGone] Tell Drey why Gannick has not marched after her nine suppers
 *Drey looks toward the table. 'A company needs a reason,' he says. 'A name on a board is not one.' He takes his men back to the road.*
 (leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
 ---
@@ -51,16 +51,16 @@ EVENT lea_drey_broken when at(lea_drey, camp) and assails(lea_drey_guards, party
 (leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
 ---
 SCENE lea-ri-oath with gannick
-> [once] [unless you know lea_ri_word] [when befell(company_sworn_ri)] Tell Gannick your company is sworn to the Rì
+> [id lea_ri_oath] [once] [unless you know lea_ri_word] [when befell(company_sworn_ri)] Tell Gannick your company is sworn to the Rì
 *Gannick puts an extra bowl beside the fire.*
 CAPTAIN. The Rì's runners eat here before they ride.
 (learn lea_ri_word)
-> [once] [unless you know lea_ash_word] [when befell(company_sworn_ash)] Tell Gannick your company is sworn to the Ash
+> [id lea_ash_oath] [once] [unless you know lea_ash_word] [when befell(company_sworn_ash)] Tell Gannick your company is sworn to the Ash
 *Gannick lifts the supper bell from the grey board.*
 CAPTAIN. No Ash board at my table.
 *She keeps the bell.*
 (learn lea_ash_word)
-> [once] [if you hold ash_tally] [unless leaAshRefused] Show Gannick the Ash's tally-board
+> [id lea_tally] [once] [if you hold ash_tally] [unless leaAshRefused] Show Gannick the Ash's tally-board
 *Gannick lays the board across the empty trestles.*
 CAPTAIN (and breaks it over her knee). No names at supper.
 (Spend ash_tally from actor.) (Give 2 lv_eel to actor.)

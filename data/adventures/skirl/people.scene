@@ -54,12 +54,12 @@ AGAIN:
 ---
 // Gwenllian
 SCENE h-midsummer with gwenllian
-> [once] Ask Gwenllian why the Span sagged at midsummer
+> [id h_midsummer] [once] Ask Gwenllian why the Span sagged at midsummer
 GWENLLIAN (CONT'D). It did not sag. The carters were heavy.
 *Gwenllian turns her cup a quarter-turn on the table.*
 GWENLLIAN. It was thin. I know thin. Thin holds. Ask Haldo Ebbet about weight, he is a great authority.
 (learn midsummer_known)
-> [once] Ask Gwenllian about the Crossing
+> [id h_sing] [once] Ask Gwenllian about the Crossing
 GWENLLIAN. It is the Crossing. Three phrases. I have sung it nineteen thousand times and every note is where Cantor Ursula put it. It is the finest thing in the guild's hand.
 *She pauses.*
 GWENLLIAN. It is also, I think, shorter than it was.
@@ -74,31 +74,31 @@ GWENLLIAN. I heard it at fifteen. I sang it back from the lip. Cantor Ursula sla
 *She looks at the girl by the sink, who has stopped humming.*
 GWENLLIAN. For forty years.
 (hesperOpen)
-> [once] [if hesperOpen] [if you know wat_hum] [unless hesperConfessed] Ask Gwenllian about Wat Ebbet
+> [id h_wat] [once] [if hesperOpen] [if you know wat_hum] [unless hesperConfessed] Ask Gwenllian about Wat Ebbet
 GWENLLIAN. He was out in the middle. He had paid his penny and he was in the middle of the Span, humming. Flat. I heard it, and I stopped to look at him.
 *She does not blink.*
 GWENLLIAN. I stopped for a breath. I only wanted him to stop. The Span stood for as long as he hummed, you understand? A breath. Then it did not.
 *She looks at the cup.*
 GWENLLIAN. Nine years I have said the Span was thin.
 (hesperConfessed)
-> [once] [if hesperOpen] [unless hesperWilling] Ask Gwenllian to sing it with Corrie, the old way
+> [id h_learn] [once] [if hesperOpen] [unless hesperWilling] Ask Gwenllian to sing it with Corrie, the old way
 *Gwenllian stands up. She is a head shorter than she looked sitting. 'Corrie,' she says. 'Come here. Sing it for me, the way you do at the sink. Do not apologise.'  The girl comes, scarlet. 'Louder,' says Gwenllian. Corrie sings. Somewhere under the floor, as if in a cellar, something very large sings back. Gwenllian shuts her eyes. 'Teach me the wrong note,' she says, 'and I will sing the right one for you.' She takes her cloak off the hook. 'Come. It wants doing at the stone.' The two of them go out ahead of you, not speaking.*
 (hesperWilling) (Retract at(gwenllian, kitchen).) (gwenllian to east_lip) (Retract at(corrie, kitchen).) (corrie to east_lip)
 ---
 // Corrie
 SCENE c-hum with corrie
-> [once] Ask Corrie what she is humming
+> [id c_hum] [once] Ask Corrie what she is humming
 CORRIE. The washing-up song. It's flat. Cantor says. She's been telling me for two years.
 *She wrings out a cloth.*
 CORRIE. I don't mean it to be. It's the way it comes.
 (learn corrie_flat)
-> [once] [if you know wind_note] [unless you know old_tuning] Hum the low note from the sounding-hole to Corrie
+> [id c_match] [once] [if you know wind_note] [unless you know old_tuning] Hum the low note from the sounding-hole to Corrie
 *You hum it. Corrie stops with the cloth in her hand.*
 CORRIE. That's my song. That's the washing-up song. How do you know my song?
 *You do not say that the gorge sang it first. She has gone white.*
 CORRIE. I thought I made it up.
 (learn old_tuning)
-> [once] [if you know old_tuning] [unless corrieSure] Tell Corrie she is not flat; she is the only one in tune
+> [id c_sure] [once] [if you know old_tuning] [unless corrieSure] Tell Corrie she is not flat; she is the only one in tune
 CORRIE. But the Cantor. Forty years, she has sung it.
 *She stops.*
 CORRIE. She'd have to be wrong.
@@ -110,18 +110,18 @@ CORRIE. You'd stand there?
 ---
 // Philomena, Maudie, Tobin
 SCENE o-when with odile
-> [once] Ask Philomena when the wedding is
+> [id o_when] [once] Ask Philomena when the wedding is
 PHILOMENA. At dusk tomorrow, in Hallamsey. The vicar is booked. So is the pie. Miss it, and Edmer's mother will not speak to anyone for a year. If we are not over by dusk of the second day I will take them all down those steps myself.
 (learn deadline_known)
 ---
 SCENE m-ask with pauncefoot
-> [once] Ask Maudie whether she is afraid of the Span
+> [id m_ask] [once] Ask Maudie whether she is afraid of the Span
 *Maudie considers it.*
 MAUDIE. I'd walk it on my hands. It is Mother who needs there to be a bridge. I'd like to be there. Edmer has written a speech.
 (learn maudie_known)
 ---
 SCENE t-geese with tobin
-> [once] Ask Tobin about the geese
+> [id t_geese] [once] Ask Tobin about the geese
 TOBIN (CONT'D). They cross the Skirl twice a year, regular. No bridge. Down the one side and up the other on the wind.
 *Tobin nods at the hurdle.*
 TOBIN. They call going over. Flat, the lot of them. Same flat as that girl of the cantor's, I always said. It's a particular flat.
@@ -129,31 +129,31 @@ TOBIN. They call going over. Flat, the lot of them. Same flat as that girl of th
 ---
 // Haldo
 SCENE ha-ferry with haldo
-> [once] Ask Haldo about the ferry
+> [id ha_ferry] [once] Ask Haldo about the ferry
 *'Six crowns, eight to a boat. Not the geese. A river is a thing that holds you up honestly,' says Haldo. He is looking at the Span, which is not there. 'Not like that.'*
 (learn ferry_known)
 ---
 SITUATION pay-haldo with haldo
-> [unless ferryRuns] Pay Haldo six crowns to run the ferry
+> [id pay_haldo] [unless ferryRuns] Pay Haldo six crowns to run the ferry
 *Haldo takes the coins one at a time and puts them in a tin. Then he gets up and hauls the ferry's rope taut across the river.*
 HALDO. Mind the third rapid.
 (10 minutes) (-6 gold) (ferryRuns)
 ---
 SCENE ha-wat with haldo
-> [once] Ask Haldo about his brother
+> [id ha_wat] [once] Ask Haldo about his brother
 HALDO (CONT'D). Wat.
 *Haldo does not look up.*
 HALDO. He was a good hand with a rope. He would go in under the cliff where the wind goes in. He would listen there, and hum what he heard. The Cantor said it was a flat and wanted it stopped. Nine years ago at midsummer he paid his penny for the crossing. He was in the middle of it, humming, when the Span gave. Why does a man pay a penny for a bridge and stop in the middle to hum?
 *He winds the rope.*
 HALDO. The cliff foot is that way. He is not there. But it is where he went.
 (learn wat_hum)
-> [once] [if hesperConfessed] Tell Haldo that Wat's humming held the Span
+> [id ha_hesper] [once] [if hesperConfessed] Tell Haldo that Wat's humming held the Span
 *Haldo does not say anything for a long time. The river does it for him. 'He was humming it,' he says finally. 'And it held.' He gets up and goes to the edge of the stage, and stands with his back to you. 'Go and sing it, then. I'll not come to hear.'*
 (haldoTold)
 ---
 // Edmer
 SCENE e-wait with edmer
-> [once] Ask Edmer how long he has stood here
+> [id e_wait] [once] Ask Edmer how long he has stood here
 *'Since the lamp was lit. I have a speech,' says Edmer. 'It is good. It has a part about bridges.' He looks at the Skirl. 'I'll cut that part.'*
 (learn edmer_known)
 ---

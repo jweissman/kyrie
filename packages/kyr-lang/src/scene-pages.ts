@@ -147,7 +147,10 @@ export class ScenePages {
     for (const [i, run] of runs.entries()) {
       const first = run[0]!, h = SceneHeads.guards('guards' in first ? first.guards : [], head, at.file, first.line);
       const told = SceneTold.told(run, { ...at, who: 'party' }), when = this.conditions(h, at, 'party');
-      this.emit(at, first.line, `Observe ${at.page}${runs.length > 1 ? `_${i + 1}` : ''} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
+      // [id <name>] keeps an observation's stable id (a raise, OR-7875); else the page's, numbered among several.
+      const id = h.id ?? `${at.page}${runs.length > 1 ? `_${i + 1}` : ''}`;
+      at.origins[id] = { file: at.file, line: first.line };
+      this.emit(at, first.line, `Observe ${id} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
         + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}.`);
     }
   }

@@ -28,7 +28,7 @@ export class Raised {
         const n = d.text.split('\n').length;
         out.decls++; out.lines += n;
         let page;
-        try { page = RaisedPages.raise(d, names, new Set()); } catch { page = undefined; }
+        try { page = RaisedPages.raise(d, names); } catch { page = undefined; }
         if (page) { out.raised++; out.raisedLines += n; out.spoken += page.spoken; out.kyrInPages += page.kyr; }
       }
     }

@@ -18,12 +18,12 @@ AGAIN:
 SLOE (and moves the bucket to his other arm). I've told you nothing.
 ---
 SCENE sloe-cormorant with sloe
-> [once] Ask Sloe about the Cormorant
+> [id sloe_cormorant] [once] Ask Sloe about the Cormorant
 SLOE. When the sea comes back we're all going aboard the Cormorant. All nine of us, with the hoard. Mother Gannel doesn't know yet.
 *He studies the crabs.*
 SLOE. Da says she'll be told in a way she can't refuse. I reckon that means a rope.
 (learn plot_known)
-> [once] Ask Sloe what the crabs are for
+> [id sloe_bucket] [once] Ask Sloe what the crabs are for
 SLOE. Soup. They live down in the mud.
 *He peers into the bucket.*
 SLOE. They've started coming up. All at once. Do you suppose they know?
@@ -50,26 +50,26 @@ STANDING. The keelson runs the length of the hold, one black timber the thicknes
 Tries listening.
 ---
 SCENE gr-hoard with skellow
-> [once] Ask Skellow about the hoard
+> [id gr_hoard] [once] Ask Skellow about the hoard
 SKELLOW. Forty wrecks. Sixty tons of lead pigs and anchors under this sheet.
 *He pats the bath.*
 GRIST. The bath was a mistake. A fellow sold it to me twice.
 (learn hoard_known)
-> [once] Ask Skellow which ships on the flat are sound
+> [id gr_ships] [once] Ask Skellow which ships on the flat are sound
 SKELLOW. The Cormorant floats. The Pleasance floats, but she won't stand up.
 *He scrapes at the apple.*
 GRIST. And this one?
 *He raps a rib.*
 GRIST. You couldn't float the *idea* of a cork on the Brightwork.
 (learn ring_known)
-> [once] [when knows(party, ring_known)] Ask Skellow why he has not told his crew the Brightwork is lace
+> [id gr_why] [once] [when knows(party, ring_known)] Ask Skellow why he has not told his crew the Brightwork is lace
 SKELLOW. They live in her. They have curtains in her.
 *He gazes up at the ribs.*
 GRIST. Knowing a home is dying is easy. Saying so is hard.
 *He offers you the apple.*
 GRIST. Find them a better deck and I'll say it.
 (skellowOpen)
-> [once] [when knows(party, plot_known)] Tell Skellow you know about the Cormorant
+> [id gr_tell] [once] [when knows(party, plot_known)] Tell Skellow you know about the Cormorant
 *He puts the apple down. For a while he studies the boy's empty place on the plank.*
 GRIST (he says) (without heat). Sloe. Well. I've spent a year hunting a way not to do it.
 *He wipes his hands, one finger at a time.*
@@ -90,7 +90,7 @@ PHILOMEL. And the *sea*, (beat) returns!
 PHILOMEL. Don't help. Watch.
 ---
 SCENE ph-masque with philomel
-> [once] Ask Philomel about the masque
+> [id ph_masque] [once] Ask Philomel about the masque
 PHILOMEL. The Return of the Waters. Nineteen hundred and forty couplets with a sea of silk.
 *She turns a page.*
 PHILOMEL. We began it to stay sane. We went mad anyway. The masque got good.
@@ -101,21 +101,21 @@ PHILOMEL (CONT'D). The water comes back. The Chorus sings. Then there is a page.
 PHILOMEL. I have never once written the morning after.
 *She lowers the page.*
 PHILOMEL. What do folk *say* afterwards? You come from a coast where it never went away.
-> [once] [when knows(party, ballast_known)] Ask Philomel whether the Pleasance will float upright
+> [id ph_ballast] [once] [when knows(party, ballast_known)] Ask Philomel whether the Pleasance will float upright
 PHILOMEL. She has never been wet. She went aground on the Ebb's eve with the wine still in the glasses.
 *She eyes the proscenium, which is leaning.*
 PHILOMEL. Seven separate folk say she will roll. Each said ballast.
 *She spreads her hands.*
 PHILOMEL. Skellow sits on sixty tons of it, they say, in the Brightwork.
 (learn hoard_known)
-> [once] [when knows(party, ballast_known) and knows(party, ring_known)] Ask Philomel whether she would take the Brightwork's crew aboard
+> [id ph_crew] [once] [when knows(party, ballast_known) and knows(party, ring_known)] Ask Philomel whether she would take the Brightwork's crew aboard
 PHILOMEL. Nine pairs of hands. I have ten boys who cannot lift the sun.
 *She smooths the prompt-book.*
 PHILOMEL. They would be the audience, in the pit, holding the lamps.
 *She puts out a hand, like a woman making a large bet.*
 PHILOMEL. Bring them. Bring their load too, if it is heavy.
 (philomelOffers)
-> [once] [when knows(party, timing_known)] Tell Philomel the sea comes at the third dusk
+> [id ph_warn] [once] [when knows(party, timing_known)] Tell Philomel the sea comes at the third dusk
 *Philomel does not move. The boys do not move. Then, slowly, she lays the prompt-book on the sun's pulley-rope.*
 PHILOMEL. It has a date. A *date*.
 *She turns to the ten boys.*
@@ -138,25 +138,25 @@ SUNK. A copper bowl as wide as a hat is sunk into the flags, its rim level with 
 Tries listening.
 ---
 SCENE ke-nineteen with ketil
-> [once] Ask Ketil why he keeps saying it
+> [id ke_nineteen] [once] Ask Ketil why he keeps saying it
 KETIL. Nineteen springs I've told Landfall the sea was coming back. Wrong nineteen times. So I'll be correct the once, and the once will matter.
 *He stares at the ceiling.*
 KETIL. Nobody thanks you for it. Even yourself.
 (learn ketil_known)
-> [once] [when knows(party, draw_known)] Ask Ketil when it comes
+> [id ke_when] [once] [when knows(party, draw_known)] Ask Ketil when it comes
 KETIL (and for a moment he is not a man who has been wrong). You heard it. Then you know. The third dusk. It comes at a gallop, a white wall quick as a horse.
 *He sits up.*
 KETIL. Anyone on the flat then is found in the spring. Be on a ship that floats. Or here, on the Rise. It has been an island before.
 (learn timing_known)
-> [once] Ask Ketil which of the ships will float
+> [id ke_ships] [once] Ask Ketil which of the ships will float
 KETIL. I listen to water. Ask Skellow in the Brightwork. He's knocked on every board on the flat for nineteen years. Unnatural. I'm grateful.
 (learn skellow_knocks)
-> [once] Ask Ketil about the lamp
+> [id ke_light] [once] Ask Ketil about the lamp
 KETIL. Eleven years since I had oil. A pilot without oil is a fellow shouting in a hat. Without a light on the Rise, a ship coming in at dusk goes on the Teeth past the point.
 *He nods at the stair.*
 KETIL. The lamp's cleaned. It wants oil, and a light put to it.
 (learn lightdark_known)
-> [once] Ask Ketil about the Rì's man with the drum
+> [id ke_drum] [once] Ask Ketil about the Rì's man with the drum
 KETIL. Brass drum on a stick. He came from Dun Rìerdan in the eighth year and lay a week on my floor. He wrote one word. Periodic.
 *Ketil nearly smiles.*
 KETIL. I asked him how periodic. He said he'd come back in nineteen years to tell me.

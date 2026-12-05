@@ -3,7 +3,7 @@ id: romance
 title: The Rose of Orlane
 ---
 SCENE return-bell with maelin
-> [when prisonersFreed(party) and dead(avarrax) and holding(party, bell_kind) and not bellReturned(party)] Return the bell of Orlane to Maelin
+> [id return_bell] [when prisonersFreed(party) and dead(avarrax) and holding(party, bell_kind) and not bellReturned(party)] Return the bell of Orlane to Maelin
 *Nobody cheers when the bell comes down the rose road. They put their shoulders beneath it. Maelin lays both hands on the bronze, where the dragon's claws left it bright. 'Ring it,' she says to the three who were prisoners. The note goes up the valley. Birds rise from every hedge, and the black hill gives back a small, astonished echo.*
 (Spend bell_kind from party.) (Assert bellReturned(party).)
 ---

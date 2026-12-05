@@ -26,12 +26,12 @@ PERSON maelin: Maelin Vale, at rose_road
 Role "the old keeper of Orlane's empty bell-rope". Ancestry human. Peaceable. Pronouns she.
 ---
 SCENE maelin-dragon with maelin
-> [when not knows(party, dragon_tale)] Ask Maelin Vale about the red light on the hill
+> [id maelin_dragon] [when not knows(party, dragon_tale)] Ask Maelin Vale about the red light on the hill
 MAELIN. Avarrax. It came at midsummer and carried our bell off in its claws. Since then it has taken every bright thing on the road. Three young fools climbed after the bell. I heard them singing under the hill yesterday, to tell us they lived.
 *She gives the ruined abbey one hard look.*
 MAELIN. Bring the living down. Bring the bell if fortune loves you.
 (learn dragon_tale)
-> [when knows(party, dragon_tale) and not knows(party, arda_mercy)] Ask Maelin what the swords on the bridge mean
+> [id maelin_saint] [when knows(party, dragon_tale) and not knows(party, arda_mercy)] Ask Maelin what the swords on the bridge mean
 MAELIN. The knights came armed to take the valley. Arda made them lay every sword on the bridge before she opened the gate. Her words are cut under the arch: steel for the proud, the open hand for the bound. Remember the second half.
 (learn arda_mercy)
 ---

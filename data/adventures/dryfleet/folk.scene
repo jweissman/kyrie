@@ -30,44 +30,44 @@ EVENT slate_in when returnOn() and not state(slate, in)
 (slate is in)
 ---
 SCENE hesper-slate with hesper
-> [once] Ask Hesper about the slate
+> [id hesper_slate] [once] Ask Hesper about the slate
 HESPER. Six thousand nine hundred and forty mornings. I have missed none. I am not waiting. I am recording.
 *She taps the chalk on the stone.*
 HESPER. Bring me two signs of the sea and I will write them.
 (learn signs_known)
-> [once] Ask Hesper where the sea went
+> [id hesper_sea] [once] Ask Hesper where the sea went
 HESPER (CONT'D). Out past the Tern Light, in one tide, with our moorings on its back.
 *She does not look at the mud.*
 HESPER. At Tolt they say the sea knocks, and you answer. Here it did not knock.
 *A pause.*
 HESPER. Ketil Auger on the Rise says it is coming back. He has said so every spring.
 (learn ketil_known)
-> [once] Ask Hesper about the harbour lamp
+> [id hesper_lamp] [once] Ask Hesper about the harbour lamp
 HESPER. I trim it every dusk. A light is not hope. A light is a habit.
 *She nods at the tower out on the mud.*
 HESPER. Ketil's has been dark eleven years, for want of oil.
 (learn lightdark_known)
-> [once] [when knows(party, weep_known)] Tell Hesper the stain on the slipway tastes of salt
+> [id hesper_weep] [once] [when knows(party, weep_known)] Tell Hesper the stain on the slipway tastes of salt
 HESPER. It rained in March. It rains on mud.
 *She looks down the slip all the same.*
 HESPER. It is wider than it was. I will give you that.
 (proofTold +1)
-> [once] [when knows(party, gulls_known)] Tell Hesper the gulls are back at the Tern Light
+> [id hesper_gulls] [once] [when knows(party, gulls_known)] Tell Hesper the gulls are back at the Tern Light
 HESPER. Gulls go where there is rubbish.
 *She lowers the chalk.*
 HESPER. There was never rubbish on the Rise. I will give you that too.
 (proofTold +1)
-> [once] [when knows(party, clams_known)] Tell Hesper the clams in the gardens are opening
+> [id hesper_clams] [once] [when knows(party, clams_known)] Tell Hesper the clams in the gardens are opening
 HESPER (says Hesper flatly). Ketil's clams. They have opened a finger's width every spring since the second year.
 *She does not say how many were open this time. She does not ask.*
 (proofTold +1)
-> [once] [when knows(party, crabs_known)] Tell Hesper the crabs have come up out of the mud
+> [id hesper_crabs] [once] [when knows(party, crabs_known)] Tell Hesper the crabs have come up out of the mud
 HESPER. Crabs.
 *She turns the chalk over.*
 HESPER. All at once, the boy says?
 *She writes a small mark beside the slate.*
 (proofTold +1)
-> [once] [when knows(party, draw_known)] Tell Hesper you have heard the Draw yourself
+> [id hesper_draw] [once] [when knows(party, draw_known)] Tell Hesper you have heard the Draw yourself
 *She says nothing for a while.*
 HESPER. Nineteen springs I told him he was wrong.
 *It is not an answer.*
@@ -83,7 +83,7 @@ SITUATION wall-count at wall
 [if you know signs_known] [unless hesperBelieves] [when proofTold() == 1] *Beside OUT on the slate is one small chalk mark.*
 ---
 SCENE hesper-oil with hesper
-> [once] [when hesperBelieves(party) and knows(party, lightdark_known)] Ask Hesper for lamp-oil for the Tern Light
+> [id hesper_oil] [once] [when hesperBelieves(party) and knows(party, lightdark_known)] Ask Hesper for lamp-oil for the Tern Light
 *She goes into the lamp-house behind the wall and comes out with a can, and holds it a moment before she hands it over.*
 HESPER (she says). Eleven years in there for no reason. Do not spill it.
 (+1 lamp_oil)
@@ -104,27 +104,27 @@ TAMSIN. I'll wait here.
 *She sits down on a bollard and watches the horizon like a woman with an appointment.*
 ---
 SCENE tam-bucket with tamsin
-> [once] Ask Tamsin about the bucket
+> [id tam_bucket] [once] Ask Tamsin about the bucket
 TAMSIN. Sweet water, for my gran. Samphire Gannel. She keeps the alehouse out at the Fleet, and there is none out there.
 *She pours a cupful over the edge.*
 TAMSIN. I'm learning what water does. It goes down.
 (learn tamsin_gran_known)
-> [once] Ask Tamsin about her grandmother
+> [id tam_gran] [once] Ask Tamsin about her grandmother
 TAMSIN. Samphire Gannel keeps an alehouse on a ship. Out on the flat. She sent me ashore at six, to grow up among believers in tomorrow.
 *She turns the cup in her fingers.*
 TAMSIN. I've been out three times. She makes me stay for the soup.
 (learn tamsin_gran_known)
-> [once] Ask Tamsin what she thinks the sea is like
+> [id tam_sea] [once] Ask Tamsin what she thinks the sea is like
 TAMSIN (CONT'D). Wet and salt, my gran says. It smells like the inside of a pocket.
 *She grins.*
 TAMSIN. I would like to be disappointed by it properly. I've been getting ready for nineteen years.
 (learn tamsin_gran_known)
-> [once] Ask Tamsin about the stain on the slipway
+> [id tam_stain] [once] Ask Tamsin about the stain on the slipway
 TAMSIN. Taste it. I did. Salt.
 *She wipes the finger on her coat.*
 TAMSIN. Hesper says rain. It hasn't rained *up*.
 (learn stain_heard)
-> [once] Tell Tamsin you are going out to the Fleet
+> [id tam_come] [once] Tell Tamsin you are going out to the Fleet
 *Tamsin is on her feet before you finish.*
 TAMSIN. Nineteen years I've waited for that.
 *She looks at the bucket.*
@@ -148,12 +148,12 @@ ORLO (hopefully). Wind?
 *He holds up a wet finger to the shed door, and finds out for himself.*
 ---
 SCENE orlo-hare with orlo
-> [once] Ask Orlo about the Hare
+> [id orlo_hare] [once] Ask Orlo about the Hare
 ORLO. Three wheels, one sail, one idea. Forty minutes to the Fleet across the marl, when the wind is up.
 *He pats the boom.*
 ORLO. You do not stop. That is the whole instruction.
 (learn hare_known)
-> [once] Ask Orlo about the marl
+> [id orlo_marl] [once] Ask Orlo about the marl
 ORLO. A skin of dry mud over a bog. It holds a cutter at speed and nothing at rest. The shell way goes round it, four dull hours.
 *He holds up one finger.*
 ORLO. On the Hare, pick one mast on the skyline and fix your eye on it.
@@ -163,7 +163,7 @@ SITUATION orlo-wind at shed
 [unless windUp] [if you know hare_known] [if orlo is at shed] [when not returnOn()] [as sign] *Orlo has a wet finger up at the shed door. 'Not yet,' he says. 'It never comes while you stand.'*
 ---
 SCENE orlo-warn with orlo
-> [once] [when knows(party, timing_known)] Tell Orlo the sea comes back at the third dusk
+> [id orlo_warn] [once] [when knows(party, timing_known)] Tell Orlo the sea comes back at the third dusk
 ORLO (after a while). Ah.
 *He looks at the Hare on her three wheels.*
 ORLO. She won't float, you know.
@@ -191,33 +191,33 @@ FAREWELL:
 SAMPHIRE. Mind the planks. Manners hold the Fleet together.
 ---
 SCENE sam-bar with samphire
-> [once] Ask Samphire about the Wet Bar
+> [id sam_bar] [once] Ask Samphire about the Wet Bar
 SAMPHIRE. The Cormorant, a Marchbank brig. Nine years in the Tolleth trade. I cut her an opening myself, with a stolen saw.
 *She raps the bar.*
 SAMPHIRE. One timber for a keel, tarred every spring.
 (learn cormorant_known)
-> [once] Ask Samphire about the sea
+> [id sam_sea] [once] Ask Samphire about the sea
 SAMPHIRE. It left. In one tide. I woke up and the window was a wall of mud.
 *She wipes a clean mug.*
 SAMPHIRE. I was *furious*. I still am. It never stayed to be got over.
 (learn samphire_angry)
-> [once] [when knows(party, cormorant_known)] Ask Samphire about the Cormorant's keel
+> [id sam_keel] [once] [when knows(party, cormorant_known)] Ask Samphire about the Cormorant's keel
 SAMPHIRE. Knock on it. Every salvager on the flat has. It rings.
 *She nods at the hatch.*
 SAMPHIRE. She is the only ship out here I would call sound.
 (learn keel_rings)
-> [once] [when knows(party, timing_known)] Warn Samphire the sea comes back at the third dusk
+> [id sam_warn] [once] [when knows(party, timing_known)] Warn Samphire the sea comes back at the third dusk
 SAMPHIRE. Warn me. The sea warned me itself, nineteen years ago.
 *She does not look up.*
 SAMPHIRE. If it is coming, it can find the Wet Bar. We'll be open.
 (samphireWarned)
 ---
 SITUATION sam-board at wet_bar
-[if samphireWarned] [unless samphireMoved] [when not returnOn()] *A board is chalked behind the bar: OPEN AT DUSK, THIRD DAY.*
-[if you know samphire_angry] [unless samphireMoved] [when not returnOn()] *Samphire keeps her back to the stern windows, where the flat is.*
+[id sam_board] [if samphireWarned] [unless samphireMoved] [when not returnOn()] *A board is chalked behind the bar: OPEN AT DUSK, THIRD DAY.*
+[id sam_back] [if you know samphire_angry] [unless samphireMoved] [when not returnOn()] *Samphire keeps her back to the stern windows, where the flat is.*
 ---
 SCENE sam-reunion with samphire
-> [once] [if party is at wet_bar] [when travelsWith(tamsin, party)] Bring Tamsin forward
+> [id sam_reunion] [once] [if party is at wet_bar] [when travelsWith(tamsin, party)] Bring Tamsin forward
 *Tamsin stands in the doorway of the Wet Bar with her bucket. Samphire Gannel puts down the ladle. For a time the only sound in the room is the stove.*
 SAMPHIRE. You've got taller. I planned for that.
 TAMSIN. You planned for me to be six. I planned for you to be *gone*, which is different.

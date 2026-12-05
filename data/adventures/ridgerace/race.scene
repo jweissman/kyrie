@@ -3,11 +3,11 @@ id: ridgerace
 title: The Ridge Race
 ---
 SITUATION hurdle-wedding at tanners_slope
-[if slope_block is choked] [when onSlope(onSlopeMark) == 1] [as sign] *A wedding has been laid out along the ridge-tiles: trestles, a fiddler, forty guests in their best, and a bride, who sees your number and waves a ladle. The whole slope is a reel.*
-[if slope_block is choked] [when onSlope(onSlopeMark) == 2] [as sign] *The tanners have strung their washing from chimney to chimney across the slope: hides, aprons, stiff leather breeches, a hundred lines at the height of a runner's neck.*
-[if slope_block is choked] [when onSlope(onSlopeMark) == 3] [as sign] *A goose-wife is driving her flock home across the slope. Forty geese, on slates, with opinions. The goose-wife shrugs: the Race has never once been announced to the geese.*
-[if slope_block is choked] [when onSlope(onSlopeMark) == 4] [as sign] *The roof-menders have tarred the slope's upper courses that morning, and gone to dinner. It shines like a seal's back, and a pigeon is stuck by the feet in the middle of it.*
-[if slope_block is clear] [if raceOn] *Behind you the slope is quiet again.*
+[id hurdle_wedding] [if slope_block is choked] [when onSlope(onSlopeMark) == 1] [as sign] *A wedding has been laid out along the ridge-tiles: trestles, a fiddler, forty guests in their best, and a bride, who sees your number and waves a ladle. The whole slope is a reel.*
+[id hurdle_lines] [if slope_block is choked] [when onSlope(onSlopeMark) == 2] [as sign] *The tanners have strung their washing from chimney to chimney across the slope: hides, aprons, stiff leather breeches, a hundred lines at the height of a runner's neck.*
+[id hurdle_geese] [if slope_block is choked] [when onSlope(onSlopeMark) == 3] [as sign] *A goose-wife is driving her flock home across the slope. Forty geese, on slates, with opinions. The goose-wife shrugs: the Race has never once been announced to the geese.*
+[id hurdle_tar] [if slope_block is choked] [when onSlope(onSlopeMark) == 4] [as sign] *The roof-menders have tarred the slope's upper courses that morning, and gone to dinner. It shines like a seal's back, and a pigeon is stuck by the feet in the middle of it.*
+[id slope_cleared] [if slope_block is clear] [if raceOn] *Behind you the slope is quiet again.*
 ---
 EVENT hives_rouse when raceOn(party) and state(hives, calm)
 (hives is roused)
@@ -23,8 +23,8 @@ EVENT flag when watch(clock) >= 168 and not raceOn(party)
 (raceOn) (slope_block is choked) (If entered(party) and at(party, tithe_gable), Assert running(party).)
 ---
 SITUATION flag-runners at tithe_gable
-[if running] [unless raceWon] [when watch(clock) < 175] [as sign] *The flag comes down. Down the barn ridge the other runners go like spilled shot; you are among them.*
-[if raceOn] [unless running] [unless raceWon] [as sign] *The flag has fallen. The runners are gone over the ridge, and somebody has left a hat. You are not in the Race: you are only on the roof.*
+[id flag_runners] [if running] [unless raceWon] [when watch(clock) < 175] [as sign] *The flag comes down. Down the barn ridge the other runners go like spilled shot; you are among them.*
+[id flag_late] [if raceOn] [unless running] [unless raceWon] [as sign] *The flag has fallen. The runners are gone over the ridge, and somebody has left a hat. You are not in the Race: you are only on the roof.*
 ---
 EVENT fenn_off when raceOn(party) and not fennStarted(party) and at(fenn, ?p)
 (Retract at(fenn, ?p).) (fennStarted)

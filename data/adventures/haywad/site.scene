@@ -14,31 +14,31 @@ CHAPTER ch_dark: The Third Night when racing() and within(party, country)
 ---
 // ── What is seen ────────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION road-scene at road
- *The road tops a shoulder of Skelder Moor and shows a village built against a hill that is not one. The hill has a ribcage.*
-[as ambience] *Chimneys smoke out of the hill's flank, and a flock of sheep lies along its top as though somebody had spread washing.*
+[id road_scene]  *The road tops a shoulder of Skelder Moor and shows a village built against a hill that is not one. The hill has a ribcage.*
+[id road_smoke] [as ambience] *Chimneys smoke out of the hill's flank, and a flock of sheep lies along its top as though somebody had spread washing.*
 ---
 SITUATION row-scene at row
- *One street, and the Dowager is its north wall: forty yards of slate-grey hide going up out of sight, with doors let into it. Blue lamps burn on iron brackets all down the Row, though it is broad day.*
-[as ambience] *Bone is what Stranding builds with: gateposts, a bench, a washing-line prop that is a rib of something smaller.*
-[when not quickening()] [as sign] *Under the noise of the village, every so often, there is a sound like a very large, very distant door.*
-[when quickening() and not racing()] [as sign] *The sound under the village has quickened, and people have stopped remarking on it.*
-[when racing() and not closing()] [as sign] *The sound under the village is a drum now. Cups walk on tables. Every lamp on the Row leans a little toward the east end.*
+[id row_scene]  *One street, and the Dowager is its north wall: forty yards of slate-grey hide going up out of sight, with doors let into it. Blue lamps burn on iron brackets all down the Row, though it is broad day.*
+[id row_bones] [as ambience] *Bone is what Stranding builds with: gateposts, a bench, a washing-line prop that is a rib of something smaller.*
+[id row_low] [when not quickening()] [as sign] *Under the noise of the village, every so often, there is a sound like a very large, very distant door.*
+[id row_quick] [when quickening() and not racing()] [as sign] *The sound under the village has quickened, and people have stopped remarking on it.*
+[id row_race] [when racing() and not closing()] [as sign] *The sound under the village is a drum now. Cups walk on tables. Every lamp on the Row leans a little toward the east end.*
 ---
 SITUATION back-scene at back
- *A hump of grey hide, wide as a threshing floor, with sheep on it. A crease runs across it and goes down into the dark.*
-[as ambience] *The wind up here has a smell of salt that has no business on a moor.*
+[id back_scene]  *A hump of grey hide, wide as a threshing floor, with sheep on it. A crease runs across it and goes down into the dark.*
+[id back_wind] [as ambience] *The wind up here has a smell of salt that has no business on a moor.*
 ---
 SITUATION walk-scene at walk
- *A rope-walk runs a hundred and fifty yards down the moor from the Dowager's tail: a spinning-wheel at one end, a walking-post at the other, and between them a strand of hemp as thick as a man's arm. Coils of finished hawser stand in the heather like sleeping animals.*
-[as ambience] *Forty iron stakes have been driven into the moor in a half-circle. Each is the length of a man, and each has a ring.*
+[id walk_scene]  *A rope-walk runs a hundred and fifty yards down the moor from the Dowager's tail: a spinning-wheel at one end, a walking-post at the other, and between them a strand of hemp as thick as a man's arm. Coils of finished hawser stand in the heather like sleeping animals.*
+[id walk_stakes] [as ambience] *Forty iron stakes have been driven into the moor in a half-circle. Each is the length of a man, and each has a ring.*
 ---
 SITUATION taproom-scene at taproom
- *A long room with a ceiling of baleen like the underside of a mushroom. A bar, six tables, a peg with a hat on it that nobody takes down.*
-[as ambience] *Nothing on the tables is quite level. Marbles are not kept here.*
+[id taproom_scene]  *A long room with a ceiling of baleen like the underside of a mushroom. A bar, six tables, a peg with a hat on it that nobody takes down.*
+[id taproom_tilt] [as ambience] *Nothing on the tables is quite level. Marbles are not kept here.*
 ---
 SITUATION vats-scene at vats
- *Copper vats, a furnace, a long pipe going away into the wall and out of it again in a hundred brass branches. It smells of warm fat and something sharper, like struck flint.*
-[as ambience] *One section of the north wall is bare hide, rubbed bright at head height.*
+[id vats_scene]  *Copper vats, a furnace, a long pipe going away into the wall and out of it again in a hundred brass branches. It smells of warm fat and something sharper, like struck flint.*
+[id vats_wall] [as ambience] *One section of the north wall is bare hide, rubbed bright at head height.*
 ---
 SITUATION nave-scene at nave
  *Ribs go up on either hand into a vault, shaved flat on the inside and hung with sailcloth. The pews are rib too. Light moves on the roof of bone as the roof breathes.*
@@ -47,12 +47,12 @@ SITUATION throat-scene at throat
  *A pink-grey passage the width of a cart, curtained with baleen as fine as hair. Wind from nowhere stirs it. At the far end the passage turns uphill, toward the windpipe.*
 ---
 SITUATION airs-scene at airs
- *A chamber as big as a barn, its walls drawn tight as a drum. The air is light and gives nothing to lean on. A dropped coin falls slowly, as if it were thinking about it.*
-[as ambience] *Cobwebs of old kite-string hang in the air without a wall to hang from.*
+[id airs_scene]  *A chamber as big as a barn, its walls drawn tight as a drum. The air is light and gives nothing to lean on. A dropped coin falls slowly, as if it were thinking about it.*
+[id airs_hang] [as ambience] *Cobwebs of old kite-string hang in the air without a wall to hang from.*
 ---
 SITUATION wound-scene at wound
- *A low warm cave, walled in flesh that is wet and sad. In one wall stands a barb of black iron as long as a man's forearm, and the flesh swells round it like a wrist round a cord.*
-[as ambience] *Blue light weeps from the seam round the iron and shivers up the wall.*
+[id wound_scene]  *A low warm cave, walled in flesh that is wet and sad. In one wall stands a barb of black iron as long as a man's forearm, and the flesh swells round it like a wrist round a cord.*
+[id wound_blue] [as ambience] *Blue light weeps from the seam round the iron and shivers up the wall.*
 ---
 // ── Things with states ─────────────────────────────────────────────────────────────────────────────────────────
 THING hide: the Dowager's hide, at back

@@ -51,15 +51,15 @@ SITUATION open-scene at stones
 [when glows()] *The Stones stand in a ring of silver light. Every face is lit from below.*
 ---
 SITUATION open-rise at rise
-[if bloom is open] *The Rise is a hill of light. The first lampwings crawl up the stems.*
-[if bloom is lifted] *The lampwings rise in a rope of light a mile into the sky. Their dust falls on your sleeves.*
-[if bloom is faded] *The meadow is grey. Nan Brisley's gleaners come up from the Row, barefoot, with baskets.*
+[id open_rise] [if bloom is open] *The Rise is a hill of light. The first lampwings crawl up the stems.*
+[id lifted_rise] [if bloom is lifted] *The lampwings rise in a rope of light a mile into the sky. Their dust falls on your sleeves.*
+[id spent_rise] [if bloom is faded] *The meadow is grey. Nan Brisley's gleaners come up from the Row, barefoot, with baskets.*
 ---
 SITUATION still-night at stile
-[when temper() == 1 and dimmed() and not dark_broken()] [as sound] *No wind. A cart creaks on the downs a mile off.*
-[when temper() == 2 and dimmed() and not dark_broken()] [as sound] *A small warm wind blows from the Row.*
-[when temper() == 3 and dimmed() and not dark_broken()] [as sound] *A mist off the mere muffles every sound.*
-[when temper() == 4 and dimmed() and not dark_broken()] [as sound] *The dew falls thick enough to hear, ticking on the leaves.*
+[id still_night] [when temper() == 1 and dimmed() and not dark_broken()] [as sound] *No wind. A cart creaks on the downs a mile off.*
+[id wind_night] [when temper() == 2 and dimmed() and not dark_broken()] [as sound] *A small warm wind blows from the Row.*
+[id mist_night] [when temper() == 3 and dimmed() and not dark_broken()] [as sound] *A mist off the mere muffles every sound.*
+[id dew_night] [when temper() == 4 and dimmed() and not dark_broken()] [as sound] *The dew falls thick enough to hear, ticking on the leaves.*
 ---
 CHAPTER the_opening: The Opening when day(clock) >= 2 and state(bloom, open) and at(party, meadow)
 *The first lily opens, then the whole meadow, and the dark comes apart into silver. You see each other's faces. Ilsabet stands with her blind face turned to the light.*

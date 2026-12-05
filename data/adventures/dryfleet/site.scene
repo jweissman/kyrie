@@ -8,22 +8,22 @@ SITUATION road-scene at road
  *The road comes down off the last hill, and the land stops. Where the sea should be, the world goes on grey and flat to the sky, with a harbour wall standing in front of it like a man at a window.*
 ---
 SITUATION wall-scene at wall
- *A harbour wall of black stone, with a slate the size of a door leaning against its parapet. Beyond the parapet the harbour is thirty feet of cracked mud, a slipway running down into nothing, and the ribs of a pilot-boat.*
-[if from 17 o'clock] [unless tern_lamp is lit] [when not returnOn()] [as sign] *The tower out on the rise is dark. The harbour lamp on the wall behind you is lit, and has been every dusk for nineteen years.*
+[id wall_scene]  *A harbour wall of black stone, with a slate the size of a door leaning against its parapet. Beyond the parapet the harbour is thirty feet of cracked mud, a slipway running down into nothing, and the ribs of a pilot-boat.*
+[id wall_dark] [if from 17 o'clock] [unless tern_lamp is lit] [when not returnOn()] [as sign] *The tower out on the rise is dark. The harbour lamp on the wall behind you is lit, and has been every dusk for nineteen years.*
 ---
 SITUATION quay-scene at quay
  *The quay's stones are worn to a shine along the edge, where nineteen years of boots have come to the drop and stopped. The cutter-shed leans on one side. A stair of wet-stained steps goes down the slipway.*
 ---
 SITUATION shed-scene at shed
- *A long shed smelling of tar and tallow. In it, on three wheels as tall as a man, stands a boat with a mast and no sea.*
-[if windUp] [when not returnOn()] [as sign] *The shed's flag is standing straight out from its pole.*
+[id shed_scene]  *A long shed smelling of tar and tallow. In it, on three wheels as tall as a man, stands a boat with a mast and no sea.*
+[id shed_wind] [if windUp] [when not returnOn()] [as sign] *The shed's flag is standing straight out from its pole.*
 ---
 SITUATION slip-scene at slip
  *The slipway ends in grey mud. Past it a road of crushed oyster shell runs out across the flat in a white line, and is lost.*
 ---
 SITUATION gardens-scene at gardens
- *The shell road crosses a field of grey mud scattered with white boulders. They are not boulders. Each is a shell the size of a barrel, half sunk, its lips shut, in rows that run away to both horizons.*
-[when not returnOn()] [as sign] *Here and there a lip stands open the width of a finger. Inside it is wet.*
+[id gardens_scene]  *The shell road crosses a field of grey mud scattered with white boulders. They are not boulders. Each is a shell the size of a barrel, half sunk, its lips shut, in rows that run away to both horizons.*
+[id gardens_ajar] [when not returnOn()] [as sign] *Here and there a lip stands open the width of a finger. Inside it is wet.*
 ---
 SITUATION landing-scene at landing
  *The shell road ends at a ramp of planks, and the ships begin. Five hulls stand on the mud at all angles, linked by walkways and washing lines, with smoke going up from a chimney in a deck.*
