@@ -174,7 +174,7 @@ Feature: Lore, history and the codex
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
 
-  @OR-7794 @P2 @requirement
+  @OR-7812 @P2 @requirement
   Scenario: Every creature told with a description of its own
     Wanted: every creature in the encyclopedia told with a description and its looks, from what exists (the
       catalog's flavour, Orsino, the bestiary handbook); where none exists, the gap filed by creature, never invented.

@@ -243,8 +243,9 @@ this help the player forget the interface and become interested in what happens 
 - **Nothing floats over text** (the owner, 24 November): the frame reserves the menu column and no content runs under
   it. Transparency is used very sparingly, never where it makes words unreadable ("it just looks cheap").
 - **Themes are set globally:** a theme is an engine hint for a whole application of the page (the backstage, the
-  title), applied by the frame, never chosen page by page. The backstage is one folio, a parchment page framed on the
-  dark table, every page of it alike.
+  title), applied by the frame, never chosen page by page. Westernesse is dark glass throughout, the backstage, Options
+  and the encyclopedia included: parchment is a trap against it (the owner, 6 December;
+  doc/architecture/mission-22/beta/asks/2026-12-06-dark-glass.md). Plates are converted to 1–2 bit for a light page.
 - **The title has no hero wordmark:** negative space, the painting or the embers, and the product's identity small at
   the hard right.
 - **Every change to the page is looked at:** it lands with a contact sheet at 1280 and 390 that its builder has looked
