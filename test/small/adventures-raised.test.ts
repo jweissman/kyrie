@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 // The adventures in scene form (OR-7825): an adventure with a scene script of its own is raised (scripts/scene-raise).
 // The floor only rises: raise one, and lift it here.
-const floor = 17;
+const floor = 18;
 describe('the adventures of data/adventures with a scene script', () => {
   it('are counted, and the count is at least its floor', () => {
     const root = 'data/adventures';

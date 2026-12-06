@@ -1,0 +1,44 @@
+---
+id: cleave
+title: The Cradle Across the Cleave
+---
+SITUATION cl-coin-hint at stub
+[unless clCoinFound] *At the Stub, one old anchor-stone has a thumb-wide seam packed with sheep's wool. The spiders have not spun here since their Mother died.*
+---
+SITUATION cl-ii-road at road
+[id cl_ii_road] [when befell(ash_count_begun)] *A grey board hangs from the road-post at Tarnlip. Its chalk lists the basket, the silk and every crossing the old bridge once gave away.*
+[id cl_broken] [when befell(ash_broken)] *The board is gone from the road-post. Ned has put a small cheese there, under a cloth, for the walk over the Cleave.*
+[id cl_triumph] [when befell(ash_triumphs)] *Two Ash counters have taken the road-post. Their board has twelve columns, and the empty one is the width of the Cleave.*
+---
+PERSON cl_counter: Sergeant Pell Durn, nowhere
+Role "an Ash levy-counter who has come to tax the haulers' crossing". Ancestry human. Calling warrior.
+Level 4. Manner proud. Carries spear. Arrives at shed when befell(ash_count_begun) and not clDiversion(party).
+*Sergeant Pell Durn holds the haulers' brake with one hand. 'The road has been measured,' he says. 'So has its traffic.'*
+AGAIN:
+*Pell taps the board with his spear-butt.*
+SERGEANT (CONT'D). Crossing by count now.
+---
+PERSON cl_collectors: Pell Durn's tally-men, nowhere
+Role "Ash levymen assigned to the Cleave's basket". Ancestry human. Calling warrior. Level 2. Numbers 4.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at shed when befell(ash_count_begun) and not clDiversion(party).
+Warns "Four grey-clad levymen close round the basket. One has a hook for the cable; the others carry clubs.".
+---
+SITUATION cl-diverted at shed
+[if clDiversion] *Ned has put the brake back. A strip of grey chalk remains on the lever where Pell marked it.*
+---
+SCENE cl-ri-oath with ned
+> [id cl_ri_oath] [once] [if ned is at shed] [unless clOathGift] [when befell(company_sworn_ri)] Tell Ned the company is sworn to the Rì
+*Ned pushes a wedge of cheese into your hand.*
+NED (CONT'D). For the road west. It is the only thing I know that keeps.
+(clOathGift) (Increase quantity(actor, rations) by 1.)
+> [id cl_ash_oath] [once] [if ned is at shed] [unless clAshToll] [when befell(company_sworn_ash)] Tell Ned the company is sworn to the Ash
+*Ned takes the brake-handle from you.*
+NED (CONT'D). The basket goes when I say, and not for a board.
+*He will not carry you until the wind drops.*
+(clAshToll) (no longer linePaid)
+> [id cl_tally] [once] [if ned is at shed] [if you hold ash_tally] [unless clTallyRefused] Show Ned the Ash's tally-board
+*Ned turns the board over.*
+NED (CONT'D). My father hauled cheese over a free bridge. I am not putting a name where a crossing should go.
+*He drops the slate in the Cleave.*
+(clTallyRefused) (Spend ash_tally from actor.)

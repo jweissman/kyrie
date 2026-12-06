@@ -1,0 +1,235 @@
+---
+id: cleave
+title: The Cradle Across the Cleave
+---
+SCENE seat-reflection with hesper
+> [id seat_reflection] [once] [when birthHesper(actor) or birthTaught(actor) or birthLucky(actor)] Ask Hesper whose name belongs in a birth register
+*Hesper closes her bag.*
+HESPER (CONT'D). A child arrives before anybody decides what it is worth. We managed to remember that tonight.
+*She rests a hand on an old register.*
+HESPER. I delivered a royal one once. They left the father's line blank. Said the court would settle it. The child did not wait.
+*Her eyes find yours.*
+HESPER. At Dun Rì I shall name the mother before they begin naming kings. Bring a chair. They will need somewhere to sit down.
+(learn seat_witness)
+---
+PERSON hesper: Hesper Lunn, at hesper_kitchen
+Role "the midwife of Tarnlip". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+Remarks at stub "Hesper stops at the first of the silk and puts one boot on it, as on a sleeping dog. It gives, and holds. 'Don't tell me to look up,' she says. 'I have never needed to look.'".
+Remarks at hub "Hesper does not say anything for a time. Overhead the lit thing turns on its line. 'Cerise,' says Hesper at last, quite gently, 'you silly old cow.'".
+Remarks at farm_kitchen "Hesper stands in the door and looks at the bed. Her hands, which were holding the bag, put it down.".
+*A woman of seventy-four sits at a kitchen table with her boots on and both hands folded on a closed bag.*
+HESPER LUNN. Dov will have said it is the basket. It is not the basket. Sit, you are making the door nervous.
+AGAIN:
+HESPER LUNN. Well?
+FAREWELL:
+HESPER. Do not let him carry both bags again. It is making him lopsided.
+---
+SCENE hesper-basket with hesper
+> [id hesper_basket] [once] Ask Hesper whether she will ride Ned's basket
+HESPER. No. Not for the swinging. I have been swung. I will not be hung on a rope across the place I used to walk.
+*She smooths the bag.*
+HESPER. And I do not go out to the hub, so you need not ask that either.
+(learn hub_word)
+> [id hesper_hub] [once] [when knows(party, hub_word)] Ask Hesper what is out at the hub
+HESPER. Cerise, (beat) God rest her, and the girls. Go and see Cassia Fursby on the Stub. She will tell you nothing useful, and she will tell it beautifully.
+*She looks at her hands.*
+HESPER. I have not been out since the thaw.
+(learn mother_known)
+> [id hesper_lamps] [once] [when knows(party, lamp_known) and not hesperAgreed(party) and not hesperBasket(party)] Tell Hesper the lamps at Overleap say come
+*Hesper gets up. It takes a moment.*
+HESPER. Then I shall be hung on a rope, (beat) since you have made me. Dov, the bags. A hood on my eyes, and nobody sing.
+*At the door she stops.*
+HESPER. Whatever is out at the hub will go on being out there. Remember I said so.
+(hesperBasket) (Assert following(hesper, actor).)
+> [id hesper_egg] [once] [when knows(party, egg_cold_known) and not hesperAgreed(party)] Tell Hesper the Mother's last egg-case hangs cold under the hub
+*Hesper Lunn is quiet for as long as it takes the kettle to tick twice.*
+HESPER. I was fourteen. Her first. They said it was dead, and the Mother lay on the hub like a dropped shawl, and nobody in Tarnlip would go near. I carried it under my apron from dusk to dawn. It was the size of a turnip and it was as cold as a well.
+*She turns the bag over.*
+HESPER. It came out in my lap. Nine of them, and all of them furious.
+*She stands.*
+HESPER. The Stub, then. Not the basket. Dov, the bags. And somebody write down that I was frightened.
+(hesperAgreed) (Assert following(hesper, actor).) (learn hesper_tale_known)
+> [id hesper_cord] [once] Ask Hesper what to do about the cord, if you must manage alone
+HESPER. Nothing, (beat) for longer than you will like. It stops by itself. Then two ties, a hand apart, and cut between. Not with the kitchen knife.
+*She taps the bag.*
+HESPER. With these. They are boiled.
+(Increase lessons(actor) by 1.)
+> [id hesper_cloth] [once] Ask Hesper what to do about the cloth, if you must manage alone
+HESPER. Warm. Warm, and dry, and ready before. The child comes out cross and wet and wants a chest. Skin to skin, and a cap on its head, and then you may look at it.
+*She sniffs.*
+HESPER. People look first.
+(Increase lessons(actor) by 1.)
+> [id hesper_wait] [once] Ask Hesper what to do about the waiting, if you must manage alone
+HESPER. That is most of it. Hands where she can see them. Do not tell her she is doing well, she knows. Do not say hush. Give her something to push against and let the mother-in-law boil things.
+*She nearly smiles.*
+HESPER. Gammer Roke is useful so long as she has a kettle.
+(Increase lessons(actor) by 1.)
+---
+PERSON dov: Dov Pennard, at road
+Role "Linnet's husband". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A young man runs down the road at you with a bag in each hand, stops six feet short, and starts talking.*
+DOV (he says) (and points at the sky). It's the midwife, she's in the cottage, she won't come, it's not the basket, I thought it was the basket, Ned says not in a gust, I went on the Stub and I got ten yards, my wife is on the other side of that.
+AGAIN:
+DOV. Anything?
+FAREWELL:
+DOV. I'll be here. I've been here all night. It's something to be.
+---
+SCENE dov-story with dov
+> [id dov_story] [once] Ask Dov what has happened
+DOV. Linnet's mother sent a boy up the lamps at midnight. I went down the Pennard lane and over the Stub, which isn't there, so I came back. I tried Ned's basket. I tried the ladder to Ottoline's, and I stood on the first rung until the cold got into my teeth.
+*He puts a bag down and picks it up again.*
+DOV. The hen-woman says the lamps say come. I can't hear the lamps. I can only see them.
+(learn ledge_known)
+> [id dov_come] [once] Ask Dov to come with you
+DOV. On my knees. On my face, if it's quicker.
+*He thinks.*
+DOV. I'll carry whatever you like.
+(Assert following(dov, actor).)
+> [id dov_bag] [once] Take Hesper's second bag from Dov
+DOV (with enormous relief). It's got all her things in. I don't know what the things are. There's a very small pair of scissors.
+(+1 pn_kit)
+---
+PERSON ned: Ned Quarrel, at shed
+Role "who keeps the haulers' line". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A man in a leather apron sits on the brake-lever of the winch eating a cold potato.*
+NED QUARREL. Five coin, (beat) in calm. Ten in a gust, and I will not send it in a gust, so do not offer me ten.
+AGAIN:
+NED (and looks at it). Wind.
+FAREWELL:
+NED. Mind the basket. It has opinions.
+---
+SCENE ned-line with ned
+> [id ned_line] [once] Ask Ned about the line
+NED. One cable, one basket, one hand-brake, one man. Twenty minutes over. I carry cheese, wool and iron, and now people. They are worse than cheese; they talk.
+*He finishes the potato.*
+NED. Five coin in calm. I do not take the money until the air is fit.
+(learn line_known)
+> [id ned_wind] [once] Ask Ned how the wind goes
+NED. Up from eleven. Down by dusk. Most days.
+*He looks into the Cleave as at a neighbour's dog.*
+NED. Some days it forgets. Some nights it remembers. The cable sings when it is coming. Listen for that.
+(learn wind_known)
+> [id ned_bridge] [once] Ask Ned what he makes of the old bridge
+NED. Sixty years of free road, and I hauled cheese. My father hauled cheese. The bridge was free and it was not mine, and every cart that went over it went over my grandfather's grave.
+*He is silent.*
+NED. I would like to have been asked. I would like to be asked still. If the thing comes back I will go on hauling cheese. It is a good cheese.
+(nedAsked)
+> [id ned_pay] [if wind is calm] [unless linePaid] [when quantity(actor, gold) >= 5] Pay Ned five coin for the crossing
+*Ned takes the five coin, bites it, and stands up off the lever.*
+NED. Basket's on the rail. Do not lean. Do not look at the cable. It knows.
+(Decrease quantity(actor, gold) by 5.) (linePaid) (brake is free)
+> [id ned_gust] [if wind is gusting] Ask Ned to send the basket
+NED. In that? It will take the basket to the south post and leave you to explain.
+*He shakes his head.*
+NED. Come back when the cable stops singing.
+(learn wind_known)
+---
+PERSON cassia: Cassia Fursby, at stub
+Role "the web-warden". Ancestry human. Pronouns she. Manner compassionate. Peaceable.
+*A woman in a quilted coat sits cross-legged on the silk at the stub's cut end with a reed-pipe at her lip, humming a note you feel in your back teeth. She does not look up.*
+CASSIA FURSBY. Don't step on the thread. The one at your foot. It is the only one they can still feel me by.
+AGAIN:
+CASSIA (and goes on). Hush.
+FAREWELL:
+CASSIA (and returns to her note). Mind the gusts.
+---
+SCENE cassia-what with cassia
+> [id cassia_what] [once] Ask Cassia what she is doing
+CASSIA. I hum the spinning note. They have heard it every thaw of their lives and they hear it now, and they do not spin.
+*She lowers the pipe a moment. Her hands are shaking, a little, all the time.*
+CASSIA. Nine nights. I think they like the sound of someone being there.
+(learn hum_known)
+> [id cassia_mother] [once] Ask Cassia about the lit thing at the hub
+CASSIA. Cerise. The Mother. She spun this road in one night every thaw for sixty years, and she was a hundred pounds of bad temper. She died at midwinter. They wrapped her in the best silk they had, which they spun for her, and hung her from the hub, and it is the only thing they have spun since.
+*She nods at it.*
+CASSIA. She goes on glowing. They do not know what else to do with her.
+(learn mother_known)
+> [id cassia_egg] [once] [when knows(party, mother_known)] Ask Cassia why the daughters will not spin
+CASSIA. She laid one more at the end. Under the hub, in the dark, cold already. They will not leave it and will not let anyone near it, and they will not spin a thread while it is neither warm nor dead.
+*She puts the pipe down.*
+CASSIA. I think it is dead. I hum to it in case. I have never told them what I think.
+(learn egg_cold_known)
+> [id cassia_warm] [once] [when knows(party, egg_cold_known)] Ask Cassia whether anyone could warm the egg-case
+CASSIA. Not I. They know my hands, and they know I am afraid, and they are right.
+*She turns the pipe over.*
+CASSIA. It would want someone who has done it. My mother kept the book of the web. In it, sixty years ago, there is one name written down for the Mother's first brood: the girl who held the egg through the night. Hesper Lunn.
+*She stops.*
+CASSIA. She is on the other side of the street, and she has not come.
+(learn hesper_tale_known)
+> [id cassia_meet] [once] [when following(hesper, party) and hesperAgreed(party) and not cassiaYields(party)] Tell Cassia who has come with you
+*Cassia gets up. It takes her time, and nothing about her face moves.*
+CASSIA. Hesper Lunn. My mother wrote you down as the girl with the apron.
+HESPER. Your mother, (beat) was a prig.
+CASSIA (and her face does move, finally). Yes. Go out, then. I will hum you as far as the hub. After that you are theirs.
+(cassiaYields)
+---
+PERSON ottoline: Ottoline Toop, at ledge
+Role "who lives on the ledge under the Stub". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+*A small brown woman in a goatskin coat is feeding hens off a tin plate and does not stop. 'Mind the rail. Mind the third hen, Hannah, she is a biter. You are the ones who are going over,' says Ottoline Toop. 'I could tell from the way you came down the ladder. You looked at everything but the drop.'*
+AGAIN:
+OTTOLINE (to the hens). Still here.
+FAREWELL:
+OTTOLINE. Up the ladder is up. Remember that part.
+---
+SCENE ott-lamps with ottoline
+> [id ott_lamps] [once] Ask Ottoline what the lamps say
+OTTOLINE. Three red and one white, (beat) and has been since the sun was a hand high. That is Overleap. That is come. Two reds is hurry. One red and one white is she is easier. White white white is a daughter, and red red red is a son, and then they spell it, and I tell Hesper by the post.
+*She turns a lamp a quarter-turn.*
+OTTOLINE. It has not changed. It will.
+(learn lamp_known)
+> [id ott_flitter] [once] Ask Ottoline about the flitter
+OTTOLINE. Ash and oiled silk, (beat) and I have been off this ledge on it eight hundred times. It takes you down the long glide to the south lip in ten minutes, with a good air under you, and it is the nearest thing to being a hen with a purpose.
+*She pats the frame.*
+OTTOLINE. In the lull, not the gusts. I haul it back by the line for the next of you. It will not take anyone who cannot be told to lie still, which means no midwives and no husbands.
+(learn flitter_known)
+> [id ott_hens] [once] Ask Ottoline about the hens
+OTTOLINE. Nineteen. Seventeen are named for children Hesper Lunn has delivered on the south side, since the lamps tell me their names. The other two are named Hesper.
+*She looks at the hens with deep satisfaction.*
+OTTOLINE. The names are the only way I can say thank you. She does not approve of thanks. She approves of hens.
+(learn hens_known)
+> [id ott_mother] [once] Ask Ottoline about the Mother
+OTTOLINE. I saw them hang her. From here. Nine of them, at night, in the wind, and not one thread out of place.
+*She wipes her eyes with the back of a feed-hand.*
+OTTOLINE. There is a pale thing under the hub. Round, like a pear. It has been faintly lit since midwinter, and nothing that is dead gives light. I think it is cold, and I think it is alive, and I do not know what a cold living thing wants.
+(learn egg_cold_known)
+---
+SITUATION cable-sings at shed
+[if wind is gusting] [if you know wind_known] *The cable over the drop is singing, as Ned said it would. It is no weather for the basket.*
+---
+SITUATION ned-looks at south_edge
+[if span is spun] [if nedAsked] *Across the new road, at the north rail, a man in a leather apron stands with a cheese under his arm and looks at the silk for a long time. He has been asked, and he is thinking it over.*
+---
+SITUATION lamps-come at ledge
+[as sign] *Across the Cleave, on the south lip, a pole carries four lamps: three red, one white.*
+---
+PERSON daughters: the nine daughters of the Mother, at hub
+Role "the Spinners". Species spider. Numbers 9. Peaceable. Pronouns they.
+*Nine spiders, each the size of a pony, hang in a ring around the cold light under the hub, and every one of them turns, very slowly, to look at you. None of them moves a leg.*
+AGAIN:
+*The ring does not open or close. It is only watching.*
+---
+SITUATION gammer-watches at farm_kitchen
+[if labour is hard] [if you know gammer_look] *Between pains Gammer Roke looks at Linnet's face, as a shepherd reads a sky. She has not seen the look yet.*
+---
+PERSON linnet: Linnet Pennard, at farm_kitchen
+Role "in labour". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A young woman on a bed brought down from upstairs, sweat-dark, holding the bedpost with both hands.*
+LINNET PENNARD (through her teeth). Is that, (beat) the midwife.
+*It is not a question.*
+LINNET. Dov. Where is Dov. I am going to kill Dov.
+AGAIN:
+LINNET (on a breath, to nothing). No.
+---
+PERSON gammer: Gammer Roke, at farm_kitchen
+Role "Linnet's mother". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+*A large woman with her sleeves above the elbow stands at the fire with a kettle in each hand.*
+GAMMER ROKE. You are not the midwife. You are not the midwife and you have not got her bag. Can you boil water? Everybody can boil water. Do that.
+AGAIN:
+GAMMER ROKE. Kettle.
+---
+SCENE gammer-how with gammer
+> [id gammer_how] [once] Ask Gammer how Linnet does
+GAMMER ROKE. Eleven hours since she stopped talking and began swearing at the dog. It is coming, and it is not coming fast, and there is a look it will have if it goes wrong, and she has not got it yet. I have had two hundred calves out of two hundred and four cows.
+*She lowers her voice.*
+GAMMER. It is not the same. I know it is not the same.
+(learn gammer_look)

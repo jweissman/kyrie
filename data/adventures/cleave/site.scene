@@ -1,0 +1,63 @@
+---
+id: cleave
+title: The Cradle Across the Cleave
+description: A gorge a quarter-mile across, a bridge of grey silk that nine spiders no longer spin, and a woman in labour on the far side.
+---
+SITUATION road-scene at road
+*The road comes up between stone walls to Tarnlip's nine chimneys, and past them the sky stops. A man is coming down it at a run, hatless, with a bag in each hand.*
+---
+SITUATION edge-scene at edge
+[id edge_scene] *The street ends at a rail, and beyond the rail there is the Cleave. A quarter-mile off, across the air, the far lip stands up green and small, with a farm on it.*
+[id edge_beard] *The bridge begins here. Sixty yards of it do, and then a grey road stops in the air, and the wind combs its end.*
+---
+SITUATION shed-scene at shed
+*A tarred shed on the lip, a winch, and a cable that goes out over nothing to a post on the far side. A wicker basket hangs from it on a pulley, swaying a little.*
+---
+SITUATION stub-scene at stub
+[id stub_scene] *The silk is grey, tacky and springing, a cart wide, and it holds. Sixty yards out it stops being a road and goes on as a long slack loop down toward the middle of the gorge.*
+[id stub_cut] *Far off, at the loop's low end, hangs a lit thing the size of a coffin, turning. Around it, very still, there are nine long dark shapes.*
+---
+SITUATION ledge-scene at ledge
+*A shelf of rock thirty feet under the Stub, with a lean-to, a hen-run, a ring of lamps on poles, and a frame of ash-wood and oiled silk stood on its end against the wall.*
+---
+SITUATION hub-scene at hub
+*The hub is a knot of silk and rock hung in the middle of the air. Lines go out of it on every side, tight as harp-strings, and the wind plays them.*
+---
+SITUATION south-scene at south_edge
+*The south lip, close to. A beard of grey silk hangs from a post, slack, and from here the north lip is a row of small chimneys.*
+---
+SITUATION south-shed-scene at south_shed
+*A post, a winch and a hut. The cable comes in over the edge, singing.*
+---
+SITUATION hesper-scene at hesper_kitchen
+*A kitchen with a door-post notched all the way up, thick as a hand, and a table with a woman at it in her boots.*
+---
+SITUATION farm-scene at farm_kitchen
+*A big kitchen with a fire too high for the day, a pan on every hook, and a bed brought down from upstairs.*
+---
+THING wind: the wind in the Cleave, at edge is scenery
+CALM. The wind in the Cleave is a breath, and the silk hangs plumb.
+GUSTING. The wind comes up out of the Cleave in long shoves, and every line of silk in sight hums.
+---
+THING strand: the slack of the old bridge, on sag
+STILL. The slack hangs quiet.
+BUFFETED (dangerous). The slack bucks and sways under the gusts.
+Hurts with fall_hazard when buffeted then buffeted.
+---
+EVENT gusts_rise when state(wind, calm) and hour(clock) >= 11 and hour(clock) < 17 and dice(clock) <= 55
+(wind is gusting)
+---
+EVENT gusts_rise_night when state(wind, calm) and dice(clock) <= 4
+(wind is gusting)
+---
+EVENT gusts_fall when state(wind, gusting) and (hour(clock) >= 17 or hour(clock) < 11) and dice(clock) <= 35
+(wind is calm)
+---
+EVENT gusts_fall_day when state(wind, gusting) and dice(clock) <= 8
+(wind is calm)
+---
+EVENT strand_buffets when state(wind, gusting) and state(strand, still)
+(strand is buffeted)
+---
+EVENT strand_stills when state(wind, calm) and state(strand, buffeted)
+(strand is still)
