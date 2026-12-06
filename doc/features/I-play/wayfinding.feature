@@ -187,3 +187,11 @@ Feature: Wayfinding and bearings
     Spec: test/small/map-earned.test.ts
     In: a life begun
     Test: carries no map of the land, from any origin, calling or background
+
+  @OR-7961 @P1 @direction
+  Scenario: Internal spaces modelled by their topology
+    Wanted: The internal spaces of a site (a dungeon, a house, a hex's sites) modelled by clear connections the game
+      can explain, so that navigation, indication and the way back follow from the topology; it feeds the in-hex map
+      and compass (OR-7899) | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Instruments

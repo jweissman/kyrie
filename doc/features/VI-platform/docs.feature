@@ -37,3 +37,12 @@ Feature: Documentation and the register
       page's readings refreshed | the external review adopted by the lead, 6 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-7959 @P1 @direction
+  Scenario: The authoring trail taught story-first and scene-first
+    Wanted: A new author's first file is a scene script (people, what they say, what can be done, how it ends), with
+      Kyr the layer reached when a scene needs a rule; the trail rewritten in that order once the conversion is broad;
+      the guide becomes the reference, not the introduction; the exemplary code reflects how we want people to write |
+      the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Instruments

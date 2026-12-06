@@ -948,3 +948,12 @@ Feature: Authoring forms and their lint
     How: mend the raise's defects, then raise the rest in batches, each held by verify's reach line unchanged; the
       floor in test/small/adventures-raised rises with each batch
     When: M22-beta, Instruments
+
+  @OR-7960 @P1 @direction
+  Scenario: Places written by topology, coordinates derived
+    Wanted: An author writes what a place connects to, not where it sits on a grid: coordinates optional and derived
+      by a layout solver from the connectivity, which fails loudly on an impossible or absurd topology; explicit
+      coordinates kept for what truly needs them (a spatial puzzle, a map); the scaffold of bin/kyrie new writes no
+      coordinates | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
