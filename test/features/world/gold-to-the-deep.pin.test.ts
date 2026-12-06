@@ -3,6 +3,8 @@ import { GoldFollower } from '../../support/gold-follower';
 import type { Frame } from '../../../src/creation/protocol';
 import { QuantityExpeditions } from '../../../scripts/quantity/expeditions';
 import type { Choice } from '../../../src/presentation/choice-list';
+import type { EngineHost } from '../../../web/engine/engine-host';
+import { HexBoundary } from '../../../src/hex-boundary';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the deep (the owner's play of 28
 // November, afternoon, the third time that day: "I still feel like I'm wandering and can't find a dungeon"; OR-2036,
@@ -25,7 +27,7 @@ describe('World › Gold to the deep', () => {
     // And at every frame of the way, no row opens the map before one is found (OR-7814: Unmapped).
     const breaches: string[] = [];
     for (const origin of offered) {
-      const each = (f: Frame) => { breaches.push(...Unmapped.at('s0', origin, f)); };
+      const each = (f: Frame, host: EngineHost) => { breaches.push(...Unmapped.at('s0', origin, f, host)); };
       walked.push(await GoldFollower.walk('s0', origin, GoldFollower.most, each));
     }
     expect(walked.filter(w => !w.reached || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`))
@@ -44,7 +46,12 @@ describe('World › Gold to the deep, on the coast', () => {
     const offered = await GoldFollower.offered(seed);
     expect(offered.length).toBeGreaterThanOrEqual(4);
     const walked = [];
-    for (const origin of offered) { walked.push(await GoldFollower.walk(seed, origin)); }
+    const breaches: string[] = [];
+    for (const origin of offered) {
+      walked.push(await GoldFollower.walk(seed, origin, GoldFollower.most,
+        (f, host) => { breaches.push(...Unmapped.at(seed, origin, f, host)); }));
+    }
+    expect(breaches).toEqual([]);
     // In the deep: on its stair, or inside it by its second door (the lost sister's way in).
     const inside = (w: Awaited<ReturnType<typeof GoldFollower.walk>>) => w.reached
       || (w.acts <= 12 && /^\d+\. .*: (Into|Down to) /m.test(w.log.join('\n')));
@@ -65,8 +72,12 @@ describe('World › Gold to the deep, on the coast', () => {
 // world each, three minutes on CI, are retired for that census: what had earned the map at an opening was the gear
 // a life began with.) That a dead man's map marks a door in the woods, not the land, and that no level draws the
 // map, are test/small/map-earned's and surfaces-earned's, on a fragment.
+// And the world map off (the owner's play of 6 December, R1: "the world map layer should be considered disabled until
+// everything is in a single hex"; OR-7895, OR-7896): it is earned nowhere, on any seed of the pool, and no aim held
+// nor any row drawn in gold leads out of the hex the life began in (a wanderer had been led ten legs off to the
+// Cloudtower, a tower whose door he could not reach).
 class Unmapped {
-  static readonly reference = new Set(['s0', 's1']);
+  private static readonly homes = new WeakMap<EngineHost, string | undefined>();
   static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...Unmapped.flat(c.children ?? [])]); }
   static offered(f: Frame): Choice[] {
     const r = f.question?.resting;
@@ -74,10 +85,29 @@ class Unmapped {
       ...r?.scene.subjects.flatMap(x => x.choices) ?? [], ...GoldFollower.rows(f).map(x => x.row)]);
   }
   static opens(c: Choice): boolean { return /^view:map(:|$)/.test(c.command ?? '') || c.id === 'view:map'; }
-  // What breaches it at one frame: the map earned in the reference country, a row that opens it before it is earned.
-  static at(seed: string, origin: string, f: Frame): string[] {
-    const earned = !!f.screen.surfaces?.includes('the_map');
-    if (earned) { return Unmapped.reference.has(seed) ? [`${seed} ${origin}: the map earned`] : []; }
-    return Unmapped.offered(f).filter(Unmapped.opens).map(c => `${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
+  // What breaches it at one frame: the map earned, a row that opens it, a way or an aim out of the first hex.
+  static at(seed: string, origin: string, f: Frame, host: EngineHost): string[] {
+    const earned = f.screen.surfaces?.includes('the_map') ? [`${seed} ${origin}: the map earned`] : [];
+    const opens = Unmapped.offered(f).filter(Unmapped.opens)
+      .map(c => `${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
+    return [...earned, ...opens, ...Unmapped.out(seed, origin, f, host)];
+  }
+  // What leads out of the life's first hex: an aim held whose places all lie in another, a gold row going to one.
+  private static out(seed: string, origin: string, f: Frame, host: EngineHost): string[] {
+    const module = host.played?.campaign.module;
+    if (!module) { return []; }
+    const hex = (id: string) => { const h = HexBoundary.hex(module, id); return h?.includes(':road:') ? undefined : h; };
+    if (!Unmapped.homes.has(host)) { Unmapped.homes.set(host, hex(f.screen.place.id)); }
+    const home = Unmapped.homes.get(host);
+    if (!home) { return []; }
+    const away = (ids: string[]) => {
+      const hs = ids.map(hex).filter(Boolean);
+      return hs.length > 0 && !hs.includes(home);
+    };
+    const aims = (f.screen.aims ?? []).filter(a => away(a.places ?? [])).map(a => `${seed} ${origin}: aim ${a.id}`);
+    const to = (c?: string) => /^travel:(\w+)$/.exec(c ?? '')?.[1] ?? /^go\(\w+,(\w+)\)$/.exec(c ?? '')?.[1];
+    const gold = GoldFollower.rows(f).filter(x => x.tone === 'gold' && !!to(x.row.command) && away([to(x.row.command)!]))
+      .map(x => `${seed} ${origin} at ${f.screen.place.name}: gold ${x.row.label}`);
+    return [...aims, ...gold];
   }
 }

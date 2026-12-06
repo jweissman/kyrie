@@ -17,6 +17,12 @@ export class HexBoundary {
   // walked every ancestry again, twice for a crossing: OR-145).
   private static readonly hexes = new WeakMap<Module, Map<string, string | undefined>>();
   private static readonly cells = new WeakMap<Module, Map<string, number | undefined>>();
+  // The hex the company stands in, none where it stands on a road between or on no land drawn.
+  static home(module: Module, world: { one(name: string, ...args: string[]): string | undefined },
+    company: string | undefined): string | undefined {
+    const here = company ? world.one('at', company) : undefined, hex = here ? this.hex(module, here) : undefined;
+    return hex && !hex.includes(':road:') ? hex : undefined;
+  }
   static hex(module: Module, id: string): string | undefined {
     return this.once(this.hexes, module, id, () => this.read(module, id));
   }

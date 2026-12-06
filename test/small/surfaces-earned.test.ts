@@ -48,13 +48,14 @@ describe('surfaces earned', () => {
       backgroundId: 'soldier', perk: 'haggler' }] });
     expect(t.screen.surfaces).toEqual(['lens_talk']);
   });
-  it('earns the map once a map of the land is carried, and keeps it', async () => {
+  // The world map off (OR-7895): a map of the land carried earns nothing.
+  it('earns no map while the world map is off, a map of the land carried', async () => {
     const t = await Tiny.start(`${rooms} Item atlas "a map of the district" is map at yard.`, { party: [{ name: 'Wenna',
       raceId: 'human', classId: 'warrior', level: 1, backgroundId: 'soldier' }] });
     expect(t.screen.surfaces).toEqual([]);
     const take = t.campaign.offered().find(o => /atlas/.test(o.id) && /take|pick/i.test(o.schema ?? o.id))!;
     await t.perform(take.id);
-    expect(t.screen.surfaces).toEqual(['the_map']);
+    expect(t.screen.surfaces).toEqual([]);
   });
   it('earns the journal with a scribe among the company', async () => {
     const t = await Tiny.start(rooms, { party: [{ name: 'Odo', raceId: 'human', classId: 'mage', level: 1,
@@ -81,7 +82,9 @@ describe('surfaces earned', () => {
     expect(CreatureFacts.saved(t.world, actors, store)).toBe('same');
   });
   it('shows every surface in a world that keeps no earning', () => {
-    expect(Earned.has(undefined, 'the_map')).toBe(true);
+    expect(Earned.has(undefined, 'lens_look')).toBe(true);
+    // But never the world map while it is off (OR-7895).
+    expect(Earned.has(undefined, 'the_map')).toBe(false);
     expect(Earned.has([], 'lens_look')).toBe(false);
   });
 });
@@ -92,7 +95,7 @@ describe('the terminal\'s keys, by what is earned', () => {
       ...surfaces ? { surfaces } : {} }).keys ?? {}).sort().join('');
     expect(keys([])).toBe('acos');
     expect(keys([...Earned.lenses])).toBe('acglostw');
-    expect(keys()).toBe('acglmostw');
+    expect(keys()).toBe('acglostw');
   });
   // With the engine's rail (OR-1880), the compass's G from the start, and the lenses it holds.
   it('offers the compass from the start, and a lens as the rail holds it', () => {
@@ -112,10 +115,10 @@ describe('every surface, earned at once', () => {
     const host = new EngineHost(() => undefined);
     (host as unknown as { session: PlaySession }).session = t.session;
     const frame = await host.handle({ kind: 'earn' }) as Frame;
-    expect(frame.screen.surfaces).toEqual([...Earned.surfaces]);
+    expect(frame.screen.surfaces).toEqual(Earned.open());
     expect(frame.leaf.glance?.rail?.lenses).toEqual(['talk', 'look', 'wait', 'search']);
     expect(Oracle.text(await host.handle({ kind: 'about' }) as OracleReport))
-      .toContain(`earned ${Earned.surfaces.join(', ')} · ?earned earns every one`);
+      .toContain(`earned ${Earned.open().join(', ')} · ?earned earns every one`);
     expect(Oracle.text({ build: { commit: 'c', stamp: 's' }, save: { checkpoint: 1, kept: 2 }, surfaces: [] }))
       .toContain('earned (nothing yet)');
   });
@@ -129,6 +132,7 @@ describe('the Book, by what is earned', () => {
     expect(Act.pages(app(['the_journal']))).toEqual(['company', 'journal', 'story']);
     expect(ReaderApp.earned('journal', { surfaces: [] } as never)).toBe('company');
     expect(ReaderApp.earned('map', { surfaces: [] } as never)).toBeUndefined();
-    expect(ReaderApp.earned('map', { surfaces: ['the_map'] } as never)).toBe('map');
+    // Nor once a map is somehow among them, while the world map is off (OR-7895).
+    expect(ReaderApp.earned('map', { surfaces: ['the_map'] } as never)).toBeUndefined();
   });
 });

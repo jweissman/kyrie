@@ -241,6 +241,17 @@
         "craft": "⚒"
       }
     },
+    "row_signs": {
+      "about": "A row's sign beside its words (RowSign, the owner, 6 December): a cross for a healing, a moon for a night's rest. Neutral ink, never a tone.",
+      "paths": {
+        "sign_heal": "M20 10h8v10h10v8H28v10h-8V28H10v-8h10z",
+        "sign_rest": "M30 8a16 16 0 1 0 10 26a13 13 0 1 1-10-26z"
+      },
+      "text": {
+        "sign_heal": "✚",
+        "sign_rest": "☾"
+      }
+    },
     "figures": {
       "about": "Those met who have no likeness and no people of their own drawn: an animal by a paw, anyone else by a hooded head and shoulders.",
       "paths": {

@@ -158,7 +158,8 @@ export class Origins {
   // ... you could visit a surveyor"): its town's surveyor's stair is in plain sight, said where it begins, so that
   // its first step is within the hex, to the map that reaches the rest (MapEarned). Not for a life that carries a map.
   private static surveyed(o: OriginManifest, bound: Bound, region: Region): string[] {
-    if (ReferenceSettlement.of(region) || o.gear?.some(g => Earned.maps.has(g))) { return []; }
+    // None while the world map is off (Earned.worldMap, OR-7895): no surveyor sells a map.
+    if (!Earned.worldMap || ReferenceSettlement.of(region) || o.gear?.some(g => Earned.maps.has(g))) { return []; }
     const place = bound.start.place;
     const s = region.settlements.find(x => x.id === bound.start.approach?.settlement || place === x.id
       || place.startsWith(`${x.id}_`));

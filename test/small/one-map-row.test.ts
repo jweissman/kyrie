@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { Earned } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
@@ -39,6 +40,9 @@ const rows = async (aim?: string, earned = true) => {
 };
 
 describe('the map', () => {
+  // The dormant world map's own mechanics, the map turned on for them alone (off under compactification: OR-7895).
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   // Hidden while compactification holds (the owner, 26 November; OR-1242): no row opens it, and the aim's gold across
   // the hex leads nowhere rather than to the map, until the map is earned (bought, copied or drawn: MapEarned).
   it('is opened by no row before it is earned, the aim\'s way across included', async () => {

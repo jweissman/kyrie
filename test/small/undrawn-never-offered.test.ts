@@ -35,13 +35,15 @@ const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: 
 const start = async (coin = 8) => {
   const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
   t.journey.coin(coin);
-  await t.session.leg('follow:t__mound');
   return t.look();
 };
 const undrawn = (t: Tiny) => t.glance.acts.filter(a => DoableJourneys.undrawn(t.screen, a));
-const gold = (t: Tiny) => t.glance.acts.find(a => a.continues);
+// The world map off (the owner's play of 6 December, R1: "there shouldn't be many POIs at all outside the first hex
+// due to compactification, and the world map layer should be considered disabled until everything is in a single
+// hex"; OR-7895, OR-7896): an aim whose places all lie across the hex is not held at all, so nothing leads toward it,
+// in gold or otherwise, and no surveyor sells the map that would; a way across is still drawn by no client.
 describe('a row no client draws', () => {
-  it('is never among the four with no map carried, and a walker that takes it fails', async () => {
+  it('is never among the four, and a walker that takes it fails', async () => {
     const t = await start();
     expect(t.screen.exits.some(e => e.crosses)).toBe(true);
     expect(undrawn(t)).toEqual([]);
@@ -49,31 +51,14 @@ describe('a row no client draws', () => {
     expect(() => Walked.drawn(t.screen, across)).toThrow(/no client draws/);
     expect(() => Walked.drawn(t.screen, 'travel:t__barrow')).toThrow(/no client draws/);
   });
-  it('leads, in its stead, to the map where it is earned, and the map bought there', async () => {
+  it('holds no aim across the hex, and leads nowhere for it: not to the map, which no one sells', async () => {
     const t = await start();
-    // From the fen, back into the town to the one who draws maps; there, the talk with them, for the map.
-    expect(gold(t)?.command).toBe('go(t__green_out,t__green)');
-    await t.perform(gold(t)!.command!);
-    expect(undrawn(t)).toEqual([]);
-    expect(gold(t)).toMatchObject({ subject: 't__kell', for: 'buy_survey(t__kell)' });
+    expect((t.screen.aims ?? []).map(a => a.id)).toEqual([]);
+    expect(() => t.follow('mound')).toThrow(/No aim t__mound is held/);
+    expect(t.glance.acts.filter(a => a.continues)).toEqual([]);
     expect(t.glance.need ?? []).not.toContain(AimContinuity.unmapped);
-    await t.perform('buy_survey(t__kell)');
-    expect(t.screen.surfaces).toContain('the_map');
-  });
-  // Never toward one the company cannot pay (the census's gold walk, three coin to the map's five, had gone up the
-  // surveyor's stair and down again, turn after turn): what stands is said.
-  it('leads to no surveyor the company cannot pay, and says why it goes no further', async () => {
-    const t = await start(3);
-    expect(gold(t)).toBeUndefined();
-    expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: AimContinuity.unmapped });
-  });
-  it('leads in gold to the map once the map is carried', async () => {
-    const t = await start();
     await t.perform('go(t__green_out,t__green)');
-    await t.perform('buy_survey(t__kell)');
-    await t.perform('go(t__green_out,t__t1)');
-    const led = Doable.flat(Doable.of(t.glance, t.screen)).filter(r => /^view:map:/.test(r.does ?? ''));
-    expect(led.map(r => r.does)).toEqual(['view:map:t__barrow']);
-    expect(led[0]!.witnesses.some(w => w.aspects.includes('undertaking'))).toBe(true);
+    expect(t.glance.acts.filter(a => /buy_survey/.test(a.command ?? '') || a.for?.startsWith('buy_survey'))).toEqual([]);
+    expect(Doable.flat(Doable.of(t.glance, t.screen)).filter(r => /^view:map/.test(r.does ?? ''))).toEqual([]);
   });
 });

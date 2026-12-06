@@ -464,3 +464,21 @@ Feature: Incremental computation
     In: a receipt's timings
     Test: say where a page's request went, its frame and the game kept charged to it, and add up to no more
     Sources: the architecture review of 1 December (timings on the receipt)
+
+  @OR-7897 @P1 @requirement
+  Scenario: The 22.6 s decision of the owner's 6 December play found and held under the decision target
+    Wanted: A decision of 22,646 ms (the crystal ball's slowest, page ff8bb712, seed pufopude, Leofric the warrior
+      wanderer at turn 63): the map's journey to the Cloudtower and the acts there. Not reproduced headless on hex-1210:
+      the route replayed on the EngineHost (the map earned, the tower known, travel from the green to region__w1
+      after a plan) took 0.7 to 1.8 s, the frontier's preparation behind it 1.3 s, the acts at the tower under 0.1 s.
+      The page's decision timer (EngineGuard) also counts the wait on the frontier's take-up (EngineTakeUp.yieldTo, a
+      neighbouring country's module installed): the likeliest cause. The companion's field_spell that ended the record
+      was not replayed (no record of the life was kept). Under the world map off no journey across the hex is
+      reachable. Find the act from the next such record and hold it under Beta's targets
+    Status: open (10 Dec, hex-1210: measured, not reproduced; filed as wanted, since planning.json's slice is the
+      lead's to extend)
+    How: keep the life's record (Oracle.record) with the crystal ball; replay it by semantic id on the EngineHost
+      with the frontier's take-up timed apart (EngineTakeUp), and a guard on the decision's p95 in the quality gate
+    Sources: the owner's play, 6 December
+    When: M22-beta, Instruments
+

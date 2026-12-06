@@ -2,7 +2,7 @@ import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow,
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
 import { Counted } from '../counted'; import { OutOf } from './out-of';
 import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
-import type { Mark } from './glance-types';
+import { RowSign, type Sign } from './row-sign'; import type { Mark } from './glance-types';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
@@ -44,7 +44,8 @@ export interface Choice {
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
   // And its price, the act's (Act.price), never its words'; in a trade, how many are left, how it compares, dear, a
   // sale's (TradeQuestion).
-  emblem?: string; priced?: { coin: number; left?: number; versus?: string; dear?: true; fetches?: true };
+  // sign: a cross for a healing, a moon for a night's rest (RowSign), a render hint in ink, never a tone.
+  emblem?: string; sign?: Sign; priced?: { coin: number; left?: number; versus?: string; dear?: true; fetches?: true };
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {
@@ -322,7 +323,7 @@ export class ChoiceList {
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
       ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
-      ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
+      ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {}, ...RowSign.field(a.command) };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,
   // 16 and 18 November): every act is done at one press, and what one spends is said on its row before it is chosen,

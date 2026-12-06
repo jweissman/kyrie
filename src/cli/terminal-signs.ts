@@ -1,6 +1,7 @@
 import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { Signs } from '../presentation/signs';
 import { Grave } from '../presentation/grave';
+import { RowSign, type Sign } from '../presentation/row-sign';
 import type { Glance } from '../presentation/glance-types';
 import type { Screen } from '../presentation/screen-types';
 import type { Leaf } from '../presentation/fold';
@@ -17,8 +18,9 @@ import type { WayNode } from '../frame/place-ways';
 // shown, note: the choice's words and its note as the page draws them (ChoiceList: a price said beside the act, not run
 // into its words).
 // bearing: a way's bearing in a site said in a word (Signs.bearing: "unexplored", "back").
+// sign: a cross for a healing, a moon for a night's rest (RowSign), drawn before its words.
 export interface Signed { tags?: string[]; perceived?: { said?: string; leaves: Leaf[] }; idle?: true;
-  asks?: string; shown?: string; note?: string; bearing?: string }
+  asks?: string; shown?: string; note?: string; bearing?: string; sign?: Sign }
 export class TerminalSigns {
   private readonly choices: Map<string, Choice>;
   private readonly idle: Set<string>;
@@ -52,11 +54,17 @@ export class TerminalSigns {
       ...perceived ? { perceived } : {}, ...(way ? way.idle : this.idle.has(to)) ? { idle: true as const } : {},
       ...asks ? { asks } : {},
       ...c && (c.alone || this.whole.has(id)) ? { shown: c.alone || c.label } : {},
-      ...c?.note ? { note: c.note } : {}, ...this.bearing(id) };
+      ...c?.note ? { note: c.note } : {}, ...this.bearing(id), ...RowSign.field(id) };
   }
   // Where a choice goes: its way's destination, or the place it sets out for.
   private static to(screen: Screen, id: string): string {
     return screen.exits.find(e => e.acts.some(a => a.command === id))?.destination.id ?? id.replace(/^travel:/, '');
+  }
+  // A row's sign as a character: the emblem's own in unicode, else a plain one (KYRIE_ASCII, a locale without it).
+  static sign(sign: Sign | undefined, unicode: boolean): string {
+    if (!sign) { return ''; }
+    const drawn = Signs.emblem(`sign_${sign}`) ?? (sign === 'heal' ? '✚' : '☾');
+    return unicode ? `${drawn} ` : sign === 'heal' ? '+ ' : 'z ';
   }
   private static leaves(c: Choice): Choice[] {
     return c.children?.length ? c.children.flatMap(k => this.leaves(k)) : c.command ? [c] : [];

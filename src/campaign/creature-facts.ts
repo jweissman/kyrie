@@ -212,8 +212,11 @@ export class CreatureFacts {
     if (!has.has('earned') || !actor.player) { return []; }
     const mapped = members.some(c => (c.state.inventory ?? []).some(i => Earned.maps.has(i.definition)));
     const level = Math.max(0, ...members.map(c => c.base.level)), perks = members.flatMap(c => c.traits ?? []);
-    return Earned.now(world, actor.id, { learning: this.done(members).has('learning'), mapped, level, perks })
-      .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', actor.id, s) }));
+    const sold = Earned.worldMap && world.module.relations.some(r => r.name === 'mapsSold')
+      ? [{ kind: 'assert' as const, call: ModuleWriter.call('mapsSold') }] : [];
+    const learning = this.done(members).has('learning');
+    return [...sold, ...Earned.now(world, actor.id, { learning, mapped, level, perks })
+      .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', actor.id, s) }))];
   }
   // Who of the player's company is a companion: everyone but the one who plays (the first); one who has left is not.
   private static companions(world: World, members: Creature[], scope: Scope): Change[] {

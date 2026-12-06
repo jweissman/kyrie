@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { Earned } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { KnownWays } from '../../src/presentation/known-ways';
@@ -55,6 +56,9 @@ const plan = (t: Tiny) => Itineraries.plan(t.campaign, 't__barrow')!;
 const stops = (t: Tiny) => plan(t).legs.map(l => l.to);
 
 describe('one way-finder', () => {
+  // The dormant world map's own mechanics, the map turned on for them alone (off under compactification: OR-7895).
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   it('lays the gold\'s way, the journey\'s legs and the map\'s way over the same places', async () => {
     const t = (await land(20)).follow('barrow');
     // The road is the quicker (40 minutes for five stretches' 160), and is taken.

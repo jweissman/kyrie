@@ -10,6 +10,8 @@ import { Stories } from './stories';
 import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
+import { HexBoundary } from '../hex-boundary';
+import { Earned } from 'kyr-lang';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -31,9 +33,19 @@ export class Undertakings {
     if (kept?.of === of) { return [...kept.held]; }
     // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
     const own = ContestedOpening.installed(campaign)?.id;
-    const held = of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when));
+    const home = Earned.worldMap ? undefined : HexBoundary.home(campaign.module, w, campaign.playerActor);
+    const held = of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when)
+      && this.within(campaign, o, home));
     this.holding.set(w, { of, held });
     return [...held];
+  }
+  // Under compactification (the world map off, Earned.worldMap: the owner, 6 December, R1) the company's hex, where
+  // the land is drawn in hexes: an aim whose places all lie in another hex is not held at all, since no way to it is
+  // drawn or led (the Cloudtower's aim had led a wanderer ten legs off to a tower whose door he could not reach).
+  private static within(campaign: Campaign, o: Objective, home: string | undefined): boolean {
+    if (!home) { return true; }
+    const hexes = this.places(campaign, o).map(p => HexBoundary.hex(campaign.module, p)).filter(h => !!h);
+    return !hexes.length || hexes.some(h => h === home || h!.includes(':road:'));
   }
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
   static chapter(campaign: Campaign, perceptions: Parameters<typeof Chapters.opened>[1]) {

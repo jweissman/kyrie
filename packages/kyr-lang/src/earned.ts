@@ -29,6 +29,12 @@ export class Earned {
   // The end of act I (the owner, 26 November: act II, "level 4-6 at least"): every lens once any of the company
   // reaches it.
   static readonly act = 4;
+  // The world map's one switch (the owner's playtest of 6 December, R1: "the world map layer should be considered
+  // disabled until everything is in a single hex"): under compactification it is off, and nothing earns the map (a
+  // map found, bought, copied, a level, an origin), no surface lists it, and the map's acts are never asked
+  // (belongings.kyr's buy_survey and copy_map need mapsSold, asserted only while it is on: CreatureFacts). Only a spec
+  // of the dormant map layer's own mechanics turns it on, for its own run (test/small/charted-journey).
+  static worldMap = false;
   // The lens a perk grants (data/catalog/traits.json's perks, by the Atlas's tones: OR-1243, OR-1880): the blue keen
   // eye the look lens and the search, the green haggler's the people it trades with.
   static readonly perks: Readonly<Record<string, readonly Lens[]>> = { keen_eyed: ['lens_look', 'lens_search'],
@@ -39,7 +45,8 @@ export class Earned {
       : Earned.lenses.filter(l => (at.perks ?? []).some(p => Earned.perks[p]?.includes(l)));
     // The map of the land only by a map in hand (found, bought or copied), never by a level: the second of December's
     // third-level map is withdrawn under compactification (the owner, 5 December; OR-7814).
-    return [...lenses, ...at.mapped ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
+    const mapped = at.mapped && Earned.worldMap;
+    return [...lenses, ...mapped ? ['the_map' as const] : [], ...at.learning ? ['the_journal' as const] : [],
       ...Earned.library(world, company) ? ['the_encyclopedia' as const] : [],
       ...(at.level ?? 0) >= Earned.act ? ['the_figures' as const] : []];
   }
@@ -54,22 +61,28 @@ export class Earned {
   }
   // What the company has earned, as the world keeps it; every surface where the world keeps no earning.
   static of(world: World, company: string | undefined): Surface[] {
-    if (!company || !world.module.relations.some(r => r.name === 'earned')) { return [...Earned.surfaces]; }
+    if (!company || !world.module.relations.some(r => r.name === 'earned')) { return Earned.open(); }
     const held = new Set(world.related('earned', company).map(r => r.args[1]!));
-    return Earned.surfaces.filter(s => held.has(s));
+    return Earned.open().filter(s => held.has(s));
+  }
+  // Every surface the switches leave open: the world map only while it is on.
+  static open(): Surface[] {
+    return Earned.surfaces.filter(s => s !== 'the_map' || Earned.worldMap);
   }
   // Every surface asserted earned at once (the oracle's, and a spec's earned stage: never play's own writer); nothing
   // where the world keeps no earning.
   static every(world: World, company: string | undefined): World {
     if (!company || !world.module.relations.some(r => r.name === 'earned')) { return world; }
-    return world.apply(Earned.surfaces.filter(s => !world.holds(World.key(ModuleWriter.call('earned', company, s))))
+    return world.apply(Earned.open().filter(s => !world.holds(World.key(ModuleWriter.call('earned', company, s))))
       .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', company, s) })));
   }
   // The same, written into a game in play (the engine host's earn).
   static grant(game?: { world: World; playerActor?: string; commitWorld(world: World): void }) {
     if (game) { game.commitWorld(Earned.every(game.world, game.playerActor)); }
   }
+  // The world map is had nowhere while it is off, a world that keeps no earning included.
   static has(surfaces: readonly Surface[] | undefined, surface: Surface): boolean {
+    if (surface === 'the_map' && !Earned.worldMap) { return false; }
     return !surfaces || surfaces.includes(surface);
   }
 }

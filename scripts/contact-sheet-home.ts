@@ -13,7 +13,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // and the loft's page as it is drawn: the shelf (a find set on it), the chest, the night in one's own bed.
 //   bun scripts/contact-sheets.ts --walks home --sizes 1280x800,390x844
 export class SheetHome {
-  private static kept?: Promise<string>;
+  private static kept?: Promise<string>; private static healed?: Promise<string>;
   static async walk(run: SheetRun): Promise<void> {
     const text = await (SheetHome.kept ??= SheetHome.save());
     const { page, driver: d } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '',
@@ -26,7 +26,42 @@ export class SheetHome {
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
       await d.settle();
     });
+    // The rows of rest and of healing, each with its sign (the owner, 6 December, R2; OR-7898): the night in one's own
+    // bed under the moon, above; the town's healer's care under the cross, where she is.
+    const healer = await (SheetHome.healed ??= SheetHome.healer());
+    await cam.step('healer', 'The healer, her care marked with the cross', async () => {
+      await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(healer)})`);
+      await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+      await d.settle();
+    });
+    await cam.step('healer-talk', 'Talking with the healer: her care under the cross', async () => {
+      await page.locator('.choice-row', { hasText: /^Talk to / }).first().click();
+      await d.settle();
+    });
+    await cam.step('healer-care', 'What she offers: her care under the cross', async () => {
+      await page.locator('.choice-row', { hasText: /^Something else/ }).first().click();
+      await d.settle();
+      await page.locator('.choice-row', { hasText: /^Trade/ }).first().click();
+      await d.settle();
+    });
     await page.close();
+  }
+  // A new life in s0 standing where the town's healer offers her care, hurt.
+  private static async healer(): Promise<string> {
+    const host = new EngineHost(() => undefined);
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', opening: 'none',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    const held = host as unknown as { session: PlaySession }, w = held.session.campaign.world;
+    const care = new Set(w.related('serviceOf').filter(r => r.args[1] === 'healing').map(r => r.args[0]!));
+    const who = w.related('offers').find(r => care.has(r.args[1]!))?.args[0];
+    const at = who && w.one('at', who);
+    if (!at) { throw new Error('no healer in s0'); }
+    const kept = held.session.checkpoint(), save = kept.save;
+    const world = new World(save.module, save.state.world).apply([{ kind: 'assert',
+      call: ModuleWriter.call('at', 'party', at) }]);
+    save.state.world = world.snapshot;
+    held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
+    return await host.handle({ kind: 'checkpoint' }) as string;
   }
   // The save: a new life in s0, put up in the reference town's loft, bought.
   private static async save(): Promise<string> {

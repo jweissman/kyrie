@@ -4,6 +4,7 @@ import { Foundings } from './founding';
 import { RegionKey } from './region-key';
 import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
+import { Earned } from 'kyr-lang';
 import type { Region, Settlement } from './region-writer';
 
 // The one who draws the maps of the country, in a town (the owner, 2 December: "openings stay in the hex ... you could
@@ -32,7 +33,9 @@ export class Surveyors {
     return { ...ids, name, as, heart, home: s.name };
   }
   // The reference game's first town: the loft, and the map pinned up in Trader 2's house that leads to it.
+  // Neither is placed while the world map is off (Earned.worldMap, the owner, 6 December): they would sell nothing.
   static sought(region: Region, s: Settlement): string[] {
+    if (!Earned.worldMap) { return []; }
     const t = s.id, values = this.values(region, s, { loft: `${t}_survey`, who: `${t}_surveyor`,
       known: `${t}_surveyor_known`, green: `${t}_green`, within: ` within ${t}` });
     return KyrTemplates.declared([...this.section('surveyor_loft'), ...this.section('surveyor_sought')],
@@ -41,6 +44,7 @@ export class Surveyors {
   // A life's origin module, in the town it begins in: the loft (its ids the module's own, within the town; the town
   // and its heart imported) and the surveyor known from the first, said where it begins.
   static told(region: Region, s: Settlement): string[] {
+    if (!Earned.worldMap) { return []; }
     const values = this.values(region, s, { loft: 'survey', who: 'mapmaker', known: '',
       green: 'surveygreen', within: ' within surveytown' });
     return KyrTemplates.declared([...this.section('surveyor_imported'), ...this.section('surveyor_loft'),

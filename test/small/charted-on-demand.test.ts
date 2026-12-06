@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { Earned } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Itineraries } from '../../src/presentation/itinerary';
@@ -75,6 +76,9 @@ const out = async (world: string) => {
 };
 
 describe('the map\'s journeys, planned on demand', () => {
+  // The dormant world map's own mechanics, the map turned on for them alone (off under compactification: OR-7895).
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   it('are planned for no ordinary turn, and charted are what a fresh plan to each lays', async () => {
     // The way out of town taken by the session itself, not by the page's harness, which charts its screen as the page's
     // frame is (Tiny): the turn after it is an ordinary one.

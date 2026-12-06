@@ -1,4 +1,5 @@
 import type { Choice } from '../presentation/choice-list';
+import { RowSign } from '../presentation/row-sign';
 import { Attending, type Talk } from '../presentation/attending';
 import { SceneModel } from '../presentation/scene';
 import { TalkFocus } from '../presentation/talk-focus';
@@ -155,7 +156,7 @@ export class TalkQuestion {
     });
     const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
-    return { ...out, ...traded ? { page: traded.page } : {}, rows,
+    return { ...out, ...traded ? { page: traded.page } : {}, rows: rows.map(c => RowSign.on(c)),
       marks: this.marks(rows, replies, { services: counted, hidden,
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
   }

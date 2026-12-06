@@ -75,7 +75,8 @@ export class ChoiceRow {
     const repeat = Presses.again(draw.app.state.frame?.repeat, choice.command)?.press.take;
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      <ChoiceRow.Parts {...parts} {...repeat ? { aside: repeat } : {}} glyph={parts.glyph ?? choice.emblem}
+      <ChoiceRow.Parts {...parts} {...repeat ? { aside: repeat } : {}}
+        glyph={parts.glyph ?? choice.emblem ?? (choice.sign && `sign_${choice.sign}`)}
         {...drawn !== undefined ? { number: drawn } : {}} /></Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Earned, ModuleWriter } from 'kyr-lang';
+import { Earned } from 'kyr-lang';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Items } from '../../src/campaign/items';
 import type { CreatureStore } from '../../src/creature-store';
@@ -25,27 +25,29 @@ const town = `
 const warrior = (level: number) => ({ party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level,
   backgroundId: 'soldier' }] });
 const maps = (t: Tiny) => t.screen.items.filter(i => i.kind === 'map').length;
-const gold = (t: Tiny) => t.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
 const earned = (t: Tiny) => t.world.related('earned', 'party').some(r => r.args[1] === 'the_map');
 const act = (t: Tiny, schema: RegExp) => PlayerView.choices(t.campaign).find(r => schema.test(r.choice.id))?.choice.id;
+// The world map off (the owner's play of 6 December, R1: "the world map layer should be considered disabled until
+// everything is in a single hex"; OR-7895): no surveyor sells a map of the land, none is copied out at a library,
+// and a map of the land carried earns nothing (Earned.worldMap).
 describe('the map of the land', () => {
-  it('is bought of one who draws them, for five coin, once', async () => {
+  it('is bought of no one who draws them, and copied out at no library, while the world map is off', async () => {
+    expect(Earned.worldMap).toBe(false);
     const t = await start(town, warrior(1));
     t.journey.coin(8);
     await t.perform('go(t__stair,t__loft)');
-    const buy = act(t, /^buy_survey\(/);
-    expect(buy).toBe('buy_survey(t__osbert)');
-    await t.perform(buy!);
-    expect({ maps: maps(t), earned: earned(t), gold: gold(t) }).toEqual({ maps: 1, earned: true, gold: 3 });
     expect(act(t, /^buy_survey\(/)).toBeUndefined();
-  });
-  it('is copied out where books are kept, once', async () => {
-    const t = await start(town, warrior(1));
-    expect(act(t, /^copy_map\(/)).toBeUndefined();
+    await t.perform('go(t__stair,t__green)');
     await t.perform('go(t__door,t__books)');
-    await t.perform(act(t, /^copy_map\(/)!);
-    expect({ maps: maps(t), earned: earned(t) }).toEqual({ maps: 1, earned: true });
     expect(act(t, /^copy_map\(/)).toBeUndefined();
+    expect(earned(t)).toBe(false);
+  });
+  it('is not earned by a map of the land carried', async () => {
+    const t = await start(town, warrior(1));
+    Items.take((t.campaign as unknown as { creatures: CreatureStore }).creatures, 't__party_1',
+      { id: 'found_map', definition: 'map' });
+    await t.perform('wait');
+    expect(earned(t)).toBe(false);
   });
   // A dead man's map (the dice origin's gear) marks one door in the woods of the hex, not the land (OR-7814).
   it('is not earned by a dead man\'s map carried', async () => {

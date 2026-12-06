@@ -7,7 +7,7 @@ import { Surfaces } from '../presentation/surfaces';
 import { Earned, type Surface } from 'kyr-lang';
 import type { ActType } from '../presentation/offer';
 import type { Menu, Row } from './terminal-picker';
-import type { Signed } from './terminal-signs';
+import { TerminalSigns, type Signed } from './terminal-signs';
 import { TerminalMarks, type Marked } from './terminal-marks';
 
 // Which of the map's journeys an act is, by where the screen keeps it: a place known the way to, another place of the
@@ -86,7 +86,9 @@ export class TerminalMenus {
       ...signed.perceived?.said ? [signed.perceived.said] : [], ...signed.idle ? [Signs.idle] : []];
     const about = (c.look ?? []).map(l => Typography.plain(l));
     const icon = Signs.acts[c.journey ? 'journey' : c.type ?? 'other'];
-    return { id: c.id, label: Typography.plain(c.intent ?? signed.shown ?? c.name), ...mark ? { mark } : {}, signed,
+    const sign = TerminalSigns.sign(signed.sign, TerminalColour.unicode());
+    const label = sign + Typography.plain(c.intent ?? signed.shown ?? c.name);
+    return { id: c.id, label, ...mark ? { mark } : {}, signed,
       icon, ...words ? { kinds: words } : {},
       ...note.length ? { note: note.join(' · ') } : {}, about,
       ...signed.asks ? { ask: Typography.plain(signed.asks) } : {} };

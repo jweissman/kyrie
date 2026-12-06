@@ -1,4 +1,5 @@
 import type { Glance, Promoted } from '../presentation/glance-types';
+import { RowSign } from '../presentation/row-sign';
 import type { Screen } from '../presentation/screen-types';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
@@ -46,7 +47,9 @@ export class FourWords {
   static taken(at: FourAt, a: Promoted): Choice | undefined {
     const c = this.choice(at, a.choice) ?? at.menu.choices.find(m => !!a.command && m.command === a.command)
       ?? this.made(at, a.choice, a);
-    return c && this.acted(at, a, c);
+    // Its sign, a cross or a moon, by what it does (RowSign, OR-7898).
+    const acted = c && this.acted(at, a, c), sign = acted && (acted.sign ?? RowSign.of(acted.command ?? a.command));
+    return acted && sign && !acted.sign ? { ...acted, sign } : acted;
   }
   static acted(at: FourAt, a: Promoted, c: Choice): Choice {
     const { glance: g, screen } = at;

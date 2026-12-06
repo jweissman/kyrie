@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { Earned } from 'kyr-lang';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import type { Row } from '../../src/presentation/doable';
 import type { Witness } from '../../src/presentation/attest';
@@ -19,6 +20,9 @@ function row(id: string, does: string, led?: true, aim?: true): Row {
   return { id, label: id, does, witnesses: aim ? [gold] : [], ...led ? { led } : {} };
 }
 describe('a journey across the country', () => {
+  // The dormant world map's own mechanics, the map turned on for them alone (off under compactification: OR-7895).
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   it('led with, opens the map at where it goes, and is set out on from there', () => {
     const rows = DoableJourneys.mapped([row('travel:reedbridge', 'travel:reedbridge', true, true),
       row('exit:ford', 'travel:ford', true, true), row('travel:shrine', 'travel:shrine', true)], screen);

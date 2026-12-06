@@ -36,10 +36,10 @@ describe('the reference game\'s settlement', () => {
     const own = people.filter(p => !new RegExp(`^${t}_(wood_|ud|s\\d+_way)`).test(p));
     // And Morwen Ashlock at the fire, who deals Fog (the arcana's first table: OR-2582).
     // And the Company's hand at the fire, and the delver overdue below (the second expedition: TownReturn); and its
-    // old hand, away below until the first return, worth saving for (OR-5443). And the surveyor up the outside stair,
-    // found by asking after the map by the door, who sells the map of the land (the owner, 2 December; OR-7281).
+    // old hand, away below until the first return, worth saving for (OR-5443). No surveyor while the world map is off
+    // (OR-7895).
     expect(own.sort()).toEqual([`${t}_cohand`, `${t}_innkeeper`, `${t}_merchant`, `${t}_morwen`, `${t}_overdue`,
-      `${t}_priest`, `${t}_surveyor`, `${t}_traveller`, `${t}_veteran`]);
+      `${t}_priest`, `${t}_traveller`, `${t}_veteran`]);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t} `, 'gm'))].map(m => m[1]!);
     expect(places.sort()).toEqual([`${t}_green`, `${t}_room`, `${t}_shop`, `${t}_shrine`, `${t}_taproom`, `${t}_ud`].sort());
     // No chandlery, general store, Hall or hill, notice of troubles, nor a letter sent up.

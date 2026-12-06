@@ -37,6 +37,7 @@ export class ZxPlay {
       ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {},
       ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.spent ? { spent: true } : {},
+      ...c.sign ? { sign: c.sign } : {},
       ...said ? { say: ZxPages.plain(said) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }

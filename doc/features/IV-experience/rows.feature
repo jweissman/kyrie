@@ -811,3 +811,34 @@ Feature: Rows, lenses and the frame
     Status: closed (4 Dec, look-1204, by contact sheets encyclopedia/contents and books/encyclopedia): a head's mark
       and label one inline-flex row, centred; the parts' emblems 64 px, the four cards' 88 px (56 on a phone), more
       room under them
+
+  @OR-7898 @P1 @requirement
+  Scenario: marks a healer's care with the cross, a rest and a camp with the moon, and nothing else
+    Spec: test/small/row-sign.test.ts
+    In: a row's sign
+    Test: marks a healer's care with the cross, a rest and a camp with the moon, and nothing else
+    Sources: OR-7898 (closed 10 Dec, hex-1210: RowSign sets the sign on the act's row, a render hint the page and the
+      Spectrum draw as a glyph in ink and the terminal as ✚ or ☾, + or z without unicode; contact sheets home/loft and
+      home/healer-care at 1280 and 390), the owner's play of 6 December (R2), superseding "no icon beside an act" (15
+      November) for these two kinds only
+
+  Scenario: reads a spell of mending, a healing dose, and nothing of a ward
+    Spec: test/small/row-sign.test.ts
+    In: a row's sign
+    Test: reads a spell of mending, a healing dose, and nothing of a ward
+
+  Scenario: is drawn by the terminal as the emblem's character, or a plain one
+    Spec: test/small/row-sign.test.ts
+    In: a row's sign
+    Test: is drawn by the terminal as the emblem's character, or a plain one
+
+  @OR-7901 @P2 @requirement
+  Scenario: A rest offered in caves and covered places outside a town
+    Wanted: The owner's R2 (6 December): a clear way to rest for the night wherever it makes sense, a hostel, a cave,
+      a covered place. A rest is offered where a place is restful (the reference shrine, a few adventures' rooms), a
+      bed at an inn, a room kept, a camp in the open outside a settlement; a covered place outside a town (a cave, a
+      ruin's dry room) offers neither, so a company below has no rest until it comes back up
+    How: a rule of care.kyr that holds a covered room of a wild country or a site restful while nothing threatens there
+      (its rest interrupted when threatened, as now), weighed against the quantity gate's combat density and economy
+    When: M22-beta, Game
+

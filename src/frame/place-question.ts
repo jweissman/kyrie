@@ -1,4 +1,5 @@
 import type { Choice } from '../presentation/choice-list';
+import { RowSign } from '../presentation/row-sign';
 import type { Frame } from '../creation/protocol';
 import type { Offered } from '../presentation/offer';
 import type { LensAct, Lensed } from '../presentation/glance-types';
@@ -48,7 +49,9 @@ export class PlaceQuestion {
     PlaceAsked | undefined {
     // The row that asks for the rest stands among the four, not beside them (the owner, 1 December: "five menu
     // actions on one page, which violates the four"): the fourth of the four goes to the head of the rest for it.
-    const asked = this.greyed(frame, this.asked(frame, page, owed ? 1 : 0));
+    const greyed = this.greyed(frame, this.asked(frame, page, owed ? 1 : 0));
+    // Each row's sign, a cross or a moon (RowSign, OR-7898), the engine's for every client.
+    const asked = greyed && { ...greyed, rows: greyed.rows.map(c => RowSign.on(c)) };
     if (!asked || !owed || asked.page.at) { return asked; }
     const at = asked.promoted;
     return { ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] };

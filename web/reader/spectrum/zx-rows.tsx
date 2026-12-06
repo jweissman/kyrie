@@ -7,6 +7,7 @@ import { FigureMark } from '../../../src/presentation/figure-mark';
 import { ZxSprite } from './zx-sprite';
 import { RowDepth, type Depth } from '../../../src/frame/row-depth';
 import { ZxSky } from './zx-sky';
+import { Signs } from '../../../src/presentation/signs';
 import { useEffect, useState, type CSSProperties } from 'react';
 
 // A row of the Spectrum's menu: one character cell at its left, a bar in the colour of what it is (the Atlas's tone;
@@ -33,6 +34,8 @@ export interface ZxRow {
   aims?: string;
   // Its figure, where the engine draws one (a calling's: FigureMark), two cells square beside its words.
   figure?: Figure;
+  // A cross for a healing, a moon for a night's rest (the engine's RowSign), one character in the row's own ink.
+  sign?: string;
 }
 // The question's depths, as the engine carries them where it does (OR-2223: RowDepths, by row id), read where they are
 // and the label where they are not: typed here by what is read of them, so the Spectrum stands with or without them.
@@ -90,7 +93,8 @@ export class ZxRows {
       {f && <ZxSprite.View src={FigureMark.src(f.sheet)} by="light" size={[16, 16]} className="zx-figure"
         cut={{ x: 0, y: (f.h ?? FigureMark.cell) * f.at, w: f.w ?? FigureMark.cell, h: f.h ?? FigureMark.cell }}
         inverse={lit} down={!!row.shut} />}
-      <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
+      <span className="zx-words">{row.chosen ? '* ' : ''}
+        {row.sign && <span className="zx-sign" aria-hidden="true">{Signs.emblem(`sign_${row.sign}`)} </span>}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>
       {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}`}>{row.price}</span>
         : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
