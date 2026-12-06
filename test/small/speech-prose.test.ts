@@ -14,7 +14,8 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // template's lines for the generator (">>"), the undertown's notices and the woods' spoken directions, so their words
 // were speech it could not see; read (SpeechCorpus.told), the corpus's clusters were 1436 (1434), its overused words
 // 8765 (8755) and its run-ons 3375 (3374), and the first hour's clusters 103 (101) and run-ons 64 (63).
-// Then lowered as the first deep's three approaches said their way in fewer words (overused 8762, first hour 506).
+// Then lowered as the first deep's three approaches said their way in fewer words (overused 8762, first hour 506),
+// and to 8759 when Cleave's dialogue was raised into scene scripts.
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
   corpus: Ratchets.group('speech.corpus') as SpeechCount,
   firstHour: Ratchets.group('speech.firstHour') as SpeechCount,

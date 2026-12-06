@@ -1,0 +1,60 @@
+---
+id: cleave
+title: The Cradle Across the Cleave
+---
+THING egg: the Mother's last egg-case, at hub
+COLD. Lower down, in the shadow of the hub, hangs a pale round thing like a pear, lit a little from within, and very cold to look at.
+WARMING. In Hesper's lap, in her apron, the egg-case has begun to give back what it is given. Its light is a shade brighter than it was.
+HATCHED. The egg-case lies open in Hesper's lap like a split fruit, and the lap is moving.
+---
+THING span: the road from the hub to the south lip, on new_span
+FRAYED (blocking). From the hub a few grey strands go out toward the south lip and give out in the air a hundred yards short, slack and dull.
+SPUN. A new road runs from the hub to the south lip, a cart wide, grey, shining a little wet, and still being spun at its far end by something small.
+---
+SITUATION daughters-still at hub
+[id daughters_still] [if egg is cold] [as sign] *None of the nine moves. They hang round the cold light in a ring, and it is the stillness of something listening for one particular footstep.*
+[id egg_tick] [if egg is warming] [when watch(clock) >= eggStart() + 20 and watch(clock) < eggStart() + 40] [as sign] *In Hesper's apron something ticks, once, then again. A daughter lowers one leg onto the silk by her knee, and takes it away.*
+[id egg_late] [if egg is warming] [when watch(clock) >= eggStart() + 40] [as sign] *The light in the apron is warm now, the colour of a lamp seen through a hand. The nine have come in close, and the wind has dropped to nothing.*
+---
+SITUATION warm-egg
+> [id warm_egg] [if egg is cold] [if cassiaYields] [when at(egg, site) and following(hesper, actor)] Sit Hesper down under the hub with the egg-case in her apron
+*Hesper lowers herself onto the silk like a woman sitting down in her own church. The ring of daughters opens, very slightly, in one place. The oldest one taps the silk twice with a foreleg, and lets down a thread across Hesper's knees, and Hesper takes the egg-case off its hook with both hands and puts it in her apron.*
+HESPER. Well. Here we are again.
+(time 1) (egg is warming) (Set eggStart() to watch(clock).) (Retract following(hesper, actor).) (hesper to site)
+> [id sit_up] [if egg is warming] [when at(egg, site)] Sit up with Hesper through the dark
+*You sit. The lines hum, and fall quiet. Hesper does not move except to shift her hands, and once, quietly, to say a name. The nine do not move at all. Below the hub the Cleave is black, and lights go over it that are not stars.*
+(3 hours) (Increase nightKept(actor) by 1.)
+---
+SITUATION hum-heard at hub
+[if egg is warming] [if you know hum_known] *Under the wind, from the Stub, comes Cassia's note, thin and level. The nine lean to it as a horse leans to a voice in the dark.*
+---
+SCENE hesper-night-prudence with hesper
+> [id hesper_night_prudence] [once] [if hesper is at hub] [if egg is warming] Ask Hesper about the donkey
+HESPER. Prudence. Eleven years. She did not like the bridge and she never said so, she only put each foot down as though she were writing her name.
+*She moves her thumb on the egg-case.*
+HESPER. She died in the autumn. Cerise let me go over on my own feet for two months. I did not look down. That was a thing I could do because of her.
+(Increase nightKept(actor) by 1.)
+> [id hesper_night_tally] [once] [if hesper is at hub] [if egg is warming] Ask Hesper about the tally on the door-post
+HESPER. A nail and a notch. Fourteen hundred and six. I have never counted the ones that went wrong. They are on the other post.
+*She does not look at you.*
+HESPER. Do not look for the other post. It is on the inside of the cupboard, and it is not for visitors.
+(Increase nightKept(actor) by 1.)
+> [id hesper_night_afraid] [once] [if hesper is at hub] [if egg is warming] Ask Hesper what she was afraid of
+HESPER. That it would be dead. And that it would not be.
+*She breathes on the case, as one breathes on a window.*
+HESPER. If it was dead, the road was dead. If it was alive, I would be sitting up on the hub of the world at seventy-four, in a wind, with my knees.
+*She thinks.*
+HESPER. Neither was as bad as not knowing. It generally is not.
+(Increase nightKept(actor) by 1.)
+> [id hesper_night_hens] [once] [if hesper is at hub] [if egg is warming] [when knows(party, hens_known)] Tell Hesper about Ottoline's hens
+HESPER. Two of them. Hesper.
+*She looks at the egg-case for a long while.*
+HESPER. I have told her and told her. A hen is not a thank-you.
+*Her thumb moves on the silk.*
+HESPER. Which two? No. Do not tell me. I should only go looking for them.
+(Increase nightKept(actor) by 1.)
+> [id hesper_onward] [once] [if hesper is at hub] [if egg is hatched] Ask Hesper whether she will come on to Linnet
+HESPER. I should think so.
+*She gets up in three goes, and the hatchlings pour off her apron like water off a roof.*
+HESPER. There is a girl across that road with a head coming, and I have said nothing to her all day. Give me your arm. Not that one, the one that has not got the bag.
+(Assert following(hesper, actor).)
