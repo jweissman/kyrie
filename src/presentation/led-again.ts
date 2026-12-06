@@ -101,6 +101,14 @@ export class LedAgain {
       && d.times >= (round && d.aim === this.aim && !d.aimed ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
   }
+  // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
+  // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
+  // commoner led from the store out toward the flattened barley, and the aim's way straight back, over and over).
+  private left(command: string, whys: readonly Why[]): boolean {
+    const to = command.startsWith('travel:') ? command.slice('travel:'.length) : undefined;
+    return !!to && whys.some(w => LedAgain.aimed.has(w)) && [...this.r.done.get(to) ?? []]
+      .some(([led, d]) => d.mark === this.r.mark && !d.aimed && led.startsWith('travel:'));
+  }
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of
   // Brynach: test/porthalen-hall), so that it goes round as an act does.
@@ -108,6 +116,7 @@ export class LedAgain {
   // Whether a candidate has gone round here: what it is led for, or a talk, itself or all that it could be led for.
   private round(place: string, c: Candidate): boolean {
     const leaves = Object.values(c.leaves ?? {});
+    if (c.command && this.left(c.command, c.whys)) { return true; }
     if (c.for) { return this.again(place, c.for, c.whys); }
     return (!!c.command && this.again(place, c.command, c.whys))
       || (!!leaves.length && leaves.every(a => this.again(place, a, c.whys)));

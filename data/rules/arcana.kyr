@@ -306,8 +306,8 @@ Module world_arcana "The arcana: cards that are charms" {
     Resolve train(augury, bearer).
     Result "{bearer} reads the wax on {card} by its own small flame, and comes away knowing the omens.".
   }
-  Rule wick_taken_up when company(?c) and holding(?c, the_wick) and heldSince(?c, the_wick) < 1 {
-    Set heldSince(?c, the_wick) to watch(clock) + 1.
-  }
+  // Its days carried are counted as every card's are (card_taken_up, card_let_go): no rule of its own, which had been
+  // asked over every walk where no Wick is held.
+  Initially Assert arcanum(the_wick).
   Goal false.
 }

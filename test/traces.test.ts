@@ -14,6 +14,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // Skirl) move the world's key; the replay comes where it came.
 // Re-pinned again, 7 December (common-1207, OR-7704): the first country and its first town are named in Common now
 // (Gothgiba is Highburgh, Barzelrehes Ironedge), variety over pins; the replay comes where it came.
+// Re-pinned again, 6 December (town-1210, OR-7930): the first town's own encounters (the children's game and the wax
+// under the door, seen on the green) teach the company on its first step; variety over pins; it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

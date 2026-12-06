@@ -65,14 +65,12 @@ describe('Pleasure › The antler tavern (a Fun Friday)', () => {
     expect(text(s)).toContain('A room, not a forest!');
     s = await RunnerFind.act(r, s, /^Wash the walls green/);
     expect(c.world.one('state', 'region__s1_ant_room')).toMatch(/greenwood$/);
-    // No hunt before the morning after: the act is offered only where Oswy waits, at the edge of the woods.
-    expect(rows(s).some(l => /^Go after the elk/.test(l))).toBe(false);
+    // No hunt before the morning after (re-premised 6 December, town-1210: asked of Oswy in the taproom from first
+    // light, no rule moving him to the woods' edge, which the golden walk's reads had paid for on every turn).
     s = await RunnerFind.act(r, s, /^Out to Finnan's house/);
+    expect(rows(s).some(l => /^Go after the elk/.test(l))).toBe(false);
     s = await RunnerFind.act(r, s, /^Wait until dark/);
     s = await RunnerFind.act(r, s, /^Wait until first light/);
-    s = await RunnerFind.act(r, s, /^To the landing/);
-    s = await RunnerFind.act(r, s, /^Into the old woods/);
-    expect(text(s)).toContain('Oswy Hart waits at the edge of the trees');
     const food = () => c.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
     const before = food();
     s = await RunnerFind.act(r, s, /^Go after the elk with Oswy Hart/);
@@ -87,6 +85,8 @@ describe('World › The fading folk hero', () => {
     const r = new Runner(journey.session), c = journey.session.campaign;
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     let s = await RunnerFind.act(r, said(r), /^To Finnan's house/);
+    // Finnan is asked once Garrick has told his own tale (6 December, town-1210).
+    s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
     s = await RunnerFind.act(r, s, /^Ask Finnan about Garrick Thorne/);
     expect(text(s)).toContain('His fingers shake so, he drinks with two.');
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);

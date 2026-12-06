@@ -40,12 +40,15 @@ export class AtlasCensus {
   // stones and down to the stair
   // under the fallen stones (and, in the woodwright's house, who drew the map pinned up by the door: the surveyor,
   // OR-7282). Each a row's words as the one menu draws them, matched from its start.
+  // Re-premised 6 December (town-1210, OR-7931): the Wizard of the Wicks' door, seen, is among the store's four now,
+  // and the careful player goes up to the woods by the landing; every claim is still held to its grounds.
   static readonly steps: readonly string[] = ['Talk to Samwise', "Give the brothers' letter", 'Ask what the matter is',
     'Take your leave', 'Take up this aim', 'To the landing at Oakhythe', "To Finnan's house",
     'Talk to Finnan', 'Say you are going up to the old stones', 'Ask who drew the map by the door',
     'Ask what the old folk say', 'Ask what the matter is',
     'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask whether she would come along', 'Ask Thea to join',
-    'Take your leave', 'To the landing at Oakhythe', "To Levan's store", 'To the edge of the old woods',
+    'Take your leave', 'To the landing at Oakhythe', "To Levan's store", 'To the landing at Oakhythe',
+    'Into the old woods above Oakhythe',
     'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
   static async walk(mode: GroundsMode, steps = this.steps, origin = 'order'): Promise<Walked> {
     const was = Grounds.mode;
