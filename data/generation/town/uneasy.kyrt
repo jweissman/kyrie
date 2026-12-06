@@ -52,7 +52,7 @@
     Greets "'Pegs,' says Bet Hart. 'He's made them into pegs. It is still antlers, and I'll admit it is clever.'" when state({t}_ant_room, lodge).
     Greets "'Green as a beech in May,' says Bet Hart. 'Not a horn in it. Best room under this roof, and it's mine.'" when state({t}_ant_room, greenwood).
   }
-  Topic {t}_ant_want with {t}_ant_bet "Ask Bet Hart what the room should be" when true once {
+  Topic {t}_ant_want with {t}_ant_bet "Ask Bet Hart what the room should be" when knows(actor, {t}_ant_room_known) once {
     Says "'A room, not a forest!' says Bet Hart. 'A bed no stag stares down on. You choose, you've an honest face.'".
   }
   Thing {t}_ant_room "the bare room" at {t}_ant_upstairs {
@@ -126,7 +126,7 @@
   Topic {t}_th_kids with {t}_th_garrick "Ask Garrick Thorne about the children" when {t}_th_pact(actor) once {
     Says "'At my step every morning,' says Garrick Thorne. 'Show us the spear, Garrick! Tell the ice again!'".
   }
-  Topic {t}_th_game with {t}_th_wat "Ask Wat about the wolf game" when true once {
+  Topic {t}_th_game with {t}_th_wat "Ask Wat about the wolf game" when knows(actor, {t}_th_legend) once {
     Says "'I'm Garrick, and Tom's the wolf,' says Wat. 'The real Garrick's going up to kill the hollow wolves soon. He promised!'".
   }
   Person {t}_th_wat "Wat" at {t}_green {
@@ -200,14 +200,14 @@
     Greets "'Clean,' says the Wizard of the Wicks, and touches the counter to be sure." when {t}_wk_clean(party).
     Sells candle for 1 coin from 6.
   }
-  Topic {t}_wk_ask with {t}_wk_wizard "Ask the Wizard of the Wicks about the wax" when true once {
+  Topic {t}_wk_ask with {t}_wk_wizard "Ask the Wizard of the Wicks about the wax" when knows(actor, {t}_wk_seen) once {
     Says "'That's the trouble with forever,' says the Wizard of the Wicks. 'They grow, and the mother candle grows most, lost in her own wax!'".
   }
-  Topic {t}_wk_help with {t}_wk_wizard "Offer the Wizard of the Wicks a hand with the wax" when true once {
+  Topic {t}_wk_help with {t}_wk_wizard "Offer the Wizard of the Wicks a hand with the wax" when knows(actor, {t}_wk_seen) once {
     Says "'Would you?' cries the Wizard of the Wicks. 'Heat it, scrape it, find her. I'll give you a card nobody else has.'".
     On discuss { Assert {t}_wk_asked(actor). }
   }
-  Topic {t}_wk_name with {t}_wk_wizard "Ask the Wizard of the Wicks about his name" when true once {
+  Topic {t}_wk_name with {t}_wk_wizard "Ask the Wizard of the Wicks about his name" when knows(actor, {t}_wk_seen) once {
     Says "'Self-given!' says the Wizard of the Wicks. 'I lit a candle forty years ago, and it is still going. That makes a wizard, in my book.'".
   }
   Action {t}_wk_heat(actor: group, site: place) "Stoke the stove under the wax" {
