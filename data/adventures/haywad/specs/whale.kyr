@@ -2,6 +2,8 @@
 // that belong to their adventure"): the company comes in on the first morning (watch 0); the heart races from watch 216
 // and the Dowager rises at watch 276. Its walks are specs/walks.json. Ported from the branch's test/haywad.test.ts, the
 // two endings it had reached by asserting Marit's word played to it instead (by what the lamps burn).
+// The crowbar's brawn check is keyed by its act's id (draw_iron, restored by OR-7875), so the walks that need the iron
+// out pin that one roll rather than lean on a seed.
 Module haywad_whale "A Whale on Skelder Moor, the rising" {
   Spec cellar_shut "keeps the way down shut until Hesper has said where it is" seed haywad from arrive {
     Play "Into the Blowhole".
@@ -18,7 +20,11 @@ Module haywad_whale "A Whale on Skelder Moor, the rising" {
   }
 
   Spec first_light "lifts the Dowager clean when the iron is out, the taps shut and the rope made weak" seed haywad
-    from arrive, hand, sieve, ledbetter, moult, crowbar, marit, inside, shut, draw, wait {
+    from arrive, hand, sieve, ledbetter, moult, crowbar, marit, inside, shut {
+    Roll pass.
+    Play "Work the crowbar under the iron and draw it".
+    Roll free.
+    Play wait.
     Expect reached(first_light).
   }
 
@@ -54,8 +60,11 @@ Module haywad_whale "A Whale on Skelder Moor, the rising" {
   }
 
   Spec aboard "carries a company aboard a whole Dowager to the view from the Back" seed haywad
-    from arrive, hand, sieve, ledbetter, moult, crowbar, marit, inside, shut, draw, ride {
-    Play "=276".
+    from arrive, hand, sieve, ledbetter, moult, crowbar, marit, inside, shut {
+    Roll pass.
+    Play "Work the crowbar under the iron and draw it".
+    Roll free.
+    Play ride, "=276".
     Expect reached(aboard).
   }
 }
