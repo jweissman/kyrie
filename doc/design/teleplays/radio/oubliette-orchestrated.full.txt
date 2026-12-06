@@ -1,0 +1,79 @@
+> Strike a match · beyond you
+The match flares blue. The draught takes it.
+‘Rats.’ A man’s voice, overhead. Boots stop on the boards, then walk on.
+Aud has no chance of it (woodcraft: at best 19 against 25).
+Pitch dark. Two matches left in the oilcloth.
+
+> Strike the second match · beyond you
+The match flares blue. The draught takes it.
+‘Careful.’ A breath in the dark, close by. Water drips through the grate.
+Aud has no chance of it (woodcraft: at best 19 against 25).
+Pitch dark. One match left.
+
+> Strike the last match · beyond you
+The match flares blue. The draught takes it.
+‘Stop. You’ll wake them.’ A woman’s whisper, a foot away. Steel rings on flint, low by the ledge. A coal, then a flame in the straw. A young woman crouches over it with a rusty nail held at your eye. ‘I wanted to see your face,’ she says.
+‘Light down there? Good.’ A man’s voice, through the grate. ‘Then hear me, miller’s girl. Noon, and your father swings from his own wheel. Unless the toll-silver turns up.’ His boots go away.
+Aud has no chance of it (woodcraft: at best 19 against 25).
+
+> Swear to Wenna you are no man of Morrow's · an even chance · one try
+Aud makes the persuasion check (d20 15 + charisma 0 = 15 against 13).
+You tell her of the road and the riders, and of the blow that put you down here. She looks at the bruise.
+‘Nobody spies with a head like that,’ she says. She lowers the nail.
+‘Then we go up together,’ Wenna says, and puts the nail in her belt. ‘You lead. I still don’t like your face.’
+
+> Feel through the straw
+Under the straw your hands find a coil of rope, plaited from straw and rag. The last prisoner made it, and never used it.
+The straw rope reaches the grate. A bar of it is rusted through.
+
+> To the wheel-race cellar
+
+> Attack the race rats
+Aud’s fist catches Rat 1, for 5. It falls. Aud bleeds, for 1.
+Rat 2’s gnawing bite misses Aud.
+Aud’s fist catches Rat 2, for 5. It falls.
+The fight is won.
+
+> Up to the mill granary
+
+> Cut Aled Hale loose from the grain-post
+The ropes fall. Aled takes down his threshing-flail from the wall.
+‘Morrow sleeps his riders in my barn,’ he says. ‘He keeps the yard himself. I’ll stand there with you.’
+‘Why not,’ says Aled Hale. ‘It’s not as if anything is keeping me here.’
+
+> Collect your longsword for Aud
+Aud takes your longsword.
+
+> Collect your ring mail for Aud
+Aud takes your ring mail.
+
+> Collect your torch for Aud
+Aud takes your torch.
+
+> Collect your ten-foot pole for Aud
+Aud takes your ten-foot pole.
+
+> Collect your candle for Aud
+Aud takes your candle.
+
+> Down to the wheel-race cellar
+
+> Cut the bell-rope
+The bell-rope hangs cut, a yard above the floor.
+
+> Up to the mill yard at the ford above Oakhythe
+Captain Morrow turns from the wheel with his axe already out. ‘The miller’s girl and the stranger,’ he says. ‘I did say noon.’
+Captain Morrow will give you a few minutes, no more.
+
+> Attack Captain Morrow
+‘You know where to find me,’ says Aled Hale.
+Aled Hale will not forget what you did.
+Aled Hale uses Sweeping Strike on Captain Morrow, and it lands, for 3. Captain Morrow falls. Captain Morrow is beaten, and yields. Aled Hale says coldly: ‘Another one falls.’
+The fight is won.
+Morrow throws down his axe. ‘Enough! Take the mill.’
+Morrow’s riders saddle in a hurry and splash away over the ford.
+Aled pulls the toll-chest out from under the wheel-house floor and opens it. ‘Half is yours,’ he says. ‘Wenna goes where she likes. She always did.’
+Aled cuts the noose down from the wheel and stays by his mill.
+The wheel turns again over the ford. The ford road goes down into Oakhythe.
+
+> To the road into Oakhythe
