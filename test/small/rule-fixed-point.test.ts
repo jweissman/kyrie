@@ -1,17 +1,28 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
-// A watch's rules come to a fixed point, whatever order they are declared in (OR-7793): a rule that reads what a
-// rule declared after it wrote in the same watch fires in that watch, and a rule comparing two measures fires where
-// the one passes the other. Each rule fires at most once a pass, so rules that write each other's grounds still end.
-describe('a watch\'s rules, to a fixed point', () => {
-  it('fires a rule on a fact a rule declared after it asserted in the same watch', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+// A module's rules that settle (Rules settle) come to a fixed point in a watch, whatever order they are declared in
+// (OR-7793): a rule that reads what a rule declared after it wrote in the same watch fires in that watch. Each fires
+// at most once a pass, so rules that write each other's grounds still end. Every other module keeps the order: a rule
+// is asked once a pass, and one reading what a later rule wrote waits for the next watch. A rule comparing two
+// measures fires where the one passes the other, in either.
+const rung = `Place yard "the yard" is room. Company party "You" of 1 at yard.
       Relation rung(group). Relation answered(group).
       Action wait(actor: group) "Wait a while" { Time 1. }
       Rule b when rung(party) and not answered(party) { Assert answered(party). }
       Rule a when not rung(party) { Assert rung(party). }
-      Goal false.`, { horizon: [] });
+      Goal false.`;
+describe('a watch\'s rules, to a fixed point', () => {
+  it('keeps a module\'s order by default: a rule on what a later rule asserted waits a watch', async () => {
+    const t = await Tiny.start(rung, { horizon: [] });
+    await t.play('Wait a while');
+    expect(t.journey.holds('rung', 'party')).toBe(true);
+    const later = t.journey.holds('answered', 'party');
+    await t.play('Wait a while');
+    expect([later, t.journey.holds('answered', 'party')]).toEqual([false, true]);
+  });
+  it('fires a rule on a fact a rule declared after it asserted in the same watch, where its rules settle', async () => {
+    const t = await Tiny.start(`Rules settle. ${rung}`, { horizon: [] });
     await t.play('Wait a while');
     expect([t.journey.holds('rung', 'party'), t.journey.holds('answered', 'party')]).toEqual([true, true]);
   });
@@ -38,7 +49,7 @@ describe('a watch\'s rules, to a fixed point', () => {
     expect(t.journey.holds('back', 'party')).toBe(true);
   });
   it('ends where two rules write each other\'s grounds', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Rules settle. Place yard "the yard" is room. Company party "You" of 1 at yard.
       Relation lit(group). Measure turns(group).
       Action wait(actor: group) "Wait a while" { Time 1. }
       Rule on when not lit(party) { Assert lit(party). Increase turns(party) by 1. }
@@ -46,5 +57,19 @@ describe('a watch\'s rules, to a fixed point', () => {
       Goal false.`, { horizon: [] });
     await t.play('Wait a while');
     expect(t.journey.holds('lit', 'party')).toBe(false);
+  });
+  // A rule held to the clock is held on what working out its watch read: a meal found idle with nothing to eat, before
+  // its hour, waited on no watch and woke on no food bought (the lantern's rest, under either order).
+  it('wakes a rule held to the clock when what its hour was worked out from is written', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+      Relation hungers(group). Measure due(group). Measure food(group).
+      Initially Assert hungers(party). Initially Set due(party) to 3.
+      Action wait(actor: group) "Wait a while" { Time 1. }
+      Action buy(actor: group) "Buy a loaf" { Time 1. On success { Increase food(actor) by 1. } }
+      Rule supper when hungers(?g) and watch(clock) >= due(?g) and food(?g) >= 1 {
+        Decrease food(?g) by 1. Increase due(?g) by 100. }
+      Goal false.`, { horizon: [] });
+    await t.play('Wait a while', 'Buy a loaf', 'Wait a while', 'Wait a while', 'Wait a while');
+    expect(t.journey.measure('food', 'party')).toBe(0);
   });
 });

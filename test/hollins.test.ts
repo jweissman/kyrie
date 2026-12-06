@@ -143,8 +143,7 @@ describe('Behind the Wainscot: builds and smaller stories', () => {
 
   it('the cat at night gives a moment\'s warning, and the Skirting is safe', async () => {
     const g = await Hollins.start();
-    await g.play('To Bootscrape street', 'To the top of the doorstep', 'by the Slot', 'To the Letterdrift', 'To the Hall floor', '=20:55');
-    // The warning comes in the watch the cat arrives (OR-7793: a watch's rules reach a fixed point), not a watch later.
+    await g.play('To Bootscrape street', 'To the top of the doorstep', 'by the Slot', 'To the Letterdrift', 'To the Hall floor', '=20:55', '=+1');
     expect(g.page).toMatch(/You have a moment/);
     await g.play('To the Skirting', '=+6');
     expect(g.at('party')).toBe(k('skirting'));

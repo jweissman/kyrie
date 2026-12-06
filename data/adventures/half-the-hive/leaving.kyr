@@ -10,11 +10,6 @@ Module hume "Half the Hive" {
   Rule decide_moss when leavingBegun() and not decided(moss) and not mossHurt(moss) and not travelsWith(moss, party) { Assert goes(moss). Assert decided(moss). }
   Rule decide_hannet_carried when leavingBegun() and not decided(hannet) and promiseMade(carry_hannet) and (not left(far_brow) or kestrelTurned(kestrel)) { Assert goes(hannet). Assert decided(hannet). }
   Rule decide_hannet_tree when leavingBegun() and not decided(hannet) and dancesFor(hannet, gallowtree) and left(gallowtree) { Assert goes(hannet). Assert decided(hannet). }
-  // Staying is decided as surely as going, so what is told of her (the promise kept or broken) never reads her as
-  // staying before she is decided (OR-7793): the two going rules' grounds, neither holding.
-  Rule decide_hannet_stays when leavingBegun() and not decided(hannet)
-    and not (promiseMade(carry_hannet) and (not left(far_brow) or kestrelTurned(kestrel)))
-    and not (dancesFor(hannet, gallowtree) and left(gallowtree)) { Assert stays(hannet). Assert decided(hannet). }
   Rule decide_linnet when leavingBegun() and not decided(linnet) and linnetKnows(linnet) { Assert goes(linnet). Assert decided(linnet). }
   Rule decide_eben when leavingBegun() and not decided(eben) and (linnetKnows(linnet) or not ebenKnows(eben)) { Assert goes(eben). Assert decided(eben). }
   Rule decide_pim when leavingBegun() and not decided(pim) and not linnetKnows(linnet) { Assert goes(pim). Assert decided(pim). }

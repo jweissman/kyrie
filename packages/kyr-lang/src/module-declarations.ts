@@ -140,6 +140,7 @@ export class ModuleDeclarations {
         if (singleton.has(field)) { throw new Error(`Duplicate module field ${field}`); }
         singleton.add(field);
         if (field === 'goal') { module.goal = value as Predicate; }
+        if (field === 'settle') { module.settles = true; }
         if (field === 'budget') { module.budget = value as NumberValue; }
         if (field === 'description') { module.description = value as string; }
     }

@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
+  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -375,6 +375,7 @@ Kyr <: KyrEffect {
   MemberBinding = "bound" "to" ident
   Initial = "Initially" Change "."
   Goal = "Goal" Predicate "."
+  Settle = "Rules" "settle" "."
   Budget = "Budget" NumberValue "."
   Description = "Description" string "."
   // An act of the company where it stands, at a place of the module (OR-2601): "Action lift_trap "Lift the trap" at

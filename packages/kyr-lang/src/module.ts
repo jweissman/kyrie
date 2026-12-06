@@ -118,6 +118,9 @@ export interface WorldRule {
   // is told only to a company there as a witness, the lint not advising on it: a surveyor's verdict at the landing is
   // given whether anyone is on the landing or not (QTC-A18, BOF-07: each such beat had been two rules and a latch).
   heard?: boolean;
+  // Of a module that says Rules settle: in a watch it is asked again while any rule writes, to the pass's fixed point,
+  // whatever the order it is declared in; every other rule is asked once a pass, in order (OR-7793).
+  settles?: boolean;
 }
 // What an observation tells of: what a place is (a fixture, the default), a part worth a closer look (a feature),
 // evidence of something (a sign), the sky (weather), the passing life of the place (ambience), something happening
@@ -189,6 +192,8 @@ export interface Module {
   relations: Signature[]; measures: Signature[]; queries: Query[]; initial: Change[];
   verbs?: VerbDeclaration[];
   goal: Predicate; actions: Operator[]; budget: NumberValue;
+  // Its rules settle within a watch (Rules settle): marked on each as it is made one module (ModuleMade).
+  settles?: boolean;
   // The land of each region with one, by the region's id: what its map is drawn from.
   charts?: Record<string, LandChart>;
   // The kinds of thing and of creature the module declares for itself (see LocalKinds).

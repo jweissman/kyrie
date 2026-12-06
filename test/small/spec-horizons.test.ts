@@ -101,6 +101,7 @@ import kept from '../../ratchets.json';
 // 308 → 309: the Pendles' arcs on the tally's horizon (pendles-1205).
 // 309 → 312: the Pendles' specs as the ratchet ledger of #91 counts them.
 // 312 → 313: a question asked again, on a fragment of the kernel (contest-1206), where it had begun the Long Man.
+// 313 → 314: a watch's rules, settling or in their order, on a fragment (rules-1208, OR-7793).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

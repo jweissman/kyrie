@@ -36,6 +36,17 @@ export class RulePass {
     }
     return [...picked].sort((a, b) => a - b);
   }
+  // A sweep after one that wrote: the rules that settle, awake (or every one, where the wakes cannot say) and unfired.
+  static settling(rules: readonly WorldRule[], again: boolean,
+    at: { wakes: Wakes; asleep: Asleep; timed?: ReadonlySet<WorldRule>; fired: ReadonlySet<number> }): number[] {
+    return (this.ahead(rules, again, at, -1) ?? this.rest(rules, again, -1)).filter(n => !at.fired.has(n)
+      && rules[n]!.settles);
+  }
+  // Whether a sweep asks a place: of the pass, not fired in it, and, in a sweep after the first, a rule that settles.
+  static asks(rules: readonly WorldRule[], again: boolean, j: number,
+    { fired, later }: { fired: ReadonlySet<number>; later: boolean }): boolean {
+    return this.of(rules[j]!, again) && !fired.has(j) && (!later || !!rules[j]!.settles);
+  }
   // Whether a place is still to be asked: after the one asked, or, given those fired this pass, any but theirs.
   private static toCome(i: number, after: number, fired?: ReadonlySet<number>): boolean {
     return fired ? !fired.has(i) : i > after;

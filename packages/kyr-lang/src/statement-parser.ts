@@ -157,6 +157,8 @@ export class StatementParser {
   static MemberBinding(_bound: Node, _to: Node, id: Node): string { return id.sourceString; }
   static Initial(_initial: Node, change: Node, _dot: Node): Field { return { field: 'initial', value: ModuleParser.ast(change) }; }
   static Goal(_goal: Node, predicate: Node, _dot: Node): Field { return { field: 'goal', value: ModuleParser.ast(predicate) }; }
+  // Rules settle: the module's rules come to a fixed point within a watch (OR-7793; see WorldRule.settles).
+  static Settle(_rules: Node, _settle: Node, _dot: Node): Field { return { field: 'settle', value: true }; }
   static Budget(_budget: Node, value: Node, _dot: Node): Field { return { field: 'budget', value: ModuleParser.ast(value) }; }
   static Description(_description: Node, value: Node, _dot: Node): Field {
     return { field: 'description', value: ModuleParser.ast(value) };

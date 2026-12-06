@@ -20,7 +20,7 @@ Module hessel "The Banns at Hessel" {
   // She keeps her room until she is up; the Pump Room at eight if she is well; her parlour by day; bed at ten.
   Query cherrettUp() means not gone(cherrett) and not bedbound(cherrett) and chairRan(cherrett).
   Rule cherrett_pump when cherrettUp() and not lingering(cherrett) and pumpHour() and not secondDayOnRoad() and not at(cherrett, pump_room) and failing(cherrett) < 4 { Assert at(cherrett, pump_room). }
-  Rule cherrett_parlour when not gone(cherrett) and not lingering(cherrett) and hour(clock) >= 10 and hour(clock) < 22 and not at(cherrett, cherrett_parlour) and not atBall(cherrett) and not bedbound(cherrett) and chairRan(cherrett) and not readingNow() { Assert at(cherrett, cherrett_parlour). }
+  Rule cherrett_parlour when not gone(cherrett) and not lingering(cherrett) and hour(clock) >= 10 and hour(clock) < 22 and not at(cherrett, cherrett_parlour) and not atBall(cherrett) and not bedbound(cherrett) and chairRan(cherrett) { Assert at(cherrett, cherrett_parlour). }
   Rule cherrett_bed when (hour(clock) >= 22 or hour(clock) < 8 or bedbound(cherrett) and not lingering(cherrett) or gone(cherrett)) and not at(cherrett, cherrett_bedroom) and not atBall(cherrett) and chairRan(cherrett) { Assert at(cherrett, cherrett_bedroom). }
   Rule cherrett_mends when bedbound(cherrett) and dayN(hessel_town) >= 2 and hour(clock) >= 8 { Retract bedbound(cherrett). }
   Query secondDayOnRoad() means false.
@@ -219,7 +219,7 @@ Module hessel "The Banns at Hessel" {
     Greets again "Ismay looks up from her accounts, and puts down her pen.".
   }
   Rule ismay_pump when pumpHour() and cherrettUp() and not at(ismay, pump_room) and not ismayAway(ismay) and not following(ismay, party) and not travelsWith(ismay, party) { Assert at(ismay, pump_room). }
-  Rule ismay_home when not pumpHour() and not ismayNoon() and not at(ismay, cherrett_parlour) and not ismayAway(ismay) and not ismayOut(ismay) and not atBall(ismay) and not following(ismay, party) and not travelsWith(ismay, party) and not readingNow() { Assert at(ismay, cherrett_parlour). }
+  Rule ismay_home when not pumpHour() and not ismayNoon() and not at(ismay, cherrett_parlour) and not ismayAway(ismay) and not ismayOut(ismay) and not atBall(ismay) and not following(ismay, party) and not travelsWith(ismay, party) { Assert at(ismay, cherrett_parlour). }
   // At noon, while her grandmother sleeps after the Pump Room, she walks up to the Sham Castle with a book, alone.
   Query ismayNoon() means hour(clock) == 12 and not gone(cherrett) and not readingNow().
   Rule ismay_walks when ismayNoon() and not at(ismay, sham_castle) and not ismayAway(ismay) and not ismayOut(ismay) and not following(ismay, party) and not travelsWith(ismay, party) { Assert at(ismay, sham_castle). }
@@ -298,7 +298,7 @@ Module hessel "The Banns at Hessel" {
   // are open to the household, or at the Two Poles if they are not.
   Rule rob_home when hour(clock) >= 7 and hour(clock) < 12 and not at(rob, cherrett_parlour) and not robAway(rob) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, cherrett_parlour). }
   Rule rob_crescent when hour(clock) >= 12 and hour(clock) < 19 and not at(rob, crescent) and not robAway(rob) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, crescent). }
-  Rule rob_evening when hour(clock) >= 19 and hour(clock) < 23 and not at(rob, two_poles) and not robAway(rob) and not atBall(rob) and not robWaits() and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, two_poles). }
+  Rule rob_evening when hour(clock) >= 19 and hour(clock) < 23 and not at(rob, two_poles) and not robAway(rob) and not atBall(rob) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, two_poles). }
   Rule rob_bed when (hour(clock) >= 23 or hour(clock) < 7) and not at(rob, cherrett_parlour) and not robAway(rob) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, cherrett_parlour). }
   Relation robAway(group).
   Observe rob_on_lawn at crescent when at(rob, crescent) and not celiaOut(celia) "Rob Cherrett is lying on the Crescent lawn on his front, in the grass, with a pocket-book, looking at the shuttered house at the end and writing something and crossing it out.".
@@ -327,7 +327,7 @@ Module hessel "The Banns at Hessel" {
   Measure mopsaRegard(group).
   Relation mopsaHouse(group). Relation mopsaDismissed(group).
   Rule mopsa_noon when hour(clock) >= 12 and hour(clock) < 14 and not at(mopsa, beacon) and not mopsaAway(mopsa) and not mopsaHouse(mopsa) and not gone(cherrett) and not following(mopsa, party) and not travelsWith(mopsa, party) { Assert at(mopsa, beacon). }
-  Rule mopsa_home when (hour(clock) < 12 or hour(clock) >= 14 or gone(cherrett)) and not at(mopsa, cherrett_parlour) and not mopsaAway(mopsa) and not mopsaHouse(mopsa) and not atBall(mopsa) and not following(mopsa, party) and not travelsWith(mopsa, party) and not readingNow() { Assert at(mopsa, cherrett_parlour). }
+  Rule mopsa_home when (hour(clock) < 12 or hour(clock) >= 14 or gone(cherrett)) and not at(mopsa, cherrett_parlour) and not mopsaAway(mopsa) and not mopsaHouse(mopsa) and not atBall(mopsa) and not following(mopsa, party) and not travelsWith(mopsa, party) { Assert at(mopsa, cherrett_parlour). }
   Rule mopsa_own_house when mopsaHouse(mopsa) and not at(mopsa, no_four) and not mopsaAway(mopsa) and not atBall(mopsa) and (hour(clock) < 12 or hour(clock) >= 14) and not following(mopsa, party) and not travelsWith(mopsa, party) { Assert at(mopsa, no_four). }
   Rule mopsa_own_noon when mopsaHouse(mopsa) and not at(mopsa, beacon) and not mopsaAway(mopsa) and hour(clock) >= 12 and hour(clock) < 14 and not following(mopsa, party) and not travelsWith(mopsa, party) { Assert at(mopsa, beacon). }
   Relation mopsaAway(group).

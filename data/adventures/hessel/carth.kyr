@@ -161,9 +161,7 @@ Module hessel "The Banns at Hessel" {
   Relation triedWindow(group). Relation climbedToWindow(group).
   // Rob, once there is a poem with her name in it, keeps the lawn till the window opens: and once it is open, they talk.
   Relation robCeliaSpoke(group).
-  // Waiting under her window, his evening's rule gives way (OR-7793: the two had moved him back and forth each watch).
-  Query robWaits() means celiaHasPoem(celia) and celiaLikesRob(celia) and not celiaOut(celia).
-  Rule rob_waits when robWaits() and hour(clock) >= 19 and hour(clock) < 23 and not at(rob, crescent) and not robAway(rob) and not atBall(rob) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, crescent). }
+  Rule rob_waits when celiaHasPoem(celia) and celiaLikesRob(celia) and hour(clock) >= 19 and hour(clock) < 23 and not at(rob, crescent) and not robAway(rob) and not atBall(rob) and not celiaOut(celia) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, crescent). }
   Rule rob_and_celia when state(drawing_window, ajar) and at(rob, crescent) and celiaLikesRob(celia) and not robCeliaSpoke(rob) { Assert robCeliaSpoke(rob). }
   Observe rob_celia_talking at crescent when robCeliaSpoke(rob) and state(drawing_window, ajar) and at(rob, crescent) "Rob Cherrett is standing in the area of Carth House on an upturned dustbin, holding on to the railings, talking up at the open crack in the shutter; and from behind it a girl's voice is talking down to him, both of them at once, both of them laughing.".
 

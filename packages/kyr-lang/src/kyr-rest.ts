@@ -8,18 +8,21 @@ import { ObservationText } from './observation-text';
 export interface KyrFiring {
   rule: string; binding: Record<string, string>; because: string[]; said?: string; changed: string[];
 }
-// A module's rules fired to rest (the reference interpreter's semantics, KyrInterpreter): pass after pass over the
-// rules in the order they are written, each rule firing once for each binding of its ?variables for which its
-// condition holds in the world as the firings before it left it; a firing that changes nothing is no firing, and says
-// nothing. The rules are at rest after a pass in which none fires. A module whose rules never come to rest (one that
-// undoes what another does, for ever) is refused after so many passes, naming the rules that were still firing.
+// A module's rules fired to rest (the reference interpreter's semantics, KyrInterpreter): a pass over the rules in
+// the order they are written, then pass after pass over those that settle, each rule firing once for each binding
+// of its ?variables for which its condition holds in the world as the firings before it left it; a firing that
+// changes nothing is no firing, and says nothing. The rules are at rest after a pass in which none fires. Rules that
+// never come to rest (one that undoes what another does, for ever) are refused after so many passes, naming the
+// rules that were still firing.
 export class KyrRest {
   static readonly passes = 64;
   static settle(world: World, rules: readonly WorldRule[]): { world: World; fired: KyrFiring[] } {
     const fired: KyrFiring[] = [];
     for (let pass = 0; pass < this.passes; pass++) {
       const before = fired.length;
-      for (const rule of rules) { world = this.fire(world, rule, fired); }
+      // After the first pass only the rules that settle (Rules settle) are asked again; every other is asked once,
+      // in its order, as the host asks it in a watch (OR-7793).
+      for (const rule of rules) { if (!pass || rule.settles) { world = this.fire(world, rule, fired); } }
       if (fired.length === before) { return { world, fired }; }
     }
     const last = [...new Set(fired.slice(-rules.length).map(f => f.rule))].join(', ');

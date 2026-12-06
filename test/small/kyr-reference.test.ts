@@ -70,8 +70,9 @@ describe('Kyr\'s reference interpreter', () => {
     expect(next.reached).toBe(true);
     expect(next.offered()).toEqual([]);
   });
+  // Only rules that settle are asked past the first pass (OR-7793): those that undo each other, for ever, are refused.
   it('refuses rules that never come to rest, naming them', () => {
-    const restless = read('lamps.kyr').replace('Goal bright(hall).', `Rule dim when glowing(brass) { Retract glowing(brass). }
+    const restless = read('lamps.kyr').replace('Goal bright(hall).', `Rules settle. Rule dim when glowing(brass) { Retract glowing(brass). }
   Goal bright(hall).`).replace('and not glowing(?l) says', 'says');
     const checked = KyrInterpreter.check(restless);
     if ('error' in checked) { throw new Error(checked.error); }

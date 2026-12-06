@@ -71,7 +71,7 @@ export class ModuleActions {
       PersonHaunt: PersonParser.PersonHaunt, Grave: PersonParser.Grave,
       Module: M.Module, Observation: M.Observation, Speaker: PersonParser.Speaker,
       WorldRule: M.WorldRule, Pursuit: M.Pursuit, PursuitUsing: M.PursuitUsing,
-      Kind: StatementParser.Kind, Relation: M.Relation, Measure: M.Measure,
+      Kind: StatementParser.Kind, Relation: M.Relation, Measure: M.Measure, Settle: StatementParser.Settle,
       Query: M.Query, Verb: M.Verb, Parameter: StatementParser.Parameter, Entity: M.Entity,
       Initial: StatementParser.Initial, Goal: StatementParser.Goal, Budget: StatementParser.Budget,
       Description: StatementParser.Description, ActionParameters: StatementParser.ActionParameters,
