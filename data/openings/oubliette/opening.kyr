@@ -20,18 +20,63 @@ Module oubliette "The mill at the ford" {
   Relation ropeFound(group). Relation freed(group). Relation beaten(group). Relation doubted(group).
 
   // ── The light: pitch dark, a grey square far above, a straw fire, and daylight in the yard ─────────────────────────
-  Observe pit_dark at pit as felt when benighted(party) "Pitch dark. Wet straw under you, and stone on every side. Far above, the grate is a square of grey that lights nothing. Close by, a breath is held.".
+  // Three dry matches against a draught (the owner, 6 December: "you have three dry matches. You have a contested
+  // roll to turn on your lantern … something actively pushes back against you; you have to keep pressing"): each strike
+  // a roll against twenty-five, each failure a match spent and the pit answering (the boots, the drip); the three spent,
+  // Wenna's whisper and her own flint, so that the light always comes. A strike is a tap, and a failed one is offered
+  // again, held: the first acts teach the presses the game uses.
+  Measure matches(group). Initially Set matches(party) to 3.
+  Entity dc_draught: difficulty "against the draught". Initially Set toBeat(dc_draught) to 25.
+  Observe pit_dark at pit as felt when benighted(party) and matches(party) >= 3 "Pitch dark. Wet straw under you. Cold air falls from the grate far above. In your boot, a twist of oilcloth: three dry matches.".
+  Observe pit_dark_two at pit as felt when benighted(party) and matches(party) == 2 "Pitch dark. Two matches left in the oilcloth.".
+  Observe pit_dark_one at pit as felt when benighted(party) and matches(party) == 1 "Pitch dark. One match left.".
   Observe pit_lit at pit when not benighted(party) "A bottle-shaped pit of wet stone, twice a man's height, with a bed of old straw. The iron grate above is shut on the mill floor.".
-  Action strike_light(actor: group) "Strike your flint over the dry straw" {
-    Description "Flint and steel, kept in your boot, where Morrow's men did not look. Dry straw lies on the ledge.".
-    Requires able(actor) and at(actor, pit) and unlit(pit).
+  // Each match its own act (a tried act rests, Spent; each match is a new one), the last named as the last.
+  Action strike_light(actor: group) "Strike a match" {
+    Description "A sulphur match, dry in its oilcloth. The draught from the grate wants it out.".
+    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) == 3.
     Time 1 minute.
-    On success { Retract unlit(pit). }
-    Result "Sparks, then a coal, then a wisp of flame. Firelight climbs the wet walls. A young woman crouches against them with a rusty nail held out at you.".
+    Resolve check(actor, woodcraft, dc_draught).
+    On success { Retract unlit(pit). Decrease matches(actor) by 1. }
+    On failure { Decrease matches(actor) by 1. }
+    Result "The match flares. You cup it to the straw, and the straw takes. Firelight climbs the wet walls. A young woman crouches against them with a rusty nail held out at you.".
+    Otherwise "The match flares blue. The draught takes it.".
   }
+  Action strike_second(actor: group) "Strike the second match" {
+    Description "Two left. The draught still falls from the grate.".
+    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) == 2.
+    Time 1 minute.
+    Resolve check(actor, woodcraft, dc_draught).
+    On success { Retract unlit(pit). Decrease matches(actor) by 1. }
+    On failure { Decrease matches(actor) by 1. }
+    Result "The match flares. You cup it to the straw, and the straw takes. Firelight climbs the wet walls. A young woman crouches against them with a rusty nail held out at you.".
+    Otherwise "The match flares blue. The draught takes it.".
+  }
+  Action strike_last(actor: group) "Strike the last match" {
+    Description "The last one. After it, the dark.".
+    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) == 1.
+    Time 1 minute.
+    Resolve check(actor, woodcraft, dc_draught).
+    On success { Retract unlit(pit). Decrease matches(actor) by 1. }
+    On failure { Decrease matches(actor) by 1. }
+    Result "The match flares. You cup it to the straw, and the straw takes. Firelight climbs the wet walls. A young woman crouches against them with a rusty nail held out at you.".
+    Otherwise "The match flares blue. The draught takes it.".
+  }
+  // The draught is the push-back, and it can be met: a back turned to the grate brings the roll within reach.
+  Relation sheltered(group).
+  Action shelter_match(actor: group) "Turn your back to the draught" {
+    Description "The cold falls straight down from the grate. A body can stand in its way.".
+    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) >= 1 and not sheltered(actor).
+    Time 1 minute.
+    On success { Assert sheltered(actor). Set toBeat(dc_draught) to 16. }
+    Result "You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now.".
+  }
+  Event boots_stop at pit when unlit(pit) and matches(party) == 2 "'Rats.' A man's voice, overhead. Boots stop on the boards, then walk on.".
+  Event drip_falls at pit when unlit(pit) and matches(party) == 1 "'Careful.' A breath in the dark, close by. Water drips through the grate.".
+  Event wenna_whispers at pit when unlit(pit) and matches(party) == 0 "'Stop. You'll wake them.' A woman's whisper, a foot away. Steel rings on flint, low by the ledge. A coal, then a flame in the straw. A young woman crouches over it with a rusty nail held at your eye. 'I wanted to see your face,' she says." then { Retract unlit(pit). }
   // The inciting event: the captain's threat, heard through the grate as soon as the pit is lit.
   Entity threat: fact "Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.".
-  Event morrow_speaks at pit when not benighted(party) and not knows(party, threat) "Boots on the boards overhead, and a voice through the grate. 'Light down there? Good. Then hear me, miller's girl. Noon, and your father swings from his own wheel. Unless the toll-silver turns up.' The boots go away." teaches threat.
+  Event morrow_speaks at pit when not benighted(party) and not knows(party, threat) "'Light down there? Good.' A man's voice, through the grate. 'Then hear me, miller's girl. Noon, and your father swings from his own wheel. Unless the toll-silver turns up.' His boots go away." teaches threat.
 
   // ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
   Action feel_straw(actor: group) "Feel through the straw" {
@@ -50,19 +95,18 @@ Module oubliette "The mill at the ford" {
     Joins "'Then we go up together,' Wenna says, and puts the nail in her belt. 'You lead. I still don't like your face.'".
   }
   Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put you down here to listen,' she says. 'Morrow's spy. Say one word about my father and I'll put this in your eye.'".
-  Action swear_wenna(actor: group) "Swear to Wenna you are no man of Morrow's" {
-    Speaker wenna.
-    Requires able(actor) and at(actor, pit) and at(wenna, pit) and not benighted(actor) and not willing(wenna, actor)
-      and not travelsWith(wenna, actor) and not doubted(actor).
-    Time 2 minutes.
-    Resolve check(actor, persuasion, dc_fair).
-    On success { Assert willing(wenna, actor). }
-    On failure { Assert doubted(actor). }
-    Result "You tell her of the road and the riders, and of the blow that put you down here. She looks at the bruise. 'Nobody spies with a head like that,' she says, and lowers the nail.".
-    Otherwise "'Pretty,' says Wenna. 'Morrow talks pretty too.' The nail stays up.".
+  // The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
+  // before she trusts you; each once.
+  Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when knows(actor, threat) once {
+    Says "'There is no toll-silver,' Wenna says. 'It's in a chest under the wheel, and Father won't tell him where. So he hangs.' She spits into the straw.".
+  }
+  Topic wenna_out with wenna "Ask Wenna how to get out" when not been(actor, cellar) once {
+    Says "'A bar of the grate is rusted through,' Wenna says. 'Nobody reaches it alone.' She looks at your shoulders. 'Two might. Or a rope, if you had one.'".
+  }
+  Topic wenna_morrow with wenna "Ask Wenna about Morrow" when knows(actor, threat) once {
+    Says "'Six riders, asleep in our barn,' Wenna says. 'Morrow keeps the yard himself. The bell-rope runs down the cellar wall. One pull and they're all up.'".
   }
   Action rope_to_wenna(actor: group) "Throw the straw rope at Wenna's feet" {
-    Speaker wenna.
     Requires able(actor) and at(actor, pit) and at(wenna, pit) and ropeFound(actor) and not benighted(actor)
       and not willing(wenna, actor) and not travelsWith(wenna, actor) and not companyFull(actor).
     Time 1 minute.
@@ -70,14 +114,26 @@ Module oubliette "The mill at the ford" {
     Resolve enlist(wenna, actor).
     On success { Assert travelsWith(wenna, actor). }
     Result "Wenna looks at the rope, then at you. 'A spy would have climbed,' she says. She picks up the end.".
+  }  Action swear_wenna(actor: group) "Swear to Wenna you are no man of Morrow's" {
+    Speaker wenna.
+    Requires able(actor) and at(actor, pit) and at(wenna, pit) and not benighted(actor) and not willing(wenna, actor)
+      and not travelsWith(wenna, actor) and not doubted(actor) and not companyFull(actor).
+    Time 2 minutes.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert willing(wenna, actor). }
+    On failure { Assert doubted(actor). }
+    Result "You tell her of the road and the riders, and of the blow that put you down here. She looks at the bruise. 'Nobody spies with a head like that,' she says. She lowers the nail.".
+    Otherwise "'Pretty,' says Wenna. 'Morrow talks pretty too.' The nail stays up.".
   }
+
 
   // ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
   Observe cellar_seen at cellar when true "A long vault where the millrace runs black under the floor. Grey daylight comes through the slot for the wheel-shaft. A bell-rope runs up through a hole in the vault.".
-  // Come up out of the race once the company comes back down from the granary, its arms in hand:  // flail beside it): to a prisoner with bare hands they had been a fight beyond one alone, the way on held by them.
+  // Come up out of the race as soon as the company stands in the cellar with Wenna (the owner, 6 December: a talk, a
+  // recruitment, then a fight, quickly); one alone and bare-handed meets them only with its gear back from the granary.
   Person rats "the race rats" nowhere {
     Role "the rats of the millrace". Species rat. Numbers 2. Level 1. Temperament territorial. Lair cellar.
-    Arrives at cellar when gearBack(party).
+    Arrives at cellar when at(party, cellar) and (travelsWith(wenna, party) or gearBack(party)).
     Warns "Along the race-edge the dark moves. Two rats the size of cats come up out of the water and stand their ground, squealing.".
     Comes "The rats come at your ankles, all together.".
     Pleads "The rats slide back into the race and are gone.".
@@ -148,16 +204,20 @@ Module oubliette "The mill at the ford" {
   // ── The drama as the aim (ContestedOpening): followed without being taken up, each leading the next by gold; won,
   // the opening lets go, and the origin's errand is the company's again ──────────────────────────────────────────
   // Who joins comes along: their standing place let go by a rule, so that the act that wins them is not a way gone.
+  // Won by word, she comes in the same act (the teleplay's gap list: never a second "Ask to join").
+  Rule wenna_won when willing(wenna, party) and not travelsWith(wenna, party) and not companyFull(party) {
+    Assert travelsWith(wenna, party). }
   Rule wenna_comes when travelsWith(wenna, party) and at(wenna, pit) { Retract at(wenna, pit). }
   Rule miller_comes when travelsWith(miller, party) and at(miller, granary) { Retract at(miller, granary). }
   Relation gearBack(group).
   Rule gear_back when not {held_lying} and not gearBack(party) { Assert gearBack(party). }
-  Objective o_dark when unlit(pit) and at(party, pit) "Pitch dark. Make a light.".
+  Objective o_dark when unlit(pit) and at(party, pit) and matches(party) <= 3 and toBeat(dc_draught) > 0 "Pitch dark, and three matches. Make a light.".
   Objective o_rope when not unlit(pit) and not ropeFound(party) and not travelsWith(wenna, party) "Noon, and Aled Hale hangs from his own wheel. Find a way up out of the pit.".
   Objective o_pit when (ropeFound(party) or travelsWith(wenna, party)) and not been(party, cellar) toward cellar "Climb out of the pit, up to the grate.".
-  Objective o_granary when been(party, cellar) and not been(party, granary) and {held_lying} toward granary "Morrow's men took your gear up to the granary. Go up the ladder after it.".
+  Objective o_granary when been(party, cellar) and not been(party, granary) and {held_lying}
+    and (clear(party) or not at(rats, cellar)) toward granary "Morrow's men took your gear up to the granary. Go up the ladder after it.".
   Objective o_gear when been(party, granary) and {held_lying} and not beaten(party) toward granary "Your own gear lies in a heap by the grain-post. Take it back.".
-  Objective o_rats when gearBack(party) and not clear(party) and not dead(rats) and not routed(rats) toward cellar "Rats the size of cats stand on the race-edge, between you and the bell-rope. Drive them off.".
+  Objective o_rats when at(rats, cellar) and not clear(party) and not dead(rats) and not routed(rats) toward cellar "Rats the size of cats stand on the race-edge, between you and the bell-rope. Drive them off.".
   Objective o_bell when clear(party) and not state(bellrope, cut) and not beaten(party) toward bellrope "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.".
   Objective o_yard when state(bellrope, cut) and not been(party, yard) and not beaten(party) toward yard "Captain Morrow keeps the mill yard. Stop him before noon.".
   Objective o_morrow when been(party, yard) and not beaten(party) and not routed(captain) and not dead(captain) toward yard "Captain Morrow stands in the mill yard, under the noose on the wheel. Beat him.".
