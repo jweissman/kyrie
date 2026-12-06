@@ -39,7 +39,7 @@ Module oubliette "The mill at the ford" {
     Resolve check(actor, woodcraft, dc_draught).
     On success { Retract unlit(pit). Decrease matches(actor) by 1. }
     On failure { Decrease matches(actor) by 1. }
-    Result "The match holds. The straw takes. Across the fire a young woman crouches with a rusty nail at your eye.".
+    Result "The straw takes. Across the fire, a young woman holds a rusty nail at your eye.".
     Otherwise "The match flares blue, and the draught snuffs it.".
   }
   Action strike_second(actor: group) "Strike the second match" {
@@ -49,7 +49,7 @@ Module oubliette "The mill at the ford" {
     Resolve check(actor, woodcraft, dc_draught).
     On success { Retract unlit(pit). Decrease matches(actor) by 1. }
     On failure { Decrease matches(actor) by 1. }
-    Result "The match holds. The straw takes. Across the fire a young woman crouches with a rusty nail at your eye.".
+    Result "The straw takes. Across the fire, a young woman holds a rusty nail at your eye.".
     Otherwise "The match flares blue, and the draught snuffs it.".
   }
   Action strike_last(actor: group) "Strike the last match" {
@@ -60,7 +60,7 @@ Module oubliette "The mill at the ford" {
     Resolve check(actor, woodcraft, dc_draught).
     On success { Retract unlit(pit). Decrease matches(actor) by 1. }
     On failure { Decrease matches(actor) by 1. }
-    Result "The match holds. The straw takes. Across the fire a young woman crouches with a rusty nail at your eye.".
+    Result "The straw takes. Across the fire, a young woman holds a rusty nail at your eye.".
     Otherwise "The match flares blue, and the draught snuffs it.".
   }
   // The draught is the push-back, and it can be met: a back turned to the grate brings the roll within reach.
@@ -79,9 +79,8 @@ Module oubliette "The mill at the ford" {
   Event wenna_whispers at pit when unlit(pit) and matches(party) == 0 "'Stop. You'll wake the whole barn.' Steel rings on flint. A flame in the straw, and a young woman behind it, a rusty nail at your eye. 'I wanted to see your face.'" said by wenna then { Retract unlit(pit). }
   // The inciting event: the captain's threat, heard through the grate as soon as the pit is lit.
   Entity threat: fact "Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.".
-  Event morrow_speaks at pit when not benighted(party) and not knows(party, threat) "Boots on the grate. 'Light down there? Good! Hear me, miller's girl! Noon, and your father dances from his own wheel. Unless the toll-silver turns up!'" said by captain
+  Event morrow_speaks at pit when not benighted(party) and not knows(party, threat) "'Light down there? Good! Hear me, miller's girl! Noon, and your father dances from his own wheel. Unless the toll-silver turns up!'" said by captain
     teaches threat.
-  Event wenna_shouts at pit when knows(party, threat) and at(wenna, pit) "'Rot, Morrow!' 'He'll hang Father anyway. Unless we climb out of here.'" said by wenna.
 
   // ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
   Action feel_straw(actor: group) "Feel through the straw" {
@@ -147,7 +146,6 @@ Module oubliette "The mill at the ford" {
     Pleads "The rats slide back into the race and are gone.".
   }
   Initially Set encounterXp(rats) to 20.
-  Event rats_wenna at cellar when at(rats, cellar) and travelsWith(wenna, party) and not clear(party) "'Rats! Mind your ankles, they go for the ankles!'" said by wenna.
   Event rats_done at cellar when clear(party) and at(party, cellar) and travelsWith(wenna, party) "'Good. Now that bell-rope, before one of them up there leans on it.'" said by wenna.
   Query clear(a: group) means not able(rats) or routed(rats) or yielded(a, rats).
 
@@ -166,8 +164,8 @@ Module oubliette "The mill at the ford" {
   // wheel-shaft (OpeningHeld: the life begins with nothing in hand), to be taken back in the cellar.
   Observe gear_heap at cellar when {held_lying} "Your gear lies in a heap by the wheel-shaft, where Morrow's men threw it.".
   {held}
-  Event aled_calls at cellar when at(party, cellar) and not freed(party) and travelsWith(wenna, party) "'Wenna? Wenna, girl, is that you?' A man roped to the wheel-shaft lifts his swollen face." said by miller.
-  Event aled_calls_alone at cellar when at(party, cellar) and not freed(party) and not travelsWith(wenna, party) "'Who's there? If you're Morrow's, get it over with.' A man roped to the wheel-shaft lifts his swollen face." said by miller.
+  Event aled_calls at cellar when at(party, cellar) and clear(party) and not freed(party) and travelsWith(wenna, party) "'Wenna? Wenna, girl, is that you?' A man roped to the wheel-shaft lifts his swollen face." said by miller.
+  Event aled_calls_alone at cellar when at(party, cellar) and clear(party) and not freed(party) and not travelsWith(wenna, party) "'Who's there? If you're Morrow's, get it over with.' A man roped to the wheel-shaft lifts his swollen face." said by miller.
   Action free_miller(actor: group) "Cut Aled Hale loose from the wheel-shaft" {
     Speaker miller.
     Requires able(actor) and at(actor, cellar) and at(miller, cellar) and not freed(actor) and not companyFull(actor).

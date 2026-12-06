@@ -5,6 +5,7 @@ import { type Call, type Module, type Objective, type Operator, type Predicate, 
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
 import { CampaignReading } from './campaign-reading';
+import { ChoiceWording } from './choice-wording';
 
 // Which of the acts offered now advance the aim followed (see Glance): what it waits on, made so or unmade by them.
 export class AimAdvances {
@@ -17,6 +18,27 @@ export class AimAdvances {
   // (Of another aim held, where one is given: what the talk sets apart as weighty, see TalkWeight.)
   static of(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[],
     def = Undertakings.followed(campaign)): Set<string> {
+    return this.possible(campaign, rows, this.advancing(campaign, rows, def));
+  }
+  // Never a check the engine reads beyond the company, where an act offered beside it changes what it must beat (the
+  // oubliette's last match "beyond you", gold, and the back turned to the draught that brings it within reach plain:
+  // OR-7924): that act is the step, and the check after it.
+  private static possible(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[],
+    led: Set<string>): Set<string> {
+    const out = new Set(led);
+    for (const r of rows.filter(x => led.has(x.choice.id))) {
+      const check = r.action.resolve?.name === 'check' ? r.action.resolve : undefined;
+      if (!check || !ChoiceWording.beyond(campaign, check)) { continue; }
+      const easing = rows.filter(x => x !== r && x.action.success.some(c => (c.kind === 'set' || c.kind === 'decrease')
+        && c.call.name === 'toBeat' && c.call.args[0] === check.args[2]));
+      if (!easing.length) { continue; }
+      out.delete(r.choice.id);
+      for (const x of easing) { out.add(x.choice.id); }
+    }
+    return out;
+  }
+  private static advancing(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[],
+    def: Objective | undefined): Set<string> {
     if (!def) { return new Set(); }
     // Not what the world holds already (more herbs for a mother keeping feverwort, led as the aim's: round 7, L 25).
     // An assert advances what does not hold yet, a retract what does: the letter given to the priest is the brothers'

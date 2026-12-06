@@ -50,9 +50,12 @@ export class SceneTold {
   // company the engine says has none to hand (its need, "No light"), and none it can make. Not where the place says
   // its own dark (what is felt and heard in it): the oubliette's pit, its gear taken, had been told of a chandler's
   // over its one felt sentence, which the frame then scrolled out of sight at 390.
-  static dark(screen: Pick<Screen, 'items' | 'party'>, need: readonly string[] | undefined,
+  // Nor where no way out can be taken (a prison: the oubliette's pit, its walls sheer, had been told of a chandler's
+  // after each match struck, OR-7923): no shop is within reach of it.
+  static dark(screen: Pick<Screen, 'items' | 'party' | 'exits'>, need: readonly string[] | undefined,
     own: readonly string[] = []): string | undefined {
-    return need?.includes('No light') && !Illumination.kindles(screen) && !own.length ? this.unlit : undefined;
+    const held = !screen.exits.some(e => !e.blocked);
+    return need?.includes('No light') && !Illumination.kindles(screen) && !own.length && !held ? this.unlit : undefined;
   }
   // Something that could be fought, among the place's subjects.
   static danger(this: void, s: SceneSubject): boolean {

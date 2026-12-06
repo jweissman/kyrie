@@ -18,8 +18,12 @@ describe('the dark', () => {
     expect(SceneTold.dark(t.screen, t.glance.need)).toBeUndefined();
     // Nor does the question's telling say it (Question.told), which every client draws.
     expect(MenuTree.question(t, { kind: 'place' }).told?.some(p => p.kind === 'dark')).toBe(false);
-    const bare = { ...t.screen, items: t.screen.items.filter(i => !i.light) };
+    const way = { blocked: undefined } as unknown as (typeof t.screen.exits)[number];
+    const bare = { ...t.screen, items: t.screen.items.filter(i => !i.light), exits: [way] };
     expect(SceneTold.dark(bare, ['No light'])).toBe(SceneTold.unlit);
     expect(SceneTold.dark(bare, undefined)).toBeUndefined();
+    // Nor a prison, no way out of it to be taken (the oubliette's pit, OR-7923): no chandler's is within reach.
+    expect(SceneTold.dark({ ...bare, exits: [] }, ['No light'])).toBeUndefined();
+    expect(SceneTold.dark({ ...bare, exits: [{ ...way, blocked: 'Sheer walls.' }] }, ['No light'])).toBeUndefined();
   });
 });

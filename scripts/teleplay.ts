@@ -76,7 +76,8 @@ export class Teleplay {
   }
   private static readonly observable = new Set(['event', 'change', 'arrival', 'combat', 'sound', 'roll', 'telling', 'revelation']);
   private static spoken(b: Beat, l: Said[number], indications: boolean): string[] {
-    if (l.kind === 'speech') {
+    // Speech, or a line revealed that someone said (Morrow's threat, OR-7919: by its speaker).
+    if (l.kind === 'speech' || (l.by && /^‘/.test(l.text))) {
       const { words, around } = this.lifted(l.text), who = (l.by ?? b.talk ?? 'VOICE').toUpperCase();
       return [`${who}. ${words}`, ...indications && around ? [`[${around}]`] : []];
     }
