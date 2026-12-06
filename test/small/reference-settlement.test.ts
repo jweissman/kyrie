@@ -37,11 +37,15 @@ describe('the reference game\'s settlement', () => {
     // And Morwen Ashlock at the fire, who deals Fog (the arcana's first table: OR-2582).
     // And the Company's hand at the fire, and the delver overdue below (the second expedition: TownReturn); and its
     // old hand, away below until the first return, worth saving for (OR-5443). And the surveyor up the outside stair,
-    // found by asking after the map by the door, who sells the map of the land (the owner, 2 December; OR-7281).
-    expect(own.sort()).toEqual([`${t}_cohand`, `${t}_innkeeper`, `${t}_merchant`, `${t}_morwen`, `${t}_overdue`,
-      `${t}_priest`, `${t}_surveyor`, `${t}_traveller`, `${t}_veteran`]);
+    // found by asking after the map by the door, who sells the map of the land (the owner, 2 December; OR-7281). And
+    // the owner's town encounters (6 December; uneasy.kyrt): the Harts, Garrick Thorne and Wat, the hollow's
+    // wolves, and the Wizard of the Wicks.
+    expect(own.sort()).toEqual([`${t}_ant_bet`, `${t}_ant_oswy`, `${t}_cohand`, `${t}_innkeeper`, `${t}_merchant`,
+      `${t}_morwen`, `${t}_overdue`, `${t}_priest`, `${t}_surveyor`, `${t}_th_garrick`, `${t}_th_wat`, `${t}_th_wolves`,
+      `${t}_traveller`, `${t}_veteran`, `${t}_wk_wizard`]);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t} `, 'gm'))].map(m => m[1]!);
-    expect(places.sort()).toEqual([`${t}_green`, `${t}_room`, `${t}_shop`, `${t}_shrine`, `${t}_taproom`, `${t}_ud`].sort());
+    expect(places.sort()).toEqual([`${t}_ant_upstairs`, `${t}_green`, `${t}_room`, `${t}_shop`, `${t}_shrine`,
+      `${t}_taproom`, `${t}_ud`, `${t}_wk_shop`].sort());
     // No chandlery, general store, Hall or hill, notice of troubles, nor a letter sent up.
     expect(text).not.toMatch(new RegExp(`${t}_(chandlery|general|manor|stones_top|u_notice|letter_sent_up)\\b`));
     // The loft is the long haul's (OR-1130): asked for only once the company has been below.

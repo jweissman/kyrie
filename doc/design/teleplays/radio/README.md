@@ -15,6 +15,12 @@ fight and day; the only added words are the headings and `[EDITOR: …]` lines).
   line naming both, the dagger on the shelf. Its acts are `home-loop.acts.txt` (the runner's ids, chosen by a walker
   that knew the way, not by gold): `bun scripts/teleplay.ts doc/design/teleplays/radio/home-loop.acts.txt --world s0
   --as human/warrior/Aud --opening oubliette --out doc/design/teleplays/radio/home-loop`.
+- `town-antlers.*`, `town-hero-kept.*`, `town-hero-told.*`, `town-wicks.*`: the owner's town encounters of 6
+  December (../town-*.md), played on s0 from their `.acts.txt` labels. Spoken lines over all lines but the choices
+  and the editor's (a speaker's tag in brackets after its line, and the dice of a check, folded into nothing): the
+  antlers 62%, the hero 48% (kept) and 46% (told), the Wicks 82%; unfolded, 50%, 37%, 36% and 38%. What keeps the
+  hero under half is the engine's: its fight is told in the engine's voice, six lines without a word spoken, and a
+  Greets or a Result line's speech comes out as VOICE with its tag in brackets, unattributed.
 
 ## An honest reading of RL1, by the owner's questions
 

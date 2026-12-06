@@ -1,0 +1,36 @@
+> To the landing at Oakhythe
+
+> To the Wizard of the Wicks' shop
+
+> Talk to the Wizard of the Wicks
+‘Mind the floor!’ cries the Wizard of the Wicks, up to his ankles in wax. ‘Forever candles, a penny each. They never burn down!’
+
+> Ask the Wizard of the Wicks about the wax
+‘That’s the trouble with forever,’ says the Wizard of the Wicks. ‘They grow, and the mother candle grows most, lost in her own wax!’
+
+> Offer the Wizard of the Wicks a hand with the wax
+‘Would you?’ cries the Wizard of the Wicks. ‘Heat it, scrape it, find her. I’ll give you a card nobody else has.’
+
+> Take your leave of the Wizard of the Wicks
+‘Come back and tell me how it goes!’ calls the Wizard of the Wicks after you.
+
+> Stoke the stove under the wax
+‘Hotter!’ cries the Wizard of the Wicks. ‘Hotter! There, it moves!’ The wax on the floor goes soft and shining.
+
+> Scrape the soft wax off the boards · an even chance
+‘Floorboards!’ cries the Wizard of the Wicks. ‘Oak boards, and my lost slipper!’
+Aud makes the brawn check (d20 11 + strength 2 + brawn 2 = 15 against 13).
+
+> Search the cabinets for the candle that grows the most · an even chance
+‘Not that one,’ says the Wizard of the Wicks. ‘Nor that. She’s in here, I know it!’
+Aud fails the lore check (d20 7 + intelligence 0 = 7 against 13).
+
+> Search the cabinets for the candle that grows the most · an even chance
+‘Not that one,’ says the Wizard of the Wicks. ‘Nor that. She’s in here, I know it!’
+Aud fails the lore check (d20 3 + intelligence 0 = 3 against 13).
+
+> Search the cabinets for the candle that grows the most · an even chance
+‘That’s her, the mother of them all!’ cries the Wizard of the Wicks, pinching out a stub no longer than a thumb. ‘As I promised: the Wick. Omens in it, and there is no other.’
+Aud makes the lore check (d20 14 + intelligence 0 = 14 against 13).
+You take the Wick.
+The boards are scraped bare. One candle burns on the counter, the height it was this morning.

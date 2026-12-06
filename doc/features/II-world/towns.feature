@@ -108,3 +108,41 @@ Feature: Towns and their frames
     Status: open (7 Dec, register-1207)
     How: one archetype first, beside the first-town archetypes (OR-7590)
     When: M23, World
+
+  Scenario: is found by asking, and the secret kept once the wolves are down pays and shows on the green
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: World › The fading folk hero
+    Test: is found by asking, and the secret kept once the wolves are down pays and shows on the green
+
+  Scenario: is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: World › The Wizard of the Wicks
+    Test: is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury
+
+  @OR-7888 @P3 @requirement
+  Scenario: The microscope cure: a party shrunk to fight a sickness inside a body
+    Wanted: "A villager's terrible sickness. An elder remembers (true or imagined?) the town wizard shrinking a party
+      to fight a disease inside a body. A ruined arcology holds a Mathematical microscope: grants microvision; teaches
+      sublime shrinking (shrink item with permanency, plus a contingency: on near-lethal damage within 2 rounds,
+      teleport to free space at normal size); grants mass shrink person at will." | the owner, 6 December (batch 2)
+    Status: open (6 Dec)
+    How: a true Mathematical wonder in the arcology, the shrink rules built properly; a teleplay first
+      (doc/design/teleplays), scene-scripted, found by asking the elder
+    When: M22-beta, World
+
+  @OR-7889 @P3 @requirement
+  Scenario: The vile leader: a town ruled in fear, its resistance broken
+    Wanted: "A vile leader rules; citizens live in fear; the resistance has been broken by years of brutality." |
+      the owner, 6 December (batch 2)
+    Status: open (6 Dec)
+    How: the strategic adversary at town scale, its fear and a resistance the company can rebuild, every
+      consequence written to the world; a teleplay first
+    When: M22-beta, World
+
+  @OR-7890 @P3 @requirement
+  Scenario: The necromancers' black market of exhumed bodies
+    Wanted: "A black market for necromancers selling illegally exhumed bodies for rituals." | the owner, 6 December
+      (batch 2)
+    Status: open (6 Dec)
+    How: an undertown market found by investigation, its goods and its buyers real; a teleplay first
+    When: M22-beta, World

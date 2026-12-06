@@ -1,4 +1,4 @@
-# uneasy: what Trader 2 keeps back, for one who reads feeling (the mystic's first hour, OR-2440).
+# uneasy: what Trader 2 keeps back, for one who reads feeling (the mystic's first hour, OR-2440); and the town's own encounters.
 // A Kyr template (see src/world/kyr-template.ts), written for the reference game's first town (see
 // src/world/reference-settlement.ts). {s} is the settlement's id, {innkeeper} Trader 2's name. Once a telepath's
 // Empathy reads the unease (data/rules/minds.kyr: feels), the ring can be asked after and is let go at half its price.
@@ -9,4 +9,226 @@
   Topic {s}_ring with {s}_innkeeper "Ask {{s}_innkeeper} about the ring in the chest" when knows(actor, {s}_uneasy) once {
     Says "{{s}_innkeeper} lifts the lid of the chest: 'A delver took it off a finger in the barrows.' The ring goes down on the bench. 'It turns a blow, they say: a hundred and fifty coin.'".
     On discuss { Set price({s}_innkeeper_ring_of_protection_1) to 150. }
+  }
+// ---- The owner's town encounters (6 December), written with the ring into the reference game's first town only.
+// {t} is the settlement's id (as {s}), {town} its name. The teleplays are
+// doc/design/teleplays/town-antlers.md, town-hero.md and town-wicks.md; the ask is
+// doc/architecture/mission-22/beta/asks/2026-12-06-town-encounters.md. Nothing here is handed out: each begins with
+// a thing seen in the town and a question put to the right person, and each ends in a change the town keeps.
+//
+// ---- The antler tavern (a Fun Friday): Oswy Hart, who hunts for the house, has hung every rack he ever took in its
+// taproom. Asked about them, he wants the bare room upstairs made over without one more pair, and asks the company
+// out after an elk at first light. The room is made over one of three ways, kept; the hunt is a morning in the woods,
+// for a haunch smoked into rations.
+--- antlers
+  Relation {t}_ant_asked(group). Relation {t}_ant_hunted(group). Relation {t}_ant_out(). Measure {t}_ant_day(group).
+  Entity {t}_ant_racks: fact "Every rack of antlers in the house was taken by Oswy Hart, who hunts for it.".
+  Entity {t}_ant_room_known: fact "Oswy Hart has a bare room over the taproom to make over, and no antlers allowed in it.".
+  Observe {t}_ant_hung at {t}_taproom as fixture when true "Antlers hang on every wall here: sconces made of them, hooks made of them, a chandelier of them over the fire." teaches {t}_ant_racks.
+  Person {t}_ant_oswy "Oswy Hart" at {t}_taproom {
+    Role "a big, soft-spoken hunter who brings the house its venison". Ancestry human. Level 2. Peaceable. Manner cheerful. Pronouns he.
+    Greets "'Mind the chandelier!' says Oswy Hart. 'It catches hats.'".
+    Greets "'Wind's with us, and the bull's on the ride,' whispers Oswy Hart. 'Quiet now, or he's gone!'" when {t}_ant_out().
+    Greets "'Still standing,' says Oswy Hart, and looks up at the ceiling." when state({t}_ant_room, lodge).
+    Greets "'She sleeps up there now,' says Oswy Hart. 'Says it is the only room fit to sleep in.'" when state({t}_ant_room, greenwood).
+    Greets "'One pair,' says Oswy Hart, and holds up a finger. 'She counted.'" when state({t}_ant_room, single).
+  }
+  Topic {t}_ant_ask with {t}_ant_oswy "Ask Oswy Hart about the antlers" when knows(actor, {t}_ant_racks) once {
+    Says "'The missus says not another pair of antlers,' says Oswy Hart. 'She says the first one is one thing. The seventeenth isn't delighting nobody.'".
+    On discuss { Assert {t}_ant_asked(actor). Assert knows(actor, {t}_ant_room_known). Set {t}_ant_day(actor) to day(clock) + 1. }
+  }
+  Topic {t}_ant_missus with {t}_ant_oswy "Ask Oswy Hart about the missus" when {t}_ant_asked(actor) once {
+    Says "'Bet's upstairs, counting antlers,' says Oswy Hart. 'Go up and help her make the room over, will you? She'll like you better than me.'".
+  }
+  Topic {t}_ant_hunt with {t}_ant_oswy "Ask Oswy Hart what he hunts" when {t}_ant_asked(actor) once {
+    Says "'Elk!' says Oswy Hart. 'A bull up the ride, with a rack like a hay-rake. Meet me at the edge of the woods at dawn, and I'll not bring the head home.'".
+  }
+  Place {t}_ant_upstairs "the bare room over the taproom" is room within {t} at 1, 0 indoors.
+  Passage {t}_ant_stair "the stair behind the settle" is stair between {t}_taproom and {t}_ant_upstairs hidden until {t}_ant_room_known.
+  Person {t}_ant_bet "Bet Hart" at {t}_ant_upstairs {
+    Role "Oswy Hart's wife, small and sharp, with a broom". Ancestry human. Level 1. Peaceable. Manner acerbic. Pronouns she.
+    Greets "'Seventeen,' says Bet Hart, and points the broom. 'Seventeen pairs, and he calls it decorating!'".
+    Greets "'One pair,' says Bet Hart. 'I can live with one pair. I can even like it.'" when state({t}_ant_room, single).
+    Greets "'Pegs,' says Bet Hart. 'He's made them into pegs. It is still antlers, and I'll admit it is clever.'" when state({t}_ant_room, lodge).
+    Greets "'Green as a beech in May,' says Bet Hart. 'Not a horn in it. Best room under this roof, and it's mine.'" when state({t}_ant_room, greenwood).
+  }
+  Topic {t}_ant_want with {t}_ant_bet "Ask Bet Hart what the room should be" when true once {
+    Says "'A room, not a forest!' says Bet Hart. 'A bed no stag stares down on. You choose, you've an honest face.'".
+  }
+  Thing {t}_ant_room "the bare room" at {t}_ant_upstairs {
+    State bare "A good room under the eaves, bare boards and one window. Seventeen pairs of antlers lean against the wall, waiting.".
+    State single "One pair hangs over the bed, small and fine. The rest are stacked in the woodshed, where she cannot count them.".
+    State lodge "The racks are pegs and a rail for cloaks now, and a lamp hangs from the biggest. Nobody could call it more antlers. Everyone would.".
+    State greenwood "The walls are washed the green of beech leaves, and there is not one antler in the room. Oswy stands in the door and sighs.".
+    Change single "Hang one pair over the bed, and put the rest in the woodshed" from bare to single.
+    Change lodge "Turn the antlers into pegs, a rail and a lamp" from bare to lodge.
+    Change greenwood "Wash the walls green, and carry every antler out" from bare to greenwood.
+  }
+  // Out after the elk on the morning after he asked: Oswy waits at the edge of the woods from first light until late
+  // morning, and goes home when the hunt is done or the morning is.
+  Rule {t}_ant_sets_out when {t}_ant_asked(party) and not {t}_ant_hunted(party) and {t}_ant_day(party) >= 1 and day(clock) >= {t}_ant_day(party) and hour(clock) >= 5 and hour(clock) < 11 and not {t}_ant_out() {
+    Assert {t}_ant_out(). Retract at({t}_ant_oswy, {t}_taproom). Assert at({t}_ant_oswy, {t}_wood_edge).
+  }
+  Rule {t}_ant_home when {t}_ant_out() and ({t}_ant_hunted(party) or hour(clock) >= 11 or hour(clock) < 5) {
+    Retract {t}_ant_out(). Retract at({t}_ant_oswy, {t}_wood_edge). Assert at({t}_ant_oswy, {t}_taproom).
+  }
+  Observe {t}_ant_waits at {t}_wood_edge as sign when at({t}_ant_oswy, {t}_wood_edge) "Oswy Hart waits at the edge of the trees with a longbow and a coil of rope, breathing smoke.".
+  Action {t}_ant_stalk(actor: group, site: place) "Go after the elk with Oswy Hart" {
+    Requires able(actor) and at(actor, site) and at({t}_ant_oswy, site) and {t}_ant_out() and {t}_ant_asked(actor) and not {t}_ant_hunted(actor) and not dark().
+    Time 3 hours.
+    Resolve check(actor, woodcraft, dc_fair).
+    On success { Assert {t}_ant_hunted(actor). Increase quantity(actor, rations) by 4. }
+    Result "'There he is,' breathes Oswy Hart. 'See that rack? Steady... now!' The arrow sings, the bull goes down, and by noon Oswy is cutting you four days of smoked venison.".
+    Otherwise "'Twig!' groans Oswy Hart, as the bull crashes off into the holly. 'Never mind. Bet will be glad of it, anyway.'".
+  }
+//
+// ---- The fading folk hero: Garrick Thorne killed the Blackwater wolf twenty years ago, and the children of the town
+// play at being him. His sword hand shakes now; seen, he owns it, and pays the company to clear the wolves come back
+// to the old woods, and let him bring their pelts home as his. The company keeps his secret, or lets the truth out;
+// a mystic may counsel him to tell it himself, and a thief may stage the kill for the children to find.
+--- hero
+  Relation {t}_th_pact(group). Relation {t}_th_kept(group). Relation {t}_th_told(group). Relation {t}_th_owned(group).
+  Relation {t}_th_staged(group).
+  Entity {t}_th_legend: fact "The children of {town} play at Garrick Thorne killing the Blackwater wolf. He is the town's hero.".
+  Entity {t}_th_shakes: fact "Garrick Thorne's sword hand shakes. He cannot fight any more, and hides it.".
+  Entity {t}_th_wolves_known: fact "Wolves have come back to a hollow off the edge of the old woods, and Garrick Thorne cannot face them.".
+  Observe {t}_th_play at {t}_green as sign when not dark() and not {t}_th_told(party) and not {t}_th_owned(party) "Children on the green fight with sticks. One is the wolf; the rest are all Garrick Thorne." teaches {t}_th_legend.
+  Person {t}_th_garrick "Garrick Thorne" at {t}_taproom {
+    Role "a grey, broad old man with a famous sword he no longer draws". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns he.
+    Greets "'Garrick Thorne, bane of the Blackwater wolf!' says the grey man, and lifts his cup. 'Sit. Never mind the shaking.'".
+    Greets "'They still come calling,' says Garrick Thorne. 'I let them.'" when {t}_th_kept(party).
+    Greets "'You told them,' says Garrick Thorne. 'Twenty years, and you told them in an afternoon. Sit, then.'" when {t}_th_told(party).
+    Greets "'I teach them to run now,' says Garrick Thorne. 'It is the better half of it.'" when {t}_th_owned(party).
+  }
+  Topic {t}_th_ask with {t}_th_garrick "Ask Garrick Thorne about the Blackwater wolf" when knows(actor, {t}_th_legend) once {
+    Says "'Twenty winters ago, on the Blackwater ice!' says Garrick Thorne, and his cup rattles. 'It came for the miller's girl, and I put my spear down its throat.'".
+  }
+  Action {t}_th_watch(actor: group, site: place) "Watch Garrick Thorne's sword hand" {
+    Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and knows(actor, {t}_th_legend) and not knows(actor, {t}_th_shakes).
+    Time 10 minutes.
+    Resolve check(actor, insight, dc_fair).
+    On success { Assert knows(actor, {t}_th_shakes). }
+    Result "The hand on the cup shakes, and the one on the sword-hilt shakes worse. He sees you see it.".
+    Otherwise "An old man with a cup and a famous sword. He looks well enough.".
+  }
+  // Or asked of the one who hears everything in the town (Trader 2): the right person to ask.
+  Topic {t}_th_gossip with {t}_innkeeper "Ask {{t}_innkeeper} about Garrick Thorne" when knows(actor, {t}_th_legend) and not knows(actor, {t}_th_shakes) once {
+    Says "'Garrick?' says {{t}_innkeeper}, leaning over the board. 'Not drawn that sword in five years. His fingers shake so, he drinks with two.'".
+    On discuss { Assert knows(actor, {t}_th_shakes). }
+  }
+  Topic {t}_th_confide with {t}_th_garrick "Ask Garrick Thorne about his hand" when knows(actor, {t}_th_shakes) and not {t}_th_pact(actor) once {
+    Says "'Wolves, in a hollow past the edge of the woods,' says Garrick Thorne, low. 'Kill them for me, and let me carry the pelts home. Twelve coin, and not a word to the children.'".
+    On discuss { Assert {t}_th_pact(actor). Assert knows(actor, {t}_th_wolves_known). }
+  }
+  Topic {t}_th_why with {t}_th_garrick "Ask Garrick Thorne why he will not go himself" when {t}_th_pact(actor) once {
+    Says "'See this!' says Garrick Thorne, holding up the shaking fist. 'I'd drop the sword at the sight of a wolf. Every child in {town} would see their hero on his back!'".
+  }
+  Topic {t}_th_kids with {t}_th_garrick "Ask Garrick Thorne about the children" when {t}_th_pact(actor) once {
+    Says "'At my step every morning,' says Garrick Thorne. 'Show us the spear, Garrick! Tell the ice again!'".
+  }
+  Topic {t}_th_game with {t}_th_wat "Ask Wat about the wolf game" when true once {
+    Says "'I'm Garrick, and Tom's the wolf,' says Wat. 'The real Garrick's going up to kill the hollow wolves soon. He promised!'".
+  }
+  Person {t}_th_wat "Wat" at {t}_green {
+    Role "a boy of eight with a stick for a sword". Ancestry human. Level 1. Peaceable. Manner jovial. Pronouns he.
+    Greets "'Stand back, wolf!' shouts Wat, and waves his stick. 'I'm Garrick Thorne, and I've killed a hundred of you!'".
+    Greets "'Did you see him? He killed two!' shouts Wat. 'Garrick Thorne!'" when {t}_th_kept(party) or {t}_th_staged(party).
+    Greets "'I'm the wolf-killer now,' says Wat. 'Garrick says anybody can be, if they practise.'" when {t}_th_owned(party).
+  }
+  Place {t}_th_hollow "the wolf hollow" is room within {t}_wood at 1, 3 outdoors.
+  Passage {t}_th_hollow_way "the sheep-track into the hollow" is path between {t}_wood_edge and {t}_th_hollow taking 20 minutes hidden until {t}_th_wolves_known.
+  Observe {t}_th_hollow_scene at {t}_th_hollow as fixture when true "A dip of bracken under a rock, gnawed bones in it, and a smell like wet dog.".
+  Person {t}_th_wolves "the wolves of the hollow" at {t}_th_hollow {
+    Role "lean grey wolves come down off the hill for the sheep". Species wolf. Numbers 2. Level 1. Temperament territorial. Lair {t}_th_hollow.
+    Warns "Two grey shapes stand up out of the bracken, heads low.".
+  }
+  Initially Set encounterXp({t}_th_wolves) to 60.
+  // The four endings, each kept: his secret, the truth told, his own telling (a mystic's counsel), or the kill staged
+  // for the children to find (a thief's). Kept and staged pay; told and owned do not.
+  Action {t}_th_keep(actor: group, site: place) "Give Garrick Thorne the pelts, and keep his secret" {
+    Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and {t}_th_pact(actor) and not able({t}_th_wolves)
+      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+    Time 10 minutes.
+    On success { Assert {t}_th_kept(actor). Increase quantity(actor, gold) by 12. }
+    Result "'Twelve, as I swore,' says Garrick Thorne, counting under the table. 'Not a word, ever.' He goes out with the pelts over his shoulder, to cheering.".
+  }
+  Action {t}_th_tell "Tell the children on the green the truth about the wolves" at {t}_green {
+    Requires {t}_th_pact(actor) and not able({t}_th_wolves) and not dark()
+      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+    Time 10 minutes.
+    On success { Assert {t}_th_told(actor). }
+    Result "'It wasn't Garrick?' says Wat, and his stick drops. 'Then he's only a grandad.'".
+  }
+  Action {t}_th_counsel(actor: group, site: place, mystic: member) "Counsel Garrick Thorne to tell the children himself" {
+    Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and memberOf(mystic, actor) and hasCalling(mystic, calling_mystic)
+      and {t}_th_pact(actor) and not able({t}_th_wolves)
+      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+    Time 30 minutes.
+    Resolve check(actor, insight, dc_fair).
+    On success { Assert {t}_th_owned(actor). }
+    Result "'Curse you, but so be it,' says Garrick Thorne. 'Children! My sword-arm shakes, and I'll not lie to you.'".
+    Otherwise "'Not yet,' says Garrick Thorne. 'Not today.'".
+  }
+  Action {t}_th_stage(actor: group, site: place, thief: member) "Stage Garrick over the dead wolves for the children to find" {
+    Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and memberOf(thief, actor) and hasCalling(thief, calling_thief)
+      and {t}_th_pact(actor) and not able({t}_th_wolves)
+      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+    Time 2 hours.
+    Resolve check(actor, deception, dc_fair).
+    On success { Assert {t}_th_staged(actor). Increase quantity(actor, gold) by 15. }
+    Result "'Help! In the hollow!' you shout, and the children come running. 'Back, children!' roars Garrick Thorne over the dead wolves, his bloody sword high. Later he pays you fifteen without counting.".
+    Otherwise "'Who's that with him?' says Wat, too soon. 'Home, all of you,' says Garrick Thorne.".
+  }
+  Observe {t}_th_hero at {t}_green as sign when {t}_th_kept(party) or {t}_th_staged(party) "Two wolf pelts hang on Garrick Thorne's door, and the children leave him flowers on the step.".
+  Observe {t}_th_truth at {t}_green as sign when {t}_th_told(party) "Garrick Thorne's door stays shut. The children play at wolves now, and a stranger always wins.".
+  Observe {t}_th_teaches at {t}_green as sign when {t}_th_owned(party) "On the green Garrick Thorne shows the children how to set a spear against a wolf, sitting down.".
+//
+// ---- The Wizard of the Wicks: a narrow door off the green, wax running out under it. Within, a man in a lumpy white
+// cloak sells candles that never stop growing. Helped to heat, scrape and find the mother candle, he gives the company
+// the one card of his own: the Wick (data/catalog/items/arcana.json; its rules are data/rules/arcana.kyr's).
+--- wicks
+  Relation {t}_wk_asked(group). Relation {t}_wk_hot(group). Relation {t}_wk_scraped(group). Relation {t}_wk_clean(group).
+  Entity {t}_wk_seen: fact "Wax runs out under a narrow door off the green, white and warm.".
+  Observe {t}_wk_trickle at {t}_green as sign when not {t}_wk_clean(party) "Under a narrow door off the green a white tongue of wax has run out over the step and set." teaches {t}_wk_seen.
+  Place {t}_wk_shop "the Wizard of the Wicks' shop" is room within {t} at 2, 0 indoors.
+  Passage {t}_wk_door "the narrow door with wax under it" is door between {t}_green and {t}_wk_shop hidden until {t}_wk_seen.
+  Observe {t}_wk_flood at {t}_wk_shop as fixture when not {t}_wk_clean(party) "Wax spills from every cabinet, warm and slow. On the shelves candles burn as tall as a child, and taller than yesterday.".
+  Observe {t}_wk_after at {t}_wk_shop as fixture when {t}_wk_clean(party) "The boards are scraped bare. One candle burns on the counter, the height it was this morning.".
+  Person {t}_wk_wizard "the Wizard of the Wicks" at {t}_wk_shop {
+    Role "a small man in a lumpy white cloak who sells candles that never burn down". Ancestry human. Calling mage. Level 3. Peaceable. Manner cheerful. Pronouns he.
+    Greets "'Mind the floor!' cries the Wizard of the Wicks, up to his ankles in wax. 'Forever candles, a penny each. They never burn down!'".
+    Greets "'Clean,' says the Wizard of the Wicks, and touches the counter to be sure." when {t}_wk_clean(party).
+    Sells candle for 1 coin from 6.
+  }
+  Topic {t}_wk_ask with {t}_wk_wizard "Ask the Wizard of the Wicks about the wax" when true once {
+    Says "'That's the trouble with forever,' says the Wizard of the Wicks. 'They grow, and the mother candle grows most, lost in her own wax!'".
+  }
+  Topic {t}_wk_help with {t}_wk_wizard "Offer the Wizard of the Wicks a hand with the wax" when true once {
+    Says "'Would you?' cries the Wizard of the Wicks. 'Heat it, scrape it, find her. I'll give you a card nobody else has.'".
+    On discuss { Assert {t}_wk_asked(actor). }
+  }
+  Topic {t}_wk_name with {t}_wk_wizard "Ask the Wizard of the Wicks about his name" when true once {
+    Says "'Self-given!' says the Wizard of the Wicks. 'I lit a candle forty years ago, and it is still going. That makes a wizard, in my book.'".
+  }
+  Action {t}_wk_heat(actor: group, site: place) "Stoke the stove under the wax" {
+    Requires able(actor) and at(actor, site) and at({t}_wk_wizard, site) and {t}_wk_asked(actor) and not {t}_wk_hot(actor).
+    Time 30 minutes.
+    On success { Assert {t}_wk_hot(actor). }
+    Result "'Hotter!' cries the Wizard of the Wicks. 'Hotter! There, it moves!' The wax on the floor goes soft and shining.".
+  }
+  Action {t}_wk_scrape(actor: group, site: place) "Scrape the soft wax off the boards" {
+    Requires able(actor) and at(actor, site) and {t}_wk_hot(actor) and not {t}_wk_scraped(actor).
+    Time 1 hours.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Assert {t}_wk_scraped(actor). }
+    Result "'Floorboards!' cries the Wizard of the Wicks. 'Oak boards, and my lost slipper!'".
+    Otherwise "'Faster, it's setting!' wails the Wizard of the Wicks. 'Oh, it's set.'".
+  }
+  Action {t}_wk_find(actor: group, site: place) "Search the cabinets for the candle that grows the most" {
+    Requires able(actor) and at(actor, site) and at({t}_wk_wizard, site) and {t}_wk_scraped(actor) and not {t}_wk_clean(actor).
+    Time 30 minutes.
+    Resolve check(actor, lore, dc_fair).
+    On success { Assert {t}_wk_clean(actor). Give the_wick to actor. }
+    Result "'That's her, the mother of them all!' cries the Wizard of the Wicks, pinching out a stub no longer than a thumb. 'As I promised: the Wick. Omens in it, and there is no other.'".
+    Otherwise "'Not that one,' says the Wizard of the Wicks. 'Nor that. She's in here, I know it!'".
   }

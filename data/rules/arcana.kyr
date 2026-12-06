@@ -294,5 +294,20 @@ Module world_arcana "The arcana: cards that are charms" {
   // ---- XIX, the Sun: never benighted (sunlight carried into any dark, and what fears the sun fears its holder); and
   // never unseen (stealth renounced: no act that goes unseen is offered). Lifting fear waits (OR-6254).
   Initially Assert cardGrants(arcanum_sun, sunlight). Initially Assert cardWithholds(arcanum_sun, stealth).
+  // ---- The Wick (the owner's town encounters, 6 December): the Wizard of the Wicks' one card, found nowhere else
+  // (data/generation/town/uneasy.kyrt's wicks). Worn, it lends augury (the catalog's grants); carried three days
+  // by one who can learn the spell, it teaches it for good, at a lesson's price (canTrain: the experience a lesson
+  // asks). Its light three times as long, and its radiance doubled on the undead by night, wait on OR-7885 and OR-7886.
+  Action learn_wick(actor: group, bearer: member, card: item) "Learn augury by the light of {card}" {
+    Description "Carried three days, the Wick's one lesson is learnt: augury, kept for good whether or not the card is.".
+    Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+      and itemKind(card, the_wick) and ripe(actor, the_wick) and canTrain(bearer, augury).
+    Time 1.
+    Resolve train(augury, bearer).
+    Result "{bearer} reads the wax on {card} by its own small flame, and comes away knowing the omens.".
+  }
+  Rule wick_taken_up when company(?c) and holding(?c, the_wick) and heldSince(?c, the_wick) < 1 {
+    Set heldSince(?c, the_wick) to watch(clock) + 1.
+  }
   Goal false.
 }

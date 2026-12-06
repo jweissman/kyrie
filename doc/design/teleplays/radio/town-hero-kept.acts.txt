@@ -1,0 +1,31 @@
+To Finnan's house
+Talk to Garrick Thorne
+Ask Garrick Thorne about the Blackwater wolf
+?Take your leave
+{"act":"talk:region__s1_innkeeper"}
+Ask Finnan about Garrick Thorne
+?Take your leave
+Talk to Garrick Thorne
+Ask Garrick Thorne about his hand
+Ask Garrick Thorne why he will not go himself
+?Ask Garrick Thorne about the children
+?Something else
+?Ask Garrick Thorne about the children
+?Take your leave
+To the landing
+?Talk to Wat
+?Ask Wat about the wolf game
+?Take your leave
+old woods
+To the wolf hollow
+Attack
+To the edge of the old woods
+?Take your leave
+To the landing
+To Finnan's house
+?Talk to Garrick Thorne
+Give Garrick Thorne the pelts
+?Take your leave
+To the landing
+?Talk to Wat
+?Take your leave

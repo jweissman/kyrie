@@ -1,0 +1,78 @@
+> To Finnan's house
+
+The children of Oakhythe play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. Boats put in at Oakhythe because the Mosstarn is shallow and foul everywhere else along this shore. What boats bring in, carts take away. The oldest house in Oakhythe is the Haywards’. The old woods come down to the last field above Oakhythe.
+‘Work?’ says Finnan. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.’
+
+> Talk to Garrick Thorne
+‘Garrick Thorne, bane of the Blackwater wolf!’ says the grey man, and lifts his cup. ‘Sit. Never mind the shaking.’
+
+> Ask Garrick Thorne about the Blackwater wolf
+‘Twenty winters ago, on the Blackwater ice!’ says Garrick Thorne, and his cup rattles. ‘It came for the miller’s girl, and I put my spear down its throat.’
+
+> Take your leave of Garrick Thorne
+Garrick Thorne turns away before you have finished.
+
+> Ask Finnan about Garrick Thorne
+‘Garrick?’ says Finnan, leaning over the board. ‘Not drawn that sword in five years. His fingers shake so, he drinks with two.’
+Finnan looks at your boots before your face.
+‘You’re not from here. What brings you up to the old woods?’
+
+> Take your leave of Finnan
+Finnan lifts a hand, once.
+
+> Talk to Garrick Thorne
+Garrick Thorne turns to you.
+
+> Ask Garrick Thorne about his hand
+‘Wolves, in a hollow past the edge of the woods,’ says Garrick Thorne, low. ‘Kill them for me, and let me carry the pelts home. Twelve coin, and not a word to the children.’
+
+> Ask Garrick Thorne why he will not go himself
+‘See this!’ says Garrick Thorne, holding up the shaking fist. ‘I’d drop the sword at the sight of a wolf. Every child in Oakhythe would see their hero on his back!’
+
+> Ask Garrick Thorne about the children
+‘At my step every morning,’ says Garrick Thorne. ‘Show us the spear, Garrick! Tell the ice again!’
+
+> Take your leave of Garrick Thorne
+Garrick Thorne turns away before you have finished.
+
+> To the landing at Oakhythe
+
+> Talk to Wat
+‘Stand back, wolf!’ shouts Wat, and waves his stick. ‘I’m Garrick Thorne, and I’ve killed a hundred of you!’
+
+> Ask Wat about the wolf game
+‘I’m Garrick, and Tom’s the wolf,’ says Wat. ‘The real Garrick’s going up to kill the hollow wolves soon. He promised!’
+
+> Take your leave of Wat
+‘Off you go, then,’ says Wat. ‘Tell me after.’
+
+> Into the old woods above Oakhythe
+
+> To the wolf hollow
+Two grey shapes stand up out of the bracken, heads low.
+The wolves of the hollow are watching you. In 8 minutes they will be on you.
+
+> Attack the wolves of the hollow
+Aud uses Sweeping Strike on Wolf 1, and it lands, for 11. Wolf 1 falls.
+Wolf 2’s bite catches Aud, for 3.
+Aud uses Cleave on Wolf 2, and it lands, for 8. Wolf 2 falls.
+The fight is won.
+
+> To the edge of the old woods
+
+> Out to the landing at Oakhythe
+
+> Talk to Wat
+Wat turns to you.
+
+> Take your leave of Wat
+‘Off you go, then,’ says Wat. ‘Tell me after.’
+
+> Tell the children on the green the truth about the wolves
+‘It wasn’t Garrick?’ says Wat, and his stick drops. ‘Then he’s only a grandad.’
+Garrick Thorne’s door stays shut. The children play at wolves now, and a stranger always wins.
+
+> To Finnan's house
+
+> Talk to Garrick Thorne
+Garrick Thorne turns to you.

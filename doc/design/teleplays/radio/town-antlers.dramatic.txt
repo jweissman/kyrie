@@ -1,0 +1,70 @@
+== ACT. DAY 1 ==
+[chooses: To Finnan's house]
+[EDITOR: nothing is told here.]
+NARRATOR. The children of Oakhythe play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. Boats put in at Oakhythe because the Mosstarn is shallow and foul everywhere else along this shore. What boats bring in, carts take away. The oldest house in Oakhythe is the Haywards’. The old woods come down to the last field above Oakhythe.
+VOICE. Work? Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.
+[chooses: Talk to Oswy Hart]
+VOICE. Mind the chandelier! It catches hats.
+
+-- SCENE. Finnan's house, with Oswy Hart --
+[chooses: Ask Oswy Hart about the antlers]
+OSWY HART. The missus says not another pair of antlers. She says the first one is one thing. The seventeenth isn’t delighting nobody.
+[chooses: Ask Oswy Hart about the missus]
+OSWY HART. Bet’s upstairs, counting antlers. Go up and help her make the room over, will you? She’ll like you better than me.
+[chooses: Ask Oswy Hart what he hunts]
+OSWY HART. Elk! A bull up the ride, with a rack like a hay-rake. Meet me at the edge of the woods at dawn, and I’ll not bring the head home.
+
+-- SCENE. Finnan's house --
+[chooses: Take your leave of Oswy Hart]
+VOICE. Come back and tell me how it goes!
+[calls Oswy Hart after you.]
+
+-- SCENE. the bare room over the taproom --
+[chooses: To the bare room over the taproom]
+[EDITOR: nothing is told here.]
+[chooses: Talk to Bet Hart]
+VOICE. Seventeen. Seventeen pairs, and he calls it decorating!
+[and points the broom.]
+
+-- SCENE. the bare room over the taproom, with Bet Hart --
+[chooses: Ask Bet Hart what the room should be]
+BET HART. A room, not a forest! A bed no stag stares down on. You choose, you’ve an honest face.
+
+-- SCENE. the bare room over the taproom --
+[chooses: Take your leave of Bet Hart]
+VOICE. Don’t let me keep you.
+[chooses: Hang one pair over the bed, and put the rest in the woodshed]
+NARRATOR. One pair hangs over the bed, small and fine. The rest are stacked in the woodshed, where she cannot count them.
+
+-- SCENE. Finnan's house --
+[chooses: Out to Finnan's house]
+[EDITOR: nothing is told here.]
+[chooses: Wait until dark]
+NARRATOR. The wind gets up as the light goes. It is dark.
+
+== ACT. DAY 2 ==
+[chooses: Wait until first light]
+NARRATOR. The wind keeps on through the last of the night, and the morning comes up hard and bright.
+NARRATOR. It is a long time since you slept. You are weary, and will fight the worse for it until you sleep.
+
+-- SCENE. the landing at Oakhythe --
+[chooses: To the landing at Oakhythe]
+[EDITOR: nothing is told here.]
+
+-- SCENE. the edge of the old woods --
+[chooses: Into the old woods above Oakhythe]
+[EDITOR: nothing is told here.]
+[chooses: Talk to Oswy Hart]
+NARRATOR. Oswy Hart turns to you.
+[chooses: Go after the elk with Oswy Hart · an even chance]
+VOICE. There he is. See that rack? Steady... Now!
+[breathes Oswy Hart. The arrow sings, the bull goes down, and by noon Oswy is cutting you four days of smoked venison.]
+NARRATOR. Wenna makes the woodcraft check (d20 19 + wisdom 1 + woodcraft 2 = 22 against 13).
+
+-- SCENE. the landing at Oakhythe --
+[chooses: Out to the landing at Oakhythe]
+[EDITOR: nothing is told here.]
+
+-- SCENE. Finnan's house --
+[chooses: To Finnan's house]
+[EDITOR: nothing is told here.]

@@ -148,3 +148,17 @@ Feature: Pastimes and pleasures
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: Pleasure › Fog in the first town
     Test: is played from the four, every row doing something, and left where the way out says (OR-6160)
+
+  Scenario: asks the room made over one way, keeps it, and takes the company after the elk next morning
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › The antler tavern (a Fun Friday)
+    Test: asks the room made over one way, keeps it, and takes the company after the elk next morning
+
+  @OR-7887 @P3 @requirement
+  Scenario: The elk hunt yields meat as the five-colour economy counts it
+    Wanted: Oswy Hart's elk hunt (data/generation/town/uneasy.kyrt's antlers) yields four days of rations; where
+      the five-colour economy has meat (the owner, 5 December), the haunch is meat, sold or eaten as meat is | the
+      owner's town encounters, 6 December
+    Status: open (6 Dec)
+    How: once meat is a good of its own, the hunt's success gives it in place of rations
+    When: M22-beta, World

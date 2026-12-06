@@ -1,0 +1,57 @@
+> To Finnan's house
+
+The children of Oakhythe play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. Boats put in at Oakhythe because the Mosstarn is shallow and foul everywhere else along this shore. What boats bring in, carts take away. The oldest house in Oakhythe is the Haywards’. The old woods come down to the last field above Oakhythe.
+‘Work?’ says Finnan. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the woods.’
+
+> Talk to Oswy Hart
+‘Mind the chandelier!’ says Oswy Hart. ‘It catches hats.’
+
+> Ask Oswy Hart about the antlers
+‘The missus says not another pair of antlers,’ says Oswy Hart. ‘She says the first one is one thing. The seventeenth isn’t delighting nobody.’
+
+> Ask Oswy Hart about the missus
+‘Bet’s upstairs, counting antlers,’ says Oswy Hart. ‘Go up and help her make the room over, will you? She’ll like you better than me.’
+
+> Ask Oswy Hart what he hunts
+‘Elk!’ says Oswy Hart. ‘A bull up the ride, with a rack like a hay-rake. Meet me at the edge of the woods at dawn, and I’ll not bring the head home.’
+
+> Take your leave of Oswy Hart
+‘Come back and tell me how it goes!’ calls Oswy Hart after you.
+
+> To the bare room over the taproom
+
+> Talk to Bet Hart
+‘Seventeen,’ says Bet Hart, and points the broom. ‘Seventeen pairs, and he calls it decorating!’
+
+> Ask Bet Hart what the room should be
+‘A room, not a forest!’ says Bet Hart. ‘A bed no stag stares down on. You choose, you’ve an honest face.’
+
+> Take your leave of Bet Hart
+‘Don’t let me keep you,’ says Bet Hart.
+
+> Hang one pair over the bed, and put the rest in the woodshed
+One pair hangs over the bed, small and fine. The rest are stacked in the woodshed, where she cannot count them.
+
+> Out to Finnan's house
+
+> Wait until dark
+The wind gets up as the light goes. It is dark.
+
+> Wait until first light
+The wind keeps on through the last of the night, and the morning comes up hard and bright.
+It is a long time since you slept. You are weary, and will fight the worse for it until you sleep.
+
+> To the landing at Oakhythe
+
+> Into the old woods above Oakhythe
+
+> Talk to Oswy Hart
+Oswy Hart turns to you.
+
+> Go after the elk with Oswy Hart · an even chance
+‘There he is,’ breathes Oswy Hart. ‘See that rack? Steady... Now!’ The arrow sings, the bull goes down, and by noon Oswy is cutting you four days of smoked venison.
+Wenna makes the woodcraft check (d20 19 + wisdom 1 + woodcraft 2 = 22 against 13).
+
+> Out to the landing at Oakhythe
+
+> To Finnan's house

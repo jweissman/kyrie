@@ -1,0 +1,44 @@
+== ACT. DAY 1 ==
+[chooses: To the landing at Oakhythe]
+[EDITOR: nothing is told here.]
+
+-- SCENE. the Wizard of the Wicks' shop --
+[chooses: To the Wizard of the Wicks' shop]
+[EDITOR: nothing is told here.]
+[chooses: Talk to the Wizard of the Wicks]
+VOICE. Mind the floor! Forever candles, a penny each. They never burn down!
+[cries the Wizard of the Wicks, up to his ankles in wax.]
+
+-- SCENE. the Wizard of the Wicks' shop, with the Wizard of the Wicks --
+[chooses: Ask the Wizard of the Wicks about the wax]
+THE WIZARD OF THE WICKS. That’s the trouble with forever. They grow, and the mother candle grows most, lost in her own wax!
+[says the Wizard of the Wicks.]
+[chooses: Offer the Wizard of the Wicks a hand with the wax]
+THE WIZARD OF THE WICKS. Would you? Heat it, scrape it, find her. I’ll give you a card nobody else has.
+[cries the Wizard of the Wicks.]
+
+-- SCENE. the Wizard of the Wicks' shop --
+[chooses: Take your leave of the Wizard of the Wicks]
+VOICE. Come back and tell me how it goes!
+[calls the Wizard of the Wicks after you.]
+[chooses: Stoke the stove under the wax]
+VOICE. Hotter! Hotter! There, it moves!
+[cries the Wizard of the Wicks. The wax on the floor goes soft and shining.]
+[chooses: Scrape the soft wax off the boards · an even chance]
+VOICE. Floorboards! Oak boards, and my lost slipper!
+[cries the Wizard of the Wicks.]
+NARRATOR. Aud makes the brawn check (d20 11 + strength 2 + brawn 2 = 15 against 13).
+[chooses: Search the cabinets for the candle that grows the most · an even chance]
+VOICE. Not that one. Nor that. She’s in here, I know it!
+[says the Wizard of the Wicks.]
+NARRATOR. Aud fails the lore check (d20 7 + intelligence 0 = 7 against 13).
+[chooses: Search the cabinets for the candle that grows the most · an even chance]
+VOICE. Not that one. Nor that. She’s in here, I know it!
+[says the Wizard of the Wicks.]
+NARRATOR. Aud fails the lore check (d20 3 + intelligence 0 = 3 against 13).
+[chooses: Search the cabinets for the candle that grows the most · an even chance]
+VOICE. That’s her, the mother of them all! As I promised: the Wick. Omens in it, and there is no other.
+[cries the Wizard of the Wicks, pinching out a stub no longer than a thumb.]
+NARRATOR. Aud makes the lore check (d20 14 + intelligence 0 = 14 against 13).
+NARRATOR. You take the Wick.
+NARRATOR. The boards are scraped bare. One candle burns on the counter, the height it was this morning.

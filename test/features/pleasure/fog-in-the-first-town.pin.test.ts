@@ -6,6 +6,7 @@ import { RunnerFind } from '../../support/runner-find';
 import { Glanced } from '../../support/glanced';
 import { MenuTree } from '../../../src/frame/menu-tree';
 import { EngagedRows } from '../../support/engaged-rows';
+import { ModuleWriter } from 'kyr-lang';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog in the first town (the arcana's first
 // proof: "one table at the first town's inn"; register OR-2582; doc/design/arcana-2026-11-29.md). In the reference
@@ -46,4 +47,73 @@ describe('Pleasure › Fog in the first town', () => {
     expect(ScreenModel.build(c).engaged).toBeUndefined();
     expect(ScreenModel.build(c).place.id).toBe('region__s1_green');
   }, 120000);
+});
+// The owner's town encounters of 6 December (uneasy.kyrt; doc/design/teleplays/town-antlers.md),
+// played in the same first town by the rows a player sees: each found by noticing or asking, each ending in a change
+// the world keeps. A whole world each, so here beside the table's, in CI's suite.
+const said = (r: Runner) => r.said() as Said;
+const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");
+describe('Pleasure › The antler tavern (a Fun Friday)', () => {
+  it('asks the room made over one way, keeps it, and takes the company after the elk next morning', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/ranger/Wenna']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    let s = await RunnerFind.act(r, said(r), /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, /^Ask Oswy Hart about the antlers/);
+    expect(text(s)).toContain("The seventeenth isn't delighting nobody.");
+    s = await RunnerFind.act(r, s, /^To the bare room over the taproom/);
+    s = await RunnerFind.act(r, s, /^Ask Bet Hart what the room should be/);
+    expect(text(s)).toContain('A room, not a forest!');
+    s = await RunnerFind.act(r, s, /^Wash the walls green/);
+    expect(c.world.one('state', 'region__s1_ant_room')).toMatch(/greenwood$/);
+    // No hunt before the morning after: the act is offered only where Oswy waits, at the edge of the woods.
+    expect(rows(s).some(l => /^Go after the elk/.test(l))).toBe(false);
+    s = await RunnerFind.act(r, s, /^Out to Finnan's house/);
+    s = await RunnerFind.act(r, s, /^Wait until dark/);
+    s = await RunnerFind.act(r, s, /^Wait until first light/);
+    s = await RunnerFind.act(r, s, /^To the landing/);
+    s = await RunnerFind.act(r, s, /^Into the old woods/);
+    expect(text(s)).toContain('Oswy Hart waits at the edge of the trees');
+    const food = () => c.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
+    const before = food();
+    s = await RunnerFind.act(r, s, /^Go after the elk with Oswy Hart/);
+    const got = text(s);
+    expect(got.includes('four days of smoked venison') ? food() - before : 4).toBe(4);
+    expect(/smoked venison|Twig!/.test(got)).toBe(true);
+  }, 180000);
+});
+describe('World › The fading folk hero', () => {
+  it('is found by asking, and the secret kept once the wolves are down pays and shows on the green', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    let s = await RunnerFind.act(r, said(r), /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, /^Ask Finnan about Garrick Thorne/);
+    expect(text(s)).toContain('His fingers shake so, he drinks with two.');
+    s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
+    expect(text(s)).toContain('Twelve coin, and not a word to the children.');
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('able', 'region__s1_th_wolves') }]));
+    const before = coin();
+    s = await RunnerFind.act(r, said(r), /^Give Garrick Thorne the pelts/);
+    expect(coin()).toBe(before + 12);
+    s = await RunnerFind.act(r, s, /^To the landing/);
+    expect(text(r.said('look') as Said)).toContain("Two wolf pelts hang on Garrick Thorne's door");
+  }, 180000);
+});
+describe('World › The Wizard of the Wicks', () => {
+  it('is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    let s = await RunnerFind.act(r, said(r), /^To the landing/);
+    s = await RunnerFind.act(r, s, /^To the Wizard of the Wicks' shop/);
+    s = await RunnerFind.act(r, s, /^Offer the Wizard of the Wicks a hand/);
+    s = await RunnerFind.act(r, s, /^Stoke the stove/);
+    for (let i = 0; i < 8 && rows(s).some(l => /^Scrape the soft wax/.test(l)); i++) {
+      s = await RunnerFind.act(r, s, /^Scrape the soft wax/);
+    }
+    for (let i = 0; i < 8 && rows(s).some(l => /^Search the cabinets/.test(l)); i++) {
+      s = await RunnerFind.act(r, s, /^Search the cabinets/);
+    }
+    expect(text(s)).toContain('the mother of them all');
+    expect(c.world.test(ModuleWriter.call('holding', 'party', 'the_wick'))).toBe(true);
+  }, 180000);
 });

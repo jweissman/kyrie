@@ -164,9 +164,11 @@ export class ReferenceSettlement {
   // What Trader 2 keeps back, for one who reads feeling (a telepath's Empathy: data/rules/minds.kyr's feels): unease
   // over a ring in the chest, come up off a dead hand. Once it is read, it can be asked after, and the ring is let go
   // at half its price (the mystic's first hour, OR-2440). Nobody else is told: the town stays thin to everyone else.
+  // And the owner's town encounters of 6 December (uneasy.kyrt's antlers, hero and wicks): the antler tavern, the
+  // fading hero and the Wizard of the Wicks, each found by noticing or asking.
   private static uneasy(s: Settlement): string[] {
     return KyrTemplates.declared(ReferenceSettlement.ring.sections.flatMap(x => x.lines),
-      { s: s.id, innkeeper: s.innkeeper }, 'uneasy ring');
+      { s: s.id, innkeeper: s.innkeeper, t: s.id, town: s.name }, 'uneasy ring');
   }
   private static readonly ring = KyrTemplates.parse(uneasy);
   // The window table (neighbours.kyrt's table section), its game dealt where the town's people sit.
