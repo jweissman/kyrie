@@ -11,8 +11,8 @@ import { RowDepth, type Depth } from './row-depth';
 // for every client, the page drawing a row's intent where it has no room for its title, the terminal printing it,
 // and both saying its title and its why on asking. The four's titles are the engine's words for them (FourWords), each
 // also by the act the glance leads with (its choice), as the page draws them; every other row's is its own label.
-// No row of the place or a talk is held (OR-185: every act is taken at a press), so each that has more says it is
-// reached beside it (Depth.more: 'beside').
+// A row of the place or a talk is taken at a press (OR-185), so each that has more says it is reached beside it
+// (Depth.more: 'beside'), but for one its act says is held (Press hold.: the oubliette's matches), read at a press.
 export class RowDepths {
   static placed(frame: Pick<Frame, 'screen' | 'leaf'>, place: PlaceAsked, menu: Menu): PlaceAsked {
     const g = frame.leaf.glance, primary = place.page.at ? [] : g?.offer?.primary ?? [];
@@ -21,7 +21,7 @@ export class RowDepths {
     const depths: Record<string, Depth> = {};
     place.rows.forEach((r, i) => {
       const led = i < place.promoted ? primary[i]?.choice : undefined;
-      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id]);
+      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id], r.press);
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });

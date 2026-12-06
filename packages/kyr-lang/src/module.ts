@@ -60,6 +60,8 @@ export interface Operator {
   otherwise?: string;
   // What cannot be undone by it, said before it is done: the page asks first (Grave "…").
   grave?: string;
+  // How it is taken, where not by a tap (Press hold. or Press long.).
+  press?: 'hold' | 'long';
   // The question a topic answers (Topic … answering q): offered once q has been put, and one answer only.
   answers?: string;
   parameters?: { name: string; type: string }[];
@@ -106,6 +108,8 @@ export interface WorldRule {
   then?: string[];
   // A fact its words teach whoever hears them: known, as witnessed, when the company perceives them.
   teaches?: string;
+  // Whose words its quoted speech is (an Event's `said by`, OR-7919): told as their speech, not as narration.
+  by?: string;
   // Read again once the rules of the moment have run: a way's opening (see WorldConstructs.opening).
   upkeep?: boolean;
   // Read only once the rules of the moment have run: what follows on from them (the next matter taken up, once what

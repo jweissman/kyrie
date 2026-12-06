@@ -275,6 +275,25 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: comes to a talk, a recruitment and a fight within eight acts, in that order
 
+  Scenario: Speech in an event is its speaker's, and the light teaches the presses (OR-7920)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+
+  Scenario: An event's quoted words said by a declared speaker are parted as their speech (OR-7921)
+    Spec: test/small/said-by.test.ts
+    In: speech said by a declared speaker
+    Test: parts a line into its event and the speaker's words
+
+  @OR-7922 @P2 @requirement
+  Scenario: Morrow reached within ten acts of the first
+    Wanted: The yard reached by the tenth act on the gold walk (the owner, 6 December: "target 10"); now twelve on s0
+      and pufopude (was nineteen): three matches, the straw, Wenna's talk and the rope, the climb, Aled, the rats, the
+      gear in one gathering, the bell-rope, the yard | pulp-1211, 6 December
+    Status: open (6 Dec, pulp-1211)
+    How: the rope throw outside Wenna's talk (a talk turned to costs an act), or a sheltered first strike led by gold
+    When: M22-beta, Game
+
   @OR-7913 @P1 @requirement
   Scenario: A second constrained opening in the reference game's draw
     Wanted: The villa or the glade (doc/design/teleplays/) written as an opening and drawn beside the oubliette, so

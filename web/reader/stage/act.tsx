@@ -51,7 +51,9 @@ export class Act {
     // The act just done, offered again: held to be done again (Frame.repeat, OR-2226: "this must be long-pressed
     // again"), a press of it alone reading nothing; held, it is chosen as a repeat meant, and drawn committed.
     const repeat = Presses.again(s.frame?.repeat, c.command);
-    const held = HeldPress.use(repeat?.press, { read: Act.none, take: () => draw.app.choose(c, true) });
+    // Or one its act says is held (Press: the oubliette's shelter from the draught, its last match held long).
+    const press = repeat?.press ?? (Presses.held(c.press) ? c.press : undefined);
+    const held = HeldPress.use(press, { read: Act.none, take: () => draw.app.choose(c, !!repeat) });
     // Words a player can read, or the row is not drawn (RowWords; the owner, 20 November, P0): a row's own, else its
     // choice's whole words; a glyph (a likeness, the fight's reticle on its card) the words of the act it is the face
     // of, or what it is said to be.
@@ -65,7 +67,7 @@ export class Act {
         aria-current={selected || undefined} aria-disabled={c.disabled ? true : undefined}
         aria-expanded={opens ? draw.open.has(c.id) : undefined} data-taken={taken} aria-label={said}
         onClick={i >= 0 ? Act.click.bind(null, draw.app) : Act.direct.bind(null, draw.app, c)}
-        {...repeat ? held : {}}>
+        {...press ? held : {}}>
         {children ?? <><span className="row-label">{Typography.curl(words)}</span>{repeat && !warned
           ? <RowAside.View note>{repeat.press.take}</RowAside.View> : c.note
           && !warned && <RowAside.View note>{Typography.curl(c.note)}</RowAside.View>}</>}

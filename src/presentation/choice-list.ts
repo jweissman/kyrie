@@ -1,6 +1,6 @@
 import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from './screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
-import { Counted } from '../counted'; import { OutOf } from './out-of';
+import type { Press } from './press'; import { Counted } from '../counted'; import { OutOf } from './out-of';
 import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
 import type { Mark } from './glance-types';
 import { ChoiceWords } from './choice-words';
@@ -29,8 +29,9 @@ export interface Choice {
   moves?: boolean; teaches?: boolean; sways?: boolean;
   // A way about the settlement or site the company is in, however long it takes (see ExitRow).
   local?: boolean;
-  // What cannot be undone by it: the page says so, and asks again, before it is done.
-  grave?: string;
+  // What cannot be undone by it: the page says so, and asks again, before it is done; and how it is taken, where not
+  // at a press (Press, OR-1975): held, or held long, as its act says.
+  grave?: string; press?: Press;
   // What is read on turning to it, an opener: what bars a way, said whole (the speaking door's riddle), its rows the
   // answers (see Doable.Row.says).
   focus?: string;
@@ -216,7 +217,7 @@ export class ChoiceList {
         ...(note ? { note } : {}), ...(only.minutes ? { minutes: only.minutes } : {}),
         ...(only.risk ? { risk: true } : {}), ...(only.gutters ? { gutters: only.gutters } : {}),
         ...(only.roused ? { roused: only.roused } : {}),
-        ...(only.grave ? { grave: only.grave } : {}) }];
+        ...(only.grave ? { grave: only.grave } : {}), ...(only.press ? { press: only.press } : {}) }];
     }
     return this.tries(e, label, about);
   }
@@ -316,7 +317,7 @@ export class ChoiceList {
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),
-      ...(a.disabled ? { disabled: a.disabled } : {}),
+      ...(a.disabled ? { disabled: a.disabled } : {}), ...(a.press ? { press: a.press } : {}),
       ...(a.does ? { does: a.does } : {}), ...(a.targets ? { targets: a.targets } : {}),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
