@@ -1,51 +1,4 @@
 Module ombry "When the Moths Are Late" {
-  // ── Hesper Gwatkin, headwoman of the sweepers, whose mother was the Caller ────────────────────────────────────────
-  Person hesper "Hesper Gwatkin" at sweep {
-    Role "the headwoman of the sweepers". Ancestry human. Peaceable.
-    Greets "A woman counts goose-feathers into bundles of twelve and gets it wrong. 'Don't tell me it's lovely,' says Hesper Gwatkin. 'A hundred and ninety households, and I have been up since three.'".
-    Greets again "'Well?' says Hesper. 'Still up there. Still not coming.'".
-    Greets again "'Well?' says Hesper, looking for a moment like her mother." when trust() >= 1.
-  }
-  Topic h_late with hesper "Ask Hesper why the moths are late" when true {
-    Says "'They're not late. They're sulking,' says Hesper. 'My mother called them down seven times. She died at midwinter and took it with her.' She starts the bundle again. 'If nobody answers them by ten, the bell gets rung.'".
-    On discuss { Assert knows(actor, moths_known). }
-  }
-  Topic h_mother with hesper "Ask Hesper about her mother" when true once {
-    Says "'A good Caller.' Hesper puts down a feather. 'Every seventh summer she spent weeks up the scarp, listening. I was married in one of those, and she missed it. Ask Sister Cuthra.'".
-    On discuss { Assert knows(actor, listening_known). }
-  }
-  Topic h_scarp with hesper "Tell Hesper what you have heard of the night on the scarp" when knows(party, scarp_child) and trust() == 0 once {
-    Says "Hesper puts down the feathers. 'Nettie.' She looks at the hill. 'I was nine. I cried the whole way up, and when I stopped, they came. She said they trust a calm voice.' She takes a key on a loop of red wool from her apron. 'The cottage. I won't go in. Mind the lintel.' She glances at the chapel yard. 'Go up, then. The boys stay off the bell's rope until two.'".
-    On discuss { Set trust() to 1. Give cottage_key_kind to actor. }
-  }
-  Topic h_turn with hesper "Ask Hesper what her mother did on the terrace" when trust() >= 1 once {
-    Says "'Sat on the stool,' says Hesper. 'Copying is for parrots, she said. She turned it over: a climb answered with a fall, a fall with a climb. A long note, she held one back, lower. I sat under that stool till dawn and hated it.'".
-    On discuss { Assert knows(actor, turn_known). Assert knows(actor, held_known). }
-  }
-  Topic h_come with hesper "Ask Hesper to come up to the terrace tonight and answer them" when trust() >= 1 and heardAny(actor) and flight() == 0 and not at(hesper, calling) once {
-    Says "She does not say yes. She folds her apron over the rail by the brooms and goes up the orchard stair ahead of you.".
-    On discuss { Retract at(hesper, sweep). Assert at(hesper, calling). }
-  }
-  Topic hc_rise with hesper "Tell Hesper what you heard: a climb that hangs" when at(hesper, calling) and heardAny(actor) and flight() == 0 and given() == 0 {
-    Says "'A climb,' says Hesper. She sits on her mother's stool, faces the scarp, and breathes in once.".
-    On discuss { Set given() to 2. Set singer() to 2. }
-  }
-  Topic hc_fall with hesper "Tell Hesper what you heard: a fall that stops short" when at(hesper, calling) and heardAny(actor) and flight() == 0 and given() == 0 {
-    Says "'A fall,' says Hesper. She sits on her mother's stool, faces the scarp, and breathes in once.".
-    On discuss { Set given() to 1. Set singer() to 2. }
-  }
-  Topic hc_held with hesper "Tell Hesper what you heard: one note, held, that shakes" when at(hesper, calling) and heardAny(actor) and flight() == 0 and given() == 0 {
-    Says "'One note,' says Hesper. She sits on her mother's stool, faces the scarp, and breathes in once.".
-    On discuss { Set given() to 3. Set singer() to 2. }
-  }
-  Topic h_taught with hesper "Tell Hesper she could do it herself, in seven years" when at(hesper, calling) and flight() == 1 and singer() == 1 and trust() >= 1 and taught() == 0 once {
-    Says "Hesper is quiet a while. 'I watched your mouth. It's only turning a thing over.' She looks at the empty stool. 'Nettie can hate it from underneath, as I did.'".
-    On discuss { Set taught() to 1. }
-  }
-  Topic h_spare with hesper "Ask Hesper to keep the sweepers out of the thorn" when flight() == 1 and knows(actor, egg_known) and spared() == 0 and trust() >= 1 and taught() == 0 once {
-    Says "Hesper looks at the black rows. 'Seven years of salt for the sake of eggs. She'd have said that.' She turns to the sweepers. 'Paths only!'".
-    On discuss { Set spared() to 1. }
-  }
   Action h_spare_hard(actor: group, site: place) "Argue that the thorn must not be swept" {
     Speaker hesper.
     Requires able(actor) and at(actor, site) and at(hesper, site) and flight() == 1 and knows(actor, egg_known) and spared() == 0 and trust() == 0 and not argued(actor).
@@ -56,129 +9,13 @@ Module ombry "When the Moths Are Late" {
     Otherwise "'Seven years of salt for eggs? No,' says Hesper. The sweepers go up between the rows.".
   }
   Relation argued(group).
-  Topic h_lamp with hesper "Take the lamp Hesper has filled for you" when flight() >= 1 and flight() <= 3 and watch(clock) >= 132 once {
-    Says "Hesper hands you a brass lamp with a pinch of grey dust in it. 'It wants no oil,' she says. 'It'll last you out.'".
-    On discuss { Give dustlamp_kind to actor. }
-  }
   Kind dustlamp_kind "a lamp of Ombry dust" like lantern described "A little glass-sided brass lamp with a pinch of grey dust inside. It gives a pale, steady light without oil, and is faintly warm.".
-
-  // ── Nettie Perrow, nine, who counts moths ────────────────────────────────────────────────────────────────────────
-  Person nettie "Nettie Perrow" at lower {
-    Role "a child with a stub of chalk". Ancestry human. Peaceable.
-    Greets "A girl of nine sits on the wall above the inn, chalking tally marks. 'Don't touch the chalk. I'm Nettie. Forty-one this morning, but they don't count.'".
-    Greets again "'You're back,' says Nettie, not looking up. 'Eighty-six now.'".
-  }
-  Topic n_count with nettie "Ask Nettie what she is counting" when true once {
-    Says "'Moths, on the scarp. The real lot comes at dusk.' She points up with the chalk. 'You can't hear them from here. You have to go up.'".
-    On discuss { Assert knows(actor, moths_known). }
-  }
-  Topic n_steps with nettie "Ask Nettie to show you the safe way up the scarp" when true once {
-    Says "'The crosses are mine. Where there's a cross it holds.' She leans in. 'And don't take a light. Everybody does, and the moths go straight over the top. Granny Rhosyn went up in the dark, touching the wall.'".
-    On discuss { Assert state(scree, sure). Assert knows(actor, light_known). }
-  }
-  Topic n_rhosyn with nettie "Ask Nettie about the Caller" when true once {
-    Says "'Granny Rhosyn let me use her stool.' Nettie rubs out a tally. 'Mum says she took Hesper up the scarp once, and Hesper screamed till dawn. They came when she stopped.' She looks sideways. 'The back shutter never latches. I'm not supposed to say.'".
-    On discuss { Assert knows(actor, scarp_child). Assert knows(actor, shutter_known). }
-  }
-  Topic n_bark with nettie "Ask Nettie about the thorn" when true once {
-    Says "'It's got moss on it. I'm not allowed to touch the bark.' She thinks. 'Sister Cuthra says the sweepers sweep off more than dust. Nobody listens to her.'".
-    On discuss { Assert knows(actor, moss_hint). }
-  }
-  Topic n_after with nettie "Ask Nettie how many there are" when flight() == 1 and at(nettie, calling) once {
-    Says "'I stopped at six thousand,' Nettie whispers. 'I ran out of wall.'".
-    On discuss { Assert knows(actor, count_known). }
-  }
-
-  // ── Corwen Lisk, glassblower ─────────────────────────────────────────────────────────────────────────────────────
-  Person corwen "Corwen Lisk" at furnace {
-    Role "glassblower". Ancestry dwarf. Peaceable.
-    Greets "The glassblower does not look up. 'If the Llys sent you,' says Corwen Lisk, 'the answer is the same as at noon.'".
-    Greets again "'Mind the rod,' says Corwen, to the glass.".
-  }
-  Topic c_furnace with corwen "Ask Corwen about the furnace" when true once {
-    Says "'Nineteen years. It goes out when I do.' He turns the rod. 'Every seventh summer Rhosyn Gwatkin came at dusk with a snuffer and asked me to bank it. She said the moths lean toward any light. Mine was a red eye. I told her no, and then I did it.'".
-    On discuss { Assert knows(actor, lamps_known). }
-  }
-  Topic c_bank with corwen "Ask Corwen to bank the furnace at dusk" when knows(actor, lamps_known) and furnace() == 0 once {
-    Says "'Banked is not out,' says Corwen. 'Banked is asleep.' A long breath. 'At dusk. For her.'".
-    On discuss { Set furnace() to 1. }
-  }
-  Topic c_harp with corwen "Ask Corwen about the Caller's glass harp" when holding(actor, harp_kind) and state(harp, cracked) once {
-    Says "Corwen puts down the rod and holds the bowl to the furnace. 'She cracked it in the Wet year, trying to make it louder.' He sets it on the bench. 'I can mend it. An hour of hot furnace, and you not saying a word.'".
-    On discuss { Assert knows(actor, mend_known). }
-  }
   Action c_mend(actor: group, site: place) "Say nothing for an hour while Corwen mends the harp" {
     Speaker corwen.
     Requires able(actor) and at(actor, site) and at(corwen, site) and holding(actor, harp_kind) and state(harp, cracked) and knows(actor, mend_known).
     Time 6.
     On success { Assert state(harp, mended). }
     Result "Corwen lays threads of clear glass, fine as hair, into the crack. The hour passes in silence. At the end he flicks the rim with a nail, and it rings.".
-  }
-
-  // ── Ferrand Opie, lamp-factor of the Chamberlain of the Llys ─────────────────────────────────────────────────────
-  Person ferrand "Ferrand Opie" at road {
-    Role "lamp-factor to the Chamberlain of the Llys". Ancestry human. Peaceable.
-    Greets "The man under the cart wakes before his eyes open. 'Ferrand Opie, lamp-factor to the Chamberlain of the Llys. If you've come to say it will be soon, I've heard that since Tuesday.'".
-    Greets again "'Still nothing,' says Ferrand. 'I have been patient.'".
-  }
-  Topic f_wait with ferrand "Ask Ferrand what he is waiting for" when true once {
-    Says "'Nine hundred lamp-glasses for the Rì's vigil,' says Ferrand, patting the trunk. 'Nine vigils, a hundred lamps each. I'm due home on Thursday.' He lowers his voice. 'The innkeeper says they rang that bell in the Wet year, and some came down. I only mention it.'".
-    On discuss { Assert knows(actor, moths_known). Assert knows(actor, bell_known). }
-  }
-  Topic f_lamps with ferrand "Ask Ferrand to put out his lamps tonight" when knows(actor, lamps_known) and ferlamps() == 0 once {
-    Says "'I light one in four, to try the wicks.' Ferrand looks at the small yellow row on the cart's tail. 'The moths mind a lamp-glass?' He sits on the shaft. 'Fine. At dusk, all of them out.'".
-    On discuss { Set ferlamps() to 1. }
-  }
-  Topic f_after with ferrand "Ask Ferrand how many lamps he will need" when flight() == 1 and at(ferrand, calling) once {
-    Says "Ferrand stands in the thorn holding a lamp-glass out in both hands. 'Four,' he says. 'I shall fill four. I shall tell the Chamberlain the Rì was modest.'".
-    On discuss { Assert knows(actor, four_lamps). }
-  }
-
-  // ── Tomos Pugh of the Seventh Year ───────────────────────────────────────────────────────────────────────────────
-  Person tomos "Tomos Pugh" at taproom {
-    Role "the innkeeper of the Seventh Year". Profession innkeeper. Ancestry human. Peaceable.
-    Sells rations for 2 coin from 6.
-    Greets "'Eleven,' says Tomos Pugh to nobody. 'Eleven in the taproom. It ought to be ninety.' He wipes the same mug.".
-  }
-  Topic t_name with tomos "Ask Tomos why the inn is called the Seventh Year" when true once {
-    Says "'It's the one year it pays. The other six we live on the rumour.' He puts down the mug. 'The Llys buys the dust, the Keepers come to whisper names, and half the country climbs the hill.'".
-    On discuss { Assert knows(actor, moths_known). }
-  }
-  Topic t_bell with tomos "Ask Tomos about the chapel bell" when true once {
-    Says "'The bell? In the Wet year the Caller was ill, and they rang it from dusk. Some came down. Not many.' He lowers his voice. 'Hesper says she'll ring it again at ten if nobody has answered them.'".
-    On discuss { Assert knows(actor, bell_known). }
-  }
-  Topic t_lamps with tomos "Ask Tomos to snuff the inn's lamps at dusk" when knows(actor, lamps_known) and innlamps() == 0 once {
-    Says "'On the one evening I can sell a drink?' Tomos looks at the window. 'She used to snatch the candle from me mid-pour.' He moves the nearest lamps. 'At dusk, then. We'll drink in the dark.'".
-    On discuss { Set innlamps() to 1. }
-  }
-
-  // ── Sister Cuthra, a Keeper of the Cauldron ──────────────────────────────────────────────────────────────────────
-  Person cuthra "Sister Cuthra" at yard {
-    Role "a Keeper of the Cauldron". Ancestry human. Peaceable.
-    Greets "An old woman in a Keeper's undyed wool stands against the chapel wall. A cord of knots runs through her fingers. She watches the scarp like a door about to open.".
-    Greets again "'Not yet,' says Sister Cuthra gently.".
-  }
-  Topic u_names with cuthra "Ask Sister Cuthra what the knots are" when true once {
-    Says "'Names. Whisper one to a moth as it settles, and it carries it to the Cauldron in the Tower. So we say.' She smiles. 'I have brought my sister Branwen here seven times. It helped, always.'".
-    On discuss { Assert knows(actor, moths_known). }
-  }
-  Topic u_hymn with cuthra "Ask Sister Cuthra how the Keepers answer a chant" when true once {
-    Says "'Never in kind. A rising line we answer with a falling one, or it is only an echo.' She looks at the scarp. 'I always thought the Caller did the same. I never dared ask her.'".
-    On discuss { Assert knows(actor, turn_known). }
-  }
-  Topic u_hesper with cuthra "Ask Sister Cuthra about Hesper Gwatkin" when true once {
-    Says "'The Caller's girl.' The cord stops. 'Rhosyn took her up the scarp at nine, to teach her. It went badly. Hesper has not forgiven the hill.' The cord starts again. 'She'll blame Nettie.'".
-    On discuss { Assert knows(actor, scarp_child). }
-  }
-  Topic u_thorn with cuthra "Ask Sister Cuthra why the thorn should not be swept" when true once {
-    Says "'The dust is what the moths leave of themselves. The eggs are what they leave of the next ones,' says Sister Cuthra. 'The sweepers go through the thorn because it is quicker. Brush the moss off a branch, if you doubt me.'".
-    On discuss { Assert knows(actor, egg_known). }
-  }
-  // The cycle with Selve: the Keepers' account of where the moths come from (the Seventh Dark's lampwings).
-  Topic u_whence with cuthra "Ask Sister Cuthra where the moths come from" when knows(actor, moths_known) once {
-    Says "'From Selve, by the black mere.' The cord turns. 'They sleep seven years under the wake-lilies there. When Selve keeps its dark they rise and fly here. What hatches in our thorn goes down the streams to Selve's meadow.' She looks at the scarp. 'If Selve's dark is broken, nobody sits on our stool.'".
-    On discuss { Assert knows(actor, cycle_known). }
   }
   Action u_whisper(actor: group, site: place) "Stand with Sister Cuthra while she tells Branwen's name to the moths" {
     Speaker cuthra.
@@ -191,8 +28,4 @@ Module ombry "When the Moths Are Late" {
   // A witness for the Empty Seat (data/goings-on/theemptyseat/NOTES.md, the Act III sketch's row).
   Entity seat_witness: fact "Sister Cuthra will tell Dun Rì which of the Rì's vigil lamps were filled from swept thorn, and what that cost.".
   Initially Assert established(seat_witness).
-  Topic seat_reflection with cuthra "Ask Sister Cuthra what the moths teach a king" when knows(actor, egg_known) once {
-    Says "'Tell Dun Rì his lamps came from a thorn.' The cord turns. 'Ask whether it was swept.'".
-    On discuss { Assert knows(actor, seat_witness). }
-  }
 }

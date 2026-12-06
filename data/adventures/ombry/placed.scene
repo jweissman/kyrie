@@ -1,0 +1,6 @@
+---
+id: ombry
+title: When the Moths Are Late
+---
+EVENT word_old when accounting() and not stale(word)
+(Assert stale(word).)

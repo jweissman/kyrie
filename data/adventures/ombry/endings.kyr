@@ -17,13 +17,5 @@ Module ombry "When the Moths Are Late" {
   Rule fate_corwen within country when accounting() and furnace() == 1 and not spoke(told_corwen)
     says "Corwen Lisk unbanked the furnace at first light. It took an hour to bring up, and he watched it the whole time." { Assert spoke(told_corwen). }
   Entity told_ferrand: fact "Ferrand". Entity told_cuthra: fact "Cuthra". Entity told_nettie: fact "Nettie". Entity told_corwen: fact "Corwen".
-
   Relation spoke(fact).
-  // ── The endings ──────────────────────────────────────────────────────────────────────────────────────────────────
-  Ending e_caller "The Caller's Daughter" when flight() == 1 and (singer() == 2 or taught() == 1) and spared() == 1 and accounting() "Hesper Gwatkin is the Caller now, and furious about it. She has moved the stool a foot to the left. In seven years she will sit on it and turn the scarp's shape over. Nettie Perrow has asked to sit underneath.".
-  Ending e_lampfall "The Lampfall" when flight() == 1 and spared() == 1 and accounting() "Under the moss the thorn holds the next flight, waiting. Nobody in Ombry Steps can sing the answer. The lintel is copied onto the chapel wall in lamp-black, and Nettie Perrow, sixteen by then, is to learn it.".
-  Ending e_swept "The Swept Thorn" when flight() == 1 and accounting() "It is the richest sweep in a generation. The thorn is bare to the wood. In seven summers the scarp will sing to a village on the Calling Terrace, and nothing will come down.".
-  Ending e_street "Streetlight" when flight() == 2 and accounting() "It is the most beautiful harvest anyone alive has seen, and the last. The thorn holds no eggs. The Rì's lamps will burn in every window of the Llys, and the scarp's next song will find nothing to answer it.".
-  Ending e_gammer "Old Gammer" when flight() == 3 and accounting() "It is the richest harvest in three generations, grey dust to the knee, and half of it still stirs. By noon the road is full of carts. Old Gammer hangs a little out of true on its frame. Nobody will ring it, or sing, for a long while.".
-  Ending e_by "The Flight Goes By" when flight() == 4 and accounting() "In the morning the thorn is bare and black, as it was. Ombry Steps has seven more years of nothing, and the moths have a new valley to ask. Hesper Gwatkin walks the empty terrace with her feathers, then sits on her mother's stool a long time, silent.".
 }

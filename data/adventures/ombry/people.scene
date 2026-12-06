@@ -1,0 +1,219 @@
+---
+id: ombry
+title: When the Moths Are Late
+---
+// ── Hesper Gwatkin, headwoman of the sweepers, whose mother was the Caller ────────────────────────────────────────
+PERSON hesper: Hesper Gwatkin, at sweep
+Role "the headwoman of the sweepers". Ancestry human. Peaceable.
+Greets again "'Well?' says Hesper, looking for a moment like her mother." when trust() >= 1.
+*A woman counts goose-feathers into bundles of twelve and gets it wrong.*
+HESPER GWATKIN. Don't tell me it's lovely. A hundred and ninety households, and I have been up since three.
+AGAIN:
+HESPER. Well? Still up there. Still not coming.
+---
+SCENE h-late with hesper
+> [id h_late] Ask Hesper why the moths are late
+*'They're not late. They're sulking,' says Hesper. 'My mother called them down seven times. She died at midwinter and took it with her.' She starts the bundle again. 'If nobody answers them by ten, the bell gets rung.'*
+(learn moths_known)
+> [id h_mother] [once] Ask Hesper about her mother
+HESPER (CONT'D). A good Caller.
+*Hesper puts down a feather.*
+HESPER. Every seventh summer she spent weeks up the scarp, listening. I was married in one of those, and she missed it. Ask Sister Cuthra.
+(learn listening_known)
+> [id h_scarp] [once] [when knows(party, scarp_child) and trust() == 0] Tell Hesper what you have heard of the night on the scarp
+*Hesper puts down the feathers.*
+HESPER (CONT'D). Nettie.
+*She looks at the hill.*
+HESPER. I was nine. I cried the whole way up, and when I stopped, they came. She said they trust a calm voice.
+*She takes a key on a loop of red wool from her apron.*
+HESPER. The cottage. I won't go in. Mind the lintel.
+*She glances at the chapel yard.*
+HESPER. Go up, then. The boys stay off the bell's rope until two.
+(Set trust() to 1.) (+1 cottage_key_kind)
+> [id h_turn] [once] [when trust() >= 1] Ask Hesper what her mother did on the terrace
+HESPER. Sat on the stool. Copying is for parrots, she said. She turned it over: a climb answered with a fall, a fall with a climb. A long note, she held one back, lower. I sat under that stool till dawn and hated it.
+(learn turn_known) (learn held_known)
+> [id h_come] [once] [if heardAny] [unless hesper is at calling] [when trust() >= 1 and flight() == 0] Ask Hesper to come up to the terrace tonight and answer them
+*She does not say yes. She folds her apron over the rail by the brooms and goes up the orchard stair ahead of you.*
+(Retract at(hesper, sweep).) (hesper to calling)
+> [id hc_rise] [if hesper is at calling] [if heardAny] [when flight() == 0 and given() == 0] "Tell Hesper what you heard: a climb that hangs"
+HESPER. A climb.
+*She sits on her mother's stool, faces the scarp, and breathes in once.*
+(Set given() to 2.) (Set singer() to 2.)
+> [id hc_fall] [if hesper is at calling] [if heardAny] [when flight() == 0 and given() == 0] "Tell Hesper what you heard: a fall that stops short"
+HESPER. A fall.
+*She sits on her mother's stool, faces the scarp, and breathes in once.*
+(Set given() to 1.) (Set singer() to 2.)
+> [id hc_held] [if hesper is at calling] [if heardAny] [when flight() == 0 and given() == 0] "Tell Hesper what you heard: one note, held, that shakes"
+HESPER. One note.
+*She sits on her mother's stool, faces the scarp, and breathes in once.*
+(Set given() to 3.) (Set singer() to 2.)
+> [id h_taught] [once] [if hesper is at calling] [when flight() == 1 and singer() == 1 and trust() >= 1 and taught() == 0] Tell Hesper she could do it herself, in seven years
+*Hesper is quiet a while.*
+HESPER (CONT'D). I watched your mouth. It's only turning a thing over.
+*She looks at the empty stool.*
+HESPER. Nettie can hate it from underneath, as I did.
+(Set taught() to 1.)
+> [id h_spare] [once] [if you know egg_known] [when flight() == 1 and spared() == 0 and trust() >= 1 and taught() == 0] Ask Hesper to keep the sweepers out of the thorn
+*Hesper looks at the black rows.*
+HESPER (CONT'D). Seven years of salt for the sake of eggs. She'd have said that.
+*She turns to the sweepers.*
+HESPER. Paths only!
+(Set spared() to 1.)
+> [id h_lamp] [once] [when flight() >= 1 and flight() <= 3 and watch(clock) >= 132] Take the lamp Hesper has filled for you
+*Hesper hands you a brass lamp with a pinch of grey dust in it. 'It wants no oil,' she says. 'It'll last you out.'*
+(+1 dustlamp_kind)
+---
+// ── Nettie Perrow, nine, who counts moths ────────────────────────────────────────────────────────────────────────
+PERSON nettie: Nettie Perrow, at lower
+Role "a child with a stub of chalk". Ancestry human. Peaceable.
+*A girl of nine sits on the wall above the inn, chalking tally marks.*
+NETTIE (CONT'D). Don't touch the chalk. I'm Nettie. Forty-one this morning, but they don't count.
+AGAIN:
+NETTIE (not looking up). You're back. Eighty-six now.
+---
+SCENE n-count with nettie
+> [id n_count] [once] Ask Nettie what she is counting
+NETTIE (CONT'D). Moths, on the scarp. The real lot comes at dusk.
+*She points up with the chalk.*
+NETTIE. You can't hear them from here. You have to go up.
+(learn moths_known)
+> [id n_steps] [once] Ask Nettie to show you the safe way up the scarp
+NETTIE (CONT'D). The crosses are mine. Where there's a cross it holds.
+*She leans in.*
+NETTIE. And don't take a light. Everybody does, and the moths go straight over the top. Granny Rhosyn went up in the dark, touching the wall.
+(scree is sure) (learn light_known)
+> [id n_rhosyn] [once] Ask Nettie about the Caller
+NETTIE (CONT'D). Granny Rhosyn let me use her stool.
+*Nettie rubs out a tally.*
+NETTIE. Mum says she took Hesper up the scarp once, and Hesper screamed till dawn. They came when she stopped.
+*She looks sideways.*
+NETTIE. The back shutter never latches. I'm not supposed to say.
+(learn scarp_child) (learn shutter_known)
+> [id n_bark] [once] Ask Nettie about the thorn
+NETTIE (CONT'D). It's got moss on it. I'm not allowed to touch the bark.
+*She thinks.*
+NETTIE. Sister Cuthra says the sweepers sweep off more than dust. Nobody listens to her.
+(learn moss_hint)
+> [id n_after] [once] [if nettie is at calling] [when flight() == 1] Ask Nettie how many there are
+*'I stopped at six thousand,' Nettie whispers. 'I ran out of wall.'*
+(learn count_known)
+---
+// ── Corwen Lisk, glassblower ─────────────────────────────────────────────────────────────────────────────────────
+PERSON corwen: Corwen Lisk, at furnace
+Role "glassblower". Ancestry dwarf. Peaceable.
+*The glassblower does not look up.*
+CORWEN LISK. If the Llys sent you, (beat) the answer is the same as at noon.
+AGAIN:
+CORWEN (to the glass). Mind the rod.
+---
+SCENE c-furnace with corwen
+> [id c_furnace] [once] Ask Corwen about the furnace
+CORWEN (CONT'D). Nineteen years. It goes out when I do.
+*He turns the rod.*
+CORWEN. Every seventh summer Rhosyn Gwatkin came at dusk with a snuffer and asked me to bank it. She said the moths lean toward any light. Mine was a red eye. I told her no, and then I did it.
+(learn lamps_known)
+> [id c_bank] [once] [if you know lamps_known] [when furnace() == 0] Ask Corwen to bank the furnace at dusk
+CORWEN. Banked is not out. Banked is asleep.
+*A long breath.*
+CORWEN. At dusk. For her.
+(Set furnace() to 1.)
+> [id c_harp] [once] [if you hold harp_kind] [if harp is cracked] Ask Corwen about the Caller's glass harp
+*Corwen puts down the rod and holds the bowl to the furnace.*
+CORWEN (CONT'D). She cracked it in the Wet year, trying to make it louder.
+*He sets it on the bench.*
+CORWEN. I can mend it. An hour of hot furnace, and you not saying a word.
+(learn mend_known)
+---
+// ── Ferrand Opie, lamp-factor of the Chamberlain of the Llys ─────────────────────────────────────────────────────
+PERSON ferrand: Ferrand Opie, at road
+Role "lamp-factor to the Chamberlain of the Llys". Ancestry human. Peaceable.
+*The man under the cart wakes before his eyes open.*
+FERRAND (CONT'D). Ferrand Opie, lamp-factor to the Chamberlain of the Llys. If you've come to say it will be soon, I've heard that since Tuesday.
+AGAIN:
+FERRAND. Still nothing. I have been patient.
+---
+SCENE f-wait with ferrand
+> [id f_wait] [once] Ask Ferrand what he is waiting for
+FERRAND (patting the trunk). Nine hundred lamp-glasses for the Rì's vigil. Nine vigils, a hundred lamps each. I'm due home on Thursday.
+*He lowers his voice.*
+FERRAND. The innkeeper says they rang that bell in the Wet year, and some came down. I only mention it.
+(learn moths_known) (learn bell_known)
+> [id f_lamps] [once] [if you know lamps_known] [when ferlamps() == 0] Ask Ferrand to put out his lamps tonight
+FERRAND (CONT'D). I light one in four, to try the wicks.
+*Ferrand looks at the small yellow row on the cart's tail.*
+FERRAND. The moths mind a lamp-glass?
+*He sits on the shaft.*
+FERRAND. Fine. At dusk, all of them out.
+(Set ferlamps() to 1.)
+> [id f_after] [once] [if ferrand is at calling] [when flight() == 1] Ask Ferrand how many lamps he will need
+*Ferrand stands in the thorn holding a lamp-glass out in both hands. 'Four,' he says. 'I shall fill four. I shall tell the Chamberlain the Rì was modest.'*
+(learn four_lamps)
+---
+// ── Tomos Pugh of the Seventh Year ───────────────────────────────────────────────────────────────────────────────
+PERSON tomos: Tomos Pugh, at taproom
+Role "the innkeeper of the Seventh Year". Profession innkeeper. Ancestry human. Peaceable.
+Sells rations for 2 coin from 6.
+TOMOS (says Tomos Pugh to nobody). Eleven. Eleven in the taproom. It ought to be ninety.
+*He wipes the same mug.*
+---
+SCENE t-name with tomos
+> [id t_name] [once] Ask Tomos why the inn is called the Seventh Year
+TOMOS (CONT'D). It's the one year it pays. The other six we live on the rumour.
+*He puts down the mug.*
+TOMOS. The Llys buys the dust, the Keepers come to whisper names, and half the country climbs the hill.
+(learn moths_known)
+> [id t_bell] [once] Ask Tomos about the chapel bell
+TOMOS (CONT'D). The bell? In the Wet year the Caller was ill, and they rang it from dusk. Some came down. Not many.
+*He lowers his voice.*
+TOMOS. Hesper says she'll ring it again at ten if nobody has answered them.
+(learn bell_known)
+> [id t_lamps] [once] [if you know lamps_known] [when innlamps() == 0] Ask Tomos to snuff the inn's lamps at dusk
+TOMOS (CONT'D). On the one evening I can sell a drink?
+*Tomos looks at the window.*
+TOMOS. She used to snatch the candle from me mid-pour.
+*He moves the nearest lamps.*
+TOMOS. At dusk, then. We'll drink in the dark.
+(Set innlamps() to 1.)
+---
+// ── Sister Cuthra, a Keeper of the Cauldron ──────────────────────────────────────────────────────────────────────
+PERSON cuthra: Sister Cuthra, at yard
+Role "a Keeper of the Cauldron". Ancestry human. Peaceable.
+*An old woman in a Keeper's undyed wool stands against the chapel wall. A cord of knots runs through her fingers. She watches the scarp like a door about to open.*
+AGAIN:
+SISTER (says Sister Cuthra gently). Not yet.
+---
+SCENE u-names with cuthra
+> [id u_names] [once] Ask Sister Cuthra what the knots are
+SISTER (CONT'D). Names. Whisper one to a moth as it settles, and it carries it to the Cauldron in the Tower. So we say.
+*She smiles.*
+SISTER. I have brought my sister Branwen here seven times. It helped, always.
+(learn moths_known)
+> [id u_hymn] [once] Ask Sister Cuthra how the Keepers answer a chant
+SISTER (CONT'D). Never in kind. A rising line we answer with a falling one, or it is only an echo.
+*She looks at the scarp.*
+SISTER. I always thought the Caller did the same. I never dared ask her.
+(learn turn_known)
+> [id u_hesper] [once] Ask Sister Cuthra about Hesper Gwatkin
+SISTER (CONT'D). The Caller's girl.
+*The cord stops.*
+SISTER. Rhosyn took her up the scarp at nine, to teach her. It went badly. Hesper has not forgiven the hill.
+*The cord starts again.*
+SISTER. She'll blame Nettie.
+(learn scarp_child)
+> [id u_thorn] [once] Ask Sister Cuthra why the thorn should not be swept
+*'The dust is what the moths leave of themselves. The eggs are what they leave of the next ones,' says Sister Cuthra. 'The sweepers go through the thorn because it is quicker. Brush the moss off a branch, if you doubt me.'*
+(learn egg_known)
+// The cycle with Selve: the Keepers' account of where the moths come from (the Seventh Dark's lampwings).
+> [id u_whence] [once] [if you know moths_known] Ask Sister Cuthra where the moths come from
+SISTER (CONT'D). From Selve, by the black mere.
+*The cord turns.*
+SISTER. They sleep seven years under the wake-lilies there. When Selve keeps its dark they rise and fly here. What hatches in our thorn goes down the streams to Selve's meadow.
+*She looks at the scarp.*
+SISTER. If Selve's dark is broken, nobody sits on our stool.
+(learn cycle_known)
+> [id seat_reflection] [once] [if you know egg_known] Ask Sister Cuthra what the moths teach a king
+SISTER (CONT'D). Tell Dun Rì his lamps came from a thorn.
+*The cord turns.*
+SISTER. Ask whether it was swept.
+(learn seat_witness)

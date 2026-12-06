@@ -1,0 +1,234 @@
+---
+id: tailrace
+title: The Calf in the Tail-Race
+---
+SCENE seat-reflection with mabet
+> [id seat_reflection] [once] [if you know press_known] Ask Mabet what the mill teaches a king
+MABET (with her finger on the grown-up's list). Forty gallons. The mill makes oil. The calf makes a noise when it wants leek. These are different jobs.
+*She has copied the figures beneath CABBAGE.*
+MABET. The royal man said the lamps were more important than my feelings. I did not tell him about my feelings. I told him forty.
+*She hands you the copy.*
+MABET. Take it to Dun Rì. I want to know if their king can add.
+(learn seat_witness)
+---
+// ── Agnel Thord, miller ─────────────────────────────────────────────────────────────────────────────────────────
+PERSON agnel: Agnel Thord, at yard
+Role "the miller". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+*A woman white to the elbows stands with her arms folded in front of a stopped wheel, in the way of someone who has been standing like this for eleven days.*
+AGNEL THORD. If you have come to look at the whale, (beat) the view is free and the steps are on the left. If you have come to help, the steps are also on the left.
+AGAIN:
+AGNEL. Back. Still stopped.
+FAREWELL:
+AGNEL. Mind the flour. It gets into the argument.
+---
+SCENE agnel-mill with agnel
+> [id agnel_mill] [once] Ask Agnel about the mill
+AGNEL. The sea comes in over the sill, fills the pond, and goes out through me. Thirty-one years. Oats by day. By night the same wheel turns the press, and the press does rape, and rape is lamp-oil. Forty gallons a week, when it turns.
+*She looks at the wheel as at a dog that has stopped eating.*
+AGNEL. The Ladle has been burning tallow for eleven days. It is not the same. Nobody says so. Everybody is thinking it.
+(learn press_known)
+> [id agnel_calf] [once] Ask Agnel how the calf got in the race
+AGNEL. The spring tide before last came over the sill higher than I ever saw it, and it went out again through me, and it took him with it. I came down in the morning and the wheel had stopped and there was a whale where my flume was. I said some things.
+*She considers.*
+AGNEL. He did not mind. The tide that brought him is the tide that will lift him, and the biggest of the year is on the third night. The logs would have to be out when it tops, and not before, or I lose the pond for nothing. And the water goes over Hobin Ulkin's hay.
+(learn sill_known)
+> [id agnel_gauger] [once] Ask Agnel who is coming for the calf
+AGNEL (CONT'D). The reeve's gauger. A boy came over the hill with a letter on the ninth day.
+*She does not quite laugh.*
+AGNEL. A great fish in the Rì's water is the Rì's. Boiled for the lamps at Dun Rìerdan, three barrels to a calf, at dawn on the third day, before it turns. He is bringing his own copper. I will say this for the Rì: nobody was ever sent to us with their own copper before.
+(learn law_known)
+> [id agnel_pledge] [once] [when knows(party, press_known) and knows(party, law_known)] Ask Agnel whether the press could fill the gauger's measure
+*Agnel does a sum on her apron, in flour.*
+AGNEL (CONT'D). A hundred gallons. Three weeks of pressing, if I never sleep, and I do not. Put it to him.
+*She wipes the sum off.*
+AGNEL. If that wheel turns I will press for the Rì every night until the lamps are full, and keg it at the hard, and sign it. In flour, if I must.
+(pressPledged)
+> [id agnel_mallet_no] [when knows(party, sill_known) and not ulkinWarned(party)] Ask Agnel for the drawing-mallet
+AGNEL. Do you know what is on the other side of the pond-wall? Hay. A hundred and four geese. The man they belong to has not been told that the sea is coming. I will not put a mallet in the hand of anyone who has not told him.
+(learn hay_known)
+> [id agnel_mallet] [once] [when ulkinWarned(party)] Ask Agnel for the drawing-mallet
+*She takes the mallet down from its nail, and does not hand it over at once.*
+AGNEL. The face is dished. That is thirty-one years of putting the sea back. You will be taking it out.
+*She puts it into your arms.*
+AGNEL. Do not hit your thumb. It will be a long night, and I should like to be told.
+(+1 tr_mallet)
+---
+// ── Mabet, who keeps the press and the calf ─────────────────────────────────────────────────────────────────────
+PERSON mabet: Mabet, at tailrace
+Role "Agnel's apprentice". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A girl of about nine sits on the calf's flipper with a turnip in her lap, reading aloud from a list in a grown-up hand. She does not look up.*
+MABET (she says). Wait. Cabbage. Cabbage is the hard one.
+AGAIN:
+MABET (not looking up). Leek. He likes leek.
+---
+SCENE mabet-name with mabet
+> [id mabet_name] [once] Ask Mabet what the calf is called
+MABET. Parsnip. He has heard all the other vegetables. Aunt Agnel says he is a whale and not a vegetable. I say the two are not exclusive.
+*She turns the page over.*
+MABET. He does not mind being called it. I have watched his eye.
+(learn parsnip_known)
+> [id mabet_feed] [once] Ask Mabet what Parsnip eats
+MABET (CONT'D). Herring. A string at a time. He will take a bucket of cold down his back, too, if you do it slowly, and he likes it better than the herring but will not say so.
+*She looks at the calf's ribs.*
+MABET. He is off his food. Three good meals before the tide, or he will not have it in him to swim. I have told him. He is very poor at being told.
+(learn feed_known)
+> [id mabet_dam] [once] Ask Mabet about the noise at night
+MABET. That is his mother. She is out past the bar. She calls and he answers, and then the wall hums, and then Aunt Agnel says a word. I have asked him not to answer, in case someone hears. He is very poor at being told.
+(learn dam_known)
+> [id mabet_asks] [once] [when knows(party, law_known)] Speak to Mabet about the boilers
+*Mabet shuts the list on her finger.*
+MABET. Are you the boiling kind, (beat) or the other kind?
+(learn kind_asked)
+---
+EVENT mabet_thaws heard within shore when mabetAsked(party) and not mabetTrusts(party) and fed(calf) >= feedBar(party) and state(calf, wedged)
+*Mabet watches you throw the last of it, and says nothing for as long as it takes the calf to swallow.*
+MABET. All right. Yes.
+(mabetTrusts)
+---
+SCENE mabet-scar with mabet
+> [id mabet_scar] [once] [when knows(party, scar_known)] Ask Mabet about the mark on his side
+MABET. That is from the thing in March. He came in the race with it in him, and I said I would have it out, and Aunt Agnel said I would bring the roof down. But he lets me touch it.
+*She holds up her hands. They are very small.*
+MABET. I cannot pull. You could pull. I would hold his head.
+(learn hold_known)
+---
+// ── Waric Holle, the gauger: he arrives at noon on the second day ───────────────────────────────────────────────
+PERSON waric: Waric Holle, nowhere
+Role "the Rì's oil-gauger". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+Arrives at taproom when watch(clock) >= 168.
+ARRIVES:
+*A thin man in a damp grey coat comes into the Ladle with a cough and a folding pair of scales, and behind him, in the road, four men are unhitching a copper the size of a church font from a cart.*
+GREETS:
+WARIC (he says) (setting the scales on the table one pan at a time, as other men lay out cards). Holle. Oil-gauger to the Rì's southern march. Warrant, seal, and a cold. You will forgive the cold.
+AGAIN:
+WARIC HOLLE (and blows his nose). Yes?
+FAREWELL:
+WARIC. I am in no hurry. That is the trouble. I have a date.
+---
+PERSON boilers: four boilers of the Rì's oil-gauge, nowhere
+Role "the Rì's boilers". Ancestry human. Numbers 4. Peaceable. Arrives at hard when watch(clock) >= 168.
+---
+SCENE waric-errand with waric
+> [id waric_errand] [once] Ask Waric why he has come
+WARIC. A great fish cast up in the Rì's water is the Rì's. Boiled for the lamps at the towers, at dawn on the third day from the report, before it turns. The report was nine days ago. I am late. A calf of that size is three barrels.
+*He turns a pan over.*
+WARIC. I do not make the law. I measure what it comes to.
+(learn law_known)
+> [id waric_towers] [once] [when knows(party, law_known)] Ask Waric about the lamps
+WARIC. I trimmed wicks in the lower tower of Dun Rìerdan for nine years. I can tell you what a tower costs to keep lit. Every lamp in it is a small decision somebody made not to go dark.
+*He does not look up.*
+WARIC. The whalers stopped coming up the coast, and the price of oil went up, and a lamp that is not lit is a night nobody reads. I do not enjoy this. I should like it to be somebody else's calf.
+(learn lampboy_known)
+> [id waric_dam] [once] [when knows(party, dam_known)] Ask Waric about the old whale off the bar
+WARIC. My licence says nothing of a mother. Three hundred barrels, and nobody has ever taken one that size from a loch. I know of a man who tried at Gannet Reach. He is not a gauger now. He is a story, which is a way of being a smaller man.
+*He taps the scales.*
+WARIC. I will not go near her. You may tell the man on the bar-head so, if he asks.
+(learn mother_known)
+> [id waric_oil_early] [when pressPledged(party) and not knows(party, lampboy_known)] Offer Waric the mill's rape-oil in the calf's place
+WARIC. A different oil. In a different year. The law is in the fish.
+*He folds the scales.*
+WARIC. You do not know what a lamp is for. Neither does Agnel Thord, who sells it by the gallon. Come back when one of you does.
+(learn lamp_asked)
+> [id waric_oil] [once] [when pressPledged(party) and knows(party, lampboy_known) and not stayed(party)] Offer Waric the mill's rape-oil in the calf's place
+*Waric is quiet for long enough that the fire settles. 'A lamp does not care what it is fed,' he says at last. 'I was nine years finding that out.' He unfolds the scales again, and weighs nothing in them. 'I will hold the knives until the tide has turned. If on the morning after, the wheel is not turning, I will boil what is in the race, and it will not be rape.'*
+(stayed) (oilDeal)
+> [id waric_pay] [once] [when knows(party, law_known) and quantity(actor, gold) >= 30 and not stayed(party)] Pay Waric thirty coin for a delay
+WARIC (with distaste). There is a tariff for it. Delay, sundry, thirty.
+*He counts it twice, without pleasure, and writes in a small book.*
+WARIC. Until the tide has turned. Not an hour longer. I wish you had asked me a question instead.
+(Decrease quantity(actor, gold) by 30.) (stayed)
+---
+SITUATION hide-knives
+> [id hide_knives] [when at(boilers, site) and not stayed(party) and not waricWary(party)] Slip the boilers' knives into the loch
+*The boilers are at the cart arguing about a kettle. You are quite quick; the loch is quite deep; it will take them a day to find the knives, and a day to forgive each other.*
+(check stealth hard) (Assert knivesHidden(party).) (Assert stayed(party).)
+OTHERWISE:
+*A boiler looks up as the second knife goes in, and says nothing, and says it very clearly.*
+(Assert waricWary(party).)
+---
+// ── Maric Selle on the bar-head ────────────────────────────────────────────────────────────────────────────────
+PERSON maric: Maric Selle, at bar_head
+Role "a whaleman gone ashore". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*A man in a sealskin coat sits on a capstan stone with a ram's horn across his knees and a harpoon laid beside him like a sleeping dog. He does not turn.*
+MARIC SELLE. Not too close. She hears feet.
+AGAIN:
+MARIC (to the bar). Dusk. Soon.
+FAREWELL:
+MARIC. Go quiet. She is listening.
+---
+SCENE maric-ask with maric
+> [id maric_ask] [once] Ask Maric what he is waiting for
+MARIC. Her. Eleven nights she has lain past the bar. When she comes over for the calf she will come slow, in the shallows, and there is no turning in that water. Sixty barrels, near enough. I forged this myself.
+*He turns the point to the light.*
+MARIC. I should like you not to stand there.
+(learn plan_known) (learn dam_known)
+> [id maric_horn] [once] Ask Maric about the horn
+MARIC. My brother made it, out of a ram he had when he was a boy. It is not her note. It is near enough that she thinks it is the calf with a cold. I blow at dusk, and she answers, and I know where she is.
+(learn horn_known)
+> [id maric_intent] [once] [when knows(party, plan_known)] Ask Maric about the Good Intent
+MARIC. Last March, off the bar, after cod. She came up under us. Joss was at the rail.
+*His hands do not move on the horn.*
+MARIC. I have turned it a year. She had the calf on the far side of us, and we were between. I know that. Do not tell me that. I know it.
+(learn intent_known)
+> [id maric_splinter] [once] [if you hold tr_splinter] [when knows(party, intent_known) and not maricYields(party)] Show Maric the splinter from the calf's flank
+*He holds it for a long time.*
+MARIC. That is oak. That is Joss's rail. I put that nail in myself, on a Thursday.
+*He turns it over.*
+MARIC. A year. The calf has been carrying it about for us.
+*He sets the harpoon on the shingle, and the sound is very small.*
+MARIC. I will not strike her. Ask me for the horn.
+(maricYields) (splinterShown)
+> [id maric_lend] [once] [when maricYields(party) and not hornLent(party) and not maricCalls(party)] Ask Maric for the horn
+MARIC (putting it in your hands). Do not blow it like a man calling a dog. She will know. Blow it as if you were sorry, and were also coming.
+*He does not watch you take it.*
+(+1 tr_horn) (hornLent)
+> [id maric_calls] [once] [when maricYields(party) and not hornLent(party) and not maricCalls(party)] Ask Maric to sound the horn himself
+MARIC. It is mine to blow. She is owed it from me, and not from you.
+*He takes up the horn and looks into it.*
+MARIC. I will be on the head when the tide tops. Send for me if the calf comes up.
+(maricCalls)
+---
+// ── Hobin Ulkin of the salt-meadow ──────────────────────────────────────────────────────────────────────────────
+PERSON ulkin: Hobin Ulkin, at meadow
+Role "who keeps the salt-meadow". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*An old man in a coat of many pockets is counting geese aloud, losing count, and starting again with great good humour.*
+HOBIN ULKIN. A hundred and four. A hundred and two. You have upset them.
+AGAIN:
+ULKIN (with satisfaction). A hundred and three.
+---
+SCENE ulkin-sea with ulkin
+> [id ulkin_sea] [once] Ask Ulkin about the sea
+ULKIN. It is polite. People think not, because it comes in all the same. But it knocks. Every tide it comes to the dyke and knocks, and if you do not answer it goes round by the back.
+(learn knock_known)
+> [id ulkin_light] [once] Ask Ulkin about the loch at night
+ULKIN. It burns, (beat) when it is dark enough and you put something in it. Since I was six. Put your hand in when nobody is looking at you. It is shy.
+(learn cold_known)
+> [id ulkin_dam] [once] Ask Ulkin about the old whale
+ULKIN. She came in my father's time, when there was a calf, and the Rì's men boiled it on the hard. She lay on the bar till the herring left. Fourteen years, no herring. They say she did it on purpose. I say she is a whale. It comes to the same.
+(learn shut_known) (learn dam_known)
+> [id ulkin_hay] [once] [when knows(party, sill_known)] Tell Ulkin the sea may come over his meadow
+ULKIN. Over the hay? Well. It was always going to, one night.
+*He looks round at the haycocks, as at guests.*
+HOBIN. How high? Not above the geese. Tell Agnel I will have the cocks up the bank by the third night, if somebody has two hands to spare.
+(ulkinWarned)
+---
+SITUATION carry-hay with ulkin
+> [id carry_hay] [when ulkinWarned(party) and not hayMoved(party)] Carry Ulkin's hay up the bank
+*For two hours you carry hay in armfuls up the bank, and Ulkin carries it back down to see if it likes the other place. When the meadow is bare he pays you in smoked herring, three strings, from three different pockets.*
+(time 12) (Assert hayMoved(party).) (Give 3 tr_herring to actor.)
+---
+// ── Marne Fousk of the Ladle ────────────────────────────────────────────────────────────────────────────────────
+PERSON marne: Marne Fousk, at taproom
+Role "who keeps the Ladle". Ancestry human. Profession innkeeper. Pronouns she. Manner jovial. Peaceable.
+Sells rations for 2 coin from 6. Sells tr_herring for 1 coin from 8.
+Offers lodging "a bed over the kitchen, warm from the oven below" for 2 coin.
+MARNE FOUSK (who is already pouring). Sit. You have the look of someone who has come about the whale. Everyone has. We are doing a very good trade in people who have come about the whale.
+AGAIN:
+MARNE. More?
+---
+SCENE marne-town with marne
+> [id marne_town] [once] Ask Marne about Tolt
+MARNE. Herring when there is herring, geese always, and a wheel. We have not had a boat out in eleven days, because the whale is on everybody's mind and nobody likes to row past it. The herring-money is the only money we have. I am selling it to you at a loss.
+*She is not.*
+MARNE. Maric Selle rows out at dusk, if you want to see the other half of the trouble. Mind his harpoon.
+(learn dam_known)

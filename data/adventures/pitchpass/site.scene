@@ -1,0 +1,49 @@
+---
+id: pitchpass
+title: The Pitch of the Glass
+description: Stairfoot and the Organ Stair above it: seven turns, a keeper's cairn, a cut in the rock that plays when the wind gets up, and a crate that hums.
+---
+SITUATION road-scene at road
+*The carriers' road ends at a yard gate. Above it, the Organ Stair goes up the mountain in seven pale zigzags.*
+---
+SITUATION yard-scene at yard
+*A yard of straw and mule-droppings. Eleven mules stand in their harness.*
+---
+SITUATION turns-scene at turns
+*The road goes up the mountain in zigzags, with a drop on one side. Mule bells ring on every turn, and the echo comes back a beat late.*
+---
+SITUATION cairn-scene at cairn
+*A cairn the height of a house, built round a hearth and a bunk. Above it a crack opens in the mountain, and four stone pipes stand in its wall, each as wide as a chimney.*
+---
+SITUATION cut-scene at cut_mouth
+*The Cut goes forty yards into the rock, wide enough for two mules and a bad temper. Its floor is polished by hooves.*
+---
+SITUATION ledge-scene at ledge
+*A ledge a mule wide, with the mountain on the left hand and nothing on the right.*
+---
+SITUATION saddle-scene at saddle
+*A bare saddle between two peaks, with snow in its cracks. To the south the valley lies open as far as the sea-haze, and somewhere in the haze is the lower tower of Dun Rìerdan.*
+---
+SITUATION wind-sign at cairn
+[id wind_sign] [when windUp()] [as sound] *The Cut is playing: four notes at once, low, out of tune with each other in a way that has been kept on purpose.*
+[id wind_sign_ring] [if stops is tuned] [when windUp()] [as sound] *The Cut is playing one chord, wide as a church. The crate's hum has gone up into it and does not come back.*
+[id wind_quiet] [when not windUp()] [as sound] *The pipes are still. Now and then one sighs, as a sleeper does.*
+[id fog_sign] [unless stops is plugged] [when fogUp()] [as sign] *Fog has come up the Stair and swallowed the turns. The Cut is playing out of it, a low, steady voice you could follow with your eyes shut.*
+[id fog_dumb] [if stops is plugged] [when fogUp()] [as sign] *Fog has come up the Stair and swallowed the turns, and the Cut says nothing. Marta stands facing the dark crack with her arms folded. Nobody will take mules into a dumb Cut in a fog.*
+---
+THING crate: the crate, at yard
+SOUND. The crate stands on its dray, packed in fleeces and braced with ash poles. Under your palm it hums.
+CRACKED. A hairline of cold air whistles through the fleeces. The crate no longer hums; it ticks.
+SHATTERED. The crate lies in the scree below the Shelf, in a snow of silvered glass.
+Tries listening.
+---
+EVENT gnomon_balks when at(party, turns) and not fateTold(gnomon)
+*On the fourth turn Gnomon stops, as he has stopped on every fourth turn for nine years, and lets the others go round him.*
+(Assert fateTold(gnomon).)
+---
+THING stops: the Cut's four pipes, at cairn
+PLAIN. The four pipes stand open in the crack's wall, each cut to its own length, set by Lintern's pole in the dull key he has kept for forty-one years.
+TUNED. The four pipes stand open, set to one chord.
+PLUGGED. The four pipes stand plugged with ash and tallow, the mallet marks fresh on them. The Cut is dumb.
+Change shut_pipes "Drive Lintern's mallet into the stops" from plain to plugged when hobAgrees(party) "Lintern has not said you may.".
+Wonder technological rare for aesthetic, cultural "Four pipes, forty yards of rock, and a wind: an instrument the Aeneans cut into the mountain and the carriers have used as a milestone for eleven hundred years.".

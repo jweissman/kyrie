@@ -1,0 +1,98 @@
+---
+id: pitchpass
+title: The Pitch of the Glass
+---
+// The train goes where the company goes, and once it is over the Cut it waits on the far side.
+EVENT marta_to_yard when at(party, yard) and not crossed(party) and at(marta, ?p) and distinct(?p, yard)
+(Retract at(marta, ?p).) (marta to yard)
+---
+EVENT marta_to_turns when at(party, turns) and not crossed(party) and at(marta, ?p) and distinct(?p, turns)
+(Retract at(marta, ?p).) (marta to turns)
+---
+EVENT marta_to_cairn when at(party, cairn) and not crossed(party) and at(marta, ?p) and distinct(?p, cairn)
+(Retract at(marta, ?p).) (marta to cairn)
+---
+EVENT marta_to_cut_mouth when at(party, cut_mouth) and not crossed(party) and at(marta, ?p) and distinct(?p, cut_mouth)
+(Retract at(marta, ?p).) (marta to cut_mouth)
+---
+EVENT marta_to_shelf when at(party, ledge) and at(marta, ?p) and distinct(?p, ledge)
+(Retract at(marta, ?p).) (marta to ledge)
+---
+EVENT marta_to_saddle when at(party, saddle) and at(marta, ?p) and distinct(?p, saddle)
+(Retract at(marta, ?p).) (marta to saddle)
+---
+EVENT nesta_to_yard when at(party, yard) and not crossed(party) and at(nesta, ?p) and distinct(?p, yard)
+(Retract at(nesta, ?p).) (nesta to yard)
+---
+EVENT nesta_to_turns when at(party, turns) and not crossed(party) and at(nesta, ?p) and distinct(?p, turns)
+(Retract at(nesta, ?p).) (nesta to turns)
+---
+EVENT nesta_to_cairn when at(party, cairn) and not crossed(party) and at(nesta, ?p) and distinct(?p, cairn)
+(Retract at(nesta, ?p).) (nesta to cairn)
+---
+EVENT nesta_to_cut_mouth when at(party, cut_mouth) and not crossed(party) and at(nesta, ?p) and distinct(?p, cut_mouth)
+(Retract at(nesta, ?p).) (nesta to cut_mouth)
+---
+EVENT nesta_to_shelf when at(party, ledge) and at(nesta, ?p) and distinct(?p, ledge)
+(Retract at(nesta, ?p).) (nesta to ledge)
+---
+EVENT nesta_to_saddle when at(party, saddle) and at(nesta, ?p) and distinct(?p, saddle)
+(Retract at(nesta, ?p).) (nesta to saddle)
+---
+EVENT crate_to_yard when at(party, yard) and not crossed(party) and at(crate, ?p) and distinct(?p, yard)
+(Retract at(crate, ?p).) (crate to yard)
+---
+EVENT crate_to_turns when at(party, turns) and not crossed(party) and at(crate, ?p) and distinct(?p, turns)
+(Retract at(crate, ?p).) (crate to turns)
+---
+EVENT crate_to_cairn when at(party, cairn) and not crossed(party) and at(crate, ?p) and distinct(?p, cairn)
+(Retract at(crate, ?p).) (crate to cairn)
+---
+EVENT crate_to_cut_mouth when at(party, cut_mouth) and not crossed(party) and at(crate, ?p) and distinct(?p, cut_mouth)
+(Retract at(crate, ?p).) (crate to cut_mouth)
+---
+EVENT crate_to_shelf when at(party, ledge) and not state(crate, shattered) and at(crate, ?p) and distinct(?p, ledge)
+(Retract at(crate, ?p).) (crate to ledge)
+---
+EVENT crate_to_saddle when at(party, saddle) and not state(crate, shattered) and at(crate, ?p) and distinct(?p, saddle)
+(Retract at(crate, ?p).) (crate to saddle)
+---
+EVENT cut_dark when at(party, cut_mouth) and dark() and not fateTold(nesta)
+*It is too dark to take a train into the Cut. Alidade will not go, and nor will the rest.*
+(Assert fateTold(nesta).)
+---
+SITUATION ledge-lip at ledge
+[id ledge_lip] [if lathePaid] [if crate is sound] [as sign] *The lashing runs along the lip of the Shelf here, over a drop of two hundred feet. This is the place Lathe meant.*
+[id lip_known] [if you know lathe_known] [unless lathePaid] [if crate is sound] [as sign] *The lashing runs along the lip of the Shelf here, over a drop of two hundred feet. This is the place Lathe would have meant.*
+---
+EVENT fate_lathe_paid heard within stair when unveiled(party) and lathePaid(party) and not fateTold(lathe)
+*Marta counts the forty crowns Lathe gave you, in your hand, without comment.*
+MARTA. You have an oil factor's money, (beat) and the mirror. A person would have to be very pleasant to arrange that.
+*It is not clear what she means by it.*
+(Assert fateTold(lathe).)
+---
+EVENT fate_nesta heard within stair when unveiled(party) and state(crate, sound) and not fateTold(nesta)
+*Nesta has not let go of the ring.*
+NESTA. It's flat in the middle. It was always going to be flat in the middle. I ground it to a note, not to a measure.
+*She laughs, a thing like a hiccup.*
+NESTA. It's the best thing I have ever made, and it is going to be hung in a tower where nobody will ever know it hums.
+(Assert fateTold(nesta).)
+---
+EVENT fate_marta_lintern heard within stair when unveiled(party) and martaKnows(party) and not fateTold(lintern)
+*Back at the cairn, behind you, a small figure has been climbing the last turns with a pot in both hands. Marta Vellacott has not been up the Stair to the keeper's door in twenty years. Lintern is on the step. He does not stand. She sits down beside him, and the pot goes between them, and neither says a word, which is a sort of conversation.*
+(Assert fateTold(lintern).)
+---
+ENDING forty_crowns: Forty Crowns when state(crate, shattered)
+*You go back down the Stair with Lathe's money. In Stairfoot that night the oil factor buys you a drink and looks at your face and does not say anything pleasant. The lamps of the lower tower of Dun Rìerdan burn rape-oil through the winter and smoke. Nesta Wennick is not seen again on the carriers' road. Marta Vellacott takes the eleven mules home by the lower pass, a week round, and does not speak to you, then or after.*
+---
+ENDING the_chord: The Chord when answered(party) and state(crate, sound) and state(stops, tuned)
+*By the end of the day the mule train is a smudge on the south road, and behind it the mountain is playing. Carriers on the Stair say it is a new Cut: four notes from one wind, in a key that moves the heart and does not trouble the mules. Lintern sits on the step with the pole across his knees and, for the first time in forty-one years, nothing to do with his face. In the lower tower of Dun Rìerdan a man who has trimmed wicks for nine years carries a lamp to the glass, and the whole room goes white. They hang the mirror in the spring, and one lamp does the work of nine, and rape-oil is sold for three coin the gallon in a country that is a little less poor.*
+---
+ENDING the_quiet_year: A Year's Silence when answered(party) and state(crate, sound) and state(stops, plugged)
+*The mirror hangs in the lower tower by the spring, and one lamp does the work of nine. On the Stair, the Cut is dumb all through the autumn. Marta Vellacott takes her mules over the Shelf in a white fog with a bell tied to every one of them and a boy walking in front who sings. She loses none. A drover from the north, a stranger, loses a horse. Lintern drives out the plugs at the thaw and sets the pipes in their dull key again, and does not tell anyone how it sounded.*
+---
+ENDING the_wool: The Wool when answered(party) and state(crate, sound)
+*The mirror hangs in the lower tower by the spring, and one lamp does the work of nine. Nesta Wennick does not go back to the shop. She follows the mirror up the tower stairs, and is allowed to clean it on the first Sunday of each month, and does, humming. Marta takes the mules home. The Cut plays in its dull key behind her, as it has done for forty-one years. No one on the Stair knows what it came near to.*
+---
+ENDING the_seam: The Seam when answered(party) and state(crate, cracked)
+*The Readers' inspectors turn the mirror in the light, find the hairline in it, and say what inspectors say. Nesta says that a cut mirror is two small mirrors, and takes a diamond to it, and is taken for a madwoman. The two halves are hung in two towers, three miles apart, with a lamp in each. They do the work of five. Lintern, on the Stair, hears from a carrier what befell the glass, and sets his pole against the cairn and does not touch it for a month.*

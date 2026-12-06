@@ -1,11 +1,5 @@
 Module tailrace "The Calf in the Tail-Race" {
   Relation trlDangerSettled(group). Relation trlRiHelped(group).
-
-  Person trl_counting_party "six mill deserters under Jerrit Bale" nowhere {
-    Role "mill hands who broke the Ash levy and now seize the tailrace wheel’s oil". Ancestry human. Calling warrior. Level 2. Numbers 6.
-    Temperament seizing. Uses go, assail. Plans 4 steps.
-    Warns "Six deserters crowd the sill with mill hooks. Jerrit Bale keeps the wheel-side path for himself.".
-  }
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at road {
     hiding bound to sill.
@@ -35,9 +29,4 @@ Module tailrace "The Calf in the Tail-Race" {
     On success { Spend tr_herring from actor. Assert trlDangerSettled(actor). Retract at(trl_counting_party, road). }
     Result "Bale takes the herring as the levy due. His deserters leave the sill open while the wheel turns.".
   }
-  Topic trl_ri_help with mabet "Ask Mabet to provision the Rì’s mill hands" when befell(company_sworn_ri) and not trlRiHelped(actor) once {
-    Says "Mabet gives you a string of herring. “Bale can hear the wheel over his own stomach. Tell him I remember who stood with me when the tailrace ran dry.”".
-    On discuss { Assert trlRiHelped(actor). Assert mabetAsked(actor). Assert mabetTrusts(actor). Give tr_herring to actor. }
-  }
-
 }

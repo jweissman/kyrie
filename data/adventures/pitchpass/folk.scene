@@ -1,0 +1,153 @@
+---
+id: pitchpass
+title: The Pitch of the Glass
+---
+PERSON marta: Marta Vellacott, at yard
+Role "the muleteer". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A woman in a leather coat with the sleeves cut off holds a mule's hoof between her knees and does not look up.*
+MARTA VELLACOTT. Eleven mules. Alidade leads. Gnomon sulks. You are paid at the Saddle, and you do not touch the crate.
+AGAIN:
+MARTA (and puts the hoof down). Still here.
+FAREWELL:
+MARTA. Mind the fourth turn.
+---
+SCENE marta-job with marta
+> [id marta_job] [once] Ask Marta about the crossing
+*'Stairfoot to the Saddle in one day, if the mules are willing. The Cut at the middle of it,' says Marta. 'Nothing with a note in it should be in the Cut at noon. The wind gets up at ten and goes down at six, and in between the Cut plays. I take mules through before ten or after six, and I'll take them through it at noon when I see a man walk through a wall.'*
+(learn wind_known)
+> [id marta_crate] [once] Ask Marta what is in the crate
+MARTA (CONT'D). A mirror. Five feet. For the Star-Readers at Dun Rìerdan, to throw the light of one lamp as far as nine.
+*She runs a thumb down the mule's frog.*
+MARTA. It has taken four years and a girl to make. I have not seen it. I'm told that is how it is done.
+(learn mirror_known)
+> [id marta_gnomon] [once] Ask Marta about Gnomon
+MARTA. He is called after the part of a sundial that is only there to make a shadow. He is the finest mule on the Stair. He stops on the fourth turn because he has opinions about the fourth turn. A ration, or a song, and he will have another.
+(learn gnomon_known)
+> [id marta_nine] [once] [when knows(party, wind_known)] Ask Marta why she will not take the Cut at noon
+*Marta sets down the hoof.*
+MARTA (CONT'D). My man took nine mules into it in a snowed winter. The old keeper was away, the stops were choked, and the Cut was dumb. You steer by that note, in fog, the way you steer by a bell. He could not hear the edge.
+*She picks the hoof up again.*
+MARTA. It was not a wind that killed him, and I do not trust the quiet either. I am not an easy woman.
+(learn dumb_known)
+> [id marta_forgive] [once] [when lintDumbTold(party)] Tell Marta the keeper was at his sister's that winter, and has not forgiven himself
+*Marta lets the hoof down. She is quiet for as long as it takes Alidade to shift his weight.*
+MARTA. I knew where he was. I sent the letter myself, to say he need not come. I never knew he knew that I knew.
+*She looks up the Stair, toward a cairn she cannot see from here.*
+MARTA. Forty-one years. Twenty, since. You would think one of us would have been up there with a pot of something.
+(martaKnows)
+> [id marta_cut] [once] [if stops is plugged] Tell Marta you mean to have the pipes silenced
+*Marta does not look up from the hoof for a long moment.*
+MARTA. Then you had better be right about the fog. And there had better not be any.
+(learn fog_known)
+> [id seat_reflection] [once] [if answered] Ask Marta what the mirror teaches a king
+MARTA. One lamp for nine. Tell Dun Rì I won't carry a crown for a man who thinks nine people's work means eight people spare. I'll carry it for Gnomon first. He knows when to stop.
+(learn seat_witness)
+---
+PERSON nesta: Nesta Wennick, at yard
+Role "the glass-grinder". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A young woman with grey in the creases of her hands sits on the dray's tail-board with her knees up, and does not move from the crate.*
+NESTA WENNICK. It's not for sale, or for sitting on. I'm sitting on it. That's different.
+AGAIN:
+NESTA. Still not for sale.
+FAREWELL:
+NESTA. Don't knock the poles.
+---
+SCENE nesta-hum with nesta
+> [id nesta_hum] [once] Ask Nesta why the crate hums
+NESTA. It's the cold. It's the poles. It's a thing that happens with ash.
+*She does not take her hand off the crate.*
+(learn hum_denied)
+> [id nesta_four] [once] Ask Nesta how long the mirror took
+NESTA (CONT'D). Four years and three months. A disc that size, you have to turn it by hand, a hair a day.
+*She considers her hands.*
+NESTA. My master said eight. He died at six. I was the one left to see how it would come out.
+(learn master_known)
+> [id nesta_press] [once] [when knows(party, hum_known)] Tell Nesta you saw her humming to it
+*She takes her hand off the crate, which seems to cost her.*
+NESTA. Every night. I ground it to a tune. You cannot see a thing that fine, so I listened. When it sang true I stopped, and it sang true two summers ago and I have not been able to stop since.
+*She looks at the poles.*
+NESTA. It rings at pipe {pitch(crate) in words} of the Cut, I think. I have never heard the Cut. I have been told. I don't know what happens when a mirror this size meets a wind like that.
+(nesTrust) (learn note_known)
+> [id nesta_ring] [once] [when nesTrust(party)] Ask Nesta what a hum does to glass
+NESTA. In my master's shop there was a small speculum on a shelf by the bellows. The bellows had a note. One summer it cracked across, tick, like a nut, while he was eating his supper.
+*She puts her hand back on the crate.*
+NESTA. The Readers will not forgive a crack. And a hum that grows in a crossing is a wasp in a jar.
+(learn ring_known)
+---
+PERSON lathe: Dunstan Lathe, at yard
+Role "the oil factor". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A broad man in a good coat is leaning on the dray with his hands in his sleeves, looking at the crate as one looks at a horse one might buy.*
+DUNSTAN LATHE. Lathe. Oil. Nine towers and four lighthouses. You are not a mule, so you can tell me what is in the crate.
+AGAIN:
+LATHE. Ah. Still deciding.
+FAREWELL:
+LATHE. No hurry. It is a long mountain.
+---
+SCENE lathe-asks with lathe
+> [id lathe_asks] [once] Ask Lathe what he wants
+*'A mirror that makes one lamp do nine lamps' work,' says Lathe pleasantly,*
+DUNSTAN. is a fine thing for the Star-Readers. I would like to know what it does for me. Forty crowns, and a slip on the Shelf. Mules do slip. I would only ask that it be thorough.
+(learn lathe_known)
+> [id lathe_trade] [once] Ask Lathe what a tower pays for oil
+LATHE. Rape, by the gallon, three coin. Whale, better, five, when there is whale. The whalers have stopped coming up the coast, (beat) and I've been feeding the lower tower with rape for two winters, and it smokes. They love me for it. Do you know what it is to be loved by nine towers? It is like being an anchor.
+(learn oil_known)
+---
+PERSON lintern: Tobiah Lintern, at cairn
+Role "the keeper of the Cut". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*An old man sits on the cairn's step with a pole across his knees, listening to the mountain with his whole face.*
+TOBIAH LINTERN. You are the train. Marta is in the yard. I could hear her mules from the fourth turn. Is it the Cut you want?
+AGAIN:
+LINTERN (not turning). Yes?
+FAREWELL:
+LINTERN. Keep the wall on your left.
+---
+SCENE hob-cut with lintern
+> [id hob_cut] [once] Ask Lintern about the Cut
+LINTERN. Four pipes, cut in the rock by people who had a use for one note and a use for another. Forty-one years I have stopped them with this pole, and set them as the carriers can stand: dull. Mules can stand dull. Mules can stand anything but a note that moves.
+(learn stops_known) (learn wind_known)
+> [id hob_dumb] [once] [when knows(party, dumb_known)] Ask Lintern about the winter the Cut was dumb
+*His hands close on the pole.*
+LINTERN. I was at my sister's with the flux. I came back to a dumb Cut and a widow, and I have not left the cairn for more than a day since.
+*He turns the pole.*
+TOBIAH. Do not tell her I said. She says it was not my fault. She says it kindly. I wish she wouldn't.
+(lintDumbTold)
+> [id hob_wish] [once] [when knows(party, stops_known)] Ask Lintern what the pipes were built for
+LINTERN (after a while). To be played together. Four notes from one wind. A chord. I have never heard it. My hands will not close on the high stops, and I have never had a note to set them to, a true one, to build it on.
+*He taps the pole.*
+TOBIAH. The pipes are cut for a fifth and a fourth and an octave. There is only the root wanting. Each year I tell myself a pilgrim will come with a bell.
+(learn chord_known)
+> [id hob_note] [once] [when knows(party, note_known) and knows(party, chord_known)] "Tell Lintern the glass rings like pipe {pitch(crate) in words}"
+*Lintern is very still.*
+TOBIAH. Say that again.
+*Then:*
+TOBIAH. Not a bell.
+*He stands, which takes him some time.*
+TOBIAH. A mirror five feet across. I have waited forty-one years for a piece of glass.
+*He puts his hand on the cairn.*
+TOBIAH. If you will do the high stops, I will call them. I will not shut the pipes for anyone, mind. But I will set them to a mirror.
+(hobHelps)
+> [id hob_quiet] [once] [when knows(party, ring_known) and not hobHelps(party)] Ask Lintern to stop the pipes for the crossing
+LINTERN. I can. I have the mallet and the ash. I drive them home, and they stay driven until the spring thaw has had a go at them. A year's silence.
+*He does not look at you.*
+TOBIAH. The Cut will be dumb through the autumn fogs. Somebody will go off the Shelf, I think, though I cannot say who. Do you ask it?
+(hobAgrees)
+> [id hob_quiet2] [once] [when knows(party, ring_known) and hobHelps(party) and not hobAgrees(party)] Ask Lintern to stop the pipes for the crossing
+LINTERN. You have heard what I would give for a chord, (beat) and you ask for the mallet.
+*He is quiet for a time.*
+TOBIAH. I will do it. I will not call it a favour.
+(hobAgrees)
+---
+EVENT pipes_reset when picked(crate) > 0 and (picked(crate) > pitch(crate) or picked(crate) < pitch(crate))
+(Set picked(crate) to 0.)
+---
+EVENT pipes_true heard within stair when picked(crate) > 0 and picked(crate) == pitch(crate) and state(stops, plain)
+*The pipe takes the glass's note, and the crate answers it, and for a moment the whole cairn is one thing. Nesta, with her hand on the poles, has begun to sing under her breath; she does not stop. Lintern calls the other three in a voice you have not heard from him:*
+NESTA. Now the next. Now the next.
+*You drive them home one at a time, and the Cut gives a chord.*
+(Set picked(crate) to 0.) (stops is tuned) (nesTrust)
+---
+EVENT marta_note when state(stops, tuned) and at(party, cairn) and not fateTold(marta)
+*Marta has come up behind you without a sound. She listens to the Cut as she might to the hall of a house she thought was empty.*
+MARTA. That is not the same note. That is a better one.
+*She goes back to the mules.*
+(Assert fateTold(marta).)

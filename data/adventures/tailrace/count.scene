@@ -1,0 +1,13 @@
+---
+id: tailrace
+title: The Calf in the Tail-Race
+---
+PERSON trl_counting_party: six mill deserters under Jerrit Bale, nowhere
+Role "mill hands who broke the Ash levy and now seize the tailrace wheel’s oil". Ancestry human.
+Calling warrior. Level 2. Numbers 6. Temperament seizing. Uses go, assail. Plans 4 steps.
+Warns "Six deserters crowd the sill with mill hooks. Jerrit Bale keeps the wheel-side path for himself.".
+---
+SCENE trl-ri-help with mabet
+> [id trl_ri_help] [once] [unless trlRiHelped] [when befell(company_sworn_ri)] Ask Mabet to provision the Rì’s mill hands
+*Mabet gives you a string of herring. “Bale can hear the wheel over his own stomach. Tell him I remember who stood with me when the tailrace ran dry.”*
+(trlRiHelped) (mabetAsked) (mabetTrusts) (+1 tr_herring)
