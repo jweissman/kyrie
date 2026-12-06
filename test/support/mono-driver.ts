@@ -410,7 +410,12 @@ export class MonoDriver {
     }
     for (let i = 0; i <= state.choices.length && (await this.inspect()).selected !== id; i++) { await this.key('ArrowDown'); }
     if ((await this.inspect()).selected !== id) { return false; }
-    // Enter, once, whatever the act (a journey and a night's rest had been held: OR-185).
+    // Enter, once, whatever the act (a journey and a night's rest had been held: OR-185); held past its time where
+    // the engine says the row is held (Press: the oubliette's shelter, its last match held long, OR-7921).
+    const row = `.intentions [data-choice="${id.replace(/["\\]/g, '\\$&')}"] >> visible=true`;
+    if (await has(row) && await this.page.locator(row).first().getAttribute('data-press') === 'hold') {
+      this.presses++; await MonoDriver.enter(this.page, row); await this.settle(); return true;
+    }
     await this.key('Enter');
     return true;
   }

@@ -55,14 +55,17 @@ export class SheetOpenings {
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
   // The contested opening (doc/design/teleplays/oubliette.md): its first clicks, the pit in the dark, three matches
-  // against the draught and Wenna's whisper, Wenna won, to the cellar's rats (OR-7911).
+  // against the draught (the shelter a hold, the last a long press) and Wenna's whisper, Wenna turned to and won,
+  // to the cellar's rats (OR-7911, OR-7921).
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
     party: SheetOpenings.party }, steps: [
-    ['pit', 'The pit in the dark: a grey square far above'],
-    ['match', 'The first match: the draught takes it, and boots overhead'],
-    ['second', 'The second match: the drip, and a breath in the dark'],
-    ['flint', 'The last match: Wenna\'s whisper and her flint, and the threat through the grate'],
+    ['pit', 'The pit in the dark: three matches, the back to the draught held (a hold)'],
+    ['shelter', 'The back turned to the draught, held: the matches within reach'],
+    ['match', 'The first match: the draught snuffs it, the rider and Morrow overhead'],
+    ['second', 'The second match: Wenna in the dark; the last match held long (the long press)'],
+    ['flint', 'The last match: Wenna\'s whisper and her flint, and Morrow\'s threat through the grate'],
     ['straw', 'The straw felt through: the rope the last prisoner plaited'],
+    ['talk', 'Turned to Wenna: the nail at your eye'],
     ['rope', 'The rope thrown at Wenna\'s feet: she is won, and joins'],
     ['cellar', 'Up the rope to the wheel-race cellar: the rats on the race-edge']] };
   static walkOubliette(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.oubliette); }
@@ -89,6 +92,8 @@ export class SheetOpenings {
     const { d } = this;
     switch (name) {
       case 'dark': case 'arrive': case 'pit': return this.begin();
+      case 'shelter': return d.choose('Turn your back to the draught');
+      case 'talk': return d.choose('Talk to Wenna Hale');
       case 'match': return d.choose('Strike a match');
       case 'second': return d.choose('Strike the second match');
       case 'flint': return d.choose('Strike the last match');

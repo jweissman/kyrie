@@ -112,6 +112,8 @@ export class ChoiceWording {
     return out;
   }
   // None where its difficulty is the module's own and its rules have not yet set it (see Checks.known).
+  // Whether a check is beyond the one who would make it, as its row says.
+  static beyond(campaign: Campaign, check: Call): boolean { return this.odds(campaign, check) === this.chances.beyond; }
   private static odds(campaign: Campaign, check: Call): string | undefined {
     const read = campaign.readout, company = read.creatures.filter(c => read.partyIds.includes(c.id));
     const hard = Checks.known(check.args[2]!, id => Checks.measured(id,

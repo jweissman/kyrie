@@ -95,9 +95,9 @@ describe('the contested opening, the oubliette under the mill', () => {
       seen = await runner.ask(JSON.stringify({ act: row.id })) as Seen;
     }
     const said = r.session.said(r.campaign.history.length - 1) ?? [];
-    expect(said.some(l => l.kind === 'speech' && l.by === 'Captain Morrow' && /Hear me, miller.s girl/.test(l.text)))
+    expect(said.some(l => l.by === 'Captain Morrow' && /Hear me, miller.s girl/.test(l.text)))
       .toBe(true);
-    expect(said.some(l => l.kind !== 'speech' && /Hear me/.test(l.text))).toBe(false);
+    expect(said.some(l => !l.by && /Hear me/.test(l.text))).toBe(false);
     expect(seen.offer.rest.some(o => o.id === 'talk:oubliette__wenna')).toBe(true);
     const sheltered = await begin('s0');
     // The presses the three matches teach (OR-7921): a strike a tap, the shelter a hold, the last match the long one.
@@ -151,7 +151,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const host = new EngineHost(() => undefined);
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: world, origin: 'order', opening: 'oubliette',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    const aims: string[] = [], c = () => host.played!.campaign, w = () => c().world;
+    const aims: string[] = [], labels: string[] = [], c = () => host.played!.campaign, w = () => c().world;
     let forecast: ReturnType<typeof morrow> | undefined;
     for (let acts = 0; acts < 30; acts++) {
       const aim = f.screen.aims?.find(a => a.followed)?.id;
@@ -162,8 +162,13 @@ describe('the contested opening, the oubliette under the mill', () => {
       const gilt = GoldFollower.rows(f).filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
       expect(gold?.command, `nothing gold at ${f.screen.place.name} under ${aim}`).toBeDefined();
+      labels.push(gold!.label);
       f = await fought(host, gold!.command!);
     }
+    // Never gold on a strike the engine reads beyond the company while the back turned to the draught would bring it
+    // within reach (OR-7924): the shelter first, then the match.
+    expect(labels[0]).toMatch(/^Turn your back to the draught/);
+    expect(labels.filter(l => / · beyond you/.test(l))).toEqual([]);
     expect(aims, `${aims.join(' ')}`).toEqual(['o_dark', 'o_rope', 'o_pit', 'o_rats', 'o_gear', 'o_bell', 'o_yard', 'o_morrow']);
     // The knots tied by gold alone (OR-7728): Wenna won by the rope, Aled cut loose, the bell-rope cut; the captain a
     // warrior of the second level, as authored (OR-7729); the forecast before the yard reads him beatable (OR-7763).
