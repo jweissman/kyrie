@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { Earned } from 'kyr-lang';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PlayTool } from '../../../src/cli/play-tool';
@@ -40,6 +41,10 @@ class Engagement {
   }
 }
 describe('Conflict › An engagement answered', () => {
+  // Its walk crosses the country by the world map, off under compactification (the owner, 6 Dec; OR-7900 brings the
+  // reasons inside the hex): the map switched on for this spec alone.
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   it('in a1\'s corn-store runs, the rats warning: only the answers to them, and the map put away', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--as', 'human/warrior/Aud']));
     for (const step of ['To the landing at Lowmouth', 'Read the notice', 'To Mik\'s salt-house', 'Talk to Mik',

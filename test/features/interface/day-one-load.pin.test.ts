@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
 import { CompanyKnowledge } from '../../../src/presentation/company-knowledge';
 import { Doable } from '../../../src/presentation/doable';
 import { PlayerView } from '../../../src/presentation/player-view';
@@ -20,6 +20,10 @@ import { GoldenWalk } from '../../support/golden-walk';
 const most = { aims: 2, notes: 14, far: NewsFold.most - 1 };
 const far = /^ask\(|_beyond_told_/;
 describe('Interface › The first day\'s load', () => {
+  // Its walk crosses the country by the world map, off under compactification (the owner, 6 Dec; OR-7900 brings the
+  // reasons inside the hex): the map switched on for this spec alone.
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   it('holds the Notes to what still holds, the aims few, and far news to one question a person', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const r = new Runner(journey.session), c = journey.session.campaign;

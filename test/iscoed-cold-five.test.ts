@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter, type World } from 'kyr-lang';
+import { Earned, ModuleWriter, type World } from 'kyr-lang';
 import { BeforeRooms } from './support/before-rooms';
 import { AsMeant } from './support/as-meant';
 import { RunnerFind } from './support/runner-find';
@@ -27,6 +27,10 @@ async function play(as: string, acts: string[]) {
   return { r, s, journey, ask: async (act: string) => RunnerFind.heard(r, said(await r.ask(JSON.stringify({ act })))) };
 }
 describe('Gatesend, after the fifth cold play', () => {
+  // Its walk crosses the country by the world map, off under compactification (the owner, 6 Dec; OR-7900 brings the
+  // reasons inside the hex): the map switched on for this spec alone.
+  beforeAll(() => { Earned.worldMap = true; });
+  afterAll(() => { Earned.worldMap = false; });
   // CL-35: the lease is the heir's from the start, not taken on reading a notice ("You take Tegwen's lease.").
   it('gives Tegwen\'s lease before anything is done, and reading the notice says only the notice', async () => {
     const { s } = await play('elf/mage/Ilse/scholar', lines(5, 1));
