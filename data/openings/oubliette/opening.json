@@ -1,8 +1,7 @@
-{ "id": "oubliette", "title": "The mill at the ford", "source": "opening.kyr", "contested": true, "holds": "granary",
+{ "id": "oubliette", "title": "The mill at the ford", "source": "opening.kyr", "contested": true, "holds": "cellar",
   "rooms": [
     { "id": "pit", "name": "the oubliette under the mill", "under": true, "unlit": true },
     { "id": "cellar", "name": "the wheel-race cellar", "under": true },
-    { "id": "granary", "name": "the mill granary" },
     { "id": "yard", "name": "the mill yard at the ford above {town}" }
   ],
   "start": "pit",

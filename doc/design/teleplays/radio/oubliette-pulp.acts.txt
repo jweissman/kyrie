@@ -1,0 +1,19 @@
+# The oubliette played for the radio (OR-7920): the three matches, Wenna talked to and sworn to, the rats, Aled cut
+# loose, the gear gathered, the bell-rope cut, Morrow in the yard.
+Strike a match
+Strike the second match
+Strike the last match
+Talk to Wenna Hale
+Ask Wenna who she is
+Ask Wenna about the toll-silver
+?Ask Wenna about Morrow
+Swear to Wenna
+?Take your leave
+To the wheel-race cellar
+Attack
+Cut Aled Hale loose
+Gather up what lies here
+Cut the bell-rope
+Up to the mill yard
+Attack
+To the road

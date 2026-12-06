@@ -18,6 +18,9 @@ export class PersonParser {
   // How a topic is put: once (asked again for the same answer), or once only (never asked again).
   static TopicPut(_once: Node, only: Node): 'once' | 'only' { return only.children.length ? 'only' : 'once'; }
   static Speaker(_s: Node, id: Node, _dot: Node): Field { return { field: 'speaker', value: id.sourceString }; }
+  // How the act is taken, where not by a tap (Press hold. Press long.: OR-1975's presses, taught by the oubliette's
+  // matches): a hold of 650 ms, or the long one of four seconds.
+  static Press(_p: Node, how: Node, _dot: Node): Field { return { field: 'press', value: how.sourceString }; }
   // What cannot be undone, said before it is done (Grave "Hightown comes down where it is."): the page asks first.
   static Grave(_g: Node, text: Node, _dot: Node): Field {
     return { field: 'grave', value: (text as unknown as { ast(): unknown }).ast() as string };

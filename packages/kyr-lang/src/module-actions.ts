@@ -68,7 +68,7 @@ export class ModuleActions {
       InformationSource: M.InformationSource,
       ChangeAt: M.Second, ItemOwner: M.Third,
       PersonManner: PersonParser.PersonManner, PersonPronouns: PersonParser.PersonPronouns,
-      PersonHaunt: PersonParser.PersonHaunt, Grave: PersonParser.Grave,
+      PersonHaunt: PersonParser.PersonHaunt, Grave: PersonParser.Grave, Press: PersonParser.Press,
       Module: M.Module, Observation: M.Observation, Speaker: PersonParser.Speaker,
       WorldRule: M.WorldRule, Pursuit: M.Pursuit, PursuitUsing: M.PursuitUsing,
       Kind: StatementParser.Kind, Relation: M.Relation, Measure: M.Measure, Settle: StatementParser.Settle,

@@ -1,3 +1,4 @@
+import type { Held } from './press';
 import type { BondRow } from './bonds-shown';
 import type { QuarterRow } from './quarters';
 import type { Surface } from 'kyr-lang';
@@ -56,6 +57,8 @@ export interface Act {
   bound?: string[];
   // What cannot be undone by it, said before it is done.
   grave?: string;
+  // How it is taken, where its act says it is held (Press hold. Press long.: Presses).
+  press?: Held;
   // An answer to a question the company has just been put (Topic … answering), told with it, not among the rest.
   answer?: boolean;
   // When a night's sleep it is would end, as the clock says it ("5:00 p.m."): a bed taken in the morning sleeps eight

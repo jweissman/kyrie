@@ -36,6 +36,7 @@ export interface PassageSpec {
 }
 export interface EventSpec {
   id: string; anchor?: { kind: Anchor; id: string }; when: Predicate; text: string; effects: Change[]; teaches?: string;
+  by?: string;
 }
 
 // First-class world declarations lowered into ordinary entities, facts, observations and rules. The runtime
@@ -373,7 +374,8 @@ export class WorldConstructs {
     (module.rules ??= []).push({ id: e.id, when: { kind: 'and', left: e.when,
       right: { kind: 'not', value: { kind: 'call', name: latch, args: [] } } },
     effects: [{ kind: 'assert', call: { kind: 'call', name: latch, args: [] } }, ...e.effects], say: e.text,
-    ...(e.anchor ? { place: e.anchor.id, anchor: e.anchor.kind } : {}), ...(e.teaches ? { teaches: e.teaches } : {}) });
+    ...(e.anchor ? { place: e.anchor.id, anchor: e.anchor.kind } : {}), ...(e.by ? { by: e.by } : {}),
+    ...(e.teaches ? { teaches: e.teaches } : {}) });
   }
   // A topic asked once ("Ask {gizon} about the opened graves"), once it has been asked: the same answer again, with
   // nothing it did done again ("Ask {gizon} again about the opened graves"). Only a question that did nothing but

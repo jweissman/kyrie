@@ -57,6 +57,10 @@ man with his hair gone white. Otherwise plain, careful, quiet.
 - In the oubliette: the captain "with his sword already out" swung a battleaxe (fixed: the prose now says axe), and
   "You are beaten, and yield" was told twice in a fight that went on and was won.
 
-The tool's own limit: an Event's or a result's quoted speech is not marked as speech, so the threat through the
-grate, the most important line of the oubliette, reads as narration, not as MORROW. Marking an authored line's
-speaker (`Says` by a person) in the record is the engine change that would fix both scripts.
+An Event's quoted speech is now its speaker's where the author names them (`Event … "…" said by morrow.`: OR-7919),
+and a person's Warns, Comes and Pleads in a fight are theirs.
+
+- `oubliette-pulp.*` (OR-7920): the oubliette after its pulp pass, its acts `oubliette-pulp.acts.txt` (`bun
+  scripts/teleplay.ts doc/design/teleplays/radio/oubliette-pulp.acts.txt --world s0 --as human/warrior/Aud --opening
+  oubliette --out doc/design/teleplays/radio/oubliette-pulp`). Spoken lines 48% of the dialogue's told lines (was
+  17%), 56% with each beat's run of narration folded into one, 51% of its words.

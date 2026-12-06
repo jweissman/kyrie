@@ -1,5 +1,6 @@
 import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import type { Operator, Predicate } from 'kyr-lang';
+import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
 import { ActionTime } from '../campaign/action-time';
@@ -183,6 +184,11 @@ export class ChoiceGrouping {
   // bitter night, or where a band lies in wait after dark (see Exposure); and a choice that sets someone on the
   // company (a challenge to single combat) is a fight, weighed up as an attack is (a fresh play took up Sir Hamo's
   // challenge unwarned, a level-one ranger against a knight, and died in two rounds).
+  // How the row is taken, as its act says (Press hold. Press long.): held to be taken, its words what a hold takes.
+  private static press(action: Operator): { press?: Held } {
+    const label = typeof action.name === 'string' ? action.name : '';
+    return !action.press ? {} : { press: action.press === 'long' ? Presses.made(label) : Presses.hold(label) };
+  }
   private static warn(leaf: object, action: Operator, context: GroupingContext, name: string) {
     const b = action.bindings ?? {}, camp = (action.schema ?? action.id) === 'camp';
     const exposed = Exposure.risked(context, camp, b.site ?? '', action.movement?.destination ?? b.destination ?? '');
@@ -255,7 +261,7 @@ export class ChoiceGrouping {
       ...ActionTime.until(action, minutes, context.world),
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),
-      ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}),
+      ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
       ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
