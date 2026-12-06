@@ -252,3 +252,11 @@ Feature: Companions and hirelings
     Status: open (7 Dec, register-1207)
     How: with OR-7752
     When: M22-beta, Game
+
+  @OR-7953 @P2 @direction
+  Scenario: A noble's retinue apart from the party
+    Wanted: Aristocrats keep a high party limit (8 to 12, raised by perks), princes a retinue of 24; party members
+      (close friends who travel and work with you) distinct from a security entourage or retinue (lieutenants of a
+      larger organisation), who over time may become generals | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

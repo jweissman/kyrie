@@ -1116,3 +1116,13 @@ Feature: Adventures and their endings
     Status: open (7 Dec, register-1207)
     How: after the contested opening
     When: M23, World
+
+  @OR-7956 @P1 @direction
+  Scenario: Authored stories turned into reusable scenarios and tables
+    Wanted: The literal story tissue that bootstraps play converted soon into reusable scenarios, encounter tables and
+      lookup tables; Deem's templates kept central; most static content (a) rewritten dramatically once scene scripts
+      land, (b) migrated into dynamic content generated many ways, (c) itself dynamised with variation, world queries
+      and live NPC selection, (d) more challenging, deep and integrated, stories that do not peter out, (e) quest
+      lines that plug into the broader universe rather than fetch quests | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

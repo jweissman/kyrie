@@ -526,3 +526,19 @@ Feature: Fights that cost
       sparring analysis), a census grouping each with its real strength, for broad balancing | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-7954 @P2 @direction
+  Scenario: Command combat for nobles: quasi-realtime with maneuvers
+    Wanted: For aristocrats and princes a fight feels different though mechanically the same: action points refill and
+      individuals act in quasi-realtime, the player triggers maneuvers and casts freely while it runs, a laid-back
+      autobattler fit for structured fights between regiments; groups of 8 named, given uniform orders, upgraded as a
+      company with command points | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7955 @P3 @direction
+  Scenario: The combat engine's other conflicts
+    Wanted: The combat engine used for other conflicts: social combat (corporate, interpersonal), ship-to-ship,
+      regiment-scale, duels and brawls | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

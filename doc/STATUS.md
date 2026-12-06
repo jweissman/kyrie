@@ -7,7 +7,7 @@ whether delivery is healthy, all three generated from one reading at one revisio
 ruled now, by area, is [design/DIRECTION.md](design/DIRECTION.md); what the documentation holds is
 [INVENTORY.md](INVENTORY.md).
 
-**Last reconciled: 2 December 2026.**
+**Last reconciled: 7 December 2026** (the news of the work: [NEWS.md](NEWS.md)).
 
 ## The verdict
 

@@ -380,3 +380,11 @@ Feature: Countries and regions
       in all fourteen. Walked from the town by their leads: test/features/world/the-town-leads-on. The starting town
       as a home for adventures, measured: doc/design/adventures-one-country-1201.md
     When: M22-beta, World
+
+  @OR-7957 @P1 @direction
+  Scenario: The world written by itself
+    Wanted: Without authored content, procgen builds a coherent region with interesting POIs and simple plot hooks for
+      its geography, which world assembly links to Kyr scenarios: the point of expressivity is a world more capable of
+      writing itself | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

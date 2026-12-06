@@ -12,3 +12,10 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
       Rules, Situations, and Worlds That Compose): "Fast feedback loops while shaping content"
     Note: crosses V forms (kyrie lint)
+
+  @OR-7958 @P3 @direction
+  Scenario: Deem's callbacks gathered back into Kyr
+    Wanted: Deem aggregates callbacks back into Kyr for later evaluation (how is open), on the language and maturity
+      track | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game
