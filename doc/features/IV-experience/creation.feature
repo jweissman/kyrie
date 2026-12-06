@@ -505,3 +505,17 @@ Feature: Character creation
     Status: open (7 Dec, register-1207)
     How: after the sky's centring (5ff14316d)
     When: M22-beta, Game
+
+  @OR-7938 @P1 @requirement
+  Scenario: Aristocrats and princes have no calling
+    Wanted: Nobility itself is their calling: an aristocrat or a prince does not choose a heroic class | the owner, 6
+      December
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7939 @P2 @requirement
+  Scenario: The mystic's emblem reworked
+    Wanted: The mystic's emblem still needs work; look through the corpus for a better one before commissioning | the
+      owner, 6 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

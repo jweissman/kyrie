@@ -212,3 +212,10 @@ Feature: Markets and prices
       by scripts/economy-loop.json: 465 coin piled at the fifth return before, 315 after; 12% of the third to fifth
       trips' earnings spent before, 43% after (doc/design/economy-1201.md)
     When: M22-beta, Game
+
+  @OR-7946 @P2 @direction
+  Scenario: Default prices from victory points
+    Wanted: A thing's default price derived from its measured victory points, coherent across the catalog; an author
+      may override with a reason | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

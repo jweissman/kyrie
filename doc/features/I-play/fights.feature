@@ -497,3 +497,32 @@ Feature: Fights that cost
     Status: open (7 Dec, register-1207)
     How: after the danger and match work (OR-7545)
     When: M23, Game
+
+  @OR-7942 @P1 @direction
+  Scenario: A fight with energy: sound and pacing
+    Wanted: Combat needs energy: dynamism, pacing and sound, dramatic strings in mono and a pulsing synth bass in the
+      Spectrum (procgen) | the owner, 7 December (asks: combat and build)
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7943 @P1 @requirement
+  Scenario: A dangerous new situation in a fight is unmistakably real
+    Wanted: When a fire is started, a golem summoned, backup called or the pack falls on one for massive damage, it is
+      shown that it happened: a beat, a line, the state on the page, legible risks and likely actions | the owner, 7
+      December
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7944 @P2 @direction
+  Scenario: Fights beyond pure battle space
+    Wanted: Dexterity challenges and environmental interactions in a fight, a few situation kinds modelled explicitly
+      (fire, collapse, reinforcements, a hazard to use) | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7945 @P2 @direction
+  Scenario: Each effect's victory points measured by the simulation
+    Wanted: The win-point delta of each skill, item, spell, ability, perk and effect estimated by the simulation (the
+      sparring analysis), a census grouping each with its real strength, for broad balancing | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

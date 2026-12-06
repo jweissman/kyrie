@@ -128,3 +128,11 @@ Feature: Each calling with something of its own
     Status: open (4 Dec)
     How: acceptance: the class page's contact sheet with the new emblem, looked at beside the other five
     When: M22-beta, Game
+
+  @OR-7948 @P2 @direction
+  Scenario: Build as role, apart from archetype
+    Wanted: A build's role (tank, healer, skirmisher, controller) distinct from the archetype of temperament; birth
+      signs nudge toward a role, and for mystics the tarot cards are schools of fighting with their perks, so not
+      every elf warrior is the same | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

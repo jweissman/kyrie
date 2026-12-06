@@ -811,3 +811,18 @@ Feature: Rows, lenses and the frame
     Status: closed (4 Dec, look-1204, by contact sheets encyclopedia/contents and books/encyclopedia): a head's mark
       and label one inline-flex row, centred; the parts' emblems 64 px, the four cards' 88 px (56 on a phone), more
       room under them
+
+  @OR-7935 @P1 @direction
+  Scenario: The story told through the options, brief and sharp
+    Wanted: The options carry the story: each very brief, very sharp, and dense with worldbuilding, so a row conveys
+      useful information about the world | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7936 @P1 @requirement
+  Scenario: An act that names its end goes all the way to it
+    Wanted: "Sell an X to someone" takes the player straight to that person's trade page at the sale's confirm (a
+      yes/no pair of rows), never to their talk page to find trade and the item again; no modals, save the
+      encyclopedia's embeds | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

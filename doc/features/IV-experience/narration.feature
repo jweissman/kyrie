@@ -384,3 +384,10 @@ Feature: Narration
     Spec: test/small/scene-never-empty.test.ts
     In: the first scene after the opening
     Test: is never told empty: its own line where the opening told all of its telling
+
+  @OR-7950 @P1 @requirement
+  Scenario: Each teleplay's spoken share held by a rising ratchet
+    Wanted: The spoken share of each opening's and loop's teleplay (spoken lines over all lines) kept as a ratchet
+      that only rises, from the oubliette's 17% and the home loop's 13% | the owner, 6 December (the radio test)
+    Status: open (7 Dec)
+    When: M22-beta, Game

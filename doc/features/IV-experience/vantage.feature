@@ -25,3 +25,11 @@ Feature: Another vantage on the same world: what a role sees, cares for and can 
       Shifts on the Same World: "Mutual visibility across roles"
     Note: crosses III memory-of-others
     When: M22-beta, feature map
+
+  @OR-7937 @P1 @direction
+  Scenario: A handful of pages per client, everything else the resting scene
+    Wanted: Just a handful of distinct pages per client (combat, conversation, resting, backstage, title); the
+      separate item/thing focus pages fold back into the resting scene, composed globally through one view engine with
+      the engine's render hints; no literal zoom into an item yet | the owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

@@ -56,3 +56,11 @@ Feature: Paintings by terrain, subject, season, weather and light
     Status: open (7 Dec, register-1207)
     How: contact sheets at 1280 and 390 of every backstage page, the contrast ratchet held
     When: M22-beta, Game
+
+  @OR-7941 @P2 @requirement
+  Scenario: The sky's stars as spheres, its interaction smooth
+    Wanted: The constellations impressive, the stars convincing spheres not flat circles, the interaction quick and
+      smooth (not stilted, jarring or slurring), the background continuing the embers' movement | the owner, 6
+      December
+    Status: open (7 Dec)
+    When: M22-beta, Game

@@ -434,3 +434,11 @@ Feature: The title and Play
     Status: open (7 Dec, register-1207)
     How: a contact sheet of the stab into the title
     When: M22-beta, Game
+
+  @OR-7940 @P2 @requirement
+  Scenario: Embers hot, quick and alive
+    Wanted: The embers hotter and faster, rising quickly and dispersing, distinctly alive, never lingering; a short
+      gradient from the bottom, warm light to the void; never so far up the screen as to distract from the inputs |
+      the owner, 6 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

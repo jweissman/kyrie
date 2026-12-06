@@ -12,3 +12,11 @@ Feature: The same world whatever the order and schedule
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Testing, Inspection,
       and Verification of Emergent Behavior: "Proving invariance under different orders and schedules"
     Note: crosses III order-free-world and V order-free-identity
+
+  @OR-7952 @P1 @requirement
+  Scenario: Order dependence reported, and the reference loop settled
+    Wanted: Forward dependencies reported in ordered watches as visible debt, non-monotone behaviour diagnosed in
+      settled ones, and the reference loop (town, oubliette, home) opting into Rules settle with replay and save
+      proofs and a work budget | the external review adopted by the lead, 6 December (OR-7880)
+    Status: open (7 Dec)
+    When: M22-beta, Game

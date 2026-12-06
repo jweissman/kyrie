@@ -22,3 +22,18 @@ Feature: Documentation and the register
     In: the feature map's page
     Test: draws every capability of the tree, each aspect, and the negative space
     When: M22-beta, Instruments
+
+  @OR-7949 @P2 @requirement
+  Scenario: The project's news generated, with a delivery rate
+    Wanted: doc/NEWS.md generated after each landing and nightly: rows closed, the sprint, the workstreams, links to
+      sheets, cold scores and health, rows closed a day and a projected date at that rate | the owner, 6 December
+    Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-7951 @P1 @requirement
+  Scenario: The record reconciled with the code
+    Wanted: Broad language rows split into their landed slice and what remains (binding families, once/done semantics
+      vs latch removal, the phase views filed, Gate 6 narrowed to one direct silver constructor), and the health
+      page's readings refreshed | the external review adopted by the lead, 6 December
+    Status: open (7 Dec)
+    When: M22-beta, Game

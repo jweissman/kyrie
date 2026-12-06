@@ -168,3 +168,10 @@ Feature: Perks that make possible what was impossible
     Status: open (7 Dec, register-1207)
     How: an audit first (beside OR-6097), then a migration by proof slices
     When: M22-beta, Game
+
+  @OR-7947 @P3 @direction
+  Scenario: A strategist's sight lights the gold in battle
+    Wanted: An advanced feat (a cleric's, perhaps) lights the gold pip in battle from the simulation's best move | the
+      owner, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Game
