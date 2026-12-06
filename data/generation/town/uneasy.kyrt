@@ -40,7 +40,7 @@
     Says "'Bet's upstairs, counting antlers,' says Oswy Hart. 'Go up and help her make the room over, will you? She'll like you better than me.'".
   }
   Topic {t}_ant_hunt with {t}_ant_oswy "Ask Oswy Hart what he hunts" when {t}_ant_asked(actor) once {
-    Says "'Elk!' says Oswy Hart. 'A bull up the ride, with a rack like a hay-rake. Come by at first light tomorrow, and I'll not bring the head home.'".
+    Says "'Elk!' says Oswy Hart. 'A bull up the ride, with a rack like a hay-rake. Come by at dawn tomorrow, and I'll not bring the head home.'".
   }
   Place {t}_ant_upstairs "the bare room over the taproom" is room within {t} at 1, 0 indoors.
   Passage {t}_ant_stair "the stair behind the settle" is stair between {t}_taproom and {t}_ant_upstairs hidden until {t}_ant_room_known.
