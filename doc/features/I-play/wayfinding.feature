@@ -127,10 +127,10 @@ Feature: Wayfinding and bearings
     In: a row no client draws
     Test: is never among the four, and a walker that takes it fails
 
-  Scenario: holds no aim across the hex, and leads nowhere for it: not to the map, which no one sells
+  Scenario: leads nowhere for an aim across the hex, not to the map, which no one sells, and says so
     Spec: test/small/undrawn-never-offered.test.ts
     In: a row no client draws
-    Test: holds no aim across the hex, and leads nowhere for it: not to the map, which no one sells
+    Test: leads nowhere for an aim across the hex, not to the map, which no one sells, and says so
     Sources: OR-7896 (closed 10 Dec, hex-1210), the owner's play of 6 December (R1); OR-7282 and OR-7283 (the map
       earned where an aim's step lay across the hex) are withdrawn with the world map
 
@@ -199,12 +199,15 @@ Feature: Wayfinding and bearings
 
   @OR-7900 @P2 @requirement
   Scenario: The reasons and works that lay across the hex brought into it
-    Wanted: With the world map off, an aim whose places all lie across the hex is not held (OR-7896), so the origins
-      whose reason was across it (kin, courier, the drover's ruts, the makers' works told at the inn) and the works the
-      innkeeper's rumours name (the Cloudtower, a watchtower of the Star-Readers ten legs off on pufopude) begin with
-      no reason of their own in the hex. At the Cloudtower itself the only way in, the broken stair, needs climbing or
-      a rope, which a lone warrior has not, and is drawn by no row that says so; the letters round the door need lore. Place what they need within the start's hex, topologically (a watchtower on a
-      height of the old woods, the next town's errand a house in this one), so that each has its aim again
+    Wanted: With the world map off, only a distant work's aim learned by rumour or from a fellow traveller (a work's
+      _sought: the Cloudtower, a watchtower of the Star-Readers ten legs off on pufopude) is let go across the hex
+      (OR-7932, narrowed 6 December). Held for now though their places lie across it, until brought inside: the
+      origins' errands (kin, courier, lost, map, the debt's creditor, the drover's ruts), the town's leads into each
+      province (the signs on the green), the three deep modules told by the third day, and the makers' works an
+      origin's ending points to. At the Cloudtower the only way in, the broken stair, needs climbing or a rope, drawn
+      by no row that says so; the letters round the door need lore. Place what they need within the start's hex,
+      topologically (a watchtower on a height of the old woods, the next town's errand a house in this one), so that
+      each is held within the hex and the distant works' aims come back
     How: the works' placement (RegionWorks) and Origins.surveyed's reasons placed within the first hex, as the
       reference game's deep is; a walk over a seed pool that every origin holds an aim within the hex
     When: M22-beta, World

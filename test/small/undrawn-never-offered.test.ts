@@ -40,8 +40,8 @@ const start = async (coin = 8) => {
 const undrawn = (t: Tiny) => t.glance.acts.filter(a => DoableJourneys.undrawn(t.screen, a));
 // The world map off (the owner's play of 6 December, R1: "there shouldn't be many POIs at all outside the first hex
 // due to compactification, and the world map layer should be considered disabled until everything is in a single
-// hex"; OR-7895, OR-7896): an aim whose places all lie across the hex is not held at all, so nothing leads toward it,
-// in gold or otherwise, and no surveyor sells the map that would; a way across is still drawn by no client.
+// hex"; OR-7895, OR-7896): nothing leads toward an aim across the hex, in gold or otherwise, and no surveyor sells
+// the map that would; a way across is still drawn by no client.
 describe('a row no client draws', () => {
   it('is never among the four, and a walker that takes it fails', async () => {
     const t = await start();
@@ -51,12 +51,15 @@ describe('a row no client draws', () => {
     expect(() => Walked.drawn(t.screen, across)).toThrow(/no client draws/);
     expect(() => Walked.drawn(t.screen, 'travel:t__barrow')).toThrow(/no client draws/);
   });
-  it('holds no aim across the hex, and leads nowhere for it: not to the map, which no one sells', async () => {
+  // Re-premised 6 December (OR-7932, the lead's call): only a distant work's aim from rumour is let go across the
+  // hex; this aim (no work's _sought) is held until OR-7900 brings it inside, and its gold is not silent: it says
+  // plainly that the way lies across the country with no map, in one line and no row.
+  it('leads nowhere for an aim across the hex, not to the map, which no one sells, and says so', async () => {
     const t = await start();
-    expect((t.screen.aims ?? []).map(a => a.id)).toEqual([]);
-    expect(() => t.follow('mound')).toThrow(/No aim t__mound is held/);
+    expect((t.screen.aims ?? []).map(a => a.id)).toEqual(['t__mound']);
+    t.follow('mound');
     expect(t.glance.acts.filter(a => a.continues)).toEqual([]);
-    expect(t.glance.need ?? []).not.toContain(AimContinuity.unmapped);
+    expect(t.glance.need ?? []).toContain(AimContinuity.unmapped);
     await t.perform('go(t__green_out,t__green)');
     expect(t.glance.acts.filter(a => /buy_survey/.test(a.command ?? '') || a.for?.startsWith('buy_survey'))).toEqual([]);
     expect(Doable.flat(Doable.of(t.glance, t.screen)).filter(r => /^view:map/.test(r.does ?? ''))).toEqual([]);

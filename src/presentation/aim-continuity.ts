@@ -4,7 +4,7 @@ import type { Screen } from './screen-types';
 import type { Candidate, Situation } from './promotion';
 import { Promotion } from './promotion';
 import { PlayerFrame } from './player-frame';
-import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { Earned, EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';
 import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
@@ -217,7 +217,9 @@ export class AimContinuity {
   }
   private static mapless(campaign: Campaign, screen: Screen, acts: Promoted[], cands: Candidate[]):
     { acts: Promoted[]; continuance: Continuance } {
-    const earn = MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to));
+    // None while the world map is off (Earned.worldMap, OR-7932): no one sells it, so the gold leads to no seller.
+    const earn = Earned.worldMap ? MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to))
+      : undefined;
     return earn ? this.mapped(acts, earn) : { acts, continuance: { kind: 'frontier', need: true, said: this.unmapped } };
   }
   private static nearest(campaign: Campaign, screen: Screen, to: (id: string) => boolean): string | undefined {

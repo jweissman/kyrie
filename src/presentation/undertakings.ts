@@ -42,8 +42,12 @@ export class Undertakings {
   // Under compactification (the world map off, Earned.worldMap: the owner, 6 December, R1) the company's hex, where
   // the land is drawn in hexes: an aim whose places all lie in another hex is not held at all, since no way to it is
   // drawn or led (the Cloudtower's aim had led a wanderer ten legs off to a tower whose door he could not reach).
+  // Narrowed (6 December, the lead's call, OR-7932): only a distant work's own aim, learned by rumour or from a fellow
+  // traveller (RegionRumours, RegionFellows: a work's _sought, the Cloudtower's kin) is let go; an origin's errand,
+  // the town's leads and the deep modules stay held until their reasons are brought inside the hex (OR-7900).
+  static distant(o: Objective): boolean { return /^region__w\d+_sought$/.test(o.id); }
   private static within(campaign: Campaign, o: Objective, home: string | undefined): boolean {
-    if (!home) { return true; }
+    if (!home || !this.distant(o)) { return true; }
     const hexes = this.places(campaign, o).map(p => HexBoundary.hex(campaign.module, p)).filter(h => !!h);
     return !hexes.length || hexes.some(h => h === home || h!.includes(':road:'));
   }

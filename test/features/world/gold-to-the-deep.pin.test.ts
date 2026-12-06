@@ -73,9 +73,9 @@ describe('World › Gold to the deep, on the coast', () => {
 // a life began with.) That a dead man's map marks a door in the woods, not the land, and that no level draws the
 // map, are test/small/map-earned's and surfaces-earned's, on a fragment.
 // And the world map off (the owner's play of 6 December, R1: "the world map layer should be considered disabled until
-// everything is in a single hex"; OR-7895, OR-7896): it is earned nowhere, on any seed of the pool, and no aim held
-// nor any row drawn in gold leads out of the hex the life began in (a wanderer had been led ten legs off to the
-// Cloudtower, a tower whose door he could not reach).
+// everything is in a single hex"; OR-7895, OR-7896): it is earned nowhere, on any seed of the pool; no distant work's
+// aim from rumour is held out of the hex the life began in, nor does any row drawn in gold lead out of it (a wanderer
+// had been led ten legs off to the Cloudtower, a tower whose door he could not reach).
 class Unmapped {
   private static readonly homes = new WeakMap<EngineHost, string | undefined>();
   static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...Unmapped.flat(c.children ?? [])]); }
@@ -104,7 +104,8 @@ class Unmapped {
       const hs = ids.map(hex).filter(Boolean);
       return hs.length > 0 && !hs.includes(home);
     };
-    const aims = (f.screen.aims ?? []).filter(a => away(a.places ?? [])).map(a => `${seed} ${origin}: aim ${a.id}`);
+    // Narrowed 6 December (OR-7932): a distant work's aim from rumour or a fellow traveller (Undertakings.distant).
+    const aims = (f.screen.aims ?? []).filter(a => /^region__w\d+_sought$/.test(a.id) && away(a.places ?? [])).map(a => `${seed} ${origin}: aim ${a.id}`);
     const to = (c?: string) => /^travel:(\w+)$/.exec(c ?? '')?.[1] ?? /^go\(\w+,(\w+)\)$/.exec(c ?? '')?.[1];
     const gold = GoldFollower.rows(f).filter(x => x.tone === 'gold' && !!to(x.row.command) && away([to(x.row.command)!]))
       .map(x => `${seed} ${origin} at ${f.screen.place.name}: gold ${x.row.label}`);

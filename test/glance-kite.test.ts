@@ -1,11 +1,11 @@
-import { beforeAll, describe, expect, it, setDefaultTimeout } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it, setDefaultTimeout } from 'bun:test';
 import { Glanced } from './support/glanced';
 import type { Glance } from '../src/presentation/glance-types';
 
 // Each step plays a few watches of a whole drawn country, four or five seconds on CI: more than bun's five allows once
 // the open country had its meetings to write.
 setDefaultTimeout(30000);
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
 
 // A place at a glance in a generated country (OWN-18, OWN-19): kite, come home as kin, Wenna the warrior. The page had
 // opened the bridge-foot on some two hundred and forty words, five people and animals and twenty-three choices; the
@@ -29,7 +29,10 @@ class Kite {
   }
 }
 describe('kite at a glance', () => {
-  beforeAll(async () => { Kite.g = await Glanced.country('kite'); }, 120000);
+  // Its kin's aim leads across the hex by the world map, switched on for this spec alone (6 December, OR-7932: off
+  // under compactification; the reasons across the hex are brought inside it by OR-7900).
+  beforeAll(async () => { Earned.worldMap = true; Kite.g = await Glanced.country('kite'); }, 120000);
+  afterAll(() => { Earned.worldMap = false; });
   it('opens on the road in with one way to go on, toward the aim, and the carter in the ditch', () => {
     const glance = Kite.g.glance;
     expect(glance.arrival).toBe('opening');
