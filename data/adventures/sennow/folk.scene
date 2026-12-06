@@ -1,0 +1,225 @@
+---
+id: sennow
+title: The Looking-Water
+---
+// ── Ffion Prydderch, who rows ──────────────────────────────────────────────────────────────────────────────────
+PERSON ffion: Ffion Prydderch, at quay
+Role "a girl of twelve, who rows". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+*A girl scrapes a boat's bottom with a limpet-shell.*
+FFION (CONT'D). Don't touch the thwarts. They're oiled.
+AGAIN:
+FFION. Still not touching the thwarts? Good.
+FAREWELL:
+FFION. Mind the shingle.
+---
+SCENE ffion-night with ffion
+> [id ffion_night] [once] Ask Ffion what happens tonight
+FFION (CONT'D). At ten the summer turns. It goes flat like a tray. You can see down into a different sky. Granny says it's next year's.
+*She picks at the boat.*
+FFION. You can come out with us if you swear to Mam.
+(learn reading_known)
+> [id ffion_rule] [once] Ask Ffion what the rule is
+FFION (CONT'D). I face the back of the boat and see the real sky; you face the water. Nobody looks up while it's turned.
+*She thinks.*
+FFION. My grandfather did, and said *above* for *under* for a month.
+(learn rule_known)
+> [id ffion_sky] [once] [if you know reading_known] Ask Ffion what the Hart looks like
+FFION (CONT'D). Like a runner stopped to listen. At the turning it stands over the notch in the Gate.
+*She frowns.*
+FFION. Last year its feet were in smoke. Granny said not to say.
+(learn hartgate_known) (learn smoke_rumour)
+> [id ffion_mid] [once] [if ffion is at mid] Ask Ffion what the real sky looks like, from where she sits
+FFION (CONT'D). The dull one. You get the good one.
+*She pulls once on the oars.*
+FFION. It's clear tonight.
+(learn ffion_dull)
+---
+// ── Eluned Prydderch, who keeps the boats ──────────────────────────────────────────────────────────────────────
+PERSON eluned: Eluned Prydderch, at quay
+Role "who keeps the six boats". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A short woman stands on the shingle with her arms folded.*
+ELUNED PRYDDERCH. Boats are not for hire. They are for the Turning, and for fish.
+AGAIN:
+ELUNED. Well.
+FAREWELL:
+ELUNED. Mind the moorings.
+---
+SCENE eluned-boats with eluned
+> [id eluned_boats] [once] Ask Eluned whether she will take you out tonight
+ELUNED (CONT'D). Ffion rows. You go out if you swear the rule. The rower faces the stern. The reader faces the water. Nobody looks up while it is turned.
+*She pauses.*
+ELUNED. Raise your eyes and I put you in the tarn. I mean it kindly.
+(learn rule_known)
+> [id eluned_aled] [once] Ask Eluned about the lamp at the Gate
+ELUNED (CONT'D). Gwilym went over the Gate's edge last Frost, in the dark, with two mules. They found the mules in the spring.
+*She does not look at the water.*
+ELUNED. If the lamp spoils the Reading, so be it.
+(learn drover_known)
+> [id eluned_hood] [once] [if you know hood_known] [if you know drover_known] Ask Eluned whether she would grudge a hood on the lamp, if the road lost nothing by it
+*She is a long time answering.*
+ELUNED (CONT'D). If the drovers lost nothing, I would carry the iron up myself. If it lost one yard, no.
+*She looks at you.*
+ELUNED. Ask the mason.
+(learn eluned_iron)
+> [id eluned_tegwen] [once] [if you know brother_known] Ask Eluned whether she could carry Tegwen down to the water
+ELUNED (CONT'D). I carried her mother. I will carry Tegwen, and get no thanks.
+*She looks at the sky.*
+ELUNED. Three years she has not come down. If she says yes, I'll come for her at nine with the chair.
+(learn eluned_carries)
+---
+// ── Tegwen Corvane, the Reader of the Water ─────────────────────────────────────────────────────────────────────
+PERSON tegwen: Tegwen Corvane, at kitchen
+Role "the Reader of the Water". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A very old woman sits with her hands flat on the table, facing the window.*
+TEGWEN CORVANE. You've come about the Reading. Not that chair; it's the cat's.
+AGAIN:
+TEGWEN. Back. I had hoped you'd be Eluned.
+FAREWELL:
+TEGWEN. Mind the latch.
+---
+SCENE tegwen-reading with tegwen
+> [id tegwen_reading] [once] Ask Tegwen about the Reading
+TEGWEN (CONT'D). It is a sky a year ahead. Nobody knows why.
+*She taps the table.*
+TEGWEN. You row out at ten with your back to the real one, and nobody looks up from the water. For more science, ask my brother at the Plumb-Line.
+(learn reading_known) (learn rule_known)
+> [id tegwen_brother] [once] [if you know reading_known] Ask Tegwen about her brother
+TEGWEN (CONT'D). He has been at the Plumb-Line two days, forty steps from here.
+*She picks a thread from her sleeve.*
+TEGWEN. He went to the Tower at twenty. I stayed to see our father out.
+(learn brother_known)
+> [id tegwen_hart] [once] [if you know reading_known] Ask Tegwen where the Hart stands at the turning
+TEGWEN (CONT'D). In the Gate's notch, at midnight, in the sky and in the water.
+*She considers.*
+TEGWEN. They are building a lamp in it.
+(learn hartgate_known)
+> [id tegwen_plumb] [once] [if you know brother_known] Ask Tegwen about the plumb-bob in the window
+TEGWEN (CONT'D). Idris's. He sounded the tarn with it at eleven, and left it on the sill when he went.
+*She does not look at it.*
+TEGWEN. If you carried it to him, I would not say I sent it.
+(learn plumb_known)
+> [id tegwen_lend] [once] [if you know plumb_known] Ask to carry the plumb-bob to the Plumb-Line
+*She takes it off the nail and dusts it quickly with her hand.*
+TEGWEN (CONT'D). Tell him it wants new thread. Tell him anything that is not a lie, and is not me.
+(+1 cv_plumb)
+> [id tegwen_window] [once] [if you know window_known] Tell Tegwen what the water shows of her window
+TEGWEN (CONT'D). The sixth from the quay. It has been dark three years running.
+*A small dry laugh.*
+TEGWEN. If I were in the boat, it would be dark, wouldn't it? I would not be at home.
+(tegwenComes)
+> [id tegwen_idris_out] [once] [if idrisComes] [unless tegwenComes] Tell Tegwen that Idris will be on the water tonight
+TEGWEN (CONT'D). In a boat. With his *feet* wet.
+*For a moment she looks twelve.*
+TEGWEN. Eluned may come for me at nine. I shall want the fringed shawl, and no conversation.
+(tegwenComes)
+> [id tegwen_idris_not] [once] [unless idrisComes] [unless tegwenComes] Ask Tegwen to come down to the water tonight
+TEGWEN (CONT'D). To the quay, to watch my own window? No. Ask me when the stair is worth it.
+(learn tegwen_waits)
+---
+// ── Idris Corvane, the Star-Reader ──────────────────────────────────────────────────────────────────────────────
+PERSON idris: Idris Corvane, at taproom
+Role "Star-Reader of the Lower Tower, and examiner of lamps". Ancestry human. Pronouns he. Manner proud.
+Peaceable. Known as "a man in the grey of the Star-Readers" when not acquainted(idris, party).
+*A man in a Star-Reader's grey sits with ink to the wrists and a brass ring open among the beer-rings.*
+IDRIS CORVANE. I am not here for the water. I am here to measure the Rì's lamp.
+AGAIN:
+IDRIS. Ah. The persistent.
+FAREWELL:
+IDRIS. Shut it. It lets in the sky.
+---
+SCENE idris-here with idris
+> [id idris_here] [once] Ask Idris what brings a Star-Reader to Sennow
+IDRIS (CONT'D). I am the Tower's examiner of the Rì's lamps. Every year a better lamp, and less sky.
+*He smiles without pleasure.*
+IDRIS. I was given the post in the hope that I would take the hint.
+(learn tower_known)
+> [id idris_comet] [once] [if you know tower_known] Ask Idris what he means by taking the hint
+IDRIS (CONT'D). My tables foretold a red comet four years ago. It was not seen.
+*He taps the slate.*
+IDRIS. I do not say the tables were wrong. I say the lamps hide the sky from those who would check them.
+(learn wander_story)
+> [id idris_sister] [once] [if you know brother_known] Ask Idris about his sister
+IDRIS (CONT'D). Forty steps. I have counted them. I have been busy with the lamp.
+*He looks at the door.*
+IDRIS. She kept the plumb. I know she did.
+(learn idris_plumb_kept)
+> [id idris_reading] [once] [if you know reading_known] Ask Idris what he makes of the Reading
+IDRIS (CONT'D). A trick of refraction, and the credulity of the district.
+*He says it quickly, like a man locking a door.*
+IDRIS. I left before I was allowed to row.
+(learn idris_scorns)
+> [id idris_slate] [once] [if you know idris_saw] [unless you know bearing_known] Ask Idris to take the glare's bearing
+*He sights the ring at the wall where the Gate would be.*
+IDRIS (CONT'D). The lamp's circle has the Hart in it, and the water. A quarter-hood on the north-west would save it.
+*He writes it on the slate.*
+IDRIS. Take it to the mason.
+(+1 cv_slate) (learn bearing_known) (learn hood_known)
+> [id idris_water] [once] [if idris is at mid] [if you know idris_saw] Ask Idris what he saw
+IDRIS (CONT'D). The sky I have tried to see for forty years, without a lamp in it.
+*He looks down.*
+IDRIS. The Tower's instrument cost two thousand marks to see this.
+(learn idris_politeness)
+---
+// ── Cadell Dunmarrow, who builds the lamp ───────────────────────────────────────────────────────────────────────
+PERSON cadell: Cadell Dunmarrow, at works
+Role "foreman of the Gate beacon". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A very large man walks round a lens as tall as he is, one hand on the sacking.*
+CADELL (he says). Nine miles. In the black of winter you'll see her from Brynach.
+AGAIN:
+CADELL (pleased). Still here.
+FAREWELL:
+CADELL. Mind the edge.
+---
+SCENE cadell-lamp with cadell
+> [id cadell_lamp] [once] Ask Cadell about the lamp
+CADELL (CONT'D). Forty wicks, a lens ground at Dun Rìerdan, oil from Tolt. Nine miles, clear weather.
+*He takes his cap off.*
+CADELL. At one tomorrow she is riveted in her cage, and she is the best thing I ever made.
+(learn lamp_known)
+> [id cadell_aled] [once] Ask Cadell why the Rì wants a lamp here
+CADELL (CONT'D). The Gate is the only pass for forty miles, and in Frost the wind blows the lanterns out. Last winter a drover named Gwilym went off the edge with his mules.
+*He puts his cap back on.*
+CADELL. He is in every course I lay.
+(learn drover_known)
+> [id cadell_tarn] [once] [if you know reading_known] Ask Cadell whether the lamp can be seen from the tarn
+*'From everywhere,' he says proudly, then slower. 'From the tarn, yes. Nobody said to mind the water.'*
+(learn cadell_unwarned)
+> [id cadell_hood] [once] [if you know bearing_known] [when not riveted()] Show Cadell where the lamp would foul the water
+*He walks round the lens twice, lips moving.*
+CADELL (CONT'D). A half-drum of iron on the north-west quarter. The drove lies east and south; I lose a quarter I don't need.
+*He looks at you.*
+CADELL. A pond and a pass in one sentence. More than the Rì managed.
+*He sends a boy for the tinsmith.*
+(hoodCut)
+> [id cadell_late] [once] [when riveted()] Ask Cadell whether the lamp can still be altered
+CADELL (CONT'D). She's in the cage. I'd need a month and the Rì's leave.
+*He is almost gentle.*
+CADELL. I would have done it, if you had come before one.
+(learn cadell_too_late)
+---
+SITUATION work-bearing
+> [id work_bearing] [if you know hartgate_known] [unless you know bearing_known] [when not riveted()] Work out, from the Hart's rising, where the lamp will foul the water
+*You set the Hart over the Gate's notch with a stick and walk round the lens. The lamp's north-west quarter falls on the water. A hood there costs the road nothing.*
+(check lore hard) (time 6) (learn bearing_known) (learn hood_known)
+OTHERWISE:
+*An hour of sticks and angles, and the Hart will not stay put. You need to know the sky better, or to ask someone who does.*
+---
+// ── Mabon, who keeps the Plumb-Line ─────────────────────────────────────────────────────────────────────────────
+PERSON mabon: Mabon, at taproom
+Role "the innkeeper". Ancestry human. Profession innkeeper. Pronouns he. Manner cheerful. Peaceable.
+Sells rations for 2 coin from 6.
+MABON. Anywhere, (beat) but the Star-Reader's end.
+AGAIN:
+MABON. Again!
+---
+SCENE mabon-tarn with mabon
+> [id mabon_tarn] [once] Ask Mabon what the plumb-lines are for
+MABON (CONT'D). Every boy sounds the tarn at eleven and hangs his line here.
+*He nods at a bare nail by the fire.*
+MABON. That one's the Star-Reader's. His is on Tegwen's sill.
+(learn beam_lines)
+---
+SCENE seat-reflection with tegwen
+> [id seat_reflection] [once] [if you know hartgate_known] Ask Tegwen what the Looking-Water teaches a king
+TEGWEN (CONT'D). Tell Dun Rì a lamp can light a pass and leave the sky. It only has to be told where the sky is.
+(learn seat_witness)

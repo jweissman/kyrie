@@ -1,10 +1,15 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "calf.scene",
     "calf.kyr",
+    "folk.scene",
     "folk.kyr",
+    "tide.scene",
     "tide.kyr",
+    "count.scene",
     "count.kyr",
     "placed.kyr"
   ],

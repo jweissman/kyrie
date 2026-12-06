@@ -1,0 +1,40 @@
+---
+id: tailrace
+title: The Calf in the Tail-Race
+---
+// ── The calf ────────────────────────────────────────────────────────────────────────────────────────────────────
+THING calf: the calf, at tailrace
+WEDGED. A whale calf lies wedged nose-up in the tail-race, grey and glossy, with an eye the colour of a plum. It breathes in long wet sighs.
+AFLOAT. The race is brimming. The calf has come up off the stone and hangs in the water with its tail moving, listening.
+GONE. The tail-race is full of nothing but water, and the wheel has begun, slowly, to turn.
+DEAD. The calf lies still in the race. Its eye has gone dull.
+BUTCHERED. The race runs red and thick under the wheel, and the boilers' fire is lit on the bank.
+---
+SITUATION calf-hungry at tailrace
+[id calf_hungry] [if calf is wedged] [when fed(calf) == 0] [as sign] *The calf noses at the empty water. Its flank has begun to show the line of its ribs.*
+[id calf_fed] [if calf is wedged] [when fed(calf) >= 3] [as sign] *The calf is brighter-eyed than it was. It follows your hands.*
+---
+SITUATION feed-calf
+> [id feed_calf] [if calf is wedged] [when at(calf, site)] Throw the calf a string of herring
+*The calf takes the herring one at a time, as if it were being polite, and the water comes up through its blowhole in a small grateful fountain.*
+(time 2) (-1 tr_herring) (Increase fed(calf) by 1.)
+> [id wet_calf] [if calf is wedged] [when at(calf, site) and wetCount(calf) * 72 <= watch(clock)] Wet the calf down with a bucket-chain
+*For an hour you carry water up from the pond in a bucket and pour it down the calf's back, and it shivers all the way along, like a horse. By the end the sacking on its flank is steaming and it has stopped sighing.*
+(time 6) (Increase wetCount(calf) by 1.) (Increase fed(calf) by 1.)
+> [id draw_splinter] [if calf is wedged] [if you know scar_known] [if you know hold_known] [if mabetTrusts] [unless splinterDrawn] [when at(calf, site)] Draw the splinter out of the calf's flank
+*Mabet takes the calf's head in both arms and tells it about leeks. You get your fingers round the oak and pull, and it comes slowly, with a sound like a boot out of mud. The calf lows once, a note you feel in your teeth, and then lies still, and its eye rolls round to look at you.*
+(time 2) (splinterDrawn) (+1 tr_splinter)
+---
+// ── The sill and the meadow ─────────────────────────────────────────────────────────────────────────────────────
+SITUATION parsnip-named at tailrace
+[if you know parsnip_known] [if calf is wedged] [as sign] *'Parsnip,' says Mabet, and the calf rolls an eye round at his name.*
+---
+EVENT force_marks when state(sill_logs, drawn) and not holding(party, tr_mallet) and not sillForced(party)
+(sillForced)
+---
+// ── The loch's cold light, which is there whether or not anyone is saved ──────────────────────────────────────────
+THING coldlight: the loch off the hard, at hard
+DARK. The loch off the hard lies flat and grey, with a skin of weed along the shingle.
+STIRRED. Where you have stirred it the water burns pale green, in coils, and goes on burning after your hand is out.
+Change stir "Trail a hand through the loch" from dark to stirred when dark() "In daylight it is only water.".
+Wonder natural rare for aesthetic "Where a ripple turns, the water has a faint green cast, as if something under it were thinking of light. The loch is lit from within, and wants only the dark and a hand to say so.".

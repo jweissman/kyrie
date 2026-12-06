@@ -1,61 +1,34 @@
 Module sennow "The Looking-Water" {
-  Description "Sennow, a hamlet at the head of a high tarn: a night when the water shows next year's sky, a reader too old to row, her brother come home as the Rì's examiner of lamps, and a lamp at the Gate not yet riveted.".
-
   Place country "the Sennow country" is region within imbar.
   Place sennow "Sennow" is settlement within country at 0, 0.
   Place gate_land "the Gate" is wilderness within country at 1, 0.
   Place water_land "the Looking-Water" is wilderness within country at 0, 1.
   Place plumb_inn "the Plumb-Line" is building within sennow.
   Place reader_house "Tegwen's house" is building within sennow.
-
   Place road "the tarn road" is room within sennow at 0, 0 outdoors.
   Place quay "the quay" is room within sennow at 1, 0 outdoors.
   Place taproom "the taproom of the Plumb-Line" is room within plumb_inn at 1, 1.
   Place kitchen "Tegwen's kitchen" is room within reader_house at 1, 1.
   Place works "the lamp-house at the Gate" is room within gate_land at 0, 0 outdoors.
   Place mid "the middle of the Looking-Water" is room within water_land at 0, 0 outdoors.
-
   Passage tarn_road "the tarn road" is path between road and quay taking 10 minutes.
   Passage inn_door "the Plumb-Line's door" is door between quay and taproom.
   Passage house_door "Tegwen's door" is door between quay and kitchen.
   Passage gate_road "the Gate road" is path between quay and works taking 40 minutes.
   Passage boat_out "the boat out onto the water" is ferry between quay and mid taking 30 minutes
     opening when turned() and promised(party) "Nobody pushes a boat off for a company that has not sworn the rule, and nobody pushes one off at all while the water is only water.".
-
-  Observe road_scene at road when true "The road comes over the hill to a long dark tarn in a bowl of rock. A few grey roofs stand at its head, and a pass behind them like a notch in a plank.".
-  Observe road_gate at road as sign when not been(party, works) "High in the notch stands a stone drum in scaffolding.".
-  Observe quay_day at quay when not turned() "Six boats lie bottom-up on the shingle. The Plumb-Line's sign hangs over one door; a plumb-bob hangs in another house's window.".
-  Observe quay_dusk at quay when turned() "The quay's lamps are out, by custom, and every window is turned low. The tarn has gone flat as a tray.".
-  Observe quay_hush at quay as ambience when not turned() "Nobody in Sennow raises a voice by the water.".
-  Observe quay_stars at quay as sign when turned() and not been(party, mid) "Out on the water, where the sky should be reflected, lies something else, a long way down.".
-  Observe taproom_scene at taproom when true "A low room with a peat fire and a long dice-scarred table. Plumb-lines hang from the beams.".
-  Observe taproom_ink at taproom as ambience when at(idris, taproom) "A brass ring graduated in notches lies open among the beer-rings, beside a slate.".
-  Observe kitchen_scene at kitchen when true "One room: a stove, a table, a bed. On the sill of the window over the tarn hangs a plumb-bob on a brown thread.".
-  Observe works_scene at works when true "A drum of new stone stands open to the sky at the head of the Gate road, a copper bell beside it. Under sacking on a trestle lies a lens as tall as a man. Far below lies the tarn.".
-  Observe works_wind at works as ambience when true "The wind comes hard through the Gate.".
-
-  Observe works_lens at works as sign when state(lens, crated) and not turned() "Where the sun strikes the lens it throws a coin of light too bright to look at.".
-
   // ── The night the water stills ──────────────────────────────────────────────────────────────────────────────────
   // It stills at ten and lifts at four. The lamp is riveted into its cage at one in the afternoon, and the fates are told at two.
   Query turned() means watch(clock) >= 84 and watch(clock) < 120.
   Query riveted() means watch(clock) >= 174.
   Query dayTwo() means watch(clock) >= 150.
   Query closing() means watch(clock) >= 180.
-
   Measure wander().
   Initially Set wander() to (1d3).
-
   Relation promised(group). Relation idrisComes(group). Relation tegwenComes(group). Relation plumbSent(group).
   Relation hoodCut(group). Relation siblingsMet(group). Relation taught(group). Relation fateTold(entity).
-
-  Chapter ch_day "A Hamlet by a Tarn" when within(party, sennow) "Sennow has twenty-four houses, six boats and a custom. Tonight the water stills at ten.".
-  Chapter ch_night "The Water Stills" when turned() and within(party, country) "The wind drops as the summer turns, and the tarn stops being a mirror.".
-  Chapter ch_rivets "The Rivets" when dayTwo() and within(party, country) "Cadell Dunmarrow's men have been at the lamp-house since first light, the rivets laid out in rows.".
-
   Kind cv_plumb "Idris Corvane's plumb-bob" is treasure worth 0 weighing 0 described "A lead bob on a thread gone brown with age. It has been dusted once, recently.".
   Kind cv_slate "the Magister's slate" is treasure worth 0 weighing 0 described "A framed slate in a small furious hand: the Hart stands on the Gate at the turning, and the lamp lies on the Gate.".
-
   Discovery rule_known "Sennow's rule for the Reading: the rower faces the stern and the reader faces the water, and nobody looks up from the water while it is turned.".
   Discovery reading_known "Once a year, on the night the summer turns, the Looking-Water stills and shows the sky a year ahead. Sennow rows out to read it.".
   Discovery hartgate_known "At the turning the Hart stands over the Gate's notch, in the real sky and in the water.".
@@ -73,17 +46,6 @@ Module sennow "The Looking-Water" {
   Discovery idris_saw "Idris Corvane has looked down into the Looking-Water, and said something he has not said in forty years.".
   Discovery bearing_known "The lamp's glare falls on the Hart: a hood of iron on the lamp's north-west quarter would keep it off the water.".
   Discovery hood_known "Cadell Dunmarrow can cut a hood for the lamp from the same sheet, if he is told in time and told where.".
-
-  Thing lowersky "the water under the boat" at mid {
-    State unread "Under the boat lies a sky nobody has yet read.".
-    State read "You have read the water.".
-    Change read "Read the water, eyes down" from unread to read when turned() "Only the tarn, slate-coloured and cold.".
-    Wonder natural unique for aesthetic, spiritual, scientific "Not the sky overhead but the sky a year on: the stars where they will stand, and along the shore every window that will be lit.".
-  }
-  Observe mid_day at mid when not turned() "The tarn is wide here, slate-coloured and cold.".
-  Observe mid_turned at mid when turned() "The boat hangs between two skies: the real one above, not to be looked at, and the other below.".
-  Observe mid_lights at mid as sign when turned() and state(lowersky, unread) "Down in the water the twelve figures lie as on a table. The oar-drip leaves no ripple on them.".
-  Observe mid_read_sky at mid as sign when state(lowersky, read) and turned() "Here are the Waking Bear, the Sower and the Swan. No lamp burns on the real shore: Sennow has put its own out.".
   Observe mid_glare at mid as sign when state(lowersky, read) and turned() "The Hart stands under the Gate's notch. Its feet are in a wash of yellow light, and the sky above it is bruised." teaches glare_known.
   Observe mid_windows at mid as sign when state(lowersky, read) and turned() "Along the shore in the water lie Sennow's windows a year on. Twenty-three are lit; the sixth from the quay is dark." teaches window_known.
   Observe mid_wander_bear at mid as sign when state(lowersky, read) and turned() and wander() == 1 "Over the Waking Bear's flank, where no chart has a star, a red one moves, trailing a tail." teaches wanderer_known.

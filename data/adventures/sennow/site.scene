@@ -1,0 +1,47 @@
+---
+id: sennow
+title: The Looking-Water
+description: Sennow, a hamlet at the head of a high tarn: a night when the water shows next year's sky, a reader too old to row, her brother come home as the Rì's examiner of lamps, and a lamp at the Gate not yet riveted.
+---
+SITUATION road-scene at road
+[id road_scene] *The road comes over the hill to a long dark tarn in a bowl of rock. A few grey roofs stand at its head, and a pass behind them like a notch in a plank.*
+[id road_gate] [when not been(party, works)] [as sign] *High in the notch stands a stone drum in scaffolding.*
+---
+SITUATION quay-day at quay
+[id quay_day] [when not turned()] *Six boats lie bottom-up on the shingle. The Plumb-Line's sign hangs over one door; a plumb-bob hangs in another house's window.*
+[id quay_dusk] [when turned()] *The quay's lamps are out, by custom, and every window is turned low. The tarn has gone flat as a tray.*
+[id quay_hush] [when not turned()] [as ambience] *Nobody in Sennow raises a voice by the water.*
+[id quay_stars] [when turned() and not been(party, mid)] [as sign] *Out on the water, where the sky should be reflected, lies something else, a long way down.*
+---
+SITUATION taproom-scene at taproom
+[id taproom_scene] *A low room with a peat fire and a long dice-scarred table. Plumb-lines hang from the beams.*
+[id taproom_ink] [if idris is at taproom] [as ambience] *A brass ring graduated in notches lies open among the beer-rings, beside a slate.*
+---
+SITUATION kitchen-scene at kitchen
+*One room: a stove, a table, a bed. On the sill of the window over the tarn hangs a plumb-bob on a brown thread.*
+---
+SITUATION works-scene at works
+[id works_scene] *A drum of new stone stands open to the sky at the head of the Gate road, a copper bell beside it. Under sacking on a trestle lies a lens as tall as a man. Far below lies the tarn.*
+[id works_wind] [as ambience] *The wind comes hard through the Gate.*
+[id works_lens] [if lens is crated] [when not turned()] [as sign] *Where the sun strikes the lens it throws a coin of light too bright to look at.*
+---
+CHAPTER ch_day: A Hamlet by a Tarn when within(party, sennow)
+*Sennow has twenty-four houses, six boats and a custom. Tonight the water stills at ten.*
+---
+CHAPTER ch_night: The Water Stills when turned() and within(party, country)
+*The wind drops as the summer turns, and the tarn stops being a mirror.*
+---
+CHAPTER ch_rivets: The Rivets when dayTwo() and within(party, country)
+*Cadell Dunmarrow's men have been at the lamp-house since first light, the rivets laid out in rows.*
+---
+THING lowersky: the water under the boat, at mid
+UNREAD. Under the boat lies a sky nobody has yet read.
+READ. You have read the water.
+Change read "Read the water, eyes down" from unread to read when turned() "Only the tarn, slate-coloured and cold.".
+Wonder natural unique for aesthetic, spiritual, scientific "Not the sky overhead but the sky a year on: the stars where they will stand, and along the shore every window that will be lit.".
+---
+SITUATION mid-day at mid
+[id mid_day] [when not turned()] *The tarn is wide here, slate-coloured and cold.*
+[id mid_turned] [when turned()] *The boat hangs between two skies: the real one above, not to be looked at, and the other below.*
+[id mid_lights] [if lowersky is unread] [when turned()] [as sign] *Down in the water the twelve figures lie as on a table. The oar-drip leaves no ripple on them.*
+[id mid_read_sky] [if lowersky is read] [when turned()] [as sign] *Here are the Waking Bear, the Sower and the Swan. No lamp burns on the real shore: Sennow has put its own out.*

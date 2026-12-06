@@ -1,0 +1,68 @@
+---
+id: ombry
+title: When the Moths Are Late
+description: A village built as a stair in the Rì's hills, on the one night in seven years the lampmoths come down off the scarp.
+---
+// ── The country, as it is told ──────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+*A dry-stone wall and a cart with its tilt let down. A man sleeps under it. Above the road the hill rises in nine terraces, like a stair.*
+---
+SITUATION lower-scene at lower
+*The lowest terrace is a street, a wall on one side and the sky on the other. The Seventh Year's sign hangs over it: a moth in a lantern.*
+---
+SITUATION sweep-scene at sweep
+*Goose-feather brooms hang from every rail in bundles of twelve. Everyone on the terrace keeps looking up the hill.*
+---
+SITUATION yard-scene at yard
+*A chapel the size of a barn. Its bell stands on a timber frame in the yard, since the belfry roof fell in the Wet year. It is four hundredweight of bronze on a rope.*
+---
+SITUATION taproom-scene at taproom
+*A taproom built for crowds. Eleven people are in it tonight, all turned toward the window.*
+---
+SITUATION furnace-scene at furnace
+*A glass furnace that has not gone out in nineteen years. The man at it does not look up. The room glows red.*
+---
+SITUATION cottage-scene at cottage_room
+*One swept room, the chair turned to the window. Seven notches are cut in the lintel, with two small drawings in lamp-black under each.*
+---
+SITUATION calling-scene at calling
+*A flat shelf of grey stone at the top of the village, with a stool on it. Behind it the black thorn rises in rows, and over the thorn is the scarp.*
+---
+SITUATION thorns-scene at thorns
+*Low black thorn in rows, the bark furred with grey moss. It smells of a struck match.*
+---
+SITUATION ledge-scene at ledge
+*Bare slate, and air that never quite moves. The whole village lies below. Behind you the scarp climbs to a ridge you cannot see.*
+---
+SITUATION day-haze at calling
+[id day_haze] [when watch(clock) < 60 and flight() == 0] [as sign] *A grey haze hangs along the top of the scarp and does not move with the wind. It is not smoke.*
+[id waiting_calling] [when watch(clock) >= 60 and flight() == 0] [as sign] *Along the top of the scarp small cold lights come out, one by one. They do not come down.*
+---
+SITUATION waiting-village at sweep
+[when watch(clock) >= 60 and flight() == 0] [as sign] *Lights have come out on the scarp, small, cold and very many. The terrace stops to look. The lights stay where they are.*
+---
+SITUATION waiting-lower at lower
+[when watch(clock) >= 60 and flight() == 0] [as sign] *Lights have come out on the scarp, small, cold and very many.*
+---
+THING scree: the slate on the goat stair, on goat_stair
+LOOSE (dangerous). Loose slate covers the goat stair. Small white chalk crosses mark some of it.
+SURE. The goat stair is loose slate, but Nettie's crosses show where it holds.
+Hurts with slate_slip when loose then loose.
+---
+// ── The cottage ─────────────────────────────────────────────────────────────────────────────────────────────────
+THING latch: the Caller's latch, on cottage_door
+FAST (blocking). The Caller's door is latched. Nobody has lifted the latch since midwinter.
+LIFTED. The Caller's door stands ajar.
+Change lift "Slip the Caller's latch" from fast to lifted needing lockwork.
+Change open_key "Open the Caller's door with Hesper's key" from fast to lifted needing cottage_key_kind.
+---
+THING lintel: the notched lintel, at cottage_room
+MARKED. The lintel is worn dark at one corner, where a hand was laid on it seven times.
+---
+// ── The bell ────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── The thorn ───────────────────────────────────────────────────────────────────────────────────────────────────
+THING thornbark: the glimmer-thorn, at thorns
+MOSSY. The bark is furred with grey moss from root to crown.
+BARED. One branch is brushed bare of moss. Under it the bark is set with small pale seeds, close as a rash.
+Change brush "Brush the moss off a branch" from mossy to bared.
+Wonder natural rare for aesthetic, scientific "The glimmer-thorn never blooms. Once in seven years the moths seed it in a night. For six years it lies under its moss.".

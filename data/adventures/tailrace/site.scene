@@ -1,0 +1,35 @@
+---
+id: tailrace
+title: The Calf in the Tail-Race
+description: Tolt, at the head of a sea-loch: a tide-mill whose wheel has stopped, a whale calf wedged in the tail-race under it, a gauger coming for it, and a spring tide on the third night.
+---
+SITUATION road-scene at road
+[id road_scene] *The road comes over the last shoulder of the hills, and the loch is below: grey, long, shut at its far end by a bar of pale sand with the sea beyond it. In the middle of the village a great wheel stands quite still.*
+[id road_hum] [when not been(party, hard)] [as sound] *Under the wind there is a noise like someone humming into a jug.*
+---
+SITUATION hard-scene at hard
+[id hard_scene] *Boats lie on a shingle hard, and the Ladle's sign hangs over a low door. Up the slope the mill stands over its pond with its wheel stopped, and every few minutes the stones of the wall give back a long, low note.*
+[id hard_call] [when dark()] [as sound] *Beyond the bar the old whale calls, long and low, and up in the tail-race the calf answers, and the stones of the mill ring like a struck plate.*
+[id hard_boats] [as ambience] *Nobody has put a boat out in eleven days. The men sit on the hulls and look at the mill.*
+---
+SITUATION yard-scene at yard
+*Flour has drifted over everything in the mill-yard, the cart, the dog, the cabbages. Sacks of oats wait in a row for a wheel that is not turning.*
+---
+SITUATION race-scene at tailrace
+[id race_scene] *The tail-race is a stone channel built for water, under the black belly of the wheel. The water comes down it in a sheet over something grey, and the whole wall hums.*
+[id race_breath] [as ambience] *Every time it breathes, the sacks along the wall shift a little, as if to make room.*
+---
+SITUATION sill-scene at sill
+[id sill_scene] *The weir-sill is a low wall of black timber with the sea on one side of it and the mill-pond on the other. Stop-logs, one above another, are held in grooves by iron pins. The sea is a hand's breadth lower than the pond.*
+[id sill_knock] [if you know knock_known] [if sill_logs is shut] [as sound] *At the foot of every wave the sea knocks against the timber, softly, twice. Ulkin was right about it.*
+---
+SITUATION meadow-scene at meadow
+[id meadow_scene] *A flat salt-meadow lies under the pond-wall, silver with grass and with geese. Haycocks stand in rows across it, to the very edge of the dyke.*
+[id meadow_geese] [as ambience] *The geese are all facing the loch.*
+---
+SITUATION taproom-scene at taproom
+*A low room, a peat fire, and a table scrubbed to the grain. Over the hearth hangs a ladle as long as a man's arm, black with use.*
+---
+SITUATION bar-scene at bar_head
+[id bar_scene] *A shingle spit runs out to the bar, and the sea beyond the bar goes up to the sky. The wind here has teeth. Every sound the loch makes comes to this point and stops.*
+[id bar_far] [when not tideOn()] [as sign] *Beyond the sand the water goes up in a white column, and hangs, and falls. It is a long way away, and very patient.*

@@ -6,7 +6,6 @@ Module ombry "When the Moths Are Late" {
   Measure phrase(). Measure hue(). Measure calm(). Measure flight(). Measure given(). Measure singer(). Measure harp().
   Measure trust(). Measure spared(). Measure taught(). Measure furnace(). Measure innlamps(). Measure ferlamps(). Measure shied().
   Initially Set phrase() to (1d3). Initially Set hue() to (1d4). Initially Set calm() to 2.
-
   Query heardAny(g: group) means knows(g, heard_rise) or knows(g, heard_fall) or knows(g, heard_held).
   Query villageDark() means furnace() == 1 and innlamps() == 1 and ferlamps() == 1.
   Query answering() means given() > 0 and flight() == 0.
@@ -14,19 +13,13 @@ Module ombry "When the Moths Are Late" {
   Query rightAnswer() means phrase() == 1 and given() == 2 or phrase() == 2 and given() == 1 or phrase() == 3 and given() == 3.
   Query moonWindow() means watch(clock) >= 60 and watch(clock) < 108.
   Query accounting() means flight() >= 1 and flight() <= 3 and watch(clock) >= 144 or flight() == 4 and watch(clock) >= 132.
-
   // ── What is heard on the scarp ───────────────────────────────────────────────────────────────────────────────────
   Observe hear_rise at ledge as sound when moonWindow() and flight() == 0 and phrase() == 1 "You hear them before you see them. One shape, over and over, high and thin: a climb of three notes that hangs on the last. Thousands of voices sing it as one. It is a question." teaches heard_rise.
   Observe hear_fall at ledge as sound when moonWindow() and flight() == 0 and phrase() == 2 "You hear them before you see them. One shape, over and over, high and thin: a fall of three notes that stops short of the bottom. Thousands of voices sing it as one. It is a question." teaches heard_fall.
   Observe hear_held at ledge as sound when moonWindow() and flight() == 0 and phrase() == 3 "You hear them before you see them. One note, held high and thin, shaking at its edges like an outstretched hand. Thousands of voices sing it as one. It is a question." teaches heard_held.
   Observe ledge_lean at ledge when moonWindow() and flight() == 0 and not villageDark() "Below you Ombry Steps is a spill of lit windows, with a red eye at the glassworks. All along the ridge the moths lean toward it." teaches lamps_known.
-  Observe ledge_waiting at ledge when moonWindow() and flight() == 0 and villageDark() "Below you Ombry Steps has gone dark, window by window. The moths along the ridge no longer lean. They hang and wait.".
-  Observe ledge_lights at ledge as sign when moonWindow() and flight() == 0 "Small cold lights come out along the ridge, each its own colour, until the scarp's edge is a lamplit hall. Thousands hang there, quivering with the sound.".
-  Observe ledge_early at ledge when watch(clock) < 60 and flight() == 0 "Far along the ridge a few grey hand-sized shapes open and shut on the slate. Early ones. Dusk is a long way off.".
-
   Rule light_turns at ledge when moonWindow() and flight() == 0 and capable(party, light) and shied() == 0
     says "Your light runs along the slate. The nearest moths flinch from it. A score of them lift, go over the ridge, and do not come back." { Set shied() to 1. Set calm() to 1. }
-
   // ── The answer ───────────────────────────────────────────────────────────────────────────────────────────────────
   Action sing_climb(actor: group, site: place) "Answer them with your voice: a climb that hangs" {
     Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor).
@@ -73,7 +66,6 @@ Module ombry "When the Moths Are Late" {
     On success { Set given() to 3. Set singer() to 1. Set harp() to 1. }
     Result "You draw a wet finger round the rim. The bowl rings one clean note, and goes on ringing.".
   }
-
   Rule right_hesper at calling when answering() and rightAnswer() and villageDark() and singer() == 2
     says "Hesper lets the line out like a held breath. It is not her mother's, nor quite hers. For a long moment, nothing. Then one light on the ridge goes out, then another, and the whole edge of the scarp lifts like a turning page." { Set flight() to 1. Set given() to 0. }
   Rule right_harp at calling when answering() and rightAnswer() and villageDark() and singer() == 1 and harp() == 1
@@ -90,7 +82,7 @@ Module ombry "When the Moths Are Late" {
     says "Old Gammer speaks, and the whole valley hears it. On the scarp the lights flinch. Then they fall all at once, like a dropped tray of lanterns, onto the thorn, the roofs and the road. Not all of them rise again." { Set flight() to 3. }
   Rule moths_go within country when watch(clock) >= 108 and flight() == 0
     says "At two in the morning the line along the scarp lifts as one and goes over the ridge, a river of low light. Ombry Steps watches it go from its dark terraces." { Set flight() to 4. }
-
+  Rule hesper_spares when flight() == 1 and (singer() == 2 or taught() == 1) and spared() == 0 { Set spared() to 1. }
   // ── After the descent ────────────────────────────────────────────────────────────────────────────────────────────
   Observe calling_amber at calling instead of calling_scene when flight() == 1 and hue() == 1 "They are amber, the colour of lamplight through beer, of honey, of the inside of a flame. There are so many that the orchard becomes a sky laid on the hill. They land on the black bark, and the light stays in the thorn. Far below, a child laughs.".
   Observe calling_green at calling instead of calling_scene when flight() == 1 and hue() == 2 "They are green, the green of a leaf held to the sun. They settle in the black rows, and the rows become a slow river lit from beneath. Far below, a woman is crying.".
@@ -100,33 +92,16 @@ Module ombry "When the Moths Are Late" {
   Observe thorns_hard at thorns instead of thorns_scene when flight() == 3 "Moths lie in drifts along the rows. Many still move, slowly, as if swimming.".
   Observe calling_hard at calling instead of calling_scene when flight() == 3 "The terrace is deep in grey moths, a few still lit. The stool stands in them as in a snowfall. Nobody speaks.".
   Observe calling_street at calling instead of calling_scene when flight() == 2 "The thorn stands black and empty. Below the terrace the whole village glitters.".
-  Observe lower_street at lower when flight() == 2 "Every lit sill in the street has a moth on it. The Seventh Year's sign has forty.".
-  Observe yard_hard at yard when flight() == 3 "Grey moths lie in the yard, on the frame, and on the rim of the bell.".
   Observe calling_gone at calling instead of calling_scene when flight() == 4 "The scarp is dark, and so is the thorn. Over the ridge a river of small lights is going away.".
-
-  Chapter dawn_thorn "Dawn on the Steps" when flight() == 1 and watch(clock) >= 132 "First light. The thorn is grey with spent wings to the roots, and the last moths' lights are going out. At the foot of the orchard the sweepers stand in a line with their brooms, whispering.".
-  Chapter dawn_street "The Dust" when flight() == 2 and watch(clock) >= 132 "First light. The cobbles of Ombry Steps are ankle-deep in soft grey dust that glitters underfoot. The sweepers stand in it, brooms held like candles.".
-  Chapter dawn_bell "The Drifts" when flight() == 3 and watch(clock) >= 132 "First light on the grey drifts. The sweepers come out one by one and stand at the edge. Nobody picks up a broom.".
-
-  // Hesper stands at the head of the orchard at dawn, to be asked.
-  Rule hesper_dawn when flight() >= 1 and flight() <= 3 and watch(clock) >= 126 and at(hesper, ?p) and distinct(?p, calling) { Retract at(hesper, ?p). Assert at(hesper, calling). }
-  Rule hesper_spares when flight() == 1 and (singer() == 2 or taught() == 1) and spared() == 0 { Set spared() to 1. }
   Rule hesper_vigil within country when flight() == 1 and singer() == 1 and trust() >= 1 and at(hesper, ?p) and distinct(?p, calling)
     says "Hesper Gwatkin comes up the orchard stair with feathers still in her hand. She stands at the edge of the light, arms folded, watching her mother's thorn full of lamps." { Retract at(hesper, ?p). Assert at(hesper, calling). }
   Rule village_rings within country when watch(clock) >= 84 and flight() == 0 and trust() == 0 and state(old_gammer, hung)
     says "At ten o'clock Hesper Gwatkin nods to a boy in the chapel yard. The boy takes the rope." { Assert state(old_gammer, rung). }
-  // The vigil: who goes up to the terrace once the moths are down.
-  Rule pilgrims_wait when watch(clock) >= 60 and at(cuthra, yard) { Retract at(cuthra, yard). Assert at(cuthra, calling). }
-  Rule nettie_up when flight() == 1 and at(nettie, ?p) and distinct(?p, calling) { Retract at(nettie, ?p). Assert at(nettie, calling). }
-  Rule ferrand_up when flight() == 1 and at(ferrand, ?p) and distinct(?p, calling) { Retract at(ferrand, ?p). Assert at(ferrand, calling). }
-  Rule ferrand_walks when watch(clock) >= 36 and flight() == 0 and at(ferrand, road) { Retract at(ferrand, road). Assert at(ferrand, yard). }
-
   // ── What the night makes ─────────────────────────────────────────────────────────────────────────────────────────
   Objective o_ask when flight() == 0 and watch(clock) >= 0 and not heardAny(party) toward sweep "The moths wait on the Lantern Scarp and will not come down. The old Caller used to answer them, and she is dead.".
   Objective o_listen when flight() == 0 and watch(clock) >= 60 and not heardAny(party) toward ledge "At dusk the moths sing from the scarp. Go up without a light and listen.".
   Objective o_answer when flight() == 0 and heardAny(party) toward calling "Answer the moths from the Calling Terrace, in the shape turned over, before they go over the ridge at two.".
   Objective o_dawn when flight() == 1 and spared() == 0 and watch(clock) >= 126 toward calling "The sweepers wait at the foot of the orchard. Hesper waits to be told what to sweep.".
-
   Milestone m_heard "heard what the moths are asking" worth 100 when heardAny(party).
   Milestone m_turn "learned how the Caller answered" worth 150 when knows(party, turn_known).
   Milestone m_scarp "gave Hesper Gwatkin her mother's scarp back" worth 200 when trust() >= 1.

@@ -1,0 +1,40 @@
+---
+id: sennow
+title: The Looking-Water
+---
+EVENT idris_rested when not turned() and watch(clock) >= 120 and at(idris, quay) and not at(party, quay)
+(Retract at(idris, quay).) (idris to taproom)
+---
+EVENT tegwen_rested when not turned() and watch(clock) >= 120 and at(tegwen, quay) and not at(party, quay)
+(Retract at(tegwen, quay).) (tegwen to kitchen)
+---
+// ── The lamp, and the hood, and the hammer ─────────────────────────────────────────────────────────────────────
+THING lens: the lamp's lens, at works
+CRATED. Under sacking on a trestle lies the lens, as tall as a man.
+CAGED. The lens stands riveted in its brass cage over forty unlit wicks.
+SMASHED. The lens lies in a thousand pieces on the stone.
+Change smash "Bring a mason's maul down on the lens" from crated to smashed when dark() and not riveted() "Cadell's men guard the lens by day.".
+---
+THING hood: the hood on the lamp, at works
+NONE. No hood stands by the cage.
+FITTED. A half-drum of beaten iron stands against the lamp's north-west quarter. A small hart is scratched on its rim.
+---
+EVENT hood_made when hoodCut(party) and state(hood, none)
+(hood is fitted)
+---
+EVENT lens_caged when riveted() and state(lens, crated)
+(lens is caged)
+---
+SITUATION works-hood at works
+[id works_hood] [if hood is fitted] [as sign] *The tinsmith's hammer rings on the hood.*
+[id works_morning] [if lens is crated] [when dayTwo() and not riveted()] [as sign] *Scaffolding is up round the cage, and Cadell is on it, giving orders.*
+---
+// ── Endings ────────────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING dark_pass: The Dark Pass when closing() and state(lens, smashed)
+*The Rì's lamp is not built, and the sky stays. In Frost a drover and a boy go off the Gate road, and Eluned Prydderch brings them down in the spring. She does not look at the Reader's house.*
+---
+ENDING hooded_lamp: The Hooded Lamp when closing() and hoodCut(party)
+*The lamp is lit in Frost, and the Gate road is a line of gold down the pass; nobody goes off it that winter. At the next turning the Hart stands over the Gate with clean feet, and the lit windows in the water number twenty-four. Sennow counts them twice.*
+---
+ENDING bright_pass: The Bright Pass when closing()
+*The lamp is riveted at one and lit in Frost, and nobody goes off the Gate road. At the turning the Hart's feet stand in smoke, and the smoke rises year by year. By the fifth year the Reading is a thing Sennow used to do.*

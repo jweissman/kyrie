@@ -1,0 +1,40 @@
+---
+id: ombry
+title: When the Moths Are Late
+---
+SITUATION ledge-waiting at ledge
+[id ledge_waiting] [when moonWindow() and flight() == 0 and villageDark()] *Below you Ombry Steps has gone dark, window by window. The moths along the ridge no longer lean. They hang and wait.*
+[id ledge_lights] [when moonWindow() and flight() == 0] [as sign] *Small cold lights come out along the ridge, each its own colour, until the scarp's edge is a lamplit hall. Thousands hang there, quivering with the sound.*
+[id ledge_early] [when watch(clock) < 60 and flight() == 0] *Far along the ridge a few grey hand-sized shapes open and shut on the slate. Early ones. Dusk is a long way off.*
+---
+SITUATION lower-street at lower
+[when flight() == 2] *Every lit sill in the street has a moth on it. The Seventh Year's sign has forty.*
+---
+SITUATION yard-hard at yard
+[when flight() == 3] *Grey moths lie in the yard, on the frame, and on the rim of the bell.*
+---
+CHAPTER dawn_thorn: Dawn on the Steps when flight() == 1 and watch(clock) >= 132
+*First light. The thorn is grey with spent wings to the roots, and the last moths' lights are going out. At the foot of the orchard the sweepers stand in a line with their brooms, whispering.*
+---
+CHAPTER dawn_street: The Dust when flight() == 2 and watch(clock) >= 132
+*First light. The cobbles of Ombry Steps are ankle-deep in soft grey dust that glitters underfoot. The sweepers stand in it, brooms held like candles.*
+---
+CHAPTER dawn_bell: The Drifts when flight() == 3 and watch(clock) >= 132
+*First light on the grey drifts. The sweepers come out one by one and stand at the edge. Nobody picks up a broom.*
+---
+// Hesper stands at the head of the orchard at dawn, to be asked.
+EVENT hesper_dawn when flight() >= 1 and flight() <= 3 and watch(clock) >= 126 and at(hesper, ?p) and distinct(?p, calling)
+(Retract at(hesper, ?p).) (hesper to calling)
+---
+// The vigil: who goes up to the terrace once the moths are down.
+EVENT pilgrims_wait when watch(clock) >= 60 and at(cuthra, yard)
+(Retract at(cuthra, yard).) (cuthra to calling)
+---
+EVENT nettie_up when flight() == 1 and at(nettie, ?p) and distinct(?p, calling)
+(Retract at(nettie, ?p).) (nettie to calling)
+---
+EVENT ferrand_up when flight() == 1 and at(ferrand, ?p) and distinct(?p, calling)
+(Retract at(ferrand, ?p).) (ferrand to calling)
+---
+EVENT ferrand_walks when watch(clock) >= 36 and flight() == 0 and at(ferrand, road)
+(Retract at(ferrand, road).) (ferrand to yard)

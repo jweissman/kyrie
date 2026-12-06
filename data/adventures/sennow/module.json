@@ -1,8 +1,11 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
+    "folk.scene",
     "folk.kyr",
+    "night.scene",
     "night.kyr",
     "company.kyr"
   ],
