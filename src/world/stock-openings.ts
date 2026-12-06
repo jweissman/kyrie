@@ -59,9 +59,10 @@ export class StockOpenings {
     return StrategicAtlas.at(seed, 0, 0)?.opening ?? this.drawn(seed);
   }
   // The contested openings a new life in the reference game is drawn among (the owner, 6 December: "openings are
-  // drawn across a range"; doc/design/direction-2026-12-06-contested.md), keyed by the seed alone; none, the life
-  // begun where its origin begins, as it always was, is one of the draws.
-  static readonly drawable: readonly (string | undefined)[] = ['oubliette', undefined];
+  // drawn across a range"; doc/design/direction-2026-12-06-contested.md), keyed by the seed alone. None is no longer
+  // a draw (the owner, 6 December: "these debt openings have got to go. It needs to be all the constrained
+  // situation"): every new life there begins constrained, and its origin's errand waits for the town.
+  static readonly drawable: readonly (string | undefined)[] = ['oubliette'];
   static drawn(seed: string): string | undefined {
     if (!FreshSeeds.referenced(seed)) { return undefined; }
     let h = 0;

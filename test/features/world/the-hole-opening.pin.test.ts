@@ -27,7 +27,8 @@ describe('the hole, opened in the reference country', () => {
     expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);
   }, 120000);
   it('is begun only when asked: the country keeps its own start', () => {
-    expect(StockOpenings.chosen('s0')).toBeUndefined();
+    // s0's own draw is the reference game's constrained opening (OR-7910), never this one unasked.
+    expect(StockOpenings.chosen('s0')).toBe('oubliette');
     expect(StockOpenings.chosen('s0', 'hole')).toBe('hole');
     expect(PlayTool.parse(['--world', 's0', '--opening', 'hole']).opening).toBe('hole');
   });

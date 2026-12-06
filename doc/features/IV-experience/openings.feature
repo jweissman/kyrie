@@ -260,6 +260,47 @@ Feature: Openings
     How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
     When: M22-beta, Game
 
+  Scenario: Every new life in the reference game begins constrained, never on the debt or no opening (OR-7910)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
+
+  Scenario: The light orchestrated: three matches against the draught, and Wenna's whisper when all fail (OR-7911)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+
+  Scenario: A talk, a recruitment and a fight, in that order, within nine acts of the first (OR-7912)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: comes to a talk, a recruitment and a fight within eight acts, in that order
+
+  @OR-7913 @P1 @requirement
+  Scenario: A second constrained opening in the reference game's draw
+    Wanted: The villa or the glade (doc/design/teleplays/) written as an opening and drawn beside the oubliette, so
+      that lives begin in more than one constrained situation | the owner, 6 December (open-1210)
+    Status: open (6 Dec, open-1210)
+    How: data/openings/<id>, its pin beside the oubliette's, StockOpenings.drawable
+    When: M22-beta, World
+
+  @OR-7915 @P1 @requirement
+  Scenario: Obvious exploration points: each new place found or searched visibly rewards
+    Wanted: "You should get very obvious points for exploration so it's clear just wandering is advantageous": a new
+      place reached or searched gives a find, a rumour, experience or a resource, said as it happens | the owner, 6
+      December (open-1210)
+    Status: open (6 Dec, open-1210)
+    How: an engine rule over first visits and first searches (experience by the place's depth), shown in the act's line
+    When: M22-beta, Game
+
+  @OR-7916 @P2 @requirement
+  Scenario: The oubliette's knots read as a puzzle, with more than one way through each
+    Wanted: "The constraints need to genuinely feel like puzzles": what is blocked and why is said (the pit: Wenna
+      tells it now, open-1210; the rope or her shoulders); the bell-rope and the yard each with a second way (the
+      clapper muffled, Aled's word to the riders) | the owner, 6 December (open-1210)
+    Status: open (6 Dec, open-1210)
+    How: in data/openings/oubliette/opening.kyr, each knot's second way, held by the pin
+    When: M22-beta, World
+
   @OR-7759 @P2 @requirement
   Scenario: The oubliette's knots connected and its toll-silver used
     Wanted: No violet means; the toll-silver Morrow asks for is never found or used; the knots do not interconnect (the

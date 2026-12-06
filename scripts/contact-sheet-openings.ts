@@ -54,12 +54,14 @@ export class SheetOpenings {
     ['edge', 'Out along the strand to the foot of the headland'],
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
-  // The contested opening (doc/design/teleplays/oubliette.md): its first five clicks, the pit in the dark to the
-  // cellar with Wenna beside you.
+  // The contested opening (doc/design/teleplays/oubliette.md): its first clicks, the pit in the dark, three matches
+  // against the draught and Wenna's whisper, Wenna won, to the cellar's rats (OR-7911).
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
     party: SheetOpenings.party }, steps: [
     ['pit', 'The pit in the dark: a grey square far above'],
-    ['flint', 'The flint struck over the straw: Wenna, the nail, and the threat through the grate'],
+    ['match', 'The first match: the draught takes it, and boots overhead'],
+    ['second', 'The second match: the drip, and a breath in the dark'],
+    ['flint', 'The last match: Wenna\'s whisper and her flint, and the threat through the grate'],
     ['straw', 'The straw felt through: the rope the last prisoner plaited'],
     ['rope', 'The rope thrown at Wenna\'s feet: she is won, and joins'],
     ['cellar', 'Up the rope to the wheel-race cellar: the rats on the race-edge']] };
@@ -87,7 +89,9 @@ export class SheetOpenings {
     const { d } = this;
     switch (name) {
       case 'dark': case 'arrive': case 'pit': return this.begin();
-      case 'flint': return d.choose('Strike your flint');
+      case 'match': return d.choose('Strike a match');
+      case 'second': return d.choose('Strike the second match');
+      case 'flint': return d.choose('Strike the last match');
       case 'straw': return d.choose('Feel through the straw');
       case 'rope': return d.choose('Throw the straw rope');
       case 'cellar': return d.choose('To the wheel-race cellar');
