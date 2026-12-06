@@ -1,4 +1,4 @@
-import { KeyedReads, Stamps, World, type Call, type Predicate, type Value, type WorldRule,
+import { KeyedReads, Stamps, World, WorldReads, type Call, type Predicate, type Value, type WorldRule,
   type Module } from 'kyr-lang';
 import type { Held } from './rule-holds';
 
@@ -33,10 +33,19 @@ export class RuleTimers {
       if (!held.reads.includes(key)) { continue; }
       const other = at.other;
       if (held.part !== part && (held.part || !World.variables(rule.when) || rereads)) { return undefined; }
-      const values = held.part === part ? [world.number(other, {})]
-        : [...world.solve(this.joined(rule, part, rest), {})].map(b => world.number(other, b));
-      const timer = { name: at.call.name, key: World.key(at.call), op: at.operator, values };
-      return { reads: held.reads.filter(k => k !== key), timer };
+      if (held.part === part) {
+        const values = [world.number(other, {})];
+        const timer = { name: at.call.name, key: World.key(at.call), op: at.operator, values };
+        return { reads: held.reads.filter(k => k !== key), timer };
+      }
+      // The values are what the rest of the condition gives, so it is held on what that read too: a meal found idle
+      // before the clock came to it, with no ration in hand, was held to no watch at all, and on nothing a ration
+      // bought writes (OR-7793's fixed point asked it there; the solve had stopped at the clock, unread past it).
+      const solved = WorldReads.apart(() => [...world.solve(this.joined(rule, part, rest), {})]
+        .map(b => world.number(other, b)));
+      const also = KeyedReads.read(solved) ?? this.reads(world, [...rest, other]);
+      const timer = { name: at.call.name, key: World.key(at.call), op: at.operator, values: solved.value };
+      return { reads: [...new Set([...held.reads, ...also])].filter(k => k !== key), timer };
     }
     return undefined;
   }

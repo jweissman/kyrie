@@ -53,18 +53,22 @@ Module outlaw_folk "Outlaws" {
   Place gone "away over the hills" is room.
   // By day on the road: the band steps out and demands road-money; whoever runs is shot at, whoever waits is robbed.
   Hazard arrows "A volley of arrows" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
-  // Rules fire in order each watch: patience runs out a watch after it is tried, never in the watch of the hold-up.
+  // Patience runs out a watch after it is tried, and is tried a watch after the hold-up, never in its watch: told by
+  // the watch each began (a watch's rules come to a fixed point, OR-7793, so their order no longer says it).
   // A demand dies with the men who made it.
+  Measure demandedAt(group). Measure impatientAt(group).
   Rule loses_patience when demanding(band) and together(band, party) and impatient(band) and able(band)
+    and watch(clock) > impatientAt(band)
     says "'Have it your way,' says Long Peter, and draws." {
     Retract demanding(band). Retract impatient(band). Assert assails(band, party).
   }
-  Rule growing_impatient when demanding(band) and together(band, party) and not impatient(band) and able(band) { Assert impatient(band). }
+  Rule growing_impatient when demanding(band) and together(band, party) and not impatient(band) and able(band)
+    and watch(clock) > demandedAt(band) { Assert impatient(band). Set impatientAt(band) to watch(clock). }
   Rule demand_dropped when demanding(band) and not able(band) { Retract demanding(band). Retract impatient(band). }
   Rule hold_up when at(party, road) and not dark() and fortune(band, road) <= 6 and at(band, yard) and able(band)
     and not quiet(band) and not tolerates(band, party) and not ended(band)
     says "Men step out of the trees on both sides of the road with bows drawn. 'Stand,' says one. 'Road-money, in Sir Hamo's name: five crowns, or we take it off your bodies.'" {
-    Assert at(band, road). Assert halts(band, party). Assert demanding(band).
+    Assert at(band, road). Assert halts(band, party). Assert demanding(band). Set demandedAt(band) to watch(clock).
   }
   Rule shot_running when demanding(band) and not together(band, party) and able(band)
     says "Arrows hiss past you as you go. Behind you someone laughs." {

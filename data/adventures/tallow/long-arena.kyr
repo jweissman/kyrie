@@ -182,7 +182,9 @@ Module tallow "Tallow Deep" {
     and not at(party, lc_battlefield) {
     Restore lc_shades. Retract lcShadesWaiting(lc_shades). Assert lcShadesRising(lc_shades).
   }
-  Rule lc_shades_ready when lcShadesRising(lc_shades) { Retract lcShadesRising(lc_shades). }
+  // Risen once they stand: a Restore is read as able only when the watch has settled the company's state, and a
+  // watch's rules now come to a fixed point (OR-7793), so a rise retracted at once let them fall unseen again.
+  Rule lc_shades_ready when lcShadesRising(lc_shades) and able(lc_shades) { Retract lcShadesRising(lc_shades). }
   Observe lc_shades_waiting at lc_battlefield when lcShadesWaiting(lc_shades)
     "The fighters lie where they fell. The grass is already lifting around them.".
 }
