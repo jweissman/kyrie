@@ -5,6 +5,9 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { Canon } from '../../src/canon/canon';
 import { HonestPlayer } from './honest-player';
 import { LedAgain } from '../../src/presentation/led-again';
+import type { Frame } from '../../src/creation/protocol';
+import { GoldFollower } from './gold-follower';
+import { Walked } from './walked';
 
 // A calling's first hour in the reference game (the owner, 28 November, "really dialing things back": a human of four
 // callings, no perk; the core of a playable experience). The life is made as the page makes it, by the engine's own
@@ -34,8 +37,30 @@ export class FirstHour {
     await host.handle({ kind: 'world', seed: this.seed });
     const first = await host.handle({ kind: 'creation' }) as CreationState;
     const state = await host.handle({ kind: 'creation', step: 'calling', value: calling }) as CreationState;
-    await host.handle({ kind: 'set-out' });
+    const f = await host.handle({ kind: 'set-out' }) as Frame;
+    await this.opened(host, f);
     return { s: host.played!, state: { ...state, steps: first.steps } };
+  }
+  // Every reference life begins in the oubliette (OR-7910): walked first by its gold alone, as the contested opening's
+  // pin walks it (Walked.fought), to its release; the hour, and its dozen moves to the stair, are counted from there.
+  static async opened(host: EngineHost, frame: Frame): Promise<void> {
+    let f = frame;
+    for (let acts = 0; acts < 40; acts++) {
+      if (!f.screen.aims?.find(a => a.followed)?.id.startsWith('oubliette__')) { return; }
+      const gilt = GoldFollower.rows(f).filter(x => x.tone === 'gold');
+      const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
+      // The yard lost (a bout: whoever goes down first is beaten), nothing is gold; the life goes down the ford road
+      // as a player beaten there would (or the way into it the page draws), the opening left behind.
+      const ways = GoldFollower.rows(f).filter(x => /^To /.test(x.row.label));
+      const road = (ways.find(x => /^To the road into /.test(x.row.label)) ?? ways[0])?.row.command;
+      if (!gold?.command && road) { await Walked.fought(host, road); return; }
+      if (!gold?.command) {
+        throw new Error(`The oubliette walked by gold: nothing gold at ${f.screen.place.name}: ${GoldFollower.rows(f).map(x => x.row.label).join(" | ")}`);
+      }
+      f = await Walked.fought(host, gold.command);
+      if (!GoldFollower.rows(f).length) { f = await host.handle({ kind: 'unbind' }) as Frame; }
+    }
+    throw new Error('The oubliette walked by gold: not released in forty acts');
   }
   // Words to a band that could fail, as the page offers them ("Ask the robbers' captain to let you by · an even
   // chance").
