@@ -1,0 +1,142 @@
+> look
+> press A woman
+> look
+> hold Human
+> hold #8
+> press Be born under these stars
+> press Be born under these stars
+> hold Be born to this
+> hold Take up this calling
+> press Keen-eyed
+> press Tactician
+> hold Take this to heart
+> press #5
+> press #6
+> press #7
+> hold #6
+> hold Be called this
+> hold Set out into Iscoed
+> look
+> shot
+> press light a candle
+> shot
+> press Earn your living
+> press To the old gallery
+> press Talk to Dai
+> press Tell Dai
+> press join the company
+> press Take your leave
+> press To the old drift
+> shot
+> press Attack
+> press Attack with the dagger
+> press Fist
+> press Attack with the dagger
+> press Fist
+> press Attack with the dagger
+> press Go on
+> press Collect
+> press Hold your light
+> press Lift the fallen prop
+> press Up to the old drift
+> press To Holgar
+> press Hire on
+> press Ask why the pans
+> press Hire on
+> press Something else
+> press Talk to Holgar
+> press Ask for news
+> press Ask what the matter is
+> press Something else
+> press Ask about the rats
+> press Take your leave
+> press The compass
+> press To the landing
+> press To Holgar
+> press Your character
+> press #1
+> press Something else
+> press #5
+> press Other ways
+> press More of other ways
+> press To the old corn-store
+> press To Holgar
+> press Something else
+> press #5
+> press Other ways
+> press More of other ways
+> press To the old corn-store
+> press Down to the corn-store cellar
+> press To the rat-runs
+> press Attack the rats
+> press Abilities
+> press Cleave
+> press #4
+> press Go on
+> press Down to the nest
+> press Attack the old buck
+> press Abilities
+> press Cleave
+> look
+> press Attack with the dagger
+> press Attack with the dagger
+> press Attack with the dagger
+> look
+> press Go on
+> press To the old drain
+> press Attack a great centipede
+> press Attack with the dagger
+> press Go on
+> press Prop the trapdoor
+> press Up to the rat-runs
+> press To the corn-store cellar
+> press Up to the old corn-store
+> press To the landing
+> press To Holgar
+> press Talk to Holgar
+> press Tell Holgar
+> press Tell Holgar
+> press Take your leave
+> press To the taproom
+> press Talk to Kynes
+> press Split wood
+> press Something else
+> press #5
+> press Yourself
+> press More of yourself
+> press Back
+> press Back
+> look
+> press Back
+> press Talk to Kynes
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask for a room
+> press Take your leave
+> press Something else
+> press #5
+> press Other ways
+> press More of other ways
+> press Back
+> press Back
+> press Yourself
+> press Wait until first light
+> press To Holgar
+> press Talk to Holgar
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask where next
+> press Take your leave
+> press The compass
+> press To the landing
+> press Read the notice

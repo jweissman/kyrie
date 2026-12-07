@@ -1,0 +1,5 @@
+revision: d8f374ea
+world: iscoed
+viewport: 1280x800
+render: painted
+begun: 2026-12-07T23:34:42.034Z
