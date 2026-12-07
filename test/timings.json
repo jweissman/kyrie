@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/features/world/the-undercroft-opening.pin.test.ts": 5850,
     "data/adventures/leaven/specs": 14000,
     "data/adventures/dryfleet/specs": 45000,
     "data/adventures/rejoinder/specs": 14000,
@@ -1432,7 +1433,7 @@
     "test/features/interface/crystal-ball-back.pin.test.ts": 169,
     "test/pendles.test.ts": 2610,
     "test/teleplay-script.test.ts": 400,
-    "test/features/world/the-contested-opening.pin.test.ts": 16000,
+    "test/features/world/the-contested-opening.pin.test.ts": 60000,
     "test/features/interface/drawer-truth.pin.test.ts": 1122,
     "test/features/interface/persistence.pin.test.ts": 1070,
     "test/features/interface/play.pin.test.ts": 947,
@@ -1643,7 +1644,7 @@
     "test/features/world/first-town-aims-uncovered.pin.test.ts": 25164,
     "test/features/world/gold-in-the-barrow.pin.test.ts": 1311,
     "test/features/world/gold-past-the-errand.pin.test.ts": 20162,
-    "test/features/world/gold-to-help.pin.test.ts": 20311,
+    "test/features/world/gold-to-help.pin.test.ts": 27350,
     "test/features/world/gold-to-the-creditor.pin.test.ts": 1319,
     "test/features/world/kings-door.pin.test.ts": 8876,
     "test/features/world/known-way.pin.test.ts": 1985,
