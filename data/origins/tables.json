@@ -4,7 +4,7 @@
     "marsh": { "name": "the causeway into {home}", "way": "the causeway", "scene": "The causeway runs on its piles across the last of the fen. At the end of it is {home}: low roofs against the sky, {sight}, {trade}. Smoke goes straight up from the chimneys.",
       "now": "A man is cutting reed in the ditch beside the causeway, knee-deep in the water. He straightens to watch you go by." },
     "forest": { "name": "the road into {home}", "way": "the road", "scene": "The road comes out from under the trees, and there is {home} in its clearing. You see {sight}, {trade}, and smoke from a dozen chimneys.",
-      "now": "An axe is going ahead in the trees, and a dog at the first house barks at you." },
+      "now": "A dog at the first house barks at you." },
     "mountain": { "name": "the road down into {home}", "way": "the road", "scene": "The road comes down off the high ground in long zigzags. Below you at the foot of it is {home}: stone roofs, {sight}, {trade}.",
       "now": "A girl minding goats on the slope above the road stands up to watch you come down. She shouts down to the houses that a stranger is coming." },
     "frost": { "name": "the road into {home}", "way": "the road", "scene": "The road comes in between the snow-fences. Ahead of you is {home}: low roofs weighted with turf, {sight}, {trade}.",

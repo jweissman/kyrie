@@ -6,6 +6,8 @@ import { Words } from '../presentation/words';
 import { Noted } from '../presentation/noted';
 import type { Typed } from '../presentation/line-moments';
 import { Sentences } from '../presentation/sentences';
+import { AimSaid } from '../presentation/aim-said';
+import { Typography } from '../presentation/typography';
 
 // One line of a conversation as it is kept on the page: what the company said, what was said back or done, what it
 // came to know, and what it paid or was given.
@@ -74,8 +76,15 @@ export class TalkLines {
       && (!aims.length || !Noted.aim(n)) && !aimed.has(n.text))
       .map(n => ({ kind: Noted.known(n) ? 'learned' as const : 'aim' as const,
         text: n.text, ...Noted.labels[n.kind] ? { label: Noted.labels[n.kind] } : {} })),
-    ...aims.map(a => ({ kind: 'aim' as const, text: a.text, aim: a.id }))];
+    ...aims.map(a => ({ kind: 'aim' as const, text: a.text, aim: a.id }))]
+      .filter(n => n.kind !== 'aim' || !this.offered(frame, n.text));
     return [...you, ...told, ...this.spare(told, notes)];
+  }
+  // An aim the menu offers already is not said again under the talk (the screen's economy, 29 November): the census of
+  // four first hours had found four, a debt and an errand said beneath the talk that gave them (quality: doubled).
+  private static offered(frame: Frame, text: string): boolean {
+    const plain = Typography.plain(text);
+    return (frame.screen?.aims ?? []).some(a => plain.includes(AimSaid.title(Typography.plain(a.text))));
   }
   // What came of a talk besides what was said and done (something known now, an aim taken up or to take up) is
   // optional (the owner, 29 November: "Most of the 'you know now' and 'an aim to take up' should be optional, just in

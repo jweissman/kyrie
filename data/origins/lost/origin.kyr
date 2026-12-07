@@ -9,7 +9,7 @@ Module origin "Gone under" {
   Entity sisters_letter: source "your sister's letter". Initially Assert reveals(sisters_letter, named).
   Initially Assert at(sisters_letter, approach). Initially Assert learnedFrom(party, sisters_letter, named).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe letter at approach as feature when watch(clock) < 1 "Her last letter is in your coat, worn through at the folds. She went out to {work}, in {where}, with two men from {home} who swore there was silver in it. The two men came back at summer's end. She did not, and they will not say why.".
+  Observe letter at approach as feature when watch(clock) < 1 "Her last letter is in your coat, worn through at the folds. She went out to {work}, in {where}, with two men who swore there was silver in it. The two came back at summer's end. She did not, and they will not say why.".
   // Someone at home to ask of her, and where to look (Origins.lost): followed, the hook had gone quiet with no one to
   // ask (round 6, the register's US-01).
   Entity keeper: group "Whoever keeps the inn".
