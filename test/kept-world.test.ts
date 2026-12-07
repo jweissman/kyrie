@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Message } from '../src/creation/protocol';
 import type { PlaySession } from '../src/session/play-session';
@@ -26,6 +26,9 @@ class Quota {
   get length() { return this.m.size; }
 }
 describe('a game kept in the browser', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('keeps a state only beside its own world, and sends a world again that was not kept', async () => {
     const store = new Quota(Infinity);
     (globalThis as { localStorage?: unknown }).localStorage = store;

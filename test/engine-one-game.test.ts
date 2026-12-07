@@ -1,5 +1,5 @@
 import { ItemCatalog } from '../src/item-catalog';
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
 import { PlaySession } from '../src/session/play-session';
@@ -35,6 +35,9 @@ class Host {
   }
 }
 describe('the engine, while a fight waits on the player', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('answers another command with the fight still asked, and leaves the fight to be answered', async () => {
     const { host, held, frames } = await Host.fight();
     const attack = PlayerView.choices(held.session.campaign).find(c => /^Attack/.test(c.choice.name))!.choice.id;
@@ -57,6 +60,8 @@ describe('the engine, while a fight waits on the player', () => {
   }, 240000);
 });
 describe('a new game begun while a command of the last is under way', () => {
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('takes nothing of it', async () => {
     const saves: string[] = [];
     const host = new EngineHost((m: Message) => { if (m.kind === 'saved') { saves.push(m.save); } });

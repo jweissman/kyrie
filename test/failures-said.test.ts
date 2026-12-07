@@ -1,4 +1,4 @@
-import { describe, expect, it, spyOn } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { CheckpointStore } from '../src/session/checkpoint-store';
 import { MemoryStorage } from './support/memory-storage';
 import { ActionSchemas } from '../src/campaign/action-schemas';
@@ -11,6 +11,9 @@ import { SaveCodec } from '../web/engine/save-codec';
 // from the list; an action whose grounding threw was taken by lint for one with a target; and a game the engine could
 // not keep was not kept, and nobody was told.
 describe('a failure', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('of a save slot is listed as unreadable', () => {
     const storage = new MemoryStorage();
     storage.setItem(`${CheckpointStore.prefix}broken`, '{ not json');

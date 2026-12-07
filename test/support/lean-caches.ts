@@ -1,5 +1,6 @@
 import { ParseCache } from 'kyr-lang';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
+import { EngineHost } from '../../web/engine/engine-host';
 
 // A spec worker starts many different worlds, and keeps little of one for the next: its caches are kept lean, so that
 // the machine can run more of them at once (the lead's measure of 27 November: a spec of every seed peaked at 979 MB
@@ -13,3 +14,5 @@ export class LeanCaches {
   }
 }
 LeanCaches.use(LeanCaches.lean);
+// Nor does a spec worker keep its games as it goes, unless it proves keeping (EngineHost.keeps; OR-7963).
+EngineHost.keeps = false;
