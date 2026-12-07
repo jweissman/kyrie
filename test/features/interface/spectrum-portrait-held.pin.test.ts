@@ -11,7 +11,8 @@ import type { Frame } from '../../../src/creation/protocol';
 describe('Interface › One likeness for one subject', () => {
   it('names one likeness for each person met, in the scene and in a talk, frame after frame', async () => {
     const host = new EngineHost(() => undefined), held = new Map<string, string>(), changed: string[] = [];
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 's0',
+    // Begun without the oubliette (7 December): the claim is each person's likeness, frame after frame.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const read = () => {
       const t = f.question?.talk;

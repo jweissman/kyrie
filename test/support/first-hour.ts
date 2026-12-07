@@ -32,13 +32,14 @@ export interface Hour {
 }
 export class FirstHour {
   static readonly seed = 's0';
-  static async made(calling: string): Promise<{ s: PlaySession; state: CreationState }> {
+  // opening 'none': a spec whose claim is the town's or the deep's, not the opening's, begins without it (7 December).
+  static async made(calling: string, opening?: 'none'): Promise<{ s: PlaySession; state: CreationState }> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'world', seed: this.seed });
     const first = await host.handle({ kind: 'creation' }) as CreationState;
     const state = await host.handle({ kind: 'creation', step: 'calling', value: calling }) as CreationState;
-    const f = await host.handle({ kind: 'set-out' }) as Frame;
-    await this.opened(host, f);
+    const f = await host.handle({ kind: 'set-out', ...opening ? { opening } : {} }) as Frame;
+    if (!opening) { await this.opened(host, f); }
     return { s: host.played!, state: { ...state, steps: first.steps } };
   }
   // Every reference life begins in the oubliette (OR-7910): walked first by its gold alone, as the contested opening's

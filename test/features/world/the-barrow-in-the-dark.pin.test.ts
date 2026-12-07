@@ -19,7 +19,7 @@ const rooms = (s: PlaySession) => (s.campaign.module.observations ?? [])
 const told = (g: Glanced) => [...g.leaf.situation, ...g.leaf.presence,
   ...(g.leaf.exchange?.lines ?? []).map(l => l.text)].join(' ');
 async function stood(lit: boolean): Promise<Map<string, { dark: boolean; told: string }>> {
-  const { s } = await FirstHour.made('warrior'), g = Glanced.of(s), j = Journey.of(s, true), out = new Map();
+  const { s } = await FirstHour.made('warrior', 'none'), g = Glanced.of(s), j = Journey.of(s, true), out = new Map();
   if (lit) { await g.perform(torch); }
   for (const room of rooms(s)) {
     j.put('party', room);
@@ -42,7 +42,7 @@ describe('World › The barrow in the dark', () => {
     }
   }, 120000);
   it('beholds the hall below the ledge only by a light', async () => {
-    const { s } = await FirstHour.made('warrior'), g = Glanced.of(s), j = Journey.of(s, true);
+    const { s } = await FirstHour.made('warrior', 'none'), g = Glanced.of(s), j = Journey.of(s, true);
     j.put('party', stair);
     g.look();
     expect(g.screen.dark).toBe(true);
