@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, spyOn } from 'bun:test';
+import { afterAll, afterEach, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -28,6 +28,9 @@ const turns = async (n: number) => { for (let i = 0; i < n; i++) { await new Pro
 const after = KeepFailure.after;
 afterEach(() => { (KeepFailure as unknown as { after: number[] }).after = after; });
 describe('a game that could not be kept', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('answers and performs every act, says so once in the game\'s words, tries again, and keeps it when it can', async () => {
     (KeepFailure as unknown as { after: number[] }).after = [5, 5];
     const t = await Tiny.start(kyr, { horizon: [] }), said: Message[] = [];

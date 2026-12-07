@@ -21,6 +21,9 @@ class Kept {
   }
 }
 describe('a game kept by the page\'s host', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   // What the world holds back taken up between frames is a step committed and kept of its own (EngineTakeUp): put off
   // here, so that the commands' keeps are counted alone, whenever the background would take one.
   const grace = EngineTakeUp.grace;
