@@ -64,8 +64,8 @@ export class RunnerOffer {
     // What leaves last of all (Leaving: the engine's one rule): a way out the four led with is the rest's last.
     const ways = Leaving.ways(screen), gold = Leaving.gold(g);
     return { offer: { primary: primary.filter(o => !Leaving.is(o, ways, gold)), ...grouped,
-      rest: Leaving.last([...grouped.rest, ...this.turns(rows, screen),
-        ...primary.filter(o => Leaving.is(o, ways, gold))], o => Leaving.is(o, ways, gold)),
+      rest: Leaving.last([...grouped.rest, ...primary.filter(o => Leaving.is(o, ways, gold))],
+        o => Leaving.is(o, ways, gold)),
       ...Object.keys(more).length ? { more } : {} },
       under: [...under, ...folded, ...pack], journeys: [...grouped.lenses.journeys ?? [], ...folded], pack };
   }
@@ -116,16 +116,6 @@ export class RunnerOffer {
     // A talk with no greeting of its own is turned to by the session's command (MenuTree.turning, OR-1451).
     const who = /^(.+)#talk$/.exec(r.id)?.[1], turn = who ? { does: `focus:talk:${who}` } : {};
     return opens.length ? [{ ...this.made(r.id, r.label, entry, turn), opens, ...r.says ? { says: r.says } : {} }] : [];
-  }
-  // A talk the four lead for one of its acts (Wenna's, led as the swearing) is still turned to, so that what else it
-  // holds can be asked (OR-7917: her topics had been out of every runner's reach), by talk:<person>, as the page's
-  // portrait turns to them.
-  private static turns(rows: readonly Row[], screen: Screen): Offered[] {
-    return rows.filter(r => r.led && r.for && /#talk$/.test(r.id)).flatMap(r => {
-      const who = r.id.slice(0, -'#talk'.length), p = screen.people.find(x => x.id === who);
-      return p ? [{ id: `talk:${who}`, label: `Talk to ${p.name.split(', ')[0]}`, does: `focus:talk:${who}`,
-        aspects: [], type: 'talk' as const, marks: [] }] : [];
-    });
   }
   private static leaves(r: Row): Row[] { return r.opens ? r.opens.flatMap(k => this.leaves(k)) : [r]; }
   // A row done by its command (Doable makes none that does what nothing here offers: Doable.made, so none is

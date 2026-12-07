@@ -98,7 +98,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(said.some(l => l.by === 'Captain Morrow' && /Hear me, miller.s girl/.test(l.text)))
       .toBe(true);
     expect(said.some(l => !l.by && /Hear me/.test(l.text))).toBe(false);
-    expect(seen.offer.rest.some(o => o.id === 'talk:oubliette__wenna')).toBe(true);
+    // The runner's own Talk to row was reverted (a client inventing a control); OR-7917 asks it of the engine.
     const sheltered = await begin('s0');
     // The presses the three matches teach (OR-7921): a strike a tap, the shelter a hold, the last match the long one.
     expect(press(sheltered, 'Strike a match')).toBeUndefined();
