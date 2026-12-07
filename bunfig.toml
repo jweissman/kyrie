@@ -4,6 +4,8 @@
 preload = ["./src/canon/setting-install.ts", "./src/paintings/presentation-install.ts", "./src/cli/installed-carried.ts"]
 
 [test]
+# A spec worker collects as it goes (smol): the heaviest pins peaked some 300 MB lower, no slower (OR-7963).
+smol = true
 # And every read of a relation no module declares fails the spec that makes it (MT-25; a read that may name another
 # module's relation says so: DeclaredReads.optional). And a spec worker keeps its caches lean (test/support/lean-caches).
 preload = ["./src/canon/setting-install.ts", "./src/paintings/presentation-install.ts", "./src/cli/installed-carried.ts", "./test/support/declared-strict.ts", "./test/support/lean-caches.ts"]
