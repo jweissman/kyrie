@@ -2,11 +2,8 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import type { BundleSource } from './bundle-source';
-import { ParseCache } from 'kyr-lang';
-import { ParseStore } from './parse-store';
-
 // A process that reads bundles from disk keeps what it parses there too (see ParseStore).
-ParseCache.store ??= ParseStore.open();
+import './parse-store-install';
 
 export class NodeBundleSource implements BundleSource {
   static readonly shared = new NodeBundleSource();
