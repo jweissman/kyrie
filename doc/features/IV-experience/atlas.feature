@@ -208,3 +208,12 @@ Feature: The Atlas: marks and their witnesses
     Status: open (7 Dec, register-1207)
     How: after OR-7730's census
     When: M23, Game
+
+  @OR-7962 @P2 @requirement
+  Scenario: The Atlas census reads the oubliette's first act
+    Wanted: The Atlas census (scripts/atlas-census.ts) walks the first act every life now draws, the oubliette, and
+      holds each coloured claim there grounded, as it does the town's; until then its town walk begins without it |
+      the lead, 7 December (pulp-1211)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
+
