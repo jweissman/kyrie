@@ -188,7 +188,7 @@ Do not close beta solely because planned tasks landed. Require concrete evidence
 6. **Portable platform:** a genuinely non-Westernesse scenario runs through the shared public lifecycle without hidden canon dependence, with remaining debt explicitly enumerated.
 7. **Independent acceptance:** repeated blind cold agents play the rendered supported slice and objective discoveries turn into cheap tests. **Humans are never the gate** (the owner, 7 December): cold play is the acceptance; a person's play, when it happens, is evidence to act on, never a requirement of the exit, and is never asserted on proxy evidence.
 
-A mission closeout must distinguish **implemented**, **structurally proved**, **cold-agent verified**, and **human accepted**, identify remaining gaps and the scope of gamma. Never call a partially proved first hour excellent.
+A mission closeout must distinguish **implemented**, **structurally proved** and **cold-agent verified** (a person's play, where recorded, is evidence only: the owner, 7 December), identify remaining gaps and the scope of gamma. Never call a partially proved first hour excellent.
 
 ## 12. Start immediately and communicate concisely
 

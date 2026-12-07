@@ -11,3 +11,5 @@
 **The lead's reading:** Two rows: the breakdown first, since it names the stage to cut; the snapshot after it.
 
 **Rows:** OR-7711, OR-7712.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.

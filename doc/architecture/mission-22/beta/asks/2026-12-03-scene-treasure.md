@@ -10,3 +10,5 @@
 Deem mission.
 
 **Rows:** OR-7743.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.

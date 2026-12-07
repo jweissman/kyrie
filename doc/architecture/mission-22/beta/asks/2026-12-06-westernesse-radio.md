@@ -10,3 +10,5 @@
 **The lead's reading:** The teleplay tool is on contest-1206; the audio is held.
 
 **Rows:** OR-7724.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.

@@ -9,3 +9,5 @@
 repaired by scripts/doc-move.ts; doc-links reports none broken. Closed by that commit; no row.
 
 **Rows:** none (closed by its commit).
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.
