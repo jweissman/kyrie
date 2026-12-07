@@ -10,3 +10,5 @@
 **The lead's reading:** One wanted scenario under looking.
 
 **Rows:** OR-7709.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.

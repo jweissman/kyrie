@@ -12,3 +12,5 @@
 **The lead's reading:** The contested opening releases into this loop; the home is the build after it.
 
 **Rows:** OR-7713 (closed 7 Dec on test/features/world/the-loft-kept), OR-7792.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.

@@ -8,3 +8,5 @@
 **The lead's reading:** A defect of the instruments: guard them, so a walk fails at once with its seed and turn.
 
 **Rows:** OR-7735.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.

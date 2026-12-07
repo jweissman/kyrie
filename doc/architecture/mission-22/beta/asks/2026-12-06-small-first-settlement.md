@@ -9,3 +9,5 @@
 **The lead's reading:** A direction beside the first-town archetypes (OR-7590); the contested opening comes first.
 
 **Rows:** OR-7706.
+
+**Complete** (7 December, the lead's audit): every row this ask names is closed or met.
