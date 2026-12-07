@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Runner } from '../../src/cli/runner';
@@ -20,6 +20,9 @@ const parts: Spent[] = ['resolve', 'execute', 'expand', 'narrate', 'settle', 'ch
 const sum = (t: Record<Spent, number>) => parts.reduce((n, p) => n + t[p], 0);
 
 describe('a receipt\'s timings', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('say where a page\'s request went, its frame and the game kept charged to it, and add up to no more', async () => {
     const s = (await Tiny.start(yard, { party })).session, host = new EngineHost(() => undefined);
     (host as unknown as { session: PlaySession }).session = s;

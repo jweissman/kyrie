@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
 import { EngineHost } from '../web/engine/engine-host';
 import { KeptGame } from '../web/engine/kept-game';
@@ -35,6 +35,9 @@ class Kept {
   }
 }
 describe('the world a game is played in', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('is the same world across a save\'s fresh copy of its module, and another once a part of it is', async () => {
     const t = await Tiny.start(Kept.kyr, { horizon: [] });
     const checkpoint = t.session.checkpoint(true), world = KeptGame.keyed(checkpoint);

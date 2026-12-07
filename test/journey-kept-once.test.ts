@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
 
 // A journey is kept once it ends, not after every leg (AX-05, computation locality: each keeping writes the whole game
 // out, and a journey of four legs had kept it five times while the page waited on the worker).
 describe('a journey', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('keeps the game once, however many legs it goes', async () => {
     let saves = 0;
     const host = new EngineHost((m: Message) => { if (m.kind === 'saved') { saves++; } });

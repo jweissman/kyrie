@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
+import { afterAll, afterEach, beforeAll, describe, expect, it, mock, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
 import { KeptGame } from '../../web/engine/kept-game';
@@ -29,6 +29,9 @@ class Keying {
   }
 }
 describe('a world new to keep, keyed a part at a time', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   const slice = WorldKeying.slice;
   afterEach(() => { WorldKeying.slice = slice; mock.restore(); });
   it('is written as JSON.stringify writes it, whatever its parts hold', async () => {

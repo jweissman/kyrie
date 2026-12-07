@@ -44,7 +44,9 @@ interface Trail { legs: NonNullable<Frame['travel']>['legs']; last?: Frame; pass
 // The engine's side of play. It holds the one PlaySession, carries out what the player chose, and answers with a
 // frame: everything the page draws. A fight pauses on each of the company's turns until the page sends a choice.
 export class EngineHost {
-  private session?: PlaySession;
+  // Whether a game is kept after each frame. A spec worker keeps none unless it proves keeping: each keying held its
+  // world for seconds, and a spec of many lives piled them to some 3 GB (OR-7963; test/support/lean-caches).
+  static keeps = true; private session?: PlaySession;
   // A generated world goes on past its edges: the country beyond is drawn when the company first comes to one.
   private frontier?: Frontier; private log: Entry[] = [];
   // doing: the act under way, by its label (see begun).
@@ -400,7 +402,7 @@ export class EngineHost {
   private saving() { setTimeout(() => { void this.keep(); }, 0); }
   // What changed is kept; the world it happened in, only when it is new.
   private async keep() {
-    if (!this.session || this.turn) { return; }
+    if (!this.session || this.turn) { return; } if (!EngineHost.keeps) { this.rest(); return; }
     const session = this.session, game = this.game;
     let at = session.keeping(this.bound);
     try {
