@@ -6,7 +6,9 @@ import { HealthScoreModel, type HealthInput } from '../../scripts/health/score';
 // score for better or worse"): its drivers are the headline's own terms, what each part brings and what each cost
 // takes, so that together they add up to the headline the trees read.
 const input = (): HealthInput => ({
-  date: '2026-11-27', rounds: [], p0: [],
+  // A cold round judged above 60 holds Experience off its clamp (the owner's verdict no longer weighs, 7 December).
+  date: '2026-11-27', rounds: [{ date: '2026-11-26', session: 'one', total: 90, kind: 'reader', sha: 'a'.repeat(40),
+    rubric: { id: 'first-hour', version: '1' }, criteria: {}, evidence: ['transcript'] }], p0: [],
   aspects: Array.from({ length: 6 }, (_, i) => ({ id: String(i + 1), name: `Aspect ${i + 1}`,
     capabilities: [{ id: 'met', title: 'Met', due: true, met: true }, { id: 'unmet', title: 'Unmet', due: true,
       met: i % 2 === 0 }] })),

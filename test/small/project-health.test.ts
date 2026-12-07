@@ -94,12 +94,13 @@ describe('project health calculation', () => {
   });
   it('takes a point for each second past one that a new world takes to start, as the gate measured it', () => {
     const verdict = { date: '2026-11-27', fun: 10, fifth: true, said: 'a joy' };
-    const base = HealthScoreModel.compute({ ...input(), verdict }).headline;
+    const based = HealthScoreModel.compute({ ...input(), verdict }), base = based.headline;
     const slow = { ...input(), verdict };
     slow.start = { ms: 4900, source: 'scripts/quality/baseline.json, ci.start' };
     const result = HealthScoreModel.compute(slow);
     expect(result.start.cost).toBeCloseTo(3.9);
-    expect(result.headline).toBeCloseTo(base - 3.9 / 3); // Experience's cost, a third of the headline
+    // Experience's cost, read below the clamp (its fixture reaches 100 since cold play carries Experience whole)
+    expect(result.trees[0]!.raw).toBeCloseTo(based.trees[0]!.raw - 3.9);
     expect(HealthScoreModel.said(result.start)).toBe('start 4.9 s: −3.9');
     slow.start = { ms: 800, source: 'tonight' };
     expect(HealthScoreModel.compute(slow).start.cost).toBe(0);
@@ -198,7 +199,8 @@ describe('project health, an aspect asked nothing', () => {
     none.aspects.forEach(a => { a.capabilities = []; });
     const unasked = HealthScoreModel.compute(none);
     expect([unasked.feature.value, unasked.verified]).toEqual([null, false]);
-    expect(unasked.headline).toBeCloseTo(0.4 * 75 / 3); // 90 judged above 60 is 75; Game pays past nothing
+    // 90 judged above 60 is 75; cold play carries the owner's half too since 7 December; Game pays past nothing
+    expect(unasked.headline).toBeCloseTo((0.5 + 0.4) * 75 / 3);
     none.rounds = [];
     const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
       components: HealthScoreModel.compute(none) };
@@ -211,15 +213,17 @@ describe('project health, an aspect asked nothing', () => {
   });
 });
 describe('project health, the owner\'s verdict', () => {
-  // The owner, 29 November: "the experience is currently miserable … And yet we're given 15 points for it?": Experience
-  // reads the owner's last verdict of play, half of it, and no better than ten points a point of fun.
-  it('weighs the owner\'s verdict in Experience, and caps Experience by it', () => {
+  // The owner, 29 November, had Experience read their last verdict of play, half of it and capped by it; the owner,
+  // 7 December: humans are never the gate. The verdict is read and shown, never weighed nor capping: cold play carries
+  // Experience whole.
+  it('reads the owner\'s verdict, and neither weighs Experience by it nor caps it', () => {
     const perfect = input();
     perfect.rounds = [round('2026-11-27', 'a', 100), round('2026-11-26', 'b', 100), round('2026-11-25', 'c', 100)];
     perfect.p1 = []; perfect.ratchets = [];
     const glad = HealthScoreModel.compute({ ...perfect, verdict: { date: '2026-11-27', fun: 10, fifth: true, said: '' } });
     const sad = HealthScoreModel.compute({ ...perfect, verdict: { date: '2026-11-27', fun: 2, fifth: false, said: '' } });
-    expect(glad.trees[0]!.value).toBeCloseTo(0.5 * 100 + 0.4 * 100);
-    expect(sad.trees[0]!.value).toBeCloseTo(20); // 0.5 × 20 + 0.4 × 100 = 50, capped at 10 × 2
+    expect(glad.trees[0]!.value).toBeCloseTo((0.5 + 0.4) * 100);
+    expect(sad.trees[0]!.value).toBeCloseTo(glad.trees[0]!.value);
+    expect(sad.trees[0]!.owner).toBe(20);
   });
 });

@@ -109,7 +109,8 @@ describe('the health meter\'s three trees', () => {
     expect(r.debt.ratchets.filter(x => x.id.startsWith('slice')).map(x => [x.tree, x.count]))
       .toEqual([['experience', 1], ['game', 1], ['world', 1]]);
     expect([e!.cold, e!.start, g!.start, g!.engine?.cost, w!.debt]).toEqual([50, 2, 0, 0.7, 0.9]);
-    expect(e!.value).toBeCloseTo(0.4 * 50 - 2 - 0.2 - 2); // cold play less a P1 27 days, its slice, the start
+    // cold play (with the owner's half since 7 December) less a P1 27 days, its slice, the start
+    expect(e!.value).toBeCloseTo((0.5 + 0.4) * 50 - 2 - 0.2 - 2);
     expect(r.headline).toBeCloseTo((e!.value + g!.value + w!.value) / 3);
     expect(e!.moves.every(m => m.tree === 'experience') && g!.largest.every(m => m.tree === 'game')).toBe(true);
     expect(e!.moves.map(m => m.text)).toContain('Close or split talk');

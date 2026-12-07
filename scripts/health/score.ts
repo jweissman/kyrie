@@ -183,11 +183,13 @@ export class HealthScoreModel {
     const p1 = parts.defects.filter(d => d.tree === t.id).reduce((n, d) => n + d.cost, 0);
     const debt = Math.round(10 * mine.reduce((n, r) => n + this.owed(r), 0)) / 10;
     const start = t.cold ? parts.start.cost : 0, w = HealthTrees.weights(t);
+    // The owner's verdict is read and shown, never weighed nor capping (the owner, 7 December: humans are never the
+    // gate; cold play carries Experience).
     const owner = t.cold && parts.verdict ? 10 * parts.verdict.fun : null;
     const performance = w.performance ? this.mean(parts.performed.map(p => this.performs(p))) : null;
-    const gains = w.owner * (owner ?? 0) + w.cold * (t.cold ? parts.cold : 0) + w.feature * (feature ?? 0)
+    const gains = (w.owner + w.cold) * (t.cold ? parts.cold : 0) + w.feature * (feature ?? 0)
       + w.performance * (performance ?? 0) + w.acceptance * (acceptance.value ?? 0);
-    const capped = t.cold ? Math.max(0, gains - HealthTrees.cap(parts.verdict)) : 0;
+    const capped = 0;
     const raw = gains - capped - p1 - debt - start;
     const engine = t.engine ? { feature: this.mean(t.engine.map(i => parts.aspects[i]!.value)),
       cost: Math.round(10 * mine.filter(r => r.engine).reduce((n, r) => n + this.owed(r), 0)) / 10 } : null;

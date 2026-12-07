@@ -12,14 +12,15 @@ describe('the exit conditions', () => {
     expect(readFileSync(MissionExit.page, 'utf8')).toContain('# M22-beta: the exit conditions');
   });
   const cs = MissionExit.conditions('2026-11-29');
-  it('are the seven of BRIEF.md §11, each told implemented, proved, cold-agent verified and human accepted', () => {
+  it('are the seven of BRIEF.md §11, each told implemented, proved and cold-agent verified', () => {
     expect(cs.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     for (const c of cs) {
-      const [made, proved, cold, human] = MissionExit.level(c).split(' · ');
+      const [made, proved, cold, played] = MissionExit.level(c).split(' · ');
       expect([made, proved]).toEqual([`${c.implemented ? '' : 'not '}implemented`,
         `${c.proved ? '' : 'not '}structurally proved`]);
       expect(cold).toMatch(/^(cold agents: not this condition's|(not )?cold-agent verified)$/);
-      expect(human).toMatch(/^(human accepted \(.+\)|human acceptance outstanding)$/);
+      // Humans are never the gate (the owner, 7 December): a person's play is said only where it is recorded.
+      expect(played === undefined || /^played by a person \(.+\)$/.test(played)).toBe(true);
       expect(c.evidence.length).toBeGreaterThan(0);
     }
   });
@@ -29,9 +30,10 @@ describe('the exit conditions', () => {
     expect(budgets.evidence.every(e => / met \(|unmet \(/.test(e))).toBe(true);
     if (unmet.length) { expect(budgets.proved).toBe(false); }
   });
-  it('holds human acceptance outstanding unless it is recorded, whatever the cold rounds say', () => {
+  it('waits on no person: a condition cold-verified and proved asks nothing more, and a play recorded is evidence', () => {
     const none: Condition = { ...cs[6]!, human: null, cold: true, proved: true };
-    expect(MissionExit.level(none)).toContain('human acceptance outstanding');
-    expect(MissionExit.markdown(cs)).toContain('never asserted on proxy evidence');
+    expect(MissionExit.level(none)).not.toContain('human');
+    expect(MissionExit.level({ ...none, human: 'the owner, 7 Dec' })).toContain('played by a person (the owner, 7 Dec)');
+    expect(MissionExit.markdown(cs)).toContain('evidence, never a requirement');
   });
 });

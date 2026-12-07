@@ -31,7 +31,7 @@ Spend the cheapest reliable evidence first:
 4. **Independent blind cold-play agents.** Strong agents play the rendered browser with no privileged source knowledge or scripted route. Include a careful reader, impatient presser, wanderer and player who follows or ignores the offered aim. Record seed, revision, device/viewport, choices and failures.
 5. **Human acceptance and editorial judgment.** Reserve genuinely fresh human time for integrated builds and questions machinery cannot answer: clarity, dramatic interest, aesthetics, surprise, pleasure, and desire to continue. Existing human findings are already valid engineering evidence; do not ask humans repeatedly to confirm the same failure.
 
-A higher-level objective defect becomes a permanent regression at the **lowest reliable level**. Conversely, cheap mechanical proof does not establish a good experience. Cold-agent success never silently substitutes for human acceptance; if human evidence is absent, mark that gate **outstanding**, but do not stop implementation awaiting it.
+A higher-level objective defect becomes a permanent regression at the **lowest reliable level**. Conversely, cheap mechanical proof does not establish a good experience. Humans are never the gate (the owner, 7 December): cold agents of stated kinds are the acceptance, and no gate waits on a person's play.
 
 Maintain separate judgments of **trustworthy play** (the game behaves as promised) and **compelling play** (the promise merits participation).
 
@@ -186,7 +186,7 @@ Do not close beta solely because planned tasks landed. Require concrete evidence
 4. **Played quality:** a complete quick-start or custom character can engage with a person, gather and use supplies, confront real danger, explore a significant dungeon and return to a settlement that responds. Conversation and combat are distinctly stronger than alpha. The world gestures beyond its valley without compulsory story rails.
 5. **Authorial leverage:** one retained high-level Kyr process demonstrably simplifies real authored work; sample, inspect and critique of Deem output is practical; corpus review informs what to prune and enrich.
 6. **Portable platform:** a genuinely non-Westernesse scenario runs through the shared public lifecycle without hidden canon dependence, with remaining debt explicitly enumerated.
-7. **Independent acceptance:** repeated blind cold agents play the rendered supported slice and objective discoveries turn into cheap tests. Human acceptance is separate: use it when available, report it as outstanding if not obtained, and **never assert it occurred on proxy evidence**.
+7. **Independent acceptance:** repeated blind cold agents play the rendered supported slice and objective discoveries turn into cheap tests. **Humans are never the gate** (the owner, 7 December): cold play is the acceptance; a person's play, when it happens, is evidence to act on, never a requirement of the exit, and is never asserted on proxy evidence.
 
 A mission closeout must distinguish **implemented**, **structurally proved**, **cold-agent verified**, and **human accepted**, identify remaining gaps and the scope of gamma. Never call a partially proved first hour excellent.
 

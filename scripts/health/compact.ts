@@ -68,12 +68,9 @@ export class HealthCompact {
     for (const t of s.trees ?? []) {
       const w = HealthTrees.weights(HealthTrees.all.find(d => d.id === t.id)!);
       const asked = t.aspects.filter(a => a.value !== null).length;
-      if (t.owner !== null && t.owner !== undefined) {
-        out.push({ points: w.owner * t.owner / third, what: 'the owner\'s verdict of play', tree: t.name,
-          note: `fun ${t.owner / 10} of 10` });
-      }
+      // Cold play carries the owner's half of Experience too (humans are never the gate, the owner, 7 December).
       if (t.cold) {
-        out.push({ points: w.cold * t.cold / third, what: 'cold play', tree: t.name, note: s.cold.rounds.map(r =>
+        out.push({ points: (w.owner + w.cold) * t.cold / third, what: 'cold play', tree: t.name, note: s.cold.rounds.map(r =>
           `${r.kind} ${r.total}`).join(' · ') });
       }
       for (const a of t.aspects.filter(x => x.value && w.feature > 0)) {
