@@ -146,19 +146,12 @@ export class ModuleSource {
     return conditions.reduceRight((right, left) => ({ kind: 'and', left, right }));
   }
   private static assert(name: string, ...args: string[]): Change { return ModuleSource.change('assert', name, ...args); }
-  // The declarations a line was made for lately, by the line: read again and again as a country is written (its files
-  // parted by their Kyr's length, its quarters read from it), each had been parsed from its words each time. A
-  // read not kept is parsed, as before; read, a declaration is the one kept, never to be changed.
-  private static readonly lately = new Map<string, Declared>();
-  private static line(d: Declared): string {
-    const line = `${ModuleSource.mark}${JSON.stringify(d)}`;
-    if (ModuleSource.lately.size >= 60000) { ModuleSource.lately.clear(); }
-    ModuleSource.lately.set(line, d);
-    return line;
-  }
+  // A declaration as its line, read back from its words each time: a memo of the lines met lately held 40 MB and saved
+  // no measurable time (cache-spike.md, 7 December).
+  private static line(d: Declared): string { return `${ModuleSource.mark}${JSON.stringify(d)}`; }
   static is(line: string): boolean { return line.startsWith(ModuleSource.mark); }
   static read(line: string): Declared {
-    return ModuleSource.lately.get(line) ?? JSON.parse(line.slice(ModuleSource.mark.length)) as Declared;
+    return JSON.parse(line.slice(ModuleSource.mark.length)) as Declared;
   }
   // A writer's lines as Kyr, each value written as its line (for inspection, and for what reads a writer's words).
   static text(lines: readonly string[]): string[] {
@@ -191,17 +184,9 @@ export class ModuleSource {
     return Promise.all(files.map(async f => manifest.ir?.[f]
       ? ModuleSource.parsed(await source.read(source.resolve(manifest.ir[f], path))) : undefined));
   }
-  // What was declared beside a file, read once for its text and shared, never changed by a reader: a country's files
-  // were read again by every reader of every life that came into it (OR-4544), a few megabytes each time.
-  private static parsed(text: string): FileSource {
-    const known = this.parses.get(text);
-    if (known) { return known; }
-    const made = JSON.parse(text) as FileSource;
-    this.parses.set(text, made);
-    for (const oldest of this.parses.keys()) { if (this.parses.size <= 96) { break; } this.parses.delete(oldest); }
-    return made;
-  }
-  private static readonly parses = new Map<string, FileSource>();
+  // What was declared beside a file, read from its text: a memo of the files read held 49 MB, and was never hit under a
+  // budget with no time lost (cache-spike.md, 7 December).
+  private static parsed(text: string): FileSource { return JSON.parse(text) as FileSource; }
   // A file's text with what was declared beside it put back where its lines were (see parted): the file as its writer
   // wrote it, for what reads a file's words (who the country's people are, as they come).
   // In one pass from the start, each declaration's Kyr in place of its empty lines (put back from the end, each into
