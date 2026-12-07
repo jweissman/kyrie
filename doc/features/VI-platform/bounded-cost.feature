@@ -24,3 +24,14 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › World Scale, Sprawl,
       and Unvisited Edges: "Bounded work when worlds get big"
     Note: crosses VI incremental
+
+  @OR-7971 @P2 @requirement
+  Scenario: Every memo kept under one budget, weighed and reported
+    Wanted: The cache registry of the spike (cache-1212: Caches and Cache in kyr-lang) adopted as the one way to keep a
+      memo, by layer, with its scope (process, world, life) and its weight; the host sets the budget (small for a spec
+      worker, larger for the page); hits, misses and bytes reported per cache, and a memo that saves no time deleted,
+      not tuned; a ratchet counts the caches not yet registered (327 made at module load). The three largest dead
+      memos were deleted first (r3-1213: 131 MB, the heap after a walk's start 192.9 to 156.2 MB) | the lead's spike
+      (cache-spike.md), the r3 brief, 7 December
+    Status: open (7 Dec)
+    When: M22-beta, Instruments

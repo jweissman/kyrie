@@ -1000,6 +1000,7 @@
     "test/small/offer-page.test.ts": 769,
     "test/small/one-projection.test.ts": 3203,
     "test/small/opener-command.test.ts": 638,
+    "test/small/parse-store-opened.test.ts": 332,
     "test/small/painted-as-it-is.test.ts": 132,
     "test/small/paintings-fit.test.ts": 18,
     "test/small/paintings-season.test.ts": 5,

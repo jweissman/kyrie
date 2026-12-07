@@ -464,3 +464,33 @@ Feature: Incremental computation
     In: a receipt's timings
     Test: say where a page's request went, its frame and the game kept charged to it, and add up to no more
     Sources: the architecture review of 1 December (timings on the receipt)
+
+  @OR-7964 @P1 @requirement
+  Scenario: One offer for each revision of a campaign, every row and mark derived from it
+    Wanted: campaign.offered() worked out once for a revision and that collection carried through PlayerFrame,
+      CampaignReading, ScreenModel (its marks call offered() again for each person shown), prices, forecasts and the
+      narration; presentation never calls offered() itself (a lint or a spec counting the calls); the decision's time
+      and the count of groundings measured before and after; the frame built so and built whole equal | the owner,
+      7 December (asks/2026-12-07-maturity-path.md, Slice 3)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
+
+  @OR-7966 @P1 @requirement
+  Scenario: No danger forecast reckoned in the frame unless it is kept
+    Wanted: The frame reads a forecast only where DangerAhead has it kept, and otherwise draws without the warning and
+      says it when it is ready, as a fight does between blows (DangerSense.later); walks and specs that assert a
+      forecast ask for it. The perf map of 7 December: forecasts 4.85 s, 28% of the reference walk, 4.78 s of it in
+      the frame (glance, aim-aside, outmatched); the slow acts about 1 s, expected about 150 ms | the lead's perf map
+      (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December (asks/2026-12-07-maturity-path.md, Slice 4)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
+
+  @OR-7967 @P2 @direction
+  Scenario: One section of the screen kept while nothing it read has changed
+    Wanted: One costly section of the screen (people and danger, or the map and its routes) kept across acts while
+      none of the relations it read changed (the world's stamps, carried up through CampaignReading, which today is
+      dropped whole on any change of time, log or creatures); the screen built so and built whole equal, the sections
+      rebuilt counted, and an ordinary local act rebuilding only those its changes touch. No general projection graph
+      before this one proves it | the owner, 7 December (asks/2026-12-07-maturity-path.md, Cut C)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments

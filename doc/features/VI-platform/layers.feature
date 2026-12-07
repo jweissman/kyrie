@@ -676,3 +676,24 @@ Feature: Architecture and layers
     Status: open (7 Dec, register-1207)
     How: kyr-lang's pure specs moved (kyrtests-1203); the root and the adventures remain
     When: M23, Instruments
+
+  @OR-7970 @P1 @direction
+  Scenario: Generators hand the bundle values, never text
+    Wanted: A ratchet counts the generated declarations that travel to the bundle as Kyr text; it only falls and is at
+      zero before kyrie-runtime is extracted, and then the shape layer (DeclarationShapes, TemplateShapes), the .ir.json
+      files and the transport caches are deleted. Values go through the same binder and conformer as authored source,
+      never around them; each family moved is proved semantically equal to its text path, and its writer and cache
+      deleted. One reference-country writer first | the owner, 7 December (perf-map-2026-12-07.md's gate;
+      asks/2026-12-07-maturity-path.md, Slice 6)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
+
+  @OR-7972 @P2 @direction
+  Scenario: One slice of the screen reads only its campaign, not the setting's globals
+    Wanted: One row family (people and portraits, or items) presented from the installed vocabulary, campaign-scoped
+      presentation resources, runtime facts and the player contract alone, with ScreenModel's direct Canon, Content
+      and BackgroundCatalog reads for it removed; proved by two campaigns of different domains in one process; then
+      the boundary enforced by the import lint. Packages follow such slices, not the reverse | the owner, 7 December
+      (asks/2026-12-07-maturity-path.md, §6)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments

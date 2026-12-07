@@ -485,3 +485,21 @@ Feature: Start-up and loading
     How: start-stages.ts --title's reading taken by the quality gate where the pool is made
     When: M22-beta, Instruments
 
+  Scenario: is open on the disk before any bundle is read
+    Spec: test/small/parse-store-opened.test.ts
+    In: the parse store, where the engine is hosted
+    Test: is open on the disk before any bundle is read
+    Sources: the r3 brief, 7 December ("why every fresh process re-parses about 1.4 s"): a fresh start's first frame
+      8.2–8.5 s without the store, 4.1–4.2 s with it warm, 162 texts parsed to none
+
+  @OR-7969 @P2 @direction
+  Scenario: The conformed module kept on disk as a bound artifact, by a narrow key
+    Wanted: The parse store keeps a conformed (silver) module, not an ordinary Module wearing a brand: keyed by its
+      source or declared values' hash, the grammar and compiler's version, the vocabulary's edition and the identities
+      of what it imports, so that an edit to an unrelated catalog or to application code reads nothing afresh (today
+      the store's version hashes all of kyr-lang, src/information, src/canon and data/catalog) | the owner, 7 December
+      (asks/2026-12-07-maturity-path.md, §4B)
+    Status: open (7 Dec)
+    How: after OR-7968 gives silver its bound identities; the store's key named from them, proved by a catalog edit
+      that reads none of the shared rules again
+    When: M22-beta, Instruments

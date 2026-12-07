@@ -24,3 +24,13 @@ Feature: Two rules met coherently: side effects and secondary collisions
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was SR-03
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-7973 @P3 @direction
+  Scenario: Settled rules by default, once no module leans on their order
+    Wanted: The fixed-point semantics written exactly against the reference interpreter (OR-7781's mismatch for new
+      bindings within a pass closed), host and interpreter held equal on many bindings and cycles; forward dependencies
+      in ordered modules reported; a settled rule set that is not monotone diagnosed; the reference modules migrated
+      one at a time; settled the default only when the order-dependence count is zero or a declared baseline | the
+      owner, 7 December (asks/2026-12-07-maturity-path.md, §7)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments

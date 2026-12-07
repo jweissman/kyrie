@@ -20,3 +20,15 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       Rules, Situations, and Worlds That Compose): "World rules that carry their own consequences"
     Note: crosses VI shared-mechanisms
     When: M22-beta, feature map
+
+  @OR-7968 @P1 @direction
+  Scenario: An action is known by its bound identity, from silver to the receipt
+    Wanted: Every Action and Topic declaration has one installation-qualified identity ({installation, declaration})
+      bound into the conformed module, every reference to one bound or refused before installation, its authored span
+      kept through Scene and Mercy's lowering; a rename at installation changes the names shown and stored, not the
+      identity; one runtime consumer (receipts, offers or tracing) reads the identity and looks no name up again, and
+      nothing reparses source or searches prose for it; compile and bind budgets held. Then relations, measures,
+      observations, rules, routes and promises, one family at a time. Receipts keyed by it follow (OR-7634) | the
+      owner, 7 December (asks/2026-12-07-maturity-path.md, Slice 1)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
