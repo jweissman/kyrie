@@ -16,7 +16,8 @@ const begun = async (calling: string, way?: string) => {
   await host.handle({ kind: 'creation' });
   await host.handle({ kind: 'creation', step: 'calling', value: calling });
   if (way) { await host.handle({ kind: 'creation', step: 'specialty', value: way }); }
-  await host.handle({ kind: 'set-out' });
+  // The first town's table is the claim, not the opening's: begun without it (7 December, OR-7910's every life).
+  await host.handle({ kind: 'set-out', opening: 'none' });
   const s = host.played!, c = s.campaign, j = Journey.of(s, true);
   const dealer = c.module.entities.find(e => /_innkeeper$/.test(e.id) && e.type === 'group')!.id;
   const name = c.module.entities.find(e => e.id === dealer.replace(/_innkeeper$/, '_taproom'))!.name.replace(/'s house$/, '');

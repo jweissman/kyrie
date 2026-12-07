@@ -106,7 +106,8 @@ describe('World › Gold past the snare', () => {
 describe('World › One thread of gold to the help', () => {
   it('gilds one way at a time toward the pump-room spider, by the help, to the stair', async () => {
     const host = new EngineHost(() => undefined);
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'talirawe', origin: 'wanderer',
+    // The town's gold thread, as its siblings here: begun without the oubliette every reference life now draws.
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'talirawe', origin: 'wanderer', opening: 'none',
       party: [{ name: 'Orm', raceId: 'human', classId: 'thief' }] }) as Frame;
     const s = host.played!, c = s.campaign;
     const go = async (x: string) => { f = await host.handle(MenuModel.request(x)) as Frame; };
