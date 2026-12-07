@@ -5,6 +5,7 @@ import { ModuleWriter } from './module-writer';
 import { TemplatedPredicates } from './templated-predicates';
 import { TemplateShapes } from './template-shapes';
 import type { Field } from './module-made';
+import { Caches } from './caches';
 
 // What a generator declares as typed values rather than Kyr text (AX-04; doc/architecture/mission-22/generated-ir.md,
 // the review of generated parsing's §1): lowered into the same Module elements the parser makes of the text, before
@@ -149,10 +150,9 @@ export class ModuleSource {
   // The declarations a line was made for lately, by the line: read again and again as a country is written (its files
   // parted by their Kyr's length, its quarters read from it), each had been parsed from its words each time. A
   // read not kept is parsed, as before; read, a declaration is the one kept, never to be changed.
-  private static readonly lately = new Map<string, Declared>();
+  private static readonly lately = Caches.make<string, Declared>('declared lines', 'kyr', k => Caches.text(k) * 2, 60000);
   private static line(d: Declared): string {
     const line = `${ModuleSource.mark}${JSON.stringify(d)}`;
-    if (ModuleSource.lately.size >= 60000) { ModuleSource.lately.clear(); }
     ModuleSource.lately.set(line, d);
     return line;
   }
@@ -198,10 +198,9 @@ export class ModuleSource {
     if (known) { return known; }
     const made = JSON.parse(text) as FileSource;
     this.parses.set(text, made);
-    for (const oldest of this.parses.keys()) { if (this.parses.size <= 96) { break; } this.parses.delete(oldest); }
     return made;
   }
-  private static readonly parses = new Map<string, FileSource>();
+  private static readonly parses = Caches.make<string, FileSource>('declared files', 'kyr', k => Caches.text(k) * 2, 96);
   // A file's text with what was declared beside it put back where its lines were (see parted): the file as its writer
   // wrote it, for what reads a file's words (who the country's people are, as they come).
   // In one pass from the start, each declaration's Kyr in place of its empty lines (put back from the end, each into
