@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from 'bun:test';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 import { Frontier } from '../src/world/frontier';
 import { Digest } from '../src/session/digest';
 import type { PlaySession } from '../src/session/play-session';
@@ -22,6 +23,11 @@ async function crossed(to: string, oneByOne: boolean) {
 }
 describe('a crossing joined as one batch', () => {
   afterEach(() => { Frontier.oneByOne = false; });
+  // What the world holds back is taken up while the player reads (EngineTakeUp): put off here, so that both lives grow
+  // by their commands alone. A spec worker keeps no game (OR-7963), so the reading began at once and grew one life.
+  const grace = EngineTakeUp.grace;
+  beforeAll(() => { EngineTakeUp.grace = 1e9; });
+  afterAll(() => { EngineTakeUp.grace = grace; });
   for (const to of ['region__edge_south', 'region__gate_calamy']) {
     it(`comes to the world joined one by one comes to (${to})`, async () => {
       const one = await crossed(to, true), batch = await crossed(to, false);

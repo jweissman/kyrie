@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import { SaveCodec } from '../web/engine/save-codec';
 import type { Frame, Message } from '../src/creation/protocol';
@@ -20,6 +20,9 @@ class Held {
 }
 
 describe('a journey held', () => {
+  // This proves keeping, which a spec worker otherwise skips (EngineHost.keeps; OR-7963).
+  beforeAll(() => { EngineHost.keeps = true; });
+  afterAll(() => { EngineHost.keeps = false; });
   it('is said on every page until it is come to, kept with the game, and given up at a word', async () => {
     const { host, first } = await Held.begin(), inner = Held.inner(host);
     const [near, far] = [...first.screen.destinations ?? [], ...first.screen.roads ?? []];

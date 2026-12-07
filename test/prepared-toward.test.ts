@@ -1,5 +1,6 @@
-import { describe, expect, it, spyOn } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { Digest } from '../src/session/digest';
 import type { PlaySession } from '../src/session/play-session';
@@ -23,6 +24,11 @@ async function begun() {
 }
 const to = 'region__edge_south';
 describe('the country beyond where a journey is bound', () => {
+  // What the world holds back is taken up while the player reads (EngineTakeUp): put off here, so that both lives grow
+  // by their commands alone. A spec worker keeps no game (OR-7963), so the reading began at once and grew one life.
+  const grace = EngineTakeUp.grace;
+  beforeAll(() => { EngineTakeUp.grace = 1e9; });
+  afterAll(() => { EngineTakeUp.grace = grace; });
   it('is drawn as the map is asked the way, and the journey draws nothing, coming to the same world', async () => {
     const asked = await begun(), drawn = spyOn(WorldAssembler, 'beyond');
     try {
