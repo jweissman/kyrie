@@ -1,10 +1,10 @@
 # 2. How it is built
 
-*The authoring trail, page 2 of 9. [Start](../README.md) · previous: [What Westernesse is](01-westernesse.md) · next:
-[A first encounter](03-first-encounter.md)*
+*The authoring trail, page 2 of 9. [Start](../index.md) · previous: [What Westernesse is](westernesse.md) · next:
+[A first encounter](first-encounter.md)*
 
 Four layers with fixed responsibilities; the longer account, with one authored line followed to a remembered
-consequence, is [How Kyr works](../../history/architecture-2026-10/overview.md) (its "Where a change belongs" table is the rule of thumb
+consequence, is [How Kyr works](../../../../../doc/history/architecture-2026-10/overview.md) (its "Where a change belongs" table is the rule of thumb
 for page 9).
 
 | Layer | What it owns | Where | What it must not do |
@@ -33,11 +33,11 @@ give the same history, and a kept trace (`test/fixtures/traces`) proves a change
 (`bun scripts/trace-repin.ts <name>` says whether play itself changed). Known debts: one save format and a single
 autosave path (ARV-A24), process-global caches (ARV-H7, COR-04), determinism verified only by traces (ARV-H6).
 
-**Where the layers leak today** (open obligations, in the [findings index](../../history/findings/index.md)):
+**Where the layers leak today** (open obligations, in the [findings index](../../../../../doc/history/findings/index.md)):
 generators author plots in TypeScript that emits Kyr text (ARV-H4), so most generated content is not yet data an
 author can change; some presentation code reads truth the company cannot perceive (ARV-H5, COR-12); a module's own
 relation that shares a name with a shared one is renamed by rewriting its text (`src/campaign/module-shadow.ts`,
 M19-69); the record of what the company has heard, the leads it holds and the routes it knows is not yet kept apart
 (PD-08).
 
-*Next: [A first encounter](03-first-encounter.md).*
+*Next: [A first encounter](first-encounter.md).*

@@ -1,14 +1,13 @@
 #!/usr/bin/env bun
-// The command census, Mercy's first spike (OR-2157; doc/design/direction-2026-11-28-two-kyrs.md): every command any
-// client sends parses as a Mercy expression (kyr-lang's Mercy.ohm) and prints back unchanged (MercyCommands). Read from
-// what clients send and what the engine offers them to send:
-//   sent:    every act line of the warrior's golden walk and the cold plays' kept lines (mission-22/golden, cold)
-//   offered: every row the warrior's walk is offered as it is replayed, by the runner (its id and the command it does,
-//            its openers' rows within) and on the page's screen (every choice's id and command, its children's within),
-//            and the aim's next step: the four's rows and the rest, as every client names them
-// So a row made from a command read and printed again reads the same. Held by test/small/mercy-commands (sent) and
-// test/mercy-census (offered, the walk replayed: CI's suite).
-//   bun scripts/mercy-census.ts           the counts, and any command that does not read or print back
+// The command census, Mercy's first spike (OR-2157; packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md):
+// every command any client sends parses as a Mercy expression (kyr-lang's Mercy.ohm) and prints back unchanged
+// (MercyCommands). Read from what clients send and what the engine offers them to send: sent: every act line of the
+// warrior's golden walk and the cold plays' kept lines (mission-22/golden, cold) offered: every row the warrior's walk
+// is offered as it is replayed, by the runner (its id and the command it does, its openers' rows within) and on the
+// page's screen (every choice's id and command, its children's within), and the aim's next step: the four's rows and
+// the rest, as every client names them So a row made from a command read and printed again reads the same. Held by
+// test/small/mercy-commands (sent) and test/mercy-census (offered, the walk replayed: CI's suite). bun
+// scripts/mercy-census.ts the counts, and any command that does not read or print back
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MercyCommands } from 'kyr-lang';

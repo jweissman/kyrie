@@ -1,7 +1,7 @@
 # Imbar adventure friction: triage for the Mission 19 register
 
 Inputs: the 24 `doc/imbar/adventures/*-friction.md` files and `doc/imbar/friction.md`, deduped against
-`doc/history/missions/19/register.md` (M19-01..174), `inherited.md` and `doc/authoring/forms.md`; checked against
+`doc/history/missions/19/register.md` (M19-01..174), `inherited.md` and `packages/kyr-lang/doc/reference/forms.md`; checked against
 the code in the `/var/tmp/kyrie/wt-merge` worktree (main, 8 November).
 
 **Counts.** About 95 friction entries read. **32 new rows** (23 Open, two of them only in part; 6 Fixed; 3 Not reproduced).
@@ -40,7 +40,7 @@ interruption, `Retract at(x, ?p)` needing a binding), or "worked, no repair" rec
 | D | A Pursuit never takes a `hidden until` way, even one whose fact the pursuer's side knows | ring R1a | P3 | **Open**: pursuit planning skips hidden ways (measured in ring R1); a hidden-for-the-company-only way would fix it (beside M19-129) |
 | D | An adversary cannot know what the company did without a hand-made trace per act; no `Notices when …` | ring R3 | P3 | **Open**: no such form in `Kyr.ohm` |
 | C | A herald binds an export name to the same import name, so a second module's `principal` had to be exported as `ring_head` | ring R6 | P3 | **Not reproduced** for the exporter: `exports` maps export name to local id (`module-bundle.ts` l.53; `data/goings-on/factors/module.json` `"ring_head": "principal"`); importers cannot alias (imports is `string[]`) |
-| C | Deem draws template keys in order, so adding a draw re-rolled every world's Exchange; undocumented | ring R17 | P3 | **Open**: add the line (draws go last, `>` keys, `*` merge) to the Deem trail (`doc/authoring/trail/05-variations-with-deem.md`) |
+| C | Deem draws template keys in order, so adding a draw re-rolled every world's Exchange; undocumented | ring R17 | P3 | **Open**: add the line (draws go last, `>` keys, `*` merge) to the Deem trail (`packages/kyr-lang/doc/user-guide/introduction/variations-with-deem.md`) |
 | C | The `>` router refuses a way with a hazard note, a timed way, or a person's name, and says only "No way", so tests fall back on labels | skeel 1, 2; the-grand-tour 3; the-long-man 2; liberty-of-the-ice 4 | P3 | **Open**: say why a way was refused (hazard, timed, not a place) in `Journey.way` (`journey.ts` l.372) |
 | C | No catalog item grants `flame` to a starting company, and no sea chart kind (only `celestial_chart`), so adventures make local kinds or drop the beat | winter-in-carth 2; hollins (chart row) | P3 | **Open**: no flame grant in `data/catalog/items/`; add a torch-like flame source and a chart kind |
 | A | `search_stair` latches `searchedStair` on failure and never clears it, so reaching the Sitters is seed-dependent | the-quiet-in-the-sky 1 | P2 | **Open**: `data/adventures/quiet-in-the-sky/old-ice.kyr` l.18-22 has no Retract; clear it at midnight |

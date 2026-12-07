@@ -30,16 +30,16 @@ in doc/architecture/bugs.md. A direction with no row is a direction not yet hear
 
 - [direction-2026-11-29-senses.md](direction-2026-11-29-senses.md): the narration's senses.
 - [direction-2026-11-29-negative-space.md](direction-2026-11-29-negative-space.md): Experience's and Platform's negative space.
-- [direction-2026-11-29-mercy.md](direction-2026-11-29-mercy.md): Mercy, with commands, an ontology and macros.
+- [direction-2026-11-29-mercy.md](../../packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): Mercy, with commands, an ontology and macros.
 - [direction-2026-11-29-concept-algebra.md](direction-2026-11-29-concept-algebra.md): occupations that combine and drive an economy.
 - [direction-2026-11-29-arcana.md](direction-2026-11-29-arcana.md): the arcana, cards worth keeping.
-- [direction-2026-11-28-two-kyrs.md](direction-2026-11-28-two-kyrs.md): Effect, World and Mercy in medallion layers.
+- [direction-2026-11-28-two-kyrs.md](../../packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md): Effect, World and Mercy in medallion layers.
 - [direction-2026-11-28-story-shapes.md](direction-2026-11-28-story-shapes.md): a pattern language for story shapes.
 - [direction-2026-11-28-spectrum.md](direction-2026-11-28-spectrum.md): the Spectrum, a descaled player.
 - [direction-2026-11-28-sagas.md](direction-2026-11-28-sagas.md): a very few scripted arcs.
 - [direction-2026-11-28-peoples.md](direction-2026-11-28-peoples.md): the peoples' wheel and their homelands.
 - [direction-2026-11-28-openings.md](direction-2026-11-28-openings.md): confined beginnings that release onto a world.
-- [direction-2026-11-28-kyr-product.md](direction-2026-11-28-kyr-product.md): Kyr as a language in its own right.
+- [direction-2026-11-28-kyr-product.md](../../packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md): Kyr as a language in its own right.
 - [direction-2026-11-28-intervention-matrix.md](direction-2026-11-28-intervention-matrix.md): adventures as consequential situations.
 - [direction-2026-11-28-identity.md](../history/directions/direction-2026-11-28-identity.md): the callings' figures, Kyr's stab and the game's.
 - [direction-2026-11-28-causal-world.md](../history/directions/direction-2026-11-28-causal-world.md): a causal world composing one next question.

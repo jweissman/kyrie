@@ -4,13 +4,14 @@ import { join } from 'node:path';
 import { MercyMacros, ModuleParser, VocabularyContext, type Module } from 'kyr-lang';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
-// Mercy's macros (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr
-// written once with typed holes, used by name (`Use … as <id>.`), expanded into World's declarations as the module is
-// made, each traced to its use. Proved on a fragment and the kernel's empty vocabulary: a use makes exactly the module
-// its rule written out makes (its names and spans the use's, a record of the expansion beside it), each argument is
-// checked against its hole at the use's line, and a macro's body is checked where it is defined. The fantasy rules'
-// calling voices (data/rules/voices.mercy) are its case in the corpus: 134 of the 155 voices the adventures wrote out,
-// each read the same module as before (the commit's proof), and no voice of their shape is written out again.
+// Mercy's macros (OR-2461's second proving case; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape
+// of World Kyr written once with typed holes, used by name (`Use … as <id>.`), expanded into World's declarations as
+// the module is made, each traced to its use. Proved on a fragment and the kernel's empty vocabulary: a use makes
+// exactly the module its rule written out makes (its names and spans the use's, a record of the expansion beside it),
+// each argument is checked against its hole at the use's line, and a macro's body is checked where it is defined. The
+// fantasy rules' calling voices (data/rules/voices.mercy) are its case in the corpus: 134 of the 155 voices the
+// adventures wrote out, each read the same module as before (the commit's proof), and no voice of their shape is
+// written out again.
 const library = MercyMacros.library(`
 // A test's macros.
 Macro voice(place: place, calling: callingkind, words: string, also: Predicate?, lesson: fact?) {

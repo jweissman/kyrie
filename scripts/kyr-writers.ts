@@ -1,15 +1,15 @@
 #!/usr/bin/env bun
-// The writers' census (OR-2155; doc/design/direction-2026-11-28-two-kyrs.md: "nothing but an author and the compiler
-// reads or writes Kyr text"): the engine's files that write World Kyr as text for the parser to read back (a
-// generator's `Relation …`, `Observe … at …`, `  Topic … with …` in a string), by how many declarations each writes,
-// and the templates (.kyrt) it fills. A generator should declare its values (ModuleSource), the silver form, not text.
-// Held as a ratchet that may only fall (test/small/kyr-writers, ratchets.json): no new writer,
-// no writer writing more. The language's own files (kyr-lang) and the authoring tools that write a module for an
-// author to keep (src/cli: kyrie new, the lints' advice) are not the engine's writers. And, beside it, what a new world
-// on s0 writes and parses at its start (--start: the parse store set aside, so that every text is read afresh).
-//   bun scripts/kyr-writers.ts                the counts, by folder and by the files with most
-//   bun scripts/kyr-writers.ts --write        the baseline written again (it may only fall)
-//   bun scripts/kyr-writers.ts --start        and the bytes a new world on s0 parses as it begins
+// The writers' census (OR-2155; packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md: "nothing but an author
+// and the compiler reads or writes Kyr text"): the engine's files that write World Kyr as text for the parser to read
+// back (a generator's `Relation …`, `Observe … at …`, ` Topic … with …` in a string), by how many declarations each
+// writes, and the templates (.kyrt) it fills. A generator should declare its values (ModuleSource), the silver form,
+// not text. Held as a ratchet that may only fall (test/small/kyr-writers, ratchets.json): no new writer, no writer
+// writing more. The language's own files (kyr-lang) and the authoring tools that write a module for an author to keep
+// (src/cli: kyrie new, the lints' advice) are not the engine's writers. And, beside it, what a new world on s0 writes
+// and parses at its start (--start: the parse store set aside, so that every text is read afresh). bun
+// scripts/kyr-writers.ts the counts, by folder and by the files with most bun scripts/kyr-writers.ts --write the
+// baseline written again (it may only fall) bun scripts/kyr-writers.ts --start and the bytes a new world on s0 parses
+// as it begins
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Glob } from 'bun';

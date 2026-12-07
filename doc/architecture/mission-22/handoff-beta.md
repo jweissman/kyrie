@@ -17,7 +17,7 @@ change, is [alpha-retrospective.md](../../history/missions/22/alpha-retrospectiv
    - [kyr-semantic-boundaries.md](../../history/design/kyr-semantic-boundaries.md): authors declare fiction and causality;
      the engine derives the rest;
    - [derived-knowledge-indications.md](../../history/design/derived-knowledge-indications.md);
-   - [deem-kyr-interop.md](../deem-kyr-interop.md): its steps 1 to 3 are for beta's authoring track;
+   - [deem-kyr-interop.md](../../../packages/kyr-lang/doc/design/deem-kyr-interop.md): its steps 1 to 3 are for beta's authoring track;
    - [focus-activity-engagement.md](../../design/focus-activity-engagement.md).
 6. [planning-views.md](../../history/missions/22/planning-views.md) and `bun scripts/planning-views.ts`: the register is the record; the capped
    queue is what is worked on.

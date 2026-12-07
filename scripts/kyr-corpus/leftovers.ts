@@ -5,11 +5,11 @@ import { KyrCorpus } from './corpus';
 import type { Where } from './idioms';
 import { Units } from './units';
 
-// The dead and the idle (doc/architecture/kyr-corpus-anatomy-1201.md, cut 4), as cheaply as it can be checked: a
-// relation or measure declared and read by no module of the corpus, no template, no scene script and no word of the
-// engine's TypeScript; and a rule whose condition needs a relation nothing ever makes true (no fact, no change of any
-// module, no query, kind or person of that name, and no word of the engine that could write it). Both are statically
-// dead: nothing plays them, whatever the walk.
+// The dead and the idle (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md, cut 4), as cheaply as it can be
+// checked: a relation or measure declared and read by no module of the corpus, no template, no scene script and no word
+// of the engine's TypeScript; and a rule whose condition needs a relation nothing ever makes true (no fact, no change
+// of any module, no query, kind or person of that name, and no word of the engine that could write it). Both are
+// statically dead: nothing plays them, whatever the walk.
 interface Declared { name: string; at: string; owner: string }
 interface Rule { at: string; owner: string; needs: string[]; lines: number }
 export class Leftovers {

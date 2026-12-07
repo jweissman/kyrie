@@ -1,7 +1,7 @@
 # 4. An adventure in the shared world
 
-*The authoring trail, page 4 of 9. [Start](../README.md) · previous: [A first encounter](03-first-encounter.md) · next:
-[Variations with Deem](05-variations-with-deem.md)*
+*The authoring trail, page 4 of 9. [Start](../index.md) · previous: [A first encounter](first-encounter.md) · next:
+[Variations with Deem](variations-with-deem.md)*
 
 Every authored adventure is a **province** of a generated world's first country: its way in stands near the side of
 the country its entry names, a road leads to it from the nearest town, and the innkeepers of the country speak of it.
@@ -96,4 +96,4 @@ runs from the first morning after it is reached. Its ending closes its chapter, 
 is `after` in `countries.json`. Its exports are only `party`, `region` and its entry: nothing imports another
 adventure's town, which is why two adventures cannot yet share one (page 7).
 
-*Next: [Variations with Deem](05-variations-with-deem.md).*
+*Next: [Variations with Deem](variations-with-deem.md).*

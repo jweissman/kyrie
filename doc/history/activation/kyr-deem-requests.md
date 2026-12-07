@@ -80,7 +80,7 @@ The honest summary: the *prose* of generated places is mostly already data (`.ky
 ### R6. Hold-by-kind reads: a documented predicate for "the company has this"
 
 *Problem.* The state `holding(party, kind)` exists but is a rule over `ownedItem(item, member)`; a spec author asking `owns(party, item)` (the obvious name) gets `Unknown predicate`. Three tries to learn `ownedItem(item, member)`.
-*Request.* One line in `doc/authoring/guide.md` ("is the company holding this? `ownedItem(item, anyone)`"); optionally a `carries(party, item)` alias.
+*Request.* One line in `packages/kyr-lang/doc/manual/authoring-a-world.md` ("is the company holding this? `ownedItem(item, anyone)`"); optionally a `carries(party, item)` alias.
 
 ### R7. A posted limit (load-bearing bridge)
 
@@ -570,7 +570,7 @@ The assessment proposed folding the two thinnest goings-on, `oldcoin` and `quarr
 
 ### R108. A calling's action needs a `who: member` parameter and a label naming the member, and nothing says so
 
-*Problem.* `Requires … memberOf(m, actor) and hasCalling(m, calling_thief)` fails to load with `Invalid argument m in memberOf(m, actor)` (and the same for `who`) unless the action declares `who: member`; the error is attributed to an unrelated file and line (`tamaun.kyr:265`, `quell.kyr:2` for a rule in `clock.kyr`). The guide (`doc/authoring/guide.md`, callings) does not show an action with the parameter.
+*Problem.* `Requires … memberOf(m, actor) and hasCalling(m, calling_thief)` fails to load with `Invalid argument m in memberOf(m, actor)` (and the same for `who`) unless the action declares `who: member`; the error is attributed to an unrelated file and line (`tamaun.kyr:265`, `quell.kyr:2` for a rule in `clock.kyr`). The guide (`packages/kyr-lang/doc/manual/authoring-a-world.md`, callings) does not show an action with the parameter.
 *Request.* Name the action and line in the error, and add a three-line example to the guide's "Callings" section.
 
 ## P4 (ties) requests, R110 onward

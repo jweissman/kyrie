@@ -555,7 +555,7 @@ asserted appears in the list.
   (`Ending`, `Likeness`, `Grave`, `Refuge`, `Pursuit … using`).
 - **Missing middle.** The most common authored needs have no construct, so content works around them:
   - **No once-only Rule.** By the heuristic in [`evidence/latch.py`](evidence/latch.py), **262 of 731** content Rules
-    assert a fact their own guard negates. The guide explains why (`doc/authoring/guide.md:704-706`), and it is where
+    assert a fact their own guard negates. The guide explains why (`packages/kyr-lang/doc/manual/authoring-a-world.md:704-706`), and it is where
     `told_x`, `thanked`, `asked` and `met` come from. Those flags are declared separately in several modules with
     differing arities.
   - **Money.** 29 hand-written `Decrease quantity(actor|party, gold)` and 45 `Increase quantity(…, gold)` sites

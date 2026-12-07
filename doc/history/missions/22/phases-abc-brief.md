@@ -161,7 +161,7 @@ The goal is not fewer tests or weaker evidence. It is to stop paying for an enti
 
 **First, audit the current testing arrangements.**
 
-Review `src/session/play-session.ts`, `doc/authoring/trail/08-testing.md`, the Journey support utilities, existing adventure tests, checkpoint and replay tools, browser fixtures, current CI timing data, and the November throughput and headless architecture reviews.
+Review `src/session/play-session.ts`, `packages/kyr-lang/doc/user-guide/introduction/testing.md`, the Journey support utilities, existing adventure tests, checkpoint and replay tools, browser fixtures, current CI timing data, and the November throughput and headless architecture reviews.
 
 Identify what we already support, where tests repeatedly reconstruct expensive worlds, and which kinds of assertions currently require unnecessarily long journeys.
 

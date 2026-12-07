@@ -1,7 +1,7 @@
 # 8. Testing reachability, consequences, save and reload
 
-*The authoring trail, page 8 of 9. [Start](../README.md) · previous: [Contributing to a settlement or a city](07-settlements.md)
-· next: [When the contracts are not enough](09-extending.md)*
+*The authoring trail, page 8 of 9. [Start](../index.md) · previous: [Contributing to a settlement or a city](settlements.md)
+· next: [When the contracts are not enough](extending.md)*
 
 Run against the Lantern Well of page 3 on `fbf38d58`; each answers a different question.
 
@@ -67,4 +67,4 @@ wants to go on. Builder play and specs show it is implemented and reachable; onl
 is usable and enjoyable (PD-14, open). An adventure's spec that plays it standalone with its preset party proves the
 standalone shape, not the shared world's (page 4).
 
-*Next: [When the contracts are not enough](09-extending.md).*
+*Next: [When the contracts are not enough](extending.md).*

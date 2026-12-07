@@ -4,7 +4,7 @@ Kyr's reference interpreter (packages/kyr-lang/src/kyr-interpreter.ts, `KyrInter
 language alone, without Kyrie. A host's runtime (Kyrie's, today) may do more: time, dice, fighters, what a character
 perceives. Where the reference speaks, the host agrees with it, and test/small/kyr-reference holds it so, act by act,
 over the examples below. Every example on this page is a file in packages/kyr-lang/src/examples and is run by that spec. To
-learn the language by growing one example into a small story, begin with [the first chapter](kyr-tutorial.md).
+learn the language by growing one example into a small story, begin with [the first chapter](../manual/tutorial.md).
 
 ```
 bin/kyrie kyr check packages/kyr-lang/src/examples/door.kyr

@@ -27,7 +27,7 @@ history and what it needs, dated.
 | The adventures' authors: the Grand Tour and Wapshott's Circus | 17 |
 | Fair Weather's friction (adventure/fair-weather, merged 2026-10-30) | 2 |
 | The Lull's friction (adventure/the-lull, merged 2026-10-30) | 1 |
-| The IF review: holistic remedies (doc/authoring/if-fitness-and-affordances.md, 2026-10-30) | 10 |
+| The IF review: holistic remedies (packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md, 2026-10-30) | 10 |
 | The Quiet in the Sky's friction (adventure/quiet-in-the-sky, merged 2026-10-31) | 2 |
 | Reports carried 2 November: the adventures' friction not yet in any register, the cold review in full, the independent review, the systemic review's interventions | 30 |
 | Quittance's friction (adventure/quittance-grand-tour, merged 3 November) | 9 |
@@ -179,7 +179,7 @@ history and what it needs, dated.
 |---|---|---|---|---|---|
 | LUL-02 | Rules run at every watch of a long action (a night's sleep), and nothing says the company is in one: a midnight rule told on waking | D | P1 | **Wishlist** | `performing(actor, action)` kept by the engine; `Meanwhile` effects; 3 November: `Meanwhile asleep(actor).` on an act holds for its watches, so a rule asking alert(party) neither fires nor is told during a sleep (85171048, probes/meanwhile); the shared camp and rest do not yet say it, which would change rests' perceptions in What Tessary Owes and the wren trace; 4 November: Mission 19: the shared camp and rest saying Meanwhile asleep wants a decision on what sleep means in a fight (an ambush on a sleeping camp), and changes rests' perceptions in What Tessary Owes; the form itself exists (85171048) |
 
-### The IF review: holistic remedies (doc/authoring/if-fitness-and-affordances.md, 2026-10-30)
+### The IF review: holistic remedies (packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md, 2026-10-30)
 
 | ID | Remedy | Checked against Kyr now | Holds | Gate | Pri | Now | First step |
 |---|---|---|---|---|---|---|---|

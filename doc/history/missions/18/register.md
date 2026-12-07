@@ -541,7 +541,7 @@ by OWN-31; F6 and F15 are as they should be; F18 was met again on merging (Penha
 
 *Moved to the [wishlist](wishlist.md) (1): LUL-02.*
 
-### The IF review: holistic remedies (doc/authoring/if-fitness-and-affordances.md, 2026-10-30)
+### The IF review: holistic remedies (packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md, 2026-10-30)
 
 A review of Kyr as an interactive-fiction language proposes ten affordances, each meant to absorb a family of the
 authors' frictions. Each is checked here against Kyr as it now stands (what exists, what would conflict with the

@@ -3,10 +3,10 @@ import { dirname, join, relative } from 'node:path';
 import { ModuleParser, ParseCache, type Module, type VocabularyContext } from 'kyr-lang';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
-// The written corpus as the parser reads it (doc/architecture/kyr-corpus-anatomy-1201.md): every .kyr of data/, read
-// among the canon's kinds and its folder's, as `bin/kyrie lint` and the corpus digest read it (a folder's in order,
-// those refused for a kind declared later read again once all have been). Each module is handed on and let go, so a
-// census holds its counts, never every tree at once.
+// The written corpus as the parser reads it (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md): every .kyr of
+// data/, read among the canon's kinds and its folder's, as `bin/kyrie lint` and the corpus digest read it (a folder's
+// in order, those refused for a kind declared later read again once all have been). Each module is handed on and let
+// go, so a census holds its counts, never every tree at once.
 export interface CorpusRead {
   file: string; owner: string; family: string; text: string; module?: Module; refused?: string;
 }

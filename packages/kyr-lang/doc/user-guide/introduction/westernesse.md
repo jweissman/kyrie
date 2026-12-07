@@ -1,6 +1,6 @@
 # 1. What Westernesse is
 
-*The authoring trail, page 1 of 9. [Start](../README.md) · next: [How it is built](02-architecture.md)*
+*The authoring trail, page 1 of 9. [Start](../index.md) · next: [How it is built](architecture.md)*
 
 **Westernesse** (*A History of Emprise*) is a literary fantasy role-playing game, a Seventh Star game set in the
 world of **Imbar**. It runs in a browser page with a book's look over a persistent simulated world. **Kyrie** is its
@@ -9,7 +9,7 @@ wrote by hand. The repository's older pages say "Kyr" for the whole game; they m
 
 ## What a player should feel
 
-The owner's creative vision, [doc/design/VISION.md](../../design/VISION.md) (31 October), is the authority. In short:
+The owner's creative vision, [doc/design/VISION.md](../../../../../doc/design/VISION.md) (31 October), is the authority. In short:
 
 - **The world is wider than the adventure.** One particular person arrives somewhere with a little money and a few
   abilities. The world existed before them and does not wait for them: people pursue their own ends, deadlines pass,
@@ -26,7 +26,7 @@ The owner's creative vision, [doc/design/VISION.md](../../design/VISION.md) (31 
 - **The experience must live up to the world** (§XII): an interface that composes what the present moment means, not
   one that lists everything the simulation permits.
 
-The [Living Design Atlas](../../design/ATLAS.md) and the [Aesthetic Doctrine](../../design/AESTHETICS.md) (25 October)
+The [Living Design Atlas](../../../../../doc/design/ATLAS.md) and the [Aesthetic Doctrine](../../../../../doc/design/AESTHETICS.md) (25 October)
 say the same at the level of design: one situated person who attends to a world, forms intentions and meets their
 consequences; companions who come by who they are and what happens, never by filling party slots. The independent
 product-design review of 4 November names the grammar the page should speak: *place → subject → intention → action →
@@ -34,7 +34,7 @@ result → changed place*.
 
 ## What it is today
 
-Honestly, from the findings index and the Mission 19 [progress report](../../history/missions/19/progress.md):
+Honestly, from the findings index and the Mission 19 [progress report](../../../../../doc/history/missions/19/progress.md):
 
 - A new life begins as one person in a town of a generated country (`a1` is the reference seed). The first town's
   jobs, a 3D hex map for travel, generated wild country, ruins and deep sites, recruits, a resting scene, a wayfinder,
@@ -51,4 +51,4 @@ own company may walk into, not a separate game: it never supplies the company (p
 is a canonical record the whole world uses, not a local invention (page 6). What you write should give a curious
 player something to notice, a reason to act, more than one way to act, and a consequence that is remembered.
 
-*Next: [How it is built](02-architecture.md).*
+*Next: [How it is built](architecture.md).*

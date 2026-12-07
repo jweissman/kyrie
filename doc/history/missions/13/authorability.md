@@ -1,6 +1,6 @@
 # Mission 13: authorability
 
-The authoring model is documented in [`doc/authoring/guide.md`](../../../authoring/guide.md) (§10, "What else a module
+The authoring model is documented in [`packages/kyr-lang/doc/manual/authoring-a-world.md`](../../../../packages/kyr-lang/doc/manual/authoring-a-world.md) (§10, "What else a module
 can say", covers what this mission added) and the state of each author's finding in
 [`doc/authoring/findings-response.md`](../../reviews/findings-response.md). This is what changed for an author.
 

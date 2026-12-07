@@ -180,7 +180,7 @@ ring. A nail cuts her hand when she opens the sack: a company with Cure ready ca
 can mend one point, and a company without either can still speak with her. A test walks from Swallet green to the interception and the croft, with the Ferryman's knowledge and presence
 set up directly; it does not prove a complete journey from character creation. This is a fixed-purpose group made at installation, not a general institutional simulation or lazy
 realization. Direct Kyr invocation of a Deem template is a proposal, not
-an implemented language feature (`doc/architecture/deem-kyr-interop.md`). The related broader work is already in
+an implemented language feature (`packages/kyr-lang/doc/design/deem-kyr-interop.md`). The related broader work is already in
 AU-10, AB-12 and PA-08; no new defect is inferred merely from wanting it.
 
 The drowned ring has a wagered fight, a dragon and a way to a field where fallen opponents return. A seeded fight

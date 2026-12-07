@@ -144,7 +144,7 @@ Contessa (hill).
   exceptions: they take the bare ids in the table. Ids for entities, items, relations, measures, discoveries, kinds,
   topics, actions, rules, observations, milestones, queries all share the namespace.
 - **You write the scenes of the rooms in your district** (`Observe x_scene at room when true "..."`; see the first
-  lines of `doc/authoring/guide.md` §6). The room ids are declared in `city.kyr` (comments say which file owns which);
+  lines of `packages/kyr-lang/doc/manual/authoring-a-world.md` §6). The room ids are declared in `city.kyr` (comments say which file owns which);
   you may add rooms and ways of your own *inside buildings you own*, declared in your file. Do not add ways to
   the map's shared bridges.
 - **Rooms are described after what the day does to them**: in rain, at night, with the Masked Hours on and off. Give
@@ -168,7 +168,7 @@ Contessa (hill).
 
 ## Where the syntax is shown
 
-`doc/authoring/guide.md` (read fully; it is the reference); the Grand Tour's files in `data/adventures/the-grand-tour/`
+`packages/kyr-lang/doc/manual/authoring-a-world.md` (read fully; it is the reference); the Grand Tour's files in `data/adventures/the-grand-tour/`
 (people `harbour.kyr`, `collegium.kyr`; checks and actions `collegium.kyr`, `cloudgate.kyr`; the lower storey `whelm.kyr`;
 occasions `lanterns.kyr`; fates `aftermath.kyr`; milestones `growth.kyr`; the second pass `12-second-pass.md` and the
 friction list `friction.md`, which will save you days). `src/lang/Kyr.ohm` is the grammar. Other models: Gosse's

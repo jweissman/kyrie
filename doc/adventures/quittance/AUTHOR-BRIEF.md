@@ -77,7 +77,7 @@ Read them; the essentials:
 
 ## Engine facts that cost earlier authors time
 
-Read `doc/authoring/guide.md` (sections 3–10) before writing Kyr. These bit this project:
+Read `packages/kyr-lang/doc/manual/authoring-a-world.md` (sections 3–10) before writing Kyr. These bit this project:
 
 - Reserved names: `recorded stage ward able dead knows established day hour watch capable levelOf` and the engine's
   relations may not be (re)declared or written; an action parameter may not shadow an entity name (`ward`, `site` is fine).
@@ -110,7 +110,7 @@ Read `doc/authoring/guide.md` (sections 3–10) before writing Kyr. These bit th
    (important) the quest's **alternative outcomes and failures**. At least: the honest approach, a non-charismatic
    approach (brawn/stealth/lockwork/coin as fits), one that fails or is abandoned, and the persistence of the
    consequence after the quest (e.g. a person greets differently; a place has changed). Use `Journey` steps (see
-   `doc/authoring/guide.md` §9 and `test/support/low-water.ts`), `bin/kyrie play … --choices` to find labels, and
+   `packages/kyr-lang/doc/manual/authoring-a-world.md` §9 and `test/support/low-water.ts`), `bin/kyrie play … --choices` to find labels, and
    `JOURNEY_TRACE=1` to see the telling. Tests must pass with `bun test test/quittance-<quest>.test.ts`.
 3. `doc/adventures/quittance/quests/<quest>.md`: premise, people, place map, approaches and what each needs, complication,
    outcomes, what it writes into the contract, build matrix (which build gets which door), what changed from the

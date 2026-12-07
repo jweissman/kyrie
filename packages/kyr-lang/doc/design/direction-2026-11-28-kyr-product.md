@@ -77,7 +77,7 @@ A tiny language product that stands without Kyrie:
 The scores below count the lane's branches as landed: If in every kind of consequence (OR-1841), the corpus's pairs of
 rules (OR-1842), the claim lints (OR-2351), the command census (OR-2157), the writers' census (OR-2155), the package and
 its grammars base first (OR-2230, OR-2156), Effect parsed in World's act slots (OR-2231), and Mercy's ontology prototyped
-(OR-2461; doc/design/direction-2026-11-29-mercy.md). Where a branch is still queued, its score moves when it lands.
+(OR-2461; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md). Where a branch is still queued, its score moves when it lands.
 
 | Criterion | Was | Now | Why |
 |---|---|---|---|
@@ -105,7 +105,7 @@ kyr-bound.ts) knows nothing of Kyrie. Given a module, a World and an act, it giv
 what each act changed, and each rule that fired after it, with its binding, its words, its changes and each test of
 its condition as it held. Its hello-world is a room, a key and a door (src/lang/examples/door.kyr). `bin/kyrie kyr check`
 reads it and says what is wrong at its line; `bin/kyrie kyr run` lists the legal acts, takes those given, and shows what
-changed and why. Its semantics are written down (doc/authoring/semantics.md), each example a file that
+changed and why. Its semantics are written down (packages/kyr-lang/doc/reference/semantics.md), each example a file that
 test/small/kyr-reference runs. Kyrie's runtime is held to it act by act over both examples, the module's own facts and
 measures alike after every act.
 
@@ -126,7 +126,7 @@ the corpus three times: the Atlas's whole vocabulary (its tones, aspects, signs 
 Mercy ontology the setting gives the player (lang-30, lang-33); the calling voices are 134 uses of two macros
 (OR-2600); and an act's place is said once in the Action's head (`Action x "X" at P {`: 1,391 acts of the corpus and
 its templates, OR-2601). The cheapest step the product named that a slice could prove was the manual's first
-chapter. The tiny world (the door) already stood, so the chapter grows it: doc/authoring/kyr-tutorial.md, out of the
+chapter. The tiny world (the door) already stood, so the chapter grows it: packages/kyr-lang/doc/manual/tutorial.md, out of the
 cell (packages/kyr-lang/src/examples/cell.kyr: a hidden key, a measure, a query, an act's If, a rule that answers a
 wrong choice). Every piece of Kyr on the page is a piece of the file, and every command it gives runs as it says,
 including the trace it shows (test/small/kyr-tutorial). Kyrie's runtime is held to the reference interpreter over the

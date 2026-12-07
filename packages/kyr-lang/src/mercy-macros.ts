@@ -6,25 +6,22 @@ import { TextHash } from './text-hash';
 import type { Parts } from './declaration-parses';
 import type { MacroArgument, MacroExpansion, MacroLibrary, MacroUse } from './vocabulary';
 
-// Mercy's macros (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr
-// written once with typed holes, used by name from World (`Use`; MacroUses), and expanded into World's declarations
-// before the module is made, so that the compiler sees only World Kyr. Mercy reads a macro's name, its holes and where
-// its body begins and ends; the body is World's, read by World once filled:
-//   Macro voice(place: place, calling: calling, words: string, also: Predicate?) {
-//     Rule $ at place when memberOf(?m, party) and hasCalling(?m, calling) and awake(?m)
-//       and at(party, place)[ and also] once says words { }
-//   }
-// - Typed holes. Each argument is checked against its hole at the use's line: words for a string, a figure for an
-//   integer, a condition for a Predicate, a name for any other type (a place, a calling, a Relation: checked by what
-//   it is used as once expanded, as any name in World is). A hole is filled by what the use's argument was read as,
-//   never by text pasted across a boundary: a condition is filled in parentheses, so it binds as it was written.
-// - Optional holes (`?`), given by name at the use (`also: day(clock) >= 7`): a part of the body in brackets that
-//   names one is written only where every hole it names is given.
-// - Hygiene. The names the body declares are made from the use's id (`$` is the id, `$x` is <id>_x), so two uses
-//   never share one and a replay by semantic id names the use. A variable the body binds (`?m`) is the macro's to
-//   give its holes: the voice's words say `{?m}`, the member the body found.
-// - Checked where it is defined: each body, filled with a value of each hole's type (and its optional parts written
-//   and not), must read as World's declarations, or the library says so at the macro's line.
+// Mercy's macros (OR-2461's second proving case; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape
+// of World Kyr written once with typed holes, used by name from World (`Use`; MacroUses), and expanded into World's
+// declarations before the module is made, so that the compiler sees only World Kyr. Mercy reads a macro's name, its
+// holes and where its body begins and ends; the body is World's, read by World once filled: Macro voice(place: place,
+// calling: calling, words: string, also: Predicate?) { Rule $ at place when memberOf(?m, party) and hasCalling(?m,
+// calling) and awake(?m) and at(party, place)[ and also] once says words { } } - Typed holes. Each argument is checked
+// against its hole at the use's line: words for a string, a figure for an integer, a condition for a Predicate, a name
+// for any other type (a place, a calling, a Relation: checked by what it is used as once expanded, as any name in World
+// is). A hole is filled by what the use's argument was read as, never by text pasted across a boundary: a condition is
+// filled in parentheses, so it binds as it was written. - Optional holes (`?`), given by name at the use (`also:
+// day(clock) >= 7`): a part of the body in brackets that names one is written only where every hole it names is given.
+// - Hygiene. The names the body declares are made from the use's id (`$` is the id, `$x` is <id>_x), so two uses never
+// share one and a replay by semantic id names the use. A variable the body binds (`?m`) is the macro's to give its
+// holes: the voice's words say `{?m}`, the member the body found. - Checked where it is defined: each body, filled with
+// a value of each hole's type (and its optional parts written and not), must read as World's declarations, or the
+// library says so at the macro's line.
 type Node = ohm.Node;
 interface Hole { name: string; type: string; optional: boolean }
 interface Definition { name: string; holes: Hole[]; body: string; line: number }

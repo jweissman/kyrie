@@ -2,10 +2,11 @@ import type { Call, Change, Module, Predicate, Value } from 'kyr-lang';
 import type { Where } from './idioms';
 import { Units, type Unit } from './units';
 
-// Near-duplicate logic across owners (doc/architecture/kyr-corpus-anatomy-1201.md, cut 4): each unit written by hand
-// reduced to its shape (its kind, the relations it reads and writes, how; its parameters and constants renamed by
-// their first use, its words dropped), and the shapes written by three owners or more, the candidates for a kit. The
-// guard an act's place writes (able, company, at actor) is left out of a shape's size, which counts its own clauses.
+// Near-duplicate logic across owners (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md, cut 4): each unit
+// written by hand reduced to its shape (its kind, the relations it reads and writes, how; its parameters and constants
+// renamed by their first use, its words dropped), and the shapes written by three owners or more, the candidates for a
+// kit. The guard an act's place writes (able, company, at actor) is left out of a shape's size, which counts its own
+// clauses.
 interface Twin { count: number; owners: Set<string>; size: number; example: string; lines: number }
 export class Twins {
   static readonly placed = new Set(['able', 'company']);

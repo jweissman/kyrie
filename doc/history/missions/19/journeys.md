@@ -97,7 +97,7 @@ header), with no engine change, each marked demonstration content where it is wr
   `teach`), that a spell's line, log and Encyclopedia entry are all said from its typed effects, which domain's clerics
   are offered it, that an item without a plate shows an empty square and why plates cannot be made by an author, or how
   to find and walk to a meeting, or that `?world=<seed>` opens a seed in the browser. The trail's
-  [page 5](../../../authoring/trail/05-variations-with-deem.md) and [page 6](../../../authoring/trail/06-canon.md) now do,
+  [page 5](../../../../packages/kyr-lang/doc/user-guide/introduction/variations-with-deem.md) and [page 6](../../../../packages/kyr-lang/doc/user-guide/introduction/canon.md) now do,
   and page 6's paragraph on creatures "in progress on main" is brought up to date.
 - **Remains: a new kind has no plate** (M19-145): betony's tile in the pack is an empty square, as is the ashwood ward
   charm's. Plates are the owner's paintings; an author cannot make one, and nothing marks the kind as waiting for one.

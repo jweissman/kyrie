@@ -7,7 +7,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import type { BundleSource } from '../src/campaign/bundle-source';
 
-// The kx-1 authorability experiment (KX-01, doc/architecture/reviews/kyr-authorability-2026-11-19.md), its boundary
+// The kx-1 authorability experiment (KX-01, packages/kyr-lang/doc/reviews/2026-11-19-authorability.md), its boundary
 // crossed by typed exports (KX-03): a kind of thing of no kind the catalog has, the lodestar chip, declared in Kyr
 // (test/fixtures/kx-lodestar/lodestar), which exports the kind's vocabulary, tunedTo as a relation and leanings as a
 // measure; five chips of it, of which Deem lays three on the Long Man's green, each named, tuned and charged by the

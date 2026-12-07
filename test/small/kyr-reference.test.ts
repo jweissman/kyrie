@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs';
 import { KyrCommand, KyrInterpreter, type Module, type World } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// Kyr's reference interpreter (OR-2221; doc/design/direction-2026-11-28-kyr-product.md, doc/authoring/semantics.md):
-// a module, a World and an act to the next World and a trace of why, on the language alone. Its hello-world is a room,
-// a key and a door (packages/kyr-lang/src/examples/door.kyr), checked and run by bin/kyrie kyr; its semantics are the
-// two lamps' (lamps.kyr). And it is the oracle Kyrie's runtime is held to: each example played on Kyrie's runtime
-// (Tiny, the kernel alone) by the same acts comes to the same facts of the module's own after every act.
+// Kyr's reference interpreter (OR-2221; packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md,
+// packages/kyr-lang/doc/reference/semantics.md): a module, a World and an act to the next World and a trace of why, on
+// the language alone. Its hello-world is a room, a key and a door (packages/kyr-lang/src/examples/door.kyr), checked
+// and run by bin/kyrie kyr; its semantics are the two lamps' (lamps.kyr). And it is the oracle Kyrie's runtime is held
+// to: each example played on Kyrie's runtime (Tiny, the kernel alone) by the same acts comes to the same facts of the
+// module's own after every act.
 const read = (file: string) => readFileSync(`packages/kyr-lang/src/examples/${file}`, 'utf8');
 const module = (file: string): Module => {
   const checked = KyrInterpreter.check(read(file));
@@ -78,7 +79,8 @@ describe('Kyr\'s reference interpreter', () => {
     if ('error' in checked) { throw new Error(checked.error); }
     expect(() => KyrInterpreter.start(checked.module).take('Light the lamps')).toThrow('glow, dim still firing');
   });
-  // The manual's first chapter's cell (doc/authoring/kyr-tutorial.md) both ways: out quietly, and heard and caught.
+  // The manual's first chapter's cell (packages/kyr-lang/doc/manual/tutorial.md) both ways: out quietly, and heard and
+  // caught.
   const cell = ['Search the straw', 'Pick up the key', 'Unlock the door'];
   for (const [file, acts, reached] of [['door.kyr', door, true], ['lamps.kyr', ['Light the lamps'], true],
     ['cell.kyr', [...cell.slice(0, 2), 'Oil the hinges from the cup', ...cell.slice(2), 'Open the door',

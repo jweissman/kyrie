@@ -1,9 +1,9 @@
 import type { Call, Change, Module, Predicate, Value } from 'kyr-lang';
 
-// A module's logic as units the census reads (doc/architecture/kyr-corpus-anatomy-1201.md): each act, topic, rule,
-// observation and objective, with the condition it is read under, the changes it makes, the line it is written at
-// and whether the language's lowering made it (a Thing's change, a Person's acts, a once rule's latch) rather than
-// its author.
+// A module's logic as units the census reads (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md): each act,
+// topic, rule, observation and objective, with the condition it is read under, the changes it makes, the line it is
+// written at and whether the language's lowering made it (a Thing's change, a Person's acts, a once rule's latch)
+// rather than its author.
 export type UnitKind = 'topic' | 'action' | 'rule' | 'observation' | 'objective';
 export interface Unit {
   kind: UnitKind; id: string; line: number; lowered: boolean; guard: Predicate; writes: Change[]; says: number;

@@ -1,6 +1,6 @@
 # Quittance — Stage 3: what Kyrie can bear, and what was planned
 
-Written after reading `doc/authoring/guide.md`, the architecture notes (overview, generated-worlds, living-world), the shared
+Written after reading `packages/kyr-lang/doc/manual/authoring-a-world.md`, the architecture notes (overview, generated-worlds, living-world), the shared
 rules in `data/rules`, `src/rules/checks.ts`, `src/world/{frontier,countries}.ts`, and the finished adventures (Low Water,
 the Liberty of the Ice, Hessel, Wrayford) for idiom. Nothing here required an engine change; where the design asked for
 something Kyr does not have, the plan is the idiom that stands in for it, and the gap is recorded in

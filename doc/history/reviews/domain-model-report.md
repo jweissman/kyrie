@@ -166,7 +166,7 @@ New this round:
 
 ## 6. Did ordinary authoring become simpler?
 
-Mostly yes. The guide's example ([guide.md](../../authoring/guide.md)) now includes all of the following, and
+Mostly yes. The guide's example ([guide.md](../../../packages/kyr-lang/doc/manual/authoring-a-world.md)) now includes all of the following, and
 `test/authoring-guide.test.ts` checks that it lints clean and that each person gets the mechanics named:
 - a level-3 human fighter with the knight feat, the locksmith background and the Longsword of Flames;
 - a dwarf cleric with the life-domain specialization;

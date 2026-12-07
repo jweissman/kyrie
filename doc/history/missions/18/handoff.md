@@ -15,7 +15,7 @@ Read alongside:
 - [closure.md](closure.md): what Mission 18 set out to do and what it did (the phase-by-phase account below is the
   current one).
 - [verification.md](../../../architecture/verification.md) and [performance.md](../../../architecture/performance.md): test tiers, CI, and costs.
-- [doc/authoring/guide.md](../../../authoring/guide.md): the Kyr language as authors use it; its examples are played by
+- [packages/kyr-lang/doc/manual/authoring-a-world.md](../../../../packages/kyr-lang/doc/manual/authoring-a-world.md): the Kyr language as authors use it; its examples are played by
   `test/authoring-guide.test.ts`.
 
 ## 1. What it is, in one paragraph

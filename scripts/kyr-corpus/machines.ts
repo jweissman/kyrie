@@ -2,10 +2,10 @@ import type { Call, Module } from 'kyr-lang';
 import { Idioms, type Where } from './idioms';
 import { Units, type Unit } from './units';
 
-// The machines the authors build across units (doc/architecture/kyr-corpus-anatomy-1201.md, cut 3): a thing stepped
-// through named values (a relation whose last argument is a state, read as one value and written as another), a
-// ladder of flags (a unit that needs one flag and the absence of the next and asserts it: phases by hand), and a meter
-// (a measure raised and lowered by some units and read against a number by others).
+// The machines the authors build across units (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md, cut 3): a
+// thing stepped through named values (a relation whose last argument is a state, read as one value and written as
+// another), a ladder of flags (a unit that needs one flag and the absence of the next and asserts it: phases by hand),
+// and a meter (a measure raised and lowered by some units and read against a number by others).
 export interface Meter { modules: number; owners: Set<string>; writes: number; thresholds: number; example: string }
 interface Tally { first: Unit; writes: number; equal: number; threshold: number }
 export class Machines {

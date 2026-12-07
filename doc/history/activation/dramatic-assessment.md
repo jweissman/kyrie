@@ -15,7 +15,7 @@
 
 ## 1. What the counts mean, and do not
 
-`scripts/dramatic-census.py` reads every `.kyr` file of a module and counts declarations. It does not run the world. "Autonomous" means the rule's condition names the clock (`watch`, `day`, `hour`, `dice`, `untilLight`, a `fourthDay()`-style predicate, `dark()`) and does not name `party`, `actor` or `been(`. A watch is ten minutes, counted from eight on the first morning, so `watch(clock) >= 120` is **twenty hours** in and 144 watches make a day (`doc/authoring/guide.md`, the clock). Some autonomous rules are harmless (a drawer unjamming); some party-conditioned rules are the real pressure (`Rule rooke_fall when rooke_reported(party) and watch(clock) >= 72`). The counts therefore bound claims from below and above; they do not settle them. The classification columns in §2 are judgment.
+`scripts/dramatic-census.py` reads every `.kyr` file of a module and counts declarations. It does not run the world. "Autonomous" means the rule's condition names the clock (`watch`, `day`, `hour`, `dice`, `untilLight`, a `fourthDay()`-style predicate, `dark()`) and does not name `party`, `actor` or `been(`. A watch is ten minutes, counted from eight on the first morning, so `watch(clock) >= 120` is **twenty hours** in and 144 watches make a day (`packages/kyr-lang/doc/manual/authoring-a-world.md`, the clock). Some autonomous rules are harmless (a drawer unjamming); some party-conditioned rules are the real pressure (`Rule rooke_fall when rooke_reported(party) and watch(clock) >= 72`). The counts therefore bound claims from below and above; they do not settle them. The classification columns in §2 are judgment.
 
 `bin/kyrie lint` was run on all 29 campaigns (§2.6); `bin/kyrie voice coverage` was run and says nothing about drama (it measures canned engine lines). `bin/kyrie reach --all` and the autoplay laboratory were not run: this is a structural survey.
 
@@ -299,7 +299,7 @@ The criteria: more than one actor with a divergent interest already exists in th
 5. Do not use the document-forgery as the only investigation (G2). Find something that is not paper.
 6. Do not default every person to `Peaceable`; decide who would hit someone, and why, and when.
 7. Do not put the pressure behind a gate the company must open to start the clock (the Silent Lord's `entering` rule, the Howe's absent one): let the world go on without them.
-8. Do not decorate a choice with colours; establish the underlying fact and action (`doc/authoring/trail/10-scenes-and-opportunities.md`), and let the page's aspects be meaning.
+8. Do not decorate a choice with colours; establish the underlying fact and action (`packages/kyr-lang/doc/user-guide/introduction/scenes-and-opportunities.md`), and let the page's aspects be meaning.
 9. Do not add the ninth "altered law" or the fourteenth first-town errand until a conflict with a clock exists.
 10. Do not begin every speech with a look. "She looks at you" is the corpus's default first beat (about 200 uses): spend it once per module.
 

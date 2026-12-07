@@ -10,7 +10,7 @@ import { KyrLint } from '../src/cli/kyr-lint';
 
 // The authoring guide's example, extracted from its code blocks, installed beside the real rules and played.
 class Guide {
-  static readonly path = 'doc/authoring/guide.md';
+  static readonly path = 'packages/kyr-lang/doc/manual/authoring-a-world.md';
   static blocks(text: string, info: string): string[] {
     return [...text.matchAll(/```([^\n]*)\n([\s\S]*?)```/g)].filter(m => m[1]!.trim() === info).map(m => m[2]!);
   }

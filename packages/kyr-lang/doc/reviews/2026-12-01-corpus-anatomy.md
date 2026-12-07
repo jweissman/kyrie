@@ -5,7 +5,7 @@ all yet? … what kinds of machines are they building in there, what concepts sh
 
 This note is the answer, measured. Every number below is reproduced by a script under `scripts/kyr-corpus/` from the
 parsed corpus (the real parser, `ModuleParser.parseWithin` among the canon's kinds, as `bin/kyrie lint` and the corpus
-digest read it). The census is kept in [kyr-corpus-census.json](kyr-corpus-census.json); `test/small/kyr-corpus-census`
+digest read it). The census is kept in [kyr-corpus-census.json](../../../../doc/architecture/kyr-corpus-census.json); `test/small/kyr-corpus-census`
 holds the detectors to a fragment that writes each idiom once and holds this note's idiom table to the census kept.
 
 ```

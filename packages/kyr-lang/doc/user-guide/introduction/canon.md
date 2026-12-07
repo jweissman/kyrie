@@ -1,7 +1,7 @@
 # 6. Canonical plants, animals, monsters, items
 
-*The authoring trail, page 6 of 9. [Start](../README.md) · previous: [Variations with Deem](05-variations-with-deem.md) ·
-next: [Contributing to a settlement or a city](07-settlements.md)*
+*The authoring trail, page 6 of 9. [Start](../index.md) · previous: [Variations with Deem](variations-with-deem.md) ·
+next: [Contributing to a settlement or a city](settlements.md)*
 
 Westernesse has one canon, `data/catalog/*.json`, read only through `src/canon` (the schema is
 `src/canon/schema.ts`). Each file opens with an `about` that says what it holds and how a record is read; read it
@@ -41,7 +41,7 @@ it in a generated site. For a plant, an item and a spell, see below.
 
 Specs that hold the pipeline: `test/creature-pipeline.test.ts`, `test/creature-variation.test.ts`,
 `test/natural-history.test.ts`, `test/devices.test.ts`. The design is
-[mission-19/creatures.md](../../history/missions/19/creatures.md).
+[mission-19/creatures.md](../../../../../doc/history/missions/19/creatures.md).
 
 ## A new plant, item or spell, end to end (journey 5, 7 November)
 
@@ -78,4 +78,4 @@ items/consumables.json) and a spell (`hornet_swarm`, abilities.json), each marke
 - A module's own `Species x "…" like base` may change only name, temperament, description and habitats, and two
   modules' local kinds can clash in id (mission-19/creatures.md); prefer a canonical record.
 
-*Next: [Contributing to a settlement or a city](07-settlements.md).*
+*Next: [Contributing to a settlement or a city](settlements.md).*

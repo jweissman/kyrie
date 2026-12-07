@@ -6,10 +6,11 @@ import { Census } from '../../scripts/kyr-corpus/census';
 import { Forms } from '../../scripts/kyr-corpus/forms';
 import { Raised } from '../../scripts/kyr-corpus/raised';
 
-// The Kyr corpus's census kept honest (doc/architecture/kyr-corpus-anatomy-1201.md): each idiom it counts is found in
-// a fragment that writes it once (test/fixtures/kyr-corpus/idioms.kyr), read by the real parser; prose is told from
-// machinery; a relation nobody reads is counted, and a shape written by three owners is shared; the scene raiser's
-// cut reads the fragment's folder; and every idiom the anatomy's table cites is the census kept, count for count.
+// The Kyr corpus's census kept honest (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md): each idiom it
+// counts is found in a fragment that writes it once (test/fixtures/kyr-corpus/idioms.kyr), read by the real parser;
+// prose is told from machinery; a relation nobody reads is counted, and a shape written by three owners is shared; the
+// scene raiser's cut reads the fragment's folder; and every idiom the anatomy's table cites is the census kept, count
+// for count.
 const dir = join(import.meta.dir, '../fixtures/kyr-corpus'), text = readFileSync(join(dir, 'idioms.kyr'), 'utf8');
 const census = (owners = ['adventures/a']) => {
   const c = new Census();
@@ -50,7 +51,7 @@ describe('the Kyr corpus census', () => {
   it('keeps the anatomy\'s table of idioms the census kept', () => {
     const kept = JSON.parse(readFileSync(join(KyrCorpus.root, Census.kept), 'utf8')) as {
       idioms: Record<string, { count: number }> };
-    const doc = readFileSync(join(KyrCorpus.root, 'doc/architecture/kyr-corpus-anatomy-1201.md'), 'utf8');
+    const doc = readFileSync(join(KyrCorpus.root, 'packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md'), 'utf8');
     const cited = [...doc.matchAll(/^\| `([a-z-]+\/[a-z/-]+)` \| ([\d,]+) \|/gm)];
     expect(cited.length).toBeGreaterThan(10);
     for (const [, idiom, count] of cited) {

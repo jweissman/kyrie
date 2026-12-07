@@ -185,7 +185,7 @@ grammar (by catalog records).
 | README.md | `KYRIE_BROWSER=1 bun test ./test/caught-below-browser.test.ts`: the spec no longer exists | replaced by `opening-browser` |
 | README.md | "the other files in `bin/` are development tools": `bin/` holds only `kyrie` (CONTRACT §1) | corrected |
 | data/README.md | "Current composition" names `serewater-march`, `silkholme`, `skellfold`, `red-crag` campaigns, all gone from `data/campaigns`; `catalog/` "organisms" retired | dated note |
-| doc/authoring/guide.md §3 | members "from the campaign's default `party`" | dated note: standalone shape only |
+| packages/kyr-lang/doc/manual/authoring-a-world.md §3 | members "from the campaign's default `party`" | dated note: standalone shape only |
 | doc/architecture/player.md | describes Mission 6's `web/play-*`; the client is `web/reader`, `web/engine` | marked obsolete in the index |
 | doc/design/AESTHETICS.md §2 | white ground, darkness an anti-pattern | dated note |
 | doc/design/kyr-player-experience | "the recommended product contract for review" | archived with a stub |

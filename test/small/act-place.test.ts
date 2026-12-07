@@ -3,12 +3,12 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ModuleParser, VocabularyContext, type Module } from 'kyr-lang';
 
-// An act's place (OR-2601; doc/design/direction-2026-11-29-mercy.md, "The act's place"): `Action lift "Lift" at weir`
-// is the Action form's commonest guard said once. The parser lowers it to the four conditions an author had written
-// out (able(actor), company(actor), at(actor, site), at(actor, weir)) before the act's own Requires, nested as a
-// written conjunction is, so that the act is the act it was; with no parameters written, the act's are (actor: group,
-// site: place). The corpus wrote the four out 1,333 times; each now says its place (every module the same as it was,
-// apart from where its names were written: the commit's proof), and none is written out again.
+// An act's place (OR-2601; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md, "The act's place"): `Action lift
+// "Lift" at weir` is the Action form's commonest guard said once. The parser lowers it to the four conditions an author
+// had written out (able(actor), company(actor), at(actor, site), at(actor, weir)) before the act's own Requires, nested
+// as a written conjunction is, so that the act is the act it was; with no parameters written, the act's are (actor:
+// group, site: place). The corpus wrote the four out 1,333 times; each now says its place (every module the same as it
+// was, apart from where its names were written: the commit's proof), and none is written out again.
 const read = (body: string): Module => ModuleParser.parseWithin(VocabularyContext.none,
   `Module m "m" {\n  Place weir "the weir" is room.\n  Relation lifted(group).\n${body}\n}`);
 const refused = (body: string) => { try { read(body); return ''; } catch (e) { return (e as Error).message; } };

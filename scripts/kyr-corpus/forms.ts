@@ -1,9 +1,9 @@
 import type { Module } from 'kyr-lang';
 
-// The corpus by form and by who writes it, and what of it is prose (doc/architecture/kyr-corpus-anatomy-1201.md, cuts
-// 1 and 2). A declaration is where the parser says it begins (the module's sites), to where the next begins; its form
-// the keyword it is written with there (Topic, Action, Rule…). Its prose is the bytes of its strings; its machinery
-// every other byte but space and comments.
+// The corpus by form and by who writes it, and what of it is prose
+// (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md, cuts 1 and 2). A declaration is where the parser says it
+// begins (the module's sites), to where the next begins; its form the keyword it is written with there (Topic, Action,
+// Rule…). Its prose is the bytes of its strings; its machinery every other byte but space and comments.
 export interface Tally { decls: number; lines: number; prose: number; machinery: number }
 export class Forms {
   readonly byForm = new Map<string, Tally>();

@@ -7,7 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 // Anyone's calling can be asked after, through whoever is of them: an escort who only travels with the company by
 // travelsWith(?h, party) and memberOf(?m, ?h) and hasCalling(?m, calling_x); one recruited, a member of the company
 // from then, by memberOf(?m, party). Register M19-183, met by the authors of Let One Remember and the Patient Star,
-// who had not found the form (see doc/authoring/forms.md).
+// who had not found the form (see packages/kyr-lang/doc/reference/forms.md).
 describe('a hired companion', () => {
   it('has a calling to ask after while travelling with the company', async () => {
     const w = await WorldAssembler.assemble('kahitude', NodeBundleSource.shared, { origin: 'kin',

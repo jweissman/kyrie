@@ -1,4 +1,4 @@
-// Two lamps in a hall: the reference interpreter's semantics in one small module (doc/authoring/semantics.md). An act's
+// Two lamps in a hall: the reference interpreter's semantics in one small module (packages/kyr-lang/doc/reference/semantics.md). An act's
 // If is read as the act begins, before any of its changes (the tin lamp is not yet lit, so no five); a rule fires once
 // for each binding of its ?variables (each lamp glows); a query is a condition named; the goal is a condition.
 Module lamps "Two lamps" {

@@ -2,7 +2,7 @@
 
 This guide takes you from an empty folder to a playable region: a village with an inn and a shop, the people who
 keep them, a ruin across the water, and a situation installed in it. Everything below uses only the recommended
-vocabulary ([ontology.md](../history/architecture-2026-10/ontology.md)). The example is checked by `test/authoring-guide.test.ts`,
+vocabulary ([ontology.md](../../../../doc/history/architecture-2026-10/ontology.md)). The example is checked by `test/authoring-guide.test.ts`,
 which pulls the code blocks out of this file, installs them and plays them, so the example always works.
 
 You need three files:
@@ -99,7 +99,7 @@ packs.
 
 > **6 November 2026.** This is the shape of an adventure played *on its own*. In the shared world an adventure never
 > supplies the company: its `placed.json` leaves `company.kyr` out and imports the player's own (§"Your adventure in a
-> generated world"; the authoring trail's [page 4](trail/04-adventure-in-the-world.md)). Write nothing that names a
+> generated world"; the authoring trail's [page 4](../user-guide/introduction/adventure-in-the-world.md)). Write nothing that names a
 > member of the default `party`; bind whoever qualifies instead (M19-75).
 
 ```kyr
@@ -221,7 +221,7 @@ A creature that is not `Peaceable` meets a company that comes where it lives by 
 
 A species has its own temperament, and a monster without one takes its type's: a beast is territorial, the undead
 savage. A person can be given a temperament, and its own words, in its declaration. From *The Long Man*
-([data/adventures/the-long-man](../../data/adventures/the-long-man)):
+([data/adventures/the-long-man](../../../../data/adventures/the-long-man)):
 
 ```text
   Person wet "the Wet" at leak {
@@ -347,7 +347,7 @@ their own, `Place nowhere` or `offstage`, to park things in, and may keep it).
 ```
 
 A key that opens one lock and no other, and a bar on one side of a door, from the counting-house fixture
-([test/fixtures/counting-house](../../test/fixtures/counting-house)). A rusty key of the same kind lies in the street
+([test/fixtures/counting-house](../../../../test/fixtures/counting-house)). A rusty key of the same kind lies in the street
 and does not open the strongroom, and from the yard the bar cannot be reached:
 
 ```text
@@ -848,7 +848,7 @@ out `generation`.
 ## 8. Installing a situation
 
 A situation is a reusable conflict written over roles. *Caught Below*
-([data/situations/caught-below](../../data/situations/caught-below)) needs a company, a site, the room where someone
+([data/situations/caught-below](../../../../data/situations/caught-below)) needs a company, a site, the room where someone
 is trapped, a room with a tool, the home they left, a lookout where someone waits, and a passage that will close. The
 campaign binds each role to one of your exports. The situation then brings its own people, the fallen weight, the
 closing water and its outcomes. Its `setting` chooses the regional flavour: names, what fell, and what closes the
@@ -984,7 +984,7 @@ bin/kyrie verify ashhollow
 
 It runs, in order, compile, lint, the names other adventures give, your repeated phrases, the tests, the kept
 traces and a curious player's reach, and ends with the evidence kept apart: compiled, tests, explored, and human play
-(none recorded unless `--played "who, when, how far"` says so). The whole path is [the author's checklist](checklist.md).
+(none recorded unless `--played "who, when, how far"` says so). The whole path is [the author's checklist](../../../../doc/authoring/checklist.md).
 It says too what of the adventure none of its kept traces came to: each rule or event that says something and was
 never told, each ending never reached, milestone never achieved, and promise never made, kept or broken (a rule that
 says nothing is counted, not judged); `bin/kyrie reach <campaign.json>` says the same of a curious player's plays (the
@@ -1100,7 +1100,7 @@ The example above is a village; an adventure of your own will want more. Each co
 smallest module that uses it, under `test/fixtures/probes`, and `test/authorability-probes.test.ts` plays each one.
 They answer the findings of an author who wrote a whole adventure in Kyr (the ledger of The House That Grows, on the
 branch `house-that-grows-authoring`); the response to each finding is
-[doc/authoring/findings-response.md](../history/reviews/findings-response.md).
+[doc/authoring/findings-response.md](../../../../doc/history/reviews/findings-response.md).
 
 ### Making one thing of two
 
@@ -1229,7 +1229,7 @@ tests is bound by something before it; one asked of nothing bound is refused as 
 ### Your adventure in a generated world
 
 Every authored adventure is a province of a generated world's first country (`"province": true` in
-[data/adventures/countries.json](../../data/adventures/countries.json); Mission 18's Gate B): its way in stands a little
+[data/adventures/countries.json](../../../../data/adventures/countries.json); Mission 18's Gate B): its way in stands a little
 in from the side of the country its entry names (`side`), on the land it `covers` (or its terrain's kinds of land), with
 a road to it from the nearest town, and the folk of every town speak of it by name (`src/world/provinces.ts`). Of a
 province, `beside` and `among` are not read (Quittance's friction 25); they place only a country that lies beyond a

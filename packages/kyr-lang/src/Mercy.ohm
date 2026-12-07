@@ -1,4 +1,4 @@
-// Mercy, the third Kyr (OR-2153; doc/design/direction-2026-11-28-two-kyrs.md): what an act is, in the world and to the
+// Mercy, the third Kyr (OR-2153; packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md): what an act is, in the world and to the
 // engine, on World Kyr as World is on Effect. Its first spike is the command language (OR-2157): every command any
 // client sends (the page's perform, the terminal's step, a runner's line) is a Mercy expression, read here and printed
 // back unchanged (MercyCommands). Its names are World's own (ident); what is read is a command, the rule `command`.
@@ -21,7 +21,7 @@ Mercy <: Kyr {
   commandWithin = "/" digit+ ":" commandLabel -- row
                 | "/" commandStep -- at
   commandLabel = (~("/" digit+ ":") any)+
-  // An ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md), a prototype wired into nothing: forms of
+  // An ontology (OR-2461; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md), a prototype wired into nothing: forms of
   // declaration with typed fields, then instances of them, each read by one production that names no form. A form's
   // fields are typed by a word of the language (string, integer) or by another form; `?` makes one optional, `named`
   // asks each instance its name in words, and `ordered` keeps the instances' order as meaning.
@@ -43,7 +43,7 @@ Mercy <: Kyr {
   InstanceHead = ident ident string?
   InstanceField = ident InstanceValue
   InstanceValue = string | integer | ident
-  // Macros (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr written once
+  // Macros (OR-2461's second proving case; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr written once
   // with typed holes, used by name from World (`Use`), expanded into World declarations before the module is made.
   // A hole is typed by a word of the language (string, integer, Predicate) or names a thing (place, calling, Relation:
   // a name, checked by what it is used as once expanded); `?` makes one optional, and a part of the body in brackets

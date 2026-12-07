@@ -2,7 +2,7 @@
 
 20 November 2026. A language and platform review of Kyr, its authored corpus, its relation to Deem and Kyrie, and
 the maturity work already under way. This report turns the broader diagnosis in
-[`doc/authoring/if-fitness-and-affordances.md`](../../authoring/if-fitness-and-affordances.md), the platform maturity
+[`packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md`](../../../packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md), the platform maturity
 track, the KX authorability experiment and the November author friction reports into an implementation order.
 
 ## Executive judgment

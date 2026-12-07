@@ -1,4 +1,4 @@
-// The Atlas's aspects as an ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md, the first proving case): what
+// The Atlas's aspects as an ontology (OR-2461; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md, the first proving case): what
 // an opportunity is to the company, in words, and the colour of those that have one. The setting gives it to the
 // player (src/canon/setting-install.ts), and every client draws by it (src/presentation/emphasis.ts): TypeScript keeps
 // no table of the aspects, nor a type of them or of their tones. Meaning is the engine's (src/presentation/aspects.ts);

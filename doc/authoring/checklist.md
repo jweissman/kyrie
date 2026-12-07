@@ -52,7 +52,7 @@ Some things to know about these checks:
   time it holds (a stage of what is afoot) is a sign (GR-26; the guide's place lines).
 
 **What none of these prove**: that a player finds it, understands it, or wants to go on. Only someone playing it can
-say that (page 8 of the trail, [08-testing.md](trail/08-testing.md)).
+say that (page 8 of the trail, [08-testing.md](../../packages/kyr-lang/doc/user-guide/introduction/testing.md)).
 
 **People and scenes in files of their own** is an option, not a check. `bin/kyrie new character <id> --in <adventure>`
 (`--incidental`, `--recurring`, `--major`, `--companion` or `--antagonist`) and `bin/kyrie new scene <id> --in

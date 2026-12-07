@@ -93,7 +93,7 @@ export class KyrieCli {
     '           bin/kyrie stats [<adventure folder or id>]  (the corpus\'s counts and derived figures, or one adventure\'s',
     '                beside the corpus\'s median; counted from the compiled modules, nothing played)',
     '           bin/kyrie kyr check <file.kyr> | kyr run <file.kyr> [<act> ...]  (Kyr alone, on its reference interpreter:',
-    '                packages/kyr-lang/src/examples/door.kyr; doc/authoring/semantics.md)',
+    '                packages/kyr-lang/src/examples/door.kyr; packages/kyr-lang/doc/reference/semantics.md)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
     '           bin/kyrie test [bun test arguments] | validate',

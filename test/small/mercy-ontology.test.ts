@@ -5,12 +5,12 @@ import { MercyOntologies, type MercyOntology } from 'kyr-lang';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { Signs } from '../../src/presentation/signs';
 
-// Mercy as an ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md), its first proving case: a setting's words
-// declared as forms and their instances, not as TypeScript. The Atlas's aspects (data/rules/atlas.mercy, given by the
-// setting: src/canon/setting-install.ts) are what Emphasis draws by: the tones, words, precedence and colours it had
-// kept as TypeScript tables until 29 November, held here as they were, so that the move changed nothing (and every
-// reading of them the same: the lane's probe over every set of aspects, and the frames of the golden walk); and a
-// form's instances are checked against it at their lines.
+// Mercy as an ontology (OR-2461; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md), its first proving case: a
+// setting's words declared as forms and their instances, not as TypeScript. The Atlas's aspects
+// (data/rules/atlas.mercy, given by the setting: src/canon/setting-install.ts) are what Emphasis draws by: the tones,
+// words, precedence and colours it had kept as TypeScript tables until 29 November, held here as they were, so that the
+// move changed nothing (and every reading of them the same: the lane's probe over every set of aspects, and the frames
+// of the golden walk); and a form's instances are checked against it at their lines.
 const atlas = MercyOntologies.read(readFileSync(join(import.meta.dir, '../../data/rules/atlas.mercy'), 'utf8'));
 class Tables {
   static of(o: MercyOntology) {

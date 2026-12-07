@@ -7,7 +7,7 @@ it. Source: `data/adventures/gosses-company/rep_circuit.kyr`, `rep_errors.kyr`, 
 
 ## The frame: why the tour comes before the Command
 
-The brief was a tour *after* the command performance. The engine will not allow it: an `Ending` closes the book (`doc/authoring/guide.md`, "How the
+The brief was a tour *after* the command performance. The engine will not allow it: an `Ending` closes the book (`packages/kyr-lang/doc/manual/authoring-a-world.md`, "How the
 story ends"), and Act V has **eleven** Endings that fire on `commandDone`, with a coda over
 whichever is reached (fiasco at `chaos >= standingR + 4`). Asserting `commandDone` and waiting an hour leaves the page with no choices. (The
 Command itself, the rules that fire before the Ending, can be played, and several of the tour's rules read it: see below.) So the tour opens at

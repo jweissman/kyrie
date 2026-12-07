@@ -16,22 +16,19 @@ export interface KyrTrace { act: string; said?: string; changed: string[]; fired
 // A text read: the module, or what is wrong with it, at its line where the language knows it.
 export type KyrChecked = { module: Module; notes: string[] } | { error: string; line?: number; column?: number };
 
-// Kyr's reference interpreter (OR-2221; doc/design/direction-2026-11-28-kyr-product.md): a module, a World and an act
-// to the next World and a trace of why, standing on the language alone and knowing nothing of any host. Its semantics,
-// which a host's runtime is held to (doc/authoring/semantics.md):
-// - a module begins in the world its Initially changes make, its rules then fired to rest (KyrRest);
-// - an act is offered for each binding of its parameters to the module's entities of their types (an `entity`
-//   parameter takes any) for which its Requires holds and whose changes the world admits (no count past nothing);
-// - an act taken is its transition committed (Transitions): its On success changes, bound, made as one moment (each If
-//   read before any change), then the rules are fired to rest;
-// - the goal is reached when the module's Goal holds;
-// - a company perceives the module's observations where it stands, and learns what they teach (KyrObservations: by
-//   their senses, against a difficulty, noticed by a capability; lang5-1201), and holds the objectives whose
-//   condition holds (KyrObjectives).
-// What only a host can say is not the reference's: an act resolved by a check (Resolve) is never offered, and time,
-// dice, fighters and what is near a thing (the setting's relations) are a host's. The interpreter's only intrinsic is
-// where a thing is, `at(entity, place)`, which the language's own places and companies are written with, and the kinds
-// those make.
+// Kyr's reference interpreter (OR-2221; packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md): a module, a
+// World and an act to the next World and a trace of why, standing on the language alone and knowing nothing of any
+// host. Its semantics, which a host's runtime is held to (packages/kyr-lang/doc/reference/semantics.md): - a module
+// begins in the world its Initially changes make, its rules then fired to rest (KyrRest); - an act is offered for each
+// binding of its parameters to the module's entities of their types (an `entity` parameter takes any) for which its
+// Requires holds and whose changes the world admits (no count past nothing); - an act taken is its transition committed
+// (Transitions): its On success changes, bound, made as one moment (each If read before any change), then the rules are
+// fired to rest; - the goal is reached when the module's Goal holds; - a company perceives the module's observations
+// where it stands, and learns what they teach (KyrObservations: by their senses, against a difficulty, noticed by a
+// capability; lang5-1201), and holds the objectives whose condition holds (KyrObjectives). What only a host can say is
+// not the reference's: an act resolved by a check (Resolve) is never offered, and time, dice, fighters and what is near
+// a thing (the setting's relations) are a host's. The interpreter's only intrinsic is where a thing is, `at(entity,
+// place)`, which the language's own places and companies are written with, and the kinds those make.
 export class KyrInterpreter {
   static readonly intrinsic: Signature[] = [{ name: 'at', types: ['entity', 'place'], exclusive: true }];
   // The kinds the language's own forms make: a Place's, and a Company's.

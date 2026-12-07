@@ -1,7 +1,7 @@
 # 3. A first encounter
 
-*The authoring trail, page 3 of 9. [Start](../README.md) · previous: [How it is built](02-architecture.md) · next:
-[An adventure in the shared world](04-adventure-in-the-world.md)*
+*The authoring trail, page 3 of 9. [Start](../index.md) · previous: [How it is built](architecture.md) · next:
+[An adventure in the shared world](adventure-in-the-world.md)*
 
 We make *The Lantern Well*: a town square with a covered well, a well-keeper who will say why it is covered, a lid
 that can be lifted, and an ending. Every command below was run on `fbf38d58`; the output is quoted.
@@ -100,7 +100,7 @@ bin/kyrie verify lanternwell             # the one check before handing it in (d
 `verify` checks, in order: that it compiles, its lint, the names another adventure gives too, your repeated phrases,
 its tests, its kept traces, and a curious player's reach. It ends with the evidence kept apart: compiled, tests,
 explored, and human play, which reads `no human play recorded` unless you say otherwise (`--played`). Then it lists
-the topics, acts, observations, milestones and endings no play reached ([the author's checklist](../checklist.md);
+the topics, acts, observations, milestones and endings no play reached ([the author's checklist](../../../../../doc/authoring/checklist.md);
 `test/author-path.test.ts` shows its output).
 
 Grow the journey file (`test/fixtures/lanternwell/journey.json`) with the steps a player takes and the spec with what
@@ -108,7 +108,7 @@ must then hold. `bin/kyrie new scene|item|chapter|character <id> --in lanternwel
 `bin/kyrie play scene <id> --in lanternwell` plays it from where it stands; `bin/kyrie new scene wellhead --in
 lanternwell` wrote a scene and a spec that passed as written.
 
-Where to read on: the [guide](../guide.md) §§1–6 (places, passages, people, things, knowledge, descriptions) and
+Where to read on: the [guide](../../manual/authoring-a-world.md) §§1–6 (places, passages, people, things, knowledge, descriptions) and
 §"How the story ends".
 
-*Next: [An adventure in the shared world](04-adventure-in-the-world.md).*
+*Next: [An adventure in the shared world](adventure-in-the-world.md).*

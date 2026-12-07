@@ -37,7 +37,7 @@ Each layer imports only from those below; the import lint keeps its counted base
   goes in the script's companion `.kyr` file, never in a fenced block of Kyr inside the script.
 - **Kyr → Deem (`Make`, wanted: OR-7348).** A world statement or a script's effect phrase ("There is treasure here")
   asks a public Deem template for a thing, which enters the world as a real fact, keyed by the statement's identity
-  (doc/architecture/deem-kyr-interop.md: templates named `@…` are Kyr's to call).
+  (packages/kyr-lang/doc/design/deem-kyr-interop.md: templates named `@…` are Kyr's to call).
 - **Deem → Kyr (the rare loopback, wanted).** A very important Deem line may call into Kyr through a function given to
   its context, at bounded depth: Deem makes an institution and asks Kyr to place it.
 - **Ability Kyr ↔ scene Kyr.** A calling's abilities are Kyr; a script invokes one by its name, at its stated cost,

@@ -8,10 +8,10 @@ import { Machines } from './machines';
 import { Leftovers } from './leftovers';
 import { Twins } from './twins';
 
-// The Kyr corpus's anatomy (doc/architecture/kyr-corpus-anatomy-1201.md): every module of data/ read once by the
-// parser and handed to each cut, which keeps only its counts. Prints the cuts as JSON; --write keeps them in
-// doc/architecture/kyr-corpus-census.json, which the anatomy cites.
-//   bun scripts/kyr-corpus/census.ts [forms|idioms|machines|leftovers|twins] [--under=data/adventures] [--write]
+// The Kyr corpus's anatomy (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md): every module of data/ read
+// once by the parser and handed to each cut, which keeps only its counts. Prints the cuts as JSON; --write keeps them
+// in doc/architecture/kyr-corpus-census.json, which the anatomy cites. bun scripts/kyr-corpus/census.ts
+// [forms|idioms|machines|leftovers|twins] [--under=data/adventures] [--write]
 export class Census {
   static readonly kept = 'doc/architecture/kyr-corpus-census.json';
   readonly forms = new Forms();

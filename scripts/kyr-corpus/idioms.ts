@@ -1,10 +1,11 @@
 import type { Call, Module } from 'kyr-lang';
 import { Units, type Read, type Unit } from './units';
 
-// Idioms by structure, not keyword (doc/architecture/kyr-corpus-anatomy-1201.md, cut 3): shapes the authors build by
-// hand out of the language's small parts, each found in a unit's condition and changes as the parser made them. Each
-// is counted with the adventures and kits that use it, a first example, the lines of the declarations it is written
-// in and the clauses it costs there (a clause: one conjunct read, one change written, one declaration of its own).
+// Idioms by structure, not keyword (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md, cut 3): shapes the
+// authors build by hand out of the language's small parts, each found in a unit's condition and changes as the parser
+// made them. Each is counted with the adventures and kits that use it, a first example, the lines of the declarations
+// it is written in and the clauses it costs there (a clause: one conjunct read, one change written, one declaration of
+// its own).
 export interface Found { count: number; owners: Set<string>; examples: string[]; lines: number; clauses: number }
 export interface Where { file: string; owner: string; lineOf: Map<number, number> }
 export class Idioms {

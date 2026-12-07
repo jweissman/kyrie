@@ -4,7 +4,7 @@ This chapter grows Kyr's hello-world, a room, a key and a door, into a small sto
 nothing of Kyrie. Each piece of Kyr below is a piece of one file, packages/kyr-lang/src/examples/cell.kyr, and each run
 is that file run by the reference interpreter. test/small/kyr-tutorial holds the page to both, and
 test/small/kyr-reference holds Kyrie's runtime to the same file, both ways through it. What each construct means
-exactly is on the semantics page ([semantics.md](semantics.md)).
+exactly is on the semantics page ([semantics.md](../reference/semantics.md)).
 
 ## Where it begins: the door
 
@@ -131,6 +131,6 @@ The goal is the module's last line, `Goal free(party).`, and it is never reached
 
 ## Next
 
-- What each construct does, exactly, with its own examples: [semantics.md](semantics.md).
-- Kyr as Kyrie writes it, with time, dice, fighters and what a company perceives: [forms.md](forms.md) and
-  [guide.md](guide.md).
+- What each construct does, exactly, with its own examples: [semantics.md](../reference/semantics.md).
+- Kyr as Kyrie writes it, with time, dice, fighters and what a company perceives: [forms.md](../reference/forms.md) and
+  [guide.md](authoring-a-world.md).

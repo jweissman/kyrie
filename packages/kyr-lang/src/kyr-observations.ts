@@ -16,7 +16,7 @@ export type Noticing = 'missed' | 'told' | 'sure';
 // The reference's reading of a module's Observations (the language lane's brief, lang5-1201 item 2: the interpreter as
 // court, review-little-language-1129): which lines a company perceives where it stands, and what they teach it, ruled
 // by the language alone and held to the host's reading by a differential (test/small/observations-court). Its
-// semantics (doc/authoring/semantics.md):
+// semantics (packages/kyr-lang/doc/reference/semantics.md):
 // - a line reaches the company by its sense (`by smell`, else its aspect's: Senses), and in the dark by every sense but
 //   sight;
 // - set `against` a difficulty, it is noticed by the company's watch (keenness) against the difficulty's number

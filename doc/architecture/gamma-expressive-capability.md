@@ -692,7 +692,7 @@ It is not fluent at the language boundary:
 - a generated measure without a default still needs a hand-written fallback;
 - direct runtime generation remains a topology/commitment problem, not an ordinary `Change`.
 
-The [Deem/Kyr interop proposal](deem-kyr-interop.md) is the smallest plausible bridge: public `@` templates, expected result kinds, validation, and reuse of authored IR constructors. A route variant is a better first proof than `@village`: it is a small reference/constraint value, has no topology mutation, and exposes semantic variation immediately. Prove `generate relation`/typed choice first; defer generated place/people commitment.
+The [Deem/Kyr interop proposal](../../packages/kyr-lang/doc/design/deem-kyr-interop.md) is the smallest plausible bridge: public `@` templates, expected result kinds, validation, and reuse of authored IR constructors. A route variant is a better first proof than `@village`: it is a small reference/constraint value, has no topology mutation, and exposes semantic variation immediately. Prove `generate relation`/typed choice first; defer generated place/people commitment.
 
 ## Coordinates: already partly solved
 

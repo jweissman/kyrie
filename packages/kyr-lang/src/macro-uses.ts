@@ -5,14 +5,14 @@ import type { MacroArgument, MacroUse, VocabularyContext } from './vocabulary';
 
 type Node = ohm.Node;
 type Field = { field: string; value: unknown };
-// A macro used in World Kyr (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of
-// World declarations written once in Mercy (a Macro, given by the setting: MercyMacros), used by name with what fills
-// its holes and the id its declarations are named by:
-//   Use voice(candlewick, calling_ranger, "{?m} goes along the foot of the houses…") as qv_voice_court.
-// World names no macro: the use is read as its arguments (words, a condition, a name or a figure, by what each is
-// written as), and the setting's library says what the macro is, checks each argument against its hole and fills its
-// body, which is read by World as any declaration is. What it makes is declared where the use is written, so a name
-// it declares, a complaint about it and a rule's id in a trace (the use's own id) all name the use; a semantic record
+// A macro used in World Kyr (OR-2461's second proving case;
+// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape of World declarations written once in Mercy (a
+// Macro, given by the setting: MercyMacros), used by name with what fills its holes and the id its declarations are
+// named by: Use voice(candlewick, calling_ranger, "{?m} goes along the foot of the houses…") as qv_voice_court. World
+// names no macro: the use is read as its arguments (words, a condition, a name or a figure, by what each is written
+// as), and the setting's library says what the macro is, checks each argument against its hole and fills its body,
+// which is read by World as any declaration is. What it makes is declared where the use is written, so a name it
+// declares, a complaint about it and a rule's id in a trace (the use's own id) all name the use; a semantic record
 // (kind expansion) keeps the macro, its definition's line and what filled each hole.
 export class MacroUses {
   static readonly actions = { Use: MacroUses.parse, UseCall: MacroUses.call, UseArguments: MacroUses.args,

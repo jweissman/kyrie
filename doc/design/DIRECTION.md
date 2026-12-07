@@ -143,12 +143,12 @@ remaining weakness is the compiler's and the author's coherence, not execution. 
   machines (OR-6501). Each lift removes private relations and keeps behaviour identical.
 - **next** The scene script: prose apart from code, an adventure's specs in its adventure, a studio sketched.
   [Authoring, 1 December](direction-2026-12-01-authoring.md).
-- **next** Mercy: commands, an ontology and macros. [Mercy, 29 November](direction-2026-11-29-mercy.md).
+- **next** Mercy: commands, an ontology and macros. [Mercy, 29 November](../../packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md).
 - **held** Then, by the audit: Scene re-measured; one direct silver construction path; `kyr fmt`, a generated
   reference and `kyr explain`; an incremental author service. No new parser, no competing IR, no package rewrite in
   beta.
 - **held** Three Kyrs in medallion layers, and Kyr as a product of its own.
-  [Three Kyrs](direction-2026-11-28-two-kyrs.md), [Kyr as a product](direction-2026-11-28-kyr-product.md),
+  [Three Kyrs](../../packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md), [Kyr as a product](../../packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md),
   28 November; the earlier review, [the little language](../../packages/kyr-lang/doc/reviews/2026-11-29-the-little-language.md).
 - **held** What abilities should do, and modules giving the language its words.
   [Ability wishlist, 26 November](direction-2026-11-26-ability-wishlist.md).

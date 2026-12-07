@@ -6,11 +6,11 @@ import { KyrDeclarations as K } from '../scene-raise/kyr-declarations';
 import { RaisedPages } from '../scene-raise/raised-pages';
 import { KyrCorpus } from './corpus';
 
-// How much of each adventure the scene raiser lifts today (doc/architecture/kyr-corpus-anatomy-1201.md, cut 2): each
-// of its .kyr (its specs aside) cut into declarations as the raiser cuts them (scripts/scene-raise.ts), each raised to
-// a page's lines (the Kyr a page still keeps in place counted) or kept as Kyr in a fence, as the raiser's --speech
-// census counts it (naming nothing outside the module); and the scene scripts already written beside them.
-//   bun scripts/kyr-corpus/raised.ts [--top=20]
+// How much of each adventure the scene raiser lifts today (packages/kyr-lang/doc/reviews/2026-12-01-corpus-anatomy.md,
+// cut 2): each of its .kyr (its specs aside) cut into declarations as the raiser cuts them (scripts/scene-raise.ts),
+// each raised to a page's lines (the Kyr a page still keeps in place counted) or kept as Kyr in a fence, as the
+// raiser's --speech census counts it (naming nothing outside the module); and the scene scripts already written beside
+// them. bun scripts/kyr-corpus/raised.ts [--top=20]
 export interface Lifted {
   decls: number; raised: number; lines: number; raisedLines: number; spoken: number; scenes: number; kyrInPages: number;
 }

@@ -1,4 +1,4 @@
-// The door grown into a small story: the manual's first chapter (doc/authoring/kyr-tutorial.md). The key is under
+// The door grown into a small story: the manual's first chapter (packages/kyr-lang/doc/manual/tutorial.md). The key is under
 // the straw, and the door's hinges creak: opened dry, they are heard on the stair, and the gaoler comes before
 // anyone is out. Read and run by the reference interpreter alone (bin/kyrie kyr check, run).
 Module cell "Out of the cell" {

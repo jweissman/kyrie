@@ -1,7 +1,7 @@
 # 7. Contributing to a settlement or a city
 
-*The authoring trail, page 7 of 9. [Start](../README.md) · previous: [Canonical plants, animals, monsters, items](06-canon.md)
-· next: [Testing reachability, consequences, save and reload](08-testing.md)*
+*The authoring trail, page 7 of 9. [Start](../index.md) · previous: [Canonical plants, animals, monsters, items](canon.md)
+· next: [Testing reachability, consequences, save and reload](testing.md)*
 
 You want to add to a town that already exists (an inn's back garden, a quarrel between people who already live there)
 without making a second copy of the town. What works depends on whose town it is.
@@ -49,4 +49,4 @@ owner's working tree, 6 November), with the city of Seven Towers, B2 of Mission 
 `city:` need), is the owner's working note `/var/tmp/kyrie/m19/metropolis.md` (not in the repository). Until it is
 built, a story set in an existing authored city belongs in that adventure, by its author.
 
-*Next: [Testing reachability, consequences, save and reload](08-testing.md).*
+*Next: [Testing reachability, consequences, save and reload](testing.md).*

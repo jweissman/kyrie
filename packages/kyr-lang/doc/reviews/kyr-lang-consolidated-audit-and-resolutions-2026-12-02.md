@@ -207,7 +207,7 @@ The following items should no longer be presented as open deficiencies.
 `kyr-lang` is a workspace package with a single public entry and only `ohm-js` and Deem as dependencies. It contains
 the world and solver. `KyrInterpreter` checks and runs a one-file module without Kyrie, and the door/cell/lamp examples
 are tested. The semantics of world, act, rule, query, observation, and objective are written in
-`doc/authoring/semantics.md`. Kyrie's runtime is differentially checked against the reference over the current
+`packages/kyr-lang/doc/reference/semantics.md`. Kyrie's runtime is differentially checked against the reference over the current
 examples.
 
 Remaining work is coverage, documentation completeness, and API discipline—not existence.
@@ -1213,7 +1213,7 @@ reference interpreter.
 - [`kyr-interpreter.ts`](../../src/kyr-interpreter.ts) supplies a host-independent checker/runner.
 - [`examples/door.kyr`](../../src/examples/door.kyr), [`cell.kyr`](../../src/examples/cell.kyr), and
   [`lamps.kyr`](../../src/examples/lamps.kyr) are executable teaching programs.
-- `doc/authoring/semantics.md` and the tutorial state and test reference behavior.
+- `packages/kyr-lang/doc/reference/semantics.md` and the tutorial state and test reference behavior.
 
 The language is therefore already a product in embryo, not merely an internal parser.
 

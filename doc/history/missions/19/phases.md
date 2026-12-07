@@ -29,7 +29,7 @@ played through the interface. The owner, 7 November: "the adventuring loop isn't
 | IV. The player-facing product | Gold for the aim followed alone, the Map key lit for an aim reached by a journey; the fallen drawn fallen; forty of the owner's scene paintings matched to places by kind; the fight's telling without THAC0; Look… tells first what the story turns on, and a used-up thing's result apart; means held listed apart from skills | M19-152, M19-154, M19-121, M19-142, M19-144, M19-159 |
 | V. Identity consequential | Unchanged; talk that knows a calling deferred | M19-141 |
 | VI. Content activation | The book on the bones is there; a band named many is spoken of as many | M19-143, M19-149 |
-| VII. Human-scale authorship | doc/authoring/forms.md: the forms the anthology's authors wrote around | M19-127 |
+| VII. Human-scale authorship | packages/kyr-lang/doc/reference/forms.md: the forms the anthology's authors wrote around | M19-127 |
 | VIII. World coherence | Aims name their places by id (the order's work, the debt's inn); a journey of the player's own kept when an aim moves on | M19-151, M19-156 |
 | IX. Architectural integrity | Engine and language gaps deferred to Mission 20 with a reason each | register |
 | X. The Encyclopedia | Reached from a thing in the pack, at its entry | M19-147 |

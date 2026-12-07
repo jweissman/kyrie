@@ -1,4 +1,4 @@
-// The fantasy rules' macros (Mercy: doc/design/direction-2026-11-29-mercy.md, OR-2461), each a shape the adventures
+// The fantasy rules' macros (Mercy: packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md, OR-2461), each a shape the adventures
 // wrote again and again, written here once and used by name (`Use voice(…) as <id>.`; MercyMacros).
 //
 // A calling's voice: where the company stands, a member of that calling, awake, says what their calling sees there

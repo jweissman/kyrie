@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { KyrCommand } from 'kyr-lang';
 
-// The manual's first chapter (doc/authoring/kyr-tutorial.md; OR-2221, Kyr 0.1's fourth item): the door grown into a
-// small story, out of the cell (packages/kyr-lang/src/examples/cell.kyr). Every piece of Kyr the page shows is a piece
-// of that file, every command it gives runs as it says, and the trace it shows is the one the reference interpreter
-// writes. Kyrie's runtime is held to the same file, both ways through it, by test/small/kyr-reference.
-const page = readFileSync('doc/authoring/kyr-tutorial.md', 'utf8');
+// The manual's first chapter (packages/kyr-lang/doc/manual/tutorial.md; OR-2221, Kyr 0.1's fourth item): the door grown
+// into a small story, out of the cell (packages/kyr-lang/src/examples/cell.kyr). Every piece of Kyr the page shows is a
+// piece of that file, every command it gives runs as it says, and the trace it shows is the one the reference
+// interpreter writes. Kyrie's runtime is held to the same file, both ways through it, by test/small/kyr-reference.
+const page = readFileSync('packages/kyr-lang/doc/manual/tutorial.md', 'utf8');
 const read = (file: string) => readFileSync(`packages/kyr-lang/src/examples/${basename(file)}`, 'utf8');
 // The page's fenced blocks of one language ('' for none), each its lines between its fences.
 const blocks = (lang: string): string[] => {
