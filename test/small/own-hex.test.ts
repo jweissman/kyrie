@@ -64,7 +64,8 @@ describe('a place in the company\'s own hex, chosen on the map', () => {
     expect(MapView.way(t.screen, 'hex:0').go?.label).toMatch(/across country/);
   });
   it('in another hex, is a journey set out on', async () => {
-    const t = await start(reedlands(''));
+    // The map's own row: the map earned, as it must be to be opened (DoableJourneys; OR-7965 plans none while hidden).
+    const t = await start(reedlands(''), { earned: true });
     expect(MapView.way(t.screen, 't__barrow').go?.label).toMatch(/set out for Lacrimerecs/);
   });
 });

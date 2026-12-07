@@ -15,6 +15,7 @@ import { KnownWays, type Leg, type Tree } from './known-ways';
 import { Passages } from './passages';
 import { KnownCountry } from './known-country';
 import { Descents } from './descents';
+import { Surfaces } from './surfaces';
 
 export type { Leg } from './known-ways';
 // The way to a known place over ways the company knows: the place asked for, the room the way comes to, its legs in
@@ -228,10 +229,14 @@ export class Itineraries {
     Pick<Screen, 'destinations' | 'roads' | 'mapped'> {
     const { at, inside } = this.standing(campaign);
     if (!campaign.running || inside) { return { mapped: [] }; }
+    // While the map is hidden, the roads and the places only the map reaches are planned for nothing drawn: the menu
+    // offers neither (MenuModel.destinations, OR-1242), and route planning had been 13% of every frame (OR-7965).
+    const earned = Surfaces.has(screen, 'the_map');
     // Undrawn, the scene's journeys are all of them already (see showing).
     const all = this.drawn(screen.region) ? this.lists(campaign, { at, names, leads: this.destinations(campaign),
-      region: screen.region })
+      region: screen.region, ...earned ? {} : { roads: [] } })
       : { destinations: screen.destinations ?? [], roads: screen.roads ?? [] };
+    if (!earned) { return { ...all, mapped: [] }; }
     const listed = new Set([...all.destinations, ...all.roads, ...screen.around ?? []].map(d => d.id));
     return { ...all, mapped: this.mapped(campaign, screen.region, listed).map(d => this.named(d, names)) };
   }
