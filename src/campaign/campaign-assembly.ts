@@ -48,7 +48,7 @@ export class CampaignAssembly {
     let last = modules.findLastIndex(r => !held.has(r.id));
     for (const [i, request] of modules.entries()) {
       if (held.has(request.id) || (kept && i < made)) { continue; }
-      if (key && i === made && !kept) { countries!.keep(key, campaign!); }
+      if (key && i === made && !kept) { this.checked(campaign!); countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
       if (campaign) {
         await Costs.timed('company', () => campaign!.install({ ...request, ...party ? { chosen: party } : {} }, source,
@@ -84,6 +84,12 @@ export class CampaignAssembly {
   // Whoever watches a game begin (the reference beside the runtime, test/support/kyr-oracle): the world it began in,
   // before its rules. Unset in play.
   static begun?: (before: World) => void;
+  // A country made to be kept, checked whole as it is kept, so that every life set out into it (and this one) is
+  // checked after for what joins it alone (JoinedCheck: the same refusals; OR-7850). One that will not check alone is
+  // left to the joined whole's check, as before.
+  private static checked(country: Campaign) {
+    try { ModuleInstallations.check(country.module, country.world); } catch { /* checked whole when the last is in */ }
+  }
   // What a country holds back until the company nears it, held by where the company begins (see PendingPlacements).
   private static hold(campaign: Campaign, at: { lazy?: boolean; manifest: CampaignManifest;
     modules: BundleRequest[]; source: BundleSource; path: string }) {

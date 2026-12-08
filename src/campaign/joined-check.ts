@@ -29,6 +29,12 @@ export class JoinedCheck {
     const checked = base && (this.checked.has(base) ? base : this.bases.get(base)?.deref());
     if (checked) { this.bases.set(module, new WeakRef(checked)); }
   }
+  // Whether a module is checked (a country kept says so beside it: CountryCache).
+  static held(module: Module): boolean { return this.checked.has(module); }
+  // A module restored from one kept checked by this engine (a country kept on disk, its key the tree's content: what
+  // was checked is what it declares), checked: what joins it after is checked for what it adds (OR-7850: a life set out
+  // into a country kept had had the whole world checked again, 0.15 s).
+  static vouched(module: Module): Module { this.checked.add(module); return module; }
   // A copy of a module checked (a campaign forked) is checked: what is checked is what it declares.
   static copied(from: Module, to: Module): Module { if (this.checked.has(from)) { this.checked.add(to); } return to; }
   // index: the module's entities by id, kept with them as they were joined (KeyedList), each id once.
@@ -51,16 +57,39 @@ export class JoinedCheck {
     CheckedActions.settled(m.actions); CheckedActions.settled(m.rules ?? []);
     CheckedActions.settled(m.observations ?? []);
   }
-  // What each list of the module adds to the one checked: undefined where the one checked is not where it begins.
+  // What each list of the module adds to the one checked: undefined where the one checked is not kept in it.
   private static since(module: Module, base: Module): Partial<Record<Listed, unknown[]>> | undefined {
     const out: Partial<Record<Listed, unknown[]>> = {};
     for (const list of this.lists) {
-      const was = (base[list] ?? []) as unknown[], now = (module[list] ?? []) as unknown[];
-      if (now.length < was.length) { return undefined; }
-      for (let i = 0; i < was.length; i++) { if (was[i] !== now[i]) { return undefined; } }
-      out[list] = now.slice(was.length);
+      const added = list === 'entities' ? this.entities(base.entities, module.entities)
+        : this.among((base[list] ?? []) as unknown[], (module[list] ?? []) as unknown[]);
+      if (!added) { return undefined; }
+      out[list] = added;
     }
     return out;
+  }
+  // What a list holds beside the one checked, where that one is kept in it, in its order: what joined, at its end or
+  // set among it (a part's declarations beside its host's: ModuleExtension, CompanyFirst; who comes into a country
+  // kept had had the whole world checked again, OR-7850).
+  private static among(was: readonly unknown[], now: readonly unknown[]): unknown[] | undefined {
+    if (now.length < was.length) { return undefined; }
+    let i = 0;
+    while (i < was.length && was[i] === now[i]) { i++; }
+    if (i === was.length) { return now.slice(i); }
+    const added: unknown[] = [];
+    for (let j = i; j < now.length; j++) {
+      if (i < was.length && now[j] === was[i]) { i++; } else { added.push(now[j]); }
+    }
+    return i === was.length ? added : undefined;
+  }
+  // The entities, so; and one given again under its id, as what it is (a host's entity a part writes over), with
+  // what is added: undefined where one is gone, or given again as something else.
+  private static entities(was: Module['entities'], now: Module['entities']): unknown[] | undefined {
+    const added = this.among(was, now);
+    if (added) { return added; }
+    const kept = new Set(now), had = new Set(was), byId = new Map(now.map(e => [e.id, e]));
+    if (was.some(e => !kept.has(e) && byId.get(e.id)?.type !== e.type)) { return undefined; }
+    return now.filter(e => !had.has(e));
   }
   private static joinedOnly(module: Module, base: Module, added: Partial<Record<Listed, unknown[]>>,
     { world, index }: { world: World; index: ReadonlyMap<string, Entity> }) {

@@ -1,5 +1,6 @@
 import { TextHash } from 'kyr-lang';
 import { Campaign, type CampaignSave } from './campaign';
+import { JoinedCheck } from './joined-check';
 import type { BundleRequest, CampaignManifest } from './module-bundle';
 import { PendingPlacements, type PendingPlacement } from './pending-placements';
 
@@ -57,18 +58,20 @@ export class CountryCache {
     const text = this.store && await this.store.read(this.file(key)).catch(() => undefined);
     if (!text) { return undefined; }
     try {
-      const kept = JSON.parse(text) as { key: string; save: CampaignSave };
+      const kept = JSON.parse(text) as { key: string; save: CampaignSave; checked?: boolean };
       if (kept.key !== key) { return undefined; }
       const campaign = Campaign.restore(kept.save, { owned: true, trusted: true, settled: true });
+      if (kept.checked) { JoinedCheck.vouched(campaign.module); }
       this.kept.set(key, campaign);
       return campaign;
     } catch { return undefined; }
   }
-  // The country as it stands, kept (a copy: the one given goes on to be the life's); written to the store too.
+  // The country as it stands, kept (a copy: the one given goes on to be the life's); written to the store too, and
+  // whether it was checked whole (JoinedCheck), so that the life restored from it is checked for what joins it.
   keep(key: string, campaign: Campaign): void {
     this.kept.set(key, campaign.copy());
     if (this.store?.write) {
-      const text = JSON.stringify({ key, save: campaign.save(true) });
+      const text = JSON.stringify({ key, save: campaign.save(true), checked: JoinedCheck.held(campaign.module) });
       this.writing.push(this.store.write(this.file(key), text).catch(() => undefined));
     }
     for (const oldest of this.kept.keys()) {
