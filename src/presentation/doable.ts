@@ -1,3 +1,4 @@
+import { ItemUses } from './item-uses';
 import { ChoiceList, type Choice } from './choice-list';
 import type { Act, Screen } from './screen-types';
 import { Attending } from './attending';
@@ -130,7 +131,7 @@ export class Doable {
     this.whose(screen, glance, parents);
     const commands = new Map([...tree.values()].flatMap(c => c.command ? [[c.command, c] as const] : []).reverse());
     const at = { tree, parents, acts, glance, legal: this.legal(glance, tree), commands,
-      packed: this.packed(screen, built) };
+      packed: this.packed(screen, built), screen };
     const led = new Set((glance.offer?.primary ?? []).map(o => o.choice));
     // Not a talk with someone who has nothing to be said to them but goodbye, in the rest: they are there, not someone
     // to talk to (Attending.place, the owner, 9 November), where the offer had still offered it and the runner drawn
@@ -150,7 +151,7 @@ export class Doable {
       .filter(a => !had.has(a.choice) && !(a.command && had.has(a.command)) && parents.has(a.choice))
       .map(a => ({ ...a, lens: lens as Lens })));
     const own = listed.map(o => this.inPack(this.row(o.choice, this.worded(o, commands), { ...at,
-      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at.packed));
+      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at));
     const offered = this.once(this.holders([...own, ...[...new Map(held.map(a => [a.choice, a])).values()]
       .map(a => this.row(a.choice, a.label, { ...at, lens: a.lens, led: false, command: a.command })),
       ...this.ledFor(glance, at, had)], at));
@@ -246,9 +247,11 @@ export class Doable {
   // put in, taken in hand), whose command the pack has under that thing; never one the four lead with, nor a spell
   // prepared (gear to the offer, but a member's, not the pack's: CL-38's rows had gone with them).
   private static readonly packing = /^(put_item|put_in|transfer_item|equip_item)\(/;
-  private static inPack(r: Row, o: { type: string }, packed?: Map<string, string>): Row {
-    return o.type === 'other' && !r.led && !!r.does && this.packing.test(r.does) && !!packed?.has(r.does)
-      ? { ...r, pack: true } : r;
+  // And a light by day, nowhere near the dark (ItemUses.unlit, the lead's call of 10 December): the pack's, under its
+  // torch, never the place's, for every client alike (the page's question keeps it off the place's pages).
+  private static inPack(r: Row, o: { type: string }, at: { packed?: Map<string, string>; screen: Screen }): Row {
+    const gear = o.type === 'other' && this.packing.test(r.does ?? ''), unlit = ItemUses.unlit(r.does, at.screen);
+    return !r.led && !!r.does && (gear || unlit) && !!at.packed?.has(r.does) ? { ...r, pack: true } : r;
   }
   // A row's words: the offer's, but one question standing for those it folds is said by the scene's words for it
   // ("Ask Kynes for news"), never by the one it asks now (CL-67).

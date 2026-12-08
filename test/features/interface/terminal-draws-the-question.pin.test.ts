@@ -95,8 +95,10 @@ describe('the page and the terminal draw one question', () => {
     const question = QuestionAsked.settle(t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const place = question.place!, o = Terminal.foreground(t.session, leaf.glance, screen, { question });
     expect(place.page.at).toBe(1);
+    // Since OR-8098 a page holds four rows at most and turns by kind, so it carries its own kinds' headings (one, or
+    // the kind it began inside of again: PlaceQuestion.within), not every kind's.
     const engine = PlaceQuestion.headings(place);
-    expect(engine.length).toBeGreaterThan(1);
+    expect(engine.length).toBeGreaterThan(0);
     expect((o.headings ?? []).map(h => [h.label, o.first[h.at]?.id])).toEqual(engine.map(h => [h.label, h.before]));
     expect(engine.map(h => h.label)).toEqual((place.groups ?? []).map(g => g.label)
       .filter(l => engine.some(h => h.label === l)));
