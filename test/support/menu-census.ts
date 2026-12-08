@@ -4,6 +4,11 @@ import type { Frame } from '../../src/creation/protocol';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { Operator } from 'kyr-lang';
+import { Crossing } from '../../src/campaign/crossing';
+import { HexBoundary } from '../../src/hex-boundary';
+import { PlayerView } from '../../src/presentation/player-view';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { WorldStage } from '../../web/reader/stage/world-stage';
@@ -101,5 +106,37 @@ export class MenuCensus {
     const of = [a.subject, /^(.+?)[#/]/.exec(a.choice)?.[1]].filter((x): x is string => !!x);
     return of.some(x => ids.has(x) || ids.has(`${x}#talk`) || ids.has(`${x}#look`)
       || [...ids].some(id => id.startsWith(`${x}/`)));
+  }
+  // Each act the place's one menu offers, on any page of its question, that would put the company in another hex than
+  // the one it stands in when chosen (OR-652, the owner's crossing: one act in a fresh life's first town had carried
+  // the company to a site more than a hex off, the map never opened): a way gone by whose destination is another hex
+  // (Crossing.whither), an act whose own changes put it there (Crossing.carried), or a journey set out on to a place in
+  // another hex (travel:). The map's own rows (view:map, an aim's way that leads to the map) and the session's
+  // (focus:) are the map's and the page's, never a crossing.
+  static crossing(campaign: Campaign, frame: Frame): string[] {
+    const first = frame.question?.place, actor = campaign.playerActor, here = actor && campaign.world.one('at', actor);
+    if (!first || !here) { return []; }
+    const rows = Array.from({ length: first.page.of }, (_, n) =>
+      MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat();
+    const acts = new Map(PlayerView.choices(campaign).map(r => [r.choice.id, r.action]));
+    return [...new Set(rows.flatMap(r => {
+      const c = r.command, to = c && !/^(focus|view):/.test(c) ? MenuCensus.whither(campaign, c, acts) : undefined;
+      return to && HexBoundary.crosses(campaign.module, here, to) ? [`${c} (${r.label}) to ${to}`] : [];
+    }))];
+  }
+  // The acts the world holds open here that would cross (the ways into the next hexes, which the map alone goes by):
+  // what the menu keeps off itself, counted so that the census is seen to have met them.
+  static across(campaign: Campaign): string[] {
+    const actor = campaign.playerActor, here = actor && campaign.world.one('at', actor);
+    const acts = new Map(PlayerView.choices(campaign).map(r => [r.choice.id, r.action]));
+    return here ? [...acts.keys()].filter(c => {
+      const to = MenuCensus.whither(campaign, c, acts);
+      return !!to && HexBoundary.crosses(campaign.module, here, to);
+    }) : [];
+  }
+  // Where a command would put the company: a journey's end, a way's destination, or where its own changes put it.
+  private static whither(campaign: Campaign, c: string, acts: Map<string, Operator>): string | undefined {
+    const op = acts.get(c), at = { module: campaign.module, world: campaign.world, playerActor: campaign.playerActor };
+    return /^travel:(.+)$/.exec(c)?.[1] ?? (op && (Crossing.whither(op) ?? Crossing.carried(at, op)?.to));
   }
 }

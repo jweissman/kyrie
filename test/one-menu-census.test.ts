@@ -17,8 +17,13 @@ import { ContinuityCensus } from '../scripts/continuity-census';
 // of them promoted. And nothing earned on the rail where nothing is earned (OR-1491; the diamond, the compass and the
 // book are the character's own from the start, OR-1880; the mage, a scholar, has the journal), and every
 // act the lenses would have given within reach of the one menu (MenuCensus.unreached), and every row's words naming
-// what it is done to, none empty or ending unfinished (MenuCensus.unnamed, OR-8081). The census is printed,
+// what it is done to, none empty or ending unfinished (MenuCensus.unnamed, OR-8081); and no act the menu offers, on
+// any of its pages, leaves the hex the company stands in, the map's own rows apart (MenuCensus.crossing: OR-652, the
+// owner's crossing). The census is printed,
 // for the commit to quote.
+// What the walks met of the hex's edge (OR-652): the acts across it the world held open, by walk, and any the menu
+// offered (MenuCensus.crossing), read after every walk.
+const met = new Map<string, number>(), crossings: string[] = [];
 describe('every resting page of the census walks', () => {
   for (const w of ContinuityCensus.walks) {
     it(`${w.name}: one menu, the engine's rows, four promoted at most, no rail, the lenses' acts reached`, async () => {
@@ -26,6 +31,7 @@ describe('every resting page of the census walks', () => {
       const s = journey.session, r = new Runner(s), honest = new HonestPlayer(s), wrong: string[] = [];
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
       const pages: Counted[] = [], paged: { of: number; top: number }[] = [];
+      let across = 0;
       for (const [turn, line] of turns.entries()) {
         if (w.lines) { await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
@@ -39,10 +45,13 @@ describe('every resting page of the census walks', () => {
         const place = frame.question?.place;
         if (place) { paged.push({ of: place.page.of, top: place.page.top ?? place.page.of }); }
         const lost = MenuCensus.unreached(frame), unnamed = MenuCensus.unnamed(frame);
+        const crossed = MenuCensus.crossing(s.campaign, frame);
+        across += MenuCensus.across(s.campaign).length;
         const why = [c.menus !== 1 ? `${c.menus} menus (${c.holders.join(' ')})` : '',
           c.promoted > 4 ? `${c.promoted} promoted` : '', c.sources.opener ? `${c.sources.opener} rows of the page's own` : '',
           c.rail && !screen.surfaces?.length ? 'a rail, nothing earned' : '', lost.length ? `out of reach: ${lost.join('; ')}` : '',
           unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : ''].filter(Boolean);
+        crossings.push(...crossed.map(x => `${w.name} t${turn} ${screen.place.id}: ${x}`));
         if (why.length) { wrong.push(`t${turn} ${screen.place.id}: ${why.join(', ')}`); }
       }
       const sum = (f: (c: Counted) => number) => pages.reduce((n, c) => n + f(c), 0);
@@ -58,7 +67,17 @@ describe('every resting page of the census walks', () => {
       // Before OR-1495, Something else… turned through every page: on average 10.2, 6.9 and 8.8, and as many as 16.
       // Since OR-7989, two pages at every place, the four and the one flat page after them (warrior, mage, gold: 2.0).
       expect(Math.max(0, ...paged.map(p => p.top))).toBeLessThanOrEqual(3);
+      console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
+      met.set(w.name, across);
       expect(wrong).toEqual([]);
     }, 900000);
   }
+  // The owner's crossing (OR-652: one act in a fresh life's first town had carried the company to a site more than a
+  // hex off, the map never opened): on every walk the world holds ways into the next hexes open, and the menu offers
+  // none of them, nor any act whose own changes cross, nor a journey whose end does; only the map goes across.
+  it('offers no act that leaves the hex while the map is shut, on every walk', () => {
+    expect([...met.keys()]).toEqual(ContinuityCensus.walks.map(w => w.name));
+    expect([...met.values()].every(n => n > 0)).toBe(true);
+    expect(crossings).toEqual([]);
+  });
 });
