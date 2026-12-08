@@ -28,7 +28,8 @@ export interface Banded {
 // bands under and about a town as well (towns: NoviceCountry.read); those within reach minutes (the first hour's);
 // fought by the game's tactics to the end (stand, the default), or carefully, running when it goes badly
 // (NoviceFights' careful).
-export interface Reckoned { who?: 'alone' | 'hired'; towns?: boolean; reach?: number; policy?: Policy }
+// only: the bands to fight, by id (all in reach where none are named).
+export interface Reckoned { who?: 'alone' | 'hired'; towns?: boolean; reach?: number; policy?: Policy; only?: string[] }
 export class FirstHourBands {
   // The first hour's reach: the bands within this many minutes of where a new life begins (the big ruin's barrow, the
   // first ruin's keeper, the raiders' ring-fort, Redkeep, the Numbered House), the nearest first.
@@ -37,13 +38,14 @@ export class FirstHourBands {
   // route's company, whole: the one who plays and the first town's hire (the cheapest: Carlin on the warrior's walk,
   // Gesk in Gatesend's guest-hall on the weir's).
   static bands(begun: Campaign, trials: number, how: Reckoned = {}): Banded[] {
-    const { who = 'hired', towns = false, reach = this.reach, policy = 'stand' } = how;
+    const { who = 'hired', towns = false, reach = this.reach, policy = 'stand', only } = how;
     const country = NoviceCountry.read(begun, 'iscoed', towns), creatures = begun.readout.creatures;
     const hired = who === 'hired' ? country.hire?.members ?? [] : [];
     const ids = [...new Set([...begun.readout.partyIds, ...hired])];
     const company = ids.map(id => creatures.find(c => c.id === id))
       .filter((c): c is Creature => !!c).map(c => FirstHourBands.whole(c));
-    const near = [...country.bands].filter(b => b.minutes <= reach).sort((a, b) => a.minutes - b.minutes);
+    const near = [...country.bands].filter(b => b.minutes <= reach && (!only || only.includes(b.id)))
+      .sort((a, b) => a.minutes - b.minutes);
     return near.flatMap(b => this.band(begun, b, company, { trials, policy }));
   }
   // The bands of one place and what lies within it (a dungeon, by its places' prefix: region__s1_ud_), each the group

@@ -184,8 +184,11 @@ describe('The Third Night: the other roads to the verdict', () => {
     expect(g.holds('boatArranged', 'party')).toBe(false);
   }, 240000);
 
+  // Each on a seed where its road is reached (since initiative is rolled once a fight, 8 December: on 'wray' the lone
+  // warrior's night ended by the fire, as on three seeds in six before and after, and the seasoned company lost the
+  // counting-house, which it wins on eight seeds in ten; 'wray-2' and 'wray-1' reach each road on main and here alike).
   it('joining Kit\'s fire: alone, the company is beaten in the counting-house and is in the cellar when its mother goes', async () => {
-    const g = await Wrayford.start(build('warrior'));
+    const g = await Wrayford.start(build('warrior'), 'wray-2');
     await g.fixture('join', 'day1', 'night2', 'fight');
     expect(g.holds('fireFought', 'wray')).toBe(true);
     expect(g.holds('countingBurned', 'wray')).toBe(false);
@@ -197,7 +200,7 @@ describe('The Third Night: the other roads to the verdict', () => {
   }, 240000);
 
   it('joining Kit\'s fire with a seasoned company of strangers: Gault and his riders beaten, and the counting-house burns', async () => {
-    const g = await Wrayford.start(build('seasoned'));
+    const g = await Wrayford.start(build('seasoned'), 'wray-1');
     await g.fixture('join', 'day1', 'night2', 'fight');
     expect(g.holds('countingBurned', 'wray')).toBe(true);
     // The day-book that proved who burned the toll-house burns with it.

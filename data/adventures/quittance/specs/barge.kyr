@@ -69,7 +69,9 @@ Module quittance_barge_specs "The Scuttled Barge: the Mere Wharf" {
     Play "^Attack".
   }
 
-  Spec caught_fought_won_sons "caught, and fought, and won: the sons fall, and Skell is a man without a crew" seed a with warrior, dwarf warrior, thief {
+  // On seed p: of nine seeds that reach the fight it is won on two before initiative was rolled once a fight and three
+  // after (8 December); a, one of the two before, is now lost, p won on both.
+  Spec caught_fought_won_sons "caught, and fought, and won: the sons fall, and Skell is a man without a crew" seed p with warrior, dwarf warrior, thief {
     Play honest.
     Play caught, "^Attack".
     Expect told "The fight is won".

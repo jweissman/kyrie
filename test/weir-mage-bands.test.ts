@@ -17,13 +17,19 @@ import { FirstHourBands, type Banded } from '../scripts/first-hour-bands';
 const trials = 10, kills = (b: Banded) => b.fell * 10 >= b.trials * 3;
 const warned = (b: Banded) => b.meeting !== 'at once' || b.signed || b.heard;
 describe('the weir life\'s mage against every band of her first hour', () => {
-  let alone: Banded[] = [], hired: Banded[] = [];
+  let alone: Banded[] = [], hired: Banded[] = [], easy: Banded[] = [];
   beforeAll(async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']));
     const c = journey.session.campaign, ilse = c.readout.creatures.find(x => x.id === c.readout.partyIds[0])!;
     expect([ilse.raceId, ilse.classId, ilse.base.maxHp, !!ilse.traits?.includes('diviner')]).toEqual(['elf', 'mage', 4, true]);
     alone = FirstHourBands.bands(c, trials, { who: 'alone', towns: true });
     hired = FirstHourBands.bands(c, trials, { towns: true });
+    // What the reckoning calls fair or slight, fought over forty trials, not ten: a badger alone sits on the lines a
+    // fair word turns on (won about 88 in 100, her life lost about one in ten, the reckoning's 192 fights unsettled),
+    // and ten trials read it as low as seven won once initiative came to be rolled once a fight (OR-8025's design).
+    const said = (xs: Banded[]) => xs.filter(b => b.said === 'fair' || b.said === 'slight').map(b => b.band);
+    easy = [...FirstHourBands.bands(c, 40, { who: 'alone', towns: true, only: said(alone) }),
+      ...FirstHourBands.bands(c, 40, { towns: true, only: said(hired) })];
   }, 600000);
 
   it('reckons the undertown, the road and the howe, alike alone and with Gesk', () => {
@@ -45,7 +51,6 @@ describe('the weir life\'s mage against every band of her first hour', () => {
     // Ten, where there had been more than ten: a fight whose reckoned fights felled her is at least hard now, and
     // asked (OR-322), and at four hit points many can. Read 24 November: the rats under the corn-store and in the
     // cellar, the bats twice, the blasting charge twice, a badger, two rabbits and a monkey.
-    const easy = [...alone, ...hired].filter(b => b.said === 'fair' || b.said === 'slight');
     expect(easy.length).toBeGreaterThanOrEqual(10);
     expect(easy.filter(b => b.mortal)).toEqual([]);
     expect(easy.filter(b => b.won * 10 < b.trials * 8).map(b => b.name)).toEqual([]);
