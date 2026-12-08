@@ -90,6 +90,7 @@ export * from './scene-map';
 export * from './scene-prose';
 export * from './scene-options';
 export * from './scene-glossary';
+export * from './kept-lowerings';
 export * from './persona-script';
 export * from './persona-binding';
 export * from './party-names';

@@ -12,8 +12,9 @@ import { TextHash } from './text-hash';
 // about 0.25 to 2 s an adventure (most of it the scene grammar's match), and every reader of the scripts had paid it
 // again (the whole lint's every module and its scene lint each, a bundle's load, the raise). Kept by what makes it:
 // each script's file and words, the phrases it is read through, and the encyclopedia's names its links resolve
-// against. A lowering that fails is never kept. Each reader is given its own copy of the arrays, and each lowered
-// module's lines are given SceneMap again, so that what is said of its Kyr is said at the script's line.
+// against, and the edition of the language that lowered it. A lowering that fails is never kept. Each reader is given
+// its own copy of the arrays, and each lowered module's lines are given SceneMap again, so that what is said of its Kyr
+// is said at the script's line.
 export class KeptLowerings {
   private static readonly kept = Caches.make<string, SceneLowered>({ name: 'scene lowerings', layer: 'kyr',
     scope: 'process', weigh: KeptLowerings.weight });
@@ -32,7 +33,11 @@ export class KeptLowerings {
   }
   private static key(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): string {
     const written = TextHash.of(texts.map(t => `${t.file}\u0000${t.text}`).join('\u0001'));
-    return `\u0003scene:${written}:${phrases.key}:${links ? TextHash.of(JSON.stringify([...links])) : ''}`;
+    // And the edition of the language that lowered it (ParseStorage.edition): a change to the dialect's code lowers
+    // every script afresh, never handed a module the old code made (the dialect's slices changed what a script
+    // lowers to).
+    return `\u0003scene:${ParseCache.store?.edition ?? ''}:${written}:${phrases.key}:`
+      + `${links ? TextHash.of(JSON.stringify([...links])) : ''}`;
   }
   private static mapped(kept: SceneLowered, texts: readonly SceneText[]): void {
     kept.modules.forEach((m, i) => { SceneMap.keep(m.kyr, m.file, m.map, texts[i]?.text ?? ''); });

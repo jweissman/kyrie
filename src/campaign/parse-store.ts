@@ -13,6 +13,8 @@ import type { Module, ParseStorage } from 'kyr-lang';
 // build's stamp, so that each deploy reads afresh (AX-09).
 export class ParseStore implements ParseStorage {
   private constructor(private readonly dir: string, private readonly version: string) {}
+  // The language's edition: the hash of its sources (ParseStorage.edition).
+  get edition(): string { return this.version; }
   // Written out as it is given and read back afresh: what it gives is the reader's own (see ParseCache.store).
   readonly copies = true;
   // And what a module's own files are compiled by, kept beside their parses (see CompiledModules).

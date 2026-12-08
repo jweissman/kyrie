@@ -11,6 +11,8 @@ import { BuildStamp } from '../../src/session/build-stamp';
 // a country left behind before the rules every game reads (three countries begun had kept 372 parses, 33 MB, all
 // read in at every start: the owner's iPad, 11 November). It is a cache: nothing kept here is a game.
 export class ParseKeep implements ParseStorage {
+  // The edition that reads it: the build's stamp (ParseStorage.edition).
+  readonly edition = BuildStamp.current;
   static readonly database = 'kyrie-parse';
   static readonly most = 240;
   private static readonly touchedKey = '\u0001touched';
