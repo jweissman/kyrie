@@ -15,7 +15,8 @@ export type NoteKind = 'matter' | 'person' | 'place' | 'word' | 'done';
 // What a row of a note's page does: follow the matter (its command, as the act is taken), see its place on the map,
 // or go back to the notes' cards.
 export type NoteAct = { kind: 'follow'; command: string } | { kind: 'chart'; place: string } | { kind: 'back' };
-export interface NoteRow { id: string; label: string; act: NoteAct; shut?: true; chosen?: true }
+// aside: said quietly beside it (how far the aim followed has come: AimProgress, "5 of 20", OR-8040).
+export interface NoteRow { id: string; label: string; act: NoteAct; shut?: true; chosen?: true; aside?: string }
 export interface NoteFact { text: string; how?: string }
 // A note: its page's heading, the word it stands under (its card's kicker and its page's running head), the card's
 // line, what is known of it (each with how), the parts of a matter, and what can be done with it.
@@ -70,7 +71,7 @@ export class Notebook {
     const rest = this.rest(a.text, title), place = a.places?.map(id => screen.map.find(p => p.id === id))
       .find(p => !!p);
     const follow: NoteRow[] = a.followed ? [{ id: `notes:follow:${a.id}`, label: `Following ${short}`,
-      act: { kind: 'follow', command: '' }, shut: true, chosen: true }]
+      act: { kind: 'follow', command: '' }, shut: true, chosen: true, ...a.progress ? { aside: a.progress } : {} }]
       : a.follow ? [{ id: `notes:follow:${a.id}`, label: `Follow ${short}`, act: { kind: 'follow', command: a.follow } }]
         : [];
     const map: NoteRow[] = place && Surfaces.has(screen, 'the_map')

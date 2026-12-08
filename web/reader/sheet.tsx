@@ -105,7 +105,8 @@ export class Sheet {
     return <ChoiceRow.Button className={act.kind === 'follow' ? 'follow' : act.kind === 'chart' ? 'on-map' : 'note-back'}
       data={{ action: act.kind === 'back' ? 'note-back' : act.kind, ...act.kind === 'chart' ? { id: act.place } : {} }}
       {...act.kind === 'follow' && act.command ? { act: act.command } : {}} shut={!!row.shut}
-      plain={row.chosen ? 'chosen' : 'neutral'} label={Typography.curl(row.label)} onClick={go} />;
+      plain={row.chosen ? 'chosen' : 'neutral'} label={Typography.curl(row.label)}
+      {...row.aside ? { aside: row.aside } : {}} onClick={go} />;
   }
   // The book's own rows, on its notes or, with no journal, on the company's one page (CompanyGoals): a save file, and
   // the game paused (OR-300): Options, its settings and Return to title, where this game stays kept for Continue and a
