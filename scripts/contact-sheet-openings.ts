@@ -66,7 +66,8 @@ export class SheetOpenings {
     ['flint', 'The last match: Wenna\'s whisper and her flint, and Morrow\'s threat through the grate'],
     ['straw', 'The straw felt through: the rope the last prisoner plaited'],
     ['talk', 'Turned to Wenna: the nail at your eye'],
-    ['rope', 'The rope thrown at Wenna\'s feet: she is won, and joins'],
+    ['rope', 'The rope thrown at Wenna\'s feet: she is won, and joins; the grate shut, its rusted bar to wrench'],
+    ['grate', 'The rusted bar wrenched out (a roll of brawn, Wenna\'s nail to lever it): the way up open'],
     ['cellar', 'Up the rope to the wheel-race cellar: the rats on the race-edge']] };
   static walkOubliette(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.oubliette); }
   private readonly began = performance.now();
@@ -85,6 +86,13 @@ export class SheetOpenings {
     }
     await page.close();
   }
+  // The grate's bar pulled until it comes out (OR-8092): a roll of brawn each pull, a failure rung and pulled again.
+  private async grate(): Promise<void> {
+    for (let n = 0; n < 8; n++) {
+      if (await this.page.locator('[data-choice]', { hasText: 'To the wheel-race cellar' }).count()) { return; }
+      await this.d.choose('Wrench out the rusted bar');
+    }
+  }
   private logged(said: string) {
     console.log(`  ${this.at.opening.id} ${this.at.size} ${said}: ${Math.round(performance.now() - this.began)} ms from Begin`);
   }
@@ -98,6 +106,7 @@ export class SheetOpenings {
       case 'second': return d.choose('Strike the second match');
       case 'flint': return d.choose('Strike the last match');
       case 'straw': return d.choose('Feel through the straw');
+      case 'grate': return this.grate();
       case 'rope': return d.choose('Throw the straw rope');
       case 'cellar': return d.choose('To the wheel-race cellar');
       case 'strand': return d.go('region__s1_green');
