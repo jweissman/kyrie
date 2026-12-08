@@ -54,6 +54,22 @@ export class AsMeant {
     if (!way) { return []; }
     const traps = c.world.relatedTo('on', way).map(x => x.args[0]!);
     const members = c.world.relatedTo('memberOf', 'party').map(x => x.args[0]!);
-    return traps.flatMap(t => members.map(m => [`risk(${t},${m})`]));
+    return [...traps.flatMap(t => members.map(m => [`risk(${t},${m})`])), ...AsMeant.quartered(r, act)];
+  }
+  // A way that opens off a quarter's heart now, where it had opened off the place the company stands in (ways follow
+  // topology, OR-8098: the drove pens off the home fields, not the landing): the way to the heart first, as a player
+  // walking it would take it; and a way out that now comes out at the heart, to there.
+  private static quartered(r: Runner, act: string): string[][] {
+    const w = r.session.campaign.world, [, p, to] = /^go\(([^,]+),([^)]+)\)$/.exec(act) ?? [];
+    const here = w.one('at', 'party'), hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
+    const sides = w.related('connects').filter(x => x.args[0] === p).map(x => x.args[1]!);
+    if (!p || !here || !sides.length) { return []; }
+    if (sides.includes(here) && !sides.includes(to!)) {
+      const out = sides.find(x => x !== here && hearts.has(x));
+      return out ? [[`go(${p},${out})`]] : [];
+    }
+    const near = sides.find(x => x !== to && hearts.has(x));
+    const step = near && w.related('connects').find(x => x.args[1] === here && x.args[2] === near);
+    return step ? [[`go(${step.args[0]},${near})`, act]] : [];
   }
 }

@@ -34,6 +34,11 @@ Feature: Acts offered in a scene
     In: a town's ways follow its quarters
     Test: opens each place of another quarter off that quarter's heart, and makes the market its street
 
+  Scenario: A scenario's place in a town opens off its quarter's heart, bound once the country is written (OR-8150)
+    Spec: test/small/quarter-imports.test.ts
+    In: a scenario's quarter import
+    Test: is bound to the heart of the quarter the country wrote, else to the green, and the heart exported
+
   Scenario: Every place of the first town is reached by the ways its pages offer, on s0, iscoed and a1 (OR-8098)
     Spec: test/one-menu-census.test.ts
     In: every place of the first town is reached by the ways its pages offer

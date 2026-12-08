@@ -3,6 +3,7 @@ Module players "The players on the green" {
   Entity party: group "Your company".
   Place town "The town" is settlement.
   Place green "The green" is room.
+  Place edge "The edge of town" is room.
   Entity keeper: group "Whoever keeps travellers".
   Entity priest: group "Whoever keeps the god".
   Entity trader: group "Whoever sells".
@@ -87,7 +88,7 @@ Module players "The players on the green" {
 
   // ── Lem, at the lime-kiln ───────────────────────────────────────────────────────────────────────────────────────
   Place kiln "the old lime-kiln on the common" is room within town at 2, 2.
-  Passage common_path "the path across the common" is path between green and kiln taking 20 minutes hidden until lem_where.
+  Passage common_path "the path across the common" is path between edge and kiln taking 20 minutes hidden until lem_where.
   Observe kiln_scene at kiln when true "A squat old kiln of blackened stone at the end of the common, with a hawthorn growing out of its top. The fire-hole is big enough to sit in out of the wind.".
   Person lem "Lem Coyle" at kiln {
     Role "the players' chain-man, sitting in the kiln's fire-hole". Ancestry human. Peaceable. Pronouns he. Manner grim.

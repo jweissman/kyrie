@@ -3,8 +3,8 @@
   "source": "situation.kyr",
   "rules": ["world"],
   "globals": ["party"],
-  "imports": ["party", "town", "green", "keeper", "priest", "trader"],
-  "roles": {
+  "imports": ["party", "town", "green", "keeper", "priest", "trader", "edge"],
+  "roles": { "edge": {"type": "place"},
     "party": { "type": "group" },
     "town": { "type": "place" },
     "green": { "type": "place" },

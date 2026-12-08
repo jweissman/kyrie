@@ -11,7 +11,8 @@
     {
       "id": "players",
       "bundle": "../goings-on/players/module.json",
-      "imports": { "party": "@party", "town": "@town", "green": "@town.green", "keeper": "@town.innkeeper",
+      "imports": { "party": "@party", "town": "@town", "green": "@town.green", "edge": "@town.edge_quarter",
+        "keeper": "@town.innkeeper",
         "priest": "@town.priest", "trader": "@town.merchant" }
     }
   ],

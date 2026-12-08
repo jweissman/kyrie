@@ -3,6 +3,7 @@ Module drove "The held drove" {
   Entity party: group "Your company".
   Place town "The town" is settlement.
   Place green "The green" is room.
+  Place edge "The edge of town" is room.
   Place taproom "The taproom" is room.
   Place west "the march-stone on the drove road west" is room.
   Entity keeper: group "The innkeeper".
@@ -22,7 +23,7 @@ Module drove "The held drove" {
   Place pens "the drove pens" is room within town at 6, 4.
   Place rhyne "the Black Rhyne, behind the pens" is room within town at 7, 4.
   Passage customs_door "the customs-house door" is door between green and customs.
-  Passage pens_gate "the gate to the drove pens" is passage between green and pens.
+  Passage pens_gate "the gate to the drove pens" is passage between edge and pens.
   Passage rhyne_bank "the bank down to the rhyne" is passage between pens and rhyne.
 
   // Seen by a company the drove is not theirs (S3-R6, HP-01: the weir's mage, come home to the green, had been given

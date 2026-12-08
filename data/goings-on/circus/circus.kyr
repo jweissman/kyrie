@@ -10,6 +10,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Place green_a "The fair town's green" is room.
   Place green_b "The second town's green" is room.
   Place green_c "The third town's green" is room.
+  Place edge_a "The fair town's edge" is room. Place waterside_a "The fair town's waterside" is room.
+  Place edge_b "The second town's edge" is room. Place waterside_b "The second town's waterside" is room.
+  Place edge_c "The third town's edge" is room.
   Place road_ab "The road from the fair town" is room.
   Place road_bc "The road from the second town" is room.
   Place road_ca "The road from the third town" is room.
@@ -63,9 +66,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Place wagons_c "the ring of living-wagons" is room within town_c at 6, 0.
   Place beasts_c "the menagerie tent" is room within town_c at 5, 2 indoors.
 
-  Passage tober_lane_a "the field gate" is gate between green_a and tober_a taking 5 minutes.
-  Passage tober_lane_b "the field gate" is gate between green_b and tober_b taking 5 minutes.
-  Passage tober_lane_c "the field gate" is gate between green_c and tober_c taking 5 minutes.
+  Passage tober_lane_a "the field gate" is gate between edge_a and tober_a taking 5 minutes.
+  Passage tober_lane_b "the field gate" is gate between edge_b and tober_b taking 5 minutes.
+  Passage tober_lane_c "the field gate" is gate between edge_c and tober_c taking 5 minutes.
   Passage flap_a "the flap of the big top" is doorway between tober_a and ring_a
     opening when here(tober_a) and (not showOn(wapshotts) or admitted(party)).
   Passage flap_b "the flap of the big top" is doorway between tober_b and ring_b

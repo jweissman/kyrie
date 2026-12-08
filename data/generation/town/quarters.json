@@ -13,7 +13,6 @@
         "lanes",
         "well",
         "cloister",
-        "scriv",
         "scrolls",
         "churchyard",
         "tripe_lane",
@@ -40,7 +39,8 @@
         "store",
         "corn_store",
         "stall",
-        "stalls"
+        "stalls",
+        "scriv"
       ],
       "street": {
         "name": "the market street",

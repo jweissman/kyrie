@@ -16,7 +16,7 @@ const host = `
   Company party "You" of 1 at green.`;
 const start = async () => (await Alone.start({ id: 'players', bundle: '../../data/goings-on/players/module.json', host,
   exports: ['town', 'green', 'keeper', 'priest', 'trader'],
-  imports: { town: 'town', green: 'green', keeper: 'keeper', priest: 'priest', trader: 'trader' } })).journey;
+  imports: { town: 'town', green: 'green', edge: 'green', keeper: 'keeper', priest: 'priest', trader: 'trader' } })).journey;
 
 describe('the players\' trouble told by Gosse', () => {
   it('opens the reckoning and the town\'s talk of the players, which wait until then', async () => {

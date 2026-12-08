@@ -404,17 +404,7 @@ export class Itineraries {
   static async byQuarter<O extends { label: string; command: string }>(j: { campaign: Campaign; choices(): O[];
     find(step: string): O | undefined; perform(command: string, label?: string): Promise<string> }, step: string):
     Promise<O | undefined> {
-    const to = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = j.campaign.world;
-    if (!to || !world.relates('heartOf')) { return undefined; }
-    let named: RegExp;
-    try { named = new RegExp(`^${to}`, 'i'); } catch { return undefined; }
-    const hearts = new Set(world.related('heartOf').map(r => r.args[1]!)), byId = ObservationText.presented(world);
-    const ways = world.related('connects')
-      .filter(c => [c.args[2]!, c.args[0]!].some(id => named.test(byId.get(id)?.name ?? '')));
-    const via = j.choices().find(c => {
-      const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];
-      return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);
-    });
+    const via = KnownWays.quarterWay(j.campaign, step, j.choices());
     if (!via) { return undefined; }
     await j.perform(via.command, via.label);
     return j.find(step);

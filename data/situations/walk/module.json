@@ -9,9 +9,17 @@
     "green_a", "green_b", "green_c", "green_d",
     "innkeeper_a", "innkeeper_b", "innkeeper_c", "innkeeper_d",
     "priest_a", "priest_b", "priest_c", "priest_d",
-    "merchant_a", "merchant_b", "merchant_c", "merchant_d"
+    "merchant_a", "merchant_b", "merchant_c", "merchant_d",
+    "edge_a",
+    "edge_b",
+    "edge_c",
+    "edge_d"
   ],
   "roles": {
+    "edge_a": {"type": "place"},
+    "edge_b": {"type": "place"},
+    "edge_c": {"type": "place"},
+    "edge_d": {"type": "place"},
     "party": {"type": "group"},
     "town_a": {"type": "place"}, "town_b": {"type": "place"}, "town_c": {"type": "place"}, "town_d": {"type": "place"},
     "green_a": {"type": "place"}, "green_b": {"type": "place"}, "green_c": {"type": "place"}, "green_d": {"type": "place"},

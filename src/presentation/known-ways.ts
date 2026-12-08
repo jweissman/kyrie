@@ -1,7 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
+import { type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
-import { Quarters } from './quarters';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
@@ -58,9 +57,33 @@ export class KnownWays {
     return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign).ways(been(), true),
       ...Overland.unseen(campaign)] : this.chart(campaign).ways(been()));
   }
+  // The places a company has been, with the heart of every quarter of a town whose own heart it has stood on: a town's
+  // streets are known to whoever has stood in it (ways follow topology, OR-8098: the shops off the market street had
+  // been no walk from the inn until the street was walked, so "To Mik's salt-house" was gone from the taproom).
+  private static streets(world: World, visited: Set<string>): Set<string> {
+    if (!world.relates('heartOf')) { return visited; }
+    const hearts = world.related('heartOf').map(r => [r.args[0]!.replace(/_q_[a-z]+$/, ''), r.args[1]!] as const);
+    const towns = new Set(hearts.filter(([, h]) => visited.has(h)).map(([t]) => t));
+    return towns.size ? new Set([...visited, ...hearts.filter(([t]) => towns.has(t)).map(([, h]) => h)]) : visited;
+  }
+  // The way to take first for a step written to a place of the town in another quarter (Itineraries.byQuarter): one of
+  // the choices that goes to a quarter's heart from which a way of that name, or to a place of that name, goes.
+  static quarterWay<O extends { command: string }>(campaign: Campaign, step: string, choices: O[]): O | undefined {
+    const to = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;
+    if (!to || !world.relates('heartOf')) { return undefined; }
+    let named: RegExp;
+    try { named = new RegExp(`^${to}`, 'i'); } catch { return undefined; }
+    const hearts = new Set(world.related('heartOf').map(r => r.args[1]!)), byId = ObservationText.presented(world);
+    const ways = world.related('connects')
+      .filter(c => [c.args[2]!, c.args[0]!].some(id => named.test(byId.get(id)?.name ?? '')));
+    return choices.find(c => {
+      const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];
+      return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);
+    });
+  }
   // Where the company has been, and the streets of a town it has stood in (Quarters.known).
   private static been(campaign: Campaign, actor: string): Set<string> {
-    return Quarters.known(campaign.world, VisitedPlaces.of(campaign, actor));
+    return this.streets(campaign.world, VisitedPlaces.of(campaign, actor));
   }
   // The ways a search goes by, each by where it is from, its passage and where it comes to, as first listed.
   private static edges(ways: readonly WayInfo[], { clear, roam, barred }: Flags): Map<string, WayInfo> {

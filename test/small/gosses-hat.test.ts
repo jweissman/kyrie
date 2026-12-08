@@ -19,7 +19,7 @@ const host = `
 const start = async (): Promise<Journey> => {
   const a = await Alone.start({ id: 'players', bundle: '../../data/goings-on/players/module.json', host,
     exports: ['town', 'green', 'keeper', 'priest', 'trader'],
-    imports: { town: 'town', green: 'green', keeper: 'keeper', priest: 'priest', trader: 'trader' } });
+    imports: { town: 'town', green: 'green', edge: 'green', keeper: 'keeper', priest: 'priest', trader: 'trader' } });
   a.journey.assert('knows', 'party', 'on_green');
   a.journey.coin(20);
   return a.journey;

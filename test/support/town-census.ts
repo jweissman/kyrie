@@ -26,7 +26,9 @@ export class TownCensus {
     return seen;
   }
   // One seed's census: its first town walked as its pages offer, against its world's ways.
-  static async census(seed: string) {
+  // ways: the most ways the heart may have of its own (measured when the scenarios' places went to their quarters,
+  // OR-8150: before it, iscoed 27 and a1 33; with the town's own places alone in their quarters, 17 and 23).
+  static async census(seed: string, ways: number) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna']));
     const world = journey.session.campaign.world, byId = ObservationText.presented(world) as Map<string, Entity>;
     const heart = 'region__s1_green', town = 'region__s1', all = this.ways(world);
@@ -47,5 +49,6 @@ export class TownCensus {
       + `${(all.get(heart) ?? []).length}; quarters ${quarters.map(q => q.name).join(', ') || 'none'}`);
     expect(plain.size).toBeGreaterThan(3);
     expect(lost).toEqual([]);
+    expect((all.get(heart) ?? []).length).toBeLessThanOrEqual(ways);
   }
 }

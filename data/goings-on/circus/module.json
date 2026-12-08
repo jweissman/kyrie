@@ -51,9 +51,19 @@
     "merchant_c",
     "road_ab",
     "road_bc",
-    "road_ca"
+    "road_ca",
+    "edge_a",
+    "waterside_a",
+    "edge_b",
+    "waterside_b",
+    "edge_c"
   ],
   "roles": {
+    "edge_a": {"type": "place"},
+    "waterside_a": {"type": "place"},
+    "edge_b": {"type": "place"},
+    "waterside_b": {"type": "place"},
+    "edge_c": {"type": "place"},
     "party": {
       "type": "group"
     },

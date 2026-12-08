@@ -2234,6 +2234,7 @@
     "test/small/arrival-attention.test.ts": 3239,
     "test/small/asked-once.test.ts": 1298,
     "test/small/scene-lowerings-kept.test.ts": 463,
-    "test/small/quarters-topology.test.ts": 623
+    "test/small/quarters-topology.test.ts": 623,
+    "test/small/quarter-imports.test.ts": 402
   }
 }

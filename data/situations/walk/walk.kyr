@@ -5,6 +5,8 @@ Module walk "The Walk of the Milestones" {
   Place town_c "The third town" is settlement. Place town_d "The fourth town" is settlement.
   Place green_a "The first green" is room. Place green_b "The second green" is room.
   Place green_c "The third green" is room. Place green_d "The fourth green" is room.
+  Place edge_a "The first town's edge" is room. Place edge_b "The second town's edge" is room.
+  Place edge_c "The third town's edge" is room. Place edge_d "The fourth town's edge" is room.
   Entity innkeeper_a: group "The innkeeper". Entity innkeeper_b: group "The innkeeper". Entity innkeeper_c: group "The innkeeper". Entity innkeeper_d: group "The innkeeper".
   Entity priest_a: group "The priest". Entity priest_b: group "The priest". Entity priest_c: group "The priest". Entity priest_d: group "The priest".
   Entity merchant_a: group "The merchant". Entity merchant_b: group "The merchant". Entity merchant_c: group "The merchant". Entity merchant_d: group "The merchant".

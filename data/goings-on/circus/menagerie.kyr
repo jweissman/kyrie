@@ -199,7 +199,7 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── 3. The hob of the fulling-mill ──────────────────────────────────────────────────────────────────────────
   Place mill_b "the old fulling-mill" is room within town_b at 4, 3.
-  Passage mill_path_b "the lane down to the old mill" is path between green_b and mill_b taking 15 minutes.
+  Passage mill_path_b "the lane down to the old mill" is path between waterside_b and mill_b taking 15 minutes.
   Observe mill_scene at mill_b when true "A low stone mill on the stream, its wheel stopped, its fulling-stocks standing in the gloom like the heads of horses. Everything is very clean. The hearth is swept. A bowl stands on it, upside down. A notice is pinned to the door: TO BE SOLD, WITH ALL FIXTURES. ENQUIRE OF MRS THRUSSELL.".
   Person thrussell "Mrs Thrussell" at mill_b {
     Role "the widow who owns the old fulling-mill". Ancestry human. Peaceable. Pronouns she. Manner grim.
@@ -282,7 +282,7 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── 4. The beast in the orchards ────────────────────────────────────────────────────────────────────────────
   Place orchard_a "the bee orchards behind the town" is room within town_a at 4, 3.
-  Passage orchard_path_a "the orchard lane" is path between green_a and orchard_a taking 20 minutes.
+  Passage orchard_path_a "the orchard lane" is path between edge_a and orchard_a taking 20 minutes.
   Observe orchard_scene at orchard_a when true "Old apple trees in long grass, grey with lichen, and between them the bee-skeps on their stands like a village of straw beehive houses. Three of the skeps are smashed, and the grass round them is torn up, and the bark of the nearest tree is clawed in long pale scores higher than a man.".
   Person tarrant "Goody Tarrant" at orchard_a {
     Role "the bee-wife of the orchards". Ancestry human. Peaceable. Pronouns she. Manner grim.
@@ -417,7 +417,7 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── 5. The tortoise at the carrier's yard ───────────────────────────────────────────────────────────────────
   Place carrier_c "the carrier's yard" is room within town_c at 3, 3.
-  Passage carrier_gate_c "the carrier's yard gate" is gate between green_c and carrier_c taking 5 minutes.
+  Passage carrier_gate_c "the carrier's yard gate" is gate between edge_c and carrier_c taking 5 minutes.
   Observe carrier_scene at carrier_c when true "A cobbled yard behind the carrier's house, with a wagon on blocks, its back axle snapped clean in two, and, beside it, eating a cabbage with the slow thoroughness of a glacier, a tortoise the size of a hip-bath.".
   Person wiltshaw "Joby Wiltshaw" at carrier_c {
     Role "the carrier". Ancestry human. Peaceable. Pronouns he. Manner jovial.
