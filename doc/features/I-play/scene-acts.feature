@@ -39,6 +39,11 @@ Feature: Acts offered in a scene
     In: the speaking door, focused
     Test: on the page: the gold row asks the riddle in place of the four, its words the rows, Back to the four
 
+  Scenario: The terminal prints the engine's headings over the page after the four (OR-8080)
+    Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
+    In: the page and the terminal draw one question
+    Test: on the page after the four, the engine's headings over the same rows
+
   Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
     Spec: test/small/one-menu.test.ts
     In: the place at rest

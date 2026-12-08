@@ -34,9 +34,12 @@ export class TerminalPlace {
     if (!first.length) { return undefined; }
     const on = new Set(first.map(c => c.id)), shown = at.shown.filter(c => !on.has(c.id));
     const rest = [...shown, ...TerminalPlace.others(place, byId, [...first, ...shown])];
-    // An opener's focus asked in place of the four, read out over its rows (OR-1301).
+    // The engine's headings over the rows they stand before (PlaceQuestion.headings, OR-8080), as the page draws them;
+    // and an opener's focus asked in place of the four, read out over its rows (OR-1301).
+    const headings = PlaceQuestion.headings(place)
+      .map(h => ({ label: h.label, at: first.findIndex(c => c.id === h.before) })).filter(h => h.at >= 0);
     return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {},
-      ...back ? { back } : {}, ...place.says ? { says: place.says } : {} };
+      ...back ? { back } : {}, ...headings.length ? { headings } : {}, ...place.says ? { says: place.says } : {} };
   }
   // The question's other pages' rows, each as the turn lists its act, but those listed already.
   private static others(place: PlaceAsked, byId: Map<string, Listed>, listed: Listed[]): Listed[] {

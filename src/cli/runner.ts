@@ -32,7 +32,7 @@ import { DoableJourneys } from '../presentation/doable-journeys';
 import { Itineraries } from '../presentation/itinerary';
 import { RunnerTalks } from './runner-talks';
 import { MenuTree } from '../frame/menu-tree';
-import { PlaceQuestion } from '../frame/place-question';
+import { PlaceQuestion, type Turns } from '../frame/place-question';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { QuestionAsked } from '../frame/question-asked';
 import type { Question } from '../frame/talk-question';
@@ -71,7 +71,7 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // page: at the place, the page of its question offered, Something else… (OR-1494), its act the command next, and
   // Back, its act the command back.
   offer: { primary: Offered[]; rest: Offered[]; lenses?: Partial<Record<Kept, Offered[]>>;
-    more?: Partial<Record<Kept, number>>; page?: { at: number; of: number; next?: string; back?: string } };
+    more?: Partial<Record<Kept, number>>; page?: Turns };
   aim?: string; aims?: Aim[]; need?: string[]; next?: Next;
   amid?: true; broken?: string[]; end?: true; ending?: { title: string; lines: string[] };
   // How the aim followed goes on from here (Glance.continuance): its step, or what stands, in words, never nothing.
@@ -233,7 +233,7 @@ export class Runner {
     return question?.marks ? RunnerOffer.marked(greyed, new TerminalMarks(question, g ?? undefined)) : greyed;
   }
   // The place's page, Something else… and Back (PlaceQuestion.turns), where it has more.
-  private paging(question?: Question): { page?: { at: number; of: number; next?: string; back?: string } } {
+  private paging(question?: Question): { page?: Turns } {
     const page = question?.place && PlaceQuestion.turns(question.place);
     return page ? { page } : {};
   }

@@ -62,7 +62,9 @@ export interface Listed {
 export interface Offered { all: Listed[]; first: Listed[]; talk?: boolean; more?: number; rest?: Listed[];
   next?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
   back?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
-  lens?: { name: Lens; more: number }; opened?: string; says?: string }
+  lens?: { name: Lens; more: number }; opened?: string; says?: string;
+  // On the place's page after the four, the engine's headings, each over the row of first at its index (OR-8080).
+  headings?: { label: string; at: number }[] }
 // How a play is shown: its scene (a walk keeps its own), with profile, and saved as asked.
 interface Played { scene?: TerminalScene; profile?: boolean; saveAs?: boolean }
 // What was last told, the scene, and the question asked of it (whom the company speaks with is the session's focus:
@@ -230,12 +232,15 @@ export class Terminal {
   // Each by its number alone: the numpad's 7/9/1/3 beside them had made "1" the third choice, not the first (the
   // headless review, 12 November).
   // Each choice, numbered, its tones at its left edge (or said, without colour: TerminalColour).
-  private static choices(rows: Listed[]) {
+  // The engine's headings, where it gives them, each on its own line over the rows under it (OR-8080).
+  private static choices(rows: Listed[], headings: NonNullable<Offered['headings']> = []) {
     const depth = TerminalColour.depth();
-    rows.forEach((c, i) => console.log(TerminalColour.choice(i + 1,
-      `${Typography.plain(c.intent ?? c.name)}${c.time ? ` · ${c.time} min` : ''}`,
-      { ...c.signed ? { signed: c.signed } : {}, mark: TerminalMarks.mark(c), ...c.spent ? { spent: true } : {} },
-      depth)));
+    rows.forEach((c, i) => {
+      for (const h of headings.filter(x => x.at === i)) { console.log(`${h.label}:`); }
+      console.log(TerminalColour.choice(i + 1, `${Typography.plain(c.intent ?? c.name)}${c.time ? ` · ${c.time} min` : ''}`,
+        { ...c.signed ? { signed: c.signed } : {}, mark: TerminalMarks.mark(c), ...c.spent ? { spent: true } : {} },
+        depth));
+    });
   }
   // A walk passes its own input and scene, to answer as a player would and read what was told (TerminalWalk); with
   // profile, each act says what it took: the world's turn and the telling of it. Ended, begun again (TerminalEnding).
@@ -284,7 +289,7 @@ export class Terminal {
     console.log('');
     TerminalDoable.heading(offered).forEach(l => console.log(l));
     if (offered.lens) { console.log(`(${offered.lens.name}${offered.lens.more ? ` · ${offered.lens.more} more: all` : ''})`); }
-    this.choices(offered.first);
+    this.choices(offered.first, offered.headings);
     if (offered.more) { console.log(this.more(glance, offered.all, offered.more)); }
     if (offered.next) { console.log(TerminalPlace.said(offered.next, TerminalColour.depth())); }
     if (offered.back) { console.log(TerminalPlace.said(offered.back, TerminalColour.depth(), 'back')); }

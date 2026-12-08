@@ -100,18 +100,33 @@ export class ThreeClients {
   private pagePaged(): string[] {
     const place = this.page.frame.question?.place;
     // The first page's four are the glance's offer, held alike by the rows above (test/small/one-projection).
-    return place ? [...place.page.at ? PlaceQuestion.paged(place).map(r => r.command) : [],
+    return place ? [...place.page.at ? ThreeClients.headed(place) : [],
       PlaceQuestion.next(place)?.command ?? '', PlaceQuestion.previous(place)?.command ?? ''] : [];
+  }
+  // The page past the four as the page draws it: each heading where its kind begins (PlaceAsked.groups, by the row's
+  // place on the page), and each row that does something by its command, in their order (OR-8080: a heading one
+  // client leaves out is a difference).
+  private static headed(place: NonNullable<NonNullable<Frame['question']>['place']>): string[] {
+    const paged = new Set(PlaceQuestion.paged(place).map(r => r.command));
+    return place.rows.flatMap((r, i) => [...(place.groups ?? []).filter(g => g.at === i).map(g => `## ${g.label}`),
+      ...r.command && paged.has(r.command) ? [r.command] : []]);
+  }
+  // A client's rows with its headings before the rows they stand over.
+  private static over(rows: string[], headings: { label: string; at: number }[]): string[] {
+    return rows.flatMap((r, i) => [...headings.filter(h => h.at === i).map(h => `## ${h.label}`), r]);
   }
   private terminalPaged(at: ReturnType<ThreeClients['terminalAsked']>): string[] {
     if (!at.question.place) { return []; }
     const o = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
-    return [...at.question.place.page.at ? o.first.map(l => l.id) : [], o.next?.command ?? '', o.back?.command ?? ''];
+    return [...at.question.place.page.at ? ThreeClients.over(o.first.map(l => l.id), o.headings ?? []) : [],
+      o.next?.command ?? '', o.back?.command ?? ''];
   }
   private runnerPaged(): string[] {
     const o = this.said?.offer;
     const turned = !!o?.page?.at;
-    return this.runner.session.focus.kind === 'place' ? [...turned ? (o?.primary ?? []).map(x => x.does ?? x.id) : [],
+    const rows = (o?.primary ?? []).map(x => x.does ?? x.id);
+    const headings = (o?.page?.headings ?? []).map(h => ({ label: h.label, at: rows.indexOf(h.before) }));
+    return this.runner.session.focus.kind === 'place' ? [...turned ? ThreeClients.over(rows, headings) : [],
       o?.page?.next ?? '', o?.page?.back ?? ''] : [];
   }
   private terminalOf(host: EngineHost) { return (host as unknown as { session: PlaySession }).session.campaign; }

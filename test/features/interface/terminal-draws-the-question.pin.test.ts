@@ -86,4 +86,20 @@ describe('the page and the terminal draw one question', () => {
     expect(TerminalColour.choice(1, 'Ask Wenna whether she would come along', { mark: TerminalMarks.mark(come) },
       'none')).toBe('1. Ask Wenna whether she would come along  [a companion]');
   });
+  // The page after the four under the engine's headings (OR-8080): the terminal prints each over the rows the page
+  // draws under it, read from the question (PlaceQuestion.headings), none of its own; the runner carries the same.
+  it('on the page after the four, the engine\'s headings over the same rows', async () => {
+    const t = await start();
+    await t.session.perform('focus:page:1');
+    const c = t.campaign, screen = ScreenModel.build(c), leaf = new TerminalScene().leaf(c, screen);
+    const question = QuestionAsked.settle(t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
+    const place = question.place!, o = Terminal.foreground(t.session, leaf.glance, screen, { question });
+    expect(place.page.at).toBe(1);
+    const engine = PlaceQuestion.headings(place);
+    expect(engine.length).toBeGreaterThan(1);
+    expect((o.headings ?? []).map(h => [h.label, o.first[h.at]?.id])).toEqual(engine.map(h => [h.label, h.before]));
+    expect(engine.map(h => h.label)).toEqual((place.groups ?? []).map(g => g.label)
+      .filter(l => engine.some(h => h.label === l)));
+    expect(PlaceQuestion.turns(place)?.headings).toEqual(engine);
+  });
 });
