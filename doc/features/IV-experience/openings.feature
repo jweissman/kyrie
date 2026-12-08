@@ -520,3 +520,14 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
+
+  @OR-8078 @P2 @requirement
+  Scenario: The wait while the world is drawn filled by the opening's own first lines
+    Wanted: A cold set-out into a stock opening waits about 14 s in the browser on the plain setting-out page (embers and
+      its steps, no story) since flash-1214 withheld the origin's told pages, which an oubliette life never lives
+      (OR-8021). Decided (the lead): the stock opening's own first lines (the voices through the grate, as data/openings
+      says them) told over the dark while the world is drawn, engine-owned, then the first scene in the dark with no
+      cut; never another scene's painting. The wait itself is OR-7774/OR-7850's | the flash builder (flash-1214),
+      9 December
+    Status: open (9 Dec)
+    When: M22-beta, Game
