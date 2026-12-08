@@ -23,3 +23,20 @@ describe('an aim as a row says it', () => {
     expect(AimSaid.short('The toll-boy is in the lockup for a toll he says he paid.')).toBe('The toll-boy is in the lockup');
   });
 });
+
+// The aim followed, kept in view on the resting scene (OR-8140): its title, and its parts counted where it has more
+// than one; none where nothing is followed.
+describe('the aim followed, at rest', () => {
+  const screen = (aims: unknown) => ({ aims }) as unknown as Parameters<typeof AimSaid.resting>[0];
+  it('is said by its title, with its parts done counted', () => {
+    expect(AimSaid.resting(screen([{ id: 'a', text: 'Free the miller from Morrow, before noon.', followed: true,
+      parts: [{ text: 'the grate', done: true }, { text: 'the cellar', done: false },
+        { text: 'the yard', done: false }] }])))
+      .toBe('Free the miller from Morrow · 1 of 3 done');
+    expect(AimSaid.resting(screen([{ id: 'a', text: 'Earn your living.', followed: true }]))).toBe('Earn your living');
+  });
+  it('is nothing where no aim is followed', () => {
+    expect(AimSaid.resting(screen([{ id: 'a', text: 'Earn your living.' }]))).toBeUndefined();
+    expect(AimSaid.resting(screen(undefined))).toBeUndefined();
+  });
+});

@@ -1,5 +1,6 @@
 import { SceneRail } from './scene-rail';
 import { PlaceMark } from './place-mark';
+import { AimSaid } from '../../../src/presentation/aim-said';
 import type { Frame } from '../../../src/creation/protocol';
 import type { Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
@@ -132,6 +133,12 @@ export class Stage {
   // What the company has to spend and to eat, said quietly under where and when, on every page of play (CL-66: it had
   // been drawn only by PlaceStage.You, which nothing rendered, so the purse was in the Book alone). A reading, not a
   // control.
+  // The aim followed, kept in view beside the purse (OR-8140: what the company means to do, with or without the gold).
+  // A reading, not a control: following and letting go stay acts of the menu.
+  static Aim({ screen }: { screen: Screen }) {
+    const said = AimSaid.resting(screen);
+    return said ? <p className="stage-aim" data-id="aim">{Typography.curl(said)}</p> : null;
+  }
   static Purse({ screen }: { screen: Screen }) {
     const p = screen.purse;
     return <p className="stage-purse" data-id="purse">

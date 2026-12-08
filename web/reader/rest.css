@@ -538,7 +538,7 @@
   .shell.scene-full .world-page.scale-scene > .world-bar { background: #0A0B0E; }
 }
 @media (max-width: 699px) {
-  .shell.scene-full .world-page.scale-scene > .world-bar .stage-purse { color: var(--ivory); }
+  .shell.scene-full .world-page.scale-scene > .world-bar :is(.stage-purse, .stage-aim) { color: var(--ivory); }
 }
 /* The lens strip (see Lenses): Go's ways or Look's things across the foot of the painting, where the likenesses stand
    when the talk lens is on; each a small tile, its one pip of what it is, inside the safe zone. */
@@ -594,7 +594,7 @@
 .shell.scene-full .world-page.scale-scene > .world-bar { background: none; border: 0; pointer-events: none; }
 .shell.scene-full .world-page.scale-scene > .world-bar .title-block { pointer-events: auto; box-sizing: border-box;
   width: fit-content; max-width: 100%; margin: -12px -16px; padding: 12px 16px; background: var(--ground); }
-:root .shell.scene-full .world-page.scale-scene > .world-bar :is(h1.place, .when, .chapter, .stage-purse) {
+:root .shell.scene-full .world-page.scale-scene > .world-bar :is(h1.place, .when, .chapter, .stage-purse, .stage-aim) {
   text-shadow: none; }
 .shell.scene-full .world-page.scale-scene .world-body > .surface::after,
 .shell.scene-full .world-page.scale-scene .scene-surface:not(.unlit) .scene-view .scenery::after { content: none; }
