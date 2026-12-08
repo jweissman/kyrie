@@ -1,6 +1,6 @@
 {
- "written": "2026-12-08T05:45:34.992Z",
- "by": "a local run (record-1214)",
+ "written": "2026-12-08T14:47:57.860Z",
+ "by": "nightly-1209 from nightly run 48073455925",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -15,71 +15,71 @@
    "fresh": 21
   },
   "defects": {
-   "said": "0 P0 and 15 P1 open in the supported slice",
-   "at": "2026-12-08T05:45:34.992Z",
-   "from": "the tree at 36571091f",
+   "said": "0 P0 and 11 P1 open in the supported slice",
+   "at": "2026-12-08T14:47:57.861Z",
+   "from": "the tree at ef4761a03",
    "fresh": 2
   },
   "features": {
-   "said": "140 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (157 represented, 18 with one open)",
-   "at": "2026-12-08T05:45:34.992Z",
-   "from": "the tree at 36571091f",
+   "said": "143 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (159 represented, 16 with one open)",
+   "at": "2026-12-08T14:47:57.861Z",
+   "from": "the tree at ef4761a03",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-08T05:45:34.992Z",
-   "from": "the tree at 36571091f",
+   "at": "2026-12-08T14:47:57.861Z",
+   "from": "the tree at ef4761a03",
    "fresh": 2
   },
   "debt": {
    "said": "wrong-way layer edges 51, edges in folder cycles 28, closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-08T05:45:34.992Z",
-   "from": "the tree at 36571091f",
+   "at": "2026-12-08T14:47:57.861Z",
+   "from": "the tree at ef4761a03",
    "fresh": 2
   },
   "exit": {
    "said": "3 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-08T05:45:34.992Z",
-   "from": "the tree at 36571091f",
+   "at": "2026-12-08T14:47:57.861Z",
+   "from": "the tree at ef4761a03",
    "fresh": 2
   },
   "quality": {
-   "said": "30 of 33 measures within their bands; out: most clauses on one screen, four first hours 38 against ≤ 26; aims narrated that the menu offers, four first hours 4 against ≤ 0; continuity census breaches 1 against ≤ 0",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "experience gate, nightly run 47294479790",
+   "said": "39 of 39 measures within their bands",
+   "at": "2026-12-08T13:58:16Z",
+   "from": "experience gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2
   },
   "performance": {
-   "said": "0 of 5 of BRIEF.md §4's targets met; new life to first frame 7.14 s against 1 s; new life to first act answered 7.32 s against 1.5 s; median decision, act and legal actions 27 ms against 15 ms; and 2 more",
-   "at": "2026-12-04T08:33:36.710Z",
-   "from": "experience gate, nightly run 47294479790",
+   "said": "0 of 5 of BRIEF.md §4's targets met; new life to first frame 4.73 s against 1 s; new life to first act answered 4.85 s against 1.5 s; median decision, act and legal actions 17 ms against 15 ms; and 2 more",
+   "at": "2026-12-08T13:58:16Z",
+   "from": "experience gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2,
-   "score": 27
+   "score": 43
   },
   "world": {
-   "said": "7 world-gate targets at 78 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); first-town aims handed out, not uncovered (%) 29, its goal 0 (71); fights per game hour at combat places, walked 1.45, its goal 2 (73); and 4 more",
-   "at": "2026-12-04T08:13:36.915Z",
-   "from": "world gate, nightly run 47294479790",
+   "said": "7 world-gate targets at 77 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); first-town aims handed out, not uncovered (%) 29, its goal 0 (71); fights per game hour at combat places, walked 1.45, its goal 2 (73); and 4 more",
+   "at": "2026-12-08T13:53:08.530Z",
+   "from": "world gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2,
-   "score": 78
+   "score": 77
   },
   "daily": {
    "said": "2.48 a game day off the core loop, the census walks pooled (out of its band)",
-   "at": "2026-12-04T08:13:36.915Z",
-   "from": "world gate, nightly run 47294479790",
+   "at": "2026-12-08T13:53:08.530Z",
+   "from": "world gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2
   },
   "exposure": {
    "said": "4 of the five Atlas colours both offered and taken, the median walk (reported, not held)",
-   "at": "2026-12-04T08:13:36.915Z",
-   "from": "world gate, nightly run 47294479790",
+   "at": "2026-12-08T13:53:08.530Z",
+   "from": "world gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2
   },
   "novelty": {
-   "said": "498 words not seen before in the second hour of play, the median walk (reported, not held)",
-   "at": "2026-12-04T08:13:36.915Z",
-   "from": "world gate, nightly run 47294479790",
+   "said": "492 words not seen before in the second hour of play, the median walk (reported, not held)",
+   "at": "2026-12-08T13:53:08.530Z",
+   "from": "world gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2
   },
   "atlas": {
@@ -89,9 +89,9 @@
    "fresh": 2
   },
   "guards": {
-   "said": "37 of 43 world-gate guards hold; out: rounds of a fight with a swarm of beasts (three or more of a kind), delved (median) at 3; coin and what a dealer pays for the level below the makers' works at 1485; what the fifth expedition brings home (coin) at -1; and 3 more",
-   "at": "2026-12-04T08:13:36.915Z",
-   "from": "world gate, nightly run 47294479790",
+   "said": "39 of 43 world-gate guards hold; out: kinds of answer to what is met below, over five expeditions at 5; rounds of a fight with a swarm of beasts (three or more of a kind), delved (median) at 3; what the fifth expedition brings home (coin) at 18; and 1 more",
+   "at": "2026-12-08T13:53:08.530Z",
+   "from": "world gate, nightly-1209 from nightly run 48073455925",
    "fresh": 2
   },
   "opening": {
@@ -116,7 +116,7 @@
    "criteria": [
     {
      "name": "P0 and P1 defects live in the supported slice",
-     "reading": "15 (0 P0) of 193 declared",
+     "reading": "11 (0 P0) of 197 declared",
      "target": "0",
      "met": false,
      "blockers": [
@@ -126,15 +126,11 @@
       "OR-7110",
       "OR-5201",
       "OR-5203",
-      "OR-7976",
-      "OR-7978",
-      "OR-7987",
       "OR-7537",
-      "OR-8003",
-      "OR-2324",
-      "OR-7989",
-      "OR-8021",
-      "OR-8041"
+      "OR-8059",
+      "OR-8092",
+      "OR-8094",
+      "OR-8095"
      ]
     }
    ],
@@ -187,35 +183,35 @@
    "criteria": [
     {
      "name": "New life to first frame (headless ms)",
-     "reading": "5.36 s",
+     "reading": "4.73 s",
      "target": "< 1 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "New life to first act answered (headless ms)",
-     "reading": "5.48 s",
+     "reading": "4.85 s",
      "target": "< 1.5 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median decision, act and legal actions (headless ms)",
-     "reading": "28 ms",
+     "reading": "17 ms",
      "target": "< 15 ms",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median turn setting out on no journey (headless ms)",
-     "reading": "88 ms",
+     "reading": "63 ms",
      "target": "< 30 ms",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median journey leg (headless ms)",
-     "reading": "53 ms",
+     "reading": "17 ms",
      "target": "< 5 ms",
      "met": false,
      "blockers": []
@@ -229,7 +225,7 @@
     },
     {
      "name": "An ordinary act settled in the browser",
-     "reading": "414 ms to 592 ms",
+     "reading": "427 ms to 460 ms",
      "target": "< 300 ms",
      "met": false,
      "blockers": []
@@ -260,19 +256,16 @@
     },
     {
      "name": "the owner's reports open at P0 or P1",
-     "reading": "17",
+     "reading": "14",
      "target": "0",
      "met": false,
      "blockers": [
-      "OR-2324",
-      "OR-8021",
       "OR-8025",
       "OR-310",
       "OR-678",
       "OR-173",
       "OR-75",
       "OR-4570",
-      "OR-8022",
       "OR-8023",
       "OR-149",
       "OR-2082",
@@ -445,12 +438,10 @@
     },
     {
      "name": "the binding carried into the conformed module and read by the runtime without a name looked up again, Action and Topic first",
-     "reading": "0 of 1 rows closed",
+     "reading": "1 of 1 rows closed",
      "target": "OR-7968 closed",
-     "met": false,
-     "blockers": [
-      "OR-7968"
-     ]
+     "met": true,
+     "blockers": []
     },
     {
      "name": "the page and the engine read no meaning from words",
@@ -463,7 +454,7 @@
     }
    ],
    "met": false,
-   "readiness": 33
+   "readiness": 67
   },
   {
    "id": "language-3",
@@ -497,16 +488,14 @@
     },
     {
      "name": "once and done read a committed-action receipt keyed by the act's identity, the done_<id> latch deleted",
-     "reading": "0 of 1 rows closed",
+     "reading": "1 of 1 rows closed",
      "target": "OR-7634 closed",
-     "met": false,
-     "blockers": [
-      "OR-7634"
-     ]
+     "met": true,
+     "blockers": []
     }
    ],
-   "met": false,
-   "readiness": 50
+   "met": true,
+   "readiness": 100
   },
   {
    "id": "language-5",
@@ -624,5 +613,5 @@
    "readiness": null
   }
  ],
- "gatesAt": "2026-12-08T05:45:34.992Z"
+ "gatesAt": "2026-12-08T14:47:57.860Z"
 }
