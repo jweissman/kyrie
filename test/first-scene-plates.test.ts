@@ -73,7 +73,8 @@ describe('the way from Set out now to the first scene', () => {
       const told = page.state.setting?.origins ?? [];
       expect(told.length).toBeGreaterThan(0);
       expect([...new Set(told.map(o => `${o.opening?.title}: ${o.opening?.beats[0]?.slice(0, 19)} (${o.opening?.dark})`))])
-        .toEqual(['The mill at the ford: Boots on the boards (true)']);
+        // Morrow's line through the grate, as the script tells it (OR-8097: speech as lines).
+        .toEqual(["The mill at the ford: 'Forty years of for (true)"]);
       await page.host.idle();
     }, 120000);
 });
