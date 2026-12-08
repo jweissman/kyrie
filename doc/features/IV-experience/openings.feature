@@ -520,3 +520,8 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
+
+  Scenario: paints nothing but the first scene, the oubliette in the dark, and tells no opening the life is not in
+    Spec: test/first-scene-plates.test.ts
+    In: the way from Set out now to the first scene
+    Test: paints nothing but the first scene, the oubliette in the dark, and tells no opening the life is not in
