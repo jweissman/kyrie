@@ -25,10 +25,10 @@ const fought = async (host: EngineHost, command: string): Promise<Frame> => {
 // The contested opening (the owner, 6 December: doc/design/direction-2026-12-06-contested.md; its teleplay,
 // doc/design/teleplays/oubliette.md): the oubliette under the mill at the ford, begun on two reference seeds. Its
 // properties, never a transcript: the life begins in the pitch dark and the first act offered makes a light; the
-// inciting event (the captain's threat through the grate) is known within five acts; Wenna is won against her will
-// and joins in the same act; and an untied knot (the alarm-bell rope) puts a rider in the yard beside the captain,
-// where a cut one leaves him alone. Whole drawn lives, about thirty seconds: CI's suite and the night's
-// (test/lanes.json).
+// inciting event (the captain's threat through the grate) is heard before any press and known by the first act; Wenna
+// is won against her will and joins in the same act; and an untied knot (the alarm-bell rope) puts the band in the
+// yard beside the captain, where a cut one leaves him alone. Whole drawn lives, about thirty seconds: CI's suite and
+// the night's (test/lanes.json).
 const begin = async (world: string): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
 const morrow = (c: Campaign) => DangerSense.there(c, 'oubliette__captain')!;
@@ -49,14 +49,12 @@ const opened = async (world: string): Promise<void> => {
   // nor headed until the opening is left for the town.
   expect(j.choices().some(c => /^light_\w*\(|^use_item\(/.test(c.command))).toBe(false);
   expect(j.choices().some(c => c.command?.startsWith('follow:'))).toBe(false);
-  let acts = 0;
-  for (const step of into.slice(0, 5)) {
-    await j.play(step); acts++;
-    if (j.holds('knows', 'party', 'oubliette__threat')) { break; }
-  }
-  expect(acts).toBeLessThanOrEqual(5);
-  expect(j.holds('benighted', 'party')).toBe(false);
+  // The threat is heard in the dark before any press, through the grate (OR-8022), and known by the first act.
+  expect(j.screen().observed.some(o => o.id === 'oubliette__dark_noon')).toBe(true);
+  await j.play(into[0]!);
   expect(j.holds('knows', 'party', 'oubliette__threat')).toBe(true);
+  await j.play(...into.slice(1, 3));
+  expect(j.holds('benighted', 'party')).toBe(false);
   await j.play(...into.slice(3, 5));
   // Won, she joins in the same act: no second "Ask to join".
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
@@ -66,8 +64,8 @@ const opened = async (world: string): Promise<void> => {
 };
 
 describe('the contested opening, the oubliette under the mill', () => {
-  it('on s0: light first, the threat within five acts, and Wenna won', () => opened('s0'), 60000);
-  it('on fresh1: light first, the threat within five acts, and Wenna won', () => opened('fresh1'), 60000);
+  it('on s0: the threat in the dark, light first, and Wenna won', () => opened('s0'), 60000);
+  it('on fresh1: the threat in the dark, light first, and Wenna won', () => opened('fresh1'), 60000);
   // The light, orchestrated (the owner, 6 December: three dry matches, a roll against twenty-five, something pushing
   // back, and a whisper if every roll is flubbed): each failure spends a match and the pit answers; the three spent,
   // Wenna lights it, never a softlock. The draught can be met: a back turned to it brings the roll within reach.
@@ -244,4 +242,99 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(pool.length).toBeGreaterThan(10);
     expect(pool.map(s => StockOpenings.chosen(s)).every(o => o === 'oubliette')).toBe(true);
   });
+});
+
+// The mill caused (OR-8022; doc/design/proposal-2026-12-08-openings.md §2): the oubliette's premise as facts the world
+// holds, noon read from the world's clock, and three ways out, each kept by the world. Morrow beaten is the drama's
+// own (the-contested-opening.pin.test.ts); here, the silver dug up and given him, and the wheel-slot slipped through at
+// its cost: Aled hanged at noon, the mill Morrow's, Wenna's grudge. Whole drawn lives (about thirty
+// seconds).
+const life = async (world: string, origin: string): Promise<Journey> =>
+  (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette',
+    '--origin', origin]))).journey;
+const yard = (j: Journey) => `region__${/s\d+/.exec(j.campaign.module.entities.find(e =>
+  /_oubliette_yard$/.test(e.id))!.id)![0]}_oubliette_yard`;
+const holds = (j: Journey) => j.holds('holds', 'oubliette__captain', yard(j));
+// The ford road out of the yard (the module's own exit, gated by Morrow's holding it), as an act the company can take.
+const road = (j: Journey) => j.choices().some(c => /^go\(/.test(c.command) && c.command.includes('oubliette__exit'));
+const watch = (j: Journey) => j.campaign.world.number(ModuleWriter.call('watch', 'clock'));
+
+describe('the contested opening, the oubliette under the mill', () => {
+  // The premise before any press: Morrow's threat through the grate in the dark, why the life is down there (its
+  // origin's, a fact it knows), the mill Morrow's, noon the hour Aled hangs, and the band the prose counts.
+  it('holds its premise as facts, the threat said in the dark before any press', async () => {
+    const j = await begin('s0'), w = j.campaign.world;
+    const heard = j.screen().observed.map(o => o.id);
+    expect(heard).toEqual(expect.arrayContaining(['oubliette__dark_morrow', 'oubliette__dark_noon',
+      'oubliette__dark_default']));
+    expect(j.holds('knows', 'party', 'oubliette__why_default')).toBe(true);
+    expect(holds(j)).toBe(true);
+    expect(w.number(ModuleWriter.call('oubliette__hangsAt', 'oubliette__miller'))).toBe(12);
+    // A life begins at eight: noon is four hours off on the world's clock.
+    expect(watch(j)).toBe(0);
+  }, 60000);
+  // Noon on the world's clock: with the company still in the mill, Aled is dragged to the wheel at noon, not before,
+  // and hangs within the hour while Morrow holds the yard.
+  it('reads noon from the clock: Aled at the wheel at noon, hanged within the hour', async () => {
+    const j = await begin('s0');
+    await j.play(...dark, 'Feel through the straw', 'To the wheel-race cellar', 'Gather up what lies here', 'Wait a while',
+      'Attack', 'Wait an hour', 'Wait an hour', 'Wait an hour');
+    expect(watch(j)).toBeLessThan(24);
+    expect(j.holds('oubliette__noosed', 'oubliette__miller')).toBe(false);
+    await j.play('Wait an hour');
+    expect(j.holds('oubliette__noosed', 'oubliette__miller')).toBe(true);
+    expect(j.holds('at', 'oubliette__miller', yard(j))).toBe(true);
+    expect(j.latest).toContain('drag Aled Hale up to his wheel');
+    await j.play('Wait an hour');
+    expect(j.holds('dead', 'oubliette__miller')).toBe(true);
+    expect(holds(j)).toBe(true);
+  }, 60000);
+  // The walk-out (the owner's play, 8 December: "we can walk out?"): allowed, at its cost. The ford road is refused
+  // while Morrow holds the yard; the wheel-slot is the way past him while the band sleeps. Gone at noon, Aled hangs,
+  // the mill stays Morrow's, and Wenna, out with the company, leaves it over him, a grudge the world keeps.
+  it('lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge',
+    async () => {
+    const j = await begin('pufopude');
+    await j.play(...dark, 'Feel through the straw', "Throw the straw rope at Wenna's feet", 'To the wheel-race cellar',
+      'Attack', 'Gather up what lies here', 'Slip out through the wheel-slot to the ford');
+    expect(j.holds('oubliette__slipped', 'party')).toBe(true);
+    expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
+    // Released: the drama is no longer the aim, and the origin's errand is the company's again.
+    expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
+    expect(j.holds('dead', 'oubliette__miller')).toBe(false);
+    while (watch(j) < 24) { await j.play('Wait an hour'); }
+    expect(j.holds('dead', 'oubliette__miller')).toBe(true);
+    expect(holds(j)).toBe(true);
+    expect(j.holds('oubliette__grudge', 'oubliette__wenna', 'party')).toBe(true);
+    expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
+    expect(j.holds('knows', 'party', 'oubliette__hanged')).toBe(true);
+  }, 60000);
+  // The toll-silver used (OR-7759): the charter known from Wenna, the wheel-pit floor dug in the cellar, the sack given
+  // Morrow in the yard. He rides; Aled lives; no chest is shared; the ford road opens.
+  it('gives Morrow the toll-silver dug from the wheel-pit floor, and he rides', async () => {
+    const j = await begin('s0');
+    await j.play(...dark, 'Talk to Wenna Hale', 'Ask Wenna about the toll-silver', 'Feel through the straw',
+      "Throw the straw rope at Wenna's feet", 'To the wheel-race cellar', 'Attack', 'Gather up what lies here');
+    expect(j.holds('knows', 'party', 'oubliette__charter')).toBe(true);
+    await j.play('Lift the wheel-pit flags and dig', 'Cut the bell-rope', 'Up to the mill yard');
+    // Held, the yard's road is refused.
+    expect(road(j)).toBe(false);
+    const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    await j.play('Give Morrow the toll-silver');
+    expect([j.holds('oubliette__paid', 'party'), holds(j), j.holds('oubliette__beaten', 'party')])
+      .toEqual([true, false, false]);
+    expect(j.holds('dead', 'oubliette__miller')).toBe(false);
+    expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);
+    expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
+    expect(road(j)).toBe(true);
+  }, 60000);
+  // Why the life came is its origin's, a fact the opening reads: a deed by it wins Wenna, said in the dark first.
+  it("reads the life's own reason: the order's scribe wins Wenna by the brothers' sign", async () => {
+    const j = await life('s0', 'order');
+    expect(j.holds('knows', 'party', 'oubliette__why_order')).toBe(true);
+    expect(j.holds('knows', 'party', 'oubliette__why_default')).toBe(false);
+    expect(j.screen().observed.find(o => o.id === 'oubliette__dark_order')?.text).toContain('the clerk');
+    await j.play(...dark, "Make the brothers' sign for Wenna");
+    expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
+  }, 60000);
 });
