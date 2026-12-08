@@ -82,7 +82,10 @@ export class DeepTime {
     ...held.flatMap((c, n) => [...this.succession({ id, beyond, level: level.id, gone: w.after ?? c.dwellers!.id,
       room: c.room.id, n, first: !w.after }),
     // Moved in, they are heard as whoever was there before them was.
-    ...DeepSounds.lines(layout, { id, room: c.room.id, temperament: group.temperament, ...kind ? { kind } : {} })]),
+    ...DeepSounds.lines(layout, { id, room: c.room.id, temperament: group.temperament, ...kind ? { kind } : {} }),
+    // And where a snare was set on the way in, they lay it again (OR-7390: on s0 the only snares left to risk lay on
+    // the ways into rooms emptied on earlier trips, which the page draws spent).
+    ...c.trap ? this.kyr('relays', { id, room: c.room.id, snare: `${c.room.id}_snare` }) : []]),
     ...DeepCarried.lines({ id, beyond, purpose: at.purpose, key: `${at.key}:${id}`,
       kind: kind ?? 'humanoid', depth: level.index, ...group.dug ? { dug: true } : {} })];
   }

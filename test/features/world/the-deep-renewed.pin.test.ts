@@ -25,15 +25,15 @@ const robbers = { ancestry: 'human', calling: 'thief', count: 1, label: 'the rob
   temperament: 'wary' };
 const content = [{ room: top[1]!, guide: 'mob', dwellers: { id: 'rats', level: 1, group: rats } }] as DeepContent[];
 const purpose = { dwellers: [{ depth: 0, groups: [rats, robbers] }] } as unknown as DeepPurpose;
-const kyr = [`  Place mouth "the mouth" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
+const base = [`  Place mouth "the mouth" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
   `  Place outside "outside" is room at 0, 5.`, `  Relation deepLevelOf(place, place).`,
   ...['mouth', 'hall'].map(r => `  Initially Assert deepLevelOf(${r}, pit_top).`),
   `  Place pit_top "the top" is room at 5, 5.`,
   `  Passage out "the way in" is tunnel between outside and mouth taking 1 minute.`,
   `  Passage mouth_hall "the passage" is tunnel between mouth and hall taking 2 minutes.`,
   `  Company party "You" of 1 at hall.`,
-  `  Person rats "the rats" at hall { Role "rats". Species rat. Level 1. Temperament wary. }`,
-  ...DeepTime.lines(purpose, layout, content, { key: 'renewed', waves: DeepTime.waves })].join('\n');
+  `  Person rats "the rats" at hall { Role "rats". Species rat. Level 1. Temperament wary. }`];
+const kyr = [...base, ...DeepTime.lines(purpose, layout, content, { key: 'renewed', waves: DeepTime.waves })].join('\n');
 const party = [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 8 }];
 const dawn = async (t: Tiny) => {
   const day = t.world.number({ kind: 'call', name: 'day', args: ['clock'] });
@@ -95,6 +95,20 @@ describe('World › The deep renewed', () => {
     await away(t);
     expect(t.where('t__pit_top_newcomers2')).toBe('t__hall');
     expect(t.where('t__pit_top_newcomers3')).toBe('t__pit_top_beyond');
+  });
+  // OR-7390: what an earlier expedition set off on the way in is laid again by those who move in, once: on s0 the only
+  // snares left to risk lay on the ways into rooms emptied on earlier trips, which the page draws spent.
+  it('has the newcomers lay again the snare on the way into the room they move into', async () => {
+    const trapped = [{ ...content[0]!, trap: { key: 'snare' } }] as unknown as DeepContent[];
+    const snare = [`  Thing hall_snare "the snare" on mouth_hall { State primed "A snare is set.". State sprung "It is spent.". }`,
+      `  Initially Assert state(hall_snare, sprung).`];
+    const t = await start([...base, ...snare, ...DeepTime.lines(purpose, layout, trapped, { key: 'renewed', waves: 1 })]
+      .join('\n'), { seed: 'r0', party });
+    expect(t.world.test({ kind: 'call', name: 'state', args: ['t__hall_snare', 't__sprung'] })).toBe(true);
+    await t.perform('attack(t__rats)');
+    await away(t);
+    expect(t.where('t__pit_top_newcomers')).toBe('t__hall');
+    expect(t.world.test({ kind: 'call', name: 'state', args: ['t__hall_snare', 't__primed'] })).toBe(true);
   });
   // OR-1864: the renewal had waited on the dwellers' death alone, and a band whose fall is waited on never loses heart,
   // so the first bands of every level fought to the last. Put to flight, they leave the room as their dead would, and

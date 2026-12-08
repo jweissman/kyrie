@@ -21,3 +21,7 @@
   Observe {seen}_routed at {room} when routed({gone}) and not dead({gone}) and at({id}, {room}) "{routed}".
   Observe {id}_settled_{room} at {room} when dugIn({id}) and at({id}, {room}) and able({id}) "{settled}".
   Observe {seen} at {room} when dead({gone}) and at({id}, {room}) "{picked}".
+--- relays
+  // Moved in, they lay again the snare on the way into the room they hold ({snare}), once: what an earlier expedition
+  // set off or made safe there is primed when a later one comes, and is to be read, dealt with or risked again.
+  Rule {id}_relays_{room} when at({id}, {room}) and deepHeld({id}, {room}) and able({id}) and not state({snare}, primed) once { Assert state({snare}, primed). }
