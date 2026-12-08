@@ -16,6 +16,10 @@ import { Traces, type Kept } from '../src/cli/traces';
 // (Gothgiba is Highburgh, Barzelrehes Ironedge), variety over pins; the replay comes where it came.
 // Re-pinned again, 6 December (town-1210, OR-7930): the first town's own encounters (the children's game and the wax
 // under the door, seen on the green) teach the company on its first step; variety over pins; it comes where it came.
+// Re-pinned again, 7 December (purse-1213, OR-7390): the gnolls who wait to come into a deep site's first level are
+// diggers under every kind of deep, not the barrow's alone, and wren's country holds workings (w9's adit) whose
+// newcomers wait from the start, so the world's key moves at the first step; the three steps (the green, the shrine,
+// the climb to its view) go nowhere near them, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
