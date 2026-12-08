@@ -85,6 +85,8 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
       expect(head![1]).toContain(`href="../paintings/figures/callings.png" x="0" y="${-64 * making.figures.cells.indexOf(id)}"`);
     }
     const card = /<a class="card big" href="callings.html"[^]*?<\/a>/.exec(html.landing())![0];
-    expect(drawn(card)).toEqual(making.callings.map(() => ['icon', 32, 32]));
+    // The card draws every figure of the sheet: the mystic's too, one calling with the monk and offered by no drawn
+    // country (the owner, 9 December), its rules still in the book.
+    expect(drawn(card)).toEqual(making.figures.cells.map(() => ['icon', 32, 32]));
   });
 });

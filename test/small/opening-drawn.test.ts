@@ -16,7 +16,7 @@ import ratchet from './opening-drawn.baseline.json';
 // (Origins.meeting). Twenty lives on s0, made as creation makes them: the first scenes and first acts counted and held
 // by a ratchet (opening-drawn.baseline.json), none of the reasons more than half of them; and each meeting's answers
 // a real choice that later play reads.
-const callings = ['warrior', 'mage', 'thief', 'monk', 'ranger', 'mystic'];
+const callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
 const standings = ['hero', 'commoner', 'hero', 'aristocrat', 'hero', 'commoner', 'prince'];
 const life = (setting: Setting, i: number) => {
   const made = new EngineCreation();

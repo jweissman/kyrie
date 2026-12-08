@@ -29,11 +29,6 @@ Feature: Each calling with something of its own
     In: Character › Each calling's first hour
     Test: as a ranger: down under the stones, still standing
 
-  Scenario: as a mystic: down under the stones, thrusting with the mind
-    Spec: test/features/character/first-hour.pin.test.ts
-    In: Character › Each calling's first hour
-    Test: as a mystic: down under the stones, thrusting with the mind
-
   Scenario: opens the barrow's riddle casket by its catch, a thief's one try, without the answer
     Spec: test/features/character/the-thief-first-hour.pin.test.ts
     In: Character › The thief's first hour
@@ -84,16 +79,6 @@ Feature: Each calling with something of its own
     In: Character › The mystic
     Test: has the points of its level, to the third
 
-  Scenario: reads what the trader keeps back, and has the ring at half its price
-    Spec: test/features/character/the-mystic-first-hour.pin.test.ts
-    In: Character › The mystic's first hour
-    Test: reads what the trader keeps back, and has the ring at half its price
-
-  Scenario: offers a warrior at the same table no reading and no ring
-    Spec: test/features/character/the-mystic-first-hour.pin.test.ts
-    In: Character › The mystic's first hour
-    Test: offers a warrior at the same table no reading and no ring
-
   Scenario: leads a seer's ward before the way down into a level not seen, and the way once it is raised
     Spec: test/features/character/ward-before.pin.test.ts
     In: Character › A ward raised before going on
@@ -127,6 +112,17 @@ Feature: Each calling with something of its own
       (the encyclopedia's, the class page's) | the owner's play, 4 December
     Status: open (4 Dec)
     How: acceptance: the class page's contact sheet with the new emblem, looked at beside the other five
+    When: M22-beta, Game
+
+  @OR-8120 @P3 @direction
+  Scenario: The mind's arts as a feat track the monk may take
+    Wanted: The monk and the mystic are one calling, the monk (the owner, 9 December: "the mystic actually isn't in our
+      class list! I guess thinking the monk/mystic should maybe just be the same class. Unarmed fighter, with psychic
+      augmentation eventually as a possible feat track"): the mystic's powers (the 3.5 SRD psion's, OR-2440, still
+      installable) offered to a monk as a track of feats taken level by level, its power points with them; its first
+      hour's reading at the second trader's table (ReferenceSettlement, retired with the-mystic-first-hour pin)
+      returned to the monk who takes the track | the owner, 9 December
+    Status: open (9 Dec)
     When: M22-beta, Game
 
   @OR-7948 @P2 @direction

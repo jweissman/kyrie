@@ -11,11 +11,11 @@ import type { Region } from '../../../src/world/region-writer';
 // November, "really dialing things back": "assume the character is human … one of four classes: wizard, monk, thief,
 // fighter/warrior … no perks"; register OR-2090). A reference country offers what data/origins/making.json declares:
 // one people, so the ancestry is not asked (a step with one card asks nothing and is not shown); the warrior, the mage,
-// the thief, the monk, the ranger and the mystic; and no perk, so none is asked or drawn. The touch grammar's how is
-// said at the first step that is asked. A life set out at once is of the same set. Every other drawn country offers
-// the same callings (the owner, 28 November, evening, OR-2250; the ranger and the mystic, 29 November), its people and
-// perks whole: an elf, who is no monk nor mystic, is offered four. A
-// setting that offers nothing in particular offers the whole catalog, as the specs of the wider sets do.
+// the thief, the monk and the ranger (the mystic one calling with the monk: the owner, 9 December); and no perk, so
+// none is asked or drawn. The touch grammar's how is said at the first step that is asked. A life set out at once is of
+// the same set. Every other drawn country offers the same callings (the owner, 28 November, evening, OR-2250; the
+// ranger and the mystic, 29 November), its people and perks whole: an elf, who is no monk nor mystic, is offered four.
+// A setting that offers nothing in particular offers the whole catalog, as the specs of the wider sets do.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] }, elf: { she: ['Aelin'], he: ['Ivo'],
   they: ['Sefa'] } };
 const wide: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -27,7 +27,7 @@ describe('Character › The core\'s making', () => {
     const flow = new CreationFlow(core, Creation.catalog()), steps = flow.steps();
     expect(steps.map(s => s.id).filter(id => id === 'you' || id === 'perk')).toEqual([]);
     expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'ranger',
-      'monk', 'mystic']);
+      'monk']);
     // How a choice is taken, said where each way is first asked: a press at the first, a hold at the stars (OR-2228).
     expect(steps.filter(s => s.how).map(s => [s.id, s.how])).toEqual([['presenting', CreationReview.hows.tap],
       ['sign', CreationReview.hows.hold]]);
