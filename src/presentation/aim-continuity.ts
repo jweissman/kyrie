@@ -287,26 +287,22 @@ export class AimContinuity {
     return way ? [back ? Promotion.wayOn(way) : Promotion.wayOut(way)] : at.acts;
   }
   private static homeward(campaign: Campaign, cands: Candidate[]): Candidate | undefined {
-    const byId = EntityIndex.of(campaign.module.entities).byId, here = Knowing.here(campaign);
-    const home = this.home(campaign, byId);
+    const here = Knowing.here(campaign), town = this.townly(campaign);
     // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
-    const first = here && !this.town(byId, here, home) ? KnownWays.first(campaign, here,
-      id => this.town(byId, id, home), { able: true }) : undefined;
+    const first = here && !town(here) ? KnownWays.first(campaign, here, town, { able: true }) : undefined;
     return first ? cands.find(c => !!c.exit && c.exit.endsWith(first)) : undefined;
   }
-  // The first town, where the notice on the well-post is, before any other (else the nearest), where the company has
-  // seen it (OR-881).
-  private static home(campaign: Campaign, byId: Map<string, Entity>): string | undefined {
-    return CompanyBed.home(campaign, byId, false);
+  // Whether a place is of the town the way out leads toward, a site's way out too (Glance.outward): of the first town,
+  // where the notice on the well-post is, before any other, where the company has seen it (OR-881), else of any
+  // settlement; on the ground, not under it; and of the town, not of a site about it (OR-8094: the root cellar of the
+  // glasshouse in the old woods had stood for the town on seed owner10).
+  static townly(campaign: Campaign, byId = EntityIndex.of(campaign.module.entities).byId): (id: string) => boolean {
+    return this.town.bind(this, byId, CompanyBed.home(campaign, byId, false));
   }
-  // A place of the town on the ground: the first town's, where it is known, else any settlement's.
-  private static town(byId: Map<string, Entity>, id: string, home: string | undefined): boolean {
-    return this.above(byId, id) && Spatial.ancestry(byId, id).some(e => home ? e.id === home : e.space?.kind === 'settlement');
-  }
-  // A place on the ground, not under it.
-  private static above(byId: Map<string, Entity>, id: string): boolean {
-    const space = byId.get(id)?.space;
-    return space?.shelter !== 'underground' && !space?.depth;
+  private static town(byId: Map<string, Entity>, home: string | undefined, id: string): boolean {
+    const line = Spatial.ancestry(byId, id), space = byId.get(id)?.space;
+    const at = line.findIndex(e => home ? e.id === home : e.space?.kind === 'settlement');
+    return space?.shelter !== 'underground' && !space?.depth && at >= 0 && !line.slice(0, at).some(e => e.space?.kind === 'site');
   }
   // The aim's next step is then the help: the way to whoever would go along, or the talk with them, drawn in the aim's
   // gold, and said (the owner's play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the

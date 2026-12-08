@@ -17,3 +17,18 @@ describe('the gold over twenty lives', () => {
     expect(found).toEqual([]);
   }, 900000);
 });
+// The owner's kind of life on seed owner10 (OR-8094; the owner, 9 December: gold paths that "go in circles or else
+// just peter out"): a commoner ranger set out from the oubliette, the gold followed from the first scene by the page's
+// leads alone (HonestPlayer). At 142 moves it had stopped at the stair under the fallen stones, nothing led and
+// nothing said: the root cellar of the glasshouse in the old woods had stood for the town, and the way out of the
+// woods gone down the seam to the stair (the fragment: test/small/gold-out-townward). Walked 160 moves, beside the
+// twenty so as to start no world file more, it never stops without a frontier said, never leads round (HonestPlayer
+// throws), and never goes to and fro between two places.
+describe('the gold on seed owner10, a commoner ranger from the oubliette', () => {
+  it('leads on for 160 moves, round nowhere and silent nowhere', async () => {
+    const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: 'ranger' }, 160);
+    expect(r.places[0]).toBe('region__s1_oubliette_pit');
+    expect([r.stopped, r.rounds]).toEqual([undefined, []]);
+    expect(r.places.length).toBeGreaterThan(142);
+  }, 240000);
+});

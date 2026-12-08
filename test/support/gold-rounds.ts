@@ -9,27 +9,29 @@ import { LedAgain } from '../../src/presentation/led-again';
 // back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
 // saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
 export interface Rounds { life: string; places: string[]; rounds: string[]; stopped?: string }
+export interface Life { seed: string; standing: string; calling: string }
 export class GoldRounds {
   static readonly seed = 's0';
   static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
   static readonly standings = ['hero', 'commoner', 'hero', 'aristocrat', 'hero', 'commoner', 'prince'];
   // The i-th life of the sample, begun.
-  static async begun(i: number): Promise<{ host: EngineHost; life: string }> {
+  static async begun(i: number | Life): Promise<{ host: EngineHost; life: string }> {
     const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
       host.handle({ kind: 'creation', step, value });
-    await host.handle({ kind: 'world', seed: this.seed });
+    const n = typeof i === 'number' ? i : 0, given = typeof i === 'number' ? undefined : i;
+    await host.handle({ kind: 'world', seed: given?.seed ?? this.seed });
     await host.handle({ kind: 'creation' });
-    const presenting = ['she', 'he', 'they'][i % 3]!, standing = this.standings[i % this.standings.length]!;
+    const presenting = ['she', 'he', 'they'][n % 3]!, standing = given?.standing ?? this.standings[n % this.standings.length]!;
     await choose('presenting', presenting);
     if (standing !== 'hero') { await choose('standing', standing); }
     // A house's heir takes its one calling, not asked.
-    const calling = standing === 'aristocrat' ? '' : this.callings[i % this.callings.length]!;
+    const calling = standing === 'aristocrat' ? '' : given?.calling ?? this.callings[n % this.callings.length]!;
     if (calling) { await choose('calling', calling); }
     await host.handle({ kind: 'set-out' });
-    return { host, life: `${i}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
+    return { host, life: `${given?.seed ?? n}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
   }
-  // One life followed for so many moves.
-  static async walk(i: number, moves: number): Promise<Rounds> {
+  // One life followed for so many moves: the i-th of the sample, or one given (a seed the owner played: OR-8094).
+  static async walk(i: number | Life, moves: number): Promise<Rounds> {
     const { host, life } = await this.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const places: string[] = [], marks: number[] = [];
     let stopped: string | undefined;

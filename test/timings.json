@@ -2,6 +2,7 @@
   "version": 1,
   "files": {
     "test/small/leads-past-keeper.test.ts": 860,
+    "test/small/gold-out-townward.test.ts": 890,
     "test/small/stand-witness.test.ts": 2590,
     "test/features/world/the-undercroft-opening.pin.test.ts": 5850,
     "data/adventures/leaven/specs": 14000,
