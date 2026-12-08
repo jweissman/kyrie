@@ -1923,6 +1923,7 @@
     "test/small/item-variation-says.test.ts": 295,
     "test/small/joined-check-held.test.ts": 440,
     "test/small/joined-check.test.ts": 2394,
+    "test/small/ledger-restore.test.ts": 1056,
     "test/small/keep-failed.test.ts": 2686,
     "test/small/keeper-in-no-site.test.ts": 2258,
     "test/small/kept-holds-no-world.test.ts": 330,

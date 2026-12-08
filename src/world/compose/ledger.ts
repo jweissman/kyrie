@@ -10,6 +10,17 @@ export class Ledger {
   readonly commitments: Commitment[] = [];
   private current: World;
   constructor(readonly vocabulary: Module) { this.current = new World(vocabulary); }
+  // A ledger kept (its commitments, in the order they were made: RegionHeld's keeping on disk) made again: each fact
+  // and measure established as it was, in one pass, none of them asked again (each measure looked for among the
+  // commitments before it had taken twelve seconds for a country's fifteen thousand distances).
+  static restore(vocabulary: Module, commitments: readonly Commitment[]): Ledger {
+    const ledger = new Ledger(vocabulary);
+    ledger.current = ledger.current.apply(commitments.map(c => c.value === undefined
+      ? { kind: 'assert' as const, call: ModuleWriter.call(c.fact, ...c.args) }
+      : { kind: 'set' as const, call: ModuleWriter.call(c.fact, ...c.args), value: ModuleWriter.number(c.value) }));
+    ledger.commitments.push(...commitments);
+    return ledger;
+  }
   get world(): World { return this.current; }
   holds(fact: string, ...args: string[]): boolean { return this.current.test(ModuleWriter.call(fact, ...args)); }
   test(predicate: Predicate, bindings: Record<string, string> = {}): boolean {
@@ -66,12 +77,4 @@ export class Ledger {
   }
   // The commitments that name an entity, for explaining where it came from.
   about(id: string): Commitment[] { return this.commitments.filter(c => c.args.includes(id)); }
-  static restore(vocabulary: Module, commitments: Commitment[]): Ledger {
-    const ledger = new Ledger(vocabulary);
-    for (const c of commitments) {
-      if (c.value === undefined) { ledger.commit(c.fact, c.args, c.by); continue; }
-      ledger.measure(c.fact, c.args, c.value, c.by);
-    }
-    return ledger;
-  }
 }
