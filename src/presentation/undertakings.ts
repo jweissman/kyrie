@@ -10,6 +10,7 @@ import { Stories } from './stories';
 import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
+import { ContestedLead } from './contested-lead';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -44,7 +45,7 @@ export class Undertakings {
   static followed(campaign: Campaign, held = this.held(campaign)): Objective | undefined {
     const kept = campaign.tickState.current.following;
     // A contested opening's aim is followed without being taken up: its drama leads by gold, never "Take up this aim".
-    if (ContestedOpening.holds(campaign)) { return held[0]; }
+    if (ContestedOpening.holds(campaign)) { return ContestedLead.followed(campaign, held); }
     return kept?.chosen ? held.find(o => o.id === kept.id) : undefined;
   }
   // The company's own errand: the aim its origin sets (see Stakes.own); in an adventure with no origin, any it holds.
