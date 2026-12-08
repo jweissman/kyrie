@@ -52,12 +52,11 @@ export class Narration {
     // One of the company's blows told with what they have left; a foe's with nothing counted (its dice are the
     // chronicle's alone: the owner, 7 November). own: each line still as it was made, its words only set so.
     let clean: Owned[] = lines.map(l => this.retold(l));
-    // How the fight ended is said once, by the fight; who is down after it is still said.
-    const end = clean.find(l => l.concluded)?.text;
-    if (end) {
-      clean = clean.map(l => l.text !== end && l.text.startsWith(end)
-        ? this.other(l.text.slice(end.length).trim(), l.down ? { down: l.down } : {}) : l).filter(l => l.text);
-    }
+    // How the fight ended is said once, by the fight's first line of its end; a later one says only who it left down
+    // (down), never matched by its words.
+    const end = clean.findIndex(l => l.concluded);
+    clean = clean.map((l, i) => i <= end || !l.concluded || !l.down?.length ? l
+      : this.other(this.downed(l.down), { down: l.down })).filter((l, i) => i <= end || !l.concluded || l.down?.length);
     // "Wenna is down" after "Wenna falls" says it twice: who fell, by the fall's event (fell), and who is down after
     // the fight, by the company's state (down), never by the words of either.
     const fell = new Set(clean.flatMap(l => l.fell ? [l.fell] : []));
@@ -76,13 +75,18 @@ export class Narration {
     // A fight was told blow by blow as it happened; afterwards only how it turned out is told again, and the blow
     // that felled each who fell, since the last of them was struck as the fight's own page closed.
     if (!blows || clean.length <= 6) { return clean.map(l => this.made(l)); }
-    const told = new RegExp('falls|fight is (won|lost)|clear of the fight|neither side|ground is yours|experience|dies'
-      + '|reaches level|flees|gets away|(is|are) down|at you|yields?\\.$'), all = clean.map(l => l.text);
-    return clean.filter((l, i) => told.test(l.text) || (l.own && kept(l)) || this.fell(all, i + 1)
-      || (this.fell(all, i + 2) && this.struck(l.text, all[i + 1]))).map(l => {
+    // The turning points (Typed: turning), who is down, and the blow that felled each who fell (the next line a fall,
+    // or the one after it a fall of whom this one hit): by each line's event, never its words. A line made from no
+    // event of the fight (what came at the company, a rule's words) is no blow, and is told.
+    return clean.filter((l, i) => !l.from || l.turning || l.concluded || !!l.down?.length || (l.own && kept(l))
+      || !!clean[i + 1]?.fell || (!!clean[i + 2]?.fell && !!l.hit && l.hit === clean[i + 1]?.hurt)).map(l => {
       const text = l.text.replace(/ \((?:d20 |rolled \d)[^)]*\)/, '');
       return this.made(text === l.text ? l : this.other(text));
     });
+  }
+  // Who a fight left down, as its end says them ("Wenna is down.", "Wenna and Bran are down.").
+  private static downed(down: string[]): string {
+    return `${down.join(', ')} ${down.length === 1 ? 'is' : 'are'} down.`;
   }
   // A line as it is made again: in its sentence's case, its counts and dice as the telling says them (see told). Its
   // who set so too where only its case changed; where its words changed, it is no longer what it was.
@@ -112,13 +116,6 @@ export class Narration {
     delete out.gained;
     if (text !== l.text) { delete out.roll; delete out.ended; delete out.levelled; }
     return out;
-  }
-  private static fell(lines: string[], i: number): boolean { return / falls\.$/.test(lines[i] ?? ''); }
-  // The strike the damage after it came from: one that hits whoever takes it ("Rharash hits the mud." before "The mud
-  // takes 11 slashing damage"), not whatever else happened just before.
-  private static struck(line: string, damage: string | undefined): boolean {
-    const target = / takes \d+ /.test(damage ?? '') ? damage!.split(' takes ')[0]! : '';
-    return !!target && line.toLowerCase().includes(`hits ${target.toLowerCase()}`);
   }
   static sentence(line: string): string { return line.charAt(0).toUpperCase() + line.slice(1); }
   private static up<T extends { who: string }>(x: T): T { return { ...x, who: this.sentence(x.who) }; }
