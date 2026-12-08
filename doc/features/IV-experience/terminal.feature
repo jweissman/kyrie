@@ -111,3 +111,8 @@ Feature: Playing in the terminal
     Status: closed (7 Dec, small-1207): every SGR colour of a seeded walk, by keys in true and 256 colour and
       headless, read with the characters it paints; a hue only on the thin mark, the pip and the sure mark's shade,
       the words in the stage's inks. None found off an indicator after term-1206
+
+  Scenario: on the page after the four, the engine's headings over the same rows
+    Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
+    In: the page and the terminal draw one question
+    Test: on the page after the four, the engine's headings over the same rows
