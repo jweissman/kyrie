@@ -10,6 +10,7 @@ import { HonestPlayer } from './support/honest-player';
 import { MenuCensus, type Counted } from './support/menu-census';
 import { ContinuityCensus } from '../scripts/continuity-census';
 import kept from '../ratchets.json';
+import { TownCensus } from './support/town-census';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): on every resting page of the census's
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
@@ -85,4 +86,10 @@ describe('every resting page of the census walks', () => {
     expect([...met.values()].every(n => n > 0)).toBe(true);
     expect(crossings).toEqual([]);
   });
+});
+// And the town's ways themselves (OR-8098, ways follow topology): see TownCensus.
+describe('every place of the first town is reached by the ways its pages offer', () => {
+  it('s0', () => TownCensus.census('s0'), 60000);
+  it('iscoed', () => TownCensus.census('iscoed'), 60000);
+  it('a1', () => TownCensus.census('a1'), 60000);
 });

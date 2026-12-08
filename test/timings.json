@@ -2197,7 +2197,7 @@
     "test/small/surfaces-earned.test.ts": 3609,
     "test/no-lead-round.test.ts": 399566,
     "test/one-act-one-row.test.ts": 18547,
-    "test/one-menu-census.test.ts": 76726,
+    "test/one-menu-census.test.ts": 87989,
     "test/opening-players.test.ts": 31457,
     "test/projection-equals-drawn.test.ts": 55444,
     "test/reach-book-of-faces.test.ts": 11686,
@@ -2233,6 +2233,7 @@
     "test/small/armed-once.test.ts": 1383,
     "test/small/arrival-attention.test.ts": 3239,
     "test/small/asked-once.test.ts": 1298,
-    "test/small/scene-lowerings-kept.test.ts": 463
+    "test/small/scene-lowerings-kept.test.ts": 463,
+    "test/small/quarters-topology.test.ts": 623
   }
 }

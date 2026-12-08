@@ -173,8 +173,9 @@ export class RegionWriter {
   static source(region: Region, company: Company | null, taken: Record<string, string>,
     vocabulary: VocabularyContext): string {
     // One text whole (a fixture, an author's look): what was declared as values written as its Kyr.
-    const body = ModuleSource.text([...this.body(region, taken, vocabulary), ...this.deep(region, company),
-      ...this.company(region, company)]);
+    const own = this.body(region, taken, vocabulary);
+    const body = ModuleSource.text([...own, ...this.deep(region, company),
+      ...RegionQuarters.repointed(region, own, this.company(region, company))]);
     return [`Module ${this.id} ${JSON.stringify(region.name)} {`, ...body, '}'].join('\n');
   }
   // The same, as the files of one module: the country in parts small enough to be read one at a time, then who
@@ -211,7 +212,7 @@ export class RegionWriter {
       ...company ? [['deep.kyr', [...ModuleSource.written(() => this.untoldPart(region, 'deep', { taken, vocabulary },
         () => this.deep(region, company))), ...this.told('beyond')]] as
         [string, string[]]] : [],
-      ['company.kyr', ModuleSource.written(() => this.company(region, company))] as const];
+      ['company.kyr', RegionQuarters.repointed(region, body, ModuleSource.written(() => this.company(region, company)))] as const];
     return Object.fromEntries(named.flatMap(([name, lines]) => RegionWriter.file(head, name, lines)));
   }
   // The module's files, kept whole (CountryWritings) as the country's own lines are (body), for a country as it stands
@@ -277,9 +278,9 @@ export class RegionWriter {
     const lines = [...this.untoldPart(region, 'before', { taken, vocabulary }, () => this.before(region, taken)),
       ...RegionRumours.lines(region),
       ...this.untoldPart(region, 'after', { taken, vocabulary }, () => this.after(region, taken, vocabulary))];
-    // Each town's quarters, by the places it was written with (see RegionQuarters), a value's by its Kyr.
-    lines.push(...RegionQuarters.lines(region, lines.map(l => ModuleSource.is(l) ? ModuleSource.read(l).kyr : l)));
-    return lines;
+    // Each town's quarters, by the places it was written with (see RegionQuarters), a value's by its Kyr: its places
+    // in another quarter opening off that quarter's heart, not off the green.
+    return RegionQuarters.laidOut(region, lines);
   }
   private static before(region: Region, taken: Record<string, string>): string[] {
     const q = JSON.stringify, lines: string[] = [];

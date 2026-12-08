@@ -53,6 +53,7 @@
 {"act":"buy_item(region__s4_merchant_antidote_1,region__member_party_1)"}
 {"act":"buy_item(region__s4_merchant_yarrow_poultice_1,region__member_party_1)"}
 {"follow":"region__s4_roadwood_aim_read"}
+{"act":"go(region__s4_fields_way,region__s4_fields)"}
 {"act":"go(region__s4_manor_avenue,region__s4_manor_front)"}
 {"act":"talk_to(region__s4_manor_keeper)"}
 {"act":"region__s4_manor_keeper_chain"}

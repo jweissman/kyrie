@@ -19,12 +19,14 @@
 {"follow":"pans__cold_aim"}
 {"follow":"pans__cold_aim"}
 {"follow":"pans__cold_aim"}
-{"act":"travel:region__s1_shop"}
+{"act":"travel:region__s1_q_market_way"}
+{"act":"go(region__s1_shop_door,region__s1_shop)"}
 {"act":"travel:region__s5"}
 {"act": "go(pans__staithe_lane,pans__staithe)"}
 {"act": "pans__ianto#talk"}
 {"act":"pans__pole_boat"}
 {"act":"travel:region__s1"}
+{"act":"go(region__s1_q_market_path,region__s1_q_market_way)"}
 {"act":"go(region__s1_shop_door,region__s1_shop)"}
 {"act":"pans__boat_come"}
 {"act":"travel:region__s1_chandlery"}
@@ -33,9 +35,11 @@
 {"act":"travel:region__s1_green"}
 {"act":"go(region__s1_chandlery_door,region__s1_green)"}
 {"act":"travel:region__s4"}
-{"act":"travel:region__e1"}
-{"act":"camp(region__e1)"}
+{"act":"camp(region__t174)"}
 {"act":"travel:region__s4"}
+{"act":"wait_for_dark"}
+{"act":"wait_hour"}
+{"act":"wait_hour"}
 {"act":"go(gate__bank_path,gate__bank)"}
 {"act":"go(gate__gate_door,gate__gatehouse)"}
 {"act":"search(gate__gatehouse)"}

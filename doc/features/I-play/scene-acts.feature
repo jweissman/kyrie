@@ -29,6 +29,16 @@ Feature: Acts offered in a scene
     In: the rest past the four
     Test: leads its ways with the one the act just done told of
 
+  Scenario: A town's places in another quarter open off its heart, not off the green (OR-8098, OR-8006)
+    Spec: test/small/quarters-topology.test.ts
+    In: a town's ways follow its quarters
+    Test: opens each place of another quarter off that quarter's heart, and makes the market its street
+
+  Scenario: Every place of the first town is reached by the ways its pages offer, on s0, iscoed and a1 (OR-8098)
+    Spec: test/one-menu-census.test.ts
+    In: every place of the first town is reached by the ways its pages offer
+    Test: iscoed
+
   Scenario: A row standing alone on the page after the four says whom it is done to (OR-8081)
     Spec: test/small/one-menu.test.ts
     In: the place at rest
