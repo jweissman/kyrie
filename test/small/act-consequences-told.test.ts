@@ -34,39 +34,50 @@ const ask = async (t: Tiny, topic: string) => {
 describe('what an act did, told (OR-8131)', () => {
   it('tells coin an act gave, typed on its event, after the act\'s own words', async () => {
     const t = await ask(await Tiny.start(yard, { horizon: ['belongings'] }), 'wage');
-    expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'quantity', of: 'gold', delta: 14, name: 'coin' }]);
+    expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'acquired', of: 'gold', quantity: 14, left: 14,
+      name: 'coin', handled: 'told' }]);
     expect(lines(t)).toEqual(['‘Here,’ says Ama.', 'You gain 14 coin.']);
   });
   it('tells a thing an author\'s act gave, by its name, once', async () => {
     const t = await ask(await Tiny.start(yard, { horizon: ['belongings'] }), 'gift');
-    expect(t.campaign.history.at(-1)?.consequences?.map(c => c.kind === 'gained' && c.name)).toEqual(['a bone comb']);
+    expect(t.campaign.history.at(-1)?.consequences?.filter(c => c.kind === 'acquired' && 'item' in c)
+      .map(c => 'item' in c && c.name)).toEqual(['a bone comb']);
     expect(lines(t)).toEqual(['‘Have it,’ says Ama.', 'You take a bone comb.']);
   });
   it('tells what a pile gathered held, what and how many, in one sentence', async () => {
     const t = await Tiny.start(yard, { horizon: ['belongings'] });
     await t.perform(t.campaign.offered().find(o => o.id.startsWith('take_pile'))!.id);
-    expect(t.campaign.history.at(-1)?.consequences?.map(c => c.kind === 'gained' && c.name))
+    expect(t.campaign.history.at(-1)?.consequences?.filter(c => c.kind === 'acquired' && 'item' in c)
+      .map(c => 'item' in c && c.name))
       .toEqual(['a bone comb', 'a purse of fourteen silver pennies']);
     // Gathered at once, said together in one sentence, the line of each folded into it (OR-8133).
     expect(lines(t)).toEqual(['You gather up what lies here.',
       'You gather a bone comb and a purse of fourteen silver pennies.']);
   });
-  it('tells a way the act opened to the company', async () => {
-    const t = await Tiny.start(`
+  const gate = (dropped: string) => `
   Place green "the green" is room at 0, 0 outdoors.
   Place close "the close" is room at 1, 0 outdoors.
   Passage gate "the lych-gate" is gate between green and close.
   Company party "You" of 1 at green.
   Thing rope "the rope across the gate" on gate {
     State roped blocking "A rope is stretched across the lych-gate.".
-    State dropped "The rope lies coiled by the gate.".
+    ${dropped}
   }
   Action unbar(actor: group) "Drop the rope" { Requires at(actor, green) and state(rope, roped). Time 1.
     On success { Assert state(rope, dropped). } Result "The rope comes away.". }
-  Goal false.`, { horizon: ['probing'] });
+  Goal false.`;
+  it('tells a way the act opened to the company', async () => {
+    const t = await Tiny.start(gate('State dropped "".'), { horizon: ['probing'] });
     await t.perform(t.campaign.offered().find(o => o.id.includes('unbar'))!.id);
-    expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'opened', way: 't__gate', name: 'the lych-gate' }]);
+    expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'opened', way: 't__gate', name: 'the lych-gate',
+      through: ['t__rope'], handled: 'told' }]);
     expect(lines(t)).toContain('The lych-gate is open to you now.');
+  });
+  it('leaves a way opened to what is seen of it, where the company sees it so', async () => {
+    const t = await Tiny.start(gate('State dropped "The rope lies coiled by the gate.".'), { horizon: ['probing'] });
+    await t.perform(t.campaign.offered().find(o => o.id.includes('unbar'))!.id);
+    expect(t.campaign.history.at(-1)?.consequences?.map(c => c.handled)).toEqual(['covered']);
+    expect(lines(t)).not.toContain('The lych-gate is open to you now.');
   });
   // The mage walk's turn 51 (the rats' job paid): what came at once told together, each thing once and counted, coin
   // after; neither a flask told twice nor two told as one.

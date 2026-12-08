@@ -1961,6 +1961,7 @@
     "test/small/fight-end-typed.test.ts": 468,
     "test/small/act-consequences-told.test.ts": 1439,
     "test/small/act-told-parity.test.ts": 1033,
+    "test/small/consequence-policy.test.ts": 373,
     "test/small/kyr-symbol-table.test.ts": 773,
     "test/small/act-bound-identity.test.ts": 1283,
     "test/small/kyr-tutorial.test.ts": 448,

@@ -354,7 +354,7 @@ export class Campaign implements WatchHost {
     const after = this.world;
     if (action.resolve) { this.encounter++; }
     this.updateOutcome();
-    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after),
+    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, said: ActConsequences.said(action, success) }),
       changes: CampaignTick.diff(before, after), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
@@ -365,7 +365,7 @@ export class Campaign implements WatchHost {
         { events: combat, success, sequence: this.log.length });
     }
     const seen = Perceptions.settle(this, { before, after, happenings });
-    event.changes.push(...seen.noted); if (seen.perceptions) { event.perceptions = seen.perceptions; }
+    event.changes.push(...seen.noted); ActConsequences.perceived(event, seen.perceptions, this.module);
     // What the rules did in answer to what was learned (see CampaignTick.answer) may have sent someone home.
     if (seen.answered) { this.updateOutcome(); }
     this.log.push(event);

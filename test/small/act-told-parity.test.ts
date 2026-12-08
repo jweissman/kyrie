@@ -34,13 +34,16 @@ async function told(act: string) {
     { id: string };
   const said = await r.ask(JSON.stringify({ act: row.id }));
   const drawn = 'error' in said ? said.error : [...said.scene.prose, ...said.scene.lines].map(l => Typography.plain(l)).join('\n');
-  return { owed, missing: owed.filter(l => !drawn.includes(l)) };
+  // And kept as it was told, in the record of what the player was told of the act (SaidRecord: narration is durable).
+  const kept = (t.session.said(t.campaign.history.length - 1) ?? []).map(l => Typography.plain(l.text));
+  return { owed, missing: owed.filter(l => !drawn.includes(l)), kept };
 }
 describe('an act told alike by every client (OR-8135)', () => {
-  it.each([['drive', 'You gain 4 coin.'], ['hire', 'You give up 6 coin.'], ['accuse', 'You gain 8 coin.']])(
+  it.each([['drive', 'You gain 4 coin.'], ['hire', 'You give up 6 coin (4 left).'], ['accuse', 'You gain 8 coin.']])(
     'draws %s and what came of it in the runner and the terminal as the page does', async (act, consequence) => {
-      const { owed, missing } = await told(act);
+      const { owed, missing, kept } = await told(act);
       expect(owed).toContain(consequence);
+      expect(kept).toContain(consequence);
       expect(missing).toEqual([]);
     });
 });

@@ -22,6 +22,7 @@ import { QuestionMenu } from '../src/frame/question-menu';
 import type { Screen } from '../src/presentation/screen-types';
 import { EngagedRows } from '../test/support/engaged-rows';
 import { ActConsequences } from '../src/campaign/act-consequences';
+import { ConsequencePolicy } from '../src/campaign/consequence-policy';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import type { PlayerSnapshot } from '../src/presentation/player-view';
@@ -166,20 +167,33 @@ export class ContinuityCensus {
   }
   // What an act did to the company told (OR-8131): each act committed this turn whose writes gave or took something of
   // the company's (ActConsequences), each such write told in the act's telling as the narrator makes it for every
-  // client (Narrator.leaf: a line that tells it, or an engine line of the thing taken).
+  // client (Narrator.leaf: a line that tells it, or an engine line of the thing taken); a fight's end covered by its
+  // own line (concluded). And every change it committed classified by the relevance policy (ConsequencePolicy): told,
+  // covered, merged, deferred or silent, none unclassified (the critical path review of 9 December).
   static told(s: PlaySession, at: { from: number; snapshot: PlayerSnapshot; screen: Screen },
     where: { walk: string; turn: number }): Breach[] {
     const c = s.campaign;
     return c.history.slice(at.from).flatMap(event => {
+      const { classes, unclassified } = ConsequencePolicy.tally(event.changes, event.consequences ?? [],
+        c.playerActor ?? '');
+      for (const [k, n] of classes) { this.classes.set(k, (this.classes.get(k) ?? 0) + n); }
+      const out: Breach[] = unclassified.map(line => ({ ...where, invariant: 'classified',
+        what: `unclassified: ${event.action}: ${line}` }));
       const owed = ActConsequences.untold(event.consequences ?? [], event.combat);
-      if (!owed.length) { return []; }
+      const ended = (event.consequences ?? []).some(o => o.kind === 'fight-ended');
+      if (!owed.length && !ended) { return out; }
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
       const lines = Narrator.leaf(c, at.screen, { event, feedback, moved: false }).exchange?.lines ?? [];
       const told = new Set(lines.flatMap(l => l.consequences ?? []));
-      return owed.filter(o => ![...told].some(t => JSON.stringify(t) === JSON.stringify(o)))
-        .map(o => ({ ...where, invariant: 'told', what: `untold: ${event.action}: ${JSON.stringify(o)}` }));
+      if (ended && !lines.some(l => l.concluded)) {
+        out.push({ ...where, invariant: 'told', what: `a fight's end untold: ${event.action}` });
+      }
+      return [...out, ...owed.filter(o => ![...told].some(t => JSON.stringify(t) === JSON.stringify(o)))
+        .map(o => ({ ...where, invariant: 'told', what: `untold: ${event.action}: ${JSON.stringify(o)}` }))];
     });
   }
+  // How many changes of each class the walks committed.
+  static readonly classes = new Map<string, number>();
   // The company never over its limit, the one who plays and three companions, at any step (OR-8095).
   static company(s: PlaySession, where: { walk: string; turn: number }): Breach[] {
     const n = s.campaign.readout.partyIds.length;
@@ -239,8 +253,10 @@ export class ContinuityCensus {
       all.push(...breaches);
       console.log(`${w.name}: ${turns} turns, ${engaged} engaged; opportunity ${this.count(breaches, 'opportunity')}, `
         + `undertaking ${this.count(breaches, 'undertaking')}, focus ${this.count(breaches, 'focus')}, `
-        + `company ${this.count(breaches, 'company')}, told ${this.count(breaches, 'told')}`);
+        + `company ${this.count(breaches, 'company')}, told ${this.count(breaches, 'told')}, `
+        + `classified ${this.count(breaches, 'classified')}`);
     }
+    console.log(`changes by class: ${[...this.classes].map(([k, n]) => `${k} ${n}`).join(', ')}`);
     for (const b of all) { console.log(`  ${b.walk} t${b.turn} ${b.invariant}: ${b.what}`); }
     if (args[0]) { writeFileSync(args[0], JSON.stringify(all, null, 1)); }
     return 0;
