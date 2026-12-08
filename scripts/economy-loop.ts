@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { ModuleWriter, type World } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import type { PlaySession } from '../src/session/play-session';
@@ -101,10 +101,10 @@ export class EconomyLoop {
       rooms: trip.rooms, watches: trip.watches, hungry: kept.filter(l => l.hungry).length,
       ration: s.campaign.world.number(ModuleWriter.call('goodsPrice', 'region__s1_merchant', 'rations')) };
   }
-  // How flat the economy is (OR-5443), a reading that only improves (scripts/economy-loop.json, held by
-  // test/worth-saving-for): the coin piled up at the fifth return, and the share of what the third to fifth trips
-  // brought home that was spent (in hundredths), after the second return, when the purse first outgrows the shop.
-  static readonly baseline = 'scripts/economy-loop.json';
+  // How flat the economy is (OR-5443), a reading that only improves (held over the reference lives by the world
+  // gate's economy group, scripts/quantity/saving.ts: OR-6800): the coin piled up at the fifth return, and the share
+  // of what the third to fifth trips brought home that was spent (in hundredths), after the second return, when the
+  // purse first outgrows the shop.
   static flat(returns: Return[]): { piled: number; spent: number } {
     const later = returns.slice(2, 5);
     const earned = later.reduce((n, r) => n + this.total(r.earned), 0);
@@ -114,7 +114,6 @@ export class EconomyLoop {
   static total(m: Partial<Record<Flow, number>>): number {
     return Object.values(m).reduce((n: number, x) => n + (x ?? 0), 0);
   }
-  static held(): { piled: number; spent: number } { return JSON.parse(readFileSync(this.baseline, 'utf8')).flat; }
   // The census's own players, their purse turn by turn.
   static purses(walked: Walked[]): { walk: string; coin: number[]; rations: number[] }[] {
     return walked.filter(w => w.walk.startsWith('s0')).map(w => ({ walk: w.walk, coin: w.turns.map(t => t.coin),
@@ -133,9 +132,9 @@ export class EconomyLoop {
           .map(p => this.name(p)).join(', ')}]; deepest ${r.deepest}, rooms ${r.rooms}, `
         + `${r.watches} watches, ${r.hungry} acts hungry, a ration ${r.ration}${r.fell ? ', FELL' : ''}`);
     }
-    const flat = this.flat(returns), held = this.held();
-    console.log(`flat: ${flat.piled} coin piled at the fifth return (held ${held.piled}); ${flat.spent}% of the third `
-      + `to fifth trips' earnings spent (held ${held.spent}%)`);
+    const flat = this.flat(returns);
+    console.log(`flat: ${flat.piled} coin piled at the fifth return; ${flat.spent}% of the third to fifth trips' `
+      + 'earnings spent (held over the reference lives: scripts/quantity/saving.ts)');
     if (argv.includes('--trips')) { return 0; }
     const { walked } = await RepetitionCensus.run();
     for (const p of this.purses(walked)) {

@@ -204,8 +204,10 @@ Feature: Markets and prices
   Scenario: is saved for, bought, and changes the expedition after
     Spec: test/worth-saving-for.test.ts
     In: something in the first town worth saving for
-    Test: is saved for, bought, and changes the expedition after
-    Status: closed (1 Dec, boredom2-1201): the Company's old hand, a cleric of the fourth rank, comes up to the board's
+    Test: is saved for and bought: taken on at her price once the purse holds it, never before
+    Status: closed (1 Dec, boredom2-1201; 8 Dec, purse2-1214: the spec holds on s0 that she is taken on at her price at
+      the trip after the purse first holds it, never before; whether she changes the expedition after, and the economy's
+      flatness, are held over seven lives by the world gate's economy group, scripts/quantity/saving.ts, OR-6800): the Company's old hand, a cleric of the fourth rank, comes up to the board's
       fire on the company's first return and says her price, 150 coin; she is taken on only once the purse holds it
       (data/generation/town/notice.kyrt, returnveteran). On s0 the careful player saves to it by the fourth return,
       takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness, held
