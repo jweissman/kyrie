@@ -29,9 +29,9 @@ export class Outmatched {
       || !!DangerSense.reckon(campaign, id)?.mortal);
   }
   // The bands an aim names, or that stand where it names, that could be beyond a company going alone.
-  private static bands(campaign: Campaign, o: Objective): string[] {
+  private static bands(campaign: Campaign, o: Objective, alone = true): string[] {
     const w = campaign.world, actor = campaign.playerActor, read = campaign.readout;
-    if (!actor || read.partyIds.length > 1 || (w.relates('travelsWith') && w.related('travelsWith').length)) {
+    if (!actor || alone && (read.partyIds.length > 1 || (w.relates('travelsWith') && w.related('travelsWith').length))) {
       return [];
     }
     const byId = EntityIndex.of(campaign.module.entities).byId, named = [...Stakes.named(campaign, o)];
@@ -39,6 +39,11 @@ export class Outmatched {
       .map(r => r.args[0]!) : [id]).filter(id => id !== actor && byId.get(id)?.type === 'group'
       && w.test(ModuleWriter.call('able', id))
       && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', id)))))];
+  }
+  // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
+  // (a contested opening's lead: ContestedLead).
+  static outmatches(campaign: Campaign, o: Objective): boolean {
+    return this.bands(campaign, o, false).some(id => DangerSense.beyond(campaign, id));
   }
   // The bands of the aims an act offered here would give (an act asserting what the aim holds by), whose warning the
   // giver says as it is given: reckoned ahead while the player reads (DangerAhead, OR-145 (b)), so that the act reads

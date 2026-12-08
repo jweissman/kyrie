@@ -20,7 +20,7 @@ Module oubliette "The mill at the ford" {
     Incident miller "Aled Hale, roped to his own wheel-shaft" of miller resolved when freed(party).
     Core captain "Captain Morrow in the mill yard" of captain resolved when beaten(party) or paid(party).
     Turn "Morrow is gone from the mill" when beaten(party) or paid(party).
-    Done when slipped(party) or ((beaten(party) or paid(party)) and at(party, yard)).
+    Done when slipped(party) or thrown(party) or ((beaten(party) or paid(party)) and at(party, yard)).
   }
   Place pit "The oubliette" is room. Place cellar "The wheel-race cellar" is room.
   Place yard "The mill yard" is room.
@@ -241,10 +241,10 @@ Module oubliette "The mill at the ford" {
     Result "The ropes fall. Aled takes his threshing-flail off its hook. 'Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they're all on us. Then I'll stand with you.'".
   }
 
-  Topic aled_silver with miller "Ask Aled where the toll-silver is" when travelsWith(miller, actor) once {
-    Says "'Under the wheel-pit floor, where my father kept his. The charter gives the mill the ford toll. The lord's share I kept, since there's been no lord.'".
-    On discuss { Assert knows(actor, charter). }
-  }
+  // Aled, cut loose, says where the silver lies; and, to one who came asking after a sister, where she went. Said in the
+  // cellar as he joins, never a talk held open.
+  Event aled_charter at cellar when freed(party) and travelsWith(miller, party) and not knows(party, charter) "'Forty years of the lord's share under that floor. The charter gave the mill the toll, and no lord has come for his share since.'" said by miller teaches charter.
+  Event aled_sister at cellar when freed(party) and travelsWith(miller, party) and knows(party, why_lost) "'Your sister? Midsummer. She crossed with two from {town}, up toward the woods. They came back over the ford. She didn't.'" said by miller.
   // The second way out (the toll-silver used, OR-7759): dug up where the charter's share was kept, and given Morrow.
   Relation dug(group). Relation paid(group).
   Action dig_silver(actor: group) "Lift the wheel-pit flags and dig" {
@@ -264,18 +264,13 @@ Module oubliette "The mill at the ford" {
   }
   // The third: out through the wheel-slot and down the race to the ford, past Morrow at the wheel overhead, while the
   // band sleeps. Allowed, at its cost, which the world keeps (Aled hanged at noon, the mill Morrow's, Wenna's grudge).
-  Relation slipped(group). Relation heard(group).
-  Entity dc_race: difficulty "under Morrow's feet". Initially Set toBeat(dc_race) to 12.
+  Relation slipped(group).
   Action slip_out(actor: group) "Slip out through the wheel-slot to the ford" {
     Description "Grey daylight through the slot, and the race running out under the wheel. Morrow stands up there.".
-    Requires able(actor) and at(actor, cellar) and gearBack(actor) and holds(captain, yard) and not slipped(actor)
-      and not heard(actor).
+    Requires able(actor) and at(actor, cellar) and gearBack(actor) and holds(captain, yard) and not slipped(actor).
     Time 10 minutes.
-    Resolve check(actor, stealth, dc_race).
     On success { Assert slipped(actor). Retract at(actor, cellar). Assert at(actor, to). }
-    On failure { Assert heard(actor). }
     Result "Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.".
-    Otherwise "A paddle creaks. 'Who's in my race?' Morrow leans over the rim, and you drop back into the cellar.".
   }
   // Noon (hangsAt): with the company in the mill, Aled is dragged to the wheel, and hangs within the hour unless Morrow
   // is beaten or paid; with the company gone from it, he hangs at noon.
@@ -325,9 +320,6 @@ Module oubliette "The mill at the ford" {
   Event yard_default at yard when at(party, yard) and holds(captain, yard) and knows(party, why_default) "'Kell's in the barn with a nose like a turnip, loft-rat. He wants a word.'" said by captain.
   Event yard_order at yard when at(party, yard) and holds(captain, yard) and knows(party, why_order) "'The clerk! Count this, clerk. One noose on the wheel.'" said by captain.
   Event yard_map at yard when at(party, yard) and holds(captain, yard) and knows(party, why_map) "'The treasure-hunter! Find my silver down there?'" said by captain.
-  Topic aled_sister with miller "Ask Aled about your sister" when knows(actor, why_lost) once {
-    Says "'Midsummer. She crossed with two from {town}, up toward the woods. They came back over the ford a week later. She didn't.'".
-  }
   Event yard_rider at yard when at(riders, yard) and not beaten(party) "'Captain! To the gate!' Six riders tumble out of the barn, belts in their hands." said by riders.
   // A bout, not a killing: whoever goes down first is beaten (the adit badger's rule), so a lost yard is a lesson.
   Initially Assert yields(captain). Initially Assert yields(riders).
@@ -376,6 +368,16 @@ Module oubliette "The mill at the ford" {
     and not state(bellrope, cut) and holds(captain, yard) and inMill(party) toward bellrope "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.".
   Objective o_yard when state(bellrope, cut) and not been(party, yard) and holds(captain, yard) and inMill(party) toward yard "Captain Morrow keeps the mill yard. Stop him before noon.".
   Objective o_morrow when been(party, yard) and holds(captain, yard) and inMill(party) and not routed(captain) and not dead(captain) toward yard "Captain Morrow stands in the mill yard, under the noose on the wheel. Beat him.".
-  Rule released when (beaten(party) or paid(party) or slipped(party)) and contested(?p) { Retract contested(?p). }
+  // The way out where Morrow is beyond the company: held beside the fight, the gold leads here only where the yard
+  // reads grave or deadly (ContestedLead), at its cost.
+  Objective o_slip when been(party, yard) and holds(captain, yard) and inMill(party) and gearBack(party) and not slipped(party)
+    and not routed(captain) toward cellar "Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.".
+  // A lost bout in the yard (yielded): Morrow's men pitch the company out over the ford, where the origin begins. The
+  // world keeps the cost as it keeps a slip's: gone from the mill at noon, Aled hangs.
+  Relation thrown(group).
+  Rule thrown_out when (yielded(party, captain) or yielded(party, riders)) and holds(captain, yard) and at(party, yard)
+    and not thrown(party) says "Morrow's men drag you to the gate and pitch you into the ford. 'Come back, and you hang beside him.'" {
+    Retract at(party, yard). Assert at(party, to). Assert thrown(party). }
+  Rule released when (beaten(party) or paid(party) or slipped(party) or thrown(party)) and contested(?p) { Retract contested(?p). }
   Goal false.
 }
