@@ -472,7 +472,9 @@ Feature: Incremental computation
       narration; presentation never calls offered() itself (a lint or a spec counting the calls); the decision's time
       and the count of groundings measured before and after; the frame built so and built whole equal | the owner,
       7 December (asks/2026-12-07-maturity-path.md, Slice 3)
-    Status: open (7 Dec)
+    Status: open (7 Dec). Measured the same night: offered() is already kept per world and player
+      (CampaignGrounding.offered's memo), so ScreenModel.marks' further calls are hits; the cut is integrity (one
+      derivation, and a lint that presentation asks none), not time
     When: M22-beta, Instruments
 
   @OR-7966 @P1 @requirement
@@ -482,7 +484,12 @@ Feature: Incremental computation
       forecast ask for it. The perf map of 7 December: forecasts 4.85 s, 28% of the reference walk, 4.78 s of it in
       the frame (glance, aim-aside, outmatched); the slow acts about 1 s, expected about 150 ms | the lead's perf map
       (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December (asks/2026-12-07-maturity-path.md, Slice 4)
-    Status: open (7 Dec)
+    Status: open (7 Dec). The design call, 7 December: a frame that reads only kept forecasts depends on how far the
+      reckoning ahead has got, so the same act could draw two frames (against replay by semantic id and kept traces);
+      deterministic is a frame without forecasts and always a second frame with them (as DangerSense.later does in a
+      fight), every client and the specs that read a warning taking the second. A cheaper trial is no way round: a
+      rehearsed fight's profile is flat (its steps 34%, tactics 19%, the setup 10.5%, nothing over 3.4%; 7 ms a fight
+      of three against three), and fewer trials would move verdicts (OR-6803)
     When: M22-beta, Instruments
 
   @OR-7967 @P2 @direction
