@@ -549,3 +549,14 @@ Feature: Fights that cost
       regiment-scale, duels and brawls | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-8025 @P1 @direction
+  Scenario: Combat rethought, a design before the page
+    Wanted: A design for the fight before another page is built: JRPG clarity (clear indications, little hidden); a
+      play button (autobattle) that plays the fight on while showing plainly what happens, the player free to take a
+      turn back; a pacing of action meters that count down and points built up in the fight spent on what is done (a
+      spell two, for its concentration); the page's head coherent (OR-8024). Measured against the reference loop's
+      fights and proved on the yard first | the owner's play, 8 December: "Combat is still really underwhelming … it
+      needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md)
+    Status: open (8 Dec)
+    When: M22-beta, Game

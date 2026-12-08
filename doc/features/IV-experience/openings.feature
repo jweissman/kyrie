@@ -348,3 +348,26 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
+
+  @OR-8022 @P1 @requirement
+  Scenario: The oubliette's premise caused: why the company is down there, why it is dangerous, why a way out
+    Wanted: The opening establishes its scenario with cause and specificity, as facts the world holds and the talk
+      tells: who put the company in the oubliette and why, or what brought it down; what makes the place dangerous (one
+      or more reasons the world keeps); why a way out exists and what it costs; the dialogue in the voice of people with
+      their own stake, never a canned frame. A reason for having come may be drawn from a table, but it is a fact the
+      rest of the opening reads. Design first (a page in doc/design/teleplays/oubliette.md's line), then built | the
+      owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot here? … Cause and effect
+      is the heart of narrative … dangerous situations should have one or more reasons to exist" (asks/2026-12-08-play-notes.md)
+    Status: open (8 Dec)
+    When: M22-beta, Game
+
+  @OR-8023 @P1 @direction
+  Scenario: Several openings, each a different puzzle on the same beats
+    Wanted: More than one start, drawn so that a second life meets another: each exemplifies a different puzzle or
+      kind of situation, all on roughly the same beats (find light, find companions, deal with a puzzle, a fight, the
+      release), each with its premise caused (OR-8022). Built from the oubliette's kit as situations and kits, not
+      copies of it; the contested openings' knots (owner-contested-1206) a source | the owner's play, 8 December:
+      "it's already very dull doing this more than once; we need several different possible starts"
+      (asks/2026-12-08-play-notes.md)
+    Status: open (8 Dec)
+    When: M22-beta, Game
