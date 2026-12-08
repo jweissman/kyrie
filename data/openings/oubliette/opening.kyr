@@ -153,7 +153,8 @@ Module oubliette "The mill at the ford" {
   // The grate is forced, never walked through (the owner, 9 December, OR-8092: "you can just walk out of the oubliette
   // without breaking door or any skill check"): reached by the rope or Wenna's shoulders, its rusted bar wrenched out by
   // a roll of brawn, easier with Wenna's nail to lever it (a tool given). A failure is heard: the bar rings, and the
-  // time it takes runs on toward noon.
+  // time it takes runs on toward noon; but it loosens the bar, so that a weak arm comes through in the end, never
+  // held at the grate (a mage's first hour, CI's full run of d728d9c93).
   Relation grateForced(group).
   Entity dc_grate: difficulty "against the rusted bar". Initially Set toBeat(dc_grate) to 15.
   Action force_grate(actor: group) "Wrench out the rusted bar of the grate" {
@@ -163,8 +164,9 @@ Module oubliette "The mill at the ford" {
     Time 10 minutes.
     Resolve check(actor, brawn, dc_grate).
     On success { Assert grateForced(actor). }
+    On failure { Decrease toBeat(dc_grate) by 2. }
     Result "The bar comes out of the stone with a scream of rust. The grate swings up on one hinge.".
-    Otherwise "The bar groans and holds. Overhead, boots stop, and walk on.".
+    Otherwise "The bar groans and holds, looser than it was. Overhead, boots stop, and walk on.".
   }
   Rule nail_lever when travelsWith(wenna, party) and toBeat(dc_grate) > 10 { Set toBeat(dc_grate) to 10. }
   Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when grateForced(party) "The grate is shut far above. One bar of it is rusted through.".
@@ -273,20 +275,22 @@ Module oubliette "The mill at the ford" {
   }
   // The third: out through the wheel-slot and down the race to the ford, past Morrow at the wheel overhead, while the
   // band sleeps. Earned, never a sure act (the owner, 9 December, OR-8092): a roll of stealth past Morrow, its failure
-  // met (seen, hauled up into the yard, the band roused). Made, at its cost, which the world keeps (Aled hanged at noon,
-  // the mill Morrow's, Wenna's grudge), said before it is taken.
+  // met: seen, hauled out of the race and pitched into the ford before the roused barn, as a lost bout is (the opening
+  // left; a slip failed had stood the company in the yard with nothing to do there: CI's full run of d728d9c93). Made
+  // or not, at its cost, which the world keeps (Aled hanged at noon, the mill Morrow's, Wenna's grudge), said before
+  // it is taken.
   Relation slipped(group). Relation seen(group).
   Entity dc_slip: difficulty "past Morrow at the wheel". Initially Set toBeat(dc_slip) to 13.
   Action slip_out(actor: group) "Slip out through the wheel-slot to the ford" {
-    Description "Morrow stands at the wheel overhead. Seen, his band wakes. Gone, you leave Aled to hang at noon.".
+    Description "Morrow stands at the wheel overhead. Seen, you are pitched into the ford. Either way, Aled hangs at noon.".
     Requires able(actor) and at(actor, cellar) and gearBack(actor) and holds(captain, yard) and not slipped(actor)
       and not seen(actor).
     Time 10 minutes.
     Resolve check(actor, stealth, dc_slip).
     On success { Assert slipped(actor). Retract at(actor, cellar). Assert at(actor, to). }
-    On failure { Assert seen(actor). Retract at(actor, cellar). Assert at(actor, yard). }
+    On failure { Assert seen(actor). Assert thrown(actor). Retract at(actor, cellar). Assert at(actor, to). }
     Result "Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.".
-    Otherwise "A paddle groans under you. Morrow looks down into the race. 'Rats in my wheel!' His men haul you up into the yard.".
+    Otherwise "A paddle groans under you. Morrow looks down into the race. 'Rats in my wheel!' His men haul you out by the collar, and the barn turns out to watch you pitched into the ford. 'Come back, and you hang beside him.'".
   }
   // Noon (hangsAt): with the company in the mill, Aled is dragged to the wheel, and hangs within the hour unless Morrow
   // is beaten or paid; with the company gone from it, he hangs at noon.
@@ -319,7 +323,7 @@ Module oubliette "The mill at the ford" {
   // His band of six, asleep in the barn after the night's ride, until the bell wakes them (Numbers: the prose's six).
   Person riders "Morrow's riders" nowhere {
     Role "Morrow's band of sell-swords, half-dressed, woken by the bell". Ancestry human. Calling warrior. Level 1. Numbers 6. Pronouns they. Temperament territorial. Lair yard.
-    Arrives at yard when at(party, yard) and (state(bellrope, taut) or seen(party)) and not beaten(party).
+    Arrives at yard when at(party, yard) and state(bellrope, taut) and not beaten(party).
     Arrives "The bell over the gate clangs.".
     Warns "Six riders stand at the captain's back, blades out.".
   }
