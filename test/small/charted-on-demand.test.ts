@@ -108,19 +108,6 @@ describe('the map\'s journeys, planned on demand', () => {
     const asked = TravelQuestion.on(Narrator.leaf(c, charted), charted).travel!;
     expect(asked.rows.map(r => r.place)).toEqual(expect.arrayContaining(['t__barrow']));
   });
-  it('plan no road and nothing for the map while it is hidden, the scene\'s rows the same (OR-7965)', async () => {
-    // No map earned: charting lays the leads the menu offers, and neither the roads nor the places only the map
-    // reaches, which no row shows (MenuModel.destinations); route planning had been 13% of every frame.
-    const t = await Tiny.start(fen, { chart }), c = t.campaign;
-    await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
-    const s = ScreenModel.build(c);
-    const { out: charted, n } = counted('mapped', () => Itineraries.charted(c, s));
-    expect(n).toBe(0);
-    expect({ roads: charted.roads, mapped: charted.mapped }).toEqual({ roads: [], mapped: [] });
-    expect(charted.destinations!.map(d => d.id)).toEqual(Itineraries.destinations(c).map(d => d.id));
-    const rows = (x: Screen) => Doable.of(Narrator.leaf(c, x).glance!, x);
-    expect(scene(rows(charted))).toEqual(scene(rows(s)));
-  });
   it('walk about the town by its own ways, as a search across the open country walks it', async () => {
     const t = await Tiny.start(fen, { chart, earned: true }), c = t.campaign;
     // Down the lane and back to the green: the yard gate known, the tanyard a walk of two ways from the green.

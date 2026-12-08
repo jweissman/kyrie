@@ -13,10 +13,15 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
       and Emergent Friction: "Subtractable and replaceable subsystems"
     Note: crosses V installed-domains; Tethys plays without Imbar (test/small/boundary-tethys)
 
-  Scenario: plan no road and nothing for the map while it is hidden, the scene's rows the same (OR-7965)
-    Spec: test/small/charted-on-demand.test.ts
-    In: the map's journeys, planned on demand
-    Test: plan no road and nothing for the map while it is hidden, the scene's rows the same (OR-7965)
-    Sources: OR-7965 (the r3 brief; the owner's maturity path, Slice 4): charting over ten gold-led frames on s0 147 ms
-      to 27 ms; the frames of nine gold-led lives on three seeds the same row for row, but for the marks of journeys no
-      row drew (the road to the stair under the fallen stones)
+  @OR-7965 @P1 @requirement
+  Scenario: No chart and no route planned without a map or a way out of the hex
+    Wanted: Where no map is earned and no way leaves the hex (compactification), the frame builds no chart, plans no
+      itinerary and draws no map rows, and their reads leave the reading: the perf map of 7 December found route
+      planning 13% of every frame. Subtracted, not memoized: the work the player cannot see is not done | the lead's
+      perf map (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December (asks/2026-12-07-maturity-path.md, Slice 4)
+    Status: open (7 Dec). Tried and reverted the same night (26a37837a): charting without the map earned (Surfaces 'the_map')
+      cut its time 147 to 27 ms, but 35 specs of CI's suite travel by the map in lives that have not earned it
+      (adventures set out for on the map, journeys leg by leg, the way drawn on the map, the first goal's place on the
+      map): the engine's travel and plan paths read the map's journeys whatever the menu shows. The cut wants the
+      condition the map itself is opened by, or those paths to plan for themselves, not the menu's
+    When: M22-beta, Instruments
