@@ -4,6 +4,7 @@ import type { VocabularyContext } from './vocabulary';
 import { SymbolReferences, type SymbolOccurrence, type SymbolRole, type SymbolSought } from './symbol-references';
 import { ComputedRelations } from './computed-relations';
 import { EngineOwned } from './engine-owned';
+import type { ActionIdentity } from './action-identity';
 
 // One file of an installation, parsed (ModuleParser.parseWithin), and its path.
 // lowered: where the file is a script's lowering (a .scene, a .persona: SceneLowering), the script's line for each of
@@ -31,6 +32,8 @@ export interface SymbolDeclaration {
   scope: 'own' | 'shared'; origin: SymbolOrigin; span?: SymbolSpan; authored?: SymbolAuthored;
   // What an entity is (place, group, situation…), or that an act is a topic.
   type?: string; meaning?: string; types?: string[]; verb?: VerbDeclaration;
+  // An act's identity, as the module made gave it (ActionIdentities, OR-7968).
+  identity?: ActionIdentity;
 }
 export type SymbolBinding = { status: 'bound'; to: SymbolDeclaration } | { status: 'ambiguous'; candidates: SymbolDeclaration[] }
   | { status: 'language' } | { status: 'catalog' } | { status: 'lexical' } | { status: 'unresolved' };
@@ -42,7 +45,7 @@ export interface SymbolReference {
 }
 interface DeclarationInput {
   source: SymbolSource; unit: string; scope: 'own' | 'shared'; namespace: SymbolNamespace; name: string;
-  type?: string; meaning?: string; types?: string[]; verb?: VerbDeclaration;
+  type?: string; meaning?: string; types?: string[]; verb?: VerbDeclaration; identity?: ActionIdentity;
 }
 interface DeclarationSite { span: SymbolSpan; lowered: boolean }
 const searched: Record<SymbolSought, readonly SymbolNamespace[]> = {
@@ -198,7 +201,8 @@ export class SymbolTable {
       this.add({ source, unit, scope, namespace: 'kind', name: k });
     }
     for (const a of m.actions) {
-      this.add({ source, unit, scope, namespace: 'act', name: a.id, ...(a.topic ? { type: 'topic' } : {}) });
+      this.add({ source, unit, scope, namespace: 'act', name: a.id, ...(a.topic ? { type: 'topic' } : {}),
+        ...a.identity ? { identity: a.identity } : {} });
     }
     for (const r of m.rules ?? []) { this.add({ source, unit, scope, namespace: 'rule', name: r.id }); }
     for (const o of m.observations ?? []) {

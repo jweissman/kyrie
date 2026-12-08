@@ -19,6 +19,7 @@ import { ModuleExports, type ExportEntry } from './module-exports';
 import { ModuleFiles } from './module-files';
 import { StandardRules } from './standard-rules';
 import { ModuleSymbols } from './module-symbols';
+import { ActionBinding } from './action-binding';
 import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
 import { ModuleExtension } from './module-extension'; import { ParseWeights } from './parse-weights';
@@ -232,10 +233,15 @@ export class ModuleBundle {
     });
     const all = local.fingerprint();
     return read.map((r, i) => {
-      if (r?.kinds === all) { return r.module; }
+      if (r?.kinds === all) { return ModuleBundle.filed(r.module, files[i]!.path); }
       const reader = local.fork(), module = this.parsed(reader, files[i]!, sources[i]?.declared);
-      local.install(module.catalog); return module;
+      local.install(module.catalog); return ModuleBundle.filed(module, files[i]!.path);
     });
+  }
+  // Its references to acts said where they were written: in its file (its own copy, parsed: see parsed).
+  private static filed(module: Module, path: string): Module {
+    for (const r of module.bound?.acts ?? []) { r.file ??= Diagnostics.short(path); }
+    return module;
   }
   // Several files of one module, joined: the first's identity, everything each declares. What each file declares
   // for itself as it is read (a way's kind, a thing's state) is declared once; anything else declared twice is still
@@ -266,6 +272,7 @@ export class ModuleBundle {
       observations: modules.flatMap(m => m.observations ?? []), objectives: modules.flatMap(m => m.objectives ?? []),
       ...modules.some(m => m.semantic) ? { semantic: modules.flatMap(m => m.semantic ?? []) } : {},
       ...modules.some(m => m.stagings) ? { stagings: modules.flatMap(m => m.stagings ?? []) } : {},
+      ...modules.some(m => m.bound) ? { bound: { acts: modules.flatMap(m => m.bound?.acts ?? []) } } : {},
       ...LocalKinds.merge(...modules.map(m => m.catalog)) }, !part);
   }
   // `Rules settle.` is the module's, whichever of its files says it: every rule of every file settles (OR-8052). Read
@@ -426,7 +433,8 @@ export class ModuleBundle {
       valued: sources.some(Boolean), reads, part: !!host });
     const composed = kept ? ModuleBundle.owned(CompiledModules.filed(kept, own.map(f => f.path))) : made.module;
     const told = made.told;
-    ModuleBundle.sized(composed, options.party);
+    // Each act it names bound among its own and the shared rules', or refused where it was written (OR-7968).
+    ModuleBundle.sized(composed, options.party); ActionBinding.of(request.id, host, composed, combined);
     const staged = await StagedSituations.read(composed, source, own);
     // What it names of the canon is given it, and bound as the world's own (see ModuleCanon).
     const given = ModuleCanon.give(composed, manifest.canon ?? [], canon, path);

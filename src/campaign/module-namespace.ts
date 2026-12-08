@@ -1,5 +1,5 @@
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
-  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename } from 'kyr-lang';
+  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename, type ActionIdentity } from 'kyr-lang';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import type { ExportRole } from './module-exports';
@@ -123,7 +123,7 @@ export class ModuleNamespace {
     // what it moves, and the campaign never changes an operator (see Campaign.fork). A deep copy here had been the
     // largest copy of an install (compile-once-plan.md step 3).
     return CheckedActions.derived({ ...action, id: shared ? action.id : `${this.bindings.id}__${action.id}`,
-      name: this.text(action.name, bound),
+      identity: this.identity(action, shared), name: this.text(action.name, bound),
       ...(action.report ? { report: this.text(action.report, bound) } : {}),
       ...(action.otherwise ? { otherwise: this.text(action.otherwise, bound) } : {}),
       ...(action.told ? { told: action.told.map(t => ({ ...t, text: this.text(t.text, bound),
@@ -139,6 +139,13 @@ export class ModuleNamespace {
       success: action.success.map(c => this.change(c, bound)), failure: action.failure.map(c => this.change(c, bound)),
       ...(action.resolve ? { resolve: this.call(action.resolve, bound) } : {}),
       ...(action.duration ? { duration: this.value(action.duration, bound) } : {}) }, action, this.names);
+  }
+  // An act's one identity as installed (OR-7968): the installation's own, by the name its declaration gave it, however
+  // it is stored (its id here, a shadowing's own_ before it: ModuleShadow); a shared rule's, the rules module's.
+  private identity(action: Operator, shared: boolean): ActionIdentity {
+    const declaration = action.identity?.declaration ?? action.id;
+    return shared ? action.identity ?? { installation: this.rules.id, declaration }
+      : { installation: this.bindings.id, declaration };
   }
   private text(text: string, bound: string[] = []): string {
     return ObservationText.scope(text, call => this.call(call, bound),
@@ -196,6 +203,8 @@ export class ModuleNamespace {
       ...original.semantic ? { semantic: original.semantic.map(r => this.semantic(r)) } : {},
       initial: original.initial.map(c => this.change(c)), goal: this.predicate(original.goal),
       actions: definition.schemas!.map(a => this.action(a)) };
+    // Its references to acts were bound as it was loaded (ActionBinding); installed, its acts carry their identities.
+    delete module.bound;
     const extensions = definition.extensions?.map(e => ({ ...e, actor: this.entities[e.actor]!,
       actions: e.actions.map(id => this.rules.actions.some(a => a.id === id) ? id : `${this.bindings.id}__${id}`),
       goals: e.goals.map(g => ({ ...g, id: `${this.bindings.id}.${g.id}`, when: this.predicate(g.when),

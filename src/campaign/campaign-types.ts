@@ -4,7 +4,7 @@ import type { CommandResolution } from './command-resolution';
 import type { CampaignDefinition } from './definition';
 import type { Creature } from '../creature';
 import type { Fighter, CombatEvent } from '../model';
-import type { Module, WorldState } from 'kyr-lang';
+import type { ActionIdentity, Module, WorldState } from 'kyr-lang';
 import type { PendingAction } from './campaign-tick';
 
 // What a campaign is and leaves behind: its state, its save, and the record of each command.
@@ -69,6 +69,9 @@ export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boole
 export interface CampaignEvent {
   resolution?: CommandResolution;
   action: string; elapsed: number; changes: string[];
+  // The act committed, by its one identity (OR-7968): read off the act carried out, never looked up by its name; the
+  // same act under whatever name its installation stores it by (action).
+  act?: ActionIdentity;
   result: 'success' | 'failure'; combat: CombatEvent[]; npc?: NpcDecision[];
   response?: string;
   // Who said the words after it: its transition's (Transitions.speaker), kept with what was told so that every

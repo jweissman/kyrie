@@ -1,4 +1,5 @@
 import { SceneMap } from './scene-map';
+import { ActionIdentities } from './action-identity';
 import { WorldReceipts } from './world-receipts';
 import type { Module } from './module';
 import { CatalogParser } from './catalog-parser';
@@ -69,9 +70,14 @@ export class ModuleMade {
     });
     module.sites = sites.finish(at.text, references);
     SceneMap.made(at.text, module, context);
+    // Its references to acts, each where it was written (a scene script's at the line its author wrote: SceneMap).
+    const acts = ActionIdentities.references(module, occurrences, (line, column) => {
+      const place = SceneMap.at(at.text, line, column);
+      return place && { file: place.file, line: place.line, column: place.column };
+    });
     // A module that never says what would end it goes on: Goal false is the default, and one file of a module in
     // several files says it for all of them.
-    return ModulePhases.conformed(bound);
+    return ModulePhases.conformed(bound, acts);
   }
   // The module's own kinds of thing and of creature, each where it is declared.
   private static kinds(fields: Field[], starts: number[]) {
