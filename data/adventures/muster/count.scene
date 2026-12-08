@@ -1,0 +1,56 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+SITUATION mu-coin-hint at causeway2
+[unless muCoinFound] *Under the milestone marked XLI, the stone has a shallow square worn into it. A bronze edge shows below the lichen.*
+---
+SITUATION mu-count-square at green
+[id mu_count_square] [when befell(ash_count_begun) and not befell(ash_broken)] *Grey boards arrive at Kell with the supply carts. The reeve has put one under the bench, where the children chalk over its columns.*
+[id mu_ash_broken] [when befell(ash_broken)] *The tally-board is gone. Cattermole has set the empty frame up as a notice for lost goats.*
+[id mu_ash_triumphs] [when befell(ash_triumphs)] *A grey clerk stands at the green and counts the Cohort's carts as they pass. The road is still open; nobody is allowed to leave it.*
+---
+PERSON mu_general: General Corvin, nowhere
+Role "the Ash's road commander, here to turn the old paved road into a march". Ancestry human.
+Calling warrior. Level 5. Manner proud. Carries spear.
+Arrives at green when befell(ash_count_begun) and not befell(general_broken) and not befell(general_served).
+*General Hask studies the ford as if it were a line on a map. 'The Cohort kept this road by counting its mouths,' he says. 'I need only count its carts.'*
+AGAIN:
+GENERAL (says Hask). The road holds. For now.
+---
+PERSON mu_column: the road column, nowhere
+Role "the Ash's marching guard, sent to take the ford". Ancestry human. Calling warrior. Level 3. Numbers 5.
+Temperament obedient. Uses go, assail. Plans 5 steps.
+Arrives at green when befell(ash_count_begun) and not befell(general_broken) and not befell(general_served).
+WARNS:
+*Five soldiers leave the supply carts and spread across the green. Their shields are marked for the first cohort.*
+---
+SCENE mu-show-order with cattermole
+> [id mu_show_order] [once] [if you know mu_order_known] [if mu_general is at green] Show Cattermole the Cohort's sealed road order
+*The reeve reads the empty line twice.*
+REEVE (he says). They left their own dead out of the count. Hask wants to count my carts.
+*He calls the road wardens, who close the ford to the column. Hask takes his men east.*
+(Assert befell(general_broken).) (Retract at(mu_general, green).) (Retract at(mu_column, green).)
+---
+EVENT mu_general_falls when at(mu_general, green) and not able(mu_general) and (not able(mu_column) or routed(mu_column)) and assails(mu_column, party)
+*The column breaks. Hask drops his spear and walks east alone, leaving the old road to the Cohort.*
+(Assert befell(general_broken).)
+---
+SCENE mu-ri-oath with cattermole
+> [id mu_ri_oath] [once] [unless muGift] [when befell(company_sworn_ri)] Tell Cattermole the company is sworn to the Rì
+*Cattermole gives you a stamped pass for the supply carts.*
+REEVE. The Cohort can feed one more company on the road. Do not make me regret the arithmetic.
+(muGift) (3 gold more)
+---
+SCENE mu-ash-oath with pryor
+> [id mu_ash_oath] [once] [unless muRejected] [when befell(company_sworn_ash)] Tell Pryor the company is sworn to the Ash
+*Pryor turns the company away from his counter.*
+GIL (and slides the door bolt home). The old road takes no toll from the Ash.
+(muRejected) (Assert refusesService(pryor, actor).)
+---
+SCENE mu-board with cattermole
+> [id mu_board] [once] [if you hold ash_tally] [unless muBoardRead] Show Cattermole the company's grey board
+*Cattermole pulls the board's pin from its head and breaks the slate over his knee.*
+REEVE (CONT'D). No carts of mine under that column.
+*He throws the pieces into the ford.*
+(muBoardRead) (Spend ash_tally from actor.)

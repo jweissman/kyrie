@@ -1,0 +1,31 @@
+---
+id: dorothea
+title: The Dorothea
+description: Skerrow: a green island three days out, forty-one souls, a stone jetty, sheep, and a tower with a lamp in it that was old when the roads were young.
+---
+SITUATION jetty-scene at jetty
+[id jetty_scene] [unless hull is at jetty] *Skerrow's jetty: a hundred feet of dry-stone wall running out into green water, with a ring in it every ten feet and a rowing boat tied to the third. Nothing else is moored here.*
+[id jetty_landing] [if hull is at jetty] *Skerrow jetty: dry stone running out into green water, a ring in it every ten feet, and the boy who caught the line sitting on the third ring with his heels over the edge. Up the shingle is the hamlet, its smoke lying flat; above it, alone on the one hill, the white tower. Every face on the island has come to the door to see who the Dorothea has brought, and is pretending to be looking at the weather.*
+---
+SITUATION green-scene at green
+*Skerrow green: a dozen low houses with their backs to the west, a well, a flagpole with nothing on it, and sheep who do not see why you should be there. Above the roofs, on the island's one hill, a white tower.*
+---
+SITUATION gull-scene at gull_room
+*The Gull's kitchen is the island's inn, shop, post office and court. A black range, a long scrubbed table, a ledger of debts in a hand that has never forgiven anyone, and on the wall a framed paper nobody has read since the frame was bought.*
+---
+SITUATION path-scene at hill_path
+*The path climbs between walls of grey stone fitted without mortar, and the sheep keep to the lee of them. Far below, the jetty, and past it the sea to every side of the world.*
+---
+SITUATION foot-scene at pharos_foot
+*The Pharos: a round tower of black stone, fitted without mortar, rising out of a floor of the same, the joints so fine you cannot find the mark of a knife. A newer door, oak and iron, is set in the old arch, and over the arch a line of letters in the old imperial tongue, much weathered, and under that a line in an older script that has been scrubbed at with sand.*
+---
+SITUATION lamp-scene at pharos_lamp
+*The lamp room: a great bronze reflector the width of a door, a lens of green glass in an iron frame, a brass lamp with a ring of wicks, and a smell of whale oil and warm metal. All round the room, under the glass, the sea.*
+---
+PERSON kestle: Marren Kestle, at pharos_lamp
+Role "keeper of the Pharos". Ancestry human. Peaceable. Pronouns she. Manner proud. Likeness "abbess".
+*A tall woman in a seaman's jersey is on her knees at the lamp's brass foot with a rag, polishing a part of it that is already bright.*
+MARREN (she says) (without turning). Hold the stair rail, (beat) and don't breathe on the lens. My grandfather's grandfather's trimming-knife is on the shelf, if you need to see what I trim with. I have never been asked what the lamp is for. I have always been asked what I will take for it.
+AGAIN:
+*Marren Kestle does not stop polishing.*
+MARREN. The lens is the same as you left it. Do you think it has changed? Everyone thinks it has changed. They come up the stair expecting a different light, and go down it with the same one.

@@ -1,0 +1,93 @@
+---
+id: dorothea
+title: The Dorothea
+description: The Antlers: a drowned forest of sea-stacks a night north of Tolleth, white with guano and loud with birds; a harvest of eggs, down and fat that the House buys at its own price; a rope-ladder older than the lease; a cresset on the biggest stack that the lease forbids anyone to light.
+---
+SITUATION ledge-scene at antler_ledge
+[unless hull is at antler_ledge] *The Antlers' ledge: a wet shelf of rock, a plank-stump, ropes going up and down the faces of the stacks like rigging on a stone ship. The noise is a wall. Down drifts through it like snow in a draught.*
+---
+SITUATION hut-scene at hut_room
+*The harvest hut: a long low room roofed in turf and whalebone, hammocks in tiers, egg-trays to the rafters with straw between, a barrel of fat, and on a shelf two day-books, a green one and a grey one, with a key-and-ring branded in the covers. The air tastes of ammonia and fish and warm feathers.*
+---
+SITUATION foot-scene-antlers at stack_foot
+*The foot of the Great Stack: guano like frozen milk to the ankle, the cliff going up out of sight into a roar, and from a ring-bolt a ladder of rope and driftwood rungs, more repaired than made, going up into the cloud of wings. Beside it, a hoist-basket on a long rope, and a boy-sized hole in the rock where the harvesters sleep when the weather turns.*
+---
+SITUATION top-scene at stack_top
+[id top_scene] [when not lampLit(lamp_antlers)] *The top of the Great Stack: a green roof of turf and thrift, and on it a crowd of gannets, standing shoulder to shoulder, who regard you with great calm. At the middle an iron cresset on a post, rusted and cold. A board is nailed to the post: THE HOUSE OF MARCHBANK. LEASE OF THIS STACK. CLAUSE 7: NO FIRE UPON THIS STACK WITHOUT THE HOUSE'S LEAVE. A key-and-ring in one corner. The sea goes away on all sides without end, and not a light on it.*
+[id top_lit] [when lampLit(lamp_antlers)] *The cresset burns on the top of the Great Stack and the gannets have not moved. Hob Sedge's boys are sitting round it eating the House's sandwiches, and the sea in the dark below is full of the shapes of stones, each one showing now.*
+---
+PERSON deane: Osric Deane, at hut_room
+Role "agent of the House at the Antlers". Ancestry human. Level 2. Peaceable. Pronouns he. Manner jovial.
+Likeness "merchant".
+*A big soft man in a green waistcoat is lying in a hammock in the harvest hut with a green-bound ledger on his chest, rising and falling with his breath. He does not get up.*
+OSRIC (he says). Excuse my not rising. Deane. The House's agent, here, and not well, in the way of a man who has been well too long.
+*He lifts one finger from the green book.*
+OSRIC. You'll want to see the Prentice. Everyone does. I just have the title.
+AGAIN:
+*Osric Deane has not risen, but he has moved the green ledger from his chest to his knee, which in Osric Deane is a great exertion.*
+OSRIC. Back so soon. It is always a good sign when they come back. It means they have been disappointed by something other than me.
+---
+PERSON wick: Wick Bligh, at hut_room
+Role "prentice of the House, keeper of the Antlers' day-book". Ancestry human. Level 1. Peaceable.
+Pronouns she. Manner jovial. Likeness "scholar".
+*A girl of twelve in a sack apron, grey cuffs to the elbow, sits cross-legged on the egg-tray with a grey-bound book on her knee and a pencil behind each ear.*
+WICK (she says). Prentice, (beat) bound seven years, four to go. Wick. I do the day-book. Mr Deane does the other book, which has a green cover, and a different number in it.
+AGAIN:
+*Wick Bligh has a new pencil behind each ear and is writing so fast the tip squeaks.*
+WICK (without looking up). I put you in. The grey book, not the green one. You are down as Visitor. Mr Deane would have put Nuisance.
+---
+PERSON hob: Hob Sedge, at stack_foot
+Role "headman of the Antlers' harvest". Ancestry human. Level 3. Peaceable. Pronouns he. Manner stoic.
+Likeness "sailor".
+*A man with a face like a shut door and a rope round his waist coiled six times looks up from splicing. He has a missing finger on each hand.*
+HOB (he says) (to the splice). Sedge. Stack-man. We go up for the eggs in the dark, and down for the down in the day, and never up the same way twice. You'll want the hoist. Everyone does, the first time. Most of them only the once.
+AGAIN:
+*Hob Sedge does not look up from the splice.*
+HOB. Up the hoist or down it. Not up the ladder. The ladder is for the ones that mean to be in the book.
+---
+// ── The ladder: three ways up, one of them a danger ─────────────────────────────────────────────────────────────
+SCENE hob-hoist with hob
+> [id hob_hoist] [once] Ask Hob Sedge to take you up in the egg-basket
+HOB. It holds two, (beat) and a boy to work the winch. You go up sitting on the eggs and you don't look down and you don't talk.
+*He considers you.*
+HOB. Four of you will take three trips. I'll bill the House.
+(ladderSound)
+---
+// ── The cresset, and clause seven ───────────────────────────────────────────────────────────────────────────────
+SCENE deane-clause with deane
+> [id deane_clause] [once] Ask Osric Deane why no fire may be lit on the stack
+DEANE (to the ceiling). Clause seven. A fire on the stack puts the birds off the ledges, and a stack without birds is worth nothing, and the lease is on the harvest. That is what I am told. I have never seen a fire on the stack.
+*He turns a page.*
+OSRIC. Hob's boys used to light it for the boats, in my predecessor's time. A ship came in by it once in a gale, I'm told. There has not been a fire since I came. And the Tern went on the race, in the dark, at Whitsun, and I went up the ladder myself next day and stood by a cold basket and wrote it in the other book.
+> [id deane_books] [once] [if leafAntlers] Ask Osric Deane about the two books
+*He is quiet for so long you think he has gone back to sleep.*
+OSRIC (he says). The green book goes to the Factor. It says the birds are put off by fire, and the cresset is kept cold for the harvest. The grey one is Wick's. It says what happened.
+*He opens his eyes.*
+OSRIC. I should like it if it was never said that I knew. I should like it more if it was never said that I could have lit it.
+> [id deane_release] [once] [if birdsCounted] Show Osric Deane the count of the nests
+*He reads it, and then reads it again, and puts his thumb on the number as if it might fall off the page.*
+OSRIC (he says). The birds don't mind. No. They never did.
+*He signs the leave, his own name, not the House's, in a hand that has not been used that way for years.*
+OSRIC (he says) (with a cheerfulness that surprises both of you). I will be dismissed. Posts are not hard to come by, only to keep.
+(cressetFree)
+---
+// ── What the Prentice knows ─────────────────────────────────────────────────────────────────────────────────────
+SCENE wick-book with wick
+> [id wick_book] [once] Ask Wick Bligh to read you the day-book
+*She has been waiting, you think, to be asked for years.*
+WICK (CONT'D). Down, ninety stone. Eggs, eleven great hundred. The Tern, at Whitsun, on the race, no light on the stack, forty-two hands.
+*She turns the page.*
+WICK. Lamps and Lights: the cresset, clause seven. Rent arrears fifteen crowns. Mr Deane to send the Factor Book One.
+*She looks up.*
+WICK. Book Two is this one. He doesn't say that. I do.
+(leafAntlers) (Increase leaves(actor) by 1.) (learn leaf_antlers_d)
+> [id wick_ranks] [once] Ask Wick Bligh who is above whom in the House
+WICK (ticking on her fingers). Prentice, that's me. Clerk, that's Mr Pym at Port Ness, he writes the day-book fair so the Factor can read it. Agent, that's Mr Deane, and Mr Quillon at Skerrow. Factor is Miss Stannard in Orsett, and sometimes at the Ness. Principal is Mr Marchbank, who has a seal. Each one owes the one above, and is owed by the one below. I'm owed by nobody.
+*She considers.*
+WICK. Hob's boys owe me eggs.
+(knowsRanks)
+---
+EVENT tow_comes when towCalled(hull) and troubled(hull) and watch(clock) >= raceAt(hull) + 14
+*The harvesters' boats get a line aboard and take her up the race as a boy takes a cow home: cheerfully, and without asking her opinion. Bascom lets out a breath.*
+CAPTAIN. Pay them in eggs, (beat) since I can't in cash.
+(Retract troubled(hull).) (Decrease cargo(hull) by 2.)

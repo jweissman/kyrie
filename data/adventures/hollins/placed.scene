@@ -1,0 +1,6 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+EVENT word_old when ladyDead(lady) and not stale(word)
+(Assert stale(word).)

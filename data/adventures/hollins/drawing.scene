@@ -1,0 +1,184 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+SITUATION carpet-scene at carpet
+[id carpet_scene] [when not dark()] *The Carpet: a plain of faded red and blue wool, its pile as high as your knee and worn to the threads along the paths the giants walked, three hundred years ago. Its pattern is a garden of flowers each the size of a field. Far off across it the sofa stands like a cliff, the tea table beside it on four turned legs as tall as trees, and on the north wall a black piano, and in the west wall the great mouth of the fireplace.*
+[id carpet_night] [when dark()] *The Carpet at night, a dark field. The only light is the fire, banked red in the great grate, and the shapes of the furniture are hills against it. The wool moves round your legs in the draught, and whispers.*
+[id carpet_lady] [if lady is at carpet] [as ambience] *On the sofa above, the Lady sits with a rug over her knees, enormous and quiet, her head nodding; and the floor of the room trembles, very slightly, with her breathing.*
+[id carpet_cat] [if bishop is at carpet] [when prowling()] [as sign] *Out on the Carpet, between you and everything, something long and grey is lying with its paws tucked under, and its eyes, which are the size of cartwheels, are open, and turned your way.*
+---
+THING fire: the drawing-room fire, on hearth_edge is scenery
+LAID. In the great grate, on the irons, somebody has laid logs as long as boats crosswise over a bed of kindling, with coal heaped round them: a fire, ready, waiting for a match.
+BLAZING (blocking). The fire is roaring in the grate, a wall of flame and heat that comes across the fender like a hand. Nobody goes near it.
+BANKED. The fire is banked under its ash for the night, red at the heart, and the grate ticks as it cools.
+---
+EVENT fire_burns when hearthBurned(hollins) and hour(clock) >= 9 and hour(clock) < 22 and not ladyDead(lady) and not state(fire, blazing)
+(fire is blazing)
+---
+EVENT fire_banks when hearthBurned(hollins) and (hour(clock) >= 22 or hour(clock) < 9) and state(fire, blazing)
+(fire is banked)
+---
+EVENT fire_out when ladyDead(lady) and state(fire, blazing)
+(fire is banked)
+---
+SITUATION hearth-scene at hearth
+[id hearth_scene] [when not hearthBurned(hollins)] *The Hearth: a town in a cold grate, where eighty colliers live in the ash of the Whitbreads' last fire. The ash of the Whitbreads' last fire, three hundred years old, has been dug into streets; the cinders are walls; on the iron fire-dogs, which are as tall as gallows, people have built galleries of slate and hung lanterns. The coal-heap at the back is a hill with pits sunk in it and a windlass over each. Up the black throat of the chimney you can see, far up, a square of sky, and ledges in the soot with doors.*
+[id hearth_burned] [unless fire is blazing] [when hearthBurned(hollins)] *What was the Hearth: a grate full of hot ash with the banked fire in the middle of it, red under grey. The galleries on the fire-dogs have gone. The windlasses have gone. A melted lantern hangs from an iron bar, and on the brick at the back, black on black, somebody has written with a cinder the names of the dead.*
+[id hearth_burning] [if fire is blazing] [when hearthBurned(hollins)] *You cannot stand here: the fire fills the grate like a sunrise, and the air beyond the fender shakes.*
+[id hearth_names] [unless fire is blazing] [when collierDead(hollins) and hearthBurned(hollins)] [as feature] *Nine names on the brick. The last is BET COLLIER, FOREWOMAN, and under it, smaller: SHE WENT BACK FOR THE PIT BOYS.*
+---
+PERSON bet: Bet Collier, at hearth
+Role "the forewoman of the Hearth". Ancestry dwarf. Peaceable. Pronouns she. Manner grim. Likeness "miner".
+*A square black-faced dwarf-woman with a lamp on her cap straightens up from a windlass.*
+BET (she says). You're not from the grate. You're not from anywhere, by your boots. What do you want in the Hearth?
+AGAIN:
+*Bet Collier lifts her lamp to see you, and lets it down.*
+---
+PERSON nan: Nan Collier, at hearth
+Role "Bet Collier's daughter". Ancestry dwarf. Peaceable. Pronouns she. Manner acerbic. Likeness "miner".
+*A young dwarf-woman with soot in her plaits and a pencil behind her ear is sitting on an upturned bucket, writing very small on a scrap of paper on her knee. She hides it when she sees you, badly.*
+AGAIN:
+*Nan Collier looks up, and her hand goes, without her meaning it to, to her pocket.*
+---
+SCENE bet-hearth with bet
+> [id bet_hearth] [once] [when not hearthBurned(hollins)] Ask Bet Collier about the Hearth
+BET. Ninety years. Since my gran's gran came in by the Slot off Holloway pit when it flooded. Forty men drowned and the owners said it was God.
+*She spits into the ash.*
+BET. We dig her coal. Nobody's burned it in three hundred years; it burns lovely. We sell it to the Wainscot for their stoves, a bucket for a button.
+*She looks round at the galleries.*
+BET. Eighty-three of us. It's warm in the grate, warmer than anywhere. It holds the heat of her last fire, my gran said, the last fire her mother lit, the night before the Child went away.
+---
+SCENE pye-fire with pye
+> [id pye_fire] [once] [when hiredBy(actor, pye) and not hearthBurned(hollins)] Ask Mrs Pyecroft about the drawing-room fire
+MRS PYECROFT. I laid it myself last night. She sits in that room, and it is perishing; three hundred years of cold in the walls. I shall light it at nine, when she goes through to the Library.
+*She looks at you.*
+MRS. Why?
+(learn fire_at_nine)
+---
+SCENE warn-bet with bet
+> [id warn_bet] [once] [if you know fire_coming] [if you know fire_at_nine] [when not hearthWarned(hollins) and not hearthBurned(hollins)] Warn Bet Collier that the fire will be lit in the morning
+*Bet Collier hears you out with her arms folded.*
+BET. At nine. By her woman's own mouth.
+*She looks at the logs, and then up the black throat of the chimney, which in ninety years she has never once looked up. Then she puts two fingers in her mouth and whistles, and the whole grate goes still.*
+BET (she says) (not loud). Everybody out. Children first, then the old, then what you can carry. Up the wall-way to the Skirting. Now.
+*And as the Hearth begins to move round her, she turns back to you:*
+BET. If you're wrong, I'll have your hide. If you're right, I owe you eighty-three.
+(Assert hearthWarned(hollins).)
+---
+SITUATION urge-bet with bet
+> [id urge_bet] [if you know fire_coming] [unless you know fire_at_nine] [when not hearthWarned(hollins) and not hearthBurned(hollins) and not urgedBet(party)] Urge Bet Collier to take the Hearth out tonight, before they light the fire
+BET. They laid one the week she came, (beat) and never lit it.
+*But she is looking at the logs while she says it, and after a while she says:*
+BET. All right. All right. We'll sleep on the Skirting tonight. If nothing comes of it, you can stand the Hearth a barrel.
+*She whistles, and the grate goes still.*
+(check persuasion fair) (Assert hearthWarned(hollins).)
+OTHERWISE:
+BET COLLIER. They laid one the week she came, and never lit it. We're not moving eighty-three people up a wall for a stranger's nerves.
+(Assert urgedBet(party).)
+> [id tell_bet_fires] [if you know fire_coming] [if you know lady_home] [when not hearthWarned(hollins) and not hearthBurned(hollins) and not toldBetFires(party)] Tell Bet Collier the Lady has had a fire lit in her own room every night since she came
+*Bet Collier stops with her hand on the windlass.*
+BET. Every night. Her own room.
+*She looks at the logs on the irons, and up the black throat of the chimney, where the sky is.*
+BET. Then she's a woman who likes a fire.
+*She puts two fingers in her mouth and whistles, and the whole grate goes still.*
+BET (she says). We'll sleep on the Skirting tonight. And if I'm a fool, I'm a fool with eighty-three people.
+(check persuasion easy) (Assert hearthWarned(hollins).)
+OTHERWISE:
+BET COLLIER. A bedroom's a bedroom. She's not sat in this room once.
+*She goes back to the windlass.*
+(Assert toldBetFires(party).)
+---
+// At nine on the second morning Mrs Pyecroft lights the fire.
+EVENT fire_lit when day2() and hour(clock) >= 9 and not hearthBurned(hollins) and not ladyDead(lady)
+(Assert hearthBurned(hollins).) (fire is blazing) (Retract at(bet, hearth).) (Retract at(nan, hearth).)
+---
+EVENT hearth_evacuated when hearthBurned(hollins) and hearthWarned(hollins) and not at(nan, skirting) and not refugeesHoused(hollins)
+(bet to skirting) (nan to skirting)
+---
+EVENT hearth_burned_dead when hearthBurned(hollins) and not hearthWarned(hollins) and not collierDead(hollins)
+(Assert collierDead(hollins).) (bet to nowhere) (nan to skirting) (Assert ladyCursed(hollins).)
+---
+// ── Nan, afterwards ───────────────────────────────────────────────────────────────────────────────────────────────
+SCENE nan-writing with nan
+> [id nan_writing] [once] [unless you know kit_nan] [when not hearthBurned(hollins)] Ask Nan Collier what she is writing
+*Nan puts her hand over the paper. Then, because you are a stranger and will be gone, and because she has wanted to tell somebody for two years:*
+NAN. A letter. Along the wires.
+*She points up at the iron wire that runs out of the wall above the grate, as thick as a finger, going away into the dark on a pulley.*
+NAN. The bell-wires go through every wall in the house. You tie a note on, and pull, and it goes.
+*She goes red under the soot.*
+NAN. There's somebody at the other end. Up the Stair. I've never seen him.
+*She folds the paper very small.*
+NAN. Don't tell Mam.
+(learn kit_nan)
+> [id nan_hearth] [once] [when hearthBurned(hollins) and hearthWarned(hollins)] Ask Nan Collier about the Hearth
+*Nan looks at her hands.*
+NAN. It burned. Nine o'clock. Like a door opening onto the sun.
+*Then she looks up, and nearly smiles.*
+NAN. We got everybody. Mam carried the Lightfoot twins up the wall-way one under each arm. We've nothing, but we've everybody.
+> [id nan_hearth_lost] [once] [when hearthBurned(hollins) and collierDead(hollins)] Ask Nan Collier about the Hearth
+*Nan looks at her hands.*
+NAN. It burned. Nine o'clock. Like a door opening onto the sun.
+*Then:*
+NAN. Mam went back for the pit boys. She'd got them as far as the fender.
+*She turns the pencil over in her fingers, and over.*
+NAN. They've written her name on the brick. Someone has. I can't go and look.
+> [id nan_kit] [once] [if you know kit_nan] [when hearthBurned(hollins)] Ask Nan Collier about Kit Lacey
+*Nan takes a scrap of paper out of her pocket and shows you: TWICE, in her own big pencil, and above it, in a careful schooled hand, a whole letter she has read so often it is coming apart at the folds.*
+NAN. Kit Lacey. Up the Stair. Dame Honor's nephew, the heir of the Small House.
+*She folds it up again.*
+NAN. He writes like a book. I write like a collier. He's never seen me, and I've never been up the Stair.
+*She looks at the burned grate.*
+NAN. He'll be ashamed. When he sees. A collier, with a burned house.
+(learn nan_fears)
+> [id nan_come] [once] [if you know nan_fears] [when hearthBurned(hollins) and not nanBrought(nan)] Ask Nan Collier to come up the Stair with you, to the Nursery
+*Nan looks at the gap, and the flagstones, and the Stair beyond them going up into the dark. Then she spits on her hand and rubs her face with it, which makes it worse, and stands up.*
+NAN. If he's ashamed, (beat) I'll know. That's something.
+*She puts the pencil behind her ear.*
+(Assert nanBrought(nan).) (Assert acceptsEscort(nan, actor).) (Assert following(nan, actor).)
+---
+SITUATION keys-scene at piano_keys
+[id keys_scene] *The keyboard of the piano is a long white road with black stones on it: eighty-eight keys, each a slab of yellowed ivory as long as a cart and as wide as a door, the black ones raised like tombs. The lid is up. Inside it, over the strings, the Keys have their guildhall: hammocks hung on the strings, which are as thick as cables and hum when the wind goes through the room. A blackboard leans on middle C, chalked with a staff of music and numbers: which team on which key, and when.*
+[id keys_unfinished] [unless concertPlayed] [as feature] *On the blackboard, at the end of the music, the last bar is a row of question marks.*
+---
+PERSON ludovic: Ludovic Flatt, at piano_keys
+Role "the Cantor of the Keys". Ancestry human. Peaceable. Pronouns he. Manner jovial. Likeness "bard".
+*A tall old man with white hair like a dandelion clock and a tuning fork on a ribbon round his neck turns from the blackboard.*
+LUDOVIC (CONT'D). A visitor! To the Keys! Nobody visits the Keys.
+*He seizes your hand.*
+LUDOVIC. Ludovic Flatt, Cantor. Do you sing? Do you jump? Can you count to sixty without losing your place? Most people can't.
+AGAIN:
+LUDOVIC FLATT. Can you count to sixty yet?
+---
+SCENE ludovic-air with ludovic
+> [id ludovic_air] [once] Ask Ludovic Flatt about the First Air
+*'The Child taught it to the Laceys,' says Ludovic, 'in the doll's house, at bedtime, the winter she hid them. A nursery song. The Little Ship. My grandfather's grandfather Anselm wrote it down from old Honor Lacey's singing, ninety years after, and founded the Keys to play it on Her piano, because,' and he spreads his hands, 'because what else would you do with a song she sang?' He points to the keys. 'One note a minute. A team to a key: you run, you climb, you jump, together, and the key goes down, and the hammer falls inside, and the note comes up through the strings, enormous.' He stops. 'We've never finished it. The last page was lost when Anselm died. Every Midwinter we play to the end of what we have, and stop, on the fifth, unresolved, and stand there in the silence.' He laughs, and then does not. 'A hundred years of Midwinters ending on a question.'*
+(learn page_lost) (learn first_air)
+> [id ludovic_jumpers] [once] [if you know first_air] Ask Ludovic Flatt what the Keys need to play it
+*'Weight,' says Ludovic sadly. 'The bass keys want weight. The colliers jumped the bass for us, sixty years: Bet Collier's people, big and heavy and on the beat. And now,' he gestures at the fireplace, 'now the colliers are on the Skirting with nothing, and nobody's thinking about the bass.' He brightens. 'And the page. If you found the page. Then with weight on the bass, and somebody who can hold a tune to lead the count, we could play it to the end. At night, when She's abed. All of it.' He looks up, at the ceiling, at what is above it. 'She'd hear it, through the floor. Do you think she'd hear it?'*
+(learn keys_need)
+> [id ludovic_page] [once] [when carries(actor, score_page)] Give Ludovic Flatt the lost page
+*Ludovic takes the sheet in both hands, and unfolds it, and reads it, and you see his lips moving through the eleven notes. Then he sits down on a hammer-felt. 'Postage,' he says faintly. 'He posted it. The old fool posted it to himself.' He reads it again. 'It resolves,' he says. 'It goes down to the tonic. It ends.' And he puts his face in the sheet of music and laughs into it, or something like laughing.*
+(Spend score_page from actor.) (Assert pageGiven(ludovic).)
+---
+SCENE bet-jump with bet
+> [id bet_jump] [once] [if you know keys_need] [when hearthBurned(hollins) and hearthWarned(hollins) and not keysJumpers(party)] Ask Bet Collier whether the colliers would jump the bass for the Keys again
+*Bet Collier looks at you as if you had asked her to dance at a funeral. Then she looks at her people along the Skirting, sitting in doorways with nothing to do with their hands. 'We jumped that bass for sixty years,' she says slowly. 'My dad jumped it. Bottom C, the big one.' She gets up. 'Aye. Why not. It's that or sit here and look at the wall.' She raises her voice. 'Who's for the Keys?'*
+(Assert keysJumpers(party).)
+---
+SCENE nan-jump with nan
+> [id nan_jump] [once] [if you know keys_need] [when hearthBurned(hollins) and collierDead(hollins) and not keysJumpers(party)] Ask Nan Collier whether the colliers would jump the bass for the Keys again
+*Nan looks along the Skirting at what is left of the Hearth.*
+NAN. Mam jumped bottom C. Every Midwinter.
+*She is quiet.*
+NAN. Aye. We'll jump it for her.
+(Assert keysJumpers(party).)
+---
+EVENT concert_retry when concertTried(party) and hour(clock) == 12
+(no longer concertTried)
+---
+// ── The tea table ─────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION table-scene at tea_table
+[id table_scene] *The top of the tea table is a polished field of walnut, with a lace cloth over half of it like a frozen sea. The tea things stand on it like the buildings of a city: the pot a domed hall of blue and white china, the sugar bowl a round tower with tongs in it like a crane, a cup and saucer, a plate with a cake on it as big as a haystack and smelling of caraway.*
+[id table_lady] [if lady is at tea_table] [as ambience] *The Lady's hand comes down out of the air, slowly, with a fingertip the size of a loaf, and feels across the cloth for the cup, and finds it; and lifts it out of sight; and sets it down again, so close to you that the saucer rings like a bell.*
+[id table_pye] [if lady is at tea_table] [if pye is at tea_table] [as ambience] *Mrs Pyecroft is reading aloud from somewhere up by the Lady's shoulder: the shipping news, three months old.*

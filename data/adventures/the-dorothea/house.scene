@@ -1,0 +1,63 @@
+---
+id: dorothea
+title: The Dorothea
+description: The House of Marchbank, of Orsett: salt, carriage and assurance on the Reach, and a ground-rent on every light. Its ranks, its ledgers read in pieces, its leverage on each island, and the ways a company may answer it.
+---
+// ── Ranks, as a Prentice tells them ─────────────────────────────────────────────────────────────────────────────
+// (Pym tells them at Port Ness; Wick Bligh at the Antlers; Quillon, who is an Agent, tells them less kindly.)
+// ── Answering the House ─────────────────────────────────────────────────────────────────────────────────────────
+// Expose it: the reckoning before the harbourmaster at Tolleth, who will chalk it on the board and send it to the
+// Pilots' Bench. The House answers by holding the Dorothea on a bailiff's order for two days (holdUntil).
+SCENE hoe-expose with harbourman
+> [id hoe_expose] [once] [if reckoned] [unless houseExposed] [unless silenced] Lay the House's reckoning before Dacey Hoe
+*Dacey Hoe reads the copy through, once, with her mouth getting thinner. Then she turns the ledger of sailings to its second column and puts a finger on it, as if she were pinning something.*
+DACEY. I collected these. Eleven years. I never read the right hand.
+*She takes the chalk from behind her ear. By noon the board outside has a new line under LOST THIS YEAR: NO LIGHT, NO PREMIUM. THE HOUSE OF MARCHBANK'S LEASES, OPEN TO READING AT THIS OFFICE. A copy goes to the Pilots' Bench by the Wednesday boat.*
+DACEY (she says). They'll come for the Dorothea. It is what they have. Bascom will be held on the quay.
+(houseExposed) (Set holdUntil(hull) to watch(clock) + 288.) (cressetFree)
+---
+SITUATION board-exposed at quay
+[id board_exposed] [if houseExposed] *The board under LOST THIS YEAR has a new line in Dacey Hoe's square hand: NO LIGHT, NO PREMIUM. THE HOUSE OF MARCHBANK'S LEASES, OPEN TO READING AT THE HARBOURMASTER'S. A knot of pilots stands reading it with their hats on. Somebody has rubbed the key-and-ring off the foot of every sailing.*
+[id board_freed] [unless houseExposed] [when freed(party) >= 2] *Under LOST THIS YEAR the fourth line has been rubbed out again, and nobody has begun it. Someone has chalked a small flame beside the Antlers.*
+---
+// The Pharos is the fourth light. It is kept if the lamp was not sold; that is counted here, whichever way it came.
+EVENT pharos_kept_counts once when keptLamp(party) and not lampOut(party)
+(Increase freed(party) by 1.)
+---
+// ── The Principal, at the quay, when it is known ────────────────────────────────────────────────────────────────
+PERSON principal: Josselin Marchbank, at nowhere
+Role "Principal of the House of Marchbank". Ancestry human. Level 4. Peaceable. Pronouns he. Manner stoic.
+Likeness "merchant".
+*A tall old man in a black coat stands at the foot of the notice board, reading it as one reads a bill one has already paid. He has no ledger in his hand: only a seal on a chain, a key and a ring.*
+JOSSELIN (he says). Josselin Marchbank. You have been reading my books, in pieces. It is the usual way people read them.
+AGAIN:
+*Josselin Marchbank has read the notice board again, and gives the impression of being very slightly disappointed in it.*
+JOSSELIN. You have read more. You will have found that my books are a story. I have never denied it. I only dispute the ending.
+---
+EVENT principal_comes when reckoned(party) and at(party, quay) and not principalMet(party)
+*A man in a black coat has come down the Orsett road with a clerk and a stick, and stands at the foot of the notice board with his hands behind him.*
+(principalMet) (Retract at(principal, nowhere).) (principal to quay)
+---
+SCENE marchbank-lights with principal
+> [id marchbank_lights] [once] Ask Josselin Marchbank why the House leases lights it does not light
+JOSSELIN (he says). A lit coast needs no pilot. No assurance. No salvage. A free light is a hole in a market, and I have been filling it for thirty-one years.
+*He turns the seal on its chain, once round, as another man turns a ring.*
+JOSSELIN. I have never wrecked a ship. Put that in your copy, if you must have a line of mine.
+> [id marchbank_offer] [once] Hear what Josselin Marchbank offers for the copy
+JOSSELIN (he says). Forty crowns. Or the Dorothea's note struck off. Or a clerkship at Orsett for whichever of you writes the fairest hand.
+*He does not raise his voice for any of the three.*
+JOSSELIN. Choose before the tide turns.
+---
+SITUATION take-silver
+> [id take_silver] [unless silenced] [when at(principal, site)] Take the Principal's forty crowns for the copy
+*Marchbank counts it out himself, forty crowns, as a man pays a debt he does not think he owes. He folds the copy into his coat.*
+JOSSELIN. Forty. Counted twice.
+*He does not say thank you; the House does not.*
+(time 1) (40 gold more) (-1 dorothea_copy) (silenced) (Retract at(principal, quay).) (principal to nowhere)
+> [id press_principal] [if houseExposed] [unless silenced] [unless principalLeft] [when at(principal, site)] Tell him the copy is also with Dacey Hoe, and the Pilots' Bench
+*Marchbank looks at the board, and at the pilots with their hats on, and at the clerk, who has turned the colour of paper.*
+JOSSELIN. Ah. So.
+*He puts the seal back inside his coat, and for a moment he looks his age.*
+JOSSELIN (he says). The Dorothea is free to sail. You will find the House is not at all as large as it was this morning.
+*He goes up the Orsett road with his stick, and the clerk after him, carrying nothing.*
+(time 1) (principalLeft) (Retract at(principal, quay).) (principal to nowhere) (Set holdUntil(hull) to watch(clock).)

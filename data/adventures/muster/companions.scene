@@ -1,0 +1,138 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Marra Tellis. Beat 1: Septimus (ask). Beat 2: the Eagle (a mark). Beat 3: the Cohort (the apothecary's boy).
+SCENE marra-jory with marra
+> [id marra_jory] [once] [when travelsWith(marra, party) and been(party, septimus_hall)] Ask Marra what she is looking for on the far side
+*She says it to the trough, not to you.*
+MARRA (CONT'D). My brother Jory. He went over nine years since, at seventeen, on a dare from a Ferrar, to see if the Eagle was a place. His name is on the reeve's board, at the bottom.
+*Her hands go on with the crook.*
+MARRA. Would you want to know, if it were yours? That he was dead, I mean. If someone found a bone.
+---
+SITUATION marra-mark at eagle
+[when travelsWith(marra, party)] [as sign] *Low on the gate-arch where a boy would sit to rest, among the soldiers' scratches, three letters in a clumsy new hand: J.T. A DARE. Marra Tellis has stopped in the arch and is looking at them with her hand flat on the stone.*
+---
+SCENE marra-mark with marra
+> [id marra_mark] [once] [when travelsWith(marra, party) and been(party, eagle)] Ask Marra about the letters on the arch
+MARRA (she says). That's his. He cut his J like that. He never could do a T.
+*Her voice is level.*
+MARRA. He was here. He got as far as here.
+*She keeps her eyes on the arch.*
+MARRA. What do I do now? Do I go on, or do I go home? You tell me. I don't know whose road this is.
+---
+PERSON jory: Jory Tellis, at apothecary
+Role "Dame Orsa's boy, who sorts the herbs". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A lanky young man of twenty-six with a pestle in one fist and an apron over a patched jerkin looks at you without any recognition at all, and says, in an accent that has been sanded flat by the Aenean of the valley:*
+JORY. Salve. Can I help? We have a very little of everything.
+---
+SCENE marra-found with marra
+> [id marra_found] [once] [when travelsWith(marra, party) and been(party, apothecary)] Show Marra the boy who sorts Dame Orsa's herbs
+*She does not go to him. She stands in the doorway of the herb-shop with her crook in her fist and says the name of a Ferrar goat. He turns. The pestle goes down on the counter. 'Marra?' he says. She crosses the room in two strides and hits him, hard, on the arm. 'Nine years,' she says. 'Nine years, you daft heap.' After a while he says: 'Do I come home?' She says: 'You tell me.' And then, to you, over his shoulder, quietly: 'Do I stay?'*
+---
+SCENE fenn-nerve with fenn_hallam
+> [id fenn_nerve] [once] [if party is at via_n] [when travelsWith(fenn_hallam, party)] Ask Fenn why he has stopped at the Viaduct's head
+*He is looking at the gap with the careful interest of a man looking at his own grave.*
+FENN THORLEY. I have drawn this from the north bank eleven times. I have never gone on it. I did not tell you.
+*He swallows.*
+FENN. I can do the arithmetic of a rope. I cannot make my feet do the arithmetic.
+*He glances at you.*
+FENN. Will you think less of me, if I stay?
+---
+EVENT fenn_comes_over when fennNerve(party) and at(party, via_s) and at(fenn_hallam, via_n) and not fennCrossed(party) and (knows(party, ropeway_known) or lineFixed(party))
+*A small figure on the north head has begun to come across the fifth arch on the Cohort's rope-way, hand over hand, with a satchel on his back and his eyes shut. It takes him most of an hour.*
+(fenn_hallam to via_s) (fennCrossed) (Assert travelsWith(fenn_hallam, party).)
+---
+SCENE fenn-note with fenn_hallam
+> [id fenn_note] [once] [when travelsWith(fenn_hallam, party) and been(party, eagle)] Ask Fenn what he has found in the Eagle's wall
+*He has found, in a niche behind the gate-arch, the engineers' note: a copper plate, eleven lines, in the Itinerarium's hand, giving the span and the method for a rope-way across the fifth arch. He reads it aloud, and stops, and reads it again.*
+FENN (he says) (in a small voice). I could put my name to this. No one has seen it for eleven hundred years. It's a better idea than any I've had. It would be called Thorley's Crossing.
+*He looks up.*
+FENN. What would you do?
+> [id fenn_survey] [once] [when travelsWith(fenn_hallam, party) and been(party, archive) and (fennCredit(party) or fennTook(party)) and not fennPushed(party)] Tell Fenn the Archivist will print the survey, and ask whose name goes on it
+*Ostrander, who has been listening, puts down his pen.*
+TIBERIN. My press prints the Annals of a people who do not know they are in a story. I can print Thorley. I can print the Engineers. I cannot print a lie, because the Annals would remember it for eleven hundred years. Choose.
+*Fenn looks at the schola's pupils, who are tracing his map on the wall with chalk, and at Livia Veldt, who has drawn the Viaduct's fifth arch better than he did.*
+---
+SITUATION fenn-credit-wall at schola
+[if fennCredit] *On the wall of the schola, over the chalked map, a board: THE ROAD OF THE LONG MUSTER, SURVEYED BY F. HALLAM AND L. VELDT, FROM THE ENGINEERS' NOTES. Fenn Thorley has not been able to look at it for more than a moment at a time.*
+---
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Dunya, scout of the First Century. Beat 1: Kell Ford. Beat 2: the head of the Descent, on the way back. Beat 3: Kell again.
+SCENE dunya-kell with dunya
+> [id dunya_kell] [once] [if party is at green] [when travelsWith(dunya, party) and been(party, pass_s)] Ask Dunya what she sees in Kell Ford
+*She stands at the trough with her hands behind her back.*
+DUNYA (she says). It's small. Thirty houses, a trough, a board, a boy with a dog. I was told there'd be a city.
+*She takes it in.*
+DUNYA. People were here all the time. Two days past the Eagle, with a trough.
+*She turns.*
+DUNYA. Is it enough? Is it a place?
+> [id dunya_aurel] [once] [if party is at pass_s] [when travelsWith(dunya, party)] Ask Dunya who the men at the head of the Descent are
+*She has not taken her eyes off Aurel since the turn of the road.*
+DUNYA (she says). The tall one's Aurel Merula. He was my century-mate. We drew the lot together. Mine was the draw before his.
+*She breathes.*
+DUNYA. He took the pouch that spring and he did not come back, and the Centurion said he was dead at the Eagle, and she wept for a month. He's not dead.
+*She glances over.*
+DUNYA. Do I report him? I am a scout of the First Century. It is my duty.
+> [id dunya_stay] [once] [if party is at taproom] [when travelsWith(dunya, party) and been(party, green) and dunyaTrust(dunya) >= 2] Ask Dunya whether she means to go back to the Cohort, now she has seen the Ford
+*She turns her bowl a quarter-turn.*
+DUNYA (CONT'D). I was sent to see. I have seen. I should report.
+*She watches the fire.*
+DUNYA. Or I could be a scout between the two ends. A road wants one at each.
+---
+EVENT dunya_arrives when travelsWith(dunya, party) and at(party, green) and dunyaAt(party) == 0
+(Set dunyaAt(party) to watch(clock).)
+---
+EVENT dunya_leaves_unasked when travelsWith(dunya, party) and dunyaAt(party) > 0 and at(party, green) and watch(clock) >= dunyaAt(party) + 36 and dunyaTrust(dunya) < 2
+*Dunya waits out the better part of a morning at the trough, with her pack at her feet, and then shoulders it.*
+DUNYA. I was sent to see. I have seen.
+*She goes north up the Causeway, and does not wave.*
+(dunyaHome) (Retract travelsWith(dunya, party).) (dunya to causeway3)
+---
+EVENT dunya_stays_unasked when travelsWith(dunya, party) and dunyaAt(party) > 0 and at(party, green) and watch(clock) >= dunyaAt(party) + 36 and dunyaTrust(dunya) >= 2
+*Dunya has been reading the notice-board for an hour. 'A season,' she says to nobody in particular, and carries her pack in at the Last Fire's door.*
+(dunyaStaysKell) (Retract travelsWith(dunya, party).) (dunya to taproom)
+---
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Sister Ione, pilgrim of Viator. Beat 1: the Gallery (belief). Beat 2: the Viaduct (the rope). Beat 3: the last stone.
+PERSON ione: Sister Ione, at gallery1
+Role "a pilgrim of Viator, the Walker-by". Ancestry human. Calling cleric. Level 2. Pronouns she.
+Manner compassionate. Peaceable.
+JOINS:
+*Sister Ione takes up a staff with a lead bell on the end and falls in at your heel.*
+SISTER. I shall not be a burden. I shall be a conscience.
+GREETS:
+*A woman in a grey travelling habit is kneeling at the shrine in the wall, lighting a wick with a stub of candle, saying words under her breath. She finishes before she turns.*
+SISTER (she says). I have walked from the sea. It took me three years. I have walked nothing but the roads that Viator made, and I have not crossed a bridge I did not have to, and I have not eaten a meal I did not earn. I would be glad of company on the road to the Last Stone.
+---
+SCENE ione-faith with ione
+> [id ione_faith] [once] Ask Sister Ione what she believes
+IONE. That a road is a promise. That the one who made it meant it to be walked. That the walking is the prayer and the arriving the answer.
+*She smiles.*
+SISTER. And you? I am asked it at every fire. It is a courtesy. Do you believe in him?
+> [id ione_rope] [once] [if party is at via_n] [when travelsWith(ione, party)] Ask Sister Ione whether she will take the line over the parapet
+*Her gaze goes over the pitons, and the rope, and the gap.*
+SISTER (she says). A rope is a hand that is not a god's. Viator carries those who walk the stones he made. I shall cross unroped.
+*She is perfectly serene, and perfectly immovable.*
+SISTER. You will think me a fool. I should like you not to stop me.
+---
+EVENT ione_falls_rule when ioneUnroped(party) and at(party, parapet) and travelsWith(ione, party) and not ioneRolled(party) and dice(clock) <= 40
+*The wind comes up the gap in one shove, from the open side, and the bell goes. It rings once more, a long way down, and then it does not.*
+(ioneRolled) (ioneFell) (Slay ione.)
+---
+EVENT ione_steady_rule when ioneUnroped(party) and at(party, parapet) and travelsWith(ione, party) and not ioneRolled(party) and dice(clock) > 40
+*The wind comes up the gap and finds her, and she stops, and the bell rings fast, and she goes on.*
+(ioneRolled)
+---
+EVENT ione_crosses when ioneRolled(party) and not ioneFell(party) and at(party, via_s) and not ioneSafe(party)
+(ioneSafe)
+---
+SCENE ione-stone with ione
+> [id ione_stone] [once] [if party is at forum] [when travelsWith(ione, party)] Ask Sister Ione what she will do now she has seen the last stone
+*She is kneeling at the foot of the stone that says I, with her cheek against it.*
+SISTER (she says). It is smooth. Nothing after.
+*She sits back on her heels.*
+SISTER. I have walked from the sea for three years to kiss the last stone of a road that says there is no more. And there is a valley, and two thousand people, and a god's name nobody remembers.
+*She turns toward you.*
+SISTER. What would he have me do?

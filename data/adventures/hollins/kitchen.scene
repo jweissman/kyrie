@@ -1,0 +1,191 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+THING dumbwaiter_box: the dumbwaiter, on dumbwaiter
+WORKED (blocking). The dumbwaiter's box hangs in its shaft on ropes as thick as your arm. The Jarmen work the ropes from the kitchen end, and nobody rides it but by their leave.
+FREE. The dumbwaiter's box waits at the bottom of its shaft, and the Jarman on the rope nods you in.
+Change haul "Haul yourself up the dumbwaiter's ropes, hand over hand" from worked to free needing brawn.
+---
+EVENT dumbwaiter_friend when haspFriend(hasp) and state(dumbwaiter_box, worked)
+(dumbwaiter_box is free)
+---
+SITUATION kitchen-scene at kitchen_floor
+[id kitchen_scene] *The kitchen of Hollins is a stone barn of a room, flagged, with a range along one wall like the front of a foundry, black and cold, its oven doors big enough to drive a cart into. A table runs down the middle that a village could shelter under, and does: there are tents under it. Along the far wall, the stone sink, high up, with a brass tap over it, and from the tap a drop forms, slowly, and falls, and forms. By the door a box of wood hangs in a shaft in the wall, on ropes: the dumbwaiter. Somebody has chalked on the flagstones, in a fair round hand: KEEP OFF THE OPEN AFTER NINE.*
+[id kitchen_lady] [if lady is at kitchen_floor] [as ambience] *The Lady sits at the great table eating bread and butter off a plate, very slowly, and from under the table the tents have emptied and nobody breathes.*
+[id kitchen_cat] [if bishop is at kitchen_floor] [when prowling()] [as sign] *Something grey comes round the end of the range in the dark, low and slow, and stops, with its tail twitching; and its eyes catch what light there is, two lamps the size of cartwheels, a long way up.*
+---
+SITUATION sink-scene at sink
+[id sink_scene] [when not sinkFlooded(hollins)] *The Sink is a stone trough as big as a mill-pond, dry but for a pool at the plug-hole end where the drip falls. The drip is the only running water in the house. Round the pool a little town of buckets and gutters and wooden channels catches every drop, and a woman in an oilskin sits on a stool at the end of a plank under the tap, with a slate, and makes a mark each time it falls.*
+[id sink_flooded] [when sinkFlooded(hollins)] *The Sink is full of water, still and grey and a fathom deep, with buckets floating in it, and planks, and a stool. The town round the drip is gone under. On the draining board, wet to the skin, the Tapwarden sits with her slate, making marks on it out of habit.*
+---
+PERSON drewe: Tapwarden Drewe, at sink
+Role "the Tapwarden of the Sink". Ancestry human. Peaceable. Pronouns she. Manner stoic. Likeness "official".
+*The woman in the oilskin does not look up from her slate.*
+TAPWARDEN (she says) (as a drop falls). Ninety-one. Water's by the thimble, a thimble a soul a day, entered against your name. If you've no name in the Post's register you've no thimble.
+*Another drop.*
+TAPWARDEN. Ninety-two.
+AGAIN:
+TAPWARDEN DREWE (not looking up). Ninety-whatever.
+---
+SCENE drewe-drip with drewe
+> [id drewe_drip] [once] Ask Tapwarden Drewe about the Drip
+DREWE. One drop a slow breath. A barrel an hour, near enough. Six hundred souls on it.
+*She makes a mark.*
+TAPWARDEN. Tapwardens have counted it since the first drip. My mother's mother's mother. We know what the Wainscot drinks to a thimble, and we keep it fair, and nobody's died of thirst since the Drought of Ninety-eight, when the washer perished in the tap and it stopped for a week.
+*Another mark.*
+TAPWARDEN. Fair is the whole of it. Everybody a thimble. No more for the Court, no less for the grate.
+> [id drewe_colliers] [once] [when hearthBurned(hollins) and not refugeesWatered(hollins)] Ask Tapwarden Drewe to give the burned-out colliers water
+DREWE. They've names in the register? Then they've thimbles.
+*She looks at her slate.*
+TAPWARDEN. They want more. Burns want water. Eighty souls on the Skirting wanting four thimbles each.
+*She makes a mark, and her hand is not steady.*
+TAPWARDEN. If I give them four, I give the Nail three, and the Nail never forgives. That's how the Drought started. That's how it always starts.
+*She looks at you, for the first time.*
+TAPWARDEN. Give me a reason to be unfair that'll hold.
+(learn drewe_reason)
+> [id drewe_flood] [once] [if you know drewe_reason] [when not refugeesWatered(hollins) and not sinkFlooded(hollins)] Tell Tapwarden Drewe the Lady will be running the tap
+*Drewe stops with the chalk lifted.*
+TAPWARDEN. Running it. Her. The tap.
+*She looks up at the brass spout over her head, which is the size of a drainpipe, as though she had never considered that it was anything but the sky.*
+TAPWARDEN. She'll have the whole Sink full in a minute. A barrel a breath.
+*And then, slowly, she begins to laugh, and wipes the slate clean with her sleeve.*
+TAPWARDEN. Then there's no ration. There's no Drip. There's water.
+*She stands up.*
+TAPWARDEN. Give the colliers what they want. Give them all what they want. And get the Sink off the plug-hole end before she comes, every bucket.
+(Assert refugeesWatered(hollins).) (Assert sinkWarned(party).)
+---
+EVENT tap_runs when day4() and hour(clock) >= 12 and at(lady, kitchen_floor) and not sinkFlooded(hollins)
+(Assert sinkFlooded(hollins).)
+---
+// ── The Pantry and the Jarmen ─────────────────────────────────────────────────────────────────────────────────────
+// The Jarmen came in a hundred and forty years ago, a gang of carters and their families who had robbed a toll-house,
+// and took the Pantry, which is the Wainscot's larder: honey and dried fruit and salt and flour that have kept three
+// centuries in their crocks. They hold the pincushion too, and so the pins. Their Jarl is Hasp Tallowby.
+SITUATION gate-scene at pantry_gate
+*The pantry door stands an inch ajar, which is a passage a cart could go through, and across the gap the Jarmen have built a gate out of a giant's comb set on its back, its teeth for bars. Behind it, men with pins for spears.*
+---
+PERSON pinmen: the Jarl's pin-men, at pantry_gate
+Role "Jarmen, with giant's pins for spears". Ancestry human. Calling warrior. Level 2. Numbers 4.
+Pronouns they. Temperament territorial. Lair pantry_gate. Guards pantry_in.
+*The biggest of the pin-men leans on his pin. 'Well?'*
+WARNS:
+*Four men behind the comb-gate bring their pins down level, eight feet of steel apiece. 'Pantry's the Jarl's,' says the biggest. 'You've business with him, say so. Or you've honey to buy, there's a hatch. Otherwise go back the way you came, and quick.'*
+COMES:
+*The pin-men come through the comb-gate at you, pins first.*
+PLEADS:
+*'Enough,' says the biggest of them, on his knees, with his pin a yard away. 'Enough. Go on in. He'll see you. God help you.'*
+---
+THING comb_gate: the comb-gate, on pantry_in
+GATE-SHUT (blocking). The comb-gate is shut across the pantry door.
+GATE-OPEN. The comb-gate stands open.
+---
+EVENT gate_opens when tolerates(pinmen, party) and state(comb_gate, gate_shut)
+(comb_gate is gate_open)
+---
+EVENT gate_opens_routed when (routed(pinmen) or dead(pinmen)) and state(comb_gate, gate_shut)
+(comb_gate is gate_open)
+---
+SITUATION ask-jarl with pinmen
+> [id ask_jarl] [when not tolerates(pinmen, actor) and not hostile(pinmen, actor) and not toldPinmen(party)] Tell the pin-men you have business with the Jarl
+*The biggest of them looks you over, and jerks his head. 'He'll see you. He sees everyone this week. Mind his boy.'*
+(time 0) (Assert toldPinmen(party).) (Assert tolerates(pinmen, actor).) (Retract warned(pinmen, actor).)
+---
+SITUATION pantry-scene at pantry
+[id pantry_scene] *The Pantry is a cave of shelves going up into the dark, and on them the stores of Hollins, three hundred years old: crocks of honey that would swallow a wine-vat, with doors cut in their sides; sacks of flour like grey hills; a ham hanging from a hook, black and hard as wood; jars of salt; a cheese that has turned to stone and been carved into a throne. The Jarmen live on the lowest shelf, among the jars, in rooms cut into the honey-crocks, and the whole place smells of honey, and mice, and men.*
+[id pantry_poison] [when poisonPotFull(pantry)] [as feature] *On a shelf behind the Jarl's throne stands a little pot with a skull scratched on its lid, the kind of skull somebody conscientious scratches, and the paste in it smells of almonds and lard.*
+---
+PERSON hasp: Hasp Tallowby, at pantry
+Role "the Jarl of the Jars". Ancestry human. Calling warrior. Level 4. Peaceable. Pronouns he. Manner grim.
+Seen when not at(pye, pantry). Likeness "noble". Sells hollins_honey_kind for 1 coin from 10.
+*On the cheese throne sits a heavy man with grey stubble and a pin across his knees, eating honey off a knife.*
+HASP (he says) (before you can open your mouth, so that you know he knows). Ratcatcher. Or not. Sit down. The rats are in the back. We've had rats in the back for a hundred years, and we've had ratcatchers for a hundred years, and none of them caught a rat.
+AGAIN:
+*Hasp Tallowby lifts his knife an inch off the honey, which is his greeting.*
+---
+PERSON wat: Wat Tallowby, at pantry
+Role "the Jarl's son". Ancestry human. Peaceable. Pronouns he. Manner cheerful. Seen when not at(pye, pantry).
+Likeness "child".
+*A boy of eleven or so with his father's jaw is whittling a pin into a whistle. 'I go in the back,' he tells you, as if you had asked. 'Every morning before light, to look at the honey-crocks for mice. Da says I'm the best. I'm the quietest.'*
+AGAIN:
+WAT TALLOWBY (quietly). I'm the quietest.
+---
+SCENE hasp-lady with hasp
+> [id hasp_lady] [once] Ask Hasp Tallowby what he thinks of the Lady
+*Hasp licks the knife.*
+HASP. It's her honey. Her flour, her salt, her shelves. I know that. My grandad's grandad knew it when he broke in. We've eaten her pantry a hundred and forty years and she never missed it.
+*He points the knife at the ceiling.*
+HASP. Now she's back, and she's lit the fire, and her woman's putting traps in my back pantry. Rat-traps. Jaws that'd take a child's leg off at the knee.
+*He sticks the knife in the cheese.*
+HASP. We'll see.
+(learn hasp_angry)
+> [id hasp_rats] [once] Ask Hasp Tallowby whether he would pay to have the back pantry ratted
+*Hasp laughs.*
+HASP. Pyecroft pays you twopence a tail. I'll pay you three coin and all the honey you can carry for the back pantry clear, and you can sell her the tails besides.
+*He looks at you sideways.*
+HASP. There's eight or nine of them back there, big as dogs some of them, and they bite. That's why none of your sort ever came back with a real tail.
+(learn rats_job)
+---
+// ── The back of the Pantry: rats, and Mrs Pyecroft's trap ──────────────────────────────────────────────────────────────
+SITUATION back-scene at pantry_back
+*The back of the Pantry is dark: sacks gnawed open and bled out into dunes of meal, crocks with their lids off, and the droppings of rats everywhere, each the size of a plum stone, which for a rat is what they are. The honey-crocks the Jarmen live by stand along the back wall, and something has been at the nearest one.*
+---
+PERSON rats: rats, at pantry_back
+Role "brown, as big as terriers, with eyes red in the dark". Species pantry_rat. Level 1. Numbers 2.
+Pronouns they. Temperament ambush. Lair pantry_back.
+---
+EVENT rats_cleared when (dead(rats) or routed(rats)) and not ratted(party)
+(ratted)
+---
+SCENE hasp-paid with hasp
+> [id hasp_paid] [once] [when ratted(party) and not ratsPaid(party)] Tell Hasp Tallowby the back pantry is clear of rats
+*Hasp gets off his throne and goes and looks, himself, with a lantern, and comes back and stands in front of you, working his jaw.*
+HASP. A real one. A real ratcatcher.
+*He counts three coin into your hand, and a pot of honey, and then, gruffly:*
+HASP. The dumbwaiter's yours whenever you want it. Tell the boys I said.
+(Assert ratsPaid(party).) (3 gold more) (+1 paid_honey) (Assert haspFriend(hasp).)
+---
+THING pye_trap: Mrs Pyecroft's trap, on pantry_run
+UNSET. Nothing on the run between the sacks but meal and droppings.
+SET (dangerous). On the run between the sacks lies a spring-trap, its toothed jaws open as wide as a doorway, with a crust of cheese on the plate.
+SPRUNG. On the run between the sacks lies a spring-trap with its jaws shut, on nothing.
+BLOODIED. On the run between the sacks lies a spring-trap with its jaws shut. Somebody has covered it with a sack. Under the sack it is dark and wet.
+Hurts with snap_trap when set then sprung.
+Change spring "Spring the trap with a pin-shaft" from set to sprung.
+Change disarm "Ease the trap's spring and take its teeth out" from set to sprung needing trapwork.
+---
+SITUATION pantry-pye at pantry
+[if pye is at pantry] [as sign] *Every Jarman has vanished into the crocks. Mrs Pyecroft walks along the shelf with a lantern and her skirts held up out of the meal, looking at her trap, looking at the droppings, looking at nothing else.*
+---
+EVENT trap_seen_sprung when state(pye_trap, sprung) and changedBy(pye_trap, party) and at(pye, pantry) and at(party, pantry) and not pyeSuspects(pye)
+*Mrs Pyecroft has seen. She stands with her lantern up and looks at the shut jaws, and then at you.*
+MRS. That, (beat) was my trap.
+*She writes something in a little book from her pocket, without taking her eyes off you.*
+(Assert pyeSuspects(pye).)
+---
+EVENT trap_laid when dayN(hollins) >= 2 and hour(clock) >= 7 and state(pye_trap, unset) and not pyeTurned(pye) and not pyeGone(pye)
+(pye_trap is set)
+---
+EVENT trap_takes_wat when day2() and hour(clock) == 5 and state(pye_trap, set) and not watDead(wat)
+(pye_trap is bloodied) (Assert watDead(wat).) (wat to nowhere)
+---
+EVENT trap_reset when dayN(hollins) >= 3 and hour(clock) == 7 and state(pye_trap, sprung) and not pyeTurned(pye) and not pyeGone(pye) and not trapGivenUp(pye)
+(pye_trap is set) (Assert pyeSuspects(pye).)
+---
+EVENT trap_given_up when pyeSuspects(pye) and dayN(hollins) >= 5 and not trapGivenUp(pye)
+(Assert trapGivenUp(pye).)
+---
+SITUATION pantry-mourning at pantry
+[when watDead(wat)] [as sign] *The Jarmen sit on the lowest shelf in silence, round something laid on a board under a sack. Hasp Tallowby sits on his cheese throne with his pin across his knees, not eating, looking at nothing.*
+---
+SCENE hasp-wat with hasp
+> [id hasp_wat] [once] [when watDead(wat)] Speak to Hasp Tallowby about his son
+*Hasp does not look at you.*
+HASP. Her trap. On my run. Her woman put it there and her woman goes about in her pocket.
+*He turns the pin over on his knees.*
+HASP. She can't see. She doesn't know. I know. Everyone says it.
+*He looks up then, and his eyes are dry and terrible.*
+HASP. She sat at her table, warm, eating cake, while my boy was in her trap. I can't hurt the woman; she's too high. I can't hurt the cat.
+*He stands.*
+HASP. Get out of my Pantry.
+(learn hasp_vengeance)

@@ -1,0 +1,35 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+// What grows.
+THING gorge_comfrey: the comfrey, at gorge1 is scenery
+GROWING. Comfrey grows in the wet below the road, tall hairy leaves and hanging bells.
+---
+THING gorge_bruisewort: the bruisewort, at gorge1 is scenery
+GROWING. Bruisewort grows in the cracks of the old paving, thick leaves and small purple flowers.
+---
+THING high_heather: the heather, at high1 is scenery
+GROWING. Heather lies over the shoulder of the fell in low wiry purple-pink bells.
+---
+THING ledge_gentian: the gentian, at ledge1 is scenery
+GROWING. Gentian grows in the rock crevices of the Ledge, the deepest blue in the fells.
+---
+THING ledge_alhuren: the alhuren, at ledge2 is scenery
+GROWING. Alhuren grows where the Ledge narrows, silver-leaved, with blue flowers that give back a faint light.
+---
+THING bog_cloudberry: the cloudberry, at bog is scenery
+GROWING. Cloudberry grows on the hummocks, a single amber berry to a plant.
+---
+THING hollow_kingsfoil: the kingsfoil, at hollow is scenery
+GROWING. Kingsfoil grows in the warm green turf of the hollow, a low three-leaved herb with a clean sharp scent.
+---
+THING satchel: the scribe's satchel, at octavius_hall
+HANGING (closed). A leather satchel hangs on a peg by the scribe's bench, buckled.
+OPEN. The satchel hangs open, and a book and a stone lie in it.
+Change open_satchel "Unbuckle the scribe's satchel" from hanging to open.
+Holds.
+---
+SITUATION eagle-pouches at eagle
+[id eagle_pouches] [as sign] *The courier-pouches are stacked in the angle of the wall as they were left, by someone who had come to the end of the road that the north had no longer.*
+[id eagle_arch] [if you know pouch_read] *The tags on the pouches all say the same: TO THE EMPEROR, WITH THE COHORT'S DUTY, AND A REQUEST FOR AN ANSWER.*

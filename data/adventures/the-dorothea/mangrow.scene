@@ -1,0 +1,160 @@
+---
+id: dorothea
+title: The Dorothea
+description: Mangrow: five days south, where the Reach runs out into green. A river mouth under cane and fig, a pier that is mostly a rumour, a House outstation the forest has been eating for eleven months, a naturalist in a tree, and a fever that comes in with the bites. The bark that cures it is locked in the House's own strong-room.
+---
+SITUATION deck-mangrow-roads at deck
+[id deck_mangrow_roads] [if hull is at mangrow_roads] *Mangrow roads: a green wall with a brown mouth in it. The water has gone the colour of tea, and warm air comes off the shore like the breath of a large animal. Something is calling in the trees, over and over, the same three notes.*
+[id deck_mangrow] [if hull is at mangrow_pier] *The Dorothea lies against a pier that Bascom has not trusted with a line: she has laid out two anchors and a plank. Vines come down the bank to the waterline. Mab, who has been here twice, stands on the hatch with a hand over her mouth and a cloth tied round her hair.*
+---
+SITUATION mangrow-pier-scene at mangrow_pier
+*The Mangrow pier: forty yards of black piles with about a third of the planking left on them, the rest gone to the river a board at a time. Green comes right down to the water. Vines hang from the bollards, thick as a wrist, and the air is wet enough to wear. A hum comes off the cane that you take for wind until something lands on your neck.*
+---
+SITUATION mangrow-yard-scene at mangrow_yard
+*The House's outstation: a long shed on stilts, its veranda sagging, its stencilled key-and-ring blistered to a ghost. A fig has taken the east end whole, and its roots go through the boards like fingers through a loaf. There is a chair on the veranda with a fern growing in it. On the table inside, under a skin of green mould, a letter in a clerk's round hand has been rained on and dried most of a year.*
+---
+SITUATION mangrow-store-scene at mangrow_store
+[id mangrow_store_scene] *The strong-room: stone, the only dry place at Mangrow, and it smells of cloves and wet dog. Rolls of grey bark are stacked to the ceiling in tiers, every tier stencilled HELD, and a fig-root has found the ceiling and hangs from it, patient as a plumb-line.*
+[id mangrow_store_book] *On the top bale lies the outstation's day-book, open, in Perrin Osk's cramped hand. Month after month the same line: BARK GATHERED, SO MANY BALES. BARK HELD. NOT TO BE SHIPPED, PRICE TO BE KEPT. Under the last entry, in another ink, a figure that is the Tolleth physic's price for a bale this autumn, and beside it, in pencil, a second figure: the lower town's burials.*
+---
+SITUATION mangrow-creek-scene at mangrow_creek
+*The creek mouth: brown water the width of a street going slowly out under a roof of figs, a bar of mud where the tide leaves things, a log on the far bank that is not a log. Bats go over at noon. The insects here are not midges. They have opinions.*
+---
+SITUATION mangrow-hide-scene at mangrow_hide
+*Vail's hide: a plank platform in a mangrove, twelve feet above the mud and roofed in palm. A hammock, a trestle of pinned moths under glass, a hundred paper packets in a fine hand, a kettle, and behind a hung cloth a second hammock in which someone is breathing carefully.*
+---
+PERSON weir: Sula Weir, at mangrow_pier
+Role "ferrywoman of the Mangrow creek". Ancestry human. Level 2. Peaceable. Pronouns she. Manner acerbic.
+Likeness "sailor".
+*A woman as thin and dark as a pole leans on the pier's last good bollard, a cheroot unlit in one hand and a slapping-cloth in the other. She slaps her neck and looks at the palm before she speaks.*
+SULA (CONT'D). I pole the creek. Sula Weir, in case you want it for the complaint. You will have come about the Agent, or the bark, or because Bascom said it was an adventure.
+*She wipes the palm on her skirt.*
+SULA. Three coin and I take you up it. Walk and you pay the cane instead.
+AGAIN:
+*Sula Weir slaps her neck, looks at her palm, and shows it to you in evidence.*
+SULA. Dead. That's four hundred this morning, and I have not yet had breakfast. If you are staying in Mangrow, grow a thicker skin, or a thinner reason.
+---
+PERSON ennis_vail: Ennis Vail, at mangrow_hide
+Role "naturalist, struck off the rolls of the Collegium of Measures, and counting". Ancestry human. Level 2.
+Peaceable. Pronouns he. Manner stoic. Likeness "scholar".
+*A man so brown and so thin that he seems made of the same stuff as the hide stands up from the trestle with a pin in his teeth and does not take it out until he has put the moth down.*
+ENNIS (he says). Vail. You are not the Collegium. The Collegium would have sent a boat with a flag. You are not the House either, because the House has sent nothing for eleven months, and I have a very good ear for the absence of the House.
+AGAIN:
+*Ennis Vail has pinned another moth, and does not look to see whether you have admired it.*
+ENNIS. You are not the Collegium yet. I have started to like that about you. It is the only reason I am talking.
+---
+PERSON osk: Perrin Osk, at mangrow_hide
+Role "the House's Agent at Mangrow, who went up the creek eleven months ago and has been ill since".
+Ancestry human. Level 1. Peaceable. Pronouns he. Manner jovial. Likeness "merchant".
+*Behind the cloth a man in a once-good waistcoat lies with his boots on and a sheet to the chin, yellow as a candle, and turns his head with great care.*
+PERRIN (he says). You will forgive the waistcoat. Osk, Perrin, the House of Marchbank's Agent at Mangrow, at your service, and you may see how I am serving.
+*He tries a laugh and thinks better of it.*
+AGAIN:
+*Perrin Osk has propped himself on one elbow, which has cost him the sheet.*
+PERRIN (and the yellow face works). You have not gone. People go. The ones that come twice are always on a mission. What is yours? Is it mercy, or is it the bark?
+---
+// ── Getting there and what the green does ───────────────────────────────────────────────────────────────────────
+SCENE sula-creek with weir
+> [id sula_creek] [once] Ask Sula Weir about the creek
+SULA. It is the road. The track from here to the outstation was cut by the House's people with the House's money, so you can guess how much of it is left. The creek goes up under the figs to a man in a tree.
+*She looks at you with some pity.*
+SULA. The air is the trouble. You will not feel it for the first hour. Then the bites go to your head. Net, or smoke, or the bark. I have all three in my bad dreams.
+> [id sula_osk] [once] Ask Sula Weir what became of the Agent
+SULA (to the cheroot). Went up the creek in March with the strong-room key round his neck and the petty cash in a boot. I do not say I poled him. I say a man cannot get up that creek on his own legs.
+*She finds a match.*
+SULA. He was not stealing. He was carrying. You'll see.
+---
+EVENT sting_clock when not inGreen(party)
+(Set stingAt(party) to watch(clock) + 6.)
+---
+EVENT swelter_rises when inGreen(party) and not barked(party) and watch(clock) >= stingAt(party)
+(Increase swelter(party) by 1.) (If not netted(party), Set stingAt(party) to watch(clock) + 6.) (If netted(party), Set stingAt(party) to watch(clock) + 12.)
+---
+EVENT bark_fades when barked(party) and watch(clock) >= barkEnds(party)
+*The bitter has gone out of your mouth, and the cane has noticed.*
+(no longer barked)
+---
+EVENT felt_warm when swelter(party) >= 2 and not felt2(party)
+*Your shirt has stopped being a shirt and become a damp opinion. The bites are in clusters on the neck and wrists, and every one is a small hot coin. You are slow to answer when spoken to.*
+(felt2)
+---
+EVENT felt_cool when felt2(party) and swelter(party) < 2
+(no longer felt2)
+---
+EVENT fever_takes when swelter(party) >= 4 and not fevered(party)
+*It comes in all at once, as a tide comes in over flat sand: a cold in the spine in a place where the air is warm, and a ringing, and the green going too bright at the edges. Someone laughs at nothing and it is yourself.*
+(fevered) (Assert strikes(river_fever, party).)
+---
+EVENT fever_breaks when fevered(party) and swelter(party) <= 1
+(no longer fevered)
+---
+EVENT felt_dire when swelter(party) >= 6 and not felt6(party)
+*The river is a long way off and the ground is nearer than it was. Somebody is saying your name from a boat.*
+(felt6)
+---
+EVENT felt_dire_over when felt6(party) and swelter(party) < 6
+(no longer felt6)
+---
+EVENT swelter_collapses when at(party, ?w) and inGreen(party) and swelter(party) >= 8
+*You do not remember sitting down. You remember a flat boat, a pole, and a woman's voice saying, to the mud, that she had told them.*
+(Retract at(party, ?w).) (party to mangrow_pier) (Set swelter(party) to 3.) (no longer felt6)
+---
+// ── Vail and his count ──────────────────────────────────────────────────────────────────────────────────────────
+SCENE vail-count with ennis_vail
+> [id vail_count] [once] Ask Ennis Vail what he is counting
+VAIL (and the word comes out like a thing he has been saving). Moths. Twelve hundred and four kinds on this river, in six years, of which the Collegium would grant me eight hundred, and has struck the whole table out of the Tables on the ground that a man cannot see so many in a place so small.
+*He lays a pin down very straight.*
+ENNIS. I have the pins. They can come and look at the pins.
+*He glances at the hammock behind the cloth.*
+ENNIS. I count the Agent too. Sixty-one days since he last sat up. He is a man who sits up when he is ashamed.
+(vailTrusts)
+> [id vail_bark] [once] Ask Ennis Vail what cures the river fever
+ENNIS (CONT'D). The bark of the white fig-leaf. It weeps red where it is cut. A pinch in a pannikin, and the river lets go.
+*He waves at the hide.*
+ENNIS. I take a cup a day. Perrin takes what I can keep in him. The House bought every bale on this coast two seasons running and shut them in a stone room. I would call it hoarding, but the House would call it a position.
+---
+SCENE quint-vail with quint
+> [id quint_vail] [once] [if you are at mangrow_hide] Ask Odile Quint whether she knows Ennis Vail
+*Quint has been standing very straight since you climbed the ladder. 'Ennis Vail,' she says, and then, to him, in a different voice: 'You wrote the note on the unequal wings. You said a measure that cannot be repeated is a rumour. I put it on the wall of my room at Sennet.' Vail takes the pin out of his teeth. 'It was wrong,' he says. 'It was a rumour.' 'It was the best thing in the Tables,' says Quint. He sits down on the trestle rather quickly. When he has found his voice again he is making a pannikin of the bark for the whole company without being asked.*
+(vailTrusts) (barked) (Set swelter(actor) to 0.) (Set barkEnds(actor) to watch(clock) + 90.)
+---
+SCENE vail-tea with ennis_vail
+> [id vail_tea] [once] [if vailTrusts] [unless barked] Ask Ennis Vail for a pannikin of the bark for the company
+VAIL. You have asked about the moths. Nobody does. It is the price.
+*He puts the kettle on.*
+ENNIS. Drink it all. It will do your tongue a permanent injury and the river will leave you alone for most of a day.
+(barked) (Set swelter(actor) to 0.) (Set barkEnds(actor) to watch(clock) + 90.)
+---
+// ── Perrin Osk, and the key ─────────────────────────────────────────────────────────────────────────────────────
+SCENE osk-why with osk
+> [id osk_why] [once] Ask Perrin Osk why he walked out of the outstation
+OSK. Because the letter on the table said HOLD. It is the fourth letter that said it. The first said hold until the price is right, and the price was right in the spring. The second said hold until the price is better. By the third the lower town at Tolleth was burying its children by the dozen, and the physic there was paying the House's price for a cup of what I had in a stone room, and I had the key.
+*He closes his eyes.*
+PERRIN. I did not steal the cash. I paid the gatherers with it, so that the bark would be cut and not rot on the trees. That is a thing the House calls embezzlement, and I call arithmetic.
+> [id osk_key] [once] [if oskTended] [unless barkTaken] Ask Perrin Osk for the strong-room key
+*He lifts the loop of fishing-line over his head, and his hand shakes with the weight of it.*
+PERRIN (he says). The big bales are the Tolleth physic's. There are twenty-two. Take what two can carry, and tell the physic what it cost.
+*He lets his hand fall on the sheet.*
+PERRIN. Tell nobody in Orsett where I am. I am not hiding. I am waiting until I am well enough to be arrested.
+(+1 dorothea_strong_key)
+---
+EVENT osk_gone once when oskTended(party) and watch(clock) >= reachedAt(hull) + 140
+*A man is sitting up on the veranda of the outstation in a clean waistcoat, with the letter in his hand, reading it as one reads a debt. He does not look up when you pass. He is, you think, waiting to be arrested.*
+---
+// ── Home with it ────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE drinkers-mangrow with drinkers
+> [id drinkers_mangrow] [once] Ask the regulars about Mangrow
+*'Bark island,' says the man with one eye, and spits to the side of the fire. 'Five days south, and a fever for the unwary. The House has bought the whole crop of it, and sells it out of Orsett at a price that would buy a ship. There's children in the lower town lying on the floor with it this autumn, and the physic charges for a cup what you'd pay a priest.'*
+---
+SCENE mab-mangrow with mab
+> [id mab_mangrow] [once] Ask Mab about Mangrow
+MAB. Twice. I will tell you what I told the boy. Netting from Garrick, and tar, and a tin of the bad tobacco, and do not drink from the creek and do not sit in the shade, because the shade is where it keeps the biters.
+*She tastes the pot.*
+MAB. And do not let the Captain tie the Dorothea to that pier. She will, if you let her. She has a feeling about piers.
+---
+// ── Left behind ─────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT left_behind_mangrow when homeward(hull) and bound(hull) == 5 and not aboardNow(party) and onMangrow(party) and not strandedMangrow(party)
+(strandedMangrow)
+---
+SITUATION mangrow-stranded at mangrow_pier
+[if strandedMangrow] *The Dorothea is a brown sail going north, and Sula Weir is sitting on the last good bollard watching it go. 'Bascom does not wait for anyone,' she says. 'It is her most reliable quality. The bark-cutter Hesper takes passengers for nine, on the tide, when her master is sober.'*

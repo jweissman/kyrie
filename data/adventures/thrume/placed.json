@@ -2,18 +2,30 @@
   "version": 1,
   "source": [
     "clocks.kyr",
+    "clocks.scene",
     "saltgrave.kyr",
+    "saltgrave.scene",
     "shoulder.kyr",
+    "shoulder.scene",
     "inward.kyr",
+    "inward.scene",
     "hush.kyr",
+    "hush.scene",
     "tomb.kyr",
+    "tomb.scene",
     "dream.kyr",
+    "dream.scene",
     "between.kyr",
+    "between.scene",
     "wages.kyr",
+    "wages.scene",
     "voices.kyr",
     "faces.kyr",
+    "faces.scene",
     "count.kyr",
-    "placed.kyr"
+    "count.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"

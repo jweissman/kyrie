@@ -1,16 +1,5 @@
 Module thrume "Thrume" {
   Relation thmDangerSettled(group). Relation thmRiHelped(group).
-
-  Person thm_counting_leader "Deacon Marat Lo" nowhere {
-    Role "a sleep-tithe deacon who counts the unseen through lantern shadows". Ancestry human. Calling cleric. Level 4.
-    Temperament proud. Uses go, assail. Plans 5 steps.
-    Warns "Deacon Marat Lo has closed the salt road with four wardens. His shaded lantern finds every sleeper who stirs.".
-  }
-  Person thm_counting_party "the four sleep-tithe wardens" nowhere {
-    Role "salt-road wardens who take the sleepers’ names before dawn". Ancestry human. Calling warrior. Level 2. Numbers 4.
-    Temperament wary. Uses go, assail. Plans 4 steps.
-    Warns "Four wardens wear salt-grey wraps. Their lanterns are turned toward the sleepers’ doors.".
-  }
   Initially Assert serves(thm_counting_party, thm_counting_leader).
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at salt_road {
@@ -41,9 +30,4 @@ Module thrume "Thrume" {
     On success { Assert thmDangerSettled(actor). Retract at(thm_counting_party, salt_road). Retract at(thm_counting_leader, salt_road). }
     Result "The hush-stone swallows the wardens’ whispered count. Their lanterns pass over the party without stopping.".
   }
-  Topic thm_ri_help with hesper "Ask Hesper Dunmore for the hush-stone" when befell(company_sworn_ri) and not thmRiHelped(actor) once {
-    Says "Hesper presses the hush-stone into your palm. “Hold it where the lantern looks. The sleepers will not hear you pass.”".
-    On discuss { Assert thmRiHelped(actor). Give hush_stone to actor. }
-  }
-
 }

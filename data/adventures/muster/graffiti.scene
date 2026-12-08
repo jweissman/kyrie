@@ -1,0 +1,22 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+SITUATION ms-kell at green
+[as sign] *By the trough stands a milestone older than the village, the legion's wheel cut on it and, under the wheel, a number: CCCLX. Nobody in Kell Ford has ever asked what it counts down to. The old men say it is the days to the sea, and the surveyor says it is not.*
+---
+SITUATION ms-octavius at octavius_hall
+[as sign] *At the lintel, the stone: CLX. Whoever set it set it level to the width of a hair.*
+---
+SITUATION ms-eagle at eagle
+[as sign] *The stone by the gate-arch says LX. It has been oiled. Someone comes here.*
+---
+SITUATION ms-pass at pass_n
+[as sign] *In the notch: XXX, and a heap of small stones laid on its head, one for each spring that anyone has come this far.*
+---
+SITUATION ms-descent at descent
+[as sign] *On the Descent, the stones come thick, one to every mile, each swept: X, VIIII, VIII, as if the engineers could not bear to leave the last miles uncounted. The paving has been swept between them.*
+---
+// The Cohort's own stone, inside the gate: the count ends.
+SITUATION ms-forum at forum
+[as sign] *Just inside the gate, at the foot of the forum steps, the last stone of the road: I. Nothing is cut after it. The mason left the rest of the face smooth, as one leaves a page.*

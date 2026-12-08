@@ -1,0 +1,157 @@
+---
+id: dorothea
+title: The Dorothea
+description: The Dorothea's people: a master in debt, a mate who sells what is not his, a cook who sees everything, a boy, a passenger with a measuring-rod; and a night visitor with a cutter.
+---
+PERSON rune: Tobias Rune, at deck
+Role "mate of the Dorothea". Ancestry human. Calling thief. Level 3. Peaceable. Pronouns he. Manner jovial.
+Likeness "sailor".
+*A long man in a patched jersey who looks as if he has been folded up and put away wet.*
+TOBIAS (he says) (touching his cap). Mate. Tobias Rune. Don't mind the Captain, she speaks to the sea and the sea has never answered back. She likes that in a friend.
+AGAIN:
+*Tobias Rune touches his cap and then, because he has been caught doing it, touches it again as a joke.*
+TOBIAS. Mind the Captain's mood. It follows the glass, and the glass has been unreliable all week.
+---
+PERSON mab: Mab Hallam, at forecastle
+Role "cook". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*Mab Hallam stirs a pot the size of a font with a spoon the size of a boat-hook, and has not looked up since you came down the ladder.*
+MAB. I've fed forty crews on this ship. I've fed three that were hanged and two that were bishops and I couldn't tell you which was which by the manners.
+AGAIN:
+*Mab Hallam hands you a ladle to hold and does not say what it is for.*
+MAB. Stand there. If you are going to be in my galley, you can be useful, and if you are going to be useless, you can be warm.
+---
+PERSON nipper: Nipper, at deck
+Role "ship's boy". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*A boy of about eleven, barefoot on the cold deck, looks you up and down with the frank hostility of someone who has been told a landsman is coming and what will be expected of him.*
+AGAIN:
+*The boy has found a spar to lean on and a reason to be on this side of the deck.*
+NIPPER (he says) (unimpressed). They said landsmen go green by the second day. You're a poor green.
+---
+PERSON quint: Odile Quint, at deck
+Role "a surveyor of the Collegium of Measures, bound for the Pharos". Ancestry human. Calling mage. Level 2.
+Peaceable. Pronouns she. Manner stoic. Likeness "scholar". Carries old_glossary.
+JOINS:
+*Odile Quint closes her pocket-book on a finger, takes her ell-rod under her arm, and falls in at your elbow, a little too close, as someone who measures people measures them.*
+LEAVES:
+*Odile Quint nods once.*
+ODILE. I shall be at the Collegium of Measures at Sennet. Ask for the junior Fellow who is always right.
+GREETS:
+*A narrow woman in a grey coat is seated on a cask with a brass ell-rod across her knees, looking not at the sea but at a pocket-book of figures. She does not look up.*
+ODILE (she says). Odile Quint. Collegium of Measures, Sennet. If you're sick, be sick to leeward. If you're not, I'd like a word about your idea of a straight line.
+AGAIN:
+*Odile Quint has put a second pocket-book beside the first, and the two do not agree with each other.*
+ODILE. A word. Not the straight line. The curved one. Do you know how you measure a thing that bends back on itself?
+---
+SCENE rune-cargo with rune
+> [id rune_cargo] [once] Ask Rune how the Dorothea does for money
+RUNE. Sixty crowns of the Orsett factor's money in her keel, and every penny's got a face on it that looks at the Captain.
+*He laughs without sound.*
+TOBIAS. You'd think a woman could sell enough salt.
+*He looks, for just a moment, at the after hatch.*
+---
+SCENE mab-rune with mab
+> [id mab_rune] [once] Ask Mab what she thinks of the mate
+MAB. Rune's the best hand I ever sailed with, (beat) and I wouldn't leave a spoon where he could see it. He loves her, you know. The Captain. Not that way. The way a dog loves a person that's never once been nice to it.
+*She tastes the pot.*
+MAB. He sold two casks of the Pharos oil in Orsett in the spring. She's not counted them yet. When she does I'd sooner be on deck.
+(learn rune_sells)
+---
+SCENE nipper-gun with nipper
+> [id nipper_gun] [once] Ask Nipper about the gun
+*He looks at you for the first time as if you might be worth the bother.*
+NIPPER (CONT'D). It's a swivel. Brass. It's under the tarpaulin on the starboard rail and nobody's to touch it but Mr Rune.
+*He lowers his voice.*
+NIPPER. It's fired for the Combs, and for funerals, and once for a bishop. It's not for fighting. The Captain says a gun's not for killing anyone, it's for telling the whole sea you are here.
+*He scratches his ankle with the other foot.*
+NIPPER. I'd like to hear it once when it isn't somebody dead.
+---
+SCENE quint-rod with quint
+> [id quint_rod] [once] Ask Odile Quint what the Collegium wants with the Pharos
+ODILE (she says). It is a unit. A very good one. Seven feet and some inches of a measure that is not a foot and not a yard, and has its own sixths, and has been the length of the Pharos stair and the width of its door and the height of its lamp for as long as anybody has measured. The Aeneans wrote it on a bronze table in the tower, and thought it was theirs.
+*She taps the ell-rod.*
+ODILE. I would like to lay mine against it. I would like to know whether we have been using the right one.
+> [id quint_pharos] [once] Ask Odile Quint who the Pharos's builders were
+*She smiles a very small smile. 'You'll hear that Aeneans built it. The Aeneans cut a line over the door and said it was theirs. Have you looked at the joints? I have looked at the joints through a lens. They are better than the Aeneans' best. Whoever made the tower had a measure that was not in use when the Aeneans came, and the Aeneans, to their credit, wrote it down.'*
+---
+// ── The night visitor ───────────────────────────────────────────────────────────────────────────────────────────
+// Jago Pendry's cutter, the Kestrel, does a night's business on this passage as other masters take the air. What the
+// company sees, what it does about it, and who is told, decide what the mate is to the Captain at the Combs.
+PERSON jago: Jago Pendry, at nowhere
+Role "master of the cutter Kestrel". Ancestry human. Calling thief. Level 4. Pronouns he. Manner jovial.
+Likeness "sailor".
+*Jago Pendry sits on the Dorothea's rail as if the ship were his and he were merely letting her sail.*
+JAGO. Good evening. Don't get up. I'm only passing the time with Mr Rune.
+AGAIN:
+*Jago Pendry has moved from the rail to the hatch-cover, which is a different kind of sitting entirely.*
+JAGO. Mr Rune says you are all right. I have always found Mr Rune a poor judge of anyone but himself.
+---
+EVENT kestrel_hails when at(hull, open_sea) and progress(hull) >= 66 and not hailed(hull) and not troubled(hull)
+*A light has been following the Dorothea since dusk, low, to leeward. Now it closes. A cutter slides under the lee quarter without a word spoken, a long dark vessel with a mast like a thought, and a man in a good coat steps over the rail and onto your deck as if it were a drawing room. Rune is at the after hatch before anyone has seen him go.*
+(Assert hailed(hull).) (jago to deck) (Set hailAt(hull) to watch(clock).)
+---
+// Left alone, Pendry takes what Rune sells and goes: the casks are the Captain's loss by morning.
+EVENT jago_leaves when at(jago, deck) and watch(clock) >= hailAt(hull) + 24 and not sold(hull)
+*Jago Pendry finishes his business with the mate, nods to the company as to old acquaintances, and goes back over the rail with two casks on a line. The cutter slides off to leeward, and Rune goes below to count something.*
+(Retract at(jago, deck).) (Assert sold(hull).) (Decrease cargo(hull) by 4 or to nothing.) (Assert quiet(hull).)
+---
+SITUATION jago-deck at deck
+[if jago is at deck] [when not sold(hull)] *Jago Pendry and Tobias Rune stand together at the after hatch, talking low. Two casks are on the hatch-cover between them, and neither is looking at the casks.*
+---
+SCENE jago-cut with jago
+> [id jago_cut] [once] [when looked(actor) or knows(actor, rune_sells)] Ask Jago Pendry what he buys
+JAGO. Whatever a good man sells. The Pharos oil is the best on the coast. Clean, no smoke. I pay Rune what Orsett pays and he gets to feel like a rogue and not a thief.
+*He studies you.*
+JAGO. I'll make you a proposal. You saw nothing, and I saw nothing, and here is eight coin to make the nothing mutual.
+(Assert offered(jago).)
+> [id take_cut] [once] [unless bribed] [unless shamed] [unless told] [when offered(jago)] Take Jago Pendry's eight coin
+*He puts the coin in your hand, and for a moment you are in the same trade.*
+JAGO (he says) (and goes back over the rail as lightly as he came, with two casks on a line behind him, and the cutter slides back into the dark). Sensible.
+*In the morning the hold is a little lighter and the Captain, counting, stops one tier short.*
+(bribed) (8 gold more) (Assert sold(hull).) (Retract at(jago, deck).) (Decrease cargo(hull) by 4 or to nothing.)
+---
+SCENE tell-bascom with bascom
+> [id tell_bascom] [once] [unless told] [unless shamed] [unless bribed] [when (looked(actor) or knows(actor, rune_sells))] Tell Captain Bascom what you saw at the after hatch
+*She hears you out without a word. Then she walks aft along the deck with the unhurried step of a woman who has decided to do the thing she has been putting off.*
+CAPTAIN (she says). Mr Pendry. Mr Rune.
+*Her voice does not change. Jago is over the rail before she reaches the hatch, with a flourish and no casks. Rune stands where he is.*
+CAPTAIN (she says). Eleven casks. In the spring I made it fourteen. I told myself I'd counted wrong.
+*She looks at him a long time.*
+CAPTAIN. You will stand your watch. You will not touch the wheel. When we raise Skerrow you will go ashore with your bag.
+*Rune opens his mouth.*
+BASCOM (says Bascom) (gently, and puts her pipe back between her teeth). Don't.
+(told) (Retract at(jago, deck).) (Assert disgraced(rune).)
+---
+SCENE shame-rune with rune
+> [id shame_rune] [once] [unless told] [unless shamed] [unless bribed] [when (looked(actor) or knows(actor, rune_sells))] Take Rune aside and say what you saw
+RUNE (and his mouth goes on trying, and then he stops). It isn't what it looks like.
+*He looks at Nipper's back.*
+NIPPER (CONT'D). It's exactly what it looks like.
+*He sits down on the hatch-cover.*
+NIPPER (he says). She's been good to me. She's been better to me than anyone and I've been robbing her for a year to keep her in the Orsett man's good books, and every cask I sold made it worse.
+*He puts both hands over his face.*
+NIPPER. Tell me what to do.
+(shamed) (Assert indebted(rune, actor).)
+---
+// If the company pushes and cannot push hard enough, Pendry does not argue. He whistles, and his hands come over the rail
+// with belaying-pins. They can be fought; they can be paid; the Captain can be fetched; or the mate, if he is the
+// company's, can say a word, and they are Rune's old friends.
+PERSON kestrel_hands: the Kestrel's hands, at nowhere
+Role "three hard men off the cutter with belaying-pins". Ancestry human. Calling thief. Level 2. Numbers 3.
+Temperament territorial.
+WARNS:
+*Three men are over the rail and on the deck of the Dorothea before anyone saw the cutter's boat. The nearest hefts a belaying-pin, not as a threat but as a sort of punctuation.*
+COMES:
+*The nearest says, 'Don't make it into a thing,' and the belaying-pin comes round in a flat, practised arc.*
+---
+// Beaten on the deck, the hands go over the rail with their wounded, and Pendry with them; the casks stay.
+EVENT hands_beaten when at(kestrel_hands, deck) and not able(kestrel_hands) and not handsBeaten(party)
+*The last of them sits down on the hatch-cover with a hand to his head and says, with great fairness, that he has had enough. Jago Pendry steps over the rail without his coat, which Rune picks up, and the cutter's boat takes them off into the dark. The casks are where they were.*
+(handsBeaten) (Assert sold(hull).) (Retract at(jago, deck).) (Retract at(kestrel_hands, deck).) (kestrel_hands to nowhere)
+---
+SCENE bascom-note with bascom
+> [id bascom_note] [once] [when told(actor) or shamed(actor) or wheelTaken(actor)] Ask Bascom to show you the House's paper on her keel
+*She takes the pipe out. She goes below, and comes up with a House form folded in four, and puts it in your hand without looking at it.*
+CAPTAIN (she says). I was told it was a keel. Sixty crowns, and a call at the House's ports. I did not read the margin until the night the Mary Ann went. I have read it every night since.
+*She looks at the grey road.*
+CAPTAIN. I made fourteen casks of oil for the Pharos, once. I carried eight. I have been told which ones to leave at the quay.
+(leafDorothea) (Increase leaves(actor) by 1.) (learn leaf_dorothea_d)

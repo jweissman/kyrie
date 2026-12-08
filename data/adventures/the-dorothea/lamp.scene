@@ -1,0 +1,138 @@
+---
+id: dorothea
+title: The Dorothea
+description: The Lamp Below: what the Pharos is the chimney of. A stair under the oil store, a keepers' gate, a hall of turning brass, a gallery where two centuries of argument are chalked on the wall, and a well at the bottom with an engine in it that has been counting since before the roads. Three acts, a Governor, five ways past it. Level five to seven in its dangers, and a way round each.
+---
+SITUATION lb-oil-scene at oil_store
+[id lb_oil_scene] [unless ringFallen] *Kegs on their sides in cradles, a lead pipe as thick as a wrist going down through the floor, and in the floor a trap, bolted, with a House padlock on the hasp. The oil in the kegs smells of nothing at all.*
+[id lb_oil_open] [if ringFallen] *Kegs in their cradles, a lead pipe as thick as a wrist going down through the floor, and in the floor a trap with its hasp cut. The padlock lies on the boards, key and ring uppermost, with a dent in it from the trimming-knife. A smell of cold air comes up, and under it a smell of warm brass.*
+---
+// ── Act I: the stair and the gate ─────────────────────────────────────────────────────────────────────────────────
+SITUATION lb-head-scene at lb_head
+*A stair-head cut out of the living rock, no wider than the trap, warm: warmer than a cellar has any right to be. Whale oil and brass and, under it, a very slow tick, one to a breath, like a clock that is not hurrying. A lead pipe comes down through the ceiling and goes on down with the stair.*
+---
+SITUATION lb-stair-scene at lb_stair
+[id lb_stair_scene] *The stair goes down in a left-hand spiral cut from black stone, each step worn into a shallow dish on the inner edge and not on the outer: the whole of it has been walked down by people who did not much mind where they put their feet, and up by people who did. On the wall, scratched at the height of a hand, names. They go all the way down. The last one is a girl's.*
+[id stair_coins] *In a niche on the third turn, a drift of small copper has built up the way snow drifts: coins of nine reigns, a button, a milk-tooth, a ribbon. Everyone who has gone down has left one. The drift has a hollow in its crown where the last coin went in, and the hollow is still bright.*
+---
+SITUATION lb-coin-on-the-way-up at lb_head
+[id lb_coin_on_the_way_up] [if coinLeft] [if lbDone] *Behind you, down the stair, a coin you left is in the drift where the last one was, and the hollow in the crown of it is bright again.*
+[id lb_light_above] [if lbDone] *The stair-head is warm at your back. Above, in the square of the trap, is the first light you have seen in hours that did not come off brass.*
+---
+SITUATION lb-gate-tick at lb_gate
+[id lb_gate_tick] *Here the tick is loud enough to count by, and slower than your pulse. After a minute you notice that you have begun to breathe to it.*
+[id lb_gate_scene] *The keepers' gate: two leaves, closed, the bronze gone black as an old pan. A fish and over it a flame are inlaid in the leaves in a green metal that has not tarnished, and under them a plate of numerals in two columns, one of them scrubbed to a shadow. A draught comes out from under the gate, smelling of warm oil.*
+---
+THING keepers_gate: the keepers' gate, at lb_gate
+LOCKED. The keepers' gate is shut, its numerals unread.
+OPEN. The keepers' gate stands open on a dark that ticks.
+BROKEN. The keepers' gate hangs from one leaf, its lock sheared, and the tick beyond it has quickened.
+Change read_open "Set the gate's numerals from the rubbing of the Prefect's Table" from locked to open needing pharos_rubbing.
+Change pick_open "Take the gate's tumbler, quietly" from locked to open needing lockwork.
+Change force_open "Break the gate's lock with a bar" from locked to broken needing brawn.
+Tries listening.
+---
+EVENT gate_force_costs when state(keepers_gate, broken) and not stirred(party) and at(party, lb_gate)
+*The bronze shrieks, and somewhere below a great many small things stop turning and begin again, faster.*
+(stirred)
+---
+// ── Act II: the engine hall and the gallery ────────────────────────────────────────────────────────────────────────
+THING engine: the engine under the Pharos, at lb_ledge
+RUNNING. Under the ledge a floor of brass wheels the width of cartwheels turns in the dark, edge to edge, each tooth as long as a forearm, ticking.
+STILLED. Under the ledge the brass wheels stand with their teeth locked, and the tick has stopped for the first time in two thousand years.
+Change throw_brake "Throw the keepers' brake" from running to stilled needing brawn.
+Change pick_brake "Ease the keepers' brake's pawl" from running to stilled needing lockwork.
+---
+THING keepers_brake: the keepers' brake, at lb_ledge
+FREE. A black iron lever as long as an arm, set in a slot in the ledge wall, with a pawl the size of a thumb. It has not moved in a very long time.
+---
+SITUATION lb-ledge-scene at lb_ledge
+*A ledge of black stone over a hall the size of a barn. Below, in the dark, brass: wheels, hundreds of them, each as wide as a cartwheel, meshed edge to edge and turning, on a floor that is also wheels. Every one carries numerals. The tick is the sound of them. The whole hall hangs on a taut flat steadiness, as a heart does in a body asleep.*
+---
+SITUATION lb-far-scene at lb_far
+*The far side of the wheel-floor: a landing, a rail, an arch into lamplight. The brass goes on turning behind you with the sound of someone counting to himself.*
+---
+EVENT ledge_stilled_crossed when state(engine, stilled) and not crossed(party)
+(crossed)
+---
+EVENT brake_thrown_cost when state(engine, stilled) and not brakeThrown(party)
+*Above you, through a hundred feet of rock, the Pharos goes out. You do not see it. There is simply a place in the dark above the stair where the glow was, and a silence in the oil pipe.*
+(brakeThrown)
+---
+EVENT dark_begins when brakeThrown(party) and not pilotLit(party) and darkAt(party) == 0 and not reachPaid(party)
+(Set darkAt(party) to watch(clock).) (Increase darkAt(party) by 144.)
+---
+EVENT reach_pays when darkAt(party) > 0 and watch(clock) >= darkAt(party) and not pilotLit(party) and not reachPaid(party)
+*Through the rock, from very far above, comes the thump of a gun, and a second, and no third. Wherever you are on the island, some time after, you will be told what it was, and you will not need telling.*
+(reachPaid) (Set darkAt(party) to 0.)
+---
+EVENT pilot_saves_the_reach when pilotLit(party) and darkAt(party) > 0
+(Set darkAt(party) to 0.)
+---
+SITUATION reach-paid-scene at pharos_foot
+[if reachPaid] *A boat's spars lie across the strand below the Pharos, a day old, and the gulls are very quiet about them. Nobody on the island will say whose.*
+---
+SITUATION lamp-dims at pharos_lamp
+[if brakeThrown] [unless pilotLit] *The lamp room is dark. The wicks are trimmed, the oil is in, and the great bronze reflector has nothing to throw. Marren Kestle sits on the floor with her back to it, saying nothing, and the Dorothea's captain is the only one on the Reach who has noticed.*
+---
+SITUATION lb-crawl-scene at lb_crawl
+*A crawl as narrow as a chimney, polished on the floor to a trough by the knees and elbows of keepers one at a time, the one who tends and the one who counts. Every yard or so, scratched at the height of a cheek, a name and a year, in the hand of whoever was crawling.*
+---
+SITUATION lb-gallery-air at lb_gallery
+[id lb_gallery_air] *The tick has thinned to a murmur behind the rock. The air has the dry sweetness of a room where a fire has been banked for longer than the room has had a roof.*
+[id lb_gallery_scene] *A long low gallery in the rock with a table down the middle, a lamp on it, benches on both sides, and on the walls, chalked and re-chalked in four hands over two hundred years, two columns of argument. The left column is headed OWED, and the right KEPT, and where the chalk of one reaches the other there is a smear where a hand has wiped it. At the end a man in a surveyor's coat sits with his back against the wall, pretending to take a reading.*
+---
+SITUATION lb-well-heat at lb_well
+[id lb_well_heat] *It is hot at the bottom, a dry heat like the back of a baker's oven, and it smells of scorched brass and of nothing else. Green light moves on the curve of the rock overhead as light moves on the ceiling above a pond.*
+[id lb_well_scene] *The bottom of the Lamp Below: a round well in the rock, a hundred feet across and as deep as the stair, with a cage of bronze in the middle of it, hung from nothing. In the cage a lens of green glass the size of a house turns on its axis at the pace of a slow walk, and under the lens a small pilot flame burns in a bronze cup, fed by a lead pipe that comes down the wall out of the dark.*
+[id well_pilot] [if pilotLit] *The pilot burns steady in its cup, fed, and the lens above it turns at the pace of a slow breath. Far above, through a hundred feet of rock, there is a green that was not there.*
+---
+PERSON oswin: Oswin Tarn, at lb_gallery
+Role "a surveyor of the Collegium of Measures, nine days below". Ancestry human. Calling mage. Level 2.
+Peaceable. Pronouns he. Manner proud. Likeness "scholar".
+*The man in the surveyor's coat gets to his feet with a great effort at ease, and a pencil falls out of his hair.*
+OSWIN (CONT'D). Tarn. Oswin. Measures. I am taking readings. I am entirely well, and the readings are very good, and there is nothing at all to be done about the thing in the well.
+*He sits down again, rather quickly.*
+AGAIN:
+*Oswin Tarn has found his pencil and written something on the back of his own hand.*
+OSWIN. Taking readings. The readings are better. I wish I could tell you why, and I am afraid I can.
+---
+SCENE oswin-why with oswin
+> [id oswin_why] [once] Ask Oswin Tarn how he came down
+TARN. By the sea-door. Which is under the cliff, and was a dry cave at low water, and is not now. The House sent me. A survey of the Pharos for the lease, they said. To weigh the bronze.
+*He lifts a notebook:*
+OSWIN. It is not bronze. It is the chimney of a thing. I have been nine days with the readings and I am a happy man and I have not eaten since the tide went.
+> [id oswin_governor] [once] Ask Oswin Tarn about the Governor
+TARN. The Governor counts. It was built to count whoever is below. One keeper below at a time, tending; one at the gate, counting. It reads the company on the stair. If there are more than two, it concludes the lamp is being taken.
+*He looks at his notebook.*
+OSWIN. It has a word. The keepers had a word, to stand it down. I have it in my book, and I am not going to read it to anyone who plans to leave me here.
+(Assert oswinWord(oswin).)
+> [id oswin_leave] [once] [unless stopSaid] [when oswinWord(oswin)] Promise Oswin Tarn the way out, and ask for the word
+*'You are very kind,' says Tarn, faintly, and then, in a rush: 'It is nine characters, read as one, three times, the third time lower. Say it from the lip of the well. It will lie down. It has been waiting for someone to say it for longer than there has been a Tolleth.' He closes the book. 'It is the only thing I own. I should like it back, in a printed form, with my name.'*
+(learn lb_stopword) (stopSaid)
+> [id oswin_heart] [once] Ask Oswin Tarn what he is afraid of
+TARN (at once, and without any pride at all). That I shall be told I was wrong. Everyone is afraid of the thing in the well. I am afraid that the Collegium will say my reading of the second column is a copyist's slip. If I take the book out and I am wrong, I have wasted two Collegia. If I leave it here and I am right, I have wasted the only true thing I ever found.
+*He laughs, once.*
+OSWIN. Choose one of us to carry, if you have to.
+---
+SITUATION oswin-left at oil_store
+[id oswin_left] [if bookTaken] [unless oswinOut] *Marren Kestle has rope, a lantern and a ration-bag ready by the trap, and her back to you. 'There is a man down there,' she says, without turning. 'Nine days. You carried his paper up and left him with the lamp.' She does not say it as a charge. She says it as a sum.*
+[id oswin_out] [if oswinOut] *Oswin Tarn sits on an oil keg in the light from the door, eating oatcake with both hands, and telling Marren Kestle, in a voice getting steadier with every mouthful, exactly how wrong he was.*
+---
+PERSON governor: the Governor, at lb_well
+Role "the engine's keeper, set to count whoever is below". Species lb_governor. Level 6.
+Temperament territorial. Pronouns it.
+Flinches "The Governor's head tilts. For a moment it seems to count someone who is not there.".
+WARNS:
+*In the cage of bronze the lens stops, and a figure beside the pilot turns its round green face on you with the whole of a slow body. It counts you. You can see it do it: a finger lifting once for each of you. A voice like a hinge says a number. The number is not the number of the company. 'One keeper,' it says. 'One counter. All others are removal.'*
+COMES:
+*The Governor takes its trimming-knife from the cage with an unhurried hand, and the number it says is yours.*
+PLEADS:
+*The Governor stops with one arm raised, and the lens in its face goes from green to a very pale amber. 'Count,' it says. 'Count. Count.'*
+---
+// What the Lamp Below leaves in the world. The Pharos above is the chimney of this; nothing here is a world event, and
+// only this module reads it.
+EVENT lamp_known_by_fall once when governorRests(party)
+---
+SITUATION plaque-scene at lb_well
+[if governorRests] *Cut into the well's coping, a plaque in the Aeneans' numerals and the Aeneans' Latin says that this was made by the Prefect's order, for the keeping of the lights. It is the Aeneans' claim, and a good plain one. The engine is older than the wall it is set in by about two thousand years, and the wall is Aenean.*

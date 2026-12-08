@@ -1,0 +1,12 @@
+---
+id: dorothea
+title: The Dorothea
+---
+EVENT word_old when arrived(hull) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_dark_old when befell(pharos_dark) and not stale(word_dark)
+(Assert stale(word_dark).)
+---
+EVENT word_fed_old when befell(pharos_fed) and not stale(word_fed)
+(Assert stale(word_fed).)

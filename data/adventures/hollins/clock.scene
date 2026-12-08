@@ -1,0 +1,85 @@
+---
+id: hollins
+title: Behind the Wainscot
+description: Bootscrape, a salvagers' village on a giant's doorstep in the western hills; and Hollins, the house of the last of the tall gentry, shut three hundred years, where six hundred people of our own size live in the walls, the grate, the pantry and the doll's house, and where the giantess has come home to die.
+---
+EVENT dawn_counts when hour(clock) == 6 and not dawned(hollins) and watch(clock) >= 0
+(Increase dayN(hollins) by 1.) (Assert dawned(hollins).)
+---
+EVENT dawn_passes when hour(clock) != 6 and dawned(hollins)
+(Retract dawned(hollins).)
+---
+EVENT lady_takes_bed when dayN(hollins) >= 9 and not bedridden(lady) and not ladyDead(lady)
+(Assert bedridden(lady).)
+---
+EVENT lady_poisoned_abed when poisoned(lady) and not ladyDead(lady) and not at(lady, counterpane)
+(lady to counterpane)
+---
+EVENT lady_bedridden_abed when bedridden(lady) and not ladyDead(lady) and not at(lady, counterpane)
+(lady to counterpane)
+---
+EVENT lady_night when ladyUp() and (hour(clock) >= 21 or hour(clock) < 7) and not at(lady, counterpane)
+(lady to counterpane)
+---
+EVENT lady_dresses when ladyUp() and hour(clock) >= 7 and hour(clock) < 9 and not at(lady, bedroom_floor)
+(lady to bedroom_floor)
+---
+EVENT lady_charts when ladyUp() and hour(clock) >= 9 and hour(clock) < 12 and not at(lady, chart_table)
+(lady to chart_table)
+---
+EVENT lady_lunches when ladyUp() and hour(clock) >= 12 and hour(clock) < 13 and not at(lady, kitchen_floor)
+(lady to kitchen_floor)
+---
+EVENT lady_dozes when ladyUp() and (hour(clock) >= 13 and hour(clock) < 16 or hour(clock) >= 17 and hour(clock) < 18 or hour(clock) >= 19 and hour(clock) < 21) and not at(lady, carpet)
+(lady to carpet)
+---
+EVENT lady_tea when ladyUp() and hour(clock) >= 16 and hour(clock) < 17 and not at(lady, tea_table)
+(lady to tea_table)
+---
+EVENT lady_winds when ladyUp() and hour(clock) >= 18 and hour(clock) < 19 and not at(lady, clock_foot)
+(lady to clock_foot)
+---
+EVENT lady_gone when ladyDead(lady) and not at(lady, nowhere)
+(lady to nowhere)
+---
+EVENT pye_sleeps when pyeFree() and (hour(clock) >= 21 or hour(clock) < 7) and not at(pye, hatbox)
+(pye to hatbox)
+---
+EVENT pye_rounds when pyeFree() and hour(clock) >= 7 and hour(clock) < 8 and not interviewing() and not at(pye, pantry)
+(pye to pantry)
+---
+EVENT pye_interviews when pyeFree() and interviewing() and not at(pye, mat_tap)
+(pye to mat_tap)
+---
+EVENT pye_errand when pyeFree() and pyeErrand() and not at(pye, bs_street) and not interviewing()
+(pye to bs_street)
+---
+EVENT pye_with_lady when pyeFree() and hour(clock) >= 8 and hour(clock) < 21 and not interviewing() and not pyeErrand() and at(lady, ?p) and not at(pye, ?p) and not ladyDead(lady)
+(Assert at(pye, ?p).)
+---
+EVENT pye_mourns when pyeFree() and ladyDead(lady) and not at(pye, hatbox)
+(pye to hatbox)
+---
+EVENT cat_sleeps when not prowling() and not catAway(bishop) and not at(bishop, counterpane)
+(bishop to counterpane) (Assert peaceable(bishop).) (Assert asleep(bishop).) (Assert tolerates(bishop, party).)
+---
+EVENT cat_dozes when not prowling() and at(bishop, counterpane) and not asleep(bishop) and not catAway(bishop)
+(Assert peaceable(bishop).) (Assert asleep(bishop).) (Assert tolerates(bishop, party).)
+---
+EVENT cat_wakes when prowling() and asleep(bishop)
+(Retract asleep(bishop).) (If not belled(bishop) { Retract peaceable(bishop). Retract tolerates(bishop, party). })
+---
+EVENT cat_hall when prowling() and hour(clock) >= 21 and not at(bishop, hall_flags)
+(bishop to hall_flags)
+---
+EVENT cat_carpet when prowling() and hour(clock) < 3 and not at(bishop, carpet)
+(bishop to carpet)
+---
+EVENT cat_kitchen when prowling() and hour(clock) >= 3 and hour(clock) < 6 and not at(bishop, kitchen_floor)
+(bishop to kitchen_floor)
+---
+EVENT cat_away_night when catAway(bishop) and not at(bishop, kitchen_garden)
+(bishop to kitchen_garden) (Assert peaceable(bishop).) (Assert tolerates(bishop, party).)
+---
+EVENT cat_comes_back when catAway(bishop) and hour(clock) == 6
+(Retract catAway(bishop).)

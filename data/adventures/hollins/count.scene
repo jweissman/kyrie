@@ -1,0 +1,44 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+SITUATION hl-coin-hint at waiting_stone
+[unless hlCoinFound] *At the Waiting Stone, moss has been rubbed from a narrow seam under the giant's bent hand. Three tiny bootprints end at it.*
+---
+SITUATION hl-ii-road at march_road
+[id hl_ii_road] [when befell(ash_count_begun)] *The first smoke from Hollins has a grey board beneath it. Someone has written RATCATCHERS on the top and the names of the house's small folk underneath.*
+[id hl_broken] [when befell(ash_broken)] *The grey board is gone from the road. Smoke rises from Hollins without a list under it.*
+[id hl_triumph] [when befell(ash_triumphs)] *A grey board stands at Hollins's doorstep. Below the Lady's window, every line has a name.*
+---
+PERSON hl_scout: Ash scout Harl Mottle, nowhere
+Role "a grey-clad scout using Mrs Pyecroft's ratcatching notice to search Hollins". Ancestry human.
+Calling ranger. Level 4. Manner stoic. Carries spear.
+Arrives at mat_tap when befell(ash_count_begun) and not hlJoryDiversion(party).
+*Harl Mottle lays a grey map beside Mrs Pyecroft's rat ledger. 'I need the rooms behind the boards,' he says. 'The rats are not what is being counted.'*
+AGAIN:
+*Mottle studies the ceiling.*
+ASH (CONT'D). They are in the walls. Give me the names.
+---
+PERSON hl_hunters: Mottle's grey ratters, nowhere
+Role "Ash scouts disguised as ratcatchers". Ancestry human. Calling ranger. Level 2. Numbers 4.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at mat_tap when befell(ash_count_begun) and not hlJoryDiversion(party).
+WARNS:
+*Four grey-clad men wait by the settle. Their terriers have stopped sniffing the bread and begun to watch the Slot.*
+---
+SITUATION hl-jory-ledger at mat_tap
+[if hlJoryDiversion] *Jory has written ZERO beside the Ash names in the rat ledger. It is the only false thing he has put in it.*
+---
+SCENE hl-ri-jory with jory
+> [id hl_ri_jory] [once] [if jory is at mat_tap] [unless hlRiBread] [when befell(company_sworn_ri)] Tell Jory Mudge the company is sworn to the Rì
+*Jory wraps a loaf in paper and puts it in your hand.*
+JORY (CONT'D). For the west road. It is not a long loaf, but it knows where it's going.
+(hlRiBread) (Increase quantity(actor, rations) by 1.)
+> [id hl_ash_jory] [once] [if jory is at mat_tap] [unless hlAshRefusal] [when befell(company_sworn_ash)] Tell Jory Mudge the company is sworn to the Ash
+*Jory takes the loaf back.*
+JORY (and slides the bread-board under the counter). Not out of this oven.
+(hlAshRefusal) (Assert refusesService(jory, actor).)
+> [id hl_tally_jory] [once] [if jory is at mat_tap] [if you hold ash_tally] [unless hlBoardScrap] Show Jory Mudge the Ash's tally-board
+*Jory sets the board against the oven and waits. The twelfth column blackens first.*
+JORY (and turns back to the bread). That's that.
+(hlBoardScrap) (Spend ash_tally from actor.)

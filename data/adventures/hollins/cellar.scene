@@ -1,0 +1,105 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+SITUATION garden-scene at kitchen_garden
+[id garden_scene] [when not dark()] *The kitchen garden of Hollins, gone wild in three hundred years: a forest of giant rhubarb with leaves like sails, artichokes as tall as trees going to seed in purple thistles, and everywhere, in drifts as high as your shoulder, grey-green catmint, humming with bees. Against the house wall, an iron grating the breadth of a barn door lies half open on its hinge over a black hole that breathes cold.*
+[id garden_night] [when dark()] *The kitchen garden at night: the shapes of rhubarb like ships, the smell of catmint, the black hole of the coal-hole under the house wall.*
+[id garden_grating] [if you know mother_letter] [as feature] *The grating over the coal-hole stands open on its hinge, as it has, you know now, for three hundred winters, because somebody wanted it so.*
+---
+SITUATION coal-scene at coal_store
+*The coal cellar: a heap of coal like a black hill under the hole in the roof, with grey light falling on it from above, and footprints across the dust where a good many people, over three centuries, have come down the heap and gone on through the arch.*
+---
+SITUATION cfoot-scene at cellar_foot
+*At the foot of the cellar steps, which are each a fall of eight feet with a ladder lashed to it, the dark opens out under vaults of brick. It is cold, and still, and smells of earth and old wine. Somewhere water drips into water, and every few seconds someone in the brick says, quite close to your ear, 'Hush.'*
+---
+SITUATION bins-scene at wine_bins
+*The wine-bins: brick cells in rows, each as big as a chapel, each racked with bottles lying on their sides like great green cannons. In the cells people are living, in the dark, among pale mushrooms grown on the straw. Nobody carries a light. Voices come from everywhere, quiet.*
+---
+SITUATION cistern-scene at cistern
+[id cistern_scene] *The cistern is a black lake under a brick vault, and the drip from somewhere high falls into it with a sound that goes on and on round the walls. A ledge a hand wide runs along the wall to the left. On the far side, forty yards off, steps go up out of the water to an iron door with a lock in it you could stand inside.*
+[id cistern_eel] [when not eelGone(eel) and not annetHelps(annet)] [as sign] *Out in the middle of the cistern something moves under the water, long and slow, and a ring spreads across the black and laps at your feet.*
+---
+SITUATION vault-scene at vault
+*The vault of the Whitbreads: a long brick room with shelves cut into the walls, and on the shelves the coffins of the tall family, oak, each as long as a barge, with brass plates the size of doors. LADY AGATHE WHITBREAD. SIR AMBROSE WHITBREAD. And smaller, a child's length, which is still twice yours: EDMUND, AGED FOUR. At the end, under the last shelf, an iron strongbox the size of a cottage, with a keyhole in its front like an arched door.*
+---
+// ── The Under-folk ────────────────────────────────────────────────────────────────────────────────────────────────
+// A hundred years ago the Court sent down the Candle Rioters, who had stormed the Small House over a tax on light,
+// and they stayed down: their children have never seen a candle. They came in, in the first place, by the coal-hole,
+// not by the Slot, and so the Post has never entered them, and the Tapwarden has never given them a thimble; they
+// drink what drips in the cistern. Blind Annet is their eldest.
+PERSON annet: Blind Annet, at wine_bins
+Role "the eldest of the Under-folk". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+Likeness "elder".
+*A voice out of the dark, old and dry, very close:*
+BLIND. You've a light. Put it down; it hurts the children.
+*A hand finds your sleeve, light as a moth.*
+BLIND. I'm Annet. They call me Blind, which is a joke, since there's nothing down here to see. What brings an upstairs body to the bins?
+AGAIN:
+BLIND (says Annet's voice) (out of the dark, pleased). The upstairs one.
+---
+SCENE annet-folk with annet
+> [id annet_folk] [once] Ask Blind Annet who the Under-folk are
+ANNET. The Candle Riot. A hundred years. The Court put a tax on candle-ends, and my grandmother's people went up the Stair and broke the Small House windows, and the Court sent them down here, and said stay.
+*She laughs.*
+BLIND. We stayed. We like it. It's quiet.
+*Then, not laughing:*
+BLIND. But we came into Hollins by the coal-hole, my grandmother's grandmother, in the Hungry Winter of Forty. The grating was open. So the Post never wrote us down. So we're not in the book. So Drewe gives us no water, and we drink the cistern, and the children are sick of it every summer.
+*Her hand tightens on your sleeve.*
+BLIND. Six hundred in the house, they say. They don't count us. Forty-one. We're not anybody.
+(learn underfolk_uncounted)
+---
+SCENE faith-underfolk with faith
+> [id faith_underfolk] [once] [if you know underfolk_uncounted] [when not underfolkEntered(annet)] Ask Faith Penny to enter the Under-folk in the register
+*Faith Penny's pen stops.*
+FAITH. They came in by the coal-hole. The register is of all who come in by the Slot.
+*She looks at the register, at its two hundred and ninety years. Then she turns to the first page, the very first, where in a faded hand it says what the Post is for, and reads it under her breath, and stops.*
+FAITH (she says). All who come in. It says all who come in. It doesn't say by the Slot.
+*She sits very still.*
+FAITH. Ninety years we've been saying by the Slot, and it doesn't say it.
+*She dips the pen.*
+FAITH. Forty-one, you said. Give me the names, if she'll give them.
+*And then, fiercely, to the register:*
+FAITH. The Post is not a gate.
+(Assert underfolkEntered(annet).)
+---
+SCENE annet-entered with annet
+> [id annet_entered] [once] [when underfolkEntered(annet) and not annetHelps(annet)] Tell Blind Annet the Post will enter her people
+*Annet is quiet for so long you think she has gone. Then her voice, near and changed:*
+BLIND. In the book. With names.
+*Somewhere in the dark a child asks what is happening and is hushed.*
+BLIND. Then Drewe owes us forty-one thimbles a day, and she'll pay them, because Drewe's fair, whatever else.
+*Her hand finds yours.*
+BLIND. You wanted the vault. Everybody upstairs wants the vault this week; her woman's been down the steps twice with a lantern, poking. There's a raft. We use it at the Old One's sleeping time, which is now, near enough. I'll take you over myself.
+(Assert annetHelps(annet).) (learn pye_hunts_deed)
+> [id annet_old] [once] Ask Blind Annet about the Old One in the cistern
+ANNET. An eel. Came up the drain when it was a bootlace, and found the cistern, and never found the way back. That was before my grandmother.
+*She considers.*
+BLIND. As long as a ladder now, and white, and blind as me. It sleeps in the day and hunts at night, by the feel of the water. Anyone who goes in the water, it knows. There's a ledge along the left wall, a hand wide, if you're a fly.
+(learn eel_told)
+---
+PERSON eel: the Old One, at cistern
+Role "a blind white eel as long as a ladder". Species old_one_kind. Level 3. Lair cistern.
+---
+EVENT eel_down when (dead(eel) or routed(eel)) and not eelGone(eel)
+(Assert eelGone(eel).)
+---
+EVENT eel_quiet when annetHelps(annet) and not tolerates(eel, party)
+(Assert tolerates(eel, party).)
+---
+// ── The vault ─────────────────────────────────────────────────────────────────────────────────────────────────────
+THING strongbox: the Whitbreads' strongbox, at vault
+Holds.
+LOCKED (closed). An iron strongbox the size of a cottage, locked. Its keyhole is an arch you could walk into; inside it, in the dark, the wards and tumblers of the lock are iron bars as thick as your arm.
+OPEN. The strongbox stands open, its lid propped on its own great hinge. You had to go inside the lock to do it, among iron bars as thick as your arm, and heave, and the whole box rang like a bell when it gave.
+Change pick "Climb into the lock and lift the tumblers" from locked to open needing lockwork.
+Change heave "Climb into the lock and heave the tumblers up by main strength" from locked to open needing brawn.
+Change lever "Lever the tumblers up with a giant's pin, from inside the lock" from locked to open needing pin_spear_kind.
+---
+EVENT deed_out when carries(party, deed) and not deedTaken(party)
+(deedTaken)
+---
+SITUATION read-mama
+> [id read_mama] [when carries(actor, mama_letter) and not motherRead(party)] Unfold Lady Agathe's letter and read it
+*It takes walking to read, the sheet spread out on the floor, a line at a time: For Ermengarde. My darling. I saw her. The little girl, at the window of your doll's house, on the night before Doctor Hume came; she had a candle-end and she looked straight at me. I told the doctor you were ill because I could not bear to have him say it of me as well, and your father would have let him. I sent you to Sabine to keep you from being looked at. I have been a coward, and I have left the coal-hole grating open every winter since, which is all the courage I have. If they are still here, it is because of the grating. Forgive me. I could not say it. I am writing it so that it is somewhere. Mama.*
+(time 2) (Assert motherRead(party).) (learn mother_letter)

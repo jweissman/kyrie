@@ -1,0 +1,47 @@
+---
+id: dorothea
+title: The Dorothea
+description: A table of the sea, drawn by the ship's own die: while she is in open water and not in trouble, each watch may bring one of five things (a squall, a drifting lantern, a fever, a calm, a fishing fleet). Two at most on a passage; which, and when, differ with the seed. Each is a Kyr rule keyed on dice(hull), so the table is data in the module and needs nothing from the engine.
+---
+// The window: open water, outward, not in other trouble, and not so near the Kestrel's hail that the two crowd.
+// The table, by the ship's die for the watch (1-100):  1-5 squall  6-10 raft  11-15 fever  16-20 calm  21-25 fleet.
+EVENT sea_squall when at(hull, open_sea) and sailed(hull) and not troubled(hull) and seaWindow(hull) and seaDrawn(hull) < 2 and not seaQuiet(hull) and not squallDone(hull) and dice(hull) <= 5
+*The horizon to windward has gone the colour of a bruise, and the swell, which was long and idle, shortens. Bascom looks at it, and at the sky over it, and then at Rune.*
+CAPTAIN. Reef. Now.
+(Assert squall(hull).) (Assert squallDone(hull).) (Assert troubled(hull).) (Increase seaDrawn(hull) by 1.)
+---
+SITUATION squall-deck at deck
+[when squall(hull)] *Rain comes across the deck in a sheet. The Dorothea lies over until the lee rail drinks, and every rope aboard has stopped humming and begun to scream.*
+---
+EVENT sea_raft when at(hull, open_sea) and sailed(hull) and not troubled(hull) and seaWindow(hull) and seaDrawn(hull) < 2 and not seaQuiet(hull) and not raftDone(hull) and dice(hull) > 5 and dice(hull) <= 10
+*A speck on the water, to larboard, in the last of the light, and the speck is a light. Not a ship's: lower, steadier, riding on something flat. Mab, who sees it first, makes the sign against nothing in particular.*
+(Assert raft(hull).) (Assert raftDone(hull).) (Assert troubled(hull).) (Increase seaDrawn(hull) by 1.) (Set seaAt(hull) to watch(clock).)
+---
+SITUATION raft-deck at deck
+[when raft(hull)] *A raft of lashed casks, black with weed, with a stable lantern wired to a post at its middle. The lantern is lit, and has been filled this week, which is the odd part. On the post, in a hand a century out of fashion, is nailed a board with one word on it: HOLM.*
+---
+EVENT sea_fever when at(hull, open_sea) and sailed(hull) and not troubled(hull) and seaWindow(hull) and seaDrawn(hull) < 2 and not seaQuiet(hull) and not feverDone(hull) and dice(hull) > 10 and dice(hull) <= 15
+*Nipper does not come up for the morning watch. Mab goes down for him, and comes back up faster than she went, and says to nobody:*
+NIPPER. He's burning.
+(Assert fever(hull).) (Assert feverDone(hull).) (Assert troubled(hull).) (Increase seaDrawn(hull) by 1.)
+---
+SITUATION fever-deck at deck
+[when fever(hull)] *Below, in the fo'c'sle, a boy sweats in a hammock, with a face the colour of tallow, and mutters in the voice of someone describing a house to a person who is not there.*
+---
+EVENT sea_calm when at(hull, open_sea) and sailed(hull) and not troubled(hull) and seaWindow(hull) and seaDrawn(hull) < 2 and not seaQuiet(hull) and not calmDone(hull) and dice(hull) > 15 and dice(hull) <= 20
+*The wind goes out of the afternoon like a held breath. The sails hang. The sea becomes a plate, a green one, with the Dorothea set down on it for someone to look at.*
+(Assert calm(hull).) (Assert calmDone(hull).) (Assert troubled(hull).) (Increase seaDrawn(hull) by 1.) (Set seaAt(hull) to watch(clock).)
+---
+SITUATION calm-deck at deck
+[when calm(hull)] *Nothing moves. A gull sits on the water a cable off and does not trouble to be anywhere else. The only sound is the ship's own timbers settling, one at a time, like old people sitting down.*
+---
+EVENT calm_ends when calm(hull) and watch(clock) >= seaAt(hull) + 12
+*A cat's paw crosses the plate, and another, and the topsail fills, and someone aft clears his throat as if he had done it. Bascom lets out a breath.*
+CAPTAIN (as if she had arranged it). There.
+(Retract calm(hull).) (Retract troubled(hull).)
+---
+// A fleet is not a trouble: it is the sea being inhabited. It does not stop the count.
+EVENT sea_fleet when at(hull, open_sea) and sailed(hull) and not troubled(hull) and seaWindow(hull) and seaDrawn(hull) < 2 and not seaQuiet(hull) and not fleetDone(hull) and dice(hull) > 20 and dice(hull) <= 25
+*Sails, a dozen of them, tan and patched, working the swell in a loose line: a Port Ness salt-fleet at its drift-nets, with gulls over it like a second sky. A boat comes alongside with a basket of herring and a hail across the water, and Bascom answers it with a word and an arm.*
+CAPTAIN (says the man) (and looks at her sails, and at the sea). Ah. Mind the lights, then. There are fewer of them every year. We lost the Mary Ann on the Combs at Lammas, and there was a night the Pharos was the only one of the lot of them showing.
+(Assert fleetDone(hull).) (Increase seaDrawn(hull) by 1.)

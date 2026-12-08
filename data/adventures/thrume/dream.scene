@@ -1,0 +1,38 @@
+---
+id: thrume
+title: Thrume
+description: The Palace of Before: Thrume's dream of the sky he walked under a thousand years ago.
+---
+SITUATION landing-dream at cloud_landing
+*You stand on cloud, and it holds you like turf. Above, the Palace of Before: white stone, many-towered, riding the sky. The sky is so near you can see the grain of it, and through the cloud below, far down, a range of hills is walking slowly across the world.*
+---
+SITUATION gallery-dream at slaying_gallery
+*A colonnade of white stone whose walls are not painted but remembered: the scenes move. Men in leather aprons with hammers of starmetal climb a hill that is breathing. They strike, and the hill screams, and the smiths die in dozens, and climb again. Above them in the sky, small and bright, figures in crowns are watching and counting.*
+---
+SITUATION orchard-dream at grey_orchard
+[when not sungClean(fells)] *An orchard of white trees, heavy with fruit like lamps. From the far side the grey is coming: trees, grass and light all eaten to the same soft grey. Among the grey trees, tall soft-faced shapes stand with their faces in the fruit.*
+---
+PERSON orchard_court: the feeders in the orchard, at grey_orchard
+Role "the Court, feeding on the dream". Species court_kin. Level 9. Numbers 2. Temperament territorial.
+WARNS:
+*The soft faces lift out of the fruit and turn to you, and their long hands open.*
+---
+SITUATION feast-dream at feast_hall
+*A hall without a roof, open to the near sky, and in it the old ones at their feast: titans, the hills that walked, each as big as a village, sitting at a table of cloud. They are remembered, not alive; when you look straight at one, it is a hill. At the far end, the youngest, smaller than the rest, laughing.*
+---
+PERSON old_ones: the old ones, at feast_hall
+Role "the titans of Before, as Thrume remembers them". Species titan. Numbers 3. Peaceable.
+---
+SCENE old-ones-talk with old_ones
+> [id old_ones_talk] [once] Speak to the old ones at the feast
+*The nearest turns its great head toward you, slowly, as weather turns. 'Little one,' it says, and the cloud under you shakes. 'He was the youngest. He dreams us, now we are gone. When he stops dreaming, we stop.' It looks down the hall, past the youngest, to where a tower stands at the end of a bridge. 'Something is eating his sleep. Go and tell it no.'*
+---
+SITUATION tower-dream at eye_tower
+*A slender tower of white stone, and from its top a bridge goes out over nothing: no cloud, no sky, no hills below, only grey, going down and down.*
+---
+PERSON dream_abbess: "the Abbess, dreaming", at eye_tower
+Role "as she is in his dream: tall, grey, crowned with sleep". Species court_kin. Level 14. Peaceable.
+---
+SCENE abbess-offer with dream_abbess
+> [id abbess_offer] [once] Speak to the Abbess at the bridge
+*She speaks aloud. In the dream, the Court can. Her voice is patient; it has never once been in a hurry. 'Go back,' she says. 'Sit by the heart and let him sleep, and I will give you a dream of your own, the best one, for ever. Your father alive. Your home not burned. Whatever you lost.' Her long hand opens toward the bridge. 'Or go down there, and meet what I serve, and be forgotten.' She steps aside. She does not need to stop you.*

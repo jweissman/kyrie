@@ -1,0 +1,107 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+// ── Where each of them is left, and what the road remembers of what was said ───────────────────────────────────
+SITUATION end-marra-stays at apothecary
+[if marraStaysCohort] *A goatherd's crook hangs on a peg behind the counter, polished by forty years of Tellis hands, and a young woman in a stranger's apron is teaching a lanky boy the Kell Ford word for thyme.*
+---
+SITUATION end-marra-home at eagle
+[if marraHome] *By the gate-arch somebody has put a heap of small stones under the letters J.T., one for each year. There are nine, and a tenth, new.*
+---
+SITUATION end-marra-angry at green
+[if marraAngry] [when not travelsWith(marra, party)] *The goat-track from the trough is empty, and the board has a new line pinned under the others in an angry hand: M.T., GONE OVER. NOT TO BE ASKED AFTER.*
+---
+SITUATION end-fenn-gone at via_n
+[if fennGone] *A neat drawing of the north pier is pinned under a stone on the paving, with every course of masonry numbered and a margin note: DRAWN WITH GRATITUDE FROM THE SAFE SIDE.*
+---
+SITUATION end-fenn-nerve at via_s
+[if fennPushed] *Fenn Thorley sits on the south abutment with his head between his knees and a sick-stain on his coat, drawing nothing.*
+---
+SITUATION end-fenn-trust at forum
+[if fennCredit] [when fennTrust(fenn_hallam) >= 3] *Fenn Thorley is on the forum steps with his sheets and three of the schola's children, explaining where the credit goes.*
+---
+SITUATION end-dunya-report at barracks
+[if dunyaReported] *The Centurion and her scout stand a little apart at the end of the yard, and the Centurion has her hand flat over her mouth.*
+---
+SITUATION end-dunya-silent at descent
+[if dunyaSilent] *Someone has laid a heap of three small stones at the head of the Descent, where the men in patched red watch the road. Dunya of the First Century does not pass them without looking up.*
+---
+SITUATION end-dunya-defected at pass_s
+[if dunyaDefected] *Beside the tall man with the bow a woman in a scout's cloak sits cleaning a spear. She raises a hand to you, once, as to a fellow traveller on the same road, going the other way.*
+---
+SITUATION end-dunya-kell at taproom
+[if dunyaStaysKell] *A scout of the First Century is in the corner of the Last Fire with a bowl of Greta Hennick's stew and a map on the table. She has been taught three card games and has lost at all of them.*
+---
+SITUATION end-ione-home at gallery1
+[if ioneHome] *A grey staff with a lead bell is leaning in the niche of Viator. The dish is full of boot-nails. The lamp, which was out, is lit.*
+---
+SITUATION end-ione-fell at via_n
+[if ioneFell] *On the parapet, a handspan from the edge, a little lead bell lies on its side. It does not ring. The wind goes over it.*
+---
+SITUATION end-giant at roadhouse
+[when tolerates(giant, party)] *The giant has hung a fleece over the hearth-hook and hung the fire-iron beside it, and sits with his chin on his chest, thinking about a king.*
+---
+SITUATION end-reeve at green
+[if reeveNamed] *On the reeve's board, in the column at the bottom, a slip is pinned with a name and a place. It is not yet crossed out.*
+---
+SITUATION end-spring at spring
+[if springMarra] [unless springSettled] *The blue door stands open, and a child on its step is watching the red door with great suspicion and a piece of cheese.*
+---
+SITUATION end-widow at causeway2
+[if widowAnswered] *The heather beside the road has been parted, once, as if by something that lay down and got up.*
+---
+SITUATION end-prefect-warm at praetorium_hall
+[id end_prefect_warm] [when prefectRegard(party) >= 4] *The Prefect has put a second chair on the tribunal, beside the plain one, and does not say for whom.*
+[id end_prefect_cool] [if interviewQ1] [when prefectRegard(party) < 2] *The Prefect watches you cross the hall courteously, at a distance. He asked three questions and is not sure of the answers.*
+---
+SITUATION end-answers at forum
+[when orsaAnswered(party) or rheaAnswered(party) or ostranderAnswered(party)] *People nod to you in the forum now, shortly, without stopping: a thing the valley does for those it has asked a question of and got an answer.*
+---
+// The Archivist's telling costs the Annals (shut to you) and twelve hours: the engineers' note is copied out, and the rope-way is not offered until it is done.
+SCENE ostrander-note with ostrander
+> [id ostrander_note] [once] [unless you know ropeway_known] [when told_ostrander(party) and watch(clock) >= toldAt(party) + 72] Ask the Archivist whether the engineers' note is copied out yet
+*Ostrander has laid the engineers' note on the cedar table, copied out in his own hand, and does not say how long it took. The Annals are shut.*
+TIBERIN. Go by the rope-way. I would rather you were not here when they ask what you were told.
+(learn ropeway_known)
+---
+SITUATION note-pending at archive
+[if told_ostrander] [unless you know ropeway_known] [when watch(clock) < toldAt(party) + 72] *Ede Cassel's stool is empty, and Ostrander is copying the engineers' note himself, one line at a time, with a ruler. A slip of vellum in the corner of the table says in his hand: HALF A DAY.*
+---
+// The Centurion's telling costs the barracks: she marches the First Century out six hours after, and the scout, the pardon and the wall go with her.
+EVENT merula_marches when told_merula(party) and watch(clock) >= toldAt(party) + 36 and at(merula, barracks)
+*The Centurion marches the First Century out of the barracks yard before the evening call, with her cane under her arm. The yard is empty, and the wall has one man on it.*
+(Retract at(merula, barracks).) (merula to sending_gate)
+---
+// Telling costs somebody: the Archive's young hand is sent north with the telling, and the salt-market is shuttered for a Prefect's grief.
+EVENT ede_goes_north when told_ostrander(party) and at(ede_cassel, archive)
+*Ede Cassel is at the door of the Archive with a pack and the red book under her arm. 'I was asked,' she says to nobody, and goes out into the forum, and does not come back.*
+(Retract at(ede_cassel, archive).) (ede_cassel to sending_gate)
+---
+SITUATION archive-empty at archive
+[id archive_empty] [if told_ostrander] *Ede Cassel's stool is pushed in, and the copy she was making stops in the middle of a line.*
+[id end_moll_oath] [if ostranderSwore] *On the cedar table, beside the Annals, someone has set the shrine's small lamp, unlit, as a witness.*
+---
+EVENT jory_comes when marraBoth(party) and at(party, green) and at(jory, apothecary)
+*A lanky young man in a patched jerkin is standing at the trough with a bundle, looking at thirty houses with his mouth open. A woman with a crook is walking up the lane to meet him. Neither of them says anything. The goats do.*
+(Retract at(jory, apothecary).) (jory to green)
+---
+EVENT delegation_met when at(party, green) and at(delegates, green) and not delegationCame(party)
+(delegationCame)
+---
+EVENT column_met when at(party, green) and at(column, green) and not columnCame(party)
+(columnCame)
+---
+SITUATION wait-delegation at green
+[id wait_delegation] [if told_ostrander] [unless delegationCame] *Greta Hennick has put a second lamp in the window. 'If they're coming,' she says, 'they'll be along in a few days. Sit.'*
+[id wait_column] [if told_merula] [unless columnCame] *The reeve keeps going to the north end of the village and looking up the road, and coming back, and going again.*
+---
+SITUATION end-dunya-home at causeway3
+[if dunyaHome] *A wheel is scratched on the guard-post's lintel, new, in a hand that is used to it. Under it, a tally of one.*
+---
+EVENT dispatch_waits when dispatchTaken(party) and not dispatchSent(party) and at(party, green) and dispatchAt(party) == 0
+(Set dispatchAt(party) to watch(clock).)
+---
+EVENT dispatch_kept_rule when dispatchTaken(party) and not dispatchSent(party) and not dispatchKept(party) and at(party, green) and dispatchAt(party) > 0 and watch(clock) >= dispatchAt(party) + 36
+*The reeve has stood at his board for most of a morning, looking at the pouch in your pack and not asking. In the end he goes back to his hammer.*
+(dispatchKept)

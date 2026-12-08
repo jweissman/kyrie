@@ -1,0 +1,44 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+// The Prefect's interview.
+SCENE corvin-q1 with corvin
+> [id corvin_q1] [once] [when admitted(party) and not interviewQ1(party)] Let the Prefect put his first question
+*Corvin folds his hands on the accounts.*
+VETTIUS. I shall ask three things, (beat) as my fathers asked of every stranger who came to the gate, in the days when we had strangers. First: who sent you?
+> [id corvin_q2] [once] [when interviewQ1(party) and not interviewQ2(party)] Let the Prefect put his second question
+CORVIN. Second. You came through the forum. You saw the standard. Tell me what you saw in it.
+> [id corvin_q3] [once] [when interviewQ2(party) and not interviewQ3(party)] Let the Prefect put his last question
+CORVIN (and his voice has changed). Third. What is north of the Viaduct?
+---
+// The giant's question.
+SCENE giant-asks with giant
+> [id giant_asks] [once] [when tolerates(giant, party) or giantPaid(party)] Ask the giant what he wants besides iron
+*The giant turns the fire-iron over and looks at the end of it. 'Is the king still king?' he says. 'The one I keep this house for. He had a beard, I think. It was a long time ago.'*
+---
+// The reeve's question.
+SCENE reeve-names with cattermole
+> [id reeve_names] [once] Let the reeve ask where to write if you do not come back
+*The reeve has his hammer in his fist and a nail between his teeth. 'The board has forty-one names,' he says round the nail. 'Every one of them, I wrote, to somebody. I would like not to write a forty-second to nobody. Who?'*
+> [id reeve_slip] [once] [when reeveNamed(party)] Ask the reeve for the Ford's travel-fund, now that your name is on his board
+*The reeve counts four coin out of a tin that says FOR THE RELIEF OF TRAVELLERS and does not look at the lid.*
+REEVE (he says). It has had no use since the Muster. It might as well have you.
+(4 gold more)
+---
+// The apothecary's question.
+SCENE orsa-asks with orsa
+> [id orsa_asks] [once] Let Dame Orsa ask what herbs you carried over the Fells
+*She sets down the pestle and looks at you straight.*
+DAME (she says). Tell me honestly. You carried herbs over thirty miles of fell to sell to a woman you hadn't met. What did you think they were worth?
+---
+// The salt-reckoner's question.
+SCENE rhea-asks with rhea
+> [id rhea_asks] [once] Let the salt-reckoner ask how you came by the Aenean coin
+*Rhea does not look up.*
+RHEA. Aenean silver does not turn up in a stranger's pocket. Where did you get it? Be exact. I shall know.
+---
+// The Archivist's question.
+SCENE ostrander-asks with ostrander
+> [id ostrander_asks] [once] [when annalsOpen(party)] Let the Archivist ask what it is you want of the Annals
+OSTRANDER. Before I show you a thing I must know what it will be used for. A history in the wrong hand is a knife. What do you want to do with it?

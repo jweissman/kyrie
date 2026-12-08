@@ -1,0 +1,239 @@
+---
+id: thrume
+title: Thrume
+description: The Heart-Tomb: the Hollow Smiths' killing gauntlet around the heart of Thrume. Every trap is an argument for their doctrine: what wakes, kills; what kills, wakes.
+---
+SITUATION tmouth-scene at tomb_mouth
+*The long throat ends on a floor of red stone, smooth as the inside of a cheek. Ahead, a passage. Cut over it, very small, in the smiths' square hand: TURN BACK. HE IS ONLY SLEEPING.*
+---
+SITUATION landing-scene at salt_landing
+*A stair of white salt goes down into the dark, each tread cut sharp and unworn. There is no footprint in the dust on the treads, not even a mouse's.*
+---
+// 1. The salt stair: the third tread is no tread.
+THING false_tread: the third tread of the salt stair, on salt_stair
+WHOLE (dangerous). The treads of the salt stair are cut sharp and white, every one alike.
+FOUND. The third tread of the salt stair has fallen away on a hinge of salt into a black slot. There is room to step over it.
+Hurts with tread_fall when whole then found.
+---
+EVENT tread_shown when tried(false_tread, prodding) and state(false_tread, whole)
+*The pole goes down on the third tread and the tread goes down with it, swinging away on a hinge of salt into a slot that goes down further than you can hear.*
+(false_tread is found)
+---
+// 2. The Gate of Three Hammers: iron wakes the sleeper; bronze wakes the dead; salt sleeps.
+SITUATION hammer-scene at hammer_hall
+*A gate of grey iron fills the hall's end. Three hammers hang before it on chains: one of iron, one of bronze, one of red salt. Cut over the gate: IRON WAKES THE SLEEPER. BRONZE WAKES THE DEAD. STRIKE WITH WHAT IS SLEEPING, AND PASS INSTEAD.*
+---
+THING gate_bar: the Gate of Three Hammers, on hammer_gate
+SHUT (blocking). The grey gate is shut. It has no lock, no handle and no hinges you can see.
+OPEN. The grey gate has swung inward, silent, on hinges that were not there before.
+---
+// 3. The Hall of Doctrine: it teaches, and it lies once, at the Smith-Master's order.
+SITUATION doctrine-scene at doctrine_hall
+*A long gallery, painted from floor to vault in colours a thousand years old. Panel after panel shows the smiths at their work in this tomb, as a lesson: a smith prodding a stair with a pole; a smith with a red hammer at a gate; a smith creeping past a great face by its left eye; a smith searching a wall between painted doors; a smith crossing a dusty room while a giant breathes out; three wheels, with a smith setting them. The last panel shows a smith kneeling to a figure in a crown, saying words.*
+---
+// 4. The Sleeper's Face: never go where he is awake.
+SITUATION sface-scene at face_room
+*The end of the hall is a face. A titan's face, cut in red stone, as tall as a house: eyes closed, mouth open. The mouth is perfectly black. Nothing in it reflects your light. It makes no sound, and the air does not move in it.*
+---
+THING left_lid: the Sleeper's left eyelid, at face_room
+LIDDED. The left eyelid of the face, on your left as you face it, is a slab of red stone as big as a door.
+PRESSED. The left eyelid has sunk into the stone, and behind it a low way runs back into the dark.
+Tries pushing.
+---
+THING right_lid: the Sleeper's right eyelid, at face_room
+LIDDED. The right eyelid of the face is a slab of red stone as big as a door, with a crack at its edge.
+SPRUNG. A needle as long as a finger stands out of the crack at the right eyelid's edge.
+Tries pushing.
+---
+EVENT left_gives when tried(left_lid, pushing) and state(left_lid, lidded)
+*The left eyelid sinks under your hands with a sigh of air, like a sleeper's breath, and the stone behind it slides away.*
+(left_lid is pressed)
+---
+EVENT right_bites when tried(right_lid, pushing) and state(right_lid, lidded)
+*Something in the crack at the right lid's edge goes snick.*
+(right_lid is sprung) (Assert strikes(lid_needle, party).)
+---
+// 5. The Hall of Doors: every door you can see is a death; the door is the one that is not there.
+SITUATION doors-scene at door_hall
+*A long hall with six doors along its walls, three to a side, each of a different wood, each with a different handle: bone, bronze, iron, salt, glass, horn. The end wall is bare red stone.*
+---
+THING door_bone: the door with the bone handle, at door_hall
+SHUT. A door of pale ash with a handle of bone.
+OPEN. The ash door hangs open on a blank wall.
+Change open_bone "Open the door with the bone handle" from shut to open.
+---
+THING door_bronze: the door with the bronze handle, at door_hall
+SHUT. A door of oak with a handle of bronze.
+OPEN. The oak door hangs open on a blank wall, scored with blade-marks.
+Change open_bronze "Open the door with the bronze handle" from shut to open.
+---
+THING door_iron: the door with the iron handle, at door_hall
+SHUT. A door of black yew with a handle of iron.
+OPEN. The yew door hangs open on nothing; the floor beyond it was never there.
+Change open_iron "Open the door with the iron handle" from shut to open.
+---
+THING door_salt: the door with the salt handle, at door_hall
+SHUT. A door of pine with a handle of white salt.
+OPEN. The pine door hangs open on a wall of crumbled salt.
+Change open_salt "Open the door with the salt handle" from shut to open.
+---
+THING door_glass: the door with the glass handle, at door_hall
+SHUT. A door of pear-wood with a handle of glass.
+OPEN. The pear-wood door hangs open on a blackened wall.
+Change open_glass "Open the door with the glass handle" from shut to open.
+---
+THING door_horn: the door with the horn handle, at door_hall
+SHUT. A door of elm with a handle of horn.
+OPEN. The elm door hangs open on a slab of fallen stone.
+Change open_horn "Open the door with the horn handle" from shut to open.
+---
+EVENT bone_door when state(door_bone, open) and not sprungDoor(door_bone)
+*Behind the ash door is a wall, and the wall breathes out a fine white salt that burns the eyes and throat.*
+(Assert sprungDoor(door_bone).) (Assert strikes(brine_spray, party).)
+---
+EVENT bronze_door when state(door_bronze, open) and not sprungDoor(door_bronze)
+*The oak door opens on a wall, and out of a slot in the wall a blade the length of a man comes round at waist height.*
+(Assert sprungDoor(door_bronze).) (Assert strikes(blades, party).)
+---
+EVENT iron_door when state(door_iron, open) and not sprungDoor(door_iron)
+*The yew door swings outward and the floor under you swings with it, down.*
+(Assert sprungDoor(door_iron).) (party to oubliette)
+---
+EVENT salt_door when state(door_salt, open) and not sprungDoor(door_salt)
+*The salt handle crumbles. So does the wall behind the door, and the roof above it, all at once.*
+(Assert sprungDoor(door_salt).) (Assert strikes(crushing, party).)
+---
+EVENT glass_door when state(door_glass, open) and not sprungDoor(door_glass)
+*Behind the pear-wood door the air catches fire.*
+(Assert sprungDoor(door_glass).) (Assert strikes(burning_salt, party).)
+---
+EVENT horn_door when state(door_horn, open) and not sprungDoor(door_horn)
+*The elm door opens and the slab above it, which you had not noticed, comes down.*
+(Assert sprungDoor(door_horn).) (Assert strikes(crushing, party).) (Increase stirring(fells) by 1.)
+---
+SITUATION oubliette-scene at oubliette
+*A round pit of red stone, smooth, very deep. Far above, a square of less dark. On the floor, the bones of three people who were not patient, and scratched on the wall by one who was: THE SHAFT HAS HOLDS. FEEL FOR THEM.*
+---
+// 6. The Room of Three Breaths: out is open.
+SITUATION breaths-scene at breaths_room
+[id breaths_scene] [when exhaling(fells)] *A long room of red stone. A warm wind blows gently from a grating in the far wall, and the floor is drifted with salt-dust like snow, rippled. The far door stands clear.*
+[id breaths_in] [when not exhaling(fells)] *The wind in the long room has turned, and the salt-dust is up off the floor in a roaring white wall, pouring toward the grating in the far wall. You cannot see your hand.*
+---
+EVENT dust_chokes when at(party, breaths_room) and not exhaling(fells)
+*The salt-dust is in your mouth, your nose, your eyes.*
+(Assert strikes(salt_choke, party).)
+---
+// 7. The Gearworks: iron at rest, salt awake, bone at rest. The painted panel lies.
+SITUATION gear-scene at gearworks
+*A chamber full of machinery: three great wheels standing on their edges, one of iron, one of red salt, one of bone, each as tall as a mill-wheel and each marked round its rim REST and WAKE. A lever as long as a spear stands up out of the floor. A stair goes down beyond a grating; a gallery goes off along the wall.*
+---
+THING iron_wheel: the iron wheel, at gearworks
+AWAKE. The iron wheel stands with WAKE uppermost.
+REST. The iron wheel stands with REST uppermost.
+Change iron_rest "Turn the iron wheel to REST" from awake to rest.
+Change iron_wake "Turn the iron wheel to WAKE" from rest to awake.
+---
+THING salt_wheel: the salt wheel, at gearworks
+REST. The salt wheel stands with REST uppermost.
+AWAKE. The salt wheel stands with WAKE uppermost.
+Change salt_rest "Turn the salt wheel to REST" from awake to rest.
+Change salt_wake "Turn the salt wheel to WAKE" from rest to awake.
+---
+THING bone_wheel: the bone wheel, at gearworks
+AWAKE. The bone wheel stands with WAKE uppermost.
+REST. The bone wheel stands with REST uppermost.
+Change bone_rest "Turn the bone wheel to REST" from awake to rest.
+Change bone_wake "Turn the bone wheel to WAKE" from rest to awake.
+---
+THING great_lever: the great lever, at gearworks
+UP. The great lever stands upright.
+DOWN. The great lever is thrown down.
+Change throw "Throw the great lever" from up to down.
+---
+THING core_grating: the grating over the core stair, on core_stair
+SHUT (blocking). A grating of grey iron closes the stair going down.
+OPEN. The grating over the core stair stands open.
+---
+EVENT gears_right when state(great_lever, down) and state(iron_wheel, rest) and state(salt_wheel, awake) and state(bone_wheel, rest) and state(core_grating, shut)
+*Somewhere in the walls a long chain runs, and the grating over the stair rises into the roof.*
+(core_grating is open)
+---
+EVENT gears_wrong when state(great_lever, down) and state(core_grating, shut) and not (state(iron_wheel, rest) and state(salt_wheel, awake) and state(bone_wheel, rest))
+*The lever goes down, and the wheels shudder, and every joint in the machinery blows white steam at once.*
+(Assert strikes(scald, party).) (great_lever is up) (Increase stirring(fells) by 1.)
+---
+// 8. The Warder: kills what moves while it is wound; it can be unwound only from the gallery above.
+SITUATION wgallery-scene at warder_gallery
+*A narrow gallery high in the wall over a long corridor. Below, a figure of grey iron stands in the middle of the corridor. Beside you, in the gallery wall, a great key is set in a spring-case, like a clock's.*
+---
+THING warder_spring: the Warder's spring, at warder_gallery
+WOUND. The great key stands in its spring-case, the spring tight.
+UNWOUND. The great key has been turned back; the spring lies slack in its case.
+Change unwind "Turn the great key back and let the Warder's spring run down" from wound to unwound needing brawn or lockwork.
+---
+PERSON warder: the Warder, at warder_hall
+Role "a figure of grey iron, twice a man's height, with blades for hands". Species automaton. Level 14.
+Temperament obedient.
+COMES:
+*The Warder moves. It is very fast for something so heavy.*
+---
+EVENT warder_strikes when at(party, warder_hall) and state(warder_spring, wound) and able(warder)
+(Assert assails(warder, party).)
+---
+SITUATION warder-still at warder_hall
+[if warder_spring is unwound] *The Warder stands in the middle of the corridor with its blade-hands at its sides, run down, like a clock nobody wound.*
+---
+// 9. The false heart, and the last of the Hollow Smiths.
+SITUATION fheart-scene at false_heart
+[unless decoy is taken] *A chamber like the inside of a crown. On a plinth in the middle, a heart of red crystal as big as a cart, glowing, beating slowly, beautifully. Before it stands a tall figure in a smith's leather apron gone black with age, with a crown of iron on its skull, quite still.*
+---
+THING decoy: the great red heart, at false_heart
+RESTING. The heart of red crystal glows on its plinth.
+TAKEN. The plinth is bare and cracked. Red crystal lies in shards across the floor.
+Change pry "Prise the great red heart from its plinth" from resting to taken needing brawn.
+---
+PERSON ardath: the crowned figure, at false_heart
+Role "a tall figure in a smith's apron, crowned with iron". Species lich. Level 13. Peaceable.
+State keeping "The crowned figure stands before the heart with its hands folded on a smith's hammer. It watches you with nothing in its eye-sockets.".
+---
+EVENT ardath_rises when state(decoy, taken) and not hostile(ardath, party)
+*The roof of the chamber comes down in red slabs. Through the dust the crowned figure lifts its hammer, and its voice is a forge-bellows: 'THIEF.'*
+(Assert strikes(ceiling_fall, party).) (Assert hostile(ardath, party).) (Assert assails(ardath, party).) (Increase stirring(fells) by 1.)
+---
+SCENE ardath-doctrine with ardath
+> [id ardath_doctrine] [once] [if you know doctrine_known] [when not hostile(ardath, actor)] Say the doctrine of the Hollow Smiths to the crowned figure
+YOU. What wakes, kills.
+*The crowned figure answers, in a voice like old iron:*
+YOU. What kills, wakes.
+*Its jaw works on nothing.*
+YOU. You are not ours. But you have our words.
+*It turns, and lays a hand on the plinth.*
+YOU. This is a lie. I keep it so that thieves stop here. I have kept it since the roof was new, and I do not remember who told me to.
+*The plinth slides aside.*
+YOU. The true heart is beyond. He is sleeping. Do not wake him. Do not kill him.
+*Its hand stays on the plinth.*
+YOU. I was paid to kill him, once. We all were. Tell him I am sorry.
+(learn plinth_known)
+---
+// 10. The Door of Three Locks: the keepers' ring, the Smith-Master's hammer, the Abbess's Eye.
+SITUATION locks-scene at locks_room
+*A door of red stone, round, like a great closed eye. In it, three sockets: a round one the size of a hub; a narrow one the shape of a little hammer's head; and a broad shallow one, lid-shaped.*
+---
+THING ring_lock: the round socket, on heart_door
+EMPTY (blocking). The round socket in the door is empty.
+FILLED. The keepers' ring sits in the round socket.
+Change set_ring "Set the keepers' ring in the round socket" from empty to filled needing keepers_ring.
+---
+THING token_lock: the narrow socket, on heart_door
+EMPTY (blocking). The narrow socket is empty.
+FILLED. The Smith-Master's hammer sits in the narrow socket.
+Change set_token "Set the Smith-Master's hammer in the narrow socket" from empty to filled needing smith_token.
+---
+THING eye_lock: the lid-shaped socket, on heart_door
+EMPTY (blocking). The lid-shaped socket is empty.
+FILLED. The Abbess's Eye lies in the lid-shaped socket, and is open.
+Change set_eye "Lay the Abbess's Eye in the lid-shaped socket" from empty to filled needing abbess_eye.
+---
+// 11. The Keeper's Chair.
+SITUATION chair-scene at heart_chamber
+*A small chamber, plain, round, warm. In the floor, in a basin of grey stone, the heart of Thrume: not crystal, flesh, dark red, the size of a cottage, beating once in a long while. The whole room moves with it. Beside the basin, a chair of grey stone, carved with the giants' signs, empty.*

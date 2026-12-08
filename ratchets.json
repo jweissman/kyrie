@@ -498,7 +498,7 @@
   "speech.corpus.cluster": {"direction":"min","value":1436},
   "speech.corpus.clutter": {"direction":"min","value":930},
   "speech.corpus.list": {"direction":"min","value":1337},
-  "speech.corpus.overused": {"direction":"min","value":8759},
+  "speech.corpus.overused": {"direction":"min","value":8756},
   "speech.corpus.run-on": {"direction":"min","value":3375},
   "speech.firstHour.cluster": {"direction":"min","value":103},
   "speech.firstHour.clutter": {"direction":"min","value":22},

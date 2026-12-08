@@ -1,0 +1,6 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+EVENT word_old when (backAtFord() or plainReturn()) and not stale(word)
+(Assert stale(word).)
