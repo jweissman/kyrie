@@ -1,0 +1,146 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+CHAPTER ch_unburied: The Unburied when bodyLies(pentrice) and not actIIIDone(rierdan)
+*The Field of Exposure has one who on it, under the sky, with a sexton at each corner. The birds have not come down yet.*
+---
+EVENT edict_issued when bodyLies(pentrice) and not edictOn(rierdan)
+(Assert edictOn(rierdan).) (Set exposeDay(rierdan) to day(clock).) (tarn_body to field)
+---
+THING tarn_body: the Marshal's body, at field
+LYING. A big man lies on his back on the mown grass in his shirt, with his hands at his sides and a square of grey cloth over the face. Four sextons stand at the corners of the Field. It is quiet. The birds sit in a row on the wall.
+BURIED. The grass is lifted at one end of the Field in a long strip, and put back. There is nothing to be seen but a rectangle of dark earth.
+TAKEN. The grey cloth lies folded on the grass. The Field is empty.
+---
+PERSON sextons: the sextons, at field
+Role "four grey-robed sextons, one at each corner of the Field". Ancestry human. Calling warrior. Level 2.
+Numbers 4. Peaceable.
+*The nearest sexton lowers his mattock from his shoulder. 'The Field is the Warden's three days,' he says. 'You will stand back to the wall.' They do not strike a visitor. They strike whoever puts a hand to the turf, and they wait, at the corners, for the one sort of thing the Edict allows them to hear: a verdict.*
+WARNS:
+*The nearest sexton lowers his mattock from his shoulder. 'The Field is the Warden's three days,' he says. 'You will stand back to the wall.'*
+COMES:
+*The sextons come in from the corners with their mattocks level, in step.*
+---
+SITUATION sexton-roll at sexton_hall
+[when edictOn(rierdan)] *The Sextons' roll hangs by the stove, a long column of names on grey paper. The newest, at the foot, in a fresh hand, is EDRIC MARRICK, LATE MARSHAL, with a line ruled under it and the days of his exposure ticked off in pencil. Under it a sexton has written, for his own use, in a smaller hand: 'Wardens decide. We hear.'*
+---
+SITUATION edict-posted at concourse
+[when edictOn(rierdan) and not actIIIDone(rierdan)] *The Edict is nailed to the dead fountain in the Warden's hand: ON THE TRAITOR EDRIC MARRICK LATE MARSHAL OF THE WATCH. THREE DAYS UNDER THE SKY, UNWEPT, UNBURIED, AND THEN THE RIVER. WHOEVER COVERS HIM, OR MOURNS HIM IN PUBLIC, IS SEALED IN THE DUST. By order, C. VERRALL, WARDEN. Below it someone has pasted a ballad about the Marshal. Below that, someone has torn it down.*
+---
+// The Warden. The Prince has told him. He is sorry. He will not move.
+SCENE verrall-ask with dray
+> [id verrall_ask] [once] [when edictOn(rierdan) and not actIIIDone(rierdan)] Ask the Warden whether it must be the whole three days
+*Lord Warden Verrall does not look up from the paper in front of him.*
+LORD. Edric Marrick was my friend for thirty years. He taught my son to ride. The Watch says he was the Prince's enemy and the Duke's murderer, and I am the Warden of the Realm: what the Watch says, I am bound to treat as so. If I unwrite the Edict for a friend, I have written a law for friends, and the Seven Seats are a hundred and forty years of men saying that the law is not for friends.
+*He lifts his eyes.*
+LORD. You are going to ask me something. Ask it as someone who would have to live in a city where I said yes.
+*He pauses.*
+LORD. Would you?
+> [id verrall_son] [once] [when edictOn(rierdan) and not actIIIDone(rierdan)] Ask where his son is, and does he know
+*'My son is on duty at the Dust Gate,' says Verrall. 'He asked me last night, in the same voice you are using now, whether I would hear the girl. I said I would hear anyone who came by the door of the Seats.' He puts the pen down. 'She has not come by the door of the Seats. She is in the Bells. She is on her knees. I understand she has been there since the Edict.' He covers his eyes with one hand. 'I wish she would come by the door.'*
+---
+// The acolyte. She asks one thing, and means it.
+SCENE ysolt-ask with ysolt
+> [id ysolt_ask] [once] [when edictOn(rierdan) and not actIIIDone(rierdan)] Speak to the acolyte of the Bells, who is on her knees
+*Ysolt Marrick does not look round.*
+YSOLT (to the rope). They tell me it is wrong. To weep. They tell me the dead may not be wept for in public, and I have not wept in public. I have wept in the Bells, which is not public, because nobody comes.
+*Her voice is steady.*
+YSOLT. He was my father. He was also a murderer, I think, and I think he was a good father. I do not need anyone to tell me those can be true together.
+*She turns.*
+YSOLT. I am going to bury him. You may help me, or you may watch, or you may stop me. Which would you do?
+---
+// The blind ringer: a prophecy given only to someone who answers what he is owed.
+SCENE ambros-edict with ambros
+> [id ambros_edict] [once] [when edictOn(rierdan) and not actIIIDone(rierdan)] Ask Brother Ambros what the bells say of the Edict
+AMBROS. The Bells say nothing. The Bells ring the hours. The hours say the dead are owed.
+*He turns his dead face to you.*
+BROTHER. I am old, and I am blind, and the Wardens have never believed in anything I say, so I may as well say it. Whom do the dead belong to? The city that fed them? The god that took them? The people who weep?
+---
+// The harder fact: the Warden will not bend for an old man's prophecy and a son's tears. He will for a hole in his own law.
+SCENE verrall-law with dray
+> [id verrall_law] [once] [when edictOn(rierdan) and not actIIIDone(rierdan) and (tarnExposed(rierdan) or gloveFound(party)) and not wardenFact(party)] "Show the Warden the Edict's own words: UNWEPT, UNBURIED, and who is to carry out its third clause"
+*Verrall takes the Edict and reads it as if he had not written it. 'Whoever covers him, or mourns, shall be sealed.' He puts his thumb on a line. 'And the river afterward.' He stops. 'The Edict says the Warden carries out the third day. It does not say what the Warden does if the man was named before the city by a court of the Realm, as he was. It says nothing of one whose guilt is already in the Chamberlain's book.' He sets it down. 'I wrote it for a traitor. I wrote it to be read by men who would not ask whether he was named.' A pause. 'He was named.' That is the fact. He does not look glad.*
+(wardenFact)
+---
+// The Warden's son, who asks something of the player that nobody should have to be asked.
+SCENE lucan-ask with lucan
+> [id lucan_ask] [once] [when edictOn(rierdan) and not actIIIDone(rierdan)] Speak to Lucan Verrall at the Dust Gate
+*Lucan is on the gate and has been two nights, and has not slept, and has stopped pretending he has.*
+LUCAN. He gave me this post himself. Himself! I think he thought it was a kindness.
+*He kicks the pillar.*
+LUCAN. She'll come. She'll come over that wall at midnight with a spade, and I'll have to put my hand on her, and I swear to you I can feel it already.
+*He wipes his face with his sleeve.*
+LUCAN. You. You're not anybody. What would you do?
+---
+// 5. Stage the exposure: Clemency's play on the Field, for the Marshal, in the name the Dust demands.
+SCENE clem-play with clemency
+> [id clem_play] [once] [when edictOn(rierdan) and not actIIIDone(rierdan) and not clemAsked(party)] Ask Clemency Orde what she is writing
+*Clemency Orde does not put down the pen. She has been installed in the Wick's wardrobe for six days, in the dead king's cloak, with a candle, three inkwells and a sleep that she takes in the hamper with the lid on.*
+CLEMENCY. The Unburied. A play. A daughter buries her father against the law of the city and is sealed in the vault, and her betrothed follows her, and the city learns something.
+*She looks up.*
+CLEMENCY. It is going to be the best thing I have written. It is only missing a third act, which is happening at the moment in the Field of Exposure. I should like you to leave it exactly as it is.
+*She does not smile.*
+CLEMENCY. My father was Lord Mayor of Pentrice, and Gosse made a fool of him, and every sentence he spoke afterward was true and none was kind. I am writing the other sort.
+---
+// The default: no one acts. The tragedy keeps its own appointments.
+EVENT night_comes when edictOn(rierdan) and not actIIIDone(rierdan) and not buriedNight(rierdan) and not ysoltStopped(party) and day(clock) >= exposeDay(rierdan) + 2 and hour(clock) >= 3 and hour(clock) < 10
+(Assert buriedNight(rierdan).) (Assert caughtBurying(rierdan).) (tarn_body is buried)
+---
+EVENT caught_sealed when caughtBurying(rierdan) and not actIIIDone(rierdan) and not ysoltFree(rierdan)
+(Assert ysoltSealed(rierdan).) (Assert actIIIDone(rierdan).) (Assert clemSatisfied(rierdan).)
+---
+EVENT edict_runs_out when edictOn(rierdan) and not actIIIDone(rierdan) and ysoltStopped(party) and not ysoltBury(party) and day(clock) >= exposeDay(rierdan) + 3 and hour(clock) >= 6
+(Assert bodyRiver(rierdan).) (Assert actIIIDone(rierdan).) (Assert lucanLives(rierdan).) (Assert verrallStays(rierdan).) (tarn_body is taken) (Assert clemSatisfied(rierdan).)
+---
+SITUATION river-morning at concourse
+[when bodyRiver(rierdan)] *On the third morning the sextons lift the Marshal on a bier and carry him down the Dust Road, and nobody follows. The river has him by noon. Ysolt Marrick is not in the Bells. The acolyte's cord hangs on the rope, and the Bells say she has gone to her mother's people on the coast; she did not say goodbye to anyone, and the one who stopped her is on the list of people she will not name. Lucan holds the Gate and has not been told why.*
+---
+EVENT lucan_follows when ysoltSealed(rierdan) and not lucanLives(rierdan) and not lucanDead(rierdan)
+(Assert lucanDead(rierdan).)
+---
+SITUATION sealed-morning at concourse
+[when ysoltSealed(rierdan)] *At first light the Warden walks down the Dust Road in his formal robe, alone, with a ring of keys. The sextons stand in two lines. At the door of the Vault a nun in grey goes in on her own feet, and does not look back. The Warden closes the door himself. Afterwards he leans on it, the way one leans on a wall in the dark. Nobody speaks to him.*
+---
+SITUATION lucan-gone at dust_gate
+[when lucanDead(rierdan)] *The Captain of the Household did not go back to his post. They found him at dawn at the Door of the Vault, sitting with his back against it and his sword across his knees, dead, of nothing anyone can name. The Warden has put a cloak over him. He is sitting beside him.*
+---
+SITUATION ambros-grieves at ringers_loft
+[if ambrosGrieves] *Brother Ambros rings the hours a little late. Nobody has said anything to him about it.*
+---
+SITUATION exile-note at salt_quay
+[when ysoltExiled(rierdan)] *The Salt-Wives are mending nets on the slip. One of them has a grey wool shawl across her knees that nobody has asked about.*
+---
+SITUATION shamed-note at king_court
+[when verrallShamed(rierdan)] *The Lord Warden Verrall crosses the King's Court at noon with the Household watching him do it. He walks as upright as he did on the day before, and the Household has decided to be busy.*
+---
+SITUATION banned-note at dust_gate
+[when gosseBanned(rierdan)] *A board is nailed to the gate-post of the Dust: NO PLAYER OF THE WICK TO COME WITHIN THE GATE. The sextons say, if asked, that they did not make the rule and they would not have unmade it either.*
+---
+SITUATION tarn-buried-field at field
+[if tarn_body is buried] *The turf has been laid back in long strips, with care. There is no sign of the grave but a single white pebble, set on the grass, which is not a thing that grows there.*
+---
+EVENT clem_comes when nightOver(rierdan) and not clemInWick(rierdan)
+(Assert clemInWick(rierdan).) (clemency to lant_ward)
+---
+SITUATION body-taken-quay at salt_quay
+[when bodyTaken(rierdan)] *On the slip at the end of the Quay a handcart stands upturned with a few herring-scales in the bed. The Wives say it blew over in the night.*
+---
+SITUATION pardoned-court at king_court
+[when pardoned(rierdan)] *The petitioners' benches are full of whispering. The Warden of the Realm is on the end of one, in a plain coat, with his hands between his knees, waiting to be sent for.*
+---
+SITUATION lucan-fled-gate at river_gate
+[when lucanFled(rierdan)] *Sergeant Peverell has taken to polishing the bar of the gate that nobody has lifted since. He looks at the road a good deal.*
+---
+SITUATION verrall-stays-note at concourse
+[id verrall_stays_note] [when verrallStays(rierdan) and not verrallResigned(rierdan) and actIIIDone(rierdan)] *The Warden of the Realm walks across the Concourse at noon as he has for twenty years, upright, alone, with his hand on the Edict he no longer has to read.*
+[id edict_exposed] [when edictOn(rierdan) and tarnExposed(rierdan) and not actIIIDone(rierdan)] *Somebody has written under the Edict, in chalk: HE WAS NAMED BEFORE THE CITY. The sextons have rubbed it out twice.*
+---
+EVENT warden_keeps_watch when edictOn(rierdan) and not actIIIDone(rierdan) and day(clock) >= exposeDay(rierdan) + 1 and hour(clock) >= 21 and not at(dray, dust_gate)
+(dray to dust_gate)
+---
+EVENT warden_goes_home when edictOn(rierdan) and hour(clock) >= 6 and hour(clock) < 20 and at(dray, dust_gate)
+(dray to king_court)
+---
+SITUATION ysolt-broken-nave at bell_nave
+[when ysoltBroken(rierdan)] *The acolyte's cord hangs on the great rope where she left it. The worn place on the floor is bare, and the nuns step round it, as round a grave.*

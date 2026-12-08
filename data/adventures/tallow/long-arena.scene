@@ -1,0 +1,95 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SITUATION lc-ring-scene at lc_ring
+*A ring is cut in the floor beside a pool. There are seats above it, empty and furred with salt, and a rack of practice blades with edges that are not practice.*
+---
+SITUATION lc-walk-scene at lc_wyrm_walk
+*The walk is scorched in overlapping fans. A brass bell hangs low enough to touch, its rope burned away.*
+---
+SITUATION lc-door-scene at lc_war_door
+*A door stands open between two upright spears. Through it a wind carries the sound of people fighting; it does not come any nearer.*
+---
+SITUATION lc-field-scene at lc_battlefield
+*A field under a sky the colour of old iron. At the far edge a line of fighters advances and falls, then advances again. Near the door, figures in broken mail turn toward you.*
+---
+PERSON lc_ring_keeper: the keeper of the ring, at lc_ring
+Role "a merfolk woman in a stone pool, with a purse at her belt". Ancestry undine. Calling cleric. Level 3.
+Peaceable. Pronouns she. Offers healing "clean bandages" for 2 coin.
+*A woman lifts her head from the pool. Silver scales go down her throat; her hands rest on the rim. 'The ring is open,' she says. 'The blades are sharp. I can mend what comes back to me, for a price.'*
+---
+SCENE lc-ring-rules with lc_ring_keeper
+> [id lc_ring_rules] [once] [unless you know lc_field_known] Ask the keeper what is beyond the ring
+*'Two fighters keep the arch. They yield when they have had enough, or die if they do not. The old balance can open it too. Beyond them is a dragon, and beyond that a door. The field behind the door gives its fallen back. It has never given me a reason.'*
+(learn lc_field_known)
+> [id lc_return_question] [once] [if you know lc_field_known] [unless you know lc_return_request] Ask why the keeper watches the field
+*'They rise, but I have never seen the same face twice. I want to know whether the fighting changes them or only me. Put them down three times, then tell me what you saw. I will pay five coin for the account.'*
+(learn lc_return_request)
+> [id lc_stones_question] [once] [unless you know lc_stones_rules] Ask about the numbered tiles by the pool
+*'One coin to play,' she says. 'There are four tiles: a one, a two and two threes. I put each tile back after drawing it. Stop on five or six and I pay three coins. Go past six and you lose. You can stop sooner, but you will lose then too. Each draw takes a little while.'*
+(learn lc_stones_rules)
+---
+PERSON lc_fencers: the ring's fighters, at lc_ring
+Role "two armed fighters waiting beside the ring". Ancestry human. Calling warrior. Level 3. Numbers 2.
+Peaceable.
+*Two fighters stand on the far side of the ring with their helmets under their arms. One rubs the other's shoulder where a strap has chafed it.*
+---
+EVENT lc_arena_result when not lcArenaWon(party) and (not able(lc_fencers) or routed(lc_fencers))
+(lcArenaWon)
+---
+SITUATION lc-report-returns
+> [id lc_report_returns] [if you know lc_return_request] [unless lcReturnRewarded] [when at(lc_ring_keeper, site) and able(lc_ring_keeper) and lcReturnsOvercome(actor) >= 3 and quantity(lc_ring_keeper, gold) >= 5 and (not lcStonesPlaying(actor) or quantity(lc_ring_keeper, gold) >= 8)] Tell the keeper how the fighters fell three times
+*You tell her what you saw. She asks you to repeat the part about their faces, then pays you from her purse. 'I shall have to watch them again,' she says. 'I had hoped you would make it simple.'*
+(10 minutes) (Decrease quantity(lc_ring_keeper, gold) by 5.) (5 gold more) (lcReturnRewarded)
+---
+EVENT lc_stones_one when lcStonesDrawing(party) and dice(clock) <= 25
+(Increase lcStonesTotal(party) by 1.) (no longer lcStonesDrawing)
+---
+EVENT lc_stones_two when lcStonesDrawing(party) and dice(clock) > 25 and dice(clock) <= 50
+(Increase lcStonesTotal(party) by 2.) (no longer lcStonesDrawing)
+---
+EVENT lc_stones_three when lcStonesDrawing(party) and dice(clock) > 50
+(Increase lcStonesTotal(party) by 3.) (no longer lcStonesDrawing)
+---
+SITUATION lc-stones-zero at lc_ring
+[id lc_stones_zero] [if lcStonesPlaying] [when lcStonesTotal(party) == 0] *The tiles have not been drawn yet.*
+[id lc_stones_one_seen] [if lcStonesPlaying] [when lcStonesTotal(party) == 1] *The tiles total one.*
+[id lc_stones_two_seen] [if lcStonesPlaying] [when lcStonesTotal(party) == 2] *The tiles total two.*
+[id lc_stones_three_seen] [if lcStonesPlaying] [when lcStonesTotal(party) == 3] *The tiles total three.*
+[id lc_stones_four_seen] [if lcStonesPlaying] [when lcStonesTotal(party) == 4] *The tiles total four.*
+[id lc_stones_five_seen] [if lcStonesPlaying] [when lcStonesTotal(party) == 5] *The tiles total five.*
+[id lc_stones_six_seen] [if lcStonesPlaying] [when lcStonesTotal(party) == 6] *The tiles total six.*
+[id lc_stones_bust_seen] [if lcStonesPlaying] [when lcStonesTotal(party) > 6] *The tiles total more than six.*
+[id lc_arena_won] [if lcArenaWon] *The arch beyond the ring is open.*
+---
+PERSON lc_young_dragon: the young dragon of the scorched walk, at lc_wyrm_walk
+Role "a young dragon keeping the scorched stair". Species dragon. Variant young. Level 3. Temperament proud.
+Lair lc_wyrm_walk.
+WARNS:
+*A small dragon, small only beside the scores its claws have made, lifts its head from the stair. Smoke comes out between its teeth. 'Twelve coins to pass,' it says. 'Or turn round. I am not hungry enough to follow.'*
+COMES:
+*The dragon unfolds its wings against both walls and comes down the stair.*
+---
+PERSON lc_shades: the returning fighters, at lc_battlefield
+Role "three armoured fighters whose faces do not stay the same". Species revenant. Level 2. Numbers 3.
+Temperament savage. Lair lc_battlefield.
+WARNS:
+*Three figures in broken mail lift their heads. Their faces change as you look: old, young, strangers, then the same faces again.*
+COMES:
+*The three come forward across the trampled grass.*
+---
+EVENT lc_shades_fall_seen when not able(lc_shades) and able(party) and at(party, lc_battlefield) and not lcShadesWaiting(lc_shades) and not lcShadesRising(lc_shades)
+(Increase lcReturnsOvercome(party) by 1.) (Assert lcShadesWaiting(lc_shades).) (Set lcShadesDue(lc_shades) to watch(clock) + 18.)
+---
+EVENT lc_shades_fall_unseen when not able(lc_shades) and (not able(party) or not at(party, lc_battlefield)) and not lcShadesWaiting(lc_shades) and not lcShadesRising(lc_shades)
+(Assert lcShadesWaiting(lc_shades).) (Set lcShadesDue(lc_shades) to watch(clock) + 18.)
+---
+EVENT lc_shades_return when lcShadesWaiting(lc_shades) and watch(clock) >= lcShadesDue(lc_shades) and not at(party, lc_battlefield)
+(Restore lc_shades.) (Retract lcShadesWaiting(lc_shades).) (Assert lcShadesRising(lc_shades).)
+---
+EVENT lc_shades_ready when lcShadesRising(lc_shades)
+(Retract lcShadesRising(lc_shades).)
+---
+SITUATION lc-shades-waiting at lc_battlefield
+[when lcShadesWaiting(lc_shades)] *The fighters lie where they fell. The grass is already lifting around them.*

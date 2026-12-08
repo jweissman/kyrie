@@ -1,0 +1,21 @@
+---
+id: pellam
+title: The Liberty of the Ice
+description: What each member of the company makes of the Fair by what they are: the cleric at the Saint's scales, the warrior at the Ring, the thief on the rope-walk's boards, the ranger on the tracks at the Reach, the mage under the Glove, the bard on the Liars' Bench; and two things only a particular calling can do: lift the Lisk Wife's lantern, or lift her floor.
+---
+SCENE harker-weight with harker
+> [id harker_weight] [once] [if you know candle_office] [when not harkerWeighed(harker)] Tell Master Harker that you know what a pound of wax before the Saint's scales is for
+*He does not turn his ring. It is the first time you have seen his hands do nothing.*
+MASTER (says Master Harker). The verger talks, (beat) because nobody has asked him not to.
+*He looks, for a moment, not at you but at the brass scales on his own wall.*
+MASTER (he says). Rent. Yes. It would be paid in a different coin if I knew to whom it was owed.
+*The quarter-inch of his bow is back.*
+MASTER. Do not tell me the price of a thing you cannot refund. I have heard it at every hiring for nineteen years, from the other side of the rope.
+(Assert harkerWeighed(harker).)
+---
+// Said, she walks the Reach by the lantern and not alone; Harker's men are watermen's sons, and stop at the edge of her light.
+EVENT lisk_wife_walks when officeRead(lisk) and searchNight() and not searchersDiverted(lisk) and not iceGone() and able(searchers)
+(Assert searchersDiverted(lisk).)
+---
+SITUATION lisk-wife-light at black_reach
+[if saffery is at black_reach] [when officeRead(lisk) and searchNight() and dark() and not iceGone()] *Down the Reach three lanterns come on in a line, walking slowly, and a dog. They come as far as the rim of the old woman's light and stop there as men stop at the edge of a church floor. One of them takes off his cap. A penny is laid on the ice. Without a word the lanterns turn about, and go back the way they came, and the dog goes with them, looking over its shoulder. Widow Saffery has not looked up.*

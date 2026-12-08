@@ -1,0 +1,38 @@
+---
+id: tallow
+title: Tallow Deep
+---
+// ---------------------------------------------------------------------------------------------------------------
+// What grows where it does (the owner's plants, by their records: src/world/region-growth.ts writes the same lines
+// for a generated country).
+// The Swallow rim: the spray keeps a green fringe on the lip of the sink.
+THING rim_kingsfoil: the kingsfoil, at swallow_rim is scenery
+GROWING. Kingsfoil grows in the lee of the ash roots, a low three-leaved herb with a clean sharp scent where the spray has touched it.
+---
+THING rim_alhuren: the alhuren, at swallow_rim is scenery
+GROWING. Alhuren grows between the roots on the lip of the sink, silver-leaved, with blue flowers that give back a faint light of their own.
+---
+// The Rising bank: feverwort on the limestone, and gentian where it is stony.
+THING bank_feverwort: the feverwort, at bank is scenery
+GROWING. Feverwort grows on the limestone by the bank, pale-leaved, with flat heads of small white flowers.
+---
+THING track_gentian: the gentian, at upland_track is scenery
+GROWING. Gentian grows in the grikes of the limestone pavement, a trumpet of the deepest blue.
+---
+// The Brasiers' garden: what a company's cook kept, run wild. The Tallymen cut the rue.
+THING garden_foxglove: the foxglove, at garden is scenery
+GROWING. Foxglove stands tall in the wall's shelter, its spire of speckled bells nodding.
+---
+THING garden_poppy: the poppies, at garden is scenery
+GROWING. Poppies seed themselves in the old beds, red as a cut.
+---
+THING garden_rue: the rue, at garden is scenery
+GROWING. Rue stands in a grey-green bush by the bothy door, cut back hard on one side with a clean knife.
+---
+THING garden_tansy: the tansy, at garden is scenery
+GROWING. Tansy has run through the beds in yellow buttons.
+---
+THING drawer: the specimen drawers, at counting
+CLOSED-UP. A cabinet of shallow drawers, every one labelled in the Company's assayer's hand: LEAD, ZINC, BLACK, NOT BLACK.
+PULLED. The drawers are out, and the specimens in them lie sorted: lead, zinc, a dozen black lumps, and a cased red-pink stone.
+Change pull_drawers "Go through the assayer's drawers" from closed_up to pulled.

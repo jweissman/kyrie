@@ -1,0 +1,301 @@
+---
+id: wrayford
+title: The Third Night
+---
+// ── The Market Cross ──────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION cross-scene at market_cross
+[id cross_scene] [when not dark() and not visitedBefore(market_cross)] *The Market is a sloping square with a stone cross in the middle where the hiring is done, the Guildhall along the top side with its clock and its arcade, and the Bridge Company's counting-house next to it, newly painted blue, with a bridge in gold over the door. The Mercer Steps go up behind to the Hill. Down Shambles Lane you can hear cattle, and smell them. On the Cross itself, on every post of the arcade, and on the counting-house door, the same printed sheet is pasted.*
+[id cross_again] [when not dark() and visitedBefore(market_cross)] *The Market Cross: the Guildhall clock, the blue counting-house, the sheets on every post.*
+[id cross_night] [when dark()] *The Market at night: the Guildhall clock lit, and a watchman sitting on the steps of the Cross.*
+[id cross_market_day] [when not dark() and hour(clock) < 12 and (secondDay() or fifthDay())] *It is market day: farm carts, egg-women, a man selling eels live out of a barrel, and at the Cross the hiring, labourers standing with a tuft of wool or a whip in their hats for what they do.*
+[id sheets_down] [when confessionDown(wray) and not dark()] *The posts of the arcade are bare where the Confession was. Someone has scraped the last of it off the Cross with a knife.*
+---
+// ── The Guildhall ─────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION hall-scene at guild_hall
+[id hall_scene] [when not visitedBefore(guild_hall)] *The Guildhall's long hall: a hammer-beam roof, the city's arms in plaster, a long table on a dais where the Bench sits, and at the far end the reeve's chair and his clerk's desk, where he keeps court. Along one wall hang the portraits of fifty years of the Bridge Company, Masters and Wardens, in blue gowns, each more prosperous than the last. An easel stands at the end of the row.*
+[id hall_again] [when visitedBefore(guild_hall)] *The Guildhall's long hall: the Bench's table, the reeve's chair, the row of blue-gowned portraits and the easel at the end.*
+---
+SITUATION cellar-scene at guild_cellar
+*The Guildhall cellar, which is the city's lockup: stone, straw, a bucket, a grating at the top of the wall that lets in the feet of people crossing the Market.*
+---
+// Tom Lumley's portrait of the present Bench, for the Bridge Feast.
+PERSON lumley: Tom Lumley, at guild_hall
+Role "a painter, in a coat with paint on the elbows". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*Tom Lumley does not take his eyes off the canvas.*
+TOM (CONT'D). If you're from the Company, I've not finished. If you're not, have you a shilling?
+AGAIN:
+*Tom Lumley has moved the canvas an inch to the left and is calling it composition.*
+TOM. If you are from the Company, (beat) I have found the third hanged man a hat. If not, I have nothing to say that is not in the picture.
+---
+EVENT lumley_drinks when hour(clock) >= 18 and hour(clock) < 23 and not at(lumley, wheels_taproom)
+(lumley to wheels_taproom)
+---
+EVENT lumley_paints when hour(clock) >= 9 and hour(clock) < 18 and not at(lumley, guild_hall)
+(lumley to guild_hall)
+---
+THING portrait: the Company's portrait, at guild_hall
+SKETCHED. On the easel, the present Bench of the Bridge Company, five aldermen in blue gowns round a table with a model of the bridge on it, blocked in and half painted. It is extremely good. Alderman Gidley is in the middle, with one hand on the model bridge as if blessing it and the other, which the painter has not finished, very near the money-box.
+TRUE-LIKENESS. On the easel, the Bench of the Bridge Company, finished: five aldermen in blue gowns round the model bridge, each exactly himself, the soft hands, the good dinners, the small eyes and the large purses, and Gidley in the middle with one hand blessing the bridge and the other on the money-box, and on all their faces the same expression of men who have just been told something sad about other people.
+FLATTERING. On the easel, the Bench of the Bridge Company, finished: five noble aldermen, rather thinner than life, gazing into the distance over the model bridge with the look of men contemplating Sacrifice. The money-box has been painted out. There is a dove.
+CARRIED-OFF. The easel at the end of the row is empty.
+---
+SCENE lumley-portrait with lumley
+> [id lumley_portrait] [once] [if portrait is sketched] Ask Tom Lumley about the portrait
+TOM (CONT'D). The Worshipful Company of the Bridge, for their new hall.
+*He mixes something on a plate.*
+TOM. Ten crowns, on delivery, if they like it, by the Feast.
+*He looks at the canvas with dislike.*
+TOM. They won't sit. They sat once, all together, for an hour, and talked about the carters, and I got all I need.
+*He adds a touch of red to Gidley's nose.*
+ALDERMAN (CONT'D). I'm painting what I saw. What I saw is not what they'll pay for. I have the rent to find.
+*He looks at you sidelong.*
+ALDERMAN. They'll vote for anything that costs them nothing, you know. I've watched them do it for three weeks. You could get the Bench to pass a vote of thanks to the Devil if he waived the fee.
+(learn bench_rule)
+> [id lumley_flatter] [once] [if portrait is sketched] Tell Tom Lumley to paint them what they'll pay for
+*The brush stays in the air.*
+TOM (he says). The rent. Yes.
+*He picks up a rag and wipes out the money-box, and Gidley's nose, and everyone's chins, with a long sigh, very carefully, the way a man takes out a splinter.*
+ALDERMAN. I'll put a dove in. They like a dove.
+(portrait is flattering) (Assert lumleyPaid(lumley).)
+---
+SITUATION portrait-hung at guild_hall
+[if portrait is true_likeness] [when portraitHung(wray)] *The true portrait of the Bench hangs at the end of the row now, framed in gilt, with a little brass plate: THE WORSHIPFUL COMPANY OF THE BRIDGE IN THE YEAR OF THE RIOT. Carters come into the hall on any excuse and stand in front of it with their caps off, very respectfully, shaking.*
+---
+// ── The Guildhall yard: the impounded carts ───────────────────────────────────────────────────────────────────────
+SITUATION reeve-yard-scene at reeve_yard
+[when not dark()] *The Guildhall yard, behind the hall: the city's fire-cart, a stack of hurdles, and along the wall three carts drawn up with their shafts down and a chalked notice on each: IMPOUNDED. GOODS OF A FELON. Wilder's is a light cart. Fenner's is old.*
+---
+THING pardoe_cart: Wat Pardoe's cart, at reeve_yard
+IMPOUNDED. A big four-wheeled carter's wagon with red wheels and PARDOE, WAIN ROW painted on the board, impounded.
+RECLAIMED. Wat Pardoe's cart, with the IMPOUNDED notice rubbed off.
+---
+// ── The Bridge Company's counting-house ───────────────────────────────────────────────────────────────────────────
+SITUATION counting-scene at counting_room
+*A long counter, high desks, a smell of new paint and new ledgers, and over the inner door a painted board: WE BEAR THE CROSSING. The Company's motto. A strongbox with the bridge in gold on the lid. Behind the counter, a door to the collector's room.*
+---
+PERSON inchbold: Lancelot Inchbold, at counting_room
+Role "the Bridge Company's clerk, with ink to the second knuckle". Ancestry human. Peaceable. Pronouns he.
+Manner proud.
+*Lancelot Inchbold finishes his line, sands it, and only then looks up, as if you were a sum he had been expecting.*
+AGAIN:
+*Lancelot Inchbold wipes his pen and sands the line he has just finished, and only then acknowledges you, as one acknowledges a sum that has come out the same twice.*
+LANCELOT. The books are not open. But I will tell you they are balanced. It is the only thing about them I can tell you.
+---
+// The clerk keeps the Company's hours, and spends his evenings in the Nine Wheels, where he hears everything.
+EVENT inchbold_works when hour(clock) >= 8 and hour(clock) < 18 and not countingBurned(wray) and not at(inchbold, counting_room)
+(inchbold to counting_room)
+---
+EVENT inchbold_works_burned when hour(clock) >= 8 and hour(clock) < 18 and countingBurned(wray) and not at(inchbold, guild_hall)
+(inchbold to guild_hall)
+---
+EVENT inchbold_drinks when hour(clock) >= 18 and hour(clock) < 23 and not at(inchbold, wheels_taproom)
+(inchbold to wheels_taproom)
+---
+EVENT inchbold_home when (hour(clock) >= 23 or hour(clock) < 8) and not at(inchbold, limbo)
+(inchbold to limbo)
+---
+SCENE inchbold-bench with inchbold
+> [id inchbold_bench] [once] Ask the Company's clerk how the Bench decides things
+LANCELOT (CONT'D). Gracefully.
+*He dips his pen.*
+LANCELOT. The Bench is a body of gentlemen of the greatest goodwill, who will agree to any proposal that does not cost them anything. I draft the proposals.
+*He does not smile, quite.*
+LANCELOT. You would be surprised what does not cost anything, phrased well. The Remonstrance against the toll is being moved tomorrow at noon in the hall. It costs nothing: the lord will not read it.
+*He writes.*
+LANCELOT. I wrote it.
+(learn bench_rule) (learn remonstrance_called)
+> [id inchbold_confession] [once] [if you know confession_read] [if you know quoin_named] Ask the clerk who wrote Wat Pardoe's confession
+*Inchbold sands a line.*
+LANCELOT. A confession is a public document, (beat) and the public has a right to the consolation of it. Wat Pardoe was not in a position to write it himself.
+*He blots.*
+LANCELOT. I find the public is consoled by Drink and the Devil, and by gratitude to the Company. It is a penny. It has sold four hundred.
+*He looks up at last.*
+LANCELOT. It was not a lie. It was an improvement.
+---
+// The collector's room: Pinch's bed, and under the mattress what he could not bring himself to burn.
+SITUATION pinch-room-scene at pinch_room
+*A narrow room behind the counting-house: a bed made with corners like a box, a washstand, a candle-end in a saucer, a shelf with the toll schedule copied out fair and pinned up as if it were a prayer.*
+---
+THING pinch_lock: the lock on the collector's door, on pinch_door
+LOCKED (blocking). The door behind the counter is locked. Pinch keeps the key on a string round his neck.
+OPEN. The door to the collector's room stands open.
+Change pick "Pick the lock on the collector's door" from locked to open needing lockwork.
+---
+EVENT inchbold_notes when state(pinch_lock, open) and at(inchbold, counting_room) and at(party, counting_room) and not pinchGone(pinch) and not inchboldNoted(party)
+*Lancelot Inchbold watches you open the collector's door. He dips his pen, and writes something in the margin of his ledger, and blots it, and goes back to his figures. Whatever it is, it is minuted.*
+(inchboldNoted)
+---
+EVENT pinch_locks when hour(clock) == 8 and state(pinch_lock, open) and not pinchGone(pinch)
+(pinch_lock is locked)
+---
+SCENE pinch-cornered with pinch
+> [id pinch_cornered] [once] [if you know flask_found] [when carries(actor, company_flask) and not pinchCowed(pinch)] Show Pinch the Company's flask from the ash of the toll-house
+*Pinch looks at the flask and his lips begin to move. 'A cart, one penny,' he whispers. 'A beast, one penny the head. A carcass,' and stops, and puts his face in his hands. 'I couldn't burn the book,' he says through his fingers. 'I had the oil on it and the light in my hand and I couldn't. Four months of figures. It's the best book I ever kept.' He looks up, grey. 'What do you want? I'll rule anything. Anything on the board. Only don't show the Alderman.'*
+(Assert pinchCowed(pinch).) (learn fire_pinch)
+> [id pinch_rules_any] [once] [when pinchCowed(pinch) and not ruling(ruled_tithe)] Tell Pinch he will rule that the dead cross free, as the Liberty's tithe
+AMOS (CONT'D). The Liberty's tithe.
+*He writes it in his tally with a hand that shakes.*
+AMOS. Free. By ancient privilege.
+*He does not look at you. He does not look at anyone, for the rest of the day.*
+(Assert ruling(ruled_tithe).) (learn ruled_tithe)
+---
+// ── Cutler's Lane: the printer, the pawnshop, the cutler ──────────────────────────────────────────────────────────
+SITUATION lane-scene at cutlers_lane
+[when not dark()] *Cutler's Lane: a narrow street behind the Market where every door has a knife hung out for its sign, so that the whole lane seems to be pointing at you. Sparks from a grinder's wheel, the clatter of a press from one door, and three gilt balls over another.*
+---
+SITUATION quoin-scene at quoin_shop
+*A print shop: the press like a great wooden mangle, cases of type, wet sheets pegged up on lines to dry like washing, and the smell of ink and lamp-black. On the lines: The True and Last Confession of Wat Pardoe, forty times over.*
+---
+PERSON quoin: Ezra Quoin, at quoin_shop
+Role "a printer, inky to the elbow". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*Ezra Quoin straightens up from the press with a sheet in each hand.*
+EZRA. Ballads, bills, confessions, almanacs, notices of sale. Three coin the hundred and I'll set it while you wait.
+AGAIN:
+*Ezra Quoin has pulled a fresh sheet off the press and holds it out wet by the corners, as a man shows a baby.*
+EZRA. You are in it. Not by name. By description. Whether it is a compliment depends on who reads it.
+---
+SCENE quoin-lines with quoin
+> [id quoin_lines] [once] [unless you know confession_read] Ask Quoin what is drying on his lines
+QUOIN (with a craftsman's pride). The True and Last Confession of Wat Pardoe. Forty on the lines and three hundred posted. Best thing I've sold in years.
+*He pats a damp sheet as if it were a horse.*
+EZRA. There's one on every post in the Market, if you'd rather read it dry. Everybody else has.
+> [id quoin_who] [once] [if you know confession_read] Ask Quoin who brought him Wat Pardoe's confession to print
+EZRA (says Quoin cheerfully). A gentleman of the Company. Mr Inchbold, the clerk. Brought it in fair copy, paid in advance, very generous.
+*He hangs up a sheet.*
+EZRA. I print what I'm brought. That's the trade. If you want to say something else, bring it me and three coin, and I'll print that too.
+EZRA. I'm a great believer in both sides.
+*He says it as if it were a creed, and perhaps it is.*
+(learn quoin_named) (learn quoin_prints)
+---
+SITUATION print-trial
+> [id print_trial] [if printReady] [when not printed(sheet_trial)] "Pay Quoin to print: THREE CARTERS HANGED ON THE ROAD WITHOUT A TRIAL"
+*You write it at his bench in the plainest words you have: the warrant, the fell road, the rope before light, no court, no trial, a dead boy in the cart. Quoin sets it in the big black letter. By evening it is pasted on every post the Confession was on, and over half of them.*
+(time 2) (Decrease quantity(actor, gold) by 3.) (Assert printed(sheet_trial).) (Increase temper(wray) by 1.)
+> [id print_fire] [if printReady] [if you know fire_pinch] [when not printed(sheet_fire)] "Pay Quoin to print: WHO BURNED THE TOLL-HOUSE?"
+*You write it as a question, which is how Quoin says the best ones go: an oil flask of the Company's in the ash where no carter went, a collector's shirt sent to the wash stinking of lamp-oil, a day-book that did not burn. Quoin reads it over twice and whistles.*
+EZRA. Both sides. I did say.
+*By evening a crowd is reading it aloud at the Cross, and somebody has written PINCH under it in charcoal.*
+(time 2) (Decrease quantity(actor, gold) by 3.) (Assert printed(sheet_fire).) (Assert pinchExposed(wray).) (Increase temper(wray) by 1.)
+---
+EVENT kit_taken_exposed when kitExposed(wray) and not kitTaken(kit) and not travelsWith(kit, party) and hour(clock) >= 20
+*In the evening the riders go into the carters' yards and take Kit Pardoe, who does not fight them, and walk him to the Guildhall cellar through a crowd that does not know whether to cheer or curse.*
+(Assert kitTaken(kit).) (kit to guild_cellar) (Set kitTrust(kit) to 0.)
+---
+// The pawnshop, kept by Alderman Gidley's cousin.
+SITUATION pawn-scene at pawnshop
+*A dark shop full of other people's things: clocks, Sunday coats, a fiddle, a trayful of rings under glass, a cradle. Each has a ticket on a string.*
+---
+PERSON pratt: Dorothea Pratt, at pawnshop
+Role "who keeps the pawnshop, Alderman Gidley's cousin". Ancestry human. Peaceable. Pronouns she.
+Manner proud.
+*Mistress Pratt reads your hands before she reads your face: what you carry, what you have lately stopped carrying, the pale band where a ring was.*
+DOROTHEA. Pledge or redeem? Either way, the ticket is the thing, not the goods, and I do not discuss the goods.
+AGAIN:
+*Mistress Pratt does not read your hands this time. She reads your pockets, and is satisfied that she has not mistaken the trade.*
+DOROTHEA. Nothing today. Then it is a call, and I do not take calls.
+---
+SCENE pratt-ring with pratt
+> [id pratt_ring] [once] [if you know ring_missing] Ask Mistress Pratt about Joss Wilder's betrothal ring
+DOROTHEA (CONT'D). Wilder.
+*She turns a ledger and runs her finger down it.*
+DOROTHEA. A gold ring, plain, a heart cut inside. Pawned for four shillings a fortnight ago, to pay the new toll on his cart.
+*She closes the ledger.*
+DOROTHEA. It's not for sale. Mr Inchbold of the Company has been round. A felon's goods are forfeit to the lord, and the Company is making the inventory for the lord's steward. I'm to hold it.
+*She looks at you without much interest.*
+DOROTHEA. Unless the redemption were paid twice over, for my trouble. Which I would have to account for. Eight coin.
+(learn ring_pawned)
+---
+// Goodwife Tull, cutler, whose apprentice son has run off to the bears.
+SITUATION tull-scene at tull_shop
+*A cutler's shop: knives in rows on green baize, a grindstone, and a woman at a bench putting an edge on a cleaver with great violence.*
+---
+PERSON tull: Goodwife Tull, at tull_shop
+Role "a cutler's widow, who keeps the shop". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*Goodwife Tull does not stop grinding.*
+GOODWIFE (CONT'D). If you've come to tell me where he is, I know where he is.
+AGAIN:
+*Goodwife Tull has not stopped the wheel since you were last in, or has started again at precisely the same pitch.*
+GOODWIFE. I know where he is. It is no use to me.
+---
+SCENE tull-robin with tull
+> [id tull_robin] [once] [when not robinHome(robin)] Ask Goodwife Tull who he is, and where
+GOODWIFE (CONT'D). Robin. My boy. Apprenticed to me, articled, sealed, and run off four days ago across the bridge to the bear-garden in Overbridge to be a bear-ward's boy, because a bear is more interesting than knives.
+*The cleaver shrieks on the stone.*
+GOODWIFE. I can't go and fetch him. It's the Liberty; the reeve's man won't go, and if I go myself I'll take the bear-ward's ears off and then where will I be.
+*She holds the cleaver up to the light.*
+GOODWIFE. Fetch him home. I'll give you the best knife in the shop.
+(learn robin_gone)
+---
+// ── The Shambles ──────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION shambles-scene at shambles
+[id shambles_scene] [when not dark()] *The Shambles: a steep lane of butchers' shops with their shutters down for counters, blood in the gutters, flies, drovers' beasts in hurdle pens at the bottom, and at the top a cart waiting to take the day's leavings over the bridge to the tan-yards.*
+[id shambles_night] [when dark()] *The Shambles at night: shutters, a smell, cattle shifting in the pens.*
+---
+PERSON kemp: Saul Kemp, at shambles
+Role "a butcher, master of the Shambles". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*Saul Kemp wipes a cleaver on his apron and sizes you up with it, the way he sizes a beast in the pens, for the weight.*
+SAUL. Not buying. Selling, then? No. You've the wrong hands.
+*He turns a carcase on its hook.*
+SAUL. If it's news you're after, that's different. The Shambles hears everything that was ever bled.
+AGAIN:
+*Saul Kemp has hung a fresh carcase where the old one was, and does not appear to have noticed the difference.*
+SAUL. You've not changed weight. Good sign, in a beast. Not in a man, but I do not trade in men.
+---
+PERSON jack_kemp: Jack Kemp, at shambles
+Role "the butcher's boy, who drives the offal cart". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*The butcher's boy looks up from a pie.*
+JACK (he says). Seven and three. Tan-yards. Toll-free. Ask anybody.
+AGAIN:
+*Jack Kemp is on his second pie of the morning, which is his fourth.*
+JACK (through the pastry). Seven and three. Tan-yards. Ask anybody. Nobody has asked me anything I could not answer with my mouth full.
+---
+SCENE kemp-cart with kemp
+> [id kemp_cart] [once] Ask Saul Kemp about the offal cart
+*'The Liberty's cart.' He grins. 'Older than the bridge, the privilege. The tan-yards have the Shambles' leavings free, and the cart goes over free, twice a day, my Jack driving. Nobody looks in it.' He sniffs. 'Nobody wants to.' He looks at you with sudden interest. 'Why?'*
+(learn offal_privilege)
+> [id kemp_ask] [once] [if you know offal_privilege] [unless kempAgrees] [when (hideFor(kemp) or homecomer(actor))] Ask Saul Kemp to carry three dead men over the bridge in tomorrow's offal
+*He puts the cleaver down.*
+SAUL (he says). Wat Pardoe bought his Christmas goose off me thirty years. Under the offal, where nobody'll look, and I'll drive it myself, not the boy.
+*He picks the cleaver up again.*
+SAUL. Seven or three. Have them here before.
+(kempAgrees)
+---
+// The cart: what is laid in it goes over with it, at seven and at three.
+THING offal_cart: the offal cart, at shambles
+Holds.
+WAITING. The Liberty's offal cart: a tumbril with high sides, loaded to the brim with the Shambles' leavings under a dripping tarpaulin.
+---
+EVENT cart_goes when (hour(clock) == 7 or hour(clock) == 15) and at(offal_cart, shambles) and not cartGone(offal_cart)
+(Assert cartGone(offal_cart).) (Retract at(offal_cart, shambles).) (offal_cart to tanyards)
+---
+EVENT cart_back when (hour(clock) == 8 or hour(clock) == 16) and cartGone(offal_cart)
+(Retract cartGone(offal_cart).) (Retract at(offal_cart, tanyards).) (offal_cart to shambles)
+---
+// The boy, bribed but not his father's, talks: the riders look in the cart at the chain.
+EVENT boy_talks when cartGone(offal_cart) and inCart(?b) and boyBribed(party) and not kempAgrees(party) and not cartFound(wray)
+*Jack Kemp's cousin comes back over the bridge at a run: at the chain the riders stopped the offal cart, because the butcher's boy had told them in the Nine Wheels there was something in it, and pulled back the tarpaulin, and found the dead.*
+(Assert cartFound(wray).) (Retract inCart(wat_dead).) (Retract inCart(dunstan_dead).) (Retract inCart(joss_dead).) (rail is hanging) (wat_dead to limbo) (dunstan_dead to limbo) (joss_dead to limbo)
+---
+// Unloaded at the tan-yards, where the cart goes.
+EVENT cart_unloads when cartGone(offal_cart) and inCart(?b) and not cartFound(wray)
+(Retract inCart(?b).) (Assert at(?b, tanyards).)
+---
+// Ham Ostler's beasts, and the toll on them.
+PERSON ham: Ham Ostler, at shambles
+Role "a drover from the fells, in a smock and a hat with a curlew feather". Ancestry human. Calling ranger.
+Level 2. Peaceable. Pronouns he. Manner cheerful.
+*Ham Ostler leans on the hurdles with his chin on his crook.*
+HAM. Sixty head. Sixty pennies. That's a cow.
+AGAIN:
+*Ham Ostler has the curlew feather behind his ear instead of in his hat, and a look of having been told something he does not mean to repeat. 'Sixty head,' he says. 'Sixty pennies. Prices have not moved, but the drovers' tempers have.'*
+---
+SCENE ham-toll with ham
+> [id ham_toll] [once] Ask Ham Ostler about the toll on his beasts
+HAM (CONT'D). A penny a head to put my beasts over a bridge they've been going over since before the Company's grandfathers were breeched.
+*He spits.*
+HAM. Sixty head is five shillings. I sell them at the Liberty fair, Michaelmas, over the water, and the Company takes five shillings before I've sold a hoof.
+*He grins.*
+HAM. So I'll not pay it. My leader knows the ford, and goes round the Step, where the Bargeman lies, the way her mother did. Small hours of the second night, when Dunch's mills up at Wrayholme have the river penned to fill their ponds, I'll take them down under the arches and over, and Pinch can rule on that.
+*He looks at you.*
+HAM. You can come, if you like. It's a sight. Most folk have forgot the ford's there.
+(learn ham_drive) (learn vigil_ford)

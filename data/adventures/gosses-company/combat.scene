@@ -1,0 +1,91 @@
+---
+id: pentrice_danger
+title: Gosse's Company: the dogs and the weir
+---
+PERSON mastiffs: Bowle's mastiffs, at kennels
+Role "three bear-dogs, brindled and scarred, with jaws like man-traps". Species cave_hound. Level 1.
+Numbers 3. Pronouns they. Called "Grip", "Tearwell", "Old Madam". Temperament territorial. Lair bear_pen.
+Refuge kennels. Fears flame.
+Flinches "The mastiffs see the fire and break, and go back into the dark behind the pens with their tails down, snarling.".
+WARNS:
+*Three mastiffs come out across the sand and stop, side by side, between you and the pens. They do not bark. The one in the middle, a brindled bitch with half an ear, lowers her head and shows you all of her teeth, and waits for the word.*
+COMES:
+*The mastiffs come at you across the sand without a sound, low and fast, the way they were taught to go at a bear.*
+PLEADS:
+*The last of the mastiffs lies down on the sand with its ears flat and lets you by, and somewhere behind the pens Bowle whistles, and they go.*
+---
+EVENT bowle_abed when bearNight() and at(bowle, bear_pen)
+(Retract at(bowle, bear_pen).) (bowle to kennels)
+---
+EVENT bowle_up when not bearNight() and at(bowle, kennels)
+(Retract at(bowle, kennels).) (bowle to bear_pen)
+---
+EVENT dogs_run when bearNight() and at(mastiffs, kennels) and not routed(mastiffs) and not dogsHushed(mastiffs)
+(Retract at(mastiffs, kennels).) (mastiffs to bear_pen)
+---
+EVENT dogs_kennelled when not bearNight() and at(mastiffs, bear_pen) and not dogsLoosed(mastiffs) and not assails(mastiffs, party)
+(Retract at(mastiffs, bear_pen).) (mastiffs to kennels)
+---
+SITUATION bear-pen-night at bear_pen
+[if mastiffs is at bear_pen] [when bearNight() and able(mastiffs)] *The ring is dark but for a lantern on the stake, and in the dark something is moving round the edge of the sand, and then three things, close together.*
+---
+EVENT dogs_done when dogsLoosed(mastiffs) and (routed(mastiffs) or tolerates(mastiffs, party) or not at(party, bear_pen)) and at(mastiffs, bear_pen)
+(Retract dogsLoosed(mastiffs).) (Retract at(mastiffs, bear_pen).) (mastiffs to kennels)
+---
+SITUATION hush-dogs
+> [id hush_dogs] [unless triedHush] [when at(mastiffs, site) and able(mastiffs) and not routed(mastiffs) and not tolerates(mastiffs, actor)] Go down on your heels and talk to the mastiffs as a drover talks to dogs
+*You go down on your heels with your hands open and talk to them, low and steady, nonsense, the way the drovers did on the west road. The first dog stops. The second sniffs your hand. The third lies down, puzzled, with its head on its paws, and looks at Bowle as if to ask what the fuss was.*
+(check woodcraft fair) (1 minutes) (triedHush) (Assert tolerates(mastiffs, actor).) (Retract assails(mastiffs, actor).) (Assert dogsHushed(mastiffs).)
+OTHERWISE:
+*You go down on your heels, and the first dog takes it for what it is, and comes.*
+(triedHush) (Assert assails(mastiffs, actor).)
+---
+SCENE bowle-dogs with bowle
+> [id bowle_dogs] [once] Ask Bowle about the dogs
+BOWLE. Bear-dogs. Bred for it. They'd take a bear's ear off and think it was their birthday.
+*He looks at them with something like love.*
+SIMEON. They run the ring at night, so nobody comes over the palings for my bears. Fire they don't like. Talk they don't understand, unless you talk dog.
+---
+EVENT mastiffs_captured when captured(mastiffs, party)
+(Retract captured(mastiffs, party).) (Assert bitten(pentrice).) (Set cameRound(pentrice) to watch(clock).) (Retract at(party, bear_pen).) (party to soke_lane) (Retract assails(mastiffs, party).) (Retract dogsLoosed(mastiffs).) (Retract following(the_bear, party).) (Retract acceptsEscort(the_bear, party).) (the_bear to bear_pen) (bear_pen_gate is penned) (Retract state(bear_pen_gate, open).) (Assert bearTaken(the_bear).)
+---
+PERSON weir_rats: the weir-rats, at weir_mill
+Role "Long Nan Scullard's people, four of them, mudlarks grown up wrong, with boat-hooks and cudgels and a dark-lantern".
+Ancestry human. Calling thief. Level 1. Numbers 4. Pronouns they.
+Called "Long Nan Scullard", "Eel Joe", "the Hollander's boy", "Sal Cotter". Temperament proud.
+Refuge weir_mill.
+WARNS:
+*A dark-lantern opens on the ledge in front of you, and behind it there are four people with boat-hooks, and the tallest of them is a woman with a face like a hatchet and a waterman's red cap she did not get honestly. 'Toll,' says Long Nan Scullard. 'Two crowns for the stones. Or you can swim for nothing; the Arle's free.'*
+COMES:
+*'Over she goes, then,' says Nan Scullard, and the weir-rats come at you along the slime with their hooks out, sure-footed as cats.*
+PLEADS:
+*Nan Scullard throws her boat-hook down on the stones.*
+NAN. All right. All right. Go on over, and be damned to you, and mind the moss.
+---
+EVENT rats_out when ratNight() and at(weir_rats, weir_mill) and not routed(weir_rats) and not ratsGone(weir_rats)
+(Retract at(weir_rats, weir_mill).) (weir_rats to weir_stones)
+---
+EVENT rats_in when not ratNight() and at(weir_rats, weir_stones)
+(Retract at(weir_rats, weir_stones).) (weir_rats to weir_mill)
+---
+EVENT rats_scattered when crowdLed(pentrice) and not ratsGone(weir_rats)
+(Assert ratsGone(weir_rats).) (Retract at(weir_rats, weir_stones).) (weir_rats to weir_mill)
+---
+SITUATION weir-rats-fire at weir_stones
+[id weir_rats_fire] [when not ratNight() and not ratsGone(weir_rats)] *The fire on the ledge is cold, but it was lit last night, and the night before.*
+[id weir_rats_gone] [when ratsGone(weir_rats)] *The fire on the ledge is scattered, trodden by three thousand pairs of feet, and nobody has lit it again.*
+---
+SITUATION name-gullet
+> [id name_gullet] [if gulletSent] [when at(weir_rats, site) and warned(weir_rats, actor)] Tell Nan Scullard the Gullet showed you the stones
+*'Garlick,' you say, 'or Ma Tolly; one of them,' and Nan Scullard lowers her lantern. 'Tolly's father walked these stones when I was a girl,' she says, 'with eels round his neck like a mayor's chain.' She stands aside on the slime. 'Keep to the moss. And tell the Gullet Nan said she's not forgotten.'*
+(1 minutes) (Assert tolerates(weir_rats, actor).) (Retract warned(weir_rats, actor).)
+---
+SCENE tolly-nan with tolly
+> [id tolly_nan] [once] [if you know weir_known] Ask Ma Tolly who keeps the weir at night
+MA TOLLY (and her face shuts). Nan Scullard. Gutted fish here for nine years and went to the bad, or the bad came to her: her man was a waterman and drowned under the Stairs, and the Wardens wouldn't bury him without the second penny. She lives under the old mill with three others like her.
+*She sniffs.*
+MA. Cross in daylight, or say my name. She'll have it, if she's sober.
+(gulletSent)
+---
+EVENT rats_captured when captured(weir_rats, party)
+(Retract captured(weir_rats, party).) (Assert ducked(pentrice).) (Set cameRound(pentrice) to watch(clock).) (Retract at(party, weir_stones).) (party to soke_landing) (Retract assails(weir_rats, party).) (Decrease quantity(party, gold) by 6.)

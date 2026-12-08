@@ -1,0 +1,117 @@
+---
+id: wrayford
+title: The Third Night
+---
+// ── Up to the leads ───────────────────────────────────────────────────────────────────────────────────────────────
+// The gate-ward's stair is locked; Gault has the key on his belt. A thief picks it, or lifts the key at the Nine
+// Wheels; a climber goes up the pier face from the bank; by day Gault will let a mourner up to look.
+THING gate_door: the gate-ward's door, on gate_stair
+LOCKED (blocking). The gate-ward's door into the tower is shut and locked.
+OPEN. The gate-ward's door stands unlocked.
+Change pick "Pick the lock of the gate-ward's door" from locked to open needing lockwork.
+Change unlock "Unlock the gate-ward's door with Gault's key" from locked to open needing gate_key.
+---
+EVENT door_relocks when hour(clock) == 8 and state(gate_door, open) and not takenDown(wray)
+(gate_door is locked)
+---
+EVENT key_given when keyLifted(party) and at(gate_key, limbo) and memberOf(?m, party)
+(Retract at(gate_key, limbo).) (gate_key to wheels_taproom) (Assert lends(gault, gate_key, party).)
+---
+EVENT key_missed when keyLifted(party) and hour(clock) == 8 and not spread(key_missed_fact)
+*By morning the whole of the Nine Wheels knows that the sergeant lost his key in the Nine Wheels, and has had the lock of the gate-ward's door changed, and is in a filthy temper.*
+(Assert spread(key_missed_fact).) (Retract lends(gault, gate_key, party).)
+---
+EVENT gault_walks_down when gaultLets(party) and not at(party, gate_leads)
+(no longer gaultLets)
+---
+// With the sergeant at your shoulder, the riders do not take it amiss that you stand at the rail.
+EVENT leave_keeps_peace when gaultLets(party) and not riderPeace(riders)
+(Assert riderPeace(riders).)
+---
+EVENT leave_peace_ends when not gaultLets(party) and riderPeace(riders) and not riderPeaceBought(riders)
+(Retract riderPeace(riders).)
+---
+SITUATION leads-sacking at gate_leads
+[when stillHanging() and not dark()] *Close to, the sacking is old grain sacks, stitched. The boots below it are a carter's big boots, a pair mended with wire, and a boy's with new laces. The boy's hands are tied in front of him with cord. There is nothing on them. No ring.*
+---
+EVENT all_buried when buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead) and not buriedLawfully(wray) and not buriedByNight(wray) and takenDown(wray)
+(Assert buriedByNight(wray).)
+---
+// Whoever is still lying by the church door at the end of his day, Corbin buries, without being asked: he said he would dig
+// when they were down.
+EVENT corbin_buries when deadBody(?b) and at(?b, wades_acre) and not borne(?b) and not buried(?b) and state(graves, dug) and corbinWillDig(wray) and not corbinResigned(corbin) and not releaseUnderway(wray) and hour(clock) >= 19 and hour(clock) < 21 and not at(party, wades_acre) and not bearingAny(party)
+*Dorcas Mudd, who has seen it from her jetty, tells the whole Wharf at the top of her voice: at the end of the day old Corbin found {?b} lying by the church door in his sacking, and stood over him a while with his pipe, and then buried him, properly, without being asked.*
+(Assert buried(?b).) (Assert at(?b, limbo).)
+---
+// Whoever is left lying anywhere else, the reeve's men find in the morning.
+EVENT dead_found when deadBody(?b) and not buried(?b) and not borne(?b) and not inCart(?b) and state(rail, cut) and not releaseUnderway(wray) and hour(clock) >= 8 and hour(clock) < 20 and at(?b, ?p) and not inLiberty(?p) and not at(?b, limbo) and not at(?b, reeve_yard)
+*A constable's boy tells it in the Market, importantly: the reeve's men found {?b} in the morning where he had been left, and carried him up to the Guildhall yard under a sheet, to wait for the captain.*
+(Assert at(?b, reeve_yard).)
+---
+EVENT wat_coat_left when buriedByNight(wray) and homecomer(party) and not coatGiven(maudie)
+(Assert coatGiven(maudie).)
+---
+EVENT burial_dated when buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead) and not burialDated(wray)
+(Assert burialDated(wray).) (Set buriedOn(wray) to dayN(wray).)
+---
+SITUATION acre-new-graves at wades_acre
+[id acre_new_graves] [when burialDated(wray) and dayN(wray) == buriedOn(wray) and hour(clock) < 12] *By the church door, three new graves, the turf laid back and trodden, with no stones yet.*
+[id acre_graves] [when burialDated(wray) and (dayN(wray) > buriedOn(wray) or hour(clock) >= 12) and not dark()] *By the church door, three new graves, the turf laid back, with no stones yet. Someone has put a tuft of wool on one, and a carter's whip on another, and on the third a pie.*
+---
+EVENT dawn_reckoning when unlawfulDown() and hour(clock) >= 7 and hour(clock) < 9 and not reckoned(wray)
+(Assert reckoned(wray).) (Assert reckoningDue(wray).)
+---
+// In the Liberty, with the Abbess's word, the reeve cannot reach the one he would take.
+EVENT reckoned_sanctuary when reckoningDue(wray) and seenAtRail(party) and sanctuary(party) and at(party, ?p) and inLiberty(?p)
+*The reeve's constable comes as far as the post at the foot of the drawbridge with a paper, and stops there, and reads it out to the Liberty at large, and goes back. Within the hour a letter crosses from the reeve to the Abbess. Within two, the Abbess has had it framed.*
+(Retract reckoningDue(wray).) (fledToLiberty)
+---
+EVENT reckoned_seen when reckoningDue(wray) and seenAtRail(party) and not heldInCellar(party)
+*At eight the reeve's constable comes for you, with two of the riders, and they are not rough about it, and they take you to the Guildhall cellar.*
+(Retract reckoningDue(wray).) (arrestedParty) (party to guild_cellar) (heldInCellar)
+---
+EVENT reckoned_hal when reckoningDue(wray) and not seenAtRail(party) and halKept(hal) and halSat(party) and not halHurt(hal)
+*In the morning Hal Hulme goes to his father's court before it sits, and says in front of the constable and the clerk and the riders' sergeant that he cut the three down himself, in the night, alone. His father looks at him for a long time, and then has him taken to the cellar. Nobody in Wrayford believes it, and nobody says so.*
+(Retract reckoningDue(wray).) (Assert halTakesBlame(hal).) (Assert halAway(hal).) (hal to guild_cellar)
+---
+EVENT reckoned_dorcas when reckoningDue(wray) and not kitTaken(kit) and not seenAtRail(party) and boatCrossed(wray) and not (halKept(hal) and halSat(party))
+*The reeve's men go to the ferry-stage, because everybody knows, and Dorcas Mudd stands on her jetty with her oar and tells them, for the whole Wharf to hear, that whatever was on the Wray between the stairs last night was hers by charter, and is landed now, in the Liberty, and if the reeve wants it he can apply to the Abbess. The constable writes it down. Then he goes and takes Kit Pardoe from the yards instead, because somebody has to be taken.*
+(Retract reckoningDue(wray).) (Assert kitBlamed(kit).) (Assert kitTaken(kit).) (kit to guild_cellar)
+---
+// With Wat's son already in the cellar, the reeve's men need look no further.
+EVENT reckoned_held when reckoningDue(wray) and kitTaken(kit) and not seenAtRail(party) and not (halKept(hal) and halSat(party))
+*In the morning the reeve's men go down to the Guildhall cellar, where they have Kit Pardoe already, and write his name against the cutting-down as well, since it saves going anywhere else.*
+(Retract reckoningDue(wray).) (Assert kitBlamed(kit).)
+---
+EVENT reckoned_kit when reckoningDue(wray) and not kitTaken(kit) and not seenAtRail(party) and not boatCrossed(wray) and not (halKept(hal) and halSat(party)) and not travelsWith(kit, party)
+*In the morning the reeve's men take Kit Pardoe from the yards, because he is Wat's son and the city knows what it would have done in his place, and he does not deny it, which he could have, and goes with them to the cellar with his head up.*
+(Retract reckoningDue(wray).) (Assert kitBlamed(kit).) (Assert kitTaken(kit).) (kit to guild_cellar)
+---
+EVENT reckoned_none when reckoningDue(wray) and not seenAtRail(party) and not boatCrossed(wray) and not (halKept(hal) and halSat(party)) and travelsWith(kit, party)
+*In the morning the reeve's men come to Wain Row looking for Kit Pardoe, and do not find him, and go away again, and the reeve writes in his book that persons unknown took down the dead.*
+(Retract reckoningDue(wray).) (Assert unknownHands(wray).)
+---
+SITUATION stop-maudie
+> [id stop_maudie] [if stranger] [if maudieWelcomes] [when at(maudie, site) and (thirdNight() or thirdDay() and hour(clock) >= 18) and stillHanging() and not maudieHeld(maudie)] Stand in Maudie Pardoe's way, and do not move
+*She looks at you as if you were a gate. Then she sits down on the settle with the knife across her knees. 'It's not your business,' she says. 'None of it's your business.' But she does not go.*
+(time 1) (Assert maudieHeld(maudie).)
+---
+// At two in the morning of the fourth day, if he is still on the rail, she goes.
+EVENT maudie_goes when thirdDay() and hour(clock) >= 2 and hour(clock) < 6 and stillHanging() and not maudieHeld(maudie) and not promisedMaudie(party) and not maudieGone(maudie)
+(Assert maudieGone(maudie).) (maudie to gate_road)
+---
+EVENT maudie_promised_waits when thirdDay() and hour(clock) >= 2 and hour(clock) < 6 and stillHanging() and promisedMaudie(party) and not maudieHeld(maudie)
+(Assert maudieHeld(maudie).)
+---
+SITUATION maudie-at-gate at gate_road
+[when maudieGone(maudie) and not maudieTaken(maudie)] *Maudie Pardoe is at the gate-ward's door in the dark with the bread knife, trying the latch, and up on the leads the captain's riders have heard her, and are coming down.*
+---
+EVENT maudie_taken when maudieGone(maudie) and (thirdDay() and hour(clock) >= 3 and hour(clock) < 6 or fourthDay()) and not maudieTaken(maudie)
+*Word runs through Northgate in the small hours, door to door: Maudie Pardoe went up to the gatehouse with her bread knife for the cords, and the captain's riders took her at the gate-ward's door, and she is in the Guildhall cellar, and the captain has been woken.*
+(Assert maudieTaken(maudie).) (maudie to guild_cellar)
+---
+// Going with her: she will not be stopped, but she need not go alone.
+SITUATION go-with-maudie
+> [id go_with_maudie] [if you are at gate_road] [when at(maudie, site) and maudieGone(maudie) and not maudieTaken(maudie)] Go up to the gatehouse with her
+*You go up with her, because she is going, and you will not let her go alone. The captain's riders take you both at the head of the stair, not roughly, and she does not let go of your hand all the way down.*
+(time 1) (Assert maudieTaken(maudie).) (arrestedParty) (maudie to guild_cellar) (actor to guild_cellar) (heldInCellar)

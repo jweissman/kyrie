@@ -1,0 +1,226 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+PERSON merriman: Dick Merriman, at moon_yard
+Role "the Painted Moon's ostler". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*Dick Merriman is a broad young man with straw in his hair and a currycomb in his hand, and he grins at you as he grins at horses: to show there is nothing to be afraid of.*
+---
+SCENE merriman-parcel with merriman
+> [id merriman_parcel] [once] [unless you know parcel_freed] [when not bookCome(pentrice)] Ask Merriman whether anything has been left for Gosse's Company
+*'A parcel,' says Merriman, 'but not for them. For,' he shuts his eyes to get it right, 'the one who played the Fool at the Wheel the night of the riot. That's what she said, the lady. Twenty crowns in it, she said, and give it to nobody else, and I'll know him.' He opens his eyes. 'Old Gosse says that's him. Four men have told me that's them since Tuesday, and one of them was a goat-herd.' He shrugs. 'Riot was forty years ago. How would I know him?'*
+(learn parcel_waiting)
+> [id merriman_lady] [once] [if you know parcel_waiting] Ask Merriman about the lady who left the parcel
+MERRIMAN. In a hood. An old brown hood, a servant's, but she wasn't a servant. A servant doesn't look at a yard like that, like she's seeing it with somebody else's eyes. And she gave me a whole crown for it.
+*He thinks.*
+DICK. Hands like a clerk. Ink on the second finger.
+(learn hooded_lady)
+---
+// Whatever the company does, the ostler's grandmother comes to the Moon at noon on the first day, sees Gosse in the
+// yard, and knows him: it was her who threw the first cabbage, forty years ago.
+EVENT granny_knows when tday(pentrice) >= 1 and hour(clock) >= 12 and not bookCome(pentrice) and not knows(party, parcel_freed)
+(Assert bookCome(pentrice).) (book is copy_fair) (Retract at(parcel, moon_yard).)
+---
+// The fair copy, and what becomes of it.
+THING book: the fair copy of The Alderman's Ghost, at moon_loft is scenery
+COPY-UNSEEN. Nothing lies on Hepzibah's trestle but the company's old prompt-books.
+COPY-FAIR. On Hepzibah's trestle lies the fair copy of The Alderman's Ghost, a fat book in a small upright hand, with corrections in the margins in the same hand, very neat.
+COPY-STRUCK. On Hepzibah's trestle lies the fair copy of The Alderman's Ghost, with the Office's red ink through forty-one of its lines, each with a number in the margin: the Ordinance it offends.
+COPY-LICENSED. On Hepzibah's trestle lies the fair copy of The Alderman's Ghost with the Office's seal on its last page, and the lines the Office would not pass struck through in red.
+COPY-WARRANTED. On Hepzibah's trestle lies the fair copy of The Alderman's Ghost with the Office's seal on its last page, and beside it, in the Master's own hand, a warrant: THIS PLAY TO BE SPOKEN AS IT IS WRITTEN. C. ORDE.
+COPY-SEIZED. Hepzibah's trestle is bare. The Office has the fair copy.
+COPY-BURNED. Hepzibah's trestle is bare, and Hepzibah is sitting at it with her hands in her lap.
+---
+SCENE hepz-margins with hepzibah
+> [id hepz_margins] [once] [when bookCome(pentrice)] Ask Hepzibah about the hand the play is written in
+*'A clerk's hand,' says Hepzibah, 'or a lawyer's. Small and upright and never a blot. And look,' she turns the pages for you, 'the corrections in the margin are the same hand, the author's own: better words, put in later, crossing out worse ones. Somebody has worked on this for years.' She runs her finger down a margin. 'Somebody who writes all day for a living, and writes this at night.'*
+(learn margins_seen)
+---
+SCENE gosse-bill-parcel with gosse
+> [id gosse_bill_parcel] [once] [when bookCome(pentrice)] Ask Gosse about the playbill that was in the parcel
+*Gosse takes it out of his coat, where he has been keeping it against his heart.*
+ABSALOM. The Miser's Wedding. The riot night. The Fool: Mr A. Gosse.
+*He turns it over. On the back, in brown crayon, a child has drawn a man in a fool's cap with his mouth open very wide, and printed under it, in capitals that go downhill: C.O. AGED 4.*
+GOSSE (says Gosse) (and for once has nothing to add). Somebody kept it.
+(learn drawing_seen)
+---
+EVENT clue_paper when knows(party, paper_office) and not clueCounted(paper_office)
+(Increase clueCount(pentrice) by 1.) (Assert clueCounted(paper_office).)
+---
+EVENT clue_hand when knows(party, hand_master) and not clueCounted(hand_master)
+(Increase clueCount(pentrice) by 1.) (Assert clueCounted(hand_master).)
+---
+EVENT clue_drawing when knows(party, drawing_seen) and (knows(party, drawing_match) or knows(party, riot_rumour) or knows(party, riot_gosse)) and not clueCounted(drawing_seen)
+(Increase clueCount(pentrice) by 1.) (Assert clueCounted(drawing_seen).)
+---
+EVENT clue_sukey when knows(party, sukey_carried) and not clueCounted(sukey_carried)
+(Increase clueCount(pentrice) by 1.) (Assert clueCounted(sukey_carried).)
+---
+EVENT clue_lady when knows(party, hooded_lady) and knows(party, clem_ink) and not clueCounted(hooded_lady)
+(Increase clueCount(pentrice) by 1.) (Assert clueCounted(hooded_lady).)
+---
+SCENE name-master with hepzibah
+> [id name_master] [once] [when suspecting() and clueCount(pentrice) >= 2] Tell Hepzibah that the Master of Plain Speech wrote The Alderman's Ghost
+*Hepzibah hears you out without a word, and when you have finished she puts her pencil down, which she does about once a year.*
+HEPZIBAH. The hand. I have seen that hand on every licence in this city since I first came through the Westgate, and never once looked at it.
+*She opens the fair copy on her knee and looks at it as if it had changed while she was not watching.*
+HEPZIBAH. Clemency Orde. Ezra's girl. She wrote her father into a comedy, and could not license it, and could not burn it, and sent it to the fool who made him make the Office.
+*She picks the pencil up again.*
+HEPZIBAH (she says). Tell nobody. Least of all Absalom. He would put it on the bills.
+(learn author_known)
+> [id name_master_early] [once] [when suspecting() and clueCount(pentrice) < 2] Tell Hepzibah that the Master of Plain Speech wrote The Alderman's Ghost
+HEPZIBAH (turning a page). The Master. Of Plain Speech. Who has struck more lines than you have had dinners.
+*She turns a page.*
+HEPZIBAH. Perhaps. Bring me something I can put my finger on, and I will put my finger on it.
+> [id name_callow] [once] [when suspecting()] Tell Hepzibah that Nym Carrow of the Owl wrote it
+HEPZIBAH. Nym Carrow, (beat) has written about us four times, and spelled Absalom three different ways, and Ghost once without the h.
+*She sniffs.*
+HEPZIBAH. Whoever wrote this can spell.
+> [id name_fallow] [once] [when suspecting()] Tell Hepzibah that Corin Fallow wrote it, to ruin the company
+*Hepzibah considers it, which is generous of her.*
+HEPZIBAH. Corin has never written a word he could not sell, (beat) and this he could not sell to anyone but us.
+*She taps the book.*
+HEPZIBAH. And he would have cut the bear.
+---
+// ── The Office: Abel Tunstall, chief clerk ──────────────────────────────────────────────────────────────────────
+PERSON tunstall: Abel Tunstall, at westgate
+Role "the chief clerk of the Office of Plain Speech". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*Abel Tunstall is a narrow grey man in a narrow grey coat, with a ledger, a ruler and an expression of having heard everything once and licensed very little of it. 'Name,' he says, and then, 'Business,' and writes both down before you have finished.*
+---
+// He hires at the Westgate in the morning, sits in the Office's hall in the afternoon, and on a Trial night has the
+// grey bench at the Wheel.
+EVENT tunstall_to_office when hour(clock) >= 12 and hour(clock) < 19 and at(tunstall, westgate)
+(Retract at(tunstall, westgate).) (tunstall to office_hall)
+---
+EVENT tunstall_to_gate when hour(clock) >= 8 and hour(clock) < 12 and at(tunstall, office_hall)
+(Retract at(tunstall, office_hall).) (tunstall to westgate)
+---
+EVENT tunstall_to_wheel when tday(pentrice) >= 2 and tday(pentrice) <= 4 and hour(clock) >= 18 and hour(clock) < 22 and at(tunstall, ?p) and not at(tunstall, wheel)
+(Retract at(tunstall, ?p).) (tunstall to wheel)
+---
+EVENT tunstall_home when (hour(clock) >= 23 or hour(clock) < 8) and at(tunstall, wheel)
+(Retract at(tunstall, wheel).) (tunstall to office_hall)
+---
+SCENE tunstall-tallymen with tunstall
+> [id tunstall_tallymen] [once] [unless tallyman] Ask Tunstall what the jar of sticks is for
+TUNSTALL. Tallies. In Trial week the Office sits at the Wheel, on its own bench, by charter. A tallyman sits with a stick and a knife and cuts a notch for every word spoken that is not in the licensed book. The company is fined at the end of the night, a crown a line.
+*He looks at you over the ledger.*
+ABEL. We are short. The Trial has three nights and the Office has four tallymen, one of whom has a tremor. A coin a night and a stick of your own. Can you count?
+> [id tunstall_sign] [once] [unless tallyman] Sign on with Tunstall as a tallyman for the week
+*Tunstall writes your name in the ledger, dips the pen again, and writes it more neatly. Then he takes a stick from the jar, a length of hazel with the bark off, and a small knife, and gives you both.*
+ABEL. The grey bench, at seven, each night of the Trial. You count words, not laughter. You do not laugh. If you laugh, you count yourself.
+(tallyman)
+> [id tunstall_ordinances] [once] Ask Tunstall about the Ordinances of Plain Speech
+TUNSTALL (with something like love). Forty years old next month. Made in a week, after the riot at the Wheel, by the late Lord Mayor, who had cause. Ordinance the First: what is said is done. A word spoken in public is a public act, and may be licensed, or fined, as an act is.
+*He touches the ledger.*
+ABEL. Nine Ordinances, and three hundred and twelve rulings under them. We strike nothing out of malice. We strike it because it is an act.
+> [id tunstall_master] [once] Ask Tunstall about the Master of Plain Speech
+TUNSTALL. The Master, (beat) is the late Lord Mayor's daughter, Mistress Clemency Orde, who has kept the Office eleven years, since he died, and has never been known to license a line she should not or strike one she should not.
+*He considers.*
+ABEL. She reads everything. She has read every play licensed in this City since. I sometimes think she would rather have written them.
+---
+SITUATION submit-book with tunstall
+> [id submit_book] [if you are at office_hall] [if book is copy_fair] [if inCompany] [when week() and not libertyChosen(pentrice)] Give Tunstall the fair copy of The Alderman's Ghost for licence
+*Tunstall reads it at his desk with the ruler, while you wait on a bench. It takes an hour. Every few minutes the ruler comes down and the pen goes through a line. Once, on the third act, he stops and reads a page twice, and his face does something you cannot read, and the pen goes through it. At the end he blots the book and turns it round. 'Forty-one lines,' he says. '“I rise” and its family, under the Fourth, of indecency. 'Concord', each time, under the Sixth, touching the City's works. Who walks first, under the Seventh, touching the Book of Precedence. The Tallyman's part entire, under the Ninth, touching this Office.' He closes it. 'Cut them, and it may be licensed. A woman may play in it, the Wheel being in the Soke: the charter reaches the words, not the mouths.' He hesitates. 'It is a very good play.'*
+(time 6) (book is copy_struck) (Assert submitted(pentrice).)
+> [id argue_dead] [if you are at office_hall] [if book is copy_struck] [if you know ordinance_dead] [when not ghostRestored(pentrice)] Argue the Ghost's struck lines back under the Eighth Ordinance, of the dead
+*Tunstall hears you out with the ruler flat on the desk. Then he goes to the lectern and reads the Eighth Ordinance himself, twice, and the ruling under it. He comes back.*
+ABEL. The Ghost is dead. He is the dead, speaking as the dead.
+*Something in his narrow face is very nearly delighted.*
+ABEL. Nineteen lines. The Ghost's. Restored, under the Eighth.
+*He goes through the book putting little red ticks beside the red strokes.*
+ABEL (he says). It was made for gravestones. Nobody has read it in thirty years.
+(time 3) (Assert ghostRestored(pentrice).)
+> [id bribe_tunstall] [if you are at office_hall] [if book is copy_struck] [unless triedBribe] [when not tunstallBought(pentrice) and not tunstallMourned(pentrice) and not tunstallShaken(pentrice)] Put ten coin on Tunstall's desk and ask him to read the book again
+*Tunstall does not touch the coins; he squares them with the edge of the ruler, a pile, and then a tidier pile. Then he opens a drawer and they are not on the desk any more. He reads the book again, slowly, with a red pen that ticks instead of striking. When he gives it back thirty lines have come back to life and the Tallyman's part is still struck through.*
+ABEL. Not that. Not this Office. I have my price, it seems, but I have a floor.
+*He seals the last page.*
+(check deception fair) (time 2) (pay 10 gold) (Increase quantity(tunstall, gold) by 10.) (Assert tunstallBought(pentrice).) (Assert ghostRestored(pentrice).) (book is copy_licensed)
+OTHERWISE:
+*Tunstall looks at the coins, and at you, and pushes them back across the desk with the end of his ruler.*
+ABEL. I will forget you did that, (beat) by the Ordinances, which oblige me to remember everything else.
+(triedBribe)
+> [id accept_licence] [if you are at office_hall] [if book is copy_struck] [when week()] Tell Tunstall the company will play the book as the Office has struck it, and take the licence
+*Tunstall presses the Office's seal into a wafer of grey wax on the last page, and blots it, and gives you the licensed book.*
+ABEL. Spoken as licensed, (beat) it is fined at nothing. Every word that is not, at a crown a line.
+*He almost smiles.*
+ABEL. I shall be on the grey bench.
+(time 2) (book is copy_licensed)
+---
+// A book sent in and struck, and not taken back, is licensed as struck at noon on the fourth day; a book never sent in is
+// the Liberty's.
+EVENT licence_by_noon when state(book, copy_struck) and tday(pentrice) >= 4 and hour(clock) >= 12
+(book is copy_licensed)
+---
+SITUATION choose-liberty with gosse
+> [id choose_liberty] [if inCompany] [when bookCome(pentrice) and week() and not libertyChosen(pentrice) and (state(book, copy_fair) or state(book, copy_struck))] Tell Gosse to play The Alderman's Ghost whole, under the Soke's law, and let the Office count
+*Gosse puts both hands on your shoulders. 'Whole,' he says. 'As it is written. In the Soke, where the City's writ runs not, and the Office may sit on its grey bench and cut its little notches until its knives are blunt.' He turns to the company. 'We play it whole!' Pudding cheers. Kit cheers. Somebody says, 'They will fine us into the Arle,' and Hepzibah says, 'Yes,' and writes it down.*
+(5 minutes) (Assert libertyChosen(pentrice).) (book is copy_fair)
+---
+// ── The Master of Plain Speech ──────────────────────────────────────────────────────────────────────────────────
+PERSON clemency: Clemency Orde, at master_room
+Role "the Master of Plain Speech". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*The Master of Plain Speech is a woman of forty-odd in grey, very upright, with a long clever face and ink on the second finger of her right hand. She looks at you as if you were a line she has not decided whether to strike.*
+CLEMENCY (she says). Yes?
+---
+// In the Office by day, at home on the Hill in the evening; on a Trial night, the grey bench at the Wheel.
+EVENT clem_home when hour(clock) >= 18 and at(clemency, master_room) and not trialNight()
+(Retract at(clemency, master_room).) (clemency to orde_parlour)
+---
+EVENT clem_office when hour(clock) >= 9 and hour(clock) < 18 and at(clemency, orde_parlour)
+(Retract at(clemency, orde_parlour).) (clemency to master_room)
+---
+EVENT clem_to_wheel when trialNight() and hour(clock) >= 18 and hour(clock) < 22 and at(clemency, ?p) and not at(clemency, wheel)
+(Retract at(clemency, ?p).) (clemency to wheel)
+---
+EVENT clem_from_wheel when (hour(clock) >= 23 or hour(clock) < 9) and at(clemency, wheel)
+(Retract at(clemency, wheel).) (clemency to orde_parlour)
+---
+SCENE clem-office with clemency
+> [id clem_office] [once] Ask the Master about the Office of Plain Speech
+THE MASTER. What is said is done. That is the First Ordinance, and my father's. A word in public is an act in public. A city that does not believe that will believe anything.
+*She turns a pen in her fingers.*
+MASTER. You think it absurd. It is absurd; I have never said otherwise.
+*She caps the ink-bottle.*
+MASTER. Is there something you want struck?
+> [id clem_trial] [once] Ask the Master about the Trial
+THE MASTER. The City has sat on a bench at the Wheel in Trial week for two hundred years, (beat) by a charter older than the Ordinances; the Office took the bench forty years ago. We license nothing in the Soke. We count.
+*A pause.*
+MASTER. I sit on the grey bench myself, each night. It is the only time in the year anybody in Pentrice is obliged to watch a play.
+*She does not say that she would watch them anyway. She does not need to.*
+> [id clem_father] [once] Ask the Master about her father
+THE MASTER. He was Lord Mayor. He founded this Office. He is dead.
+*She looks past you at the badly painted portrait on the wall, the heavy cheerful man in his chain. After a while she says, in a different voice:*
+MASTER. He sang. Very badly. In the bath, at funerals, in the Guildhall. He thought nobody could hear.
+*Then, in the first voice:*
+MASTER. Is there anything else?
+> [id clem_knows] [once] [if you know author_known] [when not clemTold(clemency) and not clemCold(clemency)] Tell the Master, quietly, that you know she wrote The Alderman's Ghost
+*For a long moment the Master does not move at all. Then she gets up and shuts the door, and comes back, and sits, and puts both hands flat on the desk, the inky finger and the clean.*
+CLEMENCY (she says). I was four. He took me to the Wheel on his knee. A fool on the stage looked up at the gallery and said something about a man who weighs his gold and his wife in the same scales, and added something of his own, and the whole house turned round to look at my father. And laughed. And laughed.
+*She looks at the portrait.*
+CLEMENCY. I laughed too. I didn't understand. It was the most wonderful thing I had ever seen, a whole house laughing. And my father sat there in his chain with me on his knee and went red, and redder, and then he laughed as well, because he was that kind of man, and sang the fool's song all the way home.
+*She is quiet.*
+CLEMENCY. And the next day the City was singing it in the streets, and he stopped laughing, and in a week there was an Office.
+*She looks at you.*
+CLEMENCY. I wrote him as he was. Ridiculous. Wonderful. I could not license it, and I could not burn it, and I could not die and leave it in a drawer. So I gave it to the fool.
+(Assert clemTold(clemency).) (Increase clemTrust(clemency) by 1.) (learn riot_clemency)
+> [id clem_warrant] [once] [when clemTold(clemency) and not clemCold(clemency) and (state(book, copy_struck) or state(book, copy_fair)) and week()] Ask the Master, as its author, to warrant her play to be spoken as it is written
+*The Master turns the struck book to the light, page by page, at her own lines with her own Office's red ink through them.*
+CLEMENCY (she says). Tunstall applied the Ordinances correctly. He always does. I trained him.
+*She turns a page.*
+CLEMENCY. If the Master overrules the Office, there is no Office. There is a woman with a seal who does as she likes.
+*Then she takes a sheet of paper, and dips her pen, and sits with it over the paper so long that a drop of ink falls and spreads.*
+CLEMENCY (she says). Once. For my father. Because it is true, and because he would have laughed.
+*She writes it. THIS PLAY TO BE SPOKEN AS IT IS WRITTEN. C. ORDE.*
+CLEMENCY. Do not thank me. I shall be on the grey bench, and I shall count.
+(book is copy_warranted) (Assert submitted(pentrice).) (Increase clemTrust(clemency) by 1.)
+> [id clem_sorry] [once] [when gosseSorry(gosse) and clemTold(clemency) and not clemCold(clemency)] Tell the Master that Gosse knows now what the riot was to her, and is sorry
+THE MASTER (as if it were a word in a language she reads but does not speak). Sorry. He was twenty-three, and very funny, and right.
+*She looks at the drawing on the mantel.*
+CLEMENCY (she says) (and stops). Tell him. No. Tell him nothing. I shall be on the grey bench.
+(Increase clemTrust(clemency) by 1.)
+---
+SCENE gosse-riot-truth with gosse
+> [id gosse_riot_truth] [once] [if you know riot_clemency] [when not gosseSorry(gosse)] Tell Gosse what the riot night was to the Lord Mayor's daughter
+*You tell him. Gosse listens with his head on one side, his good side toward you, and his big face goes slowly still. When you finish he does not say anything for a long time. 'Four,' he says at last. 'On his knee.' He looks down at the playbill in his hand, the crayon fool with his mouth open. 'I never thought of anyone in that gallery as a person. I thought of them as a target. I was twenty-three.' He folds the playbill and puts it back in his coat. 'I shall say so,' he says. 'In the Prologue. In front of the City. It is the only place I know how to say anything.'*
+(Assert gosseSorry(gosse).)

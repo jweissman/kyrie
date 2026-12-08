@@ -1,0 +1,117 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── The ice: what is seen ─────────────────────────────────────────────────────────────────────────────────────────
+SITUATION swan-foot-scene at swan_foot
+[id swan_foot_scene] [when not iceGone() and not lampLit()] *The foot of Swan Stairs, on the ice. The river is white and hard from bank to bank, scarred grey with sledge-runners and skates, and up it, from the bridge to as far down as you can see, runs a street of booths made of oars and sailcloth, with smoke going straight up from every one of them into the cold air. The noise comes up the ice at you all at once: hawkers, a fiddle, a hammer, a pig. A boy goes past on bones strapped to his boots, very fast, shrieking.*
+[id swan_foot_night] [when not iceGone() and lampLit()] *The foot of Swan Stairs. Up the river the booths of Freezeland Street are lit from inside like paper lanterns, and every one of them is making a noise.*
+---
+SITUATION freezeland-scene at freezeland
+[id freezeland_scene] [when not iceGone() and not lampLit() and not visitedBefore(freezeland)] *Freezeland Street, at its top end, by the Glove Post: the thick of the Fair. Booths of sailcloth on oars, gin and gingerbread, hot codlings, a skittle alley where men bowl a frozen sheep's head, a swing-boat on a frame, a man selling slices of the ox, a man selling knowledge of the future, a man selling nothing anyone can see with great conviction. Everyone is shouting the price of something. Nobody is saying what anything is worth.*
+[id freezeland_again] [when not iceGone() and not lampLit() and visitedBefore(freezeland)] *Freezeland Street by the Glove Post, loud and smoking: gingerbread, skittles, the swing-boat, the crier's barrel.*
+[id freezeland_lamps] [when not iceGone() and lampLit() and not dark()] *Freezeland Street at lamp-lighting: lanterns on every oar, the ice gone gold in them, and the Fair louder now it cannot be seen so well.*
+[id freezeland_dark] [when not iceGone() and dark()] *Freezeland Street by night: half the booths dark and laced up, the other half louder than ever. Under the lantern at the Glove Post the frost on the great glove glitters.*
+---
+SITUATION low-scene at freezeland_low
+[id low_scene] [when not iceGone() and not visitedBefore(freezeland_low)] *The lower end of Freezeland Street, where the booths are older and the jokes worse. A printing booth with a press in it, clanking. A gin-tent with a painted sign of a lamb on skates. A booth hung with ribbons, with a board that says MARRIAGES. Beyond the last of them the street gives out into open ice, and the ox roast's smoke, and further down, the grey of the Reach.*
+[id low_again] [when not iceGone() and visitedBefore(freezeland_low)] *The lower end of Freezeland Street: the clanking press, the Frozen Lamb, the ribboned booth of the Ice Chapel.*
+---
+SITUATION arches-scene at under_arches
+[when not iceGone()] *Under the arches of Pellam Bridge the ice is bluer and older, heaved up into ridges where the river came against the starlings and froze standing. It is very quiet here after the Fair: a drip somewhere, the bridge over you like a roof of stone. A rope ladder hangs down the face of the third starling from a hatch high up in its side.*
+---
+SITUATION hay-foot-scene at hay_foot
+[when not iceGone()] *The foot of Hay Stairs, on the Bankside shore of the ice. Above you Hay Wharf stands up out of the river on its piles, and on it a long blind warehouse with a door in its river-wall, low down, that someone has barred, and painted on its gable in white: J. HARKER. WOOL.*
+---
+SITUATION ox-scene at ox_roast
+[when not iceGone()] *The ox roast: a whole ox on an iron spit over a fire of sea-coal laid on a hearth of bricks, so that the ice will not melt under it, which it is doing all the same, slowly; the hearth has sunk a hand's breadth into a pool of its own making and the Butchers' Company's men stand round it arguing. The smell is extraordinary. Slices are a penny, on bread.*
+---
+SITUATION reach-head-scene at reach_head
+[id reach_head_scene] [when not iceGone() and not dark()] *Past the last booth the Fair stops as if at a wall, and there is only ice: grey, wide, and very quiet, with the river showing black through it in places like a vein. A line of sledge-marks goes away down the middle of the Reach, and people keep to it. Far down, a hulk sits locked in the ice at an angle, with her masts gone.*
+[id reach_head_night] [when not iceGone() and dark()] *The head of the Reach, at night. Behind you the noise and lights of the Fair; in front of you nothing, grey under the stars, and a cold that comes up off the river and through your boots.*
+---
+SITUATION black-reach-scene at black_reach
+[id black_reach_scene] [when not iceGone() and not dark()] *The Black Reach: the deep channel, where the Lisk still runs under the ice, and the ice over it is grey, and creaks when you stand still. Off to one side, near the bank, a ring of stakes with a rope round them marks a hole that has never frozen over, black water breathing a little steam. Someone has put a penny on one of the stakes.*
+[id black_reach_night] [when not iceGone() and dark()] *The Black Reach, at night. You can hear the river under the ice, and once a sound like a door slammed a long way off, which is the ice. The black hole by the bank is a blacker place in the dark.*
+---
+SITUATION hulk-scene at patience_deck
+[when not iceGone()] *The deck of the Patience: a collier-brig frozen in on her way up to the city a month ago and left, her masts struck, her deck white, listing to starboard in the ice. A hatch, closed. Her name is still on her stern in flaking gold.*
+---
+SITUATION sledge-scene at sledge_road
+[when not iceGone()] *The sledge marks go on south down the middle of the river, where the Lisk is wide and frozen hard, toward the downs and the south road beyond the snow. Nobody is on them. From here you can see the whole Fair behind you, very small, smoking.*
+---
+// ── The Frozen Lamb ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION lamb-scene at lamb
+[id lamb_scene] [when not iceGone() and not visitedBefore(lamb)] *The Frozen Lamb: a gin-tent the size of a barn, sailcloth on a frame of oars, a brazier in a tub of sand at either end and a bar made of a ship's hatch-cover. Benches. Hot gin with nutmeg on it. At the far end, under a lantern, one bench by itself has LIARS painted on its back. The tent's keeper is a big handsome woman in her fifties with her sleeves rolled up, who looks at everyone who comes in as if she had been expecting someone else.*
+[id lamb_again] [when not iceGone() and visitedBefore(lamb)] *The Frozen Lamb: the braziers in their sand, the hatch-cover bar, the Liars' Bench under its lantern.*
+[id lamb_bench] [if broom is at lamb] [when not iceGone()] *On the Liars' Bench under the lantern sits Justice Broom with her ear-trumpet and a glass of hot gin, and round her a crowd, waiting. Whoever has a lie stands on the bench opposite and tells it, and the crowd shouts, and Broom listens with her eyes shut.*
+---
+PERSON bel: Bel Ashby, at lamb
+Role "the keeper of the Frozen Lamb". Ancestry human. Peaceable. Pronouns she. Manner jovial.
+Sells rations for 1 coin from 20.
+BEL ASHBY. Gin's hot, the bench is warm and the lies are free. What'll you have?
+*She looks past you at the flap, and then back.*
+AGAIN:
+BEL (and pours before you ask). Back again.
+---
+SITUATION buy-honey
+> [id buy_honey] [unless honeyBought] [if honey is at limbo] [when at(bel, site)] Buy a crock of honey from Bel
+*Bel reaches under the hatch-cover and comes up with a crock.*
+BEL. For the hot gin. Fell honey. What you want it for is your business.
+*She puts it on the bar.*
+(1 minutes) (pay 2 gold) (honeyBought) (Retract at(honey, limbo).) (honey to lamb)
+---
+SCENE bel-fair with bel
+> [id bel_fair] [once] Ask Bel about the last Frost Fair
+BEL (CONT'D). Thirty-one winters.
+*Bel wipes the bar.*
+BEL. I was nineteen. My father had this tent, on this ice, near enough this spot, and I poured, and danced, and skated on the Flashes with every boy in Pellam.
+*She stops wiping.*
+BEL. And the last night of it the ice went out from under the bottom of the Fair with a noise like the end of the world, and in the morning there was a river, and everyone went home.
+*She starts wiping again.*
+BEL. Everyone talks about the last ice as if it were a wedding. It was a wedding. It was mine, and it went out with the river, and he's an alderman.
+*She looks at you sharply.*
+BEL. Don't ask me who. Have a gin.
+(learn bel_wed)
+---
+// ── Noll Brisket's printing booth ─────────────────────────────────────────────────────────────────────────────────
+SITUATION printing-scene at printing
+[when not iceGone()] *A booth hardly bigger than the press in it: an old wooden screw-press, a case of type, a brazier under the ink-slab to keep the ink from freezing, and pinned all round the canvas cards that say, in a border of little skates and hearts, PRINTED ON THE ICE AT PELLAM, with a name. A tall boy with ink to the elbows works the press and talks at the same time.*
+---
+PERSON noll: Noll Brisket, at printing
+Role "the printer on the ice, ink to the elbows". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+NOLL BRISKET (without stopping the press). Your name on the ice, a penny, and a keepsake for life. Or your sweetheart's. Or your enemy's, with a picture. What'll it be?
+AGAIN:
+*Noll waves an inky hand without stopping the press.*
+---
+SITUATION print-name
+> [id print_name] [unless cardPrinted] [when at(noll, site)] Have your name printed on the ice, for a penny
+*Noll sets your name in the stick, letter by letter, pulls the bar, and peels the card off the forme still wet.*
+NOLL (holding it up to the light). Printed on the ice. When you're old you'll show it to someone and they won't believe you.
+(time 1) (pay 1 gold) (cardPrinted) (Retract at(name_card, limbo).) (name_card to printing)
+> [id print_pair] [unless pairPrinted] [when at(noll, site) and travelsWith(ursel, actor)] Have your name and Ursel's printed on one card
+*Ursel says 'Don't be soft,' and stands beside you while Noll sets it, and reads it upside down in the stick before he pulls it, and says nothing at all. When the card comes off the forme she takes it from Noll before you can, and looks at it, and gives it to you. 'Keep that,' she says. 'Somebody ought to.'*
+(time 1) (pay 1 gold) (pairPrinted) (Retract at(pair_card, limbo).) (pair_card to printing)
+---
+SCENE noll-gazette with noll
+> [id noll_gazette] [once] Ask Noll who writes the Frost Gazette
+*Noll pulls the bar, very hard. 'Mr. Icicle,' he says. 'Mr. Icicle writes it. Comes in the night, leaves the copy under the ink-slab, and a shilling, and I set it in the morning and it's on the ice by noon.' He peels off a card. 'Never seen him.' He goes red to the ears, which is a long way to go with that much ink on them.*
+(learn gazette_night)
+---
+SITUATION gazette-pinned at printing
+[when not iceGone() and not gazettePrinted(lisk)] *Pinned to the canvas by the press, this morning's FROST GAZETTE: a column of fair gossip (an alderman's poem; a debtor's waistcoat; the Butchers' ox) and at the bottom, in smaller type: 'Mr. Icicle asks whether the RIVER is the only party at this Fair that DROWNS PEOPLE, and whether a hat is the same thing as a HEAD.'*
+---
+SCENE noll-thessaly with noll
+> [id noll_thessaly] [once] [if you know thessaly_icicle] Ask Noll about Thessaly Harker
+*Noll stops the press. It is the first time you have seen it stopped.*
+NOLL (low). She comes at eleven. Most nights. In her cloak. She thinks I don't know her.
+*He looks at the forme.*
+NOLL. I set every word she writes. I'd set the Bible backwards for her.
+*He starts the press again.*
+NOLL. She's marrying the alderman on Saturday. Her father's alderman. I'm a printer on the ice. When the ice goes I'm a printer on nothing.
+*The bar comes down.*
+NOLL. Don't tell her I said.
+(learn noll_loves)
+---
+EVENT bench_resets when hour(clock) == 7 and benchTried(party)
+(no longer benchTried)

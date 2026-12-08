@@ -1,0 +1,190 @@
+---
+id: tallow
+title: Tallow Deep
+---
+// ---------------------------------------------------------------------------------------------------------------
+// The Wend, and the days it rises.
+THING wend: the Wend, at rising_gallery is scenery
+LOW. The Wend runs knee-deep and clear through the gallery, loud on its stones.
+SPATE. The Wend is in spate: a brown, roaring mass of water that fills the gallery from wall to wall.
+---
+EVENT rain_on_downs when untilLight(clock) == 1 and state(wend, low) and dice(clock) <= 20
+(wend is spate) (Set spateUntil(wend) to watch(clock) + 144.)
+---
+// Every grey thing taken off the Dial's shelf and not set back is another chance in ten at each first light.
+EVENT rain_orrery when untilLight(clock) == 1 and state(wend, low) and orreryOut() and dice(clock) > 20 and dice(clock) <= 30
+(wend is spate) (Set spateUntil(wend) to watch(clock) + 144.)
+---
+EVENT rain_chart when untilLight(clock) == 1 and state(wend, low) and chartOut() and dice(clock) > 30 and dice(clock) <= 40
+(wend is spate) (Set spateUntil(wend) to watch(clock) + 144.)
+---
+EVENT rain_crystal when untilLight(clock) == 1 and state(wend, low) and crystalOut() and dice(clock) > 40 and dice(clock) <= 50
+(wend is spate) (Set spateUntil(wend) to watch(clock) + 144.)
+---
+EVENT rain_compass when untilLight(clock) == 1 and state(wend, low) and compassOut() and dice(clock) > 50 and dice(clock) <= 60
+(wend is spate) (Set spateUntil(wend) to watch(clock) + 144.)
+---
+EVENT spate_goes when state(wend, spate) and watch(clock) >= spateUntil(wend)
+(wend is low) (no longer surged)
+---
+THING ford_spate: the Wend at the bank, on wend_ford is scenery
+EASY. The Wend is a shallow gravel run, bright and quick.
+FLOODING (blocking). The Wend is brown and loud over the gravel bank, a mill-race coming out of the hill. Nobody wades it.
+---
+EVENT ford_floods when state(wend, spate) and state(ford_spate, easy)
+(ford_spate is flooding)
+---
+EVENT ford_clears when state(wend, low) and state(ford_spate, flooding)
+(ford_spate is easy)
+---
+THING gallery_spate: the Wend in the gallery, on gallery_settling is scenery
+EASY. The Wend runs in its channel, knee-deep.
+FLOODING (blocking). The channel is a brown torrent from wall to wall, and the roof drips with its spray.
+---
+EVENT gallery_floods when state(wend, spate) and state(gallery_spate, easy)
+(gallery_spate is flooding)
+---
+EVENT gallery_clears when state(wend, low) and state(gallery_spate, flooding)
+(gallery_spate is easy)
+---
+SITUATION spate-news at green
+[if wend is spate] *The pipe over the trough runs brown and thick. It rained on the downs in the night, and the Rising will be loud.*
+---
+SITUATION spate-news-bank at bank
+[if wend is spate] *The Wend comes out of the Rising in a brown standing wave. The bats are not flying.*
+---
+SITUATION rising-sound at rising_gallery
+[if wend is spate] [as sound] *Somewhere upstream there is a long, even roar that was not there a minute ago.*
+---
+THING bend_bar: the Tallymen at the bend, on adit_drift from adit
+UP (blocking). The three Tallymen stand across the adit at the bend, one with the lantern, and nobody goes past them without paying.
+DOWN. The bend of the adit is open.
+---
+EVENT bend_lifts when state(bend_bar, up) and (tolerates(bend_watch, party) or not able(bend_watch) or not at(bend_watch, adit))
+(bend_bar is down)
+---
+EVENT bend_bars when state(bend_bar, down) and able(bend_watch) and at(bend_watch, adit) and not tolerates(bend_watch, party)
+(bend_bar is up)
+---
+EVENT toll_lapses when tolerates(bend_watch, party) and tollPaidAt(bend_watch) > 0 and watch(clock) >= tollPaidAt(bend_watch) + 144 and not paid_by_joss(party) and not at(party, adit)
+(Retract tolerates(bend_watch, party).) (Set tollPaidAt(bend_watch) to 0.) (lapsed)
+---
+// ---------------------------------------------------------------------------------------------------------------
+// The Company's works.
+THING office_door: the counting-house's back door, at counting
+BRICKED (blocking). A door in the back wall has been bricked shut, and the brick is newer than the room.
+BROKEN. The bricks of the back door lie in a heap, and a low passage goes back into the dark.
+Change break_bricks "Break through the bricked-up door" from bricked to broken needing crowbar.
+---
+THING cage: the Blind Shaft's cage, on cage_way
+HUNG (dangerous). A plank cage hangs at the top of the Blind Shaft from a single chain. The chain is bright with rust and has two links worn thin. It will carry a company down, perhaps, and only once.
+FALLEN (blocking). The cage is gone, and the shaft has the sound of something very large going on falling.
+Hurts with cage_drop when hung then fallen.
+---
+SITUATION shaft-voice at winding
+[as sound] *A long way down, water is talking to itself.*
+---
+SITUATION sweet-smell at shaft_head
+[as sign] *The smell that comes up with the draught is sweet and wrong. Something dead has lain down there a long time.*
+---
+// The sluice: the Aeneans' valve on the Wend. It does not stay shut: the river backs up the Swallow's throat and the
+// wheel creeps back a tooth at a time, so that four hours after it was wound (or after the Cap's ring was last turned) the
+// gate gives, the Hall fills, and the causeway to the Cap is under the water again.
+THING sluice: the Swallow's sluice-gate, at sluice_house
+OPEN. The great bronze wheel on the wall is set to OPEN, and below the floor the river goes by in its channel with the sound of a mill-race.
+WOUND. The wheel is wound round to SHUT, and under the floor the channel is empty and ticking as it drains. The wheel does not hold: it creeps back a tooth at a time against the river, and from above comes a groaning, the Wend backing up the Swallow's throat. You judge you have four hours.
+Change close_sluice "Wind the sluice-wheel shut" from open to wound.
+Change open_sluice "Wind the sluice-wheel open" from wound to open.
+---
+EVENT shut_marks when state(sluice, wound) and shutAt(sluice) == 0
+(Set shutAt(sluice) to watch(clock).)
+---
+EVENT shut_clears when state(sluice, open) and shutAt(sluice) != 0
+(Set shutAt(sluice) to 0.) (Set ringTurns(sluice) to 0.)
+---
+EVENT gate_gives when state(sluice, wound) and shutAt(sluice) != 0 and watch(clock) >= shutAt(sluice) + 24
+(sluice is open)
+---
+EVENT shutwas_clears when state(sluice, open) and shutWas(party) and not at(party, cistern_hall)
+(no longer shutWas)
+---
+EVENT remember_shut when state(sluice, wound) and not shutWas(party)
+(shutWas)
+---
+// The causeway to the Cap is under the black water until the river is cut; once the company has stood on the Cap it can
+// be swum when the river runs, and the river takes its toll of whoever goes first.
+THING causeway: the causeway, on hall_cap
+DRY. The causeway is a white road out of the black mud.
+FLOODED (dangerous). The causeway lies a hand under black water, and the river runs over it.
+Hurts with causeway_swept when flooded then flooded.
+---
+EVENT causeway_dries when state(sluice, wound) and state(causeway, flooded)
+(causeway is dry)
+---
+EVENT causeway_floods when state(sluice, open) and state(causeway, dry)
+(causeway is flooded)
+---
+SITUATION causeway-dry at cistern_hall
+[id causeway_dry] [when hallDry()] *With the river cut, the hall has dropped a man's height. A causeway of white stone runs out of the black mud toward the Cap, and the columns stand on their bases. The mud is drying only on its top.*
+[id water_high] [when not hallDry()] *The water is a fathom deep and perfectly still. A causeway runs out toward the Cap, a hand beneath the surface.*
+---
+SITUATION sluice-news at north_walk
+[if sluice is wound] *From the Hall the sound of the river has changed: it is running down a grating, thinner, and the water-line on the wall is exposed in a band of green slime.*
+---
+// The river comes back where it is cut, and every place below it is told before it comes: the Hall (where it hits), the
+// Cap, the Breach and Gear-Hall, the Quiet Gallery and the Dial. Two hours, three, and the gate gives at four.
+SITUATION hall-damp at cistern_hall
+[id hall_damp] [if sluice is wound] [when watch(clock) >= shutAt(sluice) + 12] [as sound] *From the stair that goes up to the Conduit, a groaning, a long way off, that was not there an hour ago. The mud along the causeway has stopped drying.*
+[id hall_damp2] [if sluice is wound] [when watch(clock) >= shutAt(sluice) + 18] [as sound] *Water is running down the Conduit stair in a thin sheet, and the black pools between the columns have begun to creep toward each other.*
+---
+SITUATION cap-damp at the_cap
+[id cap_damp] [if sluice is wound] [when watch(clock) >= shutAt(sluice) + 12] [as sound] *Somewhere above the Hall, far off, a groaning has started that was not there an hour ago.*
+[id cap_damp2] [if sluice is wound] [when watch(clock) >= shutAt(sluice) + 18] *The bronze ring is wet. The air coming up the stair has stopped moving, and water is beginning to stand on the causeway, a finger deep.*
+---
+SITUATION bore-damp at breach
+[if sluice is wound] [when watch(clock) >= shutAt(sluice) + 16] [as sound] *Far above, a dull knock, then a long fall of water, going down the Bore wall.*
+---
+SITUATION bore-damp2 at gear_hall
+[if sluice is wound] [when watch(clock) >= shutAt(sluice) + 16] [as sound] *The ticking is lost under a rising roar from the Bore wall: the river is coming back.*
+---
+SITUATION gallery-damp at quiet_gallery
+[if sluice is wound] [when watch(clock) >= shutAt(sluice) + 16] [as sign] *The floor takes no sound, but it shivers underfoot, as a bridge does under a cart a long way off.*
+---
+SITUATION dial-damp at dial_room
+[if sluice is wound] [when watch(clock) >= shutAt(sluice) + 16] *The stars in the glass floor shiver, every one, and settle. Somewhere above, the river is on its way back down.*
+---
+SITUATION ring-stiff at the_cap
+[id ring_stiff] [if sluice is wound] [when ringTurns(sluice) >= 3] *The ring will not move again. The Legion's grease is gone from it, and whatever you do the river will come back.*
+// The Cap and the Bore.
+[id cap_sign] [as sign] *The bronze ring is polished on one side by something that has dragged on it, a very long time ago.*
+[id the_stair_cold] [as sound] *A tick, tick, tick comes up the stair from a long way below. It does not hurry.*
+---
+// The Calx Gate.
+THING calx_gate: the Calx Gate, on gate_way
+RUSTED (blocking). The Calx Gate hangs in its slot, green bronze; the wheel's pawl is a lump of rust and the wheel will not turn.
+FREED (blocking). The wheel's pawl is black with oil, and moves in its notch when pushed.
+RAISED. The bronze portcullis has gone up into its slot, grumbling, and the road runs away west under its vault.
+Change oil_pawl "Free the gate-wheel's pawl with lamp oil" from rusted to freed needing lamp_oil consuming lamp_oil.
+Change raise_gate "Turn the wheel and raise the Calx Gate" from freed to raised.
+---
+THING buried_portal: the scree against the portal, on buried_way
+BURIED. Scree and earth are heaped against the portal's arch to twice a man's height.
+DUG. The scree has been shovelled aside from the arch, and the old gate stands dark behind it.
+Change dig_scree "Dig the portal out" from buried to dug needing shovel.
+---
+THING portal_inside: the fall of earth inside the portal, on portal_inner
+CAVED (blocking). A slope of earth and stone fills the arch from inside. At the top there is a gap you could get a hand through.
+CLEARED. The earth has been dug back from the arch, and daylight comes in.
+Change dig_inner "Dig the earth out of the portal" from caved to cleared needing shovel.
+---
+EVENT portal_connects when state(buried_portal, dug) and state(portal_inside, caved)
+(portal_inside is cleared)
+---
+EVENT portal_connects_back when state(portal_inside, cleared) and state(buried_portal, buried)
+(buried_portal is dug)
+---
+THING desk: the Foreman's desk, at foremans_office
+LATCHED. The Foreman's desk is closed, and a stone sits on its lid.
+OPEN. The desk is open. A letter and a ledger lie in it, and a box.
+Change open_desk "Lift the stone and open the desk" from latched to open.
+Holds.

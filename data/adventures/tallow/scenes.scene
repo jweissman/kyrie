@@ -1,0 +1,147 @@
+---
+id: tallow
+title: Tallow Deep
+---
+// ---------------------------------------------------------------------------------------------------------------
+// Above ground.
+SITUATION road-scene at road
+*The road comes down off the downs to a pale ridge with a village at its foot. The ridge is limestone, bare and grey as tallow, and nothing is cut into it but a river.*
+---
+SITUATION lane-scene at lane
+*Swallet is one lane of lime-washed cottages with their doors turned from the hill. Every doorstep has a coil of wet rope on it, and nobody looks up the ridge.*
+---
+SITUATION green-scene at green
+*A green with a horse-trough fed by a pipe from the hill, and three doors: the Chandler's Arms, the assay house, and Usk's store. Paths go out to the Rising, to the old garden, and up on to the upland. The pipe runs a little cloudy, as it has since the water-trouble.*
+---
+SITUATION taproom-scene at taproom
+*A low taproom where nobody sits with their back to the hill. Brasiers' Company tokens, black with handling, are nailed along the beam.*
+---
+SITUATION counter-scene at counter
+*A narrow counter with brass scales, a magnet on a string, and a rack of little drawers each labelled in a careful hand: LEAD, ZINC, BLACK, NOT BLACK. Samples of rock lie on every flat place.*
+---
+SITUATION shop-scene at shop
+*A store that sells what a hill needs: rope, oil, spikes, candles, and the dry biscuit of a place where bread cannot be baked for the damp.*
+---
+SITUATION bank-scene at bank
+*The Wend comes out of the hill on the east side of the village, in a pale arch of rock the villagers call the Rising, and runs shallow and fast across a gravel bank. Bats are going in and out of the arch in the half-light, and have been all day.*
+---
+SITUATION rising-mouth-scene at rising_mouth
+*A cave mouth sixty feet wide with the river flowing out of it, so cold that the air smells of stone. A ledge on the west side is dry for now. The gravel is stained with guano, and the draught blows steadily out of the hill.*
+---
+SITUATION garden-scene at garden
+*A walled garden gone to seed, with a bothy at the back and a path beyond to a hole in the hillside. Foxglove stands in the wall's shelter, and tansy and rue have gone wild between the beds. Someone has cut the rue lately, and the cuts are clean.*
+---
+SITUATION adit-mouth-scene at adit_mouth
+*A square portal cut into the hill, timbered and rotting, with rails running out of it to nothing. Stubs of rushlight are trodden into the mud, and the boot-prints are a week old at most. A boy sits on a barrel by the portal and looks at nothing, hard.*
+---
+SITUATION upland-track-scene at upland_track
+*The track climbs out of the village on to open upland: short turf, limestone pavement, and grikes in the rock a man could lose a leg in. Sheep keep away from the north side.*
+---
+SITUATION scrub-scene at scrub
+*Heather scrub in the lee of a scar, trodden into runs by something heavy. The turf is torn up in long strips and the sheep's bones are scattered, not dropped. Past the scrub the ground drops to the north to a sound like a mill.*
+---
+SITUATION swallow-rim-scene at swallow_rim
+*The Wend comes down off the downs in a brisk beck and walks over the edge into a hole in the ground forty feet across. The hole is called the Swallow, and the sound it makes is two sounds, one above the other: the fall, and a long rushing under it. A fringe of ash and hazel grows on the lip where the spray keeps it green.*
+---
+SITUATION west-end-scene at west_end
+*The west road ends where the ridge ends, in a fall of loose white stone. Behind the stone there was once a bank, and in it a square of masonry too fine for any farm.*
+---
+SITUATION calx-portal-scene at calx_portal
+*A slope of scree has slid down against a wall of squared stone, set without mortar, and the top of an arch shows above it. Carved in the keystone, weathered nearly out: a wheel, and a number.*
+---
+// The Day-Level.
+SITUATION adit-scene at adit
+*A timbered adit running into the hill, wet underfoot, with a rail down the middle and a lantern burning at a bend. Ahead, a man's cough.*
+---
+SITUATION drift-scene at drift
+*The long drift is cut square and well, and the Company's timbers are still sound. Smugglers' marks are chalked on them: tallies in fives, and a tub with a line through it.*
+---
+SITUATION tally-room-scene at tally_room
+*A wide chamber lit by a dozen lamps, with a long table, a ledger, and casks and bales stacked to the timbers. The Tallymen live here: three hammocks, a stove, a dog, and the smell of wet salt and spirits.*
+---
+SITUATION smithy-scene at smithy
+*The Company's smithy, cold. An anvil, a bellows split with age, and racks of picks with their points worn back to the wood. Someone has set a lamp in a niche over the forge and left it, trimmed.*
+---
+SITUATION stores-scene at stores
+*The old stores are low and long and smell of rat. Every shelf has been gnawed through and the bags on the floor are rags. Droppings lie in drifts. Something in the dark is moving in short, steady rushes.*
+---
+SITUATION counting-scene at counting
+*The Company's counting-house: a clerk's desk, a safe with its door off, and drawers of specimens labelled in a hand that never wasted a stroke. A door in the back wall has been bricked shut, and the brick is newer than the room.*
+---
+SITUATION winding-scene at winding
+*The winding-house stands over a round shaft the width of a cart. A drum of rotted rope, a brake-lever, and a plank cage hung at the top of the shaft by one chain. Cold air breathes up out of the dark, and, a long way down, water.*
+---
+SITUATION rising-gallery-scene at rising_gallery
+*The river runs through a wide gallery of pale rock the colour of old teeth, knee-deep and fast. The roof is alive with bats. The air is cold and full of the sound of water, and every sound you make is lost in it.*
+---
+SITUATION bat-chimney-scene at bat_chimney
+*A tall chimney in the rock with a floor of guano a foot deep. A thin draught of air goes up it. The bats leave by it in the evening, and the guano shows the track of something that crawls.*
+---
+// The Conduit.
+SITUATION settling-scene at settling
+*A great cistern, Aenean, vaulted in brick with a stone weir across it, where the river settled its silt before the Rising. The silt is a bank of grey mud ten feet high, trodden by rats. A walkway of cut stone goes up the east side.*
+---
+SITUATION service-scene at aenean_walk
+*The service walk is the Aenean engineers' way along their conduit: a stone ledge two paces wide with a handrail socket every ten paces, and a mason's mark at every socket. A lamp-niche is cut every hundred paces, and every one has been cleaned of soot.*
+---
+SITUATION spider-gallery-scene at spider_gallery
+*The walk widens into a gallery, and the gallery is full of web. Grey sheets hang from the vault to the floor in tiers, thick as sailcloth, and bats hang in them, wrapped. A collar with a bell on it lies in the dust, and the bell is stopped with a bit of web.*
+---
+SITUATION upper-conduit-scene at upper_conduit
+*A tunnel as wide as a street, arched, with the river running down a stone channel at its middle. The Aeneans lined it in white stone and cut a number at every pace: 800, 799, 798. There is a stair down on the east side, and a stair up to a low door.*
+---
+SITUATION swallow-foot-scene at swallow_foot
+*The Swallow's throat opens overhead in a round of grey light, and the Wend falls through it into a pool that is already running away. Far above, the sky. The noise is enormous.*
+---
+SITUATION sluice-house-scene at sluice_house
+*A stone room built over the channel, with a floor of oak planks over the water and a great bronze wheel on the wall, geared to a gate. Aenean letters run round the wheel's rim. Beside it hangs a lamp that has been filled since the Brasiers left.*
+---
+SITUATION shaft-head-scene at shaft_head
+*The Blind Shaft's second landing: a platform of timber at the middle of a round shaft, with the cage-rails above and below. The air going up carries the smell of wet iron and, faintly, of something sweet.*
+---
+// The Cistern.
+SITUATION sump-scene at sump
+*The shaft ends in a sump of black water over a floor of broken timber. A ledge runs west into the dark. The Company's last cage lies on its side, and there are boots in it.*
+---
+SITUATION north-walk-scene at north_walk
+*A narrow ledge along the north wall of an enormous hall. The water below is black and flat, and the other side is out of sight. There are numbers carved in the wall at every pace. A door has been cut in the wall, much later than the numbers, and has a Company's brass plate on it.*
+---
+SITUATION foremans-office-scene at foremans_office
+*The Foreman's office: a timber room built on a shelf above the hall, with a stove, a desk, a bunk, and a window cut to look down on the water. Every paper in it has been weighted with a stone.*
+---
+SITUATION cistern-hall-scene at cistern_hall
+*The Cistern Hall is a cathedral's length, and half full of water. Columns of white stone rise out of it in rows, and the river is lost between them. A stair comes down from the Conduit, and a stone causeway runs out toward the middle, to a round of different stone. The hall has no sound except the river and your own steps, and the steps come back late.*
+---
+SITUATION south-landing-scene at south_landing
+*A dry landing at the south end of the hall where the water goes down a grating into the siphon. The grating is rusted and the water fights it. A stair goes up, and a ledge goes round to the west wall.*
+---
+SITUATION tally-wall-scene at tally_wall
+*A wall cut flat and covered in Aenean script, in rows, in the clear square letters the legions used for orders. Under it a Company clerk has chalked a translation, wrong in places, and corrected in the same chalk.*
+---
+SITUATION the-cap-scene at the_cap
+*A round of unlike stone forty feet across, in the middle of the Hall, with a ring of bronze at its centre as big as a cart-wheel. Under the ring the stone is cut with a spiral stair, and a cold, dry draught comes out of the stair. Nothing is written on the Cap but a single line of Aenean, cut deep and recut.*
+---
+// The Bore.
+SITUATION breach-scene at breach
+*The Long Stair stops at a landing where the wall of the shaft has been smashed in from outside, and a miners' adit comes through it. The stair is made of a grey metal like glass, and the Company's timber ladder against it has rotted to wet fibre.*
+---
+SITUATION ossuary-scene at ossuary
+*The Ossuary is a long vault with the dead stacked in it like cordwood. The Company laid them here in the winter of the Breakthrough: thirteen men, in their boots. The smell is old and sweet, and there are fresh scratches high on the wall where nothing living reaches.*
+---
+SITUATION gate-house-scene at gate_house
+*A square Aenean guard-room at the end of a road. The road itself is a paved tunnel running away west, and across its mouth a bronze portcullis hangs in its slot, green with age. Beside it a great wheel is set in the wall, and the pawl that holds it is a lump of rust.*
+---
+SITUATION calx-way-scene at calx_way
+*A paved road ten paces wide, dead straight, running through the ridge under a vault of squared stone. Every hundred paces a milestone stands by the way with the legion's wheel and a number cut on it. The air moves a little. It smells of grass.*
+---
+SITUATION calx-inner-scene at calx_inner
+*The road ends in a fall of earth and stone. Through a gap at the top, a hand's breadth wide, a line of daylight lies across the roof of the arch.*
+---
+SITUATION gear-hall-scene at gear_hall
+*The Long Stair ends in a hall of grey metal, round, lit by nothing, and not dark: the walls are paler than they should be. Wheels with teeth no bigger than your thumb turn against each other in a bank along the wall, and above you the Bore goes up out of sight with a single wire hanging in the middle of it, swinging. A pair of man-high figures of grey metal stand on either side of the wire. They are winding something.*
+---
+SITUATION quiet-gallery-scene at quiet_gallery
+*A gallery in grey metal, long and level, with a floor that takes no sound at all. Nothing grows or drips or lives in it. Your breath is the loudest thing in the world.*
+---
+SITUATION dial-room-scene at dial_room
+*A round room with a floor of dark glass, in which, faintly, stars are set. At its centre the wire's point swings over the glass, and at each swing the stars move a hair. A shelf of grey metal runs round the wall, and things have been set on it with care.*

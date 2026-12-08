@@ -1,0 +1,82 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+EVENT landing_opens when thirdDay() and hour(clock) >= 14 and not landingAt(lisk) and not landingDone(lisk) and not iceGone()
+(Assert landingAt(lisk).) (Set landingStart(lisk) to watch(clock).)
+---
+// Everyone the Landing wants is brought to the Glove Post.
+EVENT landing_gathers when landingAt(lisk) and not landingDone(lisk) and not gathered(lisk)
+(Assert gathered(lisk).) (harker to freezeland) (kemble to freezeland) (gosling to freezeland) (tredgold to freezeland)
+---
+// The clerk's list, chalked on a board at the Reeve's elbow, so that whoever has a case knows when it is coming.
+SITUATION landing-list at freezeland
+[when landingAt(lisk) and not landingDone(lisk)] *On a board at the Reeve's elbow the Court's clerk has chalked the Landing's list, and crosses each case off as it is cried: the heretic Callow, and his hand; Sir L. Gant, debtor; the Hawsfold flock, to J. Harker; J. Harker's hired, twenty; and then ALL OTHER HANDS. Then, in bigger letters: OFF THE ICE AT NINE.*
+---
+// Harker's one chance to be someone else: Ursel, who knows now where he came from, asks him the one question.
+SCENE ursel-asks-harker with harker
+> [id ursel_asks_harker] [once] [when landingAt(lisk) and not landingDone(lisk) and travelsWith(ursel, party) and (knows(actor, ursel_knows_harker) or toldCobbNote(actor)) and not urselAskedHarker(lisk)] Stand back, and let Ursel ask Master Harker her question
+*Ursel goes and stands in front of him, close, where the Reeve can see them both. 'Swale Head,' she says. 'Twenty-nine years since. A farm at the beck-head, forty acres of stones, a man called Cobb with a note out against his wool. Was it you came up the dale with it?' Harker looks at her for as long as it takes the clerk to dip his pen. 'I have been up every dale in the north country with a note, mistress,' he says gently. 'I do not remember the farms.' He looks down at his hands, folded at his waist, the right in the left. 'I remember the hands.' And for a moment you think he is going to say something else, and so does she; and then Kemble touches his sleeve, and he turns back to the Reeve, and it is gone. Ursel stands there a moment longer. Then she comes back to you and says, quite cheerfully, 'Well. Now I know I'll never know,' and takes your arm, and does not let go of it until the case is over.*
+(Assert urselAskedHarker(lisk).) (Increase urselTrust(ursel) by 1.)
+---
+SITUATION ursel-watches-harker at freezeland
+[if you know ursel_knows_harker] [when hiredCase() and travelsWith(ursel, party)] *Ursel is not watching the hired. She is watching Harker's hands: the way he holds them, clasped, at his waist, the right in the left, as if one were keeping the other from something.*
+---
+EVENT landing_hired_come when landingAt(lisk) and not landingDone(lisk) and inBond(hired) and not hiredFled(lisk) and not at(hired, freezeland)
+(hired to freezeland) (tansy to freezeland)
+---
+EVENT landing_taken_come when landingAt(lisk) and not landingDone(lisk) and dickonTaken(dickon) and not at(dickon, freezeland)
+(dickon to freezeland) (jem to freezeland)
+---
+EVENT landing_party_hired when landingAt(lisk) and not landingDone(lisk) and inBondhouse(party) and not at(party, freezeland)
+*At half past one Kemble unlocks the bondhouse and walks Harker's hired, and you with them, over the ice to the Glove Post, two by two, to be landed.*
+(party to freezeland) (no longer inBondhouse)
+---
+EVENT landing_gant_come when landingAt(lisk) and not landingDone(lisk) and at(gant, freezeland) and not gantSafe(gant)
+(Assert gantAtLanding(gant).)
+---
+SITUATION landing-scene at freezeland
+[when landingAt(lisk) and not landingDone(lisk)] *The Landing. The whole Fair has come to the Glove Post and stands packed on the ice in a great ring, quiet for once, breathing. Justice Broom sits at the foot of the mast on the Court's chair, set on a herring barrel, with her trumpet; the waterman-clerk at her side with the Court's book; and at her other elbow, on a stool, as the city's witness, Alderman Gosling, in his chain. Master Harker stands at the front with Kemble and his book. Above them all the great frozen glove.*
+---
+EVENT callow_case_ends when gantCase() and callowCaseOpened(lisk) and not callowDead(callow) and not callowCaseClosed(lisk) and not handBroken(callow_bargain)
+(Assert callowCaseClosed(lisk).)
+---
+EVENT callow_acquitted when callowCaseClosed(lisk) and knowingArgued(lisk) and not callowAcquitted(callow)
+(Assert callowAcquitted(callow).) (Retract callowStocked(callow).) (stocks is empty)
+---
+// A hand broken costs ten coin, or what there is.
+EVENT hand_broken_fine once when handBroken(callow_bargain) and brokeHand(party)
+(Decrease quantity(party, gold) by 10.)
+---
+SITUATION pay-restitution
+> [id pay_restitution] [unless restitution] [unless pilloried] [when exposedCried(lisk) and flockCase()] Pay Master Harker back his thirty, and thirty more for the trouble, before the Reeve
+*Sixty coin, counted into Kemble's hands in front of the whole Fair, and the hand is unmade. Harker takes it without a word. You are poorer than you came, and free.*
+(1 minutes) (pay 60 gold) (Increase quantity(harker, gold) by 60.) (restitution) (Assert handBroken(flock_bargain).)
+---
+EVENT flock_rest_paid once when flockLanded(lisk) and earnestTaken(party)
+(30 gold more) (Decrease quantity(harker, gold) by 30.)
+---
+EVENT flock_true when flockLanded(lisk) and flockReal(party) and not flockHonest(lisk)
+(Assert flockHonest(lisk).)
+---
+// The twenty indentures, landed to the Squire with the flock.
+EVENT indentures_landed when flockLanded(lisk) and indenturesTraded(party) and not landed(indenture_bargain)
+(Assert landed(indenture_bargain).) (Assert hiredSquire(lisk).)
+---
+// With the doctrine argued, the books in hand, and Harker's son-in-law at the Reeve's elbow: the city will not witness.
+SITUATION witness-refuses at freezeland
+[when hiredCase() and knowingDoctrine(lisk) and goslingHarker(gosling) and not gazettePrinted(lisk) and not broomTold(broom) and not harkerForger(harker) and not unsworn(lisk)] *At the Reeve's elbow, as the city's witness, sits Alderman Gosling, Harker's son-in-law of two hours, with his chain on and his eyes on the ice. Whatever is laid before the Reeve, you can see, the city will not witness it today.*
+---
+EVENT hired_squire_kept when handsCase() and hiredSquire(lisk) and not hiredReleased(lisk) and not hiredLanded(lisk)
+(Assert hiredLanded(lisk).)
+---
+EVENT flock_repaid when flockUnsworn(lisk) and not repaid(party)
+(repaid) (Decrease quantity(party, gold) by 60.)
+---
+SITUATION land-handfast
+> [id land_handfast] [unless handfastLanded] [unless handfastLet] [when handfastCried(lisk) and handsCase() and travelsWith(ursel, actor)] Shake Ursel's hand again before the Reeve, and land it
+*Ursel looks at you. Then she puts out her hand, first, in front of all Pellam, and you shake it, and the clerk cries 'Landed!' and the Fair cheers as if somebody had won a race on the Flashes. Ursel Cobb, who has never given her hand on anything in forty years, has given it twice in a day. 'Well,' she says, very loud, to cover something. 'Well. That's me caught.'*
+(1 minutes) (handfastLanded) (Assert landed(handfast_bargain).)
+> [id let_handfast] [unless handfastLanded] [unless handfastLet] [when handfastCried(lisk) and handsCase()] Tell the Reeve to let it go out with the river
+*'Out with the river,' says Justice Broom, and the clerk does not write it. Ursel nods, quickly. 'Somewhere it doesn't melt, then,' she says, under the noise. 'Or nowhere. We'll see.' She keeps hold of your arm.*
+(1 minutes) (handfastLet)

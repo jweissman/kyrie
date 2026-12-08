@@ -1,0 +1,53 @@
+---
+id: wrayford
+title: The Third Night
+---
+// ── Annis Pye ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// A pie-seller at the Bridge End, who was to marry Joss Wilder at Harvest, and sells pies to the crowd that comes to
+// look at him, because she has her mother to keep and the crowd is there.
+PERSON annis: Annis Pye, at gate_road
+Role "a pie-seller at the Bridge End, with a tray on a strap". Ancestry human. Peaceable. Pronouns she.
+Manner cheerful. Sells rations for 1 coin from 12.
+ANNIS PYE (very brightly). Pies. Mutton or eel. A penny.
+*She does not look up at the rail, carefully, the way you do not look at a bad tooth.*
+AGAIN:
+*Annis Pye holds up a pie before you are in earshot. 'Mutton or eel,' she says brightly, and her eyes go to the rail and come back faster this time. 'I am selling a great many pies. I do not know who keeps buying them.'*
+---
+EVENT annis_pitch when hour(clock) >= 8 and hour(clock) < 18 and not annisLeft(annis) and not at(annis, gate_road)
+(annis to gate_road)
+---
+EVENT annis_home when (hour(clock) >= 18 or hour(clock) < 8) and not at(annis, bridge_street)
+(annis to bridge_street)
+---
+EVENT annis_leaves_pitch when annisLeft(annis) and at(annis, gate_road)
+(Retract at(annis, gate_road).) (annis to bridge_street)
+---
+SITUATION annis-again at gate_road
+[id annis_again] [if annis is at gate_road] [when stillHanging() and visitedBefore(gate_road)] *Annis Pye is selling pies, with her back to the gatehouse.*
+[id annis_crowd] [if annis is at gate_road] [when stillHanging() and not visitedBefore(gate_road)] *Annis Pye, a girl with a tray of pies on a strap round her neck, is doing good business with the crowd. She has her back to the gatehouse.*
+---
+SCENE annis-joss with annis
+> [id annis_joss] [once] Ask the pie-seller about the youngest of the three
+ANNIS (CONT'D). Joss.
+*She keeps her voice bright, for the customers.*
+ANNIS. Joss Wilder. We were to be married at Harvest.
+*A man buys an eel pie; she gives him change.*
+ANNIS. I've my mother to keep, and they're here, all of them, every day, looking, and they're hungry.
+*Her voice does not change at all.*
+ANNIS. His ring's not on his hand. I watched them do it, from here, and I looked, and it wasn't there. I don't know where it is. I'd like it. That's all I'd like.
+*She turns to the next customer.*
+ANNIS. Mutton or eel.
+(learn ring_missing)
+> [id annis_win] [once] [if you know win_proud] [when annisRing(annis) and not annisWinPies(annis)] Ask Annis whether she would sell Win Fenner pies at cost
+ANNIS (CONT'D). Win.
+*She thinks about it.*
+ANNIS. She'd not take them off you. She'd take them off me.
+*She nods slowly.*
+ANNIS. At cost. Every day, as many as the children want, and she can owe me, and I'll never send in the bill.
+*She almost smiles.*
+ANNIS. She'll know. She'll take them anyway. We're the same now, her and me.
+(Assert annisWinPies(annis).) (winHelped)
+---
+// ── The burned toll-house ─────────────────────────────────────────────────────────────────────────────────────────
+SITUATION ruin-scene at toll_ruin
+*What is left of the toll-house: a stone hearth and chimney standing up out of a heap of black timbers and slates, the smell of wet char, a melted lump that was the toll-keeper's lamp. The fire began at the back, by the look of the scorching, against the wall nearest the river, where the shelves were. The carters were at the front, at the chain.*

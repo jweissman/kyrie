@@ -1,0 +1,79 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+SITUATION wend-cross-scene at wend_cross
+*Four roads and a milestone, and a signpost that has lost three of its arms to boys with knives. The fourth points up the hill to a village whose name has been scratched off and written again in chalk: MARLCROSS. The inn has a drum on its sign and a whistle painted under it, and the whistle is the more convincing.*
+---
+SITUATION wend-taproom-scene at wend_taproom
+*A long low room with a fire, a settle, a window onto the road, and a table that has been the company's table for as long as the company has been this far out of the city. Hepzibah's book is open on it, and a heap of letters.*
+---
+EVENT tour_begins when commandOn(rierdan) and not tourOn(rierdan)
+(Assert tourOn(rierdan).)
+---
+EVENT tour_gathers when tourOn(rierdan) and at(party, wend_cross) and troupe(?p) and distinct(?p, clemency) and not toured(?p) and at(?p, ?q)
+(Retract at(?p, ?q).) (Assert at(?p, wend_taproom).) (Assert toured(?p).) (Assert touredFrom(?p, ?q).) (Assert tourAway(rierdan).)
+---
+EVENT tour_regather when tourOn(rierdan) and at(party, wend_cross) and toured(?p) and not at(?p, wend_taproom) and at(?p, ?q)
+(Retract at(?p, ?q).) (Assert at(?p, wend_taproom).)
+---
+// The Command waits on the company: held while it is on the road, and set three days off when it comes home.
+EVENT tour_holds when tourAway(rierdan) and not tourHomeSet(rierdan) and commandOn(rierdan) and not commandDone(rierdan) and commandDay(rierdan) <= day(clock) + 1
+(Set commandDay(rierdan) to day(clock) + 2.)
+---
+EVENT tour_home when tourAway(rierdan) and at(party, river_gate) and toured(?p) and touredFrom(?p, ?h) and at(?p, ?q)
+(Retract at(?p, ?q).) (Assert at(?p, ?h).) (Retract toured(?p).) (Retract touredFrom(?p, ?h).)
+---
+EVENT tour_home_clock when tourAway(rierdan) and at(party, river_gate) and not tourHomeSet(rierdan)
+(Assert tourHomeSet(rierdan).) (Set commandDay(rierdan) to day(clock) + 1.)
+---
+EVENT tour_homed when tourAway(rierdan) and tourHomeSet(rierdan) and at(party, river_gate) and not toured(gosse) and not toured(hepzibah)
+(Retract tourAway(rierdan).) (Retract tourHomeSet(rierdan).)
+---
+SCENE hz-letters with hepzibah
+> [id hz_letters] [once] [when tourOn(rierdan)] Ask Hepzibah what is in the heap of letters
+HEPZIBAH (without looking up). Four. A market town that has been told we play in the King's livery and would like to see it. A soldier on the moor who wants a company to cheer his garrison, and who has also, I notice, asked for an opinion on some women. A Margravate that needs players for a prince it is rather worried about. And a squire who is to be married in a wood, and wants us to play at it, because his bride has read that this is done.
+*She turns a page.*
+HEPZIBAH. They have all offered money. I have no confidence in any of them. Choose.
+(Assert e1Open(rierdan).) (Assert e2Open(rierdan).) (Assert e3Open(rierdan).) (Assert e4Open(rierdan).)
+---
+SITUATION rp-board-done at wend_taproom
+[when repertoire(rierdan) >= 2] *On the board over the settle, in Hepzibah's hand, the list of what the King's Players can play has grown past the width of the board. Someone has pinned a second sheet.*
+---
+// A play, once performed, joins the repertoire; each episode's ending sets its eNDone and these count it once.
+EVENT rp_rep1 once when e1Done(rierdan) and not e1Chaos(rierdan)
+(Increase repertoire(rierdan) by 1.)
+---
+EVENT rp_rep2 once when e2Done(rierdan) and not e2Murder(rierdan)
+(Increase repertoire(rierdan) by 1.)
+---
+EVENT rp_rep3 once when e3Done(rierdan) and not e3Grave(rierdan) and not e3Bellerophon(rierdan) and not e3TurnedAway(rierdan) and not e3Misdelivered(rierdan) and not e3Dismissed(rierdan) and not e3Held(rierdan)
+(Increase repertoire(rierdan) by 1.)
+---
+EVENT rp_rep4 once when e4Done(rierdan) and (e4Acted(rierdan) or e4Left(rierdan))
+(Increase repertoire(rierdan) by 1.)
+---
+// What the road did for the company is Act V's own: repertoire raises standingR there (+1 at two plays, +1 at four), and that
+// is the only chaos slack the tour buys. This file adds nothing to it. Two things of the road are read on the night, though:
+// Swale who was kind to the Prince's speech blurts more gently (the blurt costs a point less), and the name paid in the wood
+// is missing from the Chamberlain's roll.
+EVENT rp_loom_fan when holdingCommand(rierdan) and e4LoomFree(rierdan) and not loomFan(rierdan)
+(Assert loomFan(rierdan).) (Increase standingR(rierdan) by 1.)
+---
+SITUATION rp-loom-fan-told at lant_stage
+[when loomFan(rierdan)] *In the second tier a large happy man in a wool mantle laughs half a beat before the joke and everyone else takes the cue from him. The scene recovers. He is the weaver from Hollin; he said he had always wanted to see how it was done.*
+---
+EVENT rp_pyramus_brave once when holdingCommand(rierdan) and pyramusPlayed(rierdan)
+(Decrease chaos(rierdan) by 1 or to nothing.)
+---
+EVENT rp_swale_soft when swaleBlurted(rierdan) and swaleHand(party) and not swaleSoftened(rierdan)
+(Assert swaleSoftened(rierdan).) (Decrease chaos(rierdan) by 1 or to nothing.)
+---
+SITUATION rp-swale-soft-told at lant_stage
+[when swaleSoftened(rierdan)] *Swale's cry in the third row ends, this time, in a sort of apology to the Prince of Harrowmere, whom nobody present has met. It costs the house a laugh and not the scene.*
+---
+EVENT rp_name_roll when holdingCommand(rierdan) and e4Price(rierdan) and not nameRoll(rierdan) and at(party, lant_stage)
+*The Chamberlain's clerk reads out the company's names for the King's book. He reads yours, and then reads it again, and looks up, blank.*
+KING. Is there, (beat) a name that goes there?
+*There is a pause that the King notices.*
+(Assert nameRoll(rierdan).) (Increase chaos(rierdan) by 1.)

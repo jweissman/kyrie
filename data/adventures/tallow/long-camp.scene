@@ -1,0 +1,18 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SITUATION lc-gnoll-shelter-scene at lc_gnoll_shelter
+*A low shelter of shields stands behind a bank of broken spears. Someone has swept the floor and put a pot on a stone.*
+---
+PERSON lc_gnoll_guide: Rill at the shield shelter, at lc_gnoll_shelter
+Role "a gnoll in a patched soldier's coat". Ancestry gnoll. Calling warrior. Level 3. Peaceable. Pronouns she.
+*A tall woman with a spotted coat sits by the empty pot. She lifts a spear across her knees, but does not stand.*
+RILL (CONT'D). If you are looking for a dry place, there is room on that side.
+---
+SCENE lc-gnoll-question with lc_gnoll_guide
+> [id lc_gnoll_question] [once] [unless you know lc_gnoll_story] Ask Rill why she stays by the field
+RILL (CONT'D). My sister Tavi went away with a company that wore the blue cord. I found her coat here, and once I saw her face on one of them. I cannot tell you whether it was her. The next time I looked it was another face.
+*She turns the pot over.*
+RILL. I have waited too long to find out on an empty stomach.
+(learn lc_gnoll_story)

@@ -1,0 +1,102 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SCENE lc-crew-work with lc_crew
+> [id lc_crew_work] [once] [when lcCrewArrived(party) and able(lc_crew)] Ask the road crew what they can repair
+MERREN'S (says the mason). We can clear the western fall, (beat) if you show us the old portal. When it is clear, the way goes through. There may still be a gate farther in.
+(learn lc_road_offer)
+---
+SITUATION lc-send-crew
+> [id lc_send_crew] [if you know lc_road_offer] [unless lcCrewSent] [if buried_portal is buried] [when at(lc_crew, site) and able(lc_crew)] Send Merren's crew to clear the western portal
+*The masons load their shovels and take the west road. They reckon two hours to the portal and three more to clear its face, if no one stops them.*
+(10 minutes) (lcCrewSent) (Retract at(lc_crew, taproom).) (Set lcCrewDue(actor) to watch(clock) + 12.)
+---
+EVENT lc_crew_reaches_portal when lcCrewSent(party) and able(lc_crew) and not lcCrewAtPortal(party) and watch(clock) >= lcCrewDue(party)
+(lcCrewAtPortal) (lc_crew to calx_portal) (Set lcWorkDue(party) to watch(clock) + 18.)
+---
+EVENT lc_crew_clears_portal when lcCrewAtPortal(party) and not lcPortalCleared(party) and at(lc_crew, calx_portal) and able(lc_crew) and state(buried_portal, buried) and watch(clock) >= lcWorkDue(party) and not lcWorkPaused(party) and (not at(lc_vanguard, calx_portal) or not able(lc_vanguard)) and (not at(lc_convoy, calx_portal) or not able(lc_convoy))
+(buried_portal is dug) (lcPortalCleared) (lcClearedByCrew)
+---
+EVENT lc_work_interrupted when lcCrewAtPortal(party) and not lcPortalCleared(party) and at(lc_crew, calx_portal) and able(lc_crew) and not lcWorkPaused(party) and ((at(lc_vanguard, calx_portal) and able(lc_vanguard)) or (at(lc_convoy, calx_portal) and able(lc_convoy)))
+(lcWorkPaused)
+---
+EVENT lc_work_resumes when lcWorkPaused(party) and not lcPortalCleared(party) and at(lc_crew, calx_portal) and able(lc_crew) and (not at(lc_vanguard, calx_portal) or not able(lc_vanguard)) and (not at(lc_convoy, calx_portal) or not able(lc_convoy))
+(no longer lcWorkPaused) (Set lcWorkDue(party) to watch(clock) + 18.)
+---
+EVENT lc_portal_already_clear when lcCrewAtPortal(party) and not lcPortalCleared(party) and at(lc_crew, calx_portal) and able(lc_crew) and state(buried_portal, dug)
+(lcPortalCleared)
+---
+SITUATION lc-working at calx_portal
+[id lc_working] [if lcCrewAtPortal] [if lc_crew is at calx_portal] [unless lcPortalCleared] [when able(lc_crew) and (not at(lc_vanguard, calx_portal) or not able(lc_vanguard)) and (not at(lc_convoy, calx_portal) or not able(lc_convoy))] *Merren's masons are shifting the scree, one shovel at a time.*
+[id lc_work_stopped] [if lcCrewAtPortal] [if lc_crew is at calx_portal] [unless lcPortalCleared] [when able(lc_crew) and ((at(lc_vanguard, calx_portal) and able(lc_vanguard)) or (at(lc_convoy, calx_portal) and able(lc_convoy)))] *The masons have put their shovels down. Armed men are standing between them and the portal.*
+[id lc_work_finished] [if lcClearedByCrew] *The masons have cleared the fall from the portal. The old gate farther in is another matter.*
+[id lc_work_already] [if lcPortalCleared] [unless lcClearedByCrew] *The fall was cleared before the masons finished. The old gate farther in is another matter.*
+---
+SCENE lc-rival-meal with lc_rival
+> [id lc_rival_meal] [once] [when lcRivalHelp(party) and lcRaidArrived(party) and quantity(lc_rival, rations) >= 1 and not lcRivalReturned(party)] Accept Linnet's food for the next descent
+LINNET (Linnet says). My brother ate. There is enough for you to take some back.
+*She wraps the food in cloth.*
+LINNET. Do not mistake it for a promise about what we find below.
+(Decrease quantity(lc_rival, rations) by 1.) (Increase quantity(actor, rations) by 1.) (lcRivalReturned)
+---
+SITUATION lc-rival-returned at garden
+[if lcRivalReturned] *Linnet is taking bent nails from a board. She has left a place beside her on the wall.*
+---
+PERSON lc_vanguard: the Ferryman's road guard, nowhere
+Role "three armed men with spades sent to hold the western portal". Ancestry human. Calling warrior. Level 3.
+Numbers 3. Temperament territorial. Lair calx_portal.
+WARNS:
+*Three men stand at the exposed end of the old road, with shields and short spears. One has a strip of the Ferryman's blue cloth around his arm.*
+COMES:
+*The men come forward together, keeping the portal behind them.*
+---
+SCENE lc-tell-road with lc_ferryman
+> [id lc_tell_road] [once] [when lcTermsHeard(party) and been(party, calx_way) and not lcRoadTold(party)] Tell the Ferryman the road runs through the hill
+*'So it does come out west,' he says. 'My men can hold that end. If Merren's crew is there they will have to stop work or leave.' He marks the road on his drawing.*
+(lcRoadTold) (Set lcVanguardDue(actor) to watch(clock) + 36.)
+---
+EVENT lc_send_vanguard when lcRoadTold(party) and able(lc_vanguard) and not lcVanguardArrived(party) and not lcTruce(party) and watch(clock) >= lcVanguardDue(party)
+(lcVanguardArrived) (lc_vanguard to calx_portal) (Decrease quantity(lc_vanguard, rations) by 1.) (Set lcGuardDue(party) to watch(clock) + 144.)
+---
+EVENT lc_foe_digs when lcVanguardArrived(party) and at(lc_vanguard, calx_portal) and able(lc_vanguard) and state(buried_portal, buried) and not lcFoeDigging(party) and not lcFoeDug(party)
+(lcFoeDigging) (Set lcFoeDigDue(party) to watch(clock) + 36.)
+---
+EVENT lc_foe_opens when lcFoeDigging(party) and at(lc_vanguard, calx_portal) and able(lc_vanguard) and state(buried_portal, buried) and watch(clock) >= lcFoeDigDue(party)
+(buried_portal is dug) (lcFoeDug) (no longer lcFoeDigging)
+---
+EVENT lc_foe_dig_stops when lcFoeDigging(party) and (not at(lc_vanguard, calx_portal) or not able(lc_vanguard) or not state(buried_portal, buried))
+(no longer lcFoeDigging)
+---
+EVENT lc_foe_enters when lcVanguardArrived(party) and at(lc_vanguard, calx_portal) and able(lc_vanguard) and state(portal_inside, cleared) and not lcFoeEntering(party) and not lcFoeInRoad(party)
+(lcFoeEntering) (Set lcFoeEnterDue(party) to watch(clock) + 6.)
+---
+EVENT lc_foe_in_road when lcFoeEntering(party) and at(lc_vanguard, calx_portal) and able(lc_vanguard) and state(portal_inside, cleared) and watch(clock) >= lcFoeEnterDue(party)
+(Retract at(lc_vanguard, calx_portal).) (lc_vanguard to calx_way) (no longer lcFoeEntering) (lcFoeInRoad)
+---
+EVENT lc_foe_entry_stops when lcFoeEntering(party) and (not at(lc_vanguard, calx_portal) or not able(lc_vanguard) or not state(portal_inside, cleared))
+(no longer lcFoeEntering)
+---
+EVENT lc_foe_advances when lcFoeInRoad(party) and at(lc_vanguard, calx_way) and able(lc_vanguard) and state(calx_gate, raised) and not lcFoeAdvancing(party) and not lcFoeThrough(party)
+(lcFoeAdvancing) (Set lcFoeAdvanceDue(party) to watch(clock) + 6.)
+---
+EVENT lc_foe_through when lcFoeAdvancing(party) and at(lc_vanguard, calx_way) and able(lc_vanguard) and state(calx_gate, raised) and watch(clock) >= lcFoeAdvanceDue(party)
+(Retract at(lc_vanguard, calx_way).) (lc_vanguard to gate_house) (no longer lcFoeAdvancing) (lcFoeThrough)
+---
+EVENT lc_foe_stopped when lcFoeAdvancing(party) and (not state(calx_gate, raised) or not at(lc_vanguard, calx_way) or not able(lc_vanguard))
+(no longer lcFoeAdvancing)
+---
+SITUATION lc-vanguard-sign at west_end
+[if lcVanguardArrived] [when able(lc_vanguard)] *Fresh bootprints turn off the west road toward the buried portal. There are several sets.*
+---
+SITUATION lc-digging at calx_portal
+[if lcFoeDigging] [if lc_vanguard is at calx_portal] *The Ferryman's men are working at the fall with their spades.*
+---
+SITUATION lc-road-guard at gate_house
+[if lcFoeInRoad] [if lc_vanguard is at calx_way] [when able(lc_vanguard)] [as sound] *Boots on the old road, west of the gate. There is more than one pair.*
+---
+EVENT lc_close_gate_finished when lcGateClosing(party) and at(party, gate_house) and able(party) and state(calx_gate, raised) and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)) and watch(clock) >= lcGateCloseDue(party)
+(no longer lcGateClosing) (calx_gate is freed)
+---
+EVENT lc_close_gate_interrupted when lcGateClosing(party) and (not at(party, gate_house) or not able(party) or not state(calx_gate, raised) or (at(lc_vanguard, gate_house) and able(lc_vanguard)))
+(no longer lcGateClosing)

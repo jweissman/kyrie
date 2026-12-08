@@ -1,11 +1,27 @@
 {
   "version": 1,
-  "source": "long-link.kyr",
-  "rules": ["world"],
-  "imports": ["here", "there", "party", "broken"],
+  "source": [
+    "long-link.kyr",
+    "long-link.scene"
+  ],
+  "rules": [
+    "world"
+  ],
+  "imports": [
+    "here",
+    "there",
+    "party",
+    "broken"
+  ],
   "roles": {
-    "here": { "type": "place" },
-    "there": { "type": "place" },
-    "party": { "type": "group" }
+    "here": {
+      "type": "place"
+    },
+    "there": {
+      "type": "place"
+    },
+    "party": {
+      "type": "group"
+    }
   }
 }

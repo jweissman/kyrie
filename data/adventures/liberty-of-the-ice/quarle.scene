@@ -1,0 +1,92 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── The Perpetual Frost Company ───────────────────────────────────────────────────────────────────────────────────
+// Mr. Ambrose Quarle, natural philosopher, sincerely believes the Lisk can be kept frozen for ever by his patent
+// freezing salts, and is selling shares at five coin in a Company to do it. He is not a fraud: salt on ice will
+// freeze a tub of water solid in an hour. A tub is not a river. Half the Wool Exchange has bought, and Harker
+// heavily, on credit, against the price of fleece.
+PERSON quarle: Mr. Ambrose Quarle, at freezeland_low
+Role "a natural philosopher in a scorched coat, with a tub". Ancestry human. Calling mage. Level 2. Peaceable.
+Pronouns he. Manner cheerful.
+AMBROSE (CONT'D). Sir! Madam! Friend! Observe!
+*Mr. Quarle seizes your sleeve and points into his tub.*
+AMBROSE. Water. Common Lisk water, from the hole by the bridge. And in an hour, by my patent salts, ice. Ice! In a tub! On ice!
+*He beams.*
+AMBROSE. Imagine it on a river.
+AGAIN:
+*'Ah! Observe!' says Mr. Quarle, and points into his tub.*
+---
+EVENT quarle_day when hour(clock) >= 9 and hour(clock) < 16 and not iceGone() and not quarleRuined(quarle) and not at(quarle, freezeland_low)
+(quarle to freezeland_low)
+---
+EVENT quarle_exchange when hour(clock) >= 16 and hour(clock) < 19 and not quarleRuined(quarle) and not at(quarle, exchange_floor)
+(quarle to exchange_floor)
+---
+EVENT quarle_night when (hour(clock) >= 19 or hour(clock) < 9) and not at(quarle, calf_taproom)
+(quarle to calf_taproom)
+---
+SITUATION tub-scene at freezeland_low
+[id tub_scene] [if quarle is at freezeland_low] [when not quarleCream(quarle)] *By the printing booth a man in a scorched coat has set up a trestle and a wooden tub, and a board: THE PERPETUAL FROST COMPANY. SHARES FIVE COIN. THE RIVER KEPT FOR EVER. A small crowd watches the tub, in which, very slowly, as they watch, a skin of ice is forming on the water.*
+[id cream_scene] [if quarle is at freezeland_low] [when quarleCream(quarle)] *Mr. Quarle's tub has a new board: QUARLE'S FROST-CREAM, A PENNY. A queue of children reaches to the Frozen Lamb.*
+---
+SCENE quarle-salts with quarle
+> [id quarle_salts] [once] Ask Mr. Quarle how his salts work
+AMBROSE (CONT'D). Ah.
+*He lowers his voice, as to a fellow initiate.*
+AMBROSE. Common salt, and saltpetre, and a third thing, which is my secret, packed about a vessel on the ice. The cold is drawn out of the ice into the salt, and out of the water into the cold, and the water freezes.
+*He taps the tub.*
+AMBROSE. If a tub, why not a river? It is only a question of salt, and men, and capital. I need men to cut and pack the ice; nobody will cut ice in a frost. I need capital: hence the Company.
+*He beams.*
+AMBROSE. Half the Exchange is in. Master Harker has taken two hundred shares.
+(learn quarle_needs) (learn harker_shares)
+---
+SITUATION buy-share
+> [id buy_share] [unless shareBought] [when at(quarle, site) and not frostCrashed(lisk)] Buy a share in the Perpetual Frost Company, for five coin
+*Mr. Quarle signs your share with a flourish that goes off the edge of the paper.*
+AMBROSE. You will tell your grandchildren, (beat) that you were in at the beginning of the end of thaws.
+(2 minutes) (pay 5 gold) (Increase quantity(quarle, gold) by 5.) (shareBought) (Retract at(share, limbo).) (share to site)
+---
+// At the Exchange, in front of the factors: why a tub is not a river.
+SITUATION exchange-scene at exchange_floor
+[id exchange_scene] [when not visitedBefore(exchange_floor)] *The Wool Exchange: a hall of pillars and a floor marked out in chalk, and on the floor forty factors in fur collars buying and selling, very loudly, fleece that is still on sheep they have never seen, for delivery at a shearing that has not come, at a price that will be decided by a thaw nobody can name. Slates on the wall chalk the price of Swale grey, Fell white and the Perpetual Frost Company, which is rising.*
+[id exchange_again] [when visitedBefore(exchange_floor)] *The Wool Exchange: fur collars, chalk, the slates. The Perpetual Frost Company is still rising.*
+[id exchange_crashed] [when frostCrashed(lisk)] *On the slates of the Exchange the Perpetual Frost Company has been rubbed out and chalked in again lower four times, and then rubbed out. Factors stand about in groups not looking at each other.*
+---
+// Mr. Quarle, ruined or not, can be shown what his salts are good for.
+SITUATION quarle-ices
+> [id quarle_ices] [if you know quarle_needs] [when at(quarle, site) and not quarleCream(quarle) and (craft(actor, craft_trade) or craft(actor, craft_learning) or frostCrashed(lisk) or carries(actor, honey))] Tell Mr. Quarle that what his salts would freeze best is cream, with honey in it
+*He looks from you to the tub, and back, as a man looks from a creditor to a door. Then he goes to the Frozen Lamb and comes back with a jug of cream from Bel, and a spoon, and some honey, and packs the salts round a pewter pot, and turns it, and turns it, muttering. An hour later he gives you the first spoonful, in the cold, on the ice. It is the best thing you have ever eaten.*
+BEL (says Mr). It is not perpetual.
+*Quarle sadly, licking the spoon.*
+AMBROSE (CONT'D). It does not last at all.
+*He brightens.*
+AMBROSE. That is rather the point of it, I think.
+(time 1) (Assert quarleCream(quarle).) (Retract quarleRuined(quarle).)
+---
+EVENT quarle_ruined when frostCrashed(lisk) and not quarleCream(quarle) and not quarleRuined(quarle)
+(Assert quarleRuined(quarle).)
+---
+// Watermen set to cutting ice for him: work, which keeps the saws off the Reach.
+SITUATION quarle-men at freezeland_low
+[if quarle is at freezeland_low] [when quarleHasMen(quarle) and not quarleCream(quarle)] *Half a dozen young watermen are cutting blocks of ice out of the river by the printing booth with their great saws and packing them in straw for Mr. Quarle, singing, and getting paid for it.*
+---
+// What he says afterwards, and to whoever bought a share: he is sincere, and the page should let him go on being so.
+SCENE quarle-share-held with quarle
+> [id quarle_share_held] [once] [if shareBought] [when not quarleRuined(quarle) and not quarleCream(quarle)] Show Mr. Quarle your share
+*He takes the certificate in both hands and holds it away from his chest, as one holds a baby that is going to be sick.*
+AMBROSE (says Mr). Number four hundred and nine.
+*Quarle, with love.*
+AMBROSE. The sun on it was my wife's notion. She said a company should look as if it was expecting weather.
+*He gives it back with a small bow.*
+AMBROSE. You are a partner. You will be sent the minutes. There are no minutes. I shall write some.
+> [id quarle_ruined_talk] [once] [when quarleRuined(quarle)] Ask Mr. Quarle how he does
+*'Observe,' says Mr. Quarle, without conviction, and points into the tub. The skin of ice has formed, as it always does, in an hour, and it is as perfect as the day he began. 'It is quite true, you know. All of it. A tub freezes.' He looks across the ice at the Exchange, and then back. 'Someone drew me a river on the floor with chalk and I could not find the error. I have been looking for it since. That is the worst of it. I cannot find it.'*
+> [id quarle_cream_talk] [once] [when quarleCream(quarle)] Ask Mr. Quarle how the frost-cream goes
+*He is packing salt round a pewter pot with his sleeves turned back, and does not stop.*
+AMBROSE (says Mr). Four hundred pennies by Tuesday.
+*Quarle,*
+AMBROSE. and every one of them a child who will remember that Pellam had ice at the right season.
+*He beams at the pot.*
+AMBROSE. I used to think of the river, you know. All of that water, all of that cold. Now I think of a boy with his tongue out. It is a smaller thing. It stays done.

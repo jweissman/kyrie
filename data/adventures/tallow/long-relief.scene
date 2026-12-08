@@ -1,0 +1,32 @@
+---
+cast: elland (Tib Elland)
+id: relief
+title: The road from Sallowfield
+---
+EVENT held_word_sets_out when befell(sallowfield_held) and not heldWordSent(party)
+(heldWordSent) (Set heldWordDue(party) to watch(clock) + 36.)
+---
+EVENT elland_sets_out when befell(sallowfield_burned) and able(elland) and at(elland, ?place) and not travelsWith(elland, party) and not reliefDeparted(party)
+(reliefDeparted) (Retract at(elland, ?place).) (Set reliefDue(party) to watch(clock) + 36.)
+---
+EVENT elland_arrives when reliefDeparted(party) and not reliefArrived(party) and able(elland) and watch(clock) >= reliefDue(party)
+(reliefArrived) (elland to swallet)
+---
+SCENE ask-elland with elland
+> [id ask_elland] [once] [when reliefArrived(party) and not reliefSent(party)] Ask Tib Elland what Sallowfield needs
+*'Food that can be carried,' Tib says. 'I can take two rations back on foot. They are counting what is left in the granary, but the green is gone.'*
+(learn relief_need)
+---
+SITUATION give-relief
+> [id give_relief] [if you know relief_need] [unless reliefSent] [when at(elland, site) and able(elland) and quantity(actor, rations) >= 2] Give Tib two rations for Sallowfield
+*Tib packs the food in his coat. 'Six hours, if the road stays clear.' He goes back the way he came.*
+(10 minutes) (Decrease quantity(actor, rations) by 2.) (Increase quantity(elland, rations) by 2.) (reliefSent) (elland leaves) (Set reliefReturnDue(actor) to watch(clock) + 36.)
+---
+EVENT elland_returns when reliefSent(party) and not reliefDelivered(party) and able(elland) and watch(clock) >= reliefReturnDue(party)
+(reliefDelivered) (elland to home)
+---
+SITUATION relief-on-green at swallet
+[if reliefArrived] [unless reliefSent] [if elland is at swallet] [when able(elland)] *Tib Elland has come from Sallowfield on foot. His coat smells of smoke.*
+---
+SITUATION relief-home at home
+[if reliefDelivered] [if elland is at home] [when able(elland)] *Tib has brought the rations back to Sallowfield. He sets them down beside the blackened well.*

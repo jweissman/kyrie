@@ -1,0 +1,6 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+EVENT word_old when verdictRead(pentrice) and not stale(word)
+(Assert stale(word).)

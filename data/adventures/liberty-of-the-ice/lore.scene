@@ -1,0 +1,15 @@
+---
+id: pellam
+title: The Liberty of the Ice
+description: Links outward from Pellam: the almanack woman, who came for the Frost Fair and went on south with a card printed on the ice.
+---
+SCENE lore-noll-cattermole with noll
+> [id lore_noll_cattermole] [once] Ask Noll Brisket about the woman with the six calendars
+NOLL (CONT'D). The almanack woman!
+*Noll does not stop the press, but he slows it, which for Noll is respect.*
+NOLL. Mrs Cattermole. She wanted a card with a name on it, and it was not hers, and not a sweetheart's. A ferryman, she said, at the Wray, who has hummed one tune on his stage for forty years and does not know where he had it.
+*He wipes the type with his thumb.*
+NOLL. I did it with a picture of a boat. She paid with a calendar. It has the moon right. It says the ice goes out on the fourth morning.
+*He looks at the sky, and at the calendar pinned inside his canvas.*
+NOLL. It is the only thing anyone has told me this week that I have not been sold.
+(learn lore_cattermole_ice)

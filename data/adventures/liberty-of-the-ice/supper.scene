@@ -1,0 +1,75 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+SCENE harker-terms with harker
+> [id harker_terms] [once] [unless termsHeard] [when squireBelieved(harker)] Talk terms for the Hawsfold flock with Master Harker
+MASTER (CONT'D). Sixty coin for the two hundred, at the shearing, at the fold, by the head.
+*He says it as if he were saying grace.*
+MASTER. Thirty in hand when we shake, on the ice, under the Glove, as the custom is. Thirty at the Landing, when it is landed before the Reeve, hand to hand.
+*He smiles at you down the table.*
+MASTER. I always have my bargains landed. A gentleman like yourself will understand. One cannot be too careful, on the ice.
+(termsHeard) (learn harker_terms_known)
+// The long con: the Squire needs shepherds for the fold, and Harker has a bondhouse full.
+> [id harker_shepherds] [once] [if termsHeard] [unless indenturesOffered] [when (knows(actor, tansy_hired) or knows(actor, hired_sold))] Tell Master Harker that Hawsfold wants hands, and the Squire would take some of his hired against the price
+*He puts down the carving knife.*
+MASTER (he says) (softly, as if it were the name of a woman). Indentures. Landed, a year's service, good in any court.
+*He thinks, behind his eyes, very fast: Gallowmoor pays eight a head, and the thaw will come, and the hay is dear, and here is a squire.*
+MASTER (he says). I have twenty in the bondhouse. Strong. I could let the Squire have the whole bondhouse against the flock, and not a coin passed, if the Squire liked. They would be landed to you at the Landing with the flock to me.
+*He picks up the knife again.*
+MASTER. A Christian arrangement. The fells want hands.
+(indenturesOffered)
+---
+// Short of coin after the Exchange, he offers it himself.
+EVENT harker_short_offers when harkerShort(harker) and termsHeard(party) and together(party, harker) and not indenturesOffered(party) and squireBelieved(harker)
+*'I must be frank with you,' says Master Harker, which he has never been with anyone. 'Quarle's business has tied up my coin. But I am rich in hands. I have twenty indentures in the bondhouse, landed at the Landing, good in any court; the Squire might take them against the flock, and Hawsfold have shepherds for a year.'*
+(indenturesOffered)
+---
+EVENT stock_returns when showingStock(harker) and (hour(clock) >= 22 or hour(clock) < 6) and (at(party, bond_floor) or at(party, bond_loft)) and not inBondhouse(party)
+*'Late,' says Master Harker, 'late,' and walks you back out onto Hay Wharf, and Kemble locks the door behind you.*
+(party to hay_wharf)
+---
+EVENT stock_ends when showingStock(harker) and (hour(clock) >= 22 or hour(clock) < 6)
+(Retract showingStock(harker).) (bond_lock is locked) (harker to limbo)
+---
+// Ursel, not trusted or lied to, takes the money and goes.
+EVENT ursel_takes when earnestTaken(party) and travelsWith(ursel, party) and (liedToUrsel(party) or urselTrust(ursel) < 1) and not urselTook(party)
+*At the Glove Post, in the crush after the handshake, someone knocks into you and says 'Beg pardon, my love,' and when you put your hand to your purse it is lighter by thirty coin, and Ursel Cobb is not beside you, or anywhere. Pinned inside your coat, where the purse was, is a twist of paper: NEVER SHOOK ON IT. — U.C.*
+(urselTook) (Decrease quantity(party, gold) by 30.) (Retract travelsWith(ursel, party).) (Assert urselGone(ursel).) (ursel to limbo)
+---
+// With the bargain shaken and not landed, Harker means to have the Squire at the Landing: one of his wharf men sits at
+// the North Bar from the handshake on, and at one on the last day his men look for the Squire everywhere in Pellam
+// but the Clink.
+PERSON bar_man: one of Harker's wharf men, at limbo
+Role "set by Harker to watch the road out from the North Bar". Ancestry human. Peaceable. Pronouns he.
+Manner grim.
+*The wharf man touches his cap to you.*
+ONE (he says) (and does not get off his keg). Squire.
+---
+EVENT bar_watched when flockShook(party) and not landed(flock_bargain) and not iceGone() and not landingDone(lisk) and not at(bar_man, north_bar)
+(bar_man to north_bar)
+---
+EVENT bar_unwatched when (iceGone() or landingDone(lisk)) and not at(bar_man, limbo)
+(bar_man to limbo)
+---
+SITUATION bar-man-scene at north_bar
+[if bar_man is at north_bar] *One of Harker's wharf men sits on a keg under the North Bar with his hands in his armpits, watching the road out of Pellam, the way a cat watches a hole.*
+---
+THING bar_watch: Harker's man at the North Bar, on north_way is scenery
+CLEAR. The North Road goes up out of Pellam into the snow.
+WATCHED (blocking). One of Harker's wharf men sits on a keg in the middle of the North Bar's gateway with his cudgel across his knees. 'Squire,' he says, touching his cap. 'Master Harker's compliments. He'd take it unkindly if the Squire went up the fells before the Landing.'
+---
+EVENT bar_watch_on when at(bar_man, north_bar) and state(bar_watch, clear)
+(bar_watch is watched)
+---
+EVENT bar_watch_off when not at(bar_man, north_bar) and state(bar_watch, watched)
+(bar_watch is clear)
+---
+EVENT squire_fetched_landing when squireFetched(party) and landingAt(lisk) and not at(party, freezeland) and not at(party, clink_yard) and inPellam()
+(party to freezeland)
+---
+EVENT squire_sought when thirdDay() and hour(clock) >= 13 and flockShook(party) and not landed(flock_bargain) and inPellam() and not at(party, clink_yard) and not squireFetched(party) and not landingDone(lisk)
+*Two of Harker's wharf men find you.*
+ONE (touching his cap). The Squire of Hawsfold. Master Harker's compliments, and he'll see you at the Landing.
+*They do not go away.*
+(squireFetched)

@@ -1,0 +1,590 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+// ── Corin Fallow, manager of the Lord Mayor's Servants ──────────────────────────────────────────────────────────
+// He has held the Patent eleven years. He thinks Gosse's kind of theatre is over, says so kindly, and acts on it:
+// a pension for Gosse and a place for Dorcas on the first morning; the heckler on the third; the watermen at dusk on
+// the third, to strike on the fourth; and the Office, if a pirated copy of an unlicensed play comes his way.
+PERSON fallow: Corin Fallow, at mayors_hall
+Role "who manages the Lord Mayor's Servants". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*Corin Fallow is a handsome grey-haired man in a beautiful plain coat, with the easy manner of somebody whose rent has always been paid.*
+CORIN (not unkindly). You're with Gosse. Sit down. I'm very fond of Absalom. Everyone is. That's the trouble.
+---
+EVENT fallow_comes when tday(pentrice) >= 1 and hour(clock) >= 10 and not fallowVisited(fallow) and not pensionTaken(gosse)
+(Assert fallowVisited(fallow).) (Assert fallowOffered(gosse).) (Assert fallowOffered(dorcas).)
+---
+SCENE fallow-trial with fallow
+> [id fallow_trial] [once] [when not royalCall(pentrice)] Ask Fallow about the Trial
+FALLOW. The Siege of Arle, (beat) on the second night. You've seen it. Everyone has; it's eleven years old. It is handsome, it is safe, it is licensed to the last comma, and the Guildhall and the Close vote for it every year because it is what a city's play should be.
+*He shrugs.*
+CORIN. I don't pretend it's art. It's a roof. My people have had a roof since the Siege. Absalom's have had the sky.
+> [id fallow_gosse] [once] [when not royalCall(pentrice)] Ask Fallow about Gosse
+FALLOW. He was the best fool I ever saw. Forty years ago. I was in the pit the night of the riot, a prentice of sixteen, and I'd have followed him into the river.
+*He turns his hat in his hands.*
+CORIN. He's sixty-three, and deaf, and his company sleeps on straw, and his leading lady is forty-eight playing girls of nineteen. Somebody has to tell him it's over, and nobody will, because everybody loves him.
+*He looks at you.*
+CORIN. I offered him thirty crowns a year to stop. It's the kindest thing anyone will ever do for him, and he'll hate me for it.
+// Fallow on his own campaign, once there is something of it to put to him.
+> [id fallow_campaign] [once] [when not royalCall(pentrice) and (garlickHired(garlick) or watermenPaid(ferriby) or informed(fallow) or dorcasGone(dorcas))] Ask Fallow what he thinks he is doing to Gosse's Company
+*Fallow does not pretend not to understand.*
+CORIN. Winning. I have won eleven Trials, and not one of them by luck. A heckler is a cost of business; so is a boatman; so is a wardrobe-mistress.
+*He looks at you quite kindly.*
+CORIN. Absalom would do the same, if he had ever had a shilling at the right moment. He never has. That is the whole difference between us, and it is the only one he will not forgive.
+*He opens the door for you.*
+CORIN. Come and see the Siege. It is very good. It is always very good.
+---
+SITUATION watch-fallow with fallow
+> [id watch_fallow] [unless you know fallow_wardrobe] [unless triedWatch] [when fallowOffered(dorcas)] Watch Fallow's face while he talks of what he has offered Dorcas Quaile
+*'A place,' says Fallow, 'in the Servants,' and his eyes go, for half a second, to the wardrobe-room door at the side of the hall, where a pile of unsewn costumes is spilling off a chair. You remember that no woman may speak on a licensed stage within the walls. Corin Fallow is not offering Dorcas Quaile a part. He is offering her a needle.*
+(check insight fair) (2 minutes) (learn fallow_wardrobe)
+OTHERWISE:
+*'A place,' says Fallow, 'in the Servants,' and smiles, and you cannot read him at all.*
+(triedWatch)
+---
+EVENT bear_out when tday(pentrice) >= 1 and hour(clock) >= 14 and at(the_bear, moon_yard) and not fed(the_bear) and not bearLoose(the_bear) and not bearHome(the_bear)
+(Retract at(the_bear, moon_yard).) (the_bear to gullet) (Assert bearLoose(the_bear).)
+---
+// Whoever is in the Gullet when she gets there sees it for themselves.
+EVENT bear_out_seen when bearLoose(the_bear) and at(the_bear, gullet) and at(party, gullet) and not spread(bear_loose_known)
+(Assert spread(bear_loose_known).)
+---
+EVENT bear_out_told when bearLoose(the_bear) and at(the_bear, gullet) and not spread(bear_loose_known) and inCity() and not at(party, gullet)
+*The Moon's pot-boy comes running, scarlet, shouting before he has got his breath: 'Patience is out! She's in the Gullet, at the honey! The fishwives have got knives and a man from the bear-garden's coming!'*
+(Assert spread(bear_loose_known).)
+---
+SITUATION bear-in-gullet at gullet
+[if the_bear is at gullet] [when not following(the_bear, party)] *In the middle of the Gullet, sitting on her haunches with her nose in Ma Tolly's honey-pots and bees all over her face, is Patience. The fishwives stand round her at a distance with gutting knives, shouting. Patience is ignoring them, with a honey-pot on one paw, like a woman at a funeral who has found the cake.*
+---
+SITUATION honey-bear
+> [id honey_bear] [when at(the_bear, site) and quantity(actor, honey) >= 1 and not following(the_bear, actor) and not bearTaken(the_bear) and bearLoose(the_bear) and not bearHome(the_bear)] Hold out a pot of honey to Patience, and walk backward toward home
+*Patience lifts her head out of Ma Tolly's pots and looks at the honey in your hand with the deepest interest. You walk backward. She comes, on all fours, with the patience of her name, and the fishwives part for her like water.*
+(1 minutes) (Decrease quantity(actor, honey) by 1.) (Assert acceptsEscort(the_bear, actor).) (Assert following(the_bear, actor).) (Assert fed(the_bear).)
+> [id calm_bear] [unless triedBear] [when at(the_bear, site) and not following(the_bear, actor) and not bearTaken(the_bear) and bearLoose(the_bear) and not bearHome(the_bear)] Talk low to Patience, get a hand on her collar, and lead her
+*You go up to her slowly from the side, talking the whole time, nonsense, the kind of thing you say to a horse, and she lets you put your hand on her collar, and leans her great warm head against your hip as if to say she had been waiting for someone sensible. She comes.*
+(check woodcraft fair) (2 minutes) (Assert acceptsEscort(the_bear, actor).) (Assert following(the_bear, actor).)
+OTHERWISE:
+*Patience looks at your hand on her collar, and then at you, and sits down harder, and goes on eating honey.*
+(triedBear)
+---
+SCENE pudding-bear with pudding
+> [id pudding_bear] [once] [if the_bear is at gullet] [when bearLoose(the_bear) and not following(the_bear, party)] Tell Pudding that Patience is loose in the Gullet
+*Pudding is up and running before you have finished, and you hear him down the stair:*
+JEM. Fishwives! Do not touch that duchess!
+(Assert puddingFetches(the_bear).) (Set fetchAt(the_bear) to watch(clock).)
+---
+// He runs down, and leads her home, in the one moment: whoever is in the Gullet sees him come and go.
+EVENT pudding_leads when puddingFetches(the_bear) and at(pudding, ?q) and at(the_bear, gullet) and watch(clock) >= fetchAt(the_bear) + 1
+(Retract at(the_bear, gullet).) (the_bear to moon_yard) (Retract at(pudding, ?q).) (pudding to moon_loft) (Retract puddingFetches(the_bear).) (Assert bearHome(the_bear).) (Assert puddingLed(the_bear).)
+---
+EVENT bear_home when at(the_bear, moon_yard) and bearLoose(the_bear) and not bearHome(the_bear)
+(Assert bearHome(the_bear).)
+---
+EVENT bear_settled when bearHome(the_bear) and following(the_bear, ?c) and at(the_bear, moon_yard)
+(Retract following(the_bear, ?c).)
+---
+EVENT bear_stays when at(the_bear, moon_yard) and acceptsEscort(the_bear, ?c) and not following(the_bear, ?c)
+(Retract acceptsEscort(the_bear, ?c).)
+---
+PERSON bowle: Simeon Bowle, at bear_pen
+Role "the bear-ward of the Soke". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he.
+Manner grim.
+*Simeon Bowle is a short broad man with a leather apron and scarred forearms and a face that has been bitten by something. Behind him, in the pens, the mastiffs go mad at the sight of you.*
+---
+EVENT bowle_comes when bearLoose(the_bear) and at(the_bear, gullet) and not following(the_bear, party) and not puddingFetches(the_bear) and tday(pentrice) >= 1 and hour(clock) >= 15 and not bearTaken(the_bear)
+(Retract at(the_bear, gullet).) (the_bear to bear_pen) (Assert bearTaken(the_bear).)
+---
+EVENT bowle_comes_told when bearTaken(the_bear) and not spread(bear_taken_known) and inCity()
+*Word comes up from the Gullet: Simeon Bowle the bear-ward came over from the Soke with two men and a chain, and took Gosse's bear across the river to the bear-garden, and says she is his now by the Liberty's law of strays.*
+(Assert spread(bear_taken_known).)
+---
+THING bear_pen_gate: the bear's pen, at bear_pen
+PENNED. In a pen at the end, apart from the dogs, an old brown bear lies with her chin on her paws. The pen has a padlock on it.
+OPEN. The bear's pen at the end of the bear-garden stands open and empty.
+Change pick "Pick the padlock on Patience's pen" from penned to open needing lockwork.
+---
+SITUATION bear-pen-patience at bear_pen
+[if the_bear is at bear_pen] [if bear_pen_gate is penned] *Patience, in the end pen, has heard your voice, and is standing up on her hind legs with her paws on the bars.*
+---
+EVENT pen_opened when state(bear_pen_gate, open) and at(the_bear, bear_pen) and not following(the_bear, party)
+(Assert acceptsEscort(the_bear, party).) (Assert following(the_bear, party).) (Retract bearTaken(the_bear).)
+---
+SCENE bowle-bear with bowle
+> [id bowle_bear] [once] [if the_bear is at bear_pen] Ask Bowle about the bear
+*'Stray,' says Bowle. 'Found loose in the City, brought over the water, mine by the law of the Liberty.' He jerks his head at the dogs. 'She's too old to bait. Too old to be worth the dogs' time. I'll have her dance on Sundays.' He looks at the end pen. 'Twelve coin and she's yours again. I'm not a hard man. I've just got a lot of dogs.'*
+> [id bowle_past] [once] [if the_bear is at bear_pen] [when not bowleTold(bowle)] Ask Bowle where he learned to handle bears
+*Bowle is quiet a while.*
+SIMEON. On the road. With a company. I led a bear for Tom Fyfe's players thirty years back, before Fyfe drank himself into the Arle. Old she-bear called Maud.
+*He looks at the end pen, at Patience with her paws on the bars, and something in his bitten face changes.*
+PATIENCE (CONT'D). Maud had a cub, the last winter. Fyfe sold it to some players going west.
+*A long pause.*
+PATIENCE. Brown, with a white nick in her ear.
+*Patience has a white nick in her ear.*
+(Assert bowleTold(bowle).)
+---
+SITUATION ask-bowle with bowle
+> [id ask_bowle] [if the_bear is at bear_pen] [if bear_pen_gate is penned] [when bowleTold(bowle)] Ask Bowle to let Maud's cub go home, for Maud's sake
+*Bowle doesn't answer. He goes down to the end pen with his keys and unlocks it and stands back, and Patience comes out and puts her nose against his apron, and he puts his scarred hand on her head, just for a moment.*
+SIMEON (to her, not you). Go on, then. Go on home.
+(check persuasion easy) (2 minutes) (Assert bowleLet(bowle).) (bear_pen_gate is open)
+OTHERWISE:
+BOWLE. Maud's dead. Twelve coin.
+> [id buy_bear] [if the_bear is at bear_pen] [if bear_pen_gate is penned] Pay Bowle twelve coin for Patience
+*Bowle counts it twice and goes and unlocks the end pen without a word.*
+(2 minutes) (pay 12 gold) (Increase quantity(bowle, gold) by 12.) (Assert bowleLet(bowle).) (bear_pen_gate is open)
+---
+// Back at the Moon: given honey on the night, she will come on in the third act; otherwise she must be coaxed.
+SITUATION feed-bear
+> [id feed_bear] [when at(the_bear, site) and quantity(actor, honey) >= 1 and not fed(the_bear)] Give Patience a pot of honey
+*Patience takes the pot between her paws like a baby and empties it with her tongue, slowly, with her eyes shut.*
+(1 minutes) (Decrease quantity(actor, honey) by 1.) (Assert fed(the_bear).)
+---
+EVENT hunger_returns when fed(the_bear) and hour(clock) == 6
+(Retract fed(the_bear).)
+---
+PERSON tolly: Ma Tolly, at gullet
+Role "the honey-woman of the Gullet". Ancestry human. Peaceable. Pronouns she. Manner compassionate.
+Sells honey for 2 coin from 6.
+*Ma Tolly is a tiny brown old woman in a cloud of bees, which crawl over her hands and her cap and do not sting her.*
+MA. Honey, (beat) or wax, or advice. The advice is free and nobody takes it.
+---
+THING chimney: the fishmongers' hall chimney, at gullet
+SWARMED. At the far end of the Gullet the fishmongers' hall chimney is humming like an organ-pipe: a swarm of bees has gone into it, and a dozen fishwives are standing at its foot with a pan of sulphur and a tinderbox, arguing.
+SAVED. The fishmongers' hall chimney is quiet. Ma Tolly's new skep sits on her stall, humming.
+SMOKED. The fishmongers' hall chimney is quiet, and at its foot there is a heap of dead bees in the dust, and a pan of burned sulphur.
+---
+SCENE tolly-bees with tolly
+> [id tolly_bees] [once] [if chimney is swarmed] Ask Ma Tolly about the bees in the chimney
+*Ma Tolly's old face crumples. 'My best queen,' she says. 'She swarmed this morning off my stall and went straight up the fishmongers' chimney, and they say they'll burn sulphur under her at five tomorrow and kill the lot, for the Trial, because nobody will buy fish under a swarm.' Bees crawl over her knuckles. 'If somebody could get up to her with a skep. Or smoke her down kind, with wet straw, not sulphur. Or talk sense into the fishwives, which nobody has done in my lifetime.'*
+(Set sulphurDay(tolly) to tday(pentrice) + 1.)
+---
+EVENT swarm_at_dusk when fishwivesWait(pentrice) and state(chimney, swarmed) and hour(clock) >= 20
+(chimney is saved) (Increase quantity(tolly, honey) by 3.) (Assert tollyOwes(tolly).)
+---
+SCENE tolly-thanks with tolly
+> [id tolly_thanks] [once] [when tollyOwes(tolly)] Ask Ma Tolly whether the swarm came down
+MA TOLLY. At dusk, (beat) like a lamb, straight into the skep.
+*She pushes three pots of honey across the stall at you.*
+MA. Take them. Take them or I'll be offended.
+(Increase quantity(actor, honey) by 3.) (Decrease quantity(tolly, honey) by 3.)
+---
+EVENT sulphur when state(chimney, swarmed) and not fishwivesWait(pentrice) and sulphurDay(tolly) > 0 and tday(pentrice) >= sulphurDay(tolly) and hour(clock) >= 17
+(chimney is smoked)
+---
+SCENE tolly-weir with tolly
+> [id tolly_weir] [once] [when state(chimney, saved) or tollyOwes(tolly)] Ask Ma Tolly how the Gullet gets to the Soke when the watermen won't row
+*Ma Tolly looks round to see who is listening.*
+MA. The old weir. Below the Stairs. In the evening the mill-sluices shut and the stones come up, and you can walk it in half an hour if you go where the moss is and not where it isn't.
+*She taps her nose.*
+MA. The watermen don't like it known. My father walked it to court my mother.
+(learn weir_known) (gulletSent)
+---
+// ── The ostler's banns ──────────────────────────────────────────────────────────────────────────────────────────
+PERSON sukey: Sukey Rowe, at orde_area
+Role "a maid in the Orde house". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*A round freckled young woman with her sleeves rolled up is scouring a copper pan at the area pump, singing under her breath, and stops singing, and goes on scouring.*
+---
+SCENE merriman-heart with merriman
+> [id merriman_heart] [once] [when bookCome(pentrice)] Ask Merriman what's on his mind
+*Merriman goes very red and curries the horse in front of him much harder.*
+DICK. Sukey Rowe. That's a maid at the Orde house, on the Hill. I've walked her home from chapel every Sunday since the turn of the year and I've the words to ask her and I can't get them in the right order.
+*He stops currying.*
+DICK. You're with the players. You know words. Could you put mine in a line for me?
+(learn merriman_banns)
+---
+SITUATION write-speech with merriman
+> [id write_speech] [if you know merriman_banns] [unless triedSpeech] [when not speechWritten(merriman) and not gosseSpeech(merriman)] Write Merriman a speech to ask Sukey Rowe with
+*You ask him what he would say if he could, and he tells you, all of it, in the wrong order, and you write it down in the right one and leave out nothing but the horse. It is about a dozen lines. He reads it over with his lips moving, and then reads it again, and then looks at you with his eyes wet.*
+DICK (he says). That's it. That's what I meant. Tomorrow, then. After chapel-bell, at the area steps.
+(check lore fair) (time 3) (Assert speechWritten(merriman).)
+OTHERWISE:
+*You write him something lovely, and he reads it, and says politely that it is very fine, and that he doesn't know what half the words mean.*
+(triedSpeech)
+> [id coach_merriman] [if you know merriman_banns] [unless triedCoach] [when not speechWritten(merriman) and not gosseSpeech(merriman)] Make Merriman say it to you, in his own words, until he can say it to her
+*In the tack-room, with the door shut. He says it to you, and to the saddle on its peg, and to the mare, and to you again; and the twelfth time he doesn't look at the floor. 'Again,' you say, and he says it again, and it is very simple and quite good.*
+(check persuasion fair) (time 3) (Assert speechWritten(merriman).)
+OTHERWISE:
+*He gets as far as 'Sukey' every time and then says 'the weather's been close'.*
+(triedCoach)
+---
+SCENE gosse-wooing with gosse
+> [id gosse_wooing] [once] [if you know merriman_banns] [when not speechWritten(merriman) and not gosseSpeech(merriman)] Ask Gosse for a speech the ostler could ask his sweetheart with
+ABSALOM (CONT'D). A wooing speech!
+*Gosse is delighted.*
+ABSALOM. The Duke of Morrow, act two. Never fails.
+*He gives it to Merriman in the yard at the top of his voice, and Merriman learns it on the spot, all twenty lines of it. It is magnificent. It is, you realise about halfway through, the speech of a villain luring a novice out of a convent.*
+(Assert gosseSpeech(merriman).)
+---
+EVENT merriman_ready when (speechWritten(merriman) or gosseSpeech(merriman)) and askDay(merriman) == 0
+(Set askDay(merriman) to tday(pentrice) + 1.)
+---
+EVENT merriman_asks when askDay(merriman) > 0 and tday(pentrice) >= askDay(merriman) and hour(clock) >= 18 and hour(clock) < 21 and not sukeyAsked(sukey)
+(Assert sukeyAsked(sukey).) (Assert sukeyYes(sukey).)
+---
+SITUATION merriman-waits at moon_yard
+[if merriman is at moon_yard] [when askDay(merriman) > 0 and not sukeyAsked(sukey)] *Dick Merriman is currying the same horse over and over, with his lips moving.*
+---
+SCENE sukey-hood with sukey
+> [id sukey_hood] [once] [if you know hooded_lady] [unless you know sukey_carried] [when sukeyAsked(sukey)] Ask Sukey Rowe whether she owns an old brown hood
+*Sukey goes pink.*
+SUKEY. My old one. My lady borrowed it on Tuesday night. She said a woman in a good cloak in the Westgate after dark is a story, and a woman in a servant's hood is nobody.
+*She scours the pan very hard.*
+SUKEY. She came back without the parcel she went out with. I'm not to say. She's been different since, sort of lighter, and she sings in the bath now, which her father did.
+*She looks up.*
+SUKEY. You'll not say I said. Dick says you're kind.
+(learn sukey_carried)
+---
+SITUATION ask-sukey-hood with sukey
+> [id ask_sukey_hood] [if you know hooded_lady] [unless you know sukey_carried] [unless triedSukey] [when not sukeyAsked(sukey)] Ask Sukey, gently, who borrowed her old brown hood on Tuesday night
+*You do not ask her about her mistress; you ask her about the hood, and whether it came back, and she answers before she thinks.*
+SUKEY (she says) (and then stops scouring). My lady had it Tuesday night. She went out in it after dark with a parcel and came back without.
+*She looks up at the house.*
+SUKEY. I shouldn't have said.
+(check insight fair) (2 minutes) (learn sukey_carried)
+OTHERWISE:
+*Sukey looks at you, and at the house, and says she doesn't know anything about any hood, and goes inside.*
+(triedSukey)
+---
+// ── The ringers ─────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON bunces: Hezekiah and Walter Budge, at bell_loft
+Role "the minster's ringers, brothers, not speaking". Ancestry human. Peaceable. Pronouns they. Manner grim.
+*Two old men in shirt-sleeves, as alike as two bell-ropes, sit at opposite ends of the ringing chamber with their backs to each other.*
+HEZEKIAH (says one). Ask him.
+HEZEKIAH (says the other). Ask him.
+---
+THING tenor_rope: the tenor's rope, at bell_loft
+FRAYED. The tenor bell's rope, the thickest, hangs down through its hole frayed half through just above the woollen grip, as if something had picked at it.
+SPLICED. The tenor's rope hangs whole, with a long neat splice above the woollen grip.
+Change splice "Splice the tenor's rope" from frayed to spliced needing mending.
+---
+SCENE bunces-quarrel with bunces
+> [id bunces_quarrel] [once] [when not bellsMended(bunces)] Ask the Budges what the matter is
+HEZEKIAH. The Trial peal, (beat) which our father rang all his life, and his father, and the tenor rope's been cut on purpose so it can't be rung, and he did it.
+WALTER (says Walter). I did not. He did it, so he'd not have to ring it with me after what I said at Mother's.
+HEZEKIAH (says Hezekiah). What you said at Mother's, (beat) was unforgivable.
+WALTER (says Walter). It was true.
+*Neither of them will tell you what it was. The Trial peal is rung on the fourth night, at dusk, to call the City over to the last night of the Trial.*
+> [id bunces_jackdaws] [once] [if you know jackdaws] [when not bellsMended(bunces)] Show the Budges the jackdaws' nest in the bell-frame
+*They go up the ladder one after the other, the first time in a month they have been in the same square yard, and they come down again holding a handful of red-and-white wool between them. 'Jackdaws,' says Walter. 'Jackdaws,' says Hezekiah. They look at each other. 'I said she cooked like a jackdaw,' says Walter at last. 'At Mother's. I meant it kindly.' Hezekiah laughs, a short bark, like a bell cracking. 'We'll ring it,' he says. 'The Trial peal. The two of us, like Father.'*
+(Assert bellsMended(bunces).)
+---
+EVENT rope_needed when bellsMended(bunces) and state(tenor_rope, frayed) and tday(pentrice) >= 4
+(tenor_rope is spliced)
+---
+EVENT peal when bellsMended(bunces) and state(tenor_rope, spliced) and tday(pentrice) >= 4 and hour(clock) >= 18 and not pealRung(bunces)
+(Assert pealRung(bunces).)
+---
+EVENT peal_told when pealRung(bunces) and not spread(peal_known) and inCity()
+*At six the minster's bells begin, all eight, the Trial peal, over the roofs and the river, the tenor booming under the rest like a big man laughing: the call to the last night of the Trial. All over Pentrice people put down what they are doing and go toward the water.*
+(Assert spread(peal_known).)
+---
+// ── The Fountain of Concord ─────────────────────────────────────────────────────────────────────────────────────
+PERSON cundy: Wat Cundy, at guildhall_square
+Role "the City water-engineer's apprentice". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*Wat Cundy is a lanky boy in a leather apron, sitting on the rim of the dry Fountain eating an apple and glaring at the bronze river-gods as if they owed him money.*
+---
+SCENE cundy-fountain with cundy
+> [id cundy_fountain] [once] [when not fountainRuns(pentrice)] Ask Wat Cundy why the Fountain of Concord is dry
+CUNDY. Because it's not wanted wet. The water comes in from the Ise at the conduit house at the top of Hill Street, and there's two sluices, one for here and one for the Lord Mayor's garden, and the garden one's been up and this one down since the year it was built, which was the year the Lord Mayor's garden was dug.
+*He spits a pip.*
+WAT. Paid for three times. My master's paid to say the bore's silted. It's not silted. I've been down it.
+*He turns the apple.*
+WAT. He keeps the key on his watch-chain.
+(learn fountain_known)
+---
+SITUATION ask-key with cundy
+> [id ask_key] [if you know fountain_known] [unless you know key_lent] [unless triedKey] [when not fountainRuns(pentrice)] Ask Wat Cundy to get you his master's key
+*Cundy weighs the apple-core in his hand. Then he throws it in the dry basin.*
+WAT. He dines at the Guildhall every day and hangs his waistcoat on the chair. Come back in an hour.
+*In an hour there is a big iron key on the Fountain's rim beside him, and he is not looking at it.*
+(check persuasion fair) (time 6) (learn key_lent)
+OTHERWISE:
+CUNDY. Lose my place for you? I've only got the one.
+(triedKey)
+---
+THING sluices: the sluice wheels, at conduit_room
+GARDEN. Two iron wheels on two screws. The garden sluice is up, and the Fountain's is down, and rusted there.
+FOUNTAIN. Two iron wheels on two screws. The Fountain's sluice is up and roaring, and the garden's is down.
+---
+EVENT fountain_told when fountainRuns(pentrice) and not spread(fountain_running) and inCity()
+*From down in the City a noise goes up, first a shout and then a roar, and then children screaming in the way children scream when something wonderful has happened: the Fountain of Concord is running, for the first time since it was built.*
+(Assert spread(fountain_running).)
+---
+// ── Oswin Garlick, the heckler, and his daughter ────────────────────────────────────────────────────────────────
+PERSON garlick: Oswin Garlick, at gullet
+Role "a fishmonger, and the most famous heckler in Pentrice". Ancestry human. Peaceable. Pronouns he.
+Manner jovial.
+*Oswin Garlick is an enormous fishmonger with a voice like a foghorn and an eel in each hand. 'Players!' he roars, at the sight of you, so that the whole Gullet turns round. 'What are you giving us? Will it be any good? I'll tell you on the night!'*
+---
+PERSON meg: Meg Garlick, at gullet
+Role "the fishmonger's daughter". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*Meg Garlick, sixteen, gutting perch at her father's stall, has been listening to every word you say, and pretending not to, so hard that she has cut her thumb.*
+---
+SCENE garlick-heckle with garlick
+> [id garlick_heckle] [once] Ask Garlick about heckling
+OSWIN (says Garlick proudly). Twenty years. Every first night at the Wheel. I stand at the front of the yard and when they're bad I tell them, and when they're good I tell them, and either way the house hears me.
+*He grins.*
+OSWIN. Some companies pay me to stay home. Corin Fallow does, every year, half a crown, which is an insult, but I take it, because his Siege is worse than anything I could shout.
+> [id garlick_weir] [once] Ask Garlick how the Gullet gets to the Soke when the watermen won't row
+*'The weir,' says Garlick, at the top of his voice, and then, at the bottom of it, because two watermen have turned round: 'Below the Stairs. In the evening the stones come up. Half an hour, keep to the moss.' He winks. 'Don't tell the red caps I told you.'*
+(learn weir_known) (gulletSent)
+---
+SCENE meg-stage with meg
+> [id meg_stage] [once] Ask Meg Garlick what she would rather be doing
+MEG (all at once, as if it had been waiting behind her teeth). On the stage. With a real company. I can do all the voices. I do my father.
+*She does her father, and the stall next door falls about laughing.*
+MEG (she says). He won't hear of it. He says players are worse than eels.
+(learn meg_wants)
+---
+SITUATION pay-garlick with garlick
+> [id pay_garlick] [when not garlickHome(garlick) and not garlickOurs(garlick) and week()] Pay Garlick four coin to stay at home on Gosse's night
+*'Four!' roars Garlick. 'Better than Fallow's half-crown!' He pockets it. 'I'll stay home with my feet up and imagine it. I'll imagine it was very bad.'*
+(1 minutes) (pay 4 gold) (Increase quantity(garlick, gold) by 4.) (Assert garlickHome(garlick).)
+> [id frighten_garlick] [unless triedFrighten] [when not garlickHome(garlick) and not garlickOurs(garlick) and week()] Tell Garlick, quietly, what will become of his stall if he heckles Gosse's Company
+*Garlick hears you out without a word, which nobody in the Gullet has seen before.*
+OSWIN. Right. Right.
+*He does not look at you again. By evening the whole Gullet knows a player threatened Oswin Garlick, and Dame Gammage at her ballad stall has heard it too.*
+(check intimidation fair) (1 minutes) (Assert garlickHome(garlick).) (Increase slight(gammage) by 1.)
+OTHERWISE:
+*Garlick laughs so loud the gulls go up off the roof.*
+(triedFrighten)
+---
+SITUATION cast-meg with meg
+> [id cast_meg] [if inCompany] [if you know meg_wants] [when at(garlick, site) and not megCast(meg) and week()] Offer Meg Garlick a walk-on among the mourners in the funeral procession
+*Meg Garlick drops her gutting knife. Her father opens his mouth, and shuts it, and opens it again, and for once nothing comes out. Then:*
+OSWIN (he says). A mourner. At the Wheel. My Meg.
+*He puts an eel down very carefully.*
+OSWIN (he says). Then I'll be in the yard, (beat) and God help anybody who says a word against Gosse's Company.
+*He thinks.*
+OSWIN. Except me. I'll say a few. On cue, if you like. Tell your clown.
+(2 minutes) (Assert megCast(meg).) (Assert garlickOurs(garlick).) (Retract garlickHired(garlick).)
+---
+SCENE pudding-garlick with pudding
+> [id pudding_garlick] [once] Ask Pudding about Oswin Garlick
+PUDDING. The great Garlick! Best heckler in Imbar. He did me at the Wheel nine years ago: I came on as Death, and he shouted Is that your face or are you wearing it, and I had nothing. Nothing.
+*He catches his onions.*
+JEM. I've had nine years to think of an answer. If he heckles me, I'm ready.
+(Assert puddingReady(pudding).)
+> [id pudding_plant] [once] [when garlickOurs(garlick) and not garlickPlant(garlick)] Tell Pudding that Garlick will heckle for the company, on cue
+*Pudding's face lights up like a lamp.*
+JEM. On cue. Oswin Garlick, on cue.
+*He sits down on the floor.*
+JEM. Third scene. The Widow receives. When Pomfret kneels. Tell him to shout Is that your face or are you wearing it.
+*He begins to laugh.*
+JEM. Nine years.
+(Assert garlickPlant(garlick).)
+---
+EVENT fallow_hires_garlick when tday(pentrice) >= 3 and hour(clock) >= 11 and not garlickHome(garlick) and not garlickOurs(garlick) and not fallowGrateful(fallow) and not garlickHired(garlick) and not pensionTaken(gosse)
+(Assert garlickHired(garlick).)
+---
+// ── The watermen ────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON ferriby: Joss Ferriby, at water_stairs
+Role "the warden of the watermen of the Water Stairs". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*Joss Ferriby is a lean brown man in a red cap with a silver badge on it, sitting on the top step with his oar across his knees.*
+JOSS. Over? A penny. It's been a penny for two hundred years. Ask the Bridge Wardens why.
+---
+SCENE ferriby-fare with ferriby
+> [id ferriby_fare] [once] Ask Ferriby about the fare
+*'A penny,' says Ferriby. 'Fixed by the Bridge Wardens before the Office was thought of. In Trial week we row three thousand people over and back, all night, for a penny, and the Wardens' fare-roll says we may not ask tuppence.' He spits in the Arle. 'One of these years we'll sit on the Stairs on a Trial night and see how they like walking.' He looks at you sideways. 'A man in a good coat asked me that very thing yesterday. How much it'd take, for one night.'*
+(learn watermen_grievance)
+---
+SITUATION pay-watermen with ferriby
+> [id pay_watermen] [when not watermenOurs(ferriby) and week()] Pay the watermen the second penny for Gosse's night yourself, eight coin to Ferriby
+*Ferriby weighs the coins in his palm and grins.*
+JOSS. Tuppence a head. For one night. The Wardens will have a fit.
+*He stands and shouts down the Stairs:*
+JOSS. Gosse's night, lads! We row!
+*A cheer goes up from the boats.*
+(2 minutes) (pay 8 gold) (Increase quantity(ferriby, gold) by 8.) (Assert watermenOurs(ferriby).) (Retract watermenPaid(ferriby).) (Retract watermenStrike(pentrice).)
+> [id persuade_ferriby] [if you know watermen_grievance] [unless triedFerriby] [when not watermenOurs(ferriby) and week()] Tell Ferriby that Gosse's Company is the watermen's own kind, playing for the penny, and that Fallow's coin is the Wardens'
+*You tell him what is true: that Corin Fallow has the Mayor's Room and the Guildhall's ear and a roof, and Gosse has a bear and a wagon; that a strike on Gosse's night is a strike for Fallow, and Fallow is the Wardens' man. Ferriby listens with his chin on his oar. 'Strike on Fallow's night, then,' he says at last, slowly. 'Next year. When it hurts the right people.' He stands up. 'Gosse's night, we row.'*
+(check persuasion hard) (5 minutes) (Assert watermenOurs(ferriby).) (Retract watermenPaid(ferriby).) (Retract watermenStrike(pentrice).)
+OTHERWISE:
+FERRIBY. Coin's coin. I've a wife.
+(triedFerriby)
+---
+SCENE ferriby-water with ferriby
+> [id ferriby_water] [once] [when craft(actor, craft_water) and not watermenOurs(ferriby)] Tell Ferriby you are of the water yourself
+*Ferriby looks at your hands, and the way you stand on the wet step without thinking about it.*
+JOSS. So you are. Barges? Boats?
+*You tell him. He nods, slowly.*
+JOSS. Then you know what a penny is.
+*He moves his oar across to make room for you on the step.*
+JOSS. Tell Gosse the Stairs row for him. One of ours asked.
+(Assert watermenOurs(ferriby).) (Retract watermenPaid(ferriby).) (Retract watermenStrike(pentrice).)
+---
+// They mean to strike on the last night of the Trial, when the most people cross; Corin Fallow has encouraged it with
+// a little coin, and, if the company saved his tower, is sorry and says so.
+EVENT watermen_resolve when tday(pentrice) >= 3 and hour(clock) >= 20 and not watermenOurs(ferriby) and not watermenPaid(ferriby) and not pensionTaken(gosse)
+(Assert watermenPaid(ferriby).)
+---
+SCENE fallow-warns with fallow
+> [id fallow_warns] [once] [unless you know watermen_grievance] [when fallowGrateful(fallow) and not royalCall(pentrice)] Ask Fallow whether there is anything else you should know
+*Fallow turns his hat round once in his hands. 'The watermen,' he says. 'They mean to sit on the Stairs on your night, for the second penny, and I,' he makes a small face, 'may have given Joss Ferriby a crown to make up his mind. Before the tower.' He looks at you. 'I can't buy it back. Ferriby would despise me, and rightly. But you should know.'*
+(learn watermen_grievance)
+---
+EVENT watermen_strike when watermenPaid(ferriby) and not watermenOurs(ferriby) and tday(pentrice) == 4 and hour(clock) >= 16 and not watermenStrike(pentrice)
+(Assert watermenStrike(pentrice).)
+---
+EVENT watermen_back when watermenStrike(pentrice) and tday(pentrice) >= 5
+(Retract watermenStrike(pentrice).)
+---
+EVENT strike_told when watermenStrike(pentrice) and not spread(strike_known) and inCity()
+*At four o'clock on the last day of the Trial the watermen of the Water Stairs draw up their boats and chain them, every one, and sit down on the steps with their oars across their knees. On the far bank the Wheel's pennant is going up, and between it and the City is a quarter of a mile of brown water.*
+(Assert spread(strike_known).)
+---
+// ── Grimsditch, the bailiff ─────────────────────────────────────────────────────────────────────────────────────
+// Gosse owes his tailor thirty crowns for the costumes. The tailor's bailiff comes to the Moon on the second morning
+// to take them in distress; no bailiff of the City may distrain in the Soke.
+PERSON grimsditch: Grimsditch, at westgate
+Role "a bailiff, in a brown coat, with a paper". Ancestry human. Calling warrior. Level 2. Peaceable.
+Pronouns he. Manner stoic.
+*Grimsditch is a heavy man in a brown coat with a paper in his hand and a look of permanent apology.*
+GRIMSDITCH. Writ of distress, (beat) for Master Quilley the tailor, against Absalom Gosse, thirty crowns or goods to the value.
+*He looks up at the loft, where somebody is declaiming.*
+GRIMSDITCH. Don't mind me.
+---
+SCENE hepz-bailiff with hepzibah
+> [id hepz_bailiff] [once] [when tday(pentrice) >= 1 and not bailiffDone(grimsditch)] Ask Hepzibah who the man in the brown coat at the Westgate is
+*Hepzibah answers the book, not you.*
+HEPZIBAH (CONT'D). Grimsditch. Bailiff. For Quilley the tailor, thirty crowns, for the costumes, which are the only thing we own worth thirty crowns.
+*She turns a page.*
+HEPZIBAH. He'll come for them on the second morning of the Trial; he told Mistress Bascombe so. He always comes in the morning.
+*Then she does look up.*
+HEPZIBAH. The City's bailiffs can't distrain in the Soke. If the hampers were over the river at the Wheel tonight, he could come and look at the loft all he liked.
+(Assert bailiffWarned(grimsditch).)
+---
+EVENT bailiff_comes when tday(pentrice) >= 2 and hour(clock) >= 9 and at(grimsditch, westgate) and not bailiffDone(grimsditch) and not pensionTaken(gosse)
+(Retract at(grimsditch, westgate).) (grimsditch to moon_yard)
+---
+EVENT bailiff_takes when at(grimsditch, moon_yard) and tday(pentrice) >= 2 and hour(clock) >= 10 and not bailiffDone(grimsditch)
+(Assert bailiffDone(grimsditch).) (If not costumesInSoke(pentrice), Assert costumesTaken(pentrice).)
+---
+EVENT bailiff_empty_told when (at(party, moon_yard) or at(party, moon_loft)) and bailiffDone(grimsditch) and costumesInSoke(pentrice) and not costumesTaken(pentrice) and not spread(bailiff_empty_known)
+*Dick Merriman tells you that Grimsditch came into the Moon's yard at nine with his paper and two men, very apologetic, and went up into the loft, and came down again ten minutes later with nothing but a property skull, which he looked at, and put back. 'Goods to the value,' he said, to nobody. 'There are no goods.' And he wrote something on his paper and went away up the Westgate.*
+(Assert spread(bailiff_empty_known).)
+---
+EVENT bailiff_goes when bailiffDone(grimsditch) and at(grimsditch, moon_yard) and not at(party, moon_yard)
+(Retract at(grimsditch, moon_yard).) (grimsditch to westgate)
+---
+EVENT bailiff_told when costumesTaken(pentrice) and not spread(costumes_known) and inCity()
+*Grimsditch takes the costumes: every hamper, the king's cloak with the new braid, the Widow's blue gown, the Ghost's armour. He apologises to each one as it goes down the stair. Gosse stands in the yard with his arms folded and says, to the sky,*
+GRIMSDITCH. We will play it in our shirts, then, as the first players did.
+(Assert spread(costumes_known).)
+---
+SCENE grimsditch-stage with grimsditch
+> [id grimsditch_stage] [once] [when not bailiffDone(grimsditch)] Ask Grimsditch whether he ever goes to the play
+*Grimsditch's heavy face does something complicated.*
+GRIMSDITCH. Every Trial. In the yard. I stood for Gosse's Lear at Galt, nine years back, all of it, in the rain.
+*He looks at the paper in his hand.*
+GRIMSDITCH. I wanted to be a player once. I've the build for kings, they said, but not the voice.
+*He clears his throat.*
+GRIMSDITCH. Not that it signifies. Thirty crowns or goods to the value.
+(learn grimsditch_longs)
+---
+SITUATION pay-tailor with grimsditch
+> [id pay_tailor] [when not bailiffDone(grimsditch)] Pay Grimsditch the tailor's thirty crowns
+*Grimsditch counts it, writes PAID on the writ, and tears it across with a flourish.*
+(2 minutes) (pay 30 gold) (Increase quantity(grimsditch, gold) by 30.) (Assert bailiffDone(grimsditch).)
+---
+// ── The pirate quarto ───────────────────────────────────────────────────────────────────────────────────────────
+// Inchbald the printer pays a boy to lie on the beam over a rehearsal and take the play down in shorthand. By the
+// second evening a quarto is set; by the third morning Fallow has one, and the Office has Fallow's.
+PERSON inchbald: Rufus Inchbald, at press_room
+Role "a printer of Paternoster Row". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*Rufus Inchbald is a fat cheerful man with inky hands and a pencil behind each ear.*
+RUFUS. Sermons, ballads, almanacs, plays, licences, banns. Whatever you want said, I'll make it say it.
+---
+SCENE inchbald-trade with inchbald
+> [id inchbald_trade] [once] Ask Inchbald what sells in Pentrice
+RUFUS (says Inchbald happily) (wiping his hands down his apron). Hangings, prodigies and plays. In that order. A good hanging I can sell six hundred of by noon; a calf with two heads, four hundred.
+*He taps the side of his nose and leaves a black mark on it.*
+RUFUS. But a play the whole town's talking of, before it's played? That's worth more than both. You'd be surprised what a man can come by, if he knows a boy who writes fast.
+---
+PERSON shad: Shad, at press_room
+Role "the printer's boy". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+Seen when at(shad, press_room) or knows(viewer, shad_seen).
+*Shad is a thin boy of about twelve with a wax tablet on a string round his neck and a stylus behind his ear, who looks at you with great innocence.*
+---
+SCENE shad-tablet with shad
+> [id shad_tablet] [once] [if shad is at press_room] [unless you know shad_seen] Ask Shad what the wax tablet is for
+*Shad looks down at the tablet as if he had never seen it before.*
+SHAD. Sums. For the master. Paper costs money.
+*He rubs at nothing on it with his thumb.*
+SHAD. And I'm learning my letters.
+*A pause, and then, because he is twelve and cannot help it:*
+SHAD. Fast ones.
+---
+EVENT shad_climbs when rehearsedI(pentrice) and not shadStopped(shad) and not shadAtWork(shad) and at(shad, press_room)
+(Retract at(shad, press_room).) (shad to moon_loft) (Assert shadAtWork(shad).)
+---
+SCENE shad-down with shad
+> [id shad_down] [once] [if shad is at moon_loft] [if you know shad_seen] [when not shadStopped(shad) and not shadDown(shad)] Call up to Shad to come down, and ask him who sent him
+*Shad comes down the post hand over hand with his tablet clamped in his teeth, and stands in front of you, and takes it out.*
+SHAD. Mister Inchbald. Two pence a scene. He says plays is public once they're spoken, and the Office only cares if it's licensed.
+*He looks at the tablet.*
+SHAD. I've got two acts.
+(Assert shadDown(shad).)
+---
+SITUATION send-shad with shad
+> [id send_shad] [when shadDown(shad) and not shadStopped(shad)] Wipe Shad's tablet smooth and send him home to Inchbald with nothing
+*You hold out your hand, and after a moment he gives you the tablet. The shorthand is very good; Hepzibah would say better than her own. You wipe the wax smooth with your thumb, give him a penny for his trouble, and send him home to Inchbald with nothing.*
+(1 minutes) (Assert shadStopped(shad).) (Retract at(shad, moon_loft).) (shad to press_room)
+---
+EVENT quarto_set when shadAtWork(shad) and not shadStopped(shad) and tday(pentrice) >= 2 and hour(clock) >= 18 and not quartoPrinted(pentrice) and not playbills(inchbald)
+(Assert quartoPrinted(pentrice).)
+---
+EVENT quarto_told when quartoPrinted(pentrice) and not spread(quarto_known) and inCity()
+*Down the Chepe a crier is selling a quarto off a tray: THE ALDERMAN'S GHOST, AS IT IS TO BE PLAYED BY GOSSE'S COMPANY, NEW SET FROM THE PLAYERS' OWN MOUTHS. Twopence. The first acts only, and full of mistakes, and selling like hot pies.*
+(Assert spread(quarto_known).)
+---
+SITUATION buy-forme with inchbald
+> [id buy_forme] [if you know shad_seen] [when not quartoPrinted(pentrice) and not shadStopped(shad)] Buy the forme of the pirate quarto off Inchbald before he prints, six coin
+*Inchbald laughs, and takes the money, and unlocks the forme on the stone, and pies the type into a heap with one sweep of his inky hand.*
+RUFUS. Easy come. I'd have sold three hundred.
+*He calls Shad home.*
+(2 minutes) (pay 6 gold) (Increase quantity(inchbald, gold) by 6.) (Assert shadStopped(shad).) (Retract at(shad, moon_loft).) (shad to press_room)
+> [id offer_bills] [if inCompany] [if you know shad_seen] [unless triedBills] [when not quartoPrinted(pentrice) and not shadStopped(shad)] Offer Inchbald the printing of Gosse's Company's playbills, if he gives up the quarto
+*Inchbald considers it with his head on one side.*
+RUFUS. Five hundred bills. In red. Posted at every corner and the Westgate and the Stairs.
+*He considers longer.*
+RUFUS. A quarto's a week's trade. A company that likes me is a season's.
+*He calls Shad home and sets you a playbill instead: GOSSE'S COMPANY! THE ALDERMAN'S GHOST! A BEAR!*
+(check persuasion fair) (time 3) (Assert shadStopped(shad).) (Assert playbills(inchbald).) (Retract at(shad, moon_loft).) (shad to press_room)
+OTHERWISE:
+INCHBALD. A quarto's money in the hand, (beat) and players is promises.
+(triedBills)
+---
+EVENT bills_posted when playbills(inchbald) and not spread(bills_known) and inCity()
+*By evening Inchbald's playbills are on every corner of Pentrice, in red, with a bear on them.*
+(Assert spread(bills_known).)
+---
+// Fallow takes the quarto to the Office; the Office takes an unlicensed book where it finds it within the walls.
+EVENT fallow_informs when quartoPrinted(pentrice) and tday(pentrice) >= 3 and not fallowGrateful(fallow) and not informed(fallow) and not pensionTaken(gosse)
+(Assert informed(fallow).)
+---
+EVENT book_seized once when informed(fallow) and tday(pentrice) >= 3 and hour(clock) >= 15 and state(book, copy_fair) and not bookInSoke(pentrice)
+(book is copy_seized)
+---
+EVENT seized_told when state(book, copy_seized) and not spread(seized_known) and inCity()
+*Abel Tunstall comes up the Moon's loft stair at three in the afternoon with two clerks and an Office warrant, very civil, and takes the fair copy of The Alderman's Ghost off Hepzibah's trestle as unlicensed matter found within the walls, on information.*
+ABEL. It will be kept at the Office, (beat) pending.
+*Pending what, he does not say.*
+(Assert spread(seized_known).)
+---
+// A seized book may come back: from its author, who keeps the Office; out of the Master's room, by a hand that is not
+// seen; or not at all, and then by the Ordinances it is burned in Guildhall Square at noon on the last day.
+SCENE clem-return with clemency
+> [id clem_return] [once] [if book is copy_seized] [when clemTold(clemency) and not clemCold(clemency)] Ask the Master to give the fair copy back
+*The Master takes the fair copy out of the drawer of her desk, where it has been lying under her hand all afternoon.*
+CLEMENCY (she says). Seized on information. Corin Fallow's. Who has never once in his life informed on anybody, and has chosen my play.
+*She gives it to you.*
+CLEMENCY (she says). Take it over the river. Tonight. And do not bring it back inside the walls until it is played.
+(book is copy_fair) (Assert bookInSoke(pentrice).)
+---
+EVENT book_burned when state(book, copy_seized) and tday(pentrice) >= 4 and hour(clock) >= 12
+(book is copy_burned)
+---
+EVENT burned_told when state(book, copy_burned) and not spread(burned_known) and inCity()
+*At noon, in Guildhall Square, by the Fountain of Concord, the common hangman burns the fair copy of The Alderman's Ghost on a brazier, as the Ordinances provide for unlicensed matter found within the walls. Abel Tunstall reads the order. A small crowd watches. Up in the window of the Master's room, somebody stands for the whole of it and does not move.*
+(Assert spread(burned_known).)

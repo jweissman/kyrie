@@ -1,7 +1,6 @@
 Module tallow "Tallow Deep" {
   Relation lcMealSet(group). Relation lcMealDone(group). Relation lcMealWarm(group).
   Measure lcMealFood(group).
-
   Action lc_set_meal "Set aside a ration for a meal with Linnet" at garden {
     Requires at(lc_rival, site) and able(lc_rival)
       and knows(actor, lc_rival_need) and not lcMealSet(actor) and not lcMealDone(actor)
@@ -30,10 +29,4 @@ Module tallow "Tallow Deep" {
     On success { Decrease lcMealFood(actor) by 1. Increase quantity(actor, rations) by 1. Retract lcMealSet(actor). }
     Result "You wrap the food again and put the pot aside.".
   }
-  Observe lc_meal_waiting at garden when lcMealSet(party) and not lcMealDone(party) and lcMealFood(party) >= 1
-    "A ration is set aside on the wall. Linnet's pot is beside it.".
-  Observe lc_meal_warm_memory at garden when lcMealDone(party) and lcMealWarm(party)
-    "Linnet has put her clean pot upside down on the wall. There is still a dark patch on the bottom.".
-  Observe lc_meal_cold_memory at garden when lcMealDone(party) and not lcMealWarm(party)
-    "Linnet has brushed the crumbs off the wall, except for one lodged under a nail.".
 }

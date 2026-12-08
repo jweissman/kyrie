@@ -1,0 +1,151 @@
+---
+id: pentrice
+title: Gosse's Company
+description: Pentrice, where the Ise falls into the Arle: a cathedral city become a market city become a city of guilds, licences and precedence, in the week of the Trial of the Wheel, when three companies of players play three nights at the Wheel over the river and a bench of four critics gives one of them the Patent.
+---
+SITUATION road-end-scene at road_end
+[id road_end_scene] *The road comes over the last rise and there is the vale of the Arle below you, green and brown, with a city in the bottom of it where two rivers meet: a minster with a squat grey tower, roofs, smoke, the long glint of the Arle, and on the far bank a huddle of low houses round something round and wooden, like a drum laid on its side.*
+[id road_end_bills] [when week()] *A board at the roadside has been pasted with bills so many times it has grown a skin: THE TRIAL OF THE WHEEL. THREE COMPANIES. THREE NIGHTS. THE PATENT TO BE GIVEN BY THE BENCH. The newest bill is for Gosse's Company, in red, and someone has written under it, in pencil, AT LAST.*
+---
+SITUATION westgate-scene at westgate
+*The Westgate is a squat old gate-tower with a toll-board on it, so thick with the Trial's bills that the tolls are covered and nobody pays any. Carters, a goose-girl, a man selling hot pies out of a box. Under the arch a clerk in grey sits at a folding desk with a ledger and a jar of notched sticks.*
+---
+SITUATION chepe-scene at chepe
+*The Chepe is the city's market: a long cobbled place with the market cross in the middle, stalls under striped awnings, and every stall with a little painted board on a pole that says what it may sell and who licensed it. A crier with a licence pinned to his hat is crying the Trial: 'The Siege of Arle, by the Lord Mayor's Servants! The Patient Daughter, by the Children of the Close! And Gosse's Company, God help us, from nowhere!'*
+---
+SITUATION guildhall-scene at guildhall_square
+[id guildhall_scene] [when not fountainRuns(pentrice)] *Guildhall Square: the Guildhall's long front with its clock, the Office of Plain Speech in the old corn exchange beside it with its doors standing open like a mouth, and in the middle of the square the Fountain of Concord, a great stone basin with four bronze river-gods round a column, every one of them holding an urn, and every urn dry. There is a dead pigeon in the basin.*
+[id guildhall_scene_wet] [when fountainRuns(pentrice)] *Guildhall Square, and in the middle of it the Fountain of Concord running: four bronze river-gods pouring the Ise out of their urns into the basin, splashing the cobbles, and children wading in it to the knee, and an alderman in his chain standing at the edge with his mouth open.*
+---
+SITUATION close-scene at close
+*The Close is green and quiet and very tidy: a lawn nobody walks on, the minster's grey west front, canons' houses with brass knockers, the choir school behind a high wall with broken glass along its top. A sign on the lawn says, in the Office's lettering, SILENCE IS LICENSED HERE.*
+---
+SITUATION row-scene at row
+*Paternoster Row is booksellers and binders and printers, shoulder to shoulder, with their wares out on trestles under the eaves: almanacs, sermons, ballads, plays in quarto with the licence printed on the title-page. Halfway down hangs a painted owl, and under it a door from which comes the smell of coffee and the sound of people disagreeing.*
+---
+SITUATION hill-scene at hill
+[id hill_scene] *Hill Street climbs above the Chepe in tall houses with gardens running down behind them toward the Ise. The houses have railings and the railings have spikes.*
+[id hill_garden] [when not fountainRuns(pentrice)] *At the top of the street a gate in a high wall stands a little open on a garden with a fountain in it, running.*
+[id hill_garden_dry] [when fountainRuns(pentrice)] *At the top of the street a gardener is standing in the Lord Mayor's gateway, looking down the hill toward the Chepe, from which comes the sound of water and children.*
+---
+SITUATION mayor-garden-scene at mayor_garden
+[id mayor_garden_scene] [when not fountainRuns(pentrice)] *The Lord Mayor's garden: gravel walks, clipped yews, roses, and in the middle of it all a fountain shaped like a stone shell held up by three fat stone children, running clear and full and splashing over into a pool with carp in it. A gardener is raking the gravel and does not look at you.*
+[id mayor_garden_dry] [when fountainRuns(pentrice)] *The Lord Mayor's garden, and the shell fountain dry, its three fat stone children holding up nothing. In the pool the carp are crowded together in a hand's depth of water, gasping. A gardener stands looking at them with his rake.*
+---
+SITUATION gullet-scene at gullet
+*The Gullet is the fish market, under a long tiled roof on stone posts, and it smells as a fish market smells on a warm day. Fishwives cry pike and eel and Arle salmon in voices that need no licence. At the near end, by a post, a woman keeps a honey stall in a cloud of bees; at the far end the fishmongers' hall has a tall chimney, and a stall papered with ballad-sheets is doing a brisk trade.*
+---
+SITUATION water-stairs-scene at water_stairs
+[id water_stairs_scene] *Wide stone stairs go down into the brown Arle, slippery with weed at the bottom. Across the water, low and wooden, the Wheel.*
+[id water_stairs_oars] [when not watermenStrike(pentrice)] *Watermen sit along the steps in their red caps beside their boats, smoking, shouting 'Oars! Oars! Over to the Soke!' at anyone who looks at them.*
+[id water_stairs_strike] [when watermenStrike(pentrice)] *A board has been propped against the bottom step: NO BOATS TONIGHT. THE BRIDGE WARDENS KNOW WHY.*
+---
+SITUATION moon-yard-scene at moon_yard
+[id moon_yard_scene] *A cobbled coaching-yard with galleries on three sides and the stables along the fourth. A tall wagon painted with a sun and a moon stands in the corner, its shafts down, and the loft over the stables has a door at the top of an outside stair.*
+[id moon_yard_voices] [if gosse is at moon_loft] *From the loft over the stables come voices declaiming, and somebody hammering.*
+[id moon_yard_bear] [if the_bear is at moon_yard] *In a stall at the end of the stables, on clean straw, an old brown bear lies with her chin on her paws, watching the yard with small kind eyes.*
+---
+SITUATION moon-taproom-scene at moon_taproom
+*A low taproom, black-beamed, with the Moon's own sign hung inside over the fire: a full moon with a woman's face painted on it, winking. On the wall by the door, in a frame, the house's ale-licence with the Office's seal on it, signed in a small upright hand.*
+---
+SITUATION moon-loft-scene at moon_loft
+[id moon_loft_scene] *The loft runs the length of the stables, with the floor swept and chalk marks on it for where the stage will be, a wooden throne, a property chest with brass corners, and a long trestle.*
+[id moon_loft_hampers] [when not costumesInSoke(pentrice) and not costumesTaken(pentrice)] *Along one wall stand the costume hampers, and a rack of swords that bend.*
+[id moon_loft_hepzibah] [if hepzibah is at moon_loft] *At the trestle a grey woman sits with a fat book open in front of her and a pencil behind her ear.*
+---
+PERSON bascombe: Mistress Bascombe, at moon_taproom
+Role "who keeps the Painted Moon". Ancestry human. Profession innkeeper. Peaceable. Pronouns she.
+Manner jovial. Sells rations for 2 coin from 10.
+*Mistress Bascombe is a big woman with her sleeves rolled up and a ring of keys at her belt the size of a horse-collar.*
+MISTRESS. Players or Trial? Either way it's three coin a night and you don't bring the bear in here.
+---
+SCENE bascombe-trial with bascombe
+> [id bascombe_trial] [once] Ask Mistress Bascombe about the Trial of the Wheel
+MISTRESS BASCOMBE. Three companies, three nights, over the river at the Wheel, (beat) and the Bench of four to give one of them the Patent, which is a licensed house and the Office off their backs for ever, near enough. Corin Fallow's had it eleven years, the Lord Mayor's Servants. The Children of the Close every year come second and are very good about it.
+*She jerks her head at the yard.*
+MISTRESS. And this year Absalom Gosse, God save us. He was banned from the City's stages, you know. The night of the riot. The Office was made for him.
+(learn riot_rumour)
+> [id bascombe_bear] [once] [if the_bear is at moon_yard] Ask Mistress Bascombe about the bear
+MISTRESS BASCOMBE. She's no trouble, (beat) except to the ostlers, the horses, the honey-woman in the Gullet and the Court of Aldermen, who passed a bye-law against her in the year twelve. She's eaten nobody. She's very fond of Jem Pudding, who's no better than he should be.
+*She looks out of the window at the stall.*
+MISTRESS. She gets out, mind. She knows the way to the honey.
+---
+// A member of Gosse's Company sleeps in the loft for nothing, among the hampers: the players' pallets are kept.
+EVENT loft_pallet when inCompany(party) and at(party, moon_loft) and not onTheHouse(hepzibah, party)
+(Assert onTheHouse(hepzibah, party).)
+---
+SITUATION office-hall-scene at office_hall
+*The old corn exchange, high and cold and full of desks. At each desk a clerk in grey reads with a pen in one hand and a ruler in the other, and every so often the ruler comes down and the pen goes through a line with a sound like a small door shutting. Along the walls, shelves of bound licences, and a lectern with a chained book as big as a tombstone: THE ORDINANCES OF PLAIN SPEECH. Over the Master's door at the far end is painted the Office's motto: WHAT IS SAID IS DONE.*
+---
+SITUATION master-room-scene at master_room
+*A small square room with a window onto the square and the Fountain. Everything in it is very plain and very good: a desk, two chairs, a shelf of plays in quarto, the Office's seal on a silver stand, a jug of ink. On the wall, alone, a portrait of a heavy, cheerful man in an alderman's chain, painted badly and with love.*
+---
+SITUATION nave-scene at nave
+*The nave is long and grey and cool, and smells of stone and wet wool, though it has not rained for a week. Down the north aisle the Book of Precedence lies open on a brass eagle, four hundred pages of who walks before whom, with a verger standing over it. From high in the tower comes the sound of two men arguing about bells.*
+---
+SITUATION bell-loft-scene at bell_loft
+*The ringing chamber, under the bells: a square room with eight ropes coming down through holes in the ceiling, each with a red-and-white woollen grip, and painted boards on the walls recording great peals rung, with the names of the ringers in gold. It is very dusty, and full of jackdaws' noise.*
+---
+SITUATION school-yard-scene at school_yard
+*A gravelled yard inside a high wall, with a pump and a lime tree. Small boys in white surplices over muddy stockings are rehearsing a procession round the pump, holding cardboard wings, while a man with a stick beats time.*
+---
+SITUATION canon-study-scene at canon_study
+*A comfortable study smelling of tobacco and old paper, with a fire in all weathers, a harpsichord with music open on it, and shelves of sermons, every one of which has been read.*
+---
+SITUATION owl-room-scene at owl_room
+*The Owl is one long room full of coffee-smoke, newsprint and opinions. Men and a few women sit at long tables with papers, and at the end table, under a window, sit two men who are plainly critics, because nobody sits near them.*
+---
+SITUATION press-room-scene at press_room
+*A low room with a great wooden press in the middle of it like a gallows, cases of type on sloping desks, quires of damp paper hung on lines across the ceiling, and the smell of ink and lye. On the imposing-stone a forme of type is locked up ready, and pinned to the wall are title-pages: THE SIEGE OF ARLE, AS IT WAS PLAYED; THE PATIENT DAUGHTER; SERMONS FOR ALL SEASONS.*
+---
+SITUATION orde-area-scene at orde_area
+*Down the area steps, below the railings, a scrubbed flagged space before the kitchen door, with a pump and a row of geraniums in pots and a bench where a maid could sit out of sight of the street.*
+---
+SITUATION orde-parlour-scene at orde_parlour
+*A tall cool parlour, very orderly, with a harp nobody plays and a writing-desk somebody does: its pigeonholes stuffed with paper, its blotter black with years of the same small upright hand reversed. On the mantel a child's drawing in a frame, a man in a fool's cap, very old, in brown crayon.*
+---
+THING conduit_lock: the conduit house lock, on conduit_door
+LOCKED (blocking). A little round stone house at the top of Hill Street, over the City's water. Its door has a lock the size of a loaf, with the arms of the Guildhall on it.
+OPEN. The conduit house door stands open, and from inside comes the sound of running water.
+Change pick "Pick the conduit house lock" from locked to open needing lockwork.
+Change key "Open the conduit house with Wat Cundy's master's key" from locked to open needing cundy_key.
+---
+SITUATION conduit-room-scene at conduit_room
+*Inside it is dim and cold and roaring: the City's water comes in under the floor in a stone channel as wide as a man is tall and goes out again by two culverts, one large, one small. Over each culvert hangs an iron sluice on a screw with a wheel to turn it. The large culvert's sluice is down. The small one, painted fresh green, is up.*
+---
+SITUATION mayors-hall-scene at mayors_hall
+*The City's licensed playhouse: a handsome indoor hall off the Chepe, with candle-branches and a painted ceiling of the virtues, every seat with a number on it, and a stage with a proper proscenium and a curtain of green baize. On every pillar is framed the house's licence, and on the curtain, in gold, BY LEAVE OF THE OFFICE.*
+---
+SITUATION soke-landing-scene at soke_landing
+*A wooden landing-stage on piles, and beyond it the Soke: low houses leaning on each other, tavern signs, washing, a smell of beer and bears. A painted post at the top of the landing says THE LIBERTY OF THE SOKE: THE CITY'S WRIT RUNS NOT HERE, and someone has hung a garland of dead flowers on it.*
+---
+SITUATION soke-lane-scene at soke_lane
+*Soke Lane runs along the bank between taverns, cookshops and a building with a red lamp. At its end, round, wooden, enormous, stands the Wheel, with its pennant on a pole above it; and behind a fence of split palings, the bear-garden, from which come the sounds of dogs.*
+---
+SITUATION wheel-scene at wheel
+[when not playingTonight(pentrice) and not (playEnded(pentrice) and tday(pentrice) == 4)] *The Wheel is a wooden O, three galleries high, open to the sky in the middle: a beaten-earth yard where the groundlings stand, a stage thrust out into the yard on trestles, with two doors at the back of it and a balcony above, and a painted roof over the stage, the heavens, with stars on it. Below the stage, at the front, is a bench painted grey: the Office's bench, where the tallymen sit in Trial week.*
+---
+SITUATION tiring-scene at tiring_house
+*Behind the stage: a long room full of hampers, ropes, a ladder going down through a hatch, a rack of old costumes left by companies long gone, and a wall of names scratched into the plaster, players who have played here, hundreds of them, going back past anyone's grandfather. Halfway up, very deep, cut by someone with a knife and a great deal of time: A. GOSSE.*
+---
+SITUATION under-stage-scene at under_stage
+*Under the stage it is dark and close and smells of earth and old beer. Light comes down in stripes through the boards. In the middle a square trap is cut in the stage above, with a counterweighted platform under it, and a stiff lever; beside it a lead tank on a frame, with a pump and a pipe going up through the boards.*
+---
+PERSON wilmot: Old Wilmot, at tiring_house
+Role "who keeps the Wheel". Ancestry human. Peaceable. Pronouns he. Manner grim.
+Offers lodging "a bench in the tiring-house and a blanket that smells of other people's plays" for 1 coin.
+*Old Wilmot is a bent old man with a broom and a ring of keys, who has kept the Wheel for fifty years and has seen, he will tell you, everything, twice.*
+---
+SCENE wilmot-names with wilmot
+> [id wilmot_names] [once] Ask Old Wilmot about the names on the tiring-house wall
+WILMOT. Every company that ever played the Wheel, (beat) scratches its names on that wall the night it plays, for luck. Some of them were cut before the minster had its tower.
+*He puts his thumb on one, very deep, half way up: A. GOSSE.*
+OLD. Forty years. He did that with a property dagger the night of the riot, with the City banging on the gate, and the Watch coming over the river. Took him an hour. I held the lantern.
+*He shrugs.*
+OLD. He said if they were going to put him out of the City, they'd not put him off the wall.
+---
+SITUATION bear-pen-scene at bear_pen
+*A ring of trampled sand inside a fence of palings, with benches round it going up in tiers, and a stake in the middle with a chain. Along one side, pens: dogs, mastiffs, a great many, who hate you on sight. It smells of blood and sawdust.*
+---
+SITUATION weir-stones-scene at weir_stones
+*Halfway over, the weir widens into a ledge of old dressed stone, slimed green, where the mill-race of the drowned Bishop's Mill comes in under an arch and the water stands in a black pool before it goes over. The City's lamps are behind you, the Soke's in front, and both look a long way off. The moss is where the footing is. There are bones on the ledge, small ones, fish and fowl, and the end of somebody's fire.*

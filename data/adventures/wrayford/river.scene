@@ -1,0 +1,91 @@
+---
+id: wrayford
+title: The Third Night
+---
+// ── The Wharf ─────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION wharf-scene at wharf
+[id wharf_scene] [when not dark() and not visitedBefore(wharf)] *The Wharf runs along the river west of the bridge: warehouses with hoists, barges tied two deep, eel-traps, nets drying, a smell of tar and river. Downstream the bridge goes over on its arches, and the water piles up white against the cutwaters and goes through roaring.*
+[id wharf_again] [when not dark() and visitedBefore(wharf)] *The Wharf: warehouses, barges, the bridge's arches downstream.*
+[id wharf_night] [when dark()] *The Wharf at night: barge-lamps on the black water, and the noise of the river through the arches.*
+---
+SITUATION arches-scene at under_arches
+[id arches_scene] [when not dark()] *The bank under the bridge's first arch: a strip of mud and stones where the city's boys fish and its drunks sleep, and the great pier going up out of the water beside you into the shadow, green to a man's height and red stone above. High overhead, the gatehouse parapet. Out from the bank, under the brown water, you can just make out a line of big squared stones going across: the old ford.*
+[id arches_night] [when dark() and not lowWater()] *Under the first arch at night the river is loud and close and black, and the pier goes up into the dark. High above, the red glow of the riders' brazier on the gatehouse leads.*
+[id arches_low] [when dark() and lowWater()] *The mills have the river penned, and the Wray under the first arch has dropped and quietened. Across from the bank, a line of square stones stands just under the water, pale in the dark, going over toward the tan-yards on the far side.*
+---
+// The ford: a deep step halfway, where the stones are gone, that has drowned men.
+THING deep_step: the deep step in the ford, at wades_step
+DEEP. Here two of the ford-stones are gone, and the water goes suddenly deep and black and quiet, a hole in the river the width of a cart: Wade's Step.
+---
+EVENT ham_drives when driveHour() and not hamDrove(ham) and not hamDriving(ham) and not cartersTaken(ham)
+(Assert hamDriving(ham).) (ham to under_arches)
+---
+EVENT ham_done when (secondDay() and hour(clock) >= 3 and hour(clock) < 6 or dayN(wray) >= 3) and hamDriving(ham)
+(Retract hamDriving(ham).) (Assert hamDrove(ham).) (ham to tanyards)
+---
+EVENT ham_back when dayN(wray) >= 3 and hour(clock) >= 7 and hamDrove(ham) and at(ham, tanyards)
+(Retract at(ham, tanyards).) (ham to shambles)
+---
+SITUATION ham-herd at under_arches
+[when hamDriving(ham)] *Ham Ostler is here in the dark with his crook, and behind him, filling the bank and the lane down to it, sixty head of fell cattle breathing like a congregation. His old cow stands at the water's edge with her nose down to it.*
+---
+// ── Dorcas Mudd ───────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION stage-scene at ferry_stage
+[id stage_scene] [when not dark() and not visitedBefore(ferry_stage)] *The ferry-stage: a jetty of black piles with a ferry-boat tied to it, broad and old and very well kept, and a hut with a stove-pipe. A painted board: MUDD'S FERRY. BY CHARTER. OVER THE WRAY SINCE BEFORE THAT BRIDGE. ONE PENNY. And under it, smaller and newer: NO FARTHINGS.*
+[id stage_again] [when not dark() and visitedBefore(ferry_stage)] *The ferry-stage: the black jetty, the broad boat, MUDD'S FERRY. BY CHARTER.*
+[id stage_night] [when dark()] *The ferry-stage at night: the boat drawn up, a lamp in the hut window.*
+---
+PERSON dorcas: Dorcas Mudd, at ferry_stage
+Role "the mistress of the ferrymen's company, broad as her boat". Ancestry human. Peaceable. Pronouns she.
+Manner acerbic. Sells rope for 1 coin from 3.
+*Dorcas Mudd is standing in the stern of her boat with one oar shipped and one hand on the bank-ring, and has been there since before the bridge-bell.*
+DORCAS. Over? A penny. Not a farthing. I'm not a bridge.
+*Behind her, along the stage, six other boatmen are trying to look as though they had not heard her say it.*
+AGAIN:
+*Dorcas Mudd has the oar already shipped and the ring in her hand.*
+DORCAS. Over, then. Same penny. I do not do return fares. A return is just two crossings, and I am paid for both.
+---
+EVENT dorcas_sleeps when (hour(clock) >= 23 or hour(clock) < 5) and not asleep(dorcas) and not ferriesAtNight(party)
+(Assert asleep(dorcas).)
+---
+EVENT dorcas_wakes when hour(clock) >= 5 and hour(clock) < 23 and asleep(dorcas)
+(Retract asleep(dorcas).)
+---
+SCENE dorcas-bridge with dorcas
+> [id dorcas_bridge] [once] Ask Dorcas Mudd about the bridge
+DORCAS (CONT'D). That.
+*She does not look at it.*
+DORCAS. My great-grandfather had six boats on this river and a house on the Hill. Then they built that, and he had one boat and a hut.
+*She spits over the side.*
+DORCAS. Charter's older. Whatever's on the Wray between the stairs is the ferry's till it's landed. Not the lord's, not the reeve's, not her ladyship's over the water. Mine.
+*She looks up at the gatehouse.*
+DORCAS. Including anything that might fall off it.
+(learn ferry_charter)
+> [id dorcas_dead] [once] [if you know dead_on_rail] Ask Dorcas whether she would carry the dead over the river
+*'For nothing,' she says at once. 'Gladly. At night, under the rail, if somebody'll get them down to me. I'd row the three of them to the Acre steps and spit on the bridge as I went.' Then her face shuts. 'When that old fool at the Acre asks me himself. Corbin. Forty years he's not asked me for anything, and he'll not start now, and I'll not row his dead for him till he does.' She coils a rope very hard. 'He won't.'*
+(dorcasTerms)
+---
+// Both told a kind lie: that evening, at the hour they quarrel, they meet instead.
+EVENT they_meet when dorcasLied(party) and corbinLied(party) and hour(clock) == 20 and not reconciled(wray)
+*At the hour when Dorcas Mudd and Corbin usually shout at each other across the river, there is no shouting. Instead Dorcas rows over to the Acre steps, and Corbin comes down them, and they stand a yard apart for some time. Then, carried clearly over the water to both banks:*
+DORCAS. You never said that.
+DORCAS. No. Did you?
+DORCAS. No.
+*A long silence.*
+DORCAS. Well.
+DORCAS. Well.
+*And then something you cannot hear, and Dorcas laughs, which nobody in Wrayford has heard her do in years, and Corbin takes his hat off.*
+(Assert reconciled(wray).) (dorcasCarries) (corbinDigs)
+---
+SCENE dorcas-boat with dorcas
+> [id dorcas_boat] [once] [if dorcasCarries] [unless boatArranged] Ask Dorcas to bring the boat under the gatehouse rail at two in the morning
+DORCAS (she says). Two. When the mills have it penned and it runs quiet.
+*She looks up at the gatehouse.*
+DORCAS. I'll lie under the first arch with the lamp shut. Lower them down to me on a rope, gently, one at a time, and come down after. If anybody's awake on those leads, don't.
+(boatArranged) (ferriesAtNight)
+---
+SITUATION boat-waiting at under_arches
+[if boatArranged] [unless boatGone] [when lowWater()] *Out on the black water, just off the pier, a broad shape with no light in it: Dorcas Mudd's boat, lying to her oars.*
+---
+EVENT quarrel_over when hour(clock) == 21 and quarrelled(wray)
+(Retract quarrelled(wray).)

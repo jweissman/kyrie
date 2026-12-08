@@ -1,0 +1,66 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+SITUATION ice-coin-hint at starling_cellar
+[unless iceCoinFound] *A loose brick behind the old cellar shelf has a narrow notch cut into its back.*
+---
+SITUATION ice-count-exchange at exchange_floor
+[when befell(ash_count_begun) and not befell(ash_broken)] *A grey board sits on the public scale. Wystan Pellow's name is written above the wool tallies.*
+---
+SITUATION ice-count-fair at swan_foot
+[when befell(ash_count_begun) and not befell(ash_broken)] *The Court's glove hangs from its mast. A second board beneath it counts the hands on the ice.*
+---
+SITUATION ice-ash-broken at exchange_floor
+[when befell(ash_broken)] *The grey board has been split for kindling. The public scale stands level again.*
+---
+SITUATION ice-ash-triumphs at cheaping
+[when befell(ash_triumphs)] *The Court's mast has a grey board in place of its glove. The Frost Fair has no booths.*
+---
+SITUATION ice-pellow-at-exchange at exchange_floor
+[if ice_pellow is at exchange_floor] *Wystan Pellow's clerk carries two ledgers. Four armed tally-guards keep the Wool Exchange doors.*
+---
+PERSON ice_pellow: Alderman Wystan of the Wool Council, nowhere
+Role "Wystan Pellow, the Ash's councillor on the Wool Council". Ancestry human. Calling commoner. Level 7.
+Peaceable. Pronouns he. Manner cheerful. Carries dagger.
+Arrives at exchange_floor when befell(ash_count_begun) and not befell(councillor_broken) and not befell(councillor_served).
+*Wystan Pellow writes the numbers in a neat hand. 'The wool will keep the cold out,' he says. 'The names are a separate column.'*
+AGAIN:
+*'The Court keeps its hours,' says Pellow. He shuts the ledger.*
+---
+PERSON ice_pellow_guards: the Wool Exchange tally-guards, nowhere
+Role "the councillor's Wool Exchange guards". Ancestry human. Calling warrior. Level 4. Numbers 5.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+WARNS:
+*Five guards close the exchange doors. They carry cudgels and wool shears.*
+---
+EVENT ice_pellow_guards_arrive when at(ice_pellow, exchange_floor) and not icePellowGone(party)
+(ice_pellow_guards to exchange_floor)
+---
+SCENE ice-show-letter with harker
+> [id ice_show_letter] [once] [if you know ice_pellow_letter] [if ice_pellow is at exchange_floor] [unless icePellowGone] Show Master Harker Pellow's second wool ledger
+*Harker reads the figures twice.*
+MASTER. The public scale is not for this.
+*He takes the ledger to the Exchange floor and asks Pellow to answer for it.*
+(icePellowGone) (Retract at(ice_pellow, exchange_floor).) (Retract at(ice_pellow_guards, exchange_floor).) (Assert befell(councillor_broken).)
+---
+EVENT ice_pellow_broken when at(ice_pellow, exchange_floor) and assails(ice_pellow_guards, party) and (not able(ice_pellow_guards) or routed(ice_pellow_guards))
+(icePellowGone) (Retract at(ice_pellow, exchange_floor).) (Retract at(ice_pellow_guards, exchange_floor).) (Assert befell(councillor_broken).)
+---
+SITUATION ice-ri-weighed at counting_house
+[if iceRiAid] *The public scale is free for one weighing. Harker has put the brass weights away.*
+---
+SCENE ice-ri-oath with harker
+> [id ice_ri_oath] [once] [unless you know ice_ri_word] [when befell(company_sworn_ri)] Tell Harker your company is sworn to the Rì
+*Harker takes the brass weights down from the public scale.*
+MASTER (CONT'D). The Rì can use these. No fee.
+(learn ice_ri_word)
+> [id ice_ash_oath] [once] [unless you know ice_ash_word] [when befell(company_sworn_ash)] Tell Harker your company is sworn to the Ash
+*Harker covers the public scale with a cloth.*
+MASTER. I weigh wool, not people. Your board can go elsewhere.
+(learn ice_ash_word)
+> [id ice_tally] [once] [if you hold ash_tally] [unless iceAshRefused] Show Harker the Ash's tally-board
+*Harker lays the board across the scale.*
+MASTER. It weighs nothing.
+*He breaks it over the brass weights.*
+(Spend ash_tally from actor.) (2 gold more)

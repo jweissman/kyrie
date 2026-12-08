@@ -1,0 +1,56 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_basin_keeper: "Senn, the keeper of the hanging basin", at lc_basin
+Role "a keeper of a house beneath a pool". Ancestry human. Calling mage. Level 2. Peaceable. Pronouns they.
+*The keeper looks up from the little house.*
+SENN (they say). It has never done that quickly before.
+---
+EVENT lc_basin_water_rises when lcMirrorReleased(party) and not lcBasinFloodStarted(party)
+(lcBasinFloodStarted) (lcBasinLeft) (Give lc_basin_bandages to lc_basin_keeper.) (Set lcBasinFloodDue(party) to watch(clock) + 18.) (Set lcBasinPullDue(party) to watch(clock) + 2.)
+---
+EVENT lc_basin_pull_right when lcBasinFloodStarted(party) and not lcBasinFlooded(party) and not lcBasinOpened(party) and watch(clock) >= lcBasinPullDue(party)
+(Set lcBasinPullDue(party) to watch(clock) + 2.) (If lcBasinLeft(party), Retract lcBasinLeft(party).) (If not lcBasinLeft(party), Assert lcBasinLeft(party).)
+---
+EVENT lc_basin_overflows when lcBasinFloodStarted(party) and not lcBasinOpened(party) and not lcBasinFlooded(party) and lcBasinTurns(party) < 2 and watch(clock) >= lcBasinFloodDue(party)
+(lcBasinFlooded)
+---
+EVENT lc_basin_keeper_drowns when lcBasinFlooded(party) and at(lc_basin_keeper, lc_basin) and able(lc_basin_keeper)
+(Slay lc_basin_keeper.)
+---
+SITUATION lc-basin-warning at lc_mirror_depths
+[if lcBasinFloodStarted] [unless lcBasinOpened] [unless lcBasinFlooded] *Far across the water, a small house hangs below a pool rising quickly. Someone on its roof is shouting for help.*
+---
+SITUATION lc-basin-scene at lc_basin
+[id lc_basin_scene] *A house hangs beneath a bowl of water. Its chimney points down into the sky. A bronze spill-wheel stands on the near bank; the current runs uphill into the bowl.*
+[id lc_basin_keeper_holds] [if lcBasinFloodStarted] [unless lcBasinOpened] [unless lcBasinFlooded] [if lc_basin_keeper is at lc_basin] [when able(lc_basin_keeper)] *The keeper stands knee-deep on the roof, holding a hatch shut with both feet.*
+[id lc_basin_left] [if lcBasinFloodStarted] [if lcBasinLeft] [unless lcBasinOpened] [unless lcBasinFlooded] *The spill-wheel pulls to the left. Two turns with the current will open it; against the current it snaps back.*
+[id lc_basin_right] [if lcBasinFloodStarted] [unless lcBasinLeft] [unless lcBasinOpened] [unless lcBasinFlooded] *The spill-wheel pulls to the right. Two turns with the current will open it; against the current it snaps back.*
+[id lc_basin_progress] [unless lcBasinOpened] [unless lcBasinFlooded] [when lcBasinTurns(party) == 1] *The wheel has turned once; one more turn will open the spill.*
+---
+EVENT lc_basin_spill when lcBasinTurns(party) >= 2 and not lcBasinOpened(party) and not lcBasinFlooded(party)
+(lcBasinOpened)
+---
+SITUATION lc-basin-safe at lc_basin
+[id lc_basin_safe] [if lcBasinOpened] *The spill is open. Water falls from the bowl in a thin silver line, away from the little house.*
+[id lc_basin_lost] [if lcBasinFlooded] *Water covers the house. The hatch floats open; the roof is empty.*
+---
+SCENE lc-basin-thanks with lc_basin_keeper
+> [id lc_basin_thanks] [once] [when lcBasinOpened(party) and not lcBasinGift(party) and carries(lc_basin_keeper, lc_basin_bandages)] Ask the basin keeper what they were holding shut
+SENN (they say). A cupboard. It has the clean things in it. I thought I could keep it dry.
+*They hand you a roll of bandages and look up at the open spill.*
+SENN. I shall put the cupboard somewhere else.
+(+1 lc_basin_bandages) (lcBasinGift)
+> [id lc_basin_origin] [once] [when lcBasinOpened(party) and not willing(lc_basin_keeper, actor) and not travelsWith(lc_basin_keeper, actor)] Ask the basin keeper how they came here
+SENN (Senn says). I studied the mere at Ammerlin. A pane showed this house, and I stepped through to see whether it was real. I could find no way back through that pane. If you mean to leave, I would like to come. There are people at home who should hear what this water does.
+(you can recruit lc_basin_keeper)
+---
+EVENT lc_senn_gate_finished when lcSennGateWorking(party) and at(party, gate_house) and able(party) and travelsWith(lc_basin_keeper, party) and joinedAs(?senn, lc_basin_keeper) and awake(?senn) and state(calx_gate, raised) and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)) and watch(clock) >= lcSennGateDue(party)
+(no longer lcSennGateWorking) (calx_gate is freed)
+---
+EVENT lc_senn_gate_interrupted when lcSennGateWorking(party) and (not at(party, gate_house) or not able(party) or not travelsWith(lc_basin_keeper, party) or not state(calx_gate, raised) or (at(lc_vanguard, gate_house) and able(lc_vanguard)))
+(no longer lcSennGateWorking)
+---
+EVENT lc_senn_gate_fallen when lcSennGateWorking(party) and joinedAs(?senn, lc_basin_keeper) and not awake(?senn)
+(no longer lcSennGateWorking)

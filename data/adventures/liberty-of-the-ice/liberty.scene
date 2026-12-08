@@ -1,0 +1,98 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// The Glove Post: a ship's mast stepped in the ice at the top of Freezeland Street, with a great leather glove nailed
+// to the top of it, the sign of a liberty since there were fairs.
+SITUATION glove-post at freezeland
+[when not iceGone()] [as feature] *At the top of Freezeland Street a ship's mast has been stepped in the ice and guyed with ropes, and nailed to the head of it, stiff with frost, is a leather glove as big as a sail-bag: the sign of the Liberty. A board at the foot of the mast says in red: SAY WHAT YOU WILL. KEEP WHAT YOU SHAKE ON. C. BROOM, REEVE.*
+---
+PERSON crier: the Fair's crier, at limbo
+Role "a waterman with a bell and a voice". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*The crier wipes his bell with his sleeve. 'Noon, and every noon,' he says. 'You'll hear it.'*
+---
+EVENT crier_comes when hour(clock) == 12 and not iceGone() and not at(crier, freezeland)
+(crier to freezeland)
+---
+EVENT crier_goes when hour(clock) != 12 and at(crier, freezeland)
+(Retract at(crier, freezeland).) (crier to limbo)
+---
+SITUATION crier-again at freezeland
+[if crier is at freezeland] [when hour(clock) == 12 and spread(liberty_cried)] *The crier is on his barrel, crying the Liberty again: say what you will; keep what you shake on.*
+---
+// ── The Court of the Ice ──────────────────────────────────────────────────────────────────────────────────────────
+SITUATION court-scene at court
+[id court_scene] [when not visitedBefore(court)] *A tent of patched sailcloth, an iron brazier, and a trestle table across two herring barrels, at which, on a chair with arms, sits a very small old woman in a waterman's coat with an ear-trumpet in her lap. Behind her on the canvas someone has painted, not well, a hand and a glove. A clerk, who is also a waterman, keeps the book. The benches are full of people waiting to be heard and people who have come to hear them.*
+[id court_again] [when visitedBefore(court)] *The Court of the Ice: the brazier, the trestle on its herring barrels, the painted hand and glove on the canvas.*
+[id court_sitting] [if from 16 o'clock] [when hour(clock) < 17 and not iceGone()] *The Court is sitting. The Reeve listens to each case through her trumpet, with her eyes shut, and opens them only for a good lie, which she seems to taste.*
+---
+PERSON broom: Justice Clemency Broom, at court
+Role "the Reeve of the Ice, a waterman's widow of seventy with an ear-trumpet". Ancestry human. Peaceable.
+Pronouns she. Manner acerbic.
+*Justice Broom puts her ear-trumpet to her ear and points the other end at you.*
+JUSTICE (CONT'D). Speak up. If it's a lie, make it a good one. I've heard all the bad ones.
+AGAIN:
+*Broom lifts her ear-trumpet at you without opening her eyes.*
+JUSTICE (CONT'D). You again. Go on.
+---
+// The Reeve keeps her court from two until five, and spends her evenings on the Liars' Bench at the Frozen Lamb.
+EVENT broom_court when hour(clock) >= 14 and hour(clock) < 18 and not iceGone() and not landingAt(lisk) and not at(broom, court)
+(broom to court)
+---
+EVENT broom_landing when landingAt(lisk) and not at(broom, freezeland)
+(broom to freezeland)
+---
+EVENT broom_bench when hour(clock) >= 19 and hour(clock) < 23 and not iceGone() and not at(broom, lamb)
+(broom to lamb)
+---
+EVENT broom_home when (hour(clock) >= 23 or hour(clock) < 9) and not at(broom, limbo)
+(broom to limbo)
+---
+EVENT broom_morning when hour(clock) >= 9 and hour(clock) < 14 and not iceGone() and not at(broom, court)
+(broom to court)
+---
+SCENE broom-law with broom
+> [id broom_law] [once] Ask the Reeve what the law of the ice is
+JUSTICE (CONT'D). Two words and a hand.
+*She holds up a small hard palm.*
+JUSTICE. Say what you will. Keep what you shake on.
+*She lowers it.*
+JUSTICE. A lie is a thing a man makes with his mouth, and I'll not have a man hanged for his trade. A hand is a thing he gives. Give it, and I'll hold him to it if it takes the shirt off him.
+*She sniffs.*
+JUSTICE. Thirty-one winters since the last ice. They've forgotten everything on the banks. They think a liberty means nobody minds.
+*She puts the trumpet back to her ear.*
+JUSTICE. I mind.
+(learn liberty_known) (learn ice_nobodys)
+> [id broom_landing_topic] [once] [if you know liberty_known] Ask the Reeve what happens when the ice goes
+*'The Landing.' She says it the way a priest says Easter. 'On the last day, at two, I sit at the Glove Post and every bargain of the Fair is cried, hand to hand, both of 'em standing before me, and I land it. Then it's good from here to the sea, in any court that sits on dry ground.' She smiles, a small hard smile. 'What's not landed goes out with the river. Every Frost Fair there's a crowd of clever men who mean to be across the bridge with their money before two on the last day, so their bargains melt. And every Frost Fair there's a crowd of other clever men waiting at the bridge for them.' She shuts her eyes. 'It's the best day of the year.'*
+(learn landing_known)
+> [id broom_lie] [once] [if you know liberty_known] Ask the Reeve what makes a lie good
+*She opens one eye.*
+JUSTICE (CONT'D). Nobody's ever asked me that.
+*She thinks.*
+JUSTICE (she says). A bad lie wants you to believe it. A good lie wants you to want to. And the best, (beat) the best has a true thing in the middle of it, like a stone in a plum, that you bite on afterwards, and it hurts your tooth.
+*She shuts the eye.*
+JUSTICE. Come to the Bench at the Lamb tonight, if you think you can. I've a silver tongue for whoever makes me bite on something.
+(learn bench_known)
+---
+THING swan_plank: the watermen's plank, on swan_stairs is scenery
+ACROSS (blocking). Two watermen sit on the top of Swan Stairs with a plank across it between them, and a tin cup. 'A penny a stair,' says one of them. 'Shake on it.'
+LIFTED. The watermen's plank is lifted aside for you; they nod as you go by.
+---
+THING hay_plank: the watermen's plank, on hay_steps is scenery
+ACROSS (blocking). A waterman sits on the top of Hay Stairs with a plank across it and a tin cup. 'A penny a stair, friend. Shake on it.'
+LIFTED. The waterman lifts the plank aside for you.
+---
+SITUATION pay-stairs
+> [id pay_stairs] [unless stairsPaid] [unless watermenSour] [when (at(actor, swan_lane) or at(actor, hay_stairs) or at(actor, swan_foot) or at(actor, hay_foot) or at(actor, court)) and owedStairs(actor) > 1 and quantity(actor, gold) >= owedStairs(actor)] Pay the watermen a penny a stair
+*A penny a stair into the tin cup, one at a time, counted aloud by both watermen with great enjoyment.*
+ONE. There. Now you're a freeman of the stairs. Up and down as you like, both banks, till the thaw.
+*It is, you suspect, the most money anyone has given them in a month.*
+(1 minutes) (Decrease quantity(actor, gold) by owedStairs(actor).) (stairsPaid) (Set owedStairs(actor) to 0.) (Assert handKept(stair_bargain).) (swan_plank is lifted) (hay_plank is lifted)
+> [id pay_stairs_one] [unless stairsPaid] [when owedStairs(actor) == 1] Pay the watermen their one penny
+*One penny, into the tin cup, to applause.*
+(1 minutes) (pay 1 gold) (stairsPaid) (Set owedStairs(actor) to 0.) (Assert handKept(stair_bargain).)
+---
+// The watermen keep their word of freedom: a company that paid goes up and down both stairs as it likes.
+EVENT planks_stay when stairsPaid(party) and (state(swan_plank, across) or state(hay_plank, across))
+(swan_plank is lifted) (hay_plank is lifted)

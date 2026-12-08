@@ -1,0 +1,61 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_road_scout: the Ferryman's road scout, nowhere
+Role "a scout in a blue cord, looking for ways through the ridge". Ancestry human. Calling thief. Level 2.
+Peaceable. Pronouns she.
+*'The road is there whether I look at it or not,' she says. 'I am paid to look.'*
+---
+EVENT lc_recon_starts when lcScoutArrived(party) and at(lc_ferryman, green) and able(lc_ferryman) and able(lc_road_scout) and not lcReconFormed(party) and not lcRoadTold(party) and not lcTruce(party)
+(lcReconFormed) (lc_road_scout to green) (Set lcReconDue(party) to watch(clock) + 12.)
+---
+SITUATION lc-recon-prepares at green
+[if lc_road_scout is at green] [unless lcReconReported] [unless lcReconBought] [unless lcRoadTold] [when able(lc_road_scout)] *A scout with a blue cord is checking the west road against a scrap of paper.*
+---
+EVENT lc_recon_sets_out when lcReconFormed(party) and at(lc_road_scout, green) and able(lc_road_scout) and not lcRoadTold(party) and not lcReconBought(party) and not lcTruce(party) and not lcReconWest(party) and not lcReconBackGreen(party) and not lcReconReported(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party)
+(Retract at(lc_road_scout, green).) (lc_road_scout to lane) (lcReconWest) (Set lcReconDue(party) to watch(clock) + 6.)
+---
+EVENT lc_recon_reaches_west when lcReconWest(party) and at(lc_road_scout, lane) and able(lc_road_scout) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party)
+(no longer lcReconWest) (Retract at(lc_road_scout, lane).) (lc_road_scout to west_end) (lcReconPortal) (Set lcReconDue(party) to watch(clock) + 2.)
+---
+EVENT lc_recon_reaches_portal when lcReconPortal(party) and at(lc_road_scout, west_end) and able(lc_road_scout) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party)
+(no longer lcReconPortal) (Retract at(lc_road_scout, west_end).) (lc_road_scout to calx_portal) (lcReconLooking) (Set lcReconDue(party) to watch(clock) + 6.)
+---
+SITUATION lc-recon-at-portal at calx_portal
+[if lcReconLooking] [if lc_road_scout is at calx_portal] [when able(lc_road_scout)] *The Ferryman's scout is examining the old portal, taking her time over it.*
+---
+EVENT lc_recon_finds_road when lcReconLooking(party) and at(lc_road_scout, calx_portal) and able(lc_road_scout) and not lc_recon_fighting() and state(portal_inside, cleared) and not lcReconSeen(party)
+(lcReconSeen)
+---
+EVENT lc_recon_leaves_portal when lcReconLooking(party) and at(lc_road_scout, calx_portal) and able(lc_road_scout) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party) and (not state(portal_inside, cleared) or lcReconSeen(party))
+(no longer lcReconLooking) (lcReconBackWest) (Set lcReconDue(party) to watch(clock) + 2.)
+---
+EVENT lc_recon_reaches_west_on_return when lcReconBackWest(party) and at(lc_road_scout, calx_portal) and able(lc_road_scout) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party)
+(no longer lcReconBackWest) (Retract at(lc_road_scout, calx_portal).) (lc_road_scout to west_end) (lcReconBackLane) (Set lcReconDue(party) to watch(clock) + 6.)
+---
+EVENT lc_recon_reaches_lane_on_return when lcReconBackLane(party) and at(lc_road_scout, west_end) and able(lc_road_scout) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party)
+(no longer lcReconBackLane) (Retract at(lc_road_scout, west_end).) (lc_road_scout to lane) (lcReconReturnGreen) (Set lcReconDue(party) to watch(clock) + 1.)
+---
+EVENT lc_recon_reaches_green when lcReconReturnGreen(party) and at(lc_road_scout, lane) and able(lc_road_scout) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting() and watch(clock) >= lcReconDue(party)
+(no longer lcReconReturnGreen) (Retract at(lc_road_scout, lane).) (lc_road_scout to green) (lcReconBackGreen)
+---
+EVENT lc_recon_reports when lcReconBackGreen(party) and lcReconSeen(party) and not lcReconReported(party) and at(lc_road_scout, green) and able(lc_road_scout) and at(lc_ferryman, green) and able(lc_ferryman) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting()
+(lcReconReported) (no longer lcReconBackGreen)
+---
+EVENT lc_recon_orders_guard when lcReconReported(party) and not lcRoadTold(party) and not lcTruce(party)
+(lcRoadTold) (Set lcVanguardDue(party) to watch(clock) + 36.)
+---
+EVENT lc_recon_tries_again when lcReconBackGreen(party) and not lcReconSeen(party) and not lcRoadTold(party) and at(lc_road_scout, green) and able(lc_road_scout) and at(lc_ferryman, green) and able(lc_ferryman) and not lcReconBought(party) and not lcTruce(party) and not lc_recon_fighting()
+(no longer lcReconBackGreen) (Set lcReconDue(party) to watch(clock) + 144.)
+---
+SITUATION lc-recon-reported at green
+[if lcReconReported] [if lc_road_scout is at green] [if lc_ferryman is at green] [when able(lc_road_scout) and able(lc_ferryman)] *The scout has told the Ferryman that the western portal is open onto an old road.*
+---
+SITUATION lc-buy-scout
+> [id lc_buy_scout] [unless lcReconBought] [unless lcReconReported] [unless lcRoadTold] [unless lcTruce] [when at(lc_road_scout, site) and able(lc_road_scout) and not lc_recon_fighting()] Pay the scout two coin to leave the road alone
+*She weighs the coins, then folds the scrap of paper into her pocket. 'I can look for work farther west.' She goes without reporting.*
+(10 minutes) (pay 2 gold) (Increase quantity(lc_road_scout, gold) by 2.) (lcReconBought) (lc_road_scout leaves)
+---
+EVENT lc_recon_withdraws when lcTruce(party) and at(lc_road_scout, ?place) and able(lc_road_scout) and not lc_recon_fighting()
+(Retract at(lc_road_scout, ?place).)

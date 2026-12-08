@@ -2,18 +2,29 @@
   "version": 1,
   "source": [
     "hill.kyr",
-    "scenes.kyr",
+    "scenes.scene",
     "people.kyr",
+    "people.scene",
     "works.kyr",
+    "works.scene",
     "creatures.kyr",
+    "creatures.scene",
     "finds.kyr",
+    "finds.scene",
     "wake.kyr",
+    "wake.scene",
     "keeping.kyr",
+    "keeping.scene",
     "quests.kyr",
+    "quests.scene",
     "lore.kyr",
+    "lore.scene",
     "long-coins.kyr",
+    "long-coins.scene",
     "count.kyr",
-    "placed.kyr"
+    "count.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"

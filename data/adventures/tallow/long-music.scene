@@ -1,0 +1,24 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SITUATION lc-music-score at west_end
+[if lcMusicPlaying] [if lc_cell is at west_end] [when able(lc_cell)] *The players have counted {lcMusicGood(party)} good turns and {lcMusicMissed(party)} missed.*
+---
+EVENT lc_music_round_finished when lcMusicPlaying(party) and lcMusicRound(party) and at(party, west_end) and able(party) and at(lc_cell, west_end) and able(lc_cell) and not lcCellDefied(party) and not lcCellPaid(party) and not lcTruce(party) and watch(clock) >= lcMusicRoundDue(party)
+(no longer lcMusicRound)
+---
+EVENT lc_music_won when lcMusicPlaying(party) and not lcMusicRound(party) and lcMusicGood(party) >= 2 and at(party, west_end) and able(party) and at(lc_cell, west_end) and able(lc_cell) and not lcCellDefied(party) and not lcCellPaid(party) and not lcTruce(party) and quantity(lc_cell, rations) >= 1
+*The fiddler stops on the last note. 'That will do.' Her companion breaks a ration from their pack and gives it to you. 'The guard will have to sing for the rest.' They pick up the pack.*
+(Decrease quantity(lc_cell, rations) by 1.) (Increase quantity(party, rations) by 1.) (no longer lcMusicPlaying)
+---
+EVENT lc_music_lost when lcMusicPlaying(party) and not lcMusicRound(party) and lcMusicMissed(party) >= 2 and at(party, west_end) and able(party) and at(lc_cell, west_end) and able(lc_cell) and not lcCellDefied(party) and not lcCellPaid(party) and not lcTruce(party)
+*The fiddler gives the last note to her companion, who gets it wrong too. 'That is a fair way to end,' she says. They pick up the pack.*
+(no longer lcMusicPlaying)
+---
+EVENT lc_music_time when lcMusicPlaying(party) and not lcMusicRound(party) and lcMusicGood(party) < 2 and lcMusicMissed(party) < 2 and watch(clock) >= lcMusicDue(party) and at(party, west_end) and able(party) and at(lc_cell, west_end) and able(lc_cell)
+*'We must go,' says the fiddler. She puts the bow away and picks up the pack.*
+(no longer lcMusicPlaying)
+---
+EVENT lc_music_abandoned when lcMusicPlaying(party) and (not at(party, west_end) or not able(party) or not at(lc_cell, west_end) or not able(lc_cell) or lcCellDefied(party) or lcCellPaid(party) or lcCellLeft(party) or lcTruce(party))
+(no longer lcMusicPlaying) (no longer lcMusicRound)

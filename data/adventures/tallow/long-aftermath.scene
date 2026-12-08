@@ -1,0 +1,50 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SCENE lc-withdrawal with lc_ferryman
+> [id lc_withdrawal] [once] [when lcTermsHeard(party) and lcRaidArrived(party) and lc_enemy_present() and not lcTruce(party)] Ask what it would take to withdraw his men
+*'Four rations,' he says. 'I can use them to get my men to another post. I will order them off the bank and the old road. It is not a promise that the war is over.'*
+(learn lc_withdrawal_cost)
+---
+SITUATION lc-bargain
+> [id lc_bargain] [if lc_ferryman is at green] [if you know lc_boats_memory] [if you know lc_withdrawal_cost] [unless lcBargained] [unless lcTruce] [when at(lc_quartermaster, site) and able(lc_quartermaster) and able(lc_ferryman) and lc_enemy_present()] Ask Merren to bargain with the Ferryman
+*Merren goes down to the trough and speaks with the Ferryman. When she returns she is angry, though not with you.*
+QUARTERMASTER. Three rations. He says he will take three. Do not ask me to call it kindness.
+(an hour) (lcBargained) (learn lc_bargained_cost)
+> [id lc_buy_withdrawal] [if you know lc_withdrawal_cost] [unless lcBargained] [unless lcTruce] [when at(lc_ferryman, site) and able(lc_ferryman) and lc_enemy_present() and quantity(actor, rations) >= 4] Give the Ferryman four rations to withdraw his men
+*The Ferryman counts the food himself. 'My men leave the bank and the old road,' he says. 'This buys Swallet a breathing-space, not the end of the war.' He sends the word along the west road.*
+(an hour) (Decrease quantity(actor, rations) by 4.) (Increase quantity(lc_ferryman, rations) by 4.) (Set lcFoeFood(actor) to 4.) (lcTruce)
+> [id lc_buy_bargained] [if lcBargained] [unless lcTruce] [when at(lc_ferryman, site) and able(lc_ferryman) and lc_enemy_present() and quantity(actor, rations) >= 3] Give the Ferryman three rations to withdraw his men
+*The Ferryman counts the food himself. 'My men leave the bank and the old road,' he says. 'This buys Swallet a breathing-space, not the end of the war.' He sends the word along the west road.*
+(an hour) (Decrease quantity(actor, rations) by 3.) (Increase quantity(lc_ferryman, rations) by 3.) (Set lcFoeFood(actor) to 3.) (lcTruce)
+---
+EVENT lc_raiders_withdraw when lcTruce(party) and at(lc_raiders, bank) and able(lc_raiders)
+(Retract at(lc_raiders, bank).)
+---
+EVENT lc_garrison_withdraws when lcTruce(party) and at(lc_garrison, bank) and able(lc_garrison)
+(Retract at(lc_garrison, bank).)
+---
+EVENT lc_guard_from_portal when lcTruce(party) and at(lc_vanguard, calx_portal) and able(lc_vanguard)
+(Retract at(lc_vanguard, calx_portal).)
+---
+EVENT lc_guard_from_road when lcTruce(party) and at(lc_vanguard, calx_way) and able(lc_vanguard)
+(Retract at(lc_vanguard, calx_way).)
+---
+EVENT lc_guard_from_gate when lcTruce(party) and at(lc_vanguard, gate_house) and able(lc_vanguard)
+(Retract at(lc_vanguard, gate_house).)
+---
+EVENT lc_convoy_from_portal when lcTruce(party) and at(lc_convoy, calx_portal) and able(lc_convoy)
+(Retract at(lc_convoy, calx_portal).)
+---
+EVENT lc_convoy_from_road when lcTruce(party) and at(lc_convoy, calx_way) and able(lc_convoy)
+(Retract at(lc_convoy, calx_way).)
+---
+EVENT lc_convoy_from_gate when lcTruce(party) and at(lc_convoy, gate_house) and able(lc_convoy)
+(Retract at(lc_convoy, gate_house).)
+---
+SITUATION lc-truce-at-green at green
+[if lcTruce] [when lcFoeFood(party) >= 3] *The Ferryman's men have gone from the bank and the old road. He took the rations in return.*
+---
+SITUATION lc-truce-at-inn at taproom
+[if lcTruce] [if lc_quartermaster is at taproom] [when lcFoeFood(party) >= 3 and able(lc_quartermaster)] *Merren folds the paper boat flat. 'A breathing-space,' she says. 'We had better use it.'*

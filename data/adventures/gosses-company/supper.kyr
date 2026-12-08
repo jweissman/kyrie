@@ -9,7 +9,7 @@ Module pentrice "Gosse's Company" {
   // (invited by the Master, Dame Gammage, Tunstall or the widow herself, or in by the kitchen as a waiter) may speak,
   // once in each course, and what it says moves the Bench, who vote at ten. Without it, the supper goes on all the
   // same, and the Bench votes as it came in.
-  //
+  // 
   // Eight courses of two watches each, from an hour after the play, at the parlour: each tells what is said, then
   // what is said next, then (if the company spoke) how it was taken.
   Measure supperBeat(place). Measure supperAt(place). Measure endedAt(place).
@@ -22,34 +22,9 @@ Module pentrice "Gosse's Company" {
   Query midCourse() means watch(clock) >= supperAt(pentrice) + 1.
   Query courseDone() means watch(clock) >= supperAt(pentrice) + 2.
   Query speaking(a: group) means atSupper(a) and supperOn(pentrice) and midCourse().
-
-  Rule supper_begins when playEnded(pentrice) and ghostPlay(pentrice) and watch(clock) >= endedAt(pentrice) + 6 and not supperOn(pentrice) and not supperOver(pentrice) {
-    Assert supperOn(pentrice). Set supperBeat(pentrice) to 1. Set supperAt(pentrice) to watch(clock). }
-  // The Bench, the Master and the clerk go up to the Hill; Sukey keeps the door.
-  Rule supper_gathers when supperOn(pentrice) and critic(?c) and at(?c, ?p) and not at(?c, orde_parlour) { Retract at(?c, ?p). Assert at(?c, orde_parlour). }
-  Rule supper_clerk when supperOn(pentrice) and at(tunstall, ?p) and not at(tunstall, orde_parlour) { Retract at(tunstall, ?p). Assert at(tunstall, orde_parlour). }
-  Rule supper_master when supperOn(pentrice) and at(clemency, ?p) and not at(clemency, orde_parlour) { Retract at(clemency, ?p). Assert at(clemency, orde_parlour). }
-  Rule supper_door when supperOn(pentrice) and at(party, orde_parlour) and not guest(party) and not servant(party)
-    says "Sukey Rowe meets you in the hall with a tray in her hands and her foot already against the door. 'The Bench is at supper,' she says, 'and the old mistress said nobody, and she meant you particularly, whoever you are.' And you are on the step in Hill Street with the door shut and the sound of argument on the other side of it." {
-    Retract at(party, orde_parlour). Assert at(party, hill). }
-  Rule supper_ends when supperOver(pentrice) and critic(?c) and at(?c, orde_parlour) and bedFor(?c, ?h) { Retract at(?c, orde_parlour). Assert at(?c, ?h). }
-  Rule supper_clerk_home when supperOver(pentrice) and at(tunstall, orde_parlour) { Retract at(tunstall, orde_parlour). Assert at(tunstall, office_hall). }
   Initially Assert bedFor(clay, owl_room). Initially Assert bedFor(gammage, gullet). Initially Assert bedFor(mallory, canon_study). Initially Assert bedFor(callow, owl_room).
-
   // ── How a company comes to supper ──────────────────────────────────────────────────────────────────────────────
   Query supperAhead() means playEnded(pentrice) and ghostPlay(pentrice) and not supperOver(pentrice).
-  Topic clem_invite with clemency "Ask the Master whether you may come to the Bench's supper" when supperAhead() and (clemTold(clemency) or clemBowed(clemency)) and not clemCold(clemency) and not guest(actor) once {
-    Says "The Master considers you. 'My mother's house,' she says. 'Her table. She will want to look at you, and then she will want to know what you think, and then she will tell you what you think.' She very nearly smiles. 'Come. Sit by me, and if Mr Carrow says allegory again you may kick him.'".
-    On discuss { Assert guest(actor). }
-  }
-  Topic gammage_invite with gammage "Ask Dame Gammage where the Bench goes now" when supperAhead() and (understanding(swale) or gammageWon()) and not guest(actor) once {
-    Says "'To supper,' says Dame Gammage, 'at the Ordes', to be fed and to argue and to be fed again. Old Urania makes a pie.' She hands you her bag of nuts and her bonnet. 'You'll carry these. Nobody ever looks at who carries a critic's bag; it's the most invisible thing in Imbar.'".
-    On discuss { Assert guest(actor). }
-  }
-  Topic tunstall_invite with tunstall "Ask Tunstall what becomes of the sticks now" when supperAhead() and (tallyman(actor) or stickStill(actor)) and not guest(actor) once {
-    Says "'They are read to the Bench at supper,' says Tunstall, 'by the custom of the Orde house, which is older than the Office.' He looks at you. 'A tallyman carries the sticks. Even one who laid his down.' He gives you the bundle.".
-    On discuss { Assert guest(actor). }
-  }
   Action take_barge "Go over the river with the Bench, in the Lord Mayor's barge" at wheel {
     Time 3.
     Requires guest(actor) and supperAhead() and tday(pentrice) == 4.
@@ -73,13 +48,9 @@ Module pentrice "Gosse's Company" {
     Result "The cook looks you up and down, says the Guildhall never sends anybody who can carry a tureen, and gives you one. In a moment you are in an apron in the parlour doorway with the soup.".
     Otherwise "The cook says the Guildhall never sends anybody, and shuts the area door.".
   }
-
   // ── I. The true things ─────────────────────────────────────────────────────────────────────────────────────────
   Rule c1_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 1 and not courseOpen(course_one)
     says "Sukey Rowe throws open the parlour doors and announces the Bench of the Trial as if it were a single dish: 'The Bench, Mistress.' Mistress Urania Orde receives them by the fire, in lavender. Ormsby Clay comes first, with his printed Siege of Arle under his arm and the look of a man kept up past his principles; then Dame Thalia Gammage, in her bonnet, with a bag of nuts in case the supper is genteel; then Canon Mallory, from the night office, who kisses the widow's hand and will not meet her eye; and last, in a coat even newer than yesterday's, yawning, Nym Carrow. Behind them comes Abel Tunstall with the night's sticks in a bundle, who stands by the door, as he has every Trial for twenty years, until he is told to sit. The Master of Plain Speech is at the window with her back to the room. URANIA: Sit, all of you. By the custom of this house, which was my husband's, nobody votes until they have eaten, and nobody eats until they have said one true thing about the play. Ormsby, you are the oldest. Begin." { Assert courseOpen(course_one). }
-  Observe c1_true at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 1 and midCourse() "CLAY: It was too long. GAMMAGE: It was not long enough. MALLORY: It was... very well acted. (He looks into his empty plate as if the soup might be at the bottom of it.) CALLOW: It was an allegory. URANIA: That is four true things, and one of them Mr Carrow's. Sukey: the soup.".
-  Observe c1_guest at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 1 and midCourse() and guest(party) "Urania Orde turns her bright eyes on you. 'And you. You were in it, or near it; I saw you. You may say yours when you have thought of one. Nobody ever has one ready.'".
-  Observe c1_waiter at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 1 and midCourse() and servant(party) "Urania Orde looks twice at the new waiter, and says nothing, and holds out her glass.".
   Action c1_truth(actor: group, site: place) "Say your true thing: that everybody in it was laughing at somebody they loved" {
     Time 0.
     Requires speaking(actor) and supperBeat(pentrice) == 1 and at(actor, site) and not spoke(course_one).
@@ -87,12 +58,9 @@ Module pentrice "Gosse's Company" {
     Result "You say it. It comes out simpler than you meant. Urania Orde sets down her glass. 'Yes,' she says, as if she had been waiting some time for somebody to; and across the table Canon Mallory, who has been looking at his plate, looks up.".
   }
   Relation trueSaid(group).
-  Rule c1_close when supperOn(pentrice) and supperBeat(pentrice) == 1 and courseDone() { Set supperBeat(pentrice) to 2. Set supperAt(pentrice) to watch(clock). }
-
   // ── II. The soup: an allegory ──────────────────────────────────────────────────────────────────────────────────
   Rule c2_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 2 and not courseOpen(course_two)
     says "The soup is pea, and very hot, and Nym Carrow burns his mouth on it and goes on talking. CALLOW: An allegory, I say, and the most daring thing said on a stage in this City in forty years. The Alderman is the Office. The Fountain is liberty, which has never run. The bear— GAMMAGE: The bear is a bear, you silly boy. I've fed her. CALLOW: The bear is the people. GAMMAGE: Then the people want honey and a lie-down, which I could have told you without a play. CALLOW: It's an allegory. GAMMAGE: Everything's an allegory to a man with nine crowns of debt. CLAY (who has been waiting): My objection is not to what it means, but to what it is. A ghost, a bear, a fountain; a funeral and a wedding; a parlour, a square, a garden and a grave; a day, a night and a moon. Aulus Fenne allows a comedy one place, one day, and no animal larger than a dog. GAMMAGE: Aulus Fenne never had to fill the Wheel on a wet Thursday. CLAY: Aulus Fenne filled the stone theatre that lies under the Wheel's yard, madam, for forty years, with three actors and a mask apiece. GAMMAGE: And where is it now? CLAY (after a pause): Under the Wheel's yard." { Assert courseOpen(course_two). }
-  Observe c2_more at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 2 and midCourse() "CALLOW (to his soup): Allegory. CLEMENCY (from the window, very gravely): Mr Clay is right, of course. The play went to four places. I counted. A licensed comedy should stay where it is put, like a clerk.".
   Relation triedPlease(group).
   Action c2_please(actor: group, site: place) "Tell Mr Clay that the rule of all rules is to please, and the Wheel was pleased" {
     Time 0.
@@ -115,8 +83,6 @@ Module pentrice "Gosse's Company" {
     On success { Assert spoke(course_two). Increase regard(clay) by 1. Increase slight(gammage) by 1. }
     Result "Clay looks at you with the pleased surprise of a man who has found a second copy of a rare book. Dame Gammage cracks a nut, very loudly, and looks at the ceiling.".
   }
-  Rule c2_close when supperOn(pentrice) and supperBeat(pentrice) == 2 and courseDone() { Set supperBeat(pentrice) to 3. Set supperAt(pentrice) to watch(clock). }
-
   // ── III. The verb ──────────────────────────────────────────────────────────────────────────────────────────────
   Rule c3_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 3 and not courseOpen(course_three) and not linesClean()
     says "MALLORY: I will not pretend I did not laugh. I laughed. That is my complaint. A man of my cloth sat in the lords' room in front of the City and laughed at— at— (He stops.) GAMMAGE: At what? MALLORY: You know at what. GAMMAGE: I don't. Say it. MALLORY: At the Alderman's... in the Council... the verb. GAMMAGE: Which verb? MALLORY: The verb of getting up. CLEMENCY (from the window, gravely): The Canon is right. One can hardly get out of a chair in this City tonight without blushing. I have got up four times since we came in, and each time I thought the Office should be told. CALLOW: There! The Master herself— CLEMENCY: I was agreeing with the Canon, Mr Carrow. URANIA (very quietly, into her glass): Ezra used to say it of himself. 'I rise, my dear, as I always rise.' Every morning, in that doorway, in his nightcap. I had forgotten. For a moment nobody says anything, and the Master at the window does not turn round." { Assert courseOpen(course_three). }
@@ -140,8 +106,6 @@ Module pentrice "Gosse's Company" {
     On success { Assert spoke(course_three). Increase regard(mallory) by 2. Increase slight(gammage) by 2. Increase slight(callow) by 1. }
     Result "The Canon looks at you with great gratitude and a little alarm, like a man rescued by somebody he would not have chosen. Dame Gammage says 'Filth' as if she were trying the word on for size, and takes it off again, and does not speak to you until the pie.".
   }
-  Rule c3_close when supperOn(pentrice) and supperBeat(pentrice) == 3 and courseDone() { Set supperBeat(pentrice) to 4. Set supperAt(pentrice) to watch(clock). }
-
   // ── IV. The pie ────────────────────────────────────────────────────────────────────────────────────────────────
   Rule c4_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 4 and not courseOpen(course_four) and not clemBowed(clemency)
     says "Sukey brings in the pie: a great raised pie, veal and ham, glazed, in a paper frill. There is a short silence round the table. GAMMAGE: Is that— URANIA: It is. Cut it, Ormsby. Decide about the egg. (Clay cuts, very carefully, round the egg.) URANIA: That was my pie, in the second scene. Veal and ham with a whole egg in the middle, so that whoever cuts it has to decide whether to cut the egg. Ezra always cut round it. And that (she points with her fork) is my hearth-rug. Everybody looks at the hearth-rug. URANIA: He proposed to me on it, on his knees, with crumbs on them, and I said no the first time, because of the crumbs. Whoever wrote that play has eaten in this house. (At the window the Master does not turn round.) MALLORY: Urania, if it distresses you— URANIA: Distresses me? Hugh, I laughed until the Office had to help me down the gallery stairs." { Assert courseOpen(course_four). }
@@ -172,8 +136,6 @@ Module pentrice "Gosse's Company" {
     On success { Assert spoke(course_four). Increase clemTrust(clemency) by 1. }
     Result "You say nothing, and help yourself to pie. At the window the Master's shoulders come down perhaps half an inch.".
   }
-  Rule c4_close when supperOn(pentrice) and supperBeat(pentrice) == 4 and courseDone() { Set supperBeat(pentrice) to 5. Set supperAt(pentrice) to watch(clock). }
-
   // ── V. The old days ────────────────────────────────────────────────────────────────────────────────────────────
   Rule c5_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 5 and not courseOpen(course_five)
     says "The pie goes round, and the claret, and the Bench thaws as a Bench does after pie. Dame Gammage, with her bonnet off at last, tells the table about the Trial of the year the Arle came up into the Wheel's yard, the Drowned Juliet, when Doll Lacy played the tomb scene up to her knees in river and would not stop, and the yard stood in the water and wept; and about the year the Wheel burned, and the Children played The Patient Daughter in the bear-garden among the dogs, and an angel was bitten and went on. CALLOW: None of that is criticism. GAMMAGE: All of it is. You'll learn, if you live. The Canon, mellow now, observes that the Office's fines have bought the choir's surplices for forty years, seven crowns in every ten, and from the door Tunstall says, 'Seven in ten,' and the Canon says, 'So every time Gosse's Company says a word it shouldn't, an angel gets a new sleeve,' and laughs, and is shocked, and laughs again." { Assert courseOpen(course_five). }
@@ -195,8 +157,6 @@ Module pentrice "Gosse's Company" {
     On success { Assert spoke(course_five). Increase regard(mallory) by 1. }
     Result "You put the whole egg out of the pie on the Canon's plate, with a flourish. He looks at it, and at Urania, who is laughing behind her napkin, and then he eats it, slowly, with immense dignity, to the end.".
   }
-  Rule c5_close when supperOn(pentrice) and supperBeat(pentrice) == 5 and courseDone() { Set supperBeat(pentrice) to 6. Set supperAt(pentrice) to watch(clock). }
-
   // ── VI. The tally ──────────────────────────────────────────────────────────────────────────────────────────────
   Rule c6_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 6 and not courseOpen(course_six) and not knows(party, lamplighter_known)
     says "URANIA: Abel. The sticks. Abel Tunstall comes to the table with the night's tally in its bundle and reads it out, as he has every Trial for twenty years, in a voice like a ruler: so many notches, at a crown a notch. Carrow gets to his feet. CALLOW: There it is. Forty years of a muzzle with a motto. A City that fines a crown for every true word— CLEMENCY (turning from the window): The Office was not made because a mayor was laughed at, Mr Carrow. URANIA: No. It was not. (She looks at Tunstall, who is looking at his sticks.) On the second night of the singing a lamplighter was up his ladder in the Chepe when the crowd came up it singing the fool's song, and somebody shook the ladder for the joke, and he fell. Ezra made the Office the next week. He took the boy into it. Sit down, Abel. And Carrow sits down; and so does Tunstall, for the first time in twenty years." { Assert courseOpen(course_six). Assert lampTold(pentrice). }
@@ -229,19 +189,9 @@ Module pentrice "Gosse's Company" {
     On success { Assert spoke(course_six). Increase regard(callow) by 2. Increase regard(gammage) by 1. }
     Result "'I didn't count,' you say. 'I watched.' Tunstall, at the table, does not look up from his sticks; but he says, 'That is true. I took the stick myself,' and Carrow claps, alone, and Urania Orde lets him.".
   }
-  Rule c6_close when supperOn(pentrice) and supperBeat(pentrice) == 6 and courseDone() { Set supperBeat(pentrice) to 7. Set supperAt(pentrice) to watch(clock). }
-
   // ── VII. What you would vote ───────────────────────────────────────────────────────────────────────────────────
   Rule c7_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and not courseOpen(course_seven)
     says "URANIA: Now. Not the vote: the Bench votes at ten at the Guildhall, as the charter says, and not in my parlour. But what you would vote, if it were now. Ormsby. And they tell her, each in turn, as the candles burn down." { Assert courseOpen(course_seven). }
-  Observe c7_clay_for at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and clayWon() "CLAY: For it. Against every rule I hold. I shall write a very severe notice and vote for it, and I do not expect to be understood.".
-  Observe c7_clay_against at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not clayWon() "CLAY: Against. It is a fine thing broken into pieces, and a Patent should go to a whole thing. I am sorry for it. I am often sorry; it is my profession.".
-  Observe c7_gammage_for at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and gammageWon() "GAMMAGE: For. Of course for. It made me laugh till I hurt and then it made me cry, which is all I have ever asked of a play, and I have been asking for forty years.".
-  Observe c7_gammage_against at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not gammageWon() "GAMMAGE: Against, God help me. I wanted to love it, and it wouldn't let me. It kept stopping to be clever.".
-  Observe c7_mallory_for at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and malloryWon() "MALLORY: For. I shall have to preach on it, which I dislike. For.".
-  Observe c7_mallory_against at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not malloryWon() "MALLORY: Against. Not for the verb. For Ezra. Forgive me, Urania. URANIA: Nothing to forgive, Hugh. You were always wrong about him.".
-  Observe c7_callow_for at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and callowWon() "CALLOW: For. Obviously. It's— (he stops, and for once does not say it) —it is very good.".
-  Observe c7_callow_against at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not callowWon() "CALLOW: Against. It lost its nerve. A satire that loves its target is a sermon with a bear in it.".
   Relation appealMade(place). Relation triedAppeal(group).
   Action c7_appeal(actor: group, site: place) "Make the company's case to the Bench, once, for all of them" {
     Time 0.
@@ -258,21 +208,12 @@ Module pentrice "Gosse's Company" {
     On success { Assert spoke(course_seven). Assert appealMade(pentrice). }
     Result "You stand up at the Ordes' table among the pie and the candles and give them the Epilogue as Gosse gave it, word for word, as one of the profession can: 'So ends our town, sirs, which was never yours...' And at 'and first, as dead men may,' Urania Orde puts her hand over her eyes, and keeps it there until you have finished.".
   }
-  // The case made: each judge not yet won is moved a little toward it.
-  Rule appeal_clay when appealMade(pentrice) and not clayWon() and not appealTook(clay) { Assert appealTook(clay). Increase regard(clay) by 1. }
-  Rule appeal_gammage when appealMade(pentrice) and not gammageWon() and not appealTook(gammage) { Assert appealTook(gammage). Increase regard(gammage) by 1. }
-  Rule appeal_mallory when appealMade(pentrice) and not malloryWon() and not appealTook(mallory) { Assert appealTook(mallory). Increase regard(mallory) by 1. }
-  Rule appeal_callow when appealMade(pentrice) and not callowWon() and not appealTook(callow) { Assert appealTook(callow). Increase regard(callow) by 1. }
   Relation appealTook(group).
   // Whoever said one true thing at the start, Urania remembers at the end.
   Rule true_remembered at orde_parlour when trueSaid(party) and supperOn(pentrice) and supperBeat(pentrice) == 7 and courseDone() once
     says "Urania Orde, before she lets them go, turns to the Canon. 'Hugh. The waiter, or the guest, or whatever this one is, said a true thing at the start. Everybody in it was laughing at somebody they loved. Ezra would have said so. Think about it on your way home.'" { Increase regard(mallory) by 1. }
-  Rule c7_close when supperOn(pentrice) and supperBeat(pentrice) == 7 and courseDone() { Set supperBeat(pentrice) to 8. Set supperAt(pentrice) to watch(clock). }
-
   // ── VIII. A comedy of this supper ──────────────────────────────────────────────────────────────────────────────
   Rule c8_open at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 8 and not courseOpen(course_eight)
     says "It is past one. The candles are down to the last inch, Carrow is asleep with his cheek on his notebook, and Dame Gammage is eating the last of the pie with her fingers. URANIA: Somebody should make a comedy of this evening. CLAY: Nobody would license it. CLEMENCY (turning from the window at last; and for a moment, in the low light, she is very like her mother): Somebody might. Urania looks at her daughter for a long while and says nothing whatever, which from her is a speech. SUKEY (at the door): The carriages, Mistress. And the Bench gets up, and finds its hats, and goes out into Hill Street in a row, in no order at all." { Assert courseOpen(course_eight). }
-  Observe c8_farewell at orde_parlour when supperOn(pentrice) and supperBeat(pentrice) == 8 and midCourse() and (guest(party) or servant(party)) "At the door Urania Orde takes your hand. 'Come again when there isn't a play,' she says. 'We don't have anything to say then, and it is very restful.'".
-  Rule c8_close when supperOn(pentrice) and supperBeat(pentrice) == 8 and courseDone() { Assert supperOver(pentrice). Retract supperOn(pentrice). }
   Milestone ms_supper "sat at the Bench's supper and spoke for the play" worth 300 when supperOver(pentrice) and (guest(party) or servant(party)) and (spoke(course_two) or spoke(course_three) or spoke(course_six)).
 }

@@ -1,0 +1,88 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_nella: Nella of the west road, at lc_nella_croft
+Role "a crofter with a head for sums". Ancestry human. Peaceable. Pronouns she.
+*Nella holds a hen under one arm and a folded bill in her other hand.*
+NELLA. One of these is making a fuss for a reason.
+---
+SITUATION lc-nella-croft-scene at lc_nella_croft
+*A low stone house sits behind a thorn hedge. A line of washing runs from the chimney to a pear tree.*
+---
+PERSON lc_cell: the Ferryman's people, nowhere
+Role "people carrying provisions for the road guard". Level 2. Peaceable.
+*'The road is hungry,' one of them says. 'So are we. We have food to deliver, and a long walk home.'*
+---
+SCENE lc-cult-word with lc_quartermaster
+> [id lc_cult_word] [once] [when lcRoadTold(party) and knows(party, lc_enemy_news) and lc_cell_kind(lc_cult) and not lcCellLeft(party) and not lcTruce(party)] Ask Merren who feeds the road guard
+MERREN (Merren says). The counting circle. They keep their meetings private, but the accounts are good. The Ferryman uses their people to carry food to his guard by the west road and the buried portal.
+(learn lc_cell_route)
+> [id lc_music_word] [once] [when lcRoadTold(party) and knows(party, lc_enemy_news) and lc_cell_kind(lc_musicians) and not lcCellLeft(party) and not lcTruce(party)] Ask Merren who feeds the road guard
+MERREN (Merren says). Travelling players. They play at the Ferryman's posts and carry food between them. There are worse tunes, and better employers. They take the west road to the buried portal.
+(learn lc_cell_route)
+> [id lc_band_word] [once] [when lcRoadTold(party) and knows(party, lc_enemy_news) and lc_cell_kind(lc_marauders) and not lcCellLeft(party) and not lcTruce(party)] Ask Merren who feeds the road guard
+MERREN (Merren says). The west-road band. They robbed that road before the Ferryman hired them to keep it. Now they carry food by the west road to his guard at the buried portal.
+(learn lc_cell_route)
+---
+EVENT lc_cell_order when lcRoadTold(party) and not lcCellOrdered(party) and not lcTruce(party)
+(lcCellOrdered) (Set lcCellDue(party) to watch(clock) + 6.)
+---
+EVENT lc_cell_arrives when lcCellOrdered(party) and not lcCellArrived(party) and not lcTruce(party) and able(lc_cell) and watch(clock) >= lcCellDue(party)
+(lcCellArrived) (lc_cell to west_end) (Set lcCellWalkDue(party) to watch(clock) + 3.) (lcCellWalking)
+---
+EVENT lc_cell_walks when lcCellWalking(party) and at(lc_cell, west_end) and able(lc_cell) and not lcCellDefied(party) and not lcCellDiverted(party) and not lcTruce(party) and not lcMusicPlaying(party) and watch(clock) >= lcCellWalkDue(party)
+(Retract at(lc_cell, west_end).) (lc_cell to calx_portal) (no longer lcCellWalking) (lcCellAtPortal)
+---
+EVENT lc_cell_delivers when lcCellAtPortal(party) and at(lc_cell, calx_portal) and able(lc_cell) and at(lc_vanguard, calx_portal) and able(lc_vanguard) and quantity(lc_cell, rations) >= 1 and not lcCellDefied(party) and not lcTruce(party)
+(Increase quantity(lc_vanguard, rations) by quantity(lc_cell, rations).) (Set quantity(lc_cell, rations) to 0.) (lcCellDelivered)
+---
+SITUATION lc-buy-cell-food
+> [id lc_buy_cell_food] [unless lcCellDefied] [unless lcCellPaid] [unless lcCellLeft] [when at(lc_cell, site) and able(lc_cell) and quantity(lc_cell, rations) >= 1] Buy the Ferryman's people out of their food for three coin
+*They count the coins, then hand over the food. 'We will have to tell him,' one says. 'He will not be pleased.'*
+(10 minutes) (pay 3 gold) (Increase quantity(lc_cell, gold) by 3.) (Increase quantity(actor, rations) by quantity(lc_cell, rations).) (Set quantity(lc_cell, rations) to 0.) (lcCellPaid)
+> [id lc_threaten_cell] [unless lcCellDefied] [unless lcCellPaid] [unless lcCellLeft] [when at(lc_cell, site) and able(lc_cell)] Draw on the Ferryman's people
+*The nearest of them puts the pack down. They draw together.*
+(time 0) (lcCellDefied) (Retract peaceable(lc_cell).) (Assert assails(lc_cell, actor).)
+---
+SITUATION lc-cell-receipts at west_end
+[if lc_cell is at west_end] [if you know lc_cell_route] [unless lcCellAccountTried] [unless lcCellPaid] [unless lcCellDiverted] [unless lcCellDefied] [when able(lc_cell) and lc_cell_kind(lc_cult)] *The circle's book lists Dym: two sacks, Nella: two, Teal: three. The tied receipts say Dym gave two, Nella one and Teal three. Nella's receipt has a folded copy beneath it.*
+---
+SITUATION lc-take-cell-food
+> [id lc_take_cell_food] [when at(lc_cell, site) and not able(lc_cell) and quantity(lc_cell, rations) >= 1] Take the Ferryman's people's remaining food
+*You open their pack and take the food.*
+(10 minutes) (Increase quantity(actor, rations) by quantity(lc_cell, rations).) (Set quantity(lc_cell, rations) to 0.)
+---
+EVENT lc_circle_starts_back when lcCellDiverted(party) and lc_cell_kind(lc_cult) and at(lc_cell, west_end) and able(lc_cell) and not lcCircleReturning(party) and not lcCellLeft(party)
+(Retract at(lc_cell, west_end).) (lcCellLeft) (lcCircleReturning) (Set lcCircleReturnDue(party) to watch(clock) + 3.)
+---
+EVENT lc_circle_reaches_croft when lcCircleReturning(party) and able(lc_cell) and watch(clock) >= lcCircleReturnDue(party)
+(no longer lcCircleReturning) (lc_cell to lc_nella_croft)
+---
+EVENT lc_circle_repays_nella when lcCellDiverted(party) and lc_cell_kind(lc_cult) and at(lc_cell, lc_nella_croft) and able(lc_cell) and at(lc_nella, lc_nella_croft) and able(lc_nella) and quantity(lc_cell, rations) >= 1 and not lcNellaRepaid(party)
+(Decrease quantity(lc_cell, rations) by 1.) (Increase quantity(lc_nella, rations) by 1.) (lcNellaRepaid)
+---
+EVENT lc_nella_catches_hand when lcNellaRepaid(party) and not lcNellaCut(party) and at(party, lc_nella_croft) and at(lc_nella, lc_nella_croft) and able(lc_nella)
+*Nella catches her hand on a nail while opening the returned sack. She puts the hen down and presses her thumb over the cut.*
+(lcNellaCut) (Assert strikes(lc_nella_nail, lc_nella).)
+---
+SITUATION lc-nella-cut-seen at lc_nella_croft
+[if lcNellaCut] [if lc_nella is at lc_nella_croft] [when able(lc_nella) and memberOf(?patient, lc_nella) and needsCare(?patient)] *Nella has wrapped her cut hand in a corner of her apron.*
+---
+SCENE lc-nella-ring with lc_nella
+> [id lc_nella_ring] [once] [unless you know lc_ring_known] [when lcNellaRepaid(party)] Ask Nella what she knows of the hill
+NELLA (CONT'D). My grandmother kept a tally for the miners. She drew a passage behind the Quiet Gallery, down by the old works. I thought it was a mistake until I saw how many times she had drawn it.
+*Nella holds the hen away from the paper.*
+NELLA. She never said what was at the other end.
+(learn lc_ring_known)
+---
+SITUATION lc-nella-repaid at lc_nella_croft
+[if lcNellaRepaid] [if lc_nella is at lc_nella_croft] [when able(lc_nella)] *Nella has set the returned food beside the door, under the eaves.*
+---
+EVENT lc_cell_leaves when lcCellArrived(party) and at(lc_cell, ?place) and able(lc_cell) and (lcTruce(party) or lcCellPaid(party) or lcCellDelivered(party) or (lcCellDiverted(party) and not lc_cell_kind(lc_cult))) and not lcCellLeft(party)
+(Retract at(lc_cell, ?place).) (lcCellLeft)
+---
+SITUATION lc-cell-cult at west_end
+[id lc_cell_cult] [if lc_cell is at west_end] [when lc_cell_kind(lc_cult) and able(lc_cell)] *Two people stand over a little book on the road, checking its sums against the pack at their feet.*
+[id lc_cell_music] [if lc_cell is at west_end] [when lc_cell_kind(lc_musicians) and able(lc_cell)] *Two travellers have put down a fiddle case and a pack. One plucks a string; the other winces.*
+[id lc_cell_band] [if lc_cell is at west_end] [when lc_cell_kind(lc_marauders) and able(lc_cell)] *Three armed travellers sit beside a pack. One has taken off a boot and is shaking stones out of it.*

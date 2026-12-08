@@ -1,0 +1,115 @@
+---
+id: tallow
+title: Tallow Deep
+---
+EVENT lc_ash_merren_on once when lcMerrenCounted(party)
+(Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_leak_on when at(lc_merren_reflected, taproom) and able(lc_merren_reflected) and not lcReflectionTurned(party) and not lcAshLeak(party)
+(lcAshLeak) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_leak_off when lcAshLeak(party) and (not at(lc_merren_reflected, taproom) or not able(lc_merren_reflected) or lcReflectionTurned(party))
+(no longer lcAshLeak) (Decrease lcAshScore(party) by 1.)
+---
+EVENT lc_ash_sold_on when lcSold(party) and not lcAshSold(party)
+(lcAshSold) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_fed_on when lcCellDelivered(party) and not lcAshFed(party)
+(lcAshFed) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_terms_on when lcAccepted(party) and not lcAshTerms(party)
+(lcAshTerms) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_bank_on when lcOccupied(party) and not lcAshBank(party)
+(lcAshBank) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_bank_off when lcAshBank(party) and not lcOccupied(party)
+(no longer lcAshBank) (Decrease lcAshScore(party) by 1.)
+---
+EVENT lc_ash_guard_on when lcVanguardArrived(party) and able(lc_vanguard) and not routed(lc_vanguard) and not lcAshGuard(party)
+(lcAshGuard) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_ash_guard_off when lcAshGuard(party) and (not able(lc_vanguard) or routed(lc_vanguard))
+(no longer lcAshGuard) (Decrease lcAshScore(party) by 1.)
+---
+EVENT lc_ash_recon_on when lcReconReported(party) and not lcAshRecon(party)
+(lcAshRecon) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_west_recon_on when lcReconBought(party) and not lcWestRecon(party)
+(lcWestRecon) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_crew_on when lcCrewArrived(party) and not lcWestCrew(party)
+(lcWestCrew) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_bank_on when lcCleared(party) and not lcWestBank(party)
+(lcWestBank) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_bank_off when lcWestBank(party) and not lcCleared(party)
+(no longer lcWestBank) (Decrease lcWestScore(party) by 1.)
+---
+EVENT lc_west_guard_on when lcVanguardArrived(party) and (not able(lc_vanguard) or routed(lc_vanguard)) and not lcWestGuard(party)
+(lcWestGuard) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_kin_on when lcFactorRefused(party) and not lcWestKin(party)
+(lcWestKin) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_cell_on once when (lcCellLeft(party) or lcCellDefied(party))
+(Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_turned_on when lcReflectionTurned(party) and not lcWestTurned(party)
+(lcWestTurned) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_ferry_on once when lcFerrymanDoubts(party)
+(Increase lcWestScore(party) by 1.)
+---
+EVENT lc_west_host_on when lcRallied(party) and not lcWestHost(party)
+(lcWestHost) (Increase lcWestScore(party) by 3.)
+---
+EVENT lc_war_ash_turn when lcWarBegun(party) and not lcWarEnded(party) and watch(clock) >= lcWarDue(party) and lcAshScore(party) > lcWestScore(party)
+*News comes up the lane: the Ash has taken another march. Its people count the sheep before they take them.*
+(Decrease lcMarches(party) by 1.) (Increase lcWarDue(party) by 288.)
+---
+EVENT lc_war_west_turn when lcWarBegun(party) and not lcWarEnded(party) and watch(clock) >= lcWarDue(party) and lcWestScore(party) > lcAshScore(party) and lcMarches(party) < 8
+*News comes up the lane: a march has been taken back from the Ash. The people there are burning the tally-boards in the square.*
+(Increase lcMarches(party) by 1.) (Increase lcWarDue(party) by 288.)
+---
+EVENT lc_war_holds when lcWarBegun(party) and not lcWarEnded(party) and watch(clock) >= lcWarDue(party) and lcAshScore(party) <= lcWestScore(party) and (lcWestScore(party) <= lcAshScore(party) or lcMarches(party) >= 8)
+(Increase lcWarDue(party) by 288.)
+---
+SITUATION lc-war-dire at green
+[id lc_war_dire] [if lcWarBegun] [unless lcWarEnded] [when lcMarches(party) <= 2] *Carts go west along the lane all day. Nobody is going east.*
+[id lc_war_middling] [if lcWarBegun] [unless lcWarEnded] [when lcMarches(party) >= 3 and lcMarches(party) <= 5] *Two carters at the trough argue about which marches still stand. Neither is sure.*
+[id lc_war_hopeful] [if lcWarBegun] [unless lcWarEnded] [when lcMarches(party) >= 6] *A family with a handcart is going back east. The woman pushing it is singing.*
+---
+SITUATION lc-read-war
+> [id lc_read_war] [if lcWarBegun] [if you know lc_true_count] [unless lcWarEnded] Read the last page of Merren's ledger
+*Of the eight marches between the Mere and the Calx, the free westerners hold {lcMarches(actor)}. Against the Ash, by Merren's reckoning, weigh {lcWestScore(actor)} things done; for it, {lcAshScore(actor)}. At the back she kept five columns, West to Ash: supply {lcWSupply(actor)} to {lcASupply(actor)}, force {lcWForce(actor)} to {lcAForce(actor)}, roads {lcWDeploy(actor)} to {lcADeploy(actor)}, eyes {lcWIntel(actor)} to {lcAIntel(actor)}, councils {lcWPolity(actor)} to {lcAPolity(actor)}.*
+(10 minutes) (lcLedgerRead)
+---
+PERSON lc_free_host: the Rì's host, nowhere
+Role "the free westerners under the Rì's wheel banner". Ancestry human. Calling warrior. Level 4. Numbers 6.
+Peaceable. Manner stoic.
+*A captain with a brass wheel on her sleeve looks at the one in your hand. 'Merren's,' she says. 'Then we have come to the right lane.'*
+---
+EVENT lc_host_quick once when lcRallied(party) and not lcHostCame(party) and state(calx_gate, freed)
+(Decrease lcHostDue(party) by 24.)
+---
+EVENT lc_host_arrives when lcRallied(party) and not lcHostCame(party) and watch(clock) >= lcHostDue(party)
+*The Rì's host comes up the lane from the west: six score on foot, carts, and a wheel banner.*
+(lcHostCame) (lc_free_host to green)
+---
+EVENT lc_war_won when lcRallied(party) and lcMarches(party) >= 8 and not lcWarEnded(party)
+*The Ash's line breaks at the Calx. Its counters go east first, carrying their boards; its soldiers follow when they see the counters go.*
+(lcWarEnded) (lcAshBroken) (Retract at(lc_vanguard, calx_portal).)
+---
+EVENT lc_war_lost when lcWarBegun(party) and lcMarches(party) <= 0 and not lcWarEnded(party)
+*The last march falls. By morning the Ash's people are on the green with a tally-board, writing down everyone who lives in Swallet.*
+(lcWarEnded) (lcAshTriumph) (lcOccupied) (lc_garrison to green) (Set lcTitheDue(party) to watch(clock) + 6.)
+---
+SITUATION lc-ash-rules at green
+[id lc_ash_rules] [if lcAshTriumph] *A grey tally-board stands by the trough, with every household in Swallet on it and a ration owed by each.*
+[id lc_ash_broken] [if lcAshBroken] *Someone has nailed a grey tally-board to the trough upside down. Children are throwing mud at it.*
+---
+EVENT lc_ash_tithe when lcAshTriumph(party) and at(party, green) and quantity(party, rations) >= 1 and watch(clock) >= lcTitheDue(party)
+*A soldier with a tally-board takes a ration from your packs and makes a mark against your name.*
+(Decrease quantity(party, rations) by 1.) (Increase quantity(lc_garrison, rations) by 1.) (Set lcTitheDue(party) to watch(clock) + 144.)

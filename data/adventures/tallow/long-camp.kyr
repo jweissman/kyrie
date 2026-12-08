@@ -8,18 +8,6 @@ Module tallow "Tallow Deep" {
   Initially Assert handed(lc_sisters_sword, lc_gnoll_guide).
   Hazard lc_sword_glimmer "the sisters' sword" means { Deal (1d4) radiant damage to ally. }
   Hazard lc_sword_radiance "the sisters' sword" means { Deal (2d6) radiant damage to ally. }
-
-  Observe lc_gnoll_shelter_scene at lc_gnoll_shelter when true
-    "A low shelter of shields stands behind a bank of broken spears. Someone has swept the floor and put a pot on a stone.".
-  Person lc_gnoll_guide "Rill at the shield shelter" at lc_gnoll_shelter {
-    Role "a gnoll in a patched soldier's coat". Ancestry gnoll. Calling warrior. Level 3. Peaceable. Pronouns she.
-    Greets "A tall woman with a spotted coat sits by the empty pot. She lifts a spear across her knees, but does not stand. 'If you are looking for a dry place, there is room on that side.'".
-  }
-  Topic lc_gnoll_question with lc_gnoll_guide "Ask Rill why she stays by the field"
-    when not knows(actor, lc_gnoll_story) once {
-    Says "'My sister Tavi went away with a company that wore the blue cord. I found her coat here, and once I saw her face on one of them. I cannot tell you whether it was her. The next time I looked it was another face.' She turns the pot over. 'I have waited too long to find out on an empty stomach.'".
-    On discuss { Assert knows(actor, lc_gnoll_story). }
-  }
   Action lc_gnoll_share "Share a ration with Rill" at lc_gnoll_shelter {
     Requires at(lc_gnoll_guide, site) and able(lc_gnoll_guide) and knows(actor, lc_gnoll_story)
       and not lcGnollFed(actor) and quantity(actor, rations) >= 1.

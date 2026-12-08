@@ -1,0 +1,26 @@
+---
+id: wrayford
+title: The Third Night
+description: Links outward from the vale of the Wray: Corbin shown a lamplighter's seal from another town, a rumour of the Tolleth coast, and the almanack woman, who paid the penny twice.
+---
+SCENE lore-corbin-seal-show with corbin
+> [id lore_corbin_seal_show] [once] [if you hold lamplighter_seal] Show Corbin the lamplighters' seal
+*Corbin turns the seal over on its chain, brass, a lamp with a hand closed around it, and the hand shakes.*
+CORBIN. My father had one. Went in the flood. I thought it was ours.
+*He gives it back as if it were hot.*
+CORBIN. It is not ours. It is somebody's who does what I do, and is not known to me.
+*He looks at the water.*
+CORBIN. There is a town, you say. With a Charter. Where the lamps are lit by Order.
+*He is silent.*
+CORBIN. Mine is lit by nobody. I have been very proud of that.
+(learn lore_corbin_seal)
+---
+SCENE lore-pell-coast-ask with pell
+> [id lore_pell_coast_ask] [once] Ask Pell what the carters from the coast are saying
+*'Salt,' says Pell. 'It is always salt with the coast carters, and this year it is raiders in it. Boats taken off the Orsett shore and the crews sent home in their shirts.' She draws a pint. 'And a packet out of Tolleth, the Dorothea, that is late with the factors' money, and a captain who is a woman and a temper. They say she has not missed a tide in her life. They say the notice board on the quay at Tolleth has her sailings in chalk, and that they are always right and always an hour earlier than anybody expects.' She puts the pint down. 'If you are going that way, take your own bread.'*
+(learn lore_pell_coast)
+> [id lore_pell_cattermole] [once] Ask Pell whether a pedlar has crossed the bridge lately
+PELL. The almanack woman. Cattermole. She paid the penny twice at the bridge, once for herself and once for her satchel, which she says has a right to cross. The Bench noted it and said nothing. They did not know what to enter.
+*She laughs.*
+PELL. She told me it is 1312 on the coast, or 1290 at Sennet, or 1121 where the Bishop went away, or 612 here, and the Third Night falls on the same night anyway. She went off south and west, to Skeel, for the wreck. She says a wreck is good for business: everyone wants to know what year it is when it went.
+(learn lore_cattermole_wray)

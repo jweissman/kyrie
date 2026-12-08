@@ -1,0 +1,15 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+EVENT dawn_counts when hour(clock) == 6 and not dawned(lisk) and watch(clock) >= 6
+(Increase dayN(lisk) by 1.) (Assert dawned(lisk).)
+---
+EVENT dawn_passes when hour(clock) != 6 and dawned(lisk)
+(Retract dawned(lisk).)
+---
+EVENT arrives_at when at(party, ?p) and not visitedNow(?p)
+(Assert visitedNow(?p).)
+---
+EVENT leaves_from when visitedNow(?p) and not at(party, ?p)
+(Retract visitedNow(?p).) (Assert visitedBefore(?p).)

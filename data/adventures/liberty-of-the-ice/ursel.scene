@@ -1,0 +1,80 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── Ursel Cobb ────────────────────────────────────────────────────────────────────────────────────────────────────
+// A cheerful, efficient liar of forty, who has never shaken on anything in her life. She tells you her con is about
+// money. It is about her brother Dickon, hired by Harker at the spring hiring for "a place on a farm in the hills",
+// who has not written since.
+PERSON ursel: Ursel Cobb, at freezeland
+Role "a woman in a man's caped coat, with a laugh like a door" when not urselKnown(party).
+Role "a liar by trade, in a man's caped coat" when urselKnown(party). Ancestry human. Calling thief. Level 3.
+Peaceable. Pronouns she. Manner cheerful.
+*The woman in the caped coat looks you up and down, frankly, the way a horse-coper looks at a horse.*
+URSEL (she says). Well. You're new.
+AGAIN:
+URSEL (as if you had been late). There you are.
+JOINS:
+URSEL COBB (and does not put out her hand). Partners. I don't shake. Nothing personal. I've never shaken on anything in my life, and I'm not starting on the ice.
+LEAVES:
+URSEL (and is somewhere else). Mind how you go.
+---
+EVENT ursel_day when hour(clock) >= 8 and hour(clock) < 19 and not travelsWith(ursel, party) and not urselGone(ursel) and not iceGone() and not at(ursel, freezeland)
+(ursel to freezeland)
+---
+EVENT ursel_evening when hour(clock) >= 19 and hour(clock) < 24 and not travelsWith(ursel, party) and not urselGone(ursel) and not iceGone() and not at(ursel, lamb)
+(ursel to lamb)
+---
+EVENT ursel_night when hour(clock) < 8 and not travelsWith(ursel, party) and not urselGone(ursel) and not at(ursel, calf_taproom)
+(ursel to calf_taproom)
+---
+SCENE ursel-purse with ursel
+> [id ursel_purse] [once] [if pursed] [unless pursedBack] Ask her for your purse back
+URSEL (CONT'D). Course you can have it.
+*She tosses it to you.*
+URSEL. Lesson's free.
+*She watches you count it.*
+URSEL. All there. I'm not a thief, I'm a teacher. On the ice a word's free and a hand's bound, and I never gave you my hand, and you never asked for it.
+*She grins.*
+URSEL. Ursel Cobb. And you've a face nobody would ever suspect of anything, which is worth more than what was in there.
+(pursedBack) (Increase quantity(actor, gold) by urselHolds(ursel).) (Set urselHolds(ursel) to 0.) (urselKnown) (learn liberty_known)
+---
+SITUATION lift-back
+> [id lift_back] [if pursed] [unless pursedBack] [when at(ursel, site) and capable(actor, stealth)] Lift your purse back off her while she is laughing
+*You walk up to her, smiling, and while she is telling you that she never shook on it you take it back off her, out of her own coat, where she put it, and show it to her. She stops laughing. Then she laughs much louder, and claps you on both shoulders.*
+URSEL COBB. Oh, you'll do. Oh, you'll do. Ursel Cobb. Come and have a gin. I've a proposition.
+(check stealth fair) (1 minutes) (pursedBack) (Increase quantity(actor, gold) by urselHolds(ursel).) (Set urselHolds(ursel) to 0.) (urselKnown) (Increase urselTrust(ursel) by 1.) (learn liberty_known)
+OTHERWISE:
+*You go for it and she turns, easily, and your hand closes on nothing. 'Nearly,' she says, and gives it back to you anyway. 'Lesson's free.'*
+---
+// Someone who reads people saw exactly how it was done, and says so: she likes that better than the purse.
+SCENE ursel-seen with ursel
+> [id ursel_seen] [once] [if pursed] [unless pursedBack] [when capable(actor, insight)] "Tell her you watched her do it: the bump, the left hand under the cape, the purse into the sleeve"
+*She stops laughing, and looks at you properly for the first time.*
+URSEL (she says). Left hand under the cape. Nobody sees the left hand.
+*She gives you the purse back with a little bow.*
+URSEL. Ursel Cobb. And you've eyes, which is rarer on the ice than money. Come and have a gin. I've a proposition.
+(pursedBack) (Increase quantity(actor, gold) by urselHolds(ursel).) (Set urselHolds(ursel) to 0.) (urselKnown) (Increase urselTrust(ursel) by 1.) (learn liberty_known)
+// ── The proposition ───────────────────────────────────────────────────────────────────────────────────────────────
+> [id ursel_proposition] [once] [if urselKnown] Ask Ursel what her proposition is
+*She sits you down on an upturned keg out of the wind and talks low and fast.*
+URSEL (CONT'D). Josias Harker. Wool-factor, Fleece Row, churchwarden, very fond of God. With the roads shut he's buying fleeces that aren't shorn yet off sheep he can't see, cheap, for when the thaw comes and the price goes up. Every factor in Pellam is at it.
+*She taps your knee.*
+URSEL. So we sell him a flock. Two hundred fell ewes, up at Hawsfold, snowed in. Nobody can go and look till the thaw, and when the thaw comes, we're gone.
+*She sits back.*
+URSEL. You're the Squire of Hawsfold. I'm your man of business. Sixty coin, forty to you. We take his money on the ice and we're over the bridge before the Landing, and the bargain goes out with the river.
+*She looks at you.*
+URSEL. Well?
+(learn con_plan) (learn landing_known) (urselPitched) (you can recruit ursel) (Set hire(ursel) to 0.)
+> [id ursel_why] [once] [if you know con_plan] [unless urselConfessed] Ask Ursel why Harker
+URSEL (CONT'D). Because he's rich, and pious, and greedy, and stupid in exactly the one place a man ought to be clever, which is about himself.
+*She says it quickly and smoothly, to the fire, in the voice of someone who has said it to herself often enough to have worn the corners off.*
+URSEL. And because he'll pay. Ask me something else.
+*Her spoon goes round and round the cup and never once touches the side.*
+(learn ursel_evades)
+---
+// ── The Flashes, at dusk ──────────────────────────────────────────────────────────────────────────────────────────
+SITUATION flashes-scene at flashes
+[id flashes_scene] [when not dusk() and not dark()] *The Flashes: water-meadows above the city, flooded in the autumn and frozen flat as a table, a mile of grey ice between pollard willows. A few boys with skates of bone. A man selling skates of iron by the hour from a barrow.*
+[id flashes_dusk] [when dusk()] *The Flashes at dusk: the whole of Pellam that is young or rich or both, skating, under a sky going green and gold behind the willows, in long scarves, in pairs, in lines holding hands, very fast and very badly. Torches on poles along the bank. Somebody is playing a fiddle with gloves on. Everyone is looking at everyone else.*
+[id flashes_dark] [when dark()] *The Flashes at night, empty, the torches out, the ice grey under the stars.*

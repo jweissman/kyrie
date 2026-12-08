@@ -1,0 +1,145 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+// In the evening, someone lights the Chepe's lamps as if he were being watched.
+SITUATION chepe-lamps at chepe
+[if from 18 o'clock] [when hour(clock) < 20] *A boy with a pole and a little ladder goes along the Chepe lighting the lamps, one by one, very carefully, as if somebody were watching to see that he did it right. The Chepe's lamps are lit before any others in the City: it is in the Ordinances.*
+---
+SCENE tunstall-father with tunstall
+> [id tunstall_father] [once] [if you know plate_read] [unless you know lamplighter_known] Ask Tunstall about the lamplighter's plate in the minster
+*Tunstall does not answer at once. He squares the ledger on the desk, and squares it again.*
+ABEL. My father. I was nine. They came up the Chepe singing it, a thousand of them, and somebody shook his ladder for the joke, and he came down on the cobbles with the pole in his hand and the lamp still lit.
+*He opens the ledger and does not look at it.*
+ABEL. Lord Mayor Orde came to our house the next morning and sat on our stool, which was too small for him, and asked my mother what she needed. She said she needed it not to happen again. So he made an Office.
+*A pause.*
+ABEL. He wrote the Eighth Ordinance himself, so that the stonecutter might put on the plate what my father was singing when he fell. It is the only line in Pentrice the Office may not strike. I took the Office's shilling at twelve. It has been very good to me.
+*He picks up his ruler.*
+ABEL (he says) (though there is nobody there). Next.
+(learn lamplighter_known)
+---
+SCENE gosse-fall with gosse
+> [id gosse_fall] [once] [if you know lamplighter_known] [when not gosseKnowsFall(gosse) and not pensionTaken(gosse)] Tell Gosse about the lamplighter who fell on the second night of the singing
+*Gosse hears all of it standing up, and then sits down on the nearest thing, which is a hamper, and is quiet for longer than you have ever known him quiet. 'I went out of the Westgate on the first night,' he says at last, 'with a bag and the Fool's cap, laughing, and walked to Arle Bridge, and did not come back. I heard they had made an Office. I was proud of it.' He turns his hands over and looks at them, as if they were somebody else's. 'Forty years I have told that story in taprooms. I made an Office. How many players can say that.' He gets up. 'The clerk with the ruler. Tunstall.' He nods, slowly. 'He will be on the bench.'*
+(Assert gosseKnowsFall(gosse).)
+---
+// The morning after: two old men at a brass plate.
+EVENT fate_plate when verdictRead(pentrice) and gosseKnowsFall(gosse) and not fateTold(fate_plate_known) and inCity()
+*On the morning after the verdict Absalom Gosse goes to the minster, and stands a long time in front of the small brass plate by the west door, with his hat in his hands; and Abel Tunstall, who comes every week to polish it, finds him there. They do not say anything. After a while they polish it together.*
+(Assert fateTold(fate_plate_known).)
+---
+// ── Urania Orde, the widow ──────────────────────────────────────────────────────────────────────────────────────
+// Ezra Orde's widow keeps his chair, his custom of the Bench's supper, and his jokes. She is the Widow Gudgeon of the
+// play, and knows it, and knows who wrote it.
+PERSON urania: Urania Orde, at orde_parlour
+Role "the late Lord Mayor's widow, the Master's mother". Ancestry human. Peaceable. Pronouns she.
+Manner cheerful.
+*A small upright old woman in lavender, with very bright eyes, is sitting in a chair that is plainly not hers: a big chair with the arms worn pale by somebody else's hands.*
+URANIA (she says). You're not the coal. Sit down anyway.
+---
+SCENE urania-ezra with urania
+> [id urania_ezra] [once] Ask Mistress Orde about her husband
+URANIA (CONT'D). Ezra?
+*She laughs, a laugh like a tray of cups going over.*
+URANIA. He was ridiculous. Everybody said so, except to his face. He paved the Chepe badly and was proud of it; he made speeches about drains. He proposed to me on that hearth-rug, there, on his knees, with crumbs on them, and I said no the first time, because of the crumbs.
+*She looks at the rug.*
+URANIA. He went to the Wheel every Trial and sat in the gallery and laughed louder than anybody. The night the fool said it, he laughed too. He sang it all the way home with Clemency asleep on his shoulder.
+*She stops laughing.*
+URANIA. Then on the second night a lamplighter fell off his ladder in the Chepe, singing it. Ezra never laughed in a theatre again. He made the Office the week after, and took the man's boy into it. People think it was his pride. It wasn't his pride. It was his conscience, which is much worse to live with, and much worse to be married to.
+(learn ezra_known) (learn lamplighter_known)
+> [id urania_daughter] [once] Ask Mistress Orde about her daughter
+URANIA (CONT'D). Clemency.
+*She looks at the mantel, where a child's crayon drawing hangs in a good frame: a man in a fool's cap with his mouth very wide.*
+URANIA. She keeps her father's Office, harder than he did. She was the funniest child in Pentrice, and she drew; she drew that the night of the riot, and I framed it to annoy her. She hasn't laughed since she was nine, that I have heard.
+*She smiles.*
+URANIA. She writes at night. She thinks I think it's letters.
+> [id urania_supper] [once] [unless guest] [when not verdictRead(pentrice)] Ask Mistress Orde about the Bench's supper
+URANIA (she says). After the last night of the Trial the Bench sups here. It always has. It was Ezra's custom, and I keep it to annoy them: nobody votes till they've eaten, and nobody eats till they've said one true thing about the play.
+*She looks at you with her bright eyes.*
+URANIA. Come. You look as if you could say a true thing, if you were frightened enough. It will do them good.
+(guest)
+---
+// Sukey, who keeps the doors.
+SCENE sukey-house with sukey
+> [id sukey_house] [once] Ask Sukey about the house she serves
+SUKEY. The old mistress and the young one. The old mistress laughs at everything and the young one at nothing, and I keep the doors between them.
+*She considers.*
+SUKEY. The old mistress makes a pie. On the last night of the Trial she makes it for the Bench, and they argue over it till one in the morning, and then they go and vote however they were going to anyway.
+---
+// ── Under the Wheel: the oldest stage in Pentrice ──────────────────────────────────────────────────────────────
+// The Wheel stands on the ring of an Aenean theatre whose stone seats run on under the yard. At the back of the
+// cellarage the top step of it shows, with letters on it: the rule of the old stage, from which the Liberty of the
+// Soke descends, though the Liberty has forgotten.
+SITUATION stage-stone at under_stage
+*At the back of the cellarage, set into the earth floor and older than every timber over it, a curved block of white stone shows, with letters cut along its edge, worn shallow: the top step of a much older theatre, whose seats go on down into the dark under the yard.*
+---
+SCENE wilmot-stone with wilmot
+> [id wilmot_stone] [once] Ask Old Wilmot about the stone under the stage
+WILMOT. Older than the Wheel. Older than the Soke. There's seats under the yard, rows of them, white, going down. They found them when they dug the drain in my grandfather's time and filled them in again quick, because of the faces cut in them.
+*He sucks his teeth.*
+OLD. My grandfather said the writing was a curse. My father said it was a price list. Nobody's read it in my time.
+---
+// ── The third night: Gosse alone in the empty Wheel ────────────────────────────────────────────────────────────
+// After the Children have gone, the night before his own, Gosse goes over the river by himself to say his Prologue to
+// the empty house, and dries, alone, where nobody can see.
+EVENT gosse_rehearses_alone when tday(pentrice) == 3 and hour(clock) >= 22 and hour(clock) < 23 and at(gosse, moon_taproom) and not pensionTaken(gosse) and not wentAlone(gosse)
+(Assert wentAlone(gosse).) (Retract at(gosse, moon_taproom).) (gosse to wheel)
+---
+EVENT gosse_back_alone when at(gosse, wheel) and wentAlone(gosse) and not crossed(pentrice) and (hour(clock) >= 23 or hour(clock) < 22)
+(Retract at(gosse, wheel).) (gosse to moon_loft)
+---
+SITUATION gosse-alone at wheel
+[if gosse is at wheel] [when wentAlone(gosse) and not crossed(pentrice)] *In the empty Wheel one lantern is burning on the edge of the stage, and Absalom Gosse is standing beside it in his shirtsleeves, saying the Prologue to the empty yard and the empty galleries. He gets as far as the last couplet, and stops, and goes back to the beginning, and stops again in the same place.*
+---
+SCENE gosse-alone-talk with gosse
+> [id gosse_alone_talk] [once] [if gosse is at wheel] [when wentAlone(gosse) and not crossed(pentrice)] Ask Gosse what he is doing here
+*Gosse does not hear you come, and does not jump when he sees you; he laughs, a little too loud.*
+ABSALOM. Learning my lines. Forty-one years, and learning my lines.
+*He sits down on the edge of the stage with his legs over the yard.*
+ABSALOM. A player dies twice, you know. Once when he forgets the words, and once later, which matters less.
+*He looks at the lantern.*
+ABSALOM. I cannot hear the left side. Did Hepzibah tell you? Of course she did. She thinks I don't know she knows.
+*He gets up.*
+ABSALOM. Don't tell her I was here. Tomorrow I shall be magnificent.
+*And he blows out the lantern, and you both stand in the dark of the Wheel until your eyes come round.*
+(learn gosse_afraid)
+---
+// ── The company, a little more of each ─────────────────────────────────────────────────────────────────────────
+SCENE hepz-acted with hepzibah
+> [id hepz_acted] [once] Ask Hepzibah whether she ever acted
+HEPZIBAH (CONT'D). Once.
+*She keeps her eyes on the book.*
+HEPZIBAH. In a barn at Galt, in the winter of the hard frost, as the Second Witch, because the Second Witch had the measles. I dried on my first line, and Absalom gave it me from the wings, and I said it, and the barn laughed, because it was a line about a cat.
+*She turns a page.*
+HEPZIBAH. That was the night he decided I should hold the book. He was always better at the giving than the taking.
+---
+SCENE pudding-clown with pudding
+> [id pudding_clown] [once] Ask Pudding what a clown is for
+PUDDING. A clown, (beat) is a man who falls down so you don't have to.
+*He juggles two onions, badly, on purpose.*
+JEM. Every time I fall down on a stage, somebody in the yard who was going to fall down that week doesn't.
+*He catches the onions.*
+JEM. It isn't true. It's what I tell myself, on the stairs, before.
+---
+SCENE swale-mother with swale
+> [id swale_mother] [once] [when reconciled(swale)] Ask Swale about his mother
+SWALE. She played the Nurse. Forty years, in companies that never once let her play anything else, and she laughed at all of them, and at me, and at the Nurse.
+*He is quiet.*
+AMBROSE. I thought it was a weakness in her. I thought a great deal of things in her were weaknesses that I find, now, I should like to have.
+---
+SCENE kit-after with kit
+> [id kit_after] [once] Ask Kit what he will do when his voice goes
+*Kit thinks about it, honestly.*
+KIT (with a glance at Pudding). Fall down, probably. Or carry hampers. Or Tapwell, if there's a Tapwell going.
+*His voice goes up and comes down on the last word, and he does not even go red this time.*
+KIT. Gosse says a voice is just the part of you the yard can hear. He says the rest of you goes on.
+---
+// ── Small things seen early, that the week will explain ───────────────────────────────────────────────────────
+SITUATION office-laugh at office_hall
+[unless you know riot_clemency] [when tday(pentrice) <= 2] *At the end desk two clerks are disputing in whispers whether anybody has ever heard the Master laugh. The elder says once, at the Wheel, when she was four, and that it was the last time anybody in Pentrice laughed without paying for it; the younger says that is a story, and gets on with his ruling.*
+---
+SITUATION stairs-wardens at water_stairs
+[when tday(pentrice) <= 3 and not watermenStrike(pentrice)] *An old waterman at the top of the steps tells nobody in particular that the bridge wardens have been at Mr Fallow's house twice this week, and that a man who owns a bridge has no business being kind to a man who owns a boat.*
+---
+SITUATION wall-names at tiring_house
+*The names nearest the door are the newest. Further in they go back by companies: THE CHILDREN OF THE CLOSE, a whole choir of them in round child's capitals; DOLL LACY, with a little wave cut under it, for the year the Arle came into the yard; the Lord Warden's Men, the Prince of Sarre's Men, Tobias Wake who wrote The Wolf King and played the wolf; and below them, older than the plaster, names in a letter nobody reads any more, scratched into the timber the plaster was put on. A little below A. GOSSE someone has cut, very small and very neatly, a lamp on a pole.*

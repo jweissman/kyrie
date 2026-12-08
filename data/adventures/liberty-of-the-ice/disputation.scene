@@ -1,0 +1,54 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+SCENE callow-puts with callow
+> [id callow_puts] [once] [if callowHeard] [unless callowPut] [when callowOnKeg()] Let Magister Callow put his question to you, before the crowd
+*He gets down off his keg and takes you by both shoulders and turns you to face the crowd, as if you were the text of his sermon.*
+MAGISTER (he says). Here, (beat) is a stranger who came down the North Road this morning, and shook on a penny a stair with a waterman, very likely, or will before the day is out. Tomorrow this stranger will have seen the Fair, and lost a purse, and found it, and be somebody else.
+*He turns you back to face him.*
+MAGISTER. So. Which of them does the hand bind? The one who gave it, or the one who is standing here when it is called in?
+*The crowd goes quiet to hear what you will say, which is the most attention you have had from anybody in Pellam.*
+(callowPut)
+> [id callow_public_binds] [once] [if callowPut] [unless publicBinds] [unless publicChanges] [unless publicKnowing] [when callowOnKeg()] "Tell him, before them all: a hand binds whoever gave it, changed or not"
+CALLOW (delighted, to the crowd). The Reeve's answer. Pellam's answer. Every honest man's. And Master Harker's, who has bought up every bond in this city that a man made when he was younger and poorer and stupider, and calls them in on the man he is now.
+*He turns back to you.*
+MAGISTER. You say the man is dragged along behind his promise like a dog behind a cart. Very well. But who wrote the promise down? And was it the same promise when it was called in?
+*He looks across, very pointedly, at the lean-to in the lee of the Glove Post.*
+(publicBinds)
+> [id callow_public_changes] [once] [if callowPut] [unless publicBinds] [unless publicChanges] [unless publicKnowing] [when callowOnKeg()] "Tell him, before them all: he is right, and nobody is bound by who they were"
+*His face lights up like a boy's. 'A convert,' he tells the crowd, 'on the ice, before noon.' Half of them cheer and half of them boo, and a waterman at the back shouts that he'll take his penny a stair off the convert, then, since it's somebody else who'll owe it. 'Ah,' says Callow, and holds up one finger, and coughs. 'There is the difficulty. Every man in Pellam agrees with me about his own promises, and with the Reeve about everybody else's.' He looks at you, sharply, kindly. 'Which are you?'*
+(publicChanges)
+// A middle answer, which only someone who has seen a bargain shaken on a lie can give: before the crowd, it is the
+// thing the Court will be argued on at the Landing.
+> [id callow_public_knowing] [once] [if callowPut] [unless publicKnowing] [when callowOnKeg() and (knows(actor, hired_sold) or knows(actor, tansy_hired) or knows(actor, gant_altered))] "Tell him, before them all: a hand binds the one who shook it if he knew what he was shaking on; shaken on a lie about the thing itself, it binds nobody"
+*Callow does not say anything at all for a while, which nobody on the ice has seen him do, and the crowd waits with him. 'That is not the Flow,' he says at last. 'And it is not the Reeve.' He holds up one finger, and the crowd, which has been waiting for the cough, is thrown. 'It is a third thing. Nothing stays, but what a man knew when he gave his hand, that stays: it was really there.' He turns to the crowd. 'Remember that this stranger said it, and I did not,' he tells them, 'when it is argued before the Reeve.' Then, to you, quietly: 'Somebody shook on a lie in front of you. Hold onto them. That is your case, and it is better than mine.'*
+(publicKnowing) (learn third_thing)
+// Disagreement pressed: each answer has its follow-up, and each follow-up is somewhere to go.
+> [id callow_press_bond] [once] [if publicBinds] [unless callowPressed] [when callowOnKeg()] "Ask Callow what he meant, looking at the lean-to: who changed the promise?"
+*'I meant nothing,' says Callow, loudly, for the crowd, and then, low, for you: 'Sir Lionel Gant, under the Glove Post, borrowed three coin from his tailor ten years ago. Master Harker bought the bond, and it says thirty now. The man has changed, and so has the paper, and only one of them was supposed to.' He climbs back on his keg. 'Ask Sir Lionel whether he ever read his own copy. He has not. Nobody reads what they shook on; that is how the world is run.'*
+(callowPressed) (learn gant_bond)
+> [id callow_press_reeve] [once] [if publicChanges] [unless callowPressed] [when callowOnKeg()] Ask Callow what the Reeve will say to a convert
+MAGISTER (CONT'D). To you? Nothing. You have not preached it.
+*He looks over at the Court's patched tent beside the Glove Post.*
+MAGISTER. To me she will say it at four, I think. The watermen have been counting how many of their pennies I have talked off them.
+*He laughs until it hurts him.*
+MAGISTER. Come and watch. Nobody on the ice will shake to be my hand, and you will see what a hand is worth when there is none.
+(callowPressed) (learn court_at_four)
+// He waits for the third answer from whoever has not found it yet: something to go and look for.
+> [id callow_waits] [once] [if callowPut] [unless publicKnowing] [unless callowWaits] [when (publicBinds(actor) or publicChanges(actor)) and callowOnKeg()] Ask Callow whether there is any answer he has not heard
+MAGISTER (CONT'D). One.
+*He holds up a finger.*
+MAGISTER. I have heard the Reeve's, and mine, ten thousand times. I have never heard a third, and I think there is one, and I think it is lying about on this ice somewhere for anyone who has seen a hand shaken on a lie.
+*He taps your chest.*
+MAGISTER. Find me someone who shook on a lie, and come and tell me what it bound. Before four, if you would be so kind: after four I expect to be busy.
+(callowWaits)
+---
+// The ice joins in: Sir Lionel, who borrowed three, for the Reeve's answer; Ursel, who has never shaken, for his.
+EVENT gant_joins once when publicBinds(party) and at(party, freezeland) and at(gant, freezeland) and not gantFree(gant) and not gantSafe(gant)
+*From the lean-to under the Glove Post, Sir Lionel Gant raises his glass.*
+SIR (CONT'D). Bound, sir! Bound for ever, by a hand I gave when I had more hair and fewer creditors. I borrowed three. I am bound for thirty. If the stranger can show me where the other twenty-seven came from, I will shake on anything they like.
+*The crowd cheers him, as it cheers everything.*
+---
+EVENT ursel_joins once when publicChanges(party) and at(party, freezeland) and urselHere()
+*Somewhere in the crowd a woman in a man's caped coat laughs out loud. 'Never shook on anything in my life,' she calls, 'and never needed a philosopher to tell me why.' Callow bows to her, very low, and coughs.*

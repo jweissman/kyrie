@@ -1,0 +1,227 @@
+---
+id: tallow
+title: Tallow Deep
+---
+// ── What Tallow tells the world ────────────────────────────────────────────────────────────────────────────────
+EVENT lc_tell_count when lcWarBegun(party) and not befell(ash_count_begun)
+(Assert befell(ash_count_begun).)
+---
+EVENT lc_tell_merren when lcMerrenCounted(party) and not befell(merren_counted)
+(Assert befell(merren_counted).)
+---
+EVENT lc_tell_ri when lcRallied(party) and not befell(company_sworn_ri)
+(Assert befell(company_sworn_ri).)
+---
+EVENT lc_tell_ash when lcSwornAsh(party) and not befell(company_sworn_ash)
+(Assert befell(company_sworn_ash).)
+---
+EVENT lc_tell_broken when lcAshBroken(party) and not befell(ash_broken)
+(Assert befell(ash_broken).)
+---
+EVENT lc_tell_triumph when lcAshTriumph(party) and not befell(ash_triumphs)
+(Assert befell(ash_triumphs).)
+---
+// ── The twelfth seat: the Ash's assessor sits down in Merren's chair ──────────────────────────────────────────
+PERSON lc_assessor: Assessor Ninefold, nowhere
+Role "the Ash's assessor, who fills empty seats". Ancestry human. Calling mage. Level 5. Peaceable.
+Manner acerbic. Carries dagger.
+*A thin man in grey sits in Merren's chair with her ledger shut under his hand. He has not taken his gloves off. 'Eleven seats at the Ferryman's board are filled,' he says. 'The twelfth he keeps empty. He says it is for whoever saw the count and did not look away. I am told that is you.'*
+---
+PERSON lc_assessor_guard: the assessor's guard, nowhere
+Role "three of the Ferryman's road soldiers in grey". Ancestry human. Calling warrior. Level 4. Numbers 3.
+Temperament territorial. Carries spear. Lair taproom.
+WARNS:
+*Three soldiers in grey stand up from the bench by the door. One of them puts the bar across it.*
+COMES:
+*The soldiers come at you between the tables, shields first.*
+---
+EVENT lc_assessor_sits when lcWarBegun(party) and not lcWarEnded(party) and not lcRallied(party) and not lcAssessorGone(party) and not at(lc_assessor, taproom) and not lcSwornAsh(party) and not lcAssessorRefused(party)
+(lc_assessor to taproom)
+---
+SCENE lc-assessor-terms with lc_assessor
+> [id lc_assessor_terms] [once] [if lcWarBegun] Ask the assessor what the twelfth seat is
+NINEFOLD. A column. The Ferryman's board has twelve. Supply, force, the roads, the eyes, the councils: eleven of us keep them between us, and the twelfth is kept empty, as the old counters kept it.
+*He opens Merren's ledger at the last page and turns it to face you.*
+QUARTERMASTER (CONT'D). She left hers empty too. Everyone does. The Prince thinks it is time somebody wrote in it.
+*He closes the book.*
+QUARTERMASTER. You would be paid. Your name would be at the head of a column, not in it.
+(lcAssessorHeard)
+---
+SITUATION lc-refuse-seat
+> [id lc_refuse_seat] [if lcAssessorHeard] [unless lcSwornAsh] [unless lcAssessorRefused] [when at(lc_assessor, site) and able(lc_assessor)] Tell the assessor to get out of Merren's chair
+*Ninefold stands, and pulls his gloves tighter. 'Then you are in a column after all,' he says, and nods to the door.*
+(1 minutes) (lcAssessorRefused) (lc_assessor_guard to site)
+---
+EVENT lc_assessor_flees when lcAssessorRefused(party) and at(lc_assessor, taproom) and not lcAssessorGone(party) and (not able(lc_assessor_guard) or routed(lc_assessor_guard))
+*Ninefold steps over his guard and out through the yard without his ledger. He leaves the board behind: eleven columns of names, and the twelfth empty.*
+(lcAssessorGone) (Retract at(lc_assessor, taproom).) (Increase lcWIntel(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+// Paying him off is an exit with a price: he goes, and he takes the ledger's copy with him.
+SITUATION lc-pay-assessor
+> [id lc_pay_assessor] [if lcAssessorRefused] [unless lcAssessorGone] [when at(lc_assessor, site)] Pay the assessor's guard to take him home
+*The soldiers count your silver, twice, and walk the assessor out by the elbows. He has a copy of Merren's last page in his sleeve. You see it as he goes.*
+(5 minutes) (pay 6 gold) (lcAssessorGone) (lc_assessor leaves) (lc_assessor_guard leaves) (Increase lcAIntel(party) by 1.)
+---
+SITUATION lc-sworn-green at green
+[id lc_sworn_green] [if lcSwornAsh] [unless lcWarEnded] *Doors on the green shut as you cross it. A child is pulled indoors by the collar. Lowen's widow spits, carefully, beside your boot.*
+[id lc_sworn_won] [if lcSwornAsh] [if lcAshTriumph] *The grey board by the trough has every household in Swallet on it. Your company's name is at the head of the twelfth column, cut deeper than the rest.*
+---
+EVENT lc_ash_oath_on once when lcSwornAsh(party)
+(Increase lcAshScore(party) by 3.) (Increase lcAPolity(party) by 1.) (Increase lcAIntel(party) by 1.)
+---
+// ── The five columns, from what happened in Tallow ────────────────────────────────────────────────────────────
+EVENT lc_col_crew once when lcWestCrew(party)
+(Increase lcWSupply(party) by 1.)
+---
+EVENT lc_col_guard once when lcWestGuard(party)
+(Increase lcWDeploy(party) by 1.)
+---
+EVENT lc_col_recon once when lcWestRecon(party)
+(Increase lcWIntel(party) by 1.)
+---
+EVENT lc_col_turned once when lcWestTurned(party)
+(Increase lcWIntel(party) by 1.)
+---
+EVENT lc_col_kin once when lcWestKin(party)
+(Increase lcWPolity(party) by 1.)
+---
+EVENT lc_col_host once when lcWestHost(party)
+(Increase lcWForce(party) by 2.)
+---
+EVENT lc_col_sold once when lcAshSold(party)
+(Increase lcAIntel(party) by 1.)
+---
+EVENT lc_col_fed once when lcAshFed(party)
+(Increase lcASupply(party) by 1.)
+---
+EVENT lc_col_terms once when lcAshTerms(party)
+(Increase lcAPolity(party) by 1.)
+---
+EVENT lc_col_ash_recon once when lcAshRecon(party)
+(Increase lcAIntel(party) by 1.)
+---
+EVENT lc_col_ash_guard once when lcAshGuard(party)
+(Increase lcADeploy(party) by 1.)
+---
+EVENT lc_lt_hierophant_b when befell(hierophant_broken) and not lcLtRead(party, hierophant_broken)
+(Assert lcLtRead(party, hierophant_broken).) (Increase lcWPolity(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_hierophant_s when befell(hierophant_served) and not lcLtRead(party, hierophant_served)
+(Assert lcLtRead(party, hierophant_served).) (Increase lcAPolity(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_general_b when befell(general_broken) and not lcLtRead(party, general_broken)
+(Assert lcLtRead(party, general_broken).) (Increase lcWForce(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_general_s when befell(general_served) and not lcLtRead(party, general_served)
+(Assert lcLtRead(party, general_served).) (Increase lcAForce(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_tallymen_b when befell(tallymen_broken) and not lcLtRead(party, tallymen_broken)
+(Assert lcLtRead(party, tallymen_broken).) (Increase lcWSupply(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_tallymen_s when befell(tallymen_served) and not lcLtRead(party, tallymen_served)
+(Assert lcLtRead(party, tallymen_served).) (Increase lcASupply(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_quorn_b when befell(quorn_broken) and not lcLtRead(party, quorn_broken)
+(Assert lcLtRead(party, quorn_broken).) (Increase lcWSupply(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_quorn_s when befell(quorn_served) and not lcLtRead(party, quorn_served)
+(Assert lcLtRead(party, quorn_served).) (Increase lcASupply(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_engineer_b when befell(engineer_broken) and not lcLtRead(party, engineer_broken)
+(Assert lcLtRead(party, engineer_broken).) (Increase lcWForce(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_engineer_s when befell(engineer_served) and not lcLtRead(party, engineer_served)
+(Assert lcLtRead(party, engineer_served).) (Increase lcAForce(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_heretic_b when befell(heretic_broken) and not lcLtRead(party, heretic_broken)
+(Assert lcLtRead(party, heretic_broken).) (Increase lcWIntel(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_heretic_s when befell(heretic_served) and not lcLtRead(party, heretic_served)
+(Assert lcLtRead(party, heretic_served).) (Increase lcAIntel(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_redhand_b when befell(redhand_broken) and not lcLtRead(party, redhand_broken)
+(Assert lcLtRead(party, redhand_broken).) (Increase lcWDeploy(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_redhand_s when befell(redhand_served) and not lcLtRead(party, redhand_served)
+(Assert lcLtRead(party, redhand_served).) (Increase lcADeploy(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_glass_b when befell(glass_mage_broken) and not lcLtRead(party, glass_mage_broken)
+(Assert lcLtRead(party, glass_mage_broken).) (Increase lcWForce(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_glass_s when befell(glass_mage_served) and not lcLtRead(party, glass_mage_served)
+(Assert lcLtRead(party, glass_mage_served).) (Increase lcAForce(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_elf_b when befell(stone_elf_broken) and not lcLtRead(party, stone_elf_broken)
+(Assert lcLtRead(party, stone_elf_broken).) (Increase lcWIntel(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_elf_s when befell(stone_elf_served) and not lcLtRead(party, stone_elf_served)
+(Assert lcLtRead(party, stone_elf_served).) (Increase lcAIntel(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_turncoat_b when befell(turncoat_broken) and not lcLtRead(party, turncoat_broken)
+(Assert lcLtRead(party, turncoat_broken).) (Increase lcWDeploy(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_turncoat_s when befell(turncoat_served) and not lcLtRead(party, turncoat_served)
+(Assert lcLtRead(party, turncoat_served).) (Increase lcADeploy(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_councillor_b when befell(councillor_broken) and not lcLtRead(party, councillor_broken)
+(Assert lcLtRead(party, councillor_broken).) (Increase lcWPolity(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_councillor_s when befell(councillor_served) and not lcLtRead(party, councillor_served)
+(Assert lcLtRead(party, councillor_served).) (Increase lcAPolity(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+EVENT lc_lt_spymaster_b when befell(spymaster_broken) and not lcLtRead(party, spymaster_broken)
+(Assert lcLtRead(party, spymaster_broken).) (Increase lcWIntel(party) by 1.) (Increase lcWestScore(party) by 1.)
+---
+EVENT lc_lt_spymaster_s when befell(spymaster_served) and not lcLtRead(party, spymaster_served)
+(Assert lcLtRead(party, spymaster_served).) (Increase lcAIntel(party) by 1.) (Increase lcAshScore(party) by 1.)
+---
+// Intelligence: the West reads the Ash's orders a day early; the Ash reads the West's.
+EVENT lc_w_intel when lcWarBegun(party) and not lcWarEnded(party) and lcWIntel(party) >= 2 and lcWIntel(party) > lcAIntel(party) and not lcForewarned(party)
+*A runner from the west road brings a copy of the Ash's marching orders, a day before the Ash's own captains have them. The next march will fall late, if it falls.*
+(lcForewarned) (Increase lcWarDue(party) by 144.)
+---
+EVENT lc_a_intel once when lcWarBegun(party) and not lcWarEnded(party) and lcAIntel(party) >= 2 and lcAIntel(party) > lcWIntel(party)
+*Carters say the Ash knew which bridge the Rì's wagons would take before the wagoners did.*
+(Increase lcAshScore(party) by 1.)
+---
+// Supply: a fed host marches sooner; a fed column besieges longer.
+EVENT lc_w_supply once when lcRallied(party) and not lcHostCame(party) and lcWSupply(party) >= 2
+*Wagons of the west road's grain go out to meet the Rì's host. It will not have to forage.*
+(Decrease lcHostDue(party) by 24.)
+---
+EVENT lc_a_supply once when lcWarBegun(party) and not lcWarEnded(party) and lcASupply(party) >= 2 and lcASupply(party) > lcWSupply(party)
+*The Ash's siege-carts have come up the eastern road full, and gone back full of the marches' grain.*
+(Increase lcAshScore(party) by 1.)
+---
+// Force: trained bodies and engines.
+EVENT lc_w_force once when lcHostCame(party) and lcWForce(party) >= 3 and lcMarches(party) < 8
+*The Rì's host does not wait at the green. It goes east the morning it arrives, and takes back a march by night.*
+(Increase lcMarches(party) by 1.)
+---
+EVENT lc_a_force once when lcWarBegun(party) and not lcWarEnded(party) and lcAForce(party) >= 2 and lcAForce(party) > lcWForce(party) and lcMarches(party) > 1
+*The Ash has brought engines to the marches: frames of black iron that walk on four legs and count their steps aloud. A march falls in an afternoon.*
+(Decrease lcMarches(party) by 1.)
+---
+// Deployment: who holds the roads decides where the fighting is.
+EVENT lc_w_deploy once when lcWarBegun(party) and not lcWarEnded(party) and lcWDeploy(party) >= 2 and lcWDeploy(party) > lcADeploy(party)
+*The drove roads between the marches are the West's again: the Ash's columns must go round by the fens.*
+(Increase lcWestScore(party) by 1.)
+---
+EVENT lc_a_deploy once when lcWarBegun(party) and not lcWarEnded(party) and lcADeploy(party) >= 2 and lcADeploy(party) > lcWDeploy(party)
+*Grey columns are on every drove road east of the Calx, going two ways at once.*
+(Increase lcAshScore(party) by 1.)
+---
+// Polity: councils and congregations decide whose terms a town signs.
+EVENT lc_w_polity once when lcWarBegun(party) and not lcWarEnded(party) and lcWPolity(party) >= 2 and lcWPolity(party) > lcAPolity(party)
+*Three towns of the marches have sent the Rì their charters, sealed, with the twelfth line left blank.*
+(Increase lcWestScore(party) by 1.)
+---
+EVENT lc_a_polity once when lcWarBegun(party) and not lcWarEnded(party) and lcAPolity(party) >= 2 and lcAPolity(party) > lcWPolity(party)
+*Three towns of the marches have signed the Ash's terms without a soldier at their gates.*
+(Increase lcAshScore(party) by 1.)
+---
+EVENT lc_bowl_mercy when lcMercyKept(party) and not lcBowlWeighed(party)
+(lcBowlWeighed) (Increase lcWPolity(party) by 2.)
+---
+EVENT lc_bowl_board when lcBlankFilled(party) and not lcBowlWeighed(party)
+(lcBowlWeighed) (Increase lcAPolity(party) by 2.) (Increase lcAshScore(party) by 1.)

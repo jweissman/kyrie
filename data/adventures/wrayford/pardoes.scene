@@ -1,0 +1,194 @@
+---
+id: wrayford
+title: The Third Night
+---
+// ── The Pardoe house ──────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION row-scene at wain_row
+[id row_scene] [when not dark() and not visitedBefore(wain_row)] *Wain Row is a lane of carters' houses, each with its yard and its cart-shed behind, the doors painted the colours carters paint them, red and green and a blue that was once expensive. Four doors along, the Pardoes' is red. Its step has been scrubbed this morning, hard. Two women talking on the next step stop talking when they see you, and go in.*
+[id row_scene_again] [when not dark() and visitedBefore(wain_row)] *Wain Row: cart-sheds, painted doors, the Pardoes' red one with its scrubbed step.*
+[id row_night] [when dark()] *Wain Row in the dark. A lamp in the Pardoes' kitchen, and in no other window.*
+---
+SITUATION kitchen-home at pardoe_kitchen
+[id kitchen_home] [if homecomer] [if maudie is at pardoe_kitchen] [when not visitedBefore(pardoe_kitchen) and not verdictGiven(wray)] *The kitchen is as it was: the long table, the settle, the bread oven, the hook by the door where your father's coat hangs, which you look at first, and then take care not to. It smells of bread. It always smelled of bread. Your mother is at the table with her sleeves up and flour to the elbow, and she looks at you in the doorway for a long moment, and then goes on kneading.*
+[id kitchen_strange] [if stranger] [if maudie is at pardoe_kitchen] [when not visitedBefore(pardoe_kitchen) and not verdictGiven(wray)] *A carter's kitchen: a long table, a settle, a bread oven, a man's coat on a hook by the door. A woman in her fifties is kneading bread at the table with her sleeves up, and she does not stop when you come in, and she does not ask you to sit.*
+[id kitchen_again] [when visitedBefore(pardoe_kitchen) and not verdictGiven(wray)] *The Pardoe kitchen: the table, the oven, the bread proving under a cloth.*
+[id kitchen_coat] [if homecomer] [when visitedBefore(pardoe_kitchen) and not coatGiven(maudie)] *On the hook by the door, Wat Pardoe's coat: brown frieze, the pockets pulled out of shape by thirty years of hands.*
+[id kitchen_bread] [when not verdictGiven(wray)] *There is more bread than one woman could eat in a month: loaves on the dresser, on the settle, under cloths on the windowsill. She makes bread when she cannot think.*
+[id kitchen_bare] [unless maudie is at pardoe_kitchen] [when not verdictGiven(wray) and not visitedBefore(pardoe_kitchen)] *A carter's kitchen: a long table, a settle, a bread oven, a man's coat on a hook by the door, and nobody in it, and the fire going down.*
+---
+SITUATION yard-scene at pardoe_yard
+[id yard_scene] [when not dark()] *The yard: the cart-shed with no cart in it, a water-butt, the mounting-block. The cart is in the Guildhall yard, impounded, with the other two. The shed is very clean, as if somebody had swept it for something to do.*
+[id yard_bramble] [if bramble is at pardoe_yard] *Bramble lies in the empty cart-shed, in the place where the cart stood, with his chin on his paws.*
+---
+PERSON maudie: Maudie Pardoe, at pardoe_kitchen
+Role "a carter's widow of Wain Row". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+*Maudie Pardoe does not stop kneading.*
+AGAIN:
+*Maudie Pardoe does not stop kneading, and does not say anything, and there is a loaf on the board beside the dough that has been set out for a guest, and one for the rail.*
+LEAVES:
+*Maudie Pardoe turns the dough, and pushes it away from her, and does not look up.*
+---
+// Kin.
+SCENE maudie-what with maudie
+> [id maudie_what] [once] [if homecomer] Ask your mother what happened
+MAUDIE (CONT'D). You got the letter, then.
+*She turns the dough and pushes it away from her with the heels of her hands.*
+MAUDIE. He went out with the others, the night they broke the chain. He was the oldest of them, he went to see none of the young ones did anything stupid.
+*Push, turn.*
+MAUDIE. The riders took him on the back road before light. Him and Dunstan Fenner and Joss Wilder. They hanged them off the gatehouse rail at sunrise and the reeve says they stay there till the lord's captain comes, so she'll see the city's in order.
+*She stops, with both hands flat in the dough.*
+MAUDIE. Simon Hulme. Who stood godfather to your brother. He came and told me himself. I'll give him that. He came himself.
+(learn dead_on_rail) (learn decree_known)
+> [id maudie_letter] [once] [if homecomer] Ask your mother when she wrote
+MAUDIE (CONT'D). The day the toll went up. A fortnight since.
+*She does not look up.*
+MAUDIE. I wrote that he'd gone out with the cart and not come home, because he hadn't, that night, he'd gone up to the fells with a load and the carters were all talking chain and fire, and I thought: if anyone can talk sense into the young ones it's the one who went away. That's what I thought.
+*She shapes the loaf.*
+MAUDIE. It took a week to find you. That's not your fault. Don't you start thinking it's your fault. I can see you starting.
+// A stranger.
+> [id maudie_stranger] [once] [if stranger] Ask Maudie Pardoe about her husband
+MAUDIE (she says). He's on the bridge. Everybody in Wrayford knows where he is. Go and look at him with the rest of them. It's a penny for the pie-woman and nothing for the looking.
+*She slaps the dough down.*
+MAUDIE. You're not from here. You don't owe him anything. Go on.
+(learn dead_on_rail)
+> [id maudie_custom] [once] [if you know dead_on_rail] Ask Maudie about the third night
+MAUDIE (CONT'D). They watch the dead three nights in Wrayford and bury them on the third day. My mother's mother said if you don't, they go looking.
+*She cuts the dough in two with the edge of her hand.*
+MAUDIE. I don't believe it. I'm telling you so you'll know I don't believe it.
+*The other half.*
+MAUDIE. And I won't have it. He is not going to be out on that rail a third night with the crows at him and that dog under him. If he's there when it comes, I'll go up myself with the bread knife and cut him down, and Simon Hulme can hang me off the rail beside him, and I'd like to see him look at me while he does it.
+(learn third_night_custom) (learn maudie_resolve)
+> [id maudie_kit] [once] [if homecomer] Ask your mother about Kit
+MAUDIE (CONT'D). He was at the chain. He came in at dawn with his hands black and hasn't said ten words since. He's at the yards all day doing nothing to the same wheel, and at night he goes off somewhere.
+*She looks at the door.*
+MAUDIE. Under the bridge, I'd say. He always went under the bridge when his father shouted at him, from when he was six. Go and find him. He'll talk to you, or he won't talk to anyone.
+(learn kit_place)
+> [id maudie_kit_stranger] [once] [if stranger] [if maudieWelcomes] Ask Maudie about her son
+MAUDIE (CONT'D). Kit.
+*She says it as if the name had a weight.*
+MAUDIE. He was at the chain. He's at the yards all day, and at night he goes off under the bridge, where he always went. He's seventeen. He thinks the world's a thing you can set fire to.
+*She looks at you.*
+MAUDIE. If you can talk to him, talk to him. I can't.
+(learn kit_place)
+> [id maudie_dog] [once] [if you know bramble_there] [when not coatGiven(maudie)] Ask Maudie about the dog under the gatehouse
+MAUDIE (CONT'D). Bramble.
+*Her hands stop.*
+MAUDIE. He's lain under the gate since they put Wat up there. He won't come for me. He was never my dog; he was Wat's from a pup.
+*She wipes her hands on her apron, goes to the hook by the door, and takes down the brown coat, and holds it a moment.*
+MAUDIE. Here. Lay it down by him. He'll come to the smell of it if he'll come to anything.
+*She holds it out.*
+MAUDIE. Bring the coat back. Bring the dog if you can.
+(Assert coatGiven(maudie).) (learn coat_given)
+> [id answer_will] [once] [if maudieAsked] [unless promisedMaudie] [unless maudieWaits] Tell your mother you will see him buried before the third night is out
+*She wipes her hands down her apron, one and then the other.*
+MAUDIE (she says). Then I'll stop at home. I'll stop at home and make bread, and if you don't, I'll know you couldn't, and not that you wouldn't.
+*She gets up.*
+MAUDIE. Don't get yourself hanged. I couldn't bury two.
+(promisedMaudie)
+> [id answer_wait] [once] [if maudieAsked] [unless promisedMaudie] [unless maudieWaits] Ask your mother to wait for the reeve to come round
+MAUDIE (CONT'D). Simon Hulme.
+*She nearly laughs.*
+MAUDIE. All right. I'll wait for Simon Hulme. I'll wait till the third night.
+*She picks up the dough again.*
+MAUDIE. Not an hour after.
+(maudieWaits)
+---
+// ── Kit ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+// He drove the cart. Nobody knows but him, and Dunstan, who is dead.
+PERSON kit: Kit Pardoe, at carters_yards
+Role "a carter's son, seventeen, with black under his nails". Ancestry human. Calling warrior. Level 1.
+Peaceable. Pronouns he. Manner grim. Seen when not at(kit, under_arches) or knows(viewer, kit_place).
+*Kit is sitting on an upturned bucket with a harness in his lap, and every strap of it is already mended. He starts on the first again when he sees you, and keeps his eyes on his thumbs.*
+KIT. If you want my father, (beat) he's on the rail.
+AGAIN:
+*Kit has finished mending the harness and started on his own boots.*
+KIT (to the boot). If you see Hal Hulme, (beat) tell him I am where I always am. He will know what that means. I don't.
+JOINS:
+*Kit wipes his hands on his trousers and comes, half a step behind, the way he used to.*
+LEAVES:
+*Kit nods, once, at the ground.*
+---
+EVENT kit_to_wheels when kitFree() and hour(clock) >= 18 and hour(clock) < 21 and not at(kit, wheels_taproom) and not kitOut(kit)
+(kit to wheels_taproom)
+---
+EVENT kit_to_arches when kitFree() and hour(clock) >= 21 and not at(kit, under_arches) and not kitOut(kit)
+(kit to under_arches)
+---
+EVENT kit_to_bed when kitFree() and hour(clock) >= 1 and hour(clock) < 6 and not at(kit, pardoe_yard) and not kitOut(kit)
+(kit to pardoe_yard)
+---
+EVENT kit_to_yards when kitFree() and hour(clock) >= 6 and hour(clock) < 18 and not at(kit, carters_yards) and not kitOut(kit)
+(kit to carters_yards)
+---
+SCENE kit-hello with kit
+> [id kit_hello] [once] [if homecomer] Ask Kit how he is
+KIT (CONT'D). How I am.
+*He puts the brush back in the grease.*
+KIT. You came, then. A week late and three years late. Good of you.
+*He works the brush round the hub, round and round, though it was greased an hour ago and the hour before that.*
+KIT. He talked about you. Every night. Our Wat says this, our Wat says that, when he'd had a drink. You'd have thought you'd hung the moon.
+> [id kit_night] [once] [unless kitAccount] Ask Kit about the night of the rising
+KIT (CONT'D). I was at the chain.
+*Fast, as if he had said it before, to himself.*
+KIT. With the others. Da had the cart at the back, he was only there to keep the young ones from doing anything stupid. There was a press at the gate and somebody's cart went over the Hobday lad, and then the toll-house was burning and everybody ran. I ran.
+*He does not look up from the hub.*
+KIT. I didn't see. I didn't see anything. I was at the chain.
+(kitAccount) (learn kit_said_chain)
+> [id kit_night_stranger] [once] [if stranger] [unless kitAccount] Ask the carter's son about the night of the rising
+KIT (CONT'D). Who's asking?
+*He looks you up and down.*
+KIT. I was at the chain. Everybody was at the chain. Ask anybody.
+*He goes back to the hub, round and round.*
+KIT. I didn't see anything.
+(kitAccount) (learn kit_said_chain)
+---
+// Under the arches, after dark: the only place he can be talked to.
+SITUATION arches-kit at under_arches
+[if kit is at under_arches] [if you know kit_place] *Kit is sitting on the ford-stone under the first arch with his knees up, looking at the water going by, which is all there is to look at.*
+---
+// What he did. Only to someone he trusts, here, after dark, and only if they already half know it.
+SCENE kit-confess with kit
+> [id kit_confess] [once] [if you know kit_reins] [if kitTrusts] [if kit is at under_arches] [unless kitConfessed] Tell Kit you know he had the reins
+*For a long time he doesn't say anything. The water goes by. Then:*
+KIT. He was at the chain. I had the reins. He said hold the horse, she's skittish with the noise, and the crowd came back off the gate all at once and she went forward and I couldn't hold her, and there was a lad under the wheel, and I knew him, I knew it was Ned Hobday, we used to fish off here.
+*He is shaking.*
+KIT. Da came and took the reins off me and lifted Ned up into the back like he was a sack of something precious and said get away home, Kit, get away home and say you were at the chain. And drove off up the fell road for the bone-setter at Scar Top. And the riders stopped him on the road with Ned dead in the back.
+*He puts his face in his knees.*
+KIT. He told them he was driving. Dunstan told me. Dunstan saw. And they hanged Dunstan too.
+(kitConfessed) (learn kit_driving) (Increase kitTrust(kit) by 1.) (you can recruit kit)
+> [id kit_accused] [once] [if you know kit_reins] [unless kitTrusts] [unless kitConfessed] [unless kitDenied] Tell Kit you know he had the reins
+*He is on his feet with the grease-brush in his fist before you have finished.*
+KIT (CONT'D). Who told you that? Who's saying that?
+*His face is white.*
+KIT. I was at the chain. I was at the chain. You can tell whoever's saying it I'll knock their teeth in.
+*He goes, fast, and does not look back.*
+(kitDenied)
+---
+// ── Bramble ───────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON bramble: Bramble, at gate_road
+Role "a carter's dog, brindled, grey in the muzzle". Species dog. Pronouns he.
+*The brindled dog under the gatehouse lifts his eyes to you, and not his head.*
+AGAIN:
+*Bramble gets up from the gatehouse step with a slowness that he intends you to see, and lies down again with his back to the rail and his nose to the road.*
+LEAVES:
+*Bramble lies down in the swept place in the cart-shed, and when you go, he stays.*
+---
+SITUATION bramble-again at gate_road
+[if bramble is at gate_road] [when not brambleCame(bramble) and visitedBefore(gate_road)] *Bramble is still under the wall below the rail.*
+---
+SITUATION feed-bramble
+> [id feed_bramble] [when at(bramble, site) and not brambleAte(bramble) and quantity(actor, rations) >= 1] Put down bread for the brindled dog
+*You put it down by his nose. He does nothing. The drovers step over the pair of you. Then, without getting up, as if it were a thing he were doing for you, he eats it.*
+(2 minutes) (Decrease quantity(actor, rations) by 1.) (Assert brambleAte(bramble).)
+---
+EVENT bramble_home when following(bramble, party) and at(bramble, pardoe_yard) and not brambleHome(bramble)
+(Retract following(bramble, party).) (Assert brambleHome(bramble).) (maudieWelcomes)
+---
+EVENT kick_day_ends when hour(clock) == 9 and kickedToday(bramble)
+(Retract kickedToday(bramble).)
+---
+EVENT bramble_taken when fourthDay() and hour(clock) >= 7 and at(bramble, gate_road) and not brambleCame(bramble)
+(Retract at(bramble, gate_road).) (Assert brambleGone(bramble).)
+---
+SITUATION bramble-gone at gate_road
+[when brambleGone(bramble) and not dark()] *There is no dog under the gatehouse wall. There is a mark on the stones where he lay.*

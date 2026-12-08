@@ -1,0 +1,8 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SITUATION lc-meal-waiting at garden
+[id lc_meal_waiting] [if lcMealSet] [unless lcMealDone] [when lcMealFood(party) >= 1] *A ration is set aside on the wall. Linnet's pot is beside it.*
+[id lc_meal_warm_memory] [if lcMealDone] [if lcMealWarm] *Linnet has put her clean pot upside down on the wall. There is still a dark patch on the bottom.*
+[id lc_meal_cold_memory] [if lcMealDone] [unless lcMealWarm] *Linnet has brushed the crumbs off the wall, except for one lodged under a nail.*

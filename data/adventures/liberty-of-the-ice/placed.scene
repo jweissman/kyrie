@@ -1,0 +1,15 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+EVENT word_old when thawed(lisk) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_sold_old when drownedSold(party) and not stale(word_sold)
+(Assert stale(word_sold).)
+---
+EVENT word_unsworn_old when unsworn(lisk) and not stale(word_unsworn)
+(Assert stale(word_unsworn).)
+---
+EVENT word_fled_old when hiredFled(lisk) and not stale(word_fled)
+(Assert stale(word_fled).)

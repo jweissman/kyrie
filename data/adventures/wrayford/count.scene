@@ -1,0 +1,20 @@
+---
+id: wrayford
+title: The Third Night
+---
+PERSON wry_counting_leader: Captain Latter, nowhere
+Role "a bridge captain who charges the ford twice: once in coin, once in men". Ancestry human.
+Calling warrior. Level 5. Temperament territorial. Uses go, assail. Plans 5 steps.
+WARNS:
+*Captain Latter has lowered the bridge bar. Four enforcers hold the drove road while the toll is counted.*
+---
+PERSON wry_counting_party: the four bridge enforcers, nowhere
+Role "bridge enforcers who hold each wagon while the ledger is read". Ancestry human. Calling warrior.
+Level 2. Numbers 4. Temperament defensive. Uses go, assail. Plans 4 steps.
+WARNS:
+*Four enforcers have taken the bridge planks. The toll clerk has ordered them to hold every wagon for the count.*
+---
+SCENE wry-ri-help with pinch
+> [id wry_ri_help] [once] [unless wryRiHelped] [when befell(company_sworn_ri)] Ask Amos Pinch for a bridge token for the Rì
+*Amos Pinch gives you a bridge token. “The far bank is not a muster yard. Show this at the bar and keep the wagons moving.”*
+(wryRiHelped) (+1 bridge_token_kind)

@@ -1,0 +1,103 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+EVENT company_crosses when tday(pentrice) == 4 and hour(clock) >= 18 and not crossed(pentrice) and not pensionTaken(gosse)
+(Assert crossed(pentrice).) (Assert playingTonight(pentrice).) (Set crossedAt(pentrice) to watch(clock).)
+---
+EVENT troupe_crosses when crossed(pentrice) and troupe(?p) and at(?p, ?q) and not at(?p, tiring_house) and not playEnded(pentrice)
+(Retract at(?p, ?q).) (Assert at(?p, tiring_house).)
+---
+EVENT bear_crosses when crossed(pentrice) and at(the_bear, moon_yard) and not playEnded(pentrice)
+(Retract at(the_bear, moon_yard).) (the_bear to tiring_house)
+---
+EVENT ned_crosses when crossed(pentrice) and atMoon(ned) and at(ned, ?q) and not at(ned, tiring_house) and not playEnded(pentrice)
+(Retract at(ned, ?q).) (ned to tiring_house)
+---
+EVENT meg_crosses when crossed(pentrice) and megCast(meg) and at(meg, gullet)
+(Retract at(meg, gullet).) (meg to tiring_house)
+---
+// How full the yard is: the watermen, the weir, the bills, the bells.
+EVENT house_counted when crossed(pentrice) and watch(clock) >= crossedAt(pentrice) + 3 and not halfCalled(pentrice)
+(Assert halfCalled(pentrice).) (Set crowd(pentrice) to 3.) (Set temper(pentrice) to 2.)
+---
+EVENT house_thin when halfCalled(pentrice) and watermenStrike(pentrice) and crowd(pentrice) == 3 and not houseSet(pentrice)
+(If not crowdLed(pentrice) { Set crowd(pentrice) to 1. Decrease temper(pentrice) by 2. }) (If crowdLed(pentrice) { Set crowd(pentrice) to 2. Increase temper(pentrice) by 1. })
+---
+EVENT house_bills when halfCalled(pentrice) and (playbills(inchbald) or quartoPrinted(pentrice)) and not houseSet(pentrice)
+(Increase crowd(pentrice) by 1.) (Increase temper(pentrice) by 1.)
+---
+EVENT house_bells when halfCalled(pentrice) and pealRung(bunces) and not houseSet(pentrice)
+(Increase temper(pentrice) by 1.)
+---
+EVENT house_set when halfCalled(pentrice) and not houseSet(pentrice)
+(Assert houseSet(pentrice).)
+---
+SITUATION wheel-full at wheel
+[id wheel_full] [when halfCalled(pentrice) and not playEnded(pentrice) and crowd(pentrice) >= 3] *The Wheel is full. The yard is packed to the stage's edge, fishwives and prentices and clerks and watermen with their red caps, and the three galleries above are packed to the rails, and still people are coming in at the gate and being pushed back. Somebody is selling oranges. Somebody is selling beer. On the grey bench in front of the stage the Office sits in a row with its sticks across its knees, and in the middle of them, very upright, the Master of Plain Speech.*
+[id wheel_thin] [when halfCalled(pentrice) and not playEnded(pentrice) and crowd(pentrice) <= 1] *The Wheel is a third full: the Soke's own people, a few who came over early, a row of watermen in red caps who have come to see what they struck against. The galleries are mostly empty. On the grey bench in front of the stage the Office sits in a row with its sticks across its knees, and in the middle of them, very upright, the Master of Plain Speech.*
+[id wheel_wet] [when halfCalled(pentrice) and not playEnded(pentrice) and crowd(pentrice) == 2] *The yard of the Wheel is full of people wet to the knee, laughing, wringing out their skirts, who came over the weir in a chain; the galleries are half full. On the grey bench in front of the stage the Office sits with its sticks across its knees, and in the middle of them, very upright, the Master of Plain Speech.*
+[id wheel_lem] [if you know lem_kept] [when halfCalled(pentrice) and not playEnded(pentrice)] *Against the edge of the stage, in the front of the yard, in a clean shirt, is Lem Coyle, who led the bear on the green: he has walked all the way to see the Trial, as he said, and he has an orange for Patience.*
+---
+THING stage_trap: the stage trap, at under_stage
+STUCK. The trap's counterweighted platform is jammed: the lever will not move, and something grinds when you lean on it.
+FREE. The trap's platform rides up and down sweetly on its counterweight when the lever is pulled.
+Change free_trap "Clear the grit out of the trap's runners and free the lever" from stuck to free needing mending.
+---
+EVENT trap_freed when state(stage_trap, free) and not trapFree(pentrice)
+(Assert trapFree(pentrice).)
+---
+THING pump: the fountain pump, at under_stage
+LEAKING. The lead tank is split along one seam, and the pump's leather is perished: the Fountain in the third act will not run.
+SOUND. The tank is patched and the pump newly leathered, and when you try it a jet goes up through the pipe in the boards.
+Change mend_pump "Patch the tank's seam and put a new leather in the pump" from leaking to sound needing mending.
+---
+EVENT pump_mended when state(pump, sound) and not pumpMended(pentrice)
+(Assert pumpMended(pentrice).)
+---
+SCENE tam-fountain with tam
+> [id tam_fountain] [once] [when bookCome(pentrice)] Ask Tam about the fountain in the third act
+TAM. There's a pump under the Wheel's stage, (beat) and a lead tank, and a pipe up through the boards, for fountains and such. Put in for a masque in the third Bishop's time.
+*He planes.*
+TAM. The tank's split and the leather's gone. And the trap's jammed with two hundred years of grit. Somebody who can mend could have both going in an afternoon.
+*He looks at you.*
+TAM. Not me. I'm all thumbs below stairs. I'm afraid of the dark.
+---
+// ── The curtain ─────────────────────────────────────────────────────────────────────────────────────────────────
+// What is played: The Alderman's Ghost, if there is a book, or if the company has rehearsed every act and can play it
+// without; otherwise The Wolf King, the old repertory, to whoever came.
+EVENT curtain_ghost when halfCalled(pentrice) and houseSet(pentrice) and tday(pentrice) == 4 and hour(clock) >= 19 and not ghostOn(pentrice) and not galtPlay(pentrice) and not playEnded(pentrice) and (state(book, copy_fair) or state(book, copy_struck) or state(book, copy_licensed) or state(book, copy_warranted))
+(Assert ghostOn(pentrice).) (Assert ghostPlay(pentrice).) (Set sceneAt(pentrice) to watch(clock).)
+---
+EVENT curtain_memory when halfCalled(pentrice) and houseSet(pentrice) and tday(pentrice) == 4 and hour(clock) >= 19 and not ghostOn(pentrice) and not galtPlay(pentrice) and not playEnded(pentrice) and (state(book, copy_seized) or state(book, copy_burned)) and rehearsedI(pentrice) and rehearsedII(pentrice) and rehearsedIII(pentrice)
+(Assert ghostOn(pentrice).) (Assert ghostPlay(pentrice).) (Assert fromMemory(pentrice).) (Set sceneAt(pentrice) to watch(clock).)
+---
+EVENT curtain_galt when halfCalled(pentrice) and houseSet(pentrice) and tday(pentrice) == 4 and hour(clock) >= 19 and not ghostOn(pentrice) and not galtPlay(pentrice) and not playEnded(pentrice)
+(Assert galtPlay(pentrice).) (Set sceneAt(pentrice) to watch(clock).)
+---
+EVENT curtain_scene when ghostOn(pentrice) and scene(pentrice) == 0 and not raiserDone(pentrice) and not curtainRaiser(gosse)
+(Set scene(pentrice) to 1.)
+---
+// Who plays the Ghost, if Swale has left: whoever said they would, or Gosse, doubling.
+EVENT ghost_to_gosse when ghostOn(pentrice) and swaleGone(swale) and not plays(party, part_ghost) and not plays(gosse, part_ghost)
+(Assert plays(gosse, part_ghost).)
+---
+// Without Swale there is nobody to give it, and the play begins without it.
+EVENT dido_dropped when ghostOn(pentrice) and curtainRaiser(gosse) and not raiserDone(pentrice) and swaleGone(swale)
+(Assert raiserDone(pentrice).) (Set scene(pentrice) to 1.) (Set sceneAt(pentrice) to watch(clock).)
+---
+EVENT stick_spares when stickStill(party) and fines(pentrice) >= 1 and notchesSpared(pentrice) < 8
+(Decrease fines(pentrice) by 1.) (Increase notchesSpared(pentrice) by 1.)
+---
+// After the play the company goes home over the river, once the company that played it has gone too.
+EVENT troupe_home when playEnded(pentrice) and troupe(?p) and at(?p, tiring_house) and not at(party, wheel) and not at(party, tiring_house)
+(Retract at(?p, tiring_house).) (Assert at(?p, moon_loft).)
+---
+EVENT bear_home_after when playEnded(pentrice) and at(the_bear, tiring_house) and not at(party, wheel) and not at(party, tiring_house)
+(Retract at(the_bear, tiring_house).) (the_bear to moon_yard)
+---
+EVENT ned_home_after when playEnded(pentrice) and at(ned, tiring_house) and not at(party, wheel) and not at(party, tiring_house)
+(Retract at(ned, tiring_house).) (ned to moon_loft)
+---
+EVENT meg_home_after when playEnded(pentrice) and at(meg, tiring_house) and not at(party, wheel) and not at(party, tiring_house)
+(Retract at(meg, tiring_house).) (meg to gullet)

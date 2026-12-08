@@ -1,0 +1,6 @@
+---
+id: wrayford
+title: The Third Night
+---
+EVENT word_old when verdictGiven(wray) and not stale(word)
+(Assert stale(word).)
