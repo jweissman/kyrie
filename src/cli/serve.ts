@@ -5,6 +5,7 @@ import { DrawnWorld } from '../composition/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ScreenModel } from '../ui/screen-model';
 import { LandCrossing } from '../presentation/land-crossing';
+import { MapWays } from '../presentation/map-ways';
 import { Itineraries } from '../presentation/itinerary';
 import { Narrator, type Told } from '../presentation/narrator';
 import { ActionFeedbackView } from '../presentation/action-feedback';
@@ -40,6 +41,7 @@ export class Serve {
     // And what a row is led for (a talk led for a question asks it: TB-01).
     const led = new Set(rows.flatMap(r => r.for ?? []));
     const words = new Map(rows.flatMap(r => r.does ? [[r.does, r.label] as const] : []).reverse());
+    const charted = Itineraries.charted(c, screen);
     return { at: { id: screen.place.id, name: screen.place.name }, clock: screen.clock, running: c.running,
       aims: (screen.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {} })),
       // The four the engine leads with (Doable's led rows: MT-18, serve had led with the glance's acts, the notice
@@ -57,7 +59,10 @@ export class Serve {
         ...(glance?.acts ?? []).filter(a => a.command?.startsWith('follow:')).map(a => ({ id: a.command!, label: a.label })),
         ...Serve.journeys(rows)],
       // What the map may set out for across the country, as the page and the terminal offer it (LandCrossing).
-      across: LandCrossing.offers(Itineraries.charted(c, screen)) };
+      across: LandCrossing.offers(charted),
+      // And every way the map sets out by, a hex or a place each, as the page's board and the terminal's map offer it
+      // (MapWays, OR-7610).
+      ways: MapWays.all(charted, glance).map(({ chosen, go }) => ({ chosen, id: go.command!, label: go.label })) };
   }
   private static led(r: Row, acts: Promoted[]) {
     const a = acts.find(x => x.choice === r.id || x.choice === `travel:${r.chart}`);

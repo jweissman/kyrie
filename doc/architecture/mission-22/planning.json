@@ -364,11 +364,6 @@
   ],
   "platform": [
    {
-    "id": "OR-7610",
-    "owner": "lead (split from OR-7200 at gate 0, 5 Dec)",
-    "accept": "the map's ways across country are MapRows' rows: test/small/instrument-commands' count for map-view.tsx 3 to 0, and a MapRows spec on a Tiny region giving the three rows the page had composed"
-   },
-   {
     "id": "OR-7613",
     "owner": "lead (split from OR-7201 at gate 0, 5 Dec)",
     "accept": "the session holds the attention state every client draws: ThreeClients sends the same attention events and reads one state from the session; the Spectrum's lit row is its attended"

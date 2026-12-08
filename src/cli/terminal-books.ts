@@ -3,6 +3,9 @@ import { LandCrossing } from '../presentation/land-crossing';
 import { Itineraries } from '../presentation/itinerary';
 import type { PlaySession } from '../session/play-session';
 import { Typography } from '../presentation/typography';
+import { MapWays } from '../presentation/map-ways';
+import type { Glance } from '../presentation/glance-types';
+import type { Listed } from './terminal';
 
 // The terminal's books, said as text where the page opens a page: the map's places and journeys, and who the company
 // is. Read from the same screen the page draws (ScreenModel).
@@ -17,6 +20,14 @@ export class TerminalBooks {
     if (destinations.length) { console.log(`Journeys: ${destinations.map(d => d.name).join(' · ')}`); }
     const across = LandCrossing.offers(Itineraries.charted(session.campaign, screen));
     if (across.length) { console.log(`Across country: ${across.map(x => x.name).join(' · ')}`); }
+  }
+  // The map's ways not offered already, each the engine's row (MapWays), as the terminal lists a journey.
+  static ways(session: PlaySession, glance: Glance | undefined, offered: readonly { id: string }[]): Listed[] {
+    const had = new Set(offered.map(c => c.id));
+    const screen = Itineraries.charted(session.campaign, ScreenModel.build(session.campaign));
+    return MapWays.all(screen, glance).filter(w => !had.has(w.go.command!) && had.add(w.go.command!))
+      .map(({ chosen, go }) => ({ id: go.command!, name: go.label, time: go.minutes ?? 0, targets: [chosen],
+        journey: 'across' as const }));
   }
   static dossier(session: PlaySession) {
     const screen = ScreenModel.build(session.campaign);

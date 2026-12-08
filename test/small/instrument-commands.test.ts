@@ -6,10 +6,10 @@ import { join } from 'node:path';
 // never offers a gameplay action without a corresponding authoritative row"). The creation's instruments (the sky,
 // the callings' wheel, the figures, the draw, the cards) take their targets from the step's cards
 // (ComposedOptions.of) and commit by the step's choice; the page's rows by the engine's commands. What the page still
-// writes a command of its own for is counted here, file by file, and may only fall: the map's ways across country
-// (MapView.step, across and toward, the `travel:` commands it composes where the engine's MapRows has no row: OR-7610)
-// and the opening's Esc straight on (PrologueStage.done, `focus:place`: OR-7611). A new one fails here.
-const kept: Record<string, number> = { 'web/reader/map-view.tsx': 3, 'web/reader/stage/prologue-stage.tsx': 1 };
+// writes a command of its own for is counted here, file by file, and may only fall: the opening's Esc straight on
+// (PrologueStage.done, `focus:place`: OR-7611). The map's ways across country are the engine's (MapWays: OR-7610), and
+// web/reader/map-view.tsx composes none. A new one fails here.
+const kept: Record<string, number> = { 'web/reader/stage/prologue-stage.tsx': 1 };
 // A command the page composes: a choice's command written as a literal or template, or an act sent by one.
 const composed = /command:\s*[`'"]|\.act\(\s*`/g;
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e =>

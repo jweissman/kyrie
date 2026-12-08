@@ -143,7 +143,7 @@ export class RouteCard {
     return land.marks.some(m => m.id === chosen && m.state === 'heard')
       ? 'You know no way there yet: go into the country beside it, and the way will show.' : 'You know no way there yet.';
   }
-  // Inside a town or a site, where setting out leaves it (see MapView.leaving).
+  // Inside a town or a site, where setting out leaves it (see MapWays.leaving).
   private static inside(screen: Screen): boolean {
     return screen.place.kind === 'room' && screen.path.some(p => ['settlement', 'site'].includes(p.kind));
   }
