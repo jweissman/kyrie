@@ -59,6 +59,13 @@ const counted = <T>(name: 'mapped' | 'plan', run: () => T): { out: T; n: number 
   try { return { out: run(), n }; } finally { o[name] = f; }
 };
 
+// The places Itineraries.plan is asked for while a run goes.
+const plans = <T>(run: () => T): { out: T; planned: string[] } => {
+  const o = Itineraries as unknown as Record<string, (...a: unknown[]) => unknown>, f = o.plan!, planned: string[] = [];
+  o.plan = function (this: unknown, ...a: unknown[]) { planned.push(a[1] as string); return f.apply(this, a); };
+  try { return { out: run(), planned }; } finally { o.plan = f; }
+};
+
 // The oracle for the leads and the roads: every one the company knows, freshly planned, as a screen had laid them on
 // every turn.
 const leads = (c: Campaign) => {
@@ -133,6 +140,28 @@ describe('the map\'s journeys, planned on demand', () => {
       const es = ScreenModel.build(e.campaign);
       expect(Itineraries.framed(e.campaign, es)).toBe(Itineraries.charted(e.campaign, es));
     });
+  it('plan no lead across the hex in a frame without the map, only those within it (OR-8083)', async () => {
+    // A lead whose way leaves the hex is known only to be had, as the aim's is: no row draws it while the map is
+    // hidden, and setting out on it plans it then (Travel.go). Only the leads within the hex, which the menu offers,
+    // are planned: the plans a frame lays are counted.
+    const t = await Tiny.start(`${fen}
+      Entity yard_heard: fact "a tanyard behind the lane". Initially Assert established(yard_heard).
+      Initially Assert leadsTo(yard_heard, yard). Initially Assert knows(party, yard_heard).`, { chart }), c = t.campaign;
+    await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
+    const s = ScreenModel.build(c);
+    const { out: framed, planned } = plans(() => Itineraries.framed(c, s));
+    const within = framed.destinations!.filter(d => !d.crosses), across = framed.destinations!.filter(d => d.crosses);
+    expect(across.map(d => d.id)).toContain('t__barrow');
+    expect(across.every(d => !d.legs.length)).toBe(true);
+    expect(within.map(d => d.id)).toContain('t__yard');
+    // Planned: the lead within the hex, and the town the company stands beside, which is a step away and not offered.
+    expect(planned.sort()).toEqual(['t__hythe', 't__yard']);
+    const rows = (x: Screen) => Doable.of(Narrator.leaf(c, x).glance!, x);
+    expect(scene(rows(framed))).toEqual(scene(rows(s)));
+    // Set out on all the same, the journey plans for itself and comes there.
+    await t.session.leg('travel:t__barrow');
+    expect(c.world.one('at', 'party')).toBe('t__mouth');
+  });
   it('walk about the town by its own ways, as a search across the open country walks it', async () => {
     const t = await Tiny.start(fen, { chart, earned: true }), c = t.campaign;
     // Down the lane and back to the green: the yard gate known, the tanyard a walk of two ways from the green.
