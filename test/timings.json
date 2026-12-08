@@ -1548,6 +1548,7 @@
     "test/features/character/peoples-told.pin.test.ts": 1613,
     "test/features/character/standing-chosen.pin.test.ts": 1899,
     "test/features/character/the-black-cards.pin.test.ts": 5586,
+    "test/features/character/standing-commoner.pin.test.ts": 32160,
     "test/features/character/the-book-tiers.pin.test.ts": 2984,
     "test/features/character/the-core.pin.test.ts": 2212,
     "test/features/character/the-mage-first-hour.pin.test.ts": 1822,

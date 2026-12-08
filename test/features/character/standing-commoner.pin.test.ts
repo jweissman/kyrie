@@ -6,6 +6,9 @@ import { Milestones, ModuleWriter } from 'kyr-lang';
 import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
+import { EngineHost } from '../../../web/engine/engine-host';
+import { Journey } from '../../../src/session/journey';
+import { CompanyLight } from '../../../src/presentation/company-light';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The commoner lives in the engine (the
 // owner, 29 November, evening: "The commoner shouldn't have access to most heroic-level quests and engagements — they
@@ -16,7 +19,9 @@ import { TalkWay } from '../../support/talk-way';
 // eat, and go back to work, day after day, the purse never below nothing and no work taken weary. At twenty coin of
 // wages the store-keeper vouches for them: the station is a hero's, said once, and the commoner's own aim is gone. On
 // Iscoed, the golden walk's opening and the corn-store's cellar played as a commoner: two parts of the First Aims done,
-// and the undertaking not offered while lowly.
+// and the undertaking not offered while lowly. And a commoner's low birth draws a darker card: one made through the
+// engine's own creation who keeps the Bonfire ("it burns in the dark: you never want for light") begins the opening
+// lit by it and never wants for light (OR-7987).
 const P = (x: string) => `region__s1_${x}`;
 describe('Character › The commoner lives in the engine', () => {
   it('earns a living by the day in the first town, spent and slept, until someone vouches for them', async () => {
@@ -91,5 +96,34 @@ describe('Character › The commoner lives in the engine', () => {
     }
     expect(achieved()).toEqual(['aims__help_gained', 'aims__dungeon_found']);
     expect(aim()).toBe(false);
+  }, 60_000);
+  it('keeps the Bonfire\'s light from the first frame of a life made through creation, and never wants for it', async () => {
+    const host = new EngineHost(() => undefined);
+    await host.handle({ kind: 'world', seed: 'iscoed' });
+    await host.handle({ kind: 'creation' });
+    for (const [step, value] of [['calling', 'warrior'], ['standing', 'commoner'], ['card', 'bonfire']] as const) {
+      await host.handle({ kind: 'creation', step, value });
+    }
+    await host.handle({ kind: 'set-out' });
+    const session = host.played!, c = session.campaign, j = Journey.of(session, true);
+    const holds = (name: string, ...args: string[]) => c.world.test(ModuleWriter.call(name, ...args));
+    // Lit by its own light: never benighted, the leads never sent for a light, nothing said wanting, and no flame of
+    // it offered to be put out, as an hour goes by, then another.
+    const lit = () => {
+      const screen = j.screen();
+      expect([j.at('party'), holds('benighted', 'party'), screen.dark, CompanyLight.of(c, screen)])
+        .toEqual([j.at('party'), false, false, {}]);
+      expect(screen.expedition.light).toMatch(/^\w+'s Bonfire/);
+      expect(j.choices().some(o => /light for good/.test(o.label))).toBe(false);
+    };
+    // The made life holds the card, and begins in the dark of the fall, which it sees by.
+    expect(c.readout.creatures[0]!.state.inventory!.some(i => i.definition === 'bonfire')).toBe(true);
+    expect([j.at('party'), holds('unlit', 'region__s1_adit_fall')]).toEqual(['region__s1_adit_fall', true]);
+    lit();
+    await j.play('To the old gallery'); lit();
+    for (let hour = 0; hour < 4; hour++) { await j.play('Wait an hour'); lit(); }
+    // Set down, it is the dark again: the light was the card's.
+    await j.play(j.choices().find(o => /The Bonfire.*Set down here|the Bonfire: Set down here/.test(o.label))!.label);
+    expect(holds('benighted', 'party')).toBe(true);
   }, 60_000);
 });

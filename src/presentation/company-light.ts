@@ -15,6 +15,7 @@ export class CompanyLight {
     if (!party || !w.relates('lightsUp') || !w.relates('ownedItem')) { return {}; }
     const lights = new Set(w.related('lightsUp').map(r => r.args[0]!));
     const members = w.related('memberOf').filter(r => r.args[1] === party).map(r => r.args[0]!);
+    // A light brought: a flame burning, or a card that burns in the dark (Charm.gives, OR-7987).
     const lit = members.some(m => w.relates('brings') && w.test(ModuleWriter.call('brings', m, 'light')))
       || w.related('ownedItem').some(r => members.includes(r.args[1]!) && lights.has(w.one('itemKind', r.args[0]!) ?? ''))
       || this.lamp(campaign, members);

@@ -80,6 +80,10 @@ export class PartyCapabilities {
       skills.add(id);
     }
     for (const id of this.gifts(c)) { skills.add(id); }
+    // What a charm gives, carried or worn (Charm.gives: the Bonfire burns in the dark, OR-7987).
+    for (const i of c.state.inventory ?? []) {
+      for (const id of catalog.get(i.definition).charm?.gives ?? []) { skills.add(id); }
+    }
     for (const i of this.carried(catalog, c)) {
       const kind = catalog.get(i.definition);
       if (kind.capability) { skills.add(kind.capability); }
@@ -100,8 +104,10 @@ export class PartyCapabilities {
   }
   // An item that brings a skill: worn, or carried if it is not a thing to wear (a feather that keeps whoever carries it
   // from falling, a playbill that grants what it says; one `is gear granting climbing` had brought nothing).
+  // A charm lends what it gives wherever it is about them, worn or in the pack (Charm.gives: the Bonfire's light).
   private static lends(catalog: ItemCatalog, i: { definition: string; equipped?: boolean }, id: string): boolean {
-    return catalog.get(i.definition).capability === id && this.ready(catalog, i);
+    const kind = catalog.get(i.definition);
+    return (kind.capability === id && this.ready(catalog, i)) || !!kind.charm?.gives?.includes(id);
   }
   // An ordinary thing a companion carries whose direct use is the skill's (a ladder, for a climb).
   private static aid(catalog: ItemCatalog, id: string, c: Creature): string | undefined {

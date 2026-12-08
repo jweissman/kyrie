@@ -351,13 +351,15 @@ export interface ItemKind {
   // onto; and whether it is a black card. What it teaches, kept, is the world's (data/rules/arcana.kyr).
   charm?: Charm;
 }
+// gives: the capabilities it lends whoever has it about them, carried or worn (the Bonfire's light: it burns in the
+// dark, OR-7987), projected with what they carry, as a lit candle's light is, never latched by a rule.
 // told: what it is said to do in plain words, where it is offered (creation's card step, the reference): its gift
 // carried, its battle technique, its price and its perk (the rules are Kyr's).
 // arcanum: a card of the Major Arcana (doc/design/direction-2026-12-01-perks.md): its number, its gift and its binding
 // drawback in plain words, the engine's elements it touches, the row each half not yet built waits on (such a card is
 // never dealt: the draw shows nothing that does not hold), and the rows of the design's further facets of it.
 export interface Charm {
-  carried: Modifiers; graft?: number; black?: boolean;
+  carried: Modifiers; gives?: string[]; graft?: number; black?: boolean;
   told?: { gift: string; battle?: string; price: string[]; perk: string };
   arcanum?: { n: number; gift: string; bound: string; touches: string; unbuilt?: { gift?: string; bound?: string };
     after?: string[] };
