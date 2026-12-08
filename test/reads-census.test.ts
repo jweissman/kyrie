@@ -97,6 +97,19 @@ import kept from '../ratchets.json';
 // witness-1214 (OR-8041, 8 December): confronts asks sees (a Person's Seen when), and temper_let_go lets a warning go
 // when its giver is gone or no longer seen, in one rule. Measured over rest-1213 on main: rules solved 4,102 -> 4,090
 // (4,112 -> 4,110 before it, on its own base), the rest the same.
+// topo-1216 (OR-8098, 8 December): a town's ways follow its quarters, so a place of another quarter is come to through
+// that quarter's heart (the market street between the green and Holgar's). Over main: the walk restated by the
+// player's own rows, a street of the town known once anywhere in it is stood in (travel:region__s1_shop, and back to
+// the green by travel:region__s1_green), 58 turns as before; four arrivals more at the market street, every rule
+// woken as the company moves asked once more at each (rules 4,090 -> 4,142). Won back, and more: a sparing card asked
+// before where the company stands (arcana's sparer: card_spares 56 -> 11 asked, a company holding neither card held on
+// its hand) and what a fearful thing fears, and whether the company can do it, asked before where they stand
+// (temper_shies 45 -> 1): rules 4,045. An action done at one place named in its precondition (a town's "Lend a hand"
+// on its own green, the scrivener's reply, a rented room's letter) shut wherever else the actor stands (PresenceGate's
+// site): groundings 3,345 -> 2,925, nothing 2,879 -> 2,478, and settled unmet 2,388 -> 1,993 with them, each schema the
+// gate shuts one the needs had settled unmet, never one grounded whole (the falls the same, 426, over the branch's walk).
+// Held 588 -> 585, the world's: by the route's minutes the howe's three weather rules each hold twice fewer (27 -> 25)
+// and one lingering fewer, with four comings more at the market street (came_here 32 -> 36). attackUnmet 36 -> 40.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

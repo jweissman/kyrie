@@ -96,8 +96,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Query faced() means company(?c) and at(?c, ?p) and at(?g, ?p) and temperament(?g, ?t).
 
   // Fear comes first: whatever it fears, brought into its presence, drives it back to its refuge.
-  Rule temper_shies when fears(?g, ?k) and company(?c) and together(?g, ?c) and capable(?c, ?k) and able(?g)
-    and refuge(?g, ?r) and not at(?g, ?r) and flinch(?g, ?f) says "{?f}" {
+  // What it is and what the company can do asked before where they stand, so that a step taken is no question to one
+  // that could not be driven back (its conditions the same, in another order).
+  Rule temper_shies when fears(?g, ?k) and able(?g) and flinch(?g, ?f) and refuge(?g, ?r) and company(?c)
+    and capable(?c, ?k) and together(?g, ?c) and not at(?g, ?r) says "{?f}" {
     Assert at(?g, ?r). Retract assails(?g, ?c). Retract warned(?g, ?c).
   }
   // Beaten, it may beg; then it goes back to its refuge, and comes out again the next day.
