@@ -1,6 +1,9 @@
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CountryCache } from '../campaign/country-cache';
 import { Composition, type Composed, type ManifestEntry } from './compose/composition';
+import { Costs } from '../costs';
+import { Ledger, type Commitment } from './compose/ledger';
+import { Trace } from './compose/trace';
 import { RegionRumours } from './region-rumours';
 import type { Region } from './region-writer';
 import { TextHash, type VocabularyContext } from 'kyr-lang';
@@ -15,7 +18,8 @@ import { TextHash, type VocabularyContext } from 'kyr-lang';
 // manifest's entries and their own files, so the same entries against the same files are placed the same, and a
 // second life into the country had placed them all again (a sixth of a second: every distance between its places).
 export class RegionHeld {
-  static async of(region: Region, listed: ManifestEntry[],
+  static of(...a: Parameters<typeof RegionHeld.held>) { return Costs.timed('placed', () => this.held(...a)); }
+  private static async held(region: Region, listed: ManifestEntry[],
     at: { seed: string; path: string; source: BundleSource; vocabulary: VocabularyContext;
       kept?: CountryCache | undefined; files?: string | undefined }):
     Promise<{ told: Record<string, string>; composed?: Composed }> {
@@ -34,10 +38,11 @@ export class RegionHeld {
   private static async composed(entries: ManifestEntry[], at: { seed: string; source: BundleSource;
     vocabulary: VocabularyContext; kept?: CountryCache | undefined; files?: string | undefined }): Promise<Composed> {
     const { seed, source, vocabulary, kept, files } = at;
-    if (!kept || !files) { return Composition.expand(entries, { seed, source, vocabulary }); }
+    if (!kept || !files) { return this.expand(entries, at); }
     const made = this.made.get(kept) ?? this.made.set(kept, new Map()).get(kept)!;
     const key = TextHash.of(JSON.stringify([files, seed, vocabulary.id, entries]));
-    const had = made.get(key) ?? await Composition.expand(entries, { seed, source, vocabulary });
+    const had = made.get(key) ?? await this.read(kept, key, { source, vocabulary })
+      ?? this.write(kept, key, await this.expand(entries, at));
     made.set(key, had);
     for (const oldest of made.keys()) { if (made.size <= 4) { break; } made.delete(oldest); }
     // Each life its own modules and placements (what a campaign's assembly is given); the ledger read, never written.
@@ -45,4 +50,37 @@ export class RegionHeld {
       refused: structuredClone(had.refused) };
   }
   private static readonly made = new WeakMap<CountryCache, Map<string, Composed>>();
+  // The kits placed (counted as a campaign's are: Costs' kits).
+  private static expand(entries: ManifestEntry[], { seed, source, vocabulary }: { seed: string; source: BundleSource;
+    vocabulary: VocabularyContext }): Promise<Composed> {
+    return Costs.timed('kits', () => Composition.expand(entries, { seed, source, vocabulary }));
+  }
+  // Kept on disk beside the country where the keeping has a store (OR-7850: a quarter of a second of a life set out
+  // into a country kept, every kit placed again): its modules, placements and refusals, the trace, and the ledger's
+  // commitments in their order, from which the ledger is made again (Ledger.restore). Only a cache: one that will not
+  // read is placed again.
+  private static file(kept: CountryCache, key: string): string { return `${kept.store!.content}-placed-${key}`; }
+  private static async read(kept: CountryCache, key: string, at: { source: BundleSource;
+    vocabulary: VocabularyContext }): Promise<Composed | undefined> {
+    const text = kept.store?.readNow?.(this.file(kept, key));
+    if (!text) { return undefined; }
+    try {
+      const k = JSON.parse(text) as Omit<Composed, 'ledger' | 'trace'> & { key: string; trace: Trace['entries'];
+        commitments: Commitment[] };
+      if (k.key !== key) { return undefined; }
+      const trace = new Trace();
+      trace.entries.push(...k.trace);
+      return { modules: k.modules, placements: k.placements, refused: k.refused, trace,
+        ledger: Ledger.restore(await Composition.vocabulary(at.vocabulary, at.source), k.commitments) };
+    } catch { return undefined; }
+  }
+  private static write(kept: CountryCache, key: string, composed: Composed): Composed {
+    const store = kept.store;
+    if (store?.write) {
+      const { modules, placements, refused, trace, ledger } = composed;
+      kept.writes(store.write(this.file(kept, key), JSON.stringify({ key, modules, placements, refused,
+        trace: trace.entries, commitments: ledger.commitments })));
+    }
+    return composed;
+  }
 }
