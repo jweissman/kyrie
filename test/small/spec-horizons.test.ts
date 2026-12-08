@@ -110,6 +110,8 @@ import kept from '../../ratchets.json';
 // 319 → 320: a spec of main's moved onto its horizon, its note not kept.
 // 320 → 321: a lead on to the unseen never past a keeper reckoned beyond the company, on the inhabitants
 // (gold-1215, OR-8094).
+// 322 → 324: what an act did, told after its own words, on the belongings, and an act told alike by the page, the
+// runner and the terminal, on the kernel (told-1215, OR-8131, OR-8135).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
