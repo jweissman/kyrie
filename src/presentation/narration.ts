@@ -65,12 +65,13 @@ export class Narration {
     clean = this.shared(clean);
     // "Elen takes the silver from the chest." or "Nera hands Torch to Elen." says it already: "Elen gains 1 Torch." (or
     // "Elen takes the silver.") adds nothing.
+    // The thing got is the line's own (got, from its event: OR-5203), never parsed from its words.
     clean = clean.filter(l => {
-      const m = /^(.+) (?:gains 1|takes) (.+)\.$/.exec(l.text);
+      const m = l.got;
       // Not by an engine update ("Odile gains 15 experience: found an antique compass."), which leaves the flow for the
       // log: the act is the flow's (the owner, 29 November).
-      return !m || !clean.some(o => o.text !== l.text && !ScreenEconomy.update(o.text) && o.text.includes(m[1]!)
-        && o.text.includes(m[2]!));
+      return !m || !clean.some(o => o.text !== l.text && !ScreenEconomy.update(o.text) && o.text.includes(m.who)
+        && o.text.includes(m.what));
     });
     // A fight was told blow by blow as it happened; afterwards only how it turned out is told again, and the blow
     // that felled each who fell, since the last of them was struck as the fight's own page closed.
