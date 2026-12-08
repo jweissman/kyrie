@@ -1,22 +1,41 @@
 # The mill at the ford (constrained; built)
 
-*Westernesse Radio. Episode one. Sound of water under boards.*
+*Westernesse Radio. Episode one. Sound of water under boards.* Rewritten for OR-8022 (the premise caused,
+doc/design/proposal-2026-12-08-openings.md §2): the threat as voices through the grate before the first match, the
+reason for coming the life's own (the default origin's here; data/openings/oubliette/why.kyrt has the others).
 
-> NARRATOR. Black. Wet straw. Far above, a square of grey that lights nothing.
-> [Flint on steel. A coal. Flame.]
-> WENNA. Stay back. I have a nail, and I know where your eyes are.
-> MORROW (through the grate). Light down there? Good. Hear me, miller's girl. Noon, and your father swings from his
-> own wheel. Unless the toll-silver turns up.
-> WENNA. Morrow's spy. They put you down here to listen.
-> PROTAGONIST. A spy would have climbed. Here. Rope.
-> WENNA. ...You first. I still don't like your face.
+> NARRATOR. Dark. Water under boards. Boots overhead.
+> MORROW (through the grate). Forty years of ford-pennies, Hale! You kept them from the lord, and now you keep them
+> from me?
+> ALED (far off, hoarse). There's no lord, and there's no silver. Hang me and dig.
+> MORROW. Oh, I'll hang you. Noon, miller, from your own wheel. Unless your girl remembers where you hid it.
+> KELL. And the one from the loft? That one broke my nose, Captain.
+> MORROW. Let that one rot down there with her.
+> NARRATOR. The boots go. Close by in the black, breathing. Three dry matches in your boot.
+> [Three matches against the draught. Flint on steel. Flame.]
+> MORROW (through the grate). Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid,
+> and your father lives past noon.
+> WENNA (a rusty nail at your eye). They put a spy down here to listen for where it's hid. One word about my father
+> and this goes in your eye.
+> PROTAGONIST. Ask Kell who broke his nose.
+> WENNA. Kell's nose? That was you? Then you're a fool, not a spy. Get me up there.
 > [Squealing. Rats come up out of the race.]
-> ALED (bound). Wenna? Is she alive?
-> ALED. Morrow sleeps his riders in my barn. Cut the bell-rope and they sleep through it.
-> MORROW. The miller's girl and the stranger. I did say noon.
+> ALED (roped to the wheel-shaft in the cellar). Wenna? Wenna, girl, is that you?
+> ALED. Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they're all on us.
+> MORROW (at the wheel, the noose in his hand). The pit-rats! Out of my hole, and before noon.
+> WENNA. Shout for your six, Morrow. They're asleep, and the bell-rope's on the cellar floor.
 > [Steel. A flail. Morrow's axe on the cobbles.]
-> MORROW. Enough! Take the mill.
-> ALED. Half of the chest is yours. Wenna goes where she likes. She always did.
+> MORROW. Enough! Take your mill.
+> ALED. Forty years of tolls. Half is yours. Wenna goes where she likes. She always did.
+
+The premise the world holds (data/openings/oubliette/opening.kyr): the mill keeps the ford toll by an old charter,
+and Aled kept the lord's share under the wheel-pit floor for forty years (charter); the pit is the ford-keepers'
+toll-pit (tollpit); Morrow is a sell-sword whose band of six rode all night for the silver and sleeps in the barn
+(band; the riders Numbers 6); the mill is his (holds(captain, yard)); noon is the hour he hangs Aled (hangsAt, read
+against hour(clock): a life begins at eight). Three ways out, each kept: Morrow beaten; the silver dug from the
+wheel-pit floor and given him (he rides, Aled lives, no chest); the wheel-slot slipped through to the ford (Aled
+hanged at noon, the mill Morrow's, Wenna's grudge if she came out). The ford road is refused while Morrow holds the
+yard (OR-7772).
 
 ## Beats
 
@@ -30,7 +49,7 @@ road down into the reference town.
 | Knot | Untied by | What it changes in the yard |
 |---|---|---|
 | The alarm-bell rope | cutting it in the race cellar (after the rats) | Uncut, a rider arrives from the barn and stands beside the captain. Cut, the captain stands alone. |
-| Aled, bound in the granary | cutting him loose | He joins the company and fights in the yard with his flail. |
+| Aled, roped to the wheel-shaft in the cellar | cutting him loose | He joins the company and fights in the yard with his flail. |
 | Wenna's will | swearing (persuasion) or throwing her the rope | She fights in the pit's rats and in the yard; refused, the climb is alone. |
 
 ## Five-colour interventions

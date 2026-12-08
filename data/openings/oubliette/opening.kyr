@@ -1,23 +1,38 @@
 Module oubliette "The mill at the ford" {
-  Description "A life that begins in the dark, at the bottom of the oubliette under the mill at the ford above {town}. Captain Morrow's riders took the mill last night and threw you down there. The miller's daughter is down there with you, and at noon the miller hangs from his own wheel.".
+  Description "A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sell-sword, rode all night after forty years of toll-silver, took the mill at midnight and threw you down there with the miller's daughter. At noon he hangs the miller from his own wheel.".
   Entity party: group "You".
   // The contested opening (doc/design/direction-2026-12-06-contested.md; its teleplay, doc/design/teleplays/
   // oubliette.md): a light made first; the captain's threat heard through the grate; Wenna won over, against her will;
   // the pit climbed; the race rats fought; two knots (the alarm-bell rope, the bound miller), each of which changes who
   // stands in the yard at the end; the captain fought; the toll-chest paid out; the ford road down into {town}.
+  // Its premise as facts the world holds (OR-8022; doc/design/proposal-2026-12-08-openings.md §2): the charter the mill
+  // keeps the ford toll by, and the lord's share Aled kept under the wheel-pit floor these forty years; the pit the
+  // ford-keepers' toll-pit; Morrow a sell-sword whose band of six rode all night for the silver, so that it sleeps in
+  // the barn; the mill his (holds); noon the hour he hangs Aled, on the world's clock (hangsAt). Why the life is in the
+  // pit is its origin's (why.kyrt, {why} below). Three ways out, each kept by the world: Morrow beaten; the silver dug
+  // up and given him; the wheel-slot slipped through, at the cost of Aled hanged at noon, the mill Morrow's and
+  // Wenna's grudge.
   Situation mill_held "The mill at the ford" at pit {
     Incident dark "the dark of the oubliette: a light made" of party resolved when not benighted(party).
     Incident wenna_will "Wenna Hale, who takes you for one of Morrow's men" of wenna resolved when travelsWith(wenna, party) or willing(wenna, party).
     Incident rats "the rats of the wheel-race" of rats resolved when not able(rats) or routed(rats) or yielded(party, rats).
     Incident bell "the alarm-bell rope that runs up to the yard" of bellrope resolved when state(bellrope, cut).
     Incident miller "Aled Hale, roped to his own wheel-shaft" of miller resolved when freed(party).
-    Core captain "Captain Morrow in the mill yard" of captain resolved when beaten(party).
-    Turn "the captain is down, and the mill is the Hales' again" when beaten(party).
-    Done when beaten(party) and at(party, yard).
+    Core captain "Captain Morrow in the mill yard" of captain resolved when beaten(party) or paid(party).
+    Turn "Morrow is gone from the mill" when beaten(party) or paid(party).
+    Done when slipped(party) or ((beaten(party) or paid(party)) and at(party, yard)).
   }
   Place pit "The oubliette" is room. Place cellar "The wheel-race cellar" is room.
   Place yard "The mill yard" is room.
   Relation ropeFound(group). Relation freed(group). Relation beaten(group). Relation doubted(group).
+  Entity charter: fact "The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.".
+  Entity tollpit: fact "The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.".
+  Entity band: fact "Morrow is a sell-sword. His band of six rode all night from the upper ford after the toll-silver, and sleeps in the barn.".
+  Initially Assert holds(captain, yard).
+  // Noon, on the world's clock (a life begins at eight): the hour Morrow hangs Aled.
+  Measure hangsAt(group). Initially Set hangsAt(miller) to 12.
+  Query noon() means day(clock) > 1 or hour(clock) >= hangsAt(miller).
+  Query inMill(a: group) means at(a, pit) or at(a, cellar) or at(a, yard).
 
   // ── The light: pitch dark, a grey square far above, a straw fire, and daylight in the yard ─────────────────────────
   // Three dry matches against a draught (the owner, 6 December: "you have three dry matches. You have a contested
@@ -27,7 +42,6 @@ Module oubliette "The mill at the ford" {
   // again, held: the first acts teach the presses the game uses.
   Measure matches(group). Initially Set matches(party) to 3.
   Entity dc_draught: difficulty "against the draught". Initially Set toBeat(dc_draught) to 25.
-  Observe pit_dark at pit as felt when benighted(party) and matches(party) >= 3 "Pitch dark. Cold air falls from the grate. Three dry matches in your boot.".
   Observe pit_dark_two at pit as felt when benighted(party) and matches(party) == 2 "Pitch dark. Two matches left.".
   Observe pit_dark_one at pit as felt when benighted(party) and matches(party) == 1 "Pitch dark. One match left.".
   Observe pit_lit at pit when not benighted(party) "A bottle-shaped pit of wet stone and old straw. The grate is shut far above.".
@@ -73,22 +87,71 @@ Module oubliette "The mill at the ford" {
     On success { Assert sheltered(actor). Set toBeat(dc_draught) to 16. }
     Result "You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now.".
   }
+  // The premise before any press (OR-8022): the threat as voices through the grate, in the dark; then why the life is
+  // down here, its origin's.
+  Person kell "Kell" nowhere {
+    Role "one of Morrow's riders, a sell-sword with a broken nose". Ancestry human. Calling warrior. Pronouns he.
+  }
+  Observe dark_morrow at pit as sound when unlit(pit) and matches(party) == 3 "Boots on the boards overhead. Through the grate, Morrow: 'Forty years of ford-pennies, Hale! You hid them from the lord, and now you hide them from me?'".
+  Observe dark_aled at pit as sound when unlit(pit) and matches(party) == 3 "Far off, Aled Hale, hoarse: 'There's no lord, and there's no silver. Hang me and dig.'".
+  Observe dark_noon at pit as sound when unlit(pit) and matches(party) == 3 "Morrow: 'Oh, I'll hang you. Noon, miller, from your own wheel. Unless your girl remembers where you hid it.'".
+  // Why the life is down here, its origin's own ({reason}: the origin's where a reason below is named for it, else the
+  // default): a fact the life knows from the start, said in the dark after Morrow's threat, and read by a deed that wins
+  // Wenna and by a line later play says.
+  Entity why_default: fact "You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.".
+  Entity why_order: fact "You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.".
+  Entity why_map: fact "Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.".
+  Entity why_lost: fact "You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.".
+  Initially Assert established(why_{reason}). Initially Assert knows(party, why_{reason}).
+  Observe dark_default at pit as sound when unlit(pit) and matches(party) == 3 and knows(party, why_default) "Kell: 'And the one from the loft? That one broke my nose, Captain.' Morrow: 'Let that one rot down there with her.'".
+  Observe dark_order at pit as sound when unlit(pit) and matches(party) == 3 and knows(party, why_order) "Kell: 'And the clerk, Captain? Swears the seal's a priest's.' Morrow: 'A clerk can count a toll-roll. Let it sweat till noon.'".
+  Observe dark_map at pit as sound when unlit(pit) and matches(party) == 3 and knows(party, why_map) "Kell: 'This one had a map, Captain. A cross on it.' Morrow: 'Every fool at a ford has a map. Throw it on the heap, and the fool in the hole.'".
+  Observe dark_lost at pit as sound when unlit(pit) and matches(party) == 3 and knows(party, why_lost) "Aled, hoarse: 'Leave that one out of it, Morrow! Came asking after a sister, that's all!' Morrow: 'Then let them ask in the dark till noon.'".
+  // The deed by the reason that wins Wenna: one act, as the rope is, never a second "Ask to join".
+  Query winnable(a: group) means able(a) and at(a, pit) and at(wenna, pit) and not benighted(a) and not willing(wenna, a)
+    and not travelsWith(wenna, a) and not companyFull(a).
+  Action own_default(actor: group) "Show Wenna the knuckles you broke Kell's nose with" {
+    Requires winnable(actor) and knows(actor, why_default).
+    Time 1 minute. Resolve enlist(wenna, actor).
+    On success { Assert travelsWith(wenna, actor). }
+    Result "'Kell's nose? That was you?' She lowers the nail an inch. 'Then you're a fool, not a spy. Get me up there.'".
+  }
+  Action own_order(actor: group) "Make the brothers' sign for Wenna" {
+    Requires winnable(actor) and knows(actor, why_order).
+    Time 1 minute. Resolve enlist(wenna, actor).
+    On success { Assert travelsWith(wenna, actor). }
+    Result "'The brothers'? Not the lord's?' The nail comes down. 'Then Morrow's a fool as well. Get me up there.'".
+  }
+  Action own_map(actor: group) "Draw the dead man's map in the straw for Wenna" {
+    Requires winnable(actor) and knows(actor, why_map).
+    Time 1 minute. Resolve enlist(wenna, actor).
+    On success { Assert travelsWith(wenna, actor). }
+    Result "'The works up in the woods? Not our wheel-pit?' The nail comes down. 'Then you're no use to Morrow either. Get me up there.'".
+  }
+  Action own_lost(actor: group) "Say your sister's name to Wenna" {
+    Requires winnable(actor) and knows(actor, why_lost).
+    Time 1 minute. Resolve enlist(wenna, actor).
+    On success { Assert travelsWith(wenna, actor). }
+    Result "'At Father's table. I saw you there.' The nail comes down. 'Get me up there, and he'll tell you the rest.'".
+  }
+  Observe pit_dark at pit as felt when benighted(party) and matches(party) >= 3 "The boots go. Close by in the black, breathing. Three dry matches in your boot.".
   Event boots_stop at pit when unlit(pit) and matches(party) == 2 "'Light in the hole, Captain!'" said by riders.
-  Event morrow_above at pit when unlit(pit) and matches(party) == 2 "'Let them burn their fingers, Kell. Come noon it won't matter.'" said by captain.
+  Event morrow_above at pit when unlit(pit) and matches(party) == 2 "'Let them burn their fingers, Kell. Come noon it won't matter.'" said by captain teaches threat.
   Event drip_falls at pit when unlit(pit) and matches(party) == 1 "'Careful. That's two.'" said by wenna.
   Event wenna_whispers at pit when unlit(pit) and matches(party) == 0 "'Stop. You'll wake the whole barn.' Steel rings on flint. A flame in the straw, and a young woman behind it, a rusty nail at your eye. 'I wanted to see your face.'" said by wenna then { Retract unlit(pit). }
   // The inciting event: the captain's threat, heard through the grate as soon as the pit is lit.
   Entity threat: fact "Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.".
-  Event morrow_speaks at pit when not benighted(party) and not knows(party, threat) "'Light down there? Good! Hear me, miller's girl! Noon, and your father dances from his own wheel. Unless the toll-silver turns up!'" said by captain
-    teaches threat.
+  Relation lightSeen(group).
+  Event morrow_speaks at pit when not benighted(party) and not lightSeen(party) "'Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon.'" said by captain teaches threat then {
+    Assert lightSeen(party). }
 
   // ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
   Action feel_straw(actor: group) "Feel through the straw" {
-    Description "Old straw, a foot deep. The last prisoner left it.".
+    Description "Old straw, a foot deep. Toll-dodgers slept on it.".
     Requires able(actor) and at(actor, pit) and not ropeFound(actor).
     Time 5 minutes.
     On success { Assert ropeFound(actor). }
-    Result "Under the straw your hands find a coil of rope, plaited from straw and rag. The last prisoner made it, and never used it.".
+    Result "Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.".
   }
   Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when ropeFound(party) or travelsWith(wenna, party) "The walls are wet and sheer. Nothing up there to hold.".
   Observe pit_way at pit when ropeFound(party) and not benighted(party) "The straw rope reaches the grate. A bar of it is rusted through.".
@@ -98,20 +161,23 @@ Module oubliette "The mill at the ford" {
     Role "the miller's daughter, thrown down for spitting at the captain". Ancestry human. Calling warrior. Pronouns she. Peaceable. Manner grim.
     Joins "'Then we go up together.' Wenna puts the nail in her belt. 'You lead. I still don't like your face.'".
   }
-  Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put you down here to listen. Morrow's spy. One word about my father and this goes in your eye.'".
+  Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put a spy down here to listen for where it's hid. One word about my father and this goes in your eye.'".
   // The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
   // before she trusts you; each once.
   Topic wenna_who with wenna "Ask Wenna who she is" when not benighted(actor) once {
     Says "'Wenna Hale. The miller's daughter. I spat in Morrow's face, so he threw me down here to cool off.'".
   }
   Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when knows(actor, threat) once {
-    Says "'Forty years of ford tolls under the wheel-pit floor. Father won't tell Morrow where.' 'So at noon he hangs, the stubborn fool.'".
+    Says "'The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.' 'So at noon he hangs, the stubborn fool.'".
+    On discuss { Assert knows(actor, charter). }
   }
   Topic wenna_out with wenna "Ask Wenna how to get out" when not been(actor, cellar) once {
-    Says "'One bar of the grate is rusted through.' She looks at your shoulders. 'Two of us might reach it. Or one with a rope.'".
+    Says "'It's the toll-pit. The last lord put toll-dodgers down here. One bar of the grate is rusted through.' She looks at your shoulders. 'Two of us might reach it. Or one with a rope.'".
+    On discuss { Assert knows(actor, tollpit). }
   }
   Topic wenna_morrow with wenna "Ask Wenna about Morrow" when knows(actor, threat) once {
-    Says "'Six riders asleep in our barn, and Morrow alone in the yard. The bell-rope runs down the cellar wall. One pull and they're all up with their swords.'".
+    Says "'A sell-sword. His six rode till dawn from the upper ford for our silver. Now they're asleep in our barn, and Morrow's alone in the yard. The bell-rope runs down the cellar wall. One pull and they're all up with their swords.'".
+    On discuss { Assert knows(actor, band). }
   }
   Action rope_to_wenna(actor: group) "Throw the straw rope at Wenna's feet" {
     Requires able(actor) and at(actor, pit) and at(wenna, pit) and ropeFound(actor) and not benighted(actor)
@@ -129,7 +195,7 @@ Module oubliette "The mill at the ford" {
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert willing(wenna, actor). }
     On failure { Assert doubted(actor). }
-    Result "You show her the bruise. 'Riders at the ford. That's Morrow's work.' 'Nobody spies with a head like that.'".
+    Result "You show her the bruise Morrow's men gave you. 'Nobody spies with a head like that.'".
     Otherwise "'Pretty words. Morrow talks pretty too.' The nail stays up.".
   }
 
@@ -139,7 +205,7 @@ Module oubliette "The mill at the ford" {
   // Come up out of the race as soon as the company stands in the cellar with Wenna (the owner, 6 December: a talk, a
   // recruitment, then a fight, quickly); one alone and bare-handed meets them only with its gear back from the heap.
   Person rats "the race rats" nowhere {
-    Role "the rats of the millrace". Species rat. Numbers 2. Level 1. Temperament territorial.
+    Role "the rats of the millrace, fat on the mill's grain". Species rat. Numbers 2. Level 1. Temperament territorial.
     Arrives at cellar when at(party, cellar) and (travelsWith(wenna, party) or gearBack(party)).
     Warns "Two rats the size of cats come up out of the race, squealing.".
     Comes "The rats come at your ankles, all together.".
@@ -151,7 +217,7 @@ Module oubliette "The mill at the ford" {
 
   // ── Knot one: the alarm-bell rope. Cut, the riders asleep in the barn are never woken ────────────────────────────
   Thing bellrope "the alarm-bell rope" at cellar {
-    State taut "The rope runs up to the bell over the yard gate. One pull wakes the barn.".
+    State taut "The ford-keepers' bell-rope, rung when a toll-dodger ran. It runs up to the bell over the yard gate. One pull wakes the barn.".
     State cut "The bell-rope hangs cut, a yard above the floor.".
     Change cut "Cut the bell-rope" from taut to cut when clear(party) "The rats are between you and the rope.".
   }
@@ -175,50 +241,116 @@ Module oubliette "The mill at the ford" {
     Result "The ropes fall. Aled takes his threshing-flail off its hook. 'Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they're all on us. Then I'll stand with you.'".
   }
 
+  Topic aled_silver with miller "Ask Aled where the toll-silver is" when travelsWith(miller, actor) once {
+    Says "'Under the wheel-pit floor, where my father kept his. The charter gives the mill the ford toll. The lord's share I kept, since there's been no lord.'".
+    On discuss { Assert knows(actor, charter). }
+  }
+  // The second way out (the toll-silver used, OR-7759): dug up where the charter's share was kept, and given Morrow.
+  Relation dug(group). Relation paid(group).
+  Action dig_silver(actor: group) "Lift the wheel-pit flags and dig" {
+    Description "The lord's share of forty years of tolls lies under the wheel-pit floor.".
+    Requires able(actor) and at(actor, cellar) and knows(actor, charter) and clear(actor) and not dug(actor)
+      and holds(captain, yard).
+    Time 20 minutes.
+    On success { Assert dug(actor). }
+    Result "Under the flags, a sack of black pennies, forty years of them. It takes both arms to lift.".
+  }
+  Action give_silver(actor: group) "Give Morrow the toll-silver" {
+    Speaker captain.
+    Requires able(actor) and at(actor, yard) and at(captain, yard) and dug(actor) and not beaten(actor) and not paid(actor).
+    Time 5 minutes.
+    On success { Assert paid(actor). Retract holds(captain, yard). Retract at(captain, yard). Retract at(riders, yard). Retract noosed(miller). }
+    Result "Morrow weighs the sack and laughs. 'Forty years of pennies. The mill's yours.' His band saddles, and they splash away over the ford.".
+  }
+  // The third: out through the wheel-slot and down the race to the ford, past Morrow at the wheel overhead, while the
+  // band sleeps. Allowed, at its cost, which the world keeps (Aled hanged at noon, the mill Morrow's, Wenna's grudge).
+  Relation slipped(group). Relation heard(group).
+  Entity dc_race: difficulty "under Morrow's feet". Initially Set toBeat(dc_race) to 12.
+  Action slip_out(actor: group) "Slip out through the wheel-slot to the ford" {
+    Description "Grey daylight through the slot, and the race running out under the wheel. Morrow stands up there.".
+    Requires able(actor) and at(actor, cellar) and gearBack(actor) and holds(captain, yard) and not slipped(actor)
+      and not heard(actor).
+    Time 10 minutes.
+    Resolve check(actor, stealth, dc_race).
+    On success { Assert slipped(actor). Retract at(actor, cellar). Assert at(actor, to). }
+    On failure { Assert heard(actor). }
+    Result "Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.".
+    Otherwise "A paddle creaks. 'Who's in my race?' Morrow leans over the rim, and you drop back into the cellar.".
+  }
+  // Noon (hangsAt): with the company in the mill, Aled is dragged to the wheel, and hangs within the hour unless Morrow
+  // is beaten or paid; with the company gone from it, he hangs at noon.
+  Relation noosed(group). Relation grudge(group, group).
+  Rule noon_wheel when noon() and holds(captain, yard) and inMill(party) and not freed(party) and not noosed(miller)
+    and not dead(miller) { Retract at(miller, cellar). Assert at(miller, yard). Assert noosed(miller). }
+  Event noon_told when noosed(miller) and inMill(party) "'Noon!' Boots on the cellar steps. Morrow's men drag Aled Hale up to his wheel.".
+  Rule noon_hangs when noon() and holds(captain, yard) and not dead(miller) and not travelsWith(miller, party)
+    and (not inMill(party) or day(clock) > 1 or hour(clock) >= hangsAt(miller) + 1) {
+    Slay miller. Retract noosed(miller). Retract at(miller, cellar). Retract at(miller, yard). }
+  Entity hanged: fact "Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.".
+  Observe aled_hangs at yard when dead(miller) and holds(captain, yard) "Aled Hale hangs from the rim of his own wheel." teaches hanged.
+  // Wenna, out with the company, leaves it over him, and is found under the wheel.
+  Event wenna_grudge when dead(miller) and travelsWith(wenna, party) and not inMill(party) "'Noon.' Wenna looks up the river toward the mill. 'He's on the rope now. And I ran with you.' She goes back up the ford road alone." said by wenna teaches hanged then {
+    Retract travelsWith(wenna, party). Assert grudge(wenna, party). Assert at(wenna, yard). }
+  Observe wenna_bitter near wenna of wenna when grudge(wenna, party) "Wenna Hale sits under the wheel and will not look at you.".
   Event bell_cut at cellar when state(bellrope, cut) and travelsWith(miller, party) "'Now they can sleep till Michaelmas.'" said by miller.
   Event gear_seen at cellar when gearBack(party) and travelsWith(wenna, party) and at(party, cellar) "'A real blade. Maybe you're some use after all.'" said by wenna.
 
   // ── The culmination: the captain in the yard, with whoever the knots left him ───────────────────────────────────
   Passage cellar_yard "the stone steps up into the yard" is stair between cellar and yard.
-  Observe yard_seen at yard when not beaten(party) "Full daylight. The wheel stands still over the ford. A noose hangs from its rim.".
+  // The road out, the module's own, gated by the world (OR-7772): refused from the yard while Morrow holds it.
+  Place to "The road below the mill" is room.
+  Passage exit "the ford road down into {town}" is road between yard and to taking 20 minutes opening when not holds(captain, yard) or not at(party, yard) "Morrow stands between you and the ford gate.".
+  Observe yard_seen at yard when holds(captain, yard) and not noosed(miller) and not dead(miller) "Full daylight. The wheel stands still over the ford. A noose hangs from its rim.".
+  Observe yard_noose at yard when noosed(miller) "Aled Hale stands on the wheel's rim with the noose round his neck.".
   Person captain "Captain Morrow" at yard {
-    Role "the captain of the riders who took the mill, in a red coat gone brown with road dirt". Ancestry human. Calling warrior. Level 2. Carries leather. Pronouns he. Temperament territorial. Lair yard.
+    Role "a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt". Ancestry human. Calling warrior. Level 2. Carries leather. Pronouns he. Temperament territorial. Lair yard.
     Warns "Captain Morrow turns from the wheel, his axe already out.".
     Comes "Morrow comes at you across the cobbles.".
     Pleads "Morrow throws down his axe. 'Enough! Enough. Take your mill.'".
   }
-  Person riders "Morrow's rider" nowhere {
-    Role "Morrow's rider, half-dressed, woken by the bell". Ancestry human. Calling warrior. Level 1. Numbers 1. Pronouns they. Temperament territorial. Lair yard.
+  // His band of six, asleep in the barn after the night's ride, until the bell wakes them (Numbers: the prose's six).
+  Person riders "Morrow's riders" nowhere {
+    Role "Morrow's band of sell-swords, half-dressed, woken by the bell". Ancestry human. Calling warrior. Level 1. Numbers 6. Pronouns they. Temperament territorial. Lair yard.
     Arrives at yard when at(party, yard) and state(bellrope, taut) and not beaten(party).
     Arrives "The bell over the gate clangs.".
-    Warns "A rider stands at the captain's back, blade out.".
+    Warns "Six riders stand at the captain's back, blades out.".
   }
   Initially Assert beside(riders, captain).
   // The confrontation, in their own words: who stands in the yard says so, by what the knots left there.
-  Event yard_morrow at yard when at(party, yard) and not beaten(party) "'The stranger! Out of my hole. And I did say noon.'" said by captain.
-  Event yard_wenna at yard when at(party, yard) and travelsWith(wenna, party) and not beaten(party) "'It's past noon, Morrow. And you're still on our ground.'" said by wenna.
-  Event yard_aled at yard when at(party, yard) and travelsWith(miller, party) and state(bellrope, cut) and not beaten(party) "'Get off my mill, Morrow. Shout all you like. The bell won't ring for you today.'" said by miller.
-  Event yard_cut at yard when at(party, yard) and travelsWith(miller, party) and not beaten(party) "'Cut loose, miller? Then I'll hang you from the rim myself.'" said by captain.
-  Event yard_rider at yard when at(riders, yard) and not beaten(party) "'Captain! To the gate!' A rider tumbles out of the barn, his belt in his hand." said by riders.
+  Event yard_morrow at yard when at(party, yard) and holds(captain, yard) and not noon() "'The pit-rats! Out of my hole, and before noon.'" said by captain.
+  Event yard_late at yard when at(party, yard) and holds(captain, yard) and noosed(miller) "'Out of my hole? Too late. He's on the rope.'" said by captain.
+  Event yard_wenna at yard when at(party, yard) and travelsWith(wenna, party) and holds(captain, yard) and state(bellrope, cut) "'Shout for your six, Morrow. They're asleep, and the bell-rope's on the cellar floor.'" said by wenna.
+  Event yard_aled at yard when at(party, yard) and travelsWith(miller, party) and state(bellrope, cut) and holds(captain, yard) "'Get off my mill, Morrow. Shout all you like. The bell won't ring for you today.'" said by miller.
+  Event yard_cut at yard when at(party, yard) and travelsWith(miller, party) and holds(captain, yard) "'Cut loose, miller? Then I'll hang you from the rim myself.'" said by captain.
+  Event yard_default at yard when at(party, yard) and holds(captain, yard) and knows(party, why_default) "'Kell's in the barn with a nose like a turnip, loft-rat. He wants a word.'" said by captain.
+  Event yard_order at yard when at(party, yard) and holds(captain, yard) and knows(party, why_order) "'The clerk! Count this, clerk. One noose on the wheel.'" said by captain.
+  Event yard_map at yard when at(party, yard) and holds(captain, yard) and knows(party, why_map) "'The treasure-hunter! Find my silver down there?'" said by captain.
+  Topic aled_sister with miller "Ask Aled about your sister" when knows(actor, why_lost) once {
+    Says "'Midsummer. She crossed with two from {town}, up toward the woods. They came back over the ford a week later. She didn't.'".
+  }
+  Event yard_rider at yard when at(riders, yard) and not beaten(party) "'Captain! To the gate!' Six riders tumble out of the barn, belts in their hands." said by riders.
   // A bout, not a killing: whoever goes down first is beaten (the adit badger's rule), so a lost yard is a lesson.
   Initially Assert yields(captain). Initially Assert yields(riders).
   Initially Set encounterXp(captain) to 60. Initially Set encounterXp(riders) to 30.
   Rule captain_down when not beaten(party) and (routed(captain) or routed(riders) or dead(captain)) {
-    Assert beaten(party). Retract at(riders, yard). Retract at(captain, yard). }
+    Assert beaten(party). Retract holds(captain, yard). Retract at(riders, yard). Retract at(captain, yard). Retract noosed(miller). }
 
   // ── The resolution: the riders gone, the toll-chest opened, the road down to {town} ─────────────────────────────
   Entity freed_mill: fact "The mill at the ford is the Hales' again, and Morrow's riders are gone.".
+  Event mill_paid at yard when paid(party) and at(party, yard) and not knows(party, freed_mill) "Hoofbeats on the ford, going away." teaches freed_mill.
   Event mill_won at yard when beaten(party) and at(party, yard) and not knows(party, freed_mill) "'Ride! Ride, curse you!' Morrow's riders saddle in a hurry and splash away over the ford." said by captain teaches freed_mill.
   // What is told of the allies is what the life did (OR-7770): Aled opens his chest only if he was cut loose, and
   // speaks of Wenna only if she climbed out with the company. Left bound, he is not in the yard to open it.
-  Event chest_shared at yard when beaten(party) and at(party, yard) and freed(party) and not travelsWith(wenna, party) "'Forty years of tolls.' Aled drags the chest out from under the wheel-house floor. 'Half is yours.'" said by miller then {
+  Event chest_shared at yard when beaten(party) and at(party, yard) and freed(party) and not travelsWith(wenna, party) and not dug(party) "'Forty years of tolls.' Aled lifts the wheel-pit flags and drags the sack out. 'Half is yours.'" said by miller then {
     Increase quantity(party, gold) by 30. }
-  Event chest_shared_wenna at yard when beaten(party) and at(party, yard) and freed(party) and travelsWith(wenna, party) "'Forty years of tolls.' Aled drags the chest out from under the wheel-house floor. 'Half is yours. And Wenna goes where she likes. She always did.'" said by miller then {
+  Event chest_shared_wenna at yard when beaten(party) and at(party, yard) and freed(party) and travelsWith(wenna, party) and not dug(party) "'Forty years of tolls.' Aled lifts the wheel-pit flags and drags the sack out. 'Half is yours. And Wenna goes where she likes. She always did.'" said by miller then {
     Increase quantity(party, gold) by 30. }
-  Event miller_parts at yard when beaten(party) and travelsWith(miller, party) "Aled cuts the noose down from the wheel and stays by his mill." then {
+  Event chest_dug at yard when beaten(party) and at(party, yard) and freed(party) and dug(party) "'You had it up already, and still fought him for it.' Aled opens the sack. 'Half is yours.'" said by miller then {
+    Increase quantity(party, gold) by 30. }
+  Event miller_parts at yard when (beaten(party) or paid(party)) and travelsWith(miller, party) "Aled cuts the noose down from the wheel and stays by his mill." then {
     Retract travelsWith(miller, party). Assert grateful(miller, party). Assert at(miller, yard). }
-  Event wenna_road at yard when beaten(party) and travelsWith(wenna, party) "'Down to {town}, then. I'm coming. Who else will watch that face?'" said by wenna.
-  Observe yard_after at yard when beaten(party) "The wheel turns again over the ford.".
+  Event wenna_road at yard when (beaten(party) or paid(party)) and travelsWith(wenna, party) "'Down to {town}, then. I'm coming. Who else will watch that face?'" said by wenna.
+  Observe yard_after at yard when not holds(captain, yard) "The wheel turns again over the ford.".
   // ── The drama as the aim (ContestedOpening): followed without being taken up, each leading the next by gold; won,
   // the opening lets go, and the origin's errand is the company's again ──────────────────────────────────────────
   // Who joins comes along: their standing place let go by a rule, so that the act that wins them is not a way gone.
@@ -234,15 +366,16 @@ Module oubliette "The mill at the ford" {
   Objective o_pit when (ropeFound(party) or travelsWith(wenna, party)) and not been(party, cellar) toward cellar "Climb out of the pit, up to the grate.".
   // Its gear taken back in one act, the heap gathered (take_pile), never a press for each thing in it: the aim reads
   // the gathering, not where each thing lies.
-  Objective o_gear when been(party, cellar) and not gearBack(party) and not pileGathered(party, cellar)
+  Objective o_gear when been(party, cellar) and not gearBack(party) and not slipped(party) and not pileGathered(party, cellar)
     and not beaten(party) and (clear(party) or not at(rats, cellar)) toward cellar "Your gear lies in a heap by the wheel-shaft. Take it back.".
-  Objective o_miller when clear(party) and gearBack(party) and not freed(party) and at(miller, cellar)
+  Objective o_miller when clear(party) and gearBack(party) and not freed(party) and at(miller, cellar) and holds(captain, yard)
+    and inMill(party)
     and not companyFull(party) toward miller "Aled Hale is roped to his own wheel-shaft. Cut him loose.".
-  Objective o_rats when at(rats, cellar) and not clear(party) and not dead(rats) and not routed(rats) toward cellar "Rats the size of cats stand on the race-edge, between you and the bell-rope. Drive them off.".
+  Objective o_rats when at(rats, cellar) and inMill(party) and not clear(party) and not dead(rats) and not routed(rats) toward cellar "Rats the size of cats stand on the race-edge, between you and the bell-rope. Drive them off.".
   Objective o_bell when clear(party) and gearBack(party) and (freed(party) or companyFull(party))
-    and not state(bellrope, cut) and not beaten(party) toward bellrope "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.".
-  Objective o_yard when state(bellrope, cut) and not been(party, yard) and not beaten(party) toward yard "Captain Morrow keeps the mill yard. Stop him before noon.".
-  Objective o_morrow when been(party, yard) and not beaten(party) and not routed(captain) and not dead(captain) toward yard "Captain Morrow stands in the mill yard, under the noose on the wheel. Beat him.".
-  Rule released when beaten(party) and contested(?p) { Retract contested(?p). }
+    and not state(bellrope, cut) and holds(captain, yard) and inMill(party) toward bellrope "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.".
+  Objective o_yard when state(bellrope, cut) and not been(party, yard) and holds(captain, yard) and inMill(party) toward yard "Captain Morrow keeps the mill yard. Stop him before noon.".
+  Objective o_morrow when been(party, yard) and holds(captain, yard) and inMill(party) and not routed(captain) and not dead(captain) toward yard "Captain Morrow stands in the mill yard, under the noose on the wheel. Beat him.".
+  Rule released when (beaten(party) or paid(party) or slipped(party)) and contested(?p) { Retract contested(?p). }
   Goal false.
 }

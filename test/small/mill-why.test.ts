@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { StockOpenings } from '../../src/world/stock-openings';
+
+// Why the life is in the mill's toll-pit is its origin's (OR-8022): a reason in the oubliette's module for each origin
+// the reference country offers (order, map, lost; the wanderer and the debt the default's), each a fact the life knows,
+// said in the dark, and read by the deed that wins Wenna. And the band the prose counts is the band the world fights.
+// Read from the files, no world.
+const source = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
+describe("the mill's reason for coming", () => {
+  it('writes each reference origin its own reason, a known fact said in the dark and read by a deed', () => {
+    expect(['wanderer', 'debt', 'order', 'map', 'lost'].map(o => StockOpenings.reason(source, o)))
+      .toEqual(['default', 'default', 'order', 'map', 'lost']);
+    expect(source).toContain('Initially Assert knows(party, why_{reason}).');
+    for (const r of ['default', 'order', 'map', 'lost']) {
+      expect(source).toMatch(new RegExp(`Entity why_${r}: fact "`));
+      expect(source).toMatch(new RegExp(`Observe dark_${r} at pit as sound when [^"]*knows\\(party, why_${r}\\)`));
+      expect(source).toMatch(new RegExp(`Action own_${r}\\(actor: group\\)[^}]*Requires [^}]*knows\\(actor, why_${r}\\)`));
+    }
+  });
+  it("gates the ford road on Morrow holding the yard, in the module's own words", () => {
+    expect(source).toContain('Initially Assert holds(captain, yard).');
+    expect(source).toMatch(/Passage exit "[^"]*" is road between yard and to [^"]*when not holds\(captain, yard\)/);
+  });
+  it('counts the band the prose says: six riders in the barn', () => {
+    expect(source).toMatch(/Person riders "Morrow's riders" nowhere \{[^}]*Numbers 6\./);
+    const said = [...source.matchAll(/\b(one|two|three|four|five|six|seven) riders\b/gi)].map(m => m[1]!.toLowerCase());
+    expect(said.length).toBeGreaterThan(0);
+    expect(new Set(said)).toEqual(new Set(['six']));
+  });
+});

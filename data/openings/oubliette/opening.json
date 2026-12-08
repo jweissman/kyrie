@@ -5,4 +5,4 @@
     { "id": "yard", "name": "the mill yard at the ford above {town}" }
   ],
   "start": "pit",
-  "exit": { "from": "yard", "way": "the ford road down into {town}", "minutes": 20 } }
+  "binds": { "to": { "region": "{start}", "type": "place" } } }
