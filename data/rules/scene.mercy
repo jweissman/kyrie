@@ -33,6 +33,10 @@ Phrase learn(who: group, fact: fact) reads "learn {fact}", "you learn {fact}", "
 Phrase check(who: group, skill: skill, dc: dc) reads "check {skill} {dc}", "roll {skill} {dc}" {
   Resolve check(who, skill, dc).
 }
+// A difficulty eased by so much (`the grate easier by 2`): a failed try that loosens what it tried.
+Phrase easier(dc: dc, n: integer) reads "the {dc} easier by {n}", "{dc} easier by {n}" { Decrease toBeat(dc) by n. }
+// A difficulty made easier or harder from now on (`the draught against 16`): what a check against it must beat.
+Phrase against(dc: dc, n: integer) reads "the {dc} against {n}", "{dc} against {n}" { Set toBeat(dc) to n. }
 Phrase time(n: integer) reads "time {n}" { Time n. }
 Phrase hour() reads "an hour" { Time 1 hour. }
 Phrase hours(n: integer) reads "{n} hours" { Time n hours. }

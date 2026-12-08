@@ -38,7 +38,6 @@ Module oubliette "The mill at the ford" {
   // a roll against twenty-five, each failure a match spent and the pit answering (the boots, the drip); the three spent,
   // Wenna's whisper and her own flint, so that the light always comes. A strike is a tap, and a failed one is offered
   // again, held: the first acts teach the presses the game uses.
-  Measure matches(group). Initially Set matches(party) to 3.
   Observe pit_dark_two at pit as felt when benighted(party) and matches(party) == 2 "Pitch dark. Two matches left.".
   Observe pit_dark_one at pit as felt when benighted(party) and matches(party) == 1 "Pitch dark. One match left.".
   Observe pit_lit at pit when not benighted(party) "A bottle-shaped pit of wet stone and old straw. The grate is shut far above.".
@@ -82,7 +81,6 @@ Module oubliette "The mill at the ford" {
   // time it takes runs on toward noon; but it loosens the bar, so that a weak arm comes through in the end, never
   // held at the grate (a mage's first hour, CI's full run of d728d9c93).
   Relation grateForced(group).
-  Rule nail_lever when travelsWith(wenna, party) and toBeat(dc_grate) > 10 { Set toBeat(dc_grate) to 10. }
   Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when grateForced(party) "The grate is shut far above. One bar of it is rusted through.".
   Observe pit_way at pit when ropeFound(party) and not benighted(party) and not grateForced(party) "The straw rope reaches the grate. A bar of it is rusted through.".
   // ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
@@ -286,5 +284,8 @@ Module oubliette "The mill at the ford" {
   // A lost bout in the yard (yielded): Morrow's men pitch the company out over the ford, where the origin begins. The
   // world keeps the cost as it keeps a slip's: gone from the mill at noon, Aled hangs.
   Relation thrown(group).
+  // Released, by whichever way out: the opening lets go of the company (ContestedOpening).
+  Rule released when (beaten(party) or paid(party) or slipped(party) or thrown(party)) and contested(?p) {
+    Retract contested(?p). }
   Goal false.
 }

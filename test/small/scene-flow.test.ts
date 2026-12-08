@@ -4,84 +4,102 @@ import { join } from 'node:path';
 import { Grammars, MercyPhrases, SceneLowering, SceneOptions, SceneScript } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// The script dialect's first two slices (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md): where a page
-// goes (`-> page`, `-> next`, `-> back`, `-> again`), each lowered to an ordinary guarded transition, and a choice
-// written under its scene (`* label [check; time; once; cost]`, its `success:` and `failure:` branches), lowered to an
-// Action with its Resolve and its two outcomes. A page of choices that leads nowhere is named. The oubliette's pit is
-// written this way (data/openings/oubliette/opening.scene), held by the contested opening's pin.
+// The script dialect (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md), slices 1 to 4: pages named in their
+// own words that say where they go (`-> the cave, lit`, `-> next`, `-> back`, `-> again`); choices written under
+// their scene (`* label [check; time; once; cost]`, `success:` and `failure:`); conditions said in the script's own
+// glossary (each phrase written in place as its definition), a predicate on a page an error; a page head that
+// names its condition, which a link to it makes true;
+// what the company carries counted in the front matter and spent by a choice, its row naming what is left. Each
+// lowered to ordinary Kyr. The oubliette's pit is written this way (data/openings/oubliette/opening.scene).
 const root = join(import.meta.dir, '../..');
 const phrases = MercyPhrases.library(readFileSync(join(root, 'data/rules/scene.mercy'), 'utf8'), 'scene.mercy');
 const head = `---
 id: cave
 title: The Cave
 cast: hob (Hob Garth)
+carries: 2 candles
+---
+## Glossary
+the cave is dark: dark_cave(mouth)
+the cave is lit: not dark_cave(mouth)
+you are on the ledge: ledged(you)
+Hob has seen you: seen(you)
+Hob is with you: travelsWith(hob, you)
 ---
 `;
-const body = `SCENE dark at mouth
+const body = `SCENE THE CAVE, DARK at mouth when the cave is dark
 *Black, and the drip of water.*
-* Strike a light [woodcraft against damp 12; 1 minute; about: The tinder is damp.]
-    success: *The tinder takes.* (lit) -> next
+* Strike a light [woodcraft against the damp 12, or 6 when Hob is with you; 1 minute; a candle spent either way; press long on the last; about: The tinder is damp.]
+    success: *The tinder takes.* -> the cave, lit
     failure: *A spark, and nothing.* -> again
 * Feel along the wall [once; 5 minutes]
-    *Cold stone, and a ledge.* (ledged) -> back
+    *Cold stone, and a ledge.* (you are on the ledge) -> back
 ---
-SCENE lit at mouth
-* when lit(party): [id hob_sees]
-    HOB. Who's that? (seen)
-* Climb to the ledge [when ledged(actor)] -> top
+SCENE THE CAVE, LIT at mouth when the cave is lit
+* when not Hob has seen you:
+    HOB. Who's that? (Hob has seen you)
+* Climb to the ledge [when you are on the ledge] -> next
 ---
-SCENE top at mouth
+SCENE THE LEDGE at mouth
 * Look down [10 minutes] -> back
 `;
 const world = `
   Place mouth "the cave mouth" is room.
   Person hob "Hob Garth" at mouth { Role "a hob". Pronouns he. Peaceable. }
-  Relation lit(group). Relation ledged(group). Relation seen(group).
+  Relation dark_cave(place). Relation ledged(group). Relation seen(group).
+  Initially Assert dark_cave(mouth).
   Company party "You" of 1 at mouth.
   Goal false.`;
 const lowered = (text: string) => SceneLowering.lower([{ file: 'cave.scene', text: `${head}${text}` }], phrases);
-describe('a script\'s pages, flowing by links, their choices under them', () => {
-  it('lowers a choice to an Action: its check, time, once, cost, and each branch where it leads', () => {
+describe('a script\'s pages, flowing by links, their choices under them, its conditions in words', () => {
+  it('lowers a choice to an Action named by its label: its check, time, once, cost, and each branch', () => {
     const kyr = lowered(body).modules[0]!.kyr;
+    expect(kyr).toContain('Measure candles(group). Initially Set candles(party) to 2.');
     expect(kyr).toContain('Entity dc_damp: difficulty "against the damp". Initially Set toBeat(dc_damp) to 12.');
-    expect(kyr).toContain('Action dark_1(actor: group) "Strike a light" {');
-    expect(kyr).toContain('Description "The tinder is damp.".');
-    expect(kyr).toContain('Resolve check(actor, woodcraft, dc_damp).');
-    // -> next opens the page after this one; -> again changes nothing, and the choice is offered again.
-    expect(kyr).toContain('On success { Assert lit(actor). Assert lit_open(actor). }');
-    expect(kyr).not.toMatch(/On failure/);
-    expect(kyr).toContain('Otherwise "A spark, and nothing.".');
-    expect(kyr).toContain('Action dark_2(actor: group) "Feel along the wall" once {');
-    // The opened page's choices and beats wait on it; a beat is an Event said by who speaks in it.
-    expect(kyr).toContain('Requires able(actor) and at(actor, mouth) and ledged(actor) and lit_open(actor).');
-    expect(kyr).toContain(`Event hob_sees at mouth when lit(party) and lit_open(party) "'Who's that?'" said by hob`);
-    expect(kyr).toContain('On success { Assert top_open(actor). }');
+    expect(kyr).toContain('Rule dc_damp_eased when (travelsWith(hob, party)) and toBeat(dc_damp) > 6');
+    // A candle spent either way: a row a count, naming what is left, the last its long press.
+    expect(kyr).toContain('Action strike_a_light_two_left(actor: group) "Strike a light · two left" {');
+    expect(kyr).toMatch(/"Strike a light · one left" \{\n {4}Description "The tinder is damp\."\.\n {4}Press long\./);
+    expect(kyr).toContain('Requires able(actor) and at(actor, mouth) and (dark_cave(mouth)) and candles(actor) == 2.');
+    // -> the cave, lit makes its page's condition true; -> again changes nothing but the candle.
+    expect(kyr).toContain('On success { Decrease candles(actor) by 1. Retract dark_cave(mouth). }');
+    expect(kyr).toContain('On failure { Decrease candles(actor) by 1. }');
+    expect(kyr).toContain('Action feel_along_the_wall(actor: group) "Feel along the wall" once {');
+    expect(kyr).toContain('On success { Assert ledged(actor). }');
+    // A beat the page plays itself is an Event said by who speaks in it; a page without a condition is opened.
+    expect(kyr).toContain(`when (not dark_cave(mouth)) and not (seen(party)) "'Who's that?'" said by hob`);
+    expect(kyr).toContain('On success { Assert ledge_open(actor). }');
+    expect(Grammars.kyr.match(kyr).failed()).toBe(false);
   });
   it('plays a check failed and offered again, then the page it leads to', async () => {
     const kyr = lowered(body).modules[0]!.kyr;
     const t = await Tiny.start(`${kyr.trimEnd().slice(0, -1)}${world}\n}\n`, { horizon: [] });
     t.campaign.forced = 'fail';
-    await t.play('Strike a light');
-    expect(t.journey.offers('Strike a light')).toBe(true);
+    await t.play('Strike a light · two left');
+    expect(t.journey.offers('Strike a light · one left')).toBe(true);
     t.campaign.forced = 'pass';
-    await t.play('Feel along the wall', 'Strike a light');
+    await t.play('Feel along the wall', 'Strike a light · one left');
     expect(t.journey.offers('Feel along the wall')).toBe(false);
     expect(t.journey.holds('cave__seen', 'party')).toBe(true);
     await t.play('Climb to the ledge');
     expect(t.journey.offers('Look down')).toBe(true);
   });
-  it('names a page of choices that leads nowhere, and refuses a link to no page', () => {
-    const nowhere = SceneScript.read(`${head}${body}---\nSCENE stuck at mouth\n* Wait [1 minute]\n`, 'cave.scene');
-    expect(SceneOptions.nowhere(nowhere).map(n => n.page)).toEqual(['stuck']);
-    expect(() => lowered('SCENE a at mouth\n* Go [1 minute] -> nowhere\n')).toThrow(/-> nowhere: no page/);
+  it('refuses a predicate on a page, words the glossary lacks, and a link to no page; names a page that leads nowhere', () => {
+    expect(() => lowered('SCENE A at mouth\n* Go [when ledged(you)] -> back\n')).toThrow(/said in the glossary's words/);
+    expect(() => lowered('SCENE A at mouth\n* Go [when the moon is up] -> back\n')).toThrow(/no phrase of the glossary/);
+    expect(() => lowered('SCENE A at mouth\n* Go\n    (Assert ledged(actor).) -> back\n')).toThrow(/said in words/);
+    expect(() => lowered('SCENE A at mouth\n* Go [1 minute] -> nowhere\n')).toThrow(/-> nowhere: no page/);
+    const nowhere = SceneScript.read(`${head}${body}---\nSCENE STUCK at mouth\n* Wait [1 minute]\n`, 'cave.scene');
+    expect(SceneOptions.nowhere(nowhere).map(n => n.page)).toEqual(['STUCK']);
   });
-  it('writes the oubliette\'s pit as pages that flow, each choice under the page that offers it', () => {
+  it('writes the oubliette\'s pit as pages named in words, with no Kyr on any page', () => {
     const text = readFileSync(join(root, 'data/openings/oubliette/opening.scene'), 'utf8');
     const f = SceneScript.read(text, 'opening.scene');
-    expect(f.pages.filter(p => SceneOptions.has(p)).map(p => p.id)).toEqual(['the-pit', 'pit-dark', 'pit-lit']);
+    expect(f.pages.filter(p => SceneOptions.has(p)).map(p => p.id)).toEqual(['IN THE PIT', 'THE PIT, DARK',
+      'THE PIT, LIT']);
     expect(SceneOptions.nowhere(f)).toEqual([]);
-    const kyr = SceneLowering.lower([{ file: 'opening.scene', text }], phrases).modules[0]!.kyr;
-    expect(Grammars.kyr.match(kyr).failed()).toBe(false);
-    expect(kyr).not.toContain('```');
+    const lower = SceneLowering.lower([{ file: 'opening.scene', text }], phrases);
+    expect([lower.counts.fences, lower.counts.inline]).toEqual([0, 0]);
+    expect(Grammars.kyr.match(lower.modules[0]!.kyr).failed()).toBe(false);
   });
 });

@@ -103,8 +103,8 @@ export class SheetOpenings {
       case 'shelter': return d.choose('Turn your back to the draught');
       case 'talk': return d.choose('Talk to Wenna Hale');
       case 'match': return d.choose('Strike a match');
-      case 'second': return d.choose('Strike the second match');
-      case 'flint': return d.choose('Strike the last match');
+      case 'second': return d.choose('Strike a match · two left');
+      case 'flint': return d.choose('Strike a match · one left');
       case 'straw': return d.choose('Feel through the straw');
       case 'grate': return this.grate();
       case 'rope': return d.choose('Throw the straw rope');

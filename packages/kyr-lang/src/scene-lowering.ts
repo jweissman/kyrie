@@ -7,6 +7,9 @@ import type { Beat, Seam, SceneFile, ScenePage } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneOptions } from './scene-options';
+import { SceneGlossary } from './scene-glossary';
+import { SceneCounters } from './scene-counters';
+import { SceneHeads } from './scene-heads';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
@@ -44,14 +47,19 @@ export class SceneLowering {
       fences: 0, fenceLines: 0, inline: 0, pages: {} };
     const modules = files.map((f, i) => {
       const out: string[] = [], from: PageWhere['from'] = [], before = new Set(declared.keys());
+      const pages = f.pages.filter(p => p.kind !== 'GLOSSARY'), glossary = SceneGlossary.of(f);
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
-        from, open, done, counts, origins, order: f.pages.map(p => SceneNames.ident(p.id)) };
-      f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
-      for (const page of f.pages) {
-        counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
-        page.beats.forEach(b => { this.fenced(b, { ...at, counts }); });
-        if (SceneOptions.has(page)) { SceneOptions.lower(page, at); } else { ScenePages.lower(page, at); }
-      }
+        from, open, done, counts, origins, order: pages.map(p => SceneNames.ident(p.id)), heads: this.heads(pages),
+        counters: SceneCounters.of(f.front, declared) };
+      SceneHeads.glossary = glossary;
+      try {
+        f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
+        for (const page of pages) {
+          counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
+          page.beats.forEach(b => { this.fenced(b, { ...at, counts }); });
+          if (SceneOptions.has(page)) { SceneOptions.lower(page, at); } else { ScenePages.lower(page, at); }
+        }
+      } finally { SceneHeads.glossary = undefined; }
       const own = [...declared].filter(([k]) => !before.has(k)).map(([, v]) => v);
       const flags = i ? [] : [...open].map(p => `Relation ${p}_open(group).`).concat([...done].map(p => `Relation ${p}_done(group).`));
       const head = [...flags, ...own].map(() => ({ line: 0 }));
@@ -107,14 +115,24 @@ export class SceneLowering {
       for (const c of conditions) {
         for (const m of c.matchAll(/(?:^|\s)after\s+([\w.-]+)/g)) { done.add(ScenePages.flag(m[1]!, f.front)); }
       }
-      for (const [i, page] of f.pages.entries()) {
+      const pages = f.pages.filter(p => p.kind !== 'GLOSSARY'), heads = this.heads(pages);
+      for (const [i, page] of pages.entries()) {
         for (const link of this.links(page)) {
-          const to = link === 'next' ? f.pages[i + 1]?.id : link;
-          if (to && link !== 'again' && link !== 'back') { open.add(ScenePages.flag(to, f.front)); }
+          const to = link === 'next' ? pages[i + 1]?.id : link;
+          const flag = to && link !== 'again' && link !== 'back' ? ScenePages.flag(to, f.front) : undefined;
+          // A page whose head names its condition is opened by making that true, never by a flag of its own.
+          if (flag && !heads.has(flag)) { open.add(flag); }
         }
       }
     }
     return { open, done };
+  }
+  // Each page's condition as its head says it (`… when the pit is lit`): what a link to it must make true.
+  private static heads(pages: readonly ScenePage[]): Map<string, string> {
+    return new Map(pages.flatMap(p => {
+      const when = /(?:^|\s)when\s+(.*)$/.exec(p.head)?.[1];
+      return when ? [[SceneNames.ident(p.id), when.trim()] as const] : [];
+    }));
   }
   // Where a page's lines lead: a choice's, a bullet's, a branch's and any line's tail.
   static links(page: ScenePage): string[] {

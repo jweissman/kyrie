@@ -1,6 +1,7 @@
 import { Grammars } from './grammars';
 import { SceneNames } from './scene-names';
 import type { Beat, Seam, ScenePage } from './scene-types';
+import type { SceneGlossary } from './scene-glossary';
 
 // A page's head, read with its file's front matter: who it is with, where it is (at a place, heard within a region),
 // when it holds (a Kyr predicate, or `after <page>`), whether it is said once; and its sluglines (`INT. THE TAPROOM —
@@ -36,12 +37,17 @@ export class SceneHeads {
     for (const b of page.beats.filter(x => x.kind === 'slug')) { this.slug(b, head, at); }
     return head;
   }
-  // A condition: Kyr, or `after <page>` (that page played).
+  // The glossary of the script being lowered, where it has one (SceneGlossary): its conditions are said in its words.
+  static glossary?: SceneGlossary;
+  // A condition: Kyr, or `after <page>` (that page played); in a script with a glossary, its words (OR-8097).
   static condition(text: string, head: Head, file: string, line: number): void {
     const after = /^after\s+([\w.-]+)$/.exec(text.trim());
     if (after) { head.after.push(after[1]!); return; }
-    this.checked(text, file, line);
-    head.when.push(text.trim());
+    head.when.push(this.said(text, file, line));
+  }
+  // A condition as Kyr: the glossary's words read where the script has one, else Kyr checked as written.
+  static said(text: string, file: string, line: number): string {
+    return this.glossary ? this.glossary.condition(text.trim(), line) : this.checked(text, file, line).trim();
   }
   // The conditions already read as Kyr predicates: an adventure says many alike (not benighted(party)).
   private static readonly predicates = new Set<string>();
