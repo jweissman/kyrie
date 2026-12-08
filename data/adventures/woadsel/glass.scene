@@ -1,0 +1,40 @@
+---
+id: woadsel
+title: The Blue Hour at Woadsel
+---
+THING glasses: the nine glasses, at ridge
+INWARD. Nine mirrors stand on posts along the ridge, the last pointing in at the hut's slit.
+TOWN. The nine glasses are turned down the vale, the last aimed at the Ladder.
+SPLIT. A pale pane stands in the ninth glass. Half the light goes down the vale, half in at the slit.
+WEST. The nine glasses face the empty scree to the west.
+FLOOD. The nine glasses stand open like a fan, to light the whole ridge.
+Change turn_hut "Turn the glasses back to the slit in the hut" from town to inward.
+Change turn_hut_s "Turn the glasses back to the slit in the hut" from split to inward.
+Change turn_hut_w "Turn the glasses back to the slit in the hut" from west to inward.
+Change turn_hut_f "Turn the glasses back to the slit in the hut" from flood to inward.
+---
+SITUATION glasses-wink at ridge
+[id glasses_wink] [if glasses is inward] [when hour(clock) < 17] [as sign] *The light coming down the ice grows more gold each minute.*
+[id hut_warns] [unless glasses is inward] [unless wdBackYes] [unless wdFaceYes] [unless wdSplitYes] [if isaure is at hut] [when hour(clock) < 17] [as sign] *From the hut comes a cough, then silence.*
+---
+// Mended at integration: the glasses open wide and the town agreed, the company elsewhere in the vale was told
+// nothing, and the town stood at the Seam unseen. It waits for the company on the Ridge, and the town says so.
+SITUATION town-waits at ladder
+[if glasses is flood] [if wdHesterYes] [if wdAubreyYes] [if from 15 o'clock] [unless wdTownUp] [as sign] *The Ladder is bare. The town has gone up to the Seam with its cloth, and waits for you on the Ridge.*
+---
+SITUATION town-waits-stair at stair
+[if glasses is flood] [if wdHesterYes] [if wdAubreyYes] [if from 15 o'clock] [unless wdTownUp] [as sign] *The Stair is empty. Everyone has gone up to the Seam, to wait for you on the Ridge.*
+---
+SITUATION hour-ladder-1 at ladder
+[id hour_ladder_1] [if on day 1] [if glasses is inward] [when hour(clock) == 17] [as sign] *The light goes the colour of a pigeon, then of slate, then out. Three hundred people watch from the terraces. A child asks, 'Is that it?'*
+[id hour_ladder_2] [if on day 2] [if glasses is inward] [when hour(clock) == 17] [as sign] *The grey comes faster than yesterday. Fewer come out to watch. Hester Brandreth is one.*
+[id hour_ladder_3] [if on day 3] [if glasses is inward] [when hour(clock) == 17] [as sign] *Nobody comes out. The cloth hangs lemon-green in a light that does not turn it.*
+---
+SITUATION hour-stair at stair
+[if glasses is inward] [when hour(clock) == 17] [as sign] *The light on the Stair is mussel-grey. Up the hill, a woman is crying.*
+---
+SITUATION hour-ridge at ridge
+[if glasses is inward] [when hour(clock) == 17] [as sign] *The nine glasses blaze one after another, and all the light goes in at the hut's slit. Here, a blade of blue as bright as a sword.*
+---
+SITUATION hour-hut at hut
+[if glasses is inward] [when hour(clock) == 17] [as sign] *A blade of blue a hand wide lies across the table and Isaure Teasel's open palms. She watches it as if it might leave.*

@@ -1,0 +1,132 @@
+---
+id: overexall
+title: Over Exall
+---
+// ── The sinking ───────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT sinks_1 heard within brack once when day(clock) == 1 and hour(clock) >= 18 and low() == 0 and lifted() < 2
+*At dusk the Lodger settles. A house-height, no more. Every chimney-pot in Exall clinks, once, together.*
+(Set low() to 1.)
+---
+EVENT sinks_2 heard within brack once when day(clock) == 2 and hour(clock) >= 18 and low() == 1 and lifted() < 2
+*At dusk the Lodger settles again, and the washing on the High Street's lines lifts and drops. Something in the town's roofs gives, with a sound like a cough.*
+(Set low() to 2.)
+---
+EVENT sinks_3 heard within brack once when day(clock) == 3 and hour(clock) >= 18 and low() == 2 and lifted() < 2
+*At dusk the Lodger comes down on the highest roofs. Tiles slide off Judith Sowden's and go in the street one at a time, politely.*
+(Set low() to 3.)
+---
+EVENT lift_marked_day when lifted() >= 2 and liftedDay() == 0 and hour(clock) >= 6
+(Set liftedDay() to day(clock).)
+---
+EVENT lift_marked_night when lifted() >= 2 and liftedDay() == 0 and hour(clock) < 6
+(Set liftedDay() to day(clock) - 1.)
+---
+EVENT lift_felt heard within brack once when lifted() == 1 and not risingTold(party)
+*The belly over the Cross stirs, and lifts a hand's breadth, and settles again. The pots in the square go quiet for a breath. It is not enough, yet.*
+---
+EVENT lift_told heard within brack once when lifted() >= 2 and not risingTold(party)
+*Over Exall the belly goes taut. Every pot in the town rises a half-tone. Nobody says anything, and the Lodger does not go yet, but the roofs have stopped ticking, and the chimney-smoke has begun to go up and not flatten.*
+(risingTold) (Set low() to 0.)
+---
+// ── The Lodger ────────────────────────────────────────────────────────────────────────────────────────────────────
+THING lodger: the Lodger, at cross
+Wonder natural unique for aesthetic, spiritual, scientific "From the Cross the whale is a ceiling: a slate-grey belly furrowed in long pleats, each pleat the width of a cart, wet and warm. A single eye, shut, is visible far up where the chin lies on the spire. When it breathes out, a rain comes down in the shape of the breath.".
+HANGING. The Lodger hangs over the town, its lip on the steeple.
+Tries listening.
+---
+EVENT barbel_clears when hour(clock) == 7 and barbelSeen(party)
+(no longer barbelSeen)
+---
+// ── The bell ──────────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT steeple_opens when lettyLeave(party) and state(steeple_lock, chained)
+(steeple_lock is open)
+---
+THING steeple_lock: the chain on the steeple door, on steeple_stair
+CHAINED (blocking). A bell-rope has been chained through the steeple door's ring and knotted. Letty Forne has chalked on the door: NOT NOW.
+OPEN. The steeple door stands open on the stair.
+Change slip "Slip the chain off the steeple door" from chained to open needing lockwork.
+---
+SITUATION ring-bare
+> [id ring_bare] [if you are at bell_chamber] [when calmUntil() < watch(clock) + 1] Strike the hour on the bare bell
+*You pull off the fleece and the felt. The clapper hangs a moment in the dark. Then you let it fall, and the bell says its one word through the tower and into the whale. For a long breath nothing at all. Then from very far above, a third below, something hums back, long and low, and the stone under your feet goes warm.*
+(10 minutes) (Set calmUntil() to watch(clock) + 36.)
+---
+SITUATION bell-calm at bell_chamber
+[when calm()] *The hum is still in the louvres, a held note, like a hand on a flank.*
+---
+THING wind: the wind on the rope ladder, on lip_ladder from ledge
+GUSTING (dangerous). The rope ladder goes up the lip into the wind, and slaps the stone like a flag. A gust is working at it from above.
+LASHED. The ladder's foot is lashed to the weathercock's stump, and hangs quiet. The wind goes over it.
+Change lash "Lash the ladder's foot to the spire" from gusting to lashed needing rope.
+Hurts with gust when gusting then gusting.
+---
+// ── The back ──────────────────────────────────────────────────────────────────────────────────────────────────────
+THING moss: the lamp-moss, at back
+Wonder natural rare for aesthetic, scientific "Where the sun has been on the moss for an hour the tips give a soft light of their own. Out of it the jellies rise in the warmth, pale hats the size of a head, and hang, and all drift the same way. When one crosses your face it is as cool and as weightless as a thought you were just about to have.".
+GROWING. Brass-coloured moss grows in drifts across the skin, ankle-deep, and glows faintly where it is trodden.
+Tries listening.
+---
+SITUATION gather-moss
+> [id gather_moss] [if you are at back] [when not moss_taken(party)] Fill a jar with lamp-moss
+*You scoop moss into a jar and stopper it. The jellies above it turn, all together, and watch you do it, and then go on drifting.*
+(10 minutes) (+1 oe_lamp) (Assert moss_taken(party).)
+---
+// ── The iron ──────────────────────────────────────────────────────────────────────────────────────────────────────
+THING iron: the old harpoon head, at shoulder
+FAST. At the seam of the shoulder a harpoon head is sunk in the skin, so old that a hide of scar has grown over its barbs. It is the size of a spade, black, rotten with rust. A small cloud is stamped in the socket, and under it: S.O. CLOUDGATE.
+FREE. The old harpoon head lies on the skin, bright where the bar went in. Under it the wound is pink and clean, and the whole shoulder shudders with a long breath.
+Change cut "Cut the old iron out of the Lodger's shoulder" from fast to free needing crowbar or oe_bar when calm() "The Lodger flinches at every touch of the iron. It must be quieted first.".
+Tries looking.
+---
+EVENT iron_cut when state(iron, free) and not unburdened(party)
+(unburdened) (lifted +1)
+---
+// ── The feeding and the fire ──────────────────────────────────────────────────────────────────────────────────────
+SITUATION feed-lodger
+> [id feed_lodger] [if you are at ledge] [when not fed(party)] Pour the liquor and the leaven down the Lodger's lip
+*You tilt the cask over the lip, and the liquor goes down the grey fold in a brown rope. You break the crock after it, and the Old Leaven goes with it, two hundred years of a family's bread, into the dark. For a moment nothing. Then the whole lip opens, delicately, like a hand around a coin. The eye does not open. A very long breath goes out over the town, and it smells of bread.*
+(30 minutes) (-1 oe_liquor) (-1 oe_leaven) (Assert fed(party).) (lifted +1)
+> [id light_fire] [if you are at cross] [if you know fire_known] [if from 17 o'clock] [when peatReleased(party) and not warmed(party)] Light the Long Fire
+*You do it as Dorcas said: every hearth, every door open, every chimney swept. Gideon Fother carries the first sod himself and sets it in the Cross's brazier. Down the High Street, doors fly open, and one chimney, then six, then the whole town, begins to smoke. The smoke goes up under the Lodger in a hundred columns, and the belly above the Cross lights a dull red from beneath, like a lantern with a hand round it.*
+(an hour) (Assert warmed(party).) (lifted +1)
+---
+SITUATION fire-lit at cross
+[if warmed] [as sign] *The hearths of Exall are all lit, and every door in the town stands open. The smoke goes straight up under the belly, and the belly takes it.*
+---
+// ── Saley's iron ──────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION argue-saley with saley
+> [id argue_saley] [if you are at field] [if saley is at field] [when not saleyHeld(party) and not struck(party)] Argue Captain Saley out of her shot
+*Saley hears you out with her tea going cold in her hand. 'Arithmetic is arithmetic,' she says at last. 'But I can do it again at dawn on the fourth day as easily as at dusk on the third. Dawn, then. And not a minute after.'*
+(check persuasion hard) (20 minutes) (Assert saleyHeld(party).)
+OTHERWISE:
+*Saley pours you more tea.*
+CAPTAIN (kindly). No. Though it was nearly good.
+---
+SITUATION spike-gun
+> [id spike_gun] [if you are at field] [when not spiked(party) and not saleyHeld(party) and not struck(party)] Spike the harpoon gun while Saley is at her kettle
+*You put a nail in the breech, and a second in the sear, and walk off with your hands in your pockets. It will be an afternoon before she finds it, and a good deal longer before she forgives it.*
+(check trapwork hard) (10 minutes) (Assert spiked(party).) (Retract tolerates(saley, actor).)
+OTHERWISE:
+*The tripod clanks.*
+SALEY (without turning round). Don't.
+---
+EVENT saley_fires heard within brack once when day(clock) == 3 and hour(clock) >= 19 and lifted() < 2 and not saleyHeld(party) and not spiked(party) and not struck(party)
+*At dusk on the third day, as she said she would, Captain Saley of Cloudgate lays her cheek to the stock of the gun on the Windlass Field and puts a harpoon the length of a mast into the Lodger's flank behind the eye. For a long, long moment the whole town hears it breathe. Then the breath goes out of it, and it does not come back.*
+(struck)
+---
+EVENT saley_fires_late heard within brack once when dawn4() and lifted() < 2 and saleyHeld(party) and not saleyShamed(party) and not struck(party)
+*At dawn on the fourth day, as she said she would, Captain Saley lays her cheek to the stock of the gun, and the Lodger breathes out for the last time.*
+(struck)
+---
+// ── What the town says after ──────────────────────────────────────────────────────────────────────────────────────
+EVENT after_marta heard within brack once when rose() and liquorGiven(party)
+*Marta Hord has been seen at the Cross at noon, bareheaded, being thanked by people who have not spoken to her in forty years. She takes it badly, and is extremely pleased.*
+---
+EVENT after_elley heard within brack once when rose() and leavenGiven(party)
+*Perrin Elley has halved the Old Leaven, and feeds both halves at dawn and dusk. The sign at his door says SKYLOAF, and under it, in smaller letters, A GIFT.*
+---
+EVENT after_tolt heard within brack once when rose() and peatReleased(party)
+*Gideon Fother has cut the town's turf by lantern since Michaelmas. He says it is a miserable business, and that nobody has died of it.*
+---
+EVENT after_spiked heard within brack once when rose() and spiked(party)
+*Captain Saley has found the nails in her gun. She is on the Edge road with her kite folded, and does not look at the town as she goes.*

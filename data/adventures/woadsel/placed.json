@@ -2,8 +2,11 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "glass.kyr",
+    "glass.scene",
     "people.kyr",
+    "people.scene",
     "endings.kyr",
     "placed.kyr"
   ],

@@ -1,0 +1,217 @@
+---
+id: overexall
+title: Over Exall
+---
+SCENE seat-reflection with judith
+> [id seat_reflection] [once] [if you know lane_lost] Ask Judith what a lost lane teaches a king
+*Judith steps out of the pewter bowl.*
+JUDITH (CONT'D). A whale over the roof is a lodger. Put a title on it and the court calls it strategy.
+*She smooths a chart of the cloud lanes.*
+JUDITH. The new sky advisor drew this. He was to attend my wedding. Left with the survey and never came back.
+*She looks at the dripping ceiling.*
+JUDITH. At Dun Rì I shall ask him where he went. Then ask whether he knows where anything else is going.
+(learn seat_witness)
+---
+// ── Judith Sowden, the Tarpaulin ───────────────────────────────────────────────────────────────────────────────────
+PERSON judith: Judith Sowden, at taproom
+Role "keeper of the Tarpaulin". Profession innkeeper. Ancestry human. Pronouns she. Manner stoic. Peaceable.
+Sells rations for 2 coin from 6. Sells rope for 1 coin from 4.
+*A woman with her sleeves rolled stands in a pewter bowl behind the bar, pouring ale from a height.*
+JUDITH (she says). Don't sit on the left. It drips. The right drips less.
+AGAIN:
+JUDITH SOWDEN (by way of welcome). Right side.
+---
+SCENE judith-lodger with judith
+> [id judith_lodger] [once] Ask Judith how the whale came
+JUDITH (CONT'D). In the night. Tuesday. I heard the pots go.
+*She tilts a jug.*
+JUDITH. It came down out of the dark very slowly with its mouth open, and shut it on the steeple, and that was that. Letty rang the hour and it did not let go. Four batches of cream, I have lost.
+*She sets the jug down.*
+JUDITH. It is a rudeness I have not been able to take up with anyone.
+(learn lodger_known)
+> [id judith_last] [once] [if you know lodger_known] Ask Judith if it has happened before
+JUDITH (CONT'D). Not in my time.
+*She wipes the bar in one long stroke.*
+JUDITH. Dorcas Scarth goes on about it. She says it was her Candlemas. Eleven years ago she said it was her cat. Go and be told, if you like, and bring a cushion.
+(learn candlemas_known)
+> [id judith_tolt] [once] Ask Judith what the Alderman is doing at the peat-stack
+JUDITH. Standing at it. He has been standing at it since Wednesday. I took him a pie and he did not eat it, he only held it, and when I came back for the plate it had gone cold in his hand.
+*She shakes her head.*
+JUDITH. He is afraid of the winter. We all are. He is the one who has to be seen to be.
+(learn peat_known)
+---
+// ── Sab Sowden, in the loft ────────────────────────────────────────────────────────────────────────────────────────
+PERSON sab: Sab Sowden, at loft
+Role "Judith's son, who keeps the pigeons". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A boy of twelve is lying on his stomach in the pigeon-droppings with his chin on his fists, looking up through a slat at the belly of a whale.*
+SAB (he says). Shh. It's saying something.
+AGAIN:
+SAB. Still saying it.
+---
+SCENE sab-roofs with sab
+> [id sab_roofs] [once] Ask Sab how a person gets to the ledge without the stair
+SAB (CONT'D). Out the hatch, along the gutter, over Elley's, over the Cross, and then it's just slates until the church.
+*He looks at your boots.*
+SAB. You want a rope for the third bit. Or to be me.
+(learn roofs_known)
+> [id sab_night] [once] Ask Sab what he sees at night
+SAB (CONT'D). The feeler.
+*He says it with his whole face.*
+SAB. It comes down the Pits at midnight, about, like a, like a big grey eel with an opinion. It goes along the racks. It only takes the rank one.
+*He sits up.*
+SAB. I wanted to feed it a sausage. Mam says no. Mam says, it's not that kind of animal.
+(learn barbel_known)
+---
+// ── Letty Forne, the bell-ringer ──────────────────────────────────────────────────────────────────────────────────
+PERSON letty: Letty Forne, at foot
+Role "ringer of St Ebba's". Ancestry human. Pronouns she. Manner compassionate. Peaceable.
+*A broad woman in a tower-keeper's apron sits on the lowest step of the stair with a bell-rope across her lap and her arms folded on it.*
+LETTY (she says). The steeple is shut. I'll not have it woken. If you've come to look at it, look from the Cross.
+AGAIN:
+LETTY FORNE. Shut, (beat) still.
+---
+SCENE letty-muffled with letty
+> [id letty_muffled] [once] Ask Letty why the bell is muffled
+LETTY (CONT'D). Because it doesn't like loud.
+*She turns the rope over.*
+LETTY. I felt it the first night. I rang the hour with the clapper bare, as one does, and the whole whale went still, the way a cat does when you take it by the scruff. I thought I had killed it. Then it hummed back, and I was more frightened than before. So I wrapped the bell. The quarters I have stopped. The hours I could not, because the town has to know what time it is.
+*She stops.*
+LETTY. It answers the noon. A third below, from a great way off, like somebody humming along in another room. I have not told a soul. They would want me to stop, and I should not know how.
+(learn answer_heard)
+> [id letty_up] [once only] [when not lettyLeave(party)] Ask Letty to let you up the steeple
+LETTY (CONT'D). No.
+*She does not look up.*
+LETTY. Not for someone who has not heard it.
+(learn letty_asks)
+> [id letty_leave] [once] [if you know answer_heard] [when (knows(actor, rank_known) or knows(actor, candlemas_known)) and not lettyLeave(party)] Tell Letty you mean the Lodger no harm, and ask to go up
+*She looks at you for a long time. Then she gets up and unhooks the chain from the door, loop by loop, with the care of someone dressing a wound.*
+LETTY (she says). Go up. Strike the hour on the bare bell, if you want it quiet. I only ever dared the once. It goes through the whole beast, and it holds still for it, and you have a little time.
+(Assert lettyLeave(party).)
+---
+// ── Marta Hord, the tanner ────────────────────────────────────────────────────────────────────────────────────────
+PERSON marta: Marta Hord, at row
+Role "the tanner". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*A woman in a leather apron stands in her doorway with her arms folded, daring the day to say it.*
+MARTA (she says). Don't, (beat) say anything about the smell. Everyone else has.
+AGAIN:
+MARTA HORD. Well. It came again.
+---
+SCENE marta-liquor-early with marta
+> [id marta_liquor_early] [once] [unless you know rank_known] [unless you know leaven_known] Ask Marta for a cask of her tan-liquor
+MARTA (CONT'D). What for?
+*Marta narrows her eyes.*
+MARTA. Nobody has wanted it since the Michaelmas fair. I will not give it for a joke.
+(learn marta_why)
+> [id marta_liquor] [once] [when (knows(actor, rank_known) or knows(actor, leaven_known)) and not liquorGiven(party)] Ask Marta for a cask of her tan-liquor, for the Lodger
+*She stands there a moment with her mouth slightly open. Then she goes into the shed and comes out rolling a small cask, which she tips upright with her boot.*
+MARTA (CONT'D). Eight years in the pit, that. It is the strongest I have. I was keeping it for a better day.
+*She wipes her hands.*
+MARTA. It will do.
+(+1 oe_liquor) (Assert liquorGiven(party).)
+---
+// ── Perrin Elley, the baker ───────────────────────────────────────────────────────────────────────────────────────
+PERSON elley: Perrin Elley, at oven
+Role "the baker". Ancestry human. Pronouns he. Manner stoic. Peaceable. Sells rations for 1 coin from 6.
+*A big man in flour to the elbows is turning loaves out of a tin onto a rack. They are tall and black-crusted and slightly leaning.*
+PERRIN (he says). Skyloaf. Two coin. Don't ask for the recipe. It is not a recipe. It is a person.
+AGAIN:
+PERRIN ELLEY. Skyloaf, (beat) if you want one.
+---
+SCENE elley-leaven with elley
+> [id elley_leaven] [once] Ask Perrin about the crock on the shelf
+PERRIN (CONT'D). The Old Leaven.
+*He does not turn his head to it.*
+PERRIN. Two hundred and six years. My great-grandmother's great-grandmother's. It is fed at dawn and dusk. If it goes, Exall has no bread, and if Exall has no bread by the winter, Exall has no Exall.
+*He lays a loaf down.*
+PERRIN. It does not leave the shelf, and I do not discuss it.
+(learn leaven_kept)
+> [id elley_ask] [once] [unless you know leaven_known] Ask Perrin for a crock of the Old Leaven
+PERRIN (CONT'D). No.
+*He is not unkind about it.*
+PERRIN. I would sooner give you a hand.
+(learn elley_refused)
+> [id elley_tell] [once] [if you know leaven_known] [when not leavenGiven(party)] Tell Perrin where the Old Leaven came from
+*He wipes his hands on his apron a long time.*
+PERRIN (CONT'D). Grey. A lump of grey.
+*He says it slowly, as if tasting it.*
+PERRIN. My great-grandmother's. On the sill, the morning it went. She always said it was a gift from the weather.
+*He lifts the crock down himself, and takes the cloth off, and looks at it.*
+PERRIN. Two hundred years I have been feeding it. Nobody told me it was hungry for the same thing.
+*He puts the cloth back.*
+PERRIN. Take it. Take half of it, and leave me the rest, and I will start again from that.
+*He wipes his eyes with a forearm.*
+PERRIN. It is flour, that is all. Everybody can see it is flour.
+(+1 oe_leaven) (Assert leavenGiven(party).)
+---
+// ── Alderman Fother, at the peat-stack ──────────────────────────────────────────────────────────────────────────────
+PERSON tolt: Gideon Fother, at stack
+Role "the Alderman of Exall". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A heavy man in a good coat stands in front of forty cords of peat with a stick across his knees, like a man guarding a gate.*
+GIDEON (he says). Ask me for the peat, (beat) and I will say no, and then we will both feel it.
+AGAIN:
+GIDEON FOTHER. No, (beat) in advance.
+---
+SCENE tolt-peat with tolt
+> [id tolt_peat] [once] Ask Fother for the peat
+GIDEON (CONT'D). The peat is the winter.
+*He does not move.*
+GIDEON. Three hundred and eleven people, and every one of them warm until April if I do not do something kind. I have no objection to the whale being sad. I object to its being sad on my peat.
+*He taps the stick.*
+GIDEON. Give me a reason I can say at the Cross.
+(learn fother_asks)
+> [id tolt_pay] [once] [if you know fire_known] [when quantity(actor, gold) >= 15 and not peatReleased(party)] Offer Fother fifteen coin for the town's peat
+*He takes the coin and counts it in his hand as one counts a dead man's teeth.*
+GIDEON (CONT'D). Fifteen coin buys four cords at the Wrackham market.
+*He gives a small bitter laugh.*
+GIDEON. Burn it. I will tell the town I sold it. That is a thing I can say.
+(Decrease quantity(actor, gold) by 15.) (Assert peatReleased(party).)
+---
+SITUATION sway-tolt with tolt
+> [id sway_tolt] [if you are at stack] [if tolt is at stack] [if you know fire_known] [when not peatReleased(party)] Put it to Fother that a cold winter is better than a roof on the town
+GIDEON (says Fother slowly). Cut turf in the bog by lantern until Christmas. Yes. We could do that. It would be a miserable thing, and nobody would die of it.
+*He lifts the stick off the stack.*
+GIDEON. Take it.
+(check persuasion hard) (20 minutes) (Assert peatReleased(party).)
+OTHERWISE:
+FOTHER (not harshly). No. You have no winter of your own to lose.
+---
+// ── Captain Ottoline Saley, on the Windlass Field ─────────────────────────────────────────────────────────────────
+PERSON saley: Captain Ottoline Saley, at field
+Role "a drift-whaler of Cloudgate". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A woman in a flying-coat is boiling a kettle on a camp-stove between a harpoon gun on a tripod and a drum of cable.*
+CAPTAIN (she says). Tea, (beat) before the unpleasantness. Sugar?
+AGAIN:
+CAPTAIN (says Captain Saley) (and means it). Tea.
+---
+SCENE saley-plan with saley
+> [id saley_plan] [once] Ask Saley what she means to do
+CAPTAIN (CONT'D). I will tell you what and when, because I was brought up to.
+*She pours.*
+CAPTAIN. At dusk on the third day, if it is still hanging, I fire. A drift-whale killed up there goes slowly, and spills its lamp-oil over the High Street for a month, and that is a bad month. But if I fire from here, it goes down on the Edge, because I put it there. Not on the roofs. And I am paid for the oil.
+*She sips.*
+CAPTAIN. You may call that ugly. I call it arithmetic.
+(learn strike_known)
+> [id saley_lane] [once] Ask Saley why it came down
+CAPTAIN (CONT'D). Lost, and hungry.
+*She points her cup at the north.*
+CAPTAIN. The whales keep to lanes, high up. For nine generations the Shales folk at Wickering have driven a rain-cloud through the lanes, and kept the sky tidy. This autumn it went into a glasshouse. A cloud is not a thing to put in a glasshouse. It put the lanes out. Half the drift is wandering about the Brackmoor.
+*She shrugs.*
+CAPTAIN. This one was old. It was always going to land somewhere warm.
+(learn lane_lost)
+> [id saley_iron] [once] [if you know iron_known] [when not saleyHeld(party)] Tell Saley about the iron in the Lodger's shoulder
+*She does not say anything for a long time. The kettle begins to scream and she lifts it off without looking.*
+CAPTAIN (she says). S.O.. Ottoline Saley, second voyage. I was nineteen.
+*She puts the kettle on the turf.*
+CAPTAIN. I put it into the shoulder of a cow the size of a church, and she went up into the cloud with it and did not come down, and I told everyone she died. I told myself.
+*She sits back on her heels.*
+CAPTAIN. It will have been dragging at her ever since. A hundredweight of rust. Twenty-two years.
+*She looks at the gun.*
+CAPTAIN. It is mine. I will not shoot her with the other one.
+(Assert saleyHeld(party).) (Assert saleyShamed(party).)
+> [id saley_bar] [once] [if you know iron_known] [when saleyHeld(party) and not barGiven(party)] Ask Saley to lend you a cutting-bar
+CAPTAIN (CONT'D). It is on the kite-frame. It is the bar I cut the line with, that day. I have kept it greased.
+*She takes it from the frame and puts it in your hands.*
+CAPTAIN. Cut it out clean. If it is not clean it will fester.
+*A pause.*
+CAPTAIN. And you may take my kite. She will lift three. Up to the back, thirty minutes, and no ladder.
+(+1 oe_bar) (Assert barGiven(party).) (learn kite_known)

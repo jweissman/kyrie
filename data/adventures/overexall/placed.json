@@ -2,11 +2,16 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "lodger.kyr",
+    "lodger.scene",
     "people.kyr",
+    "people.scene",
     "dorcas.kyr",
+    "dorcas.scene",
     "endings.kyr",
     "count.kyr",
+    "count.scene",
     "placed.kyr"
   ],
   "rules": [

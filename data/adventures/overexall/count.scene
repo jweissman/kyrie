@@ -1,0 +1,62 @@
+---
+id: overexall
+title: Over Exall
+---
+SITUATION ox-coin-hint at bell_chamber
+[unless oxCoinFound] *The fleece on the clapper is lumpy on one side, as if something flat were bound in with it.*
+---
+PERSON ox_sleat: Engineer Corwen Sleat, nowhere
+Role "an Ash engineer of sky-engines, come to buy a whale's lift by the bladder". Ancestry human.
+Calling mage. Level 4. Manner cheerful. Carries dagger.
+Arrives at field when befell(ash_count_begun) and not struck(party) and not oxSleatGone(party).
+*A young man in a grey coat sits on a winch-sled beside Saley's tripod, drawing the Lodger in a notebook. 'Six bladders,' he says. 'Perhaps seven. Do you know what one of those will lift? A gun. A whole gun, over a river.'*
+AGAIN:
+*Sleat turns a page.*
+ENGINEER (CONT'D). Dusk on the third day, she says. I have the carts.
+---
+PERSON ox_winch: Sleat's winch crew, nowhere
+Role "Ash sappers with a winch-sled, hooks and flensing knives". Ancestry human. Calling warrior. Level 2.
+Numbers 4. Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at field when befell(ash_count_begun) and not struck(party) and not oxSleatGone(party).
+---
+SITUATION ox-carts at road
+[if ox_sleat is at field] *Four empty carts stand at the top of the Edge road with their shafts down. Their beds are lined with wet sacking, the length of a man.*
+---
+EVENT ox_risen when rose() and at(ox_sleat, field) and not oxSleatGone(party)
+(oxSleatGone) (Retract at(ox_sleat, field).) (Retract at(ox_winch, field).)
+---
+SITUATION ox-risen-seen at field
+[if oxSleatGone] [unless oxFought] [unless saleyShamed] [when rose()] *Sleat's winch-sled lies tipped on the turf, its cable going up into the empty sky.*
+---
+EVENT ox_carted heard within brack once when struck(party) and at(ox_sleat, field) and not oxSold(party)
+*Before the Lodger has stopped moving, Sleat's crew are up the steeple with hooks and knives. By morning the four carts go down the Edge road, heavy and covered, and very slow.*
+(oxSold)
+---
+SITUATION ox-sold-seen at cross
+[if oxSold] *The belly is gone from over the Cross, and the grey light comes straight down. Ruts from heavy carts run out of the square toward the Edge road.*
+---
+SITUATION ox-paid-known at taproom
+[if oxPaid] *Judith Sowden pours for you and pushes your coin back across the table. Up in the loft, Sab has been watching the Windlass Field.*
+---
+SITUATION ox-broken at cross
+[when befell(ash_broken)] *A drawing of the Lodger is pinned on the Tarpaulin's door. Someone has written under it: SIX BLADDERS. PERHAPS SEVEN. NOT TODAY.*
+---
+SITUATION ox-triumph at road
+[when befell(ash_triumphs)] *Something grey and long goes over the Brackmoor very high, with no breath in it and a gun hung underneath.*
+---
+SCENE ox-ri-fother with tolt
+> [id ox_ri_fother] [once] [unless oxMossGiven] [when befell(company_sworn_ri)] Tell Gideon Fother the company is sworn to the Rì
+*Fother takes a jar from the stack-roof's rafter and wipes it on his sleeve. Brass-coloured moss glows inside it.*
+GIDEON. Scraped off the Lodger's lip the first night. It lights at dusk. A light that comes from the sky might be some use to a king.
+(oxMossGiven) (+1 oe_lamp)
+> [id ox_ash_fother] [once] [unless oxFotherShut] [when befell(company_sworn_ash)] Tell Gideon Fother the company is sworn to the Ash
+*Fother puts a hand on the peat-stack as if he had just remembered it was his.*
+GIDEON. Then you will want nothing from Exall, (beat) and Exall has nothing to give you.
+(oxFotherShut) (Assert refusesService(tolt, actor).)
+---
+SCENE ox-tally-sab with sab
+> [id ox_tally_sab] [once] [if you hold ash_tally] [unless oxPerch] Show Sab the Ash's tally-board
+*Sab reads down every column with his finger.*
+SAB (and nails the board across the loft for a perch). There is no column for pigeons.
+*By evening it is white.*
+(oxPerch) (Spend ash_tally from actor.)

@@ -1,0 +1,55 @@
+---
+id: woadsel
+title: The Blue Hour at Woadsel
+description: Woadsel, a dyers' town terraced up a mountainside, whose cloth takes its colour from one hour of dusk light, and the Glass Ridge across the vale where that light has gone.
+---
+THING sky: the sky over Woadsel, at ladder is scenery
+KEPT. A cold clear sky. The sun is behind the Candle Ice.
+---
+SITUATION road-scene at road
+[id road_scene] *The road ends at a gate. Above it the town climbs in steaming terraces, every roof hung with lemon-green cloth.*
+[id road_cloth] [if on day 1] [as sign] *Nobody on the road is working. A woman at the gate watches the Candle Ice, a long white lens to the west.*
+---
+SITUATION stair-scene at stair
+[id stair_scene] *The Dyers' Stair climbs between vat-houses. The gutters run in four colours. Lemon cloth hangs from every rail, waiting.*
+[id stair_hush] [when hour(clock) < 15] [as ambience] *The vats are lit, and nobody lifts anything out.*
+[id stair_pennants] [when befell(ash_count_begun)] [as sign] *Behind Fustian's table hang three grey pennants of twelve stripes: the Ash's.*
+---
+SITUATION red-scene at red_yard
+*A yard walled in madder-red. Scarlet skeins hang from every beam, the only cloth in Woadsel that looks pleased.*
+---
+SITUATION vats-scene at vats
+*A long hall of stone vats sunk to the rim, a stream running through the floor. The blue vats are covered.*
+---
+SITUATION shop-scene at shop
+*A lens-grinder's shop: a bench, a treadle, glass discs hung like moons, a hatch open to the sky. A brass spy-glass lies in a cloth.*
+---
+SITUATION ladder-scene at ladder
+*The Ladder is the top terrace: a hundred poles hung with lemon cloth, all facing west across the vale at the Candle Ice.*
+---
+SITUATION scree-scene at scree
+*Broken rock the colour of a bruise. Below, the Ladder is a comb of stripes. Ahead, the ice.*
+---
+SITUATION stair-ice-scene at ice_stair
+*Three hundred steps cut in the ice, sanded with ash. A rope rail hangs from rimed rings.*
+---
+SITUATION seam-scene at seam_edge
+[id seam_scene] *A crack a door wide splits the ice. The wind comes up out of it humming.*
+[id seam_rags] [unless you know f_rags] [as sign] *The plank over the Seam is bound at both ends with red cloth, in a dyer's knots.*
+[id seam_rags_known] [if you know f_rags] [as sign] *The red on the plank is torn from one bolt, again and again.*
+---
+SITUATION ridge-scene at ridge
+*A bare spine of rock above the glacier. The Candle Ice stands to the west like a lens on its edge; the vale lies east. A hut hunches in the lee.*
+---
+SITUATION hut-scene at hut
+*One warm room: a stove, a cot, a table scarred by brushes. The north wall has only a slit, stuffed with a cloth.*
+---
+THING candle_ice: the Candle Ice, at ridge is scenery
+Wonder natural unique for aesthetic, scientific "A column of ice in the heart of the Candle Ice holds no air at all. At sunset it takes every colour out of the light but one, and sends that one down the vale.".
+HID. The Candle Ice lies to the west, high and blank.
+SEEN. You have looked into its heart: a column of clear ice, aimed at the vale.
+Tries looking.
+Change peer "Look into the heart of the Candle Ice" from hid to seen.
+---
+SITUATION ice-seen at ridge
+[if candle_ice is seen] [as sign] *The column's far end is a blue pinprick.*

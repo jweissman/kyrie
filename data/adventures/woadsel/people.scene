@@ -1,0 +1,196 @@
+---
+id: woadsel
+title: The Blue Hour at Woadsel
+---
+PERSON hester: Hester Brandreth, at ladder
+Role "who speaks for the Ladder and keeps its books". Pronouns she. Peaceable. Manner proud.
+*A large woman in a leather apron stands at the head of the Ladder, arms folded, facing west.*
+HESTER (she says). If you have come to buy blue, (beat) there is none.
+AGAIN:
+HESTER BRANDRETH (and does not turn round). Well?
+---
+SCENE hester-grey with hester
+> [id hester_grey] [once] Ask Hester what the grey has done
+HESTER (CONT'D). Twelve days. A grey ell sells for a third of a gloaming one.
+*She counts on thick fingers.*
+HESTER. The barges come on the fourth morning. If there is no blue for them, I sign Fustian's contract.
+(learn f_barges)
+> [id hester_pay] [once] [when knows(party, f_barges) and not wdHesterPaid(party)] Ask Hester whether Woadsel would pay to know where the hour has gone
+*She puts part of a purse in your hand.*
+HESTER (CONT'D). Twenty. The rest when there is blue to show for it.
+(wdHesterPaid) (20 gold more)
+// Mended at integration: Hester's "the rest when there is blue" was never paid.
+> [id hester_settle] [once] [when wdHesterPaid(party) and not wdHesterSettled(party) and (reached(ridge_hour) or reached(two_blues) or reached(given_back) or reached(overruled))] Ask Hester for the rest of the purse
+*She counts it out without a word.*
+HESTER (she says). Blue. Paid.
+(wdHesterSettled) (20 gold more)
+> [id hester_judgment] [once] [when knows(party, f_barges)] Ask Hester what she thinks the grey is a judgment for
+HESTER (CONT'D). Three summers ago Fustian's firm paid to boil grey in the lower vats. The river ran ash for a week. The hour came grey that Friday.
+*She unfolds her arms.*
+HESTER. Saying it is a judgment is easier than saying it is nothing.
+(learn f_hester_sold)
+> [id hester_heard] [once] [when knows(party, f_blind) and not wdHesterHeard(party)] Tell Hester that a woman on the Ridge has the hour, and that she is going blind
+*Hester sits down on a drying-pole.*
+HESTER (CONT'D). Then it was never a judgment at all.
+(wdHesterHeard)
+> [id hester_climb] [once] [when knows(party, f_faces) and wdHesterHeard(party) and not wdHesterYes(party)] Ask Hester to bring the whole town up to the Ridge for the hour, with the cloth
+HESTER (CONT'D). Three hundred, over the Seam. The elders will have to be carried.
+*She stands.*
+HESTER. See that the glasses open. I will have everyone at the Seam by the third hour after noon.
+(wdHesterYes)
+---
+PERSON ludo: Ludo Greaves, at vats
+Role "vatman of the Tinctory, blind from birth". Pronouns he. Peaceable. Manner jovial.
+*A very old man stands with both arms in a vat to the elbow.*
+LUDO (he says) (as you come in). Not blue. Don't ask for blue.
+AGAIN:
+LUDO (pleased). You again.
+---
+SCENE ludo-blue with ludo
+> [id ludo_blue] [once] Ask Ludo what blue is
+LUDO (CONT'D). I have never seen it.
+*He shrugs.*
+LUDO. Blue is cool on the inside of the wrist.
+(learn f_ludo_blue)
+> [id ludo_faces] [once] [when knows(party, f_empty) and wdLudoAsked(party)] Tell Ludo that every picture she has painted is of an empty ladder
+*Ludo is silent a long while.*
+LUDO (CONT'D). She has never had blue with anyone in the room.
+*He turns his face to you.*
+LUDO. Put the town in front of the light. Don't take the light to the town.
+(learn f_faces)
+---
+PERSON aubrey: Aubrey Madder, at red_yard
+Role "master red-dyer, handsome and bitter". Pronouns he. Peaceable. Manner acerbic.
+*A man in a vermilion-stained shirt lies along a beam in his yard.*
+AUBREY MADDER. Blue has had a century. Red can have a winter.
+AGAIN:
+AUBREY (looking at the sky). Still here.
+---
+SCENE aub-winter with aubrey
+> [id aub_winter] [once] Ask Aubrey how the grey is treating him
+AUBREY (CONT'D). Wonderfully. Under grey, red looks like blood in snow.
+*He laughs a little too long.*
+(learn f_red_winter)
+> [id aub_rags] [once only] [when knows(party, f_rags) and not wdAubreyOut(party)] Ask Aubrey about the red rags on the plank at the Seam
+AUBREY (CONT'D). Red rags fall off me like a cat's hair.
+*He does not meet your eye.*
+AUBREY. Most of the red on that mountain is mine.
+(learn f_denied)
+> [id aub_cough] [once] [when knows(party, f_cough) and not wdAubreyOut(party)] Ask Aubrey whether she still has the cough
+*He sits down on the step.*
+AUBREY (CONT'D). She will not come down. I have asked.
+*His hands open.*
+AUBREY. Flour, lamp oil, every Sunday for eight weeks. She pays me in paintings.
+(wdAubreyOut)
+> [id aub_cinnabar] [once] [when knows(party, f_halfglass) and wdAubreyOut(party) and not holding(party, cinnabar_kind) and not wdPaneOrdered(party)] Ask Aubrey for a pinch of cinnabar, for the glazier
+*He takes a twist of red paper from a cupboard.*
+AUBREY (CONT'D). It is poison. Do not lick it.
+(+1 cinnabar_kind)
+> [id aub_carry] [once] [when knows(party, f_faces) and wdAubreyOut(party) and not wdAubreyYes(party)] Ask Aubrey whether he would carry Ludo up to the Ridge
+AUBREY (CONT'D). Ludo on a hurdle, up three hundred steps.
+*He brushes red off his knees.*
+AUBREY. He will be unbearable. I will bring the hurdle.
+(wdAubreyYes)
+---
+PERSON ursel_lisle: Ursel Lisle, at shop
+Role "glazier, who grinds lenses for the barge-masters". Pronouns she. Peaceable. Manner cheerful.
+Sells rope for 1 coin from 3.
+*A woman with a loupe on a cord looks up from her treadle.*
+URSEL LISLE. Twelve days I've waited for a question I can answer. Mind the dust.
+AGAIN:
+URSEL (glad). Ah.
+---
+SCENE ursel-flash with ursel_lisle
+> [id ursel_flash] [once] Ask Ursel what she sees from her roof
+URSEL (CONT'D). Every clear dusk, nine winks along the Ridge, in a line, like a finger counting.
+*She taps the spy-glass.*
+URSEL. Lightning does not have a hinge.
+(learn f_flash)
+> [id ursel_glass] [once] [when knows(party, f_mirrors) and not knows(party, f_halfglass)] Ask Ursel whether one glass could share an hour between two places
+*She stops the treadle.*
+URSEL (CONT'D). A half-silvered pane: it passes half and throws half. It wants quicksilver, and I have none. Ask Madder for cinnabar.
+(learn f_halfglass)
+> [id ursel_order] [once] [when holding(party, cinnabar_kind) and not wdPaneOrdered(party)] Give Ursel the cinnabar, and ask for a half-silvered pane
+URSEL (CONT'D). Oh!
+*She holds the twist up to the hatch.*
+URSEL. Come back in six hours.
+(Spend cinnabar_kind from actor.) (wdPaneOrdered) (Set paneAt(ursel_lisle) to watch(clock).)
+> [id ursel_collect] [once] [when wdPaneOrdered(party) and watch(clock) >= paneAt(ursel_lisle) + 36 and not holding(party, pane_kind)] Ask whether the pane is ready
+*She puts a disc wrapped in wool in your hand.*
+URSEL (CONT'D). Fit it in the ninth glass and tilt the rest a hair.
+(+1 pane_kind)
+---
+PERSON fustian: Lucan Fustian, at stair
+Role "buyer for a house that wants grey". Pronouns he. Peaceable. Manner jovial.
+*A man in a good grey coat sits at a table of samples.*
+LUCAN FUSTIAN. I am the only soul in Woadsel having a lovely week. Grey hides every flaw. It is a flattering colour.
+AGAIN:
+FUSTIAN. A chair? I never press.
+---
+SCENE fust-buy with fustian
+> [id fust_buy] [once] Ask Fustian what he buys
+LUCAN (CONT'D). Every ell in the town, as grey, at a third. Armies want grey. So do widows.
+*He is honest, which is the worst of him.*
+(learn f_grey_buyer)
+> [id fust_take] [once] [when knows(party, f_west) and not wdBribed(party)] Take Fustian's forty crowns
+*He counts it out in fours.*
+LUCAN (CONT'D). What you do on a mountain is your own affair.
+(wdBribed) (40 gold more)
+---
+PERSON isaure: Isaure Teasel, at hut
+Role "painter, once of the Rector's house at Sennet". Pronouns she. Peaceable. Manner stoic.
+*A thin woman with cropped white hair sits with her hands open on the table. She looks a little to one side of you.*
+ISAURE (she says). Not Aubrey's boots. There is tea.
+AGAIN:
+ISAURE. Still there.
+---
+SCENE isa-what with isaure
+> [id isa_what] [once] Ask what the glasses are for
+ISAURE (CONT'D). For seeing. Yes, they are mine.
+*She is not ashamed.*
+ISAURE. I carried every post up in the spring, when I could still see the mountain.
+(learn f_isa_owns)
+> [id isa_eyes] [once] [when knows(party, f_isa_owns)] Ask what is wrong with her eyes
+ISAURE (CONT'D). They go from the edges in. Red went in the spring, green by midsummer. Blue is the last, and it holds only in this light.
+*She turns her cup.*
+ISAURE. Sixty minutes, then milk.
+(learn f_blind)
+> [id isa_town] [once] [when knows(party, f_blind)] Tell her what the grey has done to Woadsel
+ISAURE (CONT'D). I know. On a good wind I hear them go quiet at the hour, and then start again.
+*Her mouth is a line.*
+(learn f_she_hears)
+> [id isa_paint] [once] [when knows(party, f_empty) and not wdSoftened(party)] Ask why there is nobody on any of the ladders
+*She is still a while.*
+ISAURE (CONT'D). I cannot see faces in daylight. I have never once looked at a person in blue.
+*Her fingers go to her mouth.*
+ISAURE. You ought not to have asked me that.
+(wdSoftened)
+> [id isa_back_early] [when not wdSoftened(party) and not wdBackYes(party)] Ask why she will not turn the glasses back to Woadsel
+ISAURE. No. Ask me another question.
+(learn f_refused)
+> [id isa_back] [once] [when wdSoftened(party) and not wdBackYes(party)] Ask her to turn the glasses back to Woadsel, and tell her what you have heard
+ISAURE (CONT'D). Yes. I have waited for a question I could not be angry at.
+*She puts her hands flat.*
+ISAURE. You turn them, and come back to tell me the colour.
+(wdBackYes)
+> [id isa_faces] [once] [when knows(party, f_faces) and wdSoftened(party) and not wdFaceYes(party)] Say the town could climb the Ridge with its cloth, and stand in the hour
+ISAURE (CONT'D). Three hundred, standing in the blue, faces turned up.
+*She laughs a little.*
+ISAURE. Open the glasses as wide as they go. And stand where I can hear you.
+(wdFaceYes)
+> [id isa_split] [once] [when holding(party, pane_kind) and not wdSplitYes(party)] Show her the half-silvered pane, and say that it would share the hour
+*She holds it to the light.*
+ISAURE (CONT'D). Half is a great deal to give away.
+*She sets it down.*
+ISAURE. Better half than nothing. Set it in the ninth glass.
+(wdSplitYes)
+> [id isa_gift] [once] [when wdSoftened(party) and not wdGifted(party)] Ask whether she would part with one of the panels
+ISAURE (CONT'D). Take the seventh, the last that is any good. You will have to put a person on the ladder.
+(wdGifted) (+1 panel_kind)
+---
+SCENE seat-reflection with ludo
+> [id seat_reflection] [once] [if you know f_faces] Ask Ludo what the blue hour teaches a king
+LUDO (CONT'D). Tell Dun Rì to stand where the crowd can see him, not to send his light down from a balcony.
+*He grins.*
+LUDO. Say a blind vatman told you.
+(learn seat_witness)

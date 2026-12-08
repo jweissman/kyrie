@@ -1,0 +1,43 @@
+---
+id: overexall
+title: Over Exall
+---
+// ── Dorcas Scarth, who was there ───────────────────────────────────────────────────────────────────────────────────
+PERSON dorcas: Dorcas Scarth, at bedroom
+Role "the oldest woman in Exall". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A very old woman sits bolt upright against three pillows with her good ear toward the door.*
+DORCAS (she says). You are not Judith. Judith comes to shout. Sit where I can see you. What is it you want, and is it about that animal?
+AGAIN:
+DORCAS SCARTH. Well? Closer. The good ear.
+FAREWELL:
+DORCAS. Mind the stair. They have not mended it since the last time.
+---
+SCENE dorcas-candle with dorcas
+> [id dorcas_candle] [once] Ask Dorcas what she calls the whale
+DORCAS (CONT'D). Candlemas.
+*She says it with a certain satisfaction.*
+DORCAS. Sixty-one years ago, on the day of that name. She came down on the church exactly so, and hung from the spire exactly so, and starved exactly so. They all said it was a thing for the Bishop.
+*She settles her cushion.*
+DORCAS. I was thirty. I had a husband and a bellows. I will tell you what I did if you can sit still.
+(learn candlemas_known)
+> [id dorcas_fire] [once] [if you know candlemas_known] Ask Dorcas how it was raised
+DORCAS (CONT'D). On the third night, every hearth in Exall, lit at once. Every door open. Every chimney swept, and everybody up on a roof with a bellows to make sure.
+*She smiles at the ceiling.*
+DORCAS. A thing like that holds itself up with the warmth in its belly, and when it is hungry it loses the warmth. So you give it ours. The smoke goes up under it like a hand. And she took it, you could feel her take it, the whole street took a breath. Then she went up like a lark.
+*She lowers her eyes.*
+DORCAS. Which is a great deal of peat. We cut turf by lantern until Christmas, and not a soul complained.
+(learn fire_known)
+> [id dorcas_fed] [once] [if you know candlemas_known] Ask Dorcas what the whale eats
+DORCAS (CONT'D). Whatever has gone a little off. I tried her with a fresh loaf, that first year, and she did not care for it at all. And then Mother Elley's bread, the sour, which had been left out three days.
+*She nods.*
+DORCAS. Sour things. Rank things. Whatever has been thinking about it.
+(learn rank_known)
+> [id dorcas_bread] [once] [when knows(actor, candlemas_known) or knows(actor, leaven_kept) or knows(actor, elley_refused)] Ask Dorcas where Elley's sourdough came from
+*'Ah.' She puts her head back. 'That is the story nobody listens to, because it is about bread. The morning Candlemas went up, a lump of grey came down out of her, a cough, a shedding, I do not know, and it landed on the Elleys' windowsill. Sour. Warm. Old Mother Elley put flour to it, because she was a practical woman.' A short, dry laugh. 'Two hundred years. Everyone in Exall has been eating her, every Sunday. It's a wonder she never minded.'*
+(learn leaven_known)
+> [id dorcas_back] [once] [if you know candlemas_known] Ask Dorcas what it is like on the back
+*She is silent for so long that you wonder if she has dropped off.*
+DORCAS (she says). It is a meadow. It is warm, and the little things go by. If I could tell you what it is like I should not want to go again.
+*She turns her face to the window and the hum.*
+DORCAS. There was no iron in her, then. Mind. She was thin, that was all. If you go up, look at her shoulder. Someone has been at her since.
+(learn shoulder_told)

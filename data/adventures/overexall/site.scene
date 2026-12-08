@@ -1,0 +1,63 @@
+---
+id: overexall
+title: Over Exall
+description: Exall: three hundred people on a ridge in the Brackmoor, and a drift-whale hung by its lip from the steeple, sinking a house-height every dusk.
+---
+// ── The road and the Edge ─────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+[id road_scene] *The sun is out, and it is raining on the town. A sign is nailed to a post at the top of the road, over an older sign: EXALL. PLEASE DO NOT FEED THE WHALE. Under it, in a different hand: WE HAVE TRIED.*
+[id road_drip] [as ambience] *The rain falls in a column the width of the ridge, out of a sky with nothing in it, and stops exactly at the last stile.*
+---
+SITUATION field-scene at field
+*A wind-raked moor at the edge of the ridge, with a view of three valleys. A drum of cable stands staked into the turf, and the cable goes up at a long slant to a kite the size of a barn door.*
+---
+// ── The Cross ─────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION cross-scene at cross
+[id cross_scene] *The market stands in a shadow the shape of a barn door turned over. The belly of the Lodger is slate-grey and wet, and goes on out of sight in both directions. Stallholders have rigged tarred sails for umbrellas.*
+[id cross_hum] [as ambience] *Every pewter pot in the square hums one low note, a little after the whale breathes out.*
+[id cross_low_1] [when low() == 1] *The weathercock is gone into the whale's lip. The belly has settled a house-height since morning, and the chimney-smoke goes up and flattens against it.*
+[id cross_low_2] [when low() == 2] *The Lodger hangs at the height of the eaves. Washing lines run from the High Street's gutters up into the wet grey, where it has begun to carry them.*
+[id cross_low_3] [when low() == 3] *The belly rests on the highest roofs. Tiles tick and shift. Nobody is in the High Street who does not have to be.*
+[id cross_rising] [if risingTold] *The belly stands off the roofs now, a hundred feet up, and tight as a drum. The rain has stopped, and there is clear sky at the edges.*
+---
+// ── The Tarpaulin ─────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION taproom-scene at taproom
+*A long room under a sail of tarred canvas where the ceiling began to weep. The settles stand in bowls. Cream is not served.*
+---
+SITUATION loft-scene at loft
+*Pigeons, a hundred of them, all facing the same way. Through the slats you can see the underside of the whale a hand's breadth off, shining.*
+---
+// ── the Pits ──────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION row-scene at row
+[id row_scene] *A lane of pits and drying racks at the bottom of the hill, downwind of everything and always has been. Fifty hides hang here in rows. The air is thick enough to lean on.*
+[id row_dark_marks] [if from day 2] *Four bare hooks on the end rack. Along the cobbles beneath them runs a long, wet, tapering groove, as if a rope had been trailed.*
+---
+// ── The peat-stack ────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION stack-scene at stack
+*Forty cords of cut peat stand under a long roof of slates, stacked to the ridge, brown and square and sweet. It is the whole warmth of Exall until April.*
+---
+// ── The bakehouse and the cottage ─────────────────────────────────────────────────────────────────────────────────
+SITUATION oven-scene at oven
+*Three ovens in a brick wall, and a trough. On the shelf over the trough sits a crock with a muslin cap, and nobody puts anything on the shelf beside it.*
+---
+SITUATION bedroom-scene at bedroom
+*A bed with a patchwork quilt, a chair, and a window that looks at nothing but the Lodger. The glass hums. On the sill stands a handkerchief, folded, ironed, and clearly not for use.*
+---
+// ── St Ebba's ─────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION foot-scene at foot
+*The tower of St Ebba's goes up through the roofs of Exall and into the whale. A bell-rope as thick as a wrist hangs in the porch, bound with cloth at the top where it goes into the dark.*
+---
+SITUATION bell-scene at bell_chamber
+*One great bell, its clapper wrapped in felt and fleece. The floor is wet. The louvres on the north side have been shouldered open from outside, and filled, softly, with grey.*
+---
+SITUATION ledge-scene at ledge
+[id ledge_scene] *A stone gallery round the spire, open to the wind. The Lodger's lip is hooked over the spire's shoulder like a man's chin on a gatepost: an eye the size of a cartwheel, shut, with a lashless lid, and under it a flank that rises and falls.*
+[id ledge_breath] [as ambience] *Each breath out smells of rain, and stone, and a little of the sea.*
+---
+// ── The Edge road's far side ──────────────────────────────────────────────────────────────────────────────────────
+SITUATION back-scene at back
+*You are standing on the animal. The skin runs away under your feet in a long grey slope, warm as a flank, and the slope rises and falls. Along the spine the wind is warm.*
+---
+SITUATION shoulder-dorcas at shoulder
+[id shoulder_dorcas] [if you know shoulder_told] [if iron is fast] [as sign] *Dorcas was right. The scar along the seam is younger than the skin round it, and there is a hard thing under it the size of a spade.*
+[id shoulder_scene] *The shoulder is where the lip ends and the great muscle begins. The skin is thick here and scarred in long seams. It moves up and down, slowly, under a wind that comes from very far away.*
