@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { ModuleParser, SceneLowering, SceneModules, type Seam, type SceneLowered } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
@@ -9,6 +9,7 @@ import { SceneLint } from './scene-lint';
 import { ScenePlay } from './scene-play';
 import { SpeechCorpus } from './speech-corpus';
 import { SpeechLint } from './speech-lint';
+import { SceneTexts } from './scene-texts';
 
 // The scene script's tool (OR-5630; doc/design/direction-2026-12-01-authoring.md): `kyrie scene lower <file|dir>…`
 // prints the World Kyr a module's scripts lower to, and their seam report: every line the engine can only fictionalise
@@ -31,8 +32,10 @@ export class SceneTool {
     if (mode === 'lint') { return this.lint(files) | await this.loads(paths); }
     let lowered: SceneLowered;
     try {
+      const dirs = [...new Set(files.map(f => dirname(f)))];
       lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
-        await SceneModules.phrases(NodeBundleSource.shared));
+        await SceneModules.phrases(NodeBundleSource.shared), undefined,
+        dirs.length === 1 ? SceneTexts.kyr(dirs[0]!) : []);
     } catch (e) { console.error(e instanceof Error ? e.message : String(e)); return 1; }
     if (!rest.includes('--seams')) {
       for (const m of lowered.modules) { console.log(`// ${m.file}, lowered (bin/kyrie scene lower)\n${m.kyr}`); }

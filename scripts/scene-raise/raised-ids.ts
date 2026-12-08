@@ -14,7 +14,7 @@ export class RaisedIds {
   // The ids of Kyr and scripts together, the scripts lowered at once, as the module is read.
   static lowered(kyr: readonly string[], scenes: readonly SceneText[], root: string): Set<string> {
     const low = scenes.length
-      ? SceneLowering.texts(scenes, SceneTexts.phrases(root), SceneTexts.links(root, scenes)).map(m => m.kyr) : [];
+      ? SceneLowering.texts(scenes, SceneTexts.phrases(root), SceneTexts.links(root, scenes), kyr).map(m => m.kyr) : [];
     return this.of([...kyr, ...low].join('\n'));
   }
   // What one set has and the other lacks, each way.

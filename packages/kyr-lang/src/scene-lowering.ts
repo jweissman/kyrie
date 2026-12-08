@@ -22,17 +22,22 @@ export interface SceneLowered { modules: LoweredScene[]; seams: Seam[]; counts: 
 export class SceneLowering {
   // A wikilink in a line (`[[label|Entry]]`) is resolved against the encyclopedia's names (links), before anything is
   // read, and fails the module at its line where the encyclopedia holds no such entry, or none is given.
-  static lower(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): SceneLowered {
+  // The module's Kyr beside its scripts (kyr) names whom and what the scripts may: a person kept as Kyr, and the
+  // pronoun a line of theirs is tagged by (OR-7825: a raised line read "they say" where the Kyr gave her "she").
+  static lower(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex, kyr: readonly string[] = []):
+    SceneLowered {
     try {
-      return this.lowered(texts.map(t => ({ ...t, text: Wikilinks.lines(t.text, links, t.file) })), phrases);
+      return this.lowered(texts.map(t => ({ ...t, text: Wikilinks.lines(t.text, links, t.file) })), phrases, kyr);
     } catch (error) {
       if (!(error instanceof Error)) { throw error; }
       const said = SceneMap.column(error.message, texts);
       throw said === error.message ? error : new Error(said, { cause: error });
     }
   }
-  private static lowered(texts: readonly SceneText[], phrases: MercyPhrases): SceneLowered {
-    const files = this.joined(texts.map(t => SceneScript.read(t.text, t.file))), names = SceneNames.of(files);
+  private static lowered(texts: readonly SceneText[], phrases: MercyPhrases, kyr: readonly string[]): SceneLowered {
+    const files = this.joined(texts.map(t => SceneScript.read(t.text, t.file)));
+    const names = SceneNames.of([...kyr.map(text => ({ file: 'kyr', front: {}, pages: [],
+      lead: [{ kind: 'fence' as const, text, line: 0, lines: 0 }] })), ...files]);
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
     const origins: SceneLowered['origins'] = {};
     const counts: SceneCounts = { files: files.length, lines: texts.reduce((n, t) => n + t.text.trimEnd().split('\n').length, 0),
@@ -74,8 +79,9 @@ export class SceneLowering {
     at.counts.fences++; at.counts.fenceLines += b.lines;
   }
   // The lowered text of each file, failing where a line cannot be lowered (an act no phrase reads).
-  static texts(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): LoweredScene[] {
-    const lowered = this.lower(texts, phrases, links), errors = lowered.seams.filter(s => s.error);
+  static texts(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex, kyr: readonly string[] = []):
+    LoweredScene[] {
+    const lowered = this.lower(texts, phrases, links, kyr), errors = lowered.seams.filter(s => s.error);
     if (errors.length) {
       throw new Error(errors.map(s => `${s.file}:${s.line}: ${s.text} is no act: wants ${s.wants}`).join('\n'));
     }

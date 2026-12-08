@@ -85,7 +85,8 @@ export class KyrLint {
     const dirs = [...new Set(scenes.map(f => dirname(f)))];
     return [...this.files().map(file => ({ file, text: readFileSync(file, 'utf8') })), ...dirs.flatMap(dir => {
       const own = scenes.filter(f => dirname(f) === dir).map(file => ({ file, text: readFileSync(file, 'utf8') }));
-      return SceneLowering.lower(own, SceneTexts.phrases(this.root)).modules.map(m => ({ file: m.file, text: m.kyr }));
+      return SceneLowering.lower(own, SceneTexts.phrases(this.root), undefined, SceneTexts.kyr(dir)).modules
+        .map(m => ({ file: m.file, text: m.kyr }));
     })];
   }
   static parsed(): { file: string; module: Module }[] {

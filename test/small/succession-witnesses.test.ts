@@ -15,8 +15,10 @@ const witnesses = Countries.provinces.map(country => {
   // file among them (.persona, OR-7445).
   const files = (typeof bundle.source === 'string' ? [bundle.source] : bundle.source).map(f => join(dirname(manifest), f));
   const scenes = files.filter(f => SceneModules.is(f)).map(file => ({ file, text: readFileSync(file, 'utf8') }));
-  const sources = [...files.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
-    ...scenes.length ? SceneLowering.texts(scenes, phrases).map(m => m.kyr) : []];
+  // The Kyr beside the scripts names whom they may (a person kept as Kyr), as the module reads them.
+  const kyr = files.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8'));
+  const sources = [...kyr,
+    ...scenes.length ? SceneLowering.texts(scenes, phrases, undefined, kyr).map(m => m.kyr) : []];
   // The witness's fact and its topic, read wherever the province keeps them: in one Kyr file, or the fact in a script's
   // companion Kyr and the topic in the script (2 Dec: no fences in a script).
   const source = sources.join('\n');

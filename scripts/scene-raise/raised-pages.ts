@@ -129,10 +129,17 @@ export class RaisedPages {
     page.lines.push(`> [id ${m[1]}]${guard.length ? ` ${RaisedPages.guards(guard, 'actor').join(' ')}` : ''}`
       + ` ${this.label(K.unquote(m[2]!))}`,
       ...result ? this.prose(K.unquote(result), names, page) : [],
-      ...this.acts([...check ? [`(check ${check[1]} ${check[2]})`] : [], ...time ? [RaisedPages.duration(Number(time[1]), time[2]?.trim())] : [], ...success.acts]),
+      ...this.acts([...this.timed(parts, check ? `(check ${check[1]} ${check[2]})` : undefined,
+        time ? RaisedPages.duration(Number(time[1]), time[2]?.trim()) : undefined), ...success.acts]),
       ...otherwise || failure.acts.length ? ['OTHERWISE:', ...otherwise ? this.prose(K.unquote(otherwise), names, page) : [],
         ...this.acts(failure.acts)] : []);
     return page;
+  }
+  // A check and the time an act takes, in the order the act wrote them (Time 20. Resolve check …: the time passes
+  // first, and what the hour opens or shuts is read after it).
+  private static timed(parts: readonly string[], check?: string, time?: string): string[] {
+    const timeFirst = parts.findIndex(p => p.startsWith('Time ')) < parts.findIndex(p => p.startsWith('Resolve '));
+    return (timeFirst ? [time, check] : [check, time]).filter((x): x is string => !!x);
   }
   private static rule(flat: string, names: SceneNames): RaisedPage | undefined {
     const m = K.rule.exec(flat);

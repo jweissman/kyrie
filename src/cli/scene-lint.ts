@@ -42,7 +42,8 @@ export class SceneLint {
       try { ModuleParser.parseWithin(context, readFileSync(join(dir, kyr), 'utf8')); } catch { /* the Kyr lint's */ }
     }
     try {
-      const lowered = SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules;
+      const lowered = SceneLowering.lower(texts, SceneTexts.phrases(this.root), undefined,
+        existsSync(dir) ? SceneTexts.kyr(dir) : []).modules;
       const compiled = lowered.flatMap(m => {
         try { ModuleParser.parseWithin(context, m.kyr); return []; } catch (e) {
           return [this.error('compile', m.file, (e as Error).message)];

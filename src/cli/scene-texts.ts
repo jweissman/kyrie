@@ -19,9 +19,9 @@ export class SceneTexts {
   // The texts of the files named (a manifest's sources), each scene lowered, all of a module's at once.
   static files(paths: readonly string[], root: string): string[] {
     const scenes = paths.filter(f => SceneModules.is(f)).map(file => ({ file, text: readFileSync(file, 'utf8') }));
-    return [...paths.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
-      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes)).map(m => m.kyr)
-        : []];
+    const kyr = paths.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8'));
+    return [...kyr, ...scenes.length
+      ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes), kyr).map(m => m.kyr) : []];
   }
   // The texts of the folder's Kyr (and Kyr templates, where asked), each scene lowered.
   static read(dir: string, root: string, kyr = /\.kyr$/): string[] {
@@ -29,7 +29,11 @@ export class SceneTexts {
     const scenes = files.filter(f => SceneModules.is(f)).map(f => ({ file: join(dir, f),
       text: readFileSync(join(dir, f), 'utf8') }));
     return [...own.map(f => readFileSync(join(dir, f), 'utf8')),
-      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes)).map(m => m.kyr)
-        : []];
+      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes), this.kyr(dir))
+        .map(m => m.kyr) : []];
+  }
+  // The folder's Kyr as written: what its scripts may name beside their own pages (a person kept as Kyr).
+  static kyr(dir: string): string[] {
+    return readdirSync(dir).filter(f => f.endsWith('.kyr')).sort().map(f => readFileSync(join(dir, f), 'utf8'));
   }
 }

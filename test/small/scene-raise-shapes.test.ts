@@ -4,6 +4,7 @@ import { MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneNames, 
 import { KyrDeclarations as K } from '../../scripts/scene-raise/kyr-declarations';
 import { RaisedPages } from '../../scripts/scene-raise/raised-pages';
 import { SceneRaise } from '../../scripts/scene-raise';
+import { SceneTexts } from '../../src/cli/scene-texts';
 
 // Shapes of Kyr the raise to scene scripts (scripts/scene-raise.ts, OR-7825) had written so that its own lowering
 // refused them, or that the script's binder could not bind. Each is a fragment raised by RaisedPages and lowered again
@@ -85,6 +86,11 @@ describe('the raise writes what its lowering reads', () => {
     expect(scene).toContain('WARNS:\n*It stamps.*\nPLEADS:\n*It backs away.*');
     expect(lowered(scene)).toContain('Warns "It stamps.".');
   });
+  it('an act\'s time and its check in the order the act wrote them', () => {
+    const scene = raised('  Action look(actor: group, site: place) "Look at the mask" { Requires able(actor) and '
+      + 'company(actor) and at(actor, site). Time 10. Resolve check(actor, insight, dc_fair). Result "You look.". }');
+    expect(scene).toContain('(time 10) (check insight fair)');
+  });
   it('a rule whose words hold a brace keeps its condition whole, and its teaching kept Kyr', () => {
     expect(RaisedPages.raise(K.split('Module m "M" {\n  Rule drift when inStacks(party)\n'
       + '    says "You look at {?i}." teaches laws {\n    Assert mutated(?i). }\n}').declarations[0]!, names)).toBeUndefined();
@@ -156,5 +162,32 @@ describe('a script\'s cast', () => {
     const kyr = SceneLowering.texts([{ file: 'h.scene', text: '---\nid: h\ntitle: H\ncast: assessor (Hanne Orrow)\n---\n'
       + 'SCENE weigh with assessor\n> Ask Hanne what the weights say\nHANNE. Nothing yet.\n' }], phrases)[0]!.kyr;
     expect(kyr).toContain('Topic weigh_1 with assessor "Ask Hanne what the weights say"');
+  });
+});
+describe('a script\'s names, read with the Kyr beside it', () => {
+  const scene = '---\nid: h\ntitle: H\n---\nEVENT sleeps when true\n(huw to limbo)\n---\nSCENE ask with kestrel\n'
+    + '> Ask Kestrel\nKESTREL. Forty years.\n';
+  const kyr = ['Module h "H" {\n  Person huw "Huw Penry" at vaults { Role "a keeper". }\n'
+    + '  Thing mead_barrel "Huw Penry\'s great barrel" at vaults { State full "Full.". }\n'
+    + '  Person kestrel "Kestrel" at yard { Role "a dancer". Pronouns she. }\n}'];
+  const low = () => SceneLowering.texts([{ file: 'h.scene', text: scene }], SceneTexts.phrases('.'), undefined, kyr)[0]!.kyr;
+  it('finds one by their id before a thing by a part of its name: (huw to limbo) is Huw, not his barrel', () => {
+    expect(low()).toContain('Assert at(huw, limbo).');
+  });
+  it('finds one kept as Kyr, by the name the Kyr gives them', () => {
+    expect(low()).toContain('Topic ask_1 with kestrel');
+    expect(low()).toContain("'Forty years,' says Kestrel.");
+  });
+});
+describe('a raised question put once', () => {
+  it('is offered again, as the Kyr it was raised from was: its guard said of whoever asks, as its lesson is', () => {
+    const kyr = SceneLowering.texts([{ file: 'q.scene', text: '---\nid: q\ntitle: Q\ncast: moll (Ferris Moll)\n---\n'
+      + 'SCENE moth with moll\n> [id moth] [once] [unless you know hint] Ask which face a person wears for a player\n'
+      + 'MOLL. The Moth.\n(learn hint)\n' }], SceneTexts.phrases('.'))[0]!.kyr;
+    expect(kyr).toContain('when not (knows(actor, hint)) once');
+    const module = ModuleParser.parseWithin(VocabularyContext.none.fork(), ['Module q "Q" {', '  Kind fact.',
+      '  Relation knows(group, fact).', '  Entity hint: fact "the Moth".', '  Entity moll: group "Ferris Moll".',
+      ...kyr.split('\n').slice(1, -2), '}'].join('\n'));
+    expect(module.actions.map(a => a.id)).toContain('moth_again');
   });
 });

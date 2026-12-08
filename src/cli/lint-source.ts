@@ -68,7 +68,7 @@ export class LintSource {
       const dir = dirname(file);
       const scenes = readdirSync(dir).filter(f => SceneModules.is(f)).sort().map(f => join(dir, f));
       const lowered = SceneLowering.lower(scenes.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
-        SceneTexts.phrases(this.root));
+        SceneTexts.phrases(this.root), undefined, SceneTexts.kyr(dir));
       for (const m of lowered.modules) { this.texts.set(m.file, m.kyr); }
       text = this.texts.get(file) ?? '';
     }

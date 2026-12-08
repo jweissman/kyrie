@@ -93,8 +93,12 @@ export class SceneNames {
   place(words: string): string | undefined {
     return SceneNames.find(this.sets, words)?.id ?? (/^[a-z]\w*$/.test(words.trim()) ? words.trim() : undefined);
   }
+  // A thing, or one of the cast, by its id before any by a part of its name: (huw to limbo) is Huw, not Huw's barrel.
   thing(words: string): string | undefined {
-    return SceneNames.find(this.things, words)?.id ?? SceneNames.find(this.cast, words)?.id;
+    const id = SceneNames.bare(words);
+    const own = [...this.things, ...this.cast]
+      .find(n => n.id.toLowerCase() === id || SceneNames.ident(id) === n.id.toLowerCase());
+    return own?.id ?? SceneNames.find(this.things, words)?.id ?? SceneNames.find(this.cast, words)?.id;
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
   // capitals as words. Undefined where the cast knows no one by them.

@@ -46,16 +46,18 @@ export class ScenePages {
     if (id && !at.origins[id]) { at.origins[id] = { file: at.file, line }; }
   }
   // The page's condition, for the company (party) or whoever acts (actor).
-  static conditions(head: Head, at: PageWhere, who: string): string[] {
-    const said = (head.said ?? []).map(c => {
-      const read = SceneActs.condition(c.text, { ...at, who });
-      if (!read) {
+  // Its conditions said as an author says them ([if you know …]) of whoever asks (said: a topic's actor, as the Kyr it
+  // was raised from wrote it, so that asking it again is offered: WorldConstructs.recall), its latches of who.
+  static conditions(head: Head, at: PageWhere, who: string, said = who): string[] {
+    const read = (head.said ?? []).map(c => {
+      const text = SceneActs.condition(c.text, { ...at, who: said });
+      if (!text) {
         throw new Error(`${at.file}:${c.line}: [${c.not ? 'unless' : 'if'} ${c.text}]: no condition phrase reads it `
           + '(data/rules/scene.mercy: a Phrase with a need and no act)');
       }
-      return c.not ? `not (${read})` : read;
+      return c.not ? `not (${text})` : text;
     });
-    return [...head.when, ...said, ...head.after.map(a => `${this.flag(a, at.front)}_done(${who})`),
+    return [...head.when, ...read, ...head.after.map(a => `${this.flag(a, at.front)}_done(${who})`),
       ...at.open.has(at.page) ? [`${at.page}_open(${who})`] : []];
   }
   static flag(id: string, front: Record<string, string>): string {
@@ -161,7 +163,7 @@ export class ScenePages {
       const withWho = h.with ?? this.firstSpeaker(beats, at);
       if (!withWho) { throw new Error(`${at.file}:${choice.line}: ${choice.label}: talk with no one (SCENE … with <who>)`); }
       const o = this.outcome(beats, actor, choice.link);
-      const when = [...this.conditions(h, actor, 'party'), ...o.acts.needs];
+      const when = [...this.conditions(h, actor, 'party', 'actor'), ...o.acts.needs];
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));

@@ -21,11 +21,13 @@ export class SceneModules {
   static async lower(paths: readonly string[], texts: readonly string[], source: SceneReader): Promise<string[]> {
     const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: texts[i]!, i }] : []);
     if (!scenes.length) { return [...texts]; }
-    const key = scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001');
+    const key = paths.map((p, i) => `${p}\u0000${texts[i]}`).join('\u0001');
     let kyr = this.lowered.get(key);
     if (!kyr) {
       const links = scenes.some(s => Wikilinks.has(s.text)) ? await this.links(source) : undefined;
-      kyr = SceneLowering.texts(scenes, await this.phrases(source), links).map(m => m.kyr);
+      // The module's own Kyr beside its scripts names whom they may (a person kept as Kyr, their pronoun).
+      const own = texts.filter((_, i) => !this.is(paths[i]!) && paths[i]!.endsWith('.kyr'));
+      kyr = SceneLowering.texts(scenes, await this.phrases(source), links, own).map(m => m.kyr);
       this.lowered.set(key, kyr);
     }
     const out = [...texts];
