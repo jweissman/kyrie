@@ -27,7 +27,7 @@ export class SheetCore {
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
       await hour.to('region__s2_green');
     });
-    await cam.step('resting-more', 'The same place, Something else…: what is worth doing, and the rest by kind', async () => {
+    await cam.step('resting-more', 'The same place, Something else…: the rest on one page, by kind (OR-7989)', async () => {
       await d.click(PlacePages.more);
     });
     await cam.step('character', 'Your character: the backstage, one page (OR-1492)', async () => {
