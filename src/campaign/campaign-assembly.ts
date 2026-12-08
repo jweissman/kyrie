@@ -11,6 +11,7 @@ import { ModuleInstallations } from './module-installations';
 import { PendingPlacements } from './pending-placements';
 import { StoryCasts } from './story-casts';
 import { CampaignTick } from './campaign-tick';
+import { BegunRules } from './begun-rules';
 import type { VocabularyContext, World } from 'kyr-lang';
 import type { InstalledInstance } from './installed-instance';
 import type { ModuleDraft } from './module-namespace';
@@ -69,12 +70,11 @@ export class CampaignAssembly {
   }
   // A game begun, its rules fired once before anyone acts, as a watch fires them: a module begins in the world its
   // Initially changes make, its rules then fired (packages/kyr-lang/doc/reference/semantics.md; OR-7975). A price made
-  // dear, a lock's lockwork found, a fate already met holds from the first, not from after the first act. Only the
-  // rules that say nothing: one that says something waits for the first watch, where it is heard and answered (a
-  // warning given, a foe falling on the company), never said where no one hears it (OR-8030).
+  // dear, a lock's lockwork found, a fate already met holds from the first, not from after the first act. Only those
+  // that fire as a game begins (BegunRules): one that says something waits for the first watch (OR-8030).
   private static begin(campaign: Campaign) {
     const before = campaign.world;
-    CampaignTick.rules(campaign, [], before, (campaign.module.rules ?? []).filter(r => !r.say));
+    CampaignTick.rules(campaign, [], before, (campaign.module.rules ?? []).filter(r => BegunRules.fires(r)));
     CampaignAssembly.begun?.(before);
   }
   // Whoever watches a game begin (the reference beside the runtime, test/support/kyr-oracle): the world it began in,
