@@ -1,4 +1,3 @@
-import { ItemUses } from './item-uses';
 import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
 import { Promotion, type Candidate, type Kind } from './promotion';
@@ -121,7 +120,7 @@ export class Offers {
     const moves = this.moves(live, screen);
     const primary = (moves.length ? moves : [...led, ...fill]).slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
-    const rest = [...this.once(live.filter(c => !kept.has(c.choice) && !this.unlit(c, screen)), [...kept])
+    const rest = [...this.once(live.filter(c => !kept.has(c.choice)), [...kept])
       .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c)),
     ...this.besides4(aside, kept, byChoice)];
     // A site, or under the ground (a town's undertown is one too).
@@ -182,8 +181,6 @@ export class Offers {
       : c.visited ? 'return' : 'frontier';
     return { ...o, bearing };
   }
-  // A light by day, nowhere near the dark, offered nowhere (ItemUses.unlit).
-  private static unlit(c: Candidate, screen?: Screen): boolean { return !!screen && ItemUses.unlit(c.command, screen); }
   // A way out, offered without the aim's gold.
   private static ungilded({ continues: _, ...o }: Offered): Offered {
     return { ...o, aspects: o.aspects.filter(x => x !== 'undertaking') };
