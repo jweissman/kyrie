@@ -26,6 +26,10 @@ export interface Typed {
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; down?: string[];
   // got: one thing got, who and the thing in its line's words (CombatPresenter.got): said already, not said again.
   got?: { who: string; what: string };
+  // from: the kind of event the line was made from (a blow, a fall, the end); turning: a turning point of a fight, told
+  // when its blows are not (a fall, the end, a flight made good, experience or a level, a foe beaten into yielding);
+  // hit: whom its strike hit; hurt: who took its damage. A fight is condensed by these, never by its words (OR-5203).
+  from?: CombatEvent['type']; turning?: true; hit?: string; hurt?: string;
 }
 export class LineMoments {
   static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
@@ -59,6 +63,21 @@ export class LineMoments {
   // done it), a level gained and what it gave, or experience for something seen through. Set on the line as it is
   // made (ActionFeedback.immediate), never read back from its words, nor joined to it by them (OR-5201, OR-5203).
   static moment(e: CombatEvent, state: BattleState): Typed {
+    return { ...this.made(e, state), ...this.fought(e, state) };
+  }
+  // What the line is to a fight's telling, by its event: see Typed.
+  private static fought(e: CombatEvent, state: BattleState): Typed {
+    const turning = e.type === 'death' || e.type === 'end' || (e.type === 'flee' && e.success)
+      || (e.type === 'gain' && (e.detail === 'experience' || /^(experience: |level )/.test(e.detail)))
+      || (e.type === 'revive' && e.detail === 'yields');
+    return { from: e.type, ...turning ? { turning: true as const } : {},
+      ...e.type === 'attack' && e.success ? { hit: this.called(state, e.target) } : {},
+      ...e.type === 'damage' ? { hurt: this.called(state, e.target) } : {} };
+  }
+  private static called(state: BattleState, id: string): string {
+    return [...state.combatants, ...state.departed ?? []].find(f => f.id === id)?.name ?? id;
+  }
+  private static made(e: CombatEvent, state: BattleState): Typed {
     const roll = this.thrown(e, state);
     if (e.type === 'death') {
       return { fell: [...state.combatants, ...state.departed ?? []].find(f => f.id === e.actor)?.name ?? e.actor };

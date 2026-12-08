@@ -44,14 +44,19 @@ describe('two fights in one', () => {
     expect(lines.filter(l => /^The fight is won/.test(l))).toEqual(['The fight is won.']);
   }, 60000);
   // The fight's own page closes as its last blow lands, so the account after it keeps the blow that felled each who
-  // fell: the strike on whoever took the damage, and not whatever else came just before (Mabon missing a hound).
+  // fell: the strike on whoever took the damage, and not whatever else came just before (Mabon missing a hound). Each
+  // line is known by its event (LineMoments: from, fell, hit, hurt, turning), never by its words (OR-5203).
   it('keeps the blow that felled each who fell, and not what happened just before it', () => {
-    const lines = ['Initiative: Wenna, the first of the pack, Mabon.', 'Mabon misses the first of the pack.',
-      'Wenna takes 3 bludgeoning damage (0 HP left).', 'Wenna falls.',
-      'Rharash hits the first of the pack (rolled 15, needed 9).',
-      'The first of the pack takes 1 slashing damage.', 'The first of the pack falls.',
-      'The fight is won.'];
-    expect(Narration.tidy(lines.map(text => ({ text })), lines.length)).toEqual(['Wenna takes 3 bludgeoning damage (0 HP left).', 'Wenna falls.',
+    const pack = 'the first of the pack';
+    const lines = [{ text: 'Initiative: Wenna, the first of the pack, Mabon.', from: 'initiative' as const },
+      { text: 'Mabon misses the first of the pack.', from: 'attack' as const },
+      { text: 'Wenna takes 3 bludgeoning damage (0 HP left).', from: 'damage' as const, hurt: 'Wenna' },
+      { text: 'Wenna falls.', from: 'death' as const, fell: 'Wenna', turning: true as const },
+      { text: 'Rharash hits the first of the pack (rolled 15, needed 9).', from: 'attack' as const, hit: pack },
+      { text: 'The first of the pack takes 1 slashing damage.', from: 'damage' as const, hurt: pack },
+      { text: 'The first of the pack falls.', from: 'death' as const, fell: pack, turning: true as const },
+      { text: 'The fight is won.', from: 'end' as const, concluded: true as const, turning: true as const }];
+    expect(Narration.tidy(lines, lines.length)).toEqual(['Wenna takes 3 bludgeoning damage (0 HP left).', 'Wenna falls.',
       'Rharash hits the first of the pack.', 'The first of the pack takes 1 slashing damage.',
       'The first of the pack falls.', 'The fight is won.']);
   });

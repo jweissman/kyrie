@@ -20,7 +20,7 @@ describe('a fight\'s end, told from its event (OR-5203)', () => {
   it('is said once, by what the line is, whatever its words', () => {
     // A fight's end worded otherwise is still the end: said again at the head of a line, it is said there no more.
     expect(Narration.tidy([{ text: 'Victory at the ford.', kind: 'fight', concluded: true },
-      { text: 'Victory at the ford. Wenna is down.', kind: 'event' }])).toEqual(['Victory at the ford.', 'Wenna is down.']);
+      { text: 'Victory at the ford. Wenna is down.', kind: 'event', concluded: true, down: ['Wenna'] }])).toEqual(['Victory at the ford.', 'Wenna is down.']);
     // Words a fight's end is said in, but no end's line: nothing is taken for the end.
     expect(Narration.tidy([{ text: 'The fight is won.', kind: 'event' },
       { text: 'The fight is won. Wenna is down.', kind: 'event' }])).toEqual(['The fight is won.',
