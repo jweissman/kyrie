@@ -3,6 +3,7 @@
 // engine, as journey-profile does, keeps the frames of the six moments' beats, and bundles three ways of composing
 // them beside those frames, as a static page that works from file://. `--serve` previews it.
 //   bun scripts/compositions.ts [--serve]          (writes out/site/compositions, or $KYRIE_SITE_DIR)
+import { KnownWays } from '../src/presentation/known-ways';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { EngineHost } from '../web/engine/engine-host';
@@ -36,17 +37,25 @@ export class CompositionBuild {
       .filter(Boolean);
     for (let n = 1; n <= last; n++) {
       const re = new RegExp(lines[n - 1]!, 'i'), campaign = inner.session.campaign;
-      const c = PlayerView.choices(campaign).find(x => re.test(x.choice.name));
+      const c = this.offered(inner).find(x => re.test(x.choice.name));
       if (!c) { throw new Error(`The wren record has no choice for step ${n}: ${lines[n - 1]}`); }
       fights = [];
       // A way into the next hex is set out on, as the page does it from the map.
       const over = inner.session.crosses(c.choice.id);
-      const frame = await host.handle(over ? { kind: 'travel', destination: over } : { kind: 'perform', command: c.choice.id });
+      let frame = await host.handle(over ? { kind: 'travel', destination: over } : { kind: 'perform', command: c.choice.id });
+      // Where the next step's door is off a quarter's heart, the way to that heart is taken as part of this step, so
+      // that each step's frame offers the next (ways follow topology, OR-8098).
+      const next = lines[n] ? new RegExp(lines[n]!, 'i') : undefined, here = this.offered(inner);
+      const via = next && !here.some(x => next.test(x.choice.name))
+        && KnownWays.quarterWay(campaign, next.source, here.map(x => ({ command: x.choice.id })));
+      if (via) { frame = await host.handle({ kind: 'perform', command: via.command }); }
       out.steps[n] = { said: c.choice.name, id: c.choice.id };
       if (keep.has(n)) { out.frames[n] = frame as Frame; if (fights.length) { out.fights[n] = fights; } }
     }
     return out;
   }
+  // The player's rows where the record stands, asked from this one place.
+  private static offered(inner: Inner) { return PlayerView.choices(inner.session.campaign); }
   // A fight in the record is fought as the page's T fights it: each of the company's turns left to them.
   static watch(host: () => EngineHost, fought: (f: Frame) => void, m: Message) {
     if (m.kind !== 'frame' || !m.frame.combat?.ours) { return; }

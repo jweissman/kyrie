@@ -69,13 +69,14 @@ export class KnownWays {
   // The way to take first for a step written to a place of the town in another quarter (Itineraries.byQuarter): one of
   // the choices that goes to a quarter's heart from which a way of that name, or to a place of that name, goes.
   static quarterWay<O extends { command: string }>(campaign: Campaign, step: string, choices: O[]): O | undefined {
-    const to = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;
-    if (!to || !world.relates('heartOf')) { return undefined; }
+    const way = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;
+    if (!world.relates('heartOf')) { return undefined; }
     let named: RegExp;
-    try { named = new RegExp(`^${to}`, 'i'); } catch { return undefined; }
+    try { named = new RegExp(way ? `^${way}` : step, 'i'); } catch { return undefined; }
     const hearts = new Set(world.related('heartOf').map(r => r.args[1]!)), byId = ObservationText.presented(world);
     const ways = world.related('connects')
-      .filter(c => [c.args[2]!, c.args[0]!].some(id => named.test(byId.get(id)?.name ?? '')));
+      .filter(c => [byId.get(c.args[2]!)?.name, byId.get(c.args[0]!)?.name,
+        `${byId.get(c.args[0]!)?.name} to ${byId.get(c.args[2]!)?.name}`].some(n => named.test(n ?? '')));
     return choices.find(c => {
       const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];
       return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);

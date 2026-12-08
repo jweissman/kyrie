@@ -1,9 +1,9 @@
+import { Quartered } from './support/quartered';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { WrenRecord } from './support/wren-record';
 
@@ -17,7 +17,7 @@ describe('the plan of a level', () => {
     WrenRecord.clear(s);
     const record = readFileSync(new URL('./fixtures/descent/wren.choices', import.meta.url), 'utf8').split('\n');
     for (const step of record.slice(0, record.indexOf('cage in the shaft') + 1)) {
-      const c = PlayerView.choices(s.campaign).find(x => new RegExp(step, 'i').test(x.choice.name))!;
+      const c = (await Quartered.choice(s, new RegExp(step, 'i')))!;
       await s.leg(c.choice.id);
     }
     const chart = ScreenModel.build(s.campaign).chart!;

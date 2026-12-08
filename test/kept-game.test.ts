@@ -1,3 +1,4 @@
+import { Quartered } from './support/quartered';
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -59,7 +60,7 @@ describe('a game kept in the browser', () => {
     // The notice read first: a job is asked after only by one who has heard of it (OR-370); read, it has told the
     // company what the matter is with the merchant (OR-423).
     await s.leg('region__s1_u_notice_read(party,region__s1_green)');
-    await s.leg(PlayerView.choices(s.campaign).find(x => /^Take Falkor's door/.test(x.choice.name))!.choice.id);
+    await s.leg((await Quartered.choice(s, /^Take Falkor's door/))!.choice.id);
     await s.leg(PlayerView.choices(s.campaign).find(x => /^region__s1_u_(rats|runaway|apprentice)_job_ask$/
       .test(x.choice.id))!.choice.id);
     const checkpoint = s.checkpoint(true);
