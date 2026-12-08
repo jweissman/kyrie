@@ -115,8 +115,6 @@ Module oubliette "The mill at the ford" {
   }
   // What Morrow's men took off the company when they threw it down: its own gear, thrown in a heap by the
   // wheel-shaft (OpeningHeld: the life begins with nothing in hand), to be taken back in the cellar.
-  Observe gear_heap at cellar when {held_lying} "Your gear lies in a heap by the wheel-shaft, where Morrow's men threw it.".
-  {held}
   // Aled, cut loose, says where the silver lies; and, to one who came asking after a sister, where she went. Said in the
   // cellar as he joins, never a talk held open.
   // The second way out (the toll-silver used, OR-7759): dug up where the charter's share was kept, and given Morrow.
@@ -175,7 +173,6 @@ Module oubliette "The mill at the ford" {
   Rule wenna_comes when travelsWith(wenna, party) and at(wenna, pit) { Retract at(wenna, pit). }
   Rule miller_comes when travelsWith(miller, party) and at(miller, cellar) { Retract at(miller, cellar). }
   Relation gearBack(group).
-  Rule gear_back when not {held_lying} and not gearBack(party) { Assert gearBack(party). }
   Objective o_dark when unlit(pit) and at(party, pit) and matches(party) <= 3 and toBeat(dc_draught) > 0 "Pitch dark, and three matches. Make a light.".
   Objective o_rope when not unlit(pit) and not ropeFound(party) and not travelsWith(wenna, party) "Noon, and Aled Hale hangs from his own wheel. Find a way up out of the pit.".
   Objective o_grate when (ropeFound(party) or travelsWith(wenna, party)) and not grateForced(party) and not benighted(party) "The grate is shut far above, and one bar of it is rusted through. Wrench it out.".

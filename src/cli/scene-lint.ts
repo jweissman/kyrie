@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { ModuleParser, SceneLowering, SceneOptions, SceneProse, SceneScript, type ScriptLine } from 'kyr-lang';
+import { ModuleParser, SceneGlossary, SceneLowering, SceneOptions, SceneProse, SceneScript, type ScriptLine } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { ClauseLoad } from '../presentation/clause-load';
 import { SpeechMeasure } from '../presentation/speech-measure';
@@ -59,9 +59,13 @@ export class SceneLint {
   static flow(file: string): Finding[] {
     let read;
     try { read = SceneScript.read(readFileSync(file, 'utf8'), file); } catch { return []; }
-    return SceneOptions.nowhere(read).map(n => ({ level: 'warning' as const, check: 'script flow',
+    // A condition said as `not <phrase>` where the glossary has the phrase's opposite: say the opposite (OR-8097).
+    const awkward = (SceneGlossary.of(read)?.awkward(read) ?? []).map(a => ({ level: 'warning' as const,
+      check: 'script words', where: `${this.shown(file)}:${a.line}:1`,
+      message: `"${a.said}": say "${a.opposite}", the glossary's own words for it` }));
+    return [...awkward, ...SceneOptions.nowhere(read).map(n => ({ level: 'warning' as const, check: 'script flow',
       where: `${this.shown(file)}:${n.line}:1`, message: `${n.page} leads nowhere: no line of it ends in -> <page>, `
-        + '-> next or -> back' }));
+        + '-> next or -> back' }))];
   }
   // The folder's scripts lowered and read as Kyr: whatever fails, said at the script's place. The folder's own Kyr
   // files (a script's companions: what prose cannot say, its kinds among them) are read first, into the same
@@ -75,7 +79,8 @@ export class SceneLint {
     try {
       const lowered = SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules;
       const compiled = lowered.flatMap(m => {
-        try { ModuleParser.parseWithin(context, m.kyr); return []; } catch (e) {
+        // An opening's slots ({held}, {held_lying}) filled as the world fills them for a life (PersonaLint.filled).
+        try { ModuleParser.parseWithin(context, PersonaLint.filled(dirname(m.file), m.kyr)); return []; } catch (e) {
           return [this.error('compile', m.file, (e as Error).message)];
         }
       });

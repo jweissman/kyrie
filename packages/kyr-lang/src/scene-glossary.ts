@@ -30,7 +30,9 @@ export class SceneGlossary {
   }
   private add(words: string, condition: string, line: number): void {
     const kyr = condition;
-    if (Grammars.kyr.match(kyr, 'Predicate').failed()) {
+    // A slot the opening fills when it is written for a life (`{held_lying}`: whether its gear lies in a heap) stands
+    // for a condition here, read as one when checked and filled before the module is compiled (StockOpenings.write).
+    if (Grammars.kyr.match(kyr.replace(/\{\w+\}/g, 'true'), 'Predicate').failed()) {
       throw new Error(`${this.file}:${line}: ${words}: ${condition} is not a condition: ${Grammars.why(kyr, 'Predicate')}`);
     }
     const ident = `said_${SceneNames.ident(words)}`;
@@ -61,6 +63,35 @@ export class SceneGlossary {
     // Written in place, as its definition (the engine's reckonings read a condition's facts, never through a query:
     // the gold's ease of a check had gone blind behind one).
     return `${not ? 'not ' : ''}(${p.condition})`;
+  }
+  // The phrase that says the opposite of one (`Aled is still bound: not freed(you)` of `Aled is free: freed(you)`),
+  // where the glossary holds one: what a page says in place of `not <phrase>`, so that it reads as English.
+  opposite(words: string): string | undefined {
+    const p = this.phrases.get(SceneGlossary.key(words));
+    if (!p) { return undefined; }
+    return [...this.phrases.values()].find(q => q !== p
+      && SceneGlossary.bare(q.condition) === SceneGlossary.negated(p.condition))?.words;
+  }
+  private static bare(c: string): string { return c.replace(/\s+/g, '').replace(/^\((.*)\)$/, '$1'); }
+  private static negated(c: string): string {
+    const b = this.bare(c);
+    return /^not/.test(b) ? b.slice(3).replace(/^\((.*)\)$/, '$1') : `not${b}`;
+  }
+  // Each `not <phrase>` a page says where the glossary has the phrase's opposite: a warning at its line.
+  awkward(file: SceneFile): { line: number; said: string; opposite: string }[] {
+    const out: { line: number; said: string; opposite: string }[] = [];
+    for (const page of file.pages.filter(p => p.kind !== 'GLOSSARY')) {
+      const texts = [{ text: page.head, line: page.line }, ...page.beats.flatMap(b => [
+        ...'guards' in b ? b.guards.map(g => ({ text: g, line: b.line })) : [],
+        ...b.kind === 'option' ? [{ text: b.label, line: b.line }] : []])];
+      for (const { text, line } of texts) {
+        for (const m of text.matchAll(/\bnot\s+(.+?)(?=\s+(?:and|or)\s|[;:\]]|$)/g)) {
+          const opposite = this.opposite(m[1]!.trim());
+          if (opposite) { out.push({ line, said: `not ${m[1]!.trim()}`, opposite }); }
+        }
+      }
+    }
+    return out;
   }
   has(words: string): boolean { return this.phrases.has(SceneGlossary.key(words.replace(/^not\s+/, ''))); }
   // What making a phrase so writes (its facts asserted, its `not` facts retracted), for whoever; undefined where its

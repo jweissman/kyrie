@@ -56,7 +56,7 @@ export class PersonaLint {
     const kyr = `Module given "given" {\n${given.map(([id, type]) => `  Entity ${id}: ${type} "${id}".`).join('\n')}\n}`;
     return [{ file: manifest, module: ModuleParser.parseWithin(context, kyr) }];
   }
-  private static filled(dir: string, kyr: string): string {
+  static filled(dir: string, kyr: string): string {
     return existsSync(join(dir, 'opening.json'))
       ? kyr.replace(/^ *\{held\}\n/m, '').replace(/\{held_lying\}/g, 'false')
         .replace(/\{reason\}/g, StockOpenings.reason(kyr, undefined)) : kyr;

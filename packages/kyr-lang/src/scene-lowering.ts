@@ -51,6 +51,9 @@ export class SceneLowering {
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
         from, open, done, counts, origins, order: pages.map(p => SceneNames.ident(p.id)), heads: this.heads(pages),
         counters: SceneCounters.of(f.front, declared) };
+      // `gear: …`: the company's gear taken from it at the start, laid where the opening's manifest holds it, by the
+      // opening's own slot ({held}: StockOpenings.write).
+      if (f.front.gear) { declared.set('held', '{held}'); }
       SceneHeads.glossary = glossary;
       try {
         f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
