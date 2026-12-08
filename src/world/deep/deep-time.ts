@@ -84,7 +84,7 @@ export class DeepTime {
     // Moved in, they are heard as whoever was there before them was.
     ...DeepSounds.lines(layout, { id, room: c.room.id, temperament: group.temperament, ...kind ? { kind } : {} })]),
     ...DeepCarried.lines({ id, beyond, purpose: at.purpose, key: `${at.key}:${id}`,
-      kind: kind ?? 'humanoid', depth: level.index })];
+      kind: kind ?? 'humanoid', depth: level.index, ...group.dug ? { dug: true } : {} })];
   }
   static readonly said = {
     sign: 'The dust at the way onto this level is trodden fresh, and not by you. New dwellers have come in since you were'

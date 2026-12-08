@@ -60,6 +60,21 @@ describe('World › The deep renewed', () => {
     expect(at('humanoid', 3).every(r => ['major', 'grand'].includes(r.tier))).toBe(true);
     expect(at('humanoid', 2).reduce((n, r) => n + r.coin, 0)).toBeGreaterThan(at('humanoid', 0).reduce((n, r) => n + r.coin, 0));
   });
+  // OR-7390: the barrow's gnolls come in "to dig at the dead", and had carried comfrey and an iron spike. Diggers
+  // carry what they dug out of the place: its own finds of their tier, rolled as before, by their own key.
+  it('has diggers carry what they dug out of the place, its own finds of their tier', () => {
+    const valuables = { negligible: [{ id: 'amber_beads', name: 'a string of amber beads', worth: 18, weight: 0, text: 'Amber.' }] };
+    const barrow = { ...purpose, valuables, finds: { negligible: ['bell'], minor: ['iron_torc'] } } as unknown as DeepPurpose;
+    const items = (dug: boolean) => [0, 1, 2, 3, 4, 5].flatMap(n => DeepCarried.lines({ id: `g${n}`, beyond: 'b', purpose: barrow,
+      key: `dig${n}`, kind: 'humanoid', depth: 0, dug }).flatMap(l => /^ {2}Item \S+ ".*" is (\w+) at b\.$/.exec(l)?.[1] ?? []));
+    const own = new Set(['amber_beads', 'bell', 'iron_torc']);
+    expect(items(true).length).toBeGreaterThan(0);
+    expect(items(true).every(k => own.has(k))).toBe(true);
+    expect(items(true)).toContain('amber_beads');
+    // The same bands, not diggers, carry what such dwellers carry anywhere; their count is the roll's either way.
+    expect(items(false).some(k => !own.has(k))).toBe(true);
+    expect(items(false).length).toBe(items(true).length);
+  });
   it('sends one band after another into the room emptied, each leaving what it carried where it fell', async () => {
     const t = await start(kyr, { seed: 'r0', party });
     await t.perform('attack(t__rats)');

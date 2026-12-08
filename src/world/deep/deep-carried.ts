@@ -6,6 +6,7 @@ import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
 import { KyrTemplates } from '../kyr-template';
 import { LootTables } from '../../canon/loot-tables';
+import { Draw } from '../land/draw';
 
 // What a band of newcomers to a deep site carries (OR-1622: newcomers moving into emptied rooms had brought nothing to
 // take), rolled on Deem's `possessions` template by what kind of thing they are and how deep their level is
@@ -26,11 +27,12 @@ export class DeepCarried {
     return Stones.possessions(key, { kind: known, depth, deep: `d${Math.min(depth, this.deepest)}` }) as unknown as Carried;
   }
   static lines(at: { id: string; beyond: string; purpose: DeepPurpose; key: string; kind: string; depth: number;
-    said?: string }): string[] {
+    said?: string; dug?: boolean }): string[] {
     const { id, beyond, key } = at, roll = this.roll(key, at.kind, at.depth), q = this.q, lines: string[] = [];
     const things: string[] = [];
     for (const [n, thing] of roll.things.entries()) {
-      const kind = LootTables.unnamable.has(thing.key) ? undefined : thing.key, item = `${id}_carried${n}`;
+      const found = at.dug ? this.dug(at.purpose, roll.tier, `${key}:dug:${n}`) : thing.key;
+      const kind = LootTables.unnamable.has(found) ? undefined : found, item = `${id}_carried${n}`;
       if (!kind) { continue; }
       if (Stones.kinds.has(kind)) {
         const g = Stones.drawn(`${key}:${n}`, kind);
@@ -44,6 +46,14 @@ export class DeepCarried {
       things.push(`${id}_coins`);
     }
     return things.length ? [...lines, ...this.dropped(at, things)] : lines;
+  }
+  // What diggers dug out of the place (DeepGroup.dug): one of its own finds of the roll's tier, the makers' valuables
+  // the likelier (as a room's treasure draws them, DeepPacing), by its own key; else what the roll drew.
+  static dug(purpose: DeepPurpose, tier: string, key: string): string {
+    const draw = new Draw(key), own = (purpose.valuables?.[tier] ?? []).map(v => v.id);
+    const finds = purpose.finds?.[tier] ?? [];
+    if (own.length && (!finds.length || draw.next() < 0.6)) { return draw.pick(own); }
+    return finds.length ? draw.pick(finds) : (own[0] ?? '');
   }
   static readonly said = 'What they had brought down with them lies where they fell.';
   // Set down where they fall, in whichever room they had moved into (data/generation/deep/carried.kyrt).

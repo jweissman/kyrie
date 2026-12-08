@@ -42,7 +42,20 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       lone mage or thief on the barrow gains nothing on its second and third trips (tazegoze 38, 39, 34 and 48, 49, 44:
       every band below reckoned mortal and gone round), nuvabefu's mage 50 → 17, pufopude's mage 65 → 66; and three
       lives whose purse grew past no ware's price (nuvabefu's map 131 → 220 and tazegoze's lost 122 → 192, the town
-      selling nothing between 120 and 250; nuvabefu's thief 71 → 87, nothing between 70 and 100)
+      selling nothing between 120 and 250; nuvabefu's thief 71 → 87, nothing between 70 and 100). 7 Dec, purse2-1214:
+      78% → 75% → 78%, the measure made sound and the barrow's diggers made to carry what they dig. The measure first
+      (OR-8016): its policy had sold the kit a life set out with (tazegoze's mage sold her staff, cloth and spellbook
+      after the first trip) and, not counting a companion's pack, bought eight torches where it wanted two; kept and
+      counted, the reading fell to 75 (the mages and thieves rose: nuvabefu's mage 40 → 124, thief 40 → 125, tazegoze's
+      thief 28 → 36; tazegoze's four warrior and monk lives fell, 84 → 80, their second trip's fight at the halls' stair
+      going badly by the dice, the company run back up and its steps spent). The 120–250 gap is the measure's: its
+      question names a hand, and the Company's old hand (TownReturn.fee, 200) is now read among the wares
+      (nuvabefu's map 128 → 205). The world: the barrow's gnolls come in "to dig at the dead", and carry what they dug,
+      the barrow's own finds of their tier (DeepGroup.dug, data/generation/deep/barrow.json), not comfrey and spikes:
+      +4 to +9 on the lives that beat them. Left at 25 of 32: tazegoze's wanderer, debt, order (84 → 84, 93 → 93,
+      84 → 82) and monk (71 → 78), the halls' stair a lottery for a first-level pair; tazegoze's mage 28 → 11 (a lone
+      mage of four hit points reckons every band mortal, and the camp's pack lay in a living band's lair until her
+      third trip); pufopude's mage 55 → 54; talirawe's lost 84 → 81
 
   @OR-7451 @P1 @requirement
   Scenario: A new life's purse is the wealth chart's, by standing and level
