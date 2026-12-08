@@ -897,7 +897,9 @@ Feature: Authoring forms and their lint
       teaches the same (kyr-corpus-anatomy-1201.md §5.1); the census's once-latch count (`bun
       scripts/kyr-corpus/census.ts idioms`) held as a ratchet that only falls | split from OR-6500 (record-1214, 8
       December): the form landed with Hollins' six latches, and 5 acts in data/ are written `once`
-    Status: open (8 Dec)
+    Status: open (8 Dec; receipts-1214: the first of the reference loop's, the weir origin's `lifted`, migrated to
+      `lift_trap … once` and `done(lift_trap)` and its relation deleted, test/weir-errand; the receipts are committed-action
+      receipts keyed by identity, OR-7634 closed)
     How: a codemod per idiom, as `at <place>` was (OR-2601), the reference loop's adventures first (the critical-path
       review of 8 December: each conversion deletes legacy machinery); the receipts it writes become committed-action
       records with OR-7634, the corpus unchanged
