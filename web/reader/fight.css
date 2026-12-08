@@ -383,6 +383,11 @@
 @media (max-width: 899px), (orientation: portrait) { .fight .sides > .field { display: contents; } }
 /* More of the field or the telling below than is in view: its foot fades (see Scrolled). */
 .fight .sides > :is(.field, .beat)[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
+/* The telling over the rows (OR-8024) says so too: more below, its foot fades; more above, its head; both, both. */
+.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
+.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }
+.fight .telling > .beat[data-above][data-more] {
+  mask-image: linear-gradient(180deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 @media (min-width: 900px) and (orientation: landscape) {
   /* The field is as wide as its cards, a column of them or two (two where either side has two or more), each card at
      most --card-w; the column beside it takes the rest, the telling from the field's edge and the hand's rows in the
@@ -607,6 +612,9 @@
   .fight > .slot > .telling > .telling-head { flex: none; }
   .fight > .slot > .telling > .beat { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .fight.reading > .slot > .telling { flex: 1 1 0; }
+  /* Its heading keeps its height, never squeezed out of its own room: shrunk to nothing, it had stood over the newest
+     lines (Fresh) as a long exchange filled the turn under it (the banshees' first round at 390 by 844). */
+  .fight:not(.reading) > .slot > .telling { flex-shrink: 0; }
   /* On a phone the telling is its newest lines (Fresh) under its heading; the log before them, a sliver of a line where
      the foes leave none, is the whole fight's, a touch away. */
   @media (max-width: 600px) { .fight:not(.reading) > .slot > .telling > .beat { display: none; } }
@@ -642,11 +650,15 @@
   .fight .turn .grind { max-height: 64px; overflow-y: auto; }
   /* In the field whose turn stands on the rows, its line at the region's foot (OR-8024: a 120 px gap under it), the
      fight's turn, where there is one, under it. */
-  :root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; }
+  :root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }
 }
 @media (max-width: 899px), (orientation: portrait) {
   .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 150px;
-    flex: none; align-content: flex-end; overflow-y: auto; overscroll-behavior: contain; }
+    flex: none; flex-flow: column nowrap; justify-content: flex-end; align-items: stretch; overflow: hidden; }
+  /* The newest lines scroll within the turn's fixed region, the newest at its foot (Scrolled.useEnd), what came before
+     them under a fade at its head, as the wide log fades: the rows under it never move. */
+  .fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }
 }
 @media (max-width: 600px) {
   .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }

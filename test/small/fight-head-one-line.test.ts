@@ -104,7 +104,7 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     expect(block).toMatch(/> \.turn \{ grid-column: 2; grid-row: 5;/);
     expect(block).toMatch(/> \.moves \{ grid-column: 2; grid-row: 6;/);
     // Whose turn at the foot of its region, on the rows.
-    expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; }');
+    expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }');
   });
   it('says who acts this round under the head, in the field too', () => {
     const combat = frame.combat!;

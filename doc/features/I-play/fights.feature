@@ -505,6 +505,14 @@ Feature: Fights that cost
       3's six page fixes; contact sheet of the fight walk (KYRIE_FIGHT_BLOWS=1, 1x1 and 2x3) at 1280x800 and 390x844,
       before and after
 
+  Scenario: keeps the heading's height, and scrolls Fresh within the turn's fixed region, faded at its head
+    Spec: test/small/fight-fresh-scrolls.test.ts
+    In: the newest lines in the turn's own room, never under the telling's heading
+    Test: keeps the heading's height, and scrolls Fresh within the turn's fixed region, faded at its head
+    Sources: the lead, 8 December (nothing floats over text: at 390 by 844 the telling's heading had stood over five
+      lines of Fresh after the banshees' first round); the fight walk's sheets measure every blow (FightFit), 1280x800
+      and 390x844, before and after
+
   @OR-7739 @P2 @direction
   Scenario: Asperity: tactics and terrain in a fight
     Wanted: "Combat unsatisfying, partly challengelessness and zero asperity": tactics and terrain that make a fight's

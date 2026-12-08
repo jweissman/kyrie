@@ -284,9 +284,11 @@ export class FightStage {
   static Fresh({ app }: { app: ReaderApp }) {
     const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours), latest = [...FightStage.fresh(lines)].map(i => lines[i]!);
-    const reckoning = FightStage.unacted(combat) ? combat.standing : undefined;
+    const reckoning = FightStage.unacted(combat) ? combat.standing : undefined, at = useRef(null);
+    // Within the turn's fixed region, at its newest, what came before under a fade at its head (fight.css).
+    Scrolled.useEnd(at, `${combat.exchanges.length}:${combat.outcome ?? ''}`);
     if (!latest.length && !combat.outcome && !reckoning) { return null; }
-    return <div className="fresh" aria-live="polite" data-region="fresh">
+    return <div className="fresh" aria-live="polite" data-region="fresh" ref={at}>
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
       {reckoning && <p className={`reckoning ${reckoning.danger}`}>{Typography.curl(reckoning.text.split(/(?<=\.) /)[0]!)}</p>}
       {latest.map((l, i) => <p key={`f${i}`} className="told latest">{Typography.curl(l.text)}</p>)}
