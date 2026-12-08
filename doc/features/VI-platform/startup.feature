@@ -461,9 +461,23 @@ Feature: Start-up and loading
       it begins 138 ms, the country's drawing and writing taken up 390, composed 1059: the country restored and
       copied about 115, the company's part installed about 340, the last kit and settling about 220, the joined check
       130; the first frame told 274); the target is under 1 s | split from OR-7774, 9 December (snap-1209)
-    Status: open (9 Dec, snap-1209)
-    How: the region's drawing kept on disk beside the country (WorldDrawings); the joined check of a restored country
-      only over what was installed since; the company's part installed without settling the whole projection twice
+    Status: open (8 Dec, kept-1214: where it stands by stage, start-stages --countries, three runs a side, p50, main
+      and the branch alternated at load 4.9-5.2: to the first frame 2411/2452 -> 1941/1929 ms). Done: the drawing kept
+      beside the country (asking where it begins 156-161 -> 6-7); its kits' placing kept beside it (RegionHeld, the
+      ledger made again in one pass: placed 249 -> 42-45); the country checked as it is kept, and who comes checked for
+      what it adds where it is set among the country's (the joined check 153-217 -> 24). Remains, against the review's
+      budget (2026-12-08-critical-path-review, Gate 3): the country's files written again for who comes 330 (budget
+      with the restore 125: RegionWriter.write 90, WorldStart.begun 80, spread 55); the country restored and copied
+      142; who comes installed 858-908 (budget 300: its modules loaded and compiled about 400, of it the shared rules
+      validated again at each install about 120, OR-5411; the newcomers' creatures made 80; the last install
+      projecting every actor again about 190, as the company's part adds remedies, and its rules settled about 100);
+      the first frame told 318-358 (budget 250). The projection's share is not cut by a remedy-only re-reading: a
+      country restored settled registers as projected the kits' actors, never projected before it was kept, so a
+      narrower re-reading leaves their facts unwritten (tried: 3,100 facts fewer); first the country's projection kept
+      as it stands at its keeping
+    How: the country's writings for who comes taken up whole beside it (RegionWriter, WorldStart, spread); the
+      shared rules validated once per content (OR-5411); the country's actors projected as it is kept, its projection's
+      inputs kept with it, so that the last install reads again only those a remedy helps
     When: M22-beta, Instruments
 
   @OR-7851 @P3 @requirement
