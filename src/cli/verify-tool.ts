@@ -86,7 +86,8 @@ export class VerifyTool {
         .map(t => `two adventures of one module id, ${t}`)];
     // And its own names against the canon's and each other (AU-35): a relation, measure or query shadowing the shared
     // rules' or the engine's, and a rule and an ending of one name, said here before lint says them.
-    const own = join(dir, adventure), canon = [...CanonicalNames.shadows(own), ...CanonicalNames.doubled(own)];
+    const canon = this.folders(root, adventure)
+      .flatMap(own => [...CanonicalNames.shadows(own), ...CanonicalNames.doubled(own)]);
     for (const c of clashes) { print(`  name: ${c}`); }
     for (const c of canon) { print(`  name: ${c}`); }
     print(`names: ${clashes.length ? `${clashes.length} given by another adventure too` : 'none shared'}${canon.length
@@ -199,14 +200,17 @@ export class VerifyTool {
   // and observations.
   // The adventure's folder, or where its campaign is named otherwise (the-book-of-faces: book-of-faces), the folders
   // of the adventures its campaign installs.
-  private static declared(root: string, adventure: string): Set<string> {
-    const dir = join(root, 'data/adventures', adventure), out = new Set<string>();
+  private static folders(root: string, adventure: string): string[] {
+    const dir = join(root, 'data/adventures', adventure);
     const campaign = join(root, 'data/campaigns', `${adventure}.campaign.json`);
-    const dirs = existsSync(dir) ? [dir] : existsSync(campaign)
+    return existsSync(dir) ? [dir] : existsSync(campaign)
       ? ((JSON.parse(readFileSync(campaign, 'utf8')) as { modules?: { bundle?: string }[] }).modules ?? [])
         .flatMap(m => /^\.\.\/adventures\/([^/]+)\//.exec(m.bundle ?? '')?.[1] ?? [])
         .map(id => join(root, 'data/adventures', id)).filter(d => existsSync(d)) : [];
-    for (const text of dirs.flatMap(d => SceneTexts.read(d, root))) {
+  }
+  private static declared(root: string, adventure: string): Set<string> {
+    const out = new Set<string>();
+    for (const text of this.folders(root, adventure).flatMap(d => SceneTexts.read(d, root))) {
       for (const m of text.matchAll(/^\s*(?:Place|Person|Topic|Action|Observe)\s+(\w+)/gm)) {
         out.add(m[1]!);
       }

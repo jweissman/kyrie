@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { PlayerView } from '../../src/presentation/player-view';
+import { SceneTexts } from '../../src/cli/scene-texts';
 import { Tiny } from '../support/tiny';
 
+// A topic as its adventure's module reads it: its folder's Kyr, and its scene scripts lowered (OR-7825).
+const read = new Map<string, string>();
 const topic = (path: string, id: string) => {
-  const source = readFileSync(path, 'utf8');
+  const dir = dirname(path);
+  if (!read.has(dir)) { read.set(dir, SceneTexts.read(dir, '.').join('\n')); }
+  const source = read.get(dir)!;
   const found = source.match(new RegExp(`  Topic ${id} with [\\s\\S]*?\\n  }`));
   if (!found) { throw new Error(`Missing ${id} in ${path}`); }
   return found[0];

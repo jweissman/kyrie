@@ -43,10 +43,14 @@ export class SceneHeads {
     this.checked(text, file, line);
     head.when.push(text.trim());
   }
+  // The conditions already read as Kyr predicates: an adventure says many alike (not benighted(party)).
+  private static readonly predicates = new Set<string>();
   static checked(text: string, file: string, line: number): string {
+    if (this.predicates.has(text)) { return text; }
     if (Grammars.kyr.match(text, 'Predicate').failed()) {
       throw new Error(`${file}:${line}: [${text}] is not a Kyr condition: ${Grammars.why(text, 'Predicate')}`);
     }
+    this.predicates.add(text);
     return text;
   }
   // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, and `id <name>` (what a choice is

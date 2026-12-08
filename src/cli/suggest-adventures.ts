@@ -58,8 +58,8 @@ export class SuggestAdventures {
   static world(): { at: string; rows: { id: string; label: string; value: number | null; ok: boolean }[] } | undefined {
     return existsSync(this.reading) ? JSON.parse(readFileSync(this.reading, 'utf8')) : undefined;
   }
-  static report(): string[] {
-    const shapes = this.shapes(), by = new Map(this.facets.map(f => [f, shapes.filter(s => s.genre === f)]));
+  static report(shapes = this.shapes()): string[] {
+    const by = new Map(this.facets.map(f => [f, shapes.filter(s => s.genre === f)]));
     const ranked = [...this.facets].sort((a, b) => by.get(a)!.length - by.get(b)!.length);
     const lines = [`${shapes.length} adventures, by the facet each holds most (read from its Kyr):`];
     for (const f of this.facets) {

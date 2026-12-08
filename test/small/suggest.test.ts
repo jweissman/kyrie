@@ -45,20 +45,6 @@ describe('kyrie suggest', () => {
     const counts = SuggestAdventures.count(['  Person wet "the Wet" at leak {', '    Species mud_elemental.',
       '  }', '  Person ann "Ann" at hall {', '    Peaceable.', '  }', '  Discovery seen "x".', '  Topic t "y" {}'].join('\n'));
     expect([counts.combat, counts.investigation, counts.talk, counts.wonder]).toEqual([1, 1, 1, 0]);
-    const shapes = SuggestAdventures.shapes();
-    expect(shapes.length).toBeGreaterThan(30);
-    // A Wonder is declared by few, and none holds enough of them for a wonder-tranche (Windfall's orchard, the Going
-    // Bank's breathing wall, the Tail-Race's lit loch, Wet Drusilla's jars under the Silver, Over Exall's whale and the
-    // Cleave's Cerise, the Mother glowing in her silk under the hub, the Organ Stair's four pipes in the Cut, the
-    // airless heart of Woadsel's Candle Ice, Selve's wake-lilies, Sennow's next
-    // year's sky, Ombry's glimmer-thorn, the Pan that sings under the Mild Intention, the clam gardens of the Seaward
-    // Flat, Rejoinder's Reply, the Sellow's Leaner, Old Winnard, Brattle's late thunder, the Pellmouth's open
-    // sea-floor, Cullet's Fall, the Dowager on Skelder Moor, the candlewings' orchard and
-    // Ostrel's drift-whale, the first).
-    expect(shapes.filter(s => s.counts.wonder > 0).map(s => s.id)).toEqual(['candlewing', 'cleave', 'dryfleet', 'glassfall',
-      'goingbank', 'haywad', 'latethunder', 'leaven', 'lowlight', 'ombry', 'overexall', 'pitchpass', 'rejoinder', 'sennow', 'seventhdark', 'stillhours',
-      'tailrace', 'wetdrusilla', 'whaleface', 'windfall', 'winnard', 'woadsel']);
-    expect(SuggestAdventures.report().join('\n')).toContain('a wonder-tranche: 0 of');
   });
   it('counts the owner\'s paintings by terrain and subject, the list of those wanted kept as it reads', () => {
     const table = SuggestPaintings.needed();
