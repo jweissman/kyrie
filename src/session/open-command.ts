@@ -1,3 +1,4 @@
+import type { ActionIdentity } from 'kyr-lang';
 // One command, from resolved to committed (MT-24, command-receipt.md's second step): the phases it went through, in
 // order, and the receipt written once at its end, or its being undone. The session runs it (PlaySession.perform):
 // resolved (the choice found offered), executed (the campaign carried it out), expanded (what came of it drawn: the
@@ -18,7 +19,11 @@ export type Phase = 'resolved' | 'executed' | 'expanded' | 'told' | 'settled' | 
 export type Spent = 'resolve' | 'execute' | 'expand' | 'narrate' | 'settle' | 'checkpoint' | 'project'
   | 'background';
 export type Timings = Record<Spent, number>;
-export interface Receipt { id: string; revision: number; outcome: 'success' | 'failure' | 'undone'; timings: Timings }
+// act: the act committed, by its one identity, as the campaign's event carried it out (CampaignEvent.act, OR-7968):
+// what a receipt is keyed by, whatever the command's words or the name its installation stores the act by.
+export interface Receipt {
+  id: string; revision: number; outcome: 'success' | 'failure' | 'undone'; timings: Timings; act?: ActionIdentity;
+}
 export class OpenCommand {
   // The phases each may follow: expanded only where something is drawn beyond (else told follows executed), and an aim
   // followed (follow:) is committed as it is resolved.
@@ -56,8 +61,8 @@ export class OpenCommand {
     this.phases.push(phase);
   }
   // Its receipt, once, as it ends: the revision its step moves the game to, and what came of it.
-  receipt(revision: number, outcome: Receipt['outcome']): Receipt {
+  receipt(revision: number, outcome: Receipt['outcome'], act?: ActionIdentity): Receipt {
     this.reach(outcome === 'undone' ? 'undone' : 'committed');
-    return { id: this.id, revision, outcome, timings: this.timings };
+    return { id: this.id, revision, outcome, timings: this.timings, ...act ? { act } : {} };
   }
 }

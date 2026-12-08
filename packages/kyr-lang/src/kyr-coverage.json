@@ -26,6 +26,7 @@
     "settles": {"tier": "lowered", "by": ["packages/kyr-lang/src/module-made.ts"], "note": "Rules settle: marked on each of the module's rules (WorldRule.settles), then dropped"},
     "stagings": {"tier": "host-only", "by": ["src/campaign/staged-situations.ts", "src/campaign/module-bundle.ts"]},
     "sites": {"tier": "tooling", "by": ["packages/kyr-lang/src/symbol-table.ts"]},
+    "bound": {"tier": "tooling", "by": ["packages/kyr-lang/src/action-identity.ts", "src/campaign/action-binding.ts"], "note": "its references to acts as it was made, bound or refused as it is loaded (OR-7968); installed and saved modules keep none"},
     "specs": {"tier": "tooling", "by": ["packages/kyr-lang/src/adventure-specs.ts", "src/cli/adventure-spec-lint.ts"], "note": "an adventure's own specs, played by test/adventures.test.ts (SpecPlay); nothing installs them"},
     "openings": {"tier": "tooling", "by": ["packages/kyr-lang/src/adventure-specs.ts", "src/cli/adventure-spec-lint.ts"], "note": "the openings an adventure's specs begin from (OR-5760), played by SpecPlay; nothing installs them"}
   },
@@ -41,6 +42,7 @@
     "press": {"tier": "projection", "by": ["src/ui/choice-grouping.ts", "src/presentation/choice-list.ts"]},
     "answers": {"tier": "lowered", "by": ["packages/kyr-lang/src/put-questions.ts", "packages/kyr-lang/src/transition.ts"], "note": "its act run through the transition IR on the host (HostTransitions' talk)"},
     "parameters": {"tier": "reference", "by": ["packages/kyr-lang/src/transition.ts"]},
+    "identity": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts", "src/campaign/campaign.ts"], "note": "an Action's or a Topic's one identity (OR-7968): what the reference's trace and the host's event and receipt record the act committed by"},
     "recalls": {"tier": "projection", "by": ["src/presentation/choice-ids.ts", "src/presentation/glance.ts"], "note": "the question a topic asked again asks once more, set by its copy (WorldConstructs.recall): known so by every client, never by its id's suffix"},
     "actor": {"tier": "host-only", "by": ["src/campaign/action-time.ts", "src/campaign/action-schemas.ts"]},
     "schema": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/operators.ts"]},

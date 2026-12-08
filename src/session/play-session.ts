@@ -346,7 +346,7 @@ export class PlaySession {
       this.attending.after(this.campaign, { command, event, ahead, fought: fights.length > 0 });
       if (voiced.length || words.unsaid.length) { event.voiced = voiced; }
       if (words.unsaid.length) { event.unsaid = words.unsaid; }
-      this.receipts.push(open.receipt(this.steps.length, event.result));
+      this.receipts.push(open.receipt(this.steps.length, event.result, event.act));
       // The act answered, which a hand's next command is weighed against (RepeatGuard); a journey's leg is none.
       if (id === undefined) { this.repeats.answered(command); }
       return event;

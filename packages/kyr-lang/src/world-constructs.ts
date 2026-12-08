@@ -394,6 +394,9 @@ export class WorldConstructs {
     if (!asked.test(name) || (says === undefined && !taught)) { return []; }
     return [{ ...structuredClone(action), ...says === undefined ? {} : { report: says },
       id: `${action.id}_again`, recalls: action.id, name: name.replace(asked, '$1 again $2 '),
+      // A topic of its own: its identity its own name's, in the installation of the one it asks again (OR-7968).
+      ...action.identity ? { identity: { installation: action.identity.installation,
+        declaration: `${action.identity.declaration}_again` } } : {},
       requires: { kind: 'and', left: WorldConstructs.taught(structuredClone(action.requires), action.success),
         right: { kind: 'call', name: `said_${action.id}`, args: [] } }, success: [], failure: [] }];
   }

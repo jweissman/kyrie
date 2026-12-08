@@ -46,9 +46,9 @@ export class SemanticRecords {
   // A module without its records, or where its names were declared: what a save keeps (they are read again from
   // source).
   static unwritten(module: Module): Module {
-    if (!module.semantic && !module.sites) { return module; }
+    if (!module.semantic && !module.sites && !module.bound) { return module; }
     const kept = { ...module };
-    delete kept.semantic; delete kept.sites;
+    delete kept.semantic; delete kept.sites; delete kept.bound;
     return kept;
   }
   // Each record of a module's file told the file it is written in.
