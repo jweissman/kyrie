@@ -3,7 +3,7 @@ import { deserialize, serialize } from 'node:v8';
 import { Deem } from 'deem';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
-import { KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from 'kyr-lang';
+import { type Cache, Caches, KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from 'kyr-lang';
 
 // What the process keeps of what it parsed holds each source once, where it is read, and never again as a key
 // (OR-1742: the parses' and the compiled modules' keys had been their texts, 8.6 million characters at an s0 start,
@@ -32,10 +32,10 @@ describe('the caches of what was parsed', () => {
     expect(key.length).toBeLessThan(120);
     const module = ModuleParser.parseWithin(context, text);
     expect(ParseCache.get(context, KeptParses.key(context, text), text.length)).toEqual(module);
-    const parsed = (ParseCache as unknown as Open).parsed as Map<string, unknown>;
+    const parsed = (ParseCache as unknown as Open).parsed as Cache<string, unknown>;
     expect([...parsed.keys()].some(k => k.includes('far_end'))).toBe(false);
-    const sizes = (ParseCache as unknown as Open).sizes as Map<string, number>;
-    expect(sizes.get(KeptParses.key(context, text))).toBe(text.length);
+    // Weighed by its text's length, as the caches' one budget holds it (OR-7971).
+    expect(parsed.stats().bytes).toBeGreaterThanOrEqual(Caches.parse(text.length));
   });
   // What a store that copies holds is not kept in the process again: read from it, each reader's is its own (OR-2280,
   // OR-2281: a world's compiled modules and parses had stayed in the heap beside the disk's, 40 MB of an s0 start).

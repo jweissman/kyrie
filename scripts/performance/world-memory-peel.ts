@@ -6,7 +6,7 @@ import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { ModuleCanon } from '../../src/campaign/module-canon';
 import { Agency } from '../../src/campaign/agency';
-import { DeclarationParses, KeptPredicates, KeptReading, ParseCache, TemplatedPredicates,
+import { Cache as Memo, DeclarationParses, KeptPredicates, KeptReading, ParseCache, TemplatedPredicates,
   type Module } from 'kyr-lang';
 import { WorldGrid } from '../../src/world/world-grid';
 import { WorldDrawings } from '../../src/world/world-drawings';
@@ -49,6 +49,7 @@ export class WorldMemoryPeel {
   static readonly parts = ['grounding', 'projection', 'log', 'observations', 'creatures', 'committed', 'current',
     'definition', 'compiled', 'vocabulary'];
   private static empty(value: unknown): unknown {
+    if (value instanceof Memo) { value.clear(); return value; }
     if (value instanceof WeakMap) { return new WeakMap(); }
     if (value instanceof Map) { return new Map(); }
     if (value && typeof value === 'object') { return new (value.constructor as new () => unknown)(); }

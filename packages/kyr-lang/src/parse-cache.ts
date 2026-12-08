@@ -1,5 +1,6 @@
 import type { Module } from './module';
 import type { VocabularyContext, ReadAmong } from './vocabulary';
+import { Caches } from './caches';
 
 // What has been parsed, kept: in the process, the last few dozen texts (the same shared rules come again and again),
 // and, where the process has a file system, on disk between processes (see ParseStore). Parsing is the costliest part
@@ -23,7 +24,13 @@ export interface ParseStorage {
   copies?: boolean;
 }
 export class ParseCache {
-  private static readonly parsed = new Map<string, ReadAmong<Module>[]>();
+  // Under the caches' budget (Caches), each text's parses weighed as a parse is held (Caches.parse), by the text's
+  // length (its key is its hash, which says nothing of it).
+  private static readonly parsed = Caches.make<string, { variants: ReadAmong<Module>[]; size: number }>({
+    name: 'parses', layer: 'kyr', scope: 'process', weigh: ParseCache.weight });
+  private static weight(this: void, _: string, kept: { variants: ReadAmong<Module>[]; size: number }): number {
+    return Caches.parse(kept.size) * kept.variants.length;
+  }
   // Where a process keeps what it parsed between runs, when its composition root gives one (see ParseStorage).
   static store?: ParseStorage;
   // Where what a parse cost is noted, when the process counts it: the runtime's Costs, which gives itself here as it
@@ -35,7 +42,7 @@ export class ParseCache {
   // Of the parses kept for a key, the one good among the kinds now, its reads noted (Vocabularies.kept).
   // size: the text's length, which the cache is kept by (a key is a text's hash: KeptParses.key).
   static get(context: VocabularyContext, key: string, size = key.length): Module | undefined {
-    const known = this.parsed.get(key), variants = known ?? this.variants(key), kept = context.kept(variants);
+    const known = this.parsed.get(key)?.variants, variants = known ?? this.variants(key), kept = context.kept(variants);
     if (kept) { this.costs?.note('parse kept', 0, { bytes: size }); }
     // Those from the store remembered even where none is good now, for the parse kept beside them (set); but not
     // those from a store that copies, which are the reader's own and read again from it: kept, they had been 12.5 MB
@@ -59,28 +66,18 @@ export class ParseCache {
     // Given a store that copies, its writing is the copy (made before the caller changes what it parsed), and the
     // readings it holds already are kept beside it.
     const variants = copies ? context.keep(this.variants(key), reading)
-      : context.keep(this.parsed.get(key), { value: structuredClone(reading.value), reads: reading.reads });
+      : context.keep(this.parsed.peek(key)?.variants, { value: structuredClone(reading.value), reads: reading.reads });
     if (!copies) { this.remember(key, variants, size); }
     const stored = performance.now();
     this.store?.set(key, variants as unknown as Module);
     this.costs?.note('parse clone', stored - cloned, { bytes });
     this.costs?.note('parse store', performance.now() - stored, { bytes });
   }
-  // Kept by how much text, not how many: a drawn country is some thirty texts of a megabyte and a half between them,
-  // and its world a hundred and fifty, so that a count of ninety-six had let the country's go while the rest of its
-  // world was read, and its start parsed the country again (3.5 s of a cold set-out's 7.3: OR-121). The most recently
-  // asked for are kept; a world and the next country beyond it fit.
-  // A process that starts many different worlds (a spec worker) keeps less (test/support/lean-caches).
-  static budget = 12 * 1024 * 1024;
-  private static held = 0;
-  // Each text's length, as it was remembered (its key is its hash, which says nothing of it).
-  private static readonly sizes = new Map<string, number>();
+  // Kept by how much they hold, not how many: a drawn country is some thirty texts of a megabyte and a half between
+  // them, and its world a hundred and fifty, so that a count of ninety-six had let the country's go while the rest of
+  // its world was read, and its start parsed the country again (3.5 s of a cold set-out's 7.3: OR-121). The most
+  // recently asked for are kept, under the caches' one budget (Caches.budget, which the host sets: OR-7971).
   private static remember(key: string, variants: ReadAmong<Module>[], size: number) {
-    if (this.parsed.delete(key)) { this.held -= this.sizes.get(key) ?? 0; }
-    this.parsed.set(key, variants); this.sizes.set(key, size); this.held += size;
-    for (const oldest of this.parsed.keys()) {
-      if (this.held <= this.budget || oldest === key) { break; }
-      this.parsed.delete(oldest); this.held -= this.sizes.get(oldest) ?? 0; this.sizes.delete(oldest);
-    }
+    this.parsed.set(key, { variants, size });
   }
 }

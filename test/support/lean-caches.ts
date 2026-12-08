@@ -1,4 +1,4 @@
-import { ParseCache } from 'kyr-lang';
+import { Caches } from 'kyr-lang';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { EngineHost } from '../../web/engine/engine-host';
 
@@ -7,10 +7,11 @@ import { EngineHost } from '../../web/engine/engine-host';
 // with the player's budgets, 12 MB of parsed text and 64 compiled modules, and at 691 MB with these, for 9% more time).
 // A spec that measures what the player's caches keep (a cold set-out's parses, test/cold-start) asks for the player's.
 export class LeanCaches {
-  static readonly player = { parsed: 12 * 1024 * 1024, compiled: 64 };
-  static readonly lean = { parsed: 4 * 1024 * 1024, compiled: 16 };
+  // parsed: the caches' one budget (Caches, OR-7971), in bytes as they hold them.
+  static readonly player = { parsed: Caches.player, compiled: 64 };
+  static readonly lean = { parsed: Caches.lean, compiled: 16 };
   static use(budgets: { parsed: number; compiled: number }): void {
-    ParseCache.budget = budgets.parsed; CompiledModules.keptMost = budgets.compiled;
+    Caches.budget = budgets.parsed; CompiledModules.keptMost = budgets.compiled;
   }
 }
 LeanCaches.use(LeanCaches.lean);
