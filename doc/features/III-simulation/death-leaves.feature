@@ -4,6 +4,12 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Death that leaves a body, belongings, debts, grief and loose ends
 
+  Scenario: The death page names the act the player pressed: a stand, not a wait
+    Spec: test/small/stand-witness.test.ts
+    In: a warned threat answered by standing
+    Test: fallen standing, the death page names the stand, not a wait
+    Sources: OR-8042 (cold play wanderer-1, 8 Dec)
+
   @OR-4009 @P3 @direction
   Scenario: A party's end continues as a relative
     Wanted: A party's end continues as a relative (the brother) in the same world, as it was, not a reload
