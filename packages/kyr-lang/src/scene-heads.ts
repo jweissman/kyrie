@@ -10,6 +10,8 @@ export interface Head { with?: string; at?: string; heard?: string; when: string
   // [once only]: a topic never put again, whatever it did (Kyr's `once only`, OR-7828).
   only?: boolean;
   after: string[]; aspect?: string; sense?: string; id?: string;
+  // [teaches <words>]: the fact an observation teaches (OR-8097: the hanging seen from the yard).
+  teaches?: string;
   // [if …] and [unless …]: conditions said as an author says them, read by the scene's condition phrases.
   said?: { text: string; not: boolean; line: number }[] }
 export class SceneHeads {
@@ -64,7 +66,7 @@ export class SceneHeads {
   static guards(guards: readonly string[], head: Head, file: string, line: number): Head {
     const out: Head = { ...head, when: [...head.when], after: [...head.after] };
     for (const g of guards) {
-      const m = /^(when|as|by|id|if|unless)\s+(.+)$/.exec(g.trim());
+      const m = /^(when|as|by|id|if|unless|teaches)\s+(.+)$/.exec(g.trim());
       if (g.trim() === 'once') { out.once = true; } else if (g.trim() === 'once only') { out.once = true; out.only = true; }
       else if (m?.[1] === 'when') { this.condition(m[2]!, out, file, line); }
       else if (m?.[1] === 'if' || m?.[1] === 'unless') {
@@ -72,6 +74,7 @@ export class SceneHeads {
       }
       else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
       else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
+      else if (m?.[1] === 'teaches') { out.teaches = SceneNames.ident(m[2]!); }
       else { throw new Error(`${file}:${line}: [${g}] is no guard: [when <Kyr>], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [id <name>]`); }
     }
     return out;

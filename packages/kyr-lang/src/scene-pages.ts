@@ -162,7 +162,8 @@ export class ScenePages {
       const id = h.id ?? `${at.page}${runs.length > 1 ? `_${i + 1}` : ''}`;
       at.origins[id] = { file: at.file, line: first.line };
       this.emit(at, first.line, `Observe ${id} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
-        + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}.`);
+        + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}`
+        + `${h.teaches ? ` teaches ${h.teaches}` : ''}.`);
     }
   }
   private static talk(page: ScenePage, head: Head, at: PageWhere): void {

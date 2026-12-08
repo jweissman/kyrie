@@ -27,8 +27,12 @@ export class SceneOptions {
   static nowhere(file: SceneFile): { page: string; line: number }[] {
     const flowing = file.pages.some(p => p.beats.some(b => 'link' in b && b.link));
     if (!flowing) { return []; }
-    return file.pages.filter(p => this.has(p) && !p.beats.some(b => 'link' in b && b.link && b.link !== 'again'))
+    // A page of beats alone (AS THE DAY GOES ON) offers nothing to lead from.
+    return file.pages.filter(p => this.choosing(p) && !p.beats.some(b => 'link' in b && b.link && b.link !== 'again'))
       .map(p => ({ page: p.id, line: p.line }));
+  }
+  private static choosing(page: ScenePage): boolean {
+    return page.beats.some(b => b.kind === 'option' && !/^when\s/.test(b.label));
   }
   static lower(page: ScenePage, within: PageWhere): void {
     const head = SceneHeads.read(page, within.front, within), id = SceneNames.ident(page.id);
@@ -36,7 +40,11 @@ export class SceneOptions {
     // Its prose before its first bullet, told where it holds.
     const first = page.beats.findIndex(b => b.kind === 'option');
     ScenePages.observes({ ...page, beats: page.beats.slice(0, first) }, head, at);
-    if (!head.at) { throw new Error(`${at.file}:${page.line}: ${page.id}: its choices are at no place (SCENE ${page.id} at <place>)`); }
+    // A page of beats alone may be at no place: they are played wherever the company is (AS THE DAY GOES ON).
+    const choices = this.options(page).some(o => !/^when\s/.test(o.option.label));
+    if (!head.at && choices) {
+      throw new Error(`${at.file}:${page.line}: ${page.id}: its choices are at no place (SCENE ${page.id} at <place>)`);
+    }
     for (const [i, { option, beats }] of this.options(page).entries()) {
       const trigger = /^when\s+(.+?):?$/.exec(option.label);
       if (trigger) { this.beat(trigger[1]!, option, beats, { head, at, n: i + 1 }); } else {
@@ -202,10 +210,14 @@ export class SceneOptions {
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };
     const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs].join(' and ');
     // Named by its first words, as a choice is by its label (Light in the hole, Captain! is light_in_the_hole_captain).
-    const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' '), at);
+    const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' ')
+      || `${at.page} ${condition}`.split(/\s+/).slice(0, 8).join(' '), at);
     at.origins[id] = { file: at.file, line: option.line };
-    ScenePages.emit(at, option.line, `Event ${id} at ${head.at} when ${when} ${JSON.stringify(told.text)}`
-      + `${by_ ? ` said by ${by_}` : ''}${r.teaches ? ` teaches ${r.teaches}` : ''} then { ${[...acts.statements, ...this.leads(link, at, 'party')].join(' ')} }`);
+    const then = [...acts.statements, ...this.leads(link, at, 'party')].join(' ');
+    // Words told, an Event (said by whoever speaks); none, a Rule of the world's (Morrow's side broken: he is beaten).
+    ScenePages.emit(at, option.line, told.text ? `Event ${id}${head.at ? ` at ${head.at}` : ''} when ${when} `
+      + `${JSON.stringify(told.text)}${by_ ? ` said by ${by_}` : ''}${r.teaches ? ` teaches ${r.teaches}` : ''} then { ${then} }`
+      : `Rule ${id} when ${when} { ${then} }`);
   }
   // What a run of lines tells as one passage: narration as written, each line said in quotes (who says it is the
   // row's speaker or the event's), and the acts in it.

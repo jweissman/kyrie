@@ -363,7 +363,8 @@ describe('the contested opening, the oubliette under the mill', () => {
 // And each way out says what it costs before it is taken.
 const whereAt = (j: Journey) => j.campaign.world.one('at', 'party') ?? '';
 const earns = new RegExp('^(attack|transfer_item|put_item|hold_here|light_item|oubliette__'
-  + '(wrench_out_the_rusted_bar_of_the_grate|slip_out|give_silver))\\b');
+  + '(wrench_out_the_rusted_bar_of_the_grate|slip_out_through_the_wheel_slot_to_the_ford|give_morrow_the_toll_silver))'
+  + '\\b');
 // Taken in turn until none is new, but for the waits past the first of each; whether a check was rolled, a fight
 // fought or the company moved, after each.
 const census = async (j: Journey, stays: RegExp): Promise<string[]> => {
