@@ -121,7 +121,8 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     const peoples = html.chapter(book.chapters.find(c => c.id === 'peoples')!);
     expect(peoples).toContain('<a href="callings.html#class-warrior"><img class="mark" '
       + 'src="../paintings/emblems/warrior.webp"');
-    expect(peoples).not.toMatch(/<a href="callings\.html#class-[a-z]+"><svg/);
+    // The mystic, one calling with the monk (the owner, 9 December), has no cell of the sheet: its line glyph.
+    expect(peoples).not.toMatch(/<a href="callings\.html#class-(?!mystic)[a-z]+"><svg/);
     // A people has no drawing: its line glyph by its name.
     expect(peoples).toMatch(/<h3><svg class="emblem"[^>]*><path[^>]*\/><\/svg>Human<\/h3>/);
   });

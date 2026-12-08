@@ -1549,6 +1549,7 @@
     "test/features/character/ancestry-cards.pin.test.ts": 4221,
     "test/features/character/aphrodite-and-winter.pin.test.ts": 3835,
     "test/features/character/calling-figure-mark.pin.test.ts": 2616,
+    "test/features/character/calling-emblems.pin.test.ts": 1264,
     "test/features/character/calling-figures.pin.test.ts": 1910,
     "test/features/character/calling-instrument.pin.test.ts": 1427,
     "test/features/character/calling-pages.pin.test.ts": 2232,

@@ -520,9 +520,23 @@ Feature: Character creation
 
   @OR-7939 @P2 @requirement
   Scenario: The mystic's emblem reworked
-    Wanted: The mystic's emblem still needs work; look through the corpus for a better one before commissioning | the
-      owner, 6 December
-    Status: open (7 Dec)
+    Spec: test/features/character/calling-emblems.pin.test.ts
+    In: Character › The callings' emblems
+    Test: gives each name its own cell of the owner's sheet: the monk the beads and lotus, the commoner the pack
+    Status: closed (9 Dec, glint-1214): the sheet follows the class portraits for ancestries (the owner, 9 December:
+      fighter, mage, priest; thief, bard, ranger; mystic, commoner, aristocrat), and its eighth cell, the commoner's
+      pack, staff and lantern, had been cut as the mystic's. The owner, the same day: "the mystic actually isn't in our
+      class list! ... the monk/mystic should maybe just be the same class"; the lead's call, one calling, the monk,
+      drawn by the seventh cell (beads and lotus). Both registries (making.json, emblems.json) name the cells so, the
+      eighth is commoner.webp (the cutter's --check holds it), and the mystic draws no emblem
+    When: M22-beta, Game
+
+  @OR-8121 @P3 @requirement
+  Scenario: The standings' cards draw their emblems
+    Wanted: The commoner's and the aristocrat's emblems (the callings' sheet, cells 8 and 9: commoner.webp, noble.webp)
+      drawn on the standing step's cards, as the calling step draws its own; the standing step is rows and its catalog
+      carries no art, so it is more than a line's wiring | the lead, 9 December
+    Status: open (9 Dec)
     When: M22-beta, Game
 
   Scenario: are executable, as the catalog generates them
