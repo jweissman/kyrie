@@ -69,5 +69,8 @@ describe('the intention lint', () => {
     expect(LintSource.at(quittance, 'quittance__slip_the_stair', 'Action')).toBe('data/adventures/quittance/arch.kyr:108: ');
     expect(LintSource.at(quittance, 'arcology__turn_ring', 'Action')).toBe('data/situations/arcology/halls.kyr:105: ');
     expect(LintSource.at('tiny', 'arcology__turn_ring', 'Action')).toBe('');
+    // A raised declaration at the script's line and column where its author wrote it (OR-7825).
+    expect(LintSource.at('data/campaigns/woadsel.campaign.json', 'woadsel__hester_grey', 'Topic'))
+      .toBe('data/adventures/woadsel/people.scene:13:1: ');
   });
 });
