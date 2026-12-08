@@ -49,6 +49,15 @@ export class Prologue {
   static title(campaign: Campaign, screen: Screen): string {
     return ContestedOpening.title(campaign) ?? campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.name ?? screen.title.split(' — ')[0]!;
   }
+  // What the wait while the world was drawn told over the dark (a stock opening's own first lines, StockOpenings.told,
+  // OR-8078): the lines here that say them, left out of the first place, which goes on after them; none where none
+  // is said here.
+  static dark(screen: Pick<Screen, 'observed'>, beats: readonly string[]): Opening | undefined {
+    const told = new Set(beats.map(b => this.plain(b)));
+    const apart = screen.observed.filter(o => told.has(this.plain(o.text))).map(o => o.id);
+    return apart.length ? { apart: new Set(apart) } : undefined;
+  }
+  private static plain(t: string): string { return Typography.curl(FictionalTime.prose(t)).trim(); }
   static of(campaign: Campaign, screen: Screen, title: string): { told: Told; opening: Opening } | undefined {
     const seen = new Map(screen.observed.map(o => [o.id, o.text]));
     // Why: the first of the origin's features where it begins, but the arrival (one over the hills may see the town's

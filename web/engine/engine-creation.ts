@@ -91,6 +91,11 @@ export class EngineCreation {
         ...at.terrain ? { terrain: at.terrain } : {} }],
       ...at.terrain ? { terrain: at.terrain } : {}, ...origin ? { origin } : {} };
   }
+  // What the country told over the dark while the world was drawn, where it told the stock opening's own first lines
+  // (Origins.told, OR-8078): the first place goes on after them (Prologue.dark).
+  told(): string[] {
+    return this.flow?.setting.origins?.find(o => o.opening?.dark)?.opening?.beats ?? [];
+  }
   // What a set-out begins: the life drawn whole (rolled) or as it stands, coming for the reason an address names
   // (a tester's, ?origin=) where the country holds it, as if chosen.
   setting(origin: string | undefined, rolled?: boolean): Starting {

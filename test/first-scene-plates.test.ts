@@ -6,6 +6,7 @@ import { ReaderOpening } from '../web/reader/reader-opening';
 import type { ReaderApp, AppState } from '../web/reader/reader-app';
 import { Shell } from '../web/reader/shell';
 import { LoadingPage } from '../web/reader/loading-page';
+import { Typography } from '../src/presentation/typography';
 
 // OR-8021 (the owner's play, 8 December: "I briefly got a flash of forest; but then everything flickered to black"):
 // from Set out now to the first scene, headless, the page drawing only what the engine says the life is in. A life of
@@ -56,6 +57,12 @@ describe('the way from Set out now to the first scene', () => {
       expect(frame.screen.place.id).toContain('oubliette');
       expect(frame.screen.dark).toBe(true);
       expect(frame.question?.opening).toBeUndefined();
+      // The first scene goes on after the lines the wait told over the dark, never saying them again (OR-8078): Morrow,
+      // Aled and noon once, on the wait; the scene's telling begins after them, with what Aled says next.
+      const said = JSON.stringify(frame.leaf), beats = page.state.setting?.origins?.[0]?.opening?.beats ?? [];
+      expect(beats.length).toBe(3);
+      expect(beats.filter(b => said.includes(Typography.curl(b).slice(0, 40)))).toEqual([]);
+      expect(said).toContain('Leave that one out of it');
       // From the press to the first scene, no painting raised: dark to the dark. And what is told while the world is
       // made is the life's own opening, the mill at the ford, its first lines over the dark (OR-8078), no other.
       const set = page.seen.findIndex(x => x.phase === 'loading');

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { Origins } from '../../src/world/origins';
 import { Scenarios } from '../../web/scenarios';
+import { Prologue } from '../../src/presentation/prologue';
 
 // The wait while the world is drawn is the life's own first page (OR-8078): a life set out into a stock opening had
 // waited on the plain setting-out page, since its origin's told pages were withheld (OR-8021). The opening's own first
@@ -23,5 +24,14 @@ describe('a stock opening\'s own first lines, told while the world is drawn', ()
     const o = await StockOpenings.load(Scenarios.source(), 'oubliette');
     expect(StockOpenings.told({ ...o, manifest: { ...o.manifest, told: ['dark_nowhere'] } })).toBeUndefined();
     expect(StockOpenings.told({ ...o, manifest: { ...o.manifest, told: undefined } })).toBeUndefined();
+  });
+  // The first place goes on after them (Prologue.dark): the lines here that say what the wait told are left out of
+  // it, by their ids; where the wait told nothing (the adit, an origin's opening), nothing is.
+  it('leaves what the wait told out of the first place, and nothing where it told nothing', async () => {
+    const o = await StockOpenings.load(Scenarios.source(), 'oubliette'), told = StockOpenings.told(o)!;
+    const observed = [{ id: 'oubliette__dark_morrow', text: told.beats[0]! }, { id: 'oubliette__dark_aled', text: told.beats[1]! },
+      { id: 'oubliette__dark_why', text: 'Aled, hoarse: \'Leave that one out of it, Morrow!\'' }];
+    expect([...Prologue.dark({ observed } as never, told.beats)?.apart ?? []]).toEqual(['oubliette__dark_morrow', 'oubliette__dark_aled']);
+    expect(Prologue.dark({ observed } as never, [])).toBeUndefined();
   });
 });

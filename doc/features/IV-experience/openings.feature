@@ -536,7 +536,7 @@ Feature: Openings
       oubliette's dark_morrow, dark_aled, dark_noon), read from its own source (StockOpenings.told); the country gives
       them in every reason for coming's place, under the opening's title, dark (EngineForesight.drawn, Origins.told);
       the setting-out page draws them over the dark with no painting raised (LoadingPage.opening), and the first scene
-      goes on from the same words in the dark. test/first-scene-plates holds the way from Set out now: no plate, only
+      goes on after them in the dark, never saying them again (Prologue.dark leaves the lines the wait told out of it). test/first-scene-plates holds the way from Set out now: no plate, only
       the mill at the ford told; contact sheets at 1280 and 390 looked at
     When: M22-beta, Game
 
