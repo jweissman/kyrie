@@ -75,6 +75,11 @@ Feature: Wayfinding and bearings
       hex
     When: M22-beta, feature map
 
+  Scenario: No act the menu offers leaves the hex while the map is shut, on every resting page of the census walks (OR-652)
+    Spec: test/one-menu-census.test.ts
+    In: every resting page of the census walks
+    Test: offers no act that leaves the hex while the map is shut, on every walk
+
   @OR-679 @P2 @requirement
   Scenario: Several hexes crossed without the map (the owner's playtest, 25 November
     Wanted: Several hexes crossed without the map (the owner's playtest, 25 November: "I'm pretty sure I was able to
