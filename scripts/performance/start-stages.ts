@@ -26,8 +26,10 @@ import { TerminalAhead } from '../../src/cli/terminal-ahead';
 export type Stages = Record<string, number>;
 export class StartStages {
   // Costs' stages read within the start (each includes those within it: an install its parses).
-  static readonly tallied = ['install', 'compiled kept', 'parse', 'parse kept', 'creature', 'region', 'bind', 'kits', 'world', 'campaign', 'session',
-    'screen', 'leaf', 'menu', 'observe', 'rows'] as const;
+  // Into a country kept (OR-7850): its drawing taken, its kits placed, the country taken up, who comes installed, the
+  // facts settled and the joined whole checked.
+  static readonly tallied = ['install', 'compiled kept', 'parse', 'parse kept', 'creature', 'region', 'bind', 'kits',
+    'world', 'drawing', 'placed', 'country', 'company', 'settle', 'joined', 'campaign', 'session', 'screen', 'leaf', 'menu', 'observe', 'rows'] as const;
   // One start, its stages in ms.
   static async once(countries?: string, as?: string): Promise<Stages> {
     if (countries) { PlayTool.countries = new CountryCache(StartSnapshotFiles.open(process.cwd(), countries)); }

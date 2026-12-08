@@ -27,6 +27,11 @@ export type Stage =
   // share is what it is less the campaign's. And the frame's menu tree worked out (MenuTree, once for each screen and
   // glance a client frames: OR-2060).
   | 'campaign' | 'session' | 'screen' | 'leaf' | 'menu'
+  // A start into a country kept (OR-7850), by its parts: the country drawn (WorldDrawings), its kits placed against
+  // its files (RegionHeld), the country taken up (read, restored and copied: CountryCache.take), who comes installed
+  // into it (the company's part, the start's modules, the kits), everyone's facts settled once the last is in, and the
+  // joined whole checked.
+  | 'drawing' | 'placed' | 'country' | 'company' | 'settle' | 'joined'
   // Within a turn: what the company perceives worked out (PlayerView.observe, not taken from what it kept), the glance
   // (within the leaf), the ways set out on (Itineraries.shown, within the screen), and a command done (the engine's own
   // act, a fight's waits on its controller within it); and what the player may do worked out (Campaign.offered, timed

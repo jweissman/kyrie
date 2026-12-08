@@ -5,6 +5,7 @@ import { PlaceNames } from './place-names';
 import { Provinces } from './provinces';
 import { RegionWriter, type Region } from './region-writer';
 import { StrategicAtlas } from './strategic-atlas';
+import { Costs } from '../costs';
 import { WorldAssembler, type Entry, type Placement, type WorldReport } from './world-assembler';
 
 // A country's drawing (its land, peoples and names, the scenarios it holds and where each is placed) is the same for
@@ -33,7 +34,7 @@ export class WorldDrawings {
     this.kept.set(base, kept);
     let drawing = kept.get(key);
     if (!drawing) {
-      drawing = this.draw(seed, base, ask);
+      drawing = Costs.timed('drawing', () => this.draw(seed, base, ask));
       kept.set(key, drawing);
       // One that failed is not kept: asked again, it is drawn again (and fails again, saying why).
       drawing.catch(() => { if (kept.get(key) === drawing) { kept.delete(key); } });
