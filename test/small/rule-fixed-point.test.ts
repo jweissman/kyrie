@@ -86,3 +86,35 @@ describe('a watch\'s rules, to a fixed point', () => {
     expect(t.journey.measure('food', 'party')).toBe(0);
   });
 });
+
+// A module's turn does not depend on how its declarations are split across files (OR-8052): `Rules settle.` is the
+// module's, said in any of its files, and the rules of every file come to rest whichever file is named first. Read
+// as the saying file's alone, a script lowered beside its companion Kyr (which says it) could never settle.
+describe('a module of two files, in either order', () => {
+  const setup = `Place yard "the yard" is room. Company party "You" of 1 at yard.
+      Relation rung(group). Relation answered(group). Measure peals(group).
+      Action wait(actor: group) "Wait a while" { Time 1. }
+      Goal false.`;
+  const answers = 'Rule b when rung(party) and not answered(party) { Assert answered(party). }';
+  const rings = 'Rule a when not rung(party) { Assert rung(party). Increase peals(party) by 1. }';
+  // What holds as the game begins (its rules fired once, before anyone acts: OR-7975), and after a watch.
+  const played = async (files: string[]) => {
+    const t = await Tiny.start(files, { horizon: [] });
+    const held = () => [t.journey.holds('rung', 'party'), t.journey.holds('answered', 'party'),
+      t.journey.measure('peals', 'party')];
+    const begun = held();
+    await t.play('Wait a while');
+    return { begun, after: held() };
+  };
+  it('plays the same turn either way where the module settles, said in a file without rules', async () => {
+    const [one, other] = [await played([`Rules settle. ${setup}`, answers, rings]),
+      await played([`Rules settle. ${setup}`, rings, answers])];
+    expect(one).toEqual({ begun: [true, true, 1], after: [true, true, 1] });
+    expect(other).toEqual(one);
+  });
+  it('keeps each file\'s order where the module does not settle: the later file\'s rule is read after', async () => {
+    const [late, soon] = [await played([setup, answers, rings]), await played([setup, rings, answers])];
+    expect([late.begun, soon.begun]).toEqual([[true, false, 1], [true, true, 1]]);
+    expect(late.after).toEqual(soon.after);
+  });
+});

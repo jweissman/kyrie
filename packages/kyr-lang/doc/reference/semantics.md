@@ -61,6 +61,12 @@ before anyone acts, as a watch fires them, so that what they make true holds fro
 nothing. One that says something waits for the first watch, where the company hears it and the runtime answers it (a
 warning, a foe falling on the company), until an opening can tell it (OR-8030).
 
+A module of several files is read as its files' declarations one after another, in the order its manifest names
+them. In a watch, a rule that reads what a rule written after it writes waits for the next watch, so the order of its
+files can decide a turn (OR-8052). A module that says `Rules settle.` does not wait: its rules come to rest in the
+watch, whatever their order. `Rules settle.` is the module's, written in any of its files, and every rule of every
+file settles, a scene script's rules among them (a script cannot say it; its companion Kyr can).
+
 ## A query and the goal
 
 A `Query` is a condition named, asked with its arguments (`bright(hall)`, `light(p) >= 2`). The `Goal` is a condition.
