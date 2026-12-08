@@ -234,9 +234,10 @@ jobs:
       # tonight's readings and what the tree holds, a line each, dated and whence, written to doc/architecture/health.md
       # and health.json, which `scripts/support health` prints without computing anything, and STATUS.md's head from
       # them (scripts/health/status-block.ts). A gate that gave no reading tonight keeps its last line, which ages into
-      # "not measured since". On main's nights the four files (with exit.md, above) are committed to main alone, so
-      # that all four say one revision: a push by the run's token starts no workflow (and the message says [skip ci]
-      # besides), and one refused because main moved is rebased and tried again.
+      # "not measured since". On main's nights the three files are committed to main alone, so that all three say one
+      # revision: a push by the run's token starts no workflow (and the message says [skip ci] besides), and one
+      # refused because main moved is rebased and tried again. exit.md (above) is generated and ignored (86d6b06fd):
+      # adding it by name failed the step, and no page was committed after 4 December (OR-8106).
       - name: The health page
         id: page
         if: ${{ !cancelled() }}
@@ -246,8 +247,7 @@ jobs:
         if: ${{ !cancelled() && steps.page.outcome == 'success' && github.ref == 'refs/heads/main' }}
         continue-on-error: true
         run: |
-          git add doc/architecture/health.md doc/architecture/health.json doc/STATUS.md \
-            doc/architecture/mission-22/beta/exit.md
+          git add doc/architecture/health.md doc/architecture/health.json doc/STATUS.md
           if git diff --cached --quiet; then echo "the page is unchanged"; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m "Health page from nightly run ${{ github.run_id }} [skip ci]"
