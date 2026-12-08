@@ -112,14 +112,14 @@ export class QuantityCaution {
   // home from every fight below at three fifths with Cure Light Wounds unspent (s0's third: Thea at 13 of 22).
   // Without a cure ready, what it carries to bind a hurt with (QuantityStaging.dose, OR-1920: s0's company, without a
   // healer, had come home from the first fight below on three expeditions running).
-  static tend(s: PlaySession): string | undefined {
+  static tend(s: PlaySession, spells = false): string | undefined {
     const c = s.campaign, worst = c.readout.creatures.filter(k => c.readout.partyIds.includes(k.id) && k.state.hp > 0)
       .sort((a, b) => a.state.hp / a.base.maxHp - b.state.hp / b.base.maxHp)[0];
     const member = worst && worst.id.replace(/^(region|origin)__/, '');
     if (!member) { return undefined; }
     const ids = Journey.of(s).choices().map(x => x.command);
-    return ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`))
-      ?? QuantityStaging.dose(ids, member);
+    const cure = ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`));
+    return spells ? cure : cure ?? QuantityStaging.dose(ids, member);
   }
   // Tended until no one is below three fifths, or there is nothing more to tend with: whether it is mended.
   static async mend(s: PlaySession, act: (id?: string) => Promise<unknown>): Promise<boolean> {
@@ -127,6 +127,16 @@ export class QuantityCaution {
       if (!await act(tend)) { break; }
     }
     return this.whole(s, 0.6);
+  }
+  // Below three quarters, a company that turns home at the next way where something is heard (ahead) first spends
+  // the cure its healer has ready, on whoever is worst hurt, until no one is below three quarters: never a dose it
+  // carries, which is kept for a worse hurt. (OR-7390: tazegoze's company, the Company's old hand among it, met the
+  // newcomers at the barrow's mouth on its seventh trip, she came out of it at 16 of 23 with her cures unspent, and
+  // the trip ended there; a careful player with a cleric mends that and goes on.)
+  static async freshen(s: PlaySession, act: (id?: string) => Promise<unknown>): Promise<void> {
+    for (let tend = this.tend(s, true), n = 0; tend && !this.whole(s) && n < 4; tend = this.tend(s, true), n++) {
+      if (!await act(tend)) { break; }
+    }
   }
   // Whoever of the company stands now, by id.
   static standing(s: PlaySession): Set<string> {
