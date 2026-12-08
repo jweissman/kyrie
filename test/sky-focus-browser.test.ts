@@ -55,6 +55,19 @@ class Sky {
   static async hit(page: Page, id: string): Promise<Box> {
     return (await page.locator(`.obs-sign[data-sign="${id}"] .obs-hit`).boundingBox())!;
   }
+  // The middle of what is drawn of a sign, on the screen: its stars' middle across, and from its highest star to the
+  // foot of its name beneath (Observatory.centred, the owner's play of 5 December: a sign drawn up is centred on its
+  // stars and name, not on its field's middle, which its hit circle keeps and a figure low or to one side leaves off).
+  static drawn(page: Page, id: string): Promise<[number, number]> {
+    return page.evaluate(i => {
+      const sign = document.querySelector(`.obs-sign[data-sign="${i}"]`)!, name = sign.querySelector('.obs-name')!;
+      const at = [...sign.querySelectorAll('.obs-core')].map(e => e.getBoundingClientRect())
+        .map(r => [r.x + r.width / 2, r.y + r.height / 2] as const);
+      const xs = at.map(p => p[0]), ys = at.map(p => p[1]);
+      const foot = Math.max(name.getBoundingClientRect().bottom, ...ys);
+      return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + foot) / 2] as [number, number];
+    }, id);
+  }
   // Where the page says a sign drawn up stands: its middle and its field's size, in the window's pixels.
   static async anchor(page: Page) {
     const a = await page.getAttribute('.observatory', 'data-anchor');
@@ -87,11 +100,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky holds its focus, where it s
     const out = frames.filter(f => !Sky.inside(f.box, 1280, 800));
     expect([id, out.length, out[0] && JSON.stringify(out[0])]).toEqual([id, 0, undefined]);
     // At rest at its anchor, the open sky beside the rows: in the window, clear of the rows and the question.
-    const box = await Sky.hit(page, id), anchor = await Sky.anchor(page);
+    const box = await Sky.hit(page, id), anchor = await Sky.anchor(page), [dx, dy] = await Sky.drawn(page, id);
     expect(anchor).toBeDefined();
     const [ax, ay] = anchor!;
-    expect([Math.abs(box.x + box.width / 2 - ax) <= 4, Math.abs(box.y + box.height / 2 - ay) <= 4])
-      .toEqual([true, true]);
+    expect([Math.abs(dx - ax) <= 4, Math.abs(dy - ay) <= 4]).toEqual([true, true]);
     const col = (await page.locator('.composed-col').boundingBox())!, ask = (await page.locator('h1.ask').boundingBox())!;
     expect([box.x + box.width <= col.x, box.y >= ask.y + ask.height, box.width > 200]).toEqual([true, true, true]);
     // The hand goes to the sky to look at it; minutes pass, as far as the page is concerned.
@@ -133,9 +145,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky holds its focus, where it s
     // The window resized while it is drawn up: it goes on to where it now stands, and stays drawn up.
     await page.setViewportSize({ width: 1100, height: 720 });
     await page.waitForTimeout(SkyDrift.ms + 600);
-    const box = await Sky.hit(page, c.id), [ax, ay] = (await Sky.anchor(page))!;
-    expect([await Sky.zoom(page), Sky.inside(box, 1100, 720), Math.abs(box.x + box.width / 2 - ax) <= 4,
-      Math.abs(box.y + box.height / 2 - ay) <= 4]).toEqual([c.id, true, true, true]);
+    const box = await Sky.hit(page, c.id), [ax, ay] = (await Sky.anchor(page))!, [dx, dy] = await Sky.drawn(page, c.id);
+    expect([await Sky.zoom(page), Sky.inside(box, 1100, 720), Math.abs(dx - ax) <= 4, Math.abs(dy - ay) <= 4])
+      .toEqual([c.id, true, true, true]);
     // The hand off every row, a while: it holds.
     await page.mouse.move(40, 700, { steps: 4 });
     await page.waitForTimeout(3600);

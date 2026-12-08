@@ -122,6 +122,22 @@ describe('Interface › The sky floats', () => {
     // From the wheel (not drawn up) the straight path, as before.
     expect(SkyLens.path(SkyLens.whole, c1, .5, a)).toEqual(SkyLens.between(SkyLens.whole, c1, .5));
   });
+  it('stands what is drawn of a sign at its anchor, not its field\'s middle', () => {
+    // OR-7978: since the owner's play of 5 December a sign drawn up is centred on its stars and its name beneath them;
+    // its field's middle, which its hit circle keeps, stands off the anchor by as much as a tenth of the field.
+    const a = [800, 500] as const, k = 4.92, f = Observatory.field;
+    const off = Creation.catalog().signs.map(sign => {
+      const s = Observatory.centred(sign, 0), c = SkyLens.at(s, a, k), [mx, my] = Observatory.middle(0);
+      const xs = sign.stars.map(t => mx + ((t[0] ?? .5) - .5) * f);
+      const ys = sign.stars.map(t => my + ((t[1] ?? .5) - .5) * f);
+      const foot = Math.max(...ys, my + Observatory.foot(sign) * f + Observatory.named);
+      const drawn = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + foot) / 2];
+      return [Math.hypot(c.k * drawn[0]! + c.x - a[0], c.k * drawn[1]! + c.y - a[1]),
+        Math.hypot(c.k * mx + c.x - a[0], c.k * my + c.y - a[1]) / k];
+    });
+    expect(off.every(([d]) => d! < 1e-6)).toBe(true);
+    expect(Math.max(...off.map(([, m]) => m!))).toBeGreaterThan(f / 20);
+  });
   it('lays each depth of the sky as a strip drawn once, drawn again only past its margin', () => {
     // The owner's play, 5 December ("cheap/laggy"): the stars had been drawn afresh at every frame of a turn.
     const scale = NightSky.frame(1280, 800, 1).scale;

@@ -186,6 +186,11 @@ Feature: Character creation
     In: Interface › The sky floats
     Test: cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
 
+  Scenario: stands what is drawn of a sign at its anchor, not its field's middle
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: stands what is drawn of a sign at its anchor, not its field's middle
+
   @OR-1211 @P1 @requirement
   Scenario: One path to a protagonist (the owner, 26 November
     Wanted: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate a
