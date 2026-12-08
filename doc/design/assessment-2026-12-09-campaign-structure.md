@@ -81,3 +81,131 @@ at the prince's scale, and Cosmopolite as the proof that the substrate is the pr
 
 **Held, not commissioned:** nothing here enters beta's sprints until the owner says so. The three small thoughts are
 held as directions in sprint-2026-12-10.md.
+
+---
+
+# Addendum: the owner's clarifications, and the four open questions (9 December, night)
+
+*The owner's reply (asks/2026-12-09-campaign-structure-2.md): continue beta's gates first; distinguish the place tree's
+relations; standing commitments as the most important investment; speculative execution isolated against every leak;
+four open questions; minimal Studio and a TV experiment brought forward; a creative demonstration for each investment;
+the ninety days a dependency hypothesis, not a delivery commitment.*
+
+## The place tree is containment, and only containment
+
+The tree answers one question: *what is this inside?* Every other relation stays its own, and the tree must not quietly
+stand in for any of them:
+
+| Relation | What it answers | Where it lives today |
+|---|---|---|
+| containment | inside what? (settlement › house › study › cabinet › manuscript; body › belt › pouch) | `within` (places), `inside` (things), one level deep for things (OR-8132) |
+| adjacency | what touches what, regardless of passing (the far bank, the wall between rooms) | implicit in passages |
+| traversability | where can one go from here, and at what cost: a door, a secret passage, a portal, a climb, a refusal | `Passage`, shut states, refusals, Crossing.bound |
+| perceptibility | what can be seen, heard or known from here (across the river, through the grate) | `noticed`, `perceives`, Observe … as sound, `sees` (OR-8041) |
+| ownership | whose is it | `owns`, `ownedItem`, `forSale` |
+| authority | who may decide about it (the mill is Morrow's while he holds it) | `holds`, `keptBy`, lairs, standing |
+| reachability | what a given character knows how to reach, now | KnownWays (the known-ways projector), Itineraries |
+
+The navigation and focus inconsistencies the owner keeps meeting are mostly places where one relation was used for
+another: a hub with 27 ways (containment used as traversal: everything in the town "on the green"), a shop's door
+straight onto the green, the item focus page drawing its own controls (focus treated as a separate surface instead of a
+node of the tree), the hidden map's ways (reachability confused with traversability, OR-7610). The first demonstration
+(below) is the place tree used only for containment, with traversal, perception and reachability read beside it.
+
+## Standing commitments: their states, and five distinctions
+
+A commitment is *something presently undertaken toward a possible future*. Its life: proposed → undertaken → advancing
+⇄ resisted → (redirected) → fulfilled | abandoned | failed, with interrupted as a pause in any active state. Time gives
+it opportunities, never progress: a step advances only when its circumstances, capabilities and resources allow and its
+policy chooses to take it.
+
+| Distinction | Means | In the model |
+|---|---|---|
+| intention | what is wanted, and toward what | the commitment's aim (a world condition) |
+| motivation | why: a need, a loyalty, an order, a grudge | its grounds (facts it was taken up on; dropped if they fall) |
+| authority | who may set it, change it, or call it off | a relation of the one who holds it to the one who set it (the retainer's lord) |
+| knowledge | what the holder believes about the way there | read through the holder's own knowledge (`knows`, `believes`), never the world's truth |
+| execution | the acts actually taken | ordinary acts, committed with receipts, under the same rules as the player's |
+
+Begin with a foe's intention (it hunts what it has detected, and the company can see the signs and get out of its way)
+and a retainer's standing order (fetch the healer at dawn; hold the door). Then test the same machinery, unchanged,
+against a commission, a journey, a construction, an institution's recruitment, and a campaign.
+
+## Speculative execution: every way a branch could leak
+
+A branch must not reach the authoritative world through:
+
+- **randomness**: draws keyed by stable identity are reproducible, but a branch must key its draws apart (the branch's
+  own id in the key) so it neither predicts nor consumes the real draw;
+- **persistent identities**: ids minted in a branch (a new item, a new receipt) never enter the real world's namespace;
+- **caches**: the cache registry (OR-7971) scopes every entry to a world revision; a branch's revisions are its own;
+- **history**: the log, receipts and narration of a branch are discarded with it;
+- **external effects**: the parse store, telemetry, the page, the audio. None is called from a branch.
+
+The benchmark compares four approaches on a representative fight and a ten-turn town walk: structural fork
+(`Campaign.fork` today), copy-on-write facts (the delta evaluator), replay from a snapshot, and an undo journal. The
+measures are time to branch, cost per step and memory. The decision-policy interface keeps apart what the actor
+knows (its knowledge), what it may decide (its authority), how it values an outcome (its evaluation), and what actually
+happens (the authoritative resolution, which no policy can see ahead of time except in a branch).
+
+## The four open questions
+
+1. **Knowledge and inference.** More exists than the assessment said. data/rules/belief.kyr holds claims as things
+   people believe with a conviction; facts that refute a claim; reasons that shake a belief; arguing that sways or is
+   scorned; testimony passed on between people (`heardOf`, `passesTo`, overhearing). Evidence and connecting clues have
+   capabilities (evidence, connecting-clues, history-evidence, myth-and-fact). What's missing is the **claim as a
+   first-class record**: who said what, to whom, when, on what grounds. That would allow conflicting interpretations
+   and evidence groups ("these three things together point to the miller") to be authored as data, and inferences
+   that unlock acts, the way OR-8097's glossary makes conditions words. Standing commitments carry this too: an
+   investigation is a commitment whose steps are evidence gathered.
+2. **Constrained realization.** Compactification's topological placement, Deem tables, the region writer and quarters
+   realize authored needs procedurally today, but each constraint is hand-written in code. The investment is a small
+   constraint vocabulary over the place tree and its relations ("near water", "within a day of the town", "hidden from
+   the road", "below the hill"), satisfied at assembly by search. Necessities are constraints, particulars are what the
+   search picks, contingencies are the simulation. This is OR-8125's first real test.
+3. **Dramaturgy.** A typed trace is the material of a script, not a script. Drama needs three things the trace doesn't
+   supply. *Selection*: which events become scenes (stakes, a change of relationship, a reversal). *Staging*: who is
+   present and what each wants then. *Voice*: lines that express wanting, in each character's register. Standing
+   commitments supply the wanting (characters with intentions, motivations and knowledge say what they want). The
+   dialect supplies the voice and the authored exchanges. The teleplay-backwards commission supplies the target. The
+   editorial test (strip the narration, read the dialogue alone) is the measure, and TV is where it is watched.
+4. **Language expressivity: the marginal cost.** Each investment turns a class of feature from native code into data:
+   - a new activity becomes a commitment template;
+   - a new institution becomes a group with commitments;
+   - a new check or reward becomes a bracket item and a typed consequence;
+   - a new place becomes a node with its relations;
+   - a new exchange becomes script lines.
+
+   The measure: lines of authored source and lines of native code per new feature, read for each demonstration below,
+   and the native share falling.
+
+## A creative demonstration for each investment
+
+| Investment | Demonstration | Evidence |
+|---|---|---|
+| The place tree | From the settlement, into the scholar's house, the study, the cabinet, a manuscript read: one tree, every step coherent, back out by the same tree | a headless walk and a contact sheet of each step |
+| Standing commitments: a foe | A wolf pack that has scented the company hunts it across the old woods; the company sees the signs and can avoid, prepare or turn | an autoplay trace and a page walk |
+| Standing commitments: a retainer | A hired hand at the safehouse fetches the healer at dawn on a standing order, while the company is in the deep | the trace, and the world on return |
+| Standing commitments: an institution | The charcoal-burners' guild recruits, quarrels and builds a kiln while the protagonist is away a week | the world before and after, and what the protagonist hears |
+| Speculative execution | A tactical evaluation of a fight's next act by branching, the authoritative world byte-identical after | a spec comparing world digests before and after |
+| Minimal Studio | From a scene on the page: open its source line, add a question to a person, save, replay to the same point and ask it | a recorded loop under a minute |
+| TV / Radio | An autonomous oubliette-and-first-town adventure watched as an illustrated serial, its dialogue alone conveying what happens | the dialogue-only script, the editorial test |
+
+## Studio and TV, brought forward
+
+- **Minimal Studio, slice 1** (OR-8136): on the page in a dev mode, each line and row carries its source (bound identity
+  already carries file and line, OR-7968). "Open source" opens that line in the editor. On save, the module is
+  re-lowered (the lowering cache, OR-8072), linted, and the session replays its commands to the same point (traces
+  replay by semantic id). It uses the ordinary languages and corpus, with no separate model of the world.
+- **TV / Radio, slice 1** (OR-8137): an autoplay life through the oubliette and the first town, rendered as a page that
+  plays its typed trace as an illustrated serial: paintings, portraits, the speakers' lines, the consequences (OR-8131),
+  the browser's own speech synthesis to begin. Its raw trace and dialogue-only script are kept beside it. It proceeds now
+  on existing autoplay and typed narration, and it is meant to show the deficiencies, not wait for them to be fixed.
+
+Both enter the Instruments backlog after OR-8097 and OR-8131 (sprint-2026-12-10.md), within the cap of three builders.
+
+## Sequencing, as a dependency hypothesis
+
+Beta's gates first. Then, in dependency order rather than as dates: the place tree, Studio and TV (observation and
+authoring latency), standing commitments, speculative execution, and stronger campaign authorship. Small creative pieces
+press on the architecture throughout: each demonstration above is one.

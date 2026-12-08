@@ -391,3 +391,10 @@ Feature: Narration
       that only rises, from the oubliette's 17% and the home loop's 13% | the owner, 6 December (the radio test)
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-8137 @P2 @requirement
+  Scenario: Kyrie TV, slice 1: an autoplay life watched as an illustrated serial
+    Wanted: An autoplay life through the oubliette and the first town played from its typed trace as an illustrated serial:
+      paintings, portraits, speakers' lines, the consequences told (OR-8131), the browser's speech synthesis to begin;
+      its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the owner, 9 December (asks/2026-12-09-campaign-structure-2.md; doc/design/assessment-2026-12-09-campaign-structure.md, addendum)
+    Status: open (9 Dec)
