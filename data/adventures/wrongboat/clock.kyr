@@ -26,6 +26,7 @@ Module wrongboat "The Wrong Boat" {
   Relation bessAlly(group). Relation hobyPlay(group). Relation flamboyant(group). Relation nollWaited(group). Relation teagueOpen(group).
   // A chaser who is with the company stays; the itinerary pursuits below are for when she is not.
   Relation emptyHanded(group). Relation ladsPaid(group). Relation ladsRouted(group). Relation beatenUp(group). Relation ladsMet(group). Relation sluiceOpen(group). Relation liedToBess(group). Relation hobAsked(group). Relation hobTold(group). Relation bessReunited(group).
+  
   Rule empty_handed when not loot() and not emptyHanded(party) { Assert emptyHanded(party). }
   Rule loaded when loot() and emptyHanded(party) { Retract emptyHanded(party). }
   Rule begin when at(party, quay) and t0() == 0 { Set t0() to watch(clock) + 1. Set stageNow() to 1. }
@@ -40,6 +41,7 @@ Module wrongboat "The Wrong Boat" {
   Rule at_race when since(225) and watch(clock) < t0() + 245 and stageNow() != 4 { Set stageNow() to 4. }
   Rule afloat_d when since(245) and watch(clock) < t0() + 290 and stageNow() != 0 { Set stageNow() to 0. }
   Rule at_stage when since(290) and stageNow() != 5 { Set stageNow() to 5. }
+
   // Where the Mary lies, told from her deck.
   Rule casts_off at deck when at(party, deck) and since(9) once
     says "Dolly takes her pipe out. 'Cast off!' she shouts. Shim has the bow-rope in his hands before she finishes. The quay goes backward, with Mother Cobbold getting smaller, shouting that you have the wrong hamper. Or the wrong boat. The geese drown out which." { }
@@ -49,9 +51,15 @@ Module wrongboat "The Wrong Boat" {
   Observe lies_fair at deck when bargeAt(3) "The Mary has taken a place on the fourth tier at Pelham quay, three barges out from the bank. Across their decks the fair is a wall of noise. The Mary lies here for the fair-day and the night after it, because the lock-keeper will not open for less than a morning.".
   Observe lies_race at deck when bargeAt(4) "The Mary sits at the race-head with the lock-gate shut ahead of her and the miller's boy, on the lever, asleep. The lock is the way round the weir; Dolly steers by it with her back to the weir, and neither does anyone else on the deck.".
   Observe lies_stage at deck when bargeAt(5) "The Mary has run out of river. Dolly has tied her to the Highfoot stage for good and gone to look for a drink.".
+
   // The land ways: the old fen road, long; the high back road over the downs, longer, which the lads take.
   Passage old_fen_road "the old fen road" is road between road and fen_landing taking 5 hours.
   Passage back_road "the high back road" is road between road and horse_lines taking 6 hours.
+
+  // The cry on the quay: the first hint that the hamper is somebody's.
+  Person porter "a quay-porter" at quay {
+    Role "a porter with a sack-hook, off the Maud". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+  }
   Rule porter_cries at quay when at(party, quay) and holding(party, hamper_kind) and not accused(party)
     says "A porter on the next bollard stops with his hook half-way in a sack. 'Oi!' he shouts, to the whole quay. 'That's Hob Garrod's hamper! That's off the Heron! Who gave you Hob Garrod's hamper?' Heads come up all along the planks. He is pointing, and he has a voice for it." {
     Assert accused(party). }
@@ -60,14 +68,37 @@ Module wrongboat "The Wrong Boat" {
   Observe bill_fair at fair_quay when since(150) and accused(party) "A crier is at the end of the quay calling the lost box, and the three persons, and the five shillings, in the voice of someone paid by the word.".
   Observe bill_mill at millyard when since(225) and accused(party) "Tabitha Auster's broom has stopped. 'There's been a man,' she says, 'asking about three people and a hamper. I said I'd not seen so much as an onion.' She looks at your hands.".
   Observe bill_stage at ferry_stage when since(290) and accused(party) "The Highfoot bell-post has a handbill nailed to it, under the board that says RING ONCE. The five shillings has been struck out and ten written in.".
+
+  // The chasers. Bess's first leg is a guess; the rest is hunt.kyr.
+  Person bess "Bess Lowther" at toll_counter {
+    Role "a toll-clerk following her stolen wedding gift". Ancestry human. Calling commoner. Level 1. Peaceable. Pronouns she. Manner stoic.
+    Uses go. Plans 80 steps.
+    Greets "A broad woman of forty-odd in a clerk's black sleeves, with a coin-scale in one hand and nothing in the other, turns from a barge-list and looks you over like a column of figures. 'You are not who I'm looking for,' she says. 'Or you are, and you are better at it than he was.'".
+    Greets again "Bess Lowther has the coin-scale in one hand and a torn corner of the barge-list in the other. 'Not him,' she says. 'Not the fool. You again. I am beginning to think you are the only person on this river who has seen what I came for.'".
+  }
   Pursuit bess_fen for bess "going by the old fen road" priority 1 when not bessAlly(party) and not together(bess, party) and since(14) and aboard() seeks at(bess, fen_landing).
   Pursuit bess_dealer for bess "gone to the horse lines" priority 9 when soldHonest(party) and not bessMet(party) seeks at(bess, horse_lines).
   Pursuit bess_decoy for bess "gone to look at the eel-stage" priority 9 when decoyLaid(party) and not decoyFound(party) seeks at(bess, eel_stage).
   Rule decoy_found when decoyLaid(party) and not decoyFound(party) and at(bess, eel_stage) {
     Assert decoyFound(party). Retract decoyLaid(party). Set trailLostAt(party) to watch(clock). }
   Observe decoy_seen near bess when decoyFound(party) and at(bess, eel_stage) and at(party, eel_stage) "Bess stands on the eel-stage with a dishcloth in her hand, and a ration-cake wrapped in it, and turns it over as if there were a second side.".
+
+  // Two grey coats with a cudgel between them. Not a fight the engine stages: the company meets them, has five watches,
+  // and then pays, sweeps, routes, surrenders or is robbed.
+  Person lads "the Trust's lads" at weir {
+    Role "two of Sergeant Brill's men, sent after the music box". Ancestry human. Calling warrior. Level 2. Numbers 2. Peaceable.
+    Uses go. Plans 30 steps.
+  }
   Pursuit lads_weir for lads "going to the weir" priority 1 when since(2) and not since(250) and not ladsSwept(party) and not ladsPaid(party) and not verseSung(party) and not together(lads, party) seeks at(lads, weir).
   Pursuit lads_stage for lads "going down to the Highfoot stage" priority 2 when since(250) and not ladsSwept(party) and not verseSung(party) and not together(lads, party) seeks at(lads, ferry_stage).
+
+  // Being seen: out in the open Bess knows a face. A bargeman's smock fools her; lavender does not (it is looked at);
+  // hiding, or the fen mist, keeps her off; and anyone who has seen the puppet-play of the Wicked Toll-Clerk knows her
+  // at once, smock or no.
+  Thing fen_mist "the mist on the fen" at causeway is scenery {
+    State thin "The mist lies in the reeds, no higher than a man's knee, and the causeway runs on ahead plain enough.".
+    State thick "The mist has come up out of the reeds and stands over the causeway. You can see your hand, and the planks, and nothing else.".
+  }
   Initially Assert state(fen_mist, thin).
   Rule mist_up when since(55) and watch(clock) < t0() + 100 and state(fen_mist, thin) { Assert state(fen_mist, thick). }
   Rule mist_down when since(100) and state(fen_mist, thick) { Assert state(fen_mist, thin). }
@@ -106,6 +137,7 @@ Module wrongboat "The Wrong Boat" {
   Rule bess_takes_hamper when confronted(party) and not bessMet(party) and watch(clock) >= confrontedAt(party) + 3 and at(bess, ?r) and at(party, ?r) and holding(party, hamper_kind) and not holding(party, music_box)
     says "Bess lifts the corner of the cloth, looks, and puts it back. She takes the hamper out of whoever's arms it is in, and the label with it, and no hand is raised. 'DO NOT OPEN,' she reads. 'Well. He never did learn to spell.'" {
     Spend hamper_kind from party. Assert bessTook(party). }
+
   // A company with nothing in its hands is not a company she has anything to ask of.
   Rule bess_empty when confronted(party) and not bessMet(party) and not loot() and not bessTook(party)
     says "Bess looks at your hands, and your pack, and the floor of the place you are standing on. 'Nothing,' she says. She takes her time over it. 'Somebody has it, then.' She picks up her coin-scale, and goes the way she came, and does not turn her head." {
@@ -120,6 +152,13 @@ Module wrongboat "The Wrong Boat" {
   Rule bess_cart_stage at ferry_stage when at(party, ferry_stage) and huntBess() and not together(bess, party) and since(64)
     says "Bess Lowther is sitting on a bollard at the end of the stage with her coin-scale in her lap, and a dog-cart standing empty on the towpath behind her. She stands up when she sees you." {
     Assert at(bess, ferry_stage). }
+  // Bess has her own view of a weir.
+  Rule bess_leaves_swept when bessAlly(party) and ladsSwept(party)
+    says "Bess has been told what the weir did. She stops walking. 'Tom went in at that weir,' she says. 'I did not think I would find that I knew people who could do it to two strangers on purpose.' She holds out nothing, asks for nothing, and turns around. She does not look back, and you do not call her." {
+    Retract bessAlly(party). Retract following(bess, party). Assert bessMet(party). Assert at(bess, quay). Set trailLostAt(party) to watch(clock). }
+  Rule bess_has_box when bessTook(party) and holding(party, music_box) { Spend music_box from party. }
+  Rule bess_has_hamper when bessTook(party) and holding(party, hamper_kind) { Spend hamper_kind from party. }
+
   // Hiding, and what is done once she finds you.
   Action hide_in_hold "Go down into the hold and pull the onion-sacks over you" at hold {
     Requires not hiding(actor) and quantity(actor, rations) >= 1.
@@ -133,7 +172,47 @@ Module wrongboat "The Wrong Boat" {
     On success { Assert hiding(actor). Decrease quantity(actor, rations) by 1. }
     Result "Mrs Brabant says nothing. She moves one step to the left, which puts the whole of her between the door and you, and goes on stirring, and crying, and nobody would look past her for a king.".
   }
+  Action swear_false(actor: group, site: place) "Swear to Bess that you have only cakes" {
+    Speaker bess.
+    Requires able(actor) and company(actor) and at(actor, site) and at(bess, site) and confronted(party) and not bessAlly(party) and not bessKnows(party) and loot().
+    Time 0.
+    Resolve check(actor, deception, dc_hard).
+    On success { Retract confronted(party). Assert bessMet(party). Assert liedToBess(party). Set trailLostAt(party) to watch(clock). Retract at(bess, site). Assert at(bess, quay). }
+    On failure { Assert bessKnows(party). }
+    Result "You say it to her face and it does not feel like lying; it feels like acting. Bess takes it in with her head on one side. 'Cakes,' she says. 'It's a big hamper for cakes.' But she goes, and she goes the wrong way, and at the end of the street she stops and stands there.".
+    Otherwise "'It plays,' says Bess. 'I can hear it from here. The spring is loose.' You had not known that. She holds out her hand.".
+  }
+  Action flee_bess(actor: group, site: place) "Break from her and run for it" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(bess, site) and confronted(party) and not bessAlly(party).
+    Time 0.
+    Resolve check(actor, stealth, dc_hard).
+    On success { Retract confronted(party). Assert bessMet(party). Set trailLostAt(party) to watch(clock). Retract at(bess, site). Assert at(bess, quay). }
+    On failure { Assert bessTook(party). }
+    Result "You do not decide to run. Your legs do, and the crowd, or the reeds, or the dark does the rest. Behind you a woman's voice says your name, which she cannot know, and then something else, which sounds like 'please'.".
+    Otherwise "Your foot finds a rope. She is there before you have finished falling, with one hand on your coat and the other under the box. 'Don't,' she says, and takes it.".
+  }
+  // The lads: the pair meets the company, has five watches of it, and then takes what is carried. Paid, swept, routed
+  // or eluded, they do not. Nothing here is a fight the engine plays out.
+  Rule lads_meet when at(lads, ?r) and at(party, ?r) and ladsMetAt(party) == 0 and not ladsDealt() and not escort()
+    says "Two men step out of the reeds side by side, in the Trust's grey coats with the badges turned inward. 'The box,' says the larger, in a voice that has not had to be raised before. 'Or we do this the long way, and you carry the bits.' The smaller one has his hand on a cudgel and is looking at the water." {
+    Set ladsMetAt(party) to watch(clock). Assert ladsMet(party). }
   Observe lads_stand_off at weir when escort() and at(lads, weir) "The larger lad sees the toll-clerk beside you, and finds something to look at on the water. They are the Trust's, and she is the Trust's clerk, and he has not been told which of you he is meant to be more afraid of.".  Rule lads_snatch when at(lads, ?r) and at(party, ?r) and not ladsDealt() and not escort() and ladsMetAt(party) > 0 and watch(clock) >= ladsMetAt(party) + 5 and loot()
     says "The larger lad is behind you before you have turned. A hand like a spade closes on the strap of the pack, and there is a moment of weight and tearing, and then he has it, and the two of them are off along the bank, not running, because they do not need to." {
     Assert caught(party). }
+  Rule lads_take_box when (caught(party) or beatenUp(party)) and holding(party, music_box) { Spend music_box from party. }
+  Rule lads_take_hamper when (caught(party) or beatenUp(party)) and holding(party, hamper_kind) { Spend hamper_kind from party. }
+  Rule lads_clear when ladsMetAt(party) > 0 and watch(clock) >= ladsMetAt(party) + 40 { Set ladsMetAt(party) to 0. }
+  // The fight is a choice. A hard brawn check in front of the company's own coin: win and they are driven off, with
+  // a coin or two lost in the grass and the noise of it carried on the water to a woman who is listening; lose and
+  // they have everything you hold and leave you on the towpath.
+  Action fight_lads(actor: group, site: place) "Stand and fight the lads" {
+    Speaker lads.
+    Requires able(actor) and company(actor) and at(actor, site) and at(lads, site) and ladsMetAt(party) > 0 and not ladsDealt().
+    Time 1.
+    Resolve check(actor, brawn, dc_hard).
+    On success { Assert ladsRouted(party). Retract at(lads, site). Assert accused(party). Decrease quantity(actor, gold) by 2 or to nothing. }
+    On failure { Assert beatenUp(party). }
+    Result "It is brief and it is ugly and the smaller one is better at it than he looks. When the larger sits down in the reeds with his hand to his head, the cudgel is in the water and two coins from your purse are somewhere in the grass. The noise has gone out over the river a long way. They do not follow.".
+    Otherwise "You get one good blow in. After that it is the bank, and then the sky, and the larger lad's knee, and then the underside of a willow.".
+  }
 }

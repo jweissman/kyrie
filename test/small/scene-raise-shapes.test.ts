@@ -55,6 +55,15 @@ describe('the raise writes what its lowering reads', () => {
     expect(scene).toContain('TAVI. I buy food.');
     expect(lowered(scene)).toContain('Person lc_factor "Tavi, the Ferryman\'s factor" nowhere {');
   });
+  it('a saying tagged by a name the world fills in ({steward}) is kept narration, not cued', () => {
+    const cast = SceneNames.of([{ file: 'k', front: {}, pages: [], lead: [{ kind: 'fence', line: 0, lines: 0,
+      text: 'Person steward "the steward of the Owls" at yard { Role "a steward". }' }] }]);
+    const page = RaisedPages.raise(K.split('Module m "M" {\n  Topic jory with steward "Speak to {steward}" when true '
+      + '{ Says "\'A face at night,\' says {steward}, and his hand is on the key-ring.". }\n}').declarations[0]!, cast)!;
+    const scene = page.lines.join('\n');
+    expect(scene).not.toContain('{STEWARD}');
+    expect(scene).toContain("*'A face at night,' says {steward}, and his hand is on the key-ring.*");
+  });
   it('a topic put once only keeps it as its guard, and lowers to it (OR-7828)', () => {
     const scene = raised('  Topic rags with aubrey "Ask about the rags" when knows(party, f_rags) and not out(party) '
       + 'once only { Says "No.". }');
@@ -135,5 +144,10 @@ describe('a raise keeps each kind in the order it was written (OR-8052)', () => 
     const joined = `${kyr}\n${lowered(scene.replace(/^---\n(?:.*\n)*?---\n/, ''))}`;
     expect(order(joined, 'Topic')).toEqual(['first', 'second', 'third']);
     expect(order(joined, 'Rule')).toEqual(['early', 'late']);
+  });
+  it('keeps as Kyr a person written before what is set of them before play (Initially)', () => {
+    const kyr = SceneRaise.script(['Module m "M" {', '  Person dace "Dace" at barley { Role "a surveyor". }',
+      '  Initially Set quantity(dace, gold) to 1000.', '}'].join('\n'), SceneNames.of([]), SceneRaise.counted()).kyr;
+    expect(order(kyr, 'Person')).toEqual(['dace']);
   });
 });

@@ -11,11 +11,25 @@ Module larum "The Quiet in the Sky" {
   // Seen from the warren, by one who knows what a breath means here.
   Observe edith_breath at warren as sign when at(edith, edith_nook) and knows(party, breath_sign) and not knows(party, nook_known) "Far back in the warren, behind a hanging banner, a little white breath goes up in the lamplight, and stops, as if whoever it belongs to has seen you, and is holding it." teaches nook_known.
   Discovery nook_known "Behind a hanging banner far back in the Runners' warren there is a nook, and somebody in it who breathes white.".
+
+  Person runners "the Runners" at warren {
+    Role "the dead who died running, in smocks with no device". Ancestry human. Numbers 4. Peaceable.
+    Greets "Nobody gets up. A man with a long scarred face says, not unkindly, 'Breather. You're in the wrong place. The halls are up the hill. This is where the Field puts what it doesn't want.'".
+  }
   Topic runners_life with runners "Ask the Runners what they do" when true once {
     Says "'Carry,' says the scarred man. 'Every night, after the Hour, when they've all got up and gone home to their oxen, we go out on the Field with the sledges and drag off what's broken, so they've footing in the morning. Swords, shields, carts, a tower once.' He shrugs. 'Nine hundred years. They don't see us. You can walk through Morrow's yard with a sledge of their own broken spears and they'll look through you like a window.' A woman beside him says, 'We died running. That's all they need to know.'".
     On discuss { Assert knows(actor, runners_clear). }
   }
   Discovery runners_clear "The Runners, the dead who died fleeing, clear the broken off the battle-line every night so that the halls have footing in the morning. Nobody sees them. They died running; that is all the halls need to know.".
+
+  // ── Cuddy Wardle, foreman of the Runners ────────────────────────────────────────────────────────────────────────────
+  Person cuddy "Cuddy Wardle" at scrapes_mouth {
+    Role "the foreman of the Runners". Ancestry human. Calling thief. Level 4. Peaceable. Pronouns she. Manner acerbic.
+    Likeness "goose-girl".
+    Wants tobacco_kind.
+    Greets "A thin sharp girl of sixteen or so, with a face that has been sixteen for a hundred and fifty years, looks you up and down from the sledge she is checking. 'Breather,' she says. 'You'll be wanting something. They always want something, the ones that come up. Iron for Larum, or the way to somewhere, or a look at the poor dead Runners.' She spits. 'What've you got?'".
+    Greets again "Cuddy Wardle looks up from a sledge. 'You again.' It is not entirely unfriendly.".
+  }
   Measure cuddyTrust(group).
   Relation runnersStrike(group). Relation runnersSeated(group). Relation edithShown(group).
   Event cuddy_leaf near cuddy when keeps(cuddy, ?t) and itemKind(?t, tobacco_kind) and cuddyTrust(cuddy) < 1 "Cuddy turns the twist over, and smells it, and puts it away inside her smock very fast. 'Larum leaf,' she says. 'Well.' For a moment she looks exactly sixteen. 'Nobody gives a Runner anything. They trade.' She looks at you differently. 'Sit, then, if you want. Ask.'" then { Increase cuddyTrust(cuddy) by 1. }
@@ -43,6 +57,19 @@ Module larum "The Quiet in the Sky" {
     On discuss { Assert spoke(cuddy_bench_told). }
   }
   Entity cuddy_bench_told: fact "the bench".
+  Observe runners_bench at morrow_hall as sign when runnersSeated(cuddy) and (hour(clock) >= 19 or hour(clock) < 5) "At the low bench by the door, where the dogs sleep in the stories, a row of Runners in plain smocks sit with horn cups, very upright, not eating, looking at everything. Cuddy Wardle is at the end, swinging her legs.".
+
+  // ── Edith Marl ────────────────────────────────────────────────────────────────────────────────────────────────────
+  // Living, a fuller's widow from Wendmere, whose husband and daughter Halvard Eld's company burned in life. She came up
+  // with the Runners' sledges dressed as a picker, and killed him in the Daily with a fuller's knife. Cuddy hides her,
+  // because she is the first person in Ysgard who ever did a Runner's work and then did something else.
+  Person edith "Edith Marl" at edith_nook {
+    Role "who breathes white". Ancestry human. Calling commoner. Peaceable. Pronouns she. Manner stoic.
+    Likeness "seamstress".
+    Known as "a woman wrapped in Runners' smocks" when not knows(party, edith_named).
+    Greets "The woman on the sacking looks up at you, and at your breath, white like hers in the lamplight, and something goes out of her shoulders that has been holding them up for a long time. 'Oh,' she says. 'You're alive.' She does not get up. 'Have you come to take me to Torold Hame?'".
+    Greets again "Edith Marl looks up from her sacking, and pulls the smocks closer.".
+  }
   Measure edithTrust(group).
   Relation edithHome(group). Relation edithGivenUp(group). Relation edithConfessed(group). Relation edithDead(group). Relation edithSpared(group).
   Discovery edith_named "The woman hiding in the Scrapes is Edith Marl, a fuller's widow of Wendmere, living.".

@@ -31,4 +31,8 @@ Module larum "The Quiet in the Sky" {
     Otherwise "You get up on a barrel by the ring of spears and tell them, and a crowd comes, and listens, and jeers, and a man throws a frozen glove at you. 'A breather,' somebody says, 'telling us what's alive and what's dead.' They go back to their swapping. Tomorrow, perhaps, with more to show them.".
   }
   Relation declaredToday(group).
+  Rule declared_resets when hour(clock) == 0 and declaredToday(?g) { Retract declaredToday(?g). }
+  Observe truth_known at halt_cross as ambience when truthSpoken(field_country) and haltStands() and beforeTesting() "Everyone in Halt has heard. You can see it in the way they stand: not frightened any more, and not easy either; like people who have been told the river can be crossed, and are looking at it.".
+  // Hild, told it by all Halt, thinks what she would have thought.
+  Rule truth_reaches_hild when truthSpoken(field_country) and not hildKnows(hild) { Assert hildKnows(hild). }
 }

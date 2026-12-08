@@ -57,7 +57,11 @@ export class SceneRaise {
   private static cast(scripts: { scene: string }[], names: SceneNames, kyr: string): void {
     const paged = new Set(scripts.flatMap(x => [...x.scene.matchAll(/^PERSON (\w+):/gm)].map(m => m[1]!)));
     for (const x of scripts) {
-      const kept = [...new Set([...x.scene.matchAll(/^(?:SCENE|SITUATION) \S+ with (\w+)/gm)].map(m => m[1]!))]
+      // Whom its pages are with, and whom its lines cue (CAPTAIN. for Captain Morrow, kept Kyr).
+      const cued = [...x.scene.matchAll(/^([A-Z][A-Z' -]*[A-Z])(?= ?\(|\.|:)/gm)]
+        .flatMap(m => names.speaker(m[1]!)?.id ?? []);
+      const kept = [...new Set([...[...x.scene.matchAll(/^(?:SCENE|SITUATION) \S+ with (\w+)/gm)].map(m => m[1]!),
+        ...cued])]
         .filter(id => !paged.has(id)).flatMap(id => {
           // A person, or a group the Kyr declares as an entity (tallow's `Entity elland: group "Tib Elland"`).
           const n = names.cast.find(c => c.id === id)?.name
@@ -121,8 +125,10 @@ export class SceneRaise {
   }
   // The kinds whose order within a module is read as written: the rules weighed in a pass, and what is offered (talk
   // and acts, people), the first of them taken first by a player who takes the first (OR-8052).
-  static readonly orders: Record<string, string> = { Rule: 'rule', Topic: 'offer', Action: 'offer', Person: 'person',
-    Observe: 'seen', Thing: 'thing', Ending: 'ending', Chapter: 'ending' };
+  // A person or thing, and what is set of it before play (Initially): what the person's declaration gives (their purse)
+  // would else be given after the Kyr set it (the-house-that-grows: Dace's thousand marks).
+  static readonly orders: Record<string, string> = { Rule: 'rule', Topic: 'offer', Action: 'offer', Person: 'entity',
+    Thing: 'entity', Initially: 'entity', Observe: 'seen', Ending: 'ending', Chapter: 'ending' };
   // The pages a file raises, each kind in the order it was written: its kept Kyr is read before its script, so a
   // declaration raised ahead of one of its kind kept as Kyr would come after it; it is kept as Kyr too.
   static ordered(pages: readonly (RaisedPage | undefined)[], own: readonly { keyword: string }[]):

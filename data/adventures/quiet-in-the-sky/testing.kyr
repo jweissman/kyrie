@@ -11,6 +11,7 @@ Module larum "The Quiet in the Sky" {
   Rule hour_comes within field_country when theHour() and not hourToday(field_country) and not testingDay() and not mabCut(mab) and spoke(naming_told) and day(clock) > testDay(clock) - 4
     says "The Hour comes. The light goes blue all at once, as if a glass had been put over the sun, and everyone you can see stops what they are doing and shuts their eyes for a moment, and opens them. Nothing mends that needed mending. Nobody has been hurt in forty days." { Assert hourToday(field_country). }
   Rule hour_resets when hour(clock) == 0 and hourToday(field_country) { Retract hourToday(field_country). }
+
   // ── The Testing ───────────────────────────────────────────────────────────────────────────────────────────────────
   // At seven on the fourth morning after he names it, Evenhall goes down onto the Field by the ford and fights itself,
   // unless Torold has stood down (Halvard buried, or the truth known to him), or the Field cannot be fought on (the
@@ -23,8 +24,19 @@ Module larum "The Quiet in the Sky" {
     If not toroldStoodDown() and runnersStrike(cuddy), Assert testingBlocked(field_country).
     If not toroldStoodDown() and not runnersStrike(cuddy) { Assert testingHeld(field_country). Assert at(testing_press, lathe_ford). Retract peaceable(testing_press). }
   }
+  Chapter ch_testing "The Testing" when testingDay() and hour(clock) >= 7 and inYsgard(party) "The fourth morning. The sky over the Field is the colour it always is, and the sun is where it always is, low in the white, and the whole of Halt is awake before it and standing in the lanes looking west, at Evenhall, to see whether the doors will open.".
+
+  Person testing_press "the men of Even on the ford" at limbo {
+    Role "hundreds of them, fighting each other on the ice". Ancestry human. Calling warrior. Level 5. Numbers 6. Peaceable. Pronouns they.
+    Temperament territorial.
+    Lair lathe_ford.
+    Arrives "Down the stone stair from the western height comes Evenhall, all of it, in mail Gorm mended for nobody, and spreads across the ice of the ford, and at a horn it turns on itself and begins.".
+    Warns "The ford is a single heaving press of Even, hundreds of them, fighting each other, mail and blades and roaring, the old professional slaughter of nine hundred years; and those nearest the bank see your breath and turn toward you with their swords up, and grin, because it is the first new thing they have seen in forty days. If you stay, they will have you; and you will not get up.".
+    Comes "The edge of the press comes up the bank at you, laughing, the way they have come at everyone for nine hundred years.".
+  }
   Rule press_leaves when at(testing_press, lathe_ford) and (hour(clock) >= 18 or not testingDay()) { Assert at(testing_press, limbo). Assert peaceable(testing_press). }
   Rule press_died when dead(testing_press) and testingHeld(field_country) and not trueDeathAtTesting(field_country) { Assert trueDeathAtTesting(field_country). Assert deathCarrier(party). }
+
   // What the Field hears of it, wherever the company is on it.
   Rule testing_heard_held within field_country when testingHeld(field_country) and testingUnder() and not spoke(held_told)
     says "From the west comes a sound nobody on the Field has heard in forty-four days: Evenhall's horns, all of them, the long falling call that means the hall is coming down. Then, from the ford, the noise of it: iron, and roaring, and under the roaring a sort of happiness. All over Halt people have stopped what they are doing. In the banner lanes a man has his hands over his ears. Grimbold Ure stands at the mouth of the Oven with dough on his arms and does not go back in." { Assert spoke(held_told). }
@@ -40,6 +52,7 @@ Module larum "The Quiet in the Sky" {
   Rule testing_heard_blocked within field_country when testingBlocked(field_country) and testingDay() and hour(clock) >= 7 and not spoke(blocked_told)
     says "Evenhall's horns sound at seven, and Even comes down the stone stair to the ford in its mended mail, hundreds of them, and stops on the bank. The ford is a floor of iron: the whole last day's broken arms frozen into the snow, swords and spear-heads and shields edge-up, nothing cleared. Nobody can hold a line on it. Torold Hame stands at the head of his hall with his thumb on his sword-hilt, looking at it. Then he turns and looks south, toward the Scrapes, where at the mouth of the warren a thin girl is sitting on a sledge with her arms folded. 'Clear it,' he says, across half a mile of snow, not loud, and everybody hears him. 'No,' says Cuddy Wardle. And Evenhall stands on the bank all morning, and at noon goes home." { Assert spoke(blocked_told). }
   Entity blocked_told: fact "the Testing blocked".
+
   // A living hand in the press, as Hild asked: one man of Even who will not get up.
   Action strike_in_press "Go in among the press and strike down one man of Even, as only a living hand can" at lathe_ford {
     Description "In that crowd nobody will see whose hand it was. He will not get up at the Hour; and every soul on the Field will see that he does not.".
@@ -54,6 +67,7 @@ Module larum "The Quiet in the Sky" {
   }
   Relation struckAtPress(group).
   Hazard press_blades "the edge of Even's press" means { Deal (2d6) slashing damage to ally unless dexterity save against (13). }
+
   // ── The Hour of the Testing day ───────────────────────────────────────────────────────────────────────────────────
   Relation outcomeFear(place). Relation outcomeDaily(place). Relation outcomeHalf(place). Relation outcomeHalt(place). Relation outcomeQuiet(place).
   Relation halfByEven(place). Relation halfByMorrow(place). Relation outcomeDecided(place).
@@ -69,6 +83,7 @@ Module larum "The Quiet in the Sky" {
     If truthSpoken(field_country) and not hildResolved(hild) { Assert outcomeHalf(field_country). Assert halfByMorrow(field_country). }
     If not truthSpoken(field_country), Assert outcomeQuiet(field_country).
   }
+
   Rule hour_all_rise within field_country when testingHeld(field_country) and not trueDeathAtTesting(field_country) and outcomeDecided(field_country) and testingDay() and not spoke(rise_told)
     says "At the Hour the light goes blue over the ford, all at once, as if a glass had been put over the sun; and on the ice of the Lathe, among the broken mail, the fallen of Even get up. All of them. They get up and feel their throats and their bellies and look at each other, and somebody laughs, and then the whole ford is laughing, a great roar of it, and beating sword on shield, because nothing has come back, nothing, they are what they always were. On the bank Torold Hame stands alone and does not laugh. He is looking north, toward Halt, toward the ring of spears, where a man on a bier of shields has not got up." { Assert spoke(rise_told). }
   Entity rise_told: fact "all rise".

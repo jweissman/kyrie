@@ -4,8 +4,24 @@ Module larum "The Quiet in the Sky" {
   // day and night, and Torold Hame, his sworn brother, has not left the ring in forty days.
   Observe ring_scene at the_ring when state(halvard, lying) "In the middle of Halt, inside a ring of planted spears, a big red-haired man lies on a bier of shields under a frost that does not melt, and four of Evenhall stand over him with their backs to him. He lies on his back with his hands on his chest and his eyes shut. The frost has grown over his red hair and his eyebrows and his beard, white and fine as fur. People going past the ring lower their voices, the way people do going past a church.".
   Observe ring_empty at the_ring when not state(halvard, lying) "The ring of spears stands in the middle of Halt as it did, but the bier of shields inside it is empty, and the snow on it is going over smooth. Somebody has hung a red-haired doll on one of the spears.".
+  Thing halvard "Halvard Eld, on his bier" at the_ring {
+    State lying "Halvard Eld lies on his bier under his frost.".
+    State gone_ice "Halvard Eld lies in the Old Ice.".
+    State gone_larum "Halvard Eld lies in Larum churchyard.".
+  }
   Initially Assert state(halvard, lying).
   Observe halvard_looked near halvard when tried(halvard, looking) and state(halvard, lying) and not knows(party, halvard_wound) "From outside the spears you can see his face, quiet under the frost, and the place on his chest where his hands are folded over a hole in his jack. You cannot see more from here without going in, and the four of Even are watching you go round.".
+
+  Person even_watch "the watch on Halvard" at the_ring {
+    Role "four of Evenhall, standing over their champion". Ancestry human. Calling warrior. Level 5. Numbers 4. Peaceable. Pronouns they.
+    Greets "The nearest of the four looks at your breath, and at you, and moves his hand to where his sword is, and leaves it there. 'Stand back from the spears, breather.'".
+  }
+  Person torold "Torold Hame" at the_ring {
+    Role "the Warden of Evenhall, Halvard's sworn brother". Ancestry human. Calling warrior. Level 8. Trait brave. Peaceable. Pronouns he. Manner grim.
+    Likeness "crusader".
+    Greets "A big grey-bearded man in old blackened mail stands at the head of the bier with his hands folded on the pommel of a sword stood point-down in the snow, and does not look round when you come. When he does, it is at your breath, and for a moment something moves in his face, and then it is gone. 'You're the breather Cleeve sent down,' he says. 'Stand where you like. Don't touch him.'".
+    Greets again "Torold Hame looks at you, and back at the bier.".
+  }
   Measure toroldTrust(group).
   Relation toroldLeave(group). Relation toroldKnows(group). Relation toroldConsents(group). Relation toroldMourned(group).
   Topic torold_who with torold "Ask Torold Hame who lies on the shields" when state(halvard, lying) once {
