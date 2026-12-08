@@ -23,7 +23,9 @@ describe('Character › The callings\' figures', () => {
   it('gives each calling offered its cell of the sheet, the mage first, the mystic\'s its fifth', () => {
     const figures = Object.fromEntries(Creation.catalog().callings.map(c => [c.id, c.figure]));
     expect(figures.mage).toEqual({ sheet: 'callings', at: 0, of: 6 });
-    expect(making.callings.map(id => figures[id]?.at)).toEqual([2, 0, 1, 3, 5, 4]);
+    expect(making.callings.map(id => figures[id]?.at)).toEqual([2, 0, 1, 3, 5]);
+    // The mystic, one calling with the monk and offered by no drawn country (the owner, 9 December), keeps its cell.
+    expect(figures.mystic?.at).toBe(4);
     // The callings not offered to a new life have no figure.
     expect([figures.cleric, figures.bard]).toEqual([undefined, undefined]);
   });

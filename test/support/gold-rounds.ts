@@ -11,7 +11,7 @@ import { LedAgain } from '../../src/presentation/led-again';
 export interface Rounds { life: string; places: string[]; rounds: string[]; stopped?: string }
 export class GoldRounds {
   static readonly seed = 's0';
-  static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger', 'mystic'];
+  static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
   static readonly standings = ['hero', 'commoner', 'hero', 'aristocrat', 'hero', 'commoner', 'prince'];
   // The i-th life of the sample, begun.
   static async begun(i: number): Promise<{ host: EngineHost; life: string }> {

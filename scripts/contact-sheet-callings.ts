@@ -12,7 +12,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // Callings chapter, the Wonders and the Perks.
 //   bun scripts/contact-sheets.ts --walks title,callings --sizes 1280x800,390x844
 export class SheetCallings {
-  static readonly six = ['warrior', 'mage', 'thief', 'monk', 'ranger', 'mystic'];
+  static readonly five = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
   static async walk(run: SheetRun): Promise<void> {
     const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=s0',
       reduced: run.reduced });
@@ -46,7 +46,7 @@ export class SheetCallings {
   // Each calling read at a press on its row: the wheel turned to it, its note under the rows (OR-7190), and the note
   // read to its foot.
   private static async read(cam: SheetCamera, page: Page): Promise<void> {
-    for (const id of SheetCallings.six) {
+    for (const id of SheetCallings.five) {
       if (!await page.locator(`[data-option="${id}"]`).count()) { continue; }
       await page.click(`[data-option="${id}"]`);
       await page.waitForSelector(`.calling-note[data-note="${id}"]`);
@@ -62,7 +62,7 @@ export class SheetCallings {
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'callings'), at = SheetCallings.at.bind(null, run.site);
     await cam.step('encyclopedia', 'The encyclopedia: its four cards', () => page.goto(at('index.html')));
-    for (const id of SheetCallings.six) {
+    for (const id of SheetCallings.five) {
       cam.broken = false;
       await cam.step(`entry-${id}`, `The encyclopedia: the ${id}'s page`, () => page.goto(at(`callings.html#class-${id}`)));
       await cam.step(`entry-${id}-end`, `The encyclopedia: the ${id}'s page, to its foot`, () => page.evaluate(i =>
