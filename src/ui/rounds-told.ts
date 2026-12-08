@@ -25,7 +25,9 @@ export class RoundsTold {
     }
     return 0;
   }
-  static heading(round: number): string { return `Round ${round}`; }
+  // Where a round begins in the telling, in the head's own words ("Round two": OR-8024, the head had said "Round two"
+  // over a telling that said "Round 2").
+  static heading(round: number): string { return RoundsTold.head(round).title; }
   // The fight's head, as every client names it (the owner's play, 4 December: "A Fight" and a red square had said
   // nothing): a sword, and the round it is in, its number in words ("Round one").
   static head(round: number): { emblem: string; title: string } {
