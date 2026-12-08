@@ -1209,6 +1209,7 @@
     "test/small/closure-lint.test.ts": 156,
     "test/small/colour-grammar.test.ts": 51,
     "test/small/commander.test.ts": 920,
+    "test/small/company-limit-held.test.ts": 1710,
     "test/small/company-pursuit.test.ts": 161,
     "test/small/compass-way-out.test.ts": 145,
     "test/small/compat-kinds.test.ts": 9,

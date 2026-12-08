@@ -230,8 +230,10 @@ export class Campaign implements WatchHost {
     return this.asked(o => o.some(this.world, this.player, this.operators, schemas)); }
   private get player() { return this.definition?.actors.find(a => a.player); }
   // Asked of the grounding only while the campaign runs and no command is under way.
+  // Never a command that joins more to the company than it has room for (Membership.fits, OR-8095).
   private asked<T>(ask: (g: CampaignGrounding) => T): T | undefined {
-    return this.running && !this.executing ? Installed.within(this.installation, () => ask(this.grounding)) : undefined;
+    return Membership.fitted(this.running && !this.executing ? Installed.within(this.installation,
+      () => ask(this.grounding)) : undefined, this.current);
   }
   plan(moduleId?: string) { return CampaignPlan.plan(this, moduleId); }
   encounterBattle(actionId: string, assault = false): Battle {
@@ -393,8 +395,7 @@ export class Campaign implements WatchHost {
   private liveCache?: LiveCache;
   private get live(): CampaignActor[] {
     const { actors, cache } = Membership.live(this.definition?.actors ?? [], this.current, this.liveCache);
-    this.liveCache = cache;
-    return actors;
+    this.liveCache = cache; return actors;
   }
   // A rest recovers the company at its end, if the shelter is still safe; whether it was.
   // What an activity that can be interrupted brings (a search, its finds) comes, like a rest's recovery, when it has
