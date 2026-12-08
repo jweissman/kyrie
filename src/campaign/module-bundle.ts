@@ -460,7 +460,7 @@ export class ModuleBundle {
       throw Diagnostics.explain(error, own, rules);
     }
     draft.roles = options.unbound ? [] : RoleRequirements.bind(manifest.roles ?? {}, imports);
-    return ModuleDrafts.finish(draft, { request, manifest, staged });
+    return ModuleDrafts.finish(draft, { request, manifest, staged, own });
   }
   // A module's files read: its own, then the shared rules it is read with; and the texts of all, in that order.
   private static async files(manifest: BundleManifest, path: string, source: BundleSource, canonless?: boolean) {

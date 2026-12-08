@@ -23,6 +23,8 @@ export interface ModuleDraft {
   part?: string; own?: ReadonlySet<string>;
   // How many dice its lines settled (InstalledModule.rolled).
   rolled?: number;
+  // The files it was read from, in the studio (ModuleDrafts.studio, OR-8136).
+  sources?: string[];
 }
 export interface ModuleBindings {
   id: string; seed: string; imports: Record<string, string>; globals: string[]; exports: Record<string, string>;
@@ -283,6 +285,7 @@ export class ModuleNamespace {
       ...(draft.exported ? { exported: { ...draft.exported } } : {}),
       ...(draft.symbols ? { symbols: structuredClone(draft.symbols) } : {}),
       ...(draft.experience ? { experience: draft.experience } : {}), ...(draft.chapter ? { chapter: true } : {}),
-      ...(draft.stagedBy ? { stagedBy: draft.stagedBy } : {}), ...draft.rolled ? { rolled: draft.rolled } : {} };
+      ...(draft.stagedBy ? { stagedBy: draft.stagedBy } : {}), ...draft.rolled ? { rolled: draft.rolled } : {},
+      ...draft.sources ? { sources: draft.sources } : {} };
   }
 }

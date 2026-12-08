@@ -16,6 +16,8 @@ export interface InstalledModule {
   // The roles its manifest declared for its exports, where it declared any (see ModuleExports).
   exported?: Record<string, import('./module-exports').ExportRole>;
   symbols?: import('./module-symbols').InstalledSymbols;
+  // The files it was read from, kept in the studio alone (ModuleDrafts.studio, OR-8136): a row's source is in them.
+  sources?: string[];
   // A module installed into a world that goes on (a country beyond a march): its ending closes its chapter only.
   chapter?: boolean;
   // The module that staged it (StagedSituations): what it tells of a place runs on with what that module tells.
