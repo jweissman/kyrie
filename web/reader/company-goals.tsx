@@ -12,8 +12,10 @@ export class CompanyGoals {
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, screen = frame.screen, deeds = screen.deeds ?? [];
     const matters = frame.question?.books?.notes.groups.find(g => g.kind === 'matter')?.notes ?? [];
-    // The first matter's own rows (following it by its name, its place on the map), never its way back.
-    const rows = matters[0]?.rows.filter(r => r.act.kind !== 'back') ?? [];
+    // Every matter's own rows (following it by its name, its place on the map), never its way back: the engine offers
+    // a Follow row for each aim held, and only the first's had been drawn, so no other could be followed from here
+    // (OR-7985: "Following Earn your living (not now)" alone, three more aims held).
+    const rows = matters.flatMap(m => m.rows.filter(r => r.act.kind !== 'back'));
     return (
       <section className="company-goals" data-region="goals" aria-label="Goals and deeds">
         <section className="notes-aims"><h3>What you mean to do</h3>

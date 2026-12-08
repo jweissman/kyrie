@@ -736,6 +736,7 @@
     "test/small/gold-site.test.ts": 908,
     "test/small/gold-step-room.test.ts": 1037,
     "test/small/gold-thread.test.ts": 964,
+    "test/small/gold-follows-the-job.test.ts": 1202,
     "test/small/gold.test.ts": 900,
     "test/small/guidance-calling.test.ts": 542,
     "test/small/hit-dice-met.test.ts": 811,

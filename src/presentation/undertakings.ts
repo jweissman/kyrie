@@ -265,12 +265,22 @@ export class Undertakings {
     const a = id.split('_'), b = of.split('_');
     return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
-  static after(campaign: Campaign, before: string[]) {
+  // asked: the command was a question put to someone (a topic), the player's own asking.
+  static after(campaign: Campaign, before: string[], asked = false) {
     const current = campaign.tickState.current, kept = current.following, held = this.held(campaign);
     const was = new Set(before), now = new Set(held.map(o => o.id));
     const arisen = held.filter(o => !was.has(o.id)), gone = before.filter(id => !now.has(id));
     const then = (campaign.module.objectives ?? []).filter(o => was.has(o.id));
     const followed = kept?.chosen && then.some(o => o.id === kept.id) ? kept.id : undefined;
+    // A job asked for is taken up and followed, the aim followed before set aside to be gone back to once it is done
+    // (OR-7985): the one aim a question put to someone gave rise to, while another is followed. The player's newest
+    // commitment leads. Edith, following "Earn your living", took the corn-store's rats from Holgar, and every step of
+    // the job was "another aim", the gold leading back to the salt-house. Never where nothing is followed (the player
+    // has not chosen the gold yet: HeldActs offers it), nor among several that arose (none is the one asked for).
+    if (asked && followed && !gone.includes(followed) && arisen.length === 1) {
+      this.follow(campaign, arisen[0]!.id);
+      return;
+    }
     if (followed && gone.includes(followed)) {
       // Or the one aim of the same story that arose with its going: the feverwort given, keeping the cups (the owner, 9
       // November: the errand's next part had been one aim among the town's, and the page had led off to the rats).

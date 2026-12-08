@@ -277,7 +277,7 @@ export class PlaySession {
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
-    const began = performance.now(), { id: act, aims } = Costs.time('resolve', () => this.resolving(command, id));
+    const began = performance.now(), { id: act, aims, asked } = Costs.time('resolve', () => this.resolving(command, id));
     const ahead = this.attending.ahead(this.campaign, act);
     // Open from resolved to committed: no save, no frame meanwhile.
     this.campaign.command = act;
@@ -319,7 +319,7 @@ export class PlaySession {
           return { words, voiced: [...barked, ...words.told, ...Telling.tell(this.campaign, event)] };
         })));
         open.reach('told');
-        open.time('settle', () => Costs.time('aims', () => Undertakings.after(this.campaign, aims)));
+        open.time('settle', () => Costs.time('aims', () => Undertakings.after(this.campaign, aims, asked)));
         open.reach('settled');
         const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(this.campaign)));
         this.steps.push({ command, ...combat.length ? { combat } : {}, digest });
@@ -339,11 +339,12 @@ export class PlaySession {
   }
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
   // (one row, one act: HeldLead, OR-466).
-  private resolving(command: string, known?: string): { id: string; aims: string[] } {
-    const id = known ?? PlayerView.resolve(this.campaign, command);
-    const takes = HeldLead.taken(this.campaign, command, this.campaign.operator(id));
+  // asked: a question put to someone (a topic), whose one aim arisen is taken up (Undertakings.after, OR-7985).
+  private resolving(command: string, known?: string): { id: string; aims: string[]; asked: boolean } {
+    const id = known ?? PlayerView.resolve(this.campaign, command), action = this.campaign.operator(id);
+    const takes = HeldLead.taken(this.campaign, command, action);
     if (takes) { this.follow(takes); }
-    return { id, aims: Undertakings.held(this.campaign).map(o => o.id) };
+    return { id, aims: Undertakings.held(this.campaign).map(o => o.id), asked: !!action?.topic };
   }
   // What a placement taken up after the command said in its watch is kept in the command's record
   // (PendingPlacements.nearing), and told with it.
