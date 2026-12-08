@@ -1,0 +1,79 @@
+---
+id: skeel
+title: Fair Weather
+---
+// The dog, if he has nobody else: he will go with the company.
+EVENT dog_stays_on when courtDone(reach) and dogFriend(party) and not reunited(nye) and not dogDrowned(admiral) and not willing(admiral, party) and not travelsWith(admiral, party)
+(you can recruit admiral)
+---
+EVENT dog_leaves_follow when courtDone(reach) and following(admiral, party) and willing(admiral, party)
+(Retract following(admiral, party).) (admiral to taproom) (Retract dogHidden(admiral).)
+---
+// ── How Skeel looks, after ────────────────────────────────────────────────────────────────────────────────────────
+SITUATION fore-wreck-after at fore_street
+[id fore_wreck_after] [when courtDone(reach) and wreckDeclared(reach)] [as sign] *On the Reeve's gable, beside the Lady with the Lyre, there is a new saint: a girl of nine in a blue dress with an open book against her chest. CONSTANT AND TRUE.*
+[id fore_notwreck_after] [when courtDone(reach) and notWreck(reach) and not pilotsAgreed(reach)] [as sign] *On every door along Fore Street somebody has chalked, small, a dog: four legs and a tail and a curl for the coat. Some are rude. Most are not.*
+---
+SITUATION church-board-after at church
+[id church_board_after] [when courtDone(reach) and henderExposed(hender)] [as sign] *Chalked on the charter board under NEITHER MAN NOR DOG NOR CAT, in a child's capitals: NOR BOY.*
+[id church_saint_pilots] [when courtDone(reach) and notWreck(reach)] [as sign] *In the church, under the hanging ships, propped against the altar rail where Constance Ferrar left her, the Constancy's figurehead: the girl in the blue dress with the open book. CONSTANT AND TRUE. 'Keep her,' Constance Ferrar said. 'Put her where people will look at her.'*
+---
+SITUATION inish-lit at beacon
+[when pilotsAgreed(reach)] [as sign] *The iron basket on the cairn is lit, and burns, and on the strand below there are two gigs where there was one: JACOB, blue, and a second, unpainted, with new planks, that Kerensa Brask says is to be called THE CONSTANCY, and Malachy Sennen says over his dead body.*
+---
+SITUATION inish-pilots at pilot_house
+[when pilotsAgreed(reach)] [as sign] *On the door of the pilot-house, newly painted in white: STATION. And under it, smaller, in Malachy's own shaking hand: KNOCK.*
+---
+SITUATION quay-pilots at quay
+[when pilotsAgreed(reach)] [as sign] *On the harbour wall, under the tide-board, a new board, freshly painted: PILOTS OF THE REACH. FIRE A GUN OFF THE BAR. And Jinny Rowse sitting on her bollard under it, eating an apple off her knife, looking very pleased with herself and pretending not to.*
+---
+SITUATION tap-after-wreck at taproom
+[id tap_after_wreck] [when courtDone(reach) and wreckDeclared(reach)] [as ambience] *The Admiral is full: there is wreck money in Skeel, and the fishermen at the long table have something stronger than small beer in front of them, and are not looking at it any more cheerfully.*
+[id tap_after_hungry] [when courtDone(reach) and notWreck(reach) and not pilotsAgreed(reach)] [as ambience] *The Admiral is half empty. Mother Jago is giving the fishermen their beer on the slate, and writing nothing on the slate.*
+[id tap_after_pilots] [when courtDone(reach) and pilotsAgreed(reach)] [as ambience] *The Admiral is loud. Somebody has chalked the twelve gigs on the wall by the fire, with their colours, and the fishermen are arguing about which family had which.*
+---
+SITUATION quay-ewan at quay
+[if ewan is at quay] [when ewanInSkeel(ewan) and courtDone(reach)] *Ewan Marrock stands on the quay with his arms folded, the first time in seven years, and Skeel walks round him in a wide curve, the way water goes round a rock, and some of them nod to him, and he nods back.*
+---
+SITUATION tap-kerensa-spoke at taproom
+[id tap_kerensa_spoke] [if kerensaSpoke] [when courtDone(reach)] *In the Admiral they are talking about the Reeve's girl, who stood up in the loft; and they stop when you come in.*
+[id tap_loveday] [if loveday is at taproom] [when lovedayOff(reach)] *In the back corner by the fire, where it is warm, Loveday Kitto sits with her hands in her lap, facing the window that looks toward the Holm.*
+---
+SITUATION parlour-after at reeve_parlour
+[id parlour_after] [if hender is at reeve_parlour] [when courtDone(reach) and (henderConfessed(hender) or henderExposed(hender))] *The Reeve's parlour, very tidy. Hender Brask sits in his chair by the cold grate in his shirtsleeves, with his hands on his knees, waiting. He looks as if he has slept, for the first time in a long while.*
+[id parlour_gone] [when henderGone(hender)] *The Reeve's parlour is empty and the grate is cold. On the table, squared to the edge, the Wreck-House book, closed.*
+---
+SITUATION lamp-cawse at lamp_room
+[if cawse is at lamp_room] *Jack Cawse sits in Loveday Kitto's chair in the lamp-room with his boots on the table and his cudgel across his knees, very pleased, looking out at the Reach. The wicks want trimming.*
+---
+SITUATION bothy-empty at bothy
+[when packetSailed(reach) and ewanGoesSouth(ewan)] *The bothy is swept and cold. The shelf where the comb and the ribbon and the shell were is bare. On the door, scratched with a knife: GONE SOUTH. MIND THE SEALS.*
+---
+SITUATION acre-after at acre
+[when acreFilled(reach)] [as ambience] *The open graves along the wall are filled in, and the turf put back, and there are new stones.*
+---
+SCENE jago-after with jago
+> [id jago_after] [once] [when courtDone(reach)] Ask Mother Jago how Skeel is taking it
+*She leans on the bar.*
+MOTHER (she says). Like a town that's been told something about itself. Some'll never forgive it, and some'll never forgive themselves, and most'll do both on alternate days for twenty years and then die.
+*She looks up at the yellow bird in the rafters.*
+MOTHER. I'm keeping him. He's no wreck. He's a lodger.
+---
+SCENE loveday-after-court with loveday
+> [id loveday_after_court] [once] [when courtDone(reach)] Ask Loveday Kitto how she does
+LOVEDAY (she says). I sit and think of the Pulpit, (beat) every evening, the notch in the Craigs, and I don't know yet whether I'll stop.
+*She turns toward the sound of you.*
+LOVEDAY. He was a quiet boy. He'd sit up with me all night and never say a word. I should have known that wasn't goodness. That was a boy counting.
+---
+SCENE kerensa-pilot-after with kerensa
+> [id kerensa_pilot_after] [once] [when courtDone(reach) and pilotsAgreed(reach)] Ask Kerensa Brask what she will do now
+*She grins with her whole face.*
+KERENSA (CONT'D). Pilot. First of the new.
+*She slaps the gig.*
+KERENSA. Malachy says I've hands like Jacob's and a head like a bucket, and he'll make something of me if it kills him, and it might.
+*Then, not grinning:*
+KERENSA. I'll write to my father. Wherever they take him. I'll not go and see him. I'll write.
+> [id kerensa_after] [once] [when courtDone(reach) and not pilotsAgreed(reach) and not kerensaGone(kerensa)] Ask Kerensa Brask what she will do now
+KERENSA (she says). Go. Same as I said. The packet sails on the fourth tide. Or with you, if you're going somewhere with ships in it.
+*She looks at the gig.*
+KERENSA. I'll write to him. I'll not go and see him. I'll write.

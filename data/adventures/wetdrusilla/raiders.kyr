@@ -1,26 +1,10 @@
 Module wetdrusilla "Wet Drusilla" {
   Relation crustPending(group). Relation crustSafe(group). Relation crustBroken(group). Relation kinRaider(group). Relation raidersPaid(group). Relation raidersOutrun(group).
   Hazard sink_lurch "The Mary breaks through the crust" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
-
-  // ── The sledge-folk ───────────────────────────────────────────────────────────────────────────────────────────────
-  // Midday on the second day. They take water from ships. The Mary carries a good deal of it, and a woman who once gave
-  // Jessamy Teak's child her last cup. Sung at with the chorus, they stop; paid, they go; outrun, they follow a while; fought,
-  // they fight, and there is no verse in a dead woman.
-  Person jessamy "Jessamy Teak" nowhere {
-    Role "chief of the sledge-folk, with three on runners behind her". Ancestry human. Pronouns she. Calling warrior. Level 3. Numbers 4.
-    Temperament territorial.
-    Arrives at deck when leg() == 3 and day(clock) == 2 and hour(clock) >= 11.
-    Arrives "Three low sledges come over the dune-crest side by side and down into the trough, hissing, and close on the Mary's quarter with their sails full. A woman stands in the first, upright and easy, a gourd on her belt and a boarding-hook in her hand, and she puts the hook over the rail and brings the sledge in as if she were tying up at a pier.".
-    Warns "'Water,' says the woman in the first sledge, quite kindly. 'Two casks, and we'll turn about and wish you a clean wind. Or we can take what's here.' Behind her the other two sledges lie in with their hooks out. Nobody on them looks as if they enjoy this, and nobody looks as if they mind.".
-    Comes "The sledge-folk come over the rail with the hooks first, low, from three sides at once, as if they had done it a thousand times and each of them had a favourite way.".
-    Pleads "The woman with the gourd sits down hard on the deck with her hand to her side, and the others stop where they stand. 'Enough,' she says. 'Enough. Take it, Captain, it's yours.'".
-    Greets "She looks at you like someone reckoning a distance, and not a long one.".
-  }
   Rule raiders_leave heard within mary when leg() == 3 and at(jessamy, deck) and tolerates(jessamy, party) and raidersPaid(party) and not kinRaider(party)
     says "The sledges cast off and fall away astern, their sails going pale against the sand, and the woman with the gourd lifts a hand without turning round. Nobody on the Mary lifts one back." {
     Retract at(jessamy, deck).
   }
-
   Action pay_raiders(actor: group) "Hand the sledge-folk two casks of water" {
     Requires able(actor) and company(actor) and at(actor, deck) and at(jessamy, deck) and able(jessamy) and not tolerates(jessamy, actor) and casks() >= 2.
     Time 3 minutes.
@@ -60,7 +44,6 @@ Module wetdrusilla "Wet Drusilla" {
     says "Three sledges come in over the white and lie off the Mary's stern, and Jessamy Teak climbs the rail without a hook and stands in the bows with her hands behind her, like someone who has come early to church." {
     Assert at(jessamy, deck).
   }
-
   // ── The crust ─────────────────────────────────────────────────────────────────────────────────────────────────────
   // Afternoon on the second day. Three lanes across a field of crusted sand; one carries the Mary, and a world's dice say
   // which (Deem, rolled once when the module is installed). A goat, a trained ear or luck.
@@ -111,7 +94,6 @@ Module wetdrusilla "Wet Drusilla" {
     On success { Assert crustBroken(actor). Retract crustPending(actor). Assert strikes(sink_lurch, party). Decrease casks() by 2 or to nothing. }
     Result "'Right-hand,' you say, and the Captain does not ask twice. For forty yards it is fine. Then the near runner goes through the crust with a noise like a plate breaking, and the Mary slews and slams down on her side, and sand comes over the rail in a long warm sheet. When she is upright again two casks are gone, bust in the hold and drunk by the Ebb in the time it takes to say so.".
   }
-
   Action send_goat(actor: group) "Send Mrs Bishop out on the long rope across the crust" {
     Requires able(actor) and company(actor) and at(actor, deck) and crustPending(actor) and knows(actor, goat_lore) and at(goat, deck).
     Time 4 minutes.
@@ -132,11 +114,9 @@ Module wetdrusilla "Wet Drusilla" {
     Otherwise "You lie with your cheek to the planks and hear the Mary. Ravel Balfour does not stir.".
   }
   Relation lanesHeard(group).
-
   Rule crust_safe_told heard within mary when crustSafe(party) once
     says "Behind the Mary the crust lies wrinkled and quiet, and Mrs Bishop, who did not volunteer, looks back at it with contempt." {
   }
-
   // What the goat or a listening ear showed is kept, in the Notes as well as on the page, and the Captain reads it.
   Discovery lane_left "Over the crust, the left-hand lane will carry the Mary.".
   Discovery lane_middle "Over the crust, the middle lane will carry the Mary.".

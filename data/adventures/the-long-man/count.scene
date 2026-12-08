@@ -1,0 +1,20 @@
+---
+id: longman
+title: The Long Man
+---
+PERSON lmn_counting_leader: Surveyor Pel Stour, nowhere
+Role "a surveyor who knows which sluice can drown the old ledger room". Ancestry human. Calling warrior.
+Level 4. Temperament defensive. Uses go, assail. Plans 5 steps.
+WARNS:
+*Surveyor Pel Stour has set the measuring line across the road. Four guards hold the sluice for him.*
+---
+PERSON lmn_counting_party: the four sluice guards, nowhere
+Role "wheel-house guards who hold the waterway while the road is measured". Ancestry human. Calling warrior.
+Level 2. Numbers 4. Temperament defensive. Uses go, assail. Plans 4 steps.
+WARNS:
+*Four sluice guards hold the bank with polearms. They keep the old cart track under watch.*
+---
+SCENE lmn-ri-help with dunnet
+> [id lmn_ri_help] [once] [unless lmnRiHelped] [when befell(company_sworn_ri)] Ask Dunnet to mark the cart way for the Rì
+*Dunnet taps the old cart ledger. “The measure is wrong where the wheel-house sinks. I’ll mark the dry cart way before Stour floods the page.”*
+(lmnRiHelped) (Assert noticedCart(dunnet).)

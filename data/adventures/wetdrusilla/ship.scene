@@ -1,0 +1,24 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+CHAPTER c_shallows: The Shallows when leg() >= 1
+*Sand like a floor, flat to the world's edge, and the Mary on it at fifteen knots with nothing to hit.*
+---
+CHAPTER c_hulk: The Magnanimous when leg() >= 2
+*A ship the size of a street lies on her side in the evening, with a lamp in her.*
+---
+CHAPTER c_chorus: The Chorus when leg() >= 3
+*The second morning, and the dunes begin.*
+---
+CHAPTER c_silver: The Silver when leg() >= 4
+*The third dawn.*
+---
+ENDING left_quay: Left on the Quay when leg() == 0 and afterSail() and not within(party, mary)
+*The horn blows from the quay at two, once. You hear the loft-sail fill, a long way down, and by the time you reach the quay wall the Mary is a pale shape with a wake of sand behind her. Mabin Hawke comes out onto the step with a mug in each hand and gives you one.*
+MABIN. She doesn't wait. It's in the will. Sit. We'll drink to her from here, and nobody will know the difference but the sea.
+---
+ENDING marooned: Marooned on the Magnanimous when leg() == 2 and day(clock) >= 2 and hour(clock) >= 8 and not within(party, mary)
+*The Mary's horn does not blow a second time. By the time you are on the tilted deck the loft-sail is a white speck on the Chorus. Perpetua Pennyfeather puts a mug of something hot into your hand.*
+PERPETUA. Well. Now you'll want to learn to sing.
+*It is nine days to the next sail through the Shallows. You learn eleven songs, all of them hers, and she sells you a harp-frame at a very fair price.*

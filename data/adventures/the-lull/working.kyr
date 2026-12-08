@@ -1,24 +1,10 @@
 Module lull "The Lull" {
-  // ── The Weekday Club ──────────────────────────────────────────────────────────────────────────────────────────────
-  // Corin's plan: on the Working Day, from dawn to dusk, the Club will work in public for wages: mend the Shift Bridge
-  // to the Mill, which nobody has crossed since the strike. They think a day's wage-work will break the Hallowing. They
-  // are wrong about the wages and right about the day: the Lull holds while the valley wants it, and the Working Day
-  // shows, at the Watching, whose work was meant.
-  Person club "the Weekday Club" at mill_bridge {
-    Role "the young of Linger, sitting on the broken bridge with their legs over the leat". Ancestry human. Numbers 8. Peaceable.
-    Greets "Eight young people on the broken end of the bridge stop talking all at once and look at you, then at each other, then at you again, the way people do who have been talking about the very thing.".
-  }
   Initially Assert lullFolk(club). Initially Assert dayAt(club, mill_bridge). Initially Assert bedAt(club, weavers_row).
   Topic club_monday with club "Ask the Weekday Club what they would do with a Monday" when lullOpen() once {
     Says "They all talk at once, and then, because Corin glares, one at a time. A boy wants to be bored, properly, for a whole day, the way the Sixers say they are. A girl wants to start a thing and not finish it and come back to it. Tam Hollis wants to apprentice to the smith in Sixways and come home every evening with burnt hands. Kezia Pryce, if she is there, wants to be late for something. The smallest of them, a girl of fifteen with a squint, says she would like to have a birthday that was a different day from everybody else's, and the others go quiet.".
   }
   Topic club_mean with club "Ask the Weekday Club whether they mean it" when lullOpen() and knows(actor, working_day_plan) once {
     Says "They look at each other. 'Mean what?' says the boy who wants to be bored. 'To end it,' you say. 'All of it. Your grandparents' Lull.' Nobody says anything for a while. Then the girl with the squint says, 'We don't mean to end it. We mean to start something,' and Corin, without turning round, says, 'Same thing,' and the girl says, 'It isn't, though,' and nobody answers her.".
-  }
-  Person davy "Davy Mote" at mill_bridge {
-    Role "Aldith's brother, who wants to be a soldier". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner cheerful.
-    Greets "A gangling boy of seventeen with a stick he holds like a pike jumps down off the pier. 'Davy Mote. Are you a soldier? You look like a soldier. Have you been in a war?' He does not wait. 'I'm going to be a soldier. As soon as there's a Monday.'".
-    Greets again "Davy Mote salutes you with his stick, and the salute turns, halfway, into an attempt to straighten the stick, which is bent. 'Mended it twice,' he says. 'It is bent the same way both times. I think it has an opinion.'".
   }
   Initially Assert lullFolk(davy). Initially Assert dayAt(davy, mill_bridge). Initially Assert bedAt(davy, glossary).
   Topic davy_why with davy "Ask Davy Mote why he wants to be a soldier" when lullOpen() once {
@@ -71,7 +57,6 @@ Module lull "The Lull" {
     On discuss { Assert clubDisbanded(club). }
   }
   Relation clubDisbanded(group).
-
   // ── Who will come down to the Green ───────────────────────────────────────────────────────────────────────────────
   // Each Hand on the Working Day either means it or does not; the Lull ends only if one of those who asked for it comes.
   Relation joins(group). Relation means(group).
@@ -105,7 +90,6 @@ Module lull "The Lull" {
     On discuss { Assert hesterWatches(hester). Assert tobiasLovePath(tobias). }
   }
   Relation hesterWatches(group).
-
   // ── The Working Day ───────────────────────────────────────────────────────────────────────────────────────────────
   Relation workingBegun(place). Relation workingOver(place). Relation wardensCame(group). Relation wardensBroke(group).
   Relation wardensAside(group). Relation killedMeant(group). Relation bridgeBuilt(group). Relation corinHurt(group).
@@ -113,10 +97,6 @@ Module lull "The Lull" {
   Rule working_begins when dayThree() and lullOpen() and hour(clock) >= 6 and not workingBegun(lull_country) and not clubDisbanded(club) {
     If workingNamed(corin) { Assert workingBegun(lull_country). Assert held(corin). Assert held(club). Assert held(davy). Assert at(corin, mill_bridge). Assert at(club, mill_bridge). Assert at(davy, mill_bridge). }
     If not workingNamed(corin), Assert workingNamed(corin). }
-  Observe work_dawn at mill_bridge when working() and hour(clock) < 12 and not wardensBroke(club) "The Working Day. The young of Linger are on the broken bridge at the leat in their oldest clothes, with ropes and timbers and a cart of stone from the old wall of the Gardens, working: actually working, in the Lull, in daylight, sweating, with their sleeves rolled up. They are not very good at it. Davy Mote has fallen in the leat twice. Up on the Green the town has come out and stands along the bank to watch, the way it might watch a fire.".
-  Observe work_afternoon at mill_bridge when working() and hour(clock) >= 12 and not wardensBroke(club) "The Shift Bridge is half across the leat: new oak on the old piers, stone at the ends, and the young of Linger on it like ants, and others now among them.".
-  Observe work_broken at mill_bridge when working() and wardensBroke(club) "The new timbers of the Shift Bridge are in the leat. The Club sit on the bank in a row, wet, saying nothing. Corin Lindsell is holding her right hand in her left.".
-  Observe work_green at green as sign when working() "Everybody in Linger is at the leat bank by the Shift Bridge, watching the young work. Nobody is laying the Long Table.".
   // The Hands come down, as the morning goes.
   Rule hand_kezia when working() and hour(clock) >= 8 and not joins(kezia) and not hobdayKnows(hobday) { Assert joins(kezia). Assert means(kezia). Assert held(kezia). Assert at(kezia, mill_bridge). }
   Rule hand_wenna when working() and hour(clock) >= 8 and wedded(wenna) and not joins(wenna) { Assert joins(wenna). Assert means(wenna). Assert wennaHand(wenna). Assert at(wenna, mill_bridge). Assert abelHeld(abel). Assert at(abel, mill_bridge). }
@@ -127,9 +107,6 @@ Module lull "The Lull" {
   Rule hand_tobias when working() and hour(clock) >= 10 and tobiasComes(tobias) and not joins(tobias) { Assert joins(tobias). Assert means(tobias). Assert held(tobias). Assert at(tobias, mill_bridge). }
   Rule hand_hester when working() and hour(clock) >= 10 and hesterWatches(hester) and not hesterDead(hester) and not at(hester, mill_bridge) { Assert at(hester, mill_bridge). }
   Rule tobias_follows_hester when working() and hour(clock) >= 10 and hesterWatches(hester) and not joins(tobias) { Assert tobiasComes(tobias). }
-  Observe kezia_on_bridge at mill_bridge as sign when working() and joins(kezia) and not wardensBroke(club) "Kezia Pryce, in her best dress, is carrying stone, very badly, very fast, with a face like a lit lamp.".
-  Observe paid_on_bridge at mill_bridge as sign when working() and joins(folk) and not wardensBroke(club) "A dozen of the townsfolk have come down for Haskett's wages and are working at the stone-end, cheerfully, with their pay in their aprons.".
-  Observe hester_at_bridge at mill_bridge as sign when working() and at(hester, mill_bridge) "Hester Lindsell is sitting in a chair on the bank, wrapped in a quilt of strikers' shirts, watching with her bird's eyes, and telling everybody what they are doing wrong.".
   Rule tobias_arrives at mill_bridge when working() and joins(tobias) and at(party, mill_bridge) and not spreadFact(tobias_came_told)
     says "At ten o'clock, the bank goes quiet from the top. Tobias Lindsell is coming down the path from the Green, slowly, in his weaver's coat, with his sleeves already turned back. The Club stop working. Corin stops with a timber on her shoulder. He does not look at anyone. He goes to the stone-cart and takes a stone out of it in both hands, and walks out onto the new timbers with it, and sets it where it goes, and stands up, and looks at the Mill. Then he goes back for another. Along the bank, one of the Old Shift begins to cry, and another to laugh, and no one can tell which is which." { Assert spreadFact(tobias_came_told). }
   Entity tobias_came_told: fact "Tobias came down".
@@ -142,7 +119,6 @@ Module lull "The Lull" {
     On success { Assert workedBridge(actor). }
     Result "You work. You carry stone from the cart and pass timbers and hold ropes, and someone hands you a mallet, and the sun goes round, and nobody is in a hurry and nobody stops. The young of Linger work beside you the way you might dance a dance you have only seen done: with great seriousness, getting it wrong, getting it right. Somewhere in the afternoon you see Corin Lindsell on the middle of the bridge, filthy, with her hands on her hips, looking at what they have made, mud to the eyebrows, with her mouth open.".
   }
-
   // On the bridge, while the day goes on.
   Topic corin_working with corin "Ask Corin Lindsell how it is going" when working() and not wardensBroke(club) once {
     Says "Corin wipes her forehead with the back of a wrist and leaves a stripe of mud on it. 'Badly,' she says, delighted. 'Davy's been in the leat three times. Kezia dropped a stone on my foot. We put the first timber in upside down.' She looks along the bridge at the others, at the town on the bank. 'I've never been tired before,' she says. 'Not like this. Tired from something.' Then: 'Don't tell anyone I said it was good. It's supposed to be wages.'".
@@ -160,7 +136,6 @@ Module lull "The Lull" {
   Topic hester_working with hester "Ask Hester Lindsell how they are doing" when working() and at(hester, mill_bridge) once {
     Says "'Terribly,' says Hester, from inside her quilt. 'They've no idea. The boy's put that beam in like a man putting on a hat in a gale.' She watches Tobias carry a stone out along the timbers, slow and sure. 'He hasn't,' she says, differently. 'Look at him. He hasn't forgotten anything.' She closes her eyes, and opens them again, quickly, as if she might miss something.".
   }
-
   // ── The wardens ───────────────────────────────────────────────────────────────────────────────────────────────────
   // At noon Hobday brings the wardens down to stop it, unless he has been softened, or will not drag his daughter off a
   // bridge, or the Glossary has a ruling on the bank in a white apron.
@@ -172,12 +147,6 @@ Module lull "The Lull" {
   Rule wardens_stay_told at mill_bridge when working() and hour(clock) >= 12 and wardensStay() and at(party, mill_bridge) and not spreadFact(wardens_stayed_told)
     says "At noon Hobday Pryce comes down to the top of the bank with his staff and his sash and the wardens behind him, and stands there. He looks at the bridge, and at the young on it, and at his daughter, if she is there, and at Aldith Mote on the timbers in her white apron, if she is. He stands there while the shadow of the Mill crosses the water and reaches the bank. Then he plants his staff in the turf, and sits down on the bank beside it, and the wardens, after a moment, sit down beside him; and they watch, like everybody else." { Assert spreadFact(wardens_stayed_told). Assert wardensAside(wardens). }
   Entity wardens_stayed_told: fact "the wardens sat down".
-  Rule wardens_stay_quiet when working() and hour(clock) >= 12 and wardensStay() and not at(party, mill_bridge) and not wardensAside(wardens) { Assert wardensAside(wardens). }
-  Observe wardens_here at mill_bridge as sign when working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club) and able(wardens) "Hobday Pryce stands at the top of the bank with three wardens and their staves, red in the face, telling the young of Linger to rest, in a voice that is not resting. 'Down off it,' he says. 'Down off it, all of you, or we'll take you down. I'll give you till one.'".
-  Rule wardens_break when working() and wardensCame(wardens) and hour(clock) >= 13 and not wardensAside(wardens) and not wardensBroke(club) and able(wardens) and not routed(wardens)
-    says "At one o'clock the wardens go out onto the bridge. It is not a fight; the young of Linger do not know how to fight, and the wardens do not quite mean to. The new timbers go into the leat. The stone goes in after them. Davy Mote stands in their way with his stick and is knocked into the water. Corin Lindsell holds onto a timber, and a warden's staff comes down on her hand, and there is a sound, and she lets go. The warden, a Tolley, stands looking at his staff. He meant it. He did not know he did until it was done. It holds." {
-    Assert wardensBroke(club). Assert corinHurt(corin). Retract means(corin).
-  }
   Action talk_down(actor: group, site: place) "Talk Hobday Pryce down off the bank" {
     Requires able(actor) and company(actor) and at(actor, site) and at(hobday, site) and working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club).
     Resolve check(actor, persuasion, dc_hard).
@@ -196,6 +165,4 @@ Module lull "The Lull" {
     On success { Retract peaceable(wardens). Retract peaceable(hobday). Assert hostile(wardens, actor). Assert hostile(hobday, actor). Assert assails(wardens, actor). Assert assails(hobday, actor). }
     Result "You go and stand on the end of the new timbers with your hands where they can see them, and Hobday comes down the bank at you with the wardens, and nobody in the Lull has seen this in fifty-seven years.".
   }
-  Rule wardens_routed when working() and wardensCame(wardens) and (routed(wardens) or dead(wardens)) and not wardensAside(wardens) { Assert wardensAside(wardens). }
-  Rule warden_killed when (dead(wardens) or dead(hobday)) and dayThree() and not killedMeant(party) { Assert killedMeant(party). }
 }

@@ -1,31 +1,17 @@
 Module longman "The Long Man" {
-  Description "Hollow Water: the lake behind the Long Man, the Water-House on its island, and the town under it.".
-
   Place lakeshore "the lakeshore" is room within hollow at 0, 1.
   Place deep "the deep water" is room within hollow at 1, 1.
   Place water_house "the Water-House" is room within hollow at 2, 0.
   Place drowned_street "the drowned street" is room within hollow at 2, 1.
   Place face_house "the face-house" is room within hollow at 3, 1.
   Place last_house "the last house" is room within hollow at 2, 2.
-
   Passage lake_face "the lake face of the Long Man" is path between crest and lakeshore taking 20 minutes.
   Passage punt_way "out on Hollow Water" is ferry between lakeshore and deep taking 30 minutes.
   Passage island_way "the island landing" is ferry between deep and water_house taking 30 minutes.
   Passage house_steps "the steps below the Water-House" is steps between water_house and drowned_street.
   Passage face_door "a tall narrow door" is doorway between drowned_street and face_house.
   Passage last_door "a barred door" is door between drowned_street and last_house.
-
-  Thing punt "an old punt" on punt_way {
-    State beached blocking "An old punt lies drawn up in the reeds, grey with weather, its pole across the thwarts.".
-    State afloat "The punt rides at the edge of the reeds.".
-    Change launch "Push the punt off the reeds" from beached to afloat needing brawn.
-  }
   Observe punt_looked beside punt_way as event when tried(punt, looking) "She is old and grey with weather, but somebody keeps her: her seams are fresh-tarred, and the pole across the thwarts is new ash.".
-  Thing steps_water "the water over the steps" on house_steps is scenery {
-    State under blocking "Below the Water-House door, steps go down into the lake, and the lake closes over them.".
-    State drawn "The steps go down from the Water-House door into a street of grey houses, wet and shining.".
-  }
-
   Observe shore_scene at lakeshore when not drawn(hollow) "Reeds, and black water going away to the hills, so still it holds the sky. The cold comes off it like a cellar's. Far out, a square tower stands up out of the lake on an island no bigger than a barn.".
   Observe shore_drawn at lakeshore when drawn(hollow) "The lake has drawn back from the reeds a long stone's throw, leaving mud, and the stumps of trees older than any in the dale.".
   Observe deep_scene at deep when true "Out on the water the punt pole finds no bottom. The water is cold enough to ache, and too clear: far down, something pale, like a roof.".
@@ -38,55 +24,23 @@ Module longman "The Long Man" {
     Found by searching face_house "In the last mould on the last shelf lies a face already fired: grey, smooth, blind, never fitted to anything. Round the mould's rim runs a count of days in notches, the time it took to make.".
   }
   Item spare_face "a grey face, fired and never fitted" is keeper_mask at face_house hidden until moulds_read.
-  Thing last_bar "the bar across the last house's door" on last_door {
-    State barred blocking "A bar of black oak lies across the door in iron brackets, on the street side.".
-    State lifted "The oak bar leans against the wall beside the open door.".
-    Change lift "Lift the bar from the door" from barred to lifted at drowned_street.
-  }
   Observe bar_looked beside last_door as event when tried(last_bar, looking) "The oak is black with the water, not with age, and the brackets are on the street side: whoever barred this door meant it to stay shut from outside.".
   Observe last_house_scene at last_house when true "One room. A table is laid for four, with bowls, a jug, and bread gone to grey stone. Nothing has been moved but by the water.".
   Observe tally_seen at last_house when true "Down the door-post runs a tally of days, cut neat and even. It stops at forty-one." teaches last_count.
   Discovery last_count "The last house of the drowned town was barred from outside, with its table laid for a meal. The tally of days on its door-post stops at forty-one, the same count as the last notches in the keeper's niche. The Hesk meant to come back.".
-  Thing toy_bell "a child's bell of weirstone" at last_house {
-    State still "On the sill sits a child's toy, a little bell of grey weirstone no bigger than a fist.".
-    Tries pushing.
-  }
   Observe bell_looked near toy_bell when tried(toy_bell, looking) "A little bell of grey weirstone, cut, not cast. Its clapper is a pebble of bronze on a thread of gut gone as hard as wire.".
   Event bell_answered near toy_bell when tried(toy_bell, pushing) "It rings, clear and long. Far off, under the hill, something rings back, once." then {
     Assert rung(toy_bell).
   }
   Relation rung(entity).
-
   Discovery rod_fits "The square socket in the hub of the Water-House wheel is notched to the pattern of the dyke-reeve's rod: the rod is a key to it.".
   Discovery hesk_known "The words cut round the Water-House wall, read: WE GAVE THE LOW HOUSES TO THE WATER, SO THAT THE FIELDS WOULD BE DRY. WE WILL KEEP THE WALL AS WE KEPT THE HOUSES." {
     Found by searching water_house with lore "The notches round the walls are writing, the writing of the Mower's breastplate. Round and round the room, as near as it can be read: WE GAVE THE LOW HOUSES TO THE WATER, SO THAT THE FIELDS WOULD BE DRY. WE WILL KEEP THE WALL AS WE KEPT THE HOUSES.".
   }
   Discovery town_known "Under Hollow Water stands a town of the people who built the Long Man, drowned by its own builders.".
   Observe street_teaches at drowned_street when true "Whoever lived here walked out of these doors uphill, and let the water in after them." teaches town_known.
-
-  // The master wheel: worked with the rod, it draws the lake down by a man's height in two hours.
-  Thing wheel "the great wheel" at water_house {
-    State set "The great wheel stands with its square socket uppermost.".
-    State turned "The great wheel has been turned its full round; somewhere below, water is going out with a long sigh.".
-    Change turn "Set the rod in the socket and turn the great wheel" from set to turned needing sluice_rod.
-  }
   Observe wheel_looked near wheel when tried(wheel, looking) "The great wheel is grey as the wall and taller than a man. In its hub is a square socket, its edges notched in a close pattern, made for something that is not here.".
   Measure drawsAt(place).
-  Rule draw_begins when state(wheel, turned) and drawsAt(hollow) == 0 { Set drawsAt(hollow) to watch(clock). Increase drawsAt(hollow) by 12. }
-  Rule lake_drawn when state(wheel, turned) and drawsAt(hollow) > 0 and watch(clock) >= drawsAt(hollow) and not drawn(hollow)
-    says "Hollow Water goes down. It goes down the lake face of the Long Man a man's height, and the beck below the wall goes up the dale brown and roaring." {
-    Assert drawn(hollow). Assert state(steps_water, drawn). Assert drowned(low_field). Assert drowned(millhouse).
-  }
-  Observe mill_drowned at millhouse when drowned(millhouse) "The beck has come in through the millhouse door. The wheel has stopped, jammed with branches, and Hob Teller is standing in his own millpond to the knees.".
-
-  // The Old Jack keeps the deep water.
-  Person jack "the Old Jack" at deep {
-    Role "a pike as long as the punt". Species great_pike. Level 4.
-    Temperament ambush.
-    Warns "A shadow longer than the punt turns under the water, slowly, and comes up beneath you. It has seen you see it.".
-    Comes "The water opens beside the punt, and the Old Jack comes up out of it with its mouth wide.".
-  }
-
   // What the company is asked, and what it comes to see it must do.
   // Toward the Mower itself, wherever it has been seen (PL-14: the aim had named only the bounty, a thing known).
   Objective lay_mower when knows(party, bounty_known) and not paidBounty(venn) and able(mower) and not knows(party, mower_keeps) toward mower "Aldous Venn will pay forty crowns for the Mower's mask.".

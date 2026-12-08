@@ -1,0 +1,6 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+EVENT word_old when (keptPromise(ossel) or released(ossel) or noteVoid(ossel) or noteTorn(ossel) or saultHoldsNote(ossel) or foreclosed(ossel)) and not stale(word)
+(Assert stale(word).)

@@ -1,0 +1,21 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+SITUATION larum-grave at larum_chapel
+[when buriedLarum(torold)] [as feature] *Through the chapel's little window you can see the new grave in the corner of the yard by the wall, with no name on it yet, and frost on it that does not melt.*
+---
+SITUATION ice-grave at ice_foot
+[when buriedIce(torold)] [as feature] *Beside the little cairn, under clear new ice, Halvard Eld lies with his eyes shut and his sword on his chest, like a man under deep water.*
+---
+// Torold, afterwards.
+SCENE torold-after-grave with torold
+> [id torold_after_grave] [once] [when toroldMourned(torold)] Ask Torold Hame how he does
+*Torold is sitting on the empty bier, which nobody has taken away, with his hands hanging between his knees.*
+TOROLD. I don't know. I've never done this.
+*He looks at the spears.*
+TOROLD. None of us has. Two hundred years I've watched men go down, and got up beside them at the Hour.
+*He is quiet.*
+TOROLD. Is this what it's like for you? Down there? All the time?
+*You tell him yes. He nods slowly.*
+TOROLD (he says). Then I don't know how you stand it. Or how you'd stand it any other way.

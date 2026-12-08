@@ -1,0 +1,144 @@
+---
+id: lull
+title: The Lull
+---
+// ── The first sight of the valley ─────────────────────────────────────────────────────────────────────────────────
+SITUATION shoulder-first at tump_shoulder
+[id shoulder_first] [unless sawValley] [when lullOpen()] *The road comes over the shoulder of a round green hill and the whole valley is below you at once: beech woods on both slopes going copper, a tarn at the head of it like a dropped coin, a river, a grey town of long-windowed houses, and above the town a mill of seven storeys with every window dark. Smoke goes straight up from the chimneys. Nothing moves fast. The noise that comes up to you is birds, and a fiddle, and somebody laughing a long way off, and under it all, so faint you have to stop to hear it, nothing at all: no hammer, no wheel, no cart.*
+[id shoulder_scene] [if sawValley] [when lullOpen()] *The shoulder of the Tump, where the Lull road comes over and the valley opens below: the woods, the tarn, the town, the dark mill. A path goes up to the Strike Post on the top.*
+[id shoulder_dark] [when folded()] *The shoulder of the Tump in a dark with no stars in it. Below, where the town is, there is no light at all. Behind you the road goes up into the dark and does not come down anywhere.*
+---
+SITUATION post-scene at strike_post
+[id post_scene] [when lullOpen()] *The top of the Tump: short turf, a ring of sky, and the Strike Post, an old loom-beam set upright in the ground and hung from top to foot with ribbons, hundreds of them, red and blue and faded to no colour, one for every child born in the Lull, tied on the Lullday they were born. The newest are at the bottom, within a child's reach. Somebody has carved into the beam, very deep, WE ASKED.*
+[id post_dark] [when folded()] *The Strike Post on the dark top of the Tump. The ribbons move, though there is no wind.*
+[id post_asked] [when lullOpen()] [as feature] *The grass round the post is worn bare in a ring, where people stand to tell the story.*
+---
+// ── Linger green and the Long Table ───────────────────────────────────────────────────────────────────────────────
+SITUATION green-morning at green
+[id green_morning] [when lullOpen() and hour(clock) < 12] *Down the middle of Linger green runs the Long Table, two hundred yards of trestles end to end, and people are wandering out with cloths and bowls to lay it, in no order, as the fancy takes them. Round the green stand grey weavers' houses whose top floors are all window, the long loom-lights of the old trade, now hung with plants and curtains and, in one, a cello. Nobody is hurrying. A man is asleep on a bench in the sun with his hat over his face and a child asleep on him.*
+[id green_afternoon] [if from 12 o'clock] [when lullOpen() and hour(clock) < 19] *The Long Table runs the length of the green, half-laid, with bowls of fruit on it and a cat walking down it. People sit about in the sun, talking, mending, playing draughts on the table's end; somebody is teaching a small boy to whistle, and the boy is not getting it, and nobody minds. On the Gift Hall steps a Glosser in a white apron is reading out something from a board, to a small crowd that keeps interrupting.*
+[id green_evening] [if from 19 o'clock] [when lullOpen() and lawDay() and hour(clock) < 21] *The whole town is at the Long Table: four hundred people on benches the length of the green, under lanterns strung on poles, with the food going up and down it hand to hand. The Old Shift sit at the top, by the chapel. At the bottom the children have a table of their own and are under it more than at it. Everybody's eyes keep going to the things set out on the grass in front of the Table, a little apart: a chair, a quilt, a cake, a clock.*
+[id green_night] [if from 21 o'clock] [when lullOpen()] *The Long Table is being cleared by whoever is nearest, and the lanterns are going out one by one along the poles. A few people are still talking at the far end. Somebody plays a last tune in the music room over the Open Hand, and people stop on their way home to hear the end of it.*
+[id green_dark] [when folded()] *Linger green in a dark without stars. The Long Table is a shape. The houses are shapes, every window black. Something grey and fine drifts across the grass at the height of your knee, like lint off a loom, or fog; it parts round your legs and closes again behind you without a sound.*
+[id green_birds] [when lullOpen() and hour(clock) < 19] [as ambience] *Starlings everywhere: on the ridges, on the Table, on the ropes of the lanterns, talking.*
+---
+// ── The people of Linger, together ────────────────────────────────────────────────────────────────────────────────
+PERSON folk: the people of Linger, at gardens
+Role "townsfolk of the Lull, in grey-gold coats fifty years old and good as new". Ancestry human. Numbers 6.
+Peaceable.
+*Half a dozen people look round and smile, the way people smile who have nowhere to be.*
+---
+// ── The Open Hand ─────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION open-hand-scene at open_hand
+[id open_hand_scene] [when lullOpen()] *A big low room with the fire going and every table laid, though it is nobody's mealtime. There is no counter, and no tap, and no slate of prices. There is a great deal of food, and a man in an apron whose whole face lights up when you come in, which is slightly alarming.*
+[id open_hand_dark] [when folded()] *The Open Hand's room is dark and cold, and the fire is out. Somebody is asleep in a chair by it, with his apron on.*
+---
+PERSON matthias: Matthias Gale, at open_hand
+Role "who keeps the Open Hand, for love". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+Likeness "innkeeper".
+MATTHIAS (says the man in the apron) (and comes at you with his arms out). A guest! A guest, a guest. Sit. No, here, by the fire. Have you eaten? You haven't eaten. Mabyn! A guest!
+*He has your coat off you before you have agreed to anything.*
+MATTHIAS. Matthias Gale, the Open Hand, and I want you to know before anything else that I adore you. I adore all guests. It's a weakness. Sit.
+AGAIN:
+*'You came back!' says Matthias Gale, with real joy, and then at once, anxiously: 'Have you eaten?'*
+---
+// ── The Chapel of the Birds ───────────────────────────────────────────────────────────────────────────────────────
+SITUATION chapel-scene at chapel
+[id chapel_scene] [when lullOpen()] *The Chapel of the Birds has no roof. It never had one: it has rafters, black with age and white with birds, and the sky through them. There is no altar. There is a long bench round the walls, and in the middle of the flagged floor a stone basin full of rainwater where the starlings bathe and argue. Carved over the arch on the inside: SHE LULLS THE LIVING.*
+[id chapel_dark] [when folded()] *The roofless chapel in the dark. The rafters are full of birds that do not move or make any sound. The basin is very still.*
+[id chapel_dusk] [if from 19 o'clock] [when lullOpen()] [as ambience] *At dusk the starlings leave the rafters all at once, with a noise like a sheet shaken out, and go over the Tump in a cloud that turns on itself, black, then grey, then black.*
+---
+// ── The Almshouse of the Old Shift ────────────────────────────────────────────────────────────────────────────────
+SITUATION alms-scene at almshouse
+[id alms_scene] [when lullOpen()] *A long low room with a fire at each end and a row of high-backed chairs between, and in the chairs the Old Shift: the strikers, the eleven of them that are left, in their seventies and eighties, in coats of the first Lull-cloth ever woven. On the wall over the fire at one end, framed, is a weaver's shirt, torn at the shoulder; over the other, a shuttle. They are arguing, comfortably, about something that happened fifty-seven years ago.*
+[id alms_dark] [when folded()] *The Almshouse in the dark, the row of high-backed chairs, and in every one of them an old man or woman asleep upright, with their hands open on their knees.*
+---
+PERSON old_shift: the Old Shift, at almshouse
+Role "the eleven strikers who are left, in their chairs". Ancestry human. Numbers 11. Peaceable.
+*Eleven old faces turn to look at you, and an old woman at the near end says: 'Another one come to hear about the Strike. Sit down. We'll tell it you, and then we'll tell it you right.'*
+---
+SCENE shift-tobias with old_shift
+> [id shift_tobias] [once] [when lullOpen()] Ask the Old Shift about Tobias Lindsell
+*'Tobias tells it best,' they say. 'He was at the window when we came out. He saw it all.' 'He was the last down off the Tump,' says the one-eyed man. 'Carried Nell Lumb on his back.' 'He's not been himself,' says the old woman. 'Since Hester took bad. He sits with her. He'll not come to the Table.' A silence. 'Not like him,' someone says. 'Not like him at all.'*
+(learn tobias_at_window)
+---
+// ── Weavers' Row, the chandlery, the Gardens ──────────────────────────────────────────────────────────────────────
+SITUATION row-scene at weavers_row
+[id row_scene] [when lullOpen()] *A lane of weavers' cottages, each with its long window at the top, each window open. Out of one comes the sound of a loom going, slowly, stopping, going again: somebody weaving something for somebody. Out of another, an argument about a cake.*
+[id row_dark] [when folded()] *Weavers' Row in the dark. Through the long windows, if you put a light up to them, you see people asleep in their beds with their hands open on the covers, and they do not wake when the light goes over their faces.*
+---
+SITUATION spurling-scene at spurling_shop
+[id spurling_scene] [when lullOpen()] *A chandlery that has nothing to sell and is full: candles hung in bunches from the beams by their wicks, spurling and beeswax and some green ones that smell of bay, and a girl at a bench dipping them, very slowly, with her tongue between her teeth.*
+[id spurling_dark] [when folded()] *The chandlery in the dark, the candles hanging in their bunches. Somebody is asleep at the bench with her head on her arms.*
+---
+SITUATION piran-scene at piran_shop
+[id piran_scene] [when lullOpen()] *A carver's workshop with the shavings swept into a heap for the gardens, and on every shelf small animals in limewood: hares, a heron, an owl, a woman's head, the same woman's head, again, again, at different ages.*
+[id piran_dark] [when folded()] *The carver's workshop in the dark. The little carved heads on the shelves, a row of them, all one woman.*
+---
+SITUATION gardens-spring at gardens
+[id gardens_spring] [when lullOpen() and season(clock) <= 1] *The Pleasure Gardens slope down to the Idle in strips, each strip somebody's: beans up poles, early peas, cabbages in rows so straight they must be a joke. There are more than the town could eat. Children are racing wheelbarrows down the main path, which is apparently the harvest, and an old man is keeping score.*
+[id gardens_summer] [when lullOpen() and season(clock) == 2] *The Pleasure Gardens in high summer, heavy with it: beans, marrows, currants, everything a week further on than it was last Lullday, as it always is. Children are picking for a prize nobody has named. Somebody's strip has gone to seed and been left to, and has a board in it saying RESTING.*
+[id gardens_autumn] [when lullOpen() and season(clock) == 3] *The Pleasure Gardens in autumn: the last beans, apples on the espaliers, the potatoes up and lying out to dry in rows, and every week further on than it was. The Lull-born talk of the year as if it were weather: 'it was blossom on Tuesday', meaning seven Lulldays ago, which is seven weeks of the world's.*
+[id gardens_winter] [when lullOpen() and season(clock) >= 4] *The Pleasure Gardens under frost: leeks, kale, a row of cloches made of old window-glass. A child is breaking the ice on the water-butt with great seriousness, and a woman is watching her as if it were the theatre.*
+[id gardens_dark] [when folded()] *The Gardens in the dark. You can hear them growing: a creak, a tick, a leaf turning over. Things are a week further on every time the Lull opens; this is when.*
+---
+// ── The Gift Hall ─────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION hall-scene at gift_hall
+[id hall_scene] [when lullOpen()] *The old Cloth Hall: a long room under a hammer-beam roof, with the wool-weighing beam still hanging from the middle of it on its chains, now used to swing children. Along the walls are shelves, and on the shelves are things that held: a pair of boots, a cake under a glass, a quilt of strikers' shirts, a child's clay horse, a lute, each with a card in a careful hand saying who made it, and for whom, and when. At a table by the door people exchange courtesies, two at a time, with a Glosser in a white apron sitting between them like a referee.*
+[id hall_dark] [when folded()] *The Gift Hall in the dark. On the shelves, everything that held, in rows. The beam hangs on its chains, quite still.*
+---
+PERSON mabyn: Mabyn Gale, at gift_hall
+Role "who keeps the courtesy table at the Gift Hall". Ancestry human. Peaceable. Pronouns she.
+Manner cheerful. Likeness "farmer".
+*A broad woman with flour on her forearms and a pencil behind her ear waves you over to the table by the door.*
+MABYN (CONT'D). Courtesies? You'll want courtesies. You give me something, I give you something, at the same moment, and neither of us asks; Glosser Mote sees it's fair, and then it's not trade, it's two presents.
+*She beams.*
+MABYN. Mabyn Gale. Linnet's mother. Matthias's wife, God help me. What do you need?
+AGAIN:
+MABYN GALE (and pushes a honey-cake at you before you can speak). There you are.
+---
+// Courtesies: two gifts at once. They hold, because the Lull gives meaning to: what the company gives, it gives.
+SITUATION courtesy-bread
+> [id courtesy_bread] [when at(mabyn, site) and lullOpen() and hour(clock) < 19] "Exchange courtesies with Mabyn Gale: two coin and a loaf of bread for the road each way"
+*You put two coins on the table and Mabyn puts down three loaves wrapped in a cloth, at the same moment, and the Glosser looks from one to the other and says, 'Courtesy,' and Mabyn says, 'Thank you,' and so, you find, do you.*
+(pay 2 gold) (Increase quantity(mabyn, gold) by 2.) (Increase quantity(actor, rations) by 3.)
+> [id courtesy_candles] [unless candlesGiven] [when at(mabyn, site) and lullOpen() and hour(clock) < 19] "Exchange courtesies with Mabyn Gale: a coin and a bundle of Spurling's candles each way"
+*Mabyn puts down a bunch of green bay-scented candles, tied by their wicks, as you put down your coin.*
+MABYN. Wenna Spurling's. She dips them for whoever's going into the dark. You'd be surprised who does.
+(pay 1 gold) (Increase quantity(mabyn, gold) by 1.) (+1 spurling_candles) (candlesGiven)
+---
+SCENE mabyn-courtesy with mabyn
+> [id mabyn_courtesy] [once] [when lullOpen()] Ask Mabyn Gale why the Glosser watches every courtesy
+MABYN. Because if I gave you a loaf meaning to get your coin, (beat) and you gave me a coin meaning to get my loaf, that's a sale, and at sunset the loaf's back on my table and the coin's back in your purse and we've both had a wasted afternoon. So we give. Properly. And the Glosser sees we gave properly, so nobody can say after.
+*She lowers her voice.*
+MABYN. Half of it's for show. You can't fool the sunset. But it makes people feel better, and Glosser Mote's a nice girl and needs something to do.
+---
+// ── The Glossary ──────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION glossary-scene at glossary
+[id glossary_scene] [when lullOpen()] *The Glossary is a tall narrow house full of boards: wooden boards, painted white, each lettered with a Gloss and its number and hung on pegs, floor to ceiling, room after room, like a library written on doors. Gloss 1: THAT REST IS NOT IDLENESS. Gloss 7: THAT A KINDNESS EXPECTING THANKS IS A LOAN. Gloss 1,104: THAT WHISTLING WHILE ONE SWEEPS MAKES THE SWEEPING PLAY, IF THE TUNE BE ONE'S OWN. Gloss 2,213, newly painted: THAT A CAT WHICH BRINGS A MOUSE IS NOT IN SERVICE. A young woman in a white apron stands on a ladder, painting.*
+[id glossary_dark] [when folded()] *The Glossary in the dark: board after board, and the young Glosser asleep at the foot of her ladder with the brush still in her open hand.*
+[id glossary_912] [when lullOpen()] [as feature] *In a corner one board hangs face to the wall.*
+[id glossary_912_seen] [if you know simeon_banned] [when lullOpen()] [as feature] *The board turned to the wall will be nine hundred and twelve.*
+---
+PERSON aldith: Aldith Mote, at glossary
+Role "a young Glosser in a white apron with no pockets". Ancestry human. Calling cleric. Level 1.
+Trait vitalist. Peaceable. Pronouns she. Manner compassionate. Likeness "scholar".
+*The young woman on the ladder looks down, with paint on her nose.*
+ALDITH (CONT'D). Oh! A Sixer. Hello. I'm Aldith Mote, I'm a Glosser, the most junior one, they give me the painting.
+*She climbs down.*
+ALDITH. Could I ask you something? You don't have to answer. Do things come undone outside? At sunset? Ever?
+AGAIN:
+*Aldith Mote turns on her ladder with paint on her nose and a second colour on her ear.*
+ALDITH. The same wall. I painted it blue yesterday, and in the morning it was the colour it was. I am now painting it a colour I do not like, to see if that holds.
+---
+SCENE aldith-doctrine with aldith
+> [id aldith_doctrine] [once] [when lullOpen()] Ask Aldith Mote what the Glossers hold the law to be
+ALDITH (says Aldith promptly). Gloss twelve. That what is done for wages, or under compulsion, is undone at the going down of the sun. And everything else is a footnote to it.
+*She looks at the boards, and lowers her voice.*
+ALDITH. Two thousand two hundred footnotes. I paint them. And sometimes I think if you need two thousand two hundred footnotes, perhaps the text is wrong.
+*She looks horrified at herself.*
+ALDITH. Don't tell the Reeve.
+(learn glosser_doctrine)
+---
+SITUATION hall-watching at gift_hall
+[when lullOpen() and hour(clock) < 19] [as ambience] *A child swings on the old weighing-beam, very high, and the Glosser at the table says 'Mind,' without looking up.*

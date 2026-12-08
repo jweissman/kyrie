@@ -1,16 +1,5 @@
 Module tessary "What Tessary Owes" {
   Relation tsoDangerSettled(group). Relation tsoRiHelped(group).
-
-  Person tso_counting_leader "Sergeant Ennet Wyle" nowhere {
-    Role "a board-sergeant who makes the flood’s ledger serve the Ash". Ancestry human. Calling warrior. Level 5.
-    Temperament obedient. Uses go, assail. Plans 5 steps.
-    Warns "Sergeant Ennet Wyle has turned the low-water board into a muster roll. Three spearmen hold the causeway for him.".
-  }
-  Person tso_counting_party "the three causeway spearmen" nowhere {
-    Role "causeway spearmen who collect names from dwellings below the tide mark". Ancestry human. Calling warrior. Level 2. Numbers 3.
-    Temperament wary. Uses go, assail. Plans 4 steps.
-    Warns "Three spearmen wait where the causeway narrows. Their officer has a board of names and a tide clock.".
-  }
   Initially Assert serves(tso_counting_party, tso_counting_leader).
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at causeway_end {
@@ -41,9 +30,4 @@ Module tessary "What Tessary Owes" {
     On success { Assert tsoDangerSettled(actor). Retract at(tso_counting_party, causeway_end). Retract at(tso_counting_leader, causeway_end). }
     Result "The table shows a dry cut below the causeway. The party reaches the far bank before Wyle can call the names again.".
   }
-  Topic tso_ri_help with nan "Ask Nan Teazle to lend the Rì her tide-table" when befell(company_sworn_ri) and not tsoRiHelped(actor) once {
-    Says "Nan Teazle opens the tide-table on the right hour. “The causeway is dry before Wyle’s men can turn back. Take the safe crossing.”".
-    On discuss { Assert tsoRiHelped(actor). Give tide_table to actor. }
-  }
-
 }

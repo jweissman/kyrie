@@ -1,0 +1,14 @@
+---
+id: lowwater
+title: Low Water
+description: What has been reading the counted water: the Reflected that climb out of the Mere at night, the hymnal that came with its cuts already marked, and the Second Reader of the Collegium.
+---
+// The Reflected: water that has learned to stand up in the shapes of people, left for right.
+PERSON reflected: the Reflected, at mere_edge
+Role "figures of water, standing". Numbers 3. Peaceable.
+Seen when dark() and approach(bowl) >= 1 and not broken(reckoner).
+---
+// The hymnal Orr cut from: a scholarly edition, a gift, with the cuts already marked in a hand not hers.
+THING orr_hymnal: the Cantor's working hymnal, at cantor_room
+MARKED. On the clavichord lies the hymnal the Cantor works from, a handsome edition in green boards, its pages scored with her pencil.
+Tries looking.

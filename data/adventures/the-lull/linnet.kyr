@@ -1,23 +1,7 @@
 Module lull "The Lull" {
-  // ── Linnet ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  // Linnet Gale plays the Watching in. Nothing she makes can come apart, because a tune is not a thing; and every tune
-  // she makes is sung once and forgotten, because in the Lull nothing ever happens that a tune could be about. For her
-  // the company is there every day. She notices what a week does to someone.
-  Observe loft_scene at linnet_loft when lullOpen() "A long room under the roof of the Open Hand, all window on one side, the old loom-light: a fiddle on a nail, a bench, music written on the whitewashed wall in charcoal and rubbed out and written again until the wall is grey with it, and a young woman sitting in the window with her feet up, playing something and stopping and playing it differently.".
-  Observe loft_dark at linnet_loft when folded() "The music room in the dark. The young woman is asleep on the window-seat with the fiddle across her knees and her hands open on it. You could touch her shoulder. She would not wake.".
-  Observe linnet_plays at green as sound when lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and at(linnet, green) "At the top of the Long Table Linnet Gale is playing, standing on the bench: a dance, then a slow air, then something new that nobody knows, which the Table listens to with its spoons held still.".
-  Person linnet "Linnet Gale" at linnet_loft {
-    Role "who plays the Watching in". Ancestry human. Calling bard. Level 2. Peaceable. Pronouns she. Manner cheerful.
-    Likeness "minstrel".
-    Greets "The young woman in the window stops playing and looks at you over the fiddle. 'Oh, you're new,' she says, delighted. 'Nobody's new. Sit down. No: stand there, where the light is.' She plays four notes, looking at you, and nods. 'Linnet. That's you, that bit. I'll use it.'".
-    Greets again "Linnet looks up from the fiddle and plays your four notes at you, by way of hello.".
-    Joins "Linnet takes the fiddle off its nail and puts it under her arm, and looks round the music room as if she were memorising it, and then does not look back.".
-    Wants keepsake_kind.
-  }
   Initially Assert lullFolk(linnet). Initially Assert dayAt(linnet, linnet_loft). Initially Assert bedAt(linnet, linnet_loft).
   Initially Set hire(linnet) to 0.
   Measure linnetWarm(group). Relation linnetLoves(group). Relation linnetTune(group). Relation linnetSawDay(group). Measure linnetLast(group).
-  Rule linnet_remembers when addressed(linnet, party) and linnetLast(linnet) != lullCount(clock) { Set linnetLast(linnet) to lullCount(clock). Increase linnetWarm(linnet) by 1. }
   Topic linnet_tunes with linnet "Ask Linnet Gale about her tunes" when lullOpen() once {
     Says "'I make one a day,' says Linnet. 'Every day. A Lull's worth of tunes. Fifty-seven years of Lulldays, and my mother says there were fiddlers before me making one a day too.' She plucks a string. 'They can't ravel. A tune's not a thing. But nobody keeps them. Nothing happens here for a tune to be about, so they sing it once at the Watching and in the morning it's gone, like a dream, and I make another.' She looks at the charcoal on the wall. 'I'd like to make one that everybody sings next week. Next year. One that's about something.' She laughs. 'I'd need something to happen.'".
     On discuss { Assert knows(actor, linnet_wants). }

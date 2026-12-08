@@ -1,0 +1,43 @@
+---
+id: lull
+title: The Lull
+---
+PERSON hob: Hob Linsey, at tarn_shore
+Role "who keeps bees at the tarn". Ancestry human. Peaceable. Pronouns he. Manner stoic. Likeness "hermit".
+*The man in the boat sits up with bees in his beard and looks at you without hurry.*
+HOB (he says). Don't flap. They don't mind you. They mind flapping.
+*He climbs out.*
+HOB. Hob Linsey. These are mine, or I'm theirs; it's been argued both ways.
+AGAIN:
+*Hob Linsey lifts a hand, slowly, so as not to annoy the bees, and the bees, who are annoyed anyway, go on with it.*
+HOB. They know you. That is a compliment, or a warning. In the Lull, I find, they are generally the same.
+---
+PERSON brock: the Old Brock, at brock_sett
+Role "a badger the size of a pony, grey with age, scarred across the shoulders". Species lull_brock. Level 5.
+Pronouns he. Temperament territorial. Lair brock_sett. Refuge brock_sett. Fears flame.
+Flinches "The Old Brock shies from the flame with a cough of rage and goes down into the bank.".
+WARNS:
+*Something comes up out of the biggest hole and stands in the leaves, and it is a badger, and it is as big as a pony, and there is a long bare scar across its shoulders where something went in and came out again. It does not run. It has been killed once already, and it remembers. It will not have you at its sett; it will give you the time it takes to back away, or to show it something it wants more than you.*
+COMES:
+*The Old Brock comes at you low and fast, the way badgers do, as if the ground were throwing it.*
+PLEADS:
+*The Old Brock backs into the mouth of the sett with its head low, grunting, and will not come out again.*
+---
+// Laid for the bounty, he gets up at sunset. Laid meaning it, he does not.
+PERSON brock_risen: "the Old Brock, up again", at limbo
+Role "a badger the size of a pony, with two scars now, and his eyes red". Species lull_brock. Level 6.
+Pronouns he. Temperament savage. Lair brock_sett.
+COMES:
+*The Old Brock comes up out of the leaves at you, the second scar open and dry across his ribs where your blow went in, and he does not stop to warn you this time; he has been killed for hire twice, and he means it.*
+---
+SCENE hobday-bounty-paid with hobday
+> [id hobday_bounty_paid] [once] [when lullOpen() and dead(brock) and bountyTaken(party) and not bountyPaid(party)] Tell Hobday Pryce that the Old Brock is laid
+*Hobday counts out ten coins into your hand, beaming.*
+HOBDAY. Freely given.
+*Then he looks at the sky, at where the sun is, and his beam goes thoughtful.*
+HOBDAY (he says). You'll want to be over the Tump with that before sunset. Just to be safe.
+(Assert bountyPaid(party).) (10 gold more) (Decrease quantity(hobday, gold) by 10 or to nothing.)
+---
+EVENT bounty_ravels once when lullDusk() and bountyPaid(party) and inLull(party)
+*At sunset the ten coins of Hobday's bounty go out of your purse like water out of a cupped hand, back to his, and are gone. A wage comes undone in the Lull with the work it paid for.*
+(Decrease quantity(party, gold) by 10 or to nothing.) (Increase quantity(hobday, gold) by 10.)

@@ -1,13 +1,4 @@
 Module hessel "The Banns at Hessel" {
-  // ── Mr Pyne ───────────────────────────────────────────────────────────────────────────────────────────────────────
-  // The curate of Saint Ebba's, twenty-four. He has read banns for two years and has never once been answered at "If
-  // any of you know cause". He has a recurring dream in which he is. This Sunday, he will be, or he will not.
-  Person pyne "Mr Pyne" at vestry {
-    Role "the curate of Saint Ebba's, very young, very thin, very clean". Ancestry human. Calling cleric. Level 1. Peaceable. Pronouns he. Manner compassionate.
-    Greets "The young curate jumps up from the vestry table as if you had caught him at something, which you have: he was practising, under his breath, the form for the publication of banns. 'Oh!' he says. 'Forgive me. How may I serve you?'".
-    Greets again "Mr Pyne smiles at you nervously.".
-    Wants licence_kind.
-  }
   Rule pyne_vestry when not at(pyne, vestry) and not readingNow() and not weddingNow() and hour(clock) >= 7 and hour(clock) < 20 { Assert at(pyne, vestry). }
   Rule pyne_reads when readingNow() and not at(pyne, ebba_nave) { Assert at(pyne, ebba_nave). }
   Rule pyne_weds when weddingNow() and not at(pyne, ebba_nave) { Assert at(pyne, ebba_nave). }
@@ -20,7 +11,6 @@ Module hessel "The Banns at Hessel" {
     Says "Mr Pyne sits down. He goes very white, and then, oddly, he goes calm, the way a man does when the thing he has been dreading turns out to be a thing. 'Married,' he says. 'Then it is an impediment. A true one.' He takes up the prayer book and finds the place. 'The rubric says pause. It does not say for how long.' He looks at you. 'I shall pause,' says Mr Pyne, 'until somebody says something, if it takes all morning. And I shall look at Mr Wenlock while I do it.'".
     On discuss { Assert pyneReady(pyne). }
   }
-
   // ── The third reading ─────────────────────────────────────────────────────────────────────────────────────────────
   // Sunday, morning service at eleven. At ten past, Mr Pyne publishes the banns of Ismay Cherrett and Rupert Wenlock for
   // the third time of asking, and pauses. In the pause anyone may speak. At twenty past, the pause is over.
@@ -37,9 +27,6 @@ Module hessel "The Banns at Hessel" {
   Rule church_wenlock when readingNow() and not at(lady_wenlock, ebba_nave) and not wenlockGone(wenlock) { Assert at(lady_wenlock, ebba_nave). }
   Rule church_mopsa when readingNow() and not at(mopsa, ebba_nave) and not mopsaAway(mopsa) and not mopsaHouse(mopsa) { Assert at(mopsa, ebba_nave). }
   Rule church_scrope when readingNow() and not at(scrope, ebba_nave) { Assert at(scrope, ebba_nave). }
-  Observe reading_scene at ebba_nave when readingNow() and not inPause() "Saint Ebba's is full for morning service: the Season in its Sunday best, fanning itself under the memorial tablets. The Cherretts are in the third pew; the Wenlocks across the aisle; Mrs Scrope behind both, where she can see.".
-  Observe pause_scene at ebba_nave when inPause() "Mr Pyne reads it, in his clear young voice: I publish the banns of marriage between Ismay Cherrett, spinster, of this parish, and the Honourable Rupert Wenlock, bachelor, of the parish of Saint Cuthbert. This is the third time of asking. If any of you know cause, or just impediment, why these two persons should not be joined together in holy matrimony, ye are to declare it. And he stops. Saint Ebba's waits. Somebody coughs. Mr Pyne does not go on.".
-  Observe pause_ready at ebba_nave when inPause() and pyneReady(pyne) "Mr Pyne is looking straight at Rupert Wenlock, and does not look away, and does not go on, and goes on not going on. The pause stretches. The Season begins to look at the curate, and then at where the curate is looking.".
   // In the pause.
   Action declare_cause "Stand up and declare the cause: that Rupert Wenlock has a wife living" at ebba_nave {
     Grave "Before the whole Season, in church. It cannot be unsaid.".
@@ -80,8 +67,6 @@ Module hessel "The Banns at Hessel" {
   Rule pause_ends_away when thirdDay() and hour(clock) >= 12 and not bannsStopped(ebbas) and not bannsWithdrawn(ebbas) and not bannsDone(ebbas) { Assert bannsDone(ebbas). }
   // After a stopped reading, everyone goes home; Rupert goes down the hill to Quay Lane.
   Rule reading_scatters when bannsStopped(ebbas) and thirdDay() and hour(clock) >= 12 and not rupertAway(rupert) and not grandmother(lady_wenlock) { Assert rupertAway(rupert). Assert at(rupert, hetty_shop). }
-  Observe rupert_with_hetty at hetty_shop when rupertAway(rupert) and at(rupert, hetty_shop) "Rupert Wenlock is behind Hetty's counter in his shirt-sleeves with the baby on his knee, and his hat on the peg, and he does not get up when you come in, because he is home.".
-
   // ── Monday at ten ─────────────────────────────────────────────────────────────────────────────────────────────────
   // The banns read and unanswered, the wedding is at ten on the fourth morning. Hetty is on the steps with Jack, and
   // Rupert cannot walk past them. It is not a scene she meant to make; it is the scene there is.
@@ -92,16 +77,10 @@ Module hessel "The Banns at Hessel" {
   Relation ismayJilted(group).
   Rule wedding_told at abbey_yard when weddingBroken(ebbas) and weddingNow() and not spread(wedding_told) says "At ten o'clock the Abbey Yard is full of the Season come to see the canal money marry the peerage. On the steps of Saint Ebba's a young woman in a good bonnet is standing with a baby on her hip, not making a scene; only standing. Rupert Wenlock comes across the yard in a blue coat with a flower in it, and sees her, and stops. He stands there in front of the whole Season until the sexton coughs. Then he goes up the steps, past the church door, to her, and takes the baby, and stands beside her; and the Season understands, all at once, the way a crowd does. Inside the church Ismay Cherrett is waiting at the altar on her grandmother's arm, and Mr Pyne has to go and tell her." { Assert spread(wedding_told). }
   Entity wedding_told: fact "the wedding at Saint Ebba's".
-
   // ── A licence from Orm ────────────────────────────────────────────────────────────────────────────────────────────
   // The bishop's surrogate at Orm grants marriage licences, without banns, for a fee; his clerk at the gate will sell, for ten coin,
   // one with the names left blank, for a consideration, which is not lawful and is done every day.
   Kind licence_kind "a marriage licence from the surrogate at Orm, with the names left blank" is treasure worth 0 weighing 0.
-  Person surrogate_clerk "the surrogate's clerk" at orm_gate {
-    Role "a clerk at a little desk by the wicket of Orm's gate, with a stack of printed forms". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
-    Greets "The clerk at the little desk by the wicket looks up. 'Licences,' he says. 'Marriage, without banns, from the bishop's surrogate. Names, parishes, a sworn statement of no impediment, eight shillings.' He looks at you more closely. 'Or ten, and the names left blank, and no questions, and I never saw you.'".
-    Sells licence_kind for 10 coin from 1.
-  }
   Rule clerk_hours when hour(clock) >= 9 and hour(clock) < 17 and not at(surrogate_clerk, orm_gate) { Assert at(surrogate_clerk, orm_gate). }
   Rule clerk_home when (hour(clock) >= 17 or hour(clock) < 9) and not at(surrogate_clerk, limbo) { Assert at(surrogate_clerk, limbo). }
   // Given to Mr Pyne, a licence marries whichever couple it is filled in for, at nine the next morning, in Saint Ebba's.
@@ -109,18 +88,6 @@ Module hessel "The Banns at Hessel" {
   Entity couple_kit: fact "Kit Danby and Ismay Cherrett". Entity couple_rob: fact "Rob Cherrett and Celia Carth". Entity couple_mopsa: fact "you and Mopsa Gedge".
   Event pyne_takes_licence near pyne when keeps(pyne, ?l) and itemKind(?l, licence_kind) and not pyneHasLicence(pyne) "Mr Pyne turns the licence over. 'The names are blank,' he says. He looks at the surrogate's seal, which is real, and at the blank spaces, which are also real, and goes a little pink. 'I'm told this is done,' he says. 'I'm told it's done every day.' He dips his pen. 'Whose?'" then {
     Assert pyneHasLicence(pyne). }
-  Topic licence_kit with pyne "Ask Mr Pyne to fill in the licence for Kit Danby, chairman, and Ismay Cherrett" when pyneHasLicence(pyne) and not licensedFor(couple_rob) and not licensedFor(couple_mopsa) and not licensedFor(couple_kit) and (kitEngaged(kit) or cherrettBlessesKit(cherrett)) and bannsWithdrawn(ebbas) once {
-    Says "Mr Pyne writes the names in his careful hand. 'Christopher Danby, chairman, of Stall Street. Ismay Cherrett, spinster, of this parish.' He sands it. 'Nine o'clock tomorrow,' he says. 'Tell them to come early. I'll unlock the side door.' He smiles, for the first time since you have known him, as if he had done something wicked and enjoyed it.".
-    On discuss { Assert licensedFor(couple_kit). Set weddingDay(pyne) to dayN(hessel_town) + 1. }
-  }
-  Topic licence_rob with pyne "Ask Mr Pyne to fill in the licence for Rob Cherrett and Celia Carth" when pyneHasLicence(pyne) and not licensedFor(couple_rob) and not licensedFor(couple_mopsa) and not licensedFor(couple_kit) and celiaOut(celia) and robCeliaSpoke(rob) once {
-    Says "'Celia Carth.' Mr Pyne's pen stops. 'Of Carth House? The girl nobody has seen?' He writes it anyway. 'Nine o'clock tomorrow. If her father comes with a sword I shall read the service faster.'".
-    On discuss { Assert licensedFor(couple_rob). Set weddingDay(pyne) to dayN(hessel_town) + 1. }
-  }
-  Topic licence_mopsa with pyne "Ask Mr Pyne to fill in the licence for yourself and Mopsa Gedge" when pyneHasLicence(pyne) and not licensedFor(couple_rob) and not licensedFor(couple_mopsa) and not licensedFor(couple_kit) and mopsaYes(party) once {
-    Says "Mr Pyne writes your name, and Mopsa's, and looks up. 'Miss Gedge,' he says. 'Who reads at the back of the Rooms. She told me once my sermon on the talents was the only one she'd ever stayed awake through.' He sands it. 'Nine o'clock tomorrow.'".
-    On discuss { Assert licensedFor(couple_mopsa). Set weddingDay(pyne) to dayN(hessel_town) + 1. }
-  }
   Rule licence_wedding when licensedFor(?c) and not married(?c) and dayN(hessel_town) >= weddingDay(pyne) and hour(clock) >= 9 and hour(clock) < 12 { Assert married(?c). }
   Rule wedding_seen at ebba_nave when married(?c) and hour(clock) == 9 and not spread(?c) says "Nine o'clock in the morning at Saint Ebba's: the side door, Mr Pyne in a surplice too big for him, the pew-opener and the sexton for witnesses, and {?c} married in a quarter of an hour, which is as long as it needs to be." { Assert spread(?c). }
   Entity licence_wedding_told: fact "the wedding by licence".

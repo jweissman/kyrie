@@ -1,0 +1,20 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+PERSON wdr_counting_leader: Cask Captain Toma Hedd, nowhere
+Role "a cask captain who levies water before the Mary can clear the bilge". Ancestry human. Calling thief.
+Level 4. Temperament seizing. Uses go, assail. Plans 5 steps.
+WARNS:
+*Cask Captain Toma Hedd has blocked the ladder with a mooring chain. Three haulers wait below him.*
+---
+PERSON wdr_counting_party: the three Ebb cask-haulers, nowhere
+Role "quay haulers trained to hook a boat by its water casks". Ancestry human. Calling warrior. Level 2.
+Numbers 3. Temperament wary. Uses go, assail. Plans 4 steps.
+WARNS:
+*Three haulers carry boat-hooks and a length of chain. They are after the Mary’s fresh-water casks.*
+---
+SCENE wdr-ri-help with alfie
+> [id wdr_ri_help] [once] [unless wdrRiHelped] [when befell(company_sworn_ri)] Ask Alfie Wenlow to spare his bucket for the Rì
+*Alfie gives you his scrubbed bucket. “The men below want water more than they want a fight. Fill it from the spare cask and let them take it.”*
+(wdrRiHelped) (+1 ds_bucket)

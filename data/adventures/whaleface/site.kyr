@@ -1,6 +1,4 @@
 Module whaleface "A Face for the Whale" {
-  Description "A mere so still it holds the sky like a plate, a girl who netted a whale's reflection, and one night to walk it home.".
-
   Place country "the Ostrel country" is region within imbar.
   Place ostrel "Ostrel" is settlement within country at 0, 0.
   Place mere "Ostrel Mere" is wilderness within country at 1, 0.
@@ -9,7 +7,6 @@ Module whaleface "A Face for the Whale" {
   Place sheen "the Sheen" is wilderness within country at 4, 0.
   Place cottage "Mererid Hoyle's cottage" is building within ostrel.
   Place jarshed "the moon-jar shed" is building within ostrel.
-
   Place road "the Ostrel road" is room within ostrel at 0, 0 outdoors.
   Place strand "the Ostrel quay" is room within ostrel at 1, 0 outdoors.
   Place green "the Ostrel green" is room within ostrel at 1, 1 outdoors.
@@ -24,7 +21,6 @@ Module whaleface "A Face for the Whale" {
   Place lenn_cross "the landing at Lenn Cross" is room within lenn at 1, 0 outdoors.
   Place dunes "the dunes at the Lenn's mouth" is room within sheen at 0, 0 outdoors.
   Place flats "the Sheen" is room within sheen at 1, 0 outdoors.
-
   Passage down_road "the road down to the quay" is path between road and strand taking 10 minutes.
   Passage green_path "the path to the green" is path between strand and green taking 10 minutes.
   Passage cottage_door "Mererid Hoyle's door" is door between strand and hearth.
@@ -39,7 +35,6 @@ Module whaleface "A Face for the Whale" {
   Passage cross_dunes "the Lenn to its mouth" is ferry between lenn_cross and dunes taking 1 hour.
   Passage dunes_flats "the dune path out onto the Sheen" is path between dunes and flats taking 10 minutes
     opening when hour(clock) >= 4 and hour(clock) < 10 "The tide is still running over the Sheen. It is sea out there, grey and wrinkled, and will be until the ebb.".
-
   Observe road_scene at road when true "The road comes down through willow and wet pasture to Ostrel, and the sky at the bottom of it is the wrong shape.".
   Observe strand_scene at strand when true "One street of tarred cottages runs down to a stone quay, and the whole village is on the quay with its face turned up. A capstan stands at the quay's head, the line wound round it, and the line goes out over the water and down into it.".
   Observe strand_water at strand as feature when true "The mere is as flat as a plate. Everything above it is under it too.".
@@ -55,7 +50,6 @@ Module whaleface "A Face for the Whale" {
   Observe cross_scene at lenn_cross when true "A landing and a bridge, a pub with its lamps lit, and a village in its good clothes on both banks.".
   Observe dunes_scene at dunes when true "The Lenn comes out of the willows into sand and sky. Beyond the dunes is the Sheen: a grey mile that is sea at high water, and at the ebb is something else.".
   Observe flats_scene at flats when true "A mile of wet sand, laid flat as a table, and every inch of it lit. There is no horizon. The sky is above you, and below you, and the line between them is a rumour.".
-
   Observe whale_strand_high at strand as feature when at(whale, still) and state(whale, high) "Over the mere, a long way up, hangs the whale: a pale cloud with a fin on it, level, motionless, singing. Nobody on the quay is looking at anything else.".
   Observe whale_strand_hanging at strand as feature when at(whale, still) and state(whale, hanging) "The whale hangs over the whole mere now, a pale roof, its belly lit from below by the water. Its song comes up through the quay.".
   Observe whale_strand_low at strand as feature when at(whale, still) and state(whale, low) "The whale is so low that its shadow lies across the street, and its song shakes the water in the troughs. Children have been called indoors.".
@@ -63,10 +57,8 @@ Module whaleface "A Face for the Whale" {
   Observe whale_green_any at green as feature when at(whale, still) and not state(whale, freed) "Straw to the hedges, and the whale over it, down the whole length of the sky, as if the field had been made as a bed for it.".
   Observe whale_road_any at road as feature when at(whale, still) and not state(whale, freed) "Over the roofs of Ostrel, hung in the sky like a second weather, there is a long pale shape that is not a cloud.".
   Observe whale_hearth_any at hearth when at(whale, still) and not state(whale, freed) "The table hums. Under the hum, if you hold still, there is a phrase of eleven breaths, and a silence.".
-
   Observe song_gap at still as sign noticed by performance when true "The whale's song comes in a pattern: eleven breaths of it, and then a silence exactly the length of an answer. Then the eleven again." teaches gap_known.
   Observe mud_smell at narrows as sign noticed by woodcraft when state(wind, rising) "The reed-heads are all bowed one way, though no air moves here. Something is pushing on the mere from the north, and it has not yet arrived." teaches wind_felt.
-
   Discovery faces_known "A drift-whale steers by its own face in still water. Take the face and it will not go, and the thing that holds the face is the thing that is falling.".
   Discovery haul_known "A whale hauled to the green will follow its face down like a dog following a lamp, and lie in the straw, and not rise.".
   Discovery cut_known "Cut the line and the face breaks. The whale, blind, will come down into the mere to look for it.".
@@ -82,44 +74,6 @@ Module whaleface "A Face for the Whale" {
   Discovery song_known "The whale sings one phrase, over and over, and leaves a silence after it.".
   Discovery squall_known "A front comes down the mere out of the north at ten at night, and lays it on its side until four.".
   Discovery olwen_known "Olwen Tarbolt would open the sluice if she could see the whale from her own yard, without going out of it.".
-
-  Thing whale "the drift-whale" at still {
-    Tries listening.
-    State high "The whale hangs a long way up: a pale cloud with a face, singing.".
-    State hanging "The whale hangs lower than it did, a pale roof over everything. Its song is in your breastbone.".
-    State low "The whale hangs so low its fins are level with the church vane. Its shadow lies on the village like a hand.".
-    State roofs "The whale's belly is on the chimney-pots. The tiles hum under it. It is the largest living thing you will ever stand under.".
-    State grounded "The whale lies on the ground, breathing, enormous and out of its element.".
-    State freed "The whale has gone up out of the world into the morning.".
-    Wonder natural unique for aesthetic, spiritual, scientific "It is two hundred paces from head to tail. The belly is pale as the inside of a shell, and ridged like sand under water; the fins are as long as the village street. It hangs level in the air with its head down, looking at the mere, like someone who has dropped something.".
-  }
-  Thing netline "the net-line" at still {
-    State fast "The net-line runs from the capstan on the quay out across the water to the skiff, and down into the mere, taut as a harp-string.".
-    State towed "The net-line is in the lead boat now, over a post, with Carys's hands on it.".
-    State loosed "The net lies spread on the sands, wet and shining, and empty.".
-    State cut "The net-line has been cut, and its end hangs in the water.".
-  }
-  Thing wind "the wind on the mere" at still is scenery {
-    State fair "The mere lies flat under a quiet sky.".
-    State rising "A cold wind has begun to move over the north of the mere, and the water there has gone dark.".
-    State blowing "The north wind lays the mere on its side. Every reed on the shore is bent flat.".
-    State passed "The wind has gone through, and left the mere calm and cold.".
-  }
-  Thing reeds "the reeds" on narrows_weir from narrows {
-    State clear "The channel to the weir winds on between the reeds.".
-    State fouled blocking "The net-line has fouled in the reeds, and the whale hangs on it like a kite on a tree. Every reed-head is shaking.".
-    State freed "The reeds have let the line go, and stand quiet.".
-  }
-  Thing sluice "Tarbolt's sluice" on sluice_run from weir_pool {
-    State down blocking "A sluice-gate of black oak is shut across the run. The weir beside it is white water, and no face could cross that.".
-    State raised "The sluice is open, and the run below it is smooth as oil.".
-    Change smash "Break the sluice chain with the crowbar" from down to raised needing crowbar.
-  }
-  Thing capstan "the capstan" at strand {
-    State turning "The capstan stands ready, its pawl dogged, a hand's length of fresh line on the drum.".
-    State jammed "A belaying-pin is jammed in the capstan's pawl. It will not turn.".
-  }
-
   Measure sag(). Measure hauls(). Measure nextSag(). Measure nextHaul(). Measure hauling(). Measure oars(). Measure squallAt(). Measure squallEnds(). Measure described().
   Relation towing(group). Relation lamplit(group). Relation stilled(group). Relation squallHit(group). Relation crowdHeld(group).
   Relation rhodriYields(group). Relation rhodriCrossed(group). Relation rhodriHeard(group). Relation pellickWith(group). Relation olwenWants(group). Relation olwenSaw(group).

@@ -1,0 +1,50 @@
+---
+id: skeel
+title: Fair Weather
+---
+// ── Kerensa Brask ─────────────────────────────────────────────────────────────────────────────────────────────────
+// The Reeve's daughter, nineteen. Two summers ago she took her grandfather's gig off the shingle at Inish, where it
+// had lain rotting for thirty-eight years, and rebuilt it plank by plank on the slip; and on summer nights she has
+// been rowing it out alone to sound the bar, with Bartle Tonkin's lead-line, for no reason she can tell anybody. She
+// means to leave Skeel on the Ferrar packet. She knows what her father did, or knows enough.
+PERSON kerensa: Kerensa Brask, at quay
+Role "the Reeve's daughter, with tar to the elbows". Ancestry human. Calling ranger. Level 2. Peaceable.
+Pronouns she. Manner acerbic.
+*A tall girl in an old guernsey with her hair tied up in a rag is caulking the seams of a long narrow rowing-gig on the slip, with a mallet and a bucket of pitch. The gig is painted blue, quite new, over very old wood. Without looking up:*
+KERENSA. If you're looking for my father he's in the Wreck-House counting. If you're looking for the wreck it's that way. If you're looking for me, nobody is.
+AGAIN:
+*Kerensa Brask looks up from the gig and points the mallet at you.*
+JOINS:
+*Kerensa Brask wipes the tar off her hands onto her guernsey, which is past saving.*
+KERENSA. Right. Where to.
+LEAVES:
+*Kerensa Brask nods, and goes back to her gig.*
+---
+SITUATION gig-scene at quay
+[if kerensa is at quay] [as feature] *On the bow of the blue gig, newly cut and gilded, a name: JACOB.*
+---
+SCENE kerensa-leaving with kerensa
+> [id kerensa_leaving] [once] [when kerensaTrust(kerensa) >= 1] Ask Kerensa Brask what she means to do
+*'Go.' She drives a strand of oakum into a seam. 'There's a packet coming tomorrow from the south for the Constancy, the owners' packet. It goes back on the fourth tide. I'm going on it if I have to stow away in the bread.' Mallet. 'There's nothing here. There's wreck and there's waiting for wreck. There's my father in the Wreck-House counting the dead's grain, and the whole town hoping the sea'll be kind to it and cruel to somebody else.' She looks out at the Reach. 'I want to go where there's ships coming in, not ships coming apart.'*
+(Increase kerensaTrust(kerensa) by 1.)
+> [id kerensa_bar] [once] [when kerensaTrust(kerensa) >= 2 and (knows(actor, pilots_known) or turnedWheel(actor))] Ask Kerensa Brask what she has been sounding the bar for
+*She goes very still with the mallet in the air. Then she laughs, angrily.*
+KERENSA (CONT'D). Bartle. Bartle Tonkin and his one lead-line a year.
+*She puts the mallet down and wipes her hands and takes out of her guernsey a little notebook bound in sailcloth, and holds it, not giving it.*
+KERENSA. Two summers. Every state of the tide, every cast, the whole bar from the Craigs to Inish. I don't know why. Because he did it. Because it's there to be known and nobody knows it any more.
+*She turns the notebook over.*
+KERENSA. Because if anybody ever wanted pilots on the Reach again, somebody would have to know the bar.
+*She almost holds it out.*
+KERENSA. It's no use to anybody. There's no station.
+(learn kerensa_sounds) (Increase kerensaTrust(kerensa) by 1.)
+> [id kerensa_notes_ask] [once] [if you know kerensa_sounds] [if rutterAsked] Ask Kerensa Brask to let Old Malachy see her notebook, for the Rutter
+*'Malachy Sennen.' She says it as you might say the name of a saint. 'He's alive? He's still on Inish? I thought — father said — ' She stops. She looks at the notebook, and at the gig, and at you. Then she puts the notebook in your hand and closes your fingers over it. 'Tell him it's Jacob's line,' she says. 'Tell him who sounded it. And bring it back.'*
+(+1 kerensa_notes) (Increase kerensaTrust(kerensa) by 1.)
+> [id return_notes] [once] [when carries(actor, kerensa_notes) and sounded(snd_bar)] Give Kerensa Brask back her notebook
+*She takes it and turns the pages as if to see whether anything is missing.*
+KERENSA (CONT'D). He read it?
+*You tell her what Malachy said. She does not say anything for a while. Then she puts the notebook inside her guernsey, against her chest, and picks up the mallet, and hits the gig rather harder than the seam needs.*
+(Spend notebook_kind from actor.) (Increase kerensaTrust(kerensa) by 1.)
+> [id kerensa_father] [once] [when kerensaTrust(kerensa) >= 3] Ask Kerensa Brask about the night of the wreck
+*She does not answer. She is looking at the gig's name, and the mallet hangs from her hand. 'He came in at three,' she says at last. 'I wasn't asleep. I heard the door. He was wet to here.' She touches her thigh. 'There was red clay on his boots. There's no red clay in Skeel. There's only red clay on the Craigs path.' She swallows. 'He lit the copper in the wash-house at four in the morning, and burned his good black coat in it, and stood watching it burn. In the morning he had his other coat on and he went out with the carts and he's not slept since. Not one night. I hear him walking.' Now she looks at you. 'I'm going on the packet. I'm telling you because I'm going. I'll not stand in the loft and say it to his face. I'll not. Don't ask me.'*
+(learn kerensa_saw)

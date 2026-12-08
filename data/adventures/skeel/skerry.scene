@@ -1,0 +1,39 @@
+---
+id: skeel
+title: Fair Weather
+---
+// ── Seal Skerry ───────────────────────────────────────────────────────────────────────────────────────────────────
+// A low black rock beyond the Holm, by boat only, where the grey seals haul out. Ewan Marrock lives on it alone, by
+// sealing: oil, skins, and the wrack. Seven years ago his wife Morva went, and Skeel says she went back into the sea,
+// being a seal-woman, as everybody knew; and Ewan has let them say it. On the morning after the wreck he found a boy
+// on a hatch in the weed at the haul-out, and has hidden him, because he knows what Skeel is.
+SITUATION landing-scene at skerry_landing
+*A shelf of black rock with weed on it, slippery, and a ring in the rock to tie up to. Behind it the Skerry humps up, all rock and sea-pinks, with a turf bothy crouched in the lee of it, smoke going sideways from a hole in its roof. Seal-skins are pegged out to dry on the rock, and a coracle lies upside down like a black beetle.*
+---
+SITUATION haul-scene at haulout
+[id haul_scene] *The haul-out: a long sloping slab of rock running down into the sea at the Skerry's western end, and lying on it, packed close, like people on a beach on a feast day, the grey seals: forty, fifty, great mottled cows and their white pups and a bull or two as long as a boat, rolling, scratching, groaning, watching you with enormous wet black eyes.*
+[id haul_evening] [when evening()] [as ambience] *As the light goes, the seals begin to sing: a long, rising, falling, human sound, one voice and then another, out across the water, like women calling to each other from boats.*
+---
+SITUATION bothy-scene at bothy
+*Inside the bothy: smoke, a peat fire, a box bed, a barrel of seal oil, skins, a lamp, and a great deal of order. On a shelf by itself, a woman's comb, and a shell, and a blue ribbon, laid out the way things are laid out in a church.*
+---
+PERSON ewan: Ewan Marrock, at skerry_landing
+Role "the sealer of Seal Skerry". Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he.
+Manner grim.
+*A big man with a black beard going grey and a sealing-club through his belt is waiting on the rock with his arms folded before your boat has touched.*
+EWAN (he says). There's nothing here for Skeel. No wreck. No dog. No anything. Go home.
+AGAIN:
+*Ewan Marrock watches you come ashore with his arms folded.*
+---
+PERSON nye: Nye Gallow, at bothy
+Role "the Constancy's boy, fourteen, with a bandaged head". Ancestry human. Peaceable. Pronouns he.
+Manner stoic. Seen when knows(viewer, nye_known).
+*A boy is sitting up in the box bed in the corner with a blanket round him and a bandage round his head, very white, holding Ewan's sealing-knife in both hands pointed at you.*
+EWAN. I'm not going. I'm not going to Skeel. They'll do me like they want to do the dog.
+AGAIN:
+*Nye Gallow looks at you, and at the door behind you, to see who else is coming.*
+JOINS:
+*Nye Gallow comes, with the blanket round him and the knife in his belt, keeping close.*
+---
+SITUATION nye-dog at bothy
+[if admiral is at bothy] [if you know nye_known] [when dogWithNye(admiral)] *Admiral lies across the foot of the box bed with the boy's feet under him, and will not be moved.*

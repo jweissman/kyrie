@@ -1,0 +1,35 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+// ── Mab Treloar and Ansel Haverlock ─────────────────────────────────────────────────────────────────────────────────
+// A pikewoman of Morrow, two hundred years dead, and a knight of Even, six hundred: old partners, the halls say, who
+// always found each other on the Field. They have killed each other something like three thousand times. In the Truce
+// they cannot be in the same lane. Each believes the other wants the war back, because it was the only way they had of
+// meeting.
+PERSON mab: Mab Treloar, at morrow_yard
+Role "pikewoman of Morrowhall". Ancestry human. Calling warrior. Level 6. Peaceable. Pronouns she.
+Manner jovial. Likeness "heroine". Wants challenge_kind. Wants plain_kind.
+*A broad freckled woman with a pike-butt in her fists and her sleeves rolled up over arms like a smith's looks round from the sparring and sees your breath, and her face splits into a grin.*
+MAB (she says). A breather! Well, there's something new, and Brindle be praised, because nothing else is. Mab Treloar, Morrow foot, two hundred and eleven years on the Field and bored to my back teeth.
+*She spins the pike.*
+MAB. Can you fight? You've the look of somebody who's been taught.
+AGAIN:
+*Mab Treloar looks round at you, and the pike stops spinning.*
+---
+PERSON ansel: Ansel Haverlock, at even_hall
+Role "a knight of Evenhall". Ancestry human. Calling warrior. Level 6. Trait knight. Peaceable. Pronouns he.
+Manner proud. Likeness "squire".
+*A slender dark man in a surcoat so old its device has worn away rises from a bench as you come near, and bows, exactly as far as courtesy requires toward a stranger of unknown degree.*
+ANSEL (he says). Ansel Haverlock, (beat) of the household of Evenhall. You are the living guest. You are welcome to this hall.
+*He does not look at your breath. He is too well brought up.*
+AGAIN:
+*Ansel Haverlock rises and bows, a little less far than the first time, which in him is warmth.*
+---
+// Not there at the Hour, the company finds it out from her.
+EVENT mab_scar_unseen when mabCut(mab) and afterHour() and not mabScarred(mab) and not theHour()
+(Assert mabScarred(mab).)
+---
+// She carries it to her Marshal that night.
+EVENT mab_tells_hild when mabScarred(mab) and hour(clock) >= 20 and not hildKnows(hild)
+(Assert hildKnows(hild).)

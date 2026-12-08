@@ -1,0 +1,64 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+// ── Dr Ottery ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// Sixty, irascible, badly dressed, the best physician in Hessel. Turned off the Hospital of the Waters last month at
+// Dr Hartopp's instance "for frightening the patients", which is to say for telling Mrs Cherrett she was dying when
+// she asked him. Summoned before the College of Physicians at Orm at noon on the second day, for practising without
+// its licence; he needs a witness of good character to stand with him, and nobody in Hessel will be seen to.
+// His question is the work's: is it kinder to tell the truth, or to let people hope? He thinks he knows.
+PERSON ottery: Dr Jonas Ottery, at hospital
+Role "an untidy old physician in a coat that has been slept in". Ancestry human. Calling monk.
+Trait compassion. Level 4. Peaceable. Pronouns he. Manner acerbic.
+*The old man in the slept-in coat looks up from the bag he is packing. 'If you're ill, go to Doctors' Walk; there are eleven of them and they're all very pleasant. If you're dying, sit down. I'm the only one in this town who'll tell you so.'*
+AGAIN:
+*Ottery grunts at you, which is warmer than it sounds.*
+JOINS:
+OTTERY (picking up his bag). Lead on. Somebody had better come along and keep you alive. You've a gift for walking into things.
+---
+SITUATION ottery-waiting at beacon
+[if ottery is at beacon] [when secondDay() and hour(clock) < 8 and not otteryOnRoad(ottery)] *Dr Ottery is standing on the Beacon in his slept-in coat with his bag at his feet, looking down at Hessel in the early sun as if he were adding it up and getting the wrong answer.*
+---
+// Promised a witness at seven and left to walk alone, he says so.
+SITUATION ottery-struck-promised at hospital
+[id ottery_struck_promised] [if ottery is at hospital] [if witnessPromised] [when otteryStruck(ottery) and not otteryOnRoad(ottery)] *Dr Ottery is sitting on the end of a bed on the Hospital ward, struck off, with his bag unpacked beside him. 'You said seven,' he says, without looking round. 'I waited until eight. It made no difference to the College. It made a difference to me.'*
+[id ottery_struck_back] [if ottery is at hospital] [unless witnessPromised] [when otteryStruck(ottery) and not otteryOnRoad(ottery)] *Dr Ottery is sitting on the end of a bed on the Hospital ward, struck off, unlicensed, with his bag unpacked again beside him, dressing an old woman's leg. 'They can strike me off the roll,' he says, without looking round. 'They can't strike me off the ward. Nobody else wants it.'*
+---
+// The hut: a child with a fever, and a father's question. It costs an hour, and the College does not wait.
+PERSON shepherd: Amos Hebden, at hut
+Role "a shepherd, standing by the bed with his hat crushed in his hands". Ancestry human. Peaceable.
+Pronouns he. Manner grim.
+*The shepherd looks at you, and at the old man with the bag behind you, and something in his face opens like a door. 'You're a doctor,' he says to Ottery. 'Say you're a doctor.'*
+---
+SITUATION hut-fever at hut
+[id hut_fever] [unless childTreated] *The little girl in the bed is burning; you can feel it from the door. Her mother sits by her with a wet cloth, and does not look round.*
+[id hut_cost] [unless childTreated] [when following(ottery, party) and beforeCollege()] *Ottery has his coat half off already. Then he stops, and looks at you. 'An hour,' he says. 'That's the College, by the drove road. They sit at noon and they'll not wait.' He looks at the child. 'It's your character they want at Orm, not mine. You choose.'*
+---
+// The crossways: footpads, and his second question.
+PERSON footpads: the footpads, at crossways
+Role "three men in crape masks, with cudgels, at the gibbet". Ancestry human. Calling thief. Level 1.
+Numbers 3. Pronouns they. Temperament proud.
+WARNS:
+*Three men in crape masks step out from behind the gibbet with cudgels, and the tallest says, quite politely, 'Three coin, if you please, for the use of the crossways, and you can go on to Orm, or back to Hessel, or to the devil, as you like.' Another says, 'Or we can do it the other way.' He is looking at Ottery, not at you. Under the smallest one's smock there is a chairman's blue coat, and the purse at the tall one's belt is new, and smells, even from here, of cloves.*
+PLEADS:
+*The footpads drop their cudgels in the heather and run, one of them leaving a shoe.*
+---
+SITUATION ottery-turn-truth at orm_gate
+[id ottery_turn_truth] [if ottTurned] [if saidTruth] [when following(ottery, party) and not otteryDecided(ottery)] *Ottery is watching you with his head on one side. 'You said the truth,' he says. 'At the stile. You said she had a right to it. Mind you remember that, in there, if we go in.'*
+[id ottery_turn_comfort] [if ottTurned] [if saidComfort] [when following(ottery, party) and not otteryDecided(ottery)] *Ottery is watching you with his head on one side. 'You said let her be happy,' he says. 'At the stile. You said what good is the truth to the dying. I've been chewing on it all the way. I'm sixty, and the College is going to tell me something I don't want to hear, and I find I'd like very much not to hear it.'*
+[id ottery_turn_depends] [if ottTurned] [if saidDepends] [when following(ottery, party) and not otteryDecided(ottery)] *Ottery is watching you with his head on one side. 'Ask her what she wants to know, you said,' he says. 'Well. Ask me.'*
+---
+// Too late for the College, whatever is chosen: it struck him off at noon in his absence.
+EVENT college_sat when secondDay() and hour(clock) >= 12 and otteryOnRoad(ottery) and not otteryDecided(ottery) and not at(party, orm_gate) and not spread(college_sat_told)
+(Assert collegeMissed(ottery).) (Assert spread(college_sat_told).)
+---
+SITUATION college-missed at orm_gate
+[when collegeMissed(ottery) and not otteryDecided(ottery)] *A clerk in black comes out of Orm's gate with a paper and nails it to the board by the wicket, and goes in again. Ottery reads it over your shoulder. 'Struck off,' he says, 'in my absence.' He does not seem surprised.*
+---
+// Back in Hessel, Ottery goes to his ward; licensed or not, he is himself there, and can be asked along.
+EVENT ottery_returns when otteryDecided(ottery) and not otteryGone(ottery) and following(ottery, party) and inHessel() and otteryOnRoad(ottery)
+(Retract following(ottery, party).) (Retract otteryOnRoad(ottery).) (Assert otteryHome(ottery).) (you can recruit ottery)
+---
+EVENT ottery_strays when otteryOnRoad(ottery) and following(ottery, party) and otteryDecided(ottery) and not otteryGone(ottery) and hour(clock) >= 21 and not inHessel() and not onOrmRoad()
+(Retract following(ottery, party).) (Retract otteryOnRoad(ottery).) (Assert otteryHome(ottery).)

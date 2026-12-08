@@ -1,0 +1,221 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+// ── The Landgate ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON tolley: Brother Ancel, at chapel
+Role "the brother who keeps Saint Evenhand's". Ancestry human. Profession priest. Peaceable. Pronouns he.
+Manner compassionate. Offers healing "a dressing, a prayer and a weight hung for you" for 2 coin.
+---
+PERSON pitch: Lemuel Pitch, at chandlery
+Role "a ship's chandler". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+Sells rations for 2 coin from 8. Sells rope for 1 coin from 4. Sells torch for 1 coin from 6.
+Sells lantern for 3 coin from 2. Sells lamp_oil for 1 coin from 6. Sells oilskin for 2 coin from 3.
+Sells bandages for 1 coin from 4. Sells chapbook for 1 coin from 2.
+*Lemuel Pitch goes on splicing a line as thick as his wrist.*
+LEMUEL. If it's rope, it's on the left. If it's the tides, everyone asks. Ask. I have a sheet of them pinned up and nobody reads it.
+AGAIN:
+*Lemuel Pitch has moved on to the next fathom of the same line, and the same remark.*
+LEMUEL. If it's rope, (beat) it's on the left. If it's the tide table, I have changed it, because the sea has. Ask me again at slack water.
+---
+// ── The Withies: Nan and Wick Teazle ──────────────────────────────────────────────────────────────────────────────
+PERSON nan: Nan Teazle, at teazle_room
+Role "an eel-wife of the Withies". Ancestry human. Peaceable. Pronouns she. Manner grim.
+*Nan Teazle does not get up. She is mending an eel-trap on her knee, in withies the colour of old bone, and the needle goes in and out of the same hole three times before she notices.*
+NAN. If you've news, (beat) sit where I can hear it. If you've not, the trap is ready on Thursday.
+AGAIN:
+*Nan Teazle has the eel-trap off her knee and a second one on it, begun.*
+NAN (to the withies). Davy came by. He ate. He did not say where he had been. I'll not ask a boy who is home what he thinks the sea did to him.
+---
+PERSON wick: Wick Teazle, at withies
+Role "a mudlark, about ten, with a tray on a string". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+Sells tide_table for 1 coin from 3. Sells aenean_coin for 1 coin from 9.
+---
+// ── The Muffled Drum: Sergeant Durrance and the Muster ────────────────────────────────────────────────────────────
+PERSON sedge: Hannelore Rackham, at drum_taproom
+Role "who keeps the Muffled Drum". Ancestry human. Profession innkeeper. Peaceable. Pronouns she.
+Manner jovial. Sells rations for 2 coin from 6.
+*Hannelore Rackham has hung a muffled drum over her bar, its skin stuffed with a rag, and she glances at it every time the door goes, the way she has glanced at it for every customer since the summer.*
+HANNELORE. Drink or news? The drink is paid for. The news is the other way about.
+AGAIN:
+*Hannelore Rackham has a cup poured before you reach the bar, as she has for the regulars, and for no one else, since summer.*
+HANNELORE. You're one of ours now. It's not an honour. It's a tab.
+---
+PERSON durrance: Thomasin Durrance, at drum_taproom
+Role "a sergeant of the Long Muster, out of uniform". Ancestry human. Calling warrior. Level 4. Trait brave.
+Peaceable. Pronouns she. Manner acerbic.
+*Sergeant Durrance is out of uniform and cannot get her shoulders to know it. She puts her pot down in line with the table's edge before she speaks.*
+THOMASIN (she says). Nineteen years I have been telling lads what is in front of them. I'm out of practice at telling it to anyone who is not afraid of me.
+AGAIN:
+*Sergeant Durrance has moved her pot an inch to the left, out of line, as a test, and watches you notice.*
+THOMASIN (she says). Good. You see things. I could have used you at Hethra. They told me you were not enlisting. I was told many things at Hethra.
+JOINS:
+*Durrance finishes her pot and stands, and is suddenly a sergeant again.*
+THOMASIN. Right. Let's go and look at where I'm going.
+LEAVES:
+DURRANCE. I'll be at the Drum. Where else.
+---
+PERSON fisk: Benno Fisk, at drum_taproom
+Role "a corporal of the Long Muster". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he.
+Manner cheerful.
+*Benno Fisk lifts his pot to you with one hand and smooths the front of a new grey coat with a salt-white collar with the other.*
+AGAIN:
+*Benno Fisk has taken the grey coat off and put it on the back of the bench, where he can see it, and not on him.*
+BENNO. Don't tell the Sergeant. I just wanted to see what I looked like without being in it.
+---
+// ── Panhythe: Factor Sault ────────────────────────────────────────────────────────────────────────────────────────
+PERSON sault: Imma Sault, at sault_office
+Role "Factor of the Salt Moiety". Ancestry human. Calling warrior. Level 5. Peaceable. Pronouns she.
+Manner acerbic.
+*Factor Sault wipes her fingers on a cloth, salt and ink together, and holds out her hand across the ledgers before you have crossed the room. It is a dry, short, businesslike grip, and she lets go at the right time.*
+IMMA. You've come about the Muster. Everyone has. I'm the only person in Tessary who is not sorry about it.
+AGAIN:
+*Factor Sault finishes the line she was on before she gives you her hand, and the hand is saltier than before.*
+IMMA. You have been to see the Balance. I can smell the ink on you. They never get it off.
+---
+// ── The Lettered Quarter ──────────────────────────────────────────────────────────────────────────────────────────
+PERSON quire: Josiah Quire, at exchequer_room
+Role "Treasurer of Tessary". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
+*The Treasurer blinks at the door as it opens, as though it had let in someone other than he had been expecting, or everyone. His chain of office has been turned round so that the clasp is at the front, and he has not noticed.*
+JOSIAH QUIRE. Yes. Come in. Come in before anyone sees you.
+AGAIN:
+*Josiah Quire has turned his chain the right way round, and is looking at it as if someone else had done it.*
+JOSIAH. Thank you for coming back. No one else has. I have begun to think I am a thing that people only visit once.
+---
+PERSON pounce: Hesketh Pounce, at pounce_stall
+Role "a scrivener of the Row". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+---
+// The Office of Seals: the queue, and the Keeper of the Seal.
+PERSON queue: the queue, at seals_hall
+Role "who have been waiting since breakfast, or Tuesday, or longer, each with a document". Ancestry human.
+Numbers 1. Peaceable. Pronouns they.
+*Every face in the queue turns to see whether you mean to push in, and, satisfied, turns back.*
+AGAIN:
+*The queue shuffles up one place without turning, as one body, as you pass the end of it. Nobody shouts. A woman at the back says, to nobody, 'They never go to the front,' and nobody answers her.*
+---
+PERSON deckle: Ulric Deckle, at seals_inner
+Role "Keeper of the Great Seal". Ancestry human. Peaceable. Pronouns he. Manner proud. Wants seal_kind.
+---
+THING grille: the grille, on seals_grille
+SHUT (blocking). A clerk behind the grille admits whoever reaches the head of the queue, and nobody else.
+OPEN. The clerk has opened the grille for you.
+---
+EVENT grille_opens when (reachedKeeper(party) or keeperSends()) and state(grille, shut)
+(grille is open)
+---
+EVENT grille_shuts when state(grille, open) and not reachedKeeper(party) and not keeperSends()
+(grille is shut)
+---
+EVENT grille_closes_at_night when dark() and reachedKeeper(party) and not at(party, seals_inner) and not keeperSends()
+(no longer reachedKeeper)
+---
+SCENE deckle-seal with deckle
+> [id deckle_seal] [once] Ask the Keeper about the Great Seal
+*'The Seal of Tessary,' says Deckle, and lifts the glass bell an inch as if letting it breathe. 'What it seals, the city has done. A deed sealed here is land given. A treaty sealed here is peace made. If the Board were to vote the Veterans' Settlement' (he says it the way one says the name of a disease) 'every one of eight thousand deeds would have to pass under this hand. My clerks could do it in a night and a day, if they did nothing else.' He lowers the bell. 'Nobody has asked them to.'*
+---
+// ── The Terraces ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON marrable: Ysbel Marrable, at marrable_room
+Role "who sits for the Eel Moiety on the Board, a veteran with one sleeve pinned up". Ancestry human.
+Calling warrior. Level 3. Peaceable. Pronouns she. Manner stoic.
+---
+SCENE marrable-vote with marrable
+> [id marrable_vote] [once] [when not voted(ossel)] Ask Councillor Marrable how the vote will go
+MARRABLE. Badly. Eight chairs. Mine is yes. Old Hallam has buried two sons in Hethra; he's yes, if he's awake. Salt is Sault's and Sault says no, there's no money, which is true. Rope is Dauntry and Dauntry votes the way Sault tells him. Greaves and Vantage are the furniture and will not give an inch of their land. Paper is Haverick, who cares about nothing but his goose, and Ship is Orme, who will vote for whatever he thinks will be paid for.
+*She counts on one hand, which takes no time.*
+YSBEL. I need five. I have two.
+> [id marrable_sway] [once] [when not voted(ossel)] Ask Councillor Marrable what would change their minds
+MARRABLE. Proof. They call the vanished deserters because if they're not deserters, something worse is happening and somebody on the Board knows what. Show them the Treasurer knows. Show them why. Bring them someone they can't call a liar.
+*She looks at the pinned sleeve.*
+YSBEL. And keep the Muster off the Terraces. If soldiers come up that hill shouting the night before, Orme and Hallam will vote no out of fright and I won't blame them.
+*She looks at you.*
+YSBEL. We sit on the thirteenth day, from ten in the morning till the bell at two. The public bench is open. Anyone with something to say can stand up and say it, until two. After two it's a count.
+---
+PERSON amaury: Amaury of Hethra, at kings_rooms
+Role "King of Hethra, a hostage in Tessary". Ancestry human. Calling warrior. Level 6. Peaceable. Pronouns he.
+Manner acerbic.
+*The King of Hethra is playing both sides of a draughts board and winning neither.*
+AMAURY. A visitor. How unusual. Sit, sit. I am allowed visitors. I am allowed everything except the door.
+AGAIN:
+*The King of Hethra turns the draughts board so that you will be playing the white pieces, which have more men.*
+AMAURY. You have been out in the weather. Sit. I am allowed visitors. I am hoping you are the one who is going to disappoint me.
+---
+SCENE amaury-kneeling with amaury
+> [id amaury_kneeling] [once] Ask the King about the Kneeling at Sedge Ford
+AMAURY (says the King). Ah. The famous kneeling.
+*He moves a draught.*
+AMAURY. I had won. You understand that? I had your city's Muster pinned against the river and I rode down to accept its surrender. And in the middle of the ford I felt a hand. Here.
+*He touches the back of his neck.*
+AMAURY. Old. Patient. Quite certain of its rights. Nine hundred years old, I would say, if a hand can be old. And my knees went into the water and my sword went out hilt first and I heard my own voice yielding the kingdom.
+*He looks at the board.*
+AMAURY. Your saint's day for it is the twelfth of Haying. I watch the procession from this window. It is the only day of the year I drink before noon.
+(learn kneeling_felt)
+---
+SITUATION play-amaury with amaury
+> [id play_amaury] [unless amauryPlayed] Play the King a game of Hethran draughts
+*It is a long game, and the King talks all through it, about his horses, the weather in the hills, the absurdity of a city that keeps its prisoner in better rooms than its Treasurer. Somewhere in the second hour you see the trap he has been building on the left side of the board, and walk round it, and he sits back.*
+AMAURY (he says). You see what's in front of you. That is rarer than it should be. Come again.
+(check insight fair) (time 6) (amauryPlayed) (amauryWon)
+OTHERWISE:
+*It is a long game, and the King talks all through it, and in the second hour springs a trap on the left side of the board that he has been building since the first move. 'Hethran draughts,' he says kindly, sweeping up your pieces, 'is a game for people who expect to lose a war. Come again.'*
+(amauryPlayed)
+---
+SCENE amaury-told with amaury
+> [id amaury_told] [once] [if you know note_terms] [unless amauryWillTestify] Tell the King how Sedge Ford was won
+*The King hears you out without moving a piece. When you have done, he laughs, quite quietly, for a long time.*
+AMAURY (he says). An oath of my house, (beat) to the Aenean emperors. Bought back off a shelf under the sea by a city of paper-makers, for silver, on the never-never.
+*He wipes his eyes.*
+AMAURY. And then paid for in their own soldiers when the silver ran out. Oh, that is good. That is the best thing I have heard in a year.
+*He stops laughing.*
+AMAURY. If you want this told to the Board in a voice they cannot dismiss as a stranger's, I will tell it. They will have to let me out of these rooms to hear it, and I should like to see the inside of their chamber, and the painting.
+*He moves a draught at last.*
+AMAURY. I should like very much to see their faces.
+(amauryWillTestify) (learn kneeling_felt)
+> [id amaury_wants] [once] Ask the King what he wants
+AMAURY (says the King). To go home. My ransom is a sum your Board cannot ask for and my people cannot pay, which suits both of them. And to know what happened to me in that river.
+*He sets a piece down very precisely.*
+AMAURY. A man can lose a kingdom and live. I find it is harder to have been made to give it away.
+---
+// ── The Ninth Valuer ────────────────────────────────────────────────────────────────────────────────────────────
+// A clerk of the Scruples, sent up to inventory the collateral before the note falls due. Exact; unable to lie;
+// answers what it is asked and nothing it is not.
+PERSON tally: the Ninth Valuer, at withies
+Role "a clerk in a grey coat with a ledger, whose skin is faintly ruled like paper". Ancestry human.
+Calling cleric. Level 3. Peaceable. Pronouns they. Manner stoic. Called "Docket".
+Seen when not tallyUnravelled(ossel).
+*The clerk in grey turns a page of the ledger without lifting a hand to it. Close to, the skin of their face and hands is very faintly ruled, like a page, in lines as fine as hairs. 'Good day,' they say. 'You are not on my inventory.'*
+AGAIN:
+*The clerk in grey makes a mark in the ledger, so fine you can scarcely see it. 'You were not on the inventory,' they say. 'You are now. It is not a promotion. It is a form of attention.'*
+JOINS:
+THE VALUER (and closes the ledger on a ribbon). Our inquiries coincide. I will accompany you. I will note anything you do that bears on the collateral.
+LEAVES:
+*The Valuer inclines their head, very exactly, and closes the ledger on its ribbon, and goes.*
+---
+SCENE tally-who with tally
+> [id tally_who] [once] Ask the clerk in grey who they are
+*'I am the Ninth Valuer of the Scruples,' says the clerk. 'I am taking an inventory.' A pause, which seems to be for you to say something, and when you do not: 'The children call me Docket. It is not my name. My name is held. Docket is accurate as a description, and I do not object to it.'*
+> [id tally_counting] [once] Ask the Valuer what they are counting
+*'The Long Muster,' says the Valuer, 'page by page, in the order of its roll.' They make a small mark. 'I am not at liberty to say why. The affairs of a debtor are not discussed with a third party. You are a third party.' A pause, quite friendly. 'You may ask me anything. I will not lie to you. I will decline a great deal.'*
+(learn roll_order)
+> [id tally_where] [once] [if you know calling_witnessed] [unless you know held_alive] Ask the Valuer where the soldiers you saw walk into the sea have gone
+*The Valuer considers whether this is the affair of a debtor, and decides, visibly, that what you saw with your own eyes is your own affair. 'Into the Holding,' they say, 'where pledged things are kept. They are not harmed. They are held. They stand asleep with the rest of what has been pledged and forfeit, and they do not age.' A pause. 'You are distressed. I am sorry. It is a lawful collection.'*
+(learn held_alive)
+> [id tally_discharge] [once] [if you know held_alive] [unless you know release_law] Ask the Valuer what would bring the called home
+*'The discharge of the debt they stand surety for,' says the Valuer, as if reading it. 'A debt is discharged in two ways. It is kept, or it is released: if the one to whom a promise was made says freely to the one who made it, I hold you quit, that weighs in the Balance exactly as the keeping does.' A pause. 'People forget the second.'*
+(learn release_law)
+> [id tally_confirm] [once] [unless you know collateral] [when (knows(actor, council_knows) or quireConfided(actor))] Ask the Valuer whether the city pledged its soldiers' oaths
+*'You have seen the Treasurer's list,' says the Valuer. 'Then you have it from the debtor's own officer, and I may confirm what he has let you see.' They open the ledger flat. 'The oaths of the Long Muster, sworn on the instrument the city calls the Oath Stone, are pledged as security on a debt the city owes to the Balance. Since the silver stopped in the summer, interest has been taken in oaths at each spring ebb, in the order of the roll.' They close it. 'Some of the collateral has died since it was pledged, of wounds and of drink. I am noting that.'*
+(learn collateral)
+> [id tally_debt] [once] [if you know collateral] [unless you know note_terms] Ask the Valuer what the city borrowed
+*'The terms are the debtor's affair,' says the Valuer. And then, with great exactness: 'The city made a fair copy of the instrument in its own hand, as a debtor must. Its Board had it made at night by a scrivener of the Row, under an oath of silence.' They look at you. 'In my experience of this city, a scrivener keeps his drafts. I say so as an observation about scriveners.'*
+> [id tally_how] [once] [if you know note_terms] [unless you know promise_weight] Ask the Valuer what promise would weigh as much as the War Note
+*'I am not permitted to advise the debtor,' says the Valuer. 'You are not the debtor.' They consider this for some time. 'A promise is weighed by who makes it and to whom, and what it binds. An oath of a royal house to an empire is very heavy. Only a promise of a whole people to a whole people would balance it. I have read the city's books. It has made one.' They look, for the first time, faintly uncomfortable. 'I cannot tell you which. I can tell you that it is printed on a bill on the shelf of a house in this ward, and that I have read it there.'*
+(learn promise_weight)
+> [id tally_next] [once] [if you know roll_order] [when night(ossel) < 8] Ask the Valuer whose names are on the next page
+*The Valuer opens the ledger at a ribbon. 'Ruddock, J., private. Saye, W., private. Tamsett, M., private. Oddie, F., drummer. Amsel, K., private. Then the page turns. Durrance, A., sergeant, Third Company, nineteen years' service.' They look up. 'Then Elcock, Fane, Garrow, Hobb, Ince and Jessup. Twelve.'*
+(learn durrance_next)
+> [id tally_join] [once] [if you know hall_of_oaths_way] [if you know held_alive] [when not willing(tally, actor) and not travelsWith(tally, actor)] Ask the Valuer to come with you to the Hall of Oaths
+*'The Hall of Oaths,' says the Valuer. 'The way down.' They are quiet, and you have the impression of a calculation being done. 'I am to return below before the Feast in any case, to report. If you are going that way, I will take you through the wall, and note what you do on the other side of it.' They hold out a hand, ruled like a page. 'I must ask you to promise not to lie to me. It is a small thing, for you. You will find it is not small below.'*
+(you can recruit tally) (promisedTally)
+> [id tally_surety] [once] [if you know release_law] [when not suretyNoted(tally)] Ask the Valuer what a surety owes
+*'A surety answers for the keeping named,' says the Valuer, 'and for no more. Where the keeping is named, the surety is bounded. Where it is not named, the surety answers for everything the principal holds, to the last coin and the last day.' A small pause. 'This is the whole of the law, and it is why I am so seldom asked. People sign what they are given.' The pen is moving. The strip of paper that comes away is ruled in lines as fine as hairs, and says in a hand like type what the Valuer has just said. 'Receipt,' says the Valuer. 'I never give a thing without one.'*
+(+1 surety_note) (Assert suretyNoted(tally).)

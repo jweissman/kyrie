@@ -1,0 +1,38 @@
+---
+id: lowwater
+title: Low Water
+description: The bed of the Mere: the new mud, the Ward's dig, and the Listening Hall the water has given back, an Aenean temple in the shape of an ear, built over a throat that goes down.
+---
+SITUATION mud-scene at mudflats
+[id mud_scene] [when not familiar(mudflats)] *Grey mud to the horizon of the Bowl's floor, cracked into plates where it has dried and soft as dough where it has not. Planks go out across it, and things stand up out of it: the stumps of posts, the ribs of a boat, the top of a wall. The smell is of old water.*
+[id mud_scene_again] [when familiar(mudflats)] *The new mud, and the planks laid across it, already bowed in the middle where people have crossed.*
+[id mud_cracks] [when mere(bowl) <= 30] *The mud is drying faster than the planks can be moved. Cracks run across it a hand deep, and in the cracks, grey stone.*
+---
+SITUATION edge-scene at mere_edge
+[id edge_scene] [when not wardEmpty(ammerlin)] *The Mere: still, dark, very clear, with the whole Bowl upside down in it, terraces and Sounding and the Rim. It is cold enough to ache. The water's edge is a line of drying weed, and a hand further out than it was this morning.*
+[id edge_pond] [when wardEmpty(ammerlin)] *What is left of the Mere is a pond you could throw a stone across. In the middle of it, the water is turning, very slowly, round and round, like water above a drain.*
+---
+// The dig.
+SITUATION dig-scene at dig
+[id dig_scene] [when not digClosed(dig)] *A pit in the mud the size of a house, shored with old oars and boat-planks, down to a pavement of grey stone and a carved doorway half out of the silt. Baskets go up and down on ropes. Things the diggers have found lie sorted on a tarpaulin: green bronze, carved stone, a few squared weights with holes through them.*
+[id dig_closed] [when digClosed(dig)] *The dig is roped off with Guild rope and a Guild sign. Nobody is working. The tarpaulin of finds is gone.*
+[id dig_dam] [when cofferdam(dig) and not breached(dig)] *Round the mouth of the Hall's throat the diggers have raised a dam of boat-planks, sandbags and puddled mud, chest-high and still wet.*
+---
+// The Listening Hall: an Aenean temple in the shape of an ear, over the engine's listening shaft.
+SITUATION hall-scene-mere at listening_hall
+[id hall_scene_mere] [when not familiar(listening_hall)] *Inside, the Listening Hall is a spiral: a great curving room of grey and white stone that winds inward and down, narrowing, like the inside of a shell, or of an ear. Every surface is fluted. When you speak your voice goes round the curve and comes back to you from in front.*
+[id hall_scene_mere_again] [when familiar(listening_hall)] *The Listening Hall, winding inward and down, giving your voice back to you from in front.*
+[id hall_low] [when mere(bowl) <= 24] *The Hall stands in the air entire now, and the light comes in at its mouth and goes round its curve and lights it all, white and grey, as nobody has seen it in a thousand years.*
+---
+THING hall_wall: the inner wall of the spiral, at listening_hall
+FLUTED. The innermost wall of the spiral is fluted like the rest, and cold, and faintly wet.
+Tries listening.
+---
+// The throat, going down.
+SITUATION throat-scene at hall_throat
+[id throat_scene] [when not breached(dig)] *The throat of the Hall goes down in a stair round a shaft, until the stair stops at a wall of the fine grey stone with no door in it, across which the diggers have cut a ragged hole a hand deep. The floor is mud and standing water. The note you heard through the wall is louder here, so low it is in your teeth rather than your ears.*
+[id throat_breached] [when breached(dig)] *At the bottom of the throat the grey wall is broken through. Beyond the hole, dark, and a draught of cold dry air coming up out of it, and the note.*
+---
+EVENT self_breach_floods once when breachedBy(dig, party) and not cofferdam(dig) and mere(bowl) > 26
+*The silt behind you goes with a sound like a sigh, and the Mere comes down the throat after it. It comes round the stair in a black rope and takes you off your feet and through the hole you made, and drops you, in the dark, on stone.*
+(Assert strikes(culvert_flood, party).) (party to breach_gallery) (Decrease mere(bowl) by 1.)

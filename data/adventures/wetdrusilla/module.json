@@ -2,14 +2,21 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "ship.kyr",
+    "ship.scene",
     "people.kyr",
+    "people.scene",
     "song.kyr",
     "raiders.kyr",
+    "raiders.scene",
     "singing.kyr",
+    "singing.scene",
     "silver.kyr",
+    "silver.scene",
     "acts.kyr",
     "count.kyr",
+    "count.scene",
     "company.kyr"
   ],
   "rules": [

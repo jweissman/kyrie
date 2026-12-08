@@ -1,0 +1,101 @@
+---
+id: wrongboat
+title: The Wrong Boat
+---
+// Mother Cobbold, who presses a hamper on the first people who look as if they are going somewhere.
+PERSON cobbold: Mother Cobbold, at quay
+Role "landlady of the Heron and Pipe". Ancestry human. Profession innkeeper. Peaceable. Pronouns she.
+Manner jovial.
+*A stout woman in a man's coat comes out of the Heron with a hamper on her hip and her free hand already on your sleeve.*
+MOTHER (she says). You. You're going down. Everyone's going down, it's the fair. Which boat?
+AGAIN:
+*Mother Cobbold has a second hamper on her hip, this one smaller.*
+MOTHER (and then she remembers, and puts her free hand over her mouth). Which boat? Oh, it is you. You went. You came back. Did you open it? Don't tell me.
+---
+PERSON parr: Jack Parr, at taproom
+Role "a bargeman between engagements". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*A big man with a cork-coloured face, on his fourth pint and his eighth opinion, hits the table with the flat of his hand. 'THIRTY VERSES!' he roars, at you, at the room. 'Tom Lowther wrote thirty and we have added a hundred and nineteen and I wrote the one about the goose! Sit down! Sit! Buy a man a pint and I will sing you the goose!'*
+AGAIN:
+*Jack Parr has reached the goose. He has been at the goose since you left. 'THIRTY VERSES,' he roars, 'AND A HUNDRED AND NINETEEN!' and then, lower, to the pint: 'A hundred and twenty. I did another.'*
+---
+// The Patient Mary: Dolly Prout, her hands, her mate, her cook, and a passenger who should be on the other boat.
+PERSON dolly: Dolly Prout, at deck
+Role "skipper of the Patient Mary". Ancestry human. Peaceable. Pronouns she. Manner jovial.
+*A woman built like a cask, with a boatman's pipe in her teeth and a hand on the tiller she has not taken off in nine years, looks you up and down.*
+DOLLY (she says). TWO SHILLINGS EACH, (beat) OR YOU WORK. I don't ask which. A person who wants the Maud and is standing on the Mary has had a worse morning than I have.
+AGAIN:
+*Dolly Prout has not moved her hand from the tiller, but the pipe has moved to the other side of her mouth.*
+DOLLY. Two shillings or the galley. Same as before. I don't do discount for sentiment.
+---
+PERSON hands: the Mary's hands, at deck
+Role "three bargemen at cards on a hatch-cover". Ancestry human. Numbers 3. Peaceable. Manner jovial.
+*Three men on a hatch, one of them with his boots on the table, all three shouting. 'RAISE!' 'You can't raise on a pair of onions!' 'He can if he's holding the onions!' One of them looks up and sees you and bellows the news to the others, who bellow it back: PASSENGERS. They make room for a fourth hand at once, which is to say they want your money.*
+AGAIN:
+*The three at cards slide along the hatch to make room, as for a fourth who has played before. 'RAISE,' says one, to you, and puts the onions in front of you as the stake.*
+---
+PERSON teague: Mrs Brabant, at galley
+Role "cook of the Patient Mary". Ancestry human. Peaceable. Pronouns she. Manner compassionate.
+*The cook turns with the oar-length spoon in one fist and tears down both cheeks.*
+MRS (she says). It's the onions. It's always the onions. It's not the onions.
+AGAIN:
+*Mrs Brabant is crying into the pot again, evenly, as a person does who has found it improves the stock. 'It's the onions,' she says, and then, for the first time: 'It isn't the onions. It's the song. He's written another verse.'*
+---
+// Shim Garrod, who is the owner's nephew and is not on his uncle's side.
+PERSON shim: Shim Garrod, at deck
+Role "mate of the Patient Mary". Ancestry human. Calling commoner. Level 1. Peaceable. Pronouns he.
+Manner cheerful.
+Remarks at pelham_inn "Shim stops at the door of the Magpie. On a board by the hatch, among the lost dogs and the quarter-day notices, there is a gaol list. He reads it with his lips. 'He's in,' he says. 'He's in the Pelham lock-up.' It is his uncle.".
+Remarks at weir "Shim looks at the white water going over the apron. 'That's where Tom went in,' he says. 'He was on the bow. They say he was singing.' He does not say anything else for the length of the weir.".
+*A lad of nineteen, all knees and rope-burns, comes down the tiller-deck three planks at a time and shouts the news of every barge on the river at nobody.*
+SHIM (he says). Passengers! Passengers on the Mary! Dolly, they've got a hamper, are we on fire?
+AGAIN:
+*Shim Garrod comes down the tiller-deck two planks at a time now, which means he has been thinking.*
+SHIM (quietly for him). Passengers, (beat) it's you again. Dolly says I'm not to tell you what I saw on the bank. I'm going to tell you anyway.
+JOINS:
+*Shim swings his bundle over his shoulder and shouts something to the cook about the dinner.*
+SHIM (delighted). I've never been further than Pelham. I've no idea where we're going. I'm coming.
+LEAVES:
+*Shim stands on the far bank with his bundle and his hands hanging.*
+SHIM. I'll go back. I'll say you were decent. I don't know what else to say.
+---
+// Peregrine Dally, a young gentleman on the wrong barge for the right reason.
+PERSON dally: Mr Peregrine Dally, at cabin
+Role "a young gentleman, on his way to be married". Ancestry human. Calling commoner. Level 1. Peaceable.
+Pronouns he. Manner proud.
+*A young man in a good coat sits in the cabin with a bridegroom's flower wilting in his buttonhole and a watch open in his hand.*
+MR (he says). Which barge is this? The Maud. They said the Maud. Madam, I am to be married at noon tomorrow, in Pelham, and my future father-in-law has a temper and a shotgun.
+AGAIN:
+*Mr Dally has taken the flower from his buttonhole and is holding it in the watch's place.*
+MR. The hour, (beat) is closer, and the barge no faster. I should like to speak to someone in authority. Is there someone in authority?
+JOINS:
+*Mr Dally closes his watch and puts it away as if burying it.*
+MR. If you are going the way I am, (beat) I would be obliged. If you are not, I shall be obliged anyway, and walk.
+LEAVES:
+*Mr Dally straightens his coat, tugs at the dead flower, and sets off for the church at a half-run.*
+MR. If I am not shot, (beat) you shall be invited.
+---
+// Wherever they are afterwards, a wedding is or is not heard.
+SITUATION wedding-far-a at ferry_stage
+[if dallyWed] [when since(290)] *Across the water from somewhere upstream a church bell is ringing a peal, the kind that goes with a good deal of rice. A shot is not heard.*
+---
+SITUATION wedding-far-b at hill_foot
+[if dallyWed] *Down the valley, small, the Pelham bells are ringing out a wedding, flat and cracked and delighted.*
+---
+SITUATION wedding-far-c at pass_gap
+[if dallyWed] *From the valley behind you, small, a cracked bell is still going.*
+---
+// Hob Garrod, in the lock-up, who is not a villain either.
+PERSON hob: Hob Garrod, at lockup
+Role "owner of the Patient Mary, in for a debt". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*The man on the bench lifts his hat and sees the shape of what you carry.*
+HOB (CONT'D). The box. Sit!
+*He has a fine ruined voice.*
+HOB. She never wound it. Four years, she never wound it. I thought somebody ought to hear it.
+*He sees your face.*
+HOB. Forty coin wasn't the only reason.
+AGAIN:
+*Hob Garrod puts his hat back over his face with the dignity of a man closing a door on a quarrel. 'You went and did it,' he says through the felt. 'I can tell by how you walk. People who have done what I asked always walk as if they are being followed.'*
+---
+SCENE hob-run with hob
+> [id hob_run] [when hobMet(party)] Ask how the box came to be on Mother Cobbold's hip
+HOB. It was to go over the hill to Fosse at the Last Pint, who mends clocks and pays forty. I left it to be carried, and went out for a breath, and a Trust sergeant who had been waiting for me all spring put me in a cell with a hatch. The box is a free agent, now. You'll excuse me if I don't wish it ill.

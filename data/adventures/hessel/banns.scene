@@ -1,0 +1,44 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+// ── Mr Pyne ───────────────────────────────────────────────────────────────────────────────────────────────────────
+// The curate of Saint Ebba's, twenty-four. He has read banns for two years and has never once been answered at "If
+// any of you know cause". He has a recurring dream in which he is. This Sunday, he will be, or he will not.
+PERSON pyne: Mr Pyne, at vestry
+Role "the curate of Saint Ebba's, very young, very thin, very clean". Ancestry human. Calling cleric. Level 1.
+Peaceable. Pronouns he. Manner compassionate. Wants licence_kind.
+*The young curate jumps up from the vestry table as if you had caught him at something, which you have: he was practising, under his breath, the form for the publication of banns. 'Oh!' he says. 'Forgive me. How may I serve you?'*
+AGAIN:
+*Mr Pyne smiles at you nervously.*
+---
+SITUATION reading-scene at ebba_nave
+[id reading_scene] [when readingNow() and not inPause()] *Saint Ebba's is full for morning service: the Season in its Sunday best, fanning itself under the memorial tablets. The Cherretts are in the third pew; the Wenlocks across the aisle; Mrs Scrope behind both, where she can see.*
+[id pause_scene] [when inPause()] *Mr Pyne reads it, in his clear young voice: I publish the banns of marriage between Ismay Cherrett, spinster, of this parish, and the Honourable Rupert Wenlock, bachelor, of the parish of Saint Cuthbert. This is the third time of asking. If any of you know cause, or just impediment, why these two persons should not be joined together in holy matrimony, ye are to declare it. And he stops. Saint Ebba's waits. Somebody coughs. Mr Pyne does not go on.*
+[id pause_ready] [when inPause() and pyneReady(pyne)] *Mr Pyne is looking straight at Rupert Wenlock, and does not look away, and does not go on, and goes on not going on. The pause stretches. The Season begins to look at the curate, and then at where the curate is looking.*
+---
+SITUATION rupert-with-hetty at hetty_shop
+[if rupert is at hetty_shop] [when rupertAway(rupert)] *Rupert Wenlock is behind Hetty's counter in his shirt-sleeves with the baby on his knee, and his hat on the peg, and he does not get up when you come in, because he is home.*
+---
+PERSON surrogate_clerk: the surrogate's clerk, at orm_gate
+Role "a clerk at a little desk by the wicket of Orm's gate, with a stack of printed forms". Ancestry human.
+Peaceable. Pronouns he. Manner acerbic. Sells licence_kind for 10 coin from 1.
+*The clerk at the little desk by the wicket looks up. 'Licences,' he says. 'Marriage, without banns, from the bishop's surrogate. Names, parishes, a sworn statement of no impediment, eight shillings.' He looks at you more closely. 'Or ten, and the names left blank, and no questions, and I never saw you.'*
+---
+SCENE licence-kit with pyne
+> [id licence_kit] [once] [when pyneHasLicence(pyne) and not licensedFor(couple_rob) and not licensedFor(couple_mopsa) and not licensedFor(couple_kit) and (kitEngaged(kit) or cherrettBlessesKit(cherrett)) and bannsWithdrawn(ebbas)] Ask Mr Pyne to fill in the licence for Kit Danby, chairman, and Ismay Cherrett
+*Mr Pyne writes the names in his careful hand.*
+MR (CONT'D). Christopher Danby, chairman, of Stall Street. Ismay Cherrett, spinster, of this parish.
+*He sands it.*
+MR (he says). Nine o'clock tomorrow. Tell them to come early. I'll unlock the side door.
+*He smiles, for the first time since you have known him, as if he had done something wicked and enjoyed it.*
+(Assert licensedFor(couple_kit).) (Set weddingDay(pyne) to dayN(hessel_town) + 1.)
+> [id licence_rob] [once] [when pyneHasLicence(pyne) and not licensedFor(couple_rob) and not licensedFor(couple_mopsa) and not licensedFor(couple_kit) and celiaOut(celia) and robCeliaSpoke(rob)] Ask Mr Pyne to fill in the licence for Rob Cherrett and Celia Carth
+*'Celia Carth.' Mr Pyne's pen stops. 'Of Carth House? The girl nobody has seen?' He writes it anyway. 'Nine o'clock tomorrow. If her father comes with a sword I shall read the service faster.'*
+(Assert licensedFor(couple_rob).) (Set weddingDay(pyne) to dayN(hessel_town) + 1.)
+> [id licence_mopsa] [once] [when pyneHasLicence(pyne) and not licensedFor(couple_rob) and not licensedFor(couple_mopsa) and not licensedFor(couple_kit) and mopsaYes(party)] Ask Mr Pyne to fill in the licence for yourself and Mopsa Gedge
+*Mr Pyne writes your name, and Mopsa's, and looks up.*
+MR. Miss Gedge. Who reads at the back of the Rooms. She told me once my sermon on the talents was the only one she'd ever stayed awake through.
+*He sands it.*
+MR. Nine o'clock tomorrow.
+(Assert licensedFor(couple_mopsa).) (Set weddingDay(pyne) to dayN(hessel_town) + 1.)

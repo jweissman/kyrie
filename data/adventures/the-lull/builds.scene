@@ -1,0 +1,15 @@
+---
+id: lull
+title: The Lull
+---
+SITUATION hoist-seen at mill_yard
+[as feature] *High on the Mill's end wall a hoist-beam sticks out over a loading door at the top floor, with a stub of chain still hanging from it.*
+---
+SITUATION set-corin-hand
+> [id set_corin_hand] [when at(corin, site) and corinHurt(corin) and capable(actor, mending) and not corinMended(corin)] Set Corin Lindsell's broken hand properly, here on the bank
+*You kneel on the bank and take her hand, and she lets you, white to the lips, and you feel for the broken ends and draw them true and splint the hand with two straight pieces of the new oak and a strip of somebody's apron. 'Will it,' she says, and stops. 'Yes,' you say. You mean it, and in the Lull that is worth something.*
+(time 3) (Assert corinMended(corin).)
+---
+EVENT fate_corin_mended when accounting() and corinHurt(corin) and corinMended(corin) and not spreadFact(fate_corin)
+*Corin Lindsell's hand was set on the bank of the leat by a Sixer, and mended straight. She has made a clock since for whoever it was, and it is waiting on the bench in her window, with no card, ticking, for whenever they come back.*
+(Assert spreadFact(fate_corin).)

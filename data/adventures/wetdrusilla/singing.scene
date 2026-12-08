@@ -1,0 +1,21 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+SITUATION crest-deaf at crest
+[if sunniva is at crest] [if waxed] *Sunniva Cleat stands on the crest with the urn open in her arms. Her mouth is moving. You hear your own blood, and nothing else.*
+---
+SITUATION walk-back
+> [id walk_back] [if you are at crest] [if sunniva is at crest] Take Sunniva's arm and walk her back down to the Mary
+*She comes without resistance, as the sleeping do. Halfway down the ladder her eyes open, and she looks at you, and at the sand, and at her own hands on the bag. Neither of you says anything. On the deck she sits down against the mast and holds the bag in her lap and does not look up until the stars begin to go.*
+(15 minutes) (walkedBack) (Retract at(sunniva, crest).) (sunniva to deck) (dune_ladder_t is stowed)
+---
+SCENE sunniva-heard with sunniva
+> [id sunniva_heard] [once] [if you know verse_8] [when walkedBack(party)] Tell Sunniva you heard her on the dune
+*She is quiet for the length of a long breath.*
+SUNNIVA CLEAT. Then you have it. I did not give it.
+*She looks at the bag.*
+SUNNIVA. I have sung it every night since the will was read, with the door shut. It is a very bad verse. It is not even well made.
+*Her mouth does something.*
+SUNNIVA. Thank you for not making a speech. Don't sing it for me.
+(warmth +1)

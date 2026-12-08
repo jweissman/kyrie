@@ -1,0 +1,203 @@
+---
+id: lowwater
+title: Low Water
+description: The Sounding: the city's church and clock, its choir, Cantor Sabeth Orr who shortened the Hymn, and the bell-well that goes down from its floor into the great cistern.
+---
+SITUATION nave-scene at nave
+[id nave_scene] [when not familiar(nave)] *The Sounding: a round nave under a dome, with no altar, no image, nothing at the centre of the floor but a ring of bronze grating as wide as a threshing-floor, through which you can see, a long way down, black water. Benches face inward to it from every side. The dome is ribbed like the inside of a shell.*
+[id nave_scene_again] [when familiar(nave)] *The Sounding's nave, round under its ribbed dome, the bronze grating and the black water at its heart.*
+[id nave_full] [if from 18 o'clock] [when hour(clock) < 21] *The nave is full to the doors and up the walls: young people mostly, standing on the benches, and old ones sitting on them, and children on shoulders. The air is warm and loud with talk until the bells begin.*
+[id nave_hymn] [when hour(clock) == 19 and sungTonight(bowl)] *The Hymn. You have heard it from every terrace and it is nothing like this. The choir is in the loft and the whole nave is singing with it, a thousand voices, and the dome takes the sound and gives it down onto the grating and the black water under it, and the water answers: you feel it in the soles of your feet. It is like standing inside a bell.*
+[id nave_seventh] [when seventhTonight(bowl) and hour(clock) == 20] *The Seventh Remainder. Four low notes, alike, sung by the whole nave, slow, over and over, and nobody looks bored, which you would not have guessed. Some of the old people are crying. Down through the grating the black water has gone perfectly still.*
+---
+PERSON orr: Cantor Sabeth Orr, at cantor_room
+Role "the Cantor of the Sounding". Ancestry human. Peaceable. Pronouns she. Manner acerbic. Wants still_cup.
+*Cantor Orr does not get up from the clavichord. She plays one more chord, badly, on purpose, and then turns round.*
+---
+PERSON tamsin: Merrin Reed, at choir_loft
+Role "a chorister of sixteen, from the Dyers' Terrace". Ancestry human. Peaceable. Pronouns she.
+Manner cheerful.
+*Merrin Reed jumps down off the loft bench, all elbows, and then remembers she is in the Sounding and walks the last two steps.*
+---
+PERSON fisk: Precentor Aldo Penhale, at nave
+Role "the Precentor, last of the old Cantors". Ancestry human. Peaceable. Pronouns he. Manner proud.
+*Precentor Penhale inclines his head exactly as far as a precentor should for a stranger, and no further.*
+---
+SITUATION loft-scene at choir_loft
+*The choir loft rings the dome halfway up, a gallery of benches and music-stands, worn by three thousand years of feet. From here you look straight down through the grating to the water.*
+---
+SITUATION cantor-scene at cantor_room
+[id cantor_scene] [when not familiar(cantor_room)] *The Cantor's room: a bare cell with a clavichord in it, out of tune on purpose so that she can hear the voices against it, she says. Hymnals on every surface, some of them very old, their pages marked with ribbons and pressed flowers.*
+[id cantor_scene_again] [when familiar(cantor_room)] *The Cantor's room: the clavichord, out of tune on purpose, and the hymnals.*
+---
+SITUATION well-scene-s at bell_well
+*A narrow round chamber beside the nave, and in its floor a shaft, railed, going straight down into the dark. Far below, black water. The bell-ropes come down through the ceiling and hang over the shaft, and when the bells ring the water down there shakes into rings. You have the sense, looking down it, that it goes much further than the cistern it is said to serve.*
+---
+// Before she knows.
+SCENE orr-reform with orr
+> [id orr_reform] [once] Ask Cantor Orr about the Short Hymn
+CANTOR (CONT'D). You've come about the hymn. Everyone comes about the hymn.
+*She does not get up from the clavichord.*
+CANTOR. The old Cantors think I've cut the heart out of it. I've cut the fat out of it. Do you know what the Long Hymn was? Two hours. Seven Remainders, every one of them the same four bars, a hundred and twelve repetitions of phrases nobody could tell apart. I cut three of the worst and kept the Sixth because it's beautiful. The young came once, before, and never again.
+*Her chin comes up.*
+CANTOR. Now they come. Three times as many. They sing, child. You should hear them.
+(learn short_hymn)
+> [id orr_building] [once] Ask Cantor Orr what a hymn is for
+CANTOR (CONT'D). For?
+*She plays a chord, badly, on purpose.*
+CANTOR. A prayer is a letter. You write it alone and send it off and wait. A hymn is a building everybody stands in at once.
+*She turns round on the stool.*
+CANTOR. A thousand people who can't agree about the price of fish breathe in at the same moment and out at the same moment for forty minutes, and for forty minutes they are one thing, and none of them is any less for it. That is the most important thing a city does and nobody counts it. If nobody stands in a building, it's a ruin, however holy the stones.
+> [id orr_remainders] [once] Ask Cantor Orr what the Remainders were
+CANTOR (CONT'D). Accretions. Silt.
+*She is quite sure.*
+CANTOR. Some copyist in the Aenean days liked a phrase and wrote it seven times over, and his successors were too frightened to take it out again. The Seventh was the worst. Four low notes all alike, again and again, for a quarter of an hour.
+*She hums it, flat, contemptuous: deep, deep, deep, deep.*
+CANTOR. Like somebody counting coins. I thought it was the ugliest thing in the whole hymn.
+> [id orr_voices] [once] Ask Cantor Orr how the hymn is written
+CANTOR (CONT'D). In the four voices, as everything in the Sounding is: deep, middle, high and bright.
+*She draws them in the air, a mark for each, rising.*
+CANTOR. Not notes as a fiddler means them. Voices. The deep is the men at the back with chests like barrels, and the bright is little girls, and every phrase of the old hymn is so many of each.
+*She shrugs.*
+CANTOR. It's older than any music anywhere else I know. There's an old hymnal on the shelf with the Remainders still in. Read it if you want to be bored.
+> [id orr_one] [once] Ask Cantor Orr whether a city can really be one thing
+CANTOR (CONT'D). Not by argument.
+*She is very definite.*
+CANTOR. You can't argue people into being one; Quill tries it at the Council and it only makes more of them. And not by counting, either, whatever Odile Fenn's Office thinks. Counting makes many things out of one, that's what it's for.
+*She hums a single held note, and you notice the cup on her table ring with it.*
+CANTOR. But you can sing them into it. For a while. And then they go home and quarrel, and come back the next night and are one again. That's all there is. It's enough.
+> [id orr_fisk] [once] Ask Cantor Orr about Precentor Penhale
+CANTOR (CONT'D). Aldo.
+*A long-suffering sound.*
+CANTOR. Aldo thinks the Mere is falling because God is angry about the Remainders. He thinks God has strong views on liturgical length.
+*She smiles despite herself.*
+CANTOR. He's a good singer, and a fool, and he's the only one of the old Cantors who still comes, so I let him stand at the back and look martyred.
+---
+// Precentor Penhale, who is right for the wrong reason.
+SCENE fisk-mere with fisk
+> [id fisk_mere] [once] Ask Precentor Penhale why the Mere is falling
+PRECENTOR (CONT'D). Because she cut the Remainders.
+*He says it with a terrible satisfaction.*
+PRECENTOR. Three autumns ago she cut them, and three autumns ago the Mere began to fall. Seven Remainders, as it was given to the Aeneans and by them to us, and she took a knife to it like a tailor to a coat.
+*He folds his hands.*
+PRECENTOR. The Mere is the dead, Assessor. Every soul a drop. When the hymn is broken the dead do not rest, and they go down, and away. I have said so at three Councils. They laugh.
+> [id fisk_why] [once] [if you know short_hymn] Ask Penhale how he knows it was the Remainders and not something else
+*'Because I have faith,' he says, and then, seeing your face, rather less grandly: 'And because I can count. The Mere stood still for as long as there has been a Cantor. Then it moved. The only thing that changed in the Bowl that autumn was the hymn.' He looks at you sidelong. 'The Guild's Channel was the next year. Nobody remembers that. Everybody remembers the Channel.'*
+---
+// Merrin, who came because of the reform.
+SCENE tamsin-why with tamsin
+> [id tamsin_why] [once] Ask Merrin why she sings
+MERRIN (as if you were slow). Because it's the best thing in the world. My mum used to say the Hymn was two hours of old men moaning. Then Cantor Orr made it short and my friend Jessa dragged me, and.
+*She stops, and starts again.*
+MERRIN. When we all breathe in together it's like the whole dome breathes in. You can't do that on your own. You can't do it with five people. You need everybody.
+*She grins.*
+MERRIN. Even Precentor Penhale.
+> [id tamsin_seventh] [once] [if you know hymn_cause] Ask Merrin what she would think if the Seventh Remainder came back
+*Merrin pulls a face, and then thinks about it properly, which you like her for.*
+MERRIN (CONT'D). The counting one? It's dull. Everybody says so.
+*She chews her lip.*
+MERRIN. But if it was for something. If it actually did something.
+*She looks down through the grating at the black water.*
+MERRIN. I'd sing it. I'd sing it every night. It'd be like, like being the lock-keeper. Only all of us.
+---
+SCENE orr-told with orr
+> [id orr_told] [once] [if you know hymn_cause] [when not orrKnows(orr)] Tell Cantor Orr what the Seventh Remainder did
+*She stops you before you have finished.*
+CANTOR (CONT'D). Say it plainly. I'm seventy-one. I haven't time for you to be kind.
+*You say it plainly. She sits with her hands in her lap and her eyes on the lid of the clavichord.*
+CANTOR (she says). Then it wasn't silt. Then somebody wrote it seven times because it was meant seven times.
+*She looks at her hands.*
+CANTOR. And I thought it was ugly. I thought it was the ugliest thing in the hymn, those four bars. Like somebody counting.
+*A breath.*
+CANTOR. It was somebody counting, wasn't it.
+(Assert orrKnows(orr).)
+> [id orr_trial] [once] [when orrKnows(orr) and not seventhRestored(bowl) and not trialSung(bowl) and hour(clock) < 19] Ask Cantor Orr to sing the Seventh Remainder tonight, once, and watch the Deep Gate
+CANTOR (CONT'D). Once.
+*She considers it like a doctor considering a dose.*
+CANTOR. Yes. The choir will think I've gone mad, and Aldo will think he's won, and the young will be bored for a quarter of an hour.
+*She gets up, stiffly.*
+CANTOR. Go down to the Ninth Lock and watch your gate. If it comes down at the Seventh, I'll know. If it doesn't, I'll know that too, and I'll thank you to tell me which.
+(Assert trialSung(bowl).) (Assert seventhRestored(bowl).) (Set trialEnds(bowl) to watch(clock) + 48.)
+---
+EVENT trial_over when trialSung(bowl) and trialEnds(bowl) > 0 and watch(clock) >= trialEnds(bowl) and not restoredForGood(bowl) and hour(clock) > 20
+(Retract seventhRestored(bowl).) (Set trialEnds(bowl) to 0.)
+---
+SCENE orr-restore with orr
+> [id orr_restore] [once] [if you know gate_falls_seen] [when orrKnows(orr) and not restoredForGood(bowl)] Tell Cantor Orr the Deep Gate came down at the Seventh, and ask her to sing it every night
+*She hears you out with her eyes shut.*
+CANTOR (she says). It came down. Piet Harl's gate. At my four ugly bars.
+*She opens her eyes.*
+CANTOR. Every night, then. The Seventh and nothing else; the Fourth and Fifth can stay cut until somebody shows me they shut something too.
+*And then, sharp, because she is who she is:*
+CANTOR. They'll sing it. You watch. Not because it's beautiful. Because it's for something. That's the thing I forgot. A building everybody stands in, yes, but somebody built it for a reason, and the reason was holding the roof up.
+(Assert seventhRestored(bowl).) (Assert restoredForGood(bowl).)
+> [id orr_restore_unseen] [once] [unless you know gate_falls_seen] [when orrKnows(orr) and not restoredForGood(bowl) and not trialSung(bowl)] Ask Cantor Orr to sing the Seventh every night from now on
+CANTOR (CONT'D). On your word?
+*She is not unkind.*
+CANTOR. Child, I cut it on my word, and look. I'll not put it back on yours. Show me. Let me sing it once and you go and watch that gate with your own eyes, and then come back and tell me, and I'll sing it till I die.
+> [id orr_rubbing] [once] [when carries(actor, rubbing)] Show Cantor Orr the rubbing of the Dyers' arch
+*She takes the cloth to the window.*
+CANTOR (CONT'D). These are the four voices.
+*She touches the note-marks one by one, deep to bright.*
+CANTOR. Written the old way, the way the oldest hymnal writes them. And these.
+*The four mouths, shut to wide.*
+CANTOR. Shut for the deep. Wide for the bright.
+*She is quiet.*
+CANTOR. Somebody carved a table of what the voices mean. On the floor of a dye-basin.
+*She gives it back very carefully.*
+CANTOR. If that is what they mean, then the Seventh is the deep voice, and the deep voice four times over, and the deep voice is a shut mouth. Somebody was telling something to keep its mouth nearly shut.
+> [id orr_engine] [once] [if you know engine_seen] [when orrKnows(orr) and not orrStanding(orr)] Tell Cantor Orr what is under the Mere, and what the Remainders are to it
+*She makes you tell it twice. The column, the wheels, the four bars of bronze. When you are done she says,*
+CANTOR. Then I have spent my life singing to a machine.
+*She says it without self-pity, as if testing the weight of it.*
+CANTOR. Three thousand years of choirs. The Aeneans, and us. Singing it what to do, and calling it praise, because we didn't know the words.
+*She looks up at you.*
+CANTOR. Well, Assessor? You've been down there. What was it we were doing?
+(Assert orrAsked(orr).)
+> [id orr_answer_building] [when orrAsked(orr) and not orrStanding(orr)] Tell her the hymn was still a building everybody stood in, whatever else it did
+CANTOR (she says) (slowly). Both. It held up the roof, and people stood under it.
+*She almost laughs.*
+CANTOR. Every building's like that, isn't it. Nobody builds a roof for the joy of standing under it. They build it against the rain, and then the joy comes.
+*She takes your hand, briefly, a dry old hand.*
+CANTOR. Thank you. That I can sing.
+(Assert orrStance(orr, stance_building).) (Assert orrStanding(orr).)
+> [id orr_answer_heard] [when orrAsked(orr) and not orrStanding(orr)] Tell her the Reckoner heard every note for three thousand years, and did what it was asked
+*Her eyes fill, which you did not expect.*
+CANTOR (she says). Heard. Something heard.
+*She wipes her face with the back of her wrist, impatient with herself.*
+CANTOR. Aldo would say that's God. I'll not say that. But it's more than I had any right to.
+*She looks down through the floor, as if she could see it.*
+CANTOR. We were heard. And when we stopped singing it the right words, it went on doing the last thing it was told. Like Piet.
+(Assert orrStance(orr, stance_answered).) (Assert orrStanding(orr).)
+> [id orr_answer_numbers] [when orrAsked(orr) and not orrStanding(orr)] Tell her it was only ever numbers, and the music was what people added
+CANTOR (CONT'D). Numbers.
+*She takes it like a blow and doesn't fall.*
+CANTOR. Yes. I expect that's true.
+*She closes the clavichord's lid.*
+CANTOR. Then I'll sing them the numbers, and I'll let the young think it's music, and perhaps that's what music always was.
+*She does not look at you again.*
+CANTOR. Thank you, Assessor. You're very honest. Goodnight.
+(Assert orrStance(orr, stance_numbers).) (Assert orrStanding(orr).)
+> [id orr_fifth] [once] [if you know grammar_known] [when restoredForGood(bowl) and not fifthRestored(bowl)] "Tell Cantor Orr the Fifth Remainder was the Bowl's own voice: bright and middle, its voice a little"
+CANTOR (says Cantor Orr at once) (before you have finished). The fountains. Abel Tarrant used to say the fountains purred, when he was a boy. I thought he was being sentimental.
+*She considers it.*
+CANTOR. It does nothing? Nothing to the water?
+*Nothing but sing, as far as you know. Her face does something complicated.*
+CANTOR. Then I'll put it back for that. For nothing. Because it sings.
+*She almost smiles.*
+CANTOR. That's the first good reason I've had for anything this week.
+(Assert fifthRestored(bowl).)
+> [id orr_fourth] [once] [if you know grammar_known] [when restoredForGood(bowl) and not fourthRestored(bowl) and not complete(reckoner)] "Tell Cantor Orr what the Fourth Remainder said: high and deep, the last door, least: keep it shut"
+*She hears it out with her hands flat on the clavichord's lid. 'So when the count is done,' she says slowly, 'the door would open, and the count go through, whatever is on the other side of it. And the Fourth kept it shut. Every night. For three thousand years.' She looks at you. 'Somebody didn't want it given. Or didn't want it given yet.' A long silence. 'I'll not decide that on my own a second time. If you tell me to sing the Fourth, I'll sing it. If you don't, I won't. You're the Assessor.'*
+> [id orr_fourth_sing] [if you know grammar_known] [when restoredForGood(bowl) and not fourthRestored(bowl) and not complete(reckoner)] Ask Cantor Orr to sing the Fourth every night, and keep the last door shut
+CANTOR (CONT'D). Then it stays shut.
+*She writes it in the hymnal's margin in pencil, small, beside the Fourth.*
+CANTOR. Halm will never speak to either of us again. I can bear that.
+(Assert fourthRestored(bowl).)
+> [id orr_hearing] [once] [when orrKnows(orr) and not willTestify(orr)] Ask Cantor Orr to speak at the Hearing
+CANTOR (CONT'D). And say what? That I did it?
+*A dry look.*
+CANTOR. Yes. Of course I'll say it. I'll stand up in front of Odile and Harrow Quill and the whole Council and say I cut three thousand years out of the Hymn because the children were bored.
+*She stands.*
+CANTOR. Somebody should say it who's sorry. Not Aldo. He'd enjoy it.
+(Assert willTestify(orr).)

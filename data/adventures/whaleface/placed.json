@@ -2,8 +2,11 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "folk.kyr",
+    "folk.scene",
     "tow.kyr",
+    "tow.scene",
     "placed.kyr"
   ],
   "rules": [

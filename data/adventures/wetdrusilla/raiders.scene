@@ -1,0 +1,24 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+// ── The sledge-folk ───────────────────────────────────────────────────────────────────────────────────────────────
+// Midday on the second day. They take water from ships. The Mary carries a good deal of it, and a woman who once gave
+// Jessamy Teak's child her last cup. Sung at with the chorus, they stop; paid, they go; outrun, they follow a while; fought,
+// they fight, and there is no verse in a dead woman.
+PERSON jessamy: Jessamy Teak, nowhere
+Role "chief of the sledge-folk, with three on runners behind her". Ancestry human. Pronouns she.
+Calling warrior. Level 3. Numbers 4. Temperament territorial.
+Arrives at deck when leg() == 3 and day(clock) == 2 and hour(clock) >= 11.
+ARRIVES:
+*Three low sledges come over the dune-crest side by side and down into the trough, hissing, and close on the Mary's quarter with their sails full. A woman stands in the first, upright and easy, a gourd on her belt and a boarding-hook in her hand, and she puts the hook over the rail and brings the sledge in as if she were tying up at a pier.*
+WARNS:
+JESSAMY (says the woman in the first sledge) (quite kindly). Water. Two casks, and we'll turn about and wish you a clean wind. Or we can take what's here.
+*Behind her the other two sledges lie in with their hooks out. Nobody on them looks as if they enjoy this, and nobody looks as if they mind.*
+COMES:
+*The sledge-folk come over the rail with the hooks first, low, from three sides at once, as if they had done it a thousand times and each of them had a favourite way.*
+PLEADS:
+*The woman with the gourd sits down hard on the deck with her hand to her side, and the others stop where they stand.*
+JESSAMY (she says). Enough. Enough. Take it, Captain, it's yours.
+GREETS:
+*She looks at you like someone reckoning a distance, and not a long one.*

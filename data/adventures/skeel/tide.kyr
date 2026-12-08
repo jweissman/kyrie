@@ -11,7 +11,6 @@ Module skeel "Fair Weather" {
   Query thirdDay() means dayN(reach) == 3.
   Query evening() means hour(clock) >= 18 and hour(clock) < 23.
   Query daylight() means hour(clock) >= 6 and hour(clock) < 20.
-
   // ── The tide ──────────────────────────────────────────────────────────────────────────────────────────────────────
   // Low water comes an hour later each day: on the first day the Strand stands dry from nine until one, and from nine at
   // night until one in the morning; on the second from ten, and so on, for four days, when the springs come round again
@@ -31,29 +30,10 @@ Module skeel "Fair Weather" {
   Query onSands(g: group) means at(g, flats) or at(g, scarth) or at(g, gut_lip) or at(g, sill).
   // A company already crossing when the sea comes keeps its way: it is between two places, and the sea is between it and both.
   Query sandsOpen() means lowWater() or onSands(party) or enRoute(party, ?w).
-
   // The tide-board on the quay: the hours of low water, chalked fresh each morning by the harbourmaster's boy.
   Discovery tide_known "The Strand stands dry for four hours at each low water, morning and night, and low water comes an hour later every day; the harbour dries at the same time, and boats can only sail round high water." {
     Source board_reading "the tide-board" at quay readable by party.
   }
-  Observe board_today at quay as sign when lag(reach) == 0 "On the harbour wall a black tide-board, chalked fresh this morning: LOW WATER 11 AND 11. SANDS FROM 9. Under the chalk, painted and peeling: KEEP THE WITHIES. THE STRAND GIVES FOUR HOURS. THE SEA TAKES THE FIFTH.".
-  Observe board_today1 at quay as sign when lag(reach) == 1 "On the harbour wall the tide-board, chalked fresh this morning: LOW WATER 12 AND 12. SANDS FROM 10.".
-  Observe board_today2 at quay as sign when lag(reach) == 2 "On the harbour wall the tide-board, chalked fresh this morning: LOW WATER 1 AND 1. SANDS FROM 11.".
-  Observe board_today3 at quay as sign when lag(reach) == 3 "On the harbour wall the tide-board, chalked fresh this morning: LOW WATER 2 AND 2. SANDS FROM 12.".
-
-  // ── What the water looks like, from where the company is ──────────────────────────────────────────────────────────
-  Observe reach_low at slip as weather when lowWater() and daylight() "The sea has gone out of the Reach. The Strand lies ribbed and shining for miles, cut by the dark line of the Gut, with the Holm and its Lantern standing up out of it, and the wreck on Scarth Bank, and far off the Craigs. Gulls walk on it like people.".
-  Observe reach_high at slip as weather when not lowWater() and daylight() "The sea is in. Where the Strand was there is grey water to the Craigs, with the Holm standing in it, and the wreck's stern, and a line of withy-tops showing like a hedge drowned to the eyes.".
-  Observe reach_dark at slip as weather when not daylight() "The Reach is out there in the dark. You hear it breathe in over the Strand and breathe out, and you know where the Holm is only by where the sound changes.".
-  Observe sands_low at flats when lowWater() "Ribbed sand to every side, hard as a road where the withies are and softer off them, shining wet. Each ripple holds a thread of water. A line of laurel branches stuck upright leads away across it, one every twenty paces, toward the Holm, toward Scarth Bank, toward the Gut, toward the Craigs.".
-  Observe sands_flood at flats when not lowWater() "The sea is coming over the Strand. It does not come as waves; it comes as a sheet, an inch deep and then a foot, faster than you can walk, from every side at once, with a hiss like frying.".
-  Observe sands_dark at flats as ambience when not daylight() and lowWater() "In the dark the withies are the only thing: you go from one to the next with your hand out, and between them there is nothing at all.".
-  Observe sands_turning at flats as sign when turning() "The ripples have begun to fill. Far out, toward the Gut, there is a line on the sand that was not there before, white, and it is moving.".
-  Observe lip_scene at gut_lip when lowWater() "The Strand ends at a bank of soft grey sand, and below it the Gut runs, a channel sixty yards wide that the tide never empties, green-black and moving. Across it, low and brown, is Inish Gall, with a stone house and a cairn. Downstream the water breaks white over a bar of stones: the Sill, the one place a man can wade it.".
-  Observe sill_scene at sill when true "Water to the thigh, cold enough to stop your breath, pulling at you toward the sea. Under your feet the stones of the Sill shift and settle. Upstream the Gut is deep and green; downstream it falls away into the dark.".
-  Observe sill_running at sill as sign when not slack() "The current has your shins and wants the rest of you. The stones turn under your boot like loaves.".
-  Observe sill_slack at sill as sign when slack() "The water has stopped in the Gut. A strand of weed that was streaming toward the sea hangs straight down, and for a few minutes you could cross in your sleep.".
-
   // ── The flood ─────────────────────────────────────────────────────────────────────────────────────────────────────
   // A company out on the sands when the sea comes is struck by the water every watch until it gets to high ground: the
   // Holm, the Craigs, Inish, the wreck's stern, or back up the Slip.
@@ -65,7 +45,6 @@ Module skeel "Fair Weather" {
   Rule flood_strikes when onSands(party) and not lowWater() and not at(party, sill) says "The sea is round your knees and pulling, and then round your waist. Somewhere behind you a withy goes under." { Assert strikes(flood_water, party). Assert caughtByFlood(party). }
   Rule gut_strikes when at(party, sill) and not slack() says "The Gut takes your legs. For a long moment there is nothing under you, and then there are stones, and you are further downstream than you were." { Assert strikes(gut_water, party). }
   Relation caughtByFlood(group).
-
   // ── The withies, and the sinking sand off them ────────────────────────────────────────────────────────────────────
   // Cuddy Pascoe sets the withies after every big tide. Off them, at the edges of the Strand, the sand will take a leg
   // to the thigh, and then hold it while the tide comes. Whoever has walked the way with him, or learned it from Malachy
@@ -75,6 +54,4 @@ Module skeel "Fair Weather" {
   Relation sankHere(group). Relation guided(group).
   Rule quick_takes at flats when at(party, flats) and not knows(party, withy_way_known) and not guided(party) and not sankHere(party) and dice(clock) <= 60 says "Ten paces off the withies the sand goes soft as butter and takes you to the knee, and then to the thigh, and holds. It takes a long, frightening time, and all your strength, to get out of it, and you leave a boot-full of sand behind." { Assert strikes(sinking_sand, party). Assert sankHere(party). }
   Rule quick_spared at flats when at(party, flats) and not sankHere(party) { Assert sankHere(party). }
-  Rule quick_reset when not onSands(party) and sankHere(party) { Retract sankHere(party). }
-  Rule guide_lapses when guided(party) and (at(party, quay) or at(party, fore_street) or within(party, holm) or within(party, craigs) or within(party, inish) or within(party, coast)) { Retract guided(party). }
 }

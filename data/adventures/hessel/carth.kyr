@@ -18,49 +18,18 @@ Module hessel "The Banns at Hessel" {
   Observe kitchen_again at carth_kitchen when visitedBefore(carth_kitchen) "The kitchen of Carth House: the heat, the coal, the blue plates, the Bible on the rocking-chair.".
   Observe cellar_scene at coal_cellar when true "The coal cellar is black and low and as hot as the kitchen wall behind it, the coal heaped to the vault so that you go bent, with your hand on the slope. At the back, where the heap gives out, a door has a line of light under it, thin as a drawn knife.".
   Observe area_scene at carth_area when not carthReunited(carth) "The area of Carth House, below the street: flagstones, a dustbin, the kitchen door, and a round iron plate in the pavement over your head where the coal goes in, which from down here is a hatch in the vault with a rusted hasp.".
-
-  // ── The ways in ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Thing front_door "the front door of Carth House" on carth_front {
-    State shut blocking "The front door of Carth House is shut, and its knocker is tied up in a black glove.".
-    State open "The front door of Carth House stands open, and the heat comes out of it like a dog.".
-    Change open_inside "Draw the bolts of the front door" from shut to open at carth_hall.
-  }
   Initially Assert state(front_door, shut).
-  Thing area_gate "the area gate" on area_steps {
-    State chained blocking "The gate at the top of the area steps is chained, and the chain is padlocked.".
-    State open "The area gate stands open.".
-    Change pick_area "Pick the padlock on the area chain" from chained to open needing lockwork.
-    Change wrench_area "Wrench the area chain off its staple" from chained to open needing brawn.
-  }
   Initially Assert state(area_gate, chained).
   // The coal-man and the tradesmen come at eight, and the gate stands open for them for the hour.
   Rule area_morning when hour(clock) == 8 and state(area_gate, chained) { Assert state(area_gate, open). Assert areaOpenedByDay(carth). }
   Rule area_locked when hour(clock) == 9 and state(area_gate, open) and areaOpenedByDay(carth) { Assert state(area_gate, chained). Retract areaOpenedByDay(carth). }
   Relation areaOpenedByDay(group).
-  Thing kitchen_bolt "the kitchen door's bolt" on kitchen_door {
-    State bolted blocking "The kitchen door is bolted on the inside.".
-    State drawn "The kitchen door is open, and the kitchen's heat stands in it.".
-    Change unbolt "Draw the kitchen bolt" from bolted to drawn at carth_kitchen.
-  }
   Initially Assert state(kitchen_bolt, bolted).
   Discovery coal_hole_known "From the area of Carth House, the coal-hole in the vault over the flags opens on the coal cellar, and the coal cellar on the kitchen. Its hasp is rusted; it could be forced, or picked." {
     Found by searching carth_area "Above you in the vault, where the coal comes down, is an iron hatch with a rusted hasp; the coal goes in there, and the coal goes to the kitchen.".
   }
-  Thing drawing_window "the drawing-room window" on carth_window is scenery {
-    State shuttered blocking "The drawing-room shutters are barred.".
-    State ajar "One shutter of the drawing-room window over the area stands open a hand's breadth, with a candle behind it.".
-    State nailed blocking "The drawing-room shutters at Carth House have been nailed across with laths.".
-  }
   Initially Assert state(drawing_window, shuttered).
   Relation windowNailed(group).
-
-  // ── Mrs Brannagh ──────────────────────────────────────────────────────────────────────────────────────────────────
-  Person brannagh "Mrs Brannagh" at carth_kitchen {
-    Role "the housekeeper of Carth House, in black, with a Bible in her apron pocket and coal-dust in the lines of her hands". Ancestry human. Peaceable. Pronouns she. Manner grim.
-    Greets "The housekeeper does not get up. 'This is a private house,' she says. 'Nobody comes into it. You'll have a reason, or you'll go.'".
-    Greets again "Mrs Brannagh looks at you over her spectacles.".
-    Wants poem_kind.
-  }
   Measure brannaghTrust(group).
   // At eight she is in the area, taking in the coal and the milk, while the gate stands open for the hour.
   Rule brannagh_area when hour(clock) == 8 and not at(brannagh, carth_area) and not carthReunited(carth) { Assert at(brannagh, carth_area). }
@@ -86,15 +55,6 @@ Module hessel "The Banns at Hessel" {
   Relation brannaghKnowsWell(group).
   // With her goodwill, the kitchen door is open to the company, and she will take it up the back stair.
   Rule brannagh_unbolts when brannaghTrust(brannagh) >= 2 and state(kitchen_bolt, bolted) and at(party, carth_area) { Assert state(kitchen_bolt, drawn). }
-
-  // ── Celia ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person celia "Celia Carth" at carth_drawing {
-    Role "a girl in a fur cap, very pale and very bored, with a book" when not celiaOut(celia).
-    Role "a girl in a borrowed cloak, out of doors, blinking at everything" when celiaOut(celia).
-    Ancestry human. Peaceable. Pronouns she. Manner cheerful.
-    Greets "The girl in the fur cap looks up from her book and stares at you as if you had come in through the wall, which in a sense you have. 'Oh,' she says. 'Are you real? Nobody comes. Sit down. No: tell me something. Anything. What is it like out there?'".
-    Greets again "Celia Carth puts her book down at once.".
-  }
   Relation celiaOut(group). Relation celiaHasPoem(group). Relation celiaWants(group). Relation celiaAway(group).
   Discovery celia_book "Celia Carth has read everything and seen nothing: nine years behind the shutters of Carth House.".
   Observe celia_reading at carth_drawing when at(celia, carth_drawing) and not seenOnce(celia_book) "The girl in the fur cap is reading Ovid by three candles, with her feet up on the fender and a treatise on bees open on the floor beside her and the voyages of Anson under the treatise. She turns the pages fast, as if somebody might take them away." teaches celia_book.
@@ -119,7 +79,6 @@ Module hessel "The Banns at Hessel" {
   Discovery celia_hand "Late at night the girl at the Carth House shutter puts her hand to the glass.".
   Observe celia_at_dusk at crescent when hour(clock) >= 19 and hour(clock) < 22 and not celiaOut(celia) and not windowNailed(carth) and not seenOnce(celia_candle) "At the end of the Crescent, in the dark front of Carth House, one shutter has a crack of yellow light in it, and in the crack, holding a candle, a girl in a fur cap is looking out at the lawn." teaches celia_candle.
   Observe celia_at_night at crescent when hour(clock) >= 22 and not celiaOut(celia) and not windowNailed(carth) and not seenOnce(celia_hand) "In the crack of the shutter at Carth House the candle is lower. The girl has put her hand flat on the glass, palm out, and is holding it there, as if feeling the night for warmth." teaches celia_hand.
-
   // ── Rob's poem ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Made of what someone has actually seen of her. Rob has seen a face at a window and written eleven poems about a
   // Pale and Pensive Maid. A poem with the candle, the hand, the fur cap and the Ovid in it is a different thing.
@@ -164,16 +123,6 @@ Module hessel "The Banns at Hessel" {
   Rule rob_waits when celiaHasPoem(celia) and celiaLikesRob(celia) and hour(clock) >= 19 and hour(clock) < 23 and not at(rob, crescent) and not robAway(rob) and not atBall(rob) and not celiaOut(celia) and not following(rob, party) and not travelsWith(rob, party) { Assert at(rob, crescent). }
   Rule rob_and_celia when state(drawing_window, ajar) and at(rob, crescent) and celiaLikesRob(celia) and not robCeliaSpoke(rob) { Assert robCeliaSpoke(rob). }
   Observe rob_celia_talking at crescent when robCeliaSpoke(rob) and state(drawing_window, ajar) and at(rob, crescent) "Rob Cherrett is standing in the area of Carth House on an upturned dustbin, holding on to the railings, talking up at the open crack in the shutter; and from behind it a girl's voice is talking down to him, both of them at once, both of them laughing.".
-
-  // ── Sir Gervase ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Person gervase "Sir Gervase Carth" at carth_study {
-    Role "a big grey man in a greatcoat, with a face that has not seen the sun". Ancestry human. Calling warrior. Level 3. Pronouns he. Manner grim.
-    Temperament territorial. Lair carth_hall.
-    Warns "The big grey man in the greatcoat is on his feet with a sword in his hand that he did not have a moment ago. 'Get out of my house,' says Sir Gervase Carth, very quietly. 'Get out of my house, or I will kill you, here, on my own floor, and the law will thank me.' He means it. The door you came by is behind you.".
-    Comes "Sir Gervase comes at you across his own hall, with the sword, and the heat, and nine years of nobody coming.".
-    Greets "Sir Gervase looks at you from his chair without getting up. 'You're the first person through that door in nine years who wasn't Hartopp,' he says. 'Sit down. Don't open anything.'".
-    Greets again "Sir Gervase does not get up.".
-  }
   // By day in his study; from ten at night in the hall, in the chair facing the door, until it is light.
   Rule gervase_study when hour(clock) >= 7 and hour(clock) < 22 and not at(gervase, carth_study) and not carthReunited(carth) and not gervaseAway(gervase) { Assert at(gervase, carth_study). }
   Rule gervase_hall when (hour(clock) >= 22 or hour(clock) < 7) and not at(gervase, carth_hall) and not carthReunited(carth) and not gervaseAway(gervase) { Assert at(gervase, carth_hall). }
@@ -270,15 +219,6 @@ Module hessel "The Banns at Hessel" {
     Says "'Hartopp says,' begins Sir Gervase, and stops. He looks at the fire, and at the barred shutters. 'Hartopp says what I pay him to say,' he says slowly. 'I knew that. I think I always knew that.'".
     On discuss { Assert celiaWell(celia). }
   }
-
-  // ── Two tablets in Saint Ebba's ──────────────────────────────────────────────────────────────────────────────────
-  // Hessel's dead are on its church walls. Two of them say more than the rest: a memorial to a woman who is washing
-  // sheets at the bottom of the hill, and HE CAME TOO LATE, whose initials are the Hospital's physician's. What the second
-  // one is for is the thing nobody in the valley knows but the two people who were there.
-  Thing ebba_tablets "the two tablets under the west window" at ebba_nave {
-    Tries looking.
-    State hung "Under the west window one tablet is newer and whiter than the rest, and the one beside it is the smallest in the church.".
-  }
   Initially Assert state(ebba_tablets, hung).
   Discovery tablets_read "In Saint Ebba's is a memorial to Honoria, Lady Carth, taken in the Great Snow nine years ago; beside it, the tablet that says HE CAME TOO LATE is signed J. O.".
   Observe tablets_looked near ebba_tablets when tried(ebba_tablets, looking) and not seenOnce(tablets_read) "The new one is good marble and plain lettering. SACRED TO THE MEMORY OF HONORIA, LADY CARTH, TAKEN IN THE GREAT SNOW IN HER TWENTY-NINTH YEAR. HER HUSBAND, WHO DOES NOT ASK TO BE FORGIVEN, RAISED THIS. Someone has put a sprig of rosemary on the ledge under it, recently; it is still green. The small one beside it is cheap slate, cut by a jobbing mason, with no name on it at all: HE CAME TOO LATE. In the corner, so small you have to stoop, J. O." teaches tablets_read.
@@ -289,14 +229,6 @@ Module hessel "The Banns at Hessel" {
     On discuss { Assert knows(actor, snow_child). }
   }
   Discovery snow_child "Nan Bellamy was carrying when Sir Gervase put her out in the snow. The child was born in the laundry yard that night and did not live; Dr Ottery came too late, and has kept her secret for nine years.".
-  // ── The knock ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person nan "Nan Bellamy" at laundry_yard {
-    Role "a laundress in grey, with red arms, and the straightest back in the Old Town" when not carthReunited(carth).
-    Role "Lady Carth" when carthReunited(carth).
-    Ancestry human. Peaceable. Pronouns she. Manner stoic.
-    Greets "The laundress straightens from the copper and looks at you with grey eyes that are the colour of somebody else's. 'Linen, is it?' she says.".
-    Greets again "Nan Bellamy wipes her arms on her apron.".
-  }
   Relation nanFled(group). Relation nanAway(group). Relation knockTonight(group).
   Rule nan_works when hour(clock) != 2 and not at(nan, laundry_yard) and not nanFled(nan) and not carthReunited(carth) and not nanAway(nan) and not following(nan, party) and not travelsWith(nan, party) { Assert at(nan, laundry_yard). }
   // At two she is at the door of Carth House; she knocks once, and goes down again.
@@ -305,7 +237,6 @@ Module hessel "The Banns at Hessel" {
   Rule knock_resets when hour(clock) == 4 and knockTonight(nan) { Retract knockTonight(nan). }
   Discovery knocker_seen "Somebody in a laundress's cloak knocks at Carth House every night at two.".
   Observe knock_from_crescent at crescent when at(nan, crescent) and not carthReunited(carth) "At two in the morning a woman in a grey cloak comes along the Crescent from the top of the Parade, not hurrying, and goes up the steps of Carth House, and knocks, once. Then she stands there with her hand flat on the door, the way you would stand by a horse to feel it breathe. After a while she goes away down the hill." teaches knocker_seen.
-  Observe knock_from_hall at carth_hall when at(nan, crescent) and not carthReunited(carth) "A knock. Once. The whole hall seems to hear it: the fires, the clocks, the furs. Sir Gervase is on his feet in front of his chair, facing the door, with his hands at his sides. He does not move toward it.".
   // Following her down.
   Action follow_knocker "Follow the woman in the grey cloak down the hill, at a distance" at crescent {
     Requires at(nan, crescent) and not knows(actor, nan_knocks) and not triedFollow(actor).
@@ -354,14 +285,8 @@ Module hessel "The Banns at Hessel" {
     says "Sir Gervase takes one step toward the door, and stops, and stands there with his hand out toward the bolt and not touching it, until the knocking-time is over and the footsteps go away down the hill. 'I can't,' he says. 'I don't know who it is. I don't know what I did.' He sits down." {
     Retract askedToOpen(gervase). Assert spread(he_cannot_told). }
   Entity he_cannot_told: fact "he could not open it".
-  Rule asked_resets when askedToOpen(gervase) and not at(nan, crescent) and not carthReunited(carth) { Retract askedToOpen(gervase). Retract spread(he_cannot_told). }
   Relation carthReunited(group).
-  // In the morning after, the shutters come down the whole length of the house.
-  Rule shutters_down when carthReunited(carth) and not carthOpened(carth) and hour(clock) >= 7 and hour(clock) < 12 { Assert carthOpened(carth). }
   Relation carthOpened(group).
-  Observe shutters_open at crescent when carthOpened(carth) and not dark() "At the end of the Crescent the shutters of Carth House are open, every one, after nine years, and men are carrying coal out of it in sacks, and in the drawing-room window a girl without a fur cap is leaning out on her elbows, looking at the lawn.".
-  Rule celia_free_after when carthOpened(carth) and not celiaOut(celia) { Assert celiaOut(celia). }
-
   // ── Taking Celia out ──────────────────────────────────────────────────────────────────────────────────────────────
   // By the window at night with Rob, or by the kitchen with Brannagh's help; to the Cherretts, who take her in.
   Action celia_by_window(actor: group, site: place) "Help Celia down from the drawing-room window to the area, and away" {
@@ -382,15 +307,8 @@ Module hessel "The Banns at Hessel" {
     Result "Mrs Brannagh is waiting at the foot of the back stair with Celia's boots and a cloak and a basket with bread in it. She does not say anything. She does up the cloak's hooks herself, all the way to the chin, and kisses the girl on the forehead, and opens the kitchen door. 'Go on,' she says. 'Go on. He'll have it from me, not you.' Up the area steps, into the open air, and Celia stops on the pavement and breathes, and breathes, and puts her hand up against the sky as if it were a ceiling. 'It smells of grass,' she says. You take her up to the Circus, where Mrs Cherrett looks at the girl in the fur cap and says, 'Well, you'll want feeding,' and does not ask a single question.".
   }
   Relation celiaTaken(group).
-  Rule gervase_bereft when celiaTaken(celia) and not carthReunited(carth) and hour(clock) >= 7 once { }
-  Rule celia_lodges when celiaOut(celia) and not carthReunited(carth) and not at(celia, cherrett_parlour) and not atBall(celia) and not celiaAway(celia) and not following(celia, party) and not travelsWith(celia, party) { Assert at(celia, cherrett_parlour). }
-  Rule celia_home when carthReunited(carth) and carthOpened(carth) and not at(celia, carth_drawing) and not atBall(celia) and not celiaAway(celia) and not following(celia, party) and not travelsWith(celia, party) { Assert at(celia, carth_drawing). }
   // Taken to her mother, by day.
   Relation celiaMetMother(group).
-  Topic celia_to_mother with celia "Tell Celia that her mother is alive, and washing linen in the Old Town" when knows(actor, nan_is_lady) and celiaOut(celia) and not nanFled(nan) and not celiaMetMother(celia) and not carthReunited(carth) once {
-    Says "Celia Carth stands quite still with the bread Mrs Cherrett gave her in her hand. 'Alive,' she says. She puts the bread down. 'Take me. Now. Please.'".
-    On discuss { Assert acceptsEscort(celia, actor). Assert following(celia, actor). Assert celiaAway(celia). }
-  }
   Event celia_meets_mother at laundry_yard when at(party, laundry_yard) and following(celia, party) and at(nan, laundry_yard) and not dark() and not celiaMetMother(celia) "In the laundry yard Nan Bellamy is wringing a sheet. She looks up. The sheet falls into the copper. Neither of them moves, and then the girl in the fur cap walks across the wet flagstones and stops a yard away, and says, 'You're taller than I remembered,' which is absurd, as she was nine; and her mother laughs, and has her by both arms, wet to the elbows, and the laundresses stand round with their sleeves up and do not pretend to be doing anything else." then {
     Assert celiaMetMother(celia). Retract following(celia, party). Retract celiaAway(celia). }
   Event celia_meets_mother_night at laundry_yard when at(party, laundry_yard) and following(celia, party) and at(nan, laundry_yard) and dark() and not celiaMetMother(celia) "On the step under the stair, in the light of her one candle, Nan Bellamy looks up. She gets to her feet slowly, the way you get up for a stranger. Neither of them moves; and then the girl in the fur cap crosses the wet flagstones and stops a yard away, and says, 'You're taller than I remembered,' which is absurd, as she was nine; and her mother laughs out loud in the dark yard, and has her by both arms, and all round the yard, one after another, the laundresses' windows light up, and nobody pretends to be asleep." then {

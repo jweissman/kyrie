@@ -1,0 +1,24 @@
+---
+id: skeel
+title: Fair Weather
+---
+// ── Inish Gall ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Beyond the Gut: a low brown island with three stone houses on it, two of them roofless, and a cairn. It was the
+// pilot station. Old Malachy Sennen, the last of the Reach pilots, lives in the third house with a goat.
+SITUATION inish-scene at inish_strand
+[id inish_scene] *A strand of shingle under a low brown island. Three stone houses stand above it in a row, facing the sea: two have no roofs, and grass growing in their doorways; the third has a roof of tarred canvas and a goat on it. Drawn up on the shingle, rotting gently, are the bones of boats: long, narrow gigs, six of them, their paint gone to a ghost of blue and red and green.*
+[id inish_gigs] [as feature] *Five gigs, and a gap at the end of the row where a sixth lay: the shingle there is pressed into the shape of a long hull, and two drag-marks run down from it to the sea, grassed over, a summer or two old.*
+---
+SITUATION beacon-scene at beacon
+*A cairn of stones on the top of Inish, as high as a man, with an iron basket on it full of old tarred wood, ready. From here you see the whole Reach and the open sea, and the bar where the sea breaks at the mouth of the channel, and the channel itself, a darker line in the water, running in toward Skeel past the Holm.*
+---
+SITUATION pilot-scene at pilot_house
+[id pilot_scene] *One room, crammed: a bed, a stove, nets, a telescope on a tripod at the window, a goat-harness, two hundred books, and on every wall, in chalk and charcoal and paint, the Reach. Channels, banks, depths in fathoms, bearings, marks: drawn and corrected and drawn again over forty years, so that the walls are dark with it, like a cave painted by a man who has never seen anything else.*
+[id pilot_rutter] [when not rutterWritten(reach)] [as feature] *On the table under the window, a book in a canvas cover, burned along one edge, its pages stiff and brown. On the cover, in old gilt: THE PILOTS' RUTTER OF THE GANNET REACH.*
+---
+PERSON malachy: Old Malachy Sennen, at pilot_house
+Role "the last pilot of the Reach". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*A very old man, very small, very upright, in a blue coat with brass buttons gone green, is looking at you through a telescope from across the room. 'You came over the Sill,' he says, 'or Jinny Rowse brought you. If it was the Sill, you're a fool, and if it was Jinny, you're a fool with three coin less. Sit down. Nobody's come to Inish in a year but the goat.'*
+AGAIN:
+*Old Malachy Sennen lowers the telescope.*
+OLD (CONT'D). You again. Sit.

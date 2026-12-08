@@ -1,0 +1,34 @@
+---
+id: lowwater
+title: Low Water
+description: The Ear's Library: the Aeneans' archive behind the Listening Hall, half drowned, where speaking-stones sing in the voice of the last Lector, and tell what happened the one year the Fourth was not sung.
+---
+THING ear_drain: the pool's drain, at jar_gallery
+STOPPED. In the floor of the gallery's pool a bronze stopper on a chain closes a drain into the Hall's throat.
+PULLED. The pool's drain stands open; the gallery's water runs away into the dark of the throat.
+Change pull "Pull the drain's stopper" from stopped to pulled.
+Change stop "Let the stopper back into the drain" from pulled to stopped.
+---
+SITUATION reading-scene at reading_room
+[id reading_scene] [when not familiar(reading_room)] *A low round room cut in the grey stone, dry as an oven, with a stone bench round its wall and on the bench, in rows, polished stones the size of a loaf, each set on a little cushion of rotten cloth. Above the bench the wall is carved with a single long ear, from floor to ceiling. On the wall by the stair a bronze valve, green, and a mark-stone in a channel.*
+[id reading_again] [when familiar(reading_room)] *The Lector's room: the bench of speaking-stones under the carved ear.*
+---
+SITUATION gallery-scene at jar_gallery
+[id gallery_scene] [when not familiar(jar_gallery)] *A gallery below, longer than the room above, with a stone walk along one side and a pool along the other, and in the pool, on shelves going down into the water, tall jars of fired clay, sealed, hundreds of them. The pool has a drain in its floor and a valve in its far wall, and beside the valve a door of stone hanging in a slot.*
+[id gallery_again] [when familiar(jar_gallery)] *The gallery of jars, the pool and its sealed jars, and the stone door hanging in its slot.*
+---
+SITUATION archive-scene at low_archive
+*The low archive is wet to the knee and smells of three thousand years of nothing. On a dais at the end, a single speaking-stone larger than the rest, black, the size of a child; and on a peg beside it, a bell of green bronze no bigger than a fist.*
+---
+// The speaking-stones: struck, they sing back what was sung into them.
+THING stones: the speaking-stones, at reading_room
+ROWED. Rows of polished stones sit on the bench under the carved ear.
+Tries pushing, looking.
+---
+THING chronicle: the black speaking-stone, at low_archive
+WAITING. The black speaking-stone stands on its dais.
+Tries pushing.
+---
+// The column, understood afterwards.
+SITUATION column-lector at column_room
+[if you know long_silence] *Round the rim of the column's basin, where you would put your hands to sing into it, the grey stone is worn into two shallow hollows, the shape of hands, by somebody who knelt here a long time.*

@@ -1801,7 +1801,7 @@
     "test/small/telling-unfolds.test.ts": 236,
     "test/small/template-declarations.test.ts": 194,
     "test/small/template-words.test.ts": 295,
-    "test/small/theemptyseat-conversations.test.ts": 4812,
+    "test/small/theemptyseat-conversations.test.ts": 6320,
     "test/small/theemptyseat-expedition.test.ts": 6127,
     "test/small/theemptyseat-news.test.ts": 2640,
     "test/theemptyseat-pressure.test.ts": 10076,

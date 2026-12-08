@@ -1,0 +1,55 @@
+---
+id: lowwater
+title: Low Water
+description: The Nine Locks: the stair of water down the third terrace, the Ninth Lock and its Deep Gate, the lock-house of Piet Harl, and the culvert beyond the gate.
+---
+SITUATION stair-scene at lock_stair
+[id stair_scene] [when not familiar(lock_stair)] *The Nine Locks go down the third terrace like a giant's stair: nine stone chambers one below another, each with its gates and its balance-beams and its keeper's bench, and the Ninefold going down them in white falls. Barges of stone and wool wait at the head of each to be let down. A keeper in a blue coat at every lock, and a bell-rope at every keeper.*
+[id stair_scene_again] [when familiar(lock_stair)] *The lock stair: nine chambers of white water going down the terrace, a keeper at every one.*
+---
+SITUATION ninth-scene at ninth_lock
+[id ninth_scene] [when not familiar(ninth_lock)] *The Ninth Lock is the last and the deepest, at the foot of the terrace, and it does not open onto the Mere. Its lowest chamber has no lower gate. The water comes in from above, goes round in a slow black eddy, and leaves by the floor.*
+[id ninth_scene_again] [when familiar(ninth_lock)] *The Ninth Lock, at the foot of the terrace, its water going round and down by the floor.*
+---
+// Piet Harl, keeper of the Ninth Lock.
+PERSON piet: Piet Harl, at piet_room
+Role "the keeper of the Ninth Lock". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*Piet Harl stands up as if you were an inspector, and then sees you are not, and sits down again more slowly.*
+---
+SITUATION piet-room-scene at piet_room
+*A keeper's room the size of a cupboard: a cot, a stove, a window on the Deep. On the table, the lock-book, open, and a stack of older lock-books in a crate, and a shelf with a clay figure of a young man holding a wheel, which is not very like him.*
+---
+SITUATION piet-on-bench at ninth_lock
+[if piet is at ninth_lock] *Piet Harl sits on the keeper's bench with the lock-book on his knees, watching the Deep Gate the way you would watch a sleeping animal.*
+---
+THING lockbook: the lock-book, at piet_room
+OPEN. The lock-book lies open on the table.
+Tries looking.
+---
+THING crane: the stop-log crane, at ninth_lock
+IDLE. An oak crane on the lock wall stands over a stack of stop-logs, square black beams as long as a cart.
+---
+EVENT equals_rise when state(deep_gate, logged) and watch(clock) >= loggedAt(bowl) + 108 and hour(clock) == 3 and not broken(reckoner)
+*In the small hours there is a sound at the bottom of the Bowl like a cart of bells overturned, once, and then nothing. In the morning the Ward says the Ninth Lock is full of bronze men.*
+(deep_gate is raised) (Assert equalsRose(ammerlin).) (Set loggedAt(bowl) to 0.)
+---
+SITUATION equals-marks at ninth_lock
+[when equalsRose(ammerlin)] *The stop-logs lie on the lock wall in a neat stack, squared as if by a carpenter, with their ends dented in four places each, deep, by something that held them. The Deep Gate is up. Wet footprints too wide and too flat for any man's go from the hatch to the logs and back.*
+---
+SCENE piet-equals with piet
+> [id piet_equals] [once] [when equalsRose(ammerlin)] Ask Piet what came up out of the Deep
+*Piet has not slept.*
+PIET. Two of them. Bronze. Like men if men were made by somebody who'd had men described to him.
+*He makes a shape with his hands, too broad.*
+PIET. They came up the hatch. They didn't look at me. They took the logs out one in each hand like kindling and stacked them, very square, and went down again.
+*He swallows.*
+PIET. They stacked them square. Why would they do that?
+---
+// The culvert beyond the gate: dry while the Deep is shut, and a death while it is open.
+SITUATION culvert-scene at intake_culvert
+[id culvert_scene] [when not familiar(intake_culvert)] *A culvert of the fine grey stone, round as a pipe and tall as two men, going down at a steady slope into the dark. A thread of water runs along its floor. The walls are polished by three thousand years of water to the smoothness of the inside of a shell, and they hum, very faintly, all the time.*
+[id culvert_scene_again] [when familiar(intake_culvert)] *The intake culvert, grey and humming, going down into the dark.*
+---
+EVENT culvert_floods when at(party, intake_culvert) and (state(deep_gate, raised) or state(deep_gate, half)) and not complete(reckoner) and not broken(reckoner)
+*Behind you, far up the culvert, the bronze of the Deep Gate rises with a sound like a held breath taken. Then the water comes. It comes down the culvert as a wall and takes you off your feet and down, down, along the grey stone, in the dark, and throws you out at the bottom.*
+(Assert strikes(culvert_flood, party).) (Retract at(party, intake_culvert).) (party to vestibule)

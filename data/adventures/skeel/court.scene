@@ -1,0 +1,29 @@
+---
+id: skeel
+title: Fair Weather
+---
+SITUATION church-hender at church
+[if hender is at church] [when henderConfessed(hender) and not courtOver(reach)] *Hender Brask is sitting in the front pew under the hanging ships, not praying, only sitting, with his hat on his knees.*
+---
+SITUATION loft-court at net_loft
+[id loft_court] [when courtSitting()] *The net-loft is packed to the walls: Skeel on the benches in its Sunday black, men standing at the back with their hats in their hands, children on the beams. The air smells of tar and wet wool. At the far end Hender Brask sits at the table with the book open in front of him and the charter board, brought from the church, propped against the wall behind him, shining. Loveday Kitto sits alone on a stool in front of the table, in her good shawl, with her hands in her lap.*
+[id loft_constance] [if constance is at net_loft] [when courtSitting()] [as feature] *Constance Ferrar stands at the side, by the window, with her ledger, very upright. Nobody stands near her.*
+[id loft_ewan] [if ewan is at net_loft] [when courtSitting()] [as feature] *By the stair-head, with his arms folded and a sealing-club in his belt, stands Ewan Marrock, and every head in the loft has turned to look at him, and at the boy with the bandaged head beside him.*
+---
+EVENT court_closes when occasionOver(court) and not courtDone(reach)
+(Assert courtDone(reach).)
+---
+EVENT court_missed_by when courtDone(reach) and not attended(party) and not within(party, skeel) and not missedCourt(party) and not courtNoted(party)
+(missedCourt)
+---
+EVENT court_noted when courtDone(reach) and not courtNoted(party)
+(courtNoted)
+---
+EVENT court_missed when thirdDay() and hour(clock) >= 18 and not occasionBegun(court) and not courtDone(reach)
+(Assert courtDone(reach).) (Assert wreckDeclared(reach).) (Assert lovedayOff(reach).)
+---
+EVENT after_wreck_default when courtDone(reach) and not wreckDeclared(reach) and not notWreck(reach)
+(Assert wreckDeclared(reach).)
+---
+EVENT after_lantern_default when courtDone(reach) and not lovedayKept(reach) and not lovedayOff(reach)
+(Assert lovedayOff(reach).)

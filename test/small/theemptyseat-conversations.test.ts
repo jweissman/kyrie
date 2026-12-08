@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Tiny } from '../support/tiny';
+import { SceneTexts } from '../../src/cli/scene-texts';
 
 const source = readFileSync('data/goings-on/theemptyseat/siege.kyr', 'utf8');
 const site = readFileSync('data/goings-on/theemptyseat/site.kyr', 'utf8');
@@ -57,7 +58,9 @@ const options = { rules: ['world', 'venturing'],
 
 describe('earlier mathematical testimony', () => {
   it('makes Halm’s early reports and caution yield a real diagram that Mared can use', async () => {
-    const halm = readFileSync('data/adventures/low-water/halm.kyr', 'utf8');
+    // Low Water's Halm as its module reads him: his Kyr and his script lowered (OR-7825).
+    const halm = SceneTexts.files(['data/adventures/low-water/halm.kyr', 'data/adventures/low-water/halm.scene'], '.')
+      .join('\n');
     const expedition = readFileSync('data/goings-on/theemptyseat/expedition.kyr', 'utf8');
     const comparison = expedition.match(/^ {2}Entity iv_compare:.*$/m)?.[0];
     if (!comparison) { throw new Error('Missing Mared’s comparison'); }

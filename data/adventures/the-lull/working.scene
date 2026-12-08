@@ -1,0 +1,53 @@
+---
+id: lull
+title: The Lull
+---
+// ── The Weekday Club ──────────────────────────────────────────────────────────────────────────────────────────────
+// Corin's plan: on the Working Day, from dawn to dusk, the Club will work in public for wages: mend the Shift Bridge
+// to the Mill, which nobody has crossed since the strike. They think a day's wage-work will break the Hallowing. They
+// are wrong about the wages and right about the day: the Lull holds while the valley wants it, and the Working Day
+// shows, at the Watching, whose work was meant.
+PERSON club: the Weekday Club, at mill_bridge
+Role "the young of Linger, sitting on the broken bridge with their legs over the leat". Ancestry human.
+Numbers 8. Peaceable.
+*Eight young people on the broken end of the bridge stop talking all at once and look at you, then at each other, then at you again, the way people do who have been talking about the very thing.*
+---
+PERSON davy: Davy Mote, at mill_bridge
+Role "Aldith's brother, who wants to be a soldier". Ancestry human. Calling warrior. Level 1. Peaceable.
+Pronouns he. Manner cheerful.
+*A gangling boy of seventeen with a stick he holds like a pike jumps down off the pier.*
+DAVY (CONT'D). Davy Mote. Are you a soldier? You look like a soldier. Have you been in a war?
+*He does not wait.*
+DAVY. I'm going to be a soldier. As soon as there's a Monday.
+AGAIN:
+*Davy Mote salutes you with his stick, and the salute turns, halfway, into an attempt to straighten the stick, which is bent.*
+DAVY. Mended it twice. It is bent the same way both times. I think it has an opinion.
+---
+SITUATION work-dawn at mill_bridge
+[id work_dawn] [when working() and hour(clock) < 12 and not wardensBroke(club)] *The Working Day. The young of Linger are on the broken bridge at the leat in their oldest clothes, with ropes and timbers and a cart of stone from the old wall of the Gardens, working: actually working, in the Lull, in daylight, sweating, with their sleeves rolled up. They are not very good at it. Davy Mote has fallen in the leat twice. Up on the Green the town has come out and stands along the bank to watch, the way it might watch a fire.*
+[id work_afternoon] [if from 12 o'clock] [when working() and not wardensBroke(club)] *The Shift Bridge is half across the leat: new oak on the old piers, stone at the ends, and the young of Linger on it like ants, and others now among them.*
+[id work_broken] [when working() and wardensBroke(club)] *The new timbers of the Shift Bridge are in the leat. The Club sit on the bank in a row, wet, saying nothing. Corin Lindsell is holding her right hand in her left.*
+---
+SITUATION work-green at green
+[when working()] [as sign] *Everybody in Linger is at the leat bank by the Shift Bridge, watching the young work. Nobody is laying the Long Table.*
+---
+SITUATION kezia-on-bridge at mill_bridge
+[id kezia_on_bridge] [when working() and joins(kezia) and not wardensBroke(club)] [as sign] *Kezia Pryce, in her best dress, is carrying stone, very badly, very fast, with a face like a lit lamp.*
+[id paid_on_bridge] [when working() and joins(folk) and not wardensBroke(club)] [as sign] *A dozen of the townsfolk have come down for Haskett's wages and are working at the stone-end, cheerfully, with their pay in their aprons.*
+[id hester_at_bridge] [if hester is at mill_bridge] [when working()] [as sign] *Hester Lindsell is sitting in a chair on the bank, wrapped in a quilt of strikers' shirts, watching with her bird's eyes, and telling everybody what they are doing wrong.*
+---
+EVENT wardens_stay_quiet when working() and hour(clock) >= 12 and wardensStay() and not at(party, mill_bridge) and not wardensAside(wardens)
+(Assert wardensAside(wardens).)
+---
+SITUATION wardens-here at mill_bridge
+[when working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club) and able(wardens)] [as sign] *Hobday Pryce stands at the top of the bank with three wardens and their staves, red in the face, telling the young of Linger to rest, in a voice that is not resting. 'Down off it,' he says. 'Down off it, all of you, or we'll take you down. I'll give you till one.'*
+---
+EVENT wardens_break when working() and wardensCame(wardens) and hour(clock) >= 13 and not wardensAside(wardens) and not wardensBroke(club) and able(wardens) and not routed(wardens)
+*At one o'clock the wardens go out onto the bridge. It is not a fight; the young of Linger do not know how to fight, and the wardens do not quite mean to. The new timbers go into the leat. The stone goes in after them. Davy Mote stands in their way with his stick and is knocked into the water. Corin Lindsell holds onto a timber, and a warden's staff comes down on her hand, and there is a sound, and she lets go. The warden, a Tolley, stands looking at his staff. He meant it. He did not know he did until it was done. It holds.*
+(Assert wardensBroke(club).) (Assert corinHurt(corin).) (Retract means(corin).)
+---
+EVENT wardens_routed when working() and wardensCame(wardens) and (routed(wardens) or dead(wardens)) and not wardensAside(wardens)
+(Assert wardensAside(wardens).)
+---
+EVENT warden_killed when (dead(wardens) or dead(hobday)) and dayThree() and not killedMeant(party)
+(killedMeant)

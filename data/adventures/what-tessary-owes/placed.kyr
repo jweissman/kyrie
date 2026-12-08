@@ -3,5 +3,4 @@ Module tessary "What Tessary Owes" {
   Entity party: group "Your company".
   // What is said of the Ossel delta in the country behind it: once it is seen through, it is old news there.
   Entity word: fact "What is said of Tessary and the Ossel in the country behind it.".
-  Rule word_old when (keptPromise(ossel) or released(ossel) or noteVoid(ossel) or noteTorn(ossel) or saultHoldsNote(ossel) or foreclosed(ossel)) and not stale(word) { Assert stale(word). }
 }

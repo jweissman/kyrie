@@ -1,0 +1,27 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+// How it looks.
+SITUATION ball-scene at ballroom
+[id ball_scene] [when ballNight() and hour(clock) < 23] *The ballroom at night: five chandeliers lit, a thousand candles, the mirrors doubling everything, the band in the gallery, and the whole Season of Hessel on the floor in its best, turning, bowing, watching itself turn and bow. It is very hot and very beautiful and everybody is talking at once.*
+[id ball_minuet] [when minuet()] *Mr Twiss opens the Ball with the minuet, as he has for twenty years, dancing it with the first lady present; he dances it as if it were a prayer, and nobody laughs, not even the young.*
+[id ball_cherrett] [if cherrett is at ballroom] [when ballNight() and hour(clock) < 23] *Mrs Cherrett is in her bath-chair at the edge of the floor in purple and diamonds, with her stick across her knees, watching everyone dance with an expression of the most intense critical pleasure.*
+[id ball_cherrett_drowsy] [if cherrett is at ballroom] [when ballNight() and failing(cherrett) >= 3] *Mrs Cherrett has fallen asleep in her bath-chair at the edge of the floor, with her diamonds rising and falling, and Mopsa is standing beside her so that nobody sees.*
+[id ball_grandmother] [if lady_wenlock is at ballroom] [when ballNight() and grandmother(lady_wenlock)] *Lady Wenlock is at the Ball with a blue ribbon in her cap that does not go with anything, and beside her, in the best bonnet in Hessel, a milliner, whom she is introducing to people. 'My son's wife,' she says, and dares them.*
+[id ball_carths] [if gervase is at ballroom] [when ballNight()] *At nine the Rooms go quiet, and then quieter. Sir Gervase Carth is standing in the doorway of the ballroom in a coat nine years out of fashion, with a woman on his arm in grey silk that somebody has lent her, with red laundress's hands. The whole Season knows who she is by the time they reach the middle of the floor. Mr Twiss goes to meet them and bows the bow that is several bows, and gives them the floor.*
+[id ball_celia] [if celia is at ballroom] [unless gervase is at ballroom] [when ballNight()] *At nine a girl comes in at the ballroom doors on Rob Cherrett's arm, in a borrowed white gown, with no fur cap, blinking at the chandeliers as if she had never seen so much light, which she has not. The room goes quiet as she crosses it. 'Who is she?' says somebody, and somebody else says, 'The Carth girl. The one in the dark,' and the whispering goes round the floor like a wind round a field.*
+[id hartopp_second] [when secondDance() and atBall(hartopp) and atBall(ismay) and hartoppHasIsmay() and not hartoppCutOut(hartopp)] *Dr Hartopp has stood up with Ismay Cherrett for the second dance, and is leading her down the set with a look on him like a man who has been dealt a good hand. He says something to her at every turn. She does not answer any of it. Across the room Mrs Scrope has put down her cards to watch, which she never does until the third dance.*
+---
+SITUATION kit-dancing at circus
+[when kitDanced(kit) and fourthDance()] *On the Circus lawn, in the dark, to the music coming out of the Rooms' tall windows, Ismay Cherrett in her ball-dress and Kit Danby in his blue coat are dancing the fourth dance by themselves on the grass. They are doing it wrong. It does not matter. Up at the windows the Season is crowded three deep to watch, and in the doorway Mr Twiss is standing with his hands behind his back and his face perfectly still.*
+---
+SITUATION kit-dancing-seen at ballroom
+[id kit_dancing_seen] [when kitDanced(kit) and fourthDance()] *Half the room is at the windows. Down on the Circus lawn, in the dark, Ismay Cherrett has gone out to dance the fourth dance on the grass with a chairman.*
+[id rob_celia_dance] [when dancedWith(rob, celia) and atBall(celia) and hour(clock) < 23] *Rob Cherrett is dancing with Celia Carth, both of them very badly, both of them laughing; she has never danced, and he has never cared to, and they have decided between them that it is a kind of walking in which you keep meeting.*
+[id after_eleven] [when afterEleven() and cherrettDanced(cherrett)] *The ballroom after the last minuet: half the candles out, the Season going home in a slow happy crush at the doors, and the band, without being asked, playing it again, quietly, to nobody.*
+[id eleven] [when afterEleven() and not cherrettDanced(cherrett)] *Eleven. Mr Twiss lifts his hand, and the band stops in the middle of a bar, as it has every night at eleven for twenty years, though the King himself should ask. The Season begins, slowly, to look for its shawls.*
+---
+// At midnight everyone goes home.
+EVENT ball_home_cherrett when fifthDay() and hour(clock) < 6 and atBall(cherrett)
+(Retract atBall(cherrett).)

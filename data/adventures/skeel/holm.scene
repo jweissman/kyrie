@@ -1,0 +1,45 @@
+---
+id: skeel
+title: Fair Weather
+---
+PERSON loveday: Loveday Kitto, at lamp_room
+Role "who keeps the Holm Lantern". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+Remarks at acre "Loveday Kitto stands a long time at the open graves along the wall, and says the names of the Constancy's men to herself, those she has been told.".
+*A small old woman in a grey shawl is polishing the great reflector with a rag, slowly, by touch, her face very close to the brass. She turns her head toward you, not quite at you.*
+LOVEDAY (she says). If you're from the Reeve, (beat) you can tell him I've polished it. If you're not, you've walked a long way to see an old woman who let a ship go on the bank, and here she is.
+AGAIN:
+*Loveday Kitto turns her head toward the sound of you.*
+LOVEDAY. Back again.
+JOINS:
+*Loveday Kitto takes your arm, and holds it, and you go at her pace.*
+---
+SCENE give-specs with loveday
+> [id give_specs] [once] [if you hold specs_kind] [when not lovedaySees(loveday)] Give Loveday Kitto a pair of spectacles from the Constancy
+*She turns the tin case over in her hands, and opens it, and feels the spectacles inside, and puts them on, very carefully, hooking them over each ear. Then she is quite still. She looks at her hands. She looks at you, properly, for the first time. She looks out through the salt-dim glass at the whole Reach in the light, and the Craigs, and the Pulpit, and a long time passes.*
+LOVEDAY (she says). Oh. Oh, there it all is.
+(Spend specs_kind from actor.) (Assert lovedaySees(loveday).)
+---
+THING barrel: the oil barrel, at cell
+Tries burning.
+STANDING. An oil barrel on a trestle, half full, with a brass tap and a tin cup hung on it. Chalked on the head: SAT. — H.B.
+---
+SCENE tell-oil with loveday
+> [id tell_oil] [once] [if you know oil_watered] [when not lovedayKnowsOil(loveday)] Tell Loveday Kitto her oil was cut with seawater
+*She does not answer at once. Then she gets up, and feels her way down the stair, and you follow, and in the cell she draws a cup and puts her finger in it and touches it to her tongue. She stands there with the cup in her hand.*
+LOVEDAY (she says). Saturday. The barrel's filled Saturday. I lit at sunset Saturday, and she burned an hour, and went out.
+*She puts the cup back on its hook.*
+LOVEDAY. And I sat downstairs with my tea and thought I'd slept.
+(Assert lovedayKnowsOil(loveday).)
+> [id loveday_who] [once] [when lovedayKnowsOil(loveday)] Ask Loveday Kitto who filled the barrel
+LOVEDAY (CONT'D). You know who fills it.
+*She is looking at the chalk on the barrel-head, SAT. — H.B., which she can read now, or has always known by heart.*
+LOVEDAY. Every Saturday for forty years.
+*Her voice does not change.*
+LOVEDAY. I'll not have you say it. Not you, and not the Court, and not anybody. If it was him, he'll tell me. He never could lie to me. He used to try, when he was twelve, and his ears went red.
+(Assert lovedayResolved(loveday).)
+> [id loveday_come] [once] [when lovedayResolved(loveday) and not following(loveday, actor) and not henderConfessed(hender)] Ask Loveday Kitto to come with you to Skeel, to ask him
+*She takes off her apron and folds it and puts on her other shawl, the good one.*
+LOVEDAY (she says). I've not been in Skeel since Lir's Day. They'll stare.
+*She takes your arm.*
+LOVEDAY. Let them.
+(Assert following(loveday, actor).)

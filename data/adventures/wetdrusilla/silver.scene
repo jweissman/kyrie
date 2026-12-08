@@ -1,0 +1,36 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+// ── The Silver ────────────────────────────────────────────────────────────────────────────────────────────────────
+THING jars: the lights under the brine, at pan
+Wonder historical unique for spiritual, aesthetic "Under a hand's depth of brine, in rows, lie jars: hundreds, thousands, glazed brown and green, each with its lid sealed in wax and a lamp-flame's worth of light inside. The dead of Dryquay have gone out to the Silver for six hundred years, and nothing in all that time has been taken away.".
+SUNK. The jars lie under the brine in their rows, each with its small light.
+Tries looking.
+---
+SITUATION ask-scatter-cold with sunniva
+> [id ask_scatter_cold] [if you are at deck] [if sunniva is at deck] [if sung] [unless scattered] [unless refused] [when leg() == 4 and ninth() > 0 and warmth() < 1] Ask Sunniva to give her mother to the Silver
+*Sunniva Cleat looks at the Silver for a long time, and at the sky in it.*
+SUNNIVA. No. I thought I could. I find I would rather she sat in a sail-loft where I can see her, and I will take her home.
+*She shifts the bag.*
+SUNNIVA. You sang it well. Thank you. It was not for you to ask.
+(5 minutes) (refused)
+---
+// Hands' pay, promised on the quay: three coin at the Silver.
+EVENT pomfret_pays heard within mary once when leg() == 4 and not paidHands(party)
+*Captain Pomfret comes along the rail with her bad hand shut, and opens it over yours: three coin. 'Hands' pay,' she says. 'At the Silver. It's what I said.'*
+(paidHands) (3 gold more)
+---
+// Bartle's story of her one grace, said where she is going.
+SITUATION say-grace
+> [id say_grace] [if you are at deck] [if you know drusilla_grace] [unless graced] [when leg() == 4] Say Drusilla's grace over the rail
+YOU (to the Silver). Thank you for the water, (beat) and sorry for the rest.
+*In the galley door Bartle Cresswell takes his hat off. Sunniva Cleat looks round at you as if you had said her name.*
+SUNNIVA (she says). She said that. In the storm. He told me once, and I did not believe him.
+(1 minutes) (graced) (warmth +1)
+---
+EVENT raiders_stand heard within mary once when leg() == 4 and at(jessamy, deck) and not scattered(party) and not refused(party)
+*Nobody on deck speaks to Jessamy Teak. She takes her hat off.*
+---
+SITUATION silver-cleric at deck
+[when leg() == 4 and memberOf(?m, party) and hasCalling(?m, calling_cleric)] *{?m} knows the office for the dead, and keeps it to the lips: the Silver is not a place for the old words.*

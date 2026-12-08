@@ -12,7 +12,6 @@ Module tessary "What Tessary Owes" {
     Says "Factor Sault hears you out without eating anything. Then she laughs, once, a short bark that makes the fishermen along the parapet look round. 'Rigged,' she says. 'From the start. The Board too stupid to see it, and me too clever by half.' She picks a crust of salt off her sleeve. 'Ten years I carried that silver down a tunnel and never once asked what the other side wanted with it.' She turns to you. 'It changes nothing. A rigged game is still the only game in town, and I'll still be at the table when the note falls in.' And then, much lower: 'It changes what I'd be buying. Tell me what you'd have me do instead, and I'll listen. Once.'".
     On discuss { Assert saultShaken(ossel). }
   }
-
   // ── The drowned city's own way down ───────────────────────────────────────────────────────────────────────────────
   // Under the plunge-pool a drain runs down through the bedrock into the cistern the Scruples draw their water from,
   // behind the standing dormitory: the old city's clerks went down to the Balance by it before the black wall was
@@ -21,15 +20,7 @@ Module tessary "What Tessary Owes" {
   Place scruples_cistern "the Scruples' cistern" is room within sr_halls at 3, 1 underground.
   Passage plunge_drain "the drain under the plunge-pool" is crawl between plunge and scruples_cistern taking 20 minutes.
   Passage cistern_way "the cistern steps" is steps between scruples_cistern and dormitory.
-  Observe scruples_cistern_scene at scruples_cistern when true "A round cistern of white stone, half full of black water so still that the lamp-light lies on it like a coin. A crawl comes in high up on one side, from the dark, cut by hands much older than the Scruples'; steps on the other side go up toward the sound of very slow breathing.".
-  Observe plunge_drain_seen at plunge when not benighted(party) "In the floor of the dry pool, under the silt the Forsworn stand in, there is a square drain-mouth, cut with ruled lines like everything the old city's clerks made, and a draught comes up out of it that smells of stone dust and, faintly, of hot metal.".
   Relation forswornAppeased(place).
-  Thing forsworn_watch "the Forsworn over the drain" on plunge_drain is scenery {
-    State standing blocking "The Forsworn stand over the drain-mouth, close as reeds, with their hands out.".
-    State parted "The Forsworn have drawn back from the drain-mouth, against the walls.".
-  }
-  Rule forsworn_part when (forswornAppeased(ossel) or not able(forsworn)) and state(forsworn_watch, standing) { Assert state(forsworn_watch, parted). }
-  Rule forsworn_close when able(forsworn) and not forswornAppeased(ossel) and state(forsworn_watch, parted) and not at(party, plunge) and not at(party, scruples_cistern) { Assert state(forsworn_watch, standing). }
   // A weight of a kept promise, from Saint Evenhand's.
   Kind votive_weight "a votive weight of a kept promise" is gear worth 0 weighing 1
     described "A small lead weight on a cord, rubbed smooth, from the chapel ceiling: hung forty years ago by a woman whose husband promised to come home from the sea, and did. Brother Ancel says it has been kept a long time, and can be spared.".
@@ -67,8 +58,6 @@ Module tessary "What Tessary Owes" {
     Otherwise "Your foot finds a loose tile at the pool's edge, and every empty face in the room turns to you at once.".
   }
   Relation triedSlipping(group).
-  Rule slip_done when unseen(party, forsworn) and not at(party, plunge) { Retract unseen(party, forsworn). }
-
   // ── Other keys ────────────────────────────────────────────────────────────────────────────────────────────────────
   // A Scruple balances the weighing pans as a child of seven does.
   Action tally_balances "Ask the Valuer to balance the pans" at gallery {
@@ -84,11 +73,6 @@ Module tessary "What Tessary Owes" {
     On discuss { Assert state(runners_box, open). Assert slakeGaveLetter(ossel). }
   }
   Relation slakeGaveLetter(place).
-  Rule slake_lets_box when slakeGaveLetter(ossel) and not tolerates(slake, party) { Assert tolerates(slake, party). }
-  // The Factor's lightermen let anyone on the Factor's books go about her warehouse, until she has reason not to.
-  Rule lightermen_know_you when hiredBySault(party) and not saultExposed(ossel) and not tolerates(lightermen, party) and not hostile(sault, party) {
-    Assert tolerates(lightermen, party). }
-  Rule lightermen_forget_you when saultExposed(ossel) and tolerates(lightermen, party) { Retract tolerates(lightermen, party). }
   Action bribe_lightermen(actor: group, site: place) "Give the lightermen two coin each to finish their game somewhere else" {
     Time 2 minutes.
     Requires able(actor) and company(actor) and at(actor, site) and at(lightermen, site) and able(lightermen)
@@ -96,19 +80,14 @@ Module tessary "What Tessary Owes" {
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(lightermen, gold) by 6. Assert tolerates(lightermen, actor). }
     Result "The biggest of them looks at the coins, and at his mates, and at the door to Panhythe, where the Factor is not. 'Never saw you,' he says, and they go and sit on the salt-sacks by the far wall with their backs to the trap-door.".
   }
-
   // ── The Treasurer and the Comptroller ─────────────────────────────────────────────────────────────────────────────
   // Two men who put their names to a promise they knew could not be kept.
   Topic quire_designed with quire "Tell the Treasurer that the War Note was drawn to fail" when knows(actor, note_designed) and quireConfided(actor) and not quireDrowned(ossel) once {
     Says "Quire takes his spectacles off. 'Drawn to fail,' he says. 'Then we were cheated.' He sits with that for a moment, and you watch him want it, the relief of it, and then watch him put it down. 'No,' he says. 'We read it. We knew the treasury. We knew what land and a pension for eight thousand would cost, and we signed it anyway, because the other side wanted it signed and we wanted to win.' He puts the spectacles back on. 'A man who signs a promise he cannot keep, because the man across the table would like it broken, is still the man who signed it. Your clerk under the sea and I are the same kind of fool. He has only been one longer.'".
   }
-  // ── The Teazles, after ────────────────────────────────────────────────────────────────────────────────────────────
-  Observe teazles_home at teazle_room when cameHome(davy) and at(davy, teazle_room) "The red coat is not on its peg. Davy Teazle is asleep in the cupboard bed in it, with his boots on, which his mother has not mentioned. Nan is mending a net by the brazier and has stopped pretending she is not looking at him. The recruiting bill is gone from the shelf; there is a pale square where it was.".
   Topic davy_home_talk with davy "Ask Davy what he remembers" when cameHome(davy) and at(davy, teazle_room) and not asleep(davy) once {
     Says "'Standing,' says Davy. 'In a line. White, everywhere, like snow with no cold in it.' He looks at his hands. 'And a voice somewhere singing the Sally song over and over, a woman, very far off. I kept trying to remember the last verse and I couldn't.' He looks up at his mother. 'He comes home,' he says. 'In the last verse. I remember now.'".
   }
-  Rule davy_wakes_home when cameHome(davy) and at(davy, teazle_room) and asleep(davy) and hour(clock) >= 8 and hour(clock) < 20 { Retract asleep(davy). }
-
   // ── The eel-mother ────────────────────────────────────────────────────────────────────────────────────────────────
   // A conger as long as a boat that comes up the Swatch at the night ebb to hunt the drained streets, and lies at the
   // foot of the stair. By day she is out in the deep channel. Ways past her: by day; by the Factor's cistern; quietly,
@@ -116,21 +95,8 @@ Module tessary "What Tessary Owes" {
   // likes better than anyone has ever been able to explain.
   Species tessary_conger "a great conger" like great_snake temperament territorial
     described "An eel as long as a boat and as thick as a horse, grey-black, with a head like a ram and a mouth full of back-curved teeth. The Withies call her the eel-mother and say she was old when their grandmothers were girls.".
-  Person eelmother "the eel-mother" at throat_foot {
-    Role "a conger as long as a boat, lying in the channel at the stair-foot". Species tessary_conger. Level 5. Pronouns she.
-    Seen when dark() and lowWater().
-    Warns "The black water at the foot of the stair humps up, and a head as big as a ram's comes out of it on a neck that keeps coming, and turns, slowly, toward your light. Her mouth is open. She does not want you on her stair.".
-    Comes "The eel-mother comes up out of the channel all at once, the whole grey length of her, faster than anything that size should move.".
-  }
   Kind hot_eels "a paper cone of hot eels" is gear worth 1 weighing 0
     described "Eels, stewed and sliced, hot, in a cone of the city's own paper, with too much vinegar. The paper is going soft.".
-  Person eel_seller "Old Gudrun" at tidewall {
-    Role "who sells hot eels in paper cones on the Tidewall, from a brazier on a barrow". Ancestry human. Peaceable. Pronouns she. Manner jovial.
-    Greets "Old Gudrun holds up a paper cone before you have asked for one. 'Hot,' she says. 'One coin. Mind the vinegar.'".
-    Greets again "Old Gudrun has the cone held out before you can draw breath. 'Hot,' she says. 'One coin. Same as yesterday, and the day before, and the day the soldiers came. The price of an eel is the one honest thing in Tessary.'".
-    Sells hot_eels for 1 coin from 6.
-    Seen when not dark().
-  }
   Topic gudrun_eelmother with eel_seller "Ask Old Gudrun about the eel-mother" when true once {
     Says "'Her?' Old Gudrun laughs, and stirs the pot. 'She's been coming up the Swatch at the night ebb since my gran was a girl. Takes a dog now and then. Took a mudlark in my mother's time, and they say the mudlark had it coming.' She fills a cone and holds it out to you, steaming. 'You want to go down there of a night, you take her a cone of these. Vinegar. Lots. Throw it in the channel and she'll stop to eat it, and while she's eating you go by. She's been eating my eels sixty years. She knows the smell of my pot better than my husband does.'".
     On discuss { Assert knows(actor, eelmother_known). }
@@ -150,7 +116,6 @@ Module tessary "What Tessary Owes" {
     On success { Assert eelmotherFed(ossel). Assert tolerates(eelmother, actor). Retract assails(eelmother, actor). }
     Result "The cone hits the black water and opens, and the smell of vinegar goes up, and the great head turns away from you toward it with something you would swear was pleasure. She takes the whole thing, paper and all, in one movement, and slides back down into the channel to see if there is any more. You go past the end of her while she looks.".
   }
-  Rule eelmother_full when eelmotherFed(ossel) and not dark() { Retract eelmotherFed(ossel). Retract tolerates(eelmother, party). }
   Action slip_eelmother "Wait for her to turn to the channel, and go by along the wall" at throat_foot {
     Time 1.
     Requires at(eelmother, throat_foot)
@@ -162,5 +127,4 @@ Module tessary "What Tessary Owes" {
     Otherwise "A stone turns under your boot. The head comes round.".
   }
   Relation triedEel(group).
-  Rule eel_forgets when tolerates(eelmother, party) and not dark() and not eelmotherFed(ossel) { Retract tolerates(eelmother, party). }
 }

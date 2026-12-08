@@ -1,0 +1,21 @@
+---
+id: lowwater
+title: Low Water
+description: Isaura Vant, Clerk-Measurer, Third Grade, of the Office of Measures: who believes that what is measured honestly can be settled peacefully.
+---
+PERSON isaura: Isaura Vant, at rim_head
+Role "Clerk-Measurer, Third Grade, of the Office of Measures". Ancestry human. Calling thief. Level 3.
+Peaceable. Pronouns she. Manner stoic. Carries lantern. Carries lamp_oil.
+JOINS:
+*Isaura tucks the brass ell-rod under her arm and falls in beside you, half a step behind, where she can see what you see and also write it down.*
+LEAVES:
+*Isaura nods once.*
+ISAURA. I'll be at the Office. Ask for Third Grade. They'll know which one you mean.
+GREETS:
+*Isaura looks up from her ledger, finishes the line she was writing, and then looks up properly.*
+---
+SITUATION isaura-first at rim_head
+[if isaura is at rim_head] [when watch(clock) < 36] *A woman in a grey coat is standing at the head of the Stair with a brass rod under her arm, as if she had been there all morning and would be there all afternoon.*
+---
+EVENT met_halm when perceives(halm, party) and not met(halm, dig)
+(Assert met(halm, dig).)

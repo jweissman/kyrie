@@ -1,0 +1,60 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+// ── Factor Sault's undertakings ───────────────────────────────────────────────────────────────────────────────────
+// What she does whether or not anyone interferes: makes the vanished out to be deserters; buys what she can of the
+// Muster; leans on the Treasurer; keeps the Board from voting the Settlement by whatever it takes; and, when the
+// Feast passes, takes up the note. Her lightermen do the heavy work and take prisoners rather than kill.
+PERSON lightermen: Sault's lightermen, at warehouse_floor
+Role "three big men in salt-stiff jerkins, with cudgels". Ancestry human. Calling warrior. Level 2. Numbers 3.
+Pronouns they. Temperament territorial.
+WARNS:
+*Three big men in salt-stiff jerkins step out from between the stacks.*
+SAULT'S (says the biggest). Warehouse is shut.
+COMES:
+*Sault's lightermen come at you with their cudgels up, not hurrying, the way men do who have done this before.*
+PLEADS:
+*The last of the lightermen backs off with his hands open. 'Not paid enough,' he says. 'Not for this.'*
+---
+THING third_drum: the Third Company's drum, at drum_taproom
+MUFFLED. Over the bar hangs a regimental drum with a black cloth tied over its head.
+BARE. The Third Company's drum hangs over the bar with its head bare.
+Change uncover "Pull the cloth off the Third Company's drum and beat the stand-down" from muffled to bare.
+---
+SITUATION quire-after at exchequer_room
+[when quirePressed(ossel) and not quireDrowned(ossel) and not quireHope(quire)] *Quire has not slept. The bottle is empty. 'The Factor came,' he says to you, or to the room. 'She sat in that chair and told me what would happen to me when the Board learns what I signed. Very kindly. She brought eels.'*
+---
+SITUATION riot-scene at scriveners_row
+[when riotGathering(ossel) and not riotHappened(ossel) and not riotCalmed(ossel)] *The Row is full of soldiers. Two hundred of them, more, in red coats, with torches, and more coming up from the Withies. Fisk is on a scrivener's desk shouting about the Board. The crowd is not quite a mob yet. It is waiting for something to make it one.*
+---
+// ── The Board sits ────────────────────────────────────────────────────────────────────────────────────────────────
+// On the thirteenth day, from ten in the morning to two in the afternoon, the Board of Moieties hears the question of
+// the Veterans' Settlement. Whoever is in the chamber may lay before it what they have.
+PERSON board: the Board of Moieties, at council_chamber
+Role "the councillors in their carved seats". Ancestry human. Numbers 1. Peaceable. Pronouns they.
+Seen when inSession().
+---
+SITUATION session-scene at council_chamber
+[id session_scene] [when inSession()] *The Board of Moieties is sitting. Seven of the eight carved seats are full; the Salt chair is Factor Sault's, and she sits in it with her arms folded, eating nothing for once. Councillors Greaves and Vantage, the furniture, in velvet. Old Hallam asleep or nearly. Haverick of Paper, red-eyed. Orme of Ship, doing sums on his cuff. Dauntry of Rope, looking at Sault. The public bench is full of red coats. The Speaker is reading the question aloud, slowly, as if hoping it will go away.*
+[id session_marrable] [if marrable is at council_chamber] [when inSession()] *Ysbel Marrable stands at the Eel chair with her pinned sleeve, waiting her turn to speak, and when it comes she speaks for a quarter of an hour without notes, and does not raise her voice once.*
+[id session_empty_eel] [when inSession() and marrableHurt(ossel)] *The Eel chair is empty. Everybody looks at it and nobody mentions it.*
+---
+// Haverick's goose, home.
+PERSON haverick: Lucius Haverick, at terraces
+Role "who sits for the Paper Moiety on the Board". Ancestry human. Peaceable. Pronouns he.
+Manner compassionate.
+*Councillor Haverick has been weeping at a window for some minutes and does not hide it. He turns to you with a printed bill in each hand, the one ruled in red, the other in black, and holds them both out as if you might be about to tell him which was the true one.*
+AGAIN:
+*Councillor Haverick has dried his eyes and wept anew in the time it took you to cross the room. He holds out both bills again, the red and the black.*
+LUCIUS. Which one, (beat) did you say was true? I have written it down, and I have written it down both ways.
+---
+THING sault_strongbox: the Factor's strongbox, at sault_office
+Holds.
+LOCKED (closed). Behind the Factor's desk stands an iron strongbox the size of a dog kennel.
+OPEN. The Factor's strongbox stands open.
+Change pick "Pick the strongbox" from locked to open needing lockwork at sault_office.
+---
+EVENT deeds_word when deedsSealed(ossel) and not spread(deeds_word_known) and not at(party, seals_inner) and inTessary()
+*A boy from the Office of Seals finds you: the Keeper asks for you. There is a casket of deeds that nobody in Tessary can deliver.*
+(Assert spread(deeds_word_known).)

@@ -1,0 +1,10 @@
+---
+id: longman
+title: The Long Man
+---
+EVENT word_old when (state(leak_gate, mended) or drawn(hollow) or (broke(long_man) and calm(long_man) and not lostToWater(folk))) and not stale(word)
+(Assert stale(word).)
+---
+EVENT teeth_to_factor once when aboard(teeth) and at(teeth, downriver)
+*Cass Rowell touches her cap to the landing as the Heron goes out of sight round the first bend, with the sack of bronze under the tarpaulin forward, bound for whoever pays by the pound.*
+(Retract at(teeth, downriver).) (Retract aboard(teeth).) (Assert keeps(factor, teeth).)

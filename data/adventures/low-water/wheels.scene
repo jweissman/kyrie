@@ -1,0 +1,48 @@
+---
+id: lowwater
+title: Low Water
+description: The nine wheels of the count, each in its own room off the counting gallery: what each one counted, the seventh turning now, and behind a grille at the end the ninth, and what it holds.
+---
+// Each room counted one kind of the bound, and says which by a sign cut over its wheel, as the keystone does.
+SITUATION makers-scene at w_makers
+*A tall narrow room, and in it a wheel of bronze and grey stone as high as the room, locked, its gates shut. Over it, cut deep: a hand, open, with a tally-stick laid across the palm. Every surface of the room is covered with tally-marks in groups of nine, floor to ceiling, so fine and so many that from the door the walls look grey. There is not one picture, not one name. Whoever was counted here was counted only as marks.*
+---
+SITUATION beasts-scene at w_beasts
+*The second wheel is locked like the first. Over it, a sign of four legs and a head, which could be any beast. The floor of this room is soft, and you see why: it is fur, or was, a drift of grey down a hand deep that crumbles to nothing when you breathe on it. In the wall above the wheel, one window of glass the size of a coin, and behind the glass a single small bone.*
+---
+SITUATION aeneans-scene at w_aeneans
+*The third wheel. Over it, an ear: the Aeneans. The wheel is locked, and stopped, and stopped early: its last gate is still half open, as if the count had been cut off in the middle of a stroke. On the floor in front of it someone has set out, in a careful row, nine small clay figures of singers with their mouths open, the way Abel Tarrant set out his keepers. The ninth is unfinished.*
+---
+SITUATION dead-scene at w_dead
+*The fourth wheel, the largest yet, so large the room is built round it like a husk round a seed. Over it, an eye, shut. Its gates are locked, and in every gate, where the water stood when it locked, is a skin of something dry and grey like the inside of an eggshell. The cold here is not the cold of stone. A low door behind the wheel goes on into the dark, and from it, faintly, comes the smell of hot metal.*
+---
+SITUATION living-scene at w_living
+*The fifth wheel. Over it, an eye, open. This wheel locked last of the six, and not long ago: its gates are still wet, and drip, and the drips run down the wheel's spokes and gather in the channel and go away. The sound of it is the only sound in the room: like a room full of people breathing in their sleep.*
+---
+SITUATION waters-scene at w_waters
+*The sixth wheel. Over it, a drop of water falling. The channel round this wheel is not dry: it holds black water, perfectly still, and in it, looking down, you see faces, a great many, one behind another down into the dark, as if the water were a window. None of them is reflected from the room. One of them, quite near the surface, is old Marra Fen of the Ward, who sold her plot, and is alive, and asleep in her daughter's house on the Dyers' Terrace.*
+---
+SITUATION unborn-scene at w_unborn
+[id unborn_scene] [when not complete(reckoner) and not broken(reckoner)] *The seventh wheel is turning. It fills the room, going round slowly, and water comes in at its top through a hundred little gates and goes out at its foot, and every time a gate shuts it rings, a bright note, small, like a drop falling into a full cup. The notes never stop. Over the wheel, the sign: a curled thing, a seed or a child asleep. Beyond the wheel a ledge goes round to its face, and every few moments the gates come round and the ledge goes under in a smooth sheet of water and comes out again, streaming.*
+[id unborn_done] [when complete(reckoner) or broken(reckoner)] *The seventh wheel has stopped. The little gates are shut, every one, and there is no sound in the room at all. You had not known how loud the bright notes were until they were gone.*
+---
+SITUATION face-scene at w_unborn_face
+*The face of the seventh wheel, close: not a face at all but a dial, a great disc of grey stone ringed with marks, and a pointer of bronze going round it very slowly, and in the middle of the dial a single word in the oldest marks, cut so deep you could put your hand in it.*
+---
+THING dial: the seventh wheel's dial, at w_unborn_face
+TURNING. The bronze pointer goes round the dial so slowly you can only see it move by looking away and back.
+Tries looking.
+---
+// The eighth wheel waits, dry.
+SITUATION planes-scene at w_planes
+*The eighth wheel stands dry in a dry channel, every gate open, waiting for water that has not yet come to it. Over it, the sign is not one thing but many: nine circles, overlapping, in a ring, each touching the next, like the links of a chain laid in a round. The floor of the room is cut with the same nine circles, very large, and you are standing in one of them. Halm, if he were here, would not be able to speak.*
+---
+// The ninth: behind a grille that nothing on this side can open, the Remainder.
+SITUATION remainder-scene at w_remainder
+[id remainder_scene] [when not complete(reckoner) and not broken(reckoner)] *The ninth arch is closed by a grille of bronze bars as thick as a wrist, set in the stone, with no lock and no hinge. Through it: a small round room, and in it a wheel, small, the smallest of the nine, with nine sockets round its rim like the setting of a ring. Eight of the sockets are empty and dark. In the ninth, something holds a light that is not lamplight: a stone the size of an egg, faceted, that is all the colours a deep water is when the sun goes into it, and moving, slowly, as if it were breathing.*
+[id remainder_cold] [when not complete(reckoner) and not broken(reckoner)] *The cold here is the cold that came off the Reflected on the landing. You feel it under your ribs. The stone in the socket is looking at you, or something in it is.*
+---
+// The Equals' foundry, behind the fourth wheel.
+SITUATION foundry-scene at foundry
+[id foundry_scene] *A long low room, warm, where no room under the Mere should be warm, with a channel of water going through it so hot it steams. Along the walls, on stone benches, Equals: not finished. One without arms. One without a head, its neck a smooth stump. One complete but for its hands, which lie beside it on the bench, flat, palms down. At the end of the room, on an anvil of the grey stone, a slate with marks on it in the oldest hand.*
+[id hands_here] [if spare_hands is at foundry] *The unfinished Equal's hands lie on the bench, heavy, flat, palms down.*

@@ -1,0 +1,125 @@
+---
+id: lowwater
+title: Low Water
+description: The Hearing before the Council of Ammerlin, at which the Assessor's Finding is read: exhibits, witnesses, a cause named and a remedy asked; and the city after.
+---
+PERSON council: the Council of Ammerlin, at moot_hall
+Role "nine members, one for each lock, in grey". Ancestry human. Numbers 9. Peaceable.
+Seen when hearingOpen(ammerlin) or hearingDone(ammerlin) and watch(clock) < hearingAt(bowl) + 36.
+---
+// Noon on the day: the Council sits, and those who have said they will speak come.
+EVENT hearing_opens when watch(clock) >= hearingAt(bowl) and not hearingOpen(ammerlin) and not hearingDone(ammerlin)
+*From the Sounding the noon bell, and from the Office the long single note of the Office horn: the Hearing.*
+(Assert hearingOpen(ammerlin).) (Retract at(fenn, registrar_room).) (fenn to moot_hall) (Retract at(quill, quill_room).) (quill to moot_hall) (Set hearingClosesAt(bowl) to watch(clock) + 12.)
+---
+EVENT orr_attends when hearingOpen(ammerlin) and willTestify(orr) and not present(orr)
+(Retract at(orr, cantor_room).) (Retract at(orr, choir_loft).) (orr to moot_hall) (Assert present(orr).)
+---
+EVENT halm_attends when hearingOpen(ammerlin) and willTestify(halm) and not present(halm) and not halmBelow(halm)
+(Retract at(halm, dig).) (Retract at(halm, taproom).) (Retract at(halm, listening_hall).) (halm to moot_hall) (Assert present(halm).)
+---
+EVENT dov_attends when hearingOpen(ammerlin) and not dovHeld(dov) and not present(dov)
+(Retract at(dov, dig).) (Retract at(dov, dov_yard).) (dov to moot_hall) (Assert present(dov).)
+---
+EVENT piet_attends when hearingOpen(ammerlin) and willTestify(piet) and not present(piet)
+(Retract at(piet, piet_room).) (Retract at(piet, ninth_lock).) (piet to moot_hall) (Assert present(piet).)
+---
+EVENT mag_attends when hearingOpen(ammerlin) and grievance(mag, party) and not present(mag)
+(Retract at(mag, vat_yard).) (mag to moot_hall) (Assert present(mag).)
+---
+EVENT sella_attends when hearingOpen(ammerlin) and promised(party, sella) and not present(sella)
+(Retract at(sella, fulling_mills).) (sella to moot_hall) (Assert present(sella).)
+---
+SITUATION moot-hearing at moot_hall
+[when hearingOpen(ammerlin)] *The Moot Hall is full. The nine of the Council sit at the long table under the Office's seal, in grey; Registrar Fenn stands at its end. The benches are packed to the walls: millwrights in green, dyers with blue hands, Cantors in black, and at the back, standing, the Ward. Harrow Quill has a front bench to himself and is smiling at everyone.*
+---
+EVENT piet_speaks when laid(ex_letters) and present(piet) and at(piet, moot_hall) and not spoke(piet)
+*Piet Harl stands up at the back without being called. 'I wrote it every night,' he says, too loud, and then quieter: 'I wrote it every night. I sent twice.' He sits down again, red to the ears. Nobody laughs.*
+(Assert spoke(piet).) (Increase credence(council) by 1.)
+---
+EVENT orr_speaks when laid(ex_hymn) and present(orr) and at(orr, moot_hall) and not spoke(orr)
+*Cantor Orr stands. She does not ask leave. 'I cut it,' she says, to the Council and the hall. 'I cut three thousand years out of the Hymn because the children were bored, and I was proud of it, and I was right that they were bored, and I was wrong about everything else.' She looks at the back of the hall, at the Ward. 'I am sorry. We sing it again every night now. I'll sing it till I die.' She sits. The hall is so quiet you can hear the fountain in the square.*
+(Assert spoke(orr).) (Increase credence(council) by 2.)
+---
+EVENT halm_speaks when laid(ex_engine) and present(halm) and at(halm, moot_hall) and not spoke(halm)
+*Teodor Halm stands up uninvited and tells the Council, in four rapid sentences full of words nobody in the hall knows, that the Assessor is quite right, that the Reckoner is the last working instrument of the Mathematical Age in the north of Imbar, and that whoever breaks it will be remembered by the Collegium exactly as long as the Collegium remembers anything. He sits. The Council looks at him as people look at weather.*
+(Assert spoke(halm).) (Increase credence(council) by 1.)
+---
+EVENT mag_speaks when begun(party) and present(mag) and at(mag, moot_hall) and not spoke(mag)
+*Before you have gone far Mag Torrin is on her feet with her blue hands on the bench in front of her. 'This Assessor,' she says in a good clear voice, 'drowned my vats for the sake of a stone arch, and ruined five yards' season, and never said sorry.' She sits. It costs you something with the Council; you can see it cost.*
+(Assert spoke(mag).) (Decrease credence(council) by 1.)
+---
+EVENT dov_speaks when laid(ex_tally) and present(dov) and at(dov, moot_hall) and not spoke(dov) and not quillDeal(quill)
+*From the back, Dov Vant: 'That's my sister,' loud enough for the whole Bowl. 'Those are her figures. You can believe them.' Isaura does not turn round. Her ears go red.*
+(Assert spoke(dov).) (Increase credence(council) by 1.)
+---
+EVENT quill_answers when named(party) and not causeAccount(party) and not laid(ex_report) and not conceded(quill) and not causeGuild(party) and not quillDeal(quill) and not answered(quill)
+*Harrow Quill rises, gracious, and asks the Council's leave, and has it.*
+HARROW. A machine under the Ward. Bronze men. A hymn that works sluices.
+*He lets it hang.*
+HARROW. I don't doubt the Assessor saw something down there. I only observe that my Channel is in the Office's register and their machine is in a story.
+*It is very well done. Half the hall laughs.*
+(Assert answered(quill).) (Decrease credence(council) by 2.)
+---
+EVENT quill_concedes when named(party) and not causeAccount(party) and (laid(ex_report) or conceded(quill)) and not answered(quill) and not quillDeal(quill)
+*Quill rises and, for once, does not wait for leave. 'The Assessor has my engineers' report,' he says. 'I should like it known I'd have published it myself in the end.' He considers. 'Probably. In the end.' He sits down to a laugh, which he has earned.*
+(Assert answered(quill).)
+---
+EVENT quill_supports when named(party) and not causeAccount(party) and quillDeal(quill) and not answered(quill)
+*Quill rises to support the Assessor's Finding at once, in a short speech of great warmth, and sits down again, and the hall understands that some arrangement has been made, and the Ward understands what it was.*
+(Assert answered(quill).) (Increase credence(council) by 1.)
+---
+EVENT isaura_dissents when causeGuild(party) and laid(ex_tally) and not dissented(isaura)
+*Before the Councillor can speak Isaura Vant is on her feet beside you.*
+ISAURA (to the Council, to the Registrar, to you). With respect, (beat) the tally I read out says the Channel takes twenty-two ells a day and forty more go somewhere that is not the Channel. The Finding names the Channel. The figures don't.
+*She sits down. Her hands are shaking and her voice was not.*
+(Assert dissented(isaura).)
+---
+EVENT council_closes when askClose(party) and hearingDone(ammerlin) and not decided(council)
+*'The Council accepts the Finding,' says the Councillor for the First Lock. 'The Fulling Channel is to be closed at the head and the Ninefold sent back to the Mere. The Guild's charter is not renewed.' At the back of the hall a mill hand shouts, and then a great many do.*
+(Assert decided(council).) (Assert verdictGuild(ammerlin).) (Assert charterLost(ammerlin).) (channel_gate is to_mere)
+---
+EVENT council_seventh when askSeventh(party) and hearingDone(ammerlin) and credence(council) >= 4 and not decided(council)
+*'The Council accepts the Finding,' says the Councillor for the First Lock. 'The Sounding is to sing the Seventh Remainder every night, and the keeper of the Ninth Lock to record the Deep Gate's coming down, and report to the Office if it does not. The Guild is not found the cause, and its charter is renewed.' She sits. It is not applause, quite. It is the sound of a hall letting go of something it had held a long time.*
+(Assert decided(council).) (Assert verdictSeventh(ammerlin).) (Assert charterRenewed(ammerlin).) (Assert seventhRestored(bowl).) (Assert restoredForGood(bowl).)
+---
+EVENT council_break when askBreak(party) and hearingDone(ammerlin) and credence(council) >= 5 and not decided(council)
+*'The Council accepts the Finding,' says the Councillor for the First Lock, 'and orders the Reckoner stopped. The Assessor is to see to it, with the Office's warrant.' From somewhere in the hall a man laughs, high and unhappy: Halm, or someone like him. 'The Guild's charter is renewed.'*
+(Assert decided(council).) (Assert verdictBreak(ammerlin).) (Assert charterRenewed(ammerlin).) (Assert seventhRestored(bowl).)
+---
+EVENT council_feed when askFeed(party) and hearingDone(ammerlin) and credence(council) >= 5 and not decided(council)
+*'The Council accepts the Finding,' says the Councillor for the First Lock. 'The Grey Way is to be opened at the head, and the Guild's Channel sent down it until the Reckoner's count is done, and the Guild compensated from the Office's funds for its idle days. The Guild's charter is renewed.' Quill, on the front bench, bows to nobody in particular.*
+(Assert decided(council).) (Assert verdictFeed(ammerlin).) (Assert charterRenewed(ammerlin).) (channel_gate is to_deep) (guild_chain is unlocked)
+---
+EVENT council_accord when askAccord(party) and hearingDone(ammerlin) and credence(council) >= 8 and not decided(council)
+*The Councillor for the First Lock does not stand at once. When she does, she reads from a paper in her own hand, slowly. 'The Council accepts the Finding. There is entered in the ledger of the Office of Measures a new right: to the Reckoner under the Mere, one cupful a night, by the Seventh Remainder, from this day. The Sounding shall sing it. The Office shall measure it. Both shall answer for it to this Council.' She puts the paper down. 'The Guild's charter is renewed. The Office will examine the Ward's titles.' For a moment nobody in the hall knows what to do, and then Cantor Orr, of all people, begins to laugh, and then everybody is talking at once.*
+(Assert decided(council).) (Assert verdictAccord(ammerlin).) (Assert charterRenewed(ammerlin).) (Assert seventhRestored(bowl).) (Assert restoredForGood(bowl).) (Assert titlesFrozen(ammerlin).)
+---
+EVENT council_rejects when hearingDone(ammerlin) and remedied(party) and not decided(council) and not askClose(party)
+*'The Council thanks the Assessor,' says the Councillor for the First Lock, in the voice of someone closing a door politely, 'and does not find the Finding proven. It adopts instead the Registrar's provisional finding: the Fulling Channel is the cause of the fall, and is to be closed. The Guild's charter is not renewed.' Registrar Fenn looks at you across the table, and you cannot tell what she is thinking.*
+(Assert decided(council).) (Assert findingRejected(ammerlin).) (Assert verdictGuild(ammerlin).) (Assert charterLost(ammerlin).) (channel_gate is to_mere)
+---
+// An Assessor who does not come: the Registrar gives her own finding.
+EVENT hearing_lapses when hearingOpen(ammerlin) and not begun(party) and watch(clock) >= hearingClosesAt(bowl)
+*Word comes, wherever you are: the Hearing sat and the Assessor did not come, and Registrar Fenn gave the Office's own finding in their place. The Guild's Fulling Channel, the cause; the Channel to be closed; the charter not renewed. The mills are out on the Rim, and the Ward is drinking to the Office in the Full Measure.*
+(Retract hearingOpen(ammerlin).) (Assert hearingDone(ammerlin).) (Assert decided(council).) (Assert registrarsFinding(ammerlin).) (Assert verdictGuild(ammerlin).) (Assert charterLost(ammerlin).) (channel_gate is to_mere)
+---
+// What the Council's verdict leaves the Bowl.
+EVENT hands_paid when charterRenewed(ammerlin) and not paidHands(sella)
+*On the Rim, by evening, the Guild's mill hands are paid: Lammas to now, in Guild silver, the creditors having been told about the charter.*
+(Assert paidHands(sella).)
+---
+SITUATION mills-out at fulling_mills
+[when charterLost(ammerlin)] *The mills are dead, the Channel dry, and the counting-house shuttered. Sella Quenby is sitting on the bench by the door, alone, as if she were still waiting to be paid.*
+---
+EVENT ward_kept when titlesFrozen(ammerlin) and decided(council) and not quillDeal(quill) and not wardKept(ammerlin)
+(Assert wardKept(ammerlin).)
+---
+EVENT plots_sealed once when quillDeal(quill) and decided(council)
+*The Office seals the Ward plots to the Guild: the dig, the Listening Hall's ground, half Tench Row. In the Ward nobody says anything about it where the Office can hear.*
+---
+SITUATION accord-square at measures_square
+[when verdictAccord(ammerlin)] *Somebody has chalked on the Office's wall, under the words over the door, in a child's capitals: AND SUNG.*
+---
+SITUATION accord-office at office_hall
+[when verdictAccord(ammerlin)] *On the counter, open, the newest ledger of the Office of Measures, and on its newest page, in Isaura Vant's hand, a right that has never been written before: THE RECKONER UNDER THE MERE. ONE CUPFUL NIGHTLY. BY THE SEVENTH REMAINDER.*

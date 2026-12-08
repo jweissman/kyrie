@@ -1,0 +1,48 @@
+---
+id: lowwater
+title: Low Water
+description: Echoes: what the Bowl shows, before anyone knows how to read it, of the account kept on the other side of the water. The Office's double entry, the green glass in the Rim's dust, the Ward's mirrors turned to the wall, the reflection that lifts its hand a moment late; and, later, the Cantor and the scholar learning what their own doubles did.
+---
+SCENE halm-print with halm
+> [id halm_print] [once] Ask Halm what made the Bowl
+TEODOR (CONT'D). Not fire from below.
+*He says it at once, as if he has been waiting years for somebody to ask.*
+TEODOR. Everybody says an old mountain that fell in on itself. It isn't. The rock of the Rim has been pushed outward and up, like wax round a seal, and it's fused: glass, green glass. You've seen the children selling it on the north road.
+*He picks a bead out of his waistcoat pocket and turns it.*
+TEODOR. Something came down here. From above, hard, and small, and very heavy. The Aeneans called the Bowl the Print. I used to think it was poetry.
+*He puts the bead away.*
+TEODOR. I'd give my fellowship to know what it was, and where it went.
+---
+SCENE dov-mirrors with dov
+> [id dov_mirrors] [once] Ask Dov why the Ward turns its mirrors to the wall at night
+DOV (CONT'D). So the water can't learn your face.
+*He laughs, short.*
+DOV. My grandmother's saying. Everybody does it and nobody believes it, the way you don't walk under a net.
+*He turns a float in his hands.*
+DOV. Annet Kettle's mother stopped, the year the Mere went down past the boat-rings. Said there was no water near enough now to learn anything off anybody.
+*He puts the float down.*
+DOV. Isaura never did it. She said it was unscientific. She used to turn ours face-out again when Mother wasn't looking.
+---
+SCENE orr-bench with orr
+> [id orr_bench] [once] [when been(party, nave)] Ask Cantor Orr whose face is carved over the empty bench
+CANTOR (CONT'D). The Lector's.
+*Orr does not need to ask which bench.*
+CANTOR. The first Cantor before there were Cantors. Nobody sits there. Dunstan says it is the damp in the oak; the oak has not been damp in forty years. The young ones touch it for luck.
+*She smiles slightly.*
+CANTOR. I did, when I was in the choir. I stopped when I became Cantor. It seemed presumptuous.
+> [id orr_aun] [once] [when knows(actor, lector_words) or knows(actor, long_silence)] Tell Cantor Orr who the Lector was, and what she did at the column
+*You tell her: Aun, Lector of the Ear; the year the young Cantors left out the Fourth, and the Mere stood up; forty nights at the column, singing it shut; and that she did not come up. Orr does not move. The half-hour strikes somewhere in the Sounding and she lets it. Then she gets up and goes out into the nave, and you follow her, and she stands in front of the empty bench with the carved face over it.*
+CANTOR. I cut it. Her verse. The one she went down for. Because the young ones found it dreary.
+*Her voice is perfectly steady and her hands are not.*
+CANTOR. Somebody marked my hymnal so I would. And I did. I thought it was my own idea. That's the part I can't bear: I was so proud of it.
+*She puts her hand flat on the stone, where the choir's hands have worn it.*
+CANTOR. She was right, you know. It is dreary. It's supposed to be. You don't sing a lock for pleasure.
+---
+SCENE halm-auditor with halm
+> [id halm_auditor] [once] [if you know auditor_heard] [when halmTurned(halm)] Tell Halm what the Second Reader has been writing to
+*Halm listens with his hands folded, the way he listens to a stone being read. When you have done he says nothing for a while. 'Twenty years,' he says at last. 'I carried his letters to the Rim post myself. I thought I was his correspondent. I was his postman.' He takes off his spectacles. 'He'll write again at midwinter. He always does. He'll want to know whether the count is whole.' He puts them back on. 'I could answer him. In his own footnotes. A wrong date, a wrong ninth, a Lector's verse misread; he would believe me, because he taught me the cipher and he knows I am too vain to make a mistake in it.' He looks at you over the spectacles. 'It would be the only dishonest thing I have ever published. Shall I?'*
+> [id halm_footnote] [once] [if you know auditor_heard] [when halmTurned(halm) and not halmFootnote(halm)] Ask Halm to answer the Second Reader with a false footnote
+TEODOR (CONT'D). Then I'll do it properly.
+*He sits down on an upturned basket at once and begins, in a hand far smaller than his own. After a while he says, without looking up:*
+TEODOR. Do you know, it's the most careful thing I've ever written. A lie has to be. The truth you can be sloppy with; it holds up on its own.
+(Assert halmFootnote(halm).) (Set footnoteAt(halm) to watch(clock).)

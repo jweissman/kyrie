@@ -1,0 +1,117 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+SITUATION release-scene at legion_yard
+[when releaseGathered(ossel) and not released(ossel) and not releaseBroken(ossel)] *The Legion Yard is full of soldiers. Not in step, not in ranks: a crowd of men and women in old red coats and whatever else they have, with lanterns, thousands of them, filling the Yard and the wall-walk and the lane, and more coming. Durrance stands on the Oath Stone's plinth with one hand on the Stone. It is very quiet for so many people. Out on the Tidewall the Feast's bonfires are burning, and the city's year of contracts is going up in sparks.*
+---
+SITUATION assembly-scene at weighing_chamber
+[id assembly_scene] [when assemblySits(ossel) and not noteVoid(ossel)] *The Assembly of the Scruples is sitting. They stand in rows on the floor of the nave under the Balance, all of them, grey and pale and silent, with their ruled hands folded. At the foot of the Balance the Notary stands, come out of the Holding for the first time in five hundred years, a figure drawn in lines of light. The Comptroller stands alone before it. The Valuer stands alone before him, with one folded sheet.*
+[id sault_in_chamber] [if sault is at weighing_chamber] [when saultInChamber(ossel) and not matured(ossel)] *Factor Sault is here, in the nave of the Weighing Chamber, in a sea-cloak still wet from the Hall of Oaths, with a lantern and two lightermen and a paper in her hand. She is looking up at the Balance with her mouth slightly open, like anyone. Then she sees you, and puts the look away. 'Of course,' she says. 'Of course it's you.'*
+---
+EVENT settlement_seen when discharged(ossel) and not at(party, ranks) and not spread(held_woke) and inTessary()
+*At two in the morning, all over the Withies, people wake for no reason and go out onto the boardwalks. The basin is out, lower than anyone has ever seen it. And out in the drowned city, very small, coming up the steps of the Hall of Oaths and across the Forum in the starlight, barefoot and in their shirts and in step, a hundred and sixty soldiers of the Long Muster are walking home.*
+(Assert spread(held_woke).)
+---
+EVENT muster_called when saultHoldsNote(ossel) and not saultWarden(ossel) and not spread(muster_called_known)
+*At two in the morning, all over Tessary, the soldiers of the Long Muster get up out of their beds, the old ones and the young ones and the one-armed ones, and dress, and go out into the streets, and walk in step through the dark to Panhythe, where Factor Sault is waiting for them on the steps of her countinghouse with a lantern. Her voice carries a long way in the quiet.*
+IMMA (she says). Good morning, lads. You're paid from today.
+(Assert spread(muster_called_known).)
+---
+EVENT muster_warden when saultHoldsNote(ossel) and saultWarden(ossel) and not spread(muster_called_known)
+*At two in the morning the soldiers of the Long Muster wake in their beds all over the city, every one of them, for no reason, and lie listening. Nothing calls them. Out in the drowned city, in the starlight, a hundred and sixty more are walking home across the Forum, and at the head of them, in a wet sea-cloak with a lantern, the Factor of the Salt Moiety is picking her way over the weed and swearing.*
+(Assert spread(muster_called_known).)
+---
+EVENT foreclosure_told when foreclosed(ossel) and not spread(foreclosed_known) and inTessary()
+*At two in the morning nothing happens. The basin is out, lower than anyone remembers; the Tidewall bonfires have burned down to red; the last contracts of the year are ash. Nobody walks into the sea. Nobody walks out of it. Only, a long way out past the Hall of Oaths, where the outer bar meets the open water, the sea for a moment shows a sky full of stars that are not the stars over Tessary, bright and close, and then is the sea again.*
+(Assert spread(foreclosed_known).)
+---
+EVENT fate_tally_reformer when morning() and noteVoid(ossel) and not tallyFreed(ossel) and not told_tally(ossel)
+*The Ninth Valuer sits now at the Comptroller's desk, which they have had moved into the Hall of Clerks where everyone can see it. They have begun to go through the ledger from the first page, with the old city's hole in it, and to write in the margin, for each entry, whether it was honest. It will take them, they estimate, four hundred years. They seem, as far as anyone can tell with a Scruple, happy.*
+(Assert told_tally(ossel).)
+---
+EVENT fate_tally_freed when morning() and tallyFreed(ossel) and not told_tally(ossel)
+*There is a new stall on Scriveners' Row: CONTRACTS READ, DISPUTES WEIGHED, NO LIES TOLD (NONE). The scrivener behind it has a grey coat and ruled hands and a name nobody in Tessary has heard before, which by the end of the winter nobody finds strange. Pounce says it is unfair competition. Brother Ancel says it is the saint come home. Wick brings them an eel every Fourth-day, and they eat it.*
+(Assert told_tally(ossel).)
+---
+EVENT fate_tally_unravelled when morning() and tallyUnravelled(ossel) and not told_tally(ossel)
+*Wick Teazle sits on the Watersteps every evening at the ebb, with an eel in a paper cone, and watches the doorways of Lowtide where the hollow men stand, looking for one in a grey coat. He has not seen it yet. He does not know what he would do if he did. He thinks he would give it the eel.*
+(Assert told_tally(ossel).)
+---
+EVENT fate_tally_plain when morning() and not tallyFreed(ossel) and not tallyUnravelled(ossel) and not noteVoid(ossel) and not told_tally(ossel)
+*The Ninth Valuer went below at the Settlement with the inventory complete. The children of the Withies still call the stair at the end of the boardwalk Docket's Step, though none of them can say why.*
+(Assert told_tally(ossel).)
+---
+EVENT fate_durrance_release when morning() and released(ossel) and not told_durrance(ossel)
+*Thomasin Durrance never takes a penny of the pension she released. She runs the Muffled Drum with Hannelore now, and the Third Company's drum hangs over the bar with its head bare, and on the night of every spring ebb she beats the stand-down on it, at two in the morning, for anyone who might be listening.*
+(Assert told_durrance(ossel).)
+---
+EVENT fate_durrance_sault when morning() and serves(durrance, sault) and not told_durrance(ossel)
+*Sergeant Durrance sergeants the Factor's Muster, in a good coat, and is fair to them, and is paid, and does not go into the Muffled Drum any more.*
+(Assert told_durrance(ossel).)
+---
+EVENT fate_durrance_held when morning() and heldNow(durrance) and not told_durrance(ossel)
+*Sergeant Durrance is still standing in the Ranks of the Holding, asleep, with her hands at her sides. At the Muffled Drum her boots stand on the bar under the covered drum, and nobody touches them.*
+(Assert told_durrance(ossel).)
+---
+EVENT fate_durrance_home when morning() and not heldNow(durrance) and not serves(durrance, sault) and not released(ossel) and not told_durrance(ossel)
+*Sergeant Durrance goes back to the Muffled Drum and drinks one pot, standing, and then goes down to the Watersteps to meet the ones coming home, and calls the roll for them on the top step, every name, in order, until her voice goes.*
+(Assert told_durrance(ossel).)
+---
+EVENT fate_quire_confessed when morning() and quireConfessed(ossel) and not told_quire(ossel)
+*Josiah Quire is put out of the Exchequer by the Board in a vote of seven to nothing, and goes to live in two rooms in the Lettered Quarter, and writes letters for people who cannot, at Pounce's old rates, which annoys Pounce. He is sleeping again.*
+(Assert told_quire(ossel).)
+---
+EVENT fate_quire_dead when morning() and quireDrowned(ossel) and not told_quire(ossel)
+*Brother Ancel hangs a weight in Saint Evenhand's for Josiah Quire: lead, for a debt. It is the only one in the chapel nobody paid for.*
+(Assert told_quire(ossel).)
+---
+EVENT fate_sault_exposed when morning() and saultExposed(ossel) and not saultHoldsNote(ossel) and not told_sault(ossel)
+*Factor Sault keeps her pans and her ships and loses her chair on the Board, and is seen every evening on the Tidewall eating eels out of a paper cone, as cheerful as ever, and doing sums.*
+(Assert told_sault(ossel).)
+---
+EVENT fate_sault_warden when morning() and saultWarden(ossel) and saultHoldsNote(ossel) and not told_sault(ossel)
+*Factor Sault holds the War Note in a frame on the wall of her countinghouse, and never calls on it, and works the salt springs of Hethra by treaty with a king who finds her very amusing. The city owes her everything. She reminds it daily.*
+(Assert told_sault(ossel).)
+---
+EVENT fate_sault_foreclosed when morning() and foreclosed(ossel) and not saultHoldsNote(ossel) and not told_sault(ossel)
+*Factor Sault came up the Long Stair on the morning of the Settlement with nothing in her hands, and has not said a word about it since, to anyone. In the spring she pays, out of her own purse, for another course of stone along the Tidewall, a foot higher than the Moieties' and the Aenean ones under it, and has nothing cut on it at all.*
+(Assert told_sault(ossel).)
+---
+EVENT fate_sault_thwarted when morning() and not foreclosed(ossel) and not saultExposed(ossel) and not saultHoldsNote(ossel) and not told_sault(ossel)
+*Factor Sault's bid was never opened: at the Settlement there was nothing owing to bid for. She keeps her chair and her pans and her ships. One by one, over the winter, the coats she gave the Muster's men come back to her hiring hall, folded, and she has them hung on pegs along the wall, in rows, and does not give them out again.*
+(Assert told_sault(ossel).)
+---
+EVENT fate_comptroller_foreclosed when morning() and foreclosed(ossel) and not told_comptroller(ossel)
+*Under the sea the Comptroller has his eight thousand oaths, and the hole in his ledger is filled, to the last line, as he drew it. The Copyist says he has not been seen to write since.*
+(Assert told_comptroller(ossel).)
+---
+EVENT fate_comptroller_outbid when morning() and saultHoldsNote(ossel) and not told_comptroller(ossel)
+*Under the sea the Comptroller enters the War Note transferred to a woman of the Salt Moiety, in his own hand, which does not shake. The hole in the Room of Defaults is eleven hundred years wide and stays so. He has the Copyist read the entry back to him twice.*
+(Assert told_comptroller(ossel).)
+---
+EVENT fate_comptroller_discharged when morning() and (keptPromise(ossel) or released(ossel) or noteTorn(ossel)) and not told_comptroller(ossel)
+*Under the sea the Comptroller enters the War Note discharged and closes the ledger. The hole in the Room of Defaults is still there. The Copyist says he has taken to sitting in that room in the evenings, with the door open, which the Scruples find more frightening than anything he has done in eleven hundred years.*
+(Assert told_comptroller(ossel).)
+---
+// ── Endings ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING kept: The Kept Promise when morning() and keptPromise(ossel)
+*In the spring the old estates of the Moieties along the Ossel are surveyed into strips, and eight thousand soldiers and their families go upriver with ploughs bought on the city's credit, which is now bad, because the city has nothing; but the city kept its word, and the Balance under the sea is level, and the Scruples go back to writing down the small promises of fishwives. The Board meets in a Council House with boarded windows. On the twelfth of Haying there is no procession for the Kneeling. Instead, in the Withies, somebody's mother puts a recruiting bill in the fire, and everyone stands round and watches it burn.*
+---
+ENDING release: The Release when morning() and released(ossel)
+*The Muster saved the city twice. The second time it paid for the privilege with every penny the city had promised it, and the city knows it, and does not know what to do with the knowledge. The Board votes the Muster a medal. The Muster does not come to collect it. Instead, the veterans of Tessary go to work, on the pans and the boats and in the Lettered Quarter, owing nobody anything, and when the Board next wants a war it finds that nobody in the Withies will answer a drum, and has to think of something else.*
+---
+ENDING void: The Void Note when morning() and noteVoid(ossel)
+*The note is void and the Muster is home, and the city owes nothing to the Balance and its soldiers everything, as before; the Board will hear the question of the Settlement again in the spring, and this time the public bench will be full. Under the sea the Scruples have a new Comptroller who keeps a hole in the ledger the size of a city in plain sight, and on certain nights, far out past the bar, the sea at Tessary shows other stars. The fishermen have stopped being frightened of it. They say it is good for the eels.*
+---
+ENDING torn: The Broken Note when morning() and noteTorn(ossel)
+*The note is broken, and the Muster is home, and nobody in Tessary but you knows exactly how. The Scruples enter it as a default by an officer of the Balance, and say nothing more; the Board says nothing at all. In Lowtide the mudlarks say there is a new hollow man in the doorways of the bath-house, in a grey coat, who stands very still and does not come out, and who once, at the turn of the tide, held out a hand ruled like paper to a child, palm up, as if to show it was empty.*
+---
+ENDING warden: The Warden of the Settlement when morning() and saultHoldsNote(ossel) and saultWarden(ossel)
+*The called come home, and the Muster belongs to Factor Sault, who will never call it; the city's debt has become a debt to one woman, who can count, and does, out loud, at every meeting of the Board. The veterans go upriver to land that is theirs in all but law, under the Warden of the Settlement, who visits every autumn with seed-corn and a ledger. It is not justice. It is something people can live in, which in Tessary is often the best on offer.*
+---
+ENDING factor: The Factor's Tessary when morning() and saultHoldsNote(ossel) and not saultWarden(ossel)
+*The Muster belongs to Factor Sault. Within the week the Board, which has no army and no money and no more chairs than it has frightened councillors, gives her the Great Seal and the title of Warden of the City. Tessary is better run than it has been in a century. The soldiers are fed and paid and housed, and stand on the Tidewall in her coats, and nobody in the city is sure any more what they would do if they were told to do something terrible, and the soldiers least of all.*
+---
+ENDING foreclosure: Foreclosure when morning() and foreclosed(ossel)
+*Nothing happens, which is the worst of it. The called stay where they are. The Board says nothing; there is no money to say anything with. The rest of the Muster goes back to the boardwalks and the pans and waits for the next spring ebb, which does not come, because there is nothing left owing, only something forfeit. In the Withies they hang the boots from the eaves of the stilt-houses, pair by pair. And out past the bar, on more nights every month, the sea shows stars that are not Tessary's, very close, and once in the winter something comes up the Swatch on the flood and is found dead on the Pans in the morning, pale and many-jointed and the size of a calf, and not one book in the Lettered Quarter has a word for it; and the Scruples, who might have, have closed the black wall and do not answer.*

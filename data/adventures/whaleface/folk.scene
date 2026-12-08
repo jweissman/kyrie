@@ -1,0 +1,44 @@
+---
+cast: mererid (Mererid Hoyle)
+id: whaleface
+title: A Face for the Whale
+---
+PERSON olwen: Olwen Tarbolt, at mill_yard
+Role "the miller at Cullis Weir". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A tall woman in a floury apron stands in the mill door with her arms folded. The yard gate has a dent in its top rail.*
+OLWEN TARBOLT. You will be about the sluice. Everyone is. Nobody has asked about the mill.
+AGAIN:
+OLWEN. Well? It is still my sluice.
+FAREWELL:
+OLWEN. Mind the wheel. It does not mind you.
+---
+SCENE olw-sluice with olwen
+> [id olw_sluice] [once] Ask Olwen to open the sluice
+OLWEN. Lower the pool and my wheel stands dry three days. The whole valley eats from this mill.
+*She looks at the sky over your shoulder, and at once away, as at a fire.*
+OLWEN. I have heard about it. I have been told. A thing a mile long, hanging over the mere.
+*She grips her elbows.*
+OLWEN. If it were over the yard, I would not say no. I am not saying I would step out and look.
+(olwenWants) (learn olwen_known)
+> [id olw_why] [once] [when knows(party, olwen_known)] Ask Olwen why she does not go out of the yard
+OLWEN. It is not a vow. My father said the world comes to the mill, and it does. I never needed to go.
+*She looks at the dent in the gate.*
+OLWEN. Say I go out to see it, and it is grand. Then I have wasted thirty years being sensible. If it is not grand, I have wasted the walk.
+*She does not smile.*
+OLWEN. I do not like how those two come out.
+(learn olwen_why)
+---
+SITUATION olw-see
+> [id olw_see] [if towing] [if olwenWants] [if sluice is down] [when at(olwen, site)] Bring the whale over the mill yard, so that Olwen can look up without leaving it
+*The boats ease the line over the weir-pool, and the whale comes with it, level, silent, until its belly is a roof over the yard. Olwen Tarbolt stands in her own gate. She puts her head back. She does not say anything for so long that the wheel seems to stop. Then she unfolds her arms, and walks, as quickly as she has ever walked, not out of the yard but to the sluice-windlass, and turns it with both hands, crying, and does not once look away.*
+(10 minutes) (olwenSaw) (sluice is raised)
+---
+EVENT smash_costs once when state(sluice, raised) and not olwenSaw(party)
+*The sluice goes up with a bang and the run below it boils for a minute. Across the weir-pool something moves in the face of the whale, and it flinches. From the mill door, without turning her head, Olwen says,*
+OLWEN. That was a chain I had since I was nine.
+(olwenCrossed) (sag +1)
+---
+SCENE seat-reflection with mererid
+> [id seat_reflection] [once] [if you know mererid_secret] Ask Mererid what the whale teaches a king
+MERERID. A face held is a face lost. Tell Dun Rì that what is taken must be walked home in the dark, at the pace of an oar.
+(learn seat_witness)

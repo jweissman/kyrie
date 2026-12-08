@@ -1,0 +1,25 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+// ── The Truce ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// A siege-tower lying on its side in the middle of Halt, with a door cut in its floor and benches nailed to its walls:
+// the alehouse, where they drink a mead whose honey the Runners trade for at the pass.
+SITUATION truce-scene at truce
+[id truce_scene] *An alehouse inside a siege-tower lying on its side, its floors become walls, lit by ox-fat lamps, with a barrel of mead on a trestle and a little old skald in a blue coat glaring at nothing in the far corner. Benches have been nailed to what used to be the floor of the second storey. There is no fire. Dead men and women sit on the benches with horn cups, talking low. The skald has three empty cups in front of him and a full one in his hand.*
+[id truce_singing] [when songMade(wystan) and spoke(song_end_told) and not theHour()] [as sign] *Somebody at the far end is humming the new song. Somebody else joins in, and gets the words wrong, and is corrected by half the room.*
+---
+PERSON wystan: Wystan Hollins, at truce
+Role "the skald of Evenhall". Ancestry human. Calling bard. Level 6. Peaceable. Pronouns he. Manner acerbic.
+Likeness "skald".
+*The little old man in the blue coat looks up at you, and at your breath, and curls his lip.*
+WYSTAN (he says). Oh, marvellous. A breather. Come to ask the skald for a song? Everybody wants a song. A song for the peace, Wystan. Something cheerful, Wystan.
+*He drinks.*
+WYSTAN. Eight hundred years I've made the Tally-songs of Evenhall. Every champion, every rout, every great death, I made it rhyme. I am the best there has ever been at what I do.
+*He bangs the cup down.*
+WYSTAN. And what I do is killing.
+AGAIN:
+*Wystan Hollins looks up, sees who it is, and drinks.*
+---
+SITUATION truce-elegy at truce
+[when elegyMade(wystan) and beforeTesting()] [as sign] *In the corner Wystan Hollins is teaching three men of Even a song, beating time on the bench with his cup. It is in the old Tally-metre, and every verse ends with a name: Halvard. Halvard. The men's faces as they sing it are like the faces of men sharpening something.*

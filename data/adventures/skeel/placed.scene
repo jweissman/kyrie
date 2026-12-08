@@ -1,0 +1,6 @@
+---
+id: skeel
+title: Fair Weather
+---
+EVENT word_old when courtDone(reach) and not stale(word)
+(Assert stale(word).)

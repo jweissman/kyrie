@@ -1,0 +1,72 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+description: Dryquay, a harbour with no sea, and a sand-ship that sails at two to carry a dead woman's ashes two days out across the Ebb to the Silver, with the song.
+---
+// How the Mary stands, by where she is: a thing on each way that leaves her, shut except where she lies.
+THING quay_ladder_t: the long ladder, on quay_ladder
+DOWN. The ladder runs down the quay wall, eighty feet of iron rungs, to the sand and the Mary's deck.
+UP (blocking). The long ladder is hauled up.
+---
+THING plank_t: the gangplank, on plank
+STOWED (blocking). The gangplank is lashed to the rail.
+LAID. A gangplank is laid from the Mary's rail across to the Magnanimous's tilted deck.
+---
+THING dune_ladder_t: the lee ladder, on dune_ladder
+STOWED (blocking). The lee ladder is rolled at the rail.
+DROPPED. The lee ladder hangs down into the dune bowl.
+---
+THING silver_ladder_t: the rope ladder, on silver_ladder
+STOWED (blocking). The rope ladder is rolled at the rail.
+DROPPED. A ladder hangs over the side to the Silver.
+---
+// ── Dryquay ───────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+[id road_scene] *The road comes in over a rise of white sand, and stops. Ahead the ground ends in a wall, and beyond the wall there is no ground at all, only light.*
+[id road_wind] *A warm wind blows steadily out across the Ebb, with a smell of hot salt.*
+---
+SITUATION quay-scene at quay
+[id quay_scene] [when leg() == 0] *The quay is Aenean work, a wall of black blocks eighty feet high with iron mooring rings as big as cartwheels, a hundred and forty of them, all rusted shut. Under it the Ebb begins. A long ladder goes down to a sand-ship waiting on her runners.*
+[id quay_gone] [when leg() >= 1] *The Mary is gone. The long ladder is hauled up, and her two runner-tracks go out over the sand toward the horizon, side by side, and are lost in the glare.*
+---
+SITUATION step-scene at step
+*A stone step above the harbour steps, worn into a dip in the middle. Gulls that have never seen the sea sit along the wall of the Beached Anchor.*
+---
+SITUATION taproom-scene at taproom
+*A long low room hung with ships' lanterns, all of them hung upside down. A bell with no clapper stands on the bar. There is a stool by the window that nobody sits on.*
+---
+SITUATION loft-scene at loft
+*A sail-loft under the quay's lip, forty feet of floor chalked with sail-patterns and hung with canvas. The light through the high window is the colour of a lamp in water.*
+---
+// ── The Mary ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION deck-moored at deck
+[id deck_moored] [when leg() == 0] *The Contrary Mary lies on her runners on the sand, low and long, with one tall mast and a loft-sail furled over her bow. She has been patched with every colour of canvas. A goat is tied at her foot.*
+[id deck_shallows] [when leg() == 1] *The Mary runs before the Steady across the hard pan, so fast that the sand streams like water under the runners. The quay is already a line, then a thread. The sky comes all the way down.*
+[id deck_hulk] [when leg() == 2] *The Mary lies in the lee of the Magnanimous, which fills half the sky. The Steady has dropped. Under the iron ribs a lamp is lit.*
+[id deck_chorus] [if from 7 o'clock] [when leg() == 3 and hour(clock) < 18] *The dunes of the Chorus go on in long ranks like a swell, pale gold on the sunward side and blue on the other. The Mary runs the troughs between them, and the sand hisses under her runners.*
+[id deck_singing] [when leg() == 3 and (hour(clock) >= 18 or hour(clock) < 7)] *The Mary lies at anchor in a bowl of dune, with the wind gone. The slopes ring faintly above her, one note, then another under it, like a wet finger round a glass.*
+[id deck_silver] [when leg() == 4] *The Mary rides on the sky. There is no horizon. The Silver goes out flat on every side, a skin of brine over white salt, and the sky lies in it so exactly that the mast has a mast beneath it, pointing down.*
+---
+SITUATION galley-scene at galley
+*A galley the size of a wardrobe, a stove, and nine hooks with nine pots. Every pot has a different dent.*
+---
+SITUATION masthead-scene at masthead
+[id masthead_scene] [when leg() == 0] *From the masthead Dryquay is a white wall with a ragged top and, beyond it, the road you came by. The other way, nothing, to the edge of the world.*
+[id masthead_out] [when leg() >= 1] *The masthead sways in great slow arcs. All round you the Ebb lies out as flat as a table, and the Mary's shadow runs along it like a dog.*
+---
+// ── The Magnanimous ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION hulk-deck-scene at hulk_deck
+*The Magnanimous lies on her side in the sand, three hundred feet of iron rib with her deck for a hillside. Washing lines run from the rails. A stovepipe comes out of a hatch and smokes.*
+---
+SITUATION hulk-hold-scene at hulk_hold
+*The hold is a long cave of curved iron, lit by a hundred jars with a wick in each. Shelves along the ribs hold what the Ebb gives up: spoons, hinges, a harp frame, teeth. A stove glows in the middle of the floor.*
+---
+SITUATION bilge-scene at bilge
+*A low place under the third rib where the iron meets the sand. It smells of tar and cold water.*
+---
+// ── The Chorus ────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION crest-scene at crest
+*The crest of a dune, with the whole bowl below you and the Mary small at the bottom of it with one lamp lit. The sand under your feet is humming.*
+---
+SITUATION pan-scene at pan
+*You stand on the Silver. Under your boots is a hand's depth of warm brine and under that white salt. In every direction there is only you and the sky, and the sky is under you as well.*

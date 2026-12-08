@@ -1,16 +1,5 @@
 Module skeel "Fair Weather" {
   Relation sklDangerSettled(group). Relation sklRiHelped(group).
-
-  Person skl_counting_leader "Jory Bracken" nowhere {
-    Role "a salvage captain collecting bodies and ship’s stores for the Ash". Ancestry human. Calling thief. Level 4.
-    Temperament seizing. Uses go, assail. Plans 5 steps.
-    Warns "Jory Bracken wears the black seal of a ship-breaker. He has brought four assessors and two Cawse hounds to claim the survivors.".
-  }
-  Person skl_counting_party "the four quay assessors" nowhere {
-    Role "quay assessors who turn the wreckers’ dead into a recoverable list". Ancestry human. Calling warrior. Level 2. Numbers 4.
-    Temperament wary. Uses go, assail. Plans 4 steps.
-    Warns "Four assessors carry cudgels and a slate; two Cawse hounds strain at the leads.".
-  }
   Initially Assert serves(skl_counting_party, skl_counting_leader).
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at coast_road {
@@ -41,9 +30,4 @@ Module skeel "Fair Weather" {
     On success { Spend pilchard_pie from actor. Assert sklDangerSettled(actor). Retract at(skl_counting_party, coast_road). Retract at(skl_counting_leader, coast_road). }
     Result "The hounds break from their leads for the fish. The assessors follow them into the soft flats, leaving the wreckers a path to the church.".
   }
-  Topic skl_ri_help with jago "Ask Mother Jago for a meal for the Rì’s shore hands" when befell(company_sworn_ri) and not sklRiHelped(actor) once {
-    Says "Mother Jago wraps a star-gazy pie in sailcloth. “For the hands who keep the wreckers’ names out of the Ash’s book. Take it before the hounds smell the fish.”".
-    On discuss { Assert sklRiHelped(actor). Give pilchard_pie to actor. }
-  }
-
 }

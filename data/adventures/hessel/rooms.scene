@@ -1,0 +1,338 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+// ── Mr Twiss ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// The Master of the Ceremonies: sixty, beautifully dressed, absurd, sincere, and the most powerful person in Hessel.
+// He has given his life to making a town's manners into an art, and he thinks of the Rules of the Rooms the way a
+// priest thinks of the creed: not true because written, but written because true.
+PERSON twiss: Mr Septimus Twiss, at twiss_parlour
+Role "the Master of the Ceremonies, in dove-grey silk and a white wig". Ancestry human. Peaceable.
+Pronouns he. Manner proud.
+*Mr Twiss rises, bows (it is a very good bow, made of several smaller bows, like a fan opening), and looks at your boots.*
+MR. You are new to Hessel. Welcome. Everyone is new to Hessel once. Most people remain so.
+AGAIN:
+*Mr Twiss inclines his head exactly as far as you deserve, which is a little further than last time.*
+---
+EVENT twiss_home when hour(clock) >= 10 and hour(clock) < 18 and not at(twiss, twiss_parlour)
+(twiss to twiss_parlour)
+---
+EVENT twiss_rooms when hour(clock) >= 18 and not at(twiss, ballroom) and not at(twiss, vestibule)
+(twiss to vestibule)
+---
+EVENT twiss_to_floor when evening() and at(twiss, vestibule) and not twissFrantic(twiss)
+(twiss to ballroom)
+---
+EVENT twiss_bed when hour(clock) < 10 and not at(twiss, twiss_parlour)
+(twiss to twiss_parlour)
+---
+// Mrs Cherrett's people come in with her once the bar is lifted; the company, if it is not of her household, may
+// subscribe like anyone.
+EVENT household_in when legs(party) and householdAdmitted(cherrett) and not admitted(party) and not twissOffended(party)
+(admitted)
+---
+EVENT household_out when legs(party) and admitted(party) and householdBarred(cherrett) and not householdAdmitted(cherrett)
+(no longer admitted)
+---
+EVENT bar_lifted when householdAdmitted(cherrett) and householdBarred(cherrett)
+(Retract householdBarred(cherrett).)
+---
+// ── The footman ───────────────────────────────────────────────────────────────────────────────────────────────────
+// Who can be bought; and the price of being bought is Mr Twiss finding out, at his own Ball, in front of everybody.
+PERSON fitch: Pocklington, at vestibule
+Role "the Rooms' footman, in blue, who has stood at that door for eleven Seasons and seen everything twice".
+Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*The footman looks over your head at a point on the far wall.*
+---
+// ── Signor Brocca's evening ───────────────────────────────────────────────────────────────────────────────────────
+// On the second evening the Rooms' first violin is drunk at the Two Poles, where he goes to be with people who do not
+// know he plays. Without him there is no band; with no band there is no assembly; Mr Twiss has never once in twenty
+// years opened the Rooms to silence.
+PERSON brocca: Signor Brocca, at limbo
+Role "a little man in a velvet coat, with a violin case, weeping into a pot of porter" when not broccaSober(brocca).
+Role "the Rooms' first violin, damp and upright" when broccaSober(brocca). Ancestry human. Peaceable.
+Pronouns he. Manner cheerful.
+*The little man in the velvet coat looks up at you with swimming eyes.*
+SIGNOR (he says). You are kind. Everybody here is kind. Nobody here knows who I am. Is it not wonderful?
+---
+EVENT brocca_drinks when secondDay() and hour(clock) >= 17 and hour(clock) < 21 and not at(brocca, two_poles) and not broccaSober(brocca) and not broccaDone(brocca) and not following(brocca, party) and not travelsWith(brocca, party)
+(brocca to two_poles)
+---
+EVENT twiss_waits when secondDay() and hour(clock) >= 19 and hour(clock) < 21 and not broccaDone(brocca) and not twissFrantic(twiss)
+(Assert twissFrantic(twiss).) (twiss to vestibule)
+---
+EVENT brocca_goes_home when broccaDone(brocca) and at(brocca, vestibule) and hour(clock) >= 23
+(brocca to limbo)
+---
+SCENE twiss-name-household with twiss
+> [id twiss_name_household] [once] [if twissOwes] [when householdBarred(cherrett)] "Name it: Mrs Cherrett and her household, admitted to the Rooms"
+*Mr Twiss's eyebrows go up, and come down again.*
+MR. The household of Mrs Cherrett. Without regret expressed.
+*He looks into the ballroom, where Brocca is playing like a man redeemed.*
+SIGNOR (CONT'D). Very well. A debt is a debt. Mrs Cherrett and her household are welcome. Tell her I shall expect her not to laugh.
+(no longer twissOwes) (Assert householdAdmitted(cherrett).)
+> [id twiss_name_self_stranger] [once] [if twissOwes] [unless admitted] [unless legs] "Name it: a ticket of the Rooms for yourself"
+MR (says Mr Twiss) (and gives you a ticket of the Rooms from his own pocket). Done. You are one of us. Do try.
+(no longer twissOwes) (admitted)
+---
+// ── Mrs Scrope ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Whatever she is told at the Pump Room in the morning is all over Hessel by dinner, at three, with its teller's
+// name. She is not malicious. She is a widow with nothing to do, and the truth, in Hessel, is the only thing that is
+// free.
+PERSON scrope: Mrs Tabitha Scrope, at pump_room
+Role "a small bright widow in lavender, with a glass of the waters she never drinks". Ancestry human.
+Peaceable. Pronouns she. Manner cheerful.
+*The little widow in lavender turns to you with the whole of her face, as a sunflower turns. 'You're new,' she says. 'How delightful. Sit by me. Tell me everything. I never repeat anything, except to my particular friends.'*
+AGAIN:
+*Mrs Scrope pats the seat beside her.*
+---
+EVENT scrope_pump when hour(clock) >= 8 and hour(clock) < 12 and not at(scrope, pump_room)
+(scrope to pump_room)
+---
+EVENT scrope_cards when hour(clock) >= 19 and hour(clock) < 23 and not at(scrope, card_room)
+(scrope to card_room)
+---
+EVENT scrope_home when (hour(clock) >= 12 and hour(clock) < 19 or hour(clock) >= 23 or hour(clock) < 8) and not at(scrope, kings_bath)
+(scrope to kings_bath)
+---
+EVENT rumour_goes_round when toldScrope(?r) and not public(?r) and hour(clock) == 15
+(Assert public(?r).)
+---
+EVENT rumour_goes_round_late when toldScrope(?r) and not public(?r) and hour(clock) >= 15 and hour(clock) < 16
+(Assert public(?r).)
+---
+SCENE scrope-rupert with scrope
+> [id scrope_rupert] [once] [if you know rupert_married] [when not toldScrope(rumour_rupert) and not bannsDone(ebbas)] Tell Mrs Scrope that Rupert Wenlock is secretly married, with a baby
+*Mrs Scrope's eyes become perfectly round. 'Married!' she breathes. 'And the banns read twice! And the Cherrett girl!' She puts down her glass. 'I shall tell no one,' she says, and is already looking round the room for someone to tell.*
+(Assert toldScrope(rumour_rupert).)
+> [id scrope_kit] [once] [if you know ismay_loves_kit] [when not toldScrope(rumour_kit)] Tell Mrs Scrope that Ismay Cherrett is in love with a chairman
+*'A chairman!' Mrs Scrope claps her little gloved hands together without a sound. 'Oh, but that's beautiful. That's a ballad. Which one? The young one who reads? Oh, I knew it, I knew it from the way he holds the poles.' She is already half out of her chair.*
+(Assert toldScrope(rumour_kit).)
+> [id scrope_drops] [once] [if you know drops_doubled] [when not toldScrope(rumour_drops)] Tell Mrs Scrope that Dr Hartopp has doubled Mrs Cherrett's drops since she put him in her will
+*Mrs Scrope goes quite still.*
+MRS. Hartopp. He attends me. He attends my sister.
+*She looks at her glass of the waters as if something might be in it.*
+MRS (she says). I shall mention it, (beat) to my particular friends.
+*She has eleven.*
+(Assert toldScrope(rumour_drops).)
+> [id scrope_nan] [once] [if you know nan_is_lady] [when not toldScrope(rumour_nan)] Tell Mrs Scrope that Lady Carth is alive, and washing linen in the Old Town
+*For once in her life Mrs Scrope cannot speak. Then she says, 'Lady Carth. Lady Carth,' and stands up, and sits down, and stands up again, and goes out of the Pump Room without her shawl.*
+(Assert toldScrope(rumour_nan).)
+> [id scrope_window] [once] [if you know rob_loves_window] [when not toldScrope(rumour_window)] Tell Mrs Scrope that Rob Cherrett is in love with a face at the window of Carth House
+*'The Carth girl!' says Mrs Scrope. 'Nobody has seen the Carth girl in nine years! They say she is consumptive. They say she is mad. They say Sir Gervase keeps her in the dark.' She sighs, happily. 'And a poet. How perfectly dreadful.'*
+(Assert toldScrope(rumour_window).)
+> [id scrope_ruin] [once] [if legs] [when not toldScrope(rumour_ruin)] Tell Mrs Scrope, in confidence, that the Cherrett money is all in canal shares, and the canals are failing
+*It is not true. Mrs Scrope does not know that; neither, you suspect, would she much mind.*
+MRS (with a beautiful look of sorrow). Canals. Oh, the poor things. And the Wenlocks so very particular about money.
+*She pats your hand.*
+MRS. You were right to tell me. Who else would you tell?
+(Assert toldScrope(rumour_ruin).) (liedPublicly)
+> [id scrope_news] [when not dark() and quietTown()] Ask Mrs Scrope what the news is
+*'Oh, the news,' says Mrs Scrope, and tells you about a colonel's gout, a bishop's niece, a pair of twins in the King's Bath who are not, after all, the same person, and a bonnet. Then she leans close. 'And they're saying the Cherrett girl's banns are as good as read, and the Wenlocks will have the canal money by Monday, and Dr Hartopp has his eye on the companion, or the granddaughter, depending who you ask.' She sips water she does not swallow.*
+> [id scrope_ottery] [once] [when firstDay() and not otteryDecided(ottery)] Ask Mrs Scrope about the Hospital of the Waters
+*'Oh, poor Dr Ottery.' Mrs Scrope is delighted. 'Turned off by the governors, for telling Mrs Cherrett she was dying, in the Pump Room, in front of everybody. And now the College at Orm has summoned him for tomorrow noon, and he has to walk it, over the down, at first light, with nobody to speak for him. Nobody will, of course. He calls the governors fools.' She sips. 'Which they are.'*
+> [id scrope_news_after] [when not dark() and not quietTown()] Ask Mrs Scrope what the news is
+*'The news!' Mrs Scrope can hardly sit still. 'My dear, there's never been a Season like it. The Cherrett banns are off, and everybody has a different reason, and every one of them is true.' She lowers her voice. 'And they say the Cherretts' stranger is at the bottom of it all. I said, nonsense. I said, a stranger can't do anything in Hessel. Can they?' She looks at you with enormous interest.*
+---
+// ── What the rumours do ───────────────────────────────────────────────────────────────────────────────────────────
+// Rupert's marriage, public: the banns are stopped in fury, the Wenlocks leave the Rooms, Rupert goes to his wife.
+EVENT rupert_scandal when public(rumour_rupert) and not bannsWithdrawn(ebbas) and not bannsDone(ebbas)
+(Assert bannsWithdrawn(ebbas).) (Assert scandal(wenlock).) (Retract wenlockSponsor(wenlock).)
+---
+// Ismay's love, public: Mrs Cherrett hears it from the town before she hears it from Ismay, and turns the chairman
+// off for presumption.
+EVENT kit_scandal when public(rumour_kit) and not kitDismissed(kit) and not cherrettBlessesKit(cherrett)
+(Assert kitDismissed(kit).) (Assert cherrettHumiliated(cherrett).)
+---
+// The drops, public: Hartopp's practice cools, and he courts nobody.
+EVENT drops_scandal when public(rumour_drops) and not hartoppCooled(hartopp)
+(Assert hartoppCooled(hartopp).)
+---
+// Lady Carth, public: the town goes down to stare, and she goes away.
+EVENT nan_scandal when public(rumour_nan) and not nanFled(nan) and not carthReunited(carth)
+(Assert nanFled(nan).) (nan to limbo)
+---
+// The window, public: the shutters are nailed.
+EVENT window_scandal when public(rumour_window) and not windowNailed(carth) and not celiaOut(celia)
+(Assert windowNailed(carth).) (drawing_window is nailed)
+---
+// The canals, public: the Wenlocks withdraw; Hartopp cools; and Mrs Cherrett learns who said it.
+EVENT ruin_scandal when public(rumour_ruin) and not bannsDone(ebbas)
+(Assert bannsWithdrawn(ebbas).) (Assert hartoppCooled(hartopp).) (Assert cherrettBetrayed(cherrett).) (Retract wenlockSponsor(wenlock).)
+---
+EVENT betrayed_dismissed when cherrettBetrayed(cherrett) and legs(party) and not gone(cherrett)
+*A note comes from the Circus, in Mrs Cherrett's enormous hand: You told the town I was ruined. I am not. You are dismissed. A. C. Underneath, in a smaller hand: She cried. M. G.*
+(no longer legs) (legsLost) (Set mopsaRegard(mopsa) to 0.)
+---
+// ── The Wenlocks ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON lady_wenlock: Lady Wenlock, at wenlock_room
+Role "a long thin lady in black with a face like a closed umbrella" when not grandmother(lady_wenlock).
+Role "a long thin lady in black, with a blue ribbon in her cap that goes with nothing" when grandmother(lady_wenlock).
+Ancestry human. Peaceable. Pronouns she. Manner proud.
+*Lady Wenlock looks at you through a glass on a stick, as if you were very small and a long way off.*
+LADY. Yes?
+AGAIN:
+*Lady Wenlock raises her glass.*
+---
+EVENT wenlock_pump when pumpHour() and not at(lady_wenlock, pump_room) and not wenlockGone(wenlock)
+(lady_wenlock to pump_room)
+---
+EVENT wenlock_home when (hour(clock) >= 10 and hour(clock) < 19 or hour(clock) >= 23 or hour(clock) < 8) and not at(lady_wenlock, wenlock_room) and not wenlockGone(wenlock) and not atBall(lady_wenlock)
+(lady_wenlock to wenlock_room)
+---
+EVENT wenlock_cards when evening() and not at(lady_wenlock, card_room) and not wenlockGone(wenlock) and not scandal(wenlock) and not atBall(lady_wenlock)
+(lady_wenlock to card_room)
+---
+SCENE wenlock-match with lady_wenlock
+> [id wenlock_match] [once] [when not bannsWithdrawn(ebbas)] Ask Lady Wenlock about the match
+LADY (CONT'D). The match.
+*Lady Wenlock lowers her glass.*
+LADY. My son has a name that has been in the Book of the Peerage since there was a book, and an income that would not keep a curate in boots. Mrs Cherrett has forty thousand pounds and a voice that would carry across a canal.
+*She raises the glass again.*
+LADY. It is a perfectly ordinary arrangement. They are made every Season in this town by people who smell less strongly of trade. I do not have to like it. I have only to attend it.
+> [id wenlock_sponsor] [once] [if legs] [when householdBarred(cherrett) and not bannsWithdrawn(ebbas) and not wenlockSponsor(wenlock)] Ask Lady Wenlock to speak to Mr Twiss for the Cherretts, since their granddaughter is to be her son's wife
+*Lady Wenlock considers the request, and you, and the window.*
+LADY. It would be awkward, (beat) to have my son married on Monday morning to a girl who was not admitted to the Ball on Monday night. People would ask why.
+*She sighs.*
+LADY. Very well. I shall write to Mr Twiss. He will do it for me.
+*The glass goes up.*
+LADY. You understand that I now expect the banns to be read on Sunday without the smallest hitch.
+(Assert wenlockSponsor(wenlock).) (Assert householdAdmitted(cherrett).)
+---
+// A sponsor withdrawn takes the household out again, unless Twiss has been won another way.
+EVENT sponsor_withdrawn when householdAdmitted(cherrett) and sponsorOnly(cherrett) and not wenlockSponsor(wenlock) and scandal(wenlock)
+(Retract householdAdmitted(cherrett).) (Assert householdBarred(cherrett).) (Retract sponsorOnly(cherrett).)
+---
+EVENT sponsor_only when wenlockSponsor(wenlock) and householdAdmitted(cherrett) and twissFavour(twiss) < 2 and not sponsorOnly(cherrett) and not twissWon(cherrett)
+(Assert sponsorOnly(cherrett).)
+---
+EVENT twiss_won when twissFavour(twiss) >= 2 and not twissWon(cherrett)
+(Assert twissWon(cherrett).) (Retract sponsorOnly(cherrett).)
+---
+PERSON rupert: the Honourable Rupert Wenlock, at wenlock_room
+Role "a pleasant, anxious man of thirty with a beetle in a pill-box". Ancestry human. Peaceable. Pronouns he.
+Manner compassionate.
+*The pleasant anxious man shakes your hand as if it were a great relief to him that you have one. 'How do you do. Rupert Wenlock. Are you interested in beetles? Nobody is. I don't blame them.'*
+AGAIN:
+*Rupert Wenlock smiles at you, and looks at the door.*
+---
+EVENT rupert_morning when hour(clock) >= 8 and hour(clock) < 12 and not at(rupert, wenlock_room) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party)
+(rupert to wenlock_room)
+---
+EVENT rupert_noon when hour(clock) >= 12 and hour(clock) < 14 and not at(rupert, hetty_shop) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party)
+(rupert to hetty_shop)
+---
+EVENT rupert_afternoon when hour(clock) >= 14 and hour(clock) < 19 and not at(rupert, kings_bath) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party)
+(rupert to kings_bath)
+---
+EVENT rupert_evening when evening() and not secondDay() and not at(rupert, card_room) and not rupertAway(rupert) and not atBall(rupert) and not following(rupert, party) and not travelsWith(rupert, party)
+(rupert to card_room)
+---
+EVENT rupert_drinks when evening() and secondDay() and not at(rupert, two_poles) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party)
+(rupert to two_poles)
+---
+EVENT rupert_night when (hour(clock) >= 23 or hour(clock) < 8) and not at(rupert, wenlock_room) and not rupertAway(rupert) and not following(rupert, party) and not travelsWith(rupert, party)
+(rupert to wenlock_room)
+---
+SCENE rupert-banns with rupert
+> [id rupert_banns] [once] [unless you know rupert_married] Ask Rupert about the banns
+*Rupert goes pink, and then rather white, and looks at his pill-box. 'The banns,' he says. 'Yes. Twice. Sunday is the third. Miss Cherrett is a very fine young woman. Very fine. Very good with figures.' He opens the pill-box and looks at the beetle inside as if it might help. It does not. 'Excuse me,' he says, 'I think I hear my mother,' though she is sitting beside him.*
+> [id rupert_confronted] [once] [if you know rupert_married] [when not rupertConfessed(rupert)] Tell Rupert that you know about Hetty and the baby
+*Rupert sits down very suddenly, on nothing in particular. 'Oh God,' he says. 'Oh God, who else knows?' He puts his face in his hands. 'I married her in Bristol. Two years ago. Her name is Hetty and she makes the best bonnets in Hessel and my son is called Jack and he has teeth now, four.' He looks up. 'And my mother has no money, none, and she's arranged it, and the banns were read before I could think, and every Sunday I go to church and think, now I'll stand up, now, and I don't. I sit there. What do I do?'*
+(Assert rupertConfessed(rupert).)
+> [id rupert_brave] [once] [when rupertConfessed(rupert) and not rupertBrave(rupert) and not bannsWithdrawn(ebbas)] Tell Rupert you will go with him to his mother, and stand beside him while he tells her
+*'You'd come?' Rupert looks at you as if you had offered to go down a well for him. 'Into the room? While I say it?' He shuts the pill-box. 'Hetty must come. And Jack. Mother must see Jack. Nobody could see Jack and stay angry; he has a face like a pudding.' He stands up. 'I'll tell Hetty. You'll fetch her? Tomorrow, or today, in the afternoon, when mother's at home. Oh God. Yes.'*
+(Assert rupertBrave(rupert).)
+---
+// ── Dr Hartopp ────────────────────────────────────────────────────────────────────────────────────────────────────
+// He attends Mrs Cherrett's heart and Celia Carth's lungs. He keeps the first asleep and the second indoors, and is
+// paid for both. He means to marry Ismay if the Wenlocks can be got rid of, and to be remembered in a will if they
+// cannot. He is charming, and what he has done he has done by small steps, each of which he could explain.
+PERSON hartopp: Dr Ambrose Hartopp, at hartopp_room
+Role "a handsome physician in plum-coloured cloth, smelling of cloves" when not hartoppRuined(hartopp).
+Role "Dr Hartopp, packing" when hartoppRuined(hartopp). Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*The handsome physician takes your hand and, without seeming to, your pulse. 'A stranger to our waters,' he says warmly. 'You must let me prescribe for you. Everyone needs something.'*
+AGAIN:
+*Dr Hartopp smiles with all his teeth.*
+---
+EVENT hartopp_consults when hour(clock) >= 9 and hour(clock) < 17 and not at(hartopp, hartopp_room) and not hartoppRuined(hartopp)
+(hartopp to hartopp_room)
+---
+EVENT hartopp_rounds when hour(clock) >= 17 and hour(clock) < 19 and not at(hartopp, circus) and not hartoppRuined(hartopp)
+(hartopp to circus)
+---
+EVENT hartopp_rooms when evening() and not at(hartopp, card_room) and not hartoppRuined(hartopp) and not hartoppBarred(hartopp) and not atBall(hartopp)
+(hartopp to card_room)
+---
+EVENT hartopp_night when (hour(clock) >= 23 or hour(clock) < 9) and not at(hartopp, hartopp_room) and not hartoppRuined(hartopp)
+(hartopp to hartopp_room)
+---
+EVENT hartopp_ruined when (hartoppDismissed(hartopp) and (hartoppCooled(hartopp) or hartoppBarred(hartopp) or hartoppWalked(hartopp))) and not hartoppRuined(hartopp)
+(Assert hartoppRuined(hartopp).)
+---
+// Dismissed by Mrs Cherrett once someone she loves has asked her to stop.
+EVENT hartopp_dismissed when stoppedBy(cherrett, ?who) and not hartoppDismissed(hartopp)
+(Assert hartoppDismissed(hartopp).)
+---
+SCENE hartopp-cherrett with hartopp
+> [id hartopp_cherrett] [once] [when not gone(cherrett)] Ask Dr Hartopp how Mrs Cherrett does
+DR (says Dr Hartopp) (with real tenderness). Mending. Mending beautifully. The heart is a pump, you know, like the one in the Pump Room, and the waters are its oil. A little rest, a little sleep. I see that she sleeps.
+*He smiles.*
+DR. A wonderful woman. A heart of oak, and of gold, and of, well. A failing heart, between ourselves. But she must not be told so. It is the first rule of medicine: never take away hope. Hope is the best physic in the world, and the cheapest; I never charge for it.
+> [id hartopp_carth] [once] Ask Dr Hartopp about the Carths
+DR (CONT'D). Sir Gervase.
+*Dr Hartopp lowers his voice.*
+DR. A tragic house. I attend Miss Carth, poor child: a weakness of the lungs from infancy. The least draught, the least change of air, and I would not answer for her. I have advised that she be kept warm, very warm, and quiet, and indoors.
+*He spreads his hands.*
+DR. Sir Gervase has followed my advice to the letter for nine years. A most conscientious father.
+(learn hartopp_keeps_carth)
+> [id hartopp_bribe] [once] [if legs] [unless hartoppOffered] Ask Dr Hartopp what he wants of you
+*Dr Hartopp looks at you with frank appreciation.*
+DR (CONT'D). A sensible question. You have Mrs Cherrett's ear; she likes you; she says so.
+*He takes a little purse from his waistcoat and puts it on the desk between you.*
+DR. Ten. If, when she speaks of her granddaughter's future, should the Wenlock arrangement fail, as arrangements do, you were to speak of me, warmly. That is all. I ask nothing dishonest.
+*He smiles.*
+DR. I never have.
+(hartoppOffered)
+// Faced with the dose: he is not a monster, and he is very frightened, and he makes the best case for himself.
+> [id hartopp_faced] [once] [if you know drops_doubled] [unless hartoppFaced] [when not hartoppRuined(hartopp) and not gone(cherrett)] "Tell Dr Hartopp you know what he wrote at the apothecary's: forty, where it said twenty"
+*Dr Hartopp does not deny it. That is the first surprising thing. He sits down, and takes off his gloves finger by finger, and lays them on his knee.*
+DR. She has a heart like a wet paper bag, (beat) and three months, and she is in pain every night of them, and she has forty thousand pounds that will go to a boy who writes about lattices.
+*He looks up.*
+DR. Do you know what a physician has, in this town? Eleven brass plates in one street. A coat he must not be seen in twice. Patients who pay at Michaelmas, if they live to Michaelmas.
+*The gloves.*
+DR. I gave her quiet nights. I would have married her granddaughter, and been kind to her, and kept her books for her, which she likes.
+*He smiles, and it does not quite arrive.*
+DR. Hope is the cheapest physic. I never charge for it. I could not afford to.
+(hartoppFaced) (hartoppOffered)
+> [id hartopp_son] [once] [if hartoppFaced] [if you know hartopp_pumpers_son] [when not hartoppRuined(hartopp)] Tell Dr Hartopp the pumper says good morning
+*For a moment Dr Hartopp's face is a boy's, under a counter, washing glasses. Then it is a physician's again.*
+DR. Does he.
+*He stands, and goes to the window, which looks down Doctors' Walk to the Abbey Yard and the steam and, below it, the Old Town's roofs.*
+DR (he says) (to the glass). They carry you up. Nobody carries you down. You fall.
+*He does not turn round.*
+DR. Take the purse or leave it. I should take it, in your place. I always have.
+---
+SITUATION take-hartopp-purse
+> [id take_hartopp_purse] [if hartoppOffered] [unless hartoppPaid] [when at(hartopp, site)] Take Dr Hartopp's ten coin
+*The purse is warm from his waistcoat. 'Warmly,' says Dr Hartopp, and shows you to the door himself.*
+(1 minutes) (10 gold more) (hartoppPaid)
+---
+// ── The pumper ────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON pumper: the pumper, at pump_room
+Role "in a striped waistcoat, at the urn". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+Sells pump_bottle for 1 coin from 6.
+*The pumper fills a glass from the urn without being asked, and holds it out. 'Threepence. Good for what ails you. Everything ails you, in Hessel.'*
+---
+EVENT pumper_hours when hour(clock) >= 7 and hour(clock) < 18 and not at(pumper, pump_room)
+(pumper to pump_room)
+---
+EVENT pumper_home when (hour(clock) >= 18 or hour(clock) < 7) and not at(pumper, limbo)
+(pumper to limbo)
+---
+SCENE pumper-hartopp with pumper
+> [id pumper_hartopp] [once] Ask the pumper about Dr Hartopp
+*The pumper polishes a glass for some time. 'Ambrose,' he says. 'He had this urn before me. His father had it thirty years before that; Saint Ebba's pump, they called it then, and the old man in a waistcoat like this one, and the boy under the counter washing the glasses.' He sets the glass down. 'Went to Orm on the old man's savings, and came back with a plate for Doctors' Walk, and a coat the colour of a plum, and never once since has he drunk a glass of this water, nor said good morning to me.' He fills one, for nobody. 'Can't blame him. It's a long way up that hill, and he walked it.'*
+(learn hartopp_pumpers_son)
+> [id pumper_water] [once] Ask the pumper whether the waters really cure anything
+*The pumper considers the question with the seriousness of a man who has been asked it eleven thousand times. 'They come up out of the hill hot,' he says. 'Nobody knows why. They taste of iron. People drink them and feel better.' He polishes a glass. 'People who walk up the Parade every morning, and go to bed at eleven, and don't eat three dinners, feel better. I'm not a doctor. I'm a pump.'*
