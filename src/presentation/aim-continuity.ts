@@ -184,10 +184,9 @@ export class AimContinuity {
   // a light, or a demand met.
   private static first(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead },
     demand: ReturnType<typeof AimContinuity.demand>): { acts: Promoted[]; continuance: Continuance } | undefined {
-    const cands = at.cands.filter(c => !c.held);
+    const cands = at.cands.filter(c => !c.held), bed = at.s.down ? this.bed(campaign, screen, cands, true) : undefined;
     const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
       acting: this.acting(campaign, screen, at.lead, cands) });
-    const bed = at.s.down ? this.bed(campaign, screen, cands) : undefined;
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
     const map = at.across || this.across(campaign, screen, at.lead) ? MapEarned.here(campaign, cands) : undefined;
@@ -247,8 +246,11 @@ export class AimContinuity {
   }
   // The way toward a healer or a bed, for one of the company down (AimCare; see CompanyBed.way), else the first way
   // toward the town (as townward).
-  private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
-    return CompanyBed.way(campaign, screen, cands, AimCare.dying(campaign, screen)) ?? this.homeward(campaign, cands);
+  // aimed: an aim is followed, whose gold would lead back out of a town that has nothing for them (OR-8071): then not
+  // homeward for wounds unbound where no healer the purse holds is known; the care says so, and the gold rests.
+  private static bed(campaign: Campaign, screen: Screen, cands: Candidate[], aimed = false): Candidate | undefined {
+    return CompanyBed.way(campaign, screen, cands, AimCare.dying(campaign, screen))
+      ?? (aimed && AimCare.unpaid(campaign, screen) ? undefined : this.homeward(campaign, cands));
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead }):

@@ -62,16 +62,19 @@ describe('the gold with one of the company down', () => {
       expect(t.world.related('woundsBound')).toEqual([]);
     }
   });
-  it('leads to a bed where the binding did not come off, and never to a rest that might kill her', async () => {
+  // Where the binding did not come off and no healer the purse holds is known, the care says so plainly and the gold
+  // rests (OR-8071; the lead, 9 December): walked to a town that had nothing for her, the aim's gold had led out again,
+  // and the care back, round and round. Never to a rest that might kill her.
+  it('says no healer it can pay is known where the binding did not come off, and the gold rests', async () => {
     const t = await down();
     t.campaign.forced = 'fail';
     await t.play(t.gold[0]!.label);
     t.campaign.forced = undefined;
     t.look();
     expect(row(t, /Thea/)?.choice.name ?? '').not.toMatch(/Bind/);
-    expect(gold(t)).toEqual(['To the green']);
-    expect(t.glance.continuance).toMatchObject({ kind: 'gilded',
-      said: 'Thea is down, and nothing here mends them: carried to a healer, first.' });
+    expect(gold(t)).toEqual([]);
+    expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
+      said: 'Thea is down, and no healer you can pay is known.' });
   });
   it('leads to a healer there, whose dressing binds the wounds, so that she comes round', async () => {
     const t = await down({ herbwife: true, seed: 'shock0' });
@@ -119,6 +122,13 @@ describe('the gold with one of the company down', () => {
     await t.play('Talk to Branwen', 'Ask for a dressing');
     expect(thea(t).hp).toBeGreaterThan(0);
   });
+  // A healer known, but dearer than the purse: the same, never the walk to her door and back (OR-8071).
+  it('rests the gold where the only healer known is dearer than the purse holds', async () => {
+    const t = await failed(50);
+    expect(gold(t)).toEqual([]);
+    expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
+      said: 'Thea is down, and no healer you can pay is known.' });
+  });
   it('says the care, never that nothing bears on the aim, where no bed is known', async () => {
     const t = await down({ town: false });
     t.campaign.forced = 'fail';
@@ -127,7 +137,7 @@ describe('the gold with one of the company down', () => {
     t.look();
     expect(gold(t)).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
-      said: 'Thea is down, and no way to a bed or a healer is known from here.' });
+      said: 'Thea is down, and no healer you can pay is known.' });
   });
 });
 

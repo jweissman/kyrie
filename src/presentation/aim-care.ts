@@ -24,6 +24,13 @@ export class AimCare {
     return this.down(campaign, screen).some(d => !d.bound);
   }
   // bed: the way toward a bed from here (AimContinuity.bed), if one is known.
+  // Wounds unbound, and no healer the purse holds known anywhere (OR-8071: the lead, 9 December; the review's rule, "if
+  // none exists, it leads to the prerequisite or quietly stops"): the walk to town had gone round, the town having
+  // nothing for them and the aim's gold leading out again. Said plainly, the gold resting on the coin's own way here
+  // (work for it) or on nothing.
+  static unpaid(campaign: Campaign, screen: Pick<Screen, 'party'>): boolean {
+    return this.dying(campaign, screen) && CompanySenses.healers(campaign, CompanySenses.purse(campaign)).size === 0;
+  }
   static of(campaign: Campaign, screen: Screen, at: { cands: Candidate[]; bed?: Candidate }): Care | undefined {
     const down = this.down(campaign, screen);
     if (!down.length) { return undefined; }
@@ -39,6 +46,11 @@ export class AimCare {
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
     if (at.bed) {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
+    }
+    if (this.unpaid(campaign, screen)) {
+      const work = open.find(c => [c.command, c.for].some(x => /^work_/.test(x ?? '')));
+      return { ...work ? { step: work } : {},
+        said: `${who} ${is} down, and no healer you can pay is known${work ? ': work for the coin first' : ''}.` };
     }
     return { said: `${who} ${is} down, and no way to a bed or a healer is known from here.` };
   }

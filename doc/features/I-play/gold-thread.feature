@@ -186,10 +186,25 @@ Feature: Aims and the gold thread
     In: the gold with one of the company down
     Test: leads to a rest once the wounds are bound, where she comes round whatever the roll
 
-  Scenario: leads to a bed where the binding did not come off, and never to a rest that might kill her
+  Scenario: says no healer it can pay is known where the binding did not come off, and the gold rests
     Spec: test/small/gold-care.test.ts
     In: the gold with one of the company down
-    Test: leads to a bed where the binding did not come off, and never to a rest that might kill her
+    Test: says no healer it can pay is known where the binding did not come off, and the gold rests
+    Sources: OR-8071 (the lead's decision, 9 December: the care says plainly that no healer the company can pay is
+      known, and the gold rests, never a walk that returns); it had led to the town, where nothing helped her
+
+  Scenario: rests the gold where the only healer known is dearer than the purse holds
+    Spec: test/small/gold-care.test.ts
+    In: the gold with one of the company down
+    Test: rests the gold where the only healer known is dearer than the purse holds
+    Sources: OR-8071
+
+  Scenario: leads one down to the healer the purse holds, and there to the healer, never back to the aim first
+    Spec: test/small/gold-care.test.ts
+    In: the gold with one of the company down
+    Test: leads one down to the healer the purse holds, and there to the healer, never back to the aim first
+    Sources: the hole on s0 (order-1214, 8 December): at the shrine of Lugh the care had said no bed nor healer was
+      known beside its keeper and pallet, and the aim's gold and the care led back and forth four times
 
   Scenario: says the care, never that nothing bears on the aim, where no bed is known
     Spec: test/small/gold-care.test.ts
