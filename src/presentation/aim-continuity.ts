@@ -248,7 +248,7 @@ export class AimContinuity {
   // The way toward a healer or a bed, for one of the company down (AimCare; see CompanyBed.way), else the first way
   // toward the town (as townward).
   private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
-    return CompanyBed.way(campaign, screen, cands) ?? this.homeward(campaign, cands);
+    return CompanyBed.way(campaign, screen, cands, AimCare.dying(campaign, screen)) ?? this.homeward(campaign, cands);
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead }):

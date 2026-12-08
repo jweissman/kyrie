@@ -96,11 +96,31 @@ export class CompanySenses {
   }
   // Where someone offers healing (services.kyr's offers, serviceOf … healing), whose dressing binds the wounds of
   // whoever lies senseless (FieldResolver): where they stand.
-  static healers(campaign: Campaign): Set<string> {
-    const w = campaign.world, call = ModuleWriter.call;
+  // What the company holds, where the world keeps a purse.
+  static purse(campaign: Campaign): number | undefined {
+    const w = campaign.world;
+    return w.measures('quantity') ? w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'))
+      : undefined;
+  }
+  // purse: only those whose fee the company can pay, where the purse is weighed.
+  static healers(campaign: Campaign, purse?: number): Set<string> {
+    const w = campaign.world;
     if (!w.relates('offers') || !w.relates('serviceOf')) { return new Set(); }
-    return new Set(w.related('offers').filter(f => w.test(call('serviceOf', f.args[1]!, 'healing')))
+    return new Set(w.related('offers').filter(f => this.serves(campaign, f.args[1]!, ['healing'], purse))
       .flatMap(f => w.one('at', f.args[0]!) ?? []));
+  }
+  // Whether someone offers healing or a bed (services.kyr's healing, lodging) for what the purse holds, by who they
+  // are.
+  // bed: a bed counts, not healing alone.
+  static helps(campaign: Campaign, who: string, at: { purse?: number; bed: boolean }): boolean {
+    const w = campaign.world, kinds = at.bed ? ['healing', 'lodging'] : ['healing'];
+    return w.relates('offers') && w.relates('serviceOf') && w.related('offers')
+      .some(f => f.args[0] === who && this.serves(campaign, f.args[1]!, kinds, at.purse));
+  }
+  private static serves(campaign: Campaign, service: string, kinds: string[], purse?: number): boolean {
+    const w = campaign.world, call = ModuleWriter.call;
+    return kinds.some(kind => w.test(call('serviceOf', service, kind)))
+      && (purse === undefined || !w.measures('fee') || w.number(call('fee', service)) <= purse);
   }
   // Those of these things that grow (a stand of willow, meadowsweet), where anything does.
   static growing(campaign: Campaign, things: Iterable<string>): Set<string> {

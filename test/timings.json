@@ -1897,6 +1897,7 @@
     "test/small/goes-first.test.ts": 1424,
     "test/small/gold-at-the-bar.test.ts": 5130,
     "test/small/gold-care.test.ts": 3849,
+    "test/features/world/the-hole-opening.pin.test.ts": 14400,
     "test/small/gold-last-seen.test.ts": 3149,
     "test/small/gold-standoff.test.ts": 551,
     "test/small/gold-whereabouts.test.ts": 2742,

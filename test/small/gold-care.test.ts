@@ -87,6 +87,38 @@ describe('the gold with one of the company down', () => {
     await t.play('Talk to Ruth Coll', 'Ask for stitching and a poultice');
     expect(thea(t).hp).toBeGreaterThan(0);
   });
+  // The hole on s0 (8 December): the drummer senseless, his binding not come off, the care led to a healer's place,
+  // and there said no bed nor healer was known beside its keeper's pallet; the aim's gold led away, and the care back:
+  // four times round. Led only to help the purse holds, and kept to it there; a bed is never the care of unbound
+  // wounds (a night's sleep could kill them).
+  const keeper = (fee: number) => wood(true).replace('Place wood', `Person keeper "Branwen" at green {
+    Profession priest. Peaceable. Pronouns she. Offers lodging "a pallet by the fire" for 1 coin.
+    Offers healing "a dressing" for ${fee} coin. }
+  Place wood`);
+  const failed = async (fee: number): Promise<Tiny> => {
+    const t = await Tiny.start(keeper(fee), { party, horizon: ['care', 'needs', 'services', 'belongings'], seed: 'shock0' });
+    const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...t.campaign.readout.partyIds]);
+    try { lease.creatures[1]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    await t.follow('onward');
+    t.campaign.forced = 'fail';
+    await t.play(t.gold[0]!.label);
+    t.campaign.forced = undefined;
+    t.look();
+    return t;
+  };
+  it('leads one down to the healer the purse holds, and there to the healer, never back to the aim first', async () => {
+    const t = await failed(2);
+    expect(gold(t)).toEqual(['To the green']);
+    await t.play('To the green');
+    // Here, the talk with her is the care, gold, where the green had said no bed nor healer was known and the aim led
+    // back to the wood; and it stays so until Thea is up.
+    expect(gold(t)).toEqual(['Talk to Branwen']);
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded' });
+    await t.play('Talk to Branwen', 'Ask for a dressing');
+    expect(thea(t).hp).toBeGreaterThan(0);
+  });
   it('says the care, never that nothing bears on the aim, where no bed is known', async () => {
     const t = await down({ town: false });
     t.campaign.forced = 'fail';
