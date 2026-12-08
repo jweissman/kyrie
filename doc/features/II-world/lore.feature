@@ -198,3 +198,17 @@ Feature: Lore, history and the codex
     Status: open (8 Dec)
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
+
+  @OR-8149 @P2 @requirement
+  Scenario: The encyclopedia bookish by a frame on the dark glass, its overleaf the three books
+    Wanted: The encyclopedia's content drawn on the dark glass inside a quiet SVG frame in the table's inks (a book's for a
+      chapter, a letter's for a short entry, a note's for a line), never a switch of theme; its overleaf of sections
+      the entry to the three books (OR-7716) | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
+    Status: open (10 Dec)
+
+  @OR-8152 @P2 @requirement
+  Scenario: A Glossary of every named entity of the lore and the stories
+    Wanted: Every named person, place, people, thing and event of the lore and the stories, each with what the world lets a
+      reader know, redacted where the truth is unknown or kept uncertain even to the authors, linked to where it is met;
+      generated from the corpus's named entities, never hand-kept | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
+    Status: open (10 Dec)
