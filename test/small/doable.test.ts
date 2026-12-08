@@ -23,8 +23,8 @@ describe('the offer, as rows that can be done', () => {
     const rows = flat(Doable.of(t.glance, t.screen)).filter(r => /t__door\b/.test(r.does ?? '') || /speaking door/.test(r.label));
     expect(rows.filter(r => r.opens?.length)).toEqual([]);
     expect(rows.map(r => r.does)).toEqual(expect.arrayContaining(['push(t__door)', 'listen(t__door)']));
-    expect(flat(Doable.of(t.glance, t.screen)).find(r => r.label === 'Light a torch')?.does)
-      .toBe('light_item(t__party_1__torch)');
+    // A torch is lit only where the dark is near (ItemUses.unlit, the engine's offer): by day in an open yard, none.
+    expect(flat(Doable.of(t.glance, t.screen)).find(r => r.does?.startsWith('light_item('))).toBeUndefined();
   });
   // A look with a single act under it is that act, called by its words: there is nothing to choose in opening it (the
   // sea-gate's pawl, gold at the gate-well, is collecting it: cold play 5, CL-33).
