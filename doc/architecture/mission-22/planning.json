@@ -357,54 +357,54 @@
   },
   "blockers": [
    {
-    "id": "OR-8098",
-    "owner": "Game: the topo builder (topo-1216; four-1215 for places)",
-    "accept": "no page over four selectable rows and no Back/More row (MenuCensus.crowded over the census walks); a town hub a handful of ways (the reachability census); pages per place ratchet lowered"
+    "id": "OR-8092",
+    "owner": "Instruments: the dialect builder (dialect2-1215)",
+    "accept": "no path out of the oubliette with no check rolled and nothing broken or given (the opening census in the contested-opening pin); each way out names its cost"
    },
    {
-    "id": "OR-8131",
-    "owner": "Instruments: the told builder (told-1215)",
-    "accept": "each act tells its committed change set as typed consequences on every client; a census over the census walks finds no player-relevant write untold; gathering a pile tells what and how many"
-   },
-   {
-    "id": "OR-8097",
-    "owner": "Instruments: the dialect builder (dialect-1215, dialect2-1215)",
-    "accept": "the whole oubliette in the script dialect, zero Kyr on any page, the fence allowlist falling, the contested-opening and first-hour pins unchanged"
-   },
-   {
-    "id": "OR-8125",
-    "owner": "World: the world builder (after purse3)",
-    "accept": "a census of adventures placed, findable and entered in the reference hex on s0, s4, s7, a ratchet that only rises; the corpus placed topologically, hidden until found"
-   },
-   {
-    "id": "OR-8133",
-    "owner": "Game: the topo builder, after topology",
-    "accept": "the item focus page in the one frame, four rows at most; a pile taken in one press, its count told"
-   },
-   {
-    "id": "OR-8129",
-    "owner": "Game: the next Game builder",
-    "accept": "the reference fights SRD-accurate, then set by the encounter budget; the world gate combat density and fairness"
-   },
-   {
-    "id": "OR-8123",
-    "owner": "Game: the next Game builder",
-    "accept": "the page walk of a reference life gains a level in the first hour and is asked a perk that later play reads"
+    "id": "OR-8059",
+    "owner": "Game: cut out of order-1214 as its own commit",
+    "accept": "at 390x844 the fight telling keeps its heading height and scrolls its newest lines within the turn region, the choices never moved; contact sheets at 1280 and 390"
    },
    {
     "id": "OR-8094",
-    "owner": "Game: gold-1215 (parked)",
-    "accept": "the owner kind of life replayed never goes round or stops without a word; the silent stop on seed owner10 pinned"
+    "owner": "Game: the topo builder, after topo-1216",
+    "accept": "the owner kind of life replayed never goes round or stops without a word; the silent stop on seed owner10 pinned; the night loop closed (wages-1214 AimPlaces)"
+   },
+   {
+    "id": "OR-8131",
+    "owner": "Instruments: the told builder (told-1215; with OR-5203 as one spine)",
+    "accept": "every committed change classified (told, silent, covered, merged, deferred) in one consequence vocabulary; every player-relevant consequence told on every client; no sentence matching in migrated families; browser p95 not regressed"
+   },
+   {
+    "id": "OR-5203",
+    "owner": "Instruments: the told builder (one spine with OR-8131)",
+    "accept": "fight end, fall, gain, roll and save by event kind; Narration.tidy and shared rewrite no sentence of a migrated family"
+   },
+   {
+    "id": "OR-8098",
+    "owner": "Game: the topo builder (four-1215 queued; topo-1216)",
+    "accept": "no page over four selectable rows and no Back/More row; a town hub a handful of ways (the reachability census); pages per place ratchet lowered"
+   },
+   {
+    "id": "OR-8133",
+    "owner": "Game: the topo builder, after OR-8098 and OR-8131",
+    "accept": "the item focus page in the one frame; a pile in one press, its count told through the consequence pipeline"
+   },
+   {
+    "id": "OR-8097",
+    "owner": "Instruments: the dialect builder (dialect2-1215)",
+    "accept": "the whole oubliette in the script dialect, zero Kyr on any page, the fence allowlist falling, pins unchanged; read aloud"
    },
    {
     "id": "OR-7614",
-    "owner": "Instruments: the told builder, after OR-8131 (p95-1215 parked)",
-    "accept": "test/input-answered-browser FEEL p95 under 300 ms at 1280 and 390 on the CI lane; 9 Dec nightly 427-460 ms"
+    "owner": "Instruments: after the spine (p95-1215 parked)",
+    "accept": "test/input-answered-browser FEEL p95 under 300 ms at 1280 and 390; first act, first way and ordinary tail measured apart"
    },
    {
     "id": "OR-7850",
     "owner": "Instruments",
-    "accept": "a clean CI reading of the kept-country first frame, then under 1 s (start-stages --countries)"
+    "accept": "kept-country start stages (restore, drawing, company install, joined check, settle, first frame) measured in CI; then the dominant stage cut; first frame under 1 s"
    }
   ],
   "platform": [
