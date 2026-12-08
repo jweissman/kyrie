@@ -1,3 +1,4 @@
+import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { Walking } from './support/walking';
 
@@ -21,7 +22,13 @@ describe('the Walk, in several countries', () => {
     const first = String(await j.play('==day 2 10:00'));
     expect(first).toMatch(/barefoot strangers/);
     expect(Walking.knows(j, 'walk_heard')).toBe(true);
-    // And the aim is on the page: someone to find, and the camp is a way on from the green.
+    // And the aim is on the page: someone to find, and the camp is a way on from the green, or, where the town has an
+    // edge of town, from its heart, one way from the green (the camp off the edge of town: OR-8150).
+    if (!j.offers('To the Walkers. camp')) {
+      const via = KnownWays.quarterWay(j.campaign, 'To the Walkers. camp', j.choices());
+      expect(via).toBeDefined();
+      await j.perform(via!.command, via!.label);
+    }
     expect(j.offers('To the Walkers. camp')).toBe(true);
     console.log(seed, drawn.join(' '), 'a=' + placed.bindings.a, 'b=' + placed.bindings.b, 'c=' + placed.bindings.c, 'd=' + placed.bindings.d);
   }, 600000);

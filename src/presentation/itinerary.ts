@@ -282,8 +282,10 @@ export class Itineraries {
     const presented = ObservationText.presented(world), names = at.names ?? presented;
     if (!actor || names !== presented) { return read(names); }
     const following = campaign.tickState.current.following;
+    // (And by the aims held, which rank what is charted: an aim taken up by a talk, the reeve's sea-gate, had left the
+    // chart ranked as before it while the company stood where it stood: test/screen-oracle.)
     const from = [campaign.running, following?.id, following?.chosen, KeptParts.token(region),
-      ...VisitedPlaces.of(campaign, actor), at.also ?? ''].join('\u0000');
+      ...VisitedPlaces.of(campaign, actor), at.also ?? '', ...Undertakings.aimed(campaign).held].join('\u0000');
     return KeptParts.of(world, `${key}:${actor}`, from, () => read(ObservationText.presented(world)));
   }
   // The scene's journeys: the walks about the town, and, in a country not drawn in hexes, every lead and road; in one

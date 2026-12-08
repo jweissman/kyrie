@@ -29,8 +29,9 @@ const established = ['~Read the notice on the well-post', "~To Holgar's salt-hou
   '~Holgar: the rats in the corn-store', '~Buy a torch for', '~Buy one ration from Holgar',
   '~To the old corn-store', '~Light a torch', '~Down to the corn-store cellar', '~To the rat-runs', '~Attack the rats',
   'through', '~Down to the nest', '~Attack the old buck rat', 'through', '~light a candle', '~Search here',
-  '~Out to the landing at Porthalen', "~To Holgar's salt-house", '~Tell Holgar the rats under the corn-store are dead',
-  '~To the taproom of the Stone Horn', '~Talk to Kynes', '~Take a bed and supper', '~Out to the landing at Porthalen',
+  // Up and out by the corn-store's door, on the market street now (ways follow topology, OR-8098).
+  '~Out to the market street', "~To Holgar's salt-house", '~Tell Holgar the rats under the corn-store are dead',
+  '~market street', '~To the landing at Porthalen', '~Into the Stone Horn', '~Talk to Kynes', '~Take a bed and supper', '~Out to the landing at Porthalen',
   "~To Holgar's salt-house", '~Fill a lantern', '~To the landing at Porthalen'];
 // The second way down, by the churchyard, to the vault's door.
 const churchyard = ['~To the churchyard', '~Set your shoulder to the stone door', '~crypt', '~ossuary',
@@ -129,7 +130,7 @@ describe('the reference journey under Porthalen', () => {
     await walk.play(established.slice(0, 2));
     expect(rows(walk.s).find(x => x.id === 'region__s1_merchant#talk')?.label).toMatch(/rats in the corn-store/);
     // Come into the inn hurt from the rats' nest, the company is seen to be (the town answering its state, once).
-    const inn = established.indexOf('~To the taproom of the Stone Horn') + 1;
+    const inn = established.indexOf('~Into the Stone Horn') + 1;
     await walk.play(established.slice(2, inn));
     expect(walk.said()).toMatch(/Bleed on my floor and I'll charge you for the sand/);
     await walk.play([...established.slice(inn), ...churchyard]);

@@ -69,7 +69,7 @@ export class AsMeant {
     const step = place && place !== here && ways.find(x => x.args[1] === here && x.args[2] === place);
     if (step) { return [[`go(${step.args[0]},${place})`, act]]; }
     const exit = /^exit:(.+)$/.exec(act)?.[1], hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
-    const via = exit && ways.find(x => x.args[1] === here && hearts.has(x.args[2]!)
+    const via = exit && exit !== here && ways.find(x => x.args[1] === here && hearts.has(x.args[2]!)
       && ways.some(y => y.args[1] === x.args[2] && y.args[2] === exit));
     return via ? [[`exit:${via.args[2]}`, act]] : [];
   }
