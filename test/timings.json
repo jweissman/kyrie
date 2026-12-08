@@ -2124,6 +2124,7 @@
     "test/small/row-words-whole.test.ts": 250,
     "test/small/rows-of-schemas.test.ts": 1598,
     "test/small/rule-constants-port.test.ts": 211,
+    "test/small/rule-fixed-point.test.ts": 1130,
     "test/small/rule-guards.test.ts": 1453,
     "test/small/rule-joined.test.ts": 366,
     "test/small/rule-packages.test.ts": 4283,
