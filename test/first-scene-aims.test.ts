@@ -21,7 +21,8 @@ class FirstScene {
     const out: string[] = [];
     for (const a of acts) {
       if (!a.label.trim() || /[.!?]$|\. /.test(a.label)) { out.push(`said as a sentence: "${a.label}"`); }
-      if (a.command?.startsWith('follow:') && a.label !== HeldActs.taking && !AimSaid.doing(a.label)) {
+      if (a.command?.startsWith('follow:') && a.label !== HeldActs.taking
+        && !(/^Resolve to /.test(a.label) && AimSaid.doing(a.label.slice('Resolve to '.length)))) {
         out.push(`an aim taken up by its statement: "${a.label}"`);
       }
     }
