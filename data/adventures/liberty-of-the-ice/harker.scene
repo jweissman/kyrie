@@ -1,0 +1,209 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── Master Josias Harker ──────────────────────────────────────────────────────────────────────────────────────────
+// Wool-factor and hiring-master, churchwarden of Saint Evenhand's. He never lies outright and never shakes on
+// anything himself: the hired shake on his bargains; he only accepts them. He hires the poor of the north country
+// for "a year's place on a farm in the hills", and sells their indentures, landed and good in any court, to the lead
+// mines at Gallowmoor in the south. This year everything he hires is ice-bargained, and no statute of the city on
+// servants can touch it.
+PERSON harker: Master Josias Harker, at counting_house
+Role "a wool-factor in a black coat with a fur collar, and a churchwarden's ring". Ancestry human. Peaceable.
+Pronouns he. Manner proud.
+*Master Harker inclines his head a quarter of an inch, which is what he has decided you are worth until he knows better.*
+MASTER. Good day to you. I am busy, but I am never too busy to be civil.
+AGAIN:
+*Master Harker inclines his head the same quarter of an inch.*
+---
+EVENT harker_ring when hiringOn() and not at(harker, hiring_ring) and not harkerGone(harker)
+(harker to hiring_ring)
+---
+EVENT harker_counting when hour(clock) >= 12 and hour(clock) < 18 and not hiringOn() and not landingAt(lisk) and not weddingOn() and not harkerGone(harker) and not at(harker, counting_house)
+(harker to counting_house)
+---
+EVENT harker_morning when hour(clock) >= 8 and hour(clock) < 12 and not hiringOn() and not weddingOn() and not harkerGone(harker) and not at(harker, counting_house)
+(harker to counting_house)
+---
+EVENT harker_supper when hour(clock) >= 18 and hour(clock) < 23 and not harkerGone(harker) and not at(harker, harker_parlour) and not showingStock(harker)
+(harker to harker_parlour)
+---
+EVENT harker_bed when (hour(clock) >= 23 or hour(clock) < 8) and not harkerGone(harker) and not at(harker, limbo) and not showingStock(harker)
+(harker to limbo)
+---
+SITUATION counting-scene at counting_house
+[id counting_scene] [when not visitedBefore(counting_house)] *Harker's counting-house: a long room with a good fire, high desks, a wall of pigeonholes stuffed with wool-notes, a pair of great brass scales with the Saint's mark on them, and a text in black-letter over the hearth: THE LORD WEIGHETH THE SPIRITS. A roll-top desk, locked, by the window. A clerk at a high stool, writing.*
+[id counting_again] [when visitedBefore(counting_house)] *Harker's counting-house: the fire, the pigeonholes, the brass scales, THE LORD WEIGHETH THE SPIRITS, the locked roll-top desk.*
+---
+SITUATION parlour-scene at harker_parlour
+*Harker's parlour: Turkey carpet, a harpsichord nobody plays, a portrait of the late Mrs. Harker looking as if she had been told to sit still, and a long table laid with more silver than food.*
+---
+SCENE harker-hiring with harker
+> [id harker_hiring] [once] Ask Master Harker about the hiring
+MASTER (CONT'D). A Christian service.
+*He says it gently.*
+MASTER. The north country is poor, and the fells are cruel, and young people come down to the hiring with nothing but a tuft of wool in their hats. I give them a year's place on a farm in the hills: good food, a roof, wages at the year's end.
+*He turns his ring.*
+MASTER. They shake on it of their own free will. I have never in my life put out my hand to a servant. I only accept theirs.
+*He smiles.*
+MASTER. You may ask anyone.
+(learn harker_farm)
+> [id harker_wool] [once] Ask Master Harker about the wool trade, with the roads shut
+MASTER (CONT'D). Speculative.
+*He likes the word.*
+MASTER. Every factor on the Exchange is buying fleece still on the sheep, at this winter's price, for delivery at the shearing. When the roads open the price will double. I buy what I am offered, from men I can trust, at a fair price, by the head, with a tally.
+*He looks at you a moment longer than he needs to.*
+MASTER. I am always glad to meet men I can trust.
+(learn harker_buys)
+// His one private thing: his wife's portrait, and what he tells a guest late, when he has drunk a little, about the
+// hiring at which he was himself hired.
+> [id harker_portrait] [once] [if supped] [if from 20 o'clock] [if harker is at harker_parlour] Ask Master Harker, late, about the portrait over the fireplace
+*He looks at it until the coal in the grate settles. 'Margaret,' he says. 'She thought me hard.' He pours himself a little more. 'I was hired at the Pellam hiring when I was nine years old. We were Swale Head people, under the scar, and my father had a note out against the wool. He stood me in the Ring with a twist of straw in my cap, and a man put out his palm, and I shook, because my father told me to, and I went to a farm in the hills that was a dye-works in Ossett, and I was there eleven years.' He drinks. 'I learned there that a hand is all a poor man has to sell. So I buy it, at a fair price, and I never lie about the price.' He puts the glass down very precisely. 'Margaret thought me hard,' he says again. 'She was not hired at nine.'*
+(learn harker_hired)
+---
+// ── Silas Kemble, his clerk ───────────────────────────────────────────────────────────────────────────────────────
+PERSON kemble: Silas Kemble, at counting_house
+Role "a clerk, thin, with a red nose and a quill behind his ear". Ancestry human. Peaceable. Pronouns he.
+Manner acerbic.
+*Silas Kemble does not stop writing.*
+SILAS (CONT'D). Master Harker is engaged. I am engaged. Everyone is engaged.
+*He blots.*
+SILAS. What do you want?
+AGAIN:
+*Kemble glances up, and down, and goes on writing.*
+---
+EVENT kemble_works when hour(clock) >= 8 and hour(clock) < 18 and not hiringOn() and not landingAt(lisk) and not at(kemble, counting_house)
+(kemble to counting_house)
+---
+EVENT kemble_ring when hiringOn() and not at(kemble, hiring_ring)
+(kemble to hiring_ring)
+---
+EVENT kemble_drinks when hour(clock) >= 19 and hour(clock) < 23 and not iceGone() and not at(kemble, lamb)
+(kemble to lamb)
+---
+EVENT kemble_home when (hour(clock) >= 23 or hour(clock) < 8) and not at(kemble, limbo)
+(kemble to limbo)
+---
+SCENE kemble-drowned with kemble
+> [id kemble_drowned] [once] [if you know drowned_hats] Ask Kemble about the drowned
+*Kemble puts his pen down for the first time.*
+SILAS (CONT'D). Drowned.
+*He says it like a sum that will not come out.*
+SILAS. The river has very particular tastes, I find. Only Master Harker's hired. Only the strong ones. Only the ones who stood near the edge at the hiring and looked at the Reach.
+*He picks up his pen again.*
+SILAS. Master Harker pays five coin a head for word of anyone who has been drowned and is walking about. It is a Christian concern. The bereaved must be comforted.
+(learn kemble_pays)
+---
+// ── The roll-top desk, and the hiring ledger ──────────────────────────────────────────────────────────────────────
+THING harker_desk: the roll-top desk, at counting_house
+Holds.
+LOCKED (closed). A roll-top desk by the window, its lid down and locked.
+OPEN. The roll-top desk stands open: pigeonholes, a pen-tray, a ledger bound in black.
+Change pick "Pick the lock of the roll-top desk" from locked to open needing lockwork.
+Change key "Open the roll-top desk with Thessaly's key" from locked to open needing desk_key.
+---
+// Someone in the counting-house sees a company open the desk.
+EVENT desk_seen once when state(harker_desk, open) and at(party, counting_house) and (perceives(kemble, party) or perceives(harker, party))
+*Silas Kemble looks up from his stool, and sees the desk open, and you at it, and puts his pen down very slowly. Then he gets up and goes out, without his hat, toward wherever Master Harker is.*
+(Assert harkerWary(harker).) (squireExposed)
+---
+EVENT desk_shuts when hour(clock) == 8 and state(harker_desk, open)
+(harker_desk is locked)
+---
+SITUATION ring-scene at hiring_ring
+[id ring_scene] [when hiringOn()] *The Hiring Ring: a rope on stakes round a trodden circle of ice, and inside it twenty or thirty young people from the north country, standing very still in the cold with a token in their hats for what they can do: a tuft of wool for a shepherd, a whipcord for a carter, a mop-head, a twist of straw. Their breath goes up. Master Harker walks round inside the rope in his fur collar with his clerk behind him, and stops in front of one, and talks a little, kindly, and puts out not his hand but his open palm, and waits; and the one in front of him shakes it, and Kemble writes. A girl with a milk-pail in her hat, who cannot be more than fifteen, has just shaken.*
+[id ring_empty] [when not hiringOn() and not iceGone()] *The Hiring Ring is empty: a rope on stakes round a trodden circle of ice, and in the middle a mop-head somebody dropped, frozen to the ice.*
+---
+PERSON hired: Harker's hired, at limbo
+Role "a line of young people from the north country, hired at the Ring". Ancestry human. Numbers 6. Peaceable.
+Pronouns they.
+---
+PERSON tansy: Tansy Hobb, at limbo
+Role "a dairymaid from Swale Head, fifteen, with a milk-pail on a string" when not tansyFree(tansy).
+Role "a dairymaid from Swale Head, her own again" when tansyFree(tansy). Ancestry human. Peaceable.
+Pronouns she. Manner compassionate.
+*Tansy Hobb looks at you the way she must look at a strange cow: carefully, and from a little way off.*
+TANSY (CONT'D). Are you hired too?
+---
+EVENT hired_at_ring when hiringOn() and not inBond(hired) and not at(hired, hiring_ring)
+(hired to hiring_ring) (tansy to hiring_ring)
+---
+EVENT hired_walked when firstDay() and hour(clock) >= 12 and at(hired, hiring_ring) and not inBond(hired)
+(Assert inBond(hired).) (hired to bond_floor) (tansy to bond_floor) (Assert inBond(tansy).) (Assert happened(ev_hired_walked).)
+---
+EVENT hired_walked_heard when happened(ev_hired_walked) and inPellam() and not heardNews(ev_hired_walked)
+*At noon the hiring ends. Kemble walks Harker's hired off the ice in a line, two by two, across to Hay Stairs and up onto the wharf and in at the door of the long blind warehouse with J. HARKER. WOOL painted on its gable, to be kept there, warm and fed, he tells anyone who asks, until the Landing.*
+(Assert heardNews(ev_hired_walked).)
+---
+SCENE tansy-place with tansy
+> [id tansy_place] [once] Ask Tansy Hobb where she is going
+TANSY (CONT'D). A farm in the hills.
+*She says it like a charm.*
+TANSY. A year's place, and good food, and wages at the year's end, and I can send them home.
+*She swallows.*
+TANSY. Mam said not to go to Harker. Mam said nobody comes back from Harker's. But Mam said that about the town, too, and I came back from the town.
+*She looks at her hands.*
+TANSY. I shook. It's done now. You can't unshake.
+(learn tansy_hired)
+---
+EVENT hired_hand_walked when hiredHand(party) and at(party, hiring_ring) and not hiringOn() and not inBondhouse(party)
+*The hiring ends. Kemble walks you off the ice in the line with the rest, two by two, across to Hay Stairs, up onto the wharf, and in at the bondhouse door, and you hear the bar go down outside.*
+(inBondhouse) (party to bond_floor) (hired to bond_floor) (tansy to bond_floor) (Assert inBond(hired).) (Assert inBond(tansy).)
+---
+EVENT hired_fetched when hiredHand(party) and not inBondhouse(party) and not hiredFetched(party) and not hiringOn() and (firstDay() and hour(clock) >= 14 or secondDay() and hour(clock) >= 12) and inPellam() and not at(party, clink_yard) and not hiredOut(lisk) and not hiredFled(lisk) and not landingAt(lisk) and not iceGone()
+*Two of Harker's wharf men find you, not unkindly, with Kemble behind them holding his book open at your name.*
+KEMBLE. You shook. Everybody saw. A year's place.
+*One of them takes your arm. They walk you down to Hay Wharf and in at the bondhouse door among the others, and you hear the bar go down outside.*
+(hiredFetched) (inBondhouse) (party to bond_floor) (hired to bond_floor) (tansy to bond_floor) (Assert inBond(hired).) (Assert inBond(tansy).)
+---
+// At night on the bondhouse floor, Tansy Hobb sings to cows that are not there.
+SITUATION tansy-sings at bond_floor
+[if inBondhouse] [when dark() and not hiredOut(lisk) and not hiredFled(lisk)] *In the dark at the far end of the straw somebody is singing, very low, the song a dairymaid sings to keep a cow standing at the milking: come up, Cushie, come up, my lady, it's only me. It is Tansy Hobb, with her milk-pail in her lap. Nobody tells her to stop.*
+---
+SCENE tansy-home with tansy
+> [id tansy_home] [once] [when inBond(tansy)] Ask Tansy Hobb about home
+TANSY (CONT'D). Swale Head.
+*She brightens.*
+TANSY. Under the fell. We've the low farm, by the wash-dub. Three cows, and Gran's goat, which is a devil.
+*She counts on her fingers.*
+TANSY. Nell, and Moss, and Lady. Lady won't stand for anyone but me. She'll be kicking our Sam into the beck.
+*She laughs, and then stops.*
+TANSY. Gran said not to shake. She said there was a Swale Head lass once that never shook on anything in her life, and went to the town and did very well.
+*She looks at her hand.*
+TANSY. I don't know who that was.
+(learn tansy_home_known)
+---
+// ── The bondhouse on Hay Wharf ────────────────────────────────────────────────────────────────────────────────────
+SITUATION wharf-scene at hay_wharf
+[id wharf_scene] [when not visitedBefore(hay_wharf)] *Hay Wharf: a timber stage on piles, snowed over, with the river frozen solid round its legs; bales stacked under sailcloth; and the long blind warehouse with J. HARKER. WOOL on its gable and one door, studded, with a new lock.*
+[id wharf_again] [when visitedBefore(hay_wharf)] *Hay Wharf: snowed bales, and Harker's bondhouse with its one studded door.*
+---
+THING bond_lock: the bondhouse lock, on bond_door
+LOCKED (blocking). The bondhouse door is locked: a new lock, big as a book. Kemble has the key.
+OPEN. The bondhouse door stands unlocked.
+Change pick "Pick the bondhouse lock" from locked to open needing lockwork.
+---
+EVENT bond_relocks when hour(clock) == 7 and state(bond_lock, open) and not hiredFled(lisk)
+(bond_lock is locked)
+---
+THING river_bar: the bar on the river door, on river_door
+BARRED (blocking). The river door in the bondhouse's back wall is barred on the inside with a baulk of oak in iron brackets, iced in.
+UNBARRED. The bar is off the river door, and the door stands a hand's breadth open on the ice.
+Change lift "Break the iced bar out of its brackets and lift it off the river door" from barred to unbarred needing brawn at bond_floor.
+---
+SITUATION bond-floor-scene at bond_floor
+[id bond_floor_scene] [when not hiredFled(lisk)] *The bondhouse floor: a long dim barn of a place smelling of wool and tallow, fleeces stacked to the beams down one side, and down the other, on straw, Harker's hired, sitting close together for the warmth with blankets round them. A brazier. A trestle by the door with a book on it and a pen. At the far end a low door in the river-wall, barred. A ladder goes up into a loft.*
+[id bond_floor_empty] [when hiredFled(lisk)] *The bondhouse floor: fleeces stacked to the beams, trodden straw, a cold brazier, and the river door standing open on the ice.*
+---
+SITUATION bond-loft-scene at bond_loft
+[id bond_loft_scene] [when not dark()] *The loft: fleeces, cobwebs, a little grey daylight through the tiles, and names. The beams are covered in names, cut with knives and nails and pins, year after year: initials and hearts and the names of villages, and crooks and pails scratched beside them.*
+[id bond_loft_night] [when dark()] *The loft at night: black, and close, and full of the sound of the people below breathing and somebody, somewhere, trying not to cry. When a lantern goes by on the wharf outside, the names on the beams come out for a moment in the slits of light between the tiles, and go.*
+---
+SCENE tansy-gallowmoor with tansy
+> [id tansy_gallowmoor] [once] [if you know hired_sold] [if tansy is at bond_floor] [when not tansyTold(tansy)] Tell Tansy Hobb where the farm in the hills is
+*She does not cry. She puts her milk-pail down on the straw, carefully, as if it might spill. 'Lead,' she says. 'Mam said.' Round her the others have gone quiet, listening; somebody says 'Gallowmoor' in a whisper, and it goes down the straw like a draught. A big lad with a whip in his hat stands up. 'Then we'll not go,' he says. 'We'll not.' Tansy looks at the barred river door, and then at you. 'We shook,' she says. 'We all shook.'*
+(Assert tansyTold(tansy).)
+---
+// A company shut in the bondhouse is let out at the Landing with the rest, to be landed; unless it has gone.
+EVENT bondhouse_out when inBondhouse(party) and not at(party, bond_floor) and not at(party, bond_loft)
+(no longer inBondhouse)

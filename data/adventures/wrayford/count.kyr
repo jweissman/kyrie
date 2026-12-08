@@ -1,16 +1,5 @@
 Module wrayford "The Third Night" {
   Relation wryDangerSettled(group). Relation wryRiHelped(group).
-
-  Person wry_counting_leader "Captain Latter" nowhere {
-    Role "a bridge captain who charges the ford twice: once in coin, once in men". Ancestry human. Calling warrior. Level 5.
-    Temperament territorial. Uses go, assail. Plans 5 steps.
-    Warns "Captain Latter has lowered the bridge bar. Four enforcers hold the drove road while the toll is counted.".
-  }
-  Person wry_counting_party "the four bridge enforcers" nowhere {
-    Role "bridge enforcers who hold each wagon while the ledger is read". Ancestry human. Calling warrior. Level 2. Numbers 4.
-    Temperament defensive. Uses go, assail. Plans 4 steps.
-    Warns "Four enforcers have taken the bridge planks. The toll clerk has ordered them to hold every wagon for the count.".
-  }
   Initially Assert serves(wry_counting_party, wry_counting_leader).
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at drove_road {
@@ -41,9 +30,4 @@ Module wrayford "The Third Night" {
     On success { Assert wryDangerSettled(actor). Retract at(wry_counting_party, drove_road). Retract at(wry_counting_leader, drove_road). }
     Result "The token bears the old bridge mark. Latter raises the bar rather than hold up the traffic.".
   }
-  Topic wry_ri_help with pinch "Ask Amos Pinch for a bridge token for the Rì" when befell(company_sworn_ri) and not wryRiHelped(actor) once {
-    Says "Amos Pinch gives you a bridge token. “The far bank is not a muster yard. Show this at the bar and keep the wagons moving.”".
-    On discuss { Assert wryRiHelped(actor). Give bridge_token_kind to actor. }
-  }
-
 }

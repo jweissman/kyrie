@@ -1,0 +1,62 @@
+---
+id: tallow
+title: Tallow Deep
+---
+CHAPTER ch_swallet: The Village That Does Not Look when true
+*Swallet keeps its back to the ridge. Everyone in it can tell you the way in, and nobody will tell you why they stopped going.*
+---
+CHAPTER ch_dayl: The Company's Works when been(party, adit)
+*The Brasiers left in a season, and left their tools hanging. Other people have been living in their leavings since.*
+---
+CHAPTER ch_cistern: What the Legion Capped when been(party, cistern_hall)
+*A hall built to settle a river, and, in the middle of it, a lid.*
+---
+CHAPTER ch_bore: The Weight when been(party, breach)
+*Under the lid there is a stair, and at the bottom of the stair something has been counting for longer than there have been people to count for.*
+---
+// A tick under the pipe, from the first day: the figure in the Bore is six breaths.
+SITUATION pipe-tick at green
+[as sound] *Under the gurgle of the pipe, so faint you take it for your own pulse, something ticks: once, and again, six breaths apart.*
+---
+SITUATION shaft-tick at winding
+[as sound] *Under the water far below the cage there is a tick, and a tick, evenly, not a drip. It has the patience of a thing that does not mind who is listening.*
+---
+SCENE dunstan-tick with dunstan
+> [id dunstan_tick] Ask Barrick about the ticking under the pipe
+BARRICK. You hear it, then. Not many do. We heard it in the shaft the winter before we broke the wall, and the Foreman had us stop work to listen, and it kept time, and not ours: six breaths between, and I counted a thousand of them before the wall went.
+*He drinks.*
+BARRICK. Carr said the Legion's engineers heard it too. He'd read their wall. He said they were the first people who had the sense to be afraid of it, and the only ones who had the sense to leave it running.
+(learn period_known)
+---
+// The Foreman's ledger: fourteen names and the wages owed them.
+SCENE joss-father with joss
+> [id joss_father] [once] [if you hold carr_ledger] [if you know ledger_read] [when not namesRead(party)] Show Cador the fourteen names in the Foreman's ledger
+*Cador reads down the column with a clerk's finger, past the Foreman's name at the head and a struck-through sixth, and stops at the ninth. TARBET, J., SENIOR: 3 DAYS. He does not move. 'I was told he went to Porthwen for work,' he says at last. 'Thirty years, I've been running brandy under the place he was lying in.' He gives the ledger back with both hands. 'The Company never paid him,' he says, and laughs, and it is a bad laugh. 'Three days. I should like them paid.'*
+(Assert ticked(party).)
+---
+SCENE dunstan-names with dunstan
+> [id dunstan_names] [once] [if you hold carr_ledger] [if you know ledger_read] [when not namesRead(party)] Read Barrick the names from the Foreman's ledger
+*You read the fifteen. Barrick sits with his tankard untouched. At the sixth name, which is his own, struck through in a different ink because Carr knew he had gone up the shaft alive and would not have him owed, he lifts his head.*
+BARRICK. I did. I did go up. I have been dead sixty years, and nobody has said.
+*He takes the ledger and reads the rest aloud himself, to the room, and Lowen Pook, at her pots, says each after him. Afterwards he pins the page to the beam beside the tokens.*
+(Assert namesRead(party).)
+---
+SITUATION names-pinned at taproom
+[if namesRead] *Beside the Company's tokens, pinned to the beam, a page from a ledger: fourteen names, and by each of them, in Lowen's hand, a day's wage in pence, paid.*
+---
+SITUATION pipe-cloudy at green
+[when shelfShort()] *The trough has gone from cloudy to brown, and the horses will not drink at it.*
+---
+SCENE hester-report-kind with hester
+> [id hester_report_kind] [once] [if calx_gate is raised] [when ticked(party) and not sold_out(party)] Tell Lowen the old road is open
+*Lowen Pook listens, and is a long time with the pot. 'He asked me,' she says at last, 'not to tell you. Cador. He said you would see it for yourself, or you would not.' She wipes the pot. 'I will not be the one. It's his father's grave he's been carrying brandy over, and he has paid the parish a tithe every year for it, which I did not understand till now.' She looks at the beam. 'Tell him yourself.'*
+---
+EVENT gnaw_starts when hungry(party) and gnawAt(party) == 0
+(Set gnawAt(party) to watch(clock) + 72.)
+---
+EVENT gnaws when hungry(party) and gnawAt(party) > 0 and watch(clock) >= gnawAt(party)
+*Hunger gnaws at you. Somebody has stopped talking, and somebody else has started counting the ration bags.*
+(Assert strikes(hunger_bite, party).) (Set gnawAt(party) to watch(clock) + 72.)
+---
+EVENT gnaw_ends when not hungry(party) and gnawAt(party) != 0
+(Set gnawAt(party) to 0.)

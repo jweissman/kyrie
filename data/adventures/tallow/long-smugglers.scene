@@ -1,0 +1,104 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_factor: "Tavi, the Ferryman's factor", nowhere
+Role "a gnoll buyer with a blue cord on her sleeve". Ancestry gnoll. Peaceable. Pronouns she.
+TAVI (she says). I buy food. I am not the one who eats it.
+---
+SCENE lc-sisters-meet with lc_factor
+> [id lc_sisters_meet] [once] [if you know lc_gnoll_story] [unless lcKinMet] [when travelsWith(lc_gnoll_guide, actor) and joinedAs(?rill, lc_gnoll_guide) and awake(?rill)] Let Rill speak with Tavi
+*Rill stops.*
+RILL (CONT'D). Tavi? I saw your face on the field.
+*Tavi lifts the sleeve of her coat.*
+TAVI (CONT'D). I left the old one behind when I came away. Rill, they told me you had not come out.
+*They stand close without quite touching.*
+TAVI (Tavi says). Do you remember Mother's sword? How it shone when the shadows came near?
+(lcKinMet)
+---
+EVENT lc_factor_order when lcRoadTold(party) and not lcFactorOrdered(party) and not lcTruce(party) and at(lc_ferryman, green) and able(lc_ferryman) and able(lc_factor) and quantity(lc_ferryman, gold) >= 3
+(Decrease quantity(lc_ferryman, gold) by 3.) (Increase quantity(lc_factor, gold) by 3.) (lcFactorOrdered) (Set lcFactorDue(party) to watch(clock) + 12.)
+---
+EVENT lc_factor_reaches_cador when lcFactorOrdered(party) and not lcFactorWaiting(party) and not lcFactorBought(party) and not lcFactorReturning(party) and not lcFactorReturned(party) and able(lc_factor) and watch(clock) >= lcFactorDue(party)
+(lc_factor to tally_room) (lcFactorWaiting) (Set lcFactorDecisionDue(party) to watch(clock) + 6.)
+---
+SITUATION lc-factor-waiting at tally_room
+[if lcFactorWaiting] [if lc_factor is at tally_room] [if joss is at tally_room] [when able(lc_factor) and able(joss)] *A woman with a blue cord waits beside Cador's table. Three coins sit between them; he has not taken them yet.*
+---
+SCENE lc-cador-factor with joss
+> [id lc_cador_factor] [once] [unless you know lc_cador_bargain] [when lcFactorOrdered(party) and not lcFactorBought(party) and not lcCadorExclusive(party) and not lcTruce(party)] Ask Cador about the Ferryman's food
+CADOR (Cador says). Three coin for two rations. I give his buyer an hour once she gets here. I can sell to him or keep my stores out of his hands. Four coin makes up my mind. I am not asking you to like the price.
+(learn lc_cador_bargain)
+> [id lc_cador_stones] [once] [if lc_factor is at tally_room] [unless you know lc_cador_game_rules] [when lcFactorWaiting(party) and able(lc_factor) and not lcCadorGameTried(party)] Ask Cador about the covered stones
+CADOR (Cador says). Two coins to try. I draw a stone and replace it. Half are marked high, half low. Call two correctly before you miss two, and I keep my food out of his hands. Miss twice and I sell it to him, unless you pay my usual price. My buyer will not wait past the hour.
+(learn lc_cador_game_rules)
+---
+EVENT lc_cador_right when lcCadorGuess(party) and lcCadorGame(party) and at(party, tally_room) and able(party) and at(joss, tally_room) and able(joss) and at(lc_factor, tally_room) and able(lc_factor) and lcFactorWaiting(party) and not lcTruce(party) and ((lcCadorHigh(party) and dice(clock) > 50) or (not lcCadorHigh(party) and dice(clock) <= 50))
+*Cador shows a stone matching your call, then puts it back.*
+(Increase lcCadorRight(party) by 1.) (no longer lcCadorGuess)
+---
+EVENT lc_cador_wrong when lcCadorGuess(party) and lcCadorGame(party) and at(party, tally_room) and able(party) and at(joss, tally_room) and able(joss) and at(lc_factor, tally_room) and able(lc_factor) and lcFactorWaiting(party) and not lcTruce(party) and ((lcCadorHigh(party) and dice(clock) <= 50) or (not lcCadorHigh(party) and dice(clock) > 50))
+*Cador shows a stone that does not match your call, then puts it back.*
+(Increase lcCadorWrong(party) by 1.) (no longer lcCadorGuess)
+---
+EVENT lc_cador_game_won when lcCadorGame(party) and lcCadorRight(party) >= 2 and at(party, tally_room) and able(party) and at(joss, tally_room) and able(joss) and at(lc_factor, tally_room) and able(lc_factor) and lcFactorWaiting(party)
+*Cador covers the bowl.*
+CADOR (CONT'D). A bargain is a bargain. The food stays here.
+*The factor picks up her coins.*
+(no longer lcCadorGame) (lcCadorExclusive)
+---
+EVENT lc_cador_game_lost when lcCadorGame(party) and lcCadorWrong(party) >= 2 and at(party, tally_room) and able(party) and at(joss, tally_room) and able(joss) and at(lc_factor, tally_room) and able(lc_factor) and lcFactorWaiting(party)
+*Cador covers the bowl.*
+CADOR. The game is over.
+*The factor waits beside her coins.*
+(no longer lcCadorGame)
+---
+SITUATION lc-cador-game-score at tally_room
+[if lcCadorGame] *Cador's stones: {lcCadorRight(party)} correct calls and {lcCadorWrong(party)} missed.*
+---
+EVENT lc_factor_buys when lcFactorWaiting(party) and at(lc_factor, tally_room) and able(lc_factor) and at(joss, tally_room) and able(joss) and not lcCadorExclusive(party) and not lcFactorRefused(party) and not lcTruce(party) and quantity(joss, rations) >= 2 and quantity(lc_factor, gold) >= 3 and watch(clock) >= lcFactorDecisionDue(party)
+(Decrease quantity(lc_factor, gold) by 3.) (Increase quantity(joss, gold) by 3.) (Decrease quantity(joss, rations) by 2.) (Increase quantity(lc_factor, rations) by 2.) (no longer lcFactorWaiting) (Retract at(lc_factor, tally_room).) (lcFactorBought) (lcFactorGoingToGuard) (Set lcFactorDue(party) to watch(clock) + 12.)
+---
+EVENT lc_factor_turns_back when lcFactorWaiting(party) and at(lc_factor, tally_room) and able(lc_factor) and (lcCadorExclusive(party) or lcFactorRefused(party) or lcTruce(party) or not at(joss, tally_room) or not able(joss) or quantity(joss, rations) < 2)
+(no longer lcFactorWaiting) (Retract at(lc_factor, tally_room).) (lcFactorReturning) (Set lcFactorDue(party) to watch(clock) + 12.)
+---
+EVENT lc_cador_game_interrupted when lcCadorGame(party) and (not at(party, tally_room) or not able(party) or not at(joss, tally_room) or not able(joss) or not at(lc_factor, tally_room) or not able(lc_factor) or not lcFactorWaiting(party) or lcCadorExclusive(party) or lcTruce(party))
+(no longer lcCadorGame) (no longer lcCadorGuess)
+---
+EVENT lc_factor_reaches_guard when lcFactorGoingToGuard(party) and able(lc_factor) and watch(clock) >= lcFactorDue(party)
+(no longer lcFactorGoingToGuard) (lc_factor to calx_portal)
+---
+EVENT lc_factor_enters when lcFactorBought(party) and at(lc_factor, calx_portal) and able(lc_factor) and (at(lc_vanguard, calx_way) or at(lc_vanguard, gate_house)) and able(lc_vanguard) and state(portal_inside, cleared) and not lcFactorEntering(party) and not lcFactorDelivered(party) and not lcTruce(party)
+(lcFactorEntering) (Set lcFactorLegDue(party) to watch(clock) + 6.)
+---
+EVENT lc_factor_on_road when lcFactorEntering(party) and at(lc_factor, calx_portal) and able(lc_factor) and (at(lc_vanguard, calx_way) or at(lc_vanguard, gate_house)) and able(lc_vanguard) and state(portal_inside, cleared) and not lcFactorDelivered(party) and not lcTruce(party) and watch(clock) >= lcFactorLegDue(party)
+(no longer lcFactorEntering) (Retract at(lc_factor, calx_portal).) (lc_factor to calx_way)
+---
+EVENT lc_factor_entry_interrupted when lcFactorEntering(party) and (not at(lc_factor, calx_portal) or not able(lc_factor) or not state(portal_inside, cleared) or (not at(lc_vanguard, calx_way) and not at(lc_vanguard, gate_house)) or not able(lc_vanguard) or lcFactorDelivered(party) or lcTruce(party))
+(no longer lcFactorEntering)
+---
+EVENT lc_factor_advances when lcFactorBought(party) and at(lc_factor, calx_way) and able(lc_factor) and at(lc_vanguard, gate_house) and able(lc_vanguard) and state(calx_gate, raised) and not lcFactorAdvancing(party) and not lcFactorDelivered(party) and not lcTruce(party)
+(lcFactorAdvancing) (Set lcFactorLegDue(party) to watch(clock) + 6.)
+---
+EVENT lc_factor_at_gate when lcFactorAdvancing(party) and at(lc_factor, calx_way) and able(lc_factor) and at(lc_vanguard, gate_house) and able(lc_vanguard) and state(calx_gate, raised) and not lcFactorDelivered(party) and not lcTruce(party) and watch(clock) >= lcFactorLegDue(party)
+(no longer lcFactorAdvancing) (Retract at(lc_factor, calx_way).) (lc_factor to gate_house)
+---
+EVENT lc_factor_advance_interrupted when lcFactorAdvancing(party) and (not at(lc_factor, calx_way) or not able(lc_factor) or not state(calx_gate, raised) or not at(lc_vanguard, gate_house) or not able(lc_vanguard) or lcFactorDelivered(party) or lcTruce(party))
+(no longer lcFactorAdvancing)
+---
+EVENT lc_factor_delivers when lcFactorBought(party) and not lcFactorDelivered(party) and not lcTruce(party) and at(lc_factor, ?place) and able(lc_factor) and quantity(lc_factor, rations) >= 2 and at(lc_vanguard, ?place) and able(lc_vanguard) and lc_guard_posted()
+(Decrease quantity(lc_factor, rations) by 2.) (Increase quantity(lc_vanguard, rations) by 2.) (lcFactorDelivered)
+---
+EVENT lc_factor_returns_from_guard when lcFactorBought(party) and at(lc_factor, ?place) and able(lc_factor) and lc_factor_posted() and (lcFactorDelivered(party) or lcTruce(party)) and not lcFactorReturning(party) and not lcFactorReturned(party)
+(Retract at(lc_factor, ?place).) (lcFactorReturning) (Set lcFactorDue(party) to watch(clock) + 12.)
+---
+EVENT lc_factor_returns when lcFactorReturning(party) and able(lc_factor) and watch(clock) >= lcFactorDue(party)
+(no longer lcFactorReturning) (lcFactorReturned) (lc_factor to green)
+---
+EVENT lc_factor_returns_money when lcFactorReturned(party) and at(lc_factor, green) and able(lc_factor) and at(lc_ferryman, green) and able(lc_ferryman) and quantity(lc_factor, gold) >= 1
+(Increase quantity(lc_ferryman, gold) by quantity(lc_factor, gold).) (Set quantity(lc_factor, gold) to 0.)
+---
+SITUATION lc-take-factor-food
+> [id lc_take_factor_food] [when at(lc_factor, site) and not able(lc_factor) and quantity(lc_factor, rations) >= 1] Take the fallen factor's food
+*You take the food from the factor's pack.*
+(10 minutes) (Increase quantity(actor, rations) by quantity(lc_factor, rations).) (Set quantity(lc_factor, rations) to 0.)

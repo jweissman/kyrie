@@ -1,0 +1,33 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SITUATION lc-measure-board at lc_ring
+[id lc_measure_board] [unless you know lc_measures_known] [unless lcArenaStarted] *A bronze balance is set into the wall beside the arch. Five weights hang from it, each marked with dots.*
+[id lc_measure_progress] [if you know lc_measures_known] [unless lcMeasuresSolved] [unless lcMeasuresFailed] [unless lcArenaStarted] [when lcMeasureCount(party) > 0] *The pan holds {lcMeasureCount(party)} weights, with {lcMeasureTotal(party)} dots between them.*
+---
+EVENT lc_measures_balance when lcMeasureCount(party) == 3 and lcMeasureTotal(party) == 9 and not lcMeasuresSolved(party) and not lcMeasuresFailed(party)
+(lcMeasuresSolved)
+---
+EVENT lc_measures_wrong when lcMeasureCount(party) == 3 and lcMeasureTotal(party) != 9 and not lcMeasuresSolved(party) and not lcMeasuresFailed(party) and at(party, lc_ring) and at(lc_fencers, lc_ring) and able(lc_fencers)
+(lcMeasuresFailed) (lcArenaStarted) (Retract peaceable(lc_fencers).) (Assert assails(lc_fencers, party).)
+---
+SITUATION lc-measures-open at lc_ring
+[id lc_measures_open] [if lcMeasuresSolved] [unless lcArenaWon] *The pan hangs level. Behind the arch, the bolts have drawn back.*
+[id lc_measures_failed] [if lcMeasuresFailed] *The balance has locked with the wrong weight on the pan. Its bell is still quivering.*
+---
+EVENT lc_balance_gate_finished when lcGateRigging(party) and at(party, gate_house) and able(party) and state(calx_gate, raised) and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)) and watch(clock) >= lcGateRigDue(party)
+(no longer lcGateRigging) (lcGateBalanced)
+---
+EVENT lc_balance_gate_interrupted when lcGateRigging(party) and (not at(party, gate_house) or not able(party) or not state(calx_gate, raised) or (at(lc_vanguard, gate_house) and able(lc_vanguard)))
+(no longer lcGateRigging) (lcGateRigInterrupted)
+---
+EVENT lc_balanced_gate_drops when lcGateLowering(party) and state(calx_gate, raised) and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)) and watch(clock) >= lcGateLowerDue(party)
+(calx_gate is freed) (no longer lcGateLowering)
+---
+EVENT lc_balanced_gate_interrupted when lcGateLowering(party) and (not state(calx_gate, raised) or (at(lc_vanguard, gate_house) and able(lc_vanguard)))
+(no longer lcGateLowering)
+---
+SITUATION lc-balanced-gate at gate_house
+[id lc_balanced_gate] [if lcGateBalanced] *A rope runs from the gate wheel to a basket of broken stone.*
+[id lc_balance_interrupted] [if lcGateRigInterrupted] [unless lcGateBalanced] *The unfinished rope and basket lie by the wheel.*

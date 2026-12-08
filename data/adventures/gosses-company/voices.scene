@@ -1,0 +1,28 @@
+---
+id: pentrice
+title: Gosse's Company
+description: What each of the company makes of Pentrice by what they are; the requiem for the lamplighter, said alone or said before his son; a playbill for a ship that came ashore; the lamplighter's pole.
+---
+EVENT tunstall_polishes when hour(clock) == 6 and tday(pentrice) >= 1 and tday(pentrice) <= 4 and at(tunstall, office_hall) and not pensionTaken(gosse)
+(Retract at(tunstall, office_hall).) (tunstall to nave)
+---
+EVENT tunstall_polished when hour(clock) >= 7 and at(tunstall, nave)
+(Retract at(tunstall, nave).) (tunstall to westgate)
+---
+// ── The Ship That Came Late: a playbill from the south ─────────────────────────────────────────────────────────
+// Players are the first to hear any prodigy and the first to put it on. If, in the world, the ship Remainder has been
+// given harbour at the House of Doors, the story has come up the roads by now, and Inchbald has been sent the bill.
+SCENE inchbald-ship with inchbald
+> [id inchbald_ship] [once] [when befell(remainder_harboured)] Ask Inchbald about the bill he is printing for a company from the south
+*'A calf with two heads is a calf with two heads,' says Inchbald, with the reverence of a man at a shrine, and slides a proof across the stone. THE SHIP THAT CAME LATE, OR, THE MARINERS OF NO WEATHER. A NEW AND TRUE HISTORY, WITH MACHINERY. BY THE LORD WARDEN'S MEN LATE OF SENNET. 'They say a ship came up out of a cellar in the south,' he says. 'Full of people who had been sailing since before their grandmothers. They sent the bill ahead of the news. Machinery,' he adds, wetly, 'is a trap and a rope and a boy.' He looks at the proof with something very like longing. 'I could have set a stage for that.'*
+(learn ship_bill)
+---
+SCENE pudding-ship with pudding
+> [id pudding_ship] [once] [if you know ship_bill] [if inCompany] Show Pudding the bill for The Ship That Came Late
+*Pudding reads it standing on one foot, and then the other.*
+JEM. A ship in a cellar. Full of ghosts who can't get home.
+*He lowers the paper.*
+JEM. We have a Ghost who can't get home. We have a bear. Why have we not got machinery?
+*Hepzibah, from the prompt-corner, without looking up:*
+HEPZIBAH. Because it is not licensed.
+PUDDING (one foot on a hamper, and goes to practise being seasick). Neither is the ship.

@@ -1,0 +1,216 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+SITUATION m-square-scene at m_square
+*Marlcross keeps its Fair under a chestnut and a gallows with nothing on it. Stalls of cloth and cheese and bad pewter; a magistrate's chair set out under a canopy; a bailiff eating a pie as he walks, in a manner that suggests he does it professionally. Every door on the square is open, and from several of them comes the noise of a person explaining something.*
+---
+SITUATION m-house-scene at m_house
+*A tall house with a cold stove and a good table, laid for two and somewhat over-laid for one. A woman's workbasket has been kicked under a chair. There is a smell of dinner that has been kept hot for a husband who is not the one who ate it.*
+---
+SITUATION m-shop-scene at m_shop
+*A goldsmith's shop smaller than its sign: a counter, a scale, a hanging row of chains in their order of vanity. A man in an apron is writing a long, hurt invoice with his tongue out.*
+---
+SITUATION m-parlour-scene at m_parlour
+*A parlour hung with red cloth that has seen better arguments. A hearth, a lute with a cracked belly, a small dog that has been given too much to eat. The room is warmer than the people in it.*
+---
+SITUATION m-inn-scene at m_inn
+*The Mermaid's tap: low and brown, a landlord with a tankard for every complaint, a settle where two travellers sit with their luggage between their feet like men waiting for a ship.*
+---
+SITUATION m-lockup-scene at m_lockup
+*A stone cell as small as a pantry, with a bench, a bucket and a window the width of a hand. Someone before you has cut into the lintel in a clerkly hand: IT WAS NOT ME.*
+---
+SITUATION m-priory-scene at m_priory
+*The Priory of the Shore-Mother has a gate like a mouth, a bell, and a small garden with beans in it. It is the only quiet thing in the town. A sister is weeding as if the day had not happened.*
+---
+PERSON cr: Corbet of Marlcross, at m_shop
+Role "a cloth-merchant of the town, married, in a good coat". Ancestry human. Peaceable. Pronouns he.
+Manner jovial.
+*A broad, rosy man in a good coat, who laughs at his own remarks half a second before he makes them.*
+CORBET (he says). Corbet Ashlar. Cloth. You will have heard of me, or you will in a minute.
+---
+PERSON cv: Corbet of Evesholm, nowhere
+Role "a cloth-merchant of Evesholm, come to the Fair, unmarried, in the same coat". Ancestry human. Peaceable.
+Pronouns he. Manner grim.
+*A broad man in a good coat, who does not laugh at anything. He has the face of the man at the next stall, which you cannot place until you have looked twice. 'Corbet,' he says. 'Ashlar. Evesholm. I have been called a good many things in this town since breakfast.'*
+---
+PERSON dr: Jibb of Marlcross, at m_house
+Role "the Marlcross Corbet's servant, a short man who is used to being right". Ancestry human. Peaceable.
+Pronouns he. Manner cheerful.
+*A short, round, belligerent man with a ladle in his belt.*
+JIBB. I have never in my life been beaten twice before noon.
+---
+PERSON dv: Jibb of Evesholm, nowhere
+Role "the Evesholm Corbet's servant, a short man who is used to being wrong". Ancestry human. Peaceable.
+Pronouns he. Manner cheerful.
+*A short, round, hopeful man with a ladle in his belt. He has been beaten twice since breakfast by people he has never met and accepts it with the mild air of one who has always suspected the world of this.*
+---
+PERSON tilde: Tilde Ashlar, at m_house
+Role "the Marlcross Corbet's wife". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*Sleeves up, spoon in hand though there is nothing in the pot, Tilde Ashlar is lean and handsome and furious.*
+TILDE. Corbet came home at noon, (beat) and ate my dinner, and called my sister his heart, and asked for the key to a chest we have not got.
+---
+PERSON luce: Luce Hatherley, at m_house
+Role "Tilde's sister, who is staying". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*Luce Hatherley is nineteen, with ink on her thumb and a brother-in-law she is no longer sure of.*
+LUCE. He called me his heart, (beat) and I thought, that's new.
+---
+PERSON gleed: Gideon Gleed, at m_shop
+Role "a goldsmith". Ancestry human. Peaceable. Pronouns he. Manner proud.
+GIDEON (says the goldsmith). Gleed. To whom I am owed ninety pennies, a chain, and an apology, in that order.
+---
+PERSON cinnabar: Madam Cinnabar, at m_parlour
+Role "a woman who keeps a parlour". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*A woman of forty in red, watching you over a glass.*
+MADAM (she says). Sit. Everything on this table has a price, and the dog is the only guest who has paid it.
+---
+PERSON pomphrey: Alderman Pettibone Pomphrey, at m_square
+Role "the magistrate of the Fair". Ancestry human. Peaceable. Pronouns he. Manner proud.
+ALDERMAN (says the magistrate) (to the square in general). POMPHREY. Alderman. I am sitting. Nobody is to be taken before me who is not guilty, and nobody is guilty who is not taken before me.
+---
+PERSON grabb: Walt Grabb, at m_square
+Role "the bailiff of the Fair". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*Pastry on his chin, a staff waving at the sky: the bailiff.*
+GRABB. Arrests! Any arrests? I have had a quiet morning.
+---
+PERSON tuckett: Dr Tuckett, at m_square
+Role "a schoolmaster who also exorcises". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*Three books under one arm and a bottle in the pocket: Dr Tuckett, thin and dry as a stick. 'Possession,' he says, with satisfaction, 'is generally of someone behaving unlike himself. This is my field. I have not yet found anyone who was behaving like himself.'*
+---
+PERSON everard: Mother Everard, at m_priory
+Role "the Prioress of the Shore-Mother". Ancestry human. Peaceable. Pronouns she. Manner compassionate.
+*An old woman in grey, who is watching the gate and has been since breakfast.*
+MOTHER (she says). There are always, on a day like this one, (beat) those who come to us in a hurry.
+---
+// The day begins when the company comes into the square. d is read from e1Start.
+EVENT e1_begin when at(party, m_square) and not e1On(rierdan) and at(kit, ?k0)
+(Assert e1On(rierdan).) (Set e1Start(rierdan) to watch(clock).) (Retract at(kit, ?k0).) (kit to m_house) (cv to m_inn) (dv to m_inn)
+---
+// Incidents, in order. Each fires once, unless the company has stopped it; each says what it did if the company is there.
+EVENT rp_i1p when e1On(rierdan) and not i1(rierdan) and watch(clock) >= e1Start(rierdan) + 6 and pledged(cv)
+(Assert i1(rierdan).) (Assert i1said(rierdan).)
+---
+EVENT rp_i1 when e1On(rierdan) and not i1(rierdan) and watch(clock) >= e1Start(rierdan) + 6 and not pledged(cv) and at(cv, ?c1) and at(dr, ?d1)
+(Assert i1(rierdan).) (Retract at(cv, ?c1).) (Retract at(dr, ?d1).) (cv to m_house) (dr to m_house) (Assert houseBarred(rierdan).)
+---
+SITUATION m-house-barred at m_house
+[when houseBarred(rierdan)] *The door of the Corbets' house is barred from within, and beyond it a man's voice, indignant, is asking to be let into his own dinner.*
+---
+SITUATION m-chain-worn at m_square
+[when chainTaken(rierdan) and not e1Done(rierdan)] *A stranger in a merchant's good coat crosses the square with a heavy gold chain on his chest that the whole square remembers being ordered by the other one.*
+---
+EVENT rp_i2p when i1(rierdan) and not i2(rierdan) and watch(clock) >= e1Start(rierdan) + 12 and pledged(cv)
+(Assert i2(rierdan).) (Assert i2said(rierdan).)
+---
+EVENT rp_i2 when i1(rierdan) and not i2(rierdan) and watch(clock) >= e1Start(rierdan) + 12 and not pledged(cv) and at(dv, ?d2)
+(Assert i2(rierdan).) (Retract at(dv, ?d2).) (dv to m_square)
+---
+EVENT rp_i3p when i2(rierdan) and not i3(rierdan) and watch(clock) >= e1Start(rierdan) + 14 and pledged(cr)
+(Assert i3(rierdan).)
+---
+EVENT rp_i3 when i2(rierdan) and not i3(rierdan) and watch(clock) >= e1Start(rierdan) + 14 and not pledged(cr) and at(cr, ?c3)
+(Assert i3(rierdan).) (Retract at(cr, ?c3).) (cr to m_square)
+---
+EVENT rp_i3b when i3(rierdan) and not i4(rierdan) and watch(clock) >= e1Start(rierdan) + 18 and not pledged(cr) and not pledged(cv) and at(cr, ?c4) and at(cv, ?v4)
+(Assert i4(rierdan).) (Retract at(cr, ?c4).) (cr to m_parlour) (Retract at(cv, ?v4).) (cv to m_square) (Assert chainTaken(rierdan).) (Retract houseBarred(rierdan).)
+---
+EVENT rp_i3bp when i3(rierdan) and not i4(rierdan) and watch(clock) >= e1Start(rierdan) + 18 and (pledged(cr) or pledged(cv))
+(Assert i4(rierdan).) (Assert i4said(rierdan).) (Retract houseBarred(rierdan).)
+---
+EVENT rp_i5p when i4(rierdan) and not i5(rierdan) and watch(clock) >= e1Start(rierdan) + 26 and debtPaid(rierdan)
+(Assert i5(rierdan).) (Assert i5said(rierdan).)
+---
+EVENT rp_i5 when i4(rierdan) and not i5(rierdan) and watch(clock) >= e1Start(rierdan) + 26 and not debtPaid(rierdan) and at(gleed, ?l5) and at(grabb, ?g5)
+(Assert i5(rierdan).) (Retract at(gleed, ?l5).) (gleed to m_parlour) (Retract at(grabb, ?g5).) (grabb to m_parlour)
+---
+EVENT rp_i5a when i5(rierdan) and not crArrested(rierdan) and not dvArrested(rierdan) and watch(clock) >= e1Start(rierdan) + 28 and not pledged(cr) and at(cr, ?c5) and at(grabb, ?g5a) and at(gleed, ?l5a)
+(Assert crArrested(rierdan).) (Retract at(cr, ?c5).) (cr to m_lockup) (Retract at(grabb, ?g5a).) (grabb to m_lockup) (Retract at(gleed, ?l5a).) (gleed to m_square)
+---
+EVENT rp_i6p when i5(rierdan) and not i6(rierdan) and watch(clock) >= e1Start(rierdan) + 34 and tuckettHeld(rierdan)
+(Assert i6(rierdan).)
+---
+EVENT rp_i6 when i5(rierdan) and not i6(rierdan) and watch(clock) >= e1Start(rierdan) + 34 and not tuckettHeld(rierdan) and at(tuckett, ?t6)
+(Assert i6(rierdan).) (Retract at(tuckett, ?t6).) (tuckett to m_lockup) (Assert crBound(rierdan).)
+---
+EVENT rp_i7 when i6(rierdan) and not i7(rierdan) and watch(clock) >= e1Start(rierdan) + 40 and at(cv, ?c7) and at(dv, ?d7)
+(Assert i7(rierdan).) (Retract at(cv, ?c7).) (cv to m_priory) (Retract at(dv, ?d7).) (dv to m_priory)
+---
+EVENT rp_i8 once when i7(rierdan) and watch(clock) >= e1Start(rierdan) + 46 and at(cr, ?c8) and at(tilde, ?t8) and at(tuckett, ?k8) and at(pomphrey, ?p8) and at(grabb, ?g8) and at(gleed, ?l8)
+(Retract at(cr, ?c8).) (cr to m_priory) (Retract at(tilde, ?t8).) (tilde to m_priory) (Retract at(tuckett, ?k8).) (tuckett to m_priory) (Retract at(pomphrey, ?p8).) (pomphrey to m_priory) (Retract at(grabb, ?g8).) (grabb to m_priory) (Retract at(gleed, ?l8).) (gleed to m_priory)
+---
+SITUATION put-masters-together
+> [id put_masters_together] [if you know saw_cr_known] [if you know saw_cv_known] [unless you know two_masters_known] [when e1On(rierdan) and chainTaken(rierdan)] "Lay out the day on the nearest wall in chalk: the two Corbets"
+*A dinner that was eaten twice, a chain that was delivered and not ordered, a door barred against the man who lives behind it: you chalk them in a column, and in a second column who was where, and the two columns agree only if there are two men. You stand back. There are two men.*
+(time 3) (learn two_masters_known)
+> [id put_servants_together] [if you know saw_dr_known] [if you know saw_dv_known] [unless you know two_servants_known] [when e1On(rierdan) and chainTaken(rierdan)] Chalk up the Jibbs as well
+*A third column. Every beating in the town now has an author, who is not the one who got it.*
+(time 2) (learn two_servants_known)
+// The things the company may do to bend the day. Each costs something, and is not the only way.
+> [id pay_gleed] [if you are at m_shop] [if gleed is at m_shop] [when e1On(rierdan) and not debtPaid(rierdan)] Pay Gideon Gleed his ninety pennies for the chain
+*Gleed counts ninety pennies into his palm twice, because he cannot believe it, and crosses the invoice out with a flourish that is nearly a bow.*
+GIDEON. Whoever you are, (beat) you have saved a man from a lock-up he could not have explained.
+(time 0) (pay 9 gold) (Assert debtPaid(rierdan).)
+---
+EVENT rp_meet when e1On(rierdan) and not e1Met(rierdan) and at(cr, ?r) and at(cv, ?r)
+(Assert e1Met(rierdan).)
+---
+EVENT rp_early when e1Met(rierdan) and knows(party, two_masters_known) and knows(party, two_servants_known) and not i5(rierdan) and not e1Early(rierdan) and not e1Priory(rierdan) and not e1Chaos(rierdan) and at(tilde, ?te) and at(everard, ?ev)
+(Assert e1Early(rierdan).) (Assert e1Done(rierdan).) (Retract at(tilde, ?te).) (tilde to m_inn) (Retract at(everard, ?ev).) (everard to m_inn)
+---
+EVENT rp_priory when e1Met(rierdan) and i5(rierdan) and not crBound(rierdan) and not e1Priory(rierdan) and not e1Early(rierdan) and not e1Chaos(rierdan)
+(Assert e1Priory(rierdan).) (Assert e1Done(rierdan).)
+---
+EVENT rp_chaos when e1Met(rierdan) and crBound(rierdan) and not e1Chaos(rierdan) and not e1Early(rierdan) and not e1Priory(rierdan)
+(Assert e1Chaos(rierdan).) (Assert e1Done(rierdan).)
+---
+CHAPTER ch_errors: The Two Pairs when e1On(rierdan) and not e1Done(rierdan)
+*Marlcross is behaving as if it has gone mad, and it has not, and that is worse.*
+---
+// Sides, said and remembered: whose side the company takes is read in the epilogue and in Kit's heart.
+SCENE tilde-side with tilde
+> [id tilde_side] [once] [unless sideTilde] [unless sideCorbet] [when e1On(rierdan)] "Side with Tilde: her husband is behaving like a stranger and she is right"
+*Tilde Ashlar looks at you with a face that is wet and perfectly dry-eyed.*
+TILDE. Thank you. I do not need agreement. I need somebody to say it is not me.
+(sideTilde)
+---
+SCENE corbet-side with cr
+> [id corbet_side] [once] [unless sideTilde] [unless sideCorbet] [when e1On(rierdan)] "Side with Corbet: his wife is shouting at the wrong man"
+CORBET (delighted). Say that again. Louder. In front of her.
+(sideCorbet)
+---
+SCENE luce-heart with luce
+> [id luce_heart] [once] [if you know saw_cv_known] [when e1On(rierdan)] Ask Luce what the man who called her his heart said next
+*Luce turns the ink on her thumb.*
+LUCE. That he was not married, (beat) and that he had a house in Evesholm with a view of a mill. I thought, that is a particular lie.
+*She laughs; it goes wrong.*
+LUCE. He was kind. Kit was kind, too, when he came to the door with the dog.
+---
+SCENE kit-marlcross with kit
+> [id kit_marlcross] [once] [when e1Done(rierdan)] Ask Kit what he made of Marlcross
+*Kit has been quiet since the town came right.*
+KIT. I held the door for her. Luce. She looked at me like I was a person.
+*He pulls at his sleeve.*
+KIT. I do not know what to do about that.
+---
+SCENE cinnabar-ring with cinnabar
+> [id cinnabar_ring] [once] [when e1On(rierdan)] Ask Madam Cinnabar about the ring on her hand
+*She turns her hand so that the stone catches.*
+MADAM CINNABAR. A man who dined here gave me this against a chain he said was coming. Then another man, the same man, called me names in the street. I keep what I am given.
+*She smiles with one side of her mouth.*
+MADAM. Tell me which of them it was, and I will see if it fits.
+---
+SITUATION cinnabar-ring-back with cinnabar
+> [id cinnabar_ring_back] [if you know two_masters_known] [when not ringBack(rierdan) and not f_ring(rierdan)] Show Madam Cinnabar the chalked columns, and ask for the ring back for the Corbet who did not give it
+*She reads the columns as she reads a client, from the bottom.*
+MADAM (she says). Two. Well. That explains the manners.
+*She draws the ring off and puts it in your hand, and tells you what it will cost the Marlcross Corbet, which is a dinner and an apology.*
+(check persuasion fair) (time 1) (Assert ringBack(rierdan).)
+OTHERWISE:
+MADAM CINNABAR. Columns. I have a ring.
+(Assert f_ring(rierdan).)
+---
+SCENE pomphrey-court with pomphrey
+> [id pomphrey_court] [once] [when e1On(rierdan)] Ask the Alderman who he means to try today
+THE ALDERMAN. Whoever is brought, (beat) and I mean to try him before he is brought, to save the court's time.
+*He eats a cherry.*
+ALDERMAN. You will notice that I have not yet been wrong.

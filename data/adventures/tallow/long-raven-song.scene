@@ -1,0 +1,29 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SCENE lc-raven-song with lc_mirror_raven
+> [id lc_raven_song] [once] [unless you know lc_raven_song_known] Ask the raven about her song
+*'Three notes,' she says. 'Sing them back, and I will show you my old line. I cannot carry it any more.' She whistles a high note and a low one. 'Those are the two. I will not tell you twice in the same game.'*
+(learn lc_raven_song_known)
+---
+EVENT lc_song_first when lcSongChoosing(party) and dice(clock) <= 33
+(Set lcSongPattern(party) to 1.) (no longer lcSongChoosing) (lcSongPlaying)
+---
+EVENT lc_song_second when lcSongChoosing(party) and dice(clock) > 33 and dice(clock) <= 66
+(Set lcSongPattern(party) to 2.) (no longer lcSongChoosing) (lcSongPlaying)
+---
+EVENT lc_song_third when lcSongChoosing(party) and dice(clock) > 66
+(Set lcSongPattern(party) to 3.) (no longer lcSongChoosing) (lcSongPlaying)
+---
+SITUATION lc-song-hhl at lc_mirror_array
+[id lc_song_hhl] [if lcSongPlaying] [when lcSongStep(party) == 0 and lcSongPattern(party) == 1] *The raven sings high, high, low. Her beak stays open for your answer.*
+[id lc_song_hlh] [if lcSongPlaying] [when lcSongStep(party) == 0 and lcSongPattern(party) == 2] *The raven sings high, low, high. Her beak stays open for your answer.*
+[id lc_song_lhh] [if lcSongPlaying] [when lcSongStep(party) == 0 and lcSongPattern(party) == 3] *The raven sings low, high, high. Her beak stays open for your answer.*
+[id lc_song_waiting] [if lcSongPlaying] [when lcSongStep(party) > 0 and lcSongStep(party) < 3] *The raven waits for the next note.*
+---
+EVENT lc_song_abandoned when lcSongPlaying(party) and (not at(party, lc_mirror_array) or not able(party) or not at(lc_mirror_raven, lc_mirror_array) or not able(lc_mirror_raven))
+(no longer lcSongPlaying) (Set lcSongAgain(party) to watch(clock) + 6.)
+---
+SITUATION lc-song-missed at lc_mirror_array
+[if lcSongMissed] [if lc_mirror_raven is at lc_mirror_array] [when able(lc_mirror_raven)] *The raven makes a sound like a cough. 'That was not it. Give me an hour and we can try again.'*

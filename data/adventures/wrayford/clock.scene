@@ -1,0 +1,29 @@
+---
+id: wrayford
+title: The Third Night
+---
+EVENT dawn_counts when hour(clock) == 6 and not dawned(wray) and watch(clock) >= 6
+(Increase dayN(wray) by 1.) (Assert dawned(wray).)
+---
+EVENT dawn_passes when hour(clock) != 6 and dawned(wray)
+(Retract dawned(wray).)
+---
+// The drawbridge goes up at the curfew bell, for the night barges and against the night, and comes down at dawn.
+THING drawbridge: the drawbridge, on drawbridge_span is scenery
+DOWN. The drawbridge is down.
+RAISED (blocking). The drawbridge stands up against the sky on its chains. Nobody crosses the river by it until it comes down at dawn.
+---
+EVENT curfew_raises when hour(clock) >= 22 and state(drawbridge, down)
+(drawbridge is raised)
+---
+EVENT small_hours_raised when hour(clock) < 5 and state(drawbridge, down)
+(drawbridge is raised)
+---
+EVENT dawn_lowers when hour(clock) >= 5 and hour(clock) < 22 and state(drawbridge, raised)
+(drawbridge is down)
+---
+EVENT arrives_at when at(party, ?p) and not visitedNow(?p)
+(Assert visitedNow(?p).)
+---
+EVENT leaves_from when visitedNow(?p) and not at(party, ?p)
+(Retract visitedNow(?p).) (Assert visitedBefore(?p).)

@@ -1,0 +1,305 @@
+---
+id: wrayford
+title: The Third Night
+---
+// ── Mercer Hill ───────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION hill-scene at mercer_hill
+[id hill_scene] [when not dark() and not visitedBefore(mercer_hill)] *Mercer Hill: the houses of people who no longer have to live near what they sell. Gardens with walls, a view down over the roofs to the river and the bridge, a row of young limes. From up here you can see the gatehouse square and small at the end of the bridge, and what hangs from it, and somebody on this hill has planted the limes so that one day, when they are grown, nobody will have to.*
+[id hill_again] [when not dark() and visitedBefore(mercer_hill)] *Mercer Hill: walled gardens, the young limes, the view of the bridge.*
+[id hill_night] [when dark()] *Mercer Hill at night: lit windows behind garden walls, and the river below, and the brazier on the gatehouse leads, very small.*
+---
+// ── The reeve ─────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION study-scene at hulme_study
+*The reeve's study: books of the city's statutes, a map of the bridge with every arch numbered, a fire, two chairs, and a desk with the reeve's seal on it in a dish, and a stack of papers in a round careful clerk's hand.*
+---
+PERSON hulme: Simon Hulme, at guild_hall
+Role "the Reeve of Wrayford, grey and careful". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*Simon Hulme stops signing, caps the ink, and you watch him decide, in the space of a breath, to be the reeve and not anything else.*
+SIMON. You have come about Tuesday. Everyone has. I will tell you what I tell everyone, and you may judge what it costs me.
+AGAIN:
+*Simon Hulme puts the pen down at once this time, which costs him something.*
+SIMON. You will have heard more by now than I have. Sit, and tell me the worst of it first. I would rather not be surprised on the stairs.
+---
+EVENT hulme_court when hour(clock) >= 9 and hour(clock) < 17 and not at(hulme, guild_hall) and not hulmeAway(hulme)
+(hulme to guild_hall)
+---
+EVENT hulme_home when (hour(clock) >= 17 or hour(clock) < 9) and not at(hulme, hulme_study) and not hulmeAway(hulme)
+(hulme to hulme_study)
+---
+SCENE hulme-why with hulme
+> [id hulme_why] [once] Ask the reeve why the dead must stay on the rail
+*'Because the captain comes at dusk on the third day,' says Simon Hulme, 'and asks one question: is Wrayford in rebellion. If she finds the city quiet and its ringleaders on the rail, she takes the toll money and goes home. If she finds it in rebellion, the lord's law is ten hanged for every rider hurt and the carters' row burned to the stones.' He says it as if he had said it many times, to himself. 'Three men on a rail, or thirty. I have kept this city twenty years.' His hand is flat on the desk. 'I did not hang them. I would have brought them to the lord's court. The riders carried a warrant I was not shown.'*
+(learn hulme_reasons)
+> [id answer_cut] [once] [if hulmeAsked] [unless hulmeAnswered] "Tell him: cut them down, and let the captain find a city that buries its dead"
+*He shuts his eyes.*
+SIMON (he says). A city that buries its dead. That's a thing to say. That's a fine thing.
+*He opens them.*
+SIMON. And when she asks who cut them down against the lord's warrant?
+*He waits. You do not have an answer, and he sees it.*
+SIMON (he says) (gently). No. Neither have I.
+*But he does not look away from you.*
+(hulmeAnswered) (Increase hulmeMoved(hulme) by 1.)
+> [id answer_liberty] [once] [if hulmeAsked] [unless hulmeAnswered] "Tell him: give them to the Liberty, and let the Abbess's charity be the city's cover"
+*That makes him look up properly. 'The Liberty,' he says slowly. 'If the Abbess claimed them. If the Bench gave me leave, which they won't, for nothing. If the crossing were ruled lawful at the chain, so it's not a felon's goods going over the bridge.' He is counting on his fingers like a clerk. 'Then it's not the city releasing rebels. It's the Liberty taking up its dead, as it has the right, and the city standing aside, as it must.' He looks at you. 'Get me those three things, and I'll give them up before the captain's in sight.'*
+(hulmeAnswered) (learn charity_path)
+> [id answer_hang] [once] [if hulmeAsked] [unless hulmeAnswered] "Tell him: then hang me beside him"
+*He flinches. It is the first thing that has touched him, and he cannot hide it. 'Don't,' he says. 'Don't say that to me.' He gets up and goes to the window and stands with his back to you for a long time. 'Get out,' he says at last, quite gently. 'Go home to your mother.'*
+(hulmeAnswered) (Increase hulmeMoved(hulme) by 1.)
+// After the Bench's clause: its dead are now the Company's surety, and the reeve its bailiff. Anyone may say so.
+> [id hulme_clause] [once] [when clauseWorse(wray) and stillHanging()] Put it to the reeve that the Bench has made his dead the Company's surety, and him its bailiff
+*He has the Remonstrance on his desk; he has read it more than once.*
+SIMON (he says). Its surety. Yes.
+*He turns it face down.*
+SIMON. I kept them on the rail for the city. Three men, so that it should not be thirty. And the Company has written under my seal that they stay there till its riot-money is counted.
+*He looks at the decree on the wall, in his son's hand.*
+SIMON. I did not hang men to be a debt-collector's pledge.
+*He does not say anything else, but he has not turned the paper back over.*
+(Increase hulmeMoved(hulme) by 1.)
+> [id hulme_release] [once] [if stranger] [if you know hulme_reasons] Ask the reeve what would let him release the dead
+*He considers you: a stranger, who has no stake, and is asking anyway.*
+SIMON (he says). Cover. If the Abbess of Overbridge claimed them, they'd be the Liberty's, not the city's rebels. If the Bench gave me leave. If the crossing at the chain were ruled lawful, so it's not a felon's goods going over the bridge. Three things.
+*He shakes his head.*
+SIMON. The Bench will give nothing for nothing, and the Abbess gives nothing at all.
+(learn charity_path)
+> [id hulme_kit] [once] [if you know kit_plan] [when not kitStoodDown(kit) and not kitTurned(kit) and not kitTaken(kit) and not kitBetrayed(kit)] Tell the reeve what Kit Pardoe means to do tomorrow night
+*The reeve listens with his hand over his eyes.*
+SIMON (he says). The counting-house. He'd hang. They'd hang him with his father.
+*He takes his hand away.*
+SIMON. I'll have him taken up tonight, before. The cellar's dry. It's better than the rope.
+*He looks at you.*
+SIMON. He'll not forgive you.
+(Assert kitBetrayed(kit).) (Assert kitTaken(kit).) (Set kitTrust(kit) to 0.)
+---
+EVENT kit_taken_up when kitBetrayed(kit) and not at(kit, guild_cellar) and not travelsWith(kit, party)
+(kit to guild_cellar) (Assert kitTaken(kit).)
+---
+// ── Hal ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hal: Hal Hulme, at guild_hall
+Role "the reeve's son, who writes his father's papers". Ancestry human. Peaceable. Pronouns he.
+Manner compassionate.
+*Hal Hulme is copying a fair hand out of his father's rough one, and has a second sheet at his elbow that he lays face down, unhurriedly, before he stands. For a moment he is twelve years old and caught at it; then he is not.*
+HAL. Father's papers. I write them. I do not decide them.
+AGAIN:
+*Hal Hulme has the second sheet face up this time, and does not trouble to cover it.*
+HAL. I decided, (beat) that if you were going to tell my father, you would have done it by now.
+---
+EVENT hal_clerk when hour(clock) >= 9 and hour(clock) < 18 and not at(hal, guild_hall) and not halAway(hal)
+(hal to guild_hall)
+---
+EVENT hal_starling when hour(clock) >= 18 and hour(clock) < 21 and not at(hal, starling) and not halAway(hal)
+(hal to starling)
+---
+EVENT hal_home when (hour(clock) >= 21 or hour(clock) < 9) and not at(hal, hulme_study) and not halAway(hal)
+(hal to hulme_study)
+---
+SCENE hal-hello with hal
+> [id hal_hello] [once] [if homecomer] Ask Hal how he has been
+*He does not get up.*
+HAL (he says) (as if you were a word he had been trying to remember for three years). You've got thin. I wrote to you. Three times. I didn't send them. I've been writing my father's letters instead.
+*A breath.*
+HAL. His decrees.
+*He looks down at the paper under his hand.*
+HAL. I wrote that one. On the gatehouse door. In my best hand.
+*His face does something, and stops.*
+HAL. I'm glad you've come. I'm sorry it's now.
+---
+SITUATION starling-hal at starling
+[if hal is at starling] *Hal Hulme is sitting on the starling with his legs over the water and his back to the pier, where the two sets of initials are cut, as if he had been there every evening for three years.*
+---
+SCENE hal-confess with hal
+> [id hal_confess] [once] [if you know hand_match] [unless halConfessed] Tell Hal you have read his letter in Gault's coat
+*He goes white, and then he goes very still, the way his father does.*
+HAL (he says). Yes. I wrote it.
+*He does not look away.*
+HAL. My father said the riders would take them for the lord's court. That's what he believed; he hadn't seen the warrant. The young ones were going to burn the counting-house, and the chain was already gone, and I thought: if the old ones are taken quietly on the road there'll be no more fire, and they'll be fined at the court, and that will be all.
+*His hands are shaking and he puts them flat on his knees.*
+HAL. They hanged them on the road at sunrise. I have not slept. I have written the decree that keeps them there, in my best hand, because my father told me to and I had already done the other thing.
+*He looks at you.*
+HAL. Do what you like with it. I'd tell Kit myself if I thought he'd let me finish.
+(halConfessed) (learn hal_wrote)
+> [id hal_tell_father] [once] [if halConfessed] [when not halToldFather(hal) and not halKept(hal)] Tell Hal he must tell his father
+*He nods, slowly, as if you had told him the time.*
+HAL (CONT'D). Yes.
+*He gets up.*
+HAL. Tonight. When he comes in.
+*At the door he stops.*
+HAL (he says). He'll resign. Or he won't, and that'll be worse.
+(Assert halToldFather(hal).) (Increase hulmeMoved(hulme) by 2.)
+> [id hal_keep] [once] [if halConfessed] [when not halToldFather(hal) and not halKept(hal)] Tell Hal you'll keep it between the two of you
+*Hal laughs, once, without any sound.*
+HAL. That's worse. You know that. That's worse than telling.
+*But he takes your hand, on the stone between you, where the initials are, and holds on to it as if the river might take one of you.*
+(Assert halKept(hal).)
+---
+SCENE kit-told-hal with kit
+> [id kit_told_hal] [once] [if you know hal_wrote] [when not halTold(kit) and not kitTaken(kit)] Tell Kit who sent the riders to the fell road
+*Kit hears you out without a sound. Then he stands up.*
+KIT. Hal. Hal Hulme.
+*He looks at his hands as if they were somebody else's.*
+KIT. He used to fish with us. Off the starling.
+*He goes, without another word, toward the bridge.*
+(Assert halTold(kit).) (Assert kitHunting(kit).)
+---
+// Kit goes for Hal at the starling at dusk, unless someone is there to stop it.
+EVENT kit_finds_hal when kitHunting(kit) and at(hal, starling) and not kitTaken(kit) and not halHurt(hal) and not at(party, starling)
+*Word comes along Bridge Street at dusk: Kit Pardoe went down through the bridge chapel to the starling where Hal Hulme sits of an evening, and there was shouting under the arch, and Hal Hulme was pulled out of the river below the bridge by the fish-wives with his head cut open, alive, and Kit is in the Guildhall cellar.*
+(Assert halHurt(hal).) (Assert kitTaken(kit).) (Retract kitHunting(kit).) (kit to guild_cellar) (Assert halAway(hal).) (hal to hulme_study)
+---
+EVENT kit_comes_down when kitHunting(kit) and at(hal, starling) and at(party, starling) and not at(kit, starling) and not kitTaken(kit)
+(kit to starling)
+---
+// ── Alderman Gidley ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION parlour-scene at gidley_parlour
+*A parlour of the best kind: a Turkey carpet, a harpsichord nobody plays, a view of the river through good glass, and over the fire a sampler: WE BEAR THE CROSSING. The blinds of the room above are drawn, for the aunt.*
+---
+PERSON gidley: Alderman Prosper Gidley, at gidley_parlour
+Role "the Master of the Worshipful Company of the Bridge, in a blue gown". Ancestry human. Peaceable.
+Pronouns he. Manner jovial.
+*Alderman Gidley takes your hand in both of his, which are warm and soft, and holds it.*
+ALDERMAN. Terrible days. Terrible. Sit down.
+AGAIN:
+*Alderman Gidley takes your hand in both of his, again, and the grip is a little less warm than before and a little longer.*
+ALDERMAN. Friend. You are in Wrayford yet. How very good of you. How very kind.
+---
+// Breakfast at home; at nine to the gatehouse, where he weeps; the Guildhall; home to dine.
+EVENT gidley_weeps when hour(clock) >= 9 and hour(clock) < 10 and stillHanging() and not at(gidley, gate_road)
+(gidley to gate_road)
+---
+EVENT gidley_hall when hour(clock) >= 10 and hour(clock) < 17 and not at(gidley, guild_hall)
+(gidley to guild_hall)
+---
+EVENT gidley_dines when (hour(clock) >= 17 or hour(clock) < 9) and not at(gidley, gidley_parlour)
+(gidley to gidley_parlour)
+---
+EVENT weeping_ends when hour(clock) == 10 and weptToday(gidley)
+(Retract weptToday(gidley).)
+---
+SCENE gidley-toll with gidley
+> [id gidley_toll] [once] Ask Alderman Gidley about the toll
+ALDERMAN (CONT'D). A scandal.
+*He sits back.*
+ALDERMAN. An imposition. The lord has no more right to tax that bridge than to tax the river.
+*He shakes his head.*
+ALDERMAN. The Company opposed it with every fibre. And when it came, we took the farm of it ourselves, at great expense, so that it should at least be collected by Wrayford men, with Wrayford hearts, and not by some stranger.
+*He pats your hand.*
+ALDERMAN. We are drawing up a Remonstrance. Tomorrow, at noon. You must come and speak, if you like. All are welcome. It costs nothing.
+(learn remonstrance_called)
+> [id gidley_aunt] [once] [if you know corbin_strike] Ask the Alderman about his aunt
+*Gidley's face falls into its folds.*
+ALDERMAN (CONT'D). Aunt Letitia. Since Tuesday. In the blue room, with the blinds drawn and Mistress Gidley not able to go up.
+*He takes out his handkerchief.*
+ALDERMAN. That old man at the Acre will not dig, because of the carters. The Company has offered him double fees. Treble.
+*He blows his nose.*
+ALDERMAN. He laughed at the Company's clerk. Laughed.
+> [id gidley_bargain] [once] [if you know kit_driving] [unless bargainMade] Tell Alderman Gidley who was really driving Wat Pardoe's cart
+*Gidley listens with his mouth a little open. Then he seizes your hand in both of his.*
+ALDERMAN. The son. And the father died for him. Oh, that is beautiful. That is a ballad.
+*His eyes are wet. Then they are not.*
+ALDERMAN. The captain will want a ringleader alive to take back to the lord. A live one is worth three on a rail. Give us the boy, and the Company will ask the captain to let the dead be buried, as a mercy, justice having been done.
+*He takes a purse from his desk and puts it on the table between you.*
+ALDERMAN. Forty crowns, for your trouble. For the city's sake.
+(bargainMade)
+---
+EVENT kit_sold_taken when kitSold(kit) and not at(kit, guild_cellar)
+(kit to guild_cellar) (Retract travelsWith(kit, party).)
+---
+SCENE gidley-flask with gidley
+> [id gidley_flask] [once] [when carries(actor, company_flask) and not audited(gidley)] Show Alderman Gidley the Company's oil flask from the ash of the toll-house
+*Gidley turns the flask over in his soft hands and sees the gold bridge stamped on it, and goes slowly purple. 'Ours,' he says. 'Our oil. In the toll-house.' He stands up. 'Pinch.' He rings a bell. 'If that man has been at the Company's takings,' and his voice shakes with a grief more real than any you have heard from him, 'then the Company has been robbed. Robbed! By its own servant!' He sends for Pinch's room to be opened. When the clerk comes back he is carrying the toll day-book, and Gidley reads three pages and closes it and puts it on the fire, and watches it burn, and turns to you with tears in his eyes. 'For the Company's good name,' he says. 'Pinch leaves Wrayford at dawn. Not a word of this, I beg of you.'*
+(Assert audited(gidley).) (Assert pinchDismissed(pinch).) (learn gidley_burned_book)
+---
+EVENT daybook_burned when audited(gidley) and not carries(party, daybook)
+(Retract at(daybook, pinch_room).)
+---
+EVENT pinch_leaves when pinchDismissed(pinch) and hour(clock) == 6 and not pinchGone(pinch)
+(Assert pinchGone(pinch).) (pinch to limbo)
+---
+// Mistress Gidley, and the ice.
+PERSON honoria: Honoria Gidley, at gidley_parlour
+Role "the Alderman's wife, in black for the aunt". Ancestry human. Peaceable. Pronouns she.
+Manner compassionate.
+*Mistress Gidley is working a sampler of the Bridge in black silk on black linen, which can be read only by tilting it to the window. She takes the needle from her mouth.*
+HONORIA (she says). Oh. Visitors. Prosper will be so glad. He has been so low.
+AGAIN:
+*Mistress Gidley has finished a leaf of the black bridge and started on another, and cannot tell you which arch it is.*
+HONORIA (she says). Prosper is out, (beat) being low somewhere. He will be so sorry.
+---
+SCENE honoria-aunt with honoria
+> [id honoria_aunt] [once] Ask Mistress Gidley about her aunt
+HONORIA (CONT'D). Aunt Letitia.
+*She puts the sampler down.*
+HONORIA. Ninety-one. Upstairs, in the blue room, since Tuesday, with the ice-man going up and down the back stairs four times a day with blocks, and the whole house smelling of lilies, and I cannot go up.
+*She looks at the window, where the river is.*
+HONORIA. Because an old man at the Acre will not dig while those poor men are on the bridge. And Prosper says the bridge is the lord's business and the Company cannot interfere.
+*She pricks herself, and does not notice.*
+HONORIA. I do think a Company that can farm a toll could manage a funeral.
+(learn corbin_strike)
+> [id honoria_ice] [once] [if you know corbin_strike] [unless iceGiven] Ask Mistress Gidley for a block of ice for the toll-keeper's boy
+HONORIA (CONT'D). The Hobday boy.
+*Her hand goes to her mouth.*
+HONORIA. In this heat. Oh, that poor woman.
+*She is already on her feet.*
+HONORIA. Tobias! Tobias, a block for the toll-keeper's house, the biggest, and don't tell the Alderman.
+*To you, low:*
+HONORIA. He'll say it's the Company's ice. It's my ice. I married it.
+(iceGiven) (ice_gift to ice_house) (learn ice_waiting)
+> [id honoria_lobby] [once] [if you know corbin_strike] [if you know remonstrance_called] [when not honoriaLobbies(honoria)] Tell Mistress Gidley that if the carters come down, Corbin will dig for her aunt
+*She sits very still.*
+HONORIA (CONT'D). If the carters come down.
+*She looks at the ceiling, through which is the blue room.*
+HONORIA. The Remonstrance is tomorrow at noon.
+*Her mouth goes thin.*
+HONORIA. Prosper will do as I tell him, for once. He'll speak for whatever lets that old man dig. You tell me what to make him say, and he'll say it.
+(Assert honoriaLobbies(honoria).)
+---
+// The ice-house: Tobias Wren by day, who sells to the Hill and to nobody else; locked at night.
+SITUATION icehouse-scene at ice_house
+*Down a stair into the hill: a brick dome, cold enough to make your breath smoke, and straw, and under the straw, blocks of last winter's river, grey and sweating.*
+---
+PERSON tobias: Tobias Wren, at ice_house
+Role "the Alderman's ice-man, in a sacking cape". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*Tobias Wren straightens up from the straw with a pair of tongs.*
+TOBIAS. Hill houses only. Alderman's orders.
+AGAIN:
+*Tobias Wren has put the straw back over the block by the time you are through the door.*
+TOBIAS (with less conviction). Hill houses only. I will not say what the ice is for, and you will not ask, and we will both have a cooler evening.
+---
+SCENE tobias-blue-room with tobias
+> [id tobias_blue_room] [once] Ask Tobias Wren who the ice is for
+TOBIAS (CONT'D). The blue room, mostly.
+*Tobias leans on the tongs.*
+TOBIAS. Four blocks a day up the back stairs since Tuesday, and lilies, and the window kept shut.
+*He looks at the straw.*
+TOBIAS. Ninety-one, she was. And the old man at the Acre won't dig.
+*He turns a block over to its cold side.*
+TOBIAS. There's ice in here for a fortnight, if the weather holds. After that I'd not want to be the one carrying it up.
+---
+EVENT tobias_day when hour(clock) >= 8 and hour(clock) < 18 and not at(tobias, ice_house)
+(tobias to ice_house)
+---
+EVENT tobias_night when (hour(clock) >= 18 or hour(clock) < 8) and at(tobias, ice_house)
+(Retract at(tobias, ice_house).) (tobias to limbo)
+---
+THING ice_lock: the ice-house door, on ice_door
+LOCKED (blocking). The ice-house door is padlocked for the night.
+OPEN. The ice-house door is unlocked.
+Change pick "Pick the padlock on the ice-house door" from locked to open needing lockwork.
+Change wrench "Wrench the padlock's hasp off the ice-house door" from locked to open needing brawn.
+---
+EVENT ice_locked when (hour(clock) >= 18 or hour(clock) < 8) and state(ice_lock, open) and not iceForced(wray)
+(ice_lock is locked)
+---
+EVENT ice_unlocked when hour(clock) >= 8 and hour(clock) < 18 and state(ice_lock, locked)
+(ice_lock is open) (Retract iceForced(wray).)
+---
+EVENT ice_forced when state(ice_lock, open) and (hour(clock) >= 18 or hour(clock) < 8) and not iceForced(wray)
+(Assert iceForced(wray).)
+---
+SCENE tobias-sell with tobias
+> [id tobias_sell] [once] [unless iceGiven] Ask Tobias Wren to sell you a block of ice
+TOBIAS (CONT'D). Hill houses only.
+*He looks at you.*
+TOBIAS. What for?
+*You tell him. He goes on looking. Then he takes a block out of the straw with his tongs and wraps it in sacking and puts it in your arms, and holds out his hand.*
+TOBIAS (he says). Two coin. For the Hobday lad. And it fell off the cart.
+(iceGiven) (ice_gift to ice_house) (learn ice_waiting) (Decrease quantity(actor, gold) by 2.)

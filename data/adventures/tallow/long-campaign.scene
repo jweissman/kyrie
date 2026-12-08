@@ -1,0 +1,237 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_quartermaster: Quartermaster Merren Talwick, at taproom
+Role "a quartermaster sent to provision the Rì's road crews". Ancestry human. Calling warrior. Level 2.
+Peaceable. Pronouns she. Manner stoic.
+*A woman in a weather-stained coat sits with her boots off. A brass wheel is sewn to one sleeve.*
+QUARTERMASTER (she says). Merren Talwick. I am meant to get a repair crew fed. The crew is real. So is the hunger.
+---
+SCENE lc-why with lc_quartermaster
+> [id lc_why] [once] Ask Merren why the road matters
+QUARTERMASTER (CONT'D). The Rì's people can send masons and oil, if there is a road to send them on. A Warden at Quillet told me about a bell that still carried when it was cracked. You cannot keep a shore with good intentions alone.
+*She looks toward Lowen's kitchen.*
+LOWEN (CONT'D). Nor can you feed a village on a promise of masons.
+(learn lc_warden_news)
+> [id lc_enemy] [once] Ask Merren who else wants the road
+QUARTERMASTER (CONT'D). Men who call their master the Dark Lord. They take stores, then offer to protect the people they have made hungry. Their captain ferried me across the Mere one summer. We spent a whole afternoon racing paper boats. He was very bad at it.
+(learn lc_enemy_news)
+> [id lc_offer] [once] [when been(party, adit) and not lcStarted(party)] Ask Merren what she needs from Swallet
+QUARTERMASTER (CONT'D). Word of the entrances, first. Then food for the crew. If you sell a drawing to the buyer on the green, he will pay; I cannot tell you where it will go. Keep it, and any stranger must look for himself. Either way, tell me what you decide. I must send for the crew.
+(learn lc_drawing_risk)
+> [id lc_sallow_ford] [once] [when knows(party, sallowfield_held) and lcCrewSummoned(party) and (lcFed(party) or lcSaved(party)) and not lcCrewArrived(party)] Tell Merren Sallowfield still stands
+MERREN (Merren says). Then the crew can stop there for water and a place to sleep. I will send word. That should save them an hour, if the bank here stays open.
+(lcSallowNews)
+---
+PERSON lc_buyer: the buyer of drawings, at green
+Role "a stranger with a leather case and two clean pencils". Ancestry human. Peaceable. Pronouns he.
+Manner stoic.
+*A man with a leather case is sketching the ridge from the green. 'I pay for a better drawing,' he says. 'Entrances, paths, anything a person would need to find their way in.'*
+---
+PERSON lc_map_courier: a courier with a blue cord, at west_end
+Role "a courier waiting for a drawing". Ancestry human. Peaceable. Pronouns she.
+*A woman with a blue cord tied around her wrist stands beside the road. She keeps looking toward Swallet.*
+---
+SITUATION lc-report-drawing
+> [id lc_report_drawing] [if lcStarted] [unless lcCrewSummoned] [when at(lc_quartermaster, site) and able(lc_quartermaster)] Tell Merren what happened to the drawing
+*Merren listens, then writes to the road crew.*
+QUARTERMASTER (CONT'D). We had better see about food before they get here.
+(10 minutes) (lcCrewSummoned) (Set lcCrewStart(actor) to watch(clock).)
+---
+SITUATION lc-warning at green
+[id lc_warning] [if lcStarted] [unless lcRaidArrived] *Strangers are looking for the ways into the hill. The river bank would be an exposed approach.*
+[id lc_drawing_sold] [if lcSold] [unless lcDrawingRecovered] [unless lcRaidArrived] *The buyer left with your drawing of the entrances.*
+[id lc_drawing_kept] [if lcKept] [unless lcRaidArrived] *The buyer has no drawing of the entrances from you.*
+---
+EVENT lc_buyer_reaches_road when lcBuyerTravelling(party) and able(lc_buyer) and watch(clock) >= lcBuyerDue(party)
+(no longer lcBuyerTravelling) (lcBuyerWaiting) (lc_buyer to west_end) (Set lcMapExchangeDue(party) to watch(clock) + 6.)
+---
+SITUATION lc-buyer-meeting at west_end
+[id lc_buyer_meeting] [if lcBuyerWaiting] [if lc_buyer is at west_end] [if lc_map_courier is at west_end] [when able(lc_buyer) and able(lc_map_courier) and carries(lc_buyer, lc_entrances_drawing)] *The buyer has his leather case closed. A courier with a blue cord waits beside him.*
+[id lc_willow_at_road] *An old willow leans over the road. Its roots have lifted one corner of the milestone.*
+---
+SITUATION lc-recover-buyer-drawing
+> [id lc_recover_buyer_drawing] [unless lcDrawingRecovered] [when at(lc_buyer, site) and not able(lc_buyer) and carries(lc_buyer, lc_entrances_drawing)] Recover the drawing from the buyer
+*You take the folded drawing from the buyer's case.*
+(10 minutes) (+1 lc_entrances_drawing) (lcDrawingRecovered) (no longer lcBuyerWaiting)
+> [id lc_recover_courier_drawing] [unless lcDrawingRecovered] [when at(lc_map_courier, site) and not able(lc_map_courier) and carries(lc_map_courier, lc_entrances_drawing)] Recover the drawing from the courier
+*You recover the folded drawing from the courier.*
+(10 minutes) (+1 lc_entrances_drawing) (lcDrawingRecovered)
+---
+EVENT lc_courier_leaves_empty when lcDrawingRecovered(party) and at(lc_map_courier, ?place) and able(lc_map_courier)
+(Retract at(lc_map_courier, ?place).) (no longer lcMapTravelling) (no longer lcMapLane)
+---
+EVENT lc_map_handoff when lcBuyerWaiting(party) and not lcDrawingRecovered(party) and at(lc_buyer, west_end) and able(lc_buyer) and at(lc_map_courier, west_end) and able(lc_map_courier) and carries(lc_buyer, lc_entrances_drawing) and watch(clock) >= lcMapExchangeDue(party)
+(Give lc_entrances_drawing to lc_map_courier.) (no longer lcBuyerWaiting) (Retract at(lc_buyer, west_end).) (Retract at(lc_map_courier, west_end).) (lcWillowWitness) (lcMapTravelling) (Set lcMapLaneDue(party) to watch(clock) + 6.) (Set lcMapDue(party) to watch(clock) + 12.)
+---
+EVENT lc_buyer_leaves_without_courier when lcBuyerWaiting(party) and at(lc_buyer, west_end) and able(lc_buyer) and (not at(lc_map_courier, west_end) or not able(lc_map_courier)) and watch(clock) >= lcMapExchangeDue(party)
+(no longer lcBuyerWaiting) (Retract at(lc_buyer, west_end).)
+---
+EVENT lc_map_courier_reaches_lane when lcMapTravelling(party) and not lcMapLane(party) and able(lc_map_courier) and watch(clock) >= lcMapLaneDue(party)
+(lcMapLane) (lc_map_courier to lane)
+---
+EVENT lc_map_courier_arrives when lcMapTravelling(party) and lcMapLane(party) and at(lc_map_courier, lane) and able(lc_map_courier) and watch(clock) >= lcMapDue(party)
+(no longer lcMapTravelling) (no longer lcMapLane) (Retract at(lc_map_courier, lane).) (lc_map_courier to green)
+---
+SITUATION lc-courier-in-lane at lane
+[if lcMapLane] [if lc_map_courier is at lane] [when able(lc_map_courier) and carries(lc_map_courier, lc_entrances_drawing)] *The courier with the blue cord is coming down the lane. She has the folded drawing.*
+---
+EVENT lc_map_reaches_ferryman when lcSold(party) and not lcMapDelivered(party) and not lcRaidArrived(party) and at(lc_map_courier, green) and able(lc_map_courier) and at(lc_ferryman, green) and able(lc_ferryman) and carries(lc_map_courier, lc_entrances_drawing) and watch(clock) + 12 <= lcStart(party) + 72
+(Give lc_entrances_drawing to lc_ferryman.) (lcMapDelivered) (Set lcRaidAt(party) to lcStart(party) + 72 + lcRaidDelay(party).)
+---
+EVENT lc_map_reaches_ferryman_late when lcSold(party) and not lcMapDelivered(party) and not lcRaidArrived(party) and at(lc_map_courier, green) and able(lc_map_courier) and at(lc_ferryman, green) and able(lc_ferryman) and carries(lc_map_courier, lc_entrances_drawing) and watch(clock) + 12 > lcStart(party) + 72 and watch(clock) + 12 + lcRaidDelay(party) < lcRaidAt(party)
+(Give lc_entrances_drawing to lc_ferryman.) (lcMapDelivered) (Set lcRaidAt(party) to watch(clock) + 12 + lcRaidDelay(party).)
+---
+EVENT lc_map_reaches_ferryman_after_scouts when lcSold(party) and not lcMapDelivered(party) and at(lc_map_courier, green) and able(lc_map_courier) and at(lc_ferryman, green) and able(lc_ferryman) and carries(lc_map_courier, lc_entrances_drawing) and (lcRaidArrived(party) or (watch(clock) + 12 > lcStart(party) + 72 and watch(clock) + 12 + lcRaidDelay(party) >= lcRaidAt(party)))
+(Give lc_entrances_drawing to lc_ferryman.) (lcMapDelivered)
+---
+SITUATION lc-feed
+> [id lc_feed] [if lcCrewSummoned] [if you know lc_warden_news] [unless lcFed] [unless lcSaved] [when at(lc_quartermaster, site) and able(lc_quartermaster) and quantity(actor, rations) >= 2] Give two days of rations to Merren's repair crew
+*Merren puts the food aside for the crew. Lowen watches the bags go.*
+QUARTERMASTER. They will eat. So will we, I hope.
+(10 minutes) (Decrease quantity(actor, rations) by 2.) (Increase quantity(lc_quartermaster, rations) by 2.) (lcFed)
+> [id lc_save] [if lcCrewSummoned] [unless lcFed] [unless lcSaved] [when at(lc_quartermaster, site) and able(lc_quartermaster)] Keep the rations for the next descent
+*Merren nods.*
+QUARTERMASTER (CONT'D). I cannot feed a crew on what you need below. I will tell them to bring their own, and they will come later.
+(10 minutes) (lcSaved)
+---
+PERSON lc_rival: Linnet Trevallick, at garden
+Role "a salvage hunter with a hungry household". Ancestry human. Calling thief. Level 2. Peaceable.
+Pronouns she. Manner acerbic.
+*Linnet is sorting useful nails from a rotten board.*
+LINNET. The hill is big enough for both of us. The things in it are not.
+---
+SCENE lc-rival-food with lc_rival
+> [id lc_rival_food] [once] Ask Linnet why she searches the hill
+LINNET (CONT'D). My brother cannot work the quarry with his leg as it is. I can sell what I find. We eat when I do.
+*She picks a nail out of the grass.*
+LINNET. I would rather be ahead of you than behind you. Do not take it personally.
+(learn lc_rival_need)
+---
+SITUATION lc-rival-help
+> [id lc_rival_help] [if lcStarted] [if you know lc_rival_need] [unless lcPrepared] [unless lcRivalHelp] [unless lcRivalWorking] [unless lcRivalRefused] [unless lcRaidArrived] [when at(lc_rival, site) and able(lc_rival) and quantity(actor, rations) >= 1 and watch(clock) + 6 < lcRaidAt(actor)] Give Linnet a ration so she can block the river path
+*Linnet takes the food.*
+LINNET (CONT'D). I will take this home, then block the river path. Give me an hour. Next time I still get first look at the good nails.
+(an hour) (Decrease quantity(actor, rations) by 1.) (Increase quantity(lc_rival, rations) by 1.) (lcRivalWorking) (Set lcRivalWorkDue(actor) to watch(clock) + 6.)
+---
+EVENT lc_rival_finishes_work when lcRivalWorking(party) and at(lc_rival, garden) and able(lc_rival) and not lcPrepared(party) and not lcRaidArrived(party) and quantity(lc_rival, rations) >= 1 and watch(clock) >= lcRivalWorkDue(party)
+(Decrease quantity(lc_rival, rations) by 1.) (no longer lcRivalWorking) (lcRivalHelp) (lcPrepared) (Increase lcRaidAt(party) by 18.) (Increase lcRaidDelay(party) by 18.)
+---
+EVENT lc_rival_work_stops when lcRivalWorking(party) and (not at(lc_rival, garden) or not able(lc_rival) or lcPrepared(party) or lcRaidArrived(party) or quantity(lc_rival, rations) < 1)
+(no longer lcRivalWorking)
+---
+SITUATION lc-rival-refuse
+> [id lc_rival_refuse] [if lcStarted] [unless lcRivalHelp] [unless lcRivalRefused] [unless lcRaidArrived] [when at(lc_rival, site) and able(lc_rival)] Keep your food and leave Linnet to her own work
+*Linnet nods and goes back to the nails.*
+LINNET. I would have done the same.
+*She does not sound pleased.*
+(10 minutes) (lcRivalRefused)
+---
+SITUATION lc-rival-after at garden
+[id lc_rival_after] [if lcRivalHelp] *Linnet has put the best of the nails aside in a neat row. There are fewer than before.*
+[id lc_rival_alone] [if lcRivalRefused] [if lc_rival is at garden] [when able(lc_rival)] *Linnet is still sorting the nails, with her back to the river.*
+---
+EVENT lc_block_bank_finished when lcBankBlocking(party) and at(party, bank) and able(party) and not lcPrepared(party) and not lcRaidArrived(party) and watch(clock) >= lcBankBlockDue(party)
+(no longer lcBankBlocking) (lcPrepared) (Increase lcRaidAt(party) by 18.) (Increase lcRaidDelay(party) by 18.)
+---
+EVENT lc_block_bank_stopped when lcBankBlocking(party) and (not at(party, bank) or not able(party) or lcPrepared(party) or lcRaidArrived(party))
+(no longer lcBankBlocking)
+---
+EVENT lc_bank_rig_finished when lcBankRigging(party) and at(party, bank) and able(party) and not lcRaidArrived(party) and (not at(lc_raiders, bank) or not able(lc_raiders)) and watch(clock) >= lcBankRigDue(party)
+(no longer lcBankRigging) (lcBankTrapReady)
+---
+EVENT lc_bank_rig_stopped when lcBankRigging(party) and (not at(party, bank) or not able(party) or lcRaidArrived(party) or (at(lc_raiders, bank) and able(lc_raiders)))
+(no longer lcBankRigging) (lcBankRigInterrupted)
+---
+SITUATION lc-bank-trap-ready at bank
+[id lc_bank_trap_ready] [if lcBankTrapReady] [unless lcBankTrapSpent] *A rope runs from the bank to a basket of stones above the narrow path.*
+[id lc_bank_trap_interrupted] [if lcBankRigInterrupted] [unless lcBankTrapReady] *The unfinished rope and basket lie beside the path.*
+---
+PERSON lc_ferryman: the Ferryman, nowhere
+Role "a man with a ferryman's pole". Ancestry human. Calling warrior. Level 4. Peaceable. Pronouns he.
+Manner stoic.
+THE FERRYMAN. The road need not be your concern. Give my people room to use it and we will keep the village supplied. Refuse, and the next men I send may not stop to ask.
+---
+PERSON lc_raiders: the Ferryman's raiders, nowhere
+Role "three armed raiders sent to take the bank". Ancestry human. Calling warrior. Level 3. Numbers 3.
+Temperament territorial. Lair bank.
+WARNS:
+*Three armed figures are coming up the bank, one with a hooked pole for pulling down cover. They have not come to ask for a bed.*
+COMES:
+*The raiders come up from the river together.*
+---
+PERSON lc_garrison: the Ferryman's garrison, nowhere
+Role "three armed soldiers sent to hold the bank". Ancestry human. Calling warrior. Level 3. Numbers 3.
+Peaceable. Manner stoic.
+*'The road is open,' says the soldier nearest the water. 'We will be here to see it stays that way.'*
+---
+PERSON lc_crew: Merren's road crew, nowhere
+Role "two masons with a handcart of tools". Ancestry human. Peaceable. Manner stoic.
+MERREN'S (says the mason at the handles). We have come for the western road. Show us where the fall is.
+---
+EVENT lc_scout when lcStarted(party) and able(lc_ferryman) and watch(clock) >= lcStart(party) + 18 and not lcScoutArrived(party)
+(lcScoutArrived) (lc_ferryman to green)
+---
+SITUATION lc-ferryman-arrived at green
+[if lcScoutArrived] [unless lcTermsHeard] [if lc_ferryman is at green] [when able(lc_ferryman)] *A man with a ferryman's pole leans against the trough. He studies the path to the Rising.*
+---
+SCENE lc-terms with lc_ferryman
+> [id lc_terms] [once] [when lcScoutArrived(party) and not lcTermsHeard(party)] Hear the Ferryman's offer
+*'A place for my people at the bank, and a ration now for the men on their way. In return, no raids on Swallet while we hold the road.' He looks at the inn. 'Merren will tell you not to trust me. Ask her about the paper boats.'*
+(lcTermsHeard)
+---
+SCENE lc-remember with lc_quartermaster
+> [id lc_remember] [once] [when lcTermsHeard(party) and knows(party, lc_enemy_news)] Ask Merren about the Ferryman's paper boats
+*Merren smiles before she can stop herself.*
+QUARTERMASTER (CONT'D). His always sank. He said the water was unfair.
+*She pulls her boot on.*
+QUARTERMASTER. He has learned to make the water unfair to other people. That does not mean he has forgotten how to laugh.
+(learn lc_boats_memory)
+---
+SITUATION lc-boats at taproom
+[if you know lc_boats_memory] *Merren has folded a scrap of paper into a boat. It sits on the sill, far from the water.*
+---
+SITUATION lc-accept
+> [id lc_accept] [if lcTermsHeard] [unless lcAccepted] [unless lcRefused] [unless lcRaidArrived] [when at(lc_ferryman, site) and able(lc_ferryman) and quantity(actor, rations) >= 1] Accept the Ferryman's terms for the bank
+*The Ferryman takes a ration and marks the bank on his drawing. His men are coming; he promises they will not raid Swallet while they hold the road.*
+(10 minutes) (lcAccepted) (Decrease quantity(actor, rations) by 1.) (Increase quantity(lc_ferryman, rations) by 1.)
+> [id lc_refuse] [if lcTermsHeard] [unless lcAccepted] [unless lcRefused] [unless lcRaidArrived] [when at(lc_ferryman, site) and able(lc_ferryman)] Refuse the Ferryman's terms
+*'Then watch the bank,' he says. He goes to the trough and washes the mud off his pole.*
+(10 minutes) (lcRefused)
+---
+EVENT lc_raid when lcStarted(party) and able(lc_raiders) and not lcAccepted(party) and not lcRaidArrived(party) and not lcTruce(party) and watch(clock) >= lcRaidAt(party)
+(lcRaidArrived) (lc_raiders to bank)
+---
+EVENT lc_garrison_arrives when lcStarted(party) and able(lc_garrison) and lcAccepted(party) and not lcRaidArrived(party) and not lcTruce(party) and watch(clock) >= lcRaidAt(party)
+(lcRaidArrived) (lcOccupied) (lc_garrison to bank)
+---
+EVENT lc_crew_fed_arrives when lcFed(party) and able(lc_crew) and not lcCrewArrived(party) and not lcOccupied(party) and at(lc_quartermaster, taproom) and quantity(lc_quartermaster, rations) >= 2 and ((lcSallowNews(party) and watch(clock) >= lcCrewStart(party) + 54) or watch(clock) >= lcCrewStart(party) + 60)
+(lcCrewArrived) (lcCrewProvisions) (lc_crew to taproom) (Decrease quantity(lc_quartermaster, rations) by 2.) (Increase quantity(lc_crew, rations) by 2.)
+---
+EVENT lc_crew_late_arrives when lcSaved(party) and able(lc_crew) and not lcCrewArrived(party) and not lcOccupied(party) and ((lcSallowNews(party) and watch(clock) >= lcCrewStart(party) + 126) or watch(clock) >= lcCrewStart(party) + 132)
+(lcCrewArrived) (lc_crew to taproom)
+---
+EVENT lc_crew_missing_food_arrives when lcFed(party) and able(lc_crew) and not lcCrewArrived(party) and not lcOccupied(party) and (not at(lc_quartermaster, taproom) or quantity(lc_quartermaster, rations) < 2) and ((lcSallowNews(party) and watch(clock) >= lcCrewStart(party) + 126) or watch(clock) >= lcCrewStart(party) + 132)
+(lcCrewArrived) (lc_crew to taproom)
+---
+EVENT lc_take_bank when lcRaidArrived(party) and not lcAccepted(party) and not lcTruce(party) and at(lc_raiders, bank) and able(lc_raiders) and not lcOccupied(party) and watch(clock) >= lcRaidAt(party) + 36
+(lcOccupied) (no longer lcCleared)
+---
+EVENT lc_clear_bank when lcOccupied(party) and not lcAccepted(party) and lcRaidArrived(party) and (not at(lc_raiders, bank) or not able(lc_raiders)) and not lcCleared(party)
+(no longer lcOccupied) (lcCleared)
+---
+EVENT lc_clear_garrison when lcOccupied(party) and lcAccepted(party) and lcRaidArrived(party) and (not at(lc_garrison, bank) or not able(lc_garrison)) and not lcCleared(party)
+(no longer lcOccupied) (lcCleared)
+---
+SITUATION lc-raid-sign at bank
+[id lc_raid_sign] [if lcRaidArrived] [when able(lc_raiders)] *Fresh bootprints go from the water to the path. Three men have come up carrying weapons.*
+[id lc_cover] [if lcPrepared] *Loose stones lie across the river path.*
+---
+SITUATION lc-holding at green
+[id lc_holding] [if lcOccupied] *The Ferryman's people hold the river bank. The path to the Rising is still there; going down it will mean meeting them.*
+[id lc_liberated] [if lcCleared] *The river bank is no longer held. Lowen has set a pot of water on the hearth for whoever comes back up the path.*
+---
+SITUATION lc-crew-fed at taproom
+[id lc_crew_fed] [if lcCrewProvisions] [if lc_crew is at taproom] [when able(lc_crew)] *The road crew has the bags of food you gave Merren.*
+[id lc_crew_hungry] [if lcSaved] [unless lcCrewArrived] *Merren's crew has not come yet. Lowen keeps a pot warm, though she cannot say when it will be needed.*

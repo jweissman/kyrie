@@ -1,0 +1,102 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+// 1. The Wick's ghost-light: nine years, and nobody trims it.
+SCENE fallow-wick with fallow
+> [id fallow_wick] [once] [when royalCall(pentrice) and not lightLit(rierdan) and not lightOut(rierdan)] Ask Corin Fallow about the Wick
+*Corin Fallow, who is wearing a hat, raises it.*
+CORIN. The Wick. Thrale's house. Marcus Thrale played Macbeth on that stage on a Friday, and on the Saturday he was found in the flies with his hand on the light-cord. They say he is still trimming it.
+*He puts the hat back.*
+CORIN. Nobody has gone in since. It's bad for business to be seen frightened of a stage.
+*He is frightened of the stage. Ask him what he thinks you should do, and he will say:*
+CORIN. I'd leave it.
+---
+SITUATION lit-light at lant_stage
+[when lightLit(rierdan) and not lightLeft(rierdan)] *The ghost-light burns white at the centre of the stage. Whoever trims it does not leave a mark.*
+---
+// 2. Quill Alley: the pirate, and what he will print.
+SCENE gadsby-pirate with printer
+> [id gadsby_pirate] [once] [when royalCall(pentrice) and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan)] Ask Master Gadsby about the four-page Alderman's Ghost
+*Gabriel Gadsby cuts a corner off the nearest sheet and shows you where he has misspelled Gosse's name. 'Four pages of a play,' he says. 'Taken down by a boy in the pit. Eight hundred sold, and not a penny to the author, and I am the nearest thing to a literary man this city has.' He wipes the type. 'You can break my press. People do. You can buy my copies; they're good paper. Or you can give me the right text and let me print it clean and sell it under the Wick's name, and share.' He holds up a finger. 'I should like to be paid.'*
+---
+// 3. The herring procession: the Salt-Wives want a King.
+SCENE salt-procession with salt_wives
+> [id salt_procession] [once] [when royalCall(pentrice) and not herringKing(party) and not herringSkipped(party)] Ask the Salt-Wives about the procession on the quay
+*The eldest looks at you and her face is without expression. 'The Herring King,' she says. 'On the feast of the Shoal. Every year a man is dressed in nets and silver paper and carried the length of the Quay on a hurdle and thrown in the dock. It has always been a fishmonger. We would like it this year to be a player.' The second wife says, 'It's a great honour.' The third holds her tongue and is already smiling.*
+---
+// 4. The mummers: a street company without a licence, and the sergeant who has to arrest them.
+SCENE peverell-mummers with tallis
+> [id peverell_mummers] [once] [when royalCall(pentrice) and not mummersLicensed(rierdan) and not mummersTold(party)] Ask Sergeant Peverell about the troupe he is not arresting
+*Sergeant Peverell looks at his boots.*
+SERGEANT. There's a troupe of five in the Gate Street. Doing the Siege of Thrall on a barrel. No licence. I've got to take them in by the Chamberlain's rule and I'd as soon take in my own mother.
+*He lowers his voice.*
+SERGEANT. They have a boy who does the horse. The sergeant before me took his father in. I haven't the heart. If a company with a patent were to take them on as a street branch, so to speak, I'd have no cause.
+---
+// The companions. Cyprian is impulsive and brave; he does not ask what you want him for.
+SCENE cyprian-join with cyprian
+> [id cyprian_join] [once] [when twinsMet(party) and not cyprianWith(party)] Ask Cyprian Marchant whether he would come along, in the Watch's name or not
+CYPRIAN. Come along? Of course. Where?
+*He has not asked what for.*
+CYPRIAN (he says). I'm no good in a play. But I can stand at a door.
+*He thinks.*
+CYPRIAN. That's a thing in a play, isn't it? Standing at a door. I should like to be good at it.
+(you can recruit cyprian) (Set hire(cyprian) to 0.) (cyprianWith)
+---
+// Jem Pudding wants to be taken seriously; Tam Hautboy wants his men paid.
+SCENE pudding-beat with pudding
+> [id pudding_beat] [once] [when edictOn(rierdan) and not actIIIDone(rierdan) and not puddingBrave(party) and not puddingFool(party)] Ask Jem why he's so quiet
+*Jem Pudding is balancing an onion on his nose and not looking at anyone.*
+JEM. I'm going to be asked, (beat) to be the Fool in the Chorus, in the Marshal's tragedy, in the Field.
+*He lets the onion fall.*
+JEM. I've never played a Fool at a funeral. A Fool does not belong at a funeral. He has nothing to say there that is not a joke.
+*He looks at you.*
+JEM. What does a clown do at a funeral?
+---
+SCENE tam-beat with tam
+> [id tam_beat] [once] [when wickGranted(rierdan) and not tamStood(party) and not tamBack(party)] Ask Tam why the carpenters haven't been paid
+*Tam Hautboy sets down the plane.*
+TAM. Because Mauger has sixty days on the fit-out and the men have sixty days on their own. They'll stay for a promise. They won't stay for a rope.
+*His hands are steady.*
+TAM. I'll tell them to go on. I'll tell them the Wick will pay on opening. I'll tell them that, if that's what you want me to say.
+*He looks at you.*
+TAM. Or I'll stand with them. I've only ever had the one trade.
+---
+EVENT tam_strike_ends when tamStood(party) and heistOver(rierdan) and tamPicket(rierdan)
+(Retract tamPicket(rierdan).)
+---
+SCENE cyprian-watch with cyprian
+> [id cyprian_watch] [once] [when cyprianWith(party) and not cyprianAsked(party)] Ask Cyprian what the Watch will say to a lieutenant who goes on a stage
+*Cyprian Marchant considers the pewter on his collar.*
+CYPRIAN. There is a regulation. Against lieutenants being in a play. I wrote the regulation. I was nineteen and I thought plays were for people who could not lift anything.
+*He turns the collar over.*
+CYPRIAN. The Marshal signed it.
+*He looks at his boots.*
+CYPRIAN. He is a good man to have against you in an argument and a bad one to have for you in a ditch.
+(cyprianAsked)
+---
+SCENE oriel-say with oriel
+> [id oriel_say] [once] [when travelsWith(oriel, party) and not orielAsked(party)] Ask Oriel what she means to say to her father
+*Oriel Marchant is sitting on a hamper with the Chancellor's seal in a clay impression in her lap, turning it over.*
+ORIEL. I thought: the Wick. On the stage, in front of the Household, in my own voice, in a part, so that he cannot make a scene because it will be one.
+*She looks up.*
+ORIEL. Or I tell him in the Concourse, tomorrow, at his own door, and let him be furious in private. Which is the braver?
+(orielAsked)
+---
+SITUATION s5-oriel-told at lant_stage
+[if orielTells] [when sceneV(rierdan) == 5] *Lord Marchant has been told, and has had a day to be furious in, and has come to the Wick in his second-best coat with his spectacles in his hand. He looks at his daughter on the stage the way one looks at a piece of news that has taken a good while to arrive.*
+---
+EVENT oriel_stage_costs once when holdingCommand(rierdan) and sceneV(rierdan) == 5 and orielStage(party) and at(party, lant_stage)
+*Oriel steps into the light in her own voice, in front of the Household, and says her name; and in the second tier the Chancellor of the Realm stands up with a noise like a chair being sat on by a horse.*
+(Increase chaos(rierdan) by 1.)
+---
+SITUATION s5-cyprian-resigned at lant_stage
+[id s5_cyprian_resigned] [if cyprianResigned] [when sceneV(rierdan) == 5] *Cyprian is in the wings in a plain brown coat with a pale place on the collar where the pewter was, and his hands, now that they have nothing to do, do not know where to go.*
+[id s5_cyprian_both] [if cyprianBoth] [when sceneV(rierdan) == 5] *Cyprian is in the wings in the Watch's grey with the pewter polished, and a stage-sword in the other hand, and is the happiest man in the Wick.*
+---
+SITUATION jem-funeral-brave at field
+[id jem_funeral_brave] [if puddingBrave] [when bodyStaged(rierdan)] *Jem Pudding stands at the foot of the bier in the Fool's coat with the bells off it, perfectly still. The sextons, who have heard a Chorus and a verdict and are no longer sure what is allowed, take their hats off first, because of him.*
+[id jem_funeral_fool] [if puddingFool] [when bodyStaged(rierdan)] *Jem Pudding steps out at the end of the burial and tells the Marshal's joke, the one with the pint and the Watch's pay. It is a bad joke. The sextons laugh before they can stop themselves, and a woman in the back of the crowd says, loudly, that Edric would have, too.*
+---
+SITUATION jem-pays-grave at ringers_loft
+[if puddingBrave] [when ysoltSealed(rierdan)] *Somebody has hung a Fool's coat with the bells off it on the peg inside the ringers' ladder. Ambros, who cannot see it, says the Bells have not been so quiet since the Siege.*

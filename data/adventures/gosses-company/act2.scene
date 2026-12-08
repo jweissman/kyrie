@@ -1,0 +1,156 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+CHAPTER ch_mousetrap: The Mousetrap when mousetrapAsked(rierdan) and not nightOver(rierdan)
+*The Prince has seen his great-uncle on the roof of the Lamps, and the Marshal of the Watch has been kind to him since. The King's Players are to give a play on the second evening.*
+---
+// The Prince on the terrace: he puts the question to the one who answers.
+SCENE lothar-ghost with lothar
+> [id lothar_ghost] [once] [when auditioned(rierdan) and not mousetrapAsked(rierdan)] Go out on the terrace and stand where the Prince can say it
+PRINCE (says Prince Lothar again) (as if you had not said it back). You are the players. You can lie in public. It is the only honest trade in this city.
+*He looks at the Lamps.*
+PRINCE. My great-uncle fell off that roof in the winter. There is a new rail. I have seen him on it, at night, with his cap in his hand, looking down at the Concourse, and I do not see things.
+*He turns round.*
+PRINCE. Do you believe in ghosts?
+---
+// The afternoon: three things to be got, and what they cost.
+// 1. Salt, from the guild-wives. The eldest asks a question and the answer decides.
+SCENE salt-ask with salt_wives
+> [id salt_ask] [once] [when mousetrapAsked(rierdan) and not saltGiven(party)] Ask the Salt-Wives what keeps a dead thing out of a house
+*The three look at each other and the kettle sings. 'Salt,' says the eldest. 'Iron. And a name said right.' She turns the scale over, and the grain falls out. 'But we do not give salt to people who will use it badly. What does a player fear most in a house?'*
+---
+SITUATION salt-threshold
+> [id salt_threshold] [when not salted(site)] Lay a line of grey salt across the threshold
+*You lay it end to end, a finger wide, and the room has a cold edge to it that was not there before.*
+(time 0) (-1 salt_kind) (Assert salted(site).)
+---
+// 2. The bell: Brother Ambros asks what the dead want.
+SCENE ambros-dead with ambros
+> [id ambros_dead] [once] [when mousetrapAsked(rierdan) and not bellRemember(party) and not bellAvenge(party) and not bellLeave(party)] Ask Brother Ambros how to stop a walking dead man
+AMBROS. You do not stop him. You answer him.
+*His hand is on the rope, feeling the tower.*
+BROTHER. What do the dead want from a play, if they come to one?
+---
+// The night itself.
+EVENT night_begins when mousetrapAsked(rierdan) and not nightOn(rierdan) and not nightOver(rierdan) and day(clock) >= nightDay(rierdan) and hour(clock) >= 18
+(Assert nightOn(rierdan).) (Assert holdingAct(rierdan).) (Set ghostHour(rierdan) to watch(clock).) (Set ghostScore(rierdan) to 0.) (duke_ghost to lamp_roof) (gosse to rot_wings) (hepzibah to rot_wings) (swale to rot_stage) (dorcas to rot_stage) (pudding to rot_flies) (kit to rot_wings) (tam to rot_wings) (tarn to rot_box) (lothar to rot_box) (casimir to rot_box)
+---
+PERSON duke_ghost: the Duke's ghost, nowhere
+Role "a tall old man in a nightcap and a fur-lined gown, with the front of his head missing". Species wraith.
+Level 3. Numbers 1. Temperament savage. Flinches "The Duke steps back, once, and looks at his own hand.".
+Fears flame.
+WARNS:
+*The old man at the rail turns round with his cap in his hand. There is nothing wrong with his face from the side. From the front it is not there.*
+COMES:
+*The Duke comes across the iron at you, silently, with his hand out, and the cold comes first.*
+PLEADS:
+*The Duke stands still and looks at you with the side of his face that is there.*
+---
+SITUATION ghost-at-roof at lamp_roof
+[if duke_ghost is at lamp_roof] [when nightOn(rierdan)] *At the rail an old man in a nightcap stands with his cap in his hand, looking down at the Concourse. The wind does not move his gown.*
+---
+EVENT ghost_steps when nightOn(rierdan) and not ghostBound(rierdan) and at(duke_ghost, ?a) and ghostNext(?a, ?b) and not salted(?b) and watch(clock) >= ghostHour(rierdan) + 6
+(Retract at(duke_ghost, ?a).) (Assert at(duke_ghost, ?b).) (Set ghostHour(rierdan) to watch(clock).) (Increase ghostScore(rierdan) by 1.)
+---
+SITUATION ghost-near-hill at lamp_hill
+[if duke_ghost is at lamp_roof] [when nightOn(rierdan)] [as sound] *Overhead on the iron, slow, a step, and a pause, and a step, like someone going down a stair in the dark in carpet slippers.*
+---
+SITUATION ghost-in-concourse at concourse
+[if duke_ghost is at concourse] [when nightOn(rierdan)] *The lamps in the Concourse go down one at a time round the ring, as if a hand were passing along them. At the far end, beside the dead fountain, an old man in a gown stands with his cap in his hand.*
+---
+SITUATION ghost-in-row at playhouse_row
+[if duke_ghost is at playhouse_row] [when nightOn(rierdan)] *Every shutter on Playhouse Row bangs shut at once, from the Rotunda to the Wick. In the sudden dark a pie stall goes over on its own. Something cold has stopped outside the Rotunda's doors and is considering them.*
+---
+SITUATION ghost-in-front at rot_front
+[if duke_ghost is at rot_front] [when nightOn(rierdan)] *The marble foyer has a frost on it that was not there a minute ago. Corin Fallow's portraits have all turned a little on their nails to look at the door.*
+---
+SITUATION ghost-salted at playhouse_row
+[if duke_ghost is at playhouse_row] [when nightOn(rierdan) and salted(rot_front)] *At the Rotunda's door the cold comes up against something and stops, like a hand against glass. It stays there. It is waiting for the salt to be lifted.*
+---
+EVENT ghost_hurts when nightOn(rierdan) and at(duke_ghost, ?a) and at(party, ?a) and not tolerates(duke_ghost, party) and not ghostBound(rierdan) and not hurtOnce(party)
+(Assert strikes(ghost_chill, party).) (hurtOnce)
+---
+EVENT hurt_clears when hurtOnce(party) and not at(duke_ghost, ?a)
+(no longer hurtOnce)
+---
+// What the ghost can be given. Ringing the bell at the right moment is a thing a person must mean.
+SITUATION ring-remembering
+> [id ring_remembering] [if you hold handbell_kind] [if bellRemember] [when nightOn(rierdan) and at(duke_ghost, site)] Ring Ambros's bell, and say the Duke's name, to his face
+*You ring it and say it: Aldous Orvane. The old man's head comes round. He listens to his own name as if it were a letter in someone else's hand. It takes the whole of a minute. When it is over he is standing at your elbow, looking where you look, as a guest does.*
+(check performance fair) (time 0) (Assert tolerates(duke_ghost, actor).)
+OTHERWISE:
+*The note rings true and your voice does not. The Duke leans in and hears what you meant to mean, and it is not enough.*
+> [id ring_avenging] [if you hold handbell_kind] [if bellAvenge] [when nightOn(rierdan) and at(duke_ghost, site) and at(tarn, site)] Ring Ambros's bell at the man you mean, and say what he did
+*You ring it at the Marshal, in front of everyone, and say it: Aldous Orvane, from the Lamp roof, at midnight, by a man's hand. The Duke goes past you, not through you, and across the floor to the Marshal. Nobody sees what he does. The Marshal sits still, and then not at all.*
+(time 0) (Assert tarnByGhost(rierdan).) (Assert tarnExposed(rierdan).) (Assert ghostBound(rierdan).) (duke_ghost to site)
+---
+// The play: the Mousetrap. Hepzibah asks whose name goes in the poison scene.
+SCENE hepzibah-trap with hepzibah
+> [id hepzibah_trap] [once] [if party is at rot_wings] [when nightOn(rierdan) and not playDone(rierdan)] Ask Hepzibah to prompt the Mousetrap
+*Hepzibah has the book open on her knee and the pencil in her hand.*
+HEPZIBAH. I have been prompting thirty-four years, (beat) and I do not put a living man's name in a villain's mouth. It gets people killed. It is not a rule. It is an observation.
+*She looks at you.*
+HEPZIBAH. Whose name goes in the poison scene?
+---
+SITUATION stage-mousetrap
+> [id stage_mousetrap] [if from 21 o'clock] [when (at(actor, rot_wings) or at(actor, rot_flies)) and nightOn(rierdan) and not playDone(rierdan) and modePoint(rierdan)] Give the signal for the curtain, and the play
+*The curtain goes up on the Duke of Ashmere at his supper, and the Rotunda is quiet in the way a house is quiet when it knows it is being watched. In the box the Marshal's hand goes to his collar. Then the ghost comes on, played by Swale, in the nightcap, with a face of white flour, and says the Duke's last words as the Prince gave them. In the third row a woman screams. The Marshal gets up. He looks past the stage. He looks at the Prince.*
+(check performance fair) (time 20) (Assert playDone(rierdan).) (Assert tarnExposed(rierdan).) (Assert tarnByArrest(rierdan).)
+OTHERWISE:
+*It is a competent play. The house is moved. The Marshal watches with every sign of a clear conscience, and applauds in the right places. The Prince, in the box, sits with his hand over his mouth.*
+(Assert playDone(rierdan).)
+> [id stage_mousetrap_vague] [if from 21 o'clock] [when (at(actor, rot_wings) or at(actor, rot_flies)) and nightOn(rierdan) and not playDone(rierdan) and modeVague(rierdan)] Give the signal for the curtain, and the play with the villain who is not anyone
+*The curtain goes up on Marshal Tarsus of Ashmere, and the Rotunda is a house at a play. In the box the Marshal of the Watch sits with a still face. When Tarsus is exposed at the supper he does not rise; he turns his glove over and looks into it. The Prince has seen him do it. The Prince does not understand what he has seen.*
+(check performance fair) (time 20) (Assert playDone(rierdan).) (Assert tarnShaken(rierdan).)
+OTHERWISE:
+*It is a decent play about an unknown Tarsus, and the house enjoys it. The Marshal applauds in the right places and does not turn his head.*
+(Assert playDone(rierdan).)
+---
+// The assassin: Tarn, once seen, goes for the Prince in the interval, from the flies.
+EVENT tarn_strikes when nightOn(rierdan) and playDone(rierdan) and (modePoint(rierdan) or modeVague(rierdan)) and not tarnByArrest(rierdan) and not lotharWounded(rierdan) and not flyGuard(rierdan) and not decoyBox(rierdan) and not tarnFallen(rierdan) and not ghostBound(rierdan) and (hour(clock) >= 22 or hour(clock) < 5) and at(party, rot_wings)
+*In the dark of the interval something goes up the fly ladder two rungs at a time. A string twangs. A bolt comes down out of the loft and goes into the back of the royal chair, through the velvet. The Prince is on the floor of the box with his arm held in the other hand and a face of astonished fury.*
+(Assert lotharWounded(rierdan).) (Assert tarnByFall(rierdan).)
+---
+EVENT guard_lapses when flyGuard(rierdan) and nightOn(rierdan) and not at(party, rot_flies)
+(Retract flyGuard(rierdan).)
+---
+EVENT tarn_strikes_unseen when nightOn(rierdan) and playDone(rierdan) and (modePoint(rierdan) or modeVague(rierdan)) and not tarnByArrest(rierdan) and not lotharWounded(rierdan) and not decoyBox(rierdan) and not tarnFallen(rierdan) and not ghostBound(rierdan) and (hour(clock) >= 22 or hour(clock) < 5) and not at(party, rot_wings) and not at(party, rot_flies)
+(Assert lotharWounded(rierdan).) (Assert tarnByFall(rierdan).)
+---
+EVENT tarn_falls when nightOn(rierdan) and hour(clock) >= 5 and hour(clock) < 12 and day(clock) > nightDay(rierdan) and not nightOver(rierdan) and (tarnExposed(rierdan) or lotharWounded(rierdan) or tarnByGhost(rierdan) or tarnShaken(rierdan) or gloveFound(party))
+(Assert nightOver(rierdan).) (Retract nightOn(rierdan).) (Retract holdingAct(rierdan).) (Assert tarnFallen(rierdan).) (Assert bodyLies(pentrice).) (duke_ghost to lamp_roof) (Retract flyGuard(rierdan).)
+---
+EVENT night_ends_quiet when nightOn(rierdan) and hour(clock) >= 5 and hour(clock) < 12 and day(clock) > nightDay(rierdan) and not nightOver(rierdan) and not tarnExposed(rierdan) and not lotharWounded(rierdan) and not tarnByGhost(rierdan) and not tarnShaken(rierdan) and not gloveFound(party)
+(Assert nightOver(rierdan).) (Retract nightOn(rierdan).) (Retract holdingAct(rierdan).) (Retract flyGuard(rierdan).) (Assert marshalLives(rierdan).) (Assert actIIIDone(rierdan).) (duke_ghost to lamp_roof)
+---
+SITUATION marshal-lives-note at concourse
+[when marshalLives(rierdan)] *Marshal Edric Marrick rides up Lamp Hill at nine with his scarred hand on the rein, and tips his hat to a player. He has no idea what he did not do. Clemency Orde, in the Wick, is writing a long angry letter to nobody: 'No body, no fifth act.'*
+---
+EVENT by_default when nightOver(rierdan) and not tarnByGhost(rierdan) and not tarnByArrest(rierdan) and not tarnByFall(rierdan)
+(Assert tarnByFall(rierdan).)
+---
+SITUATION morning-news at concourse
+[id morning_news] [when nightOver(rierdan) and tarnByGhost(rierdan)] *The city has found the Marshal of the Watch in the royal box of the Rotunda, in his chair, dead and unmarked, with an expression of the deepest civility. The Watch will say nothing. The Salt-Wives have said, to anyone who asks, that it rained on Thursday.*
+[id morning_news2] [when nightOver(rierdan) and tarnByArrest(rierdan) and not tarnByGhost(rierdan)] *At first light the Watch comes down the Lamp Hill road with its Marshal between two halberdiers, in his shirt, with a glove missing. The Warden has not slept. The King has said only: Take him to the Tower of Dust. It is done before the bells ring nones, in the yard of the Dust, by men who do not look at his face; and by evening he is a body on a plank, and the Edict is being lettered.*
+[id morning_sling] [when nightOver(rierdan) and lotharWounded(rierdan)] *The Prince is about the Concourse with his arm in a sling, and a face of astonished fury, and has asked to see the Marshal. He was told it would not be proper.*
+---
+SITUATION glove-fits at lamp_roof
+[if gloveFound] [when nightOver(rierdan)] *The glove you took off the roof is a man's glove, left-handed, with a scorch at the thumb where a fuse is lit. The Marshal's left hand, when they laid him out, had the scorch. Nobody asked you for the glove. It is the only proof the Duke's murder will ever have, and the Duke is not in a position to ask for it.*
+---
+EVENT glove_names_him when gloveFound(party) and nightOver(rierdan) and not tarnExposed(rierdan)
+(Assert tarnExposed(rierdan).)
+---
+SITUATION morning-news3 at concourse
+[id morning_news3] [when nightOver(rierdan) and tarnByFall(rierdan) and not tarnByGhost(rierdan) and not tarnByArrest(rierdan)] *They found the Marshal at dawn in the Concourse, at the foot of the Tower of Lamps. He had gone up to the roof in the night and did not come down by the stair. The new rail is gone.*
+[id morning_still] [when nightOver(rierdan) and ghostSatisfied(rierdan) and tarnByFall(rierdan)] *At dawn the Marshal of the Watch went up the Tower of Lamps alone, and stood a while at the new rail. He did not say why. The bells of the Seven are all ringing the same hour, for once.*
+[id ghost_reached] [when nightOver(rierdan) and ghostScore(rierdan) >= 5] *A crowd stands in front of the Rotunda in the grey light looking at the doors. The frost on the front step has not melted. The Duke walked the whole way, they say, and has gone in.*
+---
+EVENT court_home once when nightOver(rierdan)
+(casimir to audience) (lothar to terrace)
+---
+EVENT marshal_home when marshalLives(rierdan) and at(tarn, ?x) and distinct(?x, lamp_hill)
+(Retract at(tarn, ?x).) (tarn to lamp_hill)
+---
+EVENT marshal_gone when tarnFallen(rierdan) and at(tarn, ?x)
+(Retract at(tarn, ?x).)

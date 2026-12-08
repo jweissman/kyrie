@@ -1,0 +1,110 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_rill_bread: Rill at Lowen's table, nowhere
+Role "a gnoll in a patched soldier's coat". Ancestry gnoll. Calling warrior. Level 3. Peaceable. Pronouns she.
+*Rill looks up from the table. She has the same patched coat, the same notch in one ear.*
+RILL. Sit. There is room on that side.
+---
+PERSON lc_rill_trough: Rill by the trough, nowhere
+Role "a gnoll in a patched soldier's coat". Ancestry gnoll. Calling warrior. Level 3. Peaceable. Pronouns she.
+*Rill turns from the trough with her spear on her shoulder.*
+RILL (pleasantly). You took your time.
+---
+PERSON lc_rill_bank: Rill on the bank, nowhere
+Role "a gnoll in a patched soldier's coat". Ancestry gnoll. Calling warrior. Level 3. Peaceable. Pronouns she.
+*Rill stands at the edge of the river. She nods to you, then to your Rill, exactly as long each time.*
+---
+EVENT lc_count_begins when lcMirrorReleased(party) and travelsWith(lc_gnoll_guide, party) and joinedAs(?rill, lc_gnoll_guide) and awake(?rill) and not lcCountBegun(party) and (at(party, green) or at(party, taproom))
+*Lowen comes out with a cloth over her shoulder and stops. She looks at Rill, then past you at the trough, then back through the door. 'Are you four Rills?' she asks. 'Only I have laid the table for one.'*
+(lcCountBegun) (Set lcCountClose(party) to watch(clock) + 36.) (lc_rill_bread to taproom) (lc_rill_trough to green) (lc_rill_bank to bank)
+---
+EVENT lc_count_numbers when lcCountBegun(party) and lcPaneTarget(party) < 3
+(Set lcDisc(lc_rill_bread) to 2.) (Set lcDisc(lc_rill_trough) to 1.) (Set lcDisc(lc_rill_bank) to 3.) (Set lcPaneTarget(party) to 6.)
+---
+SITUATION lc-quirk-loaf-seen at taproom
+[id lc_quirk_loaf_seen] [if lc_rill_bread is at taproom] [when lcQuirk(lc_rill_bread, lc_quirk_loaf)] *Rill is eating Lowen's bread from the wrong end, carefully, as though it might be a trick.*
+[id lc_quirk_spoons_seen] [if lc_rill_bread is at taproom] [when lcQuirk(lc_rill_bread, lc_quirk_spoons)] *Rill is counting Lowen's spoons aloud. She reaches nine, frowns, and begins again at one.*
+[id lc_quirk_apron_seen] [if lc_rill_bread is at taproom] [when lcQuirk(lc_rill_bread, lc_quirk_apron)] *Rill has borrowed Lowen's apron and is serving soup to an empty table. She asks it whether it wants bread.*
+---
+SITUATION lc-quirk-salute-seen at green
+[id lc_quirk_salute_seen] [if lc_rill_trough is at green] [when lcQuirk(lc_rill_trough, lc_quirk_salute)] *Rill salutes the trough each time somebody dips a bucket in it.*
+[id lc_quirk_ducks_seen] [if lc_rill_trough is at green] [when lcQuirk(lc_rill_trough, lc_quirk_ducks)] *Rill is teaching the ducks to march in threes. The ducks are not interested.*
+[id lc_quirk_echo_seen] [if lc_rill_trough is at green] [when lcQuirk(lc_rill_trough, lc_quirk_echo)] *Rill answers every greeting with a question. A boy has been trying to make her stop for an hour.*
+---
+SITUATION lc-quirk-wading-seen at bank
+[id lc_quirk_wading_seen] [if lc_rill_bank is at bank] [when lcQuirk(lc_rill_bank, lc_quirk_wading)] *Rill stands in the river to the knees, very still, watching her own reflection with suspicion.*
+[id lc_quirk_stones_seen] [if lc_rill_bank is at bank] [when lcQuirk(lc_rill_bank, lc_quirk_stones)] *Rill is skipping stones. Every stone skips three times and goes under without a splash.*
+[id lc_quirk_sums_seen] [if lc_rill_bank is at bank] [when lcQuirk(lc_rill_bank, lc_quirk_sums)] *Rill is writing numbers in the mud with the butt of her spear, and rubbing them out with her foot.*
+---
+SITUATION lc-prints-seen at taproom
+[if you know lc_count_prints] [unless lcCountClosed] *Wet prints go from the door to Merren's chair. Nobody else seems to see them.*
+---
+SCENE lc-four-bread with lc_rill_bread
+> [id lc_four_bread] [once] Ask Rill whether there are four of her
+*'Four?' She looks at the bread. 'There is one of me. This is the third loaf. You may be counting the wrong things.' She hums while she chews; the tune is almost Tavi's.*
+(Assert lcAskedFour(lc_rill_bread).)
+---
+SCENE lc-four-trough with lc_rill_trough
+> [id lc_four_trough] [once] Ask Rill whether there are four of her
+*'Are there?' she asks, interested. 'Are there four?' She waits, humming Tavi's tune from the wrong end. 'Are there?'*
+(Assert lcAskedFour(lc_rill_trough).)
+---
+SCENE lc-four-bank with lc_rill_bank
+> [id lc_four_bank] [once] Ask Rill whether there are four of her
+*'Five, with the one in the water,' she says, without looking up. 'She is the one I do not trust. She walks into the Chandler's Arms and does not walk out.'*
+(learn lc_count_water) (Assert lcAskedFour(lc_rill_bank).)
+---
+EVENT lc_reflection_falls when lcReflection(?r) and not lcSpent(?r) and not able(?r)
+*Where she fell there is only water, running back towards the hill. A brass disc lies in it.*
+(Assert lcSpent(?r).) (Assert lcDiscHeld(?r).)
+---
+SCENE lc-merren-prints with lc_quartermaster
+> [id lc_merren_prints] [once] [when knows(party, lc_count_prints) and lcCountBegun(party) and not lcCountClosed(party)] Show Merren the wet prints under her chair
+*Merren looks for a while.*
+QUARTERMASTER. Then it is counting me. I have been counting them for a year; it was bound to notice.
+*She unpicks the brass wheel from her sleeve and puts it in your hand, then the ledger.*
+QUARTERMASTER. The Rì's people know the wheel. The ledger is the Ferryman's whole road, every ration. Read it after.
+*She does not go anywhere.*
+QUARTERMASTER. If I am counted, I would as soon be counted at my post.
+(+1 lc_merren_wheel) (lcWheelGiven) (learn lc_true_count)
+---
+PERSON lc_merren_reflected: Merren Talwick, nowhere
+Role "a quartermaster with a brass wheel sewn to her left sleeve". Ancestry human. Calling warrior. Level 2.
+Peaceable. Pronouns she. Manner stoic.
+*'Merren Talwick,' she says. 'I am meant to get a repair crew fed.' She does not look at the paper boat on the sill.*
+---
+EVENT lc_count_closes_last when lcCountBegun(party) and not lcCountClosed(party) and lcSpent(lc_rill_bread) and lcSpent(lc_rill_trough) and lcSpent(lc_rill_bank)
+*Somewhere a door shuts that has no door. The last water does not run back to the hill. It runs towards the Chandler's Arms, under the door, and is gone. The Rill beside you puts her hand flat on her chest, as though checking which side it is on.*
+(lcCountClosed) (lcMerrenCounted) (Retract at(lc_quartermaster, taproom).) (lc_merren_reflected to taproom)
+---
+EVENT lc_count_closes_late when lcCountBegun(party) and not lcCountClosed(party) and watch(clock) >= lcCountClose(party)
+*All at once Swallet is quieter, as if one of its voices had stopped. Anyone looking at a Rill who was not yours sees her turn to water where she stands and run downhill, every stream towards the Chandler's Arms.*
+(lcCountClosed) (lcMerrenCounted) (Retract at(lc_quartermaster, taproom).) (lc_merren_reflected to taproom) (Retract at(lc_rill_bread, taproom).) (Retract at(lc_rill_trough, green).) (Retract at(lc_rill_bank, bank).)
+---
+SITUATION lc-chair-after at taproom
+[id lc_chair_after] [if lcMerrenCounted] [if lc_merren_reflected is at taproom] *The paper boat on the sill is wet through. Merren sits at the far table with the ledger. The brass wheel is on her other sleeve.*
+[id lc_chair_empty] [if lcMerrenCounted] [if lcReflectionUnmade] *Merren's chair is pushed back from the table. The paper boat on the sill has dried with a crease in it.*
+---
+SCENE lc-reflected-boats with lc_merren_reflected
+> [id lc_reflected_boats] [once] Ask Merren about the paper boats
+*'Boats?' She looks at the sill as though somebody had just put it there. 'I suppose someone made it.' She goes back to the ledger and writes a number in it with her left hand.*
+(learn lc_merren_wrong)
+> [id lc_reflected_road] [once] Ask Merren how the road stands
+*'Rations in, rations out.' She turns a page. 'Somebody ought to know the numbers.' She never says who. Merren wrote with her right hand; this one writes with her left, and the ink runs uphill a little.*
+(learn lc_merren_wrong)
+---
+SITUATION lc-panes-counted at lc_mirror_array
+[if lcCountClosed] [unless lcPaneOpened] *Beneath the row of nine panes, somebody has scratched a sum into the floor: three rings of holes, a line, and a square.*
+---
+EVENT lc_panes_wrap when lcPaneAt(party) > 9
+(Set lcPaneAt(party) to 1.)
+---
+EVENT lc_ferryman_hears when lcMerrenCounted(party) and lcTermsHeard(party) and able(lc_ferryman) and not lcFerrymanEast(party) and not at(lc_ferryman, green) and not lcFerrymanDoubts(party)
+(lc_ferryman to green)
+---
+SCENE lc-ferryman-told with lc_ferryman
+> [id lc_ferryman_told] [once] [when lcMerrenCounted(party) and not lcFerrymanDoubts(party)] Tell the Ferryman that Merren has been counted
+*He does not answer for a while. 'They told me the count took only numbers.' He takes a scrap of paper from his coat and folds a boat, badly. 'I am going east when the season turns. If she is where you say, I may see her before you do.'*
+(learn lc_ferryman_east)

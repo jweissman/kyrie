@@ -1,0 +1,20 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SITUATION lc-trough-hint at green
+[unless lcTroughCoin] *A boy at the trough keeps pushing his thumb up under the stone lip and looking at it. The thumb comes out green.*
+---
+SITUATION lc-weigh-coin
+> [id lc_weigh_coin] [when at(orpe, site) and lcCoinsWeighed(actor) < 11] Ask Mistress Orpe to weigh a counting-coin
+*Mistress Orpe sets the coin on the small pan and adds grains of shot to the other until they hang level. She writes the weight on a label and drops the coin into a pewter bowl.*
+MISTRESS. That is {lcCoinsWeighed(actor)}. Bring me the rest. They want to be together. Coins do.
+(10 minutes) (-1 count_coin) (Increase lcCoinsWeighed(actor) by 1.)
+> [id lc_keep_blank] [if lcCoinEleven] [unless lcMercyKept] [unless lcBlankFilled] [when at(orpe, site)] Leave the twelfth place in the bowl empty, and give Mistress Orpe back her blank coin
+*Mistress Orpe puts the blank coin in your hand instead of in the bowl, and closes your fingers on it.*
+MISTRESS. Then carry the door.
+*By evening the assay house's clerk has copied Vey's decree out fair, and three carriers have taken it east to the marches, where councils argue about such things.*
+(10 minutes) (lcMercyKept) (+1 lc_twelfth_coin)
+> [id lc_fill_blank] [if lcCoinEleven] [if you hold ash_tally] [unless lcMercyKept] [unless lcBlankFilled] [when at(orpe, site)] Lay the Ash's grey board in the twelfth place
+*The board does not fit the gap, so you lay it across the bowl. Mistress Orpe looks at it for a long time. Then she takes off her apron, folds it on the counter, and walks out of her own assay house without her coat.*
+(5 minutes) (lcBlankFilled) (orpe leaves)

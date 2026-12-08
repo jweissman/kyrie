@@ -1,11 +1,8 @@
 Module pentrice "Gosse's Company" {
-  Description "What each of the company makes of Pentrice by what they are; the requiem for the lamplighter, said alone or said before his son; a playbill for a ship that came ashore; the lamplighter's pole.".
-
   // The preset party has no declared people, so it has no Remarks of its own. What a rule can ask of a member is their
   // calling, and print their name; each voice is said once, by whoever has the calling.
   Relation heardWheel(group). Relation heardPlate(group). Relation heardLock(group). Relation heardDogs(group).
   Relation heardWeir(group). Relation heardStep(group).
-
   // ── Voices, by calling ──────────────────────────────────────────────────────────────────────────────────────────
   Rule voice_wheel at wheel when capable(party, performance) and at(party, wheel) and not heardWheel(party)
     says "The one of you who has trodden boards walks to the middle of the empty yard, claps once, and stands with a head on one side while the clap goes up through three galleries and comes back late. 'Good house,' they say. 'It gives you back everything but the left-hand corner of the stage, where it gives you back nothing at all. Stand an old man there and he will think his own voice has failed him.'" {
@@ -31,7 +28,6 @@ Module pentrice "Gosse's Company" {
     says "The one of you who reads the unseen lays a palm flat on the white curve of the old step and holds it there. 'No working in it,' they say, frowning. 'It was built to do one thing, and that thing is carry a whisper up to the last row without losing a syllable. It does it still. Whatever you say on this step is heard in every seat that is left.'" {
     Assert heardStep(party).
   }
-
   // ── The requiem: a choice with a price ─────────────────────────────────────────────────────────────────────────
   // Tunstall polishes his father's plate in the minster at six of a morning, before the Office opens, and has done for
   // forty years. One of the company who keeps the offices can say the office for Abel Tunstall at it. Said alone, it is a kindness
@@ -39,8 +35,6 @@ Module pentrice "Gosse's Company" {
   // that is for. Said before the son, it is a gift to the living; and a man who has been given that will not be bribed.
   Place gosse_limbo "nowhere" is room within pentrice at 9, 9.
   Entity gosse_limbo_fact: fact "the nowhere of Pentrice".
-  Rule tunstall_polishes when hour(clock) == 6 and tday(pentrice) >= 1 and tday(pentrice) <= 4 and at(tunstall, office_hall) and not pensionTaken(gosse) { Retract at(tunstall, office_hall). Assert at(tunstall, nave). }
-  Rule tunstall_polished when hour(clock) >= 7 and at(tunstall, nave) { Retract at(tunstall, nave). Assert at(tunstall, westgate). }
   Observe tunstall_at_plate near tunstall when at(tunstall, nave) and not knows(party, plate_seen_son) "A narrow grey man in a narrow grey coat is on one knee at the west door with a rag, working at a small brass plate in short strokes, as one rubs a child's cheek. He does not look up. He has not hurried, you think, in forty years.".
   Discovery plate_seen_son "At six in the morning, before the Office opens, Abel Tunstall kneels at the lamplighter's plate in the minster and polishes it with a rag, as he has every week since he was nine.".
   Relation requiemAlone(group). Relation requiemAloud(group). Relation tunstallMourned(place).
@@ -80,16 +74,5 @@ Module pentrice "Gosse's Company" {
     Assert spread(mourned_fact).
   }
   Entity mourned_fact: fact "Tunstall's two words".
-
-  // ── The Ship That Came Late: a playbill from the south ─────────────────────────────────────────────────────────
-  // Players are the first to hear any prodigy and the first to put it on. If, in the world, the ship Remainder has been
-  // given harbour at the House of Doors, the story has come up the roads by now, and Inchbald has been sent the bill.
-  Topic inchbald_ship with inchbald "Ask Inchbald about the bill he is printing for a company from the south" when befell(remainder_harboured) once {
-    Says "'A calf with two heads is a calf with two heads,' says Inchbald, with the reverence of a man at a shrine, and slides a proof across the stone. THE SHIP THAT CAME LATE, OR, THE MARINERS OF NO WEATHER. A NEW AND TRUE HISTORY, WITH MACHINERY. BY THE LORD WARDEN'S MEN LATE OF SENNET. 'They say a ship came up out of a cellar in the south,' he says. 'Full of people who had been sailing since before their grandmothers. They sent the bill ahead of the news. Machinery,' he adds, wetly, 'is a trap and a rope and a boy.' He looks at the proof with something very like longing. 'I could have set a stage for that.'".
-    On discuss { Assert knows(actor, ship_bill). }
-  }
   Discovery ship_bill "A bill has come up from the south for a play called The Ship That Came Late, about a ship out of a cellar that has been sailing since before anyone's grandmother.".
-  Topic pudding_ship with pudding "Show Pudding the bill for The Ship That Came Late" when knows(actor, ship_bill) and inCompany(actor) once {
-    Says "Pudding reads it standing on one foot, and then the other. 'A ship in a cellar,' he says. 'Full of ghosts who can't get home.' He lowers the paper. 'We have a Ghost who can't get home. We have a bear. Why have we not got machinery?' Hepzibah, from the prompt-corner, without looking up: 'Because it is not licensed.' 'Neither is the ship,' says Pudding, one foot on a hamper, and goes to practise being seasick.".
-  }
 }

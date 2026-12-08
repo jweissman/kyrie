@@ -1,0 +1,63 @@
+---
+id: tallow
+title: Tallow Deep
+---
+PERSON lc_convoy: the Ferryman's supply party, nowhere
+Role "two armed men carrying a small pack of food for the road guard". Ancestry human. Calling warrior.
+Level 2. Numbers 2. Temperament territorial. Lair calx_portal.
+WARNS:
+*Two men with short spears have put a leather pack down between them. The pack is tied with blue cord.*
+COMES:
+*The men step away from the pack and come forward together.*
+---
+EVENT lc_order_convoy when lcVanguardArrived(party) and at(lc_vanguard, calx_portal) and able(lc_vanguard) and not lcTruce(party) and not lcConvoyOrdered(party)
+(lcConvoyOrdered) (Set lcConvoyDue(party) to watch(clock) + 18.)
+---
+EVENT lc_convoy_arrives when lcConvoyOrdered(party) and able(lc_convoy) and not lcConvoyArrived(party) and not lcTruce(party) and able(lc_vanguard) and (at(lc_vanguard, calx_portal) or at(lc_vanguard, calx_way) or at(lc_vanguard, gate_house)) and watch(clock) >= lcConvoyDue(party)
+(lcConvoyArrived) (lc_convoy to calx_portal) (Decrease quantity(lc_convoy, rations) by 1.) (Set lcConvoyFoodDue(party) to watch(clock) + 144.)
+---
+EVENT lc_convoy_enters when lcConvoyArrived(party) and at(lc_convoy, calx_portal) and able(lc_convoy) and state(portal_inside, cleared) and not lcConvoyEntering(party) and not lcConvoyInRoad(party)
+(lcConvoyEntering) (Set lcConvoyEnterDue(party) to watch(clock) + 6.)
+---
+EVENT lc_convoy_in_road when lcConvoyEntering(party) and at(lc_convoy, calx_portal) and able(lc_convoy) and state(portal_inside, cleared) and watch(clock) >= lcConvoyEnterDue(party)
+(Retract at(lc_convoy, calx_portal).) (lc_convoy to calx_way) (no longer lcConvoyEntering) (lcConvoyInRoad)
+---
+EVENT lc_convoy_entry_stops when lcConvoyEntering(party) and (not at(lc_convoy, calx_portal) or not able(lc_convoy) or not state(portal_inside, cleared))
+(no longer lcConvoyEntering)
+---
+EVENT lc_convoy_advances when lcConvoyInRoad(party) and at(lc_convoy, calx_way) and able(lc_convoy) and state(calx_gate, raised) and not lcConvoyAdvancing(party) and not lcConvoyThrough(party)
+(lcConvoyAdvancing) (Set lcConvoyAdvanceDue(party) to watch(clock) + 6.)
+---
+EVENT lc_convoy_through when lcConvoyAdvancing(party) and at(lc_convoy, calx_way) and able(lc_convoy) and state(calx_gate, raised) and watch(clock) >= lcConvoyAdvanceDue(party)
+(Retract at(lc_convoy, calx_way).) (lc_convoy to gate_house) (no longer lcConvoyAdvancing) (lcConvoyThrough)
+---
+EVENT lc_convoy_stopped when lcConvoyAdvancing(party) and (not state(calx_gate, raised) or not at(lc_convoy, calx_way) or not able(lc_convoy))
+(no longer lcConvoyAdvancing)
+---
+EVENT lc_guard_provisioned when at(lc_convoy, ?place) and able(lc_convoy) and at(lc_vanguard, ?place) and able(lc_vanguard) and lc_guard_posted() and lc_convoy_posted() and quantity(lc_convoy, rations) >= 1 and not lcGuardSupplied(party) and not lcTruce(party)
+(Increase quantity(lc_vanguard, rations) by quantity(lc_convoy, rations).) (Set quantity(lc_convoy, rations) to 0.) (lcGuardSupplied)
+---
+SITUATION lc-take-convoy-food
+> [id lc_take_convoy_food] [when at(lc_convoy, site) and not able(lc_convoy) and quantity(lc_convoy, rations) >= 1] Take the supply party's remaining rations
+*You untie the blue cord and take the food from the pack.*
+(10 minutes) (Increase quantity(actor, rations) by quantity(lc_convoy, rations).) (Set quantity(lc_convoy, rations) to 0.)
+---
+EVENT lc_guard_eats when lc_guard_posted() and able(lc_vanguard) and watch(clock) >= lcGuardDue(party) and quantity(lc_vanguard, rations) >= 1
+(Decrease quantity(lc_vanguard, rations) by 1.) (Set lcGuardDue(party) to watch(clock) + 144.)
+---
+EVENT lc_guard_leaves_hungry when lc_guard_posted() and at(lc_vanguard, ?place) and able(lc_vanguard) and watch(clock) >= lcGuardDue(party) and quantity(lc_vanguard, rations) < 1 and not lcGuardLeft(party)
+(Retract at(lc_vanguard, ?place).) (lcGuardLeft)
+---
+EVENT lc_convoy_eats when lc_convoy_posted() and able(lc_convoy) and watch(clock) >= lcConvoyFoodDue(party) and quantity(lc_convoy, rations) >= 1
+(Decrease quantity(lc_convoy, rations) by 1.) (Set lcConvoyFoodDue(party) to watch(clock) + 144.)
+---
+EVENT lc_convoy_leaves_hungry once when lc_convoy_posted() and at(lc_convoy, ?place) and able(lc_convoy) and watch(clock) >= lcConvoyFoodDue(party) and quantity(lc_convoy, rations) < 1
+(Retract at(lc_convoy, ?place).)
+---
+SITUATION lc-convoy-at-portal at calx_portal
+[if lc_convoy is at calx_portal] [when able(lc_convoy)] *A pack with blue cord has come up the west road. Its two carriers have spears.*
+---
+SITUATION lc-convoy-at-road at gate_house
+[id lc_convoy_at_road] [if lc_convoy is at calx_way] [when able(lc_convoy)] [as sound] *Someone is carrying a pack along the road west of the gate.*
+[id lc_guard_waits_food] [if lc_vanguard is at gate_house] [unless lcGuardSupplied] [when able(lc_vanguard)] *The guard has brought food for a day. More is expected from the west.*
+[id lc_guard_left] [if lcGuardLeft] *The guard's place is empty. A scrap of blue cloth lies under the wheel.*

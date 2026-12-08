@@ -1,0 +1,136 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── The Fair: its trades and its crowd ────────────────────────────────────────────────────────────────────────────
+// The street of booths was written from the first (gin and gingerbread, skittles with a frozen sheep's head, a
+// swing-boat, slices of the ox, a man selling the future), but only as what is seen; a stranger came down the stairs
+// into a Fair with nobody in it to buy from or ask (the owner's review of Mission 18). These are its people: on the
+// ice from eight in the morning until nine at night while it holds, and gone home over the bridge after; and its
+// crowd, which goes where the Fair's day goes.
+// Mother Gage's booth, the first at the foot of Swan Stairs: everything the frost wants.
+PERSON gage: Mother Gage, at swan_foot
+Role "a chandler in three shawls, at the first booth at the foot of Swan Stairs". Ancestry human. Peaceable.
+Pronouns she. Manner acerbic. Sells candle for 1 coin from 12. Sells torch for 1 coin from 8.
+Sells lantern for 6 coin from 2. Sells lamp_oil for 1 coin from 8. Sells rope for 1 coin from 4.
+Sells crowbar for 2 coin from 3. Sells sack for 1 coin from 6. Sells chalk for 1 coin from 6.
+Sells blanket for 1 coin from 4. Sells iron_spikes for 1 coin from 6.
+MOTHER (says a woman in three shawls) (all in one breath, from the first booth at the foot of the stairs). Candles, lamp-oil, lanterns, rope, a bar for the ice and a sack for what you win. Everything the frost wants and nothing it doesn't. You're new. You'll want a light. They all want a light, after.
+AGAIN:
+MOTHER GAGE. Back for the light. They always come back for the light.
+---
+EVENT gage_day when hour(clock) >= 8 and hour(clock) < 21 and not iceGone() and not at(gage, swan_foot)
+(gage to swan_foot)
+---
+EVENT gage_home when (hour(clock) >= 21 or hour(clock) < 8 or iceGone()) and not at(gage, limbo)
+(gage to limbo)
+---
+SITUATION gage-booth at swan_foot
+[if gage is at swan_foot] *At the foot of the stairs the first booth of all is a chandler's, hung with candles in bundles like onions, with lanterns on a pole and a coil of rope for a doorstep.*
+---
+SCENE gage-ice with gage
+> [id gage_ice] [once] Ask Mother Gage what a stranger ought to know on the ice
+MOTHER (CONT'D). Know?
+*She does not stop tying wicks.*
+MOTHER. Don't shake. That's one. Glove's at the top of the street, and the crier cries the Liberty under it at noon, say what you like, keep what you shake on, and it's the second half they mean. Court's the patched tent, four o'clock. Lamb's at the bottom, Bench at seven. Past the ox it's the Reach, grey on black, and you keep to the sledge-marks or you go in.
+*She looks at your hands.*
+MOTHER. Two. You'll want a light. Penny a candle, and the best in Pellam, there being no other.
+(learn fair_known)
+> [id gage_thaw] [once] Ask Mother Gage how long the ice will hold
+MOTHER (CONT'D). Till it goes.
+*She does not look up from her wicks.*
+MOTHER. Last time it went in the night, all at once, with the Fair on it. I lost a booth and a husband. The booth was the better loss.
+*She ties off a bundle.*
+MOTHER. Three days, the watermen say, for what watermen know. When it goes, be on a bank.
+---
+// The crowd: thick about the Glove Post by day, round the Court when it sits, at the Liars' Bench of an evening,
+// and gone to bed after.
+PERSON crowd: the crowd, at limbo
+Role "apprentices, wool-men, skaters, mothers, a sweep, children with hot codlings: the Fair" when not lampLit().
+Role "the Fair after dark, louder than by day, and redder in the face" when lampLit(). Ancestry human.
+Peaceable. Numbers 12. Pronouns they. Manner jovial.
+*Nobody in the crowd is talking to you in particular, and everybody is willing to: an apprentice with a hot codling, a woman with a baby in her shawl, a sweep. 'First time on the ice?' says the apprentice. 'You'll want to see the bear.'*
+AGAIN:
+*The crowd shoulders round you, cheerful, cold, smelling of gin and gingerbread.*
+---
+EVENT crowd_street when hour(clock) >= 9 and (hour(clock) < 16 or (hour(clock) >= 17 and hour(clock) < 19)) and not iceGone() and not at(crowd, freezeland)
+(crowd to freezeland)
+---
+EVENT crowd_court when hour(clock) >= 16 and hour(clock) < 17 and not iceGone() and not at(crowd, court)
+(crowd to court)
+---
+EVENT crowd_bench when hour(clock) >= 19 and hour(clock) < 23 and not iceGone() and not at(crowd, lamb)
+(crowd to lamb)
+---
+EVENT crowd_bed when (hour(clock) >= 23 or hour(clock) < 9 or iceGone()) and not at(crowd, limbo)
+(crowd to limbo)
+---
+SCENE crowd-see with crowd
+> [id crowd_see] [once] Ask the crowd what there is to see on the ice
+*Everybody tells you at once. The bear, past the Hiring Ring, that dances if you've a penny for Hester. The ox, at the bottom, that's sinking. The swing-boat, here, that you can see the whole Fair from. The Court, at four, in the patched tent, where the Reeve tries handshakes. The Liars' Bench at the Lamb tonight, a silver tongue for the best lie.*
+HESTER (says the apprentice) (pointing with his codling at the lean-to under the Glove Post). And the knight, (beat) who lives on the ice.
+(learn fair_known)
+> [id crowd_knight] [once] [if gant is at freezeland] [when not gantFree(gant) and not gantSafe(gant)] Ask the crowd about the knight who lives on the ice
+*'Sir Lionel?' The apprentice laughs. 'Owes Master Harker thirty coin, and can't put a foot off the ice or the bailiffs have him: they're stood at the top of both stairs, look.' A woman in a shawl: 'He says it was three.' 'Everybody says it was three.' 'He says it nicer than most.'*
+> [id crowd_hiring] [once] [when not iceGone()] Ask the crowd about Master Harker's hiring
+*'At the Ring, ten till noon, for a farm in the hills,' says the sweep. 'Good wages. Food. A bed.' A woman in a shawl says, 'My cousin went, at the spring hiring. Not a word since.' 'Your cousin can't write.' 'Nor can any of them, then,' she says, 'for none of them ever has,' and the crowd goes on to talk about the ox.*
+---
+// Long Meg's gingerbread, at the Glove Post.
+PERSON meg: Long Meg, at limbo
+Role "a gingerbread-wife a head taller than anyone on the ice, with a tray of gilt gingerbread pigs".
+Ancestry human. Peaceable. Pronouns she. Manner cheerful. Sells rations for 1 coin from 30.
+LONG (says a woman a head taller than anybody) (from behind a tray of pigs with gilt on their backs). Gingerbread! Penny a pig. Gilt's extra, and you can't eat it, and everybody wants it.
+AGAIN:
+*Long Meg holds up a pig.*
+LONG (CONT'D). Gilt this time?
+---
+EVENT meg_day when hour(clock) >= 8 and hour(clock) < 21 and not iceGone() and not at(meg, freezeland)
+(meg to freezeland)
+---
+EVENT meg_home when (hour(clock) >= 21 or hour(clock) < 8 or iceGone()) and not at(meg, limbo)
+(meg to limbo)
+---
+SCENE meg-liberty with meg
+> [id meg_liberty] [once] Ask Long Meg what the Liberty means
+MEG. Say what you will, (beat) means a lie's no crime on the ice. I can tell you these pigs are gold all through, and you can tell me you're a duke, and neither of us goes to the stocks. Keep what you shake on means the other thing.
+*She holds up her hand.*
+LONG. Shake on a thing on this ice and the Reeve holds you to it, whatever was said to get you to. So you don't. Not with me, not with a waterman, and never with a woman in a man's caped coat, if you see one.
+---
+// The ox roast: the Butchers' Company's men, and slices at a penny, on bread.
+PERSON butchers: the Butchers' Company's men, at limbo
+Role "three butchers in aprons over their greatcoats, round the ox, arguing". Ancestry human. Peaceable.
+Numbers 3. Pronouns they. Manner proud. Sells rations for 1 coin from 40.
+*'A penny a slice, on bread, with the dripping,' says the biggest butcher, without taking his eyes off the hearth, which is sinking. 'Don't stand on the soft bit.'*
+---
+EVENT butchers_day when hour(clock) >= 9 and hour(clock) < 20 and not iceGone() and not at(butchers, ox_roast)
+(butchers to ox_roast)
+---
+EVENT butchers_home when (hour(clock) >= 20 or hour(clock) < 9 or iceGone()) and not at(butchers, limbo)
+(butchers to limbo)
+---
+SCENE butchers-ox with butchers
+> [id butchers_ox] [once] [when not iceGone()] Ask the butchers whether the ox will go through the ice
+*All three answer. The hearth is sinking a hand a day; at a hand a day the ox has four days; the ice will go before the ox does; the ice will never go; the Company has a wager on it with the Watermen, which is why there is a waterman over there watching the hearth with a stick. 'It'll be the river or the ox,' says the biggest butcher, 'and my money's on the ox.'*
+---
+// The watermen on Swan Stairs, with their plank and their tin cup.
+PERSON stair_men: two watermen on the stairs, at limbo
+Role "two watermen with a plank across Swan Stairs and a tin cup" when not stairsPaid(party).
+Role "two watermen on Swan Stairs, who nod to you as a freeman of the stairs" when stairsPaid(party).
+Ancestry human. Peaceable. Numbers 2. Pronouns they. Manner jovial.
+TWO (says the bigger of the two watermen on the top step) (without getting up). A penny a stair. Shake on it.
+AGAIN:
+*The watermen on the stairs touch their caps.*
+---
+EVENT stair_men_day when hour(clock) >= 8 and hour(clock) < 21 and not iceGone() and not at(stair_men, swan_lane)
+(stair_men to swan_lane)
+---
+EVENT stair_men_home when (hour(clock) >= 21 or hour(clock) < 8 or iceGone()) and not at(stair_men, limbo)
+(stair_men to limbo)
+---
+SCENE stair-men-penny with stair_men
+> [id stair_men_penny] [once] [unless stairsPaid] Ask the watermen what a penny a stair buys
+TWO (says the bigger one). The freedom of both banks till the thaw. Up and down as you like. Twelve stairs here.
+*The smaller one says,*
+TWO. Nine at Hay Stairs, if you're a Bankside sort.
+*'Don't tell 'em that.'*
+TWO (says the bigger one). Pay at the bottom, (beat) or pay at the Court. Shake on it, and you're bound to it, by the Liberty. That's how the ice is. River froze and put us out of work, and now every hand on Pellam's worth a penny a stair.

@@ -1,0 +1,56 @@
+---
+id: wrayford
+title: The Third Night
+description: What each of the company makes of Wrayford by what they are, the swallows, a tale from the south, and two ways to put a pike at its ease, one loud and one quiet.
+---
+// ── Swallows: planted on the first morning, paid on the third ──────────────────────────────────────────────────
+// THE THIRD DAY (wade.kyr) opens with swallows low on the river and the sky the colour of a bruise.
+SITUATION swallows-first at drove_road
+[when firstDay() and morning() and not dark()] *Down in the vale the Wray lies like a dropped scarf, and the swallows are skimming it so low their wings wet. The fell-tops behind you are very sharp, as they are before weather. In the town the Guildhall clock catches the sun, and the gatehouse beside the bridge is a stub of red stone with something hanging from it that you do not look at yet.*
+---
+SITUATION hook-night at under_arches
+[when dark()] *A small lantern burns on the hook on the pier's foot, as it does every night, throwing a yellow stripe on the water as far as the dark of Wade's Step and no farther. Nobody is here to have lit it.*
+---
+SCENE corbin-hook with corbin
+> [id corbin_hook] [once] [if you know hook_seen] Ask Corbin who lights the hook under the first arch
+*He takes the pipe out and holds it as if it were the hook.*
+CORBIN (CONT'D). My father did it. His father did it.
+*He looks at the bowl.*
+CORBIN. It is for the ones that go in at the Step and are not found. There is nobody to carry them, so there is a light to see by. Dusk to dawn, and tallow is a farthing.
+*He puts the pipe back.*
+CORBIN. I have never asked who first. You do not ask the sexton who first. You ask whether there is tallow.
+(learn hook_known)
+---
+// ── A tale from the south ───────────────────────────────────────────────────────────────────────────────────────
+// The drovers carry news across the fells. If, in the world, the black square in the House of Doors at Sennet has been
+// opened (the Grand Tour's), the story has come up the drove road by now, as such stories do: garbled, and admired.
+SCENE pell-south with pell
+> [id pell_south] [once] [when befell(slack_opened)] Ask Pell what the carters are saying from the south
+PELL (drawing a pint she was not asked for). There's a tale come up with the Harbury salt. Some great house in a town on the sea has a black square let into its floor. The servants step round it, and the cook swears the kettle in the room above comes to the boil by itself.
+*She sets the pint down.*
+PELL. Something came up out of it, they say, that was not weather. The old carters say it will be a Company matter: if there is a stair under a floor, somebody will want a penny for it.
+(learn south_tale)
+---
+EVENT gault_covers when breadSent(party) and stillHanging() and hour(clock) >= 22 and hour(clock) < 24 and not spread(gault_cloak_fact) and inWrayford()
+*Late, when the Bridge End is empty, a cloak comes over the parapet on the leads, a good grey one with the Harbury badge, and is let down by its hem until it hangs over the face of the biggest of the three, and is made fast there with a hay-fork. Nobody says anything. The sergeant's back is to the town as he does it. In the morning he will say that it was the youngest rider's, and that he has been docked for it.*
+(Assert spread(gault_cloak_fact).)
+---
+EVENT sung_told when sungAtStep(party) and hour(clock) >= 7 and inWrayford() and not spread(sung_fact)
+*Word goes along the Wharf with the morning barges: someone sang the carters' hymn at Wade's Step in the night, in the water, to the pike, and the pike lay still. The eel-men are divided on whether it was a miracle or an insult to the pike. Old Corbin, told it over the churchyard wall, says it was the first decent thing done at the Step in his lifetime, and that the tune was flat.*
+(Assert spread(sung_fact).) (Increase crowd(wray) by 1.)
+---
+// ── A contrast: the Assize of the Goose ──────────────────────────────────────────────────────────────────────────
+// In a city that has hanged three men on a rail, the Ferry Inn goes on trying its goose. Every week, by a custom older
+// than the Bridge Company and kept out of spite for it, the landlady's gander is arraigned in the taproom for crossing
+// the bridge without paying the penny, before a jury of watermen, and acquitted or not as the room feels. Nobody can say
+// when it began. The gander is called the Alderman, and has been, by several geese.
+PERSON tapp: Hannah Tapp, at ferry_taproom
+Role "landlady of the Ferry Inn, and clerk of the Goose Assize". Ancestry human. Peaceable. Pronouns she.
+Manner cheerful.
+*A woman built like a barrel on a very small stool is writing in a book with her tongue between her teeth, and does not stop.*
+HANNAH TAPP. Sit. You are just in time for the Assize. Everybody is.
+AGAIN:
+*Hannah Tapp nods, once, and finishes what she was doing before she says anything, which is the closest Hannah Tapp comes to warmth.*
+---
+SITUATION goose-dock at ferry_taproom
+[unless gooseTried] *On the settle by the fire, in a wicker basket with a ribbon round its neck, a very large white gander looks about it with the cold, level eye of a magistrate. Round the room, with their pots, twelve watermen in their Sunday coats are being sworn on a sheep's skull.*

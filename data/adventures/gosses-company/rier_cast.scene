@@ -1,0 +1,227 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+EVENT herald_leaves when verdictRead(pentrice) and not heraldGone(pentrice) and watch(clock) >= verdictAt(pentrice) + 180
+(Assert heraldGone(pentrice).)
+---
+EVENT herald_warns once when verdictRead(pentrice) and not heraldGone(pentrice) and watch(clock) >= verdictAt(pentrice) + 150 and inCity()
+*A servant of the Painted Moon is leading a tall horse out of the stable to the mounting-block, and the herald in blue is standing in the yard looking at the sun. He will not wait much longer.*
+---
+SCENE aubrey-refuse with aubrey
+> [id aubrey_refuse] [once] [when verdictRead(pentrice) and not heraldGone(pentrice)] Tell Aubrey Lintel the company has had enough of masters, and will stay
+*'Ah,' says Aubrey Lintel, who has been refused by better, and says it kindly. 'I shall say you were indisposed. It is what the Household says, when it does not wish to know.' He remounts as though the yard had been laid for it. 'The King is eighty-one. He will not remember.'*
+(Assert heraldGone(pentrice).)
+---
+PERSON aubrey: Aubrey Lintel, nowhere
+Role "a herald of the King's Household, in a tabard with a crowned tower on it". Ancestry human. Peaceable.
+Pronouns he. Manner proud. Arrives at moon_yard when verdictRead(pentrice).
+ARRIVES:
+*A horse comes in under the Moon's arch with a man on it in a tabard of seven blue towers, and the whole yard stops to look. He dismounts as though the cobbles had been laid for it.*
+GREETS:
+AUBREY LINTEL. I am sent, (beat) to the players that played The Alderman's Ghost, or the ones that did not, and to anyone who was in the house or says so.
+*He consults a roll, upside down, and rights it.*
+AUBREY. His Majesty, Casimir of the House of Orvane, has been told a story of the Trial, and wishes the story to be played for him. That is all. It is not a command. It is not a command in a way that has never in the history of the Household been refused.
+---
+SCENE aubrey-writ with aubrey
+> [id aubrey_writ] [once] [when verdictRead(pentrice) and not summoned(pentrice)] Take the King's writ
+*He gives you a writ, sealed in blue wax with a tower, and holds out the other hand for you to kiss it, and, on seeing your face, puts it away. The writ is addressed to GOSSE'S COMPANY OF PLAYERS AND SUCH AS GO WITH THEM, and it says: COME TO DUN RIERDAN BY THE KING'S ROAD, BEING FOUND SUFFICIENT, AND PLAY. Under it, in a different hand, someone has added: BRING THE BEAR.*
+(Assert summoned(pentrice).) (Assert heraldGone(pentrice).) (writHeld) (learn writ_known)
+> [id aubrey_why] [once] Ask Aubrey Lintel why the King has heard of them
+AUBREY. Because the King, (beat) is eighty-one and has not been amused since the Siege of Thrall. The Chamberlain keeps a list of things that might do it. A Trial of three companies and a riot is the first new thing on it in three years.
+*He considers.*
+AUBREY. He is also, I am told, afraid of something, and would like to be somewhere else for an evening. I did not say that.
+---
+// The troupe goes ahead. They lodge at the Sparrow until they have a house of their own.
+EVENT royal_arrival when at(party, road_head) and summoned(pentrice) and not royalCall(pentrice)
+(Assert royalCall(pentrice).) (Set arrivedR(rierdan) to day(clock).) (Set favour(rierdan) to 0.) (the_bear to sparrow_taproom)
+---
+EVENT lodge_troupe when royalCall(pentrice) and troupe(?p) and not lodged(?p)
+(Assert lodged(?p).) (If houseGranted(rierdan), Assert at(?p, lant_ward).) (If not houseGranted(rierdan), Assert at(?p, sparrow_loft).)
+---
+EVENT dorcas_found once when royalCall(pentrice) and dorcasGone(dorcas)
+(dorcas to rot_front)
+---
+EVENT swale_found once when royalCall(pentrice) and swaleGone(swale)
+(swale to sparrow_taproom)
+---
+EVENT clem_follows once when royalCall(pentrice)
+(Assert troupe(clemency).) (Assert lodged(clemency).)
+---
+SCENE dorcas-return with dorcas
+> [id dorcas_return] [once] [when royalCall(pentrice) and dorcasGone(dorcas)] Ask Dorcas whether the Rotunda is all she thought it would be
+*Dorcas Quaile is sitting in the Rotunda's front of house in a gown she did not pay for, drinking something clear.*
+DORCAS. It has a roof. It has a Fallow. It has a Lord Rask who is the second-largest man in the realm and the first-most-patient.
+*She turns the glass.*
+DORCAS. Master Gosse is the King's, they say. Is there a part?
+*It is the nearest she will come to saying it.*
+---
+EVENT dorcas_returns when dorcasHome(party) and dorcasGone(dorcas)
+(Retract dorcasGone(dorcas).) (Assert troupe(dorcas).) (Assert lodged(dorcas).) (dorcas to lant_ward)
+---
+SCENE swale-return with swale
+> [id swale_return] [once] [when royalCall(pentrice) and swaleGone(swale)] Ask Swale what brings a man of his gifts to a taproom in Dun Rierdan
+*Ambrose Swale rises, magnificently, and sits again.*
+AMBROSE. I heard. In a coach, from a tallow-chandler, that Gosse had been sent for by the King. I thought: he will want a Ghost.
+*He studies his hands.*
+AMBROSE. I did not think: he will not want me. I thought it afterward, on the road, and I am here, and I am drunk, and it is a splendid city.
+---
+EVENT swale_returns when swaleHome(party) and swaleGone(swale)
+(Retract swaleGone(swale).) (Assert troupe(swale).) (Assert lodged(swale).) (swale to lant_ward)
+---
+SITUATION kit-voice at sparrow_loft
+[id kit_voice] [when royalCall(pentrice) and kitVoiceHeld(kit)] *Kit Arden's voice has held through the winter, on a spoonful of honey a day and a great deal of will. He is sixteen, and plays girls, and is aware that this is a loan.*
+[id kit_broke] [when royalCall(pentrice) and not kitVoiceHeld(kit)] *Kit Arden's voice broke somewhere between Pentrice and the River Gate, and he plays the girls now in a falsetto he hates, and knows exactly how many more months it has.*
+---
+SCENE clem-left with clemency
+> [id clem_left] [once] [when royalCall(pentrice) and clemBowed(clemency)] Ask Clemency Orde why she left the Office of Plain Speech
+CLEMENCY ORDE. I stood up on the stage of the Wheel before the City and said I had written it, (beat) and a Master of Plain Speech cannot be seen to have written a play. It is an Ordinance. I wrote the Ordinance.
+*She smooths the page.*
+CLEMENCY. My father was the Lord Mayor Gosse made a fool of. I did not forgive Gosse for forty years. I have been surprised to find that I would like to be in the room when he is forgiven.
+> [id clem_leave] [once] [when royalCall(pentrice) and not clemBowed(clemency)] Ask Clemency Orde what a Master of Plain Speech wants in a theatre
+CLEMENCY ORDE. I am on leave, (beat) which is to say that I did not ask permission.
+*She does not smile.*
+CLEMENCY. My father was a Lord Mayor Gosse made a fool of, and he loved me, and he is dead. I wrote a play about him for the man who mocked him, which is not what the Office calls plain.
+*She looks at the stage.*
+CLEMENCY. I should like to see what he does with it. In a room where nobody is counting.
+---
+// When the Crown gives the company the Wick, it lodges there: in the wardrobe, among the hampers.
+EVENT troupe_to_wick_loft when troupe(?p) and houseGranted(rierdan) and distinct(?p, clemency) and at(?p, sparrow_loft) and not holdingAct(rierdan)
+(Retract at(?p, sparrow_loft).) (Assert at(?p, lant_ward).)
+---
+EVENT troupe_to_wick_taproom when troupe(?p) and houseGranted(rierdan) and distinct(?p, clemency) and at(?p, sparrow_taproom) and not holdingAct(rierdan)
+(Retract at(?p, sparrow_taproom).) (Assert at(?p, lant_ward).)
+---
+EVENT rtroupe_taproom when troupe(?p) and royalCall(pentrice) and distinct(?p, clemency) and at(?p, sparrow_loft) and hour(clock) >= 18 and hour(clock) < 23 and not holdingAct(rierdan) and not tamPicket(rierdan) and not houseGranted(rierdan)
+(Retract at(?p, sparrow_loft).) (Assert at(?p, sparrow_taproom).)
+---
+EVENT rtroupe_loft when troupe(?p) and royalCall(pentrice) and distinct(?p, clemency) and at(?p, sparrow_taproom) and (hour(clock) >= 23 or hour(clock) < 18) and not holdingAct(rierdan) and not tamPicket(rierdan) and not houseGranted(rierdan)
+(Retract at(?p, sparrow_taproom).) (Assert at(?p, sparrow_loft).)
+---
+// ── The Crown ────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON casimir: King Casimir Orvane, at audience
+Role "King of the Seven Towers, eighty-one". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*The King is a small bright-eyed old man in a coat too large for him. He watches you come the length of the rug without moving, as one watches a play, and says in a high clear voice when you reach the end:*
+KING. You are shorter than the herald said.
+---
+PERSON pyke: Sir Ferrand Pyke, at closet
+Role "the King's Chamberlain, keeper of the Book of Names". Ancestry human. Peaceable. Pronouns he.
+Manner acerbic.
+*Sir Ferrand Pyke is a long thin man who stands with his hands behind him in a room that cannot fit them. He consults his book before he answers anything, even a greeting, and writes down what he has said.*
+---
+PERSON mallam: Osbert Mallam, at closet
+Role "the Chamberlain's clerk". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*Osbert Mallam is twenty-two and has been up all night, and is in the best of spirits about it. 'The masquers!' he cries. 'Splendid! Do sit. Is that a bear? Which of you does the voices?'*
+---
+PERSON lothar: Prince Lothar Orvane, at terrace
+Role "the King's grandson and heir, nineteen". Ancestry human. Peaceable. Pronouns he. Manner grim.
+*The young man in black does not turn. 'You are the players,' he says to the Concourse. 'You will have noticed the whole city is lit and nobody is looking at the dark.' He turns at last. He has the face of someone who has stopped sleeping out of politeness.*
+---
+PERSON tallis: Sergeant Hob Peverell, at river_gate
+Role "sergeant of the River Gate". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*The sergeant looks up from the ledger and his face does something complicated.*
+SERGEANT (he says). Marchant's masquers! You're late! His Lordship's steward has been down here four times since breakfast with a face like a boiled ham.
+*He turns a page.*
+SERGEANT. How many of you? He said eight, and a bear.
+---
+// The Marchants: the Chancellor's house, with a daughter and a son nobody has been told apart from.
+PERSON marchant: Lord Lisle Marchant, at marchant_hall
+Role "the Lord Chancellor of Dun Rierdan". Ancestry human. Peaceable. Pronouns he. Manner proud.
+*Lord Lisle Marchant is a short stout man in a robe of office, who stands in his own hall as though it were a courtroom and you had come to prove the roof.*
+LORD. I understand, (beat) you are the masquers. I understand you are to perform in the presence of the King on his Name-Day. I understand that nobody will tell me what you will say.
+---
+PERSON simm: Beadle Simm, at marchant_hall
+Role "the Marchants' steward". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*The steward has the face of a boiled ham and the manner of one who has waited on the same family for forty years and has decided to say nothing about any of it. He looks at you, and at Kit if Kit is with you, and lets his eyes do the arithmetic.*
+---
+PERSON oriel: Oriel Marchant, at rot_wings
+Role "a page of the Rotunda, small and sharp-faced". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+Known as "Orrin, a page of the Rotunda" when not knows(party, oriel_unmasked).
+*A slight page in the Rotunda's blue, with soot on one cheek and a prompt-copy under his arm, looks at you with sharp interest. 'You're players,' he says, and the word is a different word in his mouth than in anyone else's. 'True ones. Not Master Fallow's.'*
+---
+PERSON cyprian: Cyprian Marchant, at marchant_hall
+Role "the Chancellor's son, a lieutenant of the Watch". Ancestry human. Peaceable. Pronouns he.
+Manner cheerful.
+*A young man in the Watch's grey and pewter comes down the stair two at a time and stops in front of you with his mouth open.*
+CYPRIAN (he says). You.
+*It is odd to be looked at as though you were a ghost, and a welcome one.*
+---
+// The Rotunda's master: Corin Fallow, who won the Patent and is now being a power in a bigger room.
+EVENT fallow_moves when royalCall(pentrice) and at(fallow, ?x) and distinct(?x, rot_front) and distinct(?x, rot_stage) and distinct(?x, lant_stage)
+(Retract at(fallow, ?x).) (fallow to rot_front)
+---
+// The Towers.
+PERSON dray: Lord Warden Cassian Verrall, at king_court
+Role "the Warden of the Realm, the King's hand in the Seven Seats". Ancestry human. Calling warrior. Level 3.
+Peaceable. Pronouns he. Manner grim.
+*Lord Warden Cassian Verrall is a lean grey man of sixty with a soldier's back and the habit of speaking in separate words so that he cannot be misquoted.*
+LORD (when you are introduced, as if it were a surname). The law. You have come to see it done.
+---
+PERSON lucan: Lucan Verrall, at dust_gate
+Role "the Warden's son, a captain of the Household". Ancestry human. Calling warrior. Level 2. Peaceable.
+Pronouns he. Manner compassionate.
+*A broad young captain in blue leans on a pillar of the colonnade with a book open on his knee, a thing that has plainly cost him some effort to be seen doing. He shuts it when you come near.*
+---
+PERSON tarn: Marshal Edric Marrick, at lamp_hill
+Role "Marshal of the Watch, in the Tower of Lamps". Ancestry human. Calling warrior. Level 4. Peaceable.
+Pronouns he. Manner proud.
+*The Marshal of the Watch is a big, handsome, sincere man of fifty with a scar like a signature across the back of one hand.*
+MARSHAL (with pleasure). Players! Good. This city has too many lawyers and not enough plays. I should like to see one where the right man wins.
+---
+PERSON ysolt: Ysolt Marrick, at bell_nave
+Role "the Marshal's daughter, an acolyte of the Bells". Ancestry human. Peaceable. Pronouns she.
+Manner compassionate.
+*A young woman in the grey of an acolyte is on her knees at the foot of the great rope, very straight, as one kneels who has been taught to. She gets up when you come near and the knees of her robe are worn.*
+---
+PERSON ambros: Brother Ambros, at ringers_loft
+Role "the blind ringer of the Bells". Ancestry human. Peaceable. Pronouns he. Manner grim.
+*A blind man with a face like a closed fist turns toward your footstep before you have made it.*
+BROTHER AMBROS. You walk like an actor. You walk as though somebody were looking.
+---
+PERSON salt_wives: the Salt-Wives, at salt_hall
+Role "three old women of the guild of Salt, who keep the weather-lore of the city". Ancestry human. Numbers 3.
+Peaceable. Pronouns they. Manner acerbic.
+*Three women in grey look up as one. The eldest says: 'Rain by Thursday.' The second says: 'And a fall by Friday.' The third says nothing at all, and smiles, and it is the smile of someone who has seen the end of the play.*
+---
+PERSON crake: Master Isidore Mauger, at crake_room
+Role "a moneylender of the Tower of Coin". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*Master Mauger rises like a friendly sunrise.*
+MASTER. The King's Players! Or soon to be. How good of you to call. I have heard so much, and written down so much more.
+*He sits, and you notice you are sitting too.*
+---
+PERSON pardew: Mistress Pardew, at draper
+Role "the draper, who dresses the Rotunda and everyone else". Ancestry human. Peaceable. Pronouns she.
+Manner acerbic.
+*Mistress Pardew looks you over once, from the hat down, and says:*
+MISTRESS. Four crowns and an alteration.
+*She has not asked you what you want. She knows exactly what you want.*
+---
+PERSON rask: Lord Anselm Rask, at rot_box
+Role "a young lord of leisure, and the Rotunda's most generous patron". Ancestry human. Peaceable.
+Pronouns he. Manner jovial.
+*A smooth, smiling young man with an orchid in his buttonhole rises from the royal box as if the Rotunda belonged to him, which in a manner of speaking it does. 'I adore the theatre,' he says. 'I adore everyone in it. Who are you, and are you spoken for?'*
+---
+PERSON printer: Master Gabriel Gadsby, at print_row
+Role "a printer of quartos, not licensed". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*A man with ink to the elbow looks up from a press he is not supposed to be running. 'The Players?' he says. 'You'll want a copy of yourselves. I've done four.'*
+---
+EVENT gammage_follows when royalCall(pentrice) and at(gammage, ?x) and distinct(?x, playhouse_row)
+(Retract at(gammage, ?x).) (gammage to playhouse_row)
+---
+EVENT rot_home_rot_front when troupe(?p) and royalCall(pentrice) and nightOver(rierdan) and distinct(?p, clemency) and at(?p, rot_front) and not holdingAct(rierdan)
+(Retract at(?p, rot_front).) (Assert at(?p, sparrow_loft).)
+---
+EVENT rot_home_rot_stage when troupe(?p) and royalCall(pentrice) and nightOver(rierdan) and distinct(?p, clemency) and at(?p, rot_stage) and not holdingAct(rierdan)
+(Retract at(?p, rot_stage).) (Assert at(?p, sparrow_loft).)
+---
+EVENT rot_home_rot_wings when troupe(?p) and royalCall(pentrice) and nightOver(rierdan) and distinct(?p, clemency) and at(?p, rot_wings) and not holdingAct(rierdan)
+(Retract at(?p, rot_wings).) (Assert at(?p, sparrow_loft).)
+---
+EVENT rot_home_rot_flies when troupe(?p) and royalCall(pentrice) and nightOver(rierdan) and distinct(?p, clemency) and at(?p, rot_flies) and not holdingAct(rierdan)
+(Retract at(?p, rot_flies).) (Assert at(?p, sparrow_loft).)
+---
+EVENT rot_home_rot_box when troupe(?p) and royalCall(pentrice) and nightOver(rierdan) and distinct(?p, clemency) and at(?p, rot_box) and not holdingAct(rierdan)
+(Retract at(?p, rot_box).) (Assert at(?p, sparrow_loft).)
+---
+EVENT herald_news once when verdictRead(pentrice) and not heraldGone(pentrice) and inCity()
+*The crier of the Chepe, who has the Bench's verdict by heart, has a second piece of news and gives it with the same lungs: a herald of the King's Household is in the yard of the Painted Moon, in blue, and will wait there for the players of the Wheel till noon tomorrow, and not after.*

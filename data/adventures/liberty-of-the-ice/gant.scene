@@ -1,0 +1,124 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── Sir Lionel Gant, on the ice ───────────────────────────────────────────────────────────────────────────────────
+// A ruined gentleman who has lived on the ice since the freeze, in a lean-to of sailcloth in the lee of the Glove
+// Post, because no bailiff's writ runs on it. His bond (thirty coin, to his tailor, bought up by Harker) waits for
+// him on both banks. He never borrowed thirty; he borrowed three, and somebody has made a nought of the full stop.
+PERSON gant: Sir Lionel Gant, at freezeland
+Role "a gentleman in a waistcoat that was magnificent ten years ago, living on the ice" when not gantSafe(gant) and not gantFree(gant).
+Role "a gentleman in his shirt-sleeves, owing nobody anything" when gantFree(gant) or gantSafe(gant).
+Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*A tall thin gentleman in a crimson waistcoat with half its buttons gone sweeps off a hat that has seen better heads.*
+SIR (CONT'D). Sir Lionel Gant, of nowhere in particular, at your service. You'll forgive the address: I live on the ice. It is the only parish in the country where I owe nobody anything.
+AGAIN:
+*Sir Lionel sweeps off his hat again.*
+---
+SITUATION gant-lean at freezeland
+[if gant is at freezeland] [when not iceGone()] *In the lee of the Glove Post, a lean-to of sailcloth on two oars, with a brazier, a folding chair, a bottle and a gentleman in it.*
+---
+SCENE gant-why with gant
+> [id gant_why] [once] Ask Sir Lionel why he lives on the ice
+SIR (CONT'D). Debt.
+*He says it with a kind of pride.*
+SIR. Thirty coin, to my tailor, for this.
+*He spreads the waistcoat.*
+SIR. Which I dispute. I borrowed three. A man does not forget three; it is such a small sum, one remembers being ashamed of it.
+*He pours from the bottle.*
+SIR. Harker bought the bond from the tailor, as he buys everything, cheap, and there are bailiffs at the head of both stairs with a writ, and the moment I set foot on dry ground I am in the Fleece Row compter till I pay it, which is to say for ever.
+*He raises the glass to the Glove.*
+SIR. Long live the ice.
+(learn gant_bond)
+> [id gant_thaw] [once] [if you know gant_bond] Ask Sir Lionel what he will do at the thaw
+*He looks at the river for a while.*
+SIR (he says). There is the Clink, (beat) in Bankside. A liberty of its own, where a man inside owes nobody anything until he comes out. A man could live in the Clink.
+*He does not sound as if he thinks a man could.*
+SIR. If he could get there. The bailiffs know it as well as I do.
+*He brightens, with an effort.*
+SIR. Or the ice will hold. Quarle says it will hold for ever. I have shares.
+(learn clink_known) (Assert acceptsEscort(gant, actor).)
+> [id gant_counterpart] [once] [if you know gant_bond] [when not counterpartGiven(gant)] Ask Sir Lionel whether he kept his own copy of the bond
+SIR (CONT'D). The counterpart.
+*He pats his waistcoat, and finds it, folded small.*
+SIR. Never looked at it. One doesn't.
+*He holds it out to you without unfolding it, the way a man holds out a letter from a woman he has wronged.*
+SIR. You read it. I'll have another glass.
+(Assert counterpartGiven(gant).)
+---
+EVENT counterpart_comes when counterpartGiven(gant) and at(counterpart, limbo) and at(party, ?p)
+(Retract at(counterpart, limbo).) (Assert at(counterpart, ?p).)
+---
+// A plainer way: pay it.
+SITUATION pay-gant
+> [id pay_gant] [if you know gant_bond] [when at(kemble, site) and not gantFree(gant) and not gantSafe(gant)] Pay Sir Lionel's thirty coin to Kemble, and have the writ withdrawn
+*Kemble counts it, writes a receipt, and sands it.*
+SILAS. Master Harker will be gratified. He had quite given up hope of Sir Lionel.
+*He does not look surprised that anyone would pay thirty coin for Sir Lionel Gant. Nothing surprises Kemble.*
+(2 minutes) (pay 30 gold) (Increase quantity(harker, gold) by 30.) (Assert gantPaid(gant).) (Assert gantFree(gant).)
+---
+// Or get him to the Clink, at night, when the bailiffs have gone home.
+PERSON bailiffs: the bailiffs, at hay_stairs
+Role "a pair of bailiffs in brown with a writ, stamping in the snow at the head of Hay Stairs".
+Ancestry human. Peaceable. Numbers 2. Pronouns they.
+---
+PERSON swan_bailiff: a bailiff, at swan_lane
+Role "a man in brown with a copy of the writ, at the head of Swan Stairs". Ancestry human. Peaceable.
+Pronouns he.
+---
+// Asked, a bailiff says whose writ it is, and holds it up, and does not let go of it.
+SCENE bailiff-writ with swan_bailiff
+> [id bailiff_writ] [once] [when not gantFree(gant) and not gantSafe(gant)] Ask the bailiff whose writ he carries
+THE BAILIFF (says the bailiff) (and holds it up for you to read without letting go of it). Sir Lionel Gant's. At the suit of Josias Harker, wool-factor, thirty coin. He's on the ice, and the ice is a liberty, so I stand here and he stands there.
+*He stamps his feet.*
+A. He'll come off it. They all come off it, at the thaw.
+(learn gant_bond)
+---
+SCENE bailiffs-writ with bailiffs
+> [id bailiffs_writ] [once] [when not gantFree(gant) and not gantSafe(gant)] Ask the bailiffs who they are waiting for
+*'A gentleman in a red waistcoat,' says one bailiff. 'Thirty coin, at the suit of Master Harker,' says the other. 'If you see him on this side of the river,' says the first, 'you'll tell us.' 'For a consideration,' says the second. They go back to stamping.*
+(learn gant_bond)
+---
+EVENT bailiffs_day when hour(clock) >= 7 and hour(clock) < 21 and not gantFree(gant) and not gantSafe(gant) and not at(bailiffs, hay_stairs)
+(bailiffs to hay_stairs) (swan_bailiff to swan_lane)
+---
+EVENT bailiffs_night when (hour(clock) >= 21 or hour(clock) < 7) and not at(bailiffs, limbo)
+(bailiffs to limbo) (swan_bailiff to limbo)
+---
+EVENT bailiffs_done when (gantFree(gant) or gantSafe(gant)) and not at(bailiffs, limbo)
+(bailiffs to limbo) (swan_bailiff to limbo)
+---
+EVENT gant_seized when following(gant, party) and at(gant, ?p) and at(?b, ?p) and writServer(?b) and not iceRoom(?p) and not gantTaken(gant) and not gantFree(gant)
+*'Sir Lionel Gant!' The bailiffs have him by both arms before his foot is properly off the last stair, with the writ held up in front of his nose. 'At the suit of Josias Harker, thirty coin. You'll come to the compter.' He goes, very upright, saying over his shoulder, 'It was three,' to nobody in particular.*
+(Assert gantTaken(gant).) (Retract following(gant, party).) (gant to limbo)
+---
+EVENT gant_follows when following(gant, party) and at(party, ?p) and not at(gant, ?p) and not gantTaken(gant)
+(Assert at(gant, ?p).)
+---
+EVENT gant_in_clink when following(gant, party) and at(gant, clink_yard) and not gantSafe(gant)
+*Inside the Clink gate Sir Lionel Gant stops, and takes off his hat, and looks round the yard, at the debtors at their windows and their washing and their dogs, as if it were a palace.*
+SIR (to the yard). Gentlemen. Sir Lionel Gant. I owe nobody anything.
+*A cheer goes up from the windows. He turns to you.*
+SIR. I shan't forget it. Here.
+*He takes off his coat, the one good coat he has, and puts it into your arms. It is still warm, and smells of tobacco and the inside of a trunk.*
+(Assert gantSafe(gant).) (Retract following(gant, party).) (Retract acceptsEscort(gant, party).) (Assert gantCoatGiven(gant).)
+---
+SITUATION gant-clink at clink_yard
+[when gantSafe(gant)] *Sir Lionel Gant is in the Clink yard, holding court among the debtors from a borrowed chair.*
+---
+EVENT gant_safe_stays when gantSafe(gant) and not at(gant, clink_yard)
+(gant to clink_yard)
+---
+// Freed by paying, he gives his coat as freely.
+EVENT gant_paid_coat when gantPaid(gant) and not gantCoatGiven(gant) and together(gant, party)
+*Sir Lionel takes your hand in both of his.*
+SIR. Three coin. It was three. But you paid thirty, which is more than anyone has ever thought me worth.
+*He is out of his coat before you can stop him, and has it round your shoulders, and pulls the lapels straight.*
+SIR (he says). A man who would pay thirty coin for me, (beat) ought at least to look as if he could afford it.
+(Assert gantCoatGiven(gant).)
+---
+EVENT coat_comes when gantCoatGiven(gant) and at(gant_coat, limbo) and at(party, ?p)
+(Retract at(gant_coat, limbo).) (Assert at(gant_coat, ?p).)
+---
+EVENT gant_ice_day when hour(clock) >= 7 and not iceGone() and not following(gant, party) and not gantSafe(gant) and not gantTaken(gant) and not gantFree(gant) and not landingAt(lisk) and not at(gant, freezeland)
+(gant to freezeland)

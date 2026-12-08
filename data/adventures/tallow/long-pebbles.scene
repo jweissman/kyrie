@@ -1,0 +1,28 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SCENE lc-pebble-question with lc_quartermaster
+> [id lc_pebble_question] [once] [if you know lc_enemy_news] [unless you know lc_pebble_rules] Ask Merren about the pebbles on the table
+QUARTERMASTER (CONT'D). Eight pebbles. We take one or two each, in turn. Whoever takes the last loses. A ferryman taught me that one summer. He was better at this than at boats.
+(learn lc_pebble_rules)
+---
+SITUATION lc-pebble-count at taproom
+[if lcPebblePlaying] [unless lcPebbleReply] [if lc_quartermaster is at taproom] [when able(lc_quartermaster)] *There are {lcPebbles(party)} pebbles on the table. It is your turn.*
+---
+EVENT lc_pebble_lost when lcPebblePlaying(party) and lcPebbleReply(party) and lcPebbles(party) == 0 and at(party, taproom) and able(party) and at(lc_quartermaster, taproom) and able(lc_quartermaster)
+*Merren points to the last pebble in your hand.*
+QUARTERMASTER (CONT'D). It does not look dangerous, does it?
+*She sets the others aside for another time.*
+(no longer lcPebblePlaying) (no longer lcPebbleReply) (Set lcPebbleAgain(party) to watch(clock) + 6.)
+---
+EVENT lc_pebble_reply_one when lcPebblePlaying(party) and lcPebbleReply(party) and (lcPebbles(party) == 2 or lcPebbles(party) == 4 or lcPebbles(party) == 5 or lcPebbles(party) == 7) and at(party, taproom) and able(party) and at(lc_quartermaster, taproom) and able(lc_quartermaster)
+*Merren takes one pebble.*
+(Decrease lcPebbles(party) by 1.) (no longer lcPebbleReply)
+---
+EVENT lc_pebble_reply_two when lcPebblePlaying(party) and lcPebbleReply(party) and (lcPebbles(party) == 3 or lcPebbles(party) == 6) and at(party, taproom) and able(party) and at(lc_quartermaster, taproom) and able(lc_quartermaster)
+*Merren takes two pebbles.*
+(Decrease lcPebbles(party) by 2.) (no longer lcPebbleReply)
+---
+EVENT lc_pebble_abandoned when lcPebblePlaying(party) and (not at(party, taproom) or not able(party) or not at(lc_quartermaster, taproom) or not able(lc_quartermaster))
+(no longer lcPebblePlaying) (no longer lcPebbleReply) (Set lcPebbleAgain(party) to watch(clock) + 6.)

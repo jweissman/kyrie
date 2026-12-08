@@ -1,0 +1,105 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── Bankside ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION bankside-scene at bankside_street
+[id bankside_scene] [when not visitedBefore(bankside_street)] *Bankside: the other Pellam, across the river from the respectable one, and it smells of frying. The shut playhouse has snow on its roof and a boy asleep in its doorway; the Watermen's Hall has its oars crossed over the door like a coat of arms; and the long wall of the Clink runs half the length of the street with washing hung over the top. The Clink is a prison for debtors and a liberty of its own, so that a man inside it owes nobody anything until he comes out.*
+[id bankside_again] [when visitedBefore(bankside_street)] *Bankside: inns and cookshops, the Watermen's Hall, the long wall of the Clink.*
+---
+SITUATION calf-scene at calf_taproom
+*The Spotted Calf: low beams, a fire you could roast a calf at, drovers and watermen and people who are neither, and a landlord who looks as if he has heard every lie told in Bankside and preferred most of them to the truth.*
+---
+PERSON nab: Nab Pollard, at calf_taproom
+Role "the landlord of the Spotted Calf". Profession innkeeper. Ancestry human. Peaceable. Pronouns he.
+Manner jovial. Sells rations for 1 coin from 20.
+NAB POLLARD. Bed's a shilling, supper's a groat, and the lies are on the house. Snowed in, are you? Everyone's snowed in. Pellam's a jar with the lid on.
+AGAIN:
+*Nab Pollard lifts a hand without looking round from the fire.*
+---
+SCENE nab-fair with nab
+> [id nab_fair] [once] Ask Nab Pollard about the Frost Fair
+NAB (CONT'D). First in thirty-one winters. Beer's up a farthing and gin's up a penny, and I've watered neither, so I'm for the frost.
+*He pours.*
+NAB. River froze solid in a night, a month back. The watermen lost their living by breakfast, and by dinner there was a gingerbread stall on it, and old Clemmy Broom in a tent with her trumpet, crying the Liberty like her mother did.
+*He wipes the counter.*
+NAB. Everybody's got a scheme. Factors buying sheep they can't see, debtors living out on the ice, Harker hiring on it. You'll have yours by tonight. Everyone does.
+(learn roads_shut) (learn liberty_known)
+---
+// ── Gaffer Tredgold and the watermen ──────────────────────────────────────────────────────────────────────────────
+// A month out of work. They keep the stairs for a penny a stair, and they have the saws and the men to cut a channel
+// across the bottom of the Reach and end the Fair, and on the second night, unless they have work, they will.
+SITUATION hall-scene at watermen_room
+[id hall_scene] [when not visitedBefore(watermen_room)] *The Watermen's Hall: a long room with the Company's oars on the walls, a brazier, and thirty men with nothing to do sitting on benches doing it. Ice-saws hang by the door, long two-handled saws with teeth like a pike's. At a table under the window an old waterman with a face like a clenched fist is writing in the Company's book.*
+[id hall_again] [when visitedBefore(watermen_room)] *The Watermen's Hall: the oars on the walls, the ice-saws by the door, thirty idle men.*
+---
+PERSON tredgold: Gaffer Tredgold, at watermen_room
+Role "the master of the Watermen's Company, idle a month". Ancestry human. Calling warrior. Level 3.
+Peaceable. Pronouns he. Manner grim.
+*Gaffer Tredgold looks at you over the Company's book.*
+GAFFER. If you want a boat, (beat) there's no river. If you want a fight, there's thirty of us. If you want anything else, be quick.
+AGAIN:
+*Tredgold looks up from the Company's book, and down.*
+---
+PERSON watermen: the watermen, at watermen_room
+Role "a benchful of watermen with nothing to do". Ancestry human. Numbers 4. Peaceable. Pronouns they.
+---
+EVENT tredgold_hall when hour(clock) >= 7 and hour(clock) < 22 and not at(tredgold, watermen_room) and not tredgoldOut(tredgold)
+(tredgold to watermen_room)
+---
+SCENE tredgold-ice with tredgold
+> [id tredgold_ice] [once] Ask Gaffer Tredgold what the watermen mean to do about the ice
+GAFFER (CONT'D). Wait.
+*He shuts the book.*
+GAFFER. A month we've waited, with the river stopped under us like a clock, and our boats on the stages with the snow on them, and a penny a stair to feed thirty families.
+*He looks at the saws by the door.*
+GAFFER. Old Clemmy keeps the Liberty, and she's ours, and the Fair's ours by right. But a Fair doesn't row anyone anywhere.
+*He opens the book again.*
+GAFFER. There's some of the young ones say cut it. A channel across the foot of the Reach, one night's work, and the ice goes out a day sooner, and the river's back. I've not said no yet.
+(learn channel_threat)
+> [id tredgold_harker] [once] [if you know hired_sold] [when not tredgoldAngry(tredgold)] Tell Gaffer Tredgold what Harker does with his hired, on the Watermen's ice
+*He hears it without moving. Then he gets up, slowly, and goes to the window, and looks across at Hay Wharf, at the long blind wall with J. HARKER. WOOL on it.*
+GAFFER (he says). On our ice. Under our Liberty. Under Clemmy's glove.
+*He turns round. The Hall has gone quiet.*
+GAFFER TREDGOLD (says Gaffer Tredgold). The Company'll not cut its own ice while there's that to be done on it. What do you want of us?
+(Assert tredgoldAngry(tredgold).) (Assert watermenWorked(lisk).)
+---
+SITUATION hire-sledges
+> [id hire_sledges] [if you know channel_threat] [when at(tredgold, site) and not sledgesReady(lisk) and not tredgoldAngry(tredgold)] Hire the watermen's sledges and men for the second night, ten coin
+*Tredgold counts the coin into the Company's box and writes it in the book.*
+GAFFER. Ten coin, four sledges and eight men, the second night. Where and when?
+*You tell him the foot of Hay Stairs, in the small hours. He does not ask what for.*
+GAFFER (he says) (and does not offer his hand, because you are not on the ice). Done.
+(2 minutes) (pay 10 gold) (Assert watermenWorked(lisk).) (Assert sledgesReady(lisk).)
+> [id ask_sledges] [when at(tredgold, site) and tredgoldAngry(tredgold) and not sledgesReady(lisk)] Ask Tredgold for the Company's sledges at the foot of Hay Stairs, in the small hours of the second night, for nothing
+TREDGOLD. Four sledges and eight men. And me.
+*He takes a saw down off the wall and looks along its teeth as if it were a sword.*
+GAFFER. Not for cutting. For the dog.
+(2 minutes) (Assert sledgesReady(lisk).)
+// Ice for Quarle's tub: work of a kind.
+> [id set_watermen_quarle] [if you know quarle_needs] [when at(tredgold, site) and not watermenWorked(lisk)] Tell Tredgold that Mr. Quarle of the Frost Company wants men to cut and haul ice, and will pay
+TREDGOLD. Cutting ice, (beat) to keep it ice.
+*He thinks about it while the Hall pretends not to listen.*
+GAFFER (he says). It's work. It's daft, and it's work, and he pays by the day.
+*He sends six of the young ones off with saws, grinning, and the Hall is a different place.*
+(2 minutes) (Assert watermenWorked(lisk).) (Assert quarleHasMen(quarle).)
+---
+EVENT channel_cut when secondDay() and hour(clock) >= 22 and not watermenWorked(lisk) and not channelCut(lisk)
+(Assert channelCut(lisk).) (channel is open_water) (Assert happened(ev_channel_cut).)
+---
+EVENT channel_cut_heard when happened(ev_channel_cut) and inPellam() and not heardNews(ev_channel_cut)
+*In the night, from down the Reach, a long sound of saws, a dozen of them, and men singing to keep the time. By morning there is a channel of black water forty feet wide across the foot of the Reach from bank to bank, steaming, and the sledge road south ends at it.*
+(Assert heardNews(ev_channel_cut).)
+---
+THING channel: the watermen's channel, on sledge_way is scenery
+WHOLE. The sledge marks run on south over hard ice.
+OPEN-WATER (blocking). Across the foot of the Reach the watermen's channel lies forty feet wide, black water steaming. Nobody goes south on the ice now.
+---
+SITUATION sledges-waiting at hay_foot
+[when sledgesReady(lisk) and secondNightSmall() and not hiredFled(lisk)] *At the foot of Hay Stairs, in the dark, four long ice-sledges with rope traces, and eight watermen stamping their feet beside them, and Gaffer Tredgold with an ice-saw over his shoulder.*
+---
+EVENT tredgold_waits when sledgesReady(lisk) and secondNightSmall() and not hiredFled(lisk) and not at(tredgold, hay_foot)
+(tredgold to hay_foot) (Assert tredgoldOut(tredgold).)
+---
+EVENT tredgold_home when tredgoldOut(tredgold) and thirdDay() and hour(clock) >= 6
+(Retract tredgoldOut(tredgold).)

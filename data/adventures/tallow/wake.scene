@@ -1,0 +1,27 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SCENE joss-report with joss
+> [id joss_report] [once] [if calx_gate is raised] [when not sold_out(party) and not paid_by_joss(party)] Tell Cador the old road is open
+*Cador sits very still for a moment. Then he laughs, once.*
+CADOR. Two miles. Two miles of paved road under the excise's feet.
+*He counts sixty coin out of the ledger-box.*
+CADOR. You never saw me do it. And my lads will be on the bend for your coming and going, free, so long as you are mine.
+(60 gold more) (Assert paid_by_joss(party).) (Assert tolerates(bend_watch, party).)
+---
+SCENE hester-report with hester
+> [id hester_report] [once] [if calx_gate is raised] [when not ticked(party) and not paid_by_joss(party) and not sold_out(party)] Tell Lowen the old road is open
+*Lowen Pook sets the pot down.*
+LOWEN. The Tallymen's cellar, (beat) and that road. Well.
+*She is quiet.*
+LOWEN. The parish will be wanting a word with Cador Tarbet. I'll see he has a night to pack.
+*She gives you twenty coin out of the till.*
+LOWEN. That's the parish's thanks. It isn't much. It's all there is.
+(20 gold more) (Assert sold_out(party).) (Retract at(bend_watch, adit).) (Retract at(joss, tally_room).) (Retract at(dog, tally_room).)
+---
+SITUATION market-gone at tally_room
+[if sold_out] *The Tally-Room is empty: hammocks cut down, the stove cold, the ledger gone, and a chalk line across the table where somebody counted for the last time.*
+---
+SITUATION watch-gone at adit
+[if sold_out] *The bend of the adit is empty. The lantern has gone from its hook.*

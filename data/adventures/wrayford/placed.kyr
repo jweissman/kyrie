@@ -3,5 +3,4 @@ Module wrayford "The Third Night" {
   Entity party: group "Your company".
   // What is said of Wrayford in the country behind it: once it is seen through, it is old news there.
   Entity word: fact "What is said of Wrayford in the country behind it.".
-  Rule word_old when verdictGiven(wray) and not stale(word) { Assert stale(word). }
 }

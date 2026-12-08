@@ -1,0 +1,110 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+CHAPTER ch_note: The Note when wickGranted(rierdan) and not heistOver(rierdan)
+*The Wick has a roof, a stage and a lease, and the lease has a clause. It opens on the third evening after the grant, at seven; Master Mauger sits in Lord Rask's box until nine; at ten the doors shut and whatever the company has done, or not done, is done. Master Mauger is fond of the company. He sends flowers.*
+---
+EVENT wick_given when actIIIDone(rierdan) and not wickGranted(rierdan)
+(Assert wickGranted(rierdan).) (Set openingDay(rierdan) to day(clock) + 3.) (Assert houseGranted(rierdan).) (pomfret_clerk to crake_room)
+---
+PERSON pomfret_clerk: Corbin Ashplant, nowhere
+Role "Master Mauger's chief clerk, a long grey man". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*The chief clerk looks at you over a pair of spectacles and does not offer to take your name.*
+CORBIN (he says). Master Mauger is at the Exchange. He is always at the Exchange. I am here.
+---
+SCENE pomfret-terms with crake
+> [id pomfret_terms] [once] [when wickGranted(rierdan) and not heistOver(rierdan)] Ask Master Mauger about the lease on the Wick
+*Master Mauger opens a book and shows you a page of beautiful copperplate.*
+MASTER. Three hundred for the fit-out. At a most generous five in the hundred by the month. And a small matter of eighty crowns, upon a note of hand in Mr Gosse's name, which Mr Swale was good enough to bring me in the spring.
+*He closes the book.*
+MASTER. I would not dream of troubling the Chamberlain with it. The lease, I am told, is particular about false instruments. I think we understand one another.
+*He smiles.*
+MASTER. The Wick opens on the third evening, at seven, and I'll be in Lord Rask's box until nine, which I mention only so that you may be easy. My daughter marries at Haysel-tide. I have always thought a private performance would be so nice.
+---
+// Swale owns it, or doesn't; Gosse is told, or isn't.
+SCENE swale-ask with swale
+> [id swale_ask] [once] [when wickGranted(rierdan) and troupe(swale) and not swaleOwned(party) and not swaleHidden(party)] Ask Swale why he cannot meet your eye
+*Ambrose Swale rises, magnificently, and sits again.*
+AMBROSE. There is a paper. In Isidore Mauger's strong-box. It has Gosse's name on it, and Gosse did not write it. I did.
+*He looks at his hands.*
+AMBROSE. I was owed a part. I was owed the Hamlet in Pentrice, and Gosse gave it to the boy. I thought: a trifle. Eighty crowns, to settle a tailor, and a man of my gifts being sat on by a tailor.
+*He closes his eyes.*
+AMBROSE. Gosse has never raised his voice to me in nineteen years. I cannot bear to tell him. What would you do?
+---
+// Four plans; the company will not agree. Hepzibah asks the player to choose the one that goes.
+SCENE hepzibah-plan with hepzibah
+> [id hepzibah_plan] [once] [when wickGranted(rierdan) and not planPudding(party) and not planDorcas(party) and not planTam(party) and not planOriel(party)] Ask Hepzibah to gather the company about the note
+*The company is in the Wick's wardrobe among the hampers. Four people begin speaking at once and Hepzibah rings the prompt-bell, which is how you tell it is serious.*
+HEPZIBAH. Jem has a plan. Dorcas has a plan. Tam has a plan. The Marchant girl has a plan, and so far hers is the only one with a seal in it. I have put them in order. I should like you to choose, because if I do I'll be blamed for the result.
+---
+// The draper's: disguise, a key, and a price. Mistress Pardew knows who everybody is, and sells it.
+SCENE pardew-deal with pardew
+> [id pardew_deal] [once] [when wickGranted(rierdan) and not disguiseHad(party)] Ask Mistress Pardew whether she dressed a clerk
+*Mistress Pardew does not answer. She measures you with her eyes.*
+MISTRESS. I have dressed every clerk in the Tower of Coin for twenty years. I know the coat, I know the collar, I know where the left cuff is darned. What I do not know is why a company of players should want one.
+*She takes a pin from her mouth.*
+MISTRESS. I'll find out in a week. Four crowns, and an alteration. And tell me one true thing you were not going to tell me.
+> [id pardew_key] [once] [when disguiseHad(party) and not keyCopied(party)] Ask Mistress Pardew whether the key-mould is still for sale
+*Mistress Pardew considers the question with a pin between her lips.*
+MISTRESS. Twelve crowns. Or the true thing you did not tell me, which is cheaper. I am not particular which you pay in. I only take one.
+---
+EVENT pardew_betrayed when heistOver(rierdan) and pardewOwed(party) and noteGone(rierdan) and not noteReturned(party) and not pardewSoured(rierdan)
+(Assert pardewSoured(rierdan).)
+---
+SITUATION pardew-soured-note at draper
+[when pardewSoured(rierdan)] *Mistress Pardew's shutters are up in the daytime. A boy at the door says she has gone to her sister's, and will be back at Haysel-tide, and will not be wanting players.*
+---
+// The night. The Wick opens at seven; Mauger is in the box till nine.
+EVENT opening_begins when wickGranted(rierdan) and day(clock) >= openingDay(rierdan) and hour(clock) >= 19 and not openingNight(rierdan) and not heistOver(rierdan)
+(Assert openingNight(rierdan).) (Assert holdingAct(rierdan).) (Set alarm(rierdan) to 0.) (crake to wick_box) (rask to wick_box) (gosse to lant_stage) (swale to lant_stage) (hepzibah to lant_ward) (dorcas to lant_stage) (kit to lant_ward) (pudding to lant_ward) (tam to lant_ward)
+---
+SITUATION wick-box-scene at wick_box
+*Lord Rask's box at the Wick is a velvet cupboard over the stage left, with three chairs, a bottle and a good view. Master Mauger has the best chair and the whole of Rask's attention. Below, the house is full. The ghost-light has been put out for the first time in nine years, and somebody has remarked on it.*
+---
+EVENT opening_ends when openingNight(rierdan) and hour(clock) >= 22 and not heistOver(rierdan)
+(Retract openingNight(rierdan).) (Retract holdingAct(rierdan).) (Assert heistOver(rierdan).)
+---
+EVENT alarm_rings when openingNight(rierdan) and ((alarm(rierdan) >= 3 and not roofOut(rierdan)) or alarm(rierdan) >= 5) and at(party, crake_room) and not caughtInCounting(party)
+*A bell begins to go in the Tower of Coin, a small, bright, officious bell. The night porter says, in a different voice, 'Mr Dunstable is in the Wick.' Boots on the stairs.*
+(caughtInCounting)
+---
+// The Seats sit on the Wick's business, and the debtors' yard keeps Mistress Pardew's husband.
+SITUATION seats-docket at seats
+[when wickGranted(rierdan)] *On the Seats' docket for the week, between a dispute over a bridge and a goose, stands MAUGER v. A TRAVELLING COMPANY, on a lease with a clause. It is called, and adjourned, and called again. The clerk of the court is a Coin man, and he is patient.*
+---
+SITUATION debt-yard-pardew at debt_yard
+[when wickGranted(rierdan)] *A cell in the yard has a name scratched over the door: PARDEW, T., DRAPER, FOR EIGHTY CROWNS AND COSTS. It is the one the draper's husband died in. The warder says the Coin Tower bought the debt in the autumn, as it buys the autumn's debts, and that Mistress Pardew comes on Sundays with a clean shirt for a dead man's peg.*
+---
+EVENT pomfret_walks when openingNight(rierdan) and not pomfretBack(rierdan) and (hour(clock) >= 21 or (not pomfretLocked(rierdan) and hour(clock) >= 20))
+(Assert pomfretBack(rierdan).)
+---
+EVENT pomfret_arrives once when openingNight(rierdan) and pomfretBack(rierdan) and at(party, crake_room)
+*Footsteps on the counting-room stair, unhurried, the footsteps of the owner of the house. A voice says, to somebody, 'I do hope nobody has been at my papers.'*
+(Increase alarm(rierdan) by 2.)
+---
+SITUATION wick-clock at lant_ward
+[when wickGranted(rierdan) and not openingNight(rierdan) and not heistOver(rierdan)] *Hepzibah has chalked it on the wardrobe door, in the hard pencil's capitals: OPENING THE THIRD EVENING, AT SEVEN. MAUGER IN RASK'S BOX TILL NINE. DOORS SHUT AT TEN. Under it, smaller: Whoever is in the counting-room at nine is a burglar.*
+---
+SITUATION box-hint at crake_room
+[if inCounting] [unless boxOpened] [unless you hold key_kind] [when not clerkLured(rierdan)] *The strong-box is a good one, with a lock as big as a fist. It wants a key, or hands that know locks. Mistress Pardew, they say, keeps a mould for the truthful.*
+---
+EVENT coat_seen_costs once when coatSeen(rierdan) and openingNight(rierdan) and at(party, crake_room)
+*The night porter has been looking at you through the glass of his box, and at the left cuff of your coat. He goes up the street door's three steps, and down, and up again.*
+(Increase alarm(rierdan) by 1.)
+---
+EVENT light_favour when openingNight(rierdan) and lightLit(rierdan) and not lightLeft(rierdan) and not lightPaid(rierdan)
+(Assert lightPaid(rierdan).) (Decrease alarm(rierdan) by 1 or to nothing.)
+---
+EVENT light_cost when openingNight(rierdan) and lightLeft(rierdan) and not lightPaid(rierdan)
+(Assert lightPaid(rierdan).) (Increase alarm(rierdan) by 1.)
+---
+EVENT printer_clue when printerHired(rierdan) and wickGranted(rierdan) and not forgeryClue(party)
+(forgeryClue)
+---
+SITUATION printer-clue-note at print_row
+[when printerHired(rierdan) and wickGranted(rierdan)] *Gadsby has been told what the Wick wants with a good lock, and does not ask. He has a thin steel hook in his waistcoat and a printer's contempt for anything that has to be opened by force. It is yours, for the price of a title-page, and you have already paid.*
+---
+SITUATION light-good-note at lant_stage
+[id light_good_note] [when openingNight(rierdan) and lightLit(rierdan) and not lightLeft(rierdan)] *The ghost-light burns white. A stagehand in the flies has put a rope across the street door of the Wick, for the night, with the care of someone who wants you out of the house in good time.*
+[id light_out_note] [when lightOut(rierdan)] *The Wick has no ghost-light. The stage is a stage, and the flats stand up when they are told, and nobody in the flies is on anyone's side.*

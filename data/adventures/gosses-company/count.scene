@@ -1,0 +1,44 @@
+---
+id: pentrice
+title: Gosse's Company
+---
+SITUATION gc-coin-hint at press_room
+[unless gcCoinFound] *On Inchbald's imposing-stone, a screw has worked loose beside a blank space in the forme. The wood beneath it is green at one edge.*
+---
+SITUATION gc-ii-road at road_end
+[id gc_ii_road] [when befell(ash_count_begun)] *A grey board has been nailed over the Trial of the Wheel bills. The newest cast list is copied into its first column before the company reaches the Westgate.*
+[id gc_broken] [when befell(ash_broken)] *The Trial bills are back on the board. The Ash's grey sheet has been torn away.*
+[id gc_triumph] [when befell(ash_triumphs)] *The Trial bills have been pulled down. A grey board lists the companies entering Pentrice, and no playbill is posted beside it.*
+---
+PERSON gc_sergeant: Sergeant Avren Ock, nowhere
+Role "an Ash press-sergeant sent to take Pentrice's players for the levy". Ancestry human. Calling warrior.
+Level 4. Manner proud. Carries spear.
+Arrives at westgate when befell(ash_count_begun) and not gcBailiffWay(party).
+*Sergeant Avren Ock stands at the Westgate with a slate.*
+SERGEANT. Players are already assembled. The Ash need only give them a direction.
+AGAIN:
+*Ock points his stylus at the company. 'A name, then a number.'*
+---
+PERSON gc_press: Ock's press-men, nowhere
+Role "Ash levymen sent to enlist Pentrice's players". Ancestry human. Calling warrior. Level 2. Numbers 4.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at westgate when befell(ash_count_begun) and not gcBailiffWay(party).
+WARNS:
+*Four grey-clad men close the gatehouse lane. They carry clubs and a folded levy-roll.*
+---
+SITUATION gc-bailiff-writ at westgate
+[if gcBailiffWay] *Grimsditch has folded the Ash's levy-roll inside the tailor's writ. The brown paper is still open at the Soke's boundary.*
+---
+SCENE gc-ri-grimsditch with grimsditch
+> [id gc_ri_grimsditch] [once] [if grimsditch is at westgate] [unless gcRiHelp] [when befell(company_sworn_ri)] Tell Grimsditch the company is sworn to the Rì
+*Grimsditch folds his writ and points you west.*
+GRIMSDITCH. The Soke ends at the river. The road beyond it is not my business. Take this for the walk.
+(gcRiHelp) (Increase quantity(actor, rations) by 1.)
+> [id gc_ash_grimsditch] [once] [if grimsditch is at westgate] [unless gcAshRefusal] [when befell(company_sworn_ash)] Tell Grimsditch the company is sworn to the Ash
+*Grimsditch puts the writ away.*
+GRIMSDITCH. I am a bailiff, not a recruiting officer. Do not ask me to carry that paper.
+(gcAshRefusal) (Assert refusesService(grimsditch, actor).)
+> [id gc_tally_grimsditch] [once] [if grimsditch is at westgate] [if you hold ash_tally] [unless gcBoardTorn] Show Grimsditch the Ash's tally-board
+*Grimsditch lays the slate under his writ and tears it through the empty column.*
+GRIMSDITCH (and hands the halves back). That is not a warrant.
+(gcBoardTorn) (Spend ash_tally from actor.)

@@ -1,0 +1,9 @@
+---
+id: tallow
+title: Tallow Deep
+---
+EVENT word_old when (state(calx_gate, raised) or namesRead(party) or ticked(party) or laid(party)) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_road_old when state(calx_gate, raised) and not stale(word_road)
+(Assert stale(word_road).)

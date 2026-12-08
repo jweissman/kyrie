@@ -1,0 +1,277 @@
+---
+id: pellam
+title: The Liberty of the Ice
+---
+// ── Alderman Hamnet Gosling ───────────────────────────────────────────────────────────────────────────────────────
+PERSON gosling: Alderman Hamnet Gosling, at gosling_study
+Role "an alderman of Pellam, stout and anxious, with ink on his cuffs" when not goslingWedsBel(gosling).
+Role "an alderman, married, astonished" when goslingWedsBel(gosling). Ancestry human. Peaceable. Pronouns he.
+Manner compassionate.
+*Alderman Gosling looks up from a sheet of paper covered in crossings-out with the face of a man rescued from drowning.*
+ALDERMAN (CONT'D). Company! Thank God. Sit down. Do you know anything that rhymes with Thessaly?
+AGAIN:
+ALDERMAN (says Alderman Gosling). Ah. Anything yet? With Thessaly?
+---
+EVENT gosling_study_day when hour(clock) >= 8 and hour(clock) < 14 and not weddingOn() and not at(gosling, gosling_study)
+(gosling to gosling_study)
+---
+EVENT gosling_court when hour(clock) >= 14 and hour(clock) < 18 and not iceGone() and not landingAt(lisk) and not at(gosling, court)
+(gosling to court)
+---
+EVENT gosling_lamb when hour(clock) >= 19 and hour(clock) < 23 and not iceGone() and not at(gosling, lamb)
+(gosling to lamb)
+---
+EVENT gosling_home when (hour(clock) >= 23 or hour(clock) < 8) and not at(gosling, limbo)
+(gosling to limbo)
+---
+SITUATION gosling-study-scene at gosling_study
+*Alderman Gosling's study: a fire, a great many books of verse, a portrait of the late Mrs. Gosling looking patient, and a desk buried in sheets of paper, all of them beginning 'O Thessaly'.*
+---
+SITUATION gosling-at-lamb at lamb
+[if gosling is at lamb] [if bel is at lamb] [when not goslingWedsBel(gosling)] *Alderman Gosling sits at the end of the Frozen Lamb's bar over a hot gin he does not drink, and does not look at Bel Ashby, so carefully that everyone else in the tent does.*
+---
+SCENE gosling-poem with gosling
+> [id gosling_poem] [once] Ask the alderman what he is writing
+ALDERMAN (CONT'D). An epithalamium. A wedding-song. For my own wedding, on the last day of the ice.
+*He shows you the sheet.*
+ALDERMAN. Josias Harker's daughter. A very clever young woman, much too clever for me, she will tell you so. Her father's idea.
+*He crosses something out.*
+ALDERMAN. The trouble is, nothing rhymes with Thessaly. I have been at it nine days. Every time I get going it turns into a poem about skating.
+*He looks at the window.*
+ALDERMAN. I used to skate.
+(learn gosling_poem)
+---
+SITUATION rhyme-gosling
+> [id rhyme_gosling] [if you know gosling_poem] [unless poemHelped] [unless rhymeTried] [when at(gosling, site)] Find the alderman a rhyme for Thessaly, and make him read the poem through
+*You give him 'necessary', which is shameless, and he seizes it, and reads you the whole poem through to see if it fits. It is quite bad, and then for twelve lines, near the end, it is not bad at all: a girl at the last Frost Fair skating backwards on the Flashes in a red shawl, laughing, thirty-one winters ago. He stops reading. 'That's not Thessaly,' he says, quietly. 'Is it.' He holds the sheet at arm's length, the way a man holds a letter from his bank. 'That was never Thessaly.'*
+(check persuasion easy) (time 3) (poemHelped) (Assert goslingStirred(gosling).) (rhymeTried)
+OTHERWISE:
+*You try, and he tries, and nothing rhymes with Thessaly, and you both give up and he gives you a glass of something.*
+(rhymeTried)
+---
+SCENE gosling-word with gosling
+> [id gosling_word] [once] [if poemHelped] [if posedSquire] [when not letterGiven(gosling)] Ask the alderman for a word to Master Harker on your behalf
+ALDERMAN (CONT'D). To Josias? With pleasure.
+*He writes it on the back of a crossed-out stanza and seals it with his thumb.*
+ALDERMAN. A person who can find a rhyme for Thessaly can be trusted with anything. I've said so.
+(Assert letterGiven(gosling).)
+---
+EVENT letter_comes when letterGiven(gosling) and at(gosling_letter, limbo) and at(party, ?p)
+(Retract at(gosling_letter, limbo).) (Assert at(gosling_letter, ?p).)
+---
+// ── Parson Doody and the Ice Chapel ───────────────────────────────────────────────────────────────────────────────
+SITUATION chapel-scene at chapel
+[id chapel_scene] [when not visitedBefore(chapel)] *The Ice Chapel: a booth hung with ribbons and paper roses gone stiff with frost, a trestle with a cloth on it for an altar, two candles, a brass bowl for the fee, and a board: MARRIAGES PERFORMED. NO BANNS. NO QUESTIONS. ONE SHILLING. The parson is a little red man in a cassock with a scarf over it, who smells of gin and has a cold.*
+[id chapel_again] [when visitedBefore(chapel)] *The Ice Chapel: ribbons, paper roses, the brass bowl for the shilling.*
+---
+PERSON doody: Parson Doody, at chapel
+Role "an unbeneficed parson who marries anyone for a shilling". Ancestry human. Calling cleric. Level 1.
+Peaceable. Pronouns he. Manner jovial.
+PARSON DOODY (and sneezes). Marrying? A shilling. No banns, no questions, no waiting, and landed at the Landing like any honest bargain.
+*He wipes his nose.*
+PARSON. Or unlanded, if you'd rather. Very popular, unlanded.
+AGAIN:
+*Parson Doody sneezes at you, cheerfully.*
+---
+SCENE doody-register with doody
+> [id doody_register] [once] Ask Parson Doody whether anyone kept a register at the last Frost Fair
+*'Old Grigg did.' He sneezes. 'I've his book. Bought it off his widow for the look of the thing.' He fishes it out from under the altar-cloth. 'A hundred and forty in eleven days, and fifty on the last night, when everyone knew the ice was going. None of 'em landed. The ice went out at midnight and took the Court's tent with it.' He chuckles. 'Half the respectable marriages in Pellam would be bigamy if any of the last night had been landed. You can look at it for a shilling. Or for nothing, if you're of the cloth.'*
+(learn register_known)
+---
+SITUATION borrow-register
+> [id borrow_register] [if you know register_known] [unless registerLent] [when at(doody, site)] Pay Parson Doody a shilling to borrow the old register
+*A shilling in the brass bowl.*
+DOODY (sneezing). Bring it back. It's a historical document.
+(1 minutes) (pay 1 gold) (Increase quantity(doody, gold) by 1.) (registerLent) (Assert lends(doody, old_register, actor).)
+> [id cloth_register] [if you know register_known] [unless registerLent] [when at(doody, site) and craft(actor, craft_faith)] Ask Parson Doody, as one of the cloth, to lend you the old register
+*'Brother,' says Doody, or 'Sister,' and wipes his nose, and gives it you. 'The cloth must stick together. Nobody else will.'*
+(1 minutes) (registerLent) (Assert lends(doody, old_register, actor).)
+---
+SCENE gosling-shown with gosling
+> [id gosling_shown] [once] [if you know gosling_wed] [when not goslingKnows(gosling)] Show the alderman his name in the register of the last Frost Fair
+*He looks at the page for a long time, at the little skate.*
+ALDERMAN (he says). She drew that. Bel. I couldn't draw.
+*He shuts the book.*
+ALDERMAN (he says). Not landed. Not anything. A boy and a girl on the ice for one night, and then the river.
+*He looks up at you, and he looks nineteen and fifty at once.*
+ALDERMAN. I let it go out with the river. I let her think I'd let it go. And I went home and was respectable for thirty-one years.
+*He stands up.*
+ALDERMAN. Does she know you've seen this?
+(Assert goslingKnows(gosling).) (Assert goslingStirred(gosling).)
+---
+SCENE bel-told with bel
+> [id bel_told] [once] [if you know gosling_wed] [when goslingKnows(gosling) and not belTold(bel)] Tell Bel Ashby that Hamnet Gosling has read the register of the last Frost Fair, and his name in it
+*Bel puts down the jug she was holding. She does not say anything for a long time. Then:*
+BEL. And what did he say?
+*You tell her. She laughs, once, without any breath in it.*
+BEL (she says). Thirty-one years, (beat) and he's marrying Harker's girl on Saturday on my ice.
+*She wipes her hands on her apron, slowly, finger by finger.*
+BEL ASHBY (says Bel Ashby). If he wants to say something to me, (beat) he knows where the Lamb is. He's sat at the end of my bar every night of this ice not saying it.
+(Assert belTold(bel).)
+---
+// ── Thessaly Harker, who is Mr. Icicle ────────────────────────────────────────────────────────────────────────────
+PERSON thessaly: Thessaly Harker, at harker_parlour
+Role "the factor's daughter, pale and sharp, in grey silk" when not thessalyWedsNoll(thessaly).
+Role "a printer's wife, with ink on her fingers" when thessalyWedsNoll(thessaly). Ancestry human. Peaceable.
+Pronouns she. Manner acerbic.
+*Thessaly Harker looks at you as if she were going to write you down later.*
+THESSALY. You're new. Everybody new in Pellam comes to see my father. Do sit down. I'll watch.
+AGAIN:
+*Thessaly Harker nods to you, and watches.*
+---
+EVENT thessaly_home when hour(clock) >= 8 and hour(clock) < 16 and not weddingOn() and not thessalyWedsNoll(thessaly) and not thessalyLocked(thessaly) and not at(thessaly, harker_parlour)
+(thessaly to harker_parlour)
+---
+EVENT thessaly_skates when dusk() and not thessalyLocked(thessaly) and not thessalyWedsNoll(thessaly) and not iceGone() and not at(thessaly, flashes)
+(thessaly to flashes)
+---
+EVENT thessaly_supper when hour(clock) >= 18 and hour(clock) < 22 and not thessalyWedsNoll(thessaly) and not at(thessaly, harker_parlour)
+(thessaly to harker_parlour)
+---
+EVENT thessaly_press when hour(clock) >= 22 and not thessalyLocked(thessaly) and not iceGone() and not at(thessaly, printing)
+(thessaly to printing)
+---
+EVENT thessaly_bed when hour(clock) < 8 and not thessalyWedsNoll(thessaly) and not at(thessaly, limbo)
+(thessaly to limbo)
+---
+EVENT thessaly_locked_in when thessalyLocked(thessaly) and not weddingOn() and not at(thessaly, harker_parlour)
+(thessaly to harker_parlour)
+---
+EVENT thessaly_with_noll when thessalyWedsNoll(thessaly) and not at(thessaly, printing) and not landingAt(lisk)
+(thessaly to printing)
+---
+SCENE thessaly-wedding with thessaly
+> [id thessaly_wedding] [once] Ask Thessaly about her wedding
+THESSALY (CONT'D). My father's selling me to the bench.
+*She says it pleasantly.*
+THESSALY. Not the worst bargain he's made. Hamnet is kind and writes bad verse and will never notice anything I do.
+*She turns her cup.*
+THESSALY. He needs an alderman beside the Reeve at the Landing, to say the city witnesses it. A son-in-law is so much more reliable than a friend.
+*She looks at you.*
+THESSALY. You're thinking I should mind. I'm thinking whether there's anything I'd like better. There isn't, yet.
+(learn wedding_bargain)
+> [id thessaly_squire] [once] [if supped] [if posedSquire] [when not thessalySees(thessaly) and not thessalyBetrayed(thessaly)] Ask Thessaly Harker, after supper, what she was watching
+THESSALY (CONT'D). You.
+*She says it pleasantly, low, while her father is at the sideboard.*
+THESSALY. You're no more a squire of anywhere than I'm a bishop. You held your fork like a carter and you looked at the silver like a pawnbroker.
+*She sips.*
+THESSALY. I don't care. Rob him if you can; he'll survive it.
+*She looks at her father's back.*
+THESSALY. But if you get into his books, I want to know what's in them. I've wanted to know for nine years.
+(Assert thessalySees(thessaly).)
+> [id thessaly_bargain] [once] [when thessalySees(thessaly) and not thessalyAlly(thessaly) and not thessalyBetrayed(thessaly)] Tell Thessaly that if you get into her father's books, she'll know what is in them
+THESSALY (CONT'D). On the ice that's only words.
+*She takes a small brass key off a ribbon at her throat and puts it beside your plate, under the edge of your napkin.*
+THESSALY. His desk, in the counting-house. He gave it me when I was twelve to keep his sermons in. He's forgotten.
+*She smiles at her father as he turns round.*
+THESSALY. More goose, Father? The Squire is famished.
+(Assert thessalyAlly(thessaly).)
+> [id thessaly_accused] [once] [when (knows(actor, thessaly_icicle) or knows(actor, thessaly_inky)) and not thessalyAlly(thessaly) and not thessalyBetrayed(thessaly)] Ask Thessaly Harker whether she is Mr. Icicle
+*She does not pretend. She looks at the door, to see if it is shut.*
+THESSALY (CONT'D). Yes.
+*Quite calm.*
+THESSALY. Since the first week of the ice. Somebody in this city ought to say something, and nobody can say anything that is true, on the ice or off it, without it costing them, except a person who does not exist.
+*She looks at you steadily.*
+THESSALY. If my father knew, I would be locked in until the wedding and married with a hand on my collar. So now you have something to sell him. Most people in Pellam would.
+(learn thessaly_icicle) (Assert icicleAsked(thessaly).)
+> [id thessaly_kept] [once] [when icicleAsked(thessaly) and not thessalyAlly(thessaly) and not thessalyBetrayed(thessaly)] Tell Thessaly you'll not sell her
+THESSALY (CONT'D). On the ice, that's only words.
+*She smiles, very slightly.*
+THESSALY. But I'll believe it till you prove otherwise, which is more than I do for most.
+*She takes something off a ribbon round her neck: a small brass key.*
+THESSALY. My father's desk, in the counting-house. He gave it me when I was twelve to keep his sermons in. He's forgotten.
+*She puts it in your hand.*
+THESSALY. Whatever you are, you're not a squire. Find out what I can't.
+(Assert thessalyAlly(thessaly).)
+---
+EVENT key_comes when thessalyAlly(thessaly) and at(desk_key, limbo) and at(party, ?p)
+(Retract at(desk_key, limbo).) (Assert at(desk_key, ?p).)
+---
+SCENE sell-thessaly with harker
+> [id sell_thessaly] [once] [if you know thessaly_icicle] [when not thessalyBetrayed(thessaly) and not thessalyAlly(thessaly)] Tell Master Harker who writes the Frost Gazette
+*Harker is quiet while the clock on the stair strikes.*
+MASTER. My daughter.
+*He does not ask how you know. He gets up and goes to the door and speaks to someone outside, and comes back, and sits down.*
+MASTER (he says). Thank you. A father should know these things.
+*Somewhere in the house a door is locked. He inclines his head to you a full inch, the most you have seen.*
+MASTER. I shall not forget it.
+(Assert thessalyBetrayed(thessaly).) (Assert thessalyLocked(thessaly).) (Increase conviction(harker, squire_claim) by 1.)
+---
+SCENE thessaly-noll with thessaly
+> [id thessaly_noll] [once] [if you know noll_loves] [when thessalyAlly(thessaly) and not thessalyKnowsNoll(thessaly)] Tell Thessaly that the printer on the ice knows who Mr. Icicle is, and sets every word for her sake
+*She goes very still.*
+THESSALY (she says). Noll. Noll Brisket.
+*She says it again as if she were trying the weight of it.*
+THESSALY. He goes red when I come in. I thought it was the brazier.
+*She looks at her inky finger.*
+THESSALY. He has never once in eleven nights asked me who I am.
+*She is quiet.*
+THESSALY HARKER (says Thessaly Harker). Nobody, (beat) has ever been so tactful with me in my life.
+(Assert thessalyKnowsNoll(thessaly).)
+---
+SITUATION give-gazette
+> [id give_gazette] [when at(thessaly, site) and thessalyAlly(thessaly) and (carries(actor, ledger) or carries(actor, bondbook)) and not gazetteGiven(lisk) and not iceGone()] Give Thessaly her father's book, to print in tomorrow's Frost Gazette
+*She reads it standing up, by the brazier, to the end, without a word; then she sits down at Noll's slab and writes for an hour without stopping, and gives you the book back. 'Mr. Icicle,' she says, 'has a column tomorrow.' She looks at the copy. 'My father will know whose hand it is the moment he reads it. Nobody else in Pellam writes a Q like that.' She folds it under the ink-slab. 'Let him.'*
+(time 2) (Assert gazetteGiven(lisk).) (Assert harkerWary(harker).)
+---
+EVENT gazette_out when gazetteGiven(lisk) and hour(clock) == 12 and not gazettePrinted(lisk)
+(Assert gazettePrinted(lisk).) (Assert happened(ev_gazette).)
+---
+EVENT gazette_heard when happened(ev_gazette) and inPellam() and not heardNews(ev_gazette)
+*By noon the Frost Gazette is on every booth on the ice, and there is only one column in it anybody reads: MR. ICICLE ASKS WHERE THE FARM IN THE HILLS IS. Under it, set very plain, nine years of Pellam hirings by name, with what was paid for them at Gallowmoor, and which of them died there. The watermen read it aloud in the Hall. Somebody has cut the Hiring Ring's rope through at every stake.*
+(Assert heardNews(ev_gazette).)
+---
+SITUATION gazette-column at printing
+[when gazettePrinted(lisk) and not iceGone()] *Pinned by the press, the Frost Gazette with Mr. Icicle's column: WHERE IS THE FARM IN THE HILLS?*
+---
+EVENT thessaly_marries when thessalyAsked(thessaly) and thirdDay() and hour(clock) >= 11 and not thessalyWedsNoll(thessaly) and not weddingDone(lisk)
+(Assert thessalyWedsNoll(thessaly).) (Assert witnessFree(gosling).) (Assert weddingBroken(lisk).) (Assert happened(ev_thessaly_marries).)
+---
+EVENT thessaly_marries_heard when happened(ev_thessaly_marries) and inPellam() and not heardNews(ev_thessaly_marries)
+*At eleven on the last morning word goes up Freezeland Street like a shout: Thessaly Harker has been married at the Ice Chapel, for a shilling, by Parson Doody, without banns, to Noll Brisket the printer, with ink on both of them, and two watermen for witnesses; and Master Harker has heard.*
+(Assert heardNews(ev_thessaly_marries).)
+---
+// ── Noon on the last day ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT wedding_gathers when weddingOn() and not weddingDone(lisk) and not at(gosling, chapel)
+(gosling to chapel) (harker to chapel)
+---
+EVENT wedding_thessaly_comes when weddingOn() and not weddingDone(lisk) and not thessalyWedsNoll(thessaly) and not at(thessaly, chapel)
+(thessaly to chapel)
+---
+SITUATION wedding-scene at chapel
+[when weddingOn() and not weddingDone(lisk)] *The Ice Chapel is packed to the ribbons, and half the Fair is outside the flap. Master Harker in a new black coat; the alderman in a blue one, very red; the bride in grey silk with snowdrops; Parson Doody, sober, which nobody has seen before, sneezing.*
+---
+EVENT wedding_bel when weddingOn() and goslingWedsBel(gosling) and not weddingDone(lisk)
+(Assert weddingDone(lisk).) (Assert witnessFree(gosling).) (Assert weddingBroken(lisk).) (Assert happened(ev_wedding_bel).)
+---
+EVENT wedding_bel_heard when happened(ev_wedding_bel) and inPellam() and not heardNews(ev_wedding_bel)
+*At noon, at the Ice Chapel, Alderman Hamnet Gosling marries Isabel Ashby of the Frozen Lamb, for the second time, for a shilling, in front of half the Fair and Master Harker, who leaves before the end with a face like a shut door. Thessaly Harker, in grey silk, is the first to kiss the bride. Afterwards there is hot gin for anyone in Pellam who wants it, which is everyone.*
+(Assert heardNews(ev_wedding_bel).)
+---
+EVENT wedding_noll when weddingOn() and thessalyWedsNoll(thessaly) and not goslingWedsBel(gosling) and not weddingDone(lisk)
+(Assert weddingDone(lisk).) (Assert witnessFree(gosling).) (Assert happened(ev_wedding_noll).)
+---
+EVENT wedding_noll_heard when happened(ev_wedding_noll) and inPellam() and not heardNews(ev_wedding_noll)
+*At noon there is no wedding at the Ice Chapel, because the bride is married already, since eleven, to a printer. Alderman Gosling stands in the doorway of the Ice Chapel in his blue coat looking, everyone agrees afterwards, as if a great weight had been lifted off him and he did not know where to put his hands.*
+(Assert heardNews(ev_wedding_noll).)
+---
+EVENT wedding_bear when weddingOn() and bearAtWedding(absolute) and not goslingWedsBel(gosling) and not thessalyWedsNoll(thessaly) and not weddingDone(lisk)
+(Assert weddingDone(lisk).) (Assert witnessFree(gosling).) (Assert weddingBroken(lisk).) (Assert happened(ev_wedding_bear).)
+---
+EVENT wedding_bear_heard when happened(ev_wedding_bear) and inPellam() and not heardNews(ev_wedding_bear)
+*At noon, as Parson Doody opens his book, Hester Mabb's bear puts his head in through the flap of the Ice Chapel, attracted by the wedding-cake, and the wedding is over in a moment: the alderman under the altar, Master Harker out through the back of the booth with the canvas round his shoulders, Doody up on a bench, and the bride sitting on the cake-table laughing until she cries. It is put off, Harker says afterwards, white, until the spring.*
+(Assert heardNews(ev_wedding_bear).)
+---
+EVENT wedding_plain when weddingOn() and hour(clock) == 12 and not goslingWedsBel(gosling) and not thessalyWedsNoll(thessaly) and not bearAtWedding(absolute) and not weddingDone(lisk)
+(Assert weddingDone(lisk).) (Assert goslingHarker(gosling).) (Assert happened(ev_wedding_plain).)
+---
+EVENT wedding_plain_heard when happened(ev_wedding_plain) and inPellam() and not heardNews(ev_wedding_plain)
+*At noon, at the Ice Chapel, Parson Doody marries Thessaly Harker to Alderman Hamnet Gosling for a shilling, sober, in front of half the Fair. The bride says her part in a clear dry voice as if she were reading a bill. The alderman says his as if someone had died. Master Harker kisses his daughter, and shakes his son-in-law's hand, and smiles all through the wedding-breakfast at the Frozen Lamb, where Bel Ashby serves it herself and does not look at anyone.*
+(Assert heardNews(ev_wedding_plain).)
+---
+EVENT squire_absent once when weddingDone(lisk) and invited(party) and not at(party, chapel) and not squireExposed(party)
+(Assert happened(ev_squire_missed).)
+---
+EVENT squire_missed_heard when happened(ev_squire_missed) and inPellam() and not heardNews(ev_squire_missed)
+*They are saying on the ice that the Squire of Hawsfold's chair at the Harker wedding stood empty right through it, with a card on it, and that Master Harker kept looking at it.*
+(Assert heardNews(ev_squire_missed).)

@@ -1,0 +1,163 @@
+---
+id: tallow
+title: Tallow Deep
+---
+SCENE seat-reflection with hester
+> [id seat_reflection] [once] [if you know breakthrough_known] Ask Lowen what the Breakthrough teaches a king
+*Lowen stops drying the pot.*
+LOWEN (CONT'D). Fourteen men under the water, and the accounts have not missed a payday. A very punctual tragedy.
+*She shows you a wage claim in her brother's name, made last month by a royal contractor.*
+LOWEN. If Abner lives, he owes me an explanation. If he does not, somebody owes me considerably more.
+*She puts the pot down.*
+LOWEN. At Dun Rì I mean to ask for the man before I ask for the money.
+(learn seat_witness)
+---
+// ---------------------------------------------------------------------------------------------------------------
+// Swallet: the village that keeps its back to the hill.
+PERSON hester: Lowen Pook, at taproom
+Role "landlady of the Chandler's Arms". Ancestry human. Profession innkeeper. Peaceable. Pronouns she.
+Manner acerbic.
+*Lowen Pook wipes a pot that is already dry, as she has every evening since her brother Abner did not come home from the shift.*
+LOWEN. You'll be going up the hill. They all do, sooner or later. There's the Rising, which is wet, and the portal, which is watched, and the Swallow, which is a rope. And there's the old road, which is nowhere.
+---
+SCENE ask-rising with hester
+> [id ask_rising] Ask Lowen about the Rising
+LOWEN. It's the river coming out. It runs low in a dry week, and you can wade it up to the first gallery with your boots round your neck. When it's rained on the downs it's a mill-race by the next dawn, and it stays one for a day. Don't be under that hill when it rains.
+> [id ask_portal] Ask Lowen about the Day-Level portal
+LOWEN. The Tallymen. Smugglers. They've the Company's old workings for a cellar, and run salt and brandy under the hill. They don't hurt the village; they pay a tithe in brandy. They'll let you through for six coin. Don't call it a toll, they're particular.
+> [id ask_swallow] Ask Lowen about the Swallow
+LOWEN (CONT'D). Where the river goes in. You can climb down it with a rope and a stout heart. I wouldn't. There's a she-bear up in the scrub that has taken two of my neighbour's calves, and a she-bear is not a thing you want to meet with a rope on your back.
+*She says it again, with the stress on 'bear'. It is not a bear.*
+> [id ask_trouble] Ask Lowen about the water-trouble
+*'The Company holed into something, in the winter of 'fifty-two,' says Lowen,*
+LOWEN. and the river came into the works, and fourteen men didn't come out. The Company packed up in a season. Nobody speaks of it. If you want to hear it you'll want Barrick Ibbot, and he won't tell it sober.
+(learn breakthrough_known)
+> [id ask_road] Ask Lowen about the old road
+LOWEN. Under the ridge, there's a road. My gran said so. A road the soldiers made, to save climbing. The west end's under a hill of stones, and the east end is wherever the Company holed into it. They say the dead men are in it.
+(learn calx_known)
+---
+PERSON dunstan: Barrick Ibbot, at taproom
+Role "an old miner". Ancestry human. Peaceable. Pronouns he. Manner grim.
+*An old man by the fire holds his tankard in both hands, as if it might be taken.*
+BARRICK (he says) (not asking). Going down.
+---
+SCENE dunstan-tale with dunstan
+> [id dunstan_tale] Ask Barrick what happened in 'fifty-two
+BARRICK. We were following the lead down the Blind Shaft, (beat) and Foreman Carr had us set a fire against the north wall, to crack it and see where the vein turned, and the wall wasn't a wall. It was a cap. Under it, a hall, and in the hall, water, and in the middle of the water, a thing hanging. Carr said he'd sooner not look at it again. The river came in at the crack like a door opening. I went up the shaft. Fourteen didn't.
+*He drinks.*
+BARRICK. Carr kept a book. He wrote a letter to the Company before the lamp went. He left it where a man would look, if he were the Company. The Company never came to look.
+(learn breakthrough_known) (learn foreman_known) (learn cap_known)
+> [id dunstan_stope] [if you know breakthrough_known] Ask Barrick about a way round the Tallymen
+BARRICK. There's a stope from the bat chimney to the old stores, (beat) that the Company cut for a drain. No one's looked at it since. You'll lose some skin. You'd come out behind the Tallymen's backs.
+(learn stope_known)
+> [id dunstan_wheel] [if you know calx_known] Ask Barrick about the Calx Gate
+BARRICK (he says). The old road. We broke into it by accident, down past the Breach, and it ran off west dead straight in the dark. There's a bronze gate across it, a few hundred paces on, with a wheel to raise it. Carr said the pawl was rusted solid. He wanted to oil it. He said the road went out west under the ridge's end and he could be out in an hour. That's what he said.
+(learn gate_known)
+---
+PERSON orpe: Mistress Orpe, at counter
+Role "assayer to the Brasiers' Company, retired". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+Buys ironglass_dagger for 40 coin. Buys dowsing_rod for 20 coin. Buys bell_teeth for 30 coin.
+Buys ancient_orrery for 250 coin. Buys celestial_chart for 150 coin. Buys rose_quartz for 12 coin.
+Buys jeweled_box for 30 coin. Buys zoological_manual for 20 coin. Buys lensing_crystal for 30 coin.
+Buys antique_compass for 90 coin.
+*Mistress Orpe is scoring a grey lump with a nail, and goes on scoring.*
+MISTRESS (CONT'D). If it is black, I'll buy it. If it is not black, I will tell you what it is, for a penny. If you have a brass instrument, I will buy that, and ask no questions, because they are the only things from down there that are worth anything.
+---
+SCENE orpe-black with orpe
+> [id orpe_black] Ask Mistress Orpe what the black ore is
+MISTRESS ORPE. Ironglass. The Company was after lead, and the lead was sitting on a seam of this. It takes an edge like nothing else in the country and it will not smelt, so every ounce was broken out by hand, and the seam runs down toward the cap. The last fortnight they did nothing else. Carr kept the best of it back in a box in his office, and I would pay well for the box.
+> [id orpe_cap] [if you know breakthrough_known] Ask Mistress Orpe about the Cap
+MISTRESS ORPE. A lid. On something. The Aeneans made lids, they were fond of them. But Carr said it was not lead under that lid, and it was not water. The Company's secretary wrote to say the hall was to be sealed and nobody paid to look at it. I burned the letter. I have been sorry since.
+> [id orpe_sample] Ask Mistress Orpe about the specimens on her counter
+MISTRESS (CONT'D). Calcite, from the Swallow rim, which glows a little in the dark; Aenean brick from the Settling Cistern; and the grey one is nothing I can name. It is a kind of metal and a kind of glass, and I have a piece as long as a thumb that came up the shaft in a dead man's pocket. It rings like a bell. If you find more of it I will pay thirty a tooth, and tell you what I think it is for.
+---
+PERSON osk: Usk, at shop
+Role "storekeeper". Ancestry dwarf. Peaceable. Pronouns he. Manner stoic. Sells rope for 1 coin from 8.
+Sells lamp_oil for 2 coin from 8. Sells torch for 1 coin from 12. Sells lantern for 4 coin from 3.
+Sells piton for 1 coin from 10. Sells crowbar for 3 coin from 3. Sells shovel for 3 coin from 3.
+Sells chalk for 1 coin from 10. Sells rations for 2 coin from 12. Sells bandages for 1 coin from 6.
+Sells signal_whistle for 2 coin from 3. Sells blanket for 2 coin from 6. Buys bell_teeth for 12 coin.
+Sells ratsbane for 3 coin from 4. Sells climbing_harness for 6 coin from 2. Buys guano_sack for 3 coin.
+Remarks at gear_hall "Usk stops on the last stair. He looks at the wheels, the teeth, the dark floor, and takes off his cap, which he has not done for a king. 'There,' he says, low. 'No joints. It was never put together.'".
+Remarks at cistern_hall "Usk lays a palm on a column. 'Aenean,' he says. 'Cut to a thumb.' He takes the hand away and rubs the thumb on the finger. 'Clean. Clean to the waterline. Water doesn't do that.'".
+JOINS:
+*Usk takes his hammer from its nail and puts it in his belt, and hangs a card on the door that says BACK AFTER.*
+USK. I have never been under that hill. My grandfather would not go.
+LEAVES:
+*Usk shoulders his bag.*
+USK. I'll see to the shop. You have your own road.
+GREETS:
+*Usk looks you over once, boots to hat, and begins taking things off the shelf.*
+USK. You want rope. Everyone wants rope. Buy oil with it.
+---
+SCENE osk-gear with osk
+> [id osk_gear] Ask Usk what to take
+USK (CONT'D). A light each. Oil for a day more than you think. Rope. A bar, for doors. Chalk, because the dark won't keep your steps. A whistle.
+*He considers the shelf.*
+USK. And a shovel. If you've heard of the old road, there's a hill of stones at the west end of it, and you'll want to come back up it. Shovel, not a sword.
+---
+// The Tallymen.
+PERSON nib: Nib, at adit_mouth
+Role "a boy on watch". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*The boy on the barrel is nine or ten and has the face of someone who has been told to say nothing.*
+NIB (he says). I'm not looking. Anyone can go in if they pay six at the bend. I'm not supposed to say.
+---
+SCENE wick-ask with nib
+> [id wick_ask] Ask Nib about the Tallymen
+NIB (CONT'D). There's Cador, who's the boss, and Enys and Treve and Sib at the bend, and the dog. They don't hurt anyone who pays. They hurt people who don't, because it wouldn't be fair. They're nice, mostly. They go down the Blind Shaft sometimes, with rope, for the black stone. Treve went up the Aenean stair after my cat, on a Tuesday three weeks gone, and didn't come down, and nobody's gone up since.
+> [id wick_hobb] Ask Nib what happened to Treve
+NIB. He went up the Aenean stair after Biscuit, (beat) on a Tuesday, three weeks gone, with the tin lamp, and the lamp didn't come back. Cador said not to ask. There's spiders up there, he says. Treve's afraid of spiders.
+*He corrects himself.*
+NIB. Was.
+---
+PERSON bend_watch: the Tallymen on watch, at adit
+Role "three of the Tallymen, at the bend". Ancestry human. Calling thief. Level 2. Numbers 3.
+Temperament territorial. Lair adit. Refuge drift.
+WARNS:
+*Three men with a lantern step out of the dark at the bend of the adit, unhurried. 'Six coin,' says the tall one, 'for the lot of you, and the lantern's lent. Or back out the way you came. Those are the two choices, and I'd sooner you took the first.'*
+COMES:
+*The three step in together, without a word.*
+PLEADS:
+*The tall one puts his hands up. 'Six is cheap,' he says, 'and you've made it dear.'*
+---
+PERSON joss: Cador Tarbet, at tally_room
+Role "master of the Tallymen". Ancestry human. Calling thief. Level 3. Peaceable. Pronouns he. Manner jovial.
+Sells rope for 2 coin from 6. Sells lamp_oil for 3 coin from 6. Sells ratsbane for 4 coin from 6.
+Sells rations for 3 coin from 6. Sells waterskin for 2 coin from 4. Buys steel_coin for 3 coin.
+Buys bell_teeth for 10 coin.
+*A broad man in a good coat gets up from the ledger without hurry.*
+CADOR (he says). Cador Tarbet. I keep the accounts of the Day-Level. You'll have paid? Of course you have. Sit down. I buy, if you have anything worth the walk, and I sell, at a profit, because the alternative is Swallet's prices. What brings you down?
+---
+SCENE joss-hill with joss
+> [id joss_hill] Ask Cador about the hill
+*'It's a pie with a lot of crusts,' says Cador. 'The Company's works we use. Below the Blind Shaft there is a hall full of water that I have no use for, because it is full of water. Past the hall there's a stair that goes down further than I care to count, and what's at the bottom does not trouble anyone, because no one has been to the bottom and come up again. I have lost one man to the Aeneans' ledge, and I do not propose to lose another.'*
+> [id joss_road] [if you know calx_known] Ask Cador about the old road
+*Cador does not smile.*
+CADOR. I'd give a great deal for that road. Two miles from the Swallet green to a place the excise never goes. Everyone who has looked for it has found the east end, which is a charnel house, and the gate, which is rusted shut. If you open it, I would very much like to hear.
+*He pauses.*
+CADOR. And I would very much like you not to tell the village.
+(learn gate_known)
+> [id joss_spiders] Ask Cador about the spiders
+CADOR (CONT'D). The boy's cat went up the service walk three weeks ago, and Treve after her, and the spiders had them both. They have bodies like hounds, and they sit above you. They do not like smoke. If you can spare a torch and carry it up, you can burn a way through. Or you can go round by the Settling Cistern, but it is rats.
+> [id joss_hobb] Ask Cador about Treve
+CADOR. Treve was soft. The boy's cat went up the service walk on a Tuesday, three weeks gone, and Treve took a lamp and went after her, along a ledge two paces wide above the Settling Cistern. I went as far as the stair and saw the silk. Think about that, if you were thinking of the walk.
+> [id joss_buy] Ask Cador what he pays for
+CADOR (CONT'D). Steel coin, which is Aenean, and the old toll-silver in the chest there, which isn't for sale. Bell-teeth, which the barge-men want. The little brass instruments the assayer likes, I don't touch; she gets them. Black stone I buy by weight, but I'll want to see it first, and I'll want to know where you had it.
+---
+PERSON dog: the Tallymen's dog, at tally_room
+Role "a grey lurcher with a notched ear". Species dog. Peaceable.
+---
+THING strongbox: the brass-bound chest, at tally_room
+CHAINED (closed). A brass-bound chest is chained to the wall by the stove. A padlock as big as a fist holds the chain.
+OPEN. The chest stands open. The chain hangs loose, and the padlock lies beside it.
+Change pick_chest "Pick the chest's padlock" from chained to open needing lockwork.
+Change force_chest "Force the chain with a bar" from chained to open needing crowbar.
+Holds.
+---
+SCENE osk-stone with osk
+> [id osk_stone] Ask Usk what he makes of the stone on the hill
+*'Company work is dwarf-cut. You can see it,' says Usk. 'Under that, Aenean. Cut to a thumb, and they thought it a boast.' He lifts a shoulder. 'Under that, something I was told as a boy not to name. My grandfather's master walked into a hall like it and never cut again. No joints. You can't find where it was made. Only where it was stopped.'*
+---
+SCENE hester-amos with hester
+> [id hester_amos] [once] Ask Lowen about her brother
+*'Abner,' says Lowen, and sets the pot down. 'The fourth shift down, the winter of 'fifty-two. They said the water took the whole of it. Nobody has ever said whose names.' She picks the pot up again. 'I was nine. I have kept the inn so the door would be open when someone came to say.'*

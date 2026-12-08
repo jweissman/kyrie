@@ -3,7 +3,6 @@ Module pentrice "Gosse's Company" {
   Entity party: group "Your company".
   // What the country below says of Pentrice (the bills of the Trial): once the Trial's verdict is read, it is old news.
   Entity word: fact "What is said of Pentrice in the country below.".
-  Rule word_old when verdictRead(pentrice) and not stale(word) { Assert stale(word). }
   // What the players on the green, in the country below, told this country of the company (see herald.kyr).
   Entity joined: fact "You have taken service with Gosse's Company for the season.".
   Entity freed: fact "You got the players' wagon off the chain, in a town on the west road.".
