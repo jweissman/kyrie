@@ -63,7 +63,9 @@ export class KnownWays {
   // begun at the salt-pans knew no way out of the town).
   private static streets(world: World, visited: Set<string>): Set<string> {
     if (!world.relates('heartOf')) { return visited; }
-    const hearts = world.related('heartOf').map(r => [r.args[0]!.replace(/_q_[a-z]+$/, ''), r.args[1]!] as const);
+    // (Not the town's own heart, the green: what is off it is known once it has been stood on, as before.)
+    const hearts = world.related('heartOf').filter(r => !r.args[0]!.endsWith('_q_green'))
+      .map(r => [r.args[0]!.replace(/_q_[a-z]+$/, ''), r.args[1]!] as const);
     const towns = new Set(hearts.map(([t]) => t).filter(t => [...visited].some(v => v.startsWith(`${t}_`))));
     return towns.size ? new Set([...visited, ...hearts.filter(([t]) => towns.has(t)).map(([, h]) => h)]) : visited;
   }
