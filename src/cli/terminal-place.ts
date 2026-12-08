@@ -34,8 +34,9 @@ export class TerminalPlace {
     if (!first.length) { return undefined; }
     const on = new Set(first.map(c => c.id)), shown = at.shown.filter(c => !on.has(c.id));
     const rest = [...shown, ...TerminalPlace.others(place, byId, [...first, ...shown])];
+    // An opener's focus asked in place of the four, read out over its rows (OR-1301).
     return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {},
-      ...back ? { back } : {} };
+      ...back ? { back } : {}, ...place.says ? { says: place.says } : {} };
   }
   // The question's other pages' rows, each as the turn lists its act, but those listed already.
   private static others(place: PlaceAsked, byId: Map<string, Listed>, listed: Listed[]): Listed[] {

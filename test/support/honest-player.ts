@@ -4,6 +4,7 @@ import { SceneModel } from '../../src/presentation/scene';
 import { Attending } from '../../src/presentation/attending';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 import { Glanced } from './glanced';
+import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -88,8 +89,11 @@ export class HonestPlayer {
   private opened(choice: string): string | undefined {
     const lead = this.g.glance.acts[0], within = lead?.inside?.find(x => !x.borne)?.command;
     if (within) { return within; }
-    const c = QuestionMenu.drawn(this.g.frame(), 'here', []).choices.find(x => x.id === choice);
-    return Attending.all(c?.children ?? []).find(k => k.command && !k.disabled && !this.tried.has(k.command))?.command;
+    const frame = this.g.frame(), c = QuestionMenu.drawn(frame, 'here', []).choices.find(x => x.id === choice);
+    // A focus is asked in place of the four (OR-1301): its rows the question's, as the page asks it on a press.
+    const rows = c?.command?.startsWith('focus:ask:')
+      ? MenuTree.question(frame, { kind: 'place', asking: choice }).place?.rows ?? [] : Attending.all(c?.children ?? []);
+    return rows.find(k => k.command && !k.disabled && !this.tried.has(k.command))?.command;
   }
   // Follows the page until the condition holds, or it leads nowhere new, or the company falls.
   async until(done: () => boolean, most = 60): Promise<boolean> {

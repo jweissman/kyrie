@@ -16,13 +16,20 @@ import { LensFocus } from '../web/reader/stage/lens-focus';
 import { LensFocused } from '../web/reader/stage/lens-focused';
 import type { Draw } from '../web/reader/stage/act';
 import { Glanced } from './support/glanced';
+import { MenuTree } from '../src/frame/menu-tree';
+import { QuestionAsked } from '../src/frame/question-asked';
+import { Terminal } from '../src/cli/terminal';
+import { TerminalScene } from '../src/cli/terminal-scene';
+import { ScreenModel } from '../src/ui/screen-model';
+import type { Frame } from '../src/creation/protocol';
 
 // The speaking door, focused (the owner, 18 November, P0, CL-34): "I don't see the questions; I only see two answers
 // and 'Look at the speaking door' … it won't let me select it, it seems to be warning me (the text is cut off)". The
 // gold "Look at the speaking door" had been done by its first try (push), two of its four words stood loose in the
 // four, the riddle was the barred way's reason, cut to a line, and nowhere else. Now the look is a focus the engine
 // gives (Choice.focus, Doable's Row.says): opened, it reads out the riddle whole, and every word is a row of it, on
-// the page, the runner and the terminal alike. a1 with the order's errand, walked by its gold to Mistlake.
+// the page, the runner and the terminal alike; asked in place of the four, its words the rows (OR-1301). a1 with the
+// order's errand, walked by its gold to Mistlake.
 const door = 'exit:region__w2_stair/0:Look at the speaking door';
 let session: PlaySession, runner: Runner, arrived: Said, question: string, answer: string;
 const words = (os: Offered[]) => os.filter(o => /^Press the word/.test(o.label));
@@ -51,7 +58,10 @@ describe('the speaking door, focused', () => {
     expect(words(arrived.offer.primary)).toEqual([]);
     expect(arrived.going).toEqual({ kind: 'step', act: door });
   });
-  it('on the page: the gold row opens in place (no try pressed), its riddle whole, the way barred said in a line', () => {
+  // Asked in place of the four (OR-1301): no row unfolds beneath its row outside a fight. The gold row asks the
+  // riddle (focus:ask, the session's own, no time); the riddle is said above its words, which are the rows; Back puts
+  // it aside, and the four come back.
+  it('on the page: the gold row asks the riddle in place of the four, its words the rows, Back to the four', () => {
     const g = Glanced.of(session), frame = g.frame();
     const app = { state: { frame }, menu: QuestionMenu.drawn(frame, 'here', []), props: {} } as unknown as ReaderApp;
     const a = g.glance.acts.find(x => x.choice === door)!;
@@ -59,9 +69,22 @@ describe('the speaking door, focused', () => {
     expect(a.command).toBeUndefined();
     const c = MenuModel.lead(app.menu, door)!;
     expect(GlanceStage.acted(app, a, c)).toBe(c);
-    expect(c.focus).toContain(question);
-    expect(c.children!.filter(k => /^Press the word/.test(k.label))).toHaveLength(4);
+    expect([c.command, c.children]).toEqual([`focus:ask:${door}`, undefined]);
     expect(MenuModel.lead(app.menu, 'exit:region__w2_stair')?.disabled).toBe('The speaking door bars the way.');
+    const asked = MenuTree.question(frame, { kind: 'place', asking: door }).place!;
+    expect([asked.says?.includes(question), asked.promoted, asked.page.at]).toEqual([true, 0, 1]);
+    expect(asked.rows.filter(r => /^Press the word/.test(r.label))).toHaveLength(4);
+    expect(asked.controls.map(r => [r.label, r.command])).toEqual([['Back', 'focus:place']]);
+    // Drawn: the riddle above its words, in the one menu.
+    const shown = { ...frame, question: { ...frame.question, place: asked } };
+    const at = { ...app, state: { frame: shown } } as unknown as ReaderApp;
+    const draw = { app: at, index: new Map(), open: new Set<string>() } as unknown as Draw;
+    const html = renderToStaticMarkup(createElement(GlanceStage.Paged, { app: at, draw, rows: asked.rows,
+      controls: asked.controls }));
+    expect(html.indexOf(question.replace(/'/g, '’'))).toBeGreaterThan(-1);
+    expect(html.indexOf(question.replace(/'/g, '’'))).toBeLessThan(html.indexOf('Press the word'));
+    // Put aside, the four again.
+    expect(MenuTree.question(frame, { kind: 'place' }).place!.promoted).toBeGreaterThan(0);
   });
   // The page's Look lens, focused on the door (LensFocus: the door one row, then its words one row, then the words):
   // at each focus the riddle is drawn above the rows, the engine's own focus, and every word is reachable.
@@ -86,12 +109,21 @@ describe('the speaking door, focused', () => {
     expect(words.map(r => LensFocus.unit(r) ? r.name : r.label).join(' ')).toContain(`“${answer}”`);
     expect(words).toHaveLength(4);
   });
-  it('in the terminal: the opener reads the riddle out over every word', () => {
+  it('in the terminal: the opener reads the riddle out over every word, asked in place of the four', async () => {
     const g = Glanced.of(session);
     const o = TerminalDoable.openers(g.glance, g.screen).find(x => x.id === door)!;
     expect(TerminalDoable.heading({ opened: o.name, says: o.says }).join('\n')).toContain(question);
     expect(o.opens.filter(id => /_word\d\(/.test(id))).toHaveLength(4);
-    expect(TerminalDoable.unfolded(o.opens, o.says).rest).toEqual([]);
+    // Taken, the engine's question: the riddle said, its four words the first rows (OR-1301).
+    await session.leg(`focus:ask:${door}`);
+    const screen = ScreenModel.build(session.campaign), leaf = new TerminalScene().leaf(session.campaign, screen);
+    const asked = QuestionAsked.settle(session, MenuTree.framed({ screen, leaf } as unknown as Frame));
+    const f = Terminal.foreground(session, leaf.glance, screen, { question: asked });
+    expect(TerminalDoable.heading(f).join('\n')).toContain(question);
+    expect(f.first.filter(l => /_word\d\(/.test(l.id))).toHaveLength(4);
+    expect(f.back?.command).toBe('focus:place');
+    await session.leg('focus:place');
+    expect(session.focus).toEqual({ kind: 'place' });
   });
   it('in the runner: opened, the riddle is on the screen, every word a row, and the right one opens the door', async () => {
     const focused = said(await runner.ask(JSON.stringify({ act: door })));
@@ -104,5 +136,7 @@ describe('the speaking door, focused', () => {
     expect(open()).toBe(false);
     said(await runner.ask(JSON.stringify({ act: right.id })));
     expect(open()).toBe(true);
+    // Answered, the four come back: the place asked as ever, no riddle.
+    expect(session.focus.kind === 'place' && session.focus.asking).toBeFalsy();
   });
 });

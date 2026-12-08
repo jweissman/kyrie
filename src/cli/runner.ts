@@ -163,7 +163,8 @@ export class Runner {
     // The question asked of the turn told (the session's focus: a talk's rows, as every client has them).
     // With the resting scene's menu, so that the place's pages are asked of it as the page's are (OR-1494).
     const question = c.running ? QuestionAsked.settle(this.session, { screen, leaf }) : undefined;
-    const lines = this.scene.lines(screen, leaf, turned).filter(l => l.trim());
+    // And what a focus asked in place of the four reads out (OR-1301: the speaking door's riddle).
+    const lines = [...this.scene.lines(screen, leaf, turned), Typography.plain(question?.place?.says ?? '')].filter(l => l.trim());
     const g = leaf.glance, aim = AimSaid.of(screen, g?.aim);
     const { offer } = c.running ? this.offer(screen, g, question) : { offer: RunnerEnding.offer(this.session) };
     const led = RunnerLed.of(now.frame, screen, offer.primary, { lead: g?.lead, rest: offer.rest, gilt: (g?.acts ?? [])
@@ -365,7 +366,8 @@ export class Runner {
     if (way) { return this.ask(JSON.stringify({ act: way.id })); }
     if (!offered.includes(asked.act)) { return { error: `not offered: ${asked.act}${Runner.why(screen, asked.act)}` }; }
     // An opener taken opens: its rows offered, no time (the page draws them; the runner had done its first).
-    if (row?.opens) { return this.opened(row, screen); }
+    // One with a focus is asked in place of the four (OR-1301): the engine's question, its words the rows.
+    if (row?.opens) { return row.says ? this.focused(`focus:ask:${row.id}`) : this.opened(row, screen); }
     // One the four lead with across the country opens the map at where it goes, as the page charts it: the runner's
     // map is its journeys, that one first, set out on from there (DoableJourneys: chart).
     const charted = /^view:map(?::(.+))?$/.exec(act);

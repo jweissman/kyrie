@@ -34,6 +34,11 @@ Feature: Acts offered in a scene
     In: the place at rest
     Test: is one menu: the engine's four, then the rest on one flat page, every row of the scene on one of them
 
+  Scenario: A riddle's focus is asked in place of the four, its words the rows, the four back once put aside (OR-1301)
+    Spec: test/riddle-focus.test.ts
+    In: the speaking door, focused
+    Test: on the page: the gold row asks the riddle in place of the four, its words the rows, Back to the four
+
   Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
     Spec: test/small/one-menu.test.ts
     In: the place at rest
