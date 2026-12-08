@@ -31,7 +31,8 @@ export class TerminalPlace {
     // Each marked by the leaves the question holds for it, as the page folds them.
     const first = PlaceQuestion.paged(place).map(r => ({ ...byId.get(r.command) ?? { id: r.command, name: r.label,
       time: 0 }, leaves: place.marks[r.id] ?? [], gilded: true, ...r.spent ? { spent: true } : {} }) as Listed);
-    if (!first.length) { return undefined; }
+    // A page of things looked at alone (each opened by the page, listed under all) still turns: its Back and next.
+    if (!first.length && !next && !back) { return undefined; }
     const on = new Set(first.map(c => c.id)), shown = at.shown.filter(c => !on.has(c.id));
     const rest = [...shown, ...TerminalPlace.others(place, byId, [...first, ...shown])];
     // The engine's headings over the rows they stand before (PlaceQuestion.headings, OR-8080), as the page draws them;

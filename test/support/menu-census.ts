@@ -81,10 +81,13 @@ export class MenuCensus {
       ...l.kept ?? []]);
     // A way into another hex is the map's, earned by a map found (the owner, 25 November): not the menu's to reach.
     const crossing = new Set(frame.screen.exits.filter(e => e.crosses).map(e => e.id));
+    // Nor what is spent here, off the pages until it is renewed (OR-8098), but a way, which is always there.
+    const spent = new Set((frame.leaf.glance?.spent ?? []).filter(x => !/^(exit|travel):/.test(x)));
     // Nor a walk to a place of the town further than a step that no aim names: no place's way (OR-7989), reached by
     // the ways between, as PlaceQuestion.far keeps it off every client's rows.
     const far = PlaceQuestion.far(frame);
     return [...new Set(acts.filter(a => !crossing.has(a.choice) && !far.has(a.command ?? a.choice)
+      && !spent.has(a.choice) && !(a.command && spent.has(a.command))
       && !far.has(a.choice) && !MenuCensus.reached(ids, a))
       .map(a => `${a.choice} (${a.label})`))];
   }
