@@ -31,10 +31,10 @@ export class QuantityStaging {
   static async buy(s: PlaySession, d: Stager): Promise<void> {
     await this.enlist(s, d);
     for (const [room, kind, want] of this.buys) {
-      const w = s.campaign.world;
-      if (QuantityHoldings.count(w, kind) >= want || !this.affords(s, kind)) { continue; }
+      // The world as it stands after each purchase (a world captured once had never seen the first bought).
+      if (this.count(s, kind) >= want || !this.affords(s, kind)) { continue; }
       await d.walk(s, room);
-      while (QuantityHoldings.count(w, kind) < want) {
+      while (this.count(s, kind) < want) {
         const buy = d.ids(s).find(id => id.startsWith('buy_item(') && id.includes(`_${kind}_`));
         if (!buy || !await d.act(s, buy)) { break; }
       }
@@ -80,6 +80,7 @@ export class QuantityStaging {
   private static rations(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'rations'] });
   }
+  private static count(s: PlaySession, kind: string): number { return QuantityHoldings.count(s.campaign.world, kind); }
   // Whether the purse holds a kind's price where it is sold in the town.
   private static affords(s: PlaySession, kind: string): boolean {
     const w = s.campaign.world, gold = w.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
