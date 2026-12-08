@@ -352,3 +352,22 @@ Feature: Aims and the gold thread
     Sources: OR-8002 (cold play impatient-presser-1, 7 Dec, iscoed at 390): the bounty's aim named no place, so nothing
       was gold and nothing said; it goes toward the raiders' hold now, the loft's map gold while it lies across the
       country
+
+  Scenario: is followed, the gold on its way, and the aim it was taken over is followed again once it is done (OR-7985)
+    Spec: test/small/gold-follows-the-job.test.ts
+    In: a job taken up
+    Test: is followed, the gold on its way, and the aim it was taken over is followed again once it is done
+    Sources: OR-7985 (cold play gold-follower-1, 7 Dec: the rats job from Holgar "another aim", the gold back to the
+      salt-house)
+
+  Scenario: can be set aside for any aim held, by the Follow rows the company's page draws (OR-7985)
+    Spec: test/small/gold-follows-the-job.test.ts
+    In: a job taken up
+    Test: can be set aside for any aim held, by the Follow rows the company's page draws
+    Sources: OR-7985 (the character page had drawn only "Following Earn your living (not now)")
+
+  Scenario: leads to a bed, weary, never to the store, and says it waits until the company has slept (OR-7986)
+    Spec: test/small/gold-waits-weary.test.ts
+    In: an aim whose every act is refused now
+    Test: leads to a bed, weary, never to the store, and says it waits until the company has slept
+    Sources: OR-7986, OR-7537 (cold play gold-follower-1, 7 Dec: WEARY, the gold to Holgar's salt-house four times)
