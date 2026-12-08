@@ -13,6 +13,11 @@ import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 // prose is raised to speakers' lines only where they lower to it again word for word. It prints what it raised and
 // what stayed Kyr; --write writes the scripts, names them in the module's manifests and removes the .kyr.
 //   bun scripts/scene-raise.ts data/adventures/leaven [--write | --speech]
+// A raise is held (OR-7825) by: `bin/kyrie verify <its campaign>`'s reach line the same before and after, its scene
+// lint clean, its specs (KYRIE_ADVENTURE=<id> test/adventures.test.ts) and verify's tests as before, and every other
+// spec that names the adventure's files, by path or as a text import, as before; verify and the adventure's specs run
+// none of those (test/corpus-aftercare cut wrongboat's Kyr by its text): find them with
+//   grep -rlE "adventures/<id>/" test --include=*.ts
 interface Counted { pages: number; raised: number; fenced: number; fenceLines: number; kyr: number; spoken: number;
   passages: number; lines: Record<string, number> }
 export class SceneRaise {
@@ -108,9 +113,11 @@ export class SceneRaise {
     for (const f of [...new Glob('test/fixtures/**/*.json').scanSync('.')]) {
       const m = JSON.parse(readFileSync(f, 'utf8')) as { source?: unknown };
       if (!Array.isArray(m.source) || !m.source.some(x => own.has(resolve(dirname(f), String(x))))) { continue; }
-      m.source = (m.source as string[]).flatMap(x => {
-        const s = own.get(resolve(dirname(f), x));
-        return !s ? [x] : [...kept.has(s) ? [x] : [], x.replace(/\.kyr$/, '.scene')];
+      const listed = m.source as string[];
+      // Once: a fixture that names the script already is left as it is.
+      m.source = listed.flatMap(x => {
+        const s = own.get(resolve(dirname(f), x)), scene = x.replace(/\.kyr$/, '.scene');
+        return !s || listed.includes(scene) ? [x] : [...kept.has(s) ? [x] : [], scene];
       });
       writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
     }
