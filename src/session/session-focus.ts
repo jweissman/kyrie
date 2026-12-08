@@ -4,6 +4,7 @@ import type { Question } from '../frame/talk-question';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
+import { FourAsks } from '../presentation/four-asks';
 import type { Owed } from '../presentation/speech-turns';
 import type { Told as Opened } from '../presentation/prologue';
 
@@ -34,6 +35,14 @@ export class SessionFocus {
   // they lie, so they are held as they are.
   mark() { return { now: this.now, seen: this.seen, fresh: this.fresh }; }
   back(mark: ReturnType<SessionFocus['mark']>) { ({ now: this.now, seen: this.seen, fresh: this.fresh } = mark); }
+  // The word one of the four the place's question last asked says once the talk its command opens is open (FourAsks,
+  // OR-2324: "Ask Owain how many head came down" asks it at one press), or none. Only a talk begun (talk_to): turning
+  // back to someone already talked with (focus:talk) says nothing of itself.
+  then(command: string): string | undefined {
+    const seen = this.seen;
+    return this.now.focus.kind === 'place' && seen && command.startsWith('talk_to(') ? FourAsks.after({ ...seen.glance ? { glance: seen.glance } : {},
+      screen: seen.screen, ...seen.question.place ? { place: seen.question.place } : {} }, command) : undefined;
+  }
   // A command of its own (focus:…): no time, no world fact. Asked to go on, the turn said (SpeechOwed).
   command(command: string, campaign: Campaign): string | undefined {
     const parsed = Focusing.parse(command);

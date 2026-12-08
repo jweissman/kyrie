@@ -110,8 +110,11 @@ describe('the widow\'s price on iscoed', () => {
     expect(gold(f)).toEqual(["To Simkin Twelvetrees's loft"]);
     expect(f.leaf.glance?.continuance).toMatchObject({ kind: 'gilded', said: AimContinuity.unmapped });
     // Oswy hired, as the cold round hired him: the gold still leads on.
+    // Turned to, he is asked where his drove went as his talk opens: the four lead his talk for it, and a row titled
+    // by a question asks it at one press (OR-2324), where it had taken a second press here.
     f = await act(offered(f, 'region__s1_u_hand#talk'));
-    f = await act(row(f, /where his drove went/));
+    expect(host.played!.transcript.steps.slice(-2).map(x => x.command))
+      .toEqual(['talk_to(region__s1_u_hand)', 'region__s1_u_hand_ask']);
     f = await act(row(f, /to join the company/));
     f = await act(row(f, /^Take your leave/));
     expect(host.played!.campaign.readout.partyIds).toHaveLength(2);

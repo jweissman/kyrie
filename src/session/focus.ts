@@ -119,7 +119,7 @@ export class Focusing {
     // Trading, the trade's page stays where it was (a thing bought on its third page, the third page again).
     const page = focus.trading ? focus.page : 0;
     return { focus: { ...this.unarmed(focus), page }, conversation: { ...was, at: event.elapsed, asked,
-      ...at.heard ? { heard: at.heard } : {}, untold: { opening: false, exchange: true } } };
+      ...at.heard ? { heard: at.heard } : {}, untold: { opening: !!was.untold?.opening, exchange: true } } };
   }
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.

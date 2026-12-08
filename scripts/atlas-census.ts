@@ -42,11 +42,13 @@ export class AtlasCensus {
   // OR-7282). Each a row's words as the one menu draws them, matched from its start.
   // Re-premised 6 December (town-1210, OR-7931): the Wizard of the Wicks' door, seen, is among the store's four now,
   // and the careful player goes up to the woods by the landing; every claim is still held to its grounds.
-  static readonly steps: readonly string[] = ['Talk to Samwise', "Give the brothers' letter", 'Ask what the matter is',
+  // Re-premised 13 December (talk-1213, OR-2324): a talk the four lead for a word says it as it opens, at one press
+  // (Samwise's letter, the map by Finnan's door, whether Thea would come along), no step of its own.
+  static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask what the matter is',
     'Take your leave', 'Take up this aim', 'To the landing at Oakhythe', "To Finnan's house",
-    'Talk to Finnan', 'Say you are going up to the old stones', 'Ask who drew the map by the door',
+    'Talk to Finnan', 'Say you are going up to the old stones',
     'Ask what the old folk say', 'Ask what the matter is',
-    'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask whether she would come along', 'Ask Thea to join',
+    'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask Thea to join',
     'Take your leave', 'To the landing at Oakhythe', "To Levan's store", 'To the landing at Oakhythe',
     'Into the old woods above Oakhythe',
     'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
