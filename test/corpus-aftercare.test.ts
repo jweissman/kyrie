@@ -1,11 +1,5 @@
 import { expect, it } from 'bun:test';
 import meetings from '../data/generation/wild/meetings.kyrt' with { type: 'text' };
-import lovers from '../data/adventures/quiet-in-the-sky/lovers.kyr' with { type: 'text' };
-import folk from '../data/adventures/wrongboat/folk.kyr' with { type: 'text' };
-import box from '../data/adventures/wrongboat/box.kyr' with { type: 'text' };
-import sides from '../data/adventures/wrongboat/sides.kyr' with { type: 'text' };
-import clock from '../data/adventures/wrongboat/clock.kyr' with { type: 'text' };
-import wake from '../data/adventures/wrongboat/wake.kyr' with { type: 'text' };
 import { KyrTemplates } from '../src/world/kyr-template';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionMeetings } from '../src/world/region-meetings';
@@ -14,11 +8,23 @@ import { PlaySession } from '../src/session/play-session';
 import { Journey } from '../src/session/journey';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { Tiny } from './support/tiny';
+import { SceneTexts } from '../src/cli/scene-texts';
+import { KyrDeclarations } from '../scripts/scene-raise/kyr-declarations';
 
-function between(text: string, start: string, end: string): string {
-  const from = text.indexOf(start), to = text.indexOf(end, from);
-  if (from < 0 || to <= from) { throw new Error(`Missing authored fragment: ${start} / ${end}`); }
-  return text.slice(from, to);
+// An adventure's declarations as its module reads them (its Kyr, its scene scripts lowered: OR-7825), each by its
+// keyword and id, so that a fragment is cut from what the module declares and not from how a file is laid out.
+const declared = new Map<string, Map<string, string>>();
+function decl(adventure: string, ...ids: string[]): string {
+  if (!declared.has(adventure)) {
+    declared.set(adventure, new Map(SceneTexts.read(`data/adventures/${adventure}`, '.')
+      .flatMap(t => KyrDeclarations.split(t).declarations)
+      .flatMap(d => { const m = /^\s*(\w+) (\w+)/.exec(d.text); return m ? [[`${m[1]} ${m[2]}`, d.text]] : []; })));
+  }
+  return ids.map(id => {
+    const text = declared.get(adventure)!.get(id);
+    if (text === undefined) { throw new Error(`Missing authored declaration: ${adventure} ${id}`); }
+    return text;
+  }).join('\n');
 }
 
 async function river(): Promise<Tiny> {
@@ -43,20 +49,25 @@ async function river(): Promise<Tiny> {
     Relation ladsPaid(group). Relation ladsRouted(group). Relation ladsSwept(group). Relation beatenUp(group).
     Relation caught(group). Relation emptyHanded(group). Relation ladsMet(group). Measure ladsMetAt(group).
     Query escort() means bessAlly(party) and together(bess, party).
-    ${between(clock, '  Query ladsDealt()', '  Query escort()')}
-    ${between(clock, '  Query ladsBlock()', '  Query aboard()')}
+    ${decl('wrongboat', 'Query ladsDealt')}
+    ${decl('wrongboat', 'Query ladsBlock')}
     Rule face_bess when at(party, quay) and not bessMet(party) { Assert confronted(party). }
-    ${between(box, '  Relation hamperOpened', '  // The ways of being rid')}
-    ${between(box, '  Action surrender_box', '\n}')}
-    ${between(folk, '  Person teague ', '  // Shim Garrod')}
-    ${between(folk, '  Person parr ', '  Topic parr_woman ')}
-    ${between(sides, '  Person hoby ', '  Action hide_in_booth')}
-    ${between(sides, '  Topic bess_where ', '  // Without anything')}
-    ${between(sides, '  Topic bess_private ', '  Topic bess_hob_known')}
-    ${between(clock, '  Action hide_in_galley', '  Action swear_false')}
-    ${between(clock, '  Rule lads_meet ', '  Observe lads_stand_off ')}
-    ${between(sides, '  Action pay_lads', '  // ── The Last Pint')}
-    ${between(wake, '  Ending returned_public ', '  Ending bargain ')}
+    ${decl('wrongboat', 'Relation hamperOpened', 'Measure windings', 'Kind hamper_kind', 'Kind private_verse_kind',
+      'Discovery private_verse_read', 'Discovery tune_known', 'Discovery maker_known', 'Action open_hamper', 'Action wind_box',
+      'Observe tune_taught', 'Observe tune_taught_deck', 'Action open_drawer', 'Action read_plate')}
+    ${decl('wrongboat', 'Action surrender_box')}
+    ${decl('wrongboat', 'Person teague', 'Topic teague_lost', 'Topic teague_yes', 'Topic teague_no', 'Relation teagueOffered',
+      'Action peel_quietly', 'Topic teague_thing', 'Topic teague_box')}
+    ${decl('wrongboat', 'Person parr', 'Topic parr_label')}
+    ${decl('wrongboat', 'Person hoby', 'Topic hoby_villain', 'Topic hoby_bess', 'Topic hoby_hob', 'Relation hobyAgainstHob',
+      'Relation bessSignedVerse', 'Kind public_verse', 'Action sing_private_verse', 'Action bess_sign_verse',
+      'Action bess_leave_anonymous', 'Topic hoby_me')}
+    ${decl('wrongboat', 'Topic bess_where', 'Topic bess_give', 'Topic bess_give_hamper', 'Topic bess_hob')}
+    ${decl('wrongboat', 'Topic bess_private', 'Discovery verse_choice')}
+    ${decl('wrongboat', 'Action hide_in_galley')}
+    ${decl('wrongboat', 'Rule lads_meet')}
+    ${decl('wrongboat', 'Action pay_lads')}
+    ${decl('wrongboat', 'Ending returned_public', 'Ending returned', 'Ending returned_taken')}
     Initially Give hamper_kind to party.
     Initially Set quantity(party, gold) to 20.
   `);
@@ -108,8 +119,8 @@ it("lets care earn Mab's existing confidence without healing away the lasting wo
     Discovery living_kills "A living hand leaves a lasting wound.". Discovery old_partners "Mab and Ansel met on the Field.".
     Initially Assert mabScarred(mab). Initially Assert knows(party, living_kills).
     Initially Assert knows(party, old_partners). Initially Give bandages to party.
-    ${between(lovers, '  Relation mabComforted', '  // She carries it')}
-    ${between(lovers, '  Topic mab_ansel ', '  Topic ansel_mab ')}`);
+    ${decl('quiet-in-the-sky', 'Relation mabComforted', 'Action tend_mab')}
+    ${decl('quiet-in-the-sky', 'Topic mab_ansel', 'Discovery mab_loves')}`);
   expect(t.journey.find('Ask Mab Treloar about Ansel Haverlock')).toBeUndefined();
   await t.play('Offer Mab a clean bandage and tend the split lip', 'Ask Mab Treloar about Ansel Haverlock');
   expect(t.journey.holds('mabScarred', 'mab')).toBe(true);

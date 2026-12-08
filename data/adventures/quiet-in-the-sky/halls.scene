@@ -1,0 +1,129 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+// ── Morrowhall ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Black timber, roofed with shields, its back to the dawn and its doors to the Field. Morrow's dead fell before noon:
+// dawn raids, morning storms, first light. Brisk, loud, practical; they think Even gives itself airs.
+SITUATION morrow-yard-scene at morrow_yard
+*The yard of Morrowhall: trodden snow on the brow of the eastern height, the whole Field spread out below to the west, and Halt's smoke in the middle of it. The hall itself is black timber, very long, roofed with shields laid like scales. In the yard people are sparring with blunted spears, out of nine hundred years' habit and boredom, and arguing about it, and a great brindled ox stands by the doors chewing, and watches them with an expression of long experience.*
+---
+SITUATION morrow-hall-scene at morrow_hall
+[id morrow_hall_scene] *Inside Morrowhall a fire runs the length of the hall in a trench, warm as the Oven, and over the benches, up into the smoke, hang the Tally-boards: planks, thousands of them, every one cut with notches, one notch for every man of Even killed by a man of Morrow, every day for nine hundred years, with the killers' names burned in at the ends. People sit on the benches mending things that do not need mending. It smells of nine hundred years of ox.*
+[id morrow_hall_night] [when hour(clock) >= 19 or hour(clock) < 5] [as sign] *The hall is eating. Down the length of the fire-trench the great ox Brindle turns on a spit, and the benches roar, and somebody is standing on a table telling a boast that everybody knows the end of and shouts with him.*
+---
+SITUATION marshal-scene at marshal_room
+*A small square room behind the high seat, with a window looking west down the Field, a chair, a table and a map. The map is of the Field, drawn and redrawn over centuries, with the positions of nine hundred years of battle-lines rubbed out and drawn in again until the parchment is furred. In the middle of it somebody has drawn, quite recently, in a careful small hand, a little town.*
+---
+PERSON brindle: Brindle, at morrow_yard
+Role "Morrowhall's ox". Species cow. Peaceable. Pronouns he.
+*The great ox swings his head round and looks at you with one wet brown eye, and breathes on you, and the breath does not steam. He goes back to chewing.*
+---
+EVENT trench_resets when hour(clock) == 12 and fedAtTrench(?g)
+(Retract fedAtTrench(?g).)
+---
+// ── Hild Varley, Marshal of Morrow ─────────────────────────────────────────────────────────────────────────────────
+// She blew the Halt because she was afraid. She has come to love the peace. She does not want to know what killed
+// Halvard, because if it can be known it can be done again.
+PERSON hild: Hild Varley, at marshal_room
+Role "the Marshal of Morrowhall". Ancestry human. Calling warrior. Level 8. Trait strong_willed. Peaceable.
+Pronouns she. Manner stoic. Likeness "prioress".
+*A spare grey woman in a brown jack with a bridge-captain's chain on it looks up from the map. She sees your breath, and her eyes go very still, the way an animal's do. Then she puts the pen down.*
+HILD (she says). Breather. Cleeve sent word. Sit. Don't go near the fire, you'll scorch, you're not used to it.
+*She almost smiles.*
+HILD. Nor are we.
+AGAIN:
+*Hild Varley looks up from the map, and at your breath, and puts the pen down.*
+---
+EVENT hild_walks when hour(clock) >= 13 and hour(clock) < 17 and at(hild, marshal_room) and haltStands() and not hildHardened(hild)
+(hild to banner_lanes)
+---
+EVENT hild_returns when (hour(clock) >= 17 or hour(clock) < 13) and at(hild, banner_lanes)
+(hild to marshal_room)
+---
+SITUATION hild-in-lanes at banner_lanes
+[if hild is at banner_lanes] [as sign] *Hild Varley walks the banner lanes slowly with her hands behind her back, like a farmer walking a field of something growing, stopping at every tent-mouth to look in.*
+---
+SITUATION resolve-hild with hild
+> [id resolve_hild] [when (hildRefused(hild) or truthSpoken(field_country) and hildKnows(hild)) and haltSigns() and not hildResolved(hild) and not hildTriedToday(hild) and beforeTesting()] "Tell Hild Varley she can choose the peace without the fear: that Halt is reason enough"
+*You tell her what you have seen in her town. Hild listens with her back to you, looking down the Field at it through the window, and does not interrupt. When you have finished she folds the map in half, and unfolds it.*
+HILD. Four hundred years brave for nothing. And now you want me brave for something.
+*She turns round.*
+HILD. If they all get up, and Even comes down by the third horn the morning after, Morrow will not go to meet it. Morrow will be in Halt. I will see to it.
+*She looks at her own hands.*
+HILD. I don't know if I can. I'll find out, won't I. That's what it's like for you lot, I suppose. All the time.
+(check persuasion fair) (Assert hildResolved(hild).) (Retract hildHardened(hild).)
+OTHERWISE:
+*Hild hears you out, looking down the Field.*
+HILD (not unkindly). Words. Breathers have plenty. Come back tomorrow, when I've slept, and say it again.
+(Assert hildTriedToday(hild).)
+---
+SITUATION hild-promised at marshal_room
+[when hildPromised(hild) and not afterTesting()] [as sign] *Hild Varley stands at the window with her back to the room, and does not turn round. She knows who it is by the breath.*
+---
+// Heard, not argued with: told that what she does now, afraid, is what brave is.
+SCENE hild-brave with hild
+> [id hild_brave] [once] [if you know hild_fear] [when (hildRefused(hild) or truthSpoken(field_country) and hildKnows(hild)) and haltSigns() and not hildResolved(hild) and beforeTesting()] Tell Hild Varley that choosing the peace now, afraid, would be the first brave thing she has done
+*Hild does not answer. She stands at the window with her back to you and her hands behind her, the way she walks the banner lanes. 'Wrenning was nothing,' she says at last. 'There was nowhere to run.' Then: 'And here there is. There is the third horn, and the ford, and four hundred years of knowing exactly what to do.' She turns round. Her face is wet, which in the dead you did not know could happen. 'If they all get up, and Even comes down by the third horn the morning after, Morrow will not go to meet it. Morrow will be in Halt. I will see to it.' She almost laughs. 'Afraid. Yes. Well. I am told that's how it's done.'*
+(Assert hildResolved(hild).) (Retract hildHardened(hild).)
+---
+EVENT hild_try_resets when hour(clock) == 0 and hildTriedToday(hild)
+(Retract hildTriedToday(hild).)
+---
+// A bench for the Runners: the first in nine hundred years.
+SCENE hild-bench with hild
+> [id hild_bench] [once] [if you know cuddy_wants] [when not runnersSeated(cuddy) and hildTrust(hild) >= 1] Ask Hild Varley to give the Runners a bench in Morrowhall
+*Hild's eyebrows go up.*
+HILD (CONT'D). The Runners. At a bench.
+*She considers it, as she would consider a position.*
+HILD. They clear the Field. They carry for us. They've done it nine hundred years and we spit at them.
+*She turns the pen over.*
+HILD. If the Runners strike, there's no Testing; Torold can't fight on nine hundred years of iron. Did you think of that?
+*She looks at you narrowly.*
+HILD. And if I seat them, they'll clear it for him out of gratitude, that Cuddy is honest to the bone.
+*She puts the pen down.*
+HILD. Very well. A bench. The low one, by the door. Morrow will hate it.
+*She almost smiles.*
+HILD. Good.
+(Assert runnersSeated(cuddy).) (Retract runnersStrike(cuddy).)
+---
+// ── Evenhall ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// Grey stone on the western height, with the sunset in its windows. Even's dead fell after noon: last stands, sunset
+// charges, rearguards. Formal, melancholy, proud of its manners; they think Morrow eats with its mouth open.
+SITUATION even-court-scene at even_court
+*Evenhall's court: flagstones swept clean of snow every morning by somebody's habit, a well with a stone lid, and the hall standing grey and tall against the sky, its long windows facing east down the Field so that it gets the evening, all of it. Everything here is a little straighter than it needs to be. A man is sitting on the well-lid polishing a helm he will not need, very slowly, as if he would like it to last.*
+---
+SITUATION even-hall-scene at even_hall
+*Evenhall is stone, and its fire is in a great hearth at the far end instead of down the middle, so that the hall is dim and cold at the door end and warm at the hearth, and the benches are arranged by rank. The Tally-boards here are painted, not cut: every kill of nine hundred years in a fine hand, in columns, with the killer's device beside it. Halvard Eld's column runs from the floor to the roof-beam in five years. At the top of it somebody has hung a black ribbon.*
+---
+SITUATION forge-scene at forge
+*The forge of Evenhall: a long low smithy off the hall, its hearth the warmest place on the Field, and round the walls on racks, mail, hundreds of shirts of it, every one mended, every one oiled, ready for a morning that has not come in forty days.*
+---
+// ── Gorm Hallett, the armourer ────────────────────────────────────────────────────────────────────────────────────
+PERSON gorm: Gorm Hallett, at forge
+Role "the armourer of Evenhall". Ancestry dwarf. Peaceable. Pronouns he. Manner grim. Likeness "blacksmith".
+*A dwarf with forearms like hams and a leather apron burnt through in a dozen places looks up from an anvil where he is beating out a ring of mail that does not need it.*
+GORM (he says). Breather. Come for a look at the war-gear, have you? Look all you like. It's all I've got left to do, polish it.
+*He hits the ring, hard.*
+AGAIN:
+*Gorm Hallett grunts at you over the anvil.*
+---
+SCENE gorm-trade with gorm
+> [id gorm_trade] [once] [when beforeTesting()] Ask Gorm Hallett how his trade goes
+GORM. Four hundred year, (beat) I've mended Even's mail every night. They come in off the Field at the Hour with it hanging off them in rags, and their bodies mend and their mail doesn't, and I sit up all night with the rings and by the third horn they've each a shirt again.
+*He waves the hammer at the racks.*
+GORM. Forty nights, nothing. Hundreds of shirts. All mended. Nothing to mend.
+*He weighs the hammer in his hand, and puts it down.*
+GORM. Torold's Testing, that's work. I'll have them all to do again by morning after.
+*He grins, horribly.*
+GORM. Can't come soon enough.
+(learn gorm_wants_war)
+> [id gorm_plough] [once] [if you know gorm_wants_war] [when breadRisen(grimbold) and not ploughMade(gorm)] Ask Gorm Hallett whether he could make a plough
+*'A what?' says Gorm. You tell him: Grimbold's loaves, and the grain for them carried up from Larum a sack at a time, and the Field, five miles of it, flat. Gorm stares at you. Then he goes over to the racks and takes down a sword, an old long one, and holds it across his two hands and looks at it the way a man looks at a plank to see what's in it. 'Nine hundred years of swords on that Field,' he says slowly. 'Nobody's ever wanted them back.' He sets it on the anvil. 'Come back tomorrow. And don't tell Torold.'*
+(Assert ploughAsked(gorm).) (Set ploughDay(gorm) to day(clock).)
+---
+EVENT plough_done when ploughAsked(gorm) and day(clock) > ploughDay(gorm) and not ploughMade(gorm)
+(Assert ploughMade(gorm).)
+---
+SITUATION plough-seen at forge
+[when ploughMade(gorm)] [as sign] *Leaning against the anvil is a plough: a share beaten out of four sword-blades welded together, still with a fuller running down the middle of it, on a beam that was a spear-shaft. Gorm keeps looking at it and looking away, like a man with a new baby.*

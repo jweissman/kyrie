@@ -1,0 +1,75 @@
+---
+id: calamy
+title: A Parliament of Books
+description: The Stacks, peopled: the murder of the Concordance of Every Word; Tobias Hask, the binder who came looking for the Author; Dr. Aurelian Fenwick of the Lyceum, lost eleven years and sure it is nine weeks; Signature XVII, which survived; the Rotunda of the Lectern, which is not the centre; and the threads in Calamy that lead there.
+---
+THING fenwick_report: "Dr. Fenwick's report to the Senate, in a folder marked REJECTED", at provost_room
+SHELVED. On the Provost's shelf a folder of foolscap is tied with green tape and marked, in red, REJECTED.
+---
+THING hask_bill: a printed bill pinned by the door, at quennell_room
+PINNED. By the door a printed bill is pinned, gone soft with being read.
+---
+THING body: the body of the Concordance, at hex_concordance
+SLIT. The Concordance lies splayed on the floor, its spine slit.
+---
+PERSON lamp: the reading-lamp of the Concordance, at hex_concordance
+Role "a green-shaded reading lamp, which has lit the Concordance for nine hundred years". Peaceable.
+Pronouns it. Manner compassionate.
+*The lamp over the dead book turns its green shade toward you, slowly, on its brass neck. 'I am still lit,' it says. 'I do not know why. There is nobody to read by me.'*
+---
+PERSON quire: Signature XVII, at remainder_market
+Role "sixteen leaves cut out of the Concordance of Every Word, AUSPICE to AUTUMN, still alive". Peaceable.
+Pronouns it. Manner acerbic.
+*On the end of the Remainderman's stall a small red bundle of leaves, cut cleanly at the fold, is muttering to itself in alphabetical order: 'Auspice, auspicious, austere, austral, authentic, author, author, author.' It stops. 'Don't,' it says. 'I know what you're going to ask. Everyone asks for that one.'*
+JOINS:
+SIGNATURE XVII. A pocket. Fine. Not with anything written. I'll correct it.
+LEAVES:
+THE SIGNATURE. I'll be in the Market, (beat) between A and the end of the alphabet.
+---
+PERSON fenwick: Dr. Aurelian Fenwick, at hex_mapmaker
+Role "a Fellow of the Lyceum, mapping the Stacks, lost". Ancestry human. Calling mage. Level 5.
+Background scholar. Peaceable. Manner compassionate. Pronouns he.
+*The thin man looks up and puts down his pencil with enormous care, as if it might go off.*
+AURELIAN (he says). A reader. A reader, from outside. Forgive me; I've not had company in nine weeks. Fenwick. Lyceum. I'm mapping.
+*He waves at the walls.*
+AURELIAN (he says) (and his face does something, and he looks at the plans, and back at you). It's going very well. It's going very badly.
+---
+THING readers_copy: the great book on the white lectern, at rotunda
+OPEN. On the white lectern a great book lies open, its pages blank until someone looks.
+---
+PERSON hask: Tobias Hask, at rotunda
+Role "a master binder, expelled, come to find the Author". Ancestry human. Peaceable. Manner proud.
+Pronouns he.
+*A big man in a binder's leather apron stands at the white lectern with both hands flat on the blank book, as if to keep it from closing. Around his feet, in a heap, are red quires cut from some great book. He does not look round.*
+TOBIAS (he says). Another one. Come to see Him. You can't. He's shy. He writes, though. Look.
+*He lifts one hand and the page writes, under it, in a heavy hand like his own: AUTHOR.*
+---
+PERSON paperman: the Bound Man, at rotunda
+Role "Hask's servant: a man of glued pages". Species paperman_kind. Level 3.
+WARNS:
+*Out of the shadow of the lectern steps a man-shape of glued pages, shingled like slates, with a bone folder for a hand, and stands between you and Hask with its scraped title-page of a face turned toward you.*
+COMES:
+*The Bound Man comes at you, slicing with its bone folder.*
+PLEADS:
+*The Bound Man folds, page by page, into a heap of paper on the floor.*
+---
+EVENT hask_gives_quires when haskRelents(hask) and not quiresRecovered(concordance)
+(Assert quiresRecovered(concordance).)
+---
+SITUATION hask-corrected at reading_room
+[if hask is at reading_room] [when haskTaken(hask)] *At the foot of the Catalogue, on a hard chair, sits Tobias Hask in his binder's apron with two of the Errata standing at his elbows like ushers, and in his lap a card with his own name on it, which he keeps reading, as if it might say something else.*
+---
+EVENT concordance_sewn when haskSewing(hask) and watch(clock) >= sewingFrom(hask) + 12 and not concordanceRestored(concordance)
+(Assert concordanceRestored(concordance).)
+---
+PERSON concordance: the Concordance of Every Word, at hex_concordance
+Role "the book that knows where every word in the Library occurs". Peaceable. Pronouns it. Manner stoic.
+Seen when concordanceRestored(concordance).
+*The great book on the floor is whole, its spine closed over new thread, its red columns still. A voice comes up from it that is every word at once, very quietly, arranged in order: 'Abacus. Abandon. Abase.' Then, on purpose: 'Thank you.'*
+---
+SCENE concordance-author with concordance
+> [id concordance_author] [once] Ask the Concordance for the word AUTHOR
+*'AUTHOR,' says the Concordance. 'No occurrences.' A pause, which in a concordance is a long time. 'READER: every page.'*
+> [id concordance_pardoe] [once] [when knows(actor, index_known) or knows(actor, pardoe_known)] Ask the Concordance where PARDOE occurs
+*'PARDOE, R.,' says the Concordance, and the red columns run: 'Calamy, the slab in the nave. The Imprimatur, four boxes of correspondence. The Cinderfield, a hearth, one book, every page. A Chronology of Calamy, Corrected, 1140, a door in a bookshop.' It goes on: every line in which he is written, in the order he was written, which is the order you would need to read him in, if you meant to read him whole. 'Take it,' says the Concordance. 'A book that has its concordance can be read by anyone.'*
+(learn index_entry)

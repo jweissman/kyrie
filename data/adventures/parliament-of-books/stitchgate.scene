@@ -1,0 +1,191 @@
+---
+cast: mott (Warden Hesketh Mott), annet (Annet Pellow), saul (Saul Vetch)
+id: calamy
+title: A Parliament of Books
+description: Stitchgate: the old craft quarter inside the wall; the Binders' Hall, the ink shop, the shut school, the scriveners, and Gutter Lane.
+---
+SCENE mott-sewing with mott
+> [id mott_sewing] [once] Ask Warden Mott what is wrong with the printers' books
+*'They're not Sewn,' says Mott, as if that settled it. 'Glued at the back and stabbed through with a wire, like a bundle of firewood. A book wants Sewing. Every book Calamy ever made, till Doble's father, went through a frame in this street, and every one had the Sewing put in it, the same stitch, the same words.' He touches the needle on his apron. 'My father said to me, a book that isn't Sewn won't keep quiet. I thought he meant it'd fall apart. Well.' He looks out at Needle Street. 'Now they're talking in every kitchen in Calamy, the printers' books, and nothing of ours has said a word in nine hundred years.'*
+(learn sewing_secret)
+> [id mott_words] [once] [if you know sewing_secret] Ask Warden Mott what the words of the Sewing are
+*Mott's face closes like a book.*
+WARDEN. That's the Company's. Every apprentice learns them their first day and swears not to say them outside the hall.
+*He hesitates.*
+WARDEN. They're cut in the beam in the sewing room, if you've eyes. I won't stop you looking. I'll not say them.
+> [id mott_ordinance] [once] Ask Warden Mott about the Sewing Ordinance
+MOTT (and squares his shoulders). The fifth day from now, at noon, the aldermen vote on it. Every book made or sold in Calamy to be Sewn, by a Sewer of the Company, under the Company's mark. Every printer's book. Every one of those penny almanacks, brought in and Sewn, and then you'll see how quiet they go.
+*He means it as a promise.*
+WARDEN. Doble calls it a guild grab. It is a guild grab. It's also right.
+> [id mott_kit] [once] Ask Warden Mott why he eats his dinner standing up
+*Mott glares; then sags.*
+WARDEN (CONT'D). You've been talking to almanacks.
+*He sits down heavily on the bench.*
+WARDEN. My best apprentice. Kit Ferrier. Three years from his journeyman's ticket, the best hands I've had in twenty years, and he went over the wall at Lady Day to Doble's, for a wage. A wage! He was learning the Sewing.
+*He bangs the table, softly.*
+WARDEN. He'll teach those printers to Sew, and they'll Sew without the words, or without the Company, and that'll be the end of us both.
+*He looks up.*
+WARDEN. You could bring him back. I'd make it worth it.
+(learn kit_fled) (Assert wantsKit(mott).)
+> [id mott_wage] [once] [if toldKitTerms] [when not kitTicket(kit)] Tell Warden Mott that Kit would come back for a journeyman's wage and his ticket now
+*Mott opens his mouth to shout, and does not. He sits for a long time looking at the board of the Worshipful Company, the needle and the book.*
+WARDEN. His ticket now. Three years early.
+*He takes a breath.*
+WARDEN. He's good enough. That's the worst of it. He's been good enough since he was fifteen.
+*He gets up.*
+WARDEN. Tell him yes. Tell him the Warden says so, and he can come and get his ticket off the wall himself, and if he so much as glues a spine in this hall I'll have it back.
+(Assert kitTicket(kit).)
+> [id mott_teach] [once] [if you know sewing_words] [unless sewingTaught] [when kitTicket(kit)] Ask Warden Mott to teach you the Sewing
+*Mott looks at you a long time. 'For Kit's sake,' he says at last. 'And because I'd sooner someone outside the Company knew it than nobody did, the way things are going.' He takes you to a frame, and it takes an hour, and your fingers are no good, and then they are a little good. 'Over and through, and the words with the pull. Not before and not after. With.' He stands back. 'That's the Sewing. Don't sell it.'*
+(sewingTaught)
+---
+SCENE annet-trouble with annet
+> [id annet_trouble] [once] Ask Annet Pellow how the work goes
+*'Good,' says Annet, too fast, and then, lower, with an eye on the scowling journeyman: 'The Warden shouts. He doesn't mean it. He's sad about Kit.' She pulls a thread tight. 'Saul's worse. Saul doesn't shout. He's been taking the lads out at night to Newmarket and coming back with his knuckles all skinned.' She bites the thread. 'Don't tell anybody I said.'*
+> [id annet_father] [once] [when licensed(jonah) and not toldAnnet(annet)] Tell Annet Pellow her father has his night licence back
+*Annet's face does something complicated and ends up crying, which she hides behind a book in a press.*
+ANNET (muffled). He sold his licence for my indentures. I know he did. He thinks I don't.
+*She wipes her nose on her wrist.*
+ANNET. Listen. Saul and the Awls are going to Doble's on the fourth night to break the press. The big one, the one with the Pleas on. I heard them. I didn't know who to tell.
+*She looks at you.*
+ANNET. Now I've told somebody.
+(Assert toldAnnet(annet).) (learn awls_plan)
+---
+SCENE mott-awls with mott
+> [id mott_awls] [once] [if you know awls_plan] [when not awlsStopped(saul)] Tell Warden Mott what Saul Vetch means to do to Doble's press
+*Mott goes a dark red from the collar up. He does not say anything to you at all. He walks down the long room to where Saul is paring a board, and takes the knife out of his hand, and says something in his ear so quietly that nobody hears it, and Saul goes white and sits down. When Mott comes back his hands are shaking.*
+WARDEN. The Company does not break presses. Whatever else it does.
+*Then:*
+WARDEN. Thank you. I'd have hanged for that, and never known.
+(Assert awlsStopped(saul).)
+---
+SCENE saul-face with saul
+> [id saul_face] [once] [if you know awls_plan] [when not awlsStopped(saul)] Tell Saul Vetch you know about the fourth night
+*Saul puts down his knife.*
+SAUL. Do you.
+*He looks at you, sizing you up the way he sizes up a board for paring.*
+SAUL. And what's that to you? It's a machine. It's Doble's machine, and it's killing this street, and I've a mother on Needle Street who sewed for forty years and can't get work.
+*He picks the knife up again.*
+SAUL. Go and tell the Warden, then. Or don't. Either way, mind yourself in Newmarket after dark.
+---
+SITUATION face-down-saul
+> [id face_down_saul] [if you know awls_plan] [unless facedSaul] [when at(saul, site) and not awlsStopped(saul)] Tell Saul Vetch that if the Awls go to Newmarket, you will be there waiting
+*Saul looks at you for a long time, and then looks away first.*
+SAUL (to the board). Not worth it. Not for Doble.
+*The lads at the next table find their work very interesting.*
+(2 minutes) (check intimidation fair) (Assert awlsStopped(saul).) (facedSaul)
+OTHERWISE:
+*Saul laughs, not pleasantly.*
+SAUL (and goes back to his paring). We'll see who's waiting.
+(facedSaul)
+---
+PERSON gallon: Widow Gallon, at gallon_shop
+Role "ink-maker". Ancestry human. Background alchemist. Peaceable. Manner jovial. Pronouns she.
+Wants reed_heart_kind. Sells lantern for 7 coin from 2. Sells lamp_oil for 1 coin from 6.
+*'Ink?' says the woman at the pot. 'Every colour but sense. Don't mind the sighing. It's my son. He's a poet.'*
+---
+SCENE gallon-calam with gallon
+> [id gallon_calam] [once] Ask Widow Gallon about the old Calam-ink
+*'Calam-ink? Nobody's asked for Calam-ink since the old Archivist's eyes went.' Widow Gallon stops stirring. 'Oak-gall and gum and the ash of reed-heart, the white heart of the big reeds out in the Calamies. Has to be cut at dead low water, the very bottom of the tide, or it's no good; won't take. The Lyceum's Catalogue is all written in it. Nine hundred years and not a letter faded.' She taps the pot with her spoon. 'Bring me an armful of reed-heart and I'll make you a bottle. Three coin, for the gall. I've nobody to cut it for me, with Absalom in the attic composing.'*
+(learn calam_ink)
+---
+PERSON absalom: Absalom Gallon, at gallon_attic
+Role "a poet". Ancestry human. Peaceable. Manner grim. Pronouns he.
+*The young man on the bed lifts his face out of the blanket.*
+ABSALOM (he says) (with terrible dignity). If you are a reader, (beat) I must ask you to leave. I have had enough readers.
+---
+PERSON effusions: the Effusions, at gallon_attic
+Role "fifty slim volumes of verse, one voice, small". Peaceable. Pronouns they.
+Seen when not burnedEffusions(effusions) and not gone(effusions).
+---
+SCENE absalom-why with absalom
+> [id absalom_why] [once] Ask Absalom Gallon what is the matter
+ABSALOM (says Absalom into the blanket). Nobody bought them. Fifty copies. Doble printed them at my own expense, eleven coin, and I took them to Crake's, and Crake, who is my godfather and named me, read three pages and gave them back and said, my dear boy, keep writing.
+*He sits up. He has ink on his nose.*
+ABSALOM. Keep writing. And now they rustle. All night. I think they are going mouldy out of spite.
+---
+SCENE effusions-speak with effusions
+> [id effusions_speak] [once] Ask the poems on the desk what they want
+*The top book on the stack shivers again, and a voice comes out of it, small, the voice of fifty thin books trying to be one quiet one. 'Please,' it says. 'Please don't tell him we can talk. We've read ourselves. All of us, front to back, twice.' A pause, papery. 'We rhyme heart with tart. On page nine. We rhyme it twice.' The stack shivers. 'We'd like to be burned, please. Not because we're unhappy. Because we're finished, and we're bad, and he's going to write something better if we're not lying on his desk being looked at. We'd like to go before he reads us again.' A small sound, like a page turning by itself. 'Would you ask someone? Nicely?'*
+(learn effusions_wish) (Assert effusionsConsent(effusions).)
+> [id effusions_kindling] [once] [if you know effusions_wish] [if you know kindling_is_rite] [when not burnedEffusions(effusions)] "Tell the poems what the Kindling once was: one book a year, burned by its own leave, to carry the city's word"
+*The stack goes absolutely still. Then, all fifty at once, the books rustle, as if a wind had gone through an attic with no wind in it. 'Carry the city's word?' says the small voice. 'Us?' The stack goes still again. 'We've never been useful. We were going to be beautiful, and then we were going to be read, and then we were going to be burned, and none of it was going to be any use to anybody.' A single leaf turns over. 'Yes. Yes, please. If they'll have us. We'll learn it by heart. We're good at learning by heart. It's the only thing we're good at.'*
+(Assert yearBook(effusions).)
+---
+SCENE absalom-tell with absalom
+> [id absalom_tell] [once] [if you know effusions_wish] [when not burnedEffusions(effusions)] Tell Absalom Gallon that his poems can speak, and what they have asked for
+*Absalom stares at you, and then at the stack.*
+ABSALOM (CONT'D). They talk?
+*The top book shivers.*
+ABSALOM. They talk, and they asked to be burned.
+*He goes to the desk and picks one up and holds it, and the poems, small, say,*
+ABSALOM. Sorry. Heart and tart. Page nine. We know.
+*Absalom sits down on the floor. He is quiet. Then, horribly, he begins to laugh.*
+ABSALOM (he says). Page nine. Oh God. Twice.
+*He wipes his eyes.*
+ABSALOM. You're right. You're right, you're dreadful.
+*He looks at the book in his hands as if it were somebody he had been unkind to.*
+ABSALOM. I'll write you again. Better. Is that allowed? Will that be you?
+ABSALOM (says the small voice gently). No. That'll be someone else. You'll like them better. So will we.
+(Assert revised(absalom).)
+---
+THING primer_nail: the primer on its nail, at dame_school
+HUNG. The primer hangs on its nail by the grate.
+---
+// ── Copyists' Row: two hands, one line. ──
+PERSON orrin: Orrin Day, at scriveners
+Role "scrivener". Ancestry human. Background scribe. Peaceable. Manner acerbic. Pronouns he.
+*A long thin scribe in the third booth from the top looks up over his spectacles.*
+ORRIN (CONT'D). Letters, wills, petitions. Not love. I don't do love any more.
+*He jerks his head at the next booth.*
+ORRIN. Ask her.
+---
+PERSON mattea: Mattea Lusk, at scriveners
+Role "scrivener". Ancestry human. Background scribe. Peaceable. Manner proud. Pronouns she.
+*A round scribe in the fourth booth from the top, writing very fast, does not look up.*
+MATTEA (she says). If he sent you, (beat) you can tell him I said no.
+---
+SCENE orrin-quarrel with orrin
+> [id orrin_quarrel] [once] Ask Orrin Day why he no longer does love
+ORRIN DAY (loudly enough to be heard in the fourth booth). Because my wife, (beat) is copying the Life of Saint Ambery from a corrupt exemplar, and will not be told.
+*He holds up a sheet.*
+ORRIN. The Lyceum's copy, the best in Calamy. And Ambery bound the books, that they should sleep. Plain. Saint Ambery bound them. It's the whole point of the man.
+*From the fourth booth:*
+ORRIN. It is not.
+*Orrin raises his voice:*
+ORRIN. Twenty-nine years.
+(learn scribes_quarrel)
+---
+SCENE mattea-quarrel with mattea
+> [id mattea_quarrel] [once] Ask Mattea Lusk what her husband has got wrong
+MATTEA LUSK (still writing). Everything. But this week, Ambery.
+*She slaps a sheet down where you can see it.*
+MATTEA. The Church's own exemplar, chained at the lectern in the Lamp, older than his Lyceum copy by two hundred years. And the books besought Ambery, that they might sleep. They asked him. He didn't do it to them; they asked.
+*She dips her pen.*
+MATTEA. Not the same thing at all. Not to a saint, and not to a husband.
+(learn scribes_quarrel)
+---
+SCENE scribes-settle with orrin
+> [id scribes_settle] [once] [if you know ambery_variant] [when not reconciled(orrin)] Tell Orrin Day and Mattea Lusk that each copy has half the line
+*You tell them, standing between the two booths. There is a silence on Copyists' Row; half the queue is listening. Orrin takes off his spectacles. Mattea puts down her pen.*
+ORRIN (says Orrin at last) (in a voice of deep professional disgust). Eye-skip. Ambery to Ambery.
+MATTEA (who likes the long word). Homoeoteleuton.
+ORRIN. Both. They asked him, and he did it.
+MATTEA. Well. That's the usual way of it.
+*She hands him her sheet across the gap between the booths, and he hands her his, and the queue, which has been waiting for its letters all morning, applauds.*
+(Assert reconciled(orrin).) (Assert reconciled(mattea).)
+---
+PERSON lammas: Wat Lammas, at old_gate
+Role "lamplighter". Ancestry human. Background lamp_lighter. Peaceable. Manner grim. Pronouns he.
+*A man with a ladder over his shoulder and a long pole with a hook and a wick on it nods to you.*
+WAT (CONT'D). Evening's coming. I light Stitchgate, gate to Needle Street. Not the lane.
+---
+SCENE lammas-lane with lammas
+> [id lammas_lane] [once] Ask Wat Lammas why he will not light Gutter Lane
+*The lamplighter looks down the lane and then at you.*
+WAT (CONT'D). I'll tell you, and you'll laugh. Three times since Candlemas I've been up the ladder at the gate, at the end of the round, two or three in the morning, and I've seen them go down the lane.
+*He shifts the ladder.*
+WAT. Low down. Flat. A great many of them, all together, shuffling, like ducks going down to the water. They make a sound like a lot of people turning pages in church. They go down to Lantern Yard. To Crake's.
+*He shrugs.*
+WAT. I'm not paid enough to light a lane for that.
+(learn lane_ghost)

@@ -1,0 +1,44 @@
+---
+id: calamy
+title: A Parliament of Books
+description: The Calamies: the reed-beds downriver, the saltings where the sheep are dying, and the ridge of a drowned roof.
+---
+THING ridge: the carved ridge, at reed_heart
+SHOWING. A ridge of grey stone, carved with a row of letters, shows above the mud.
+---
+PERSON gil: Gil Marrish, at saltings
+Role "shepherd of the saltings". Ancestry human. Background herdsman. Peaceable. Manner grim. Pronouns he.
+*The shepherd on the stile looks up, and then down again at the book in his lap.*
+GIL (he says). If you know sheep, (beat) I'll be glad of you. If you don't, there's nothing here worth looking at.
+---
+SCENE gil-sheep with gil
+> [id gil_sheep] [once] Ask Gil Marrish what ails his flock
+GIL MARRISH. Fluke. Liver fluke, off the wet pasture. So I dosed them, like the book says.
+*He holds it up: a thin new book with a woodcut of a ram on the front. PASK. A TREATISE ON THE DISEASES OF SHEEP. DOBLE, PRINTER.*
+GIL. Bluestone. A pound to the score. Page thirty-one.
+*He shows you.*
+GIL. Thirty of them dead in a week. My dad used to dose with bluestone and he never lost one, and I can't for the life of me remember how much he used, and the book says a pound.
+*He shuts it.*
+GIL. The book's been saying sorry, nights. In the hut. I thought it was me going soft.
+(learn sheep_poisoned)
+> [id gil_court] [once] [if you know sheep_poisoned] [if you know pask_suit] [when not willTestify(gil)] Ask Gil Marrish to tell the Court of Pleas what the book did to his sheep
+GIL (CONT'D). The Court?
+*Gil looks at you as if you had asked him to go to the moon.*
+GIL. About sheep?
+*He looks at the flock.*
+GIL. The book's suing the printer. I heard that in the Lamb and laughed.
+*He stops laughing.*
+GIL. Thirty dead.
+*He gets off the stile.*
+GIL. I'll come. I'll tell them. I'll bring a fleece.
+(Assert willTestify(gil).)
+> [id gil_dose] [once] [if you know dose_known] [when not dosedRight(gil)] Tell Gil Marrish the right dose is a pennyweight
+*Gil Marrish stares at you, and then at page thirty-one, and then he puts his face in his hands and laughs, a horrible laugh with no breath in it.*
+GIL (CONT'D). A pennyweight. That's what Dad said. A pennyweight. I knew it was little. I knew it.
+*He gets up off the stile.*
+GIL. Some of them'll live, if I stop now. Some of them.
+*He goes off among the flock without saying anything else.*
+(Assert dosedRight(gil).)
+---
+SITUATION sheep-recovering at saltings
+[if from day 5] [when dosedRight(gil)] *The sheep on the saltings are up and grazing, most of them. A few are thin. Gil Marrish has built a little cairn of turf at the end of the pasture with thirty stones on it.*

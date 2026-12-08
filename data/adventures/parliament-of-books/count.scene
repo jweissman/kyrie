@@ -1,0 +1,34 @@
+---
+cast: mott (Warden Hesketh Mott), roll (the Great Roll of Pleas)
+id: calamy
+title: A Parliament of Books
+---
+SITUATION pb-coin-hint at gutter_lane
+[unless pbCoinFound] *At the dead end of Gutter Lane, one paving brick is a printer's type, face-down. Its green edge shows.*
+---
+SITUATION pb-count-parliament at chamber
+[id pb_count_parliament] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands beside the Great Roll. Doctor Fell has copied the names of the books into twelve columns, and left the authors for last.*
+[id pb_ash_broken] [when befell(ash_broken)] *The board is gone. The Great Roll has been returned to its shelf, where no one agrees on its proper order.*
+[id pb_ash_triumphs] [when befell(ash_triumphs)] *The Parliament sits under a grey board. Each member has a column and a number; the books have none.*
+---
+EVENT pb_mott_confronts when at(pb_fell, chamber) and at(mott, hall_floor)
+(Retract at(mott, hall_floor).) (mott to chamber)
+---
+EVENT pb_fell_falls when at(pb_fell, chamber) and not able(pb_fell) and (not able(pb_readers) or routed(pb_readers)) and assails(pb_readers, party)
+*The readers fall back from the doors. Fell's table comes apart in the press of books, and he leaves the chamber without it.*
+(Assert befell(heretic_broken).)
+---
+SCENE pb-ri-oath with mott
+> [id pb_ri_oath] [once] [unless pbGift] [when befell(company_sworn_ri)] Tell Warden Mott the company is sworn to the Rì
+*Mott gives you a reading-room token.*
+WARDEN. The Parliament will copy no marching order. But it will keep the record of who refused one.
+(pbGift) (3 gold more)
+> [id pb_ash_oath] [once] [unless pbRejected] [when befell(company_sworn_ash)] Tell Warden Mott the company is sworn to the Ash
+*Mott closes the reading-room doors.*
+WARDEN. You have made your name a heading. The books will not follow it.
+(pbRejected) (Assert refusesService(mott, actor).)
+---
+SCENE pb-board with roll
+> [id pb_board] [once] [if you hold ash_tally] [unless pbBoardRead] Show the Great Roll the company's grey board
+*The Great Roll takes the board into its bindings. When it opens again, the twelfth column is blank. The Roll gives you the broken slate.*
+(pbBoardRead) (Spend ash_tally from actor.)

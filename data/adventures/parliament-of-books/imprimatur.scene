@@ -1,0 +1,44 @@
+---
+id: calamy
+title: A Parliament of Books
+description: The Imprimatur and the Ashpit: the Deputy Censor, her burnings, her kitchen, and the Cupboard of Excisions.
+---
+PERSON clerk: the clerk at the counter, at imp_office
+Role "a clerk of the Imprimatur". Ancestry human. Background scribe. Peaceable. Manner stoic. Pronouns they.
+Buys almanack_copy for 1 coin.
+*A clerk in grey looks up from a ledger. 'Licences, left. Refusals, right. Unquiet volumes, the box, four pence, and mind your fingers, some of them bite.'*
+---
+// ── Hester Rhule. ──
+PERSON rhule: Hester Rhule, at rhule_room
+Role "Deputy Censor of the Imprimatur". Ancestry human. Calling warrior. Level 3. Trait strong_willed.
+Background magistrate. Peaceable. Manner stoic. Pronouns she.
+Objects "Hester Rhule looks at {?i} in your hand, and then at you, and says, very evenly: 'That is the Imprimatur's.'".
+*A woman in grey sits at a plain table with a book open in front of her and a pen across it, very straight, still. She has a binder's square hands.*
+HESTER (CONT'D). Hester Rhule. Deputy Censor.
+*She does not get up.*
+HESTER. If you have come about a licence, you have come to the wrong room. If you have come about an unquiet volume, you have come to the right one. Sit down.
+---
+PERSON crowd: the crowd at the Ashpit, at imp_cells
+Role "Calamy, come to watch". Ancestry human. Numbers 40. Peaceable. Seen when burningNow().
+---
+EVENT almanack_hurt_pocket once when burningNow() and carries(party, ?c) and itemKind(?c, almanack_copy) and at(party, ashpit)
+*In your pocket the almanack makes a sound you will not forget, a thin dry shriek, as if a page were being torn slowly; and then another, as the next goes in.*
+---
+// At night she reads in her kitchen; then she sleeps in her room.
+EVENT rhule_to_kitchen when hour(clock) == 20 and at(rhule, rhule_room) and not travelsWith(rhule, party) and not rhuleGone(rhule)
+(rhule to imp_kitchen)
+---
+EVENT rhule_to_bed when hour(clock) == 2 and at(rhule, imp_kitchen)
+(rhule to rhule_room) (Assert asleep(rhule).)
+---
+EVENT rhule_wakes when hour(clock) == 7 and asleep(rhule)
+(Retract asleep(rhule).)
+---
+// The Cupboard of Excisions, behind the grey door.
+THING excision_lock: the lock on the grey door, on excision_door
+LOCKED (blocking). The grey door in the Censor's room is locked: a good lock, brass, newly oiled.
+OPEN. The grey door stands open.
+Change pick "Pick the lock on the grey door" from locked to open needing lockwork.
+---
+SITUATION notice-gone at quay
+[when burningsStopped(rhule)] *On the notice post the Imprimatur's notice has been torn down. Somebody has chalked in its place a book with legs, running, and nobody has rubbed it out.*

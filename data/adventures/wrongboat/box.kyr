@@ -11,7 +11,6 @@ Module wrongboat "The Wrong Boat" {
   Discovery private_verse_read "Four lines in Tom's hand: 'Brill in my coat wept into cake; / His donkey knew which road to take. / He rode tail-first. Let rivers fuss. / This foolish little tune is us.' Beneath: For Bess alone. Hob has written FOSSE, FORTY on the back.".
   Discovery tune_known "The box plays The Miller's Daughter, a song with thirty verses that every bargeman on the Aldwater knows, and nobody knows who wrote.".
   Discovery maker_known "Inside the box's back-plate, scratched with a pin: B.L. FROM T.L., THE DAY WE WERE WED. The song the crew sings was written by a bargeman for his wife, and the box was made to play it.".
-
   Action open_hamper(actor: group, site: place) "Look under the cloth in the hamper" {
     Requires able(actor) and company(actor) and at(actor, site) and holding(actor, hamper_kind) and not hamperOpened(actor).
     Time 1.
@@ -41,7 +40,6 @@ Module wrongboat "The Wrong Boat" {
     On success { Assert boxKnown(actor). Assert knows(actor, maker_known). }
     Result "You tilt it to the light. The words were put in with a pin, years ago, by someone who did not own an engraver's tool and did not want to wait for one.".
   }
-
   // The ways of being rid of it.
   Action drop_box(actor: group, site: place) "Drop the music box in the river" {
     Requires able(actor) and company(actor) and at(actor, site) and holding(actor, music_box) and (at(actor, quay) or at(actor, deck) or at(actor, fair_quay) or at(actor, race_head) or at(actor, ferry_stage) or at(actor, weir)) and not dropped(actor) and not bessAlly(actor).
@@ -65,12 +63,5 @@ Module wrongboat "The Wrong Boat" {
     Time 0.
     On success { Spend music_box from actor. Assert gaveHob(actor). }
     Result "'Mine,' says Hob, taking it, as if he had been told a fact about the weather. He winds it, and it plays, and he lies down with it on his chest and his hat over his eyes. 'Bless you,' he says. 'Fosse will give me forty for it, and forty will get me out of here.'".
-  }
-  Action surrender_box(actor: group, site: place) "Give the box up to the lads" {
-    Speaker lads.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lads, site) and holding(actor, music_box) and not caught(actor) and not verseSung(actor).
-    Time 0.
-    On success { Spend music_box from actor. Assert caught(actor). }
-    Result "The larger takes it, winds it, and looks at nothing as it plays. 'There,' he says. 'No need for the long way.' The smaller one keeps his eyes on the water. They go off along the towpath, and one of them, as he goes, hums the second line.".
   }
 }

@@ -1,6 +1,4 @@
 Module calamy "A Parliament of Books" {
-  Description "Calamy, a tidal city of paper at the mouth of the Calam: its wards and streets, its houses and trades, its tide and its days.".
-
   // The Calam mouth: the walled city on the north bank (Stitchgate, the Close, Gannet Hill), the new town of the
   // presses outside the wall, the Gardens, the Penny Bridge, the Hithe on the south bank, and the reed-beds downriver.
   Place calam "the Calam mouth" is region.
@@ -15,7 +13,6 @@ Module calamy "A Parliament of Books" {
   Place calamies "the Calamies" is wilderness within calam at 3, 3.
   Initially Assert landform(calamies, land_lake).
   Initially Assert townSize(hithe, size_town). Initially Assert townSize(stitchgate, size_town). Initially Assert townSize(close, size_town).
-
   // ── The Hithe: the south bank, the river port. ──
   Place causey "the causeway over the saltings" is room within hithe at 0, 0 outdoors.
   Place quay "the Hithe quay" is room within hithe at 1, 0 outdoors.
@@ -46,7 +43,6 @@ Module calamy "A Parliament of Books" {
   Discovery nance_named "The house with the green door in Pudding Lane is Goody Nance's, the midwife of the Hithe.".
   Place nance_room "Goody Nance's front room" is room within nance_house at 2, 3.
   Place coddy_hut "Coddy Fitch's hut" is room within hithe at 4, 1 outdoors.
-
   Passage causey_quay "the causeway into the Hithe" is road between causey and quay taking 5 minutes.
   Passage quay_rags "the way along the quay" is road between quay and rag_market taking 3 minutes.
   Passage rags_race "the walk up to the mills" is path between rag_market and millrace taking 3 minutes.
@@ -63,7 +59,6 @@ Module calamy "A Parliament of Books" {
   Passage bond_stair "the bond stair" is stair between bond_floor and bond_loft.
   Passage garret_stair "the garret stair" is stair between pudding_lane and jonquil_garret taking 3 minutes.
   Passage nance_door "the green door" is door between pudding_lane and nance_room.
-
   // ── The Penny Bridge: nineteen arches, and on every pier a stall. ──
   Place bridge_south "the south end of the Penny Bridge" is room within pennybridge at 0, 2 outdoors.
   Place bridge_middle "the chapel pier" is room within pennybridge at 0, 1 outdoors.
@@ -71,7 +66,6 @@ Module calamy "A Parliament of Books" {
   Passage hithe_bridge "the bridge foot" is road between quay and bridge_south taking 3 minutes.
   Passage bridge_span_south "the southern arches" is bridge between bridge_south and bridge_middle taking 4 minutes.
   Passage bridge_span_north "the northern arches" is bridge between bridge_middle and bridge_north taking 4 minutes.
-
   // ── Stitchgate: the old craft quarter inside the wall. ──
   Place old_gate "the Stitch Gate" is room within stitchgate at 1, 3 outdoors.
   Place needle_street "Needle Street" is room within stitchgate at 1, 2 outdoors.
@@ -93,7 +87,6 @@ Module calamy "A Parliament of Books" {
   Place crake_front "the front of Crake's shop" is room within crakes at 3, 2.
   Place crake_stacks "the back stacks" is room within crakes at 3, 1.
   Place crake_parlour "Crake's parlour" is room within crakes at 4, 2.
-
   Passage bridge_gate "the river stair to the Stitch Gate" is steps between bridge_north and old_gate taking 4 minutes.
   Passage gate_needle "the way under the gate" is road between old_gate and needle_street taking 2 minutes.
   Passage needle_ink "the turning into Inkhorn Lane" is road between needle_street and ink_lane taking 2 minutes.
@@ -108,7 +101,6 @@ Module calamy "A Parliament of Books" {
   Passage crake_door "the door under the sign of the Two Hands" is door between lantern_yard and crake_front.
   Passage crake_aisle "the long aisle at the back of the shop" is doorway between crake_front and crake_stacks.
   Passage crake_curtain "the curtain behind the counter" is doorway between crake_front and crake_parlour.
-
   // ── The Close: the civic island of the old city. ──
   Place ashpit "the Ashpit" is room within close at 1, 1 outdoors.
   Place close_green "the Close green" is room within close at 0, 1 outdoors.
@@ -128,7 +120,6 @@ Module calamy "A Parliament of Books" {
   Place imp_kitchen "the Imprimatur's kitchen" is room within imprimatur at 1, 3.
   Place excisions "a locked room off the Censor's" is room within imprimatur at 2, 3 seen as "a locked door" until cupboard_known.
   Discovery cupboard_known "Behind the locked door in the Deputy Censor's room is the Cupboard of Excisions: every page the Imprimatur has cut from a book in three hundred years.".
-
   Passage scriveners_close "the Clerks' Gate" is gate between scriveners and close_green taking 4 minutes.
   Passage green_ashpit "the walk across the Close" is path between close_green and ashpit taking 2 minutes.
   Passage ashpit_steps "the way to the Court steps" is road between ashpit and pleas_steps taking 2 minutes.
@@ -140,7 +131,6 @@ Module calamy "A Parliament of Books" {
   Passage rhule_door "the door behind the counter" is door between imp_office and rhule_room.
   Passage kitchen_door "the kitchen passage" is doorway between imp_office and imp_kitchen.
   Passage excision_door "the locked door in the Censor's room" is door between rhule_room and excisions.
-
   // ── Gannet Hill: the Lyceum. ──
   Place gannet_steps "the Gannet Steps" is room within gannet at 1, 2 outdoors.
   Place quad "the Lyceum quad" is room within gannet at 1, 1 outdoors.
@@ -158,7 +148,6 @@ Module calamy "A Parliament of Books" {
   Place provost_lodge "the Provost's Lodging" is building within gannet seen as "a pleasant house with a brass knocker" until lodge_named.
   Discovery lodge_named "The pleasant house with the brass knocker is the Provost's Lodging.".
   Place provost_room "the Provost's study" is room within provost_lodge at 2, 0.
-
   Passage close_gannet "the Gannet Steps up from the Close" is steps between pleas_steps and gannet_steps taking 6 minutes.
   Passage steps_quad "the Lyceum gate" is gate between gannet_steps and quad.
   Passage schools_door "the door of the Schools" is door between quad and schoolroom.
@@ -167,7 +156,6 @@ Module calamy "A Parliament of Books" {
   Passage tower_stair "the tower's turning stair" is stair between tower_foot and quarles_room taking 4 minutes.
   Passage chained_door "the iron-bound door" is door between quad and chained_room.
   Passage provost_door "the Lodging door" is door between quad and provost_room.
-
   // ── Newmarket: the presses, outside the wall. ──
   Place newmarket "Newmarket" is room within presses at 0, 1 outdoors.
   Place press_yard "Doble's yard" is room within presses at 1, 1 outdoors.
@@ -175,14 +163,12 @@ Module calamy "A Parliament of Books" {
   Place press_room "the press room" is room within doble_press at 1, 0.
   Place doble_office "Doble's counting-room" is room within doble_press at 2, 0.
   Place paper_store "the paper store" is room within doble_press at 2, 1.
-
   Passage bridge_newmarket "the road along the river wall" is road between bridge_north and newmarket taking 6 minutes.
   Passage ashpit_newmarket "the Close's east gate" is gate between ashpit and newmarket taking 5 minutes.
   Passage newmarket_yard "the cart arch into Doble's yard" is arch between newmarket and press_yard.
   Passage press_door "the press-room door" is door between press_yard and press_room.
   Passage doble_door "the counting-room door" is door between press_room and doble_office.
   Passage store_door "the paper store door" is door between press_yard and paper_store.
-
   // ── The Gardens: walled orchards and the houses of the rich. ──
   Place orchard_walk "Orchard Walk" is room within gardens at 1, 1 outdoors.
   Place physic_garden "the physic garden" is room within gardens at 2, 1 outdoors.
@@ -193,13 +179,11 @@ Module calamy "A Parliament of Books" {
   Place quennell_lib "Mrs. Quennell's library" is building within gardens seen as "a narrow shop with gilt letters and lace curtains" until quennell_named.
   Discovery quennell_named "The narrow shop with lace curtains on Orchard Walk is Mrs. Quennell's subscription library.".
   Place quennell_room "the subscription room" is room within quennell_lib at 0, 1.
-
   Passage newmarket_gardens "Orchard Walk from Newmarket" is road between newmarket and orchard_walk taking 6 minutes.
   Passage walk_physic "the gate into the physic garden" is gate between orchard_walk and physic_garden.
   Passage corvell_door "the door of Corvell House" is door between orchard_walk and corvell_hall.
   Passage library_door "the library doors" is door between corvell_hall and corvell_library.
   Passage quennell_door "the subscription library door" is door between orchard_walk and quennell_room.
-
   // ── The Calamies: the reed-beds downriver, out over the flats at low water. ──
   Place reed_edge "the edge of the reed-beds" is room within calamies at 0, 0 outdoors.
   Place saltings "the saltings" is room within calamies at 1, 0 outdoors.
@@ -209,16 +193,12 @@ Module calamy "A Parliament of Books" {
   Passage reed_saltings "the bank along the saltings" is path between reed_edge and saltings taking 15 minutes.
   Passage reed_channel "the cut into the reeds" is path between reed_edge and reed_heart taking 20 minutes
     opening when deadLow() or following(coddy, party) "The cut into the reeds is a brown channel running fast. At dead low water it drains; not before.".
-
   // The tide: in twice a day, out twice a day. It is ebbing from four to ten, and from four to ten again, and dead
   // low at seven.
   Query ebbing() means (hour(clock) >= 4 and hour(clock) < 10) or (hour(clock) >= 16 and hour(clock) < 22).
   Query deadLow() means hour(clock) == 6 or hour(clock) == 7 or hour(clock) == 18 or hour(clock) == 19.
-
   // A place the company has been and left is familiar: it is told again in a line, not in full.
   Relation familiar(place).
-  Rule familiar_place when been(party, ?p) and not at(party, ?p) and not familiar(?p) { Assert familiar(?p). }
-
   // Where one can sleep: the Lamb's loft, for its price; Coddy's hut, if he will have you.
   Initially Assert restful(lamb_loft).
 }

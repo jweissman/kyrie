@@ -1,0 +1,69 @@
+---
+id: calamy
+title: A Parliament of Books
+description: Lantern Yard and Absalom Crake's shop at the sign of the Two Hands, whose back stacks go further back than the house does.
+---
+THING yard_frontage: the shop front, at lantern_yard
+SHOP. A narrow shop front, four windows wide, with the city wall close behind it on both sides.
+---
+PERSON crake: Absalom Crake, at crake_front
+Role "bookseller". Ancestry human. Calling bard. Level 2. Background merchant. Peaceable. Manner jovial.
+Pronouns he.
+Objects "Crake looks at {?i} in your hands, and the smile goes out of his face all at once, like a candle pinched. 'That,' he says quietly, 'was not for sale.'".
+*A very fat man in a velvet waistcoat with a book open on his stomach puts the book down on the counter, face down, to keep his place, and beams at you. 'My dear,' he says. 'Come in. Mind the cat. That one bites, and that one reads over your shoulder, and that one is a footstool. What are you looking for? Don't tell me. I like to guess.'*
+---
+SCENE crake-trade with crake
+> [id crake_trade] [once] Ask Absalom Crake where his books come from
+*'Estates,' says Crake at once. 'Houses clearing out. Widows. The tide brings things up.' He eats an almond. 'And some of them, my dear, I find. I'm a finder. It says so on the sign.' He looks at you over the almond with very bright small eyes. 'A great many books want homes. More than you'd think. More than were ever written, if you take my meaning, which you don't, and why should you.'*
+> [id crake_corvell] [once] [if you know library_vanished] Ask Absalom Crake about Sir Gideon Corvell's library
+*Crake's face goes through several things and settles on grief, which may even be real. 'Poor Gideon. Poor, dear, unbearable Gideon.' He strokes the cat that reads. 'I didn't take them. I want you to know that, whatever he's told you. I have never in my life taken a book that didn't wish to be taken.' He stops, as if he has said too much, and eats three almonds quickly. 'I owe him four hundred crowns. If I'd taken his library I'd have paid him in it.'*
+> [id crake_godson] [once] [if you know effusions_wish] Tell Absalom Crake that his godson's poems have woken, and asked to be burned
+*'Oh,' says Crake. 'Oh, the poor things.' He takes off his spectacles. 'I read three pages, you know. I told him, keep writing. Kindest thing I could think of.' He blinks. 'They asked to be burned? Not to be read again? Not to be put somewhere safe?' He shakes his head slowly. 'Most of them want to go on. They'll bargain and plead for it, the way we do. Fancy a book with the sense to want to stop.' He puts the spectacles back on. 'Thank you for telling me. He's a good boy. He'll be a good poet, if he lives through being a bad one.'*
+(Increase crakeTrust(crake) by 1.)
+> [id crake_cleared] [once] [when corvellTold(corvell) and not raidCalled(lantern_yard)] Tell Absalom Crake you told Sir Gideon his books left of their own accord
+*Crake stares at you. 'You told him that? And he didn't have you thrown down the steps?' He sits back on his stool. 'He didn't send for the Imprimatur?' You say no. Crake is silent a moment, and then he laughs, softly, and keeps laughing. 'Gideon,' he says. 'Oh, Gideon. Thirty years, and he finally asked one of them.' He wipes his eyes. 'My dear, I owe you more than I owe him, and you have no idea what that means. Sit down. Have an almond.'*
+(Increase crakeTrust(crake) by 2.)
+> [id crake_warn] [once] [when raidCalled(lantern_yard) and not crakeTaken(crake) and not crakeWarned(crake)] Warn Absalom Crake that Sir Gideon has set the Imprimatur on Lantern Yard
+*Crake goes the colour of old paper. 'Tonight? The fifth night?' He looks round his shop: the towers, the cats, the window. 'They'll burn it. She'll burn it. All of it, not just the—' He stops. Then, very quickly, he is up and moving, pulling books off the counter, scooping a cat. 'Thank you. Thank you. Go now, my dear, and if anyone asks you, you never came down this lane.' At the curtain he turns. 'If you ever want to find me, I'll be where the books go. Ask for me there.'*
+(Assert crakeWarned(crake).) (Increase crakeTrust(crake) by 1.)
+---
+THING green_ledger: Crake's green ledger, at crake_parlour
+SHUT. A ledger bound in faded green lies on the parlour table.
+---
+SITUATION ribbon-seen at crake_parlour
+[if place_ribbon is at crake_parlour] *The red ribbon hangs out of the book of sermons, marking a place.*
+---
+// The back stacks.
+SITUATION stacks-scene at crake_stacks
+[id stacks_scene] [when not carries(party, place_ribbon)] *The aisle runs back between shelves so high you cannot see their tops. One bay, two; a lamp on a hook; three, four. The books here have strange spines. THE SECOND CANTO. THE LOST SERMONS OF AMBERY. A HISTORY OF THE FALLOW CAMPUS, VOLUME THE SEVENTH. Five, six, seven bays, and the lamps further apart, and the aisle goes on into a dimness that smells of dust and the sea. You walk on, and on, and then you are walking back toward the shop, facing the curtain, with the first bay on your left. You did not turn round.*
+[id stacks_ribboned] [when carries(party, place_ribbon)] *The aisle runs back between the high shelves, bay after bay, and the red ribbon is warm in your hand, and this time when you walk on into the dimness you do not come back. The shelves on either side go on, and the light changes, very gradually, from lamplight to something paler, like the light in a library on a winter afternoon with the snow outside.*
+---
+// The ways to the ribbon: his trust, a threat, or a night's work.
+SCENE crake-ask-trust with crake
+> [id crake_ask_trust] [once] [when crakeTrust(crake) >= 2 and (knows(actor, stacks_too_deep) or knows(actor, collection_emigrated)) and not ribbonOffered(crake)] Ask Absalom Crake to take you where the books go
+*Crake looks at you for a long time over his spectacles, and for once he does not reach for an almond. 'You know, then,' he says. 'Or near enough.' He gets up and goes through the curtain and comes back with a ribbon of red silk wound round two fingers. 'Calamy's books go home when they're Sewn. The printers' books don't go anywhere, poor things, they just wake where they are. And some books were never written at all, and live over there with no bodies, and want one.' He holds the ribbon out. 'I keep the door. Somebody has to. It only opens to someone who's kept their place.' He puts it in your hand and closes your fingers on it. 'Mind you bring it back. And mind how you go. There are some over there who'd sooner I didn't.'*
+(Assert ribbonOffered(crake).) (Assert lends(crake, place_ribbon, actor).) (Assert crakeGuides(crake).) (you can recruit crake) (Set hire(crake) to 0.)
+> [id crake_threat] [once] [if you know bookplate_found] [if you know collection_emigrated] [when not ribbonOffered(crake)] Tell Absalom Crake you will take what you know to the Imprimatur unless he gives you his ribbon
+*Crake does not move for a moment. Then he sighs, a long sigh that goes all the way down the waistcoat. 'Yes,' he says. 'Yes, I suppose you would. Everybody does, in the end.' He goes through the curtain and comes back with a ribbon of red silk and drops it on the counter in front of you, as he might drop a bad coin. 'Through the back. Keep walking. Hold that.' He sits down again and picks up his book. 'Don't tell them over there I sent you. I'd sooner they didn't know my name was in it.' He does not look up again.*
+(Assert ribbonOffered(crake).) (Assert lends(crake, place_ribbon, actor).) (Assert crakeCoerced(crake).)
+> [id crake_come] [once] [when crakeGuides(crake) and not travelsWith(crake, actor)] Ask Absalom Crake to come with you through the stacks
+*'Me?' says Crake. 'I'm far too fat for adventures.' He is already putting on his coat. 'Somebody will have to tell the Remainder Market you're a friend, or they'll sell you. And the Canto owes me a great deal of money.'*
+---
+// At night the shop is locked; a careful hand can open it, and the ribbon is on the parlour table while Crake sleeps.
+THING crake_lock: the lock on Crake's door, on crake_door
+OPEN. Crake's door is on the latch.
+LOCKED (blocking). Crake's door is locked for the night, and the shutters are up over the bow window.
+Change pick "Pick the lock on Crake's door" from locked to open needing lockwork.
+---
+SITUATION bed-scene at crake_bed
+[id bed_scene] [if crake is at crake_bed] [when asleep(crake)] *A bedroom stacked with books to the ceiling, and Crake asleep in the middle of it under a quilt and four cats, snoring like a slow saw.*
+[id bed_empty] [unless crake is at crake_bed] *A bedroom stacked with books to the ceiling, and a bed with a quilt and the shape of Crake in it, but no Crake.*
+---
+EVENT raid_finds_empty when raidDone(lantern_yard) and crakeWarned(crake) and not crakeHidden(crake)
+(Assert crakeHidden(crake).) (crake to remainder_market) (Retract asleep(crake).) (crake_lock is locked) (Retract at(place_ribbon, crake_parlour).) (place_ribbon to remainder_market)
+---
+SITUATION cells-crake at imp_cells
+[if crake is at imp_cells] *A cellar of bound bundles and seized books with labels on string, and on a bench among them Absalom Crake in his nightshirt and a borrowed coat, with one cat, reading.*
+---
+SITUATION yard-raided at lantern_yard
+[when raidDone(lantern_yard)] *The bow window of the shop at the sign of the Two Hands is broken, and boarded, and sealed with the Imprimatur's little lamp in red wax.*

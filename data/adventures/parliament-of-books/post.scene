@@ -1,0 +1,61 @@
+---
+cast: roll (the Great Roll of Pleas)
+id: calamy
+title: A Parliament of Books
+description: The Road: the empire nobody in Calamy can name, whose last post-house is the drowned roof in the Calamies; its dead-letter hook at the Hithe ferry-stairs; the Undelivered that waits in it for the year's book; and what the Kindling was before it was a custom.
+---
+// ── Early: the ferry-stairs, a hook ────────────────────────────────────────────────
+SITUATION hook-scene at ferry_stairs
+[id hook_scene] *On the third pile, driven in at the height of a man's hand, a great iron hook, black with age, hung with letters: dozens, paper gone to felt, sealed, unopened, tied on with twine. Nobody in the Hithe has ever thrown a letter away. They nail it to the hook.*
+[id hook_slack] [when befell(slack_opened)] *On the hook, among the felted old letters, hangs a new one: crisp, white, unsealed, addressed in no hand to no one, and postmarked from no town in a stamp that is a circle with the ring broken at one point. Jonah Pellow does not touch it. 'It came in with the tide,' he says. 'No boat. I'll nail it up with the others.'*
+---
+SITUATION ridge-hatch-seen at reed_heart
+[when deadLow()] *At dead low water the ridge shows more of itself than it did: a square dark gap in its slope, with stone steps going down out of the mud into a room, and the mud on the steps drying in the shape of a boot.*
+---
+SITUATION post-scene at post_house
+[id post_scene] *A long low room cut in the roof-space of a stone house sunk in the mud, with a tidemark on the walls at the height of your shoulders and a skin of grey silt on the floor. Along one wall, pigeon-holes in rows, hundreds, every one with a name over it in the courier script, and in every one the grey felt of a letter that has been wet and dried a thousand times. At the end, a board of pale wood with eleven stages cut on it, each with a name, and a twelfth space, blank, scraped smooth. There is a satchel on a peg, and an unlit lamp, and a smell of wet wax and old rope. Through slit windows high in the wall there is a little green light, moving: the water, just above.*
+[id post_board] *On the board the stages go down in the square flat letters: the Ford, the Eleventh Stone, the Black Stones, and eight more you cannot read. The twelfth is a blank scraped smooth, with a small cut cross beside it. Every eleventh stone of the causeway at the Hithe has such a cross, if you look. It was never explained.*
+[id post_rising] [when hour(clock) == 7 or hour(clock) == 19] *The green light in the slit windows has begun to come and go in long slow beats, like a lid. The silt on the floor is darker round the foot of the stair. The water is coming back.*
+---
+// ── The Undelivered ─────────────────────────────────────────────────────────────────────────────────────────────
+PERSON runner: the Undelivered, at post_house
+Role "the last courier of the House of the Posts, who was never relieved". Species post_runner_kind. Level 1.
+Numbers 1. Temperament territorial.
+WARNS:
+*The satchel on the peg swells and straightens, and a figure of wet paper and wax-seals stands up inside it with a staff in one hand: a courier, grey, patient, with a letter for a face. 'Stage,' it says, in a voice like a page being turned in the next room. 'Stage, stage. Relieve me, or stand aside.'*
+COMES:
+*The courier brings the staff round flat, as a man does who has run a long way and is not to be stopped on the last mile. 'Not relieved,' it says. 'Not relieved. Not relieved.'*
+PLEADS:
+*The courier sags into its satchel on the peg, and the staff clatters on the stone, and it says only, over and over, 'Stage. Stage.' like a thing winding down.*
+---
+// As the Paid in Thrume are not hasty, the Undelivered is not either: it gives a company the length of a reading.
+EVENT runner_waits when warned(runner, party) and not runnerHeard(runner)
+(Assert runnerHeard(runner).) (Set patience(runner) to watch(clock) + 3.)
+---
+SITUATION post-eased at post_house
+[when runnerEased(runner)] *The courier stands by its peg with its hands at its sides. It has stopped saying anything. The room is, in a way you cannot explain, warmer.*
+---
+SCENE roll-posted with roll
+> [id roll_posted] [once] [when heardStance(roll) and almanackPosted(almanack) and not favours(roll, sew_leave)] Tell the Great Roll that a book has come to the twelfth stage by post, of its own leave
+*The floor is silent for a long time. Then, from the front of the Chamber, from somewhere near the clerk's table, a small papery voice says, with great care: 'High water at the Chamber, a quarter past never. Fair.' The Roll makes a sound like a whole library clearing its throat. 'RECEIVED,' it says. It is not a magisterial voice. 'I have heard the Colophon read as a decree, and as a petition, and I had not thought to hear it read as a letter.' The floor trembles. 'A book that has come by the old Road, of its own leave, to be delivered: that is the first word of the Colophon, and I have not had it said to my face in nine hundred years. The chair could accept the Sleep by leave.'*
+(Assert favours(roll, sew_leave).)
+> [id roll_post] [once] [if you hold post_stamp] [when heardStance(roll) and not favours(roll, door_licensed)] "Lay before the Great Roll the die of the post-house: the Road was a licensed passage with a keeper and a ledger"
+*You set the die on the floor, and the floor, which is the Roll, reads it with its capitals, which takes a long time. 'Eleven stages,' it says. 'A twelfth unfilled. A keeper at each, and a ledger at each, and a stamp that says RECEIVED.' The red letters round your feet go still. 'That is a Plea. That is the Fourth. It was written before I was, on a stone I have never been shown.' A rumble, almost a laugh. 'A door with a keeper and a ledger and a mark that says it was passed. The chair could accept the Door under licence.'*
+(Assert favours(roll, door_licensed).)
+---
+// ── The disagreement about a name, and the first word of Crake's ledger ───────────────────────────────────────
+SCENE crake-road with crake
+> [id crake_road] [once] [if you know drowned_ridge] Ask Absalom Crake what empire the courier script belongs to
+*'Ys,' says Crake at once, and lights up. 'The Ysian Road. It's in the Cyclopaedia, in the back stacks, under YS, PHILOSOPHY OF, though that's the philosophy; the road is a footnote. A people who held the past to be written after the present, as a commentary is written after a text. A people like that don't hold roads; they hold the idea that a road has been walked.' He eats an almond. 'I've never been quite sure it was the same people. But my dear, one has to call it something.' His eyes are bright and a little sad. 'Quarles will tell you I'm wrong. Quarles is always right, and I have never once enjoyed it.'*
+---
+SCENE quarles-road with quarles
+> [id quarles_road] [once] [if you know drowned_ridge] Ask Ottoline Quarles what empire the courier script belongs to
+OTTOLINE QUARLES (without looking up). Not Ys. Crake's Ys is a philosophy. The Road ran a thing it called the Post; no more than that; it did not have a name for itself, because the people who ran it were the ones who did the carrying, and the people who named it were the ones who took it afterwards, and left nothing but the law.
+*She turns a page.*
+OTTOLINE. I do not know what it was called. I know what it did. It carried a thing, and it was received, and it went on. If you need a name, call it the Receiving.
+---
+SITUATION after-hook at ferry_stairs
+[when after() and postKept()] *The hook on the third pile is bare. Jonah Pellow has taken the felted letters down in an armful, one afternoon, and read them aloud on the steps to whoever would listen, and delivered those he could. On the board over his boat, under NIGHTS ALSO, in chalk: LETTERS TAKEN.*
+---
+SITUATION after-posted at taproom
+[when after() and almanackPosted(almanack)] *On the nail by the chimney the almanack goes on reading the tides, and now and then, at the end of a sentence, adds a small thing it did not used to say: 'Received.' Moll Garrow has stopped telling it to hush.*
