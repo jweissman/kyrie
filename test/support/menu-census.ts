@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import { QuestionMenu } from '../../src/frame/question-menu';
+import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
@@ -75,7 +76,11 @@ export class MenuCensus {
       ...l.kept ?? []]);
     // A way into another hex is the map's, earned by a map found (the owner, 25 November): not the menu's to reach.
     const crossing = new Set(frame.screen.exits.filter(e => e.crosses).map(e => e.id));
-    return [...new Set(acts.filter(a => !crossing.has(a.choice) && !MenuCensus.reached(ids, a))
+    // Nor a walk to a place of the town further than a step that no aim names: no place's way (OR-7989), reached by
+    // the ways between, as PlaceQuestion.far keeps it off every client's rows.
+    const far = PlaceQuestion.far(frame);
+    return [...new Set(acts.filter(a => !crossing.has(a.choice) && !far.has(a.command ?? a.choice)
+      && !far.has(a.choice) && !MenuCensus.reached(ids, a))
       .map(a => `${a.choice} (${a.label})`))];
   }
   private static reached(ids: Set<string>, a: { choice: string; command?: string; subject?: string }): boolean {

@@ -54,6 +54,7 @@ describe('every resting page of the census walks', () => {
         + ` turned through ${mean(paged.map(p => p.top))} (most ${Math.max(0, ...paged.map(p => p.top))})`);
       expect(pages.length).toBeGreaterThan(turns.length / 4);
       // Before OR-1495, Something else… turned through every page: on average 10.2, 6.9 and 8.8, and as many as 16.
+      // Since OR-7989, two pages at every place, the four and the one flat page after them (warrior, mage, gold: 2.0).
       expect(Math.max(0, ...paged.map(p => p.top))).toBeLessThanOrEqual(3);
       expect(wrong).toEqual([]);
     }, 900000);

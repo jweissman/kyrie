@@ -119,10 +119,10 @@ export class ThreeClients {
   private static focus(f?: Question['focus']): string { return f?.kind === 'talk' ? `person:${f.with}` : 'place'; }
   private pageRows(): Record<string, string[]> {
     const m = this.menu(), marks = this.page.frame.question!.marks!, talk = this.page.frame.question?.talk;
-    // A kind's row on the place's page turns to its own pages (OR-1495), a row of the question's as the others have it.
+    // The rows of the place's page shown past the four (the one flat page after them, OR-7989), as the page draws them
+    // and the others list them; the first page's are the resting scene's rows below.
     const place = this.page.frame.question?.place;
-    const kinds = place ? PlaceQuestion.paged(place).filter(r => r.command.startsWith('focus:'))
-      .map(r => [r.command, [...r.aspects].sort()]) : [];
+    const kinds = place?.page.at ? PlaceQuestion.paged(place).map(r => [r.command, [...r.aspects].sort()]) : [];
     // And what the question's other pages hold beyond the resting scene's rows (PlaceQuestion.others: a gear's use the
     // scene draws only in the dark), which the page reaches by Something else….
     const drawn = ThreeClients.flat(m.choices).map(c => [c.command ?? c.id,
