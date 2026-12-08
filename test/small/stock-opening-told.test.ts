@@ -12,7 +12,8 @@ describe('a stock opening\'s own first lines, told while the world is drawn', ()
   it('are the oubliette\'s voices through the grate, over the dark, in every reason for coming\'s place', async () => {
     const o = await StockOpenings.load(Scenarios.source(), 'oubliette'), told = StockOpenings.told(o)!;
     expect([told.title, told.dark, told.beats.length]).toEqual(['The mill at the ford', true, 3]);
-    expect(told.beats[0]).toStartWith('Boots on the boards overhead. Through the grate, Morrow:');
+    // Said in the script as Morrow's line through the grate (OR-8097: speech as lines, its manner with it).
+    expect(told.beats[0]).toStartWith('\'Forty years of ford-pennies, Hale!\' says Morrow, through the grate.');
     expect(told.beats.every(b => !/[{}]/.test(b))).toBe(true);
     const origins = Origins.told([{ id: 'lost', title: 'Lost', choice: 'x', opening: { title: 'Gone under', beats: ['A forest.'] } }],
       'oubliette', told);
