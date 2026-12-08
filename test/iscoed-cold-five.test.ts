@@ -113,7 +113,8 @@ describe('Gatesend, after the fifth cold play', () => {
     // the sea-gate that will drown it, which Nest has just said (OR-261: the charge is the origin's and the gate's,
     // attention to her words repaid); the well's notice is the next turn's.
     const four = run.s.offer.primary.map(o => o.label);
-    expect(four[0]).toBe('Lift the trap at Tegwen\'s eel-weir');
+    // Said as taking it up, not as the deed (OR-8003: "Lift the trap at Tegwen's eel-weir" had only taken up the aim).
+    expect(four[0]).toBe('Resolve to lift the trap at Tegwen\'s eel-weir');
     expect(four).toEqual(expect.arrayContaining(['To Tegwen\'s eel-weir', 'Ask Nest what is wrong with the sea-gate']));
     expect(notices(run.s)).toHaveLength(0);
     let s = run.s;
