@@ -16,6 +16,9 @@ async function arrive(name: string, mod: string, place: string, opts: Arrival = 
   j.put('party', `${mod}__${place}`);
   // The Lull begins in a dark with no top to it: nothing is seen, and so nothing is read, by a company without a light.
   // (By lamplight the sleepers of the Lull cannot be talked to, so a talk there is had in the dark.)
+  // Its folk asleep while it is folded, from the start (a game's rules fire as it begins: OR-7975): a talk with one of
+  // them is had on the day the Lull opens, its week returned, once a watch has woken them.
+  if (!look && mod === 'lull') { j.assert('weekReturned', 'lull_country'); await j.play('=+1'); }
   if (!look) { return j; }
   if (mod === 'lull') { await j.play('a candle: Light'); }
   await j.play('=+1');

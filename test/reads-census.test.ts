@@ -89,6 +89,11 @@ import kept from '../ratchets.json';
 // woken over the walk where the company meets them: rules 4,109 -> 4,112.
 // pendles-1205 (OR-7452): the Pendles' stories, quests, turns and exits, their topics grounded over the walk where
 // the company meets them at the board: groundings 3,336 -> 3,346, nothing 2,870 -> 2,880, unmet 2,379 -> 2,389.
+// rest-1213 (OR-7975): a game's rules that say nothing fire once as it begins, before anyone acts, so what held from
+// the start holds there and not at whatever later write woke it: held 597 -> 588 (the nine walk firings of rules true
+// from the start: the toll-keepers' dear rations at s3 and s4, the s1 odds, the factors' abroad note, the howe's two
+// fates and the like), rules solved 4,110 -> 4,102; one schema fewer asked over the walk each way, so groundings
+// 3,346 -> 3,345, nothing 2,880 -> 2,879 and settled unmet 2,389 -> 2,388, nothing grounded that had been settled.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
