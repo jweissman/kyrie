@@ -15,3 +15,15 @@ setting: the repetition is semantic, each adventure inventing its own private re
 **Filed:** OR-8157 (P2, Instruments, after the dialect and with it): the concept census and its ratchet; testimony,
 payment and debt, presence and witness, messages and tokens, needs as shared passive patterns; private copies rewritten
 and deleted; the dividend (install time, heap, rules a turn) measured per adventure.
+
+**The owner, a moment later**, verbatim:
+
+````text
+Thanks, I think that sounds right -- let's not just ratchet but register the rule repetitions and prioritize a thread (a) finishing the adventure script-conversion but then (b) lifting shared concepts out of the remaining Kyr code. Also just modernizing the adventures to use `belief.kyr` seems really important. That said let's let the queue calm down a bit first
+````
+
+**Registered:** each repeated concept is a row of its own (OR-8158 testimony, OR-8159 payment and debt, OR-8160 presence
+and witness, OR-8161 messages and tokens, OR-8162 needs, OR-8163 fate and keeping) and OR-8164 (P1) modernizes the corpus
+onto belief.kyr. The corpus thread is row 2g of sprint-2026-12-10.md: (a) the dialect finished and every adventure written
+in it, then (b) the concepts lifted as each is rewritten, belief.kyr first. It starts once the queue is calm.
+

@@ -21,3 +21,52 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       deleted, riding the dialect's glossary. The dividend measured per adventure (install time, heap, rules evaluated a
       turn, before and after); a concept extracted only where it removes a repeated obligation | the owner, 10 December (asks/2026-12-10-passive-patterns.md)
     Status: open (10 Dec)
+
+  @OR-8158 @P2 @requirement
+  Scenario: Testimony: what is heard, told, asked and named, as one concept on belief.kyr
+    Wanted: heard… in 18 adventures, told… 15, asked… 11, spoke…, answered…, named… 7 each: private relations for who has heard
+      what. Rewritten onto belief.kyr's heardOf, passesTo, overhearing and claims; each adventure's private copies and their
+      rules deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
+
+
+  @OR-8159 @P2 @requirement
+  Scenario: Payment and debt: what is paid, owed, counted and sold, as one concept
+    Wanted: paid… in 10 adventures, counted… 10, sold… 6: private latches for a price met or a debt settled. One shared
+      relation family (owes, paid, sold) with its laws (a debt defaults, a payment settles it, a sale moves the thing) | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
+
+
+  @OR-8160 @P2 @requirement
+  Scenario: Presence and witness: who was where and saw what, as one concept
+    Wanted: visited… and walked… 7–8, saw… 7, crossed… 6, gate… 7: private flags for having been somewhere or seen something.
+      One shared presence and witness record (the world's own `sees` and receipts), read by every adventure | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
+
+
+  @OR-8161 @P2 @requirement
+  Scenario: Messages and tokens: letters, seals and bells as things that carry a claim
+    Wanted: letter… 9, bell… 9, seal… 6, book… 7: private relations for a message carried, read, rung or broken. A token as
+      a thing carrying a claim (OR-8158's claims), read, delivered or forged by shared acts | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
+
+
+  @OR-8162 @P3 @requirement
+  Scenario: Needs: fed, rested, sheltered as the shared needs, never an adventure's own
+    Wanted: fed… in 9 adventures: private relations for a need met. Onto the shared needs (core.kyr's hunger and rest), deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
+
+
+  @OR-8163 @P3 @requirement
+  Scenario: Fate and keeping: what became of someone, as one concept
+    Wanted: fate… in 10 adventures, kept… 9, dawned… 7: private relations for an ending reached or a vow kept. One shared
+      record of what became of whom, which the aftermath and the Annals read | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
+
+
+  @OR-8164 @P1 @requirement
+  Scenario: The adventures modernized onto belief.kyr
+    Wanted: The corpus predates belief.kyr: knowledge, rumour, testimony, doubt and argument are hand-made per adventure. Every
+      adventure's knowledge reads and writes through belief.kyr (believes, conviction, refutes, heardOf, passesTo); the
+      census counts adventures still on private knowledge relations, a ratchet that only falls | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Status: open (10 Dec)
