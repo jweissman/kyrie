@@ -10,7 +10,8 @@ import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
 import { PendingPlacements } from './pending-placements';
 import { StoryCasts } from './story-casts';
-import type { VocabularyContext } from 'kyr-lang';
+import { CampaignTick } from './campaign-tick';
+import type { VocabularyContext, World } from 'kyr-lang';
 import type { InstalledInstance } from './installed-instance';
 import type { ModuleDraft } from './module-namespace';
 import type { CreatureGenerationContext } from '../content';
@@ -60,10 +61,25 @@ export class CampaignAssembly {
       }
     }
     // Settled when the last is in: everyone's facts projected once (as the last is taken in, before its rules settle;
-    // here again only what settling changed), and the joined whole checked.
+    // here again only what settling changed), and the joined whole checked. Then begun: its rules fired once, before
+    // anyone acts (begin), and what they changed projected.
     campaign!.refreshProjection(); ModuleInstallations.check(campaign!.module, campaign!.world);
+    this.begin(campaign!); campaign!.refreshProjection();
     CanonInstall.named(campaign!, manifest); return campaign!;
   }
+  // A game begun, its rules fired once before anyone acts, as a watch fires them: a module begins in the world its
+  // Initially changes make, its rules then fired (packages/kyr-lang/doc/reference/semantics.md; OR-7975). A price made
+  // dear, a lock's lockwork found, a fate already met holds from the first, not from after the first act. Only the
+  // rules that say nothing: one that says something waits for the first watch, where it is heard and answered (a
+  // warning given, a foe falling on the company), never said where no one hears it (OR-8030).
+  private static begin(campaign: Campaign) {
+    const before = campaign.world;
+    CampaignTick.rules(campaign, [], before, (campaign.module.rules ?? []).filter(r => !r.say));
+    CampaignAssembly.begun?.(before);
+  }
+  // Whoever watches a game begin (the reference beside the runtime, test/support/kyr-oracle): the world it began in,
+  // before its rules. Unset in play.
+  static begun?: (before: World) => void;
   // What a country holds back until the company nears it, held by where the company begins (see PendingPlacements).
   private static hold(campaign: Campaign, at: { lazy?: boolean; manifest: CampaignManifest;
     modules: BundleRequest[]; source: BundleSource; path: string }) {

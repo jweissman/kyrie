@@ -1,5 +1,6 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CampaignAssembly } from '../../src/campaign/campaign-assembly';
 import { KyrInterpreter, ModuleCompiler, ModuleParser, VocabularyContext, type Module, type World,
   type WorldState } from 'kyr-lang';
 
@@ -21,6 +22,12 @@ export class KyrOracle {
   private left = false;
   private constructor(private readonly at: { out: string; spec: string; n: number }, private readonly module: Module,
     private run: KyrInterpreter) {}
+  // Asked before a tiny world starts, where KYR_ORACLE names a file: the host keeps the world each game began in.
+  static ready() {
+    KyrOracle.before = undefined;
+    if (process.env.KYR_ORACLE) { CampaignAssembly.begun ??= before => { KyrOracle.before = before; }; }
+  }
+  private static before?: World;
   // Begun beside a tiny world, where KYR_ORACLE names a file; outside the reference's semantics, said so and not
   // begun.
   static begin(text: string, world: World): KyrOracle | undefined {
@@ -46,7 +53,9 @@ export class KyrOracle {
       verdict(this.reason((e as Error).message), parsed.id); return;
     }
     const module = this.withMembers(walked, world);
-    const oracle = new KyrOracle({ out, spec, n }, module, KyrInterpreter.start(module, this.state(module, world)));
+    // Begun in the world the host began in, before its rules (CampaignAssembly.begin): the reference fires them itself.
+    const begun = this.before ?? world;
+    const oracle = new KyrOracle({ out, spec, n }, module, KyrInterpreter.start(module, this.state(module, begun)));
     oracle.compare(world, 'the start');
     return oracle;
   }

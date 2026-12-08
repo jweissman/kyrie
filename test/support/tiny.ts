@@ -55,6 +55,7 @@ export class Tiny {
   private static async started(kyr: string, options: Parameters<typeof SingleModule.source>[1] & { seed?: string;
     earned?: boolean }): Promise<Tiny> {
     // What its start alone cost (CostScope), never what other work in the process did meanwhile.
+    KyrOracle.ready();
     const { value: session, costs } = await CostScope.of(() => {
       const { source, campaign } = SingleModule.source(kyr, options);
       return PlaySession.start(campaign, options.seed ?? 'tiny', source);
