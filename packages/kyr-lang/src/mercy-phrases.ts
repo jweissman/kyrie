@@ -2,6 +2,7 @@ import * as ohm from 'ohm-js';
 import mercy from './Mercy.recipe.json';
 import { Grammars } from './grammars';
 import { ModuleParser } from './module-parser';
+import { TextHash } from './text-hash';
 
 // Mercy's phrases (OR-5630; doc/design/direction-2026-12-01-authoring.md): the scene script's acts. A phrase is a macro
 // of statements called by the words an author writes in parentheses (`(+5 gold)`, `(Sonya liked that)`): each of its
@@ -45,6 +46,9 @@ export class MercyPhrases {
   static library(text: string, file: string): MercyPhrases { return new MercyPhrases(text, file); }
   private read?: Phrase[];
   private constructor(private readonly text: string, private readonly file: string) {}
+  // What its phrases are, by their words' hash: what a lowering read through them is kept by (KeptLowerings).
+  get key(): string { return this.hashed ??= TextHash.of(this.text); }
+  private hashed?: string;
   phrases(): Phrase[] {
     if (this.read) { return this.read; }
     const { grammar, semantics } = MercyPhrases.mercy, match = grammar.match(this.text, 'PhraseText');

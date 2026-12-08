@@ -2230,6 +2230,7 @@
     "test/small/arcana-faces.test.ts": 306,
     "test/small/armed-once.test.ts": 1383,
     "test/small/arrival-attention.test.ts": 3239,
-    "test/small/asked-once.test.ts": 1298
+    "test/small/asked-once.test.ts": 1298,
+    "test/small/scene-lowerings-kept.test.ts": 463
   }
 }
