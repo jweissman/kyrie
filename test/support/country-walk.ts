@@ -14,7 +14,8 @@ import { SnapshotWalk } from './snapshot-walk';
 
 export class CountryWalk {
   static async walked(lines: number, dir?: string, as = GoldenWalk.as)
-    : Promise<{ composed: number; installs: number; kits: number; said: string[] }> {
+    : Promise<{ composed: number; installs: number; kits: number; drawn: number;
+      said: string[] }> {
     const countries = dir ? new CountryCache(StartSnapshotFiles.open(process.cwd(), dir)) : undefined;
     PlayTool.countries = countries;
     const mark = Costs.mark(), o = PlayTool.parse(GoldenWalk.args(as)), { journey } = await PlayTool.start(o);
@@ -24,8 +25,9 @@ export class CountryWalk {
     for (const line of GoldenWalk.lines().slice(0, lines)) {
       said.push(`${line} -> ${JSON.stringify(await AsMeant.ask(r, line))} @ ${Digest.of(journey.session.campaign)}`);
     }
-    // kits: how many times kits were placed (Composition.expand: RegionHeld's, the campaign's).
-    return { composed: Math.round(c.campaign?.ms ?? 0), installs: c.install?.n ?? 0, kits: c.kits?.n ?? 0, said };
+    // kits: how many times kits were placed (Composition.expand: RegionHeld's, the campaign's); drawn, the country.
+    return { composed: Math.round(c.campaign?.ms ?? 0), installs: c.install?.n ?? 0, kits: c.kits?.n ?? 0,
+      drawn: c.drawing?.n ?? 0, said };
   }
 }
 if (import.meta.main) {
