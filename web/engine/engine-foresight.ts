@@ -5,6 +5,8 @@ import type { Request, Setting } from '../../src/creation/protocol';
 import { FreshSeeds } from '../../src/world/fresh-seeds';
 import { FirstChoice } from '../../src/creation/first-choice';
 import { EngineAhead } from './engine-ahead';
+import { Origins } from '../../src/world/origins';
+import { StockOpenings } from '../../src/world/stock-openings';
 
 // The country a new game will begin in, drawn before it is asked for (the owner, 19 November, OR-121: "the default
 // world and a starting character prepared or restored before the title appears; the title immediate"). The page names
@@ -25,16 +27,19 @@ export class EngineForesight {
   asked(request: Extract<Request, { kind: 'world' | 'ahead' | 'seed' }>): Promise<Setting | string> | null {
     if (request.kind === 'seed') { return this.fresh(request.people); }
     if (request.kind === 'ahead') { this.ahead(request.seed); return null; }
-    return this.drawn(request.seed, request.terrain);
+    return this.drawn(request.seed, request.terrain, request.opening);
   }
   // A country drawn for a life to be made for, and its texts read while the player reads the first page: the one drawn
   // ahead for the same seed, where there is one, its start made ready kept for Set out now until a choice is made (a
   // life made otherwise gives it up at its first choice: EngineStarts.readying). A country asked for again before an
   // earlier asking has been drawn begins no life: the later one is made.
-  async drawn(seed: string, terrain?: string): Promise<Setting> {
+  // opening: the stock opening the life will begin in (see Origins.told): the country is the same drawn either way.
+  async drawn(seed: string, terrain?: string, opening?: string): Promise<Setting> {
     const kept = this.drawing?.seed === seed && this.drawing.terrain === terrain ? this.drawing : undefined;
     if (!kept) { this.starts.drop(); }
-    const drawing = kept ?? this.draw(seed, terrain), setting = await drawing.setting;
+    const drawing = kept ?? this.draw(seed, terrain), drawn = await drawing.setting;
+    const told = drawn.origins && Origins.told(drawn.origins, StockOpenings.chosen(seed, opening));
+    const setting = told ? { ...drawn, origins: told } : drawn;
     if (this.drawing !== drawing) { return setting; }
     this.made.begun(setting, EngineForesight.at(seed, terrain));
     if (!drawing.foreseen) { this.starts.readying(this.made.starting(), 'read'); }

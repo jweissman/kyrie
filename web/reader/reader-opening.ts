@@ -43,7 +43,7 @@ export class ReaderOpening {
     try {
       const setting = campaign === 'world'
         ? await app.engine.request<Setting>({ kind: 'world', seed: seed ?? choice?.seed ?? 'thorn',
-          ...app.props.query.get('terrain') ? { terrain: app.props.query.get('terrain')! } : {} })
+          ...app.props.query.get('terrain') ? { terrain: app.props.query.get('terrain')! } : {}, ...this.stock() })
         : await app.engine.request<Setting>({ kind: 'setting', campaign });
       // The first reason for having come is chosen to begin with, and what it makes you with it; and in a drawn
       // country, the rest of a protagonist as it stands until changed (see CreationDefaults).
@@ -383,7 +383,7 @@ export class ReaderOpening {
     const app = this.app;
     app.setState({ phase: 'loading', stage: 'Setting out', error: '', leaving: true, approach: undefined });
     try {
-      const setting = await app.engine.request<Setting>({ kind: 'world', seed });
+      const setting = await app.engine.request<Setting>({ kind: 'world', seed, ...this.stock() });
       const creation = await app.engine.request<CreationState>({ kind: 'creation' });
       app.setState({ campaign: 'world', seed, setting, party: [creation.member], editing: -1, origin: creation.origin,
         named: false, creation });
