@@ -1,3 +1,4 @@
+import { Membership } from '../src/campaign/membership';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -36,6 +37,7 @@ import { EngagedRows } from '../test/support/engaged-rows';
 //   as the page renders it, every page of it: leaving drawn on each, nothing drawn not theirs, every topic within reach
 //   (TalkTruth, OR-212). And no row of the place's question, on any page, does nothing when taken; an occasion's moves
 //   are the four (EngagedRows, OR-6160); and a way out taken while engaged leaves the occasion, landing where it said.
+// - company: the company never over its limit, the one who plays and three companions, at any step (OR-8095).
 //   bun scripts/continuity-census.ts [out.json]
 // lines: the walk's own lines; none, and the walk follows the page's lead (the gold) as HonestPlayer plays it.
 // world: the world walked, where it is not the golden walks' (GoldenWalk.args).
@@ -150,9 +152,15 @@ export class ContinuityCensus {
       held = screen;
       breaches.push(...this.talks(s, asked, { walk: w.name, turn }));
       breaches.push(...this.undertaking(before, after, { walk: w.name, turn }));
+      breaches.push(...this.company(s, { walk: w.name, turn }));
       before = after;
     }
     return { breaches, turns: played, engaged };
+  }
+  // The company never over its limit, the one who plays and three companions, at any step (OR-8095).
+  static company(s: PlaySession, where: { walk: string; turn: number }): Breach[] {
+    const n = s.campaign.readout.partyIds.length;
+    return n > Membership.most ? [{ ...where, invariant: 'company', what: `a company of ${n}` }] : [];
   }
   // The followed aim done (gone from those held), others still held, and none followed now.
   static undertaking(before: { followed?: string }, after: { followed?: string; held: string[] },
@@ -207,7 +215,8 @@ export class ContinuityCensus {
       const { breaches, turns, engaged } = await this.walk(w);
       all.push(...breaches);
       console.log(`${w.name}: ${turns} turns, ${engaged} engaged; opportunity ${this.count(breaches, 'opportunity')}, `
-        + `undertaking ${this.count(breaches, 'undertaking')}, focus ${this.count(breaches, 'focus')}`);
+        + `undertaking ${this.count(breaches, 'undertaking')}, focus ${this.count(breaches, 'focus')}, `
+        + `company ${this.count(breaches, 'company')}`);
     }
     for (const b of all) { console.log(`  ${b.walk} t${b.turn} ${b.invariant}: ${b.what}`); }
     if (args[0]) { writeFileSync(args[0], JSON.stringify(all, null, 1)); }

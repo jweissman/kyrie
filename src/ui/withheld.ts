@@ -25,7 +25,7 @@ export class Withheld {
     ...RefusalReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
       wanting: RefusalReading.why(campaign, r) })),
     ...FullReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
-      wanting: FullReading.why }))];
+      wanting: FullReading.said(campaign) }))];
   }
   // "Can use it now", not "has": a bard senseless after a fight had been said not to have persuasion (round 8, N).
   static wanting(w: Wanting): string {

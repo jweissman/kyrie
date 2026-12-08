@@ -18,4 +18,10 @@ export class FullReading {
     return PlayerView.offer(campaign, Membership.crowded(campaign));
   }
   static readonly why = 'The company is full: you and three companions. Someone must stay behind first.';
+  // Why this one cannot be taken: the company full, or with room for fewer than would join it (OR-8095).
+  static said(campaign: Campaign): string {
+    const room = Math.max(0, Membership.most - campaign.readout.partyIds.length);
+    return room === 0 ? this.why : `The company has room for ${room === 1 ? 'one more' : `${room} more`}: you and three`
+      + ' companions at most. Someone must stay behind first.';
+  }
 }

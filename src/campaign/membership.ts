@@ -99,16 +99,44 @@ export class Membership {
     const call = ModuleWriter.call('companyFull', company), full = current.partyIds.length >= Membership.most;
     return full === world.test(call) ? world : world.apply([{ kind: full ? 'assert' : 'retract', call }]);
   }
+  // What joins someone the company has no room for (OR-8095, the owner, 9 December: "I don't feel like the party limit
+  // is strictly enforced"): a band of two asked to join a company of three had made it five, companyFull being only
+  // whether one more may come. Each command that joins a group is offered only where all of it fits; one that does not
+  // is drawn and says so (crowded), never taken.
+  static fits(o: Pick<Operator, 'resolve'>, current: Pick<Current, 'partyIds' | 'inhabitants'>): boolean {
+    if (o.resolve?.name !== 'enlist') { return true; }
+    const joining = Math.max(1, current.inhabitants[o.resolve.args[0]!]?.length ?? 1);
+    return current.partyIds.length + joining <= Membership.most;
+  }
+  // What the grounding gives, less what joins more than the company has room for (a single command, none where it does
+  // not fit). The same offer where nothing is left out, so that what keeps an offer by its identity still does.
+  static fitted<T>(got: T, current: Pick<Current, 'partyIds' | 'inhabitants'>): T | undefined {
+    if (Array.isArray(got)) {
+      const ops = got as readonly Operator[];
+      return (ops.every(o => this.fits(o, current)) ? ops : ops.filter(o => this.fits(o, current))) as T;
+    }
+    return got && typeof got === 'object' && 'resolve' in got && !this.fits(got as unknown as Operator, current)
+      ? undefined : got;
+  }
   // What would open for the company were it not full: the commands that join someone to it, grounded once in a world
-  // where it has room, that are not offered here (read as a refused service is: FullReading).
+  // where it has room, that are not offered here (read as a refused service is: FullReading); and, full or not, those
+  // that would join more than it has room for (unfit).
   static crowded(at: { world: World; playerActor?: string; module: Module; offered(): readonly Operator[];
+    readout: Pick<Current, 'partyIds' | 'inhabitants'>;
     operators: { applicable(w: World, actor: string, schemas: Set<string>): Operator[] } }): Operator[] {
     const { world, playerActor: actor } = at, full = actor && ModuleWriter.call('companyFull', actor);
-    if (!actor || !full || !world.module.relations.some(r => r.name === 'companyFull') || !world.test(full)) { return []; }
+    if (!actor || !full || !world.module.relations.some(r => r.name === 'companyFull') || !world.test(full)) {
+      return actor ? this.unfit(at, actor) : [];
+    }
     const joining = new Set(at.module.actions.filter(a => a.resolve?.name === 'enlist').map(a => a.id));
     const legal = new Set(at.offered().map(a => a.id));
     return at.operators.applicable(world.apply([{ kind: 'retract', call: full }]), actor, joining)
       .filter(op => !legal.has(op.id));
+  }
+  // Not full, those that would join more than it has room for: grounded here, and left out of the offer (fits).
+  private static unfit(at: Parameters<typeof Membership.crowded>[0], actor: string): Operator[] {
+    const joining = new Set(at.module.actions.filter(a => a.resolve?.name === 'enlist').map(a => a.id));
+    return at.operators.applicable(at.world, actor, joining).filter(op => !this.fits(op, at.readout));
   }
   // What each who leaves had put by when they joined is theirs again.
   private static repay(current: Current, bodies: string[], creatures?: CreatureStore) {

@@ -260,3 +260,17 @@ Feature: Companions and hirelings
       larger organisation), who over time may become generals | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  Scenario: offers none of the four ways to a company begun full, and draws each as refused, with a word
+    Spec: test/small/company-limit-held.test.ts
+    In: the company's limit, held whichever way someone joins
+    Test: offers none of the four ways to a company begun full, and draws each as refused, with a word
+    Sources: OR-8095 (the owner, 9 December: "I don't feel like the party limit is strictly enforced"); the limit the
+      owner's of 5 December (the one who plays and three companions); held over the continuity census's walks at every
+      step (scripts/continuity-census.ts, its company invariant)
+
+  Scenario: offers none that would join more than there is room for, and each that fits
+    Spec: test/small/company-limit-held.test.ts
+    In: the company's limit, held whichever way someone joins
+    Test: offers none that would join more than there is room for, and each that fits
+    Sources: OR-8095 (a band of two asked to join a company of three had made it five)
