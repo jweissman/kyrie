@@ -19,8 +19,11 @@ export class ToldConsequences {
     const folded = gathered.length > 1 ? gathered : [];
     if (!left.length && !folded.length) { return undefined; }
     const solo = campaign.readout.partyIds.length === 1, verb = event.act?.declaration === 'take_pile' ? 'gather' : 'take';
-    const parts = [...this.owned(campaign, folded, [verb, `${verb}s`], solo),
-      ...this.owned(campaign, left.filter(c => c.kind === 'gained'), ['now carry', 'now carries'], solo),
+    // What came at once is told together, whichever way it came (a resolution's gain, or the act's own write), each
+    // thing once, counted by its name and whose it is: "Ilse takes a lantern and two flasks of lamp oil".
+    const came = left.filter(c => c.kind === 'gained');
+    const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
+      : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, left.filter(c => c.kind === 'lost'), ['no longer carry', 'no longer carries'], solo),
       ...this.held(left), ...this.people(left), ...this.ways(left)];
     const text = parts.join('; ');

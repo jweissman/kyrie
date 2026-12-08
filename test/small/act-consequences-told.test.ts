@@ -16,6 +16,10 @@ const yard = `
   Topic wage with ama "Ask Ama for your wage" when true once {
     Says "'Here,' says Ama.". On discuss { Increase quantity(actor, gold) by 14. }
   }
+  Topic paid with ama "Tell Ama the rats are dead" when true once {
+    Says "'Ten coin,' says Ama, 'and a light for the drain.'".
+    On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. }
+  }
   Topic gift with ama "Ask Ama what she found" when true once {
     Says "'Have it,' says Ama.". On discuss { Give bone_comb to actor. }
   }
@@ -63,6 +67,13 @@ describe('what an act did, told (OR-8131)', () => {
     await t.perform(t.campaign.offered().find(o => o.id.includes('unbar'))!.id);
     expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'opened', way: 't__gate', name: 'the lych-gate' }]);
     expect(lines(t)).toContain('The lych-gate is open to you now.');
+  });
+  // The mage walk's turn 51 (the rats' job paid): what came at once told together, each thing once and counted, coin
+  // after; neither a flask told twice nor two told as one.
+  it('tells what came at once together, counted: a lantern, two flasks, and the coin', async () => {
+    const t = await ask(await Tiny.start(yard, { horizon: ['belongings'] }), 'paid');
+    expect(lines(t)).toEqual(['‘Ten coin,’ says Ama, ‘and a light for the drain.’',
+      'You take a lantern and two flasks of lamp oil; you gain 10 coin.']);
   });
 });
 
