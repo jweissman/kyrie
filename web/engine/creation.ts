@@ -15,6 +15,7 @@ import { ModuleBundle, type CampaignManifest } from '../../src/campaign/module-b
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
 import { Origins } from '../../src/world/origins';
+import { StockOpenings } from '../../src/world/stock-openings';
 import type { Catalog, CompanyView, Member, Setting } from '../../src/creation/protocol';
 import { CreationPerks } from '../../src/creation/creation-perks';
 import { Standings } from '../../src/world/standings';
@@ -247,7 +248,8 @@ export class Creation {
     await ParsePack.ready();
     const { region, placements } = await WorldDrawings.of(seed, source, terrain ? { region: { terrain } } : {});
     const title = region.name;
-    const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
+    const origins = Origins.told(Origins.choices(await Origins.load(source), region, placements, Content.vocabulary()),
+      StockOpenings.chosen(seed));
     const held = StoryPeople.country(region), names = ProtagonistNames.drawn(region, seed, held);
     const offers = ReferenceSettlement.offers(region) as Setting['offers'];
     return { title, generated: true, origins, terrain: region.terrain, names, held, offers,
