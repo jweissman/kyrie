@@ -78,11 +78,17 @@ export class QuantityStaging {
   private static rations(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'rations'] });
   }
-  // How many of a kind the company carries; whether the purse holds its price where it is sold in the town.
+  // How many of a kind the company carries, whoever of it carries them (OR-8016: a companion's torches, bought into
+  // their pack, were not counted, and a company that wanted two bought eight); whether the purse holds its price where
+  // it is sold in the town.
   private static count(s: PlaySession, kind: string): number {
     const w = s.campaign.world;
-    return w.related('ownedItem').filter(r => (/region__member_party|region__party/.test(r.args[1]!) || r.args[1] === 'party')
-      && w.one('itemKind', r.args[0]!) === kind).length;
+    return w.related('ownedItem').filter(r => this.ours(s, r.args[1]!) && w.one('itemKind', r.args[0]!) === kind).length;
+  }
+  // Whether a holder is the company or one of it (the rules' carries: memberOf).
+  static ours(s: PlaySession, holder: string): boolean {
+    return holder === 'party' || /^region__party/.test(holder)
+      || s.campaign.world.test({ kind: 'call', name: 'memberOf', args: [holder, 'party'] });
   }
   private static affords(s: PlaySession, kind: string): boolean {
     const w = s.campaign.world, gold = w.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });

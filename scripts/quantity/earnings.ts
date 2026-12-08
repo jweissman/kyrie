@@ -1,5 +1,6 @@
 import { QuantityExpeditions } from './expeditions';
 import type { Reading } from './measures';
+import { TownReturn } from '../../src/world/town-return';
 
 // The purse over a life's first expeditions (OR-7354; the owner's play of 3 December: "nothing was giving me gold
 // anywhere", and the gold probe's coin falling over the first seventy acts of most lives). Each life the page begins
@@ -37,8 +38,16 @@ export class QuantityEarnings {
       QuantityExpeditions.as = `human/${calling}/Wenna`;
       QuantityExpeditions.origin = origin;
       const trips = await QuantityExpeditions.run(this.trips, { grammar: true }, seed), l = QuantityExpeditions.ladder!;
-      return { seed, origin, calling, start: l.start, coin: l.coin, wares: l.wares, fell: trips.some(t => t.fell) };
+      return { seed, origin, calling, start: l.start, coin: l.coin, wares: this.wares(l.wares),
+        fell: trips.some(t => t.fell) };
     } finally { Object.assign(QuantityExpeditions, was); }
+  }
+  // What a purse can buy in the first town: its wares, and the Company's old hand, taken on for her fee
+  // (TownReturn.fee: the thing worth saving for, OR-5443, which the ladder already reads as kept once she is paid). The
+  // second return's question names "a hand" beside a light, armour and a draught; read without her, a purse grown from
+  // 128 to 205 had bought nothing the first could not, though the policy takes her on with it.
+  static wares(wares: [string, number][]): [string, number][] {
+    return [...wares, ['the old hand', TownReturn.fee] as [string, number]].sort((a, b) => a[1] - b[1]);
   }
   static name(e: Earned): string { return `${e.seed} ${e.calling === 'warrior' ? e.origin : e.calling}`; }
   // The wares a purse can buy.
