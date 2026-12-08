@@ -26,7 +26,10 @@ export class LoadingPage {
       return <PageFrame.View kind="opening" body="prologue-body" className="prologue-page page-beat loading"
         attrs={{ 'data-mode': 'loading', 'data-beat': '0', 'aria-busy': 'true', 'aria-label': 'The opening' }}
         header={<p className="kicker chapter kind-opening" data-id="chapter">{Typography.curl(opening.title)}</p>}
-        narrative={<p className="beat" data-id="beat" aria-live="polite">{Typography.curl(opening.beats[0]!)}</p>}
+        narrative={opening.dark
+          ? <div className="beats" data-id="beat" aria-live="polite">{opening.beats.map((b, i) =>
+            <p key={i} className="beat">{Typography.curl(b)}</p>)}</div>
+          : <p className="beat" data-id="beat" aria-live="polite">{Typography.curl(opening.beats[0]!)}</p>}
         menu={<LoadingPage.Waiting page={page} />} />;
     }
     return (
@@ -53,11 +56,12 @@ export class LoadingPage {
   private static nothing(): void { /* a row waiting does nothing */ }
   // The opening shown while setting out: the life's origin's, as the country gives it (Setting.origins), where the
   // page tells openings apart (ReaderOpening.apart) and the painting is up (ReaderOpening.rising).
-  static opening(app: ReaderApp): { title: string; beats: string[] } | undefined {
+  // A stock opening's own first lines (dark: OR-8078) are told over the dark, every one of them, no painting up.
+  static opening(app: ReaderApp): { title: string; beats: string[]; dark?: true } | undefined {
     const s = app.state;
-    if (s.phase !== 'loading' || !s.leaving || !s.approach || !app.opening.apart()) { return undefined; }
+    if (s.phase !== 'loading' || !s.leaving || !app.opening.apart()) { return undefined; }
     const opening = s.setting?.origins?.find(o => o.id === app.opening.origin())?.opening;
-    return opening?.beats.length ? opening : undefined;
+    return opening?.beats.length && (opening.dark || s.approach) ? opening : undefined;
   }
   // What the engine is doing while the company sets out, step by step as it reports each beginning (M19-49): no
   // share of the whole is guessed at.

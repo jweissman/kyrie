@@ -523,13 +523,21 @@ Feature: Openings
 
   @OR-8078 @P2 @requirement
   Scenario: The wait while the world is drawn filled by the opening's own first lines
+    Spec: test/small/stock-opening-told.test.ts
+    In: a stock opening's own first lines, told while the world is drawn
+    Test: are the oubliette's voices through the grate, over the dark, in every reason for coming's place
     Wanted: A cold set-out into a stock opening waits about 14 s in the browser on the plain setting-out page (embers and
       its steps, no story) since flash-1214 withheld the origin's told pages, which an oubliette life never lives
       (OR-8021). Decided (the lead): the stock opening's own first lines (the voices through the grate, as data/openings
       says them) told over the dark while the world is drawn, engine-owned, then the first scene in the dark with no
       cut; never another scene's painting. The wait itself is OR-7774/OR-7850's | the flash builder (flash-1214),
       9 December
-    Status: open (9 Dec)
+    Status: closed (9 Dec, wait-1214): an opening names the lines it tells over the dark (opening.json's told: the
+      oubliette's dark_morrow, dark_aled, dark_noon), read from its own source (StockOpenings.told); the country gives
+      them in every reason for coming's place, under the opening's title, dark (EngineForesight.drawn, Origins.told);
+      the setting-out page draws them over the dark with no painting raised (LoadingPage.opening), and the first scene
+      goes on from the same words in the dark. test/first-scene-plates holds the way from Set out now: no plate, only
+      the mill at the ford told; contact sheets at 1280 and 390 looked at
     When: M22-beta, Game
 
   Scenario: paints nothing but the first scene, the oubliette in the dark, and tells no opening the life is not in

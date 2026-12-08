@@ -300,7 +300,8 @@ export class ReaderOpening {
   private async rising(now: { setting?: Setting; origin?: string; seed: string } = this.app.state) {
     const origin = now === this.app.state ? this.origin() : now.origin;
     const told = now.setting?.origins?.find(o => o.id === origin)?.opening;
-    if (!told || !this.apart()) { return; }
+    // Over the dark where the life begins in it (a stock opening's own lines, OR-8078): no painting raised.
+    if (!told || told.dark || !this.apart()) { return; }
     const plate = Scenery.country(now.setting?.terrain, now.seed);
     if (!plate) { return; }
     await Shell.had(plate);

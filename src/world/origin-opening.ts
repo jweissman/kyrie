@@ -5,7 +5,9 @@ import { ModuleParser, type VocabularyContext } from 'kyr-lang';
 // the country binds it to. The same beats the opening's pages tell once the world is made (Prologue.of), so that the
 // page shown while the world is made becomes the first page of the story without a cut. Nothing that needs the world
 // (who is met on the road, what the aim is) is said here.
-export interface OriginOpening { title: string; beats: string[] }
+// dark: told over the dark, no painting behind it (a stock opening's own first lines, the life in its unlit first
+// room: StockOpenings.told, OR-8078).
+export interface OriginOpening { title: string; beats: string[]; dark?: true }
 export class OriginOpenings {
   static readonly arrival = 'arrival';
   static of(source: string, title: string, vocabulary: VocabularyContext): OriginOpening | undefined {

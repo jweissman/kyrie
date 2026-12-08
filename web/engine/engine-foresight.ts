@@ -7,6 +7,7 @@ import { FirstChoice } from '../../src/creation/first-choice';
 import { EngineAhead } from './engine-ahead';
 import { Origins } from '../../src/world/origins';
 import { StockOpenings } from '../../src/world/stock-openings';
+import { Scenarios } from '../scenarios';
 
 // The country a new game will begin in, drawn before it is asked for (the owner, 19 November, OR-121: "the default
 // world and a starting character prepared or restored before the title appears; the title immediate"). The page names
@@ -38,7 +39,10 @@ export class EngineForesight {
     const kept = this.drawing?.seed === seed && this.drawing.terrain === terrain ? this.drawing : undefined;
     if (!kept) { this.starts.drop(); }
     const drawing = kept ?? this.draw(seed, terrain), drawn = await drawing.setting;
-    const told = drawn.origins && Origins.told(drawn.origins, StockOpenings.chosen(seed, opening));
+    const stock = StockOpenings.chosen(seed, opening);
+    // In their place, the stock opening's own first lines, told over the dark while the world is drawn (OR-8078).
+    const own = stock ? StockOpenings.told(await StockOpenings.load(Scenarios.source(), stock)) : undefined;
+    const told = drawn.origins && Origins.told(drawn.origins, stock, own);
     const setting = told ? { ...drawn, origins: told } : drawn;
     if (this.drawing !== drawing) { return setting; }
     this.made.begun(setting, EngineForesight.at(seed, terrain));
