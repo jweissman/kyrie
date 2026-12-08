@@ -1,6 +1,7 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { QuantityHoldings } from './holdings';
+import { QuantityWorn } from './worn';
 
 // The five expeditions' company made ready to go down (OR-1920): what it buys in the town, what it keeps, and the
 // stair below the woods, the secure way in (data/generation/town/below.kyrt), made ready to go on from as a player
@@ -30,6 +31,8 @@ export class QuantityStaging {
     ['region__s1_shop', 'oil_firebomb', 1]];
   static async buy(s: PlaySession, d: Stager): Promise<void> {
     await this.enlist(s, d);
+    // And once she is taken on, the town's wonder worn, when the purse holds it (QuantityWorn).
+    await QuantityWorn.buy(s, d, { hired: (this.invested.get(s) ?? 0) > 0, invested: this.invested });
     for (const [room, kind, want] of this.buys) {
       // The world as it stands after each purchase (a world captured once had never seen the first bought).
       if (this.count(s, kind) >= want || !this.affords(s, kind)) { continue; }
