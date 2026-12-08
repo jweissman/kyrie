@@ -25,7 +25,8 @@ export class RaisedActs {
     }
     if ((m = new RegExp(String.raw`^Decrease quantity\(${w}, gold\) by (\d+)$`).exec(s))) {
       const need = `quantity(${w}, gold) >= ${m[1]}`;
-      return required.includes(need) ? { act: `(-${m[1]} gold)`, need } : undefined;
+      // "pay N gold", the reading pay alone has: "-1 gold" reads as one gold spent (-1 of a kind) too.
+      return required.includes(need) ? { act: `(pay ${m[1]} gold)`, need } : undefined;
     }
     if ((m = new RegExp(String.raw`^Spend (\w+) from ${w}$`).exec(s))) {
       const need = `holding(${w}, ${m[1]})`;
