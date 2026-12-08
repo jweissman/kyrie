@@ -32,7 +32,9 @@ export class PlayTranscript {
     // Each line as it was made (what it gained goes with it: Narration.gain), the same words once.
     const lines: Tidied[] = [...[...ambush, ...first, ...voiced].map(PlayTranscript.as),
       ...f.immediate.map(l => ({ ...l, text: l.text.replace(/^You witness: /, '') }))
-        .filter(l => !/^[^:]+: set down /.test(l.text)), ...last.map(PlayTranscript.as),
+        .filter(l => !/^[^:]+: set down /.test(l.text)),
+      // The fight's end as told, with who of the company it left down (LineMoments: down; OR-5203).
+      ...last.map(text => ({ text, concluded: true as const, ...f.downed ? { down: f.downed } : {} })),
       ...(c.moved ? [] : f.observations).map(PlayTranscript.as), ...f.events.map(PlayTranscript.as)];
     const told = Narration.tidy(lines.filter((l, i) => l.text && lines.findIndex(o => o.text === l.text) === i),
       fight ? event.combat.filter(e => e.type === 'action').length : 0);

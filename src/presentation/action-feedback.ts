@@ -30,8 +30,9 @@ export interface ActionFeedback {
   observations: string[]; available: string[]; unavailable: string[]; events: string[];
   // Of the events, what came with the purse changing (RuleWords.paying): told as a change, never held for room.
   paid?: string[];
-  // Whether the result is how a fight ended, which is told after its blows.
-  ended?: boolean;
+  // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
+  // in it (LineMoments: down).
+  ended?: boolean; downed?: string[];
   // Of the immediate, what lasting conditions ran out while it was done (a torch guttering out in the middle of a
   // search): told as what happened, not as a blow of a fight it fell beside (round 7: "the torch died silently").
   lapsed?: string[];
@@ -346,6 +347,12 @@ export class ActionFeedbackView {
       .map(e => CombatPresenter.format(e, names)).filter(Boolean);
     return lapsed.length ? { lapsed } : {};
   }
+  // Who in the company a fight left down, by name.
+  static downed(event: CampaignEvent, before: PlayerSnapshot, after: PlayerSnapshot): { downed?: string[] } {
+    if (!event.combat.some(e => e.type === 'end')) { return {}; }
+    const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
+    return fallen.length ? { downed: fallen.map(p => p.name) } : {};
+  }
   // How a fight ended, and who in the company fell in it.
   private static ended(event: CampaignEvent, before: PlayerSnapshot, after: PlayerSnapshot): string | undefined {
     const ended = event.combat.find(e => e.type === 'end');
@@ -447,8 +454,8 @@ export class ActionFeedbackView {
         && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}` }))],
       ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
-      ...!response && battleResult ? { ended: true } : {}, ...aims.length ? { aims } : {},
-      ...offered.length ? { offered, offeredIds } : {},
+      ...!response && battleResult ? { ended: true, ...this.downed(event, before, after) } : {},
+      ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).
       events: RuleWords.said(event).map(p => p.text), ...this.paid(campaign, event),

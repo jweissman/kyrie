@@ -55,15 +55,13 @@ export class Narration {
     // How the fight ended is said once, by the fight; who is down after it is still said.
     const end = clean.find(l => l.concluded)?.text;
     if (end) {
-      clean = clean.map(l => l.text !== end && l.text.startsWith(end) ? this.other(l.text.slice(end.length).trim()) : l)
-        .filter(l => l.text);
+      clean = clean.map(l => l.text !== end && l.text.startsWith(end)
+        ? this.other(l.text.slice(end.length).trim(), l.down ? { down: l.down } : {}) : l).filter(l => l.text);
     }
-    // "Wenna is down" after "Wenna falls" says it twice.
-    const texts = clean.map(l => l.text);
-    clean = clean.filter(l => {
-      const down = /^(.+) (?:is|are) down\.$/.exec(l.text)?.[1]?.split(/, | and /);
-      return !down || !down.every(n => texts.includes(`${n} falls.`));
-    });
+    // "Wenna is down" after "Wenna falls" says it twice: who fell, by the fall's event (fell), and who is down after
+    // the fight, by the company's state (down), never by the words of either.
+    const fell = new Set(clean.flatMap(l => l.fell ? [l.fell] : []));
+    clean = clean.filter(l => l.concluded || !l.down?.length || !l.down.every(n => fell.has(n)));
     clean = this.shared(clean);
     // "Elen takes the silver from the chest." or "Nera hands Torch to Elen." says it already: "Elen gains 1 Torch." (or
     // "Elen takes the silver.") adds nothing.
