@@ -558,5 +558,5 @@ Feature: Fights that cost
       spell two, for its concentration); the page's head coherent (OR-8024). Measured against the reference loop's
       fights and proved on the yard first | the owner's play, 8 December: "Combat is still really underwhelming … it
       needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md)
-    Status: open (8 Dec)
+    Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-combat.md); its direction-level choices are the owner's
     When: M22-beta, Game

@@ -358,7 +358,7 @@ Feature: Openings
       rest of the opening reads. Design first (a page in doc/design/teleplays/oubliette.md's line), then built | the
       owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot here? … Cause and effect
       is the heart of narrative … dangerous situations should have one or more reasons to exist" (asks/2026-12-08-play-notes.md)
-    Status: open (8 Dec)
+    Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-openings.md); its direction-level choices are the owner's
     When: M22-beta, Game
 
   @OR-8023 @P1 @direction
@@ -369,5 +369,5 @@ Feature: Openings
       copies of it; the contested openings' knots (owner-contested-1206) a source | the owner's play, 8 December:
       "it's already very dull doing this more than once; we need several different possible starts"
       (asks/2026-12-08-play-notes.md)
-    Status: open (8 Dec)
+    Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-openings.md); its direction-level choices are the owner's
     When: M22-beta, Game
