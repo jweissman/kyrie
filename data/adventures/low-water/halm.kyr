@@ -4,25 +4,9 @@ Module lowwater "Low Water" {
     Says "'My old pupil has calculated the rightful succession,' Halm says. 'No mistakes. Except the people left out.' He finds the sleeve of his good coat and puts his arm into its lining. 'I taught her to call that precision.' He stands with both arms trapped. 'You may laugh. Then help me out of this. I must explain the other mistake myself, in Dun Rì.'".
     On discuss { Assert knows(actor, seat_witness). }
   }
-  Description "Teodor Halm, Fellow of the Collegium of Lesser Instruments, who would give the lake for the Reckoner under it.".
-
-  Person halm "Teodor Halm" at dig {
-    Greets "Teodor Halm looks up from whatever he is holding with the face of a man interrupted in the middle of falling in love.".
-    Role "Fellow of the Collegium of Lesser Instruments". Ancestry human. Calling mage. Level 3. Peaceable. Pronouns he. Manner cheerful.
-    Buys weight_stone for 2 coin.
-    Buys keeper_mask for 25 coin.
-    Buys bell_teeth for 12 coin.
-  }
   // The Collegium pays its Fellows badly and its finds well.
   Initially Set quantity(halm, gold) to 120.
-  Rule halm_to_inn when hour(clock) == 20 and at(halm, dig) { Retract at(halm, dig). Assert at(halm, taproom). }
-  Rule halm_to_dig when hour(clock) == 8 and at(halm, taproom) and not halmBelow(halm) { Retract at(halm, taproom). If digClosed(dig), Assert at(halm, listening_hall). If not digClosed(dig), Assert at(halm, dig). }
   Relation halmBelow(group).
-  // The Collegium's glossary, which Halm keeps in his satchel and will sell.
-  Thing satchel "Halm's satchel" at taproom {
-    Holds.
-    State strapped closed "A scholar's satchel hangs on a peg by the fire, strapped shut, bulging with books.".
-  }
   Item glossary "the Collegium's glossary of the old script" is old_glossary in satchel.
   Relation soldGlossary(group).
   Action buy_glossary(actor: group, site: place) "Buy the Collegium's glossary of the old script from Halm, thirty coin" {
@@ -39,7 +23,6 @@ Module lowwater "Low Water" {
   Discovery instrument_reports "Halm's Collegium records still-working Mathematical instruments; he can send its diagrams to his former pupil.".
   Discovery mathematical_warning "The Mathematical machines answer bounded questions, not everything. Halm's former pupil Mared is counting royal claims in Dun Rìerdan.".
   Discovery halm_risk "Halm would sacrifice the lake to hear the Reckoner's answer. You can ask him to wait for the Hearing before he goes below.".
-
   Topic halm_hello with halm "Ask the scholar who he is" when true once {
     Says "'— and this, you see, isn't Aenean at all, look at the joins, the Aeneans couldn't cut a joint like that if you held a knife to their great-grandchildren, this is older, this is Mathematical, which means the temple was built on something, over something, the whole Ward is a lid — sorry. Sorry. I do this. Hello.' He wipes a hand on his coat and offers it, still muddy. 'Teodor Halm. Collegium of Lesser Instruments. Lesser because the greater instruments are all broken, ha. That's the Collegium joke. There's only the one.'".
     On discuss { Assert knows(actor, scholar_met). }
@@ -85,21 +68,10 @@ Module lowwater "Low Water" {
   Event halm_teeth near halm when keeps(halm, ?t) and itemKind(?t, bell_teeth) "Halm tips the bronze bell-teeth into his hands one by one and rings each. 'Teeth from a counting wheel,' he says. 'Look at the pitch: each one a voice. Somebody up north was building machines that count in voices too, and somebody else has been prising them out and selling them by the pound.' He sounds personally wounded." then {
     Assert halmHasTeeth(halm). }
   Relation halmHasTeeth(group).
-
   // What Halm does if he is left alone: he reads the keystone himself, goes down, and ends the song.
   Relation halmKnows(group). Relation halmStopped(group). Relation halmPromised(group).
-  Rule halm_reads when watch(clock) >= 480 and not halmKnows(halm) { Assert halmKnows(halm). }
-  Rule halm_told when knows(party, grammar_known) and not halmKnows(halm) and at(halm, ?p) and at(party, ?p) { Assert halmKnows(halm). }
   Query halmCanGo() means breached(dig) or state(deep_gate, lowered) or state(deep_gate, logged).
-  Rule halm_goes when halmKnows(halm) and halmCanGo() and watch(clock) >= 666 and hour(clock) == 23 and not halmBelow(halm) and not halmStopped(halm) and not complete(reckoner) and not broken(reckoner) {
-    Assert halmBelow(halm). Retract at(halm, dig). Retract at(halm, taproom). Retract at(halm, listening_hall). Assert at(halm, column_room). }
-  Rule halm_ends when halmBelow(halm) and at(halm, column_room) and hour(clock) == 2 and not complete(reckoner) and not broken(reckoner) and not halmStopped(halm) and not at(party, column_room) and not doorHeld(reckoner) {
-    Set count(reckoner) to 900. Assert endedBy(reckoner, halm). }
-  Rule halm_foiled when halmBelow(halm) and at(halm, column_room) and hour(clock) == 2 and doorHeld(reckoner) and not halmStopped(halm) and not at(party, column_room)
-    says "In the morning, word: the scholar from the Collegium came up the Ward steps at dawn, wet to the knees, white, and would not speak to anyone." {
-    Assert halmStopped(halm). Assert halmFoiled(halm). Retract at(halm, column_room). Assert at(halm, taproom). Retract halmBelow(halm). }
   Relation halmFoiled(group).
-  Observe halm_below at column_room when at(halm, column_room) and not complete(reckoner) "Teodor Halm is sitting cross-legged on the floor by the listening column with a lamp and a notebook and three weight-stones in a sack beside him. He looks up at you with perfect, guilty joy. 'You came,' he says. 'Good. Somebody should see it.'".
   Topic halm_dont with halm "Ask Halm not to sound the high voice" when at(halm, column_room) and not complete(reckoner) and not halmStopped(halm) once {
     Says "'Why not?' He genuinely wants to know. 'It's nearly done. It's been nearly done for three thousand years. If I sound the end it finishes now, with what it has, instead of drinking the rest of the Mere to get there.' He holds the striker. 'Isn't that kinder? Give me a reason. A real one. I'll listen; I'm not a monster. I'm just the only person in this city who wants to know the answer more than he wants anything else.'".
   }
@@ -111,30 +83,6 @@ Module lowwater "Low Water" {
     Says "Halm opens his mouth to argue and shuts it again. 'The city,' he says. 'Who've sung it orders for three thousand years without knowing. Yes, all right. That's a fair point. That's annoyingly fair.' He puts the striker back on its chain. 'Let them choose. But if they choose to break it, Assessor, I'll stand up at your Hearing and tell them they're vandals, and I'll be right.'".
     On discuss { Assert halmStopped(halm). Assert willTestify(halm). }
   }
-  Topic halm_plan with halm "Ask Halm what he means to do about the high voice" when (halmKnows(halm) or knows(actor, grammar_known)) and not halmStopped(halm) and not complete(reckoner) and not broken(reckoner) and not halmBelow(halm) once {
-    Says "Halm does not pretend not to understand. 'Sound it,' he says. 'The high voice and the bright. The end of the song. I worked it out from the keystone, the same as you did.' He is almost apologetic. 'It'll finish with what it has instead of drinking the rest of the Mere to get there. One breath, six spans, and then it's done and the lake can come back.' He looks at you. 'And I'll be there to hear the answer. I'm not going to pretend that isn't the reason.'".
-    On discuss { Assert knows(actor, halm_risk). }
-  }
-  Topic halm_promise with halm "Tell Halm the city has a right to choose this at the Hearing, and he doesn't" when (halmKnows(halm) or knows(actor, grammar_known) or knows(actor, halm_risk)) and not halmStopped(halm) and not complete(reckoner) and not broken(reckoner) and not halmBelow(halm) once {
-    Says "Halm opens his mouth to argue and shuts it again. 'The city,' he says. 'Who've sung it orders for three thousand years without knowing. Yes, all right. That's a fair point. That's annoyingly fair.' He plants his muddy hands on his knees. 'I'll wait for your Hearing. I give you my word, which the Collegium will tell you is good for most things that aren't instruments. But if they choose to break it, I'll stand up and tell them they're vandals, and I'll be right.'".
-    On discuss { Assert halmStopped(halm). Assert willTestify(halm). }
-  }
-  Rule halm_returns when halmStopped(halm) and at(halm, column_room) and not at(party, column_room) { Retract at(halm, column_room). Assert at(halm, taproom). Retract halmBelow(halm). }
-  Rule halm_did_it when endedBy(reckoner, halm) and complete(reckoner) once
-    says "In the morning, word: the scholar from the Collegium was seen coming up the Ward steps at dawn, wet to the chest, laughing and weeping at once." { Retract at(halm, column_room). Assert at(halm, taproom). Retract halmBelow(halm). }
-  Topic halm_after_end with halm "Ask Halm what he heard" when complete(reckoner) and not broken(reckoner) once {
-    Says "'Everything,' says Halm. 'Everything and a number.' He has not slept and does not look as if he will. 'The whole hymn came up out of the water at once, and then one long last tone that I think was the count, and then the door opened.' He shakes his head. 'I wrote down the tone. It's a number. I'll be fifty years working out what it means and I'll die before I do, and it'll be the best fifty years anybody in the Collegium ever had.' Then: 'Did it cost much? The water?' He listens to the answer. He does not argue with it.".
-    On discuss { Give halm_final_rubbing to actor. }
-  }
-  Topic halm_held with halm "Tell Halm the Fourth Remainder keeps the last door shut, and is sung again" when fourthRestored(bowl) or doorHeld(reckoner) once {
-    Says "Halm stares at you. 'Keeps it shut.' He sits down, slowly, on whatever is nearest. 'Three thousand years of choirs singing a lock.' He laughs, and stops. 'And you've given it back to them.' For once he has nothing clever to say, and picks the dry mud off his cuff instead. 'Somebody built the count, and somebody else built the lock on its door.' He looks up. 'Which of them was right, Assessor? No. Don't. You don't know either.'".
-    On discuss { Give halm_held_rubbing to actor. }
-  }
-  Topic halm_after_broken with halm "Say something to Halm about the Reckoner" when broken(reckoner) once {
-    Says "Halm does not look at you. 'I heard it stop,' he says. 'In the Hall. I had my ear to the wall and it stopped, like a heart.' He is packing his notebooks into a case, very neatly. 'I'll write to the Collegium tonight. I'll tell them the last working instrument of the Mathematical Age in the north of Imbar was broken by an Assessor of the Office of Measures, to save a pond.' He fastens the case. 'I'll tell them it was a very good pond. I'll be fair. I'm always fair. It's the worst thing about me.'".
-    On discuss { Give halm_broken_rubbing to actor. }
-  }
-
   // Halm writes letters as other men breathe. One to the Collegium's friends in the south, for whoever has shown him
   // what the Reckoner says, is as much a gift as he can make.
   Place beyond_map "beyond the map" is wilderness within bowl at 9, 9.
@@ -144,10 +92,5 @@ Module lowwater "Low Water" {
   Item halm_final_rubbing "Halm's copy of the final count" is mathematical_rubbing at nowhere owned by halm.
   Item halm_held_rubbing "Halm's copy of the restored remainder" is mathematical_rubbing at nowhere owned by halm.
   Item halm_broken_rubbing "Halm's copy of the broken Reckoner's marks" is mathematical_rubbing at nowhere owned by halm.
-  Topic halm_letter_ask with halm "Ask Halm for a letter of introduction to the Collegium's friends" when
-    (knows(actor, census_read) or (knows(actor, instrument_reports) and knows(actor, mathematical_warning))) and not letterWritten(halm) once {
-    Says "'A letter!' says Halm, delighted, and is already looking for ink. 'To the Fellows at Corran. To the Rector.' He folds the tally with the Collegium's seal and encloses a diagram. 'It will open fewer doors than I believe. But it will open some. Tell them what you actually saw. Underline what you haven't tested.'".
-    On discuss { Give halm_letter to actor. Give halm_intro_rubbing to actor. Assert letterWritten(halm). }
-  }
   Relation letterWritten(group).
 }

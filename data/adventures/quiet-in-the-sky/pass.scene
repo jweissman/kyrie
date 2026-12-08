@@ -1,0 +1,39 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+// ── The Pass and the White ────────────────────────────────────────────────────────────────────────────────────────
+// The way through the White is a line of old cairns, each out of sight of the last in the cloud. Jory Whitlock knows
+// it and will take the living through for six coin; a wayfinder can find the cairns alone; anyone else wanders in the
+// white until the cold sends them down.
+SITUATION pass-foot-scene at pass_foot
+*Above the last wall of the last field the path goes up between two shoulders of black rock, steep, through snow that is trodden in a line by sledge-runners. A little way above you it goes into the cloud, and the cloud is not grey, as cloud is, but white, bright, as if lit from inside. It does not move. A post stands at the edge of it with a bell on top and a board: LIVING, GO NO FURTHER WITHOUT THE GUIDE.*
+---
+SITUATION white-scene at the_white
+[id white_scene] [unless you know white_known] *White. White underfoot and white overhead and white in front of your face, so that you cannot tell how far off your own hand is. The cold has a smell, like iron. There is no sound at all. Somewhere there is a line of cairns, Jory says, each out of sight of the last. You cannot see a cairn. You cannot see anything.*
+[id white_known_scene] [if you know white_known] *White, and in the white, if you look for it, a darker shape a dozen yards on: a cairn, rimed thick, with a ram's skull on top. And beyond it, when you get there, the next.*
+[id white_sound] [when skyLoud()] [as sound] *Somewhere above you in the white, iron on iron, a long way off and all around.*
+---
+EVENT lost_clears when lostInWhite(?c) and not at(?c, the_white)
+(Retract lostInWhite(?c).)
+---
+// ── Jory Whitlock, the guide ──────────────────────────────────────────────────────────────────────────────────────
+SITUATION guide-house-scene at guide_house
+*A bare clean room with a table laid for two, and two cups on it, and only one of them used. Ropes coiled on pegs, ice-poles in a rack, a row of sheepskin coats hanging like a row of tired men.*
+---
+PERSON jory: Jory Whitlock, at guide_house
+Role "the guide, who takes the living up through the White". Ancestry human. Calling ranger. Level 4.
+Peaceable. Pronouns he. Manner stoic. Likeness "guide". Uses go. Plans 20 steps.
+Sells sheepskin_kind for 4 coin from 4.
+*A lean grey man in a sheepskin coat looks up from mending a rope, and looks at you the way he would look at the weather on the Pass.*
+JORY (he says). Going up.
+*It is not a question.*
+JORY. Six coin to the Coming-in. I'll not set foot on the Field. Nobody living should. And you'll want a coat; you'll not like the cold up there. It's not weather. It's a place that doesn't keep heat.
+AGAIN:
+*Jory Whitlock looks up from his rope and nods, once.*
+---
+// Afterwards he will take you up again whenever you ask, for nothing, if you have brought him word.
+SITUATION jory-again with jory
+> [id jory_again] [when joryTold(jory) and not joryGrieving(jory)] Ask Jory Whitlock to see you up through the White again
+*Jory takes the pole and the rope without a word and you go up through the white together. At the top he does not turn back at once, this time. He stands looking down at the Field for a long while. Then he goes.*
+(time 16) (actor to snow_gate)

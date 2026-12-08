@@ -1,15 +1,5 @@
 Module lowwater "Low Water" {
-  Description "Isaura Vant, Clerk-Measurer, Third Grade, of the Office of Measures: who believes that what is measured honestly can be settled peacefully.".
-
-  Person isaura "Isaura Vant" at rim_head {
-    Role "Clerk-Measurer, Third Grade, of the Office of Measures". Ancestry human. Calling thief. Level 3. Peaceable. Pronouns she. Manner stoic.
-    Joins "Isaura tucks the brass ell-rod under her arm and falls in beside you, half a step behind, where she can see what you see and also write it down.".
-    Leaves "Isaura nods once. 'I'll be at the Office,' she says. 'Ask for Third Grade. They'll know which one you mean.'".
-    Carries lantern. Carries lamp_oil.
-    Greets "Isaura looks up from her ledger, finishes the line she was writing, and then looks up properly.".
-  }
   Rule isaura_waits when watch(clock) >= 36 and at(isaura, rim_head) and not travelsWith(isaura, party) { Retract at(isaura, rim_head). Assert at(isaura, office_hall). }
-  Observe isaura_first at rim_head when at(isaura, rim_head) and watch(clock) < 36 "A woman in a grey coat is standing at the head of the Stair with a brass rod under her arm, as if she had been there all morning and would be there all afternoon.".
   Topic isaura_hello with isaura "Ask the woman in grey if she is waiting for you" when not willing(isaura, actor) and not travelsWith(isaura, actor) once {
     Says "'You're the Assessor.' It is not a question. 'Isaura Vant. Office of Measures, Third Grade. I'm to accompany you, record your findings, open what you need opened, and stop you being robbed. The Registrar would like your Finding at the Hearing, which is at noon in six days' time.' She glances down at the Mere. 'It was at the fourth step of the Ward landing when I was a girl. There are twenty-nine painted steps above it now. I'll show you the twenty-ninth. That's the kind of thing I'm for.'".
     On discuss { Assert willing(isaura, actor). Assert knows(actor, commission). }
@@ -18,7 +8,6 @@ Module lowwater "Low Water" {
     Says "'I waited at the Stair,' says Isaura, not reproachfully; it is a fact, and she is recording it. 'You came down another way, or not at all. Either is permitted.' She closes her ledger. 'I'm still assigned to you. I'd like to be useful. I am, generally, in the end.'".
     On discuss { Assert willing(isaura, actor). Assert knows(actor, commission). }
   }
-
   // On the way: what she says when she is asked, and what comes of what she has seen.
   Topic isaura_grade with isaura travelling "Ask Isaura what Third Grade means" when true once {
     Says "'There are five grades. Fifth carries ledgers. Fourth copies them. Third measures. Second checks the measuring. First is the Registrar's deputy and measures nothing at all; he goes to dinners.' A pause exactly long enough. 'I've been offered Second twice. I'd have to stop measuring things and start checking other people measuring them, and they're nearly all wrong, and I'd have to be polite about it.' She shifts the ell-rod. 'I'm not good at polite. I'm good at accurate. They're not the same skill.'".
@@ -85,7 +74,6 @@ Module lowwater "Low Water" {
   Topic isaura_halm with isaura travelling "Ask Isaura what she thinks of Teodor Halm" when met(halm, dig) once {
     Says "'He'd give the lake for the Reckoner.' She says it without heat. 'He told me so, the first day, so I wouldn't be surprised later. I appreciated that.' She thinks. 'He's the only person in Ammerlin who doesn't want any of the water. That should make him the most neutral person in the Bowl. It makes him the most dangerous.'".
   }
-  Rule met_halm when perceives(halm, party) and not met(halm, dig) { Assert met(halm, dig). }
   Topic isaura_ward_leaving with isaura travelling "Ask Isaura about the people leaving the Ward" when wardLeaving(ammerlin) once {
     Says "'Forty-one households this week.' She has counted them, of course. 'Most up to the Dyers' Terrace, to cousins. Some to the mills, for Quill's wages, when there are wages. Some out of the Bowl altogether.' She walks a while. 'They won't come back. That's the thing nobody measures. The water can come back and the people won't. A street is not water. You can't pour it in again.'".
   }

@@ -1,0 +1,20 @@
+---
+id: skeel
+title: Fair Weather
+---
+PERSON skl_counting_leader: Jory Bracken, nowhere
+Role "a salvage captain collecting bodies and ship’s stores for the Ash". Ancestry human. Calling thief.
+Level 4. Temperament seizing. Uses go, assail. Plans 5 steps.
+WARNS:
+*Jory Bracken wears the black seal of a ship-breaker. He has brought four assessors and two Cawse hounds to claim the survivors.*
+---
+PERSON skl_counting_party: the four quay assessors, nowhere
+Role "quay assessors who turn the wreckers’ dead into a recoverable list". Ancestry human. Calling warrior.
+Level 2. Numbers 4. Temperament wary. Uses go, assail. Plans 4 steps.
+WARNS:
+*Four assessors carry cudgels and a slate; two Cawse hounds strain at the leads.*
+---
+SCENE skl-ri-help with jago
+> [id skl_ri_help] [once] [unless sklRiHelped] [when befell(company_sworn_ri)] Ask Mother Jago for a meal for the Rì’s shore hands
+*Mother Jago wraps a star-gazy pie in sailcloth. “For the hands who keep the wreckers’ names out of the Ash’s book. Take it before the hounds smell the fish.”*
+(sklRiHelped) (+1 pilchard_pie)

@@ -1,0 +1,35 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+SITUATION ruleBroken-seen at ballroom
+[id ruleBroken_seen] [if ruleBroken] [when afterEleven()] *The band is playing the King's minuet to the end, again, and again, and nobody has told the Master of the Ceremonies the hour. Candles are going out one by one in the five chandeliers, and nobody is leaving.*
+---
+// ── Colonel Ede, on the end bed: a grave scene in a comic book ─────────────────────────────────────────────
+PERSON ede: Colonel Ormerod Ede, at hospital
+Role "a dying colonel of foot, on the end bed, who came for the waters and has had them". Ancestry human.
+Peaceable. Pronouns he. Manner stoic.
+*A very old gentleman with a clipped white moustache lies on the end bed with his boots still on, which the ward sister has given up arguing about.*
+COLONEL (he says) (though you were not). Don't get up. Don't be told I'm dying. I'm not. I'm being very slow.
+---
+EVENT fate_ede_kept when accounting() and satWithEde(party) and not spread(fate_ede)
+*Colonel Ede died on the ward in the small hours of the last night with a stranger beside him, and the ward sister, who found them at six, let the stranger sleep another hour in the chair. The Colonel had his boots on. It is said on the ward that this was the only argument she ever lost to him.*
+(Assert spread(fate_ede).)
+---
+EVENT fate_ede_alone when accounting() and not satWithEde(party) and not spread(fate_ede) and cameToHessel(party)
+*Colonel Ede died on the ward in the small hours of the last night with the ward sister at the other end of it, and was buried on the Tuesday in his boots, which she had given up arguing about.*
+(Assert spread(fate_ede).)
+---
+// ── A world event, read: Mrs Scrope hears a thing from the coast ──────────────────────────────────────────────────
+SITUATION scrope-slack-news at pump_room
+[id scrope_slack_news] [if scrope is at pump_room] [when befell(slack_opened)] *Mrs Scrope has a new story and is telling it for the third time to the same lady: that at Sennet, on the coast, under a college, a black stair was found in a floor, and a ship came up it. 'In a floor,' she says. 'I had it from a milliner who had it from a sea-captain's widow. I never repeat anything.'*
+[id scrope_ship_news] [if scrope is at pump_room] [when befell(remainder_harboured)] *Mrs Scrope has put the ship into her story, with a crew. 'They are said to be very pale,' she says, 'and to keep their own hours.'*
+---
+// Where the Season comes from, and what would bring a stranger up the south road.
+SCENE scrope-south with scrope
+> [id scrope_south] [once] Ask Mrs Scrope who comes to Hessel for the waters, and from where
+*'Everyone,' says Mrs Scrope, delighted to be asked. 'The gouty from Corran, with their lawyers, and the nervous from the coast, with their doctors, and anyone at all with an inheritance and no one to leave it to. Mrs Cherrett's husband came with a compass and a canal and never went home. That is the way of the Season. You arrive for a week and a thing happens, and you are here for the rest of your life.'*
+---
+SCENE mopsa-delve with mopsa
+> [id mopsa_delve] [once] Ask Mopsa about the Delve Cut and the three canals
+*'Josiah dug it with his own hands for the first mile,' says Mopsa. 'Then he hired navvies, and then he hired the navvies' wives to cook for the navvies, and that is where she started. It joins the cut at Corran, and somebody there, at the Lesser Instruments, bought the first of the pumps.' She laughs. 'She says the water goes where she told it. I have never been sure which of them was joking.'*

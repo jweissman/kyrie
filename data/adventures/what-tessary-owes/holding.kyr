@@ -13,7 +13,6 @@ Module tessary "What Tessary Owes" {
   Place tags "the avenue of tags" is room within holding at 1, 1 outdoors.
   Place ranks "the Ranks" is room within holding at 1, 2 outdoors.
   Place far_edge "the far edge" is room within holding at 2, 2 outdoors.
-
   // The Door stands open on the night of the Settlement; at other times only to the Valuer and whoever goes with
   // them, or to whomever the Comptroller admits.
   Relation holdingAdmits(group).
@@ -28,7 +27,6 @@ Module tessary "What Tessary Owes" {
   Passage floor_ranks "the white floor" is passage between tags and ranks taking 10 minutes.
   Passage floor_edge "the white floor" is passage between ranks and far_edge taking 30 minutes.
   Passage floor_lake_edge "the white floor" is passage between folded_lake and far_edge taking 30 minutes.
-
   Observe threshold_scene at threshold when true "You step through and there is no sky. There is a floor, white, faintly ruled, going on in every direction until it is too far to see, and there is a light that comes from nowhere and casts no shadows. Behind you the Door stands on its own, with the nave of the Weighing Chamber dim inside it like a room seen through a window at night. Ahead, in rows that go on past seeing, things stand on the floor with tags tied to them.".
   Observe sheaves_scene at sheaves when true "A field of sheaves, standing in stooks on the white floor, gold and dry and smelling of August: a harvest, a whole country's harvest, acres of it. The tag on the nearest stook is old leather, and the writing on it says, in a script like the Scruples', a king's word that his people would not starve, given in a year of famine, and broken.".
   Observe lake_scene at folded_lake when true "A lake, folded. That is the only way to say it: a lake has been folded like linen, in squares, and laid on the floor in a stack higher than a house, and you can see through the folds the reeds and the fish and a little boat, very small and perfectly still, caught between two layers of water. Its tag is the size of a door.".
@@ -39,13 +37,6 @@ Module tessary "What Tessary Owes" {
   Observe davy_held near davy when heldNow(davy) and asleep(davy) "In the Third Company's file, between a big man with a burned hand and a boy who cannot be more than seventeen, Davy Teazle is asleep in his shirt. His feet are bare and very white. He looks cold.".
   Observe edge_scene at far_edge when true "The floor ends. It does not drop away; it stops, and beyond it is dark that is not night, and in the dark, very far off, there are nine points of black light, arranged in no shape you know, perfectly still. They do not twinkle. The cold comes off them the way cold comes off a cellar door, and it smells of iron. You find you have counted them three times.".
   Observe ranks_count at ranks when held(ossel) > 150 "The files are longer than they were. New faces at the ends of them, in their shirts, with their eyes closed.".
-
-  // The Notary: the Balance's own clerk, who keeps the Holding and sits with the Assembly at a Settlement.
-  Person notary "the Notary" at notary_desk {
-    Role "a figure at a white desk, made of fine ruled lines of light, as a drawing of a clerk is made of lines". Ancestry human. Peaceable. Pronouns it. Manner stoic.
-    Greets "The figure at the desk looks up. It has no face, only the lines where a face would be drawn, very close together, and when it speaks the lines move. 'Weighed,' it says, in a voice like a page turning. 'Come in. Everything here is accounted for.'".
-    Greets again "The Notary's lines draw closer together, which is its way of attending. 'Weighed,' it says again, and on the white desk a page you did not see it write lies face down. 'What you owe is smaller than when you left. It will be larger when you return. That is not a threat. It is interest.'".
-  }
   Topic notary_place with notary "Ask the Notary what this place is" when true once {
     Says "'The Holding,' says the Notary. 'Where what is pledged is kept against the promise it was pledged for, until the promise is kept or released, and where what is forfeit is kept for ever.' Its lines move. 'A harvest. A lake. A singer's voice, in a jar, over there; she pledged it against her lover's return, and he came home, and she has never come for it. I do not know why. People are not always in a hurry for what is theirs.'".
   }
@@ -60,25 +51,11 @@ Module tessary "What Tessary Owes" {
   Topic notary_comptroller with notary "Ask the Notary about the Comptroller's default" when knows(actor, note_designed) once {
     Says "'Entered in his hand eleven hundred years ago,' says the Notary. 'An honest entry.' The lines of its face do not move at all. 'The note he drew for your city was not honest. I hold what I am given. I do not choose what I am given. If the Assembly sits at the Settlement and finds the note drawn to be broken, I will hold that too.' A pause. 'He has been very unhappy. I make that observation as well.'".
   }
-  // A goose, pledged in a wager three hundred years ago and forfeit, who has views.
-  Person old_goose "a goose" at sheaves {
-    Role "a grey goose with a tag round its neck, three hundred years forfeit". Species goose_kind. Peaceable. Pronouns she.
-  }
   Observe old_goose_scene near old_goose when at(old_goose, sheaves) "Among the sheaves a grey goose is eating a king's harvest, one grain at a time, with the air of someone who has been doing it for a very long while and intends to go on. The tag round her neck says she was wagered on a horse-race in the Ossel country three hundred and four years ago, by a miller, who lost. When she sees you she hisses, on principle.".
   Topic notary_goose with notary "Ask the Notary about the goose" when true once {
     Says "'Forfeit,' says the Notary. 'A miller wagered her on a horse and the horse lost. She is the property of the Balance. She has eaten approximately a third of the harvest of Old Ennelmark.' Its lines move in a way that might be a sigh. 'Nothing forfeit to the Holding ages. Nothing in the Holding can be made to leave it. I have tried.'".
   }
-
-  // ── The called ──────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person held_files "the called of the Long Muster" at ranks {
-    Role "soldiers asleep on their feet, in files". Ancestry human. Numbers 1. Peaceable. Pronouns they.
-  }
   Initially Assert asleep(held_files).
-  Person davy "Davy Teazle" at ranks {
-    Role "a private of the Long Muster, nineteen, the youngest of the Third". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner stoic.
-    Greets "Davy Teazle is standing very straight with his boots wet to the ankle and his eyes on the middle distance, and it takes him the length of a breath to bring them to you. He seems to be trying to remember whether you are someone he dreamed.".
-    Greets again "Davy Teazle has turned his face to the sea, and it takes a hand on his shoulder to bring it round. 'It is you,' he says, relieved, like a man finding his own door in the dark. 'Don't leave me alone with the tide. It talks when it thinks I am asleep.'".
-  }
   Initially Assert asleep(davy). Initially Assert heldNow(davy).
   Relation davyWoke(place).
   Action wake_davy(actor: group, site: place) "Lay Davy's coat over his shoulders" {
@@ -93,7 +70,6 @@ Module tessary "What Tessary Owes" {
   }
   Rule davy_sleeps_again when davyWoke(ossel) and heldNow(davy) and not at(party, ranks) { Assert asleep(davy). }
   Rule davy_wakes_again when davyWoke(ossel) and heldNow(davy) and at(party, ranks) and asleep(davy) { Retract asleep(davy). }
-
   // Durrance, if she was taken: her own oath, said to her to its last words, wakes her.
   Relation durranceWoke(place).
   Action wake_durrance(actor: group, site: place) "Say the Muster's oath to Durrance, to the very end: 'until it release me'" {
@@ -105,7 +81,6 @@ Module tessary "What Tessary Owes" {
   }
   Rule durrance_sleeps_again when durranceWoke(ossel) and heldNow(durrance) and not at(party, ranks) { Assert asleep(durrance). }
   Rule durrance_wakes_again when durranceWoke(ossel) and heldNow(durrance) and at(party, ranks) and asleep(durrance) { Retract asleep(durrance). }
-
   // The deeds of the called, put into their hands before the Settlement: the city's promise, kept to every soldier.
   Action deliver_deeds "Go down the files putting a sealed deed into every hand" at ranks {
     Description "A hundred and sixty-odd deeds, name by name. It will take a while.".
@@ -115,11 +90,9 @@ Module tessary "What Tessary Owes" {
     On success { Assert deedsDelivered(ossel). }
     Result "You go down the files with the casket open, reading the names off the deeds, finding the faces. Pargeter. Haskett. Moll Bryer. The Lucey twins, side by side. Teazle, D. Every hand takes the paper as you put it there, the way a sleeping hand will close on whatever is put in it, and holds it. When you come to the end of the last file the casket is empty, and all down the Ranks, very faintly, there is a sound like a great many people breathing out.".
   }
-
   // ── The pledge ────────────────────────────────────────────────────────────────────────────────────────────────────
   // One pledge to a person, for there is one name to a person: laid on the Notary's desk, it redeems one held thing.
   Relation pledgedSelf(group). Relation redeemedBy(group, group). Relation tallyFreed(place). Relation tallyNameFound(group).
-  Observe tally_tag at tags when knows(party, tally_name_known) and not tallyFreed(ossel) "In the ninth row, near the end, a tag hangs whose ink is twenty-nine years old. You know it is the Valuer's before you read it. It is a short name. It would sound strange in Tessary, and then, after a while, it would not.".
   Discovery tally_name_known "The Valuer's name hangs in the avenue of tags in the Holding, pledged at their birth.".
   Topic tally_name with tally "Ask the Valuer what their name is" when tallySawDefaults(ossel) and not knows(actor, tally_name_known) once {
     Says "The Valuer looks at you for a long time. 'It is held,' they say. 'In the ninth row of the avenue of tags. I have never seen it. One is not shown one's name.' A pause. 'I find, since the Room of Defaults, that I would like to know what it is. I note that. I do not know what to do with it.'".

@@ -1,0 +1,59 @@
+---
+id: longman
+title: The Long Man
+description: The Long Man: the crest a figure walks at night, and the grey galleries inside the hill.
+---
+// The bar is on the cellar side: only someone in the cellar can lift it.
+THING cellar_door: the door in the broken wall, on broken_wall
+BARRED (blocking). A heavy door closes the hole broken through the wall, barred on the cellar side.
+UNBARRED. The bar is off the door in the broken wall, and it stands a hand's width open on the dark.
+Change lift "Lift the oak bar off the door in the broken wall" from barred to unbarred at cellar.
+---
+// The Mower: it stands in its niche by day and walks the crest by night, and goes after its bronze.
+PERSON mower: the Mower, at rest
+Role "the tall grey figure that walks the Long Man". Species automaton. Level 12. Wants bell_teeth.
+---
+// The leak gate, and what the leak has made of the clay.
+THING leak_gate: the bronze shutter, at leak
+JAMMED. A shutter of bronze teeth hangs half across the crack, on a wheel with twelve empty sockets.
+FITTED. The bronze teeth are back in the shutter's wheel; it hangs open, ready to be turned.
+MENDED. The bronze shutter is closed across the crack, every socket of its wheel filled.
+Change heave "Heave the shutter's wheel round and close it" from fitted to mended needing brawn.
+---
+PERSON wet: the Wet, at leak
+Role "a heaving mass of wet clay". Species slump. Level 5. Temperament territorial.
+WARNS:
+*At the far end of the wet gallery the floor heaves, and a shape stands up out of the clay, streaming, as tall as a door.*
+COMES:
+*The Wet comes down the gallery at you, faster than mud should.*
+---
+// The sluice: the bottom gate under the chamber. Opened, it fills the culvert and runs the beck high.
+THING bottom_sluice: the bottom sluice, at sluice
+SHUT. The small wheel is turned home; the bottom sluice is shut.
+OPEN (dangerous). The small wheel is turned out, and below the grating the water roars.
+Change open_it "Turn the small wheel and open the bottom sluice" from shut to open needing brawn.
+Change shut_it "Turn the small wheel home and shut the bottom sluice" from open to shut needing brawn.
+---
+THING culvert_water: the water in the culvert, on culvert is scenery
+LOW. The beck runs ankle-deep along the culvert floor.
+HIGH (blocking) (dangerous). The culvert is full to the roof with fast brown water.
+---
+SITUATION storm-scene at crest
+[when storming()] *Rain drives across the crest. Hollow Water has come up the lake face of the Long Man, grey and heaving, nearer than it was.*
+---
+EVENT folk_lost when broke(long_man) and (at(folk, green) or at(folk, taproom))
+(Assert lostToWater(folk).) (folk to core)
+---
+SITUATION folk-saved at yard
+[if folk is at yard] [when broke(long_man)] *Merrow stands in the Hall yard in the rain, and looks down the lane at where it lived.*
+---
+EVENT storm_passes when watch(clock) >= 432 and storming()
+*The rain stops before dawn. The wind drops, and the dale lies under a washed, colourless sky.*
+(Retract storming().) (Assert calm(long_man).)
+---
+SITUATION after-mended at green
+[id after_mended] [when calm(long_man) and not broke(long_man) and not drawn(hollow)] *The beck runs brown but low between its banks, and nobody on the green is talking about the Long Man. The springs at its foot, people say, have nearly stopped.*
+[id after_drawn] [when calm(long_man) and drawn(hollow)] *Children stand on the dyke looking north, where the roofs of a grey town show above Hollow Water for the first time in a thousand years.*
+---
+SITUATION after-broken at yard
+[when calm(long_man) and broke(long_man)] *Below the Hall the dale is one brown water from the ridge to the willows. The Long Man has a gap in it a hundred yards wide, and the lake is going out through it.*

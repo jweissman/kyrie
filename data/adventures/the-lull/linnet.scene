@@ -1,0 +1,29 @@
+---
+id: lull
+title: The Lull
+---
+// ── Linnet ────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Linnet Gale plays the Watching in. Nothing she makes can come apart, because a tune is not a thing; and every tune
+// she makes is sung once and forgotten, because in the Lull nothing ever happens that a tune could be about. For her
+// the company is there every day. She notices what a week does to someone.
+SITUATION loft-scene at linnet_loft
+[id loft_scene] [when lullOpen()] *A long room under the roof of the Open Hand, all window on one side, the old loom-light: a fiddle on a nail, a bench, music written on the whitewashed wall in charcoal and rubbed out and written again until the wall is grey with it, and a young woman sitting in the window with her feet up, playing something and stopping and playing it differently.*
+[id loft_dark] [when folded()] *The music room in the dark. The young woman is asleep on the window-seat with the fiddle across her knees and her hands open on it. You could touch her shoulder. She would not wake.*
+---
+SITUATION linnet-plays at green
+[if from 19 o'clock] [if linnet is at green] [when lullOpen() and hour(clock) < 21] [as sound] *At the top of the Long Table Linnet Gale is playing, standing on the bench: a dance, then a slow air, then something new that nobody knows, which the Table listens to with its spoons held still.*
+---
+PERSON linnet: Linnet Gale, at linnet_loft
+Role "who plays the Watching in". Ancestry human. Calling bard. Level 2. Peaceable. Pronouns she.
+Manner cheerful. Likeness "minstrel". Wants keepsake_kind.
+*The young woman in the window stops playing and looks at you over the fiddle.*
+LINNET (she says) (delighted). Oh, you're new. Nobody's new. Sit down. No: stand there, where the light is.
+*She plays four notes, looking at you, and nods.*
+LINNET. Linnet. That's you, that bit. I'll use it.
+AGAIN:
+*Linnet looks up from the fiddle and plays your four notes at you, by way of hello.*
+JOINS:
+*Linnet takes the fiddle off its nail and puts it under her arm, and looks round the music room as if she were memorising it, and then does not look back.*
+---
+EVENT linnet_remembers when addressed(linnet, party) and linnetLast(linnet) != lullCount(clock)
+(Set linnetLast(linnet) to lullCount(clock).) (Increase linnetWarm(linnet) by 1.)

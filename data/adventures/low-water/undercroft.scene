@@ -1,0 +1,72 @@
+---
+id: lowwater
+title: Low Water
+description: The Undercroft: the works under the Mere, made in the Mathematical Age. A dry vestibule, the Hall of the Equals, the counting gallery, the listening column, the governor, and the last door.
+---
+SITUATION vestibule-scene at vestibule
+[id vestibule_scene] [when not familiar(vestibule)] *The culvert comes out into a square room of the fine grey stone, dry, still, warmer than the culvert. A thread of water crosses the floor in a channel and goes on through an arch.*
+[id vestibule_scene_again] [when familiar(vestibule)] *The dry vestibule, the culvert's thread of water crossing its floor.*
+[id vest_stones] [when at(vest_weight, vestibule) or at(vest_weight_b, vestibule)] *Against the wall, as if somebody had tidied them, squared weight-stones with holes through them.*
+---
+SITUATION breach-scene at breach_gallery
+[id breach_scene] [when not familiar(breach_gallery)] *A gallery of grey stone, square and dry, and in its wall the ragged hole the diggers made, with mud and broken slab spilled in through it. Everything else is clean: three thousand years clean.*
+[id breach_scene_again] [when familiar(breach_gallery)] *The broken gallery, the diggers' hole ragged in its clean grey wall.*
+---
+// The Hall of the Equals: the floor is a scale. Whoever walks it tips it, and the Equals keep it even.
+SITUATION equal-scene at equal_hall
+[id equal_scene] [when not familiar(equal_hall)] *A long hall with a floor of a single slab of grey stone, so finely set that it rocks, very slightly, under your weight; you feel it go down at your end. At the far end, the other side of the balance. Between, two figures of bronze, broad, faceless, too wide at the shoulder, stand facing each other across the floor like the two halves of something.*
+[id equal_scene_again] [when familiar(equal_hall)] *The Hall of the Equals: the rocking floor, the stone pan on its chains, and the two bronze figures facing each other across it.*
+---
+PERSON equals: the Equals, at equal_hall
+Role "two figures of bronze, broad, faceless, made to keep a reckoning even". Species bronze_construct.
+Level 5. Numbers 2. Temperament obedient.
+WARNS:
+*The Equals turn, both together, without a sound, and face you where you stand on the tipped floor. One of them lifts its hands, flat, palms down, and presses the air, the way you would press down the end of a plank that has come up.*
+COMES:
+*The Equals come for you together, not fast, not slow, the way water comes, to set the floor level by taking off it whatever tips it.*
+---
+THING counterpan: the stone pan, at equal_hall
+Holds.
+HANGING. At the far end of the hall the stone pan hangs from its beam on bronze chains.
+---
+SITUATION pan-level at equal_hall
+[id pan_level] [when balanced()] *The floor lies level under you, and the stone pan hangs level at the far end, and the Equals stand facing one another across the hall as if you were not there.*
+[id pan_tipped] [when not balanced() and stonesIn(counterpan) > 0] *The pan has gone down some way, but not all: the floor is still tipped your way, a finger's breadth.*
+---
+// The counting gallery: nine wheels, and how many have turned.
+SITUATION count-scene at count_gallery
+[id count_scene] [when not familiar(count_gallery)] *A gallery as long as a street, and down one side of it nine tall arches, and through every arch a wheel of bronze and grey stone, each in a room of its own, each as tall as a house. A channel of moving water runs the length of the gallery and turns in at every arch, and comes out again, by a hundred small gates.*
+[id count_scene_again] [when familiar(count_gallery)] *The counting gallery, and its nine arches, and the wheel in every one.*
+[id count_running] [when not complete(reckoner) and not broken(reckoner)] *The gates open and shut with a sound like beads on a wire. The note you heard in the Listening Hall is all round you here, and you can feel it in the floor.*
+[id count_wheels_0] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 0] *Of the nine wheels, no stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_1] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 1] *Of the nine wheels, one stands still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_2] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 2] *Of the nine wheels, two stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_3] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 3] *Of the nine wheels, three stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_4] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 4] *Of the nine wheels, four stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_5] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 5] *Of the nine wheels, five stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_6] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 6] *Of the nine wheels, six stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_7] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 7] *Of the nine wheels, seven stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_wheels_8] [when not complete(reckoner) and not broken(reckoner) and ninths(reckoner) == 8] *Of the nine wheels, eight stand still and locked, their gates shut, as if finished. The next is turning, slowly. The rest wait, dry.*
+[id count_done] [when complete(reckoner)] *All nine wheels stand still and locked. The channel is dry. The gallery is silent for the first time in three thousand years, and the silence is enormous.*
+[id count_dead] [when broken(reckoner)] *The wheels have stopped where they stood, the turning one half-turned. Water lies in the channel and does not move. Nothing clicks.*
+---
+// The listening column: a pipe of still water going up toward the Sounding, and four bronze bars to sound into it.
+SITUATION column-scene at column_room
+[id column_scene] [when not familiar(column_room)] *A round room, and in the middle a column of water, standing up out of a basin in a pipe of polished grey stone as wide as a well, up into the dark as far as your light goes. The water in it is perfectly still. Round the basin's rim hang four bars of bronze on cords, of four lengths, and a bronze striker on a chain.*
+[id column_scene_again] [when familiar(column_room)] *The listening column, perfectly still in its pipe of stone, and the four bronze bars round its basin.*
+[id column_hymn] [when hour(clock) == 19 and sungTonight(bowl)] *From far up the column, down the still water, comes the Hymn: the Sounding's bells and choir, small and clear and perfect, as if they were singing in the next room.*
+[id tone_hangs] [when firstTone(column_room) > 0 and secondTone(column_room) == 0] *The note you struck has not died. It hangs in the column, faint and level, as if the water were waiting for the rest.*
+---
+// The governor: what makes the engine count rather than run. Broken, the engine stops for good.
+SITUATION governor-scene at governor_room
+[id governor_scene] [when not broken(reckoner)] *A room the Reckoner's water goes round, in a channel, through a cage of bronze arms that swing out and in, out and in, unhurried, like the arms of somebody walking. At the centre of the cage is a spindle of grey stone, and on it two balls of bronze turning. Everything in the Undercroft keeps time to it.*
+[id governor_broken] [when broken(reckoner)] *The governor's cage lies twisted in its channel. The spindle is snapped. Water stands round it, still.*
+[id equals_coming] [unless equals is at governor_room] [when guarding(equals)] *From the gallery, coming nearer, the sound of something broad and heavy walking, not fast, not slow.*
+[id equals_still] [if equals is at governor_room] [when stilled(equals)] *The Equals stand over the broken governor, one each side, with their hands flat and still, as if they were holding something level that is no longer there.*
+---
+// The last door, and what is written over it.
+SITUATION door-scene at last_door_room
+[id door_scene] [when not complete(reckoner)] *At the bottom of the long stair, the counted water goes into a slot in the floor in a smooth black sheet. Beyond it a door of grey stone, round, closed, with no handle; across it a single line of carving. The air here is very cold, and smells of nothing at all.*
+[id door_open] [when complete(reckoner) and not doorHeld(reckoner)] *The round door stands open. Beyond it is not a room. Beyond it, as far as you can see, is still water under no sky, lit from nowhere, and the cold that comes out of it smells of nothing at all.*
+[id door_held] [when complete(reckoner) and doorHeld(reckoner)] *The counted water no longer runs into the slot. The round door is shut, and something behind it, or in it, is keeping it so: the Fourth, sung every night, holding what the count has gathered.*
+[id door_shut_dead] [when broken(reckoner)] *The slot in the floor is dry. The round door is shut, and will stay shut.*

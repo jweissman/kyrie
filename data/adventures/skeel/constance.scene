@@ -1,0 +1,62 @@
+---
+id: skeel
+title: Fair Weather
+---
+// ── Constance Ferrar ──────────────────────────────────────────────────────────────────────────────────────────────
+// The shipowner's daughter, twenty-eight, who keeps the books of Ferrar and Daughters in a southern port because her
+// father's hands shake. The Constancy was named for her when she was nine, and carved as her. Her brother Matthew was
+// the mate. She comes in on the owners' packet on the evening of the second day, on the flood, for him and for the
+// ship; and the firm needs the grain as badly as Skeel does.
+PERSON constance: Constance Ferrar, at limbo
+Role "who keeps the books of Ferrar and Daughters, shipowners". Ancestry human. Peaceable. Pronouns she.
+Manner proud.
+*A young woman in grey, very upright, with a ledger under her arm and salt on the hem of her skirt, who looks at you as she must look at a bill of lading: carefully, and expecting it to be wrong.*
+CONSTANCE (she says). Constance Ferrar. The Constancy was ours. My brother was her mate. If you have anything to tell me, I would be grateful for it. Nobody in this town has told me anything except the price of a bed.
+AGAIN:
+*Constance Ferrar closes her ledger on her finger and waits.*
+---
+EVENT constance_to_inn when constanceCome(constance) and hour(clock) >= 19 and at(constance, quay) and not courtSitting()
+(Retract at(constance, quay).) (constance to taproom)
+---
+EVENT constance_to_acre when constanceCome(constance) and thirdDay() and hour(clock) >= 8 and hour(clock) < 14 and at(constance, taproom)
+(Retract at(constance, taproom).) (constance to acre)
+---
+EVENT constance_from_acre when constanceCome(constance) and thirdDay() and hour(clock) >= 14 and at(constance, acre)
+(Retract at(constance, acre).) (constance to taproom)
+---
+SITUATION acre-constance at acre
+[if constance is at acre] *Constance Ferrar is walking slowly along the open graves by the wall, reading the old stones as she goes. A SAILOR. A SAILOR. A WOMAN. She has her ledger open, and is writing them down.*
+---
+EVENT third_ebb when thirdDay() and lowWater() and hour(clock) >= 23 and not drownedIn(reach)
+(Assert drownedIn(reach).)
+---
+EVENT third_ebb_late when dayN(reach) >= 4 and not drownedIn(reach)
+(Assert drownedIn(reach).)
+---
+SITUATION drowned-scene at slip
+[when drownedIn(reach) and not acreFilled(reach)] *Along the wrack line at the foot of the Slip, among the weed and the driftwood, the sea has laid out the Constancy's people: eleven men, side by side, almost in a row, as if somebody had arranged them. Lanterns stand on the sand by them, and Skeel stands round them in the dark, men with their hats off, women with their shawls over their heads, quiet. Parson Hosken is going from one to the next.*
+---
+SCENE give-names with hosken
+> [id give_names] [once] [if you know crew_names] [when not crewNamed(reach)] Give Parson Hosken the names of the Constancy's men
+*He writes them down in the back of his prayer-book, one by one, as you say them, moving his lips: Abel Dunn, master; Matthew Ferrar, mate; and the rest. When you have finished he reads them through once aloud, very quietly, as if in church.*
+PARSON (he says). Eleven names. Eleven stones. I shall cut them myself if I must.
+*He takes off his spectacles and wipes them on his cassock, which makes them worse, and puts them on again.*
+PARSON. Thank you. You do not know what you have done for me.
+(Assert crewNamed(reach).)
+---
+SCENE nye-names with nye
+> [id nye_names] [once] [if you know nye_saw] Ask Nye Gallow for the names of the Constancy's men
+*He says them without stopping, like a lesson:*
+NYE. Master Abel Dunn. Mister Ferrar, the mate. Tom Kellow, bosun. Davey Treen and his brother Sam. Old Hob. Josiah Wake, the cook. Billy Ash. Dancer, we called him Dancer, his name was Peter Rule. Ned Penrose. Luke Gale.
+*He stops.*
+NYE. And me. But I'm not.
+(learn crew_names)
+---
+EVENT acre_filled when drownedIn(reach) and dayN(reach) >= 4 and hour(clock) >= 10 and not acreFilled(reach)
+(Assert acreFilled(reach).)
+---
+SITUATION acre-named at acre
+[id acre_named] [when acreFilled(reach) and crewNamed(reach)] [as sign] *Along the wall, ten new stones, and on each one, cut by an unpractised hand, a name: ABEL DUNN. TOM KELLOW. DAVEY TREEN. SAM TREEN. HOB. JOSIAH WAKE. BILLY ASH. PETER RULE, DANCER. NED PENROSE. LUKE GALE. OF THE CONSTANCY.*
+[id acre_unnamed] [when acreFilled(reach) and not crewNamed(reach)] [as sign] *Along the wall, ten new stones, small and square, each one cut the same: A SAILOR.*
+[id acre_matthew] [when acreFilled(reach) and not matthewHome(constance)] [as sign] *And an eleventh, a little apart: A SAILOR, MATE.*
+[id acre_matthew_home] [when acreFilled(reach) and matthewHome(constance)] [as sign] *There is no eleventh. Constance Ferrar took her brother home on the packet.*

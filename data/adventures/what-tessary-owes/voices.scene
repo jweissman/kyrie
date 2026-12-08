@@ -1,0 +1,27 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+EVENT tally_waits_quietly when tallyWaiting(ossel) and perceives(party, tally) and watch(clock) * 10 - tallyWaitFrom(ossel) <= 30 and tallyWaited(ossel) == 0
+(Retract tallyWaiting(ossel).)
+---
+EVENT found_davy when sworeToFind(party) and at(party, ranks) and not foundDavy(party)
+(foundDavy) (keptFaith)
+---
+EVENT swear_unkept when sworeToFind(party) and matured(ossel) and not foundDavy(party) and heldNow(davy) and not forswornParty(party)
+*Somewhere under the sea a line is drawn through something you said once on a white floor without thinking: I'll find Davy Teazle if it kills me. You did not find him. It did not kill you. The Balance does not care which part you meant.*
+(forswornParty)
+---
+// ── What the Factor does with what she is given ───────────────────────────────────────────────────────────────────
+// With the Valuer's pages she knows the roll order, and goes to Durrance two days sooner.
+EVENT silver_offered_early when saultInformed(sault) and night(ossel) >= 3 and hour(clock) == 12 and not saultOffered(ossel) and not heldNow(durrance)
+(Assert saultOffered(ossel).)
+---
+EVENT seal_hidden when deckleWarned(deckle) and votePassed(ossel) and night(ossel) == 13 and hour(clock) == 22 and not sealHidden(ossel) and not sealGuarded(ossel)
+(Assert sealHidden(ossel).)
+---
+// In the Holding, a singer's voice in a jar: pledged against her sweetheart's coming home, and never collected.
+THING voice_jar: a stoppered jar with a tag, at folded_lake
+STOPPERED. On the white floor by the folded lake stands a plain stoppered jar of brown glaze with a tag on its neck: a voice, pledged by a woman of the Withies a hundred and ninety years ago against her sweetheart's return from the sea. He came home. The tag says she never came for it.
+UNSTOPPERED. The jar by the folded lake stands unstoppered, and very faintly, if you bend close, someone is still singing in it.
+Change listen "Take the stopper out of the jar and listen" from stoppered to unstoppered.

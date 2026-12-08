@@ -1,18 +1,4 @@
 Module skeel "Fair Weather" {
-  // ── Inish Gall ────────────────────────────────────────────────────────────────────────────────────────────────────
-  // Beyond the Gut: a low brown island with three stone houses on it, two of them roofless, and a cairn. It was the
-  // pilot station. Old Malachy Sennen, the last of the Reach pilots, lives in the third house with a goat.
-  Observe inish_scene at inish_strand when true "A strand of shingle under a low brown island. Three stone houses stand above it in a row, facing the sea: two have no roofs, and grass growing in their doorways; the third has a roof of tarred canvas and a goat on it. Drawn up on the shingle, rotting gently, are the bones of boats: long, narrow gigs, six of them, their paint gone to a ghost of blue and red and green.".
-  Observe inish_gigs at inish_strand as feature when true "Five gigs, and a gap at the end of the row where a sixth lay: the shingle there is pressed into the shape of a long hull, and two drag-marks run down from it to the sea, grassed over, a summer or two old.".
-  Observe beacon_scene at beacon when true "A cairn of stones on the top of Inish, as high as a man, with an iron basket on it full of old tarred wood, ready. From here you see the whole Reach and the open sea, and the bar where the sea breaks at the mouth of the channel, and the channel itself, a darker line in the water, running in toward Skeel past the Holm.".
-  Observe pilot_scene at pilot_house when true "One room, crammed: a bed, a stove, nets, a telescope on a tripod at the window, a goat-harness, two hundred books, and on every wall, in chalk and charcoal and paint, the Reach. Channels, banks, depths in fathoms, bearings, marks: drawn and corrected and drawn again over forty years, so that the walls are dark with it, like a cave painted by a man who has never seen anything else.".
-  Observe pilot_rutter at pilot_house as feature when not rutterWritten(reach) "On the table under the window, a book in a canvas cover, burned along one edge, its pages stiff and brown. On the cover, in old gilt: THE PILOTS' RUTTER OF THE GANNET REACH.".
-
-  Person malachy "Old Malachy Sennen" at pilot_house {
-    Role "the last pilot of the Reach". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
-    Greets "A very old man, very small, very upright, in a blue coat with brass buttons gone green, is looking at you through a telescope from across the room. 'You came over the Sill,' he says, 'or Jinny Rowse brought you. If it was the Sill, you're a fool, and if it was Jinny, you're a fool with three coin less. Sit down. Nobody's come to Inish in a year but the goat.'".
-    Greets again "Old Malachy Sennen lowers the telescope. 'You again. Sit.'".
-  }
   Topic malachy_pilots with malachy "Ask Malachy Sennen about the pilots" when true once {
     Says "'Twelve gigs.' He holds up both hands and two fingers. 'Twelve crews of six, racing out over the bar to every sail that showed, first aboard got the job. Brought her in up the channel, Pulpit over the Holm, and took her fee, and the Reach lived on it. Eighty years of that.' He lowers the hands. 'Then the old Admiral bought the wreck-right from the crown. He never forbade us. He was cleverer than that. He just let the station's lease run out, and kept the Lantern, and let it be known a ship that came in without a pilot came in at her own risk. And they did. And they struck. And the wreck paid better than the pilotage.' He laughs, a dry small sound. 'In one generation Skeel went from bringing ships in to taking them to pieces. Never noticed it happening. Nobody does.'".
     On discuss { Assert knows(actor, pilots_known). }
@@ -32,7 +18,6 @@ Module skeel "Fair Weather" {
     On discuss { Assert knows(actor, only_four). }
   }
   Discovery only_four "Only four people alive know where the old pilots' lamp hung in the Pulpit: Old Malachy Sennen, Loveday Kitto, perhaps Jinny Rowse, and Jacob Brask's son Hender.".
-
   // ── The Rutter ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Malachy's half-burned book of the Reach: its channels, depths, marks and bottoms. What is burned can be sounded
   // again: five passages of it, each to be taken with a lead-line, at the right water, in the right place.

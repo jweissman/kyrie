@@ -1,0 +1,167 @@
+---
+id: skeel
+title: Fair Weather
+---
+// ── The town ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at coast_road
+[id road_scene] *The coast road comes over the shoulder of the down and there below you, all at once, is the Gannet Reach: nine miles of shining water, or of shining sand, depending on the hour, with islands in it, and on the near headland a town of grey roofs going down to a harbour in steps. A track leads off right along the cliff to a little hut on the very end of the headland. The road goes on down into the town, and another, longer, goes away round the head of the Reach toward a line of cliffs on the far side, white with birds.*
+[id road_wreck] [when not courtOver(reach)] [as sign] *Out on the sands a ship lies on her side, stern up, like a dead animal. Even from here you can see people round her.*
+---
+SITUATION fore-scene at fore_street
+[id fore_scene] *Skeel is built of ships. The house-beams are ships' beams, tarred black, with the treenail holes still in them; the doors are hatch-covers; a garden fence is a row of oars stuck in the ground. And on every gable, leaning out over the street, there is a figurehead: a woman with a lyre, a lion, a bishop, a mermaid with her nose gone, a man in a cocked hat, a horse, a child holding a dove. The town calls them the Wooden Saints and knows the name of every one. Fore Street runs along the top of the town, with the church at one end and an inn at the other, and a steep stepped lane, the Drang, falls away between the houses toward the harbour.*
+[id fore_saints] [as feature] *Over the inn door is the biggest of the saints: an admiral in a gilt coat with a telescope under his arm and most of his nose shot away. Under him, the sign: THE ADMIRAL.*
+[id fore_busy] [when daylight() and not courtOver(reach)] [as ambience] *Carts come up the Drang loaded with casks and wet bales, and men walk beside them with their hands on the load, the way you walk beside a coffin.*
+[id fore_after] [when courtOver(reach) and daylight()] [as ambience] *Fore Street is quiet. People speak to each other on doorsteps in low voices, about the winter.*
+---
+SITUATION church-scene at church
+[id church_scene] *A low church, whitewashed, smelling of tar and candles. The roof is a ship's hull turned over, keel to the sky, and from the ribs hang little ship-models, dozens of them, votive, each one made by somebody's hand for somebody who did not come home. Behind the altar a carving of Lir Who Gives: a bearded man rising waist-deep from the sea with both hands held out, full.*
+[id church_psalm] [as feature] *By the door, two boards, both lettered in gilt. The first is the Wreck Psalm, which Skeel sings on the Sunday after a wreck: IF SHIPS MUST FOUNDER, LORD, SEND THEM TO SKEEL. The second, older and better kept, is the charter. Someone oils that one; the wood shines.*
+---
+SITUATION acre-scene at acre
+[id acre_scene] *The Strangers' Acre is the strip of turf between the church and the cliff edge, where Skeel buries what the sea brings it. The stones are small and most of them have no names: A SAILOR. A SAILOR. A WOMAN. A SAILOR, 1291. Over the wall the Reach goes out to the horizon.*
+[id acre_fresh] [when not acreFilled(reach)] [as sign] *Eleven graves have been dug ready along the wall and stand open and empty, with planks over them against the rain: for the Constancy's dead, when the Reach gives them back.*
+---
+SITUATION quay-scene at quay
+[id quay_scene] *A curved stone quay with a harbour inside it no bigger than a field. Herring boats lie in it with their sails furled, and the ferry lugger, and a long, narrow, very old rowing-gig pulled up on the slip with a girl working on her. On the quay: barrows, nets spread to dry, the Wreck-House with its iron-bound doors, and the fish cellars with a loft over them.*
+[id quay_dry] [when lowWater()] [as weather] *The harbour has emptied. The boats lie on the mud, each on its side or propped on its legs, and you can walk round them. It smells of weed and fish and the inside of things.*
+[id quay_full] [when not lowWater()] [as weather] *The harbour is full and the boats ride in it, knocking gently against the wall.*
+---
+SITUATION cellar-scene at cellars
+*Long low vaults with the herring-presses in them, great beams with stones hung on the ends, standing idle. The salt is stacked waiting for fish that did not come. It is very cold.*
+---
+SITUATION loft-scene at net_loft
+[when not courtBegun(reach)] *A long loft under the roof, where the nets are mended in winter. It has been swept, and benches set out in rows, and at the far end, a table with a cloth on it and one chair behind it: for the Wreck Court.*
+---
+SITUATION slip-scene at slip
+*A cobbled slipway goes down off the end of the harbour wall onto the Strand. At its foot a post is driven into the sand with a bell on it, and beside the post the first of the withies: a laurel branch stuck upright, then another, and another, away across the sand.*
+---
+SITUATION parlour-scene at reeve_parlour
+*A narrow, very tidy parlour: two chairs by a grate, a clock, a shelf of ledgers in date order, and on the wall a framed chart of the Reach, old and foxed, with a pilot's soundings on it in faded ink. Under the chart, a blue-painted oar, very old, hung on two pegs like a sword.*
+---
+SITUATION head-scene at head
+*The very end of Skeel Head: turf, thrift, a sheer drop on three sides to the sea, and the whole Reach spread below like a map. A stone hut the size of a cupboard stands on the point with a window on every side.*
+---
+// ── Mother Jago and the Admiral ───────────────────────────────────────────────────────────────────────────────────
+SITUATION tap-scene at taproom
+*A low room built into the hold of a ship, they say, and it feels it: the beams curve, the floor tilts a little toward the fire, and the lamps swing when the door opens. Fishermen with nothing to fish sit at the long table over small beer. On the wall, a painted board with the names of ships that have come to Skeel, and the years. The last name, freshly painted: CONSTANCY.*
+---
+PERSON jago: Mother Jago, at taproom
+Role "who keeps the Admiral". Ancestry human. Profession innkeeper. Peaceable. Pronouns she. Manner cheerful.
+Sells rations for 1 coin from 20. Sells pilchard_pie for 1 coin from 10. Buys wine_cask_kind for 7 coin.
+MOTHER (CONT'D). Come in, come in, mind the floor, it goes downhill.
+*A big woman in a man's waistcoat, with a cloth over one shoulder.*
+MOTHER. You'll be off the coast road. You've come at a bad time or a good one, depending who you ask, and I'm not saying which.
+AGAIN:
+*Mother Jago lifts the cloth off her shoulder at you by way of hello.*
+---
+SITUATION tap-bird at taproom
+[as feature] *Up in the rafters, in among the hams, a small yellow bird hops about and sings, as if it had always lived here. Mother Jago says it came in at the door the morning after the wreck and she has not the heart to put it out.*
+---
+// ── Bartle Tonkin's ropewalk ──────────────────────────────────────────────────────────────────────────────────────
+SITUATION rope-scene at ropewalk
+*A long straight alley of beaten earth behind the houses, two hundred yards of it, roofed with old sails on posts. At one end a great wheel with a handle; down its length, strands of hemp stretched between hooks, being twisted into rope as a man walks backward away from the wheel feeding fibre from a bundle at his waist. It smells of tar and hay.*
+---
+PERSON bartle: Bartle Tonkin, at ropewalk
+Role "rope-maker of Skeel". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+Sells rope for 1 coin from 6. Sells lead_line for 2 coin from 3.
+*A man walking backward down the ropewalk, with hemp round his middle, stops walking backward and looks at you.*
+BARTLE (he says). Rope or work?
+AGAIN:
+*Bartle Tonkin nods without stopping walking backward.*
+---
+// ── Jinny Rowse and the Patience ──────────────────────────────────────────────────────────────────────────────────
+PERSON jinny: Jinny Rowse, at quay
+Role "who sails the Patience". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*A small woman in a man's sea-boots, sitting on a bollard eating an apple with a knife.*
+JINNY (she says). If you want the Patience, (beat) it's three coin for the day, anywhere she'll go, as many times as you like, while there's water. Holm, Skerry, Inish. Not the Craigs, there's no landing.
+AGAIN:
+*Jinny Rowse cuts you a slice of apple and holds it out on the knife.*
+---
+// ── Cuddy Pascoe, the Sands-Guide ─────────────────────────────────────────────────────────────────────────────────
+PERSON cuddy: Cuddy Pascoe, at slip
+Role "the Sands-Guide". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*A long thin man with a bundle of laurel branches under one arm and a staff with a bell on it, wet to the thighs. 'Going out? Don't,' he says, beaming. 'Not on your own. Not your first time. A coin and I'll walk you, and you'll come back with the same number of legs.'*
+AGAIN:
+*Cuddy Pascoe rings his little bell at you.*
+---
+EVENT cuddy_at_slip when lowWater() and daylight() and not at(cuddy, slip)
+(Retract at(cuddy, taproom).) (cuddy to slip)
+---
+EVENT cuddy_at_inn when not (lowWater() and daylight()) and not at(cuddy, taproom)
+(Retract at(cuddy, slip).) (cuddy to taproom)
+---
+SCENE cuddy-teach with cuddy
+> [id cuddy_teach] [once] [when walkedWith(cuddy) >= 1] Ask Cuddy Pascoe how he knows where the soft sand is
+CUDDY (CONT'D). Look at it.
+*He points with his staff.*
+CUDDY. Wet sand shines. Hard sand shines. Soft sand's dull, like a sick dog's eye. And never walk between two withies more than twenty paces apart, because if they're further than that, one's washed out and the sand's moved.
+*He hands you a withy.*
+CUDDY. Right side going out, left side coming in. That's the whole of it. That and four hours. I lost a boy last spring who knew the whole of it and forgot the four hours.
+(learn withy_way_known)
+> [id cuddy_night] [once] [if you know wreck_known] Ask Cuddy Pascoe who was on the sands the night of the wreck
+*His smile goes.*
+CUDDY (CONT'D). Everybody, by morning.
+*He turns a withy in his hands.*
+CUDDY. Before? Nobody. Nobody walks the Strand at night but me, and I was abed.
+*He looks out at the sand.*
+CUDDY. Only the withies were wrong, after. Three of them out by Scarth Bank, pulled and stuck back a yard off, the way a man does who's walking with a lantern and leans on them. I put them right. I never said.
+*He rings the bell, very softly.*
+CUDDY. You don't, in Skeel.
+(learn withies_moved)
+> [id cuddy_wet] [once] [if caughtByFlood] Tell Cuddy Pascoe the sea caught you on the Strand
+*He stops smiling and looks at you properly, up and down, the way you look at someone to count their legs.*
+CUDDY (he says). Four hours. And the fifth is the sea's.
+*Then he rings his little bell at you, softly, twice, which you understand is what he does instead of saying he is glad you are alive.*
+---
+// ── The huer ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION huer-scene at huer_hut
+*A stone hut the size of a cupboard on the very end of Skeel Head, with a window on every side and a speaking-trumpet on a hook. From here you can see the whole Reach, and the open sea beyond it to the west. Painted over the door, very faded: HEVVA.*
+---
+PERSON huer: Old Pender, at huer_hut
+Role "the huer of Skeel". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*An old man with a telescope, who does not take his eye from it.*
+OLD (he says) (softly, to nobody). Hevva. That's what you cry, when you see the herring. The water goes red with them, and you cry Hevva! down the trumpet, and the whole town runs.
+*He lowers the telescope.*
+OLD. I've not cried it in two years.
+AGAIN:
+*Old Pender lifts a hand without turning from the window.*
+---
+SCENE huer-wreck with huer
+> [id huer_wreck] [once] Ask Old Pender what he cries now
+OLD (CONT'D). Wreck.
+*He puts the telescope down.*
+OLD. They pay me the same for wrecks. Four shillings a year to watch the sea, and a share. I cried the Constancy at first light, and the town came running, and I got my share.
+*He rubs his eye.*
+OLD. There was a light on the Craigs before she struck. I saw that too. I didn't cry it. A huer cries what he's paid to.
+(learn craigs_light)
+> [id huer_herring] [once] Ask Old Pender where the herring have gone
+*'Ah.' He brightens. 'Now there's a question. The Lowlanders say we fished them out. Hosken says it's a judgement. My father said the herring go where they're sung for, and they stopped singing for them when the pilots went, because it was the pilots' wives who sang them in.' He looks at you sidelong. 'I don't hold with that. But they came every year he was alive.'*
+---
+// ── The parson ────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hosken: Parson Hosken, at church
+Role "priest of Lir Who Gives". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
+*A round, kind, short-sighted man in a cassock gone green at the seams.*
+PARSON (CONT'D). Welcome to Lir's house. He gives, you know. That is the whole of the theology here, and I have found it to be sufficient.
+AGAIN:
+*Parson Hosken peers at you, and finds you, and beams.*
+---
+SCENE hosken-psalm with hosken
+> [id hosken_psalm] [once] Ask Parson Hosken about the Wreck Psalm
+PARSON (CONT'D). Ah, the Psalm.
+*He looks at the board as at a difficult relative.*
+PARSON. It is very old. It is a prayer for the town to be fed, and if you pray to be fed by the sea you must take what the sea brings.
+*He polishes his spectacles on his cassock, which makes them worse.*
+PARSON. I preached once that we should add a verse, for the drowned. They were very kind about it. Nobody came for three weeks.
+> [id hosken_charter] [once] [if you know charter_known] Ask Parson Hosken about the charter
+PARSON (CONT'D). Neither man nor dog nor cat.
+*He says it with pleasure, like a line of verse.*
+PARSON. It is an old law, older than the Admiral. The idea, I think, was that if anything lived, someone might come for her. A ship with a living thing on her is still somebody's.
+*He looks at the board.*
+PARSON. Hender oils it himself, every week. He says it is the only law on the Reach that has never been broken. I have always thought that a strange thing to be proud of.
+> [id hosken_burial] [once] Ask Parson Hosken about the open graves in the Acre
+PARSON (CONT'D). The Reach gives back its drowned on the third ebb, nearly always. On the Strand, at the wrack line below the Slip.
+*He folds his hands.*
+PARSON. We bury them in the Acre with a stone each, A SAILOR, because we do not know their names. Once a man came from the south to look for his son, two years too late, and walked up and down the Acre reading A SAILOR, A SAILOR, A SAILOR, and then went home.
+*He is quiet a moment.*
+PARSON. I should like, this once, to know their names.
+(learn third_ebb)

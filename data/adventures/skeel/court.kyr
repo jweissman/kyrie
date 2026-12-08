@@ -27,9 +27,7 @@ Module skeel "Fair Weather" {
   Rule hender_rows when toldToConfess(party) and thirdDay() and hour(clock) >= 8 and not henderConfessed(hender) and not henderGone(hender) { Assert henderConfessed(hender). Assert confessedAlone(hender). }
   Relation confessedAlone(group).
   Rule hender_rows_told when confessedAlone(hender) and within(party, skeel) once says "Word goes along Fore Street at mid-morning: the Reeve was seen at first light rowing himself out to the Holm, alone, in his black coat, and came back an hour later and went into the church and has not come out." { }
-  Observe church_hender at church when henderConfessed(hender) and not courtOver(reach) and at(hender, church) "Hender Brask is sitting in the front pew under the hanging ships, not praying, only sitting, with his hat on his knees.".
   Rule hender_sits_church when henderConfessed(hender) and not courtSitting() and not courtOver(reach) and not at(hender, church) { Retract at(hender, wreck_house). Retract at(hender, reeve_parlour). Assert at(hender, church). }
-
   // ── The Wreck Court ───────────────────────────────────────────────────────────────────────────────────────────────
   // Four o'clock on the third day, on the flood, in the net-loft: the Reeve at a table, the town on the benches, and
   // three matters in order. Nobody votes. The Reeve says the words, in front of whoever is in the room.
@@ -47,9 +45,6 @@ Module skeel "Fair Weather" {
   Rule court_constance when thirdDay() and hour(clock) >= 15 and constanceCome(constance) and not occasionBegun(court) and not at(constance, net_loft) { Retract at(constance, taproom). Retract at(constance, acre). Retract at(constance, quay). Assert at(constance, net_loft). }
   Rule court_loveday when thirdDay() and hour(clock) >= 15 and not occasionBegun(court) and not following(loveday, party) and not at(loveday, net_loft) { Retract at(loveday, lamp_room). Assert at(loveday, net_loft). }
   Rule court_kerensa when thirdDay() and hour(clock) >= 15 and not occasionBegun(court) and not travelsWith(kerensa, party) and not at(kerensa, net_loft) { Retract at(kerensa, quay). Retract at(kerensa, reeve_parlour). Assert at(kerensa, net_loft). }
-  Observe loft_court at net_loft when courtSitting() "The net-loft is packed to the walls: Skeel on the benches in its Sunday black, men standing at the back with their hats in their hands, children on the beams. The air smells of tar and wet wool. At the far end Hender Brask sits at the table with the book open in front of him and the charter board, brought from the church, propped against the wall behind him, shining. Loveday Kitto sits alone on a stool in front of the table, in her good shawl, with her hands in her lap.".
-  Observe loft_constance at net_loft as feature when courtSitting() and at(constance, net_loft) "Constance Ferrar stands at the side, by the window, with her ledger, very upright. Nobody stands near her.".
-  Observe loft_ewan at net_loft as feature when courtSitting() and at(ewan, net_loft) "By the stair-head, with his arms folded and a sealing-club in his belt, stands Ewan Marrock, and every head in the loft has turned to look at him, and at the boy with the bandaged head beside him.".
   Rule attending when courtSitting() and at(party, net_loft) and not attended(party) { Assert attended(party). }
   Occasion court "the Wreck Court" at net_loft when thirdDay() and hour(clock) >= 16 {
     Matter call "Hender Brask stands. 'The Wreck Court of the Gannet Reach,' he says, 'under the Admiral's charter. The ship Constancy, Ferrar's, struck on Scarth Bank on the night of Saturday last, in fair weather. If any man here knows of a living thing that came ashore of her, neither man nor dog nor cat, let him say so now.' He waits, with the pen in his hand, and the loft is so quiet you can hear the tide coming in under the floor." for 20 minutes until decided(call).
@@ -58,7 +53,6 @@ Module skeel "Fair Weather" {
     Closes "The Reeve closes the book. The loft empties down the stair in silence, onto a quay where the tide is in and the boats are knocking gently against the wall.".
   }
   Relation decided(matter).
-
   // The first matter: a living thing in the loft, brought forward.
   Action show_dog(actor: group, site: place) "Bring Admiral forward to the Reeve's table" {
     Requires able(actor) and at(actor, site) and at(actor, net_loft) and matterOpen(call) and at(admiral, net_loft) and not dogDrowned(admiral).
@@ -82,7 +76,6 @@ Module skeel "Fair Weather" {
   Rule call_wreck when heard(call) and not livingShown(reach) and not henderConfessed(hender) and not wreckDeclared(reach) and not decided(call) says "'No living thing came ashore of her,' says the Reeve, 'and the Constancy is wreck: two parts to Skeel, one to the Lord Admiral.' He writes it. The loft lets out its breath, all at once, like a sail emptying." { Assert wreckDeclared(reach). Assert decided(call). }
   // Confessed, he will not say wreck.
   Rule call_confessed at net_loft when matterOpen(call) and henderConfessed(hender) and not decided(call) says "He stops. He puts the pen down. 'No,' he says. 'I will not say it.' The loft stirs. He stands up, holding on to the table. 'She is no wreck. I made her one. I put the sea in Loveday Kitto's oil and I hung a light in the Pulpit beside my father's ring, so that she would steer for it, and she did. I did it for you. You will none of you thank me for it, and you are right.' He turns the book round on the table so that they can read it. 'There was a boy alive on a hatch, after. I saw him. The Constancy is no wreck, and her cargo is her owners', and I am done.' And he sits down, and nobody in the loft moves at all." { Assert decided(call). Assert notWreck(reach). }
-
   // The second matter: the Lantern. Spoken for, or let go.
   Action speak_loveday(actor: group, site: place) "Tell the Court the Lantern's oil was cut with seawater" {
     Requires able(actor) and at(actor, site) and at(actor, net_loft) and matterOpen(lantern) and knows(actor, oil_watered) and not lovedayKept(reach).
@@ -114,7 +107,6 @@ Module skeel "Fair Weather" {
   Rule false_light_voids at net_loft when henderExposed(hender) and wreckDeclared(reach) says "Hender Brask draws his pen through a line in the book, slowly, the whole width of the page. 'A ship brought onto the sands by a false light is no wreck,' he says, to the book. 'That is older than the charter. The Constancy's cargo is her owners'.' He does not look up again." { Retract wreckDeclared(reach). Assert notWreck(reach). }
   Rule lantern_confessed at net_loft when matterOpen(lantern) and henderConfessed(hender) and not decided(lantern) says "'The keeper is not at fault,' the Reeve says, without lifting his head. 'She keeps the Lantern, as long as she likes.' Loveday Kitto folds her hands in her lap, and does not turn round." { Assert lovedayKept(reach). Assert decided(lantern). }
   Rule lantern_off when heard(lantern) and not lovedayKept(reach) and not lovedayOff(reach) and not decided(lantern) says "'The keeper is relieved,' says the Reeve, 'with the thanks of the Reach.' Loveday Kitto gets up off her stool and goes down the stair without looking at anybody, and Jack Cawse does not look at her either." { Assert lovedayOff(reach). Assert decided(lantern). }
-
   // The third matter: the winter. What a ship that is no wreck leaves Skeel; and what might be done instead.
   Rule winter_wreck at net_loft when matterOpen(winter) and wreckDeclared(reach) and not decided(winter) says "He reads out the shares, house by house, two parts in three, and Skeel sits and listens to it like a congregation to a blessing. The grain will see them to the spring. The Admiral's third will see to the factor. 'The Admiral's third,' he says at the end, 'is in my gift, and I give a stranger's portion from it to the strangers who worked her,' and looks at you." { Assert decided(winter). }
   Rule winter_bare at net_loft when heard(winter) and notWreck(reach) and not pilotsAgreed(reach) and not decided(winter) and not pilotsPossible() says "There is nothing to say about the winter, and nobody says it. Constance Ferrar, by the window, opens her ledger and closes it again. On the benches people are looking at their hands." { Assert decided(winter). }
@@ -148,12 +140,6 @@ Module skeel "Fair Weather" {
     Otherwise "She does not look up from the ledger. 'They dug eleven graves before they knew whether there was anything to put in them,' she says. 'No.'".
   }
   Relation asked(group, group).
-  Rule court_closes when occasionOver(court) and not courtDone(reach) { Assert courtDone(reach). }
   Relation missedCourt(group).
-  Rule court_missed_by when courtDone(reach) and not attended(party) and not within(party, skeel) and not missedCourt(party) and not courtNoted(party) { Assert missedCourt(party). }
-  Rule court_noted when courtDone(reach) and not courtNoted(party) { Assert courtNoted(party). }
   Relation courtNoted(group).
-  Rule court_missed when thirdDay() and hour(clock) >= 18 and not occasionBegun(court) and not courtDone(reach) { Assert courtDone(reach). Assert wreckDeclared(reach). Assert lovedayOff(reach). }
-  Rule after_wreck_default when courtDone(reach) and not wreckDeclared(reach) and not notWreck(reach) { Assert wreckDeclared(reach). }
-  Rule after_lantern_default when courtDone(reach) and not lovedayKept(reach) and not lovedayOff(reach) { Assert lovedayOff(reach). }
 }

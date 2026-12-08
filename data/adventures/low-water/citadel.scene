@@ -1,0 +1,43 @@
+---
+id: lowwater
+title: Low Water
+description: The Glass Citadel in the outer dark, at the top of the stair that goes up out of Ammerlin in the water: the Assayers at its gate, the hall of receipts, the model of the nine circles, and at its heart the Auditor, whose own heart is set in the Reckoner's ninth wheel.
+---
+PERSON assayers: the Assayers, at glass_gate
+Role "figures of glass, holding scales". Species assayer_kind. Level 4. Numbers 3.
+Called "the Assayer of what is counted", "the Assayer of what is owed", "the Assayer of whether they are equal".
+*The Assayers turn, all three, toward you, and the beams of their scales dip, very slightly, and come level.*
+WARNS:
+*The three Assayers turn toward you together. Their beams have tipped, all three the same way, toward you, and they are walking to level them.*
+---
+THING jars_of_receipt: the jars of counted water, at hall_receipts
+SHELVED. The jars of counted water stand shelved in their thousands, a cupful in each.
+Tries looking.
+---
+THING assay_pan: the empty pan, at hall_receipts
+Holds.
+HELD. Where the broken jar stood there is a gap on the shelf, the shape of a cupful.
+---
+THING circles: the nine circles, at model_hall
+TURNING. The nine circles turn on their tilts, pinned by one light.
+Tries looking.
+---
+PERSON auditor: the Auditor, at auditor_seat
+Role "a voice, and a cold, and the rings in the water round an empty chair". Peaceable.
+*'Received,' says the voice, in exactly the tone of the Office counter, before you have said anything at all. 'You are the Independent Assessor. I have read your commission. It was pinned up by the counter for a week.' The rings in the water widen. 'Sit, if you like. Nothing here is in a hurry but you.'*
+---
+EVENT approach_floor when approach(bowl) < 0
+(Set approach(bowl) to 0.)
+---
+EVENT heart_taken when complete(reckoner) and not doorHeld(reckoner) and not heartRising(bowl) and not heartRecovered(party) and at(ninth_heart, ninth_socket) and not countFalsified(reckoner) and not auditorSettled(bowl)
+(Retract at(ninth_heart, ninth_socket).) (Assert keeps(reflected, ninth_heart).) (Assert heartRising(bowl).) (Set heartDue(bowl) to watch(clock) + 144.)
+---
+EVENT heart_arrives when heartRising(bowl) and keeps(reflected, ninth_heart) and watch(clock) >= heartDue(bowl) and not heartHome(bowl)
+(Retract keeps(reflected, ninth_heart).) (Assert heartHome(bowl).)
+---
+EVENT heart_found when carries(party, ninth_heart) and not heartRecovered(party)
+(heartRecovered)
+---
+EVENT mere_stands when approach(bowl) >= 14 and dark() and not mereStood(bowl) and not complete(reckoner) and not broken(reckoner) and not countFalsified(reckoner) and not auditorSettled(bowl)
+*In the middle of the night the whole Mere stands up. There is no wave and no sound. The water is simply higher, all at once, as if it had never gone: up over the mud, over the planks, up the Ward landing to the fourth step, exactly to the fourth step, where it stood when the oldest people in the Ward were children; and every boat-ring is under water, and the Tench is afloat at the end of her rope. The surface is so still that the whole Bowl stands upside down in it. In the reflection, every lamp in the Ward is lit, though most of the Ward is dark, and on the landing in the reflection people are standing who are not standing on the landing. In the morning the water is back where it was, a long way off across the mud. Nobody in the city speaks of it, the way nobody spoke of the Long Silence; but Isaura Vant goes down at first light and measures the tide-mark on the fourth step, and writes the figure in her book, and underlines it.*
+(Assert mereStood(bowl).) (Assert strikes(reflected_cold, party).)

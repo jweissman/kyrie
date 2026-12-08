@@ -1,0 +1,92 @@
+---
+id: lowwater
+title: Low Water
+description: The Mere Ward: the landing and its gauge steps, Tench Row, Dov Vant's yard and boat, the Ward well, and the people at the bottom of the Bowl.
+---
+// The gauge steps: the Office's marks, cut in the landing stair, going down into the Mere.
+SITUATION landing-scene at ward_landing
+[id landing_scene] [when not familiar(ward_landing)] *The Ward landing: a broad stair of stone going down into the Mere, built for boats to tie up at, with the Office's spans cut on every step and painted. Fishing boats lie along it, and not one of them is afloat. The water stands far below the last painted step, across a flat of grey mud with planks laid over it.*
+[id landing_scene_again] [when familiar(ward_landing)] *The Ward landing, its painted spans going down the stair to the mud.*
+[id landing_gauge] *On the lowest step the Office has painted a new mark this month and a newer one this week. The Ward gauge reads {mere(bowl)} spans.*
+[id landing_low] [when mere(bowl) <= 30] *The Mere is a long way off now. The planks over the mud have been laid three times and given up.*
+[id landing_rising] [if channel_gate is to_mere] [when not draining()] *There is water in the lowest of the old boat-rings again. Children are standing in it, to the shin, shouting.*
+[id children_skip] [if from 15 o'clock] [when hour(clock) < 19 and not wardLeaving(ammerlin)] *Children are skipping on the landing in the last of the sun, two turning a net-rope and one jumping, and all of them chanting: Rise at the Sixth, and the Deep goes up! Count at the Seventh, it takes its cup!*
+---
+SITUATION row-scene at tench_row
+[id row_scene] [when not wardEmpty(ammerlin)] *Tench Row: fishers' houses of tarred timber on stone feet, built for a shore that has walked away from them. Nets hang dry on every rail. Somebody is gutting the few fish there are on a door laid across two barrels, and a queue is waiting for them.*
+[id row_leaving] [when wardLeaving(ammerlin) and not wardEmpty(ammerlin)] *Handcarts in Tench Row, loaded with beds and pots and nets. People are going up the Ward steps with them, and others are standing in their doors watching them go.*
+[id row_empty] [when wardEmpty(ammerlin)] *Tench Row is empty. Doors stand open on bare rooms. A cat sits on a net-rail watching the Mere, which is a pond now, far off across the mud.*
+---
+// The Ward well, which fails at thirty spans.
+SITUATION well-scene at ward_well
+[id well_scene] [when mere(bowl) > 30] *The Ward well: a round stone head with a windlass, older than the houses. The rope is let out much further than it was, by the marks on it.*
+[id well_dry] [when mere(bowl) <= 30] *The Ward well has failed. The bucket comes up with a hand of grey silt in it, and people are queuing for the water-cart from the Dyers' Terrace instead, at a copper a jug.*
+---
+// Dov Vant, his yard, and the Tench.
+SITUATION dov-yard-scene at dov_yard
+*A fisher's yard with a smoke-house, a boat-shed, and a heap of things that are not fish: carved grey stone, green bronze, a block with a hole through it, a broken lintel with letters on it, all sorted into piles by some system of Dov's.*
+---
+PERSON dov: Dov Vant, at dig
+Role "fisher of the Mere Ward, and its loudest man". Ancestry human. Calling warrior. Level 3. Peaceable.
+Pronouns he. Manner jovial.
+*Dov Vant straightens up, wipes his hands on his thighs, and grins at you as if you owed him money and he liked you anyway.*
+---
+PERSON diggers: the Ward diggers, at dig
+Role "fishers turned diggers, with shovels and baskets". Ancestry human. Numbers 6. Peaceable.
+---
+THING tench: the Tench, at ward_landing
+AFLOAT. Dov Vant's boat, the Tench, still floats at the end of the longest plank, in a channel the Ward has dug for her through the mud.
+STRANDED. The Tench lies on her side in the mud at the end of the planks, her channel dried to a crust.
+---
+// At six on the fourth morning, if the diggers are still at it, they break through.
+EVENT breach_safe when watch(clock) >= 420 and hour(clock) == 6 and cofferdam(dig) and not breached(dig) and not digClosed(dig) and not shutBelow(dig) and mere(bowl) <= 34 and at(diggers, dig)
+*Word comes up from the Ward at first light: the diggers are through the wall at the bottom of the Hall's throat. The dam held. Nobody was hurt, and Dov Vant is standing on top of it shouting at the sky.*
+(Assert breached(dig).)
+---
+EVENT breach_drowns when watch(clock) >= 420 and hour(clock) == 6 and not cofferdam(dig) and not breached(dig) and not digClosed(dig) and mere(bowl) > 26 and not shutBelow(dig) and mere(bowl) <= 34 and at(diggers, dig)
+*At first light there is a noise from the Ward like a door the size of a hill slammed shut, and then screaming. The diggers broke the wall at the bottom of the Hall's throat, and the silt went, and the Mere came down after it. Three were in the hole.*
+(Assert breached(dig).) (Assert drowned(diggers).) (Assert dovGrieving(dov).) (Decrease mere(bowl) by 2.) (Retract at(dov, dig).) (dov to dov_yard)
+---
+EVENT breach_dry when watch(clock) >= 420 and hour(clock) == 6 and not cofferdam(dig) and not breached(dig) and not digClosed(dig) and mere(bowl) <= 26 and not shutBelow(dig) and at(diggers, dig)
+*Word comes up from the Ward: the diggers are through the wall at the bottom of the Hall's throat. The Mere has fallen so far that there was nothing above the silt to come in.*
+(Assert breached(dig).)
+---
+SITUATION dov-grief at dov_yard
+[if dov is at dov_yard] [when dovGrieving(dov)] *Dov Vant is sitting on an upturned basket in his yard with his hands hanging between his knees. He does not get up.*
+---
+// Quill's agent, buying.
+PERSON basset: Wenn Basset, at tench_row
+Role "agent of the Millwrights' Guild". Ancestry human. Peaceable. Pronouns he. Manner proud.
+*Wenn Basset tucks his ledger under his arm and gives you a smile with nothing behind it but teeth.*
+---
+EVENT dig_bought when watch(clock) >= 300 and not titlesFrozen(ammerlin) and not digBought(dig)
+*In the Ward, an old woman called Marra Fen signs her plot over to the Guild in Basset's ledger, with her daughter's hand on her shoulder. The plot is the one the dig is on.*
+(Assert digBought(dig).)
+---
+EVENT basset_stopped once when titlesFrozen(ammerlin) and at(basset, tench_row)
+*In Tench Row Wenn Basset reads an Office order with his mouth getting smaller, folds it into his ledger, and walks off up the Ward steps without a word to anyone.*
+(Retract at(basset, tench_row).) (basset to quill_outer)
+---
+EVENT bailiffs_to_dig when digBought(dig) and able(bailiffs) and watch(clock) >= 330 and not clashed(dig) and not at(bailiffs, dig) and not sentAway(bailiffs) and not breached(dig)
+(Retract at(bailiffs, quill_outer).) (Retract at(bailiffs, rim_gauge).) (bailiffs to dig) (Set clashAt(dig) to watch(clock) + 3.)
+---
+SITUATION bailiffs-at-dig at dig
+[if bailiffs is at dig] [when not clashed(dig)] *Three Guild bailiffs in green coats stand on the lip of the dig with cudgels and a paper. Below them in the hole the diggers have stopped, shovels in their hands, and Dov Vant is coming up the ladder.*
+---
+EVENT clash_happens when at(bailiffs, dig) and able(bailiffs) and not clashed(dig) and clashAt(dig) > 0 and watch(clock) >= clashAt(dig)
+*At the dig it comes to cudgels and shovels. It is short and ugly. When it is over, two diggers are bleeding into the mud, the bailiffs have Dov Vant down with his arms tied behind him, and they march him up the Ward steps to the Office cells. The dig is the Guild's.*
+(Assert clashed(dig).) (Assert dovHeld(dov).) (Assert digClosed(dig).) (Retract at(dov, dig).) (Retract at(dov, dov_yard).) (dov to office_cells) (Retract at(diggers, dig).) (diggers to tench_row) (Retract at(bailiffs, dig).) (bailiffs to quill_outer)
+---
+SITUATION cells-scene at office_cells
+*Three cells under the Office, cut in the rock of the terrace, dry and clean and very cold. The doors have measure-marks on them, as if somebody had once worried about the cells being given short.*
+---
+SCENE dov-held with dov
+> [id dov_held] [once] [when dovHeld(dov)] Ask Dov what happened at the dig
+*Dov sits on the cell's bench with a split lip and a look of enormous calm.*
+DOV. They had a paper. Old Marra's plot, Guild's now. I told them where to put the paper.
+*He touches his lip.*
+DOV. Ask my sister if she'll sign my release. Ask her. I want to hear what she says.
+> [id dov_release] [when dovHeld(dov) and travelsWith(isaura, actor) and not released(dov)] Tell Dov he is free to go
+*Isaura unlocks the cell herself. She does not say anything, and neither does he, until he is past her in the door, and then he stops and puts his big hand on top of her head for a moment, the way you would with a child, and goes up the stair. She stands there.*
+ISAURA (to nobody). Noted.
+(Assert released(dov).) (Retract dovHeld(dov).) (Retract at(dov, office_cells).) (dov to dov_yard) (Assert reconciled(isaura).)

@@ -1,0 +1,8 @@
+---
+id: wrongboat
+title: The Wrong Boat
+---
+SITUATION surrender-box with lads
+> [id surrender_box] [unless caught] [unless verseSung] Give the box up to the lads
+*The larger takes it, winds it, and looks at nothing as it plays. 'There,' he says. 'No need for the long way.' The smaller one keeps his eyes on the water. They go off along the towpath, and one of them, as he goes, hums the second line.*
+(time 0) (-1 music_box) (caught)

@@ -1,0 +1,194 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+// ── Captain Pomfret ───────────────────────────────────────────────────────────────────────────────────────────────
+PERSON pomfret: Captain Pomfret, at deck
+Role "the captain of the Contrary Mary". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman with two fingers missing from her left hand is coiling a rope without looking at it.*
+CAPTAIN POMFRET. Hands? Good. I'm two short. Water and bread, three coin at the Silver, and you don't touch the goat.
+AGAIN:
+THE CAPTAIN (to the rope). Still here.
+---
+// ── Sunniva Cleat ─────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON sunniva: Sunniva Cleat, at deck
+Role "who has hired the Mary". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A tall woman in a sailmaker's apron stands at the rail with a sailcloth bag held against her ribs in both arms, the way one holds a child that has finally gone to sleep.*
+SUNNIVA CLEAT. The bag stays with me. That is the first thing, and mostly the last.
+AGAIN:
+SUNNIVA CLEAT (and shifts the bag). Yes?
+---
+// ── Bartle Cresswell ──────────────────────────────────────────────────────────────────────────────────────────────
+PERSON bartle: Bartle Cresswell, at galley
+Role "the Mary's cook". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A man shaped like a barrel is stirring nine pots with one spoon and crying into at least two of them.*
+BARTLE CRESSWELL. Onions. No, it isn't.
+AGAIN:
+BARTLE (without turning round). Soup.
+---
+// ── Ravel Balfour ─────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON ravel: Ravel Balfour, at masthead
+Role "the Mary's pilot". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*An old man lies along the masthead platform with his right ear flat to the wood and his eyes shut.*
+RAVEL BALFOUR. Don't walk heavy. I'm listening to a bit of the Ebb.
+AGAIN:
+RAVEL (to the mast). Mind the boards.
+---
+SCENE ravel-listen with ravel
+> [id ravel_listen] [once] Ask Ravel what he hears
+RAVEL (CONT'D). Sand moving under sand. Salt cooling.
+*His eyes stay shut.*
+RAVEL. Nothing, thank God. It is the quietest place there is, the Ebb, and it is quietest where the sea was deepest.
+(learn ravel_hears)
+> [id ravel_ear] [once] Ask Ravel about his other ear
+RAVEL (CONT'D). The left. Deaf since I was nine, from a fever.
+*He turns his head on the planks and taps it.*
+RAVEL. The Chorus can't get a grip on half a man. I have stood watch at that bowl forty times. It is a great pity, in my profession, to be proof against the only music there is.
+(learn ravel_deaf)
+> [id ravel_drusilla] [once] Ask Ravel about Wet Drusilla
+*He is quiet so long that you think he has gone to sleep.*
+RAVEL BALFOUR. She owed me nothing, (beat) and I'd have given her everything. That is not a thing a pilot says. It is a thing a pilot finds out, over fifty years, from the wrong end.
+(learn ravel_loved)
+> [id ravel_verse] [once] [if you know ravel_loved] Ask Ravel for his verse, here, where she can't hear
+*He raises himself on one elbow and looks down through the hatch to be sure of the deck. Then, very low, in a voice like a rope paying out:*
+RAVEL. On the Bishop's Stair she lost her breeches / and a pilot found them there; / he's kept them folded fifty years / and he never told where.
+*He lies down again.*
+RAVEL (he says). Not in front of her daughter. There's a kindness in not being funny at someone's mother.
+(learn verse_6) (verses +1)
+---
+// ── Tiggs and the goat ────────────────────────────────────────────────────────────────────────────────────────────
+PERSON tiggs: Tiggs, at quay
+Role "the deck boy". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A boy of eleven stands on the quay wall with a rope in one fist. At the other end of the rope a goat is trying to go back down the ladder.*
+TIGGS. Don't touch her. She has views.
+AGAIN:
+TIGGS (who has lost the argument). Mrs Bishop says hello.
+---
+PERSON goat: Mrs Bishop, at quay
+Role "a goat with views". Species goat. Peaceable.
+---
+SCENE tiggs-goat with tiggs
+> [id tiggs_goat] [once] Ask Tiggs about the goat
+TIGGS (CONT'D). Mrs Bishop. Best sink-finder on the Ebb and the worst goat.
+*He holds out a hand to show a scar.*
+TIGGS. Old Drusilla trained her. You send her out on the long rope across anything you don't like the look of. If she stops dead, you don't go.
+(learn goat_lore)
+> [id tiggs_verse] [once] Ask Tiggs to sing the song
+*Tiggs sings it at a run, as if it might get away:*
+TIGGS. Drusilla Sarsby was born in a cart / three days from the nearest well; / the carters poured their last cask on her head / and walked on dry, as the tellers tell.
+*He draws breath.*
+TIGGS. That's the first. Everybody does that one. Then you all do the chorus and put your feet apart.
+(learn verse_1) (verses +1)
+---
+// ── Mabin Hawke and Alfie Wenlow ──────────────────────────────────────────────────────────────────────────────────
+PERSON mabin: Mabin Hawke, at taproom
+Role "the keeper of the Beached Anchor". Profession innkeeper. Ancestry human. Pronouns she. Manner cheerful.
+Peaceable. Sells rations for 2 coin from 4.
+*A broad woman with a sand-racer's squint is polishing a bell with no clapper.*
+MABIN HAWKE. You're the hands for the Mary. You're early, which is the first sign you'll be no use. Sit.
+AGAIN:
+MABIN (and pours). Well?
+---
+SCENE mabin-will with mabin
+> [id mabin_will] [once] Ask Mabin about the will
+MABIN (CONT'D). She had it read in this room, forty people, free beer.
+*Mabin turns the bell.*
+MABIN. Ashes to the Silver, in the Mary, with the song, all nine verses, sung by those that know them. If the sea won't come for that, it's no sea of hers. The whole room laughed. The only one who didn't was Sunniva, and she stayed to the end.
+*She puts the bell down.*
+MABIN. The chorus goes, Haul away, Drusilla, the tide's a long time late; a woman with a sail can wait, and wait, and wait. There are nine verses and nobody has ever sung more than three together.
+(learn will_known) (learn chorus_known)
+> [id mabin_verse] [once] [if you know will_known] [when quantity(actor, gold) >= 2] Stand Mabin a drink and ask for her verse
+*Mabin takes the coins, pours two, and sings with her eyes on the ceiling:*
+MABIN. She married old Alfie for the sake of his well / and drank it down to the mud; / she left him the bucket, she left him the rope, / and a note that said, Thanks. Be good.
+*She drinks.*
+MABIN. He's on the step now. He'll want to talk. Don't let him hold your sleeve.
+(Decrease quantity(actor, gold) by 2.) (learn verse_2) (verses +1)
+> [id mabin_stool] [once] [if you know will_known] Ask Mabin about the stool by the window
+MABIN (CONT'D). Hers.
+*Mabin does not look at it.*
+MABIN. Six winters she sat there, every afternoon, watching the sail-loft door across the quay. Never crossed. Pride, or the other thing.
+*She shifts a mug.*
+MABIN. The last night, someone went the other way, and sat up with her, and I brought up the tea. I'll not say who. You'll have guessed, and if you haven't, it isn't yours to.
+(learn last_night)
+---
+SITUATION buy-cask
+> [id buy_cask] [when at(mabin, site) and casks() < 7 and leg() == 0] Buy a cask of water from Mabin, 3 coin
+*Mabin has a boy roll a small cask down to the quay for the Mary.*
+MABIN. Three. It's cheaper than the sea would be.
+(2 minutes) (pay 3 gold) (casks +1)
+---
+PERSON alfie: Alfie Wenlow, at step
+Role "a very old man on the step". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*An old man sits on the step in a coat that was good once, with a letter folded very small in one fist.*
+ALFIE WENLOW. Is it today? It's today. I had it as Thursday.
+AGAIN:
+ALFIE. Are you still going? Good. Good.
+---
+SCENE alfie-note with alfie
+> [id alfie_note] [once] Ask Alfie about the note she left him
+ALFIE (CONT'D). Thanks. Be good.
+*He unfolds the letter and refolds it.*
+ALFIE. Forty-one years. I wrote back the same week, and I have been trying to send it ever since. She had no address. She had a ship.
+*He laughs.*
+ALFIE. She drank my well dry and I never hated her. A well's for drinking. It only seemed a pity not to have been asked.
+(learn alfie_note_known)
+> [id alfie_bucket] [once] [if you know alfie_note_known] Ask Alfie about the bucket
+ALFIE (CONT'D). In the cupboard.
+*He leans on his stick and gets up one inch at a time.*
+ALFIE. I filled it every morning for forty years, in case.
+*He is gone for a long while and comes back with a wooden bucket, scrubbed to the colour of bone.*
+ALFIE. Tip it in for me. Anywhere she is. It's the same water. It is only a bit older.
+*He puts it in your hands.*
+ALFIE. Tell her I kept the bucket.
+(+1 ds_bucket)
+---
+// ── Old Cleat ─────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON cleat: Old Cleat, at loft
+Role "the sailmaker". Ancestry human. Pronouns he. Manner acerbic. Peaceable.
+*An old man with a palm like a leather mitten is sewing a seam as long as a street. He does not look up.*
+OLD CLEAT. If it's the Sarsby woman, she's not for sale, and if it's the Mary, the answer's no.
+AGAIN:
+CLEAT (and bites the thread). Still here?
+---
+SCENE cleat-sarsby with cleat
+> [id cleat_sarsby] [once] Ask Cleat about Drusilla Sarsby
+OLD (CONT'D). She left a basket on my floor with a jib in it that was better than anything I'd cut in forty years.
+*The needle goes in and comes out.*
+OLD. I have never forgiven her for the jib. It was the right cloth, the right cut. The child had it round her like a flag. I could not so much as complain.
+(learn quay_child)
+> [id cleat_verse] [once] [if you know quay_child] Ask Cleat for his verse
+CLEAT. Once, (beat) for the sheets, and not for her.
+*He sings it flat and quick, without looking up:*
+OLD. She rigged the Mary in Dryquay's sheets / and kept her a point off the wind; / she was home in a week with the beds all made / and nobody asked where she'd been.
+*The needle comes out.*
+OLD. A point off the wind, mind. The Mary will run a point off and carry a loft-sail over, and nobody sails her so but a fool or a Sarsby.
+(learn verse_4) (learn point_off) (verses +1)
+> [id cleat_sunniva] [once] [if you know quay_child] Ask Cleat about Sunniva
+OLD (CONT'D). She is a good sailmaker and a bad liar.
+*He puts down the work for the first time.*
+OLD. Tell her supper is at six. Same as always. She will say she isn't hungry. Tell her I made too much.
+*He picks up the seam again.*
+OLD. I'm not coming down the ladder. I am eighty-one, and I have made that ship's sails, and I will not see her go.
+(learn cleat_message)
+---
+// ── Perpetua Pennyfeather ─────────────────────────────────────────────────────────────────────────────────────────
+PERSON perpetua: Perpetua Pennyfeather, at hulk_hold
+Role "who lives in the Magnanimous". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*A woman in nine shawls is frying something in the middle of the iron floor.*
+PERPETUA PENNYFEATHER. Nothing I sell is for sale to anyone who hasn't heard me sing. Sit down. It won't hurt, and it isn't long.
+AGAIN:
+PERPETUA. Back. Good. Sit.
+---
+SCENE perpetua-sing with perpetua
+> [id perpetua_sing] [once] Sit, and hear Perpetua sing
+*She sings one note, from the bottom of herself, without opening her mouth very wide. It is lower than you thought a voice went. The jars on the shelves begin to hum with it. Your ribs hum. Then she opens her mouth, and what comes out is the seventh verse, in that low note, one word to a breath:*
+PERPETUA. She outsang the Singing in the Chorus bowl / with a note from the floor of her chest; / the dunes lay down and the sand lay still / and she left a cask for the rest.
+PERPETUA (says Perpetua). That's the way. Not loud. Under. The Singing is a high thing and it wants something to lie down on.
+(learn verse_7) (learn low_note) (verses +1)
+> [id perpetua_drusilla] [once] Ask Perpetua about Drusilla
+PERPETUA (CONT'D). I was her deckhand, the night of that verse. I held the line while she held the note.
+*She turns the pan.*
+PERPETUA. After, I came here. Twenty years. The Singing finds me every night and I answer it. I have never had so good a conversation.
+*She prods the fire.*
+PERPETUA. She came by the year before she died. Left a cask. Said the rest of us might need it. I thought it a poor sort of present, a cask of water, in a place like this. It's in the bilge, under the third rib. I have not liked to touch it.
+(learn cask_known) (learn bilge_known)

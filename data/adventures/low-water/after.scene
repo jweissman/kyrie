@@ -1,0 +1,155 @@
+---
+id: lowwater
+title: Low Water
+description: What people say once things have happened: after the Seventh is sung again, after the Hearing, after the count, and before the Assessor goes.
+---
+// Dov, after.
+SCENE dov-after-kept with dov
+> [id dov_after_kept] [once] [when hearingDone(ammerlin) and wardKept(ammerlin) and not drowned(diggers)] Ask Dov how the Ward is
+DOV (CONT'D). Still here.
+*Dov grins, and it is the first unguarded thing you have seen him do.*
+DOV. The Office froze Basset's buying and the Council's to examine the titles, which Measure says means the Office will read every deed in the Ward aloud in the square for a month and argue about commas. Good. Let them.
+*He looks out at the mud.*
+DOV. And the water'll come back. Slow. My grandson'll fish off the fourth step.
+*He thinks.*
+DOV. I haven't got a grandson. I'd better get on with it.
+> [id dov_after_sealed] [once] [when quillDeal(quill) and decided(council)] Ask Dov how the Ward is
+*Dov looks at you for a long moment before he answers.*
+DOV (CONT'D). The Guild has the dig. And the Hall. And half Tench Row, sealed by the Office, my sister's hand on the seal.
+*He is not shouting, which is worse.*
+DOV. The water's coming back, they tell me. Good. We'll be able to see it from the Guild's fence.
+*He turns away.*
+DOV. You did right by the Mere, Assessor. You did right by everything but us. That's what the Ward always gets: right by everything but us.
+> [id dov_engine] [once] [if you know engine_seen] Tell Dov what is under the Ward
+*Dov listens to all of it with his arms folded. 'Under us,' he says at the end. 'All the time. Drinking the Mere through a hole in the floor, counting.' He laughs, short. 'My grandfather used to say the Mere had a bottom made of ears. To listen to the fishermen lie. I thought it was a joke.' He spits, thoughtfully. 'What's it counting?' You tell him what Halm thinks. 'Souls,' says Dov. 'Huh. Well, it's had a few of ours. It can count those.'*
+> [id dov_dam_after] [once] [when cofferdam(dig) and breached(dig) and not drowned(diggers)] Ask Dov how it went at the breach
+DOV (CONT'D). Dry as a sermon.
+*He is enormously pleased with himself and is trying to be pleased with his sister instead.*
+DOV. Hob put the pick through and the dam held and the silt just sat there, and a cold wind came up out of the hole like a cellar's breath.
+*He clears his throat.*
+DOV. Hob Kettle and his girl were in that hole. Tell Measure. No, I'll tell her. I'll tell her myself.
+---
+// Quill, the sophist, and after.
+SCENE quill-believe with quill
+> [id quill_believe] [once] [when met(quill, quill_room)] Ask Quill whether he believes his own arguments
+HARROW (CONT'D). Which ones?
+*Quill is delighted to be asked.*
+HARROW. I was trained by a man in Corran who made us argue both sides of everything, twice, and then tell him which we had believed. The trick, he said, is that you always believe the one you're making while you make it. It's the only way to make it well.
+*He turns his glass.*
+HARROW. So: yes. Always. While I'm saying it. Afterwards I go back to believing what's useful, which is a different discipline.
+*A pause, and something more honest.*
+HARROW. It's very restful, Assessor, never having to be only one person. You should try it. No. You shouldn't. You'd be bad at it, and that's why I trust you.
+> [id quill_after_renewed] [once] [when charterRenewed(ammerlin)] Ask Quill how the Guild stands now
+HARROW (CONT'D). Solvent.
+*He says it like a man tasting a wine he had given up on.*
+HARROW. The creditors have been told about the charter, and believed it, which in my trade is the same thing as money. The hands are paid.
+*He looks at you over the glass.*
+HARROW. You might have named me. It would have been easy, and half the hall wanted it. I've been wondering why you didn't.
+*He answers himself before you can.*
+HARROW. Because it wasn't true. How tiresome. How very rare.
+> [id quill_after_lost] [once] [when charterLost(ammerlin)] Ask Quill how the Guild stands now
+HARROW (CONT'D). Ruined.
+*Quill is quite calm.*
+HARROW. Candlemas, as I said. The creditors will have the mills, and the mills will stand, because a mill without water is a brick barn.
+*He pours, and does not drink.*
+HARROW. Four hundred people. I said I'd like you to remember them, Assessor. I hope you did, when you were deciding.
+*He sets the glass down.*
+HARROW. And the Mere will go on falling. You know it will. Write to me in the spring and tell me which of us was the sliver.
+---
+// The Registrar, after.
+SCENE fenn-after with fenn
+> [id fenn_after] [once] [when decided(council) and not registrarsFinding(ammerlin)] Ask the Registrar what she makes of the Finding
+*Registrar Fenn does not stop writing for a while.*
+REGISTRAR. I asked you for something that would still be standing at the end of the afternoon. It's still standing. That is more than I have managed in eleven years.
+*She looks up.*
+REGISTRAR. You also showed the Council that the Office's own ledger was wrong for three years, in front of the whole Bowl, with my best clerk reading it out. I shall be answering for that until I retire.
+*She caps her pen.*
+REGISTRAR. I find I don't mind. That's the part I can't account for.
+> [id fenn_vant_after] [once] [when decided(council) and not registrarsFinding(ammerlin)] Ask the Registrar what will become of Clerk Vant
+REGISTRAR (CONT'D). Second Grade, whether she likes it or not.
+*The Registrar almost smiles.*
+REGISTRAR. She'll tell me she'd rather measure than check other people's measuring. I'll tell her that's exactly why. She'll say noted.
+*She caps her ink.*
+REGISTRAR. She stood up in the Moot Hall and said the Office was wrong, with the Office's seal behind her. I've wanted somebody to do that for eleven years. I never thought it would be a Third Grade clerk from the Ward.
+---
+// The Sounding, after.
+SCENE tamsin-after with tamsin
+> [id tamsin_after] [once] [when restoredForGood(bowl)] Ask Merrin how the singing is now
+MERRIN (CONT'D). Packed.
+*Merrin is glowing.*
+MERRIN. More than before. People come to hear the Seventh. The counting one.
+*She giggles.*
+MERRIN. Jessa says we're the lock-keepers now, all of us, and the boys at the back have started calling the low notes the Cupful.
+*Then, seriously:*
+MERRIN. Cantor Orr says if we sing it wrong the Ward goes dry. She's joking. She's mostly joking. Nobody sings it wrong.
+---
+SCENE fisk-right with fisk
+> [id fisk_right] [once] [if you know hymn_cause] [when restoredForGood(bowl)] Ask Precentor Penhale whether he was right
+*Penhale draws himself up for a speech, and then, unexpectedly, does not make it.*
+PRECENTOR. I said it was the Remainders. I said the dead were going down and away.
+*He looks down through the grating at the black water.*
+PRECENTOR. It was the Remainders. It was not the dead. It was a gate, and a machine, and a girl's reform, and a boy's book.
+*He is silent.*
+PRECENTOR. I had the conclusion and none of the reasons. That's not faith, Assessor. That's luck wearing a cassock.
+*And then, with a flicker of his old self:*
+PRECENTOR. Still. I'll take the luck.
+---
+SCENE orr-after with orr
+> [id orr_after] [once] [when orrStanding(orr) and hearingDone(ammerlin)] Ask Cantor Orr how she is
+CANTOR (says Cantor Orr). Old. Sorry. Busy. In that order, most days.
+*She plays a chord, in tune for once.*
+CANTOR. The young sing the Seventh as if it were the best part, which it isn't, and I let them, because it's the part that's for something.
+*She closes the lid.*
+CANTOR. I'll tell you what I didn't expect. I didn't expect to like the counting. Four low notes, alike. I hated them for fifty years. Now I stand in the loft and the whole nave counts with me, and under the floor something counts back.
+*She looks at you.*
+CANTOR. It's the best building I've ever stood in.
+---
+SCENE abel-seventh with abel
+> [id abel_seventh] [once] [when restoredForGood(bowl) and not abelComes(abel)] Tell Abel Tarrant the Seventh is sung again, and the Deep comes down
+*Abel does not say anything at all. He gets up, takes the brass horn off its nail, looks at it, and puts it back.*
+ABEL. Tonight. I'll go down tonight. I'd like to see it the once more. If Piet will have an old man on his bench.
+*He is already looking for his coat.*
+(Assert abelComes(abel).)
+---
+EVENT abel_goes_down when abelComes(abel) and hour(clock) == 18 and at(abel, lusk_room)
+(Retract at(abel, lusk_room).) (abel to ninth_lock)
+---
+EVENT abel_goes_home when abelComes(abel) and hour(clock) == 22 and at(abel, ninth_lock)
+(Retract at(abel, ninth_lock).) (abel to lusk_room) (Retract abelComes(abel).) (Assert abelSaw(abel).)
+---
+SITUATION abel-and-piet at ninth_lock
+[if abel is at ninth_lock] [if piet is at ninth_lock] *Abel Tarrant and Piet Harl sit side by side on the keeper's bench, the old man and the young one, both with their hands on their knees, both watching the Deep Gate, neither saying anything.*
+---
+SCENE abel-saw with abel
+> [id abel_saw] [once] [when abelSaw(abel)] Ask Abel how it was, at the Ninth Lock
+ABEL (and his voice goes). Same as ever. Same as it ever was. Up at the Sixth, down at the Seventh. Cupful.
+*He wipes his eyes on his sleeve without any embarrassment at all.*
+ABEL. Piet wrote it in capitals. I told him off.
+*He laughs.*
+ABEL. I didn't mean it.
+---
+// Sella, after.
+SCENE sella-after with sella
+> [id sella_after] [once] [when paidHands(sella)] Ask Sella Quenby whether the hands were paid
+SELLA (CONT'D). Lammas to now, every penny.
+*Sella does not quite smile.*
+SELLA. You said it first, at the Council. Before anything. I was at the back. I heard it.
+*She looks at the hammers going.*
+SELLA. I had a bet with myself you'd forget.
+*A pause.*
+SELLA. I'm glad I lost.
+> [id sella_forgotten] [once] [when promised(party, sella) and hearingDone(ammerlin) and not laid(ex_hands)] Ask Sella Quenby how things are at the mills
+*Sella does not look at you.*
+SELLA. You promised. First, before anything. I gave you the report on it.
+*She turns back to the hammers.*
+SELLA. I had a bet with myself you'd forget. I won.
+---
+// The Bowl, later: what a company that stays, or comes back, finds.
+SITUATION later-ward-filling at ward_landing
+[when decided(council) and mere(bowl) >= 38 and not draining()] *There is water at the lowest painted step of the Ward landing again, and somebody has tied a boat to the old ring there, out of hope rather than need.*
+---
+SITUATION later-ward-empty at tench_row
+[when complete(reckoner) and not completedFed(reckoner) and wardEmpty(ammerlin) and watch(clock) >= completedAt(bowl) + 144] *A Guild cart is loading the Ward's last nets. On a door somebody has chalked, in the Lock-Rhyme's beat: RISE AT THE SIXTH AND THE DEEP GOES UP. Under it, in another hand: AND NEVER CAME DOWN.*
+---
+SITUATION later-sounding at nave
+[when restoredForGood(bowl) and hearingDone(ammerlin)] *Someone has painted the Seventh Remainder round the rim of the bronze grating in the Sounding's old notation, four low marks over and over, all the way round, like a fence.*

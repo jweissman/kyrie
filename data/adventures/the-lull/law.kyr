@@ -7,7 +7,6 @@ Module lull "The Lull" {
     says "At sunset {?i} comes apart in your pack, the way frost goes off a pane: it is there, and then it is a little loose stuff, and then it is not even that." {
     Spend ?k from party. Assert at(?i, limbo). Assert ravelled(?i).
   }
-
   // ── On What Holds ─────────────────────────────────────────────────────────────────────────────────────────────────
   // Aldith Mote, the junior Glosser, suspects the twelfth Gloss. With a Sixer's help she tries it: a cairn stacked for
   // a coin; a skep set for a coin by a man who loves bees; and what the company sees of gifts given to win, and of
@@ -16,10 +15,6 @@ Module lull "The Lull" {
   Topic aldith_test with aldith "Offer to help Aldith Mote test the twelfth Gloss" when lullOpen() and knows(actor, glosser_doctrine) and not aldithTesting(aldith) once {
     Says "Aldith goes pink to the ears. 'Would you? Nobody in the Lull can, you see; we can't do anything for wages without meaning to see if it holds, and then we mean it, and it's spoiled.' She is already writing. 'Two things. First: I give you a coin, and you stack me a cairn on the Glossary step, for the coin. Second: there's Hob Linsey at the tarn, who loves his bees more than his life. If he'd take a coin to set a skep in the Gardens, he'd be working for wages at a thing he loves. Gloss twelve says it ravels.' She bites the pencil. 'I don't think it will.' She gives you two coins. 'And anything else you see at sunset, tell me. Anything that holds that shouldn't, or goes that shouldn't.'".
     On discuss { Assert aldithTesting(aldith). Increase quantity(actor, gold) by 2. }
-  }
-  Thing cairn "a cairn on the Glossary step" at limbo {
-    State stacked "On the Glossary step stands a neat cairn of river stones, stacked for a coin.".
-    State scattered "On the Glossary step lie a few river stones, scattered, where a cairn stood.".
   }
   Initially Assert state(cairn, stacked).
   Action stack_cairn "Stack a cairn of river stones on the Glossary step, for Aldith Mote's coin" at green {
@@ -35,11 +30,6 @@ Module lull "The Lull" {
   Observe cairn_seen at green when at(cairn, green) and state(cairn, scattered) and lullOpen() and not knows(party, wage_ravels) "On the Glossary step, river stones lie scattered where your cairn stood." teaches wage_ravels.
   Discovery wage_ravels "Work done in the Lull for wages, by someone who does not care for it, comes undone at sunset: the cairn you stacked for Aldith Mote's coin fell back into the river's order.".
   Rule cairn_cleared when lullOpen() and hour(clock) == 7 and at(cairn, green) and state(cairn, scattered) { Assert at(cairn, limbo). }
-  // Hob Linsey and the skep.
-  Thing skep "a new skep in the Gardens" at limbo {
-    State set "A new straw skep stands on a plank in the Gardens, with bees already finding it.".
-    State held "The skep Hob Linsey set for a coin stands in the Gardens, and the bees are in and out of it.".
-  }
   Initially Assert state(skep, set).
   Rule skep_holds when lullDusk() and at(skep, gardens) and state(skep, set) { Assert state(skep, held). }
   Observe skep_seen at gardens when lullOpen() and at(skep, gardens) and state(skep, held) and not knows(party, loved_wage_holds) "Hob Linsey's skep, set for a coin, is still standing in the Gardens, bees and all." teaches loved_wage_holds.
@@ -62,7 +52,6 @@ Module lull "The Lull" {
     Says "Simeon puts down his pen. 'Meaning,' he says. 'Not love.' He sits back. 'Spite holds,' he says slowly, and you see his shoulders begin to shake, and it is a moment before you understand that he is laughing. 'Twenty years I kept the gloss that love is the law, and a Pryce boy has proved it with a rude stone.' He wipes his spectacles on the apron. 'I was wrong. I should like to see that board before they paint it out.'".
     On discuss { Assert simeonWrong(simeon). Assert acceptsEscort(simeon, actor). }
   }
-
   // ── The Gift Hall bench ───────────────────────────────────────────────────────────────────────────────────────────
   // Piran Trewin leaves limewood offcuts on the bench for anyone. Make something there for someone; at sunset it
   // holds if you meant it, which is to say if you have come to care for them, and comes apart if you were only being
@@ -71,16 +60,8 @@ Module lull "The Lull" {
   Initially Assert canMakeFor(linnet). Initially Assert canMakeFor(hester). Initially Assert canMakeFor(corin). Initially Assert canMakeFor(tobias).
   Initially Assert canMakeFor(wenna). Initially Assert canMakeFor(dorcas). Initially Assert canMakeFor(piran).
   Relation met(group, group).
-  Rule meeting when addressed(?p, ?c) and not met(?p, ?c) { Assert met(?p, ?c). }
-  Rule cares_hester when hesterTrust(hester) >= 2 and not cares(party, hester) { Assert cares(party, hester). }
-  Rule cares_corin when corinTrust(corin) >= 2 and not cares(party, corin) { Assert cares(party, corin). }
-  Rule cares_tobias when tobiasConfessed(tobias) and not cares(party, tobias) { Assert cares(party, tobias). }
-  Rule cares_wenna when (wennaTold(wenna) or abelTold(abel)) and not cares(party, wenna) { Assert cares(party, wenna). }
-  Rule cares_dorcas when dorcasKnowsHeads(dorcas) and not cares(party, dorcas) { Assert cares(party, dorcas). }
-  Rule cares_piran when piranKnowsIll(piran) and not cares(party, piran) { Assert cares(party, piran). }
   Kind keepsake_kind "a little limewood carving you made" is gear worth 0 weighing 0 described "A small thing of pale limewood, whittled at the Gift Hall bench from one of Piran Trewin's offcuts: not very good, and yours.".
   Item keepsake "a little limewood carving you made" is keepsake_kind at limbo.
-  Observe bench_scene at gift_hall as feature when lullOpen() "Under the window at the end is a long bench with a box of limewood offcuts on it, and knives, and a card: FROM PIRAN, FOR ANYBODY.".
   Action make_keepsake(actor: group, who: group, site: place) "Sit at the Gift Hall bench and carve something for {who}" at gift_hall {
     Description "Whether it lasts the sunset depends on whether you meant it.".
     Requires lullOpen() and hour(clock) < 19 and canMakeFor(who) and met(who, actor) and at(keepsake, limbo) and not benchUsed(actor).
@@ -88,17 +69,5 @@ Module lull "The Lull" {
     On success { Retract at(keepsake, limbo). Give keepsake to actor. Assert madeFor(keepsake, who). Assert benchUsed(actor). }
     Result "You sit at the bench for two hours with a knife and a lump of limewood, and the light moves across the floor, and a child comes and watches and goes away again, and what comes out of the wood is small and lopsided and, you think, recognisably what you meant. You put it in your pack for sunset.".
   }
-  Rule bench_resets when hour(clock) == 0 and benchUsed(?g) and at(keepsake, limbo) { Retract benchUsed(?g). }
-  Rule keepsake_meant when madeFor(keepsake, ?w) and not cares(party, ?w) and not unmeant(keepsake) and not keepsakeKept(keepsake) { Assert unmeant(keepsake). Assert ownRavel(keepsake). }
-  Rule keepsake_cared when madeFor(keepsake, ?w) and cares(party, ?w) and unmeant(keepsake) { Retract unmeant(keepsake). }
   Relation keepsakeKept(item).
-  Rule keepsake_ravels when lullDusk() and unmeant(keepsake) and carries(party, keepsake) and madeFor(keepsake, ?w)
-    says "At sunset the little carving in your pack comes apart into shavings, curl by curl, until there is only a pinch of pale dust. You were being kind. Kind is not the same." {
-    Spend keepsake_kind from party. Assert at(keepsake, limbo). Retract madeFor(keepsake, ?w). Retract unmeant(keepsake).
-  }
-  Rule keepsake_ravels_given when lullDusk() and unmeant(keepsake) and keeps(?w, keepsake) and madeFor(keepsake, ?w)
-    says "Somewhere in Linger, at sunset, a little limewood carving comes apart in somebody's hand into shavings." {
-    Retract keeps(?w, keepsake). Assert at(keepsake, limbo). Retract madeFor(keepsake, ?w). Retract unmeant(keepsake).
-  }
-  Rule keepsake_holds when lullDusk() and madeFor(keepsake, ?w) and not unmeant(keepsake) and not keepsakeKept(keepsake) { Assert keepsakeKept(keepsake). }
 }

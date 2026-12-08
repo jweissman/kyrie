@@ -1,0 +1,58 @@
+---
+id: lowwater
+title: Low Water
+description: Links outward from the Bowl: a black stair in a college read by Halm from afar, a Prefect's writ of keeping laid before him, a notice calling surveyors to a lighthouse, and the almanack woman.
+---
+// ── A world event, read: Halm hears of the square ───────────────────────────────────────────────────────────────
+SITUATION lore-taproom-square at taproom
+[when befell(slack_opened)] *A fat envelope with a Corran seal has been left against the Full Measure's tap by a carter who did not wait. Ruan Tell has read the outside, which is as far as he reads. 'For Teodor Halm,' he says. 'Third this month. They are all in the same hand, and all say the same thing in the corner: URGENT, THE SQUARE.'*
+---
+SCENE lore-halm-black with halm
+> [id lore_halm_black] [once] [when befell(slack_opened)] Ask Halm what the letters from Corran say
+*Halm has them fanned in one hand like cards.*
+TEODOR. A square. Black. Let into a floor at Sennet, under a college that has been sitting on it for six hundred years and calling it a paving stone. They have opened it. There is a stair.
+*He is delighted and appalled in about equal parts.*
+TEODOR. Dun Rì has always said the Aeneans built its engines. It is the Collegium's one article of faith. It is not true, and I have been saying so since I was twenty-five, and now a lot of people in good coats are standing on a floor and finding out. Nothing there is Aenean but the lettering.
+*He puts the letters down.*
+TEODOR. I should like to go. I will not. I have a Reckoner.
+(learn lore_halm_square)
+> [id lore_halm_writ] [once] [if you hold prefects_writ] Show Halm the fair copy of the Prefect's writ
+*Halm reads it standing, which he never does, and then sits down on the dig's wet edge.*
+TEODOR. Servandam. Servandam, servandam. Not debendam.
+*He looks up with the wild patience of a man who has found his own mistake in someone else's handwriting.*
+TEODOR. Every footnote in four hundred years of the Collegium says OWED. We have been turning custodire into debere because a copyist at Corran had a debtor's nerves. KEPT. Kept, not owed. It changes the hymn.
+*He hands the copy back at arm's length, as if it might go off.*
+TEODOR. Who wrote this out? A woman in a chapel, you said? Tell her the Lesser Instruments collects things, and has just been shown it was holding the wrong thing for four hundred years.
+(learn lore_writ_kept)
+---
+// ── An entry point: a call for surveyors ────────────────────────────────────────────────────────────────────────
+SITUATION lore-measures-notice at measures_square
+*Pinned under the Office's lamp, in a printed hand: THE COLLEGIUM OF MEASURES AT SENNET WOULD HAVE SURVEYORS, CHAIN-BEARERS AND ANY HAND THAT CAN READ A FOOT-RULE AT THE PHAROS ON SKERROW, TO TAKE THE LAMP-ROOM TABLE. PASSAGE FROM TOLLETH ON THE PACKET DOROTHEA, SAILINGS CHALKED ON THE QUAY BOARD. APPLY TO MISTRESS ODILE QUINT. Under it a clerk has written, in pencil: the Registrar says this is not our Office. Someone else has written: it is the Office's foot.*
+---
+SCENE lore-ruan-cattermole with ruan
+> [id lore_ruan_cattermole] [once] Ask Ruan Tell who has been through lately with something to sell
+RUAN. Cattermole. Five almanacks and a rubbing. All five say a different year and she sold the lot, so somebody in Ammerlin is eleven years late or twenty-two years early, and I do not like to ask which.
+*He wipes the bar.*
+RUAN. The rubbing was off a bench in a church by the sea, wax on rag, with notches on it like a gate-tally. She left it for Halm. Halm has not slept. She went on north to Merrowdale. She said there is a notice there: forty crowns, for a giant. She said, a pedlar can always do business where a giant is wanted.
+(learn lore_cattermole_bowl)
+---
+SCENE lore-halm-rubbing with halm
+> [id lore_halm_rubbing] [once] [if you hold tally_rubbing] Show Halm the wax rubbing of a keeper's tally
+*Halm takes it by the corners, because he knows better than to touch a rubbing, and lays it on his knee.*
+TEODOR. Three notations. The old, the ruled, and these.
+*His finger hovers over the stroke and the ring.*
+TEODOR. This is the Reckoner's. Not like. Is. I have this very mark in the ninth column of the Nine, which the Office calls the Remainder and writes in red.
+*He sits back.*
+TEODOR. The Bowl owed it. A church by the sea kept it. Two places counting the same sum for the opposite reason.
+*He looks at you, delighted and a little afraid.*
+TEODOR. Where did you get this, and have they got more?
+(learn lore_rubbing_halm)
+---
+SCENE lore-fenn-surety with fenn
+> [id lore_fenn_surety] [once] [if you hold surety_terms] Show the Registrar the Ninth Valuer's note on a surety
+*Registrar Fenn reads it twice and puts the second reading in her face where you can see it.*
+REGISTRAR. Answers for the keeping named, (beat) and where none is named, for all.
+*She takes a pen and a half-sheet and copies the last clause out in her own hand.*
+REGISTRAR. I have been drafting the Office's liability for nine years and I could not have said it so well.
+*She blots the half-sheet, folds it, and puts it into her cuff where she keeps what she means to be asked about.*
+(learn lore_surety_fenn)

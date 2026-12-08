@@ -1,31 +1,8 @@
 Module skeel "Fair Weather" {
-  // ── Seal Skerry ───────────────────────────────────────────────────────────────────────────────────────────────────
-  // A low black rock beyond the Holm, by boat only, where the grey seals haul out. Ewan Marrock lives on it alone, by
-  // sealing: oil, skins, and the wrack. Seven years ago his wife Morva went, and Skeel says she went back into the sea,
-  // being a seal-woman, as everybody knew; and Ewan has let them say it. On the morning after the wreck he found a boy
-  // on a hatch in the weed at the haul-out, and has hidden him, because he knows what Skeel is.
-  Observe landing_scene at skerry_landing when true "A shelf of black rock with weed on it, slippery, and a ring in the rock to tie up to. Behind it the Skerry humps up, all rock and sea-pinks, with a turf bothy crouched in the lee of it, smoke going sideways from a hole in its roof. Seal-skins are pegged out to dry on the rock, and a coracle lies upside down like a black beetle.".
-  Observe haul_scene at haulout when true "The haul-out: a long sloping slab of rock running down into the sea at the Skerry's western end, and lying on it, packed close, like people on a beach on a feast day, the grey seals: forty, fifty, great mottled cows and their white pups and a bull or two as long as a boat, rolling, scratching, groaning, watching you with enormous wet black eyes.".
-  Observe haul_evening at haulout as ambience when evening() "As the light goes, the seals begin to sing: a long, rising, falling, human sound, one voice and then another, out across the water, like women calling to each other from boats.".
-  Observe bothy_scene at bothy when true "Inside the bothy: smoke, a peat fire, a box bed, a barrel of seal oil, skins, a lamp, and a great deal of order. On a shelf by itself, a woman's comb, and a shell, and a blue ribbon, laid out the way things are laid out in a church.".
-
-  Person ewan "Ewan Marrock" at skerry_landing {
-    Role "the sealer of Seal Skerry". Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he. Manner grim.
-    Greets "A big man with a black beard going grey and a sealing-club through his belt is waiting on the rock with his arms folded before your boat has touched. 'There's nothing here for Skeel,' he says. 'No wreck. No dog. No anything. Go home.'".
-    Greets again "Ewan Marrock watches you come ashore with his arms folded.".
-  }
-  Person nye "Nye Gallow" at bothy {
-    Role "the Constancy's boy, fourteen, with a bandaged head". Ancestry human. Peaceable. Pronouns he. Manner stoic.
-    Seen when knows(viewer, nye_known).
-    Greets "A boy is sitting up in the box bed in the corner with a blanket round him and a bandage round his head, very white, holding Ewan's sealing-knife in both hands pointed at you. 'I'm not going,' he says. 'I'm not going to Skeel. They'll do me like they want to do the dog.'".
-    Greets again "Nye Gallow looks at you, and at the door behind you, to see who else is coming.".
-    Joins "Nye Gallow comes, with the blanket round him and the knife in his belt, keeping close.".
-  }
   Discovery nye_known "A boy came ashore alive from the Constancy: Nye Gallow, fourteen, her cabin boy, who was washed onto Seal Skerry on a hatch the morning after the wreck. Ewan Marrock has hidden him in his bothy. Under the charter he makes her no wreck.".
   Measure ewanTrust(group). Initially Set ewanTrust(ewan) to 0.
   Relation ewanRows(group).
   Query ewanTrusts() means ewanTrust(ewan) >= 2.
-
   Topic ewan_skeel with ewan "Ask Ewan Marrock what he has against Skeel" when true once {
     Says "'Against it?' He looks across the water at the town on its headland. 'Nothing. It's a fine town. It buries what the sea sends it under stones that say A SAILOR, and it sings a hymn asking for more.' He spits into the sea. 'And when my wife went, it said she was a seal and had gone back to her own, and laughed at me in the Admiral for seven years. I've nothing against Skeel. I just don't go there.'".
     On discuss { Increase ewanTrust(ewan) by 1. Assert knows(actor, morva_tale). }
@@ -48,7 +25,6 @@ Module skeel "Fair Weather" {
   Rule ewan_shows when ewanTrusts() and not knows(party, nye_known) and at(party, skerry_landing) and at(ewan, skerry_landing) says "Ewan Marrock jerks his head toward the bothy. 'There's a boy in there,' he says. 'Off your wreck. I found him on a hatch in the weed at the haul-out the morning after, more dead than not. I've kept him.' He looks at you hard. 'If you take him to Skeel, you take him over my body. That's all.'" teaches nye_known { }
   Rule dog_reunited when following(admiral, party) and knows(party, nye_known) and at(party, bothy) and not dogWithNye(admiral) says "The boy drops the knife and has his arms round the dog's neck, and his face in the wet black curls, and the dog is making a sound you have not heard a dog make." { Retract following(admiral, party). Assert dogWithNye(admiral). Assert at(admiral, bothy). Assert reunited(nye). }
   Relation reunited(group).
-  Observe nye_dog at bothy when dogWithNye(admiral) and at(admiral, bothy) and knows(party, nye_known) "Admiral lies across the foot of the box bed with the boy's feet under him, and will not be moved.".
   // Searching the bothy by force: Ewan will fight for the boy.
   Action force_bothy "Push past Ewan Marrock into the bothy" at skerry_landing {
     Grave "He has told you he will fight, and he will.".
@@ -59,7 +35,6 @@ Module skeel "Fair Weather" {
   }
   Relation ewanFought(group).
   Rule ewan_beaten when ewanFought(party) and not able(ewan) and not knows(party, nye_known) says "Ewan Marrock is down on the weed, and from the bothy door a boy with a bandaged head is screaming at you to leave him alone." teaches nye_known { }
-
   // ── Nye ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   Discovery nye_saw "Nye Gallow's account. The Constancy came in from the south at night, steering for a light the master took for the Holm, high up to the south of them. When she struck, the light went out 'as if a hand covered it'. Nye went over the side and held on to a hatch. At low water, in the dark, among the wreckage on the sand, a man came walking with a horn lantern, a tall man in a black coat with marks under his eyes like bruises; he held the lantern up, and saw Nye on the hatch, and looked at him, and turned round and walked away. Then the tide came and took the hatch.".
   Topic nye_story with nye "Ask Nye Gallow what happened to the Constancy" when knows(actor, nye_known) once {
@@ -93,7 +68,6 @@ Module skeel "Fair Weather" {
   Rule dog_follows_nye when dogWithNye(admiral) and following(nye, party) and not following(admiral, party) { Assert following(admiral, party). }
   // In Skeel before the Court, a boy off the wreck is noticed.
   Rule nye_noticed at fore_street when following(nye, party) and within(party, skeel) and not courtBegun(reach) once says "On Fore Street a woman at a door sees the boy with the bandaged head, and looks, and looks again, and goes in fast. By the time you are at the end of the street there are faces at every window, and a man running down the Drang toward the quay." { }
-
   // ── Morva's letter ────────────────────────────────────────────────────────────────────────────────────────────────
   // Nothing to do with the wreck, except that the Constancy carried the mail. Ewan cannot read.
   Relation letterGiven(group). Relation letterTruth(group). Relation letterLie(group). Relation letterKept(group).

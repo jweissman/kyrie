@@ -1,0 +1,69 @@
+---
+id: lull
+title: The Lull
+---
+EVENT lull_midnight when hour(clock) == 0 and not midnightTurned(clock)
+(Assert midnightTurned(clock).) (Increase lullCycle(clock) by 1.)
+---
+EVENT lull_wraps when lullCycle(clock) >= 7
+(Set lullCycle(clock) to 0.)
+---
+EVENT lull_unturn when hour(clock) != 0 and midnightTurned(clock)
+(Retract midnightTurned(clock).)
+---
+EVENT lull_reckons once when true
+(Set lullNextDawn(clock) to watch(clock) + (24 - hour(clock)) * 6 + (5 - lullCycle(clock)) * 144 + 36.)
+---
+EVENT lull_eve when lullCycle(clock) == 6 and hour(clock) == 0 and not eveReckoned(clock)
+(Set lullNextDawn(clock) to watch(clock) + 36.) (Assert eveReckoned(clock).)
+---
+EVENT lull_eve_ends when hour(clock) != 0 and eveReckoned(clock)
+(Retract eveReckoned(clock).)
+---
+EVENT lull_dawns when lullCycle(clock) == 6 and hour(clock) >= 6 and lullNextDawn(clock) <= watch(clock)
+(Set lullNextDawn(clock) to watch(clock) + 1008.) (Increase lullCount(clock) by 1.)
+---
+EVENT lull_counts_down when untilLull(clock) != lullNextDawn(clock) - watch(clock)
+(Set untilLull(clock) to lullNextDawn(clock) - watch(clock).)
+---
+EVENT came_in_first when lullOpen() and within(party, lull_country) and inLull(party) and not cameIn(party)
+(cameIn) (Set firstLull(clock) to lullCount(clock).)
+---
+// ── The fold ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// Folded, the valley is dark and its people asleep where they lie down at night, and cannot be woken. Whoever is in
+// the fold does not hunger: nobody eats in a day that is not kept.
+EVENT fold_darkens when folded() and lullRoom(?p) and not unlit(?p)
+(Assert unlit(?p).)
+---
+EVENT fold_lightens when lullOpen() and lullRoom(?p) and unlit(?p) and not alwaysDark(?p)
+(Retract unlit(?p).)
+---
+EVENT folk_sleep when folded() and lullFolk(?x) and able(?x) and not asleep(?x) and not travelsWith(?x, party)
+(Assert asleep(?x).)
+---
+EVENT folk_to_bed when folded() and routine(?x) and bedAt(?x, ?p) and not at(?x, ?p)
+(Assert at(?x, ?p).)
+---
+EVENT folk_wake when lullOpen() and lullFolk(?x) and asleep(?x)
+(Retract asleep(?x).)
+---
+EVENT folk_day when lullOpen() and hour(clock) < 19 and routine(?x) and dayAt(?x, ?p) and not at(?x, ?p)
+(Assert at(?x, ?p).)
+---
+EVENT folk_table when lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and routine(?x) and dayAt(?x, ?d) and not at(?x, green)
+(Assert at(?x, green).)
+---
+EVENT folk_home when lullOpen() and hour(clock) >= 21 and routine(?x) and bedAt(?x, ?p) and not at(?x, ?p)
+(Assert at(?x, ?p).)
+---
+EVENT fold_fast when inSixnight() and eats(party)
+(no longer eats) (foldFast)
+---
+EVENT fold_fast_ends when foldFast(party) and not inSixnight()
+(eats) (no longer foldFast)
+---
+EVENT stone_marks when at(party, fold_stone) and folded() and stoneMark(party) < untilLull(clock)
+(Set stoneMark(party) to untilLull(clock).)
+---
+EVENT stone_unmarks when not at(party, fold_stone) and stoneMark(party) > 0
+(Set stoneMark(party) to 0.)

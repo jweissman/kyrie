@@ -1,0 +1,56 @@
+---
+id: lull
+title: The Lull
+---
+THING cairn: a cairn on the Glossary step, at limbo
+STACKED. On the Glossary step stands a neat cairn of river stones, stacked for a coin.
+SCATTERED. On the Glossary step lie a few river stones, scattered, where a cairn stood.
+---
+// Hob Linsey and the skep.
+THING skep: a new skep in the Gardens, at limbo
+SET. A new straw skep stands on a plank in the Gardens, with bees already finding it.
+HELD. The skep Hob Linsey set for a coin stands in the Gardens, and the bees are in and out of it.
+---
+EVENT meeting when addressed(?p, ?c) and not met(?p, ?c)
+(Assert met(?p, ?c).)
+---
+EVENT cares_hester when hesterTrust(hester) >= 2 and not cares(party, hester)
+(Assert cares(party, hester).)
+---
+EVENT cares_corin when corinTrust(corin) >= 2 and not cares(party, corin)
+(Assert cares(party, corin).)
+---
+EVENT cares_tobias when tobiasConfessed(tobias) and not cares(party, tobias)
+(Assert cares(party, tobias).)
+---
+EVENT cares_wenna when (wennaTold(wenna) or abelTold(abel)) and not cares(party, wenna)
+(Assert cares(party, wenna).)
+---
+EVENT cares_dorcas when dorcasKnowsHeads(dorcas) and not cares(party, dorcas)
+(Assert cares(party, dorcas).)
+---
+EVENT cares_piran when piranKnowsIll(piran) and not cares(party, piran)
+(Assert cares(party, piran).)
+---
+SITUATION bench-scene at gift_hall
+[when lullOpen()] [as feature] *Under the window at the end is a long bench with a box of limewood offcuts on it, and knives, and a card: FROM PIRAN, FOR ANYBODY.*
+---
+EVENT bench_resets when hour(clock) == 0 and benchUsed(?g) and at(keepsake, limbo)
+(Retract benchUsed(?g).)
+---
+EVENT keepsake_meant when madeFor(keepsake, ?w) and not cares(party, ?w) and not unmeant(keepsake) and not keepsakeKept(keepsake)
+(Assert unmeant(keepsake).) (Assert ownRavel(keepsake).)
+---
+EVENT keepsake_cared when madeFor(keepsake, ?w) and cares(party, ?w) and unmeant(keepsake)
+(Retract unmeant(keepsake).)
+---
+EVENT keepsake_ravels when lullDusk() and unmeant(keepsake) and carries(party, keepsake) and madeFor(keepsake, ?w)
+*At sunset the little carving in your pack comes apart into shavings, curl by curl, until there is only a pinch of pale dust. You were being kind. Kind is not the same.*
+(Spend keepsake_kind from party.) (keepsake to limbo) (Retract madeFor(keepsake, ?w).) (Retract unmeant(keepsake).)
+---
+EVENT keepsake_ravels_given when lullDusk() and unmeant(keepsake) and keeps(?w, keepsake) and madeFor(keepsake, ?w)
+*Somewhere in Linger, at sunset, a little limewood carving comes apart in somebody's hand into shavings.*
+(Retract keeps(?w, keepsake).) (keepsake to limbo) (Retract madeFor(keepsake, ?w).) (Retract unmeant(keepsake).)
+---
+EVENT keepsake_holds when lullDusk() and madeFor(keepsake, ?w) and not unmeant(keepsake) and not keepsakeKept(keepsake)
+(Assert keepsakeKept(keepsake).)

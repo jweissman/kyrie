@@ -1,0 +1,20 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+PERSON tso_counting_leader: Sergeant Ennet Wyle, nowhere
+Role "a board-sergeant who makes the flood’s ledger serve the Ash". Ancestry human. Calling warrior. Level 5.
+Temperament obedient. Uses go, assail. Plans 5 steps.
+WARNS:
+*Sergeant Ennet Wyle has turned the low-water board into a muster roll. Three spearmen hold the causeway for him.*
+---
+PERSON tso_counting_party: the three causeway spearmen, nowhere
+Role "causeway spearmen who collect names from dwellings below the tide mark". Ancestry human.
+Calling warrior. Level 2. Numbers 3. Temperament wary. Uses go, assail. Plans 4 steps.
+WARNS:
+*Three spearmen wait where the causeway narrows. Their officer has a board of names and a tide clock.*
+---
+SCENE tso-ri-help with nan
+> [id tso_ri_help] [once] [unless tsoRiHelped] [when befell(company_sworn_ri)] Ask Nan Teazle to lend the Rì her tide-table
+*Nan Teazle opens the tide-table on the right hour. “The causeway is dry before Wyle’s men can turn back. Take the safe crossing.”*
+(tsoRiHelped) (+1 tide_table)

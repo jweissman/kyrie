@@ -1,0 +1,53 @@
+---
+id: lowwater
+title: Low Water
+description: The Hearing as a council of war: what the Assessor can lay before the Council about what reads the count, the cause named as a creditor, and the three answers the city can give it. Hold the door; enter the Ward as beyond any figure; or, by Harrow Quill's arithmetic, give the creditor the Ward and keep the Bowl.
+---
+EVENT ward_saw once when laid(ex_reflected) and mereStood(bowl)
+*From the back of the hall a fisherwoman calls out, not loud: 'The Mere came up to the fourth step last week. In the night. We all saw it.' And then a great many voices at once, the Ward's, all saying the same thing, and the Councillor for the First Lock has to strike the table twice.*
+(Increase credence(council) by 1.)
+---
+EVENT halm_confesses once when laid(ex_cipher) and present(halm) and at(halm, moot_hall) and halmTurned(halm)
+*Teodor Halm stands, and this time he does not talk quickly.*
+TEODOR. I carried those letters. Twenty years. I thought I was his correspondent; I was his postman. I would like that minuted.
+*He sits. The Registrar minutes it.*
+(Increase credence(council) by 1.)
+---
+EVENT quill_prices when causeAccount(party) and not priced(quill)
+*Harrow Quill rises, and for once there is no smile at all. 'I'll say what nobody else in this hall is going to,' he says. 'A creditor would rather have something than nothing. The whole Bowl is the whole of what it can take. So offer it less.' He holds up the Ward map with the red ink on it. 'The Ward plots, at the Guild's valuation, which is generous: eleven thousand crowns. The rest of the Bowl, Rim to Mere: four hundred thousand. I am a practical man. If it will take the Ward in settlement, give it the Ward, and move the Ward up the terraces, and pay them, and keep the city.' He puts the map down. 'The good of the many is a sum. I didn't say it was a kind one.' The Ward, at the back, does not make a sound.*
+(Assert priced(quill).) (Assert answered(quill).)
+---
+EVENT isaura_refuses_settle when askSettle(party) and travelsWith(isaura, party) and not dissented(isaura)
+*Isaura Vant does not stand. She closes her book, and puts it in her coat, and sits with her hands in her lap, and says, quite quietly, so that only you and the Council's end of the table can hear:*
+ISAURA. No. I won't measure that. Find somebody else.
+(Assert dissented(isaura).)
+---
+EVENT council_fourth when askFourth(party) and hearingDone(ammerlin) and credence(council) >= 6 and not decided(council)
+*'The Council accepts the Finding,' says the Councillor for the First Lock. 'The Sounding is to sing the Seventh Remainder every night, and after it the Fourth, and the keeper of the Ninth Lock to record both. The Guild is not found the cause, and its charter is renewed.' She pauses, and adds, not from her paper: 'And the Council would be glad if somebody could tell it, one day, who Aun was.'*
+(Assert decided(council).) (Assert verdictFourth(ammerlin).) (Assert charterRenewed(ammerlin).) (Assert seventhRestored(bowl).) (Assert restoredForGood(bowl).) (Assert fourthRestored(bowl).)
+---
+EVENT council_inestimable when askInestimable(party) and hearingDone(ammerlin) and credence(council) >= 7 and not decided(council)
+*The Councillor for the First Lock stands with a paper in her own hand, and does not read from it. 'The Council accepts the Finding. There is entered in the ledger of the Office of Measures, against the claim of the party not resident, the value of the Ward of Ammerlin: inestimable. The Office shall read it out in the square, at noon, for thirty days. The Sounding shall sing the Seventh Remainder every night, as the Assessor has shown it must. The Ward's titles are frozen until further order. The charter is renewed.' Quill, on the front bench, closes his eyes, and opens them, and says to nobody: 'Well. That's a figure too.'*
+(Assert decided(council).) (Assert verdictInestimable(ammerlin).) (Assert wardValued(bowl).) (Decrease approach(bowl) by 3.) (Assert charterRenewed(ammerlin).) (Assert seventhRestored(bowl).) (Assert restoredForGood(bowl).) (Assert titlesFrozen(ammerlin).)
+---
+EVENT council_settles when askSettle(party) and hearingDone(ammerlin) and credence(council) >= 3 and not decided(council)
+*The Council is out a long time. When the nine come back the Councillor for the First Lock does not stand. 'The Council accepts the Finding, by five to four. The Ward of Ammerlin is to be offered in settlement of the claim of the party not resident, at the Guild's valuation. The Ward's people are to be housed on the upper terraces at the Guild's charge, and compensated at the same valuation, from the Office's funds. The charter is renewed.' The Councillor for the Ninth Lock, the old woman, gets up and walks out of the hall without asking leave.*
+(Assert decided(council).) (Assert verdictSettle(ammerlin).) (Assert charterRenewed(ammerlin).)
+---
+// What each answer does after the Hearing.
+SITUATION square-reading at measures_square
+[when verdictInestimable(ammerlin) and hour(clock) == 12] *At noon a clerk of the Office stands on the fountain's rim and reads, in a voice that never goes up or down, from a ledger held open in both hands: 'Against the claim of the party not resident: the Ward of Ammerlin. Inestimable.' Then the next entry, and the next, every right in the Bowl. Nobody stops to listen. The fountain, behind him, is perfectly still.*
+---
+SCENE auditor-heard-verdict with auditor
+> [id auditor_heard_verdict] [once] [when verdictInestimable(ammerlin)] Tell the Auditor what the Council entered in the ledger
+*'I heard,' says the voice. 'At noon. A young man on the rim of your fountain, reading.' The rings in the water widen, very slowly, and settle, and widen. 'Thirty days, the order says. The ell and the hour and the name.' A long silence. 'It is the second time. I did not think I would hear it again.' The cold in the room is less, as if a window had been opened somewhere far off. 'Inestimable is not a figure I can close. Your Office knew that when it wrote it.' Another silence. 'Tell them it is received.'*
+---
+EVENT ward_taken when verdictSettle(ammerlin) and hour(clock) == 0 and not wardGiven(ammerlin)
+*At midnight, from the bottom of the Bowl, a sound like a great many people breathing in. In the morning the Mere stands at the fourth step of the Ward landing, as it stood when the oldest people in the Ward were children, perfectly still; and Tench Row is under it to the eaves; and in the windows of Tench Row, under the water, the lamps are lit.*
+(Assert wardGiven(ammerlin).) (Assert auditorSettled(bowl).) (Set approach(bowl) to 0.) (Set mere(bowl) to 64.)
+---
+SITUATION ward-under at ward_landing
+[when wardGiven(ammerlin)] *The Mere stands at the fourth step of the Ward landing, so clear you can see the painted spans going down under it, and the boat-rings, and the mud where the planks were, and Tench Row standing in it to the eaves with every door open and every lamp lit. Things move in the houses, slowly, the wrong way round. The Ward's people have been housed on the second terrace, in Guild lodgings, and come down in the evenings to the top step, and sit, and do not talk much.*
+---
+SITUATION isaura-resigned at office_hall
+[when verdictSettle(ammerlin)] *Isaura Vant's desk in the hall of the Office is cleared. Her ell-rod is gone from its hook. On the blotter, square to the edge, a single sheet, in her hand: Resigned. Not measured.*

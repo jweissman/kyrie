@@ -1,0 +1,177 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+EVENT chairmen_strike when dayN(hessel_town) >= 3 and hour(clock) >= 6 and not faresRestored(chairmen) and not strike(chairmen) and not strikeOver(chairmen)
+*In the Abbey Yard and on Stall Street and at the foot of the Parade, the chairmen are laying their poles crossways on their chairs. In Hessel that means no.*
+(Assert strike(chairmen).)
+---
+EVENT strike_ends when strike(chairmen) and (faresRestored(chairmen) or dayN(hessel_town) >= 5)
+(Retract strike(chairmen).) (Assert strikeOver(chairmen).)
+---
+PERSON lanyon: Big Lanyon, at stall_street
+Role "the chairmen's spokesman, a huge mild man with a voice like a bell under water". Ancestry human.
+Peaceable. Pronouns he. Manner stoic.
+*The biggest of the chairmen looks at you a long time, as if weighing you for the fare-table.*
+BIG (he says) (whatever the hour). Afternoon.
+AGAIN:
+*Big Lanyon nods.*
+---
+EVENT lanyon_stand when hour(clock) >= 7 and hour(clock) < 19 and not at(lanyon, stall_street)
+(lanyon to stall_street)
+---
+EVENT lanyon_poles when (hour(clock) >= 19 or hour(clock) < 1) and not at(lanyon, two_poles)
+(lanyon to two_poles)
+---
+EVENT lanyon_bed when hour(clock) >= 1 and hour(clock) < 7 and not at(lanyon, limbo)
+(lanyon to limbo)
+---
+EVENT hartopp_walks when chairmenRefuseHartopp(chairmen) and hour(clock) >= 17 and not hartoppWalked(hartopp)
+(Assert hartoppWalked(hartopp).)
+---
+// ── The Two Poles ─────────────────────────────────────────────────────────────────────────────────────────────────
+// The chairmen's house, and the cheapest beds in Hessel; the Season does not sleep here, its servants' servants do.
+PERSON gully: Mrs Gully, at two_poles
+Role "who keeps the Two Poles, a little round woman with a big voice". Ancestry human. Profession innkeeper.
+Peaceable. Pronouns she. Manner jovial. Sells rations for 2 coin from 8.
+*Mrs Gully looks up from the barrel she is tapping.*
+MRS (CONT'D). Bed or beer? The beds are clean and the beer's honest, which is more than you'll get up the hill for twice the money.
+AGAIN:
+*Mrs Gully nods you to the fire.*
+---
+// ── Kit Danby ─────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON kit: Kit Danby, at stall_street
+Role "a young chairman in a blue coat, with a book in his pocket" when not kitEngaged(kit).
+Role "a young chairman in his Sunday coat, with a look on him" when kitEngaged(kit). Ancestry human.
+Calling warrior. Level 2. Peaceable. Pronouns he. Manner stoic. Wants ismay_note.
+*The young chairman stands up when you come, which none of the others do, and takes his hat off, and waits to be told what you want.*
+AGAIN:
+*Kit Danby nods to you, and closes his book on his finger.*
+---
+EVENT kit_circus when hour(clock) >= 8 and hour(clock) < 12 and not at(kit, circus) and not kitDismissed(kit) and not strike(chairmen) and not kitAway(kit) and not chairLoose(cherrett) and not following(kit, party) and not travelsWith(kit, party)
+(kit to circus)
+---
+EVENT kit_stand when (hour(clock) >= 12 and hour(clock) < 19 or hour(clock) >= 8 and hour(clock) < 12 and (kitDismissed(kit) or strike(chairmen))) and not at(kit, stall_street) and not kitAway(kit) and not chairLoose(cherrett) and not following(kit, party) and not travelsWith(kit, party)
+(kit to stall_street)
+---
+EVENT kit_evening when hour(clock) >= 19 and hour(clock) < 23 and not at(kit, two_poles) and not kitAway(kit) and not following(kit, party) and not travelsWith(kit, party)
+(kit to two_poles)
+---
+EVENT kit_night when (hour(clock) >= 23 or hour(clock) < 8) and not at(kit, limbo) and not kitAway(kit) and not following(kit, party) and not travelsWith(kit, party)
+(kit to limbo)
+---
+// A note kept without hope can still be acted on once he has some.
+EVENT kit_hopes_late when kitHasNote(kit) and not kitTryst(kit) and (kitHopes(kit) or kitPushed(kit)) and not kitEngaged(kit)
+(Assert kitTryst(kit).) (Set trystDay(kit) to dayN(hessel_town) + 1.)
+---
+EVENT tryst_kept when kitTryst(kit) and dayN(hessel_town) >= trystDay(kit) and hour(clock) >= 12 and hour(clock) < 13 and not kitEngaged(kit) and not ismayAway(ismay) and not gone(cherrett)
+(Assert kitEngaged(kit).) (kit to sham_castle) (ismay to sham_castle) (Assert ismayOut(ismay).) (Assert kitAway(kit).)
+---
+EVENT tryst_over when kitEngaged(kit) and hour(clock) >= 13 and (kitAway(kit) or ismayOut(ismay)) and not atBall(ismay)
+(Retract kitAway(kit).) (Retract ismayOut(ismay).)
+---
+// Denied once, she can still say it: once someone has stood by her, she goes back of her own accord.
+EVENT ismay_unsays when ismayDenied(ismay) and ismayStoodBy(ismay) and cherrettToldKit(cherrett) and not cherrettBlessesKit(cherrett) and at(ismay, cherrett_parlour) and at(cherrett, cherrett_parlour) and at(party, cherrett_parlour) and knows(party, navvy_story)
+*Ismay puts down her ledger.*
+ISMAY. Grandmother. I said no. It was yes. It's always been yes.
+*Mrs Cherrett looks at her. Then, slowly, she begins to laugh, the coal-scuttle laugh that got her barred from the Rooms.*
+MRS. A window. Mine was a ground-floor window. Send for the boy.
+(Assert cherrettBlessesKit(cherrett).) (Retract kitDismissed(kit).) (Assert bannsWithdrawn(ebbas).) (Assert withdrawnByCherrett(ebbas).) (Retract ismayDenied(ismay).)
+---
+// ── Hetty Quiney ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hetty: Hetty Quiney, at hetty_shop
+Role "a milliner with pins in her mouth and a baby on her hip". Ancestry human. Peaceable. Pronouns she.
+Manner cheerful.
+*The milliner takes the pins out of her mouth one at a time to speak to you.*
+HETTY (CONT'D). Bonnets, is it? Or ribbons? Or are you looking for him?
+*She looks at you sharp.*
+HETTY. No. You're not anybody's. What can I do for you?
+AGAIN:
+*Hetty Quiney shifts the baby to the other hip.*
+---
+EVENT hetty_shop_hours when not at(hetty, hetty_shop) and not hettyAway(hetty) and not following(hetty, party)
+(hetty to hetty_shop)
+---
+THING hat_peg: the gentleman's hat on the peg, at hetty_shop
+Tries looking.
+HUNG. A gentleman's beaver hat, good, a little worn, on the peg by the back door.
+---
+SITUATION rupert-at-hetty-again at hetty_shop
+[if rupert is at hetty_shop] [when seenOnce(rupert_married) and not rupertAway(rupert)] *Rupert Wenlock is behind Hetty's counter in his shirt-sleeves with his son on his knee, as if he belonged there, which he does between noon and two.*
+---
+EVENT hetty_ready when hettyChurch(hetty) and thirdDay() and hour(clock) == 10 and not acceptsEscort(hetty, party)
+(Assert acceptsEscort(hetty, party).)
+---
+SITUATION hetty-dressed at hetty_shop
+[when hettyChurch(hetty) and thirdDay() and hour(clock) == 10] *Hetty Quiney is ready in her best bonnet with Jack in his christening gown, sitting very upright on the counter, waiting to be fetched.*
+---
+EVENT family_home when grandsonShown(lady_wenlock) and hour(clock) >= 18 and hettyAway(hetty) and not atBall(hetty)
+(Retract hettyAway(hetty).) (Retract rupertAway(rupert).)
+---
+// ── Jem Mallender, the apothecary's boy ───────────────────────────────────────────────────────────────────────────
+PERSON jem: Jem Mallender, at apothecary
+Role "the apothecary's boy, with stained fingers and a careful face". Ancestry human. Peaceable. Pronouns he.
+Manner stoic.
+*The boy behind the counter looks up from his scales.*
+JEM (he says). Master's out. I can do you anything that's written down.
+AGAIN:
+*Jem Mallender wipes his fingers on his apron.*
+---
+EVENT jem_hours when hour(clock) >= 8 and hour(clock) < 20 and not at(jem, apothecary)
+(jem to apothecary)
+---
+EVENT jem_home when (hour(clock) >= 20 or hour(clock) < 8) and not at(jem, limbo)
+(jem to limbo)
+---
+// ── Mr Gilmour and Number Four ────────────────────────────────────────────────────────────────────────────────────
+PERSON gilmour: Mr Gilmour, at no_four
+Role "the agent for Number Four, a dry man with a ring of keys". Ancestry human. Peaceable. Pronouns he.
+Manner acerbic.
+*The agent jingles his keys. 'Number Four. Six rooms, copper, yard. Forty down and a character. The view of the laundries is extra,' he says, 'in the sense that you can't avoid it.'*
+---
+EVENT gilmour_hours when hour(clock) >= 9 and hour(clock) < 18 and not at(gilmour, no_four) and not mopsaHouse(mopsa)
+(gilmour to no_four)
+---
+EVENT gilmour_home when (hour(clock) >= 18 or hour(clock) < 9 or mopsaHouse(mopsa)) and not at(gilmour, limbo)
+(gilmour to limbo)
+---
+SITUATION no-four-scene at no_four
+[id no_four_scene] [when not mopsaHouse(mopsa)] *Number Four, Quay Lane: six empty rooms smelling of whitewash, a copper in the scullery, a yard with a pear tree in it, and a window over the laundries, which are steaming.*
+[id no_four_hers] [when mopsaHouse(mopsa)] *Number Four, Quay Lane: Mopsa's. There are already books on a plank across two bricks, a kettle, a card in the window saying ROOMS, RESPECTABLE, NO PHYSICIANS, and Mopsa.*
+---
+EVENT mopsa_settles when mopsaHouse(mopsa) and following(mopsa, party)
+(Retract following(mopsa, party).) (Retract mopsaAway(mopsa).) (mopsa to no_four)
+---
+EVENT mopsa_back when mopsaAway(mopsa) and not following(mopsa, party) and not mopsaHouse(mopsa)
+(Retract mopsaAway(mopsa).)
+---
+EVENT laughed_counts when laughedWith(party) and not counted(laughed_mark)
+(Increase courtship(mopsa) by 1.) (Assert counted(laughed_mark).)
+---
+EVENT stood_counts when mopsaPromised(mopsa) and not counted(stood_mark)
+(Increase courtship(mopsa) by 1.) (Assert counted(stood_mark).)
+---
+SCENE mopsa-rescue with mopsa
+> [id mopsa_rescue] [once] [when not mopsaHouse(mopsa) and not triedRescue(party) and not mopsaYes(party) and mopsaRegard(mopsa) >= 1] Offer to marry Mopsa, so that she need never be anybody's companion again
+*Mopsa looks at you with an expression of the most profound disappointment.*
+MOPSA. Oh. Oh, no. You too.
+*She shuts her book.*
+MOPSA. I have been offered marriage four times, always out of kindness, by men who thought it would be a fine thing to save a poor companion from being one. I said no to the curate and the widower and the half-pay major and I'll say no to you. I don't want to be saved. I want a house.
+*She opens the book.*
+MOPSA. Ask me again when you've stopped feeling sorry for me. If you ever do.
+(Assert triedRescue(party).)
+> [id mopsa_ask] [once] [when mopsaWillHave() and not mopsaYes(party) and not mopsaNo(party) and dayN(hessel_town) >= 3] Ask Mopsa to marry you
+*Mopsa does not answer at once. She looks at you as she looks at a page she means to read twice.*
+MOPSA. Not to save me. Not because I'm poor, or plain, or the companion, or because it would be a fine thing.
+*It is not a question, so you do not answer it.*
+MOPSA (she says). Because you'd like it. Because you'd find it interesting.
+*She puts her book down open on its face, which she never does, it breaks the spine.*
+MOPSA. Yes. On my terms. My house, my name on the lease, my own money, and you're to laugh at me when I'm absurd, which is often.
+*She holds out her hand, not to be kissed: to be shaken.*
+(Assert mopsaYes(party).)
+> [id mopsa_ask_early] [once] [when not mopsaWillHave() and not mopsaYes(party) and not mopsaNo(party) and not triedRescue(party) and mopsaRegard(mopsa) >= 2 and dayN(hessel_town) >= 3] Ask Mopsa to marry you
+*Mopsa looks at you kindly, which is worse than anything.*
+MOPSA. No. Not no for ever. No for now. I don't know you. I know you're kind, and you can carry things, and you've been in Hessel four days.
+*She picks up her book.*
+MOPSA. People get married in Hessel in four days. That's what's wrong with Hessel.
+(Assert mopsaNo(party).)

@@ -1,0 +1,138 @@
+---
+id: lowwater
+title: Low Water
+description: Ammerlin, a city of terraces down the inside of an old crater, whose life is carried by the water of the Stair, and whose lake is falling.
+---
+// The Deep Gate: a bronze shutter in the floor of the Ninth Lock with no wheel and no chain. The engine moves it by
+// what it hears. It has stood raised since the Short Hymn was first sung.
+THING deep_gate: the Deep Gate, at ninth_lock
+RAISED. In the floor of the Ninth Lock's lowest chamber a bronze shutter the width of a cart stands up on its edge, and the water of the lock goes down past it into the dark with a sound like a long breath taken and never let out.
+HALF. The bronze shutter of the Deep Gate stands half down. The water goes past it into the dark in a fast smooth tongue.
+LOWERED. The bronze shutter of the Deep Gate lies down in its bed. A thread of water, no thicker than a wrist, runs over its lip and down. That is all.
+LOGGED. Oak stop-logs lie jammed across the Deep Gate's mouth, one on another, black with wet. Water goes over the top log in a thin sheet, and the bronze under it shudders now and then, as if it were trying to rise.
+---
+// The reckoning. Each rule is tried in the order written; the last moves the time of the next reckoning on.
+EVENT reckon_raised when watch(clock) >= nextReckon(bowl) and state(deep_gate, raised) and not fed(reckoner) and not complete(reckoner) and not broken(reckoner)
+(Decrease mere(bowl) by 1.) (Increase count(reckoner) by 12.)
+---
+EVENT reckon_half when watch(clock) >= nextReckon(bowl) and state(deep_gate, half) and not fed(reckoner) and not complete(reckoner) and not broken(reckoner)
+(Increase count(reckoner) by 6.) (Increase halfDrawn(bowl) by 1.)
+---
+EVENT reckon_half_drawn when halfDrawn(bowl) >= 2
+(Decrease mere(bowl) by 1.) (Set halfDrawn(bowl) to 0.)
+---
+EVENT reckon_fed when watch(clock) >= nextReckon(bowl) and fed(reckoner) and not complete(reckoner) and not broken(reckoner)
+(Increase count(reckoner) by 60.)
+---
+EVENT reckon_moves when watch(clock) >= nextReckon(bowl)
+(Increase nextReckon(bowl) by 48.) (Increase reckonings(bowl) by 1.)
+---
+EVENT day_mills when watch(clock) >= nextMills(bowl) and state(channel_gate, to_mills)
+(Decrease mere(bowl) by 1.)
+---
+EVENT mills_moves when watch(clock) >= nextMills(bowl)
+(Increase nextMills(bowl) by 288.)
+---
+EVENT day_mends when watch(clock) >= nextDay(bowl) and state(channel_gate, to_mere) and not draining() and mere(bowl) < 40
+(Increase mere(bowl) by 1.)
+---
+EVENT day_moves when watch(clock) >= nextDay(bowl)
+(Increase nextDay(bowl) by 144.)
+---
+EVENT fed_by_channel when state(channel_gate, to_deep) and not fed(reckoner)
+(Assert fed(reckoner).)
+---
+EVENT unfed when fed(reckoner) and not state(channel_gate, to_deep)
+(Retract fed(reckoner).)
+---
+EVENT ninth_counted when count(reckoner) >= ninths(reckoner) * 100 + 100 and ninths(reckoner) < 9
+(Increase ninths(reckoner) by 1.)
+---
+EVENT hymn_rises when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and not broken(reckoner) and not complete(reckoner) and not state(deep_gate, logged) and not state(deep_gate, raised)
+(deep_gate is raised)
+---
+EVENT hymn_after_census when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and complete(reckoner)
+*The Hymn, at seven. The bells are the same and the choir is the same, and something under it is not: the water does not answer. Down through the terraces, where for three thousand years the cisterns rang with it, there is only stone.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_after_broken when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and broken(reckoner)
+*Seven, and the bells. It sounds thinner than it did, and it takes you a moment to know why: under them, where the water of the whole Bowl used to take the note and hand it back, nothing hands it back.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_after_hearing when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and hearingDone(ammerlin)
+*The bells go into the Hymn, the first since the Hearing, and the Sounding must be full to the doors: you can hear the singing from the Rim to the Ward, and in the Ward, for once, people are singing too.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_ward_leaving when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and wardLeaving(ammerlin) and not seventhRestored(bowl)
+*The Hymn, at seven. Down in the Ward, where it used to come back off the Mere, nothing comes back; the mud takes it, and the handcarts in Tench Row stop, all together, while it lasts.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_day2 when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and day(clock) == 2
+*Seven o'clock, and the Sounding's bells go into the Hymn again, as they have every evening for three thousand years; and up and down the terraces, at every lock and sluice, keepers put their hands on their wheels.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_day3 when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and day(clock) == 3
+*Somewhere below you a dog howls along with the bells, is hushed, and howls again on the wrong note.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_day5 when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and day(clock) == 5
+*The bells go into the Hymn. A carter on the Stair stops his horse and takes his hat off, and then, looking round to see if anyone saw, puts it on again.*
+(Assert sungTonight(bowl).)
+---
+EVENT hymn_sung when hour(clock) == 19 and not sungTonight(bowl) and not hymnSilenced(bowl) and true
+*Over the whole Bowl, terrace below terrace, the Sounding's bells go into the Hymn, and under them, faint and enormous, the choir.*
+(Assert sungTonight(bowl).)
+---
+EVENT seventh_sung when hour(clock) == 20 and seventhRestored(bowl) and not seventhTonight(bowl) and not hymnSilenced(bowl) and not at(party, ninth_lock)
+*The bells stop. In the quiet the choir sings four low notes, all alike, and again, and again, slow as somebody counting coins, and the Bowl is so still you can hear the water in the Stair.*
+(Assert seventhTonight(bowl).)
+---
+EVENT seventh_sung_quietly when hour(clock) == 20 and seventhRestored(bowl) and not seventhTonight(bowl) and not hymnSilenced(bowl) and at(party, ninth_lock)
+(Assert seventhTonight(bowl).)
+---
+EVENT seventh_lowers when hour(clock) == 20 and seventhTonight(bowl) and (state(deep_gate, raised) or state(deep_gate, half)) and not broken(reckoner) and not complete(reckoner)
+(deep_gate is lowered)
+---
+EVENT hymn_resets when hour(clock) == 3 and sungTonight(bowl)
+(Retract sungTonight(bowl).) (Retract seventhTonight(bowl).)
+---
+EVENT fifth_sung when hour(clock) == 20 and fifthRestored(bowl) and not humming(ammerlin) and not broken(reckoner) and not complete(reckoner) and not hymnSilenced(bowl)
+*After the Seventh, the Fifth: one bright note and three in the middle voice, and all over the Bowl the fountains take it up and hum, low and steady, and go on humming long after the choir has stopped.*
+(Assert humming(ammerlin).) (Set humAt(ammerlin) to watch(clock).)
+---
+EVENT hum_fades when humming(ammerlin) and watch(clock) >= humAt(ammerlin) + 6
+(Retract humming(ammerlin).)
+---
+EVENT fourth_holds when hour(clock) == 20 and fourthRestored(bowl) and not doorHeld(reckoner) and not complete(reckoner) and not broken(reckoner)
+(Assert doorHeld(reckoner).)
+---
+EVENT starving when state(deep_gate, logged) and not starved(reckoner) and not broken(reckoner) and not complete(reckoner)
+(Assert starved(reckoner).)
+---
+EVENT unstarved when starved(reckoner) and not state(deep_gate, logged)
+(Retract starved(reckoner).)
+---
+EVENT engine_calls when starved(reckoner) and hour(clock) == 2 and watch(clock) >= lastCall(bowl) + 60
+*In the small hours every fountain in Ammerlin begins to hum, the same rising phrase over and over: one low note, and three bright. Dogs bark the length of the Bowl. Lamps come on in the terraces.*
+(Set lastCall(bowl) to watch(clock).) (Increase calls(bowl) by 1.)
+---
+// When the count is whole: every bell in the city rings with nobody at the ropes, the last door opens, and the Mere
+// goes down one long last time.
+EVENT census_whole when count(reckoner) >= 900 and not complete(reckoner) and not broken(reckoner)
+*Every bell in Ammerlin rings at once. Nobody is at the ropes. The sound goes round the Bowl and comes back off the Rim, and under it, from the water itself, from the Stair and the cisterns and every pipe and basin in the city, a chord comes up that nobody living has heard: the whole Long Hymn, in one breath, sung by the water. Then nothing.*
+(Assert complete(reckoner).) (deep_gate is lowered) (Set ninths(reckoner) to 9.) (Set completedAt(bowl) to watch(clock).)
+---
+EVENT door_holds_shut once when complete(reckoner) and completedAt(bowl) == watch(clock) and doorHeld(reckoner)
+*Far below the Ward, where the count runs out at the last door, nothing opens. The Fourth holds it.*
+---
+// Its last breath is drawn from whatever feeds it: the Mere, unless the Grey Way is open.
+EVENT last_breath when complete(reckoner) and completedAt(bowl) == watch(clock) and not fed(reckoner) and not drewLast(bowl)
+*Far down, the Mere draws back from the Ward like a held breath let go, and does not come back.*
+(Decrease mere(bowl) by 6.) (Assert drewLast(bowl).)
+---
+EVENT fed_spared when complete(reckoner) and completedAt(bowl) == watch(clock) and fed(reckoner) and not drewLast(bowl)
+*Far down, the Mere does not move. Under the Rim, in the old grey way, the Guild's water runs on into the dark, and somewhere it stops being needed.*
+(Assert drewLast(bowl).)
+---
+EVENT fed_complete when complete(reckoner) and fed(reckoner) and not completedFed(reckoner) and completedAt(bowl) == watch(clock)
+(Assert completedFed(reckoner).)

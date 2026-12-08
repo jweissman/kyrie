@@ -1,7 +1,6 @@
 Module whaleface "A Face for the Whale" {
   Kind jars_crate "a crate of moon-jars" is gear worth 0 weighing 4 described "A slatted crate, straw-packed: a dozen jars of grey glass, each with a pale cold glow at the bottom, like milk with the light behind it. Three Nettings' worth, unsold.".
   Kind whalelight "a jar of whale-light" is gear worth 300 weighing 1 described "A jar of plain glass, and in it, at the bottom, a light the colour of the inside of a shell. Hold it to your ear and it hums one phrase, with a silence after.".
-
   Person carys "Carys Hoyle" at still {
     Role "the youngest netter on the mere". Ancestry human. Pronouns she. Manner stoic. Peaceable.
     Greets "A girl of sixteen sits in a skiff with the net-line wound twice round her wrist. She does not look round. 'Don't touch the line,' says Carys Hoyle. 'It's holding. I don't know what it's holding. Please don't touch it.'".
@@ -31,7 +30,6 @@ Module whaleface "A Face for the Whale" {
     Says "'It's mine,' says Carys. 'It was always going to be mine to carry.' She unwinds the line from her wrist for the first time in a day, and winds it again, round the post of the skiff. 'Tell me when.'".
     On discuss { Assert following(carys, actor). }
   }
-
   Person mererid "Mererid Hoyle" at hearth {
     Role "the Master Netter of Ostrel". Ancestry human. Pronouns she. Manner stoic. Peaceable.
     Greets "A very old woman sits at a scrubbed table with her face turned to a window she cannot see. Her hands lie on the wood as if there were a net between them. 'It's lower,' says Mererid Hoyle. 'It was higher at breakfast. I can feel it in the table. You are the ones who have been asking. Sit.'".
@@ -102,7 +100,6 @@ Module whaleface "A Face for the Whale" {
     Says "Mererid says nothing for a long while. 'Ah,' she says. 'Well.' She picks up a needle she is not using. 'Put us in a boat together, when it is dark. I will say what I have to say where nobody can leave.'".
     On discuss { Assert mererWillSpeak(actor). }
   }
-
   Person rhodri "Rhodri Fowle" at strand {
     Role "the Netting-reeve". Ancestry human. Pronouns he. Manner stoic. Peaceable.
     Greets "A broad man in oilskins stands at the capstan with eight others, all looking at the sky and none at the line. 'Not a hand on it,' says Rhodri Fowle. 'Not yet. We begin at two, when the dew is off. We begin slow.'".
@@ -141,7 +138,6 @@ Module whaleface "A Face for the Whale" {
     On success { Set hauls() to 3. }
     Result "Rhodri says nothing; he moves over on the bar. The capstan clacks and clacks. Over the mere the shadow comes down the street like a tide.".
   }
-
   Person pellick "Augustin Pellick" at green {
     Role "of Pellick's Lamp-works, Sennet". Ancestry human. Pronouns he. Manner jovial. Peaceable.
     Greets "A man in a mustard waistcoat is standing up in a gig with a folding rule, measuring the sky. 'Forty paces, wing-tip to church. No, I have that wrong, I must begin again. Do come up,' says Augustin Pellick. 'Pellick's, of Sennet. Lamps. You will have seen it. One does not need to be told what it is. One needs to be told what it weighs.'".
@@ -165,7 +161,6 @@ Module whaleface "A Face for the Whale" {
     Says "'The one in the gig? By all means. I have never been able to think what it is for.' He hands it down.".
     On discuss { Give crowbar to actor. }
   }
-
   Person tippet "Tippet" at strand {
     Role "a sylph in the netters' weathercock". Species sylph. Pronouns she. Manner jovial. Peaceable.
     Greets "From the weathercock on the netters' hall a voice like a flute with a crack in it says, 'Oh, finally. A *person*. Everyone is standing and looking up. I have told the whole north. They will not stop asking me what it is doing. I do not know what it is doing. Do you?'".
@@ -189,37 +184,8 @@ Module whaleface "A Face for the Whale" {
     On discuss { Assert knows(actor, song_meaning). }
   }
   Discovery song_meaning "Tippet hears the whale's phrase as *here*, and then an old *where*, with a pause for the others to say *there*.".
-
-  Person olwen "Olwen Tarbolt" at mill_yard {
-    Role "the miller at Cullis Weir". Ancestry human. Pronouns she. Manner stoic. Peaceable.
-    Greets "A tall woman in a floury apron stands in the mill door with her arms folded. The yard gate has a dent in its top rail. 'You will be about the sluice,' says Olwen Tarbolt. 'Everyone is. Nobody has asked about the mill.'".
-    Greets again "'Well?' says Olwen. 'It is still my sluice.'".
-    Farewell "'Mind the wheel,' says Olwen. 'It does not mind you.'".
-  }
-  Topic olw_sluice with olwen "Ask Olwen to open the sluice" when true once {
-    Says "'Lower the pool and my wheel stands dry three days,' says Olwen. 'The whole valley eats from this mill.' She looks at the sky over your shoulder, and at once away, as at a fire. 'I have heard about it. I have been told. A thing a mile long, hanging over the mere.' She grips her elbows. 'If it were over the yard, I would not say no. I am not saying I would step out and look.'".
-    On discuss { Assert olwenWants(actor). Assert knows(actor, olwen_known). }
-  }
-  Topic olw_why with olwen "Ask Olwen why she does not go out of the yard" when knows(party, olwen_known) once {
-    Says "'It is not a vow,' says Olwen. 'My father said the world comes to the mill, and it does. I never needed to go.' She looks at the dent in the gate. 'Say I go out to see it, and it is grand. Then I have wasted thirty years being sensible. If it is not grand, I have wasted the walk.' She does not smile. 'I do not like how those two come out.'".
-    On discuss { Assert knows(actor, olwen_why). }
-  }
   Discovery olwen_why "Olwen Tarbolt has not gone out of her mill yard in thirty years, for fear the world is grand, and for fear it is not.".
-  Action olw_see(actor: group, site: place) "Bring the whale over the mill yard, so that Olwen can look up without leaving it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(olwen, site) and towing(actor) and olwenWants(actor) and state(sluice, down).
-    Time 10 minutes.
-    On success { Assert olwenSaw(actor). Assert state(sluice, raised). }
-    Result "The boats ease the line over the weir-pool, and the whale comes with it, level, silent, until its belly is a roof over the yard. Olwen Tarbolt stands in her own gate. She puts her head back. She does not say anything for so long that the wheel seems to stop. Then she unfolds her arms, and walks, as quickly as she has ever walked, not out of the yard but to the sluice-windlass, and turns it with both hands, crying, and does not once look away.".
-  }
-  Rule smash_costs when state(sluice, raised) and not olwenSaw(party) once says "The sluice goes up with a bang and the run below it boils for a minute. Across the weir-pool something moves in the face of the whale, and it flinches. From the mill door, without turning her head, Olwen says, 'That was a chain I had since I was nine.'" {
-    Assert olwenCrossed(party). Increase sag() by 1.
-  }
-
   // ── A witness for the Empty Seat (data/goings-on/theemptyseat: the returning succession witnesses) ────────────
   Entity seat_witness: fact "Mererid Hoyle will tell Dun Rì that a face held is a face lost, and that a thing taken must be walked home.".
   Initially Assert established(seat_witness).
-  Topic seat_reflection with mererid "Ask Mererid what the whale teaches a king" when knows(actor, mererid_secret) once {
-    Says "'A face held is a face lost,' says Mererid. 'Tell Dun Rì that what is taken must be walked home in the dark, at the pace of an oar.'".
-    On discuss { Assert knows(actor, seat_witness). }
-  }
 }

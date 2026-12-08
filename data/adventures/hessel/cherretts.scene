@@ -1,0 +1,208 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+// ── Mrs Cherrett ──────────────────────────────────────────────────────────────────────────────────────────────────
+// Seventy-four. Her husband cut half the canals in three countries and she cooked for his gangs; now she has forty
+// thousand pounds, a heart that is giving out, and three young people to settle before it does. She takes Dr
+// Hartopp's drops at night for the pain, and knows what is in them. She does not know he has doubled them.
+PERSON cherrett: Mrs Abigail Cherrett, at cherrett_parlour
+Role "a vast old woman in purple, with a laugh like a dropped coal-scuttle" when not gone(cherrett).
+Role "Mrs Cherrett, who did not wake" when gone(cherrett). Ancestry human. Peaceable. Pronouns she.
+Manner jovial.
+*The old woman looks you up and down as if you were a horse she might buy.*
+MRS (she says). Well. Sit down where I can see you.
+AGAIN:
+*Mrs Cherrett waves you to a chair with her stick.*
+---
+// Josiah's fourth canal, in red, where he stopped.
+THING canal_map: the canal map over the fireplace, at cherrett_parlour
+Tries looking.
+HUNG. On the canal map over the fireplace, one line is drawn in red pencil, and stops.
+---
+THING drops_bottle: the little brown bottle on the dressing-table, at cherrett_bedroom
+Tries looking.
+FULL. A little brown bottle of Hessel drops, a third full.
+WATERED. A little brown bottle of Hessel drops, a third full, of what is now the Pump Room water.
+Change swap "Pour the drops into the fire, and fill the bottle with Pump Room water" from full to watered consuming pump_bottle at cherrett_bedroom.
+---
+EVENT drops_watered when state(drops_bottle, watered) and not swapped(cherrett) and (not at(cherrett, cherrett_bedroom) or capable(party, stealth) or mopsaSwapping(mopsa) or gone(cherrett))
+(Assert swapped(cherrett).) (Retract dosed(cherrett).) (Retract doubled(cherrett).)
+---
+// ── Ismay ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON ismay: Ismay Cherrett, at cherrett_parlour
+Role "a quiet young woman with a ledger and ink on her finger". Ancestry human. Peaceable. Pronouns she.
+Manner stoic.
+*The young woman at the table by the window looks up from her ledger with grey, steady eyes. 'You're the one who stopped Grandmother,' she says, if you did; if you didn't, she says nothing at all, and waits.*
+AGAIN:
+*Ismay looks up from her accounts, and puts down her pen.*
+---
+EVENT ismay_pump when pumpHour() and cherrettUp() and not at(ismay, pump_room) and not ismayAway(ismay) and not following(ismay, party) and not travelsWith(ismay, party)
+(ismay to pump_room)
+---
+EVENT ismay_home when not pumpHour() and not ismayNoon() and not at(ismay, cherrett_parlour) and not ismayAway(ismay) and not ismayOut(ismay) and not atBall(ismay) and not following(ismay, party) and not travelsWith(ismay, party)
+(ismay to cherrett_parlour)
+---
+EVENT ismay_walks when ismayNoon() and not at(ismay, sham_castle) and not ismayAway(ismay) and not ismayOut(ismay) and not following(ismay, party) and not travelsWith(ismay, party)
+(ismay to sham_castle)
+---
+EVENT note_set_down when noteWritten(ismay) and at(ismays_note, limbo) and at(ismay, ?p)
+(Assert at(ismays_note, ?p).)
+---
+// ── Rob ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON rob: Rob Cherrett, at cherrett_parlour
+Role "a long young man with ink on his cuffs and his hair in his eyes". Ancestry human. Peaceable.
+Pronouns he. Manner cheerful.
+*The young man unfolds himself from the window-seat like a deck-chair.*
+ROB (he says). Hullo. Are you the one who's going to marry me off? I'm Rob. I've been dreading you.
+AGAIN:
+*Rob looks up from his pocket-book and smiles, a little guiltily.*
+---
+// Mornings at home; the afternoon on the Crescent lawn, looking at the end house; the evening at the Rooms, if they
+// are open to the household, or at the Two Poles if they are not.
+EVENT rob_home when hour(clock) >= 7 and hour(clock) < 12 and not at(rob, cherrett_parlour) and not robAway(rob) and not following(rob, party) and not travelsWith(rob, party)
+(rob to cherrett_parlour)
+---
+EVENT rob_crescent when hour(clock) >= 12 and hour(clock) < 19 and not at(rob, crescent) and not robAway(rob) and not following(rob, party) and not travelsWith(rob, party)
+(rob to crescent)
+---
+EVENT rob_evening when hour(clock) >= 19 and hour(clock) < 23 and not at(rob, two_poles) and not robAway(rob) and not atBall(rob) and not following(rob, party) and not travelsWith(rob, party)
+(rob to two_poles)
+---
+EVENT rob_bed when (hour(clock) >= 23 or hour(clock) < 7) and not at(rob, cherrett_parlour) and not robAway(rob) and not following(rob, party) and not travelsWith(rob, party)
+(rob to cherrett_parlour)
+---
+SITUATION rob-on-lawn at crescent
+[if rob is at crescent] [when not celiaOut(celia)] *Rob Cherrett is lying on the Crescent lawn on his front, in the grass, with a pocket-book, looking at the shuttered house at the end and writing something and crossing it out.*
+---
+SCENE rob-window with rob
+> [id rob_window] [once] [if rob is at crescent] Ask Rob what he is looking at
+*Rob rolls over on the grass.*
+ROB. There's a girl. In the end house. At dusk she comes to the window with a candle, the only window in the whole place that isn't shuttered all the way, and stands there.
+*He sits up.*
+ROB. I've written eleven poems. They're terrible. Aunt Abigail wants me engaged by Monday to a Miss Pinnock who breeds spaniels.
+*He hands you the pocket-book. The top poem begins, O Lady of the Lattice, Thou Pale and Pensive Maid.*
+ROB (he says). You see. Terrible.
+(learn rob_loves_window)
+> [id rob_cherrett_plans] [once] Ask Rob what he wants
+ROB (CONT'D). Want?
+*Rob thinks about it honestly, which is the nice thing about him.*
+ROB (he says). I want to write one good poem before I'm thirty. I want Aunt Abigail not to die, and she's going to. I want not to marry Miss Pinnock.
+*He looks away, toward the end of the Crescent, as if he could see it from wherever he is.*
+ROB. I want to know who she is.
+---
+// ── Mopsa ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Twenty-eight, a clergyman's orphan, paid twenty pounds a year to read aloud, fetch shawls and be told she is a
+// poor relation in the making. She wants one thing: to be her own mistress, in a house of her own, Number Four, Quay
+// Lane, which is to let. She has hit Dr Hartopp with a warming-pan.
+PERSON mopsa: Mopsa Gedge, at cherrett_parlour
+Role "a thin dark woman in grey, with a book, a shawl over her arm and an expression" when not mopsaHouse(mopsa).
+Role "Mopsa Gedge, of Number Four, Quay Lane" when mopsaHouse(mopsa). Ancestry human. Calling bard. Level 2.
+Peaceable. Pronouns she. Manner acerbic. Wants pump_bottle.
+*The woman in grey looks at you over the top of her book.*
+MOPSA (she says). You'll be the legs. I'm the tongue. Between us we make about half a person. Sit down; the chairs are worse than they look.
+AGAIN:
+*Mopsa marks her place in her book with a finger, and waits for you to be interesting.*
+JOINS:
+*Mopsa puts her book in her pocket.*
+MOPSA. Lead on. Somebody has to tell you what you're doing wrong, and I've a talent for it.
+---
+EVENT mopsa_noon when hour(clock) >= 12 and hour(clock) < 14 and not at(mopsa, beacon) and not mopsaAway(mopsa) and not mopsaHouse(mopsa) and not gone(cherrett) and not following(mopsa, party) and not travelsWith(mopsa, party)
+(mopsa to beacon)
+---
+EVENT mopsa_home when (hour(clock) < 12 or hour(clock) >= 14 or gone(cherrett)) and not at(mopsa, cherrett_parlour) and not mopsaAway(mopsa) and not mopsaHouse(mopsa) and not atBall(mopsa) and not following(mopsa, party) and not travelsWith(mopsa, party)
+(mopsa to cherrett_parlour)
+---
+EVENT mopsa_own_house when mopsaHouse(mopsa) and not at(mopsa, no_four) and not mopsaAway(mopsa) and not atBall(mopsa) and (hour(clock) < 12 or hour(clock) >= 14) and not following(mopsa, party) and not travelsWith(mopsa, party)
+(mopsa to no_four)
+---
+EVENT mopsa_own_noon when mopsaHouse(mopsa) and not at(mopsa, beacon) and not mopsaAway(mopsa) and hour(clock) >= 12 and hour(clock) < 14 and not following(mopsa, party) and not travelsWith(mopsa, party)
+(mopsa to beacon)
+---
+SITUATION mopsa-on-beacon at beacon
+[if mopsa is at beacon] *Mopsa Gedge is walking on the Beacon by herself, fast, with her bonnet in her hand, as if she had somewhere to be and the somewhere were not here.*
+---
+// The Season's round, from the one person in the household paid to know where everybody is.
+SCENE mopsa-round with mopsa
+> [id mopsa_round] [once] [if legs] Ask Mopsa how a day of the Season goes
+*Mopsa does not even close her book.*
+MOPSA (CONT'D). Eight, the Pump Room: everybody, a glass of the waters, and Mrs Scrope, who drinks nothing and hears everything. Ten till noon, the baths. Noon, the Beacon, in pairs, slowly; Ismay walks out to the Sham Castle by herself and thinks nobody knows. Three, dinner. Seven, the Rooms, till eleven, when Mr Twiss stops the band in the middle of a bar. The chairmen are on Stall Street all day and at the Two Poles all night.
+*She turns a page.*
+MOPSA. Sunday at eleven, the banns. Monday at ten, the wedding; Monday at seven, the Ball. Tuesday at noon the coaches go, and it's over.
+*Another page.*
+MOPSA. And at two every morning somebody knocks at the house at the end of the Crescent. Nobody in Hessel will tell you who, because nobody in Hessel has asked.
+> [id mopsa_household] [once] Ask Mopsa what she makes of the household
+MOPSA (CONT'D). The household.
+*Mopsa closes her book on her finger.*
+MOPSA. Mrs Cherrett is the best woman in Hessel and has been told she is the vulgarest so often she's started to collect it, like china. Ismay is the cleverest and has been taught to be quiet about it. Rob is the kindest and has been taught nothing at all. I'm the companion.
+*She opens the book again.*
+MOPSA. Companions don't make anything of anything. We're paid not to.
+(Increase mopsaRegard(mopsa) by 1.)
+> [id mopsa_twiss] [once] Ask Mopsa how one apologises to Mr Twiss
+MOPSA (says Mopsa at once). In his parlour. Between ten and six. By one of the household, in so many words. You name the Rule. You use the word regret. Never sorry. Mr Twiss holds that sorry is for servants and dogs.
+*She turns a page.*
+MOPSA. She'll never do it. She laughed at the Countess of Arne's minuet because the Countess of Arne was dancing it like a heron with gout, and she'll die before she says she regrets it.
+*A pause.*
+MOPSA. Which is soon, so we must hurry.
+(learn twiss_form)
+> [id mopsa_navvy] [once] [when mopsaRegard(mopsa) >= 1] Ask Mopsa how Mrs Cherrett came to marry
+*Mopsa looks at you with something like approval.*
+MOPSA (CONT'D). Now that's a good question. Nobody asks it, because they think they know: money married money.
+*She lowers her voice, not much.*
+MOPSA. Her father kept a public on the Wem road and meant her for a chandler with a wooden leg and a shop. At nineteen she went out of the window to Josiah Cherrett, who was a navvy digging the Wem cut, with a shovel and a laugh and nothing else in the world. He carried her into Wem church over his shoulder with her father's dogs in the porch, and set her down at the rail, and she cooked for his gang in a hut for twenty years before there was a penny.
+*She smiles, which is rare and alarming.*
+MOPSA. She'll tell you she was a fool. Ask her if she'd do it again.
+(learn navvy_story) (Increase mopsaRegard(mopsa) by 1.)
+> [id mopsa_ismay] [once] [unless you know ismay_loves_kit] [when mopsaRegard(mopsa) >= 2] Ask Mopsa whom Ismay loves
+*Mopsa looks at you for so long that you think she will not answer.*
+MOPSA. If I tell you, (beat) you'll go and do something about it. People like you always do.
+*She shuts her book.*
+MOPSA. The young chairman. Danby. The one who reads. She's loved him for a year and she'll marry Rupert Wenlock on Monday and keep the Wenlock accounts until she dies, and never say a word about it, because nobody has ever told Ismay she's allowed to want anything.
+*She opens the book again, at the wrong page.*
+MOPSA. Don't make it worse.
+(learn ismay_loves_kit)
+> [id mopsa_want] [once] [when mopsaRegard(mopsa) >= 1] Ask Mopsa what she wants
+*'Nobody,' says Mopsa, 'has ever asked me that in Hessel. In Hessel I'm a piece of furniture that reads aloud.' She considers you. 'A house. Number Four, Quay Lane, in the Old Town. Six rooms, a copper, a yard, a view of the laundries. To let, forty down to Mr Gilmour and a character from somebody he thinks is somebody. I'd take in lodgers. Invalids' maids and chairmen's widows and the curate. I would answer the door to nobody I didn't like.' She looks at the window. 'Mrs Cherrett means to marry me to a widower in Bath with five children. She means it kindly. Everybody means it kindly.'*
+(learn mopsa_wants) (Increase mopsaRegard(mopsa) by 1.)
+> [id mopsa_hartopp] [once] Ask Mopsa about Dr Hartopp
+MOPSA (CONT'D). Dr Hartopp.
+*Mopsa smiles thinly.*
+MOPSA. Dr Hartopp attended Mrs Cherrett's heart in March and attended me on the back stairs in April, by surprise, from behind, at night. I happened to be carrying the warming-pan up to her bed.
+*She turns a page.*
+MOPSA. It was a good heavy brass one. He wore his hat lower for a fortnight.
+*She looks up.*
+MOPSA. He's doubled her drops since she put him in her will. I can't prove it and I'm the companion and nobody would listen if I could. There.
+(Assert mopsaToldHartopp(mopsa).)
+> [id mopsa_laugh] [once] [when mopsaToldHartopp(mopsa) and not laughedWith(party) and not shockedAt(party)] Laugh, about the warming-pan
+*You laugh, and after a moment so does she, properly, with her head back, a laugh that nobody in the Circus has ever heard out of Mrs Cherrett's companion.*
+MRS (wiping her eyes). Nobody's laughed. They've been shocked, or sorry for me, or they've asked if I gave him encouragement. You're the first that laughed.
+(Assert laughedWith(party).) (Increase mopsaRegard(mopsa) by 1.)
+> [id mopsa_shocked] [once] [when mopsaToldHartopp(mopsa) and not laughedWith(party) and not shockedAt(party)] Ask her whether she gave him any encouragement
+*Mopsa looks at you with no expression whatever.*
+MOPSA. Yes. I said, good evening, Dr Hartopp, on the stairs. It was very forward of me.
+*She goes back to her book, and does not look up again while you are there.*
+(Assert shockedAt(party).) (Set mopsaRegard(mopsa) to 0.)
+> [id mopsa_drops_ask] [once] [if you know drops_doubled] [when dosed(cherrett) and not gone(cherrett) and not mopsaPromised(mopsa)] Ask Mopsa to beg Mrs Cherrett to stop the drops
+MOPSA (CONT'D). Me?
+*Mopsa puts her book down.*
+MOPSA. I'm the companion. If I tell her her physician's killing her she'll turn me off by dinner for impertinence, and be dead by Tuesday all the same, and I'll be in the street with no character.
+*She looks at you hard.*
+MOPSA. If you'll stand by me after. If she turns me off. If you'll see I'm not in the street.
+*She waits.*
+MOPSA. Then I'll do it.
+(Assert mopsaAskedTerms(mopsa).)
+> [id mopsa_promise] [once] [when mopsaAskedTerms(mopsa) and not mopsaPromised(mopsa) and not gone(cherrett)] Promise Mopsa you will see she is not put in the street
+*Mopsa nods once, the way a man nods who has shaken on a horse. Then she gets up and goes across the room to Mrs Cherrett's chair and says, quite loudly,*
+MOPSA. Ma'am. Dr Hartopp has doubled your drops since you put him in your will, and I think he means you to die of them, and I would rather you didn't.
+*The room is very quiet. Mrs Cherrett looks at her companion.*
+MRS. Impudence. You're dismissed.
+*Then:*
+MRS. Is it true?
+MRS. Yes, ma'am.
+*A long silence.*
+MOPSA (says Mrs Cherrett). Then you're not dismissed. Give me that bottle. No; throw it on the fire. Dr Hartopp can whistle for his hundred pounds.
+*And to you, low, as Mopsa goes out of the room very fast:*
+MOPSA. Did you put her up to that?
+*You say yes.*
+MOPSA (says Mrs Cherrett). Good.
+(Assert mopsaPromised(mopsa).) (Assert stoppedBy(cherrett, mopsa).) (Increase mopsaRegard(mopsa) by 2.) (Increase softened(cherrett) by 1.)

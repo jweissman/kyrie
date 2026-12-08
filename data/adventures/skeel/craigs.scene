@@ -1,0 +1,65 @@
+---
+id: skeel
+title: Fair Weather
+---
+THING ring_hook: the iron in the Pulpit wall, at pulpit
+FIXED. Above head height in the back of the niche, cut into the rock, two letters, J.B., worn nearly smooth; beneath them an iron ring rusted to a brown stain. And beside the ring, driven into a crack in the rock, an iron hook, new, bright still where the hammer struck it.
+---
+THING edge_gusts: the wind along the edge, on edge_scramble is scenery
+GUSTING (dangerous). The way out to the Pulpit along the cliff edge is a sheep-track a foot wide over two hundred feet of air, and the wind comes up the face in gusts that lift your coat.
+LULLED. The wind along the edge has dropped for a moment.
+Hurts with edge_wind when gusting then lulled.
+---
+// ── The Penhallows ────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON ebrel: Ebrel Penhallow, at clifftop
+Role "who leads the egg-climbers". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns she.
+Manner jovial.
+*A broad, weathered woman with a rope coiled over her shoulder and her sleeves rolled up to show forearms like a man's thighs, eating an egg raw out of the shell.*
+EBREL (she says). You came round by the road or over the sands? Either way you're a long way from anywhere. Sit. Have an egg. Mind the birds, they've no manners.
+AGAIN:
+*Ebrel Penhallow waves an egg at you.*
+---
+PERSON piran: Piran Penhallow, at clifftop
+Role "an egg-climber's son, fifteen". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*A thin boy with his hair in his eyes, sitting at the edge of the cliff with his legs over it, looking west along the face toward the Pulpit. He looks round at you, and back.*
+AGAIN:
+*Piran looks round, and nods, and looks back at the Pulpit.*
+JOINS:
+*Piran is on his feet before you have finished asking.*
+---
+SITUATION piran-turned at clifftop
+[if piran is at clifftop] [when piranHatesYou(piran)] *Piran sits at the far end of the camp, as far from you as the cliff allows, with his back to you.*
+---
+EVENT piran_home when piranUp(piran) and following(piran, party) and at(party, clifftop)
+(Retract following(piran, party).) (piran to clifftop)
+---
+SITUATION camp-piran-up at clifftop
+[if piran is at clifftop] [when piranUp(piran)] *Ebrel Penhallow has her arm round her son's shoulders at the fire. Somebody has told her where he has been, and she has said everything she had to say about it, at length, and now she is not letting go of him.*
+---
+EVENT piran_tells when piranWaits(piran) and knows(party, hook_found) and at(party, clifftop) and at(piran, clifftop) and not piranUp(piran)
+*You tell Piran what is in the Pulpit, exactly, as you promised: the letters, the ring, the new hook, the tallow, the horn. He listens with his whole body. At the end he lets out a breath.*
+PIRAN (and you cannot tell whether he is glad or sorry). Not a ghost, then.
+(Assert piranUp(piran).)
+---
+// Left alone with his plan, he goes up on the night of the Supper, in the dark, and the face has him.
+EVENT piran_climbs when piranPlans(piran) and not piranStopped(piran) and not piranWaits(piran) and not piranUp(piran) and not piranFell(piran) and secondDay() and hour(clock) >= 21
+(Assert piranFell(piran).) (Retract following(piran, party).) (piran to ledges)
+---
+EVENT piran_climbs_unasked when not piranPlans(piran) and not piranFell(piran) and not piranUp(piran) and not piranStopped(piran) and thirdDay() and hour(clock) >= 21
+(Assert piranFell(piran).) (piran to ledges)
+---
+SITUATION piran-fallen at ledges
+[if piran is at ledges] [when piranFell(piran)] *Piran Penhallow lies on the ledge against the rock with one leg out in front of him at an angle no leg should make. He fell from the face above, in the dark, and the ledge caught him. He is grey and sweating and very quiet. The gannets have drawn back from him.*
+---
+EVENT piran_found when piranFell(piran) and at(piran, ledges) and hour(clock) >= 6 and hour(clock) < 21 and not piranCarried(piran) and dayN(reach) >= 3
+(Assert piranCarried(piran).) (Retract at(piran, ledges).) (piran to clifftop)
+---
+SITUATION camp-piran-hurt at clifftop
+[id camp_piran_hurt] [if piran is at clifftop] [when piranFell(piran)] *Piran lies by the fire with his leg splinted between two oars, and Ebrel sits by him, and the crew go round them quietly.*
+[id supper_scene] [when supper()] *The Gannet Supper: a fire built up high on the cliff top, and the eggs roasted in the ashes by the basketful, and a pot of something with mutton in it, and a cask from somewhere, and twenty climbers and their families sitting round in the firelight with their faces red on one side and dark on the other. Below in the dark, the birds; out across the Reach, the Lantern on the Holm.*
+---
+SCENE ebrel-rope with ebrel
+> [id ebrel_rope] [once] [when climbersLike(actor) or climbedFor(actor)] Ask Ebrel Penhallow for the loan of a climbing rope
+*She throws you a coil from the cart without getting up.*
+EBREL (she says). Bring it back or bring me its price. A Penhallow rope's never been off the Craigs before. Don't shame it.
+(+1 penhallow_rope) (Assert lends(ebrel, penhallow_rope, actor).)

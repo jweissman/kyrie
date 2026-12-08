@@ -6,11 +6,6 @@ Module skeel "Fair Weather" {
   // thing come ashore, and he makes the Constancy no wreck.
   Species ship_dog "a ship's dog" like dog temperament wary
     described "A big black curly-coated water-dog, web-footed, bred to go over the side after a dropped line or a man; thin now, with a frayed rope collar.".
-  Person admiral "Admiral" at flats {
-    Role "a big black curly-coated water-dog, thin, with a frayed rope collar". Species ship_dog. Peaceable. Pronouns he.
-    Joins "Admiral falls in at your heel as if he had always walked there.".
-    Known as "a black dog" when not knows(party, dog_named).
-  }
   Discovery dog_known "A black water-dog has been living on the Strand since the morning after the wreck: the Constancy's dog, come ashore alive. Under the charter a living thing come ashore makes her no wreck. The Reeve has put a shilling on its head, for a sheep-worrier.".
   Discovery dog_named "The black dog on the Strand is called Admiral: it says so on a brass tag on his rope collar, under CONSTANCY.".
   Discovery dog_swims "When the tide comes in, the black dog leaves the Strand and swims west, strongly, toward Seal Skerry.".
@@ -26,7 +21,6 @@ Module skeel "Fair Weather" {
   Rule dog_to_skerry when dogFree() and not lowWater() and not at(admiral, haulout) { Retract at(admiral, flats). Assert at(admiral, haulout). }
   Rule dog_swims_seen when dogFree() and turning() and onSands(party) and not knows(party, dog_swims) says "Out on the sand the black dog lifts his head and looks at the sea coming, and then trots, not toward Skeel or the Holm, but straight out toward the Gut, and into the water, and you watch his black head go away west across the channel, steady, toward Seal Skerry, until you lose it." teaches dog_swims { }
   Observe dog_at_haulout at haulout when at(admiral, haulout) and dogFree() "Among the seals, absurdly, a black dog lies on a rock with his chin on his paws, looking at the bothy.".
-
   // Winning him: food, thrown, and patience; three times and he will come to a hand.
   Measure dogTrust(group). Initially Set dogTrust(admiral) to 0.
   Measure fedDog(group). Initially Set fedDog(party) to 0.
@@ -80,21 +74,8 @@ Module skeel "Fair Weather" {
     Time 0.
     Result "You scratch him behind the ears and he groans and leans on you and his eyes close.".
   }
-
-  // ── The hunt ──────────────────────────────────────────────────────────────────────────────────────────────────────
-  // On the second morning, at low water, Jack Cawse's brothers go out on the Strand with a net and a club to earn the
-  // Reeve's shilling. If the dog is loose, they get him; the Reeve will not have him drowned, when it comes to it, and
-  // has him penned in the Wreck-House until after the Court.
-  Person lads "the Cawse lads" at limbo {
-    Role "three young men with a herring net and their fists". Ancestry human. Calling commoner. Level 1. Numbers 3. Pronouns they.
-    Temperament territorial.
-    Warns "The three Cawse lads spread out across the sand with their net between them. 'Stand off, stranger,' calls the biggest. 'That's the Reeve's shilling, that dog. You'll not come between a man and his shilling in a bad year.'".
-    Comes "The Cawse lads drop the net and come at you with their fists and their boots.".
-    Pleads "The Cawse lads back off across the sand with their hands up, bleeding, and go off toward the Slip, shouting what the Reeve will say.".
-  }
   Rule lads_out when secondDay() and lowWater() and hour(clock) >= 10 and hour(clock) < 14 and not huntOver(reach) and not at(lads, flats) and dogFree() { Retract at(lads, limbo). Assert at(lads, flats). }
   Relation huntOver(place).
-  Observe lads_scene at flats when at(lads, flats) and not huntOver(reach) "Out on the sand three young men are stalking the black dog with a herring net held between them, the way you drive a sheep into a corner, and the dog is running, low, doubling, tiring.".
   Rule lads_catch when at(lads, flats) and dogFree() and hour(clock) >= 12 and not huntOver(reach) says "Out on the Strand there is a shout, and a yelp, and then the sound of a dog that has been caught in a net and is fighting it, which goes on a long time." { Assert huntOver(reach). Assert dogPenned(admiral). Retract at(admiral, flats). Assert at(admiral, wreck_house). Retract at(lads, flats). Assert at(lads, limbo). }
   Rule lads_give_up when at(lads, flats) and not dogFree() and not huntOver(reach) says "The Cawse lads stand about on the sand with their net, and look at the dog at your heel, and at you, and one of them spits, and they go home." { Assert huntOver(reach). Retract at(lads, flats). Assert at(lads, limbo). }
   Rule lads_beaten when at(lads, flats) and not able(lads) and not huntOver(reach) { Assert huntOver(reach). Assert beatLads(party). }
@@ -109,20 +90,12 @@ Module skeel "Fair Weather" {
     On success { Decrease quantity(actor, gold) by 2. Assert tolerates(lads, actor). Assert huntOver(reach). Retract at(lads, flats). Assert at(lads, limbo). }
     Result "The biggest one looks at the coins, and at his brothers. 'That's twice the Reeve's shilling,' he says, wondering. 'What's a dog to you?' But he takes it, and they roll up the net and go.".
   }
-  Observe dog_penned at wreck_house when dogPenned(admiral) and at(admiral, wreck_house) "In a pen of hurdles at the back, among the casks, the black dog lies with his nose through the bars, not moving, watching the door.".
-  Thing pen "the hurdle pen" at wreck_house {
-    State pen_shut blocking "A pen of hurdles lashed together with cord and a padlocked chain.".
-    State pen_open "The pen of hurdles stands open.".
-    Change pick_pen "Pick the padlock on the pen" from pen_shut to pen_open needing lockwork.
-    Change cut_pen "Cut the cords of the pen" from pen_shut to pen_open needing brawn.
-  }
   Initially Assert state(pen, pen_shut).
   Rule dog_freed when dogPenned(admiral) and state(pen, pen_open) and at(party, wreck_house) says "The dog is out of the pen and at your knees before the gate has finished swinging. On his rope collar, a brass tag: CONSTANCY, and under it, ADMIRAL." teaches dog_named { Retract dogPenned(admiral). Assert following(admiral, party). Assert tookDog(party). Assert dogFriend(party). }
   Relation tookDog(group).
   Topic ask_hender_dog with hender "Ask Hender Brask what he will do with the dog in the pen" when dogPenned(admiral) once {
     Says "He does not look up for a long time. 'Keep him,' he says. 'Until after the Court. Then he can go where he likes.' His pen has stopped. 'They wanted me to drown him. I went out to the pen last night with a sack, and he looked at me.' He puts the pen down. 'You can think what you like of me. I could not drown a dog.'".
   }
-
   // ── The offer taken ───────────────────────────────────────────────────────────────────────────────────────────────
   Action drown_dog "Drown Admiral in the Gut, for the Reeve's shilling" at gut_lip {
     Grave "He trusts you. He will go into the water with you, and not come out.".

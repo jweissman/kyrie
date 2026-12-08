@@ -1,0 +1,43 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+SITUATION hs-coin-hint at sham_castle
+[unless hsCoinFound] *Behind the Sham Castle's one-stone wall, one lovers' name has a round dark mark under it. The stone is loose at the edge.*
+---
+SITUATION hs-ii-south at south_road
+[id hs_ii_south] [when befell(ash_count_begun)] *A grey board has been set by Lim Bridge. Its clerk copies the names in the toll-house's chalk, then asks who is to marry whom up the hill.*
+[id hs_broken] [when befell(ash_broken)] *The tally-board is gone from Lim Bridge. The chalk names on the toll-house have washed down into the Lim.*
+[id hs_triumph] [when befell(ash_triumphs)] *The toll-house board is inked now. A clerk reads its names as the Season comes over Lim Bridge.*
+---
+PERSON hs_reader: Sergeant Malkin Thatch, nowhere
+Role "an Ash press-sergeant sent to take Hessel's wedding names for the levy". Ancestry human.
+Calling warrior. Level 4. Manner acerbic. Carries spear.
+Arrives at vestry when befell(ash_count_begun) and not hsPyneHolds(party).
+*Sergeant Malkin Thatch has the banns register open on the table. 'A name is a name,' he says. 'The Ash is not particular about the occasion.'*
+AGAIN:
+*Malkin taps the open register.*
+SERGEANT (CONT'D). That entry is not yet a person. Keep reading.
+---
+PERSON hs_press: Thatch's banns-men, nowhere
+Role "Ash levymen sent to copy Hessel's banns". Ancestry human. Calling warrior. Level 2. Numbers 4.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+Arrives at vestry when befell(ash_count_begun) and not hsPyneHolds(party).
+WARNS:
+*Four grey-clad men wait beside the register. One has a blank book; the others have short clubs.*
+---
+SITUATION hs-pyne-keeps at vestry
+[if hsPyneHolds] *Mr Pyne has put the Ash's blank book under the banns register. He is not going to give it back.*
+---
+SCENE hs-ri-pyne with pyne
+> [id hs_ri_pyne] [once] [if pyne is at vestry] [unless hsRiBread] [when befell(company_sworn_ri)] Tell Mr Pyne the company is sworn to the Rì
+*Mr Pyne wraps a loaf in the church cloth.*
+MR. The west road is long. Take this before the next asking.
+(hsRiBread) (Increase quantity(actor, rations) by 1.)
+> [id hs_ash_pyne] [once] [if pyne is at vestry] [unless hsAshRefusal] [when befell(company_sworn_ash)] Tell Mr Pyne the company is sworn to the Ash
+*Mr Pyne puts the register away.*
+MR. I read banns for marriages. I will not read that company's name as a promise.
+(hsAshRefusal) (Assert refusesService(pyne, actor).)
+> [id hs_tally_pyne] [once] [if pyne is at vestry] [if you hold ash_tally] [unless hsBoardFiled] Show Mr Pyne the Ash's tally-board
+*Mr Pyne looks at the twelfth column, then writes nothing. He folds the board into the old register and takes both to the vestry stove.*
+(hsBoardFiled) (Spend ash_tally from actor.)

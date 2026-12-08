@@ -1,0 +1,90 @@
+---
+id: lull
+title: The Lull
+---
+THING bridge_gap: the gap in the Shift Bridge, on shift_bridge is scenery
+BROKEN (blocking). The Shift Bridge is down: two old piers, and the leat running deep and quick between them.
+MENDED. The Shift Bridge is whole again, new oak over old stone.
+---
+THING beam: the beam across the Mill doors, at mill_floor
+BARRING. Across the Mill doors, on the inside, lies the strikers' beam.
+---
+// The strikers' window: open in the dark, boarded in the day.
+THING strikers_boards: the boards on the strikers' window, on strikers_window is scenery
+BOARDED (blocking). The low window the strikers climbed out of is boarded, and the boards are painted: GLOSS 3. THAT THE MILL IS STOPPED.
+OPEN. The strikers' window stands open.
+---
+EVENT sixnight_over when inSixnightNow(party) and sixnightLived(party) and (lullOpen() or at(party, sx_spring))
+(no longer inSixnightNow) (no longer sixnightToldDone)
+---
+PERSON hands: the Hands, at limbo
+Role "shapes of grey lint in the shape of weavers, with no faces, working". Species hands_kind. Numbers 12.
+Pronouns it. Temperament seizing.
+WARNS:
+*Along the nearest row the Hands stop. All of them, at once, the shuttles hanging. They turn toward you the places where their faces are not, and the looms behind them go on by themselves. The nearest holds out a shuttle to you. There is no fighting a whole floor of this. Lie down, or take it, or go.*
+COMES:
+*The Hands come down the rows to you without hurry, and take you by the arms with fingers like wet wool, very gently, and put you at a loom, and put the shuttle in your hand.*
+---
+EVENT hands_wake when folded() and not at(hands, loom_floor) and able(hands)
+(hands to loom_floor)
+---
+EVENT hands_sleep when lullOpen() and not at(hands, limbo)
+(hands to limbo) (Retract tolerates(hands, party).)
+---
+EVENT hands_take when captured(hands, party) and not atLoom(party)
+*There is a loom in front of you and a shuttle in your hand, and your hands are working it. They are quite good at it. They seem to know how. Around you the Hands work without looking at you, and if you stop, the nearest turns toward you, and waits.*
+(atLoom) (Retract captured(hands, party).) (Assert tolerates(hands, party).)
+---
+EVENT hands_return when atLoom(party) and inSixnight() and not at(party, loom_floor) and not sleptLull(party)
+*On the stair, gently, wet-wool hands take you by the arms, and turn you round, and bring you back to your loom.*
+(party to loom_floor)
+---
+EVENT loom_freed when atLoom(party) and lullOpen()
+(no longer atLoom)
+---
+EVENT chest_noticed when state(pay_chest, open) and at(overseer, bell_loft) and able(overseer) and tolerates(overseer, party) and at(party, bell_loft) and not overseerBroken(overseer)
+*The lid of the pay-chest goes back, and the bell rings by itself, once, and the tall thing by the bell turns its hat toward you. Resting is one thing. This is another.*
+(Retract tolerates(overseer, party).) (Assert assails(overseer, party).)
+---
+PERSON overseer: the Overseer, at limbo
+Role "a tall shape of iron and lint with a bailiff's hat for a face, beside the bell". Species overseer_kind.
+Level 6. Pronouns it. Temperament territorial. Lair bell_loft. Refuge loom_floor. Fears performance.
+Flinches "You sing it, the hymn they sang on the Tump, Rest and be thankful, badly, and the tall thing stops with its arm up, and the hat turns as if to listen, and then it goes down the ladder backwards into the noise of the looms and is lost among the Hands.".
+WARNS:
+*By the bell, in the grey light, something unfolds that you took for a heap of sacking: tall, iron under lint, a bailiff's hat where a face should be. It lifts one long arm toward the bell-rope. It does not care that you are here; it cares that you are idle here. It will ring, and come, unless you take up work, or lie down like a striker, or are gone. Someone who could sing the strikers' hymn at it might make it remember what it lost.*
+COMES:
+*The Overseer comes across the loft at you in three long strides with the bell ringing behind it, and the floor below goes silent to listen.*
+PLEADS:
+*The Overseer goes down on its iron knees with a sound like a dropped anvil, and the bailiff's hat rolls off, and there is nothing under it at all.*
+---
+EVENT overseer_wakes when folded() and at(overseer, limbo) and able(overseer) and not overseerBroken(overseer)
+(overseer to bell_loft)
+---
+EVENT overseer_sleeps when lullOpen() and not at(overseer, limbo)
+(overseer to limbo)
+---
+EVENT overseer_down when dead(overseer) and not overseerBroken(overseer)
+(Assert overseerBroken(overseer).)
+---
+THING pay_chest: the Wroughts' pay-chest, at bell_loft
+Holds.
+LOCKED (closed). In the corner, under sacking, stands an iron-bound chest with a hammer and a fleece painted on its lid.
+OPEN. The Wroughts' pay-chest stands open, and the smell that comes out of it is of old coin.
+Change pick "Pick the lock of the pay-chest" from locked to open needing lockwork.
+Change force "Lever the lid of the pay-chest off its hinges" from locked to open needing crowbar.
+Change smash "Break the pay-chest's lock with a blow" from locked to open needing brawn.
+---
+// The notched shilling, given to Tobias.
+SCENE tobias-shilling with tobias
+> [id tobias_shilling] [once] [when lullOpen() and carries(party, notched_shilling) and tobiasConfessed(tobias) and not tobiasForgiven(tobias)] Give Tobias Lindsell the notched shilling from the Wroughts' pay-chest
+*Tobias turns the shilling over and finds the notch with his thumbnail without looking, the way you find a key in your own pocket.*
+TOBIAS. I filed that. With a nail. In the Mill, at the loom, on the seventh day, so I'd know it. A shilling a day.
+*He holds it up to the window.*
+TOBIAS. It was gone from my pocket at sunset. Back to the bailiff. I've thought of it every day since. Every day.
+*He closes his hand on it.*
+TOBIAS. Fifty-seven years in a box.
+*He laughs, which you have not heard him do.*
+TOBIAS. In a box, in the dark, with the rest. Not even spent.
+*He puts it in his waistcoat pocket and pats it.*
+TOBIAS. I'll keep it. Not for the shame of it. For the joke.
+(Spend shilling_kind from actor.) (Assert tobiasForgiven(tobias).)

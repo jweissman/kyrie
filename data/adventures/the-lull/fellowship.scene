@@ -1,0 +1,63 @@
+---
+id: lull
+title: The Lull
+---
+SITUATION hester-sat-asks at hester_room
+[when hesterSat(hester) and not hesterDead(hester) and dayTwo()] *Hester is awake and looking at the chair. 'I did not die,' she says. 'It was kind of you. It was not what I asked for.' She is not angry, and she is looking past you at the other chair.*
+---
+SCENE tobias-office with tobias
+> [id tobias_office] [once] [when easedByOffice(hester) and not hesterDead(hester)] Ask Tobias Lindsell about the Office
+*Tobias is sitting on the settle with the cup in both hands.*
+TOBIAS. Nothing bought. Nothing carried over the Tump.
+*He turns the cup.*
+TOBIAS. I stood in that door and I thought, there is a way that is not mine and not Ruth Coll's. There is a thing that is just said.
+*He looks up.*
+TOBIAS. She knew my name this morning. She said, You've not shaved.
+*His mouth works.*
+TOBIAS. I'll not thank you. I will do your washing for a year.
+(Increase tobiasTrust(tobias) by 2.) (Assert tobiasSoftened(tobias).)
+---
+SITUATION hester-asks-again at hester_room
+[when hesterAsksAgain(hester) and hesterEased(hester) and not hesterDead(hester) and dayTwo()] *Hester is awake, and clear, and looking at you. 'I am much better,' she says. 'I may last till the Working Day, and watch it, and be told about it afterwards. That is not what I asked you for.' She is quite calm. 'You have given me a good deal. I am going to keep asking. I thought you should know.'*
+---
+SCENE tobias-bolt with tobias
+> [id tobias_bolt] [once] [when lullOpen() and carries(party, shift_bolt) and not tobiasHasBolt(tobias)] Give Tobias Lindsell the bolt of cloth you wove in the Mill
+*Tobias takes the end of it in his fingers, and rubs the weave between thumb and forefinger without looking at it, the way he found the notch on the shilling. His whole face goes still.*
+TOBIAS. Mill weave. Seven-and-a-half to the inch, and the selvedge turned in. Nobody has woven that since the Hallowing.
+*He looks at you.*
+TOBIAS. You were in there. In the dark. Working.
+*He does not ask. He sits down on the settle with the cloth across his knees.*
+TOBIAS (he says). I worked one day for a shilling. And it was gone at sunset, every thread. You worked six, and it stayed.
+*He folds a corner over, carefully, as if it might not like it.*
+TOBIAS. Then that is what holds. Not the wage. The leaving off. Ask me what you came to ask. You came by the cloth honestly.
+(Spend long_shift_cloth from actor.) (Assert tobiasHasBolt(tobias).) (Increase tobiasTrust(tobias) by 2.)
+---
+SITUATION bolt-on-the-chair at hester_room
+[when tobiasHasBolt(tobias) and lullOpen() and not hesterDead(hester)] *Across the foot of Hester Lindsell's bed lies a bolt of grey cloth the colour of nothing at all, folded in thirds, and the old woman has her feet on it.*
+---
+SITUATION bolt-at-the-table at green
+[if from 19 o'clock] [when tobiasHasBolt(tobias) and hesterDead(hester) and lullOpen() and dayTwo() and hour(clock) < 21] *By the cup at the top of the Long Table, under Hester's folded shirt, someone has laid a bolt of grey cloth, and the Old Shift keep stopping to touch the edge of it, one at a time, as they pass.*
+---
+// ── Things nobody can explain ──────────────────────────────────────────────────────────────────────────────────────
+// Nell Lumb's lantern is the Lull's kept light: lit on every Lullday dusk by whichever child of Linger has most lately
+// lost a tooth, at the Strike Post, and carried down at dawn. Nell was the child who said, can't it just stay Sunday.
+SITUATION nells-lantern at strike_post
+[when lullOpen()] [as feature] *On a hook driven into the top of the Strike Post hangs a tin lantern with a stub of candle in it, and a card tied to the handle in a child's hand: NELL. The children of Linger take it in turns to light it at dusk, and the rota is whoever lost a tooth last. Ask a child why and the answer is, 'Because it is Nell's.' Ask a grown man and he looks at the ground. The Old Shift say she is dead, and that it makes no difference.*
+---
+SITUATION sixways-curtains at sx_street
+[when not dark()] [as feature] *Every door in Sixways has its curtain of grey-gold Lull-cloth, hung with the right edge turned in. The carters say it is never bought, only given: a woman who bought hers in the market town hung it one night, and in the morning it was the colour of ditchwater.*
+---
+SITUATION haskett-oldest at haskett_loft
+[as feature] *On the lowest rack, wrapped in paper gone brown, hangs the oldest bolt in the loft. Its ticket is in a hand nobody now writes, and says, in full: FOR THE WAR. NOT TO BE SOLD. Haskett's father would not say which war. Haskett says he has never asked, and that this is the whole of what he is proud of.*
+---
+// ── Outward: Sixways, the candle trade, and the news by the north road ─────────────────────────────────────────────
+SITUATION spurling-candles at spurling_shop
+[when lullOpen()] [as feature] *On the rack above the bench, apart from the Lull's own spurling and beeswax dips, hangs one bundle of tall white fluted candles, tied with a bit of red wool and a ticket: HASKETT CART, FROM THE WOLD OF HUME, ASKED UNLIT. Wenna says they burn three nights each and smell of summer, and that nothing she dips will do it; and that they came from a place where half a town walks away behind a swarm, which she thinks is the most Lull-like thing she has ever heard of outside the Lull.*
+---
+SCENE dorcas-carters with dorcas
+> [id dorcas_carters] [once] Ask Dorcas Trewin where the carters come from
+DORCAS (CONT'D). Everywhere that wants cloth.
+*Dorcas counts on her fingers, not unkindly.*
+DORCAS. Larum, up the west road, for the winter wool, and they pay in lamp-oil and say the quiet up there wants warm things. The Hume carts, from the south, for the grey-gold, and bring back candles to be lit unlit.
+*She smiles at that.*
+DORCAS. The Wold of Hume sends us wax and takes cloth, and neither of them has ever once asked what the other does with it. If a Sixer wanted to see the sea, they could go with the Hume cart, but I would not say the sea is any better for it.

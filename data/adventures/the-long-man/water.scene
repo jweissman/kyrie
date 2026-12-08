@@ -1,0 +1,46 @@
+---
+id: longman
+title: The Long Man
+description: Hollow Water: the lake behind the Long Man, the Water-House on its island, and the town under it.
+---
+THING punt: an old punt, on punt_way
+BEACHED (blocking). An old punt lies drawn up in the reeds, grey with weather, its pole across the thwarts.
+AFLOAT. The punt rides at the edge of the reeds.
+Change launch "Push the punt off the reeds" from beached to afloat needing brawn.
+---
+THING steps_water: the water over the steps, on house_steps is scenery
+UNDER (blocking). Below the Water-House door, steps go down into the lake, and the lake closes over them.
+DRAWN. The steps go down from the Water-House door into a street of grey houses, wet and shining.
+---
+THING last_bar: the bar across the last house's door, on last_door
+BARRED (blocking). A bar of black oak lies across the door in iron brackets, on the street side.
+LIFTED. The oak bar leans against the wall beside the open door.
+Change lift "Lift the bar from the door" from barred to lifted at drowned_street.
+---
+THING toy_bell: a child's bell of weirstone, at last_house
+STILL. On the sill sits a child's toy, a little bell of grey weirstone no bigger than a fist.
+Tries pushing.
+---
+// The master wheel: worked with the rod, it draws the lake down by a man's height in two hours.
+THING wheel: the great wheel, at water_house
+SET. The great wheel stands with its square socket uppermost.
+TURNED. The great wheel has been turned its full round; somewhere below, water is going out with a long sigh.
+Change turn "Set the rod in the socket and turn the great wheel" from set to turned needing sluice_rod.
+---
+EVENT draw_begins when state(wheel, turned) and drawsAt(hollow) == 0
+(Set drawsAt(hollow) to watch(clock).) (Increase drawsAt(hollow) by 12.)
+---
+EVENT lake_drawn when state(wheel, turned) and drawsAt(hollow) > 0 and watch(clock) >= drawsAt(hollow) and not drawn(hollow)
+*Hollow Water goes down. It goes down the lake face of the Long Man a man's height, and the beck below the wall goes up the dale brown and roaring.*
+(Assert drawn(hollow).) (steps_water is drawn) (Assert drowned(low_field).) (Assert drowned(millhouse).)
+---
+SITUATION mill-drowned at millhouse
+[when drowned(millhouse)] *The beck has come in through the millhouse door. The wheel has stopped, jammed with branches, and Hob Teller is standing in his own millpond to the knees.*
+---
+// The Old Jack keeps the deep water.
+PERSON jack: the Old Jack, at deep
+Role "a pike as long as the punt". Species great_pike. Level 4. Temperament ambush.
+WARNS:
+*A shadow longer than the punt turns under the water, slowly, and comes up beneath you. It has seen you see it.*
+COMES:
+*The water opens beside the punt, and the Old Jack comes up out of it with its mouth wide.*

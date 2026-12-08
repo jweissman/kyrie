@@ -1,0 +1,108 @@
+---
+id: hessel
+title: The Banns at Hessel
+---
+// ── The ways in ───────────────────────────────────────────────────────────────────────────────────────────────────
+THING front_door: the front door of Carth House, on carth_front
+SHUT (blocking). The front door of Carth House is shut, and its knocker is tied up in a black glove.
+OPEN. The front door of Carth House stands open, and the heat comes out of it like a dog.
+Change open_inside "Draw the bolts of the front door" from shut to open at carth_hall.
+---
+THING area_gate: the area gate, on area_steps
+CHAINED (blocking). The gate at the top of the area steps is chained, and the chain is padlocked.
+OPEN. The area gate stands open.
+Change pick_area "Pick the padlock on the area chain" from chained to open needing lockwork.
+Change wrench_area "Wrench the area chain off its staple" from chained to open needing brawn.
+---
+THING kitchen_bolt: the kitchen door's bolt, on kitchen_door
+BOLTED (blocking). The kitchen door is bolted on the inside.
+DRAWN. The kitchen door is open, and the kitchen's heat stands in it.
+Change unbolt "Draw the kitchen bolt" from bolted to drawn at carth_kitchen.
+---
+THING drawing_window: the drawing-room window, on carth_window is scenery
+SHUTTERED (blocking). The drawing-room shutters are barred.
+AJAR. One shutter of the drawing-room window over the area stands open a hand's breadth, with a candle behind it.
+NAILED (blocking). The drawing-room shutters at Carth House have been nailed across with laths.
+---
+// ── Mrs Brannagh ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON brannagh: Mrs Brannagh, at carth_kitchen
+Role "the housekeeper of Carth House, in black, with a Bible in her apron pocket and coal-dust in the lines of her hands".
+Ancestry human. Peaceable. Pronouns she. Manner grim. Wants poem_kind.
+*The housekeeper does not get up. 'This is a private house,' she says. 'Nobody comes into it. You'll have a reason, or you'll go.'*
+AGAIN:
+*Mrs Brannagh looks at you over her spectacles.*
+---
+// ── Celia ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON celia: Celia Carth, at carth_drawing
+Role "a girl in a fur cap, very pale and very bored, with a book" when not celiaOut(celia).
+Role "a girl in a borrowed cloak, out of doors, blinking at everything" when celiaOut(celia). Ancestry human.
+Peaceable. Pronouns she. Manner cheerful.
+*The girl in the fur cap looks up from her book and stares at you as if you had come in through the wall, which in a sense you have.*
+CELIA (she says). Oh. Are you real? Nobody comes. Sit down. No: tell me something. Anything. What is it like out there?
+AGAIN:
+*Celia Carth puts her book down at once.*
+---
+// ── Sir Gervase ───────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON gervase: Sir Gervase Carth, at carth_study
+Role "a big grey man in a greatcoat, with a face that has not seen the sun". Ancestry human. Calling warrior.
+Level 3. Pronouns he. Manner grim. Temperament territorial. Lair carth_hall.
+WARNS:
+*The big grey man in the greatcoat is on his feet with a sword in his hand that he did not have a moment ago.*
+SIR GERVASE CARTH (very quietly). Get out of my house. Get out of my house, or I will kill you, here, on my own floor, and the law will thank me.
+*He means it. The door you came by is behind you.*
+COMES:
+*Sir Gervase comes at you across his own hall, with the sword, and the heat, and nine years of nobody coming.*
+GREETS:
+*Sir Gervase looks at you from his chair without getting up.*
+SIR. You're the first person through that door in nine years who wasn't Hartopp. Sit down. Don't open anything.
+AGAIN:
+*Sir Gervase does not get up.*
+---
+// ── Two tablets in Saint Ebba's ──────────────────────────────────────────────────────────────────────────────────
+// Hessel's dead are on its church walls. Two of them say more than the rest: a memorial to a woman who is washing
+// sheets at the bottom of the hill, and HE CAME TOO LATE, whose initials are the Hospital's physician's. What the second
+// one is for is the thing nobody in the valley knows but the two people who were there.
+THING ebba_tablets: the two tablets under the west window, at ebba_nave
+Tries looking.
+HUNG. Under the west window one tablet is newer and whiter than the rest, and the one beside it is the smallest in the church.
+---
+// ── The knock ─────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON nan: Nan Bellamy, at laundry_yard
+Role "a laundress in grey, with red arms, and the straightest back in the Old Town" when not carthReunited(carth).
+Role "Lady Carth" when carthReunited(carth). Ancestry human. Peaceable. Pronouns she. Manner stoic.
+*The laundress straightens from the copper and looks at you with grey eyes that are the colour of somebody else's.*
+NAN (she says). Linen, is it?
+AGAIN:
+*Nan Bellamy wipes her arms on her apron.*
+---
+SITUATION knock-from-hall at carth_hall
+[if nan is at crescent] [when not carthReunited(carth)] *A knock. Once. The whole hall seems to hear it: the fires, the clocks, the furs. Sir Gervase is on his feet in front of his chair, facing the door, with his hands at his sides. He does not move toward it.*
+---
+EVENT asked_resets when askedToOpen(gervase) and not at(nan, crescent) and not carthReunited(carth)
+(Retract askedToOpen(gervase).) (Retract spread(he_cannot_told).)
+---
+// In the morning after, the shutters come down the whole length of the house.
+EVENT shutters_down when carthReunited(carth) and not carthOpened(carth) and hour(clock) >= 7 and hour(clock) < 12
+(Assert carthOpened(carth).)
+---
+SITUATION shutters-open at crescent
+[when carthOpened(carth) and not dark()] *At the end of the Crescent the shutters of Carth House are open, every one, after nine years, and men are carrying coal out of it in sacks, and in the drawing-room window a girl without a fur cap is leaning out on her elbows, looking at the lawn.*
+---
+EVENT celia_free_after when carthOpened(carth) and not celiaOut(celia)
+(Assert celiaOut(celia).)
+---
+EVENT gervase_bereft once when celiaTaken(celia) and not carthReunited(carth) and hour(clock) >= 7
+---
+EVENT celia_lodges when celiaOut(celia) and not carthReunited(carth) and not at(celia, cherrett_parlour) and not atBall(celia) and not celiaAway(celia) and not following(celia, party) and not travelsWith(celia, party)
+(celia to cherrett_parlour)
+---
+EVENT celia_home when carthReunited(carth) and carthOpened(carth) and not at(celia, carth_drawing) and not atBall(celia) and not celiaAway(celia) and not following(celia, party) and not travelsWith(celia, party)
+(celia to carth_drawing)
+---
+SCENE celia-to-mother with celia
+> [id celia_to_mother] [once] [if you know nan_is_lady] [when celiaOut(celia) and not nanFled(nan) and not celiaMetMother(celia) and not carthReunited(carth)] Tell Celia that her mother is alive, and washing linen in the Old Town
+*Celia Carth stands quite still with the bread Mrs Cherrett gave her in her hand.*
+CELIA. Alive.
+*She puts the bread down.*
+CELIA. Take me. Now. Please.
+(Assert acceptsEscort(celia, actor).) (Assert following(celia, actor).) (Assert celiaAway(celia).)

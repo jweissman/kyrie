@@ -1,16 +1,5 @@
 Module wrongboat "The Wrong Boat" {
   Relation wbtDangerSettled(group). Relation wbtRiHelped(group).
-
-  Person wbt_counting_leader "Scout Pellen" nowhere {
-    Role "a fen scout who tracks the Mary by the mud on her towline". Ancestry human. Calling ranger. Level 4.
-    Temperament wary. Uses go, assail. Plans 5 steps.
-    Warns "Scout Pellen has brought four trackers to the towpath. He knows which mud belongs to the Mary.".
-  }
-  Person wbt_counting_party "the four fen trackers" nowhere {
-    Role "fen trackers who cut off the towpath for the Ash’s counting board". Ancestry human. Calling ranger. Level 2. Numbers 4.
-    Temperament ambush. Uses go, assail. Plans 4 steps.
-    Warns "Four trackers carry reed bows and dogs’ whistles. They have followed the Mary’s towline to the road.".
-  }
   Initially Assert serves(wbt_counting_party, wbt_counting_leader).
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at road {
@@ -41,9 +30,4 @@ Module wrongboat "The Wrong Boat" {
     On success { Assert wbtDangerSettled(actor). Retract at(wbt_counting_party, road). Retract at(wbt_counting_leader, road). }
     Result "Bess keeps the chain unhooked. The Mary’s crew pass the count on their own towpath.".
   }
-  Topic wbt_ri_help with bess "Ask Bess Lowther to open the towpath for the Rì" when befell(company_sworn_ri) and not wbtRiHelped(actor) once {
-    Says "Bess Lowther unhooks the toll chain. “The Mary has work still to do. I will not let the Ash count her hands here.”".
-    On discuss { Assert wbtRiHelped(actor). Assert bessAlly(actor). }
-  }
-
 }

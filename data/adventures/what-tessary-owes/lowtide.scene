@@ -1,0 +1,65 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+EVENT swept when at(party, ?p) and floods(?p) and not lowWater()
+*The flood comes back through the Swatch all at once, a brown wall of it shouldering down the streets. It takes your feet. It takes everything. You are rolled, and dragged, and something hits you, and there is no up; and then there is, and air, and you are being carried out along the pan-dykes with the weed and the timber, and you crawl out at last onto the salt crust east of the city and lie there, coughing up the sea. Your purse is lighter.*
+(Retract at(party, ?p).) (party to pans) (Assert strikes(drowning, party).) (Decrease quantity(party, gold) by 3.) (sweptOnce)
+---
+// ── The ebb-runners ───────────────────────────────────────────────────────────────────────────────────────────────
+// Factor Sault's people in Lowtide. They work the old city for bronze and dressed stone, run untaxed salt through the
+// cistern, and for ten years carried the city's interest silver down to the Hall of Oaths. They take prisoners:
+// whoever they beat wakes on the Pans.
+PERSON slake: Bettany Slake, at landing
+Role "who runs the ebb-runners, in a fisherman's smock with a cutlass through the belt". Ancestry human.
+Calling thief. Level 3. Pronouns she. Manner acerbic. Temperament territorial.
+WARNS:
+*A woman in a smock stands up off a crate with a cutlass in her hand and puts her other hand up, palm out.*
+BETTANY (she says). That's far enough. This is a working quay. Five coin for the use of it, or back up the street the way you came, and don't stand there thinking about it.
+COMES:
+BETTANY SLAKE (almost sorry, and the ebb-runners come off the crates). Right.
+PLEADS:
+*Bettany Slake puts her cutlass down on the stones.*
+BETTANY. All right. All right. You've made your point.
+---
+PERSON runners: the ebb-runners, at landing
+Role "three of Bettany Slake's people, with hooks and short clubs". Ancestry human. Calling warrior. Level 1.
+Numbers 3. Pronouns they. Temperament territorial.
+---
+EVENT runners_captured when captured(slake, party) or captured(runners, party)
+*You come round on the salt crust east of the city at the edge of a pan, with a headache and an empty feeling at your belt. Someone has carried you up the tunnel and dumped you here. Someone has also been through your purse.*
+(Retract captured(slake, party).) (Retract captured(runners, party).) (Retract at(party, landing).) (party to pans) (Decrease quantity(party, gold) by 5.)
+---
+THING runners_box: the ebb-runners' lockbox, at landing
+Holds.
+LOCKED (closed). An iron-bound lockbox is chained to the boat's thwart.
+OPEN. The lockbox stands open.
+Change pick "Pick the lockbox" from locked to open needing lockwork.
+Change smash "Smash the lockbox open" from locked to open needing brawn.
+---
+// What is seen taken, by those who keep the quay.
+EVENT box_watched when state(runners_box, open) and perceives(slake, party) and able(slake) and not hostile(slake, party) and not slakeGaveLetter(ossel)
+BETTANY SLAKE (and her cutlass comes out). Oi.
+(Assert hostile(slake, party).) (Assert assails(runners, party).)
+---
+PERSON plum: Mistress Plum, at landing
+Role "a large white goose of the old Paper strain, very much offended". Species goose_kind. Peaceable.
+Pronouns she.
+---
+EVENT distraction_ends when plumLoose(ossel) and watch(clock) >= distractedUntil(ossel) and unseen(party, slake)
+(Retract unseen(party, slake).) (Retract unseen(party, runners).)
+---
+EVENT distraction_over when plumLoose(ossel) and watch(clock) >= distractedUntil(ossel) and tolerates(slake, party) and not slakeLetsPass(party) and not hostile(slake, party)
+(Retract tolerates(slake, party).) (Retract tolerates(runners, party).)
+---
+PERSON forsworn: the Forsworn, at plunge
+Role "hollow people in the rags of Aenean robes". Species forsworn_kind. Level 3. Numbers 3. Pronouns they.
+Temperament territorial. Lair plunge.
+WARNS:
+*All round the dry pool the things like coats on pegs turn toward your light, without any sound, and hold out their hands, palm up, as if they wanted to be given something. They do not come any nearer. Not yet.*
+COMES:
+*The coats on the pegs come off the walls. They come round the dry pool toward you without any sound at all, with their hands out, as if they wanted to be given something.*
+---
+EVENT forsworn_follow when forswornParty(party) and at(party, ?p) and floods(?p) and turning() and able(forsworn) and not at(forsworn, ?p) and not dark()
+*Something is standing in the nearest doorway that was not there a moment ago: a coat with nobody in it, turned toward you.*
+(Retract at(forsworn, plunge).) (Assert at(forsworn, ?p).) (Assert assails(forsworn, party).)

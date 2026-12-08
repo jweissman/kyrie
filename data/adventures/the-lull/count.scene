@@ -1,0 +1,51 @@
+---
+id: lull
+title: The Lull
+---
+SITUATION lul-coin-hint at wheel_pit
+[unless lulCoinFound] *Under the wheel's lowest spoke, a patch of mortar is pale against the old black stones.*
+---
+SITUATION lul-count-green at green
+[when befell(ash_count_begun) and not befell(ash_broken)] *Grey boards stand beside the Tump. The Ash has made a place for each striker and left the last one blank.*
+---
+SITUATION lul-count-mill at mill_yard
+[when befell(ash_count_begun) and not befell(ash_broken)] *Piran has stopped the wheel. The new tally on its frame gives the Lull a number of days.*
+---
+SITUATION lul-ash-broken at green
+[when befell(ash_broken)] *The grey boards are down. A child has drawn a hopscotch grid over the columns.*
+---
+SITUATION lul-ash-triumphs at strike_post
+[id lul_ash_triumphs] [when befell(ash_triumphs)] *A board hangs from the strike-post. The last striker's place is filled with a name in fresh chalk.*
+[id lul_aeleth_at_tump] [if lul_aeleth is at strike_post] *Aeleth stands by the striker stones. Six armed followers keep their eyes on her hands.*
+---
+PERSON lul_aeleth: Aeleth, nowhere
+Role "the last watcher of the stones in the Lull". Ancestry elf. Calling ranger. Level 8. Peaceable.
+Pronouns she. Manner stoic. Carries spear.
+Arrives at strike_post when befell(ash_count_begun) and not befell(stone_elf_broken) and not befell(stone_elf_served).
+*Aeleth rests her palm on the top stone.*
+AELETH. These marks are turns of work. The Ash would make them names.
+AGAIN:
+AELETH. The stones keep their hour.
+*She does not look away from the Tump.*
+---
+PERSON lul_stone_guard: the Ash's stone-keepers, nowhere
+Role "Aeleth's Ash-sworn stone-keepers". Ancestry elf. Calling warrior. Level 4. Numbers 6.
+Temperament obedient. Uses go, assail. Plans 4 steps.
+WARNS:
+*Six stone-keepers leave the Tump. They carry spears cut from ash wood.*
+---
+EVENT lul_stone_guard_arrive when at(lul_aeleth, strike_post) and not lulAelethGone(party)
+(lul_stone_guard to strike_post)
+---
+EVENT lul_aeleth_broken when at(lul_aeleth, strike_post) and assails(lul_stone_guard, party) and (not able(lul_stone_guard) or routed(lul_stone_guard))
+(lulAelethGone) (Retract at(lul_aeleth, strike_post).) (Retract at(lul_stone_guard, strike_post).) (Assert befell(stone_elf_broken).)
+---
+SITUATION lul-ri-wheel-set at piran_shop
+[if lulRiAid] *The mill wheel turns westward. Piran has left two marks on the bench.*
+---
+SCENE lul-tally with piran
+> [id lul_tally] [once] [if you hold ash_tally] [unless lulAshRefused] Show Piran the Ash's tally-board
+*Piran lays the board beside the mill wheel.*
+PIRAN. A mark is not a turn.
+*He gives the board back without oiling it.*
+(Spend ash_tally from actor.) (2 gold more)

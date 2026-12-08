@@ -51,14 +51,6 @@ Module hessel "The Banns at Hessel" {
     Assert twissOffended(party). Assert spread(fitch_told). Assert fitchDismissed(fitch). Assert at(fitch, limbo). }
   Entity fitch_told: fact "Pocklington at the side door". Relation fitchDismissed(group).
   Rule offended_out when twissOffended(party) and admitted(party) { Retract admitted(party). }
-  // How it looks.
-  Observe ball_scene at ballroom when ballNight() and hour(clock) < 23 "The ballroom at night: five chandeliers lit, a thousand candles, the mirrors doubling everything, the band in the gallery, and the whole Season of Hessel on the floor in its best, turning, bowing, watching itself turn and bow. It is very hot and very beautiful and everybody is talking at once.".
-  Observe ball_minuet at ballroom when minuet() "Mr Twiss opens the Ball with the minuet, as he has for twenty years, dancing it with the first lady present; he dances it as if it were a prayer, and nobody laughs, not even the young.".
-  Observe ball_cherrett at ballroom when ballNight() and at(cherrett, ballroom) and hour(clock) < 23 "Mrs Cherrett is in her bath-chair at the edge of the floor in purple and diamonds, with her stick across her knees, watching everyone dance with an expression of the most intense critical pleasure.".
-  Observe ball_cherrett_drowsy at ballroom when ballNight() and at(cherrett, ballroom) and failing(cherrett) >= 3 "Mrs Cherrett has fallen asleep in her bath-chair at the edge of the floor, with her diamonds rising and falling, and Mopsa is standing beside her so that nobody sees.".
-  Observe ball_grandmother at ballroom when ballNight() and grandmother(lady_wenlock) and at(lady_wenlock, ballroom) "Lady Wenlock is at the Ball with a blue ribbon in her cap that does not go with anything, and beside her, in the best bonnet in Hessel, a milliner, whom she is introducing to people. 'My son's wife,' she says, and dares them.".
-  Observe ball_carths at ballroom when ballNight() and at(gervase, ballroom) "At nine the Rooms go quiet, and then quieter. Sir Gervase Carth is standing in the doorway of the ballroom in a coat nine years out of fashion, with a woman on his arm in grey silk that somebody has lent her, with red laundress's hands. The whole Season knows who she is by the time they reach the middle of the floor. Mr Twiss goes to meet them and bows the bow that is several bows, and gives them the floor.".
-  Observe ball_celia at ballroom when ballNight() and at(celia, ballroom) and not at(gervase, ballroom) "At nine a girl comes in at the ballroom doors on Rob Cherrett's arm, in a borrowed white gown, with no fur cap, blinking at the chandeliers as if she had never seen so much light, which she has not. The room goes quiet as she crosses it. 'Who is she?' says somebody, and somebody else says, 'The Carth girl. The one in the dark,' and the whispering goes round the floor like a wind round a field.".
   // The dances.
   Relation dancedWith(group, group). Relation hartoppClaims(group). Relation hartoppCutOut(group). Relation twissWarned(group).
   Action dance_ismay "Ask Ismay to stand up with you for the second dance" at ballroom {
@@ -81,7 +73,6 @@ Module hessel "The Banns at Hessel" {
     Says "Mr Twiss follows your eyes across the floor to Dr Hartopp, who is leading Ismay Cherrett down the set with a look on him like a man who has just been dealt a good hand. 'Not betrothed,' says Mr Twiss. 'And he means to stand up with her for the third, running. In my Rooms.' His face does not change at all. 'Thank you,' he says. 'Thank you very much.'".
     On discuss { Assert twissWarned(twiss). }
   }
-  Observe hartopp_second at ballroom when secondDance() and atBall(hartopp) and atBall(ismay) and hartoppHasIsmay() and not hartoppCutOut(hartopp) "Dr Hartopp has stood up with Ismay Cherrett for the second dance, and is leading her down the set with a look on him like a man who has been dealt a good hand. He says something to her at every turn. She does not answer any of it. Across the room Mrs Scrope has put down her cards to watch, which she never does until the third dance.".
   // Hartopp leads her out for the third, running: a declaration. Stopped by Twiss if warned; claimed if not.
   Rule hartopp_third at ballroom when thirdDance() and atBall(hartopp) and atBall(ismay) and hartoppHasIsmay() and not hartoppCutOut(hartopp) and not hartoppClaims(ismay) and not hartoppBarred(hartopp) and twissWarned(twiss)
     says "Dr Hartopp, who stood up with Ismay Cherrett for the second dance, stands up with her for the third, running, in front of the whole Season; and Mr Twiss comes across the floor and stops the band with one lifted finger. 'Dr Hartopp,' he says, quite pleasantly, so that everyone can hear, 'is not betrothed to Miss Cherrett. Nor, I think, is he going to be. The Rule is the Rule.' He offers Ismay his own arm. Dr Hartopp stands alone in the middle of the floor for a moment that goes on and on, and then goes out, and the band starts again." {
@@ -92,15 +83,10 @@ Module hessel "The Banns at Hessel" {
   // Kit at the door: chairmen are not admitted; Ismay goes out to him.
   Relation kitDanced(group).
   Rule kit_at_door when fourthDance() and kitEngaged(kit) and atBall(ismay) and not kitDanced(kit) and not hartoppClaims(ismay) { Assert kitDanced(kit). Retract atBall(ismay). Assert at(ismay, circus). Assert at(kit, circus). Assert ballLeft(ismay). Assert kitAway(kit). }
-  Observe kit_dancing at circus when kitDanced(kit) and fourthDance() "On the Circus lawn, in the dark, to the music coming out of the Rooms' tall windows, Ismay Cherrett in her ball-dress and Kit Danby in his blue coat are dancing the fourth dance by themselves on the grass. They are doing it wrong. It does not matter. Up at the windows the Season is crowded three deep to watch, and in the doorway Mr Twiss is standing with his hands behind his back and his face perfectly still.".
-  Observe kit_dancing_seen at ballroom when kitDanced(kit) and fourthDance() "Half the room is at the windows. Down on the Circus lawn, in the dark, Ismay Cherrett has gone out to dance the fourth dance on the grass with a chairman.".
   // Rob and Celia dance the third and the fourth.
   Rule rob_dances_celia when thirdDance() and atBall(rob) and atBall(celia) and robCeliaSpoke(rob) and not dancedWith(rob, celia) { Assert dancedWith(rob, celia). }
-  Observe rob_celia_dance at ballroom when dancedWith(rob, celia) and atBall(celia) and hour(clock) < 23 "Rob Cherrett is dancing with Celia Carth, both of them very badly, both of them laughing; she has never danced, and he has never cared to, and they have decided between them that it is a kind of walking in which you keep meeting.".
   // Eleven o'clock. The music stops. Mrs Cherrett's dance, if Mr Twiss will break the oldest Rule of the Rooms.
   Relation cherrettDanced(group). Relation lastDanceAsked(group).
-  Observe after_eleven at ballroom when afterEleven() and cherrettDanced(cherrett) "The ballroom after the last minuet: half the candles out, the Season going home in a slow happy crush at the doors, and the band, without being asked, playing it again, quietly, to nobody.".
-  Observe eleven at ballroom when afterEleven() and not cherrettDanced(cherrett) "Eleven. Mr Twiss lifts his hand, and the band stops in the middle of a bar, as it has every night at eleven for twenty years, though the King himself should ask. The Season begins, slowly, to look for its shawls.".
   Action ask_last_dance "Ask Mr Twiss for one dance more, for Mrs Cherrett" at ballroom {
     Requires at(twiss, ballroom) and at(cherrett, ballroom) and afterEleven()
       and not gone(cherrett) and not cherrettDanced(cherrett) and not lastDanceAsked(actor).
@@ -114,6 +100,4 @@ Module hessel "The Banns at Hessel" {
   Rule twiss_refuses at ballroom when lastDanceAsked(party) and (twissFavour(twiss) < 2 or failing(cherrett) >= 3) and not cherrettDanced(cherrett) and not spread(twiss_refused_told)
     says "'No dancing after eleven,' says Mr Twiss gently, 'though the King himself should ask it.' He bows to Mrs Cherrett across the floor, a real bow, and she nods to him, and that is all." { Assert spread(twiss_refused_told). }
   Entity twiss_refused_told: fact "the last dance refused".
-  // At midnight everyone goes home.
-  Rule ball_home_cherrett when fifthDay() and hour(clock) < 6 and atBall(cherrett) { Retract atBall(cherrett). }
 }

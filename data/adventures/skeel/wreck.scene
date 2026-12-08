@@ -1,0 +1,95 @@
+---
+id: skeel
+title: Fair Weather
+---
+// ── The Constancy on Scarth Bank ──────────────────────────────────────────────────────────────────────────────────
+SITUATION scarth-scene at scarth
+[id scarth_scene] *The Constancy lies on her side on Scarth Bank with her back broken, her bow half buried and her stern cocked up in the air higher than a house, so that you walk under her counter as under a cliff. Her planking has sprung along the turn of the bilge and you can see into her: the ribs, the hold, the black inside of a ship. Weed has started on her already. The sand round her is trodden to porridge by boots and cartwheels.*
+[id scarth_saint] [when not saintTaken(reach)] [as feature] *Down at the buried end, with the sand to her waist, is her figurehead: a girl of nine or ten, carved and painted, in a blue dress, holding an open book against her chest. The paint on her face is quite fresh. Somebody has tied a rope round her, ready, and not pulled.*
+[id scarth_work] [when lowWater() and salvaging()] [as ambience] *Twenty people of Skeel are at work on her: men in the hold passing up casks, women with barrows, boys on the yards cutting down what is left of her rigging. They work fast and do not talk much, and every so often somebody looks at the sea.*
+[id scarth_quiet] [when lowWater() and not salvaging()] [as ambience] *There is nobody at her now. She has been stripped to the ribs.*
+---
+SITUATION stern-scene at stern
+[id stern_scene] *You are up on the Constancy's stern, on the tilted deck, holding on. The great cabin is below you through a hatch, its stern windows broken out: a table bolted to the floor, a bunk, a bird-cage with its door open and no bird. Everything that could be carried has been carried. From up here the whole Reach is laid out round you, and you can see why a ship coming in from the south at night would want a light to steer by.*
+[id stern_cage] [as feature] *On the cage a brass plate: DICKON.*
+[id stern_sea] [when not lowWater()] [as weather] *The sea is all round the wreck, grey and moving. The ladder goes down into it. You are on an island the size of a cart, and it creaks.*
+---
+EVENT cawse_out when salvaging() and lowWater() and not turning() and at(cawse, wreck_house) and not courtSitting()
+(Retract at(cawse, wreck_house).) (cawse to scarth)
+---
+EVENT cawse_in when (not lowWater() or turning() or not salvaging()) and at(cawse, scarth)
+(Retract at(cawse, scarth).) (cawse to wreck_house)
+---
+// ── The Wreck-House ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION wh-scene at wreck_house
+[id wh_scene] *A stone barn with iron-bound doors, built for salvage. It is full to the rafters: grain in sacks stacked to the beams, casks of wine in rows on their sides, wet bales of cloth, a ship's bell, coils of cable, a binnacle, chairs, a harmonium, a crate of something stencilled WITH CARE in a southern hand. Everything is chalked with a number. On a table by the door is a great book, and a lamp, and the Reeve.*
+[id wh_grain] [when not courtOver(reach)] [as feature] *The smell of the grain is sweet and heavy and fills the place. There is enough in here, you think, to feed a town through a winter. That is what it is for.*
+[id wh_empty] [when courtOver(reach) and cargoToOwners(reach)] *The Wreck-House is half empty. The grain has gone down to the quay in carts, to the packet, consigned to Ferrar and Daughters.*
+---
+PERSON cawse: Big Jack Cawse, at wreck_house
+Role "the Reeve's man". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. Manner jovial.
+*A very large young man with a cudgel stuck in his belt, who stands up when you come in, and then sits down again when he sees you are not anybody.*
+BIG (he says). Reeve's busy.
+AGAIN:
+*Big Jack Cawse touches his cudgel, the way another man would touch his hat.*
+---
+SITUATION cawse-sore at wreck_house
+[if beatLads] [if cawse is at wreck_house] *Big Jack Cawse has a split lip, which is his brothers' and which he is wearing for them, and he watches you the whole time you are in the Wreck-House.*
+---
+// ── Hender Brask ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hender: Hender Brask, at wreck_house
+Role "the Wreck-Reeve of the Gannet Reach". Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he.
+Manner stoic.
+*A tall man of fifty in a good black coat, with the book open in front of him and a pen in his hand. He has a very still, careful face, and has not slept; the skin under his eyes is the colour of a bruise.*
+HENDER (he says) (and writes a number before he looks up). Hender Brask, the Admiral's Reeve. If you have come to buy, the sale is the day after tomorrow. If you have come to sell, I do not buy. If you have come off the coast road to look at the wreck, everyone does, and you are welcome.
+AGAIN:
+*Hender Brask looks up from the book, and finishes the number he was writing first.*
+---
+// Where he is: the Wreck-House by day; the church at the end of the day, oiling the charter; his parlour at night.
+EVENT hender_church when hour(clock) >= 18 and hour(clock) < 20 and not courtSitting() and henderFree() and not at(hender, church)
+(Retract at(hender, wreck_house).) (Retract at(hender, reeve_parlour).) (hender to church)
+---
+EVENT hender_home when (hour(clock) >= 20 or hour(clock) < 8) and henderFree() and not at(hender, reeve_parlour)
+(Retract at(hender, church).) (Retract at(hender, wreck_house).) (hender to reeve_parlour)
+---
+EVENT hender_work when hour(clock) >= 8 and hour(clock) < 18 and not courtSitting() and henderFree() and not at(hender, wreck_house)
+(Retract at(hender, church).) (Retract at(hender, reeve_parlour).) (hender to wreck_house)
+---
+SITUATION hender-oils at church
+[if hender is at church] [when not henderConfessed(hender)] *Hender Brask is at the charter board with a rag and a dish of linseed oil, working it into the gilt letters one at a time, slowly, as a man does a thing he has done every week of his life.*
+---
+SITUATION sale-on at quay
+[when henderAtSale()] *The quay is crowded. Hender Brask stands on a barrel with the book under his arm and sells the drowned's things to the drowned's finders, one lot at a time, in the voice he uses for numbers.*
+---
+// Unbid, the lots go where they would have gone.
+EVENT cask_goes when matterDone(lot_cask) and not lotSold(lot_cask)
+(Assert lotSold(lot_cask).)
+---
+EVENT crate_goes when matterDone(lot_crate) and not lotSold(lot_crate)
+(Assert lotSold(lot_crate).) (Assert jagoHasCrate(jago).)
+---
+EVENT chest_goes when matterDone(lot_chest) and not lotSold(lot_chest)
+(Assert lotSold(lot_chest).) (Assert cawseHasChest(cawse).)
+---
+// No sale, when the Reeve has stopped selling: Jack Cawse sells off what will not keep himself, out of the door.
+EVENT no_sale when secondDay() and hour(clock) >= 11 and not occasionBegun(sale) and not lotSold(lot_chest)
+(Assert lotSold(lot_cask).) (Assert lotSold(lot_crate).) (Assert lotSold(lot_chest).) (Assert jagoHasCrate(jago).) (Assert cawseHasChest(cawse).)
+---
+// If the sale was missed, what was sold can still be had of whoever bought it.
+SCENE jago-specs with jago
+> [id jago_specs] [once] [when jagoHasCrate(jago)] Ask Mother Jago for a pair of the spectacles out of the crate
+MOTHER (she says). Two hundred pairs of spectacles, (beat) and not a soul in Skeel who can read.
+*She digs in her apron and brings out a tin case.*
+MOTHER. Take a pair. Take two. I bought them for the tins.
+(+1 spectacles)
+---
+SITUATION buy-chest-cawse
+> [id buy_chest_cawse] [when at(cawse, site) and cawseHasChest(cawse)] Buy the officer's sea-chest off Jack Cawse for four coin
+*Jack Cawse is delighted.*
+BIG. Couldn't get it open. Tried with a cleaver.
+(time 0) (pay 4 gold) (Increase quantity(cawse, gold) by 4.) (Retract cawseHasChest(cawse).) (+1 sea_chest) (chestBought)
+> [id open_chest] [unless chestOpened] [when carries(actor, sea_chest)] Force the sea-chest marked M.F.
+*The lid comes up with a crack of swollen oak. Inside, wet through: shirts, a razor, a quadrant in a box, a child's book of sea-stories with a girl's name written in it, CONSTANCE, and under them a ring on a string, gold, with a ship cut into it, and a letter in an oilskin wrapper, dry, addressed to Miss Constance Ferrar.*
+(check brawn fair) (time 2) (chestOpened) (+1 matthew_ring) (+1 matthew_letter) (learn matthew_known)
+OTHERWISE:
+*The swollen lid will not move. It needs a stronger arm, or more patience.*

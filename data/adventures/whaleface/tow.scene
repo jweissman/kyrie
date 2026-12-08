@@ -1,0 +1,75 @@
+---
+id: whaleface
+title: A Face for the Whale
+---
+EVENT squall_hits once when state(wind, blowing) and towing(party) and at(party, ?p) and exposed(?p) and not stilled(party) and not squallHit(party)
+*The gust takes the open water in the middle of the boats. The face in the net shatters into a thousand pieces and mends, and the whole whale lurches, and the song cracks, and comes down a hundred feet.*
+(squallHit) (sag +2)
+---
+EVENT moonset once when watch(clock) >= 114 and towing(party) and not lamplit(party)
+*The moon goes down behind the Lenn hills. The mere shows the whale's belly for a breath longer, grey, and then forgets it. The whale cries out, one note, and drops.*
+(sag +2)
+---
+EVENT reeds_foul when towing(party) and at(party, narrows) and state(reeds, clear)
+*The line drags across the reed-heads, and catches.*
+(reeds is fouled)
+---
+EVENT reeds_slip once when state(reeds, fouled) and lingered(party) >= 5
+*The reeds give at last, all at once, and the line flies. The whale lurches, and drops.*
+(reeds is freed) (sag +1)
+---
+EVENT wish_boats once when towing(party) and at(party, lenn_cross) and not crowdHeld(party) and lingered(party) >= 1
+*All down the bank at Lenn Cross, torches. And then, from every landing, from the bridge and the pub steps and the washing-stones, little paper boats go out on the water, each with a candle and a wish. Hundreds. Not one of them is looking down. Every one makes a ring on the face of the whale, and the whale shivers, and sags.*
+(crowdHeld) (sag +1)
+---
+EVENT answer_comes once when at(party, dunes) and towing(party) and hour(clock) >= 3 and hour(clock) < 10 and wordNorth(party)
+*Just before four, the whale's phrase ends, and the silence comes after it. And the silence is answered. From a long way north, across the sea, small, and slow, and very deep, something sings back. Then something else. The whale goes quite still on the sky. It sings its phrase again, and it is not the same phrase: it is higher, and shaken, and it is glad.*
+---
+EVENT no_answer once when at(party, dunes) and towing(party) and hour(clock) >= 3 and hour(clock) < 10 and not wordNorth(party)
+*Just before four, the whale's phrase ends, and the silence comes after it, and nothing fills it. The north is quiet. The whale sings it again, patiently, a little lower, and waits.*
+---
+EVENT release_mererid once when state(whale, freed) and descFace(party)
+*'It dropped its face,' Mererid says to nobody, turned up to a sky she cannot see. 'It has found it.'*
+---
+EVENT release_mererid_song once when state(whale, freed) and descSong(party) and not descFace(party)
+MERERID (Mererid says) (to nobody). Eleven breaths. And an answer.
+---
+EVENT release_mererid_colour once when state(whale, freed) and descColour(party) and not descFace(party) and not descSong(party)
+MERERID (Mererid says) (to nobody). Pearl. Wet pearl.
+*She is smiling.*
+---
+EVENT release_mererid_big once when state(whale, freed) and descBig(party) and not descFace(party) and not descSong(party) and not descColour(party)
+MERERID (Mererid says) (to nobody). Two hundred paces. And I never did hear what it was.
+---
+EVENT release_olwen_chain once when state(whale, freed) and olwenCrossed(party) and not olwenSaw(party)
+*A long way inland, at Cullis Weir, Olwen Tarbolt is mending a sluice chain in her yard. She does not look up at the sky.*
+---
+EVENT release_olwen once when state(whale, freed) and olwenSaw(party)
+*A long way inland, on the road above the Lenn, a woman in a floury apron, who has never been further than her gate, stands in the road and does not turn round.*
+---
+EVENT release_pellick once when state(whale, freed) and pellickWith(party)
+*Pellick has taken his hat off. He is writing something on the back of his cuff, and has stopped, and has not started again.*
+---
+EVENT release_rhodri_pin once when state(whale, freed) and rhodriCrossed(party) and not rhodriYields(party)
+*Far behind you, on the quay at Ostrel, Rhodri Fowle works a belaying-pin out of the capstan's pawl. He puts it in his pocket, and keeps it.*
+---
+EVENT release_rhodri once when state(whale, freed) and rhodriYields(party)
+*Far behind you, on the quay at Ostrel, Rhodri Fowle has come out of the shed with the key in his hand, and stands looking up at an empty sky, and does not once think of the winter.*
+---
+EVENT mer_confesses when towing(party) and at(party, broad) and following(mererid, party) and following(carys, party) and mererWillSpeak(party) and not mererSpoke(party)
+(mererSpoke) (carysResolved)
+---
+ENDING answered: A Face for the Whale when state(whale, freed) and wordNorth(party)
+*The ebb has taken the sea off the Sheen, and the sky is on the sand. Over it, going up, the whale turns, slowly, and sings. This time the silence after is not empty. From the north, over the sea, there is a line of long pale shapes, coming down on the wind, and the whale from Ostrel goes up the sky to them as a man goes up a road to a house. In the shallows at Lenn Cross they stand to their knees in the water, as they did once before. Ostrel's winter is paid by one jar. It is on the sill of a kitchen where it hums the same eleven breaths, with a silence after it, and an old blind woman puts her head on one side to hear it, and says it is a thing she did not think she would be given: to have been, once, in the ninth boat, and then in the first.*
+---
+ENDING alone: Eleven Breaths when state(whale, freed)
+*The ebb has taken the sea off the Sheen, and the sky is on the sand. Over it, going up, the whale turns, slowly, and sings its phrase, and waits through the silence. Nothing answers. It sings the phrase again, a little higher, and goes north, alone, dwindling, a pale thing the size of a village that goes down to a hand, and a thumb, and a seed, still calling. The boats go home up the Lenn in the morning with their lamps burnt out. In the winter Ostrel eats, and has its jar, and the moon comes in thin. On clear still nights, in the north, the netters swear they hear something that might have been an answer, a very long way off, and they do not cast.*
+---
+ENDING meres_keep: The Mere Keeps It when state(netline, cut)
+*The face breaks. It goes into the mere like glass into water, and the mere shakes for an hour. The whale, which has no face, does what everything does that has lost its face. It looks for it. It comes down, gently, through the whole of that grey morning, as a tent comes down, and Ostrel Mere rises to meet it, and by noon there is a whale lying on a lake. It does not rise. It breathes. People come from Sennet, and from further, and Pellick sells them lamps. It sings its phrase through the winter, and the gap after it fills, in time, with the sound of people standing on the shore and not knowing what to say. Mererid Hoyle sits at her window and says that she can feel it in the table, and in spring the table is quiet.*
+---
+ENDING lamp: The Lamp of Sennet when hauls() >= 3
+*The whale comes down on the straw as softly as a man sits, and Rhodri's men take off their caps. For three weeks Ostrel is the richest village in the north. Sennet comes by cart and barge, and pays a crown a head, and goes home with its mouth open, and Pellick fills nine hundred jars with a cold pearl light, and they are in every window on the Mayoral Mile by the spring. The whale does not sing again. It lies on the green with its face in the mere, and then in the jars, and is a very large thing that was once a whale, as Mererid said. In the autumn nobody has the heart to go on charging, and in the winter it is quiet.*
+---
+ENDING meadows: Down on the Water-Meadows when sag() >= 6
+*It comes down in the last of the dark, not in Ostrel but in the water-meadows beyond, as softly as a sheet on a line, because the face it was following was never going to be on the Sheen in time. The people of the Lenn come out with lanterns. They stand around it in the wet grass for a long time. It is not dead yet. It sings, a little, for the length of a morning, and the song gets slower, and at noon it stops. Carys Hoyle sits down by its head, and no one tells her to get up.*

@@ -1,0 +1,100 @@
+---
+id: lowwater
+title: Low Water
+description: Teodor Halm, Fellow of the Collegium of Lesser Instruments, who would give the lake for the Reckoner under it.
+---
+PERSON halm: Teodor Halm, at dig
+Role "Fellow of the Collegium of Lesser Instruments". Ancestry human. Calling mage. Level 3. Peaceable.
+Pronouns he. Manner cheerful. Buys weight_stone for 2 coin. Buys keeper_mask for 25 coin.
+Buys bell_teeth for 12 coin.
+*Teodor Halm looks up from whatever he is holding with the face of a man interrupted in the middle of falling in love.*
+---
+EVENT halm_to_inn when hour(clock) == 20 and at(halm, dig)
+(Retract at(halm, dig).) (halm to taproom)
+---
+EVENT halm_to_dig when hour(clock) == 8 and at(halm, taproom) and not halmBelow(halm)
+(Retract at(halm, taproom).) (If digClosed(dig), Assert at(halm, listening_hall).) (If not digClosed(dig), Assert at(halm, dig).)
+---
+// The Collegium's glossary, which Halm keeps in his satchel and will sell.
+THING satchel: Halm's satchel, at taproom
+Holds.
+STRAPPED (closed). A scholar's satchel hangs on a peg by the fire, strapped shut, bulging with books.
+---
+EVENT halm_reads when watch(clock) >= 480 and not halmKnows(halm)
+(Assert halmKnows(halm).)
+---
+EVENT halm_told when knows(party, grammar_known) and not halmKnows(halm) and at(halm, ?p) and at(party, ?p)
+(Assert halmKnows(halm).)
+---
+EVENT halm_goes when halmKnows(halm) and halmCanGo() and watch(clock) >= 666 and hour(clock) == 23 and not halmBelow(halm) and not halmStopped(halm) and not complete(reckoner) and not broken(reckoner)
+(Assert halmBelow(halm).) (Retract at(halm, dig).) (Retract at(halm, taproom).) (Retract at(halm, listening_hall).) (halm to column_room)
+---
+EVENT halm_ends when halmBelow(halm) and at(halm, column_room) and hour(clock) == 2 and not complete(reckoner) and not broken(reckoner) and not halmStopped(halm) and not at(party, column_room) and not doorHeld(reckoner)
+(Set count(reckoner) to 900.) (Assert endedBy(reckoner, halm).)
+---
+EVENT halm_foiled when halmBelow(halm) and at(halm, column_room) and hour(clock) == 2 and doorHeld(reckoner) and not halmStopped(halm) and not at(party, column_room)
+*In the morning, word: the scholar from the Collegium came up the Ward steps at dawn, wet to the knees, white, and would not speak to anyone.*
+(Assert halmStopped(halm).) (Assert halmFoiled(halm).) (Retract at(halm, column_room).) (halm to taproom) (Retract halmBelow(halm).)
+---
+SITUATION halm-below at column_room
+[if halm is at column_room] [when not complete(reckoner)] *Teodor Halm is sitting cross-legged on the floor by the listening column with a lamp and a notebook and three weight-stones in a sack beside him. He looks up at you with perfect, guilty joy. 'You came,' he says. 'Good. Somebody should see it.'*
+---
+SCENE halm-plan with halm
+> [id halm_plan] [once] [when (halmKnows(halm) or knows(actor, grammar_known)) and not halmStopped(halm) and not complete(reckoner) and not broken(reckoner) and not halmBelow(halm)] Ask Halm what he means to do about the high voice
+*Halm does not pretend not to understand.*
+TEODOR. Sound it. The high voice and the bright. The end of the song. I worked it out from the keystone, the same as you did.
+*He is almost apologetic.*
+TEODOR. It'll finish with what it has instead of drinking the rest of the Mere to get there. One breath, six spans, and then it's done and the lake can come back.
+*He looks at you.*
+TEODOR. And I'll be there to hear the answer. I'm not going to pretend that isn't the reason.
+(learn halm_risk)
+> [id halm_promise] [once] [when (halmKnows(halm) or knows(actor, grammar_known) or knows(actor, halm_risk)) and not halmStopped(halm) and not complete(reckoner) and not broken(reckoner) and not halmBelow(halm)] Tell Halm the city has a right to choose this at the Hearing, and he doesn't
+*Halm opens his mouth to argue and shuts it again.*
+TEODOR. The city. Who've sung it orders for three thousand years without knowing. Yes, all right. That's a fair point. That's annoyingly fair.
+*He plants his muddy hands on his knees.*
+TEODOR. I'll wait for your Hearing. I give you my word, which the Collegium will tell you is good for most things that aren't instruments. But if they choose to break it, I'll stand up and tell them they're vandals, and I'll be right.
+(Assert halmStopped(halm).) (Assert willTestify(halm).)
+---
+EVENT halm_returns when halmStopped(halm) and at(halm, column_room) and not at(party, column_room)
+(Retract at(halm, column_room).) (halm to taproom) (Retract halmBelow(halm).)
+---
+EVENT halm_did_it once when endedBy(reckoner, halm) and complete(reckoner)
+*In the morning, word: the scholar from the Collegium was seen coming up the Ward steps at dawn, wet to the chest, laughing and weeping at once.*
+(Retract at(halm, column_room).) (halm to taproom) (Retract halmBelow(halm).)
+---
+SCENE halm-after-end with halm
+> [id halm_after_end] [once] [when complete(reckoner) and not broken(reckoner)] Ask Halm what he heard
+HALM. Everything. Everything and a number.
+*He has not slept and does not look as if he will.*
+TEODOR. The whole hymn came up out of the water at once, and then one long last tone that I think was the count, and then the door opened.
+*He shakes his head.*
+TEODOR. I wrote down the tone. It's a number. I'll be fifty years working out what it means and I'll die before I do, and it'll be the best fifty years anybody in the Collegium ever had.
+*Then:*
+TEODOR. Did it cost much? The water?
+*He listens to the answer. He does not argue with it.*
+(+1 halm_final_rubbing)
+> [id halm_held] [once] [when fourthRestored(bowl) or doorHeld(reckoner)] Tell Halm the Fourth Remainder keeps the last door shut, and is sung again
+*Halm stares at you.*
+TEODOR (CONT'D). Keeps it shut.
+*He sits down, slowly, on whatever is nearest.*
+TEODOR. Three thousand years of choirs singing a lock.
+*He laughs, and stops.*
+TEODOR. And you've given it back to them.
+*For once he has nothing clever to say, and picks the dry mud off his cuff instead.*
+TEODOR. Somebody built the count, and somebody else built the lock on its door.
+*He looks up.*
+TEODOR. Which of them was right, Assessor? No. Don't. You don't know either.
+(+1 halm_held_rubbing)
+> [id halm_after_broken] [once] [when broken(reckoner)] Say something to Halm about the Reckoner
+*Halm does not look at you.*
+TEODOR. I heard it stop. In the Hall. I had my ear to the wall and it stopped, like a heart.
+*He is packing his notebooks into a case, very neatly.*
+TEODOR. I'll write to the Collegium tonight. I'll tell them the last working instrument of the Mathematical Age in the north of Imbar was broken by an Assessor of the Office of Measures, to save a pond.
+*He fastens the case.*
+TEODOR. I'll tell them it was a very good pond. I'll be fair. I'm always fair. It's the worst thing about me.
+(+1 halm_broken_rubbing)
+> [id halm_letter_ask] [once] [when (knows(actor, census_read) or (knows(actor, instrument_reports) and knows(actor, mathematical_warning))) and not letterWritten(halm)] Ask Halm for a letter of introduction to the Collegium's friends
+HALM (delighted, and is already looking for ink). A letter! To the Fellows at Corran. To the Rector.
+*He folds the tally with the Collegium's seal and encloses a diagram.*
+TEODOR. It will open fewer doors than I believe. But it will open some. Tell them what you actually saw. Underline what you haven't tested.
+(+1 halm_letter) (+1 halm_intro_rubbing) (Assert letterWritten(halm).)

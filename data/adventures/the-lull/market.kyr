@@ -7,14 +7,6 @@ Module lull "The Lull" {
   Rule nan_in when lullOpen() and hour(clock) >= 7 and hour(clock) < 16 and not nanBanned(nan) and not nanDelayed(nan) and able(nan) and not at(nan, green) { Assert at(nan, green). Assert at(gurney, green). }
   Rule nan_out when (folded() or hour(clock) >= 16) and not nanDelayed(nan) and able(nan) and not at(nan, sx_street) { Assert at(nan, sx_street). Assert at(gurney, sx_street). }
   Relation nanBanned(group). Relation nanDelayed(group). Relation nanExposed(group). Relation nanReformed(group). Relation nanPartner(group).
-  Observe nan_on_green at green when lullOpen() and at(nan, green) and hour(clock) < 16 "By the Gift Hall steps Quick Nan has her tray open on a trestle, with Gurney behind her like a wall: pasties, tin whistles, and ribbons, red and blue and a yellow like nothing that grows in the Lull. Lull women are buying the ribbons, two and three at a time.".
-  Observe post_nan_ribbons at strike_post as feature when lullOpen() and not nanExposed(nan) and not nanReformed(nan) and not nanBanned(nan) "Among the faded ribbons at the bottom of the Post, a few are new and very bright: a red, a yellow like nothing that grows in the Lull.".
-
-  Person jenet "Jenet Hollis" at chapel {
-    Role "a young mother of Linger, with a baby in a shawl". Ancestry human. Peaceable. Pronouns she. Manner grim.
-    Greets "A young woman is sitting on the bench round the wall of the chapel with a baby asleep in a shawl on her chest, watching the starlings in the basin. She has been crying, and has stopped, and is waiting to start again.".
-    Greets again "Jenet Hollis glances up from the baby and down again, and has already begun to hum. 'Quiet today,' she says, to the child, or to you. 'It is always quiet today. That is the whole of what a Lull is, and I have never once got tired of it.'".
-  }
   Initially Assert lullFolk(jenet). Initially Assert dayAt(jenet, chapel). Initially Assert bedAt(jenet, weavers_row).
   Relation jenetHealed(group).
   Topic jenet_ribbon with jenet "Ask Jenet Hollis what is the matter" when lullOpen() and not jenetHealed(jenet) once {
@@ -45,7 +37,6 @@ Module lull "The Lull" {
     Says "Jenet looks at you without understanding, and then all at once she does, and her whole face comes undone. 'Sold,' she says. 'It was sold.' She holds the baby so tight that he wakes and complains. 'It wasn't him. It wasn't me. It was Nan's.' She is laughing. 'I'll weave him one. Tonight. Off my own loom, blue, the ugly blue we have, and I'll tie it on myself.' She stands up. 'Glosser Fenn,' she says, in quite a different voice, 'is going to hear about this.'".
     On discuss { Assert jenetHealed(jenet). }
   }
-  Observe post_jenet at strike_post as feature when lullOpen() and jenetHealed(jenet) "At the bottom of the Post there is a new ribbon in the ugly Lull blue, tied in a fierce knot: ROBIN HOLLIS, says the label.".
   // Nan, confronted on the Green.
   Topic nan_confronted with nan "Tell Quick Nan you know what happens to her ribbons at sunset" when lullOpen() and inLull(party) and knows(actor, nan_ribbons_ravel) and not nanReformed(nan) and not nanExposed(nan) and not nanPartner(nan) once {
     Says "Nan's smile does not move at all. 'Everything I sell's good till sunset, love,' she says. 'They know the law. It's their law.' She straightens a whistle on the tray. 'Nobody makes them buy. And I'll tell you what: a Lull ribbon's a dull thing. Mine are pretty. Pretty for a day's better than dull for ever, ask anybody.' Gurney, behind her, has stopped looking at the Green and is looking at you.".
@@ -100,5 +91,4 @@ Module lull "The Lull" {
     On success { Increase quantity(actor, gold) by 4. Assert nanCarried(actor). }
     Result "You stand on the Green with the tray round your neck and smile, and the Lull women come, and buy, ribbons mostly, for babies; and at two Nan counts the take on the trestle and pushes your third across. Four coin. It stays in your hand, because you will be over the Tump with it before sunset. You find you do not look at the Post on your way out.".
   }
-  Rule tray_resets when hour(clock) == 0 and nanCarried(?g) { Retract nanCarried(?g). }
 }

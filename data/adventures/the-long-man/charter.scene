@@ -1,0 +1,109 @@
+---
+id: longman
+title: The Long Man
+description: What the Hall was given the Long Wall to do, and what the parish was told it owned: the charter over the steward's fire, the sheaf in forty, the reeve's office, and the bell.
+---
+// Mother Ysolt reads the copy as she reads the register: slowly, and as someone who learned her letters from nuns
+// who copied this sort of thing for their bread. What she finds is not what she has preached.
+SCENE ysolt-charter with ysolt
+> [id ysolt_charter] [if you know charter_seen] [when not valeTold(ysolt)] Show Mother Ysolt the charter over the steward's fire
+*She reads it standing, with her lips moving, and then once more with her finger under the line.*
+MOTHER (she says). Murus Longus. The Long Wall. Say it quickly, in the mouth of a dale that never spoke Latin, and where do you come to?
+*She almost smiles.*
+MOTHER. And Merrow is murus with the stone worn off it. I have been christening children on the Wall for twenty years and calling it a king.
+*She reads the third line again and does not like it.*
+MOTHER. Custodia. Keeping. It does not say the House holds the wall. It says the House keeps it, and is paid a sheaf in forty to do so, and may be replaced if it does not. The card under it has had that wrong since before the Hall's grandfather.
+*She puts the copy down.*
+MOTHER. And Hesci. I took it for a surname in the register. There was a Hesk, reeve of the waters, buried in the year the Long Man wept.
+(learn charter_read) (Assert valeTold(ysolt).)
+---
+SITUATION hesk-register at vestry
+[if you know charter_read] [if you know wept_known] *Turning back through the register with the charter's word in your head, you find them: Hesk, Alys, dyke-reeve, buried in the year after the water; and before her, Hesk, Wat, and Hesk, Brid, and a column of Hesks at the foot of the old pages, thinning to one. Nobody of the name since. The reeve's office went to the Collers by marriage, and the rod with it.*
+---
+// Gammer Coller reads the same lines as an office, not a history.
+SCENE nell-office with nell
+> [id nell_office] [if you know charter_read] [when not reeveRoused(nell)] Tell Gammer Coller what the charter says of the reeve of the waters
+*Gammer Coller says nothing for the length of a pipe she does not smoke.*
+GAMMER. To watch the keeping. I thought I was to keep the ditches. Forty years I have kept the ditches and been thanked for it with a pot of lard at Michaelmas.
+*She takes the rod down from its pegs and sets it across her knees.*
+GAMMER. It was never the Mower I ought to have been watching on the crest. It was the Hall.
+*She looks at you sharply.*
+GAMMER. Does it say what the reeve does if the Hall will not be watched?
+(Assert reeveRoused(nell).)
+> [id nell_remedy] [once] [if you know charter_read] [when reeveRoused(nell)] Tell Gammer Coller the charter lets the dale choose another House
+GAMMER (she says) (tasting it). Another House. There is no other House. There is Dunnet, who has not been paid since Lammas and is the only man at the Hall who goes into the hill when the Mower walks, and there is me, and I am seventy-one.
+*She turns the rod over.*
+GAMMER. A reeve may not choose a House. A parish may choose a man to hold the key.
+*She sniffs.*
+GAMMER. It would want Mother Ysolt to say so from the font, and Hob Teller to put his name under it, and Hob Teller has a good deal to put his name under, I should think.
+---
+SCENE dunnet-warden with dunnet
+> [id dunnet_warden] [when reeveRoused(nell) and valeTold(ysolt) and not wardenChosen(dunnet)] Ask Dunnet whether he would keep the wall, if the parish asked
+*Dunnet looks at his hands for a good while.*
+DUNNET. Keep it. Not own it. Not sell it.
+*He turns the words over like a man trying a step.*
+DUNNET. A sheaf in forty. That would be a wage, near enough, if it were all brought to the one barn.
+*He looks up at the hill, and for the first time the look is not afraid.*
+DUNNET. Somebody ought to learn what the Mower knows, before it tires. I'd want Gammer Coller to show me the rod. And I'd want it said at the font, where I can be held to it.
+(Assert wardenChosen(dunnet).) (Retract serves(dunnet, venn).)
+---
+// Venn reads, or is read to. He is no thief by temper: he is a man who was given a card.
+SCENE venn-lord with venn
+> [id venn_lord] [once] [when not exposed(venn) and not hostile(venn, actor)] Ask Aldous Venn about the Lord, whom he writes to every week
+VENN (and for once the smile does not arrive first). Dame Isolde. The Lord's widow. She has a house at Marlow at her sister's charge, and a suit in the Chancery of the March against her late husband's brother, who says the Hall is his.
+*He straightens a ledger that is already straight.*
+ALDOUS. The suit costs eleven crowns a month. The Hall brings in less. I did not sell the old metal because I thought the hill was a quarry, friend. I sold it because it was the one thing at the Hall that nobody was using.
+> [id venn_charter] [if you know charter_read] [when not exposed(venn) and not hostile(venn, actor) and not reeveRoused(nell)] Read Aldous Venn his own charter, line by line
+*He takes the card down from under the frame, and reads it aloud, and then you read him the Latin above it. He does not interrupt. At custodia his mouth moves, and at the sheaf in forty he sits down.*
+ALDOUS (he says). Every Michaelmas. Thirty years the dale has brought it to the Hall barn, and the late Lord said it was the Hall's due, and I said it was the Hall's due.
+*He looks at the key at his belt.*
+ALDOUS. It is a wage. We have been taking a wage for a job nobody told us we had.
+*He unhooks the key.*
+ALDOUS. If this goes to the Chancery, the suit is lost, and the Hall with it. And if I do not do something with it, the water takes the dale.
+*He hangs the key on the hook and does not look at it.*
+ALDOUS. Do what you must. I will write to Dame Isolde tonight, and tell her I have been a fool in her service.
+(Assert exposed(venn).) (+1 key) (key_hook is hung)
+> [id venn_charter_reeve] [if you know charter_read] [when not exposed(venn) and not hostile(venn, actor) and reeveRoused(nell)] Tell Aldous Venn the reeve of the waters has read his charter
+*Venn is still reading the card when Gammer Coller comes in behind you with the rod across her arm and her good shawl on. She does not sit.*
+GAMMER (she says). Mr Venn. I am to watch the keeping. I am come to watch it.
+*He starts to say something about the estate, and she lifts the rod an inch, not high, and he does not say it.*
+GAMMER (she says). Give the key to this company. And give Dunnet his wages out of the sheaf in forty, which is the dale's, as I read it, and has been since the Prefect.
+*Venn looks from the rod to the card to the old woman, and unhooks the key with fingers that are almost steady.*
+ALDOUS. Dame Isolde will be ruined. Mistress Coller, she will be ruined, and she did not know.
+GAMMER COLLER (not unkindly). No. None of you did.
+(Assert exposed(venn).) (+1 key) (key_hook is hung)
+---
+SITUATION bell-scene at nave
+[id bell_scene] [when not bellGone()] *By the font a bell-rope hangs up through the roof, worn pale where hands take it. The bell is not large, and its voice is thin; the sexton says it was bought by the penny.*
+[id bell_gone_scene] [when bellGone()] *The bell-rope hangs by the font with nothing on the end of it. The sexton has tied a rag round the end, to remember where it was.*
+---
+SCENE ysolt-bell with ysolt
+> [id ysolt_bell] [if you know bell_given_before] [if you know teeth_taken] [unless leak_gate is mended] [when not bellGone()] Ask Mother Ysolt whether the parish would give its bell again
+*Mother Ysolt does not answer at once. She looks up the rope into the dark of the roof.*
+MOTHER. That bell was bought with the pennies of children. Most of Merrow's dead were christened and buried to it.
+*She puts her hand flat on the font.*
+MOTHER. And another bell was given, once, by a parish that had decided what a bell was for. If I ask it of them from the font, they will say yes, and then they will not forgive me for a year.
+*She goes up the rope hand over hand, with a sexton's boy to hold the ladder, and the bell comes down in an hour on a hay-cart: green-bronze under the black, as heavy as a man.*
+(Assert bellGone().) (learn bell_gift_made)
+---
+EVENT bell_unrung when storming() and bellGone() and convinced(ysolt) and at(folk, green) and not at(folk, yard)
+*There is no bell to ring. Mother Ysolt goes from door to door in the rain with the porch lantern and a sexton's boy, calling the houses by name, and it takes three times as long, and Merrow comes up the Hall lane in ones and twos with its feet in the water.*
+(folk to yard) (ysolt to yard)
+---
+// ── What the dale does with it, afterwards ──────────────────────────────────────────────────────────────────────
+// Each reads only what the company left in the dale. None of them is the only right ending: the dale has a wall, a
+// wage and a quarrel, and which it sorts out first is its own business.
+SITUATION after-warden at green
+[id after_warden] [when calm(long_man) and wardenChosen(dunnet) and not broke(long_man)] *On the green a board has been nailed to the lime tree. It is headed THE KEEPING, and under it, in two hands, Mother Ysolt's and Gammer Coller's, the dale's sheaf in forty is entered against a name: Dunnet, warden. Hob Teller has put his name under it. Dunnet goes by the well with the reeve's rod across his shoulder and Gammer Coller three steps behind correcting how he carries it.*
+[id after_bell] [when calm(long_man) and bellSpent() and not broke(long_man)] *Nobody has hung another bell. At the hours a boy goes round the green with a pan and a spoon, and the children follow, banging, and Mother Ysolt says in a year or two the dale will find the pennies.*
+---
+SITUATION after-hall-cold at yard
+[when calm(long_man) and exposed(venn) and not wardenChosen(dunnet)] *The Hall is quiet. Venn's study door stands open on a table with one long letter on it, half written, to Marlow.*
+---
+SCENE ysolt-copy with ysolt
+> [id ysolt_copy] [once] [if you know charter_read] [when valeTold(ysolt) and not copied(ysolt)] Ask Mother Ysolt for a fair copy of the charter
+*She looks at you for a while, over the top of the register.*
+MOTHER (she says). It is the Hall's. It is also the dale's, which is what it says. I would sooner it were in two houses than one.
+*She takes a clean leaf from the back of the register, and ink, and writes it out in the vestry without sitting down, the Latin above and her own plain English under, line for line, in the hand the nuns gave her. When she has sanded it she folds it in three.*
+MOTHER (she says). Do not let anyone burn it, (beat) in either house.
+(+1 writ_copy) (Assert copied(ysolt).)

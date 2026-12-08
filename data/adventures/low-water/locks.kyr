@@ -1,45 +1,24 @@
 Module lowwater "Low Water" {
-  Description "The Nine Locks: the stair of water down the third terrace, the Ninth Lock and its Deep Gate, the lock-house of Piet Harl, and the culvert beyond the gate.".
-
-
   Place lock_stair "the lock stair" is room within ammerlin at 1, 3 outdoors.
   Place ninth_lock "the Ninth Lock" is room within ammerlin at 1, 4 outdoors.
   Place lock_house "the lock-house" is building within ammerlin.
   Place piet_room "the keeper's room" is room within lock_house at 0, 0.
   Place intake_culvert "the intake culvert" is room within undercroft at 0, 0 underground.
-
   Passage third_stair "the Stair, from the Dyers' Walk down the Nine Locks" is steps between dyers_walk and lock_stair taking 20 minutes.
   Passage ninth_steps "the steps to the Ninth Lock" is steps between lock_stair and ninth_lock.
   Passage keeper_door "the lock-house door" is door between ninth_lock and piet_room.
   Passage keepers_hatch "the keeper's hatch beside the Deep Gate" is steps between ninth_lock and intake_culvert
     opening when state(deep_gate, lowered) or state(deep_gate, logged) or broken(reckoner) or complete(reckoner) "Beside the Deep Gate an iron hatch is set in the lock floor. Under it, the culvert beyond the gate is a black throat of water going down at a run. Nothing goes down it that wants to come back.".
   Initially Assert unlit(intake_culvert).
-
-  Observe stair_scene at lock_stair when not familiar(lock_stair) "The Nine Locks go down the third terrace like a giant's stair: nine stone chambers one below another, each with its gates and its balance-beams and its keeper's bench, and the Ninefold going down them in white falls. Barges of stone and wool wait at the head of each to be let down. A keeper in a blue coat at every lock, and a bell-rope at every keeper.".
-  Observe stair_scene_again at lock_stair when familiar(lock_stair) "The lock stair: nine chambers of white water going down the terrace, a keeper at every one.".
-  Observe ninth_scene at ninth_lock when not familiar(ninth_lock) "The Ninth Lock is the last and the deepest, at the foot of the terrace, and it does not open onto the Mere. Its lowest chamber has no lower gate. The water comes in from above, goes round in a slow black eddy, and leaves by the floor.".
-  Observe ninth_scene_again at ninth_lock when familiar(ninth_lock) "The Ninth Lock, at the foot of the terrace, its water going round and down by the floor.".
   Discovery deep_drinks "The water of the Ninth Lock goes down through the Deep Gate in its floor, and no culvert from it comes out anywhere in the Bowl: not into the Mere, not into the Ward.".
   Rule deep_looked at ninth_lock when at(party, ninth_lock) and (state(deep_gate, raised) or state(deep_gate, half)) and not knows(party, deep_drinks) says "You lean over the chamber's edge. The eddy goes round and round and, at the bronze, down. You walk the lock's whole wall, and the Ward wall below it, for an outfall, a culvert, a weep-hole: there is none. Whatever goes down the Deep does not come back up anywhere you can find." teaches deep_drinks { }
   Discovery gate_hears "The Deep Gate answers the Hymn. At the first bell of the Sixth Remainder its bronze stirs in its bed, by nothing anyone can see.".
   Rule gate_stirs at ninth_lock when at(party, ninth_lock) and hour(clock) == 19 and sungTonight(bowl) and not knows(party, gate_hears) and not state(deep_gate, logged) says "At the first bell of the Hymn from the Sounding, far up the terraces, the bronze of the Deep Gate shivers in its bed, the whole width of it, the way a dog's skin shivers at its name. Nobody has touched it. The keeper on his bench writes something in his book." teaches gate_hears { }
   Discovery gate_falls_seen "At the Seventh Remainder, sung from the Sounding, the Deep Gate lay down in its bed by itself, as Abel Tarrant said it always did.".
   Rule gate_falls at ninth_lock when at(party, ninth_lock) and seventhTonight(bowl) and state(deep_gate, lowered) and hour(clock) == 20 and not knows(party, gate_falls_seen) says "Four low notes come down the terraces from the Sounding, alike, alike, alike, alike. The Deep Gate goes down. It goes down slowly, the whole bronze width of it, until it lies flat in its bed with a thread of water running over its lip. Piet Harl is standing on his bench with his book in both hands, and he is crying." teaches gate_falls_seen { }
-
-  // Piet Harl, keeper of the Ninth Lock.
-  Person piet "Piet Harl" at piet_room {
-    Greets "Piet Harl stands up as if you were an inspector, and then sees you are not, and sits down again more slowly.".
-    Role "the keeper of the Ninth Lock". Ancestry human. Peaceable. Pronouns he. Manner stoic.
-  }
   Rule piet_to_bench when hour(clock) == 18 and at(piet, piet_room) { Retract at(piet, piet_room). Assert at(piet, ninth_lock). }
   Rule piet_to_room when hour(clock) == 22 and at(piet, ninth_lock) { Retract at(piet, ninth_lock). Assert at(piet, piet_room). }
-  Observe piet_room_scene at piet_room when true "A keeper's room the size of a cupboard: a cot, a stove, a window on the Deep. On the table, the lock-book, open, and a stack of older lock-books in a crate, and a shelf with a clay figure of a young man holding a wheel, which is not very like him.".
-  Observe piet_on_bench at ninth_lock when at(piet, ninth_lock) "Piet Harl sits on the keeper's bench with the lock-book on his knees, watching the Deep Gate the way you would watch a sleeping animal.".
   Discovery lockbook_read "Piet Harl's lock-book has one entry a night for three years, in the same hand: Deep up at the Sixth. Seventh not sung. Deep did not come down.".
-  Thing lockbook "the lock-book" at piet_room {
-    State open "The lock-book lies open on the table.".
-    Tries looking.
-  }
   Rule lockbook_looked when tried(lockbook, looking) and not knows(party, lockbook_read)
     says "Each night one line in a careful hand. Deep up at the Sixth. Seventh not sung. Deep did not come down. The next night the same. You turn back through the book, and the book in the crate under it, and the one under that. A thousand nights and more. On the first page of the oldest, before the new Hymn: Deep up at the Sixth. Down at the Seventh. Cupful. Then again, Down at the Seventh. Cupful. Then one night: Seventh not sung." teaches lockbook_read { }
   Discovery letters_read "Piet Harl wrote twice to the Sounding, the first winter of the Short Hymn, to ask when the Seventh Remainder would be sung, since the Deep Gate had not come down. The Sounding answered once, that the Remainders were a matter for the Cantors." {
@@ -65,12 +44,8 @@ Module lowwater "Low Water" {
   Topic piet_hymn_restored with piet "Ask Piet how it is now the Seventh is sung" when knows(actor, gate_falls_seen) once {
     Says "'It came down.' He says it as if it might not be true if he says it too loud. 'At the Seventh. I wrote it in the book. Down at the Seventh. Cupful.' He laughs, and wipes his face with his sleeve, not hiding it. 'I wrote it in capitals. Master Tarrant would have my ears for that.'".
   }
-
   // The stop-logs.
   Item lock_bar "a keeper's iron bar" is crowbar at ninth_lock.
-  Thing crane "the stop-log crane" at ninth_lock {
-    State idle "An oak crane on the lock wall stands over a stack of stop-logs, square black beams as long as a cart.".
-  }
   Action drop_logs "Drop the stop-logs into the Deep Gate's mouth, with Piet and the crane" at ninth_lock {
     Description "Jam the Deep Gate with oak, so it cannot draw. What the Gate's makers would think of it is another matter.".
     Requires pietWilling(piet) and at(piet, ninth_lock)
@@ -98,19 +73,5 @@ Module lowwater "Low Water" {
   }
   // A day and a night of the Deep starved, and the Equals come up the culvert in the small hours and take the logs out.
   Relation equalsRose(place).
-  Rule equals_rise when state(deep_gate, logged) and watch(clock) >= loggedAt(bowl) + 108 and hour(clock) == 3 and not broken(reckoner)
-    says "In the small hours there is a sound at the bottom of the Bowl like a cart of bells overturned, once, and then nothing. In the morning the Ward says the Ninth Lock is full of bronze men." {
-    Assert state(deep_gate, raised). Assert equalsRose(ammerlin). Set loggedAt(bowl) to 0. }
-  Observe equals_marks at ninth_lock when equalsRose(ammerlin) "The stop-logs lie on the lock wall in a neat stack, squared as if by a carpenter, with their ends dented in four places each, deep, by something that held them. The Deep Gate is up. Wet footprints too wide and too flat for any man's go from the hatch to the logs and back.".
-  Topic piet_equals with piet "Ask Piet what came up out of the Deep" when equalsRose(ammerlin) once {
-    Says "Piet has not slept. 'Two of them,' he says. 'Bronze. Like men if men were made by somebody who'd had men described to him.' He makes a shape with his hands, too broad. 'They came up the hatch. They didn't look at me. They took the logs out one in each hand like kindling and stacked them, very square, and went down again.' He swallows. 'They stacked them square. Why would they do that?'".
-  }
-
-  // The culvert beyond the gate: dry while the Deep is shut, and a death while it is open.
-  Observe culvert_scene at intake_culvert when not familiar(intake_culvert) "A culvert of the fine grey stone, round as a pipe and tall as two men, going down at a steady slope into the dark. A thread of water runs along its floor. The walls are polished by three thousand years of water to the smoothness of the inside of a shell, and they hum, very faintly, all the time.".
-  Observe culvert_scene_again at intake_culvert when familiar(intake_culvert) "The intake culvert, grey and humming, going down into the dark.".
   Hazard culvert_flood "The Deep's water" means { Deal (3d6) physical damage to ally unless strength save against (14). }
-  Rule culvert_floods when at(party, intake_culvert) and (state(deep_gate, raised) or state(deep_gate, half)) and not complete(reckoner) and not broken(reckoner)
-    says "Behind you, far up the culvert, the bronze of the Deep Gate rises with a sound like a held breath taken. Then the water comes. It comes down the culvert as a wall and takes you off your feet and down, down, along the grey stone, in the dark, and throws you out at the bottom." {
-    Assert strikes(culvert_flood, party). Retract at(party, intake_culvert). Assert at(party, vestibule). }
 }

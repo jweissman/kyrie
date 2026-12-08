@@ -1,0 +1,67 @@
+---
+id: longman
+title: The Long Man
+description: What the company can do by what it is, and a little of what Merrow does when nobody is asking it: the ranger's drain, the priest's sermon, the reeve's rod given away, two clocks that disagree, and what two strangers' papers mean here.
+---
+SITUATION drain-came at sluice
+[if you know drain_known] [unless grate is open] *The drain comes up under the floor of the chamber through a hole no wider than a pail, and the grate over the culvert is still locked. Nobody at the Hall knows you are inside the hill.*
+---
+SCENE ysolt-sermon with ysolt
+> [id ysolt_sermon] [once] [if you know notches_known] [when convinced(ysolt) and not sermonChanged(ysolt)] Ask Mother Ysolt what she will preach on Sunday, now
+*She takes a long time to answer, and does not look at the font.*
+MOTHER (she says). I have told them for forty years that he was a king and cruel, and that the notches were sins. A king can be prayed at. A frightened parish will do a great deal for a king.
+*She folds her hands.*
+MOTHER. A wall can only be mended, and nobody is afraid of a wall until it is down.
+*She looks at last at the highest notch.*
+MOTHER. Sunday I shall say it is a measure. They will hate it for a year, and then the children will stand against it to see how tall they are.
+(Assert sermonChanged(ysolt).)
+---
+SITUATION font-measured at nave
+[when sermonChanged(ysolt)] *A line has been chalked across the font at the height of the chapel step, and beside it, in a child's capitals, HERE. Below it a row of smaller marks, each with a name.*
+---
+SCENE nell-last with nell
+> [id nell_last] [if you know rod_fits] [when not rodGiven(nell)] Tell Gammer Coller the rod fits a wheel in the Water-House, and ask her what it is for
+GAMMER COLLER. Fits.
+*She sits very still.*
+GAMMER. I have measured that lake at Lammas for forty years, off the lakeshore, with this, and written the figure in the back of my mother's psalter, and never once said to anyone what the figure was a figure of.
+*She does not look at you.*
+GAMMER. I said I did not know what the notches measured. That was not so. I knew they measured it and I did not want to be the one who knew.
+*She lays the rod across your hands, and her own are not quite steady.*
+GAMMER. Take it up there and leave it where it belongs. I am seventy-one. There is nobody after me who would know which end to hold.
+(Assert rodGiven(nell).) (+1 rod)
+---
+// ── Off the road: a hum, a smell, a quarrel about the time ──────────────────────────────────────────────────────
+SITUATION springs-hum at springs
+[when not dark()] *Standing still by the springs, you can feel the Long Man in your back teeth. A note too low to hear comes up through the soles of your feet and goes on; the water in the ditch is shivering very slightly at its edges. The cold that comes off the turf smells of a cellar that has had a bell in it.*
+---
+SITUATION ox-clocks at taproom
+*Two clocks hang in the Ox: one over the hearth, which has one hand and agrees with nothing; and a slate by the door on which Martin Pask chalks, each noon, what the chapel bell has said, so that he can tell the hearth-clock how wrong it is.*
+---
+SCENE martin-clocks with martin
+> [id martin_clocks] [once] Ask Martin Pask about the two clocks
+PASK (with enormous satisfaction). The chapel keeps a bell, and the Ox keeps a clock, and in the year of the big frost they fell out about which was the time. Every Lammas the parish votes to set the clock by the bell. Every Lammas it is found that the clock was set by the bell the Lammas before, and that the bell has been rung by Mother Ysolt's sexton's boy, who cannot tell the time, off the Ox's clock.
+*He taps the slate.*
+MARTIN. Round and round. There is a wager on the beam. Four people in this room are owed money by a dead man.
+(learn clock_circle)
+---
+SCENE nell-clock with nell
+> [id nell_clock] [once] [if you know clock_circle] Ask Gammer Coller for a measure that does not depend on the Ox's clock
+GAMMER (she says). Round and round. I measure the water, not the parish's agreement.
+*She copies the rod's intervals: eleven strokes and an empty space.*
+GAMMER. If they ask you in Dun Rìerdan what an old machine counts, take a measure from outside it. A king is not his own witness either.
+(+1 nell_rubbing)
+> [id nell_letter] [once] [if you hold collegium_letter] Show Gammer Coller the letter of the Collegium of Lesser Instruments
+*She holds it at arm's length, then close. 'Working things,' she reads. 'They collect them.' She looks at the rod on its pegs. 'They are welcome to write it down. They are not welcome to take it. There is a difference, and I had it from the Hall's own charter.' She gives the letter back, and straightens the rod on its pegs a quarter-inch, as if it had been looked at.*
+(learn kin_letter_read)
+---
+SCENE ysolt-surety with ysolt
+> [id ysolt_surety] [once] [if you hold surety_terms] Show Mother Ysolt the Ninth Valuer's note on a surety
+MOTHER (CONT'D). A surety.
+*Mother Ysolt reads the strip twice.*
+MOTHER. Answers for the keeping named, and where none is named, for all.
+*She sets it on the register.*
+MOTHER. The year the water wept, this parish gave its bell to the Keeper on those terms, I think, though nobody wrote them. We named no keeping. So we answered for all of it.
+*She almost laughs.*
+MOTHER. And now a man with the bell-teeth in his cellar thinks the account is his to close.
+*She gives it back, carefully, by the edge, and for a moment the register in front of her seems heavier than it was.*
+(learn kin_surety_read)

@@ -1,0 +1,118 @@
+---
+id: lowwater
+title: Low Water
+description: The Dyers' Terrace: the Upper Cistern, the Dyers' Basin with an arch on its floor, the Sump, Mag Torrin's vat-yard, and the house of Abel Tarrant, who taught the Lock-Rhyme to two generations of keepers.
+---
+// The gauge-posts tell the truth, every one of them, all the time.
+SITUATION cistern-gauge at cistern_lip
+*The Upper Cistern is a long stone tank under the terrace wall, brimming from the Stair. Its gauge-post stands at {level(upper)}, of five marks.*
+---
+SITUATION basin-gauge at basin_edge
+[id basin_gauge] *The Dyers' Basin is a square stone pool three marks deep, its water black-blue from a hundred years of dye. Its gauge-post stands at {level(dyers)}, of three marks. Below it the Sump, a lower tank, stands at {level(sump)}, of three.*
+[id basin_shape] [when level(dyers) >= 2] *Down through the dark water something pale stands on the basin floor: the top of an arch, too far down to make out.*
+[id basin_shallow] [when level(dyers) == 1] *The basin is down to its last mark. An arch stands up out of the shallows on the floor, carved, grey, too old for the terrace it is in.*
+[id basin_dry] [when level(dyers) == 0] *The Dyers' Basin is empty, its walls striped blue to the brim. On its floor stands an arch of grey stone, carved all over.*
+---
+SITUATION floor-scene at basin_floor
+[id floor_scene] *The basin floor is slick with blue silt to the ankle. In the middle stands an arch of fine grey stone with nothing behind it but more floor, its face carved with a row of four mouths, each open wider than the last, and beside each a mark like a note of the Sounding's.*
+[id floor_stones] [when at(weight_a, basin_floor) or at(weight_b, basin_floor) or at(weight_c, basin_floor)] *Round the arch's foot lie blocks of the same grey stone, squared, each with a hole through it for a rope.*
+[id floor_wet] [when level(dyers) == 1] *The water is ankle-deep and very cold.*
+---
+SITUATION walk-scene at dyers_walk
+[id walk_scene] [when not familiar(dyers_walk)] *The Dyers' Walk runs along the third terrace between the Stair and the basins, under lines of dyed wool hung out to dry, so that you walk through a long room of blue and madder and weld-yellow, dripping. The terrace wall below is striped with old dye-runs to the Ward.*
+[id walk_scene_again] [when familiar(dyers_walk)] *The Dyers' Walk, under its dripping lines of blue and madder.*
+[id walk_rhyme] [when hour(clock) == 9 and not drawnToday(vat_yard)] *The third bell rings from the Sounding, and all along the Walk the dyers look up, as if it had called each of them by name.*
+---
+THING arch: the grey arch, at basin_floor
+CARVED. The arch's face is carved with four mouths in a row, each open wider than the last, each with a note-mark beside it, under a line of letters you cannot read.
+Tries looking.
+---
+// Mag Torrin and her vats.
+SITUATION yard-scene at vat_yard
+[id yard_scene] [when not vatsDrowned(vat_yard)] *A yard of tall wooden vats, steaming, each a different blue. Lengths of wet wool hang in the air between the vats like slow banners. Everything, the cobbles, the cat, the woman with the paddle, is some shade of blue.*
+[id yard_ruined] [when vatsDrowned(vat_yard)] *The vat-yard is a pond. Grey Sump water stands a hand deep across the cobbles and has gone into every vat, and the blues have all gone the same dull colour, like a bruise. Wool lies in it in heaps.*
+---
+PERSON mag: Mag Torrin, at vat_yard
+Role "dyer and widow of the Dyers' Terrace". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*Mag Torrin keeps stirring.*
+MAG. If it's about the water, (beat) it's always about the water.
+---
+SCENE mag-basin with mag
+> [id mag_basin] [once] Ask Mag Torrin about the Dyers' Basin
+MAG (CONT'D). It's my water.
+*Mag does not stop stirring.*
+MAG. Mine and four other yards', by right, a mark a day each between us, and I take mine at the third bell for the blue, because blue wants the morning. The Office's man fills it again at six.
+*She points the paddle at you.*
+MAG. And there's a stone thing on the bottom nobody's seen in my lifetime and my mother's. Don't go getting ideas. You drain my basin and I've no blue tomorrow.
+> [id mag_sump] [once] Ask Mag what happens if the Sump runs over
+MAG (CONT'D). Then it comes down the Ward drain, and the Ward drain comes through my yard, because my grandfather was a fool and built where it was cheap.
+*She nods at the vats.*
+MAG. Sump water's grey. One hand of it in a vat and the dye's dead, the whole season's dead. Twice in my life. The second time I had to sell my husband's boat.
+> [id mag_early] [once] [if from 6 o'clock] [when not drawnToday(vat_yard) and hour(clock) < 9 and level(dyers) >= 1 and not vatsDrowned(vat_yard)] Ask Mag to take her blue now instead of at the third bell
+*Mag looks at the sky, and at you, and at the basin.*
+MAG. Early blue's thin. But I suppose thin's better than none, which is what I'll get if you're going to stand there all morning.
+*She goes to the yard wall and hauls the sluice. A mark of the basin comes off into the vats in a blue rush.*
+(Decrease level(dyers) by 1.) (Assert drawnToday(vat_yard).) (Assert toldDraw(vat_yard).) (askedEarly)
+> [id mag_after] [once] [when vatsDrowned(vat_yard)] Say something to Mag Torrin about her vats
+MAG (she says). Don't. You wanted the floor of my basin and you got it. I hope there was something on it worth a season.
+*She wades to the nearest vat and starts bailing it with her hands. Over her shoulder:*
+MAG. I'll be at the Council. I'll say what you did. I'll say it in a good clear voice.
+---
+// Abel Tarrant and the Lock-Rhyme.
+SITUATION lusk-scene at lusk_room
+*A kitchen with one chair by the stove and a lock-keeper's brass horn on a nail over it. On the shelf, a row of small clay figures of men and women each holding a lock-wheel: forty of them, the keepers he taught, he says, though he made them himself and some of them flatter.*
+---
+PERSON abel: Abel Tarrant, at lusk_room
+Role "who kept the Ninth Lock for forty years". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*Abel Tarrant is delighted to see anybody at all, and says so, and offers you the only chair.*
+---
+SCENE abel-rhyme with abel
+> [id abel_rhyme] [once] Ask Abel Tarrant for the Lock-Rhyme
+*Abel sits up straight, puts his hands on his knees, and says it as a boy says it in school, in a sing-song, with a little bounce on the beat.*
+ABEL (CONT'D). Upper to Dyer at the bell of six, / Dyer to vat when the third bell ticks; / Rise at the Sixth, and the Deep goes up, / Count at the Seventh, it takes its cup; / Grey from the Rim when the Mere is low, / And the high voice never, or down we go.
+*He beams.*
+ABEL. Forty keepers. Every one of them could say that backwards drunk. The children in the Ward skip to it.
+(learn lock_rhyme)
+> [id abel_deep] [once] [if you know lock_rhyme] Ask Abel what 'the Deep goes up' means
+ABEL (CONT'D). The Deep Gate. Bottom of my old lock, a great bronze door in the floor.
+*He shows you with his hands, flat, then tipping up on edge.*
+ABEL. At the Sixth Remainder, of an evening, up it comes by itself; and at the Seventh down it goes, by itself, and lets through a cupful the night long. The keeper's to watch it, that's all, and write it in the book, and if it ever didn't, send to the Sounding.
+*He chuckles.*
+ABEL. It always did. Forty years. You could set your supper by it.
+> [id abel_grey] [once] [if you know lock_rhyme] Ask Abel what 'grey from the Rim' means
+ABEL (CONT'D). Ah, now.
+*He scratches his jaw.*
+ABEL. That one nobody knows. My master didn't know. There's a grey arch up at the head, bricked, and some say that's it, and some say it's just a thing to rhyme with low.
+*He leans in.*
+ABEL. I'll tell you what I think. I think the old ones had a back way to the Deep, for a dry year. To feed it from the top when the Mere couldn't. And somebody bricked it, because what kind of fool sends good river down a hole?
+> [id abel_high] [once] [if you know lock_rhyme] Ask Abel what 'the high voice never' means
+*His face changes; he looks, for a moment, like the boy who first learned it, and was frightened by it.*
+ABEL (CONT'D). Never sing the high note into the water. That's all it means. Every keeper's told it his first night, by his master, at the lock, with the lantern out.
+*He laughs, uneasily.*
+ABEL. Superstition. Children's stuff. Only I never did. Did you ever meet a keeper that did? No. Nor me.
+> [id abel_piet] [once] Ask Abel about the keeper of the Ninth Lock now
+ABEL (CONT'D). Piet Harl. My last. Good lad, too careful by half, which is the right half.
+*Abel's smile goes.*
+ABEL. He came up to me the first winter of the new Hymn and said, Master Tarrant, the Deep didn't come down. I said, then send to the Sounding, like the rhyme says. He said he had. I said, then send again.
+*He looks at his hands.*
+ABEL. That was three years ago. I'm an old man, I forget things. I should have gone down there myself.
+> [id abel_hymn] [once] Ask Abel what he thinks of the Short Hymn
+ABEL (surprising you). It's lovely. It is. I went the once. All those young ones, the place full like a fish-market. Sabeth Orr's a wonder.
+*He shrugs.*
+ABEL. But they've cut the Remainders, and the rhyme's built on the Remainders. Rise at the Sixth, count at the Seventh. There's no Seventh now. I said so to a young Cantor and he said the rhyme was only a rhyme.
+*He looks at the clay keepers on the shelf.*
+ABEL. Well. So it is.
+> [id abel_fountains] [once] Ask Abel whether anything else changed when the Hymn was shortened
+*Abel thinks about it seriously; he is a man who has been asked very few serious questions lately and is enjoying this one.*
+ABEL. The fountains. Now you ask. When I was a boy the fountains hummed of an evening, after the Seventh, at the Fifth. You'd put your hand on the square fountain and feel it go. We called it the Bowl purring.
+*He frowns.*
+ABEL. It stopped the same winter. I thought I'd gone a bit deaf. Everybody my age thought they'd gone a bit deaf.
+> [id abel_arch] [once] [when carries(actor, rubbing)] Show Abel Tarrant the rubbing of the Dyers' arch
+*Abel holds the cloth to the window a long time.*
+ABEL (CONT'D). Four mouths. Shut, a bit, open, wide.
+*He traces the marks beside them.*
+ABEL. And the notes go up. The bottom note by the shut mouth.
+*He gives it back to you slowly.*
+ABEL. That's the Deep, isn't it. Low for little. That's the Seventh, all low; a cupful.
+*He sits down.*
+ABEL. Forty years, and I never once thought the notes meant anything. Take it to Sabeth Orr. She'll know the notes.

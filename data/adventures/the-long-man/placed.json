@@ -2,15 +2,24 @@
   "version": 1,
   "source": [
     "dale.kyr",
+    "dale.scene",
     "wall.kyr",
+    "wall.scene",
     "water.kyr",
+    "water.scene",
     "charter.kyr",
+    "charter.scene",
     "voices.kyr",
     "merrow.kyr",
+    "merrow.scene",
     "lore.kyr",
+    "lore.scene",
     "kin.kyr",
+    "kin.scene",
     "count.kyr",
-    "placed.kyr"
+    "count.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"

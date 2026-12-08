@@ -1,0 +1,40 @@
+---
+id: whaleface
+title: A Face for the Whale
+description: A mere so still it holds the sky like a plate, a girl who netted a whale's reflection, and one night to walk it home.
+---
+THING whale: the drift-whale, at still
+Tries listening.
+HIGH. The whale hangs a long way up: a pale cloud with a face, singing.
+HANGING. The whale hangs lower than it did, a pale roof over everything. Its song is in your breastbone.
+LOW. The whale hangs so low its fins are level with the church vane. Its shadow lies on the village like a hand.
+ROOFS. The whale's belly is on the chimney-pots. The tiles hum under it. It is the largest living thing you will ever stand under.
+GROUNDED. The whale lies on the ground, breathing, enormous and out of its element.
+FREED. The whale has gone up out of the world into the morning.
+Wonder natural unique for aesthetic, spiritual, scientific "It is two hundred paces from head to tail. The belly is pale as the inside of a shell, and ridged like sand under water; the fins are as long as the village street. It hangs level in the air with its head down, looking at the mere, like someone who has dropped something.".
+---
+THING netline: the net-line, at still
+FAST. The net-line runs from the capstan on the quay out across the water to the skiff, and down into the mere, taut as a harp-string.
+TOWED. The net-line is in the lead boat now, over a post, with Carys's hands on it.
+LOOSED. The net lies spread on the sands, wet and shining, and empty.
+CUT. The net-line has been cut, and its end hangs in the water.
+---
+THING wind: the wind on the mere, at still is scenery
+FAIR. The mere lies flat under a quiet sky.
+RISING. A cold wind has begun to move over the north of the mere, and the water there has gone dark.
+BLOWING. The north wind lays the mere on its side. Every reed on the shore is bent flat.
+PASSED. The wind has gone through, and left the mere calm and cold.
+---
+THING reeds: the reeds, on narrows_weir from narrows
+CLEAR. The channel to the weir winds on between the reeds.
+FOULED (blocking). The net-line has fouled in the reeds, and the whale hangs on it like a kite on a tree. Every reed-head is shaking.
+FREED. The reeds have let the line go, and stand quiet.
+---
+THING sluice: Tarbolt's sluice, on sluice_run from weir_pool
+DOWN (blocking). A sluice-gate of black oak is shut across the run. The weir beside it is white water, and no face could cross that.
+RAISED. The sluice is open, and the run below it is smooth as oil.
+Change smash "Break the sluice chain with the crowbar" from down to raised needing crowbar.
+---
+THING capstan: the capstan, at strand
+TURNING. The capstan stands ready, its pawl dogged, a hand's length of fresh line on the drum.
+JAMMED. A belaying-pin is jammed in the capstan's pawl. It will not turn.

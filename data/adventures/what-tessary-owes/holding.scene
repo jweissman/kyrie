@@ -1,0 +1,31 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+// The Notary: the Balance's own clerk, who keeps the Holding and sits with the Assembly at a Settlement.
+PERSON notary: the Notary, at notary_desk
+Role "a figure at a white desk, made of fine ruled lines of light, as a drawing of a clerk is made of lines".
+Ancestry human. Peaceable. Pronouns it. Manner stoic.
+*The figure at the desk looks up. It has no face, only the lines where a face would be drawn, very close together, and when it speaks the lines move. 'Weighed,' it says, in a voice like a page turning. 'Come in. Everything here is accounted for.'*
+AGAIN:
+*The Notary's lines draw closer together, which is its way of attending. 'Weighed,' it says again, and on the white desk a page you did not see it write lies face down. 'What you owe is smaller than when you left. It will be larger when you return. That is not a threat. It is interest.'*
+---
+// A goose, pledged in a wager three hundred years ago and forfeit, who has views.
+PERSON old_goose: a goose, at sheaves
+Role "a grey goose with a tag round its neck, three hundred years forfeit". Species goose_kind. Peaceable.
+Pronouns she.
+---
+// ── The called ──────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON held_files: the called of the Long Muster, at ranks
+Role "soldiers asleep on their feet, in files". Ancestry human. Numbers 1. Peaceable. Pronouns they.
+---
+PERSON davy: Davy Teazle, at ranks
+Role "a private of the Long Muster, nineteen, the youngest of the Third". Ancestry human. Calling warrior.
+Level 1. Peaceable. Pronouns he. Manner stoic.
+*Davy Teazle is standing very straight with his boots wet to the ankle and his eyes on the middle distance, and it takes him the length of a breath to bring them to you. He seems to be trying to remember whether you are someone he dreamed.*
+AGAIN:
+*Davy Teazle has turned his face to the sea, and it takes a hand on his shoulder to bring it round.*
+DAVY (relieved, like a man finding his own door in the dark). It is you. Don't leave me alone with the tide. It talks when it thinks I am asleep.
+---
+SITUATION tally-tag at tags
+[if you know tally_name_known] [when not tallyFreed(ossel)] *In the ninth row, near the end, a tag hangs whose ink is twenty-nine years old. You know it is the Valuer's before you read it. It is a short name. It would sound strange in Tessary, and then, after a while, it would not.*

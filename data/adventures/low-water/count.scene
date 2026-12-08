@@ -1,0 +1,60 @@
+---
+id: lowwater
+title: Low Water
+---
+PERSON lw_reader: Reader Lazar Maudrey, nowhere
+Role "a count-reader of the Ash's Collegium, who has come to finish the Aeneans' column". Ancestry human.
+Calling mage. Level 5. Manner acerbic. Carries dagger.
+Arrives at w_aeneans when befell(ash_count_begun) and watch(clock) >= 36 and not lwReaderGone(party).
+*A narrow man in grey is on his knees at the third wheel's half-open gate with a lamp, a set of brass callipers and a notebook ruled in twelve columns. He does not get up. 'Hold the light still, if you are going to stand there,' he says. 'This is the most important sum in the world and it was left unfinished.'*
+AGAIN:
+*Maudrey measures the gate again. 'They stopped it with a hand,' he mutters. 'Why would you stop it with a hand?'*
+---
+PERSON lw_sappers: Maudrey's sappers, nowhere
+Role "two Ash sappers with a frame-saw and a sack of wedges, who do not like the dark". Ancestry human.
+Calling warrior. Level 3. Numbers 2. Temperament obedient. Carries club. Uses go, assail. Plans 3 steps.
+Arrives at w_aeneans when befell(ash_count_begun) and watch(clock) >= 36 and not lwReaderGone(party).
+---
+SITUATION lw-saw-sound at count_gallery
+[if lw_reader is at w_aeneans] [unless lwGateTaken] [as sound] *Somewhere along the gallery, a saw is going through bronze: a long patient whine, a pause, a long patient whine.*
+---
+SITUATION lw-gate-gone at w_aeneans
+[if lwGateTaken] *The third wheel's last gate is gone: a clean saw-cut, bright as a new coin, and the wheel has turned a finger's breadth on its own, the first time in a thousand years.*
+---
+SITUATION lw-gate-heard at taproom
+[if lwGateTaken] *Ruan Tell says three men went up the Stair before dawn with a bronze thing on a pole between them, wrapped in a blanket, and none of them would take a drink.*
+---
+EVENT lw_broken_moot when broken(reckoner) and at(lw_reader, w_aeneans) and not lwReaderGone(party)
+(lwReaderGone) (Retract at(lw_reader, w_aeneans).) (Retract at(lw_sappers, w_aeneans).)
+---
+SITUATION lw-broken-after at count_gallery
+[if lwReaderGone] [unless lwGateTaken] [when broken(reckoner)] *Brass callipers lie in the gallery by the third arch, dropped and left. A broken count is worth nothing to anybody, the Ash included.*
+---
+SCENE lw-hold with lw_reader
+> [id lw_hold] [once] [unless lwSawed] [when befell(company_sworn_ash)] Hold the lamp for Maudrey, for the Ash
+MAUDREY. At last, somebody useful.
+*The sappers saw all night by your light. In the morning he pays you out of a purse with twelve stitched seams, without looking up from his callipers.*
+(lwSawed) (5 gold more) (lwGateTaken) (lwReaderGone) (Increase approach(bowl) by 2.) (Retract at(lw_reader, w_aeneans).) (Retract at(lw_sappers, w_aeneans).)
+---
+SITUATION lw-broken at measures_square
+[id lw_broken] [when befell(ash_broken)] *Someone has chalked eleven strokes on the Office steps, and a twelfth across them. The clerks walk round it.*
+[id lw_triumph] [when befell(ash_triumphs)] *The Office of Measures flies a grey pennant over its door. The gauge on the Ward wall reads in twelfths now, not in spans.*
+---
+SCENE lw-ri-ruan with ruan
+> [id lw_ri_ruan] [once] [unless lwRuanPie] [when befell(company_sworn_ri)] Tell Ruan Tell the company is sworn to the Rì
+RUAN (and fills two pots exactly to the brass, and then, after a look at the door, a finger over it). To the line, then. Over measure. Don't tell the Office.
+*He wraps a pie for the road.*
+(lwRuanPie) (Increase quantity(actor, rations) by 2.)
+---
+SCENE lw-ash-fenn with fenn
+> [id lw_ash_fenn] [once] [unless lwFennShut] [when befell(company_sworn_ash)] Tell Registrar Fenn the company is sworn to the Ash
+*Registrar Fenn takes a fresh sheet, writes your names on it, and blots it.*
+REGISTRAR. The Office will be glad to have the matter in writing. It will not be glad of anything else.
+(lwFennShut) (Assert refusesService(fenn, actor).)
+---
+SCENE lw-tally-isaura with isaura
+> [id lw_tally_isaura] [once] [if you hold ash_tally] [unless lwIsauraBoard] Show Isaura the Ash's tally-board
+*Isaura counts the stripes with the end of her ell-rod, twice.*
+ISAURA. Twelve stripes, eleven columns ruled. It does not add up. It was never meant to.
+*She files it in her satchel under Evidence, and buckles the strap.*
+(lwIsauraBoard) (Spend ash_tally from actor.)

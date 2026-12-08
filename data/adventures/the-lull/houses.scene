@@ -1,0 +1,67 @@
+---
+id: lull
+title: The Lull
+---
+// ── The Open Houses ───────────────────────────────────────────────────────────────────────────────────────────────
+// The Pryces and the Gales keep open house, and are at war in generosity. On the first Lullday Lettice Pryce gives
+// the guest something magnificent, to beat Mabyn Gale; a gift given to win comes apart at dusk, and at the Watching
+// everybody sees it. On the next, humiliated, she gives Mabyn her house, out of pure spite; spite is meant, and holds;
+// the Pryces are homeless by their own gift, and the Chief Rest-warden sleeps in his enemy's spare room. What that
+// does to Hobday decides whether the wardens come to the Green on the Working Day.
+SITUATION pryce-scene at pryce_parlour
+[id pryce_scene] [when lullOpen() and not pryceHouseGiven(lettice)] *The best parlour in Linger, and it knows it: a carpet, a clock that does not go (on the mantel, as an ornament), a glass-fronted cabinet of gifts received with each card turned outward, and a second cabinet, larger, of gifts given, represented by the receivers' thank-you letters, framed. Everything smells of beeswax and of being looked at.*
+[id pryce_given] [when lullOpen() and pryceHouseGiven(lettice)] *The Pryces' parlour, which is now Mabyn Gale's, and which Mabyn has not come into. The cabinets are there, and the carpet. The ornamental clock has been turned to face the wall.*
+[id pryce_dark] [when folded()] *The best parlour in Linger in the dark, with the glass of its cabinets catching what little light there is.*
+---
+PERSON lettice: Lettice Pryce, at pryce_parlour
+Role "who keeps the Pryces' open house, and is the most generous woman in the Lull". Ancestry human.
+Peaceable. Pronouns she. Manner proud. Likeness "noblewoman".
+*A tall woman with a great deal of grey hair piled up like a loaf sweeps across the parlour to you with both hands out.*
+LETTICE (CONT'D). A guest. And nobody has given you anything yet, I can see it in your face. Sit. Sit! Lettice Pryce. You'll have been to the Gales'.
+*The smile does not move.*
+LETTICE. Lovely people. Simple.
+AGAIN:
+LETTICE PRYCE (and looks at once at what you are carrying). My dear.
+---
+PERSON hobday: Hobday Pryce, at green
+Role "the Chief Rest-warden of the Lull". Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he.
+Manner proud. Likeness "constable".
+*A big pink man with a staff and a sash of the grey-gold cloth stops you with a raised hand.*
+HOBDAY (he says). Slowly. Slowly, friend. You're in the Lull. Nobody here is late for anything.
+*He looks you up and down.*
+HOBDAY. Hobday Pryce. Chief Rest-warden. You'll find us very easy to get on with, provided you're easy.
+AGAIN:
+*Hobday Pryce raises his staff to you, slowly, as a lesson, and holds it there until you have understood that it is the lesson.*
+HOBDAY. The first time, (beat) you came as a guest. This time you have come as a question. Both are welcome, but one of them eats less.
+---
+PERSON kezia: Kezia Pryce, at gardens
+Role "the Pryces' daughter, with mud to the elbow". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*A girl of seventeen in an expensive dress with mud on it to the elbow looks up from a strip of leeks.*
+KEZIA (she says). If Mother sent you, I'm not here. If she didn't, hello. I'm Kezia. Don't tell her you saw me digging. Digging's fine. It's that I'm digging leeks, and leeks are the Gales'.
+AGAIN:
+*Kezia Pryce waves a trowel at you, and a clod of earth goes with it, and hits the wall.*
+KEZIA. Sorry! It was meant. I think. Isn't that odd? I have been meaning things all morning and none of them will stay put.
+---
+PERSON wardens: the Rest-wardens, at tump_shoulder
+Role "in grey-gold sashes, with staves". Ancestry human. Calling warrior. Level 2. Numbers 3. Peaceable.
+*Three wardens in grey-gold sashes lean on their staves and look at you with the patience of men who are paid in nothing and like it. 'Slowly,' says one, out of habit.*
+---
+EVENT house_given_quiet when letticeShamed(lettice) and dayTwo() and lullDusk() and not pryceHouseGiven(lettice) and not at(party, green)
+(Assert pryceHouseGiven(lettice).)
+---
+// Homeless, the Pryces lodge at the Open Hand.
+EVENT pryces_lodge when pryceHouseGiven(lettice) and bedAt(lettice, pryce_parlour)
+(Retract bedAt(lettice, pryce_parlour).) (Assert bedAt(lettice, open_hand).) (Retract bedAt(hobday, pryce_parlour).) (Assert bedAt(hobday, open_hand).) (Retract bedAt(kezia, pryce_parlour).) (Assert bedAt(kezia, linnet_loft).) (Retract dayAt(lettice, pryce_parlour).) (Assert dayAt(lettice, open_hand).)
+---
+SITUATION hobday-lodging at open_hand
+[if hobday is at open_hand] [when lullOpen() and pryceHouseGiven(lettice)] *Hobday Pryce is sitting in the corner of the Open Hand in his sash, with a cup of something, being looked after by Matthias Gale with a tenderness that is clearly agony to both of them.*
+---
+EVENT hobday_mornings when pryceHouseGiven(lettice) and lullOpen() and hour(clock) < 11 and routine(hobday) and dayAt(hobday, green)
+(Retract dayAt(hobday, green).) (Assert dayAt(hobday, open_hand).)
+---
+SITUATION pryces-dark at open_hand
+[when folded() and pryceHouseGiven(lettice)] [as feature] *In the corner, the Chief Rest-warden is asleep upright in a chair by the dead fire, with his sash on and a cocoa cup in his open hand.*
+---
+EVENT informer_ravels once when lullDusk() and informerPaid(party)
+*At sunset the ten coins Hobday Pryce gave you for the names go out of your purse like water out of a cupped hand, and are gone, back to his, you suppose. A gift given to buy something is not a gift. The names stay told.*
+(Decrease quantity(party, gold) by 10 or to nothing.) (Increase quantity(hobday, gold) by 10.)

@@ -1,0 +1,6 @@
+---
+id: lull
+title: The Lull
+---
+EVENT word_old when workingOver(lull_country) and not stale(word)
+(Assert stale(word).)

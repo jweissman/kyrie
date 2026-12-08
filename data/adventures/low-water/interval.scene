@@ -1,0 +1,84 @@
+---
+id: lowwater
+title: Low Water
+description: The Interval: the still water past the last door and under the Mere, and Ammerlin in the water, the city the Auditor has built out of three thousand years of counted water, left for right.
+---
+SITUATION still-scene at still_water
+[id still_scene] *Water, still, to the end of seeing, under no sky. It is lit from nowhere, evenly, like the inside of a pearl. It holds you up; you walk on it as on glass, and under your feet, a hand down, it goes on being water for ever. There is no sound at all.*
+[id still_door] [when complete(reckoner) and not doorHeld(reckoner)] *Behind you the round door stands in nothing, its edge as thin as paper.*
+[id still_above] *Far overhead, if it is overhead, there is a pale disc like a coin seen from under water: the Mere, from below.*
+---
+SITUATION far-scene at far_bowl
+*It is the Bowl. It is Ammerlin, made of water that has been made to stand up: the Rim, the four terraces, the Stair, the Sounding's dome, every roof, as clear as ice and as still. It has been copied the way a child copies a picture it has only ever seen reflected: everything is there, and everything is the wrong way round, left for right. At the bottom the Mere is full to the fourth step of the Ward landing, and every boat in the Ward is afloat on it.*
+---
+SITUATION mrim-scene at mirror_rim
+*The Rim in the water. The north road comes over the lip and stops; the Ninefold comes in at the Gauge, clear as glass, and goes down the Stair in falls that do not fall: they stand, each one a frozen white rope. Everything is silent except, very far down, the hymn, and it is coming up the Bowl backwards: the Amen first.*
+---
+SITUATION msquare-scene at mirror_square
+*The square in the water. The Office is on the wrong side and the Sounding on the other. In the middle the fountain is falling upward: the water leaves the basin in a slow clear column and goes up into the dark and does not come down. People stand round the square, a great many, clear, unmoving, the way people stand at the Hymn. They are all facing the Sounding.*
+---
+SITUATION msounding-scene at mirror_sounding
+*The Sounding in the water has no grating in its floor and no shaft. At the centre, where the black water should be, stands a figure of water the size of a woman, kneeling, with her face turned up and her mouth open, singing; and her hands are flat on the rim of a basin that is not there.*
+---
+SITUATION moffice-scene at mirror_office
+*The Office in the water. The counter, the benches, the words over the inner door cut the right way round, and on the far wall, where the Check hangs in the Office you know, a glass in which they read backward: WHAT IS MEASURED HONESTLY CAN BE SETTLED PEACEFULLY, reversed, and under it, the wrong way round, your face. On the counter lies a ledger the size of a door, open, made of water, and on its open page a single column, very long.*
+---
+SITUATION mward-scene at mirror_ward
+*The Ward in the water. Tench Row stands on its stone feet with every net wet, and the Mere comes up to the fourth step of the landing, and every boat in the Ward is afloat, the Tench among them. On the steps, sitting, standing, lying in the boats as if asleep, are the Reflected: hundreds of them. This is where they wait. Some of them are singing the evening's Hymn; some of them yesterday's; some of them, you think, an evening three thousand years ago.*
+---
+SITUATION mstair-scene at stair_foot
+*At the edge of the Ward in the water, where the real Mere would be, the still water stands up into a stair: broad, clear, glass, going up, not down, into the dark, step after step, until you lose it. Wet footprints too wide and too flat for any person's go up it, and come down it, and go up.*
+---
+// What the Auditor learned the hymn from: the Lector's forty nights, made into an image.
+THING aun_image: the kneeling figure, at mirror_sounding
+SINGING. The kneeling figure of water sings without breath.
+Tries listening.
+---
+// The ledger of water, in the Office in the water: the count as the Auditor reads it.
+THING water_ledger: the ledger of water, at mirror_office
+OPEN. The ledger of water lies open on the counter, one long column down its page.
+Tries looking.
+---
+EVENT doubles_walk when doubled(party) and mirrorWatches(party) >= 12 and not doublesLoose(party)
+*Behind you in the Ward in the water, the figures with your faces get up off the steps all together and walk away up the stair toward the coin of light that is the Mere from below.*
+(doublesLoose)
+---
+// They fight as the company fights, being copies of it: people, not monsters, with a weapon in the other hand.
+PERSON doubles: your doubles, at mirror_ward
+Role "yourselves in water, left for right, your weapons in the other hand". Ancestry human. Calling warrior.
+Level 1. Numbers 4.
+Called "the double with your face", "the double with the left-handed blade", "the double that is late", "the double in the long coat".
+Seen when doublesLoose(party) and not doublesLaid(party).
+COMES:
+*They come up the steps at you, each to its own, the way a reflection comes up to meet you when you lean over a well.*
+---
+// Loosed, they stand on the Ward landing after dark, where you stood, and are hostile; by day they are under the water.
+EVENT doubles_up when doublesLoose(party) and not doublesLaid(party) and dark() and at(doubles, mirror_ward)
+(Retract at(doubles, mirror_ward).) (doubles to ward_landing)
+---
+EVENT doubles_notice when at(doubles, ward_landing) and at(party, ward_landing) and doublesTurn(party) == 0 and not doublesLaid(party)
+*On the landing your doubles stop singing and turn to you, all together, with your own faces. They lift their hands as you lift yours, a moment late. Each one is looking at the one it was made from, and coming slowly up the steps toward it.*
+(Set doublesTurn(party) to watch(clock) + 1.)
+---
+EVENT doubles_turn when doublesTurn(party) > 0 and watch(clock) >= doublesTurn(party) and at(doubles, ward_landing) and at(party, ward_landing) and tolerates(doubles, party) and not doublesLaid(party)
+(Retract tolerates(doubles, party).)
+---
+EVENT doubles_let_go when doublesTurn(party) > 0 and not at(party, ward_landing)
+(Set doublesTurn(party) to 0.) (Assert tolerates(doubles, party).)
+---
+EVENT doubles_down when at(doubles, ward_landing) and not dark()
+(Retract at(doubles, ward_landing).) (doubles to mirror_ward) (Assert tolerates(doubles, party).)
+---
+EVENT doubles_lie when doublesLaid(party) and at(doubles, ward_landing)
+(Retract at(doubles, ward_landing).) (doubles to mirror_ward) (Assert tolerates(doubles, party).)
+---
+SITUATION doubles-on-landing at ward_landing
+[if doublesLoose] [unless doublesLaid] [when dark()] *Among the Reflected on the landing, now, there is a company you know: the wrong way round, standing where you stood, singing.*
+---
+SCENE dov-doubles with dov
+> [id dov_doubles] [once] [when doublesLoose(party)] Ask Dov why the Ward looks at you the way it does
+DOV. Because you were on the landing last night. All of you. Measure too, with the rod in the wrong hand. Singing with the rest of them.
+*He looks at you very hard.*
+DOV. And here you are in my yard with your hands the right way round.
+*He spits, and does not look away.*
+DOV. I'll take your word for which is which. The Ward won't. Don't come down the steps after dark.

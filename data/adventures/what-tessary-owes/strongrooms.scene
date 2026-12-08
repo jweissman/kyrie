@@ -1,0 +1,65 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+// ── The Scruples ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON scruples: the Scruples at their desks, at clerks_hall
+Role "who keep the Balance's books". Ancestry human. Numbers 1. Peaceable. Pronouns they.
+*The nearest of the clerks lifts their pen from the page and waits, without looking up, as if for dictation.*
+AGAIN:
+*The nearest of the clerks does not look up, but the pen has already moved to the line beneath, ready to put you down. 'Name,' says a voice, 'and what you owe. Everyone owes. We are only interested in how much more than they think.'*
+---
+PERSON copyist: the Fourteenth Copyist, at clerks_hall
+Role "a very young Scruple with ink on her ruled fingers and a bad habit of looking at the stair".
+Ancestry human. Peaceable. Pronouns she. Manner cheerful. Wants chapbook.
+---
+// ── The Room of Defaults ──────────────────────────────────────────────────────────────────────────────────────────
+THING defaults_lock: the iron door, on defaults_door
+LOCKED (blocking). The door of the Room of Defaults is bound in iron and locked.
+OPEN. The iron door of the Room of Defaults stands open.
+Change pick "Pick the lock of the iron door" from locked to open needing lockwork at archive.
+---
+// ── The Gallery of Pans ─────────────────────────────────────────────────────────────────────────────────────
+// The door to the Weighing Chamber opens when the empty pan is made to balance the nine-line lead: a test every
+// Scruple passes as a child. The brass on the rack is two, three, four and five.
+THING door_pan: the empty pan, at gallery
+Holds.
+HANGING. The empty pan hangs high on its chains, the lead's pan low.
+---
+THING counter_door: the white door, on chamber_door
+SHUT (blocking). The white door between the pans has no handle, and does not open.
+OPEN. The white door stands open, the pans level on their chains.
+---
+EVENT door_unbalances when not panBalanced() and state(counter_door, open) and not chamberOpened(ossel)
+(counter_door is shut)
+---
+SITUATION pan-wrong at gallery
+[when not panBalanced() and inside(?w, door_pan)] *The pan has something in it, and has moved, but the pointer between the pans has not come to its mark.*
+---
+PERSON weights: the Weights, at gallery
+Role "two bailiffs of bronze and white stone, standing either side of the door". Species weight_kind. Level 8.
+Numbers 2. Pronouns they.
+COMES:
+*The Weights come down the gallery toward you, not fast, with their bronze hands open: not to strike, to take hold.*
+---
+// The Weights do not fight. They take hold, the way the tide does, and nobody has ever made them let go.
+EVENT weights_seize when forswornParty(party) and at(party, ?p) and at(weights, ?p) and not barredBelow(party)
+*The Weights turn their heads, both together, with a grinding of bronze. The scales in their chests have tipped. They come down the gallery toward you, not fast, with their bronze hands open, and there is nothing to be done about it at all: you might as well fight the sea. The hands close on you very gently, the way a careful man picks up something that might break. You are carried, a long way, up the Long Stair in the dark, and set down on the floor of the Hall of Oaths, and when you turn round there is only the black wall, and it is cold.*
+(Retract at(party, ?p).) (party to oath_court) (barredBelow)
+---
+// ── The Comptroller ───────────────────────────────────────────────────────────────────────────────────────────────
+// Eldest of the Scruples. He swore the drowned city's compact, and has kept the ledger for eleven hundred years
+// since he failed to keep his word. He cannot lie. He can choose what to say.
+PERSON comptroller: the Comptroller, at comptroller_office
+Role "eldest of the Scruples, tall and thin as a rule, the ruled lines on his face so close they look like shading".
+Ancestry human. Calling mage. Level 9. Peaceable. Pronouns he. Manner proud.
+*The Comptroller lifts his face from the black glass, slowly, as though out of water. His eyes are the colour of old paper. 'You have come down,' he says, 'from the debtor's city. Very well. You may ask.'*
+AGAIN:
+*The Comptroller does not come up out of the black glass this time, but speaks to it, and the glass speaks to you. 'You have come back,' says his reflection. 'In the debtor's city they would call that a second instalment.'*
+---
+EVENT letter_promise_kept when promisedLetter(party) and keeps(comptroller, sault_letter)
+(no longer promisedLetter) (keptFaith)
+---
+EVENT letter_promise_broken when promisedLetter(party) and feastEve() and hour(clock) >= 18
+*Somewhere under the sea a line is drawn through a promise you made, and you feel it, exactly as if a cold hand had been laid flat between your shoulders and then taken away. The Comptroller's letter was not brought.*
+(no longer promisedLetter) (forswornParty)

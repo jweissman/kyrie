@@ -1,0 +1,22 @@
+---
+id: lull
+title: The Lull
+---
+SITUATION nan-on-green at green
+[if nan is at green] [when lullOpen() and hour(clock) < 16] *By the Gift Hall steps Quick Nan has her tray open on a trestle, with Gurney behind her like a wall: pasties, tin whistles, and ribbons, red and blue and a yellow like nothing that grows in the Lull. Lull women are buying the ribbons, two and three at a time.*
+---
+SITUATION post-nan-ribbons at strike_post
+[when lullOpen() and not nanExposed(nan) and not nanReformed(nan) and not nanBanned(nan)] [as feature] *Among the faded ribbons at the bottom of the Post, a few are new and very bright: a red, a yellow like nothing that grows in the Lull.*
+---
+PERSON jenet: Jenet Hollis, at chapel
+Role "a young mother of Linger, with a baby in a shawl". Ancestry human. Peaceable. Pronouns she. Manner grim.
+*A young woman is sitting on the bench round the wall of the chapel with a baby asleep in a shawl on her chest, watching the starlings in the basin. She has been crying, and has stopped, and is waiting to start again.*
+AGAIN:
+*Jenet Hollis glances up from the baby and down again, and has already begun to hum.*
+JENET (to the child, or to you). Quiet today. It is always quiet today. That is the whole of what a Lull is, and I have never once got tired of it.
+---
+SITUATION post-jenet at strike_post
+[when lullOpen() and jenetHealed(jenet)] [as feature] *At the bottom of the Post there is a new ribbon in the ugly Lull blue, tied in a fierce knot: ROBIN HOLLIS, says the label.*
+---
+EVENT tray_resets when hour(clock) == 0 and nanCarried(?g)
+(Retract nanCarried(?g).)

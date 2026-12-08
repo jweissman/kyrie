@@ -1,0 +1,62 @@
+---
+id: tessary
+title: What Tessary Owes
+---
+SITUATION scruples-cistern-scene at scruples_cistern
+*A round cistern of white stone, half full of black water so still that the lamp-light lies on it like a coin. A crawl comes in high up on one side, from the dark, cut by hands much older than the Scruples'; steps on the other side go up toward the sound of very slow breathing.*
+---
+SITUATION plunge-drain-seen at plunge
+[unless benighted] *In the floor of the dry pool, under the silt the Forsworn stand in, there is a square drain-mouth, cut with ruled lines like everything the old city's clerks made, and a draught comes up out of it that smells of stone dust and, faintly, of hot metal.*
+---
+THING forsworn_watch: the Forsworn over the drain, on plunge_drain is scenery
+STANDING (blocking). The Forsworn stand over the drain-mouth, close as reeds, with their hands out.
+PARTED. The Forsworn have drawn back from the drain-mouth, against the walls.
+---
+EVENT forsworn_part when (forswornAppeased(ossel) or not able(forsworn)) and state(forsworn_watch, standing)
+(forsworn_watch is parted)
+---
+EVENT forsworn_close when able(forsworn) and not forswornAppeased(ossel) and state(forsworn_watch, parted) and not at(party, plunge) and not at(party, scruples_cistern)
+(forsworn_watch is standing)
+---
+EVENT slip_done when unseen(party, forsworn) and not at(party, plunge)
+(Retract unseen(party, forsworn).)
+---
+EVENT slake_lets_box when slakeGaveLetter(ossel) and not tolerates(slake, party)
+(Assert tolerates(slake, party).)
+---
+// The Factor's lightermen let anyone on the Factor's books go about her warehouse, until she has reason not to.
+EVENT lightermen_know_you when hiredBySault(party) and not saultExposed(ossel) and not tolerates(lightermen, party) and not hostile(sault, party)
+(Assert tolerates(lightermen, party).)
+---
+EVENT lightermen_forget_you when saultExposed(ossel) and tolerates(lightermen, party)
+(Retract tolerates(lightermen, party).)
+---
+// ── The Teazles, after ────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION teazles-home at teazle_room
+[if davy is at teazle_room] [when cameHome(davy)] *The red coat is not on its peg. Davy Teazle is asleep in the cupboard bed in it, with his boots on, which his mother has not mentioned. Nan is mending a net by the brazier and has stopped pretending she is not looking at him. The recruiting bill is gone from the shelf; there is a pale square where it was.*
+---
+EVENT davy_wakes_home when cameHome(davy) and at(davy, teazle_room) and asleep(davy) and hour(clock) >= 8 and hour(clock) < 20
+(Retract asleep(davy).)
+---
+PERSON eelmother: the eel-mother, at throat_foot
+Role "a conger as long as a boat, lying in the channel at the stair-foot". Species tessary_conger. Level 5.
+Pronouns she. Seen when dark() and lowWater().
+WARNS:
+*The black water at the foot of the stair humps up, and a head as big as a ram's comes out of it on a neck that keeps coming, and turns, slowly, toward your light. Her mouth is open. She does not want you on her stair.*
+COMES:
+*The eel-mother comes up out of the channel all at once, the whole grey length of her, faster than anything that size should move.*
+---
+PERSON eel_seller: Old Gudrun, at tidewall
+Role "who sells hot eels in paper cones on the Tidewall, from a brazier on a barrow". Ancestry human.
+Peaceable. Pronouns she. Manner jovial. Sells hot_eels for 1 coin from 6. Seen when not dark().
+*Old Gudrun holds up a paper cone before you have asked for one.*
+OLD. Hot. One coin. Mind the vinegar.
+AGAIN:
+*Old Gudrun has the cone held out before you can draw breath.*
+OLD. Hot. One coin. Same as yesterday, and the day before, and the day the soldiers came. The price of an eel is the one honest thing in Tessary.
+---
+EVENT eelmother_full when eelmotherFed(ossel) and not dark()
+(Retract eelmotherFed(ossel).) (Retract tolerates(eelmother, party).)
+---
+EVENT eel_forgets when tolerates(eelmother, party) and not dark() and not eelmotherFed(ossel)
+(Retract tolerates(eelmother, party).)

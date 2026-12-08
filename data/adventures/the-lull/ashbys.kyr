@@ -11,15 +11,6 @@ Module lull "The Lull" {
   Observe hester_gone at hester_room when lullOpen() and hesterDead(hester) "The small room with the big bed, and the bed made, very smooth, and nobody in it. The window is open. On the chair by the bed somebody has left a folded weaver's shirt.".
   Observe hester_dark at hester_room when folded() and not hesterDead(hester) "Hester Lindsell's room in the dark. The old woman is asleep, or something like it, with her hands open on the sheet; her breath is very slow, and in the chair beside her, sleeping too, an old man holds one of them.".
   Observe hester_dark_gone at hester_room when folded() and hesterDead(hester) "Hester Lindsell's room in the dark, the bed empty, and in the chair beside it an old man asleep, holding nothing.".
-
-  // ── Hester ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person hester "Hester Lindsell" at hester_room {
-    Role "an old weaver of the Old Shift, who is dying". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
-    Likeness "abbess".
-    Greets "The old woman in the bed looks at you for a while before she says anything, the way you might look at weather. 'A Sixer,' she says. 'Come in, then. Shut the door; Tobias'll fuss. Sit on the end of the bed; the chair's his.' She closes her eyes, opens them. 'I'm dying. You'll have heard. Everybody's heard. I've been at it six of your years, which is ten months of mine, and it's very dull, and nobody will talk to me about anything else.'".
-    Greets again "Hester Lindsell opens one eye. 'You. Good. Talk to me about something.'".
-    Wants poppy_kind. Wants nightshade_kind. Wants keepsake_kind.
-  }
   Initially Assert lullFolk(hester). Initially Assert held(hester). Initially Assert bedAt(hester, hester_room).
   Relation hesterDead(group). Relation hesterEased(group). Relation diedBy(group, group). Measure hesterTrust(group).
   Discovery hester_sick "Hester Lindsell, of the Old Shift, is dying of a wasting sickness. In the Lull nobody dies quickly: she has been at it six years of the world's time, ten months of hers.".
@@ -43,13 +34,11 @@ Module lull "The Lull" {
     On discuss { Assert hesterAsksSimeon(hester). }
   }
   Relation hesterAsksSimeon(group).
-
   // Poppy: she sleeps, and is eased, and lives on into the Working Day. Tobias minds that it was bought.
   Event hester_poppy near hester when keeps(hester, ?p) and itemKind(?p, poppy_kind) and not hesterEased(hester) "Hester turns the twist of paper over and reads Ruth Coll's writing on it, and snorts. 'Don't boil it,' she says. 'As if I'd boil it.' She has you steep it in the cup on the sill, and drinks it, and makes a face, and in a little while her face loosens, all of it, like a fist let go. 'Oh,' she says. 'Oh, that's.' She sleeps. When Tobias comes in he looks at her, and at the twist of paper, and at you, and takes the cup off the sill and rinses it in the basin without a word." then {
     Assert hesterEased(hester). Assert tobiasSawPoppy(tobias).
   }
   Relation tobiasSawPoppy(group).
-  Observe hester_eased at hester_room when lullOpen() and hesterEased(hester) and not hesterDead(hester) "Hester is asleep, or nearly; her face is smooth, and her hands are easy on the sheet. The cup on the sill has been drunk from.".
   // The phial: she drinks it that evening, and dies before midnight, and it holds.
   Event hester_phial near hester when keeps(hester, ?p) and itemKind(?p, nightshade_kind) and not hesterDead(hester) "Hester holds the phial up to the window and looks at the black thread. 'Ruth Coll,' she says. 'She always did know what people meant.' She puts it under her pillow. 'Not now. At the Watching, when they're all out at the Table. Tobias too: I'll send him.' She takes your hand, which surprises you; her hand is very light and very hot. 'Thank you,' she says. 'Now go and eat something. You'll not want to be here.'" then {
     Assert hesterHasPhial(hester).
@@ -66,22 +55,10 @@ Module lull "The Lull" {
     says "In the middle of the Watching Tobias Lindsell comes out of his house and stands at the end of the Long Table, and the table goes quiet from that end to the other, the way a field goes quiet when a hawk goes over. Somebody gets up and gives him their place, and he sits in it, and puts his hands on the table, open." { Assert spreadFact(hester_death_told). }
   Entity hester_death_told: fact "Hester's death, told".
   Relation spreadFact(fact).
-
   // Unless something else has been done, Tobias does it himself, on the night of the company's first Lullday, after
   // the Watching. He tells nobody.
   Rule tobias_does_it when dayOne() and lullOpen() and hour(clock) >= 22 and not hesterDead(hester) and not hesterEased(hester) and not hesterSat(hester) and not hesterHasPhial(hester) { Assert hesterDead(hester). Assert diedBy(hester, tobias). Assert at(hester, limbo). Assert tobiasCarries(tobias). }
   Relation tobiasCarries(group).
-  // Her Watching, on the next Lullday: the town believes the wasting took her at last.
-  Observe hester_watching at green when dayTwo() and lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and hesterDead(hester) "Tonight there is a space at the top of the Long Table, by the Old Shift, with a cup set at it and a weaver's shirt folded on the bench. It is Hester Lindsell's Watching. They set her shirt out on the grass with the day's makings, and they watch it with the rest, and it holds, because it was always going to: it was woven fifty-seven years ago by a woman who meant it.".
-
-  // ── Tobias ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person tobias "Tobias Lindsell" at hester_room {
-    Role "an old weaver of the Old Shift, who tells the strike best". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
-    Likeness "abbot".
-    Greets "A tall stooped old man gets up out of the chair by the bed, slowly, and looks at you with very mild blue eyes. 'You'll be the Sixer that's been talking to my wife,' he says. 'She likes a new face. Come in the kitchen, and don't tire her.'".
-    Greets again "Tobias Lindsell nods to you, mildly, as if you had been there yesterday, which for him perhaps you were.".
-    Wants keepsake_kind.
-  }
   Initially Assert lullFolk(tobias). Initially Assert dayAt(tobias, hester_room). Initially Assert bedAt(tobias, hester_room).
   Measure tobiasTrust(group).
   Topic tobias_strike with tobias "Ask Tobias Lindsell to tell you the strike" when lullOpen() once {
@@ -111,15 +88,6 @@ Module lull "The Lull" {
     On discuss { Increase tobiasTrust(tobias) by 1. Assert tobiasSoftened(tobias). }
   }
   Relation tobiasSoftened(group).
-
-  // ── Corin ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person corin "Corin Lindsell" at mill_bridge {
-    Role "who makes clocks that do not last". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
-    Likeness "apprentice".
-    Greets "A young woman with brass dust on her hands and her hair tied up with a bootlace is sitting on the broken end of the bridge, swinging her heels over the leat. 'You're a Sixer,' she says. 'You've got that look. Like you've somewhere to be.' She looks at you properly. 'I'd give anything for somewhere to be.'".
-    Greets again "Corin Lindsell looks up, quick, as if she had been expecting someone else, and then decides you will do.".
-    Wants purse_kind. Wants keepsake_kind.
-  }
   Initially Assert lullFolk(corin). Initially Assert dayAt(corin, mill_bridge). Initially Assert bedAt(corin, lindsell_kitchen).
   Measure corinTrust(group).
   Topic corin_clocks with corin "Ask Corin Lindsell about her clocks" when lullOpen() once {
@@ -138,10 +106,6 @@ Module lull "The Lull" {
     On discuss { Assert corinMaking(corin). Set corinStarted(corin) to lullCount(clock). }
   }
   Relation corinMaking(group). Relation corinClockHeld(group). Measure corinStarted(group).
-  Thing corin_clock "Corin's clock for her grandfather" at limbo {
-    State ticking "A small clock in a case of pale wood stands on the grass before the Long Table, ticking, with a card propped against it: FOR GRANDAD, WHO TIMED THE STRIKE.".
-    State held "Corin's clock for her grandfather is still ticking.".
-  }
   Initially Assert state(corin_clock, ticking).
   Rule clock_set_out when corinMaking(corin) and lullOpen() and hour(clock) >= 19 and lullCount(clock) > corinStarted(corin) and at(corin_clock, limbo) and not corinClockHeld(corin) { Assert at(corin_clock, green). }
   Rule clock_holds at green when at(corin_clock, green) and lullDusk() and state(corin_clock, ticking)
@@ -166,8 +130,4 @@ Module lull "The Lull" {
     On discuss { Assert corinKnowsWindow(corin). Assert corinBetrayed(corin). }
   }
   Relation corinBetrayed(group).
-  Topic corin_forgive with corin "Ask Corin Lindsell to hear it from her grandfather" when lullOpen() and corinBetrayed(corin) and not tobiasLovePath(tobias) and tobiasConfessed(tobias) and not hesterDeadByHim() once {
-    Says "Corin is on the bridge with her back to you. 'Why should I?' she says. Then, after a while, because you wait: 'Because it's him.' She gets up and goes to find him, slowly this time. At the Watching you see them at the top of the Table, the old man talking, the girl listening, his hands open on the boards.".
-    On discuss { Assert tobiasLovePath(tobias). Retract corinBetrayed(corin). }
-  }
 }

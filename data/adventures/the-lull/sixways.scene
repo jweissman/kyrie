@@ -1,0 +1,172 @@
+---
+id: lull
+title: The Lull
+description: Sixways, a hamlet on the march that lives by a valley you can walk into one day in seven; and the Lull, that valley, where it has been the holy day for fifty-seven years and whatever is done without meaning it comes apart at sunset.
+---
+// ── What Sixways is ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION march-scene at march_road
+*The march road comes over the last rise and down into a hamlet of one street: flint walls, low thatch, a pump, and more carts than so few houses need. At every door there hangs a curtain of the same grey-gold cloth, and every one of them looks new. Beyond the roofs the road climbs on to a standing stone on a bare green rise, and stops.*
+---
+SITUATION street-scene at sx_street
+[id street_scene] [when not dark()] *Sixways street: the pump, the inn, a carter's yard, a herbwife's door with bunches hung in the porch, and the lane to a row of three cottages that stand a little apart. Everybody here seems to know what day it is in a way that people elsewhere do not. The road up the rise to the Fold-stone is where the Lull opens, when it opens; the Waiting Woman has a window on it.*
+[id street_night] [when dark()] *Sixways street at night: the pump, the inn's lit window, and up on the rise the Fold-stone against the sky.*
+[id street_count] [when lullCycle(clock) < 6 and not weekReturned(lull_country) and not dark()] *The board by the pump says, in chalk: LULL IN {lullDaysAway(clock)}.*
+[id street_lullday] [when lullday() and not weekReturned(lull_country) and not dark()] *The board by the pump says, in chalk, LULLDAY, and underneath, in another hand, BACK BY MIDNIGHT.*
+---
+SITUATION taproom-scene at sx_taproom
+*The Waiting Woman's taproom is low and long, with a settle by the fire and a window at the end that looks up the road to the stone. Everybody who sits down sits facing that window. On the wall is the inn's old sign, taken down and kept indoors: a young woman at a window, in fresh paint, her face very carefully done.*
+---
+SITUATION yard-scene at rooke_yard
+*A carter's yard: two carts, a heap of harness, a grey mare in a stall with her head over the door, and against the wall, under a sack, something with four legs that somebody has been making and unmaking.*
+---
+SITUATION coll-scene at coll_kitchen
+*Ruth Coll's kitchen smells of rue and boiled linen. Bunches hang from every beam, the jars on the dresser are labelled in a sharp hand, and a pestle stands in a mortar on the table, mid-sentence.*
+---
+SITUATION haskett-loft-scene at haskett_loft
+*A long loft over the yard, smelling of wool. On racks along the walls hang bolts of the grey-gold cloth, some of them, by their tickets, older than the inn, and every one of them unworn and unfaded. A desk at the end has samples pinned along its edge like butterflies.*
+---
+SITUATION exiles-scene at exiles_row
+*Three cottages in a row on the slope behind the street, set a little apart from Sixways, with their windows facing up the rise to the stone. The people of Sixways call them the Outlived: Lull-born who came out, and stayed out, and got old.*
+---
+SITUATION simeon-room-scene at simeon_room
+*A room full of paper. Sheets pinned to the walls, stacked on the chair, weighted on the table with stones; every sheet headed GLOSS and a number, in a fine old hand, and some of the numbers in the thousands.*
+---
+SITUATION spring-scene at sx_spring
+*Behind the inn a spring comes out of the hillside under a lip of rock, cold and very clear, with a draught breathing out of the dark above the water. It smells of wet stone, and, faintly, of wool.*
+---
+SITUATION stone-scene at fold_stone
+[id stone_scene] *The Fold-stone is a grey stone, waist-high, on the bare top of the rise, notched along both edges with seven notches to a row, row on row, so many that the lower ones are worn to dimples. Nothing hangs on it but the weather. From it the road goes on round a bare green hill, and comes back to the stone.*
+[id stone_open] [when lullOpen()] *There is another road from the stone this morning: down, through a gap in the turf that was not there, into a valley full of beech trees and smoke and birds, with a town in it, and a mill.*
+[id stone_count] [when lullCycle(clock) < 6 and not weekReturned(lull_country)] *The newest notches on the stone say that the Lull is {lullDaysAway(clock) in words} days off.*
+---
+EVENT days_away when lullDaysAway(clock) != 6 - lullCycle(clock)
+(Set lullDaysAway(clock) to 6 - lullCycle(clock).)
+---
+// ── Dorcas Trewin, the Waiting Woman ───────────────────────────────────────────────────────────────────────────
+PERSON dorcas: Dorcas Trewin, at sx_taproom
+Role "who keeps the Waiting Woman". Profession innkeeper. Ancestry human. Peaceable. Pronouns she.
+Manner cheerful. Likeness "innkeeper". Sells rations for 2 coin from 8. Sells torch for 1 coin from 6.
+Sells rope for 2 coin from 2.
+*A handsome woman of sixty or so, in a good blue gown that is a little young for her, looks up from the barrel she is tapping.*
+DORCAS (CONT'D). Come in, come in, shut it, the wind comes straight down off the stone.
+*She looks at your boots.*
+DORCAS. Come for the Lull, have you? Everyone has. Sit where you can see the road; everyone does.
+AGAIN:
+*Dorcas Trewin looks up, and then, before she looks back at you, out of the window at the stone.*
+---
+PERSON ruth: Ruth Coll, at coll_kitchen
+Role "herbwife of Sixways". Profession herbalist. Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+Likeness "herbalist". Sells bandages for 1 coin from 6. Sells herbs for 2 coin from 4.
+Sells antidote for 3 coin from 2. Offers healing "stitching and a poultice" for 2 coin.
+*A thin woman with her sleeves rolled to the elbow is grinding something in a mortar and does not stop.*
+RUTH (CONT'D). If you're bleeding, sit there. If you're not, tell me what you want. If you want to ask about the Lull, I've a pestle in my hand.
+AGAIN:
+*Ruth Coll goes on grinding.*
+RUTH (CONT'D). Well?
+---
+PERSON haskett: Mercer Haskett, at haskett_loft
+Role "cloth-factor of Sixways, who buys Lull-cloth". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+Likeness "merchant". Buys lull_cloth for 12 coin. Buys long_shift_cloth for 20 coin.
+Buys wrought_shillings_kind for 15 coin.
+*A stout pleasant man in a waistcoat of the grey-gold cloth gets up from the desk with his hand already out.*
+MERCER (CONT'D). Haskett. Cloth. You'll have come about the Lull; everyone comes about the Lull. Sit down, sit down. Feel that.
+*He puts a corner of a bolt into your hand.*
+MERCER. Forty years old, that piece. Not a thread gone. You can't buy it in there for love or money: only for love.
+*He laughs at his own joke, which he has clearly made before, and means.*
+AGAIN:
+HASKETT (delighted). Ah! Back from the Lull, or going?
+---
+// ── Abel Rooke, carter ────────────────────────────────────────────────────────────────────────────────────────────
+PERSON abel: Abel Rooke, at rooke_yard
+Role "carter of Sixways". Ancestry human. Peaceable. Pronouns he. Manner cheerful. Likeness "farmer".
+*A big young man with sawdust in his hair is standing in front of something under a sack, looking at it as if it owed him money.*
+ABEL (he says). Don't look. It's a chair. Well, it's a chair till sunset.
+*He wipes his hands down his front and holds one out.*
+ABEL. Abel Rooke. Carts. If you want a load taken, I'm your man; if you want a chair made, I'm not.
+AGAIN:
+*Abel Rooke looks up from the thing under the sack, and grins in spite of himself.*
+---
+PERSON bess: Dulcie, at rooke_yard
+Role "Abel Rooke's mare". Species mare_kind. Peaceable. Pronouns she.
+---
+EVENT carted_resets when hour(clock) == 0 and cartedToday(?g)
+(Retract cartedToday(?g).)
+---
+// ── Simeon Eddowes, the Outlived ─────────────────────────────────────────────────────────────────────────────────
+PERSON simeon: Simeon Eddowes, at simeon_room
+Role "a Glosser of the Lull, put out of it" when not following(simeon, party).
+Role "a Glosser of the Lull, going back" when following(simeon, party). Ancestry human. Calling mage. Level 3.
+Peaceable. Pronouns he. Manner acerbic. Likeness "scholar".
+*An old man in a white apron with no pockets looks up from his writing as though you had interrupted a sentence of some length.*
+SIMEON (he says). Gloss two thousand and ninety. Whether a visitor who knocks meaning to be let in is welcome, if he does not mean to stay. Held: he is.
+*He puts down the pen.*
+SIMEON. Simeon Eddowes. I used to be a Glosser. I'm told I still am, by the apron, which I haven't taken off in twenty years. Sit, if you can find a chair under the law.
+AGAIN:
+*Simeon Eddowes looks up.*
+SIMEON (CONT'D). Ah. The visitor. Held: welcome.
+---
+SCENE simeon-who with simeon
+> [id simeon_who] [once] Ask Simeon Eddowes why he was put out of the Lull
+SIMEON (with relish). For a gloss. Number nine hundred and twelve. A weaver's lad wanted to pay the woman he loved for sitting to him while he drew her, because he was poor and proud and she was poorer and prouder, and the Rest-wardens said a wage was a wage. I held that a wage paid in love is not a wage.
+*He spreads his hands.*
+SIMEON. They said I'd opened the door to the week. Hobday Pryce's father was Chief Warden then. I was walked to the stone and told not to come back.
+*He smiles.*
+SIMEON. The lad and the woman were married. The drawing held. Hobday's father did not.
+(learn simeon_banned)
+> [id simeon_law] [once] Ask Simeon Eddowes what the Lull's law really is
+SIMEON (CONT'D). The Glossers will tell you: what is done for wages, or under compulsion, comes undone. That is wrong at the edges, and I lost my place saying so.
+*He holds up a finger.*
+SIMEON. The law is love. What is done for love holds; what is not, ravels. A wage changes nothing if the hand that takes it loves the work. A gift given without love comes apart in your hand.
+*He taps the table.*
+SIMEON. I have had twenty years out here to doubt it and I have not managed to. Go and see. Bring me back what you see, and I'll tell you how it proves me right.
+(learn simeon_doctrine)
+> [id simeon_hester] [if you know hester_sick] [when not simeonToldHester(simeon)] Tell Simeon Eddowes that Hester Lindsell is dying
+*Simeon is still for a long moment. Then he takes off his spectacles and folds them, very carefully, as if they might break.*
+SIMEON. Hester Lumb. Lindsell. Yes.
+*He puts the spectacles down on a gloss.*
+SIMEON. When we were twenty, her count and mine, I asked her to walk up the Tump with me, and she went up it with Tobias Lindsell instead. He was the better man. I have held that for sixty years and it has never once ravelled.
+*He looks at the window, at the stone.*
+SIMEON. Dying. In there, nobody dies quick. She'll have been dying for years of mine.
+*He gets up.*
+SIMEON. I should like to see her. I should very much like to see her. And I can't get past the Tump.
+(Assert simeonToldHester(simeon).) (Assert acceptsEscort(simeon, actor).)
+> [id simeon_join_offer] [once] [if you know simeon_banned] [when not simeonToldHester(simeon) and not acceptsEscort(simeon, actor)] Ask Simeon Eddowes to come into the Lull with you
+*Simeon looks at you over his spectacles.*
+SIMEON. The wardens would turn me back at the Tump. And I would stand there and let them, because I am old and I have nothing in there worth the shame of it.
+*He goes back to his pen.*
+SIMEON. Ask me again if that changes.
+---
+// He will come with the company once there is something in the Lull worth the shame of being turned back.
+EVENT simeon_sets_out once when following(simeon, party)
+*Simeon takes off the white apron, folds it, looks at it, and puts it back on.*
+SIMEON. If I am going to be turned back at the Tump, (beat) I should like them to see what they are turning back. They keep the shoulder in the mornings, the wardens. After eleven they go down to the Green to fine people for enjoying themselves.
+---
+SCENE simeon-travel-lull with simeon
+> [id simeon_travel_lull] [once] [when inLull(party) and lullOpen() and following(simeon, party)] Ask Simeon what he makes of the Lull, now he is back
+*Simeon has stopped in the road and is looking at the Strike Post on the Tump with his mouth a little open.*
+SIMEON. It's the same. It's the same morning. The same birds.
+*He wipes his eyes, without embarrassment.*
+SIMEON. Twenty years out there, and in here they've had three. The Pryce boy will be Chief Warden. The Lindsell girl will be grown.
+*He sniffs.*
+SIMEON. I am going to be very rude to a great many people.
+---
+PERSON nan: Quick Nan Fossick, at sx_street
+Role "a pedlar with a tray". Ancestry human. Peaceable. Pronouns she. Manner cheerful. Likeness "merchant".
+Sells pasty_kind for 1 coin from 6. Sells lull_ribbon for 1 coin from 6.
+*A small quick woman with a tray of pasties, ribbons and tin whistles slung from her neck darts over to you.*
+QUICK (she says). There's a face that wants a pasty. Nan Fossick, Quick Nan, everybody knows me. Pasties a coin, ribbons a coin, whistles two, and if you're going in on Lullday, love, I'm the only one sells anything in there at all.
+AGAIN:
+QUICK (says Quick Nan). Back again! I knew you'd be back. They all come back.
+---
+PERSON gurney: Gurney, at sx_street
+Role "a big silent man who carries Quick Nan's baskets". Ancestry human. Calling warrior. Level 2. Peaceable.
+Pronouns he. Manner stoic.
+*The big man with the baskets looks at you and does not say anything. After a while he nods, which seems to be the whole of it.*
+---
+SCENE nan-lull with nan
+> [id nan_lull] [once] Ask Quick Nan how she can sell in the Lull
+*Nan laughs and taps her nose.*
+QUICK (CONT'D). Early bird, love. In at six, out by four. What they buy off me stays bought till sunset, and by sunset I'm home with my feet up.
+*She winks.*
+QUICK. There's no harm in it. They like a pasty, same as anyone.
+(learn nan_hours)
