@@ -1926,6 +1926,7 @@
     "test/small/joined-check.test.ts": 2394,
     "test/small/country-checked.test.ts": 2390,
     "test/small/ledger-restore.test.ts": 1056,
+    "test/small/populate-newcomers.test.ts": 1147,
     "test/small/keep-failed.test.ts": 2686,
     "test/small/keeper-in-no-site.test.ts": 2258,
     "test/small/kept-holds-no-world.test.ts": 330,

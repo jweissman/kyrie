@@ -52,7 +52,8 @@ export class CreatureStore {
   // (a part among its host's own: CompanyFirst); any other after them, as they were.
   with(catalog: ItemCatalog, added: Creature[], order?: readonly string[]): CreatureStore {
     const next = new CreatureStore(catalog);
-    next.records = new Map(this.records);
+    // What they hold carried over where it is known, not gathered again from every record (OR-1363).
+    next.records = new Map(this.records); next.items = this.items && new Set(this.items);
     for (const creature of added) { next.insert(creature); }
     if (order) {
       const listed = order.filter(id => next.records.has(id)), seen = new Set(listed);
