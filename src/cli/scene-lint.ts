@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { ModuleParser, SceneLowering, SceneProse, type ScriptLine } from 'kyr-lang';
+import { ModuleParser, SceneLowering, SceneOptions, SceneProse, SceneScript, type ScriptLine } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { ClauseLoad } from '../presentation/clause-load';
 import { SpeechMeasure } from '../presentation/speech-measure';
@@ -30,7 +30,15 @@ export class SceneLint {
     : Finding[] {
     const dirs = [...new Set(files.map(f => dirname(f)))];
     return [...dirs.flatMap(d => this.compiled(files.filter(f => dirname(f) === d))),
-      ...files.flatMap(file => this.prose(file, opts))];
+      ...files.flatMap(file => [...this.prose(file, opts), ...this.flow(file)])];
+  }
+  // A page of choices that leads nowhere, in a script whose pages say where they go (SceneOptions.nowhere: OR-8097).
+  static flow(file: string): Finding[] {
+    let read;
+    try { read = SceneScript.read(readFileSync(file, 'utf8'), file); } catch { return []; }
+    return SceneOptions.nowhere(read).map(n => ({ level: 'warning' as const, check: 'script flow',
+      where: `${this.shown(file)}:${n.line}:1`, message: `${n.page} leads nowhere: no line of it ends in -> <page>, `
+        + '-> next or -> back' }));
   }
   // The folder's scripts lowered and read as Kyr: whatever fails, said at the script's place. The folder's own Kyr
   // files (a script's companions: what prose cannot say, its kinds among them) are read first, into the same

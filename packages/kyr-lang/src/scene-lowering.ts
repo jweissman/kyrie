@@ -3,8 +3,9 @@ import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneScript } from './scene-script';
 import { SceneMap, type SceneLine } from './scene-map';
-import type { Beat, Seam, SceneFile } from './scene-types';
+import type { Beat, Seam, SceneFile, ScenePage } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
+import { SceneOptions } from './scene-options';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
@@ -40,12 +41,12 @@ export class SceneLowering {
     const modules = files.map((f, i) => {
       const out: string[] = [], from: PageWhere['from'] = [], before = new Set(declared.keys());
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
-        from, open, done, counts, origins };
+        from, open, done, counts, origins, order: f.pages.map(p => SceneNames.ident(p.id)) };
       f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
       for (const page of f.pages) {
         counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
         page.beats.forEach(b => { this.fenced(b, { ...at, counts }); });
-        ScenePages.lower(page, at);
+        if (SceneOptions.has(page)) { SceneOptions.lower(page, at); } else { ScenePages.lower(page, at); }
       }
       const own = [...declared].filter(([k]) => !before.has(k)).map(([, v]) => v);
       const flags = i ? [] : [...open].map(p => `Relation ${p}_open(group).`).concat([...done].map(p => `Relation ${p}_done(group).`));
@@ -102,11 +103,18 @@ export class SceneLowering {
       for (const c of conditions) {
         for (const m of c.matchAll(/(?:^|\s)after\s+([\w.-]+)/g)) { done.add(ScenePages.flag(m[1]!, f.front)); }
       }
-      for (const b of f.pages.flatMap(p => p.beats)) {
-        if (b.kind === 'choice' && b.link) { open.add(ScenePages.flag(b.link, f.front)); }
+      for (const [i, page] of f.pages.entries()) {
+        for (const link of this.links(page)) {
+          const to = link === 'next' ? f.pages[i + 1]?.id : link;
+          if (to && link !== 'again' && link !== 'back') { open.add(ScenePages.flag(to, f.front)); }
+        }
       }
     }
     return { open, done };
+  }
+  // Where a page's lines lead: a choice's, a bullet's, a branch's and any line's tail.
+  static links(page: ScenePage): string[] {
+    return page.beats.flatMap(b => 'link' in b && b.link ? [b.link] : []);
   }
   // Every link and every page waited on is a page of the module.
   private static linked(files: readonly SceneFile[]): void {
@@ -114,7 +122,8 @@ export class SceneLowering {
     for (const f of files) {
       for (const p of f.pages) {
         for (const b of p.beats) {
-          if (b.kind === 'choice' && b.link && !pages.has(ScenePages.flag(b.link, f.front))) {
+          const flow = ['next', 'back', 'again'].includes(('link' in b && b.link) || '');
+          if ('link' in b && b.link && !flow && !pages.has(ScenePages.flag(b.link, f.front))) {
             throw new Error(`${f.file}:${b.line}: -> ${b.link}: no page of this module has that id`);
           }
         }
