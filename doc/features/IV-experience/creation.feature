@@ -586,3 +586,8 @@ Feature: Character creation
       made with no reason asked at creation is asked it by Wenna, and later play reads the answer | the owner,
       9 December (asks/2026-12-09-loose-not-a-game.md)
     Status: open (9 Dec)
+
+  Scenario: gives each name its own cell of the owner's sheet: the monk the beads and lotus, the commoner the pack
+    Spec: test/features/character/calling-emblems.pin.test.ts
+    In: Character › The callings' emblems
+    Test: gives each name its own cell of the owner's sheet: the monk the beads and lotus, the commoner the pack
