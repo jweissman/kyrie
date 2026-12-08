@@ -1,0 +1,121 @@
+import { beforeAll, describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Tiny } from '../support/tiny';
+import { EngineHost } from '../../web/engine/engine-host';
+import { FightStage } from '../../web/reader/stage/fight-stage';
+import { RoundsTold } from '../../src/ui/rounds-told';
+import type { Frame } from '../../src/creation/protocol';
+import type { PlaySession } from '../../src/session/play-session';
+import type { Battle } from '../../src/battle';
+import type { ReaderApp } from '../../web/reader/reader-app';
+
+// The fight page's head made coherent (OR-8024, the owner, 8 December: "the top rail is chaos (round, location, hps,
+// and then the literal text 'the fight so far' related to nothing …)"). The page as it is first drawn, headless:
+// 1. the head one line, the round and the place, the round in the engine's words, as the telling's rounds are said;
+// 2. the company a block of its own under the foes, a face, numbers and a bar each, the one acting marked by a tick;
+// 3. the reckoning the telling's first line, said on a phone too (Fresh), never hidden there;
+// 4. the way to the whole fight on the telling's own heading, not in the head;
+// 5. on a wide screen the telling over the rows, in the menu column, whose turn on the rows;
+// 6. who acts this round under the head, in the field too, said as this round's.
+const fight = async (): Promise<Frame> => {
+  const t = await Tiny.start(`
+      Place cellar "the cellar" is room at 0, 0 indoors.
+      Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
+      Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
+  const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
+  (host as unknown as { session: PlaySession }).session = t.session;
+  void host.handle({ kind: 'perform', command: 'attack(t__band)' });
+  for (let i = 0; i < 200 && !(host as unknown as { turn?: { battle: Battle } }).turn; i++) {
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return posts.at(-1)!;
+};
+const app = (frame: Frame, fight?: object) =>
+  ({ state: { frame, fight }, menu: { choices: [], sections: [] } } as unknown as ReaderApp);
+const page = (frame: Frame, fight?: object) =>
+  renderToStaticMarkup(createElement(FightStage.View, { app: app(frame, fight) }));
+// A region of the page's markup: from the element opening with the mark to the slot's end.
+const region = (html: string, mark: string): string => {
+  const at = html.indexOf(mark);
+  return at < 0 ? '' : html.slice(at, html.indexOf('data-slot=', at + 1) < 0 ? undefined : html.indexOf('data-slot=', at + 1));
+};
+const words = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const css = readFileSync(new URL('../../web/reader/fight.css', import.meta.url), 'utf8');
+let frame: Frame, html: string;
+beforeAll(async () => { frame = await fight(); html = page(frame); }, 20000);
+
+describe('the fight page\'s head, one line (OR-8024)', () => {
+  it('heads the page with the round and the place alone, the round in the words the telling says it in', () => {
+    const combat = frame.combat!, head = words(region(html, '<p class="head-line">').split('</p>')[0]!);
+    expect(combat.head).toEqual(RoundsTold.head(combat.round));
+    expect(head).toBe(`${combat.head!.title} · ${frame.screen.place.name.replace(/'/g, '’')}`);
+    // The telling's rounds in the same words (RoundsTold.heading), every client alike.
+    for (const n of [1, 2, 7]) { expect(RoundsTold.heading(n)).toBe(RoundsTold.head(n).title); }
+    // Nothing else in the header: no company, no reckoning, no control.
+    const header = region(html, 'data-slot="header"');
+    expect(header).not.toMatch(/data-region="(company|standing|reckoning)"|<button/);
+  });
+  it('draws the company in a block of its own under the foes, a face, numbers and a bar each, the acting ticked', () => {
+    const field = region(html, 'class="field');
+    expect(field.indexOf('class="side foes"')).toBeGreaterThan(-1);
+    expect(field.indexOf('data-region="company"')).toBeGreaterThan(field.indexOf('class="side foes"'));
+    for (const a of frame.combat!.allies) {
+      const m = field.slice(field.indexOf(`data-fighter="${a.id}"`, field.indexOf('data-region="company"')));
+      expect(m).toMatch(/^[^>]*>\s*<span class="face/);
+      expect(m.slice(0, 600)).toContain(`${a.hp}/${a.maxHp}`);
+      expect(m.slice(0, 900)).toContain('class="hp"');
+    }
+    // The one acting by a tick at its side, never an underline.
+    const acting = css.slice(css.indexOf('.fight .company .member.acting::after'));
+    expect(acting.slice(0, acting.indexOf('}'))).toContain('width: 3px');
+    expect(css).not.toMatch(/\.member\.acting[^{]*\{[^}]*text-decoration: underline/);
+  });
+  it('tells the reckoning as the telling\'s first line, and on a phone in Fresh until the company acts', () => {
+    const combat = frame.combat!;
+    expect(combat.standing).toBeDefined();
+    const told = region(html, 'class="beat"');
+    expect(told).toMatch(/^class="beat"[^>]*>\s*<p class="began reckoning [^"]*" data-region="reckoning"/);
+    expect(FightStage.unacted(combat)).toBe(true);
+    const fresh = renderToStaticMarkup(createElement(FightStage.Fresh, { app: app(frame) }));
+    expect(fresh).toContain('class="reckoning');
+    // Never hidden on a phone: no rule hides the reckoning or the standing at any width.
+    expect(css).not.toMatch(/(reckoning|standing)\s*\{[^}]*display:\s*none/);
+    // Once the company has acted, the log's alone (its head), Fresh the newest lines.
+    const acted = { ...frame, combat: { ...combat, exchanges: [...combat.exchanges,
+      { ...combat.exchanges.at(-1)!, n: 99, actor: combat.allies[0]!.id, text: 'Ilse strikes.' }] } } as Frame;
+    expect(renderToStaticMarkup(createElement(FightStage.Fresh, { app: app(acted) }))).not.toContain('reckoning');
+  });
+  it('puts the way to the whole fight on the telling\'s own heading, and none in the head', () => {
+    const telling = region(html, 'data-region="telling"');
+    expect(telling).toMatch(new RegExp('class="telling-head"><span class="telling-title">The fight</span>'
+      + '<button[^>]*data-action="fight-log"[^>]*>Whole fight<'));
+    expect(html.match(/data-action="fight-log"/g)).toHaveLength(1);
+    expect(telling.indexOf('class="telling-head"')).toBeLessThan(telling.indexOf('class="beat"'));
+  });
+  it('sets the telling over the rows in the menu column on a wide screen, whose turn on the rows', () => {
+    const wide = css.slice(css.indexOf('  :root .fight.layout-field.fight { --cols: 1;'));
+    const block = wide.slice(0, wide.indexOf('\n}\n'));
+    expect(block).toContain('grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr)');
+    expect(block).toMatch(/\.telling > :is\(\.telling-head, \.beat\) \{ grid-column: 2;/);
+    expect(block).toContain('.telling > .telling-head { grid-row: 3;');
+    expect(block).toContain('.telling > .beat { grid-row: 4;');
+    expect(block).toMatch(/> \.turn \{ grid-column: 2; grid-row: 5;/);
+    expect(block).toMatch(/> \.moves \{ grid-column: 2; grid-row: 6;/);
+    // Whose turn at the foot of its region, on the rows.
+    expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; }');
+  });
+  it('says who acts this round under the head, in the field too', () => {
+    const combat = frame.combat!;
+    expect(combat.layout).toBe('field');
+    expect(combat.order.length).toBeGreaterThan(1);
+    const header = region(html, 'data-slot="header"');
+    expect(header).toMatch(/data-region="order"><span class="order-label">This round<\/span><ol class="order"/);
+    expect((header.match(/<li/g) ?? []).length).toBe(combat.order.length);
+    // Kept its line when the fight is over, so nothing under it moves.
+    // (A fight the page has shown before it ended: one never shown is told by its end alone, FightStage.Told.)
+    const over = page({ ...frame, combat: { ...combat, outcome: 'victory' } } as Frame, { first: false, seen: 0, hp: {} });
+    expect(over).toMatch(/<p class="order-line" data-region="order"><\/p>/);
+  });
+});

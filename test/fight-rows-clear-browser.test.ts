@@ -37,7 +37,7 @@ const seen = (page: Page) => page.evaluate(() => {
   const say = (e: Element) => (e.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 36);
   const menu = [...document.querySelectorAll('.fight [data-slot="menu"] :is(.choice-row, button, .hand-say, .hand-note)')]
     .filter(e => shown(e) && !e.closest('.fighter'));
-  const content = [...document.querySelectorAll('.fight :is(.fighter, .turn .now, .turn .fresh, .beat > *, .status)')].filter(shown);
+  const content = [...document.querySelectorAll('.fight :is(.fighter, .company .member, .turn .now, .turn .fresh, .beat > *, .telling-head, .status)')].filter(shown);
   const hits: string[] = [];
   for (const m of menu) {
     const a = view(m);
