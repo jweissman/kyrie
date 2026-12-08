@@ -1,0 +1,18 @@
+---
+cast: captain (Captain Morrow)
+id: oubliette
+title: The mill at the ford
+description: A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sell-sword, rode all night after forty years of toll-silver, took the mill at midnight and threw you down there with the miller's daughter. At noon he hangs the miller from his own wheel.
+---
+SITUATION yard-seen at yard
+[id yard_seen] [when holds(captain, yard) and not noosed(miller) and not dead(miller)] *Full daylight. The wheel stands still over the ford. A noose hangs from its rim.*
+[id yard_noose] [when noosed(miller)] *Aled Hale stands on the wheel's rim with the noose round his neck.*
+[id yard_after] [when not holds(captain, yard)] *The wheel turns again over the ford.*
+---
+EVENT thrown_out when (yielded(party, captain) or yielded(party, riders)) and holds(captain, yard) and at(party, yard) and not thrown(party)
+*Morrow's men drag you to the gate and pitch you into the ford.*
+CAPTAIN (CONT'D). Come back, and you hang beside him.
+(Retract at(party, yard).) (party to to) (thrown)
+---
+EVENT released when (beaten(party) or paid(party) or slipped(party) or thrown(party)) and contested(?p)
+(Retract contested(?p).)

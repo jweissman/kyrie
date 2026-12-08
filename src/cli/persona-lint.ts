@@ -4,6 +4,7 @@ import { ModuleParser, PersonaBinding, PersonaScript, SceneModules, SceneScript,
   type PersonaHost, type SymbolSource, type VocabularyContext } from 'kyr-lang';
 import { RuntimeCapabilities } from '../campaign/runtime-capabilities';
 import type { Finding } from './kyr-lint';
+import { StockOpenings } from '../world/stock-openings';
 
 // Every script (a .scene, and a person's own file, .persona: OR-7445, OR-7448) bound as `bin/kyrie lint` reads it:
 // its folder's module (the files its manifest names, in order, each script as the Kyr it lowers to, the persona among
@@ -22,9 +23,10 @@ export class PersonaLint {
     const dir = dirname(lowered[0]!.file), mine = new Map(lowered.map(m => [resolve(m.file), m]));
     // The canon first, into the same vocabulary: a module's Kyr may hold a kind of the canon's (gosses-company's
     // voices: Imbar's lamplighter_seal), and would not parse before it.
-    const shared = [...this.shared(context), ...this.canon(dir, context)];
+    const shared = [...this.shared(context), ...this.canon(dir, context), ...this.opening(dir, context)];
     const files = this.sources(dir).flatMap(file => {
-      const kyr = mine.get(resolve(file))?.kyr ?? (SceneModules.is(file) ? undefined : readFileSync(file, 'utf8'));
+      const kyr = mine.get(resolve(file))?.kyr
+        ?? (SceneModules.is(file) ? undefined : this.filled(dir, readFileSync(file, 'utf8')));
       if (kyr === undefined) { return []; }
       const own = mine.get(resolve(file));
       try {
@@ -40,6 +42,24 @@ export class PersonaLint {
         .map(u => ({ level: 'error' as const, check: 'script bind', where: `${this.shown(u.file)}:${u.line}:${u.column}`,
           message: u.message }));
     });
+  }
+  // A stock opening's folder (data/openings/<id>, its opening.json) is a template the world fills: its company, rooms
+  // and binds are what the region gives it (StockOpenings.write: their roles), and its gear's slots ({held},
+  // {held_lying}) are filled empty, as a life with nothing taken from it, its reason ({reason}) the default one.
+  private static opening(dir: string, context: VocabularyContext): SymbolSource[] {
+    const manifest = join(dir, 'opening.json');
+    if (!existsSync(manifest)) { return []; }
+    const m = JSON.parse(readFileSync(manifest, 'utf8')) as { rooms?: { id: string }[];
+      binds?: Record<string, { type: string }> };
+    const given = [['party', 'group'], ...(m.rooms ?? []).map(r => [r.id, 'place']),
+      ...Object.entries(m.binds ?? {}).map(([n, b]) => [n, b.type])];
+    const kyr = `Module given "given" {\n${given.map(([id, type]) => `  Entity ${id}: ${type} "${id}".`).join('\n')}\n}`;
+    return [{ file: manifest, module: ModuleParser.parseWithin(context, kyr) }];
+  }
+  private static filled(dir: string, kyr: string): string {
+    return existsSync(join(dir, 'opening.json'))
+      ? kyr.replace(/^ *\{held\}\n/m, '').replace(/\{held_lying\}/g, 'false')
+        .replace(/\{reason\}/g, StockOpenings.reason(kyr, undefined)) : kyr;
   }
   // The module's files: its manifest's sources, in order, else the folder's Kyr and scripts.
   private static sources(dir: string): string[] {
