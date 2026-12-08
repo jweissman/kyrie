@@ -34,6 +34,7 @@ describe('an author\'s own adventure', () => {
       expect(struck.stdout).toContain('Unknown status nonexistent_condition');
       expect(struck.stdout).toContain('Unknown damage type fyre');
     } finally { rmSync(dir, { recursive: true, force: true }); }
-    // Three lints, each a process of its own: half a minute alone, and four times that among the suite's workers.
+    // Three lints, each a process of its own, of the campaign alone (the repository's lints are the whole lint's:
+    // OR-8096): a few seconds.
   }, 300000);
 });

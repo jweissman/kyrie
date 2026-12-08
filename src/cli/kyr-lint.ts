@@ -164,11 +164,27 @@ export class KyrLint {
     if (LintSource.drawn.has(path)) { await OfficeLint.run(lint, source); }
     return lint.findings;
   }
+  // The campaigns named alone (an author's own, linted as a check before play), or else every campaign and the
+  // repository's own lints beside them (the nightly's `bin/kyrie lint`): the repository's read every module and lower
+  // every scene script of data/, about a minute and growing with the raise (OR-8096), which no one campaign needs.
   static async run(paths: string[]) {
+    const results: Record<string, Finding[]> = paths.length ? {} : this.repository();
+    for (const path of paths.length ? paths : this.campaigns()) {
+      try { results[path] = await this.campaign(path); }
+      catch (e) {
+        results[path] = [{ level: 'error', check: 'load', where: path, message: (e instanceof Error ? e.message : String(e)).slice(0, 800) }];
+      }
+    }
+    return results;
+  }
+  // A name given in two adventures, or one module id two adventures have (AdventureNames): the whole lint's.
+  static names(): Finding[] {
+    return [...AdventureNames.clashes(), ...AdventureNames.twice().map(t => `two adventures of one module id, ${t}`)]
+      .map(message => ({ level: 'error', check: 'names', where: 'data/adventures', message }));
+  }
+  private static repository(): Record<string, Finding[]> {
     const parsed = this.parsed();
-    const results: Record<string, Finding[]> = { vocabulary: this.vocabulary(parsed),
-      names: [...AdventureNames.clashes(), ...AdventureNames.twice().map(t => `two adventures of one module id, ${t}`)]
-      .map(message => ({ level: 'error', check: 'names', where: 'data/adventures', message })),
+    return { vocabulary: this.vocabulary(parsed), names: this.names(),
     sites: SiteKindLint.findings(SiteKindLint.read(this.root)),
     // Compound kinds named where generation draws a creature (OR-158), against the baseline that only shrinks.
     creatures: CompoundKindLint.run(this.root),
@@ -185,13 +201,6 @@ export class KyrLint {
     // Every scene script, at its own line and column (OR-5635): what does not lower or read is an error; a turn past
     // its bounds, a sentence of chained clauses or of two senses, advice (the rules on dialogue are `speech`'s).
     scripts: SceneLint.findings(this.walk(join(this.root, 'data'), f => SceneModules.is(f))) };
-    for (const path of paths.length ? paths : this.campaigns()) {
-      try { results[path] = await this.campaign(path); }
-      catch (e) {
-        results[path] = [{ level: 'error', check: 'load', where: path, message: (e instanceof Error ? e.message : String(e)).slice(0, 800) }];
-      }
-    }
-    return results;
   }
   // Generated worlds, each as drawn from its seed for the assembler's own company, so that the standing scenarios
   // it places (data/situations: the Gathering, the arcology) are linted as they are played, not only the campaigns.
