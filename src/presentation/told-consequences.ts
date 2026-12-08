@@ -1,6 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { ActConsequences, type ActConsequence } from '../campaign/act-consequences';
-import { ObservationText } from 'kyr-lang';
 import { Words } from './words';
 
 // What an act did to the company, told after the act's own words (OR-8131): its typed consequences (ActConsequences,
@@ -15,10 +14,12 @@ export class ToldConsequences {
     if (!left.length) { return undefined; }
     const solo = campaign.readout.partyIds.length === 1, parts: string[] = [];
     for (const [kind, verb] of [['gained', 'now carr'], ['lost', 'no longer carr']] as const) {
-      const by = new Map<string, string[]>();
-      for (const c of left) { if (c.kind === kind) { by.set(c.by, [...by.get(c.by) ?? [], c.name]); } }
-      for (const [who, names] of by) {
-        const subject = solo || who === campaign.playerActor ? 'you' : ObservationText.label(campaign.world, who);
+      const by = new Map<string, { owner: string; names: string[] }>();
+      for (const c of left) {
+        if (c.kind === kind) { by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] }); }
+      }
+      for (const [who, { owner, names }] of by) {
+        const subject = solo || who === campaign.playerActor ? 'you' : owner;
         parts.push(`${subject} ${verb}${subject === 'you' ? 'y' : 'ies'} ${Words.listed(this.counted(names))}`);
       }
     }
