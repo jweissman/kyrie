@@ -21,6 +21,16 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       first return's purse 65 → 72, held 26–250 (poor at the start). The second trip's remainder is OR-7390
     When: M22-beta, World
 
+  Scenario: The purse walk sells what it found below and keeps the kit a life fights in
+    Spec: test/small/expedition-selling.test.ts
+    In: the purse walk's selling and buying
+    Test: sells what was found below, never the kit a life set out with nor the gear it goes down with
+    Status: met (8 Dec, purse2-1214; the buglist's OR-8016, closed there on this spec): the world gate's purse walk had sold a mage's staff and spellbook, a thief's
+      tools and a warrior's mail after the first trip, and bought eight torches where it wanted two, the companion's
+      pack not counted; it sells only what was found below (QuantityExpeditions.sold) and counts every pack of the
+      company (QuantityHoldings.count; the spec's second test: counts a companion's pack as the company's)
+    When: M22-beta, Instruments
+
   @OR-7390 @P1 @requirement
   Scenario: A second expedition into the halls brings home more than it cost, as every calling
     Wanted: A second expedition into the halls brings home more than it cost, as every calling: the world gate's

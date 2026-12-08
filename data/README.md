@@ -106,6 +106,19 @@ unknown finds: the keeper says so, rather than inventing treasure or selling the
 installed local content supplies fresh leads. This rule does not generate new sites itself, rank by distance,
 provide category-search controls, resurvey a moved item, or build a safehouse network.
 
+## A deep site's bands
+
+A deep site's purpose (`generation/deep/<art>.json`: `dwellers`, `incomers`, `elites`, `keeper`) writes each band
+as a `DeepGroup` (src/world/deep/deep-purposes.ts):
+
+- `species`, or `ancestry` and `calling`: what they are (a people's calling defaults to warrior).
+- `count`, `label`, `role`: how many, what they are called, and what they are doing there.
+- `temperament`: `wary`, `territorial` or `savage` (a savage band falls on whoever comes in, without warning).
+- `variations`: what a kind is always made of or descended from, where a party is composed for the room.
+- `parley`: what a band that talks says, and what comes of each answer.
+- `dug`: newcomers who come in to dig at the place carry what they dug out of it (its own finds of their tier),
+  not what such dwellers carry anywhere (DeepCarried); the barrow's gnolls.
+
 ## A conflict
 
 A conflict module gives powers their own aims and the means to pursue them, in the same terms as everything else:

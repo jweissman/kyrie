@@ -1757,6 +1757,7 @@
     "test/small/engine-prebuilt.test.ts": 1675,
     "test/small/every-adventure-placed.test.ts": 227,
     "test/small/expedition-answers.test.ts": 600,
+    "test/small/expedition-selling.test.ts": 471,
     "test/small/expedition-caution.test.ts": 4873,
     "test/small/fact-unwritten.test.ts": 319,
     "test/small/failed-led-round.test.ts": 2277,
