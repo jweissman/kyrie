@@ -20,6 +20,8 @@ describe('the general store at Porthalen', () => {
     const s = await DrawnWorld.start('iscoed', { origin: 'drove',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
     const r = new Runner(s);
+    // Off the market street, its quarter (ways follow topology, OR-8098).
+    said(await r.ask(act('go(region__s1_q_market_path,region__s1_q_market_way)')));
     const store = said(await r.ask(act('go(region__s1_general_door,region__s1_general)')));
     // That food is not bought here, naming no tradesman a town may lack (a drawn town's descriptions, test/named-held).
     expect(store.scene.lines.join(' ')).toContain('Meal and lamp-oil are not sold here.');
@@ -34,7 +36,8 @@ describe('the general store at Porthalen', () => {
     const found = await TalkWay.paged(r, within,
       o => RunnerOffer.act(o).startsWith('buy_item(') && /^Buy a backpack/.test(o.label));
     expect(found?.o.label).toMatch(/^Buy a backpack/);
-    for (const line of ['go(region__s1_general_door,region__s1_green)', 'go(region__s1_inn_door,region__s1_taproom)',
+    for (const line of ['travel:region__s1_q_market_way',
+      'go(region__s1_q_market_path,region__s1_green)', 'go(region__s1_inn_door,region__s1_taproom)',
       'region__s1_traveller_brings', 'recruit(region__s1_traveller)']) { said(await r.ask(act(line))); }
     // Eight small things than the hireling, as from a barrow: counted, they had handed her everything after.
     const world = s.campaign.world, party = s.campaign.playerActor!, wenna = 'region__member_party_1';

@@ -17,8 +17,11 @@ describe('the outskirts of the starting town', () => {
     const j = await debtor();
     await j.play('Tell Tuck', 'To the landing');
     const g = Glanced.of(j.session);
+    // The hill from the landing; the Hall's avenue from the edge of town, its quarter (ways follow topology, OR-8098).
     const ways = g.screen.exits.map(e => e.destination.id);
-    expect(ways).toEqual(expect.arrayContaining(['region__s1_manor_front', 'region__s1_stones_top']));
+    expect(ways).toEqual(expect.arrayContaining(['region__s1_fields', 'region__s1_stones_top']));
+    expect(j.campaign.world.related('connects').some(c => c.args[1] === 'region__s1_fields'
+      && c.args[2] === 'region__s1_manor_front')).toBe(true);
     expect(g.glance.acts.map(a => a.label).join(' | ')).not.toMatch(/Hall|stones|hill/);
     const painted: string[] = [];
     for (const step of ['>s1_manor_front', '>s1_manor_hall', '>s1_manor_loggia', '>s1_stones_top', '>s1_stones_hall',
