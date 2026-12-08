@@ -4,6 +4,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { CombatEvent, Fighter } from '../../src/model';
 import { FightTurn } from '../../src/fight-turn';
 import { QuantityStaging } from './staging';
+import { Content } from '../../src/content';
 
 // The careful company of the five expeditions (OR-1860): what a player who reads the page does with what it says of a
 // danger, by the same reckoning the page shows (DangerSense, the fight's mark), never by what the world holds unseen.
@@ -118,8 +119,14 @@ export class QuantityCaution {
     const member = worst && worst.id.replace(/^(region|origin)__/, '');
     if (!member) { return undefined; }
     const ids = Journey.of(s).choices().map(x => x.command);
-    const cure = ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`));
+    const cure = ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`) && this.heals(id));
     return spells ? cure : cure ?? QuantityStaging.dose(ids, member);
+  }
+  // Whether a spell the page offers to cast mends a hurt (its ability heals): s4's company, the old hand among it, had
+  // cast her protection from fire on herself as if it were a cure.
+  static heals(id: string): boolean {
+    const ability = /^field_spell\((?:party,)?[^,]+,([^,]+),/.exec(id)?.[1];
+    return !!ability && !!Content.ability(ability)?.effects?.some(e => e.kind === 'heal');
   }
   // Tended until no one is below three fifths, or there is nothing more to tend with: whether it is mended.
   static async mend(s: PlaySession, act: (id?: string) => Promise<unknown>): Promise<boolean> {
