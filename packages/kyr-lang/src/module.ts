@@ -196,7 +196,8 @@ export interface Module {
   relations: Signature[]; measures: Signature[]; queries: Query[]; initial: Change[];
   verbs?: VerbDeclaration[];
   goal: Predicate; actions: Operator[]; budget: NumberValue;
-  // Its rules settle within a watch (Rules settle): marked on each as it is made one module (ModuleMade).
+  // Its rules settle within a watch (Rules settle): marked on each as it is made one module (ModuleMade), and on
+  // every rule of a module of several files where any of them says it (ModuleBundle.joined; OR-8052).
   settles?: boolean;
   // The land of each region with one, by the region's id: what its map is drawn from.
   charts?: Record<string, LandChart>;

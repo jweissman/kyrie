@@ -40,8 +40,9 @@ export class Tiny {
   // The module's body (or a whole `Module t "…" { … }`), the company's members, and any other rules it reads; and the
   // land of its place `region` where it has one drawn by hand, its open country as places t0, t1… (see LandModel).
   // horizon: the packages of the shared rules it is proved among, beyond the kernel (rules: the whole set, by default);
-  // base: the source of the rules, where a spec lays its own over them.
-  static async start(kyr: string, options: { party?: CreatureGenerationContext[]; rules?: string[];
+  // base: the source of the rules, where a spec lays its own over them. Given several texts, they are one module's
+  // files, in the order its manifest names them.
+  static async start(kyr: string | readonly string[], options: { party?: CreatureGenerationContext[]; rules?: string[];
     horizon?: string[]; seed?: string; chart?: LandChart; calendar?: CalendarStart; canon?: string[]; own?: boolean;
     night?: 'none'; currency?: string; earned?: boolean; base?: BundleSource } = {}): Promise<Tiny> {
     if (options.horizon && options.rules) { throw new Error('A tiny world takes a horizon or its rules, not both'); }
@@ -52,8 +53,8 @@ export class Tiny {
     tiny.horizon = horizon;
     return tiny;
   }
-  private static async started(kyr: string, options: Parameters<typeof SingleModule.source>[1] & { seed?: string;
-    earned?: boolean }): Promise<Tiny> {
+  private static async started(kyr: string | readonly string[],
+    options: Parameters<typeof SingleModule.source>[1] & { seed?: string; earned?: boolean }): Promise<Tiny> {
     // What its start alone cost (CostScope), never what other work in the process did meanwhile.
     KyrOracle.ready();
     const { value: session, costs } = await CostScope.of(() => {
@@ -65,7 +66,7 @@ export class Tiny {
     const tiny = new Tiny(Journey.of(session, true));
     tiny.costs = costs;
     // Beside the reference interpreter, where KYR_ORACLE asks (OR-2561).
-    tiny.oracle = KyrOracle.begin(kyr, tiny.world);
+    tiny.oracle = KyrOracle.begin(typeof kyr === 'string' ? kyr : kyr.join('\n'), tiny.world);
     return tiny;
   }
   // What it does, a read beyond its horizon said as one (see Horizon).

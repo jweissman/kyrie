@@ -55,7 +55,7 @@ export class ModuleMade {
     if (expanded.observations.length) { (module.observations ??= []).push(...expanded.observations); }
     Spatial.addEscorts(module); Spatial.addSearches(module); Endings.rank(module, fields);
     Superseded.lower(module, false); Bringing.lower(module); RecordPhases.lower(module);
-    if (module.settles) { module.rules = module.rules?.map(r => ({ ...r, settles: true })); delete module.settles; }
+    if (module.settles) { module.rules = module.rules?.map(r => ({ ...r, settles: true })); }
     const calls = new Map<Call, { field: string; start: number; spans: CallSpans }>();
     fields.forEach((f, i) => f.callSpans?.forEach(spans =>
       calls.set(spans.call, { field: f.field, start: starts[i]!, spans })));

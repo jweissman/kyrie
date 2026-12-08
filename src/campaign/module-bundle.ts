@@ -3,7 +3,7 @@ import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
 import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
   type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
-  Routes, Caches } from 'kyr-lang';
+  Routes, Caches, type WorldRule } from 'kyr-lang';
 import { LocalKinds } from '../canon/local-catalog';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
@@ -261,11 +261,18 @@ export class ModuleBundle {
       queries: modules.flatMap(m => m.queries), initial: modules.flatMap(m => m.initial),
       ...modules.some(m => m.verbs) ? { verbs: modules.flatMap(m => m.verbs ?? []) } : {},
       actions: modules.flatMap(m => m.actions), people: modules.flatMap(m => m.people ?? []),
-      pursuits: modules.flatMap(m => m.pursuits ?? []), rules: Bringing.once(modules.flatMap(m => m.rules ?? [])),
+      pursuits: modules.flatMap(m => m.pursuits ?? []),
+      rules: this.settled(modules, Bringing.once(modules.flatMap(m => m.rules ?? []))),
       observations: modules.flatMap(m => m.observations ?? []), objectives: modules.flatMap(m => m.objectives ?? []),
       ...modules.some(m => m.semantic) ? { semantic: modules.flatMap(m => m.semantic ?? []) } : {},
       ...modules.some(m => m.stagings) ? { stagings: modules.flatMap(m => m.stagings ?? []) } : {},
       ...LocalKinds.merge(...modules.map(m => m.catalog)) }, !part);
+  }
+  // `Rules settle.` is the module's, whichever of its files says it: every rule of every file settles (OR-8052). Read
+  // as one file's alone, the rules of a script lowered beside its companion Kyr could never settle (a script cannot
+  // say it), and splitting a module across files would decide which of its rules come to rest.
+  private static settled(modules: readonly Module[], rules: WorldRule[]): WorldRule[] {
+    return modules.some(m => m.settles) ? rules.map(r => r.settles ? r : { ...r, settles: true }) : rules;
   }
   // A relation declared alike in two files is one relation: what an Ending declares for itself in each file it is in
   // (concluded) was declared twice, and a module with endings in two files would not load (the review's A16).
