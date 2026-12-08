@@ -71,13 +71,15 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       ModuleNamespace threads the binding result into the installed definition instead of mapping people's act lists by
       name. The second consumer of OR-7968's identity, after the receipt (OR-7634) | the identity builder
       (identity-1214), 9 December
-    Status: open (9 Dec, rows-id-1215; test/small/rows-carry-the-act): its rows done: every row the frame offers
-      carries the act it performs by its bound identity (Choice.act, Act.act, from the row's act as ChoiceGrouping reads it), and what a
+    Status: closed (9 Dec, rows-id-1215; test/small/rows-carry-the-act): every row the frame offers carries the act
+      it performs by its bound identity (Choice.act, Act.act, from the row's act as ChoiceGrouping reads it), and what a
       talk is led for carries it too (Promoted.forAct, Offered.forAct); FourAsks finds the word within the talk by that
       identity (by its command only for an act the engine makes, which has none) and PlaySession.says knows a word said
       by the act it performs, not by its command resolved again: one press asks it, the talk's receipt and then the
-      question's ({t, father}). The kyr-oracle 0 differ (1,170 tiny worlds, 496 agree); quality decision, main then the
-      branch twice: 27/24 and 24/29 ms, decision95 73/87 and 61/69, turn 103/103 and 94/110 (the machine's noise). Left:
-      ModuleNamespace still maps people's act lists by name as it installs (the binding result not yet threaded): what
-      keeps it open, or a row of its own split from it
+      question's ({t, father}). ModuleNamespace installs an actor's, an extension's and a topic's question's acts by
+      the acts' identities: the name a list writes binds to its act (its own as its module made it, before the shared
+      rules'), and what the installation stores it by is that act's (a person's own wait is t__own_wait, {t, wait};
+      the shared wait_hour the world's). The kyr-oracle 0 differ (1,170 tiny worlds, 496 agree); quality decision,
+      main then the branch twice: 27/24 and 24/29 ms, decision95 73/87 and 61/69, turn 103/103 and 94/110 (the
+      machine's noise)
     When: M22-beta, Instruments

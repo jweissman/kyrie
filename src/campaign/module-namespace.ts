@@ -1,5 +1,5 @@
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
-  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename, type ActionIdentity,
+  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename, type ActionIdentity, ActionIdentities,
   WorldReceipts } from 'kyr-lang';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
@@ -62,6 +62,27 @@ export class ModuleNamespace {
     this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k, rules.kinds.includes(k) ? k : scope + k]));
     for (const id of this.renamed()) { this.entities[id] = scope + id; }
     this.names = { entities: this.entities, functions: this.functions, kinds: this.kinds };
+    this.acts = this.installedActs();
+  }
+  // Each act a list names (an actor's, an extension's, a topic's question), as installed, by the act's identity
+  // (OR-8079): the name the list writes binds to the act (its own, as its module made it, before the shared rules'),
+  // and what the installation stores it by is that act's, never the name prefixed by rule.
+  private readonly acts: { named: Map<string, ActionIdentity>; stored: Map<string, string> };
+  private installedActs(): { named: Map<string, ActionIdentity>; stored: Map<string, string> } {
+    const named = new Map<string, ActionIdentity>(), stored = new Map<string, string>();
+    const schemas = this.instance.campaign?.schemas ?? [];
+    for (const shared of [true, false]) {
+      for (const s of schemas.filter(x => this.rules.actions.some(a => a.id === x.id) === shared)) {
+        const identity = this.identity(s, shared);
+        named.set(s.id, identity); if (!shared) { named.set(identity.declaration, identity); }
+        stored.set(ActionIdentities.key(identity), shared ? s.id : `${this.bindings.id}__${s.id}`);
+      }
+    }
+    return { named, stored };
+  }
+  private act(name: string): string {
+    const identity = this.acts.named.get(name);
+    return (identity && this.acts.stored.get(ActionIdentities.key(identity))) ?? `${this.bindings.id}__${name}`;
   }
   // Every name as the installation names it: the act, rule or observation named into it is its original's copy, its
   // check the original's lookups so renamed (CheckedActions.derived, OR-5410).
@@ -134,7 +155,7 @@ export class ModuleNamespace {
         when: this.predicate(t.when, bound) })) } : {}),
       ...(action.seen ? { seen: this.text(action.seen, bound) } : {}),
       ...(action.speaker ? { speaker: this.entities[action.speaker] } : {}),
-      ...(action.answers ? { answers: `${this.bindings.id}__${action.answers}` } : {}),
+      ...(action.answers ? { answers: this.act(action.answers) } : {}),
       ...(action.searchPlace ? { searchPlace: this.entities[action.searchPlace] } : {}),
       ...(action.movement ? { movement: Spatial.scope(action.movement, id => this.entities[id] ?? id) } : {}),
       ...(parameters ? { parameters } : {}), requires: this.predicate(action.requires, bound),
@@ -190,7 +211,7 @@ export class ModuleNamespace {
     const original = this.instance.module, definition = this.instance.campaign!;
     const actors = definition.actors.map(a => ({ ...structuredClone(a), id: this.entities[a.id]!,
       members: a.members.map(id => `${this.bindings.id}__${id}`),
-      actions: a.actions.map(id => this.rules.actions.some(a => a.id === id) ? id : `${this.bindings.id}__${id}`),
+      actions: a.actions.map(id => this.act(id)),
       goals: a.goals.map(g => ({ ...g, when: this.predicate(g.when), target: this.predicate(g.target),
         ...(g.urgent ? { urgent: { ...g.urgent, when: this.predicate(g.urgent.when) } } : {}) })) }));
     const module: Module = { ...original, id: this.bindings.id, ...this.catalog(original.catalog),
@@ -216,7 +237,7 @@ export class ModuleNamespace {
     // Its references to acts were bound as it was loaded (ActionBinding); installed, its acts carry their identities.
     delete module.bound;
     const extensions = definition.extensions?.map(e => ({ ...e, actor: this.entities[e.actor]!,
-      actions: e.actions.map(id => this.rules.actions.some(a => a.id === id) ? id : `${this.bindings.id}__${id}`),
+      actions: e.actions.map(id => this.act(id)),
       goals: e.goals.map(g => ({ ...g, id: `${this.bindings.id}.${g.id}`, when: this.predicate(g.when),
         target: this.predicate(g.target) })) }));
     const campaign: CampaignDefinition = { schemas: module.actions, actors, ...(extensions ? { extensions } : {}),

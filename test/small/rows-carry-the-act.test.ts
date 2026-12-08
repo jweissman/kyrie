@@ -59,4 +59,21 @@ describe('a row carries the act it performs (OR-8079)', () => {
     // Two receipts at one press: the talk opened, then the question asked in it, by its act.
     expect(t.session.receipts.slice(-2).map(r => r.act?.declaration)).toEqual(['talk_to', 'father']);
   });
+  // As it is installed, a person's acts are the acts their list names, by those acts' identities (OR-8079): their own
+  // wait, stored apart from the shared rules' (own_wait: ModuleShadow), is theirs; the shared rules' are the world's.
+  it('gives a person, installed, the acts their list names, each by its identity', async () => {
+    const yard = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Company party "You" of 1 at yard.
+  Person carter "Ama" at yard { Role "a carter". Peaceable. Uses wait, haul, wait_hour. }
+  Action haul(actor: group) "Haul the sacks" { Requires able(actor). Time 1. }
+  Action wait(actor: group) "Wait by the cart" { Requires able(actor). Time 1. }
+  Goal false.`;
+    const t = await Tiny.start(yard, { horizon: [] });
+    const carter = t.campaign.actors.find(a => a.id === 't__carter')!;
+    const ops = new Map(t.campaign.module.actions.map(a => [a.id, a.identity]));
+    expect(carter.actions.map(id => [id, ops.get(id)])).toEqual([
+      ['t__own_wait', { installation: 't', declaration: 'wait' }], ['t__haul', { installation: 't', declaration: 'haul' }],
+      ['wait_hour', { installation: 'world_core', declaration: 'wait_hour' }]]);
+  });
 });
