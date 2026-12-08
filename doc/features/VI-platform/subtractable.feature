@@ -33,12 +33,16 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
 
   @OR-8083 @P2 @requirement
   Scenario: A frame without the map plans no itinerary for its leads either
-    Wanted: Where no map is earned, a frame plans no itinerary for its leads: Itineraries.framed still plans every
-      lead the company knows (Itineraries.destinations) for the menu, though the four promote few of them and no row
-      draws the rest. A lead is planned only for a row the four promote, or lazily when one is chosen | split from
-      OR-7965 (map-1214, 8 December), the lead
-    Status: open (8 Dec)
-    How: the frame lays the leads unplanned (their ids and names) and plans the few the four promote; a lead chosen
-      is planned as it is set out on (Travel.go plans for itself). Acceptance: a spec that counts the plans a frame
-      without the map lays (Itineraries.plan), no more than the four promote, the scene's rows the same
+    Spec: test/small/charted-on-demand.test.ts
+    In: the map's journeys, planned on demand
+    Test: plan no lead across the hex in a frame without the map, only those within it (OR-8083)
+    Status: closed (8 Dec, leads-1214): without the map, Itineraries.framed lays a lead whose way leaves the hex as
+      the aim's is laid (layAimed: known to be had, its legs not laid, crosses), and plans only the leads within the
+      hex, which the menu offers (MenuModel.destinations); a lead across the hex is planned by Travel.go when it is
+      set out on. The spec counts the plans a frame lays (the lead within the hex and the town beside it, none for
+      the barrow across it), the scene's rows the same, and the barrow still come to by travel:. The frame's
+      charting over twenty gold-led frames (kin): kite 134 to 71-116 ms, a1 138 to 60-65 ms; the warrior walk's
+      median turn and decision unmoved (165/41 ms on 9f2010055, 161/42 ms here, this machine under load), as the
+      runner it replays asks no frame
+    Sources: split from OR-7965 (map-1214, 8 December), the lead
     When: M22-beta, Instruments

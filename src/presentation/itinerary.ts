@@ -245,8 +245,13 @@ export class Itineraries {
     const { at, inside } = this.standing(campaign);
     if (!campaign.running || inside) { return { mapped: [] }; }
     // Undrawn, the scene's journeys are all of them already (see showing).
-    const all = this.drawn(screen.region) ? this.lists(campaign, { at, names, leads: this.destinations(campaign),
-      region: screen.region, ...whole ? {} : { roads: [] } })
+    // Without the map, a lead whose way leaves the hex is known only to be had, its legs not laid, as the aim's is (see
+    // aimed): no row draws it, and Travel.go plans it for itself if it is set out on (OR-8083). Those within the hex,
+    // which the menu offers, are planned.
+    const leads = whole ? this.destinations(campaign) : this.destinations(campaign, { lay: this.layAimed.bind(this,
+      campaign, at) });
+    const all = this.drawn(screen.region) ? this.lists(campaign, { at, names, leads, region: screen.region,
+      ...whole ? {} : { roads: [] } })
       : { destinations: screen.destinations ?? [], roads: screen.roads ?? [] };
     if (!whole) { return { ...all, mapped: [] }; }
     const listed = new Set([...all.destinations, ...all.roads, ...screen.around ?? []].map(d => d.id));
