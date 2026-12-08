@@ -380,3 +380,43 @@ Feature: Openings
       cold round, 8 December (cold/results/2026-12-08-wanderer-1)
     Status: open (8 Dec)
     When: M22-beta, Game
+
+  Scenario: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+
+  Scenario: comes to a talk, a recruitment and a fight within eight acts, in that order
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: comes to a talk, a recruitment and a fight within eight acts, in that order
+
+  Scenario: throws the company's gear in a heap in the cellar, to be taken back there in one act
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: throws the company's gear in a heap in the cellar, to be taken back there in one act
+
+  Scenario: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
+
+  Scenario: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
+
+  Scenario: reads the yard grave before it with the knots untied
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: reads the yard grave before it with the knots untied
+
+  Scenario: tells the yard won without Aled where the life left him bound
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: tells the yard won without Aled where the life left him bound
+
+  Scenario: comes home with Wenna to the loft, by what the trip met, and looks to the level below
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: comes home with Wenna to the loft, by what the trip met, and looks to the level below

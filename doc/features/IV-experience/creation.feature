@@ -519,3 +519,39 @@ Feature: Character creation
       owner, 6 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  Scenario: are executable, as the catalog generates them
+    Spec: test/features/character/lineage-gifts.pin.test.ts
+    In: Character › Lineage gifts that do what they say
+    Test: are executable, as the catalog generates them
+
+  Scenario: is said plainly where its modifiers are told
+    Spec: test/features/character/lineage-gifts.pin.test.ts
+    In: Character › Lineage gifts that do what they say
+    Test: is said plainly where its modifiers are told
+
+  Scenario: hints the emblems as the calling's instrument, on the folio, every calling offered by its picture, all at once
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: hints the emblems as the calling's instrument, on the folio, every calling offered by its picture, all at
+      once
+
+  Scenario: turns the shorter way round
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: turns the shorter way round
+
+  Scenario: notes the calling attended to, from the encyclopedia, and keeps the last where none is found
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: notes the calling attended to, from the encyclopedia, and keeps the last where none is found
+
+  Scenario: goes from one sign drawn up to another drawn back and in again, the one it goes to always nearer its place
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: goes from one sign drawn up to another drawn back and in again, the one it goes to always nearer its place
+
+  Scenario: lays each depth of the sky as a strip drawn once, drawn again only past its margin
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: lays each depth of the sky as a strip drawn once, drawn again only past its margin

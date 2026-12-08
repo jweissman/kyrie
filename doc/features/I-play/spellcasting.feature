@@ -214,3 +214,23 @@ Feature: Spellcasting
     Status: open (7 Dec, register-1207)
     How: measured by the soak table: the mage's and the mystic's longest lives rise
     When: M22-beta, Game
+
+  Scenario: four lightning spells are executable, each with its chain
+    Spec: test/features/conflict/the-storm-leaps.pin.test.ts
+    In: Conflict › The storm leaps
+    Test: four lightning spells are executable, each with its chain
+
+  Scenario: a stormcaller knows Static Shock and an evoker Shock Pulse from the first
+    Spec: test/features/conflict/the-storm-leaps.pin.test.ts
+    In: Conflict › The storm leaps
+    Test: a stormcaller knows Static Shock and an evoker Shock Pulse from the first
+
+  Scenario: the foretellings, Divine Power and Chant are executable; focus keeps all it does but the slots
+    Spec: test/features/character/a-diviners-cantrip.pin.test.ts
+    In: Character › A diviner's cantrip
+    Test: the foretellings, Divine Power and Chant are executable; focus keeps all it does but the slots
+
+  Scenario: a mage is not offered Focused Casting, which would do nothing
+    Spec: test/features/character/a-diviners-cantrip.pin.test.ts
+    In: Character › A diviner's cantrip
+    Test: a mage is not offered Focused Casting, which would do nothing

@@ -442,3 +442,18 @@ Feature: The title and Play
       the owner, 6 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  Scenario: lets the fire's heart wander slowly along the foot of the dark, the sparks born about it
+    Spec: test/features/interface/embers-varied.pin.test.ts
+    In: Interface › The embers varied
+    Test: lets the fire's heart wander slowly along the foot of the dark, the sparks born about it
+
+  Scenario: sends a few sparks up together now and then, from one place, coming up out of the dark
+    Spec: test/features/interface/embers-varied.pin.test.ts
+    In: Interface › The embers varied
+    Test: sends a few sparks up together now and then, from one place, coming up out of the dark
+
+  Scenario: is the same field from the same seed
+    Spec: test/features/interface/embers-varied.pin.test.ts
+    In: Interface › The embers varied
+    Test: is the same field from the same seed

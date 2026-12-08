@@ -41,3 +41,8 @@ Feature: Days, hours and waiting
       November)
     Status: open (20 Nov)
     When: M22 boredom
+
+  Scenario: pages the hour the book closes in, as a wait told hour by hour pages it
+    Spec: test/small/quiet-wait.test.ts
+    In: a wait told only as it ends
+    Test: pages the hour the book closes in, as a wait told hour by hour pages it

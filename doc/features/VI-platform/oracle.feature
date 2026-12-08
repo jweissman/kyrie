@@ -26,3 +26,19 @@ Feature: The oracle: what is seen, for a developer
     In: Interface › The crystal ball
     Test: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in
       the page's host and the terminal
+
+  Scenario: Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page before, never one unseen
+    Spec: test/features/interface/crystal-ball-back.pin.test.ts
+    In: Interface › The crystal ball
+    Test: Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page
+      before, never one unseen
+
+  Scenario: from the game's page, the ball goes back to the game's page
+    Spec: test/features/interface/crystal-ball-back.pin.test.ts
+    In: Interface › The crystal ball
+    Test: from the game's page, the ball goes back to the game's page
+
+  Scenario: in the browser, the ball keeps where it was opened from and its Back goes there
+    Spec: test/features/interface/crystal-ball-back.pin.test.ts
+    In: Interface › The crystal ball
+    Test: in the browser, the ball keeps where it was opened from and its Back goes there

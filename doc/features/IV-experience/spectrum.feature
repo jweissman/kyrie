@@ -789,3 +789,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
     In: Interface › The Spectrum draws its own map
     Test: draws the wild country raised as the map, its journeys rows and the map put away
+
+  Scenario: heads the fight with the engine's head, its sword a cell of the machine's graphics, and no red (OR-7457)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: heads the fight with the engine's head, its sword a cell of the machine's graphics, and no red (OR-7457)

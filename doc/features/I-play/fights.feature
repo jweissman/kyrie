@@ -568,3 +568,13 @@ Feature: Fights that cost
       needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md)
     Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-combat.md); its direction-level choices are the owner's
     When: M22-beta, Game
+
+  Scenario: Globe of Invulnerability and Aegis of Faith are executable
+    Spec: test/features/conflict/out-of-reach.pin.test.ts
+    In: Conflict › Out of reach
+    Test: Globe of Invulnerability and Aegis of Faith are executable
+
+  Scenario: the warded is no one a foe can aim at, nor caught with the rest; it can still aim at itself
+    Spec: test/features/conflict/out-of-reach.pin.test.ts
+    In: Conflict › Out of reach
+    Test: the warded is no one a foe can aim at, nor caught with the rest; it can still aim at itself

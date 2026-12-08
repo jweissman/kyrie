@@ -187,3 +187,8 @@ Feature: Jobs, debts and payoffs
     Wanted: meets the first return by name and deed, and sends the company down again to a new problem, with ${choice
       === 'hand' ? 'the Company's hand' : 'the blessing'}
     Toward: test/features/world/the-second-expedition.pin.test.ts (World › The second expedition: it.todo)
+
+  Scenario: every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one
+    Spec: test/features/world/the-tally-board.pin.test.ts
+    In: World › The tally-board
+    Test: every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one

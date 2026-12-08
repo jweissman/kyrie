@@ -826,3 +826,30 @@ Feature: Rows, lenses and the frame
       encyclopedia's embeds | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  Scenario: keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and without
+    Spec: test/features/interface/attention-lifecycle.pin.test.ts
+    In: Interface › The lifecycle of attention and commitment
+    Test: keeps the direction's rules over random sequences of events, rapid and interrupted, with an instrument and
+      without
+
+  Scenario: goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing else returns it
+    Spec: test/features/interface/attention-lifecycle.pin.test.ts
+    In: Interface › The lifecycle of attention and commitment
+    Test: goes overview, attention, transition, focused inspection, sustained focus and deliberate return, and nothing
+      else returns it
+
+  Scenario: changes its mind mid-drift: the late arrival of the first focus is not the second's
+    Spec: test/features/interface/attention-lifecycle.pin.test.ts
+    In: Interface › The lifecycle of attention and commitment
+    Test: changes its mind mid-drift: the late arrival of the first focus is not the second's
+
+  Scenario: takes one commitment at a time, holds its consequence through a narration, and lets the player move on
+    Spec: test/features/interface/attention-lifecycle.pin.test.ts
+    In: Interface › The lifecycle of attention and commitment
+    Test: takes one commitment at a time, holds its consequence through a narration, and lets the player move on
+
+  Scenario: catches a page that undoes its own focus (the sky's old return after three seconds over no row)
+    Spec: test/features/interface/attention-lifecycle.pin.test.ts
+    In: Interface › The lifecycle of attention and commitment
+    Test: catches a page that undoes its own focus (the sky's old return after three seconds over no row)

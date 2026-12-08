@@ -85,3 +85,13 @@ Feature: Lodging and rest
     How: GoldFollower from the release, as the contested opening's led walk; the home's buy made an aim once the
       company has been below and holds its price
     When: M22-beta, Game
+
+  Scenario: is told alike at every width: the hasp that takes the company's own lock at 390 as at 1280
+    Spec: test/features/world/the-loft-kept.pin.test.ts
+    In: World › The loft kept
+    Test: is told alike at every width: the hasp that takes the company's own lock at 390 as at 1280
+
+  Scenario: tells an act alike at every width: the third sentence at 390 as at 1280
+    Spec: test/features/world/the-loft-kept.pin.test.ts
+    In: World › The loft kept
+    Test: tells an act alike at every width: the third sentence at 390 as at 1280

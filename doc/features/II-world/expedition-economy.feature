@@ -115,3 +115,33 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: open (7 Dec, register-1207)
     How: a design note mapping it to the engine first, then stages; held for the next sprint
     When: M23, Game
+
+  Scenario: holds the debt and half again on each of the page's seeds, and less than half the second level
+    Spec: test/features/world/the-first-level-pays.pin.test.ts
+    In: World › The first level pays
+    Test: holds the debt and half again on each of the page's seeds, and less than half the second level
+
+  Scenario: sets a commoner out with nothing at level 0 or 1
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: sets a commoner out with nothing at level 0 or 1
+
+  Scenario: charts a hero five coin, and keeps today's start the origin's until the hero's own comes (OR-7518)
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: charts a hero five coin, and keeps today's start the origin's until the hero's own comes (OR-7518)
+
+  Scenario: sets an aristocrat out with ten thousand
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: sets an aristocrat out with ten thousand
+
+  Scenario: counts no purse for a prince: the world holds more than anything costs, said as uncounted
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: counts no purse for a prince: the world holds more than anything costs, said as uncounted
+
+  Scenario: rises by level as the Dungeon Master's Guide's starting wealth does
+    Spec: test/features/world/the-purse-by-standing.pin.test.ts
+    In: World › The purse by standing
+    Test: rises by level as the Dungeon Master's Guide's starting wealth does
