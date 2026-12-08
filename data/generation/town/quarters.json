@@ -84,7 +84,8 @@
         "ground",
         "pit",
         "pit_water",
-        "marl_lip"
+        "marl_lip",
+        "manor_front"
       ]
     }
   }

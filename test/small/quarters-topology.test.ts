@@ -7,8 +7,7 @@ import type { Region } from '../../src/world/region-writer';
 // off the green. A town of the table's least places, written as its writers write them: the shops off the green by
 // their doors (no open place of their own, so the market street is made for them), the waterside and the home fields
 // by paths, the boat-sheds and the drill-yard by their own ways; and, in a part of its own (the company's), the
-// corn-store under it, the churchyard, and the Hall's forecourt by its avenue (which stays the green's: OR-8151).
-// Read as lines, no world.
+// corn-store under it, the churchyard, and the Hall's forecourt by its avenue. Read as lines, no world.
 const t = 's1', town = { id: t, name: 'Lowmouth' } as unknown as Region['settlements'][number];
 const region = { settlements: [town] } as unknown as Region;
 const body = [
@@ -53,11 +52,10 @@ describe('a town\'s ways follow its quarters', () => {
     expect(laid).toContain(`  Place ${t}_q_market_way "the market street" is room within ${t}.`);
     expect(laid.some(l => l.includes(`heartOf(${t}_q_market, ${t}_q_market_way)`))).toBe(true);
   });
-  it('does so for the company\'s part too: the corn-store off the market street, the Hall\'s avenue on the green', () => {
+  it('does so for the company\'s part too: the corn-store off the market street, the Hall off the fields', () => {
     const ways = sides(RegionQuarters.repointed(region, body, company));
     expect(ways[`${t}_u_store_door`]).toEqual([`${t}_q_market_way`, `${t}_u_store`]);
-    // The Hall's avenue stays on the green until a way about a town takes a short walk's minutes (OR-8151).
-    expect(ways[`${t}_manor_avenue`]).toEqual([`${t}_green`, `${t}_manor_front`]);
+    expect(ways[`${t}_manor_avenue`]).toEqual([`${t}_fields`, `${t}_manor_front`]);
     // The churchyard is the green's, named whole, whatever its last word (a yard is the waterside's).
     expect(ways[`${t}_u_yard_gate`]).toEqual([`${t}_green`, `${t}_u_yard`]);
   });
