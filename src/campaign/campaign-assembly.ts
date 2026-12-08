@@ -6,6 +6,7 @@ import { EngineDeclarations } from './engine-declarations';
 import type { Assembly } from './load-cache';
 import { ModuleBundle, type BundleRequest, type CampaignManifest } from './module-bundle';
 import { CountryCache } from './country-cache';
+import { Costs } from '../costs';
 import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
 import { PendingPlacements } from './pending-placements';
@@ -40,7 +41,8 @@ export class CampaignAssembly {
     const countries = at.countries, key = countries && CountryCache.key(manifest, modules,
       { seed, lazy: at.lazy, installation: Installed.current().id });
     const holding = { lazy: at.lazy, manifest, modules, source, path };
-    const kept = key ? await countries!.take(key, c => this.hold(c, holding)) : undefined;
+    const kept = key ? await Costs.timed('country', () => countries!.take(key, c => this.hold(c, holding)))
+      : undefined;
     const made = CountryCache.boundary(modules);
     let campaign = kept?.campaign; const held = kept?.held ?? new Set<string>();
     let last = modules.findLastIndex(r => !held.has(r.id));
@@ -49,7 +51,8 @@ export class CampaignAssembly {
       if (key && i === made && !kept) { countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
       if (campaign) {
-        await campaign.install({ ...request, ...party ? { chosen: party } : {} }, source, false, i === last);
+        await Costs.timed('company', () => campaign!.install({ ...request, ...party ? { chosen: party } : {} }, source,
+          false, i === last));
         continue;
       }
       campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last });
@@ -63,9 +66,10 @@ export class CampaignAssembly {
     }
     // Settled when the last is in: everyone's facts projected once (as the last is taken in, before its rules settle;
     // here again only what settling changed), and the joined whole checked. Then begun: its rules fired once, before
-    // anyone acts (begin), and what they changed projected.
-    campaign!.refreshProjection(); ModuleInstallations.check(campaign!.module, campaign!.world);
-    this.begin(campaign!); campaign!.refreshProjection();
+    // anyone acts (begin), and what they changed projected (timed with the settling).
+    Costs.time('settle', () => campaign!.refreshProjection());
+    Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
+    Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
     CanonInstall.named(campaign!, manifest); return campaign!;
   }
   // A game begun, its rules fired once before anyone acts, as a watch fires them: a module begins in the world its
