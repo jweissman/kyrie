@@ -95,7 +95,11 @@ describe('a companion steps in front of a frail one', () => {
     const meant = { ghoul: { actor: 'ghoul', ability: 'melee', target: 'warrior' } };
     const cover = (statuses: Fighter['statuses']) => {
       const hurt = { ...warrior!, hp: 3 }, ghoul = Q.content.creature('ghoul', 'ghoul', 'goblins', 1);
-      const state = { ...Q.battle([{ ...mage!, statuses }, hurt, second, ghoul]).state, intents: meant };
+      // The guard set on the state read, not fought into: a guard ends as its guard's turn begins, and with initiative
+      // rolled once a fight the warrior's may come first.
+      const fought = Q.battle([mage!, hurt, second, ghoul]).state;
+      const state = { ...fought, intents: meant,
+        combatants: fought.combatants.map(f => f.id === mage!.id ? { ...f, statuses } : f) };
       return Quarry.cover(state, second, hurt);
     };
     expect(cover([])).toBeGreaterThan(0);

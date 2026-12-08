@@ -44,7 +44,9 @@ describe('the SRD scroll of Protection from Evil', () => {
       { creatureId: 'hero', team: 'fighters' },
       { creatureId: 'ally', team: 'fighters' },
       { creatureId: 'foe', team: 'goblins' }
-    ], { seed: 'protection-scroll' });
+    // A seed where the hero comes to a turn (on 'protection-scroll', with initiative rolled once a fight, the fight
+    // was over before it did).
+    ], { seed: 'protection-scroll-1' });
     while (!battle.state.outcome && battle.state.actor !== 'hero') { battle.step(battle.chosen()); }
 
     expect(battle.legalCommands()).toContainEqual({

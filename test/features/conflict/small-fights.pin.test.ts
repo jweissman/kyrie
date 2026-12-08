@@ -40,6 +40,9 @@ describe('Conflict › Small fights said truly and settled quickly', () => {
       const b = new Battle({ id: 'rats', combatants: [odile!, ...rats(5)], abilities: Content.abilities }, `said${i}`);
       while (b.state.actor !== 'w' && !b.state.outcome) { b.step(b.chosen()); }
       if ((b.state.order ?? []).filter(id => id !== 'w').length < 2) { continue; }
+      // Read where the bites before her turn left her whole: bitten to half (seed 0, once initiative came to be rolled
+      // once a fight and the rats to act first), three rats' bites could truly bring her down, and are said so.
+      if (b.state.combatants.find(f => f.id === 'w')!.hp < 10) { continue; }
       read++;
       const said = FoeIntents.lines(b).join(' ');
       expect({ i, said: /scurry at .+ together, teeth first\./.test(said) && !/could bring/.test(said) })

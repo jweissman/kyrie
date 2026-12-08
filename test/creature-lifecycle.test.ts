@@ -143,9 +143,12 @@ describe('canonical creature lifecycle', () => {
       { creatureId: 'hero', team: 'fighters' }, { creatureId: 'goblin', team: 'goblins' },
     ], { seed: 'local', abilities: [...Content.abilities, ability, Lifecycle.wound] });
     Lifecycle.until(battle, 'hero');
-    battle.step({ actor: 'hero', ability: 'local_ward', target: 'goblin' });
+    const warded = battle.step({ actor: 'hero', ability: 'local_ward', target: 'goblin' });
+    // Five turns, or four where the next round began in the same step (the hero last in the order: initiative is
+    // rolled once a fight, and every untimed condition ticks down as a round begins).
+    const turned = warded.some(e => e.type === 'initiative');
     expect(battle.participants.find(p => p.creatureId === 'hero')!.conditions).toContainEqual({
-      id: 'blessed', remaining: 5, by: 'hero',
+      id: 'blessed', remaining: turned ? 4 : 5, by: 'hero',
     });
     expect(battle.participants.find(p => p.creatureId === 'hero')!.cooldowns.local_ward).toBeGreaterThan(0);
     expect(store.get('hero').state.conditions).toEqual([]);

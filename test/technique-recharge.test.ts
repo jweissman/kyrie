@@ -45,7 +45,9 @@ describe('a technique rests after use as Orsino rests it', () => {
     expect(Rested.ability('firebolt').cooldown).toBe(0);
   });
   it('is not offered again until its rest is over', () => {
-    const battle = Rested.fight('rested');
+    // A seed where the hero comes to its turn standing (on 'rested', with initiative rolled once a fight, the foe
+    // struck first and felled it).
+    const battle = Rested.fight('r1');
     Rested.toHero(battle);
     battle.step({ actor: 'hero', ability: 'second_wind', target: 'hero' });
     const offered: boolean[] = [];

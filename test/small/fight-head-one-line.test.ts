@@ -30,6 +30,8 @@ const fight = async (): Promise<Frame> => {
   for (let i = 0; i < 200 && !(host as unknown as { turn?: { battle: Battle } }).turn; i++) {
     await new Promise(r => setTimeout(r, 0));
   }
+  // The reckoning, where the company was struck before its first turn, is the host's frame after (DangerSense.later).
+  for (let i = 0; i < 200 && !posts.at(-1)!.combat?.standing; i++) { await new Promise(r => setTimeout(r, 0)); }
   return posts.at(-1)!;
 };
 const app = (frame: Frame, fight?: object) =>
@@ -106,12 +108,12 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     // Whose turn at the foot of its region, on the rows.
     expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; }');
   });
-  it('says who acts this round under the head, in the field too', () => {
+  it('says who acts next, in the fight\'s order, under the head, in the field too', () => {
     const combat = frame.combat!;
     expect(combat.layout).toBe('field');
     expect(combat.order.length).toBeGreaterThan(1);
     const header = region(html, 'data-slot="header"');
-    expect(header).toMatch(/data-region="order"><span class="order-label">This round<\/span><ol class="order"/);
+    expect(header).toMatch(/data-region="order"><span class="order-label">In turn<\/span><ol class="order"/);
     expect((header.match(/<li/g) ?? []).length).toBe(combat.order.length);
     // Kept its line when the fight is over, so nothing under it moves.
     // (A fight the page has shown before it ended: one never shown is told by its end alone, FightStage.Told.)

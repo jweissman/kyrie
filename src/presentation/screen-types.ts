@@ -392,7 +392,7 @@ export interface CombatScreen {
   // bright (RoundsTold), the reckoning whole in it; no queue of who acts next; a heavy blow taken shakes the field
   // once.
   layout?: 'field';
-  // The round the fight is in: each begins with everyone's order drawn again.
+  // The round the fight is in: every round in the one order, initiative rolled once a fight.
   round: number;
   // The fight's head as every client names it: its emblem (a sword) and the round in words (RoundsTold.head).
   head?: { emblem: string; title: string };
@@ -428,7 +428,8 @@ export interface CombatScreen {
   // How the fight stands as the company reckons it now, every round it is not over (the owner, 6 November: a plain
   // danger line, not a ledger to read the odds from).
   standing?: { danger: Danger; text: string };
-  // Who is still to act this round, in order, the one acting first.
+  // Who acts next, each standing once, the one acting first: those still to act this round, then the rest in the
+  // fight's order (Battle.sequence).
   order: string[];
   // The laws of the place the fight is fought in, held by everyone in it.
   laws?: { name: string; text: string }[];

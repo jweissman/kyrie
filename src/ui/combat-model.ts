@@ -73,10 +73,9 @@ export class CombatModel {
       ...standing ? { standing } : {},
       ...this.grind(battle, ours),
       ...this.lore(battle),
-      // Who is still to act this round: not those who have fallen since it began (play 8's "then the second of the
-      // risen dead", down).
-      order: (state.order ?? []).filter((id, i) => !i || state.combatants.some(f => f.id === id && f.hp > 0))
-        .map(id => this.name(state, id)),
+      // Who acts next, each standing once, in the fight's order (initiative rolled once: Battle.sequence), never those
+      // who have fallen (play 8's "then the second of the risen dead", down).
+      order: battle.sequence.map(id => this.name(state, id)),
       laws: [...new Set(state.combatants.flatMap(f => f.statuses.map(s => s.id)).filter(id => ConditionSense.law(id)))]
         .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),

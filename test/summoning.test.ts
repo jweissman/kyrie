@@ -109,7 +109,8 @@ describe('random targets and many actions', () => {
     const owlbear = new Content('owl').createCreature(ItemCatalog.canon, 'owlbear', { raceId: 'owlbear', level: 3 });
     expect(Advancement.worth(ItemCatalog.canon, owlbear)).toBe(150 + 50 * 3);
     const battle = Field.battle([CombatProjection.fighter(ItemCatalog.canon, owlbear, 'goblins'),
-      ...Array.from({ length: 2 }, (_, i) => ({ ...new Content('c').character('warrior', `w-${i}`, 'fighters'), hp: 90, maxHp: 90 }))], 'owlbear');
+      ...Array.from({ length: 2 }, (_, i) => ({ ...new Content('c').character('warrior', `w-${i}`, 'fighters'), hp: 90, maxHp: 90 }))], 'owlbear-2');
+    // (On 'owlbear', with initiative rolled once a fight, both warriors came first and swept it down every round.)
     Field.until(battle, 'owlbear');
     // A plain blow (its maul is wound up, and takes the turn).
     battle.step({ actor: 'owlbear', ability: 'melee', target: 'w-0' });

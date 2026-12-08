@@ -505,6 +505,15 @@ Feature: Fights that cost
       3's six page fixes; contact sheet of the fight walk (KYRIE_FIGHT_BLOWS=1, 1x1 and 2x3) at 1280x800 and 390x844,
       before and after
 
+  Scenario: keeps one order every round, each roll the same, and no foe acts twice between the company's turns
+    Spec: test/small/fight-initiative-once.test.ts
+    In: a fight's initiative, rolled once
+    Test: keeps one order every round, each roll the same, and no foe acts twice between the company's turns
+    Sources: OR-8025's design (doc/design/proposal-2026-12-08-combat.md, Decided §1: SRD 5.1's round kept, initiative
+      rolled once a fight and the order drawn); the order ribbon under the head then says the fight's order
+      (Battle.sequence), and one that joins is placed by its own roll (the same spec's other tests); contact sheet of
+      the fight walk (KYRIE_FIGHT_BLOWS=1, 1x1 and 2x3) at 1280x800 and 390x844, before and after
+
   @OR-7739 @P2 @direction
   Scenario: Asperity: tactics and terrain in a fight
     Wanted: "Combat unsatisfying, partly challengelessness and zero asperity": tactics and terrain that make a fight's

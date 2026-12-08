@@ -26,9 +26,10 @@ describe('Conflict › Out of reach', () => {
     expect(Targeting.candidates('enemy', me, [me, other]).map(f => f.id)).toEqual(['other']);
   });
   it('in a fight, no blow is offered at the warded one', () => {
+    // A seed where 'me' comes to a turn standing (on 'reach', with initiative rolled once a fight, it fell first).
     const b = new Battle({ id: 'reach', combatants: [c.character('warrior', 'me', 'fighters'),
       warded(c.character('mage', 'ward', 'goblins')), c.character('warrior', 'other', 'goblins')],
-    abilities: Content.abilities }, 'reach', 50);
+    abilities: Content.abilities }, 'reach-1', 50);
     for (let i = 0; i < 10 && b.state.actor !== 'me'; i++) { b.step(b.legalCommands().find(x => x.ability === 'wait') ?? b.chosen()); }
     const aimed = b.legalCommands().filter(x => x.actor === 'me').map(x => x.target);
     expect(aimed).toContain('other');

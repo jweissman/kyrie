@@ -28,7 +28,9 @@ describe('the terminal\'s fight', () => {
       content.createCreature(ItemCatalog.canon, rats, { raceId: 'wolf' })]);
     const battle = Battle.encounter(store, [{ creatureId: 'ama', team: 'fighters' }, { creatureId: rats, team: 'goblins' }],
       { seed: 'terminal-fight' });
-    while (battle.state.actor !== 'ama') { battle.step(battle.legalCommands()[0]!); }
+    // The wolf by its tactics where it acts first (initiative rolled once a fight: its first legal command is to flee).
+    while (battle.state.actor !== 'ama' && !battle.state.outcome) { battle.step(battle.chosen()); }
+    expect(battle.state.actor).toBe('ama');
     const [one, other] = [await said(battle, false), await said(battle, true)];
     const moves = (lines: string[]) => lines.filter(l => /^\d+\. /.test(l));
     expect(moves(one).length).toBeGreaterThan(3);

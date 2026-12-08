@@ -37,6 +37,10 @@ export interface AttackRoll {
 
 // Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers.
 export class Fighting {
+  // A creature's initiative: d20, its Dexterity modifier and any initiative bonus (rolled once a fight: Battle.place).
+  static initiative(m: Modifiers, dexterity: number, d20: () => number): number {
+    return Fighting.d20(d20, m) + Fighting.statMod(dexterity) + (m.initiative ?? 0);
+  }
   static statMod(score: unknown): number {
     if (typeof score !== 'number' || !Number.isSafeInteger(score) || score < 1) {
       throw new Error('statMod expects a positive integer ability score');

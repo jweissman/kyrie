@@ -151,9 +151,9 @@ export class FightStage {
         </div>} />
     );
   }
-  // Who acts this round, in turn, the next first (the engine's order: initiative is drawn again each round, so it is
-  // said as this round's, never the fight's). Its line is kept when there is none to say (one left, the fight over),
-  // so that nothing under the head moves.
+  // Who acts next, in turn, the one acting first, each standing once: the fight's order (the engine's, Battle.sequence:
+  // initiative rolled once a fight, so the order said holds from round to round). Its line is kept when there is none
+  // to say (one left, the fight over), so that nothing under the head moves.
   // One line, however narrow the page: those who would wrap onto a second are not drawn, and the last drawn says more
   // follow (on a phone a band of three had wrapped the line, and everything under it moved down a line's height).
   static Order({ order }: { order: readonly string[] }) {
@@ -166,8 +166,8 @@ export class FightStage {
       return seen.disconnect.bind(seen);
     }, [names]);
     return <p className="order-line" data-region="order">{order.length > 1 && <>
-      <span className="order-label">This round</span>
-      <ol className="order" ref={list} aria-label="Who acts this round, in turn">{order.map((n, i) => <li key={`${i}:${n}`}
+      <span className="order-label">In turn</span>
+      <ol className="order" ref={list} aria-label="Who acts next, in turn">{order.map((n, i) => <li key={`${i}:${n}`}
         className={i ? undefined : 'next'}>{Typography.curl(Words.upper(n))}</li>)}</ol></>}</p>;
   }
   // The order cut to its first line: from its end, each name on a later line hidden, the last left marked (then).

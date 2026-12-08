@@ -11,12 +11,13 @@ import { Tactics } from './tactics'; import { Parley } from './parley'; import {
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
-import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
+import { BattleOrder } from './battle-order'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
-// Orsino's combat loop (Combat.round and Combat.turn): each round everyone rolls initiative (d20 + DEX modifier +
-// initiative bonus) and every untimed condition ticks down; on its turn a creature's cooldowns tick, a creature with
-// noActions loses the turn, and after acting its conditions' turn-end effects happen.
+// Orsino's combat loop (Combat.round and Combat.turn): each round everyone acts in initiative's order (d20 + DEX
+// modifier + initiative bonus, rolled once a fight, as SRD 5.1 rolls it: BattleOrder) and every untimed condition
+// ticks down; on its turn a creature's cooldowns tick, a creature with noActions loses the turn, and after acting its
+// conditions' turn-end effects happen.
 export class Battle {
   private fighters: Fighter[]; private readonly catalogContext: ItemCatalog;
   // Foes that fled the fight: gone from it, but still themselves when it is over.
@@ -36,6 +37,8 @@ export class Battle {
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
   private readonly moment?: Moment; private readonly rehearsed: boolean;
   private rounds = 0; private held = 0;
+  // Each creature's initiative, rolled once, as it first stands in the fight (see BattleOrder).
+  private readonly initiative: BattleOrder;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   private readonly terms: NonNullable<Scenario['terms']>;
   private readonly upright: Set<string>;
@@ -66,7 +69,7 @@ export class Battle {
     }
     this.catalogContext = this.lease.catalog;
     this.expressions = new Expressions(`${seed}:combat`); this.draws = new BattleDraws(this.fighters.map(f => f.id));
-    this.content = new Content(`${seed}:summons`);
+    this.initiative = new BattleOrder(`${seed}:combat`, this.draws); this.content = new Content(`${seed}:summons`);
     this.finishIfEliminated();
     // Combat.setUp: whatever the fighters carry into the fight that acts as it begins (Orsino's onCombatStart).
     for (const f of [...this.fighters]) { AbilityUse.hooks(f, 'onCombatStart', f, this.context(f)); }
@@ -308,7 +311,7 @@ export class Battle {
   // happened in it.
   private settled(start: number): CombatEvent[] {
     Quarry.record(this.fighters, this.history.slice(start));
-    this.redeclare();
+    this.initiative.place(this.fighters); this.redeclare();
     this.commit();
     // A rehearsal's events are read, never kept: not copied (yard-1201).
     return this.rehearsed ? this.history.slice(start) : structuredClone(this.history.slice(start));
@@ -342,17 +345,16 @@ export class Battle {
     Effects.turnEnd(actor, this.context());
     this.finishIfEliminated();
   }
-  // Combat.round: initiative for every living creature, then every untimed condition ticks down and expires at zero.
+  // Combat.round: every living creature in initiative's order, then every untimed condition ticks down and expires at
+  // zero. Initiative is rolled once a fight (Battle.place): rolled again each round, the order had changed under the
+  // player, and a foe last in one round and first in the next struck twice before they could answer (the combat study,
+  // 29 November; the design of 8 December, doc/design/proposal-2026-12-08-combat.md).
   private round() {
     this.expressions.keyed(`${this.rounds + 1}:morale`); this.rout();
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
-    const rolls = living.map(f => {
-      const m = Effects.modifiers(f), dice = this.expressions.keyed(`${this.rounds}:${this.draws.of(f.id)}:i`);
-      return { id: f.id, roll: Fighting.d20(() => dice.number('1d20'), m)
-        + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
-    });
-    rolls.sort((a, b) => b.roll - a.roll);
+    this.initiative.place(this.fighters);
+    const rolls = this.initiative.round(living);
     // In the moment, the side that saw the other first goes first, each in the order it rolled.
     if (this.opening) {
       const ours = this.moment === 'seen' ? 1 : -1;
@@ -367,6 +369,10 @@ export class Battle {
     }
     this.declare();
   }
+  // Who acts next, each standing once, in turn: those still to act this round, then the rest in the fight's order (by
+  // initiative, rolled once), as the next round has them. What the order ribbon draws (CombatModel.build).
+  get sequence(): string[] {
+    return this.outcome ? [] : this.initiative.next(this.order.slice(this.cursor), this.fighters); }
   private first(id: string): number { return Number(this.fighters.find(f => f.id === id)?.team === 'fighters'); }
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
   // a band that breaks, broken (see Morale).

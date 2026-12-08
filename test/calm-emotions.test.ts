@@ -35,7 +35,9 @@ describe('Calm Emotions, by the SRD\'s numbers', () => {
   });
   it('calms whoever fails and not whoever saves, a calmed one does nothing, and a blow breaks it', () => {
     let broken = 0;
-    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
+    // Twenty-six seeds, not eight: with initiative rolled once a fight, the warrior's blow landed on a foe still
+    // calmed in none of the first eight (the calm ran out, the warrior was calmed too, or the blow missed).
+    for (const seed of 'abcdefghijklmnopqrstuvwxyz'.split('')) {
       const b = battle(seed), rolls = saves(b.step({ actor: 'cleric', ability: 'calm_emotions', target: 'g1' }));
       const failed = rolls.flatMap(r => r.type === 'save' && !r.success ? [r.target] : []);
       expect(calmed(b).sort()).toEqual([...failed].sort());
@@ -44,11 +46,18 @@ describe('Calm Emotions, by the SRD\'s numbers', () => {
       // The warrior strikes the calmed foe, and the calm on it breaks.
       for (let i = 0; i < 20 && b.state.actor !== 'warrior'; i++) {
         const events = b.step(b.legalCommands().find(x => x.ability === 'wait') ?? b.chosen());
-        if (events.some(e => e.type === 'skip' && e.actor === foe)) { expect(calmed(b)).toContain(foe); }
+        // Skipped for the calm, it is calmed still, unless its three rounds ran out as the next round began in the
+        // same step (where with initiative rolled once a fight it may stand last in the order).
+        const skipped = events.findIndex(e => e.type === 'skip' && e.actor === foe);
+        const turned = events.slice(skipped).some(e => e.type === 'initiative');
+        if (skipped >= 0 && !turned) { expect(calmed(b)).toContain(foe); }
       }
       if (b.state.actor !== friend.id || !calmed(b).includes(foe)) { continue; }
-      b.step({ actor: 'warrior', ability: 'melee', target: foe });
-      if (!calmed(b).includes(foe)) { broken++; }
+      // A blow that lands breaks it; one that misses does not.
+      const struck = b.step({ actor: 'warrior', ability: 'melee', target: foe });
+      if (!struck.some(e => e.type === 'damage' && e.target === foe)) { continue; }
+      expect(calmed(b)).not.toContain(foe);
+      broken++;
     }
     expect(broken).toBeGreaterThan(0);
   });

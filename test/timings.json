@@ -1776,6 +1776,7 @@
     "test/small/fight-fresh-once.test.ts": 1473,
     "test/small/fight-fresh.test.ts": 2676,
     "test/small/fight-head-one-line.test.ts": 2010,
+    "test/small/fight-initiative-once.test.ts": 1011,
     "test/small/fight-last-blow-told.test.ts": 314,
     "test/small/fight-line.test.ts": 498,
     "test/small/fight-onslaught-once.test.ts": 372,
