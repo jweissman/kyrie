@@ -53,7 +53,8 @@ Feature: Authoring forms and their lint
       (packages/kyr-lang/test/action-once, 95894fc00), and a script's reference at its authored line through the
       lowering (SymbolSource.lowered; test/small/script-binding). The remainder held elsewhere: a generated
       reference's origin, explicit where no author wrote it, by OR-8067 (one generated family through the binder); the
-      spans of the reference families the walker does not yet inventory by OR-7968 · before: open (27 Nov)
+      spans of the reference families the walker does not yet inventory by OR-7968 (Action and Topic) and OR-8068 (the
+      families after them) · before: open (27 Nov)
     Spec: test/small/kyr-symbol-table.test.ts
     In: the installation symbol table
     Test: keeps exact relation parameter positions through whole, chunked and cached parses
@@ -73,7 +74,7 @@ Feature: Authoring forms and their lint
       bind within the canon its manifest names, catalog kinds and the setting's abilities among them (OR-7448, OR-7829;
       test/small/script-binding, test/small/scene-raise-shapes). The remainder (every name-bearing field of the grammar
       and its lowerings inventoried, catalog and language names bound with their external origin, the corpus at
-      parity) is OR-7968's, one declaration family at a time, Action and Topic first · before: open (27 Nov)
+      parity) is OR-8068's, one declaration family at a time, after OR-7968's Action and Topic · before: open (27 Nov)
     Spec: test/small/kyr-symbol-table.test.ts
     In: the installation symbol table
     Test: binds an imported relation to the specified installed declaration, through a re-export
@@ -96,7 +97,7 @@ Feature: Authoring forms and their lint
       doc/architecture/perf/language-budgets-1205.md). The remainder held elsewhere: a reference's own span (OR-1370,
       closed on its authored half), every name-bearing field (OR-1371, closed on its imports), and the binding made
       authoritative, carried into the conformed module and read by the runtime without a name looked up again
-      (OR-7968, Action and Topic first) · before: open (26 Nov)
+      (OR-7968, Action and Topic; OR-8068, the families after them) · before: open (26 Nov)
     Spec: test/small/kyr-symbol-table.test.ts
     In: the installation symbol table
     Test: binds a reference to a declaration in another module
@@ -1043,19 +1044,26 @@ Feature: Authoring forms and their lint
     Test: are counted, and the count is at least its floor
 
   @OR-7825 @P2 @requirement
-  Scenario: Most adventures in scene form
-    Wanted: "Have most of the adventures been lifted into script form?" (the owner, 5 December): 7 of 59 adventures
-      have scene scripts after raise-1209 (skirl, seventhdark and winnard raised by scripts/scene-raise.ts, each with
-      its scene lint clean and `bin/kyrie verify` reaching what it reached before); the rest wait on the raise's
-      defects OR-7826–7834
-    Status: open (8 Dec, record-1214): 24 of 59 adventures have scene scripts (5438c4fb9, Woadsel and Over Exall; the
-      floor in test/small/adventures-raised is 24); of the raise's defects OR-7826–7834, OR-7831 (observations renamed)
-      and OR-7832 (rejoinder and sennow play differently raised) are open. The critical-path review of 8 December
-      orders the rest by the reference experience (the opening, the home and return, the first dungeon's two
-      expeditions, OR-2324's conversations, the cold routes' content), each conversion deleting legacy source, rather
-      than by count · before: open (9 Dec, raise-1209)
-    How: mend the raise's defects, then raise the rest in batches, each held by verify's reach line unchanged; the
-      floor in test/small/adventures-raised rises with each batch
+  Scenario: Reference content written story-first in scene form
+    Wanted: Reference content is story-first, and each conversion either deletes legacy machinery or demonstrates a
+      missing language capability. In order: the current opening; the home and the return; the reference dungeon's
+      first two expeditions; the conversations of OR-2324; the content the cold-play routes cross; then the rest of the
+      corpus in batches. Each conversion keeps its stable ids and its reach unchanged (`bin/kyrie verify`'s reach
+      line), has its prose and choices reviewed on purpose, writes no coordinates unless the place is spatially
+      necessary (OR-7960), files the language friction it met, and deletes the legacy source it replaces. The count of
+      adventures in scene form (the floor in test/small/adventures-raised) is kept as a diagnostic, not the goal |
+      the owner, 5 December ("Have most of the adventures been lifted into script form?"), reframed by the
+      critical-path review of 8 December, §6, adopted by the lead (asks/2026-12-08-critical-path-review.md; the
+      lead, 8 December)
+    Status: open (8 Dec, record-1214, reframed): 24 of 59 adventures have scene scripts (5438c4fb9, Woadsel and Over
+      Exall; the floor in test/small/adventures-raised is 24, a diagnostic); of the raise's defects OR-7826–7834,
+      OR-7831 (observations renamed) and OR-7832 (rejoinder and sennow play differently raised) are open. The
+      reference order not begun as such. The generated families the home, the return and the dungeon are drawn from
+      (.kyrt templates) wait on direct silver: OR-8055, filed on r3-1213, with OR-7970 and OR-8067 · before: open (9
+      Dec, raise-1209): 7 of 59 after raise-1209 (skirl, seventhdark and winnard raised by scripts/scene-raise.ts)
+    How: mend the raise's defects; convert in the reference order, each conversion held by verify's reach line and
+      its adventure's specs unchanged, its legacy deleted in the same commit; the floor in
+      test/small/adventures-raised rises with each, as a diagnostic
     When: M22-beta, Instruments
 
   @OR-7960 @P1 @direction
