@@ -101,17 +101,24 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
       await page.waitForSelector('[data-action="set-out-now"]');
       await Passage.record(page);
       await page.click('[data-action="set-out-now"]');
-      await page.waitForSelector('[data-mode="prologue"]', { timeout: 120000 });
+      // The opening as drawn: told pages first (the way into a town), or none, the life opening in its first scene (a
+      // stock opening, the oubliette under the mill, played by acts in the dark: OR-7976's walker had waited two
+      // minutes on a told page that never comes).
+      await page.waitForSelector('[data-mode="prologue"], [data-mode="explore"]', { timeout: 120000 });
       for (let i = 0; i < 12 && !await page.locator('[data-mode="explore"]').count(); i++) {
         await page.waitForTimeout(2600); await Passage.on(page);
       }
       await page.waitForSelector('[data-mode="explore"]', { timeout: 30000 });
       await page.waitForTimeout(2500);
       const s = await Passage.samples(page), opening = s.filter(x => x.page === 'prologue');
-      // The opening: one painting behind it, from its first page to its last, never put down once up.
-      expect(new Set(opening.map(x => x.plate)).size).toBe(1);
+      const before = s.slice(0, s.findIndex(x => x.page === 'world'));
+      // The opening: one painting behind it, from its first page to its last, never put down once up; and where none
+      // is told, nothing painted before the first scene (OR-8021: a forest had risen behind an origin's words the life
+      // was never told, and gone to the oubliette's dark).
+      expect(new Set(opening.map(x => x.plate)).size).toBe(opening.length ? 1 : 0);
+      expect(Passage.plates(before).length).toBe(opening.length ? 1 : 0);
       expect(opening.some(x => x.was)).toBe(false);
-      expect(Passage.fell(s.slice(0, s.findIndex(x => x.page === 'world')).map(x => x.up))).toBe(false);
+      expect(Passage.fell(before.map(x => x.up))).toBe(false);
       // The first scene: on its own painting from its first frame, which stays, with no dissolve over it.
       const scene = Passage.scene(s);
       expect(new Set(scene.map(x => x.plate)).size).toBe(1);
