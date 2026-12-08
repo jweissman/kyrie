@@ -53,7 +53,8 @@ Feature: Paintings by terrain, subject, season, weather and light
       consequences that has for the encyclopedia." The backstage, Options and the encyclopedia in the app's dark glass;
       parchment only as another world's theme. Supersedes OR-7203's parchment where the encyclopedia surfaces, and the
       AGENTS.md folio once the owner confirms it | the owner, 6 December (asks/2026-12-06-dark-glass.md)
-    Status: open (7 Dec, register-1207)
+    Status: open (7 Dec, register-1207). 7 Dec (r3): the encyclopedia is on dark glass (f44223cbc); the backstage still lays the paper over the whole window
+      (e26e0b38c's Books.theme), seen on the backstage contact sheet at 1280 and 390 on main d8f374ea6
     How: contact sheets at 1280 and 390 of every backstage page, the contrast ratchet held
     When: M22-beta, Game
 
