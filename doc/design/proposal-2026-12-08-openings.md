@@ -404,7 +404,9 @@ extract a kit only where it repeats an obligation of the first.
 ## Decided (the lead as creative director, 8 December)
 
 1. **The walk-out:** allowed, at its cost (Aled hangs at noon, the mill stays Morrow's, Wenna holds it against you),
-   written to the world.
+   written to the world. *Amended 9 December, after the owner's play (OR-8092):* leaving is earned, never a sure act.
+   The pit's grate is forced (a Strength check, or a tool found or given) or opened by someone; the ford road past the
+   band takes a stealth check whose failure is met. The cost above still follows a successful walk-out.
 2. **A hostage's death:** within the fiction: Aled can hang at noon on the world's clock. "Fiction rarely kills" is the
    company's; an ally's death as the price of the company's own choice is the stakes the opening needs. Told, not
    dwelt on.
