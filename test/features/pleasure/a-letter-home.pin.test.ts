@@ -38,6 +38,8 @@ describe('a letter home', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session), c = journey.session.campaign;
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    // The scrivener's off the market street, its quarter (ways follow topology, OR-8098).
+    said(await r.ask(JSON.stringify({ act: 'go(region__s1_q_market_path,region__s1_q_market_way)' })));
     let s = said(await r.ask(JSON.stringify({ act: 'go(region__s1_scriv_door,region__s1_scriv)' })));
     const before = coin();
     s = await RunnerFind.act(r, s, /^Have the scrivener write a letter home/);

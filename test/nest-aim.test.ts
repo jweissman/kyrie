@@ -40,7 +40,10 @@ describe('the rats\' nest', () => {
     await s.perform('attack(region__s1_u_rats)');
     Undertakings.follow(s.campaign, 'region__s1_u_rats_job_run');
     await choose(s, /nest_way/);
-    await choose(s, /^light_item\(/);
+    // A light made only where none burns: a second, lit before the buck, had given him the first blow as the dice
+    // fall with the hour (the walk a minute longer by the market street, OR-8098).
+    const lit = PlayerView.choices(s.campaign).some(c => /^douse_light\(/.test(c.choice.id));
+    if (!lit) { await choose(s, /^light_item\(/); }
     return s;
   };
   // At the second level the old buck rat cannot end him, and is led at.

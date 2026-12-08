@@ -67,7 +67,9 @@ describe('the act that matters, among the four and gold (CL-33)', () => {
     expect(at.page?.continues).toBe(true);
   }, 240000);
   it('turned to Ianto at the staithe: poling his boat among what is had of him, first', async () => {
-    const { s } = await Four.play('human/warrior/Wenna', drove, GoldenWalk.opened() + 22);
+    // To the line that turns to Ianto, wherever the walk's restatements have put it (OR-8098).
+    const ianto = GoldenWalk.lines().indexOf('{"act":"talk:pans__ianto"}') + 1;
+    const { s } = await Four.play('human/warrior/Wenna', drove, ianto);
     expect(s.moment).toBe('inspect');
     expect(s.offer.primary[0]?.label).toMatch(/^Pole Ianto's fuel boat down the cut/);
     expect(s.offer.primary[0]?.aspects).toContain('undertaking');

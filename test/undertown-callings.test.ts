@@ -16,11 +16,14 @@ describe('a calling\'s own way in the first town', () => {
     'To the landing at Lowmouth', 'To the churchyard', 'Down to the crypt', 'a candle: Light', 'To the ossuary'];
   it('lets a thief pick the corn-store, and a warrior wrench it, unasked', async () => {
     const thief = await start('thief');
+    // The corn-store off the market street, its quarter (ways follow topology, OR-8098).
     await thief.step('To the landing at Lowmouth');
+    await thief.step('To the market street');
     expect(await thief.step('pick the corn-store padlock')).toMatch(/hangs open on its hasp/);
     expect(thief.takes('To the old corn-store')).toBe(true);
     const warrior = await start('warrior');
     await warrior.step('To the landing at Lowmouth');
+    await warrior.step('To the market street');
     expect(warrior.offers('pick the corn-store padlock')).toBe(false);
     // Torn out, not opened: the hasp hangs by one bolt, and the store's owner will know (Mission 20).
     expect(await warrior.step('Wrench the padlock')).toMatch(/hasp hangs out of the corn-store door/);

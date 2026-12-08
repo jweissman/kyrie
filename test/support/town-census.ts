@@ -28,7 +28,8 @@ export class TownCensus {
   // One seed's census: its first town walked as its pages offer, against its world's ways.
   // ways: the most ways the heart may have of its own (measured when the scenarios' places went to their quarters,
   // OR-8150: before it, iscoed 27 and a1 33; with the town's own places alone in their quarters, 17 and 23; the drove's
-  // pens and customs-house stay on Porthalen's landing, where its words put them).
+  // pens and customs-house and the Hall's avenue stay on the landing until a way about a town takes a short walk's
+  // minutes, OR-8151).
   static async census(seed: string, ways: number) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna']));
     const world = journey.session.campaign.world, byId = ObservationText.presented(world) as Map<string, Entity>;

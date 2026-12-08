@@ -50,7 +50,10 @@ describe('Choice and consequence › The First Aims', () => {
     await play(['^To the rat-runs', '^Attack the rats', 'through', '^Down to the nest']);
     expect(achieved()).toContain('aims__dungeon_explored');
     const xp = () => ScreenModel.build(c).party.map(m => m.experience);
-    await play(['^Attack the old buck rat', 'through', 'light a candle', '^Out to the landing at Porthalen']);
+    // Up and out by the corn-store's door, on the market street now, then to the landing (ways follow topology,
+    // OR-8098).
+    await play(['^Attack the old buck rat', 'through', 'light a candle', '^Out to the market street',
+      '^To the landing at Porthalen']);
     for (let tries = 0; tries < 20 && !achieved().includes('aims__far_learnt'); tries++) {
       await play(['^Search under the notices for the Rì\'s commission']);
     }
