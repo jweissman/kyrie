@@ -96,7 +96,7 @@ export class Glance {
       && (['opening', 'resume'].includes(arrival) || bearing || turned);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred), !!reading.needs.dark),
       ...Threshold.barred(screen, reading.named, campaign),
-      ...continuance?.said && ((continuance.kind === 'frontier' && continuance.need) || helped) ? [continuance.said] : []],
+      ...continuance?.said && (continuance.need || helped) ? [continuance.said] : []],
       after = told && this.after(campaign, told, { screen, acts, scene });
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;

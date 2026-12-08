@@ -26,6 +26,7 @@ import { AimCare } from './aim-care';
 import { CompanyBed } from './company-bed';
 import { AimStandoff } from './aim-standoff';
 import { MapEarned } from './map-earned';
+import { AimWaits } from './aim-waits';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -38,7 +39,8 @@ import { MapEarned } from './map-earned';
 //   led:      the step is here and grave (a fight, a trap, a one-way drop): led with, never gold (PB-16b), and said;
 //   frontier: nothing offered acts on it: what stands is said (what bars the way, that the place has given what it
 //             had), never a silent nothing; need: said with the needs too (a keeper beyond the way: Guarded).
-export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string }
+// need: said with the needs as well, where what stands is the company's own need (AimWaits: a bed, weary).
+export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true }
   | { kind: 'frontier'; said: string; need?: true };
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
@@ -190,7 +192,10 @@ export class AimContinuity {
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
     const map = at.across || this.across(campaign, screen, at.lead) ? MapEarned.here(campaign, cands) : undefined;
     return (care && this.interim(at.acts, care)) ?? this.early(campaign, at) ?? this.lightward(campaign, screen, at)
-      ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map));
+      ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
+      // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
+      // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
+      ?? AimWaits.led(campaign, at);
   }
   // An interim step of the aim's, gold, the rest plain; or, with none, what stands said (AimStandoff, AimCare).
   private static interim(acts: Promoted[], at: { step?: Candidate; said: string }):
