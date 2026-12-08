@@ -756,6 +756,7 @@
     "test/small/own-hex-engine.test.ts": 828,
     "test/small/scene-flow.test.ts": 1560,
     "test/small/scene-fences.test.ts": 930,
+    "test/small/kept-lowerings-edition.test.ts": 600,
     "test/small/map-ways.test.ts": 1510,
     "test/small/own-hex.test.ts": 1037,
     "test/small/place-one-page-after.test.ts": 1600,

@@ -22,6 +22,10 @@ export interface ParseStorage {
   // serialization), so that what is read from it is the reader's own, and what is given it needs no copy and no
   // keeping in the process besides (CompiledModules; OR-2280).
   copies?: boolean;
+  // The edition of the language that reads it: a hash of the language's sources on disk (ParseStore), the build's stamp
+  // in the browser (ParseKeep). What is kept under a key computed here (a scene's lowering: KeptLowerings) carries it,
+  // so that a change to the code that made it is never handed what the old code made.
+  edition?: string;
 }
 export class ParseCache {
   // Under the caches' budget (Caches), each text's parses weighed as a parse is held (Caches.parse), by the text's
