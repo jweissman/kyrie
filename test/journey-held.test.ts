@@ -10,9 +10,10 @@ class Held {
   static saves: string[] = [];
   static async begin(): Promise<{ host: EngineHost; first: Frame }> {
     const host = new EngineHost((m: Message) => { if (m.kind === 'saved') { Held.saves.push(m.save); } });
-    const first = await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'debt',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] }) as Frame;
-    return { host, first };
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'debt',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
+    // On the earned stage (OR-1245): the places set out for here are the map's (Itineraries.framed, OR-7965).
+    return { host, first: await host.handle({ kind: 'earn' }) as Frame };
   }
   static inner(host: EngineHost) {
     return host as unknown as { bound?: string; frame(): Frame; keep(): Promise<void> };

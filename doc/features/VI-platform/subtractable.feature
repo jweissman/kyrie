@@ -15,13 +15,18 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
 
   @OR-7965 @P1 @requirement
   Scenario: No chart and no route planned without a map or a way out of the hex
-    Wanted: Where no map is earned and no way leaves the hex (compactification), the frame builds no chart, plans no
-      itinerary and draws no map rows, and their reads leave the reading: the perf map of 7 December found route
-      planning 13% of every frame. Subtracted, not memoized: the work the player cannot see is not done | the lead's
-      perf map (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December (asks/2026-12-07-maturity-path.md, Slice 4)
-    Status: open (7 Dec). Tried and reverted the same night (26a37837a): charting without the map earned (Surfaces 'the_map')
-      cut its time 147 to 27 ms, but 35 specs of CI's suite travel by the map in lives that have not earned it
-      (adventures set out for on the map, journeys leg by leg, the way drawn on the map, the first goal's place on the
-      map): the engine's travel and plan paths read the map's journeys whatever the menu shows. The cut wants the
-      condition the map itself is opened by, or those paths to plan for themselves, not the menu's
+    Spec: test/small/charted-on-demand.test.ts
+    In: the map's journeys, planned on demand
+    Test: plan no road and nothing for the map in a frame while it is hidden, the scene's rows the same (OR-7965)
+    Status: closed (8 Dec, map-1214), on the boundary the reverted cut (26a37837a) lacked: the frame (the page's
+      host, the terminal) asks Itineraries.framed, which charts whole only where the map is earned and so can be
+      opened, and otherwise plans no road and nothing for the map; the map asked for (Itineraries.charted: the page's
+      map once earned, MapPlay, the runner's and serve's journeys, the journey harness) is charted whole as before,
+      and travel and a plan ask the engine's navigation for the one route set out on (Travel.go, Itineraries.plan),
+      neither reading the frame's lists. The four host specs that had read the frame's lists as a directory of places
+      (journey-held, journey-kept-once, journey-receipt, first-goal) stand on the earned stage, as glance-host did.
+      The frame's charting over twenty gold-led frames (kin): kite 259-277 to 134 ms, a1 223-232 to 138 ms.
+      The remainder, the leads still planned for the menu in a frame without the map, wants a row of its own
+    Sources: the lead's perf map (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December
+      (asks/2026-12-07-maturity-path.md, Slice 4); the critical-path review's Gate 5
     When: M22-beta, Instruments

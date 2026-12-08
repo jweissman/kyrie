@@ -19,11 +19,13 @@ class Begun {
     const setting = await new EngineHost(() => undefined).handle({ kind: 'world', seed: this.seed }) as Setting;
     return (setting.origins ?? []).map(o => o.id);
   }
-  static async begin(origin: string): Promise<{ frame: Frame; log: Entry[] }> {
+  static async begin(origin: string): Promise<{ frame: Frame; log: Entry[]; earned: Frame }> {
     const host = new EngineHost(() => undefined);
     const frame = await host.handle({ kind: 'begin', campaign: 'world', seed: this.seed, party: this.party, origin,
       apart: true }) as Frame;
-    return { frame, log: await host.handle({ kind: 'story' }) as Entry[] };
+    // The map's places, on the earned stage (OR-1245): a frame without the map charts none (OR-7965).
+    const log = await host.handle({ kind: 'story' }) as Entry[], earned = await host.handle({ kind: 'earn' }) as Frame;
+    return { frame, log, earned };
   }
   // Where the company could set out for from here, or is.
   static reachable(frame: Frame): Set<string> {
@@ -43,12 +45,12 @@ describe('the first goal of every reason for having come', () => {
   }, 120000);
   it.each(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'courier'])(
     'of %s is held from the first, kept in the log\'s opening, and names a place the map shows', async origin => {
-      const { frame, log } = await Begun.begin(origin), aim = frame.screen.aims?.[0];
+      const { frame, log, earned } = await Begun.begin(origin), aim = frame.screen.aims?.[0];
       expect(aim?.text.length).toBeGreaterThan(0);
       expect(frame.leaf.prologue?.aim?.length).toBeGreaterThan(0);
       // The log's opening holds it, before anything is done (OR-5140).
       expect(log[0]?.notes).toEqual([`${Prologue.goal}${frame.leaf.prologue!.aim}`]);
-      const reach = Begun.reachable(frame);
+      const reach = Begun.reachable(earned);
       expect(aim!.places?.some(p => reach.has(p))).toBe(true);
     }, 120000);
 });

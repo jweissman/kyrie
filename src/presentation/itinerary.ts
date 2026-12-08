@@ -15,6 +15,7 @@ import { KnownWays, type Leg, type Tree } from './known-ways';
 import { Passages } from './passages';
 import { KnownCountry } from './known-country';
 import { Descents } from './descents';
+import { Surfaces } from './surfaces';
 
 export type { Leg } from './known-ways';
 // The way to a known place over ways the company knows: the place asked for, the room the way comes to, its legs in
@@ -217,21 +218,37 @@ export class Itineraries {
     if (screen.mapped) { return screen; }
     const kept = this.charts.get(screen);
     if (kept) { return kept; }
-    const chart = this.charting.bind(this, campaign, screen);
+    const chart = this.charting.bind(this, campaign, screen, true);
     const at = { region: screen.region, key: 'charted', also: (screen.around ?? []).map(d => d.id).join('\u0000') };
     const out = { ...screen, ...Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, chart))) };
     this.charts.set(screen, out);
     return out;
   }
   private static readonly charts = new WeakMap<Screen, Screen>();
-  private static charting(campaign: Campaign, screen: Screen, names: Map<string, Entity>):
+  // The frame's screen, as a client draws it on every turn (the page's host, the terminal): charted where the map is
+  // earned and so can be opened (Surfaces 'the_map'); where it is not (compactification), the leads the menu may
+  // offer and no road nor anything for the map, which no row draws (MenuModel.destinations, DoableJourneys.mapped):
+  // route planning had been 13% of every frame (OR-7965). Travel and a plan are the engine's navigation, which asks
+  // for the one route it is set out on (Travel.go, Itineraries.plan), never for this; a client that opens the map
+  // asks for it whole (charted). Kept apart from the map's chart, never in its place.
+  static framed(campaign: Campaign, screen: Screen): Screen {
+    if (Surfaces.has(screen, 'the_map')) { return this.charted(campaign, screen); }
+    if (screen.mapped) { return screen; }
+    // Kept from one world to the next as the map's chart is (see kept), under a key of its own.
+    const lay = this.charting.bind(this, campaign, screen, false);
+    const at = { region: screen.region, key: 'framed', also: (screen.around ?? []).map(d => d.id).join('\u0000') };
+    return { ...screen, ...Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, lay))) };
+  }
+  // Charted for the map (whole), or for a frame without it (no road, nothing mapped).
+  private static charting(campaign: Campaign, screen: Screen, whole: boolean, names: Map<string, Entity>):
     Pick<Screen, 'destinations' | 'roads' | 'mapped'> {
     const { at, inside } = this.standing(campaign);
     if (!campaign.running || inside) { return { mapped: [] }; }
     // Undrawn, the scene's journeys are all of them already (see showing).
     const all = this.drawn(screen.region) ? this.lists(campaign, { at, names, leads: this.destinations(campaign),
-      region: screen.region })
+      region: screen.region, ...whole ? {} : { roads: [] } })
       : { destinations: screen.destinations ?? [], roads: screen.roads ?? [] };
+    if (!whole) { return { ...all, mapped: [] }; }
     const listed = new Set([...all.destinations, ...all.roads, ...screen.around ?? []].map(d => d.id));
     return { ...all, mapped: this.mapped(campaign, screen.region, listed).map(d => this.named(d, names)) };
   }
