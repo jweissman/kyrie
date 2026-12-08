@@ -544,3 +544,20 @@ Feature: Openings
     Spec: test/first-scene-plates.test.ts
     In: the way from Set out now to the first scene
     Test: paints nothing but the first scene, the oubliette in the dark, and tells no opening the life is not in
+
+  Scenario: is never left, nor the road below the mill come to, by acts that earn nothing (OR-8092)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: is never left, nor the road below the mill come to, by acts that earn nothing (OR-8092)
+
+  Scenario: is never left for the road below the mill from the cellar by acts that earn nothing, the slip a stealth roll whose cost is said (OR-8092)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: is never left for the road below the mill from the cellar by acts that earn nothing, the slip a stealth roll
+      whose cost is said (OR-8092)
+
+  Scenario: meets a failed pull and a failed slip: the grate holds, looser, and Morrow sees, and the company is pitched into the ford
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: meets a failed pull and a failed slip: the grate holds, looser, and Morrow sees, and the company is pitched
+      into the ford
