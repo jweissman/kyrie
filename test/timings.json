@@ -754,6 +754,7 @@
     "test/small/opened-box.test.ts": 734,
     "test/small/opening-scene.test.ts": 724,
     "test/small/own-hex-engine.test.ts": 828,
+    "test/small/scene-flow.test.ts": 1560,
     "test/small/map-ways.test.ts": 1510,
     "test/small/own-hex.test.ts": 1037,
     "test/small/place-one-page-after.test.ts": 1600,

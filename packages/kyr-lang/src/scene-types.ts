@@ -6,8 +6,11 @@ interface Said { line: number; acts: SceneAct[] }
 export type Beat =
   | Said & { kind: 'speech'; speaker: string; parentheticals: string[]; words: string; directions: string[] }
   | Said & { kind: 'narration'; text: string; guards: string[] }
-  | Said & { kind: 'acts' }
+  | Said & { kind: 'acts'; link?: string }
   | Said & { kind: 'choice'; guards: string[]; label: string; told: string; directions: string[]; link?: string }
+  // A choice under its scene (`* label [bracket] -> link`) and a check's outcome under it (`success: … -> link`).
+  | { kind: 'option'; label: string; guards: string[]; link?: string; line: number }
+  | Said & { kind: 'branch'; outcome: 'success' | 'failure'; words: string; directions: string[]; link?: string }
   | { kind: 'slug'; text: string; line: number }
   | { kind: 'transition'; word: string; text: string; line: number }
   | { kind: 'fence'; text: string; line: number; lines: number }

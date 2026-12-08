@@ -16,6 +16,7 @@ export class SceneScript {
     const semantics = grammar.createSemantics().addOperation<unknown>('read', {
       script: SceneScript.script, front: SceneScript.front, frontEntries: SceneScript.entries, page: SceneScript.page,
       blank: SceneScript.blank, comment: SceneScript.comment, fence: SceneScript.fence, choice: SceneScript.choice,
+      option: SceneScript.option, branch: SceneScript.branch,
       slug: SceneScript.slug, transition: SceneScript.transition, speech: SceneScript.speech,
       narration: SceneScript.narration, acts: SceneScript.acts, plain: SceneScript.plain, _iter: SceneScript.iter,
       persona: SceneScript.persona, personaFront: SceneScript.personaFront, personaPages: SceneScript.personaPages });
@@ -118,6 +119,17 @@ export class SceneScript {
       label: label.sourceString.trim().replace(/^"(.*)"$/, '$1'),
       told: told.numChildren ? told.sourceString.slice(1).trim() : '', ...SceneScript.tail(tail) };
   }
+  private static option(this: void, start: Node, label: Node, end: Node): Beat {
+    const [guards, link] = end.children as [Node, Node];
+    return { kind: 'option', line: SceneScript.at(start), label: label.sourceString.trim(),
+      guards: SceneScript.guards(guards),
+      ...link.numChildren ? { link: link.children[0]!.children[2]!.sourceString } : {} };
+  }
+  private static branch(this: void, start: Node, words: Node, tail: Node, _e: Node): Beat {
+    return { kind: 'branch', line: SceneScript.at(start),
+      outcome: start.children[1]!.sourceString as 'success' | 'failure', words: words.sourceString.trim(),
+      ...SceneScript.tail(tail) };
+  }
   private static slug(this: void, start: Node, word: Node, text: Node, _e: Node): Beat {
     return { kind: 'slug', text: `${word.sourceString} ${text.sourceString.trim()}`, line: SceneScript.at(start) };
   }
@@ -136,9 +148,10 @@ export class SceneScript {
       text: [...directions.children.map(SceneScript.between), ...more].map(t => t.replace(/\s*\n\s*/g, ' '))
         .join(' '), acts };
   }
-  private static acts(this: void, start: Node, acts: Node, _e: Node): Beat {
+  private static acts(this: void, start: Node, acts: Node, link: Node, _e: Node): Beat {
     return { kind: 'acts', line: SceneScript.at(start),
-      acts: acts.children.map(a => ({ text: SceneScript.between(a), line: SceneScript.at(a) })) };
+      acts: acts.children.map(a => ({ text: SceneScript.between(a), line: SceneScript.at(a) })),
+      ...link.numChildren ? { link: link.children[0]!.children[2]!.sourceString } : {} };
   }
   private static plain(this: void, start: Node, guards: Node, text: Node, _e: Node): Beat {
     return { kind: 'plain', line: SceneScript.at(start), guards: SceneScript.guards(guards),

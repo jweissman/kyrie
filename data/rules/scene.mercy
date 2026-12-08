@@ -18,6 +18,11 @@ Phrase liked(who: group, person: person) reads "{person} liked that", "{person} 
 Phrase disliked(who: group, person: person) reads "{person} disliked that", "{person} did not like that" {
   Decrease standingWith(person, who) by 1 or to nothing.
 }
+// Won over and come along in the one act (the script dialect, OR-8097: "Wenna joins you."): their consent asked of
+// them (enlist), and, given, they travel with the company.
+Phrase joins(who: group, person: person) reads "{person} joins you" {
+  Resolve enlist(person, who). Assert travelsWith(person, who).
+}
 Phrase recruit(who: group, person: person) reads "You can recruit {person} now", "you can recruit {person}",
   "{person} will join you" {
   Assert willing(person, who).

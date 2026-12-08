@@ -7,6 +7,8 @@ import { StockOpenings } from '../../src/world/stock-openings';
 // said in the dark, and read by the deed that wins Wenna. And the band the prose counts is the band the world fights.
 // Read from the files, no world.
 const source = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
+// The pit's choices are written under its pages in the script (OR-8097).
+const script = readFileSync('data/openings/oubliette/opening.scene', 'utf8');
 describe("the mill's reason for coming", () => {
   it('writes each reference origin its own reason, a known fact said in the dark and read by a deed', () => {
     expect(['wanderer', 'debt', 'order', 'map', 'lost'].map(o => StockOpenings.reason(source, o)))
@@ -15,7 +17,7 @@ describe("the mill's reason for coming", () => {
     for (const r of ['default', 'order', 'map', 'lost']) {
       expect(source).toMatch(new RegExp(`Entity why_${r}: fact "`));
       expect(source).toMatch(new RegExp(`Observe dark_${r} at pit as sound when [^"]*knows\\(party, why_${r}\\)`));
-      expect(source).toMatch(new RegExp(`Action own_${r}\\(actor: group\\)[^}]*Requires [^}]*knows\\(actor, why_${r}\\)`));
+      expect(script).toMatch(new RegExp(`^\\* .+\\[id own_${r}; when [^\\]]*knows\\(actor, why_${r}\\)`, 'm'));
     }
   });
   it("gates the ford road on Morrow holding the yard, in the module's own words", () => {
