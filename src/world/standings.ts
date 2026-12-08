@@ -74,7 +74,7 @@ export class Standings {
     return Object.fromEntries(names.map(n => [n, own[n]!]));
   }
   // What each standing's module is bound to, as its manifest imports them.
-  private static readonly imports: Record<string, string[]> = { commoner: ['party', 'home', 'shop', 'storekeeper'],
+  private static readonly imports: Record<string, string[]> = { commoner: ['party', 'home', 'shop', 'taproom', 'storekeeper'],
     aristocrat: ['party', 'home', 'taproom', 'storekeeper', 'housekeeper', 'shrinekeeper'],
     prince: ['party', 'home', 'deep', 'storekeeper', 'housekeeper', 'shrinekeeper'] };
   // Where one of the town's three stands, as the region has them: in their own room, or on the heart.

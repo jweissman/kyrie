@@ -28,6 +28,8 @@
 .glance .opened-now { margin: -10px 0 18px; font-size: 15.5px; }
 .glance .opened-now .label { margin: 0 8px 0 0; color: var(--dim); }
 .glance .aim { margin: 18px 0 0; font-size: 15.5px; color: var(--dim); }
+/* How far an aim followed has come (OR-8040): its words' own quiet colour, set apart by a little space. */
+.glance .aim .aim-progress { margin-left: 8px; color: var(--dim); white-space: nowrap; }
 .glance .dark-note { margin: 0 0 16px; }
 
 /* What is worth doing now: at most three, best first, each with why and what it risks. */

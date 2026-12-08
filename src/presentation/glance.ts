@@ -345,8 +345,10 @@ export class Glance {
   private static names(campaign: Campaign, def: Objective): Set<string> {
     let kept = this.namings.get(campaign.module);
     if (!kept) { kept = new Map(); this.namings.set(campaign.module, kept); }
-    if (!kept.has(def.id)) { kept.set(def.id, Stakes.named(campaign, def)); }
-    return new Set([...kept.get(def.id)!, ...AimLeads.sellers(campaign, def)]);
+    // One pursued toward several places names those where it can be gone on with now (AimPlaces): read as it stands.
+    const named = (def.toward?.length ?? 0) > 1 ? Stakes.named(campaign, def) : kept.get(def.id)
+      ?? kept.set(def.id, Stakes.named(campaign, def)).get(def.id)!;
+    return new Set([...named, ...AimLeads.sellers(campaign, def)]);
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
   // aims name: when it lies in the same settlement or site, or two legs away at most. Found over the known ways (see

@@ -11,6 +11,7 @@ import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { ContestedLead } from './contested-lead';
+import { AimProgress } from '../campaign/aim-progress';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -125,7 +126,8 @@ export class Undertakings {
         ...o.id === followed && chosen ? { chosen: true as const } : {},
         ...def && Stakes.own(def) ? { own: true as const } : {},
         ...def ? { places: this.places(campaign, def) } : {}, ...def && this.who(campaign, def).length
-          ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def) }));
+          ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def),
+        ...def && AimProgress.of(campaign, def) ? { progress: AimProgress.of(campaign, def)! } : {} }));
     const folded = this.folded(campaign, ordered), leads = this.leads(campaign);
     return { objectives: folded.map(o => o.text), ...folded.length ? { aims: folded } : {},
       ...leads.length ? { leads } : {} };
@@ -239,8 +241,11 @@ export class Undertakings {
       .filter(e => ['settlement', 'site'].includes(e.space?.kind ?? '')).map(e => e.id) : [];
     // And the places its words say, which the company has been told ("the child at the market-place").
     const told = [...Stakes.said(campaign, o)].filter(id => byId.get(id)?.space);
+    // Not a place it is pursued toward where it cannot be gone on with now (AimPlaces: the store's hire refused in the
+    // dark, the house's wood still to split), however else it is named (its route, its words).
+    const shut = new Set((o.toward ?? []).filter(p => !named.includes(p)));
     const all = [...new Set([...target.routeTo ? [target.routeTo] : [], ...named, ...joined, ...around, ...sought,
-      ...addressed, ...told])];
+      ...addressed, ...told])].filter(id => !shut.has(id));
     // A contested opening's aim lies in its own rooms, never the town they stand within: the town's ways had taken
     // the oubliette's gold out by the yard, past the rats and the captain.
     const own = /^(\w+?)__/.exec(o.id)?.[1], opening = own && ContestedOpening.installed(campaign)?.id === own;

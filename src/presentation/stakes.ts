@@ -1,6 +1,9 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Objective, type Predicate, ModuleWriter, ObservationText, EntityIndex, Spatial } from 'kyr-lang';
 import { ObjectiveTarget, type ResolvedTarget } from './objective-target';
+import { AimPlaces } from '../campaign/aim-places';
+import { AimAdvances } from './aim-advances';
+import { CampaignReading } from './campaign-reading';
 
 // Whom and what the company has a stake in, met first wherever they are: its own family, and whoever and wherever an
 // aim it holds now turns on, as the aim's condition or its words name them (Garret held in the vault; the bridge the
@@ -26,7 +29,13 @@ export class Stakes {
   // aim" after it was packed).
   // Where its author says what it is pursued toward (Objective … toward keeper), that, and nothing else it names: "You
   // owe Tuck … ask Aiden at the inn" is Aiden's, not the creditor's whose yard the page had led back to.
+  // Of several it is pursued toward, those where what advances it could be done now (AimPlaces: "or split wood at the
+  // house", in the dark).
   static named(campaign: Campaign, o: Objective): Set<string> {
+    if ((o.toward?.length ?? 0) > 1) {
+      return new Set(CampaignReading.derived(campaign, `aim places ${o.id}`, [o],
+        () => AimPlaces.open(campaign, o, AimAdvances.schemas(campaign, o))));
+    }
     if (o.toward?.length) { return new Set(o.toward); }
     return Stakes.read(campaign, o);
   }

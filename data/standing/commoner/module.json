@@ -13,6 +13,7 @@
     "party",
     "home",
     "shop",
+    "taproom",
     "storekeeper"
   ],
   "roles": {
@@ -23,6 +24,9 @@
       "type": "place"
     },
     "shop": {
+      "type": "place"
+    },
+    "taproom": {
       "type": "place"
     },
     "storekeeper": {

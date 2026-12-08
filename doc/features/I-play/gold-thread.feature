@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Aims and the gold thread
 
+  Scenario: An aim whose words name two acts leads to the one that can be done now (OR-8040)
+    Spec: test/small/aim-living.test.ts
+    In: earning a living
+    Test: leads to the act that can be done now: the house's wood while the store will not take the company on
+
+  Scenario: A followed aim says how far it has come, quietly beside it (OR-8040)
+    Spec: test/small/aim-living.test.ts
+    In: earning a living
+    Test: says how far it has come where it is followed, quietly beside it: 4 of 20 after two afternoons' wood
+
   Scenario: goes down by the wheel on the gold alone, never twice in one place under one lead
     Spec: test/features/world/aim-lead.pin.test.ts
     In: World › The gold never goes round

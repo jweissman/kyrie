@@ -458,6 +458,8 @@ export class GlanceStage {
     return (
       <p className={`aim${followed ? ' followed' : ''}`} data-id="aim"><span className="label">
         {followed ? 'Following' : 'An aim'}</span>{Typography.curl(Words.upper(offered ? Told.title(aim) : aim))}
+        {/* How far it has come, where it counts (AimProgress, OR-8040): a quiet word, no counter. */}
+        {followed && chosen?.progress && <span className="aim-progress" data-id="aim-progress">{chosen.progress}</span>}
         {/* Not from inside an enclosed place: the compass is the way out there (CN-02). */}
         {place && !CompassStage.of(app) && <ChoiceRow.Button className="set-out" data={{ action: 'aim-map', id: place.id }}
           label={`${place.name}, on the map`} plain="neutral" onClick={() => app.choose(MenuModel.country)} />}</p>

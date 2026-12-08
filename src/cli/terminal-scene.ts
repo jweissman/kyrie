@@ -113,7 +113,9 @@ export class TerminalScene {
     if (!whole && !glanced && !turned) { return []; }
     const d = this.depth;
     if (followed) {
-      return [TerminalColour.bold(TerminalColour.ink('ivory', `Following: ${Typography.plain(followed.text)}`, d), d)];
+      // How far it has come, where it counts (AimProgress, OR-8040), quietly after it.
+      return [`${TerminalColour.bold(TerminalColour.ink('ivory', `Following: ${Typography.plain(followed.text)}`, d), d)}${
+        followed.progress ? ` · ${followed.progress}` : ''}`];
     }
     const aim = AimSaid.of(screen, glanced);
     if (!aim) { return []; }

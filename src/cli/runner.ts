@@ -32,6 +32,7 @@ import { DoableJourneys } from '../presentation/doable-journeys';
 import { Itineraries } from '../presentation/itinerary';
 import { RunnerTalks } from './runner-talks';
 import { MenuTree } from '../frame/menu-tree';
+import { RunnerAims } from './runner-aims';
 import { PlaceQuestion } from '../frame/place-question';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { QuestionAsked } from '../frame/question-asked';
@@ -97,7 +98,7 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
 export interface Next { text: string; act?: string; label?: string; follow?: string }
 // An aim held, as the Notes list it: following one (as Follow this does) takes no time.
 // story: the title of the adventure it is part of; none, a miscellaneous aim (see Stories).
-export interface Aim { id: string; text: string; story?: string; followed?: true }
+export interface Aim { id: string; text: string; story?: string; followed?: true; progress?: string }
 // What an agent may send: an act by its id, a lens to look through, the place looked at whole, every choice, or an aim
 // to follow (none, to follow none).
 // follow: an aim by its id, or by the number the scene says it by ("· follow 1": cold play 2, CL-11).
@@ -182,10 +183,7 @@ export class Runner {
     const { offer: o, under } = this.offer(this.standing.screen, this.glanced());
     return RunnerOffer.flat([...o.primary, ...o.rest, ...under]).some(x => x.id === act || x.does === act);
   }
-  private static aims(screen: Screen): Pick<Said, 'aims'> {
-    return screen.aims?.length ? { aims: screen.aims.map(a => ({ id: a.id, text: Typography.plain(a.text),
-      ...a.story ? { story: a.story.title } : {}, ...a.followed ? { followed: true as const } : {} })) } : {};
-  }
+  private static aims(screen: Screen): Pick<Said, 'aims'> { return RunnerAims.of(screen); }
   private static going(c: Continuance): NonNullable<Said['going']> {
     return { kind: c.kind, ...'witness' in c ? { act: c.witness } : {}, ...c.said ? { said: c.said } : {} };
   }

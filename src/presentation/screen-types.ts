@@ -272,7 +272,9 @@ export interface Screen {
   // parts: what it is made of, each done or not (see AimParts).
   aims?: { id: string; text: string; followed?: true; follow?: string; chosen?: true; own?: true; places?: string[];
     who?: string[]; story?: { id: string; title: string };
-    about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[] }[];
+    about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[];
+    // How far it has come, where it counts toward a number: "5 of 20" (AimProgress, OR-8040).
+    progress?: string }[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a
   // cold chimney), not held until the one named is asked (see Undertakings.leads).
   leads?: { id: string; text: string; ask: string[] }[];
