@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser, SymbolTable, Transitions, VocabularyContext, World } from 'kyr-lang';
+import { ModuleParser, SymbolTable, Transitions, VocabularyContext, World, WorldReceipts,
+  KyrInterpreter } from 'kyr-lang';
 
 // `Action … once` and `done(<act>)` (DIRECTION's instruments item; OR-700/1370/1371's lift): an act written once is
 // offered until it succeeds, and its success is the world's receipt, a fact kept as any other (saved, resumed and
 // replayed with the world), read by `done(<act>)` wherever a condition is written. Lowered to the transition model an
 // act already has (WorldReceipts: its condition denies the receipt, its success asserts it), no runtime of its own;
-// and bound: `done(mend_roof)` is a reference to the act, at the column its name was written.
+// and bound: `done(mend_roof)` is a reference to the act, at the column its name was written. The receipt is the
+// language's one relation keyed by the act's identity (OR-7634), never a done_<id> relation of the act's own.
 const source = `Module r "R" {
   Kind group. Kind place. Relation at(group, place) exclusive.
   Entity shed: place "the shed". Entity party: group "the company".
@@ -17,6 +19,8 @@ const source = `Module r "R" {
 const m = ModuleParser.parse(source);
 class Acts {
   static act(id: string) { return Transitions.ofOperator(m.actions.find(a => a.id === id)!); }
+  static no(this: void): boolean { return false; }
+  static yes(this: void): boolean { return true; }
   static offered(w: World, id: string) { return w.test(m.actions.find(a => a.id === id)!.requires); }
 }
 const { act, offered } = { act: Acts.act.bind(Acts), offered: Acts.offered.bind(Acts) };
@@ -45,9 +49,41 @@ describe('an act written once, and its receipt', () => {
       { file: 'r.kyr', module: ModuleParser.parseWithin(VocabularyContext.none.fork(), source) }] }] });
     const mend = table.act('r', 'mend_roof')!;
     expect(mend.id).toBe('r:act:mend_roof');
-    const [read] = table.referencesTo(mend);
+    const read = table.referencesTo(mend).find(r => r.within === 'act:sleep_dry');
     expect(read).toMatchObject({ within: 'act:sleep_dry', sought: 'act', span: { line: 6, column: 48 } });
-    const receipt = table.lookup('done_mend_roof', 'own', ['relation'], 'r')[0]!;
-    expect(receipt).toMatchObject({ origin: 'lowered', span: { line: 5 } });
+    expect(table.lookup('done_mend_roof', 'own', ['relation'], 'r')).toEqual([]);
+  });
+});
+describe('a receipt, the act\'s own (OR-7634)', () => {
+  it('is the act\'s identity, one receipt of a success, and leads back to where the act was declared', () => {
+    expect(m.relations.map(r => r.name).filter(n => n.startsWith('done_'))).toEqual([]);
+    const w0 = new World(m).apply(m.initial), w1 = Transitions.run(w0, act('mend_roof'), {}).world;
+    expect(w1.related('receipt')).toEqual([expect.objectContaining({ args: ['r:act:mend_roof'] })]);
+    expect(WorldReceipts.held(w1)).toEqual([{ installation: 'r', declaration: 'mend_roof' }]);
+    expect(WorldReceipts.source(m, 'r:act:mend_roof')?.declared).toEqual({ line: 5, column: 3 });
+    // Done again it is refused: never a second receipt.
+    expect(Transitions.run(w1, act('mend_roof'), {}).world.related('receipt')).toHaveLength(1);
+  });
+  it('is written by a success alone: an activity broken off, or a failure, keeps none', () => {
+    const watched = ModuleParser.parse(`Module w "W" {
+  Kind group. Entity party: group "the company". Relation woken(group).
+  Action keep_watch "Keep the watch" once { Requires true. Time 2. Interrupted when woken(party). On success { } }
+  Goal true.
+}`);
+    const t = Transitions.ofOperator(watched.actions.find(a => a.id === 'keep_watch')!);
+    const w0 = new World(watched).apply(watched.initial);
+    const broken = Transitions.run(w0, t, {}, { kept: Acts.no }).world;
+    expect(WorldReceipts.held(broken)).toEqual([]);
+    expect(broken.test(watched.actions[0]!.requires)).toBe(true);
+    const kept = Transitions.run(w0, t, {}, { kept: Acts.yes }).world;
+    expect(WorldReceipts.held(kept)).toEqual([{ installation: 'w', declaration: 'keep_watch' }]);
+  });
+  it('refuses a receipt written by hand: only the act writes its own', () => {
+    const checked = KyrInterpreter.check(`Module f "F" {
+  Kind group. Entity party: group "the company". Action mend "Mend it" once { Requires true. On success { } }
+  Action forge "Forge it" { Requires true. On success { Assert receipt(party). } }
+  Goal true.
+}`);
+    expect('error' in checked && checked.error).toContain('receipt(party)');
   });
 });

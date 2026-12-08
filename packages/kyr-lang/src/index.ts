@@ -55,6 +55,7 @@ export * from './superseded';
 export * from './symbol-references';
 export * from './symbol-table';
 export * from './action-identity';
+export * from './world-receipts';
 export * from './templated-predicates';
 export * from './text-hash';
 export * from './caches';

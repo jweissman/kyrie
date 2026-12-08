@@ -1,32 +1,75 @@
-import type { Module, Operator } from './module';
+import type { Call, Module, Operator, Signature } from './module';
 import type { SymbolOccurrence } from './symbol-references';
+import { ActionIdentities, type ActionIdentity } from './action-identity';
 
-// The receipt of an act written once (`Action mend_roof "Mend the roof" once {…}`): a fact of the world, kept as any
-// other is (saved, resumed and replayed with it), asserted as the act succeeds, and denied by the act's own condition,
-// so that it is offered until it is done and never after. `done(mend_roof)` reads it anywhere a condition is written:
-// the language's lift of the private latch an author had written by hand (a `mend_done` asserted, and `not mend_done`
-// in the act's Requires). An act with parameters keeps one receipt, whoever did it and wherever.
+// The receipt of an act written once (`Action mend_roof "Mend the roof" once {…}`; OR-7634): the world's record that
+// the act was committed, keyed by the act's identity (`receipt(<installation>:act:<name>)`, ActionIdentities), one
+// relation of the language's for every act of every installation, never a relation of the act's own. Written as the
+// act succeeds, and only then (a failure, an activity broken off, writes none); denied by the act's own condition, so
+// that it is offered until it is done and never after; kept as any other fact is (saved, resumed and replayed with the
+// world). `done(mend_roof)` reads it anywhere a condition is written. An act with parameters keeps one receipt, whoever
+// did it and wherever. Installed, its key is its installation's (ModuleNamespace), so two installations of one act keep
+// two receipts; the act, and so where it was declared (Operator.declared), is found by the key (source).
+// The rest of the committed act's record (when, by whom, how it came out) is its event's (CampaignEvent.act).
 export class WorldReceipts {
-  static of(act: string): string { return `done_${act}`; }
+  static readonly relation = 'receipt';
+  static readonly signature: Signature = { name: WorldReceipts.relation, types: ['entity'], exclusive: false };
+  static key(installation: string, act: string): string {
+    return ActionIdentities.key({ installation, declaration: act });
+  }
+  // The receipt of an act of a module (its own id its installation until it is installed), as a condition or a change.
+  static call(installation: string, act: string): Call {
+    return { kind: 'call', name: this.relation, args: [this.key(installation, act)], of: act };
+  }
+  // A receipt read or written: what an installation qualifies, and a check reads by the act, not as an entity.
+  static is(call: Call): boolean { return call.name === this.relation && call.of !== undefined; }
+  // A receipt as a check reads it: one an act's once or done(<act>) names (true: its key is no entity), or none
+  // (false); one named by hand is refused, for the act alone writes its own.
+  static checked(call: Call): boolean {
+    if (call.name !== this.relation) { return false; }
+    if (call.of === undefined) { throw new Error(`receipt(${call.args.join(', ')}): a receipt is an act's own, kept by once`); }
+    return true;
+  }
   // What a call written done(<name>) may be: a receipt read, settled as the module is made (settle).
   static read(name: string, args: readonly string[]): { of?: string } {
     return name === 'done' && args.length === 1 && /^[a-z]\w*$/.test(args[0]!) ? { of: args[0]! } : {};
   }
-  // Each receipt read of a module made, settled: the act's receipt (done_<act>()), or, where the module declares a
-  // relation done of its own, that relation's call as written. True where any was its own (its references change).
+  // Each receipt read of a module made, settled: the act's receipt, or, where the module declares a relation done of
+  // its own, that relation's call as written. True where any was its own (its references change).
   static settle(module: Module, occurrences: readonly SymbolOccurrence[]): boolean {
     const own = module.relations.some(r => r.name === 'done');
+    let read = false;
     for (const o of occurrences) {
       const c = o.call;
       if (!c?.of || c.name !== 'done') { continue; }
-      if (own) { delete c.of; } else { c.name = this.of(c.of); c.args = []; }
+      if (own) { delete c.of; } else { Object.assign(c, this.call(module.id, c.of)); read = true; }
     }
+    if (read) { this.declare(module); }
     return own && occurrences.some(o => o.call && o.call.name === 'done' && o.sought === 'act');
   }
   static lower(module: Module, action: Operator): void {
-    const receipt = { kind: 'call' as const, name: this.of(action.id), args: [] };
-    module.relations.push({ name: receipt.name, types: [], exclusive: false });
+    const receipt = this.call(module.id, action.id);
+    this.declare(module);
     action.requires = { kind: 'and', left: action.requires, right: { kind: 'not', value: receipt } };
-    action.success = [...action.success, { kind: 'assert', call: receipt }];
+    action.success = [...action.success, { kind: 'assert', call: { ...receipt, args: [...receipt.args] } }];
+  }
+  // The language's receipt relation, declared once in a module that keeps or reads one.
+  private static declare(module: Module): void {
+    if (!module.relations.some(r => r.name === this.relation)) {
+      module.relations.push({ ...this.signature, types: [...this.signature.types] });
+    }
+  }
+  // The acts a world holds receipts of, by their identities.
+  static held(world: { related(name: string): readonly Call[] }): ActionIdentity[] {
+    return world.related(this.relation).map(c => this.identity(c.args[0]!)).filter((i): i is ActionIdentity => !!i);
+  }
+  static identity(key: string): ActionIdentity | undefined {
+    const m = /^(.*):act:([^:]+)$/.exec(key);
+    return m ? { installation: m[1]!, declaration: m[2]! } : undefined;
+  }
+  // The act a receipt is of, among a module's acts: where it was declared is its (Operator.declared).
+  static source(module: Pick<Module, 'actions'>, key: string): Operator | undefined {
+    const id = this.identity(key);
+    return id && module.actions.find(a => ActionIdentities.same(a.identity, id));
   }
 }

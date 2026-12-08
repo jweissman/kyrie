@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { ModuleParser, MercyPhrases, SceneLowering } from 'kyr-lang';
+import { ModuleParser, MercyPhrases, SceneLowering, WorldReceipts } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 
@@ -14,7 +14,7 @@ const phrases = MercyPhrases.library(readFileSync(join(import.meta.dir, '../../d
   'scene.mercy');
 const bell = (more = '') => `Module bell "A bell" {
   Place yard "the yard" is wilderness.
-  Action ring(actor: group) "Ring the bell" {
+  Action ring(actor: group) "Ring the bell" once {
     Requires able(actor)${more}. Time 1.
   }
 }`;
@@ -90,6 +90,23 @@ describe('an act known by its identity (OR-7968)', () => {
       const shared = s.campaign.offered().find(a => a.schema === 'wait')!;
       await s.perform(shared.id);
       expect(s.receipts.at(-1)!.act).toEqual({ installation: 'world_core', declaration: 'wait' });
+    });
+  }, 20000);
+  it('keeps one receipt for each installation\'s act, by its identity, through a save and a resume (OR-7634)', async () => {
+    await within(async dir => {
+      const s = await PlaySession.start(campaign(dir, bell()), 'act-identity', new NodeBundleSource());
+      const offered = (schema: string) => s.campaign.offered().some(a => a.schema === schema);
+      await s.perform(s.campaign.offered().find(a => a.schema === 'east__ring')!.id);
+      expect(WorldReceipts.held(s.campaign.world)).toEqual([{ installation: 'east', declaration: 'ring' }]);
+      // East's bell is rung once; west's is another act, and home's wait reads home's own ring's receipt.
+      expect([offered('east__ring'), offered('west__ring'), offered('home__own_wait')]).toEqual([false, true, true]);
+      const at = WorldReceipts.source(s.campaign.module, 'east:act:ring')!.declared;
+      expect(at).toEqual({ file: expect.stringContaining('bell.kyr'), line: 3, column: 3 });
+      await s.perform(s.campaign.offered().find(a => a.schema === 'home__ring')!.id);
+      expect(offered('home__own_wait')).toBe(false);
+      const resumed = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())) as ReturnType<PlaySession['checkpoint']>);
+      expect(WorldReceipts.held(resumed.campaign.world)).toEqual(WorldReceipts.held(s.campaign.world));
+      expect(resumed.campaign.offered().some(a => a.schema === 'home__own_wait')).toBe(false);
     });
   }, 20000);
   it('refuses a reference to no act before installation, where it was written', async () => {

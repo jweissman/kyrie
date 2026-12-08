@@ -15,6 +15,7 @@ import { Guards } from './guards';
 import { Settling } from './settling';
 import { ModuleDiagnosticText } from './module-diagnostic-text';
 import { VerbDeclarations } from './verb-declarations';
+import { WorldReceipts } from './world-receipts';
 
 // Name lookups for one validation pass; validation reads every action, so linear scans make it quadratic.
 interface Lookup { entities: ReadonlyMap<string, Entity>; relations: Signature[]; predicates: Signature[] }
@@ -308,15 +309,16 @@ export class ModuleCompiler {
     const signature = this.index(signatures).get(call.name);
     if (!signature || signature.types.length !== call.args.length) {
       const shape = signature ? `; it is ${ModuleDiagnosticText.shape(signature)}` : '';
-      throw new Error(ModulePositions.message(this.positions?.call(call),
-        `Unknown function or arity: ${World.format(call)}${shape}`));
+      throw new Error(ModulePositions.message(this.positions?.call(call), `Unknown function or arity: ${World.format(call)}${shape}`));
     }
     if (this.noted) {
       const label = (['p', 'r', 'm', 'c'] as const).find(l => this.list(module, l) === signatures);
       this.noted.push(label ? `s ${label} ${call.name} ${signature.types.join(',')}` : CheckedActions.unknown);
     }
+    // A receipt names its act by its identity, bound as the module was made (WorldReceipts), not an entity; and only
+    // an act's once or done(<act>) names one (OR-7634).
     call.args.forEach((arg, i) => {
-      if (arg.startsWith('?') || (signature.types[i] === 'number' && (/^\d+$/.test(arg) || bindings[arg] === 'number'))) {
+      if (WorldReceipts.checked(call) || arg.startsWith('?') || (signature.types[i] === 'number' && (/^\d+$/.test(arg) || bindings[arg] === 'number'))) {
         return;
       }
       const type = bindings[arg] ?? this.type(module, arg);

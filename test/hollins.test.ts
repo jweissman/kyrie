@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { WorldReceipts } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Hollins, home, k } from './support/hollins';
@@ -176,7 +177,8 @@ describe('Behind the Wainscot: builds and smaller stories', () => {
   it('the letter with the black seal delivered, answered, and carried to the stone on the moor', async () => {
     const g = await Hollins.start();
     await g.fixture('stone');
-    expect(g.holds('done_lay_reply')).toBe(true);
+    // The Lady's reply laid once: its receipt, the act's own and keyed by its identity (OR-7634), not a done_ latch.
+    expect(WorldReceipts.held(g.j.campaign.world)).toContainEqual({ installation: 'hollins', declaration: 'lay_reply' });
     expect(g.holds('stoneTurned', 'party')).toBe(true);
     expect(g.page).toMatch(/single dried flower/);
   }, 300000);

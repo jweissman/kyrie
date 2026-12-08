@@ -42,6 +42,7 @@
     "press": {"tier": "projection", "by": ["src/ui/choice-grouping.ts", "src/presentation/choice-list.ts"]},
     "answers": {"tier": "lowered", "by": ["packages/kyr-lang/src/put-questions.ts", "packages/kyr-lang/src/transition.ts"], "note": "its act run through the transition IR on the host (HostTransitions' talk)"},
     "parameters": {"tier": "reference", "by": ["packages/kyr-lang/src/transition.ts"]},
+    "declared": {"tier": "tooling", "by": ["packages/kyr-lang/src/action-identity.ts", "packages/kyr-lang/src/world-receipts.ts"], "note": "where an act was declared, what its receipt leads back to (OR-7634)"},
     "identity": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts", "src/campaign/campaign.ts"], "note": "an Action's or a Topic's one identity (OR-7968): what the reference's trace and the host's event and receipt record the act committed by"},
     "recalls": {"tier": "projection", "by": ["src/presentation/choice-ids.ts", "src/presentation/glance.ts"], "note": "the question a topic asked again asks once more, set by its copy (WorldConstructs.recall): known so by every client, never by its id's suffix"},
     "actor": {"tier": "host-only", "by": ["src/campaign/action-time.ts", "src/campaign/action-schemas.ts"]},

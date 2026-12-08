@@ -7,7 +7,7 @@ Module origin "Your aunt's weir" {
   // What came of Ifan Rhys's boat under the shut gate, the gate's own relations (data/goings-on/iscoed-gate).
   Relation letThrough(group). Relation turnedBack(group). Relation named(group).
   Relation nestHeard(group).
-  Relation lifted(group). Relation sold(group).
+  Relation sold(group).
   Entity lease: fact "The weir at {hamlet} is yours on the reeve's lease. Five coin is owed to the reeve of {town} at the quarter-day, a month off.".
   Kind lease_kind "Tegwen's lease" is document teaching lease worth 0 weighing 1 described "A strip of parchment, much folded, in the reeve's clerk's hand: the eel-weir at the second bend below the sea-gate, with its stakes, wattles and traps, to Tegwen and her heirs, at five coin the quarter. Under it, in your aunt's careful capitals: TO GO TO MY SISTER'S CHILD.".
   Kind eel_kind "a creel of eels" is treasure worth 3 weighing 4 described "A wicker creel, wet and heavy and moving.".
@@ -22,16 +22,16 @@ Module origin "Your aunt's weir" {
   Initially Assert established(lease). Initially Assert knows(party, failing). Initially Assert knows(party, tide).
   Observe arrival at hamletgreen as fixture when watch(clock) < 1 "Your aunt Tegwen is a month buried, and her eel-weir is yours: her lease came to you from the reeve's clerk, folded small. Her door in {hamlet} has a wreath of dried rushes on it, and her nets are still on the fence. Below the last houses the fen goes away green and flat. Above the hamlet, where the river meets the sea-bank, stands a squat stone gatehouse. From under it comes a sound you do not remember from when you were a child. It is the sea, running in.".
   Observe charge at hamletgreen as feature when watch(clock) < 2 "'You'll be Tegwen's,' says the woman at the next door, and looks you over. 'Nest. I kept her weir going since the burying. The traps want lifting every morning or the eels rot in them.' She nods up at the gatehouse. 'And the gate's not shut since the new moon. Spring tide's in six days. When the sea comes over, there's no weir, and no Gatesend either.'".
-  Observe weir_scene at weir when not lifted(party) "A fence of stakes and wattle runs out across the channel in a long V, with a wicker trap at its point. The water through it is running the wrong way: in from the sea, not out.".
-  Observe weir_lifted at weir when lifted(party) "The weir's trap is lifted and set again. The water through the wattles still runs the wrong way.".
+  Observe weir_scene at weir when not done(lift_trap) "A fence of stakes and wattle runs out across the channel in a long V, with a wicker trap at its point. The water through it is running the wrong way: in from the sea, not out.".
+  Observe weir_lifted at weir when done(lift_trap) "The weir's trap is lifted and set again. The water through the wattles still runs the wrong way.".
   Initially Assert handed(lease_scroll, party).
   Item creel "a creel of eels" is eel_kind at weir hidden until lifted_once.
   Entity lifted_once: fact "The weir's trap held a creel of eels this morning.".
-  Action lift_trap "Lift the weir's trap" at weir {
+  Action lift_trap "Lift the weir's trap" once at weir {
     Time 1 hours.
-    Requires not lifted(actor) and not dark().
+    Requires not dark().
     Result "Waist-deep in the cold channel, you work the trap loose from its stake and haul it up streaming. Eels, a creelful, black and furious. You set the trap again, as Tegwen taught you a long time ago.".
-    On success { Assert lifted(actor). Assert knows(actor, lifted_once). }
+    On success { Assert knows(actor, lifted_once). }
   }
   Topic sell_eels with nest "Sell Nest the creel of eels" when holding(actor, eel_kind) and not sold(actor) once {
     Says "Nest weighs the creel and counts out three coin. 'Tegwen got four. Tegwen didn't let them sit.'".
@@ -68,7 +68,7 @@ Module origin "Your aunt's weir" {
   }
   // The life's own errand (OR-247: the lease was in the pack and never an aim, and the sea-gate's story took the life
   // over): the weir is the company's, and kept by lifting its trap and selling what is in it, Nest's way.
-  Objective weir_lift when not lifted(party) and not sold(party) toward weir by hamletgreen "Lift the trap at Tegwen's eel-weir. It is below {hamlet}, and Nest says it wants lifting every morning.".
-  Objective weir_sell when lifted(party) and not sold(party) toward nest "Bring the creel of eels from Tegwen's weir to Nest, and sell it her: she takes them to {town}.".
+  Objective weir_lift when not done(lift_trap) and not sold(party) toward weir by hamletgreen "Lift the trap at Tegwen's eel-weir. It is below {hamlet}, and Nest says it wants lifting every morning.".
+  Objective weir_sell when done(lift_trap) and not sold(party) toward nest "Bring the creel of eels from Tegwen's weir to Nest, and sell it her: she takes them to {town}.".
   Goal false.
 }

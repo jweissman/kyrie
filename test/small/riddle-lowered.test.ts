@@ -27,7 +27,11 @@ const world = (rite: string) => `Place shrine "the shrine" is room at 0, 0. Comp
   Entity wood_mark: fact "a mark". Initially Assert established(wood_stones_known).
   Initially Assert knows(party, wood_stones_known).
   ${filled(rite)}`;
-const lowered = (rite: string) => SemanticRecords.unwritten(ModuleParser.parse(`Module r "r" {\n${world(rite)}\n  Goal true.\n}`));
+// Where each act was declared is its own text's (Operator.declared, OR-7634), as its sites are: not compared.
+const lowered = (rite: string) => {
+  const m = SemanticRecords.unwritten(ModuleParser.parse(`Module r "r" {\n${world(rite)}\n  Goal true.\n}`));
+  return { ...m, actions: m.actions.map(({ declared: _at, ...a }) => a) };
+};
 const walk = async (rite: string, ...steps: string[]) => {
   const t = await Tiny.start(world(rite), { horizon: [] });
   await t.play('Talk to Mother Ash', ...steps);
