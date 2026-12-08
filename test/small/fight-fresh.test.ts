@@ -36,7 +36,7 @@ describe('what just happened, on a phone', () => {
     const html = drawn(f);
     expect(latest.length).toBeGreaterThan(0);
     expect((html.match(/class="told latest"/g) ?? []).length).toBe(latest.length);
-    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('aria-live="polite"');
     expect(html).not.toContain('<button');
   }, 20000);
   it('says how the fight ended and what it cost once it is over', async () => {

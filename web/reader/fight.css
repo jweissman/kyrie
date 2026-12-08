@@ -576,6 +576,9 @@
   .fight .turn .fresh p { margin: 0 0 4px; font: 400 15px/1.4 var(--told); color: var(--ivory); }
   .fight .turn .fresh .after { font: 500 13.5px/1.45 var(--do); color: var(--dim); }
   .fight .turn .fresh .aftermath { margin: 6px 0 0; padding: 6px 0 0; font-size: 13.5px; }
+  /* Told once (OR-8004): what Fresh says is not drawn again in the log, which on a phone may stand in view beside it
+     (one foe leaves the log room under the field); the log there is the fight before, Fresh its newest. */
+  .fight .beat [data-fresh] { display: none; }
 }
 
 /* The hand's rows never move once placed (the owner's playtest, 5 December: "menu action items kept getting pushed

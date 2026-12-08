@@ -62,7 +62,8 @@ export class FightStage {
       if (el && !log && combat.exchanges.length && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
         // At its foot, but never past the newest line's head: what is coming, said under it, may run under the fold
         // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
-        const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].at(0);
+        // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh).
+        const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].find(e => e.getClientRects().length);
         const head = latest ? latest.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 8 : Infinity;
         el.scrollTop = Math.min(el.scrollHeight, head);
       }
@@ -166,7 +167,8 @@ export class FightStage {
   }
   // What the fight cost the company, each by how they stood as it began, and what is still to do (the product-design
   // review's PD-13: an end that told what was won, never what it cost or what remained).
-  static Aftermath({ app }: { app: ReaderApp }) {
+  // fresh: drawn again in Fresh on a phone, so the log's own copy is not drawn there (data-fresh: fight.css).
+  static Aftermath({ app, fresh }: { app: ReaderApp; fresh?: boolean }) {
     const frame = app.state.frame!, combat = frame.combat!, began = app.state.fight?.began ?? {};
     // Hurt and healed in it is said so (a warrior brought to 6 of 16 by the goblin chief, his second wind taken, had
     // been "unhurt": Mission 20's first cold round).
@@ -179,7 +181,7 @@ export class FightStage {
           : f.hp < f.maxHp ? `${f.name} ${f.hp} of ${f.maxHp}` : `${f.name} unhurt`;
     });
     const aim = Followed.of(frame.screen);
-    return <div className="aftermath" data-region="aftermath">
+    return <div className="aftermath" data-region="aftermath" data-fresh={fresh || undefined}>
       <p><span className="label">What it cost</span>{Typography.curl(cost.join(' · '))}</p>
       {aim && <p><span className="label">Still to do</span>{Typography.curl(aim)}</p>}
     </div>;
@@ -195,9 +197,11 @@ export class FightStage {
   // tells, then the rounds as one log in the Spectrum's grammar (RoundsTold: each round said where it begins, what
   // came since the company last acted bright), what is coming, and how it stands. How a blow fell, its dice, is in the
   // fight so far (its log, blow by blow), as the Spectrum tells none in the field.
+  // What Fresh says again on a phone is marked (data-fresh) and not drawn in the log there (fight.css, OR-8004: with one
+  // foe the log stood in view beside Fresh, and the newest lines and the end were read twice).
   static Field({ app, first }: { app: ReaderApp; first: boolean }) {
     const frame = app.state.frame!, combat = frame.combat!, ours = new Set(combat.allies.map(a => a.id));
-    const lines = RoundsTold.lines(combat.exchanges, ours);
+    const lines = RoundsTold.lines(combat.exchanges, ours), fresh = FightStage.fresh(lines), over = !!combat.outcome;
     return <>
       {frame.opening.filter(Boolean).map((l, i) => <p key={`o${i}`} className="began">{Typography.curl(l)}</p>)}
       {first && combat.standing && !combat.exchanges.length && <p className={`began reckoning ${combat.standing.danger}`}
@@ -205,30 +209,36 @@ export class FightStage {
       {combat.moment && <p className="moment">{Typography.curl([combat.reckoned ?? '', combat.moment === 'seen'
         ? 'It has not reached you yet.' : 'It is on you, but not yet round you.'].filter(Boolean).join(' '))}</p>}
       {first && combat.known?.map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
-      {lines.map((l, i) => <p key={`r${i}`} className={`told ${l.kind}`}>{Typography.curl(l.text)}</p>)}
+      {lines.map((l, i) => <p key={`r${i}`} className={`told ${l.kind}`} data-fresh={fresh.has(i) || undefined}>
+        {Typography.curl(l.text)}</p>)}
       {combat.ours && !combat.outcome && (combat.coming ?? []).map(l => <p key={l} className="coming">{Typography.curl(l)}</p>)}
       {combat.halted && combat.halted !== combat.grind && !combat.outcome && <p className="moment halted"
         data-region="halted">{Typography.curl(combat.halted)}</p>}
-      {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
-      {combat.outcome && <FightStage.Aftermath app={app} />}
+      {(combat.after ?? []).map(l => <p key={l} className="after" data-fresh={over || undefined}>{Typography.curl(l)}</p>)}
+      {over && <FightStage.Aftermath app={app} fresh />}
     </>;
   }
   // What just happened, where a phone's eye is (OR-7160; the owner's sheet of 2 December: on a phone the telling stood
   // under the foes in the one scrolling field, so the bars moved and the blows that moved them were never read, the end
   // included): between the foes and whose turn, the newest two lines of the engine's own telling (RoundsTold's latest:
   // what came since the company last acted), and once the fight is over, how it ended and what it cost, before the way
-  // on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away, so it is
-  // hidden from a reader (the log says them) and drawn only where the log is out of view (fight.css: not on a wide
-  // screen, where the log stands in its own column at its newest).
+  // on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away. Drawn only on
+  // a phone or an upright screen (fight.css: not on a wide screen, where the log stands in its own column at its
+  // newest), and there the log's own copies of these lines are not drawn (data-fresh, OR-8004), so each is told once:
+  // the log the fight before, this its newest, read (and said to a reader) here.
   static Fresh({ app }: { app: ReaderApp }) {
     const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
-    const latest = RoundsTold.lines(combat.exchanges, ours).filter(l => l.kind === 'latest').slice(-2);
+    const lines = RoundsTold.lines(combat.exchanges, ours), latest = [...FightStage.fresh(lines)].map(i => lines[i]!);
     if (!latest.length && !combat.outcome) { return null; }
-    return <div className="fresh" aria-hidden="true" data-region="fresh">
+    return <div className="fresh" aria-live="polite" data-region="fresh">
       {latest.map((l, i) => <p key={`f${i}`} className="told latest">{Typography.curl(l.text)}</p>)}
       {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </div>;
+  }
+  // Which of the telling's lines Fresh says again on a phone: the newest two of what came since the company last acted.
+  static fresh(lines: readonly { kind: string }[]): Set<number> {
+    return new Set(lines.flatMap((l, i) => l.kind === 'latest' ? [i] : []).slice(-2));
   }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
   static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];
