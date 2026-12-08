@@ -34,3 +34,11 @@ Feature: Two rules met coherently: side effects and secondary collisions
       owner, 7 December (asks/2026-12-07-maturity-path.md, §7)
     Status: open (7 Dec)
     When: M22-beta, Instruments
+
+  Scenario: A game begins with its rules fired once, before anyone acts, as the reference begins a module
+    Spec: test/small/rule-fixed-point.test.ts
+    In: a watch's rules, to a fixed point
+    Test: fires a module's rules as it begins, before anyone acts
+    Sources: OR-7975 (the nightly's kyr lint, 7 December: the oracle's 3 tiny worlds differing at the start); the
+      fragment corpus beside the reference (`bun scripts/kyr-oracle.ts oracle.jsonl --check`: 0 differ)
+    Note: one that says something waits for the first watch (OR-8030)
