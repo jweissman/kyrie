@@ -1763,6 +1763,7 @@
     "test/small/fight-draws.test.ts": 1656,
     "test/small/fight-field.test.ts": 2001,
     "test/small/fight-foe-plates.test.ts": 253,
+    "test/small/fight-fresh-once.test.ts": 1473,
     "test/small/fight-fresh.test.ts": 2676,
     "test/small/fight-last-blow-told.test.ts": 314,
     "test/small/fight-line.test.ts": 498,

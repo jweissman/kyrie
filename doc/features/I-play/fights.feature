@@ -490,6 +490,13 @@ Feature: Fights that cost
     In: Conflict › The fight's head
     Test: is a sword and the round in words, and the fight page draws no red of its own
 
+  Scenario: draws its newest lines once on a phone: in Fresh, and not again in the log
+    Spec: test/small/fight-fresh-once.test.ts
+    In: a fight told once on a phone
+    Test: draws its newest lines once: in Fresh, and not again in the log
+    Sources: OR-8004 (cold play impatient-presser-1, 7 Dec: "Combat log lines printed twice"); contact sheet of the
+      fight walk (KYRIE_FIGHT_BLOWS=1, 1x1 and 2x3) at 1280x800 and 390x844, before and after
+
   @OR-7739 @P2 @direction
   Scenario: Asperity: tactics and terrain in a fight
     Wanted: "Combat unsatisfying, partly challengelessness and zero asperity": tactics and terrain that make a fight's
