@@ -165,12 +165,19 @@ export class DeepSites {
     const lines = [...this.kyr('levels', {}), ...this.kyr('hungry', { site: layout.site }),
       ...rooms.flatMap(r => this.kyr('levelof', { room: r.id, level: layout.levels[r.level]!.id })),
       ...restful.flatMap(r => this.kyr('restful', { room: r.id }))];
-    for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
+    // Not the savage of the first level, whose way in is secure (DeepPacing.secured): what falls on whoever comes in
+    // keeps its own room there, never coming along the way in to the company (s7's barrow dead, kept off the passage,
+    // had come into it from their recess after its fight, on a watch's die: the lead, 8 December).
+    for (const c of content.filter(x => this.roams(x))) {
       const id = c.dwellers!.id, level = layout.levels[c.room.level]!.id;
       lines.push(...this.kyr('wanders', { id, level, says: this.q(`Coming along`
         + ` ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`) }));
     }
     return lines;
+  }
+  private static roams(x: DeepContent): boolean {
+    const temper = x.dwellers?.group.temperament;
+    return !!x.dwellers && !x.dwellers.elite && (temper === 'territorial' || (temper === 'savage' && x.room.level > 0));
   }
   // The land round it, while what keeps its bottom is there and after: told outside, and what each skill reads in it.
   // Under the old woods, what the ledge at the stair's foot shows of it, never the open country's (OR-1940).

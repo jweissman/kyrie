@@ -63,4 +63,21 @@ describe('the first dungeon\'s way in', () => {
     expect(first?.mortal).toBe(false);
     expect(first?.danger).not.toMatch(/grave|deadly/);
   }, 300_000);
+  // Kept secure after the company has been down (the lead, 8 December): each savage and territorial band of a level
+  // went about it (DeepSites' wanders rule: on a watch's die it comes to wherever the company is on its level), so on
+  // s7 the barrow's dead, kept in the recess, came into the passage after its fight and stood on the way in. Now the
+  // savage of the first level keep their own rooms; the territorial still go about it, and the savage below. Read from
+  // the module's own rules, on the life the last case played.
+  it('writes no wandering for a savage band of the first level, and still writes it for those below and the rest', () => {
+    const w = QuantityExpeditions.session!.campaign.world, rules = new Set((w.module.rules ?? []).map(r => r.id));
+    const level = (room: string) => w.related('region__deepLevelOf').find(r => r.args[0] === room)?.args[1];
+    const savage = w.related('temperament').filter(r => r.args[1] === 'temper_savage').map(r => r.args[0]!)
+      .filter(g => g.startsWith('region__s1_ud_'));
+    const first = (g: string) => level(w.one('at', g) ?? '') === 'region__s1_ud_barrow';
+    expect(savage).toContain('region__s1_ud_barrow_recess2_dwellers');
+    expect(savage.filter(first).filter(g => rules.has(`${g}_wanders`))).toEqual([]);
+    expect(savage.filter(g => !first(g)).some(g => rules.has(`${g}_wanders`))).toBe(true);
+    expect(w.related('temperament').some(r => r.args[1] === 'temper_territorial' && rules.has(`${r.args[0]}_wanders`)))
+      .toBe(true);
+  });
 });
