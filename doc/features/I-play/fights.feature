@@ -578,3 +578,10 @@ Feature: Fights that cost
     Spec: test/features/conflict/out-of-reach.pin.test.ts
     In: Conflict › Out of reach
     Test: the warded is no one a foe can aim at, nor caught with the rest; it can still aim at itself
+
+  @OR-8130 @P3 @requirement
+  Scenario: The SRD migration picked up again, and Orsino's orphans passed over
+    Wanted: The SRD migration by proof slices again (a row migrates when the player can meet its defining behaviour), and a last
+      pass over data/catalog/orsino for content no proof slice carries, each listed with what would prove it; no
+      catalogue import | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
+    Status: open (9 Dec)

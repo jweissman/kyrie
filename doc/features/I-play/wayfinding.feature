@@ -200,3 +200,11 @@ Feature: Wayfinding and bearings
       and compass (OR-7899) | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Instruments
+
+  @OR-8128 @P2 @requirement
+  Scenario: Outdoors between regions, indoors on a storey, and the hex at once
+    Wanted: The place-mark and the rows say which tier the company stands in: outdoors, a region of the hex, travelling to an
+      adjacent region or into a site; indoors, a site's room and storey ("The mill · cellar"). The hex at once is an
+      instrument page drawn outdoors, opened by an act from a height or a map found, laying out what the character knows:
+      regions, sites within them, ways between, the unknown blank | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
+    Status: open (9 Dec)

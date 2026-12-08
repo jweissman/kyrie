@@ -8,3 +8,11 @@ Feature: Threads tying a town to its country
     Spec: test/features/world/threads-tied.pin.test.ts
     In: World › A town's threads tied to what the country holds
     Test: names the hobs and Holyking in the word of the bell, and Holyking holds the hobs and the bell
+
+  @OR-8127 @P2 @requirement
+  Scenario: A feature calls for a keeper, and a keeper carries hooks
+    Wanted: World assembly in chains: a generated lake calls for a fisher's hut, the hut a fisher drawn by Deem's character
+      template (Markov name, calling, temperament), the fisher one or two hooks from the feature's hook table, each a
+      situation of the repertoire (OR-310, OR-311) instantiated with the local cast; the same tables rolled at play time
+      by an Explore roll that lands on a hook | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
+    Status: open (9 Dec)
