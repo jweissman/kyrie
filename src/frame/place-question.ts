@@ -161,12 +161,13 @@ export class PlaceQuestion {
     }
     return { rows, groups };
   }
-  // Each row's standing on the page after the four, first first: its tier (a way an aim names, a row whose mark bears
+  // Each row's standing on the page after the four, first first: its tier (a way an aim names or the act just done
+  // told of by name, Glance.pointed: the hill-path after Look up at the hill, OR-8006; a row whose mark bears
   // an opportunity, a way to somewhere not yet been, the rest), and within a tier above the rest the order the
   // glance's offer ranks it in.
   private static worth(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, rest: Choice[]): Worth {
     const g = frame.leaf.glance;
-    return { marked: this.marks(menu, rest), aimed: new Set(g?.aimed ?? []),
+    return { marked: this.marks(menu, rest), aimed: new Set([...g?.aimed ?? [], ...g?.pointed ?? []]),
       unseen: new Set(frame.screen.exits.filter(e => !e.visited && !e.crosses).map(e => e.id)),
       ranked: new Map((g?.offer?.rest ?? []).flatMap((o, i) => [[o.choice, i], [o.command ?? '', i]])) };
   }
@@ -193,9 +194,11 @@ export class PlaceQuestion {
   // own rows are their own pages', reached by the row that opens them. The ways first (where one can go is what a
   // player at a loss looks for: the owner's playtest of 27 November, "pointless wandering"), then whoever is here,
   // then what is at hand, then the company's own (its waits among them), each in the scene's order.
+  // Each standing alone in the question's rows, so in its whole words (Choice.alone, SceneModel.bare): under the dog,
+  // "Make much of"; among the rest of the scene, "Make much of Moss" (OR-8081: three rows had read "Make much of").
   private static top(menu: MenuNode): Choice[] {
     return menu.choices.map((c, i) => ({ c, i })).sort((a, b) => this.rank(a.c) - this.rank(b.c) || a.i - b.i)
-      .map(x => x.c);
+      .map(x => x.c.alone ? { ...x.c, label: x.c.alone } : x.c);
   }
   // What the lenses give that the scene's rows do not hold (standing one's ground before a threat, a blow at someone
   // dangerous on the picture), so that with no lens earned nothing they gave is out of reach (OR-1491); never a way

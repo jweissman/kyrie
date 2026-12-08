@@ -83,6 +83,19 @@ export class MenuCensus {
       && !far.has(a.choice) && !MenuCensus.reached(ids, a))
       .map(a => `${a.choice} (${a.label})`))];
   }
+  // Each selectable row of every page of the place's question whose words are empty or end unfinished, naming nothing
+  // ("Make much of": OR-8081; AGENTS.md: every selectable row has a nonempty, intelligible label).
+  static unnamed(frame: Frame): string[] {
+    const first = frame.question?.place;
+    if (!first) { return []; }
+    const rows = Array.from({ length: first.page.of }, (_, n) => {
+      const q = MenuTree.question(frame, { kind: 'place', page: n }).place;
+      return q ? [...q.rows, ...q.controls].map(r => ({ id: r.id, words: q.depths?.[r.id]?.title ?? r.label })) : [];
+    }).flat();
+    return [...new Set(rows.filter(r => !r.words.trim() || MenuCensus.dangling.test(r.words.trim()))
+      .map(r => `${r.id} ("${r.words}")`))];
+  }
+  private static readonly dangling = /\b(of|a|an|the|some|with|to|for|from|on|in|at|into|about|by)$/i;
   private static reached(ids: Set<string>, a: { choice: string; command?: string; subject?: string }): boolean {
     if (ids.has(a.choice) || (a.command && ids.has(a.command))) { return true; }
     const of = [a.subject, /^(.+?)[#/]/.exec(a.choice)?.[1]].filter((x): x is string => !!x);

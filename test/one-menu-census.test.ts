@@ -16,7 +16,8 @@ import { ContinuityCensus } from '../scripts/continuity-census';
 // engine's (its four, or the place's question: its pages and Something else…), none of the page's own, and at most four
 // of them promoted. And nothing earned on the rail where nothing is earned (OR-1491; the diamond, the compass and the
 // book are the character's own from the start, OR-1880; the mage, a scholar, has the journal), and every
-// act the lenses would have given within reach of the one menu (MenuCensus.unreached). The census is printed,
+// act the lenses would have given within reach of the one menu (MenuCensus.unreached), and every row's words naming
+// what it is done to, none empty or ending unfinished (MenuCensus.unnamed, OR-8081). The census is printed,
 // for the commit to quote.
 describe('every resting page of the census walks', () => {
   for (const w of ContinuityCensus.walks) {
@@ -37,10 +38,11 @@ describe('every resting page of the census walks', () => {
         pages.push(c);
         const place = frame.question?.place;
         if (place) { paged.push({ of: place.page.of, top: place.page.top ?? place.page.of }); }
-        const lost = MenuCensus.unreached(frame);
+        const lost = MenuCensus.unreached(frame), unnamed = MenuCensus.unnamed(frame);
         const why = [c.menus !== 1 ? `${c.menus} menus (${c.holders.join(' ')})` : '',
           c.promoted > 4 ? `${c.promoted} promoted` : '', c.sources.opener ? `${c.sources.opener} rows of the page's own` : '',
-          c.rail && !screen.surfaces?.length ? 'a rail, nothing earned' : '', lost.length ? `out of reach: ${lost.join('; ')}` : ''].filter(Boolean);
+          c.rail && !screen.surfaces?.length ? 'a rail, nothing earned' : '', lost.length ? `out of reach: ${lost.join('; ')}` : '',
+          unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : ''].filter(Boolean);
         if (why.length) { wrong.push(`t${turn} ${screen.place.id}: ${why.join(', ')}`); }
       }
       const sum = (f: (c: Counted) => number) => pages.reduce((n, c) => n + f(c), 0);
