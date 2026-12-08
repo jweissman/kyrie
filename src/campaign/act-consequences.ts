@@ -1,4 +1,4 @@
-import { ObservationText, type Change, type World } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Change, type World } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
 // What an act did to the company, typed, from its committed change set (OR-8131; the owner, 9 December: "we can't tell
@@ -11,13 +11,14 @@ import type { CombatEvent } from '../model';
 export type ActConsequence =
   | { kind: 'gained' | 'lost'; item: string; name: string; by: string; owner: string }
   | { kind: 'quantity'; of: string; name: string; delta: number }
-  | { kind: 'joined' | 'parted'; who: string; name: string };
+  | { kind: 'joined' | 'parted'; who: string; name: string }
+  | { kind: 'opened'; way: string; name: string };
 export class ActConsequences {
   static of(company: string | undefined, before: World, after: World): ActConsequence[] {
     if (!company) { return []; }
     const changes = after.changesSince(before), members = this.members(company, before, after);
     return [...this.things(changes, members, before, after), ...this.held(changes, members, before, after),
-      ...this.people(changes, company, before, after)];
+      ...this.people(changes, company, before, after), ...this.opened(changes, company, before, after)];
   }
   // As the committed event carries them: none, where the act did nothing to the company.
   static on(company: string | undefined, before: World, after: World): { consequences?: ActConsequence[] } {
@@ -58,6 +59,21 @@ export class ActConsequences {
     }
     return [...by].filter(([, delta]) => delta !== 0).map(([of, delta]) => ({ kind: 'quantity' as const, of, delta,
       name: ObservationText.label(after, of) }));
+  }
+  // A way the company could not pass before and can now (passable), of those whose state, or a thing's on it (what
+  // bars it), the act changed: the rope dropped, the web cut, the door unbolted.
+  private static opened(changes: readonly Change[], company: string, before: World, after: World): ActConsequence[] {
+    const changed = new Set(changes.filter(c => c.call.name === 'state').map(c => c.call.args[0]!));
+    if (!changed.size || !after.module.queries.some(q => q.name === 'passable')) { return []; }
+    const on = new Set(after.relates('on') ? after.related('on').filter(r => changed.has(r.args[0]!))
+      .map(r => r.args[1]!) : []);
+    const ways = new Set(after.module.entities.filter(e => e.type === 'passage').map(e => e.id));
+    return [...new Set([...changed, ...on])].filter(way => ways.has(way)
+      && !this.passable(before, way, company) && this.passable(after, way, company))
+      .map(way => ({ kind: 'opened' as const, way, name: ObservationText.label(after, way) }));
+  }
+  private static passable(w: World, way: string, company: string): boolean {
+    return w.test(ModuleWriter.call('passable', way, company));
   }
   private static moved(changes: readonly Change[], kind: 'assert' | 'retract', company: string): string[] {
     return changes.filter(c => c.kind === kind && c.call.name === 'memberOf' && c.call.args[1] === company)

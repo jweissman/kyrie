@@ -23,7 +23,8 @@ type Observed = NonNullable<Campaign['module']['observations']>[number];
 // LineMoments.moment), what it gained (Narration.gain), and whether it tells a roll made outside a fight (a check:
 // what was rolled, against what); carried on as it is told, never read back from its words nor joined to them by
 // its words (OR-5201, OR-5203).
-export type FeedbackLine = Tidied & { rolled?: true };
+// item: of a thing taken (a gain's), its entity, so that the telling can fold several into one (ToldConsequences).
+export type FeedbackLine = Tidied & { rolled?: true; item?: string };
 export interface ActionFeedback {
   // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
   attempt: string; result: string; resources: string[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
@@ -282,6 +283,7 @@ export class ActionFeedbackView {
     dice = true): FeedbackLine {
     const text = CombatPresenter.format(e, at.names, dice);
     return { text, ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names, text),
+      ...e.type === 'gain' && e.item ? { item: e.item } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };
   }
   private static blows(events: CampaignEvent['combat'], before: PlayerSnapshot,
