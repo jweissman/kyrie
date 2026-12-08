@@ -60,7 +60,12 @@ describe('a receipt, the act\'s own (OR-7634)', () => {
     const w0 = new World(m).apply(m.initial), w1 = Transitions.run(w0, act('mend_roof'), {}).world;
     expect(w1.related('receipt')).toEqual([expect.objectContaining({ args: ['r:act:mend_roof'] })]);
     expect(WorldReceipts.held(w1)).toEqual([{ installation: 'r', declaration: 'mend_roof' }]);
-    expect(WorldReceipts.source(m, 'r:act:mend_roof')?.declared).toEqual({ line: 5, column: 3 });
+    // Its key is the symbol table's id of the act's declaration: where the act was declared, by the key alone.
+    const table = SymbolTable.of(VocabularyContext.none, { shared: [], modules: [{ id: 'r', files: [
+      { file: 'r.kyr', module: ModuleParser.parseWithin(VocabularyContext.none.fork(), source) }] }] });
+    const [key] = w1.related('receipt')[0]!.args as [string];
+    expect(table.declarations('r').find(d => d.id === key)).toMatchObject({ name: 'mend_roof', span: { line: 5 } });
+    expect(WorldReceipts.source(m, key)?.id).toBe('mend_roof');
     // Done again it is refused: never a second receipt.
     expect(Transitions.run(w1, act('mend_roof'), {}).world.related('receipt')).toHaveLength(1);
   });

@@ -73,7 +73,6 @@ export class ModuleMade {
     // Its references to acts, each where it was written (a scene script's at the line its author wrote: SceneMap).
     const authored = ModuleMade.authored.bind(ModuleMade, at.text);
     const acts = ActionIdentities.references(module, occurrences, authored);
-    ActionIdentities.place(module, authored);
     // A module that never says what would end it goes on: Goal false is the default, and one file of a module in
     // several files says it for all of them.
     return ModulePhases.conformed(bound, acts);

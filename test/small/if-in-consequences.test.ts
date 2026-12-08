@@ -66,9 +66,7 @@ describe('If in an act\'s consequences', () => {
     expect(once.actions[0]!.success.filter(c => c.when).length).toBe(3);
     const written = ModuleWriter.write(once), again = read(written);
     expect(written).toContain('If not (lit(lamp)), Increase owls(actor) by 1.');
-    // Where each act was declared is its text's (Operator.declared, OR-7634): the written text's lines are its own.
-    const unplaced = (m: Module) => m.actions.map(({ declared: _at, ...a }) => a);
-    expect(unplaced(again)).toEqual(unplaced(once));
+    expect(again.actions).toEqual(once.actions);
     const acts = (text: string) => text.slice(text.indexOf('  Action'));
     expect(acts(ModuleWriter.write(again))).toBe(acts(written));
   });

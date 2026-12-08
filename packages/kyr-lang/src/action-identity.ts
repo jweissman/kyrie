@@ -11,8 +11,6 @@ export interface ActionIdentity { readonly installation: string; readonly declar
 // Where a reference is written: the Kyr's line and column (span), and, where the Kyr is a scene script's or a
 // persona's lowering (SceneMap), the line and column the author wrote; and the file, where its reader knows it.
 export interface AuthoredPlace { file: string; line: number; column: number }
-// Where a declaration was written: its file's line and column, its file where its reader knows it.
-export interface DeclaredPlace { file?: string; line: number; column: number }
 // A reference to an act as the module is made: the name written, what it is written in (person:<id>, act:<id>,
 // fact 3), where; and what it binds to, where the module's own acts bind it (to), else bound as the module is
 // installed, among its installation's acts and then the shared rules' (ActionBinding), or refused there.
@@ -29,17 +27,6 @@ export class ActionIdentities {
   // Each act of a module made given its identity, where the module's making has not (its own id the installation).
   static declare(module: Module): void {
     for (const a of module.actions) { a.identity ??= { installation: module.id, declaration: a.id }; }
-  }
-  // Where each act of a module made was declared, kept on the act (Operator.declared): what its receipt and its
-  // event lead back to (OR-7634). A scene script's or a persona's act, at the line its author wrote.
-  static place(module: Module, place: (line: number, column: number) => AuthoredPlace | undefined): void {
-    const sites = module.sites;
-    if (!sites) { return; }
-    for (const a of module.actions) {
-      const span = a.declared ? undefined : this.declared(sites, { namespace: 'act', name: a.id });
-      if (!span?.line) { continue; }
-      a.declared = place(span.line, span.column ?? 1) ?? { line: span.line, column: span.column ?? 1 };
-    }
   }
   // Each act reference of a module made (the walker's, SymbolReferences), with its span where the parse kept one (its
   // own identifier's, else the declaration that holds it), bound to the module's own act where it names one.

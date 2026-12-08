@@ -9,7 +9,8 @@ import { ActionIdentities, type ActionIdentity } from './action-identity';
 // that it is offered until it is done and never after; kept as any other fact is (saved, resumed and replayed with the
 // world). `done(mend_roof)` reads it anywhere a condition is written. An act with parameters keeps one receipt, whoever
 // did it and wherever. Installed, its key is its installation's (ModuleNamespace), so two installations of one act keep
-// two receipts; the act, and so where it was declared (Operator.declared), is found by the key (source).
+// two receipts. Its key is the symbol table's id of the act's declaration (SymbolTable: where it was declared, by the
+// key), and the act installed is found by it (source).
 // The rest of the committed act's record (when, by whom, how it came out) is its event's (CampaignEvent.act).
 export class WorldReceipts {
   static readonly relation = 'receipt';
@@ -67,7 +68,7 @@ export class WorldReceipts {
     const m = /^(.*):act:([^:]+)$/.exec(key);
     return m ? { installation: m[1]!, declaration: m[2]! } : undefined;
   }
-  // The act a receipt is of, among a module's acts: where it was declared is its (Operator.declared).
+  // The act a receipt is of, among a module's acts.
   static source(module: Pick<Module, 'actions'>, key: string): Operator | undefined {
     const id = this.identity(key);
     return id && module.actions.find(a => ActionIdentities.same(a.identity, id));
