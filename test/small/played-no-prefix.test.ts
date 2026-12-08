@@ -26,7 +26,7 @@ describe('a played row', () => {
   it('offers an aim to take up by its own words, and plays it, with no prefix anywhere', async () => {
     const t = await Tiny.start(yard);
     const take = t.glance.acts.find(a => a.command === 'follow:t__father');
-    expect(take).toMatchObject({ label: 'Look for your father', note: 'take it up as your aim' });
+    expect(take).toMatchObject({ label: 'Resolve to look for your father', note: 'take it up as your aim' });
     expect(Played.labels(t).filter(l => prefixed.test(l))).toEqual([]);
     await t.perform(take!.command!);
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__father');

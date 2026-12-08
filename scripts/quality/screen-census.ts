@@ -44,6 +44,15 @@ export class ScreenCensus {
     }
     return out;
   }
+  // An aim taken up, told by its words again: once "You set your mind to it: …"; and as a telling of the row that took
+  // it up would say it, "You resolve to …" or "You take up the aim: …" (the rows say "Resolve to …", OR-8003). Its
+  // words matched as such a telling says them, in any case: its title, its title cut short, or its act.
+  private static taken(line: string, aims: { text: string }[] | undefined): boolean {
+    if (!/^You (?:set your mind to it: |resolve to |take up the aim: )/.test(line)) { return false; }
+    const said = line.toLowerCase();
+    return (aims ?? []).map(a => Typography.plain(a.text)).some(text => [AimSaid.title(text), AimSaid.short(text),
+      AimSaid.act(text)].some(t => !!t && said.includes(t.toLowerCase())));
+  }
   private static screen(h: HonestPlayer, scene: TerminalScene,
     { turned, at, talked }: { turned: Turned; at: string; talked: boolean }): Screened {
     const g = h.glanced, leaf = scene.leaf(h.s.campaign, g.screen, g.told), p = leaf.prologue;
@@ -56,7 +65,7 @@ export class ScreenCensus {
     const lines = [...told, ...noted].map(l => Typography.plain(l)).filter(l => l.trim());
     const held = (g.screen.aims ?? []).map(a => AimSaid.title(Typography.plain(a.text)));
     const doubled = lines.filter(l => noted.includes(l) && held.some(t => l.includes(t))
-      || /^You set your mind to it: /.test(l) && held.some(t => l.includes(t)));
+      || this.taken(l, g.screen.aims));
     const sentences = lines.flatMap(l => Sentences.split(l));
     return { at, lines, words: lines.reduce((n, l) => n + l.split(/\s+/).filter(w => /\w/.test(w)).length, 0),
       clauses: ScreenEconomy.clausesOf(lines), doubled, updates: lines.filter(l => ScreenEconomy.update(l)),

@@ -47,8 +47,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
     await page.waitForSelector('li[data-continues]', { timeout: 30000 });
     expect(await follow.count()).toBe(0);
     expect(await page.locator('.follow-aim').count()).toBe(0);
-    // Followed, it is told in a line (OR-41: the first act of play had told nothing, the rows only reshuffling).
-    expect(await page.locator('.happened').innerText()).toMatch(/^You set your mind to it\./);
+    // Followed, it is told in a line (OR-41: the first act of play had told nothing, the rows only reshuffling), as
+    // a decision and not a deed (OR-8003: "You set your mind to it" had read as doing it), the aim's words the row's.
+    expect(await page.locator('.happened').innerText()).toMatch(/^You make it your aim\./);
     // Gold is steady, never a flash: the same next step is gold at every sample, and a way on is always offered.
     for (let i = 0; i < 4; i++) {
       expect(await page.locator('li[data-continues]').count()).toBe(1);

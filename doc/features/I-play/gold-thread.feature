@@ -371,3 +371,15 @@ Feature: Aims and the gold thread
     In: an aim whose every act is refused now
     Test: leads to a bed, weary, never to the store, and says it waits until the company has slept
     Sources: OR-7986, OR-7537 (cold play gold-follower-1, 7 Dec: WEARY, the gold to Holgar's salt-house four times)
+
+  Scenario: is said as resolving to ask, with its note, and told as an aim taken up (OR-8003)
+    Spec: test/small/aim-row-resolve.test.ts
+    In: the row that takes up an aim worded as a question
+    Test: is said as resolving to ask, with its note, and told as an aim taken up
+    Sources: OR-8003 (cold play impatient-presser-1, 7 Dec: "Ask Owain how many head came down" only took up the aim)
+
+  Scenario: is said by taking it up where the aim says how things stand, its words beside it (OR-8003)
+    Spec: test/small/aim-row-resolve.test.ts
+    In: the row that takes up an aim worded as a question
+    Test: is said by taking it up where the aim says how things stand, its words beside it
+    Sources: OR-8003

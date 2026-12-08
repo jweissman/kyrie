@@ -22,7 +22,7 @@ describe('the row that takes an aim up', () => {
     const t = await Tiny.start(world('Your sister went into the fallen stones, and did not come out. '
       + 'Search there for any sign of her.'), { horizon: ['probing', 'inhabitants'] });
     const take = t.glance.acts.find(a => a.command === 'follow:t__gone');
-    expect(take).toMatchObject({ label: 'Search the fallen stones', note: 'take it up as your aim' });
+    expect(take).toMatchObject({ label: 'Resolve to search the fallen stones', note: 'take it up as your aim' });
     // The way to the stones is the aim's gold once it is taken up; until then it is among the place's ways only.
     expect(t.glance.acts.filter(a => /stones/.test(a.label)).map(a => a.command)).toEqual(['follow:t__gone']);
     // Nor filled back into the four the page draws (Offers.scene).

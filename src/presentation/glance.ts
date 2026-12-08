@@ -78,7 +78,7 @@ export class Glance {
     const free = led.filter(c => !c.held), on = [picked, AimContinuity.townward(campaign, { acts: picked, cands: free,
       ...out ? { out } : {} }), CompanyLodging.rest(free, reading.needs, Promotion)].find(x => x.length) ?? [];
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
-    const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen));
+    const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
     const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull, screen)),
       Charge.stands(arrival, campaign) && Charge.of(screen).size > 0);
     const ways = Promotion.ways(cands, acts, s);

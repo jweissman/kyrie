@@ -105,15 +105,28 @@ export class HeldActs {
     const aims = screen.aims ?? [], pull = this.pull(aims, this.confined(screen));
     if (!pull || aims.some(a => a.followed) || Engaged.holds(screen) || screen.dark) { return undefined; }
     const choice = `follow:${pull.id}`;
-    // Said by the aim's own words, no prefix (OR-72: "Follow: Look along the road between Mistshaw" read as following a
-    // road), where they say what to do; what it is, a decision and not an act in the world, is its note. An aim that
-    // says only how things stand is said by taking it up, its words beside it (OR-6900: "Your sister went into the
-    // fallen stones" had been a row).
+    // Said as the decision it is, by the aim's own words where they say what to do: "Resolve to ask Owain how many head
+    // came down" (OR-8003: said as "Ask Owain how many head came down", the row had read as asking him, who was not
+    // there, and its note "take it up as your aim" was dropped at 390 wide where the words left it no room: RowAside).
+    // No prefix (OR-72: "Follow: Look along the road between Mistshaw" read as following a road). An aim that says only
+    // how things stand is said by taking it up, its words beside it (OR-6900: "Your sister went into the fallen stones"
+    // had been a row).
     const act = HeldActs.said(screen, pull);
-    return { choice, command: choice, label: act ?? HeldActs.taking, why: 'held', aim: pull.id, facets: ['here'], tier: 1,
-      aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
+    return { choice, command: choice, label: act ? HeldActs.resolving(act) : HeldActs.taking, why: 'held', aim: pull.id,
+      facets: ['here'], tier: 1, aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
   }
   static readonly taking = 'Take up this aim';
+  // The row that takes up an aim said by what it bids: a decision, never the deed.
+  static resolving(act: string): string { return `Resolve to ${act.charAt(0).toLowerCase()}${act.slice(1)}`; }
+  // Its telling when pressed (PlaySession.follow): that an aim is taken up, never the deed done ("You set your mind to
+  // it" had read as doing it, OR-8003), and not the aim's words again: the row pressed said them (the owner, 29
+  // November; the screen census's doubled aims, held at none).
+  static readonly made = 'You make it your aim.';
+  // The aim by id, among the screen's, as its row says it (said).
+  static saidOf(screen: Pick<Screen, 'aims' | 'map'>, aim?: string): string | undefined {
+    const held = aim ? screen.aims?.find(a => a.id === aim) : undefined;
+    return held && HeldActs.said(screen, held);
+  }
   // The aim to follow as its row says it, where its words say what to do (AimSaid.act), its "there" the place it is
   // about, by the name the company knows it by.
   static said(screen: { map?: readonly { id: string; name: string }[] }, aim: { text: string; places?: string[] })

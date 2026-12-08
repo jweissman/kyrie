@@ -2213,6 +2213,7 @@
     "test/small/adventures-played-held.test.ts": 325,
     "test/small/after-told.test.ts": 210,
     "test/small/aim-row-act.test.ts": 1392,
+    "test/small/aim-row-resolve.test.ts": 1770,
     "test/small/answer-length.test.ts": 296,
     "test/small/antique-books.test.ts": 2620,
     "test/small/arcana-faces.test.ts": 306,

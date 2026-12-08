@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { AimAdvances } from './aim-advances';
 import type { Promoted } from './glance-types';
+import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { HeldActs } from './held-acts';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
@@ -48,9 +49,11 @@ export class HeldLead {
   // The aim to follow folded into the act that is its step, where that act is led with or is one of the place's (a
   // talk the four fill in, Offers.scene): the act keeps its doing, and is placed, said, marked and noted as the aim to
   // follow was. A talk is its step where the step is a question put to whoever it is with.
-  static fold(campaign: Campaign, at: { acts: Promoted[]; cands: Candidate[] }, pull?: Promoted):
-    { acts: Promoted[]; pull?: Promoted } {
-    const lead = pull?.aim && HeldLead.of(campaign, pull.aim, pull.label);
+  // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
+  static fold(campaign: Campaign, at: { acts: Promoted[]; cands: Candidate[] }, pull?: Promoted,
+    screen?: Pick<Screen, 'aims' | 'map'>): { acts: Promoted[]; pull?: Promoted } {
+    const said = screen && HeldActs.saidOf(screen, pull?.aim);
+    const lead = pull?.aim && said && HeldLead.of(campaign, pull.aim, said);
     if (!pull || !lead) { return { acts: at.acts, pull }; }
     const speaker = PlayerFrame.of(campaign).row(lead)?.action.speaker;
     const i = at.acts.findIndex(a => this.steps(a, lead, speaker));
@@ -62,7 +65,8 @@ export class HeldLead {
       // A talk that is the step keeps its own words, the question it is led for what it is called (Doable.row), as
       // any talk led for a question is: drawn in the aim's words it had been "Ask Owain how many head came down" in
       // the engine's rows and "Talk to your cousin" on his likeness and in the lens (offer-parity, 25 November).
-      ...act.command === lead ? {} : { for: lead, label: act.label } };
+      // The step itself, done, is the deed the aim bids, and is said by it ("Ask Owain how many head came down").
+      ...act.command === lead ? { label: said } : { for: lead, label: act.label } };
     return { acts: i < 0 ? at.acts : [...at.acts.slice(0, i), ...at.acts.slice(i + 1)], pull: taken };
   }
   private static steps(x: Stepping, lead: string, speaker?: string): boolean {
