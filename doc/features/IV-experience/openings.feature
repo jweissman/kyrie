@@ -316,7 +316,9 @@ Feature: Openings
     Wanted: "The constraints need to genuinely feel like puzzles": what is blocked and why is said (the pit: Wenna
       tells it now, open-1210; the rope or her shoulders); the bell-rope and the yard each with a second way (the
       clapper muffled, Aled's word to the riders) | the owner, 6 December (open-1210)
-    Status: open (6 Dec, open-1210)
+    Status: open (6 Dec, open-1210). The yard has two more ways now (14 Dec, mill-1214, OR-8022): the toll-silver given
+      Morrow, the wheel-slot slipped through; and Wenna a third, by the life's own reason (own_why). The bell-rope's
+      second way remains
     How: in data/openings/oubliette/opening.kyr, each knot's second way, held by the pin
     When: M22-beta, World
 
@@ -325,19 +327,21 @@ Feature: Openings
     Wanted: No violet means; the toll-silver Morrow asks for is never found or used; the knots do not interconnect (the
       miller does not tell of the bell-rope before it is cut); the fight's lines are the engine's, flat against the pulp
       above them | the oubliette's gap analysis (pit-1206)
-    Status: open (7 Dec, register-1207)
+    Status: open (7 Dec, register-1207). The toll-silver found and used (14 Dec, mill-1214, OR-8022): dug from the
+      wheel-pit floor once the charter is known, given Morrow (the mill caused › gives Morrow the toll-silver…); the
+      knots' connection, violet and the fight's lines remain
     How: the teleplays played again
     When: M22-beta, World
 
-  Scenario: on s0: light first, the threat within five acts, and Wenna won
+  Scenario: on s0: the threat in the dark, light first, and Wenna won
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: on s0: light first, the threat within five acts, and Wenna won
+    Test: on s0: the threat in the dark, light first, and Wenna won
 
-  Scenario: on fresh1: light first, the threat within five acts, and Wenna won
+  Scenario: on fresh1: the threat in the dark, light first, and Wenna won
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: on fresh1: light first, the threat within five acts, and Wenna won
+    Test: on fresh1: the threat in the dark, light first, and Wenna won
 
   Scenario: changes the yard by the bell-rope: cut, the captain stands alone
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -350,16 +354,60 @@ Feature: Openings
     Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
 
   @OR-8022 @P1 @requirement
-  Scenario: The oubliette's premise caused: why the company is down there, why it is dangerous, why a way out
-    Wanted: The opening establishes its scenario with cause and specificity, as facts the world holds and the talk
-      tells: who put the company in the oubliette and why, or what brought it down; what makes the place dangerous (one
-      or more reasons the world keeps); why a way out exists and what it costs; the dialogue in the voice of people with
-      their own stake, never a canned frame. A reason for having come may be drawn from a table, but it is a fact the
-      rest of the opening reads. Design first (a page in doc/design/teleplays/oubliette.md's line), then built | the
-      owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot here? … Cause and effect
-      is the heart of narrative … dangerous situations should have one or more reasons to exist" (asks/2026-12-08-play-notes.md)
-    Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-openings.md); its direction-level choices are the owner's
-    When: M22-beta, Game
+  Scenario: holds its premise as facts, the threat said in the dark before any press (OR-8022)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: holds its premise as facts, the threat said in the dark before any press
+    Status: closed (14 Dec, mill-1214): the premise as facts the world holds (the charter, the toll-pit, Morrow's band
+      of six asleep after the night's ride, holds(captain, yard), hangsAt(miller) read against the clock), the threat
+      heard through the grate before any press, the reason for coming the life's own (why.kyrt by origin), three ways
+      out each kept by the world, proved by the scenarios below (the mill caused, the mill's reason for coming)
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+
+  Scenario: reads noon from the clock: Aled at the wheel at noon, hanged within the hour (OR-8022)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: reads noon from the clock: Aled at the wheel at noon, hanged within the hour
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+
+  Scenario: lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge (OR-8022)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+    Sources: OR-7772 (the ford road refused while Morrow holds the yard)
+
+  Scenario: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides (OR-8022)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+    Sources: OR-7759 (the toll-silver found and used)
+
+  Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign (OR-8022)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+
+  Scenario: writes each reference origin its own reason, a known fact said in the dark and read by a deed (OR-8022)
+    Spec: test/small/mill-why.test.ts
+    In: the mill's reason for coming
+    Test: writes each reference origin its own reason, a known fact said in the dark and read by a deed
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+
+  Scenario: counts the band the prose says: six riders in the barn (OR-8022)
+    Spec: test/small/mill-why.test.ts
+    In: the mill's reason for coming
+    Test: counts the band the prose says: six riders in the barn
+    Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
+      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
 
   @OR-8023 @P1 @direction
   Scenario: Several openings, each a different puzzle on the same beats
