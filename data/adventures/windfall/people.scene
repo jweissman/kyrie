@@ -1,0 +1,170 @@
+---
+id: windfall
+title: Windfall
+---
+SCENE seat-reflection with tamsin
+> [id seat_reflection] [once] [if you know salt_known] Ask Tamsin what the walking roots teach a king
+TAMSIN. The trees leave what poisons them. The court calls it disloyalty.
+*She wraps a graft in damp cloth, beside a royal timber survey.*
+TAMSIN. They counted trunks. The roots are holding the sea out. A very profitable mistake for the man who bought the wood.
+*She ties the cloth.*
+TAMSIN. At Dun Rì I shall plant this before I answer questions. They can watch a promise take root for once.
+(learn seat_witness)
+---
+// ── Tamsin Soames, the last grafter ────────────────────────────────────────────────────────────────────────────────
+PERSON tamsin: Tamsin Soames, at orchard
+Role "the Wardens' last grafter". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A very old woman sits on the step of a hut that stands on skids, paring a pear with a knife the size of her hand. A goat with a bell is tied to the hut.*
+TAMSIN (she says) (without looking up). You'll want to be gone before dark. It's rude to watch them go.
+AGAIN:
+TAMSIN SOAMES (to the pear). Still here.
+FAREWELL:
+TAMSIN. Mind the furrows. They're deeper than they look.
+---
+SCENE tamsin-walk with tamsin
+> [id tamsin_walk] [once] Ask Tamsin why the orchard walks
+TAMSIN. Salt. It's got up the roots from the Gault since the gate failed. A tree that tastes salt goes to sweet ground, and these have been told nothing else for two hundred years.
+*She turns the pear.*
+TAMSIN. They are not clever. They are very, very loyal to their own mouths.
+(learn salt_known)
+> [id tamsin_stop] [once] [if you know salt_known] Ask Tamsin how the walking could be stopped
+TAMSIN (CONT'D). Wash the roots. The Wardens kept a mere behind the sea-gate, fresh rain held back by a wheel. Open the sluice and the water comes down through the dike, and the salt goes out of the ground.
+*She weighs the knife.*
+TAMSIN. I would, if I had the legs. The Gault does not take old women. It took a husband.
+(learn gate_known)
+> [id tamsin_bar] [once] [if you know gate_known] Ask Tamsin for the Warden's bar
+*She goes into the hut, and for a while there is the sound of a chest. She comes out with a bar of black iron.*
+TAMSIN (she says). The wheel has not been turned in nine years. Use the groove. My hands were in it before yours.
+(+1 wf_bar)
+> [id tamsin_husband] [once] [if you know gate_known] Ask Tamsin about her husband
+TAMSIN (CONT'D). Wystan. He went down to turn the wheel in the drought, nine years back, because the pears were thin and he wanted to see. He stayed to watch the water run, and the tide came over the causeway behind him.
+*She does not stop paring.*
+TAMSIN. He was a long time out of the Gault. I am not asking anyone to cross it. I want that understood.
+(learn tide_known)
+> [id tamsin_pear] [once] [if you know pear_seen] Ask Tamsin about the pear in the churchyard
+*She stops paring.*
+TAMSIN (CONT'D). Nance Maddern's. I cut it for her forty years ago from the Mother Tree, there, the old Warden's pippin with the split trunk. Nance wanted a bit of the orchard over her when she went. She was a woman who planned.
+*She looks toward Hythe.*
+TAMSIN. It is a Mother's child, that pear. The orchard has smelled it since the wind turned. They are not only walking away from the salt.
+(learn kin_known) (learn nance_known)
+> [id tamsin_graft] [once] [if you know kin_known] Ask Tamsin what would settle the orchard if the pear cannot
+TAMSIN (CONT'D). Give them what they want. Take a scion of the pear and graft it back on the Mother. A tree that has its child in it does not need to go and find it.
+*She looks, for the first time, at you.*
+TAMSIN. It needs the sexton's leave, and it needs hands that do not shake. Mine do.
+(learn graft_known)
+> [id tamsin_prunings] [once] [if you know cords_known] Ask Tamsin what becomes of the orchard's prunings
+TAMSIN (CONT'D). Burned in the lane, the first year. Thirty cords of it, sweet apple-wood. Then the Wardens got tired of the smell.
+*She taps her knife on the step.*
+TAMSIN. Nobody has had them since. If a woman wanted thirty cords every winter, for as long as the orchard stood, I would see she had them. It would be a pleasure to be pruning again.
+(learn prunings_known)
+---
+// ── Ellery Maddern, the sexton ─────────────────────────────────────────────────────────────────────────────────────
+PERSON ellery: Ellery Maddern, at yard
+Role "the sexton". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+*A man in his sixties is kneeling at the east wall with a ball of cloth strips, tying a pear tree to a stake. He does not get up.*
+ELLERY (he says). It will not stand. I tie it in the evening, and in the morning it is leaning again.
+AGAIN:
+ELLERY (with a slow shake of the head). It is leaning again.
+---
+SCENE ellery-pear with ellery
+> [id ellery_pear] [once] [if you know pear_seen] Ask Ellery about the pear
+ELLERY (he says). Nance's. She planted it the spring before she died, from a cutting, in a pot first. She said she would not be pushed under anything she hadn't chosen.
+*He pats the trunk the way one pats a horse.*
+ELLERY. She was not easy. I do not mean to be unkind. It is only that she is under it, and it will not stand.
+(learn nance_known)
+> [id ellery_ties] [once] [if you know pear_seen] Ask Ellery why the pear will not stand
+ELLERY (CONT'D). It leans to the field. All year it has, but this month more.
+*He looks over the wall at the long grey stripe of ground beyond.*
+ELLERY. I have been staking it in my own wife's apron. Now you tell me what that is.
+(learn apron_ties)
+> [id ellery_tell] [once] [if you know kin_known] [if you know nance_known] [when not elleryTold(party)] Tell Ellery that the orchard is coming for the pear
+*He sits back on his heels. He does not say anything for a good while.*
+ELLERY (he says). I thought it was coming for the graves. I thought I should lie across the gate.
+*He looks at the pear as at a person who has been talking about him in the next room.*
+ELLERY. It wants her. Or it wants what she planted. I don't know which I mind more.
+(Assert elleryTold(party).)
+> [id ellery_refuses] [when not elleryTold(party) and not grafted(party)] Ask Ellery for a cutting from Nance's pear
+ELLERY (quite gently). No. I'll not cut her.
+*He picks up the next strip of cloth.*
+ELLERY. Ask me when you can tell me why.
+(learn ellery_why)
+> [id ellery_scion] [once] [when elleryTold(party) and not grafted(party) and not scionGiven(party)] Ask Ellery for a cutting from Nance's pear
+*He takes a long time. Then he gets up, and takes a knife from his belt, and cuts a bough of the pear on the slant, quickly, as one pulls a tooth. He seals it with wax from his pocket and wraps it in a strip of her apron.*
+ELLERY (he says). Nobody else touches it. And I will come and see it done.
+(+1 wf_scion) (Assert scionGiven(party).)
+---
+// ── Bryony Gorse, the charcoal-burner ──────────────────────────────────────────────────────────────────────────────
+PERSON bryony: Bryony Gorse, at taproom
+Role "a charcoal-burner of the ridge". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A broad woman in a coat the colour of a chimney has a mug in front of her and three grubby children asleep on the settle beside her.*
+BRYONY (she says). I am not going to fell your orchard. I am going to buy it. I would like it said first.
+AGAIN:
+BRYONY GORSE. Well?
+---
+SCENE bryony-cords with bryony
+> [id bryony_cords] [once] Ask Bryony what the orchard is worth to her
+BRYONY (CONT'D). Three hundred trees, seasoned by a hundred winters. Call it nine hundred cords. The pans at Porthalen have been cold since Michaelmas, and every cord of this country that is not wet is going to the Rì's reeve at a price I could weep at.
+*She looks at the children.*
+BRYONY. I am not a wicked woman. I have counted the wood.
+(learn cords_known) (Assert askedCords(party).)
+> [id bryony_offer] [once] [if you know prunings_known] [when askedCords(party) and not burning(party)] Offer Bryony the orchard's prunings, thirty cords a winter
+*She is silent for as long as it takes the fire to settle.*
+BRYONY (CONT'D). Sweet apple. Every winter.
+*She rubs her face with both hands.*
+BRYONY. I would sooner have a thing that comes back than a thing that is done. Tell the grafter she has a burner at her door in the pruning month, and I will take the axes to the ridge tonight.
+(Assert bryonyEased(party).)
+---
+// ── Odile Harrowby, the bailiff ────────────────────────────────────────────────────────────────────────────────────
+PERSON harrowby: Odile Harrowby, at taproom
+Role "the Reeve's bailiff". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A woman in a good grey riding-coat sits very straight at the next table, with a glass of water and a writ face-down beside it.*
+ODILE (she says). Bailiff Harrowby. From Porthalen. You will have heard what I am here for. I would be glad if you had not.
+AGAIN:
+ODILE (she says) (and turns the writ over, and turns it back). Bailiff Harrowby.
+---
+SCENE harrowby-writ with harrowby
+> [id harrowby_writ] [once] Ask Harrowby what the writ says
+ODILE (CONT'D). That the orchard at Hythe is to be felled and the wood taken to the pans at Porthalen, which have been cold since Michaelmas. A thousand people live by the salt.
+*She smooths the paper.*
+ODILE. I have leave to wait until the third night. I would be very glad to be given a reason in the meantime that I could put in my report.
+(learn writ_known)
+> [id harrowby_reason] [once] [if you know dike_known] [when not burning(party)] Tell Harrowby that the orchard is the dike
+*She takes a long time to answer.*
+ODILE (CONT'D). The pans lie behind it.
+*She does not say it as a question.*
+ODILE. The Reeve's own pans. If it goes, the fen goes, and the sea comes in to them as it came in to nobody's memory.
+*She picks up the writ, and does not tear it.*
+ODILE. I shall write that the wood is a bank, and that the Reeve may not burn his own sea-wall. He will not like it. I shall write it very clearly.
+(Assert reprieved(party).)
+---
+// ── The Lunts ──────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hobin: Hobin Lunt, at commons
+Role "the alehouse keeper's son". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A boy of nine on the rim of the pump looks at you with the stern attention of an official.*
+HOBIN (he says). I have named the first rank. There's a hundred and twelve. Ask me one.
+AGAIN:
+HOBIN (pointing at nothing). That's Gammer Pelt. She's a pear.
+---
+SCENE hobin-gault with hobin
+> [id hobin_gault] [once] Ask Hobin about the Gault
+HOBIN. You're not to go. There's a place by the third stake that looks like stone and isn't. Where the stones are broken. You keep to the left side where the moss is.
+*He thinks.*
+HOBIN. Or you could not go. I haven't.
+(learn firm_way_known)
+> [id hobin_trail] [once] Ask Hobin how a person might lead the orchard
+HOBIN (CONT'D). You can't lead it. But it likes the smell of a ripe one, if you roll it. I rolled a hundred and it came to the hedge.
+*He lowers his voice.*
+HOBIN. It likes best the ones that have been trodden on. I don't know why.
+(learn trail_known)
+---
+PERSON verity: Verity Lunt, at taproom
+Role "keeper of the Spare Bucket". Profession innkeeper. Ancestry human. Pronouns she. Peaceable.
+Sells rations for 2 coin from 4.
+VERITY (says the woman at the hatch). A bed is a bed and a meal is a meal. Keep your voice down about the orchard. Half the room has a relative in it.
+---
+SCENE verity-orchard with verity
+> [id verity_orchard] [once] Ask Verity what the orchard was like when she was a girl
+VERITY (CONT'D). In April you couldn't hear yourself for the bees.
+*Her face does something complicated.*
+VERITY. The sea never got to us. We thought it was the weather. The Wardens used to walk the rows at blossom with a lantern each, singing. They've all gone, bar Tamsin, and Tamsin's no singer.
+(learn wardens_sang)

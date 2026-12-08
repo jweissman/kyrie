@@ -1,0 +1,55 @@
+---
+id: weatherdrove
+title: The Weather Drove
+---
+SITUATION wd-coin-hint at pen
+[unless wdCoinFound] *The empty pen's green hollow has a hard rim beneath the grass. One corner of bronze catches the light.*
+---
+SITUATION wd-count-cistern at cistern
+[id wd_count_cistern] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands beside the cistern's falling water-line. The chalk count goes up as the water goes down.*
+[id wd_ash_broken] [when befell(ash_broken)] *The board has been taken off the cistern. Someone has put the old dates back beside the water marks.*
+[id wd_ash_triumphs] [when befell(ash_triumphs)] *A grey clerk stands at the cistern and records every cup drawn. The town drinks by name now.*
+---
+PERSON wd_tallymen: the Tallymen of Wickering, nowhere
+Role "the Ash's salt-account, here to take the people counted against the pans". Ancestry human.
+Calling thief. Level 5. Manner acerbic. Carries dagger.
+Arrives at heaps when befell(ash_count_begun) and not befell(tallymen_broken) and not befell(tallymen_served).
+*A narrow clerk in a salt-stained coat shuts his book. 'The pans have four days of water,' he says. 'The hands are the fifth day's supply.'*
+AGAIN:
+*'I have your names,' says the clerk, without looking up.*
+---
+PERSON wd_coffle: the Tallymen's salt guard, nowhere
+Role "the hired guard for Wickering's counted salt hands". Ancestry human. Calling warrior. Level 3.
+Numbers 5. Temperament obedient. Uses go, assail. Plans 5 steps.
+Arrives at heaps when befell(ash_count_begun) and not befell(tallymen_broken) and not befell(tallymen_served).
+WARNS:
+*Five guards leave the salt heaps. Each carries a short spear and a length of chain for the hands.*
+---
+EVENT wd_ysolde_confronts when at(wd_tallymen, heaps) and at(ysolde, pan_house)
+(Retract at(ysolde, pan_house).) (ysolde to heaps)
+---
+SCENE wd-show-roster with ysolde
+> [id wd_show_roster] [once] [if you know wd_roster_known] [if wd_tallymen is at heaps] Show Ysolde the erased salt-hands' roster
+*Ysolde reads the names, then reads them to the pan-hands. The clerk has no deed to the people who cut the pans. The chains come off. He takes his book east.*
+(Assert befell(tallymen_broken).) (Retract at(wd_tallymen, heaps).) (Retract at(wd_coffle, heaps).)
+---
+EVENT wd_tallymen_fall when at(wd_tallymen, heaps) and not able(wd_tallymen) and (not able(wd_coffle) or routed(wd_coffle)) and assails(wd_coffle, party)
+*The chain lies in the salt. The Tallymen's clerk backs toward the road, alone, while the pan-hands take their names back.*
+(Assert befell(tallymen_broken).)
+---
+SCENE wd-ri-oath with dorcas
+> [id wd_ri_oath] [once] [unless wdGift] [when befell(company_sworn_ri)] Tell Dorcas the company is sworn to the Rì
+*Dorcas puts a water-skin in your hand.*
+DORCAS. The Rì's march drinks too. Tell them Wickering can spare one, not two.
+(wdGift) (2 gold more)
+---
+SCENE wd-ash-oath with ysolde
+> [id wd_ash_oath] [once] [unless wdRejected] [when befell(company_sworn_ash)] Tell Ysolde the company is sworn to the Ash
+*Ysolde closes the pan-house door.*
+YSOLDE. No water for a company that sells the hands who draw it.
+(wdRejected) (Assert refusesService(ysolde, actor).)
+---
+SCENE wd-board with muckle
+> [id wd_board] [once] [if you hold ash_tally] [unless wdBoardRead] Show Muckle the company's grey board
+*Muckle takes the board and chalks the cistern's true water line across its twelfth column. He gives the slate back with the water mark still wet.*
+(wdBoardRead) (Spend ash_tally from actor.)

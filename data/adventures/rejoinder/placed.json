@@ -3,14 +3,23 @@
   "source": [
     "facts.kyr",
     "site.kyr",
+    "site.scene",
     "folk.kyr",
+    "folk.scene",
     "orla.kyr",
+    "orla.scene",
     "courtship.kyr",
+    "courtship.scene",
     "hallets.kyr",
+    "hallets.scene",
     "night.kyr",
+    "night.scene",
     "sending.kyr",
+    "sending.scene",
     "count.kyr",
+    "count.scene",
     "endings.kyr",
+    "endings.scene",
     "placed.kyr"
   ],
   "rules": [

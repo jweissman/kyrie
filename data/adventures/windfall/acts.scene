@@ -1,0 +1,47 @@
+---
+id: windfall
+title: Windfall
+---
+// ── The graft ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION graft-scion
+> [id graft_scion] [if you are at orchard] [if tamsin is at orchard] [if you know graft_known] [when not grafted(party) and not burning(party)] Graft Nance's scion onto the Mother Tree
+*Tamsin holds the Mother's split trunk open with her thumbs, and you set the scion in the cleft, cut to cut, as she tells you, and bind it with the strip of apron. Ellery Maddern has come over the stile without anyone seeing him. He puts the wax on himself. Under your hands the bark of the Mother Tree gives a little, the way a sleeper does. Behind you, row on row, the orchard lets out its breath and does not take another.*
+(check woodcraft fair) (an hour) (-1 wf_scion) (Assert grafted(party).) (ellery to orchard)
+OTHERWISE:
+*The wood splits across the grain.*
+TAMSIN (not unkindly). Slower. The cambium is the thickness of a tear. Again.
+---
+THING mud: the broken stones of the causeway, on causeway
+SOFT (dangerous). Where the causeway's stones have broken, the Gault has come up between them, grey and glossy, like the skin on cold milk.
+MARKED. The broken place is marked with three hazel wands, left of the moss, where a boy has said the ground holds.
+Hurts with quick_mud when soft then soft.
+---
+EVENT mud_marked when knows(party, firm_way_known) and state(mud, soft)
+(mud is marked)
+---
+THING wheel: the Wardens' wheel, at sluice_house
+HELD. The wheel stands as it has stood for nine years, with a green beard of weed on its rim. Behind it a stone channel is dry. Beyond the wall is the sound of a great weight of water, held.
+OPEN. The wheel is round, and the sluice is open. Out of the channel a clear rope of fresh water goes down toward the Gault, loud and cold.
+Change heave "Heave the Wardens' wheel round" from held to open needing wf_bar when not burning(party) "The orchard is already down.".
+---
+SITUATION tide-watched at sluice_house
+[if you know tide_known] *You keep one eye on the line of stakes across the Gault while you work. Wystan Soames watched the water run, and not the tide.*
+---
+EVENT gate_opens when state(wheel, open) and not flushed(party)
+(flushed)
+---
+SITUATION sluice-open at sluice_house
+[if wheel is open] *The water goes by you in the channel as clear as glass. In an hour it will be at the dike roots, a mere's worth of rain, washing the salt before it.*
+---
+// ── The windfalls ──────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION gather-windfalls
+> [id gather_windfalls] [if you are at road] [when not sackFilled(party)] Fill a sack with windfalls from the road
+*You fill a grain-sack with the best of the road's apples, the ripe ones that someone has already trodden on. The goat watches every one go in.*
+(30 minutes) (+1 wf_sack) (Assert sackFilled(party).)
+> [id lay_trail] [if you are at lane] [if you know trail_known] [when walked() < 3 and not trailed(party) and not burning(party)] Roll windfalls down the sunk lane toward the commons
+*You go backward up the lane with the sack, rolling the apples one by one from the orchard to the commons, and Hobin comes after with a stick, flattening each with his heel as the best of them go. By the end the lane smells like a pie on a windowsill.*
+(an hour) (-1 wf_sack) (Assert trailed(party).)
+---
+// ── The Reeve's axes ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION burners-gather at commons
+[if on day 3] [if from 14 o'clock] [unless burning] [when not stands()] *Bryony's burners are sharpening on the pump step, three of them, with the children handing the whetstone. Nobody looks up when you pass.*

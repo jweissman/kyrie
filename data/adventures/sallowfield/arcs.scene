@@ -1,0 +1,98 @@
+---
+id: sallowfield
+title: Three Nights at Sallowfield
+---
+// ── Davy Pinn: twelve, with a sling ───────────────────────────────────────────────────────────────────────────
+SCENE pinn-talk with pinn
+> [id pinn_talk] [once] Ask Davy what he would do if the soldiers came
+*Davy Pinn takes the sling from round his neck and winds it round his fist, and unwinds it.*
+DAVY. Hit them. What else?
+*Then, not so loud:*
+DAVY. My da says boys don't. My da is at the mill all day. Do you think I'm too young?
+> [id pinn_roof_ask] [once] [unless pinnRoof] [when travelsWith(pinn, actor)] Put Davy on the tower roof, behind the parapet
+DAVY. The roof. Where nobody can get at me.
+*He is not pleased, and then he is.*
+DAVY. I can see the whole bridge from the roof. I can hit the man with the horn.
+*He goes up the ladder at a run.*
+(pinnRoof)
+---
+EVENT pinn_does_it when pinnRoof(party) and travelsWith(pinn, party) and watch(clock) >= assaultAt(wyre) + 6 and not pinnBrave(party)
+(pinnBrave) (Increase defence(nave) by 3.) (Increase defence(bridge) by 2.)
+---
+EVENT pinn_roof_falls when pinnRoof(party) and overrun(nave) and not pinnHome(party) and dice(pinn) <= 50
+(pinnHome) (Slay pinn.) (Assert felled(pinn).)
+---
+EVENT pinn_runs_out when pinnRisk(party) and not pinnRoof(party) and travelsWith(pinn, party) and watch(clock) >= assaultAt(wyre) + 12 and not pinnHome(party) and dice(pinn) <= 60
+(pinnHome) (Slay pinn.) (Assert felled(pinn).)
+---
+EVENT pinn_lucky when pinnRisk(party) and not pinnRoof(party) and travelsWith(pinn, party) and watch(clock) >= assaultAt(wyre) + 12 and not pinnHome(party) and dice(pinn) > 60
+(pinnHome) (pinnBrave)
+---
+// ── Ellen Cragg: arrows, and a husband's bow ──────────────────────────────────────────────────────────────────
+SCENE cragg-talk with cragg
+> [id cragg_talk] [once] Ask Mistress Cragg why she is counting arrows in a church
+ELLEN CRAGG. Because somebody has to know the number. Nobody tells you that. You think war is hitting people. It is mostly knowing the number.
+*She lays an arrow on the pile.*
+ELLEN. Who have you buried, then? You'd not ask a woman that question if you had not buried someone.
+> [id cragg_bow_ask] [once] [unless craggBow] [when travelsWith(cragg, actor)] Ask Mistress Cragg whether there is a better bow in the village
+*'Hal's,' she says at once, and then does not say anything for a while. 'It hangs in Greenhalgh's barn, where I lent it him at harvest-home for the crows. It is a good bow. It has not been drawn since.' She looks at her hands. 'It would be a mercy to hear it.'*
+(learn cragg_bow_known)
+---
+EVENT cragg_bow_sings once when craggGave(party) and craggBow(party)
+(Increase defence(ford_stones) by 2.)
+---
+// ── Father Mowbray: swears, and has the plate ─────────────────────────────────────────────────────────────────
+SCENE mowbray-talk with mowbray
+> [id mowbray_talk] [once] Ask Father Mowbray whether he would kill, if it came to it
+MOWBRAY. Damn your eyes. In his own church!
+*He sits down hard on the pew. Then, flat:*
+FATHER. I have buried a good many who knew. None of them was the better for it.
+> [id mowbray_plate] [once] [if you know reeve_would_pay] [unless plateGiven] [unless plateKept] [when travelsWith(mowbray, actor)] The reeve wants the plate for Wyre. What do you say?
+MOWBRAY. What do I say.
+*He sits down on the plate-chest.*
+FATHER. I say it was given to Saint Eadred by a woman who sold her bed for it, in the year of the sweating sickness, and I say I would melt it into spurs for Wyre myself if it would save one child.
+*He looks up.*
+FATHER. It will not save one child. Men who take the plate take the rest. But I am not the reeve. Tell me, and I'll do it, and be damned for it myself.
+---
+EVENT arms_help once when mowbrayArms(party) and travelsWith(mowbray, party) and watch(clock) >= assaultAt(wyre) - 12
+(Increase drillBonus(party) by 1.)
+---
+// ── The small knots ───────────────────────────────────────────────────────────────────────────────────────────
+SCENE quarmby-mill with quarmby
+> [id quarmby_mill] [once] Ask Gil Quarmby what the mill is worth to him
+QUARMBY (wiping flour off his forehead with a floury hand and making it worse). Forty years. Father's. Grandfather's. Don't tell me what you want it for, I can see it from here.
+*He jerks his chin at the race.*
+GIL. The gate. Drown the meadow. That's Greenhalgh's hay, and Greenhalgh would burn my wheel for it and I'd not blame him. You'd drown your own hay?
+---
+SCENE greenhalgh-go with greenhalgh
+> [id greenhalgh_go] [once] Tell Ned Greenhalgh to take his cows to the fold
+GREENHALGH. And leave the barn? My father built that barn.
+*He leans on the gate.*
+NED. Tell me one thing that is not a lie. Will they come here first?
+---
+SITUATION rally-wadsworth
+> [id rally_wadsworth] [when at(wadsworth, site) and able(wadsworth) and not posted(wadsworth, bridge) and nerve(wadsworth) >= 1] Let Hob Wadsworth tell you how he would hold the bridge
+*It takes forty minutes and includes the Siege of Marden, in which he was not present, and two cousins. At the end of it he has said he will hold the bridge, and means it with the whole of his chest, and is already a little less pink.*
+(time 1) (Assert posted(wadsworth, bridge).)
+---
+EVENT wadsworth_breaks when posted(wadsworth, bridge) and not steadied(wadsworth) and watch(clock) >= assaultAt(wyre) + 6 and not wadsworthRan(party) and overrun(bridge)
+(wadsworthRan) (Retract posted(wadsworth, bridge).)
+---
+SCENE elland-count with elland
+> [id elland_count] [once] Ask Tib Elland how many sacks there are
+TIB ELLAND (and breathes). Ninety, ninety, ninety. Sixty people. Ninety sacks. A person eats a sack and a half in a winter, and it is not enough, and the Margrave takes a third.
+*He looks small.*
+TIB. It is a sum I can do. I cannot, I cannot do the other sum.
+> [id elland_stand] [once] Say that he can hold a door with a stick, like anyone
+*He takes a tally-stick in each hand and looks at them as though for the first time.*
+TIB (he says). It is a stick. I could hold a door with a stick.
+*He does not sound as if he thinks he could.*
+(ellandFights) (Set nerve(elland) to 1.)
+---
+SCENE kersey-iron with kersey
+> [id kersey_iron] [once] Ask Peg Kersey what the iron is for
+PEG KERSEY. Strap. Coach.
+*She lifts it out with the tongs.*
+PEG. Or caltrops. Four hundred. Or both, more iron. No more iron.
+*She sets it down.*
+PEG. Yours to say.

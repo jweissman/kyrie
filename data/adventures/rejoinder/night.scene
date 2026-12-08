@@ -1,0 +1,99 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+// ── The Return ─────────────────────────────────────────────────────────────────────────────────────────────────
+// Watch 84 is ten at night. Cairn three at 87 and 89, cairn fourteen at 92 and 97, the last voice at cairn forty at
+// 120. The Rim hears the small voices; a cairn hears its own.
+CHAPTER c_day: Return Night when watch(clock) >= 0 and within(party, country)
+*It is the last day of summer, and by tonight the Reply will give back the year. Rejoinder is being very quiet about it.*
+---
+CHAPTER c_dusk: Dusk when hour(clock) >= 19 and day(clock) == 1 and within(party, country)
+*The lamps go out along the Rim, one by one, so that people can hear. The villagers come down in ones and twos, each to a number, as to a pew.*
+---
+CHAPTER c_return: The Return when watch(clock) >= 84 and within(party, country)
+*At ten the Reply clears its throat. It is the only way to say it: a mile of canyon takes breath, and the first voice of the year comes up out of the dark.*
+---
+CHAPTER c_last: The Last Voice when watch(clock) >= 120 and within(party, country)
+*The Rim has been quiet for an hour. People sit on their stones with their hands in their laps, as after a meal.*
+---
+CHAPTER c_sending: The Sending when sendingOpen() and within(party, country)
+*Light comes up red along the east lip. All down the Rim, people stand.*
+---
+// Small voices of the year, heard anywhere on the Rim; what each night draws is its own.
+EVENT va1 heard within rim once when watch(clock) >= 84 and voiceA() == 1
+*'Gerrard!' says a woman's voice, off the east wall. 'The brown cow is NOT yours.' A pause, and a second voice, further down: 'It is a bit mine.'*
+---
+EVENT va2 heard within rim once when watch(clock) >= 84 and voiceA() == 2
+*A man sings, flat, the second verse of something about a miller, and stops to say, with great dignity: 'I've lost the third.'*
+---
+EVENT va3 heard within rim once when watch(clock) >= 84 and voiceA() == 3
+*'To whom it may concern,' says a woman's voice, crisp as a rehearsed thing, 'the pie was not stolen. It was eaten. By me.'*
+---
+EVENT va4 heard within rim once when watch(clock) >= 84 and voiceA() == 4
+*'Seven,' says a girl, counting. 'Eight. Nine.' She counts to forty and says: 'I am going to count till the Reply says stop.' Nobody, a year ago, did.*
+---
+EVENT va5 heard within rim once when watch(clock) >= 84 and voiceA() == 5
+*'Mother, I am sorry about the hen,' says a young man's voice, hoarse. A hundred yards along the Rim a woman says 'I knew it' to nobody.*
+---
+EVENT va6 heard within rim once when watch(clock) >= 84 and voiceA() == 6
+*A very small voice says: 'Hello?' A pause. 'Hello? Is anyone there?' Another pause, a year long. 'Good.'*
+---
+EVENT vb1 heard within rim once when watch(clock) >= 100 and voiceB() == 1
+*A big wet laugh goes round the Reply twice before it dies, and a hundred people along the Rim pretend they did not hear it.*
+---
+EVENT vb2 heard within rim once when watch(clock) >= 100 and voiceB() == 2
+*'Not the blue one,' says a child, quite distinct, off the cliff. 'The other blue.'*
+---
+EVENT vb3 heard within rim once when watch(clock) >= 100 and voiceB() == 3
+*An old man says to the dark, as to a dog: 'Well, that's that. That's that, then.' Somebody along the Rim blows their nose.*
+---
+EVENT vb4 heard within rim once when watch(clock) >= 100 and voiceB() == 4
+*'I am not scared,' says a boy, fierce and cracked. 'I am only saying it loud.' Several people along the Rim, who are not boys, nod.*
+---
+EVENT vb5 heard within rim once when watch(clock) >= 100 and voiceB() == 5
+*'And that,' says a woman, patient as a spoon, 'is why we have no geese.'*
+---
+EVENT vb6 heard within rim once when watch(clock) >= 100 and voiceB() == 6
+*Somebody sings with great confidence a song that has no tune. It goes on for some time. At the end, a year late, somebody applauds.*
+---
+EVENT vc1 heard within rim once when watch(clock) >= 112 and voiceC() == 1
+*'No, but did you see his face,' says a voice, and a bark of laughter goes up and down the cliffs twice.*
+---
+EVENT vc2 heard within rim once when watch(clock) >= 112 and voiceC() == 2
+*A girl's voice, very fast: 'I-will-never-forgive-you-ever.' A pause. 'Come-home.'*
+---
+EVENT vc3 heard within rim once when watch(clock) >= 112 and voiceC() == 3
+*A man says, with immense authority: 'Seventeen sheep. I counted twice.' It is clear he wishes this known.*
+---
+EVENT vc4 heard within rim once when watch(clock) >= 112 and voiceC() == 4
+*A woman's voice, low, into the dark: 'I would like it to be known that I was happy this summer.' Nothing follows. It seems to be enough.*
+---
+EVENT vc5 heard within rim once when watch(clock) >= 112 and voiceC() == 5
+*'Dear Mother. I am well. The sea is bigger than described.' A pause. 'I will write properly when I am settled,' says the voice, and then, to itself: 'which I will not.'*
+---
+EVENT vc6 heard within rim once when watch(clock) >= 112 and voiceC() == 6
+*'Whoever you are,' says a man's voice, quite near, 'it gets better.' A pause. 'I am told.'*
+---
+EVENT o_empty when watch(clock) >= 87 and not orlaVoice1(party) and not at(orla, c3)
+(orlaVoice1)
+---
+EVENT j_lost when watch(clock) >= 89 and orlaVoice1(party) and not jorySpoken(party) and not at(orla, c3)
+(jorySpoken)
+---
+EVENT list_empty when watch(clock) >= 92 and not listLanded(party)
+(listLanded)
+---
+EVENT p_empty when watch(clock) >= 97 and not proposalLanded(party)
+(proposalLanded) (proposalLost)
+---
+EVENT thess_after when proposalLanded(party) and thessHeard(party) and not answeredAloud(party) and at(thess, ?p) and at(dacey, ?p) and not metAfter(party)
+*Thessaly Calloway has found him. For a moment they stand a yard apart, saying nothing, with the whole of the night between them.*
+THESSALY (says Thessaly). You could have said it in a kitchen.
+DACEY. I wrote it out. I know. I heard.
+*She takes his sleeve.*
+THESSALY (she says). Yes. Obviously.
+(metAfter)
+---
+SITUATION f-wonder at floor
+[when watch(clock) >= 84 and watch(clock) < 125] [as sign] *Voices come down all round you, each onto its own pale doorstep, and lie there a moment before they go. From the floor the Reply is not a canyon but a post-office.*

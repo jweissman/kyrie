@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
 import { Tiny } from '../support/tiny';
 import { Consequence } from 'kyr-lang';
+import { SceneTexts } from '../../src/cli/scene-texts';
 
-const source = readFileSync('data/adventures/sallowfield/parley.kyr', 'utf8');
+// Sallowfield's Kyr as the module reads it: its scene scripts lowered beside its Kyr (OR-7825).
+const source = SceneTexts.read('data/adventures/sallowfield', '.').join('\n');
 const piece = (kind: 'Topic' | 'Action', id: string) => {
   const found = source.match(new RegExp(`  ${kind} ${id}\\b[\\s\\S]*?\\n  }`));
   if (!found) { throw new Error(`Missing Sallowfield ${id}`); }

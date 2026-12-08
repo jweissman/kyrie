@@ -1,0 +1,9 @@
+---
+id: sallowfield
+title: Three Nights at Sallowfield
+---
+EVENT word_old when morning(party) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_burned_old when morning(party) and greenBurns(party) and not stale(word_burned)
+(Assert stale(word_burned).)

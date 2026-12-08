@@ -1,0 +1,55 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+EVENT sending_roar heard within rim once when sendingOpen()
+*All along the Rim, at once, the village shouts. It is not a sound: it is a weather. Forty cairns, three hundred mouths, a year of things nobody would say in a kitchen, thrown out over a mile of red air; and the Reply takes them, one by one, as a hand takes coins, and is quiet.*
+---
+SCENE ines-voice with ines
+> [id ines_voice] [once] [if ines is at c40] [when sendingOpen()] Ask Ines why she is not shouting
+INES (in a voice like paper). It has gone. Left in Frost, in the middle of a sentence, like a tenant. What you heard at four was the last of it.
+*She tilts her face toward the red light she cannot see.*
+INES. The Reply wants a shout. A whisper it drops. I have a word, and I am a Caller without a voice.
+(learn ines_voiceless)
+> [id ines_tell] [once] [if you know ines_voiceless] [unless you know ines_word] Ask Ines what the word is
+INES (CONT'D). You did not hear it. No.
+*She is quiet.*
+INES. I have never forestalled anything in my life. I am eighty-one and I shall do it once, for a stranger, at dawn.
+*She folds her hands.*
+INES. Yes. It is only Yes.
+(learn ines_word) (forestalled)
+> [id ines_story_ask] [once] [if you know ines_word] [if ines is at c40] [unless you know ines_story_known] Ask Ines who the word is for
+INES (CONT'D). Corin Ashe, in the Dry Year. I was nineteen.
+*It is the longest she has said anything.*
+INES. He asked me from my own cairn, because he thought I would not hear a question shouted at his. It is how it is done. The question came back a year after, in his voice. By then he had gone down the river. I answered. It came back to me, in mine, a year later. Cairn forty is where I stood. It is where an answer comes to; it is not where he is.
+*She turns her face to the wall of air.*
+INES. Sixty-one years. I answer every year, in case he stands at his cairn. I have never once been anywhere he would hear it. I wash it. A doorstep should be clean.
+(learn ines_story_known)
+> [id ines_offer] [once] [if you know ines_voiceless] [if you know ines_word] [when not inesAsked(party)] Offer to shout the word for her
+INES. You would.
+*It is not a question.*
+INES. It comes back to forty, you understand. In a year. I shall not be here to hear it.
+*She puts her hand flat on the cairn's clean top.*
+INES. Another will. It is a doorstep. It will not matter who.
+*She lifts her chin.*
+INES. From forty, not twenty. Loud. Not like a question.
+(inesAsked)
+---
+SITUATION send-ines
+> [id send_ines] [if you are at c40] [if ines is at c40] [when inesAsked(party) and sendingOpen() and not inesSent(party)] Shout Ines's word into the Reply, from cairn forty
+*You lean out over a mile of red air, and say it as loud as you can, and not like a question. YES. It goes out and down, and the Reply takes it as it has taken all the rest, without remark. Behind you Ines Larkin has not moved.*
+INES. Sent.
+*After a moment she sits down on the bench at the end of the Rim, and for the first time in sixty-one years is not waiting for anything.*
+(5 minutes) (inesSent)
+> [id send_promise] [if you are at c20] [when holdsCairn(party) and sendingOpen() and not sentOwn(party)] Shout a promise into the Reply, from cairn twenty
+*You say what you mean to do, aloud, to a canyon, and it goes out over the red air and is kept. It is surprisingly hard to say a thing that someone will hold you to in a year.*
+(5 minutes) (sentOwn) (Assert ownKind(actor, pr_promise).)
+> [id send_thanks] [if you are at c20] [when holdsCairn(party) and sendingOpen() and not sentOwn(party)] Shout your thanks into the Reply, from cairn twenty
+*You thank a village for a night. It goes out over the red air and down, and you feel foolish for exactly as long as it takes it to go.*
+(5 minutes) (sentOwn) (Assert ownKind(actor, pr_thanks).)
+> [id send_warning] [if you are at c20] [when holdsCairn(party) and sendingOpen() and not sentOwn(party)] Shout a warning into the Reply, from cairn twenty
+*You tell the next year something it will need. It goes out over the red air in your own voice, flat, as if reading itself a note.*
+(5 minutes) (sentOwn) (Assert ownKind(actor, pr_warning).)
+> [id send_joke] [if you are at c20] [when holdsCairn(party) and sendingOpen() and not sentOwn(party)] Shout a joke into the Reply, from cairn twenty
+*The joke goes out over the red air, and on the Rim someone laughs a year early. You will have to hope it holds up.*
+(5 minutes) (sentOwn) (Assert ownKind(actor, pr_joke).)

@@ -1,0 +1,117 @@
+---
+id: sallowfield
+title: Three Nights at Sallowfield
+---
+SCENE seat-reflection with ashworth
+> [id seat_reflection] [once] [if you know fothergill_known] Ask Nan what the unpaid company teaches a king
+NAN. A hungry company is still a company. It does not turn into a weather condition because the Margrave dislikes the bill.
+*She lays two receipts on the bar. Same sacks, same date, village at one end and royal army at the other.*
+NAN. My cellar has been eaten twice on paper. Once was ample.
+*She ties the receipts to her apron-string.*
+NAN. At Dun Rì I shall ask which advisor has the second stomach.
+(learn seat_witness)
+---
+PERSON teasdale: Amos Teasdale, at east_road
+Role "the coachman". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*The axle is across two barrels, and Teasdale is talking to it, not to you.*
+AMOS. Cracked clean through. Three days, the smith says, if she's got the iron. Three days on the Company's time, and I have eleven passengers to feed and not one of you has ever once offered to push.
+---
+PERSON stansfield: Aldred Stansfield, at green
+Role "the reeve of Sallowfield". Ancestry human. Peaceable. Pronouns he. Manner proud.
+*A stout man in a good coat, with a ledger under his arm, who has plainly been told by someone that this is a time for leadership.*
+ALDRED (he says). You are the coach. Good. I have a notice to draw up and I do not know what to put on it. What would you put?
+---
+PERSON ashworth: Nan Ashworth, at taproom
+Role "landlady of the Ploughshare". Ancestry human. Profession innkeeper. Peaceable. Pronouns she.
+Manner jovial.
+NAN ASHWORTH. Sit, (beat) sit, sit, it's not a day to be on your feet. I've mutton, I've the end of a cheese, I've a cellar that has never in its life been lent to an army and I'd be obliged if it kept the record.
+---
+PERSON quarmby: Gil Quarmby, at mill_yard
+Role "the miller". Ancestry human. Peaceable. Pronouns he. Manner grim.
+*The miller has flour in his eyebrows and in the creases of his hands and, you suspect, in his temper.*
+GIL (he says). If you've come about the soldiers, (beat) it's four days since I heard and I've not had a minute. A mill doesn't stop for talk. It stops for fire.
+---
+PERSON kersey: Peg Kersey, at forge
+Role "the smith". Ancestry dwarf. Peaceable. Pronouns she. Manner stoic.
+*Peg Kersey takes in your boots, and then the door, which she keeps an eye on.*
+PEG. Axle. Strap's in the coals. Iron's short.
+*She takes a hammer off the wall and puts it back.*
+PEG. Don't ask what for. I'll be asked enough.
+---
+PERSON cragg: Ellen Cragg, at nave
+Role "a widow, in the chapel with a bundle of arrows". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+Remarks at tower_roof "Ellen Cragg lays an arrow on the parapet, nock out, for the nearest hand. 'Fifty yards to the ford,' she says. 'Sixty to the bridge. Forty to the hedge. I have walked it.'".
+JOINS:
+*Ellen Cragg gathers the arrows into a quiver with the heads all one way, and counts them into it.*
+ELLEN. Forty-one. I'm to carry them, then.
+LEAVES:
+*Ellen Cragg lays the quiver on a pew.*
+ELLEN. I'll be at the nave. If you want the number.
+GREETS:
+*A woman of fifty on the front pew with an arrow in each hand, counting. 'Thirty-nine,' she says to nobody. 'Forty.' She lays the last on the pile and looks at you for the first time. 'Forty-one, if the boy hasn't been at them.'*
+---
+PERSON mowbray: Father Mowbray, at nave
+Role "the priest of Saint Eadred's". Ancestry human. Calling cleric. Level 2. Peaceable. Pronouns he.
+Manner jovial.
+Remarks at green "Mowbray stops in the middle of the green and looks round at the geese, the well, the forge, the faces in the windows. 'God's teeth,' he says in a different voice. 'They are all here. I did not know that I would be afraid of that.'".
+JOINS:
+*Mowbray puts on his hat, takes his staff, takes off his hat again to the altar, and puts it back on.*
+FATHER. Saint Eadred, (beat) look the other way.
+LEAVES:
+*Father Mowbray stops in the porch.*
+FATHER. I'll be at the altar. It is where I am any use.
+GREETS:
+*A big red priest wrestling the plate-chest's lid with his whole bulk. 'God's teeth,' he says, 'and the Devil's tongue, and the pimply arse of Saint Eadred himself, which I'll say for him he'd have forgiven,' and then he sees you and puts on his dignity like a surplice and does not get it straight.*
+---
+PERSON pinn: Davy Pinn, at ford_stones
+Role "the miller's boy, fishing". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+Remarks at tower_roof "Davy Pinn puts both hands on the parapet and looks down at the village until the light changes. 'It's small,' he says. 'I never knew it was small.'".
+JOINS:
+*Davy Pinn coils his line round the rod and puts the rod in a hedge.*
+DAVY (and does not look back at the river). I'll fetch it after.
+LEAVES:
+*Davy Pinn goes off across the grass at a run, towards the mill, without being told to.*
+GREETS:
+*A boy of twelve with a sling round his neck and a bent pin in the river, who has plainly decided you are the most interesting thing to have happened since the fair.*
+DAVY (he says). I can hit a crow at forty yards. I can hit a man at thirty. Well. Haven't. But I could.
+---
+PERSON crowther: Old Crowther, at fold
+Role "the shepherd". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*The shepherd turns round when he is ready.*
+OLD (he says). Sheep.
+*And after a while:*
+OLD. There's riders on the Scar road most mornings now. Three. Never four. They look at the village and then go.
+---
+PERSON greenhalgh: Ned Greenhalgh, at lower_farm
+Role "the farmer at the lower farm". Ancestry human. Peaceable. Pronouns he. Manner grim.
+*A man with a forearm like a ham leans on a gate that has been his father's.*
+NED (he says). They'll not take my cows. I've been told they will. I have been told a great many things this week by people who did not stop to see the cows.
+---
+PERSON wadsworth: Hob Wadsworth, at taproom
+Role "a carter, loudly". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+Remarks at bridge "'What it wants,' says Hob Wadsworth, to the whole bridge, 'is a man with a voice. Lucky for you.' His voice has gone up a tone since the sun went down.".
+*A big pink man at the bar with a pot in each hand, telling the room how he would deal with soldiers. He has dealt with soldiers in nine different ways since you came in and each way has been worse than the last. 'You're a fighter,' he says to you, with enormous warmth. 'I can tell. Let me buy you something.'*
+---
+PERSON elland: Tib Elland, at granary
+Role "the tithe clerk". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*A thin young man with ink on his chin and a tally-stick in each hand, counting sacks aloud.*
+TIB (he says) (and drops a stick). Ninety, ninety, ninety. Sorry. I. It is not that I am afraid. It is that I have the figures.
+---
+// The reeve wants a notice, and the coachman wants his coach.
+SCENE stansfield-notice with stansfield
+> [id stansfield_notice] [once] Say what you would put on the notice
+*Aldred Stansfield writes down every word you say, and after the first sentence he stops writing and simply looks at you.*
+ALDRED. It is a great deal. I had thought of THE VILLAGE WILL REMAIN CALM.
+*He lays down the pen.*
+ALDRED. I do not know that it will.
+> [id stansfield_pay] Ask the reeve what the village could pay
+STANSFIELD. Sixty, (beat) in coin, at the outside, if every house is turned out. And the plate, which is the priest's, and the grain, which is the Margrave's. I have no right to offer either.
+*He is pale.*
+ALDRED. I am not saying I would not.
+(learn reeve_would_pay)
+---
+SCENE teasdale-leave with teasdale
+> [id teasdale_leave] Ask the coachman when the coach could go on
+TEASDALE. When the iron comes. Peg's got a strap in the coals she says will do. Three days. Two, if she doesn't take it for something else.
+*He looks up at the hills for the first time.*
+AMOS. Why?

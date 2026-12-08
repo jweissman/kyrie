@@ -1,0 +1,36 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+---
+// What the pour will turn out to be, found out when the mould is broken.
+EVENT judge_cracked when state(mould, poured) and voice() == 0 and isCracked()
+*The sand over the mould ticks as it settles. Gundred has her hand flat on the clay, and takes it away.*
+(Set voice() to 1.) (Set carry() to 0.)
+---
+EVENT judge_dull when state(mould, poured) and voice() == 0 and isDull()
+*The clay settles with a dry little tick. Gundred listens for it through the soles of her boots, and says nothing.*
+(Set voice() to 2.) (Set carry() to 1.)
+---
+EVENT judge_soft when state(mould, poured) and voice() == 0 and isSoft()
+*Under the sand the clay settles, with a shiver in it. Gundred puts her ear to the mould, forgetting she cannot use it, and then her forehead.*
+(Set voice() to 3.) (Set carry() to 2.)
+---
+EVENT judge_brittle when state(mould, poured) and voice() == 0 and isBrittle()
+*The mould ticks as it cools, a little too fast. Gundred counts it under her breath.*
+(Set voice() to 4.) (Set carry() to 3.)
+---
+EVENT judge_small when state(mould, poured) and voice() == 0 and ironIn() == 0 and leadIn() < 2 and tinIn() >= 2 and copperIn() <= tinIn() * 6 and copperIn() >= tinIn() * 3 and not potAtLeast(9)
+*The mould ticks as it cools, quickly, like a small clock.*
+(Set voice() to 5.) (Set carry() to 3.)
+---
+EVENT judge_fair when state(mould, poured) and voice() == 0 and ironIn() == 0 and leadIn() < 2 and tinIn() >= 2 and copperIn() <= tinIn() * 6 and copperIn() >= tinIn() * 3 and potAtLeast(9) and not potAtLeast(12)
+*Gundred sits down on an upturned bucket as the mould begins to tick, and does not seem to know she has sat.*
+(Set voice() to 6.) (Set carry() to 4.)
+---
+EVENT judge_great when state(mould, poured) and voice() == 0 and ironIn() == 0 and leadIn() < 2 and tinIn() >= 2 and copperIn() <= tinIn() * 6 and copperIn() >= tinIn() * 3 and potAtLeast(12)
+*The sand over the mould ticks as it settles, slow and even, like someone sleeping in the next room. Gundred stands with her forehead against the clay, as she has stood at four hundred and six moulds, and does not move.*
+(Set voice() to 7.) (Set carry() to 5.)
+---
+EVENT brittle_goes when state(newbell, cast) and voice() == 4 and rings() >= 3
+*On the third stroke a note comes out of the bell that is not a note at all, and a sound like a tray of cutlery dropped from a height. A hair of dark runs up the lip from the place under the shoulder, as you watch.*
+(Set voice() to 1.) (Set carry() to 0.)

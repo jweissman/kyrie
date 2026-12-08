@@ -1,0 +1,83 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+// ── Amos and Wat Hallet, and cairn fourteen ────────────────────────────────────────────────────────────────────
+// Four years ago Wat left over the dairy, and Amos has said before the village that the boy is dead to him. Every
+// Sending since, at fourteen, he has shouted the farm's news flat, as a farmer writes a letter. Tonight Wat has come
+// home to stand in the dark and hear whether his father ever called. The list returns at twenty past eleven. If Wat
+// is not there, he will take it for all he is going to get.
+PERSON amos: Amos Hallet, at dairy_room
+Role "the dairyman". Ancestry human. Pronouns he. Manner grim. Peaceable. Uses go. Plans 14 steps.
+Sells rations for 2 coin from 6.
+*A broad man in a leather apron, turning a cheese, does not turn round.*
+AMOS (he says) (to the cheese). Dairy's shut to strangers tonight. Cheese is two coin the wedge. Don't ask about the weather. It will do what it does.
+AGAIN:
+AMOS HALLET. Cheese, (beat) is two coin.
+FAREWELL:
+AMOS. Mind the latch. It sticks in the wet. Four years it's stuck.
+---
+SCENE amos-cap with amos
+> [id amos_cap] [once] Ask Amos about the cap on the nail
+AMOS (CONT'D). Not yours.
+*The cheese is turned.*
+AMOS. It is kept dry, that's all. It's a good cap. It would be a waste.
+(learn cap_kept)
+> [id amos_wat] [once] Ask Amos about his son
+AMOS (CONT'D). I had a son.
+*He turns another cheese.*
+AMOS. He has been dead to me four years. I will not hear him named by a stranger tonight. Tonight we mind our own.
+(learn amos_denies)
+> [id amos_told] [once] [if you know wat_known] [when not amosTold(party)] Tell Amos that a thin man in a sea-coat is at the Last Word
+*The cheese stops.*
+AMOS (to the cheese). Tall. Thin. Hands like a gate.
+*He does not turn. He turns the cheese, and the next, and the next; you count eleven before he stops. Then he takes the boy's cap down from its nail, and looks at it, and hangs it back, a finger's breadth to the left of where it was.*
+AMOS (he says). I shall be at fourteen. I am always at fourteen. It is a free Rim.
+(amosTold)
+---
+PERSON wat: Wat Hallet, at taproom
+Role "a sailor home from the sea". Ancestry human. Pronouns he. Manner stoic. Peaceable. Uses go.
+Plans 14 steps. Known as "a thin man in a sea-coat" when not knows(party, wat_known).
+*The thin man has a small beer in front of him that has gone flat enough to be a puddle.*
+WAT (he says) (before you ask). Passing through. For the Return. Like anybody.
+*He has a farmer's hands and a sailor's face and, in the way he sits, a boy's back.*
+AGAIN:
+WAT HALLET (and moves the beer a little, as if it were a small chess-piece). Still passing.
+FAREWELL:
+WAT. Don't mind me. I'm not here.
+---
+SCENE wat-why with wat
+> [id wat_why] [once] [when not knows(party, wat_known)] Ask the thin man what brings him to the Return
+WAT (he says). A cairn I know. I thought I'd listen.
+*He drinks nothing from the beer.*
+WAT. Whose it is, I couldn't say.
+(learn wat_listens)
+> [id wat_know] [once] [if you know wat_known] [when not watKnown(party)] Tell Wat you know whose son he is
+WAT (wearily). Jessamy, (beat) has a mouth like a drain.
+*He looks at the beer.*
+WAT. Don't tell him. If he's called, he's called, and I shall hear it from behind the dark at fourteen. If he hasn't, I would sooner not have been seen.
+*He turns the glass.*
+WAT. When I went, he said: go, then. He said it at the dairy with his back to me. I thought he might have shouted since. He'd shout a list.
+(watKnown) (learn wat_hopes)
+> [id wat_walk] [once] [when watKnown(party) and not following(wat, actor) and not watPlaced(party)] Offer to walk Wat down to cairn fourteen
+WAT. Behind the cairn. In the dark. Not beside it.
+*He stands, with the air of a man standing on a deck.*
+WAT. I'll come as far as the dark.
+(Assert following(wat, actor).)
+---
+SITUATION place-wat
+> [id place_wat] [if you are at c14] [when following(wat, actor) and not watPlaced(party)] Leave Wat in the dark behind cairn fourteen
+*There is a place behind the lichened stone where the lantern does not reach. Wat steps into it and becomes a shape.*
+WAT (quietly). Go on, then. Don't turn round.
+(5 minutes) (Retract following(wat, actor).) (wat to c14) (watPlaced)
+---
+SCENE wat-turn with wat
+> [id wat_turn] [once] [if you know amos_list] [when listLanded(party) and not reunited(party) and not watTurns(party)] Tell Wat the list's meaning
+YOU. The roan has foaled. The east field wants a lad. The cap is on the nail. That is not news, Wat. That is your father in his apron, calling you four years in the only words he has.
+*Wat has stopped looking at the road.*
+WAT. The cap. He kept the cap.
+*He is a long time. Then he turns, and does not say anything, and begins to walk back the way he came.*
+(watTurns)
+---
+EVENT hallets_late_unseen when watTurns(party) and not reunited(party) and at(wat, c14) and at(amos, c14) and not at(party, c14)
+(reunited)

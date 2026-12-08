@@ -1,0 +1,67 @@
+---
+id: sallowfield
+title: Three Nights at Sallowfield
+---
+PERSON sf_purser: Purser Ebbel Thewlis, nowhere
+Role "the Ash's purser on the Brimble road, who buys companies whose masters have stopped paying".
+Ancestry human. Calling bard. Level 3. Manner compassionate. Carries dagger.
+Arrives at parley_stone when befell(ash_count_begun) and watch(clock) >= 48 and not sfPurserGone(party).
+ARRIVES:
+*A two-horse cart under grey canvas comes down the Scar road behind the riders and stops at the standing stone. A thin man gets down and stretches, like someone who has been sitting on money for a long way.*
+GREETS:
+*'Thewlis,' he says, and shakes your hand as if you had come to sell him something. 'I settle debts. Other men's, usually. The captain is owed eleven hundred; my masters can count to eleven hundred.'*
+AGAIN:
+*Thewlis is writing in a small grey book. 'Every man on that hill has a number,' he says, not looking up. 'I am only the one who reads them out.'*
+---
+PERSON sf_escort: Thewlis's escort, nowhere
+Role "three Ash pikemen in grey quilted coats, who walk beside the cart in step". Ancestry human.
+Calling warrior. Level 3. Numbers 3. Temperament obedient. Carries spear. Uses go, assail. Plans 3 steps.
+Arrives at parley_stone when befell(ash_count_begun) and watch(clock) >= 48 and not sfPurserGone(party).
+---
+SITUATION sf-cart at parley_stone
+[if sf_purser is at parley_stone] [unless sfPotsSpoiled] [unless sfPotsDelivered] *Under the cart's canvas: straw, and in the straw clay pots the size of a man's head, stoppered with wax, each stamped with twelve short lines. The horses will not stand near the tail of the cart.*
+---
+// Delivered the second afternoon unless something prevents it. The pots go to Wyre's bridge party and his mill party.
+EVENT sf_pots_go when at(sf_purser, parley_stone) and watch(clock) >= 200 and not sfPotsSpoiled(party) and not sfWyreRefused(party) and not sfPotsDelivered(party)
+(sfPotsDelivered) (Increase thrust(bridge) by 3.) (Increase thrust(mill_yard) by 2.)
+---
+// Wyre is owed, and proud of it. Told what the purser's money buys, he may decide a debt is better than a stripe.
+SITUATION sf-tell-wyre with wyre
+> [id sf_tell_wyre] [if owedHeard] [if sf_purser is at parley_stone] [unless sfWyreAsked] [unless sfPotsDelivered] "Tell the captain what the purser's silver costs: his name on the Ash's board"
+*Wyre hears you out. Then he rides to the standing stone himself, and talks to Thewlis for the time it takes to drink a cup of something, and the grey cart turns round. 'I have been a debt for six years,' he says when he comes back. 'I find I would rather be a debt than a number.'*
+(check persuasion hard) (time 0) (sfWyreAsked) (sfWyreRefused) (sfPurserGone) (Retract at(sf_purser, parley_stone).) (Retract at(sf_escort, parley_stone).)
+OTHERWISE:
+WYRE. Every master writes his men down somewhere. The Margrave wrote me down and then crossed me out. This one, at least, pays in pots.
+(sfWyreAsked)
+---
+SCENE sf-purser-buys with sf_purser
+> [id sf_purser_buys] [once] [unless sfSold] [when befell(company_sworn_ash)] Take Thewlis's silver to leave the ford unwatched on the second night
+*Thewlis counts it out on the cart's tailboard in stacks of five, and turns each stack so the twelve lines face you. 'No one need be harmed who is indoors,' he says. 'I say that every time. It is sometimes true.'*
+(sfSold) (5 gold more) (Increase thrust(ford_stones) by 3.)
+---
+SITUATION sf-sold-known at green
+[if sfSold] [if morning] *Nobody on the green will meet your eyes. Ellen Cragg has counted the arrows that came over the ford in the night, and she has written the number on the chapel door.*
+---
+SITUATION sf-broken at well
+[when befell(ash_broken)] *The green well has a new bucket, and its rope is a grey pike-sling, plaited.*
+---
+SITUATION sf-triumph at east_road
+[when befell(ash_triumphs)] *There is a tollpost on the ford road now, painted grey, with twelve notches cut in its top. Teasdale pays it with his face turned away.*
+---
+SCENE sf-ri-ashworth with ashworth
+> [id sf_ri_ashworth] [once] [unless sfAleGiven] [when befell(company_sworn_ri)] Tell Nan Ashworth the company is sworn to the Rì
+*'Is he paying his soldiers?' asks Nan. You say he is trying. 'Then he is a better man than the Margrave already,' she says, and wraps a heel of bread and a cold pie in a cloth.*
+(sfAleGiven) (Increase quantity(actor, rations) by 2.)
+---
+SCENE sf-ash-reeve with stansfield
+> [id sf_ash_reeve] [once] [unless sfReeveShut] [when befell(company_sworn_ash)] Tell the reeve the company is sworn to the Ash
+*Aldred Stansfield takes off his chain of office and holds it, as if weighing whether it would make a better weapon. Then he puts it back on.*
+ALDRED. You will want nothing from Sallowfield, (beat) and you will get it.
+(sfReeveShut) (Assert refusesService(stansfield, actor).)
+---
+SCENE sf-tally-kersey with kersey
+> [id sf_tally_kersey] [once] [if you hold ash_tally] [unless sfAnvilWedge] Show Peg Kersey the Ash's tally-board
+*Peg Kersey taps it with a hammer, listens, and nods.*
+PEG. Seasoned. Somebody spent money on that.
+*She kicks it in under the anvil block, where the floor has always been low on the left side.*
+(sfAnvilWedge) (Spend ash_tally from actor.)

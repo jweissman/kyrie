@@ -1,0 +1,14 @@
+---
+id: warmwall
+title: The Warm Wall
+---
+PERSON wwl_counting_party: six ash levies under Sergeant Alden Crake, nowhere
+Role "ash-fed bath levies who guard the cold wheel’s last safe passage". Ancestry human. Calling warrior.
+Level 2. Numbers 6. Temperament defensive. Uses go, assail. Plans 4 steps.
+WARNS:
+*Six levies carry furnace hooks and damp cloaks. Sergeant Alden Crake blocks the wheelhouse stair.*
+---
+SCENE wwl-ri-help with nesta
+> [id wwl_ri_help] [once] [unless wwlRiHelped] [when befell(company_sworn_ri)] Ask Nesta to lend her maul to the Rì’s hands
+*Nesta sets her mason’s maul in your hands. “The wheelhouse hatch sticks when the steam swells the wood. This will lift it.”*
+(wwlRiHelped) (+1 wm_maul)

@@ -1,0 +1,70 @@
+---
+id: windfall
+title: Windfall
+---
+EVENT walk_1 when day(clock) == 2 and hour(clock) >= 4 and walked() == 0 and not halted(party) and not burning(party)
+(Set walked() to 1.)
+---
+EVENT walk_2 when day(clock) == 3 and hour(clock) >= 4 and walked() == 1 and not halted(party) and not burning(party)
+(Set walked() to 2.)
+---
+EVENT walk_3 when day(clock) == 4 and hour(clock) >= 4 and walked() == 2 and not halted(party) and not burning(party)
+(If not trailed(party), Set walked() to 3.) (If trailed(party), Set walked() to 4.)
+---
+EVENT halt_flush when flushed(party) and not halted(party) and not burning(party)
+(halted)
+---
+EVENT halt_graft when grafted(party) and not halted(party) and not burning(party)
+(halted)
+---
+THING trees: the orchard, at orchard
+Wonder natural unique for aesthetic, spiritual "Three hundred trees stand in rows too even for an accident, apples and pears grafted together branch to branch, and all of them are very slightly leaning the same way. Between the rows the ground is torn in long smooth furrows, the width of a boot, where roots have drawn out of it and gone on.".
+STANDING. The orchard stands in its rows, apple and pear, and nothing moves.
+Tries listening.
+---
+SITUATION orchard-0 at orchard
+[id orchard_0] [unless burning] [when walked() == 0] *The orchard fills the Ash Field edge to edge. Behind it the ground is bare in long furrows. Ahead of it there is only grass.*
+[id orchard_1] [unless burning] [when walked() == 1] *The orchard has moved since you were last here. The front rank stands where there was grass yesterday, and the old ground behind lies open, the furrows still dark and wet.*
+[id orchard_2] [unless burning] [when walked() == 2] *The orchard stands at the head of the sunk lane, its front rank nosing between the hedge-banks like cattle at a gate.*
+[id orchard_3] [unless burning] [when walked() == 3] *The orchard has come up against the churchyard's east wall, and stopped there with its roots in the flint. It leans over the stones to the pear.*
+[id orchard_4] [unless burning] [when walked() == 4] *The Ash Field is empty and torn from end to end. Where the orchard stood, a smell of apples hangs in the air like a name.*
+[id orchard_still] [if halted] [unless burning] *It has stopped. The furrows beside it have already begun to fill with the first of the autumn grass.*
+[id orchard_fire] [if burning] *Axes, and a line of men and women working through the rows by lantern, and a long smoke going up. The first trunks are down. The apples have not yet fallen from them.*
+---
+SITUATION lane-stage2 at lane
+[unless halted] [when walked() >= 2] *The lane is full of orchard. You edge between the trunks, and the hedges are being pushed out on either side by the weight of branches.*
+---
+SITUATION yard-stage3 at yard
+[unless burning] [unless halted] [when walked() >= 3] *Over the east wall, so close that the apples knock the flint, the orchard stands in a ring about the pear.*
+---
+SITUATION commons-stage4 at commons
+[unless burning] [when walked() == 4] *Along every side of the commons, among the houses, the orchard stands. Pears lean over the pump. Verity has a tree in her kitchen garden that was not there at noon.*
+---
+SITUATION road-fire at road
+[if burning] *Over the roofs of Hythe the sky is red along the Ash Field, and the wind brings down ash the size of petals.*
+---
+SITUATION commons-fire at commons
+[if burning] *Hythe stands in its doors in the red light, and nobody says anything. A child holds an apple out in her hand, not eating it.*
+---
+EVENT sees_walk once when at(party, orchard) and dark() and not sawWalk(party) and not burning(party) and not halted(party) and walked() < 3
+*The first sound is like a held breath let out. Then roots draw out of the ground along every row, with a noise like a crowd taking off its boots, and the whole orchard leans, and steps, and settles. A hundred yards of it, and then another. Leaves brush your sleeve as it passes you. At the hedge, very quietly, a boy is telling them their names.*
+(sawWalk)
+---
+EVENT sees_walk_stands once when at(party, orchard) and dark() and not sawWalk(party) and halted(party) and not burning(party)
+*In the dark the orchard does not move. The trunks lean a little, all one way. Somewhere in the rows a branch lets go of an apple, and then another, and they fall for a long time.*
+(sawWalk)
+---
+// ── The Reeve's bailiff, and the fire ───────────────────────────────────────────────────────────────────────────────
+EVENT burn_begins when day(clock) == 3 and hour(clock) >= 20 and not stands() and not burning(party)
+(burning)
+---
+// ── The vigil ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// The fourth night, for a company that keeps it in the churchyard: the orchard comes over the wall.
+EVENT vigil_told once when at(party, yard) and walked() == 3 and day(clock) == 4 and hour(clock) < 7 and not halted(party) and not burning(party) and not elleryTold(party)
+*Toward dawn the first branches come over the wall. Ellery Maddern is on his feet with his arms spread across the gate, and he is shouting, and then he is not, because nothing is being broken. The roots come in through the flint without moving a stone. They go round the graves, and under them, and between.*
+ELLERY (slowly, to nobody). It is not coming for them. Is it?
+---
+EVENT vigil_told_kind once when at(party, yard) and walked() == 3 and day(clock) == 4 and hour(clock) < 7 and not halted(party) and not burning(party) and elleryTold(party)
+*Toward dawn the first branches come over the wall. Ellery Maddern has brought a chair and a lantern and sits by the pear with his hands in his lap. The roots go round the graves, and under them, and between, and not one stone shifts.*
+ELLERY. Evening, Nance.
+*It is the only thing he says all night.*
