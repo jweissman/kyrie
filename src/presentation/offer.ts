@@ -1,3 +1,4 @@
+import type { ActionIdentity } from 'kyr-lang';
 import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
 import { Promotion, type Candidate, type Kind } from './promotion';
@@ -21,6 +22,7 @@ export type ActType = 'talk' | 'fight' | 'act' | 'search' | 'go' | 'journey' | '
 // for: of an opener (a talk), what it is led for within it (Promoted.for), which a headless player does by it.
 export interface Offered {
   choice: string; command?: string; for?: string; label: string; type: ActType; aspects: Aspect[]; marks: Mark[];
+  forAct?: ActionIdentity;
   continues?: true; minutes?: number; bearing?: Bearing;
   // Every reason it is worth doing, best first (Promoted.whys): what each aspect stands on (see Grounds).
   whys?: Why[];
@@ -237,7 +239,7 @@ export class Offers {
   }
   private static promoted(a: Promoted, c: Candidate | undefined): Offered {
     return { choice: a.choice, ...a.command ? { command: a.command } : {}, ...a.for ? { for: a.for } : {},
-      label: a.label,
+      ...a.forAct ? { forAct: a.forAct } : {}, label: a.label,
       type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects,
       ...a.whys ? { whys: a.whys } : {}, marks: a.marks, ...a.continues ? { continues: true } : {},
       ...c?.minutes ? { minutes: c.minutes } : {} };

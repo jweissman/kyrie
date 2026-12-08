@@ -1,3 +1,5 @@
+import { ActionIdentities } from 'kyr-lang';
+import type { Choice } from '../presentation/choice-list';
 import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
 import { Costs } from '../costs';
@@ -279,15 +281,22 @@ export class PlaySession {
   async perform(command: string, controller = PlaySession.auto, id?: string): Promise<CampaignEvent> {
     const then = id === undefined && !this.replaying ? this.attending.then(command) : undefined;
     const event = await this.performing(command, controller, id);
-    if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return event; }
+    if (!then?.command || this.attending.focus.kind !== 'talk' || !this.says(then)) { return event; }
     this.attending.greet((event.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
-    return this.performing(then, controller);
+    return this.performing(then.command, controller);
   }
   // A word said to them, offered now: a question (Topic) or something spoken (Speaker), never a trade or any other act
   // done within the talk (Levan's talk, led for buying the bell the shrine-keeper was owed, had sold it as it opened).
-  private says(command: string): boolean {
+  // By the act the row performs, its identity (Choice.act; OR-8079): never its command looked up again. A row of an
+  // act the engine makes (no identity) is found by its command, as before.
+  private says(word: Choice): boolean {
+    const act = word.act;
+    if (act) {
+      const op = this.campaign.offered().find(o => ActionIdentities.same(o.identity, act));
+      return !!op && (!!op.topic || !!op.speaker);
+    }
     try {
-      const id = PlayerView.resolve(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
+      const id = PlayerView.resolve(this.campaign, word.command!), op = this.campaign.offered().find(o => o.id === id);
       return !!op && (!!op.topic || !!op.speaker);
     } catch { return false; }
   }

@@ -129,8 +129,7 @@ export class Affordances {
       .map(c => this.candidate(c, { kind: 'act', r, whys: ['danger'] }));
   }
   private static subject(s: SceneSubject, screen: Screen, r: Reading): Candidate[] {
-    if (s.kind === 'companion') { return []; }
-    if (s.state) { return this.remains(s, r); }
+    if (s.kind === 'companion') { return []; } if (s.state) { return this.remains(s, r); }
     if (SceneModel.threat(s)) { return this.threat(s, r, this.asked(s, screen)); }
     // Talking to them, or looking at it, is one choice; what is done about them stands beside it (see Attending).
     const opener = s.choices.find(c => !!c.opens);
@@ -306,9 +305,9 @@ export class Affordances {
     // Led for an aim that names them, what it is led for is the first new thing to ask them, not their first reply
     // (the priest led for his job had stood for his care of the wounded, the innkeeper for a bed); else what the
     // company needs of them.
-    ...!answer && (kin || named || held) && asked ? { for: asked.command! }
-      : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        : !answer && leading[0]?.choice?.command ? { for: leading[0].choice.command } : {} })];
+    ...!answer && (kin || named || held) && asked ? this.led(asked)
+      : !answer && moving[0] ? this.led(moving[0]) : !answer && within.sways ? { for: within.sways }
+        : !answer && leading[0]?.choice?.command ? this.led(leading[0].choice) : {} })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {
@@ -617,9 +616,11 @@ export class Affordances {
   private static inside(k: Choice[], command: string): Choice | undefined {
     return k.find(x => x.command === command) ?? k.map(x => this.inside(x.children ?? [], command)).find(Boolean);
   }
+  // What a talk is led for: the row's command, and the act it performs by its identity (OR-8079).
+  private static led(c: Choice) { return { for: c.command!, ...c.act ? { forAct: c.act } : {} }; }
   private static candidate(c: Choice, at: { kind: Kind; whys: Why[]; r: Reading; subject?: string; exit?: string;
     notes?: Candidate['notes']; leaves?: Candidate['leaves']; command?: string; for?: string; visited?: boolean;
-    pointed?: boolean }): Candidate {
+    pointed?: boolean; forAct?: Candidate['forAct'] }): Candidate {
     const command = at.command ?? this.command(c);
     // Done here already, and going nowhere, it is not the way toward the aim: the speaking door listened at, and
     // listened at again, had kept the gold (the owner, 12 November: never round a loop that advances nothing).
@@ -630,7 +631,7 @@ export class Affordances {
     // Called as it is standing alone, out of whoever's pane it belongs to: three animals' "Make much of" in one offer
     // had been three rows of the same words (FM-07; Act.alone, as Promotion's other rows are called).
     return { choice: c.id, label: c.alone || c.label, ...command ? { command } : {}, ...at.for ? { for: at.for } : {},
-      ...at.subject ? { subject: at.subject } : {},
+      ...at.subject ? { subject: at.subject } : {}, ...at.forAct ? { forAct: at.forAct } : {},
       ...at.kind === 'talk' && at.subject && at.r.known && !at.r.known.has(at.subject) ? { unmet: true as const } : {},
       ...at.leaves && Object.keys(at.leaves).length ? { leaves: at.leaves } : {},
       ...at.exit ? { exit: at.exit } : {}, kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},

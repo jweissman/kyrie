@@ -13,7 +13,8 @@ export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' 
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
 export interface Choice {
   id: string; label: string; tone: Tone;
-  command?: string; children?: Choice[];
+  // act: the act it performs, by its bound identity (Act.act; OR-8079), never its command's spelling.
+  command?: string; children?: Choice[]; act?: import('kyr-lang').ActionIdentity;
   note?: string; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;
   // What it is called standing alone, out of its group (see Act.alone).
@@ -322,7 +323,7 @@ export class ChoiceList {
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
-      ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
+      ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}), ...(a.act ? { act: a.act } : {}),
       ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,

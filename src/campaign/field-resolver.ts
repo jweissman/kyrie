@@ -21,9 +21,11 @@ interface FieldHost {
 export class FieldResolver {
   // What recovery an act is (Ability.recharges): a night's, where the rules name it one (an inn's bed, a camp), else a
   // rest's (six hours, a healer's hour); on the day the clock says.
+  // The act by its bound identity (OR-8079), never its id's spelling: read off a grounded act's id
+  // ("take_lodging(party,…)") it had never been one of the nights, and a bed or a camp restored nothing (OR-5201).
   static recovery(action: Operator, host: FieldHost): Recovery {
-    const nights = RuleConstants.combat.recharge.nights, id = action.id.split('__').at(-1)!;
-    return { kind: nights.includes(id) ? 'night' : 'rest',
+    const nights = RuleConstants.combat.recharge.nights, id = action.identity?.declaration;
+    return { kind: id && nights.includes(id) ? 'night' : 'rest',
       day: FictionalTime.day(host.world.number(ModuleWriter.call('watch', 'clock'))) };
   }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {

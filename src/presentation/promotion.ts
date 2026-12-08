@@ -16,7 +16,7 @@ export type Kind = 'talk' | 'act' | 'attack' | 'way' | 'step' | 'travel' | 'ligh
 export interface Candidate {
   // The page's own id for it (an opener for what is nested under one: a topic under "Talk to Wat").
   choice: string; label: string; command?: string; for?: string; subject?: string; exit?: string;
-  kind: Kind; whys: Why[];
+  kind: Kind; whys: Why[]; forAct?: import('kyr-lang').ActionIdentity;
   // Someone the company has not yet met (spoken with, or answered by); a question asked once more (Operator.recalls).
   unmet?: true; again?: true;
   // The reason's words, by reason ("your brother", "the way you came").
@@ -518,7 +518,7 @@ export class Promotion {
     const note = own && along ? `${own}, and ${along}` : own ?? along;
     const inside = this.inside(c, [why, ...whys.filter(w => w !== why)]);
     return { choice: c.choice, ...inside.length ? { inside } : {}, ...c.command ? { command: c.command } : {},
-      ...c.for ? { for: c.for } : {},
+      ...c.for ? { for: c.for } : {}, ...c.forAct ? { forAct: c.forAct } : {},
       ...c.subject ? { subject: c.subject } : {}, ...c.unmet ? { unmet: true as const } : {},
       ...c.exit ? { exit: c.exit } : {}, label: c.label, why, facets, tier: this.tiers[why][0],
       aspects: this.aspects(c, why, whys), whys: [why, ...whys.filter(w => w !== why)], ...note ? { note } : {},

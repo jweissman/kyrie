@@ -43,10 +43,14 @@ describe('what gives an ability\'s uses back', () => {
   });
   it('tells a night from a rest by the act: an inn\'s bed and a camp are nights; six hours\' rest and a healer are not', () => {
     const host = { world: { number: () => 150 } } as never;
-    const kind = (id: string) => FieldResolver.recovery({ id } as never, host);
-    expect(['take_lodging', 'region__camp', 'rest', 'take_healing'].map(id => kind(id).kind))
-      .toEqual(['night', 'night', 'rest', 'rest']);
+    // By the act's identity (OR-8079), however its installation stores it or its grounding spells it.
+    const kind = (declaration: string, id = declaration) => FieldResolver.recovery({ id,
+      identity: { installation: 'world_services', declaration } } as never, host);
+    expect([kind('take_lodging', 'take_lodging(party,keeper,bed,inn)'), kind('camp', 'region__camp(party,glade)'),
+      kind('rest', 'rest(party,glade)'), kind('take_healing')].map(k => k.kind)).toEqual(['night', 'night', 'rest', 'rest']);
     expect(kind('camp').day).toBe(2);
+    // An act with no identity (the engine's own) is no night, whatever its id spells.
+    expect(FieldResolver.recovery({ id: 'take_lodging' } as never, host).kind).toBe('rest');
   });
   it('refuses a recharge that is none of the three', () => {
     abilities.t_rest = { ...fixture(), recharges: 'week' as never };

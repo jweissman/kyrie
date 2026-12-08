@@ -1,3 +1,4 @@
+import type { ActionIdentity } from 'kyr-lang';
 import type { AttentionReason } from './arrival-attention';
 import type { AfterAct } from './decision-frame';
 import type { Continuance } from './aim-continuity';
@@ -88,6 +89,8 @@ export interface Promoted {
   // Within an opener (a talk), what it is led for: the first new thing to ask someone an aim names, or what the
   // company needs of them (a bed at night, a light, a hand); headless players take it there, as a player would.
   for?: string;
+  // The act it is led for, by its bound identity (OR-8079): what the session asks within the talk by.
+  forAct?: ActionIdentity;
   subject?: string; exit?: string;
   // A talk with someone not yet met: led as talking to them, for what it is led for (see Doable.called).
   unmet?: true;

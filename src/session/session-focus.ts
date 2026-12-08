@@ -1,3 +1,4 @@
+import type { Choice } from '../presentation/choice-list';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Frame } from '../creation/protocol';
 import type { Question } from '../frame/talk-question';
@@ -38,7 +39,7 @@ export class SessionFocus {
   // The word one of the four the place's question last asked says once the talk its command opens is open (FourAsks,
   // OR-2324: "Ask Owain how many head came down" asks it at one press), or none. Only a talk begun (talk_to): turning
   // back to someone already talked with (focus:talk) says nothing of itself.
-  then(command: string): string | undefined {
+  then(command: string): Choice | undefined {
     const seen = this.seen;
     return this.now.focus.kind === 'place' && seen && command.startsWith('talk_to(') ? FourAsks.after({ ...seen.glance ? { glance: seen.glance } : {},
       screen: seen.screen, ...seen.question.place ? { place: seen.question.place } : {} }, command) : undefined;

@@ -1,3 +1,4 @@
+import type { ActionIdentity } from 'kyr-lang';
 import type { Held } from './press';
 import type { BondRow } from './bonds-shown';
 import type { QuarterRow } from './quarters';
@@ -16,6 +17,8 @@ export type Passage = 'open' | 'guarded' | 'hazard' | 'climb' | 'hidden' | 'door
 
 export interface Act {
   key: string; label: string; command?: string; minutes?: number; risk?: boolean; children?: Act[];
+  // The act it performs, by its bound identity (OR-7968, OR-8079): what a client and the session match it by.
+  act?: ActionIdentity;
   // That the company's light will give out before it is done, in words (see LightLeft): no trap, nor any danger.
   gutters?: string;
   // That those who go about where the company is may find it before it is done, in words (see Wandering).
