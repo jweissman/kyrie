@@ -366,14 +366,15 @@ export class QuantityExpeditions {
       [/^change_thing\(/, 'work'], [/^risk\(/, 'risk']];
     return by.find(([re]) => re.test(id))?.[1];
   }
-  // Home: everything sold that is not a thing the company goes down with.
+  // Home: what was found below sold, but a thing the company goes down with. Never the kit a life set out with
+  // (OR-8016: a mage's staff and spellbook, a thief's tools and a warrior's mail had been sold after the first trip,
+  // the first purse made richer by what no player would sell and the second trip sent down without them).
   private static async sell(s: PlaySession) {
     for (let i = 0; i < 20; i++) {
-      // What was found below, each valuable; and what the protagonist carries that is not gear (a companion's own
-      // arms are theirs).
+      // What was found below, each valuable (a companion's own arms are theirs).
       const ids = this.ids(s), sell = ids.find(id => id.startsWith('sell_valuable('))
-        ?? ids.find(id => /^sell_ware\(/.test(id) && (id.startsWith('sell_ware(region__party_1__')
-          || this.found.has(this.itemOf(id))) && !this.kept.test(this.kindOf(s, id)));
+        ?? ids.find(id => /^sell_ware\(/.test(id) && this.found.has(this.itemOf(id))
+          && !this.kept.test(this.kindOf(s, id)));
       if (!sell || !await this.act(s, sell)) { return; }
     }
   }
@@ -431,7 +432,7 @@ export class QuantityExpeditions {
   }
   private static items(s: PlaySession): string[] {
     const w = s.campaign.world;
-    return w.related('ownedItem').filter(r => /region__member_party|region__party/.test(r.args[1]!) || r.args[1] === 'party')
+    return w.related('ownedItem').filter(r => QuantityStaging.ours(s, r.args[1]!))
       .map(r => w.one('itemKind', r.args[0]!) ?? r.args[0]!).sort();
   }
   // The thing an act is about (its first argument), and its kind.
