@@ -233,15 +233,10 @@ export class ModuleBundle {
     });
     const all = local.fingerprint();
     return read.map((r, i) => {
-      if (r?.kinds === all) { return ModuleBundle.filed(r.module, files[i]!.path); }
+      if (r?.kinds === all) { return ActionBinding.filed(r.module, files[i]!.path); }
       const reader = local.fork(), module = this.parsed(reader, files[i]!, sources[i]?.declared);
-      local.install(module.catalog); return ModuleBundle.filed(module, files[i]!.path);
+      local.install(module.catalog); return ActionBinding.filed(module, files[i]!.path);
     });
-  }
-  // Its references to acts said where they were written: in its file (its own copy, parsed: see parsed).
-  private static filed(module: Module, path: string): Module {
-    for (const r of module.bound?.acts ?? []) { r.file ??= Diagnostics.short(path); }
-    return module;
   }
   // Several files of one module, joined: the first's identity, everything each declares. What each file declares
   // for itself as it is read (a way's kind, a thing's state) is declared once; anything else declared twice is still
