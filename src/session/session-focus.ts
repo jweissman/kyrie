@@ -43,6 +43,12 @@ export class SessionFocus {
     return this.now.focus.kind === 'place' && seen && command.startsWith('talk_to(') ? FourAsks.after({ ...seen.glance ? { glance: seen.glance } : {},
       screen: seen.screen, ...seen.question.place ? { place: seen.question.place } : {} }, command) : undefined;
   }
+  // The greeting of a talk just opened, kept to be told before the word said in it at the same press (OR-2324).
+  greet(lines: string[]): void {
+    const c = this.now.conversation;
+    if (!c?.untold || !lines.length) { return; }
+    this.now = { ...this.now, conversation: { ...c, untold: { ...c.untold, greeted: lines } } };
+  }
   // A command of its own (focus:…): no time, no world fact. Asked to go on, the turn said (SpeechOwed).
   command(command: string, campaign: Campaign): string | undefined {
     const parsed = Focusing.parse(command);

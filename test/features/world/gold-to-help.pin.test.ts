@@ -40,8 +40,8 @@ describe('World › Gold to the help', () => {
       f = await host.handle(MenuModel.request(pick.command)) as Frame;
     }
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
-    expect(helped).toEqual(expect.arrayContaining(['Down to the stair under the fallen stones', 'Talk to Alma',
-      'Ask whether she would come down with you']));
+    // Her talk, led for the asking whether she would come down, asks it as it opens: one press (OR-2324).
+    expect(helped).toEqual(expect.arrayContaining(['Down to the stair under the fallen stones', 'Talk to Alma']));
     expect(f.screen.party.map(m => m.name)).toContain('Alma');
   }, 120000);
   // OR-7363: the lost sister's warrior on pufopude, down the cisterns' overflow and round to their doorway, where the
@@ -81,7 +81,8 @@ describe('World › Gold past the snare', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (const c of ['follow:origin__marked', 'travel:region__s1_wood_stones', 'search(region__s1_wood_stones)',
       'take_item(origin__cache,region__member_party_1)', 'follow:region__s1_wood_below', 'go(region__s1_wood_down,region__s1_ud)',
-      'talk_to(region__s1_ud_waiting)', 'region__s1_ud_waiting_ask', 'recruit(region__s1_ud_waiting)', 'focus:place',
+      // Talked to, the one waiting is asked as her talk opens (the four lead it for that: OR-2324, one press).
+      'talk_to(region__s1_ud_waiting)', 'recruit(region__s1_ud_waiting)', 'focus:place',
       'light_item(region__party_1__torch)', 'follow:region__s1_ud_bring', 'go(region__s1_ud_in,region__s1_ud_porch_mouth)',
       'go(region__s1_ud_porch_mouth__s1_ud_porch_doors,region__s1_ud_porch_doors)',
       'go(region__s1_ud_porch_doors__s1_ud_porch_gallery,region__s1_ud_porch_gallery)',

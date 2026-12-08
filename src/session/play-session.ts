@@ -278,13 +278,16 @@ export class PlaySession {
   async perform(command: string, controller = PlaySession.auto, id?: string): Promise<CampaignEvent> {
     const then = id === undefined && !this.replaying ? this.attending.then(command) : undefined;
     const event = await this.performing(command, controller, id);
-    return then && this.attending.focus.kind === 'talk' && this.offers(then)
-      ? this.performing(then, controller) : event;
+    if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return event; }
+    this.attending.greet((event.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
+    return this.performing(then, controller);
   }
-  private offers(command: string): boolean {
+  // A word said to them, offered now: a question (Topic) or something spoken (Speaker), never a trade or any other act
+  // done within the talk (Levan's talk, led for buying the bell the shrine-keeper was owed, had sold it as it opened).
+  private says(command: string): boolean {
     try {
-      const id = PlayerView.resolve(this.campaign, command);
-      return this.campaign.offered().some(o => o.id === id);
+      const id = PlayerView.resolve(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
+      return !!op && (!!op.topic || !!op.speaker);
     } catch { return false; }
   }
   private async performing(command: string, controller: CombatController, id?: string): Promise<CampaignEvent> {

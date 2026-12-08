@@ -3,6 +3,7 @@ import type { PlaySession } from '../session/play-session';
 import type { Choice } from '../presentation/choice-list';
 import { SceneModel } from '../presentation/scene';
 import { MenuTree, type Told } from './menu-tree';
+import { Typography } from '../presentation/typography';
 import { TalkLines, type TalkLine } from './talk-lines';
 import type { Question } from './talk-question';
 
@@ -16,8 +17,12 @@ export class QuestionAsked {
     if (c && untold) {
       const says = untold.opening ? SceneModel.build(session.told?.screen ?? frame.screen).subjects
         .find(s => s.id === c.with)?.says?.[0] : undefined;
-      const choice = { id: untold.opening ? `${c.with}#talk` : '', label: untold.said ?? '', tone: 'person' } as Choice;
-      session.tell([...says ? [{ kind: 'telling' as const, text: says }] : [], ...untold.exchange
+      // The turning itself is answered by the greeting, not said; a word said as the talk opened (OR-2324) is, after
+      // the greeting.
+      const turning = untold.opening && !c.asked.length;
+      const choice = { id: turning ? `${c.with}#talk` : '', label: untold.said ?? '', tone: 'person' } as Choice;
+      const greeted = (untold.greeted ?? []).map(text => ({ kind: 'telling' as const, text: Typography.curl(text) }));
+      session.tell([...says ? [{ kind: 'telling' as const, text: says }] : [], ...greeted, ...untold.exchange
         ? TalkLines.lines(frame as Frame, choice, untold.said ?? '', c.lines).filter(l => this.said(l)) : []]);
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
