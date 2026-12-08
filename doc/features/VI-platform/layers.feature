@@ -685,7 +685,10 @@ Feature: Architecture and layers
       never around them; each family moved is proved semantically equal to its text path, and its writer and cache
       deleted. One reference-country writer first | the owner, 7 December (perf-map-2026-12-07.md's gate;
       asks/2026-12-07-maturity-path.md, Slice 6)
-    Status: open (7 Dec)
+    Status: open (7 Dec). Its count is held by the experience gate (`bun run quality --only=text`,
+      scripts/quality/generated-text.ts, ratchets.json quality.*.text): a world's start on s0 hands the bundle 3 738
+      declarations as Kyr text of 10 915 (34%); the region's 36 files 2 812 of theirs, beside 7 177 values; fifteen
+      files wholly as text, each story placed and the origin
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

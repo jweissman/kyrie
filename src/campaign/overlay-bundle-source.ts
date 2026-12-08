@@ -8,6 +8,9 @@ export class OverlayBundleSource implements BundleSource {
   }
   resolve(relative: string, from?: string): string { return this.base.resolve(relative, from); }
   identity(path: string): string | undefined { return this.base.identity?.(path); }
+  // The generated files laid over the source, by path: what the generators handed the bundle (scripts/quality's
+  // count of their declarations written as text: GeneratedText).
+  get written(): ReadonlyMap<string, string> { return this.files; }
   read(path: string): Promise<string> {
     const text = this.files.get(path);
     return text === undefined ? this.base.read(path) : Promise.resolve(text);

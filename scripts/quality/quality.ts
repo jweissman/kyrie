@@ -31,6 +31,8 @@
 //              ms a fight (scripts/quality/fight-timings.ts: what the yard's ladder and every reckoning pay a fight)
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
+//   text:      the generated declarations a world's start on s0 hands the bundle as Kyr text, not values
+//              (scripts/quality/generated-text.ts; the owner's gate for separation, OR-7970), a count to none
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a
 // count may not rise; a time (or the heap kept) may not pass its baseline by more than its slack (Quality.slack: half
 // again for a median, more for a p95, which one slow turn moves; runners vary).
@@ -51,11 +53,12 @@ import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
 import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
+import { GeneratedText } from './generated-text';
 import { type Fought, FightTimings } from './fight-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Worded | Screened | 'breaches' | 'ci';
+type Measure = 'slice' | Walked | Cased | Fought | Worded | Screened | 'breaches' | 'ci' | 'text';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
@@ -128,6 +131,7 @@ export class Quality {
     }
     if (this.want(only, 'breaches')) { read.breaches = await this.breaches(); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
+    if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
     return read;
   }
   // The readings a CI run printed (see said), from its quality job's log.

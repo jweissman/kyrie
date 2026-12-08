@@ -51,7 +51,8 @@ export class QualityBands {
     doubled: 'Aims narrated that the menu offers, four first hours',
     updates: 'Engine updates in the narrative flow, four first hours',
     unsensed: 'Sentences of no sense, four first hours', mixed: 'Sentences of more than one sense, four first hours',
-    breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
+    breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)',
+    text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0' } as const;
   // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',
     'case80', 'fight', 'duel', 'ci']);
