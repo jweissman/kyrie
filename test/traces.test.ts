@@ -20,6 +20,9 @@ import { Traces, type Kept } from '../src/cli/traces';
 // diggers under every kind of deep, not the barrow's alone, and wren's country holds workings (w9's adit) whose
 // newcomers wait from the start, so the world's key moves at the first step; the three steps (the green, the shrine,
 // the climb to its view) go nowhere near them, and it comes where it came.
+// Re-pinned again, 7 December (purse2-1214, OR-7390): the barrow's gnolls carry what they dug out of it, the barrow's
+// own finds, and a barrow of wren's country holds them from the start, so the world's key moves at the first step;
+// the same three steps go nowhere near it, and it comes where it came (the shrine, watch 1, the same words).
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
