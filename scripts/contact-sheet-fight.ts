@@ -65,6 +65,10 @@ export class SheetFight {
       await cam.step(`blow${n}`, `The company's turn ${n === 1 ? 'taken' : 'taken again'}, by its tactics`, async () => {
         await d.key('t'); await page.waitForTimeout(600);
         console.log(`TWICE blow${n}: ${(await SheetFight.twice(page)).join(' | ') || 'none'}`);
+        // Measured as the first is (FightFit), with the newest lines told: on a phone a long exchange (the banshees'
+        // first round, five lines) had filled the turn's region under the telling's heading, the heading over them.
+        const faults = await FightFit.faults(page, false);
+        console.log(`FIT blow${n}: ${faults.length} faults${faults.map(f => `\n  ${f}`).join('')}`);
       });
     }
     await cam.step('end', 'The fight fought to its end, the way on under it', async () => {

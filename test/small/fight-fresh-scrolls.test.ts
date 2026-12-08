@@ -1,0 +1,75 @@
+import { beforeAll, describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Tiny } from '../support/tiny';
+import { EngineHost } from '../../web/engine/engine-host';
+import { FightStage } from '../../web/reader/stage/fight-stage';
+import type { Frame } from '../../src/creation/protocol';
+import type { PlaySession } from '../../src/session/play-session';
+import type { Battle } from '../../src/battle';
+import type { ReaderApp } from '../../web/reader/reader-app';
+
+// Nothing floats over text (AGENTS.md; the lead, 8 December): on a phone a long exchange (the banshees' first round,
+// five lines of Fresh at 390 by 844) had filled the turn's fixed region while the telling's heading, shrunk to no
+// height above it, stood over its first lines ("The fight", "Whole fight" over "The banshee II uses Rapid Strike…").
+// The decided layout: the heading keeps its height and never shrinks; Fresh's lines scroll within the turn's fixed
+// region, the newest at its foot (Scrolled.useEnd), what came before under a fade at its head; the rows never move; and
+// on a wide screen the telling over the rows fades at its foot and head where it holds more. The sheets' fight walk
+// measures it in a browser after each blow (FightFit: no words over words); this is its cheap floor, the markup and
+// the rules.
+const css = readFileSync(new URL('../../web/reader/fight.css', import.meta.url), 'utf8');
+// The rules of the narrow or upright screen's blocks, run together.
+const narrow = css.split('@media (max-width: 899px), (orientation: portrait) {').slice(1)
+  .map(b => b.slice(0, b.indexOf('\n}'))).join('\n');
+let frame: Frame;
+beforeAll(async () => {
+  const t = await Tiny.start(`
+      Place cellar "the cellar" is room at 0, 0 indoors.
+      Person band "the rats" at cellar { Role "rats". Species rat. Numbers 3. Level 1. Lair cellar. }
+      Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }] });
+  const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
+  (host as unknown as { session: PlaySession }).session = t.session;
+  void host.handle({ kind: 'perform', command: 'attack(t__band)' });
+  for (let i = 0; i < 200 && !(host as unknown as { turn?: { battle: Battle } }).turn; i++) {
+    await new Promise(r => setTimeout(r, 0));
+  }
+  frame = posts.at(-1)!;
+}, 20000);
+// The fight after a long exchange: the company has acted, then two of the other side, each at length.
+const long = (): Frame => {
+  const c = frame.combat!, ours = c.allies[0]!.id, foe = c.foes[0]!.id, n = c.exchanges.length;
+  const said = 'The rat II uses Rapid Strike on Ilse, and it lands, for 4. The rat II’s claws miss Ilse. '
+    + 'Ilse’s armour is torn open. Ilse winces, and still looks round to see who else is hurt.';
+  const exchanges = [...c.exchanges,
+    { n, text: 'Ilse strikes.', detail: '', round: 1, actor: ours },
+    { n: n + 1, text: said, detail: '', round: 1, actor: foe },
+    { n: n + 2, text: said.replace(/II/g, 'III'), detail: '', round: 1, actor: foe }];
+  return { ...frame, combat: { ...c, exchanges } } as Frame;
+};
+
+describe('the newest lines in the turn\'s own room, never under the telling\'s heading', () => {
+  it('draws the heading in the telling and the newest lines in the turn, over whose turn', () => {
+    const app = { state: { frame: long() }, menu: { choices: [], sections: [] } } as unknown as ReaderApp;
+    const html = renderToStaticMarkup(createElement(FightStage.View, { app }));
+    const head = html.indexOf('class="telling-head"'), turn = html.indexOf('<div class="turn">');
+    expect(head).toBeGreaterThan(0);
+    expect(turn).toBeGreaterThan(head);
+    // Fresh the turn's first child, the newest two exchanges in it, whose turn after them.
+    expect(html.slice(turn)).toMatch(/^<div class="turn"><div class="fresh" aria-live="polite" data-region="fresh">/);
+    const fresh = html.slice(turn, html.indexOf('<p class="now"', turn));
+    expect((fresh.match(/class="told latest"/g) ?? []).length).toBe(2);
+  });
+  it('keeps the heading\'s height, and scrolls Fresh within the turn\'s fixed region, faded at its head', () => {
+    // The heading never shrinks (the telling as tall as its heading, whatever the page lacks room for).
+    expect(narrow).toContain('.fight:not(.reading) > .slot > .telling { flex-shrink: 0; }');
+    // The turn a fixed region that clips, its lines at its foot; Fresh the part of it that shrinks and scrolls.
+    expect(narrow).toMatch(new RegExp('> \\.slot > \\.turn \\{ box-sizing: border-box; height: 150px;\\s*flex: none; '
+      + 'flex-flow: column nowrap; justify-content: flex-end;[^}]*overflow: hidden; \\}'));
+    expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
+    expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }');
+    // On a wide screen the telling over the rows fades where it goes on, as the field does.
+    expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }');
+    expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }');
+  });
+});
