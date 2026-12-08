@@ -3,7 +3,7 @@ import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
 import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
   type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
-  Routes } from 'kyr-lang';
+  Routes, Caches } from 'kyr-lang';
 import { LocalKinds } from '../canon/local-catalog';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
@@ -21,7 +21,7 @@ import { StandardRules } from './standard-rules';
 import { ModuleSymbols } from './module-symbols';
 import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
-import { ModuleExtension } from './module-extension';
+import { ModuleExtension } from './module-extension'; import { ParseWeights } from './parse-weights';
 // A file read ahead: its text, the kinds it was read among, and what was declared for it as values.
 interface Ahead { text: string; kinds: string; declared: FileSource['declared'] }
 
@@ -131,7 +131,8 @@ export class ModuleBundle {
   // What DEEM contributes to a bundle. A bundle that declares no generation is entirely authored. Each drawn kept by
   // its seed, type, context and files, so that a story's cast read ahead of installing it (StoryCasts) is not drawn
   // again as it is installed; each caller gets its own copy.
-  private static readonly drawn = new Map<string, AdventureManifest>();
+  private static readonly drawn = Caches.make<string, AdventureManifest>({ name: 'situations drawn', layer: 'runtime',
+    scope: 'process', weigh: ParseWeights.drawn, most: 256 });
   static generated(manifest: BundleManifest, [tables, templates]: [string, string], seed: string,
     context: Record<string, DeemValue>): AdventureManifest {
     if (!manifest.generation) { return { name: '', creatures: [], actors: { order: [] }, initial: [], outcomes: [] }; }
@@ -141,7 +142,6 @@ export class ModuleBundle {
       const setting = Content.settingWith(JSON.parse(tables), JSON.parse(templates));
       made = new Content(`${seed}:situation`, setting).generate(manifest.generation.type, context) as unknown as
         AdventureManifest;
-      if (this.drawn.size >= 256) { this.drawn.delete(this.drawn.keys().next().value!); }
       this.drawn.set(key, made);
     }
     return structuredClone(made);
@@ -153,7 +153,9 @@ export class ModuleBundle {
   // One file, parsed, or the parser's complaint with the file's path and line.
   // Parsing is the dearest part of loading, and the same text (the world rules every module is written against, a
   // situation installed twice) is parsed again and again; each text is parsed once, and each caller gets its own copy.
-  private static readonly parses = new Map<string, ReadAmong<Module>[]>();
+  // Under the caches' budget (Caches), each weighed as its text's parse is held (Caches.parse).
+  private static readonly parses = Caches.make<string, ReadAmong<Module>[]>({ name: 'file parses', layer: 'runtime',
+    scope: 'process', weigh: ParseWeights.parses });
   // A text read before is kept, and declares its own kinds as it did when it was read, for the files read after it:
   // two of wren's works leave one chalice, declared in one file of the region and placed in another.
   // Kept by its text, and each reading of it by what it read of the kinds it was read among (Vocabularies.reading):
@@ -176,14 +178,14 @@ export class ModuleBundle {
     if (known) { context.install(known.value.catalog); return known.value; }
     const reading = context.reading(() => KeptParses.of(context, text, declared,
       (t, d) => ModuleParser.parseWithin(context, t, d)));
-    if (this.parses.size > 400) { this.parses.clear(); }
     this.parses.set(key, context.keep(variants, reading));
     return reading.value;
   }
   // The shared rules a module is read with, joined once for each set of them and kept: every module of a world is read
   // with the same few, and joining them again for each (each file copied out of the parse cache, then joined) had
   // been most of what reading a generated world cost (M19-49). Kept, never changed: compose writes nothing of it.
-  private static readonly rulesets = new Map<string, ReadAmong<Module>[]>();
+  private static readonly rulesets = Caches.make<string, ReadAmong<Module>[]>({ name: 'shared rules joined',
+    layer: 'runtime', scope: 'process', most: 8, weigh: ParseWeights.rules });
   private static shared(context: VocabularyContext, files: SourceFile[]): ReadAmong<Module> {
     const key = `${context.verbKey}\u0000${files.map(f => TextHash.of(f.text)).join('\u0001')}`;
     const variants = this.rulesets.get(key);
@@ -193,7 +195,6 @@ export class ModuleBundle {
     // (test/frozen-modules: the parses frozen, the rules joined again from them).
     const read = context.reading(() => this.merge(context, files.map(f => this.uncopied(context, f))));
     const merged = { value: read.value, reads: context.apart(read.reads, read.value.catalog) };
-    if (this.rulesets.size > 8) { this.rulesets.clear(); }
     this.rulesets.set(key, context.keep(variants, merged));
     return merged;
   }
@@ -347,7 +348,7 @@ export class ModuleBundle {
     const read: Ahead[] = [];
     for (const [i, file] of files.entries()) {
       const text = await source.read(file), own = i < at.own, declared = own ? at.values[i]?.declared ?? [] : [];
-      const fresh = !local.kept(this.parses.get(`${local.verbKey}\u0000${this.key(text, declared)}`));
+      const fresh = !local.kept(this.parses.peek(`${local.verbKey}\u0000${this.key(text, declared)}`));
       // The parse kept, uncopied: these are copied as they are handed out (see parsed); a failure said when it is
       // loaded.
       this.ahead(local, text, declared);
