@@ -58,8 +58,8 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     expect(kyr).toContain('Entity dc_damp: difficulty "against the damp". Initially Set toBeat(dc_damp) to 12.');
     expect(kyr).toContain('Rule dc_damp_eased when (travelsWith(hob, party)) and toBeat(dc_damp) > 6');
     // A candle spent either way: a row a count, naming what is left, the last its long press.
-    expect(kyr).toContain('Action strike_a_light_two_left(actor: group) "Strike a light · two left" {');
-    expect(kyr).toMatch(/"Strike a light · one left" \{\n {4}Description "The tinder is damp\."\.\n {4}Press long\./);
+    expect(kyr).toContain('Action strike_a_light_two_left(actor: group) "Strike a light, two left" {');
+    expect(kyr).toMatch(/"Strike a light, one left" \{\n {4}Description "The tinder is damp\."\.\n {4}Press long\./);
     expect(kyr).toContain('Requires able(actor) and at(actor, mouth) and (dark_cave(mouth)) and candles(actor) == 2.');
     // -> the cave, lit makes its page's condition true; -> again changes nothing but the candle.
     expect(kyr).toContain('On success { Decrease candles(actor) by 1. Retract dark_cave(mouth). }');
@@ -75,10 +75,10 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     const kyr = lowered(body).modules[0]!.kyr;
     const t = await Tiny.start(`${kyr.trimEnd().slice(0, -1)}${world}\n}\n`, { horizon: [] });
     t.campaign.forced = 'fail';
-    await t.play('Strike a light · two left');
-    expect(t.journey.offers('Strike a light · one left')).toBe(true);
+    await t.play('Strike a light, two left');
+    expect(t.journey.offers('Strike a light, one left')).toBe(true);
     t.campaign.forced = 'pass';
-    await t.play('Feel along the wall', 'Strike a light · one left');
+    await t.play('Feel along the wall', 'Strike a light, one left');
     expect(t.journey.offers('Feel along the wall')).toBe(false);
     expect(t.journey.holds('cave__seen', 'party')).toBe(true);
     await t.play('Climb to the ledge');

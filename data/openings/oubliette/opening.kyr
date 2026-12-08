@@ -284,8 +284,5 @@ Module oubliette "The mill at the ford" {
   // A lost bout in the yard (yielded): Morrow's men pitch the company out over the ford, where the origin begins. The
   // world keeps the cost as it keeps a slip's: gone from the mill at noon, Aled hangs.
   Relation thrown(group).
-  // Released, by whichever way out: the opening lets go of the company (ContestedOpening).
-  Rule released when (beaten(party) or paid(party) or slipped(party) or thrown(party)) and contested(?p) {
-    Retract contested(?p). }
   Goal false.
 }
