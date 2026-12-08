@@ -35,7 +35,8 @@ export class Items {
       const free = !!slot && !inventory.some(i => i.equipped && store.catalog.get(i.definition).slot === slot);
       inventory.push({ id, definition, ...free ? { equipped: true } : {} });
       lease.commit(lease.creatures);
-      return [{ type: 'gain', turn: 0, actor: owner, target: owner, detail: label ?? store.catalog.get(definition).name, amount: 1 }];
+      return [{ type: 'gain', turn: 0, actor: owner, target: owner, detail: label ?? store.catalog.get(definition).name, amount: 1,
+        item: id }];
     } finally { lease.release(); }
   }
   // A search by a company with a perk for finds (a foundry's jury-rigging) turns up an extra consumable for whichever

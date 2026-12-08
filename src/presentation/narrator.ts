@@ -12,7 +12,7 @@ import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
-import { LineMoments, type Typed } from './line-moments';
+import { LineMoments, type Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
 import { SaidBy } from './said-by'; import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -34,7 +34,8 @@ export interface ExchangeLine extends Typed {
   text: string; kind: 'speech' | 'telling' | 'event' | 'change' | 'fight' | 'roll' | 'opening' | 'revelation'; by?: string;
   // An engine update (experience gained, a level, a thing or coin got: ScreenEconomy.update): the log's and the Book's,
   // never said in the flow (the owner, 29 November), kept here for what reads the moment (a level's news).
-  update?: true;
+  // The consequences of the act it tells (ToldConsequences, OR-8131), for the census to hold none untold.
+  update?: true; consequences?: import('../campaign/act-consequences').ActConsequence[];
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
@@ -489,7 +490,7 @@ export class Narrator {
       ...changing || fight ? [] : events, ...voiced, ...put,
       ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text)).map(l => ({ ...l, text: l.text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(l.text)
         ? 'event' as const : fight ? 'fight' as const : l.rolled ? 'roll' as const : 'event' as const })),
-      ...outcome,
+      ...outcome, ...ToldConsequences.lines(campaign, event),
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
