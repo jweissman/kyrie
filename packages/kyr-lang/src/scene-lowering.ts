@@ -5,6 +5,7 @@ import { SceneScript } from './scene-script';
 import { SceneMap, type SceneLine } from './scene-map';
 import type { Beat, Seam, SceneFile } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
+import { KeptLowerings } from './kept-lowerings';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
@@ -23,6 +24,9 @@ export class SceneLowering {
   // A wikilink in a line (`[[label|Entry]]`) is resolved against the encyclopedia's names (links), before anything is
   // read, and fails the module at its line where the encyclopedia holds no such entry, or none is given.
   static lower(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): SceneLowered {
+    return KeptLowerings.of(texts, { phrases, ...links ? { links } : {} }, () => this.lowering(texts, phrases, links));
+  }
+  private static lowering(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): SceneLowered {
     try {
       return this.lowered(texts.map(t => ({ ...t, text: Wikilinks.lines(t.text, links, t.file) })), phrases);
     } catch (error) {
