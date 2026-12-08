@@ -34,7 +34,9 @@ describe('the page\'s look (OR-7500..7507)', () => {
   it('gives the leave and the folio\'s rows a ground and an edge', () => {
     const row = read(join(reader, 'row.css'));
     expect(row).toMatch(/\.talk \.leave \.choice-row\.choice-row[^{]*\{[^}]*box-shadow: inset/);
-    const folio = /\[data-theme="folio"\] \.choice-row\.choice-row[^{]*\{[^}]*background-color: rgba\(42, 33, 25/;
+    // On the glass since OR-8148: the row's own ground and an edge, as on every page.
+    const folio = new RegExp('\\[data-theme="folio"\\] \\.choice-row\\.choice-row[^{]*\\{[^}]*'
+      + 'background-color: var\\(--choice-ground\\); box-shadow: inset');
     expect(row).toMatch(folio);
   });
   it('draws the rail\'s glyphs at a stroke of 2', () => {

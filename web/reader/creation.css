@@ -324,10 +324,6 @@
 :is(.creation-book, .calling-note) .book-group b { font-weight: 600; }
 .creation-book .book-foot { flex: none; display: grid; gap: var(--row-gap); padding: 10px clamp(12px, 1.6vw, 20px) 12px;
   border-top: 1px solid var(--hair); }
-/* Its rows in the parchment's ink, lit in ink as the Book's are, never white on the paper. */
-:root .composed .creation-book .book-foot .choice-row.choice-row { --row-tone: rgb(42, 33, 25); color: var(--ink); }
-:root .composed .creation-book .book-foot .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active,
-  [data-taken]) { color: var(--ink); }
 
 /* An upright screen: the cards in a line under the question, small, their emblems and names; the page in the
    question's flow above the menu, scrolling within itself, the telling over the rows let go while it is open (the page
@@ -433,7 +429,7 @@
 .creation-book .book-leaf { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
   min-height: 36px; padding: 4px 8px; cursor: pointer; border-radius: 3px; font: 500 12px/1.2 var(--do);
   letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-.creation-book .book-leaf:is(:hover, :focus-visible) { background: rgba(42, 33, 25, .08); }
+.creation-book .book-leaf:is(:hover, :focus-visible) { background: var(--choice-ground-hot); }
 .creation-book .book-leaf .leaf-glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .creation-book .book-leaf.after { flex-direction: row-reverse; }
 .creation-book .book-leaf.after .leaf-glyph { transform: scaleX(-1); }
@@ -555,9 +551,8 @@
   gap: 0; overflow: hidden; }
 .composed[data-instrument="emblems"] .composed-list { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 :root .composed[data-instrument="emblems"] .composed-list .choice-row > .row-aside { display: none; }
-/* The rows in the emblems' own sepia, darkened (--emblem-ink), lit in it as the Book's are: never white on the paper,
-   and never the harsh near-black of the folio's ink directly on it (the owner, 6 December; OR-7708). */
-.composed[data-instrument="emblems"] { --emblem-ink: #4A2E14; }
+/* The rows in the game's own ink on the glass (--emblem-ink; OR-7708, OR-8148: the sepia of the paper they had been on). */
+.composed[data-instrument="emblems"] { --emblem-ink: var(--ivory); }
 :root .composed[data-instrument="emblems"] .choice-row.choice-row { --row-tone: var(--emblem-ink);
   color: var(--emblem-ink); }
 :root .composed[data-instrument="emblems"]
@@ -579,7 +574,7 @@
   transform: translate(calc(sin(var(--a)) * var(--rx)), calc(cos(var(--a)) * var(--ry))) scale(calc(.4 + .6 * var(--d)));
   opacity: calc(.26 + .74 * var(--d) * var(--d)); transition: opacity 160ms var(--ease); }
 .wheel-emblem img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none;
-  -webkit-user-drag: none; filter: brightness(.8); }
+  -webkit-user-drag: none; filter: brightness(1.45) saturate(.85); }
 /* Attended to, an emblem behind comes up out of its distance, in place: the wheel turns only at a reading. */
 .wheel-emblem[data-considered]:not([data-front]) { opacity: calc(.62 + .38 * var(--d)); }
 /* Held, a line fills under it in ink (the press's own fill, --hold), as under a row's mark. */
@@ -600,7 +595,7 @@
    and its name, then the book's parts (shared with the ancestry's page), scrolling within itself. */
 .calling-note { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 14px;
   padding: 12px 6px 6px 0; border-top: 1px solid var(--hair); color: var(--ink); scrollbar-width: thin;
-  scrollbar-color: rgba(30, 22, 14, .3) transparent; }
+  scrollbar-color: var(--edge-strong) transparent; }
 .calling-note .note-running { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px;
   font: 500 10.5px/1.4 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
 .calling-note .note-title { margin: 0 0 6px; font: 400 28px/1.1 var(--told); color: var(--ink); }

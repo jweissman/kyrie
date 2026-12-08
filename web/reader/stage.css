@@ -505,11 +505,9 @@
    and its leaf where the Book's is (Folio.book). No frame, scrim, box or shadow of its own. */
 .enc-overlay { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr);
   background: var(--folio-table); --book-in: 0px; }
-/* And on its paper from edge to edge (the owner, 29 November: "too bright to sit on dark glass. It needs to take up
-   the whole page"): the head on the same dusk parchment as the page under it (Folio.ink), in its inks, no dark band. */
-.enc-overlay[data-theme="folio"] { background: var(--folio-paper); --ivory: #120C08; --dim: #1E160F; --accent: #120C08;
-  --edge: rgba(30, 22, 14, .3); }
-.enc-overlay[data-theme="folio"] .book-head { background: var(--folio-paper); border-bottom: 1px solid rgba(30, 22, 14, .16); }
+/* On the table from edge to edge, the head on the same glass as the library under it (OR-8148), no band of its own. */
+.enc-overlay[data-theme="folio"] { background: var(--folio-paper); }
+.enc-overlay[data-theme="folio"] .book-head { background: var(--folio-paper); border-bottom: 1px solid var(--hair); }
 .enc-overlay .enc-narrow { display: none; }
 @media (max-width: 599px) { .enc-overlay .enc-whole { display: none; } .enc-overlay .enc-narrow { display: inline; } }
 .enc-page { display: block; width: 100%; height: 100%; border: 0; background: var(--folio-paper); }

@@ -11,29 +11,24 @@
    existing dark glass UI"): no dark table and no leaf laid on it, the paper under the whole window from edge to edge,
    as the Encyclopedia's own pages are (Folio.book), its head on the same paper in its inks, its words inside the safe
    zone. The theme is the engine's hint (Question.books.theme, PageHints.theme), the frame's to apply. */
-[data-theme="folio"] { --folio-paper: #978668; --folio-x: clamp(20px, 5vw, 72px);
-  /* One strict type scale on the paper (OR-5145): a page's title, a card's or a section's subtitle, the body, and the
+/* Dark glass throughout (the owner, 6 December: "parchment is a trap … move fully into dark glass"; 9 December, OR-8148:
+   "Options absolutely cannot be in parchment … mono is the dark glass instrument"): the folio is the game's dark table
+   under the whole window, the game's own inks on it (foundations.css), as the Encyclopedia's library is
+   (EncyclopediaHtml.glass); what made it a folio is its form, a page read rather than lived, not its paper. */
+[data-theme="folio"] { --folio-paper: #0D1014; --folio-x: clamp(20px, 5vw, 72px);
+  /* One strict type scale on the page (OR-5145): a page's title, a card's or a section's subtitle, the body, and the
      caption every label, kicker and how is set in; no other size. */
   --fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px;
-  --ivory: #120C08; --ink: #120C08; --grey: #1E160F; --dim: #1E160F; --faint: #221A12; --accent: #120C08;
-  --text-meta: #1E160F; --row-neutral: rgba(30, 22, 14, .36);
-  --hair: rgba(30, 22, 14, .16); --edge: rgba(30, 22, 14, .3); --edge-strong: rgba(30, 22, 14, .46);
-  --accent-line: rgba(30, 22, 14, .34); --surface: #978668; --raised: #8F7F62; --lift: #857559;
-  --paper: rgba(255, 246, 222, .14); --wash: #8F7F62; --deep: #8F7F62;
-  --choice-ground: rgba(42, 33, 25, .05); --choice-edge: rgba(42, 33, 25, .15);
-  --choice-ground-hot: rgba(42, 33, 25, .1); --choice-edge-hot: rgba(42, 33, 25, .34);
-  color: var(--ink); color-scheme: light; }
+  color: var(--ink); color-scheme: dark; }
 @media (max-width: 640px) { [data-theme="folio"] { --fs-title: 28px; --fs-subtitle: 19px; } }
 .shell:has([data-theme="folio"]) .ambient { display: none; }
-.shell:has([data-theme="folio"]) { background: #978668; }
+.shell:has([data-theme="folio"]) { background: var(--folio-paper); }
 :root .shell .frame > [data-theme="folio"], :root .shell.scene-full .book-frame[data-theme="folio"] {
   box-sizing: border-box; width: var(--vw); max-width: none; height: var(--vh); margin: 0; padding: 0;
   display: grid; grid-template-rows: auto minmax(0, 1fr); place-items: stretch; overflow: hidden;
   backdrop-filter: none; border: 0; box-shadow: none; --book-in: 0px;
-  /* Vellum over the whole window (Folio.paper): a faint grain drawn by the browser and the laid lines very faint, on
-     the paper's one flat tone; never a glow, no light pooled in its middle and no shading at its edges (OR-5145). */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), #978668; }
+  /* The table's one ground, a faint light from above (as the library's): never a glow pooled in its middle. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 40%), var(--folio-paper); }
 /* What scrolls ends at the safe zone's foot, so that nothing that can be touched is drawn past the zone as the page
    scrolls (test/safe-zone-browser: a pack's tiles had stood in the screen's last tenth). */
 :root .shell .frame > [data-theme="folio"], :root .shell.scene-full .book-frame[data-theme="folio"] {
@@ -46,28 +41,17 @@
 [data-theme="folio"] .sheet-key:is(:hover, :focus-visible) { color: var(--ink); }
 [data-theme="folio"] .folio-head { font: 500 var(--fs-caption)/40px var(--do); letter-spacing: .24em; text-transform: uppercase;
   color: var(--dim); }
-/* The game's own mark (OpeningPages.mark) on the paper in its inks, not a dark glass button over it. */
-.shell:has([data-theme="folio"]) .game-mark { color: #1E160F; background: #978668; border-color: rgba(30, 22, 14, .3); }
-.shell:has([data-theme="folio"]) .game-mark:is(:hover, :focus-visible) { color: #120C08; border-color: rgba(30, 22, 14, .46); }
 /* What scrolls, its words beginning at the safe zone's edges. */
 :root [data-theme="folio"] .folio-leaf.folio-leaf { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex;
   flex-direction: column; padding: 0 var(--safe-r) clamp(12px, 3vh, 32px) var(--safe-l); scrollbar-width: thin;
-  scrollbar-color: rgba(30, 22, 14, .3) transparent; }
-/* The ancestry's page in creation's book is a leaf of the paper (CreationCards.Book, OR-1801), laid on the dark. */
+  scrollbar-color: var(--edge-strong) transparent; }
+/* The ancestry's page in creation's book is a leaf of the glass (CreationCards.Book, OR-1801), laid on the dark: a
+   slab a shade above the table, a hairline of light at its edge, in the game's own inks. */
 :root :is([data-theme="folio"], .creation-book) .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%;
   max-width: none; margin: 0; padding: clamp(22px, 3vw, 40px) var(--folio-x) 56px;
-  --ivory: #120C08; --ink: #120C08; --grey: #1E160F; --dim: #1E160F; --faint: #221A12; --accent: #120C08;
-  --text-meta: #1E160F; --row-neutral: rgba(30, 22, 14, .36);
-  --hair: rgba(30, 22, 14, .16); --edge: rgba(30, 22, 14, .3); --edge-strong: rgba(30, 22, 14, .46);
-  --accent-line: rgba(30, 22, 14, .34); --surface: #978668; --raised: #8F7F62; --lift: #857559;
-  --paper: rgba(255, 246, 222, .14); --wash: #8F7F62; --deep: #8F7F62;
-  --choice-ground: rgba(42, 33, 25, .05); --choice-edge: rgba(42, 33, 25, .15);
-  --choice-ground-hot: rgba(42, 33, 25, .1); --choice-edge-hot: rgba(42, 33, 25, .34);
-  color: var(--ink); border: 1px solid rgba(42, 33, 25, .4);
-  box-shadow: inset 0 0 56px rgba(52, 36, 16, .3), inset 0 0 12px rgba(30, 20, 8, .22), 0 0 0 1px rgba(0, 0, 0, .5),
-    0 24px 70px rgba(0, 0, 0, .55);
-  color-scheme: light;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), #978668; }
+  color: var(--ink); border: 1px solid var(--edge-strong); color-scheme: dark;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 24px 70px rgba(0, 0, 0, .55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01) 40%), #101317; }
 /* No sheet of its own on the paper: the page's words set on it, no border, shadow or ground. */
 :root [data-theme="folio"] .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%; max-width: none;
   margin: 0; padding: clamp(16px, 3vh, 28px) 0 40px; background: none; border: 0; box-shadow: none; color: var(--ink); }
@@ -115,9 +99,9 @@
 :is(.book-page, .notes-book) .book-card h2 { margin: 0; font: 300 var(--fs-subtitle)/1.15 var(--do); color: var(--ink); }
 :is(.book-page, .notes-book) .book-card p { flex: 1 1 auto; margin: 0; font: 400 var(--fs-body)/1.45 var(--told); color: var(--dim); }
 :is(.book-page, .notes-book) .book-card-figures { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink); }
-/* The emblem in the paper's ink, not its sheet's sepia (the encyclopedia's emblem-ink: Folio.keys). */
+/* The emblem in light lines on the dark, as the library draws its emblems (EncyclopediaHtml.glass: inverted). */
 :is(.book-page, .notes-book) .book-card-emblem { width: 72px; height: 72px; margin: -6px 0 0 -8px;
-  filter: brightness(.42) saturate(.55); }
+  filter: invert(1) saturate(.4) brightness(.92); }
 :is(.book-page, .notes-book) .book-card-n { font: 500 var(--fs-caption)/1.3 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
 [data-theme="folio"].book-page .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap);
   max-width: var(--menu-rows, 32em); }

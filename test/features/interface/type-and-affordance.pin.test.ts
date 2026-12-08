@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { CompanionRows } from '../../../src/creation/companion-rows';
 import type { Catalog, Member } from '../../../src/creation/protocol';
-import { Folio } from '../../../src/handbook/folio';
 import { ColourCensus } from '../../support/colour-census';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Type and affordance on the paper (an
@@ -36,11 +35,11 @@ describe('Interface › Type and affordance on the paper', () => {
     expect(rules.some(r => r.selector.includes('.note-facts p') && /max-width: 66ch/.test(r.body))).toBe(true);
     expect(readFileSync('src/handbook/encyclopedia-html.ts', 'utf8')).toMatch(/\.entry :is\(\.text[^{]*\{ max-width: 66ch/);
   });
-  it('lays a faint grain on the paper, never a glow', () => {
-    const paper = rules.filter(r => /data-theme="folio"/.test(r.selector) && /background:/.test(r.body));
-    expect(paper.filter(r => /radial-gradient|box-shadow: 0 0 \d+px/.test(r.body)).map(r => r.selector)).toEqual([]);
-    expect(paper.some(r => /feTurbulence/.test(r.body))).toBe(true);
-    expect(Folio.paper).not.toMatch(/radial-gradient/);
+  // The glass since OR-8148: a faint light from above, as the library's (EncyclopediaHtml.glass), never a glow.
+  it('lays a faint light from above on the table, never a glow', () => {
+    const ground = rules.filter(r => /data-theme="folio"/.test(r.selector) && /background:/.test(r.body));
+    expect(ground.filter(r => /radial-gradient|box-shadow: 0 0 \d+px/.test(r.body)).map(r => r.selector)).toEqual([]);
+    expect(ground.some(r => /linear-gradient\(180deg, rgba\(255, 255, 255, \.025\)/.test(r.body))).toBe(true);
   });
   it('tells the one chosen in creation from the one considered, whether or not the keys are on it', () => {
     const row = [...ColourCensus.rules(readFileSync('web/reader/row.css', 'utf8'))];
