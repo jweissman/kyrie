@@ -9,7 +9,6 @@ import type { ItemCatalog } from '../item-catalog';
 import { Membership } from './membership';
 import { ClockShift } from './clock-shift';
 import { CreatureFacts } from './creature-facts';
-import { Progression } from './progression';
 import { Content } from '../content';
 import { InstalledInstance } from './installed-instance';
 import type { Creature } from '../creature';
@@ -49,8 +48,11 @@ export class ModuleInstallations {
   // projection, when it next asks (Campaign.install): a world assembled from forty modules had projected each one's
   // newcomers as it came in, then everyone twice over at the end (0.5 s of a new life's start).
   // part: a part joined among its host's own (ModuleExtension), its creatures where its campaign keeps them.
+  // prior: the campaign it joins, whose goals and outcomes were checked as they came: only what is new is (OR-1363: a
+  // world's every goal and outcome had been checked again at each of its forty installs).
   static populate(next: InstalledInstance, creatures: CreatureStore,
-    current: Parameters<typeof Membership.live>[1], part = false) {
+    current: Parameters<typeof Membership.live>[1], { part = false, prior }: { part?: boolean;
+      prior?: CampaignDefinition } = {}) {
     const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
     const actors = next.campaign!.actors.filter(a => !had.has(a.id));
     const added = next.campaign!.creatures.filter(c => !held.has(c.id));
@@ -59,9 +61,10 @@ export class ModuleInstallations {
       part ? next.campaign!.creatures.map(c => c.id) : undefined);
     const world = next.live;
     CreatureFacts.initialize(world, actors, store);
-    Progression.outcomes(world, next.campaign!);
+    const outcomes = new Set(prior?.outcomes ?? []), goals = new Set(prior?.actors.flatMap(a => a.goals) ?? []);
+    for (const o of next.campaign!.outcomes) { if (!outcomes.has(o)) { world.test(o.predicate); } }
     for (const actor of next.campaign!.actors) {
-      for (const goal of actor.goals) {
+      for (const goal of actor.goals.filter(g => !goals.has(g))) {
         world.test(goal.when); world.test(goal.target);
         if (goal.urgent) { world.test(goal.urgent.when); }
       }

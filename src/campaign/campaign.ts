@@ -132,7 +132,7 @@ export class Campaign implements WatchHost {
       const next = ModuleInstallations.prepare({ module: this.module, world: this.current.world, live: this.world,
         budget: this.current.deadline, campaign: this.definition }, draft, request.begun ?? elapsed, checked);
       const { actors, store, world } = ModuleInstallations.populate(next, this.creatures, this.current,
-        !!draft.part);
+        { part: !!draft.part, prior: this.definition });
       this.compiled = next.module; this.definition = next.campaign; this.creatures = store;
       this.commit(world); this.current.deadline = next.budget;
       for (const actor of actors) { this.current.inhabitants[actor.id] = [...actor.members]; }
