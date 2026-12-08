@@ -2,9 +2,12 @@
    the scene's acts, a conversation's, the map's menu, a fight's moves and creation's rows, answers the hand and the keys
    in one way. Its layout stays its family's (menu.css, creation.css); what it does in each state is said here once.
    - at rest: a faint ground; its mark a short line at the left, quiet;
-   - under the hand: its mark at full light, nothing else (the owner, 18 November: restraint; OR-4854);
-   - where the keys are (or what is considered): a deeper tint, the words white, and the mark at full light in its own
-     fill, never replaced (an Atlas mark had turned dark under the hand: the owner, 18 November);
+   - under the hand: its ground a little deeper in its own tone, nothing else (the owner, 18 November: restraint);
+   - where the keys are (or what is considered): a deeper tint and the words white;
+   - its mark, in every state, the same: one light, its own fill, never replaced, never brighter or dimmer under the
+     hand, the keys or a press (the owner's play, 9 December, OR-8093: "it should always just be rendered the same
+     regardless of hover states", for its light may come to mean something; an Atlas mark had once turned dark under
+     the hand: the owner, 18 November);
    - pressed or held: deeper, at once;
    - taken (the engine answering): kept pressed, and the other rows quiet after a glance (80 ms, so a quick answer does
      not flicker);
@@ -14,33 +17,26 @@
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row {
   background-color: transparent; border-color: transparent; outline: none; background-image: none; animation: none;
   transition: background-color var(--row-out) var(--ease), color var(--row-out) var(--ease); }
-/* The mark is one height in every state (the owner, 17 November: it had grown under the hand and a press); only its
-   light changes. */
+/* The mark is one height and one light in every state of the hand, the keys and a press (the owner, 17 November: it
+   had grown under the hand and a press; 9 December, OR-8093: it had brightened under the hand). Only what an
+   opportunity is (its condition: afar, shut) sets its light. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row > .row-mark {
-  transform: none; opacity: .55; transition: opacity var(--row-out) var(--ease); }
-/* Under the hand, its mark at its full light, and nothing else (OR-4854, the menu row's: three refinements were tried
-   on the title and a first place, side by side at rest, under the hand, at the keys and pressed; a hairline edge about
-   the lit row and a pressed row sunk by an inner shadow read as the box the owner had turned away on 14 November;
-   rows taller and further apart gave air the phone's column has not got; the marks quieter at rest and lit by the
-   hand kept). The row's ground and words are the keys' and the press's alone (the owner, 18 November: restraint, a
-   row's colour never replaced as the hand passes): the hand is answered where it is, by the indicator already there. */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
-  .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) > .row-mark { opacity: 1; }
+  transform: none; opacity: .55; transition: none; }
 /* At rest: a row's faint ground, so that it reads as a thing to press and not as a line of text (OR-1135). Set before
    the states below, which it must never outweigh: as one rule of the same weight after them, it had held every row at
    its rest ground lit, pressed and taken alike (OR-4854: the keys' row and a press had shown in the words alone). */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row, .move.quiet) {
   background-color: color-mix(in oklab, var(--row-tone) 4%, transparent); }
-/* Under the hand: nothing (the owner, 18 November: restraint; a row's colour is never replaced as the hand passes over
-   it). */
+/* Under the hand: its ground a little deeper in its own tone (a row's colour is never replaced as the hand passes over
+   it: the owner, 18 November), its mark untouched (OR-8093). */
+:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+  .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--row-tone) var(--row-hover), transparent); }
 /* Where the keys are, or what is considered. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--row-tone) var(--row-lit), transparent); color: #fff; transition: none; }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
-  .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active, [data-taken]) > .row-mark {
-  opacity: 1; transition: none; }
 /* Pressed, taken: deeper, at once. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(:active, [data-taken]):not(.shut, [disabled], [aria-disabled="true"]) {
@@ -66,7 +62,8 @@
   > .row-mark {
   opacity: var(--cond-afar); }
 :is(.wf-row, .rail-mark, .place-mark, .lens-tile)[data-condition="idle"] { opacity: var(--cond-idle); }
-.wf-row[data-condition="idle"]:is(:hover, :focus-visible), .rail-mark[data-condition="idle"]:focus-visible {
+/* A way's row stands at its condition's light under the hand and the keys alike (OR-8093): its ground answers them. */
+.rail-mark[data-condition="idle"]:focus-visible {
   opacity: var(--cond-idle-lit); }
 /* Done, seen, exhausted (Spent, OR-6700; a question put already): its words in the neutral dim, never a hue. */
 :root :is(.talk .replies, .asked-page, .led) [data-condition="spent"] .choice-row.choice-row { color: var(--faint); }

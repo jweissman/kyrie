@@ -217,3 +217,7 @@ Feature: The Atlas: marks and their witnesses
     Status: open (7 Dec)
     When: M22-beta, Instruments
 
+  Scenario: draws the indicator the same at rest, under the hand, at the keys and pressed, in every stylesheet
+    Spec: test/small/row-states.test.ts
+    In: the one row's states
+    Test: draws the indicator the same at rest, under the hand, at the keys and pressed, in every stylesheet

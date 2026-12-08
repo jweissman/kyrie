@@ -539,10 +539,10 @@ Feature: Rows, lenses and the frame
     In: the one row's states
     Test: sets the rest ground before the states it must never outweigh
 
-  Scenario: answers the hand by the row's mark alone, at its full light
+  Scenario: answers the hand by its ground, a little deeper in its own tone, never by its mark
     Spec: test/small/row-states.test.ts
     In: the one row's states
-    Test: answers the hand by the row's mark alone, at its full light
+    Test: answers the hand by its ground, a little deeper in its own tone, never by its mark
 
   Scenario: leaves the page a playable frame: refused, committed nothing, said in the world's words, played on
     Spec: test/small/never-thrown.test.ts

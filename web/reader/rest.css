@@ -291,7 +291,7 @@
 /* Dim: nothing new to give for now (a place left twice with nothing done and nothing since; a question already
    asked). Not shut, not another kind of opportunity: it can be chosen, and is lit again when the world changes. */
 .wf-row.dim { opacity: var(--cond-idle); }
-.wf-row.dim:hover, .wf-row.dim:focus-visible { opacity: var(--cond-idle-lit); }
+/* Its light is its condition's under the hand and the keys alike (OR-8093): its ground answers them. */
 
 /* ---- The scene's rail and its safe margins (the owner, 11 November: everything that can be touched well inside the
    screen's edges; one tiny rail of marks at the foot of its right side, apart from what is told). The margins are the
