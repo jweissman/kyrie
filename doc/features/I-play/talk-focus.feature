@@ -99,6 +99,13 @@ Feature: Conversation held to its focus
     In: what is said, as attention holds it
     Test: puts a refused reply after the replies that can be taken
 
+  Scenario: asks it at one press: the talk opens on its answer, and does not offer it again (OR-2324)
+    Spec: test/small/question-asked-at-a-press.test.ts
+    In: a row of the four titled by a question
+    Test: asks it at one press: the talk opens on its answer, and does not offer it again
+    Sources: OR-2324 (P1; the blind phone cold round of 7 December, every led talk two presses, seven times in 146):
+      "Ask Owain how many head came down" had opened Owain's talk, which offered the same question again, gold
+
   @OR-1463 @P2 @requirement
   Scenario: Stopped for, the old woman's riddle is the engaged frame (OR-177), but since a thing's acts…
     Wanted: Stopped for, the old woman's riddle is the engaged frame (OR-177), but since a thing's acts are its own

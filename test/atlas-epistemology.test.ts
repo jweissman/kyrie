@@ -20,9 +20,9 @@ describe('the Atlas\'s claims in the first act', () => {
     // The compact opening keeps the world map unearned, and a life starts with nothing folded behind the diamond.
     expect(w.earned.filter(s => s === 'the_map')).toEqual([]);
     expect(w.diamond.every(d => d.aspects.length === 0)).toBe(true);
-    // OR-2036: from the aim followed (step 5, at the shrine), every step at a place has a row in its gold, toward the
+    // OR-2036: from the aim followed (step 4, at the shrine), every step at a place has a row in its gold, toward the
     // stair, as far as the stair itself; in a talk, nothing need be.
-    expect(w.gold.filter(g => g.step >= 5 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
+    expect(w.gold.filter(g => g.step >= 4 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
   }, 180000);
   // Every reason a life made on s0 may be drawn to begin by (CreationFlow.circumstance: the owner, 30 November, the
   // opening varied), set out strictly: its first page claims nothing the life has no grounds for.

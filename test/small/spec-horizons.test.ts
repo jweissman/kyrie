@@ -103,6 +103,7 @@ import kept from '../../ratchets.json';
 // 312 → 313: a question asked again, on a fragment of the kernel (contest-1206), where it had begun the Long Man.
 // 313 → 314: a watch's rules, settling or in their order, on a fragment (rules-1208, OR-7793).
 // 314 → 315: the gold that waits for a weary company's sleep, on the needs and services (gold-1213, OR-7986).
+// 315 → 316: a row of the four titled by a question asks it at one press, on the kernel (talk-1213, OR-2324).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

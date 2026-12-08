@@ -1,0 +1,33 @@
+import type { Glance, Promoted } from './glance-types';
+import type { Screen } from './screen-types';
+import type { Choice } from './choice-list';
+import { SceneModel, type Scene } from './scene';
+import { Attending } from './attending';
+
+// What one of the four does that the engine leads for a word within someone's talk, titled by it ("Ask Owain how
+// many head came down", FourWords.title): it opens their talk with the word said in it, its answer told, at one press
+// (OR-2324: it had only opened the talk, which offered the same question again, gold, so that every led talk took two
+// presses). The row stays the talk (its id, its command, its marks, the same in every client); the session says the
+// word once the talk it opened is open (PlaySession: the word after).
+// asked: the place's question as it was asked of the frame the row was pressed on (its rows, how many are the four).
+export interface FourAsked { glance?: Glance; screen: Screen; place?: { rows: Choice[]; promoted: number } }
+export class FourAsks {
+  // The word one of the four pressed by its command says after it opens the talk, or none: a talk led for a word within
+  // it that the talk holds now.
+  static after(asked: FourAsked, command: string): string | undefined {
+    const { glance: g, place } = asked;
+    const i = place?.rows.findIndex(r => r.command === command && r.opens === 'talk') ?? -1;
+    const row = i >= 0 && i < place!.promoted ? place!.rows[i] : undefined;
+    const a = row && (g?.acts.find(x => x.choice === row.id) ?? g?.offer?.primary.find(o => o.choice === row.id));
+    return row && a ? this.word(Attending.place(SceneModel.build(asked.screen)), a, row)?.command : undefined;
+  }
+  // The word within someone's talk a row led for it asks, as their talk holds it; none for any other row.
+  static word(scene: Scene | undefined, a: Pick<Promoted, 'for' | 'inside'>, c: Choice): Choice | undefined {
+    const led = a.for ?? a.inside?.[0]?.command;
+    if (!led || c.opens !== 'talk' || led === c.command || c.disabled) { return undefined; }
+    const kids = c.children ?? Attending.all(scene?.subjects.flatMap(s => s.choices) ?? [])
+      .find(k => k.id === c.id)?.children ?? [];
+    const kid = Attending.all(kids).find(k => k.command === led && !k.children?.length);
+    return kid && !kid.disabled ? kid : undefined;
+  }
+}

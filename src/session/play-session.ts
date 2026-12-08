@@ -273,7 +273,21 @@ export class PlaySession {
     return to && from && HexBoundary.crosses(this.campaign.module, from, to) ? to : undefined;
   }
   // id: the act the command is of, where the one who asks has it already (a journey's leg, its way's row: OR-1361).
+  // One of the four titled by a word within someone's talk (FourAsks, OR-2324): the talk opened, then the word said in
+  // it, each a step of its own, at one press; a replay plays its steps as they were kept, saying nothing after.
   async perform(command: string, controller = PlaySession.auto, id?: string): Promise<CampaignEvent> {
+    const then = id === undefined && !this.replaying ? this.attending.then(command) : undefined;
+    const event = await this.performing(command, controller, id);
+    return then && this.attending.focus.kind === 'talk' && this.offers(then)
+      ? this.performing(then, controller) : event;
+  }
+  private offers(command: string): boolean {
+    try {
+      const id = PlayerView.resolve(this.campaign, command);
+      return this.campaign.offered().some(o => o.id === id);
+    } catch { return false; }
+  }
+  private async performing(command: string, controller: CombatController, id?: string): Promise<CampaignEvent> {
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
@@ -337,6 +351,7 @@ export class PlaySession {
       throw error;
     } finally { this.campaign.closeCommand(); this.resumed(); }
   }
+  private replaying = false;
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
   // (one row, one act: HeldLead, OR-466).
   // asked: the question put to someone (a topic), by its schema, whose job arisen is taken up (Undertakings.after,
@@ -443,6 +458,10 @@ export class PlaySession {
     return next ? Promise.resolve(next) : Promise.reject(new Error('Transcript ended during combat'));
   }
   async replay(steps: TranscriptStep[]): Promise<void> {
+    this.replaying = true;
+    try { await this.replayed(steps); } finally { this.replaying = false; }
+  }
+  private async replayed(steps: TranscriptStep[]): Promise<void> {
     for (const [i, step] of steps.entries()) {
       const controller = PlaySession.scripted(step.combat ?? []);
       // A step kept was done when it was played: a way into the next hex kept was a journey's leg, and is again (a

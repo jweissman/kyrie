@@ -208,11 +208,13 @@ describe('the terminal\'s human mode, in the awkward world, its rest and its dra
     expect(k.last.focused).toMatch(/^…group:/);
     expect(k.last.lines.some(l => /^[▸ ] − /.test(l))).toBe(false);
   });
+  // Wenna's talk, not Osric's: his is led for the ford, which is asked as his talk opens (OR-2324, one press), so it
+  // is no longer there to be read; Wenna's is led for the asking to come, and the mill stays to be asked.
   it('says what a question does from its act\'s fields: that it teaches', async () => {
     const t = await Awkward.start();
-    const k = await Keyed.play(t.session, ['t', 'down', 'return']);
-    const ford = k.last.menu.rows.find(r => r.id === 't__osric_ford')!;
-    expect([k.last.menu.title, ford.note]).toEqual(['With Osric', 'teaches']);
+    const k = await Keyed.play(t.session, ['t', 'return']);
+    const mill = k.last.menu.rows.find(r => r.id === 't__wenna_mill')!;
+    expect([k.last.menu.title, mill.note]).toEqual(['With Wenna', 'teaches']);
   });
   // A price once, where the page says it: "Buy a ten-foot pole for Disa · 1 coin" had stood over "1 coin · 3 min".
   it('says a price once, in the note, the act in the page\'s own words', () => {
