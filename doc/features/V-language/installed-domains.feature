@@ -30,7 +30,7 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       nothing reparses source or searches prose for it; compile and bind budgets held. The families after it are
       OR-8068's. Receipts keyed by it follow (OR-7634) | the owner, 7 December (asks/2026-12-07-maturity-path.md,
       Slice 1)
-    Status: closed (8 Dec, identity-1214; test/small/action-identity): every Action and Topic has its identity
+    Status: closed (8 Dec, identity-1214; test/small/act-bound-identity): every Action and Topic has its identity
       ({installation, declaration}: packages/kyr-lang/src/action-identity.ts) on the act itself in the conformed module
       (ModulePhases.conformed gives it; a topic asked again its own), qualified by its installation as installed
       (ModuleNamespace), so that two installations of one bell keep two identities and a module's own `wait`, stored as
