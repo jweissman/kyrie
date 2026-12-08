@@ -41,7 +41,7 @@ export interface PlaceAsked {
 export interface Elsewhere { id: string; label: string; command: string }
 // A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
 // words.
-interface Page { rows: Choice[]; next?: number; back?: number; label: string }
+interface Page { rows: Choice[]; label: string; groups?: Group[] }
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
@@ -62,19 +62,22 @@ export class PlaceQuestion {
   // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
   // the rows, Back to the four; none where the opener is no longer here (answered, the door open), and the four come
   // back.
-  static asking(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, id: string):
-    PlaceAsked | undefined {
+  static asking(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, id: string,
+    page = 0): PlaceAsked | undefined {
     const menu = frame.menu;
     if (!menu || frame.combat) { return undefined; }
     const scene = menu.scene;
     const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
     const opener = Attending.all(tops).find(c => c.id === id && c.focus && c.children?.length);
     if (!opener) { return undefined; }
-    const rows = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
-    const back: Choice = { id: this.back, label: 'Back', tone: 'way', command: 'focus:place' };
-    return this.greyed(frame, { rows, promoted: 0, page: { at: 1, of: 2, top: 2 },
-      says: this.unsaid(frame, opener.focus!),
-      marks: { ...this.marks(menu, rows), [this.back]: [] }, controls: [back] });
+    // What it asks first (the riddle's words, each grave or a risk, together on the first page), then the tries on it.
+    const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
+    const rows = [...all.filter(c => c.grave || c.risk), ...all.filter(c => !c.grave && !c.risk)];
+    // Four at a time like any page, Back from the first of them to the four (focus:place).
+    const asked = this.pager(menu, this.chunk(rows).map(r => ({ rows: r, label: '' })),
+      { page, promoted: 0, out: 'focus:place' });
+    return this.greyed(frame, { ...asked, page: { ...asked.page, at: asked.page.at + 1, of: asked.page.of + 1 },
+      says: this.unsaid(frame, opener.focus!) });
   }
   // What a focus reads out, less the sentences the scene has just told (the speaking door's "A door of one grey stone
   // fills the way in", said by the place and again at the head of its riddle): the riddle begins where the scene
@@ -153,20 +156,41 @@ export class PlaceQuestion {
   private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode,
     at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }, page: number): PlaceAsked {
     const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
-    const pages: Page[] = [{ rows: at.four, next: 1, label: 'Something else…' }, { rows, back: 0, label: '' }];
-    const n = page > 0 ? 1 : 0, shown = pages[n]!;
-    const marks = this.marks(menu, shown.rows);
-    const more: Choice[] = shown.next === undefined ? [] : [{ id: this.more, label: shown.label, tone: 'way',
-      command: `focus:page:${shown.next}` }];
-    const back: Choice[] = shown.back === undefined ? [] : [{ id: this.back, label: 'Back', tone: 'way',
-      command: `focus:page:${shown.back}` }];
-    // See more the fold of what the page after the four holds, Back of the four's.
-    return { rows: shown.rows, promoted: n ? 0 : at.four.length, page: { at: n, of: 2, top: 2 },
-      controls: [...more, ...back], ...n ? { groups } : {},
-      marks: { ...marks, ...more.length ? { [this.more]: this.held(menu, marks, [pages[1]!]) } : {},
-        ...back.length ? { [this.back]: this.held(menu, marks, [pages[0]!]) } : {} },
+    const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(rows).map((r, i) => ({ rows: r, label: '',
+      groups: this.within(groups, i * this.room, r.length) }))];
+    return this.pager(menu, pages, { page, promoted: at.four.length });
+  }
+  // The question's pages turned by the frame's two quiet controls (OR-8098; the owner, 9 December: "we should _never_
+  // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
+  // four. Next page while there is one; Back to the page before while there is one (where it may be had: out of a
+  // focus asked in place of the four, back to them), greyed with nowhere to go back to. Each marked with the fold of
+  // what the pages it turns to hold.
+  private static pager(menu: MenuNode, pages: Page[], at: { page: number; promoted: number; out?: string }):
+    PlaceAsked {
+    const { page, promoted, out } = at;
+    const n = Math.max(0, Math.min(page, pages.length - 1)), shown = pages[n]!;
+    const marks = this.marks(menu, shown.rows), last = n === pages.length - 1;
+    const back = n ? `focus:page:${n - 1}` : out;
+    const controls: Choice[] = [...back ? [{ id: this.back, label: 'Back', tone: 'way' as const, command: back }]
+      : pages.length > 1 ? [{ id: this.back, label: 'Back', tone: 'way' as const, disabled: 'Nowhere to go back to' }]
+        : [], ...last ? [] : [{ id: this.more, label: 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }]];
+    return { rows: shown.rows, promoted: n ? 0 : promoted, page: { at: n, of: pages.length, top: pages.length },
+      controls, ...shown.groups?.length ? { groups: shown.groups } : {},
+      marks: { ...marks, ...last ? {} : { [this.more]: this.held(menu, marks, pages.slice(n + 1)) },
+        ...controls.some(c => c.id === this.back) ? { [this.back]: this.held(menu, marks, pages.slice(0, n)) } : {} },
       others: this.elsewhere(pages, n) };
   }
+  // The headings of a page cut from the one list: each kind begun on it, and the kind it begins inside of, again.
+  private static within(groups: Group[], from: number, length: number): Group[] {
+    const on = groups.filter(g => g.at >= from && g.at < from + length).map(g => ({ ...g, at: g.at - from }));
+    const open = groups.filter(g => g.at < from).at(-1);
+    return open && !on.some(g => g.at === 0) ? [{ label: open.label, at: 0 }, ...on] : on;
+  }
+  private static chunk<T>(xs: T[]): T[][] {
+    return Array.from({ length: Math.ceil(xs.length / this.room) },
+      (_, i) => xs.slice(i * this.room, (i + 1) * this.room));
+  }
+
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
     return pages.flatMap(p => p.rows).flatMap(c => marks[c.id] ?? this.marks(menu, [c])[c.id] ?? []);

@@ -74,7 +74,9 @@ describe('the speaking door, focused', () => {
     const asked = MenuTree.question(frame, { kind: 'place', asking: door }).place!;
     expect([asked.says?.includes(question), asked.promoted, asked.page.at]).toEqual([true, 0, 1]);
     expect(asked.rows.filter(r => /^Press the word/.test(r.label))).toHaveLength(4);
-    expect(asked.controls.map(r => [r.label, r.command])).toEqual([['Back', 'focus:place']]);
+    // Its words first, four at most (OR-8098): Back to the four and the next page of its tries, the frame's controls.
+    expect(asked.rows.map(r => /^Press the word/.test(r.label))).toEqual([true, true, true, true]);
+    expect(asked.controls.map(r => [r.label, r.command])).toEqual([['Back', 'focus:place'], ['Next page', 'focus:page:1']]);
     // Drawn: the riddle above its words, in the one menu.
     const shown = { ...frame, question: { ...frame.question, place: asked } };
     const at = { ...app, state: { frame: shown } } as unknown as ReaderApp;

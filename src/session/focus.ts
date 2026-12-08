@@ -160,7 +160,7 @@ export class Focusing {
     // What is owed of what was said is still to be asked for on any page (SpeechOwed).
     if (focus.kind === 'place' && c.kind === 'page') {
       return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {},
-        ...focus.opened ? { opened: focus.opened } : {} } };
+        ...focus.opened ? { opened: focus.opened } : {}, ...focus.asking ? { asking: focus.asking } : {} } };
     }
     if (c.kind === 'ask') { throw new Error('A focus is asked only at the place'); }
     if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }
