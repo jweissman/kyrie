@@ -495,3 +495,28 @@ Feature: Openings
       mill-1214's remainder (OR-8022), 8 December
     Status: open (8 Dec)
     When: M22-beta, Game
+
+  Scenario: holds its premise as facts, the threat said in the dark before any press
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: holds its premise as facts, the threat said in the dark before any press
+
+  Scenario: reads noon from the clock: Aled at the wheel at noon, hanged within the hour
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: reads noon from the clock: Aled at the wheel at noon, hanged within the hour
+
+  Scenario: lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge
+
+  Scenario: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides
+
+  Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
