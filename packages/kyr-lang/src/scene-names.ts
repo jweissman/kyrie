@@ -25,7 +25,12 @@ export class SceneNames {
   private read(f: SceneFile): void {
     for (const entry of SceneNames.list(f.front.cast ?? '')) {
       const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
-      if (m) { this.add(this.cast, m[1]!, SceneNames.titled(m[1]!), m[2] ? [m[2]] : []); }
+      // `assessor (Hanne Orrow)`: a name, each word capitalised, is who they are called, and a part of it finds them as
+      // their own does (HANNE); a role (`the fixer`) is found only whole.
+      const named = m?.[2] && /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/.test(m[2].trim());
+      if (m) {
+        this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!), m[2] && !named ? [m[2]] : []);
+      }
     }
     for (const b of f.lead) { if (b.kind === 'fence') { this.declared(b.text); } }
     for (const page of f.pages) {

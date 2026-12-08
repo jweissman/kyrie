@@ -151,3 +151,10 @@ describe('a raise keeps each kind in the order it was written (OR-8052)', () => 
     expect(order(kyr, 'Person')).toEqual(['dace']);
   });
 });
+describe('a script\'s cast', () => {
+  it('finds one named in it by a part of their name, as their own page does (cast: assessor (Hanne Orrow))', () => {
+    const kyr = SceneLowering.texts([{ file: 'h.scene', text: '---\nid: h\ntitle: H\ncast: assessor (Hanne Orrow)\n---\n'
+      + 'SCENE weigh with assessor\n> Ask Hanne what the weights say\nHANNE. Nothing yet.\n' }], phrases)[0]!.kyr;
+    expect(kyr).toContain('Topic weigh_1 with assessor "Ask Hanne what the weights say"');
+  });
+});
