@@ -11,10 +11,33 @@ Module pentrice "Gosse's Company" {
   Discovery plate_read "In the minster, a brass plate remembers Abel Tunstall, lamplighter of the Chepe, who fell from his ladder on the second night of the singing, forty years ago; under it is cut a couplet of the fool's song from the riot.".
   // The son.
   Relation gosseKnowsFall(group).
+  Topic tunstall_father with tunstall "Ask Tunstall about the lamplighter's plate in the minster" when knows(actor, plate_read) and not knows(actor, lamplighter_known) once {
+    Says "Tunstall does not answer at once. He squares the ledger on the desk, and squares it again. 'My father,' he says. 'I was nine. They came up the Chepe singing it, a thousand of them, and somebody shook his ladder for the joke, and he came down on the cobbles with the pole in his hand and the lamp still lit.' He opens the ledger and does not look at it. 'Lord Mayor Orde came to our house the next morning and sat on our stool, which was too small for him, and asked my mother what she needed. She said she needed it not to happen again. So he made an Office.' A pause. 'He wrote the Eighth Ordinance himself, so that the stonecutter might put on the plate what my father was singing when he fell. It is the only line in Pentrice the Office may not strike. I took the Office's shilling at twelve. It has been very good to me.' He picks up his ruler. 'Next,' he says, though there is nobody there.".
+    On discuss { Assert knows(actor, lamplighter_known). }
+  }
   Discovery lamplighter_known "On the second night of the riot a lamplighter, Abel Tunstall's father, fell from his ladder when the crowd came up the Chepe singing Gosse's joke. Ezra Orde founded the Office of Plain Speech for the widow's sake, wrote the Eighth Ordinance so that the dead man's song could be cut on his plate, and took the boy into the Office.".
+  Topic gosse_fall with gosse "Tell Gosse about the lamplighter who fell on the second night of the singing" when knows(actor, lamplighter_known) and not gosseKnowsFall(gosse) and not pensionTaken(gosse) once {
+    Says "Gosse hears all of it standing up, and then sits down on the nearest thing, which is a hamper, and is quiet for longer than you have ever known him quiet. 'I went out of the Westgate on the first night,' he says at last, 'with a bag and the Fool's cap, laughing, and walked to Arle Bridge, and did not come back. I heard they had made an Office. I was proud of it.' He turns his hands over and looks at them, as if they were somebody else's. 'Forty years I have told that story in taprooms. I made an Office. How many players can say that.' He gets up. 'The clerk with the ruler. Tunstall.' He nods, slowly. 'He will be on the bench.'".
+    On discuss { Assert gosseKnowsFall(gosse). }
+  }
   Discovery fate_plate_known "Gosse and Tunstall at the lamplighter's plate.".
   Relation guest(group). Relation servant(group).
+  Topic urania_ezra with urania "Ask Mistress Orde about her husband" when true once {
+    Says "'Ezra?' She laughs, a laugh like a tray of cups going over. 'He was ridiculous. Everybody said so, except to his face. He paved the Chepe badly and was proud of it; he made speeches about drains. He proposed to me on that hearth-rug, there, on his knees, with crumbs on them, and I said no the first time, because of the crumbs.' She looks at the rug. 'He went to the Wheel every Trial and sat in the gallery and laughed louder than anybody. The night the fool said it, he laughed too. He sang it all the way home with Clemency asleep on his shoulder.' She stops laughing. 'Then on the second night a lamplighter fell off his ladder in the Chepe, singing it. Ezra never laughed in a theatre again. He made the Office the week after, and took the man's boy into it. People think it was his pride. It wasn't his pride. It was his conscience, which is much worse to live with, and much worse to be married to.'".
+    On discuss { Assert knows(actor, ezra_known). Assert knows(actor, lamplighter_known). }
+  }
   Discovery ezra_known "Ezra Orde, the Lord Mayor of the riot, was ridiculous and loved, laughed at the fool's joke himself, and proposed to his wife on the hearth-rug of the Orde parlour with crumbs on his knees.".
+  Topic urania_daughter with urania "Ask Mistress Orde about her daughter" when true once {
+    Says "'Clemency.' She looks at the mantel, where a child's crayon drawing hangs in a good frame: a man in a fool's cap with his mouth very wide. 'She keeps her father's Office, harder than he did. She was the funniest child in Pentrice, and she drew; she drew that the night of the riot, and I framed it to annoy her. She hasn't laughed since she was nine, that I have heard.' She smiles. 'She writes at night. She thinks I think it's letters.'".
+  }
+  Topic urania_supper with urania "Ask Mistress Orde about the Bench's supper" when not guest(actor) and not verdictRead(pentrice) once {
+    Says "'After the last night of the Trial the Bench sups here,' she says. 'It always has. It was Ezra's custom, and I keep it to annoy them: nobody votes till they've eaten, and nobody eats till they've said one true thing about the play.' She looks at you with her bright eyes. 'Come. You look as if you could say a true thing, if you were frightened enough. It will do them good.'".
+    On discuss { Assert guest(actor). }
+  }
+  // Sukey, who keeps the doors.
+  Topic sukey_house with sukey "Ask Sukey about the house she serves" when true once {
+    Says "'The old mistress and the young one,' says Sukey. 'The old mistress laughs at everything and the young one at nothing, and I keep the doors between them.' She considers. 'The old mistress makes a pie. On the last night of the Trial she makes it for the Bench, and they argue over it till one in the morning, and then they go and vote however they were going to anyway.'".
+  }
   Discovery stone_read "Cut on the Aenean step under the Wheel's stage: WHO SPEAKS HERE IN THE MASK IS NOT ANSWERED FOR. The liberty of the Soke is a rule of the old stage, older than the City and its Book.".
   Relation triedStone(group).
   Action read_stone "Puzzle out the letters on the old stone step" at under_stage {

@@ -5,16 +5,6 @@ title: Gosse's Company
 CHAPTER ch_command: The Mirrors when commandOn(rierdan) and not commandDone(rierdan)
 *The Wick is lit for the first time in nine years. The King is in the box. The company has a play, six hours' sleep between it, and a bear.*
 ---
-// The clerk's question, back in the first act, answered here.
-SCENE mallam-book with mallam
-> [id mallam_book] [once] [when titleByAccident(rierdan) and not bookCorrected(party) and not mallamKept(party)] Ask Osbert Mallam whether he means to correct the Chamberlain's book
-*Osbert Mallam looks at the door to be sure it is shut.*
-OSBERT. It was a slip. He ticked the wrong column. Sir Ferrand has a good heart and no sense of which hand is which.
-*He turns the book so that you can see.*
-OSBERT. I have until the Name-Day to put it right. I do not want to be the clerk who saw it and did not say. I do not want to be the clerk who said it, either.
-*He looks at you.*
-OSBERT. What would you do?
----
 // The repertoire grows with what was played.
 EVENT rep_miser when masqueMiser(party) and auditioned(rierdan) and not rep1(rierdan)
 (Assert rep1(rierdan).) (Increase repertoire(rierdan) by 1.)
@@ -34,14 +24,6 @@ EVENT rep_unburied when bodyStaged(rierdan) and not rep5(rierdan)
 EVENT cancelled_rule when modeCancel(rierdan) and not cancelled(rierdan)
 (Assert cancelled(rierdan).)
 ---
-SITUATION board at lant_stage
-[id board] [when repertoire(rierdan) >= 1] *On the Wick's board by the stage-door, in Hepzibah's hand, the company's repertoire stands in a column, newest at the top. It is longer than it was.*
-[id board_miser] [when rep1(rierdan)] *THE MISER'S WEDDING. Safe. Played for a King who knew every line.*
-[id board_ghost] [when rep2(rierdan)] *THE ALDERMAN'S GHOST. Dangerous. Played in a room that had a ghost of its own.*
-[id board_farce] [when rep3(rierdan)] *THE MARCHANTS' MEN. Not yet finished. Played in the wrong order, by the wrong people, correctly.*
-[id board_trap] [when rep4(rierdan)] *THE FALL OF ASHMERE. Played once, at night, in front of a dead man's brother. Not to be played again.*
-[id board_unburied] [when rep5(rierdan)] *THE UNBURIED. Played in a field. The text is not in the book; it was the city.*
----
 // The evening opens three days after the Wick's, with a chaos counter and seven scenes.
 EVENT command_set when heistOver(rierdan) and not commandOn(rierdan)
 (Assert commandOn(rierdan).) (Set commandDay(rierdan) to day(clock) + 3.) (Set chaos(rierdan) to 0.)
@@ -49,80 +31,22 @@ EVENT command_set when heistOver(rierdan) and not commandOn(rierdan)
 EVENT command_begins when commandOn(rierdan) and not holdingCommand(rierdan) and not commandDone(rierdan) and day(clock) >= commandDay(rierdan) and hour(clock) >= 19
 (Assert holdingCommand(rierdan).) (Assert holdingAct(rierdan).) (party to lant_stage) (fallow to lant_stage) (casimir to lant_stage)
 ---
-// Scene 1: the entrance. Fallow in a hat. Always.
-SITUATION s1 at lant_stage
-[id s1] [when sceneV(rierdan) == 1 and holdingCommand(rierdan)] *The King is brought in. At the same moment, through the other door, comes Corin Fallow, who has not been asked, in a hat with a plume that goes up four feet and sways. Every head in the house follows the plume. The King has stopped looking at the stage.*
-// Scene 2: the real masquers, if they were ever posed against.
-[id s2] [if posing] [when sceneV(rierdan) == 2] *Through the back of the house come eight people in half-made costumes and a man in a mask. 'We are the Marchants' masquers!' cries the man. 'We are three days late and we have been paid!' The King, who has never seen the end of a play, leans forward with hope.*
----
 EVENT s2_skip when sceneV(rierdan) == 3 and not s2Done(rierdan)
 (Assert s2Done(rierdan).) (If posing(party), Increase chaos(rierdan) by 1.)
----
-// Scene 3: the light. If the Duke was never put to rest, he takes the box.
-SITUATION s3 at lant_stage
-[when sceneV(rierdan) == 3 and not ghostSatisfied(rierdan) and not tarnByGhost(rierdan)] *The ghost-light is lit at the centre of the stage. The flame leans toward the royal box. A cold air goes down the aisle, and in the third chair, between Lord Rask and the Chamberlain, an old man in a nightcap has taken a seat and is looking at the stage with polite attention. Nobody has noticed but the King.*
 ---
 EVENT s3_skip when sceneV(rierdan) == 4 and not s3Done(rierdan)
 (Assert s3Done(rierdan).) (If not ghostSatisfied(rierdan) and not tarnByGhost(rierdan), Increase chaos(rierdan) by 1.)
 ---
-// Scene 4: the note, if it is not burned.
-SITUATION s4 at lant_stage
-[when sceneV(rierdan) == 4 and not noteGone(rierdan)] *Master Mauger has stood up in the second tier with a paper held high in one hand. 'A note of hand,' he is saying, in the kindly voice of a man at a font, 'in the name of Mr Absalom Gosse, for eighty crowns, which I regret to say I find has not been honoured, and which I should perhaps mention in the presence of the Chamberlain.'*
----
 EVENT s4_skip when sceneV(rierdan) == 5 and not s4Done(rierdan)
 (Assert s4Done(rierdan).) (If not noteGone(rierdan), Increase chaos(rierdan) by 2.)
 ---
-// Scene 5: the twins, and Kit.
-SITUATION s5 at lant_stage
-[when sceneV(rierdan) == 5 and (twinsMet(party) or kitTaken(party))] *Oriel, who was not to go on, is on. Cyprian, in the Watch's grey, who was not to be in the house, is in the wings with his mouth open. Kit, in the part of Oriel, is on the other side. The audience sees two Oriels and a lieutenant who is the first. The Chancellor, in the second tier, has put on his spectacles.*
----
 EVENT s5_skip when sceneV(rierdan) == 6 and not s5Done(rierdan)
 (Assert s5Done(rierdan).) (If twinsMet(party) or kitTaken(party), Increase chaos(rierdan) by 1.)
----
-// Scene 6: the grave. What the evening is for, if she is in the vault.
-SITUATION s6-grave at lant_stage
-[id s6_grave] [when sceneV(rierdan) == 6 and ysoltSealed(rierdan)] *The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. There is a place in the third row where a girl in grey was to sit. The seat is empty and nobody has put anything on it. Gosse sees it. He stops. The house waits for the company to decide whether to go on.*
-[id s6_saved] [when sceneV(rierdan) == 6 and ysoltFree(rierdan)] *The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. In the third row a girl in grey is sitting next to a captain of the Household with his sword in his lap. They are not looking at the stage. They are looking at each other. In the wings, Clemency is white to the lips and cannot be spoken to.*
-// Scene 7: Patience takes the bow. Always. The romances come to their points in the wings.
-[id s7] [when sceneV(rierdan) == 7 and holdingCommand(rierdan)] *The scenes are played. The house is in the state of a house that has seen more than it paid for. Out of the wings, unannounced, comes the old bear, Patience, with her collar on and no teeth, and walks to the centre of the stage and sits down. The King stands. He is the first on his feet. After a moment the whole house is on its feet. The King says: 'That is the best actor of the evening.'*
 ---
 // A scene the company lets pass unmanaged costs the evening a point of chaos, and one that never arose (no masquers
 // posed against, a Duke already laid, a note already burned, no twins) costs nothing: each scene's rule above.
 EVENT s1_ignored when sceneV(rierdan) == 2 and not s1Done(rierdan)
 (Assert s1Done(rierdan).) (Increase chaos(rierdan) by 1.)
----
-// The hearts: three private matters, none of which is a hearing.
-SCENE dorcas-rask with dorcas
-> [id dorcas_rask] [once] [when raskCharmed(party) and not dorcasStays(party) and not dorcasLeaves(party)] Ask Dorcas what Lord Rask said in the box
-*Dorcas is sitting on the floor of the wardrobe with her shoes off.*
-DORCAS (without turning). He asked me to marry him. Anselm. In the interval, with Mauger listening, in front of the Row. He is thirty and stupid and entirely sincere, and he says he will give up the box.
-*She picks at the heel.*
-DORCAS. I'm forty-eight, and I have never once in my life been asked in front of other people. What would you do?
----
-SCENE hepzibah-heart with hepzibah
-> [id hepzibah_heart] [once] [when royalCall(pentrice) and not proposed(gosse) and not emptyWing(gosse) and not hepzibahSpoke(party) and not hepzibahSilent(party)] Ask Hepzibah whether she has ever told Gosse
-*Hepzibah does not move her pencil.*
-HEPZIBAH. No. Thirty-four years.
-*She does not need to say what.*
-HEPZIBAH. He is going deaf. He is going to go on until he cannot, and then he will stop in the middle of a speech, and I'll prompt him.
-*She puts the pencil down.*
-HEPZIBAH. It is not necessary to say. Is it?
-> [id hepzibah_wife] [once] [when royalCall(pentrice) and (proposed(gosse) or emptyWing(gosse)) and not hepzibahSpoke(party) and not hepzibahSilent(party)] Ask Hepzibah how she likes being Mrs Gosse
-*Hepzibah does not move her pencil.*
-HEPZIBAH. He says it to the King's face now. Mrs Gosse. As if it were a part.
-*She turns a page.*
-HEPZIBAH. He is going deaf. He will go on until he cannot, and then he will stop in the middle of a speech, and I'll prompt him, and nobody will know it is not the line.
-*The pencil goes down the margin.*
-HEPZIBAH. Is it enough, do you think, to have been asked?
----
-SCENE kit-oriel with kit
-> [id kit_oriel] [once] [when twinsMet(party) and not kitStays(party) and not kitLeaves(party)] Ask Kit about Oriel Marchant
-*Kit goes the colour of a beetroot, then white.*
-KIT. She's the first person who ever looked at me and saw a boy, (beat) and the second who didn't mind it. My voice is going. I can feel it. I'll be a baritone by Haysel-tide and no good to anyone as a girl.
-*He looks at his hands.*
-KIT. She says I should go to her father's house and learn the law. She says an actor with a profession is a free man.
-*A pause.*
-KIT. I think I want to do it. I don't think I want to be asked.
 ---
 // Endings: whichever room the evening ends in. None of them is a settlement.
 // The Act III outcome decides which ending; Acts IV and V speak in the coda that is played over it. None is a settlement.
@@ -173,15 +97,6 @@ EVENT coda_owed when commandDone(rierdan) and chaos(rierdan) < standingR(rierdan
 ---
 EVENT king_home when commandDone(rierdan) and at(casimir, lant_stage)
 (Retract at(casimir, lant_stage).) (casimir to audience)
----
-SITUATION duke-box at lant_stage
-[if duneSeen] *A cap has been left on the third chair of Lord Rask's box, a nightcap with a tassel. The Chamberlain, who sees it, writes it down and does not ask.*
----
-SITUATION fallow-gracious at rot_front
-[if fallowSeen] *Corin Fallow's portraits are all looking at the door again. He has been talked into the second row and has taken it with grace, and told everyone on the Row that it was his idea.*
----
-SITUATION spandrel-chancellor at lant_stage
-[if maskersSeen] *Spandrel, in the Chancellor's robe borrowed from the real one, is playing the Chancellor in the Wick's afterpiece, and the real Chancellor is in the second tier, mouthing the lines.*
 ---
 EVENT tam_pays when holdingCommand(rierdan) and sceneV(rierdan) == 1 and not payTam(rierdan) and (tamBack(party) or tamStood(party)) and at(party, lant_stage)
 *Tam has seen to the flats. They are up, or they are not, according to whether the carpenters were paid, and the stage-hands whisper it between scenes.*

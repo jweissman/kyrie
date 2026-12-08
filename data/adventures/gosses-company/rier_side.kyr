@@ -7,6 +7,10 @@ Module pentrice "Gosse's Company" {
   Relation printerHired(place). Relation printerBought(place). Relation herringKing(group). Relation herringSkipped(group).
   Relation mummersLicensed(place). Relation mummersTold(group). Relation cyprianWith(group). Relation puddingBrave(group).
   Relation puddingFool(group). Relation tamStood(group). Relation tamBack(group).
+  // 1. The Wick's ghost-light: nine years, and nobody trims it.
+  Topic fallow_wick with fallow "Ask Corin Fallow about the Wick" when royalCall(pentrice) and not lightLit(rierdan) and not lightOut(rierdan) once {
+    Says "Corin Fallow, who is wearing a hat, raises it. 'The Wick,' he says. 'Thrale's house. Marcus Thrale played Macbeth on that stage on a Friday, and on the Saturday he was found in the flies with his hand on the light-cord. They say he is still trimming it.' He puts the hat back. 'Nobody has gone in since. It's bad for business to be seen frightened of a stage.' He is frightened of the stage. Ask him what he thinks you should do, and he will say: 'I'd leave it.'".
+  }
   Action trim_the_light "Trim the ghost-light's wick yourself, and say Thrale's name" at lant_stage {
     Requires not lightLit(rierdan) and not lightOut(rierdan).
     Time 2.
@@ -21,6 +25,10 @@ Module pentrice "Gosse's Company" {
     Time 1.
     On success { Assert lightOut(rierdan). }
     Result "You put the cage's door aside and pinch the flame. The whole house goes dark in a single breath. From the flies, distinctly, a man's voice says 'Thank you,' in the weary tone of a stagehand told he may go home, and the Wick is only a theatre.".
+  }
+  // 2. Quill Alley: the pirate, and what he will print.
+  Topic gadsby_pirate with printer "Ask Master Gadsby about the four-page Alderman's Ghost" when royalCall(pentrice) and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan) once {
+    Says "Gabriel Gadsby cuts a corner off the nearest sheet and shows you where he has misspelled Gosse's name. 'Four pages of a play,' he says. 'Taken down by a boy in the pit. Eight hundred sold, and not a penny to the author, and I am the nearest thing to a literary man this city has.' He wipes the type. 'You can break my press. People do. You can buy my copies; they're good paper. Or you can give me the right text and let me print it clean and sell it under the Wick's name, and share.' He holds up a finger. 'I should like to be paid.'".
   }
   Action smash_the_press "Take Tam's sledge to Master Gadsby's press" at print_row {
     Requires not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan).
@@ -42,6 +50,10 @@ Module pentrice "Gosse's Company" {
     On success { Decrease quantity(actor, gold) by 12. Assert printerBought(rierdan). }
     Result "Twelve crowns and Gadsby carries them out on his back, in four trips, and stacks them in the Wick's wardrobe. Jem Pudding uses the first for kindling and has to be told what they are.".
   }
+  // 3. The herring procession: the Salt-Wives want a King.
+  Topic salt_procession with salt_wives "Ask the Salt-Wives about the procession on the quay" when royalCall(pentrice) and not herringKing(party) and not herringSkipped(party) once {
+    Says "The eldest looks at you and her face is without expression. 'The Herring King,' she says. 'On the feast of the Shoal. Every year a man is dressed in nets and silver paper and carried the length of the Quay on a hurdle and thrown in the dock. It has always been a fishmonger. We would like it this year to be a player.' The second wife says, 'It's a great honour.' The third holds her tongue and is already smiling.".
+  }
   Topic herring_yes with salt_wives "I'll be your Herring King" answering salt_procession when true {
     Says "'Splendid,' says the eldest, with a warmth that is a little too prompt. 'The net is in the back.' You are dressed in silver paper. You are carried down the Quay by eight fishwives, singing, and thrown in the dock to cheers, and come up with a herring in your coat that you never discover the source of. Nothing in the city is ever so friendly as it is that afternoon.".
     On discuss { Assert herringKing(actor). Give herring_kind to actor. }
@@ -51,6 +63,10 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert herringSkipped(actor). Assert puddingFool(actor). }
   }
   Kind herring_kind "a silver herring from the Quay" is gear described "A herring cut from tin-leaf, on a ribbon. It is the Herring King's badge, and it admits you to every fishwife's kitchen on the Quay.".
+  // 4. The mummers: a street company without a licence, and the sergeant who has to arrest them.
+  Topic peverell_mummers with tallis "Ask Sergeant Peverell about the troupe he is not arresting" when royalCall(pentrice) and not mummersLicensed(rierdan) and not mummersTold(party) once {
+    Says "Sergeant Peverell looks at his boots. 'There's a troupe of five in the Gate Street,' he says. 'Doing the Siege of Thrall on a barrel. No licence. I've got to take them in by the Chamberlain's rule and I'd as soon take in my own mother.' He lowers his voice. 'They have a boy who does the horse. The sergeant before me took his father in. I haven't the heart. If a company with a patent were to take them on as a street branch, so to speak, I'd have no cause.'".
+  }
   Action license_the_mummers "Take the mummers on as the King's Players' street branch, on Gosse's name" at river_gate {
     Requires (provisional(rierdan) or titleByAccident(rierdan) or bookCorrected(actor)) and not mummersLicensed(rierdan).
     Time 2.
@@ -59,6 +75,15 @@ Module pentrice "Gosse's Company" {
     Result "Peverell ticks them in under a title that does not exist, THE KING'S PLAYERS (OUT OF DOORS), and goes pink with pleasure. The boy who does the horse is given a ribbon. He turns out to be the best horse in the city. The Chamberlain will have this in a book, soon, in the wrong column.".
     Otherwise "'Not in the Chamberlain's book,' says Peverell. 'I'd have to put your name to it. I'd have to put it to the Household.' He is as sorry as one who can be.".
   }
+  // The companions. Cyprian is impulsive and brave; he does not ask what you want him for.
+  Topic cyprian_join with cyprian "Ask Cyprian Marchant whether he would come along, in the Watch's name or not" when twinsMet(party) and not cyprianWith(party) once {
+    Says "'Come along?' says Cyprian. 'Of course. Where?' He has not asked what for. 'I'm no good in a play,' he says. 'But I can stand at a door.' He thinks. 'That's a thing in a play, isn't it? Standing at a door. I should like to be good at it.'".
+    On discuss { Assert willing(cyprian, actor). Set hire(cyprian) to 0. Assert cyprianWith(actor). }
+  }
+  // Jem Pudding wants to be taken seriously; Tam Hautboy wants his men paid.
+  Topic pudding_beat with pudding "Ask Jem why he's so quiet" when edictOn(rierdan) and not actIIIDone(rierdan) and not puddingBrave(party) and not puddingFool(party) once {
+    Says "Jem Pudding is balancing an onion on his nose and not looking at anyone. 'I'm going to be asked,' he says, 'to be the Fool in the Chorus, in the Marshal's tragedy, in the Field.' He lets the onion fall. 'I've never played a Fool at a funeral. A Fool does not belong at a funeral. He has nothing to say there that is not a joke.' He looks at you. 'What does a clown do at a funeral?'".
+  }
   Topic jem_silent with pudding "Nothing. He stands there and is sad" answering pudding_beat when true {
     Says "Jem looks at you. 'That's not a part,' he says, and then: 'Is it? Is it a part?' A great change comes over him. He gets up. He puts on his Fool's coat, and he takes the bells off it. He stands in the middle of the wardrobe for a quarter of an hour, perfectly still, and the rest of the company, who come in and out for hampers, step round him as round a monument.".
     On discuss { Assert puddingBrave(actor). }
@@ -66,6 +91,9 @@ Module pentrice "Gosse's Company" {
   Topic jem_joke with pudding "A joke. The one the dead man would have liked" answering pudding_beat when true {
     Says "Jem's face does a number of things. 'Ah,' he says. 'Yes. Well. If I knew him.' He sits down on a hamper. 'I knew the Marshal. He once stood me a pint in the Row and told me I was the only honest man in the Rotunda's pay. I'll do a joke.' He goes quiet. 'I'll find one he'd have liked,' he says. He will be ten days at it.".
     On discuss { Assert puddingFool(actor). }
+  }
+  Topic tam_beat with tam "Ask Tam why the carpenters haven't been paid" when wickGranted(rierdan) and not tamStood(party) and not tamBack(party) once {
+    Says "Tam Hautboy sets down the plane. 'Because Mauger has sixty days on the fit-out and the men have sixty days on their own,' he says. 'They'll stay for a promise. They won't stay for a rope.' His hands are steady. 'I'll tell them to go on. I'll tell them the Wick will pay on opening. I'll tell them that, if that's what you want me to say.' He looks at you. 'Or I'll stand with them. I've only ever had the one trade.'".
   }
   Topic tam_promise with tam "Tell them the Wick will pay on opening" answering tam_beat when true {
     Says "'Right,' says Tam, and puts on his coat. He goes out to the carpenters at the back door. He is gone an hour. When he comes back he has a face that says he has spent it. 'They'll stay,' he says. 'Now we'd better pay.'".
@@ -82,6 +110,10 @@ Module pentrice "Gosse's Company" {
   Milestone m_mummers "took in the street company" worth 100 when mummersLicensed(rierdan).
   // Cyprian and Oriel: the Watch and the father, in three beats each (the join, the question, and the scene on the stage).
   Relation cyprianResigned(group). Relation cyprianBoth(group). Relation orielTells(group). Relation orielStage(group). Relation orielAsked(group). Relation cyprianAsked(group).
+  Topic cyprian_watch with cyprian "Ask Cyprian what the Watch will say to a lieutenant who goes on a stage" when cyprianWith(party) and not cyprianAsked(party) once {
+    Says "Cyprian Marchant considers the pewter on his collar. 'There is a regulation,' he says. 'Against lieutenants being in a play. I wrote the regulation. I was nineteen and I thought plays were for people who could not lift anything.' He turns the collar over. 'The Marshal signed it.' He looks at his boots. 'He is a good man to have against you in an argument and a bad one to have for you in a ditch.'".
+    On discuss { Assert cyprianAsked(actor). }
+  }
   Topic cyprian_resign with cyprian "Hand in the pewter, then. A lieutenant is a small thing to be" answering cyprian_watch when true {
     Says "'Yes,' says Cyprian, with the face of someone told his tooth is out. He unpins the pewter and puts it in his purse. 'My father will be a good deal worse than my commander.' He puts the purse away, and takes it out again, and looks at the pewter, and puts it back.".
     On discuss { Assert cyprianResigned(actor). }
@@ -89,6 +121,10 @@ Module pentrice "Gosse's Company" {
   Topic cyprian_both with cyprian "Keep it. A man can be a lieutenant and a player" answering cyprian_watch when true {
     Says "'I'll be a laughing-stock,' says Cyprian, delighted. 'I'll be the only lieutenant of the Watch who can do the sword-fight in the third act with the right foot.' He has already decided; he only needed it said.".
     On discuss { Assert cyprianBoth(actor). }
+  }
+  Topic oriel_say with oriel "Ask Oriel what she means to say to her father" when travelsWith(oriel, party) and not orielAsked(party) once {
+    Says "Oriel Marchant is sitting on a hamper with the Chancellor's seal in a clay impression in her lap, turning it over. 'I thought: the Wick,' she says. 'On the stage, in front of the Household, in my own voice, in a part, so that he cannot make a scene because it will be one.' She looks up. 'Or I tell him in the Concourse, tomorrow, at his own door, and let him be furious in private. Which is the braver?'".
+    On discuss { Assert orielAsked(actor). }
   }
   Topic oriel_tell with oriel "Tell him first, tomorrow, at his door" answering oriel_say when true {
     Says "'Item,' says Oriel, counting on her fingers. 'A trick forgives nobody; a plain statement forgives itself. Item: he is a lawyer, and will respect a disclosure made before witnesses.' She stands. She puts the seal in your hand. 'Hold this, as evidence of my having surrendered it.'".

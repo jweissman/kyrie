@@ -2,36 +2,6 @@
 id: pentrice
 title: Gosse's Company
 ---
-SITUATION hm-gate-scene at hm_gate
-*A castle of the pale local stone, with a portcullis that has not been lowered in thirty years and a flag at half mast that no one has remembered to raise. A stable-boy in the arch is sitting with a book. 'The Prince,' he says, without being asked, 'is on the roof. He is always on the roof.'*
----
-SITUATION hm-hall-scene at hm_hall
-*A long hall hung with the old Margrave's banners and the new Margrave's, which are not the same colour. A dais, two chairs, one of them with the cushion still on it. A court that is trying hard not to be seen to watch the door.*
----
-SITUATION hm-rampart-scene at hm_rampart
-*A walk on the top of the south wall, wide as a cart, with a view of orchards in the dark. The wind has a voice. There is a cold place by the third merlon where the air is wrong, and a scratch on the stone at the height of a young man's elbow.*
----
-SITUATION hm-study-scene at hm_study
-*A room full of books laid open face down, fencing foils, a skull of no obvious provenance, a bust of the Prince's father with a moustache drawn on it in ink and then, plainly, scrubbed off. A window onto the orchard.*
----
-SITUATION hm-chapel-scene at hm_chapel
-*A small cold chapel with a stone floor, a stone Margrave on a stone tomb, and a stone Margravine beside him with the space for the next. A single candle. Someone is kneeling at the rail.*
----
-SITUATION hm-yard-scene at hm_yard
-*A tiltyard of trodden grass with a rack of blunted foils and a bench where three idle captains drink at ten in the morning.*
----
-SITUATION hm-road-scene at hm_road
-*Where the Orlay road leaves the Harrowmere fields: a milestone, a gibbet nobody has used, a pond with a heron.*
----
-SITUATION hm-inn-scene at hm_inn
-*A low inn with a stable and a big table, a landlady who counts the room and its secrets by the fire. The sign is a fox in a ruff.*
----
-SITUATION or-gate-scene at or_gate
-*Orlay is a wall and a gate and a fat banner of three keys. A guard in the arch stops everyone and asks them a question about their luggage, regardless of what they are carrying.*
----
-SITUATION or-hall-scene at or_hall
-*A hall like a larder: hams, cheeses, tapestries of food, and in the middle a small, sharp, kind old woman in a large chair, signing things.*
----
 PERSON tiernan: Prince Tiernan, at hm_study
 Role "the Prince of Harrowmere, twenty-one". Ancestry human. Calling bard. Level 3. Peaceable. Pronouns he.
 Manner jovial.
@@ -75,118 +45,8 @@ PERSON berengar: Margravine Aldith, at or_hall
 Role "the Margravine of Orlay". Ancestry human. Peaceable. Pronouns she. Manner compassionate.
 *Over a pile of letters, from a large chair, a small old woman looks at you. 'From Rolf,' she says, tapping the pile. 'Does he think I read these? Sit. You look as if you've been walking.'*
 ---
-// The commission: the Chancellor engages the company.
-SCENE fosbury-job with fosbury
-> [id fosbury_job] [once] Ask the Chancellor what he wants of the company
-CHANCELLOR (CONT'D). Of the Players: a play, the Margrave has asked it, and it will be good for the court's appearance. Of you: that you keep the Prince alive.
-*He closes the notebook.*
-CHANCELLOR. He goes to the south rampart at midnight to speak to what is not there. He fences the captains for money. He prays, and then does not do what he went to the chapel to do. He says he is going to prove a point. I do not know what the point is. The point is a number of people at present, and the Margrave is one of them.
-(Assert e3On(rierdan).) (Set e3Start(rierdan) to watch(clock).)
----
-// Swale is sent for: the Prince has written a speech and wants it said by a professional. He comes up from the Wend in the Chancellor's cart.
-EVENT e3_swale when e3On(rierdan) and not e3Done(rierdan) and at(party, hm_hall) and troupe(swale) and not at(swale, hm_hall) and at(swale, ?sw)
-(Retract at(swale, ?sw).) (swale to hm_hall)
----
-SITUATION e3-swale-told at hm_hall
-[when e3On(rierdan) and troupe(swale) and not e3Done(rierdan)] *Ambrose Swale has been fetched up from the Fourways in the Chancellor's cart, with his make-up box on his knee, looking as if he had been asked to criticise a ghost.*
----
-// The Prince is hard to guard. Three exploits, each with a counter, each costing him a harm if the company is absent.
-EVENT rp_x1 when e3On(rierdan) and not x1(rierdan) and (hour(clock) >= 23 or hour(clock) < 4) and watch(clock) >= e3Start(rierdan) + 12
-(Assert x1(rierdan).) (Set e3X1At(rierdan) to watch(clock).) (Retract at(tiernan, hm_study).) (tiernan to hm_rampart)
----
-EVENT rp_x1h when x1(rierdan) and not x1c(rierdan) and watch(clock) >= e3X1At(rierdan) + 6
-(Assert x1c(rierdan).) (Increase harm(rierdan) by 1.) (Retract at(tiernan, hm_rampart).) (tiernan to hm_study)
----
-EVENT rp_x2 when x1c(rierdan) and not x2(rierdan) and hour(clock) >= 9 and hour(clock) < 17 and watch(clock) >= e3X1At(rierdan) + 18 and at(tiernan, ?q)
-(Assert x2(rierdan).) (Set e3X2At(rierdan) to watch(clock).) (Retract at(tiernan, ?q).) (tiernan to hm_yard)
----
-EVENT rp_x2h when x2(rierdan) and not x2c(rierdan) and watch(clock) >= e3X2At(rierdan) + 6
-(Assert x2c(rierdan).) (Increase harm(rierdan) by 1.) (Retract at(tiernan, hm_yard).) (tiernan to hm_study)
----
-EVENT rp_x3 when x2c(rierdan) and not x3(rierdan) and hour(clock) >= 17 and hour(clock) < 22 and watch(clock) >= e3X2At(rierdan) + 12 and at(tiernan, ?q)
-(Assert x3(rierdan).) (Set e3X3At(rierdan) to watch(clock).) (Retract at(tiernan, ?q).) (tiernan to hm_chapel) (rolf to hm_chapel)
----
-EVENT rp_x3h when x3(rierdan) and not x3c(rierdan) and watch(clock) >= e3X3At(rierdan) + 6
-(Assert x3c(rierdan).) (Increase harm(rierdan) by 1.) (Retract at(tiernan, hm_chapel).) (tiernan to hm_study) (Retract at(rolf, hm_chapel).) (rolf to hm_hall)
----
-EVENT rp_rolf_home when x3c(rierdan) and at(rolf, hm_chapel)
-(Retract at(rolf, hm_chapel).) (rolf to hm_hall)
----
-EVENT rp_confess when x3(rierdan) and e3Trap(rierdan) and not x3c(rierdan)
-(Assert x3c(rierdan).) (Assert e3Confessed(rierdan).)
----
-SITUATION e3-confess-told at hm_chapel
-[when e3Confessed(rierdan)] *The Margrave does not pray. He kneels with his hands open and his mouth working, and says to the stone Margrave on the tomb, aloud, clearly: 'I cannot. Brother, I cannot.' Behind him the Prince's sword comes down by itself, an inch at a time, and the Prince sits on the floor of the chapel with his hand over his face.*
----
-SCENE tiernan-ghost with tiernan
-> [id tiernan_ghost] [once] [when e3Ghost(party) and not e3Orchard(rierdan)] Ask the Prince what the cold place said to him
-THE PRINCE. Orchard. It said, my son, the orchard.
-*He looks at the skull.*
-PRINCE. My father slept in the orchard after dinner, every day of his life. They told me it was a snake. My uncle was the first to find him.
-*He is still.*
-PRINCE. I have only a word. A word is not a proof.
-(Assert e3Orchard(rierdan).)
-// The Prince asks the company things; the answers are remembered at the road and at the match.
-> [id tiernan_ask] [once] [if tiernan is at hm_study] [when e3On(rierdan)] Ask the Prince why he talks to the rampart
-THE PRINCE. Because it answers.
-*He sits up.*
-PRINCE. Here is a thing to be honest about, because otherwise there is no fun in it. If you knew your father had been murdered, and you could not prove it, and the man who did it was kind to you at supper: what would you do?
----
-SCENE swale-prince with swale
-> [id swale_prince] [once] [if swale is at hm_hall] [when e3On(rierdan)] Ask Swale to speak the Prince's lines to him as a player would
-*Swale rolls up a sleeve. 'The Prince has written a speech,' he says, 'and asked that I show him how to say it.' He turns to the empty hall. 'To be or not to be,' he begins, and stops. 'No. He writes better than that. It is, I regret to say, better.' He looks at you, stricken. 'Do I tell him it wants cutting?'*
----
-EVENT rp_letter when x3c(rierdan) and not e3Letter(rierdan) and harm(rierdan) < 3 and watch(clock) >= e3X3At(rierdan) + 12
-(Assert e3Letter(rierdan).) (+1 rolf_letter) (tiernan to hm_hall) (spargo to hm_hall) (quillan to hm_hall)
----
-SITUATION letter-told at hm_hall
-[when e3Letter(rierdan) and not e3Done(rierdan)] *The Margrave has given the company a sealed letter for Orlay, 'a courtesy,' and sent his nephew along for his health. Sir Dunmow Spargo and Sir Cullen Quillan are to go as well, to see the Prince comfortable, with a smaller packet of their own. Nobody looks at the Chancellor, who is looking at the floor.*
----
-SITUATION read-letter
-> [id read_letter] [if you hold rolf_letter] [when e3Letter(rierdan) and not e3ReadTried(rierdan)] Warm the seal over a candle and read the Margrave's letter
-*The wax lifts in one piece, the way it does when the man who sealed it did not expect it to be lifted. The letter is a courteous page of the Margrave's best phrases, and in the middle of it, between a remark on the weather and one on the price of wool, it asks that its bearers be killed. It does so in the voice of a man ordering a fish.*
-(check trapwork fair) (time 3) (Assert e3Read(rierdan).) (Assert e3ReadTried(rierdan).) (learn letter_read)
-OTHERWISE:
-*The wax cracks across the signet. You hold it over the candle until it runs, and press it shut with the flat of a knife, and the Margrave's seal now has a seam in it that a child could see. You did not learn what it said, and the cook who lent the candle is owed three crowns for forgetting that he did.*
-(Assert e3Cracked(rierdan).) (Assert e3ReadTried(rierdan).) (Decrease quantity(actor, gold) by 3 or to nothing.)
----
-SITUATION tell-prince-letter with tiernan
-> [id tell_prince_letter] [when e3Read(rierdan) and not e3PrinceKnows(rierdan)] Tell the Prince what his uncle's letter says, and what you might do with it
-*He reads it over your arm. 'Ask for them,' he says, evenly. 'Dunmow and Cullen. If it must be somebody's name, let it be somebody I know.' He gives a short laugh. 'Do not tell me it is not what you meant.'*
-(time 0) (Assert e3PrinceKnows(rierdan).)
----
-SCENE ysenne-letter with ysenne
-> [id ysenne_letter] [once] [when e3Letter(rierdan) and not e3Done(rierdan)] Ask Ysenne Fosbury what her father has been copying
-*Ysenne looks at the altar rail and not at you.*
-YSENNE. He copies the Margrave's letters. He copied one for Orlay on Thursday and did not sleep. He kept saying it was a courtesy, and that a courtesy is whatever the man who sealed it says it is.
-*She twists a thread from her sleeve.*
-YSENNE. Do not let anyone carry it who cannot read.
-(Assert e3Warned(rierdan).)
----
-SITUATION burn-letter
-> [id burn_letter] [when (at(actor, hm_inn) or at(actor, hm_hall)) and e3Letter(rierdan) and (e3Read(rierdan) or e3Warned(rierdan)) and not e3Burned(rierdan) and not e3Forged(rierdan)] Burn the Margrave's letter in the nearest hearth
-*It goes up in a small bright flower. The Prince, who is watching, applauds.*
-PRINCE (CONT'D). Beautifully done. A little late, but the form was perfect.
-(time 2) (Assert e3Burned(rierdan).) (-1 rolf_letter)
-> [id seal_letter_away] [if you hold rolf_letter] [when e3Letter(rierdan) and not e3Kept(rierdan) and not e3Mixed(rierdan)] Wrap the letter in oilskin and keep it on your own person
-*You wrap it in oilskin and tie it about your waist under your coat. Pudding, who has been carrying every other parcel for a week, looks briefly relieved and then cross.*
-(time 1) (Assert e3Kept(rierdan).)
----
-EVENT rp_mix when e3Letter(rierdan) and at(party, hm_inn) and not e3MixRolled(rierdan) and not e3Mixed(rierdan) and not e3Kept(rierdan) and not e3Burned(rierdan) and not e3Forged(rierdan) and hour(clock) >= 5 and hour(clock) < 9 and dice(clock) <= 10
-(Assert e3MixRolled(rierdan).) (Assert e3Mixed(rierdan).) (Spend rolf_letter from party.)
----
-EVENT rp_mix_safe when e3Letter(rierdan) and at(party, hm_inn) and not e3MixRolled(rierdan) and not e3Mixed(rierdan) and hour(clock) >= 5 and hour(clock) < 9 and dice(clock) > 10
-(Assert e3MixRolled(rierdan).)
----
-SITUATION e3-mix-told at hm_inn
-[id e3_mix_told] [when e3Mixed(rierdan) and not e3Done(rierdan)] *In the grey of the morning Jem Pudding picks up every parcel in the room, humming, and puts them in the Orlay basket. The Margrave's letter is among them. So is Hepzibah's laundry list. And a love-poem of Kit's, the one he did not mean anyone to read. By the time anyone counts, the basket is on a carrier's cart and the cart is on the road.*
-[id e3_mix_safe_told] [when e3MixRolled(rierdan) and not e3Mixed(rierdan) and not e3Done(rierdan)] *In the grey of the morning Jem Pudding goes round the room with the Orlay basket, humming, and gathers every parcel but the one you are sitting on.*
----
 EVENT rp_to_orlay once when e3Letter(rierdan) and at(party, or_gate)
 (tiernan to or_gate) (spargo to or_gate) (quillan to or_gate)
----
-SITUATION e3-dismissed-told at hm_hall
-[when e3Dismissed(rierdan)] *The hall is cold and the Prince is not in it. The Chancellor will not meet your eye as he counts out the fee.*
 ---
 EVENT rp_orlay_cracked when e3Delivered(rierdan) and not e3Forged(rierdan) and not e3Done(rierdan)
 (Assert e3Done(rierdan).) (If e3Cracked(rierdan) { Assert e3Escape(rierdan). Assert e3CrackedSaved(rierdan). Assert e3Held(rierdan). Assert at(tiernan, or_hall). }) (If not e3Cracked(rierdan), Assert e3Bellerophon(rierdan).)
@@ -197,19 +57,6 @@ EVENT rp_orlay_forged when e3Delivered(rierdan) and e3Forged(rierdan) and not e3
 EVENT rp_orlay_blown when e3Delivered(rierdan) and e3ForgeBlown(rierdan) and not e3Done(rierdan)
 (Assert e3Bellerophon(rierdan).) (Assert e3Done(rierdan).)
 ---
-SITUATION e3-held-told at or_hall
-[id e3_held_told] [when e3Held(rierdan)] *The Prince is staying. The Margravine has not made it a threat: he will be her guest until the Margrave his uncle has sent to ask for him, and nobody expects the Margrave to ask. The company is free to go. The Prince walks you to the gate and stands in it for a little.*
-[id e3_cracked_told] [when e3CrackedSaved(rierdan)] *The Margravine turns the sheet over and sees the seam in the seal. She turns it in the light. 'This has been opened,' she says, 'and closed by somebody who does not do it for a living.' She does not ask what it said. 'I should not like to have to act on a letter I cannot swear to. Go out by the kitchen. Run.'*
-[id e3_forged_told] [when e3Seized(rierdan)] *The Margravine reads it, and looks at the two young men in the doorway, who are smiling at her, and says: 'Seize them.' She looks at you. 'The Margrave my neighbour has never been so definite.'*
-[id e3_blown_told] [when e3ForgeBlown(rierdan)] *The Margravine folds the letter in four, and then in eight. 'That is a clever hand,' she says, 'but I have had thirty years of his R. I do not like to be written to by a boy.' She makes a small sign, and the guards close the door.*
-[id e3_genuine_told] [when e3Bellerophon(rierdan) and not e3ForgeBlown(rierdan)] *The Margravine reads it twice, with her lips moving. Her face does not alter. 'My neighbour is clear,' she says. 'I don't like it. I'd like it less if I disobeyed him.' She makes a small sign, and the guards close the door.*
----
-SITUATION e3-confessed-told at hm_hall
-[when e3Confessed(rierdan) and e3Letter(rierdan) and not e3Done(rierdan)] *The Margrave has not met anyone's eye since the chapel. The letter was written that night, in a steady hand, by a man who has been shown himself and would rather not have been; it is the courteous page, and the seal is green.*
----
-SITUATION or-larder-scene at or_larder
-*A cold stone room hung with hams and strings of onions, one window the width of a hand, and a bench. The door is oak and has a bar on the outside. Someone has left a loaf and a note.*
----
 EVENT rp_bell_lock when e3Bellerophon(rierdan) and not e3Locked(rierdan)
 (Assert e3Locked(rierdan).) (Set e3LockedAt(rierdan) to watch(clock).) (party to or_larder)
 ---
@@ -218,11 +65,6 @@ EVENT rp_unlock_trust when e3Locked(rierdan) and not e3Unlocked(rierdan) and tie
 ---
 EVENT rp_unlock_cook when e3Locked(rierdan) and not e3Unlocked(rierdan) and watch(clock) >= e3LockedAt(rierdan) + 1008
 (Assert e3Unlocked(rierdan).)
----
-SITUATION e3-picked-told at or_larder
-[id e3_picked_told] [when e3Picked(rierdan)] *The bar lies on the flags where you left it. Nobody has come to put it back.*
-[id e3_bell_trust] [if tiernanTrust] [when e3Bellerophon(rierdan) and e3Unlocked(rierdan) and not e3Picked(rierdan)] *On the third night the Prince knocks from the passage. 'I have told her I am my uncle's heir,' he says through the door, 'and that I will go home and be what she likes, if she lets the Players go. She is considering it.' His voice is level.*
-[id e3_bell_cook] [unless tiernanTrust] [when e3Bellerophon(rierdan) and e3Unlocked(rierdan) and not e3Picked(rierdan)] *On the seventh night the Orlay cook lets you out by the coal door, because, he says, she makes a thing of it every time, and keeps his eyes on the pot.*
 ---
 EVENT rp_grave when x3c(rierdan) and not e3Letter(rierdan) and not e3Grave(rierdan) and harm(rierdan) >= 3 and watch(clock) >= e3X3At(rierdan) + 12
 (Assert e3Grave(rierdan).) (Assert e3Done(rierdan).)

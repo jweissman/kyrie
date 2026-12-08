@@ -35,6 +35,8 @@ Module pentrice "Gosse's Company" {
   // that is for. Said before the son, it is a gift to the living; and a man who has been given that will not be bribed.
   Place gosse_limbo "nowhere" is room within pentrice at 9, 9.
   Entity gosse_limbo_fact: fact "the nowhere of Pentrice".
+  Rule tunstall_polishes when hour(clock) == 6 and tday(pentrice) >= 1 and tday(pentrice) <= 4 and at(tunstall, office_hall) and not pensionTaken(gosse) { Retract at(tunstall, office_hall). Assert at(tunstall, nave). }
+  Rule tunstall_polished when hour(clock) >= 7 and at(tunstall, nave) { Retract at(tunstall, nave). Assert at(tunstall, westgate). }
   Observe tunstall_at_plate near tunstall when at(tunstall, nave) and not knows(party, plate_seen_son) "A narrow grey man in a narrow grey coat is on one knee at the west door with a rag, working at a small brass plate in short strokes, as one rubs a child's cheek. He does not look up. He has not hurried, you think, in forty years.".
   Discovery plate_seen_son "At six in the morning, before the Office opens, Abel Tunstall kneels at the lamplighter's plate in the minster and polishes it with a rag, as he has every week since he was nine.".
   Relation requiemAlone(group). Relation requiemAloud(group). Relation tunstallMourned(place).

@@ -3,6 +3,7 @@ import { MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneNames, 
   type Vocabulary } from 'kyr-lang';
 import { KyrDeclarations as K } from '../../scripts/scene-raise/kyr-declarations';
 import { RaisedPages } from '../../scripts/scene-raise/raised-pages';
+import { SceneRaise } from '../../scripts/scene-raise';
 
 // Shapes of Kyr the raise to scene scripts (scripts/scene-raise.ts, OR-7825) had written so that its own lowering
 // refused them, or that the script's binder could not bind. Each is a fragment raised by RaisedPages and lowered again
@@ -114,5 +115,25 @@ describe('a script names the member a person of its module makes', () => {
   it('as member_<id>_person, where the module declares that person', () => {
     expect(unbound('member_saro_person')).toEqual([]);
     expect(unbound('member_sarro_person')).toEqual(['member_sarro_person']);
+  });
+});
+describe('a raise keeps each kind in the order it was written (OR-8052)', () => {
+  // Three topics and two rules; the second topic and the second rule are kept Kyr (an Otherwise, a teaching), which the
+  // module reads before its script.
+  const module = ['Module m "M" {', '  Person ann "Ann" at yard { Role "a woman". }',
+    '  Topic first with ann "Ask Ann first" when true { Says "One.". }',
+    '  Topic second with ann "Ask Ann second" when true { Resolve check(actor, insight, dc_fair). Says "Two.". '
+      + 'Otherwise "No.". }',
+    '  Topic third with ann "Ask Ann third" when true { Says "Three.". }',
+    '  Rule early when true once says "Early." { }', '  Rule late when true once says "Late." teaches x { }', '}'].join('\n');
+  const order = (kyr: string, kind: string) => [...kyr.matchAll(new RegExp(`^\\s*${kind} (\\w+)`, 'gm'))].map(m => m[1]);
+  it('keeps as Kyr what would otherwise come before one of its kind kept as Kyr', () => {
+    const { scene, kyr } = SceneRaise.script(module, SceneNames.of([]), SceneRaise.counted());
+    expect(order(kyr, 'Topic')).toEqual(['first', 'second']);
+    expect(order(kyr, 'Rule')).toEqual(['early', 'late']);
+    expect(scene).toContain('[id third]');
+    const joined = `${kyr}\n${lowered(scene.replace(/^---\n(?:.*\n)*?---\n/, ''))}`;
+    expect(order(joined, 'Topic')).toEqual(['first', 'second', 'third']);
+    expect(order(joined, 'Rule')).toEqual(['early', 'late']);
   });
 });

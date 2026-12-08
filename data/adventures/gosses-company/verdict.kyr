@@ -4,6 +4,13 @@ Module pentrice "Gosse's Company" {
   // Master who wrote the play has torn them up, if she bowed; otherwise the Owl may pay them, or Corin Fallow, who owes
   // the company a tower, or whoever pays them at the Office; or Gosse goes to the Clink of the Soke.
   Relation finesPaid(place). Relation gosseClink(group).
+  Action pay_fines(actor: group, site: place) "Pay the company's fines to the Office, {fines(pentrice)} coin" {
+    Speaker tunstall. Time 2 minutes.
+    Requires able(actor) and company(actor) and at(actor, site) and at(tunstall, site) and playEnded(pentrice) and fines(pentrice) > 0 and not finesPaid(pentrice)
+      and not verdictRead(pentrice) and quantity(actor, gold) >= fines(pentrice).
+    On success { Decrease quantity(actor, gold) by fines(pentrice). Increase quantity(tunstall, gold) by fines(pentrice). Assert finesPaid(pentrice). }
+    Result "Tunstall counts it twice and writes a receipt in his small grey hand, and blots it, and gives it to you. 'Paid,' he says. He hesitates, and then says, not as a clerk: 'It was worth every line.'".
+  }
   Relation owlPaid(place). Relation fallowPaid(place).
   // ── The verdict ─────────────────────────────────────────────────────────────────────────────────────────────────
   // At ten on the morning after the last night the Bench reads its verdict from the stage of the Wheel, and the crier
@@ -41,6 +48,10 @@ Module pentrice "Gosse's Company" {
   Discovery share_known "Hepzibah paid you your share of the house.".
   // Gosse's crown, to whoever stood on the stage as one of the company.
   Relation crownOffered(group). Relation licenceOffered(group).
+  Topic gosse_crown with gosse "Ask Gosse what he means to do with his crown" when verdictRead(pentrice) and (plays(party, part_tapwell) or plays(party, part_ghost)) and not crownOffered(gosse) once {
+    Says "Gosse takes the crown of paste off his own head, the gilt tin and the glass, and holds it a moment, and then writes something in the band with Hepzibah's pencil. 'Forty-one years,' he says. 'It goes to whoever stood on the boards with us when it mattered.' He holds it out to you. 'Look inside.'".
+    On discuss { Assert crownOffered(gosse). }
+  }
   Action take_crown(actor: group, recipient: member, site: place) "Take Gosse's crown of paste" {
     Speaker gosse. Time 1 minute.
     Requires able(actor) and company(actor) and at(actor, site) and at(gosse, site) and crownOffered(gosse) and memberOf(recipient, actor) and awake(recipient)
@@ -54,6 +65,10 @@ Module pentrice "Gosse's Company" {
     described "A sheet of the Office's heavy white paper with the padlocked mouth showing through it, sealed in grey wax: LICENSED, WHATEVER THE BEARER SAYS, ON ANY STAGE, IN ANY CITY. C. ORDE, MASTER OF PLAIN SPEECH. It is, strictly, worthless outside Pentrice. It does not feel worthless.".
   Item licence "the Master's licence" is master_licence at wheel hidden until licence_given.
   Discovery licence_given "Clemency Orde has written you a licence for whatever you say, on any stage.".
+  Topic clem_licence with clemency "Ask the Master what she will do now" when verdictRead(pentrice) and clemBowed(clemency) and not licenceOffered(clemency) once {
+    Says "'Write,' says the Master. 'At night. As before. Only now with the door open.' She takes a sheet of the Office's paper and writes four lines on it, and seals it, and holds it out. 'A licence,' she says, 'for whatever you say, on any stage, in any city. It is worthless outside Pentrice and you must never tell anyone that.' She almost smiles. 'What is said is done. Go and say something.'".
+    On discuss { Assert licenceOffered(clemency). }
+  }
   Action take_licence(actor: group, recipient: member, site: place) "Take the Master's licence" {
     Speaker clemency. Time 1 minute.
     Requires able(actor) and company(actor) and at(actor, site) and at(clemency, site) and licenceOffered(clemency) and memberOf(recipient, actor) and awake(recipient)
