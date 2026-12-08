@@ -1,0 +1,244 @@
+> look
+> press A woman
+> look
+> hold CATFOLK
+> press The Fox
+> press Be born under these stars
+> press Be born under these stars
+> press Be born to this
+> press Be born to this
+> press #10
+> press Take up this calling
+> press Take up this calling
+> press Keen-eyed
+> press Take this to heart
+> press Take this to heart
+> press #5
+> press #6
+> press #7
+> press Set the cards aside
+> press Set the cards aside
+> hold Set the cards aside
+> press Sable
+> press Be called this
+> press Be called this
+> hold Set out into Iscoed
+> press light a candle
+> press Something else
+> press your bread and cheese
+> press Collect
+> press The lenses
+> press Search: look closely
+> press Search here
+> press To the old gallery
+> press Talk to Dai
+> press Tell Dai
+> press Ask Dai Probert to go on
+> press join the company
+> press Take your leave
+> press Something else
+> press Yourself
+> press More of yourself
+> press Search here
+> press Your character
+> press #1
+> press To the old drift
+> press Something else
+> press Back
+> press Hold your light to the seam
+> press Abilities
+> press Dirty Trick
+> press Fist
+> press Attack with the dagger
+> press Fist
+> press Attack with the dagger
+> press Fist
+> press Attack with the dagger
+> press Go on
+> press Collect an old miner
+> press The lenses
+> press #5
+> press Search here
+> press Lift the fallen prop
+> press Up to the old drift
+> press Something else
+> press To Holgar
+> press Ask Holgar why
+> press Ask why the pans
+> press Ask Holgar to go on
+> press Ask Holgar to go on
+> press Ask Holgar to go on
+> press Ask for news
+> press Ask Holgar to go on
+> press Ask what the matter
+> press Ask about the old kingdom
+> press Ask what is buried
+> press Ask what the old workings
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Take your leave
+> press To the boiling-house
+> press Something else
+> press Back
+> press To the landing
+> look
+> press Read the notice
+> press Pick the corn-store padlock
+> press Godith Tolley
+> press Ask the raker
+> press Take your leave
+> press The Guldríce agent
+> press Ask about the king-barrow
+> press Ask the Guldríce agent to go on
+> press Ask for something to go down with
+> press Take your leave
+> press Something else
+> press Talk to the woman in black
+> press Ask what she is waiting
+> press Ask the woman in black to go on
+> press Take your leave
+> press Something else
+> press Talk to Ffion Wyn
+> press Ask Ffion about her pans
+> press Ask Ffion Wyn to go on
+> press Take your leave
+> press Something else
+> press Talk to Reeve
+> press Ask the reeve
+> press to go on
+> press to go on
+> press Take your leave
+> press Something else
+> press Talk to Gwil
+> press Ask what his boats
+> press Buy one of Gwil
+> press Take your leave
+> press Look up at the hill
+> press Read the dues-receipt
+> press Scatter some crumbs
+> press Hold out the last crumbs
+> press Stop for the old woman
+> press Tell her it is a river
+> press Help Hesper
+> press Cut new leather
+> press Put the pump back
+> press Owain
+> press Ask how many head
+> press Ask about Bran
+> press Say you will find the four
+> press Ask about Bran
+> press Take your leave
+> press Your character
+> press #1
+> press Into the Stone Horn
+> press Something else
+> press Something else
+> press Other ways from here
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> press Into the old stones
+> press Something else
+> press To the old tree
+> press Something else
+> press Yourself
+> press Something else
+> press Yourself
+> press More of yourself
+> press Back
+> press Back
+> look
+> press Other ways
+> press To the hill-path
+> press Something else
+> press To the judgement hall
+> press Back
+> press To the judgement hall
+> press Make out the writing
+> press Something else
+> press To the dome
+> press Set the old orrery
+> shot
+> press Stand your ground
+> press Abilities
+> press Smoke Screen
+> press Attack with the dagger
+> press #4
+> press Abilities
+> press More abilities
+> press Backstab
+> press Back
+> press Flee
+> key Escape
+> press Flee
+> press Flee
+> press Go on
+> press Begin again
+> press Set out now
+> press Feel along the wall
+> press Feel along the wall
+> press light a torch
+> press Your character
+> press #1
+> press To the old drift
+> press Hold your light
+> press Something else
+> press Back
+> press Attack an old boar
+> press Let Edith fight
+> key T
+> key T
+> key T
+> look
+> key T
+> key T
+> key T
+> key T
+> look
+> press Go on
+> press Heave the fallen prop
+> press Heave the fallen prop
+> hold Heave the fallen prop
+> shot
+> press Something else
+> press Back
+> press To the old gallery
+> press Talk to Dai
+> press Tell Dai
+> press join the company
+> press Take your leave
+> press To the old drift
+> press Lift the fallen prop
+> press Up to the old drift
+> press To the landing
+> press To the customs-house
+> press Look closely at the ink
+> press Ask Bran what happened
+> press Ask Bran what happened
+> press Take your leave
+> press Something else
+> press Back
+> press To the taproom
+> press Take the fiddle
+> press Tune the fiddle
+> press Try a tune
+> press Carlin
+> press Ask whether she would
+> press Ask Carlin to go on
+> press Ask Carlin to join
+> press Take your leave
+> press Ask Owain how many
+> press Out to the landing
+> press Ask Owain how many
+> press Ask how many head
+> press Say you will find the four
+> press Take your leave
+> press To the drove pens
+> press Water the drove
+> press To the Black Rhyne
+> press Search here
+> press To the customs-house
+> press Tell Mardle

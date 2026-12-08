@@ -371,3 +371,12 @@ Feature: Openings
       (asks/2026-12-08-play-notes.md)
     Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-openings.md); its direction-level choices are the owner's
     When: M22-beta, Game
+
+  @OR-8054 @P3 @requirement
+  Scenario: A way past the adit's badger that is not a fight
+    Wanted: A way past the adit's badger that is not a fight: bread from the bait-bag thrown to it, or backing
+      off and waiting until it goes to its sett. The opening's `clear` already reads `routed` and `yielded`
+      (opening.kyr:100), so a non-violent route should end in one of them. Feature file: openings | the wanderer
+      cold round, 8 December (cold/results/2026-12-08-wanderer-1)
+    Status: open (8 Dec)
+    When: M22-beta, Game
