@@ -68,7 +68,7 @@
    short (CL-34). */
 .lens > .focus-said > .seen { margin: 0 0 10px; font: 400 15px/1.45 var(--do); color: var(--ivory, inherit);
   white-space: normal; overflow: visible; }
-.unfolded-group > .focus-said { margin: 6px 0 10px; font: 400 15px/1.45 var(--do); color: var(--ivory, inherit);
+ol.led > li.focus-said, .unfolded-group > .focus-said { margin: 6px 0 10px; font: 400 15px/1.45 var(--do); color: var(--ivory, inherit);
   white-space: normal; overflow: visible; }
 .led + .glance-keys, .led + .need + .glance-keys { margin-top: 10px; }
 .glance-keys > button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;

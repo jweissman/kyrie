@@ -212,9 +212,11 @@ export class GlanceStage {
   // kind under the plain heading the engine gives it (PlaceAsked.groups: the ways from here, who is here, what is at
   // hand, yourself), and its controls (Back).
   static Paged({ app, draw, rows, controls }: { app: ReaderApp; draw: Draw; rows: Choice[]; controls: Choice[] }) {
-    const open = SecondLook.use(app), groups = app.state.frame?.question?.place?.groups ?? [];
+    const open = SecondLook.use(app), place = app.state.frame?.question?.place, groups = place?.groups ?? [];
+    // An opener's focus asked in place of the four (OR-1301): what it reads out whole, above its rows.
     return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now"
       {...SecondLook.considering(app)}>
+      {place?.says && <li className="focus-said" data-question="says"><Told.Said text={place.says} /></li>}
       {rows.map((r, i) => [...groups.filter(g => g.at === i).map(g =>
         <li key={`heading:${g.label}`} className="asked-heading" data-question="heading" aria-hidden="true">{g.label}</li>),
       <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />])}

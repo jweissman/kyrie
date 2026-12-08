@@ -399,7 +399,9 @@ export class Terminal {
   }
   // One act, its fight the player's; false if the player left the game in a fight.
   private static async act(session: PlaySession, choice: Listed, turn: Turn, input: Asking): Promise<boolean> {
-    // An opener taken opens: its rows listed, no time; anything done lets it go.
+    // An opener taken opens: its rows listed, no time; anything done lets it go. One with a focus is asked in place of
+    // the four (OR-1301): the engine's question, as the page and the runner ask it.
+    if (choice.opens && choice.says) { return this.act(session, { ...choice, id: `focus:ask:${choice.id}`, opens: undefined }, turn, input); }
     turn.opened = choice.opens ? choice : undefined;
     if (choice.opens) { return true; }
     // A command of the focus (a page of the talk, its wares, turning to someone): the session's own, no time.

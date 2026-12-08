@@ -20,7 +20,9 @@ import type { Told as Opened } from '../presentation/prologue';
 // opened (at the place): what a new game's opening told, gone on from into the first place (its beats), which the place
 // does not tell again (SceneTold, OR-2413); kept across its pages, let go by anything done. The first goal is never the
 // opening's (OR-5140), so the place says it.
-export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening }
+// asking (at the place): an opener with a focus asked in place of the four (OR-1301: the speaking door's riddle, its
+// words the rows), by its row's id; set by focus:ask:<id>, let go by anything done or focus:place.
+export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening; asking?: string }
   | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string }
   | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
 export interface Opening { beats: string[] }
@@ -39,7 +41,7 @@ export interface Conversation {
 // that a replay reaches the same focus (as follow: is).
 export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
   | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string }
-  | { kind: 'opening'; page: number };
+  | { kind: 'opening'; page: number } | { kind: 'ask'; id: string };
 
 export class Focusing {
   static readonly place: Focus = { kind: 'place' };
@@ -65,6 +67,7 @@ export class Focusing {
     if (kind === 'trade' && (arg === 'on' || arg === 'off')) { return { kind: 'trade', open: arg === 'on' }; }
     if (kind === 'arm' && arg && !this.is(arg)) { return { kind: 'arm', command: arg }; }
     if (kind === 'opening' && /^\d+$/.test(arg ?? '')) { return { kind: 'opening', page: Number(arg) }; }
+    if (kind === 'ask' && arg) { return { kind: 'ask', id: arg }; }
     return undefined;
   }
   // The first place, gone on to from the opening: what it told.
@@ -149,12 +152,17 @@ export class Focusing {
       return { focus: { kind: 'talk', with: c.with, page: 0, trading: false }, conversation: { with: c.with, since: now,
         at: now, lines: [], asked: [], turned: at.turned, untold: { opening: true, exchange: false } } };
     }
+    // At the place, an opener with a focus asked in place of the four (OR-1301): the riddle's words its rows.
+    if (focus.kind === 'place' && c.kind === 'ask') {
+      return { focus: { kind: 'place', asking: c.id, ...focus.opened ? { opened: focus.opened } : {} } };
+    }
     // At the place, its next page of rows (the place's question: OR-1490); the first is its own (no page said).
     // What is owed of what was said is still to be asked for on any page (SpeechOwed).
     if (focus.kind === 'place' && c.kind === 'page') {
       return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {},
         ...focus.opened ? { opened: focus.opened } : {} } };
     }
+    if (c.kind === 'ask') { throw new Error('A focus is asked only at the place'); }
     if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }
     return { focus: c.kind === 'page' ? { ...focus, page: c.page } : { ...focus, trading: c.open, page: 0 },
       ...at.conversation ? { conversation: at.conversation } : {} };

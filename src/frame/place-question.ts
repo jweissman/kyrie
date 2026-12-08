@@ -32,6 +32,8 @@ export interface PlaceAsked {
   controls: Choice[]; depths?: Record<string, Depth>; others?: Elsewhere[];
   // On the page after the four, the headings of its kinds (the ways from here, who is here, what is at hand, yourself).
   groups?: Group[];
+  // An opener's focus asked in place of the four, said above its rows (the speaking door's riddle: OR-1301).
+  says?: string;
 }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
 export interface Elsewhere { id: string; label: string; command: string }
@@ -51,6 +53,22 @@ export class PlaceQuestion {
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
     command: 'view:company' };
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
+  // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
+  // the rows, Back to the four; none where the opener is no longer here (answered, the door open), and the four come
+  // back.
+  static asking(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, id: string):
+    PlaceAsked | undefined {
+    const menu = frame.menu;
+    if (!menu || frame.combat) { return undefined; }
+    const scene = menu.scene;
+    const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
+    const opener = Attending.all(tops).find(c => c.id === id && c.focus && c.children?.length);
+    if (!opener) { return undefined; }
+    const rows = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
+    const back: Choice = { id: this.back, label: 'Back', tone: 'way', command: 'focus:place' };
+    return this.greyed(frame, { rows, promoted: 0, page: { at: 1, of: 2, top: 2 }, says: opener.focus!,
+      marks: { ...this.marks(menu, rows), [this.back]: [] }, controls: [back] });
+  }
   static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0, owed?: Owed):
     PlaceAsked | undefined {
     // The row that asks for the rest stands among the four, not beside them (the owner, 1 December: "five menu

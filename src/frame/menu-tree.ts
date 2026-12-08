@@ -117,7 +117,8 @@ export class MenuTree {
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
-    const place = menu && PlaceQuestion.of({ ...frame, menu }, asked.focus.page ?? 0, asked.focus.owed);
+    const place = menu && (asked.focus.asking && PlaceQuestion.asking({ ...frame, menu }, asked.focus.asking)
+      || PlaceQuestion.of({ ...frame, menu }, asked.focus.page ?? 0, asked.focus.owed));
     // What the scene tells, in order (OR-2413: SceneTold), for every client alike.
     const told = menu && !frame.combat
       ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
@@ -153,16 +154,19 @@ export class MenuTree {
   // conversation), so its rows are that page's, never under its row here; any other row's rows (a way's obstacle, a
   // fold of the company's acts) stand flat beside it, the fold itself gone; and no row carries rows.
   static readonly paged = /#(look|talk)$/;
-  // A riddle's focus (the speaking door's words under the question it reads out whole) stays as it is until it is asked
-  // in place of the four, as a fight's target is to be (OR-1301, with OR-1296).
+  // A riddle's focus (the speaking door's words under the question it reads out whole) is asked in place of the four
+  // (OR-1301): its row asks it (focus:ask:<id>, the session's own, no time), and its words are the rows of that
+  // question (PlaceQuestion.asking), never unfolded under it here.
   static flattened(choices: Choice[], tops: Choice[]): Choice[] {
     const under = this.under(tops), focused = new Set(Attending.all(tops).filter(c => c.focus).map(c => c.id));
-    return choices.filter(c => MenuTree.focused(c.id, under, focused) || (!MenuTree.inPage(c.id, under)
-      && !(c.children?.length && !c.command && !MenuTree.paged.test(c.id))))
-      .map(c => (MenuTree.focused(c.id, under, focused) ? c : MenuTree.leaf(c)));
+    return choices.filter(c => focused.has(c.id) || (!MenuTree.within(c.id, under, focused)
+      && !MenuTree.inPage(c.id, under) && !(c.children?.length && !c.command && !MenuTree.paged.test(c.id))))
+      .map(c => (focused.has(c.id) ? MenuTree.asking(c) : MenuTree.leaf(c)));
   }
-  private static focused(id: string, under: Record<string, string>, focused: Set<string>): boolean {
-    for (let u: string | undefined = id; u; u = under[u]) { if (focused.has(u)) { return true; } }
+  // The row that asks an opener's focus in place of the four.
+  static asking(c: Choice): Choice { return { ...MenuTree.leaf(c), command: `focus:ask:${c.id}` }; }
+  private static within(id: string, under: Record<string, string>, focused: Set<string>): boolean {
+    for (let u = under[id]; u; u = under[u]) { if (focused.has(u)) { return true; } }
     return false;
   }
   // Whether a row is inside a thing's or a person's page, under its opener.
