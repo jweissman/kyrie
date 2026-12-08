@@ -39,7 +39,7 @@ describe('a place in the company\'s own hex, chosen on the map', () => {
     expect(t.where()).toBe('t__circus');
     expect(t.screen.map.filter(p => p.visited).map(p => p.id).filter(id => !inHythe(t, id))).toEqual([]);
   });
-  // Across the country is how a hex of open country with no known way is gone to (see MapView.across): never for one in
+  // Across the country is how a hex of open country with no known way is gone to (see MapWays.across): never for one in
   // the company's own hex. A land of three stretches of fen, Hythe in the middle one, drawn by hand.
   it('with no way known to it, is not set out for across the country', async () => {
     const t = await start(`

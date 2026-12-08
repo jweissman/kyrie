@@ -5,14 +5,12 @@ import { Followed } from './followed';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { Knowing, RegionChart, Screen } from '../../src/presentation/screen-types';
-import type { Choice } from '../../src/presentation/choice-list';
 import type { ReaderApp } from './reader-app';
 import { HexLand } from './hex-land';
 import { BoardField } from './board-field';
 import type { Courses, Dress } from './board/board-types';
 import { PlaceFacets } from '../../src/presentation/place-facets';
 import { Fold } from '../../src/presentation/fold';
-import { MenuModel } from '../../src/frame/menu-model';
 import { Notices } from './notices';
 import { Typography } from '../../src/presentation/typography';
 import { FictionalTime } from '../../src/campaign/fictional-time';
@@ -20,6 +18,7 @@ import { Marks } from '../../src/presentation/marks';
 import { Words } from '../../src/presentation/words';
 import { RouteCard } from './route-card';
 import { MapRows, type MapRow } from '../../src/presentation/map-rows';
+import { MapWays, type MapWay } from '../../src/presentation/map-ways';
 import type { Glance } from '../../src/presentation/glance-types';
 
 // The map (Mission 18, the owner's correction): the whole screen, the country as an illustrated hex crawl, with as
@@ -217,120 +216,26 @@ export class MapView {
     return <RouteCard.View app={app} screen={screen} chosen={chosen} {...clear ? { clear } : {}} over={over}
       {...view ? { view } : {}} />;
   }
-  // A hex or a place chosen: what it is called, the way the page plans there, whether you are there already, and how
-  // to set out for it, if there is any way to.
-  // Where the engine sets out for the place chosen from the map (MapRows: its journey, or its way into the next
-  // stretch), the card plays that row and no plan of its own: the card had planned from the screen's own lists, which
-  // do not hold every place the map's rows set out for, and set out for the hex such a place stands in (leaving
-  // Porthalen for the way into Tolleth, the card's Travel to went to the open fields east of Reedbridge:
-  // test/page-walk-browser, OR-840). The page's plans are only for what the engine's rows do not reach (a hex itself,
-  // across the country).
-  static way(screen: Screen, chosen: string, glance?: Glance) {
-    const region = screen.region!, land = region.land!;
-    const cell = /^hex:(\d+)$/.exec(chosen)?.[1], id = cell !== undefined ? MapView.on(land, Number(cell)) : chosen;
-    const area = region.within[id] ?? id, row = glance && MapView.row(glance, screen, id);
-    const name = cell !== undefined ? MapView.ground(land, Number(cell), region)
-      : region.areas.find(a => a.id === chosen)?.name ?? land.marks.find(m => m.id === chosen)?.name ?? row?.name ?? chosen;
-    // The place itself before what it lies in: a keep in a fen is set out for, not the fen.
-    const plans = [...screen.destinations ?? [], ...screen.roads ?? [], ...screen.around ?? [], ...screen.mapped ?? []];
-    const d = plans.find(x => x.id === id) ?? plans.find(x => x.id === area);
-    const mark = land.marks.find(m => m.id === chosen), within = region.areas.find(a => a.here)?.id === area;
-    // A place the company is inside is where it is, never set out for (round 8, N).
-    const inside = screen.path.some(p => p.id === id);
-    const here = inside || (cell !== undefined ? land.here === Number(cell) || (!land.tracts && within) : mark ? mark.here : within);
-    // A place the page plans no way to is not set out for (a journey that knows no way leaves nothing to go on with),
-    // unless its hex is country the company can see: then across it, to the place's hex (a barrow heard of, beside
-    // the wood the company stands in, had been "no way there yet": Mission 19's play).
-    // Across the country to a place shown, only as the engine allows (see LandCrossing): never to one in the company's
-    // own hex, which went out of the town into the country about it, to a circus ground or an orchard behind the
-    // houses (the owner's player report, 12 November).
-    const across = mark && land.across?.[mark.id];
-    const go: Choice | undefined = inside ? undefined : row ? MapView.leaving(screen, MapView.played(row), here)
-      : d ? MapView.leaving(screen, MenuModel.journey(d), here) : here ? undefined : MapView.step(screen, id, cell)
-      ?? (mark ? across ? { id: across, label: `Go across country to ${name}`, tone: 'way', command: across } : undefined
-        : MapView.across(land, cell, name) ?? (cell !== undefined ? MapView.toward(land, Number(cell), name) : undefined));
-    return { cell, name, d, here, go, ...row ? { minutes: row.minutes } : {} };
+  // A hex or a place chosen: what it is called, the way there, whether you are there already, and how to set out for
+  // it: the engine's row (MapWays, OR-7610), which the page plays and composes none of its own.
+  static way(screen: Screen, chosen: string, glance?: Glance): MapWay {
+    return MapWays.among(screen, chosen, glance ? MapView.rows(glance, screen) : []);
   }
-  // The engine's row of the map's for a place (see MapRows), but the way into a place on the company's own stretch,
-  // which the card's Enter has (MapMenu's enter) and is no journey.
-  private static row(glance: Glance, screen: Screen, id: string): MapRow | undefined {
-    let rows = MapView.rows.get(glance);
-    if (rows?.screen !== screen) { rows = { screen, rows: MapRows.of(glance, screen) }; MapView.rows.set(glance, rows); }
-    return rows.rows.find(r => r.place === id && !r.close);
+  // The engine's rows of the map's (MapRows), once a glance and screen.
+  private static rows(glance: Glance, screen: Screen): MapRow[] {
+    let rows = MapView.kept.get(glance);
+    if (rows?.screen !== screen) { rows = { screen, rows: MapRows.of(glance, screen) }; MapView.kept.set(glance, rows); }
+    return rows.rows;
   }
-  private static readonly rows = new WeakMap<Glance, { screen: Screen; rows: MapRow[] }>();
-  // The engine's row as the card's set-out: its own id, words and act.
-  private static played(r: MapRow): Choice {
-    return { id: r.row.id, label: r.row.label, tone: 'way', command: r.row.does!,
-      ...r.row.shut ? { disabled: r.row.shut } : {} };
-  }
+  private static readonly kept = new WeakMap<Glance, { screen: Screen; rows: MapRow[] }>();
   // What is chosen as the board shows it: a place viewed from the map's menu is chosen as itself, so that its card plays
   // the engine's row for it (see way), and the board rings its mark, its town or its hex (BoardField.whither).
   static shown(region: RegionChart, chosen?: string): string | undefined {
     return chosen && (BoardField.whither(region, chosen) ?? chosen);
   }
-  // Set out from inside a town or a site, the map says the company leaves where it is: consulted from a room of a
-  // town, the map had set out from it as if from the open road (the owner's play of 10 November).
-  // Set out for the ground a site stands on, from within it, is leaving it: underground in Lapisrecs, its own hex had
-  // been "Journey to Lapisrecs" (round 8, N).
-  static leaving(screen: Screen, go: Choice, here = false): Choice {
-    const inside = screen.place.kind === 'room' && screen.path.some(p => ['settlement', 'site'].includes(p.kind));
-    const site = here ? screen.path.findLast(p => p.kind === 'site') : undefined;
-    if (site) { return { ...go, label: `Leave ${site.name}` }; }
-    return inside ? { ...go, label: `Leave ${screen.place.name} and ${go.label.charAt(0).toLowerCase()}${go.label.slice(1)}` }
-      : go;
-  }
-  // A way from where the company stands into the hex chosen, or to the place chosen, which the page leaves to the
-  // map (see Passages.crosses): every such way is the map's to take, so none is lost with the page's (the owner, 9
-  // November: cross-hex movement on the world map alone; Sarn's fern plains had no plan the map could set out on).
-  private static step(screen: Screen, id: string, cell?: string): Choice | undefined {
-    const e = screen.exits.find(x => x.crosses && !x.blocked
-      && (x.destination.id === id || (cell !== undefined && x.cell === Number(cell))));
-    // Set out on as any journey is, leg by leg (Travel.go), the one way the campaign carries a company over into the
-    // next hex: the way's own command had been handed to the map and crossed with no journey (the travel-contract
-    // review, 9 November).
-    return e ? { id: `travel:${e.destination.id}`, label: `Go to ${e.destination.name.replace(/^The /, 'the ')}`,
-      tone: 'way', command: `travel:${e.destination.id}` } : undefined;
-  }
-  // Where no way is known, across the open country to the hex: a hex chosen, the hex a place seen stands on, or one
-  // with something on it not yet made out, at the edge of what is known (going to look is how it is found out); never
-  // into the sea or a lake, where there is no stretch of country to come to (the navigation review).
-  private static across(land: NonNullable<RegionChart['land']>, cell: string | number | undefined,
-    name: string): Choice | undefined {
-    const n = Number(cell), near = land.marks.some(m => m.cell === n && m.state === 'unknown');
-    if (!land.tracts || cell === undefined || !(land.known.includes(n) || near) || !MapView.walkable(land, n)) {
-      return undefined;
-    }
-    const id = land.goes?.[n];
-    if (!id) { return undefined; }
-    return { id: `travel:${id}`, label: `Go across country to ${name}`, tone: 'way', command: `travel:${id}` };
-  }
-  // A hex not yet made out may still be chosen (the owner, 15 November: a cell to travel to even if never been there, and
-  // what is known of it said): the company strikes out toward it, to the known ground nearest it that is nearer than
-  // where it stands, and the country beyond is drawn as it comes to it.
-  private static toward(land: NonNullable<RegionChart['land']>, cell: number, name: string): Choice | undefined {
-    if (!land.tracts || !MapView.walkable(land, cell)) { return undefined; }
-    const W = land.width, at = (n: number) => [n % W + (Math.floor(n / W) % 2 ? .5 : 0), Math.floor(n / W) * .866] as const;
-    const dist = (a: number, b: number) => Math.hypot(at(a)[0] - at(b)[0], at(a)[1] - at(b)[1]);
-    const best = land.known.filter(n => land.goes?.[n] && MapView.walkable(land, n) && n !== land.here)
-      .sort((a, b) => dist(a, cell) - dist(b, cell))[0];
-    const here = land.here ?? best;
-    if (best === undefined || here === undefined || dist(best, cell) >= dist(here, cell)) { return undefined; }
-    return { id: `travel:${land.goes![best]}`, label: `Strike out toward ${name}`, tone: 'way', command: `travel:${land.goes![best]}` };
-  }
-  // What a hex chosen is gone to as: the stretch of open country on it; on an authored country's land, which has no
-  // stretches, the place whose block of the land it lies in, or, between the places its author set (the margin of
-  // the map, a square of the author's grid with nothing in it), the place nearest it (over the march into Merrowdale
-  // every hex had said "You know no way there yet": the owner, OWN-43). A place on the map is set out for itself, by
-  // the way the page plans (Itineraries.mapped), never for the hex it stands on: the map had stopped beside it, and
-  // from beside a march-stone the country beyond was never drawn (the navigation review).
-  static on(land: NonNullable<RegionChart['land']>, cell: number): string {
-    return land.goes?.[cell] ?? `hex:${cell}`;
-  }
-  // Whether a hex is land to walk: the sea and the lakes have no stretch of country (see RegionTracts.cells).
-  static walkable(land: NonNullable<RegionChart['land']>, cell: number): boolean {
-    return !['sea', 'lake'].includes(HexLand.covers[land.cover[cell] ?? '.'] ?? '');
-  }
+  // What a hex chosen is gone to as, and whether it is land to walk (MapWays).
+  static on(land: NonNullable<RegionChart['land']>, cell: number): string { return MapWays.on(land, cell); }
+  static walkable(land: NonNullable<RegionChart['land']>, cell: number): boolean { return MapWays.walkable(land, cell); }
   // How much the company knows of where is chosen (see Knowing): a place, as the land says; a hex, as the town or the
   // place on it, or, where nothing stands (no count is kept of open country), only that it is country it knows.
   private static told(region: RegionChart, chosen: string, here: boolean): string {
@@ -348,24 +253,9 @@ export class MapView {
     if (!area || !land) { return land?.marks.find(m => m.id === id)?.state; }
     return area.kind === 'settlement' ? HexLand.town(land, area) : area.visited ? 'visited' : 'seen';
   }
-  // A hex of open country, by its land, and where it lies: from the nearest town within a day or so, as the stretch
-  // is named when you come to it ("wet ground east of Brightbridge": the bare "wet ground" said nothing of where, the
-  // owner, OWN-47).
+  // A hex of open country, by its land, and where it lies (MapWays).
   static ground(land: NonNullable<RegionChart['land']>, cell: number, region?: RegionChart): string {
-    const cover = HexLand.covers[land.cover[cell] ?? '.'] ?? 'meadow', W = land.width;
-    const ground = ({ meadow: 'open fields', heath: 'open heath', wood: 'woodland', fen: 'wet ground',
-      fell: 'the fellside', peak: 'the heights', sea: 'the sea', lake: 'water' } as Record<string, string>)[cover];
-    const near = (region?.areas ?? []).filter(a => a.kind === 'settlement')
-      .map(a => ({ a, by: MapView.apart(W, a.y * W + a.x, cell) })).sort((x, y) => x.by - y.by)[0];
-    if (!near || near.by === 0 || near.by > 5) { return ground ?? 'open country'; }
-    return `${ground ?? 'open country'} ${MapView.bearing(cell % W - near.a.x, Math.floor(cell / W) - near.a.y)} of ${near.a.name}`;
-  }
-  private static apart(width: number, a: number, b: number): number {
-    return Math.hypot(a % width - b % width, Math.floor(a / width) - Math.floor(b / width));
-  }
-  private static bearing(dx: number, dy: number): string {
-    const ways = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
-    return ways[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8]!;
+    return MapWays.ground(land, cell, region);
   }
   static rise(p: { rise?: 'up' | 'down' }): string { return p.rise === 'down' ? '↓ ' : p.rise === 'up' ? '↑ ' : ''; }
   // A name in lines of about so many letters, broken between words.

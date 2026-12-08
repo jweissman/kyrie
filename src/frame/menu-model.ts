@@ -11,6 +11,7 @@ import { Hours } from './hours';
 import { Leaving } from '../presentation/leaving';
 import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
+import { MapWays } from '../presentation/map-ways';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
 // held on the screen for its own sake.
@@ -259,8 +260,7 @@ export class MenuModel {
   }
   // Setting out for a place known the way to, chosen on the map or in the notes: as the place offers it, for a lead.
   static journey(d: NonNullable<Frame['screen']['destinations']>[number]): Choice {
-    return { id: `travel:${d.id}`, label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, tone: 'way',
-      command: `travel:${d.id}`, minutes: d.minutes };
+    return MapWays.journey(d);
   }
   // Something looked at: what can be done with it, by kind, and turning away (the page's own until OR-1452). The scene
   // is kept whole, so what is said is said to them by name.

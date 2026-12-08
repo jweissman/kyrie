@@ -312,20 +312,23 @@ export class Terminal {
     if (!picked) { return null; }
     if ('command' in picked) {
       turn.focus = picked.focus;
-      return picked.command === 'map' ? this.journeys(input, offered, session) : picked.command;
+      return picked.command === 'map' ? this.journeys(input, offered, session, turn.current?.leaf.glance) : picked.command;
     }
     return [...offered.all, ...offered.first].find(c => c.id === picked.choice) ?? picked.choice;
   }
   // The map in the human mode: the places known, and the journeys and crossings it offers picked among, as the page's
   // map sets out on them (the owner: the map is the basic navigation). Back, and nothing is done.
-  private static async journeys(input: Picking, offered: Offered, session: PlaySession)
+  // Every way the map sets out by is among them, as the page's board offers it (MapWays: a hex, across the country,
+  // toward country not made out; OR-7610), the engine's words and commands.
+  private static async journeys(input: Picking, offered: Offered, session: PlaySession, glance?: Glance)
     : Promise<Listed | string | null> {
     TerminalBooks.map(session, false);
-    const ways = TerminalMenus.grouped(offered.all.filter(c => c.journey));
+    const all = [...offered.all.filter(c => c.journey), ...TerminalBooks.ways(session, glance, offered.all)];
+    const ways = TerminalMenus.grouped(all);
     if (!ways.length) { console.log('No journey is known from here.'); return 'here'; }
     const picked = await input.pick({ title: TravelQuestion.asked, rows: ways, back: 'here' });
     if (!picked) { return null; }
-    return 'command' in picked ? 'here' : offered.all.find(c => c.id === picked.choice) ?? 'here';
+    return 'command' in picked ? 'here' : all.find(c => c.id === picked.choice) ?? 'here';
   }
   // The journeys folded out of the whole list, there through journeys and the map, as the page's map keeps them
   // (CL-33): every one the engine asks of the map, but those the glance leads with.
