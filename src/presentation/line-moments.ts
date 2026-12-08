@@ -67,12 +67,15 @@ export class LineMoments {
   }
   // What the line is to a fight's telling, by its event: see Typed.
   private static fought(e: CombatEvent, state: BattleState): Typed {
-    const turning = e.type === 'death' || e.type === 'end' || (e.type === 'flee' && e.success)
-      || (e.type === 'gain' && (e.detail === 'experience' || /^(experience: |level )/.test(e.detail)))
-      || (e.type === 'revive' && e.detail === 'yields');
-    return { from: e.type, ...turning ? { turning: true as const } : {},
+    return { from: e.type, ...this.turning(e) ? { turning: true as const } : {},
       ...e.type === 'attack' && e.success ? { hit: this.called(state, e.target) } : {},
       ...e.type === 'damage' ? { hurt: this.called(state, e.target) } : {} };
+  }
+  // A turning point of a fight: a fall, the end, a flight made good, experience or a level, a foe beaten into yielding.
+  static turning(e: CombatEvent): boolean {
+    return e.type === 'death' || e.type === 'end' || (e.type === 'flee' && e.success)
+      || (e.type === 'gain' && (e.detail === 'experience' || /^(experience: |level )/.test(e.detail)))
+      || (e.type === 'revive' && e.detail === 'yields');
   }
   private static called(state: BattleState, id: string): string {
     return [...state.combatants, ...state.departed ?? []].find(f => f.id === id)?.name ?? id;

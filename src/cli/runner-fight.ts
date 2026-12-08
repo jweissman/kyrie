@@ -6,7 +6,7 @@ import { FoeIntents } from '../foe-intents';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
-import { CombatTelling } from '../ui/combat-telling';
+import { CombatTelling, type Telling } from '../ui/combat-telling';
 import { ChoiceList } from '../presentation/choice-list';
 import { FightTurn } from '../fight-turn';
 import type { ActType } from '../presentation/offer';
@@ -23,7 +23,7 @@ export class RunnerFight {
   private pending?: { battle: Battle; resolve: (c: Command) => void };
   // The battle last waited in, and what of it was left untold when it ended (see closed).
   private battle?: Battle;
-  private closing?: string[];
+  private closing?: Telling[];
   // What the fight opened on, told then and not again as it closes (GR-05).
   private opening: string[] = [];
   private waking?: () => void;
@@ -53,7 +53,7 @@ export class RunnerFight {
     const out = await Promise.race([leg.then(done => ({ done })), turn]);
     if ('done' in out) {
       const b = this.battle;
-      this.closing = b && CombatTelling.since(b.events, this.from, b.state).map(t => t.text);
+      this.closing = b && CombatTelling.since(b.events, this.from, b.state);
       this.pending = undefined; this.battle = undefined; this.rest = false; this.halted = undefined; this.from = 0;
       this.opened = false; this.ground = false;
     }

@@ -103,9 +103,10 @@ export class Narration {
   }
   // A line made of others, or tidied into other words: an event, and nothing else of what it was.
   private static other(text: string, also: Partial<Tidied> = {}): Owned { return { kind: 'event', text, ...also }; }
+  // What a line was to its fight's condensing (from, turning, hit, hurt) is the tidying's alone, not handed on.
   private static made(l: Owned): Tidied {
     const out = { ...l };
-    delete out.own;
+    delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt;
     return out;
   }
   private static none(this: void): boolean { return false; }
