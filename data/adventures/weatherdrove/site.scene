@@ -1,0 +1,49 @@
+---
+id: weatherdrove
+title: The Weather Drove
+description: Wickering, a tin-roofed town on the lip of the Sere with four days of water, and the glasshouse on the ridge where the cloud the drovers drive each autumn has gone in and will not come out.
+---
+SITUATION road-scene at road
+[id road_scene] *The salt road comes in off the Sere between two walls of white stone, and ends in a town of tin. Every roof has a barrel under every downpipe, and every barrel has its lid off.*
+[id road_sky] *The sky is the colour of the plain. Over the ridge to the north, though, one grey weight hangs low and does not move, like a cow at a gate.*
+---
+SITUATION cistern-scene at cistern
+[id cistern_scene] *A stone cistern in a square of white dust, a tin cup on a chain, and a painted line down the inside of the cistern wall with a date beside each mark. The line has gone down eleven times.*
+[id cistern_cup] [as feature] *Under the cup somebody has chalked, in a child's hand: DRINK IT SLOW.*
+[id cistern_ridge] *From here the whole north ridge shows, and a long glasshouse on it that throws the morning at you in forty panes.*
+---
+SITUATION taproom-scene at taproom
+[id taproom_scene] *A low room of barrels, none of them tapped. Over the bar a blackboard lists the days of the week with odds beside each, and a rubbed-out name, and the odds again.*
+[id taproom_board] [as feature] *The odds for the third evening are four to one. For tonight they are not given, because it would be bad luck.*
+---
+SITUATION gun-scene at gun_ground
+*A flat of beaten clay under the lower wall, and on it a brass howitzer on a field carriage, polished like a trombone. Eleven barrels are stacked beside it, chalked FOR THE ATMOSPHERE.*
+---
+SITUATION camp-scene at drove_camp
+[id camp_scene] *Seven wagons stand in a ring on the common, with their shafts down and their smoke-pots cold. A line of sacking dries on the nearest, and nobody is in a hurry about it.*
+[id camp_nets] [as feature] *Hung between the wagons, row on row, are the drove's nets: fine as hair, black with soot, and stitched in a hand that has been mending the same threads for sixty years.*
+---
+SITUATION pen-scene at pen
+[id pen_scene] *A ring of iron stakes, forty paces across, with a rope of knotted hair strung between. The grass inside is greener than the common, and flattened in a great round hollow, as if something had lain here that weighed nothing at all.*
+[id pen_wind] [if fires is blazing] [as sign] *The wind comes from the east, and tastes of tin and ash. Far off, on the line of the east ridge, a thread of yellow smoke goes up.*
+---
+SITUATION terrace-scene at terrace
+[id terrace_scene] *Terraces of lemon trees climb the ridge in dry-stone steps, each one watered by a trench. At the top stands the Gillyflower House: a ship of iron and glass, fed by a boiler chimney, with its vents latched.*
+[id terrace_grave] [as feature] *A small grave lies at the head of the first terrace, with a rain-gauge on a post at its foot. The stone says THEA GILLYFLOWER, BORN SHALE, and under it, in smaller letters: SHE SANG IT BETTER.*
+---
+SITUATION hall-scene at hall
+*A warm room the length of a church, thick with the green smell of lemon-leaves, and forty trees under a roof of glass.*
+---
+SITUATION gallery-scene at gallery
+*A long room of books and wicker chairs, with the glass wall of the hall on one side and, on a table in the middle, a brass music-box the size of a bread-loaf.*
+---
+SITUATION pan-scene at pan_house
+*A long shed of salt-grey boards smelling of brine and boiled iron, and open at the seaward end on the pans: white squares laid out to the horizon, every one dry.*
+---
+SITUATION heaps-scene at heaps
+[id heaps_scene] *Forty tons of salt stand in long ridges under the sky, shovelled into the shape of a roof. Nineteen pan-hands in sacking are working along them with long rakes, bare-armed in the glare, and nobody speaks.*
+[id heaps_tarps] [unless saltCovered] [as feature] *A stack of tarred canvas lies rolled at the end of the nearest ridge, and it is quite plain that there is not nearly enough of it.*
+---
+SITUATION east-scene at east_ridge
+[id east_scene] *A bare brow of white rock above the pans, with a ring of black stones on it and a pot of brine on a fire in the middle of each.*
+[id east_fires] [if fires is blazing] [as sign] *Bitter yellow smoke goes up from the pots in a thick column, and leans away to the west.*

@@ -1,11 +1,5 @@
 Module warmwall "The Warm Wall" {
   Relation wwlDangerSettled(group). Relation wwlRiHelped(group).
-
-  Person wwl_counting_party "six ash levies under Sergeant Alden Crake" nowhere {
-    Role "ash-fed bath levies who guard the cold wheel’s last safe passage". Ancestry human. Calling warrior. Level 2. Numbers 6.
-    Temperament defensive. Uses go, assail. Plans 4 steps.
-    Warns "Six levies carry furnace hooks and damp cloaks. Sergeant Alden Crake blocks the wheelhouse stair.".
-  }
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at road {
     hiding bound to cold_wheel.
@@ -35,9 +29,4 @@ Module warmwall "The Warm Wall" {
     On success { Assert wwlDangerSettled(actor). Retract at(wwl_counting_party, road). }
     Result "The maul lifts the hatch without cracking the boards. The party leaves the levies guarding an empty stair.".
   }
-  Topic wwl_ri_help with nesta "Ask Nesta to lend her maul to the Rì’s hands" when befell(company_sworn_ri) and not wwlRiHelped(actor) once {
-    Says "Nesta sets her mason’s maul in your hands. “The wheelhouse hatch sticks when the steam swells the wood. This will lift it.”".
-    On discuss { Assert wwlRiHelped(actor). Give wm_maul to actor. }
-  }
-
 }

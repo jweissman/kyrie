@@ -1,0 +1,14 @@
+---
+id: windfall
+title: Windfall
+---
+PERSON wdf_counting_party: five orchard tithe-men under Warden Sol Darn, nowhere
+Role "old tide-gate surveyors pressed into the orchard levy to seize the first windfall tithe".
+Ancestry human. Calling warrior. Level 3. Numbers 5. Temperament obedient. Uses go, assail. Plans 4 steps.
+WARNS:
+*Five tithe-men carry ash staves and measure sacks at the gate. Warden Sol Darn has marked the orchard’s first picking.*
+---
+SCENE wdf-ri-help with tamsin
+> [id wdf_ri_help] [once] [unless wdfRiHelped] [when befell(company_sworn_ri)] Ask Tamsin for windfalls for the Rì’s road party
+*Tamsin gives you a grain-sack of bruised apples. “They’ll take fruit before they take a name. Keep the sack where Warden Venn can see it.”*
+(wdfRiHelped) (+1 wf_sack)

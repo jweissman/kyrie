@@ -1,0 +1,189 @@
+---
+id: warmwall
+title: The Warm Wall
+---
+SCENE seat-reflection with maud
+> [id seat_reflection] [once] [if you know overdraw_known] Ask Maud whether the two crews can work together
+*Maud folds the towel in thirds.*
+MAUD (CONT'D). The Palace wants copies of both wheelhouses. Not the hatch. They asked us separately, to avoid a quarrel.
+*She almost smiles.*
+MAUD. Nesta said exactly what I said. We have been furious about it for a week.
+*She leaves the towel on the shared sill.*
+MAUD. I shall go to Dun Rì if she will. One room. They can practise listening through the wall.
+(learn seat_witness)
+---
+// ── Who is at Seethe ───────────────────────────────────────────────────────────────────────────────────────────
+PERSON pen: Pen, at yard
+Role "the bath-boy". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*A boy in a man's waistcoat sits on the mounting-block in the sleet, eating a turnip, and has watched you come the whole length of the drove road.*
+PEN (he says). Hot Side or Cold. Hot's fourpence and a towel is a towel. Cold's free if you can stand it. Don't go in at one and change your mind. It's a long yard.
+AGAIN:
+PEN (with his mouth full). Back already. Mind the step. It's the only thing here that belongs to both of them.
+---
+SCENE pen-wall with pen
+> [id pen_wall] [once] Ask Pen why there is a wall
+PEN. Because. Thirty-one winters. Before me.
+*He bites the turnip.*
+PEN. Ask Mistress Thaxter and you get a door. Ask Mistress Veale and you get a towel.
+*He nods at the roof, and the brick going up through the middle of it.*
+PEN. There's a hatch in the wheelhouses, for linen. I go through. They don't.
+(learn hatch_known)
+> [id pen_wheels] [once] Ask Pen about the wheels
+PEN. Both at nine. They were at four when old Mistress Veale had it, and her and Mistress Thaxter's mother both on the one wheel, they say. I hear them. One goes up a notch, the other hears the pipe, and goes up a notch.
+*He shrugs.*
+PEN. Neither of them has said the number to the other. They think the number is a secret.
+> [id pen_stone] [once] [if you know stone_seen] [when quantity(actor, gold) >= 1] Ask Pen about the stone on the drying green
+PEN (and takes it). A penny. There's no list it's on. A pear gets left there, the first hard frost, every year, by who I couldn't tell you, and the snow won't lie on it. I've seen Mistress Veale go the long way round it with the sheets, like there was a person sitting down.
+(Decrease quantity(actor, gold) by 1.)
+> [id pen_song] [once] Ask Pen what the drove sings
+PEN. The toll-song. The No-song. And then the Wassail, at the end, that everybody knows, with the bit missing. Old Madam in the steam-room says there was a third part. Nobody's heard it. Do not ask her to sing it, she will, and then you'll never get your hands clean of it.
+---
+// Maud Veale: the Hot Side. Cold on the surface, warm underneath; speaks as she folds.
+PERSON maud: Maud Veale, at hot_hall
+Role "keeper of the Hot Side". Ancestry human. Profession innkeeper. Peaceable. Pronouns she. Manner stoic.
+Sells rations for 2 coin from 6.
+*A tall woman in a grey apron is folding towels in thirds on a table scrubbed to the colour of bread, and does not look up until the towel is done.*
+MAUD VEALE. The Hot Side. Fourpence for the day, sixpence with the steam. The drove has the pool till nine. Boots on the rack, not under it.
+*Her left hand does not close; she folds with the right and pins with the heel of the other.*
+AGAIN:
+*Maud Veale folds a towel in thirds.*
+MAUD. You have been across the yard. It is in your boots. On the rack.
+---
+SCENE maud-wall with maud
+> [id maud_wall] [once] Ask Maud about the wall
+MAUD. The wall is Mistress Thaxter's. She ordered it and paid the mason, and she can say what for.
+*She squares the pile.*
+MAUD. The Hot Side is heated at a fair rate and the boards are sound. Those are the true things about the wall.
+> [id maud_cooler] [once] Ask Maud why the water is not as hot as it was
+MAUD. It is as hot as last winter, (beat) and last winter it was as hot as the winter before, only warmer.
+*A towel goes down very straight.*
+MAUD. The Cold Side takes more than her share. I hear her pipe from my own wheelhouse. I will not say what the woman does with a warm spring to make it so cold.
+> [id maud_guests] [once] Ask Maud who is staying
+MAUD (CONT'D). The drove has the pool till nine and the steam at five, as it has had eleven winters. Brother Cuthwin has the cot nearest the door, and has not been persuaded to a bath; I have stopped offering.
+*She does not smile.*
+MAUD. Madam Brightwell has the steam room whenever there is nobody in it, and sometimes when there is. She does not need a bath. She needs an acoustic.
+> [id maud_stone] [once] [if you know stone_seen] Ask Maud about the stone on the drying green
+MAUD. That is the drying green. The grass will not hold there. It is warm ground.
+*She folds the towel a fourth time, which makes it too small to use.*
+MAUD. Pen is not to be paid for saying otherwise.
+> [id maud_evidence] [once] [if you know overdraw_known] [when not evidenced(maud)] Tell Maud what the Throat shows
+*She hears it through, left hand flat on the table. 'The Cold Side's pointer stands at nine,' says Maud. 'Mine stands at nine because hers does. You think I have not done that sum?' A pause. 'If I close a notch and she does not, I have made her a present of my heat. So she must close hers first, and she will not. And if I am assured that she will—' She stops. 'Assured. Not told.'*
+(Assert evidenced(maud).)
+---
+// Nesta Thaxter: the Cold Side. Loud, warm, entirely proud.
+PERSON nesta: Nesta Thaxter, at cold_hall
+Role "keeper of the Cold Side". Ancestry human. Peaceable. Pronouns she. Manner jovial.
+*A broad woman in an oilskin is rubbing herself down at the stove with a towel the size of a sail, steaming like a horse.*
+NESTA THAXTER. In or out! Not both, I've a draught. Cold Side, no charge, there's a cot and there's porridge, and if you're not blue by supper you've been cheating.
+AGAIN:
+NESTA THAXTER. Back! Good. Shift that, sit. How is the other end of the world?
+*She means the Hot Side, and does not say so.*
+---
+SCENE nesta-wall with nesta
+> [id nesta_wall] [once] Ask Nesta about the wall
+*Nesta puts down the kettle.*
+NESTA. Thirty-one winters ago, (beat) a man sat on the step in sleet. The Rì's headsman, old Ammet Sallis, who had come for his back. Veale had eleven drovers in the hall that night and a rule. Guests are the house. I said, Maud, put him in the stoke-room, the barn, my bed, I don't care, and she said guests are the house.
+*She is quite calm.*
+NESTA. In the morning there was frost in his eyebrows. I had the first course of bricks laid by noon.
+*She pours.*
+NESTA. She never said sorry. A word. I would have taken the word.
+(learn wall_history)
+> [id nesta_cooler] [once] Ask Nesta why the water is not as hot as it was
+NESTA (delighted and furious). The Hot Side's going. Not mine. Mine's meant to be cold, that's the point of it. Veale opens her wheel up, I hear it, I know the sound of that woman's pipe the way I know my own cough, and I take what I have always taken.
+> [id nesta_evidence] [once] [if you know overdraw_known] [when not evidenced(nesta)] Tell Nesta what the Throat shows
+*She listens to the end, and for once says nothing.*
+NESTA. Nine. It was four.
+*She rubs the back of her neck with the towel.*
+NESTA. I haven't looked at that pointer since I turned it. If I close a notch and she doesn't, she keeps what I give her and thinks me soft.
+*A snort.*
+NESTA. So let her go first. I'll go second. I'm not proud.
+*She is entirely proud, and a little of it shows.*
+(Assert evidenced(nesta).)
+> [id nesta_cot] [once] [when tried(cot, looking)] Ask Nesta why her cot stands against the wall
+NESTA (and is gone through the plunge arch into the ice before the word has finished). The draught.
+---
+THING cot: Nesta's cot, at cold_hall
+Tries looking.
+MADE. A cot stands hard against the west wall, made up very tight, with a pillow worn flat in the middle.
+---
+// Gethin Hafren and the drove of Brynach.
+PERSON gethin: Gethin Hafren, at hot_room
+Role "master of the Brynach drove". Ancestry dwarf. Peaceable. Pronouns he. Manner jovial.
+*A dwarf the width of a door lies in the pool up to the beard with his eyes shut, conducting something with one finger.*
+GETHIN (he says) (without looking). Brynach drove. Eleven men and four hundred head on the tops. We'll be down by Thursday unless the Rì thinks of another toll. Gethin Hafren. Sit, sit. Mind your left, that's Tegwyn, he's asleep.
+AGAIN:
+GETHIN HAFREN (one eye open). Ha. The traveller. Is it hotter in here or are you cooler?
+---
+PERSON drovers: the drovers of Brynach, at hot_room
+Role "ten drovers in a pool". Ancestry dwarf. Numbers 10. Peaceable.
+---
+SCENE drove-sing with drovers
+> [id drove_sing] [once] Ask the drovers what they sing
+*They sing it for you, all ten, from the water: the toll-song of Brynach, a verse for each of the Rì's toll-bars and a chorus that is only the word NO in three parts. 'And the last verse,' says a young one, 'is Madoc Hafren, who put a pike through the toll-board at the Brynach gate. Hanged in the yard at Dun Rìerdan six winters back, by the Rì's man for the south.' 'Kindly,' says another. 'They say he did it kindly.' 'That's worse,' says the first. Nobody sings the last verse.'*
+(learn madoc_hanged)
+---
+SCENE gethin-why with gethin
+> [id gethin_why] [once] Ask Gethin why the drove comes to Seethe
+GETHIN. Because the Cold Side's cold and the Hot Side's hot, (beat) and a dwarf likes to know which he's in.
+*One eye opens.*
+GETHIN. Veale never charges a drover for the steam, and Thaxter never charges a drover for anything. I have not met a better-run ruin.
+> [id gethin_madoc] [once] [if you know madoc_hanged] Ask Gethin about his brother
+*The finger stops.*
+GETHIN. Madoc. Six years. The Rì's man did it between two bells in the morning with a rope he'd greased; I have that from the clerk who watched. That he did it kindly.
+*He sinks to the beard.*
+GETHIN. I would know that man in a crowd of ten thousand. I have never seen him. They hood them.
+(learn gethin_seeks)
+> [id gethin_headsman] [once] [if you know gethin_seeks] Ask Gethin what he would do if he met the Rì's headsman
+GETHIN (and is surprised, and does not take it back). Thank him. And then I don't know. A Rì's man comes to a bad end or a good pension.
+*The water moves.*
+GETHIN. Sit down. You are letting the steam out.
+---
+// Brother Cuthwin, who is not here to bathe.
+PERSON cuthwin: Brother Cuthwin, at plunge
+Role "a travelling brother of the Plain Cloth". Ancestry human. Peaceable. Pronouns he. Manner proud.
+*A young man in a brown habit sits on the bench by the hooks, fully dressed, boots on, a wax tablet on his knee, writing very fast with the stylus held like a dagger. He smells of forty days.*
+BROTHER CUTHWIN. I am not here to bathe. I am here because of the sleet. I am preaching against baths. Not the sleet. I have a text.
+AGAIN:
+*Brother Cuthwin does not look up from his tablet.*
+BROTHER. I have crossed it out. No: I have crossed out the second half. The first half stands.
+---
+SCENE cuth-text with cuthwin
+> [id cuth_text] [once] Ask Brother Cuthwin about his text
+CUTHWIN. Cleanliness is not holiness, (beat) but neither is it not-holiness, which is the difficulty, I find. The Plain Cloth teaches that the body is a coat. You do not wash a coat in a river, you wear it out. I have worn mine out.
+*He considers the sleeve.*
+BROTHER. It has begun to speak.
+> [id cuth_oath] [once] Ask Brother Cuthwin why he will not go in
+CUTHWIN. A small oath, at a low moment. Forty days, to take no comfort of the body. I have eleven to go.
+*He lowers his voice.*
+BROTHER. It is a hot room I am afraid of. A man in a hot room might forget himself and be comforted. I should have to do it again from the beginning.
+(learn oath_known)
+> [id cuth_cold] [once] [if you know oath_known] Point out that the plunge is cold
+*He looks at the green water. He looks at the ice at its edge.*
+BROTHER CUTHWIN. Cold. It is very cold. It is, now that you say it, not a comfort at all.
+*A long pause, in which a man discovers a loophole and is slightly horrified by how much he likes it.*
+BROTHER (he says). It is a mortification. It is a clear mortification. I could do it with a clear conscience, and clean.
+(Assert cuthwinWilling(party).)
+> [id cuth_go] [once] [when cuthwinWilling(party) and not cuthwinPlunged(party)] Ask Brother Cuthwin to try the plunge
+*He takes off the boots with his eyes shut, and then, one at a time, forty days. 'Do not watch,' says Brother Cuthwin, and goes in with a cry like a heron. There is a long silence, and then a sound you will not forget: a man laughing in cold water. 'It is a mortification!' he shouts. 'It is the best thing that has ever happened to me!'*
+(Assert cuthwinPlunged(party).)
+---
+// Madam Ottoline Brightwell, in the steam.
+PERSON ottoline: Ottoline Brightwell, at steam
+Role "a retired contralto". Ancestry human. Peaceable. Pronouns she. Manner proud.
+*A stout old woman in a towel and a great many pearls reclines on the top bench with her eyes shut, and you hear her before you see her: a note so low and round it seems to come out of the stone. She stops.*
+OTTOLINE BRIGHTWELL. Don't stand in the door. You are letting the acoustic out.
+AGAIN:
+OTTOLINE BRIGHTWELL (in the steam). Ah. The traveller. Shut the door, dear, I was in the middle of a rest.
+---
+SCENE ott-who with ottoline
+> [id ott_who] [once] Ask Ottoline who she is
+OTTOLINE (she says). Ottoline Brightwell, (beat) contralto to the Court at Dun Rìerdan for nineteen winters, and before that other places that do not bear repeating in a steam room. I am seventy-one and merely excellent. It is the hardest thing I have ever had to sing.
+> [id ott_here] [once] Ask Ottoline why she comes to Seethe
+OTTOLINE. The Court was a very bad room. This is the best room in the north: stone, steam, a vault of exactly the right shape and nobody in it with any right to an opinion.
+*She sits up, and the pearls settle.*
+OTTOLINE. And I taught two girls a duet here once, the winter before the wall. In three parts, because one of them could never keep to her own. We sang it from the two ends of the hall, and the hall was one hall.
+(learn wassail_known)
+> [id ott_sing] [once] [if you know wassail_known] [when not songSung(party)] Ask Ottoline to sing the old duet
+OTTOLINE BRIGHTWELL. In the steam? At last. Someone with sense.
+*She stands, and settles the towel, and begins.*
+(Assert songSung(party).)

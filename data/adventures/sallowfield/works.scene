@@ -1,0 +1,43 @@
+---
+id: sallowfield
+title: Three Nights at Sallowfield
+---
+THING bridge_span: the packhorse bridge, at bridge
+STANDING. The bridge crosses on its two arches, the cobbles worn into hollows by three centuries of mules.
+CUT (blocking). The keystone of the near arch has been prised out and lies in the river, and the arch has slid after it. There is nothing between the banks but a gap of brown water.
+Change cut_the_arch "Prise out the keystone of the near arch" from standing to cut needing crowbar.
+---
+EVENT bridge_cut_marks when state(bridge_span, cut) and not bridgeCut(party)
+(bridgeCut) (Increase defence(bridge) by 10.)
+---
+THING flood_gate: the flood-gate on the race, at race
+SHUT. A flood-gate of black oak stands shut across the head of the race, with a windlass and a pin. A painted board nailed over it says: MILLER ONLY.
+DRAWN. The flood-gate is drawn, and the river is going over the sill and out across the meadow in a long sheet, brown, quiet and a hand deep and rising.
+Change draw_gate "Draw the flood-gate" from shut to drawn needing crowbar when quarmbyAgrees(party) "Gil Quarmby is standing on the sill with his arms folded. He has not said a word, and he does not need to.".
+---
+EVENT flood_marks when state(flood_gate, drawn) and not sluiceOpen(party)
+(sluiceOpen) (hayLost) (Increase defence(ford_stones) by 3.) (Increase defence(mill_yard) by 3.) (Decrease defence(bridge) by 4 or to nothing.) (Decrease nerve(greenhalgh) by 2 or to nothing.)
+---
+// A flood over the meadow drowns the pits, and what it does to the ford it does to the bridge's footings.
+EVENT flood_drowns_pits once when sluiceOpen(party) and pitsDug(party)
+(Decrease defence(ford_stones) by 3 or to nothing.) (Decrease defence(mill_yard) by 3 or to nothing.)
+---
+THING meadow_way: the ford meadow, on ford_meadow_way is scenery
+DRY. The meadow is wet grass and cropped turf.
+FLOODED (blocking). The meadow is under a hand of brown water and the hawthorn hedge stands out of it like a row of drowned men.
+---
+EVENT meadow_floods when sluiceOpen(party) and state(meadow_way, dry)
+(meadow_way is flooded)
+---
+// The grain is the village's winter: what is done to it is done to them.
+EVENT spoiled_costs once when grainSpoiled(party)
+(elland to fold) (Decrease nerve(ashworth) by 1 or to nothing.) (Decrease nerve(quarmby) by 1 or to nothing.) (Decrease nerve(wadsworth) by 1 or to nothing.) (Decrease nerve(greenhalgh) by 1 or to nothing.)
+---
+EVENT drilled_twice when drilledOne(party) and drillBonus(party) >= 2 and not drilledTwo(party)
+(drilledTwo)
+---
+EVENT numbers_help once when knowsNumbers(party)
+(Increase defence(ford_stones) by 2.) (Increase defence(bridge) by 2.) (Increase defence(mill_yard) by 2.) (Increase defence(nave) by 2.)
+---
+EVENT bad_count_hurts once when badCount(party) and battleOn()
+(Decrease drillBonus(party) by 1 or to nothing.) (Decrease defence(ford_stones) by 1 or to nothing.) (Decrease defence(bridge) by 1 or to nothing.) (Decrease defence(mill_yard) by 1 or to nothing.) (Decrease defence(nave) by 1 or to nothing.)

@@ -1,0 +1,34 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+---
+THING margery: Long Margery, at yard
+Tries looking.
+LYING. Long Margery lies on her side across two trestles, cracked from the lip to the waist. Forty winters of weather have not taken the gloss off her.
+BROKEN. Long Margery lies in pieces on the clinker, each the size of a loaf, with a bright edge where the sledge went through her.
+CLEANED. Margery's pieces lie in a barrow, clean, with a small round hole in the largest.
+MELTED. Where Margery lay there is a clean place on the clinker.
+Change break_up "Break Margery up with the sledge" from lying to broken needing crowbar.
+---
+THING mould: the mould, at shed
+WAITING. The mould stands in its pit, dry as a loaf, its black mouth open to the roof.
+POURED. The mould's mouth is a grey scab. The shed is warm to the rafters, and the clay ticks as it cools.
+OUT. The bell stands in the middle of the shed on its crown, in a ring of broken clay.
+EMPTY. A ring of broken clay lies on the shed floor where the bell stood.
+---
+THING newbell: the new bell, nowhere
+UNMADE. The new bell is not yet made.
+CAST. The new bell hangs in the frame, a dark thing the colour of bread crust, with letters running round her shoulder.
+---
+THING furnace: the furnace, at shed
+LIT. A furnace as tall as a person, set into the wall of the shed. A crucible the size of a barrel sits in the pit before it, with a ladle on a long iron shank hung on two hooks.
+---
+EVENT furnace_cools when heat() > 0 and not poured() and watch(clock) > lastBellows() + 18
+*Nobody has worked the bellows for three hours, and the furnace has gone back to a grey sulk. Piers looks at it as at a dog that has died.*
+(Set heat() to 0.) (Set fireFuel() to 0.)
+---
+SITUATION furnace-cold at shed
+[id furnace_cold] [when heat() == 0] *The furnace is cold, and the crucible beside it is bare.*
+[id furnace_warm] [when heat() >= 1 and heat() <= 3] *The furnace has begun to tick. The bricks are warm to the hand.*
+[id furnace_hot] [when heat() >= 4 and heat() <= 5] *The furnace is roaring. The bricks are the colour of a boiled sweet, and Piers has stripped to his shirt.*
+[id furnace_ready] [when heat() >= 6 and not poured()] *The furnace has gone from red to yellow to something with no name. The crucible glows in the pit like a small low sun.*

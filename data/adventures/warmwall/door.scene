@@ -1,0 +1,266 @@
+---
+id: warmwall
+title: The Warm Wall
+---
+PERSON osric: Osric Sallis, nowhere
+Role "the Rì's headsman for the south, retired". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
+Arrives at yard when day(clock) == 2 and hour(clock) >= arrivalHour().
+ARRIVES:
+*Toward dark a man comes down the drove road with a bundle on his back and a string of dried pears at his belt, a big grey man bent like a tree that has lived on a ridge. He stops at the yard gate. He does not knock. He looks at the lit windows of the Hot Side as a man looks at a clock he has stopped trusting.*
+GREETS:
+OSRIC (says the man) (to you, and takes off his hat). I beg your pardon. I'll not be in anybody's way. I'll sit a while on the step, if it's the same to you, and go on in the morning.
+*He has hands like two loaves, held in front of him a little, the way a man carries something he is afraid of breaking.*
+AGAIN:
+OSRIC (says the old man) (and half-rises). Sallis. Osric. You'll forgive me. I had it in my head you were somebody I owed an apology.
+---
+SITUATION stoke-tub at hot_wheel
+[if routeStoke] [if osric is at hot_wheel] *By the copper a big man sits in a tin bath with a sheet over his shoulders and his hands open in the water, and Maud Veale kneels at his back with a cloth, working it along the spine with the heel of her bad hand. Neither of them looks round.*
+---
+EVENT step_begins when at(osric, yard) and onStepSince() == 0
+(Set onStepSince() to watch(clock).)
+---
+EVENT pen_calls once when at(osric, yard) and onStepSince() > 0 and not at(party, yard) and not warmed(osric)
+*Somebody is running along the passage. Pen puts his head round the door, out of breath.*
+PEN. He's here. In the yard. On the step. You'd best come, and not let on to the drove.
+---
+SITUATION step-sits at yard
+[id step_sits] [if osric is at yard] [when watch(clock) < onStepSince() + 12] *A man sits on the step, in the hollow in the middle of it, with his hat on his knee and the sleet on his shoulders, looking at his boots.*
+[id step_stopped] [if osric is at yard] [when watch(clock) >= onStepSince() + 12 and watch(clock) < onStepSince() + 24] *The man on the step has stopped shivering. His hands lie open on his knees and the sleet is not melting on them.*
+[id step_late] [if osric is at yard] [when watch(clock) >= onStepSince() + 24] *The man on the step is leaning against the doorpost with his eyes closed, and has stopped answering when his name is said.*
+---
+SCENE osric-pear with osric
+> [id osric_pear] [once] [when not warmed(osric)] Take a pear from Osric
+OSRIC SALLIS (with the air of a man who has been refused this many times and has not stopped). Please.
+*He pulls one off the string.*
+OSRIC. They keep. I dry them myself. I'd as soon someone had one.
+(+1 wm_pear)
+> [id osric_who] [once] Ask Osric who he is
+OSRIC (he says). Sallis. Osric. I was headsman for the Rì's south thirty years: Dun Rìerdan, Caerwen, Llanfor. I am retired, and my back is not.
+*He turns his hat.*
+OSRIC. Folk don't care to sit by me. I don't take it hard, it was the work. I'll just sit a while.
+> [id osric_why] [once] [when warmed(osric)] Ask Osric why he comes to Seethe every winter
+OSRIC. My back. It's the only water in the north that gets into it. And my uncle came here once, for his back, and I like to think...
+*He stops.*
+OSRIC. It's warm, here. It's a kindness when a place is warm.
+> [id osric_stone] [once] [if you know stone_seen] [when warmed(osric)] Ask Osric about the stone on the drying green
+*He is quiet a long time, with his big hands round the cup.*
+OSRIC (he says). You'll want it plain. My uncle Ammet died on that step, thirty-one winters back, and Mistress Veale went out in her shift at first light and carried him in. Herself. She'd a scalded hand then, it was new. She washed him, and sent a boy up the road for me, and when I came she'd done the rest. The Rì don't let a headsman's dead be named in the ground, so the stone is bare.
+*He looks into the cup.*
+OSRIC. She lets me in by the stoke door. Every winter. She asked me not to tell the other keeper. I'd not break that for anyone, but you have the face of someone who'd decide what to do about it, so I'll have said it to you, and not to her.
+(learn maud_secret)
+> [id osric_madoc] [once] [if you know madoc_hanged] [when warmed(osric)] Ask Osric about Madoc Hafren
+OSRIC. I remember every one. I'd not be good at it otherwise. The Hafren lad asked me if the rope would chafe his beard, and I said I'd greased it, and he laughed.
+*A long breath.*
+OSRIC. He asked me to tell his brother he wasn't afraid, and that the pike was his own idea, and that nobody was to say he'd been led. I had no way to tell him. A hangman can't walk up to a drove.
+(learn madoc_message)
+---
+// ── The three ways in ──────────────────────────────────────────────────────────────────────────────────────────
+// Maud's way: the stoke door, and no one told.
+SCENE maud-headsman with maud
+> [id maud_headsman] [once] [if osric is at yard] [when not maudOpens(party)] Tell Maud quietly that the headsman is on the step
+*The towel stops.*
+MAUD. In the yard. Since when.
+*She looks at the door, and not at you.*
+MAUD. Not through my front. The drove is in the water, and they will have their evening.
+*She takes the lamp from its hook.*
+MAUD. The stoke door. I will draw the bar. You will bring him round the back, and you will not speak of this to Thaxter.
+*She is already going.*
+(Assert maudOpens(party).) (learn stoke_known) (maud to hot_wheel)
+---
+SITUATION help-stoke
+> [id help_stoke] [if you are at yard] [if osric is at yard] [when maudOpens(party)] Help Osric round to the stoke door
+*You take his arm: all bone and wet wool, and he apologises to the cobbles. Round the back, the stoke door stands open on a bar of orange light, and a tall woman in a grey apron stands in it with her sleeves rolled.*
+MAUD VEALE. Give him to me, (beat) and go and be warm somewhere else.
+*The door shuts, and you hear her say, inside, in a voice you would not have known:*
+MAUD. Sit. Sit. It is not a trouble.
+(10 minutes) (osric to hot_wheel) (Assert warmed(osric).) (Assert routeStoke(party).)
+// Nesta's way: the Cold Side takes him in and has no heat. The heat is next door.
+> [id help_cold] [if you are at yard] [if osric is at yard] Help Osric across the yard to the Cold Side
+*Nesta Thaxter has the green door open before you reach it. 'Sallis,' she says, looking him over, and does not say the other thing. 'Sit. Questions after soup.' The soup is good. Halfway down it Osric asks, very humbly, whether the Cold Side has any warm water at all, because of his back. 'Not a drop,' says Nesta. 'Not a—' She stops, and looks at the wall, which is warm. 'Somebody,' she says, 'go and ask Veale what she'll take for four buckets of hot water. Not me. I would sooner bathe in the plunge.'*
+(10 minutes) (osric to cold_hall) (Assert routeCold(party).) (nesta to cold_hall)
+---
+SCENE maud-water with maud
+> [id maud_water] [once] [when routeCold(party) and not maudWater(party) and not warmed(osric)] Ask Maud for four buckets of hot water for the Cold Side
+*Maud is silent so long the clock is audible.*
+MAUD. For whom. On the Cold Side.
+*She puts down the towel, and takes up the lamp.*
+MAUD. The left-hand side of the tub is filled first, so that it does not scald. You may tell her that.
+*She is walking.*
+MAUD. The copper is in the wheelhouse. I will stand at the hatch. You will carry.
+(Assert maudWater(party).) (maud to hot_wheel) (nesta to cold_wheel)
+---
+EVENT hatch_1 once when bucketsPassed() == 1
+*'Mind,' says Maud Veale, to the hatch. 'It is hot.' 'I know what hot water is, Veale,' says a voice on the other side. 'Then you will know to fill the left-hand side first.' A long pause. 'Thirty-one years,' says the voice, to somebody who is not Maud, 'and she still tells me which side of a tub.'*
+---
+EVENT hatch_2 once when bucketsPassed() == 2
+*'He wants to know is it Maud's soap,' says Nesta's voice. 'I said it was mine.' 'It is the Hot Side's soap,' says Maud. 'The crock to the left of my kettle, which you know, because it went missing from the left of my kettle the second winter.' 'Borrowed.' 'You have had it thirty winters.' 'It is a very good soap,' says Nesta, a little unevenly.*
+---
+EVENT hatch_3 once when bucketsPassed() == 3
+MAUD (to the brick). How does he sit?
+*A pause.*
+NESTA. Bent. Like a man waiting to be told he's wrong.
+NESTA. He sat like that on the step.
+*Both sides of the wall are quiet.*
+NESTA (says Nesta) (carefully). Thirty-one winters. Has he been coming?
+MAUD (and the bucket goes through the hatch rather faster than the last). I have not said that.
+---
+EVENT hatch_4 once when bucketsPassed() == 4
+*'That's the tub,' says Nesta's voice, thick. 'That's a tub.' 'The left side first,' says Maud, 'so that it does not scald.' 'I did.' Neither goes away from the hatch. After a time you hear the little door closed from the Hot Side. A minute later it is opened again, a hand's width, and left.*
+(Assert warmed(osric).) (hatchMade) (Assert reassured(maud).) (Assert reassured(nesta).)
+---
+EVENT maud_home when at(maud, hot_wheel) and warmed(osric) and not stationed(party) and not at(party, hot_wheel) and not at(party, cold_wheel)
+(maud to hot_hall)
+---
+EVENT nesta_home when at(nesta, cold_wheel) and warmed(osric) and not stationed(party) and not at(party, hot_wheel) and not at(party, cold_wheel)
+(nesta to cold_hall)
+---
+// The front way, and its price.
+SITUATION bring-hall
+> [id bring_hall] [if you are at yard] [if osric is at yard] Bring Osric in at the Hot Side's door
+*The bell by the Hot Side's door, which has never needed ringing, rings.*
+(10 minutes) (osric to hot_hall) (Assert routeHall(party).)
+---
+EVENT hall_refused when at(osric, hot_hall) and at(maud, hot_hall) and routeHall(party) and not droveGone(party) and not gethinHeard(party) and not warmed(osric)
+*'Not this year,' says Maud Veale, and says it so evenly that the pool goes quiet behind her. 'Mr Sallis. You will forgive me.' From the water comes the sound of ten men getting out. Gethin Hafren stands in the arch with the water running off his beard. 'Sallis,' he says, 'is a Rì's name,' and the drove goes out into the sleet with its boots in its hands, rather than wait for them to dry. Maud does not turn her head. When the door has shut she says, to the room, 'Sit down, Mr Sallis.' And then, lower: 'Sit. It is a bad habit I have. I am trying to break it.' She takes him round to the stoke door herself.*
+(droveGone) (Assert warmed(osric).) (osric to hot_wheel) (maud to hot_wheel)
+---
+EVENT drove_leaves when droveGone(party) and at(gethin, ?p)
+(Retract at(gethin, ?p).)
+---
+EVENT drovers_leave when droveGone(party) and at(drovers, ?p)
+(Retract at(drovers, ?p).)
+---
+// ── The dark: the dawn steam ───────────────────────────────────────────────────────────────────────────────────
+EVENT gethin_steams when hour(clock) == 5 and at(gethin, hot_room)
+(gethin to steam)
+---
+EVENT drovers_steam when hour(clock) == 5 and at(drovers, hot_room)
+(drovers to steam)
+---
+EVENT gethin_pool when hour(clock) == 7 and at(gethin, steam)
+(gethin to hot_room)
+---
+EVENT drovers_pool when hour(clock) == 7 and at(drovers, steam)
+(drovers to hot_room)
+---
+EVENT nesta_swims when hour(clock) == 6 and at(nesta, cold_hall)
+(nesta to plunge)
+---
+EVENT nesta_dries when hour(clock) == 7 and at(nesta, plunge)
+(nesta to cold_hall)
+---
+SITUATION to-steam
+> [id to_steam] [if on day 3] [if from 5 o'clock] [if gethin is at steam] [when at(osric, site) and warmed(osric) and hour(clock) < 7 and not gethinHeard(party) and not droveGone(party)] Take Osric into the steam room before the drove
+*You take him across the yard in the dark and in at the Hot Side's door by the lamp-less passage, and nobody sees. The steam room takes the lamp, and then the walls, and then your hands.*
+(10 minutes) (osric to steam) (actor to steam)
+---
+EVENT dark_talk when at(osric, steam) and at(gethin, steam) and not gethinHeard(party)
+*Gethin's voice goes on from the top bench with the second verse of the toll-song, and stops, because there is another voice in the room: low, slow, a little hoarse, like an old tool. 'Master Hafren,' it says. 'You'll not know me, and I don't think you should. I'd like to say something and then go, and you can do as you like.' The song has stopped. 'I sat with your brother the last night. He asked me to tell you he was not afraid, and that the pike was his own idea, and that nobody was to say he had been led. I have had no way to tell you. It isn't done, a hangman walking up to a drove.' The stone-cooling silence. 'The rope was greased,' says the voice. 'I would not have you think it wasn't.' Nobody in the dark says anything for as long as it takes a hot stone to cool. 'Say the verse,' says Gethin at last, roughly. 'Madoc's. You'll know it.' 'I don't know the tune.' 'I'll hum it,' says Gethin. 'You'll find it.' And in the dark, badly, two voices find the last verse of the toll-song between them, and nobody sees whose they are.*
+(gethinHeard)
+---
+SITUATION osric-with-drove at hot_room
+[if gethinHeard] [if osric is at hot_room] *Tegwyn, who was asleep, moves along the bench to make room.*
+---
+// ── The song ───────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT song_heard when songSung(party) and not songDone(party)
+*Ottoline's voice goes up into the vault and finds the place where the stone passes it through the wall as if there were no wall. The first part is a plain, warm tune: a wassail, for a house with its door open. In the hot hall Maud Veale stops folding. In the cold hall, on the other side of a yard of brick, Nesta Thaxter, who had been laughing at something, is not. The second part has nobody to sing it. Ottoline sings it, and leaves a gap where the third should go, as a stair leaves a gap in the dark.*
+(songDone) (Assert reassured(maud).) (Assert reassured(nesta).)
+---
+EVENT third_part when songDone(party) and not thirdPart(party) and memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, steam)
+*{?m} takes the third part before anyone has decided to: low, a little under the note, the part a stair leaves. Ottoline stops with her mouth open.*
+OTTOLINE. That, (beat) is exactly where it went.
+*Through the wall, very faintly, someone on the Cold Side takes a breath and sings the first line again.*
+(thirdPart)
+---
+// ── What each learns of the other ──────────────────────────────────────────────────────────────────────────────
+SCENE nesta-told with nesta
+> [id nesta_told] [once] [if you know maud_secret] [when not softened(nesta)] Tell Nesta what Osric said of the dawn after the step
+*Nesta says nothing for some time. She sits down on the nearest cot, the one against the wall.*
+NESTA. In her shift. She carried him.
+*Something that is not a laugh.*
+NESTA. And buried him on the drying green. With a pear on it.
+*She looks at the brick beside her, flat-handed, the way one looks at a face.*
+NESTA. Thirty-one years I have been telling the drovers what she did.
+*A long breath.*
+NESTA. She might have said.
+*And then, so low you almost miss it:*
+NESTA. No. She couldn't. Not the first answer. I would not have been able either.
+*She wipes her face with the towel the size of a sail.*
+NESTA THAXTER (says Nesta Thaxter). Tell her. No. Don't tell her that. Tell her the bed is where it was.
+(Assert nestaMessage(party).) (Assert reassured(nesta).) (Assert softened(nesta).)
+---
+SCENE maud-confession with maud
+> [id maud_confession] [once] [if you know maud_secret] [when not softened(maud)] Ask Maud about the old man on the step
+*She does not stop folding.*
+MAUD. Osric has been talking. He would. It is the one thing he has never learned not to do, being kind.
+*The towel is squared.*
+MAUD. I carried him in at six. He weighed nothing, and the sleet had gone to ice in his coat. The first thing I said in that doorway, in front of eleven drovers, was wrong, and the second thing I could not say, because saying it meant taking back the first.
+*She looks at you for the first time.*
+MAUD. I have done the rest of it every winter since. It is not the same, and I know it is not the same. Thaxter had the right of it. It is her least forgivable quality.
+*A pause.*
+MAUD. You will not tell her.
+(Assert maudAsked(party).)
+> [id maud_told_again] [once] [when nestaMessage(party) and maudAsked(party) and not softened(maud)] Tell Maud that the bed is where it was
+*Maud Veale stands very still, with a towel in her good hand.*
+MAUD. You told her. What I asked you not to.
+*She does not turn round.*
+MAUD. I find I am not angry. I find I am relieved, and that is a great deal worse.
+*She puts the towel down on the pile, squares it, picks it up again.*
+MAUD. The bed is where it was. She said that. In those words.
+*Something goes out of her shoulders that has been in them thirty-one winters.*
+MAUD. Then she is a great fool, and so am I.
+(Assert reassured(maud).) (Assert softened(maud).)
+> [id maud_told] [once] [when nestaMessage(party) and not maudAsked(party) and not softened(maud)] Tell Maud that the bed is where it was
+*Maud Veale stands very still, with a towel in her good hand.*
+MAUD. She said that. Those words.
+*She does not turn round.*
+MAUD. Then she is a great fool, and so am I.
+*She puts the towel down on the pile, squares it, and picks it up again.*
+MAUD (she says). It is not thirty-one years I mind. It is that the first thing I said was wrong, and the wrong thing has been standing between us ever since, holding up a roof.
+(Assert reassured(maud).) (Assert softened(maud).)
+// ── The word ───────────────────────────────────────────────────────────────────────────────────────────────────
+> [id maud_stations] [once] [when willingToEase(maud) and willingToEase(nesta) and not bothEased() and not stationed(party)] Ask Maud to stand at her wheel while Nesta stands at hers
+MAUD. On my word, then. I do not count in threes.
+PEN (from the doorway, where he has not been standing). She does. She counts everything in threes.
+*Maud's mouth does something it has not done in your sight.*
+MAUD. Pen will fetch her to her own wheel. You will stand at the hatch. I will not be hurried.
+(maud to hot_wheel) (nesta to cold_wheel) (Assert stationed(party).)
+---
+SITUATION give-word
+> [id give_word] [if you are at hot_wheel] [if maud is at hot_wheel] [if nesta is at cold_wheel] [when stationed(party) and not bothEased()] Give the word through the hatch
+*You put your mouth to the hatch. 'Now,' you say. 'I will say when,' says Maud's voice, level, at your elbow. 'I do not wait on that woman's say-so,' says Nesta's through the brick. 'One,' says Maud. 'Two,' says Nesta, who has never in her life waited for three, and on two both wheels turn: the pointers go down together past nine like two people who have both stood up.*
+(2 minutes) (hot_valve is eased) (cold_valve is eased) (Assert wordGiven(party).) (Retract stationed(party).)
+---
+// ── The wall ───────────────────────────────────────────────────────────────────────────────────────────────────
+THING wall: the bricked arch, on wall_arch
+WHOLE (blocking). The arch between the hot pool and the plunge is bricked up, grey with whitewash, and as thick as a man is long.
+BREACHED. Where the arch was bricked there is a doorway, raw at the edges, with dust still on the water.
+Change breach "Knock a doorway through the bricks" from whole to breached needing wm_maul when softened(maud) and softened(nesta) "A wall that has stood thirty-one winters is not knocked through by a stranger; the two who built it should have said what it is for.".
+---
+SCENE nesta-maul with nesta
+> [id nesta_maul] [once] [unless you hold wm_maul] [when softened(maud) and softened(nesta)] Ask Nesta for the maul
+NESTA THAXTER. The maul. Yes.
+*She goes to the cold wheelhouse and comes back with it in both hands, and gives it to you handle first, the way one does with something that has done its work.*
+NESTA. Mind the pipe behind the third course. No: she'll say. She'll be here. She always was.
+(+1 wm_maul)
+---
+EVENT wall_down once when state(wall, breached)
+*The first brick goes into the hot pool with a sound like a cough. 'Mind the pipe behind the third course,' says Maud Veale's voice, perfectly steady, from the hot side. 'I know where my pipe is, Veale,' says Nesta's, from the other. There is a great deal of dust. In the dust, for the first time in thirty-one winters, two women look at each other through a hole the size of a hat. 'You have got old,' says one. 'So have you, you great fool,' says the other, and neither says anything else for a long time.*
+(Assert reassured(maud).) (Assert reassured(nesta).)
+---
+// ── The stone ──────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE cuth-stone with cuthwin
+> [id cuth_stone] [once] [if you know maud_secret] [when cuthwinPlunged(party)] Ask Brother Cuthwin to say the words over the stone on the drying green
+*He listens with his head on one side, and when you have finished he is already putting on his boots.*
+BROTHER CUTHWIN. The Rì forbids a headsman's name in the ground. The Plain Cloth is not in the Rì's pay. And I am, as of this morning, a man who knows that cold water is a mortification.
+*He stands.*
+BROTHER. Lead on.
+(Assert following(cuthwin, actor).)
+---
+SITUATION say-office
+> [id say_office] [if you are at green] [when following(cuthwin, actor) and not stoneHallowed(party)] Have Brother Cuthwin say the words over the stone
+*Brother Cuthwin kneels on the warm stone in his wet habit and says the office for the dead, all of it, from memory, in the sleet. 'Who is it for?' he asks, getting up. 'Ammet Sallis,' you say. He says the name twice: once for the Plain Cloth, and once for himself. Then he goes back to the plunge, because he has discovered he likes it.*
+(20 minutes) (Assert stoneHallowed(party).) (Retract following(cuthwin, actor).)
+> [id set_pear] [if you are at green] [when not pearSet(party)] Set a dried pear on the stone
+*You set the pear down on the warm stone, the way one sets down a coin. The sleet does not touch it.*
+(2 minutes) (-1 wm_pear) (Assert pearSet(party).)

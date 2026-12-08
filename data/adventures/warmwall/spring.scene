@@ -1,0 +1,42 @@
+---
+id: warmwall
+title: The Warm Wall
+---
+THING hot_valve: the Hot Side's wheel, at hot_wheel
+WIDE. The wheel stands at nine, and the pipe beside it hums like a held note.
+EASED. The wheel stands at eight, and the pipe's note has dropped.
+Change ease "Turn the Hot Side's wheel back a notch" from wide to eased when willingToEase(maud) "Maud Veale watches your hand on the wheel and does not intend to give a notch while the Cold Side takes hers.".
+---
+THING cold_valve: the Cold Side's wheel, at cold_wheel
+WIDE. The wheel stands at nine, and the pipe beside it hums like a held note.
+EASED. The wheel stands at eight, and the pipe's note has dropped.
+Change ease "Turn the Cold Side's wheel back a notch" from wide to eased when willingToEase(nesta) "Nesta Thaxter stands in the doorway with her arms folded: she will not give a notch while the Hot Side takes hers.".
+---
+// A wheel eased alone is put back by its keeper at dawn, with some remark.
+EVENT hot_reopens when day(clock) > dawnDone() and hour(clock) >= 6 and state(hot_valve, eased) and not state(cold_valve, eased)
+*Maud Veale's wheel is back at nine by morning. She says nothing about it, and puts the towels out in thirds.*
+(hot_valve is wide) (Retract reassured(maud).)
+---
+EVENT cold_reopens when day(clock) > dawnDone() and hour(clock) >= 6 and state(cold_valve, eased) and not state(hot_valve, eased)
+*Nesta Thaxter has put her wheel back to nine in the night. 'I'm not a fool,' she tells the stove, loud enough to carry.*
+(cold_valve is wide) (Retract reassured(nesta).)
+---
+EVENT both_ease once when bothEased()
+*Through the floor, through the brick, you feel the pipes change their note together, as two voices do when they find the same pitch.*
+(seep is easing) (Set heat() to min(5, heat() + 1).)
+---
+EVENT dawn_cools_3 when day(clock) > dawnDone() and hour(clock) >= 6 and not bothEased() and heat() == 3
+*At dawn the pipes tick as they cool. The Hot Side's pool is a shade less than it was.*
+(Set heat() to 2.) (Set dawnDone() to day(clock).)
+---
+EVENT dawn_cools_2 when day(clock) > dawnDone() and hour(clock) >= 6 and not bothEased() and heat() == 2
+*At dawn the steam over the Hot Side's roof is thin and white and gone before it reaches the ridge. In the yard the sleet is melting off the slates more slowly.*
+(Set heat() to 1.) (Set dawnDone() to day(clock).)
+---
+EVENT dawn_cools_1 when day(clock) > dawnDone() and hour(clock) >= 6 and not bothEased() and heat() <= 1
+*At dawn the Hot Side's roof does not smoke. The water in both pools is the same temperature, and nobody has said so.*
+(Set heat() to 0.) (Set dawnDone() to day(clock).)
+---
+EVENT dawn_warms when day(clock) > dawnDone() and hour(clock) >= 6 and bothEased()
+*At dawn both roofs smoke, steadily, the way a roof does that is not being asked for more than it has.*
+(Set heat() to min(5, heat() + 1).) (Set dawnDone() to day(clock).)

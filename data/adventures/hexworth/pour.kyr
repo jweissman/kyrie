@@ -1,6 +1,5 @@
 Module hexworth "A Voice for Hexworth" {
   // ── Margery's seam, and the pot ─────────────────────────────────────────────────────────────────────────────────
-
   Action chip_seam(actor: group) "Chip the key out of Margery's pieces" {
     Requires able(actor) and at(actor, yard) and state(margery, broken) and keyTold(party) and holding(actor, crowbar).
     Time 1 hour.
@@ -19,10 +18,8 @@ Module hexworth "A Voice for Hexworth" {
     On success { Assert piersReady(party). }
     Result "You stand behind him with your hands on his, and let go a finger at a time. By the fourth ladle he is not shaking. By the sixth he has stopped looking at you, and is looking at the water. 'It's only the same thing slower,' he says.".
   }
-
   // ── The letters ─────────────────────────────────────────────────────────────────────────────────────────────────
   // Whatever is to be on her shoulder is cut in wax and set on the mould before the pour, and cannot be added after.
-
   Action letter_ebba(actor: group) "Have the letters BIG EBBA cut round her shoulder" {
     Requires able(actor) and at(actor, shed) and not poured() and not lettered(party).
     Time 30 minutes.
@@ -47,7 +44,6 @@ Module hexworth "A Voice for Hexworth" {
     On success { Assert lettered(party). Assert lettersEdric(party). }
     Result "You say it to her mouth, slowly, so that she will not have to ask you to say it again. Gundred does not move. 'There was no bell,' she says. 'It is on the tablet. Culver cleans it every Thursday.' She looks at the mould. 'Yes,' she says. 'Cut it.' She does not look at Piers while he does it, and Piers does not look at her.".
   }
-
   // ── The pour ────────────────────────────────────────────────────────────────────────────────────────────────────
   Action pour_alone(actor: group) "Stand back and let Gundred pour" {
     Requires able(actor) and at(actor, shed) and at(gundred, shed) and potReady() and not poured() and not trusted(party) and potAtLeast(1).
@@ -67,23 +63,6 @@ Module hexworth "A Voice for Hexworth" {
     On success { Set pouredAt() to watch(clock). Assert state(mould, poured). Assert pouredPiers(party). }
     Result "Gundred looks at him a long time. 'Hands on the shank,' she says. 'Not there. There.' He lifts. She stands behind him with her hands not quite touching his, as you stood behind him with water, and says in his ear the whole of the pour: the colour, the breath, the breath, the breath. At nine she says nothing at all. He tips. The thread goes down the runner like a drawn line and the mould takes it.".
   }
-
-  // What the pour will turn out to be, found out when the mould is broken.
-  Rule judge_cracked when state(mould, poured) and voice() == 0 and isCracked()
-    says "The sand over the mould ticks as it settles. Gundred has her hand flat on the clay, and takes it away." { Set voice() to 1. Set carry() to 0. }
-  Rule judge_dull when state(mould, poured) and voice() == 0 and isDull()
-    says "The clay settles with a dry little tick. Gundred listens for it through the soles of her boots, and says nothing." { Set voice() to 2. Set carry() to 1. }
-  Rule judge_soft when state(mould, poured) and voice() == 0 and isSoft()
-    says "Under the sand the clay settles, with a shiver in it. Gundred puts her ear to the mould, forgetting she cannot use it, and then her forehead." { Set voice() to 3. Set carry() to 2. }
-  Rule judge_brittle when state(mould, poured) and voice() == 0 and isBrittle()
-    says "The mould ticks as it cools, a little too fast. Gundred counts it under her breath." { Set voice() to 4. Set carry() to 3. }
-  Rule judge_small when state(mould, poured) and voice() == 0 and ironIn() == 0 and leadIn() < 2 and tinIn() >= 2 and copperIn() <= tinIn() * 6 and copperIn() >= tinIn() * 3 and not potAtLeast(9)
-    says "The mould ticks as it cools, quickly, like a small clock." { Set voice() to 5. Set carry() to 3. }
-  Rule judge_fair when state(mould, poured) and voice() == 0 and ironIn() == 0 and leadIn() < 2 and tinIn() >= 2 and copperIn() <= tinIn() * 6 and copperIn() >= tinIn() * 3 and potAtLeast(9) and not potAtLeast(12)
-    says "Gundred sits down on an upturned bucket as the mould begins to tick, and does not seem to know she has sat." { Set voice() to 6. Set carry() to 4. }
-  Rule judge_great when state(mould, poured) and voice() == 0 and ironIn() == 0 and leadIn() < 2 and tinIn() >= 2 and copperIn() <= tinIn() * 6 and copperIn() >= tinIn() * 3 and potAtLeast(12)
-    says "The sand over the mould ticks as it settles, slow and even, like someone sleeping in the next room. Gundred stands with her forehead against the clay, as she has stood at four hundred and six moulds, and does not move." { Set voice() to 7. Set carry() to 5. }
-
   Action break_out(actor: group) "Break out the mould" {
     Requires able(actor) and at(actor, shed) and state(mould, poured) and watch(clock) >= pouredAt() + 72 and voice() > 0 and holding(actor, crowbar).
     Time 30 minutes.
@@ -102,7 +81,6 @@ Module hexworth "A Voice for Hexworth" {
     On success { Assert state(mould, out). Set voice() to 1. Set carry() to 0. }
     Result "Gundred says, 'No.' She says it once, and does not stop you. The first plate comes away and the air gets in. There is a sound like a spoon on a glass, from inside the clay, and then the bell is standing there in her own ruin, a hair of dark running up the lip, steaming.".
   }
-
   // The bell goes up.
   Action hang_bell(actor: group) "Haul the bell to the square and hang her in the frame" {
     Requires able(actor) and at(actor, shed) and state(mould, out) and crewLent(party).
@@ -110,7 +88,6 @@ Module hexworth "A Voice for Hexworth" {
     On success { Assert state(mould, empty). Assert at(newbell, square). Assert state(newbell, cast). }
     Result "Hasket's cutters have her on a sledge in a quarter of an hour, and up the frame on three ropes in an hour and a half, with a great deal of singing, none of it in time. When she swings clear for the first time, all forty feet of the frame sway, and the singing stops.".
   }
-
   // ── The ringing ─────────────────────────────────────────────────────────────────────────────────────────────────
   Action ring_bell(actor: group) "Ring the bell" {
     Requires able(actor) and at(actor, square) and state(newbell, cast) and not fogged().
@@ -130,9 +107,6 @@ Module hexworth "A Voice for Hexworth" {
     Result "You ring. It is a soft moan, and the fog drinks it in a hundred paces. You ring on anyway." when voice() == 3.
     Result "You ring, and the dull note drops dead at the edge of the square.".
   }
-  Rule brittle_goes when state(newbell, cast) and voice() == 4 and rings() >= 3
-    says "On the third stroke a note comes out of the bell that is not a note at all, and a sound like a tray of cutlery dropped from a height. A hair of dark runs up the lip from the place under the shoulder, as you watch." { Set voice() to 1. Set carry() to 0. }
-
   Action light_lamps(actor: group) "Fill and light the lamps along the track" {
     Requires able(actor) and at(actor, stile) and fogged() and not lampsSet(party) and quantity(actor, gold) >= 2.
     Time 1 hour.

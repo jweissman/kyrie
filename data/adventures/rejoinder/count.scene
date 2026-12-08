@@ -1,0 +1,55 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+// ── The Ash's count, where it has begun ────────────────────────────────────────────────────────────────────────
+// If the Ash has begun to count the marches, a tally-sergeant comes to the Rim gate with a grey board to list who
+// stands at which cairn, and what comes back to them. The Rim has a custom for a thing it does not wish to be
+// counted by: wool.
+THING board: the Ash's tally-board, nowhere
+STANDING. A grey tally-board stands against the gate-hut wall on two legs, ruled in columns: CAIRN, HOUSEHOLD, HEARD.
+REFUSED. A grey tally-board stands against the gate-hut wall with a twist of grey wool hung from its top rail. Nobody has written anything on it since.
+Change refuse "Hang a twist of grey wool on the tally-board" from standing to refused consuming rj_wool.
+---
+SITUATION ash-road at road
+[when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs)] [as sign] *Under the village board someone has pinned a grey notice: THE COUNT WILL BE TAKEN AT THE RIM ON RETURN NIGHT. Under it, in a child's hand: it is not a thing you can count.*
+---
+PERSON edric: Edric Pole, nowhere
+Role "a tally-sergeant of the Ash". Ancestry human. Pronouns he. Manner grim. Peaceable.
+Arrives at gate when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs) and watch(clock) >= 48.
+ARRIVES:
+*A tall man in grey comes up the Rim road with a board on his back and two clerks behind him carrying stools. He sets the board against the gate-hut wall as if it were a thing he has done in a great many villages, and opens a book.*
+GREETS:
+EDRIC (says the tally-sergeant). Pole. Edric. For the count. The Reply gives each cairn back its own, I am told. I want to know who stands at which cairn, and what they hear.
+*He eyes the canyon.*
+EDRIC. I do not understand canyons.
+AGAIN:
+EDRIC POLE (without looking up). Pole. Still counting.
+---
+SCENE pole-why with edric
+> [id pole_why] [once] Ask Pole what the count is for
+POLE. What a village says about the Ash. In a year, where it thought no one was listening. I am told it all comes back.
+*He taps the book.*
+EDRIC. The Ash will wish to know whether the Rim is for it or against.
+*A clerk coughs.*
+EDRIC. I should say the Rim is for itself.
+(learn count_known)
+> [id pole_ines] [once] Ask Pole whether he has asked the Warden's leave
+POLE. I asked. She said the cairns are lent, not listed. And that the Rim has wool for what it will not have counted.
+*He frowns at the book.*
+EDRIC. I have no column for wool.
+(learn wool_known)
+---
+EVENT board_up when at(edric, gate) and not at(board, gate) and not state(board, refused)
+(board to gate)
+---
+EVENT fa_turned when sendingOver() and fatedOwn(party) and not fatedAsh(party) and ashTurned(party)
+*Edric Pole's report from Rejoinder is said to be one line: the Rim is not countable. His superiors are consulting a lawyer about wool.*
+(fatedAsh)
+---
+EVENT fa_counted when sendingOver() and fatedOwn(party) and not fatedAsh(party) and befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs)
+*Edric Pole's board lists the households at cairns three, nine and fourteen, and what each was heard to say. The Rim has been counted, and knows it; by Lammas there will be wool on every latch in the vale.*
+(fatedAsh)
+---
+EVENT fa_none when sendingOver() and fatedOwn(party) and not fatedAsh(party)
+(fatedAsh)

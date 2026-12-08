@@ -1,0 +1,82 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+PERSON orla: Orla Pendle, at kitchen
+Role "a widow of the orchard end". Ancestry human. Pronouns she. Manner stoic. Peaceable. Uses go.
+Plans 14 steps.
+*The door is opened by a woman on a stick, with flour to the elbow and nothing in the kitchen to use it on.*
+ORLA (she says). If you are collecting for the Return supper, (beat) I have given.
+*She looks at you properly.*
+ORLA. No. Strangers. Come in, then. I have wanted a stranger since March.
+AGAIN:
+ORLA. You. Be seated. You make the room smaller. It is an improvement.
+FAREWELL:
+ORLA. Half past ten. Don't be late for it. It isn't a thing that waits.
+---
+SCENE orla-why with orla
+> [id orla_why] [once] Ask Orla what she wants with a stranger
+ORLA. A stranger buying wool is only a stranger. If I go to the Last Word, Jessamy Dole sells it me with a face on. By the soup, the whole village has it.
+*She turns the stick over in her hands.*
+ORLA. I want one twist, for my cairn. I will do the hanging myself; it has to be me. I would be obliged if you said nothing.
+(learn orla_wants_wool)
+> [id orla_story] [once] [if you know orla_wants_wool] Ask Orla what she means to keep out of her ears
+ORLA (CONT'D). You are strangers, so it is not forestalling, it is weather.
+*She sits, which takes a moment.*
+ORLA. This time last year Jory sold the lower orchard behind my back. For the surgeon.
+*She touches her hip.*
+ORLA. He did not ask, because I would have said no. I found out at the Sending, at the cairn, with the whole Rim listening. I said what I said into the Reply. There you never have to face it afterwards. Then go. Go, and good riddance. I turned my back and went down the steps.
+*She looks at the cup that is washed.*
+ORLA. In Sowing he caught a cough. And tonight I shall hear myself.
+(learn orla_story)
+> [id orla_jory] [once] [if you know orla_story] Ask Orla about Jory
+ORLA (and does not look at the horn). He called the cows with that. He said things in the wrong order. He would tell you the roof leaked after he had mended it. He would say the barn was on fire when it was out.
+*She very nearly smiles.*
+ORLA. He sold the orchard, and told me the pear-trees were past it.
+(learn jory_order)
+> [id orla_wool] [once] [if you know orla_wants_wool] [unless woolPromised] Tell Orla you will fetch her the wool
+ORLA (and counts it onto the table like a woman who has counted it before). Two coin. One twist. Not a word at the Last Word. If you can't manage that, say it is for a hat.
+(woolPromised) (2 gold more)
+> [id orla_stand] [once] [if you know orla_wants_wool] [unless orlaTrust] Ask Orla if you may stand at cairn three with her
+*She looks at you for a while.*
+ORLA (she says). Folk don't. There are two hollows, a yard apart, and one of them has been empty since Sowing.
+*She nods at the door.*
+ORLA. It is a kindness. I will not call it more. Half past ten, if you are coming.
+(orlaTrust)
+> [id orla_brace] [once] [if you know two_voices] [when not orlaStays(party)] Tell Orla that Ines says there are two voices for cairn three
+*Orla is quite still.*
+ORLA. Two. Mine, and.
+*Her hand finds the stick.*
+ORLA. I was on the second step down. I was already on the second step.
+*She looks at the washed cup for some time.*
+ORLA. It was a long wait, to be told. I do not know that I can stand it.
+*Then, to the cup:*
+ORLA. I'll stand.
+(orlaStays) (orlaTrust) (forestalled)
+> [id orla_late] [once] [if you know jory_words] [when jorySpoken(party) and not orlaHeard(party)] Tell Orla Jory's words
+*She hears it out with her eyes shut. At the end she says, 'Mind the step,' but not to you, and not to anyone. After a while she gets up, and fills the kettle, and stands with her back to the room and her hand flat on the dresser beside the horn. 'It was wet,' she says. 'It's always wet.'*
+(orlaHeard) (orlaToldLate) (forestalled)
+> [id orla_horn] [once] [when orlaHeard(party) and not orlaGaveHorn(party)] Ask Orla about the horn
+*'Take it,' says Orla, and takes it off the dresser before you can say anything. 'He would want it used. Better used badly than kept well. If it's cows you're calling, it's the second note.'*
+(orlaGaveHorn) (+1 jory_horn)
+> [id orla_give_wool] [once] [if orla is at c3] [if you hold rj_wool] [if woolPromised] [when not woolHung(party)] Give Orla the twist of wool for cairn three
+*Orla takes it without looking at it, and ties it to the cairn's top in a single hitch, the way you tie a dog you do not mean to leave.*
+ORLA. There.
+*Her voice is steady.*
+ORLA. That's a refusal, and it's mine.
+(Spend rj_wool from actor.) (woolHung)
+---
+// At the cairn, after her own voice, before his.
+SITUATION orla-stay-hand
+> [id orla_stay_hand] [if you are at c3] [if orla is at c3] [if orlaTrust] [when orlaVoice1(party) and not orlaStays(party) and not orlaMuffled(party) and not jorySpoken(party)] Put your hand over Orla's on the cairn, and say nothing
+*Her hand is cold and dry. She has turned half toward the steps; at your hand she stops, as one stops at a name. She does not look at you. She stays.*
+(time 0) (orlaStays) (learn orla_held)
+> [id orla_stay_ask] [if you are at c3] [if orla is at c3] [unless orlaTrust] [when orlaVoice1(party) and not orlaStays(party) and not orlaMuffled(party) and not jorySpoken(party)] Ask Orla to stay for one breath more
+YOU. One breath. You were on the second step last time.
+*She stops with her stick in the air, and then she puts it down.*
+(check persuasion fair) (time 0) (orlaStays) (learn orla_held)
+OTHERWISE:
+ORLA (in the voice of a closing door, and takes her stick, and goes). You are kind.
+> [id orla_stay_rite] [if you are at c3] [if orla is at c3] [when capable(actor, rites) and orlaVoice1(party) and not orlaStays(party) and not orlaMuffled(party) and not jorySpoken(party)] Say the blessing for the dead over cairn three, for Jory Pendle
+*It is the short blessing, said low. At the name she turns her head; at the end of it she has put her stick against the cairn, like a person who has decided to be present.*
+(time 0) (orlaStays) (learn orla_held) (orlaTrust)

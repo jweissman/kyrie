@@ -1,0 +1,65 @@
+---
+id: rejoinder
+title: Rejoinder
+description: Rejoinder, a village on the lip of the Reply, a canyon that gives back whatever is shouted into it after a year; on the day of Return Night, with a night of voices to come.
+---
+// ── The way in ────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+[id road_scene] *The road comes round the last shoulder of the hill and the ground stops. Beyond a fence of lashed poles the Reply opens: a red cliff, a mile of air, a floor too far down to have weather. Rejoinder sits along its lip like something that came to look and stayed.*
+[id road_board] [as sign] *A board is nailed to the fence-post: RETURN NIGHT. THE RIM IS OPEN TO ALL AT DUSK. WOOL AT THE LAST WORD. NO SHOUTING ON THE RIM TILL THE SENDING. Under it, in another hand: NOR AFTER.*
+[id road_wind] [as ambience] *Every latch in the village has a twist of grey wool hung on it, and not one has a sound to keep out.*
+---
+SITUATION square-scene at square
+[id square_scene] *A square of beaten earth with a well, a long bench and a great many people being polite to one another. It is the day of Return Night, when everyone has something to hear and nobody will say what.*
+[id square_wool] [as feature] *A twist of grey wool hangs on every latch and every gatepost, and a few on people's hats.*
+[id square_quiet] [as ambience] *Two neighbours who have not spoken since Lammas nod, with great care, as if each were carrying the other's eggs.*
+---
+SITUATION taproom-scene at taproom
+[id taproom_scene] *The Last Word: a low room, a long table, a fire laid and not lit. On the shelf by the door, grey wool in baskets under a card that says ONE PENNY, crossed out and written over twice.*
+[id taproom_man] [unless you know tobe_seen] [as feature] *A man lies along the bench by the window with a hat over his face and a cord of many knots looped round his wrist.*
+[id taproom_cord] [if you know tobe_seen] [as feature] *Tobe Merriweather's knotted cord hangs from his wrist, a different knot for every errand he has been trusted with.*
+---
+SITUATION kitchen-scene at kitchen
+[id kitchen_scene] *A kitchen with the shutters closed in the afternoon. A man's coat hangs on the back of the door, brushed. On the dresser a tin horn on a string. On the table, a cup and a cup, one washed.*
+[id kitchen_horn] [as feature] *The tin horn has a bite worn in its mouthpiece. It is the shape of a man who called cows.*
+---
+SITUATION dairy-scene at dairy_room
+[id dairy_scene] *A cold slate room that smells of whey and iron. Cheeses in rows on slatted shelves, each with a date in chalk, the dates in one square hand running back and back. By the churn, high on a nail where the wet won't reach it, a boy's cap.*
+[id dairy_cap] [as feature] *The cap is too small for anyone in the house now, and has been dusted.*
+---
+SITUATION fields-scene at fields
+[id fields_scene] *A long field ploughed to the fence on the Reply, the furrows so straight they look ruled. At the headland a plough stands with the horse out of it, asleep on its feet, and a big man sits on the shaft with his hands between his knees looking at the cliff.*
+[id fields_line] [as feature] *The last furrow of every year runs along the Calloways' boundary fence, where the Calloways' blue washing hangs, and stops exactly at the corner.*
+---
+// ── The Rim ───────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION gate-scene at gate
+[id gate_scene] *A hut of grey stone built into the fence where the Rim path starts, with a bench outside it and a bell-rope nobody pulls. The path goes along the lip between posts and cairns, a whitewashed number on each, and out of sight round the bend. The air that comes up from the Reply smells of stone, and faintly of last year.*
+[id gate_stair] [as feature] *Beside the hut a stair goes down into the cliff, worn in the middle, with a basket of wool at its head and a sign: THE WOOL STAIR. FOR THOSE WHO WOULD RATHER HEAR IT ALL.*
+---
+SITUATION c3-scene at c3
+*Cairn three: a waist-high pile of red stones with a flat top worn smooth by two hands. In the ground to either side of it a boot has made a hollow, and the hollows are a yard apart.*
+---
+SITUATION c9-scene at c9
+*Cairn nine, the Calloways': whitewashed that morning, the neatest on the Rim. A folding stool beside it, and on its top a flask, set down by someone who has set it down there every night this week.*
+---
+SITUATION c14-scene at c14
+*Cairn fourteen: broad and low and lichened to the colour of old cheese. Beside it a flat stone has been laid for one person to sit on, and one person has sat on it, and nobody else.*
+---
+SITUATION c20-scene at c20
+*Cairn twenty: neither neat nor old, a rental, with a rope handle set in one stone for people who lean out too far. It has had a great many strangers, and has the look of having liked most of them.*
+---
+SITUATION c40-scene at c40
+*Cairn forty, at the end where the fence turns: a cairn no household holds. Its top is as clean as a plate. Somebody washes it. Nobody has been seen to.*
+---
+SITUATION brink-scene at brink
+*The path ends in a ledge as wide as a table, and the Reply opens in front of you: red cliff on three sides, a mile of air, a floor of pale stone with nothing on it. The ledge is worn into two hollows for boots. This is where the Callers stand.*
+---
+SITUATION floor-scene at floor
+[id floor_scene] *The floor of the Reply is flat as a threshing-floor and scoured smooth, the cliffs going up on three sides to a strip of sky. Nothing grows. Under each cairn a mile above lies a pale patch the shape of a doorstep, where whatever is shouted comes down.*
+[id floor_cold] [as feature] *It is very still. Sound has been laid down here so often that the air has a grain.*
+---
+// The Reply itself: a wonder, there whether or not any errand leads to it. Listened to by day it leaks a stray word.
+THING reply: the Reply, at brink
+Wonder unknown unique for aesthetic, cultural, spiritual "A canyon that keeps what it is given. Whatever is shouted over its lip goes down into the red, and is held, and is given back after a year to the night, in the order it was given, to the doorstep it left from. Nobody has ever found the place where it is kept.".
+KEEPING. The Reply lies open below the ledge, a mile of air, and holds still the way a person does who is about to be told something.
+Tries listening.

@@ -1,11 +1,5 @@
 Module windfall "Windfall" {
   Relation wdfDangerSettled(group). Relation wdfRiHelped(group).
-
-  Person wdf_counting_party "five orchard tithe-men under Warden Sol Darn" nowhere {
-    Role "old tide-gate surveyors pressed into the orchard levy to seize the first windfall tithe". Ancestry human. Calling warrior. Level 3. Numbers 5.
-    Temperament obedient. Uses go, assail. Plans 4 steps.
-    Warns "Five tithe-men carry ash staves and measure sacks at the gate. Warden Sol Darn has marked the orchard’s first picking.".
-  }
   // The Ash's count, staged with this place's own words (data/situations/ash-count: OR-2162).
   Stage count "the Ash's count" of ash-count at road {
     hiding bound to sluice_house.
@@ -35,9 +29,4 @@ Module windfall "Windfall" {
     On success { Spend wf_sack from actor. Assert wdfDangerSettled(actor). Retract at(wdf_counting_party, road). }
     Result "Warden Venn takes the windfalls for the tithe. His men leave the road open to the orchard.".
   }
-  Topic wdf_ri_help with tamsin "Ask Tamsin for windfalls for the Rì’s road party" when befell(company_sworn_ri) and not wdfRiHelped(actor) once {
-    Says "Tamsin gives you a grain-sack of bruised apples. “They’ll take fruit before they take a name. Keep the sack where Warden Venn can see it.”".
-    On discuss { Assert wdfRiHelped(actor). Give wf_sack to actor. }
-  }
-
 }

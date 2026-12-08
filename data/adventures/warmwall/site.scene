@@ -1,0 +1,54 @@
+---
+id: warmwall
+title: The Warm Wall
+description: Seethe: one long bath-hall at the foot of the Brynach fells, cut in two by a brick wall, with a hot spring behind it going cold.
+---
+// ── Places ─────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+[id road_scene] *The drove road comes down off the tops between walls of black stone, and ends in steam. Under it a long roof lies smoking at both ends, and a brick wall rises through the ridge, so that the slates are blue on one side of it and red on the other.*
+[id road_sleet] [when not dark()] *Sleet comes across the fell sideways. Somewhere below the road, in the white, a cattle-bell clanks in the folds where the drove has penned its herd, and a boy is telling the animals something in a low voice, off the note.*
+[id road_dark] [when dark()] *The only light on the whole fell is two windows under one roof, one yellow and one white.*
+---
+SITUATION yard-scene at yard
+[id yard_scene] *A cobbled yard in front of one long roof, and a stone step along the whole front of it, with a door at each end: the Hot Side's brown, the Cold Side's green. Steam leaves the slates in both directions.*
+[id yard_step] *The step is worn into a hollow in the middle, where, apparently, people have sat down.*
+[id yard_gill] [as feature] *Two iron mains run up the beck behind the roof, one painted brown, one green, side by side, like two people walking out of speaking distance.*
+---
+SITUATION hot-hall-scene at hot_hall
+*A hall of scrubbed boards that smells of hot wool and lye. Boots stand in a rack by size; towels lie on a counter in thirds; a bell hangs by the door that has never needed ringing. The east wall is brick, and newer than the rest, and warm to the hand.*
+---
+SITUATION hot-room-scene at hot_room
+[id hot_room_scene] *A long stone pool under a vault, steam standing in the lamplight. At the far end an arch has been bricked up, the new brick pale among the old, like a patch on a sleeve.*
+[id pool_hot] [when heat() >= 3] *The water is hot enough to make you swear, quietly, as you go in.*
+[id pool_warm] [when heat() == 2] *The water is warm: very warm, the way a held breath is. Nobody in it mentions that it was hotter at Michaelmas.*
+[id pool_tepid] [when heat() <= 1] *The water is the temperature of a cup of tea left standing. The steam is mostly the lamps.*
+---
+SITUATION steam-scene at steam
+[id steam_scene] *A low black room of stone benches and one iron door, so full of steam that you find the walls with your hands. Voices go through it as through water, and nobody here can see whose they are.*
+[id steam_wall] *The far wall is not warm. It is damp and cool, and on the other side of a yard of brick somebody is splashing.*
+---
+SITUATION hot-wheel-scene at hot_wheel
+*A stone room of pipes and shelves of linen, with a great copper kettle on a fire-bed. A wheel the size of a cart-wheel stands at head height on a post, and the brass pointer beside it reads nine. Low in the east wall is a small square door with a latch, brighter than anything else in the room.*
+---
+SITUATION cold-hall-scene at cold_hall
+[id cold_hall_scene] *A long low room with a stove, a table for twelve and a row of cots under blankets in blue and white check. The west wall is brick, and newer than the rest. Somebody has been swimming: there are wet footprints from the plunge to the stove, and a trail of ice.*
+[id cold_hall_warm] *The brick is warm. On this side as on the other.*
+---
+SITUATION plunge-scene at plunge
+[id plunge_scene] *A stone tank of green water under a skylight, ice at its edges. A bench, a row of hooks, and over them a sign in a very large hand: IN.*
+[id plunge_arch_seen] *On the pool side the plunge's far wall is plain brick. A bricked arch shows in it, grey with whitewash, as if somebody had wanted to be sure it was not mistaken for a wall.*
+---
+SITUATION green-scene at green
+*A drying green behind the Hot Side, sheets hung on lines in frozen planks. In the corner, one flat stone the size of a table-top, with no snow on it, and the grass around it green in the sleet.*
+---
+SITUATION gill-scene at gill
+*The gill path climbs beside the two mains, which tick as the water goes through them. The brown pipe ticks faster. Higher up, steam stands in a cleft of the rock.*
+---
+SITUATION throat-scene at throat
+*A cave full of warm mist, and in it a stone cistern the size of a cart, with a crack in the floor beneath it where the water comes up. Both mains leave from the cistern's west lip, side by side.*
+---
+// ── The spring ─────────────────────────────────────────────────────────────────────────────────────────────────
+THING seep: the cold seep, at throat
+Tries looking.
+WEEPING. Along the cistern's south edge cold water weeps out of the rock and drops into the warm, with a sound like a tongue clicking.
+EASING. The weeping along the cistern's south edge has slowed to an occasional click.

@@ -1,0 +1,102 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+PERSON ines: Ines Larkin, at gate
+Role "the Warden of the Rim". Ancestry human. Pronouns she. Manner stoic. Peaceable. Uses go. Plans 14 steps.
+*The old woman on the bench has her face turned to the Reply and her hands in her lap, and says before you speak:*
+INES. More than one, fewer than a crowd, none of you from here. Good morning. A cairn is a coin. Wool is at the Last Word. Please do not shout.
+AGAIN:
+INES LARKIN. Ah. Still here, and still not shouting. You are doing well.
+FAREWELL:
+INES. Mind the edge. It has never once minded you.
+---
+SCENE ines-how with ines
+> [id ines_how] [once] Ask Ines how the Reply works
+INES. It keeps what you give it. A year to the hour, in order, to the cairn it went out from. Not before. Not twice.
+*She turns her face a little toward the canyon, as one turns toward a stove.*
+INES. Folk ask me whether it lies. It is a hole in a hill. It has no need.
+(learn how_reply)
+> [id ines_forestall] [once] Ask Ines what forestalling is
+INES (CONT'D). Telling what you shouted. Or telling what another shouted. That is worse, and is called conversation.
+*She taps the bench with a finger like a root.*
+INES. It is no crime. I have never met a woman who did it and was glad.
+(learn forestall_known)
+> [id ines_wool] [once] Ask Ines about the wool
+INES. A refusal. Hung on a cairn by the one who holds it, and no one else. The voice goes into the wool and is spent.
+*A pause.*
+INES. It has never been forbidden. I have never sold any. You may take that as an opinion.
+(learn wool_known)
+> [id ines_cairn] [once] Ask Ines about taking a cairn for the night
+INES (CONT'D). Twenty is free. A coin, and it is yours till the Sending. Stand at it, and shout from it at dawn.
+*She turns her face to you.*
+INES. What you shout waits here a year, for whoever holds the cairn then. That may not be you.
+(learn cairn_known)
+> [id ines_three] [once] [if you know orla_story] Ask Ines what the Reply has for cairn three
+*'No,' says Ines, pleasantly, as one says no to a third helping. Then, after a while: 'I have been Warden fifty-one years and forestalled nothing, and I shall not begin with strangers.' She folds her hands the other way. 'I will say what is not a forestalling but an arithmetic. There are two voices for cairn three tonight. Not one.'*
+(learn two_voices)
+> [id ines_sorry] [once] Ask Ines whether anyone has been sorry to hear their year
+INES. Oh, a great many. It is not the same as being sorry they heard it.
+*She considers.*
+INES. I have never in my life known anyone to hang wool and be better for it by Lammas. Two or three said they were. They said it loudly.
+(learn wool_known)
+> [id ines_forty] [once] Ask Ines whose cairn forty is
+INES. Nobody's. It is at the end. It is where the wind turns.
+*Her face does not move.*
+INES. I wash it.
+(learn forty_asked)
+> [id ines_forty_more] [once] [if you know forty_asked] Ask Ines why she washes a cairn nobody holds
+INES. Because a doorstep should be clean. Even if no one is coming.
+*And then, more dryly, to the Reply:*
+INES. You see how it is, with a stranger. They ask, and one answers.
+(learn doorstep_known)
+---
+SITUATION rent-cairn
+> [id rent_cairn] [if you are at gate] [if ines is at gate] [unless holdsCairn] Take cairn twenty from Ines for the night, for a coin
+*Ines holds out her hand without turning her head, and the coin goes into it as into a pocket she has not checked in thirty years.*
+INES. Twenty. Past the Hallets', before the end. Mind the rope.
+(5 minutes) (pay 1 gold) (holdsCairn)
+---
+// ── Jessamy Dole, who keeps the Last Word ──────────────────────────────────────────────────────────────────────
+PERSON jessamy: Jessamy Dole, at taproom
+Role "the keeper of the Last Word". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+Sells rations for 2 coin from 8. Sells rj_wool for 1 coin from 20.
+Offers lodging "a bed and a bowl, to be got through before ten" for 3 coin.
+*A woman with her sleeves rolled to the shoulder is wiping the same piece of table.*
+JESSAMY (she says). Wool's a penny. Beds are three. The soup is what it is.
+*She wipes.*
+JESSAMY. Don't tell me what you came to hear, dear. I've been told nine things since breakfast, and I am full.
+AGAIN:
+JESSAMY. Still not telling me. Good. Soup?
+---
+SCENE jessamy-wool with jessamy
+> [id jessamy_wool] [once] Ask Jessamy who is buying wool
+JESSAMY (CONT'D). Everyone, dear. It is like umbrellas. Nobody hangs it, and everybody has a twist about them in case.
+*She wipes.*
+JESSAMY. Except those that need it. They don't buy it here. They send a child.
+(learn wool_known)
+> [id jessamy_wat] [once] Ask Jessamy about the thin man in the sea-coat
+JESSAMY (CONT'D). Hm.
+*Jessamy looks at the back of his head with a professional's tenderness.*
+JESSAMY. That's Wat Hallet, which he doesn't know I know. I'd know that back at a mile; I put a poultice on it when it was nine.
+*She lowers her voice by exactly one-third.*
+JESSAMY. Four years gone. He came in at six this morning for a small beer, and he's had it since. Don't touch his shoulder. Put the soup near.
+(learn wat_known)
+> [id jessamy_dacey] [once] Ask Jessamy about Dacey Whitlow
+*'The ploughman? Sweet as a loaf. Six springs he's ploughed along the Calloways' fence, to the inch. The Calloways have noticed. So has the horse.' Jessamy lowers her voice. 'Last Frost he paid Tobe a day's wages in advance. What for, I can't say. That would be forestalling.' She wipes. 'But I'd put money on the Calloways' girl.'*
+(learn dacey_paid)
+> [id jessamy_tobe] [once] Ask Jessamy about the Caller asleep on the bench
+*'Tobe Merriweather. Best voice on the Rim, and sober till half-past twelve.' She sighs. 'Thirty years he's had the Callers' bell, and four the shakes. Want his help? Buy him a small beer. Don't let him see why.'*
+(learn tobe_beer)
+---
+SITUATION feed-tobe
+> [id feed_tobe] [if you are at taproom] [if tobe is at taproom] [unless tobeFed] Buy Tobe a small beer, and one for the table
+*Jessamy draws it without being asked twice, and sets it on the bench by the sleeper's elbow with a small noise. The hat lifts an inch. A hand comes out from under it, finds the beer without looking, and takes it back under, like a tortoise with a gift.*
+(10 minutes) (pay 1 gold) (tobeFed)
+---
+SCENE seat-reflection with ines
+> [id seat_reflection] [once] [if you know ines_word] Ask Ines what the Reply teaches a king
+INES. Everything said comes back. A year late, to the doorstep it left from.
+*She turns her face toward the canyon.*
+INES. Tell Dun Rì to mind what he shouts. A Warden said so.
+(learn seat_witness)

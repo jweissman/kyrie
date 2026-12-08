@@ -2,10 +2,14 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "folk.kyr",
+    "folk.scene",
     "endings.kyr",
+    "endings.scene",
     "voices.kyr",
     "count.kyr",
+    "count.scene",
     "placed.kyr"
   ],
   "rules": [

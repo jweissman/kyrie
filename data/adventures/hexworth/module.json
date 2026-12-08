@@ -2,11 +2,17 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "foundry.kyr",
+    "foundry.scene",
     "pour.kyr",
+    "pour.scene",
     "folk.kyr",
+    "folk.scene",
     "endings.kyr",
+    "endings.scene",
     "count.kyr",
+    "count.scene",
     "company.kyr"
   ],
   "rules": [

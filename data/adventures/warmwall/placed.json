@@ -2,12 +2,18 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
     "spring.kyr",
+    "spring.scene",
     "folk.kyr",
+    "folk.scene",
     "door.kyr",
+    "door.scene",
     "voices.kyr",
     "endings.kyr",
+    "endings.scene",
     "count.kyr",
+    "count.scene",
     "placed.kyr"
   ],
   "rules": [

@@ -1,0 +1,32 @@
+---
+id: hexworth
+title: A Voice for Hexworth
+description: Hexworth, a peat town on the lip of the Sour Edge, whose bell has cracked, and a founder's yard where a new one must be poured before the fog.
+---
+SITUATION approach-scene at approach
+[id approach_scene] *The road comes up out of the lowland hedges to a town with no wall, only a low frame of black timbers standing in the middle of it, empty. North of the roofs the ground stops being ground. It goes on, brown and level, under a sky exactly its own height.*
+[id approach_edge] *Nobody walks on the Edge for pleasure. A cart-track runs out onto it and is gone in a mile.*
+---
+SITUATION square-scene at square
+[id square_scene] *A square of trodden peat-ash round a bare timber frame, forty feet up, with a rope hanging from nothing. Under it someone has made a heap.*
+[id square_doors] [as feature] *The doors are low and the knockers are brass, most of them, and bright in the way brass is when it is the one thing in the house that is polished.*
+[id square_fog] [when fogged()] *The fog has come down to the roofs. The frame is a post and a cross-piece and then it is nothing.*
+---
+SITUATION yard-scene at yard
+*A yard of clinker and clay behind a high gate. Trestles, a sledge leaning on a wall, and a smell of cold ash. Whatever lies on the trestles has had a tarpaulin pulled half off it.*
+---
+SITUATION shed-scene at shed
+*A long shed, warm and smelling of loam and horsehair. At one end a furnace with a crucible-pit before it; at the other, sunk in the floor to its shoulders in sand, a clay mould the shape of a bell, with a small black mouth at its crown.*
+---
+SITUATION nave-scene at nave
+*A low chapel with whitewashed walls and a damp floor. Tablets line the north wall, mostly of men, mostly drowned in the same four feet of ground.*
+---
+SITUATION taproom-scene at taproom
+*A brewhouse with a front room for drinking, and through an arch a great copper kettle on a brick hearth, and a smell like warm bread.*
+---
+SITUATION stile-scene at stile
+[id stile_scene] *The last stile before the Edge: two posts, a step, and the moor beyond going away without any mark. A track of cut turves leads out, and a row of iron lamp-hooks stands in the ground beside it at the height of a man's chest.*
+[id stile_fog] [when fogged()] *The fog is the colour of the inside of a shell. At the second hook it has already eaten the track.*
+---
+SITUATION burn-scene at clamp
+*A clearing in a stand of birch, and in the middle of it a low hump of turf smoking from forty small holes, like a loaf of bread that has been set to sulk.*

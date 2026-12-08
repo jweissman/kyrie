@@ -1,0 +1,128 @@
+---
+id: rejoinder
+title: Rejoinder
+---
+PERSON tobe: Tobe Merriweather, at taproom
+Role "the Caller". Ancestry human. Pronouns he. Manner jovial. Peaceable. Uses go. Plans 14 steps.
+Known as "a man asleep under a hat" when not acquainted(tobe, party).
+*The hat lifts an inch.*
+TOBE (says the man under it). If it is a message, (beat) it is a shilling the word. I do not shout till the sun is behind the Brink.
+*A pause.*
+TOBE. Lower your voice. I have never asked that of anybody.
+AGAIN:
+TOBE (without moving the hat). You again. You have a carrying walk.
+FAREWELL:
+TOBE. Don't shout. Such a waste, in this weather.
+---
+SCENE tobe-trade with tobe
+> [id tobe_trade] [once] Ask the sleeper what he does
+TOBE (CONT'D). Merriweather. Tobe. The Caller.
+*He pushes the hat back; the face under it is the colour of cold porridge.*
+TOBE. Tell me the words and whose cairn they go to. I stand on that cairn and give them to the Reply. In a year they arrive in my voice, and nobody minds the postman.
+*He sniffs.*
+TOBE. Best voice on the Rim. The Reply and I agree on that.
+(learn tobe_seen)
+> [id tobe_silence] [once] Ask Tobe what a Caller never says
+TOBE (CONT'D). What he shouted.
+*He sits up, which costs him.*
+TOBE. Not to the sender, not to the cairn, not to the Warden, not to his mother. A person who forestalls is rude. A Caller who forestalls is finished: the bell goes on the Warden's bench and the trade goes with it.
+*He looks at the bell on the nail as at a child.*
+TOBE. Thirty years.
+(learn caller_silence)
+> [id tobe_cord_no] [once] [when not tobeFed(party)] Ask Tobe to show you his cord
+TOBE (from under the hat, with the dignity of a sober Caller). The cord is not seen. It is our one rule. Thirty years I've held to it.
+*He licks dry lips.*
+TOBE. Sober, I hold to it till dinner.
+(learn tobe_beer)
+> [id tobe_cord] [once] [unless you know cord_seen] [when tobeFed(party)] Ask Tobe to show you his cord
+TOBE (CONT'D). Nobody sees it. It is a rule.
+*He studies the beer.*
+TOBE. But a rule is only what we do for nothing.
+*He lays the cord along the bench, a yard and a half of knotted wool the colour of tea.*
+TOBE. A span for each cairn on the Rim. A loop is love. A thumb-knot is a debt. A clove-hitch is a quarrel.
+*He touches a knot.*
+TOBE. In each, a sprig of the sender's. That heather is Greaves. That feather is the Wynn girl. That barley is Whitlow's, God help him: nobody else on the Rim grows it.
+*His finger goes along the cord. At the fourteenth span a loop holds a sprig of barley. At the ninth hangs a loop of blue thread, tied to nothing, as if a hand had meant to knot it and been called away.*
+(learn cord_seen) (learn tobe_seen)
+> [id tobe_confront] [once] [if you know proposal_astray] [when not tobeConfessed(party)] Put it to Tobe that Whitlow's barley is at fourteen and the Calloways' blue hangs at nine
+*Tobe looks at the cord for what feels like a long time.*
+TOBE. Fog. It was a fog morning.
+*He tries the word again, and it does not hold.*
+TOBE. I counted by the lamp at the gate, with Greaves's heather in my fist. The numbers were wet.
+*He puts his palm over his mouth.*
+TOBE. Fourteen. I stood on fourteen, at Amos Hallet's stone. I gave the Reply the best thing I was ever paid for. And I thought: it is a good one. I thought, they will like that.
+*He takes his hand away.*
+TOBE. It lands at ten past twelve.
+(tobeConfessed)
+> [id tobe_spare] [once] [when tobeConfessed(party) and not thessTold(party) and not tobeTells(party)] Tell Tobe you will tell Thessaly yourselves
+TOBE (CONT'D). You would?
+*He is silent.*
+TOBE (he says). I would have done it. I want you to know I would.
+TOBE. We know.
+TOBE (says Tobe). Don't be kind about it. It makes it worse.
+*He lies down again, and puts the hat over his face, and says from under it, quite muffled:*
+TOBE. Fourteen is a bad cairn. The Hallets never smile on it.
+(tobeSpared)
+---
+// ── Thessaly Calloway ──────────────────────────────────────────────────────────────────────────────────────────
+PERSON thess: Thessaly Calloway, at square
+Role "a dyer's daughter". Ancestry human. Pronouns she. Manner stoic. Peaceable. Uses go. Plans 14 steps.
+*A young woman sits on the well's edge with her blue hands round a flask. She has the look of someone who has been polite for a year and is nearly out of it.*
+THESSALY (she says). If you are going to tell me to be patient, (beat) I have a cousin who does it better.
+AGAIN:
+THESSALY. Still here. So is the sun. Both slow about it.
+FAREWELL:
+THESSALY. Nine. If you need me. I am always at nine.
+---
+SCENE thess-wait with thess
+> [id thess_wait] [once] Ask Thessaly what she is waiting for
+THESSALY (CONT'D). Dacey Whitlow. Ploughman. Straight furrows, crooked everything else.
+*She turns the flask.*
+THESSALY. He said, last Frost, that he was going to shout for me. He would not say what. That is forestalling, and he would sooner die than be rude to a canyon. He went red to the ears. He said: cairn nine, Thess, hear it at nine.
+*She drinks.*
+THESSALY. That was the last whole sentence he said to me. I've stood at nine all week, in case the Reply was early.
+(learn thess_waits) (learn dacey_paid)
+> [id thess_yes] [once] [if you know thess_waits] Ask Thessaly whether she will say yes
+THESSALY (CONT'D). I should like to know what the question is. I notice that about a question.
+*She turns the flask the other way.*
+THESSALY. Who can shout across a canyon can speak in a kitchen. I told him so. He went red. He went and ploughed.
+(learn thess_kitchen)
+> [id thess_dacey_bring] [once] [when thessTold(party) and not thessAsked(party)] Ask Thessaly if she would stand with Dacey, if he came
+THESSALY. If he can bear a cairn. He is a ploughman. He can bear a bit of rock.
+*She is looking at the road to the Rim.*
+THESSALY. I will not say anything. It would be forestalling. And I don't know what I would say.
+(thessAsked)
+---
+// ── Dacey Whitlow ──────────────────────────────────────────────────────────────────────────────────────────────
+PERSON dacey: Dacey Whitlow, at fields
+Role "a ploughman". Ancestry human. Pronouns he. Manner stoic. Peaceable. Uses go. Plans 14 steps.
+*The big man on the plough-shaft looks up like a horse hearing its name.*
+DACEY (he says). Whitlow. Dacey. Sorry. Is it the headland? I will move.
+*He does not move.*
+AGAIN:
+DACEY WHITLOW (who is not). I'm ploughing.
+FAREWELL:
+DACEY. Mind the furrow. It's straight. You can't miss it.
+---
+SCENE dacey-wait with dacey
+> [id dacey_wait] [once] Ask Dacey what he is waiting for
+DACEY. To hear it back. And not to.
+*He looks at his hands.*
+DACEY. It's not mine to say what I shouted. It's forestalling. I'll say I wrote it out beforehand. Four days. I'll say I meant it, every word, to the ploughshare.
+(learn dacey_meant)
+> [id dacey_say] [once] [if you know dacey_meant] Ask Dacey to say it to her face
+*He goes the colour of the horse's blanket.*
+DACEY (CONT'D). That is not what it is for. It is for sending. If I said it, she would be looking at me.
+*He gives the plough a look, as if it might help.*
+DACEY. I would sooner plough the Reply.
+(learn dacey_shy)
+> [id dacey_astray] [once] [if you know proposal_astray] [when not daceyKnows(party)] Tell Dacey that his message went out from cairn fourteen
+*'Fourteen,' says Dacey. He says it again, the way you say the name of a place you have been told has burned down. 'The Hallets'. Where Amos Hallet sits on his stone and tells the Reply the price of hay.' He sits down, though he was already sitting, a second time, inwardly. 'And not Thess.' 'No.' 'Four days it took me to write.' He looks at the straight furrow at the headland, a long while. 'Is it a good one?' he asks. 'I thought it was a good one.'*
+(daceyKnows) (forestalled)
+> [id dacey_bring] [once] [when daceyKnows(party) and thessAsked(party) and not daceyComing(party)] Ask Dacey to stand at cairn fourteen tonight
+DACEY. She will be there? At the Hallets'?
+*He is quiet.*
+DACEY (he says). I shall not say anything. I will stand. I have stood a good many things.
+*He stands, and for the first time since you saw him he does not look like a man waiting to be asked to move.*
+DACEY. I will have to wash.
+(daceyComing)

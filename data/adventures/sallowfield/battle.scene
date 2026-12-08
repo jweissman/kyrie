@@ -1,0 +1,242 @@
+---
+id: sallowfield
+title: Three Nights at Sallowfield
+---
+EVENT wyre_sees_spoiled when planned(party) and grainSpoiled(party) and wyreKnowsSpoiled(party) and (fothergillTurned(party) or vollLooked(party)) and barricadeUp(party) and (evacuated(party) or bucketLine(party)) and watch(clock) >= assaultAt(wyre) and not wyreWithdraws(party)
+(wyreWithdraws)
+---
+EVENT move_to_posts when posted(?v, ?p) and watch(clock) >= assaultAt(wyre) - 12 and able(?v) and not at(?v, ?p) and not travelsWith(?v, party)
+(Assert at(?v, ?p).)
+---
+// Where the company stands is read at the clash: the post it is at (the nave includes the loft and the roof).
+EVENT here_on when postsite(?p) and at(party, ?p) and not here(?p)
+(Assert here(?p).)
+---
+EVENT here_nave_on when (at(party, bell_loft) or at(party, tower_roof)) and not here(nave)
+(Assert here(nave).)
+---
+EVENT here_off when here(?p) and postsite(?p) and distinct(?p, nave) and not at(party, ?p)
+(Retract here(?p).)
+---
+EVENT here_nave_off when here(nave) and not at(party, nave) and not at(party, bell_loft) and not at(party, tower_roof)
+(Retract here(nave).)
+---
+EVENT p1_wear when battleOn() and not p1done(party)
+(p1done) (Decrease defence(ford_stones) by thrust(ford_stones) / 4 or to nothing.) (Decrease defence(bridge) by thrust(bridge) / 4 or to nothing.) (Decrease defence(mill_yard) by thrust(mill_yard) / 4 or to nothing.) (Decrease defence(nave) by thrust(nave) / 4 or to nothing.)
+---
+// ── The first wave ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT w1_hold_with when battleOn() and p1done(party) and watch(clock) >= assaultAt(wyre) + 6 and postsite(?p) and not w1done(?p) and here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 13 >= thrust(?p) + dice(?p) / 20
+(Assert w1done(?p).) (Assert stands1(?p).)
+---
+EVENT w1_lost_with when battleOn() and p1done(party) and watch(clock) >= assaultAt(wyre) + 6 and postsite(?p) and not w1done(?p) and here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 13 < thrust(?p) + dice(?p) / 20
+(Assert w1done(?p).) (Assert overrun1(?p).) (Assert overrun(?p).)
+---
+EVENT w1_hold when battleOn() and p1done(party) and watch(clock) >= assaultAt(wyre) + 6 and postsite(?p) and not w1done(?p) and not here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 4 >= thrust(?p) + dice(?p) / 20
+(Assert w1done(?p).) (Assert stands1(?p).)
+---
+EVENT w1_lost when battleOn() and p1done(party) and watch(clock) >= assaultAt(wyre) + 6 and postsite(?p) and not w1done(?p) and not here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 4 < thrust(?p) + dice(?p) / 20
+(Assert w1done(?p).) (Assert overrun1(?p).) (Assert overrun(?p).)
+---
+// What the first wave leaves: a held post is worn by a third of what was thrown at it; a fallen one has nothing left.
+EVENT w1_worn when stands1(?p) and not worn1(?p)
+(Decrease defence(?p) by thrust(?p) / 3 or to nothing.) (Assert worn1(?p).)
+---
+EVENT w1_gone when overrun1(?p) and not worn1(?p)
+(Set defence(?p) to 0.) (Assert worn1(?p).)
+---
+// Where the second wave goes depends on where the first one got through, or was stopped.
+EVENT w2_base when w1done(ford_stones) and w1done(bridge) and w1done(mill_yard) and w1done(nave) and not w2planned(party)
+(Set thrust2(ford_stones) to thrust(ford_stones) / 2.) (Set thrust2(bridge) to thrust(bridge) / 2.) (Set thrust2(mill_yard) to thrust(mill_yard) / 2.) (Set thrust2(nave) to thrust(nave) / 2.)
+---
+EVENT w2_held_ford when stands1(ford_stones) and w1done(nave) and not w2planned(party)
+(Increase thrust2(mill_yard) by 4.)
+---
+EVENT w2_fell_ford when overrun1(ford_stones) and w1done(nave) and not w2planned(party)
+(Increase thrust2(mill_yard) by 2.) (Increase thrust2(nave) by 2.)
+---
+EVENT w2_held_bridge when stands1(bridge) and w1done(nave) and not w2planned(party)
+(Increase thrust2(ford_stones) by 3.)
+---
+EVENT w2_fell_bridge when overrun1(bridge) and w1done(nave) and not w2planned(party)
+(Increase thrust2(nave) by 5.)
+---
+EVENT w2_fell_mill when overrun1(mill_yard) and w1done(nave) and not w2planned(party)
+(Increase thrust2(nave) by 3.)
+---
+EVENT w2_flooded when sluiceOpen(party) and w1done(nave) and not w2planned(party)
+(Increase thrust2(mill_yard) by 3.) (Increase thrust2(nave) by 3.)
+---
+EVENT w2_latch when w1done(ford_stones) and w1done(bridge) and w1done(mill_yard) and w1done(nave) and not w2planned(party)
+(w2planned)
+---
+// ── The second wave ─────────────────────────────────────────────────────────────────────────────────────────
+// Only a post that stood the first wave is fought for again; one that fell is simply passed. A post given up is the
+// enemy's. The company's weight counts for eleven if it is there, three if not.
+EVENT abandon_effect when abandoned(?p) and not w2done(?p)
+(Assert w2done(?p).) (Assert overrun2(?p).) (Assert overrun(?p).)
+---
+EVENT w2_hold_with when battleOn() and w2planned(party) and watch(clock) >= assaultAt(wyre) + 12 and postsite(?p) and stands1(?p) and not w2done(?p) and here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 11 >= thrust2(?p) + dice(?p) / 20
+(Assert w2done(?p).) (Assert stands2(?p).)
+---
+EVENT w2_lost_with when battleOn() and w2planned(party) and watch(clock) >= assaultAt(wyre) + 12 and postsite(?p) and stands1(?p) and not w2done(?p) and here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 11 < thrust2(?p) + dice(?p) / 20
+(Assert w2done(?p).) (Assert overrun2(?p).) (Assert overrun(?p).)
+---
+EVENT w2_hold when battleOn() and w2planned(party) and watch(clock) >= assaultAt(wyre) + 12 and postsite(?p) and stands1(?p) and not w2done(?p) and not here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 3 >= thrust2(?p) + dice(?p) / 20
+(Assert w2done(?p).) (Assert stands2(?p).)
+---
+EVENT w2_lost when battleOn() and w2planned(party) and watch(clock) >= assaultAt(wyre) + 12 and postsite(?p) and stands1(?p) and not w2done(?p) and not here(?p) and defence(?p) + 2 * count(posted(?v, ?p) and able(?v)) + drillBonus(party) + 3 < thrust2(?p) + dice(?p) / 20
+(Assert w2done(?p).) (Assert overrun2(?p).) (Assert overrun(?p).)
+---
+// A post that fell in the first wave is not fought for again: the second wave passes it.
+EVENT w2_passes when overrun1(?p) and w2planned(party) and watch(clock) >= assaultAt(wyre) + 12 and not w2done(?p)
+(Assert w2done(?p).)
+---
+EVENT count_overrun when overrun(?p) and not counted(?p)
+(Increase overrunCount(party) by 1.) (Assert counted(?p).)
+---
+// The dead, by name. The first wave takes some of a post that held and many of a post that fell; the second takes
+// more; a post held to the last takes all of its people.
+EVENT cas1_lost when overrun1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) <= 40
+(Slay ?v.) (Assert felled(?v).) (Assert cas1(?v).)
+---
+EVENT cas1_lost_spared when overrun1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) > 40
+(Assert cas1(?v).)
+---
+EVENT cas1_held when stands1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) <= 8
+(Slay ?v.) (Assert felled(?v).) (Assert cas1(?v).)
+---
+EVENT cas1_held_spared when stands1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) > 8
+(Assert cas1(?v).)
+---
+EVENT cas2_sacrificed when sacrificed(?p) and w2done(?p) and posted(?v, ?p) and able(?v) and not casualtyDone(?v)
+(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+---
+EVENT cas2_lost when overrun2(?p) and not abandoned(?p) and posted(?v, ?p) and able(?v) and not casualtyDone(?v) and dice(?v) <= 55
+(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+---
+EVENT cas2_held when stands2(?p) and posted(?v, ?p) and able(?v) and not casualtyDone(?v) and dice(?v) <= 12
+(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+---
+EVENT cas2_company_sacrificed when sacrificed(?p) and w2done(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v)
+(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+---
+EVENT cas2_done when w2done(?p) and posted(?v, ?p) and not casualtyDone(?v)
+(Assert casualtyDone(?v).)
+---
+// The company's own: those who fight beside the fall of a post may not come out of it.
+EVENT cas_company_lost when overrun(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v) and dice(?v) <= 35
+(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+---
+EVENT cas_company_lost_spared when overrun(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v) and dice(?v) > 35
+(Assert casualtyDone(?v).)
+---
+// ── Fire, and the push inward ───────────────────────────────────────────────────────────────────────────────
+EVENT p3_fire when battleOn() and watch(clock) >= assaultAt(wyre) + 14 and not p3done(party) and (overrun(ford_stones) or overrun(bridge) or overrun(mill_yard))
+(p3done) (If bucketLine(party), Assert greenSaved(party).) (If not bucketLine(party), Assert greenBurns(party).)
+---
+EVENT p3_quiet when battleOn() and watch(clock) >= assaultAt(wyre) + 14 and not p3done(party) and not overrun(ford_stones) and not overrun(bridge) and not overrun(mill_yard)
+(p3done)
+---
+// The helpless in a burning green are lost; the lost are counted in the bad dawn (see the fates).
+EVENT p3_helpless when greenBurns(party) and not evacuated(party) and not helplessLost(party)
+(helplessLost)
+---
+EVENT p3_grain when battleOn() and p3done(party) and overrun(mill_yard) and not grainSpoiled(party) and not grainTaken(party)
+(grainTaken) (winterShort)
+---
+EVENT p3_bell when battleOn() and overrun1(nave) and not bellSilenced(party)
+(bellSilenced)
+---
+// A company awake for eighteen hours is weary (data/rules/needs.kyr) and the work shows: the wall sags, the levy
+// sees tired strangers, the posts are one point down. Sleep puts it back, at the cost of the hours.
+EVENT weary_hits when weary(party) and battleOn() and not wearyMod(party)
+(wearyMod) (Decrease defence(ford_stones) by 2 or to nothing.) (Decrease defence(bridge) by 2 or to nothing.) (Decrease defence(mill_yard) by 2 or to nothing.) (Decrease defence(nave) by 2 or to nothing.) (Decrease drillBonus(party) by 1 or to nothing.)
+---
+EVENT winter_bites once when winterShort(party)
+(Decrease nerve(elland) by 1 or to nothing.) (Decrease nerve(quarmby) by 1 or to nothing.) (Decrease nerve(ashworth) by 1 or to nothing.) (Decrease nerve(wadsworth) by 1 or to nothing.)
+---
+EVENT bell_silent_costs once when bellSilenced(party)
+(Decrease drillBonus(party) by 1 or to nothing.)
+---
+// ── The picked men find the company in the vale; if it has left, they take the grain ────────────────────────────
+EVENT picks_come when battleOn() and p3done(party) and watch(clock) >= assaultAt(wyre) + 18 and not p4done(party) and not fothergillTurned(party) and not picksWithdrawn(party) and within(party, vale) and at(party, ?r)
+(p4done) (Assert at(picks, ?r).)
+---
+EVENT picks_away when battleOn() and p3done(party) and watch(clock) >= assaultAt(wyre) + 18 and not p4done(party) and not fothergillTurned(party) and not picksWithdrawn(party) and not within(party, vale)
+(p4done) (picksWithdrawn) (picksTook) (grainTaken) (winterShort) (picks to mill_yard)
+---
+EVENT picks_turned when battleOn() and p3done(party) and watch(clock) >= assaultAt(wyre) + 18 and not p4done(party) and fothergillTurned(party)
+(p4done) (picksWithdrawn)
+---
+// If the company does nothing (it waits, or it is away), the picked men take what they came for and go.
+EVENT picks_take when p4done(party) and not picksWithdrawn(party) and not dead(picks) and watch(clock) >= assaultAt(wyre) + 24
+(picksWithdrawn) (picksTook) (grainTaken) (winterShort) (picks to mill_yard)
+---
+EVENT picks_beaten_rule when p4done(party) and dead(picks) and not picksBeaten(party)
+(picksBeaten)
+---
+EVENT wyre_with_the_picks when p4done(party) and overrunCount(party) >= 2 and not picksWithdrawn(party) and at(picks, ?r) and not at(wyre, ?r)
+(Assert at(wyre, ?r).)
+---
+EVENT dawn_comes when watch(clock) >= assaultAt(wyre) + 48 and not dawned(party)
+(dawned)
+---
+EVENT morning_comes when watch(clock) >= assaultAt(wyre) + 54 and not morning(party)
+(morning)
+---
+SITUATION yield-the-grain
+> [id yield_the_grain] [when at(picks, site) and able(picks) and not grainGiven(party) and not grainSpoiled(party)] Tell the picked men they may have the granary, and go
+*The one with the helm under his arm looks at you. 'The captain will be pleased,' he says, 'and in a year he will want something else.' He puts the helm on. They go, in a line, towards the granary, and the night is quiet behind them.*
+(time 0) (Assert grainGiven(party).) (Assert picksWithdrawn(party).) (Assert winterShort(party).) (picks leaves) (wyre leaves)
+> [id parley_the_picks] [when at(picks, site) and able(picks) and not picksWithdrawn(party) and not parleyTried(party)] Argue with the picked men that there is nothing here worth their dying
+*You tell them what the village is: a ford, a mill, sixty people, no coin. You tell them what it will cost them, and you tell them exactly, because you have counted. The one with the helm laughs once, shortly, and says to the others, 'He's right about the coin.' They go with their granary unvisited and their purses as empty as they came.*
+(check persuasion fair) (time 0) (Assert picksWithdrawn(party).) (Assert picksArgued(party).) (picks leaves) (wyre leaves)
+OTHERWISE:
+*They hear you out. The helm is already back on. 'Regrets,' says the first, and he does sound it.*
+(Assert parleyTried(party).)
+> [id draw_on_the_picks] [when at(picks, site) and able(picks) and not picksWithdrawn(party) and not companyBroken(party)] Draw on the picked men
+*The first of them has his helm back on before your blade is out of the scabbard, and it is still not enough. You are quick, and so are the others, and it is a short bad minute in which nobody speaks, and then there are three men standing in the chapel who are not hurt.*
+(check brawn hard) (time 0) (Slay picks.) (Assert picksBeaten(party).)
+OTHERWISE:
+*It is a good fight and it is not a long one. Three men in good steel are hard to kill and the company does it anyway, by a margin it will not forget, with the benches over and the bell-rope cut.*
+(Assert companyBroken(party).)
+---
+EVENT yield_dear when grainGiven(party) and parleyTried(party) and not bellSilenced(party)
+(bellSilenced)
+---
+// Wyre's intelligence, as it shows from the high places: where the weight of the column is, and so what he has guessed.
+SITUATION wyre-plan-tower-roof-ford at tower_roof
+[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford and Captain Wyre's grey is at the head of it. Men are cutting fascines.*
+---
+SITUATION wyre-plan-lookout-ford at lookout
+[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford and Captain Wyre's grey is at the head of it. Men are cutting fascines.*
+---
+SITUATION wyre-plan-east-road-ford at east_road
+[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford and Captain Wyre's grey is at the head of it. Men are cutting fascines.*
+---
+SITUATION wyre-plan-tower-roof-bridge at tower_roof
+[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, and Wyre's standard is planted beside them. Ladders are being roped.*
+---
+SITUATION wyre-plan-lookout-bridge at lookout
+[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, and Wyre's standard is planted beside them. Ladders are being roped.*
+---
+SITUATION wyre-plan-east-road-bridge at east_road
+[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, and Wyre's standard is planted beside them. Ladders are being roped.*
+---
+SITUATION wyre-plan-tower-roof-mill at tower_roof
+[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre has gone with them. The wagons are not unharnessed.*
+---
+SITUATION wyre-plan-lookout-mill at lookout
+[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre has gone with them. The wagons are not unharnessed.*
+---
+SITUATION wyre-plan-east-road-mill at east_road
+[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre has gone with them. The wagons are not unharnessed.*
+---
+SITUATION wyre-plan-tower-roof-nave at tower_roof
+[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre is looking at the chapel tower with a glass.*
+---
+SITUATION wyre-plan-lookout-nave at lookout
+[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre is looking at the chapel tower with a glass.*
+---
+SITUATION wyre-plan-east-road-nave at east_road
+[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre is looking at the chapel tower with a glass.*
