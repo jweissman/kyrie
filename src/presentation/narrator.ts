@@ -467,7 +467,7 @@ export class Narrator {
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:
     // a fight's completion from the game's state, not its sentence).
     const result = feedback.ended ? [] : telling;
-    const outcome = feedback.ended ? telling.map(l => ({ ...l, kind: 'fight' as const, concluded: true as const })) : [];
+    const outcome = feedback.ended ? telling.map(l => ({ ...l, kind: 'fight' as const, concluded: true as const, down: feedback.downed })) : [];
     // A chapter opened is told first of all, in its own paragraph, under its title (see Chapters and leaf).
     const chapter = Undertakings.chapter(campaign, event.perceptions);
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),

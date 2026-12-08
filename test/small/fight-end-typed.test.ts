@@ -34,3 +34,24 @@ describe('a fight\'s end, told from its event (OR-5203)', () => {
       'The fight is won.']);
   });
 });
+// Someone said down after their fall says it twice (OR-5203's second family): known by the fall's event (fell) and the
+// company's state after the fight (ActionFeedback.downed, a line's down), never by "falls." and "is down." matched.
+describe('a fall told once (OR-5203)', () => {
+  const wenna = { combatants: [{ id: 'w', name: 'Wenna' }], turn: 1, actor: '', outcome: null } as unknown as BattleState;
+  it('is the line its death event made', () => {
+    expect(LineMoments.moment({ type: 'death', actor: 'w', turn: 2 } as unknown as CombatEvent, wenna).fell).toBe('Wenna');
+  });
+  it('drops who is down after the fight where their fall is told, by who fell, whatever the words', () => {
+    expect(Narration.tidy([{ text: 'Wenna crumples.', kind: 'fight', fell: 'Wenna' },
+      { text: 'The fight is won.', kind: 'fight', concluded: true },
+      { text: 'The fight is won. Wenna is senseless.', kind: 'fight', concluded: true, down: ['Wenna'] }]))
+      .toEqual(['Wenna crumples.', 'The fight is won.']);
+    // Down, but not told falling: still said.
+    expect(Narration.tidy([{ text: 'The fight is won.', kind: 'fight', concluded: true },
+      { text: 'The fight is won. Bran is down.', kind: 'fight', concluded: true, down: ['Bran'] }]))
+      .toEqual(['The fight is won.', 'Bran is down.']);
+    // The words alone, no event of either: nothing is taken for a fall said twice.
+    expect(Narration.tidy([{ text: 'Wenna falls.', kind: 'event' }, { text: 'Wenna is down.', kind: 'event' }]))
+      .toEqual(['Wenna falls.', 'Wenna is down.']);
+  });
+});

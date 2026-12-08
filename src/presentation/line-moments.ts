@@ -19,7 +19,11 @@ export type SightPart = { part: 'sight'; bearing: string; distance: string; plac
   | { part: 'known'; place: string } | { part: 'credit' } | { part: 'way'; way: string } | { part: 'beyond'; beyond: string };
 // concluded: a line that says how a fight ended, as the fight says it once (OR-5203): set from its end event, never
 // read from its sentence ("The fight is won."). A band's yielding and a foe's flight are their own lines, not the end.
-export interface Typed { ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true }
+// fell: who fell, the line of their fall (a death event); down: those of the company down after a fight, the line
+// that says so (ActionFeedback.downed): what says a fall twice is known by these, never by the words (OR-5203).
+export interface Typed {
+  ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; down?: string[];
+}
 export class LineMoments {
   static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
     + '(not far off|some way off|a long way off|far off, through the glass): (.+)\\.$');
@@ -53,6 +57,9 @@ export class LineMoments {
   // made (ActionFeedback.immediate), never read back from its words, nor joined to it by them (OR-5201, OR-5203).
   static moment(e: CombatEvent, state: BattleState): Typed {
     const roll = this.thrown(e, state);
+    if (e.type === 'death') {
+      return { fell: [...state.combatants, ...state.departed ?? []].find(f => f.id === e.actor)?.name ?? e.actor };
+    }
     return roll ? { roll } : this.concluded(e) ? { concluded: true } : this.gained(e, state);
   }
   // How a fight ended, the fight's own word on it: won, lost (or yielded by the company), even, or the company clear of
