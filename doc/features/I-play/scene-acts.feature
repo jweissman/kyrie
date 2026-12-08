@@ -44,6 +44,11 @@ Feature: Acts offered in a scene
     In: the page and the terminal draw one question
     Test: on the page after the four, the engine's headings over the same rows
 
+  Scenario: Four rows at most on every page of the place, paged and gone back by the frame's controls (OR-8098)
+    Spec: test/small/one-menu.test.ts
+    In: the place at rest
+    Test: is one menu: the engine's four, then the rest four at a time, every row of the scene on a page
+
   Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
     Spec: test/small/one-menu.test.ts
     In: the place at rest
