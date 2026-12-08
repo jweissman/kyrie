@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/small/stand-witness.test.ts": 2590,
     "test/features/world/the-undercroft-opening.pin.test.ts": 5850,
     "data/adventures/leaven/specs": 14000,
     "data/adventures/dryfleet/specs": 45000,

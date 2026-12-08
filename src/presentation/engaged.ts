@@ -2,6 +2,7 @@ import type { Act, Screen, TargetRow } from './screen-types';
 import type { Operator } from 'kyr-lang';
 import type { Row } from './doable';
 import type { Campaign } from '../campaign/campaign';
+import type { Danger } from './danger-sense';
 import { CompanySenses } from './company-senses';
 
 // An engagement, as the engine's state (OR-163; the owner, 17 November and 20 November late: with a live threat the
@@ -49,7 +50,8 @@ export class Engaged {
       about: new Set(operators.filter(o => this.naming(JSON.stringify([o.requires, o.success, o.failure]), named))
         .map(o => o.id)) };
     return { ...screen,
-      camp: screen.camp.flatMap(a => a.command !== 'wait' ? this.acts([a], at) : fight ? [{ ...a, label: this.stand }] : []),
+      camp: screen.camp.flatMap(a => a.command !== 'wait' ? this.acts([a], at)
+        : fight ? [{ ...a, label: this.stand, ...this.reckoned(screen, subjects) }] : []),
       people: screen.people.map(p => threats.has(p.id) ? p : this.held(p, at)),
       // Engaged in something not a threat, a way out is a way to leave it, nothing done to the way (a padlock tried).
       ...fight ? {} : { things: screen.things.map(t => threats.has(t.id) ? t : { ...t, acts: this.acts(t.acts, at) }),
@@ -59,6 +61,16 @@ export class Engaged {
       unplaced: this.acts(screen.unplaced, at),
       ...screen.aims ? { aims: screen.aims.map(({ follow: _f, ...a }) => a) } : {},
       destinations: [], roads: [], around: [], mapped: [], quarters: [] };
+  }
+  // Standing one's ground lets the threat come on: it is reckoned as the fight it brings, as an attack on it is, the
+  // gravest of those warning the company off (OR-8041: "Stand your ground" under the lights in the dome had carried
+  // no danger and no mark, beside an attack drawn red, and killed a thief of six hit points on the first afternoon).
+  private static reckoned(screen: Screen, subjects: string[]): Pick<Act, 'reckoned'> {
+    const order: Danger[] = ['slight', 'fair', 'hard', 'grave', 'deadly'];
+    const gravest = screen.people.filter(p => subjects.includes(p.id) && p.reckoning).map(p => p.reckoning!)
+      .sort((a, b) => order.indexOf(b.danger) - order.indexOf(a.danger) || Number(!!b.mortal) - Number(!!a.mortal))[0];
+    if (!gravest) { return {}; }
+    return { reckoned: { danger: gravest.danger, text: gravest.text, ...gravest.mortal ? { mortal: true } : {} } };
   }
   // Doable's rows as the frame is engaged: only those doing what the frame holds (the glance's offer is read from the
   // campaign, not the frame, and had kept its waits and its search), the short wait worded as standing; never a

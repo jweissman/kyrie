@@ -91,6 +91,10 @@ export class Obituary {
     const action = campaign.operator(event.prelude?.action ?? event.action);
     const words = action ? action.name.replace(/\{(\w+)\}/g, (_, k: string) => names.get(action.bindings?.[k] ?? '')
       ?? Telling.called(campaign, action.bindings?.[k] ?? k)) : '';
+    // Standing its ground against a warning, the company chose the fight: the act pressed was "Stand your ground" (the
+    // short wait, so worded while it is warned off: Engaged), not "wait a while", and it was not set upon (OR-8042).
+    const stood = action && this.stood(action, event);
+    if (stood) { return `It began when you stood your ground against ${names.get(stood) ?? Telling.called(campaign, stood)}.`; }
     // Fallen on while about something else; but a fight the company's own choice brought on (a challenge to single
     // combat) is not being set upon.
     if (event.prelude && !(action && Provocation.of(action))) {
@@ -101,6 +105,14 @@ export class Obituary {
       return `It began when you attacked ${foe ? Telling.called(campaign, foe) : 'them'}.`;
     }
     return words ? `It began when you chose to ${this.lower(words).replace(/\.$/, '')}.` : '';
+  }
+  // Whom the company stood its ground against: a short wait, after which one who had warned it off came on, its warning
+  // spent (data/rules/inhabitants.kyr: temper_closes, temper_defends, temper_keeps_post, temper_seizes).
+  private static stood(action: NonNullable<ReturnType<Campaign['operator']>>, event: CampaignEvent): string | undefined {
+    if ((action.schema ?? action.id.split('(')[0]) !== 'wait' || !event.prelude) { return undefined; }
+    const spent = (event.prelude.perceptions ?? []).map(p => /^temper_(closes|defends|keeps_post|seizes)@([^,]+),/.exec(p.id ?? ''))
+      .find(Boolean);
+    return spent?.[2];
   }
   // Who each creature is, as the company knew them (see BandNames).
   private static names(campaign: Campaign): Map<string, string> { return BandNames.of(campaign); }
