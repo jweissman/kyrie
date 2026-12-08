@@ -266,7 +266,8 @@ const yard = (j: Journey) => `region__${/s\d+/.exec(j.campaign.module.entities.f
   /_oubliette_yard$/.test(e.id))!.id)![0]}_oubliette_yard`;
 const holds = (j: Journey) => j.holds('holds', 'oubliette__captain', yard(j));
 // The ford road out of the yard (the module's own exit, gated by Morrow's holding it), as an act the company can take.
-const road = (j: Journey) => j.choices().some(c => /^go\(/.test(c.command) && c.command.includes('oubliette__exit'));
+const road = (j: Journey) => j.choices().some(c => /^go\(/.test(c.command)
+  && c.command.includes('oubliette__ford_road_down_into'));
 const watch = (j: Journey) => j.campaign.world.number(ModuleWriter.call('watch', 'clock'));
 
 describe('the contested opening, the oubliette under the mill', () => {

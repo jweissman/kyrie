@@ -14,10 +14,13 @@ export class SceneProse {
     // A thing's state is written as a line under its name, but it is a description, not a saying.
     return script.pages.flatMap(page => {
       // The glossary's words are conditions, never told; the cast's are who they are, but for their lines (`warns: …`).
-      if (page.kind === 'GLOSSARY') { return []; }
-      if (page.kind === 'CAST') {
+      // So are the sets', but for a way's refusal and a thing's states (descriptions, read as narration).
+      if (page.kind === 'GLOSSARY' || page.kind === 'PLACES') { return []; }
+      const told = { CAST: /^(?:joins|warns|comes|pleads|arrives|greets|farewell):\s*(.+)$/, WAYS: /^shut:\s*(.+)$/,
+        THINGS: /^\w+:\s*(.+)$/ }[page.kind as string];
+      if (told) {
         return page.beats.flatMap(b => {
-          const said = b.kind === 'plain' ? /^(?:joins|warns|comes|pleads|arrives|greets|farewell):\s*(.+)$/.exec(b.text) : null;
+          const said = b.kind === 'plain' ? told.exec(b.text) : null;
           return said ? [{ ...this.at(rows, b.line, said[1]!, 'narration'), text: said[1]! }] : [];
         });
       }

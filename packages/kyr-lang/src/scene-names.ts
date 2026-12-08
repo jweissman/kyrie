@@ -32,6 +32,11 @@ export class SceneNames {
         this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!), m[2] && !named ? [m[2]] : []);
       }
     }
+    // `things: bellrope (the alarm-bell rope)`: what the script's things are called, as its cast is.
+    for (const entry of SceneNames.list(f.front.things ?? '')) {
+      const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
+      if (m) { this.add(this.things, m[1]!, m[2]?.trim() ?? SceneNames.titled(m[1]!), []); }
+    }
     for (const b of f.lead) { if (b.kind === 'fence') { this.declared(b.text); } }
     for (const page of f.pages) {
       if (page.kind === 'PERSON') {

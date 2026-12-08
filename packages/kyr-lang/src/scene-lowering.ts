@@ -3,7 +3,7 @@ import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneScript } from './scene-script';
 import { SceneMap, type SceneLine } from './scene-map';
-import type { Beat, Seam, SceneFile, ScenePage } from './scene-types';
+import { sections, type Beat, type Seam, type SceneFile, type ScenePage } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneOptions } from './scene-options';
@@ -11,6 +11,7 @@ import { SceneGlossary } from './scene-glossary';
 import { SceneCounters } from './scene-counters';
 import { SceneHeads } from './scene-heads';
 import { SceneCast } from './scene-cast';
+import { SceneSets } from './scene-sets';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
@@ -48,7 +49,7 @@ export class SceneLowering {
       fences: 0, fenceLines: 0, inline: 0, pages: {} };
     const modules = files.map((f, i) => {
       const out: string[] = [], from: PageWhere['from'] = [], before = new Set(declared.keys());
-      const pages = f.pages.filter(p => !['GLOSSARY', 'CAST'].includes(p.kind)), glossary = SceneGlossary.of(f);
+      const pages = f.pages.filter(p => !sections.includes(p.kind)), glossary = SceneGlossary.of(f);
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
         from, open, done, counts, origins, order: pages.map(p => SceneNames.ident(p.id)), heads: this.heads(pages),
         counters: SceneCounters.of(f.front, declared) };
@@ -59,6 +60,8 @@ export class SceneLowering {
       try {
         // The cast in words (## Cast): each a Person, and what is so of them at the start.
         for (const d of SceneCast.lower(f, names)) { declared.set(`cast_${declared.size}`, d); }
+        // The sets in words (## Places, ## Ways, ## Things).
+        for (const d of SceneSets.lower(f, names)) { declared.set(`set_${declared.size}`, d); }
         f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
         for (const page of pages) {
           counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
@@ -121,7 +124,7 @@ export class SceneLowering {
       for (const c of conditions) {
         for (const m of c.matchAll(/(?:^|\s)after\s+([\w.-]+)/g)) { done.add(ScenePages.flag(m[1]!, f.front)); }
       }
-      const pages = f.pages.filter(p => !['GLOSSARY', 'CAST'].includes(p.kind)), heads = this.heads(pages);
+      const pages = f.pages.filter(p => !sections.includes(p.kind)), heads = this.heads(pages);
       for (const [i, page] of pages.entries()) {
         for (const link of this.links(page)) {
           const to = link === 'next' ? pages[i + 1]?.id : link;

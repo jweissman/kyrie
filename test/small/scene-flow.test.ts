@@ -95,7 +95,7 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
   it('writes the oubliette as pages named in words, the pit, the cellar and the yard, with no Kyr on any page', () => {
     const text = readFileSync(join(root, 'data/openings/oubliette/opening.scene'), 'utf8');
     const f = SceneScript.read(text, 'opening.scene');
-    expect(f.pages.filter(p => SceneOptions.has(p)).map(p => p.id)).toEqual(['IN THE PIT', 'THE PIT, DARK',
+    expect(f.pages.filter(p => p.kind === 'SCENE' && SceneOptions.has(p)).map(p => p.id)).toEqual(['IN THE PIT', 'THE PIT, DARK',
       'THE PIT, LIT', 'THE CELLAR', 'THE YARD', 'AS THE DAY GOES ON']);
     expect(SceneOptions.nowhere(f)).toEqual([]);
     const lower = SceneLowering.lower([{ file: 'opening.scene', text }], phrases);

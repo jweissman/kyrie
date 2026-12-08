@@ -27,7 +27,10 @@ describe("the mill's reason for coming", () => {
   });
   it("gates the ford road on Morrow holding the yard, in the module's own words", () => {
     expect(source).toContain('Initially Assert holds(captain, yard).');
-    expect(source).toMatch(/Passage exit "[^"]*" is road between yard and to [^"]*when not holds\(captain, yard\)/);
+    // The script's ways, in words (OR-8097): the ford road open only when the mill is free of Morrow.
+    expect(script).toMatch(new RegExp('^the ford road down into \\{town\\}: a road from the yard to the road, '
+      + '.*open when the mill is free of Morrow', 'm'));
+    expect(script).toContain('the mill is free of Morrow: not holds(captain, yard)');
   });
   it('counts the band the prose says: six riders in the barn', () => {
     // The band in the script's cast, in words (OR-8097): six of them, and every count of them the prose says, six.

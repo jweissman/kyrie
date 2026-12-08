@@ -6,4 +6,4 @@
     { "id": "yard", "name": "the mill yard at the ford above {town}" }
   ],
   "start": "pit",
-  "binds": { "to": { "region": "{start}", "type": "place" } } }
+  "binds": { "road": { "region": "{start}", "type": "place" } } }

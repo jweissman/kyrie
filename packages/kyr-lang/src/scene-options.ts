@@ -3,7 +3,7 @@ import { SceneHeads, type Head } from './scene-heads';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneNames } from './scene-names';
 import { SceneCounters } from './scene-counters';
-import type { Beat, SceneFile, ScenePage } from './scene-types';
+import { sections, type Beat, type SceneFile, type ScenePage } from './scene-types';
 
 // A scene whose choices are written under it (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slices 1 and
 // 2): its prose told where it holds, as a situation's is; each bullet an Action of the company where the page stands,
@@ -32,6 +32,7 @@ export class SceneOptions {
       .map(p => ({ page: p.id, line: p.line }));
   }
   private static choosing(page: ScenePage): boolean {
+    if (sections.includes(page.kind)) { return false; }
     return page.beats.some(b => b.kind === 'option' && !/^when\s/.test(b.label));
   }
   static lower(page: ScenePage, within: PageWhere): void {
