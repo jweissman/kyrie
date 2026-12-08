@@ -116,7 +116,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // what came since the company last acted the newest (RoundsTold), then how the fight stands.
     combat.grind = 'Your blows barely bite them.';
     expect(ZxSides.field(app.state.frame!).log.map(l => [l.text, l.kind])).toEqual([['Rats come at you from the dark.',
-      'began'], ['Round 1', 'round'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
+      'began'], ['Round one', 'round'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
     ['Your blows barely bite them.', 'stands']]);
     expect(html).toMatch(/data-region="log"[^>]*><div class="zx-region-inner"><div class="zx-log" data-slot="narr/);
   });
