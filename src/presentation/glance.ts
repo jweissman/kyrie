@@ -27,6 +27,7 @@ import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
+import { AimRepeats } from './aim-repeats';
 import { TellingPoints } from './telling-points';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
@@ -134,8 +135,7 @@ export class Glance {
     const acts = bound ? this.first(glance.acts, bound) : glance.acts;
     const offer = bound && glance.offer ? Offers.headed(glance.offer, bound) : undefined;
     return { ...glance, ...host.resumed ? { arrival: 'resume' as const } : {}, acts,
-      ways: glance.ways.filter(id => !acts.some(a => a.choice === id)),
-      ...offer ? { offer } : {} };
+      ways: glance.ways.filter(id => !acts.some(a => a.choice === id)), ...offer ? { offer } : {} };
   }
   // The journey held, at the head of what the aim asks, and the rest capped again: three at most, two ways.
   private static first(acts: Promoted[], bound: Promoted): Promoted[] {
@@ -246,7 +246,7 @@ export class Glance {
       ...back ? { back } : {}, here, signs: this.signs(campaign, screen, recall), ...at.life ? { life: at.life } : {},
       pointed: at.pointed, marvels: Knowing.marvels(campaign, seen), ...AimAside.reading(campaign, screen),
       ...Home.reading(campaign, screen),
-      done: this.done(commands, { recall, here, advances }), ...TalkingWith.of(campaign, at.told),
+      done: this.done(campaign, commands, { recall, here, advances }), ...TalkingWith.of(campaign, at.told),
       ...Acquainted.of(campaign, screen, recall), idle,
       needs: { hungry: screen.expedition.hungry, rations: screen.purse.rations, weary: !!screen.expedition.weary,
         hurt: new Set(screen.party.filter(m => m.hp < m.maxHp / 2).map(m => m.id)),
@@ -259,10 +259,11 @@ export class Glance {
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).
-  private static done(commands: string[], at: { recall: CompanyRecall; here: string; advances: Set<string> }):
-    Set<string> {
-    const { recall, here, advances } = at;
-    return new Set(commands.filter(c => recall.did(here, c) && !(advances.has(c) && recall.missed(here, c))));
+  // Nor one the aim counts on doing again (AimRepeats: a day's hire toward the living's twenty wages, OR-8094).
+  private static done(campaign: Campaign, commands: string[],
+    at: { recall: CompanyRecall; here: string; advances: Set<string> }): Set<string> {
+    const { recall: r, here, advances: a } = at;
+    return new Set(commands.filter(c => r.did(here, c) && !(a.has(c) && AimRepeats.again(campaign, r, here, c))));
   }
   private static sells(campaign: Campaign, place: string, sellers: Set<string> | undefined): boolean { // OR-881
     return !!sellers && [...sellers].some(p => CompanyRecall.shop(campaign, p) === place);

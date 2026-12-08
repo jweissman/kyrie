@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Aims and the gold thread
 
+  Scenario: An act the followed aim counts on is led again once done (OR-8094)
+    Spec: test/small/gold-waits-weary.test.ts
+    In: an act the aim counts on doing again
+    Test: is led again at the store once done, toward the twenty wages
+
+  Scenario: A lead on to the unseen never runs past a keeper reckoned beyond the company (OR-8094)
+    Spec: test/small/leads-past-keeper.test.ts
+    In: a lead on to the unseen
+    Test: never past the well whose conger the company reckons beyond it
+
   Scenario: goes down by the wheel on the gold alone, never twice in one place under one lead
     Spec: test/features/world/aim-lead.pin.test.ts
     In: World › The gold never goes round

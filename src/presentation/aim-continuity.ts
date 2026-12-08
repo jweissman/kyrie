@@ -191,8 +191,9 @@ export class AimContinuity {
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
     const map = at.across || this.across(campaign, screen, at.lead) ? MapEarned.here(campaign, cands) : undefined;
-    return (care && this.interim(at.acts, care)) ?? this.early(campaign, at) ?? this.lightward(campaign, screen, at)
-      ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
+    // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
+    return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at) ?? this.early(campaign, at)
+      ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
       // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
       ?? AimWaits.led(campaign, at);

@@ -40,7 +40,9 @@ export class LeadsOn {
     // dwellers the company reckons beyond it: the rest of the barrow lay down past the back-stone, and this had led to
     // the cross-chamber toward the south recess, whose captain held it, and from there back again (OR-2430).
     const rest = [...at.inward].filter(id => id.startsWith('~')).map(id => id.slice(1));
-    const held = (rest.length && !rest.includes(choice ?? '')) || Guarded.dreaded(campaign, unseen);
+    // Nor on past a room on the way there whose dwellers it reckons beyond it (OR-8094: from the fallen stones down
+    // past the gate-hall's eels a hurt mage had fled, and up again, round and round).
+    const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p));
     return choice && !held ? { on: new Map([[choice, said]]) } : {};
   }
 }
