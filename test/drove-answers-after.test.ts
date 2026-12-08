@@ -1,3 +1,4 @@
+import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -14,7 +15,7 @@ class After {
     return { journey, r: new Runner(journey.session) };
   }
   static async act(r: Runner, act: string): Promise<string> {
-    const s = await r.ask(JSON.stringify({ act })) as Said | { error: string };
+    const s = await AsMeant.ask(r, JSON.stringify({ act })) as Said | { error: string };
     if ('error' in s) { throw new Error(`${act}: ${s.error}`); }
     return After.text(s);
   }

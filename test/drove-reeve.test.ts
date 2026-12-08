@@ -1,3 +1,4 @@
+import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
@@ -23,7 +24,7 @@ describe('what was found against Mardle, said before the reeve', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session), c = journey.session.campaign;
     const holds = (f: string, ...a: string[]) => c.world.test(ModuleWriter.call(f, ...a));
-    for (const line of lines.slice(0, 7)) { said(await r.ask(line)); }
+    for (const line of lines.slice(0, 7)) { said(await AsMeant.ask(r, line)); }
     // The aim says both ways the proof can be said, and names the clerk by his office (CL-45).
     expect((r.said().aims ?? []).map(a => a.text)).toContain('Tell the customs clerk what you found, at his counter or '
       + 'before the reeve on the green, and have Bran let out.');

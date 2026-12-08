@@ -16,7 +16,7 @@ class Drove {
   static async start(): Promise<Journey> {
     const a = await Alone.start({ id: 'drove', bundle: '../../data/goings-on/iscoed-drove/module.json', host,
       exports: ['town', 'green', 'taproom', 'keeper'],
-      imports: { town: 'town', green: 'green', edge: 'green', taproom: 'taproom', keeper: 'keeper' } });
+      imports: { town: 'town', green: 'green', taproom: 'taproom', keeper: 'keeper' } });
     return a.journey;
   }
   static bran(j: Journey): string { return ObservationText.presented(j.campaign.world).get('drove__bran')!.name; }

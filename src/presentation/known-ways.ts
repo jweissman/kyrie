@@ -93,8 +93,10 @@ export class KnownWays {
     }
     const hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
     if (sides.includes(here)) {
+      // Out by it to where it now comes out (its quarter's heart), and on to the place written where a way goes there.
       const out = sides.find(x => x !== here && hearts.has(x));
-      return out ? [`go(${p},${out})`] : [act];
+      const on = out && w.related('connects').find(x => x.args[1] === out && x.args[2] === to);
+      return out ? [`go(${p},${out})`, ...on ? [`go(${on.args[0]},${to})`] : []] : [act];
     }
     const near = sides.find(x => x !== to && hearts.has(x));
     const step = near && w.related('connects').find(x => x.args[1] === here && x.args[2] === near);

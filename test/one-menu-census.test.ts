@@ -90,6 +90,6 @@ describe('every resting page of the census walks', () => {
 // And the town's ways themselves (OR-8098, ways follow topology): see TownCensus.
 describe('every place of the first town is reached by the ways its pages offer', () => {
   it('s0', () => TownCensus.census('s0', 13), 60000);
-  it('iscoed', () => TownCensus.census('iscoed', 15), 60000);
+  it('iscoed', () => TownCensus.census('iscoed', 16), 60000);
   it('a1', () => TownCensus.census('a1', 16), 60000);
 });

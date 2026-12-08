@@ -18,7 +18,6 @@
         "party": "@party",
         "town": "@town",
         "green": "@town.green",
-        "edge": "@town.edge_quarter",
         "taproom": "@town.taproom",
         "keeper": "@town.innkeeper",
         "west": "@region.edge_west"

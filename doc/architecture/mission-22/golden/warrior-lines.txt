@@ -1,7 +1,6 @@
 {"act":"drove__owain_count_t"}
 {"follow":"drove__held_rhyne"}
 {"act":"take_item(origin__stick,region__member_party_1)"}
-{"act":"go(region__s1_fields_way,region__s1_fields)"}
 {"act":"go(drove__pens_gate,drove__pens)"}
 {"act":"read_item(origin__stick)"}
 {"act":"go(drove__rhyne_bank,drove__rhyne)"}
@@ -10,8 +9,7 @@
 {"look":true}
 {"follow":"drove__held_proof"}
 {"act":"go(drove__rhyne_bank,drove__pens)"}
-{"act":"go(drove__pens_gate,region__s1_fields)"}
-{"act":"go(region__s1_fields_way,region__s1_green)"}
+{"act":"go(drove__pens_gate,region__s1_green)"}
 {"act":"drove__before_reeve(party,region__s1_green)"}
 {"act":"go(region__s1_inn_door,region__s1_taproom)"}
 {"act":"drove__keeper_after"}

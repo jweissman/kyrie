@@ -52,13 +52,27 @@ export class AsMeant {
     const who = /^talk_to\((.+)\)$/.exec(act)?.[1];
     if (who) { return [[`talk:${who}`]]; }
     const way = /^go\(([^,]+),([^)]+)\)$/.exec(act)?.[1];
-    if (!way) { return []; }
+    if (!way) { return AsMeant.at(r, act); }
     const traps = c.world.relatedTo('on', way).map(x => x.args[0]!);
     const members = c.world.relatedTo('memberOf', 'party').map(x => x.args[0]!);
     return [...traps.flatMap(t => members.map(m => [`risk(${t},${m})`])), ...AsMeant.quartered(r, act)];
   }
   // A way that opens off a quarter's heart now, where it had opened off the place the company stands in (ways follow
   // topology, OR-8098: the drove pens off the home fields, not the landing): as KnownWays.quarterFirst restates it.
+  // An act done at a place a step from where the company now stands (`drove__before_reeve(party,region__s1_green)`, a
+  // talk with whoever is there, `exit:<place>` off a quarter's heart), the walk having come out at a quarter's heart
+  // where it had come out on the green (ways follow topology, OR-8098): that step first, as a player would walk it.
+  private static at(r: Runner, act: string): string[][] {
+    const w = r.session.campaign.world, here = w.one('at', 'party'), ways = w.related('connects');
+    const who = /^(?:talk_to\()?([^#(),]+?)(?:#talk|\))$/.exec(act)?.[1] ?? /^talk:(.+)$/.exec(act)?.[1];
+    const place = /\(party,([^,)]+)\)$/.exec(act)?.[1] ?? (who && w.one('at', who));
+    const step = place && place !== here && ways.find(x => x.args[1] === here && x.args[2] === place);
+    if (step) { return [[`go(${step.args[0]},${place})`, act]]; }
+    const exit = /^exit:(.+)$/.exec(act)?.[1], hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
+    const via = exit && ways.find(x => x.args[1] === here && hearts.has(x.args[2]!)
+      && ways.some(y => y.args[1] === x.args[2] && y.args[2] === exit));
+    return via ? [[`exit:${via.args[2]}`, act]] : [];
+  }
   private static quartered(r: Runner, act: string): string[][] {
     const ways = KnownWays.quarterFirst(r.session.campaign, act);
     return ways.length === 1 && ways[0] === act ? [] : [ways];

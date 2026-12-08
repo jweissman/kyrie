@@ -9,7 +9,7 @@
   "modules": [
     { "id": "wending", "bundle": "../adventures/gosses-company/road/module.json" },
     { "id": "players", "bundle": "../goings-on/players/module.json",
-      "imports": { "party": "wending.party", "town": "wending.town", "green": "wending.green", "keeper": "wending.keeper",
+      "imports": { "party": "wending.party", "town": "wending.town", "green": "wending.green", "edge": "wending.green", "keeper": "wending.keeper",
         "priest": "wending.priest", "trader": "wending.trader" } },
     { "id": "pentrice", "bundle": "../adventures/gosses-company/placed.json",
       "imports": { "party": "wending.party", "joined": "players.joined", "freed": "players.freed", "seen_show": "players.seen_show",

@@ -13,9 +13,9 @@
     "green",
     "taproom",
     "keeper",
-    "west", "edge"
+    "west"
   ],
-  "roles": { "edge": {"type": "place"},
+  "roles": {
     "party": {
       "type": "group"
     },
