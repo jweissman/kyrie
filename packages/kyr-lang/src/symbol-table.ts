@@ -121,7 +121,10 @@ export class SymbolTable {
       if (found.length) { return SymbolTable.one(found); }
     }
     if (sought === 'function' && language.has(name)) { return { status: 'language' }; }
-    if (sought === 'kind' && this.context.kind(name)) { return { status: 'catalog' }; }
+    // A kind of the catalog named where a thing is (Give lantern to actor: one of that kind; OR-7829), and an ability
+    // of the setting's where an entity is (Assert teaches(kestrel, hide)).
+    if ((sought === 'kind' || sought === 'entity') && this.context.kind(name)) { return { status: 'catalog' }; }
+    if (sought === 'entity' && this.context.ability(name)) { return { status: 'catalog' }; }
     return { status: 'unresolved' };
   }
   // Several declarations of one meaning (a relation declared alike in two files) are one; so are the names one

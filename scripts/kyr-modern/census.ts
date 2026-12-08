@@ -20,13 +20,15 @@ export interface Found {
 export interface Declaration { file: string; from: number; to: number }
 export class KyrCensus {
   static readonly legacy = ['route', 'gate', 'hazardPassage', 'climbingPassage', 'informedPassage', 'footway'];
-  static run(root = '.'): Found[] { return this.census(KyrNames.corpus(root), n => KyrNames.named(n, root)); }
+  static run(root = '.'): Found[] {
+    return this.census(KyrNames.corpus(root), n => KyrNames.named(n, root), KyrNames.scripted(root));
+  }
   // One text's census, as though it were the corpus and nothing outside it named anything.
   static found(file: string, text: string): Found[] {
     return this.census([{ file, text, masked: KyrScan.masked(text) }], () => false);
   }
-  private static census(corpus: Corpus[], named: (source: string) => boolean): Found[] {
-    const out: Found[] = [], counts = KyrNames.counts(corpus);
+  private static census(corpus: Corpus[], named: (source: string) => boolean, scripts: Corpus[] = []): Found[] {
+    const out: Found[] = [], counts = KyrNames.counts(corpus, scripts);
     for (const c of corpus) {
       const declared = KyrScan.declarations(c.text);
       for (const d of declared) { out.push(...this.latches(c, d, { counts, named, corpus })); }

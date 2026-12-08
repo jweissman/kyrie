@@ -197,9 +197,16 @@ export class VerifyTool {
   }
   // The names an adventure's own Kyr declares, its scene scripts lowered (OR-7826): its places, people, topics, acts
   // and observations.
+  // The adventure's folder, or where its campaign is named otherwise (the-book-of-faces: book-of-faces), the folders
+  // of the adventures its campaign installs.
   private static declared(root: string, adventure: string): Set<string> {
     const dir = join(root, 'data/adventures', adventure), out = new Set<string>();
-    for (const text of existsSync(dir) ? SceneTexts.read(dir, root) : []) {
+    const campaign = join(root, 'data/campaigns', `${adventure}.campaign.json`);
+    const dirs = existsSync(dir) ? [dir] : existsSync(campaign)
+      ? ((JSON.parse(readFileSync(campaign, 'utf8')) as { modules?: { bundle?: string }[] }).modules ?? [])
+        .flatMap(m => /^\.\.\/adventures\/([^/]+)\//.exec(m.bundle ?? '')?.[1] ?? [])
+        .map(id => join(root, 'data/adventures', id)).filter(d => existsSync(d)) : [];
+    for (const text of dirs.flatMap(d => SceneTexts.read(d, root))) {
       for (const m of text.matchAll(/^\s*(?:Place|Person|Topic|Action|Observe)\s+(\w+)/gm)) {
         out.add(m[1]!);
       }

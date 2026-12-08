@@ -94,10 +94,12 @@ export class RaisedSpeech {
     if (tag?.rest) { this.narration(r, tag.rest); }
     return last;
   }
-  // How the script names a speaker: as the prose did, or by the first part of their name.
+  // How the script names a speaker: as the prose did, or by the first part of their name that is no title with a stop
+  // (Mr. Ambrose Quarle is AMBROSE: `MR.` would end the cue at its stop).
   private static cue(id: string, names: SceneNames, written?: string): string | undefined {
     if (id === 'you') { return 'YOU'; }
-    const cue = (written ?? names.cast.find(c => c.id === id)?.name.split(/\s+/)[0] ?? '').toUpperCase();
+    const parts = names.cast.find(c => c.id === id)?.name.split(/[\s,]+/) ?? [];
+    const cue = (written ?? parts.find(p => !p.endsWith('.')) ?? '').toUpperCase();
     return names.speaker(cue)?.id === id ? cue : undefined;
   }
   private static narration(r: Reading, text: string): void {

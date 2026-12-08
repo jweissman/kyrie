@@ -30,7 +30,7 @@ export class SceneNames {
     for (const b of f.lead) { if (b.kind === 'fence') { this.declared(b.text); } }
     for (const page of f.pages) {
       if (page.kind === 'PERSON') {
-        const name = /^:\s*([^,]+)/.exec(page.head)?.[1]?.trim() ?? SceneNames.titled(page.id);
+        const name = SceneNames.headed(page.head) ?? SceneNames.titled(page.id);
         this.add(this.cast, page.id, name, page.beats.flatMap(b => b.kind === 'plain'
           ? [...b.text.matchAll(/Role "([^"]*)"/g)].map(r => r[1]!) : []));
         const pronoun = page.beats.map(b => b.kind === 'plain' ? /\bPronouns (\w+)\./.exec(b.text)?.[1] : undefined)
@@ -38,10 +38,17 @@ export class SceneNames {
         if (pronoun) { this.pronouns.set(page.id, pronoun); }
       }
       if (page.kind === 'THING') {
-        this.add(this.things, page.id, /^:\s*([^,]+)/.exec(page.head)?.[1]?.trim() ?? SceneNames.titled(page.id), []);
+        this.add(this.things, page.id, SceneNames.headed(page.head) ?? SceneNames.titled(page.id), []);
       }
       for (const b of page.beats) { if (b.kind === 'fence') { this.declared(b.text); } }
     }
+  }
+  // The name a PERSON's or THING's head gives: bare, to its first comma; or quoted, where it holds a comma of its own
+  // (`PERSON finder: "Odo Pannick, Finder of Wendmouth", at well_square`; OR-7827).
+  static readonly headName = String.raw`"(?:[^"\\]|\\.)*"|[^,"]+?`;
+  static headed(head: string): string | undefined {
+    const m = new RegExp(String.raw`^:\s*(${SceneNames.headName})\s*(?:,|$)`).exec(head)?.[1]?.trim();
+    return m?.startsWith('"') ? JSON.parse(m) as string : m || undefined;
   }
   private declared(kyr: string): void {
     for (const [, kind, id, name] of kyr.matchAll(/\b(Place|Thing|Person)\s+(\w+)\s+"([^"]*)"/g)) {
@@ -75,7 +82,7 @@ export class SceneNames {
     const w = this.bare(words);
     return among.find(n => n.id.toLowerCase() === w || this.ident(w) === n.id.toLowerCase())
       ?? among.find(n => [n.name, ...n.also].some(x => this.bare(x) === w))
-      ?? among.find(n => this.bare(n.name).split(/\s+/).includes(w));
+      ?? among.find(n => this.bare(n.name).split(/[\s,]+/).includes(w));
   }
   person(words: string): string | undefined { return SceneNames.find(this.cast, words)?.id; }
   place(words: string): string | undefined {
@@ -89,7 +96,7 @@ export class SceneNames {
   speaker(caps: string): { id: string; tag: string } | undefined {
     const who = SceneNames.find(this.cast, caps);
     if (!who) { return undefined; }
-    const words = caps.toLowerCase().split(/\s+/), parts = who.name.split(/\s+/);
+    const words = caps.toLowerCase().split(/\s+/), parts = who.name.split(/[\s,]+/);
     const own = words.map(w => parts.find(p => p.toLowerCase() === w));
     return { id: who.id, tag: own.every(Boolean) ? own.join(' ')
       : words.map((w, i) => i && ['the', 'of', 'a'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))
@@ -102,7 +109,7 @@ export class SceneNames {
   mentions(text: string): string[] {
     const found: { id: string; at: number }[] = [];
     for (const n of this.cast) {
-      const at = n.name.split(/\s+/).filter(p => /^[A-Z][a-z'’-]+$/.test(p))
+      const at = n.name.split(/[\s,]+/).filter(p => /^[A-Z][a-z'’-]+$/.test(p))
         .map(part => new RegExp(`\\b${part}\\b`).exec(text)?.index ?? Infinity);
       const first = Math.min(Infinity, ...at);
       if (first < Infinity) { found.push({ id: n.id, at: first }); }

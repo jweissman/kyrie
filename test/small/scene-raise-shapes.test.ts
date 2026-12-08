@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'bun:test';
+import { MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneNames, SymbolTable, VocabularyContext,
+  type Vocabulary } from 'kyr-lang';
+import { KyrDeclarations as K } from '../../scripts/scene-raise/kyr-declarations';
+import { RaisedPages } from '../../scripts/scene-raise/raised-pages';
+
+// Shapes of Kyr the raise to scene scripts (scripts/scene-raise.ts, OR-7825) had written so that its own lowering
+// refused them, or that the script's binder could not bind. Each is a fragment raised by RaisedPages and lowered again
+// by SceneLowering, with no world and no phrases but the one a Give needs.
+const phrases = MercyPhrases.library('Phrase given(who: group, what: entity) reads "+1 {what}" { Give what to who. }',
+  'test.mercy');
+const names = SceneNames.of([]);
+// A setting that knows one kind of thing and one ability, and nothing else.
+function setting(known: { kind?: string; ability?: string }): Vocabulary {
+  const none = () => { throw new Error('no kinds of a module here'); };
+  return { id: 'test', fork() { return this; }, fingerprint: () => '', item: none, species: none, install: () => undefined,
+    signature: () => undefined, kind: (id: string) => id === known.kind ? { name: id } : undefined,
+    ability: (id: string) => id === known.ability ? { name: id } : undefined };
+}
+function raised(kyr: string): string {
+  const page = RaisedPages.raise(K.split(`Module m "M" {\n${kyr}\n}`).declarations[0]!, names);
+  if (!page) { throw new Error(`not raised: ${kyr}`); }
+  return [page.header, ...page.lines].join('\n');
+}
+function lowered(scene: string): string {
+  return SceneLowering.texts([{ file: 'm.scene', text: `---\nid: m\ntitle: M\ncast: aubrey\n---\n${scene}\n` }], phrases)[0]!.kyr;
+}
+describe('the raise writes what its lowering reads', () => {
+  it('a thing or a person whose name holds a comma, quoted (OR-7827, OR-7833)', () => {
+    const thing = raised('  Thing cerise "Cerise, the Mother" at hub { State calm "She sleeps.". }');
+    expect(thing.split('\n')[0]).toBe('THING cerise: "Cerise, the Mother", at hub');
+    expect(lowered(thing)).toContain('Thing cerise "Cerise, the Mother" at hub {');
+    const person = raised('  Person dream_abbess "the Abbess, dreaming" at eye_tower { Role "an abbess". }');
+    expect(person.split('\n')[0]).toBe('PERSON dream_abbess: "the Abbess, dreaming", at eye_tower');
+    expect(lowered(person)).toContain('Person dream_abbess "the Abbess, dreaming" at eye_tower {');
+  });
+  it('a name is words, never a guard: a thing "with cold air under it" names no one it is with (OR-7833)', () => {
+    const thing = raised('  Thing bunk_leaf "a door with cold air under it" on bunk_door { State shut blocking "Shut.". }');
+    expect(lowered(thing)).toContain('Thing bunk_leaf "a door with cold air under it" on bunk_door {');
+  });
+  it('a speaker cued by the first part of their name that is no title: Mr. Ambrose Quarle is AMBROSE', () => {
+    const cast = SceneNames.of([{ file: 'k', front: {}, pages: [], lead: [{ kind: 'fence', line: 0, lines: 0,
+      text: 'Person quarle "Mr. Ambrose Quarle" at ice { Role "a philosopher". }' }] }]);
+    const page = RaisedPages.raise(K.split('Module m "M" {\n  Person quarle "Mr. Ambrose Quarle" at ice {\n'
+      + '    Greets "\'Observe!\' says Mr. Quarle.". }\n}').declarations[0]!, cast)!;
+    expect(page.lines.some(l => l.startsWith('MR.'))).toBe(false);
+  });
+  it('a speaker whose name holds a comma cued by its first part: "Tavi, the Ferryman\'s factor" is TAVI', () => {
+    const kyr = '  Person lc_factor "Tavi, the Ferryman\'s factor" nowhere {\n'
+      + '    Greets "\'I buy food,\' says Tavi. \'I am not the one who eats it.\'". }';
+    const cast = SceneNames.of([{ file: 'k', front: {}, pages: [], lead: [{ kind: 'fence', line: 0, lines: 0, text: kyr }] }]);
+    const page = RaisedPages.raise(K.split(`Module m "M" {\n${kyr}\n}`).declarations[0]!, cast)!;
+    const scene = [page.header, ...page.lines].join('\n');
+    expect(scene).toContain('TAVI. I buy food.');
+    expect(lowered(scene)).toContain('Person lc_factor "Tavi, the Ferryman\'s factor" nowhere {');
+  });
+  it('a topic put once only keeps it as its guard, and lowers to it (OR-7828)', () => {
+    const scene = raised('  Topic rags with aubrey "Ask about the rags" when knows(party, f_rags) and not out(party) '
+      + 'once only { Says "No.". }');
+    expect(scene).toContain('[once only]');
+    expect(lowered(scene)).toMatch(/Topic rags with aubrey "Ask about the rags" when .* once only \{/);
+  });
+  it('a person whose words hold a star is kept Kyr: the star would end a narration', () => {
+    expect(RaisedPages.raise(K.split('Module m "M" {\n  Person chalk_boy "the chalk boy" at slip {\n'
+      + '    Greets "The boy holds up the chalk. \'I do the *Total Losses*,\' he says.". }\n}').declarations[0]!, names))
+      .toBeUndefined();
+  });
+  it('a rule whose words hold a brace keeps its condition whole, and its teaching kept Kyr', () => {
+    expect(RaisedPages.raise(K.split('Module m "M" {\n  Rule drift when inStacks(party)\n'
+      + '    says "You look at {?i}." teaches laws {\n    Assert mutated(?i). }\n}').declarations[0]!, names)).toBeUndefined();
+  });
+});
+describe('a Give of a catalog item binds (OR-7829)', () => {
+  it('to the kind the setting knows, where no module declares it', () => {
+    const ctx = new VocabularyContext(setting({ kind: 'lantern' })), parse = ModuleParser.parseWithin.bind(ModuleParser, ctx);
+    const shared = parse('Module rules "Rules" {\n  Kind thing.\n  Relation handed(entity, group).\n}');
+    const own = parse(lowered('SCENE lamps with pellick\n> Ask for a lantern\nPELLICK. Here.\n(+1 lantern)\n'
+      + '---\nPERSON pellick: Pellick, at quay\nPELLICK. Hullo.'));
+    const table = SymbolTable.of(ctx, { shared: [{ file: 'rules.kyr', module: shared }],
+      modules: [{ id: 'm', files: [{ file: 'm.kyr', module: own }] }] });
+    expect(table.unresolved('m').map(r => r.name)).not.toContain('lantern');
+    expect(table.resolve('m', 'lanthorn', 'entity').status).toBe('unresolved');
+  });
+  it('and an ability the setting has, where a fact names it (Assert teaches(kestrel, hide))', () => {
+    const ctx = new VocabularyContext(setting({ ability: 'hide' }));
+    const table = SymbolTable.of(ctx, { shared: [], modules: [{ id: 'm', files: [] }] });
+    expect(table.resolve('m', 'hide', 'entity').status).toBe('catalog');
+    expect(table.resolve('m', 'hid', 'entity').status).toBe('unresolved');
+  });
+});
+describe('a script names the member a person of its module makes', () => {
+  function unbound(who: string): string[] {
+    const text = `---\nid: m\ntitle: M\n---\nPERSON saro: Saro, at quay\nSARO. Hullo.\n---\nEVENT slowed when true\n`
+      + `(Assert unslowed(${who}).)\n`;
+    const ctx = VocabularyContext.none.fork(), parse = ModuleParser.parseWithin.bind(ModuleParser, ctx);
+    const low = SceneLowering.texts([{ file: 'm.scene', text }], phrases)[0]!;
+    const shared = parse('Module rules "Rules" {\n  Relation at(entity, place). Relation unslowed(entity).\n'
+      + '  Relation greeting(group, entity). Relation regreeting(group, entity).\n}');
+    const table = SymbolTable.of(ctx, { shared: [{ file: 'rules.kyr', module: shared }], modules: [{ id: 'm', files: [
+      { file: 'site.kyr', module: parse('Module m "M" {\n  Entity quay: place "the quay".\n}') },
+      { file: low.file, module: parse(low.kyr), lowered: low.map }] }] });
+    return PersonaBinding.unbound({ table, unit: 'm', lowered: low, text, written: [] }).map(u => u.name);
+  }
+  it('as member_<id>_person, where the module declares that person', () => {
+    expect(unbound('member_saro_person')).toEqual([]);
+    expect(unbound('member_sarro_person')).toEqual(['member_sarro_person']);
+  });
+});

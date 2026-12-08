@@ -42,9 +42,19 @@ export class KyrNames {
   }
   // How often each whole name is written in the corpus's masked Kyr (a namespaced one counted by its own part too),
   // and how often declared (Relation name, Measure name).
-  static counts(corpus: Corpus[]): { uses: Map<string, number>; declared: Map<string, number> } {
+  // A scene script's words, where a flag a rule latches is retracted or read by a page of the same module (overexall:
+  // `(no longer barbelSeen)`): its tokens are uses as the corpus's are.
+  static readonly scripts = 'data/**/*.{scene,persona}';
+  static scripted(root = '.'): Corpus[] {
+    return [...new Glob(this.scripts).scanSync(root)].sort().map(file => {
+      const text = readFileSync(`${root}/${file}`, 'utf8');
+      return { file, text, masked: text.replace(/\*[^*\n]*\*/g, ' ') };
+    });
+  }
+  static counts(corpus: Corpus[], scripts: Corpus[] = []):
+    { uses: Map<string, number>; declared: Map<string, number> } {
     const uses = new Map<string, number>(), declared = new Map<string, number>();
-    for (const c of corpus) {
+    for (const c of [...corpus, ...scripts]) {
       for (const [t] of c.masked.matchAll(/[A-Za-z0-9_]+/g)) {
         this.add(uses, t);
         const i = t.lastIndexOf('__');

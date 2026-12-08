@@ -5,7 +5,7 @@ import { SceneTexts } from '../../src/cli/scene-texts';
 // raise to scene scripts keeps every one; the raiser fails where the lowered scripts and the Kyr left beside them
 // declare another set than the Kyr it raised, and test/small/scene-raise-ids holds the raised adventures to theirs.
 export class RaisedIds {
-  private static readonly head = new RegExp(String.raw`^ {2}(Topic|Action|Observe|Rule|Ending|Chapter|Person|Thing`
+  private static readonly head = new RegExp(String.raw`^ {2,}(Topic|Action|Observe|Rule|Ending|Chapter|Person|Thing`
     + String.raw`|Place|Discovery|Milestone|Promise|Measure|Entity|Relation|Query|Kind|Passage) (\w+)`, 'gm');
   // Each declaration as `Keyword id`.
   static of(kyr: string): Set<string> {

@@ -29,7 +29,8 @@ export class PersonaBinding {
     const out = new Map<string, Unbound>();
     for (const r of b.table.references(b.unit)) {
       if (r.file !== b.lowered.file || !this.sought.has(r.sought) || r.role === 'type') { continue; }
-      if (r.binding.status === 'unresolved' && !(r.sought === 'function' && b.host?.functions?.has(r.name))) {
+      if (r.binding.status === 'unresolved' && !(r.sought === 'function' && b.host?.functions?.has(r.name))
+        && !this.member(b, r)) {
         this.add(out, this.said(b, r, `binds to nothing: no ${this.what[r.sought]!} of the module, the shared rules or the `
           + 'language is called that'));
       } else if (r.binding.status === 'ambiguous') {
@@ -48,6 +49,12 @@ export class PersonaBinding {
     // The protagonist and the sidekick, and their members, bound by the well-known names (PartyNames).
     for (const u of PartyNames.unbound(b.text, b.table)) { this.add(out, { file: b.lowered.file, ...u }); }
     return [...out.values()].sort((x, y) => x.line - y.line || x.column - y.column);
+  }
+  // The entity the runtime mints for a person of the module as a member of a company (`member_saro_person`: the cast
+  // makes one for each, src/campaign/cast.ts), named by a script as Kyr names it (patient-star's tamaun).
+  private static member(b: PersonaBinds, r: SymbolReference): boolean {
+    const who = r.sought === 'entity' ? /^member_(\w+)_person$/.exec(r.name)?.[1] : undefined;
+    return !!who && b.table.resolve(b.unit, who, 'entity').status === 'bound';
   }
   private static add(out: Map<string, Unbound>, u: Unbound): void { out.set(`${u.line}:${u.column}:${u.name}`, u); }
   // Said where the persona wrote it: a front entry's own column; else the first line of its declaration's page (from

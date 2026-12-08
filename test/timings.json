@@ -2133,6 +2133,7 @@
     "test/small/scene-diagnostics.test.ts": 2088,
     "test/small/scene-never-empty.test.ts": 1487,
     "test/small/scene-play.test.ts": 1948,
+    "test/small/scene-raise-shapes.test.ts": 434,
     "test/small/scene-script-plays.test.ts": 2353,
     "test/small/scene-script.test.ts": 1581,
     "test/small/scene-told.test.ts": 1544,

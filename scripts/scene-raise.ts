@@ -34,6 +34,7 @@ export class SceneRaise {
       return { script: this.script(t, names, c), c };
     });
     const chosen = sources.map((s, i) => ({ s, i })).filter(({ i }) => raised[i]!.c.pages > 0);
+    this.cast(chosen.map(({ i }) => raised[i]!.script), names);
     for (const { i } of chosen) { SceneRaise.add(counted, raised[i]!.c); }
     console.log(JSON.stringify({ sources: chosen.map(x => x.s), keptKyr: sources.filter((_, i) => !raised[i]!.c.pages),
       kyrLines: chosen.reduce((n, { i }) => n + texts[i]!.trimEnd().split('\n').length, 0),
@@ -47,6 +48,19 @@ export class SceneRaise {
       this.write(dir, chosen.map(x => x.s), chosen.map(({ i }) => raised[i]!.script), manifests);
     }
     return 0;
+  }
+  // One a script's page is with whose Person stays Kyr (its words hold what a page cannot say) is named in the
+  // script's front matter (`cast: chalk_boy (the chalk boy)`): the script names only who its pages declare.
+  private static cast(scripts: { scene: string }[], names: SceneNames): void {
+    const paged = new Set(scripts.flatMap(x => [...x.scene.matchAll(/^PERSON (\w+):/gm)].map(m => m[1]!)));
+    for (const x of scripts) {
+      const kept = [...new Set([...x.scene.matchAll(/^(?:SCENE|SITUATION) \S+ with (\w+)/gm)].map(m => m[1]!))]
+        .filter(id => !paged.has(id)).flatMap(id => {
+          const n = names.cast.find(c => c.id === id);
+          return n ? [/[(),]/.test(n.name) ? id : `${id} (${n.name})`] : [];
+        });
+      if (kept.length) { x.scene = x.scene.replace(/^---\n/, `---\ncast: ${kept.join(', ')}\n`); }
+    }
   }
   private static counted(): Counted {
     return { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0, lines: {} };
@@ -62,11 +76,14 @@ export class SceneRaise {
       writeFileSync(join(dir, s.replace(/\.kyr$/, '.scene')), scripts[i]!.scene);
       if (scripts[i]!.kyr) { writeFileSync(join(dir, s), scripts[i]!.kyr); } else { rmSync(join(dir, s)); }
     });
+    // The Kyr kept beside a script is read before it: a rule that stays Kyr changes the world before an ending the
+    // script raised is weighed in the same turn, as it did when both were one file (whaleface: the haul's third turn,
+    // then the Lamp of Sennet; read the other way round, the ending waits a turn).
     const kept = new Set(sources.filter((_, i) => scripts[i]!.kyr));
     for (const f of manifests) {
       const m = JSON.parse(readFileSync(f, 'utf8')) as { source: string[] };
       m.source = m.source.flatMap(s => !sources.includes(s) ? [s]
-        : [s.replace(/\.kyr$/, '.scene'), ...kept.has(s) ? [s] : []]);
+        : [...kept.has(s) ? [s] : [], s.replace(/\.kyr$/, '.scene')]);
       writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
     }
   }
@@ -111,8 +128,9 @@ export class SceneRaise {
       pages.push({ page, lines: [...comments, page.header, ...pending, ...page.lines], n: 1 }); pending = [];
     }
     (pages.at(-1)?.lines ?? lead).push(...pending);
-    // What a place shows alone on its page is lowered under the page's own id, which is its id already.
-    for (const p of pages.filter(x => x.n === 1 && x.page.key.startsWith('seen:'))) {
+    // What a place shows alone on its page is lowered under the page's own id, which is its id already; where that id
+    // would not come back as it is (a capital: ruleBroken_seen read as rulebroken_seen), its [id …] stays.
+    for (const p of pages.filter(x => x.n === 1 && x.page.key.startsWith('seen:') && !/[A-Z]/.test(x.page.id))) {
       p.lines = p.lines.map(l => l.replace(`[id ${p.page.id}] `, ''));
     }
     const scene = [...front, ...this.merged(lead), ...pages.flatMap((p, i) => [...i || lead.length ? ['---'] : [],

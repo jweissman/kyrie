@@ -7,7 +7,8 @@
 // of them: the author's say-so). Its resolution is `shared` where it resolves through the ordinary rules, else
 // `declared`. bun scripts/casting-audit.ts [--json] [--bare]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { SceneTexts } from '../src/cli/scene-texts';
 
 export type Means = 'invoke' | 'item' | 'calling' | 'bare';
 export interface Found { file: string; name: string; label: string; effects: string[]; means: Means; gate: string[];
@@ -51,8 +52,18 @@ export class CastingAudit {
     }
     return out;
   }
+  // Every Kyr file, and every folder's scene scripts as the Kyr they lower to (a raised adventure's acts: OR-7825).
   static all(): Found[] {
-    return this.files(this.root).flatMap(f => this.actions(f, readFileSync(f, 'utf8')));
+    const scripted = [...new Set(this.scripts(this.root).map(f => dirname(f)))];
+    return [...this.files(this.root).map(f => ({ f, text: readFileSync(f, 'utf8') })),
+      ...scripted.flatMap(d => SceneTexts.read(d, join(this.root, '..'), /(?!)/).map(text => ({ f: join(d, 'scene'), text })))]
+      .flatMap(({ f, text }) => this.actions(f, text));
+  }
+  static scripts(dir: string): string[] {
+    return readdirSync(dir).flatMap(name => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? this.scripts(path) : /\.(scene|persona)$/.test(name) ? [path] : [];
+    });
   }
   static main(args: string[]): number {
     const found = this.all();

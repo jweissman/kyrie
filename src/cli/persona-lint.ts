@@ -15,12 +15,14 @@ import type { Finding } from './kyr-lint';
 export class PersonaLint {
   static readonly root = resolve(import.meta.dir, '../..');
   private static rules?: SymbolSource[];
-  private static imbar?: SymbolSource[];
   private static host?: PersonaHost;
   static findings(lowered: readonly LoweredScene[], texts: readonly { file: string; text: string }[],
     context: VocabularyContext): Finding[] {
     if (!lowered.length) { return []; }
     const dir = dirname(lowered[0]!.file), mine = new Map(lowered.map(m => [resolve(m.file), m]));
+    // The canon first, into the same vocabulary: a module's Kyr may hold a kind of the canon's (gosses-company's
+    // voices: Imbar's lamplighter_seal), and would not parse before it.
+    const shared = [...this.shared(context), ...this.canon(dir, context)];
     const files = this.sources(dir).flatMap(file => {
       const kyr = mine.get(resolve(file))?.kyr ?? (SceneModules.is(file) ? undefined : readFileSync(file, 'utf8'));
       if (kyr === undefined) { return []; }
@@ -30,7 +32,6 @@ export class PersonaLint {
         return [{ file: own?.file ?? file, module, ...own ? { lowered: own.map } : {} }];
       } catch { return []; }
     });
-    const shared = [...this.shared(context), ...this.canon(dir, context)];
     const table = SymbolTable.of(context, { shared, modules: [{ id: dir, files }] });
     return lowered.flatMap(m => {
       const text = texts.find(t => t.file === m.file)?.text ?? readFileSync(m.file, 'utf8');
@@ -48,12 +49,16 @@ export class PersonaLint {
     }
     return readdirSync(dir).filter(f => f.endsWith('.kyr') || SceneModules.is(f)).sort().map(f => join(dir, f));
   }
-  // The canon (data/imbar) where the folder's manifest names it ("canon"): its places a script may set its own within.
+  // The canon (data/imbar) where the folder's manifest names it ("canon"): its places a script may set its own within,
+  // its kinds read into the vocabulary given (never kept from another's: each lint's vocabulary is its own).
   private static canon(dir: string, context: VocabularyContext): SymbolSource[] {
-    const manifest = join(dir, 'module.json');
-    const names = existsSync(manifest) ? (JSON.parse(readFileSync(manifest, 'utf8')) as { canon?: unknown }).canon : undefined;
-    if (!Array.isArray(names) || !names.length) { return []; }
-    return this.imbar ??= this.read(context, 'data/imbar', (JSON.parse(readFileSync(join(this.root, 'data/imbar/module.json'),
+    // Any of its manifests (module.json; patient-star's star.json and placed.json).
+    const named = readdirSync(dir).filter(f => f.endsWith('.json')).some(f => {
+      const canon = (JSON.parse(readFileSync(join(dir, f), 'utf8')) as { canon?: unknown }).canon;
+      return Array.isArray(canon) && canon.length > 0;
+    });
+    if (!named) { return []; }
+    return this.read(context, 'data/imbar', (JSON.parse(readFileSync(join(this.root, 'data/imbar/module.json'),
       'utf8')) as { source: string[] }).source);
   }
   private static read(context: VocabularyContext, dir: string, files: readonly string[]): SymbolSource[] {

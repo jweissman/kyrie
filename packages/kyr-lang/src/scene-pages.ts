@@ -166,7 +166,7 @@ export class ScenePages {
       at.origins[id] = { file: at.file, line: choice.line };
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
       this.emit(at, choice.line, [`Topic ${id} with ${withWho} ${this.quoted(choice.label)} when ${when.join(' and ') || 'true'}`
-        + `${h.once ? ' once' : ''} {`, ...resolve.map(r => `  ${r}`), `  Says ${this.quoted(o.told.text || choice.label)}.`,
+        + `${h.once ? ' once' : ''}${h.only ? ' only' : ''} {`, ...resolve.map(r => `  ${r}`), `  Says ${this.quoted(o.told.text || choice.label)}.`,
         ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [],
         ...o.success.length ? [`  On discuss { ${o.success.join(' ')} }`] : [], '}'].join('\n'));
     }
@@ -228,8 +228,10 @@ export class ScenePages {
   // A thing and its states (OR-5633): `THING stove: the deck stove, at deck`, then each state a line of prose under
   // its name in capitals (`COLD. An iron stove …`, its flags in parentheses: `UP (blocking). The gangway is in.`),
   // and any other line the thing's own Kyr (`Change bank "Bank the stove" from cold to lit consuming mi_peat.`).
+  // Its name bare, or quoted where it holds a comma (SceneNames.headName, OR-7827).
+  private static unquoted(name: string): string { return name.startsWith('"') ? JSON.parse(name) as string : name; }
   private static thing(page: ScenePage, at: PageWhere): void {
-    const m = /^:\s*([^,]+?)\s*,\s*(.+)$/.exec(page.head);
+    const m = new RegExp(String.raw`^:\s*(${SceneNames.headName})\s*,\s*(.+)$`).exec(page.head);
     if (!m) { throw new Error(`${at.file}:${page.line}: THING ${page.id}: Name, at <place> (or nowhere, on <way>)`); }
     const parts = page.beats.flatMap(b => {
       if (b.kind === 'speech') {
@@ -240,10 +242,10 @@ export class ScenePages {
       if (b.kind === 'fence') { return []; }
       throw new Error(`${at.file}:${'line' in b ? b.line : page.line}: a THING page holds its states (NAME. words) and its Kyr`);
     });
-    this.emit(at, page.line, [`Thing ${page.id} ${this.quoted(m[1]!)} ${m[2]!} {`, ...parts, '}'].join('\n'));
+    this.emit(at, page.line, [`Thing ${page.id} ${this.quoted(this.unquoted(m[1]!))} ${m[2]!} {`, ...parts, '}'].join('\n'));
   }
   private static person(page: ScenePage, _head: Head, at: PageWhere): void {
-    const m = /^:\s*([^,]+?)\s*(?:,\s*(at\s+\w+|nowhere))?$/.exec(page.head);
+    const m = new RegExp(String.raw`^:\s*(${SceneNames.headName})\s*(?:,\s*(at\s+\w+|nowhere))?$`).exec(page.head);
     if (!m) { throw new Error(`${at.file}:${page.line}: PERSON ${page.id}: Name, at <place> (or nowhere)`); }
     const parts: string[] = [], sections: [string, Beat[]][] = [['Greets', []]];
     for (const b of page.beats) {
@@ -254,6 +256,6 @@ export class ScenePages {
     }
     const said = sections.filter(([, beats]) => beats.length).map(([word, beats]) =>
       `  ${word} ${this.quoted(SceneTold.told(beats, { ...at, who: 'party' }).text)}.`);
-    this.emit(at, page.line, [`Person ${page.id} ${this.quoted(m[1]!)} ${m[2] ?? 'nowhere'} {`, ...parts, ...said, '}'].join('\n'));
+    this.emit(at, page.line, [`Person ${page.id} ${this.quoted(this.unquoted(m[1]!))} ${m[2] ?? 'nowhere'} {`, ...parts, ...said, '}'].join('\n'));
   }
 }

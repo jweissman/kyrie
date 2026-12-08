@@ -9,6 +9,36 @@ Feature: Authoring forms and their lint
     In: an aim the page can lead by
     Test: is advised where it is about a fact alone, and not where it names someone or somewhere
 
+  Scenario: A name holding a comma is raised quoted and lowered whole (OR-7827, OR-7833)
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: the raise writes what its lowering reads
+    Test: a thing or a person whose name holds a comma, quoted (OR-7827, OR-7833)
+
+  Scenario: A person's or thing's name is never read as a guard (OR-7833)
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: the raise writes what its lowering reads
+    Test: a name is words, never a guard: a thing "with cold air under it" names no one it is with (OR-7833)
+
+  Scenario: A topic put once only is raised as [once only] and lowered to it (OR-7828)
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: the raise writes what its lowering reads
+    Test: a topic put once only keeps it as its guard, and lowers to it (OR-7828)
+
+  Scenario: A script's Give of a catalog item binds to the setting's kind (OR-7829)
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: a Give of a catalog item binds (OR-7829)
+    Test: to the kind the setting knows, where no module declares it
+
+  Scenario: A script naming an ability of the setting where a fact is binds to it
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: a Give of a catalog item binds (OR-7829)
+    Test: and an ability the setting has, where a fact names it (Assert teaches(kestrel, hide))
+
+  Scenario: A script naming a person's member entity binds to the person
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: a script names the member a person of its module makes
+    Test: as member_<id>_person, where the module declares that person
+
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own

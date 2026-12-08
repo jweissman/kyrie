@@ -14,6 +14,8 @@ export class RaisedPages {
   // it, and the lowering would otherwise number it by its page (OR-7875).
   static raise(d: Declaration, names: SceneNames): RaisedPage | undefined {
     const flat = K.flat(d.text);
+    // Words holding a star (`'I do the *Total Losses*,' he says.`) would close a script's *narration* early: kept Kyr.
+    if ([...flat.matchAll(new RegExp(K.string, 'g'))].some(m => m[0].includes('*'))) { return undefined; }
     switch (d.keyword) {
       case 'Topic': return this.topic(flat, names);
       case 'Action': return this.action(flat, names);
@@ -48,7 +50,7 @@ export class RaisedPages {
     const page = this.page(`talk:${who}`, `SCENE ${id!.replace(/_/g, '-')} with ${who}`, id!);
     const acts = RaisedActs.raise(discuss ?? '', 'actor', []);
     page.kyr += acts.kyr;
-    const guards = [`[id ${id}]`, ...once ? ['[once]'] : [],
+    const guards = [`[id ${id}]`, ...once ? [`[${once.trim()}]`] : [],
       ...RaisedPages.guards(K.conjuncts(when!.trim()), 'actor')];
     page.lines.push(['>', ...guards, this.label(K.unquote(label!))].join(' '), ...this.prose(K.unquote(says!), names, page),
       ...this.acts(acts.acts));
@@ -131,7 +133,7 @@ export class RaisedPages {
   }
   private static rule(flat: string, names: SceneNames): RaisedPage | undefined {
     const m = K.rule.exec(flat);
-    if (!m || /\bteaches\b/.test(flat.slice(0, flat.indexOf('{')))) { return undefined; }
+    if (!m || /\bteaches\b/.test(K.head(flat).replace(new RegExp(K.string, 'g'), '""'))) { return undefined; }
     const [, id, heard, when, once, says, effects] = m;
     const acts = RaisedActs.raise(effects ?? '', 'party', []);
     const page = this.page(`event:${id}`, `EVENT ${id}${heard ?? ''}${once ? ' once' : ''} when ${when!.trim()}`, id!);
@@ -154,7 +156,7 @@ export class RaisedPages {
   private static person(flat: string, names: SceneNames): RaisedPage | undefined {
     const m = K.person.exec(flat);
     if (!m) { return undefined; }
-    const page = this.page(`person:${m[1]}`, `PERSON ${m[1]}: ${K.unquote(m[2]!)}, ${m[3]}`, m[1]!);
+    const page = this.page(`person:${m[1]}`, `PERSON ${m[1]}: ${this.named(m[2]!)}, ${m[3]}`, m[1]!);
     const parts: string[] = [], said: string[] = [];
     for (const p of K.sentences(m[4]!)) {
       const w = /^(Greets again|Greets|Farewell|Arrives|Comes|Joins|Leaves) ("(?:[^"\\]|\\.)*")\.$/.exec(p);
@@ -171,7 +173,7 @@ export class RaisedPages {
   private static thing(flat: string): RaisedPage | undefined {
     const m = K.thing.exec(flat);
     if (!m) { return undefined; }
-    const page = this.page(`thing:${m[1]}`, `THING ${m[1]}: ${K.unquote(m[2]!)}, ${m[3]}`, m[1]!);
+    const page = this.page(`thing:${m[1]}`, `THING ${m[1]}: ${this.named(m[2]!)}, ${m[3]}`, m[1]!);
     for (const p of K.sentences(m[4]!)) {
       const s = new RegExp(String.raw`^State ([a-z_]+)((?: (?:blocking|dangerous|closed))*) (${K.string})\.$`).exec(p);
       if (s && /[()*]|->/.test(K.unquote(s[3]!))) { return undefined; }
@@ -182,6 +184,8 @@ export class RaisedPages {
     }
     return page;
   }
+  // A person's or thing's name, bare; quoted where it holds a comma, which would end a bare one (OR-7827).
+  private static named(quoted: string): string { return K.unquote(quoted).includes(',') ? quoted : K.unquote(quoted); }
   private static wrapped(parts: readonly string[]): string[] {
     const out: string[] = [];
     for (const p of parts) {

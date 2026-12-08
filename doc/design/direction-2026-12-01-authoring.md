@@ -164,8 +164,11 @@ interstitial vocabulary grows by adding macros, not grammar.
   (fences and `//` comments), then pages `---` apart, each headed `SCENE`, `SITUATION`, `EVENT`, `PERSON`, `ENDING` or
   `CHAPTER` and its id. A page holds sluglines, speaker lines (`NAME.` or `NAME:`, with parentheticals, O.S. and V.O.),
   `*narration*` of any length, `(acts)`, `>` choices (guards, a label or a "quoted label", `: told`, acts, directions,
-  `-> id`, and `[id name]` where something outside names it), transitions (`LATER.`, `CUT TO:`, `OTHERWISE:`,
-  `CLOSE ON`, `MONTAGE`), a person's sections (`AGAIN:`, `FAREWELL:`…) and fenced ```kyr blocks. QUEST waits.
+  `-> id`, `[once]` or `[once only]` (a topic never put again: OR-7828), and `[id name]` where something outside
+  names it), transitions (`LATER.`, `CUT TO:`, `OTHERWISE:`, `CLOSE ON`, `MONTAGE`), a person's sections (`AGAIN:`,
+  `FAREWELL:`…) and fenced ```kyr blocks. A PERSON's or THING's name is quoted where it holds a comma
+  (`PERSON finder: "Odo Pannick, Finder of Wendmouth", at well_square`: OR-7827), and is never read as a guard.
+  QUEST waits.
 - **The acts are Mercy phrases** (`data/rules/scene.mercy`, read by `MercyPhrases`). A phrase is a macro of statements
   called by its readings (`Phrase gold(who: group, n: integer) reads "+{n} gold" { Increase quantity(who, gold) by n. }`).
   Its `needs` is what the act requires, so a cost is never offered unaffordable. There are eighteen phrases: gold
