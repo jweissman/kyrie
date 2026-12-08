@@ -122,7 +122,7 @@ Feature: Each calling with something of its own
       installable) offered to a monk as a track of feats taken level by level, its power points with them; its first
       hour's reading at the second trader's table (ReferenceSettlement, retired with the-mystic-first-hour pin)
       returned to the monk who takes the track | the owner, 9 December
-    Status: open (9 Dec)
+    Status: duplicate (10 Dec) of OR-8166: the Mystic a feat any calling takes from the third level, the SRD psion
     When: M22-beta, Game
 
   @OR-7948 @P2 @direction
