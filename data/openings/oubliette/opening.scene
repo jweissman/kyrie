@@ -144,9 +144,9 @@ SCENE IN THE PIT at pit
 ---
 SCENE THE PIT, DARK at pit when the pit is dark
 [when no match is struck yet] *Boots on the boards overhead.*
-[id dark_morrow] [when no match is struck yet] MORROW (through the grate). Forty years of ford-pennies, Hale! You hid them from the lord, and now you hide them from me?
-[id dark_aled] [when no match is struck yet] ALED (far off, hoarse). There's no lord, and there's no silver. Hang me and dig.
-[id dark_noon] [when no match is struck yet] MORROW (through the grate). Oh, I'll hang you. Noon, miller, from your own wheel. Unless your girl remembers where you hid it.
+[when no match is struck yet] MORROW (through the grate). Forty years of ford-pennies, Hale! You hid them from the lord, and now you hide them from me?
+[when no match is struck yet] ALED (far off, hoarse). There's no lord, and there's no silver. Hang me and dig.
+[when no match is struck yet] MORROW (through the grate). Oh, I'll hang you. Noon, miller, from your own wheel. Unless your girl remembers where you hid it.
 [when no match is struck yet and your reason is the loft] KELL (through the grate). And the one from the loft? That one broke my nose, Captain.
 [when no match is struck yet and your reason is the loft] MORROW (through the grate). Let that one rot down there with her.
 [when no match is struck yet and your reason is the brothers' letter] KELL (through the grate). And the clerk, Captain? Swears the seal's a priest's.

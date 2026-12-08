@@ -25,6 +25,10 @@ describe('a stock opening\'s own first lines, told while the world is drawn', ()
     const o = await StockOpenings.load(Scenarios.source(), 'oubliette');
     expect(StockOpenings.told({ ...o, manifest: { ...o.manifest, told: ['dark_nowhere'] } })).toBeUndefined();
     expect(StockOpenings.told({ ...o, manifest: { ...o.manifest, told: undefined } })).toBeUndefined();
+    // Named by its page in words (OR-8097: no id on a page): a page with fewer voices than are asked tells nothing.
+    expect(o.manifest.told).toBe('the pit, dark: its first three voices');
+    expect(StockOpenings.told({ ...o, manifest: { ...o.manifest, told: 'the pit, lit: its first three voices' } }))
+      .toBeUndefined();
   });
   // The first place goes on after them (Prologue.dark): the lines here that say what the wait told are left out of
   // it, by their ids; where the wait told nothing (the adit, an origin's opening), nothing is.
