@@ -37,7 +37,11 @@ Scene {
   dashes = "---" sp*
   separator = dashes lineEnd
   page = (blank | comment)* header lineEnd pageLine*
-  header = sp* pageKind sp+ headId
+  // A page's head: its kind and name (`SCENE THE PIT, LIT at pit when the pit is lit`), or the script's glossary.
+  header = glossaryHead | pageHead
+  pageHead = sp* pageKind sp+ headId
+  // The script's own words for its conditions (OR-8097): a line each, `<words>: <condition>`.
+  glossaryHead = sp* "##" sp* "Glossary" sp*
   headId = pageId text
   pageKind = "SCENE" | "SITUATION" | "EVENT" | "QUEST" | "PERSON" | "ENDING" | "CHAPTER" | "THING"
   pageId = idChar+
@@ -80,7 +84,9 @@ Scene {
   direction = "*" (~"*" any)+ "*" sp*
   // Where a line leads: a page of the module, or `next` (the page after this one), `back` (the place and its offers),
   // `again` (the choice offered again).
-  link = "->" sp* pageId sp*
+  link = "->" sp* linkTarget
+  // A page named in its own words (`-> the pit, lit`), or its id, to the end of the line.
+  linkTarget = (~lineEnd any)+
   // A setting indicator: where, and when.
   slug = sp* ("INT./EXT." | "INT." | "EXT.") text lineEnd
   // A transition, a camera move, a montage, or a person's part of the talk (Greets, Farewell…).

@@ -20,6 +20,10 @@ export interface PageWhere extends SceneWhere {
   open: ReadonlySet<string>; done: ReadonlySet<string>;
   // The file's pages in order, by their Kyr names: where `-> next` leads (SceneOptions).
   order?: string[];
+  // Each page's condition, in the glossary's words, where its head names one (a link to it makes it true).
+  heads?: Map<string, string>;
+  // The script's counters (front matter `carries: 3 matches`), by the thing counted (match).
+  counters?: Map<string, { measure: string; count: number }>;
   counts: { inline: number };
   // Where each act lowered was written (its id in the module, the file and line of its choice or turn).
   origins: Record<string, { file: string; line: number }>;
@@ -57,7 +61,7 @@ export class ScenePages {
       }
       return c.not ? `not (${read})` : read;
     });
-    return [...head.when, ...said, ...head.after.map(a => `${this.flag(a, at.front)}_done(${who})`),
+    return [...head.when.map(w => SceneHeads.glossary ? w.replace(/\byou\b/g, who) : w), ...said, ...head.after.map(a => `${this.flag(a, at.front)}_done(${who})`),
       ...at.open.has(at.page) ? [`${at.page}_open(${who})`] : []];
   }
   static flag(id: string, front: Record<string, string>): string {

@@ -89,7 +89,7 @@ export class SceneScript {
       line: SceneScript.at(c) }));
     return { acts: parts.filter(p => p.act).map(p => ({ text: p.text, line: p.line })),
       directions: parts.filter(p => !p.act).map(p => p.text),
-      link: link.numChildren ? link.children[0]!.children[2]!.sourceString : undefined };
+      link: link.numChildren ? link.children[0]!.children[2]!.sourceString.trim() : undefined };
   }
   private static script(this: void, head: Node, pages: Node, _b: Node, _e: Node): Omit<SceneFile, 'file'> {
     const [, front, lead] = head.children as [Node, Node, Node];
@@ -106,9 +106,18 @@ export class SceneScript {
     }));
   }
   private static page(this: void, _b: Node, header: Node, _e: Node, lines: Node): ScenePage {
-    const [, kind, , id] = header.children as [Node, Node, Node, Node];
-    return { kind: kind.sourceString as PageKind, id: id.children[0]!.sourceString,
-      head: id.children[1]!.sourceString.trim(), line: SceneScript.at(header), beats: SceneScript.beats(lines) };
+    const line = SceneScript.at(header), beats = SceneScript.beats(lines), head = header.children[0]!;
+    if (head.ctorName === 'glossaryHead') { return { kind: 'GLOSSARY', id: 'glossary', head: '', line, beats }; }
+    const [, kind, , id] = head.children as [Node, Node, Node, Node];
+    const named = SceneScript.named(`${id.children[0]!.sourceString}${id.children[1]!.sourceString}`);
+    return { kind: kind.sourceString as PageKind, ...named ?? { id: id.children[0]!.sourceString,
+      head: id.children[1]!.sourceString.trim() }, line, beats };
+  }
+  // A page named in its own words, in capitals (`THE PIT, LIT at pit when …`): its name to the first word of its head
+  // (at, when, with, heard, once), its id that name as a Kyr name is made (the pit_lit a link `-> the pit, lit` finds).
+  private static named(this: void, text: string): { id: string; head: string } | undefined {
+    const m = /^([A-Z][A-Z'’,\- ]*[A-Z])(?=$|\s+(?:at|when|with|heard|once)\b)(.*)$/.exec(text.trim());
+    return m && /^[A-Z]{2,}/.test(m[1]!) ? { id: m[1]!.trim(), head: m[2]!.trim() } : undefined;
   }
   private static fence(this: void, open: Node, lines: Node, _close: Node): Beat {
     return { kind: 'fence', text: lines.sourceString, line: SceneScript.at(open) + 1, lines: lines.numChildren };
@@ -123,7 +132,7 @@ export class SceneScript {
     const [guards, link] = end.children as [Node, Node];
     return { kind: 'option', line: SceneScript.at(start), label: label.sourceString.trim(),
       guards: SceneScript.guards(guards),
-      ...link.numChildren ? { link: link.children[0]!.children[2]!.sourceString } : {} };
+      ...link.numChildren ? { link: link.children[0]!.children[2]!.sourceString.trim() } : {} };
   }
   private static branch(this: void, start: Node, words: Node, tail: Node, _e: Node): Beat {
     return { kind: 'branch', line: SceneScript.at(start),
@@ -151,7 +160,7 @@ export class SceneScript {
   private static acts(this: void, start: Node, acts: Node, link: Node, _e: Node): Beat {
     return { kind: 'acts', line: SceneScript.at(start),
       acts: acts.children.map(a => ({ text: SceneScript.between(a), line: SceneScript.at(a) })),
-      ...link.numChildren ? { link: link.children[0]!.children[2]!.sourceString } : {} };
+      ...link.numChildren ? { link: link.children[0]!.children[2]!.sourceString.trim() } : {} };
   }
   private static plain(this: void, start: Node, guards: Node, text: Node, _e: Node): Beat {
     return { kind: 'plain', line: SceneScript.at(start), guards: SceneScript.guards(guards),

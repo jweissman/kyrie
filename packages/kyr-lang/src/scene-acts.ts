@@ -1,6 +1,7 @@
 import { MercyPhrases, type PhraseMatch } from './mercy-phrases';
 import { SceneNames } from './scene-names';
 import type { SceneAct, Seam } from './scene-types';
+import { SceneHeads } from './scene-heads';
 
 // A scene's acts (the interstitials an author writes in parentheses), each lowered by the first Mercy phrase whose
 // reading it is and whose holes its words fill (SceneNames: a person by the cast, a place by the sets), or written as
@@ -19,6 +20,13 @@ export class SceneActs {
       if (!act.text.trim()) {
         throw new Error(`${at.file}:${act.line}: an empty () is no act. Name one: ${at.phrases.vocabulary().join(' ')}`
           + ', or World Kyr in place: (Assert …)');
+      }
+      // A phrase of the script's glossary said as an act makes it so (SceneGlossary.makes): `(the pit is lit)`.
+      const made = SceneHeads.glossary?.makes(act.text, at.who);
+      if (made) { out.statements.push(...made); continue; }
+      if (SceneHeads.glossary && raw.test(act.text)) {
+        throw new Error(`${at.file}:${act.line}: (${act.text}): an act on a page is said in words (a phrase of the `
+          + 'glossary, or of data/rules/scene.mercy), never as Kyr');
       }
       if (raw.test(act.text)) {
         const s = act.text.trim().endsWith('.') || act.text.trim().endsWith('}') ? act.text.trim() : `${act.text.trim()}.`;

@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "note": "Kyr fences in scripts allowed while the dialect cannot say them (OR-8097; the owner, 9 December: \"forbid Kyr fences unless they are absolutely required\"): each the file, its lines and the gap it stands in for. The count only falls (ratchets.json scene-fences.allowed).",
+ "fences": [
+  {
+   "file": "data/adventures/candlewing/company.scene",
+   "from": 6,
+   "to": 7,
+   "gap": "the company and what it carries at the start (slice 4: the front matter's company and counters)"
+  },
+  {
+   "file": "data/adventures/candlewing/folk.scene",
+   "from": 62,
+   "to": 72,
+   "gap": "a person moved on the clock (slice 4: the clock and AT <time> pages)"
+  },
+  {
+   "file": "data/adventures/candlewing/folk.scene",
+   "from": 222,
+   "to": 223,
+   "gap": "a fact the world holds from the start (a told fact in the front matter or glossary: not yet in the dialect)"
+  },
+  {
+   "file": "data/adventures/candlewing/placed.scene",
+   "from": 7,
+   "to": 7,
+   "gap": "the company named (slice 4: the front matter's cast and company)"
+  },
+  {
+   "file": "data/adventures/candlewing/site.scene",
+   "from": 7,
+   "to": 104,
+   "gap": "the sets: places and ways (slice 4: the front matter's places)"
+  },
+  {
+   "file": "data/adventures/candlewing/site.scene",
+   "from": 136,
+   "to": 161,
+   "gap": "rules of the clock and of things' states (slice 4: the clock; AT <time> pages)"
+  }
+ ]
+}

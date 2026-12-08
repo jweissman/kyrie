@@ -2,6 +2,7 @@ import { SceneActs } from './scene-acts';
 import { SceneHeads, type Head } from './scene-heads';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneNames } from './scene-names';
+import { SceneCounters } from './scene-counters';
 import type { Beat, SceneFile, ScenePage } from './scene-types';
 
 // A scene whose choices are written under it (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slices 1 and
@@ -15,7 +16,9 @@ import type { Beat, SceneFile, ScenePage } from './scene-types';
 type Option = Extract<Beat, { kind: 'option' }>;
 type Branch = Extract<Beat, { kind: 'branch' }>;
 interface Read { id?: string; once: boolean; when: string[]; said: Head['said']; time?: string; resolve?: string;
-  about?: string; press?: string; speaker?: string; teaches?: string }
+  about?: string; press?: string; speaker?: string; teaches?: string;
+  // `a match spent`: the counter a choice spends either way, offered once a count, its row naming what is left.
+  spent?: { measure: string; count: number }; last?: string }
 export class SceneOptions {
   static has(page: ScenePage): boolean { return page.beats.some(b => b.kind === 'option'); }
   // A page of choices that leads nowhere, in a script that says where its pages go (OR-8097; the direction of 3
@@ -55,19 +58,28 @@ export class SceneOptions {
   private static read(option: Option, at: PageWhere): Read {
     const out: Read = { once: false, when: [], said: [] };
     for (const item of option.guards.flatMap(g => g.split(';')).map(g => g.trim()).filter(Boolean)) {
-      const check = /^(\w+)\s+against\s+(\w+)(?:\s+(\d+))?$/.exec(item);
+      const check = /^(\w+)\s+against\s+(?:the\s+)?(\w+)(?:\s+(\d+))?(?:,\s*or\s+(\d+)\s+when\s+(.+))?$/.exec(item);
+      const spent = /^an?\s+(\w+)\s+spent(?:\s+either\s+way)?$/.exec(item);
       const time = /^(\d+)\s+(minutes?|hours?)$/.exec(item);
       const said = /^(if|unless)\s+(.+)$/.exec(item);
       if (/^id\s+\w+$/.test(item)) { out.id = item.slice(3).trim(); }
       else if (item === 'once') { out.once = true; }
-      else if (item.startsWith('when ')) { out.when.push(SceneHeads.checked(item.slice(5).trim(), at.file, option.line)); }
+      else if (item.startsWith('when ')) { out.when.push(SceneHeads.said(item.slice(5), at.file, option.line)); }
       else if (said) { out.said!.push({ text: said[2]!.trim(), not: said[1] === 'unless', line: option.line }); }
       else if (time) { out.time = `Time ${time[1]} ${time[2]!.replace(/s$/, '')}${time[1] === '1' ? '' : 's'}.`; }
       else if (item === 'an hour') { out.time = 'Time 1 hour.'; }
-      else if (check) { out.resolve = this.check(check[1]!, check[2]!, check[3], at); }
+      else if (check) {
+        out.resolve = this.check(check[1]!, check[2]!, check[3], at);
+        if (check[4]) { this.eased(check[2]!, Number(check[4]), check[5]!, { at, line: option.line }); }
+      }
+      else if (spent) {
+        out.spent = at.counters?.get(spent[1]!);
+        if (!out.spent) { throw new Error(`${at.file}:${option.line}: ${item}: the company carries no ${spent[1]} (carries: …)`); }
+      }
+      else if (/^press\s+(long|hold)\s+on\s+the\s+last$/.test(item)) { out.last = `Press ${item.split(/\s+/)[1]}.`; }
       else if (/^(cost|about):/.test(item)) { out.about = item.replace(/^(cost|about):\s*/, ''); }
       else if (/^press\s+(long|hold)$/.test(item)) { out.press = `Press ${item.slice(6)}.`; }
-      else if (/^teaches\s+\w+$/.test(item)) { out.teaches = item.slice(8).trim(); }
+      else if (/^teaches\s+.+$/.test(item)) { out.teaches = SceneNames.ident(item.slice(8)); }
       else if (/^speaker\s+\S+$/.test(item)) { out.speaker = at.names.person(item.slice(8)) ?? item.slice(8); }
       else {
         throw new Error(`${at.file}:${option.line}: [${item}] is not read: a check (<skill> against <difficulty> [n]), a `
@@ -84,6 +96,12 @@ export class SceneOptions {
         + `Initially Set toBeat(${dc}) to ${n}.`);
     }
     return `Resolve check(actor, ${skill}, ${dc}).`;
+  }
+  // A difficulty eased where a condition holds (`brawn against the grate 15, or 10 when Wenna is with you`): set to the
+  // lower number while the condition holds and it stands above it.
+  private static eased(name: string, n: number, when: string, by: { at: PageWhere; line: number }): void {
+    const dc = `dc_${name}`, condition = SceneHeads.said(when, by.at.file, by.line).replace(/\byou\b/g, 'party');
+    by.at.declared.set(`${dc}_eased`, `Rule ${dc}_eased when ${condition} and toBeat(${dc}) > ${n} { Set toBeat(${dc}) to ${n}. }`);
   }
   // The lines under a bullet: those before its first branch (told, and done, whatever comes), and each branch's.
   private static parts(beats: readonly Beat[]): { before: Beat[]; success?: { branch: Branch; beats: Beat[] };
@@ -105,9 +123,16 @@ export class SceneOptions {
       { kind: 'acts' as const, acts: b.acts, line: b.line }, ...part.beats];
   }
   // Where a line leads, as what it asserts: a page opened; nothing for again and back.
+  // A page whose head names its condition (`… when the pit is lit`) is led to by making that true (SceneGlossary).
   static leads(link: string | undefined, at: PageWhere, who: string): string[] {
     if (!link || link === 'again' || link === 'back') { return []; }
-    return [`Assert ${ScenePages.flag(SceneOptions.next(link, at), at.front)}_open(${who}).`];
+    const to = ScenePages.flag(SceneOptions.next(link, at), at.front), head = at.heads?.get(to);
+    if (!head) { return [`Assert ${to}_open(${who}).`]; }
+    const made = SceneHeads.glossary?.makes(head, who);
+    if (!made) {
+      throw new Error(`${at.file}: -> ${link}: its page holds when ${head}, which no act can make so (facts alone can be)`);
+    }
+    return made;
   }
   // `next`: the page after this one in its file (SceneLowering's pages, by order).
   static next(link: string, at: PageWhere): string {
@@ -117,7 +142,26 @@ export class SceneOptions {
     return after;
   }
   private static choice(option: Option, beats: readonly Beat[], by: { head: Head; at: PageWhere; n: number }): void {
-    const { head, at, n } = by, actor: PageWhere = { ...at, who: 'actor' }, r = this.read(option, at);
+    const r = this.read(option, by.at);
+    if (!r.spent) { this.act(option, beats, { ...by, r, label: option.label }); return; }
+    // A counter spent either way: a row for each count left, the last its own press.
+    const { measure, count } = r.spent;
+    for (let k = count; k >= 1; k--) {
+      this.act(option, beats, { ...by, label: `${option.label} · ${SceneCounters.words[k] ?? k} left`,
+        r: { ...r, when: [...r.when, `${measure}(actor) == ${k}`], ...k === 1 && r.last ? { press: r.last } : {} },
+        spends: `Decrease ${measure}(actor) by 1.` });
+    }
+  }
+  // A Kyr name the module has not used: the label's words (Strike a match · two left is strike_a_match_two_left).
+  private static named(label: string, at: PageWhere): string {
+    const base = SceneNames.ident(label.replace(/·/g, ' ')) || at.page;
+    let id = base;
+    for (let n = 2; at.origins[id]; n++) { id = `${base}_${n}`; }
+    return id;
+  }
+  private static act(option: Option, beats: readonly Beat[], by: { head: Head; at: PageWhere; n: number; r: Read;
+    label: string; spends?: string }): void {
+    const { head, at, r } = by, actor: PageWhere = { ...at, who: 'actor' };
     const p = this.parts(beats);
     // What is written before the branches is told and done whatever comes of the check; with no check, it is the act.
     const won = [...p.before, ...this.branched(p.success)];
@@ -125,15 +169,16 @@ export class SceneOptions {
     const told = this.told(won, actor), failed = this.told(lost, actor);
     const acts = SceneActs.lower(told.acts, actor, told.text), worse = SceneActs.lower(failed.acts, actor, failed.text);
     at.counts.inline += acts.kyr + worse.kyr;
-    const success = [...acts.statements, ...this.leads(p.success?.branch.link ?? option.link, at, 'actor')];
-    const failure = [...worse.statements, ...this.leads(p.failure?.branch.link, at, 'actor')];
+    const spends = by.spends ? [by.spends] : [];
+    const success = [...spends, ...acts.statements, ...this.leads(p.success?.branch.link ?? option.link, at, 'actor')];
+    const failure = r.resolve ? [...spends, ...worse.statements, ...this.leads(p.failure?.branch.link, at, 'actor')] : [];
     const h: Head = { ...head, when: [...head.when, ...r.when], after: [...head.after], said: [...head.said ?? [],
       ...r.said ?? []] };
     const requires = ['able(actor)', `at(actor, ${head.at})`, ...ScenePages.conditions(h, actor, 'actor'),
       ...acts.needs];
-    const id = r.id ?? `${at.page}_${n}`, parts = [...new Set([...acts.parts, ...worse.parts])];
+    const id = r.id ?? this.named(by.label, at), parts = [...new Set([...acts.parts, ...worse.parts])];
     at.origins[id] = { file: at.file, line: option.line };
-    ScenePages.emit(at, option.line, [`Action ${id}(actor: group) ${JSON.stringify(option.label)}${r.once ? ' once' : ''} {`,
+    ScenePages.emit(at, option.line, [`Action ${id}(actor: group) ${JSON.stringify(by.label)}${r.once ? ' once' : ''} {`,
       ...r.speaker ? [`  Speaker ${r.speaker}.`] : [], ...r.about ? [`  Description ${JSON.stringify(r.about)}.`] : [],
       ...r.press ? [`  ${r.press}`] : [], `  Requires ${requires.join(' and ')}.`, ...r.time ? [`  ${r.time}`] : [],
       ...r.resolve ? [`  ${r.resolve}`] : [], ...parts.map(x => `  ${x}`),
@@ -153,7 +198,7 @@ export class SceneOptions {
     const told = this.told(beats, party), acts = SceneActs.lower(told.acts, party, told.text);
     at.counts.inline += acts.kyr;
     const link = [...beats].reverse().map(b => 'link' in b ? b.link : undefined).find(Boolean) ?? option.link;
-    const h: Head = { ...head, when: [...head.when, SceneHeads.checked(condition, at.file, option.line), ...r.when],
+    const h: Head = { ...head, when: [...head.when, SceneHeads.said(condition, at.file, option.line), ...r.when],
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };
     const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs].join(' and ');
     const id = r.id ?? `${at.page}_${n}`;

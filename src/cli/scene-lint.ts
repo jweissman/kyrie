@@ -30,7 +30,30 @@ export class SceneLint {
     : Finding[] {
     const dirs = [...new Set(files.map(f => dirname(f)))];
     return [...dirs.flatMap(d => this.compiled(files.filter(f => dirname(f) === d))),
-      ...files.flatMap(file => [...this.prose(file, opts), ...this.flow(file)])];
+      ...files.flatMap(file => [...this.prose(file, opts), ...this.flow(file), ...this.fenced(file)])];
+  }
+  // A Kyr fence in a script is an error (the owner, 9 December: "forbid Kyr fences unless they're absolutely
+  // required"; OR-8097), but one the allowlist names (doc/architecture/scene-fences.json: its file, its lines and the
+  // dialect gap it stands in for), whose count only falls (test/small/scene-fences).
+  static readonly allowed = 'doc/architecture/scene-fences.json';
+  private static kept?: { file: string; from: number; to: number; gap: string }[];
+  static allowlist(): { file: string; from: number; to: number; gap: string }[] {
+    const path = join(this.root, this.allowed);
+    return this.kept ??= existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as {
+      fences: { file: string; from: number; to: number; gap: string }[] }).fences : [];
+  }
+  // The game's own scripts (data/); a fixture or a script outside the repository is its own author's.
+  static fenced(file: string): Finding[] {
+    if (!this.shown(file).startsWith('data/')) { return []; }
+    const text = readFileSync(file, 'utf8');
+    if (!text.includes('```kyr')) { return []; }
+    let read;
+    try { read = SceneScript.read(text, file); } catch { return []; }
+    const shown = this.shown(file), allowed = this.allowlist().filter(a => a.file === shown);
+    return [...read.lead, ...read.pages.flatMap(p => p.beats)].flatMap(b => b.kind !== 'fence'
+      || allowed.some(a => a.from === b.line) ? [] : [{ level: 'error' as const, check: 'script fence',
+        where: `${shown}:${b.line}:1`, message: 'a Kyr fence in a script: say it in the dialect (or, where the dialect '
+          + `cannot yet, name the gap in ${this.allowed})` }]);
   }
   // A page of choices that leads nowhere, in a script whose pages say where they go (SceneOptions.nowhere: OR-8097).
   static flow(file: string): Finding[] {
