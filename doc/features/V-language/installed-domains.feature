@@ -50,3 +50,13 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       generalize them all before the Action slice proves the representation")
     Status: open (8 Dec): waits on OR-7968, which proves the representation
     When: M22-beta, Instruments
+
+  @OR-8079 @P2 @requirement
+  Scenario: The offered row carries the act's bound identity, and the session matches by it
+    Wanted: A row of the four (and every offered row) carries the ActionId of the act it performs, so that FourAsks
+      and PlaySession.says (OR-2324's one-press asking) match a row to its act by identity, not by the command string;
+      ModuleNamespace threads the binding result into the installed definition instead of mapping people's act lists by
+      name. The second consumer of OR-7968's identity, after the receipt (OR-7634) | the identity builder
+      (identity-1214), 9 December
+    Status: open (9 Dec)
+    When: M22-beta, Instruments
