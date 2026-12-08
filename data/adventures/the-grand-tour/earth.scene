@@ -1,0 +1,59 @@
+---
+id: sennet
+title: The Grand Tour
+---
+SITUATION threshold-earth at earth_threshold
+*Through the granite door, and the cold shuts behind you like a lid. Rock: rock above and below and on every side, and a tunnel going on into it, square, as if cut by someone with all the time in the world. There is no sound at all. The air tastes of a cellar and of something older than cellars.*
+---
+SITUATION assembly-scene at assembly
+*The chamber of the Slow Assembly is a cave as big as the inside of a hill, and the Assembly sits round it in tiers: shapes of stone, some as big as houses, some as small as a dog, perfectly still, every one of them facing the middle. In the middle, set into the floor, a petal of dark stone, and over it, on a pillar of basalt, the Speaker, who is speaking. A word comes out of the Speaker, very slowly, like a boulder coming down a slope in a dream. It takes a long time to arrive.*
+---
+SITUATION minutes-scene at minutes
+*The Gallery of the Minutes is a long passage whose walls are banded, layer on layer, in every colour stone comes in: the minutes of the Slow Assembly, each layer a sitting, laid down as it happened. Here and there a layer has cracked and fallen in a heap at the foot of the wall, and lies there.*
+---
+PERSON speaker: the Speaker of the Slow Assembly, at assembly
+Role "a pillar of basalt that speaks, a word at a time". Species earth_elemental. Level 9. Peaceable.
+Pronouns it.
+---
+PERSON delegates: the Slow Assembly, at assembly
+Role "a hundred shapes of stone in tiers, listening". Species earth_elemental. Numbers 9. Level 5. Peaceable.
+Pronouns they.
+---
+SITUATION speaker-word0 at assembly
+[id speaker_word0] [when words(assembly) == 0] *The Speaker is in the middle of a word. You listen through two breaths of the whole Assembly before you understand that the word, when it is finished, will be OF.*
+[id speaker_word1] [when words(assembly) == 1 and not motionCarried(assembly)] *The Speaker is in the middle of a word. It will be DOORS.*
+---
+PERSON chert: Chert, at assembly
+Role "the youngest delegate of the Slow Assembly, a pebble the size of a cat". Species pebble. Level 2.
+Peaceable. Pronouns he.
+*A pebble the size of a cat rolls down off the bottom tier and stops against your boot. 'You're quick,' it says, with deep approval, in a voice like gravel in a bucket. 'Everything up there's quick, isn't it. I've heard. Birds. Weather. Weeks.' It looks up the tunnel toward the door. 'I'm six hundred and forty,' it says, 'and I have never seen a week.'*
+AGAIN:
+CHERT (says Chert approvingly) (and rolls a little way toward you, which for him is running). Still quick.
+JOINS:
+*Chert rolls up onto your boot and clings there with both stone arms.*
+CHERT (nodding at the Assembly). Don't tell them. They'll find out in about a hundred years. By then I'll have seen a bird.
+LEAVES:
+CHERT. I'll roll home from here. It's downhill. Everything is, for me.
+---
+EVENT chert_sees_sky when travelsWith(chert, party) and (within(party, cloudgate) or within(party, sennet_town) or at(party, coast_road)) and at(party, ?p) and not indoors(?p) and not dark() and not chertSaw(chert)
+*Chert, on your boot, sees the sky, and goes completely still, and stays still for so long that you think he has turned back into a stone. Then he says, very small,*
+CHERT. Oh.
+*And then,*
+CHERT. It doesn't hold up.
+*And then,*
+CHERT. Nothing holds it up.
+*And he does not say anything else for an hour.*
+(Assert chertSaw(chert).)
+---
+EVENT assembly_turns once when dugOut(party) and not inEarth()
+---
+SCENE chert-geode with chert
+> [id chert_geode] [once] Ask Chert about the round stones in the fallen layers of the Minutes
+CHERT (CONT'D). Amendments.
+*He sounds bored.*
+CHERT. Abandoned ones. They fall out of the minutes when nobody seconds them, and lie about.
+*He looks at you sideways.*
+CHERT. They're hollow. Crack one, and it's all crystals inside. Took a million years to grow, give or take. Everyone up there makes such a fuss about them.
+*He rolls a little.*
+CHERT. You can have one. Nobody'll miss it. Nobody's missed anything in here since the Lifting.
+(learn geode_known)

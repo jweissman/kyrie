@@ -1,0 +1,111 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+// ── The household ─────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON will: Will Scaife, at house_place
+Role "a big silent man sitting on the settle in the dark with a billhook across his knees, because he has to hold something" when nightfall() and not state(hearth, ablaze).
+Role "a big silent man on the settle, with his hands open on his knees and his face to the fire" when state(hearth, ablaze).
+Role "a big silent man with a shovel, grey-faced, who does not look at anyone" when not nightfall() and not state(hearth, ablaze).
+Ancestry human. Peaceable. Pronouns he. Manner grim.
+*A man's voice, out of the dark, low:*
+WILL. Sit down where you are. Don't walk about. There's a child.
+AGAIN:
+*Will Scaife says nothing, and shifts the shovel to his other hand so that the blade is behind him. You can hear him breathing: the breath of a man who has kept a vigil one day longer than a man can, and has not been told whether to stop.*
+---
+PERSON annis: Annis Scaife, at house_place
+Role "the farmer's wife, a sharp voice in the dark, never still" when nightfall() and not state(hearth, ablaze).
+Role "the farmer's wife, thin as a lath, with her sleeves rolled and her mouth set" when state(hearth, ablaze) or not nightfall().
+Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+Greets again "'Shut the door,' says Annis Scaife, with her back to the fire as if it might be taken from her. 'It is lit now. Whatever the Ash-reeve says of it, he will say it to all of us.'" when state(hearth, ablaze).
+ANNIS (says a woman's voice). You'll be the ones the snow brought. There's oatmeal in water and there's a turnip, and you're welcome to your share of both, and of the dark. Sit on the floor by the wall. Don't touch the hearth.
+AGAIN:
+ANNIS SCAIFE (not turning from the pot). Well? Is there news from the road? I do not ask for good news. I ask whether the road is still there.
+---
+PERSON granny: Old Mother Scaife, at house_place
+Role "an old woman in a shawl, a shape by the dead hearth that rocks a little" when not at(granny, carth_byre).
+Role "an old woman in the byre in the dark, sitting on a milking-stool by the hurdle, talking to someone" when at(granny, carth_byre).
+Ancestry human. Peaceable. Pronouns she. Manner compassionate.
+OLD (says an old voice by the hearth) (quite calmly). Is that the Guest?
+*Then:*
+OLD. No. The Guest doesn't talk. Sit down, love. Ralph's in the byre. He'll not mind you.
+AGAIN:
+OLD MOTHER SCAIFE (to the dark by the hearth). Is that you, love? You were quiet on the stair. You were always quiet on the stair. Ralph never was.
+*She has the habit of speaking to whoever has just come in as though it were someone she had been waiting for since before the snow.*
+---
+PERSON dowsie: Dowsie Scaife, at house_place
+Role "a child in the box-bed, under every blanket in the house, coughing" when not dowsieDead(dowsie) and not nightOver(party).
+Role "a thin child in the box-bed with her hair stuck to her forehead, cool now, and very interested in you" when not dowsieDead(dowsie) and nightOver(party).
+Ancestry human. Peaceable. Pronouns she. Manner cheerful. Seen when not dowsieDead(dowsie).
+*A small hoarse voice from the wall:*
+DOWSIE. Are you from Gaunt? Is it true the Minster's so tall you can't see the top? Is it true they've a man there that's all stone, carrying another man?
+*A cough.*
+DOWSIE. Grandad walks at night. I've heard him. Mam says I haven't.
+AGAIN:
+DOWSIE (pleased, and coughs, and counts the cough on her fingers as it passes). You didn't go. That's the third today. Mam says three is good. I think three is just three.
+---
+PERSON fly: Fly, at house_place
+Role "the Scaifes' collie bitch, thin, who presses against your legs in the dark and shivers". Species dog.
+Peaceable. Pronouns she.
+*Fly stays where she is, against your legs, and goes on shivering, which is as much welcome as you are going to get.*
+AGAIN:
+*Fly's tail goes once against the floor, and then, because she is a collie, she gets up and puts herself between you and the door, to be sure you will not leave without telling her where.*
+---
+// Whoever lit the hearth without leave and broke the vigil has taken its debt: seventeen nights, in the Register.
+EVENT debt_taken when vigilBroken(carth_vigil) and litWithoutLeave(party) and not brokeVigil(party)
+(brokeVigil)
+---
+EVENT vigil_counts when vigilOn() and morningDue(carth_vigil) and hour(clock) == 6 and not nightCounted(carth_vigil) and dayN(gaunt_town) >= 3
+(Increase vigilNight(carth_vigil) by 1.) (Assert nightCounted(carth_vigil).)
+---
+EVENT vigil_count_resets when nightCounted(carth_vigil) and hour(clock) != 6
+(Retract nightCounted(carth_vigil).)
+---
+EVENT granny_dies when vigilOn() and grannyCold(carth_vigil) and not grannyWatched(carth_vigil) and not ralphLaid(carth_vigil) and vigilNight(carth_vigil) >= 26 and not grannyDead(granny)
+(Assert grannyDead(granny).) (granny to limbo)
+---
+// Raistrick keeps every night of it: at three, in the house, whether anyone is there or not.
+EVENT reeve_again when vigilOn() and hour(clock) == 3 and morningDue(carth_vigil) and not at(raistrick, house_place) and not reeveKneeling(raistrick)
+(raistrick to house_place)
+---
+EVENT reeve_again_goes when hour(clock) == 4 and at(raistrick, house_place) and not reeveKneeling(raistrick)
+(raistrick to reeve_hut)
+---
+// Released, the vigil ends: the fire is lit, and stays lit.
+EVENT released_lit when vigilReleased(carth_vigil) and not state(hearth, ablaze)
+(hearth is ablaze) (Assert vigilEnded(carth_vigil).) (Assert grannyIn(carth_vigil).)
+---
+EVENT granny_comes_home when vigilEnded(carth_vigil) and at(granny, carth_byre) and not grannyDead(granny)
+(granny to house_place)
+---
+SITUATION house-after at house_place
+[unless hearth is ablaze] [when morningDue(carth_vigil) and vigilOn() and nightfall()] *The house-place at Carth, dark again for the night: the cold has come back into it and sat down.*
+---
+SITUATION granny-gone-scene at carth_byre
+[when grannyDead(granny)] *The byre at Carth, and along the far wall two long shapes on two hurdles under two sheets.*
+---
+SITUATION released-scene at house_place
+[when vigilReleased(carth_vigil)] *There is a fire on the hearth at Carth that nobody is afraid of, and a pot on it, and steam; and by the hearth, on the cloth, the place laid for the Guest has been taken up, and the bowl put back on the dresser.*
+---
+// ── People at Carth by day ────────────────────────────────────────────────────────────────────────────────────────
+SCENE annis-morning with annis
+> [id annis_morning] [once] [when morningDue(carth_vigil) and vigilBroken(carth_vigil)] Ask Annis what will happen to them now
+ANNIS. Nothing. Nothing happens. That's what happens.
+*She is cutting bread very thin.*
+ANNIS. We give back the twenty. We haven't got it; it went to the Fabric for the rent. So the Fabric has us out at Lady Day anyway, and the Penitentiary has us for twenty shillings, and we go to the Row and do penances for the people that paid for this one.
+*She puts the knife down.*
+ANNIS. You'd think somebody had arranged it.
+> [id annis_kept] [once] [when morningDue(carth_vigil) and vigilOn()] Ask Annis whether the vigil was kept
+ANNIS. Kept. Twenty-four. Sixteen to go.
+*She does not thank you or blame you. She is cutting bread very thin.*
+ANNIS. He'll be back tonight. And the next. You've a city to go to.
+*Then, not looking up:*
+ANNIS. If you see the man that's sorry, in Gaunt, you might tell him it's cold.
+---
+SCENE will-morning with will
+> [id will_morning] [once] [when morningDue(carth_vigil)] Speak to Will Scaife
+*Will Scaife leans on his shovel in the yard and looks at the fell, where the road is, under the snow.*
+WILL (to the fell). Two years behind. My father farmed it fifty years and never was behind. Then the Fabric put the rent up for the tower.
+*He looks at you.*
+WILL (he says) (as if it were the strangest thing he knew). They're building a tower. Two hundred years.
+*He goes back to digging.*

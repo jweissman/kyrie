@@ -1,0 +1,67 @@
+---
+cast: florian (the Honourable Florian Mottram), sone (Miss Agatha Sone)
+id: sennet
+title: The Grand Tour
+---
+SCENE florian-vote with florian
+> [id florian_vote] [once] [if party is at assembly] [if sat] [when florianDigging(florian) and not florianStopped(florian)] Tell Florian Mottram that the Assembly is two words from granting the petal, and he is digging up a vote
+*Florian stops, with the pick in the air. He looks round at the Assembly, at the hundred still shapes on their tiers, at the Speaker, all of them listening to a word you can feel in the floor. 'Oh,' he says. 'Oh, I say. Is it a vote? In the middle of a vote?' He puts the pick down, very carefully, as if it might go off. 'One doesn't,' he says, going red. 'Papa would. One doesn't.' Behind him Miss Sone looks at him, for a moment, as if she had never seen him before.*
+(Assert florianStopped(florian).)
+---
+EVENT florian_digs_out when day(clock) == 4 and hour(clock) >= 11 and not petalTaken(earth_petal) and not florianStopped(florian)
+(Assert rivalHas(earth_petal).) (Assert petalTaken(earth_petal).) (Assert keeps(florian, earth_petal).) (Retract florianDigging(florian).)
+---
+// At five on the evening of a win, Florian takes it up the headland to the Rector, unless Miss Sone will not let him.
+EVENT rivals_deliver when rivalHas(?p) and keeps(florian, ?p) and hour(clock) >= 17 and not soneWithholds(sone) and rectorFree()
+(Retract rivalHas(?p).) (Retract keeps(florian, ?p).) (Assert keeps(quance, ?p).) (Assert rectorHas(?p).) (Increase rectorPetals(sennet_bay) by 1.)
+---
+// ── Talking with them ─────────────────────────────────────────────────────────────────────────────────────────────
+SCENE sone-opinion with sone
+> [id sone_opinion] [once] Ask Miss Sone what she thinks of the Grand Tour
+*She looks at you for a long time, as if nobody had asked her that in twenty years, which, you gather, nobody has. 'I think it's a Rector wanting her name over a door,' she says. 'I think the courts gave those petals to keep, and every boy with a Papa now wants to bring one home and put it on the mantelpiece.' She looks at Florian, who is buying a glass float. 'I think I've done eleven Tours with eleven boys, and brought eleven boys home, and not one of them has ever looked at anything but the label.' She folds her hands on her umbrella. 'Since you ask.'*
+(Assert soneAsked(sone).)
+// An entered Tourist on Miss Sone's account, as her assistant, for nothing.
+> [id sone_assistant] [once] [unless enrolled] [when soneAsked(sone)] Ask Miss Sone whether she could put you down as her assistant, for the Tour
+MISS (CONT'D). Assistant bear-leader.
+*She almost smiles.*
+MISS. The Mottrams will pay for it without noticing. They pay for everything without noticing.
+*She takes a card from her reticule and writes on it in a square hand, and gives it you, and it is a licence of the Grand Tour with the Rector's violet signature already on it, the bottom half blank.*
+MISS (says Miss Sone). I keep a few. In case of idiots. You're not one. Go through the doors. Look at something.
+(enrolled) (+1 licence)
+---
+SCENE florian-collection with florian
+> [id florian_collection] [once] Ask Florian Mottram what he means to bring home from the Tour
+*'Oh, everything!' He beams. 'I've a cabinet. Papa's got two. Great-grandpapa had a whole room, he brought home an ember from the Fire that's still burning, it's in the Museum with his name on it, Hon. Thos. Mottram, I go and look at it on Sundays.' He stops beaming, a little. 'It's only, you know. Sone says I look at the labels.' He looks at a parcel. 'I'd like to bring home something I'd actually, you know. Seen. Once. Myself.' He laughs. 'Silly.'*
+(learn florian_wish)
+> [id florian_ember] [once] [if you know ember_alive] [if you know florian_wish] [when not emberFreed(museum) and not florianReclaims(florian)] Tell Florian Mottram that his great-grandfather's ember is alive, and asks to go home, and that a Mottram could take it back
+*He goes white, and then red. 'Alive?' He looks at the headland, toward the Museum. 'I've been going to look at it. On Sundays. For years. It does sparks when I talk to it.' He swallows. 'I thought that was. I thought it liked me.' He stands up, and drops all his parcels, and does not pick them up. 'A Mottram could take it back? It's ours? Then I'm taking it back.' He looks at Miss Sone. Miss Sone looks at him. 'Sone,' he says. 'Sone, I'm going to take it home. Myself. Through the door. Will you come?' 'Yes,' says Miss Sone.*
+(Assert florianReclaims(florian).)
+---
+// He goes to the Museum and reclaims it, and gives it to the company to carry, being afraid he will drop it.
+EVENT florian_reclaims when florianReclaims(florian) and not emberFreed(museum) and openHours() and not carries(party, ember)
+*Word comes along Lamp Street, by way of several students, that the Honourable Florian Mottram has walked into the Museum of the Tour and asked Dr. Cole, as a Mottram, for his great-grandfather's ember back, and that Dr. Cole sat down on the floor.*
+(Assert emberFreed(museum).) (Assert florianChanged(florian).) (+1 ember)
+---
+SCENE florian-bassett with florian
+> [id florian_bassett] [once] [if you know prue_complaint] [when prueTrouble(prue) and not prueSaved(prue) and not florianConfessed(florian)] Ask Florian Mottram to tell Sergeant Bassett it was his own mistake about the glass petal
+*'The petal! The Rector's desk!' He claps his hand to his forehead. 'I didn't turn it over. Who turns things over? It said Genuine on the card.' He looks stricken. 'Has she got into trouble? Prue? The glass woman with no eyebrows? She gave me a float for nothing.' He is already putting on his hat. 'I'll go and tell the sergeant. I'll tell him I'm an ass. Sone, I'm going to go and tell a sergeant I'm an ass.' Miss Sone says that it will be a novelty for the sergeant.*
+(Assert florianConfessed(florian).) (Assert prueSaved(prue).)
+---
+// Told what the Rector did, Miss Sone will not carry another petal up the headland.
+SCENE sone-told with sone
+> [id sone_told] [once] [if you know quance_pushed] [when soneAsked(sone) and not soneWithholds(sone)] Tell Miss Sone who pushed Perrin Halyard, and what the Rector means to do with the petals
+*She hears you out with her face like a wall. When you have finished she is quiet a moment.*
+MISS (she says). I carried a boy home from the Tour once with his neck broken. Fell off a stair in the Air, showing off. I carried him home to his mother.
+*She looks at Florian.*
+MISS (she says). Nothing more goes up that headland in my charge. Not one petal. If you want what we have, ask me for it.
+(Assert soneWithholds(sone).) (Assert soneKnows(sone).)
+> [id sone_petals] [once] [when soneWithholds(sone) and (keeps(florian, fire_petal) or keeps(florian, earth_petal))] Ask Miss Sone for the petals she is keeping back from the Rector
+*She takes them out of Florian's breast pocket herself, while he watches, and gives them you.*
+MISS (she says). There. Do something with them a Rector wouldn't.
+(Retract rivalHas(fire_petal).) (Retract rivalHas(earth_petal).) (+1 fire_petal) (+1 earth_petal)
+---
+// Florian trades a petal, once, for a thing he has never seen and nobody else has.
+SCENE florian-trade with florian
+> [id florian_trade] [once] [if you hold geode_kind] [when rivalHas(fire_petal) and keeps(florian, fire_petal)] Offer Florian Mottram the geode from the Minutes, which nobody in Cloudgate has, for the petal in his pocket
+*You crack it open for him. His eyes go perfectly round at the purple inside. 'Oh,' he says. 'Oh. Nobody's got one of those. Papa hasn't got one of those.' He looks at the petal in his hand, warm, with its light moving, and at the thing in yours. He is not a clever young man; but he is, you discover, an honest one, and he does not haggle. 'Done,' he says, and gives you the petal, and holds the two halves of the stone against his chest. 'Done. Sone, look. A million years. I've got a million years.'*
+(Retract rivalHas(fire_petal).) (Retract keeps(florian, fire_petal).) (Spend geode_kind from actor.) (+1 fire_petal) (Assert florianTraded(florian).) (Assert florianChanged(florian).)

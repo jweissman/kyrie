@@ -1,0 +1,77 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+// ── The Schools ───────────────────────────────────────────────────────────────────────────────────────────────────
+// The Consistory asks the Faculty whether a proposition is heresy, and the Faculty answers for a fee. Canon Laverock has
+// paid Doctor Ploughwright, the Irrefragable, for a Determination that Hern's is. Doctor Quist, the Seraphic, will sell
+// a contrary one to anybody. On Fastens' Eve at two they dispute in the Schools.
+PERSON ploughwright: Doctor Ploughwright, at schools
+Role "the Irrefragable Doctor, a tall grey scholar in a fur hood, who has never been refuted because he has never been understood".
+Ancestry human. Calling mage. Level 4. Peaceable. Pronouns he. Manner proud.
+*The tall doctor inclines his head a quarter of an inch.*
+DOCTOR (he says). If you have come to dispute, (beat) the fee is a shilling, and you will lose. If you have come to purchase, the list is on the wall.
+AGAIN:
+*Doctor Ploughwright inclines his head a quarter of an inch, which, from him, is a bow.*
+DOCTOR. The fee for a dispute is a shilling, (beat) and I should tell you I have not lost since the Feast of the Holy Cross. I am confident you have it in you to end the streak.
+---
+PERSON quist: Doctor Quist, at schools
+Role "the Seraphic Doctor, a small round woman in an inky gown who argues with her hands and her feet and her whole small body".
+Ancestry human. Calling bard. Level 4. Peaceable. Pronouns she. Manner cheerful.
+*The small round doctor bounces up from a bench. 'A stranger! Do you want a Determination? I've some very good ones going cheap: whether the Fast includes eels; whether a penance done in a dream counts; whether Saint Oswy was tall.' She leans in. 'Or are you here about Barefoot Hern? Everybody's here about Barefoot Hern. Ploughwright's sold his. Mine's still on the shelf.'*
+AGAIN:
+*Doctor Quist waves at you with both hands, and a pamphlet in each. 'More!' she says. 'I've more! Whether the Fast includes eels is settled, but there is a rider, and the rider is whether the rider is in the Fast. Will you hear it?'*
+---
+SITUATION chapter-sitting at chapter_house
+[when sitting() and not verdictGiven(consistory)] *The Chapter House on Ash Day: the stone bench full of canons with ash on their foreheads, the Lady Penitentiary in the stone chair, the Wood-reeve beside her for the Guildhall, and every inch of floor behind the rope packed with the city, standing, with ash on its forehead too. In the little square of different stone in the middle of the floor stands a barefoot old man in a new grey coat, coughing into his fist.*
+---
+// Whoever is in the city and not in the Chapter House hears the verdict as the city does.
+EVENT recant_news when verdictRecant(consistory) and inTown() and not inChapter() and not spread(verdict_news)
+*At two the news comes down the Bearer's Steps faster than anyone can walk it: Barefoot Hern has recanted, in the Chapter House, in front of everybody. Nobody in the Row believes it, and then everybody does. By three he is walking down Bow Gate in a grey coat, slowly, coughing, with a crowd behind him that does not know whether to cheer, and so does not; and at the door of the Barefoot Hall somebody puts the copper on again, at three in the afternoon on Ash Day, which is not allowed.*
+(Assert spread(verdict_news).)
+---
+EVENT out_news when verdictPutOut(consistory) and not putOutDead(hern) and inTown() and not inChapter() and not spread(verdict_news)
+*At two the news comes down from the Close and goes through the city like cold through a coat: Barefoot Hern would not recant. He said it in the Chapter House, all of it, and he is to be put out at the Gate of Ash at dusk. In the Row people come out of their doors and stand in the snow, and do not go back in.*
+(Assert spread(verdict_news).)
+---
+EVENT bearer_news when verdictBearer(consistory) and inTown() and not inChapter() and not spread(verdict_news)
+*At two the news comes down from the Close, and nobody at first can say it straight: Barefoot Hern would not recant, and somebody stood up in the Chapter House and offered to be put out in his place, and the Lady Penitentiary accepted it. By the canons. In front of everybody. In the Shambles a butcher puts down his cleaver and says to his block,*
+NINIAN. Well, then what have I been paying for?
+(Assert spread(verdict_news).)
+---
+EVENT verdict_recant_done when verdictRecant(consistory) and not spread(recant_done)
+(Assert spread(recant_done).) (hern to row_lane) (Retract hernGaoled(hern).)
+---
+EVENT consistory_rises when verdictGiven(consistory) and ashDay() and hour(clock) >= 14 and not afterTrial(hawise)
+(Assert afterTrial(hawise).) (hawise to minster_porch) (thackray to minster_porch)
+---
+EVENT hern_to_gate when ashDay() and hour(clock) >= 16 and verdictPutOut(consistory) and not putOutDead(hern) and not hernOut(hern)
+(hern to gate_of_ash) (Retract hernGaoled(hern).)
+---
+EVENT thackray_to_gate when ashDay() and hour(clock) >= 16 and thackrayBears(thackray) and not thackrayOut(thackray)
+(thackray to gate_of_ash) (Assert thackrayAway(thackray).)
+---
+EVENT hern_free when verdictBearer(consistory) and not hernFreed(hern)
+(Assert hernFreed(hern).) (Retract hernGaoled(hern).) (hern to close_green)
+---
+SITUATION gate-dusk-hern at gate_of_ash
+[if hern is at gate_of_ash] [when gateOfAshOpen()] *At the Gate of Ash the chain hangs broken and the gate stands open on the Levels, white and blue in the dusk, and the whole Row is in the lane, silent. Two serjeants stand with Hern between them, in his new grey coat, barefoot. He looks out at the Levels the way a man looks at a road he is glad to be on at last.*
+---
+EVENT hern_goes_alone when ashDay() and hour(clock) >= 17 and at(hern, gate_of_ash) and not hernOut(hern)
+*At five the serjeants walk Ninian Hern out of the Gate of Ash into the Levels, and come back in without him, and the gate is shut and chained and sealed; and through the grating, for a while, the Row watches a barefoot man in a grey coat walking away south across the snow toward the fell, not fast, not looking back, until the dark has him.*
+(Assert hernOut(hern).) (hern to limbo)
+---
+EVENT thackray_goes when ashDay() and hour(clock) >= 17 and thackrayBears(thackray) and not thackrayOut(thackray)
+*At five the Gate of Ash is opened, and Hugh Thackray, Wood-reeve, who has been top of the Ladder of Merit for eleven years, walks out of it into the Levels in his shirt, without his gown, barefoot, carrying nothing, and the gate is shut behind him. The Row is at the grating. Nobody jeers. Someone pushes a pair of old boots through the bars after him, and he comes back for them, and puts them on, sitting in the snow, and gets up, and goes away south, toward the fell, where there is a farm keeping a vigil he bought.*
+(Assert thackrayOut(thackray).) (thackray to limbo)
+---
+// The company that bears it is walked out of the gate at dusk, struck from the Register for good; Hern, freed, follows,
+// because a free man can walk out of any gate he likes.
+EVENT company_put_out when ashDay() and hour(clock) >= 17 and companyBears(party) and not putOut(party)
+*At five the serjeants come for you wherever you are, politely, and walk you to the Gate of Ash through a Row that is standing in its doorways to see, and through the gate, which is open on the Levels and the dusk, and leave you outside in the snow in what you stand in. The gate is shut. You hear the chain, and the seal. Your name is struck from the Register of Gaunt; no door in it will open to you again. Then, behind you, the wicket in the gate opens, which nobody has seen opened in nineteen years, and a barefoot old man in a new grey coat comes through it and shuts it after him.*
+HERN. Free man. I can go out of any gate I like.
+*He looks at you.*
+NINIAN (he says). You fool. You lovely fool.
+*He looks south, to the fell.*
+NINIAN (he says). Fourteen nights at Carth. Shall we? We're the only people in the world who know how.
+(putOut) (party to levels_road) (hern to levels_road) (you can recruit hern) (Set hire(hern) to 0.) (wentWithHern)

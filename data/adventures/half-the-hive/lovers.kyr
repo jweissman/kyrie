@@ -28,13 +28,11 @@ Module hume "Half the Hive" {
     Greets "A gangling boy with a raw scalp is holding a bowl of something for the Sisters to drink from, and spilling it. 'Sorry, sorry,' he says to the bees, and then to you. 'I'm Pim. I'm the novice. When Linnet goes I'll be the keeper.' He laughs, a little high. 'Of the Daughters. Three of them. In the royal gallery. Who'll wake up and try to kill each other.' He spills some more. 'It'll be fine.'".
     Greets again "Pim looks up and spills something. 'Oh, hello.'".
   }
-
   Relation ebenGoing(group). Relation linnetStaying(group). Relation linnetKnows(group). Relation ebenKnows(group).
   Initially Assert ebenGoing(eben). Initially Assert linnetStaying(linnet).
   Discovery eben_secret "Eben Candlish means to walk with the Leaving and leave the Lantern Stair unfinished, for Linnet's sake. He has not told her.".
   Discovery linnet_secret "Linnet Amory means to stay behind and give the Mother to Pim, for Eben's sake. She has not told him.".
   Relation stairLit(group). Relation stairFailed(group).
-
   // Eben.
   Topic eben_stair with eben "Ask Eben about the Lantern Stair" when not stairLit(eben) and not leavingBegun() {
     Says "'Every Waxwright makes one thing that's theirs. That's mine.' He follows it up with his eyes, turn by turn: flowers, Sisters, the faces of the Brow, children, hands. 'My master started it. I took it on at twenty-one. Every tread is somebody: that's Kestrel at fourteen, that's old Penry's first barrel, that's Linnet the day she was made keeper.' He stops. 'The last course wants white wax. New comb, never brooded. The Sisters don't draw it white any more, not in a hive this old; the only white comb left in the Wold is in places nobody goes.' He shrugs, too hard. 'It doesn't matter now.'".
@@ -83,8 +81,6 @@ Module hume "Half the Hive" {
   Rule stair_dawn at wax_gallery when stairLit(eben) and hour(clock) >= 5 and not spread(stair_dawn) says "At sunrise the sun comes in at the window of the Crown and down the Lantern Stair, all the way down, for the first time, turn by turn, lighting each tread from inside: the flowers, the bees, the hands, the faces of the Brow one after another, gold, and at the bottom, white, the newest faces. People come running from all over the Brood to stand at the foot of it and look up. Somebody starts to cry. Eben Candlish sits on the bottom step with his chin on his fists and does not say anything at all." { Assert spread(stair_dawn). }
   Entity stair_dawn: fact "the Stair lit".
   Passage lantern_stair "the Lantern Stair" is stair between wax_gallery and mothers_chamber opening when stairLit(eben) "The Lantern Stair climbs round and round toward the Crown and stops, three turns up, at nothing.".
-  Observe stair_done at wax_gallery as feature when stairLit(eben) "The Lantern Stair goes all the way up now, to the Crown, its last course white, and in the white you can find, if you look, a face you know.".
-
   // Linnet.
   Topic linnet_mother with linnet "Ask Linnet about the Mother" when not leavingBegun() {
     Says "'She's nine years old, which is very old for a queen, and she has laid more eggs than there are stars, and every Sister in this Comb is her daughter.' Linnet strokes the dark flank. 'Old Garnock, the keeper before me, said she'd swarm this year, and he was right, and then he died in the spring before he could see it, so I'm her keeper.' She smiles crookedly. 'I'm twenty-four. I'll walk her across the Wold to wherever the dancers say, and sit with her while they build, and keep her till she dies, and then I'll keep her daughter. That's what a keeper is.'".
@@ -111,14 +107,6 @@ Module hume "Half the Hive" {
     Result "You tell her about the watch in the dark: Agnes's voice going on and on to the shape in the wax, about the goat, and the roof, and their son in Ketter, and whose turn it was to fetch water, as if he could answer. Linnet listens with her hand on the Mother. When you have done she says, 'She talked to him about the goat.' And then, after a while: 'Nobody ever wrote down that the dead must stay. It's just what's done.' She looks at the old queen, who is leaving everything she ever made. 'Tell Agnes she can carry him. Tell her I'll walk beside her.'".
   }
   Relation linnetPermitsDead(group).
-  Topic linnet_corve with linnet "Tell Linnet about Squire Corve and his twelve years of drawings" when knows(actor, corve_refused) and not linnetWillName(linnet) and not leavingBegun() once {
-    Says "'Corve.' She knows the name. 'He writes to the keeper every spring. Old Garnock used to read his letters out to us in the Crown, the drawings especially; they're better than anything in the Brow. Every leg-hair. And every spring he asks to be named, and every spring Elspet says no, because he's a lowland lord, and lowland lords own things.' She frowns. 'He's never asked me. I've only been keeper since Lady Day.' She thinks. 'If he gave up whatever he's doing at Larkhill, and if he gave the land, freely, so that whatever nested there was nobody's,' and she looks at the Mother. 'I'd name him myself. Elspet can't stop the keeper. A man who has drawn every hair on a Sister's leg for twelve years is more of the Comb than half the Escort.'".
-    On discuss { Assert linnetWillName(linnet). }
-  }
   Relation linnetWillName(group).
-  Topic pim_daughters with pim "Ask Pim about the Daughters" when not leavingBegun() {
-    Says "'Three princess cells. One's the Brecks', one's the Candlishes', one's the Ashdowns'. Every queen-cell has a household to watch it, it's an honour.' He swallows. 'When the Mother goes, the first princess out pipes; you can hear it all through the Comb. And the others answer from inside their cells, because they're not out yet. And then the first one goes to their cells and stings them through the wax.' He looks at his bowl. 'That's how it's always been. One queen.' He lowers his voice. 'Unless the other cells are caged. Then she can't get at them, and the second one comes out and leaves with some of the bees: a cast, a little Leaving. Old Garnock did it once. Everybody said it was unnatural.'".
-    On discuss { Assert knows(actor, cages_known). }
-  }
   Discovery cages_known "If the other princess cells are caged before the first princess wakes, she cannot reach them, and the second wakes and leaves with a cast: a second, smaller Leaving. It was done once, in old Garnock's time.".
 }

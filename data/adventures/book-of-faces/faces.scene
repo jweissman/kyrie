@@ -1,0 +1,23 @@
+---
+id: ombra
+title: The Book of Faces
+---
+PERSON moll: Ferris Moll, at annex_counter
+Role "the Wardrobe Annex's clerk, behind a counter of pegs". Ancestry human. Peaceable. Pronouns he.
+Manner stoic.
+*A long young man with ink on his cuffs stands among ten thousand pegs, and on each peg a domino, and he does not look up. 'Faces by the day,' he says to the counter, in the tone of someone who has been told that he should look at people and finds it hard. 'Three coin, back at the Ninth Bell. Not the Offices; the Offices are not rented. A face of one's own is another matter and not mine.' Now he looks up, briefly, at the place where your mask would be. 'You are Bare. Sorry. It is only that I have to say it.'*
+AGAIN:
+FERRIS MOLL (to the pegs). Faces by the day.
+---
+EVENT face_off when not masked(party) and wears(party, ?f)
+(Retract wears(party, ?f).)
+---
+// A rented face goes back at the Ninth Bell, wherever the company is.
+EVENT face_returned when rented(party, ?f) and rentEnds(party) >= 1 and watch(clock) >= rentEnds(party)
+(Retract rented(party, ?f).) (Retract holdsFace(party, ?f).) (Retract wears(party, ?f).) (no longer masked) (Set rentEnds(party) to 0.)
+---
+EVENT heat_cools when hour(clock) >= 6 and heatDay(party) < day(clock)
+(Set heatDay(party) to day(clock).) (Decrease heat(party) by 1 or to nothing.)
+---
+EVENT gate_shuts when heat(party) >= 6 and not gateShut(party)
+(gateShut)

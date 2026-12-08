@@ -1,0 +1,6 @@
+---
+id: hume
+title: Half the Hive
+---
+EVENT word_old when leavingBegun() and not stale(word)
+(Assert stale(word).)

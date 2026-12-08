@@ -1,0 +1,31 @@
+---
+id: hume
+title: Half the Hive
+---
+SITUATION hh-coin-hint at gallow_hollow
+[unless hhCoinFound] *In the Gallowtree's hollow, a strip of wax has been pressed over a small round seam. A shepherd has cut three old swarm marks into the bark above it.*
+---
+SITUATION hh-ii-drove at drove_end
+[id hh_ii_drove] [when befell(ash_count_begun)] *The smoke at the gorge mouth has a grey board under it now. A clerk writes down each cart leaving the Wold, even the ones loaded with a family's last candle-moulds.*
+[id hh_broken] [when befell(ash_broken)] *The board has been carried off the drove. The smoke rises straight from the gorge again, without a clerk standing in it.*
+[id hh_triumph] [when befell(ash_triumphs)] *A grey board stands at the Wold's edge. The clerk has left no blank line for the people who walk back from the Comb.*
+---
+SITUATION hh-sheltered at leavers_yard
+[if hhSheltered] *The moulds are under their shawl again. Crispin Polglaze has not written down who went out by the back gate.*
+---
+SCENE hh-ri-polglaze with penhallow
+> [id hh_ri_polglaze] [once] [if penhallow is at leavers_yard] [unless hhRiWax] [when befell(company_sworn_ri)] Tell Crispin Polglaze the company is sworn to the Rì
+*Crispin puts a wax cake in your hand.*
+CRISPIN. For their lamps. I shall charge the Rì what it is worth.
+(hhRiWax) (+1 wax_cake)
+---
+SCENE hh-ash-drewes with drewes
+> [id hh_ash_drewes] [once] [if drewes is at leavers_yard] [unless hhAshRefusal] [when befell(company_sworn_ash)] Tell the Drewes the company is sworn to the Ash
+*The mother shuts the mould-box. 'We will not sell a candle to a board that counts its makers as stock.'*
+(hhAshRefusal) (Assert refusesService(drewes, actor).)
+---
+SCENE hh-tally-polglaze with penhallow
+> [id hh_tally_polglaze] [once] [if penhallow is at leavers_yard] [if you hold ash_tally] [unless hhBoardSold] Show Crispin Polglaze the Ash's tally-board
+*Crispin takes the slate, glances at the twelfth column, and writes the board into his sale book as scrap.*
+CRISPIN. At least it has a price.
+(hhBoardSold) (Spend ash_tally from actor.)

@@ -1,0 +1,74 @@
+---
+cast: imogen (Lady Imogen Halyard), perrin (Perrin Halyard)
+id: sennet
+title: The Grand Tour
+---
+SITUATION lantern-toast at promenade
+[id lantern_toast] [when matterOpen(toast)] *The Dowager raises her glass. 'To Ysabeau,' she says, 'who lifted us up out of the damp.' Cloudgate drinks. The Rector of the House of Doors, among the guests in her gown of four colours, drinks too, and catches your eye over the rim of the glass, and smiles.*
+[id lantern_dancing] [when matterOpen(dancing)] *Couples go by on the gravel, turning. Aubrey Halyard dances with nobody and drinks with everybody. Florian Mottram dances very badly with Miss Sone, who leads.*
+[id lantern_loosing] [when matterOpen(loosing)] *The lanterns go up off the rim of Cloudgate in a single breath, a thousand, gold, turning slowly, rising into a sky so black and full of stars that it looks like the inside of a bell; and the whole of Cloudgate stands with its face turned up, silent, while they go.*
+---
+SITUATION candles-below at balustrade
+[when lanternNight()] *Far below, through a hole in the cloud, on the black water of the bay, there is another field of lights: small, steady, low, a thousand of them, drifting. The harbour's candles for the Whelming, set on the water for the lower town.*
+---
+SITUATION candles-quay at quay
+[id candles_quay] [when lanternNight() and aloft()] *The harbour is on the Quay with candles, every one of them, in jars and in eggshells and in hollowed loaves, and is setting them on the water one at a time, saying names, so that the bay below Cloudgate is covered with small lights going out with the tide. Overhead, in the black above the cloud, Cloudgate's lanterns are going up.*
+[id candles_quay_fallen] [when lanternNight() and not aloft()] *The harbour is on the Quay with candles, as it is every year, setting them on the water one at a time and saying names. This year the candles drift out on the tide and fetch up, one after another, against the wet stone of a hill a hundred yards off, and burn there, along its foot, in a ring.*
+[id candle_bethan] [when lanternNight() and bethanAtPeace(bethan)] *Old Bethan sets one candle on the water, in an eggshell, and says 'Ned Saltash,' and goes home to bed.*
+---
+// ── A dance ───────────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE dance-fabian with fabian
+> [id dance_fabian] [once] [when matterOpen(dancing) and fondness(fabian) >= 3 and not danced(fabian)] Ask Fabian Murrey to dance
+*He looks at you as if you had asked him to step off the Balustrade.*
+FABIAN (CONT'D). I don't. I can't. I've never.
+*Then he puts his notebook in his pocket, and his pencil behind his ear, where there is one already, and takes your hand. He is a very bad dancer and does not tread on you once. Halfway down the Promenade, under the paper lanterns, he says, not looking at you,*
+FABIAN. I've written down every place I've been with you. I haven't written down this.
+*And you go round again.*
+(Assert danced(fabian).) (Increase fondness(fabian) by 1.) (Increase talk(party) by 1.)
+> [id fabian_beloved] [once] [when fondness(fabian) >= 5 and danced(fabian) and not beloved(fabian)] Tell Fabian Murrey what he is to you
+*He hears you out, standing very still, with the pencil stopped over his notebook; and when you have finished he puts the pencil down.*
+FABIAN MURREY. I have written, (beat) four hundred pages about places, and not one line about a person, because Grandmother said people were not what a guidebook is for.
+*He looks at you.*
+FABIAN. She was wrong about the Hour Court. She was wrong about the keel.
+*He takes your hand, as he did on the Promenade, quite formally, as if he had been taught it out of a book.*
+FABIAN. I think she may have been wrong about that too.
+(Assert beloved(fabian).)
+---
+EVENT mercy_home_after when mercySawLanterns(mercy) and following(mercy, party) and (day(clock) >= 5 or hour(clock) < 5)
+(Retract following(mercy, party).) (Retract mercyUp(mercy).) (mercy to air_bell) (Retract mercyAloft(mercy).)
+---
+// ── What the Dowager comes to ─────────────────────────────────────────────────────────────────────────────────────
+// Her son alive, and the girl who saved him, and the candles on the water for the people her family drowned.
+SCENE imogen-candles with imogen
+> [id imogen_candles] [once] [if you know lifting_known] [when lanternNight() and not imogenShamed(imogen)] Tell Lady Halyard what the harbour is setting on the water tonight, and for whom
+*'Candles,' she says. 'I know.' She does not look toward the Balustrade. 'We have always known. We say that it is very pretty, from up here.' She says nothing until the gravel has stopped crunching under someone's boots on the Promenade. 'The street below hers,' she says, very low. 'Chandlers' Row. Her own nurse lived on it. They drowned in their beds so that she could be above the smell of fish. And every year they light candles for them, and we stand up here and drink to her.' She puts her glass down on the rim of the Balustrade, untouched. 'I was born on Lamp Street,' says Lady Halyard. 'Over a shop. I have never once in my life gone down to the Quay on this night.'*
+(Assert imogenShamed(imogen).)
+> [id imogen_alive_shown] [once] [if you know perrin_alive] [when carries(actor, mother_letter) and not imogenBelieves(imogen)] Tell Lady Halyard that her son is alive, and show her his letter in his own hand
+*She reads the first line and her face does not change, and she reads the rest, and her face does not change, and she folds it up very small and holds it in her fist against her chest, and stands like that, quite still, in the middle of her drawing room under all the portraits. 'He writes like his father,' she says. 'Abominably.' She does not cry. She says, when the clock on the mantel has struck the quarter, 'Where?' and when you tell her, 'Under the sea,' she shuts her eyes. 'With a girl of the sea-folk. Who caught him.' She opens them. 'Then I owe a girl of the sea-folk my son.'*
+(Assert imogenBelieves(imogen).) (Assert heardOf(imogen, perrin_alive).) (toldAlive)
+---
+SCENE perrin-mother with perrin
+> [id perrin_mother] [once] [if mother_letter is at offstage] [when perrinWrote(perrin) and not carries(actor, mother_letter)] Ask Perrin Halyard to write to his mother
+*He groans.*
+PERRIN (CONT'D). Must I?
+*But he is already tearing out another page. He writes it quickly and badly, crosses out a line, writes it again.*
+PERRIN (he says) (giving it you). Tell her not to come down. She'd bring a footman.
+(+1 mother_letter)
+---
+EVENT imogen_turns when imogenBelieves(imogen) and (imogenMetMercy(imogen) or imogenShamed(imogen)) and not imogenSorry(imogen)
+(Assert imogenSorry(imogen).)
+---
+SCENE imogen-go-up with imogen
+> [id imogen_go_up] [once] [when imogenSorry(imogen) and (knows(actor, tramontane_story) or knows(actor, ysabeau_letters)) and not giftRenewed(sennet_bay) and not following(imogen, party)] Ask Lady Halyard to come up through the Air Door with you, and say it to the North Wind herself
+LADY (CONT'D). To the North Wind.
+*She looks at the portrait of the lady in green.*
+LADY. To say that we are sorry. Two hundred and thirty years late.
+*Her mouth moves, very slightly.*
+LADY. Halyards are always late; it is a mark of breeding.
+*She gets her shawl.*
+LADY. Very well. Now, before I think better of it. And you will not tell anyone that I was frightened on the stair.
+(Assert following(imogen, party).)
+---
+// She opens the Air Door herself, who keeps its seal.
+EVENT imogen_opens when following(imogen, party) and not keyholder(party, air_bar)
+(Assert keyholder(party, air_bar).)

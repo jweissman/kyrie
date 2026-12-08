@@ -3,5 +3,4 @@ Module gaunt "A Winter in Carth" {
   Entity party: group "Your company".
   // What is said of the Levels of Gaunt in the country behind it: once it is seen through, it is old news there.
   Entity word: fact "What is said of Gaunt and the Ash Day trial in the country behind it.".
-  Rule word_old when bookClosed() and not stale(word) { Assert stale(word). }
 }

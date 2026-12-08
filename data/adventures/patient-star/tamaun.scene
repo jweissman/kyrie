@@ -1,0 +1,87 @@
+---
+id: season
+title: Hold One Season
+---
+EVENT unlit_here when darkRoom(?p) and not bright(?p) and not unlit(?p)
+(Assert unlit(?p).)
+---
+EVENT lit_here when darkRoom(?p) and bright(?p) and unlit(?p)
+(Retract unlit(?p).)
+---
+EVENT neck_falls when hour(clock) == 4 and dice(neck_water) <= 13
+(Increase airGap(neck_water) by 1.)
+---
+EVENT greening when darkRoom(?p) and bright(?p) and green(?p) < 1000 and dice(?p) <= 50
+(Increase green(?p) by 1.)
+---
+EVENT browning when darkRoom(?p) and not bright(?p) and green(?p) > 0
+(Decrease green(?p) by 1.)
+---
+EVENT leak_shaded when state(leak, shaded) and wayDose(hall_way) > 0
+(Set wayDose(hall_way) to 0.)
+---
+EVENT debate_ends when state(debate_plate, playing) and not at(party, plate_hall)
+(debate_plate is silent)
+---
+EVENT tally_ends when state(tally_plate, playing) and not at(party, plate_hall)
+(tally_plate is silent)
+---
+EVENT song_ends when state(song_plate, playing) and not at(party, plate_hall)
+(song_plate is silent)
+---
+EVENT vault_lit when state(shutter, open) and not litGround(vault)
+(Assert litGround(vault).)
+---
+EVENT vault_unlit when state(shutter, shut) and litGround(vault)
+(Retract litGround(vault).) (Assert unlit(vault).)
+---
+EVENT vault_bright when state(shutter, open) and unlit(vault)
+(Retract unlit(vault).)
+---
+EVENT fox_unlit when state(fox_shutter, shut) and litGround(fox_vault)
+(Retract litGround(fox_vault).)
+---
+EVENT fox_wakes when asleep(fox) and dose(fox) < 288
+(Retract asleep(fox).)
+---
+EVENT flood_falls when season(clock) == 3 and hour(clock) == 3 and flood(flood_water) > 40
+(Decrease flood(flood_water) by 15.)
+---
+EVENT flood_sluiced when sluiced(flood_water) and hour(clock) == 3 and flood(flood_water) > 0
+(Decrease flood(flood_water) by 20.)
+---
+EVENT sluice_runs when state(sluice, opened) and not sluiced(flood_water)
+(Assert sluiced(flood_water).)
+---
+EVENT sluice_stops when state(sluice, closed) and sluiced(flood_water)
+(Retract sluiced(flood_water).)
+---
+EVENT wells_drop when sluiced(flood_water) and flood(flood_water) < 40 and not drained(quell_wells)
+(Assert drained(quell_wells).)
+---
+EVENT watching_garret when at(party, vault) and heldDeep(garret) and at(garret, vault) and not benighted(party)
+(Increase watchedFor(garret) by 1.)
+---
+EVENT garret_wakes when asleep(garret) and dose(garret) < 288
+(Retract asleep(garret).) (Assert acceptsEscort(garret, party).)
+---
+// He comes round whether or not anyone is there to see. What it was like is told to whoever first sees him awake:
+// an event would be spent unseen, so it is an observation that teaches its own having been seen (ledger, 4).
+EVENT garret_willing when not asleep(garret) and not willing(garret, party) and not travelsWith(garret, party) and not cameUp(garret)
+(you can recruit garret)
+---
+// Joined, he is a member of the company with a body of his own, and the dose was on the person he was: it is
+// carried over by hand (ledger, 6).
+EVENT garret_dose_joins when travelsWith(garret, party) and dose(garret) > 0
+(Set dose(member_garret_person) to dose(garret).) (Set dose(garret) to 0.)
+---
+EVENT garret_home when at(garret, mutual_hall) and not cameUp(garret)
+(Assert cameUp(garret).)
+---
+EVENT garret_brought when travelsWith(garret, party) and at(party, mutual_hall) and not cameUp(garret)
+(Assert cameUp(garret).)
+---
+// Dagny's crew goes down on the fourth morning, when it has the felt, and Ness with them. At the Ring they argue; the crew pull the cord,
+// and Ness takes the jars.
+EVENT crew_sets_out when day(clock) >= 4 and hour(clock) == 6 and not descended(crew)
+(Assert descended(crew).)

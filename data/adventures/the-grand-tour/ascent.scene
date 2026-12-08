@@ -1,0 +1,73 @@
+---
+id: sennet
+title: The Grand Tour
+---
+// ── The Ascent ────────────────────────────────────────────────────────────────────────────────────────────────────
+// One way up to Cloudgate for a person who cannot climb two hours of chain: the basket, wound up the anchor chain
+// by four capstans in the winch-house, sixty men and women on the bars in shifts, under Mother Kittiwake. Five coin
+// a head by day. At dawn the laundry of Cloudgate goes up (Cloudgate has no water to wash in) and whoever carries a
+// hamper rides with it. Down is free: nobody, Mother Kittiwake says, has ever been charged for coming down to earth.
+SITUATION yard-scene at ascent_yard
+[id yard_scene] *The anchor chain comes down out of the cloud into the middle of the yard, each link the size of a door, and goes into the ground through an iron collar on a granite block the size of a house, and the whole yard hums with it, very low, the way a church does after the organ has stopped. Beside it the winch-house, all doors and chimneys, smoking.*
+[id yard_chain] [when not descending(sennet_bay) and not cloudgateFell(sennet_bay)] *Looking straight up the chain you lose it in the cloud a long way up, and above the cloud, very small, very sunlit, the underside of Cloudgate.*
+---
+SITUATION winch-scene at winch_floor
+[id winch_scene] *The winch-house: four capstans as big as merry-go-rounds, each with fifteen bars and fifteen people on them, walking round and round in a thunder of boots and chain, singing. In the middle of the floor the basket waits on its hook, a wicker thing the size of a cart with a bench in it and a rail round it, and a slate hanging off the rail: UP 5 COIN. DOWN FREE. NO DOGS.*
+[id winch_strike] [when strike(sennet_bay)] *The capstans stand still. The bars are leant against the wall, and the gang sits on the floor round them playing cards, very loudly, so that it can be heard up the chain.*
+---
+PERSON kittiwake: Mother Kittiwake, at winch_floor
+Role "the master of the winch-gang, with a voice like a foghorn". Ancestry human. Peaceable. Pronouns she.
+Manner jovial.
+*A woman built like a capstan herself, in a leather apron with a bosun's whistle on a chain, looks you up and down. 'UP OR DOWN?' she says, at a volume meant for the far side of the bay, and then, at a normal one, seeing you flinch: 'Sorry, love. Twenty years in here. Up's five. Down's free. Nobody's ever been charged for coming down to earth.'*
+AGAIN:
+MOTHER KITTIWAKE (cheerfully). UP OR DOWN?
+---
+EVENT kittiwake_day when hour(clock) >= 5 and hour(clock) < 22 and not at(kittiwake, winch_floor)
+(kittiwake to winch_floor)
+---
+EVENT kittiwake_night when (hour(clock) >= 22 or hour(clock) < 5) and not at(kittiwake, offstage)
+(kittiwake to offstage)
+---
+EVENT laundry_done when laundryHand(party) and not laundryHour()
+(no longer laundryHand)
+---
+SCENE kittiwake-halyards with kittiwake
+> [id kittiwake_halyards] [once] Ask Mother Kittiwake how the gang gets on with Cloudgate
+MOTHER (CONT'D). Cloudgate pays by the basket. The Halyards pay, being the first family, and the rest pay the Halyards.
+*She spits, accurately, into a bucket.*
+MOTHER. Since the boy fell, the Dowager's docked us. A third. Mourning economies, says her steward. They've stopped the laundry going up twice a week and the coal going up and our pay going down, and the wine still goes up every morning, I notice.
+*She folds her arms.*
+MOTHER. Ascension Day's the fourth day. They'll want every basket running for their lanterns. If we've not had our third by noon on Ascension Day, the gang sits down.
+(learn strike_coming)
+---
+EVENT strike_begins when day(clock) == 4 and hour(clock) >= 12 and not strikeSettled(sennet_bay) and not strike(sennet_bay) and not strikeOver(sennet_bay)
+*At noon a long horn blows from the winch-house at the foot of the Ascent, and goes on blowing, and then stops; and the chain, which has hummed all your time in Sennet, is silent. The winch-gang has sat down.*
+(Assert strike(sennet_bay).)
+---
+// Cloudgate holds out for six hours, and then it runs out of clean shirts for the Lanterns.
+EVENT strike_ends when strike(sennet_bay) and day(clock) == 4 and hour(clock) >= 18
+*At six in the evening the Halyards' steward comes down the chain on a bosun's chair, which nobody has seen a steward do before, with a purse. Cloudgate has run out of clean shirts for the Lanterns. The horn blows again, short, and the chain starts to hum.*
+(Retract strike(sennet_bay).) (Assert strikeOver(sennet_bay).)
+---
+SCENE kittiwake-paid with kittiwake
+> [id kittiwake_paid] [once] [if you know strike_coming] [when not strikeSettled(sennet_bay) and not strikeOver(sennet_bay) and quantity(actor, gold) >= 20] Pay Mother Kittiwake the gang's third out of your own purse, twenty coin
+*She looks at the coins in her hand for a long moment.*
+MOTHER (she says). From you. Well.
+*She weighs them.*
+MOTHER. Then it's the Halyards owe you, not us. That's better. That's a lot better.
+*She blows the whistle.*
+MOTHER. BACK ON THE BARS. WE'VE BEEN PAID BY A STRANGER.
+*The gang cheers, and looks at you, and the look is the look of sixty people who will remember your face.*
+(Decrease quantity(actor, gold) by 20.) (Increase quantity(kittiwake, gold) by 20.) (Assert strikeSettled(sennet_bay).) (gangFriend) (Retract strike(sennet_bay).)
+---
+// Or the Dowager is brought to pay it, by someone she will hear (cloudgate.kyr); either way the gang knows who.
+EVENT strike_settled_up when strikeSettled(sennet_bay) and strike(sennet_bay)
+(Retract strike(sennet_bay).)
+---
+// ── The night Perrin fell ─────────────────────────────────────────────────────────────────────────────────────────
+// The winch-gang knows who went up and who came down, and when, because it carried them. It does not tell
+// Cloudgate's business to anyone who has not walked a shift, or put money in the gang's hand.
+SCENE kittiwake-night with kittiwake
+> [id kittiwake_night] [once] [if gangFriend] [when heardFall()] Ask Mother Kittiwake who came down the night Perrin Halyard fell
+*She stops the capstan with a blast of the whistle and comes close, and for once her voice is not much more than an ordinary voice. 'The Rector,' she says. 'Magistra Quance, in her gown, with her chain on. She went up on the seven o'clock with all the House for the Halyards' do, and the House came down at nine, all of them, except her. She came down on the eleven o'clock. Alone. That was after the bells, and the shouting up there, and the fog.' She looks at her own hands. 'She gave me a crown. A crown, for the basket, that's free going down. And her hand was shaking so, she dropped it, and I picked it up for her.' She straightens. 'I put it down to the height. Everybody shakes, coming down off that rock after a death.' A pause. 'I'd not say it to anybody that hadn't walked my bars.'*
+(learn late_basket)

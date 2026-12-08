@@ -5,41 +5,34 @@ Module ombra "The Book of Faces" {
   // Offices, so long as the satire is masked and the Warden of Locks, at his pleasure, has not withdrawn the licence.
   // Three threads run through it: the Licence (whether the house stays open), the Lampoon (what the bard makes of the
   // city's small stories, and plays), and the Censor's Cue (the Reader, who cuts every joke and keeps every one).
-  //
+  // 
   // The Stage's own people: Madame Orme (the manager), Master Orlick (the Reader, the Warden's censor), Pantaloon Tarrow
   // (the clown), Ambrose Finch (the poet in residence), Tobiah Venable (the Moths' mimic). The rooms the spine gave it are
   // the pit, the green room and the flies; the stage itself and the prompt-corner are added here.
-
   Place bd_stage "the stage of the Wet Stage" is room within wet_stage at 4, 1 indoors.
   Place bd_prompt "the prompt-corner" is room within wet_stage at 4, 2 indoors.
   Passage bd_boards_way "the proscenium steps" is steps between stage_pit and bd_stage.
   Passage bd_prompt_way "the prompt-corner curtain" is doorway between bd_stage and bd_prompt.
-
   // ── The house, by the hour ────────────────────────────────────────────────────────────────────────────────────────
   Relation bd_revoked(place). Relation bd_restored(place).
   Query bd_closed() means bd_revoked(wet_stage) and not bd_restored(wet_stage).
   Query bd_open() means not bd_closed().
   Query bd_evening_house() means hour(clock) >= 18 and hour(clock) < 20.
-
   Observe bd_pit_scene at stage_pit when true "The Wet Stage is a salt-barge with a theatre in it. The benches are tarred sailcloth on trestles, the ceiling is hull-ribs hung with lamps, and the proscenium is cardboard marble painted by someone who had seen marble described. Under the boards the Cuff laps at the piles, and the whole house, every few seconds, breathes out.".
   Observe bd_pit_morning at stage_pit when bd_open() and hour(clock) >= 8 and hour(clock) < 18 "It is rehearsal. At the front the Moths are blocking a chase in half-masks and their own shoes; the house is cold, and smells of wet wool, tallow and the inside of other people's hats. Somebody has put a bucket in the aisle under the one drip that has never been mended, and the drip, on the beat, is keeping time.".
   Observe bd_pit_evening at stage_pit when bd_open() and bd_evening_house() "The house is filling: tallymen's clerks in Magpie dominoes, bakers' wives in Cockles, a dozen Gulls off the late ferry, all of them wet, all of them settling into the benches with the contentment of people who have paid to be somewhere dry-ish. In the box above the door, kept for the Warden of Locks by long custom, a chair with a key carved on its back stands empty, and a clerk's notebook lies on it.".
   Observe bd_pit_night at stage_pit when bd_open() and privateHours() "The pit at night, with the lamps out: black benches, a smell of tallow going cold, and the Cuff talking to itself under the floor. Somebody has left a half-mask on every fourth seat, as one lays a place for the audience that did not come.".
   Observe bd_pit_dark at stage_pit when bd_closed() "A notice in the Warden's hand is nailed over the door: THIS HOUSE IS SHUT AT THE WARDEN'S PLEASURE. The benches are stacked and the lamps are out, and the Moths have gone out of it as water goes out of a basin. The drip, with nobody to keep time for, goes on.".
-
   Observe bd_stage_scene at bd_stage when true "The boards of the Wet Stage, a little tilted, as the barge is. A painted street hangs at the back, canted, with a painted door in it that has been opened and shut so often that the paint on the handle has gone to wood. In front, the pit; in the wings, ropes, hampers and a smell of lamp-black.".
   Observe bd_stage_empty at bd_stage when privateHours() "By night the stage is a floor with the world taken off it. The painted door stands in its painted street and the dark in the pit leans toward you like an audience. When you speak the house answers a half-beat late, and kindly.".
   Observe bd_prompt_scene at bd_prompt when true "The prompt-corner is a cupboard with a stool in it, a shelf of prompt-books tied with tape, and a slit in the canvas through which the whole stage may be watched and nothing at all seen. Every prompt-book has a margin, and every margin, in a very small hand, is full.".
-
   Observe bd_green_scene at stage_green_room when true "A long low room hung with half-masks on nails, a stove of tarred tin, a table of cold tea and a looking-glass with no silvering at the corners. Over the mantel, framed in black, hangs the licence of the Wet Stage, with a wax seal as big as a saucer and print below it too small for anyone to read who has not wanted to for a long time.".
   Observe bd_green_day at stage_green_room when publicHours() "Through the door comes the noise of the rehearsal, falling off and starting again. Somebody's costume is steaming on the stove.".
   Observe bd_green_night at stage_green_room when privateHours() "The Moths have gone home and left the room to its manager. A single lamp, a pot of tea gone black, the accounts in a heap, and the half-masks on their nails like a row of the audience.".
-
   Observe bd_flies_scene at stage_flies when true "The flies are a loft of ropes and counterweights under the barge's old deck. Somebody lives here: a cot, a table made of a flat, a stack of foolscap. A leak in the deck comes through in a long grey thread and falls on the foolscap, and a series of buckets has been arranged to catch it, in a pattern that was once a defence and is now a sort of music.".
   Observe bd_flies_mended at stage_flies when bd_flies_dry() "The leak is mended: a patch of tarred sailcloth lashed over the seam, and the buckets stand empty in a row, like men who have been told to go home and do not know how.".
   Relation bd_flies_mended_rel(place).
   Query bd_flies_dry() means bd_flies_mended_rel(stage_flies).
-
   // ── Madame Orme ───────────────────────────────────────────────────────────────────────────────────────────────────
   // Fifty-five, an ex-player, the manager. Twelve years ago the Stage was shut for nine months after a farce drew an
   // Assessor so exactly that a woman in the third row stood up in the Masked Hours and said his name; two players died
@@ -52,10 +45,6 @@ Module ombra "The Book of Faces" {
     Greets again "Madame Orme does not look round from what she is doing; it is not rudeness, it is how she watches the house.".
   }
   Discovery bd_orme_name "The manager of the Wet Stage, in the grey Moth half-mask and the pearl choker, is Madame Orme, who was its first lady for twenty years." { Known by orme. }
-  Rule bd_orme_day when publicHours() and bd_open() and not at(orme, stage_pit) { Assert at(orme, stage_pit). }
-  Rule bd_orme_dark when publicHours() and bd_closed() and not at(orme, stage_green_room) { Assert at(orme, stage_green_room). }
-  Rule bd_orme_night when privateHours() and not at(orme, stage_green_room) { Assert at(orme, stage_green_room). }
-
   // ── Master Orlick ───────────────────────────────────────────────────────────────────────────────────────────────────
   // The Warden's Reader: he reads every play before the Moths may speak it and strikes what offends the Seventh Codicil.
   // He prefers Reader to censor. He has been the Reader for twenty-two years, and he has kept every joke he cut, in
@@ -68,12 +57,6 @@ Module ombra "The Book of Faces" {
     Greets again "Orlick looks up from the page the way a man comes up from under water, and goes back down.".
   }
   Discovery bd_ludd_name "The Warden's Reader, the man in the Crow's domino with the red pencils, is Master Orlick, who has passed the plays of the Wet Stage for twenty-two years." { Known by ludd. }
-  Rule bd_ludd_day when hour(clock) >= 9 and hour(clock) < 20 and not at(ludd, stage_pit) { Assert at(ludd, stage_pit). }
-  // At night he lets himself in by the stage door with his own key, unmasked, and the house is his: he stands on the
-  // boards from ten until one, and the company that wants him finds him there.
-  Rule bd_ludd_walks when (hour(clock) >= 22 or hour(clock) < 1) and not at(ludd, bd_stage) { Assert at(ludd, bd_stage). }
-  Rule bd_ludd_home when ((hour(clock) >= 1 and hour(clock) < 9) or (hour(clock) >= 20 and hour(clock) < 22)) and not at(ludd, offstage) { Assert at(ludd, offstage). }
-
   // ── Pantaloon Tarrow ───────────────────────────────────────────────────────────────────────────────────────────────
   Person bd_quist "Pantaloon Tarrow" at stage_pit {
     Role "the Wet Stage's clown". Ancestry human. Peaceable. Pronouns he. Manner jovial.
@@ -82,9 +65,6 @@ Module ombra "The Book of Faces" {
     Greets again "Tarrow falls down, gets up, and says 'Better?' to nobody in particular.".
   }
   Discovery bd_quist_name "The clown of the Wet Stage, the old Pantaloon with the paper nose, is called Tarrow; he has fallen down those two stairs, by his own count, forty thousand times." { Known by bd_quist. }
-  Rule bd_quist_day when publicHours() and bd_open() and not at(bd_quist, stage_pit) { Assert at(bd_quist, stage_pit). }
-  Rule bd_quist_green when ((privateHours()) or bd_closed()) and not at(bd_quist, stage_green_room) { Assert at(bd_quist, stage_green_room). }
-
   // ── Ambrose Finch ─────────────────────────────────────────────────────────────────────────────────────────────────
   // The poet in residence, by the bequest of the late Abelard Tenn: forty coin a year and a bed in the flies, "that a
   // poet may be in residence". It has been read to mean that he must be seen to be in it, from the Third Bell to the
@@ -97,7 +77,6 @@ Module ombra "The Book of Faces" {
     Greets again "Finch lifts his head, and the bucket rings.".
   }
   Discovery bd_finch_name "The poet in the flies of the Wet Stage is Ambrose Finch, kept in residence by Abelard Tenn's bequest; he has not written a line in a year." { Known by bd_finch. }
-
   // ── Tobiah Venable ──────────────────────────────────────────────────────────────────────────────────────────────────
   Person bd_crake "Tobiah Venable" at stage_pit {
     Role "the Moths' mimic". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
@@ -106,9 +85,6 @@ Module ombra "The Book of Faces" {
     Greets again "Venable lets you see him not doing the walk.".
   }
   Discovery bd_crake_name "The Moths' mimic, who does the Warden's walk, is Tobiah Venable, whose father played the Assessor in the farce that shut the house." { Known by bd_crake. }
-  Rule bd_crake_day when publicHours() and bd_open() and not at(bd_crake, stage_pit) { Assert at(bd_crake, stage_pit). }
-  Rule bd_crake_off when (privateHours() or bd_closed()) and not at(bd_crake, offstage) { Assert at(bd_crake, offstage). }
-
   // ── The licence, and what keeps it ────────────────────────────────────────────────────────────────────────────────
   // The Wet Stage may satirise Offices only while the Warden of Locks leaves its licence standing. On the fourth day,
   // at noon, his clerk comes to the green room to renew it, and renews it for one of three reasons: the Reader has sealed
@@ -120,16 +96,6 @@ Module ombra "The Book of Faces" {
   Query bd_secure() means bd_sealed(wet_stage) or bd_codicil(wet_stage) or bd_fee_paid(wet_stage).
   Discovery bd_licence_known "The Wet Stage satirises Offices by the Warden's pleasure alone: on the fourth day at noon his clerk comes to renew its licence, and it is renewed if the Reader has sealed the season's play, or the fee of twelve coin is paid; otherwise the house is shut." { Known by orme. }
   Discovery bd_footnote "Under the licence's seal, in print for a glass: 'In the Novena, when the city's hands are full, the pleasure of the Warden in respect of licensed houses is stayed: no house shall be shut for a play it has not yet played, nor for one it has, until the Nine Days are out. The Reader to be the judge of what is a play.'".
-  Rule bd_clerk_seal when day(clock) == 4 and hour(clock) >= 12 and bd_sealed(wet_stage) and not bd_kept(wet_stage) once
-    says "At noon on the fourth day the Warden's clerk climbs the steps of the Wet Stage with his notebook under his arm, finds the season's play lying on the Reader's seal like a hen on an egg, makes a mark and goes away again. Nobody in Maskers' Lane is told. Nobody in the Lane needs to be." { Assert bd_kept(wet_stage). }
-  Rule bd_clerk_codicil when day(clock) == 4 and hour(clock) >= 12 and bd_codicil(wet_stage) and not bd_sealed(wet_stage) and not bd_kept(wet_stage) once
-    says "At noon on the fourth day the Warden's clerk arrives to withdraw the licence of the Wet Stage and is met, in the green room, by a Reader with the Seventh Codicil open on his knee. The clerk is a man who has never lost an argument, having never had one. He reads the footnote twice, says 'It has always said that?', and goes to ask somebody." { Assert bd_kept(wet_stage). }
-  Rule bd_clerk_fee when day(clock) == 4 and hour(clock) >= 12 and bd_fee_paid(wet_stage) and not bd_sealed(wet_stage) and not bd_codicil(wet_stage) and not bd_kept(wet_stage) once
-    says "At noon on the fourth day the Warden's clerk comes for the licence and goes away with twelve coin in an envelope and a receipt for three hundred and sixty-five. The licence is renewed, as the licences of the Wet Stage have been for as long as anyone has had the twelve coin." { Assert bd_kept(wet_stage). }
-  Rule bd_clerk_withdraws when day(clock) == 4 and hour(clock) >= 12 and not bd_secure() and not bd_revoked(wet_stage) once
-    says "At noon on the fourth day the Warden's clerk climbs the steps of the Wet Stage, reads out the Warden's pleasure to the empty pit in the voice of a man reading a bill of lading, and nails it over the door. By one o'clock every Moth in Maskers' Lane has heard it, and by two the Wet Stage is a salt-barge with a bucket in it." { Assert bd_revoked(wet_stage). }
-  Rule bd_ludd_petitions when bd_revoked(wet_stage) and not bd_restored(wet_stage) and bd_ludd_regard(party) >= 3 and day(clock) >= 5 and hour(clock) >= 12 once
-    says "Master Orlick, in his own face, in his own coat, walks to the Warden's house at noon with the Wet Stage's season under his arm and the Seventh Codicil open at its footnote. He is gone an hour. He comes back to the green room, hangs up the licence on its nail, and says, to the wall, 'He did not like it. I have explained it to him as one would to a child. It is the first time in twenty-two years I have been rude to a Warden, and I find it very bracing.'" { Assert bd_restored(wet_stage). }
   Action bd_pay_fee(actor: group, site: place) "Give her the licence-fee, twelve coin, for the Warden's clerk" {
     Speaker orme. Time 5 minutes.
     Requires able(actor) and company(actor) and at(actor, site) and at(orme, site) and knows(actor, bd_licence_known) and bd_open() and not bd_secure() and not bd_kept(wet_stage)
@@ -151,7 +117,6 @@ Module ombra "The Book of Faces" {
     Result "The print is Aenean law-hand, the letters tied to each other like a string of washing, and you read it down with a finger. 'In the Novena, when the city's hands are full, the pleasure of the Warden is stayed.' It says more than that, and it is a good deal more particular. A house may not be shut for a play it has not yet played, nor for one it has, until the Nine Days are out. And the last line: the Reader to be the judge of what is a play.".
     Otherwise "You read it until your eyes water and the words begin to move about on their own. It is law, and it is in a hand that was not meant to be read by anyone who was not already a lawyer.".
   }
-
   // ── Madame Orme: what she will say to whom ────────────────────────────────────────────────────────────────────────
   // By day she is the manager and speaks to the face: a Moth is a player, anything else is a customer, and a bare face
   // is not there. By night the half-mask comes off, and a bare knock at the green-room door is a visitor.
@@ -232,7 +197,6 @@ Module ombra "The Book of Faces" {
     Says "She puts the accounts down. 'Not a farce about a man in a hat. I will not play one man; I will play an Office, as the Codicil likes it. The Pound, the Key, the Serene. Never the man in the Pound.' She takes a prompt-book bound in black oilcloth from the shelf over the stove and holds it a moment before she gives it up. 'It was mine. The margins are Orlick's. Don't let him know I gave it you. And it goes past the Reader, whole, and it is on my boards by the seventh, or it is not on them.'".
     On discuss { Assert bd_commissioned(actor). Give bd_prompt_book to actor. }
   }
-
   // ── The Censor's Cue: Master Orlick ─────────────────────────────────────────────────────────────────────────────────
   // By day he is the Reader, masked as a Crow, and answers the face: a customer is a stranger he may put a joke to, a
   // Moth is a player with sides to learn, a Crow is a colleague. By night, in his shirt-sleeves, he plays to the empty
@@ -247,7 +211,6 @@ Module ombra "The Book of Faces" {
   Discovery bd_margins_known "Master Orlick writes his reason for every cut in the margin of the prompt-book, as the Codicil requires, and the reasons are jokes, and better than the jokes they cut." { Known by ludd. }
   Discovery bd_cuts_known "Master Orlick has kept every joke he has cut in twenty-two years, in the margins and in a chest: the whole repertory the Wet Stage was never let to play." { Known by ludd. }
   Discovery bd_ludd_scene "Master Orlick writes small plays in the margins and plays them, at night, unmasked, to the empty house, both parts. One is the Joke at the Door: a joke, cut that morning, comes to the Reader's door and asks what happens to it now." { Known by ludd. }
-
   Topic bd_ludd_cold with ludd "Speak to him" when not masked(actor) and publicHours() {
     Says "Orlick looks up, sees no mask, and looks down: a clerk who has found in a margin a word he does not recognise. The pencil does not stop. 'Reading,' he says, to the page, which is not an answer to anything you asked, and is, you understand, an answer to your face.".
   }
@@ -310,7 +273,6 @@ Module ombra "The Book of Faces" {
     Says "'I have not sealed it in eleven years without cutting it to a ribbon,' says Orlick. 'It is a rule I made myself, for the Warden's benefit. I find I should like to break it once, for mine.' He takes a lump of wax from his pocket, where he has carried it always, and presses the Reader's oval on the title page. 'There. The Weights and Measures of Master Dibble has been read, and found to be, on the whole, about weights.'".
     On discuss { Assert bd_sealed(wet_stage). }
   }
-
   // ── Orlick by night ─────────────────────────────────────────────────────────────────────────────────────────────────
   // From ten until one he is on the boards, unmasked and alone. A company in the prompt-corner before he comes can watch
   // through the slit and he will never know it, and the company that walks on to the boards finds him in his shirt-sleeves
@@ -369,10 +331,6 @@ Module ombra "The Book of Faces" {
     On success { Assert bd_ludd_exposed(actor). Assert knows(actor, bd_cuts_known). }
     Result "Madame Orme listens with the pearls in her fist. She laughs at the Joke, helplessly, and then at the chest, and then she has to stop, because she is not laughing at the thing you meant. 'Twenty-two years,' she says. 'Under my own boards.' She is thinking, you can see, like a manager: what could be done with it, who could be told, what a Reader is worth who has no one to be Reader to. 'Poor Orlick,' she says, and means it, and is already reaching for the bell.".
   }
-  // The morning after: the Moths have the Joke, the Warden has a clerk, and the Reader has a hat.
-  Rule bd_ludd_resigns when bd_ludd_exposed(party) and not bd_ludd_gone(party) and hour(clock) >= 8 and hour(clock) < 20 once
-    says "By the second bell the Moths are doing the Joke at the door in the wings, with a pail for the door. Master Orlick comes in under the proscenium, hears himself said by a boy of nineteen, goes quite still, and then, with great dignity, lays his red pencils on the prompt-corner shelf in a row, takes the Crow's domino off its nail and puts it in his pocket. 'The Warden will want a letter,' he says, and goes out by the stage door. Nobody laughs after that. It is the worst silence the Wet Stage has ever kept." { Assert bd_ludd_gone(party). }
-
   // ── The leak in the flies ─────────────────────────────────────────────────────────────────────────────────────────
   // The poet cannot write because the page will not stay dry; the manager will say yes to a dry stage sooner than to a
   // good argument. Mended by hand (mending) or paid for (four coin to a rigger who drinks at the Weights quay).
@@ -390,7 +348,6 @@ Module ombra "The Book of Faces" {
     On success { Decrease quantity(actor, gold) by 4. Assert bd_flies_mended_rel(stage_flies). Increase bd_orme_warm(actor) by 1. }
     Result "The rigger comes in two hours with a ladder and a bucket of tar, and does it in an hour with an air of having done it in every playhouse in the Delta. 'Leaks are cheap,' he says. 'It is the buckets people can't give up.' You pay him; he spits on the coin, which is, you gather, the quay's receipt. By morning Madame Orme has moved a bucket.".
   }
-
   // ── Pantaloon Tarrow ───────────────────────────────────────────────────────────────────────────────────────────────
   // The Wet Stage's clown: thirty-eight years the man who gets hit. He teaches the craft of a joke to a player and the
   // fall to a bard; he wants, once more, to hear the house forget itself. He keeps everything in his hat.
@@ -427,7 +384,6 @@ Module ombra "The Book of Faces" {
     Says "He takes off the hat, which is a Pantaloon's and has a lining like a magpie's nest, and tips it. 'He threw it in the bucket, a year ago, in forty pieces,' says Tarrow. 'In the middle of the night, with the water coming down. A clown is a man who is used to having things thrown at him. I fished them out.' He tips out a tangle of foolscap, damp and curling, covered in a fine hand. 'Don't give them back. Give him something to put them to.'".
     On discuss { Assert bd_scraps_got(actor). Give bd_scraps to actor. }
   }
-
   // ── Ambrose Finch ─────────────────────────────────────────────────────────────────────────────────────────────────
   // The elegy he wrote a year ago for the six hundred of the Cullet Reach, where his mother and his sister were, and
   // which the Reader struck (it named the Serene of that year, by implication, as the one who stood in the gallery and
@@ -510,7 +466,6 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, bd_candid_known). }
   }
   Discovery bd_candid_known "The Candid's tracts demand that every hand on every lock be told, and are pushed under the door of the Wet Stage's flies; the door of the Candid's own Reading-room is locked, for the safety of the truth." { Known by bd_finch. }
-
   // ── Tobiah Venable ──────────────────────────────────────────────────────────────────────────────────────────────────
   // The mimic who can do the Warden's walk, and has not done the Assessor's in twelve years. His father took the blame
   // for a line that was not his; whether he is told is the bard's.
@@ -559,7 +514,6 @@ Module ombra "The Book of Faces" {
     On success { Assert bd_echo_given(actor). Give bd_likeness to actor. }
     Result "'It is a thing I do and cannot teach,' says Venable, and teaches it, in an hour, with a lamp, a sheet and a pot of black. You do not mimic; you make the air stand up in a shape, and hold it there while somebody looks. 'That is the Warden's walk,' he says, at the end, as the sheet sways between you with nobody in it. 'It is also how you win an argument. I would use it sparingly. It is unkind.' He gives you the kit, which was his father's.".
   }
-
   // ── The Lampoon: what it is made of ───────────────────────────────────────────────────────────────────────────────
   // The bard composes from the city's small stories. Each tale the company has learned may be set down on a leaf of the
   // prompt-book (five leaves, no more) and brings a measure of laughter, of grief and of anger. What the Lampoon is
@@ -594,7 +548,6 @@ Module ombra "The Book of Faces" {
   Entity bd_f_farce: bd_shape "a farce".
   Entity bd_f_elegy: bd_shape "an elegy".
   Entity bd_f_ballad: bd_shape "a ballad".
-
   // What each tale is worth: laughter, grief, anger.
   Measure bd_funny(bd_tale). Measure bd_grief(bd_tale). Measure bd_anger(bd_tale).
   Initially Set bd_funny(bd_t_tax) to 2. Initially Set bd_anger(bd_t_tax) to 2.
@@ -616,36 +569,10 @@ Module ombra "The Book of Faces" {
   Initially Set bd_grief(bd_t_elegy_s) to 2. Initially Set bd_anger(bd_t_elegy_s) to 3.
   Initially Set bd_grief(bd_t_elegy_g) to 3. Initially Set bd_anger(bd_t_elegy_g) to 1.
   Initially Set bd_grief(bd_t_elegy_w) to 3.
-
   // The tales the company has learned, from the city's own facts and rounds and from the Stage's people.
   Relation bd_has(bd_tale). Relation bd_set(bd_tale). Relation bd_sharp(bd_tale). Relation bd_soft(bd_tale). Relation bd_leave(bd_tale).
-  Rule bd_has_tax when knows(party, lacke_taxed) and not bd_has(bd_t_tax) { Assert bd_has(bd_t_tax). }
-  Rule bd_has_unfaced when knows(party, lacke_unfaced) and not bd_has(bd_t_unfaced) { Assert bd_has(bd_t_unfaced). }
-  Rule bd_has_pound when roundDone(party, r_pound) and not bd_has(bd_t_pound) { Assert bd_has(bd_t_pound). }
-  Rule bd_has_ferry when roundDone(party, r_ferry) and not bd_has(bd_t_ferry) { Assert bd_has(bd_t_ferry). }
-  Rule bd_has_sluice when knows(party, sluice_known) and not bd_has(bd_t_sluice) { Assert bd_has(bd_t_sluice). }
-  Rule bd_has_girl when knows(party, marrick_was_treasurer) and not bd_has(bd_t_girl) { Assert bd_has(bd_t_girl). }
-  Rule bd_has_lovers when loversMet(party) and not bd_has(bd_t_lovers) { Assert bd_has(bd_t_lovers). }
-  Rule bd_has_dusting when roundDone(party, r_gaspar) and not bd_has(bd_t_dusting) { Assert bd_has(bd_t_dusting). }
-  Rule bd_has_stair when knows(party, private_stair_known) and not bd_has(bd_t_stair) { Assert bd_has(bd_t_stair). }
-  Rule bd_has_tally when knows(party, lie_tally) and not bd_has(bd_t_tally) { Assert bd_has(bd_t_tally). }
-  Rule bd_has_hollow when knows(party, urn_hollow) and not bd_has(bd_t_hollow) { Assert bd_has(bd_t_hollow). }
-  Rule bd_has_cuts when knows(party, bd_cuts_known) and not bd_has(bd_t_cuts) { Assert bd_has(bd_t_cuts). }
-  Rule bd_has_cutscene when knows(party, bd_ludd_scene) and not bd_has(bd_t_cutscene) { Assert bd_has(bd_t_cutscene). }
-  Rule bd_has_stock when knows(party, bd_stock_known) and not bd_has(bd_t_stock) { Assert bd_has(bd_t_stock). }
-  Rule bd_has_candid when knows(party, bd_candid_known) and not bd_has(bd_t_candid) { Assert bd_has(bd_t_candid). }
-  Rule bd_has_dark when knows(party, bd_dark_year) and not bd_has(bd_t_dark) { Assert bd_has(bd_t_dark). }
-  Rule bd_has_elegy_s when bd_elegy_serene(party) and not bd_has(bd_t_elegy_s) { Assert bd_has(bd_t_elegy_s). }
-  Rule bd_has_elegy_g when bd_elegy_girl(party) and not bd_has(bd_t_elegy_g) { Assert bd_has(bd_t_elegy_g). }
-  Rule bd_has_elegy_w when bd_elegy_water(party) and not bd_has(bd_t_elegy_w) { Assert bd_has(bd_t_elegy_w). }
-
   // Which targets a Lampoon can be aimed at: one must have something set down about it.
   Relation bd_apt(bd_mark).
-  Rule bd_apt_lacke when (bd_set(bd_t_tax) or bd_set(bd_t_unfaced)) and not bd_apt(bd_m_lacke) { Assert bd_apt(bd_m_lacke). }
-  Rule bd_apt_candid when bd_set(bd_t_candid) and not bd_apt(bd_m_candid) { Assert bd_apt(bd_m_candid). }
-  Rule bd_apt_contessa when (bd_set(bd_t_dusting) or bd_set(bd_t_stair)) and not bd_apt(bd_m_contessa) { Assert bd_apt(bd_m_contessa). }
-  Rule bd_apt_urn when (bd_set(bd_t_sluice) or bd_set(bd_t_hollow) or bd_set(bd_t_tally) or bd_set(bd_t_girl) or bd_set(bd_t_elegy_s) or bd_set(bd_t_elegy_g) or bd_set(bd_t_elegy_w)) and not bd_apt(bd_m_urn) { Assert bd_apt(bd_m_urn). }
-
   // The prompt-book itself: Madame Orme's black oilcloth one, or (if she is not asked) a blank quarto from Finch.
   Kind bd_book_kind "the Wet Stage's prompt-book" is gear worth 0 weighing 1 described "A prompt-book bound in black oilcloth gone green at the corners, with a blue tape. The pages are ruled in two columns; the left is for the play. The right is the margin, and the margin is full, in a very small hand, of other people's jokes.".
   Item bd_prompt_book "the prompt-book" is bd_book_kind at offstage.
@@ -657,7 +584,6 @@ Module ombra "The Book of Faces" {
     On discuss { Assert bd_book_given(actor). Give bd_prompt_book to actor. }
   }
   Relation bd_book_given(group).
-
   Action bd_set_down(actor: group, tale: bd_tale, site: place) "Set down {tale} in the prompt-book" {
     Time 20 minutes.
     Requires able(actor) and company(actor) and at(actor, site) and bd_desk(site) and carries(actor, bd_prompt_book) and bd_has(tale) and not bd_set(tale) and bd_leaves(actor) < 5.
@@ -682,7 +608,6 @@ Module ombra "The Book of Faces" {
   Observe bd_book_grief at stage_green_room when carries(party, bd_prompt_book) and bd_leaves(party) >= 2 and bd_sorrow(party) > bd_jest(party) and bd_sorrow(party) >= bd_ire(party) "The prompt-book, as it stands, is a quiet one. It wants a very still house, and a single lamp.".
   Observe bd_book_ire at stage_green_room when carries(party, bd_prompt_book) and bd_leaves(party) >= 2 and bd_ire(party) > bd_sorrow(party) and bd_ire(party) >= bd_jest(party) "The prompt-book, as it stands, is an angry one. It is going to want a tune.".
   Observe bd_book_full at stage_green_room when carries(party, bd_prompt_book) and bd_leaves(party) >= 5 "Every leaf is written. A sixth thing could go in only by putting a fifth out, and a play is a poor sort of thing that has not already left something out.".
-
   // The keepers of a tale: a thing used with leave is a thing lent; used without, a thing taken.
   Action bd_leave_peck(actor: group, site: place) "Ask him for leave to sing the year of the Sluice" {
     Speaker peck. Time 20 minutes.
@@ -698,7 +623,6 @@ Module ombra "The Book of Faces" {
     Result "'My boat,' says Rill Ketch, and looks along the gunwale she has been bailing for nine years. 'In a play.' She thinks it over like a woman pricing a fare. 'Put her in. She has been in worse company. But she is not to be funnier than she is, and she is not to sink. I will not have her drowned for a laugh.'".
     Otherwise "'No,' says Rill. 'She is not a story. She is a boat.' She puts her back to you and the bailing-can goes down, over and over, as a drum would.".
   }
-
   // ── What the Lampoon is for: target, form and cast ────────────────────────────────────────────────────────────────
   Relation bd_target(group, bd_mark) exclusive. Relation bd_form(group, bd_shape) exclusive. Relation bd_aimed(group). Relation bd_shaped(group).
   Action bd_aim(actor: group, mark: bd_mark, site: place) "Aim the Lampoon at {mark}" {
@@ -735,17 +659,12 @@ Module ombra "The Book of Faces" {
     Result "You write your own name against the principal part, in pencil, which is how players have always done it, so that it may be crossed out.".
   }
   Query bd_cast_any() means bd_cast_moths(party) or bd_cast_orme(party) or bd_cast_quist(party) or bd_cast_self(party).
-
   // ── The Reader's pencil, and rehearsal ────────────────────────────────────────────────────────────────────────────
   // A Lampoon goes past the Reader whole, or it is cut. A Reader who is the company's friend, or its fool, or in its
   // pocket, or gone, does not cut it; one who is none of these takes two off its craft; and one who is passed the sides
   // under another name does not know what he has passed.
   Relation bd_passed(group).
   Query bd_freed() means bd_ludd_trusts(party) or bd_written_in(party) or bd_ludd_leashed(party) or bd_ludd_gone(party) or bd_passed(party).
-  Rule bd_free_gain when bd_freed() once { Increase bd_craft(party) by 2. }
-  Rule bd_trust_gain when bd_ludd_trusts(party) once { Increase bd_craft(party) by 1. }
-  Rule bd_read_gain when bd_written_in(party) once { Increase bd_craft(party) by 2. }
-  Rule bd_gone_gain when bd_ludd_gone(party) once { Increase bd_craft(party) by 1. }
   Relation bd_reh_a(group). Relation bd_reh_b(group). Relation bd_reh_c(group).
   Action bd_reh_block(actor: group, site: place) "Block the Lampoon on the boards with Venable and the Moths" {
     Speaker bd_crake. Time 12.
@@ -772,7 +691,6 @@ Module ombra "The Book of Faces" {
     Result "You hand him the sides with the title page turned: THE WEIGHTS AND MEASURES OF MASTER DIBBLE, a second act. He reads it as he reads everything, with his mouth a little open. He cuts a comma. He cuts a second comma. He gives it back with the Reader's oval on it and a note in the margin: Rather better than the first. Do not let them improvise.".
     Otherwise "He reads the first leaf, and the second, and looks at you with great sadness. 'Master Dibble,' he says, 'has never in his life been a man who might be known by his hip.' He strikes it, whole, in three long red strokes. It will not be possible to unstrike it. It will have to be done from memory.".
   }
-
   // ── The Lampoon: ready, played, received ──────────────────────────────────────────────────────────────────────────
   // Ready when three leaves are written, aimed and cast, and rehearsed once. Played once on the Wet Stage on the last
   // three nights of the season (days six to eight, between the sixth bell and the eighth) if the house is open, or at
@@ -781,15 +699,11 @@ Module ombra "The Book of Faces" {
   Relation bd_lampoon_ready(group). Relation bd_played(group). Relation bd_reacted(group). Relation bd_flopped(group). Relation bd_venue_told(group).
   Relation bd_great_night(group). Relation bd_farce_great(group). Relation bd_drip_sings(group). Relation bd_flagged(group). Relation bd_morning_told(group).
   Measure bd_venue(group). Measure bd_mood(group). Measure bd_when(group).
-  Rule bd_ready when bd_leaves(party) >= 3 and bd_aimed(party) and bd_shaped(party) and bd_cast_any() and bd_rehearsed(party) >= 1 and not bd_lampoon_ready(party)
-    says "It is a play now. Not a good one yet, or a bad one, but a thing with a first scene and a last, in somebody's hand, with a cast who know their entrances and a Reader who has not yet been asked. It could be put on a stage tomorrow, or in the Hall of the Urn on the ninth night. Nothing is left to settle except how, and nothing has ever been settled until the lamps go down." {
-    Assert bd_lampoon_ready(party). Assert handReady(party, hand_lampoon). Assert arcBegun(party, hand_lampoon). }
   Query bd_stage_night() means day(clock) >= 6 and day(clock) <= 8 and hour(clock) >= 18 and hour(clock) < 20.
   Query bd_fair() means (bd_form(party, bd_f_farce) and bd_jest(party) + bd_craft(party) >= 14) or (bd_form(party, bd_f_elegy) and bd_sorrow(party) + bd_craft(party) >= 13)
     or (bd_form(party, bd_f_ballad) and bd_ire(party) + bd_sorrow(party) + bd_craft(party) >= 18).
   Query bd_great() means (bd_form(party, bd_f_farce) and bd_jest(party) + bd_craft(party) >= 20) or (bd_form(party, bd_f_elegy) and bd_sorrow(party) + bd_craft(party) >= 19)
     or (bd_form(party, bd_f_ballad) and bd_ire(party) + bd_sorrow(party) + bd_craft(party) >= 24).
-
   Action bd_play_stage "Go on: play the Lampoon to the house" at bd_stage {
     Time 6.
     Grave "It is played once on this stage. Whatever the house makes of it, it has made of it.".
@@ -827,93 +741,9 @@ Module ombra "The Book of Faces" {
     Otherwise "You step into the chalk line with the Hall at your back and the jar at your front, and the lantern is set down at your feet.".
   }
   Relation bd_nerve_good(group). Relation bd_nerve_bad(group). Relation bd_nerve_told(group).
-
-  Rule bd_venue_stage when bd_played(party) and bd_venue(party) == 1 and not bd_venue_told(party) and not bd_ludd_gone(party) and not bd_written_in(party)
-    says "The house is full to the sailcloth. In the Warden's box, in his master's chair with the carved key, sits the Reader in his Crow, a pencil in each hand and the third behind his ear. Below him, in the wings, Madame Orme is a grey shape with a prompt-book against her chest. The lamps go down, a lamp at a time, and the Cuff takes up its half-beat under the floor. And the Moths go on." { Assert bd_venue_told(party). }
-  Rule bd_venue_stage_read when bd_played(party) and bd_venue(party) == 1 and not bd_venue_told(party) and bd_written_in(party)
-    says "The house is full to the sailcloth. In the Warden's box, in his master's chair, sits the Reader in his Crow with the prompt-book shut on his knee and his lips moving. Below him, in the wings, Madame Orme is a grey shape with her fist at her throat. The lamps go down, a lamp at a time. The Moths go on, and somewhere in the second scene a man in the Warden's box begins to say a part under his breath, and stops, and is very still." { Assert bd_venue_told(party). }
-  Rule bd_venue_stage_gone when bd_played(party) and bd_venue(party) == 1 and not bd_venue_told(party) and bd_ludd_gone(party) and not bd_written_in(party)
-    says "The house is full to the sailcloth, and the Warden's box has in it a new man with a notebook and no pencil, who looks about him in the manner of someone who has been sent to read a thing he has not been taught to. Below him, in the wings, Madame Orme is a grey shape with a prompt-book against her chest. The lamps go down. The Moths go on." { Assert bd_venue_told(party). }
-  Rule bd_venue_hall when bd_played(party) and bd_venue(party) == 2 and not bd_venue_told(party)
-    says "It is the biggest house the Moths have ever played, and it is not a house at all: it is a city standing in its wet wool between nineteen chairs. They have cleared a space before the bronze jar. It is thirty feet, a chalk line, and no proscenium. The Moths go on in the light of a single lantern, and the Hall, which has come to see a Drawing, is made to wait." { Assert bd_venue_told(party). }
-
-  // How the player's own turn goes is told after the house has been, as a house is told by the one on the boards.
-  Rule bd_nerve_good_says when bd_venue_told(party) and bd_nerve_good(party) and not bd_nerve_told(party)
-    says "And you go on. The part is a coat that fits. You stop being afraid at about the second line, which is the only place anyone ever does." { Assert bd_nerve_told(party). }
-  Rule bd_nerve_bad_says when bd_venue_told(party) and bd_nerve_bad(party) and not bd_nerve_told(party)
-    says "And you go on, and for the first minute you are somebody else's idea of a player, and the house is kind about it. You find the part by the second scene. The first is gone." { Assert bd_nerve_told(party). }
-
-  // A Lampoon that is not good enough does not offend anybody. It is only a play.
-  Rule bd_flop_farce when bd_venue_told(party) and not bd_reacted(party) and bd_form(party, bd_f_farce) and not bd_fair()
-    says "The first laugh does not come. The Moths hold for it, as players do, with that faint nasal brightness, and it arrives at last from a Cockle in the third row, alone, and dies of loneliness. The second act goes by like a cart in a quiet street. It is not a disgrace. It is only a play. In the lobby, afterwards, nobody says anything, in a number of masks." { Assert bd_reacted(party). Assert bd_flopped(party). Set bd_mood(party) to 0. }
-  Rule bd_flop_elegy when bd_venue_told(party) and not bd_reacted(party) and bd_form(party, bd_f_elegy) and not bd_fair()
-    says "The elegy asks for silence and receives it, which is a different thing from being heard. The house sits through it as a house sits through a sermon on a subject it has already agreed with. Somebody coughs. Somebody laughs, at the wrong place, helplessly, and is hushed. It is not bad. It is only that nothing in it is yet true enough to hurt." { Assert bd_reacted(party). Assert bd_flopped(party). Set bd_mood(party) to 0. }
-  Rule bd_flop_ballad when bd_venue_told(party) and not bd_reacted(party) and bd_form(party, bd_f_ballad) and not bd_fair()
-    says "The ballad has too many verses and a tune nobody can sing. The Gulls try; the Magpies try; the house, sportingly, hums. By the ninth verse the Moths are singing to themselves, and the Cuff is singing under them in the piles, a little flat, and kinder." { Assert bd_reacted(party). Assert bd_flopped(party). Set bd_mood(party) to 0. }
-
-  // Twelve ways it can be received, by what it is aimed at and what it is. Fair or great.
-  Rule bd_lacke_farce when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_lacke) and bd_form(party, bd_f_farce)
-    says "The Moths give the Warden of Locks a key for every door and a door for none, and by the second act he is locked out of his own house by a cat. The tallymen's clerks in the Magpie dominoes know exactly what a Lock-tax is, and they are the first to go: the laughter starts there and goes through the room like a draught through a lit church. Nobody says a name. A great deal of the evening is spent not saying it, loudly." {
-    Assert bd_reacted(party). Assert bd_lacke_stung(party). Set bd_mood(party) to 1. Set handWay(hand_lampoon) to 1. }
-  Rule bd_lacke_elegy when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_lacke) and bd_form(party, bd_f_elegy)
-    says "It is an elegy for a man still living: for the Warden of Locks, who counted every key in Ombra and was never once asked to dinner. The Moths play it slowly, in the grey light of a single lamp, and the room does what rooms never do for a Warden: it listens. At the last line, about a man who locked up a city and could not remember, at the end, what he had been afraid of, someone in the dark says 'Ah,' as if a bone had been set." {
-    Assert bd_reacted(party). Assert bd_lacke_spent(party). Set bd_mood(party) to 2. Set handWay(hand_lampoon) to 2. }
-  Rule bd_lacke_ballad when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_lacke) and bd_form(party, bd_f_ballad)
-    says "A ballad of the Lock-tax, to a ferrymen's tune any child in the Drip can sing, in sixteen verses, each ending on the price of a door. By the fourth verse the Gulls at the end of the benches have it, and by the eighth the whole room is singing the price of a door in the Warden's own voice, which is a bad tune to be sung to a man, and a worse one to sing in a crowd. When they have done, nobody goes home." {
-    Assert bd_reacted(party). Assert bd_lacke_stung(party). Assert bd_room_angry(party). Set bd_mood(party) to 3. Set handWay(hand_lampoon) to 3. }
-  Rule bd_candid_farce when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_candid) and bd_form(party, bd_f_farce)
-    says "The Candid enters, in a mask of no mask, and announces that everything shall be known. The Moths pass her a locked door, which she informs, at some length, ought to be open; she explains this to the door. It goes on; it has the grace of something that is true. The Reading-room's regulars laugh hardest, and a little late, as people do who have just found the pamphlet in their own pocket." {
-    Assert bd_reacted(party). Assert bd_candid_weak(party). Set bd_mood(party) to 1. Set handWay(hand_lampoon) to 1. }
-  Rule bd_candid_elegy when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_candid) and bd_form(party, bd_f_elegy)
-    says "A lament for the Book of Faces, which is not here: played as a loss, in a bare light, by Moths with their half-masks off one after another, not saying who they are. It is not a satire. It is the Candid's own cause told to her as grief, and the room, which had come to jeer, remembers what it was to have a name. Somebody at the back begins to cry, and does not stop." {
-    Assert bd_reacted(party). Assert bd_candid_strong(party). Set bd_mood(party) to 2. Set handWay(hand_lampoon) to 2. }
-  Rule bd_candid_ballad when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_candid) and bd_form(party, bd_f_ballad)
-    says "A ballad of the Open Book, fifty verses, every one of them beginning 'Who wore the Key?' The Moths sing it as a march. It is the Candid's own song, given back with the tune put right, and the room, which was at best amused by her, has it by the third verse and is tramping on the benches by the sixth. It is a very good song. It is very much the song she would have wanted, and not at all the one she would have written." {
-    Assert bd_reacted(party). Assert bd_candid_strong(party). Assert bd_room_angry(party). Set bd_mood(party) to 3. Set handWay(hand_lampoon) to 3. }
-  Rule bd_contessa_farce when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_contessa) and bd_form(party, bd_f_farce)
-    says "A great house of nine hundred rooms and one servant, who is dusting. The Moths play the Fourteen Palaces as fourteen very old people sitting down to a dinner for forty, each politely waiting for the others to die. The Hill's retainers in the back rows laugh until they have to hold the benches, and then look about to see whether anyone saw." {
-    Assert bd_reacted(party). Assert bd_hill_stung(party). Set bd_mood(party) to 1. Set handWay(hand_lampoon) to 1. }
-  Rule bd_contessa_elegy when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_contessa) and bd_form(party, bd_f_elegy)
-    says "An old servant with a feather duster goes through an empty palace room by room, dusting for a family that has gone to live in the Drip and sew hems. He dusts a portrait, and a chair, and a place laid at table for forty. When it is over a number of the Hill's retainers, in the good Magpie dominoes they have brought for the occasion, sit very still and do not applaud. It is the greatest compliment the Stage has ever been paid." {
-    Assert bd_reacted(party). Assert bd_hill_moved(party). Set bd_mood(party) to 2. Set handWay(hand_lampoon) to 2. }
-  Rule bd_contessa_ballad when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_contessa) and bd_form(party, bd_f_ballad)
-    says "'The Song of the Fourteen' is a rousing thing, and an unkind one: a catalogue of palaces, each with its debt, its duel and its portrait, to the tune of a funeral march that speeds up. The Drip knows the tune. By the end the room is stamping, and the Hill's few retainers in the boxes are very upright, as men are who are listening to a hundred years go out through a door." {
-    Assert bd_reacted(party). Assert bd_hill_stung(party). Assert bd_room_angry(party). Set bd_mood(party) to 3. Set handWay(hand_lampoon) to 3. }
-  Rule bd_urn_farce when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_urn) and bd_form(party, bd_f_farce)
-    says "The Urn is played by Tarrow, if there is a Tarrow, or else by a Moth in a barrel with a slot. Every year a man puts a tessera into the slot. Every year somebody draws out a name. The joke is in the draw: the Pantaloon, with a face of enormous gravity, reaches into himself and brings out the name of whoever is in the best coat. It is the funniest thing the Wet Stage has done in twelve years. Several people in the room have stopped laughing, one at a time, and are looking at their neighbours." {
-    Assert bd_reacted(party). Assert bd_urn_laughed(party). Set bd_mood(party) to 1. Set handWay(hand_lampoon) to 1. }
-  Rule bd_urn_elegy when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_urn) and bd_form(party, bd_f_elegy)
-    says "An elegy for the Urn: a requiem in two voices for a jar that has been shaken in public every year for three hundred years and has given the city, every year, exactly the people it needed. The Moths play it without irony, which is the most dangerous way. The room hears, under the grief, something worse than grief: the sound of a thing being forgiven in advance." {
-    Assert bd_reacted(party). Assert bd_urn_mourned(party). Set bd_mood(party) to 2. Set handWay(hand_lampoon) to 2. }
-  Rule bd_urn_ballad when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_urn) and bd_form(party, bd_f_ballad)
-    says "A ballad of the Sluice, to the lamp-trimmers' tune. It is about water, and six hundred, and a man in a gallery who said nothing; and about a jar at the end with a slot in it, into which the singer drops, one at a time, the names of the dead. The room does not like it. The room has not been asked to like it. By the last verse it is on its feet, and very angry, and it is not entirely clear at whom." {
-    Assert bd_reacted(party). Assert bd_urn_angry(party). Assert bd_room_angry(party). Set bd_mood(party) to 3. Set handWay(hand_lampoon) to 3. }
   Relation bd_lacke_laughed(group). Relation bd_lacke_stung(group). Relation bd_lacke_spent(group). Relation bd_candid_weak(group). Relation bd_candid_strong(group).
   Relation bd_hill_stung(group). Relation bd_hill_moved(group). Relation bd_urn_laughed(group). Relation bd_urn_mourned(group). Relation bd_urn_angry(group). Relation bd_urn_told(group). Relation bd_room_angry(group).
-
-  // When the Urn is known to be empty and the Lampoon is aimed at it, somebody says so, in the middle, without any
-  // change of voice.
-  Rule bd_reveal when bd_reacted(party) and not bd_flopped(party) and bd_target(party, bd_m_urn) and bd_set(bd_t_hollow) and not bd_urn_told(party)
-    says "And somewhere in the second movement, without any change of voice, the Pantaloon says that the Urn is empty. It goes into the room like a stone into a well, and the room does not make a sound for the whole time it takes to land. Then, in the third row, a Cockle laughs once, very loud, as a person does who has been afraid for some time of exactly that, and the room goes on from there." { Assert bd_urn_told(party). }
-
-  // The great night: it does not stop when the lamps come up. And what it does to the man it was aimed at.
-  Rule bd_great_farce when bd_reacted(party) and not bd_flopped(party) and bd_form(party, bd_f_farce) and bd_great() and not bd_great_night(party)
-    says "It is the sort of night the Stage dreams of: the laugh that does not stop at the end of the line but goes on after it, going round the room by itself, as water finds its level. When the Moths take their call the pit is on its feet. A man in the Magpie dominoes has to be helped out. They will have the best of it by heart in the Row by morning." { Assert bd_great_night(party). Assert bd_farce_great(party). }
-  Rule bd_great_elegy when bd_reacted(party) and not bd_flopped(party) and bd_form(party, bd_f_elegy) and bd_great() and not bd_great_night(party)
-    says "At the end there is no applause, and it is not that kind of silence. Nobody moves. A Gull in the front row is holding the hand of a person she has not met. The lamps are brought up a lamp at a time, and in the whole house nobody wants to be the first to be seen." { Assert bd_great_night(party). }
-  Rule bd_great_ballad when bd_reacted(party) and not bd_flopped(party) and bd_form(party, bd_f_ballad) and bd_great() and not bd_great_night(party)
-    says "The Burden comes round for the fourth time and the whole house has it, from the Gulls at the back to the Magpies in the boxes, in a rough ragged chorus like the sea coming in. When the Moths stop, the house does not. They sing it out of the door and across the Mask bridge, and the sound of it goes on down Maskers' Lane for an hour, getting smaller, like a boat going out." { Assert bd_great_night(party). Assert bd_drip_sings(party). }
-  Rule bd_ballad_drip when bd_reacted(party) and not bd_flopped(party) and bd_form(party, bd_f_ballad) and not bd_drip_sings(party) { Assert bd_drip_sings(party). }
-  Rule bd_topple when bd_great_night(party) and bd_farce_great(party) and bd_target(party, bd_m_lacke) and not bd_lacke_laughed(party)
-    says "By morning the Row has it. In the Tally Coffee-house a man in a Magpie domino says the word 'cat', and four tallymen put their cups down." { Assert bd_lacke_laughed(party). }
-  Rule bd_mobbed when bd_great_night(party) and bd_form(party, bd_f_ballad) and bd_target(party, bd_m_lacke) once
-    says "In the small hours a crowd goes down the Row singing the price of a door, and stops outside the Warden's house. Nobody breaks anything. A great many people, in a great many wet coats, stand in the street and sing at a lit window until it goes out." { Increase heat(party) by 1. }
-  Rule bd_morning_after_song when bd_reacted(party) and not bd_flopped(party) and not bd_morning_told(party) and bd_mood(party) == 3 and watch(clock) >= bd_when(party) + 50 and hour(clock) >= 8 and hour(clock) < 20
-    says "By the morning the Lampoon is in the streets. Nobody has written it down, and everybody has it. In the Masked Hours, where nothing is said, a woman in a Cockle is humming the Burden under her breath at the baker's, and the baker, in his own Cockle, is humming it back." { Assert bd_morning_told(party). }
-  Rule bd_morning_after when bd_reacted(party) and not bd_flopped(party) and not bd_morning_told(party) and watch(clock) >= bd_when(party) + 50 and hour(clock) >= 8 and hour(clock) < 20
-    says "The Wet Stage has been talked about. Not in the Masked Hours, where nothing is, but in the voice a city uses for what it has said and cannot take back." { Assert bd_morning_told(party). }
   Observe bd_prompt_heard at bd_prompt when bd_ludd_heard(party) "The slit in the canvas, through which you watched a man play a joke to the dark, looks smaller by day, and a good deal more like a thing that was not meant to be looked through.".
-
   // ── What the Stage gives the company that played it ───────────────────────────────────────────────────────────────
   Kind bd_tongue_kind "the Moth's tongue" is gear worth 0 weighing 0 granting performance described "A thin silver tongue no longer than a finger-joint, pierced for a ribbon: the Moth's tongue, which every player of the Wet Stage is given the night she is first applauded, and which she wears behind the half-mask, against the teeth. It is said to put a word where the next one ought to be. It is certainly very cold.".
   Item bd_tongue "the Moth's tongue" is bd_tongue_kind at offstage.
@@ -934,21 +764,12 @@ Module ombra "The Book of Faces" {
     On success { Assert bd_lesson_taken(actor). }
     Result "She gives it you without a gesture, in the empty pit, standing at the back with her hands behind her: how to arrive in a room as if the room had been waiting; how to wait for the doubt; how to stop. 'You do not hold a house,' says Madame Orme. 'You let it hold you, and then you do not drop it.' It takes two hours. It is the best two hours of teaching you have had, and she does not once say that it is.".
   }
-
-  // A mask that did a mask's kind of good is remembered on the mask.
-  Rule bd_goodwill_moth when bd_reacted(party) and not bd_flopped(party) and wears(party, face_moth) once { Increase goodwill(face_moth) by 1. }
   // How the company comes to the Wet Stage at all: the Annex rents the players' mask, and Moll has seen who wears it.
   Discovery bd_stage_hint "The Wardrobe Annex rents the Moth, the players' half-mask, to anyone with three coin; the Wet Stage in Maskers' Lane takes whoever wears it for one of its own, for as long as the face lasts, and its manager is short of players." { Known by moll. }
-  Topic bd_moll_moth with moll "Ask which face a person wears to be taken for a player" when not knows(actor, bd_stage_hint) once {
-    Says "Moll considers the pegs. 'The Moth,' he says. 'Grey, with the wings. They rent it to the Wet Stage by the dozen when theirs are wet, which is always, and the Wet Stage's manager looks at any Moth who walks in and wonders whether it can say a line.' A pause. 'It generally cannot. But she looks. Maskers' Lane, past the Mask bridge, the barge with a roof like a bad tooth.'".
-    On discuss { Assert knows(actor, bd_stage_hint). }
-  }
-
   // The song the Drip sings, and who hums it.
   Observe bd_drip_ballad at bread_market when bd_drip_sings(party) and bd_form(party, bd_f_ballad) "From somewhere in the bread-market comes a man's voice, humming the tune of the Lampoon, and a baker's boy, correcting him, has the second verse. They are not a very good duet. It is, you suppose, what it is for.".
   Observe bd_drip_other at bread_market when bd_drip_sings(party) and not bd_form(party, bd_f_ballad) "In the bread-market somebody is telling the best of the Wet Stage's night to somebody who was not there, doing the voices; and the somebody who was not there is laughing, with the face of a person who will be able to say, afterwards, that he knew it.".
   Observe bd_moll_hums near moll when bd_drip_sings(party) "Ferris Moll, who does not look up, is humming something under his breath as he writes your coin in the book: three bars of it, and again. He does not seem to know he is doing it.".
-
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────
   Query bd_ludd_done() means bd_written_in(party) or bd_ludd_trusts(party) or bd_ludd_leashed(party) or bd_ludd_gone(party) or bd_codicil(wet_stage) or bd_passed(party) or bd_sealed(wet_stage).
   Milestone bd_ms_licence "The Wet Stage keeps its licence" worth 25 when bd_kept(wet_stage) or bd_restored(wet_stage).
@@ -959,108 +780,7 @@ Module ombra "The Book of Faces" {
   Milestone bd_ms_lampoon "The Lampoon is played" worth 75 when bd_reacted(party) and not bd_flopped(party).
   Milestone bd_ms_great "The house forgets itself" worth 50 when bd_great_night(party).
   Milestone bd_ms_drip "A song the Drip sings" worth 25 when bd_drip_sings(party).
-
-  // ── The Lampoon at the Drawing, when it has been played already ───────────────────────────────────────────────────
-  // A Lampoon that went well on the Wet Stage has been talked of; at the Drawing it is carried into the Hall by whoever
-  // heard it, and counts as played without the Moths going on again.
-  Rule bd_echo_farce when drawingNight() and at(party, urn_hall) and bd_reacted(party) and not bd_flopped(party) and bd_venue(party) == 1 and not handPlayed(party, hand_lampoon) and bd_form(party, bd_f_farce)
-    says "In the Hall of the Urn, among the nineteen chairs, somebody at the back says a word softly to somebody else, and by the time it has been passed to the front there is a laugh in it. The Wet Stage got here before the Moths." { Assert handPlayed(party, hand_lampoon). Set handWay(hand_lampoon) to 1. }
-  Rule bd_echo_elegy when drawingNight() and at(party, urn_hall) and bd_reacted(party) and not bd_flopped(party) and bd_venue(party) == 1 and not handPlayed(party, hand_lampoon) and bd_form(party, bd_f_elegy)
-    says "Somebody in the Hall is humming, very low, the burden of the elegy, and the Drip around her is going quiet in the way people do when they find that they are all holding the same hand." { Assert handPlayed(party, hand_lampoon). Set handWay(hand_lampoon) to 2. }
-  Rule bd_echo_ballad when drawingNight() and at(party, urn_hall) and bd_reacted(party) and not bd_flopped(party) and bd_venue(party) == 1 and not handPlayed(party, hand_lampoon) and bd_form(party, bd_f_ballad)
-    says "From the back of the Hall, from the Drip's benches, a voice begins the Burden; and by the second line it is the Hall's." { Assert handPlayed(party, hand_lampoon). Set handWay(hand_lampoon) to 3. }
-
   // ── Fates: what became of the Wet Stage and its people ────────────────────────────────────────────────────────────
   // Told in the last hour before the book closes. The Lampoon's own account comes last.
   Relation bd_fate_done(group). Relation bd_fate_stage(place). Relation bd_fate_lampoon(group).
-  Rule bd_fate_orme_played when newsHour() and bd_cast_orme(party) and bd_reacted(party) and not bd_flopped(party) and not bd_fate_done(orme) once
-    says "Of Madame Orme: She played the principal part of the Lampoon in a half-mask and without the pearls, and nobody in the third row said a name that night, or any night. In the spring the choker came back from the pawnshop at the Weights quay, a pearl at a time, in the order they had gone. She wears it with every fourth pearl paste, to remember which." { Assert bd_fate_done(orme). }
-  Rule bd_fate_orme_crake when newsHour() and bd_crake_knows(party) and not bd_fate_done(orme) once
-    says "Of Madame Orme: Tobiah Venable told her, on the morning after, that he had always known whose line it was; she sat down on a hamper and did not speak. A week later, in the empty pit, they did the Pump together, the Assessor's year inside the Pump's three minutes. The Moths who watched say that nobody has ever been so exactly said, or so forgiven." { Assert bd_fate_done(orme). }
-  Rule bd_fate_orme_dark when newsHour() and bd_revoked(wet_stage) and not bd_restored(wet_stage) and not bd_fate_done(orme) once
-    says "Of Madame Orme: The Wet Stage was dark for the rest of the Novena, and she sat in the green room with the accounts and the pearls and played the Pump to the bucket. On the tenth morning, whoever the Warden then was, his clerk came for the licence. She asked him to wait, and finished the figures." { Assert bd_fate_done(orme). }
-  Rule bd_fate_orme_flop when newsHour() and bd_played(party) and bd_flopped(party) and not bd_fate_done(orme) once
-    says "Of Madame Orme: She kept your prompt-book on the shelf over the stove, with the blue tape on it, next to her own. 'A play,' she says, to anyone who asks. 'It is a play that has not been played properly yet. There is a great deal to be said for being a play that has not been played.'" { Assert bd_fate_done(orme). }
-  Rule bd_fate_orme_watched when newsHour() and bd_reacted(party) and not bd_flopped(party) and not bd_fate_done(orme) once
-    says "Of Madame Orme: She watched the Lampoon from the wings with the prompt-book against her chest, and did not once look at the stage; she watched the house. 'There,' she said, at the end, in the dark. 'That is what it was like.' She has not said what it was like. Master Dibble has come off the board, and the Pump is on it for the spring." { Assert bd_fate_done(orme). }
-  Rule bd_fate_orme_default when newsHour() and not bd_fate_done(orme) once
-    says "Of Madame Orme: The Wet Stage played Master Dibble to the end of its season, to a house that clapped, and she kept the pearl choker on and the accounts in the heap. On wet nights she is said to be heard in the empty pit giving the Pump, both parts, to the drip." { Assert bd_fate_done(orme). }
-
-  Rule bd_fate_ludd_read when newsHour() and bd_written_in(party) and not bd_fate_done(ludd) once
-    says "Of Master Orlick: He sat in the Warden's box on the last night with the prompt-book shut on his knee, and when the Joke came on he said the Reader's lines under his breath along with the Moth, a half-beat late, like the house. His report to the Warden was one line: A revival of Master Dibble. Passed. He plays one cut joke a night now, from the chest, before the farce, and calls it the Reader's Cue." { Assert bd_fate_done(ludd). }
-  Rule bd_fate_ludd_friend when newsHour() and bd_ludd_trusts(party) and not bd_fate_done(ludd) once
-    says "Of Master Orlick: He sealed the season and went on sealing it, and cut rather less than he had. The chest is under the prompt-corner shelf still, and somebody has been adding to it in a hand that is not his: one slip a night, folded once." { Assert bd_fate_done(ludd). }
-  Rule bd_fate_ludd_leash when newsHour() and bd_ludd_leashed(party) and not bd_fate_done(ludd) once
-    says "Of Master Orlick: He passed what he was given and did not look up, and gave notice on the tenth morning, in a very neat letter. He sits in the pit of the Wet Stage on the nights it plays, in the third row, in the Crow, alone, with a pencil in his hand, striking nothing." { Assert bd_fate_done(ludd). }
-  Rule bd_fate_ludd_gone when newsHour() and bd_ludd_gone(party) and not bd_fate_done(ludd) once
-    says "Of Master Orlick: He was dismissed by the Warden's clerk on the morning after the Moths found his plays. They have the Joke at the door by heart, and nobody says it where he can hear. He walks the aisles of the Wet Stage at night, unmasked, and the Moths leave the stage door on the latch." { Assert bd_fate_done(ludd). }
-  Rule bd_fate_ludd_sour when newsHour() and (bd_codicil(wet_stage) or bd_ludd_sour(party)) and not bd_fate_done(ludd) once
-    says "Of Master Orlick: He is the Reader still. His note is in the margin of the licence in his own hand, signed, and it is the thing of his life he is proudest of and does not forgive you for. He cuts, now, with a certain exactness; and the reasons, in the margins, are shorter." { Assert bd_fate_done(ludd). }
-  Rule bd_fate_ludd_default when newsHour() and not bd_fate_done(ludd) once
-    says "Of Master Orlick: He reads the plays of the Wet Stage for the Warden, and cuts them, and keeps what he cuts. The chest is under the prompt-corner shelf, and by now it is a good deal larger than the repertory." { Assert bd_fate_done(ludd). }
-
-  Rule bd_fate_quist_cast when newsHour() and bd_cast_quist(party) and bd_reacted(party) and not bd_flopped(party) and not bd_fate_done(bd_quist) once
-    says "Of Pantaloon Tarrow: He played the Pantaloon in the Lampoon, and took his three blows of the slapstick, and fell down his two stairs for the forty-thousand-and-first time; and the house forgot itself. He got up. He says it is the last time. He says it every night." { Assert bd_fate_done(bd_quist). }
-  Rule bd_fate_quist_happy when newsHour() and bd_quist_happy(party) and not bd_fate_done(bd_quist) once
-    says "Of Pantaloon Tarrow: He did the Walnut, once, for a house of one, in the dark, and it is the best house he has ever had. He tells it to the Moths with the voices. They have learned to say that they remember it." { Assert bd_fate_done(bd_quist). }
-  Rule bd_fate_quist_default when newsHour() and not bd_fate_done(bd_quist) once
-    says "Of Pantaloon Tarrow: He falls down his two stairs, and the house claps. He has stopped looking up to see who saw." { Assert bd_fate_done(bd_quist). }
-
-  Rule bd_fate_finch_serene when newsHour() and bd_elegy_serene(party) and not bd_fate_done(bd_finch) once
-    says "Of Ambrose Finch: He finished the elegy of Cullet Reach, and it ends on a man in a gallery who said nothing. It is the best poem in the Delta and it has a living man in it. It was cried in the Drip in a week, and in a month an old man in the Hospice was seen to put his hands over his ears." { Assert bd_fate_done(bd_finch). }
-  Rule bd_fate_finch_girl when newsHour() and bd_elegy_girl(party) and not bd_fate_done(bd_finch) once
-    says "Of Ambrose Finch: He finished the elegy of Cullet Reach, and it ends on a girl of nineteen with a key she could not carry. It was read at the Reach on the thirty-first year, in the rain, to the families of the low islands. Many wept. None, so far as is known, was angry. One old woman said a name, and was told to hush, and did." { Assert bd_fate_done(bd_finch). }
-  Rule bd_fate_finch_water when newsHour() and bd_elegy_water(party) and not bd_fate_done(bd_finch) once
-    says "Of Ambrose Finch: He finished the elegy of Cullet Reach, and it ends on the water and blames nobody. It makes people cry in the right place and go home. He is not sure whether it was a kindness, and sits with that in the flies, with a dry foolscap and a new pen." { Assert bd_fate_done(bd_finch). }
-  Rule bd_fate_finch_alone when newsHour() and bd_finch_alone(party) and not bd_fate_done(bd_finch) once
-    says "Of Ambrose Finch: He wrote, in the end, because somebody pinned a stanza over his table and went away, and he does not know who; he has asked Tarrow, who says it was the drip. He writes every day now, and tears up about half of it, which he says is the proper proportion." { Assert bd_fate_done(bd_finch). }
-  Rule bd_fate_finch_moved when newsHour() and bd_finch_moved(party) and not bd_fate_done(bd_finch) once
-    says "Of Ambrose Finch: He writes every day now, and tears up about half of it, which he says is the proper proportion." { Assert bd_fate_done(bd_finch). }
-  Rule bd_fate_finch_default when newsHour() and not bd_fate_done(bd_finch) once
-    says "Of Ambrose Finch: He is in residence, by the bequest of the late Abelard Tenn, and is seen to be. The foolscap is white. It has been looked at for another season." { Assert bd_fate_done(bd_finch). }
-
-  Rule bd_fate_stage_dark when newsHour() and bd_revoked(wet_stage) and not bd_restored(wet_stage) and not bd_fate_stage(wet_stage) once
-    says "Of the Wet Stage: It was a salt-barge with a bucket in it from the fourth day, and the Moths sang for coin in the Drip, in half-masks, on the landings. When the book closed, nobody knew what would become of the house. The nail in the door has the Warden's notice on it still, and, under it, in chalk, somebody has written: INTERVAL." { Assert bd_fate_stage(wet_stage). }
-  Rule bd_fate_stage_shut when newsHour() and bd_played(party) and bd_venue(party) == 1 and bd_target(party, bd_m_lacke) and not bd_written_in(party) and not bd_ludd_trusts(party) and not bd_fate_stage(wet_stage) once
-    says "Of the Wet Stage: The Warden of Locks, as the Lampoon had him, signed the closing of the house on the morning after, in the hand he had left; it was the last paper he signed with the Key on. The Moths are in the Drip for the winter, singing it for coin. The house is a hull with a bucket in it. It is very much talked of." { Assert bd_fate_stage(wet_stage). }
-  Rule bd_fate_stage_played when newsHour() and bd_reacted(party) and not bd_flopped(party) and not bd_fate_stage(wet_stage) once
-    says "Of the Wet Stage: It is the busiest house in the Delta. The benches are full of people who have heard of it, and the Moths have found that a play, once it has been talked about, can be played every night and not run out. Madame Orme has bought a tarpaulin for the flies, and would like it known that she did not need to." { Assert bd_fate_stage(wet_stage). }
-  Rule bd_fate_stage_default when newsHour() and not bd_fate_stage(wet_stage) once
-    says "Of the Wet Stage: It plays Master Dibble to a house that claps. The licence is renewed each quarter on the day, and nobody can remember whether anything was ever to be said in it." { Assert bd_fate_stage(wet_stage). }
-
-  // A keeper's tale used with leave is lent; used without, it is taken (the leave asked of Peck and of Rill).
-  Rule bd_fate_sluice_lent when newsHour() and bd_played(party) and bd_set(bd_t_sluice) and bd_leave(bd_t_sluice) once
-    says "Of the year of the Sluice: Absalom Peck heard it from the back of the house. He was a verse in it, as he had asked, and the water had a name. He went out before the last of it, with his cup." { }
-  Rule bd_fate_sluice_taken when newsHour() and bd_played(party) and bd_set(bd_t_sluice) and not bd_leave(bd_t_sluice) once
-    says "Of the year of the Sluice: nobody asked Absalom Peck for it. He heard it a week later from the Row, sung at a wedding. He put his cup down and did not take it up again that night." { }
-  Rule bd_fate_ferry_lent when newsHour() and bd_played(party) and bd_set(bd_t_ferry) and bd_leave(bd_t_ferry) once
-    says "Of Rill's boat: the Patience went into the Lampoon by her leave. She did not sink, and she was not funnier than she is. Rill came to see it once, in her gull-domino, and bailed through the second act from habit." { }
-  Rule bd_fate_ferry_taken when newsHour() and bd_played(party) and bd_set(bd_t_ferry) and not bd_leave(bd_t_ferry) once
-    says "Of Rill's boat: the Patience went into the Lampoon without her leave. Rill heard the house laugh at it from the landing. She has not carried a player since, at any fare." { }
-  Rule bd_fate_lampoon_lie when newsHour() and bd_lies(party) >= 1 and bd_lacke_laughed(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: The Warden of Locks was unseated by a joke that was not true. He was guilty of everything else; but it was not for that they laughed." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_urn when newsHour() and bd_urn_told(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: The city knows that the Urn is empty because a clown said so, in the middle of a farce, and cannot make up its mind whether to believe a clown." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_lie_other when newsHour() and bd_lies(party) >= 1 and bd_reacted(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: In the Row they quote the line you made up as if it were history. It is on a ballad-sheet now, with a name in it; it will be there when the facts are not." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_stung when newsHour() and bd_lacke_stung(party) and not bd_lacke_laughed(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: The Warden of Locks heard it, or was told, and laughed it off in the Tally Coffee-house where it could be seen to be laughed. He has been seen, since, to try each of his doors twice." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_urn_funny when newsHour() and bd_urn_laughed(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: They laughed at the Urn. It is a harder thing to do again with a straight face, in the Masked Hours, on the Chapel steps; the Chaplain has remarked on it, mildly, to the damp." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_urn_angry when newsHour() and bd_urn_angry(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: The ballad of the Sluice is sung in the Drip now, at weddings, which is not what it was for; the last verse is said to be the one that makes the old men leave the table." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_candid when newsHour() and bd_candid_weak(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: It was a farce of the Candid, and it was true, and it was funny, and a good many people who had been going to the Reading-room stopped. She was right about nearly everything. It is a thing to have made funnier than her." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_hill when newsHour() and bd_hill_stung(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: The Hill has not forgiven it. The shutters on the Terrace stay down; a Second in a good Magpie domino was heard, in the Row, to ask whether it were true that servants dusted, and was answered by a laugh, and went home early." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_angry when newsHour() and bd_room_angry(party) and bd_reacted(party) and not bd_flopped(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: It was a song, and the room that sang it did not go home. For a week there was a crowd in one square or another, singing a verse at a lit window; and the Watch, which was told to stop it, asked what, precisely, the offence was, and was told it was the tune." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_kind when newsHour() and bd_reacted(party) and not bd_flopped(party) and (bd_lacke_spent(party) or bd_hill_moved(party) or bd_urn_mourned(party) or bd_candid_strong(party)) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: It was a kind thing, and it was well done, and it is remembered as one: as the night the Wet Stage did not hurt anybody. Nobody has yet worked out what, if anything, it cost the people it spared." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_played when newsHour() and bd_reacted(party) and not bd_flopped(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: It was played, and the house took it, and the tune or the line of it is in the city now, with the weather and the price of eels." { Assert bd_fate_lampoon(party). }
-  Rule bd_fate_lampoon_unplayed when newsHour() and bd_lampoon_ready(party) and not bd_played(party) and not bd_fate_lampoon(party) once
-    says "Of the Lampoon: It lies in a prompt-book on a shelf over a stove, ready, with a blue tape on it. It was never played. There is a good deal to be said for a joke that has not been told; and nothing, Tarrow says, that it can be said for." { Assert bd_fate_lampoon(party). }
-
-  // @@END
 }

@@ -1,0 +1,107 @@
+---
+id: ombra
+title: The Book of Faces
+---
+PERSON heron: the old white heron, at reed_path
+Role "an old white heron, caught in an eel-line" when state(heron, hr_hurt).
+Role "an old white heron, free of the line and unsteady" when state(heron, hr_freed) or state(heron, hr_tended).
+Role "the old white heron of the pool" when state(heron, hr_standing). Species hr_heron_kind. Level 1.
+Peaceable. Pronouns she.
+State hr_hurt "An old white heron stands in the sedge at the path's side with one leg drawn up in a tangle of black eel-line that has cut into the knee. She has stood in this one place for eleven days, and she has the look of a bird that is waiting to be told that she may stop.".
+State hr_freed "The old heron stands on two legs in the sedge for the first time in eleven days, and does not trust them.".
+State hr_tended "The old heron stands in the sedge, steadier, and turns her head to watch you with one round yellow eye.".
+State hr_standing "The old heron stands in the middle of the pool, to the knee, on both legs, with her head on her shoulder, a white hinge in the mist. The reeds all round are quite still.".
+Change hr_free "Cut the eel-line from the heron's leg, an inch at a time" from hr_hurt to hr_freed needing woodcraft or mending.
+Change hr_feed "Offer the heron a share of your ration, on the flat of your hand" from hr_freed to hr_tended consuming rations.
+*The old heron turns her head and looks at you out of one yellow eye, and goes on standing. She has been the one that stood at the Ninth Bell for twenty-two years. She does not appear to hold it against you that you are not what she is waiting for.*
+AGAIN:
+*The old heron watches you, and does not move.*
+---
+PERSON hr_young: the young herons, at reed_path
+Role "three young herons in the north reeds". Species hr_heron_kind. Level 1. Numbers 3. Peaceable.
+Pronouns they.
+*Three grey young herons stand in the reeds at the edge of sight, in the way of the young, all looking in different directions, like a committee.*
+---
+// ── The Writ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// The stone says *a* heron. The Exchange's copy, which is the one that was made for its Surveyor, and Mistress Withy's
+// own memory, which is the one she has said aloud every dusk for thirty years, say *the*. It makes no difference to
+// either of them until somebody reads the stone.
+THING hr_stone: the Writ-stone, at heron_pool
+HR-CUT. The Writ is cut down the side of the post in four lines of old Ombran, the lichen grown into the letters.
+---
+// ── Mistress Withy ─────────────────────────────────────────────────────────────────────────────────────────────────
+// The warden has kept the Heronry for thirty years, as her husband did, the ratcatcher, who is dead. She has fed the
+// old heron since it was a young one with a wing like a hinge. Eleven days ago it was caught, and has not let her
+// near; six days ago the Flood put six hundred people on her mud; and she will do what a Bare tells her to, because a
+// Bare is nobody, and so cannot be blamed. It is the only thing she wants of you.
+PERSON withy: Mistress Withy, at heronry_edge
+Role "the Heronry's warden". Ancestry human. Peaceable. Pronouns she. Manner grim.
+*A woman of sixty in a man's oilskin and a hat of plaited reed is standing at the edge of the mud with a bucket of fish-heads, looking at the reeds as other people look at the sky. She has no mask on, and does not seem to have thought of it. She looks at your face, whichever it is, for a good deal longer than the Concord allows. 'You'll be wanting the herons,' she says. 'Everyone does, once.'*
+AGAIN:
+MISTRESS WITHY (to the reeds, in the tone of a woman who is not complaining). Still here.
+---
+// ── Mr Halloran ───────────────────────────────────────────────────────────────────────────────────────────────────
+// The Exchange's surveyor, a Weights clerk by trade, who goes about by day in the Heron's cowl, as his Hall does. He
+// is an honest man who has been told to measure a reed-bed, and measures it. He is at the Exchange till the eighth
+// morning, then in the Heronry to the Ninth Bell, when the first Weight is sunk, or is not.
+PERSON halloran: Mr Halloran, at exchange_floor
+Role "the Exchange's surveyor, in the Heron's cowl, at his desk" when at(halloran, exchange_floor).
+Role "the Exchange's surveyor, in the Heron's cowl, with his chain-measure" when not at(halloran, exchange_floor).
+Ancestry human. Peaceable. Pronouns he. Manner acerbic.
+*A narrow man with a chain-measure over one shoulder and ink on the inside of his cowl, who stands exactly where a surveyor stands, which is where the view is, and not where it is dry. He has a plumb-bob in his hand and is turning it, slowly, on its string, as other men turn a coin.*
+MR (he says) (to a point beside your face). Halloran. Surveyor. If it's about the tallow, I'll tell you what I tell everyone: it's a measured site, and measurement is the only kind of kindness I have.
+AGAIN:
+MR HALLORAN (again, in case it had gone). Halloran.
+---
+PERSON hr_hawk: the falcon on the loft roof, at loft_roof
+Role "a peregrine falcon on the chimney, grey as the slates" when at(hr_hawk, loft_roof).
+Role "a peregrine falcon, far from her chimney" when not at(hr_hawk, loft_roof). Species hr_falcon_kind.
+Level 1. Peaceable. Pronouns she.
+*The falcon looks at you without turning her head, the way a landlady looks at a lodger who has not been paying attention. She is not afraid of you. It has not occurred to her.*
+---
+THING hr_nest: the falcon's plucking-slate, at loft_roof
+HR-HELD. The falcon's plucking-slate stands above the gutter by the chimney, white with her mutes.
+HR-GONE. The plucking-slate by the chimney is washed clean by the rain, and nothing has come to it since.
+---
+PERSON garrity: Old Gorrell, at loft_floor
+Role "the pigeon-master of the Wet Post". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*An old man in a sheepskin sits in the middle of the loft on an upturned bucket with a white bird on his head, in the attitude of someone who has been sitting for a long time and has decided to go on. 'Left ear's no good,' he says, to a point some distance to your right. 'Right one's busy.' He lifts the bird off his head and holds it up in front of him, and looks at it, and puts it back. 'Eleven days,' says Gorrell. 'It's the damp.'*
+AGAIN:
+OLD GORRELL (to the pigeons). Left ear's no good.
+---
+// ── What became of them ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT hr_fate_heron_held once when newsHour() and hr_reeds_kept(party) and state(heron, hr_standing)
+*Of the old heron of the Heronry: she stood at the Ninth Bell, and has stood at every Ninth Bell since, in the pool, to the knee, on one leg, as she did for twenty-two years but eleven. Mistress Withy rings the bell for her at dusk. A seven-hundred-year-old Writ has been read, for the first time in seven centuries, by a Surveyor of the Exchange, and found to say what it says; and the Exchange's tallow is, in the way of such things, going to the Weighhouse Yard.*
+---
+EVENT hr_fate_reeds_wording once when newsHour() and hr_writ_held(party) and not state(heron, hr_standing)
+*Of the reeds of the Heronry: a young heron stood in the pool at the Ninth Bell, and was, in law, a heron; and the Exchange's Surveyor, who has a copy of the Writ with one letter corrected in his own hand, has been seen to smile at it. The reeds stand. The old bird, if she lives, lives in the sedge, and is fed by a warden who has begun to be hopeful.*
+---
+EVENT hr_fate_reeds_bargain once when newsHour() and hr_bargain_struck(party) and not hr_garden_deal(party)
+*Of the Weighhouse Yard on the Row: it is dry. It has been dry since a pump that no one remembered began to run under the Drip, and the Exchange has laid down tallow-vats in it, in four neat rows, where for sixty years there was a pond with a heron-coloured sky in it. The Hall of Weights has not said a word. The reeds are the Heronry's still; and Mr Halloran, in the Row, is said to be teaching a class on drainage, at which he speaks with great feeling of mud.*
+---
+EVENT hr_fate_reeds_sunk once when newsHour() and hr_reeds_sunk(party) and not hr_garden_deal(party)
+*Of the Heronry: the first Weight went in at the Ninth Bell on the eighth day, and the second and third on the ninth; by the spring there will be a drained yard with a tallow-exchange on it and a very good view of the lagoon. The herons have gone north to the other reeds. Mistress Withy has not gone anywhere. She sits on her bucket at the edge of what is left, with the bell, and rings it at dusk, and some days a bird comes.*
+---
+EVENT hr_fate_garden once when newsHour() and hr_garden_deal(party)
+*Of the Heronry and the Drip: it is two places now. In the west, on dry ground, under a roof the Exchange has put its name to and the Drip its feet, six hundred people have a street, which has been given, in a wet joke, the name of Weight Lane. In the east, under a new bell, the reeds stand round a pond with a stone in it; and a heron, old or young, comes in at dusk, and stands, and is looked at, over a low wall, by a good many children who have not before had anything to look at that was theirs.*
+---
+EVENT hr_fate_reed once when newsHour() and hr_engaged(party)
+*Of Mistress Withy: she has asked a stranger to decide, once, in her life, and has not forgiven herself for needing to, or the stranger for being right, or wrong; she keeps a journal, and the page for the eighth day has been written and torn out and written again. She feeds what herons are left. She is the only warden in Ombra who has told the Exchange's surveyor to his face that a bird is a person, and has been, in her own estimation, entirely ignored.*
+---
+EVENT hr_fate_garrity_birds once when newsHour() and hr_birds_fly(party)
+*Of Old Gorrell: his birds are flying. The Post has its three hundred letters, a little late, and has learned manners. He sits on his bucket in the loft with a white tumbler on his head, and tells whoever will listen about a falcon that he never once heard.*
+---
+EVENT hr_fate_garrity_still once when newsHour() and not hr_birds_fly(party)
+*Of Old Gorrell: his pigeons did not fly for the whole of the Novena, and the Post's three hundred letters went by boy, and arrived, in the main, wet. He sits on his bucket with a white tumbler on his head and tells it that it is the damp. It is a good bird, and agrees with him.*
+---
+EVENT hr_fate_timed once when newsHour() and hr_flight_timed(party)
+*Of the falcon of the Post: she keeps her chimney, and the Post flies at noon and at dusk, by the clock of her appetite; Old Gorrell says it is the first schedule of his life that has not been the Postmaster's, and that it is a good one. Letters go by the falcon's leave. She is not asked.*
+---
+EVENT hr_fate_hold once when newsHour() and hr_hold_told(party) and hr_reeds_kept(party)
+*Of the Drip's six hundred, who camped at the Heronry's edge: they went back to the low streets when the water dropped, to what the Flood had left, and Mistress Withy gave them a bucket of fish-heads, and the reeds stayed as they were. Neither side has forgiven the other, and both have, in the way of the Drip, begun to be fond.*
+---
+EVENT hr_fate_falcon once when newsHour() and hr_hawk_driven(party)
+*Of the falcon of the Post: she took the Heronry's reeds as her own, on the third dawn, and has been seen to stoop at gulls over the lagoon with an expression of the greatest content. She does not know that there was ever a roof.*
+---
+EVENT hr_fate_falcon_sold once when newsHour() and hr_hawk_sold(party)
+*Of the falcon of the Post: she sits on a perch in a house in the Row, in a hood, with a bell on her, and eats off a glove. She has not tried to fly in some days. The Exchange's falconer says she is a fine one, and that she is settling.*

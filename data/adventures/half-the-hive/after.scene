@@ -1,0 +1,139 @@
+---
+cast: kestrel (Kestrel Dunn), linnet (Linnet Amory), pim (Pim Garnock), eben (Eben Candlish), agnes (Agnes Mellor), huw (Huw Penry)
+id: hume
+title: Half the Hive
+---
+// Kestrel, wherever the Leaving is.
+SCENE kestrel-after-far with kestrel
+> [id kestrel_after_far] [once] [when left(far_brow) and kestrelTurned(kestrel)] Ask Kestrel how the Leaving does under the Far Brow
+*Kestrel is sitting with her back to the rock and her boots off, which you have never seen.*
+KESTREL. Forty years I danced for this. Forty years they went somewhere nearer.
+*She looks along the ledge at the shelters, the smoke, the children, Hannet on her fleece. Her face does not know what to do.*
+HANNET. I was right about the place. I wasn't right about the rest. I'd have left them. A Drone showed me a road.
+> [id kestrel_after_far_hard] [once] [when left(far_brow) and not kestrelTurned(kestrel)] Ask Kestrel how the Leaving does under the Far Brow
+*Kestrel is counting shelters, and then counting them again.*
+KESTREL (without looking up). It's the best place in the Wold. I always said.
+*She gets to the end of the row.*
+KESTREL. Hannet's not here. The Mellors aren't. Old Penry's mother isn't. Half the grey heads in the Brow stood on the Apron and watched us go, because they knew they couldn't walk it, and I knew, and I danced for it anyway.
+*She starts counting again.*
+KESTREL (she says). I was right. I was right.
+> [id kestrel_after_dell] [once] [when left(chalk_dell)] Ask Kestrel how the Leaving does in the Dell
+KESTREL. Dry. Warm. South.
+*She is cutting a stake with her short hand.*
+KESTREL. Not mine. Not the Far Brow. But the comb's coming on, and nobody's sick, and the walls give back the heat all night.
+*She glances at the back of the Dell, where the brocks are or were.*
+KESTREL. Ask me in a year.
+> [id kestrel_after_lark] [once] [when left(larkhill) and corveGives(corve)] Ask Kestrel how the Leaving does at Larkhill
+*Kestrel looks up at the humming tower.*
+KESTREL (as if it hurt her). It's a good tower. And it's nobody's. He gave it.
+*She scowls at the farmhouse.*
+KESTREL. I've had to say thank you to a lowland squire. Twice. He went red both times.
+> [id kestrel_after_owned] [once] [when left(larkhill) and not corveGives(corve)] Ask Kestrel how the Leaving does at Larkhill
+*Kestrel looks up at the humming tower, and then at the board on the gate, and says nothing; she splits two withies while you wait. Then she says, 'Rent,' the way you would name a sickness, and goes back to splitting.*
+> [id kestrel_after_gallow] [once] [when left(gallowtree)] Ask Kestrel how the Leaving does at the Gallowtree
+KESTREL (CONT'D). The wood's wet.
+*Kestrel says it quietly so the people on the knoll won't hear.*
+KESTREL. I put my hand inside the trunk this morning and it came out wet to the wrist.
+*She looks at the tree, roaring and green.*
+KESTREL. Linnet's been in. She won't say what she saw.
+*She looks at you.*
+KESTREL. You've been in. You know.
+*It is not a question.*
+> [id kestrel_after_open] [once] [when left(high_wold)] Ask Kestrel what the Leaving will do
+KESTREL. Wait. Pray they change their minds. Build them a box.
+*She laughs, without anything in it.*
+KESTREL. Nobody's ever built a box for the Sisters. They'd laugh at us, if bees laughed.
+*She looks up at the comb swinging in the wind.*
+KESTREL (she says). It's a fine summer.
+---
+// Linnet, keeping the old queen, or the Daughters.
+SCENE linnet-after-mother with linnet
+> [id linnet_after_mother] [once] [when leavingBegun() and goes(linnet)] Ask Linnet how the Mother does
+LINNET (CONT'D). She flew.
+*Linnet says it as if she still cannot believe it.*
+LINNET. Nine years in the dark in the Crown and she flew all the way, in the middle of them, and when they hung on the rock she walked up through them to the top and started laying in the first cells before the wax was cool.
+*She smiles.*
+LINNET. She's old. She won't see another summer. But the first brood here will be hers.
+> [id linnet_after_daughters] [once] [when daughtersDone(brenna) and not goes(linnet)] Ask Linnet how the Daughters do
+LINNET (CONT'D). One reigns.
+*Linnet is very tired.*
+LINNET. She's strong. She'll fly in a day or two, and the Escort will walk her up the Toot, and then they'll be turned out, and the Brow will be the Brow again, half of it.
+*She looks at the empty half of the gallery.*
+LINNET. I stayed to keep this. It's quieter than I thought.
+---
+SCENE pim-after with pim
+> [id pim_after] [once] [when leavingBegun() and goes(pim)] Ask Pim how he is keeping the old Mother
+*Pim's arms are covered in Sisters and he is holding them out from his sides, as he did on the walk, as if they were wet.*
+PIM (astonished). She likes me. She touched my hand this morning. With her feelers.
+*He swallows.*
+PIM. I write to Linnet every day. She writes back. I do what she says. Mostly it's: don't panic.
+*He beams, terrified.*
+PIM. I'm not panicking.
+---
+// Eben.
+SCENE eben-after-lit with eben
+> [id eben_after_lit] [once] [when leavingBegun() and goes(eben) and stairLit(eben)] Ask Eben whether he misses the Stair
+*Eben is carving the doorframe of the first cell, a little, between other work.*
+EBEN. It's finished. It's lit. They'll send word at midsummer how the sun came down it. I don't need to see it. I made it.
+*He blows wax-dust off a carved bee.*
+EBEN (he says) (as if that answered something, and perhaps it does). She's here.
+> [id eben_after_short] [once] [when leavingBegun() and goes(eben) and not stairLit(eben)] Ask Eben whether he misses the Stair
+*Eben is carving the doorframe of the first cell, a little, between other work.*
+EBEN. Every night. Three turns up and stopping at nothing.
+*He blows wax-dust off a carved bee.*
+EBEN. Somebody will finish it. Or the children will dare each other to stand on the last step for a hundred years, and that's a kind of finishing.
+*He looks across the camp to where the keeper sits with the old queen, if she is here, and his face changes.*
+> [id eben_after_home] [once] [when leavingBegun() and not goes(eben)] Ask Eben about the Stair, now there is no hurry
+EBEN (and laughs, and looks up the Stair). No hurry. I've been carving faces into it since you went. Everyone who walked out. I'm doing them from memory.
+*He touches a white tread.*
+EBEN. So they're still here. Some of them.
+---
+// Hannet, and Agnes.
+SCENE hannet-after with hannet
+> [id hannet_after] [once] [when leavingBegun() and goes(hannet)] Ask Hannet how she likes the new comb
+*Hannet is on her fleece in the sun with the two wax bees on their cord.*
+HANNET. I like it. It's new. Nothing in my whole life has been new.
+*She pats the ground.*
+HANNET. I danced for it, didn't I? An old woman's dance. They'll tell that.
+*She shuts her eyes.*
+HANNET. Merrit would have liked it.
+---
+SCENE agnes-after-gone with agnes
+> [id agnes_after_gone] [once] [when leavingBegun() and goes(agnes)] Ask Agnes whether she has her view
+*Agnes points with her chin.*
+AGNES (CONT'D). There.
+*Whatever is there, she has been looking at it since you came.*
+AGNES (she says). Tobit would have said it was too windy. He'd have been right.
+*She keeps looking.*
+AGNES. It's a good view.
+> [id agnes_after_quiet] [once] [when leavingBegun() and not goes(agnes) and mothDead(deathshead)] Ask Agnes how she does
+AGNES (CONT'D). I sit with him.
+*Agnes's hands are in her lap.*
+AGNES. Nights, mostly. In the dark, the way you do. It's quiet up there now. Just the two of us and four hundred years.
+> [id agnes_after_stick] [once] [when leavingBegun() and not goes(agnes) and not mothDead(deathshead)] Ask Agnes how she does
+AGNES (CONT'D). I sit with him.
+*Agnes's hands are in her lap, and beside her, against the bed, there is a stout ash stick that was not there before.*
+AGNES. Nights. In the dark.
+*She does not say anything about the stick, and you do not ask.*
+---
+SCENE huw-after with huw
+> [id huw_after] [once] [when leavingBegun() and goes(huw)] Ask Huw what he will make here
+*'Heather mead.' Huw Penry spreads his arms at whatever is round him: moor, chalk, tower or tree. 'Wild, dark, strong as a horse. A new country, a new mead. The first barrel will be ready at the Lime Feast, and they'll drink it at the first Calling of this comb in thirty years' time and say: Penry made that, the year he came.' He lowers his voice. 'I've brought bee-bread. Just in case.'*
+---
+// Smoke End, which hears of it.
+SCENE martin-after with martin
+> [id martin_after] [once] [when leavingBegun()] Ask Martin what Smoke End says of the Leaving
+MARTIN (CONT'D). That they went.
+*Martin turns his good ear to you.*
+MARTIN. That the sky over the gorge went brown and the whole street came out to look, and the wax-buyers were up the gorge before the bees were over the Brow, buying what the stayers couldn't carry back.
+*He wipes the board.*
+MARTIN. And that a stranger walked about up there all week asking questions.
+*He looks at you.*
+MARTIN. They say that too.
+---
+SCENE elspet-after with elspet
+> [id elspet_after] [once] [when leavingBegun()] Ask Elspet how the Comb is, half empty
+ELSPET (CONT'D). Quieter.
+*Elspet wipes her hands.*
+ELSPET. I scent half as many, and the Sisters are thinner on the stair, and in a year they'll have bred it back and nobody will remember how loud it was.
+*She looks at you over her spectacles, and leans in, out of habit, and smells you.*

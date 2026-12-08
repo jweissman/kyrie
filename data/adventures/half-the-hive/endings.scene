@@ -1,0 +1,30 @@
+---
+id: hume
+title: Half the Hive
+---
+ENDING far_free: Under the Far Brow when accounting() and told() and left(far_brow) and kestrelTurned(kestrel)
+*Under the Far Brow the new comb hangs a yard long already, white going gold, and the old came by the shepherds' drove and are there to see it. It is the best place in the Wold, as Kestrel always said; and this time everyone could walk it. There are child-handprints at the back in the old wax, and new ones beside them now, and one that a grown man says is his from when he was nine, and nobody knows whose the oldest are, or why the first comb here was ever left. Half the hive went. Half stayed. Both halves are alive.*
+---
+ENDING far_hard: The Long Way when accounting() and told() and left(far_brow)
+*Under the Far Brow the new comb hangs a yard long, white going gold, in the best place in the Wold, as Kestrel always said. The young are there, and the strong. The old stayed home, mostly, knowing they could not walk it, and some who tried did not come in, and the Leaving goes on without them. Kestrel Dunn was right about the place. She was wrong about who could walk it. She knows.*
+---
+ENDING dell_peace: The Brocks' Peace when accounting() and told() and left(chalk_dell) and brockTruce(brocks)
+*In the Chalk Dell the new comb fills the cave in the chalk, and the brocks sleep in a smaller hole at the back and are given the old comb at the turn of the year, as the marks say, and keep the peace. Moss Ashdown is cutting new marks under the old ones, for whoever comes next, so that this time somebody reads them.*
+---
+ENDING dell_blood: The Dell when accounting() and told() and left(chalk_dell) and brocksKilled(brocks)
+*In the Chalk Dell the new comb fills the cave where the brocks lived, and it is dry and warm and faces south and is the best-sheltered comb in the Wold; and at the back of the Dell the chalk is stained, and the children are told not to go there, and do.*
+---
+ENDING dell_raided: The Brocks' Cave when accounting() and told() and left(chalk_dell)
+*The brocks came back for their cave the first night, and every night after. The Leaving holds the Dell, just; the comb is in the cave and the brocks are in the dark at the back of the Dell, and every night the Searchers sit up with torches, and every morning someone counts. It is a good place. It is going to cost.*
+---
+ENDING lark_gift: The Gift at Larkhill when accounting() and told() and left(larkhill) and corveGives(corve)
+*The chantry tower at Larkhill hums like a struck bell from dawn to dusk, and belongs to nobody, by a deed of gift in a neat hand that the Wold has framed. The lowland markets are a morning's walk away. The squire comes up from the farmhouse every evening and sits in the yard with his drawing-board, scented, and the Sisters walk across his paper.*
+---
+ENDING lark_owned: The Squire's Bees when accounting() and told() and left(larkhill)
+*The Leaving lives in the chantry tower at Larkhill, safe and dry and a morning from market; and the bees, and the comb, and the honey, are the property of L. Corve, Esquire, by the law of the lowland, which the Humefolk have never had to know before and are learning. He has not taken a single pot. He has not been in among them. He cannot bring himself to, and they cannot bring themselves to ask him.*
+---
+ENDING gallow: The Eighth Leaving when accounting() and told() and left(gallowtree)
+*In the Gallowtree the new comb grows white over the grey, up the inside of the old tree, over the faces of the seventh Leaving, whom the eighth have decided not to speak about. The tree is green and loud with bees. It is wet at the heart. It will be a long winter, and when the Searchers of the Brow walk out to the knoll at the thaw to see how the eighth Leaving did, they will find out, as the Brow has always said of the seventh, whether they went on east.*
+---
+ENDING bivouac: In the Open when accounting() and told() and left(high_wold)
+*The swarm hangs on the honey linden in the open air, building white comb in the wind and the sun, and the Leaving camps under it, and waits for the bees to change their minds, which bees do not. It is a fine summer. Nobody talks about the winter.*

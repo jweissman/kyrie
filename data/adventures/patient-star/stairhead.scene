@@ -1,0 +1,31 @@
+---
+id: season
+title: The Patient Star
+---
+// The night office: the brothers in chapel, the keys on the hook, the vestry unwatched.
+EVENT night_office when hour(clock) == 0 and state(key_hooks, empty_hook) and inside(strongkey, key_hooks)
+(key_hooks is keys_hung)
+---
+EVENT office_ends when hour(clock) == 1 and state(key_hooks, keys_hung)
+(key_hooks is empty_hook)
+---
+EVENT door_reopens when state(the_door, sealed_year) and watch(clock) >= doorSealedAt(the_door) + 52704
+(the_door is asking)
+---
+EVENT ward_reopens when state(vault_seal, turned) and watch(clock) >= doorSealedAt(vault_seal) + 52560
+(vault_seal is first_q)
+---
+EVENT concord_called when not convened(chapter) and ((knows(party, corbel_seen) and knows(party, sinking)) or day(clock) >= 720)
+*Riders go out from Sorne along every road on the plateau: the Crown calls a Concord at Stairhead House, of every power that will come.*
+(Assert convened(chapter).) (aske to chapter) (ayzhe to chapter) (bren to chapter) (dagny to chapter) (mance to chapter) (ruan to chapter)
+---
+// A motion passes when four seats there favour it and no seat there holds a red line against it.
+EVENT vote_counts when voting(chapter) and seat(?s) and at(?s, chapter) and favours(?s, ?m) and not counted(?s, ?m)
+(Increase tally_of(?m) by 1.) (Assert counted(?s, ?m).)
+---
+EVENT motion_passes when voting(chapter) and onTable(?m) and tally_of(?m) >= 4 and not blocked(?m) and not passed(?m)
+*The Concord resolves: {?m}.*
+(Assert passed(?m).)
+---
+EVENT descent_sanctioned when passed(motion_descend) and not admits(aske, party)
+(Assert admits(aske, party).)

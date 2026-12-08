@@ -1,0 +1,28 @@
+---
+cast: tibb (Mother Tibb)
+id: ombra
+title: The Book of Faces
+---
+SITUATION bf-coin-hint at hospice_dorm
+[unless bfCoinFound] *Under cot nine, a floorboard has lifted at one end. A knot from Mother Tibb's death-string has caught in the crack.*
+---
+SITUATION bf-ii-road at road_end
+[id bf_ii_road] [when befell(ash_count_begun)] *The board at the end of the delta road has a fresh sheet beneath the request for the Customs Steps. The Ash has added a column for every stranger entering Ombra.*
+[id bf_broken] [when befell(ash_broken)] *The Ash's sheet is gone from the road-post. Rain has washed the old request pale again.*
+[id bf_triumph] [when befell(ash_triumphs)] *The road-post bears a grey board now. A clerk writes down each bare traveler before sending them up the Customs Steps.*
+---
+SITUATION bf-tibb-keeps at hospice_hall
+[if bfTibbShelter] *Mother Tibb's ink has dried over the Ash's empty line. She has not erased the number nine.*
+---
+SCENE bf-ri-tibb with tibb
+> [id bf_ri_tibb] [once] [if tibb is at hospice_hall] [unless bfRiBread] [when befell(company_sworn_ri)] Tell Mother Tibb the company is sworn to the Rì
+*Mother Tibb wraps a heel of bread in a Hospice sheet.*
+MOTHER (CONT'D). For the west road. Bring the sheet back if the road does.
+(bfRiBread) (Increase quantity(actor, rations) by 1.)
+> [id bf_ash_tibb] [once] [if tibb is at hospice_hall] [unless bfAshRefusal] [when befell(company_sworn_ash)] Tell Mother Tibb the company is sworn to the Ash
+*Mother Tibb closes the ledger.*
+MOTHER. No bed for a board. The Hospice receives the Bare, not the counted.
+(bfAshRefusal) (Assert refusesService(tibb, actor).)
+> [id bf_tally_tibb] [once] [if tibb is at hospice_hall] [if you hold ash_tally] [unless bfBoardFiled] Show Mother Tibb the Ash's tally-board
+*Mother Tibb lays the board beside the death-string. She writes no name for the twelfth place, then feeds the slate to the stove.*
+(bfBoardFiled) (Spend ash_tally from actor.)

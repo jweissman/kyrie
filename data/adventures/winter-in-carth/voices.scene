@@ -1,0 +1,19 @@
+---
+id: gaunt
+title: A Winter in Carth
+description: What each member of the company makes of Carth and Gaunt by what they are: the cleric at the dead man's hands, the ranger in the Bishop's Wood, the thief in Heb's cellar, the mage at the planed-off plinth, the bard at the Fat Lamb. And the things only a particular calling can do: read the first leaf of the Register in the old rubric, and decide who to tell; face the Bishop's Wood at dusk.
+---
+EVENT fate_grant_year when accounting() and grantYear(party) and not spread(fate_grant)
+*Of the Bishop's Wood: the woodmen have stopped asking for four shillings for this winter, on the word of a stranger who sang it wrong. The board is back on its post face outward by Lady Day, and the Row's children are told it was a year and a day.*
+(Assert spread(fate_grant).)
+---
+EVENT fate_grant when accounting() and grantShown(party) and not grantYear(party) and not spread(fate_grant)
+*Of the Bishop's Wood: nobody knows who told the woodmen. They have stopped asking for four shillings, and keep the board on its post face inward, and the Row's children go out with their sledges on any afternoon they like, singing, and come back with the dead oak a sled at a time.*
+(Assert spread(fate_grant).)
+---
+EVENT fate_leaf_hawise when accounting() and hawiseReadLeaf(hawise) and not spread(fate_leaf)
+*Dame Hawise has had the nine lines copied out, in the plain, and hung beside the first lectern in the Penitentiary, where the clerks read them going past and do not know what to do with them. She has not decided what the thirty-second key is for. She says she is in no hurry to be asked.*
+(Assert spread(fate_leaf).)
+---
+EVENT wolves_rest when hour(clock) == 7 and wolvesTurned(deadfall)
+(Retract wolvesTurned(deadfall).)

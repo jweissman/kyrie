@@ -26,50 +26,13 @@ Module ombra "The Book of Faces" {
   Relation cm_thief_seen(group). Relation cm_thief_caught(group). Relation cm_thief_let(group). Relation cm_thief_told(group). Relation cm_stall_robbed(group).
   Relation cm_sack_bought(group). Relation cm_body_endowed(group). Relation cm_tibb_told(group). Relation cm_lamps_dim(group).
   Relation cm_walked(group).
-
   Kind cm_hook_kind "the Gull's boat-hook" is gear worth 6 weighing 3 granting wayfinding described "A boat-hook of ash with a brass sleeve, its pole polished by a hundred hands, a gull's eye cut into the butt-end: the sign that the Ferrymen's Guild has said of a person that they know the Cuff.".
   Kind cm_snuffer_kind "the Owl's snuffer-pole" is gear worth 6 weighing 3 granting climbing described "A long pole of ash with a brass cup and a brass hook at one end, and a round-eyed owl burned into the butt. The Owls give it to those they have decided to trust with the lamps of a street.".
   Kind cm_scale_kind "Crumb's brass scale" is gear worth 8 weighing 2 granting insight described "A small brass balance with a pan of each, worn smooth with use. It has been used to weigh tallow and thread and ship's rope for forty years, and gives you, when you pick it up, a feeling of knowing about how much things weigh, and what people will tell you they weigh.".
   Item cm_hook "the Gull's boat-hook" is cm_hook_kind at offstage.
   Item cm_snuffer "the Owl's snuffer-pole" is cm_snuffer_kind at offstage.
   Item cm_scale "Crumb's brass scale" is cm_scale_kind at offstage.
-
-  // A trade counts when its mask has been taken. The Owls take theirs back from one who breaks their strike.
-  Rule cm_count_ferry when cm_in(party, cm_t_ferry) and not cm_counted(cm_t_ferry) { Assert cm_counted(cm_t_ferry). Increase cm_trades(party) by 1. }
-  Rule cm_count_lamp when cm_in(party, cm_t_lamp) and not cm_counted(cm_t_lamp) { Assert cm_counted(cm_t_lamp). Increase cm_trades(party) by 1. }
-  Rule cm_count_chandler when cm_in(party, cm_t_chandler) and not cm_counted(cm_t_chandler) { Assert cm_counted(cm_t_chandler). Increase cm_trades(party) by 1. }
   Relation cm_counted(cm_trade).
-  Rule cm_owls_revoke when dr_strike_broken(party) and cm_in(party, cm_t_lamp) { Retract cm_in(party, cm_t_lamp). Retract cm_counted(cm_t_lamp). Decrease cm_trades(party) by 1 or to nothing. }
-  // The Owls make one of whoever stands the walk with them: the third way into the Lamp.
-  Rule cm_owls_make_one when dr_strike_joined(party) and not cm_in(party, cm_t_lamp) and not dr_strike_broken(party) { Assert cm_in(party, cm_t_lamp). Assert holdsFace(party, face_owl). Assert fitted(party, face_owl). Retract rented(party, face_owl). }
-  Rule cm_arc_begun when cm_trades(party) >= 1 and not arcBegun(party, hand_procession) { Assert arcBegun(party, hand_procession). }
-
-  // ── Mistress Crumb, the chandler; and the people of the Ferry's third beat and the stall's second ────────────────────
-  // Dorcas Crumb, sixty, keeps the stall of rope, tallow and ship's timber by the Rain-Wives' door. She weighs with her
-  // thumb, as every chandler has since the first, and calls it the margin.
-  Person cm_crumb "Dorcas Crumb" at bread_market {
-    Role "the chandler, who keeps the stall of rope and tallow and ship's timber". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
-    Sells dr_oak_kind for 5 coin from 4.
-    Greets "A woman of sixty with a face like a dried apple and a pencil behind each ear stands behind a trestle of rope and tallow candles and thread, and under a sheet at the back a stack of pale ship's timber bound with tarred cord. She is in the Cockle's flour-white domino, and she is doing three sums at once and listening to a fourth. She has the manner of one who has been robbed by the best and is not going to be robbed by you.".
-    Greets again "Mistress Crumb does a sum, and looks at you over it.".
-  }
-  Rule cm_crumb_stall when hour(clock) >= 8 and hour(clock) < 19 and not at(cm_crumb, bread_market) { Assert at(cm_crumb, bread_market). }
-  Rule cm_crumb_home when (hour(clock) < 8 or hour(clock) >= 19) and not at(cm_crumb, offstage) { Assert at(cm_crumb, offstage). }
-  Person cm_dill "Bertram Dill" at offstage {
-    Role "a Weights copyist, turned off without his last quarter". Ancestry human. Pronouns he. Manner stoic. Peaceable.
-    Greets "An old man in a clerk's grey Heron half-mask, ink to the second knuckle, sits on the landing steps with a carpet-bag on his knees and a Row address on a card in his hat-band. He has the careful stillness of one who is being as small as he can.".
-    Greets again "Master Dill holds his bag.".
-  }
-  Person cm_teale "Fenwick Teale" at offstage {
-    Role "a mild customer in a Heron's cowl, asking after wicks" when at(cm_teale, bread_market). Role "a mild man in a Heron's cowl" when not at(cm_teale, bread_market). Ancestry human. Pronouns he. Manner jovial. Peaceable.
-    Greets "A mild man in a Heron's cowl stands at the trestle turning over a card of wicks, one at a time, with every sign of the keenest interest in wicks. He has the gentle manner of one who is always about to buy.".
-    Greets again "Master Teale turns over a wick.".
-  }
-  Rule cm_dill_comes when cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry) and publicHours() and not at(cm_dill, drip_landing) { Assert at(cm_dill, drip_landing). }
-  Rule cm_dill_goes when cm_decided(party, cm_t_ferry) and not at(cm_dill, offstage) { Assert at(cm_dill, offstage). }
-  Rule cm_teale_comes when cm_began(party, cm_t_chandler) and not cm_tested(party, cm_t_chandler) and hour(clock) >= 11 and hour(clock) < 18 and not at(cm_teale, bread_market) { Assert at(cm_teale, bread_market). }
-  Rule cm_teale_goes when (cm_tested(party, cm_t_chandler) or hour(clock) >= 18 or hour(clock) < 8) and not at(cm_teale, offstage) { Assert at(cm_teale, offstage). }
-
   Topic cm_crumb_cold with cm_crumb "Speak to the chandler" when not masked(actor) and publicHours() {
     Says "'Bare,' says Mistress Crumb, to the candle she is holding, and weighs it in her palm. 'Candles are three the pound. Not to the dry. The dry may look at the candle and think of it.'".
   }
@@ -80,7 +43,6 @@ Module ombra "The Book of Faces" {
   Topic cm_crumb_oak with cm_crumb "Ask Mistress Crumb about the timber under the sheet" when masked(actor) and publicHours() once {
     Says "'Oak. Seasoned two summers, the Drip's boats are the only people that ask.' She lifts a corner of the sheet. The strakes under it are pale, dry and straight, and ring a little when the rain hits them. 'Five coin the cord, and I do not take less, and I do not take a Gull's word for what it is for. A cord does a boat's side, if the boat is not a fool.'".
   }
-
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
   // THE FERRY. Rill Ketch will take a Gull for a second oar; the test is the Cuff itself.
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -106,7 +68,6 @@ Module ombra "The Book of Faces" {
     Otherwise "Two strokes in the Reach and the current has the Patience by the nose. {rill} says 'Lean,' and you lean, and she says 'Not that way,' and takes the oars from you with a hand as hard as rope. You are a stone in the boat for the rest of the crossing. A woman with a basket pats your knee. It is not an insult. It is much worse than an insult. You may try again.".
     Result "A boat's length of fog, and you are a pair of hands: eleven fares, two baskets, a goat, and the Patience taking her bucket an hour while {rill} bails and says nothing. At the Row quay the goat is the first off. The Cockle with the basket says to the rain, 'Good Gull,' and tips you a farthing; and {rill} says, in a voice she has not used before, 'She is not a good boat. You are not a good oar. You will do.'".
   }
-  Observe cm_dill_here at drip_landing when at(cm_dill, drip_landing) "On the landing steps an old man in a grey Heron half-mask sits with a carpet-bag on his knees and a Row address on a card in his hat-band, not asking anyone for anything.".
   Action cm_fare_by_book(actor: group, site: place) "Take the old copyist's fare, as the Guild's table says: two coin, and no coin no crossing" {
     Speaker cm_dill.
     Requires able(actor) and company(actor) and at(actor, site) and at(cm_dill, site) and wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry).
@@ -143,7 +104,6 @@ Module ombra "The Book of Faces" {
     On success { Assert cm_kept_bare(party, cm_t_ferry). Give cm_hook to actor. Increase quantity(actor, gold) by 8. }
     Result "'Bare,' says the steward, as one who has been asked for a thing by many. She counts eight coin on the ledger and puts the boat-hook on top of them. 'The Guild pays an oar, whoever has hold of it. It does not put a name in the book for a face that has not got one.' She is not unkind. 'The offer does not go off. It is made once a year, and it is made again the next.'".
   }
-
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
   // THE LAMP. Jory Wickham, steward of the Owls, decides about a stranger by their hands.
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -207,8 +167,6 @@ Module ombra "The Book of Faces" {
     On success { Assert cm_kept_bare(party, cm_t_lamp). Give cm_snuffer to actor. Increase quantity(actor, gold) by 8. }
     Result "'Bare,' says {steward}. He weighs the word, as he would weigh a measure of oil. 'The Owls pay a pole, whoever has it. It is not a lamp-trimmer's to put a name in the yard for a face he has not seen.' He puts eight coin in your hand and the pole on top. 'It is a good pole. The offer does not go off.'".
   }
-  Observe cm_dim_lamps at drip_landing when cm_lamps_dim(party) and privateHours() and not dr_strike_on(party) "The lamps of the landing burn low and yellow, three-quarters full, and from the windows over the Drip a small, steady light comes from a hundred stubs. Somebody has been generous with a gill.".
-
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
   // THE CHANDLER. Dorcas Crumb weighs with her thumb. A customer is a thief, and a short weight is the market's custom.
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -221,7 +179,6 @@ Module ombra "The Book of Faces" {
     Otherwise "You come out with eleven pounds of tallow more than there is. Mistress Crumb recounts without a word, a candle at a time, and finds that it is you that has the shelf wrong. 'Tallow is not a thing you can do on your fingers,' she says. 'Do it on the shelf.' You may try again.".
     Result "You do it as she does it, on the shelf, a candle at a time, with a pencil behind each ear: forty-one pounds of tallow against forty-three in the book, and a thread ledger that has been out by a skein since the spring. Mistress Crumb watches your pencil. At the end she says, 'Two pounds is a mouse. A skein is a daughter-in-law.' She makes a mark in the book with the air of one adding a name.".
   }
-  Observe cm_teale_here at bread_market when at(cm_teale, bread_market) "A mild man in a Heron's cowl is standing at the stall turning over a card of wicks, one by one, with every sign of the keenest interest in wicks. A little behind him a small figure in a Cockle's domino is looking, with equal interest, at the sheet over the timber.".
   Action cm_spot_thief(actor: group, site: place) "Watch the customer at the wicks, and his friend by the timber" {
     Speaker cm_crumb.
     Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and at(cm_teale, site) and cm_began(party, cm_t_chandler) and not cm_tested(party, cm_t_chandler) and not cm_thief_seen(party) and masked(actor).
@@ -299,7 +256,6 @@ Module ombra "The Book of Faces" {
     On success { Assert cm_sack_bought(party). Decrease quantity(actor, gold) by 6. Increase dr_supply(party) by 3. }
     Result "'At cost,' says Mistress Crumb, 'which is not what I charge, and is what the Saint would pay if she paid.' She does not look at the sack. She has put it on your shoulder, and the six coin in the till, and written it in the book as *barley, spoilt*, in case anybody asks.".
   }
-
   // ── The Tibb's notice, and the body a worker earns ───────────────────────────────────────────────────────────────────
   Topic cm_tibb_notes with tibb "Say that you have a trade's face of your own, and ask whether the Hospice must count you" when cm_trades(party) >= 1 and not cm_tibb_told(party) once {
     Says "Mother Tibb looks at the domino for the length of a sheet being turned. 'Ah,' she says. She takes her pencil and draws a line through something in the margin, and writes beside it, carefully, in a smaller hand. 'Twelve I have sent out of that gate,' she says, 'and eleven of them Bare, and they were all good people. You are the first I have lost to a face.' She does not say whether this is a loss. 'You will not be on the count. It is quite another thing to be on the Guild's. Come and sit by the stove when it is cold.'".
@@ -312,34 +268,6 @@ Module ombra "The Book of Faces" {
     On success { Assert cm_body_endowed(party). }
     Result "{reader} spends the day at three trades in turn, as a Gull and an Owl and a Cockle, lifting what was heavy, climbing what was high, standing for the whole of a market day. By dusk there is a slowness in the legs and a width in the back that was not there at the Third Bell. It is a worker's body. It is not given. It is earned by the day.".
   }
-
-  // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-  // THE PROCESSION. On the ninth night the Trades walk to the Chapel. It asks two trades that have taken the company in
-  // and a city that is not on strike.
-  // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-  Rule cm_procession_ready when cm_trades(party) >= 2 and dr_strike_settled(party) and not handReady(party, hand_procession) { Assert handReady(party, hand_procession). }
-  Action cm_walk_procession(actor: group) "Walk the Trades' procession down into the Urn Hall, in your own face" {
-    Requires able(actor) and company(actor) and at(actor, urn_hall) and drawingNight() and handReady(party, hand_procession) and not handPlayed(party, hand_procession) and masked(actor).
-    Time 6.
-    On success { Assert handPlayed(party, hand_procession). Assert cm_walked(party). Set handWay(hand_procession) to cm_trades(party). Assert arcDone(party, hand_procession). }
-    Result "They come down the Urn Hall stair behind you in their trades: the Gulls with their boat-hooks, with the gull's eye in the butt; the Owls with the lamps lit on their poles, one by one, as they come; the Cockles with a loaf on each shoulder, white, in a basket, like a banner. They do not shout. They do not say whose they are. They stand in the Urn Hall in their old patched masks, wet to the knee, and take up the room that a Drawing has, and a great many masked people who had not thought of the Drip look at it. It is not a rising. It is a presence. It is, you think, how the Drip has always said what it means, which is by arriving.".
-  }
-
-  // ── Mistress Crumb's closing account ─────────────────────────────────────────────────────────────────────────────────
-  Rule cm_fate_dill_book when newsHour() and cm_fare_book(party) once says "Of Bertram Dill: he left his button on the Drip stage and went up the Row on foot, by the Mercy Cut, in the rain, and had his quarter's wages by the Fourth Day and his place back by the Seventh. He sends the Guild's table a penny every Thursday, in a clean envelope, as a person sends a thing to the one who refused him, and means it as thanks." { }
-  Rule cm_fate_dill_free when newsHour() and cm_fare_free(party) once says "Of Bertram Dill: he was carried across the Cuff for nothing by a stranger in a Gull's domino, and has never forgiven it. He has the quarter's wages, and the place, and he walks to the Row on foot now, the long way, round by the bridges, so as not to be a person who owes a boat." { }
-  Rule cm_fate_dill_penny when newsHour() and cm_fare_penny(party) once says "Of Bertram Dill: he had his quarter's wages and rode the Patience to the Row in the morning, every morning, for a penny. He says the penny is the best coin in his purse. When somebody asks him what it is for he tells them that a fare is a fare, and goes red, and looks round to see whether the Gull has heard." { }
-  Rule cm_fate_lampboys_refused when newsHour() and cm_oil_refused(party) once says "Of the lamp-boys' oil: the Owls filled the lamps full, and the Drip was bright on the ninth night as it has not been for a generation, and in the windows over the lanes there were a few more dark than there had been. Jory Wickham sent a jar round by the back door, on the quiet, in his own name, and did not say." { }
-  Rule cm_fate_lampboys_complied when newsHour() and cm_oil_complied(party) once says "Of the lamp-boys' oil: the Owls kept their gill, as they have always kept it, and in a hundred small windows over the Drip a child read by a stub, and the lamps burned a little low. Nobody noticed. It is what a gill is. Somebody in the yard has begun to say the oil-factor ought to be asked, and somebody else has told him it is not an Owl's business." { }
-  Rule cm_fate_lampboys_paid when newsHour() and cm_oil_paid(party) once says "Of the lamp-boys' oil: a jar came round from the oil-factor's boy at the Row quay to every family in the lamp-house, at the factor's own gill, and was paid for by a stranger in an Owl's domino, and nobody could say which. The lamps burned full. The yard has a new custom, which is that on the first of the month somebody puts a measure in the jar and does not say whose." { }
-  Rule cm_fate_crumb_refused when newsHour() and cm_weight_refused(party) once says "Of Mistress Crumb: she weighs honest now, on the stall that was hers and her husband's, and the till is light by an ounce a pound, and she says so to anybody. The Drip says it has never been so well weighed, and has begun to give her a farthing over the price without knowing why. She has taken the pencil from behind one ear. She does not say that she is sorry." { }
-  Rule cm_fate_crumb_complied when newsHour() and cm_weight_complied(party) once says "Of Mistress Crumb: the stall makes its margin, and the till is full, and she has never been so well liked. Nobody in the Drip has ever had a short pound off her that she did not give them in kindness. It is what a stall is. She sits behind the trestle at night in the Cockle's white, and weighs a candle in her palm, and does not put it down." { }
-  Rule cm_fate_crumb_paid when newsHour() and cm_weight_paid(party) once says "Of Mistress Crumb: she weighs honest, and a stranger in the Cockle's white puts five coin on the trestle at the day's end, and she says she did not ask. It has been in the till since the Novena. She has not spent it. It is the only coin in her till she keeps in a drawer, and she shows it to her granddaughter on feast days, and tells her what it is for." { }
-  Rule cm_fate_crumb_caught when newsHour() and cm_thief_caught(party) once says "Of Mistress Crumb: the boy in the Cockle's white sweeps her stall now, in the mornings, on a wage of one loaf. She says she could not have the Watch have him. She says it with a sniff, and a look at her own hands, and a good deal of unnecessary scrubbing of the trestle." { }
-  Rule cm_fate_crumb_let when newsHour() and cm_thief_let(party) once says "Of Mistress Crumb: she never knew that a mild man in a Heron's cowl and a small Cockle by the timber were put politely out of her stall by a stranger, and the thread was put back under the sheet. She says it was a good week for thread. She has noticed that the same two have not been seen again in the market; she says they must have found a better stall, and weighs a candle in her palm, and is not at all sure which of them she means." { }
-  Rule cm_fate_crumb_told when newsHour() and cm_thief_told(party) once says "Of Mistress Crumb: she saw a mild man and his friend off her stall with the third wick from the left and a word, and has had it said of her in the market that she has an eye in the back of her cap. She has not corrected anybody. It is, she says, a stall that is watched; and she thanks, very drily, whoever watched it." { }
-  Rule cm_fate_crumb_robbed when newsHour() and cm_stall_robbed(party) once says "Of Mistress Crumb: the stall lost two candles and a reel of thread to a mild man in a Heron's cowl, and she says it was her own fault, which it was not, and she has had a bell hung on the sheet over the timber, which rings at every wind. She has begun to say that it is the only honest thing in the market." { }
-
   Milestone cm_m_ferry "was taken in by the Ferrymen of the Drip, or took their wage, and learned the Cuff" worth 50 when cm_in(party, cm_t_ferry) or cm_kept_bare(party, cm_t_ferry).
   Milestone cm_m_lamp "was taken in by the Owls, or took their wage, and lit the Drip's round" worth 50 when cm_in(party, cm_t_lamp) or cm_kept_bare(party, cm_t_lamp).
   Milestone cm_m_chandler "was taken in by the bread-market's Cockles, or took Mistress Crumb's wage" worth 50 when cm_in(party, cm_t_chandler) or cm_kept_bare(party, cm_t_chandler).

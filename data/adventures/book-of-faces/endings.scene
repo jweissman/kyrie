@@ -1,0 +1,19 @@
+---
+id: ombra
+title: The Book of Faces
+---
+// ── When the book closes ──────────────────────────────────────────────────────────────────────────────────────────
+// At midnight on the ninth night, or when the Concord's offer of a face has been answered after a Drawing has been held.
+// The first whose condition holds wins, in the order written. What became of each of the city's people is told in the
+// hour before (aftermath.kyr). In a world that goes on, Ombra goes on after it.
+EVENT drawing_over when closing() and not drawingOver(ombra_delta)
+(Assert drawingOver(ombra_delta).)
+---
+SITUATION vail-joins with vail
+> [id vail_joins] [unless vailWilling] [when vailTrust(actor) >= 3 and (faceTaken(actor) or faceDeclined(actor))] Ask Sergeant Vail whether she would walk out of Ombra with you, some day
+A (says Ottoline Vail). I have been a hound for nineteen years.
+*She takes the black domino off and looks at it in her hand, in the Urn Hall, in front of the Watch.*
+A. I find that I am prepared to be a person for a little while, on the road, where nobody is anybody and it is allowed.
+*She hangs it on the Urn's wax.*
+A. Ask me again when I have got used to it. I will say yes.
+(time 5) (vailWilling) (you can recruit vail) (Set hire(vail) to 0.)

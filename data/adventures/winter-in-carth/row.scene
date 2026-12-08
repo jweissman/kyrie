@@ -1,0 +1,20 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+SITUATION stand-struck at the_stand
+[when struck(barefoot) and ashDay()] *The Stand on Ash Day: empty pens, rubbed-out boards, and the clerk at his desk with nobody to write.*
+---
+SITUATION wood-open at wood_edge
+[when woodOpened(thackray)] *Someone has taken down the board at the edge of the Bishop's Wood and leant it against the post face inward. Along the woodmen's path there are sledge-runners, many, and children's footprints.*
+---
+SITUATION ditch-tib-gone at row_ditch
+[if tibBears] [when not nightfall()] *The children slide on the ditch in a line, singing. On the bank, where a boy was sitting yesterday, there is nobody: the boy is keeping somebody's seventeen cold nights, at a shilling a night, in a room in the Row with the window open.*
+---
+SITUATION baker-cake at bakehouse
+[if bakerHelped] [when ashDay()] *On the bakehouse step, wrapped in a cloth with your name chalked on it, there is a shrove-cake, still faintly warm. It is Ash Day. You may not eat it. Mother Sugden, through the window, is watching to see whether you will.*
+---
+PERSON exchange_clerk: the Wood Exchange clerk, at wood_exchange
+Role "a clerk with chalk held between two fingers, putting prices up". Ancestry human. Peaceable. Pronouns he.
+Manner cheerful. Sells gaunt_faggot for 2 coin from 6.
+*'Wood?' says the clerk, chalk poised. 'Oak's thirty the cord. Faggots, a hundred, nine shillings; or one, for the poor, two shillings, which is cheaper by the faggot and dearer by the hundred.' He smiles. 'Arithmetic.'*

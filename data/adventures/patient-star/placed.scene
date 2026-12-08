@@ -1,0 +1,34 @@
+---
+cast: dagny (Dagny Ferrow)
+id: season
+title: Hold One Season
+---
+// Garret is one of the Mutual's cutters and no kin of the company's, which owes the hall nothing: Dagny pays to have
+// him brought up (the cutter's uncle, debt and knife are company.kyr's).
+SCENE dagny-garret-placed with dagny
+> [id dagny_garret_placed] [once] [when not cameUp(garret)] Ask Dagny about Garret
+DAGNY. Garret. One of mine. Last Harvest he went into an open vault in the Granary Ring to take jars, and the light had him before he was three steps in. Ness saw him from the doorway. She could not get to him and nor could anyone.
+*She rubs out a chalk mark on the board with the side of her fist.*
+DAGNY. He is not dead. He is standing in there with his hand out, the way you'd reach for a jar.
+(learn garret_held)
+> [id dagny_offer_placed] [once] [when not cameUp(garret) and not offered(dagny, actor)] Ask Dagny what she would have you do
+DAGNY. Bring him up. The hall pays fourteen crowns the day Garret walks into this room on his own feet. The crew goes down when it has the felt, in three days or four. Go with them, or go down alone and before them, I don't care which. Only bring him up.
+(Assert offered(dagny, actor).)
+---
+EVENT word_old when plateauSettled(ghessil) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_covered_old when covered(ghessil) and not stale(word_covered)
+(Assert stale(word_covered).)
+---
+EVENT word_rebound_old when rebound(corbel_site) and not stale(word_rebound)
+(Assert stale(word_rebound).)
+---
+EVENT word_exiled_old when exiled(corbel_site) and not stale(word_exiled)
+(Assert stale(word_exiled).)
+---
+EVENT word_seated_old when seated(ghessil) and not stale(word_seated)
+(Assert stale(word_seated).)
+---
+EVENT word_unbound_old when unbound(ghessil) and not seated(ghessil) and not stale(word_unbound)
+(Assert stale(word_unbound).)

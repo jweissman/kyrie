@@ -1,40 +1,10 @@
 Module gaunt "A Winter in Carth" {
-  // ── Dame Hawise Strake, the Lady Penitentiary ─────────────────────────────────────────────────────────────────────
-  // Born in the Row, a proxy at twelve beside Hern; rose by being better at it than anyone. Warm, worldly, funny,
-  // partial, a politician; she bends small rules for the Row every day and is proud of it. She believes, with reason,
-  // that the Commerce feeds the Row in winter: "I have turned vanity into bread." Her exactness is about one thing: the
-  // sentence. She will put out the man she loved, fairly. By day at her desk she is the Penitentiary; on Fastens' Eve,
-  // masked, she ladles soup at the Barefoot copper in the Row, as she has for thirty years, and is no one.
-  Person hawise "Dame Hawise Strake" at penitentiary {
-    Role "the Lady Penitentiary, a broad handsome woman of sixty in grey, with a pen behind her ear and the Row still in her voice" when not masked(hawise).
-    Role "a masked woman in a grey shawl ladling soup at the Barefoot copper, with a voice from the Row" when masked(hawise).
-    Ancestry human. Peaceable. Pronouns she. Manner acerbic.
-    Greets "The woman at the desk by the fire takes the pen from behind her ear, and points it at the chair. 'Sit. You're the stranger who brought Ninian in, or the one who didn't. Either way you've walked with him, so you'll have opinions. Everybody who walks with Ninian comes away with opinions.' She smiles: a Row smile, all at once and gone, that has not been taught any manners by forty books. 'Mine are on the wall.' The forty books of the Register stand behind her on their lecterns.".
-    Greets again "Dame Hawise has a slip of paper in her teeth and the Register open at a page she does not seem to like. She takes the slip out. 'Good,' she says, 'you are back. I have the proofs of Ninian's pardon, and the proofs of his sentence, both fair-copied, and I am not at all sure which of them I shall have to read out.'".
-  }
   Relation masked(group). Measure hawiseReasons(group). Query hawiseMoved() means hawiseReasons(hawise) >= 2.
   Relation hawiseHeardCarth(group). Relation hawiseHeardHern(group). Relation hawiseHeardVerse(group).
   Relation carryingHern(group). Relation carryingHawise(group). Relation hernHeardHawise(group).
   Relation ringGiven(group). Relation metMasked(group).
-  // Her days: the Penitentiary from eight to five; Fastens' Eve, masked, at the Barefoot copper from nine to eleven;
-  // Ash Day, the Chapter House.
-  Rule hawise_desk when daytime() and not masked(hawise) and not at(hawise, penitentiary) and not sitting() and not afterTrial(hawise) { Assert at(hawise, penitentiary). }
-  Rule hawise_home when not daytime() and at(hawise, penitentiary) and not masked(hawise) { Assert at(hawise, limbo). }
-  Rule hawise_masks when eveDay() and hour(clock) >= 21 and hour(clock) < 23 and not masked(hawise) and not spread(hawise_masked_done) { Assert masked(hawise). Assert at(hawise, limbo). }
-  Rule hawise_unmasks when masked(hawise) and (hour(clock) >= 23 or not eveDay()) { Retract masked(hawise). Assert at(hawise, limbo). Assert spread(hawise_masked_done). }
   Entity hawise_masked_done: fact "the Lady at the copper".
   Relation afterTrial(group).
-  // Under the mask she is nobody: written as a person of her own, there only while the mask is on, so that nobody in
-  // the Row (and nothing on the page) calls her by her name.
-  Person masked "the masked woman at the copper" at limbo {
-    Role "a broad woman in a grey shawl and a black half-mask, ladling soup, with a voice from the Row". Ancestry human. Peaceable. Pronouns she. Manner grim.
-    Greets "The masked woman holds out a bowl to you without looking, then looks. 'You're not Row,' she says. 'Have some anyway. It's Fastens' Eve.'".
-    Seen when masked(hawise).
-  }
-  Rule mask_on when masked(hawise) and not at(masked, row_lane) { Assert at(masked, row_lane). }
-  Rule mask_off when not masked(hawise) and at(masked, row_lane) { Assert at(masked, limbo). }
-  Observe copper_masked at row_lane when masked(hawise) "At the Barefoot copper by the Hall door a masked woman in a grey shawl is ladling soup into the bowls held out to her, a ladle a bowl, never spilling, talking to everyone in the queue by name, and the queue talking back. Some of them call her Duchess. Nobody calls her anything else.".
-
   // ── At her desk ───────────────────────────────────────────────────────────────────────────────────────────────────
   Topic hawise_commerce with hawise "Ask the Lady Penitentiary whether the Commerce of Merit does anyone any good" when not masked(hawise) once {
     Says "'Good!' She laughs. 'It feeds the Row through the winter. Do you know what the Row was before the Commerce? I do. I was in it. A burgess has a sin on his conscience; before, he'd buy a candle and forget it. Now he buys a fast, and a woman in the Row eats for a week.' She taps the nearest book. 'Vanity, into bread. I've done that every day for thirty years. Ninian says nobody's sorry. He's right. Nobody's fed by sorrow either.' She puts the pen back behind her ear. 'He was always better at being right than at being useful. I was always the other.'".
@@ -58,7 +28,6 @@ Module gaunt "A Winter in Carth" {
     Says "'In advance.' Dame Hawise closes her eyes. 'For faults they haven't done.' She opens them. 'That's not penance, that's a subscription.' She writes. 'Both of them down a rung on Ash Day, and the advances forfeit to the Barefoot Hall.' She looks up. 'Don't look so pleased. They'll be back up next year. People always are. That's what the Ladder's for.'".
     On discuss { Assert ladderExposed(dinsdale). }
   }
-
   // ── Under the mask ────────────────────────────────────────────────────────────────────────────────────────────────
   Topic masked_who with masked "Ask the masked woman at the copper who she is" when masked(hawise) and not metMasked(actor) once {
     Says "'Nobody,' says the masked woman. 'It's Fastens' Eve. Nobody's anybody.' She ladles. 'I came out of this Row at twelve. Fasted for a fishmonger's wife with a boy who ate her cat's dinner on the fourth day and made me eat half. Every Fastens' Eve since I've come down and ladled, because on Fastens' Eve you can.' She looks at you through the eyeholes. 'You've walked with Ninian Hern,' she says. 'It's all over you. Opinions.' The ladle stops. 'Go on, then. It's Fastens' Eve. Say what you like to nobody.'".
@@ -86,7 +55,6 @@ Module gaunt "A Winter in Carth" {
     Says "She laughs, and holds the ladle out to the next bowl, and while she fills it she works a ring off her finger with her thumb and drops it on the step beside the copper. 'Remission,' she says. 'Show that at the Close Gate. It's no good anywhere else in the world, but in Gaunt it's the Lady Penitentiary's ring, and you owe nothing.' She does not look at you. 'Nobody gave it to you. It's Fastens' Eve.'".
     On discuss { Assert ringGiven(hawise). Assert at(ring, row_lane). }
   }
-  Rule ring_taken when carries(party, ring) and not spread(ring_taken) says "You pick the ring up off the step by the copper. It is still warm from her hand." { Assert spread(ring_taken). }
   Entity ring_taken: fact "the ring taken up".
   Action show_ring "Show the porter of the Close Gate the Lady Penitentiary's ring" at close_gate_street {
     Requires carries(actor, ring) and not shriven() and tallied(actor).
@@ -94,7 +62,5 @@ Module gaunt "A Winter in Carth" {
     On success { Set pains(actor) to 0. Retract forgedTally(actor). }
     Result "The porter looks at the ring through the grille for a long moment. Then he takes your tally, and with his knife he shaves every notch off it, slowly, one by one, until it is a smooth white stick, and gives it back. 'Remitted,' he says. He does not ask how.".
   }
-  // Moved, she does the one thing in her gift that is not the sentence: she sends her own physician to the gaol.
-  Rule hawise_sends_physician when hawiseMoved() and hernFailing(hern) and hernGaoled(hern) and not hernTended(hern) and not hernDead(hern) { Assert hernTended(hern). }
   Relation hernTended(group).
 }

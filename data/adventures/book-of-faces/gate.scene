@@ -1,0 +1,205 @@
+---
+id: ombra
+title: The Book of Faces
+---
+// ── The Gate of Strangers ─────────────────────────────────────────────────────────────────────────────────────────
+// The landward end of the city, and the one place in it that has to say what it is: a stair, a square, a Hospice with
+// nine beds for eleven Strangers, and a shop of pegs. Everything here teaches a rule of the city by doing it to the
+// company: nobody answers a bare face before the Ninth Bell, except the people whose office it is to; a mask is not
+// lodged; after the Ninth Bell a bare knock is received. The Gatehouse hall is the Warrant's (warrant.kyr).
+// ── The road and the Steps and the Square, by day and by night ──────────────────────────────────────────────────────
+SITUATION road-end-scene at road_end
+[id road_end_scene] [when publicHours()] *The delta road comes to an end all at once, as if it had been Named: a last flat stone, a lamp-post with its lamp unlit, and a board nailed to the post that reads BARE ARE REQUESTED TO PROCEED TO THE CUSTOMS STEPS, in a hand that has been requesting it for a long time. Past the board the silt gives way to water, and across the water, in the rain, Ombra: roofs, bridges, bell-towers and not one face.*
+[id road_end_night] [when privateHours()] *The delta road ends at a lamp-post whose lamp somebody has lit, for once, and left to the rain. Across the water the whole city has put its windows on, one at a time, and behind each window, you understand, somebody is sitting with their face in their lap. The board on the post says BARE ARE REQUESTED TO PROCEED TO THE CUSTOMS STEPS. After dark, it is not a request.*
+---
+SITUATION steps-scene at customs_steps
+[id steps_scene] [when publicHours()] *Forty wet steps go up from the water to the Gate, and all along them people are putting their faces on. A woman in a gull-domino ties her strings with her teeth. Two men in the same cowl hold each other's lanterns while they do up the buckles at the back. Every head turns a little away from you as you pass, politely, the way a street turns from a drunk, and you see that this is not rudeness but the whole of the law: there is nobody here to speak to you.*
+[id steps_night] [when privateHours()] *The Customs Steps after the Ninth Bell are bare, wet, and nearly empty. A lantern burns in a bracket, and beside the Gate's low door a bell-pull has been labelled, in neat black paint, KNOCK BARE. Someone has hung a domino on the lantern-bracket and left it for the rain to have.*
+---
+SITUATION square-scene at gate_square
+[id square_scene] [when publicHours()] *Strangers' Square is the only place in Ombra with a name that admits what it is: a paved yard in the rain with the Gatehouse on one side, the Hospice on another, and on the third the Wardrobe Annex with its pegs in the window like a crowd that has just looked away. Over the Hospice door, in plain black on plain white, one word: BARE. Across the square the city goes to work in disguise: porters in the Cockle's cream domino, a Heron-clerk with his cowl pulled forward against the wet, and a pair of grey Watch dominoes who look neither left nor right and see everything.*
+[id square_night] [when privateHours()] *The square after the Ninth Bell: shutters closed, lamps lit, the masks gone indoors with the people who wore them. One Watch domino stands under the Gatehouse lamp in the rain, being nobody at a steady pace. Over the Hospice door a lamp is lit, and the white of the door is the whitest thing in the quarter.*
+---
+SITUATION hall-scene at hospice_hall
+[id hall_scene] [when publicHours()] *The Hospice hall is the loudest room in Ombra, and it takes a moment to see why: everyone in it is bare. Benches, a stove that smokes according to the wind, a long table with a ledger and a hand-bell on it, and thirty feet of damp strangers all talking at once, in the voices of people who were silent in the street an hour ago and are making it up. It is the one room in the city where, by day, a face is spoken to.*
+[id hall_night] [when privateHours()] *The Hospice hall at night: the stove banked, the benches pushed to the walls, a lamp on the long table beside the ledger and the bell. The talk is down to a mutter from the dormitory. On a nail by the dormitory door hangs a string, a yard of it, grey with handling, with a knot in it for every one of the Bare who has died under this roof.*
+---
+SITUATION dorm-scene at hospice_dorm
+[id dorm_scene] [when publicHours()] *Nine cots in two rows under a long window, each with a number painted on the headboard and a folded sheet stamped with the same number. Two men sleep on the floor between them by an arrangement that has been agreed and is never discussed. By day the dormitory is empty but for whoever is sleeping off something, and the rain on the window is the only conversation.*
+[id dorm_night] [when privateHours()] *Nine cots and eleven sleepers, and the breathing of all of them, in several keys. The window has a lamp in it. Somebody has put a candle-stub on the sill by the cot at the end, and not lit it, as one keeps a place at table.*
+---
+SITUATION annex-scene at annex_counter
+[id annex_scene] [when publicHours()] *A shop of pegs. Thousands of them: the domino and cowl of every trade in Ombra hung by their strings from rails to the ceiling, so that the room seems full of a crowd that has that moment looked away. Behind a counter the width of a coffin a long young man writes in a book, and does not look up. Over the counter, a card: FACES BY THE DAY. THE OFFICES ARE NOT RENTED.*
+[id annex_night] [when privateHours()] *The Annex shuttered, the pegs hung up in the lamplight, strings straight down, and every domino turns a quarter-inch when the stove ticks, and back. A single lamp burns on the counter, and by it, with something across his knees, the clerk sits up.*
+---
+PERSON peck: Absalom Peck, at hospice_hall
+Role "the oldest of the Hospice's Bare". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*In the best place by the stove, in a chair that everyone has the tact to leave to him, an old man sits with a bottle between his boots and the gravity of a bishop. His coat was good once; you can see the ghost of gold-and-white braid where it was picked off, thread by thread, by somebody patient.*
+ABSALOM (he says) (with great courtesy). A new one. Sit, sit; you are the weather's guest. I should rise, but I have given it up. Peck. Absalom Peck, since you will have it from the Mother in any case; do not trouble to look as if it meant anything. It used to.
+AGAIN:
+ABSALOM (says the old man) (and lifts a hand an inch, as a hat). Ah.
+JOINS:
+*The old man gets up, which takes some time, and takes his stick from where it leans, and his hat.*
+ABSALOM (he says) (to nobody). A walk. I have not had one with somebody since the Sluice.
+LEAVES:
+*The old man lowers himself, with great care, as one lowers something hot.*
+---
+// Days of his decline, told to whoever is in the room.
+SITUATION peck-hall-cough at hospice_hall
+[id peck_hall_cough] [if peck is at hospice_hall] [if from day 4] [when day(clock) < 6 and not gt_peck_easy(peck)] *By the stove the old man's cough has got into the hall's general noise, and the hall has made a space for it.*
+[id peck_hall_easy] [if peck is at hospice_hall] [when gt_peck_easy(peck)] *The old man by the stove has a blanket over his knees that Mother Tibb is pretending she did not knit, and the bottle by his boot has gone. He sits as a man sits who is waiting for a ferry and is in no hurry for it.*
+[id peck_hall_betrayed] [if peck is at hospice_hall] [when gt_peck_given(peck) and not gt_peck_gone(peck)] *The old man has turned his chair to face the wall. It is the first time anyone has seen him do it. The Hospice has understood that something has been said to somebody, and it is being polite about it in the loud, practised way of a room that has been betrayed before.*
+---
+SITUATION peck-dorm-cot at hospice_dorm
+[id peck_dorm_cot] [if peck is at hospice_dorm] [if from day 6] [when not gt_peck_easy(peck) and not gt_peck_gone(peck)] *In the end cot, the old man lies propped on three pillows with his eyes open, breathing like a man carrying water up a stair. The candle-stub on the sill beside him has been trimmed, and is not lit.*
+[id peck_dorm_empty] [when gt_peck_gone(peck)] *The end cot has been stripped to its ticking, and the sheet folded on it, number nine, with its corners to the corners. On the sill a candle-stub has been lit, and burned down to the saucer, and nobody has taken the saucer away.*
+---
+SITUATION peck-hall-gone at hospice_hall
+[when gt_peck_gone(peck)] *The best chair by the stove stands empty, and nobody has sat in it, and nobody will before the Novena is out. On the nail by the dormitory door the string has a fresh knot in it, tied tight by someone who did not want to tie it.*
+---
+EVENT gt_peck_given_word once when gt_peck_given(peck) and not gt_peck_gone(peck) and at(party, hospice_hall)
+*A Watch domino has been to the Hospice, and gone, and left behind it a card in the ledger in Mother Tibb's hand: ATTEND. The old man has read it, and has read it again. He says nothing. It is not what he has been waiting for, and he knows who it was that told them.*
+---
+EVENT gt_hospice_refuses_cold when company(?c) and gt_peck_wounded(peck) and not refusesService(tibb, ?c)
+(Assert refusesService(tibb, ?c).)
+---
+EVENT gt_hospice_refuses_given when company(?c) and gt_peck_given(peck) and not refusesService(tibb, ?c)
+(Assert refusesService(tibb, ?c).)
+---
+// ── The Hospice's other Bare ──────────────────────────────────────────────────────────────────────────────────────
+// Eleven Strangers in nine beds: a few of them to be met by day, in the loudest room in Ombra, and by night, when
+// they are what they have been all day. Each is a small stranger in a city of masks, and each would be a joke if a
+// city of masks did not, from the point of view of anyone who has to live in it, make so much sense.
+PERSON gt_ilbrand: Master Ilbrand Voss, at hospice_hall
+Role "a cartographer, with a drawing-board on his knees" when at(gt_ilbrand, hospice_hall).
+Role "a cartographer, drawing by the dormitory window" when not at(gt_ilbrand, hospice_hall). Ancestry human.
+Peaceable. Pronouns he. Manner stoic.
+*A long man with the hands of a surgeon and the coat of a man who has not been home is drawing on a board across his knees, and does not look up.*
+MASTER (he says) (to the paper). Voss. Cartographer. If you wish to be on the map you will have to hold quite still, and not look at me.
+AGAIN:
+MASTER (says Master Voss) (pleasantly, and goes on drawing). Do not look at me.
+---
+PERSON gt_dorcas: Dorcas Ammet, at hospice_hall
+Role "a pilgrim of the Gentle Sun, in a straw hat, with a letter of introduction" when at(gt_dorcas, hospice_hall).
+Role "a pilgrim of the Gentle Sun, asleep in her straw hat" when not at(gt_dorcas, hospice_hall).
+Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*A stout woman in a straw hat, with a letter of introduction held out in front of her like a lantern, rises from a bench as you pass, and sits down again.*
+DORCAS (she says). I came four hundred miles, (beat) to see the Face of Faces. They say it shines.
+*She turns the letter over.*
+DORCAS. I have been told, by nine people, very politely, that it is not seen. I do not mind. I am a pilgrim; it is the walking I am for.
+AGAIN:
+DORCAS AMMET (comfortably, to the room). Four hundred miles.
+---
+PERSON gt_quill: Cyprian Lorimer, at hospice_hall
+Role "a physiognomist, with a tray of lenses". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*A plump man in a coat the colour of a wet fox opens a tray on his knees, and every lens on it flashes at once.*
+CYPRIAN (he says). Cyprian Lorimer, Physiognomist, late of Four Cities. Lenses of the Honest Eye, madam, sir, two coin, guaranteed to find the face under any mask in Ombra. The Watch has twice asked me to stop, which is the best testimonial a man can have.
+AGAIN:
+CYPRIAN (says Mr Lorimer) (and flashes the tray). The Honest Eye!
+---
+PERSON gt_maro: Maro Tilt, at hospice_hall
+Role "a drummer from the Marches, refused a trade-mask". Ancestry human. Peaceable. Pronouns he.
+Manner cheerful.
+*A brown man with a drum on a strap between his knees taps out something on its rim, and stops, and looks at his fingers as if they had done it by themselves.*
+MARO (he says). Maro Tilt, of the Marches. I play. I went to the Annex for a face and the clerk said a drum is not a trade; I said a drum is all of them. He said he was very sorry. They are all very sorry.
+*He taps once more, softly.*
+MARO. I am told I may not drum in the Hospice. I am drumming very quietly.
+AGAIN:
+*Maro Tilt taps the rim of his drum once, as one says hello with a finger.*
+---
+EVENT gt_lodgers_day when hour(clock) >= 8 and hour(clock) < 20 and (not at(gt_ilbrand, hospice_hall) or not at(gt_dorcas, hospice_hall) or not at(gt_quill, hospice_hall) or not at(gt_maro, hospice_hall))
+(gt_ilbrand to hospice_hall) (gt_dorcas to hospice_hall) (gt_quill to hospice_hall) (gt_maro to hospice_hall)
+---
+EVENT gt_lodgers_night when (hour(clock) >= 20 or hour(clock) < 8) and (not at(gt_ilbrand, hospice_dorm) or not at(gt_dorcas, hospice_dorm) or not at(gt_quill, hospice_dorm) or not at(gt_maro, hospice_dorm))
+(gt_ilbrand to hospice_dorm) (gt_dorcas to hospice_dorm) (gt_quill to hospice_dorm) (gt_maro to hospice_dorm)
+---
+// The default: Moll cannot keep it past the fourth noon; and if the company keeps it past the Swap, the Swap comes.
+EVENT gt_moll_posts once when day(clock) >= 4 and hour(clock) >= 12 and gt_moll_asked(party) and not gt_letter_held(party) and not gt_letter_done(party) and not gt_letter_lost(party)
+*Word comes across the square, as it does, by the way of nobody saying anything: Moll was seen at noon at the post-box outside the Annex, with a letter folded eight times, and then not.*
+(gt_letter_lost)
+---
+EVENT gt_swap_comes once when swapNight() and gt_letter_held(party) and not gt_letter_done(party) and not gt_letter_lost(party)
+*At the Ninth Bell, somewhere across the water, a man in a cockle-domino stands at a ferry stage in the rain with a lantern, and waits for a woman who has been told nothing. You still have the letter.*
+(gt_letter_lost)
+---
+SITUATION moll-trust at annex_counter
+[if gt_moll_trust] *On a peg by the counter, apart from the rest, a gull-domino hangs with a card on it in a small clerk's hand: HELD. The clerk glances at it, when he thinks you are not looking, as one glances at a window with a light in it.*
+---
+// ── What became of them (the closing account) ──────────────────────────────────────────────────────────────────────
+EVENT gt_fate_peck_name once when newsHour() and gt_via_name(peck)
+*Of Absalom Peck: he has stopped holding the bottle, which Mother Tibb waited eleven years for him to do, and misses it as one misses a hat. He sits by the stove in the ghost of his gold-and-white coat and tells the loud hall, whether it asks or not, that his name was said to him once by a stranger, kindly, and that it still works. Nobody asks which stranger. He does not say.*
+---
+EVENT gt_fate_peck_vigil once when newsHour() and gt_via_vigil(peck)
+*Of Absalom Peck: he says the best conversation of his life was a night in which nobody spoke. He has since offered the same to the Hospice's other Bare in rotation, sitting on the ends of their cots with a flask of tea, saying nothing; Mother Tibb allows it, as cheaper than a Chaplain and, on the whole, more effective.*
+---
+EVENT gt_fate_peck_cast once when newsHour() and gt_via_cast(peck)
+*Of Absalom Peck: there is a face on the Wall of Faces that was not there before, in a niche that has stood empty for thirty-one years: plaster, with a straw-hole in each nostril, and no name under it. Madame Pavane's apprentices take it for a practice piece. He goes to look at it on Thursdays and says nothing to it, and it, with the tact of all the Wall's faces, says nothing back.*
+---
+EVENT gt_fate_peck_chapel once when newsHour() and gt_via_chapel(peck)
+*Of Absalom Peck: there is a lamp in the rack by the Chapel door that nobody lit, for a name nobody can say, and the Chaplain's boy has been told to keep it trimmed. The old man comes on the first of each month with his hat in his hand, and stands in front of it for the length of a candle, and goes home; and the Chapel, which has seen worse, lets him.*
+---
+EVENT gt_fate_peck_confession once when newsHour() and gt_via_confession(peck)
+*Of Absalom Peck: he has been shriven, and does not say of what. The Chaplain, who knows nothing, says only that the old man now comes to the second Mass and kneels at the back and sings, a little flat, the hymn the Bare are not supposed to know.*
+---
+EVENT gt_fate_peck_given once when newsHour() and gt_peck_given(peck)
+*Of Absalom Peck: the Watch sent for him, and a corporal came with a hired Heron mask that he could not tie, and he was read his own name from a paper by a clerk who did not know it was one. He gave them nothing. He turned his chair to the wall, and died on the seventh night with the Watch's card under the pillow. The statement taken from him says, in full: NOTHING. It is signed.*
+---
+EVENT gt_fate_peck_gone once when newsHour() and gt_peck_gone(peck) and not gt_peck_given(peck) and not gt_peck_wounded(peck)
+*Of Absalom Peck: he died on the seventh night in the end cot, with the candle-stub lit on the sill, which Mother Tibb trimmed and lit herself, there being no white mask to do it. The Brothers came with the barrow and asked which, and she gave them the string. He lies in the cloister garth under a knot; and what he knew of the Sluice year went in with him, and the city has not noticed.*
+---
+EVENT gt_fate_peck_pressed once when newsHour() and gt_peck_gone(peck) and gt_peck_wounded(peck)
+*Of Absalom Peck: he did not speak again to the one who had pressed him, and died on the seventh night with his face to the stove-end of the dormitory. He had told it, in the end, to someone who asked as if they had the right. It is the last thing the Hospice remembers him saying, and nobody is wholly sure he was wrong to resent it.*
+---
+EVENT gt_fate_tibb_gone once when newsHour() and gt_peck_gone(peck)
+*Of Mother Tibb: forty-two knots on the string by the dormitory door, and the last tied three times and loosened twice. She will not say whether she is sorry. She has moved the best chair away from the stove, and moved it back.*
+---
+EVENT gt_fate_tibb_easy once when newsHour() and gt_peck_easy(peck)
+*Of Mother Tibb: the string by the dormitory door has forty-one knots, and she says that will do. There is a rug on the best chair now, and she says it is for the cold, and that no one is to speak of it.*
+---
+EVENT gt_fate_tibb_face once when newsHour() and faceTaken(party)
+*Of Mother Tibb: she walked you to the Gate herself, in the grey half-mask, and came back alone, and wrote in the ledger in the column for it, with great neatness, one. On Thursdays she goes to a stall in the Drip and buys two rolls, and eats one on the bridge, and leaves the other on the rail for a person who will not know whose it is.*
+---
+EVENT gt_fate_tibb_shut once when newsHour() and gateShut(party)
+*Of Mother Tibb: when the Gate was shut on the Bare she kept the Hospice door on the latch against the order, and nine beds held eleven, and then fifteen, and a ledger that has never been wrong was wrong, with great care, for as long as the rain lasted.*
+---
+EVENT gt_fate_moll_rill once when newsHour() and gt_letter_rill(party)
+*Of Ferris Moll: he has taken to looking people in the face. It is not that the pegs have moved; a ferrywoman who came for a domino stood looking at him, and said she had heard of him, and he found she had a face. He still turns out the lining of every returned domino. It is not for letters now. It is for the pleasure of finding there is nothing.*
+---
+EVENT gt_fate_moll_cosimo once when newsHour() and gt_letter_cosimo(party)
+*Of Ferris Moll: a Weights-clerk in the Heron has been to the Annex, and stood at the counter, and asked for the Gull for a day, and paid, and gone. Moll has nothing to say of it, and the book has a column for it, which he made himself, and which says: Returned.*
+---
+EVENT gt_fate_moll_watch once when newsHour() and gt_letter_watch(party)
+*Of Ferris Moll: he does not look at the counter any more; he looks at the door. He has put the pegs in a new order, so that the Gull hangs where the Owl was, and says it is a precaution. He does it again every morning, in case anyone noticed.*
+---
+EVENT gt_fate_moll_lost once when newsHour() and gt_letter_lost(party) and not gt_letter_rill(party) and not gt_letter_cosimo(party) and not gt_letter_watch(party)
+*Of Ferris Moll: a letter folded eight times was posted to Nobody from the Annex's own box, and burned at noon on the ninth day with the rest of the Nobodies, and is, in that sense, as private as it was meant to be. He has not told the book. It sits in the book, in the space where he did not write it.*
+---
+EVENT gt_fate_ilbrand once when newsHour()
+*Of Master Ilbrand Voss: his map of the Gate has been bought for the Chapel's Registry, where it hangs on the stair with its forty-seven ovals, and the Chaplain says it is the only plan of Ombra in which every citizen has been got right.*
+---
+EVENT gt_fate_dorcas once when newsHour()
+*Of Dorcas Ammet: she stood on the Chapel steps till dusk and saw the backs of a great many heads, and the rain on the white of the door; she says it shone. She has written home that the Face of Faces is a perfectly ordinary face, and that it is the not-looking that does it, and that she would advise nobody to come.*
+---
+EVENT gt_fate_quill_lens once when newsHour() and gt_lens_bought(party)
+*Of Cyprian Lorimer: he is the happiest man in Ombra, with one satisfied customer; he tells the story of the Bare who bought a Lens of the Honest Eye to everyone he meets, and in his telling you were taller, and found a face.*
+---
+EVENT gt_fate_quill once when newsHour() and not gt_lens_bought(party)
+*Of Cyprian Lorimer: he sold the last of the lenses at the Drawing to a party of Heron-clerks, at twice the price, who held them up to the Chapel door and said they could see the whole matter quite clearly. He is putting up his prices for the next.*
+---
+EVENT gt_fate_maro once when newsHour()
+*Of Maro Tilt: on the last night he drummed, very softly, in the Hospice, and the Mother did not stop him; and in the Square a Watch domino was seen to tap, once, on the Gatehouse door, in time.*
+---
+EVENT gt_fate_tibb_said_yes once when newsHour() and gt_face_yes(party) and not faceTaken(party)
+*Of Mother Tibb: you told her you would take the face, and did not, and she has not mentioned it. She goes on Thursdays to the stall in the Drip all the same, and buys two rolls.*
+---
+EVENT gt_fate_tibb_said_no once when newsHour() and gt_face_no(party) and faceTaken(party)
+*Of Mother Tibb: you told her you would not take it, and took it, and she says that is the way it is always done, and that she has never been so glad to be lied to.*
+---
+EVENT gt_fate_tibb_kin_none once when newsHour() and gt_kin_none(party)
+*Of Mother Tibb: the knot she tied for you on the first morning, to save time, still hangs by itself on the nail behind the table, a hand's breadth from the others. She has not moved it. She says she will not until it is asked for.*
+---
+EVENT gt_fate_tibb_kin_named once when newsHour() and gt_kin_named(party)
+*Of Mother Tibb: on the tenth morning she wrote, to the name you gave her, whatever it was, that the Bare in question had been well. She does not know whether it was a true name. She says that does not make the letter untrue.*
+---
+SITUATION tibb-summons at hospice_hall
+[if gt_summoned] *On the open page of the ledger, in column four, where Mother Tibb has lately written SUMMONS in a hand that is a little too neat, a second ink has been gone over the word, to be sure of it.*

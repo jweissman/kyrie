@@ -1,0 +1,15 @@
+---
+id: sennet
+title: The Grand Tour
+---
+SITUATION engine-waiting at engine_room
+[if engineLeave] [when not engineRunning(sennet_bay)] *The merfolk are here, all of them, the whole Whelm, holding the paddles of the great wheel in silence, waiting for you.*
+---
+SITUATION whelm-dark at drowned_street
+[when engineRunning(sennet_bay)] *The lamps of the Whelm are out. Chandlers' Row is black, and full of the sound of the merfolk calling to each other in the dark.*
+---
+EVENT engine_stops when engineRunning(sennet_bay) and watch(clock) >= engineSince(sennet_bay) + 144
+(Retract engineRunning(sennet_bay).)
+---
+SITUATION shaft-waiting at shaft_foot
+[when engineRunning(sennet_bay)] *The cage at the foot of the shaft is humming, and its door stands open.*

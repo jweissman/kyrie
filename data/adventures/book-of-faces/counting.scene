@@ -1,0 +1,125 @@
+---
+id: ombra
+title: The Book of Faces
+---
+EVENT ct_pound_rides once when day(clock) >= 7 and hour(clock) >= 9 and not ct_pound_true(party)
+*The Drip's bread has been light for a year, and cheap, and the Drip has decided, on the whole, to be glad of it. A woman at the end of the Row says that it is not cheating if everyone has agreed not to look. She is, in her way, quite right; and the hook goes on swinging.*
+---
+EVENT ct_fenn_office when hour(clock) >= 8 and hour(clock) < 20 and not ct_fenn_leaves() and not at(fenn, locks_office)
+(fenn to locks_office)
+---
+EVENT ct_fenn_home when (hour(clock) >= 20 or hour(clock) < 8) and not ct_fenn_leaves() and not at(fenn, ct_fenn_room)
+(fenn to ct_fenn_room)
+---
+EVENT ct_fenn_away when ct_fenn_leaves() and not at(fenn, offstage)
+(fenn to offstage)
+---
+EVENT ct_fenn_returns when ct_fenn_bolted(fenn) and day(clock) >= ct_fenn_back(fenn) and hour(clock) >= 8
+(Retract ct_fenn_bolted(fenn).)
+---
+EVENT ct_calms when hour(clock) >= 8 and hour(clock) < 9 and (ct_fenn_wary(fenn) or ct_fenn_stiff(fenn) or ct_lacke_stiff(lacke))
+(Retract ct_fenn_wary(fenn).) (Retract ct_fenn_stiff(fenn).) (Retract ct_lacke_stiff(lacke).)
+---
+// The strongroom lock; picked, or opened with Ashlin's key. By day, with the Warden in his office, it is a bad place to
+// be found.
+THING ct_strong_lock: the strongroom lock, on strongroom_door
+LOCKED (blocking). The strongroom's small door is locked, a brass lock the size of a hymn-book, with the Office's seal wired across the keyhole.
+OPEN. The strongroom's small door stands open.
+Change pick "Pick the strongroom lock" from locked to open needing lockwork.
+Change unlock "Unlock the strongroom with Ashlin's key" from locked to open needing ct_strong_key.
+---
+EVENT ct_caught_in_strongroom once when at(party, locks_strongroom) and at(lacke, locks_office) and publicHours()
+*The small door opens behind you. 'The Office,' says the Key, in the keyhole voice, 'does not receive in its strongroom.' The brass face regards you without any expression at all, and a bell is rung, in the office, by someone who has been waiting a long time to ring it.*
+(Increase heat(party) by 2.)
+---
+SITUATION ct-strong-burned at locks_strongroom
+[when ct_lacke_burned(lacke)] *On the shelf where the Lock-tax of the last nine years stood, there is a heap of grey flakes, and a smell of leather. Whoever did it was careful not to hurry.*
+---
+SITUATION ct-office-empty at locks_office
+[unless lacke is at locks_office] [when ct_lacke_end(lacke) >= 1 and publicHours()] *The green chair is empty. On its arm the brass lock is open, and the Key hangs on its peg beside the chair, where a clerk has hung it with a duster over it, as one covers a mirror.*
+---
+// What follows from the Lock-tax's end, for Ashlin and for the Office.
+EVENT ct_fenn_unburdened once when ct_lacke_end(lacke) >= 1 and ct_lacke_end(lacke) != 3 and ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn)
+*In the Warden's office a Heron is seen to take the green chair, by right of the Board, for the length of a morning, to see how it feels; and to get up again, and take her own stool, and her own pen. It is understood that she has been offered the desk, and has said she will think.*
+---
+// ── What became of them ───────────────────────────────────────────────────────────────────────────────────────────────
+EVENT ct_fate_lacke_named once when newsHour() and ct_lacke_end(lacke) == 1
+*Of Ser Corvin Lacke: Named at noon in the Row, with every grudge of nineteen years come up the street after the name like gulls after a net. He has kept the clocks. They are, in the room he has been let, in agreement for the first time: there is only one of them, and it is wrong by eleven minutes.*
+---
+EVENT ct_fate_lacke_laughed once when newsHour() and ct_lacke_end(lacke) == 2
+*Of Ser Corvin Lacke: laughed off the floor of the Exchange by a lampoon in the Wet Stage's own pen, and gone home on the Board's note that he was unwell. He winds the clocks still. It is said he laughs, sometimes, in the middle of it, alone, like a man hearing a joke told about someone he used to know.*
+---
+EVENT ct_fate_lacke_fled once when newsHour() and ct_lacke_end(lacke) == 3
+*Of Ser Corvin Lacke: gone from the Row before light on the seventh day with a travelling-trunk, and the stair-door open on forty clocks, which stopped, one by one, over the week, each at its own hour. The last, a gilt heron, struck a quarter to, and did not go on.*
+---
+EVENT ct_fate_lacke_resigned once when newsHour() and ct_lacke_end(lacke) == 4
+*Of Ser Corvin Lacke: wrote his letter to the Board on the ninth night, with a ribbon on the right thing, and made the Lock-tax good as far as his means ran. He was Spent with his face on. On the tenth morning he was seen in the Collegium, buying a clock that gains eleven minutes a day, and showing it to everyone.*
+---
+EVENT ct_fate_lacke_key once when newsHour() and ct_lacke_end(lacke) == 5
+*Of Ser Corvin Lacke: has no Office now, and no brass to hide in, and does not appear to know what to do with his face. The Key hangs wherever the Bare keeps it. He sits among forty clocks and is, for the first time in his life, exactly the age on his forehead.*
+---
+EVENT ct_fate_lacke_unmet once when newsHour() and ct_lacke_end(lacke) == 0
+*Of Ser Corvin Lacke: the strongroom's chimney smoked on the sixth day, and the Key sat the ninth night in its green chair, and the nineteen years went on. He is a man who has not been come to, and has gone on being himself with great punctuality.*
+---
+EVENT ct_fate_fenn_cowed once when newsHour() and ct_fenn_cowed(fenn)
+*Of Naomi Ashlin: left the Row on the day after, with one case, and her mother's ginger-cake book in no one's hands but yours. Nobody could say which coach. The Warden's office has a new Heron, who signs what she is given.*
+---
+EVENT ct_fate_fenn_free once when newsHour() and ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn) and ct_lacke_end(lacke) >= 1
+*Of Naomi Ashlin: the Board has offered her the desk, and she has said she will think. She has begun to take her cowl off at the door of her own room on her own stair, and to leave the true sums, in a clear hand, on the Warden's desk, with a note: A SUM HAS NO FACE.*
+---
+EVENT ct_fate_fenn_waits once when newsHour() and ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn) and ct_lacke_end(lacke) == 0
+*Of Naomi Ashlin: she gave the book, and the Key sat on, and she goes in every morning in the Heron, to a green chair with someone in it, and signs. It is worse than before, and also easier. She has stopped hiding the pen.*
+---
+EVENT ct_fate_fenn_told once when newsHour() and not ct_fenn_yields(fenn) and ct_fenn_trust(fenn)
+*Of Naomi Ashlin: she told you what she could, and no more, and goes on copying the true sums into her mother's book at night, a column at a time. She says it is the only form of prayer a clerk is allowed. Someone, she says, sat with her once.*
+---
+EVENT ct_fate_fenn_unmet once when newsHour() and not ct_fenn_yields(fenn) and not ct_fenn_trust(fenn)
+*Of Naomi Ashlin: still the signing hand. She copies, by night, and does not say. She will be the clerk who knew, if it is ever asked, for as long as nobody asks her.*
+---
+EVENT ct_fate_assessor_exposed once when newsHour() and ct_pound_exposed(party)
+*Of Hanne Orrow: she lodged the first Complaint of Short Weight the Hall has accepted in thirty years, over a Mask's name, on a form that did not leave a space for a man. She bakes still, in her own face, at four, and weighs the Drip's bread on Thursdays on the Honest Beam, where it is, now, exact.*
+---
+EVENT ct_fate_assessor_true once when newsHour() and ct_pound_true(party) and not ct_pound_exposed(party)
+*Of Hanne Orrow: the Hall did nothing. The hook corrected itself, the way a tide does, and she wrote 'noted' on a Thursday in her flat bronze hand. She has been seen, on the Drip side of the quay, standing very still before a loaf.*
+---
+EVENT ct_fate_assessor_untold once when newsHour() and not ct_pound_true(party)
+*Of Hanne Orrow: weighs the Drip's bread by hand on Thursdays, fifteen ounces, and has told nobody. She will go on being the woman in the bronze, on a high stool, until she is Spent; and be remembered, at the end of her year, for a very clean beam.*
+---
+EVENT ct_fate_cob_owned once when newsHour() and ct_cob_owned(party)
+*Of Cob Hallard: he walked the pound to the Hall in the rain with his domino in his hand, and was given a new one, with the Hall's stamp, and told it was not his fault. He did not believe it. He weighs the Drip's bread to the ounce now, and shouts the weight out, to show anyone who will look that he is not hiding it.*
+---
+EVENT ct_fate_cob_shamed once when newsHour() and ct_cob_shamed(party)
+*Of Cob Hallard: told by the Hall that he has been mistaken, in a form with no space for his name, and he has been a very quiet man since. His father's pound is a thing he sometimes sits and looks at, in the evenings, in a shop where it hangs in a net on a nail with its stamp taken off.*
+---
+EVENT ct_fate_cob_swapped once when newsHour() and ct_pound_swapped(party)
+*Of Cob Hallard: found the pound true on its hook one morning, and has said nothing about it to anyone, and pats it, from time to time, a little more carefully than he used to.*
+---
+EVENT ct_fate_cob_mended once when newsHour() and ct_pound_true(party) and not ct_pound_swapped(party) and not ct_cob_owned(party) and not ct_cob_shamed(party)
+*Of Cob Hallard: the pound on his hook was seen to in the night by hands he never learned, and he has taken the beam apart twice since, to find what the brokers did to it, and found nothing; he is not a man who will ever know what was the matter, and is the better for it.*
+---
+EVENT ct_fate_rainwives once when newsHour() and ct_rain_thanks(party)
+*Of the Rain-Wives: they kept a column on their door, in chalk, headed SOMEBODY, for the Bare who put twenty-five coin on their board and would not be told what face to be thanked in; and they will not rub it out, whoever it was.*
+---
+EVENT ct_fate_cob_unmet once when newsHour() and not ct_pound_true(party)
+*Of Cob Hallard: he pats the market's pound on its hook, and weighs the Drip's bread by it, to the last loaf, and not a loaf has gone out under; he believes it to the end.*
+---
+EVENT ct_fate_marl_paid once when newsHour() and ct_marl_paid(party) and ct_fund_given(party)
+*Of Ambrose Tebbit: paid twenty-five coin for his weather, and saw it, in chalk, in the Drip's bakers' column, headed SOMEBODY. He eats his cake at the corner table of the Tally with a certain care, as of a man who has had a lesson in what a farthing is for.*
+---
+EVENT ct_fate_marl_kept once when newsHour() and ct_marl_paid(party) and not ct_fund_given(party)
+*Of Ambrose Tebbit: paid his twenty-five and did not forget whom to. A note went round the Row, with no hand, about a Bare who took the Exchange's coin; and the Drip's loaf is a farthing dearer by the Hall's order, and the Drip knows nothing of him.*
+---
+EVENT ct_fate_marl_bluffed once when newsHour() and ct_marl_bluff_won(party)
+*Of Ambrose Tebbit: saw to the hook by morning, and said nothing, and was never named, and has been, ever since, a little too polite to you in any street.*
+---
+EVENT ct_fate_marl_rides once when newsHour() and not ct_pound_true(party)
+*Of Ambrose Tebbit: weighs the millers' flour in against the Drip's pound, an ounce on the pound, as he has for ten years. He calls it weather, and believes, with great sincerity, that it is.*
+---
+EVENT ct_fate_marl_lost once when newsHour() and ct_pound_true(party) and not ct_marl_paid(party) and not ct_marl_bluffed(party)
+*Of Ambrose Tebbit: lost his ounce to nobody he could name, and has had to find another weather. He is said to have opened a dispute with the sky.*
+---
+EVENT ct_fate_drip_dear once when newsHour() and ct_loaf_dear(bread_market)
+*Of the Drip's bread: a loaf is a penny and a farthing by the Hall's own beam, and the Drip says that it was cheaper to be cheated. It says so in the Drip's way, which is to bake very well, and to charge for it.*
+---
+EVENT ct_fate_drip_paid once when newsHour() and ct_pound_true(party) and not ct_loaf_dear(bread_market)
+*Of the Drip's bread: a loaf is a penny, to the ounce, and sixteen; and nobody in the Sleeve can say who has paid the difference, and a column in chalk on the Rain-Wives' door says SOMEBODY.*

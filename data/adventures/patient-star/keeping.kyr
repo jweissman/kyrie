@@ -11,7 +11,6 @@ Module season "The Patient Star" {
   Place deep_time "deep time" is wilderness within kept_imbar at 2, 0.
   Place far_east "far east of Imbar's known lands" is wilderness within kept_imbar at 2, 1.
   Place wall_site "the Outer Wall" is site within kept_imbar at 3, 0.
-
   Place tideline "the Tideline" is room within shore at 0, 0 outdoors.
   Place collar_years "the Collar's years" is room within kept_plateau at 0, 0 outdoors.
   Place year_zero "the night of the Unlidding" is room within kept_plateau at 1, 0 outdoors.
@@ -24,7 +23,6 @@ Module season "The Patient Star" {
   Place separation "the Separation" is room within deep_time at 1, 0 outdoors.
   Place absence "an absence" is room within far_east at 0, 0.
   Place outer_wall "the Outer Wall" is room within wall_site at 0, 0 outdoors.
-
   // In: a living hand on Ithmar, with whoever touches that person. Out: walk back to the shore and step through.
   // Without Ithmar, only where you came in; with it, anywhere.
   Relation cameInAt(group, place).
@@ -52,12 +50,7 @@ Module season "The Patient Star" {
   // Every step through the Keeping with the jewel lays one of the wearer's own moments into its setting: a memory gone,
   // and everyone else forgets that moment too.
   Relation stepPaid(group, passage).
-  Rule step_costs when tookWay(?c, ?w) and keepingWay(?w) and carries(?c, ithmar) and not stepPaid(?c, ?w) and memories(?c) >= 1
-    says "Something of yours goes into the jewel's setting as you step: a morning, a face, a word somebody said once. You do not know which. Nobody does." {
-    Decrease memories(?c) by 1. Assert stepPaid(?c, ?w). }
-  Rule step_paid_clears when stepPaid(?c, ?w) and not tookWay(?c, ?w) { Retract stepPaid(?c, ?w). }
   Observe no_past near party when memories(party) == 0 "You have stepped so often that there is almost nothing behind you. You remember Saro. You do not remember why.".
-
   // Inward: back in time. Near the shore, a year an hour.
   Passage to_collar_years "inland, thirty years" is path between tideline and collar_years taking 32 hours.
   Passage to_year_zero "inland, three hundred and fifty years" is path between collar_years and year_zero taking 14 days.
@@ -81,7 +74,6 @@ Module season "The Patient Star" {
     On success { Assert strikes(archivore_bite, actor). }
     Result "There are no landmarks. You walk a day and do not know if it was a day or a century, and something like a page turning follows you, and bites.".
   }
-
   // K1: the Tideline. Everything in Imbar that is happening now is here, still soft: a scrying ground.
   Observe tideline_scene at tideline when true "A shore where the present is setting, like wet sand hardening. Everything in Imbar that is happening now is here, still soft; you can walk across it and see any place you choose, as it is this minute.".
   Observe tide_orrel at tideline when at(amaru, barracks) "In New Orrel, this minute, an old king lies on a cot under three blankets and looks at a ceiling.".
@@ -91,11 +83,7 @@ Module season "The Patient Star" {
   Observe tide_saro at tideline when not travelsWith(saro, party) "At the Tip of the Undersun, this minute, a woman with no temperature lays a course and calls its syllable.".
   // Standing still on the Tideline, a visitor begins to set into the present.
   Measure tideWatches(group).
-  Rule tide_counts when at(party, tideline) { Increase tideWatches(party) by 1. }
-  Rule tide_resets when not at(party, tideline) and tideWatches(party) > 0 { Set tideWatches(party) to 0. }
   Observe tide_setting near party when at(party, tideline) and tideWatches(party) >= 4 "Your feet have sunk into the shore to the ankle, and it is hardening around them. Your own hand, when you lift it, comes up slowly.".
-  Rule tide_takes when at(party, tideline) and tideWatches(party) >= 6 and not setInPresent(party) says "The present sets around you, and you are kept." {
-    Assert setInPresent(party). Assert hobbled(party). }
   Relation setInPresent(group).
   Person shore_remembrancer "a Remembrancer of the shore" at tideline {
     Role "a servant of the Virina, tall, made of the sound of bells". Peaceable. Pronouns they.
@@ -105,8 +93,6 @@ Module season "The Patient Star" {
     Says "'Cut,' says the Remembrancer, in bells. 'Carried out of the Keeping into the Masonry. Bring back what was cut, and we will set it again where it was kept, and it will be remembered.'".
   }
   Event moment_returned near shore_remembrancer when keeps(shore_remembrancer, ?q) and itemKind(?q, quarried_moment) "The Remembrancer takes the moment between two long fingers and sets it into the shore, somewhere inland, and in Imbar a season that nobody could remember is remembered again.".
-  Rule dane_returned when keeps(shore_remembrancer, dane_moment) and not reanchored(fourth_dane) { Assert reanchored(fourth_dane). }
-
   // K2: the plateau's past.
   Observe collar_years_scene at collar_years when true "Inland from the shore the plateau gets younger: the Collar going up, then a storm, then down; carts; the Breach opening in a white roar of steam and coming back closed; Quell growing smaller.".
   Observe year_zero_scene at year_zero when true "A night of steam. Half of a town going into a hole in the ground. Then the light comes up out of the old Clear Fields everywhere at once, and sixty people at a fair stop where they stand, and their kin come with sand.".
@@ -125,7 +111,6 @@ Module season "The Patient Star" {
   Observe first_from_moons at kept_fall when not knows(party, first_syllable) "The first of them you will not forget: it was the first sound the seed made in the world." teaches first_syllable.
   Discovery delver_seen "At the fall, riding the seed's wake out of a clear sky, very small: a figure with a trowel, the first Mason, who laid the First Course and went down into the dark with the stem.".
   Observe fall_scene_k at kept_fall when true "An autumn night out of a clear sky; a light coming down; the lake villages watching. Riding its wake, very small, visible only to someone looking for it, is a figure with a trowel." teaches delver_seen.
-
   // K3: the Quarried Reaches: blankness, a fog in which things have no reasons; Masons cutting at the edges.
   Observe hollow_scene at quarry_edge when not cutStopped(quarry_edge) "History stops here. Not darkness: blankness, a fog in which things have no reasons. A road goes into it and does not come out. At its edges, figures with trowels are cutting, and the cut edges are clean.".
   Person cutters "a crew of Masons, cutting" at quarry_edge {
@@ -151,18 +136,15 @@ Module season "The Patient Star" {
   Person archivores "archivores" at quarry_edge { Role "two flat shapes like pages turning". Species archivore. Numbers 2. }
   Hazard archivore_bite "an archivore's bite" means { Deal (2d8) necrotic damage to ally unless wisdom save against (14). }
   Measure yearsTaken(group).
-
   // K4: deep time. The Descent, and the Separation: the most dangerous place, and the most valuable.
   Observe descent_scene at descent_k when true "A night sky full of falling fire, every fall stopped, and the land under it burning.".
   Thing falling_fire "the falling fire" at descent_k { State falling "Fire hangs in the sky, coming down.". }
   Initially Assert kept(falling_fire).
   Hazard landed "a falling thing, landing" means { Deal (4d6) fire damage to ally unless dexterity save against (15). }
-  Rule fire_lands when touched(falling_fire) says "For the length of your touch it falls, and lands." { Retract touched(falling_fire). Assert strikes(landed, party). }
   Observe separation_scene at separation when true "A sky divided: half full of figures with light for wings, half full of figures of darkness and hooks, all stopped in the act of striking, across a distance the eye cannot measure. Below them, tall robed figures in white stand in a ring, holding the world apart like the pages of a book. In the centre of the ring a hand is setting a jewel into stone.".
   Thing blows "the war overhead" at separation { State struck "Every blow overhead is stopped an inch from landing.". }
   Initially Assert kept(blows).
   Hazard unmaking "a blow of the Separation" means { Deal (10d10) force damage to ally. }
-  Rule blow_lands when touched(blows) says "You touch a blow that nearly unmade the world, and for a moment it goes on." { Retract touched(blows). Assert strikes(unmaking, party). }
   Discovery sigils_known "How the sigils on Ithmar are cut, and so how a binding is made: watched at the Separation, stroke by stroke, a hand setting a jewel into stone.".
   Relation watchedBinding(group).
   Action watch_binding "Watch the hand in the ring cut the sigils, stroke by stroke" at separation {
@@ -174,12 +156,8 @@ Module season "The Patient Star" {
     Result "You walk the ring for two hours, slowly, so that it plays and does not stop, and you watch a hand cut the sigils on a jewel into its setting, one stroke at a time, until you could do it.".
   }
   Observe binding_learned near party when watchedBinding(party) and not knows(party, sigils_known) "You have the strokes. You know how it is bound; and so how it could be bound tighter." teaches sigils_known.
-
   // K5: an absence. Saro, at the last moment she still had; around her, nothing.
   Observe absence_scene at absence when true "A mountain hall, ages ago, and a woman standing in it with a jewel at her throat. Around her, in every direction, the Keeping is empty: a hole shaped like a life.".
   Discovery saro_remembers "Saro has seen herself: a woman who wore a Kiritarun, and spent her whole past using it, and was taken. She remembers her name.".
   Observe saro_sees at absence when travelsWith(saro, party) and not knows(party, saro_remembers) "Saro does not move from in front of the woman with the jewel. 'That is mine,' she says, the way she said it of the niche. Then, very quietly, she says a name, and it is not Saro, and she weeps, which she did not know how to do." teaches saro_remembers.
-
-  // K6: the Outer Wall: the quarry face, and the road to the Masonry.
-  Observe wall_scene_k at outer_wall when true "At the far inland edge, before the beginning, a wall. Through it, moments are being carried out on long tendrils of course-work into black.".
 }

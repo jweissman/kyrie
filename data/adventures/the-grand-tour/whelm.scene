@@ -1,0 +1,60 @@
+---
+id: sennet
+title: The Grand Tour
+---
+EVENT drowns when at(party, ?p) and wet(?p) and not capable(party, breath)
+*Your breath is gone. The green goes black at the edges; you kick, and kick, and the stairs are somewhere above you in the dark, and then a hand that is not yours has you by the collar and is hauling, and you come up out of the bay onto the Fish Stairs on your face, coughing up half of it.*
+(Assert strikes(drowning, party).) (party to fish_stairs)
+---
+EVENT breath_going when at(party, ?p) and wet(?p) and granted(party, breath) and breathUntil(party) >= 1 and breathUntil(party) - watch(clock) == 1 and not warnedBreath(party)
+*There is a tightness coming in your chest, very gentle, like a hand. What breath you were given is running out.*
+(warnedBreath)
+---
+EVENT breath_renewed when warnedBreath(party) and breathUntil(party) - watch(clock) > 1
+(no longer warnedBreath)
+---
+SITUATION dchurch-bell at drowned_church
+*High in the tower, if you look up the shaft of it through the water, the bell hangs on its beam, green, with a rope going down from it that sways in the current like a weed.*
+---
+SITUATION guild-scene at guildhall
+[id guild_scene] *The Guildhall of old Sennet: a great room with a hammer-beam roof, where the merchants met, full now of the merfolk. White Aenean lamps hang from the beams on chains. At the far end, in the drowned mayor's chair, sits an old woman with a crown of shells.*
+[id guild_sign] *Over the small door at the back of the Guildhall, in old gilt letters furred with weed, a sign: NO ADMITTANCE.*
+---
+SITUATION bell-scene at air_bell
+*You come up out of the water through a round hole in a floor, into air. Real air, cool and stale and smelling of copper. You are inside a dome of something like glass, as big as a room, set on the bottom of the sea, with the green light outside it on every side and fish looking in. An Aenean lamp burns on a hook. On the floor: a mattress of weed, a heap of books drying in a row, a broken chair, and a young man with his leg in splints made of an oar.*
+---
+SITUATION undercroft-scene at undercroft
+*Below the Guildhall the merfolk's town stops and something much older begins: walls of black stone fitted without mortar, tall arches, everything square and plain and cut with a precision that hurts the eye. The Aeneans called it theirs, and cut their plaque on it, and put their lamps in it. The lamps here are the same white lamps, but there are hundreds of them, in rows, and they hum.*
+---
+SITUATION engine-scene at engine_room
+*The tide-engine fills a hall the size of a church: a great wheel of black metal, standing on its edge, half in a pit, with paddles on it the size of doors, and round it a confusion of shafts and chains and copper, all green, all still. A plaque in the wall is cut in letters you half know.*
+---
+SITUATION shaft-scene at shaft_foot
+*The passage ends at the foot of a shaft, square, black, going straight up into the rock, with a cage of black metal standing at the bottom of it on rails, like a lift in a mine, waiting.*
+---
+EVENT admittance_trusts when (admittanceLaughed(admittance) or blessed(admittance)) and ateWith(party) and not admittanceTrusts(admittance)
+(Assert admittanceTrusts(admittance).)
+---
+EVENT guard_admits when admitted(party) and not tolerates(guard, party) and not whelmHostile(party)
+(Assert tolerates(guard, party).)
+---
+SITUATION sailor-supper at guildhall
+[if ateWith] [when craft(party, craft_water) and not visitedBefore(guildhall)] *One of the merfolk at table says, loudly, that you eat like a fisherman, and the table laughs, and you understand it is the highest compliment the Whelm has.*
+---
+EVENT mercy_supper when hour(clock) >= 17 and hour(clock) < 21 and not following(mercy, party) and not at(mercy, guildhall) and not perrinDead(party) and not mercyUp(mercy)
+(mercy to guildhall)
+---
+EVENT mercy_bell when (hour(clock) >= 21 or hour(clock) < 17) and not following(mercy, party) and not at(mercy, air_bell) and not mercyUp(mercy) and not perrinUp(party)
+(mercy to air_bell)
+---
+EVENT mercy_trusts when (ateWith(party) or admittanceTrusts(admittance) or following(aubrey, party)) and not mercyTrusts(mercy)
+(Assert mercyTrusts(mercy).)
+---
+// Once he is up the Fish Stairs and on dry stone, he is up: the city will know him.
+EVENT perrin_surfaces when following(perrin, party) and inSennet() and not perrinUp(party)
+*Perrin Halyard comes up the Fish Stairs out of the bay on Mercy's shoulder, dripping, with his leg out stiff in front of him, a dead man in a wet shirt in the middle of the Quay, and the Quay stops. Somebody drops a lobster. Old Bethan, if she is anywhere about, says Mercy on us, and means it.*
+(perrinUp)
+---
+// If she cannot be paid for, the gang will take her up free once it knows the company; else ten coin, for two.
+EVENT mercy_fare once when mercyAloft(mercy) and not gangFriend(party)
+(Decrease quantity(party, gold) by 10 or to nothing.)

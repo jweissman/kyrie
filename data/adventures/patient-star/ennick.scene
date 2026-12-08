@@ -1,0 +1,73 @@
+---
+cast: kerra (Kerra Lowe), bren (Bren of Ennick), mirel (Mirel), ilis (Ilis of Ennick)
+id: season
+title: Hold One Season
+---
+EVENT wall_ends when state(chant_wall, playing) and not at(party, shrine)
+(chant_wall is silent)
+---
+SCENE kerra-notice with kerra
+> [id kerra_notice] [once] Ask Kerra Lowe about the notice by the door
+KERRA (Kerra says) (without looking at it). This house is the Office's post on the gorge road. Means a Glass Office man sleeps here when he comes down the Ramp, and I keep a book of who else does, and the Office pays me for the book.
+*She wipes the walnut bar in long strokes.*
+KERRA. Nobody comes down the Ramp but carriers, and now and then somebody from Quell come to stare at the light. The carriers don't sign. The others do, and then they ask me what it is, and I tell them I keep an inn.
+---
+SCENE bren-held with bren
+> [id bren_held] [once] Ask Bren about the held
+BREN. They are alive. You can watch them breathe if you have the patience, and the felt. My father lies nine hundred paces in. A carrier who goes to him and back loses a night and an afternoon to it.
+*He looks at the map on the wall.*
+BREN. Nobody held is woken without their own word. A held man cannot give it. So nobody is woken.
+> [id bren_garret] [once] [if you know garret_held] Tell Bren about Garret in the vault
+*Bren hears you out.*
+BREN. He was not laid. He walked into it, reaching for a jar. That is not holding, that is a man caught.
+*He nods slowly.*
+BREN. Get him out. If you mean to go by the drain, take Mirel. She knows it.
+(you can recruit mirel)
+> [id bren_prayer] [once] Ask Bren what is said when someone is laid
+*Bren says it without thinking, the way a man says a thing he has said over his own father.*
+BREN (CONT'D). Seri amar ka, dane tamaun eth. Seri amar ka, ithel sonne.
+*Then, in Tovashi:*
+BREN. Held until the hour, keepers of the deep water watch. Held until the hour, the light remembers.
+(learn prayer_heard)
+---
+SCENE mirel-outfall with mirel
+> [id mirel_outfall] [once] Ask Mirel about the Weeping Wall
+MIREL. It is the old drain. It goes all the way under the heath to the city, nine kilometres, on your hands and knees. My grandfather went up it once. The flood closes it all summer, and opens it when the leaves turn.
+*She looks at your boots.*
+MIREL. Eight hours, wet. You come out in warm water, with eels.
+(learn outfall_known)
+---
+SCENE ilis-held with ilis
+> [id ilis_held] [once] Ask Ilis whether the held are truly alive
+ILIS. Ours breathe. I have watched Doran take a breath every month for forty years, and it takes longer every year. The old ones further in, from before the Covering, do not breathe. Those are not ours.
+*She folds her hands.*
+ILIS. Ask me something else.
+> [id ilis_prayer] [once] Ask Ilis about the holding prayer
+*Ilis says it, slowly, the way her mother taught her:*
+ILIS. Seri amar ka, dane tamaun eth. Seri amar ka, ithel sonne.
+*She does not say what it means.*
+(learn prayer_heard)
+> [id ilis_jars] [once] [if you know prayer_heard] [unless you know prayer_label] [when (knows(actor, jars_painted) or knows(actor, tally_words))] Tell Ilis about the words on the granary jars
+*Ilis puts down what she is holding.*
+ILIS. So you have seen the jars. The prior at Stairhead read them for me forty years ago. Hold one season, then issue. A grain jar's label.
+*She looks at the old cloak by the door.*
+ILIS. I said it over my husband. I have said it over half this village. I have never told Bren.
+(learn prayer_label)
+---
+EVENT watching_doran when at(party, doran_place) and not benighted(party)
+(Increase watchedDoran(party) by 1.)
+---
+EVENT doran_reset when not at(party, doran_place) and watchedDoran(party) > 0
+(Set watchedDoran(party) to 0.)
+---
+EVENT wolves_close when dark() and at(party, cord) and slowedCompany(party) and tolerates(wolves, party) and not cairnLit(party) and not travelsWith(mirel, party)
+*The wolves have stopped keeping level. They are coming in.*
+(Retract tolerates(wolves, party).) (Assert assails(wolves, party).)
+---
+EVENT wolves_wait when not dark() and not tolerates(wolves, party) and not assails(wolves, party)
+(Assert tolerates(wolves, party).)
+---
+// The Sluice sends its water down the Outfall to the Weeping Wall, and from there onto the lower road.
+EVENT road_washes when sluiced(flood_water) and not washedOut(lower_road) and hour(clock) == 5
+*Down in Ennick, at first light, the Weeping Wall comes down in spate, red with mud, and goes over the lower road.*
+(Assert washedOut(lower_road).)

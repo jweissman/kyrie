@@ -9,10 +9,9 @@ Module ombra "The Book of Faces" {
   //   valuable  the Offices' casts, the faces the Offices are cut to (th_keys);
   //   hidden    the Menders' row and the Registrar's cast, the proof of the Lie (th_proof).
   // What it leaves: heat, the Fitter, a boy who is turned out unless the company goes back, the Hands' squeezes.
-  //
+  // 
   // For the other files: handReady/handPlayed (hand_cast) and arcBegun; th_cast_vane, th_cast_lacke, th_cast_broken,
   // th_cast_back (what became of the casts: relations on the party); th_proof_*, th_keys_* the same per kind.
-
   // ── Obadiah Slee, of the Many Hands ───────────────────────────────────────────────────────────────────────────────
   // The Many Hands are the pickpockets' guild; they have worn the Magpie's domino four hundred years and been taken for
   // tallymen. Slee is their fence, and sells silence by weight: a secret is priced at what it would cost the person it
@@ -28,11 +27,6 @@ Module ombra "The Book of Faces" {
   Discovery th_slee_name "The Many Hands' fence is Obadiah Slee, who sells silence by weight from a barrow in Maskers' Lane by day and from the drying-loft over the Cockle and Heron by night.".
   Discovery th_slee_terms "Slee of the Many Hands will give a company a roof and a muffled bell-line and weigh the silence afterward, for fourteen coin and a cut: the Hands take a squeeze of whatever comes out of the Wall.".
   Discovery th_slee_wants "What Slee wants of the Wall is not coin: it is a squeeze of the Warden of Locks' face, since the Warden taxes the Hands' locks, and a Key-mask that fitted would open every one of the Warden's doors.".
-  Rule th_slee_barrow when hour(clock) >= 11 and hour(clock) < 17 and not at(th_slee, maskers_lane) { Assert at(th_slee, maskers_lane). }
-  Rule th_slee_loft when (hour(clock) >= 20 or hour(clock) < 3) and not at(th_slee, mk_loft) { Assert at(th_slee, mk_loft). }
-  Rule th_slee_bed when ((hour(clock) >= 3 and hour(clock) < 11) or (hour(clock) >= 17 and hour(clock) < 20)) and not at(th_slee, offstage) { Assert at(th_slee, offstage). }
-  Observe th_slee_loft_scene at mk_loft when at(th_slee, mk_loft) "At the end of the loft, among the masks on their lines, a man sits on a crate in his shirtsleeves with a brass scale between his feet. Beside it, in a row, are the weights: little brass things, in sizes, each with a word stamped on it in a language that is only letters.".
-
   Topic th_slee_cold with th_slee "Say good day to the man with the scale" when not masked(actor) and publicHours() {
     Says "The scale does not move. 'Not at home to the Bare, by day,' says Slee, pleasantly. 'By day I am a Magpie with a barrow. At night I am at home to everyone with nothing to lose.' His eyes, which are very mild, go once up and down you like a thumb along a blade. 'It is an hour after the Ninth Bell. Mind the ladder; the Heron drips.'".
   }
@@ -169,7 +163,6 @@ Module ombra "The Book of Faces" {
     Result "It is a trick with the thumb and the third finger and a coin that is not there. He shows it eleven times, slowly, then once at the speed of a thought, and you cannot see where the coin went; and then the Pale Sparrow takes it out of your own sleeve. 'It is not for the Fitter's lock,' he says. 'It is for the day somebody asks to see your hands.'".
   }
   Relation th_lesson_given(group).
-
   // ── Stage one: casing ─────────────────────────────────────────────────────────────────────────────────────────────
   // The Fitter's night, the bell-line, the roof, the key. Three ways to learn it: watch, ask the boy, buy it from Slee.
   Discovery th_routine "Madame Pavane is at her stove until one in the morning and abed after, with the cellar key on a chain about her neck; a Fitter's house keeps no dog, only habit.".
@@ -192,7 +185,6 @@ Module ombra "The Book of Faces" {
     On discuss { Assert th_dov_asked(actor). Assert knows(actor, th_routine). Assert knows(actor, th_bells). Assert knows(actor, th_dov_key). Assert knows(actor, th_roof_way). }
   }
   Relation th_dov_asked(group).
-
   // ── Stage two: a crew ─────────────────────────────────────────────────────────────────────────────────────────────
   // Alone; the apprentice (the inside man, and what it costs him); the Hands (coin, and a cut). One only.
   Relation th_crew_alone(group). Relation th_crew_dov(group). Relation th_crew_slee(group).
@@ -223,18 +215,10 @@ Module ombra "The Book of Faces" {
     On discuss { Assert th_crew_dov(actor). Assert th_have_key(actor). Assert th_bells_off(actor). Assert promiseMade(th_dov_promise). Assert th_dov_used(actor). }
   }
   Relation th_dov_used(group).
-
   // ── Stage three: the way in ───────────────────────────────────────────────────────────────────────────────────────
   // The roof, by the parlour skylight; the front, as a customer who does not leave; the guest, who is received.
   Relation th_was_guest(group). Relation th_on_slates(group). Relation th_have_key(group). Relation th_bells_off(group). Relation th_intruder(group). Relation th_via_guest(group).
   Relation th_seen(group). Relation th_heat_paid(group). Relation th_hidden(group).
-  Thing th_skylight "the parlour skylight" on roof_parlour {
-    State bolted blocking "The parlour skylight is a small hinged window set in the pitch, bolted on the inside; through the glass, far below, a stove-glow and the edge of a table.".
-    State unbolted blocking "The skylight stands unbolted, a hand's breadth ajar, and the warm air coming up through it smells of plaster and kettle. The drop is the height of a tall man.".
-  }
-  Rule th_skylight_crewed when (th_crew_dov(party) or th_crew_slee(party)) and state(th_skylight, bolted) and (hour(clock) >= 23 or hour(clock) < 5) { Retract state(th_skylight, bolted). Assert state(th_skylight, unbolted). Assert th_on_slates(party). }
-  Rule th_rebolt when state(th_skylight, unbolted) and hour(clock) >= 7 and hour(clock) < 12 and not at(party, pavane_parlour) { Retract state(th_skylight, unbolted). Assert state(th_skylight, bolted). Retract th_on_slates(party). }
-  Rule th_guest_ends when th_via_guest(party) and hour(clock) >= 7 and hour(clock) < 12 { Retract th_via_guest(party). }
   Action th_cross_slates "Cross the wet slates to the Fitter's skylight, by the north end" at maskers_roof {
     Requires privateHours() and not masked(actor) and knows(actor, th_roof_way) and not th_on_slates(actor) and not th_crew_dov(actor) and not th_crew_slee(actor).
     Time 20 minutes.
@@ -311,7 +295,6 @@ Module ombra "The Book of Faces" {
     Result "She has put a second pin in it, since the night of the tile. You find the new one by feel, like a stone in a pear. The bolt goes back with a groan of a good lock that has been woken.".
     Otherwise "The new pin sets against you, and the pick breaks in the lock with a sound like a very small neck. Upstairs a voice, perfectly calm: 'Ah.'".
   }
-  Observe th_bells_seen at pavane_parlour when state(mk_cellar_lock, open) and not th_bells_off(party) and not mk_guiding(pavane) "Across the head of the cellar stair, a hand above the third step, runs a line of cord, and on the cord, at intervals, little tin bells the size of thimbles. They are quite still. A cord goes up from the line to the dark of the ceiling and away toward the bedroom, which is the other side of the wall.".
   Action th_step_wall "Go down the stair along the wall, on the left, where the bell-line does not reach" at pavane_parlour {
     Requires state(mk_cellar_lock, open) and not th_bells_off(actor) and not mk_guiding(pavane) and th_intruder(actor).
     Time 5 minutes.
@@ -330,17 +313,7 @@ Module ombra "The Book of Faces" {
     Result "You follow the cord up to where it enters the plaster, and you find, as any trap-finder knows, that the part of a trap that can be defeated is the part that is not meant to be touched. You pinch the cord between two fingers, lift the weight off the bells, and cut. They come down in your hand with a whisper, all together, and give nothing away.".
     Otherwise "The cord is stretched tighter than you thought. When it parts, it parts upward, and the whole line sings.".
   }
-  Rule th_bells_ring when at(party, cast_cellar) and th_intruder(party) and not th_bells_off(party) once says "The bells at the stair-head speak as you go down, all together, a little silver peal, and you hear the bed above you creak, and a bare foot find the floor." { Assert th_seen(party). Assert th_bells_off(party). }
-  // The Fitter wakes at five and sleeps lightly: nobody who stays is unseen.
-  Rule th_caught_early when th_intruder(party) and at(party, pavane_parlour) and at(pavane, pavane_parlour) and not th_via_guest(party) and not th_caught_said(party) once says "The parlour is not empty. A woman in a quilted gown is at the stove with a poker in one hand, and has been for some time, and says, quite mildly, 'I have been expecting you since half past nine. You are not good at roofs.' You are in the lane before you know that you moved." { Assert th_caught_said(party). Assert th_seen(party). Assert th_alerted(party). Assert at(party, maskers_lane). Retract th_intruder(party). }
-  Rule th_caught_late when th_intruder(party) and hour(clock) == 6 and (at(party, pavane_parlour) or at(party, cast_cellar) or at(party, fitting_room)) and not th_caught_said(party) once says "The Fitter is up with the grey light, as she has been up with it thirty-nine years, and the parlour is not empty. She stands in the doorway with a lamp held high enough to light you and low enough to light her own jaw, measuring your face against a face she remembers. 'I think,' she says, 'you had better be in the lane.'" { Assert th_caught_said(party). Assert th_seen(party). Assert at(party, maskers_lane). Retract th_intruder(party). }
   Relation th_caught_said(group).
-  Rule th_clear_intruder when th_intruder(party) and at(party, maskers_lane) { Retract th_intruder(party). }
-  // The lock is the Fitter's: it is shut again, with a new pin if the company was seen, in the morning.
-  Rule th_relock when mk_picked_open(party) and hour(clock) >= 7 and hour(clock) < 12 and not at(party, cast_cellar) { Retract mk_picked_open(party). Retract state(mk_cellar_lock, open). Assert state(mk_cellar_lock, locked). }
-  // A burglary seen is two heat on the face and the Watch's patience.
-  Rule th_seen_heat when th_seen(party) and not th_heat_paid(party) says "By morning the Lane is saying it, at the top of its voice, to nobody: that somebody was in the Fitter's house in the night. The Watch hears it by the Third Bell." { Assert th_heat_paid(party). Increase heat(party) by 2. }
-
   // ── Stage four: the take ──────────────────────────────────────────────────────────────────────────────────────────
   Kind th_proof_kind "the Menders' row and the Registrar's cast" is gear worth 0 weighing 8 described "A sailcloth sack, heavy as a child, full of faces: nineteen casts of the Menders' shelf with their year-chalks, and, wrapped in black wool, a girl's face with a lamp-trimmer's jaw. Together they say what the city has not been told for thirty-one years.".
   Kind th_keys_kind "the Offices' casts" is gear worth 0 weighing 6 described "A crate of four plaster faces on straw, each with a brass tag still tied to its brow: KEY. POUND. SERENE. WHITE. They are the faces the Offices are cut to this year, and the faces of the people who wear them; a Fitter with one of these and a week could cut a mask to fit anyone's, or anyone to fit a mask.".
@@ -350,11 +323,6 @@ Module ombra "The Book of Faces" {
   Item th_owed_cast "Absalom Peck's cast" is th_owed_kind at offstage.
   Relation th_took_proof(group). Relation th_took_keys(group). Relation th_took_owed(group). Relation th_took_own(group). Relation th_took_any(group).
   Relation th_blanks(group). Measure th_taken_day(group).
-  Observe th_rack at cast_cellar when not th_took_keys(party) "By the stair foot, on a rack of its own like a gunsmith's, nineteen casts stand with a mask-blank on each brow, ready for the spring; the first four have brass tags on string: KEY. POUND. SERENE. WHITE.".
-  Observe th_named at cast_cellar when not th_took_owed(party) "Low by the stair a short shelf has been set apart, whose casts are turned face to the wall, which is the Fitter's courtesy to the Named. There are eleven. A plate on the end one can be read from the side: A. PECK. SERENE.".
-  Observe th_bench at cast_cellar when not carries(party, mk_fitters_picks) "On the Fitter's bench by the lamp, in a saucer, a ring of steel picks lies beside a stub of chalk and a spoon.".
-  Observe th_gap_proof at cast_cellar when th_took_proof(party) "On the Menders' shelf there is a gap, a hand's width and then a row of plaster blanks, grey and rough, standing in the faces' places like teeth in a mouth that has been struck.".
-  Observe th_gap_keys at cast_cellar when th_took_keys(party) "On the Offices' rack four hooks hang bare, and the fifteen casts that are left look at nothing, like people who have been told to wait.".
   Action th_take_proof "Take the Menders' row and the Registrar's cast down from the shelves: what is hidden" at cast_cellar {
     Requires not th_took_proof(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 20 minutes.
@@ -391,14 +359,6 @@ Module ombra "The Book of Faces" {
     On success { Assert th_blanks(actor). }
     Result "You mix the quick-plaster in the Fitter's own bowl, and pour it into the little moulds, and set the blanks on the shelves where the faces were, and chalk the plates in an imitation of her hand. They are rough and grey, and they will look like what they are to a woman who has looked at forty thousand faces. It might be a week before she looks. It might be three days.".
   }
-
-  // ── Consequences: she finds out ───────────────────────────────────────────────────────────────────────────────────
-  // At seven she wakes. Unless something stands in the faces' places, or something was bought, she finds the gaps.
-  Rule th_morning_found when th_took_any(party) and hour(clock) >= 9 and hour(clock) < 14 and not th_blanks(party) and not th_silenced(party) and not th_cast_back(party) and not th_was_guest(party) and not th_found(party) and not th_heat_paid(party) once says "In Maskers' Lane, at seven, a woman in a quilted gown goes down a cellar stair with a lamp, and does not come up for a long time. By eight the lamp in the Fitter's window is out, and a boy has been sent to the Watch-house with a note. The note, they say, was not polite." { Assert th_found(party). Increase heat(party) by 2. }
-  Rule th_morning_found_seen when th_took_any(party) and hour(clock) >= 9 and hour(clock) < 14 and not th_blanks(party) and not th_silenced(party) and not th_cast_back(party) and not th_was_guest(party) and not th_found(party) and th_heat_paid(party) once says "In Maskers' Lane, at seven, a woman in a quilted gown goes down a cellar stair with a lamp. She does not take long. By eight a boy has been sent to the Watch-house with a note, and the note names no one; it does not need to." { Assert th_found(party). Increase heat(party) by 1. }
-  Rule th_late_found when th_took_any(party) and th_blanks(party) and not th_cast_back(party) and not th_found(party) and day(clock) >= th_taken_day(party) + 3 and hour(clock) >= 9 once says "On the third morning after, in Maskers' Lane, the Fitter takes a lamp down to the Wall, and stands before the Menders' shelf for an hour, and then, very gently, picks up one of the blanks, and holds it up to the light and breaks it in two. 'Dov,' she says, to the empty cellar. 'Dov.'" { Assert th_found(party). Increase heat(party) by 2. }
-  Rule th_dov_blamed when th_found(party) and th_crew_dov(party) and not th_dov_clear(party) and not mk_dov_dismissed(party) once says "The Fitter has put Dov Ashe out of her house with his things in a pillowcase. It was his key. There is only one other. She said nothing about it; she did not need to. She only looked at him, and he knew she knew, and she did not tell him that she was sorry." { Assert mk_dov_dismissed(party). Assert th_dov_failed(party). }
-  Rule th_guest_found when th_took_any(party) and th_was_guest(party) and hour(clock) >= 9 and hour(clock) < 14 and not th_cast_back(party) and not th_found(party) once says "She knows by the chain. The key was on her neck all night, and it was warm when she woke, and the cup beside her chair was empty, and there was somebody who stayed. She does not send a boy to the Watch about that. She shuts the shutters instead, and puts out the lamp, and sits in the dark of her parlour with the stove ticking, and does not put on her mask for three days." { Assert th_found(party). Assert th_pavane_hurt(party). Retract mk_pavane_trust(party). Assert mk_pavane_cold(party). }
   Relation th_found(group). Relation th_pavane_hurt(group). Relation th_dov_clear(group). Relation th_confessed(group).
   // The conscience: go back. It costs heat, and the casts (or not), and saves a boy.
   Action th_confess(actor: group, site: place) "Tell Madame Pavane it was you, and not the boy" {
@@ -430,7 +390,6 @@ Module ombra "The Book of Faces" {
     Result "She turns the boy of sixteen with the broad forehead to face the lamp, and back. 'It is the custom,' says Madame Pavane. 'The Named are turned to the wall, so that they will not have to see it.' She does not say whom it is for. 'I shall turn it again tomorrow. I shall not turn it all the way.'".
   }
   Relation th_cast_back(group).
-
   // ── Stage five: the fence ─────────────────────────────────────────────────────────────────────────────────────────
   // Four ends for each kind of casts: the Candid (who will publish), the Warden (who will use), the Cuff (the end of the
   // Wall), the shelf (put back). Not for Peck's cast: that is for Peck, and the company's own is already gone.
@@ -496,18 +455,9 @@ Module ombra "The Book of Faces" {
     Says "He does not take it. He looks at it in your hands, a boy of sixteen with a mouth ready to laugh, and his own mouth does something very slowly. 'I have not seen him,' says Absalom Peck, 'in thirty-one years. They don't let you. They turn it to the wall.' He puts out one finger, and touches the cheekbone, as one touches the face of a sleeping child. 'He was a good boy. He didn't know. Nobody had told him what the white and gold would do. I've been very angry with him.' He takes it, at last, in both hands, and holds it in his lap with the wet face down against his coat. 'There,' he says to it. 'There, there. It's all right. I'm here.'".
     On discuss { Spend th_owed_cast from actor. Assert th_peck_cast(actor). }
   }
-
-  // ── Ombra's own end of it: what the Warden does, and what the Hands do ──────────────────────────────────────────────
-  Rule th_squeezes_taken when th_took_any(party) and th_crew_slee(party) and not th_cut_waived(party) and not th_hands_squeezed(party) { Assert th_hands_squeezed(party). }
-  Rule th_hands_swap when th_hands_squeezed(party) and not th_squeezes_back(party) and swapNight() and not th_swap_said(party) once says "On the night of the Swap, in four squares, a Warden of Locks in a rented Key buys drinks for a whole tavern with the Watch's own purse, and an Assessor of Weights is seen to give away a pound of bread, free, in the rain. Somebody has been wearing faces that fit rather too well. By midnight the Key's name in the Row is a thing the Row will not say." { Assert th_swap_said(party). Increase faceHeat(face_key) by 2. Increase faceHeat(face_pound) by 2. }
   Relation th_swap_said(group).
-  Rule th_lacke_betrays when named(lacke) and (th_proof_lacke(party) or th_keys_lacke(party)) once says "The Warden's clerk has put the Fitter's cellar on a paper in the Watch-house, with a description. It is very exact. It has your nose." { Increase heat(party) by 3. }
-
   // ── At the Drawing: the casts to the room, or the fire ────────────────────────────────────────────────────────────
   Query th_loot_held(a: group) means carries(a, th_proof) or carries(a, th_keys).
-  Rule th_hand_ready when th_took_any(party) and (th_loot_held(party) or th_cast_vane(party) or th_cast_lacke(party)) and not handReady(party, hand_cast) { Assert handReady(party, hand_cast). }
-  Rule th_hand_gone when handReady(party, hand_cast) and not handPlayed(party, hand_cast) and not th_loot_held(party) and not th_cast_vane(party) and not th_cast_lacke(party) { Retract handReady(party, hand_cast). }
-  Rule th_arc_begun when (th_cased(party) or th_crew_slee(party) or th_crew_dov(party) or th_crew_alone(party)) and not arcBegun(party, hand_cast) { Assert arcBegun(party, hand_cast). }
   Relation th_cast_room(group). Relation th_cast_fire(group). Relation th_lacke_used(group). Relation th_vane_read(group).
   Action th_draw_room_proof "Set the Menders' row and the Registrar's cast down before the room" at urn_hall {
     Requires drawingNight() and carries(actor, th_proof).
@@ -545,7 +495,6 @@ Module ombra "The Book of Faces" {
     On success { Assert th_lacke_used(actor). Assert handPlayed(actor, hand_cast). }
     Result "You are standing at the edge of the light when the lots are read, and you hear, and so do a good many others, the name of the Treasurer, and the Warden of Locks' own, and the Assessor's, in the voice of the Registrar's palm-card, and you notice what nobody else does, that each of the four people drawn is a face a Fitter in Maskers' Lane would have cut a mask to this morning. Ser Lacke, across the hall, in the Key, does not look at you. He is smiling at the ceiling.".
   }
-
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone th_m_cased "cased the Fitter's house" worth 25 when th_cased(party).
   Milestone th_m_crew "chose who would stand in the cellar with you" worth 25 when th_crew_dov(party) or th_crew_slee(party) or th_crew_alone(party).
@@ -555,27 +504,4 @@ Module ombra "The Book of Faces" {
   Milestone th_m_fence "put the casts of the Wall where they would be used" worth 75 when th_cast_vane(party) or th_cast_lacke(party) or th_cast_broken(party) or th_peck_cast(party).
   Milestone th_m_back "went back to the Fitter" worth 50 when th_confessed(party).
   Milestone th_m_hand "played the casts of the Wall at the Drawing" worth 100 when handPlayed(party, hand_cast).
-
-  // ── The news ──────────────────────────────────────────────────────────────────────────────────────────────────────
-  Rule th_fate_slee_paid when newsHour() and th_crew_slee(party) and th_hands_name(party) once says "Of Obadiah Slee: he has been seen at the Row quay in a clean Magpie's domino, weighing nothing, which is as near as he comes to happiness. The Hands say a Pale Sparrow flew over the Fitter's roof in the Novena and left no feather. Nobody has told the Watch, as you were not to." { }
-  Rule th_fate_slee_squeezed when newsHour() and th_hands_squeezed(party) and not th_squeezes_back(party) once says "Of the Many Hands: they hold, in a flat parcel in the lining of a crate, the faces of the Offices, in squeezes, and are in no hurry. A Key-mask that fits has been seen, on the Row, once, at midnight, opening a door that was the Warden's own. Slee says he did not see it. He is a very honest liar." { }
-  Rule th_fate_slee_secret when newsHour() and th_slee_secret_given(party) once says "Of Obadiah Slee: he has stopped paying the Warden of Locks his two coin on every lock, on the ground that a man who skims has no standing to tax. The Hands have been told why. They have not been told by whom. It has been a very good week for the Row's locksmiths." { }
-  Rule th_fate_slee_nothing when newsHour() and not th_crew_slee(party) and knows(party, th_slee_name) once says "Of Obadiah Slee: he is at his barrow in Maskers' Lane, with his scale, weighing a Gull against a brass weight, and the Gull goes up." { }
-  Rule th_fate_dov_used when newsHour() and th_dov_failed(party) and th_dov_used(party) and not mk_maule_took_dov(party) and not th_confessed(party) once says "Of Dov Ashe: he gave the key as one gives a glass of water, and asked no questions, and was put out of the Fitter's house for it with his things in a pillowcase. He has never been told why the person he was kind to was not a friend. He has gone to his mother's, in the Drip, with his hands in his pockets, and has not, they say, been up on a roof since." { }
-  Rule th_fate_dov_blamed when newsHour() and th_dov_failed(party) and not th_dov_used(party) and not mk_maule_took_dov(party) and not th_confessed(party) once says "Of Dov Ashe: he said nothing, for four days, about the key. On the fifth, somebody in the Lane remarked that a boy who has been put out of a Fitter's house for the loss of a key is a boy who has been told what he is. He has gone to his mother's, in the Drip, with his hands in his pockets." { }
-  Rule th_fate_dov_clear when newsHour() and th_confessed(party) and th_crew_dov(party) once says "Of Dov Ashe: he is at his broom in the Fitter's fitting-room, and has been told, in the Fitter's kindest voice, that a boy who lends a key to a person who is not a thief is a boy who does not yet know whom to trust. It is a learning. It is the beginning of one." { }
-  Rule th_fate_wall_back when newsHour() and th_cast_back(party) once says "Of the Wall of Faces: it stands where it stood. Somebody has been at the Menders' shelf; the Fitter says nothing of it, and the Watch has not been told, and the black wool has been laid, not pinned, over the face on the shelf of Lamps." { }
-  Rule th_fate_wall_vane when newsHour() and th_proof_vane(party) and not th_cast_back(party) once says "Of the Wall of Faces: its Menders are on a long table in the Candid Reading-room, with the year-chalks showing, and the Reading-room has not closed since the Novena. The Fitter has put up her shutters. The Wall's gaps are filled with grey blanks, which the Lane says look like teeth." { }
-  Rule th_fate_wall_vane_keys when newsHour() and th_keys_vane(party) and not th_cast_back(party) once says "Of the Offices' casts: four faces lie in straw in the Candid Reading-room, with their brass tags, and the people of Ombra go past them in a line, in their masks, with their eyes carefully down. Nobody has said a name. It is generally agreed that it was the quietest thing the Candid has ever done." { }
-  Rule th_fate_wall_lacke when newsHour() and th_cast_lacke(party) and not th_cast_back(party) once says "Of the Wall of Faces: the Warden of Locks has a cellar of his own now, which was not in the plans, and a Fitter he is on very good terms with, in the Lane, whose name nobody will say. The Wall has gaps. Nobody has been told." { }
-  Rule th_fate_wall_broken when newsHour() and th_proof_broken(party) and not th_cast_back(party) and not th_hands_squeezed(party) once says "Of the Wall of Faces: the shelf of Menders is a row of grey blanks, and the Fitter has not replaced the faces, since it is a thing one cannot do. Nobody in Ombra can now say, with plaster, who it was that was trusted with the Offices. Some people are quite relieved." { }
-  Rule th_fate_keys_broken when newsHour() and th_keys_broken(party) and not th_cast_back(party) once says "Of the Offices' casts: they are in the Cuff, off the low islands, in a white slick that has long since spread. The Fitter will cut the Offices for the Drawing to measure, as she has always done; the faces she measures them to are no longer anywhere but on the faces." { }
-  Rule th_fate_wall_room when newsHour() and th_cast_room(party) once says "Of the Wall of Faces: for one night its faces stood on the floor of the Urn Hall, and Ombra read them. It has not spoken of it since, as is its way; but every shutter in the Lane is down by the Ninth Bell, and the Fitter has been seen at the mouth of the cellar stair, with a lamp, standing as a woman stands who is waiting to be asked a question." { }
-  Rule th_fate_wall_fire when newsHour() and th_cast_fire(party) once says "Of the Wall of Faces: some of it went into the Urn Hall's brazier on the ninth night, and rose as white dust, and nobody in the hall knew what they had been watching. The Fitter, who did, has begun a new Wall, a face at a time, by hand, from nothing; it will take her thirty years, and she says she does not mind." { }
-  Rule th_fate_vane_read when newsHour() and th_vane_read(party) once says "Of Orsolya Hart: she opened the sack at the foot of the Urn in a plain brown coat and said nine words, and has not said a tenth. The faces she showed were, by morning, the only thing in Ombra that anyone could think about, and none of them were named." { }
-  Rule th_fate_lacke_used when newsHour() and th_lacke_used(party) once says "Of the Offices drawn: the Treasurer, the Warden, the Assessor and the Serene are four people whom a Fitter would have cut a mask to this morning. The Warden of Locks has been seen to smile at a ceiling." { }
-  Rule th_fate_wall_untouched when newsHour() and not th_took_any(party) and not th_cast_back(party) and knows(party, th_routine) once says "Of the Wall of Faces: nobody has been at it. A Fitter's lock was looked at, once, in the Novena, by somebody, and left alone." { }
-  Rule th_fate_peck when newsHour() and th_peck_cast(party) once says "Of Absalom Peck: he has a face on his blanket, a boy's, sixteen, ready to laugh, and sits with it most evenings. He says it is not the same as being forgiven. It is, he says, a thing he can look at." { }
-  Rule th_fate_pavane_found when newsHour() and th_found(party) and not th_confessed(party) and not th_pavane_hurt(party) once says "Of Madame Pavane: she knows that there was a thief, and not who, and has added a second lock, and a second bell-line, and a very large dog, which is a thing the Fitter's house has never kept. She cuts the Offices without a word, and in the evening she sits with the Wall, in the lamp, among the gaps." { }
-  Rule th_fate_pavane_guest when newsHour() and th_pavane_hurt(party) once says "Of Madame Pavane: she has not been seen at her stove at night since the Novena, and the lamp on the sill of the fitting-room is not lit. The Lane say she has taken to bolting the door at the Ninth Bell, as a householder does. She has been in the Lane a long time, and had thought, once, that she was not a householder." { }
 }

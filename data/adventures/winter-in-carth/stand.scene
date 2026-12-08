@@ -1,0 +1,103 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+// ── The Fat Lamb ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON landlord: Matthias Dent, at fat_lamb
+Role "the landlord of the Fat Lamb, in a leather apron, carving". Profession innkeeper. Ancestry human.
+Peaceable. Pronouns he. Manner jovial. Sells rations for 2 coin from 12.
+*The landlord points his carving knife at the ox.*
+MATTHIAS (he says). Eat. Eat now. On Wednesday it's fish and the Fast till Easter, and the Penitentiary sends a man round to look in the pots.
+---
+// ── The Stand ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// The old sheep-market, where proxies are hired. Nobody here is sorry for anything, and all of them are working.
+PERSON clerk: the Stand's clerk, at the_stand
+Role "a clerk in fingerless gloves at a high desk at the Stand's gate, with a ledger of backs and a box of tallies".
+Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+THE CLERK (pen up). Bearing or buying? If buying, what is it and how many; if bearing, show me your feet.
+AGAIN:
+THE CLERK (pen up, and then, recognising you, writes your name in the margin, where it will be mistaken for a correction). Bearing or buying? Rates have changed since you were in. They go up on Ash Eve. I would buy today.
+---
+// ── The Ladder ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Mistress Grizel Dinsdale and Master Pentecost Sowerby are level on the second rung, and the Ladder is gilded at nine
+// on Ash Day for the year. A company carrying news between them can raise the stakes until one of them hires the
+// whole Stand for Ash Day, which leaves no back in Gaunt for anybody else.
+PERSON dinsdale: Mistress Grizel Dinsdale, at dinsdale_brewhouse
+Role "a brewster in a velvet bonnet at a high desk, doing sums of penance and of beer in two columns" when not dinsdaleWalked(dinsdale).
+Role "a brewster in a velvet bonnet and no shoes, with her chin up" when dinsdaleWalked(dinsdale).
+Ancestry human. Peaceable. Pronouns she. Manner proud.
+*Mistress Dinsdale sizes you up as if estimating your capacity in gallons.*
+MISTRESS. If it's about the measures, (beat) they're paid for. Forty fasts, in advance. I could give short measure till Michaelmas and still be owed.
+AGAIN:
+MISTRESS (says Mistress Dinsdale) (not looking up from her columns). Well? Have you come to tell me the measures are short, or to tell me they are long? Either way, I will say it was the cooper.
+---
+PERSON sowerby: Master Pentecost Sowerby, at sowerby_shop
+Role "a draper with a measuring-rod he holds like a sceptre, and the look of a man who has been second for eleven years" when not sowerbyWalked(sowerby).
+Role "a draper with his feet in a bowl of warm water, looking surprised at himself" when sowerbyWalked(sowerby).
+Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*Master Sowerby comes round the counter with both hands out.*
+MASTER (CONT'D). A customer! Or a proxy? Either is welcome; the second more so, this week.
+*He lowers his voice.*
+MASTER. Eleven years second. Eleven. Behind Thackray I don't mind, Thackray's a saint. Behind a brewster.
+AGAIN:
+*Master Sowerby beams at you over the broadcloth, and then, with the air of a man trying a new phrase, says,*
+MASTER. Eleven years second.
+*He tries it again.*
+MASTER. I said it aloud and nothing fell. I think I am a little different.
+---
+SCENE dinsdale-ladder with dinsdale
+> [id dinsdale_ladder] [once] Ask Mistress Dinsdale about the Ladder
+MISTRESS (says Mistress Dinsdale). Second rung, (beat) and on Ash Day it'll be gilded, and it'll stay gilded the year, and it'll say DINSDALE, and not that draper.
+*She turns a page of her columns.*
+MISTRESS. He hires by the day. I hire by the dozen. He's a man who thinks penance is a matter of feeling.
+*She makes a note.*
+MISTRESS. It's a matter of volume.
+(learn dinsdale_hiring)
+---
+SCENE sowerby-told with sowerby
+> [id sowerby_told] [once] [if you know dinsdale_hiring] [when not sowerbyRaised(sowerby)] Tell Master Sowerby that Mistress Dinsdale is hiring proxies by the dozen for the gilding
+*Master Sowerby goes the colour of one of his own bolts, a good scarlet.*
+MASTER (CONT'D). By the dozen.
+*He lays the measuring-rod down very gently on the counter.*
+MASTER. Then I shall hire by the score.
+*He takes a purse out of the till and shakes it.*
+MASTER. Two to fast, and two to walk, every day until Wednesday. And a vigil every night on the Steps.
+*He looks at you.*
+MASTER. You'd not want work? No? I'd pay double. I'd pay you to tell her.
+(Assert sowerbyRaised(sowerby).) (2 gold more)
+---
+SCENE dinsdale-told with dinsdale
+> [id dinsdale_told] [once] [when sowerbyRaised(sowerby) and not standCornered(dinsdale)] Tell Mistress Dinsdale that Master Sowerby has hired by the score
+*Mistress Dinsdale puts down her pen. For a moment she does nothing at all. Then she rings a bell, and a boy comes, and she writes a note and blots it and folds it.*
+MISTRESS. To the Stand's clerk. Every back he has, for Ash Day, from first light. Every one. At his price.
+*The boy goes. She picks up her pen again.*
+MISTRESS (she says). Let the draper do his own penance, (beat) if he can find anybody to do it.
+(Assert standCornered(dinsdale).)
+---
+SCENE sowerby-after with sowerby
+> [id sowerby_after] [once] [when sowerbyWalked(sowerby)] Ask Master Sowerby how it was
+*Master Sowerby sits on the step of the Minster porch with his feet in a bowl that somebody has brought him, and his face is a strange colour, and he is smiling.*
+MASTER. Cold. Very cold. A false ell, it was. Seven years ago. A widow's bolt of black.
+*He looks at his feet in the water.*
+MASTER. I'd forgotten it. I'd paid for it, so I'd forgotten it.
+*He looks up at you.*
+MASTER (he says) (wonderingly). It was mine. Do you see? It was mine. It's the first time it was.
+(Assert sowerbyChanged(sowerby).)
+---
+SITUATION sowerby-porch at minster_porch
+[id sowerby_porch] [when sowerbyWalked(sowerby) and ashDay()] *Master Sowerby sits on the step of the porch under the Ladder, barefoot, with his feet in a bowl of warm water, and people keep stopping to look at him as if he were a relic.*
+[id dinsdale_porch] [when dinsdaleWalked(dinsdale) and ashDay()] *Mistress Dinsdale, in her velvet bonnet and no shoes, stands in the porch under the Ladder with her chin up, daring anyone to say anything, and nobody does.*
+---
+// ── Abel Lumb ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// A young proxy who has fasted eleven days for a widow's impure thoughts, and is fainting at the Stand.
+PERSON abel: Abel Lumb, at the_stand
+Role "a long, gangly young proxy, very pale, in a pen with a board that says FASTS" when not abelFed(abel).
+Role "a long, gangly young man with colour in his face for the first time in a fortnight" when abelFed(abel).
+Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+*The young man in the pen says, 'Fasts, threepence a day, I'm the best in the Stand for fasts, I don't feel it any more,' all in one breath, and sways a little.*
+AGAIN:
+*Abel Lumb smiles at you weakly over the hurdle. He has been fed, you can see, but not for long enough to believe it.*
+ABEL. Threepence a day. Best in the Stand. I do not feel it. I would like to feel it. Is that a thing one asks for?
+---
+EVENT abel_faints_away when mondayN() and hour(clock) >= 16 and not abelFainted(abel) and not abelFed(abel) and not at(party, the_stand)
+(Assert abelFainted(abel).)

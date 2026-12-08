@@ -11,14 +11,12 @@ Module season "The Patient Star" {
   Place shaft_foot "the foot of the shaft" is level within undersun.
   Place lreach "the Listeners' Reach" is level within undersun.
   Place tip "the Tip" is level within undersun.
-
   Place crown_entry "where the Courses broke through" is room within crown at 1, 0 underground.
   Place fall_chamber "the Fall" is room within crown at 0, 0 underground.
   Place fire_heart "the heart of the fire" is room within crown at 0, 1 underground.
   Place first_course "the First Course" is room within crown at 2, 0 underground.
   Place burning_wood "the Burning Wood" is room within crown at 1, 1 underground.
   Place crown_foot "the foot of the Crown" is room within crown at 1, 2 underground.
-
   Place reach_head "the head of the Seridane Reach" is room within reach at 1, 0 underground.
   Place granary_noon "the Granary at Noon" is room within reach at 0, 0 underground.
   Place schism "the Council of the Schism" is room within reach at 2, 0 underground.
@@ -26,18 +24,15 @@ Module season "The Patient Star" {
   Place bathhouse "the Bathhouse" is room within reach at 0, 1 underground.
   Place quarried "the Quarried Gallery" is room within reach at 2, 1 underground.
   Place reach_foot "the foot of the Seridane Reach" is room within reach at 1, 2 underground.
-
   Place shaft_top "the top of the shaft" is room within silent_reach at 0, 0 underground.
   Place plumb_mouth "the Plumb's mouth" is room within shaft_600 at 0, 1 underground.
   Place saro_stair "the top of Saro's stair" is room within shaft_700 at 0, 2 underground.
   Place shaft_bottom "the bottom of the shaft" is room within shaft_foot at 0, 3 underground.
-
   Place lreach_head "the head of the Listeners' Reach" is room within lreach at 1, 0 underground.
   Place breach_moment "the Breach, stopped" is room within lreach at 0, 0 underground.
   Place keystone_gallery "the Keystone Gallery" is room within lreach at 2, 0 underground.
   Place fair_moment "the Fair" is room within lreach at 1, 1 underground.
   Place tip_dome "the Tip" is room within tip at 0, 0 underground.
-
   // Course-light: every room of the Undersun is direct light for dose, and every room is laid.
   Initially Assert litGround(crown_entry). Initially Assert litGround(fall_chamber). Initially Assert litGround(fire_heart).
   Initially Assert litGround(first_course). Initially Assert litGround(burning_wood). Initially Assert litGround(crown_foot).
@@ -50,13 +45,11 @@ Module season "The Patient Star" {
   Initially Assert laidRoom(granary_noon). Initially Assert laidRoom(riot_hall). Initially Assert laidRoom(schism).
   Initially Assert laidRoom(keystone_gallery). Initially Assert laidRoom(fair_moment). Initially Assert laidRoom(tip_dome).
   Initially Assert laidRoom(breach_moment). Initially Assert laidRoom(bathhouse).
-
   // The ways in: following Saro, or with a trowel, through the face of the Courses; or down the Plumb.
   Passage into_courses "into the Courses" is crawl between courses_face and crown_entry taking 20 minutes
     opening when travelsWith(saro, party) or holding(party, trowel_kind) "Course-glass cannot be cut, pierced or broken by anything you carry. A Mason's trowel lays and unlays it.".
   Passage plumb "the Plumb, by the rope" is shaft between coverers_works and plumb_mouth taking 1 hour needing rope.
   Initially Set wayDose(plumb) to 24. Initially Set wayDoseFelted(plumb) to 6.
-
   // The Crown's syllables were spoken before anyone listened: only the Keeping holds them, at the new moons; or
   // Lirem's astrolabe, held in the course-light, reads them off the courses.
   Discovery crown_map "The Crown's plan: its syllables, from the new moons of its first three centuries, laid out as rooms.".
@@ -66,10 +59,8 @@ Module season "The Patient Star" {
   Passage wood_line "the safe line through the smoke" is passage between burning_wood and crown_foot taking 20 minutes hidden until smoke_line.
   Passage fire_gaps "the gaps in the stopped fire" is passage between fall_chamber and fire_heart taking 5 minutes.
   Passage crown_down "the grammar stair" is stair between crown_foot and reach_head taking 10 minutes.
-
   Observe crown_entry_scene at crown_entry when true "Inside the Courses, light runs along every curve. The passage is coursed like masonry, banded dark and clear, without a seam, and it turns in ways stone would not.".
   Observe astrolabe_reads at crown_entry when carries(party, astrolabe) and not knows(party, crown_map) "Lirem's astrolabe swings in your hand until its pointer lies along the course-light. The rings turn of themselves, syllable by syllable, and you are reading a plan of rooms." teaches crown_map.
-
   // The Fall: the instant of impact, 2,290 BP. Stopped fire, a shock-front of compressed air, and the Splinter.
   Observe fall_scene at fall_chamber when true "A chamber sixty metres across, full of fire that does not move. Arcs of molten rock hang in the air like thrown ribbons. A curved sheet of something clear and rippled stands across the room, bending everything seen through it.".
   Thing shock_front "the shock-front" at fall_chamber {
@@ -77,8 +68,6 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(shock_front).
   Hazard slap "the shock-front's slap" means { Deal (2d6) physical damage to ally unless dexterity save against (14). }
-  Rule front_released when touched(shock_front) says "The air goes. It throws you ten metres back through the arch." {
-    Retract touched(shock_front). Assert strikes(slap, party). Assert at(party, crown_entry). }
   Thing stopped_fire "the stopped fire" on fire_gaps {
     State unmapped dangerous "Between the ribbons of fire there are gaps, but you cannot tell from in among them which go through.".
     State mapped "You have the gaps in the fire mapped from the door: a crooked way in, a crooked way out.".
@@ -92,10 +81,6 @@ Module season "The Patient Star" {
   Item splinter "the Splinter" is splinter_kind at fire_heart.
   // A very small Late Sun: whoever carries it stands in direct light, wherever they are.
   Relation carriesLight(group).
-  Rule splinter_carried when carries(?c, splinter) and company(?c) and not carriesLight(?c) { Assert carriesLight(?c). }
-  Rule splinter_dropped when carriesLight(?c) and not carries(?c, splinter) { Retract carriesLight(?c). }
-  Rule splinter_doses when carriesLight(?c) and memberOf(?m, ?c) and not unslowed(?m) and not heldDeep(?m) { Increase dose(?m) by 2. }
-
   // The First Course: the shepherd's dog, the first moment the seed took. The Masons treat it as a shrine.
   Observe dog_scene at first_course when not state(dog_course, unlaid) "In a small round chamber of black-and-clear banding, a dog, mid-stride, its ears back.".
   Thing dog_course "the First Course" at first_course {
@@ -105,8 +90,6 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(dog_course).
   Observe dog_runs near dog_course when touched(dog_course) "Under your hand the dog finishes its stride, and the next, and you feel its heart going like a bird's; it is a long way from home and frightened. When you take your hand away it stops again, mid-stride.".
-  Rule crown_falls when state(dog_course, unlaid) once says "The whole Crown drops three metres onto the Reach below, with a sound that goes on for a long time." { }
-
   // The Burning Wood: smoke stopped in curtains; a flake of ash given time drifts along the safe line.
   Observe wood_scene at burning_wood when true "A pine forest on fire, stopped, with birds fixed in the air above it and smoke standing in solid grey curtains between the trunks.".
   Thing smoke "the curtains of smoke" at burning_wood {
@@ -114,8 +97,6 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(smoke).
   Hazard choke "the smoke, given time" means { Deal (1d8) physical damage to ally unless constitution save against (12). }
-  Rule smoke_flows when touched(smoke) says "The curtain goes soft under your hand and pours over you, choking and hot, until you pull your hand back." {
-    Retract touched(smoke). Assert strikes(choke, party). }
   Thing ash "a flake of ash" at burning_wood {
     State hanging "A single flake of ash hangs in the air at the height of your eyes.".
   }
@@ -123,7 +104,6 @@ Module season "The Patient Star" {
   Discovery smoke_line "The safe line through the Burning Wood: where a flake of ash, given time, drifts between the curtains.".
   Observe ash_drifts near ash when touched(ash) "Given time, the flake drifts, and does not fall: it goes sideways between two curtains, and turns, and turns again, along a line you could walk." teaches smoke_line.
   Observe crown_foot_scene at crown_foot when true "The Crown narrows to a stair that goes down by repeated forms: the same step laid again and again, as the same syllable was spoken again and again.".
-
   // The Seridane Reach: moments of Tamaun's life. Mapped by the Long Hour.
   Passage reach_noon "a granary arch" is arch between reach_head and granary_noon.
   Passage reach_schism "a council door" is doorway between reach_head and schism hidden until long_hour_read.
@@ -132,7 +112,6 @@ Module season "The Patient Star" {
   Passage bath_door "a bathhouse door" is doorway between riot_hall and bathhouse.
   Passage quarry_hollow "a smooth hollow" is passage between reach_head and quarried taking 5 minutes hidden until long_hour_read.
   Passage reach_drop "the stem, looped by rope" is shaft between reach_foot and shaft_top taking 30 minutes needing rope.
-
   Observe reach_head_scene at reach_head when true "The Reach opens under the Crown in galleries that are Tamaun's: plaster, bronze, a Seridane arch with its keystone carved; only no one living built any of it.".
   // The Granary at Noon: forty Laid, mid-task; Lirem with his astrolabe, his other hand toward the gong.
   Observe noon_scene at granary_noon when true "A vault full of Seridane workers, forty of them, mid-task: carrying jars, sweeping, one laughing with her head back. A scribe sits at a table with a stylus over a tablet. A thin man at the end of the room holds a bronze instrument of rings and pointers, his other hand raised toward a gong.".
@@ -152,13 +131,9 @@ Module season "The Patient Star" {
     described "A bronze instrument of rings and pointers. Set to the Late Sun's depth it shows where any ray will fall; held in course-light, it reads the name-grammar.".
   Item astrolabe "Lirem's astrolabe" is astrolabe_kind in lirem_hand.
   Relation gonged(place).
-  Rule hand_emptied when not inside(astrolabe, lirem_hand) and state(lirem_hand, holding_it) says "Lirem's hand, with nothing in it, finishes its movement: it strikes the gong." {
-    Assert state(lirem_hand, empty_hand). Assert gonged(granary_noon). }
   Observe gong_alarm at granary_noon when gonged(granary_noon) and not gongPassed(party) "The gong's note goes out through the Reach, and everywhere, for a few seconds, the Laid take up their moments: you hear the riot in the next hall roar and stop.".
   Relation gongPassed(group).
-  Rule riot_loosed when gonged(granary_noon) and not rioted(riot_hall) { Assert rioted(riot_hall). }
   Relation rioted(place).
-
   // The Council of the Schism: Selane arguing for the Covering, Amaru on the dais. A sentence at a touch.
   Observe schism_scene at schism when true "A council chamber. A young woman stands speaking, her hand raised. An old man sits on a dais. Every face in the room is turned to her.".
   Thing selane_words "the air in front of Selane's mouth" at schism {
@@ -166,8 +141,6 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(selane_words).
   Measure sentences(entity).
-  Rule selane_speaks when touched(selane_words) and sentences(selane_words) < 4 {
-    Increase sentences(selane_words) by 1. Retract touched(selane_words). }
   Observe selane_one near selane_words when sentences(selane_words) == 1 "'Lirem's chains are longer every year,' Selane says, in Old Seridan, and stops.".
   Observe selane_two near selane_words when sentences(selane_words) == 2 "'It is not resting on the rock. It is going through it, and the stone below answers each time it speaks.'".
   Observe selane_three near selane_words when sentences(selane_words) == 3 "'A thing that speaks is not always speaking to you. A mason calls out the courses as he lays them.'".
@@ -177,18 +150,11 @@ Module season "The Patient Star" {
     Says "You say it as she said it. It takes Amaru a long time to understand that you are not inventing it. 'A builder,' he says. Then, after a very long time: 'Say it again.' You do. He asks you a third time.".
     On discuss { Assert grieves(amaru). }
   }
-
   // The Riot Hall: the grain riot of 1,575 BP, two hundred Laid. Every word spoken aloud gives them five seconds.
   Observe riot_scene at riot_hall when true "A broad hall packed with people in mid-struggle: sickles raised, poles swinging, a woman pulled backward by the hair, a man on the floor with his arm over his face. In the middle of the crowd stands a door. On the wall by the entrance someone has written, in chalk, a single sign in a script of overlapping circles.".
   Observe chalk_read at riot_hall when travelsWith(saro, party) "'Quiet,' says Saro, reading the chalk. She says it in a whisper.".
-  // Said before the riot is told, because a three-minute act passes the rules once, in order (ledger, 9).
-  Rule speaking_door when state(riot_door, open_g) once { Assert spokeAloud(party). Increase wordsLaid(party) by 10. }
   Hazard riot "five seconds of the riot" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
-  Rule riot_given_time when at(party, riot_hall) and (spokeAloud(party) or rioted(riot_hall)) and not riotStruck(party) says "Two hundred people take up their riot for five seconds: sickles, poles, screaming. Then they stop where they are." {
-    Assert strikes(riot, party). Assert riotStruck(party). }
   Relation riotStruck(group).
-  Rule riot_still when riotStruck(party) and not spokeAloud(party) and not at(party, riot_hall) { Retract riotStruck(party). }
-  Rule riot_spent when rioted(riot_hall) and riotStruck(party) { Retract rioted(riot_hall). }
   Discovery reach_syllables "The syllables of the Seridane Reach's Grammar doors, read from the Long Hour.".
   Observe syllables_from_hour near party when knows(party, long_hour_read) and not knows(party, reach_syllables) "The Long Hour gives you every door in the Reach by the syllable it was laid from." teaches reach_syllables.
   Thing riot_door "the Grammar door" on riot_exit {
@@ -205,12 +171,7 @@ Module season "The Patient Star" {
     On success { Assert strikes(floor_drop, actor). Assert spokeAloud(actor). Assert at(actor, reach_head). }
     Result "The floor course under you unlays, and you drop into its moment: the riot, all round you, very loud, for as long as you are falling. You come up out of it at the head of the Reach, bruised and shaking.".
   }
-  // Speaking aloud in a laid room: talking to anyone, the company is heard, unless it whispers.
-  Rule heard_aloud when addressed(?p, ?c) and company(?c) and at(?c, ?r) and laidRoom(?r) and not whispering(?c)
-    and not spokeAloud(?c) { Assert spokeAloud(?c). Increase wordsLaid(?c) by 10. }
-  Rule quiet_again when spokeAloud(?c) and company(?c) and not addressedAny(?c) { Retract spokeAloud(?c). }
   Query addressedAny(c: group) means addressed(?p, c).
-
   // The Bathhouse: steam so dense that light takes ten minutes to cross it. Gleaners nest here.
   Observe bath_scene at bathhouse when true "A Seridane bathhouse full of steam that stands like milk. When you hold up a light, its glow crawls: what you see across the room is ten minutes old.".
   Species gleaner "a gleaner" like great_centipede temperament defensive
@@ -219,7 +180,6 @@ Module season "The Patient Star" {
     Role "a swarm of gleaners, nesting". Species gleaner. Numbers 4.
   }
   Observe gleaners_late at bathhouse when at(gleaners, bathhouse) "Across the steam, ten minutes ago, something many-legged was moving along the wall.".
-
   // The Quarried Gallery: the fourth Dane's reign, carried away; his keystone remains.
   Observe quarried_scene at quarried when true "A long hollow with smooth walls and tool-marks, as if a gallery had been carved out of the masonry and carried off. At its far end one block remains, carved with a name. Your eye will not stay on the name.".
   Thing dane_keystone "the fourth Dane's keystone" at quarried {
@@ -227,7 +187,6 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(dane_keystone).
   Observe dane_speaks near dane_keystone when touched(dane_keystone) and not knows(party, dane_name) "Under your hand the man in the block draws breath, and says his own name, and you hear it, and keep it." teaches dane_name.
-
   // The Silent Reach: a bare stem in a thirty-metre shaft, grown during the burial. The Plumb breaks in at 600 metres;
   // Saro's stair climbs the stem from the bottom, a step a day.
   Passage shaft_down "the stem, by looped rope" is shaft between shaft_top and plumb_mouth taking 30 minutes needing rope.
@@ -242,7 +201,6 @@ Module season "The Patient Star" {
     Role "a swarm of gleaners, laying what has fallen". Species gleaner. Numbers 6.
   }
   Hazard long_fall "the long fall" means { Deal (6d6) physical damage to ally. }
-
   // The Listeners' Reach: recent history, mapped by Teodar's count.
   Passage lr_breach "a stopped storm" is passage between lreach_head and breach_moment taking 3 minutes hidden until listeners_count.
   Passage lr_keystones "a vaulted gallery" is passage between lreach_head and keystone_gallery taking 3 minutes.
@@ -264,7 +222,6 @@ Module season "The Patient Star" {
     State unlaid_k "The keystones are unlaid. Below this gallery the Undersun has dropped thirty metres and stopped.".
     Change unlay_keys "Unlay the keystones with the trowel" from bearing to unlaid_k needing trowel_kind.
   }
-  Rule lower_dropped when state(keystones, unlaid_k) once says "Far below, the lower Undersun drops thirty metres and stops. Twenty years of growth, gone. The Masons at the Tip put down their work, and look up." { }
   // The Fair: the Tovash fair of year 0. The way out is a Grammar door keyed to a beat.
   Observe fair_scene at fair_moment when true "The Tovash fair of year 0: horses, a cauldron, children with their arms out, and a drum held against a man's chest.".
   Thing drum_door "the drum door" on fair_exit {
@@ -280,7 +237,6 @@ Module season "The Patient Star" {
     On success { Assert strikes(floor_drop, actor). }
     Result "The floor course unlays and drops you into the fair, a second of it: the drum, the horses, the children's voices, and the light coming up out of the ground. You climb out shaking.".
   }
-
   // U5, the Tip: Saro's workshop and the drill. Six Masons; under the floor, the Delver; a note once an hour.
   Observe tip_scene at tip_dome when true "At the bottom of the stem, a domed chamber where new courses glow bright along their edges. A low note sounds from below the floor, once an hour.".
   Person masons "six Masons" at tip_dome {
@@ -310,9 +266,6 @@ Module season "The Patient Star" {
   Observe trowel_given near party when paidMemory(party) and not knows(party, trowel_paid) "The trowel lies on the course at your feet where he set it." teaches trowel_paid.
   Species delver_kind "the Delver" like iron_golem temperament defensive
     described "The first Mason, which rode the seed down. Not human. It drills.".
-  Person delver "the Delver" at tip_dome {
-    Role "the first Mason, working in the drill-face under the floor". Species delver_kind. Level 12.
-  }
   // Saro at the Tip: where she works, the courses grow ten times as fast.
   Topic saro_tip with saro travelling "Ask Saro what she will do here" when at(party, tip_dome) once {
     Says "Saro has her hand on the newest course already. 'Work,' she says. 'Here. It is going down to the stone that sings. I will help it go.' She looks at you with that great attention. 'You may stay. You may go. I am staying.'".

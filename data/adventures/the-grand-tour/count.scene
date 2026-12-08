@@ -1,0 +1,35 @@
+---
+id: sennet
+title: The Grand Tour
+---
+SITUATION tour-coin-hint at pumphrey_office
+[unless tourCoinFound] *A ledger shelf has been nailed shut. One nail is new; the other three are green with harbour damp.*
+---
+SITUATION tour-count-quay at quay
+[when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands by the sounding line. The Ash is counting ships by their crews.*
+---
+SITUATION tour-count-glass at glass_market
+[when befell(ash_count_begun) and not befell(ash_broken)] *The glass-sellers have covered their mirrors. A clerk reads the names of each ship that leaves the bay.*
+---
+SITUATION tour-ash-broken at quay
+[id tour_ash_broken] [when befell(ash_broken)] *The grey board has gone. Pumphrey has returned the sounding line to the quay.*
+[id tour_ash_triumphs] [when befell(ash_triumphs)] *A grey board hangs above the harbour office. Every outbound ship waits for its name.*
+---
+SITUATION tour-spymaster-at-office at pumphrey_office
+[if tour_spymaster is at pumphrey_office] *The Blue Cords' spymaster has opened Pumphrey's ledger. Four couriers wait at the door.*
+---
+EVENT tour_couriers_arrive when at(tour_spymaster, pumphrey_office) and not tourSpymasterGone(party)
+(tour_couriers to pumphrey_office)
+---
+EVENT tour_spymaster_broken when at(tour_spymaster, pumphrey_office) and assails(tour_couriers, party) and (not able(tour_couriers) or routed(tour_couriers))
+(tourSpymasterGone) (Retract at(tour_spymaster, pumphrey_office).) (Retract at(tour_couriers, pumphrey_office).) (Assert befell(spymaster_broken).)
+---
+SITUATION tour-ri-cleared at quay
+[if tourRiAid] *The berth stands clear. Two marks from its fee lie on the quay wall.*
+---
+SCENE tour-tally with pumphrey
+> [id tour_tally] [once] [if you hold ash_tally] [unless tourAshRefused] Show Pumphrey the Ash's tally-board
+*Pumphrey puts the board in the sounding-line box.*
+JOSIAH. It will float.
+*He returns the box empty.*
+(Spend ash_tally from actor.) (2 gold more)

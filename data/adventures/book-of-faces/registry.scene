@@ -1,0 +1,44 @@
+---
+id: ombra
+title: The Book of Faces
+---
+// ── The Registry and the Urn Hall ─────────────────────────────────────────────────────────────────────────────────
+// Off the nave, behind a door the Doorward keeps, the Registry: a lectern where the Book of Faces stood, shelves of
+// ninety years of Books before it, and a stair down to the Urn Hall, where the Drawing is held. Five ways in. The
+// Warrant's (the Hearing opens it by right, hearing.kyr); the Face (a mask the Doorward must take for the Office it is);
+// the Cisterns (the cellar under the Urn Hall, cisterns.kyr); the Stair (the Contessa's key, once her private stair is
+// lent); and the lock itself, which a thief can pick, and which rings a bell in the vestry when it is.
+SITUATION nave-door-note at nave
+[unless registryOpened] *On the east wall of the nave a plain oak door has a bare oval carved in it at the height of a face, and under the oval a lock of the old square kind. A lay-brother's stool stands beside it, empty at the moment, with a rush mat and a flask.*
+---
+SITUATION registry-scene at registry
+*A high narrow room all of paper. Ninety years of Books of Faces stand on the walls in white vellum, spine after spine, each with a year in black on it and no name anywhere. In the middle, on a lectern with a brass rail, there is a clean oblong in the dust where the current Book lay, with the sheen of a hand on the wood beside it. At the far end a stair goes down.*
+---
+SITUATION urn-hall-scene at urn_hall
+[id urn_hall_scene] [when not drawingNight()] *A long vault with a barrel ceiling, under the Chapel, lit by oil in niches. Nine rows of benches face a dais, and on the dais, alone, on a stone plinth the height of a man's waist, stands the Urn: a bronze jar as wide as a cart-wheel, green at the seams, sealed with a bare oval of white wax. Everything in the hall is arranged to look at it. The benches are empty. The Urn is not.*
+[id urn_hall_drawing] [when drawingNight()] *The Urn Hall is full. A thousand people sit on nine rows of benches in their faces, in the oil-light, and not one of them is speaking. Somewhere behind you the doors have been left open on the rain. On the dais the Urn waits on its plinth with the white wax on its seams, and in front of it is an empty chair.*
+---
+THING registry_lock: the Registry's lock, on registry_door
+BARRED (blocking). The Registry door is locked, and the Doorward sits beside it.
+OPEN. The Registry door stands open on a room of white spines.
+Change pick "Pick the Registry's lock" from barred to open needing lockwork.
+Change unlock "Unlock the Registry door with the Contessa's old key" from barred to open needing registry_key_kind.
+---
+EVENT registry_by_right when registryOpened(party) and state(registry_lock, barred)
+(registry_lock is open)
+---
+// At the Ninth Bell of the ninth night the Chapel opens the Registry and the Urn Hall to the city, as it always has: the
+// ways above are for those who must be there before.
+EVENT registry_opens_for_drawing when drawingNight() and state(registry_lock, barred)
+(registry_lock is open)
+---
+// A lock picked is heard in the vestry; the Warrant is not made for it.
+EVENT lock_alarm once when state(registry_lock, open) and not drawingNight() and not registryOpened(party) and not registryByFace(party) and not registryKeyed(party)
+*Somewhere on the other side of the nave a small bell begins, once, and a lay-brother's voice says, mildly, 'Brother Alder?'*
+(Increase heat(party) by 2.)
+---
+// The Urn: shaken, it does not rattle.
+THING urn: the Urn, at urn_hall
+SEALED. The Urn stands on its plinth, sealed with a bare oval of white wax.
+FILLED. The Urn stands on its plinth, its wax broken, filled to the throat with clay tesserae.
+Change fill "Fill the Urn with tesserae from the Registry's shelves" from sealed to filled at urn_hall.

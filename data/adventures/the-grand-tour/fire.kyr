@@ -19,33 +19,15 @@ Module sennet "The Grand Tour" {
   Rule fire_cools when scorching(party) and not inFire() { Retract scorching(party). }
   Rule fire_scorch_told when inFire() and not capable(party, heatproof) and not scorched(party) says "The heat comes at you like a hand on the face. Your hair crackles. Without a fire-cloak, the Fire will cook you a little at a time." { Assert scorched(party). }
   Rule fire_scorch_reset when scorched(party) and not inFire() { Retract scorched(party). }
-  Observe threshold_fire at fire_threshold when true "Through the door, and the Hall is gone, and there is no ground, only a floor of red light like the floor of a forge, and over it a sky of slow orange cloud, and everything moving, flickering, changing its shape while you look at it: hills that are flames, flames that are towers. Behind you the Fire Door stands in nothing, a door-shaped piece of cool grey Sennet, with a halfling's ledger visible through it.".
-  Observe hour_court_scene at hour_court when true "The Hour Court is a great hall without walls, held up by pillars of fire that are never the same pillars twice. The court of the ifrit moves through it, tall and burning, in clothes of smoke, talking all at once and never about the same thing for more than a moment. In the middle, on a dais of embers, a brazier of white fire, and in the white fire, lying on it as if on a cushion, a petal of red glass. Beside the brazier, a throne, and on the throne, this hour's Monarch.".
-  Observe hour_monarch_a at hour_court when not crowned(party) and not emberCrowned(fire_land) and hour(clock) < 6 "This hour's Monarch is a little salamander in a paper crown, who seems as surprised as anyone.".
-  Observe hour_monarch_b at hour_court when not crowned(party) and not emberCrowned(fire_land) and hour(clock) >= 6 and hour(clock) < 12 "This hour's Monarch is a song: a tune of three notes that somebody made up a little while ago, sitting on the throne as a wavering in the air. The court bows to it.".
-  Observe hour_monarch_c at hour_court when not crowned(party) and not emberCrowned(fire_land) and hour(clock) >= 12 and hour(clock) < 18 and not rivalCrowned(fire_land) "This hour's Monarch is a colour nobody had seen before this morning, a kind of blue-red, sitting on the throne as a light.".
-  Observe hour_monarch_d at hour_court when not crowned(party) and not emberCrowned(fire_land) and hour(clock) >= 18 "This hour's Monarch is an ifrit child of a few minutes old, asleep on the throne, glowing. The court tiptoes.".
-  Observe hour_monarch_you at hour_court when crowned(party) "This hour's Monarch is you. The court of the ifrit stands about the throne, burning, and watches you with the most enormous interest, as they have watched nothing else in their lives, for the length of an hour.".
-  Observe hour_monarch_ember at hour_court when emberCrowned(fire_land) "This hour's Monarch, and the last hour's, and the hour's before, is a small coal on the throne, the size of a hen's egg, that remembers. The court has never had a Monarch that remembered anything, and stands about it, burning, in an uneasy and delighted silence.".
-  Observe ash_scene at ash_market when true "The Ash Market: stalls of flame selling flame. Everything on them is brand-new and burning, and will be ash within the hour, and the ifrit buying and selling it do not seem to mind; they mind only if it is not new. At the back of the market, where the stalls were an hour ago, lie drifts of grey ash, and a breeze is taking them.".
-  Observe lists_scene at lists when true "The Lists of the Salamanders: a ring of fire, and in the ring two salamanders as long as horses fighting, rolling over and over, biting, while the court of the ifrit watches and cheers each new hold and turns away bored at any it has seen before.".
-
   Relation heatSuspended(place). Relation crowned(group). Relation emberCrowned(place). Relation rivalCrowned(place).
   Relation shown(entity). Measure reign(place). Measure lastHour(place). Relation sangToCourt(group).
   Initially Set reign(fire_land) to 3. Initially Set lastHour(fire_land) to 8.
   Relation everCrowned(group).
   Rule hour_turns_told at hour_court when inFire() and hour(clock) != lastHour(fire_land) and crowned(party)
     says "A bell of fire rings somewhere, and the hour turns, and the court turns away from you all at once, as if you had never been, to crown whatever is newest now. Your reign is over." { }
-
   // Each hour the court crowns its own newest, at three; and whatever the company was is over.
   Rule hour_turns when hour(clock) != lastHour(fire_land) {
     Set lastHour(fire_land) to hour(clock). Set reign(fire_land) to 3. Retract crowned(party). Retract heatSuspended(fire_land). }
-  // ── The hawker ────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person hawker "a hawker of the Ash Market" at ash_market {
-    Role "an ifrit selling flames off a tray of flame". Species ifrit. Peaceable. Pronouns they.
-    Greets "An ifrit with a tray of fire hung round their neck turns to you and looks you over, flickering. 'New!' they say. 'You're new. I've never seen you.' They look again, and their face falls in on itself in smoke. 'Oh. I have now.'".
-    Greets again "'Have I seen you?' says the hawker, and squints. 'I have. Pity.'".
-  }
   Topic hawker_rule with hawker "Ask the hawker how a Monarch is made in the Hour Court" when true once {
     Says "'Newness!' They spread their hands, and flames come off the fingers. 'Every hour the court crowns the newest thing in it. A song somebody's just made up. A colour. A baby. A fight, if it's a new fight; never the same hold twice.' They lean close, hot as an oven. 'Show the court something it has never seen, and if it's newer than the Monarch, you're the Monarch till the bell. And the Monarch has the brazier, and the petal on it.' They shrug, in sparks. 'Only nothing's new to us for long. A thing seen twice is ash. And we've seen everything that burns.' They look at you with sudden cunning. 'What have you got that doesn't?'".
     On discuss { Assert knows(actor, hour_rule). }
@@ -56,7 +38,6 @@ Module sennet "The Grand Tour" {
     On discuss { Assert knows(actor, old_is_new). }
   }
   Discovery old_is_new "Nothing in the Fire is older than an hour, so nothing old has ever been seen there: the hawker says the court would not know what to do with itself before anything old.".
-
   // ── Things to show the court ──────────────────────────────────────────────────────────────────────────────────────
   // Each is shown once; a thing newer than this hour's Monarch crowns the company. The newest of all are the oldest:
   // Dame Philippa's own Handbook, forty years old, nine times through the Doors, and a geode from the Minutes of the
@@ -76,7 +57,6 @@ Module sennet "The Grand Tour" {
     Result "You hold it up. The court of the ifrit looks at it, and does not understand, and then understands, all at once, the whole court, the way a flock of birds turns. A thing that is forty years old. That has been through the Fire Door nine times, and come back nine times, and not burned. That has someone's writing in it, in green, and someone else's, in pencil, and a flower from another world pressed flat. They come close, burning, and do not touch it. A very old ifrit (perhaps fifty minutes old) begins to weep fire. Then the whole court kneels, and they take the paper crown off the head of the last Monarch and put it on yours, and set the red book on the white fire beside the petal, where it begins, very slowly, at one corner, to burn.".
   }
   Relation bookBurned(group).
-  Observe book_burning at hour_court when bookBurned(party) and crowned(party) "On the white fire beside the petal Dame Philippa's Handbook is burning, very slowly, from one corner, page by page, the green ink going up last. The court will not take its eyes off it.".
   Action show_geode(actor: group, site: place) "Show the Hour Court the geode from the Minutes" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, geode_kind) and not shown(geode_kind) and reign(fire_land) < 8.
     Time 1 minute.
@@ -139,9 +119,6 @@ Module sennet "The Grand Tour" {
   Rule ember_thanks at hour_court when emberCrowned(fire_land) and at(party, hour_court) and not emberThanked(party)
     says "The coal on the throne gives off a flurry of sparks, and an ifrit beside it, listening, steps down off the dais and holds out to you, with great care, a petal of red glass from the white fire, and a coal no bigger than a hazelnut in a cage of copper wire. 'The Monarch says,' says the ifrit, frowning, because it has never had to say what a Monarch says twice, 'that it is the next hour now. It says, thank you for the hour. It says, take this, for the light, and this, because it is the only thing it has. It says,' the ifrit stops, baffled, 'remember it.'" {
     Assert emberThanked(party). Give hour_ember to party. }
-  Rule ember_gives_petal when emberThanked(party) and not petalTaken(fire_petal) and not rivalHas(fire_petal) and not rectorHas(fire_petal) {
-    Give fire_petal to party. Assert petalTaken(fire_petal). }
-
   // ── What a Monarch may do ─────────────────────────────────────────────────────────────────────────────────────────
   Action decree_petal "Decree that the Fire petal goes home with the Monarch" at hour_court {
     Requires crowned(actor) and not petalTaken(fire_petal) and not rivalHas(fire_petal).
@@ -173,12 +150,6 @@ Module sennet "The Grand Tour" {
     Otherwise "The white fire is not the fire of the hall. It goes into your arm to the shoulder. The court turns, and looks at you, and you see it decide that a Tourist with their arm on fire is not new, and turn away again.".
   }
   Relation snatched(group).
-
-  // ── The Lists ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Person salamander "the champion of the Lists" at lists {
-    Role "a salamander as long as a horse, in the ring of fire". Species fire_elemental. Level 3. Peaceable. Pronouns it.
-    Pleads "The salamander rolls over on its back in the ring and goes dull red, and the court cheers you, a new thing, a Tourist who won.".
-  }
   Relation challenged(group).
   Action challenge "Step into the ring of fire against the champion of the Lists" at lists {
     Requires at(salamander, site) and able(salamander) and not challenged(actor).
@@ -186,6 +157,4 @@ Module sennet "The Grand Tour" {
     On success { Assert challenged(actor). Retract peaceable(salamander). Assert assails(salamander, actor). }
     Result "The court of the ifrit sees you step over the ring and goes quiet, and then goes mad. A Tourist! In the Lists! The champion turns its long head to you and opens its mouth, and inside it is white.".
   }
-  Rule lists_won when challenged(party) and not able(salamander) and not crowned(party) and not emberCrowned(fire_land) once
-    says "The court carries you out of the Lists and across the floor of light to the Hour Court on its shoulders, burning, and puts the paper crown on your head, because nobody has seen that before." { Assert crowned(party). Set reign(fire_land) to 6. Assert at(party, hour_court). Increase talk(party) by 1. }
 }

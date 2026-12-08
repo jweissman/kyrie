@@ -1,0 +1,47 @@
+---
+id: sennet
+title: The Grand Tour
+description: The Remainder: a ship that lies in the pause between counts, her Watch, her hold of things that did not divide, and a choice about what is to be done with her.
+---
+// ── The hold of remainders ──────────────────────────────────────────────────────────────────────────────────────
+THING jar_bend: a stoppered jar the size of a boat, at rem_hold
+Tries looking.
+STANDING. A big stoppered jar on a rack. Its card says REMAINDER 4, and under it a name in the old marks, and under that in a later hand, in Aenean letters: LUNAE FLEXUS. A bend of the Lune. Through the glass something moves, slowly, wet.
+---
+THING winter_chest: "a long locked chest, white with frost", at rem_hold
+Tries looking.
+SHUT. A long iron chest with frost on its lid and frost on the floor round it, in a warm hold.
+OPENED (dangerous). The lid of the iron chest stands open, and out of it comes a cold like a hand on the back of the neck.
+Change lift "Lift the lid of the frosted chest" from shut to opened at rem_hold.
+---
+PERSON tern: a grey tern in a wicker cage, at rem_hold
+Role "a bird that speaks a dead language". Species raven. Level 1. Peaceable.
+*The tern puts its head on one side, and says, clearly, in a human voice, a short sentence in a tongue you do not know, in the manner of a bird that has said it a hundred thousand times and has never once been answered.*
+---
+SITUATION steadied-scene at rem_deck
+[when steadied(remainder)] *The Remainder has a light at her masthead: a steady green, round and warm, and the ruled sky is arranged about it. The Watch go about the deck softly, looking up. Nobody has said what it means.*
+---
+PERSON divider: the Divider, at nowhere_slack
+Role "a ruled figure that divides what it is near". Species divider_kind. Level 5. Pronouns it.
+WARNS:
+*A tall figure stands at the head of the gangway, ruled all over in fine lines. Along the rail the Watch has gone entirely silent. A child has been taken below. The figure is looking at the deck-bell, and the bell, you notice, is slightly smaller than it was.*
+COMES:
+*It comes along the deck with a tread like a quill on paper, and the lines on it are moving.*
+---
+EVENT divider_comes when slackWatches(party) >= 48 and not dividerCame(party) and not steadied(remainder) and at(party, rem_deck)
+*At the second night-bell, which is struck once and then, hesitantly, not at all, a tall shape is on the gangway. It is ruled all over in lines as fine as hairs. It stops at the head of the gangway and tilts its head, as a clerk tilts it at a sum, and begins to come aboard.*
+(dividerCame) (Retract at(divider, nowhere_slack).) (divider to rem_deck) (Set dividedAt(divider) to watch(clock).)
+---
+EVENT divider_divides when at(divider, rem_deck) and at(party, rem_deck) and watch(clock) >= dividedAt(divider) + 12 and not turned(party) and not dead(divider)
+*The Divider lays one ruled hand on the nearest thing, and the thing is less. A cage, a hand, a child's name, a rope: it takes a half of it and, with unhurried courtesy, a half of what is left. Somebody on the deck cries out in a voice that has lost a syllable.*
+(Assert strikes(division, party).) (Set dividedAt(divider) to watch(clock).)
+---
+EVENT quartermaster_stands when faceGiven(party) and at(divider, rem_deck) and not turned(party) and not stilled(quartermaster)
+*The Quartermaster steps between. It does not hurry. It has had a face for a very short time and is not sure what to do with it, but it knows what a gangway is for. It puts both long arms out. The Divider lays a ruled hand on its chest, and the Quartermaster takes the hand, and holds it, and the lines on the Divider go slack, and stop. Both figures stand quite still at the head of the gangway. Neither moves again. The grey face has not changed expression, having none.*
+(turned) (Assert stilled(quartermaster).) (Retract at(divider, rem_deck).) (divider to nowhere_slack)
+---
+SITUATION quartermaster-still at hours_quay
+[when stilled(quartermaster)] *At the head of the gangway the Quartermaster stands with its arms out and its face on, not moving. Someone has laid a coat over one of its shoulders, as one does for a person who is only sleeping.*
+---
+SITUATION dividerHere at rem_deck
+[id dividerHere] [if divider is at rem_deck] [when not dead(divider)] *The Divider stands at the head of the gangway, ruled over, patient. A rope near it is a hand's breadth shorter than it was.*

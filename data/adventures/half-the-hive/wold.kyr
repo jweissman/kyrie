@@ -1,6 +1,5 @@
 Module hume "Half the Hive" {
   // ── The High Wold: the honey linden, the moor, the Toot ───────────────────────────────────────────────────────────
-
   // Cutting wild comb: a living. Forty feet up a lime on old pegs, a slab a day, sold in Smoke End.
   Relation combCutToday(place). Measure combCutDay(place).
   Hazard peg_fall "a fall from the honey linden" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
@@ -24,7 +23,6 @@ Module hume "Half the Hive" {
   Rule comb_e when combsCut(honey_oak) >= 5 and not combHanded(wild_e) { Assert combHanded(wild_e). Give wild_e to party. }
   Rule comb_f when combsCut(honey_oak) >= 6 and not combHanded(wild_f) { Assert combHanded(wild_f). Give wild_f to party. }
   Observe oak_cut at honey_oak as sign when combCutDay(honey_oak) == day(clock) "A raw pale place on the lip of the wild comb shows where a slab was cut today. The bees are mending it already.".
-
   // The black hive on the crag: robbers. Smoke, flame, a fight, or the shepherds' drove.
   Species robber_kind "a black robber-bee" like nightmare temperament territorial described "A bee the size of a cat, black all over and glossy as a beetle, with a high mean whine and a sting like an awl. Robbers: they take honey from weaker hives, and anything else they find.".
   Person robbers "the black bees of the crag" at black_crag {
@@ -44,10 +42,8 @@ Module hume "Half the Hive" {
     On success { Assert tolerates(robbers, actor). }
     Result "You work the bellows, and the smoker coughs grey into the air over the path, and the black bees in it slow and blunder and settle on the heather, and crawl, and forget you. You go under the crag at a walk, puffing, with your heart in your throat.".
   }
-
   // The bothy, on the shepherds' drove.
   Observe bothy_names at bothy as feature when true "The names on the lintel are shepherds' names, mostly, and dates; and in among them, newer, cut in a careless flowing hand that must have taken an afternoon: IVO G. HIS BOTHY. And under that, in another hand, neat and square: NOT HIS. K.D.".
-
   // ── The Toot, and Duke ────────────────────────────────────────────────────────────────────────────────────────────
   // Tibby Breck's pet drone, Duke, has flown up the Toot to the drones' gathering, as drones do. Tibby will tell where
   // with a dance, as Hume children do; and brought Duke home, he tells what his grandmother does at night.
@@ -66,17 +62,9 @@ Module hume "Half the Hive" {
   }
   Relation dukeHome(group).
   Initially Assert home(duke, royal_gallery).
-  Topic tibby_where with tibby "Ask Tibby to show you where Duke went" when not dukeHome(duke) and not knows(actor, duke_where) once {
-    Says "Tibby stands up, very serious, and shows you with a dance, the way Hume children do: a little run toward where the sun would be, and then off to one side, waggling his bottom for all he is worth, and then a loop, and again. He is very bad at it and very proud.".
-    On discuss { Assert knows(actor, duke_where). }
-  }
   Discovery duke_where "Tibby Breck's drone Duke went up the Toot, the hill above the gorge, where the drones gather.".
   Initially Assert leadsTo(duke_where, toot).
   Observe tibby_dance_read near tibby when knows(party, duke_where) and danceLearned(party) and not dukeHome(duke) "Read with the eye Kestrel gave you, Tibby's dance was not so bad: a short way, uphill, north of the sun. The Toot.".
   Rule duke_home at royal_gallery when cameHome(duke) and not dukeHome(duke) says "Tibby sees Duke before Duke sees him, and makes a noise like a kettle, and then he has the drone round the neck, which is a thing you would not have thought possible, and Duke is humming deep in his chest like a cat purring, and Tibby is telling him he is a very bad drone, very bad, the worst." { Assert dukeHome(duke). Retract following(duke, party). Retract acceptsEscort(duke, party). Assert at(duke, royal_gallery). }
-  Topic tibby_secret with tibby "Ask Tibby whether anything strange happens in the royal gallery" when dukeHome(duke) and not knows(actor, breck_spoon) once {
-    Says "Tibby looks round to see if anyone is listening, and then puts his mouth up to your ear, and Duke's enormous eye comes round too, as if he wants to hear. 'Gran comes at night,' Tibby whispers. 'When everyone's gone to sleep. With the big spoon and the jelly-pot. And she puts jelly in our princess's cell through a little hole, lots of it. I followed her, looking for Duke.' He thinks. 'She said if I told, the princess would be sad.' He looks worried. 'Is it a secret if you tell a lowlander?'".
-    On discuss { Assert knows(actor, breck_spoon). }
-  }
   Discovery breck_spoon "Dame Brenna Breck goes to the royal gallery at night and feeds extra royal jelly into her household's princess-cell through a hole, so that her princess will wake first and kill the others.".
 }

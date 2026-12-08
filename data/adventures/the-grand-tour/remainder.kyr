@@ -1,6 +1,4 @@
 Module sennet "The Grand Tour" {
-  Description "The Remainder: a ship that lies in the pause between counts, her Watch, her hold of things that did not divide, and a choice about what is to be done with her.".
-
   Thing remainder "the Remainder" at hours_quay {
     State berthed "The Remainder lies at the Quay of Hours.".
     State out "The Remainder is away from the quay.".
@@ -9,7 +7,6 @@ Module sennet "The Grand Tour" {
   Measure slackWatches(group). Measure interestOwed(group). Measure mechAt(entity). Measure trust(group). Measure boardedAt(group). Measure pinned(group).
   Relation allowed(group). Relation counted(group). Relation tariffed(group). Relation surety(group). Relation faceGiven(group).
   Relation harboured(entity). Relation keptInSlack(entity). Relation mechanusSeen(entity). Relation boarded(group).
-
   // ── The Slack keeps its own interest ───────────────────────────────────────────────────────────────────────────
   // Hours spent below are paid twice: once as they pass, and again, as long on the stair, when the company climbs
   // it. The Count keeps its books. (The world's clock goes on all the while.)
@@ -28,7 +25,6 @@ Module sennet "The Grand Tour" {
     Assert interestPaid(party).
   }
   Relation interestPaid(group).
-
   // ── The Watch ──────────────────────────────────────────────────────────────────────────────────────────────────
   Person sabe "Orrel Sabe" at rem_deck {
     Role "Captain of the Slow Watch of the Remainder". Ancestry human. Calling cleric. Level 6. Peaceable. Pronouns he. Manner stoic.
@@ -71,35 +67,18 @@ Module sennet "The Grand Tour" {
     On discuss { Assert knows(actor, surety_asked). }
   }
   Discovery surety_asked "Tamsin Quaye asks the company to stand surety for the Remainder's Watch and her hold, so that they may be harboured in the House above.".
-
-  // ── The hold of remainders ──────────────────────────────────────────────────────────────────────────────────────
-  Thing jar_bend "a stoppered jar the size of a boat" at rem_hold {
-    Tries looking.
-    State standing "A big stoppered jar on a rack. Its card says REMAINDER 4, and under it a name in the old marks, and under that in a later hand, in Aenean letters: LUNAE FLEXUS. A bend of the Lune. Through the glass something moves, slowly, wet.".
-  }
   Observe bend_looked near jar_bend when tried(jar_bend, looking) "It is a river's bend. Not water: a bend, the shape of a bend, with the willows still on the outside of it and a heron standing on one leg in the shallows, every detail present, nothing for it to be attached to. The heron turns its head. The card says that the Lune was straightened, in a year the card does not give, and that this is what the straightening left.".
-  Thing winter_chest "a long locked chest, white with frost" at rem_hold {
-    Tries looking.
-    State shut "A long iron chest with frost on its lid and frost on the floor round it, in a warm hold.".
-    State opened dangerous "The lid of the iron chest stands open, and out of it comes a cold like a hand on the back of the neck.".
-    Change lift "Lift the lid of the frosted chest" from shut to opened at rem_hold.
-  }
   Observe chest_looked near winter_chest when tried(winter_chest, looking) "REMAINDER 7, says the card. A winter. Not weather, not a season: the last week of a winter in a year when winter did not end, boxed and sealed. The Watch have never opened it. Orrel Sabe says it is the only remainder he has ever been afraid of.".
   Rule chest_bites at rem_hold when state(winter_chest, opened) and not chestBit(party) says "The cold goes through you like a thought. You smell snow that fell nine hundred years ago, and hear a bell, and a dog barking at a door, and then the lid is down and somebody has put a knee on it, and your hands are blue to the wrist." {
     Assert strikes(chest_cold, party). Assert chestBit(party).
   }
   Hazard chest_cold "The cold of a boxed winter" means { Deal (2d6) cold damage to ally unless constitution save against (14). }
   Relation chestBit(group).
-  Person tern "a grey tern in a wicker cage" at rem_hold {
-    Role "a bird that speaks a dead language". Species raven. Level 1. Peaceable.
-    Greets "The tern puts its head on one side, and says, clearly, in a human voice, a short sentence in a tongue you do not know, in the manner of a bird that has said it a hundred thousand times and has never once been answered.".
-  }
   Topic tern_listen with tern "Listen to the tern, and write down what it says" when true once {
     Says "The tern says it again. And again. It says: a word, a space, the same word, a space, over and over, and then a sentence of eight syllables, which ends in a rising sound that is, in every language you have ever heard, a question. Odile Quint, if she were here, would weep. You write it down phonetically on the back of your hand. It is the only remainder on the ship that can be taken away by a person with a pen.".
     On discuss { Assert knows(actor, tern_sentence). }
   }
   Discovery tern_sentence "The tern in the hold speaks a dead tongue, a word said over and over and then a question, which you have written down by sound.".
-
   // ── The Quartermaster ──────────────────────────────────────────────────────────────────────────────────────────
   Kind keeper_face "a keeper's face" like keeper_mask described "A smooth face of grey fired clay, without eyes or mouth, with a single notch where a brow would be.".
   Action fit_face(actor: group, site: place, carrier: member) "Fit {carrier}'s grey face to the Quartermaster" at hours_quay {
@@ -109,7 +88,6 @@ Module sennet "The Grand Tour" {
     On success { Assert faceGiven(actor). Assert at(quartermaster, rem_deck). Increase trust(actor) by 3. }
     Result "The Quartermaster does not move as you lift the grey face to it. Then it takes the face in both hands as one takes a sleeping child, and sets it where a face goes, and there is a sound like a very small bell, and the figure straightens by an inch, and turns its head, and sees the ship it has been standing at the foot of since before there was a Watch. Orrel Sabe, who has come down the gangway without being noticed, says: 'Ah.' He says it again. 'I had forgotten that sound.' The Quartermaster goes up the gangway and takes the deck.".
   }
-
   // ── The surety ──────────────────────────────────────────────────────────────────────────────────────────────────
   // Whoever stands surety is binding the House above, or a House, to keep. There are three kinds a company may have, and
   // a fourth that is not to stand surety at all.
@@ -136,7 +114,6 @@ Module sennet "The Grand Tour" {
   }
   Observe harbour_scene at rem_count when harboured(remainder) "The count-room is full of the Watch, packing: twenty-two people with seven years' bedding apiece, and children asking whether it is true that there is a sky. The pin on the chart has moved a hand's breadth and nobody has said so.".
   Observe kept_scene at rem_count when keptInSlack(remainder) "Tamsin Quaye has taken the pin off the chart and is holding it in her fist. She does not turn round. 'It'll see me out,' she says. 'It won't see out the children.'".
-
   // ── Putting out ────────────────────────────────────────────────────────────────────────────────────────────────
   // The Remainder is a ship, and ships go. In the slack her one voyage is to the berth of Mechanus (the set square,
   // turning in its time, like the inside of a great clock), which she has visited since before the Watch, because the
@@ -164,7 +141,6 @@ Module sennet "The Grand Tour" {
     Retract at(remainder, hours_quay). Assert at(remainder, outer_mechanus_threshold). Set mechAt(remainder) to watch(clock).
   }
   Observe stranded_mech at outer_mechanus_threshold when not at(remainder, outer_mechanus_threshold) and mechanusSeen(remainder) and at(party, outer_mechanus_threshold) "The Remainder is gone. The quay she lay at is a square of black metal in a floor of squares, and on it a short row of marks has been cut with a knife, fresh, the way you mark a place you mean to come back to.".
-
   // The cost of a harbour. A surety named in the Prefect's formula or in the Collegium's keeping is bounded by it, if the
   // company has taken the trouble to learn what a surety is: a clerk of the Balance wrote it down for anyone who asked.
   // A company that stood surety blind answers for everything the Watch holds, and the Watch holds a good deal, and eats.
@@ -179,7 +155,6 @@ Module sennet "The Grand Tour" {
   }
   Rule watch_calls_resets when hour(clock) != 9 and calledToday(party) { Retract calledToday(party). }
   Observe note_pinned at rem_count when harboured(remainder) and holding(party, surety_terms) "Over the great chart, held with a pin from the old count, a strip of ruled paper has been fixed: A SURETY ANSWERS FOR THE KEEPING NAMED. Tamsin has underlined KEEPING twice.".
-
   // ── The second bell ────────────────────────────────────────────────────────────────────────────────────────────
   // The Watch does not speak to a stranger before the second bell, an hour after the stranger is aboard. A company
   // that comes up the gangway has an hour of the ship with nobody to ask.
@@ -198,7 +173,6 @@ Module sennet "The Grand Tour" {
     Assert belled(party).
   }
   Relation belled(group).
-
   // ── What hangs on the mast ─────────────────────────────────────────────────────────────────────────────────────
   Observe bracket_scene at rem_deck when not steadied(remainder) "At the masthead, above the bell, there is a bracket: an iron ring, as wide as a dinner plate, with nothing in it. It has been polished. Cut small on the inside of the ring, where only someone looking for it would look, is a fish, and over the fish a flame." teaches bracket_seen.
   Discovery bracket_seen "At the masthead of the Remainder there is an empty iron ring, polished and waiting, cut on the inside with a fish and a flame.".
@@ -222,8 +196,6 @@ Module sennet "The Grand Tour" {
     On success { Spend pharos_lens from actor. Assert steadied(remainder). Assert befell(remainder_steadied). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). }
     Result "You go up the mast. It is a long way, and the deck below goes small, and the Watch has come out on the deck and is looking up. The ring takes the lens as a hand takes a hand: there is no sound, only a settling. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, very slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count. For the first time in his life he stands on his own deck, in the light, and has nothing to do.".
   }
-  Observe steadied_scene at rem_deck when steadied(remainder) "The Remainder has a light at her masthead: a steady green, round and warm, and the ruled sky is arranged about it. The Watch go about the deck softly, looking up. Nobody has said what it means.".
-
   // ── The Divider ────────────────────────────────────────────────────────────────────────────────────────────────
   // The slack is thin and thinning, and a company that lingers in it is a thing the count has not yet divided. After
   // two days' worth of watches below, the count sends something to see. It is not malicious. It is exact. It comes up
@@ -232,20 +204,7 @@ Module sennet "The Grand Tour" {
   // difficulty; it can be turned by something that does not divide; it can be answered with a complete count; it can
   // be stood between by someone who would rather not be counted either; and it can be left behind up the stair.
   Species divider_kind "a thing the count sends" like spirit temperament ambush described "A figure a head taller than a tall man, drawn in lines as fine as hairs, ruled and ruled again, so that the eye keeps trying to read its face and finds a column of figures.".
-  Person divider "the Divider" at nowhere_slack {
-    Role "a ruled figure that divides what it is near". Species divider_kind. Level 5. Pronouns it.
-    Warns "A tall figure stands at the head of the gangway, ruled all over in fine lines. Along the rail the Watch has gone entirely silent. A child has been taken below. The figure is looking at the deck-bell, and the bell, you notice, is slightly smaller than it was.".
-    Comes "It comes along the deck with a tread like a quill on paper, and the lines on it are moving.".
-  }
   Relation dividerCame(group). Relation turned(group). Relation thin(entity). Relation divHurt(group). Measure dividedAt(entity).
-  Rule divider_comes when slackWatches(party) >= 48 and not dividerCame(party) and not steadied(remainder) and at(party, rem_deck)
-    says "At the second night-bell, which is struck once and then, hesitantly, not at all, a tall shape is on the gangway. It is ruled all over in lines as fine as hairs. It stops at the head of the gangway and tilts its head, as a clerk tilts it at a sum, and begins to come aboard." {
-    Assert dividerCame(party). Retract at(divider, nowhere_slack). Assert at(divider, rem_deck). Set dividedAt(divider) to watch(clock).
-  }
-  Rule divider_divides when at(divider, rem_deck) and at(party, rem_deck) and watch(clock) >= dividedAt(divider) + 12 and not turned(party) and not dead(divider)
-    says "The Divider lays one ruled hand on the nearest thing, and the thing is less. A cage, a hand, a child's name, a rope: it takes a half of it and, with unhurried courtesy, a half of what is left. Somebody on the deck cries out in a voice that has lost a syllable." {
-    Assert strikes(division, party). Set dividedAt(divider) to watch(clock).
-  }
   Hazard division "The count dividing" means { Deal (2d6) physical damage to ally unless wisdom save against (14). }
   Action ring_the_twelfth "Ask Captain Sabe for the bell-cord, and ring the twelfth" at rem_deck {
     Description "The Remainder has struck eleven for as long as there has been a Watch. A complete count is a thing that a divider does not know how to take.".
@@ -263,11 +222,5 @@ Module sennet "The Grand Tour" {
     On success { Assert turned(actor). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). Retract at(tern, rem_hold). Assert at(tern, nowhere_slack). }
     Result "You say it. You say it as you wrote it down, by sound, with the tern's rise at the end like a question, again and again, in a voice that is not yours. The Divider listens with its head on one side. Its lines begin to slow; at the last it opens its hands. You say the question. It takes the sentence out of the air as a priest takes a wafer, and goes down the gangway with it carefully, as if carrying water. Below, in the hold, a grey tern in a wicker cage opens its beak and nothing comes out of it at all.".
   }
-  Rule quartermaster_stands when faceGiven(party) and at(divider, rem_deck) and not turned(party) and not stilled(quartermaster)
-    says "The Quartermaster steps between. It does not hurry. It has had a face for a very short time and is not sure what to do with it, but it knows what a gangway is for. It puts both long arms out. The Divider lays a ruled hand on its chest, and the Quartermaster takes the hand, and holds it, and the lines on the Divider go slack, and stop. Both figures stand quite still at the head of the gangway. Neither moves again. The grey face has not changed expression, having none." {
-    Assert turned(party). Assert stilled(quartermaster). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack).
-  }
   Relation stilled(entity).
-  Observe quartermaster_still at hours_quay when stilled(quartermaster) "At the head of the gangway the Quartermaster stands with its arms out and its face on, not moving. Someone has laid a coat over one of its shoulders, as one does for a person who is only sleeping.".
-  Observe dividerHere at rem_deck when at(divider, rem_deck) and not dead(divider) "The Divider stands at the head of the gangway, ruled over, patient. A rope near it is a hand's breadth shorter than it was.".
 }

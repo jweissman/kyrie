@@ -1,0 +1,159 @@
+---
+id: sennet
+title: The Grand Tour
+---
+// ── Lamp Street ───────────────────────────────────────────────────────────────────────────────────────────────────
+// The glass-houses of Sennet burn on heat piped from the Fire Door, by the hour, by the House's licence. Prue Quickly
+// makes floats and bottles and mirrors, and, for the Tourists, "genuine petals of the Rose" at a coin each, stamped on
+// the back A PRESENT FROM SENNET. One of them has got her into trouble with the Watch.
+SITUATION lamp-scene at lamp_street
+[id lamp_scene] *Lamp Street climbs toward the headland between glass-houses, every one of them with its doors open and its furnace roaring, so that walking up it is like walking past a row of opened ovens. Over each furnace a copper pipe comes down out of the street's great main, which runs up the hill on iron legs to the House of Doors, and hums.*
+[id lamp_shops] *Between the glass-houses, two shops: MURREY'S, under a sign of a gilt key, with a window full of the same red book; and PARGETER'S, OUTFITTERS TO THE GRAND TOUR, with a dummy in the window wearing a fire-cloak, a brine-glass helm and an expression of great confidence.*
+---
+SITUATION glasshouse-scene at glasshouse
+[id glasshouse_scene] *Prue Quickly's glass-house: one long hot room, a furnace at the end of it like an open mouth, and on every shelf and hook and windowsill glass: floats, bottles, rods, hand-mirrors, a chandelier half-made hanging from a beam, and a tray of red glass petals, each the length of your hand, under a card: GENUINE PETALS OF THE ROSE. ONE COIN.*
+[id glasshouse_cold] [when furnaceCold(glasshouse)] *The furnace is out. The pipe over it is cold, and someone has tied a cardboard label to it: HEAT WITHDRAWN BY ORDER OF THE HOUSE.*
+---
+PERSON prue: Prue Quickly, at glasshouse
+Role "a glass-blower, with forearms like a stevedore's and no eyebrows". Ancestry human. Peaceable.
+Pronouns she. Manner cheerful. Sells mirror_kind for 2 coin from 4. Sells glass_petal_kind for 1 coin from 9.
+*A woman with no eyebrows and a blowpipe over her shoulder like a musket turns round from the furnace.*
+PRUE (CONT'D). Mind the floor, it's hot. Everything's hot.
+*She looks you over.*
+PRUE. Tourist? You'll want a petal. Everybody wants a petal. One coin, and I'll tell you a secret: it isn't real.
+AGAIN:
+PRUE QUICKLY. Mind the floor.
+---
+// ── The Watch, and a petal that was not a forgery ─────────────────────────────────────────────────────────────────
+PERSON bassett: Sergeant Bassett, at offstage
+Role "a sergeant of the Watch, in a leather hat". Ancestry dwarf. Peaceable. Pronouns he. Manner stoic.
+*The sergeant takes off his leather hat to you, and puts it back on.*
+SERGEANT (CONT'D). Bassett, of the Watch. Lamp Street is my beat, and I'll thank you not to buy anything off it that's pretending to be something else.
+---
+SITUATION bassett-here at glasshouse
+[if bassett is at glasshouse] [when prueTrouble(prue) and not prueSaved(prue)] *Sergeant Bassett of the Watch stands just inside the door with his leather hat in his hands and a notebook open on it, and Prue Quickly stands at the furnace with her arms folded, and neither of them is enjoying it.*
+---
+SCENE prue-trouble with prue
+> [id prue_trouble] [once] [when prueTrouble(prue) and not prueSaved(prue)] Ask Prue Quickly what the Watch wants with her
+PRUE (CONT'D). Forgery.
+*She spits on the floor and it hisses.*
+PRUE. A boy from up there, a Mottram, bought one of my petals yesterday and took it straight up the headland and laid it on the Rector's desk as the Fire petal of the Rose. Without turning it over.
+*She turns one over for you: A PRESENT FROM SENNET.*
+PRUE. The Rector laughed, they say. Then her Bursar put in a complaint, forgery of the Rose, and if it isn't settled the House takes back my heat. Off the main.
+*She jerks her chin at the copper pipe.*
+PRUE. Ten years I've had that heat. You can't blow glass on wanting to.
+(learn prue_complaint)
+---
+SCENE bassett-stamp with bassett
+> [id bassett_stamp] [once] [if bassett is at glasshouse] [when prueTrouble(prue) and not prueSaved(prue)] Show Sergeant Bassett what is stamped on the back of the petals
+*The sergeant puts his spectacles on and turns the petal to the furnace light, and reads A PRESENT FROM SENNET aloud, in a voice that makes it sound like a confession. He turns it over again.*
+SERGEANT (he says). It's not my place to say what's a forgery and what's a present. It's the House's complaint. If the House takes it back, I've nothing to do.
+*He puts his hat on.*
+SERGEANT. Get the House to take it back, or get the young gentleman to say it was his mistake. Either will do me.
+(learn bassett_terms)
+---
+SCENE prue-thanks with prue
+> [id prue_thanks] [once] [when prueSaved(prue) and not prueFriend(prue)] Tell Prue Quickly the complaint is withdrawn
+*She looks at you with her bald, scorched face for a moment, and then she puts down her blowpipe and shakes your hand hard enough to hurt.*
+PRUE (she says). Right. Right. You want glass, you come to me. Anything. I'll make you a chandelier.
+*She thinks.*
+PRUE. Don't ask for a chandelier.
+(Assert prueFriend(prue).)
+---
+EVENT heat_restored when prueSaved(prue) and furnaceCold(glasshouse)
+*In Lamp Street the copper main hums again, and Prue Quickly's furnace roars up like a lion let out.*
+(Retract furnaceCold(glasshouse).)
+---
+// ── A petal of the North Wind ─────────────────────────────────────────────────────────────────────────────────────
+// What Prue could make, given the things to make it with: a jar of the Air plane's own wind, a real petal to copy,
+// and her furnace. Made, it holds up whatever it is set in, as the true one does (door.kyr).
+SCENE prue-could with prue
+> [id prue_could] [once] Ask Prue Quickly whether she could make a petal that was not a present
+*She snorts. Then she looks at the tray of red glass, and stops.*
+PRUE (CONT'D). A real one, you mean. One that does what they do.
+*She picks up a rod and turns it in the furnace mouth.*
+PRUE. Glass is only sand that's been told what to be by fire. The Rose's petals are glass that's been told by something else: the Fire one by the Fire, the Air one by the wind.
+*She draws out the rod, glowing.*
+PRUE. Give me a jar of the Air plane's own wind, the real wind, not Cloudgate's, and let me have one of the real petals in my hand an hour to see how it's made, and my heat, and a night.
+*She looks at you.*
+PRUE. I could make you one that would hold up a hat. Or a house, if it were a big enough hat.
+(learn made_possible)
+---
+SITUATION prue-make
+> [id prue_make] [if you know made_possible] [when at(prue, site) and seenPetal() and not furnaceCold(glasshouse) and not making(prue) and not madeReady(prue)] Give Prue Quickly the jar of the North Wind, and lend her a petal of the Rose for the night, to make one
+*Prue takes the jar in both hands, and the frost on the inside of it ferns up toward her fingers, and she sucks in her breath. She holds the real petal to the furnace light and turns it, once, twice, the way a jeweller turns a stone she wants to be wrong about.*
+PRUE (and bars the door). Right. Go away. Come back in the morning. Don't let anybody in this street open a window.
+(time 1) (-1 north_wind_kind) (Assert making(prue).) (Set madeSince(prue) to watch(clock).)
+---
+EVENT made_done when making(prue) and watch(clock) >= madeSince(prue) + 60 and hour(clock) >= 7 and hour(clock) < 19
+(Retract making(prue).) (Assert madeReady(prue).)
+---
+EVENT prue_makes_at_night when making(prue) and not at(prue, glasshouse)
+(prue to glasshouse)
+---
+SITUATION making-seen at glasshouse
+[when making(prue)] *Prue Quickly's door is barred and her shutters are up, and through the cracks of them comes a light that is not furnace-light: white, and cold, like moonlight on snow. The street outside is full of frost in June.*
+---
+SCENE prue-made with prue
+> [id prue_made] [once] [if made_petal is at offstage] [when madeReady(prue)] Ask Prue Quickly whether the petal is made
+*She has not slept. Her hands are wrapped in wet rag and she is grinning like a fool. She unwraps something on the bench, carefully, and it lifts off the cloth and stands on its point in the air, turning, a hand's breadth up, until she catches it.*
+PRUE QUICKLY. There. Hold on to it. It wants to go up.
+*She gives it you, and gives you back the true one.*
+PRUE. It's as good. I'd swear to it in front of the Rector.
+*She turns it over to show you.*
+PRUE. I stamped it. Old habits.
+(+1 made_petal)
+---
+SITUATION outfitter-scene at outfitter
+*Ollerenshaw's: a long shop like a ship's chandlery for a voyage to nowhere, hung from the beams with fire-cloaks stiff as boards, glass helms in rows on wooden heads, coils of rope, lamps, and green wind-jars in pyramids. Everything has a ticket, and every ticket has been crossed out and written again higher.*
+---
+PERSON pargeter: Mr. Ollerenshaw, at outfitter
+Role "an outfitter to the Grand Tour, in a waistcoat of many pockets". Ancestry human. Peaceable. Pronouns he.
+Manner jovial. Sells fire_cloak_kind for 6 coin from 4. Sells brine_helm_kind for 12 coin from 2.
+Sells wind_jar_kind for 2 coin from 6. Sells rope for 1 coin from 5. Sells lantern for 7 coin from 3.
+Sells lamp_oil for 1 coin from 8.
+OLLERENSHAW (CONT'D). Ah!
+*A thin man in a waistcoat of a great many pockets comes round the counter with both hands out.*
+OLLERENSHAW. A Tourist! I can always tell. The look of a person who has not yet been anywhere.
+*He sweeps an arm.*
+OLLERENSHAW. Fire-cloaks, brine-glass helms, wind-jars, a Tourist's complete necessaire in a calf case at eleven guineas, which I do not recommend to you, as you are clearly a person of sense.
+AGAIN:
+OLLERENSHAW (says Mr). Back!
+*Ollerenshaw, delighted.*
+OLLERENSHAW. They always come back.
+---
+EVENT pargeter_hours when openHours() and not at(pargeter, outfitter)
+(pargeter to outfitter)
+---
+EVENT pargeter_home when not openHours() and not at(pargeter, offstage)
+(pargeter to offstage)
+---
+// The Dowager was born over this shop; he is her brother's son. She has been in it once since she married.
+SCENE pargeter-imogen with pargeter
+> [id pargeter_imogen] [once] [when met(imogen)] Ask Mr. Ollerenshaw whether he has ever sold to Halyard House
+OLLERENSHAW (CONT'D). Once.
+*He straightens a helm on its wooden head that does not need straightening.*
+OLLERENSHAW. Her Ladyship came in herself, last spring, for a fire-cloak for Mr. Perrin, the best I had. Paid the ticket without looking at it. Didn't look at me, either.
+*He moves the helm back.*
+OLLERENSHAW. She was born upstairs. Imogen Ollerenshaw. My father's sister. She went up the chain at nineteen to be a lady's maid, and came down a Halyard, and has not come down since.
+*He smiles at you with all his teeth.*
+OLLERENSHAW. I keep her room as it was. In case. You never know, with the Tour, who'll want outfitting.
+(learn imogen_pargeter)
+> [id pargeter_advice] [once] Ask Mr. Ollerenshaw what a Tourist needs
+OLLERENSHAW (CONT'D). For the Fire, a cloak. Without one you will be cooked in an hour, a little at a time, like a ham.
+*He shows you one.*
+OLLERENSHAW. For the Whelm, a helm, unless you can get one of the sea-folk to kiss you, which I am told lasts three hours and costs nothing, but I could not say, not having been asked.
+*He sniffs.*
+OLLERENSHAW. For the Earth, a lamp: it is dark in there, and slow. For the Air, nothing: the sylphs will hold you up out of politeness, but they will talk about you after.
+*He taps a green jar.*
+OLLERENSHAW. And a wind-jar, to bring home a breath of it. Very popular with aunts.
+(learn tour_needs)
+---
+EVENT helm_breath when holding(party, brine_helm_kind) and not granted(party, breath)
+(Assert granted(party, breath).) (Set grantedUntil(party, breath) to 0.)
+---
+EVENT cloak_proof when holding(party, fire_cloak_kind) and not granted(party, heatproof)
+(Assert granted(party, heatproof).) (Set grantedUntil(party, heatproof) to 0.)
+---
+EVENT cloak_gone when not holding(party, fire_cloak_kind) and granted(party, heatproof) and grantedUntil(party, heatproof) == 0
+(Retract granted(party, heatproof).)

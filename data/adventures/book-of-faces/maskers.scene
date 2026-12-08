@@ -1,0 +1,180 @@
+---
+id: ombra
+title: The Book of Faces
+---
+SITUATION mk-cellar-veil at cast_cellar
+[id mk_cellar_veil] [unless you know marrick_was_treasurer] *On the shelf of LAMPS, near the end, one face has a cloth over it, a square of black wool pinned at the brow, the way a house covers its mirrors. Whatever the plate under it says, the cloth hides.*
+[id mk_cellar_veil_up] [if you know marrick_was_treasurer] *On the shelf of LAMPS the black cloth is folded back from the last face: a girl's, young and plain, with a lamp-trimmer's jaw. The plate says Y. MARRICK, and under it, in the other chalk, T for the year of the Sluice, and then R. It is the only face on either shelf that has an Office chalked against it from before the Menders began. She does not look as if she knew what was going to be done to her.*
+---
+SITUATION mk-shop-day at mask_shop_floor
+[id mk_shop_day] [when publicHours()] *The Cockle and Heron sells faces by the gross. Domino on domino hangs from the beams on loops of tape, bakers' Cockles and clerks' Herons, each pair of eyeholes at a slightly different height, so that the whole shop appears to be looking at a point just past you. A bell on the counter has a card: RING ONCE. THE MASTER IS AT THE LAST ONE.*
+[id mk_shop_night] [when privateHours()] *The mask-shop is shut up and smells of size. The faces hang in the dark in their hundreds with the rain behind them, and a ladder-stair goes up through a hatch in the ceiling to the drying-loft, where, if you look, there is a lamp.*
+---
+SITUATION mk-loft-day at mk_loft
+[id mk_loft_day] [when publicHours()] *The drying-loft: a long low room under the tiles, where damp masks hang from lines like washing, by the thousand, drying their glue. It smells of size and wet card and the inside of other people's faces. Nobody is here but the faces, and the rain ticking on the tiles over their heads.*
+[id mk_loft_night] [when privateHours()] *The drying-loft by night: a long low room under the tiles with a single lamp turned down on a crate, and the masks hanging from the lines in their thousands, turning very slightly in the draught. Those nearest the lamp have dried to the colour of tea; the far ones are still the white of a boiled egg.*
+---
+SITUATION mk-roof-day at maskers_roof
+[id mk_roof_day] [when publicHours()] *The Maskers' roofs are a country of wet slate and tile, cut by gutters and chimney-stacks. Over the Fitter's fitting-room a skylight of ground glass; over the parlour, set into the pitch, a smaller one on a hinge, with a bolt on the inside. The rain falls here with nothing to apologise for.*
+[id mk_roof_free] [if mk_dov_free] [if dov is at maskers_roof] [when privateHours()] *Dov is on the ridge, with his hood back, in the rain, doing nothing in particular. His hands are open on his knees.*
+[id mk_roof_night] [when privateHours()] *At night the roofs are very dark and very loud: every slate has a voice, and the gutters run like a crowd of people all being told the same thing. Below you the lane is a strip of weak tea, the Fitter's lamp on its sill; beyond, across the Cuff, the lamps of the Drip stand in the rain like a drowned town.*
+---
+// Her day, by the hour: the chair by day, the parlour by night, abed from one. A guided visit holds her wherever she is
+// leading; a Naming shuts her in the parlour with the door locked.
+EVENT mk_pavane_chair when hour(clock) >= 8 and hour(clock) < 20 and not named(pavane) and not mk_guiding(pavane) and not at(pavane, fitting_room)
+(pavane to fitting_room)
+---
+EVENT mk_pavane_evening when (hour(clock) >= 20 or hour(clock) < 1 or (hour(clock) >= 7 and hour(clock) < 8)) and not mk_guiding(pavane) and not at(pavane, pavane_parlour)
+(pavane to pavane_parlour)
+---
+EVENT mk_pavane_abed when hour(clock) >= 1 and hour(clock) < 7 and not mk_guiding(pavane) and not at(pavane, offstage)
+(pavane to offstage)
+---
+EVENT mk_pavane_shut when named(pavane) and hour(clock) >= 8 and hour(clock) < 20 and not mk_guiding(pavane) and not at(pavane, pavane_parlour)
+(pavane to pavane_parlour)
+---
+EVENT mk_guide_ends when mk_guiding(pavane) and not at(party, cast_cellar)
+(Retract mk_guiding(pavane).)
+---
+EVENT mk_relock when state(mk_cellar_lock, open) and not at(party, cast_cellar) and not mk_picked_open(party)
+(Retract state(mk_cellar_lock, open).) (mk_cellar_lock is locked)
+---
+EVENT mk_dov_day when hour(clock) >= 8 and hour(clock) < 20 and not mk_dov_dismissed(party) and not at(dov, fitting_room)
+(dov to fitting_room)
+---
+EVENT mk_dov_roof when hour(clock) >= 20 and hour(clock) < 24 and not mk_dov_spooked(dov) and not mk_dov_dismissed(party) and not at(dov, maskers_roof)
+(dov to maskers_roof)
+---
+EVENT mk_dov_bed when (hour(clock) < 8 or ((hour(clock) >= 20) and mk_dov_spooked(dov))) and not at(dov, offstage)
+(dov to offstage)
+---
+EVENT mk_dov_out when mk_dov_dismissed(party) and not mk_maule_took_dov(party) and hour(clock) >= 8 and not at(dov, maskers_lane)
+(dov to maskers_lane)
+---
+EVENT mk_dov_at_maule when mk_maule_took_dov(party) and hour(clock) >= 8 and hour(clock) < 20 and not at(dov, mask_shop_floor)
+(dov to mask_shop_floor)
+---
+EVENT mk_dov_calms when mk_dov_spooked(dov) and hour(clock) >= 8 and hour(clock) < 20
+(Retract mk_dov_spooked(dov).)
+---
+// Whoever has said it was to be shown to the Fitter: in the morning the apprentice does it himself, unasked.
+EVENT mk_dov_shows_moved once when mk_dov_will_show(party) and not mk_dov_keeps(party) and mk_pavane_moved(party) and hour(clock) >= 8 and hour(clock) < 12 and not mk_drowned_pavane(party)
+*In the fitting-room, at nine, a boy with plaster in his hair puts an oilcloth bundle on the Fitter's table and says something that nobody in the lane can hear. The Fitter listens to the end. She tries the mask on, and it falls off her. She turns it over twice, and looks at him, and then, quite quietly, she says a word, and he drops his broom, and she does not tell him to pick it up.*
+(mk_drowned_pavane) (mk_dov_journeyman) (mk_dov_free) (Retract mk_dov_holds(dov).)
+---
+EVENT mk_dov_shows_cold once when mk_dov_will_show(party) and not mk_dov_keeps(party) and not mk_pavane_moved(party) and hour(clock) >= 8 and hour(clock) < 12 and not mk_drowned_pavane(party)
+*In the fitting-room, at nine, a boy with plaster in his hair puts an oilcloth bundle on the Fitter's table and says something in a rush. She hears him out with her knife in her hand. She tries the mask on, and it falls off her; she turns it in the light, and says it is the best mask the Guild has had in ten years and a very bad Fit, and that a bad Fit made on purpose is the difference between a journeyman and a boy. He does not know which of those it is. He will know on the ninth afternoon.*
+(mk_drowned_pavane) (mk_dov_free) (Retract mk_dov_holds(dov).)
+---
+// Left alone: judged on the ninth afternoon.
+EVENT mk_dov_judged_out once when day(clock) == 9 and hour(clock) >= 14 and not mk_dov_journeyman(party) and not mk_dov_judged(dov) and not mk_dov_keeps(party) and not mk_drowned_pavane(party) and not mk_dov_dismissed(party)
+*The Guild of Maskers has sat on the ninth afternoon, and the Fitter's apprentice's piece was not before it. He has been told by the Fitter, in her kindest voice, that a boy who cannot make a mask fit is not a journeyman at Candlemas, and that she is sorry.*
+(Assert mk_dov_judged(dov).) (mk_dov_dismissed)
+---
+EVENT mk_dov_judged_vouched once when day(clock) == 9 and hour(clock) >= 14 and mk_drowned_pavane(party) and not mk_dov_journeyman(party) and not mk_dov_judged(dov)
+*The Guild of Maskers has sat on the ninth afternoon. The Fitter put a mask that fits nobody on the table before it, with a boy of sixteen standing behind her chair, and said that it was a bad Fit made on purpose, and the best mask in the Lane in ten years, and that she would be obliged if the Guild would not make her say it twice. The Guild did not.*
+(Assert mk_dov_judged(dov).) (mk_dov_journeyman)
+---
+EVENT mk_dov_judged_in once when day(clock) == 9 and hour(clock) >= 14 and mk_dov_keeps(party) and not mk_dov_journeyman(party) and not mk_dov_judged(dov)
+*The Guild of Maskers has sat on the ninth afternoon. A boy of sixteen has put before it a mask that fits nobody, and said, steadily, what it is. The Fitter was seen to look at her hands. What the Guild decided is not known, but the Fitter has sent for the stationer, and a card in the Guild's best hand is to be made.*
+(Assert mk_dov_judged(dov).) (mk_dov_journeyman)
+---
+EVENT mk_hold_warns once when mk_hold(party) == 2 and wears(party, mk_face_drowned) and not mk_clinging(party)
+*You have begun to lose the edges of what you meant to say. When the Rain-Wife spoke, you answered in a voice you did not choose; when you try to remember the Hospice, you find the face has put it away. The mask sits very comfortably now.*
+---
+EVENT mk_hold_clings when mk_clinging(party) and (not masked(party) or not wears(party, mk_face_drowned))
+(masked) (Assert wears(party, mk_face_drowned).)
+---
+EVENT mk_hold_says once when mk_clinging(party) and wears(party, mk_face_drowned)
+*It does not come off. You take hold of the edge and it is not glued, or tied; it is simply a part of the face, and the face has forgotten it is a mask. By night, when everyone takes theirs off, it will be the only one in Ombra that does not. Someone who made it could take it off you.*
+---
+// ── Maule, the Cockle and Heron ────────────────────────────────────────────────────────────────────────────────────
+// The rival: cuts eight thousand faces a year by the gross, loose on a tape, for any head, and holds that a mask which
+// fits one head is a mask that fits the wrong one when the head dies. He thinks the Wall a cellar, and the Fit a snobbery.
+PERSON mk_maule: Jasper Maule, at mask_shop_floor
+Role "the master of the Cockle and Heron mask-shop". Ancestry dwarf. Pronouns he. Manner jovial.
+Known as "a heavy-handed man in a Maker's half-mask up to the wrist in size" when publicHours() and not knows(party, mk_maule_name).
+Known as "a heavy-handed man in a leather apron with glue on his beard" when privateHours() and not knows(party, mk_maule_name).
+*A broad man with a broad beard, up to the wrist in size, looks round without taking his hands out of it.*
+JASPER (he says). Don't stand in the draught. It'll curl the cockles. Look about; I've two thousand on the beams, and every one will fit you, that is the point. Don't tell the Fitter. She believes a mask should be made for a face. I believe a face should be made for a mask. It's a difference of philosophy and about nine coin.
+AGAIN:
+MAULE (comfortably, to his glue). Still not buying.
+---
+EVENT mk_maule_shop when hour(clock) >= 8 and hour(clock) < 20 and not at(mk_maule, mask_shop_floor)
+(mk_maule to mask_shop_floor)
+---
+EVENT mk_maule_home when (hour(clock) >= 20 or hour(clock) < 8) and not at(mk_maule, offstage)
+(mk_maule to offstage)
+---
+// The Fitter's ledger is not private: a sitter's cast is a squeeze a coin, to anyone in the Lane who asks.
+EVENT mk_maule_buys once when castTaken(party) and day(clock) >= 3 and hour(clock) >= 9 and not mk_pavane_trust(party) and not mk_maule_has(party)
+*In the Lane, at the Cockle and Heron, a master with glue to his elbows has a new plaster squeeze on his bench with a ticket under it. It has your nose.*
+(mk_maule_has)
+---
+// The Annex clerk knows only whose faces are on his pegs.
+SCENE mk-moll-faces with moll
+> [id mk_moll_faces] [once] Ask Moll who makes the faces on the pegs
+FERRIS (CONT'D). Maule.
+*He says it to the pegs.*
+FERRIS. The Cockle and Heron, in the Lane, by the gross; every face on these pegs, and none of them, if you notice, quite straight. He says a mask should fit the many.
+*He pauses on the word, as on a stair.*
+FERRIS. The Offices are not his. The Offices are the Fitter's, and the Fitter does not say where she gets her faces from. It is not rudeness. It is only a very old silence.
+(learn mk_maule_makes)
+---
+// ── Consequences ──────────────────────────────────────────────────────────────────────────────────────────────────
+// A cast left in the Fitter's hands is a face the Watch may ask for. When heat has begun, she gives them hers.
+EVENT mk_watch_asks once when castTaken(party) and heat(party) >= 2 and day(clock) >= 3 and hour(clock) >= 9 and not mk_pavane_trust(party)
+*Sergeant Vail's Watch has been to the Fitter, politely, and asked for the faces of the Bare it has begun to count. She is a woman who keeps to the law of the Lane. The squeeze of your face is in a Watch satchel now, and every Gull in the city has it described to them.*
+(Increase heat(party) by 1.)
+---
+// A Naming is a door shut: the Fitter does not cast, fit or guide a company that has cried her name; the boy goes quiet.
+EVENT mk_pavane_named_says once when named(pavane)
+*By dusk the Fitter's name is in every Sleeve, the one from the far side of the delta road. The shutters of the fitting-room are up and the lamp on the sill is out, and in the lane they say she has not been seen. A man in a tallow-coloured coat has been knocking at her door asking, in a foreign voice, about something that is thirty-nine years old.*
+(mk_pavane_cold) (no longer mk_pavane_trust)
+---
+EVENT mk_dov_named_says once when named(dov)
+*By dusk the Fitter's apprentice is Dov Ashe in every Sleeve, and it is his mother's debt to the Rain-Wives' club they cry with it. He has not come out of the cellar.*
+(mk_dov_dismissed)
+---
+// ── The news ──────────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT mk_fate_pavane_cast once when newsHour() and mk_cast_pavane(party) and not named(pavane)
+*Of Madame Pavane: the empty niche on the Wall now has a face in it, hers, a little crooked about the left eyebrow, and the plate under it says THE FITTER in a new hand. She has begun a mask that is for a particular person, and will not say whose. The Lane says it has more nose than it has had in forty years.*
+---
+EVENT mk_fate_pavane_moved once when newsHour() and mk_pavane_moved(party) and not mk_cast_pavane(party) and not named(pavane)
+*Of Madame Pavane: she has finished the mask for nobody and hung it on the wall of the fitting-room, where customers must look at it. It has not been mentioned, in the Lane; it has been looked at, a great deal, and by a good many Guild masters going slowly past in the rain.*
+---
+EVENT mk_fate_pavane_cold once when newsHour() and mk_pavane_cold(party) and not named(pavane) and not th_pavane_hurt(party)
+*Of Madame Pavane: she cuts the Offices still, for those the Drawing names, and keeps the Wall, and says nothing, politely, to the Watch. Some of the veils she has cast upon the Wall do not come off.*
+---
+EVENT mk_fate_pavane_named once when newsHour() and named(pavane)
+*Of Madame Pavane: the Fitter's house is shut, and the shutters are painted over with the word BARE in a hand that is not the Guild's. The Wall is said to be in the cellar still, and nobody has the key. She went down the delta road at dawn with a bag, the way she came.*
+---
+EVENT mk_fate_pavane_plain once when newsHour() and not named(pavane) and not th_found(party) and not th_pavane_hurt(party) and not mk_pavane_cold(party) and not mk_pavane_moved(party) and not mk_cast_pavane(party)
+*Of Madame Pavane: she is cutting the Offices for the Drawing at the usual price, to the faces she has always cut them for, which are, she remarks to the plaster, not at all ordinary.*
+---
+EVENT mk_fate_dov_journeyman once when newsHour() and mk_dov_journeyman(party)
+*Of Dov Ashe: the Guild has made him journeyman, over a bench by the window of the fitting-room, with a mask on the wall above him that nobody has ever tried to wear since. His mother has been seen in the lane in a new shawl.*
+---
+EVENT mk_fate_dov_hask once when newsHour() and mk_maule_took_dov(party) and not mk_dov_journeyman(party)
+*Of Dov Ashe: he has a stool by the window of the Cockle and Heron and a gouge of his own, and has cut his first mask for the gross. It fits, they say, nearly everybody, and he is quietly appalled, and perfectly happy.*
+---
+EVENT mk_fate_dov_out once when newsHour() and mk_dov_dismissed(party) and not mk_maule_took_dov(party) and not th_dov_failed(party)
+*Of Dov Ashe: he is on the Drip ferry with a pillowcase, and the ferrywoman has said she will not charge a boy who is carrying his whole life as if it were glass.*
+---
+EVENT mk_fate_mask_burned once when newsHour() and mk_drowned_burned(party)
+*Of the drowned man of the Sluice year: nothing, which is what he had; the stove-ash in the mask-shop was swept out by a boy who went up on the roof afterwards. He is on a plate on the Wall with a question mark, and a boy who knows his face, and nobody else.*
+---
+EVENT mk_fate_mask_buried once when newsHour() and mk_drowned_buried(party)
+*Of the drowned man of the Sluice year: he has gone back to the Cuff, face up, and is somewhere off the low islands with the six hundred. A Gull on the Row quay says a man's face was seen in the water at dawn, and was not claimed, and was not afraid.*
+---
+EVENT mk_fate_mask_peck once when newsHour() and mk_peck_claimed(party)
+*Of the drowned man of the Sluice year: he has a nail in the Hospice dormitory wall above the bed of a lodger called Absalom, and a name, which is Absalom's to give him, and which he has not given. They have agreed, between them, that it is rude to ask.*
+---
+EVENT mk_fate_mask_pavane once when newsHour() and mk_drowned_pavane(party) and not mk_drowned_buried(party)
+*Of the drowned man of the Sluice year: he hangs beside the Fitter's unfinished mask in her parlour, and has a visitor most evenings, who sits by the stove and does not say whose face she is looking at.*
+---
+EVENT mk_fate_clinging once when newsHour() and mk_clinging(party)
+*Of the Drowned Face: it did not come off by the Ninth night, and in Ombra, where everyone is somebody else, nobody has remarked on it. By the morning of the tenth the Lane will have a name for the stranger who wears the unfitted mask, and it will not be kind, and it will not be wrong.*
+---
+EVENT mk_fate_wall once when newsHour() and knows(party, lie_wall) and not named(pavane)
+*Of the Wall of Faces: it stands where it stood, forty thousand faces on their shelves with their eyes shut, and nobody in Ombra has yet seen all of it at once. The shelf of Menders has been dusted. It is the only one that has.*

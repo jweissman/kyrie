@@ -5,34 +5,10 @@ Module gaunt "A Winter in Carth" {
     Says "Hern rubs his bare feet together. 'Everybody offers to carry the kingdom. Ask one to carry another man's sentence and see the room empty.' He holds out a scrap, addressed to the council at Dun Rì. 'My sister copied it. She has not spoken to me in twenty years. Wrote under it: do wear socks.' For a moment he is almost smiling. 'I have sent the question ahead. They can begin being uncomfortable without me.'".
     On discuss { Assert knows(actor, seat_witness). }
   }
-  // ── Ninian Hern ───────────────────────────────────────────────────────────────────────────────────────────────────
-  // Sixty. For thirty years the most sought-after proxy in Gaunt: he has fasted, knelt, walked and kept vigil for half
-  // the Guildhall. Last winter he was offered the Cold Vigil, forty nights of no fire, for a blood-fault, and refused it;
-  // and then he began to say on the Minster steps that he had repented for a hundred men and been sorry for none of
-  // them, and neither had they, so who had been forgiven? He is walking to his trial of his own will, because he wants to
-  // say it in the Minster. He is funny, coarse, vain of his feet, generous, ill, and sometimes wrong.
-  Person hern "Ninian Hern" at cross_road {
-    Role "a barefoot old man in a frieze coat, ignoring a cough" when not hernGaoled(hern) and not hernCoat(hern) and not hernKersey(hern) and not at(hern, chapter_house).
-    Role "a barefoot old man in his shirt, grey as ash, with a cough that has stopped being ignorable" when not hernGaoled(hern) and hernCoat(hern) and not hernKersey(hern) and not at(hern, chapter_house).
-    Role "a barefoot old man in a new grey coat, coughing, and pleased with the world" when not hernGaoled(hern) and hernKersey(hern) and not at(hern, chapter_house).
-    Role "a barefoot old man in a warm cell, in a new grey coat of the Penitentiary's kersey, sitting on the end of the bed with his feet to the fire" when hernGaoled(hern) and not at(hern, chapter_house).
-    Role "a barefoot old man in a new grey coat, standing on a square of different stone with his hands behind his back" when at(hern, chapter_house).
-    Ancestry human. Calling commoner. Level 3. Peaceable. Pronouns he. Manner jovial.
-    Greets "Hern is interested in you enormously, as he is interested in everything, as if you were a new kind of weather. 'Ninian Hern,' he says, as he says to everybody every time, in case they have forgotten, and holds out a hand like a root. 'Heretic. I'm expected.'".
-    Greets again "Hern is pleased to see you, in the unspecific way he is pleased by doors and weather, which he would be the first to tell you is not saying much. 'Ninian Hern,' he says again, in case you have forgotten. 'Heretic. Still expected.'".
-    Joins "Hern picks up his stick and falls in at your shoulder, barefoot, as if he had been waiting all morning to be asked.".
-    Leaves "For now, that is the last of Hern.".
-  }
   // In the gaol he is given the Penitentiary's grey kersey, and wears it ever after.
   Relation hernKersey(group). Rule hern_kersey when hernGaoled(hern) and not hernKersey(hern) { Assert hernKersey(hern). }
   Relation hernGaoled(group). Relation hernFled(group). Relation hernDead(group). Relation hernFailing(group).
   Relation custody(group). Relation refusedCustody(group). Relation hernAhead(group).
-  // The beadle sent to fetch him, who has frozen his foot on the march.
-  Person beadle "Beadle Clem Sutcliffe" at cross_road {
-    Role "a beadle of the Penitentiary in a black gown, sitting on the ledge of the Cross with one boot off and his foot in his hat". Ancestry human. Peaceable. Pronouns he. Manner grim.
-    Greets "The man in the beadle's gown does not get up. 'You'll be going north,' he says. 'Everybody's going north. It's the Fast.' He looks at his foot, which is the colour of a candle. 'I'm not. I've a commission for whoever is.'".
-    Greets again "Beadle Sutcliffe nods at you over his foot, which is no better, and has gone from the colour of a candle to the colour of a church window. 'The commission still stands,' he says. 'I will not trouble you with it again. I will merely say that the offer remains, and so does the foot.'".
-  }
   Discovery beadle_offer "Beadle Sutcliffe was sent from the Penitentiary to bring Ninian Hern in to the Consistory at Gaunt, which sits on him on Ash Day; he has frozen his foot on the march and cannot walk. He will pay two shillings now and promise eight more at the Fell Gate to whoever takes Hern in.".
   Topic beadle_why with beadle "Ask the beadle what the commission is" when not custody(actor) and not refusedCustody(actor) once {
     Says "'Him,' says the beadle, and nods at the old man on the step. 'Ninian Hern. Barefoot Hern, they call him in the Row. The Consistory sits on him on Ash Day, for heresy, and I was sent to fetch him in, and I've fetched him this far, and here's my foot.' He takes it out of the hat and looks at it and puts it back. 'He's not chained. He'd go by himself, he says. But the law says he's to be brought, and brought means somebody brings him, and the somebody's paid. Two shillings now. Eight at the Fell Gate, from the Assessor, when you hand him over.' He sniffs. 'It's three days' walk for a beadle. It's one for anybody with two feet.'".
@@ -66,12 +42,6 @@ Module gaunt "A Winter in Carth" {
     Result "You rub the foot with snow until he swears, and then with your hands until he weeps, and then wrap it in a stocking of your own and his hat. 'I'll keep it,' he says, surprised. He watches you a while. Then he says, low, so that Hern will not hear: 'There's a thing in the canons nobody reads. Putting-out's a penance. The greatest there is, but a penance. And any penance may be borne by another.' He looks at Hern on the step. 'I've always wondered if anybody would. Nobody ever has, because nobody who was put out ever had a friend.'".
   }
   Discovery sentence_borne "In the canons of Gaunt, putting-out is a penance, the greatest; and any penance may be borne by another. A man sentenced to be put out may, by the city's own law, have the sentence borne for him.".
-  // Raistrick, met by day at the Cross: the vigils' warden, in his own house, polite.
-  Person raistrick "Raistrick" at reeve_hut {
-    Role "the Ash-reeve, a long quiet man in a sheepskin, the Penitentiary's warden of vigils". Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he. Manner stoic.
-    Greets "The man at the table closes his book on one finger, and waits. He is perfectly polite. 'Raistrick,' he says. 'I keep the vigils on this side of the Levels.'".
-    Greets again "Raistrick has not opened the book, and waits, as he waited the first time, with a courtesy that gives away nothing at all. 'You have come again to the vigil,' he says. 'You will find nothing has altered, Mistress. It is our principal merit.'".
-  }
   Topic raistrick_warm with raistrick "Ask Raistrick whether he has ever found a hearth warm" when knows(actor, ash_test) once {
     Says "Raistrick considers the question as if it were a hearth. 'Often,' he says. 'Most vigils break. The cold is longer than people think.' He turns his book round on the table, and back. 'The first I found warm was my mother's. Forty nights, for a miller's lie, on a farm the other side of the Levels. I was nine. My sister had the croup on the twentieth night, and I lit it. The reeve that year came at three and put his hand in it and said Broken, and we were off the farm by Lady Day.' He opens the book. 'I took the post when he died. I thought the hand in the ash should be a hand that knows.' He finds his place, and makes a small neat mark. 'It doesn't change what the ash says.'".
   }
@@ -85,7 +55,6 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert knows(actor, reeve_reports). }
   }
   Discovery reeve_reports "Raistrick reports each morning at ten to whoever paid for the Carth vigil, at his own yard in Gaunt, which has a carved billet of wood over its gate.".
-
   // ── The road: three questions ─────────────────────────────────────────────────────────────────────────────────────
   // Each station has a question; each answer is kept, and turned on the company later: at Carth, at the gaol, at the
   // trial.
@@ -155,43 +124,6 @@ Module gaunt "A Winter in Carth" {
     On success { Retract hernTesting(hern). Assert hernFled(hern). Assert at(hern, limbo). Retract acceptsEscort(hern, actor). Retract following(hern, actor). }
     Result "You do not call. He does not look back. You watch him go away round the shoulder of Carth Fell on the drovers' road, an old man in a frieze coat with his bare feet going down flat and whole in the snow, getting smaller, until the fell takes him; and you do not know, and never will, whether he wanted you to call.".
   }
-  // A company that leaves him on the drovers' road and goes on up the fell has let him go.
-  Rule hern_left when hernTesting(hern) and (at(party, fell_top) or at(party, proxy_stone)) says "Behind you, nobody calls, and nobody comes back up the drovers' road." {
-    Retract hernTesting(hern). Assert hernFled(hern). Assert at(hern, limbo). Retract acceptsEscort(hern, party). Retract following(hern, party). }
-
-  // Left at the Cross with nothing said, he comes along anyway: if nobody is bringing him, he will come with whoever is going.
-  Rule hern_tags_along when at(party, proxy_stone) and at(hern, cross_road) and not custody(party) and not refusedCustody(party)
-    says "Behind you on the road there is someone singing, badly, in a cracked old voice; and in a while the barefoot old man from the Cross comes up level with you, and nods, as if you had arranged it. 'Clem's still sitting there,' he says. 'If nobody's bringing me I'll come with whoever's going. It's the same road.'" {
-    Assert acceptsEscort(hern, party). Assert following(hern, party). Assert at(hern, proxy_stone). }
-  // Told to make his own way, he does: on up the fell ahead of the company.
-  Rule hern_sent_ahead when dismissed(hern, party) and not hernGaoled(hern) and not hernFled(hern) and not hernAhead(hern) and not following(hern, party) { Assert hernAhead(hern). Assert at(hern, limbo). }
-  // Refused at the Cross, he walks on alone, and is at Carth before you, because he means to be.
-  Rule hern_at_carth when hernAhead(hern) and snowing() and not at(hern, house_place) and not hernGaoled(hern) { Assert at(hern, house_place). }
-
-  // ── Talk on the road, and anywhere he can be talked to ────────────────────────────────────────────────────────────
-  Topic hern_why_walk with hern "Ask Hern why he is walking to his own trial" when not hernGaoled(hern) once {
-    Says "'Because it's in the Minster,' says Hern. 'Ash Day, the whole city in the nave with the ash on its foreheads. I've said it on the steps for a year, to whoever went past. I want to say it once inside, where they can't walk past.' He coughs. 'And then they'll put me out at the Gate of Ash, I expect, and I'll walk off into the Levels like a man in a story.' He grins at you with three teeth. 'I've always wanted to be a man in a story. Proxies never are. We're in other people's.'".
-  }
-  Topic hern_refused with hern "Ask Hern what penance it was that he refused" when not hernGaoled(hern) once {
-    Says "Hern is quiet for a while. 'The Cold Vigil,' he says. 'Forty nights. No fire in the house, not a spark, from Candlemas on. It's the penance for blood. Somebody in Gaunt has blood on him, and was sorry, and went to the Penitentiary, and they set it at forty nights cold, and he paid for it, and they offered it to me.' He spits. 'I've kept cold vigils. Three. I'm the best there is. And I thought, I'll freeze forty nights so some man in a warm house needn't, and he'll be forgiven, and the blood won't be any less on the floor. And I said no.' He looks at his feet. 'So somebody else is keeping it.'".
-    On discuss { Assert knows(actor, vigil_refused). }
-  }
   Discovery vigil_refused "Last winter Ninian Hern refused to keep the Cold Vigil, forty nights of no fire, the penance for a blood-fault, bought by someone in Gaunt; so somebody else is keeping it.".
-  Topic hern_gate with hern "Ask Hern what becomes of a man put out of Gaunt" when not hernGaoled(hern) once {
-    Says "'He walks,' says Hern. 'Out of the Gate of Ash at dusk, into the Levels, in what he stands in, and they seal the gate behind him, and that's the end of the story.' He thinks about it. 'Last one was nineteen years since. A mason, young Thwaite, for saying the Fabric's men took the tower down at night. I fasted three days for the Fabric the week he went: a thanksgiving, for a slander stopped. A shilling a day.' He coughs. 'Best-paid fast I ever kept. Nobody's seen him since. Nobody's looked.'".
-    On discuss { Assert knows(actor, last_put_out). }
-  }
-  Topic hern_hawise with hern "Ask Hern who will judge him" when not hernGaoled(hern) once {
-    Says "'The Lady Penitentiary,' says Hern, as if it were a joke he had made long ago. 'Hawise Strake. We were proxies together in the Row when we were twelve: we fasted for a fishmonger's wife, the pair of us, a week, and ate her cat's dinner on the fourth day. She went up. I stayed down. She'll put me out.' He looks at the snow. 'She'll be very fair about it. She always was. That was the trouble.'".
-    On discuss { Assert knows(actor, hern_and_hawise). }
-  }
   Discovery hern_and_hawise "Hawise Strake, the Lady Penitentiary who will judge Hern, was a proxy beside him in the Row when they were twelve.".
-  Topic hern_law with hern "Ask Hern whether anybody could bear his sentence for him" when not hernGaoled(hern) and not knows(actor, sentence_borne) once {
-    Says "Hern stops dead in the road. Then he laughs so hard he has to hold the snow-post. 'Oh,' he says, 'oh, you've read the canons, or you've a mind like a proxy's. Yes. Putting-out's a penance. Any penance may be borne by another.' He wipes his eyes. 'Nobody ever has. Nobody who's put out has friends; that's why they're put out.' He sobers. 'Don't you get ideas. I didn't walk all this way to have a stranger walk out of the Gate of Ash in my coat.'".
-    On discuss { Assert knows(actor, sentence_borne). }
-  }
-  // His cough: he says nothing of it unless asked.
-  Topic hern_cough with hern "Ask Hern about his cough" when not hernGaoled(hern) and not hernFailing(hern) once {
-    Says "'What cough?' says Hern, and coughs. 'Thirty winters on the Minster steps. It's not the cough you want to worry about; it's the thing the cough's about.' He thumps his chest. 'It'll do till Ash Day. After that it can do what it likes.'".
-  }
 }

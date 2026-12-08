@@ -4,5 +4,4 @@ Module hume "Half the Hive" {
   // What the country below says of the Wold (its innkeepers' rumour of the swarm): once the Mother has gone, it is old
   // news there, and they say so to whoever comes back down the drove road.
   Entity word: fact "What is said of the Wold of Hume in the country below.".
-  Rule word_old when leavingBegun() and not stale(word) { Assert stale(word). }
 }

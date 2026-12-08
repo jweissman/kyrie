@@ -1,0 +1,28 @@
+---
+cast: thole (Dr Aurelian Thole)
+id: ombra
+title: The Book of Faces
+---
+EVENT mg_lesson_given when quantity(thole, gold) >= 3 and not mg_taught(party)
+*Thole watches the spell go in, as one watches a pupil take the first step on a stair: not with pride, with a sort of terrified accuracy.*
+DR. There. It holds.
+*He sounds, for a moment, surprised that it does.*
+(mg_taught) (Assert handReady(party, hand_likeness).)
+---
+EVENT mg_fate_form once when newsHour() and mg_urn_shown(party)
+*Of Dr Thole: he was in the Urn Hall, in his chair on wheels, and did not hear it, and was told afterwards by a student on the slate, in units; and the whole of the Collegium watched the Master of Measures read it and take, very carefully, his mask off the peg by the door, and put it on, and go down the steps in the rain with it.*
+---
+EVENT mg_fate_measure once when newsHour() and mg_fit_false(party)
+*Of Dr Thole: the Offices, drawn on the ninth night, would not sit; the masks fell off the faces they had been cut for, one after another, in front of the Hall, and nobody could say why, and the Master of Measures, on the slate, in the Collegium, wrote 'by agreement' and underlined it twice.*
+---
+EVENT mg_fate_cost once when newsHour() and mg_burden_shared(party) and mg_unremembered(party)
+*Of Dr Thole: the Collegium found, on the tenth morning, that it had mislaid the name of the Bare who had been its guest at night; Thole, who had it in a margin, did not tell them. 'A fit is paid for,' he is reported to have said, to the frame. 'By whoever it fitted before.'*
+---
+EVENT mg_fate_agrees once when newsHour() and mg_thole_agrees(party) and not handPlayed(party, hand_likeness)
+*Of Dr Thole: he has revised On the Held Shape; the new edition has three words on its title-page and a hundred and four masks in an appendix; the Frame has been fitted with a hook for a hand, and is not warped. He is said to be happier, and to hear less.*
+---
+EVENT mg_fate_failed once when newsHour() and mg_audience(party) and not mg_thole_agrees(party)
+*Of Dr Thole: the Bursar has sent the brass, and the Frame has been corrected, and a hundred and five masks hang on the wall of the workroom, perfect, each by its ear-holes; and the Master of Measures is waiting, with the patience of eighty years, for someone to put a unit on the question.*
+---
+EVENT mg_fate_unmet once when newsHour() and not mg_audience(party)
+*Of Dr Thole: he went on measuring, in the cold, until the ninth night, as he had every night for forty years, and did not hear the bells.*

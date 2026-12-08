@@ -1,30 +1,22 @@
 Module gaunt "A Winter in Carth" {
-  Description "What each member of the company makes of Carth and Gaunt by what they are: the cleric at the dead man's hands, the ranger in the Bishop's Wood, the thief in Heb's cellar, the mage at the planed-off plinth, the bard at the Fat Lamb. And the things only a particular calling can do: read the first leaf of the Register in the old rubric, and decide who to tell; face the Bishop's Wood at dusk.".
-
   // The preset party is not a set of declared people, so it has no Remarks of its own. What a rule can ask of a member
   // is their calling, and print their name. Said once for the company, by whoever it has of the calling.
-
   // ── Act II, Carth: the cleric at the byre ─────────────────────────────────────────────────────────────────────────
   Use voice(carth_byre, calling_cleric, also: not ralphLaid(carth_vigil),
     "{?m} stands over the hurdle and looks, for a long time, at the dead man's hands. 'Folded two ways,' {?m} says, very low, 'and slept with, and folded again. Somebody has been keeping him from going.' A pause. 'A man who is kept is not at peace. He is waiting. I have seen what that does to the one who keeps him.' {?m} does not look at the old woman on the stool. 'I could say the words. It would be a kindness to somebody. I do not know which of them it would be a kindness to.'") as voice_byre.
-
   // ── Act III, the Bishop's Wood: the ranger ────────────────────────────────────────────────────────────────────────
   Use voice(deadfall, calling_ranger,
     "{?m} goes along the edge of the clearing with a hand out, not touching. 'All in the same prints,' {?m} says. 'Five of them, and not one has put a foot down on its own.' {?m} straightens. 'They have a road, in a wood where no wolf has been given one. I should be out of here by four.'") as voice_deadfall.
-
   // ── Act III, the Row: the thief in Heb's cellar ───────────────────────────────────────────────────────────────────
   Use voice(heb_cellar, calling_thief,
     "{?m} takes a tally from the nearest bundle and tilts it to the lamp. 'Cut yesterday, smoked, rubbed with ash and mutton fat,' {?m} says. 'Whoever sold you one of these knew the Assessor looks at the ends and not at the notches.' A shrug. 'It's good work. It would be better if it were not the same work for the Fabric's accounts.'") as voice_heb.
-
   // ── Act IV, the Minster: the mage and the plinth ──────────────────────────────────────────────────────────────────
   Discovery plinth_lines "Five lines were dressed off the plinth of Saint Oswy's shrine by a different hand than cut the three that remain, perhaps a hundred years after them; the stone has not forgotten the depth of the letters.".
   Use voice(minster_nave, calling_mage, also: not ashDay(), lesson: plinth_lines,
     "{?m} runs two fingers across the dressed-back place on Oswy's plinth with the grain of the chisel. 'Five lines,' {?m} says. 'Not three. A stone remembers the depth of a letter the way a bruise remembers a hand.' The fingers come away. 'This was done later than the cutting by a hundred years, and by someone who was careful. It was not defaced. It was edited.'") as voice_plinth.
-
   // ── Act IV, Fastens' Eve: the bard and the missing verse ──────────────────────────────────────────────────────────
   Use voice(fat_lamb, calling_bard, also: licence(),
     "{?m} sits with a cup untouched and an ear turned to the fiddle and the drum. 'Listen to the fiddler,' {?m} says. 'Eight bars into every tune he takes a breath, and the drum takes it with him, and not one of these people has noticed that all four tunes stopped at the same place.' {?m} taps the table at the gap, once, and the man across the table taps it too, looking puzzled. 'Somebody asked the whole city to stop singing the same eight bars. It did, and then it forgot it had been asked.'") as voice_lamb.
-
   // ── The first leaf of the Register: the calling-unique reading ────────────────────────────────────────────────────
   // The Register's first book opens with a line every clerk in the Penitentiary can read. Under it, the original goes on
   // for nine lines in the rubric the Minster stopped teaching two hundred years ago, which every clerk copies, letter by
@@ -61,7 +53,6 @@ Module gaunt "A Winter in Carth" {
     says "The clerks have stopped copying. Nobody in the Penitentiary has ever heard the rubric read aloud. In the long room a pen is put down, and then another, and a young clerk at the back lays both hands flat on his desk and leaves them there." {
   }
   Relation leafUsed(group). Relation grantShown(group). Relation hawiseReadLeaf(group).
-
   // The choice. The cleric has read the leaf once. It can be used one way: it cannot be spent twice.
   Action grant_to_woodmen "Show the Wood-reeve's woodmen the Bishop's grant, as read in the Register: to the poor of Gaunt the fallen wood, for ever" at wood_edge {
     Description "It opens the wood by right and not by leave. It tells the Lady Penitentiary nothing.".
@@ -77,27 +68,13 @@ Module gaunt "A Winter in Carth" {
     On success { Assert leafUsed(actor). Assert hawiseReadLeaf(hawise). Increase hawiseReasons(hawise) by 1. }
     Result "Dame Hawise listens with her pen laid across the page. When you have finished she gets up, and unhooks the billet of keys from her belt, and counts them aloud on the desk, one by one, in the voice of the Row, which she uses when she is frightened. 'Thirty-one,' she says. 'I have counted them every Michaelmas for eleven years, and never once asked why a Lady carries thirty-one of a thing whose first line is a number.' She puts them in your hand. 'Try them,' says the Lady Penitentiary, 'if you can think where.' You cannot. She takes them back. 'To keep and not to have,' she says. 'I have been had, by these, for eleven years.' She sits down.".
   }
-  Rule fate_grant_year when accounting() and grantYear(party) and not spread(fate_grant)
-    says "Of the Bishop's Wood: the woodmen have stopped asking for four shillings for this winter, on the word of a stranger who sang it wrong. The board is back on its post face outward by Lady Day, and the Row's children are told it was a year and a day." {
-    Assert spread(fate_grant).
-  }
-  Rule fate_grant when accounting() and grantShown(party) and not grantYear(party) and not spread(fate_grant)
-    says "Of the Bishop's Wood: nobody knows who told the woodmen. They have stopped asking for four shillings, and keep the board on its post face inward, and the Row's children go out with their sledges on any afternoon they like, singing, and come back with the dead oak a sled at a time." {
-    Assert spread(fate_grant).
-  }
   Entity fate_grant: fact "the grant".
-  Rule fate_leaf_hawise when accounting() and hawiseReadLeaf(hawise) and not spread(fate_leaf)
-    says "Dame Hawise has had the nine lines copied out, in the plain, and hung beside the first lectern in the Penitentiary, where the clerks read them going past and do not know what to do with them. She has not decided what the thirty-second key is for. She says she is in no hurry to be asked." {
-    Assert spread(fate_leaf).
-  }
   Entity fate_leaf: fact "the leaf".
-
   // ── The Bishop's Wood at dusk: danger, and two ways that are not a fight ──────────────────────────────────────────
   // Five wolves, in the same prints, at the deadfall from four until seven. They can be fought, and it will cost. They can
   // be gone round, downwind, by someone who knows how; or sung at, in the Row's children's way, loud and slow, by
   // someone who has the end of the rhyme.
   Relation wolvesTurned(place).
-  Rule wolves_rest when hour(clock) == 7 and wolvesTurned(deadfall) { Retract wolvesTurned(deadfall). }
   Relation wolvesRounded(group). Relation wolvesSung(group).
   Action round_deadfall "Take the company and the sledge wide round the wolves, downwind, along the bank of the beck" at deadfall {
     Requires at(wolves, site) and able(wolves) and capable(actor, woodcraft) and not wolvesRounded(actor).

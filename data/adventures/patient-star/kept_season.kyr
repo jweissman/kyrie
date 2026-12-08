@@ -1,16 +1,12 @@
 Module season "Hold One Season" {
-  Description "The twelfth word: a vault with no number, a clerk kept at his board, a man held forty years who may be called back, a lamp in a cairn, and what each calling makes of the places between.".
-
   // ── The Account, here ────────────────────────────────────────────────────────────────────────────────────────────
   // Count: the held, by seasons. Keeper: the Holdfolk, who say eleven words over each laying and stop where they were taught
   // to stop. First page: the twelfth word, which the Seridane clerk said over every jar and which was never the Holdfolk's
   // to say, because it was an order and not a prayer. Price of reading: the word, said over a held man, works; and what it
   // works is that he is a man of eighty again, and in a world that has gone on.
-
   // ── Voices ───────────────────────────────────────────────────────────────────────────────────────────────────────
   Relation kvTide(group).
   Relation sawSecondBolt(group).
-
   // The thief sees what the vault doors do not say. This one beat is a way in that nobody else has.
   Rule voice_cleat at ring when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, ring) and not benighted(party) once
     says "{?m} runs a thumb round the bronze cleat by the ninth vault and then along the wall, doorway by doorway, lips moving. 'Polished on the near side, every one,' {?m} says. 'Left hand, season after season. That is a job. Somebody drew a wage for it.' The thumb stops at a cleat with no door under it. 'And this one is polished too. See the lime? Same wash as the wall, only newer.' {?m} tips the head back. 'And the second bolt is up in the lintel, where nobody looks. Which is where I would put it.'" { Assert sawSecondBolt(party).
@@ -23,7 +19,6 @@ Module season "Hold One Season" {
     "{?m} looks up the shaft of light at the thing hung in the cloud, then at the ground, and does a sum with a thumb. 'Two metres a day,' {?m} says. 'It is not hunting us. It is a siege, and the engine is the calendar.' The thumb moves again. 'Which means there is a day it arrives, and I can count to it. Good. I can do something with a date.'") as voice_pit.
   Use voice(lintel_room, calling_mage,
     "{?m} stands with the flat of a hand toward the black wall. 'No spell has ever been laid on this,' {?m} says. 'It is not cast. It is built: a courser laid a course, and then a courser laid the next.' A frown, correcting a figure. 'I would say. One cannot dispel a masonry. One can only unlay it from the other end.'") as voice_lintel.
-
   // ── The twelfth vault ───────────────────────────────────────────────────────────────────────────────────────────
   Place twelfth_vault "the twelfth vault" is room within granaries at 3, 1 underground.
   Passage twelfth_door "a vault door with no number" is doorway between ring and twelfth_vault
@@ -35,7 +30,6 @@ Module season "Hold One Season" {
   Initially Assert kept(clerk_held).
   Observe clerk_plays near clerk_held when touched(clerk_held) "Under your hand the clerk finishes his sentence. It is the line you have heard on the plates and over the held at Ennick, word for word, eleven words, said quickly, the way a thing is said that has been said a thousand times a day; and then he lays the stick against the board, and says one word more, flat, to the jars that are not there: 'Venn.' The word does not sound like a prayer. It sounds like a man telling a porter to open the door. When you take your hand away he is mid-word again, with the stick lifted, and the room is very quiet." teaches twelfth_word.
   Discovery twelfth_word "The Seridane clerk's granary line has twelve words, not eleven. He said 'Venn' after the eleventh, as an order: hold this one season, then give it out. The Holdfolk have said eleven words over their dying for three hundred years and stopped where they were taught to stop.".
-
   // ── Doran: the choice ───────────────────────────────────────────────────────────────────────────────────────────
   // Nobody held is woken without their own word, Bren says, and a held man cannot give it. The twelfth word is not his. It
   // is the keeper's, the one who laid him, and it was never said. A company that has it may say it over Doran, or not.
@@ -60,10 +54,6 @@ Module season "Hold One Season" {
     On success { Assert twelfthKept(ennick). }
     Result "You lay a hand on the brick, over the knot a holder cut there, and keep the word in your mouth. Under your hand the glass is neither warm nor cold. In the time you stand there Doran draws one breath, and you cannot say whether you are glad of it.".
   }
-  Rule mirel_will_not when twelfthSaid(ennick) and travelsWith(mirel, party)
-    says "Mirel has stood at the cord with her hood in her hand since you came out. 'I carry for the held,' she says. 'Not against them.' She puts the hood on. 'I am going to the holder's house, to see what you have done.' She goes, and does not look back." {
-    Retract travelsWith(mirel, party). Retract willing(mirel, party). Assert at(mirel, holders_room).
-  }
   Observe mirel_keeps near party when twelfthKept(ennick) and travelsWith(mirel, party) "Mirel has been watching your face since the brick. She asks nothing. 'Whatever you know,' she says at last, 'you keep it carefully. That is what a carrier does.'".
   Observe doran_home at holders_room when twelfthSaid(ennick) and not doranGone(ennick) "Doran sits at the table in the holder's house with a bowl he has not touched. Bren stands behind his chair with both hands on its back, as if it might get up. Ilis is in the doorway of the back room. Nobody is speaking. The kitchen smells of walnut oil and wet felt and a man who has been a long time in the cold.".
   Topic doran_asks with doran "Ask Doran what the forty years were like" when twelfthSaid(ennick) and not doranGone(ennick) once {
@@ -75,14 +65,9 @@ Module season "Hold One Season" {
   Topic ilis_after with ilis "Speak to Ilis in the doorway" when twelfthSaid(ennick) and not doranGone(ennick) once {
     Says "'The prior at Stairhead told me the line, forty years ago,' says Ilis. 'He said the last word was the clerk's. I took that for the Office's. I said eleven and stopped, as I was taught, and I kept the fire.' She looks into the kitchen. 'He asked me if the fire was kept. Do you know I did not know what to say? It was.' She wipes her hands on her apron, which is clean. 'Tonight I am going to sit by him and not be sensible.'".
   }
-  Rule doran_dies when twelfthSaid(ennick) and not doranGone(ennick) and watch(clock) >= doranTime(ennick) + 144
-    says "In Ennick, at dusk, the lamp in the holder's kitchen is lit and the shutters are closed. Doran of Ennick died an hour before, sitting up, with his wife's hand in one of his and his son's in the other and a bowl of soup gone cold on the table. He had eaten none of it. Ilis told the carriers at the door that she would say it herself, over him, and she did: twelve words." {
-    Assert doranGone(ennick). Retract at(doran, holders_room). Assert at(doran, shrine).
-  }
   Topic ilis_kept with ilis "Tell Ilis what the clerk said after the eleventh word" when twelfthKept(ennick) and knows(actor, twelfth_word) once {
     Says "She does not move for a time. 'So it had a last word.' She sits down, which she does not do in front of guests. 'I have said that line over half this village. I have never once said anything to the other half.' Her hand goes to the old cloak by the door. 'Do not tell Bren. Not now. Tell him when I am laid, and let him decide whether to say it over me.'".
   }
-
   // ── The cairn lamp ───────────────────────────────────────────────────────────
   // At the cord, a niche in the cairn holds a horn lantern that the Holdfolk relight at dusk, whoever sits down by it. The
   // wolves do not come in at its light. A company with no lantern, or one that is slowed and caught outside it, has the
@@ -97,16 +82,5 @@ Module season "Hold One Season" {
     On success { Assert cairnLit(actor). Retract assails(wolves, actor). Assert tolerates(wolves, actor). }
     Result "You set a flame to the wick in the niche and the little bowl takes it. The light does not reach as far as you thought. It does not need to. Out on the far side of the cord, in the juniper, four pairs of eyes that had been coming in level with you stop, and turn, and one by one are gone, as dogs go at a door they know.".
   }
-  Rule cairn_gutters when cairnLit(party) and not dark() { Retract cairnLit(party). }
   Observe mirel_sings near party when dark() and at(party, cord) and travelsWith(mirel, party) and slowedCompany(party) "Mirel walks the cord before you in the dark, singing the names of the held in a low carrier's chant, one to a step. Out in the juniper the four wolves keep level for a while and then stop keeping level. They know the song. They have been refused by it for three hundred years.".
-
-  // ── Kerra's book: a contrast ────────────────────────────────────────────────────────────────────────────────────
-  // The Lower Inn keeps a book for the Office. It is, by the evidence, the funniest document in the Uplands.
-  Topic kerra_book with kerra "Ask Kerra Lowe to show you the Office's book" when true once {
-    Says "Kerra Lowe opens the book on the walnut bar with the air of a woman bringing out a sick relative. Forty years of travellers, in a clean round hand, and every one of them, without exception, a turnip merchant. 'The Office paid by the merchant,' she says, 'in 340, and nothing for anyone else, so.' A Veyra schoolmaster on his way to the Corbel in 361: turnips, northern. A man from the Lesser Instruments at Corran, who collects brass and keeps his own scales: turnips, Corran. An Arbitral sister who stayed three nights and was sick in the yard: turnips, devout. 'And the Office men sign it off,' says Kerra, shutting the book, 'every quarter, and none of them has once asked where all the turnips go.' She considers. 'I sell a very good turnip soup.'".
-  }
-  Topic kerra_quarrel with kerra "Ask Kerra why nobody from the upper terraces drinks in the Lower Inn" when true once {
-    Says "'The cat,' says Kerra. 'In 176 an upper family said a lower family's cat had been seen on their wall on a laying-day. The lower family said it was not their cat. There was a vote at the shrine. It was a draw.' She polishes the bar. 'No Upper has come in by the front door since. They come in at the yard, and they sit under the pump, and I bring them their drink there as a favour. The cat died in 190.'".
-  }
-  Observe walnuts_heap at shrine when true "At the foot of the chant-wall the heap of walnut shells is as high as a table, the lowest shells fused into a brown stone: one for every laying, the shell cracked and the kernel left. It smells of cold stone and oil. The village has no census. This is it.".
 }

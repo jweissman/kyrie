@@ -1,0 +1,28 @@
+---
+cast: hal (Hal Metcalfe)
+id: gaunt
+title: A Winter in Carth
+---
+// The serjeants: at the window from half past ten, if they were told.
+PERSON serjeants: the Consistory's serjeants, at limbo
+Role "two serjeants of the Consistory in grey, with staves, waiting in the shadow of the lane".
+Ancestry human. Calling commoner. Level 1. Numbers 2. Pronouns they. Temperament territorial.
+WARNS:
+*Two men in the Consistory's grey step out of a doorway in Gaol Lane with staves. 'In the Consistory's name,' says the elder, without much interest. 'Whoever's for the window, go home. It's Fastens' Eve. Nobody wants this.'*
+PLEADS:
+*The serjeants back off down the lane, one helping the other. 'Fastens' Eve,' says the elder. 'We never saw a thing.'*
+---
+EVENT hern_comes_out when barsOut(hern) and hernWillLive(hern) and not hernHeardHawise(hern) and not hernFled(hern)
+*Hern looks at the hole for a long time. Then he gets up, and buttons the Penitentiary's grey coat up to the neck, and comes to the window, and puts one bare foot through it, and then the other.*
+NINIAN (on the ladder). I'd thought I'd go out of the Gate of Ash, (beat) like a man in a story.
+*He comes down into Gaol Lane among the masks.*
+NINIAN. This is a better story. Nobody'll believe it.
+*Hal Metcalfe takes one arm and you take the other, and the three of you go down to Bow Gate and out through the Row, and nobody stops anybody, because it is Fastens' Eve; and at the Fell Gate, which is never shut, he stops, and shakes your hand for the last time, and goes off into the Levels on his bare feet in the dark, toward the fell and the drovers' road, with Hal beside him carrying the ladder for no reason.*
+(Assert hernFled(hern).) (Assert escapedWindow(hern).) (Retract hernGaoled(hern).) (hern to limbo) (hal to limbo) (Retract halHere(hal).) (party to fell_gate)
+---
+EVENT hern_stays_in when barsOut(hern) and not hernFled(hern) and not hernRefusedWindow(hern) and (not hernWillLive(hern) or hernHeardHawise(hern))
+*Hern looks at the hole, and at the night through it, and does not get up.*
+NINIAN. No. Thank you, Hal. Thank you.
+*He comes to the window and puts his hand through and pats Hal's face, on the ladder.*
+HAL (CONT'D). I didn't walk forty miles to go out of a window. Put the bars back, if you can, and go home, and be at the Minster on Wednesday.
+(Assert hernRefusedWindow(hern).) (Retract halHere(hal).) (hal to limbo)

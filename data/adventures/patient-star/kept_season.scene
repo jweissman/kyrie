@@ -1,0 +1,38 @@
+---
+cast: kerra (Kerra Lowe), mirel (Mirel)
+id: season
+title: Hold One Season
+description: The twelfth word: a vault with no number, a clerk kept at his board, a man held forty years who may be called back, a lamp in a cairn, and what each calling makes of the places between.
+---
+EVENT mirel_will_not when twelfthSaid(ennick) and travelsWith(mirel, party)
+*Mirel has stood at the cord with her hood in her hand since you came out.*
+MIREL. I carry for the held. Not against them.
+*She puts the hood on.*
+MIREL. I am going to the holder's house, to see what you have done.
+*She goes, and does not look back.*
+(Retract travelsWith(mirel, party).) (Retract willing(mirel, party).) (mirel to holders_room)
+---
+EVENT doran_dies when twelfthSaid(ennick) and not doranGone(ennick) and watch(clock) >= doranTime(ennick) + 144
+*In Ennick, at dusk, the lamp in the holder's kitchen is lit and the shutters are closed. Doran of Ennick died an hour before, sitting up, with his wife's hand in one of his and his son's in the other and a bowl of soup gone cold on the table. He had eaten none of it. Ilis told the carriers at the door that she would say it herself, over him, and she did: twelve words.*
+(Assert doranGone(ennick).) (Retract at(doran, holders_room).) (doran to shrine)
+---
+EVENT cairn_gutters when cairnLit(party) and not dark()
+(no longer cairnLit)
+---
+// ── Kerra's book: a contrast ────────────────────────────────────────────────────────────────────────────────────
+// The Lower Inn keeps a book for the Office. It is, by the evidence, the funniest document in the Uplands.
+SCENE kerra-book with kerra
+> [id kerra_book] [once] Ask Kerra Lowe to show you the Office's book
+*Kerra Lowe opens the book on the walnut bar with the air of a woman bringing out a sick relative. Forty years of travellers, in a clean round hand, and every one of them, without exception, a turnip merchant.*
+KERRA. The Office paid by the merchant, (beat) in 340, and nothing for anyone else, so.
+*A Veyra schoolmaster on his way to the Corbel in 361: turnips, northern. A man from the Lesser Instruments at Corran, who collects brass and keeps his own scales: turnips, Corran. An Arbitral sister who stayed three nights and was sick in the yard: turnips, devout.*
+KERRA (says Kerra) (shutting the book). And the Office men sign it off, (beat) every quarter, and none of them has once asked where all the turnips go.
+*She considers.*
+KERRA. I sell a very good turnip soup.
+> [id kerra_quarrel] [once] Ask Kerra why nobody from the upper terraces drinks in the Lower Inn
+KERRA. The cat. In 176 an upper family said a lower family's cat had been seen on their wall on a laying-day. The lower family said it was not their cat. There was a vote at the shrine. It was a draw.
+*She polishes the bar.*
+KERRA. No Upper has come in by the front door since. They come in at the yard, and they sit under the pump, and I bring them their drink there as a favour. The cat died in 190.
+---
+SITUATION walnuts-heap at shrine
+*At the foot of the chant-wall the heap of walnut shells is as high as a table, the lowest shells fused into a brown stone: one for every laying, the shell cracked and the kernel left. It smells of cold stone and oil. The village has no census. This is it.*

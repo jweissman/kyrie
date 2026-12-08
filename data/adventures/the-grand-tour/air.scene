@@ -1,0 +1,35 @@
+---
+id: sennet
+title: The Grand Tour
+---
+SITUATION threshold-air at air_threshold
+*Through the arch, and there is nothing under your feet, and you do not fall. You stand on air, as on a floor of glass that is not there, and below you, a very long way below, cloud, and below the cloud, more sky. Wind goes past you in every direction at once, warm and cold, carrying voices. All the voices are talking about something.*
+---
+SITUATION gallery-scene at gallery
+[id gallery_scene] *The Gallery of Winds is a long hall made of nothing, a hall you know is there by the way the wind goes round its pillars. The sylphs of the Air are in it, a great many of them, slight and quick and nearly transparent, talking, all of them, all the time, in voices that go past you and come back from behind. Every word said anywhere in the hall is said everywhere in it a moment later.*
+[id gallery_talk] [when inAir()] [as ambience] *In the voices going past, you hear, over and over, the same few things: who the Rector of the House of Doors is dining with, what the Mottram boy said about his tailor, and your own name, which nobody here has been told.*
+---
+SITUATION eyrie-scene at eyrie
+*The eyrie of the North Wind is the top of the sky: blue going to black, stars in the day, cold enough to hurt. There is nothing here but the wind, and the wind is a person: a tall pale shape with hair of snow streaming from it, who has been looking out over the edge of the world at nothing for a very long time.*
+---
+PERSON tramontane: Tramontane, at eyrie
+Role "the North Wind, a prince of the Air, with hair of snow". Ancestry sylph. Calling mage. Trait conjurer.
+Level 10. Peaceable. Pronouns he. Manner grim. Wants air_petal_kind. Wants ysabeau_letter_kind.
+*The tall pale shape turns from the edge of the world, slowly, and looks at you, and you are cold to the bone.*
+TRAMONTANE (says the North Wind). They talk of you.
+*His voice is the sound of a wind round a house at night.*
+TRAMONTANE. Down there, and up here. So you are let up.
+*He looks at you longer.*
+TRAMONTANE. You have come from Sennet. You smell of the sea.
+*And then, after a long time:*
+TRAMONTANE. Is it still there? The hill?
+AGAIN:
+*The North Wind turns his head to you, and the cold comes with it.*
+---
+SCENE tramontane-feather with tramontane
+> [id tramontane_feather] [once] [if north_feather is at offstage] [when (airHome(sennet_bay) or giftRenewed(sennet_bay))] Ask the North Wind what he will give whoever brings his gift home
+*He takes a feather out of the air, or out of himself; it is hard to tell.*
+TRAMONTANE (he says). Carry this. Whoever carries it does not fall.
+*He gives it you.*
+TRAMONTANE. It seemed to me a thing somebody in your city should have.
+(+1 north_feather)

@@ -1,0 +1,50 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+// ── The Fell Gate ─────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON assessor: the Assessor of the Fell Gate, at fell_gate
+Role "a canon of the Penitentiary in a black gown, at a table under the arch, with a box of tally-sticks and a knife".
+Ancestry human. Peaceable. Pronouns he. Manner proud.
+*The Assessor does not look up from the tally he is cutting.*
+THE. Faults of the road. Name them. What you do not name, and is known, is assessed double.
+AGAIN:
+*The Assessor does not stop cutting, but the knife slows.*
+THE. Faults. You have had a day in Gaunt since last, and a day in Gaunt is a day of faults. Name them, or I assess you for the ones I find.
+---
+// He keeps his appointment whatever his custodian does: by noon on Fastens' Eve he is in the gaol.
+EVENT hern_gives_himself_up when eveDay() and hour(clock) >= 12 and not hernGaoled(hern) and not hernFled(hern) and not hernDead(hern) and following(hern, party) and at(party, ?p) and townRoom(?p)
+*Hern looks up at the sun and says, 'Noon on Fastens' Eve. I've an appointment,' and goes off up the Bearer's Steps by himself, and is let in at the Close Gate, and does not look back.*
+(Assert hernGaoled(hern).) (Retract following(hern, party).) (hern to gaol_cell)
+---
+EVENT hern_leaves_you when eveDay() and hour(clock) >= 12 and not hernGaoled(hern) and not hernFled(hern) and not hernDead(hern) and at(hern, ?p) and at(party, ?p)
+*Hern gets up and looks at the sun. 'Noon on Fastens' Eve,' he says. 'I've an appointment in Gaunt, and I'll keep it on my own feet.' He goes off north, barefoot, at a walk, and does not look back.*
+(Assert hernGaoled(hern).) (Retract following(hern, party).) (hern to gaol_cell)
+---
+EVENT hern_keeps_appointment when eveDay() and hour(clock) >= 12 and not hernGaoled(hern) and not hernFled(hern) and not hernDead(hern)
+(Assert hernGaoled(hern).) (Retract following(hern, party).) (hern to gaol_cell)
+---
+// Refused at the Cross, he walks down from Carth when the snow stops, and is in the gaol by Shrove Monday noon.
+EVENT hern_walks_in when hernAhead(hern) and mondayN() and hour(clock) >= 12 and not hernGaoled(hern) and not hernFled(hern) and not following(hern, party) and not hernDead(hern)
+(Assert hernGaoled(hern).) (hern to gaol_cell)
+---
+// Left anywhere on the road by a company that goes on without him, he goes on without it.
+EVENT hern_strays when following(hern, party) and nightfall() and at(party, ?p) and townRoom(?p) and not inClose() and not custody(party) and not spread(hern_strays)
+*Hern stops at a corner.*
+NINIAN. I've a room in the Row, (beat) nobody's let it; I'll sleep there, and save you the custody of me.
+*He goes off into the dark.*
+(Assert spread(hern_strays).)
+---
+EVENT fast_ends when fastToday(party) and dayN(gaunt_town) > fastedOn(party)
+(no longer fastToday)
+---
+// ── Paying: by forgery ────────────────────────────────────────────────────────────────────────────────────────────
+PERSON heb: Heb, at heb_cellar
+Role "a small sharp woman with spectacles pushed up into grey hair and a tally-knife, a Penitentiary clerk's widow".
+Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+HEB (says the woman at the table). Shut the door. There. Now. You've a tally you don't like the look of.
+*She holds out her hand for it without looking.*
+HEB. Everybody has. Show.
+AGAIN:
+*Heb pushes her spectacles up into her hair, and takes them down again, which is her way of indicating that she has read your face.*
+HEB. Back again. Whatever the tally says today, do not tell me how it came to say it. I should have to enter it.

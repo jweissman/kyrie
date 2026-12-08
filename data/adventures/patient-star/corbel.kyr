@@ -19,7 +19,6 @@ Module season "The Patient Star" {
   Place rail "the Rail" is room within c_high at 0, 0.
   Place interlocutor_room "the Interlocutor's chamber" is room within c_high at 1, 0.
   Place seam "the Selvage" is room within c_high at 2, 0 outdoors.
-
   // Up the filament: three kilometres of direct light, resting on held cranes; in full felt about eight points by
   // the top.
   Passage filament_low "the filament, the lower half" is path between pit_floor and crane_rest taking 16 hours needing rope or climbing.
@@ -34,7 +33,6 @@ Module season "The Patient Star" {
   Passage thick_climb2 "the Thick, higher" is path between thick_low and thick_high taking 8 hours needing climbing or rope.
   Passage thick_top "into the Corbel's tip" is shaft between thick_high and lintel_room taking 2 hours.
   Initially Assert litGround(thick_low). Initially Assert litGround(thick_high).
-
   Observe crane_scene at crane_rest when true "A crane hangs in the air in the light, wings half spread, as it has for centuries; it holds your weight as long as nothing gives it time. Below, the Pit is a coin of fire. Above, the filament goes up into grey.".
   Observe base_scene at cloud_base when true "The balloon's basket bumps against the underside of the Cloud, and above you the fog stands up in a column two hundred metres across, dense as wet wool, and lit from inside.".
   Observe thick_low_scene at thick_low when true "You climb by pressing hands and feet into the fog, slowly, as into a snowbank, and it closes behind you. Hanging in it, here and there, are translucent bells as big as a man.".
@@ -53,9 +51,6 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(hail).
   Hazard hailstone "a hailstone, resuming" means { Deal (1d10) physical damage to ally unless dexterity save against (12). }
-  Rule hail_resumes when touched(hail) says "The stone turns slowly under your stick, and then it is gone downward at the speed of a hailstone, and the one below it, and the one below that." {
-    Retract touched(hail). Assert strikes(hailstone, party). }
-
   // Every room of the Corbel is laid: what is said aloud in it is taken, and the Interlocutor speaks with it.
   Initially Assert laidRoom(lintel_room). Initially Assert laidRoom(weathers). Initially Assert laidRoom(procession).
   Initially Assert laidRoom(dormitory). Initially Assert laidRoom(offers). Initially Assert laidRoom(rail).
@@ -82,7 +77,6 @@ Module season "The Patient Star" {
     Result "The guard completes the blow it was stopped in. It is a real blow, from a world where guards were very large.".
   }
   Passage lintel_way "through the Lintel" is doorway between lintel_room and weathers.
-
   // C2: the Hall of Weathers. Green lightning stopped mid-branch; rain hanging; a sea set on end.
   Observe weathers_scene at weathers when true "A hall three hundred metres high. Through it runs a bolt of green lightning, stopped mid-branch, its forks thicker than a man. Rain hangs beyond it, each drop holding a point of light. At the far end is a wall of dark water standing upright, with a sun shining from its bottom.".
   Thing lightning "the green lightning" at weathers {
@@ -90,16 +84,10 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(lightning).
   Hazard green_bolt "the green lightning" means { Deal (3d10) lightning damage to ally unless dexterity save against (14). }
-  Rule lightning_strikes when touched(lightning) says "For the length of your touch the bolt finishes its stroke, and you are in the middle of it." {
-    Retract touched(lightning). Assert strikes(green_bolt, party). }
   Passage upright_sea "the upright sea, swum" is passage between weathers and sea_far taking 5 minutes.
   Hazard drowning "forty metres of a sea set on end" means { Deal (2d8) physical damage to ally unless constitution save against (13). }
-  Rule sea_swum when tookWay(?c, upright_sea) and company(?c) and not swum(?c) {
-    Assert strikes(drowning, ?c). Assert swum(?c). }
   Relation swum(group).
-  Rule sea_dry when swum(?c) and not tookWay(?c, upright_sea) { Retract swum(?c). }
   Observe sea_far_scene at sea_far when true "You come out of the water on a slope of coursed glass, streaming, and the water stands behind you like a wall, lit from beneath by a sun you will never see the sky of.".
-
   // C3: the Procession. One bearer is a keystone with a mind; given time by touch, it speaks.
   Passage far_up "a coursed ramp" is passage between sea_far and procession taking 30 minutes.
   Observe procession_scene at procession when true "A broad ramp of figures, stopped: slender, many-jointed, taller than horses, carrying a long box between them on poles, in a frieze that runs upward out of sight. A banner hangs over them in a script of overlapping circles.".
@@ -110,41 +98,24 @@ Module season "The Patient Star" {
   Discovery bearer_words "The procession's bearer, given time, speaks a few words in a language nobody on Imbar knows.".
   Observe bearer_speaks near bearer when touched(bearer) and not travelsWith(saro, party) "Under your hand the bearer turns its long head and says something, slowly, in a language like water running over pebbles, and is still." teaches bearer_words.
   Observe bearer_translated near bearer when touched(bearer) and travelsWith(saro, party) "The bearer speaks, slowly, and Saro, beside you, says it after it in Tovashi, a word at a time: 'They took our past first, from the newest backward. And when they reached the beginning, we were not.'" teaches newest_backward.
-
   // C4: the Dormitory. Masons at rest, each with a trowel; one niche empty, with a human shape.
   Passage proc_dorm "a shaft lined with niches" is passage between procession and dormitory taking 30 minutes.
   Observe dorm_scene at dormitory when true "A shaft lined with niches from top to bottom, hundreds of them, each holding a stopped figure. The figures are all different; some are human and some are not. Each holds a trowel. One niche is empty, and it has a human shape.".
   Observe saro_niche at dormitory when travelsWith(saro, party) "Saro stands in front of the empty niche a long time. 'This is mine,' she says. 'I do not remember it.' She puts her hand flat on its back wall, which has no temperature, like her hand.".
-
   // C5: the Offers. Returned moments: people played back out of masonry into the present, alive.
   Passage dorm_offers "a gallery of small rooms" is passage between dormitory and offers taking 10 minutes.
   Observe offers_scene at offers when true "A gallery of small rooms, each with a single figure in it, lit. A woman carrying a basket. A young man laughing. A child asleep. Each one is breathing. None of them knows where they are.".
   Observe offers_doran at offers when knows(party, held_feed) "In the last room a thin man stands with his hands at his sides and his mouth a little open, breathing, looking about him at a place he has never seen. It is Doran of Ennick, alive, as he was the night Ilis laid him.".
-
   // C6: the Rail. Courses grip the pillar; unlaying one lets the Corbel slip two metres and stalls it a month.
   Passage offers_rail "a stair round the core" is passage between offers and rail taking 30 minutes.
   Observe rail_scene at rail when true "At the Corbel's core a great column of light runs straight up through the building and out of sight. Around it, courses grip the light like fingers; the ones that touch it glow brightest.".
   Initially Assert litGround(rail).
-  Thing rail_course "the brightest rail-course" at rail {
-    State gripping "The brightest course grips the pillar of light like a finger.".
-    State unlaid_r "Where the brightest course gripped the light there is a gap, and Masons are already climbing toward it.".
-    Change unlay_rail "Unlay the brightest rail-course with the trowel" from gripping to unlaid_r needing trowel_kind.
-  }
   Measure railRepair(entity).
-  Rule rail_slips when state(rail_course, unlaid_r) and railRepair(rail_course) == 0 says "The Corbel slips two metres down the light with a sound like the whole sky clearing its throat. Anyone on its outside falls." {
-    Set railRepair(rail_course) to 30. Increase corbelHeight(corbel_site) by 60. }
-  Rule rail_mends when state(rail_course, unlaid_r) and railRepair(rail_course) > 0 and hour(clock) == 0 { Decrease railRepair(rail_course) by 1. }
-  Rule rail_mended when state(rail_course, unlaid_r) and railRepair(rail_course) == 1 { Assert state(rail_course, gripping). Set railRepair(rail_course) to 0. }
-
   // C7: the Interlocutor. It speaks only with syllables laid in its presence, in the visitor's own voice, assembled
   // from what they said on the way up; it cannot lie, and chooses what to leave out. Under Selane's Veil nothing said
   // can be taken.
   Passage rail_chamber "a plain door" is doorway between rail and interlocutor_room.
   Observe chamber_scene_i at interlocutor_room when true "A plain room, its walls finely coursed.".
-  Person interlocutor "the Interlocutor" at interlocutor_room {
-    Role "the Masonry's voice, from the walls". Ancestry human. Peaceable. Pronouns it.
-    Greets "The walls of the chamber take a breath that is your own breath, from the stair.".
-  }
   Query veiled(c: group) means memberOf(?m, c) and wearing(?v, ?m) and itemKind(?v, veil_kind).
   Observe interlocutor_silent near interlocutor when wordsLaid(party) < 20 or veiled(party) "The walls listen. Nothing speaks. You have said too little on the way up, or nothing that could be taken, for anything here to answer you with.".
   Observe interlocutor_voice near interlocutor when wordsLaid(party) >= 20 and not veiled(party) "When it speaks it is your own voice, out of the walls: words you said on the way up, in the Riot Hall, at the Lintel, to Saro on the stair, taken apart and put back together. It is very courteous.".
@@ -169,12 +140,8 @@ Module season "The Patient Star" {
     On success { Assert bargained(actor). }
     Result "'Agreed,' says your own voice, out of the walls, and somewhere below, very far down, last week begins to go.".
   }
-
   // C8: the Selvage, the edge of Imbar, five kilometres up, where the light leaves the sky.
   Passage chamber_seam "a stair up into black" is passage between interlocutor_room and seam taking 1 hour.
-  Observe seam_scene at seam when true "The light leaves the sky. The stars are close and do not twinkle. The cold is like nothing on earth, because heat does not move here at all. The building goes on upward into black.".
   Hazard seam_cold "the cold of the Selvage" means { Deal (1d8) cold damage to ally. }
-  Rule seam_cold_bites when at(party, seam) and not seamBitten(party) { Assert strikes(seam_cold, party). Assert seamBitten(party). }
   Relation seamBitten(group).
-  Rule seam_leaves when seamBitten(party) and not at(party, seam) { Retract seamBitten(party). }
 }

@@ -5,45 +5,29 @@ Module ombra "The Book of Faces" {
   // the Wall of Faces: a life-cast of every citizen taken at sixteen, because a mask must fit. Three threads live here:
   // the Wall itself and the woman who keeps it (this file); an apprentice's made face that fits nobody (this file); and
   // the Cast-Room, the thief's own heist on the Wall (thief.kyr, which uses what is declared here).
-  //
+  // 
   // Facts this file may teach: lie_wall (the Menders' shelf, seen from the cellar) and marrick_was_treasurer (the
   // Registrar's veiled cast). Declared here for others to read: mk_dov_trusts(party), mk_face_drowned, castTaken (the
   // spine's), fitted (the spine's), mk_maule_has(party), mk_crude_fit(party, face), mk_cast_pavane(party).
-
   // ── The lane, the rooms ───────────────────────────────────────────────────────────────────────────────────────────
   Observe mk_lane_day at maskers_lane when publicHours() "Maskers' Lane is a lane of faces being made. Every second door is a workshop with its shutters hooked back to the rain, and in each a figure in a trade's half-mask bends over a block, so that the whole street seems to be nodding. Lacquer, hot glue and wet plaster cross the air in layers, and the gutters run white. Over the Fitter's door a brass oval, polished by thumbs, says PAVANE, and under it, smaller: BY APPOINTMENT OF THE FACE.".
   Observe mk_lane_night at maskers_lane when privateHours() "At night the lane is a row of shut faces. The workshops have their shutters up and their stoves banked, and the rain goes down the gutters white with plaster to the Cuff. A lamp burns on the sill of the Fitter's fitting-room, as it does every night, so that a late customer may know where to knock.".
   Observe mk_lane_roof at maskers_lane when privateHours() and at(dov, maskers_roof) "Somewhere above the Fitter's eaves, on the slates, something is sitting very still in the rain. It is larger than a cat. It has a little light, the size of a thumbnail, that it shades with its hand.".
   Observe mk_lane_hawker at maskers_lane when at(th_slee, maskers_lane) "At the mouth of the lane a barrow stands under an oilcloth, and on it, among a heap of second-hand faces with their ribbons knotted, a brass scale with two pans.".
-
   Observe mk_fitting_day at fitting_room when publicHours() "Madame Pavane's fitting-room is the one tidy room in the Lane. A single chair stands on a dais under a skylight of ground glass, with an iron headrest and a bowl of drinking-straws; round the walls, on pegs, hang a hundred plaster brows with no faces under them, the Fitter's working blocks, and the light from the skylight is the grey of an oyster. Nothing here is for sale. A bell by the parlour door has a card: WAIT.".
   Observe mk_fitting_night at fitting_room when privateHours() "By night the fitting-room has put a sheet over its hundred brows, and they stand in rows like the foreheads of the drowned. The chair keeps its dais and its straws. The lamp on the sill burns for any late face that needs finding, and the parlour door stands an inch open, with light in the crack.".
   Observe mk_parlour_day at pavane_parlour when publicHours() "Behind the fitting-room is the working half of the house: a stove, a long table dusted white, racks of knives and spoons and little saws, and on every shelf the stock of a trade that makes one thing four thousand ways. By the window an unfinished mask stands on an iron stand with a cloth over its face. A narrow door in the corner says CELLAR, and the lock on it says it twice.".
   Observe mk_parlour_night at pavane_parlour when privateHours() "The parlour at night is the warmest room in the lane. The stove is up, a kettle ticks on it, and the long table has been cleared of plaster and laid with a cloth and two cups, as though somebody had been told to expect somebody. The unfinished mask on its stand has had its cloth taken off: it has a brow and a mouth and nothing between them, and by lamplight it looks like a face thinking of something else.".
   Observe mk_parlour_blank at pavane_parlour when publicHours() and not knows(party, mk_blank_known) "On the iron stand by the window the half-made mask is a different grey from the rest, older and more handled. It is not for the Offices and it is not for the trades; there is no peg or ticket on it.".
-
   Observe mk_cellar_scene at cast_cellar when true "The Wall of Faces. The cellar is long, low, vaulted and dry, lit by a single hooded lamp on a hook at the stair foot that, by the smell of its oil, has not gone out in forty years. Every wall is shelving, and on every shelf, close as cobbles, stand faces: plaster faces, life-size, eyes shut, from the brow to the chin, each with a little chalk plate beneath it. There are forty thousand, give or take. They are not frightening, which you notice with relief and then do not trust. Each has the slight set of a face holding still for someone, and none of them is holding still for you.".
   Observe mk_cellar_trades at cast_cellar when true "The shelves are labelled by trade in a hand that has copied the same words for forty years: MAKERS. KEEPERS. CARRIERS. FERRYMEN. BAKERS. LAMPS. MENDERS.".
   Observe mk_cellar_menders at cast_cellar when true "The shelf of MENDERS is one of the smaller ones, and the best kept. Under each of its faces the plate gives a street and a trade in the Fitter's code and, under a good many, a second line in a different chalk: a letter and a year. You read down the second lines. K, P, T, S, W: the same nineteen letters, year after year after year, thirty years of them, each a face from this shelf and from no other." teaches lie_wall.
   Observe mk_cellar_drowned at cast_cellar when true "The shelf marked DROWNED is lower than the rest and set closer, and the faces on it have a dampness about the mouth that plaster should not keep. There are six hundred of them, taken from the dead for the box, because the Concord buries nobody faceless. Each has a name chalked under it and a line through the name where it was claimed. The last has no name: the plate says only a question mark, and a tally of nine, and nine, and nine, one for each nine days that nobody came.".
   Observe mk_cellar_niche at cast_cellar when true "In the middle of the long wall, at the height of a face, there is a niche with a lampblacked bracket and nothing in it. The plate under it has been rubbed out and rewritten so often that the slate has gone thin; it says THE FITTER. It is the one empty place on forty thousand shelves." teaches mk_empty_niche.
-  Observe mk_cellar_veil at cast_cellar when not knows(party, marrick_was_treasurer) "On the shelf of LAMPS, near the end, one face has a cloth over it, a square of black wool pinned at the brow, the way a house covers its mirrors. Whatever the plate under it says, the cloth hides.".
-  Observe mk_cellar_veil_up at cast_cellar when knows(party, marrick_was_treasurer) "On the shelf of LAMPS the black cloth is folded back from the last face: a girl's, young and plain, with a lamp-trimmer's jaw. The plate says Y. MARRICK, and under it, in the other chalk, T for the year of the Sluice, and then R. It is the only face on either shelf that has an Office chalked against it from before the Menders began. She does not look as if she knew what was going to be done to her.".
-
-  Observe mk_shop_day at mask_shop_floor when publicHours() "The Cockle and Heron sells faces by the gross. Domino on domino hangs from the beams on loops of tape, bakers' Cockles and clerks' Herons, each pair of eyeholes at a slightly different height, so that the whole shop appears to be looking at a point just past you. A bell on the counter has a card: RING ONCE. THE MASTER IS AT THE LAST ONE.".
-  Observe mk_shop_night at mask_shop_floor when privateHours() "The mask-shop is shut up and smells of size. The faces hang in the dark in their hundreds with the rain behind them, and a ladder-stair goes up through a hatch in the ceiling to the drying-loft, where, if you look, there is a lamp.".
-  Observe mk_loft_day at mk_loft when publicHours() "The drying-loft: a long low room under the tiles, where damp masks hang from lines like washing, by the thousand, drying their glue. It smells of size and wet card and the inside of other people's faces. Nobody is here but the faces, and the rain ticking on the tiles over their heads.".
-  Observe mk_loft_night at mk_loft when privateHours() "The drying-loft by night: a long low room under the tiles with a single lamp turned down on a crate, and the masks hanging from the lines in their thousands, turning very slightly in the draught. Those nearest the lamp have dried to the colour of tea; the far ones are still the white of a boiled egg.".
-
-  Observe mk_roof_day at maskers_roof when publicHours() "The Maskers' roofs are a country of wet slate and tile, cut by gutters and chimney-stacks. Over the Fitter's fitting-room a skylight of ground glass; over the parlour, set into the pitch, a smaller one on a hinge, with a bolt on the inside. The rain falls here with nothing to apologise for.".
-  Observe mk_roof_free at maskers_roof when privateHours() and mk_dov_free(party) and at(dov, maskers_roof) "Dov is on the ridge, with his hood back, in the rain, doing nothing in particular. His hands are open on his knees.".
-  Observe mk_roof_night at maskers_roof when privateHours() "At night the roofs are very dark and very loud: every slate has a voice, and the gutters run like a crowd of people all being told the same thing. Below you the lane is a strip of weak tea, the Fitter's lamp on its sill; beyond, across the Cuff, the lamps of the Drip stand in the rain like a drowned town.".
-
   // The drying-loft above the mask-shop is Slee's counting-house by night (thief.kyr); the stair is ours.
   Place mk_attic "the attic of the mask-shop" is level within mask_shop.
   Place mk_loft "the drying-loft over the mask-shop" is room within mk_attic at 2, 0 indoors.
   Passage mk_loft_stair "the drying-loft stair" is stair between mask_shop_floor and mk_loft.
-
   // ── Madame Pavane ─────────────────────────────────────────────────────────────────────────────────────────────────
   // Sixty-one, vain of her craft, cold, and wanting only to be seen as an artist. She came down the delta road
   // Bare thirty-nine years ago, was offered a face, took it, and has cut every Office's mask since; her own face is
@@ -63,28 +47,16 @@ Module ombra "The Book of Faces" {
   Discovery mk_empty_niche "On the Wall of Faces there is one empty niche, in the middle of the long wall, with a plate that says THE FITTER: the Fitter has never been cast.".
   Discovery mk_pavane_was_bare "Madame Pavane came down the delta road Bare, was offered a face by the Concord and took it, and was never cast, since the Wall takes faces at sixteen and she came at twenty-two.".
   Discovery mk_pavane_knows_lie "Madame Pavane has known for thirty-one years that every Office goes to a face from the Menders' shelf; she cut each mask and saw whose face it was, and thought it the best thing the city did.".
-
   Relation mk_guiding(group). Relation mk_pavane_trust(group). Relation mk_commissioned(group). Relation mk_waited(group).
   Relation mk_warranted(group). Relation mk_pavane_seen(group). Relation mk_pavane_moved(group). Relation mk_wall_refused(group).
   Relation mk_veil_refused(group). Relation mk_cast_pavane(group). Relation mk_pavane_cold(group). Relation mk_free_fit(group).
   Relation mk_pavane_told(group). Relation mk_sitting_known(group).
-
-  // Her day, by the hour: the chair by day, the parlour by night, abed from one. A guided visit holds her wherever she is
-  // leading; a Naming shuts her in the parlour with the door locked.
-  Rule mk_pavane_chair when hour(clock) >= 8 and hour(clock) < 20 and not named(pavane) and not mk_guiding(pavane) and not at(pavane, fitting_room) { Assert at(pavane, fitting_room). }
-  Rule mk_pavane_evening when (hour(clock) >= 20 or hour(clock) < 1 or (hour(clock) >= 7 and hour(clock) < 8)) and not mk_guiding(pavane) and not at(pavane, pavane_parlour) { Assert at(pavane, pavane_parlour). }
-  Rule mk_pavane_abed when hour(clock) >= 1 and hour(clock) < 7 and not mk_guiding(pavane) and not at(pavane, offstage) { Assert at(pavane, offstage). }
-  Rule mk_pavane_shut when named(pavane) and hour(clock) >= 8 and hour(clock) < 20 and not mk_guiding(pavane) and not at(pavane, pavane_parlour) { Assert at(pavane, pavane_parlour). }
-  Rule mk_guide_ends when mk_guiding(pavane) and not at(party, cast_cellar) { Retract mk_guiding(pavane). }
-
   // The cellar door. Locked unless the Fitter has led the company down; she locks it again behind them.
   Thing mk_cellar_lock "the cellar door" on cellar_stair {
     State locked blocking "The cellar door in the corner of the parlour is shut, and the lock on it is a good one, with a plate of brass so clean that it shows your thumb.".
     State open "The cellar door stands open on a stair going down into lamplight.".
   }
-  Rule mk_relock when state(mk_cellar_lock, open) and not at(party, cast_cellar) and not mk_picked_open(party) { Retract state(mk_cellar_lock, open). Assert state(mk_cellar_lock, locked). }
   Relation mk_picked_open(group).
-
   // ── The Fitter by day: the chair, the study, the Fit ──────────────────────────────────────────────────────────────
   // By day she answers a face. A bare one gets one cold sentence and a hint of the one place in Ombra the Concord does
   // not reach: the chair, where a face is cast bare, because plaster does not take a mask.
@@ -108,7 +80,6 @@ Module ombra "The Book of Faces" {
   Topic mk_p_burglar with pavane "Say you have come to talk" when masked(actor) and privateHours() {
     Says "'Faces off,' says Madame Pavane, without looking up, in the voice of a woman who has found that the shortest way with a burglar is to treat him as a guest. 'This house is received bare after the Ninth Bell. I make no exception for the Gull.' She has not moved her hand from the drawer where the knives are.".
   }
-
   // The chair: six coin, forty minutes, bare. Her price for a look at her Wall is a face of one's own on it.
   Action mk_p_sit(actor: group, site: place) "Sit in the Fitter's chair to be cast, six coin" {
     Speaker pavane.
@@ -131,7 +102,6 @@ Module ombra "The Book of Faces" {
     On success { Assert at(actor, cast_cellar). Assert at(pavane, cast_cellar). Assert mk_guiding(pavane). Retract state(mk_cellar_lock, locked). Assert state(mk_cellar_lock, open). Assert knows(actor, mk_wall_known). }
     Result "She takes the key from the chain at her neck and goes before you down the stair, and at the foot of it she takes off her mask and hangs it on a hook, among a great many hooks, with the air of a woman leaving a hat at a church. 'Nobody wears one down here,' she says. 'They find it rude.'".
   }
-
   // ── The Fitter by night ───────────────────────────────────────────────────────────────────────────────────────────
   // A bare knock is received. What she says by night she would not say by day, and she says it to the only kind of person
   // who cannot be made to answer for it: a Bare is not bound by the Concord, and so may Name, and she knows it.
@@ -183,7 +153,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mk_waited(actor). Assert mk_pavane_trust(actor). Assert knows(actor, mk_wall_known). }
     Result "You do not knock. You stand on the step with the rain running off your hair into your collar, in the lamp from the sill, and the hour goes by as an hour does when it is being watched: the Chapel strikes it, a long way off, across water. The door opens the width of a face. 'People who knock three times are the Watch, or in love,' says Madame Pavane. 'People who stand are neither. Come in, before you ruin my step.' In the parlour she gives you a towel without comment and the cup by the stove without being asked, and says, in a different voice, that the Wall may be shown to people who have been rained on.".
   }
-
   // ── What she tells the company she trusts ─────────────────────────────────────────────────────────────────────────
   Topic mk_p_niche with pavane "Ask her why there is nothing on the Wall where THE FITTER should be" when not masked(actor) and (mk_pavane_moved(actor) or mk_drowned_pavane(actor)) and knows(actor, mk_empty_niche) and not knows(actor, mk_pavane_was_bare) once {
     Says "'Because I came down the delta road at twenty-two,' says Madame Pavane. 'The Wall takes a face at sixteen. I was sixteen in another country, where nobody had thought of it.' She turns the empty cup. 'I stood at the Gate of Strangers nine days with my hands in my sleeves. On the ninth the Concord offered me a face, and I took it, and was a Fitter's girl by the spring. I have cut every Office's mask since. I have never been cast. I never asked. Who would I have asked?'".
@@ -239,7 +208,6 @@ Module ombra "The Book of Faces" {
     On success { Assert knows(actor, marrick_was_treasurer). Retract mk_pavane_trust(actor). Assert mk_pavane_cold(actor). Increase heat(actor) by 1. Assert at(actor, pavane_parlour). Retract mk_guiding(pavane). Assert at(pavane, pavane_parlour). }
     Result "You lift it. She does not stop you; she watches you do it, with an expression you will remember: not anger, but the look of a woman who has been right about a person. Under the wool is a girl's face, and the plate, and T, and R. Then she takes you by the elbow, perfectly politely, up the stair and out of her parlour, and the cellar door shuts behind you with a very small sound, and a note will go to the Watch in the morning.".
   }
-
   // The Fit. A sitter whose Office mask is in hand may have it cut to their face; the Fitter's are good fits with no tell.
   Action mk_p_fit(actor: group, mask: face, site: place) "Ask the Fitter to Fit {mask} to your face, twenty-five coin" {
     Speaker pavane.
@@ -255,7 +223,6 @@ Module ombra "The Book of Faces" {
     On success { Retract mk_free_fit(actor). Assert fitted(actor, mask). }
     Result "She does not take a coin. She works with her lip between her teeth and the mask on her knee, and when it goes on and sits like a hand she says, without looking up, 'There. Do not tell anyone I did it for nothing. They will think I have gone soft, and the Guild will want to charge more.'".
   }
-
   // ── Dov Ashe, and the mask that fits nobody ───────────────────────────────────────────────────────────────────────
   // Sixteen, brilliant, ashamed. His journeyman's piece is judged by the Guild on the ninth afternoon: a mask cut from a
   // cast of the Fitter's choosing, which must fit the face it was cut for. She told him to take a face nobody would miss;
@@ -276,7 +243,6 @@ Module ombra "The Book of Faces" {
   Discovery mk_mask_fits_bare "Dov's mask, cut from a drowned stranger who had nobody, falls off every face in Ombra and sits on yours: it fits only someone who has no one to claim them, a Bare.".
   Discovery mk_maule_makes "The Annex's faces are cut by the gross by Maule of the Cockle and Heron in Maskers' Lane; the Offices' faces are the Fitter's, and she does not say how she cuts them.".
   Discovery mk_maule_offer "Maule, the rival maskmaker, would take on Dov Ashe if the Fitter turned him out.".
-
   Relation mk_dov_holds(group). Relation mk_dov_showed(group). Relation mk_dov_trusts(group). Relation mk_dov_proud(group).
   Relation mk_dov_spooked(group). Relation mk_dov_free(group). Relation mk_dov_keeps(group). Relation mk_dov_will_show(group).
   Relation mk_dov_wont(group). Relation mk_dov_journeyman(group). Relation mk_dov_judged(group). Relation mk_dov_dismissed(group).
@@ -284,20 +250,11 @@ Module ombra "The Book of Faces" {
   Relation mk_drowned_burned(group). Relation mk_drowned_buried(group). Relation mk_drowned_pavane(group). Relation mk_peck_claimed(group).
   Relation mk_freed(group). Measure mk_hold(group).
   Initially Assert mk_dov_holds(dov).
-
   Entity mk_face_drowned: face "the Drowned Face, a made face that fits nobody".
   Kind mk_drowned_mask_kind "the mask that fits nobody" is gear worth 0 weighing 1 described "A half-mask of grey-white plaster-board, so lightly made that it gives to the thumb, with the broad, lined, patient face of a man of forty: a nose that was set badly once, a mouth that has just stopped saying something, and eyes shut on a long thought. It is the best mask in Maskers' Lane. It is also the only one that has been refused by every face in the city.".
   Item mk_drowned_mask "the mask that fits nobody" is mk_drowned_mask_kind at offstage.
   Kind mk_fitters_picks_kind "the Fitter's picks" is gear worth 6 weighing 1 granting lockwork described "A ring of seven steel picks no longer than a finger, worn bright at the shank by thirty-nine years of one hand. Each has a bit of different shape, and a hair of plaster in the cleft of it. The Fitter's own, for the cellar lock she cannot lose the key of.".
   Item mk_fitters_picks "the Fitter's picks" is mk_fitters_picks_kind at offstage.
-
-  Rule mk_dov_day when hour(clock) >= 8 and hour(clock) < 20 and not mk_dov_dismissed(party) and not at(dov, fitting_room) { Assert at(dov, fitting_room). }
-  Rule mk_dov_roof when hour(clock) >= 20 and hour(clock) < 24 and not mk_dov_spooked(dov) and not mk_dov_dismissed(party) and not at(dov, maskers_roof) { Assert at(dov, maskers_roof). }
-  Rule mk_dov_bed when (hour(clock) < 8 or ((hour(clock) >= 20) and mk_dov_spooked(dov))) and not at(dov, offstage) { Assert at(dov, offstage). }
-  Rule mk_dov_out when mk_dov_dismissed(party) and not mk_maule_took_dov(party) and hour(clock) >= 8 and not at(dov, maskers_lane) { Assert at(dov, maskers_lane). }
-  Rule mk_dov_at_maule when mk_maule_took_dov(party) and hour(clock) >= 8 and hour(clock) < 20 and not at(dov, mask_shop_floor) { Assert at(dov, mask_shop_floor). }
-  Rule mk_dov_calms when mk_dov_spooked(dov) and hour(clock) >= 8 and hour(clock) < 20 { Retract mk_dov_spooked(dov). }
-
   Topic mk_dov_day with dov "Ask the apprentice about the plaster" when masked(actor) and publicHours() and not mk_dov_dismissed(actor) {
     Says "'Mistress says an apprentice is a pair of hands,' says the boy, in the flat voice of a catechism, 'and hands have nothing to say by day.' His eyes, under the half-mask, go for an instant to the ceiling, and the roof that is over it, and come down again.".
   }
@@ -384,19 +341,6 @@ Module ombra "The Book of Faces" {
   }
   Relation mk_dov_hask_sent(group).
   Query mk_clinging(a: group) means mk_hold(a) >= 3 and not mk_freed(a) and holdsFace(a, mk_face_drowned).
-  // Whoever has said it was to be shown to the Fitter: in the morning the apprentice does it himself, unasked.
-  Rule mk_dov_shows_moved when mk_dov_will_show(party) and not mk_dov_keeps(party) and mk_pavane_moved(party) and hour(clock) >= 8 and hour(clock) < 12 and not mk_drowned_pavane(party) once says "In the fitting-room, at nine, a boy with plaster in his hair puts an oilcloth bundle on the Fitter's table and says something that nobody in the lane can hear. The Fitter listens to the end. She tries the mask on, and it falls off her. She turns it over twice, and looks at him, and then, quite quietly, she says a word, and he drops his broom, and she does not tell him to pick it up." {
-    Assert mk_drowned_pavane(party). Assert mk_dov_journeyman(party). Assert mk_dov_free(party). Retract mk_dov_holds(dov). }
-  Rule mk_dov_shows_cold when mk_dov_will_show(party) and not mk_dov_keeps(party) and not mk_pavane_moved(party) and hour(clock) >= 8 and hour(clock) < 12 and not mk_drowned_pavane(party) once says "In the fitting-room, at nine, a boy with plaster in his hair puts an oilcloth bundle on the Fitter's table and says something in a rush. She hears him out with her knife in her hand. She tries the mask on, and it falls off her; she turns it in the light, and says it is the best mask the Guild has had in ten years and a very bad Fit, and that a bad Fit made on purpose is the difference between a journeyman and a boy. He does not know which of those it is. He will know on the ninth afternoon." {
-    Assert mk_drowned_pavane(party). Assert mk_dov_free(party). Retract mk_dov_holds(dov). }
-  // Left alone: judged on the ninth afternoon.
-  Rule mk_dov_judged_out when day(clock) == 9 and hour(clock) >= 14 and not mk_dov_journeyman(party) and not mk_dov_judged(dov) and not mk_dov_keeps(party) and not mk_drowned_pavane(party) and not mk_dov_dismissed(party) once says "The Guild of Maskers has sat on the ninth afternoon, and the Fitter's apprentice's piece was not before it. He has been told by the Fitter, in her kindest voice, that a boy who cannot make a mask fit is not a journeyman at Candlemas, and that she is sorry." {
-    Assert mk_dov_judged(dov). Assert mk_dov_dismissed(party). }
-  Rule mk_dov_judged_vouched when day(clock) == 9 and hour(clock) >= 14 and mk_drowned_pavane(party) and not mk_dov_journeyman(party) and not mk_dov_judged(dov) once says "The Guild of Maskers has sat on the ninth afternoon. The Fitter put a mask that fits nobody on the table before it, with a boy of sixteen standing behind her chair, and said that it was a bad Fit made on purpose, and the best mask in the Lane in ten years, and that she would be obliged if the Guild would not make her say it twice. The Guild did not." {
-    Assert mk_dov_judged(dov). Assert mk_dov_journeyman(party). }
-  Rule mk_dov_judged_in when day(clock) == 9 and hour(clock) >= 14 and mk_dov_keeps(party) and not mk_dov_journeyman(party) and not mk_dov_judged(dov) once says "The Guild of Maskers has sat on the ninth afternoon. A boy of sixteen has put before it a mask that fits nobody, and said, steadily, what it is. The Fitter was seen to look at her hands. What the Guild decided is not known, but the Fitter has sent for the stationer, and a card in the Guild's best hand is to be made." {
-    Assert mk_dov_judged(dov). Assert mk_dov_journeyman(party). }
-
   // ── Giving the mask a place ───────────────────────────────────────────────────────────────────────────────────────
   Action mk_give_pavane(actor: group, site: place) "Put the mask that fits nobody in Madame Pavane's hands" {
     Speaker pavane.
@@ -416,7 +360,6 @@ Module ombra "The Book of Faces" {
     On success { Spend mk_drowned_mask from actor. Retract holdsFace(actor, mk_face_drowned). Retract wears(actor, mk_face_drowned). Assert mk_drowned_buried(actor). Assert mk_dov_free(actor). }
     Result "You wade out to the end of the quay-stones where the Cuff runs brown and quick, and you hold it under, and it takes a moment, because the plaster-board is lighter than water and does not want to go. Then it goes, face up, with its eyes shut, the way a man goes who has stopped arguing, and the current takes it down toward the low islands, past the places where six hundred others went. The water closes on it with a very small sound. There is nobody else on the quay.".
   }
-
   // ── Wearing it ────────────────────────────────────────────────────────────────────────────────────────────────────
   // A face the Bare may wear, and the dead man's own: those who lost kin in the Sluice speak to it as to their dead.
   // Each such talk is power and it is a cost: the third will not come off, until a hand that made it takes it off.
@@ -435,27 +378,11 @@ Module ombra "The Book of Faces" {
     On discuss { Increase mk_hold(actor) by 1. Increase goodwill(mk_face_drowned) by 1. Increase quantity(actor, gold) by 4. Assert knows(actor, mk_pallet_son). }
   }
   Discovery mk_pallet_son "Goody Pallet, a Rain-Wife, mistook the Drowned Face for her son, lost in the Sluice year; she paid the burial club's four coin into the company's hand for the ferry.".
-  Rule mk_hold_warns when mk_hold(party) == 2 and wears(party, mk_face_drowned) and not mk_clinging(party) once says "You have begun to lose the edges of what you meant to say. When the Rain-Wife spoke, you answered in a voice you did not choose; when you try to remember the Hospice, you find the face has put it away. The mask sits very comfortably now." { }
-  Rule mk_hold_clings when mk_clinging(party) and (not masked(party) or not wears(party, mk_face_drowned)) { Assert masked(party). Assert wears(party, mk_face_drowned). }
-  Rule mk_hold_says when mk_clinging(party) and wears(party, mk_face_drowned) once says "It does not come off. You take hold of the edge and it is not glued, or tied; it is simply a part of the face, and the face has forgotten it is a mask. By night, when everyone takes theirs off, it will be the only one in Ombra that does not. Someone who made it could take it off you." { }
   Topic mk_p_cut_off with pavane "Ask the Fitter to take the Drowned Face off you" when mk_clinging(actor) and not named(pavane) once {
     Says "She looks at it for a long moment and then, to your surprise, laughs, a short dry bark. 'I told him it was a bad pour.' She takes a little saw and a spoon from the rack. 'Not the Fitter's; this was never mine. Hold your head.' She works for a quarter of an hour, saying very little, and when it comes away there is a line across your brow as thin as a hair. 'He will want it back,' she says. 'Do not give it. He will want it burned, or hidden. Neither is the right thing.'".
     On discuss { Assert mk_freed(actor). Set mk_hold(actor) to 0. Retract masked(actor). Retract wears(actor, mk_face_drowned). }
   }
-
-  // ── Maule, the Cockle and Heron ────────────────────────────────────────────────────────────────────────────────────
-  // The rival: cuts eight thousand faces a year by the gross, loose on a tape, for any head, and holds that a mask which
-  // fits one head is a mask that fits the wrong one when the head dies. He thinks the Wall a cellar, and the Fit a snobbery.
-  Person mk_maule "Jasper Maule" at mask_shop_floor {
-    Role "the master of the Cockle and Heron mask-shop". Ancestry dwarf. Pronouns he. Manner jovial.
-    Known as "a heavy-handed man in a Maker's half-mask up to the wrist in size" when publicHours() and not knows(party, mk_maule_name).
-    Known as "a heavy-handed man in a leather apron with glue on his beard" when privateHours() and not knows(party, mk_maule_name).
-    Greets "A broad man with a broad beard, up to the wrist in size, looks round without taking his hands out of it. 'Don't stand in the draught,' he says. 'It'll curl the cockles. Look about; I've two thousand on the beams, and every one will fit you, that is the point. Don't tell the Fitter. She believes a mask should be made for a face. I believe a face should be made for a mask. It's a difference of philosophy and about nine coin.'".
-    Greets again "'Still not buying,' says Maule, comfortably, to his glue.".
-  }
   Discovery mk_maule_name "The master of the Cockle and Heron is Jasper Maule, a dwarf from the Weights Row side who thinks the Wall of Faces a cellar and the Fit a snobbery.".
-  Rule mk_maule_shop when hour(clock) >= 8 and hour(clock) < 20 and not at(mk_maule, mask_shop_floor) { Assert at(mk_maule, mask_shop_floor). }
-  Rule mk_maule_home when (hour(clock) >= 20 or hour(clock) < 8) and not at(mk_maule, offstage) { Assert at(mk_maule, offstage). }
   Topic mk_maule_cold with mk_maule "Say good day to the master of the shop" when not masked(actor) and publicHours() {
     Says "'We don't sell to the Bare,' says Maule, quite without malice, to his work. 'It's not me, it's the pegs. The Annex has the pegs; I make the faces for the pegs. Moll will let one out to you for three coin. It's a system.' He looks at you at last, briefly, and kindly, in the way a man looks at a dog that has not been told the rules. 'It's a good system. Everybody is somebody else, and nobody gets hurt.'".
   }
@@ -475,8 +402,6 @@ Module ombra "The Book of Faces" {
     Says "He puts down the paste-brush. 'Turned out.' He looks at nothing for a time. 'For a key. Or for a mask. Whichever it was, she's wrong, and she knows she's wrong, and she'll never say.' He wipes his hands, slowly. 'Send him round at the Third Bell. I shall pretend I have been wanting an apprentice for years, and the Guild will pretend to believe it, and we shall all be very well bred.'".
     On discuss { Assert mk_maule_took_dov(actor). }
   }
-  // The Fitter's ledger is not private: a sitter's cast is a squeeze a coin, to anyone in the Lane who asks.
-  Rule mk_maule_buys when castTaken(party) and day(clock) >= 3 and hour(clock) >= 9 and not mk_pavane_trust(party) and not mk_maule_has(party) once says "In the Lane, at the Cockle and Heron, a master with glue to his elbows has a new plaster squeeze on his bench with a ticket under it. It has your nose." { Assert mk_maule_has(party). }
   Topic mk_maule_squeeze with mk_maule "Say good day to the master of the shop, whose bench you have seen" when masked(actor) and publicHours() and mk_maule_has(actor) and not knows(actor, mk_maule_squeeze_known) once {
     Says "'The nose,' says Maule, looking at the mask and through it with enormous benevolence. 'The Fitter sells her sitters at a coin the squeeze to anyone who asks, and I am anyone. Don't look at me so. It is perfectly legal, and it isn't nice.' He turns a cast of your face on the bench. 'I could cut you a Fit of an Office from this, for twelve coin. Rough. A bad Fit has a tell, and a good Fitter can spot it from across a room. But it would go on. That is what a bad Fit is for.'".
     On discuss { Assert knows(actor, mk_maule_squeeze_known). }
@@ -489,21 +414,6 @@ Module ombra "The Book of Faces" {
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(mk_maule, gold) by 12. Assert fitted(actor, mask). Assert mk_crude_fit(actor, mask). }
     Result "He cuts it on the bench with a gouge, in a quarter of the time it would take the Fitter, humming, and sands the eyeholes with his thumb. It goes on and it holds, and it sits like a hand in a mitten: near enough to be a hand, and not near enough to be yours. 'It will not fool a Fitter,' says Maule, with perfect good humour. 'It will fool everyone else. Which is, as a rule, all of them.'".
   }
-
-  // The Annex clerk knows only whose faces are on his pegs.
-  Topic mk_moll_faces with moll "Ask Moll who makes the faces on the pegs" when true once {
-    Says "'Maule.' He says it to the pegs. 'The Cockle and Heron, in the Lane, by the gross; every face on these pegs, and none of them, if you notice, quite straight. He says a mask should fit the many.' He pauses on the word, as on a stair. 'The Offices are not his. The Offices are the Fitter's, and the Fitter does not say where she gets her faces from. It is not rudeness. It is only a very old silence.'".
-    On discuss { Assert knows(actor, mk_maule_makes). }
-  }
-
-  // ── Consequences ──────────────────────────────────────────────────────────────────────────────────────────────────
-  // A cast left in the Fitter's hands is a face the Watch may ask for. When heat has begun, she gives them hers.
-  Rule mk_watch_asks when castTaken(party) and heat(party) >= 2 and day(clock) >= 3 and hour(clock) >= 9 and not mk_pavane_trust(party) once says "Sergeant Vail's Watch has been to the Fitter, politely, and asked for the faces of the Bare it has begun to count. She is a woman who keeps to the law of the Lane. The squeeze of your face is in a Watch satchel now, and every Gull in the city has it described to them." { Increase heat(party) by 1. }
-  // A Naming is a door shut: the Fitter does not cast, fit or guide a company that has cried her name; the boy goes quiet.
-  Rule mk_pavane_named_says when named(pavane) once says "By dusk the Fitter's name is in every Sleeve, the one from the far side of the delta road. The shutters of the fitting-room are up and the lamp on the sill is out, and in the lane they say she has not been seen. A man in a tallow-coloured coat has been knocking at her door asking, in a foreign voice, about something that is thirty-nine years old." {
-    Assert mk_pavane_cold(party). Retract mk_pavane_trust(party). }
-  Rule mk_dov_named_says when named(dov) once says "By dusk the Fitter's apprentice is Dov Ashe in every Sleeve, and it is his mother's debt to the Rain-Wives' club they cry with it. He has not come out of the cellar." { Assert mk_dov_dismissed(party). }
-
   // ── What the lane's people become ─────────────────────────────────────────────────────────────────────────────────
   Milestone mk_m_sat "sat in the Fitter's chair to be cast" worth 25 when castTaken(party).
   Milestone mk_m_wall "read the Menders' shelf on the Wall of Faces" worth 50 when knows(party, lie_wall).
@@ -513,20 +423,4 @@ Module ombra "The Book of Faces" {
   Milestone mk_m_dov "sat with Dov Ashe and the mask that fits nobody" worth 25 when mk_dov_trusts(party).
   Milestone mk_m_mask "found the mask that fits nobody its end" worth 50 when mk_drowned_pavane(party) or mk_peck_claimed(party) or mk_drowned_buried(party) or mk_drowned_burned(party) or mk_dov_keeps(party).
   Milestone mk_m_journeyman "saw Dov Ashe made a journeyman" worth 50 when mk_dov_journeyman(party).
-
-  // ── The news ──────────────────────────────────────────────────────────────────────────────────────────────────────
-  Rule mk_fate_pavane_cast when newsHour() and mk_cast_pavane(party) and not named(pavane) once says "Of Madame Pavane: the empty niche on the Wall now has a face in it, hers, a little crooked about the left eyebrow, and the plate under it says THE FITTER in a new hand. She has begun a mask that is for a particular person, and will not say whose. The Lane says it has more nose than it has had in forty years." { }
-  Rule mk_fate_pavane_moved when newsHour() and mk_pavane_moved(party) and not mk_cast_pavane(party) and not named(pavane) once says "Of Madame Pavane: she has finished the mask for nobody and hung it on the wall of the fitting-room, where customers must look at it. It has not been mentioned, in the Lane; it has been looked at, a great deal, and by a good many Guild masters going slowly past in the rain." { }
-  Rule mk_fate_pavane_cold when newsHour() and mk_pavane_cold(party) and not named(pavane) and not th_pavane_hurt(party) once says "Of Madame Pavane: she cuts the Offices still, for those the Drawing names, and keeps the Wall, and says nothing, politely, to the Watch. Some of the veils she has cast upon the Wall do not come off." { }
-  Rule mk_fate_pavane_named when newsHour() and named(pavane) once says "Of Madame Pavane: the Fitter's house is shut, and the shutters are painted over with the word BARE in a hand that is not the Guild's. The Wall is said to be in the cellar still, and nobody has the key. She went down the delta road at dawn with a bag, the way she came." { }
-  Rule mk_fate_pavane_plain when newsHour() and not named(pavane) and not th_found(party) and not th_pavane_hurt(party) and not mk_pavane_cold(party) and not mk_pavane_moved(party) and not mk_cast_pavane(party) once says "Of Madame Pavane: she is cutting the Offices for the Drawing at the usual price, to the faces she has always cut them for, which are, she remarks to the plaster, not at all ordinary." { }
-  Rule mk_fate_dov_journeyman when newsHour() and mk_dov_journeyman(party) once says "Of Dov Ashe: the Guild has made him journeyman, over a bench by the window of the fitting-room, with a mask on the wall above him that nobody has ever tried to wear since. His mother has been seen in the lane in a new shawl." { }
-  Rule mk_fate_dov_hask when newsHour() and mk_maule_took_dov(party) and not mk_dov_journeyman(party) once says "Of Dov Ashe: he has a stool by the window of the Cockle and Heron and a gouge of his own, and has cut his first mask for the gross. It fits, they say, nearly everybody, and he is quietly appalled, and perfectly happy." { }
-  Rule mk_fate_dov_out when newsHour() and mk_dov_dismissed(party) and not mk_maule_took_dov(party) and not th_dov_failed(party) once says "Of Dov Ashe: he is on the Drip ferry with a pillowcase, and the ferrywoman has said she will not charge a boy who is carrying his whole life as if it were glass." { }
-  Rule mk_fate_mask_burned when newsHour() and mk_drowned_burned(party) once says "Of the drowned man of the Sluice year: nothing, which is what he had; the stove-ash in the mask-shop was swept out by a boy who went up on the roof afterwards. He is on a plate on the Wall with a question mark, and a boy who knows his face, and nobody else." { }
-  Rule mk_fate_mask_buried when newsHour() and mk_drowned_buried(party) once says "Of the drowned man of the Sluice year: he has gone back to the Cuff, face up, and is somewhere off the low islands with the six hundred. A Gull on the Row quay says a man's face was seen in the water at dawn, and was not claimed, and was not afraid." { }
-  Rule mk_fate_mask_peck when newsHour() and mk_peck_claimed(party) once says "Of the drowned man of the Sluice year: he has a nail in the Hospice dormitory wall above the bed of a lodger called Absalom, and a name, which is Absalom's to give him, and which he has not given. They have agreed, between them, that it is rude to ask." { }
-  Rule mk_fate_mask_pavane when newsHour() and mk_drowned_pavane(party) and not mk_drowned_buried(party) once says "Of the drowned man of the Sluice year: he hangs beside the Fitter's unfinished mask in her parlour, and has a visitor most evenings, who sits by the stove and does not say whose face she is looking at." { }
-  Rule mk_fate_clinging when newsHour() and mk_clinging(party) once says "Of the Drowned Face: it did not come off by the Ninth night, and in Ombra, where everyone is somebody else, nobody has remarked on it. By the morning of the tenth the Lane will have a name for the stranger who wears the unfitted mask, and it will not be kind, and it will not be wrong." { }
-  Rule mk_fate_wall when newsHour() and knows(party, lie_wall) and not named(pavane) once says "Of the Wall of Faces: it stands where it stood, forty thousand faces on their shelves with their eyes shut, and nobody in Ombra has yet seen all of it at once. The shelf of Menders has been dusted. It is the only one that has." { }
 }
