@@ -170,8 +170,12 @@ class Answered {
     return page.evaluate(() => (window as unknown as { __sent: string[] }).__sent.length);
   }
   static receipts(page: Page): Promise<number> {
-    return page.evaluate(async () => ((await (window as unknown as { kyrieMono: { receipts(): Promise<unknown[]> } })
-      .kyrieMono.receipts()) ?? []).length);
+    return Answered.committed(page).then(r => r.length);
+  }
+  // Each receipt's act, by its declaration (Receipt.act, OR-7968): what was committed, not the command's spelling.
+  static committed(page: Page): Promise<string[]> {
+    return page.evaluate(async () => ((await (window as unknown as { kyrieMono: { receipts(): Promise<{ id: string;
+      act?: { declaration: string } }[]> } }).kyrieMono.receipts()) ?? []).map(r => r.act?.declaration ?? r.id));
   }
   static idle(page: Page) {
     return page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): { pending: boolean } } })
@@ -217,7 +221,7 @@ class Answered {
   }
   // A gesture's measure: the row drawn taken after it, the receipts it made, and the commands sent.
   static async gesture(page: Page, go: () => Promise<void>) {
-    const [receipts, sent] = [await Answered.receipts(page), await Answered.sent(page)];
+    const [receipts, sent] = [await Answered.committed(page), await Answered.sent(page)];
     await Answered.reset(page);
     // Settled: from the press until the page is idle again, the answer drawn (measured from here, so a little over;
     // logged as a baseline for beta's 300 ms budget, not asserted: mission-22/beta/sprint-0-baseline.md).
@@ -229,7 +233,8 @@ class Answered {
     const first = [a.taken[0]?.ms, a.turned[0]].filter((t): t is number => t !== undefined);
     return { ms: first.length ? Math.min(...first) : undefined, taken: a.taken[0]?.ms,
       sentAt: a.sentAt[0], settled,
-      receipts: await Answered.receipts(page) - receipts,
+      receipts: (await Answered.committed(page)).length - receipts.length,
+      acts: (await Answered.committed(page)).slice(receipts.length),
       sent: await Answered.sent(page) - sent };
   }
 }
@@ -334,7 +339,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       // The feel read over the first way and all ten after it, never fewer (OR-5261: two, its p95 a first way's).
       expect(felt.acts).toBe(Answered.ways.n + 1);
       // One gesture, one command: the second press and the key while it was answered made none.
-      expect([act.receipts, talk.receipts, reply.receipts]).toEqual([1, 1, 1]);
+      // A talk led for a word in it opens with that word said at the same press (OR-2324): the talk's act and the
+      // word's, two receipts of one command (OR-8104); a talk led for nothing, its own alone.
+      expect([act.receipts, reply.receipts]).toEqual([1, 1]);
+      expect(talk.acts[0]).toBe('talk_to');
+      expect(talk.acts.slice(1).every(a => a !== 'talk_to') && talk.acts.length <= 2).toBe(true);
       expect([act.sent, talk.sent, reply.sent]).toEqual([1, 1, 1]);
       // The journey pressed, pressed again and keyed while answered, commits once: one journey, its legs receipts.
       expect(journey.sent).toBe(1);
