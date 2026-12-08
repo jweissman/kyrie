@@ -1,0 +1,98 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+// ── Mrs Pyecroft ───────────────────────────────────────────────────────────────────────────────────────────────────────
+// Dorothea Pyecroft, sixty-one, a vicar's widow from a market town, the Lady's companion twenty-two years and unpaid
+// eleven of them. She is of our size, and has been looked down on all her life by something larger; she looks down
+// on rats. She has sold the house for stone, on commission, to provide for herself, and wants it to be rats.
+PERSON pye: Mrs Pyecroft, at hatbox
+Role "the Lady's companion". Ancestry human. Peaceable. Pronouns she. Manner acerbic. Likeness "official".
+Buys tail_kind for 3 coin.
+Objects "Mrs Pyecroft looks at {?i} in your hands, and then at you, and her face closes like a purse.".
+*A small upright woman in black, with a pen behind her ear and a face that has been patient for a long time on purpose, looks at you as she would look at a bill.*
+MRS (CONT'D). Yes?
+AGAIN:
+*Mrs Pyecroft looks at you as she would look at a bill she has already paid once.*
+---
+SCENE pye-lady with pye
+> [id pye_lady] [once] Ask Mrs Pyecroft about Miss Whitbread
+MRS PYECROFT (without warmth or irony, as a fact). She is the most accomplished woman in Imbar. Her charts are in every harbour-master's office from here to the ice. Admirals write to her. Wrote.
+*She straightens a cuff.*
+MRS. She cannot see to read now, so I read. She cannot see to write, so I write. She cannot see the stair, so I tell her where it is.
+*A pause.*
+MRS. She has come home to draw this house before she dies, and she cannot see it, and she will not be told she cannot.
+*Another pause, shorter.*
+MRS. She hears things in the walls.
+> [id pye_self] [once] Ask Mrs Pyecroft about herself
+*Mrs Pyecroft looks at you as if nobody had asked her that in some time, which is the case.*
+MRS. A vicar's widow. Market Lambury. Twenty-two years ago Miss Whitbread advertised for a companion of the small size, steady, able to write a fair hand and climb a ladder.
+*Her mouth twitches.*
+MRS. I could do all three. I have lived in her pocket since. I have seen every coast in Imbar from her shoulder, and slept in a hatbox on a dressing table in nine countries.
+*She stops.*
+MRS (she says) (in a voice that has said it often, to itself). It is a great privilege.
+(learn pye_life)
+---
+SITUATION court-shut at small_house_hall
+[if soldOut] [if you know court_told] [as sign] *The front door of the Small House is barred from inside, and someone has hung a sheet over the parlour window, and written on it, in charcoal, for you: RATCATCHER.*
+---
+SCENE pye-ledger-put with pye
+> [id pye_ledger_put] [once] [if you know pye_ledger] [when not pyeConfronted(pye) and not pyeTurned(pye) and not pyeGone(pye)] Tell Mrs Pyecroft you have read her ledger
+*Mrs Pyecroft goes white, and then two spots of red come up on her cheekbones, exactly round.*
+MRS. You have been in my box. Among my things.
+*She folds her hands, which are shaking, and holds them still.*
+MRS. Very well. Four hundred and forty crowns. Eleven years. When she dies there will be a cousin who has never met her, and a lawyer, and I shall be put out on the doorstep of a house in a country where I know nobody, at sixty-one, with my clothes in a bandbox.
+*She lifts her chin.*
+MRS. The Concern will pay me forty crowns a year for the rest of my life. That is what I have arranged. I would do it again.
+*And then, much lower:*
+MRS. She has never asked me one thing about myself. Not one. In twenty-two years.
+(Assert pyeConfronted(pye).) (learn pye_reasons)
+---
+SITUATION threaten-pye with pye
+> [id threaten_pye] [when pyeConfronted(pye) and not pyeTurned(pye) and not pyeCowed(pye) and not threatenedPye(party)] Tell Mrs Pyecroft you will take her ledger to Mr Salcombe unless she gives up the sale and the sulphur
+*She looks at you a long moment with real hatred, and you see her count it up: the ledger, Salcombe, the county, gaol.*
+MRS (she says). Very well. No sulphur. I shall write to the Concern.
+*She turns her back.*
+MRS. And when she dies I shall have nothing, and that will be your doing, and I hope you sleep.
+(check intimidation fair) (Assert pyeCowed(pye).) (Assert trapGivenUp(pye).)
+OTHERWISE:
+MRS PYECROFT. Take it to him. She signed it. It is her hand. You will find Mr Salcombe knows the difference between a scandal and a crime.
+*She does not believe it, quite; but neither, quite, do you.*
+(Assert threatenedPye(party).)
+> [id pay_pye_sovereign] [when pyeConfronted(pye) and carries(actor, sovereign) and not pyeTurned(pye)] Give Mrs Pyecroft the Whitbread sovereign, for her wages
+*Mrs Pyecroft looks at the gold in your arms, a foot across, and knows it at once: the green purse, the bedside table. Her mouth opens.*
+MRS. You stole it.
+*And then, as you put it down in front of her:*
+MRS. For me.
+*She sits down on her narrow bed. She puts both hands on the coin, flat, as if to warm them.*
+MRS (she says). Thirty crowns. It is not four hundred and forty.
+*A long breath.*
+MRS. It is the first thing anyone has given me in twenty-two years without my writing it down first.
+*She looks up.*
+MRS (she says). No sulphur. I'll write to the Concern tonight. I had not liked it. I want you to know that. I had not liked it at all.
+(Spend sovereign from actor.) (Assert pyeTurned(pye).) (Assert trapGivenUp(pye).)
+---
+SCENE pye-understand with pye
+> [id pye_understand] [once] [if you know pye_reasons] [when pyeConfronted(pye) and not pyeTurned(pye) and not pyeCowed(pye)] "Tell Mrs Pyecroft that you would ask her, if no one else will: what does she want?"
+*Mrs Pyecroft stares at you. Then she laughs, short and hard, and then she is not laughing.*
+MRS. A cottage. With a door my size. A garden I can see the end of. Somebody to say good morning to who is not up in the air.
+*She wipes her eyes with the back of her wrist, fiercely, as if they had done it on purpose.*
+MRS. And for her to know I was there. Twenty-two years. I'd like her to know I was there.
+*She sits very straight.*
+MRS. If she knew. If she provided. I should not need the Concern.
+*She looks at you.*
+MRS. But she does not know anything, does she. She can't see.
+(learn pye_wants)
+> [id pye_promise_made] [once] [if you know pye_wants] [when not pyeTurned(pye) and not promiseMade(pye_promise)] Promise Mrs Pyecroft that the Lady will provide for her, if she gives up the sulphur and the sale
+*Mrs Pyecroft looks at you for a long time.*
+MRS. You think you can make her see. Where I have been reading to her for eleven years.
+*She considers.*
+MRS. Very well. I will wait. No sulphur, while I wait.
+*She picks up her pen.*
+MRS. But the Concern has my letter, and the paper is signed. If she dies not knowing, it goes ahead whether I like it or not.
+(Assert promiseMade(pye_promise).) (Assert pyeWaits(pye).)
+---
+SCENE lady-pye with lady
+> [id lady_pye] [once] [if you know pye_life] [when ladyKnows(lady) and not pyeProvided(pye) and not saleRevoked(lady)] Tell the Lady that Mrs Pyecroft has served her twenty-two years, unpaid for eleven
+*'Eleven,' says the Lady. 'Unpaid.' She turns her head, slowly, to where Mrs Pyecroft stands on the inkwell's rim. 'Dorothea. Is that so?' 'Yes, Miss Whitbread.' A long silence. 'Where were you born, Dorothea?' Mrs Pyecroft's mouth opens, and stays open. 'Market Lambury,' she says at last, in a voice nobody has heard her use. 'There is a green, and a pond. My father kept bees.' 'Bees,' says the Lady. 'Then you shall have bees.' And she writes it there and then on the corner of her chart, large: TO D. PYECROFT, FOUR HUNDRED AND FORTY CROWNS AND A COTTAGE WITH BEES.*
+(Assert pyeProvided(pye).) (Assert pyeTurned(pye).)

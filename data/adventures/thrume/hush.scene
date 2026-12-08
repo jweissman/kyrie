@@ -1,0 +1,105 @@
+---
+id: thrume
+title: Thrume
+description: Hush: the city of the Quiet Court, grown in the hollow of the titan's skull, where nobody speaks aloud.
+---
+SITUATION hgate-scene at hush_gate
+*A city of grey stone grown rather than built, like coral, under a roof of bone so high it might be sky. Grey light comes from nowhere. There is no sound at all. People move in the streets, tall and soft-faced, and talk to each other with their long hands.*
+---
+SITUATION street-scene at hand_street
+*The Street of Hands. The Court's people pass you without looking, their fingers moving. Here and there a human thrall walks behind one of them, eyes still and smiling, carrying something.*
+---
+SITUATION tmarket-scene at thrall_market
+*A square of niches cut in the grey stone, like a dovecote for people. In each niche someone sleeps, propped up, with a crust of red salt on their lips. Their eyes are moving. Some of the Court stand before the niches with their faces very close to the sleepers' faces, not touching, and the sleepers' faces go slack, and the Court's faces grow pink.*
+---
+SITUATION lull-scene at lull_hall
+*A soft room, warm, hung with grey stuffs that drink the light. It smells of milk and sleep. The people of House Lull lie on low couches like cats.*
+---
+SITUATION pallor-scene at pallor_hall
+*A hard bright room. Spears of grey crystal racked on the walls. On a table, a sleeper is laid out, and he is having a nightmare, and three of House Pallor are standing over him, very close.*
+---
+SITUATION glibrary-scene at library_hall
+*Shelves of grey scrolls, and the readers read them with their fingertips, eyes shut.*
+---
+SITUATION choir-scene at choir
+[id choir_scene] [when exhaling(fells)] *The Choir: a round amphitheatre, full. The whole Court sits in rows with their faces turned up to the bone roof, and the roof is humming. Above them, through the bone, you can feel something enormous dreaming, and the Court is drinking it.*
+[id choir_empty] [when not exhaling(fells)] *The amphitheatre stands empty and humming faintly, like a bell after it is struck.*
+---
+SITUATION spirefoot-scene at spire_foot
+*The foot of a spire of grey crystal. Steps go up round the inside of it.*
+---
+SITUATION spiretop-scene at spire_top
+*A small round room at the top of the spire, open to the bone roof. On a pedestal of grey crystal rests something like a great closed eyelid of red stone, as big as a shield, and it is warm.*
+---
+SITUATION throat-scene at throat_head
+*At the edge of the city, where the grey coral stops, a great shaft goes down: smooth, ribbed, red at the bottom. The long throat. Warm air comes up it, and the slow sound of a heart.*
+---
+PERSON weigher: the Weigher, at thrall_market
+Role "master of the Thrall-Market". Species court_kin. Level 8. Peaceable.
+---
+PERSON col: Col Dunmore, at thrall_market
+Role "a boy asleep in a niche, with salt on his lips". Ancestry human. Calling commoner. Peaceable.
+---
+THING col_niche: Col's niche, at thrall_market
+HELD. In a low niche at the end of a row, a boy of sixteen sleeps with his head against the stone and salt on his lips. He is very thin.
+BROKEN. Col's niche is broken open, and empty.
+Change smash_niche "Break Col's niche open" from held to broken needing brawn.
+---
+SCENE weigher-col with weigher
+> [id weigher_col] [once] [if col_niche is held] [when not freed(col)] Ask the Weigher the price of the boy in the end niche
+*The Weigher's long fingers move, and a thrall standing beside it speaks for it in a pleasant, empty voice. 'That one dreams of his father. Very rich. Ten coin.' The fingers move again. 'There are four hundred and twelve in the market. Do you want them all?'*
+---
+EVENT col_snatched when state(col_niche, broken) and not freed(col)
+*Col falls out of the broken niche into your arms, awake and screaming. Every face in the market turns. Across the square the door of House Pallor opens.*
+(Assert freed(col).) (col to chandlery_shop) (Assert roused(hushc).)
+---
+SITUATION col-home at chandlery_shop
+[when freed(col)] *Col Dunmore sits by the stove wrapped in a blanket, and his mother has not let go of his hand.*
+---
+SCENE col-thanks with col
+> [id col_thanks] [once] [if col is at chandlery_shop] [when freed(col)] Ask Col Dunmore what he saw below
+*Col looks at the stove. 'There's a palace,' he says. 'Up in the sky, inside the mountain. In the dream. They take you there and you walk about and it's beautiful. And she's there, the Abbess, at the top of a tower, at the end of a bridge. And under the bridge there's nothing.' He holds his mother's hand harder. 'Not nothing. Something that's hungry.'*
+(learn mouth_rumoured)
+---
+// The Houses.
+PERSON lady_lull: the Lady of Lull, at lull_hall
+Role "head of House Lull". Species court_kin. Level 10. Peaceable.
+---
+SCENE lull-bargain with lady_lull
+> [id lull_bargain] [unless lullPact] Ask the Lady of Lull what House Lull wants
+*A thrall at the couch's foot speaks for her. 'Sleep,' says the empty voice. 'Long, soft, sweet, for ever. The Abbess and House Pallor want him stirred, nearly woken, so the dreams are strong. Strong dreams are bitter. And if he wakes, there are no dreams at all.' The Lady's fingers move, slow. 'You want the Abbess's Eye. The Abbess sits with the Choir when he breathes out; her spire is empty then. Go with my sign and her guard will not see you, and leave by the servants' bone stair at the spire's foot; it goes down to the throat. Promise me he will sleep.'*
+(lullPact) (Assert tolerates(spire_guard, actor).) (learn choir_time) (learn bone_stair_known)
+---
+PERSON pallor_guards: House Pallor, at pallor_hall
+Role "the soldiers of House Pallor". Species court_kin. Level 9. Numbers 3. Temperament obedient.
+Uses go, assail. Plans 8 steps.
+---
+EVENT pallor_sees when at(party, pallor_hall) and not roused(hushc)
+*Three soft faces turn from the nightmare on the table toward you, all at once, like flowers to the sun.*
+(Assert roused(hushc).)
+---
+// The Abbess and her Eye.
+PERSON abbess: the Abbess of Hush, at spire_top
+Role "the Abbess of Hush". Species court_kin. Level 14. Peaceable.
+Objects "The Abbess's long hands go still. Every thrall in Hush turns, at once, toward you. Then the soft grey people come.".
+---
+EVENT abbess_to_choir when exhaling(fells) and at(abbess, spire_top)
+(abbess to choir)
+---
+EVENT abbess_to_spire when not exhaling(fells) and at(abbess, choir)
+(abbess to spire_top)
+---
+EVENT abbess_angered when hostile(abbess, party) and not roused(hushc)
+(Assert roused(hushc).)
+---
+EVENT eye_missed when at(abbess, spire_top) and not inside(the_eye, pedestal) and not roused(hushc) and not sungClean(fells)
+*Far off, at the top of the spire, something without a mouth screams, and every thrall in Hush screams with it, all at once, and then is silent. In the silence, doors open.*
+(Assert roused(hushc).)
+---
+PERSON spire_guard: the spire's guard, at spire_foot
+Role "a tall one of the Court with a spear of grey crystal". Species court_kin. Level 9. Temperament obedient.
+Guards spire_stair.
+State watching blocking "A tall one of the Court stands at the foot of the spire stair with a spear of grey crystal, and its soft face follows you.".
+---
+THING pedestal: the grey pedestal, at spire_top
+Holds.

@@ -1,0 +1,63 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+EVENT fate_kit when accounting() and kitNanMet(kit) and not fateTold(f_kit)
+*Kit Lacey and Nan Collier are married in the parlour of the Small House in the spring, under the WELCOME, with the colliers on the stair and Dame Honor at the head of the table, wearing, people notice, a new chain: buttons, and in the middle of it a piece of coal.*
+(Assert fateTold(f_kit).)
+---
+EVENT fate_sorrel when accounting() and sorrelStays(sorrel) and not fateTold(f_sorrel)
+*Sorrel Haddow sat at the chart table every day of the last week with her broom, and wrote down what the Lady said, a yard high; the Readers have bound it, and it is the first book in Hollins written by anyone who lived in its walls.*
+(Assert fateTold(f_sorrel).)
+---
+EVENT fate_regiment_rest when accounting() and standDown(regiment) and not fateTold(f_regiment)
+*The Tin Regiment sits in its Fort with its keys still, and the nursery children of the Wainscot play round them and climb on them, and sometimes, on a warm day, one of them is heard to tick.*
+(Assert fateTold(f_regiment).)
+---
+EVENT fate_regiment_stopped when accounting() and regimentStopped(regiment) and not standDown(regiment) and not fateTold(f_regiment)
+*The Tin Regiment stands in its Fort where it stopped, every soldier at his post, the Captain's sword pointing at the door. Nobody winds them. Fennick sits in the ark.*
+(Assert fateTold(f_regiment).)
+---
+EVENT fate_regiment_pye when accounting() and pyeStabbed(pye) and not fateTold(f_regiment)
+*Mrs Pyecroft was buried in Bootscrape churchyard, which was the first time most of Bootscrape had seen her face close. The tin soldiers stand in their Fort with their bayonets dark, and the Captain has not spoken since.*
+(Assert fateTold(f_regiment).)
+---
+EVENT fate_pye_provided when accounting() and pyeTurned(pye) and not pyeStabbed(pye) and not fateTold(f_pye)
+*Mrs Pyecroft goes home to Market Lambury, to a cottage with a green door her own size and bees at the bottom of the garden, and writes to Dame Honor every month, in a fair hand, about the bees.*
+(Assert fateTold(f_pye).)
+---
+EVENT fate_pye_cowed when accounting() and pyeCowed(pye) and not pyeTurned(pye) and not fateTold(f_pye)
+*Mrs Pyecroft goes down the ladder the morning after with her clothes in a bandbox, and takes the carrier to Wendle, and does not look back at the house, and nobody in Bootscrape knows what becomes of her.*
+(Assert fateTold(f_pye).)
+---
+EVENT fate_jarl when accounting() and haspStands(hasp) and watDead(wat) and not fateTold(f_jarl)
+*In the back of the Pantry, where the trap was, the Jarmen have cut a little room into the side of a honey-crock, and put a whistle made from a pin in it, and nobody goes in there but Hasp.*
+(Assert fateTold(f_jarl).)
+---
+EVENT fate_under when accounting() and underfolkEntered(annet) and not fateTold(f_under)
+*Forty-one names are entered in the Post's register under a new heading, in Faith Penny's hand: CAME IN BY THE COAL-HOLE. Drewe gives them their thimbles.*
+(Assert fateTold(f_under).)
+---
+EVENT fate_stone when accounting() and stoneTurned(party) and not fateTold(f_stone)
+*On the moor above Bootscrape the Waiting Stone stands as it always has, except that the lichen on the house side has grown back over the fresh line, and people who walk up there say it does not seem to be waiting any more.*
+(Assert fateTold(f_stone).)
+---
+EVENT fate_clock_cold when accounting() and not ladyKnows(lady) and not (smoked(hollins) and not evacuated(hollins)) and not fateTold(f_clock)
+*The night she dies, the Winders climb into the works and stop the Long Clock, at the minute it happened, with a finger on the pendulum. It is still the day she died, the Prior says, and nobody argues; the oil-cans are put away.*
+(Assert fateTold(f_clock).)
+---
+EVENT fate_clock_known when accounting() and ladyKnows(lady) and not fateTold(f_clock)
+*The Long Clock goes on striking. The Winders wind it now, every Sunday, forty turns, with a team on the key, because she said it was today, and so it is.*
+(Assert fateTold(f_clock).)
+---
+EVENT fate_nursery when accounting() and smoked(hollins) and not evacuated(hollins) and refugeesHoused(hollins) and not fateTold(f_kit)
+*The Nursery was spared. The colliers the Moot had sent up to the Small House came down the ladder in the summer, with the Laceys, and went away over the moor together.*
+(Assert fateTold(f_kit).)
+---
+EVENT fate_rat_smoke when accounting() and soldOut(party) and smoked(hollins) and not evacuated(hollins) and not fateTold(f_hearth)
+*The Smoking came on the night the ratcatcher's word reached Mrs Pyecroft. The Post's register ends that night, in mid-line.*
+(Assert fateTold(f_hearth).)
+---
+EVENT fate_rat_poison when accounting() and soldOut(party) and poisoned(lady) and not fateTold(f_jarl)
+*She did not live to the tenth night: there were almonds in her sugar on the sixth, and the Jarl has the Pantry.*
+(Assert fateTold(f_jarl).)

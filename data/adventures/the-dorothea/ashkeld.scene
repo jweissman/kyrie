@@ -1,0 +1,66 @@
+---
+id: dorothea
+title: The Dorothea
+description: Ashkeld: three days out on the south-west road, a black cone that has smoked for as long as there has been a Tolleth, hot springs, ash on every roof, and a people who sell yellow stone and have not seen the House's agent in two seasons. The one light on the Reach nobody leases.
+---
+SITUATION ash-beach-scene at ashkeld_beach
+[unless hull is at ashkeld_beach] *Ashkeld's black beach: sand like gunpowder, a line of tide-wrack of pale pumice that bobs, and a plume of steam going straight up from the hill. The sea at the edge is warm. The air tastes of a struck match.*
+---
+SITUATION ash-springs-scene at ashkeld_springs
+*The hot springs: a hillside of terraces, each a pool the colour of milk or turquoise or rust, with steam standing over it in rags. Women sit in them to the shoulders with their washing. Ash lies on every ledge like a grey flour, and when it rains it smells of eggs.*
+---
+SITUATION ash-works-scene at ashkeld_works
+*The sulphur-house: a long shed of lava blocks roofed in tarred sailcloth, floored with yellow dust, and heaped to the rafters with crates of yellow stone. Every crate has a key-and-ring stencilled on it. None has been moved in a year; the stencil is faded to a ghost.*
+---
+SITUATION ash-rim-scene at ashkeld_rim
+*The crater rim: a crust of cooled black over a bowl you cannot see the floor of. Vents hiss from cracks, yellow-lipped, and the air comes in slow warm breaths that make your eyes run. Beyond the lip, far down, a dull red eye opens and shuts.*
+---
+SITUATION cone-night at ashkeld_beach
+[unless hull is at ashkeld_beach] [when dark()] *In the dark, the underside of the cone's cloud is red. It glows and fades like a coal blown on. Of all the lights on the Reach it is the only one that has never needed a keeper, or been leased.*
+---
+PERSON merrow: Merrow Gantry, at ashkeld_works
+Role "headwoman of the Ashkeld gatherers". Ancestry human. Level 3. Peaceable. Pronouns she. Manner acerbic.
+Likeness "farmer".
+*A broad woman in a leather apron stands on a stool, nailing a lid onto a crate with a hammer, and not looking up.*
+MERROW (she says). I gather, I don't sell. Gantry. Merrow. The House sells. The House hasn't sent an Agent in two seasons and I'd as soon it didn't send one now. You came on the Dorothea? Then you have come a long way to pay for the stone I have been sitting on.
+AGAIN:
+*Merrow Gantry has another lid on the stool and another crate under it, and has not taken her eyes off the nail.*
+MERROW. You have not gone. I notice that about the House's friends. They are slow to leave, and quick to be owed.
+---
+PERSON ansel: Ansel Hallow, at ashkeld_springs
+Role "bath-keeper, who reads the cone". Ancestry human. Level 2. Peaceable. Pronouns he. Manner stoic.
+Likeness "abbess".
+*A very thin man sits on the lip of a milk-white pool with his eyes shut, his feet in it, and a stick of charcoal in his hand with which he is, you see, keeping a tally on his knee of something that is not time.*
+ANSEL (he says) (without opening his eyes, and there is no light to stand in). You are standing in my light. Hallow. I keep the baths, and a count of the mountain's breaths. You'll want to know when it breathes in.
+AGAIN:
+*Ansel Hallow does not open his eyes.*
+ANSEL (and the milk-white water moves round his ankles though nothing has moved it). You are standing in my light again. Seventeen. Do not ask. I will tell you when it is eighteen.
+---
+SCENE merrow-house with merrow
+> [id merrow_house] [once] Ask Merrow Gantry what the House owes Ashkeld
+MERROW (nailing). Two seasons of stone. Crated, stencilled, waiting for the Dorothea, who has not called. A clerk in Tolleth writes to me every quarter-day: the shipment will be fetched. It will be fetched.
+*She puts the hammer down.*
+MERROW. I will give it to whoever carries it to him. At a price. I do not eat on a clerk's promises.
+> [id merrow_cone] [once] Ask Merrow Gantry about the cone
+MERROW (she says). It has smoked since the roads. Longer. My grandmother said the Aeneans came and drew a line round it and said it was theirs, and went away, and it went on smoking. It lights the sea to the north at night for forty miles. The House wants to buy everything on the Reach that is a light. It sent a man to ask about the cone once. He went up it. He came down sooner.
+---
+SCENE ansel-breath with ansel
+> [id ansel_breath] [once] Ask Ansel Hallow when the cone breathes in
+ANSEL. At noon, (beat) the vents take in for the space of a pot coming to the boil. Then the rim is as safe as a kitchen. At any other hour you want a wet cloth, and a strong constitution, and no hurry.
+*He opens one eye.*
+ANSEL. Merrow's mule-bell is up there. It went over the lip in the spring with a mule on the end of it. She wants the bell. Fetch the bell at noon, and she will give you what she has.
+(anselTip)
+> [id ansel_count] [once] Ask Ansel Hallow what he is counting on his knee
+ANSEL. Breaths. In, then out, then in. My father cut notches on the lintel, and his father before him; there are eleven hundred on the door of the bath-house, and I have the twelve hundredth on my knee.
+*He turns the charcoal over.*
+ANSEL. It takes in later every year. The interval was a pot to the boil in my father's time. It is a pot and a little more. I do not say what it is a count of. I say that the women stopped bringing their washing to the top pool in the spring, and that nobody told them to.
+*He opens the other eye.*
+ANSEL. Somebody ought to tell the House. The House does not ask.
+---
+SCENE merrow-bell with merrow
+> [id merrow_bell] [once] [if belled] [unless crateGiven] Give Merrow Gantry her mule-bell
+*She takes the bell and turns it over and rings it once, and a woman in the sulphur-house looks up and puts her hand to her mouth.*
+MERROW. That was the old mule's. Take the Tolleth crate. The one on the left with the faded ring.
+*She stops.*
+MERROW. Tell the clerk what it cost.
+(+1 dorothea_sulphur_crate) (crateGiven)

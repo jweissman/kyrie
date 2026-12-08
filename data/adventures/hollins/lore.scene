@@ -1,0 +1,11 @@
+---
+id: hollins
+title: Behind the Wainscot
+description: Links outward from Bootscrape: the almanack woman, who asked the hour of a clock the size of a church and was sold a candle.
+---
+SCENE lore-arkle-cattermole with arkle
+> [id lore_arkle_cattermole] [once] Ask Widow Arkle about the woman who sells almanacks
+WIDOW ARKLE (as though it were a kind of weather). Cattermole. Six calendars, no two of them the same year. She bought one candle, which is more than the pedlars do, and asked me how long it burned. I told her. She wrote it in a book.
+*The dwarf squares a row of tapers that was square.*
+WIDOW. She asked the carrier what hour it was, and he looked at the Long Clock behind the Slot, as we all do, and said, nearly twelve. She said it was a very handsome error. Then she went to Merrowdale, where she says they have a giant too, and nobody has asked him the time.
+(learn lore_cattermole_doorstep)

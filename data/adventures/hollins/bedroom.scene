@@ -1,0 +1,62 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+SITUATION bedroom-scene at bedroom_floor
+[id bedroom_scene] *The Lady's room. A fire burns in the grate, and has burned since she came; it has been the warmest room in Hollins since she came, and the warmth is extraordinary after the Hall, like walking into a loaf. The bed is a hill of white linen under a canopy, the bedside table beside it on tall legs, and on the dressing table a hatbox stands with a little door cut in its side and a curtain at a window. Along the mantel, in frames, maps: coasts, harbours, a whole sea, drawn so finely that the waves are lines of figures.*
+[id bedroom_lady] [if lady is at bedroom_floor] [as ambience] *The Lady is dressing, slowly, by the window, with her back to the room; every movement of her arms is a weather in the air.*
+---
+SITUATION bedside-scene at bedside
+*The top of the bedside table: a candlestick like a column, a glass as round as a millpond on a handle, a medicine bottle as tall as a chimney with FOXGLOVE: TEN DROPS IN WATER on its label, a framed miniature of a tall woman in grey, and a purse of green silk lying open, with gold in it.*
+---
+SITUATION counterpane-scene at counterpane
+[id counterpane_scene] *The counterpane is a white country of quilted hills and valleys, warm, smelling of lavender and old woman. At its head the pillows rise like snowfields.*
+[id counterpane_lady] [if lady is at counterpane] [when not ladyDead(lady)] [as ambience] *Under the counterpane the Lady sleeps, a range of hills that rises and falls; her breath goes over you slow and warm and with a catch in it, every so often, like a door that sticks. Her face on the pillow is the size of a cottage, and very old, and in sleep it looks frightened.*
+[id counterpane_cat] [if bishop is at counterpane] [when asleep(bishop) and not belled(bishop)] [as sign] *Across the foot of the bed, in a heap of grey fur as big as a haystack, the Bishop is asleep: eighteen feet of cat, his flank going up and down, one ear twitching at nothing, his paws, each the width of a cart-wheel, folded under his chest. Round his neck is a collar of red leather with a silver ring on it, and nothing hanging from the ring.*
+[id counterpane_belled] [if bishop is at counterpane] [when belled(bishop)] [as sign] *Across the foot of the bed, in a heap of grey fur as big as a haystack, the Bishop lies curled: eighteen feet of cat, his flank going up and down. A silver bell hangs from his collar now, and rings, faintly, whenever he breathes.*
+---
+PERSON bishop: the Bishop, at counterpane
+Role "the Lady's cat, eighteen feet long". Species bishop_kind. Level 6. Pronouns he.
+Flinches "The Bishop's ears go back at the smell of the catmint, and then forward, and he goes after it, rolling, forgetting you entirely.".
+WARNS:
+*Out in the dark, low down, two lamps open, each the size of a cartwheel, green; and a sound like a sack being dragged stops. The Bishop has seen you. He is settling on his haunches, the way cats do, with his hind end working. You have a moment, no more.*
+COMES:
+*Out of the dark something huge and grey comes at you, silent, low, fast as a dropped stone.*
+---
+EVENT bell_tried_resets when bellTried(party) and hour(clock) == 7
+(no longer bellTried)
+---
+EVENT catmint_scattered when carries(party, catmint) and at(party, ?p) and at(bishop, ?p) and prowling() and not catAway(bishop)
+*You fling the armful of catmint down on the floor in front of him. The Bishop stops. His nostrils widen. Then he is down on his back in it, rolling, kneading the air, making a sound like a cart going over cobbles; and when he gets up he goes off after the smell of it on the draught, out through the dark toward the kitchen and the garden door, and does not look back.*
+(Spend catmint from party.) (Assert catAway(bishop).) (Retract assails(bishop, party).)
+---
+// ── The bedside: the purse, the glass, the medicine ───────────────────────────────────────────────────────────────
+THING lady_purse: the Lady's purse, at bedside
+Holds.
+OPEN. A purse of green silk lies open on the table, as big as a tent, with gold coins in it each a foot across.
+---
+EVENT sovereign_missed when sovereignSold(party) and dayN(hollins) >= 2 and not sovereignMissed(lady) and not ladyKnows(lady)
+(Assert sovereignMissed(lady).) (Assert poisonLaid(skirting).)
+---
+EVENT letter_read_bed when letterAt(bedside) and at(lady, counterpane) and hour(clock) >= 21 and not letterRead(lady) and not ladyDead(lady)
+(Assert letterRead(lady).) (Increase primed(lady) by 1.) (Set letterReadOn(lady) to dayN(hollins).)
+---
+EVENT letter_read_chart when letterAt(chart_table) and at(lady, chart_table) and not letterRead(lady) and not ladyDead(lady)
+(Assert letterRead(lady).) (Increase primed(lady) by 1.) (Set letterReadOn(lady) to dayN(hollins).)
+---
+EVENT reply_written once when letterRead(lady) and dayN(hollins) > letterReadOn(lady) and not ladyDead(lady)
+(reply to chart_table)
+---
+SITUATION reply-seen at chart_table
+[if reply is at chart_table] [as feature] *On the corner of the chart, held down by her glass, a folded sheet with a wafer seal, addressed in her hand.*
+---
+EVENT stone_turns when done(lay_reply) and dayN(hollins) > laidOn(reply_kind) and hour(clock) >= 18 and not stoneTurned(party)
+(stoneTurned)
+---
+SITUATION faith-broken at letterdrift
+[if letterDelivered] [when done(open_c_letter)] [as sign] *Faith Penny has struck a line through an entry in the register, and written beside it in red: DELIVERED, OPENED. She does not look up when you come in.*
+---
+// ── Mrs Pyecroft's hatbox ──────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION hatbox-scene at hatbox
+[id hatbox_scene] *Inside the hatbox, a room: our size, plainly furnished from a town shop, a narrow bed, a washstand, a writing desk with a ledger on it, a chair, a little stove. On the wall a sampler: GOD BLESS OUR HOME, worked in black thread. Through the curtained window the Lady's room goes away enormous, and the bed, and the fire.*
+[id hatbox_sulphur] [when pyeHasSulphur(pye) and not candlesGone(pye) and not smokingOver(hollins)] [as feature] *Under the bed, wrapped in brown paper, three fat yellow candles stamped with skulls.*

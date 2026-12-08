@@ -1,0 +1,187 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+EVENT pye_buys when day4() and hour(clock) >= 15 and at(pye, bs_street) and pyeWilling() and not pyeOrdered(pye) and not sulphurBought(party) and not arkleRefuses(arkle)
+(Assert pyeOrdered(pye).) (Assert pyeHasSulphur(pye).)
+---
+EVENT pye_sends when day4() and hour(clock) >= 15 and at(pye, bs_street) and pyeWilling() and not pyeOrdered(pye) and (sulphurBought(party) or arkleRefuses(arkle))
+(Assert pyeOrdered(pye).) (Increase smokeNight(hollins) by 1.)
+---
+EVENT wendle_carrier when pyeOrdered(pye) and not pyeHasSulphur(pye) and dayN(hollins) >= 7 and hour(clock) >= 15 and pyeWilling()
+(Assert pyeHasSulphur(pye).)
+---
+EVENT pye_hastens once when fright(lady) >= 2 and smokeNight(hollins) > 7
+(Decrease smokeNight(hollins) by 1.)
+---
+EVENT pye_hastens_nest once when soldOut(party) and pyeHasSulphur(pye) and smokeNight(hollins) > dayN(hollins) and smokeNight(hollins) > 5
+(Set smokeNight(hollins) to dayN(hollins).)
+---
+SCENE pye-tells-smoke with pye
+> [id pye_tells_smoke] [once] [when hiredBy(actor, pye) and pyeHasSulphur(pye) and pyeWilling() and not smokingOver(hollins)] Ask Mrs Pyecroft what she will want of you next
+MRS PYECROFT. The night of the {smokeNight(hollins)}th. When she has had her drops and is asleep. I have sulphur. I shall light it in the Hall, the drawing room and the kitchen, and shut the doors, and the smoke will go down into every crack in this house where they breed.
+*She nods, briskly.*
+MRS. I shall want you to help with the doors. They are heavy.
+(learn smoking_planned)
+---
+EVENT smoke_lit when smokeTonight() and hour(clock) >= 22 and pyeHasSulphur(pye) and not candlesGone(pye) and pyeWilling() and not smokingOver(hollins)
+(Assert smoked(hollins).) (Assert smokingOver(hollins).) (Set smokedAt(hollins) to watch(clock).)
+---
+EVENT smoke_chokes when smoked(hollins) and (within(party, ground_floor) or within(party, cellars)) and watch(clock) > smokedAt(hollins) and watch(clock) <= smokedAt(hollins) + 12 and not choked(party)
+*The smoke finds you too. It comes along the floor yellow and slow, and where it touches it burns, eyes, throat, lungs; you are on your knees before you know it, and the way up is a long way off.*
+(choked) (Assert strikes(sulphur_smoke, party).)
+---
+EVENT smoke_foiled when dayN(hollins) > smokeNight(hollins) and not smokingOver(hollins) and hour(clock) >= 6
+(Assert smokingOver(hollins).)
+---
+EVENT smoke_evacuates when smokeTonight() and evacPlanned(hollins) and not evacuated(hollins) and pyeHasSulphur(pye) and pyeWilling() and not candlesGone(pye)
+(Assert evacuated(hollins).)
+---
+// ── The Hollins Stone Concern ─────────────────────────────────────────────────────────────────────────────────────
+PERSON overy: Mr Overy, at nowhere
+Role "the surveyor of the Hollins Stone Concern". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+Likeness "merchant".
+*A pleasant man in a good grey coat, with a measuring-chain coiled on the table by his beer, rises and offers his hand. 'Overy, of the Concern. You'll have come out of the house. Remarkable, isn't it? Six thousand tons of dressed granite, I make it, and the slates, and the lead.' He beams. 'A town's worth of stone, standing idle.'*
+AGAIN:
+*Mr Overy lifts his beer to you.*
+---
+EVENT overy_comes when dayN(hollins) >= 5 and hour(clock) >= 10 and at(overy, nowhere) and not deedLodged(party) and not saleRevoked(lady)
+(overy to mat_tap)
+---
+SCENE overy-stone with overy
+> [id overy_stone] [once] Ask Mr Overy what the Concern means to do with Hollins
+*'Take it down,' says Mr Overy, as you might say a man means to have his hair cut. 'Carefully, mind. Course by course from the chimneys. Wendle wants a corn exchange and a gaol, and there's not a quarry in the county with granite like hers.' He considers his beer. 'It's a quarry that happens to be standing up. Nobody's lived in it for three hundred years.' He looks at you. 'Have they?'*
+> [id overy_paper] [once] Ask Mr Overy what papers the Concern holds
+*'A conveyance,' says Overy, 'signed by the Lady in the spring, to take effect on her decease, Mrs Pyecroft acting for her. All proper.' He taps his nose. 'Only the deed's not been found. Without the deed her cousin's lawyers'll have us in court for ten years. Mrs Pyecroft's been looking.' He smiles. 'I'd pay for it. Fifteen coin to anybody who brought me the deed of Hollins. No questions.'*
+(learn overy_pays)
+---
+EVENT overy_leaves when (deedLodged(party) or saleRevoked(lady)) and at(overy, mat_tap)
+(overy to nowhere)
+---
+EVENT pye_poisons when day3() and hour(clock) >= 7 and pyeWilling() and not poisonLaid(skirting)
+(Assert poisonLaid(skirting).)
+---
+EVENT hasp_resolves when (watDead(wat) or ladyCursed(hollins)) and poisonLaid(skirting) and not haspPlots(hasp) and not haspStands(hasp) and dayN(hollins) >= 3
+(Assert haspPlots(hasp).) (Assert poisonPotFull(pantry).)
+---
+EVENT hasp_relents when haspStands(hasp) and poisonPotFull(pantry)
+(Retract poisonPotFull(pantry).) (Retract haspPlots(hasp).)
+---
+SCENE mab-whisper with mab
+> [id mab_whisper] [once] [when haspPlots(hasp) and not haspStands(hasp) and dayN(hollins) >= 4] Ask Mab Tenter what the Wainscot is saying about the Jarmen
+*Mab looks round the Nail before she answers, which she has never done before.*
+MAB (CONT'D). That they've been along the Skirting with a sack, picking up Pyecroft's bread. All of it. Every crust.
+*She ladles.*
+MAB. That Hasp sits on his throne with a pot on the shelf behind him and won't eat. That Dunstan Gall's been practising on the table leg in the drawing room at night, up and down, up and down.
+*She puts the ladle in the pot.*
+MAB. Sixth day, they're saying. At her tea. In the sugar.
+*She looks at you.*
+MAB. And I'm saying nothing. I want it to stop. I told you.
+(learn poison_plan)
+---
+SCENE nan-whisper with nan
+> [id nan_whisper] [once] [when haspPlots(hasp) and collierDead(hollins) and not haspStands(hasp)] Ask Nan Collier what the colliers are saying
+*Nan does not look at you.*
+NAN. The Jarl came to the Skirting. Asked for strong arms to steady a rope up the tea-table leg on the sixth day. For her sugar.
+*She turns her pencil over.*
+NAN. Some said yes. For Mam.
+*A long breath.*
+NAN. I said no. I don't know why. I hate her. I said no.
+(learn poison_plan)
+---
+SITUATION stay-hasp with hasp
+> [id stay_hasp] [if you know concern_heard] [when haspPlots(hasp) and not haspStands(hasp) and not stayedHasp(party)] Tell Hasp Tallowby that if she dies the quarrymen come, and the Pantry with the rest
+*Hasp hears you out about the Concern, and the paper Pyecroft made her sign, and the cartloads of stone going down to Wendle for a corn exchange. He sits very still.*
+HASP. So she dies, (beat) and they pull my Pantry down round my ears, and my boy's dead for nothing, and his da's a murderer for nothing.
+*He reaches behind him without looking and takes the pot down off the shelf, and holds it on his knee, and looks at it.*
+HASP (he says) (and gives it to you, and then puts his face in his hands). Get it out of my sight.
+(check persuasion hard) (Assert haspStands(hasp).)
+OTHERWISE:
+HASP. Let them come. Let them pull it down. She'll be dead first.
+*He does not look at you again.*
+(Assert stayedHasp(party).)
+---
+SCENE hasp-summoned with hasp
+> [id hasp_summoned] [once] [when ladyKnows(lady) and trapsLifted(lady) and watDead(wat) and not haspStands(hasp)] Tell Hasp Tallowby the Lady asks to see him, and will sit as still as she can
+*Hasp looks at you a long time.*
+HASP. She asks. Her.
+*He gets up off the cheese, slowly, like an old man, and stands with his pin in his hand, and then leans it against the throne and leaves it there. He goes. He is gone an hour. When he comes back his face is not changed, exactly, but something in the way he holds it is.*
+HASP (he says). She knew his name. She'd asked it. She said it to me. She said, I lit fires and laid traps in my own house because I would not believe what I saw, and your son is dead of it, and I have nothing to give you that is worth anything.
+*He sits down.*
+HASP. She cried. She is a hill, and she cried.
+*He looks at the pot on the shelf.*
+HASP (he says) (to nobody, and a pin-man does). Throw that down the drain.
+(Assert haspStands(hasp).)
+---
+PERSON brack: Dunstan Gall, at nowhere
+Role "the Jarl's man". Ancestry human. Calling thief. Level 3. Peaceable. Pronouns he. Manner grim.
+*A lean man with a coil of rope over his shoulder and a pot under his arm stops dead on the cloth and looks at you.*
+DUNSTAN (he says). Out of the way. This is the Jarl's.
+---
+EVENT brack_climbs when day6() and hour(clock) >= 15 and hour(clock) < 16 and poisonPotFull(pantry) and haspPlots(hasp) and not haspStands(hasp) and at(brack, nowhere) and not poisonInSugar(hasp) and not brackStopped(brack)
+(brack to tea_table) (Set brackAt(brack) to watch(clock).)
+---
+EVENT brack_doses when at(brack, tea_table) and day6() and hour(clock) >= 15 and not brackStopped(brack) and not poisonInSugar(hasp) and watch(clock) >= brackAt(brack) + 3
+(Assert poisonInSugar(hasp).) (brack to nowhere)
+---
+SITUATION stop-brack with brack
+> [id stop_brack] [when not brackStopped(brack)] Stand between Dunstan Gall and the sugar bowl
+*You stand in front of the sugar bowl and do not move. Brack looks at you, and at the drop, and at the pot under his arm, and something in him is very tired.*
+DUNSTAN (he says). He'll ask why. Tell him somebody stood in the way.
+*He goes over the edge on his rope, and halfway down, you hear the pot smash on the Carpet.*
+(check intimidation fair) (Assert brackStopped(brack).) (brack to nowhere) (Retract poisonPotFull(pantry).)
+OTHERWISE:
+BRACK (and puts the pot down, and draws a knife made from a needle). Then fight me for it.
+(Retract peaceable(brack).) (Assert assails(brack, actor).)
+---
+EVENT brack_beaten when (dead(brack) or routed(brack)) and not brackStopped(brack)
+(Assert brackStopped(brack).) (Retract poisonPotFull(pantry).) (brack to nowhere)
+---
+SCENE pye-sugar with pye
+> [id pye_sugar] [once] [if you know poison_plan] [when (poisonInSugar(hasp) or poisonPotFull(pantry)) and not sugarSpilled(party) and not poisoned(lady)] Tell Mrs Pyecroft the sugar on the tea table is poisoned
+*Mrs Pyecroft stares at you.*
+MRS. Poisoned. By rats.
+*And then, slowly, her face changing:*
+MRS. Not rats.
+*She does not ask anything else. She goes straight to the sugar bowl, and has the Lady's tea made without it, and the sugar thrown on the fire; and then she sits down on the edge of the saucer, and shakes, and you see that she is very frightened, and that she has been frightened, perhaps, for some days.*
+(Assert sugarSpilled(party).) (Retract poisonPotFull(pantry).) (Assert pyeSuspects(pye).)
+---
+EVENT lady_drinks when day6() and hour(clock) >= 16 and poisonInSugar(hasp) and not sugarSpilled(party) and at(lady, tea_table) and not poisoned(lady)
+(Assert poisoned(lady).)
+---
+EVENT poison_kills when poisoned(lady) and hour(clock) >= 23 and not ladyDead(lady)
+(Assert ladyDead(lady).)
+---
+EVENT moot_gathers when day3() and hour(clock) >= 13 and not occasionBegun(moot)
+(honor to small_house_parlour) (kit to small_house_parlour)
+---
+EVENT moot_hasp when day3() and hour(clock) >= 13 and not occasionBegun(moot) and not at(hasp, small_house_parlour) and not haspStands(hasp)
+(hasp to small_house_parlour)
+---
+EVENT moot_hasp_home when (occasionOver(moot) or dayN(hollins) >= 4) and at(hasp, small_house_parlour)
+(hasp to pantry)
+---
+EVENT moot_bet when day3() and hour(clock) >= 13 and not occasionBegun(moot) and hearthWarned(hollins) and not at(bet, small_house_parlour)
+(bet to small_house_parlour)
+---
+EVENT moot_bet_home when occasionOver(moot) and at(bet, small_house_parlour)
+(If refugeesHoused(hollins), Assert at(bet, nursery_floor).) (If not refugeesHoused(hollins), Assert at(bet, skirting).)
+---
+SITUATION moot-scene at small_house_parlour
+[when occasionBegun(moot) and not occasionOver(moot)] *The parlour of the Small House is packed to the walls: Laceys in their good chairs round the table, and behind them, standing, on the stair, in the hall, in the doorways, the Wainscot: colliers black from the Hearth, Readers with ink on their cuffs, Jarmen with pins, the Post in green caps, a Winder in black. Dame Honor sits at the head with her chain of buttons. Mr Ambry stands behind her with the Forms under his arm, all nine volumes, in case.*
+---
+EVENT moot_opened when matterOpen(?m) and mootOpenedAt(?m) == 0
+(Set mootOpenedAt(?m) to watch(clock) + 3.)
+---
+EVENT refugees_up when refugeesHoused(hollins) and at(bet, skirting)
+(bet to nursery_floor)
+---
+EVENT refugees_up_nan when refugeesHoused(hollins) and at(nan, skirting)
+(nan to nursery_floor)
+---
+SCENE honor-bell-done with honor
+> [id honor_bell_done] [once] [when belled(bishop) and bellVolunteer(party) and not bellRewarded(party)] Tell Dame Honor Lacey the cat is belled
+*Dame Honor looks at you for a long moment as if she were adjusting something in her estimate.*
+DAME (and he comes in with a little purse of horn buttons, which he counts into your hands one by one: six, the Court's minting, good in every shop in the Wainscot, and at Ottoline Fogg's for coin). Mr Ambry.
+DAME (says Dame Honor). The Court is obliged. The Nail will tell its children about you for a hundred years, which is a responsibility. Try to deserve it.
+(Assert bellRewarded(party).) (6 gold more)

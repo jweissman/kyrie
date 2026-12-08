@@ -1,0 +1,242 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+// ── Miss Whitbread ─────────────────────────────────────────────────────────────────────────────────────────────────
+// Ermengarde Whitbread: three hundred and twenty, the greatest cartographer in Imbar, nearly blind, dying of her heart.
+// Until she knows the Wainscot is there she cannot be spoken to as people are; she can be watched, and kept still
+// for, and corrected, and played to, and written to, and, by someone very brave, stepped out in front of. How ready
+// she is to believe what she sees is primed(lady): a corrected chart, a letter delivered, the First Air played.
+PERSON lady: Miss Whitbread, at counterpane
+Role "the Lady of Hollins, twelve times your height". Ancestry human. Peaceable. Pronouns she. Manner proud.
+Likeness "elder". Known as "the Lady" when not knows(party, lady_home).
+*The Lady bends down out of the air until her face fills everything: a face the size of a house, lined like a chart, with eyes gone milky at the rims, peering. Her breath smells of tea and foxglove.*
+MISS (she says) (and her voice is not loud; she is taking care with it, as you would take care not to blow out a candle). There you are. I can see you if you stand in the light. Stand in the light.
+*She looks, the way she has looked at every coast she ever drew: taking a bearing.*
+MISS (she says). Yes. Yes. I was not mistaken.
+AGAIN:
+*The Lady bends down out of the air, peering, until she finds you.*
+MISS (CONT'D). There you are.
+---
+EVENT stepped_out_known when steppedOut(party) and not ladyKnows(lady)
+(Assert ladyKnows(lady).)
+---
+EVENT honor_brought_known when honorBrought(honor) and not honorMet(honor)
+(Assert ladyKnows(lady).) (Assert honorMet(honor).) (Retract following(honor, party).) (Assert honorWithLady(honor).)
+---
+EVENT lady_mute when talks(lady) and not ladyKnows(lady)
+(Retract talks(lady).)
+---
+EVENT lady_speaks when ladyKnows(lady) and not talks(lady) and not ladyDead(lady) and not poisoned(lady)
+(Assert talks(lady).)
+---
+EVENT lady_silent_dead when talks(lady) and (ladyDead(lady) or poisoned(lady))
+(Retract talks(lady).)
+---
+EVENT near_lady when ladyUp() and not ladyKnows(lady) and at(lady, ?p) and at(party, ?p) and not nearLady(party) and not at(?p, counterpane)
+(nearLady) (Set nearSince(party) to watch(clock).)
+---
+EVENT near_lady_counterpane when at(lady, counterpane) and at(party, counterpane) and not nearLady(party) and not ladyKnows(lady) and hour(clock) >= 7 and hour(clock) < 21 and ladyUp()
+(nearLady) (Set nearSince(party) to watch(clock).)
+---
+EVENT leave_lady when nearLady(party) and not together(lady, party)
+(no longer nearLady) (no longer stilled)
+---
+EVENT lady_glimpses when nearLady(party) and not stilled(party) and watch(clock) > nearSince(party) and glimpsedOn(lady) != dayN(hollins) and not ladyKnows(lady) and ladyUp()
+*The Lady stops. Her head comes round, slowly, enormous, and her milky eyes go over the place where you are, and past it, and back. 'Dorothea,' she says, very quietly. 'There is something on the floor. Tell me there is nothing on the floor.' And Mrs Pyecroft's small dry voice, from her shoulder: 'Rats, Miss Whitbread. I have a man in. It will be seen to.' The Lady closes her eyes. 'Make it stop, Dorothea,' she says. 'Whatever you have to do. I cannot bear to see things.'*
+(Set glimpsedOn(lady) to dayN(hollins).) (Increase fright(lady) by 1.)
+---
+SCENE honor-go with honor
+> [id honor_go] [once] [if you know diary_laceys] [when (primed(lady) >= 1 or knows(actor, mother_letter) or ladyKnows(lady)) and not honorComes(honor) and not honorMet(honor)] Ask Dame Honor Lacey to come with you to the Lady
+*You tell her what the diary says. Honor who is nine, who is my best friend. Dame Honor hears it standing, with one hand on the back of her chair. Then she sits down, which you have not seen her do while anyone else stood.*
+DAME. My best friend. It says that. In her hand.
+*She looks at the parlour, the eight chairs, the clock. Then she rings for Mr Ambry.*
+DAME (she says). Mr Ambry, (beat) fetch the chain of office, and my good gloves, and the Address. We are going out.
+*Mr Ambry drops the bell.*
+(Assert honorComes(honor).) (Assert acceptsEscort(honor, actor).) (Assert following(honor, actor).)
+---
+SITUATION bring-honor
+> [id bring_honor] [when following(honor, actor) and (ladySitting(site) or ladyAwakeAt(site)) and not honorMet(honor)] Bring Dame Honor Lacey forward into the light, before the Lady
+*Dame Honor walks out into the light alone, in her handkerchief gown and her chain of buttons, and stops, and looks up. Behind her Mr Ambry clears his throat and begins, in a voice that has waited forty years: 'MOST HIGH AND GRACIOUS DAUGHTER OF HOLLINS,' and gets as far as THE PANTRY before Dame Honor says, without turning round, 'Thank you, Mr Ambry,' and he stops. The Lady has bent down. Her eye, close, would not fit the parlour of the Small House. 'Who are you?' she says, as Dame Honor had known she would; and Dame Honor answers, as she had not known she could: 'Honor Lacey. Not the one you knew. Her great-great-great-great-great-granddaughter. We kept your house for you, Miss Whitbread. We kept it ready.' And the Lady puts her face down on her arms on the table, slowly, like a hill settling, and weeps, and Dame Honor stands in the light beside her enormous grey hair and, after a while, reaches out a gloved hand and lays it on a strand of it.*
+(time 2) (Assert honorBrought(honor).)
+---
+EVENT honor_home when honorWithLady(honor) and not together(honor, lady) and not at(honor, small_house_parlour) and not following(honor, party)
+(honor to small_house_parlour)
+---
+EVENT lady_addresses when ladyKnows(lady) and at(lady, clock_foot) and hour(clock) >= 18 and not ladyAddressed(lady) and not ladyDead(lady)
+(Assert ladyAddressed(lady).) (Assert wainscotOut(hollins).)
+---
+SITUATION hall-out at hall_flags
+[when wainscotOut(hollins) and not dark() and not ladyDead(lady)] [as feature] *People are crossing the flagstones in daylight now, unhurried, with baskets; children are racing on the cracks; and nobody stops when the floor shakes, only looks up and lifts a hand.*
+---
+SCENE mab-out with mab
+> [id mab_out] [once] [when wainscotOut(hollins) and jossTold(lady)] Ask Mab Tenter why she was the first to go out
+*Mab Tenter ladles for a while before she answers.*
+MAB. She said his name. Out loud, in the Hall, in front of everybody. Joss Tenter. Nobody's said his name out loud since the funeral; they say the boy, or Mab's lad.
+*She puts the ladle down.*
+MAB. So I went out. I wanted her to see who his mother was.
+*She looks at the black ribbon on her sleeve.*
+MAB. She got down on her knees on the floor. As big as a hill, and she got down on her knees.
+*Then, briskly, because the broth is boiling:*
+MAB. It doesn't stop it. I said I wanted it to stop. It doesn't stop. But it's been said.
+---
+SCENE lady-small-house with lady
+> [id lady_small_house] [once] [when ladyKnows(lady) and honorMet(honor) and not smallHouseLit(lady) and not ladyDead(lady) and not bedridden(lady)] Ask the Lady to come up to the Nursery and look in at the Small House
+*She comes up the Stair at dusk with her candle, a step at a time, and kneels on the nursery floor, which takes a long time, and the floor groans. The Court has lit every candle in the Small House, the chandelier in the front hall and the lamps in all three storeys, and opened every door; and the Lady puts her face down to the parlour window, as she must have done three hundred and twelve years ago, and looks in. Dame Honor is sitting at the round table with the cloth, in the good gloves, pouring tea into a cup that fits her hand. She looks up at the window, which is entirely filled by an eye, and raises the cup. And the Lady, kneeling on the floor of her nursery in her nightgown, with her candle, says through the glass, in a voice you could not hear across a room:*
+DAME. Oh, it is all just as it was. You have kept it all just as it was.
+MISS (says Dame Honor) (quite clearly). No. We have mended everything. Twice.
+(Assert smallHouseLit(lady).)
+> [id lady_mind] [once] [when ladyKnows(lady)] Ask the Lady why she thought it was her mind
+THE LADY. Because I was told so. By my mother, and by Doctor Hume, who measured my head with calipers, and by my aunt, who was kind about it.
+*She is quiet.*
+MISS. I was eight. I believed them. What else does a child do?
+*She looks at the window.*
+MISS. So I learned to measure everything. Every coast, every bay, every height, to the inch, with chain and staff and theodolite, and wrote the figures on the chart beside every line, so that nobody, ever again, could tell me I had imagined it.
+*She almost laughs.*
+MISS. Three hundred years, and I have charted every shore in Imbar, and never this house. I did not dare. I came home to draw it before I died, and the first night I heard you in the walls, and I thought: there. It has come for me at last, the thing Mama said.
+> [id lady_who] [once] [when ladyKnows(lady)] Tell the Lady who lives in her walls
+*You tell her. The Slot and the Post. The Skirting and the Nail. The Hearth in her grate, the Keys in her piano, the Readers on her bottom shelf walking her encyclopaedia, the Jarmen in her pantry, the Winders in her clock, the Court in her doll's house. Six hundred. The Lady listens with her chin on her hand and her eye very close, and stops you every so often to ask a measurement: how wide the Skirting, how deep the grate. At the end she sits back.*
+MISS (she says). In my walls. All of them. All this time.
+*Then:*
+MISS. And I have been lighting fires.
+(Assert ladyToldAll(lady).)
+---
+SITUATION chart-drawing at chart_table
+[when ladyToldAll(lady) and not ladyDead(lady)] [as feature] *Along the Skirting on her chart, beside the big black lines of the Wainscot, there are new figures in her own fine hand: widths, depths, the height of the Nail. She has been measuring what she was told.*
+---
+SCENE lady-hearth with lady
+> [id lady_hearth] [once] [when ladyKnows(lady) and hearthBurned(hollins) and not collierDead(hollins) and not hearthAtoned(lady)] Tell the Lady what her fire did to the Hearth
+*The Lady hears it with her hand over her mouth: a town in her grate, eighty-three people, out of it by a quarter to nine because somebody told them.*
+MISS (she says). By a quarter of an hour. I measured my whole life by less.
+*She looks at the grate across the house, as if she could see it through the walls.*
+MISS. Then the fire goes out. Dorothea will let it go out; I have a shawl. They may have the grate back, and the coal, all of it. And when I am gone they may light it themselves, at whatever size they like.
+(Assert hearthAtoned(lady).) (Retract ladyCursed(hollins).)
+> [id lady_hearth_dead] [once] [when ladyKnows(lady) and collierDead(hollins) and not hearthAtoned(lady)] Tell the Lady what her fire did to the Hearth
+*The Lady hears it with her hand over her mouth. Then she asks their names. You tell her what is written on the brick, and she says each one after you, slowly, carefully, as if she were lettering it on a chart: and when you come to BET COLLIER, FOREWOMAN, she stops, and asks what she was like, and you tell her, and she says the name again. 'Then the fire goes out,' she says at last. 'Dorothea will let it go out. I have a shawl.' She does not look at the grate. 'They may have it back, and the coal, all of it. It is not a thing I can give. It is only a thing I can stop taking.'*
+(Assert hearthAtoned(lady).) (Retract ladyCursed(hollins).)
+---
+EVENT hearth_let_out when hearthAtoned(lady) and hearthBurned(hollins) and state(fire, blazing)
+(fire is banked)
+---
+EVENT hearth_stays_out when hearthAtoned(lady) and hearthBurned(hollins) and not fireOut(hollins)
+(Assert fireOut(hollins).)
+---
+SCENE lady-traps with lady
+> [id lady_traps] [once] [when ladyKnows(lady) and not watDead(wat) and not trapsLifted(lady)] Tell the Lady about Mrs Pyecroft's traps
+THE LADY. Traps. Dorothea's rat-traps. On the pantry run.
+*You tell her who goes in that way every morning before light, and what a rat-trap does to a hand. She is quiet. Then she raises her voice, and somewhere a window rattles:*
+MISS. Dorothea. Every trap in this house. Today.
+(Assert trapsLifted(lady).) (Assert trapGivenUp(pye).)
+> [id lady_traps_wat] [once] [when ladyKnows(lady) and watDead(wat) and not trapsLifted(lady)] Tell the Lady about Mrs Pyecroft's traps, and Wat Tallowby
+*'Traps,' says the Lady. 'Dorothea's rat-traps.' You tell her about Wat Tallowby: eleven, the quietest, the honey-crocks before light. She says nothing. Then she says, 'Eleven,' and then, 'Bring me his father, if he will come. I cannot go to him. Tell him I will sit as still as I can.' And then, in a voice that once sent survey crews up cliffs: 'Dorothea. Every trap in this house. Today.'*
+(Assert trapsLifted(lady).) (Assert trapGivenUp(pye).)
+---
+EVENT traps_up when trapsLifted(lady) and state(pye_trap, set)
+(pye_trap is sprung)
+---
+SCENE lady-sulphur with lady
+> [id lady_sulphur] [once] [if you know smoking_planned] [when ladyKnows(lady) and not ladyForbids(lady)] Tell the Lady what Mrs Pyecroft means to do with the sulphur
+*The Lady goes grey.*
+MISS (she says). Sulphur. In the walls.
+*She sits with her hand flat on the table.*
+MISS (she says). I told her to make it stop. I said, whatever you have to do.
+*She closes her eyes.*
+MISS. Then I have been the monster under the bed, all this week, in my own house.
+*And then, opening them:*
+MISS. There will be no sulphur. Not while I live, and I shall put it in writing for after.
+(Assert ladyForbids(lady).)
+> [id lady_paper] [once] [if you know pye_ledger] [when ladyKnows(lady) and not saleRevoked(lady)] Tell the Lady what the paper she signed in the spring really was
+MISS (says the Lady slowly). A letter to my bank. She read it to me. I signed where she put my finger.
+*She is silent. Then, without raising her voice at all:*
+MISS. Dorothea.
+*Mrs Pyecroft comes out from behind the inkwell, very small and very straight, and stands in the light, and does not look away.*
+THE LADY (says the Lady). Eleven years without wages. Is that in your ledger too?
+MISS. Yes, Miss Whitbread.
+MISS. Then why did you not ask me?
+*And Mrs Pyecroft's face does something you did not expect: it crumples, like a child's.*
+MRS. You never asked me anything. Twenty-two years. You never once asked me anything at all.
+*The Lady looks at her: at the small black dress, the pen, the ink on the second finger.*
+MRS (she says). No. I did not.
+*Then:*
+MRS. The paper is void, and I shall say so to whoever asks. And you shall have your four hundred and forty crowns, Dorothea, and a cottage, and I am sorry.
+(Assert saleRevoked(lady).) (Assert pyeTurned(pye).)
+> [id lady_mother] [once] [when ladyKnows(lady) and carries(actor, mama_letter)] Give the Lady her mother's letter, from the vault
+*She knows the hand before she has the glass up. She sits with the letter unread in her lap while the light moves across the chart. Then she reads it. You watch her read it: the glass going along the lines, and stopping, and going back, and stopping. I saw her. When she reaches the end she folds it, very precisely, in its old folds, and holds it against her chest with both hands, the way you would hold a small animal that might get away.*
+MISS (she says). She saw. She saw, and she sent me away so that no one would look at me the way they would have looked at her.
+*Her face is wet.*
+MISS. And she left the grating open. Every winter.
+*She is quiet.*
+MISS. Three hundred years I thought she was the one person in the world who knew I was lying.
+*And then, at last, she laughs, a real laugh, enormous, so that the windows ring.*
+MISS. Oh, Mama. You coward. You dear.
+(Spend mama_letter from actor.) (Assert motherDelivered(lady).)
+> [id lady_joss] [once] [if you know joss_taken] [when ladyKnows(lady) and not jossTold(lady)] Tell the Lady about Joss Tenter, and her cat
+*She listens without moving: the first night, the boy of nine who went out onto the flagstones to see her because everybody had said all his life that one day she would come, and what the Bishop did with him until morning. When you have finished she says, 'Joss,' as if she were writing it down. 'Joss Tenter.' And then, very low: 'I heard it. That first night. I heard something crying in the Hall and I put the pillow over my head, because I thought it was me.'*
+(Assert jossTold(lady).)
+> [id lady_cat] [once] [when ladyKnows(lady) and not belled(bishop)] Tell the Lady what her cat does at night
+THE LADY (appalled). The Bishop? Oh, the Bishop. He lost his bell in the carriage; I have it in my reticule.
+*She feels in a bag by her chair, and brings out a silver bell you could bathe a child in, and rings it, and somewhere upstairs a cat lifts its head.*
+MISS. He shall wear it night and day. And he shall sleep shut in my room.
+*She puts the bell away.*
+MISS (she says) (and when you tell her yes, she laughs until she has to hold the table). Your Court held a council about belling him, I suppose.
+(Assert belled(bishop).) (Assert catShutIn(bishop).)
+---
+EVENT cat_shut_in when catShutIn(bishop) and not catAway(bishop) and prowling()
+(Assert catAway(bishop).)
+---
+SCENE lady-regiment with lady
+> [id lady_regiment] [once] [if you know regiment_orders] [when ladyKnows(lady) and not standDown(regiment)] Tell the Lady that her Tin Regiment is still fighting
+MISS (CONT'D). My soldiers?
+*The Lady's whole face changes; for a moment, under the lines, she is eight.*
+MISS. Captain Ordinance? Still?
+*You tell her: three hundred and twelve years; no little person taken by a mouse; the winder in the ark. She is quiet.*
+MISS (she says). I told them never to stop. Children say never.
+*She takes a sheet of paper and writes on it, large, and blots it, and holds it out to you, pinched in two fingers like a sail.*
+MISS. Pin it on the gate. They will know my hand.
+*It says: THE WAR IS OVER. YOU MAY REST. WITH LOVE AND THANKS, E. W.*
+(Assert standDown(regiment).) (Assert tolerates(regiment, party).) (Assert peaceable(regiment).)
+> [id lady_clock] [once] [if you know tobit_wants] [when ladyKnows(lady) and not tobitHonored(tobit)] Tell the Lady that the Winders kept her clock
+MISS (CONT'D). Kept it?
+*You tell her about the Winders: two hundred years of oil and no winding, the Day of the Going, Prior Tobit's benches under the weights. The Lady listens with her eyes shut.*
+MISS (she says). I stopped it. With my finger, going out. So that it would still be today.
+*She opens her eyes.*
+MISS. I had forgotten. Three hundred years, and I had forgotten that, and they remembered it for me.
+*She is quiet a moment.*
+MISS. Tell the Prior he may wind it now. Tell him, from me, that it is today.
+(Assert tobitHonored(tobit).)
+> [id lady_corwen] [once] [when ladyKnows(lady) and letterRead(lady)] Ask the Lady about Corwen
+THE LADY. Corwen Ashgrove. The Ashgroves had the next valley. He was slow. Everybody said so: slow to speak, slow to laugh, slow to grow; he was a head shorter than me at twelve.
+*She smiles.*
+MISS. He said he would wait at the stone on the moor. I never had his letter, until this week. Three hundred years I thought he had not written.
+*She looks out of the window, toward the moor.*
+MISS. There is a stone up there that the village says is a giant who sat down to wait. I always thought it was a story. I thought most things were stories.
+*She is quiet.*
+MISS. I have written to him. If it is him, I should like him to know I came home.
+> [id lady_house] [once] [when ladyKnows(lady) and (knows(actor, concern_heard) or knows(actor, sale_rumour) or knows(actor, pye_ledger)) and not willWanted(lady)] Ask the Lady what will become of Hollins when she is gone
+THE LADY. There are no Whitbreads. There is a cousin in Sabine's country who would sell it for its stone before I was cold.
+*She looks round the room, at the shelves, at the dark where the walls are.*
+MISS. And there are six hundred people who have lived in it longer than I did, and kept it, and kept my clock.
+*She sits up.*
+MISS. Then I shall make a will. A proper one, in my hand or one I own, witnessed, lodged. Find me a notary, and somebody to write large. My hand shakes.
+(Assert willWanted(lady).)
+---
+SCENE saltash-come with saltash
+> [id saltash_come] [once] [when willWanted(lady) and not willMade(lady) and not following(saltash, actor)] Ask Mr Salcombe to come into Hollins with you, to witness the Lady's will
+*Mr Salcombe is putting on his coat before you have finished.*
+MR. Her will. Hers. In the house.
+*He takes his pen-case, a stick of wax, his seal, and, after a moment's thought, his hat.*
+MR. My clerk will be the second witness; he's in the back pretending to copy. Toller!
+*A youth with ink on his nose appears.*
+MR SALCOMBE (says Mr Salcombe). Lead on. I have lived on her doorstep fifty-one years. Lead on.
+(Assert acceptsEscort(saltash, actor).) (Assert following(saltash, actor).)
+---
+SCENE lady-will with lady
+> [id lady_will] [once] [when ladyKnows(lady) and willWanted(lady) and not willMade(lady) and following(saltash, actor) and (travelsWith(sorrel, actor) or pyeTurned(pye))] Ask the Lady to make her will now, with Mr Salcombe to witness
+*It is done at the Lady's table, in the window light. Mr Salcombe stands on the inkwell's rim to read the forms aloud; the Lady says each sentence after him, slowly, in her enormous careful voice; and the writing is done large, walked across a sheet of her paper with a broom, in a hand she has looked at and owned as hers: I, ERMENGARDE WHITBREAD OF HOLLINS, BEING OF SOUND MIND, which makes her laugh, LEAVE THE HOUSE AND LANDS OF HOLLINS, AND ALL IN IT, TO THE PEOPLE WHO LIVE IN ITS WALLS, IN COMMON, FOR EVER. She signs it with the mast of a pen, a signature as long as a street. Mr Salcombe and Toller sign under it, very small. Then Mr Salcombe rolls it, which takes all three of you, and seals it.*
+MR. Lodged, (beat) as soon as I am down the ladder.
+(Assert willMade(lady).) (Assert willLodged(lady).) (Retract following(saltash, actor).) (saltash to saltash_office)
+---
+SCENE saltash-deed with saltash
+> [id saltash_deed] [once] [when carries(actor, deed) and not deedLodged(party)] Give Mr Salcombe the deed of Hollins, to lodge it in his strongbox
+*Mr Salcombe takes the roll in his arms like a man taking a sleeping child, and has to sit down under it. 'Hollins,' he reads, from the seal. He gets up and unlocks his strongbox and puts the deed in it, which fills it, so that he must take out three other men's wills and put them on the desk. He locks it. 'It lies with me,' he says, 'until whoever has the right to it comes for it.' He puts the key on his watch-chain.*
+(Spend deed from actor.) (Assert deedLodged(party).)

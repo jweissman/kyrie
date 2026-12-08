@@ -1,0 +1,119 @@
+---
+id: dorothea
+title: The Dorothea
+description: Skerrow: forty-one souls, a winter coming, a lease held by a factor who wants a different thing from the Pharos than the island does, and a keeper who will not say what she will take for it.
+---
+PERSON gull: Hester Gull, at gull_room
+Role "keeper of the Gull". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+Sells rations for 2 coin from 6. Sells rag_paper for 1 coin from 4.
+*Hester Gull has kept the Gull for thirty years and the debts of the island for thirty-one, and she keeps both with the same flat hand.*
+HESTER. You came on the Dorothea. Then you'll want to know who owes what. Everybody owes everything. It's how an island holds together.
+AGAIN:
+*Hester Gull has added a line to the slate behind her. You do not see what it says, and she does not offer.*
+HESTER. Everybody owes everything. You are on the slate now. It is no insult; it is where I keep the people I mean to remember.
+---
+PERSON kestle_jory: Jory Kestle, at green
+Role "fisherman, the keeper's brother". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*A big man mending a net on the green, with three children under it and a fourth on his shoulders. He does not stop mending.*
+JORY (he says). You'll have been told about the Pharos. You'll have been told my sister keeps it. You'll not have been told what a family eats on in a winter when the cod don't come.
+AGAIN:
+*Jory Kestle has a different child on his shoulders.*
+JORY (mending). The cod have not come. You have the look of a person who might know why. I have the look of a person who does not want to be told.
+---
+PERSON marl: Silas Quillon, at gull_room
+Role "agent of the Orsett factor". Ancestry human. Calling bard. Level 3. Pronouns he. Manner jovial.
+Likeness "merchant".
+*A neat man in a neat coat, with a ledger open before him on the Gull's long table and a cup of the Gull's tea untouched at his elbow. He rises for you, which nobody else has.*
+HESTER (CONT'D). Silas Quillon, of Orsett. Agent. I'm here for the lease, and a matter of old metal. I'm told I'm not liked. I find it never matters.
+AGAIN:
+*Silas Quillon rises again, and is again the only one in the room who has.*
+SILAS. Back. And I am no more liked, I find, though I take comfort that it never matters. The lease is not signed, the old metal is not sold, and I am enjoying the island more than I expected. How are you getting on with it?
+---
+PERSON islanders: the people of Skerrow, at green
+Role "islanders". Ancestry human. Numbers 5. Peaceable.
+---
+SCENE gull-island with gull
+> [id gull_island] [once] Ask Hester Gull how Skerrow lives
+HESTER GULL. On fish, sheep and the Dorothea. The Dorothea brings salt, lamp-oil and news, and takes our dried cod. The lease on the landing is the Orsett factor's, so a third of every landing goes to Orsett. And the Pharos...
+*She snorts.*
+HESTER. The Pharos earns us nothing. A ship that sees it does not pay, and a ship that does not see it cannot. It is a lamp, and you keep a lamp.
+---
+SCENE marl-offer with marl
+> [id marl_offer] [once] Ask Silas Quillon what he wants with old metal
+SILAS QUILLON (pleasantly). The bronze in the Pharos. A plate in the wall that no one can read, and a lens-frame, and a reflector that's worth, I'm told, a hundred and forty crowns to a foundry. The island gets sixty down, and the lease waived for ten years. Winter, you see, comes.
+*He turns a page.*
+SILAS. They give me their answer at the Gull on the second evening. I do not hurry a man who is going to say yes. Jory Kestle holds the pen, whatever his sister holds.
+*He smiles.*
+SILAS. I am not your enemy. Think of me as a man who can count.
+(marlOffered)
+// The same buyer as the one on the coast road in the country behind (Merrowdale's Heron sells him bell-bronze by the
+// pound): said as a trade, not as a plot, and only to someone who has already heard the offer.
+> [id marl_others] [once] [if marlOffered] Ask Silas Quillon who else sells him old metal
+SILAS QUILLON (and smiles at the page). Everyone with a bell they have stopped hearing. Sluice-gates. Weir-teeth. A barge-master up a beck in the hills who brings me a dozen green teeth a year, and tells her hands they are ballast. It is a most agreeable country: it keeps the old things where I can find them, and no one asks what they were holding up.
+*He caps the ink.*
+SILAS. The Pharos is the first lamp I have been offered. I confess I find it more difficult. A lamp is not a thing one weighs.
+---
+SCENE jory-winter with kestle_jory
+> [id jory_winter] [once] Ask Jory Kestle about the winter
+JORY. It's the sixth bad cod season in nine. Hester's got every house in the book. Marren thinks I want to sell the Pharos. I want to sell it as a man wants to cut his hand off: I'd rather have a hand, and I'd rather eat.
+*He looks up the hill at the tower.*
+JORY. My children have never once been warm in a room with that light in it. They don't know what it's for. I don't, either.
+---
+SCENE kestle-lamp with kestle
+> [id kestle_lamp] [once] Ask Marren Kestle what the Pharos is for
+*She sits back on her heels.*
+MARREN (CONT'D). The first night my father let me trim it I asked him that. He said: it is for whoever is out there tonight. And I said: who is out there? And he said, you won't know till they're not.
+*She puts the rag down.*
+MARREN. I have been asked what I'll take for it nine times in twenty years. I have never once been asked what it's for, except by a child.
+> [id kestle_table] [once] Ask Marren Kestle about the bronze table in the lamp room
+MARREN (she says). The Prefect's Table. That's what my family calls it. I've never known what it says. It's been scrubbed so many times by so many Kestles that half of it's polish. One column is Aenean numbers, and I can count in those. The other...
+*She shakes her head.*
+MARREN. My mother said the other column is the part the Prefect didn't write. She said somebody else wrote it first.
+(learn table_seen)
+---
+EVENT rubbing_given when rubbed(party) and not given(rubbing)
+(+1 rubbing) (Assert given(rubbing).)
+---
+EVENT marl_buys when watch(clock) >= reachedAt(hull) + 132 and arrived(hull) and not marlSold(party) and not jorySways(party) and marlOffered(party) and not routed(ring)
+*In the evening, at the Gull, Jory Kestle puts his name to Silas Quillon's paper. Nobody looks at him. He signs it the way a man puts down a child he has carried too far, and goes out into the dusk without his cap.*
+(marlSold)
+---
+EVENT marl_leaves when jorySways(party) and not keptLamp(party) and arrived(hull)
+*Silas Quillon closes his ledger, rises, and shakes the company's hands one by one.*
+SILAS. I count. I counted wrong. I'll be back when the lease is up, and the island will have a different winter.
+*He takes the Dorothea's last place home.*
+(keptLamp) (Retract at(marl, gull_room).)
+---
+SITUATION lamp-out-scene at green
+[if lampOut] *The Pharos hill is dark. Where the lamp-room window was, a rectangle of darker dark; and at the foot of the hill a barrow with a plate in it, green-black, polished. Marren Kestle is sitting on the wall with her knees up and her back to the sea.*
+---
+// Quillon sells what he buys. If the Exchange that would take the plate has fallen in the country behind the passage,
+// Quillon has a lot of old bronze and nobody to sell it to, and the island's winter is the only winter.
+EVENT marl_no_buyer when routed(ring) and arrived(hull) and not keptLamp(party) and marlOffered(party)
+*A letter has come on the Dorothea's mail-bag for Silas Quillon, from Orsett, and he reads it standing in the Gull's kitchen with his tea going cold.*
+SILAS (to the room). The Exchange has closed its yard. It seems I am a man with a lease and no foundry.
+*He closes the ledger and thanks Hester Gull for the tea.*
+(keptLamp) (Retract at(marl, gull_room).)
+---
+SCENE marl-book with marl
+> [id marl_book] [once] [unless leafSkerrow] [when leaves(actor) >= 2] Put what you have read to Silas Quillon
+*He does not close the ledger. He turns it round to face you, and pushes it across, which is the rudest thing he has ever done.*
+SILAS (he says). I was told it was scrap. Bronze, and old glass, and a lease on a landing. I counted. I did not ask what the glass was for.
+*He taps the right-hand margin.*
+SILAS. I see I am the last of four.
+*He takes his tea.*
+SILAS. Read what you like.
+(leafSkerrow) (Increase leaves(actor) by 1.) (learn leaf_skerrow_d)
+> [id marl_ranks] [once] Ask Silas Quillon whom he answers to
+QUILLON. The Factor, who is in Orsett at this season, or at the Ness. And over her the Principal, whom I have seen twice, at a distance, in a good light.
+*He closes the green cover for emphasis.*
+SILAS. I am an Agent. It is a post. The rank above is a sort of weather.
+(knowsRanks)
+---
+SCENE kestle-oil with kestle
+> [id kestle_oil] [once] [unless lampOut] [when leaves(actor) >= 2] Tell Marren Kestle what the House's ledgers say of the other lights
+*She listens with the rag in her hand, and when you have finished she sits for some time.*
+MARREN (she says). Three. Three lights dark, and the Pharos the fourth. I thought we were the only one.
+*She gets up.*
+MARREN. There is a store under the tower. Oil, in kegs. A keeper's oil is for whoever is out there. Take three. Don't tell me where they go; tell me when they are lit.
+(Give 3 dorothea_oil_keg to actor.)

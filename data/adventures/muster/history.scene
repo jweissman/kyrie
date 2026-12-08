@@ -1,0 +1,44 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+SCENE ostrander-annals with ostrander
+> [id ostrander_annals] [if you know rufus_1] [when admitted(party) and not annalsOpen(party) and not told_ostrander(party) and not sealNoted(party)] Ask the Archivist to open the Annals
+*He lifts down a book that takes both arms.*
+TIBERIN (CONT'D). Eleven hundred and four years, mostly weather and who was Prefect. Four years are written in red.
+*He keeps his hand on the cover.*
+TIBERIN. I show the red ones to someone who has sworn on the shrine lamp not to use them against the valley, and who has brought me one thing I do not already know. You have brought Rufus. Swear.
+(Assert annalsOpen(party).)
+> [id ostrander_gold] [once] [if you know schism_known] [unless you know gold_known] [when annalsOpen(party) and ostranderSwore(party)] Ask the Archivist where the Hearth hid the Eagle's wings
+*Ostrander does not answer for some while. He takes down a ledger of vine-house rents and turns it to a page where one farm is let for forty years at a rent of nothing.*
+TIBERIN. The old farm under the terraces. You swore on the lamp. I have broken no oath of mine by letting you read a rent-roll.
+(learn gold_known)
+> [id ostrander_wife] [when annalsOpen(party) and ostranderSwore(party)] Ask the Archivist about the year of the second wife
+*'The year two hundred and twelve,' says Ostrander. 'The Prefect Aulus was an Eagle, and his wife an Eagle's daughter, and he thought she was barren. So he took a second wife from the Hearth, a farmer's girl with no schooling. And the first wife lived. The valley has eaten at two tables since.' He taps the line. 'The Prefect eats at the Eagles' table one day and the Hearth's the next. Nobody remembers why. Nobody has broken it.'*
+(learn second_wife_known)
+> [id ostrander_plague] [when annalsOpen(party) and ostranderSwore(party)] Ask the Archivist about the plague winter
+TIBERIN (CONT'D). Six hundred and forty. One in three.
+*Ostrander turns a page.*
+TIBERIN. The Sending was due and the lot fell on a girl of nineteen, and she walked out of the gate with the pouch and fell down dead on the path with her white cord on. Nobody touched her for a day. Since then the courier wears a white cord. It is not for mourning. It is so the valley knows whose turn it was, if there is no one left to say.
+(learn plague_winter_known)
+> [id ostrander_schism] [when annalsOpen(party) and ostranderSwore(party)] Ask the Archivist about the Schism of the Standard
+OSTRANDER (in the voice of a man reading a charge sheet). Eight hundred and seventy-one. A young Aquilifer proposed in the evening call that the standard be carried north with the Sending and put into the Emperor's hand. The Eagles roared. The Hearth said nothing. In the night the wings were taken. In the morning a brass eagle in a skin of bronze stood on the pole, and the Aquilifer, who loved the old bird more than his mother, hanged himself in the shrine.
+*He shuts the book.*
+TIBERIN. Three days of fighting in the forum. A man killed. The Eagles have said since that the Hearth stole the gold. The Hearth has said nothing at all.
+(learn schism_known)
+> [id ostrander_two] [if you know schism_known] [when annalsOpen(party)] Ask the Archivist about the year of two Sendings
+*'One thousand and two. The Annals say the Eagles' courier went, as ever. In the margin, in a hand I do not know, one word: BOTH. A courier from the Hearth, by the goat path, in the night.' He taps it.*
+TIBERIN (CONT'D). Neither came home. I have looked for the second name for thirty years.
+(learn two_sendings_known)
+---
+SITUATION beam-scene at archive
+*A roof-beam of black cedar runs the length of the Archive, and cut along its underside, in small even notches grouped in fives, is a tally that goes from the north wall to the south. The last groups are fresh and pale. There are, you count idly, a great many.*
+---
+SITUATION two-tables at praetorium_hall
+[if you know second_wife_known] *Two tables stand in the hall's end, set for a meal, one with red cloth and one with brown. The Prefect, you notice, is at the red one today.*
+---
+SITUATION white-cord at gate
+[if you know plague_winter_known] [as sign] *On a peg inside the gate hangs a white cord, worn to a grey rope, waiting for the spring.*
+---
+SITUATION schism-scar at forum
+[if you know schism_known] *On the paving at the foot of the standard's pole there is a darker patch, worn smooth. Nobody walks on it. The children step round it.*

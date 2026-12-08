@@ -1,0 +1,20 @@
+---
+id: dorothea
+title: The Dorothea
+---
+PERSON dor_counting_leader: Captain Gannet Dorr, nowhere
+Role "a press-captain who treats deckhands as freight on the Dorothea’s manifest". Ancestry human.
+Calling warrior. Level 5. Temperament proud. Uses go, assail. Plans 5 steps.
+WARNS:
+*Captain Gannet Dorr has closed the quay road with a chain. His press-gangers are ready to take the Dorothea’s crew.*
+---
+PERSON dor_counting_party: the three quay press-gangers, nowhere
+Role "port press-gangers trained to clear a quay before a ship sails". Ancestry human. Calling warrior.
+Level 2. Numbers 3. Temperament obedient. Uses go, assail. Plans 4 steps.
+WARNS:
+*Three press-gangers carry cudgels and a coil of chain. They wait for the Dorothea’s deckhands to come ashore.*
+---
+SCENE dor-ri-help with bascom
+> [id dor_ri_help] [once] [unless dorRiHelped] [when befell(company_sworn_ri)] Ask Captain Bascom for netting for the Rì’s shore party
+*Captain Bascom gives you a length of tarred netting. “Lay it where a press-gang must run. It will catch a boot before it catches a man.”*
+(dorRiHelped) (booked) (+1 dorothea_netting)

@@ -1,0 +1,138 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+SITUATION road-scene at road
+*The road comes up out of the lowlands to a ford and a huddle of grey houses with the fells standing behind them like a wall. A paved road, wider than any farm road, goes into the mountains from the far side of the village and is lost in a mile.*
+---
+SITUATION green-scene at green
+*Kell Ford is thirty houses round a trough. The last fire in the country that anyone will admit to burns in the inn, and the store sells rope and pitons to people who are not going anywhere. A notice-board stands by the trough. Three ways leave the green for the hills: a gorge, a causeway, a goat track.*
+---
+SITUATION taproom-scene at taproom
+*A long low room with a hearth big enough to roast a goat, which is what it is for. Every beam has a name cut in it, and a date, and a place: Septimus, Octavius, the Eagle. Nobody has added one in thirty years.*
+---
+SITUATION counter-scene at counter
+*A store of rope, spikes, felt, firewood and tents, kept by Gil Pryor, who has never seen anyone finish the journey he equips.*
+---
+SITUATION gorge1-scene at gorge1
+*The Low Road follows a river into a gorge so narrow that the old paving is broken where the walls have leaned in. The water is loud and clear. Comfrey grows in the wet below the road, and bruisewort in its cracks.*
+---
+SITUATION gorge2-scene at gorge2
+*The gorge bends and the road goes under the river at the bend, paved still, a thumb of water over it in a dry week. In the walls above, a high-water line of silt and dead grass shows where the river has been in thaw.*
+---
+SITUATION causeway1-scene at causeway1
+*The Old Causeway runs along the top of a ridge on a bank of packed stone, dry and straight and far longer than the gorge. Every mile there is a milestone with a wheel and a number cut in it, and the numbers count down.*
+---
+SITUATION causeway2-scene at causeway2
+*Open ridge in every direction, with the road a pale line through heather. A dead sheep lies on the paving, not eaten but opened, and tracks cross the road in the dust: broad, four toes, no claw-marks to the front. A wolf's.*
+---
+SITUATION causeway3-scene at causeway3
+*The causeway dips toward a hollow where the last stones of a guard-post stand. Beyond it, in a fold of the hill, a roof.*
+---
+SITUATION track1-scene at track1
+*A path no wider than a goat, climbing the hill on the west of the gorge among rocks the goats have worn smooth. Nothing marks it. If you did not know it you would not find it.*
+---
+SITUATION track2-scene at track2
+*The goatherds' track goes straight up a face of broken rock where the goats go and people have to think. Pitons have been driven in the cracks, rusty and certain.*
+---
+SITUATION septimus-scene at septimus_hall
+*The Mansio Septimus is a day's march from anywhere and has a roof: a long hall with a cracked vault, a hearth, and a wall of soldiers' scratches. SEPTIMUS, the lintel says, and under it a cohort and a count of days since the last pay. Three roads leave: the High Road, the Gallery, the Ledge.*
+---
+SITUATION high1-scene at high1
+*The High Road goes up on to a bare shoulder of the fell and is the plainest road in the world: paved, wide, dry, and open to the sky for as far as the eye goes. The old soldiers' road-menders cut a covered shelter into the rock here, a stone's throw off the road, and nobody has put anything in it.*
+---
+SITUATION high2-scene at high2
+*The open stretch. There is nowhere to stand but on the road. Bones lie in the paving's cracks, small ones, bleached, and a smear of white lime on a boulder. On the wide flag you are standing on is a stain the shape of a man, and it is not old.*
+---
+SITUATION eyrie-scene at eyrie
+*A shelf of rock on the shoulder of the fell, strewn with bones and half-crushed stone. A heap of bracken, charred where something breathes on it, is nest enough for the one thing that lives here.*
+---
+SITUATION gallery1-scene at gallery1
+*A mouth in the fell, arched in dressed stone, with the legion's wheel cut over it. Cold, stale air breathes out. A mule would balk at the dark, and so does the goatherd.*
+---
+SITUATION gallery2-scene at gallery2
+*The Gallery: a paved tunnel cut by legionary engineers through the heart of the fell, a mile of it, black. The air is thick and sweet. A candle gutters low.*
+---
+SITUATION gallery3-scene at gallery3
+*A great arch, the third in the Gallery, where the legion's engineers put a bridge over a crack in the mountain. The roadway is paved and level. The span has been rotting since the legions went.*
+---
+SITUATION ledge1-scene at ledge1
+*A shelf cut into the cliff above the High Road, narrow, no more than the width of a man and a mule, the legion's survey path for the road-menders. It is out of the sight of the sky from above, and the stoop of a wyvern cannot find it.*
+---
+SITUATION ledge2-scene at ledge2
+*The Ledge narrows. Below it the fell drops to a green valley, three thousand feet. The old hand-rail sockets are cut at every pace and there is no rail in them.*
+---
+SITUATION octavius-scene at octavius_hall
+*The Mansio Octavius: a roofed hall in the lee of a rock, one wall gone to the sky, a hearth, and a scribe's bench. A satchel hangs on a peg. OCTAVIUS, says the lintel, and the number of days since the last pay is larger than at Septimus.*
+---
+SITUATION via-n-scene at via_n
+*The road runs out on to the Great Viaduct and stops. Nine arches carried it over the river four hundred feet below; the fifth has gone. The paving ends on air, and on the far side of the gap the road begins again, as if nothing had happened. The wind comes up the gap in a long roar.*
+---
+SITUATION parapet-scene at parapet
+*The parapet, a foot and a half of dressed stone along the broken edge, with the wind trying to peel you off it. Pitons driven in a crack of the parapet make something to clip to.*
+---
+SITUATION rubble-scene at rubble
+*The fallen fifth arch lies in the gorge in a slope of blocks as big as carts, leaning on the north pier. Climb it, and the other side is a wall.*
+---
+SITUATION river-n-scene at river_n
+*The river runs between the piers of the Viaduct, loud and brown, and the north bank is a bar of shingle. Overhead the nine arches go away like a row of teeth with one missing.*
+---
+SITUATION river-s-scene at river_s
+*The south bank of the river, a cobble beach under the abutment. The stonework goes up, sheer, with iron rungs let into it once, and a few left.*
+---
+SITUATION via-s-scene at via_s
+*The far end of the Viaduct, with the road beginning again. A single milestone stands at the abutment, the legion's wheel cut on it, and under it in a later hand: A DAY TO THE LAST. The paving beyond is swept in places, by someone, once a year.*
+---
+SITUATION eagle-scene at eagle
+*The Mansio of the Eagle is a fort of dressed stone with its roof off: four walls, a gate-arch, and the sky. Stacks of leather courier-pouches lie in the angle of the wall, rotted and sealed, each tagged in a clear square hand. An eagle is cut over the gate, and a wheel under it.*
+---
+SITUATION bog-scene at bog
+*A bog of red moss and standing water behind the fort, with cloudberry on the hummocks, the amber fruit just showing among the leaves.*
+---
+SITUATION hollow-scene at hollow
+*A hollow behind the fort, out of the wind, with a stand of thorn and a patch of green turf that stays green. The air here is warmer than it ought to be.*
+---
+SITUATION pass-n-scene at pass_n
+*The road climbs to a notch in the fell where two crags nearly meet. On the crag is a house, and the road goes through the house. There are very large footprints in the snow-melt and the dung of a creature that eats grass and bone.*
+---
+SITUATION roadhouse-scene at roadhouse
+*The road-house of the Pass: a hall of dressed stone built to hold a hundred soldiers, which holds one giant. The roof is up. The road goes in at one door and out at another, through the middle of a room full of heaped fleeces and the biggest hearth in the fells.*
+---
+SITUATION goat-path-scene at goat_path
+*A shelf on the crag above the road-house, with a roof of rock and a view down through the smoke-hole to the giant's hearth. The goat path goes along it in a line of droppings.*
+---
+SITUATION pass-s-scene at pass_s
+*The head of the descent. South of the Pass the fells fall away, and a long valley opens, green and terraced, and in it a smoke that goes straight up.*
+---
+SITUATION descent-scene at descent
+*The Descent goes down in long paved zigzags, kept. Someone has swept the paving. There are fresh-cut wheel ruts. Far below, a white wall with a gate.*
+---
+SITUATION gate-scene at gate
+*A gate of dressed stone with a bronze eagle over it, burnished. A clean paved road runs through it into a town of tiled roofs, and on the wall above stand soldiers in red cloaks, with spears, who have been watching you come down for an hour.*
+---
+SITUATION forum-scene at forum
+*A forum paved in grey stone, with a well, an altar, and a bronze standard of an eagle on a pole in the middle. Everything is swept. People in red and brown wool stop what they are doing and look at your boots.*
+---
+SITUATION praetorium-scene at praetorium_hall
+*The Praetorium: a basilica hall with a tribunal at the end and a plain chair on it. On the walls are the cohort's tablets, in rows, one for each year since the Muster marched out: ANNO CIV, CVI, CVII to MCIV.*
+---
+SITUATION prefect-scene at prefect_room
+*A small room with a table, a brazier and a map of the road drawn on a goatskin. The map ends at the Eagle.*
+---
+SITUATION barracks-scene at barracks
+*A parade ground of beaten earth where boys with wooden swords are being shouted at by a woman with a cane. A line of spears stands in the rack.*
+---
+SITUATION granary-scene at granary
+*A stone granary on pillars, full. Sacks of barley and dried trout in brine are stacked to the beams, and on a tally-board at the door is written, in chalk, how many days the valley can eat if the road is not opened.*
+---
+SITUATION apothecary-scene at apothecary
+*A herb shop of the old school: bundles hung from the beams, rows of jars with Aenean names, a bench and a pestle. The smell is a mountain in summer.*
+---
+SITUATION archive-scene at archive
+*A long low archive of cedar presses and scrolls, lit by one lamp. A table holds a single book bound in red leather with a wheel stamped on it.*
+---
+SITUATION shrine-scene at shrine
+*A shrine of the Eagle: a small round room with a bronze bird on a plinth and a lamp that has not gone out in eleven hundred years. A hundred scraps of wax tablet are tucked in the cracks: prayers for a letter.*
+---
+SITUATION terraces-scene at terraces
+*Vineyard terraces cut into the hillside, walled in dry stone, rows of vines tied up with osier. An old man in a red cloak is talking to a vine.*

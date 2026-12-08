@@ -1,0 +1,146 @@
+---
+id: dorothea
+title: The Dorothea
+description: Tolleth, a salt-and-herring port at the end of a long road; the ketch Dorothea at her quay; and her calls: Skerrow, a night and a morning out, where a lamp has burned since before the roads; Port Ness, the salt; the Antlers, a night away among the stacks. All of it is the paper of a counting-house in Orsett.
+---
+SCENE seat-reflection with bascom
+> [id seat_reflection] [once] [if you know rune_sells] Ask Bascom whether Rune should take all the blame
+*Bascom counts the casks once more.*
+CAPTAIN (CONT'D). A light cannot burn on a captain's good name. Neither can a kingdom.
+*She takes a creditor's letter from inside her coat.*
+CAPTAIN. Rune sold the oil for my debt. The court calls him a thief and calls me reliable.
+*She puts the letter beside the ledger.*
+CAPTAIN. I shall sail to Dun Rì with both accounts. If they offer to forgive me alone, you will know what their mercy costs.
+(learn seat_witness)
+---
+SITUATION road-scene at road_end
+*The coast road comes down off the moor to a harbour the colour of slate, with a smell of tar and herring on the wind. Masts stand in it close as reeds, and beyond the harbour mouth a grey line that might be cloud or might be an island.*
+---
+SITUATION quay-scene at quay
+*Tolleth quay: a curved stone wall, bollards worn to the shape of ropes, barrels in rows, gulls. A notice board outside the harbourmaster's door gives the tides and the sailings in chalk: ORSETT, WED. PORT NESS (SALT), SAT. THE ANTLERS, WHEN THE PILOT IS SOBER. SKERROW, THE NOON EBB (DOROTHEA). ASHKELD (STONE), THREE DAYS, WHEN THE HOUSE REMEMBERS. MANGROW (BARK), FIVE DAYS SOUTH, FEVER ALLOWING. Under it, in another hand and a different chalk, a column of names with a cross against each, and the heading LOST THIS YEAR: MARY ANN, THE COMBS, LAMMAS. ROSA LIND, THE HOLM BAR. TERN, THE ANTLERS RACE. A fourth line has been begun, and rubbed out, and begun again. Each sailing is chalked with a small key-and-ring at the end of its line, the way a brewer brands a cask.*
+---
+SITUATION taproom-scene at taproom
+*A low taproom full of men with salt in their hair, and a fire that smokes when the wind is in the west. A slate by the door has names on it, and sums.*
+---
+SITUATION shop-scene at shop
+*Garrick's: rope in coils like sleeping snakes, tar in kegs, oilskins on pegs, a rack of lead-lines. The smell is enough to give a landsman a headache and a seaman a sentimental turn.*
+---
+SITUATION office-scene at harbourmaster
+*A narrow room with a tide-table on the wall as long as a man, a barometer that has not been believed since it was hung, and a ledger of sailings in a neat hand, ruled in two columns, the right-hand one headed in small capitals W.R. and not read.*
+---
+PERSON bascom: Captain Ingrith Bascom, at quay
+Role "master of the ketch Dorothea". Ancestry human. Calling ranger. Level 4. Peaceable. Pronouns she.
+Manner stoic. Likeness "sailor".
+*A broad woman in a man's coat, a clay pipe unlit between her teeth, stands with her arms folded at the foot of the Dorothea's gangway, counting casks as they go up. She counts them again as you speak to her.*
+CAPTAIN (she says). Passage to Skerrow. A night and a morning if the wind holds, two days if it doesn't, and I don't discuss the other thing.
+AGAIN:
+*Captain Bascom has stopped counting casks, which is a sign that all the casks are counted. 'Passage,' she says, round the pipe, 'and no discount for knowing me.' 'The tide waits for no one, and I am the tide's friend.'*
+---
+PERSON pellow: Wat Garrick, at shop
+Role "chandler". Ancestry human. Peaceable. Pronouns he. Manner jovial. Sells rope for 1 coin from 4.
+Sells rations for 2 coin from 6. Sells torch for 1 coin from 6. Sells dorothea_netting for 2 coin from 4.
+*Wat Garrick looks up from a coil he is whipping, and at your boots, and says that nobody goes to Skerrow in those, and then sells you something.*
+AGAIN:
+*Wat Garrick holds up a pair of boots, not yours, and shakes them to be sure they have no sea in them.*
+WAT (with approval). Better. Now you look like someone who has been told what to buy.
+---
+PERSON harbourman: Dacey Hoe, at harbourmaster
+Role "harbourmaster". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*Dacey Hoe does not look up from the ledger.*
+DACEY. Sailings are chalked on the board. The Dorothea goes on the noon ebb, Bascom's never missed a tide in her life and has no intention of starting on yours.
+AGAIN:
+*Dacey Hoe has rubbed out the Dorothea's time and chalked it in again an hour earlier, without comment.*
+DACEY. There. Now it is right. It was always right. I have only changed it to what it ought to be.
+---
+PERSON drinkers: the Anchor's regulars, at taproom
+Role "seamen and pilots' men". Ancestry human. Numbers 4. Peaceable.
+---
+SCENE drinkers-skerrow with drinkers
+> [id drinkers_skerrow] [once] Ask the regulars about Skerrow
+*'A night out, and nothing on it but sheep and a lamp,' says a man with one eye. 'The lamp's the Aeneans'. It's been lit since before there was a Tolleth, and the Kestles have trimmed it, father to son, and never once been thanked.' 'The Combs are what you want to mind,' says another. 'Not the sea, the Combs. They've a name for a ship that doesn't make the passage on the morning flood.' He doesn't say what the name is.*
+> [id drinkers_bascom] [once] Ask the regulars about Captain Bascom
+*'Honest,' says the one-eyed man, in the tone of a man giving a bad report. 'Owes the salt-factor in Orsett sixty crowns for the Dorothea's new keel, and the factor's wife's brother has the island lease. She'll make the passage if it kills her.' He drinks. 'It might.'*
+---
+SCENE bascom-passage with bascom
+> [id bascom_passage] [once] [unless booked] Ask Captain Bascom for passage to Skerrow
+BASCOM. Six coin a head, in coin, (beat) or a back at the casks till the tide, which I'll count as three. Cargo's salt for the island's pickling and lamp oil for the Pharos, and I'm forty casks short of a full hold and a day behind my debt.
+*She takes the pipe out.*
+CAPTAIN. Noon. I go on the noon ebb. If you are not on my deck at noon you are on my quay, and I'll be sorry for you in a general way.
+(asked)
+> [id bascom_why] [once] [if asked] Ask Captain Bascom why she sails to Skerrow
+CAPTAIN (CONT'D). To sell salt, and to buy fish, and because the lease on the island's landing is the Orsett factor's and the Orsett factor will have my keel for his brother-in-law by Michaelmas if I miss a call.
+*She looks past you at the grey line beyond the harbour mouth.*
+CAPTAIN. And because someone has to. The Pharos is lit. Do you know how many lights are lit on this coast that no one pays for? One. A lamp that was lit before Tolleth had a name.
+---
+SITUATION pay-fare
+> [id pay_fare] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 1] Pay Captain Bascom six coin for a passage to Skerrow
+*Bascom counts the coin twice into her palm and puts it away in a pocket that has seen it before.*
+CAPTAIN. Gangway's down. Mind the third rung.
+(time 1) (pay 6 gold) (Increase quantity(bascom, gold) by 6.) (booked) (paidFare)
+---
+SCENE bascom-calls with bascom
+> [id bascom_calls] [once] [if asked] Ask Captain Bascom where else she calls
+*'Skerrow, six coin; you know it. Port Ness, four: the salt. A long afternoon out, a night in the barn if you like, and back with the lighters' leavings. The Antlers, eight, on account of the race, and on account of the pilot, who is a man that has to be found sober.' She shifts the pipe. 'There is Ashkeld, twelve, three days south-west, if you like your supper warm. And Mangrow, sixteen, five days south, up a river: bark, and a fever for those who go in without netting. Most of them are the House's paper, as it happens, the House of Marchbank, Orsett. You'll find a man of the House on most of them. You'll know them by the colour of their books.'*
+(askedCalls)
+---
+SITUATION course-skerrow
+> [id course_skerrow] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and not sailed(hull) and bound(hull) > 1] Ask Captain Bascom to make her call Skerrow after all
+BASCOM. Skerrow, then. Six coin. Mind the third rung.
+(time 0) (Set bound(hull) to 1.) (Set seaEnd(hull) to 100.) (Set stayFor(hull) to 217.) (Set homeOpenAt(hull) to 32.) (Set homeSoundAt(hull) to 120.) (Set homeQuayAt(hull) to 160.)
+> [id course_ness] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and not sailed(hull) and (bound(hull) < 2 or bound(hull) > 2)] "Ask Captain Bascom to put in at Port Ness (four coin)"
+BASCOM (as if tasting it). Port Ness. Four coin. Salt and sulphur and a clerk who counts my casks twice. I'll be in by dusk.
+(time 0) (Set bound(hull) to 2.) (Set seaEnd(hull) to 56.) (Set stayFor(hull) to 96.) (Set homeOpenAt(hull) to 6.) (Set homeSoundAt(hull) to 34.) (Set homeQuayAt(hull) to 70.)
+> [id course_antlers] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and not sailed(hull) and (bound(hull) < 3 or bound(hull) > 3)] "Ask Captain Bascom to put in at the Antlers (eight coin)"
+*'The Antlers.' Bascom turns the pipe over and looks at it. 'Eight coin. There's a pilot, if he's sober. If he isn't I'll be asking you for a favour at the race.'*
+(time 0) (Set bound(hull) to 3.) (Set seaEnd(hull) to 88.) (Set stayFor(hull) to 130.) (Set homeOpenAt(hull) to 8.) (Set homeSoundAt(hull) to 64.) (Set homeQuayAt(hull) to 100.)
+> [id course_ashkeld] [if you are at quay] [if asked] [unless booked] [if askedCalls] [when at(bascom, site) and not sailed(hull) and (bound(hull) < 4 or bound(hull) > 4)] "Ask Captain Bascom to put in at Ashkeld, the burning island (twelve coin)"
+*'Ashkeld.' Bascom says it the way people say the name of a relative who has been in prison. 'Three days out and three back, and the House has not called there in two seasons. Twelve coin. I will not tell you it is a pretty place.'*
+(time 0) (Set bound(hull) to 4.) (Set seaEnd(hull) to 370.) (Set stayFor(hull) to 150.) (Set homeOpenAt(hull) to 8.) (Set homeSoundAt(hull) to 352.) (Set homeQuayAt(hull) to 388.)
+> [id course_mangrow] [if you are at quay] [if asked] [unless booked] [if askedCalls] [when at(bascom, site) and not sailed(hull) and bound(hull) < 5] "Ask Captain Bascom to put in at Mangrow, up the river (sixteen coin)"
+*'Mangrow.' Bascom takes the pipe out and looks into the bowl as into a well. 'Five days south and five back, and a pier I will not trust with a line. Sixteen coin. Buy netting from Garrick. I am not saying it for your sake, I am saying it because Mab will not stop.'*
+(time 0) (Set bound(hull) to 5.) (Set seaEnd(hull) to 660.) (Set stayFor(hull) to 200.) (Set homeOpenAt(hull) to 8.) (Set homeSoundAt(hull) to 656.) (Set homeQuayAt(hull) to 692.)
+> [id pay_fare_mangrow] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 5] Pay Captain Bascom sixteen coin for a passage to Mangrow
+*Sixteen coin, counted three times.*
+BASCOM. South, (beat) until the sea goes the colour of tea. Mind your hats.
+(time 1) (pay 16 gold) (Increase quantity(bascom, gold) by 16.) (booked) (paidFare)
+> [id pay_fare_ashkeld] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 4] Pay Captain Bascom twelve coin for a passage to Ashkeld
+*Twelve coin, counted twice.*
+BASCOM. South-west by west, (beat) until the sea goes the wrong colour.
+(time 1) (pay 12 gold) (Increase quantity(bascom, gold) by 12.) (booked) (paidFare)
+> [id pay_fare_ness] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 2] Pay Captain Bascom four coin for a passage to Port Ness
+*Four coin into the broad palm.*
+BASCOM. Salt. Mind your boots, the barn eats leather.
+(time 1) (pay 4 gold) (Increase quantity(bascom, gold) by 4.) (booked) (paidFare)
+> [id pay_fare_antlers] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 3] Pay Captain Bascom eight coin for a passage to the Antlers
+*Eight coin. Bascom counts it, and then looks along the quay for something she has not found.*
+CAPTAIN. The pilot. Find him before noon.
+(time 1) (pay 8 gold) (Increase quantity(bascom, gold) by 8.) (booked) (paidFare)
+---
+// The Antlers' pilot: asleep at the foot of the board, with his hat over his face. The race is not run drunk.
+PERSON rudd: Fenwick Pelham, at quay
+Role "pilot of the Antlers race". Ancestry human. Calling ranger. Level 3. Peaceable. Pronouns he.
+Manner jovial. Likeness "sailor".
+*A broad red man in a pilot's blue coat lies along a coil of rope at the foot of the notice board with his hat over his face and one boot off.*
+FENWICK (he says) (without moving the hat). Not drunk. Resting my judgement. There is a difference, and it is eleven pints.
+AGAIN:
+*Fenwick Pelham has swapped the boot he has off for the one he has on.*
+FENWICK (from under the hat). Judgement, (beat) is not yet recovered. Come back at the turn. There will be a pilot then, I give you my word, and it might even be me.
+---
+SCENE rudd-race with rudd
+> [id rudd_race] [once] Ask Fenwick Pelham about the Antlers race
+PELHAM. A street with a hundred corners and every one of them has a stone on it.
+*He lifts the hat an inch.*
+FENWICK. Nobody has run it blind and lived to be sorry, so they say. I've run it sober eleven hundred times and drunk twice. Don't ask me to choose which was better.
+*He puts the hat back.*
+FENWICK. The House pays my retainer. By the quarter. When it pays.
+---
+EVENT rudd_ships when sailed(hull) and bound(hull) == 3 and ruddSober(party) and not pilotAboard(hull)
+(Assert pilotAboard(hull).) (Retract at(rudd, quay).) (rudd to helm)
+---
+SCENE hoe-ledger with harbourman
+> [id hoe_ledger] [once] Ask Dacey Hoe what the second column in her ledger is
+DACEY HOE. Premiums, (beat) on the left. I collect them for the House on every hull that clears, a shilling a ton, since my predecessor.
+*She turns the book.*
+DACEY. And the right is the hulls that did not. W.R. Eleven this year. I took the House's word that W.R. was a thing in law. I wrote the names. I did not read the margins.
+*She has read them now. In pencil, against nine of the names: NO LIGHT.*
+(leafTolleth) (Increase leaves(actor) by 1.) (learn leaf_tolleth_d)

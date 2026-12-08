@@ -3,5 +3,4 @@ Module hollins "Behind the Wainscot" {
   Entity party: group "Your company".
   // What is said of Hollins in the country behind it: once the Lady is dead, the notice there is old news.
   Entity word: fact "What is said of Hollins in the country behind it.".
-  Rule word_old when ladyDead(lady) and not stale(word) { Assert stale(word). }
 }

@@ -1,0 +1,37 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+THING viator_niche: the niche of Viator, at gallery1
+DARK-NICHE. In the wall by the Gallery's mouth is a niche with a stone face worn to a thumbprint, a heap of boot-nails in a dish, and a lamp with no oil in it.
+LIT-NICHE. The lamp in the niche burns, small and steady, and the face looks out of it with an expression of interested patience.
+Change light_lamp "Light the lamp of Viator with lamp oil" from dark_niche to lit_niche needing lamp_oil consuming lamp_oil.
+---
+THING orde_cairn: a cairn at the end of the Ledge, at ledge2
+HEAPED. A cairn of flat stones, with something square wrapped in oilskin inside it.
+OPENED. The cairn has been pulled apart.
+Change open_cairn "Take the oilskin bundle out of the cairn" from heaped to opened.
+Holds.
+---
+SITUATION spring-scene at spring
+*A shelf of turf under an overhang, with a spring coming out of the rock into a stone trough, and two lines of goat-droppings that stop on either side of a white-painted stone, never crossing. On one side is a lean-to with a blue door. On the other, a lean-to with a red. Both are shut, and both are watched.*
+---
+PERSON hartnoll: Old Anselm Hartnoll, at spring
+Role "a goatherd of the red door". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*An old man on a milking stool on the red side of the stone does not turn his head. 'Marra Tellis sent you,' he says, 'or you'd not have found it. She's wrong. My father had the trough, and his before him. The Tellises took the water by dividing the stones in the night.'*
+---
+SCENE corrin-ask with hartnoll
+> [id corrin_ask] [once] Ask Anselm Hartnoll what the quarrel is about
+*'A trough,' says Hartnoll. 'Two goats a day's water out of eleven hundred years of rain. It is not the water, it's who is asked.' He looks at the white stone. 'Would you ask me, if you had the choice? Would you ask her?'*
+---
+SITUATION spring-peace at spring
+[if springSettled] *The white stone has been moved a hand's breadth into the red side, and a child of each family is sitting on it eating the other's bread.*
+---
+THING sapper_cache: the sappers' burial, at causeway2
+COVERED. The road runs level here, uncounted.
+---
+SCENE maud-pelt with greta
+> [id maud_pelt] [once] Ask Greta about the wolf's pelt on the wall
+GRETA. My husband's, (beat) from the year the sheep went. A big male, a notch in his ear, took twenty ewes and a boy's dog. They put the shot in him on the causeway and my husband skinned him the same night.
+*She wipes a glass that is clean.*
+GRETA. There was a she-wolf. She sat on the ridge three nights in the frost and cried. She's the one they follow now. I would give a good deal not to have heard it.

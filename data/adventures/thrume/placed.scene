@@ -1,0 +1,6 @@
+---
+id: thrume
+title: Thrume
+---
+EVENT word_old when (woken(fells) or sungClean(fells) or sealed(fells) or cutOut(fells) or crossed(fells)) and not stale(word)
+(Assert stale(word).)

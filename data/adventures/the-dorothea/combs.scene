@@ -1,0 +1,17 @@
+---
+id: dorothea
+title: The Dorothea
+description: The Combs: a mile of rock between the open sea and Skerrow, one gap in it, and four ways to meet it.
+---
+EVENT combs_trouble when at(hull, teeth) and not combsMet(hull)
+RUNE (at the wheel). Slack's in five hours. The gap's running now at six knots. We can lie off and wait, which is safe and loses us the morning and the Orsett man's patience, or we can run it, which is not.
+*Nobody says anything. Bascom looks at the rocks as if they owed her money.*
+(Assert combsMet(hull).) (Assert troubled(hull).) (Set combsAt(hull) to watch(clock).)
+---
+SITUATION combs-choice at deck
+[if hull is at teeth] [when combsMet(hull) and troubled(hull)] *The Dorothea lies off the Combs with her sails shivering. Every face on deck is turned to the gap, and every one of them is doing a different sum.*
+---
+EVENT slack_comes when waitedFlood(hull) and troubled(hull) and watch(clock) >= combsAt(hull) + 30
+*The roar in the gap dies by degrees, like a crowd leaving, until it is a lane of dark water between white lines.*
+BASCOM (and the Dorothea goes through it under bare poles with her keel a foot above the rock, and nobody breathes). Now.
+(Retract troubled(hull).) (Retract waitedFlood(hull).)

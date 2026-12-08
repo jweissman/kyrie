@@ -7,7 +7,6 @@ Module muster "The Long Muster's Road" {
   Relation quintusFound(group). Relation viatorHonoured(group). Relation stonesFound(group). Relation springSettled(group).
   Relation widowAnswered(group). Relation graveDug(group). Relation pelt_laid(group).
   Relation springMarra(group). Relation viatorUntold(group). Relation digSpent(group). Relation springSnubbed(group). Relation viatorSilent(group).
-
   // 1. Quintus went on. Five mansio walls carry a second hand: a Q and a stroke, an arrow, and a line.
   Discovery quintus_1 "At Septimus, under Rufus, a second and rougher hand: Q. WENT ON, and an arrow cut north-east, towards no road.".
   Discovery quintus_2 "At Octavius: Q. WENT ON. FOUND WATER. A drawing of a spring and a tree.".
@@ -26,14 +25,8 @@ Module muster "The Long Muster's Road" {
   }
   Entity quintus_known: fact "Quintus, a soldier of the Muster, walked out of the march in its first year and lived forty winters in the hollow behind the Eagle, making the one warm green place on the fell. He is buried under a pear tree he grew from a pip.".
   Observe quintus_grave near hollow_kingsfoil when quintusFound(party) "Where the grave is, the kingsfoil grows thickest. A pear tree leans over it with a few small hard fruit.".
-
   // 2. The shrine of Viator, the road's forgotten god, in the mouth of the Gallery.
   Discovery viator_known "The Walker-by, Viator, was the legion's god of the road: he asks a boot-nail from those who go in and a story from those who come out, and he lights a lamp for the former.".
-  Thing viator_niche "the niche of Viator" at gallery1 {
-    State dark_niche "In the wall by the Gallery's mouth is a niche with a stone face worn to a thumbprint, a heap of boot-nails in a dish, and a lamp with no oil in it.".
-    State lit_niche "The lamp in the niche burns, small and steady, and the face looks out of it with an expression of interested patience.".
-    Change light_lamp "Light the lamp of Viator with lamp oil" from dark_niche to lit_niche needing lamp_oil consuming lamp_oil.
-  }
   Initially Assert state(viator_niche, dark_niche).
   Action offer_nail "Leave a boot-nail in the dish for Viator, and say the old words for those who go in" at gallery1 {
     Requires not viatorHonoured(actor) and not viatorSilent(actor).
@@ -54,17 +47,10 @@ Module muster "The Long Muster's Road" {
     Otherwise "You tell it badly, and the niche keeps its face. The lamp stays out. The old rule asks once.".
   }
   Entity viator_told: fact "The road-god Viator, who is told stories by those who come out of the Gallery, keeps a lamp for the ones who tell him.".
-
   // 3. The lost surveyor's survey stones: Thessaly Orde, who measured the Ledge and was not believed.
   Discovery orde_known "Thessaly Orde, surveyor of the road-menders, set seven survey stones along the Ledge and wrote that the wind there followed a rule; the road-menders did not believe her and she went home.".
   Observe orde_stone at ledge1 as sign when true "In the cliff at shoulder height, in the lee of the first buttress: a small bronze stud with a number, VII. The same stud, VI, is at the next buttress. Someone who could count could follow them." teaches orde_known.
   Item orde_level "a surveyor's level, green with age" is spyglass in orde_cairn hidden until orde_known.
-  Thing orde_cairn "a cairn at the end of the Ledge" at ledge2 {
-    State heaped "A cairn of flat stones, with something square wrapped in oilskin inside it.".
-    State opened "The cairn has been pulled apart.".
-    Change open_cairn "Take the oilskin bundle out of the cairn" from heaped to opened.
-    Holds.
-  }
   Action follow_orde "Follow the survey studs and set your feet by the numbers" at ledge1 {
     Requires knows(actor, orde_known) and quantity(actor, rations) >= 1 and not stonesFound(actor).
     Time 1.
@@ -74,19 +60,10 @@ Module muster "The Long Muster's Road" {
     On failure { Decrease quantity(actor, rations) by 1 or to nothing. }
     Otherwise "The studs are there, and the rule she saw in them is not, to you, yet.".
   }
-
   // 4. The goatherds' feud: two families, one spring.
   Place spring "the spring on the goatherds' shelf" is room within lowroads at 3, 0 outdoors.
   Initially Assert exposed(spring).
   Passage spring_path "the goats' path to the spring" is path between track1 and spring taking 20 minutes.
-  Observe spring_scene at spring when true "A shelf of turf under an overhang, with a spring coming out of the rock into a stone trough, and two lines of goat-droppings that stop on either side of a white-painted stone, never crossing. On one side is a lean-to with a blue door. On the other, a lean-to with a red. Both are shut, and both are watched.".
-  Person hartnoll "Old Anselm Hartnoll" at spring {
-    Role "a goatherd of the red door". Ancestry human. Pronouns he. Manner grim. Peaceable.
-    Greets "An old man on a milking stool on the red side of the stone does not turn his head. 'Marra Tellis sent you,' he says, 'or you'd not have found it. She's wrong. My father had the trough, and his before him. The Tellises took the water by dividing the stones in the night.'".
-  }
-  Topic corrin_ask with hartnoll "Ask Anselm Hartnoll what the quarrel is about" when true once {
-    Says "'A trough,' says Hartnoll. 'Two goats a day's water out of eleven hundred years of rain. It is not the water, it's who is asked.' He looks at the white stone. 'Would you ask me, if you had the choice? Would you ask her?'".
-  }
   Topic corrin_me with hartnoll "Say you would ask whoever has the better claim" answering corrin_ask when true {
     Says "'The better claim,' says Hartnoll, and spits. 'There's the question.' He looks at you for the first time. 'Check the old wall. There is a stone cut with a notch. It was my grandfather's idea that the notch was a tally. It's a level.'".
     On discuss { Assert knows(actor, spring_level). }
@@ -115,8 +92,6 @@ Module muster "The Long Muster's Road" {
     Otherwise "'I won't be told by a stranger,' says Hartnoll, and goes into the red door and shuts it.".
   }
   Entity spring_pact: fact "The red and blue doors at the goatherds' spring asked each other to dinner after thirty years.".
-  Observe spring_peace at spring when springSettled(party) "The white stone has been moved a hand's breadth into the red side, and a child of each family is sitting on it eating the other's bread.".
-
   // 5. The milepost that is wrong by a mile.
   Discovery milepost_known "The milepost at the long middle of the causeway says XLI, and the one before it says XXXIX: the mile is missing, and the legion's engineers did not make mistakes.".
   Observe milepost_scene at causeway2 as sign when true "The milepost reads XLI. The one behind it, at the causeway's head, read XXXIX. There is no XL; the road goes straight and level for a mile in which nothing is counted, and the ridge to either side is cropped short by sheep that never go into it." teaches milepost_known.
@@ -131,14 +106,9 @@ Module muster "The Long Muster's Road" {
   }
   Entity sappers_known: fact "The unnumbered mile of the Old Causeway is the burial of forty sappers who died of fever building it; the engineers left the mile uncounted out of respect.".
   Item sapper_buckle "a bronze buckle stamped with a sapper's mallet" is bronze_bracelet in sapper_cache hidden until sappers_known.
-  Thing sapper_cache "the sappers' burial" at causeway2 { State covered "The road runs level here, uncounted.". }
-
   // 6. The wolf-widow.
   Kind wolf_pelt_kind "a grey wolf's pelt, tanned" is treasure worth 8 weighing 3 described "A pelt tanned on the inn's wall for thirty years, grey going white at the muzzle, with a notch in the left ear.".
   Item wolf_pelt "the wolf's pelt on the inn wall" is wolf_pelt_kind at taproom.
-  Topic maud_pelt with greta "Ask Greta about the wolf's pelt on the wall" when true once {
-    Says "'My husband's,' says Greta, 'from the year the sheep went. A big male, a notch in his ear, took twenty ewes and a boy's dog. They put the shot in him on the causeway and my husband skinned him the same night.' She wipes a glass that is clean. 'There was a she-wolf. She sat on the ridge three nights in the frost and cried. She's the one they follow now. I would give a good deal not to have heard it.'".
-  }
   Topic maud_widow with greta "Ask Greta whether the she-wolf has ever been paid" answering maud_pelt when true {
     Says "Greta stops wiping. 'Paid,' she says, as if trying the word for weight. 'I never thought you could pay a wolf.' She takes the pelt off its hook, shakes it, and holds it out. 'Take it. If you can put it where she'll find it, put it. I have had it thirty years. I would like to be rid of what it says.'".
     On discuss { Assert widowAnswered(party). }

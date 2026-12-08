@@ -1,39 +1,4 @@
 Module muster "The Long Muster's Road" {
-  // ── Where each of them is left, and what the road remembers of what was said ───────────────────────────────────
-  Observe end_marra_stays at apothecary when marraStaysCohort(party) "A goatherd's crook hangs on a peg behind the counter, polished by forty years of Tellis hands, and a young woman in a stranger's apron is teaching a lanky boy the Kell Ford word for thyme.".
-  Observe end_marra_home at eagle when marraHome(party) "By the gate-arch somebody has put a heap of small stones under the letters J.T., one for each year. There are nine, and a tenth, new.".
-  Observe end_marra_angry at green when marraAngry(party) and not travelsWith(marra, party) "The goat-track from the trough is empty, and the board has a new line pinned under the others in an angry hand: M.T., GONE OVER. NOT TO BE ASKED AFTER.".
-  Observe end_fenn_gone at via_n when fennGone(party) "A neat drawing of the north pier is pinned under a stone on the paving, with every course of masonry numbered and a margin note: DRAWN WITH GRATITUDE FROM THE SAFE SIDE.".
-  Observe end_fenn_nerve at via_s when fennPushed(party) "Fenn Thorley sits on the south abutment with his head between his knees and a sick-stain on his coat, drawing nothing.".
-  Observe end_fenn_trust at forum when fennTrust(fenn_hallam) >= 3 and fennCredit(party) "Fenn Thorley is on the forum steps with his sheets and three of the schola's children, explaining where the credit goes.".
-  Observe end_dunya_report at barracks when dunyaReported(party) "The Centurion and her scout stand a little apart at the end of the yard, and the Centurion has her hand flat over her mouth.".
-  Observe end_dunya_silent at descent when dunyaSilent(party) "Someone has laid a heap of three small stones at the head of the Descent, where the men in patched red watch the road. Dunya of the First Century does not pass them without looking up.".
-  Observe end_dunya_defected at pass_s when dunyaDefected(party) "Beside the tall man with the bow a woman in a scout's cloak sits cleaning a spear. She raises a hand to you, once, as to a fellow traveller on the same road, going the other way.".
-  Observe end_dunya_kell at taproom when dunyaStaysKell(party) "A scout of the First Century is in the corner of the Last Fire with a bowl of Greta Hennick's stew and a map on the table. She has been taught three card games and has lost at all of them.".
-  Observe end_ione_home at gallery1 when ioneHome(party) "A grey staff with a lead bell is leaning in the niche of Viator. The dish is full of boot-nails. The lamp, which was out, is lit.".
-  Observe end_ione_fell at via_n when ioneFell(party) "On the parapet, a handspan from the edge, a little lead bell lies on its side. It does not ring. The wind goes over it.".
-
-  Observe end_giant at roadhouse when tolerates(giant, party) "The giant has hung a fleece over the hearth-hook and hung the fire-iron beside it, and sits with his chin on his chest, thinking about a king.".
-  Observe end_reeve at green when reeveNamed(party) "On the reeve's board, in the column at the bottom, a slip is pinned with a name and a place. It is not yet crossed out.".
-  Observe end_spring at spring when springMarra(party) and not springSettled(party) "The blue door stands open, and a child on its step is watching the red door with great suspicion and a piece of cheese.".
-  Observe end_widow at causeway2 when widowAnswered(party) "The heather beside the road has been parted, once, as if by something that lay down and got up.".
-  Observe end_prefect_warm at praetorium_hall when prefectRegard(party) >= 4 "The Prefect has put a second chair on the tribunal, beside the plain one, and does not say for whom.".
-  Observe end_prefect_cool at praetorium_hall when interviewQ1(party) and prefectRegard(party) < 2 "The Prefect watches you cross the hall courteously, at a distance. He asked three questions and is not sure of the answers.".
-  Observe end_answers at forum when orsaAnswered(party) or rheaAnswered(party) or ostranderAnswered(party) "People nod to you in the forum now, shortly, without stopping: a thing the valley does for those it has asked a question of and got an answer.".
-  // The Archivist's telling costs the Annals (shut to you) and twelve hours: the engineers' note is copied out, and the rope-way is not offered until it is done.
-  Topic ostrander_note with ostrander "Ask the Archivist whether the engineers' note is copied out yet" when told_ostrander(party) and watch(clock) >= toldAt(party) + 72 and not knows(actor, ropeway_known) once {
-    Says "Ostrander has laid the engineers' note on the cedar table, copied out in his own hand, and does not say how long it took. The Annals are shut. 'Go by the rope-way,' he says. 'I would rather you were not here when they ask what you were told.'".
-    On discuss { Assert knows(actor, ropeway_known). }
-  }
-  Observe note_pending at archive when told_ostrander(party) and watch(clock) < toldAt(party) + 72 and not knows(party, ropeway_known) "Ede Cassel's stool is empty, and Ostrander is copying the engineers' note himself, one line at a time, with a ruler. A slip of vellum in the corner of the table says in his hand: HALF A DAY.".
-  // The Centurion's telling costs the barracks: she marches the First Century out six hours after, and the scout, the pardon and the wall go with her.
-  Rule merula_marches when told_merula(party) and watch(clock) >= toldAt(party) + 36 and at(merula, barracks)
-    says "The Centurion marches the First Century out of the barracks yard before the evening call, with her cane under her arm. The yard is empty, and the wall has one man on it." { Retract at(merula, barracks). Assert at(merula, sending_gate). }
-  // Telling costs somebody: the Archive's young hand is sent north with the telling, and the salt-market is shuttered for a Prefect's grief.
-  Rule ede_goes_north when told_ostrander(party) and at(ede_cassel, archive)
-    says "Ede Cassel is at the door of the Archive with a pack and the red book under her arm. 'I was asked,' she says to nobody, and goes out into the forum, and does not come back." { Retract at(ede_cassel, archive). Assert at(ede_cassel, sending_gate). }
-  Observe archive_empty at archive when told_ostrander(party) "Ede Cassel's stool is pushed in, and the copy she was making stops in the middle of a line.".
-  Observe end_moll_oath at archive when ostranderSwore(party) "On the cedar table, beside the Annals, someone has set the shrine's small lamp, unlit, as a witness.".
   Milestone m_asked "answered the valley's questions" worth 200 when orsaAnswered(party) or rheaAnswered(party) or ostranderAnswered(party) or interviewQ3(party).
   Milestone m_quintus "followed Quintus to where he stopped" worth 250 when quintusFound(party).
   Milestone m_viator "gave the road's forgotten god his due" worth 150 when viatorHonoured(party).
@@ -42,25 +7,13 @@ Module muster "The Long Muster's Road" {
   Milestone m_sappers "found the unnumbered mile's dead" worth 200 when graveDug(party).
   Milestone m_widow "paid the wolf-widow" worth 200 when pelt_laid(party).
   Milestone m_companion "kept faith with one who walked with you" worth 300 when marraStaysCohort(party) or marraHome(party) or fennCredit(party) or dunyaReported(party) or dunyaStaysKell(party) or ioneKeeper(party) or ioneSafe(party) or ioneTrust(ione) >= 3 or fennTrust(fenn_hallam) >= 3.
-  Rule jory_comes when marraBoth(party) and at(party, green) and at(jory, apothecary)
-    says "A lanky young man in a patched jerkin is standing at the trough with a bundle, looking at thirty houses with his mouth open. A woman with a crook is walking up the lane to meet him. Neither of them says anything. The goats do." {
-    Retract at(jory, apothecary). Assert at(jory, green). }
-  Rule delegation_met when at(party, green) and at(delegates, green) and not delegationCame(party) { Assert delegationCame(party). }
-  Rule column_met when at(party, green) and at(column, green) and not columnCame(party) { Assert columnCame(party). }
   Relation columnCame(group).
-  Observe wait_delegation at green when told_ostrander(party) and not delegationCame(party) "Greta Hennick has put a second lamp in the window. 'If they're coming,' she says, 'they'll be along in a few days. Sit.'".
-  Observe wait_column at green when told_merula(party) and not columnCame(party) "The reeve keeps going to the north end of the village and looking up the road, and coming back, and going again.".
-  Observe end_dunya_home at causeway3 when dunyaHome(party) "A wheel is scratched on the guard-post's lintel, new, in a hand that is used to it. Under it, a tally of one.".
   Milestone m_lore "carried the valley's history out of the valley" worth 200 when knows(party, school_changes) or knows(party, spring_pact) or knows(party, forgery_known) or knows(party, brass_known) or knows(party, two_sendings_known) or knows(party, viator_told).
   Milestone m_tavi "took a boy south" worth 200 when following(tavi, party).
-
   // The endings of a crossing. None is a verdict.
   Query waiting() means (told_ostrander(party) and not delegationCame(party)) or (told_merula(party) and not columnCame(party)).
   Query southSide() means within(party, passland) or within(party, cohort) or at(party, via_s) or at(party, eagle) or at(party, bog) or at(party, hollow) or at(party, rubble) or at(party, river_s) or at(party, parapet).
   Relation dispatchKept(group). Measure dispatchAt(group).
-  Rule dispatch_waits when dispatchTaken(party) and not dispatchSent(party) and at(party, green) and dispatchAt(party) == 0 { Set dispatchAt(party) to watch(clock). }
-  Rule dispatch_kept_rule when dispatchTaken(party) and not dispatchSent(party) and not dispatchKept(party) and at(party, green) and dispatchAt(party) > 0 and watch(clock) >= dispatchAt(party) + 36
-    says "The reeve has stood at his board for most of a morning, looking at the pouch in your pack and not asking. In the end he goes back to his hammer." { Assert dispatchKept(party). }
   Query backAtFord() means been(party, forum) and at(party, green) and not travelsWith(dunya, party) and (dispatchSent(party) or not dispatchTaken(party) or dispatchKept(party)) and not waiting() and not delegationCame(party) and not columnCame(party).
   Ending ending_turned "Turned Back at the Viaduct" when lateSeason() and not been(party, via_s) and (at(party, octavius_hall) or at(party, via_n)) "The snow came down on the seventh day with the Viaduct still a white line ahead. You turned at Octavius with what you had left and the wind in the vault. The road will be there in the spring.".
   Ending ending_snowed "Snowed In at the Last Cohort" when lateSeason() and southSide() and been(party, via_s) and not knows(party, ropeway_known) "The passes shut behind you on the seventh day. The Cohort found you a bed in the barracks and a place at the Hearth's table on the Hearth's day and the Eagles' on the Eagles'. Octa Draycott wants to know whether you can knead. The Sending goes in the spring, and you may ask to walk with it, or not.".

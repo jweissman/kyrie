@@ -1,0 +1,66 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+EVENT hunger_bites when hungry(party) and hour(clock) == 12 and not hungerToday(party) and not within(party, kell)
+(Assert strikes(hunger_pangs, party).) (hungerToday)
+---
+EVENT hunger_resets when hungerToday(party) and hour(clock) >= 14
+(no longer hungerToday)
+---
+SITUATION late-snow-via at via_n
+[when lateSeason()] *Snow has come to the Viaduct in the night. The parapet is a white line, and the gap beyond it is white, and nothing crosses until the thaw.*
+---
+SITUATION late-snow-octavius at octavius_hall
+[when lateSeason()] *The vault leaks snow-water down the wall in a line of icicles. In the lee of the rock a pack-mule's bones are already white to the knee.*
+---
+// Weather you can read from the heights.
+SITUATION sky-high-snow at high1
+[id sky_high_snow] [if sky is snow_sky] *Snow blows across the High Road in long flat ribbons, and the peaks beyond the next shoulder have gone.*
+[id sky_high_wind] [if sky is wind_sky] *The wind lays the heather flat and takes the breath out of your mouth. Nothing is in the air. Nothing could be.*
+[id sky_high_thaw] [if sky is thaw_sky] *Every rock on the fell is running with water, and the whole slope talks.*
+---
+SITUATION sky-ledge-snow at ledge1
+[if sky is snow_sky] *A line of clean white runs along the Ledge, unbroken, and a goat on the far buttress is watching it with the look of someone who has been told.*
+---
+SITUATION sky-via-wind at via_n
+[id sky_via_wind] [if sky is wind_sky] *The wind comes up the gap in gusts that move the rust-red birds on the parapet one block along.*
+[id sky_via_thaw] [if sky is thaw_sky] *Far below, the river is the colour of tea and the noise of it comes up through the stone.*
+---
+SITUATION sky-eagle-snow at eagle
+[if sky is snow_sky] *Snow is drifting into the roofless fort in a long tongue from the gate-arch, over the courier-pouches.*
+---
+SITUATION sky-pass-snow at pass_n
+[if sky is snow_sky] *The notch is full of driven snow. The marmots are gone to ground and the giant's smoke goes up straight, which means there is nothing in the sky to bend it.*
+---
+EVENT marmots_see when at(party, pass_n) and not dark() and not giantAwakeSeen(party)
+*The marmots whistle once, and again, and are gone: a slope of dived holes and a few shaken stones.*
+(giantAwakeSeen)
+---
+EVENT marmots_calm when dark() and giantAwakeSeen(party)
+(no longer giantAwakeSeen)
+---
+EVENT gate_night when gateRebuffed(party) and not gateNight(party) and (hour(clock) >= 22 or hour(clock) < 4)
+(gateNight)
+---
+EVENT gate_cools when gateRebuffed(party) and gateNight(party) and hour(clock) >= 6 and hour(clock) < 12
+(no longer gateRebuffed) (no longer gateNight)
+---
+EVENT yeast_dies when holding(party, yeast_pot) and chilled(party)
+(Spend yeast_pot from party.)
+---
+SITUATION yeast-dead-note at pistrina
+[if yeastTaken] [unless you hold yeast_pot] *Octa Draycott looks at the empty place on her shelf and stands there for a quarter of a minute. 'Cold night,' she says. She has a spare pot. She does not offer it.*
+---
+// The valley says the passes are closing, on the fifth to the sixth day.
+SITUATION closing-gate at gate
+[if from day 5] [when not lateSeason()] *The captain on the wall is looking north with his hand over his eyes. 'Early,' he says, to the sky. 'The passes will be shut within the week.'*
+---
+SITUATION closing-forum at forum
+[if from day 5] [when not lateSeason()] *People in the forum keep stopping to look at the north wall of the valley. The grain-carts are going out the wrong way, back to the granary, with the last of the harvest.*
+---
+SITUATION closing-eagle at eagle
+[if from day 5] [when not lateSeason()] *Fresh snow lies on the far peaks, down to the first terrace. The wind off the Viaduct smells of it.*
+---
+SITUATION closing-octavius at octavius_hall
+[if from day 5] [when not lateSeason()] *A thin line of white has come down the north face of the fell overnight. The scribe's bench is damp with it.*

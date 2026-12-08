@@ -1,0 +1,182 @@
+---
+id: dorothea
+title: The Dorothea
+description: Ways into the Reach other than a fare at the quay: a clerk who needs a crate fetched, a wife with a letter, a black lugger on the coast, a bottle on the harbourmaster's desk, a runaway prentice in the chandlery. Each is a short scene in Tolleth that hands the company to a leg of the archipelago, with a consequence there.
+---
+// ── (a) A counting-house in Tolleth, waiting on a shipment ──────────────────────────────────────────────────────
+PERSON latch: Corwin Latch, at taproom
+Role "clerk of the House of Marchbank, at the Tolleth desk". Ancestry human. Level 1. Peaceable. Pronouns he.
+Manner jovial. Likeness "scholar".
+*A young man with a blue cuff and an inkstand clipped to his belt has taken the best table by the window and spread on it six sheets of the House's paper, none with anything written on it.*
+CORWIN (he says). Corwin Latch, Clerk, the Tolleth desk. Do sit. I am waiting for a crate. I have been waiting for a crate since Candlemas. I am told the House is a great deal of money. I find it is mostly waiting.
+AGAIN:
+*Corwin Latch has a seventh sheet of the House's paper in front of him, and one word on it. 'Crate,' it says. 'I am told that is progress. It is the first word I have been allowed since Candlemas.'*
+---
+SCENE latch-crate with latch
+> [id latch_crate] [once] Ask Corwin Latch about the crate
+LATCH. Sulphur. Two seasons of it, crated at Ashkeld, three days south-west, and no ship will call, because it is not on the way to anywhere the House sells. A crate with a faded ring on the lid and my number burned in. Bring it to me and the House pays twenty-five crowns on the desk, and I give you twelve against the fare, to have you there at all.
+*He considers his sheets.*
+CORWIN. It is a poor errand. The Factor has not mentioned it in a year. I am the only person in Orsett who remembers that Ashkeld exists.
+(learn latch_asked)
+---
+SITUATION latch-advance
+> [id latch_advance] [if you know latch_asked] [unless hired] [when at(latch, site)] Take the clerk's twelve coin against the fare to Ashkeld
+*He counts it out of a House purse and enters it in a column. 'Advanced against the Ashkeld shipment,' he writes, and his face lights as of a man whose ledger has at last grown a line.*
+(time 1) (12 gold more) (Decrease quantity(latch, gold) by 12.) (hired)
+> [id deliver_crate] [unless crateDelivered] [when at(latch, site)] Put the Ashkeld crate on Corwin Latch's table
+*Latch reads his own number off the lid with something close to reverence.*
+CORWIN. Two seasons. Mrs Gantry's will be on the Dorothea's next call.
+*He pays out twenty-five crowns from a purse that was, you notice, never meant for it.*
+CORWIN (he says). I shall tell Orsett, (beat) that the House keeps its word. It is an unusual thing to be able to say.
+(time 1) (-1 dorothea_sulphur_crate) (25 gold more) (Decrease quantity(latch, gold) by 25.) (crateDelivered)
+---
+SITUATION ashkeld-paid at ashkeld_works
+[if crateDelivered] *Someone has chalked on the sulphur-house door a new line under the old stencil: SETTLED, TOLLETH DESK. Merrow Gantry has pinned beside it a clerk's receipt in a blue hand, and has put a nail through the corner, twice.*
+---
+// ── (b) A mariner's wife ────────────────────────────────────────────────────────────────────────────────────────
+PERSON dilys: Dilys Ketteridge, at quay
+Role "a mariner's wife, whose husband is on the Antlers". Ancestry human. Level 1. Peaceable. Pronouns she.
+Manner proud. Likeness "farmer".
+*A woman in a good shawl gone thin at the edges stands at the end of the quay with her back very straight, reading the notice board though she has plainly read it. She has the look of someone who has been polite to a number of people about a boat.*
+DILYS (she says). You're not sailing for the Antlers. No. You look as though you might. I am Dilys Ketteridge.
+AGAIN:
+*Dilys Ketteridge has stopped reading the notice board and is reading the water instead, which is worse.*
+DILYS (and does not wait for it). Any word? No. I would have heard. Joss would have made sure of it.
+---
+SCENE dilys-letter with dilys
+> [id dilys_letter] [once] Ask Dilys Ketteridge what she is waiting for
+DILYS (she says). My husband went up the Antlers for the eggs in March. Joss. He's a stack-man; he does a rope that frightens most men. He wrote by the Dorothea at Whitsun. At Lammas, nothing. Since then, nothing.
+*She takes a folded paper out of the shawl and holds it in both hands.*
+DILYS. I've written him eleven. The House's clerk says the boat is full. Bascom says she will call at the Antlers when she is asked, and nobody has asked, and I am not a woman who asks.
+*She looks at you.*
+DILYS. I am asking.
+(+1 dorothea_letter) (letterTaken)
+> [id dilys_reply] [once] [if you hold dorothea_reply] Give Dilys Ketteridge her husband's answer
+*She reads it standing, and her face does not change at all, and then she folds it back along its creases, and sits down on a bollard, which she has not done in front of anyone in eleven weeks.*
+DILYS (CONT'D). He says the ladder broke at Lammas, and the House's man has not a rope to spare. He says there has been a light wanted, and he's been asked to hold his tongue.
+*She laughs once.*
+DILYS. He's never held it in his life.
+*She presses eight coin into your hand, her housekeeping, folded in a handkerchief, and will not have it back.*
+(Spend dorothea_reply from actor.) (8 gold more) (replyGiven)
+---
+PERSON joss: Joss Ketteridge, at stack_foot
+Role "stack-man at the Antlers". Ancestry human. Level 2. Peaceable. Pronouns he. Manner jovial.
+Likeness "sailor".
+*A lean man with a rope tied round each ankle and a third round his waist is lying on his back in the guano with his boots up on a rock, looking at the sky.*
+JOSS (he says). Ketteridge. Joss. Don't mind me. I'm not hurt. I'm only not going up that.
+*He tilts his head at the ladder.*
+AGAIN:
+*Joss Ketteridge has turned over, so that the guano is on the other side of him.*
+JOSS. I am not going up that. If you are, you may tell my wife I am a hero. If you are not, you may tell her I am resting.
+---
+SCENE joss-letter with joss
+> [id joss_letter] [once] [if you hold dorothea_letter] Give Joss Ketteridge his wife's letter
+*He reads it with his lips, slowly, through a face that gets younger by degrees.*
+JOSS (he says). Eleven. She says she has sent me eleven. I've had none.
+*He sits up.*
+JOSS. They go to the Agent's hammock. I know where.
+*He writes an answer on a scrap of egg-tray with a pencil end and a great deal of tongue. Then he gets up, and walks to the ladder, and looks at it, and says,*
+JOSS. I'll put the rig back on it. I was told not to. I was told a good many things. Let them write it down.
+(Spend dorothea_letter from actor.) (+1 dorothea_reply) (ladderSound) (hobDefies)
+---
+// ── (c) A black lugger on the coast, and the House's price for protection ───────────────────────────────────────
+PERSON raiders: the Gannet's Widow's boarders, at nowhere
+Role "two men and a woman off the lugger Gannet's Widow, with cutlasses and a sack". Ancestry human.
+Calling thief. Level 2. Numbers 3. Temperament territorial.
+WARNS:
+*Three people are standing on the pier in a loose half-circle with their backs to the sea. The nearest has a cutlass hanging from her wrist and a face like a clean plate. 'Don't make it a thing,' she says. 'It's only salt.'*
+COMES:
+*The woman with the cutlass lifts it, almost lazily, from her wrist.*
+---
+SCENE latch-raid with latch
+> [id latch_raid] [once] Ask Corwin Latch about the black lugger the pilots are talking about
+LATCH (dropping his voice, which in a taproom is a gesture). The Gannet's Widow. Black Meg's. She takes salt and sells it back to the people she took it from. She was at the Combs a week ago and is expected at Port Ness before the new moon, because it is the fattest harbour on the Reach and defended by a reeve.
+*He taps his inkstand.*
+CORWIN. The House would protect its own. It has a guard-boat in Orsett. For thirty crowns, in a bond, against your company's good name and a lien on whatever you carry. The House is always glad to be of use.
+(raidNews) (Set raidAt(house) to watch(clock) + 150.)
+---
+SITUATION redeem-the-bond
+> [id redeem_the_bond] [if bonded] [when at(latch, site) and owesHouse(actor) >= 1] Redeem the House's bond at the Tolleth desk, thirty coin
+*Latch strikes it through in red. 'Paid,' he writes, and then, because he is a decent young man in an indecent trade, 'with thanks.'*
+(time 1) (pay 30 gold) (Increase quantity(latch, gold) by 30.) (Set owesHouse(actor) to 0.)
+---
+EVENT raid_ends when raidLanded(party) and not raidTurned(party) and not raided(party) and watch(clock) >= raidAt(house) + 30
+(raided) (Retract at(raiders, ness_quay).) (raiders to nowhere)
+---
+SITUATION raided-pier at ness_quay
+[id raided_pier] [if raided] *Three lighters lie burnt to the waterline against the pier, and the salt barn door hangs off one hinge. The women are sweeping salt out of the burnt hulls into sacks. Nobody looks up. A reeve is standing with his arms at his sides.*
+[id bonded_pier] [if bonded] [if raidTurned] [unless raided] *A neat black guard-boat with a key-and-ring on her bow lies at the end of Port Ness pier, two men in the House's grey at her oars, doing nothing at all. Nobody on the pier speaks to them.*
+---
+SCENE warn-auld with auld
+> [id warn_auld] [once] [if raidNews] [unless raidTurned] [unless raidLanded] Warn Dunstan Auld that Black Meg's lugger is coming
+AULD. Aye.
+*He takes the rake off his shoulder.*
+DUNSTAN. We've done it before.
+*He puts two fingers in his mouth and whistles, and the rakers stop in a long line down the dams. By evening there are two hundred of them at the pier in their rag gloves with their rakes, and every lighter has a line of white-handed women sitting along its gunwale.*
+DUNSTAN (he says). She'll not land on that. She'll count it, and sail on.
+(raidTurned)
+---
+SITUATION parley-raiders
+> [id parley_raiders] [unless raidTurned] [when at(raiders, site)] Parley with the woman with the cutlass
+*You say that the pier is the House's, and that the House has a guard-boat in Orsett, and that you have the reeve behind you, and that salt is cheap compared to what a hanging costs. She looks at you for a while with her head on one side. 'Four sacks,' she says. 'From the top of the heap, where it's dry.' They take four sacks. The lugger goes out on the ebb with her sails the colour of a rotten tooth.*
+(check persuasion fair) (time 2) (raidTurned) (raiders leaves) (raiders to nowhere)
+OTHERWISE:
+*'I didn't get to be Meg's mate,' she says, 'by being talked to.'*
+---
+EVENT raid_beaten when at(raiders, ness_quay) and not able(raiders) and not raidTurned(party)
+(raidTurned)
+---
+// ── (d) A bottle on the harbourmaster's desk ────────────────────────────────────────────────────────────────────
+SCENE dacey-bottle with harbourman
+> [id dacey_bottle] [once] Ask Dacey Hoe about the bottle on her desk
+DACEY HOE. Cast up on the strand at the spring tide. Salvage is the finder's, and the finder's a boy who has gone to sea. I have no authority to open another man's bottle, so I have not.
+*She has plainly not read it eleven times.*
+DACEY. The oilskin says the Holm. The Holm is a mile out past Port Ness and nobody lives on it but a widow who is paid not to be there. If you are going that way, you may say it was handed to you.
+(+1 dorothea_bottle) (bottleTaken)
+---
+SCENE marit-bottle with marit
+> [id marit_bottle] [once] [if you hold dorothea_bottle] Give Marit Oake the bottle
+*She turns it over in the lamp of the door.*
+MARIT (she says). The night the Rosa Lind went. I put it in the water myself. I never thought it would go anywhere but down.
+*She holds it a while longer.*
+MARIT. Since Lammas. I thought it was in the bar with the rest. And now somebody has brought it back.
+*She sets it on the sill.*
+MARIT (she says). The stand. You'll be wanting to see the stand. The iron is loose. It always was.
+(Spend dorothea_bottle from actor.) (maritWilling)
+---
+// ── (e) A runaway ───────────────────────────────────────────────────────────────────────────────────────────────
+PERSON pip: Pip Vosper, at shop
+Role "a runaway prentice of the House, eleven, from the Antlers". Ancestry human. Level 1. Peaceable.
+Pronouns he. Manner stoic.
+JOINS:
+*Pip Vosper takes a coil of rope off the pile, sets it on his shoulder like a man and falls in at your elbow, a pace behind, looking at the sea.*
+LEAVES:
+*Pip nods once, to nobody. 'I'll be all right here,' he says, in a voice that does not say so.*
+GREETS:
+*Behind the coils of rope at the back of Garrick's, between a keg of tar and the wall, a boy of about eleven in a grey cuff is sitting with his knees up and an unlit candle in his hand, quite still.*
+WAT. Not a word. Please. I'm bound to the House seven years and I've done three and I want my mother, and they'll send me to the Ness, which is the other way.
+AGAIN:
+*Pip Vosper has moved the candle from one hand to the other.*
+PIP. Not a word. You've not told? I did not think you had. I have begun to think you will not, and I do not know what to do with that.
+---
+SCENE pip-mother with pip
+> [id pip_mother] [once] Ask Pip Vosper where his mother is
+PIP. The Antlers. She's Hob Sedge's sister. I was bound to the House to pay her debt in flour. She's not paid it, the House says, because it keeps the flour on the book at its own price.
+*He turns the candle over.*
+PIP. There's a man at the taproom with a blue cuff who's put up five crowns to anyone who brings me back. I'd go myself, if I knew the way. I don't, and I've no fare.
+---
+SCENE latch-pip with latch
+> [id latch_pip] [once] [if you know pip_seen] [unless pipReturned] [unless pipHome] Tell Corwin Latch where the runaway is, for the House's five coin
+*Latch is up in a moment, the chair going over behind him.*
+CORWIN. Where?
+*And then, hearing himself, sits down again.*
+CORWIN (he says). The House, (beat) does not like to lose a prentice. It likes still less to be seen to lose one.
+*He counts five crowns out.*
+CORWIN. Garrick's, you say. Thank you.
+*He does not look pleased. He looks like a man given a thing to do that he would rather not have been able to do.*
+(5 gold more) (pipReturned) (Retract at(pip, shop).) (pip to nowhere)
+---
+SCENE hob-pip with hob
+> [id hob_pip] [once] [when following(pip, party) and not pipHome(party)] Bring Pip Vosper to Hob Sedge
+*Hob Sedge looks at the boy, and the boy at Hob, and nobody speaks. Then Hob picks him up, boots and all, and holds him against his chest like a bundle of sticks, and the guano comes off the boy's boots onto his coat and he does not notice. 'The House says seven years,' he says at last, over Pip's head. 'The House can say it to me.' He puts him down, and takes the rope off his waist, and looks at the stack. 'Clause seven is the House's, and it's the Antlers' too, and when the Antlers' headman gives leave, that's a thing that's been done. You'll light it. I'll stand under it.'*
+(pipHome) (hobDefies) (cressetFree)

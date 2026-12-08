@@ -1,0 +1,267 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+// ── The gate: a challenge in a language the company probably cannot speak ───────────────────────────────────────
+PERSON sentries: the sentries of the gate, at gate
+Role "four soldiers of the Last Cohort in red cloaks, on the wall". Ancestry human. Calling warrior. Level 3.
+Numbers 4. Temperament territorial. Lair gate.
+State challenging blocking "Four soldiers of the Last Cohort stand across the gate with their spears crossed.".
+State stood_down "The sentries lean on their spears on the wall and let the road lie open.".
+Guards gate_forum.
+WARNS:
+*A voice from the wall rings out in an Aenean so formal it sounds like singing. A spear comes down across the road. 'Quis venit? Give the word, or the pouch.' It means: who comes?*
+COMES:
+*The sentries come down off the wall at the double.*
+---
+EVENT sentries_stand_down when tolerates(sentries, party) and state(sentries, challenging)
+(sentries is stood_down) (Retract warned(sentries, party).)
+---
+SITUATION sentry-gloss at gate
+[id sentry_gloss] [if you hold old_glossary] *With the scribe's glossary open in your hand the song resolves into words: QUIS VENIT, who comes; DA TESSERAM, give the watchword; ET SI NON, and if not.*
+[id gate_sound] [as sound] *From the wall a horn sounds the watch, three notes, as it has been sounded every watch for eleven hundred years.*
+---
+// ── The standard, and the General's letters ────────────────────────────────────────────────────────────────────
+THING standard: the standard of the Cohort, at forum is scenery
+RAISED. The bronze eagle stands on its pole in the middle of the forum, burnished, with its wings half open.
+STRUCK. The standard has been taken down and lies on a plank, wrapped in sacking. A clerk is chiselling a new line under the old on the tablet beside it.
+KEPT. The standard is where it was. Someone has hung a black cloth over it, and nobody has said why.
+GOLDEN. The eagle on the pole has been taken down and put up again, and it is the same eagle, and it is not: it catches the light as bronze never could, and the whole forum has gone quiet before it.
+---
+THING generals_letters: the General's sealed bundle, at archive
+SEALED (closed). A bundle of letters tied in red tape and sealed with the General's own wheel lies on the table, whole, to every eye in the valley, since the Muster marched.
+BROKEN. The seal is broken, and the letters lie open.
+Change break_seal "Break the General's seal and read" from sealed to broken.
+Holds.
+---
+EVENT seal_broken_noticed when state(generals_letters, broken) and at(party, archive) and not sealNoted(party)
+*Ede Cassel's pen stops. Ostrander does not turn round. 'That seal has been whole for eleven hundred years,' he says to the cedar presses. 'It was the one thing in this room I was sure of.' The Annals are shut when you look for them again, and the oath you swore on the lamp is not one he will hold you to now, because you have shown him what it was worth.*
+(sealNoted) (no longer annalsOpen) (no longer ostranderSwore)
+---
+// ── The Prefect ────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON corvin: Vettius Corvin, at praetorium_hall
+Role "Prefect of the Last Cohort". Ancestry human. Calling warrior. Level 3. Pronouns he. Manner stoic.
+Peaceable.
+*A tired man in a red cloak sits on the tribunal's plain chair, with the cohort's accounts.*
+VETTIUS (he says). A courier, (beat) from the north. I did not think I should see it.
+*Then, in the plain tongue, with a courtesy that costs him:*
+VETTIUS. Salve. Sit. Whatever you are, you are welcome. We have bread.
+---
+SCENE corvin-ask with corvin
+> [id corvin_ask] Ask the Prefect about the Cohort
+CORVIN. The Long Muster marched out from the capital in the year one of the Taurine count. Eleven thousand went south-east. My fathers held the rearguard, nine hundred, and the road behind them is held to this day. We have kept the gate for eleven hundred and four years, and the Emperor has not called us home.
+*His eye goes to the tablet-wall.*
+VETTIUS. A courier goes north every spring. I would be glad to be told that one had arrived.
+(learn cohort_law) (learn cohort_factions)
+> [id corvin_year] Ask the Prefect what year it is
+CORVIN. The eleven hundred and fourth year of the Taurine count, (beat) the sixth day before the Nones of Frost. My sixteenth as Prefect.
+*He says it like his own address.*
+VETTIUS. Eleven hundred and four. It sits well.
+> [id corvin_seal] [once] [if you know general_read] [when prefectRegard(party) >= 4 and not prefectReadSeal(party)] Ask the Prefect whether he has read the General's letters
+*Corvin is silent.*
+VETTIUS. Once. In my thirtieth year, in the plague of the cattle, when I thought the seal was a thing a man might break to find the answer. I broke it. I read, and I resealed it with the General's wheel from the case, and I put it back.
+*He rubs his face.*
+VETTIUS. I have told no one. The seal is whole to the valley. What it says is that nobody was coming, and that he knew it.
+*He studies you.*
+VETTIUS. What would you do with that?
+(Assert prefectReadSeal(party).)
+> [id corvin_trade] [once] [when admitted(party) and interviewQ3(party) and not valleyTold(party) and not traded_only(party)] Say that you came only to trade, and ask nothing of the valley
+*Corvin looks at you for a long moment, and something in his shoulders eases.*
+VETTIUS. Then you are welcome in all that matters. Orsa wants herbs. Rhea wants Aenean coin. The children want to be told what is on the other side, and I should be grateful if you did not tell them today.
+*He doesn't ask what you know. You see that he has chosen not to.*
+(Assert traded_only(party).) (standard is raised)
+> [id corvin_dispatch] [once] [when received(party) and prefectRegard(party) >= 3 and not dispatchTaken(party)] Ask the Prefect for his dispatch
+*Corvin writes for some time, seals it, and holds it out.*
+VETTIUS (CONT'D). To the Emperor, or to whoever keeps his archive. Carry it north. Let it be answered, if it can be.
+(+1 dispatch_item) (Assert dispatchTaken(party).)
+// ── Telling: five ways to put the same fact into the valley ────────────────────────────────────────────────────
+> [id corvin_tell] [once] [when admitted(party) and interviewQ3(party) and not valleyTold(party) and not traded_only(party)] Tell the Prefect that the empire is gone
+*Corvin does not move until the clerk in the doorway has gone away.*
+VETTIUS. Eleven hundred and four years. You are certain.
+*He gets up, goes to the window, and looks at the eagle in the forum.*
+VETTIUS. I shall have the standard struck at dawn. The valley will want to know what we are, if not what we were told. I shall tell them. It had better come from me.
+*He turns.*
+VETTIUS (he says) (and goes to stand at the window with his back to you). Thank you.
+(Assert told_prefect(party).) (Assert valleyTold(party).) (learn empire_gone) (standard is struck) (Set toldAt(party) to watch(clock).)
+---
+SCENE ostrander-tell with ostrander
+> [id ostrander_tell] [once] [when admitted(party) and not valleyTold(party) and not traded_only(party)] Tell the Archivist what the road is
+*Ostrander listens with his eyes shut. 'The Annals record, in the General's own year, that an answer was promised by the spring,' he says, 'a promise which, being a thousand and a hundred springs old, I have come to read as a kind of weather.' He opens his eyes. 'The Prefect is a decent man and a tired one. I will tell him by degrees. In a year, in two. Not at dawn, with the buccina.' He takes a red book down from the press. 'There is a note in the engineers' hand about the fifth arch. The Cohort can string a rope-way, and I shall have the note copied for you: come back to me in half a day, and not before. Let us send someone north, to see, and let them take the Annals, and let the valley be told afterwards, by someone it trusts, what it has been waiting for.'*
+(Assert told_ostrander(party).) (Assert valleyTold(party).) (learn empire_gone) (+1 itinerarium_copy) (standard is kept) (Retract annalsOpen(party).) (Set toldAt(party) to watch(clock).)
+---
+SCENE merula-tell with merula
+> [id merula_tell] [once] [when admitted(party) and not valleyTold(party) and not traded_only(party)] Tell the Centurion that the empire is gone
+*Lucilla Merula takes it standing, as soldiers do.*
+LUCILLA. Then I have been a Centurion of nothing for twenty years, (beat) and my century is the best drilled nothing in the world.
+*She picks up her cane.*
+LUCILLA. I shall not tell the valley. I shall tell the First Century, tonight, in the barracks, and tomorrow we shall decide whether to go north and look. A column, six, with the Archivist's maps. A century that knows what it is for does not stand on a wall.
+*Her eye goes to the standard through the door.*
+LUCILLA. Keep your mouths shut about my face.
+(Assert told_merula(party).) (Assert valleyTold(party).) (learn empire_gone) (Set toldAt(party) to watch(clock).)
+---
+SCENE elpis-tell with elpis
+> [id elpis_tell] [once] [when admitted(party) and edeVouched(party) and not edePushed(party) and not valleyTold(party) and not traded_only(party)] Tell the granary-reeve that the empire is gone
+*Elpis Varo puts down her tally-stick.*
+ELPIS (evenly). Then the sixth of the harvest we send north on the Sending is a sixth we owe nobody. Then the Sending is eleven hundred years of the best barley in the valley fed to the Eagle's pride. Then every child who went hungry in the plague winter went hungry for a lie.
+*She stands.*
+ELPIS. I shall tell the Hearth at the evening call. And I shall not send the sixth.
+(Assert told_elpis(party).) (Assert valleyTold(party).) (learn empire_gone) (Set toldAt(party) to watch(clock).)
+---
+SCENE merula-scout with merula
+> [id merula_scout] [once] [when (told_prefect(party) or told_merula(party) or merulaKnowsSon(party)) and not told_ostrander(party) and not claimedRelief(party) and not scoutGiven(party)] Ask the Centurion for a scout
+MERULA. You told us, (beat) or you brought me something I did not know how to ask for. Then you are owed, and I pay.
+*Her face does something.*
+LUCILLA. Dunya knows the Pass and the Viaduct, and she knows a thing about the fifth arch. Ask her.
+(Assert scoutGiven(party).) (Assert willing(dunya, party).) (Set hire(dunya) to 0.) (learn ropeway_known)
+---
+PERSON dunya: Dunya, at barracks
+Role "scout of the First Century". Ancestry human. Calling ranger. Level 3. Pronouns she. Manner stoic.
+Peaceable. Carries marra_crook.
+JOINS:
+*Dunya shoulders a pack with a legion's wheel stamped on it.*
+DUNYA. I have always wanted to see the Ford. Is it as small as they say?
+---
+// ── The Centurion's son, and the letter that waited nine springs ───────────────────────────────────────────────
+PERSON merula: Lucilla Merula, at barracks
+Role "Centurion of the First Century". Ancestry human. Calling warrior. Level 4. Pronouns she. Manner acerbic.
+Peaceable.
+*The woman with the cane lowers it.*
+LUCILLA (she says). You walked the Pass, then. Not many do. Past the Eagle, past the giant, past the men at the head of the Descent. What did you see in the road?
+---
+SCENE merula-deserters with merula
+> [id merula_deserters] [when paidDeserters(party) or aurelMet(party)] Tell the Centurion about the men at the head of the Descent
+MERULA (as if reading from a report). Seven. Walked out of the Sending, one by one, lot or no lot. Mine to deal with.
+*She addresses the wall.*
+LUCILLA. The tall one with the bow. Name. Report.
+> [id merula_letter] [once] [if you hold aurel_letter_kind] [when not merulaKnowsSon(party)] Give the Centurion the pouch addressed to her, from the Eagle
+*She takes it in both hands and reads the superscription.*
+LUCILLA (she says). He writes square.
+*She breaks the seal, reads, and sits down on the spear-rack, which is not done.*
+LUCILLA (she says). He saw them. And could not come and say.
+*She turns the letter over.*
+LUCILLA. I would have had him flogged. Because I would have had to.
+*She turns to you.*
+LUCILLA. What do you want for this?
+(Spend aurel_letter_kind from actor.) (Assert merulaKnowsSon(party).)
+> [id merula_pardon] [once] [when merulaKnowsSon(party) and merulaFull(party) and not dunyaSilent(party) and not pardoned(party)] Ask the Centurion to pardon the seven in the Pass
+MERULA. Pardon is the Prefect's. I will put it to him. Scouts, I will say. Orders from me, forty years back, mislaid. He will not check.
+*She faces the mountains.*
+LUCILLA. Dismissed. If they are home by spring, you did that.
+(Assert pardoned(party).)
+---
+SITUATION pardon-news at gate
+[if pardoned] [when watch(clock) >= toldAt(party) + 800] *Seven men in patched red cloaks stand outside the gate with their hats in their hands. The sentries have not yet opened it. The captain on the wall has taken off his helmet, and the Centurion is coming down the wall-stair with her cane under her arm, not using it.*
+---
+// ── The Archivist, the notches on the beam, and the line that was forged ──────────────────────────────────────
+PERSON ostrander: Tiberin Ostrander, at archive
+Role "Archivist of the Cohort". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*An old man among scrolls looks up. He has read a date and does not believe it.*
+TIBERIN (he says). You are not Aenean. Good. Shut the door.
+---
+SCENE ostrander-beam with ostrander
+> [id ostrander_beam] Ask the Archivist what the notches on the roof-beam are
+TIBERIN (he says). Springs. One for each Sending that returned with nothing. Eleven hundred and three, and one yet to cut. My predecessors cut them, in the dark, after the Prefects had gone to bed. We do not talk of the beam. It would be a poor kind of faith that kept count.
+*He weighs it with his eye.*
+TIBERIN. The kind that did not would be easier to read.
+> [id ostrander_forged] [once] [when told_ostrander(party) and ostranderSwore(party) and not forgeryKnown(party)] Ask the Archivist about the year the Annals say a reply came
+*Ostrander turns three pages before he answers.*
+TIBERIN (CONT'D). The year of the cattle plague. The Sending went north in the spring and came home with nothing, as it has done every year, and the valley had buried four hundred head and a good many children. The Prefect before Corvin asked me what to put. I wrote: A REPLY WAS RECEIVED; HOLD. In my own hand, in the red ink.
+*He folds his hands.*
+TIBERIN. The only false line in the Annals. I have not forgiven myself for it, and the valley got through the winter.
+(Assert forgeryKnown(party).) (learn forgery_known)
+> [id ostrander_stones] [if you know rufus_1] [if you know rufus_2] [if you know rufus_3] [if you know rufus_4] [when not told_ostrander(party)] Show the Archivist the soldier's scratches you copied on the road
+*He reads them with a finger, line by line. At WE WAITED he stops.*
+TIBERIN (he says). Rufus. I have the muster-roll. Gaius Rufus, VI Cohort, died in the second winter of the march, south of here. He did not see the sea. The boots did not hold.
+*He sits.*
+TIBERIN. Nobody has told me what he wrote. You have walked the whole road, and read all of it. Then you know more of us than we do.
+---
+// ── The apothecary, who has been keeping the Prefect asleep ───────────────────────────────────────────────────
+PERSON orsa: Dame Orsa, at apothecary
+Role "apothecary of the Cohort". Ancestry human. Profession herbalist. Pronouns she. Manner jovial. Peaceable.
+Buys kingsfoil for 90 coin. Buys gentian_gathered for 12 coin. Buys alhuren_gathered for 20 coin.
+Buys heather for 4 coin. Buys cloudberry for 6 coin. Buys comfrey for 12 coin.
+Buys bruisewort_gathered for 8 coin. Sells antidote for 8 coin from 4. Sells bandages for 2 coin from 8.
+*A broad woman in a stained apron looks over your pouches before she squints at you.*
+DAME (she says). Whatever you have from the high places. We've had no herb from the north side in my life. Kingsfoil I know from the Herbal. One sprig and I'll pay you what it weighs in salt.
+---
+SCENE orsa-hearth with orsa
+> [id orsa_hearth] Ask Dame Orsa what the Hearth says in the apothecary's
+DAME (says Orsa comfortably). That a sixth of the barley goes north to feed nobody. That the standard eats better than the children. That the Prefect should be kept sleeping and the Sending kept going, because it is all the same to a man in a gown.
+*She grinds.*
+DAME. I'm Hearth, dear. I'm also the one who knows what the Prefect takes for his sleep.
+> [id orsa_poppy] [once] [when orsaFair(party) and not orsaConfessed(party)] Ask Dame Orsa what the Prefect takes for his sleep
+*She sets down the pestle.*
+DAME (she says). Poppy. A pinch in his evening wine, sixteen years. He asked me the first winter what a man takes who cannot stop thinking about the spring. I gave it. He never asked what was in it.
+*She wipes her hands.*
+DAME. I stopped last month. He sleeps a little on his own.
+(Assert orsaConfessed(party).)
+---
+// ── The courier who goes north, and the one who went further ──────────────────────────────────────────────────
+PERSON gaius: Old Gaius, at shrine
+Role "the cohort's courier, retired". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*An old man sits by the lamp with a pouch in his lap.*
+GAIUS (to the pouch). Thirty-one springs, and the knees went in the nineteenth, and I said to the surgeon, they will go on a road or on a bed, and he said road, so I went. A day up, nine at the stack, a day back, and nobody there, not once. Sit. Mind the lamp. Where was I?
+---
+SCENE gaius-pontus with gaius
+> [id gaius_pontus] [once] [if you hold courier_tag] [when not gaiusPontus(party)] Show Old Gaius the lead tag from the eyrie
+*He takes the tag and reads it with his thumb, and goes on reading it long after the thumb has stopped.*
+OLD (CONT'D). Cato. Five hundred and three. They said the cold, but the cold does not leave a man's tag in a nest, does it, and I always thought, past the stack, at noon, with nothing to stand behind.
+*He puts it in his shirt.*
+OLD. Ostrander will want to cut a notch. He cut one when my wife died and I said that is not a notch matter and he said everything is a notch matter.
+(Spend courier_tag from actor.) (Assert gaiusPontus(party).)
+> [id gaius_aurel] [once] [if you know aurel_known] [when not gaiusSecret(party)] Ask Old Gaius whether he knows the men in the Pass
+*He watches the lamp-flame.*
+OLD (CONT'D). Every spring, going north, I leave a sack of barley and a skin of wine under the milestone in the notch, under the heap of small stones. Nine years. In the autumn the sack is gone.
+*He turns the pouch over.*
+OLD. You will say nothing. He is the one man who knows there is nobody at the Eagle.
+(Assert gaiusSecret(party).)
+> [id gaius_sending] Ask Old Gaius how the Sending goes
+GAIUS. The lot is drawn at the evening call out of a helmet, and it was my father's helmet, with the dent, which is a story. Anyway whoever it falls on takes the pouch and a loaf and a skin and goes out by the Sending gate while the wall stands there, and then you come home and say no answer, and the Prefect says it will come. I liked the loaf. Nobody mentions the loaf.
+---
+// ── The standard-bearer, and what is in his hands ──────────────────────────────────────────────────────────────
+PERSON brand: Silas Brand, at shrine
+Role "Aquilifer of the Cohort, who carries the standard". Ancestry human. Calling warrior. Level 3.
+Pronouns he. Manner proud. Peaceable.
+*A big man in a polished cuirass kneels before the plinth, polishing, and does not stop.*
+SILAS (he says). The standard does not rest, (beat) and neither does the man who bears it. Salve. If you are here to make trouble, do it quietly. The lamp can hear.
+---
+SCENE brand-ask with brand
+> [id brand_ask] Ask the Aquilifer about the standard
+BRAND. Bronze. Cast the year the Muster marched. It was nearly lost in the Schism, when the Eagles said it should go north and the Hearth said it should stay. There was a man killed.
+*He polishes the wing.*
+SILAS. It is warm in the morning. Do not tell me it is the sun.
+> [id brand_gold] [once] [if you hold golden_idol] [when not goldReturned(party)] Lay the gold eagle's wing before the Aquilifer
+*He kneels and touches it with one finger.*
+SILAS (he says). It is warm.
+*The lamp on the plinth gutters and steadies.*
+SILAS. The Hearth hid it. So we should not carry it north to be lost.
+*He sits back.*
+SILAS. We cursed them for it for two hundred and thirty years.
+*Then, to the wing:*
+SILAS. Well.
+(Spend golden_idol from actor.) (Assert goldReturned(party).) (standard is golden)
+---
+// ── The granary-reeve of the Hearth ────────────────────────────────────────────────────────────────────────────
+PERSON elpis: Elpis Varo, at granary
+Role "granary-reeve, who keeps the rota". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman with a tally-stick in each fist and flour to the elbow does not look up from the board. 'Four hundred and sixty sacks,' she says. 'A sixth to the Sending. A twelfth to the Eagles' table. Never a sack to the children without a form.' She looks up. 'You'll want the form. Everyone does.'*
+---
+SCENE elpis-owes with elpis
+> [id elpis_owes] [once] [when hearthOwes(party)] Remind the granary-reeve that the Hearth owes the one who paid a Hearth man's fine
+*Elpis looks at you for the first time as if you were a sack to be weighed.*
+ELPIS (and writes it herself). Form. Four days. Take them out of the north end, where it keeps.
+*She does not say thank you. She puts the stick behind her ear.*
+(Increase quantity(actor, rations) by 4.)
+---
+SCENE corvin-dose with corvin
+> [id corvin_dose] [once] [when orsaConfessed(party) and admitted(party) and not doseTold(party)] Tell the Prefect what Dame Orsa puts in his evening cup
+*Corvin sets down the cup he was lifting. The cup stays where it is. 'Sixteen years,' he says, 'of the clearest sleep in the valley.' He rings a small bell, and a clerk is sent down the steps for Dame Orsa, who comes up them slowly, and does not look at you. 'Thank you,' he says, and does not say what for.*
+(Assert doseTold(party).) (Increase prefectRegard(party) by 2.) (Retract at(orsa, apothecary).) (orsa to praetorium_hall)
+---
+EVENT gaius_barley_pass when gaiusSecret(party) and at(party, pass_s) and not tolerates(deserters, party)
+*The tall man on the boulder looks at the sack under the milestone, and at you, and at the sack. 'Gaius,' he says, and raises his bow an inch, which here is a greeting. They let you by.*
+(Assert tolerates(deserters, party).)
+---
+SCENE elpis-tithe with elpis
+> [id elpis_tithe] Ask the granary-reeve about the sixth that goes north
+*'It is stood at the Sending gate in the spring in thirty sacks and thirty-one skins,' says Elpis. 'Then it is brought back in the autumn by the Sending and put in the Eagles' own store, and the Eagles eat it, nicely, as a reward for faith. Nobody has asked in eleven hundred years why it is brought back.' She taps the board. 'Sums are mine. Opinions go on a form. The form is in the drawer. The drawer is stuck.'*

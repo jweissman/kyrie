@@ -1,0 +1,167 @@
+---
+id: hollins
+title: Behind the Wainscot
+---
+SITUATION library-scene at library_floor
+*The Library: cases of books going up into the dark on every side like the walls of a gorge, their spines lettered in gold you could stand inside. One book has fallen, long ago, and lies open on the floor like a field ploughed in black furrows; children are playing on it, hopping from word to word. In the south window, in a long slant of daylight, stands a table as tall as a barn, with a rope knotted up one leg.*
+---
+SITUATION readers-scene at readers_shelf
+*The bottom shelf of the west case is a street of books, folios as tall as houses standing shoulder to shoulder, and the Readers live between them. Lanterns hang from the bookmarks. A ladder leans against an open volume on a lectern made of a giant's book-rest, and on its page, far up, a woman with a lantern walks slowly along a line of print, stops, writes in a ledger, walks on. A painted board says VOLUME M. MAGIC TO MANDRAKE. DAY 14,402.*
+---
+SITUATION chart-scene at chart_table
+[id chart_scene] *The top of the chart table: a plain of green baize, and spread across most of it, held down at the corners with books, a sheet of paper that goes on like a field in stubble: a chart, in ink, of a house. You can walk on it. Its walls are lines as wide as your hand, drawn with a ruler, measured to a hair, with figures written along them in a big fine hand; its rooms are labelled HALL, DRAWING ROOM, LIBRARY. In the corner, a compass rose like a cartwheel, and the words HOLLINS, FROM MEMORY AND MEASUREMENT, E. W. An inkwell stands by it the size of a cistern, and a pen as long as a mast.*
+[id chart_lady] [if lady is at chart_table] [as ambience] *The Lady sits over the chart with a glass as big as a millpond held up to one eye, and the light comes through it and moves on the paper like a sun. She draws a line, slowly, with the mast of a pen, and stops, and sits a long time without drawing anything. Her breath goes over the table like a wind.*
+---
+SITUATION sill-scene at sill
+[id sill_scene] *Outside the glass, on the stone sill of the Library window, the window-boxes: long troughs of earth the size of fields, and in them, in rows, cress, and radishes, and peas up string. A family of dwarves with their sleeves rolled is working along them. Beyond the sill there is nothing but a drop and the whole of the Hollins country, moor and village and sky.*
+[id sill_thaw] [when dayN(hollins) >= 3] [as feature] *In the end box, where the sun is warmest off the glass, lettuces have come up, pale green and enormous, and the Pennocks keep stopping to look at them.*
+---
+// ── The Readers ───────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON gideon: Gideon Lamb, at readers_shelf
+Role "the Master of the Readers". Ancestry human. Peaceable. Pronouns he. Manner stoic. Likeness "scholar".
+*A small grey man in spectacles mended with thread looks up from a ledger.*
+GIDEON (he says). Quietly. Mistress Haddow is on Mandragora, and she has been on it a week.
+*He takes the spectacles off.*
+GIDEON. You'll be wanting the Child's book. Everybody wants the Child's book this week.
+AGAIN:
+*Gideon Lamb puts a finger on his place in the ledger before he looks up.*
+---
+SCENE gideon-reading with gideon
+> [id gideon_reading] [once] Ask Gideon Lamb how the Readers read
+GIDEON. On foot. A giant's line of print is forty yards. We walk it, with a lantern, and copy it fair, a line at a time, into our own hand, and bind it.
+*He pats the ledger.*
+GIDEON. The Readers have copied fourteen volumes of the Whitbread Encyclopaedia in a hundred and sixty years. We are on M. It has been M for forty years.
+*He sighs.*
+GIDEON. MAGIC, as you'd expect, was long. MAN was very long.
+> [id gideon_book] [once] Ask Gideon Lamb about the Child's book
+GIDEON. Her diary. A child's commonplace book, found in the doll's house attic when my great-grandfather was a boy. Hers. The winter she hid the Laceys.
+*He takes a thin bound copy from a shelf.*
+GIDEON. The original is a block of paper the size of a hayrick, and lives in the Small House, and Dame Honor will not have it moved. This is our fair copy. Read it here, if you like; it doesn't leave the shelf.
+*He hesitates.*
+GIDEON. It is short. The last page is the shortest.
+(learn copy_offered)
+---
+// ── Sorrel Haddow ───────────────────────────────────────────────────────────────────────────────────────────────────
+// A young Reader who has taught herself to write a giant's hand, at a giant's size, with a broom and a bucket of
+// ink on the Library floor at night. She wants to speak to the Lady more than she has ever wanted anything.
+PERSON sorrel: Sorrel Haddow, at readers_shelf
+Role "a Reader of the Library". Ancestry half_elf. Calling bard. Level 2. Peaceable. Pronouns she.
+Manner cheerful. Likeness "scholar".
+Remarks at chart_table "Sorrel kneels on the chart and runs her hand along one of its lines, very lightly, the way you would touch the face of somebody asleep. 'Look how straight,' she says. 'She can barely see, and look how straight.'".
+Remarks at small_house_hall "Sorrel stares at the front hall of the Small House, its chandelier and its painted stair. 'She made all this,' she says. 'For them. When she was eight.'".
+*A young woman comes down the ladder off the open volume two rungs at a time with ink up to her elbows and a lantern in her teeth, which she takes out to say:*
+SORREL. You came in by the Slot. This week. You're from outside.
+*She looks at you as if you were a page.*
+SORREL. Have you seen her? Close? Have you heard her talk?
+AGAIN:
+*Sorrel Haddow comes down the ladder at once, wiping ink off her hands onto her skirt.*
+JOINS:
+*Sorrel Haddow takes a broom out from behind a folio, and a bucket, and a lantern, and stands with all three as if she had been waiting a long time to be told she could go.*
+---
+SCENE sorrel-want with sorrel
+> [id sorrel_want] [once] Ask Sorrel Haddow what she wants
+*Sorrel sits down on the bottom rung.*
+SORREL. To talk to her. That's all. That's everything. I've read her books since I was six. I've read her encyclopaedia and her mother's recipes and her father's sermons and her diary, and every one of them was written by somebody who could never hear me answer.
+*She shows you her hands, black with ink.*
+SORREL. I've taught myself her hand. Big. With a broom, on the floor, at night, so it's a hand she could read without her glass. I've written the alphabet across the Library floor four hundred times.
+*She looks at you.*
+SORREL. Gideon says the Readers read. They don't write back. I want to write back.
+(learn sorrel_writes)
+> [id sorrel_chart] [once] [if you know chart_known] [if you know sorrel_writes] Tell Sorrel Haddow about the Lady's chart
+*Sorrel goes very still. 'A chart,' she says. 'Of the house. With the walls drawn single.' She stands up. 'She doesn't know there's anything inside them. She doesn't know about the Skirting, or the Nail, or the Hearth, or the Small House. She's drawing her home and leaving us out.' Her face changes. 'Then we draw ourselves in. At night, while she's abed. In her hand, on her chart, so she finds it at nine. That's not shouting at her. That's,' she searches for it, 'that's a correction. She's a mapmaker. She'll have to look at a correction.'*
+(learn chart_plan) (you can recruit sorrel)
+---
+SCENE sorrel-lady with lady
+> [id sorrel_lady] [once] [when ladyKnows(lady) and travelsWith(sorrel, actor) and not sorrelSpoke(sorrel)] Stand aside, and let Sorrel Haddow speak to the Lady
+*Sorrel steps out into the light with ink to her elbows and her broom in her hand like a crozier, and opens her mouth, and nothing comes out. Twenty years of reading; nothing. The Lady bends down, peering.*
+SORREL. You are the one who writes my hand. I can tell. You lean on the downstrokes as I did at your age.
+*And Sorrel, who had meant to ask her about the founding of Hollins and her mother's sermons and the Whitbread charts, says, in a small voice:*
+SORREL. What comes after Mandragora?
+*The Lady stares at her. Then she laughs, enormously, so that the inkwell rings.*
+SORREL (she says). Mandrake. Then Manners. The article on Manners is very long and entirely wrong. Shall I tell you why?
+*And she does, and Sorrel sits down on the compass rose to listen, and you understand, watching her face, that she is not coming back to the Readers' shelf, or not soon.*
+(Assert sorrelSpoke(sorrel).)
+---
+SCENE sorrel-stay with sorrel
+> [id sorrel_stay] [once] [when sorrelSpoke(sorrel) and travelsWith(sorrel, actor) and not sorrelStays(sorrel)] Ask Sorrel Haddow whether she will stay with the Lady
+*Sorrel looks up at the Lady, and back at you.*
+SORREL. She can't see to write. And Mrs Pyecroft writes small.
+*She wipes her hands on her skirt, which only moves the ink about.*
+SORREL. Somebody should write it all down. What she says. The Readers read; somebody should write.
+*She hugs you, hard, and leaves ink on you.*
+SORREL. Come and see me. I'll be at the table. I'll be the one with the broom.
+(Assert sorrelStays(sorrel).) (Retract travelsWith(sorrel, actor).) (sorrel to chart_table)
+---
+// ── The chart, corrected ──────────────────────────────────────────────────────────────────────────────────────────
+// To draw the Wainscot in, the company must know it as a surveyor knows a place (paced, with its turns and lengths),
+// and must write it in a hand she can read: Sorrel's, or its own if it has the learning.
+THING lady_chart: the Lady's chart of Hollins, at chart_table is scenery
+BLANK. The walls are drawn as single lines, as a giant would see them, and there is nothing inside them: behind the skirting of the Hall, where the Wainscot is, only a thin ruled line, and the word SKIRTING.
+CORRECTED. Across the chart, in a big black hand that is not the Lady's but has studied hers, the space behind the Hall skirting has been drawn in: a lane, a market, an inn round a nail, stairs, the Hearth in the grate, the Small House in the nursery, each with its name. In the margin, three words: WE LIVE HERE.
+QUESTIONED. In the margin of the chart, under WE LIVE HERE, the Lady has written in her own hand, very large, the letters shaking: WHO ARE YOU?
+ANSWERED. Under her question, in the big black hand: THE LACEYS' PEOPLE, AND ALL WHO CAME AFTER. WE ARE STILL HERE. And under that, in hers, nothing yet.
+---
+SCENE sorrel-survey with sorrel
+> [id sorrel_survey] [once] [if you know chart_plan] [when not surveyed(party)] Ask Sorrel Haddow whether the Readers have a plan of the Wainscot
+SORREL. Not one she'd trust. Ours are drawn the way people draw where they live: big where they matter, small where they don't. The Nail's as big as the Hall on Gideon's.
+*She frowns.*
+SORREL. She measures. Every line she draws has a figure on it. If we put the Nail in the wrong place she'll know we're guessing, and she'll think it's her eyes again.
+*She hands you a knotted string.*
+SORREL. Somebody has to pace it.
+---
+SCENE gideon-ink with gideon
+> [id gideon_ink] [once] [if you know chart_plan] [when not inkGot(party)] Ask Gideon Lamb for a bucket of the Readers' ink
+*Gideon Lamb looks at you over his mended spectacles.*
+GIDEON. For Mistress Haddow's broom. For writing on Her chart.
+*He takes them off.*
+GIDEON. The Readers read. It is what we are. We have never once in a hundred and sixty years written in one of Her books.
+*He puts the spectacles on again.*
+GIDEON. Second bucket on the left, by Mandragora. Don't tell me which night.
+(Assert inkGot(party).)
+---
+EVENT chart_unbotch when chartBotched(party) and travelsWith(sorrel, party)
+(no longer chartBotched)
+---
+EVENT lady_finds_chart when state(lady_chart, corrected) and at(lady, chart_table) and not chartSeen(lady)
+(Assert chartSeen(lady).) (Increase primed(lady) by 1.) (Set seenOn(lady_chart) to dayN(hollins).)
+---
+EVENT lady_asks_chart when chartSeen(lady) and state(lady_chart, corrected) and hour(clock) >= 11
+(lady_chart is questioned)
+---
+EVENT answer_unbotch when answerBotched(party) and hour(clock) == 12
+(no longer answerBotched)
+---
+EVENT chart_retry when chartBotched(party) and hour(clock) == 12 and not travelsWith(sorrel, party)
+(no longer chartBotched)
+---
+EVENT lady_reads_answer when state(lady_chart, answered) and at(lady, chart_table) and not chartKnows(lady)
+(Assert chartKnows(lady).) (Assert ladyKnows(lady).) (Set knewOn(lady_chart) to dayN(hollins).)
+---
+// ── The Sill ──────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON pennock: Granny Pennock, at sill
+Role "who keeps the window-boxes". Ancestry dwarf. Peaceable. Pronouns she. Manner cheerful.
+Likeness "farmer". Sells rations for 1 coin from 10.
+*An old dwarf-woman in a straw hat the size of a cartwheel, which on her looks enormous and on the Lady would be a button, sits back on her heels in the cress.*
+GRANNY (she says). Hands. Have you got hands? Then you can pick.
+AGAIN:
+GRANNY PENNOCK (and points at a basket). Hands.
+---
+SCENE pennock-thaw with pennock
+> [id pennock_thaw] [once] Ask Granny Pennock about the warm
+GRANNY PENNOCK (and lays her palm on it, flat, like a child on a window). The glass is warm. It was cold all my life, and my gran's. We grew cress, because cress'll grow in anything, and radishes, and that's what the Wainscot's eaten, cress and radishes and her honey.
+*She points down the trough at the lettuces, pale and wide as umbrellas.*
+GRANNY. Lettuce. Real lettuce. My gran had seeds from outside she'd never got to come. I planted them Friday for a joke.
+*She laughs.*
+GRANNY. Whatever else she does, she's warmed the glass.
+---
+EVENT picked_resets when hour(clock) == 0 and pickedToday(party)
+(no longer pickedToday)
+---
+SCENE pennock-lady with pennock
+> [id pennock_lady] [once] Ask Granny Pennock about watching the Lady at her chart
+GRANNY PENNOCK. Every morning. Right there through the glass, nine till twelve, with her glass up to her eye like a pond, drawing.
+*She shades her eyes and looks through the pane at the table.*
+GRANNY. She draws a line and stops and stares, and draws another. A whole house, from memory. You could see it was her house, from the way she draws it. You don't draw a stranger's house that slow.
+*She goes back to her weeding.*
+GRANNY. There's nothing inside her walls. I noticed that. Just the walls.
+(learn chart_known)

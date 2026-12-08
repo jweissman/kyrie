@@ -1,0 +1,131 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+// ── The valley by the hour: horns, bread, salt and the Tally ──────────────────────────────────────────────────
+// The valley keeps the legion's hours. Reveille at the sixth, the parade at the standard at the fourth hour of the
+// day, the noon call at which the salt-oxen stop where they are, the evening call at which the lot is drawn once a
+// year and the watch is set every year of the year, and the last watch at the twenty-second hour. The smell is of
+// bread baked to a legion's recipe (hard, twice-cooked, studded with cumin) and of bronze polish, wet wool and
+// woodsmoke. A tally is a punishment: whoever has offended the Muster's law stands in the Tally-yard and counts,
+// aloud and unbroken, the days of the sentence, and a clerk marks him present at each call.
+SITUATION reveille at wall_walk
+[if from 6 o'clock] [when hour(clock) < 7] [as sound] *On the wall a horn begins, five notes, and from every roof in the valley a second horn answers, thin and late, and then dogs. It is the sixth hour. It has been the sixth hour, by this horn, for eleven hundred years.*
+---
+SITUATION noon-call at forum
+[if from 12 o'clock] [when hour(clock) < 13] [as sound] *The noon call: three notes held. Every salt-ox in the forum stops where it stands, with its sled half out of the lane, and will not be moved by a goad or a bribe until the last note has died.*
+---
+SITUATION evening-call at wall_walk
+[id evening_call] [if from 18 o'clock] [when hour(clock) < 19] [as sound] *The evening call from the wall: two long and two short. The Cohort turns, wherever it is, towards the north, and for the space of a held breath nobody speaks. Then somebody laughs, and the day goes on.*
+[id last_watch] [if from 22 o'clock] [when hour(clock) < 23] [as sound] *The last watch is set to a single note, low, from a bronze buccina older than the town. Down in the valley a dog sings back, and a sentry says something in a language that has had no children for a thousand years.*
+---
+SITUATION parade-scene at forum
+[id parade_scene] [if from 10 o'clock] [when hour(clock) < 11] *The parade at the standard. Everyone in the forum, the Prefect to the boy with the bucket, stops, turns and brings a fist to the breast. A girl of ten at the front of the schola's line is crying. Nobody looks at her.*
+[id forum_ox] *A salt-ox stands in the lane by the well with a sled, broad as a door, its horns capped in bronze, a white blaze down its face. It has the absolute serenity of an animal that has not been wrong about the hour in its life.*
+---
+PERSON oxen: the salt-oxen, at forum
+Role "a team of four salt-oxen at their sled". Species salt_ox. Numbers 4. Peaceable.
+---
+// ── The pistrina: bread ─────────────────────────────────────────────────────────────────────────────────────────
+PERSON octa: Octa Draycott, at pistrina
+Role "master baker of the Cohort". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+Sells rations for 3 coin from 20.
+*A woman built like a gate-post, dusted white from hair to boots, turns a loaf out of its tin and holds it under your nose before you have spoken.*
+OCTA (she says). Buccellatum. Twice-cooked, cumin, eleven hundred years of it. The Muster's recipe. Never improved. Never needed it.
+*You eat. It is, you discover, the best bread you have ever tasted, and you do not understand why.*
+---
+SITUATION pistrina-scene at pistrina
+*The pistrina is a long domed oven-house with six mouths, each fired by a boy, and the whole room smells of cumin, hot flour and scorched crust. The loaves come out in rows, each stamped with a wheel, each exactly the same weight. A tablet on the wall gives the day's baking in numerals and a column headed THE SENDING, with a single loaf ruled off in it.*
+---
+SCENE octa-recipe with octa
+> [id octa_recipe] Ask the baker why the bread tastes as it does
+OCTA. Because it is the Muster's. And because nobody has ever dared to change a grain. The yeast is older than the Cohort. My great-grandmother's grandmother kept it alive in a pot in the plague winter by keeping it against her skin.
+*She cuts a heel.*
+OCTA. There was a year the flour was bad and the bread was bad and the Eagles said it was a judgment. The Hearth said it was the flour.
+*She butters it.*
+OCTA. Both. Pass the salt.
+(Assert ateBread(party).)
+---
+// ── The schola: the March, by heart ───────────────────────────────────────────────────────────────────────────
+PERSON veldt: Ursa Veldt, at schola
+Role "schoolmistress of the Cohort". Ancestry human. Pronouns she. Manner compassionate. Peaceable.
+*A thin woman with ink to the wrist stands before forty children on benches, a tablet in her hand. 'The twenty-ninth day of the March,' she says, and the benches answer together, high and flat: 'The Mansio Septimus. The Sixth Cohort lay in the hall. A hundred and forty days unpaid.' She lifts a finger. 'Again. With the pay.'*
+---
+SITUATION schola-scene at schola
+*A long room of benches, wax tablets and a map on the wall that is wrong in a way you cannot at first place: the road goes from the gate north-west to a great city, and between the Eagle and the city there is a single word: HOME. The children recite the March each morning, a day for each day of the road, so that none of them will forget the names of the places they have never seen.*
+---
+SCENE veldt-march with veldt
+> [id veldt_march] Ask the schoolmistress what the children recite
+URSA VELDT. The March. Thirty-three days from the capital to the Eagle, the places and the pay. They learn it at five and it is the first thing they can say.
+*She shrugs.*
+URSA. They like the places with long names.
+> [id veldt_rufus] [once] [if you know rufus_3] [if you know rufus_4] Tell the schoolmistress that Rufus's scratches say they waited
+*She lowers the tablet, and the forty children go quiet in a way they have not been taught.*
+URSA (she says). We say, the Sixth Cohort lay in the hall. We say nothing of the rest. I have taught for thirty years the hundred and forty days and never what the hundred and forty were for.
+URSA (she says). I'll add a day.
+(learn school_changes)
+---
+PERSON livia: Livia Veldt, at schola
+Role "a pupil of fourteen, the schoolmistress's niece". Ancestry human. Pronouns she. Manner cheerful.
+Peaceable.
+*A girl in the back bench has drawn the road in the margin of her tablet, every arch of the Viaduct, with something in each arch.*
+LIVIA (she says). I have never seen it. I know where the stones are, and where the milestones say. Is the fifth really gone?
+---
+SCENE livia-north with livia
+> [id livia_north] Ask Livia what she would do if the lot fell on her
+LIVIA (says Livia at once). Go. Go past the Eagle. I'd cross at the parapet. Everyone knows the parapet's the way, nobody dares. Auntie says the wind on it would peel a pig.
+*She chews her pen.*
+LIVIA. I've been to the Eagle in my head every night for six years. There's a village, I think. There's a smoke.
+---
+SITUATION livia-wall at schola
+[if liviaMapped] *On the wall of the schola, under the old map, a new map has been chalked, as large as the wall: the road all the way to a ford and a place called Kell, with thirty tiny houses round a trough. The schoolmistress has not rubbed it out.*
+---
+// ── The salt-market ───────────────────────────────────────────────────────────────────────────────────────────
+PERSON rhea: Rhea Coad, at salt_market
+Role "the salt-reckoner, who sets the day's weights". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+Buys toll_silver for 20 coin. Buys steel_coin for 6 coin. Sells lamp_oil for 3 coin from 6.
+Sells rope for 2 coin from 4.
+*A woman at a trestle with a steelyard, a ring of weights and a face like a sharp stone looks at your coin and not at you.*
+RHEA (she says). Aenean? Show me. It's the only money I take.
+*She weighs a chip of salt and sets it down.*
+RHEA. You have walked from the north with Aenean coin in your pocket. Do you have any idea what that is worth to a people who have not seen a new one in eleven hundred years?
+---
+PERSON rhea_vault: Rhea Coad's strongbox, at salt_market
+Role "the reckoner's locked chest, opened for those she has asked". Ancestry human. Pronouns she. Peaceable.
+Seen when rheaAnswered(viewer) and not valleyTold(viewer). Buys ancient_orrery for 70 coin.
+Buys celestial_chart for 45 coin. Buys antique_compass for 25 coin.
+---
+SITUATION salt-shut at salt_market
+[id salt_shut] [if valleyTold] *The trestle is folded and the steelyard taken in. A chalked board says CLOSED FOR THE REASONING OF WEIGHTS, and nobody in the square will say for how long.*
+[id salt_market_scene] *A paved square under a bronze steelyard on a gallows, stalls of grey and pink and white salt in cones, and a ring of little weights stamped with the wheel. The salt comes from a spring above the valley, boiled in pans, and the market is quiet, careful, and a little holy. A man is weighing out a dozen pinches into a child's palm with the gravity of a surgeon.*
+---
+SCENE rhea-coin with rhea
+> [id rhea_coin] Ask the salt-reckoner about Aenean coin
+RHEA. Every coin in the valley is the same coin. Eleven hundred years in circulation. Worn to a thumb's smooth. We do not mint, we do not melt, we do not argue.
+*She turns the chip over.*
+RHEA. The Hearth says that the coin is a story we tell. The Eagles say the coin is the Emperor's face. I say it is eleven grains of silver, and the grains weigh the same whoever's face is on them.
+---
+// ── The Tally-yard: a man counting ─────────────────────────────────────────────────────────────────────────────
+PERSON hobbe: Hobbe Quarry, at tally_yard
+Role "a Hearth man, serving a year's Tally for withholding a tithe of barley". Ancestry human. Pronouns he.
+Manner stoic. Peaceable.
+*A man stands in the middle of the yard on a worn flag, hands at his sides, counting aloud in a level, unhurried voice:*
+HOBBE. Two hundred and eleven. Two hundred and twelve.
+*A clerk on a stool marks something at each number. He does not stop for you. He nods once and says, in the same breath,*
+HOBBE. Two hundred and thirteen.
+---
+SITUATION tally-scene at tally_yard
+*A small walled yard with a single flag worn into a dip by feet, and a clerk's stool, and a tablet. The Tally is the Muster's old punishment: stand, count, be marked. No one is beaten. No one is shut up. It is simply that the offender is made to say the days aloud, every one, until they are done. The sentence is a year, and the voice, after a hundred days, is flat.*
+---
+SCENE hobbe-why with hobbe
+> [id hobbe_why] Ask the man in the yard what he did
+*'Two hundred and fifteen,' says Hobbe, and then, between numbers, level and low: 'I kept back a tithe of barley. Eleven sacks. The Sending's.' 'Two hundred and sixteen.' 'We have the right to count our own.' 'Two hundred and seventeen.' 'My father kept back none and was a better man.'*
+---
+SITUATION gold-cellar-scene at gold_cellar
+*A low cellar under a vine-house, the floor of beaten earth and the wall of dry stone, kept swept by someone who knew nothing of what was beneath. In a niche, wrapped in oiled sacking and then in a child's naming-cloth, something heavy that is warm to the touch in a cellar that is cold.*
+---
+SITUATION sending-scene at sending_gate
+*A small postern in the north wall, its lintel studded with iron nails, one for every Sending, rusted to one scab. The latest are bright. Outside it a worn path goes up the Descent, wide enough for one. Inside, painted on the wall: SPES, hope, in letters taller than a man, and under it, small, in a child's chalk: it will come.*
+---
+SITUATION wall-scene at wall_walk
+*The wall-walk looks north over the Descent and the high fells, and south over the whole valley: terraces, tiles, smoke, the dark line of the river, the pans of the salt-spring steaming white. A bronze buccina the length of a man hangs on a bracket by the stair, and a bored boy is polishing it.*

@@ -1,0 +1,99 @@
+---
+id: muster
+title: The Long Muster's Road
+---
+SCENE seat-reflection with marra
+> [id seat_reflection] [once] [if you know gallery_known] Ask Marra what the Third Arch teaches a king
+MARRA. The arch is rotten whether a duke crosses it or a goat. The goat is likelier to notice.
+*She points to a royal march order.*
+MARRA. Third Arch. Two companies. Drums. They bought the road from a man who has never walked it.
+*She folds a warning for Greta.*
+GRETA (CONT'D). She will take it to Dun Rì if I cannot. Do not call either of us brave for refusing a stupid road. We have places to be alive in.
+(learn seat_witness)
+---
+PERSON marra: Marra Tellis, at green
+Role "a goatherd". Ancestry human. Calling ranger. Level 2. Pronouns she. Manner stoic. Peaceable.
+Carries marra_crook.
+JOINS:
+*Marra Tellis shoulders her crook and a bag of cheese.*
+MARRA. I go as far as the places I go. Don't ask me past them.
+GREETS:
+*A woman with a hooked stick and three goats, sitting on the trough as if it were hers.*
+MARRA (she says). You want to go over. Everyone who looks at the board does. I can show you the track. I won't go in the Gallery and I won't go where the giant can see me. The rest is fair.
+---
+SCENE marra-roads with marra
+> [id marra_roads] Ask Marra about the roads
+MARRA. Three roads to Septimus. The gorge is quickest and drowns in a thaw. The causeway is dry and long and the wolves have it at night. My track is steepest and no one else will take it.
+*She spits.*
+MARRA. Past Septimus the High Road is quick and the wyvern has it at noon; the Gallery is dark and the arch is rotten; the Ledge is mine, and closed in snow.
+(learn causeway_known) (learn flood_known) (learn wyvern_known) (learn ledge_known)
+> [id marra_gallery] Ask Marra why she will not enter the Gallery
+MARRA (she says). The air. And the arch. A goat knows. You prod the road with a pole before you trust it, and you hold your breath and you do not light a candle you cannot afford to see go blue.
+(learn gallery_known)
+> [id marra_giant] Ask Marra about the giant
+MARRA. In the Pass, in the road-house, he keeps it for the king. Which king he doesn't know. He asks iron or a story. He sleeps at night and his hearth keeps him warm. I don't go where he can see me, because he asked my mother for a story once, and she had none.
+(learn giant_known)
+---
+PERSON greta: Greta Hennick, at taproom
+Role "keeper of the Last Fire". Ancestry human. Profession innkeeper. Pronouns she. Manner acerbic. Peaceable.
+*Greta Hennick looks at your boots, and your packs, and the number of you.*
+GRETA. You've the look. Soft. Sit down and eat before you start, you'll not get a hot meal for three days.
+---
+SCENE maud-road with greta
+> [id maud_road] Ask Greta about the road
+*'It's the legion's road,' says Greta. 'Eleven thousand went over it and ten thousand came down the other side, if you believe the beams. It's two days' walk to the Eagle and then it's the Pass and then it's nobody. We send nobody. Every spring somebody's grandmother puts a lamp in the window, and I put one in the inn.'*
+(learn cohort_known)
+---
+PERSON fenn_hallam: Fenn Thorley, at taproom
+Role "a surveyor, resting a bad knee". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+Buys antique_compass for 120 coin. Buys ancient_map for 40 coin. Buys faded_map for 30 coin.
+Buys celestial_chart for 150 coin.
+*A man with a roll of oiled paper and a leg up on a stool, who has been to the Viaduct and no further.*
+FENN (he says). It's the finest road in the world, and it's falling down. Sit.
+---
+SCENE dray-notes with fenn_hallam
+> [id dray_notes] [once] Ask the surveyor for his notes on the Viaduct
+*Thorley unrolls a sketch: nine arches, one with a cross through it.*
+FENN. The fifth. Three ways over, none of them kind. The parapet, if you can pin a line to it. The river, if it's low, and a climb. Or the rubble, if you like your fingers broken. The wind's worse on the parapet. The river's worse in a thaw. There's no soft one.
+(+1 surveyor_notes)
+---
+PERSON cattermole: Reeve Cattermole, at green
+Role "the reeve of Kell Ford". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*The reeve stands at the notice-board with a hammer, nailing up a notice nobody will read.*
+REEVE (he says). If you don't come back, (beat) I'm to know where to write. Where would that be?
+---
+PERSON pryor: Gil Pryor, at counter
+Role "storekeeper". Ancestry human. Pronouns he. Manner stoic. Peaceable. Sells rope for 1 coin from 8.
+Sells piton for 1 coin from 10. Sells firewood for 1 coin from 10. Sells tent for 6 coin from 2.
+Sells blanket for 2 coin from 6. Sells rations for 2 coin from 15. Sells climbing_harness for 6 coin from 2.
+Sells signal_whistle for 2 coin from 3. Sells torch for 1 coin from 8. Sells crowbar for 3 coin from 3.
+Sells shovel for 3 coin from 3. Sells iron_spikes for 2 coin from 4. Sells waterskin for 2 coin from 4.
+*Gil Pryor sells people equipment for a journey he has never seen anyone finish.*
+GIL. Rope. Pitons, in case of the Viaduct. Iron, in case of the giant. Firewood, in case of nights. You'll want a tent. You'll want everything.
+---
+SCENE pryor-what with pryor
+> [id pryor_what] Ask Gil Pryor what the road needs
+GIL (CONT'D). Rope for the shaft and the river. Pitons for the parapet. Iron for the giant: a bar, or spikes, he's not particular. Firewood and a tent, because it is cold above the snow-line and nobody has ever lit a fire on the High Road with what they found there. Rations for three days. And a way to be home by the thaw.
+---
+// ── The village that sees the road and does not go ─────────────────────────────────────────────────────────────
+PERSON lorne: Eddard Lorne, at taproom
+Role "the oldest man in Kell Ford". Ancestry human. Pronouns he. Manner grim. Peaceable.
+*A very old man by the hearth does not take his eyes from the coals.*
+EDDARD (he says). Sit. I have been waiting for somebody to ask me about the red cloak.
+---
+SCENE lorne-cloak with lorne
+> [id lorne_cloak] [once] Ask the old man about the red cloak
+EDDARD LORNE. Nine years since, in the spring. At the far bank of the river, at dusk, a man in a red cloak among the willows. He stood there from the light going to the dark. I was out looking for a ewe. I did not call. I do not know why I did not call.
+*He drinks.*
+EDDARD. He had a bow, and he did not come across. Next day, nothing. I have told no one. There is a legion's road at the end of this village and I have lived my life with my back to it. I think it would be a poor thing if a man stood on the far bank nine years ago and found nobody would speak.
+(learn red_cloak_known)
+---
+SITUATION board-scene at green
+*The notice-board at the trough carries a column of names in the reeve's hand, each with a year: the people of Kell Ford who went over the Fells and did not come back, forty-one of them. At the head of the column, in a hand a hundred years older: THE ROAD IS THE LEGION'S. IT LEADS SOMEWHERE. Nobody has ever amended it.*
+---
+SCENE maud-sending with greta
+> [id maud_sending] Ask Greta why the village keeps a lamp in the window
+GRETA. Every spring. A hundred and some years, since my grandmother's grandmother. The first week of spring, a lamp in the window facing the road. Nobody knows why. My mother said it was for the ones who went, and my grandmother said it was for something that might come. She was cross about it.
+*She trims the wick.*
+GRETA. I put it in because I always have.
+(learn lamp_known)

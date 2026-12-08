@@ -1,16 +1,9 @@
 Module dorothea "The Dorothea" {
-  Description "The Combs: a mile of rock between the open sea and Skerrow, one gap in it, and four ways to meet it.".
-
   // At first light the Dorothea is at the Combs. The gap is a quarter-mile wide and runs like a mill-race on the ebb;
   // on the slack, at the turn of the tide, it is merely hard. Bascom wants the gap now, because she is a day behind her
   // debt. The mate has the helm when she does not. The company chooses what it is party to.
   Measure combsAt(entity).
   Relation combsMet(entity). Relation waitedFlood(entity). Relation ranGap(entity). Relation lightened(entity). Relation wheelTaken(group).
-  Rule combs_trouble when at(hull, teeth) and not combsMet(hull)
-    says "'Slack's in five hours,' says Rune, at the wheel. 'The gap's running now at six knots. We can lie off and wait, which is safe and loses us the morning and the Orsett man's patience, or we can run it, which is not.' Nobody says anything. Bascom looks at the rocks as if they owed her money." {
-    Assert combsMet(hull). Assert troubled(hull). Set combsAt(hull) to watch(clock).
-  }
-  Observe combs_choice at deck when combsMet(hull) and troubled(hull) and at(hull, teeth) "The Dorothea lies off the Combs with her sails shivering. Every face on deck is turned to the gap, and every one of them is doing a different sum.".
   Action lie_off(actor: group, site: place) "Ask Bascom to lie off and wait for the slack" {
     Description "Five hours. The Orsett man's patience is a thing a ship can run out of faster than a tide.".
     Requires able(actor) and company(actor) and at(actor, site) and (at(actor, helm) or at(actor, deck)) and combsMet(hull) and troubled(hull) and not waitedFlood(hull) and not ranGap(hull) and not lightened(hull).
@@ -19,10 +12,6 @@ Module dorothea "The Dorothea" {
     Result "'Aye,' says Bascom, after a long moment, as if the word cost her a coin. 'We'll lie off.' She takes the pipe out of her mouth, looks at it, and puts it back. 'Mind what I owe the man,' she says. 'It goes up every hour.'".
   }
   Relation decidedCombs(entity).
-  Rule slack_comes when waitedFlood(hull) and troubled(hull) and watch(clock) >= combsAt(hull) + 30
-    says "The roar in the gap dies by degrees, like a crowd leaving, until it is a lane of dark water between white lines. 'Now,' says Bascom, and the Dorothea goes through it under bare poles with her keel a foot above the rock, and nobody breathes." {
-    Retract troubled(hull). Retract waitedFlood(hull).
-  }
   Action take_the_wheel "Take the wheel and run the gap on the ebb" at helm {
     Description "A ship goes through the gap at six knots or does not go at all. Whoever steers has nothing to do but be right.".
     Requires combsMet(hull) and troubled(hull) and not waitedFlood(hull) and not ranGap(hull) and not decidedCombs(hull).

@@ -1,0 +1,28 @@
+---
+id: thrume
+title: Thrume
+description: Thrume: a salt town where people pay to sleep, a giants' hold on the ridge, a mountain that is a body, a city that farms dreams, a tomb built to kill, a palace in a sky a thousand years gone, and what lies under every sleep.
+---
+EVENT cut_stirs when cutting(brannoc) and watch(clock) >= nextCut(fells) and not woken(fells)
+(Increase stirring(fells) by 1.) (Set nextCut(fells) to nextCut(fells) + 144.)
+---
+EVENT ground_shakes when stirring(fells) >= 6 and not shaken(fells)
+*The ground moves. Not a tremor: a slow, enormous shifting, like a sleeper turning over. Dust comes down from every roof-beam in the country, and then it is still.*
+(Assert shaken(fells).)
+---
+EVENT thrume_wakes when stirring(fells) >= 10 and not woken(fells) and not sealed(fells) and not sungClean(fells)
+*Thrume wakes. There is a sound under everything, deeper than sound, and then the fells stand up. Rivers run backwards off their shoulders. Somewhere to the south, where the Ebb is, the land is lifted and set down again in another place.*
+(Assert woken(fells).)
+---
+EVENT breath_in when watch(clock) >= nextBreath(fells)
+(Set nextBreath(fells) to watch(clock) + 6.) (If exhaling(fells), Retract exhaling(fells).) (If not exhaling(fells), Assert exhaling(fells).)
+---
+EVENT harle_crosses when watch(clock) >= 1296 and not crossed(fells)
+*Word comes up the salt road at a gallop: the Duke of Harle's host is over the Ebb.*
+(Assert crossed(fells).)
+---
+SITUATION end-woken at market
+[id end_woken] [when woken(fells)] *Saltgrave is gone. Where the town was, a slope of new scree runs down into a valley that was not there yesterday, and the fells to the north are not where they were. Something vast is walking away into the west, taking its time.*
+[id end_sung] [when sungClean(fells) and not woken(fells)] *The fells are quiet, the right kind of quiet. The red salt in the Salt Office's cellar has gone grey and crumbles at a touch. People who never slept well in Saltgrave sleep now.*
+[id end_sealed] [when sealed(fells) and not sungClean(fells)] *The fells are still. Nobody in Saltgrave sleeps well, and the dream-houses stay shut.*
+[id end_cut] [when cutOut(fells)] *The Salt Office is loading wagons of red salt for the river, under guard, day and night. The springs above the town are running low, though it has rained.*

@@ -1,0 +1,120 @@
+---
+id: dorothea
+title: The Dorothea
+description: The second night on Skerrow: the men who come for the bronze, the paper on the Gull's wall that nobody has read, the lens, and the boy who is out in the weather when the lamp is dark.
+---
+SCENE gull-paper with gull
+> [id gull_paper] [once] Ask Hester Gull about the framed paper on the wall
+HESTER GULL. The lease. Or the charter. Or the will of somebody. Marren says it's a lease and Jory says it's a joke and my mother said it was the first thing the island ever owned, and that's why it's framed.
+*She wipes the glass with her apron, which has not been done in years.*
+HESTER. Foreign, I'm told. My mother thought it was Aenean and my father thought it was a joke, and the glass has outlived the pair of them.
+(learn receipt_seen)
+---
+SCENE quint-receipt with quint
+> [id quint_receipt] [once] [if you know receipt_seen] Ask Odile Quint to read the paper on the Gull's wall
+*She stands in front of it with her hands behind her back for a time that Hester Gull plainly finds improper, and then she reads it aloud, a line at a time, in a language the kitchen has not heard since the frame was bought. Hester Gull sits down. When Quint has finished she is quiet.*
+HESTER. It is not a lease. It is not a charter either. I will not give you a translation, because I would be improving it, and the one thing I am sure of is that it was not written to be improved.
+*She looks a moment longer at the small device in the corner.*
+HESTER. Hang it where the steam does not reach.
+(learn receipt_read)
+---
+// ── The lens ────────────────────────────────────────────────────────────────────────────────────────────────────
+// The reflector is bronze and is Quillon's to buy. The lens is something else: green, heavy, set in a ring that is
+// marked, with stones round its rim and an empty socket among them. Marren will
+// not give it to a stranger who asks, because a stranger is not who was foretold. She will give it to a Watch's
+// tally, which she has never seen and will know.
+SCENE kestle-lens with kestle
+> [id kestle_lens] [once] Ask Marren Kestle about the green lens
+MARREN KESTLE. It is not ours.
+*She says it at once, as if she had practised, in her bed, for years.*
+MARREN. My grandmother's grandmother kept the lamp for it. We were told that it was a lamp to be kept, not a lamp to be given, and that someone would ask for it, and that we would know them.
+*She looks at the green glass with something that is not fondness.*
+MARREN. I thought it would be a soldier. I thought it would be someone with a seal. I have been wrong about a number of things in my life, but I have never been so wrong as I am about that.
+(learn lens_asked_for)
+> [id kestle_give_lens] [once] [if you hold watch_tally] [when not lensGiven(kestle)] Show Marren Kestle the Watch's tally-stick
+*She takes it in both hands. She counts the notches with her thumb, aloud, to eleven, and stops, and her thumb stays on the blank.*
+MARREN (she says). I knew it would be wood.
+*She does not weep. She goes up the stair to the lamp room, and you hear her up there for a quarter of an hour, doing a thing with a spanner that she has not done in thirty years, and when she comes down she is carrying the lens against her chest like a sleeping child.*
+MARREN (she says). Tell them it was kept. Tell them it was kept the whole time.
+*She puts it into your arms. It is warmer than glass has any right to be.*
+MARREN (she says). The lamp will burn without it. Not as far.
+(+1 lens) (Assert lensGiven(kestle).)
+---
+SITUATION lamp-dimmer at pharos_lamp
+[when lensGiven(kestle)] *The lamp burns in the lamp room as it always did. It does not throw as far. The window seems to have more dark in it than a window should.*
+---
+// ── The men who come for the plate ──────────────────────────────────────────────────────────────────────────────
+// Signed, the paper is not yet done. It is done when two of Quillon's men have been up the hill with a bar, and a
+// barrow, and have been let. They can be stopped. They are not wicked; they are paid by the barrow.
+PERSON quillon_men: Quillon's hired men, at nowhere
+Role "two hired men with a barrow and a bar". Ancestry human. Calling warrior. Level 2. Numbers 2.
+Temperament territorial.
+WARNS:
+*Two men are standing in the doorway of the Pharos with a barrow between them and a bar over one shoulder. The taller one looks at you as a man looks at a fence that is not his and may be in the way.*
+COMES:
+*The taller man lowers the bar to the horizontal and says, quite politely,*
+QUILLON'S. We've been paid for the plate. Don't make it into a thing.
+---
+EVENT men_come when marlSold(party) and not menCame(party) and watch(clock) >= reachedAt(hull) + 138
+*At dusk two of Quillon's men go up Pharos Hill with a barrow and a bar. Marren Kestle is standing at the tower door with the trimming-knife in her hand, and has not used it, and does not look as if she will.*
+(menCame) (Retract at(quillon_men, nowhere).) (quillon_men to pharos_foot)
+---
+EVENT plate_taken when menCame(party) and not voided(party) and not plateTaken(party) and watch(clock) >= reachedAt(hull) + 150
+*By nightfall the plate is off the wall, and the reflector off its mount, and the barrow is going down the hill on its one wheel, ringing, ringing, ringing off every stone. The lamp room window is dark.*
+(plateTaken) (tableSold) (lampOut)
+---
+EVENT sale_voided when voided(party) and marlSold(party) and not keptLamp(party)
+*At the Gull Silas Quillon is told what happened on the hill. He closes the ledger, and after a while opens it again, and draws a line through a number.*
+SILAS (he says). I do not enjoy being wrong in public. I enjoy it somewhat less when it was a lighthouse.
+(keptLamp) (no longer marlSold) (Retract at(marl, gull_room).)
+---
+PERSON wen: Wen Kestle, at kestle_house
+Role "Jory Kestle's eldest, fourteen". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+*A long boy, all wrists, with his father's shoulders not yet arrived.*
+WEN (he says). You came on the Dorothea. Is it true she's got a gun? Da says no, but Da says no about most things.
+AGAIN:
+*Wen Kestle has been practising a very grown-up expression and drops it when he sees you.*
+WEN. Is it true she's got a gun? You said you'd tell me. You didn't. Da said you wouldn't. Da is usually right and I am sick of it.
+---
+// Wen is a boy with a boat and a grievance, and he says so a day before it matters.
+SCENE wen-pots with wen
+> [id wen_pots] [once] Ask Wen Kestle about the pots he has set
+WEN. Eleven pots on the black rocks, off the point, (beat) and Da says leave them till the weather settles, because Da says leave everything.
+*He scowls at the stove.*
+WEN. The glass has been going down since the Dorothea came in. If it turns I'll have to get them in tonight, or the sea will, and then it's a winter of cold porridge. I can see the rocks from the hill. The light's on them, if it's lit. It's the one thing it's good for, Da says, and then he says he didn't say it.
+---
+SITUATION kestle-scene at kestle_house
+*Jory Kestle's house: one room, four beds in two tiers, a table with a net spread over it, a stove, a framed picture of a woman in a cap with the glass cracked across and mended with a strip of tape. The children's boots stand in a row from big to small.*
+---
+EVENT storm_rises when arrived(hull) and not stormOn(party) and not wenSafe(party) and watch(clock) >= reachedAt(hull) + 152
+*The wind goes round in the evening, as it does on Skerrow when it has finished with the sea and means to start on the land, and the rain comes in flat. Down at the jetty the Dorothea's lines groan. Somewhere on the green a woman is shouting a boy's name into the weather. The island's pot-boat is gone from the shingle.*
+(stormOn) (wenOut) (Retract at(wen, kestle_house).) (wen to off_skerrow)
+---
+SITUATION storm-green at green
+[if stormOn] [if wenOut] *It is a black night and a roaring one. Jory Kestle is at the end of the jetty with a lantern that keeps going out, calling, and the island is standing behind him in its oilskins, not speaking.*
+---
+// What each place offers on that night, said where the company stands, so that it is not a puzzle to find.
+SITUATION storm-hill at hill_path
+[if stormOn] [if wenOut] [if lampOut] *The wind comes over the shoulder of the hill like a hand. Below you the whole black water lies open, and a fire up here, in the lee of the wall, would be seen from every rock off the point. The island's driftwood is stacked under the wall. The oil is under the tower.*
+---
+SITUATION storm-jetty at jetty
+[if stormOn] [if wenOut] [if lampOut] *The island's second boat is drawn up on the shingle with a lantern lashed in her bows. Jory Kestle stands at the end of the jetty with another and does not look round. Out in this a man might find a boy. He might as easily be a second thing for the island to look for.*
+---
+SITUATION storm-helm at helm
+[if stormOn] [if wenOut] [if lampOut] [when arrived(hull)] *From the wheel the Dorothea's yards are bare black spars and her lanterns are in their locker. The little gun is under its tarpaulin on the rail. Bascom is looking at the jetty, and at Jory Kestle's one small light on it, with her pipe gone cold.*
+---
+SITUATION lamp-lit-night at green
+[if stormOn] [if wenOut] [unless lampOut] *High on the hill, the Pharos is burning. It does not seem to notice the weather. It goes out over the water in a long hard road, and the road goes a long way out.*
+---
+EVENT wen_comes_by_the_light when stormOn(party) and wenOut(party) and not lampOut(party) and not wenSafe(party) and watch(clock) >= reachedAt(hull) + 166
+*A small black shape comes up out of the dark on the long road of the lamp: a boat, with a boy at the oars who is crying and laughing and has lost his cap. Jory Kestle wades out to his waist and takes the bow-line out of his son's hand. Marren Kestle has come down the hill in her oilskins, and she stands at the edge of the lantern-light and looks at the boy and does not say a word. After a time she says, to nobody,*
+JORY. That is what it is for.
+(wenSafe) (no longer wenOut) (Retract at(wen, off_skerrow).) (wen to jetty)
+---
+EVENT wen_lost when stormOn(party) and wenOut(party) and not wenSafe(party) and not wenLost(party) and watch(clock) >= reachedAt(hull) + 200
+*At the end of the jetty Jory Kestle lowers the lantern. It is not a decision. His arm is tired. The island has gone indoors with its lanterns, and presently Marren Kestle goes up the hill in her oilskins to the dark tower, and the dark tower swallows her.*
+(wenLost) (no longer wenOut) (Retract at(wen, off_skerrow).) (wen to nowhere)
+---
+SITUATION grief-green at green
+[id grief_green] [if wenLost] *The island is very quiet. Jory Kestle sits on the sea-wall with his hands between his knees. The net is still spread over his table, half mended, as the boy left it.*
+[id saved_green] [if wenSafe] [if stormOn] *In the grey of the morning Jory Kestle is asleep on the jetty bench with a boy's head in his lap and an old man's coat over them both. The rain has stopped. The bench is too short for either of them, and neither moves.*

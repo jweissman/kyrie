@@ -1,0 +1,55 @@
+---
+id: dorothea
+title: The Dorothea
+---
+SITUATION store-scene at bonded_store
+[id store_scene] [if ring_coast is at bonded_store] *A long low room under the chandlery with no windows: crates stencilled NORTH, a bell on its side with its clapper in felt, a stove, a back-table with a lamp and a day-book, and everywhere the smell of tar and cold iron. A key and a ring are scored in the table's edge.*
+[id store_swept] [unless ring_coast is at bonded_store] *The bonded store is swept. Four crates' worth of dust on the flags, a stove still warm, and on the back-table a clean oblong where a day-book lay. Somebody has taken the lot and the man, and not in that order.*
+---
+SITUATION loft-scene at ring_loft
+*A loft under the slates over the pans' boiling-house, warm from the coppers below, with a trestle table, a black trunk, a map of the Reach with pins in it, and a lamp in the gable window that is lit when the House's boat is out. Brine has dried white on everything.*
+---
+SITUATION bill-scene at harbourmaster
+[when routed(ring_coast)] *A new bill is pinned inside the harbourmaster's door in a clerk's round hand: the House of Marchbank begs the Reach to know that its bonded agent at Tolleth, called R., has absconded with a sum, and that the House will see him taken.*
+---
+EVENT store_swept_clean when routed(ring_coast) and not storeSwept(party)
+(storeSwept)
+---
+// ── The Principal's circuit ─────────────────────────────────────────────────────────────────────────────────────────
+// He goes round: the town, then abroad (a day by the House's boat), then the bonded store in Tolleth for two days,
+// then the loft at Port Ness for three, then home. If R. has been put out (routed) he does not stop at the store, and
+// the loft sees him longer. Rules write only what a rule may: where he is. The town's own rules bring him home.
+EVENT ring_waits when at(ring_head, abroad) and sawAbroad(ring_head) == 0 and not ringHome(ring_head) and not routed(ring_head) and not dead(ring_head)
+(Set sawAbroad(ring_head) to watch(clock).) (Increase sawAbroad(ring_head) by 145.)
+---
+EVENT ring_to_store when at(ring_head, abroad) and sawAbroad(ring_head) > 0 and watch(clock) >= sawAbroad(ring_head) and not ringHome(ring_head) and not routed(ring_coast) and not routed(ring_head) and not dead(ring_head)
+*A boat with no light puts in under the quay at slack water, and a figure in a black coat goes up the lading steps and in at a door that was not there.*
+(Retract at(ring_head, abroad).) (ring_head to bonded_store) (Set sawAbroad(ring_head) to 0.) (Set ringUntil(ring_head) to watch(clock).) (Increase ringUntil(ring_head) by 288.)
+---
+EVENT ring_skips_store when at(ring_head, abroad) and sawAbroad(ring_head) > 0 and watch(clock) >= sawAbroad(ring_head) and not ringHome(ring_head) and routed(ring_coast) and not routed(ring_head) and not dead(ring_head)
+(Retract at(ring_head, abroad).) (ring_head to ring_loft) (Set sawAbroad(ring_head) to 0.) (Set ringUntil(ring_head) to watch(clock).) (Increase ringUntil(ring_head) by 576.)
+---
+EVENT ring_to_loft when at(ring_head, bonded_store) and watch(clock) >= ringUntil(ring_head) and not routed(ring_head) and not dead(ring_head)
+(Retract at(ring_head, bonded_store).) (ring_head to ring_loft) (Set ringUntil(ring_head) to watch(clock).) (Increase ringUntil(ring_head) by 432.)
+---
+EVENT ring_home when at(ring_head, ring_loft) and watch(clock) >= ringUntil(ring_head) and not routed(ring_head) and not dead(ring_head)
+(Retract at(ring_head, ring_loft).) (ring_head to abroad) (Assert ringHome(ring_head).) (Set ringUntil(ring_head) to 0.)
+---
+EVENT homeward_over when ringHome(ring_head) and not at(ring_head, abroad)
+(Retract ringHome(ring_head).)
+---
+// R. is a ring_coast of the coast: he is put at his store when the world has cast him and has nowhere else to put him.
+EVENT lieutenant_posted when at(ring_coast, abroad) and not routed(ring_coast) and not dead(ring_coast)
+(Retract at(ring_coast, abroad).) (ring_coast to bonded_store)
+---
+// Seen at the bonded store or the loft only if they are there. The Principal at the loft is the end of the circuit's
+// reach: a company that comes by the Dorothea finds him by the lamp in the gable.
+SITUATION lamp-gable at ness_row
+[id lamp_gable] [if ring_head is at ring_loft] [when not routed(ring_head)] *Over the boiling-house a gable window is lit in broad day. The Row's washing hangs in a line under it, and every woman pegging it out has her back to the window.*
+[id lamp_gable_dark] [unless ring_head is at ring_loft] *Over the boiling-house the gable window is dark.*
+---
+// ── What the ring's fall opens ──────────────────────────────────────────────────────────────────────────────────────
+// When its Principal is routed or dead, the House's seal on the Pharos's lower door, which only the ring's authority
+// kept shut, is struck. See lamp.kyr.
+EVENT ring_has_fallen when (routed(ring_head) or dead(ring_head)) and not ringFallen(party)
+(ringFallen)
