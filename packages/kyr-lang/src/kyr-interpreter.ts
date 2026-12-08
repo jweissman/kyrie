@@ -1,4 +1,5 @@
 import type { Module, Signature, WorldState } from './module';
+import type { ActionIdentity } from './action-identity';
 import { ModuleParser } from './module-parser';
 import { ModuleCompiler } from './module-compiler';
 import { World } from './world';
@@ -12,7 +13,10 @@ import { KyrObjectives, type KyrAim } from './kyr-objectives';
 // An act a module offers in a world: its id as the interpreter takes it (`take(party)`), its words, its binding.
 export interface KyrAct { id: string; label: string; action: string; binding: Record<string, string> }
 // What one act did: its words, what it changed, and each rule that fired after it, with why.
-export interface KyrTrace { act: string; said?: string; changed: string[]; fired: KyrFiring[]; reached: boolean }
+// identity: the act committed, by its one identity (OR-7968), as the host's event and receipt record it.
+export interface KyrTrace {
+  act: string; identity?: ActionIdentity; said?: string; changed: string[]; fired: KyrFiring[]; reached: boolean;
+}
 // A text read: the module, or what is wrong with it, at its line where the language knows it.
 export type KyrChecked = { module: Module; notes: string[] } | { error: string; line?: number; column?: number };
 
@@ -109,7 +113,8 @@ export class KyrInterpreter {
     const { world: done, trace } = Transitions.commit(this.world, offer.t, offer.plan);
     const rest = KyrRest.settle(done, this.module.rules ?? []);
     const next = new KyrInterpreter(this.module, rest.world);
-    return { next, trace: { act: chosen.id, changed: trace.changes, fired: rest.fired, reached: next.reached,
+    return { next, trace: { act: chosen.id, ...action.identity ? { identity: action.identity } : {},
+      changed: trace.changes, fired: rest.fired, reached: next.reached,
       ...action.report ? { said: ObservationText.render(action.report, done, true, chosen.binding) } : {} } };
   }
   // Every binding of an act's parameters to the entities of their types.

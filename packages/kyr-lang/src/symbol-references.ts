@@ -28,7 +28,18 @@ export class SymbolReferences {
       within: { namespace: 'entity', name: module.company.id }, lexical: false }); }
     module.initial.forEach((c, i) => r.change(c, { fact: i }, new Set()));
     r.stagings(module);
+    r.questions(module);
     return r.out;
+  }
+  // The question a topic answers (Topic … answering q) and the one it asks again (recalls): an act each, named by its
+  // declaration (OR-7968). Read last, so that every reference read before keeps its place among them.
+  private questions(m: Module) {
+    for (const a of m.actions) {
+      const within = { namespace: 'act' as const, name: a.id };
+      for (const name of [a.answers, a.recalls]) {
+        if (name) { this.add({ name, sought: 'act', role: 'mention', within, lexical: false }); }
+      }
+    }
   }
   // A staging's place and each name it binds to a role (keeper bound to sount): an entity it mentions, at the column
   // it was written (OR-2164), or at the staging's line where the parse noted none.

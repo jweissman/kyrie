@@ -54,6 +54,7 @@ export * from './statement-parser';
 export * from './superseded';
 export * from './symbol-references';
 export * from './symbol-table';
+export * from './action-identity';
 export * from './templated-predicates';
 export * from './text-hash';
 export * from './caches';

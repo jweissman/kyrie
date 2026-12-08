@@ -47,6 +47,9 @@ export interface VerbDeclaration {
   name: string; parameters: { name: string; type: string }[]; phrase: string; lowering: Change;
 }
 export interface Operator {
+  // Its one identity, an Action's or a Topic's (ActionIdentities, OR-7968): what a receipt and an event record it
+  // by, whatever the installation stores or shows it as. A grounded act keeps its schema's.
+  identity?: import('./action-identity').ActionIdentity;
   searchPlace?: string;
   report?: string; seen?: string; speaker?: string; movement?: ExitDefinition;
   // Written as a Topic: something to be asked of its speaker, who is someone to talk to for it. An action merely
@@ -213,6 +216,9 @@ export interface Module {
   // Where each name it declares was declared in the text it was parsed from: a parse's, for the symbol table (see
   // DeclarationSites); a module joined of several files, or installed, has none.
   sites?: import('./declaration-sites').Sites;
+  // Its references to acts as it was made, each bound to the module's own act or left to its installation to bind
+  // (ActionIdentities, ActionBinding; OR-7968); a module joined of several files keeps every file's.
+  bound?: import('./action-identity').BoundReferences;
   // The adventure's own specs, as written (Spec …: see AdventureSpecs), for its runner; nothing installs them.
   specs?: import('./adventure-specs').AdventureSpec[];
   // The openings its specs begin from (Opening …), kept beside them; nothing installs them either.

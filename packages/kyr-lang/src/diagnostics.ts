@@ -103,7 +103,7 @@ export class Diagnostics {
     return undefined;
   }
   // A path as the author would write it, from the repository's root.
-  private static short(path: string): string {
+  static short(path: string): string {
     const root = typeof process !== 'undefined' ? `${process.cwd()}/` : '';
     return root && path.startsWith(root) ? path.slice(root.length) : path;
   }
