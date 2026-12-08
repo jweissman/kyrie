@@ -116,7 +116,8 @@
     Time 5 minutes.
     Requires {t}_dogs_turned(actor) and not {t}_hill_looked(actor) and not dark().
     On success { Assert {t}_hill_looked(actor). }
-    Result "Above the last roofs the hill rises in wet bracken to a ring of old stones. Nothing moves there. The path up starts behind the houses, and nobody is on it.".
+    // The way it points to named in the world's own words (OR-8006): the page leads the ways with it (TellingPoints).
+    Result "Above the last roofs the hill rises in wet bracken to a ring of old stones. Nothing moves there. {{t}_stones_top} starts behind the houses, and nobody is on it.".
   }
   Thing {t}_draught "the mouth of the old passage" at {t}_manor_cellar {
     State still "The back of the cellar is quiet. The bricks that cover the old way are cold to the hand and do not hum.".

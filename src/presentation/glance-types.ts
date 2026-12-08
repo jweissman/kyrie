@@ -188,6 +188,9 @@ export interface Glance {
   aimed: string[];
   // Of those, the ones that go where the aim followed names, first among them (the rest are other aims held).
   following?: string[];
+  // The ways from here to a place the act just done told of by name (TellingPoints, OR-8006): led with among the ways
+  // past the four.
+  pointed?: string[];
   // The aim, said when no act serves it, on a first arrival, or when it has changed.
   aim?: string;
   // The aim followed and its next step, and where that step was learned (US-07): at Mistlake, the speaking door.

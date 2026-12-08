@@ -27,6 +27,7 @@ import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
+import { TellingPoints } from './telling-points';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -107,7 +108,7 @@ export class Glance {
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
       ...GlanceLines.said(lines), acts, ways, offer,
-      ...this.aimed(campaign, screen, reading, { continuance, helped }),
+      ...this.aimed(campaign, screen, reading, { continuance, helped }), ...TellingPoints.said(campaign, screen, told),
       ...Threshold.leads(campaign, screen, reading.named),
       ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...Spent.said(cands),

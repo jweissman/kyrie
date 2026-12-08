@@ -33,6 +33,10 @@ const town = `
   Thing cart "a cart" at square { State empty "An empty cart.". State loaded "A loaded cart.".
     Change load "Load the cart" from empty to loaded. }
   Person dog "Fly" at square { Role "a yard dog". Species dog. Peaceable. }
+  Action look_quay "Look down at the water" at square {
+    Time 5 minutes.
+    Result "Below the square the tide is in. {{quay}} runs out over it, and nobody is on it.".
+  }
   Company party "You" of 1 at square.
   Goal false.`;
 // The screen as the page is given it, the town's walks charted (Itineraries.charted).
@@ -83,5 +87,17 @@ describe('the rest past the four', () => {
     const leaf = { ...f.leaf, glance: { ...f.leaf.glance!, aimed } } as Frame['leaf'];
     const after = MenuTree.question({ ...f, leaf }, { kind: 'place', page: 1 }).place!;
     expect(after.rows.slice(0, 2).map(r => r.id).sort()).toEqual([held, 'travel:t__yard'].sort());
+  });
+  // A way the act just done told of by name (Glance.pointed, TellingPoints) leads the ways past the four, as the
+  // hill-path after Look up at the hill (OR-8006: it had stood eighteenth of twenty-one); the four are the offer's.
+  it('leads its ways with the one the act just done told of', async () => {
+    const t = await Tiny.start(town, { horizon: ['probing'] });
+    const four = page(t, 0).rows.slice(0, 4).map(r => r.id);
+    await t.perform('t__look_quay(party,t__square)');
+    expect(t.glance.pointed).toEqual(['exit:t__quay']);
+    const after = page(t, 1);
+    expect(four.includes('exit:t__quay') || after.rows[0]?.id === 'exit:t__quay').toBe(true);
+    expect(page(t, 0).rows.slice(0, 4).map(r => r.id).filter(id => id.startsWith('exit:')))
+      .toEqual(four.filter(id => id.startsWith('exit:')));
   });
 });

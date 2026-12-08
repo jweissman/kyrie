@@ -58,6 +58,9 @@ describe('the place at rest', () => {
     const missing = framed.question!.resting!.choices
       .filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
     expect(missing.map(c => c.label)).toEqual([]);
+    // Each in whole words, standing alone: the dog's "Make much of" is "Make much of Fly" (OR-8081).
+    expect(MenuCensus.unnamed(first)).toEqual([]);
+    expect(q.rows.filter(r => /^Make much of/.test(r.label)).map(r => r.label)).toEqual(['Make much of Fly']);
   });
   // The owner, 1 December, on the Spectrum: "five menu actions on one page, which violates the four". A speaker's rest
   // asked for (SpeechOwed) had stood after the four, five acts and Something else…: it stands among them, the fourth
