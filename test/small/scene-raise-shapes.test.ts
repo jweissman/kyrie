@@ -65,6 +65,16 @@ describe('the raise writes what its lowering reads', () => {
       + '    Greets "The boy holds up the chalk. \'I do the *Total Losses*,\' he says.". }\n}').declarations[0]!, names))
       .toBeUndefined();
   });
+  it('a declaration with a template\'s slot outside its words is kept Kyr (an opening\'s {held_lying})', () => {
+    expect(RaisedPages.raise(K.split('Module m "M" {\n  Rule gear_back when not {held_lying} and not back(party) '
+      + '{ Assert back(party). }\n}').declarations[0]!, names)).toBeUndefined();
+  });
+  it('a person\'s warning and plea raised as their sections', () => {
+    const scene = raised('  Person badger "a badger" at drift {\n    Role "a badger". Warns "It stamps.". '
+      + 'Pleads "It backs away.". }');
+    expect(scene).toContain('WARNS:\n*It stamps.*\nPLEADS:\n*It backs away.*');
+    expect(lowered(scene)).toContain('Warns "It stamps.".');
+  });
   it('a rule whose words hold a brace keeps its condition whole, and its teaching kept Kyr', () => {
     expect(RaisedPages.raise(K.split('Module m "M" {\n  Rule drift when inStacks(party)\n'
       + '    says "You look at {?i}." teaches laws {\n    Assert mutated(?i). }\n}').declarations[0]!, names)).toBeUndefined();

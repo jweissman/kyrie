@@ -16,6 +16,9 @@ export class RaisedPages {
     const flat = K.flat(d.text);
     // Words holding a star (`'I do the *Total Losses*,' he says.`) would close a script's *narration* early: kept Kyr.
     if ([...flat.matchAll(new RegExp(K.string, 'g'))].some(m => m[0].includes('*'))) { return undefined; }
+    // A template's slot outside its words (an opening's `when not {held_lying}`) is filled before the Kyr is read: the
+    // script would read it as a block. Kept Kyr.
+    if (/\{\w+\}/.test(flat.replace(new RegExp(K.string, 'g'), '""'))) { return undefined; }
     switch (d.keyword) {
       case 'Topic': return this.topic(flat, names);
       case 'Action': return this.action(flat, names);
@@ -152,14 +155,16 @@ export class RaisedPages {
     return page;
   }
   private static readonly sections: Record<string, string> = { 'Greets again': 'AGAIN:', Greets: 'GREETS:',
-    Farewell: 'FAREWELL:', Arrives: 'ARRIVES:', Comes: 'COMES:', Joins: 'JOINS:', Leaves: 'LEAVES:' };
+    Farewell: 'FAREWELL:', Arrives: 'ARRIVES:', Comes: 'COMES:', Joins: 'JOINS:', Leaves: 'LEAVES:', Warns: 'WARNS:',
+    Pleads: 'PLEADS:' };
+  private static readonly said = 'Greets again|Greets|Farewell|Arrives|Comes|Joins|Leaves|Warns|Pleads';
   private static person(flat: string, names: SceneNames): RaisedPage | undefined {
     const m = K.person.exec(flat);
     if (!m) { return undefined; }
     const page = this.page(`person:${m[1]}`, `PERSON ${m[1]}: ${this.named(m[2]!)}, ${m[3]}`, m[1]!);
     const parts: string[] = [], said: string[] = [];
     for (const p of K.sentences(m[4]!)) {
-      const w = /^(Greets again|Greets|Farewell|Arrives|Comes|Joins|Leaves) ("(?:[^"\\]|\\.)*")\.$/.exec(p);
+      const w = new RegExp(String.raw`^(${RaisedPages.said}) (${K.string})\.$`).exec(p);
       if (w) {
         said.push(...w[1] === 'Greets' && !said.length ? [] : [this.sections[w[1]!]!], ...this.prose(K.unquote(w[2]!), names, page));
       } else { parts.push(p); page.kyr++; }
