@@ -22,7 +22,10 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
     When: M22-beta, feature map
 
   @OR-7968 @P1 @direction
-  Scenario: An action is known by its bound identity, from silver to the receipt
+  Scenario: is what the committed act's event and receipt record, whatever its installation stores it by
+    Spec: test/small/act-bound-identity.test.ts
+    In: an act known by its identity (OR-7968)
+    Test: is what the committed act's event and receipt record, whatever its installation stores it by
     Wanted: Every Action and Topic declaration has one installation-qualified identity ({installation, declaration})
       bound into the conformed module, every reference to one bound or refused before installation, its authored span
       kept through Scene and Mercy's lowering; a rename at installation changes the names shown and stored, not the
