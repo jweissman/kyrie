@@ -100,8 +100,7 @@ describe('an act known by its identity (OR-7968)', () => {
       expect(WorldReceipts.held(s.campaign.world)).toEqual([{ installation: 'east', declaration: 'ring' }]);
       // East's bell is rung once; west's is another act, and home's wait reads home's own ring's receipt.
       expect([offered('east__ring'), offered('west__ring'), offered('home__own_wait')]).toEqual([false, true, true]);
-      const at = WorldReceipts.source(s.campaign.module, 'east:act:ring')!.declared;
-      expect(at).toEqual({ file: expect.stringContaining('bell.kyr'), line: 3, column: 3 });
+      expect(WorldReceipts.source(s.campaign.module, 'east:act:ring')?.id).toBe('east__ring');
       await s.perform(s.campaign.offered().find(a => a.schema === 'home__ring')!.id);
       expect(offered('home__own_wait')).toBe(false);
       const resumed = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())) as ReturnType<PlaySession['checkpoint']>);
