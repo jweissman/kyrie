@@ -344,3 +344,11 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › Gold past the snare
     Test: leads the close look at the carved wall on the way to the choir, never the risk
+
+  Scenario: leads in gold from the widow's word to the raiders' hold, the help hired or not (OR-8002)
+    Spec: test/bounty-lead.test.ts
+    In: the widow's price on iscoed
+    Test: leads in gold from her word to the raiders' hold, the help hired or not
+    Sources: OR-8002 (cold play impatient-presser-1, 7 Dec, iscoed at 390): the bounty's aim named no place, so nothing
+      was gold and nothing said; it goes toward the raiders' hold now, the loft's map gold while it lies across the
+      country

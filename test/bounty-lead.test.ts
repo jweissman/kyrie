@@ -8,6 +8,12 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Obituary } from '../src/narrative/obituary';
 import type { Act } from '../src/presentation/screen-types';
 import { GeneratedWorld } from './support/generated';
+import { EngineHost } from '../web/engine/engine-host';
+import type { Frame } from '../src/creation/protocol';
+import type { Choice } from '../src/presentation/choice-list';
+import { AimContinuity } from '../src/presentation/aim-continuity';
+import { GoldFollower } from './support/gold-follower';
+import { Walked } from './support/walked';
 
 // A price on the raiders' chief says where the raiders are: the widow on her town's green looks toward their hold as
 // she offers it, and her word puts it on the company's map, somewhere to set out toward (a fresh play of Mission 17
@@ -70,5 +76,57 @@ describe('a price on a power', () => {
     const named = [...told.join(' ').matchAll(/(?:There's|now:) ([A-Z][\w' -]+), the /g)].map(m => m[1]!);
     expect(named.length).toBeGreaterThan(0);
     expect(named.filter(n => !notes.some(k => k.includes(n)))).toEqual([]);
+  }, 120000);
+});
+// A price on the raiders' chief has a thread from her word to their hold (OR-8002: a blind cold round on a phone took
+// up the widow's bounty at Porthalen and nothing turned gold; the gold walked the old stones and then said to ask Oswy
+// Tolley, and once he was hired nothing was gold anywhere and nothing was said). The aim named no place: its words and
+// its condition name only her price, so its lead was "here", nothing led and nothing said. It goes toward where the
+// raiders hold out now (the kit's `toward lair`). On iscoed that is the mound across the country, the map hidden: the
+// gold leads to the surveyor's loft, where a map is to be had, saying why (AimContinuity.unmapped), and from the map
+// on to the hold.
+describe('the widow\'s price on iscoed', () => {
+  it('leads in gold from her word to the raiders\' hold, the help hired or not', async () => {
+    const host = new EngineHost(() => undefined);
+    const flat = (cs: readonly Choice[]): Choice[] => cs.flatMap(x => [x, ...flat(x.children ?? [])]);
+    const offered = (f: Frame, id: string) => {
+      const r = f.question!.resting!;
+      return flat([...r.choices, ...r.sections.flatMap(x => x.choices), ...r.scene.subjects.flatMap(x => x.choices)])
+        .find(x => x.id === id)!;
+    };
+    const row = (f: Frame, label: RegExp) => GoldFollower.rows(f).find(r => label.test(r.row.label))!.row;
+    const act = async (c: Choice | string) =>
+      await host.handle({ kind: 'perform', command: typeof c === 'string' ? c : c.command! }) as Frame;
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'iscoed', origin: 'drove', opening: 'none',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] } as never) as Frame;
+    f = await act(offered(f, 'pricePatron__widow#talk'));
+    f = await act(row(f, /what she is waiting for/));
+    f = await act(row(f, /^Take your leave/));
+    // Taken up by the session's own follow (the drove's aim is followed on this green, so its row is on the
+    // company's page, not among the four).
+    f = await act('follow:pricePatron__chief_price');
+    const gold = (x: Frame) => GoldFollower.rows(x).filter(r => r.tone === 'gold').map(r => r.row.label);
+    // Something gold at once, and why: the mound lies across the country, no map carried.
+    expect(gold(f)).toEqual(["To Simkin Twelvetrees's loft"]);
+    expect(f.leaf.glance?.continuance).toMatchObject({ kind: 'gilded', said: AimContinuity.unmapped });
+    // Oswy hired, as the cold round hired him: the gold still leads on.
+    f = await act(offered(f, 'region__s1_u_hand#talk'));
+    f = await act(row(f, /where his drove went/));
+    f = await act(row(f, /to join the company/));
+    f = await act(row(f, /^Take your leave/));
+    expect(host.played!.campaign.readout.partyIds).toHaveLength(2);
+    expect(gold(f)).toEqual(["To Simkin Twelvetrees's loft"]);
+    // Followed in gold, the map's set-out taken as the map takes it (a journey to the gold's destination), to the hold.
+    const path: string[] = [];
+    for (let n = 0; n < 12 && !/^raidersHold__/.test(f.screen.place.id); n++) {
+      const pick = (GoldFollower as unknown as { pick(x: Frame): Choice | undefined }).pick(f);
+      if (!pick?.command) { break; }
+      path.push(pick.label);
+      const to = pick.command.match(/^view:map:(.+)$/)?.[1], command = to ? `travel:${to}` : pick.command;
+      if (!to) { Walked.drawn(f.screen, command); }
+      f = await Walked.fought(host, command);
+    }
+    expect(path).toContain('Set out for a great long mound with a door of stone');
+    expect(f.screen.place.id).toMatch(/^raidersHold__/);
   }, 120000);
 });
