@@ -18,4 +18,12 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       transcript is its commands by their stable ids (traces replay by semantic id), begun again from the same world,
       seed and opening, the edited file lowered again (its text's hash: OR-8072) and every other read from the caches.
       What it needs besides: the installation's own files kept with it (in the studio only), a command an edit has
-      taken away said as where the replay stopped, and the edited module linted before it is played)
+      taken away said as where the replay stopped, and the edited module linted before it is played. Built, parked on
+      studio-1216 (10 Dec): installations keep their files in the studio (ModuleDrafts.studio; a stock opening's
+      module.json says `from`); StudioSources (a row's and a told line's file:line, a script's line by the lowering's
+      origins and SceneMap); StudioReplay (the transcript replayed to the same point through an edited source, stopping
+      where an edit took a command away); EngineStudio and the page's ?studio desk (vscode:// Open source); bin/kyrie
+      studio (scene and Kyr lint gate the replay; the world's campaign lint, ~70 s, follows as advice in a child
+      process). Measured, scripts/studio-demo.ts: a question added to Wenna, save to replayed frame 5.6 s, to the
+      answer asked 7.8 s. Spec: test/features/interface/the-minimal-studio.pin.test.ts. Next: the gates (check:fast,
+      test:small), a contact sheet looked at, the replayed log's told lines re-made, CI)

@@ -34,6 +34,7 @@ import { PlayPage } from './play-page';
 import { OptionsPage } from './options-page';
 import { BookPage } from './book-page';
 import { ReaderOptions, type Options } from './reader-options';
+import { StudioDesk } from './studio-desk';
 import { Shell } from './shell';
 import { Spectrum } from './spectrum/spectrum';
 import { Stage } from './stage/stage';
@@ -577,7 +578,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // (OpeningPages.theme, OR-2222), every page the Spectrum draws in its dress, the title too (Spectrum.dressed), and
   // the rest as painted.
   override render(): ReactNode {
-    return Spectrum.dressed(this) ? <Spectrum.View app={this} /> : <Shell.View app={this}>{this.page()}</Shell.View>;
+    // The minimal Studio's desk (?studio, OR-8136) over either dress: a developer's, never the game's.
+    return <>{Spectrum.dressed(this) ? <Spectrum.View app={this} /> : <Shell.View app={this}>{this.page()}</Shell.View>}
+      <StudioDesk.View app={this} /></>;
   }
   private page(): ReactNode {
     switch (this.state.phase) {

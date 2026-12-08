@@ -1443,6 +1443,7 @@
     "test/features/conflict/combat-and-stakes.pin.test.ts": 30,
     "test/features/conflict/engaged.pin.test.ts": 41885,
     "test/features/conflict/fights-cost.pin.test.ts": 43705,
+    "test/features/interface/the-minimal-studio.pin.test.ts": 14220,
     "test/features/interface/crystal-ball-back.pin.test.ts": 169,
     "test/pendles.test.ts": 2610,
     "test/teleplay-script.test.ts": 400,

@@ -276,7 +276,11 @@ export type Request =
   | { kind: 'record' }
   // Every surface the company could earn, earned at once (Earned.every): the oracle's, and the stage a spec of an
   // earned surface plays on (?earned; compactification, OR-1245). The frame after.
-  | { kind: 'earn' };
+  | { kind: 'earn' }
+  // The minimal Studio (OR-8136; the page's ?studio): its dev mode begun (each installation keeps the files it was read
+  // from, ModuleDrafts.studio); the source of each row and line of the frame (a StudioView); and the files saved, read
+  // as edited, and the game's commands replayed to the same point (a StudioReplayed, its frame the replayed one).
+  | { kind: 'studio' } | { kind: 'studio-sources' } | { kind: 'studio-replay'; files: Record<string, string> };
 export interface Envelope { id: number; request: Request }
 // What a kept game says about itself on the title: the campaign, where the company is, when, and who.
 // ended: the game kept has come to its end (a death, or the campaign's close): the title's Play begins anew.

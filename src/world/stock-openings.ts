@@ -1,6 +1,7 @@
 import { SceneModules } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
+import { ModuleDrafts } from '../campaign/module-drafts';
 import type { Company, Region } from './region-writer';
 import { KyrTemplates } from './kyr-template';
 import { StrategicAtlas } from './strategic-atlas';
@@ -53,7 +54,8 @@ export interface Opened {
   // The region's own it binds besides its rooms, for the region to export.
   bound?: string[];
 }
-export interface StockOpening { manifest: OpeningManifest; source: string; after?: string }
+// files: the authored files its source was read from (a script and its Kyr), for the studio's sources (OR-8136).
+export interface StockOpening { manifest: OpeningManifest; source: string; after?: string; files?: string[] }
 type Start = NonNullable<Company['start']>;
 
 export class StockOpenings {
@@ -92,7 +94,9 @@ export class StockOpenings {
     for (const file of list.openings) {
       const at = base.resolve(file, index), manifest = JSON.parse(await base.read(at)) as OpeningManifest;
       if (manifest.id !== id) { continue; }
-      return { manifest, source: await this.source(base, manifest.source, at),
+      const files = (typeof manifest.source === 'string' ? [manifest.source] : manifest.source)
+        .map(f => base.resolve(f, at));
+      return { manifest, source: await this.source(base, manifest.source, at), files,
         ...manifest.after ? { after: await base.read(base.resolve(manifest.after, at)) } : {} };
     }
     throw new Error(`No opening ${id} (${this.library})`);
@@ -124,6 +128,7 @@ export class StockOpenings {
       ...binds.some(([, b]) => b.region) ? { bound: binds.flatMap(([, b]) => b.region
         ? [this.bound(b.region, at.region, s, at.start)] : []) } : {} };
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'opening.kyr', rules: ['world'],
+      ...ModuleDrafts.studio && o.files ? { from: o.files } : {},
       globals: ['party'], imports: ['party', ...names, ...binds.map(([n]) => n)],
       roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
         ...binds.map(([n, b]) => [n, { type: b.type }])]) });

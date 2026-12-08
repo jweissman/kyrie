@@ -410,6 +410,25 @@ html, body { overflow: hidden; }
 .oracle-copy { font: var(--type-control); letter-spacing: var(--track-control); text-transform: uppercase;
   color: var(--ivory); background: var(--lift); border: 1px solid var(--edge-strong); padding: 6px 12px; cursor: pointer; }
 .oracle-copy:hover, .oracle-copy:focus-visible { border-color: var(--dim); outline: none; }
+/* The minimal Studio's desk (OR-8136): a developer's, with ?studio alone. A small neutral mark in the corner the frame
+   leaves (its margin, bottom right), opposite the oracle's; pressed, the frame's told lines and rows with the file and
+   line each was written at, in an opaque panel above it. No colour of the Atlas's: it is no opportunity. */
+.studio-desk { position: fixed; right: max(4px, calc(var(--gx) / 2 - 30px)); bottom: max(4px, calc(var(--gy) / 2 - 9px));
+  z-index: 60; font: var(--type-note); color: var(--dim); }
+.studio-mark { font: var(--type-control); letter-spacing: var(--track-control); text-transform: uppercase; font-size: 10px;
+  color: var(--dim); background: var(--deep); border: 1px solid var(--edge-strong); padding: 2px 8px; cursor: pointer; }
+.studio-mark:hover, .studio-mark:focus-visible, .studio-mark[aria-expanded="true"] { color: var(--ivory); border-color: var(--dim); outline: none; }
+.studio-panel { position: absolute; right: 0; bottom: 26px; width: min(34rem, calc(var(--vw) - 16px)); max-height: 70dvh;
+  overflow: auto; padding: 12px 14px; background: var(--raised); border: 1px solid var(--edge-strong); box-shadow: var(--shadow-lift); }
+.studio-said, .studio-finding { margin: 0 0 8px; color: var(--ivory); }
+.studio-finding { font: 400 12px/1.45 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; white-space: pre-wrap; }
+.studio-list h3 { margin: 10px 0 4px; font: var(--type-control); letter-spacing: var(--track-control); text-transform: uppercase; color: var(--dim); }
+.studio-row { display: grid; gap: 2px; padding: 5px 0; border-top: 1px solid var(--edge); }
+.studio-row.sought { background: var(--lift); }
+.studio-text { color: var(--ivory); overflow-wrap: anywhere; }
+.studio-where { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--dim);
+  font: 400 12px/1.45 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.studio-where a { color: var(--ivory); }
 /* The way out of play (OR-4480): the engine's quiet mark, in the frame's top right corner on every page of play, which
    opens the game's own page. Small, opaque and neutral, its words the control's, no colour of the Atlas's (it is no
    opportunity); always inside the window, at every size and every size of letters (var(--vw), never 100vw). */

@@ -22,6 +22,7 @@ import { ModuleParser, KyrCommand } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { KyrLint } from './kyr-lint';
 import { Preview } from './preview';
+import { Studio } from './studio';
 import { WorldTool } from './world';
 import { VoiceTool } from './voice';
 import { HandbookTool } from './handbook';
@@ -69,6 +70,7 @@ export class KyrieCli {
     '           bin/kyrie lint [campaign.json] [--world seed] [--errors] [--inventory] [--exports] | compile <module.kyr> | names <surname ...>',
     '           bin/kyrie suggest names [--kind given|family|place] [--people p] [--like <adventure>] | suggest paintings',
     '           bin/kyrie preview <campaign.json> [--port 8080]',
+    '           bin/kyrie studio [--port 8080]     (the page at ?studio: each row\'s source; a save linted and replayed)',
     '           bin/kyrie world <seed> [--terrain forest|marsh|mountain|frost] [--json] | playtext <seed> [steps]',
     '           bin/kyrie play <campaign.json | module.kyr> [--seed s] [--steps steps.json] [--probe "fact args"|"#measure args"] [step ...]',
     '                (the steps file first, then the steps written after it)',
@@ -109,6 +111,7 @@ export class KyrieCli {
       case 'compile': return this.compile(path);
       case 'test': return this.test(rest);
       case 'preview': await Preview.main(rest); return 0;
+      case 'studio': await Studio.main(rest); return 0;
       case 'world': await WorldTool.main(rest); return 0;
       case 'voice': return VoiceTool.main(rest);
       case 'handbook': return HandbookTool.main(rest);

@@ -8,12 +8,17 @@ import { StagedSituations, type Staged } from './staged-situations';
 // set within the country it is a province of, the experience its goal is worth, a chapter of the book where it is
 // installed into a world under way, and the situations it stages (StagedSituations) to be installed after it.
 export class ModuleDrafts {
-  // In the studio (OR-8136) an installation keeps the files it was read from, for a row's or a line's source.
+  // In the studio (OR-8136) an installation keeps the files it was read from, for a row's or a line's source: the
+  // authored files a generator wrote it from (its manifest's `from`), else its own. Nowhere else, so that what a game
+  // keeps and what its digests read is the same with the studio as without it.
   static studio = false;
   static finish(draft: ModuleDraft, at: { request: BundleRequest; manifest: BundleManifest; staged: Staged[];
     own?: readonly { path: string }[] }): ModuleDraft {
     const { request, manifest, staged } = at;
-    if (ModuleDrafts.studio && at.own?.length) { draft.sources = at.own.map(f => f.path); }
+    if (ModuleDrafts.studio) {
+      const sources = manifest.from ?? at.own?.map(f => f.path) ?? [];
+      if (sources.length) { draft.sources = sources; }
+    }
     if (manifest.chart) { draft.instance.module.charts = { [`${request.id}__region`]: this.chart(manifest.chart, request.id) }; }
     if (request.within) { ModuleDrafts.nest(draft, request.within); }
     if (manifest.experience) { draft.experience = manifest.experience; }

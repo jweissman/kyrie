@@ -15,7 +15,7 @@ import { Creation } from './creation'; import { EngineRepeat } from './engine-re
 import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';
 import { EngineStarts, type Starting } from './engine-starts';
-import { EngineForesight } from './engine-foresight';
+import { EngineForesight } from './engine-foresight'; import { EngineStudio } from './engine-studio';
 import { EngineTakeUp } from './engine-take-up';
 import { FirstChoice } from '../../src/creation/first-choice';
 import { Frontier } from '../../src/world/frontier';
@@ -117,7 +117,7 @@ export class EngineHost {
         return this.session ? JSON.stringify({ build: BuildStamp.current, checkpoint: this.session.checkpoint(true),
           log: this.log, ...this.bound ? { bound: this.bound } : {} }) : null;
       // Every surface earned (the oracle's; a spec's earned stage, OR-1245), and the frame drawn again with them.
-      case 'story': return this.log; case 'receipts': return this.session?.receipts ?? []; case 'earn': Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
+      case 'studio': case 'studio-sources': return EngineStudio.handle(request, this); case 'studio-replay': return this.command(() => EngineStudio.handle(request, this)); case 'story': return this.log; case 'receipts': return this.session?.receipts ?? []; case 'earn': Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
     }
   }
   // A choice in the making of a life, and the start it now asks for made ready meanwhile (see EngineStarts.readying).
@@ -138,11 +138,14 @@ export class EngineHost {
   }
   // A session begun elsewhere, told as one begun here, its opening apart: the lookbook's fixed fragment (OR-543), whose
   // frames are the rows its specimens are drawn from, the engine's own as the page has them.
-  adopt(session: PlaySession): Frame { this.abandon(); this.frontier = undefined; return this.took(session, true); }
+  // And one replayed in the studio after an edit (OR-8136: EngineStudio), its story kept as it was told.
+  adopt(session: PlaySession, keep = false): Frame {
+    this.abandon(); this.frontier = undefined; return this.took(session, !keep, keep);
+  }
   // A game begun: its session played, nothing of the last one's telling kept, and its first page told.
-  private took(session: PlaySession, apart: boolean): Frame {
-    this.session = session; this.log = []; this.opening = []; this.screen = undefined; this.told = undefined;
-    this.country = undefined; this.crossed = false; this.worlds.held = undefined; this.apart = apart;
+  private took(session: PlaySession, apart: boolean, keep = false): Frame {
+    this.session = session; this.log = keep ? this.log : []; this.screen = undefined; this.told = undefined;
+    this.country = undefined; this.crossed = false; this.worlds.held = undefined; this.apart = apart; this.opening = [];
     return this.settled();
   }
   // A game kept in this browser (packed), or a save file: a checkpoint, with or without the page's telling of it.
@@ -201,8 +204,7 @@ export class EngineHost {
     // A command of the focus (turning to someone, a page of the talk, the wares): the session's, no world act, so the
     // frame last told is told again with its question asked anew (EngineAside).
     if (EngineAside.focus(command)) { return await this.aside.again(session, command, this.keeping) ?? this.settled(); }
-    await this.act(command, context);
-    return this.settled();
+    await this.act(command, context); return this.settled();
   }
   // The command done and kept as told, its frame not yet built: what the company perceives after it.
   // A journey's leg (way: the act of the way taken) is read as its receipt tells it (PlayerView.glimpse: OR-1361), its
@@ -242,8 +244,7 @@ export class EngineHost {
     const game = this.busy = this.game, asked = performance.now();
     const done = this.up.yieldTo().then(() => { this.waited = performance.now() - asked; return run(); })
       .finally(() => { if (this.busy === game) { this.busy = undefined; } });
-    this.working = done.catch(() => undefined);
-    return done;
+    this.working = done.catch(() => undefined); return done;
   }
   // The game left for another: a fight of its that waits on the player is fought on by the game's tactics, so that its
   // command can end, and whatever it then does is written nowhere. The game begun or opened now.

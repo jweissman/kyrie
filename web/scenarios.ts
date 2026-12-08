@@ -85,4 +85,10 @@ export class Scenarios {
   // look at a country and the start into it.
   private static shared?: MemoryBundleSource;
   static source(): MemoryBundleSource { return Scenarios.shared ??= new MemoryBundleSource(Scenarios.files); }
+  // Files saved in the studio (OR-8136), read from now on as saved: a source of its own, since loads are kept per
+  // source, and what is unchanged is read again from the caches by its text.
+  static edit(files: Readonly<Record<string, string>>): MemoryBundleSource {
+    Object.assign(Scenarios.files, files);
+    return Scenarios.shared = new MemoryBundleSource(Scenarios.files);
+  }
 }

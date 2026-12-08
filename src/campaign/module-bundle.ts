@@ -74,6 +74,9 @@ export interface CampaignManifest {
 export interface BundleManifest {
   roles?: Record<string, RoleContract>;
   version: 1; source: string | string[]; rules: string | string[]; globals?: string[]; imports?: string[];
+  // The authored files a generated module was written from (a stock opening's script and Kyr), where a generator says
+  // so in the studio (ModuleDrafts.studio, OR-8136): a row's source is in them, not in the module it wrote.
+  from?: string[];
   // Beside a source file, what a generator declared for it as values (ModuleSource), by the file's name: lowered into
   // its module where it stands, never parsed (AX-04, generated-ir.md).
   ir?: Record<string, string>;
