@@ -1,5 +1,6 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { QuantityHoldings } from './holdings';
 
 // The five expeditions' company made ready to go down (OR-1920): what it buys in the town, what it keeps, and the
 // stair below the woods, the secure way in (data/generation/town/below.kyrt), made ready to go on from as a player
@@ -30,9 +31,10 @@ export class QuantityStaging {
   static async buy(s: PlaySession, d: Stager): Promise<void> {
     await this.enlist(s, d);
     for (const [room, kind, want] of this.buys) {
-      if (this.count(s, kind) >= want || !this.affords(s, kind)) { continue; }
+      const w = s.campaign.world;
+      if (QuantityHoldings.count(w, kind) >= want || !this.affords(s, kind)) { continue; }
       await d.walk(s, room);
-      while (this.count(s, kind) < want) {
+      while (QuantityHoldings.count(w, kind) < want) {
         const buy = d.ids(s).find(id => id.startsWith('buy_item(') && id.includes(`_${kind}_`));
         if (!buy || !await d.act(s, buy)) { break; }
       }
@@ -78,18 +80,7 @@ export class QuantityStaging {
   private static rations(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'rations'] });
   }
-  // How many of a kind the company carries, whoever of it carries them (OR-8016: a companion's torches, bought into
-  // their pack, were not counted, and a company that wanted two bought eight); whether the purse holds its price where
-  // it is sold in the town.
-  private static count(s: PlaySession, kind: string): number {
-    const w = s.campaign.world;
-    return w.related('ownedItem').filter(r => this.ours(s, r.args[1]!) && w.one('itemKind', r.args[0]!) === kind).length;
-  }
-  // Whether a holder is the company or one of it (the rules' carries: memberOf).
-  static ours(s: PlaySession, holder: string): boolean {
-    return holder === 'party' || /^region__party/.test(holder)
-      || s.campaign.world.test({ kind: 'call', name: 'memberOf', args: [holder, 'party'] });
-  }
+  // Whether the purse holds a kind's price where it is sold in the town.
   private static affords(s: PlaySession, kind: string): boolean {
     const w = s.campaign.world, gold = w.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
     return w.related('soldBy').some(r => r.args[1]!.startsWith('region__s1_') && w.one('itemKind', r.args[0]!) === kind

@@ -11,6 +11,7 @@ import { QuantityDungeon } from './dungeon';
 import { QuantityCaution } from './caution';
 import { QuantityDescents, type Delver } from './descending';
 import { QuantityStaging, type Stager } from './staging';
+import { QuantityHoldings } from './holdings';
 import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
 import { QuantityReturns } from './returns';
@@ -371,12 +372,16 @@ export class QuantityExpeditions {
   // the first purse made richer by what no player would sell and the second trip sent down without them).
   private static async sell(s: PlaySession) {
     for (let i = 0; i < 20; i++) {
-      // What was found below, each valuable (a companion's own arms are theirs).
-      const ids = this.ids(s), sell = ids.find(id => id.startsWith('sell_valuable('))
-        ?? ids.find(id => /^sell_ware\(/.test(id) && this.found.has(this.itemOf(id))
-          && !this.kept.test(this.kindOf(s, id)));
+      const sell = this.sold(this.ids(s), this.found, id => this.kindOf(s, id));
       if (!sell || !await this.act(s, sell)) { return; }
     }
+  }
+  // What is sold next of the rows the page offers (ids): a valuable, else a ware found below (found: the things taken
+  // up there) that is not gear the company goes down with (kind: a row's thing's kind). A companion's own arms are
+  // theirs, and the kit a life set out with is never found below.
+  static sold(ids: readonly string[], found: ReadonlySet<string>, kind: (id: string) => string): string | undefined {
+    return ids.find(id => id.startsWith('sell_valuable('))
+      ?? ids.find(id => /^sell_ware\(/.test(id) && found.has(this.itemOf(id)) && !this.kept.test(kind(id)));
   }
   // Way by way; but from a place below the company made sure, the way out in one act, and on from where it comes.
   private static async walk(s: PlaySession, to: string): Promise<void> {
@@ -432,7 +437,7 @@ export class QuantityExpeditions {
   }
   private static items(s: PlaySession): string[] {
     const w = s.campaign.world;
-    return w.related('ownedItem').filter(r => QuantityStaging.ours(s, r.args[1]!))
+    return w.related('ownedItem').filter(r => QuantityHoldings.ours(w, r.args[1]!))
       .map(r => w.one('itemKind', r.args[0]!) ?? r.args[0]!).sort();
   }
   // The thing an act is about (its first argument), and its kind.
