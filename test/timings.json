@@ -1952,6 +1952,7 @@
     "test/small/kyr-observations.test.ts": 1426,
     "test/small/kyr-reference.test.ts": 2203,
     "test/small/one-offer-a-revision.test.ts": 1250,
+    "test/small/fight-end-typed.test.ts": 468,
     "test/small/kyr-symbol-table.test.ts": 773,
     "test/small/act-bound-identity.test.ts": 1283,
     "test/small/kyr-tutorial.test.ts": 448,

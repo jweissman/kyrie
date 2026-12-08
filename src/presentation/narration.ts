@@ -26,8 +26,8 @@ export class Narration {
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
   // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never
   // one dropped for another's words, so the blow that felled is told (the end is said once all the same).
-  static once<L extends { text: string; kind: string }>(lines: L[]): L[] {
-    return lines.filter((l, i) => (l.kind === 'fight' && !this.ends.test(l.text))
+  static once<L extends { text: string; kind: string } & Typed>(lines: L[]): L[] {
+    return lines.filter((l, i) => (l.kind === 'fight' && !l.concluded)
       || lines.findIndex(o => o.text === l.text) === i);
   }
   static tidy(lines: Tidied[], blows = 0): string[] { return this.told(lines, blows).map(l => l.text); }
@@ -47,16 +47,13 @@ export class Narration {
   static placeFirst(moved: boolean | undefined, lines: { text: string }[]): boolean {
     return !!moved && !lines.some(l => this.harm.test(l.text));
   }
-  // How a fight ended, as the fight says it.
-  static readonly ends = new RegExp('^(The fight is (won|lost)|You are clear of the fight|You are beaten, and yield'
-    + '|The fight ends with neither side the better)\\.$');
   // A fight is told by its turning points; what is kept besides (kept: what a rule said as it ended) is kept whole.
   private static told(lines: Tidied[], blows = 0, kept: (l: Tidied) => boolean = Narration.none): Tidied[] {
     // One of the company's blows told with what they have left; a foe's with nothing counted (its dice are the
     // chronicle's alone: the owner, 7 November). own: each line still as it was made, its words only set so.
     let clean: Owned[] = lines.map(l => this.retold(l));
     // How the fight ended is said once, by the fight; who is down after it is still said.
-    const end = clean.find(l => this.ends.test(l.text))?.text;
+    const end = clean.find(l => l.concluded)?.text;
     if (end) {
       clean = clean.map(l => l.text !== end && l.text.startsWith(end) ? this.other(l.text.slice(end.length).trim()) : l)
         .filter(l => l.text);

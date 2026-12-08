@@ -17,7 +17,9 @@ export interface Levelled { who: string; level: string; hp: string }
 // the knowing of it by its look, whose knowledge that was, the way to it, and over a march what lies beyond.
 export type SightPart = { part: 'sight'; bearing: string; distance: string; place: string }
   | { part: 'known'; place: string } | { part: 'credit' } | { part: 'way'; way: string } | { part: 'beyond'; beyond: string };
-export interface Typed { ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart }
+// concluded: a line that says how a fight ended, as the fight says it once (OR-5203): set from its end event, never
+// read from its sentence ("The fight is won."). A band's yielding and a foe's flight are their own lines, not the end.
+export interface Typed { ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true }
 export class LineMoments {
   static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
     + '(not far off|some way off|a long way off|far off, through the glass): (.+)\\.$');
@@ -33,7 +35,7 @@ export class LineMoments {
   // What a line is said to be, alone (a line made with one carries it on: see Narration.tidied).
   static carried(l: Typed): Typed {
     return { ...l.roll ? { roll: l.roll } : {}, ...l.ended ? { ended: l.ended } : {},
-      ...l.levelled ? { levelled: l.levelled } : {} };
+      ...l.levelled ? { levelled: l.levelled } : {}, ...l.concluded ? { concluded: true as const } : {} };
   }
   static of(text: string): Typed {
     const sight = this.sight(text);
@@ -51,7 +53,13 @@ export class LineMoments {
   // made (ActionFeedback.immediate), never read back from its words, nor joined to it by them (OR-5201, OR-5203).
   static moment(e: CombatEvent, state: BattleState): Typed {
     const roll = this.thrown(e, state);
-    return roll ? { roll } : this.gained(e, state);
+    return roll ? { roll } : this.concluded(e) ? { concluded: true } : this.gained(e, state);
+  }
+  // How a fight ended, the fight's own word on it: won, lost (or yielded by the company), even, or the company clear of
+  // it; not the foes yielding, nor one of them fleeing, which are told as what they do (CombatPresenter.format).
+  static concluded(e: CombatEvent): boolean {
+    return e.type === 'end' && !(e.outcome === 'fighters' && e.reason === 'yielded')
+      && !(e.outcome === 'escaped' && e.fled?.team === 'goblins');
   }
   // A level gained (CombatPresenter.gained: "Hild reaches level 3 (+6 HP)."), or experience for something seen through
   // ("Hild gains 300 experience: the fever, seen through.", Progression: its `seen`).
