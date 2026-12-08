@@ -106,8 +106,9 @@ import kept from '../ratchets.json';
 // its hand) and what a fearful thing fears, and whether the company can do it, asked before where they stand
 // (temper_shies 45 -> 1): rules 4,045. An action done at one place named in its precondition (a town's "Lend a hand"
 // on its own green, the scrivener's reply, a rented room's letter) shut wherever else the actor stands (PresenceGate's
-// site): groundings 3,345 -> 2,925, nothing 2,879 -> 2,478, and settled unmet 2,388 -> 1,993 with them, each schema the
-// gate shuts one the needs had settled unmet, never one grounded whole (the falls the same, 426, over the branch's walk).
+// site): groundings 3,345 -> 2,925, nothing 2,879 -> 2,478, and settled unmet 2,388 -> 1,993 with them, each schema
+// the gate shuts one the needs had settled unmet, never one grounded whole (the falls the same, 426, over the branch's
+// walk).
 // Held 588 -> 585, the world's: by the route's minutes the howe's three weather rules each hold twice fewer (27 -> 25)
 // and one lingering fewer, with four comings more at the market street (came_here 32 -> 36). attackUnmet 36 -> 40.
 describe('the rules and groundings asked again over the golden walk', () => {

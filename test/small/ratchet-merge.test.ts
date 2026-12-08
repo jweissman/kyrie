@@ -47,12 +47,15 @@ describe('ratchet ledger merge', () => {
   });
   it('updates census improvements while holding the exact rule count', () => {
     const ledger = Ratchets.read('ratchets.json');
-    const now = { held: 588, rules: 4000, groundings: 3345, nothing: 2880, unmet: 2390, attackUnmet: 36 };
+    // Read from the ledger as it is kept, so that a census written back does not move what this asks.
+    const kept = (name: string) => ledger[`reads-census.${name}`]!.value;
+    const now = { held: kept('held.min'), rules: kept('rules') - 45, groundings: kept('groundings'),
+      nothing: kept('nothing') + 1, unmet: kept('unmet') + 2, attackUnmet: kept('attackUnmet') };
     expect(ReadsRatchets.improvements(ledger, now)).toEqual({
-      'reads-census.rules': { direction: 'min', value: 4000 },
-      'reads-census.unmet': { direction: 'max', value: 2390 },
+      'reads-census.rules': { direction: 'min', value: now.rules },
+      'reads-census.unmet': { direction: 'max', value: now.unmet },
     });
-    expect(() => ReadsRatchets.improvements(ledger, { ...now, held: 589 })).toThrow();
+    expect(() => ReadsRatchets.improvements(ledger, { ...now, held: now.held + 1 })).toThrow();
   });
   it('refuses new or restored knowledge reads', () => {
     const key = KnowledgeRatchets.key('src/example.ts', 'world');

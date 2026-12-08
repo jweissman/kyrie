@@ -10,8 +10,8 @@ import { type Call, type Operator, type Predicate, type World, ModuleWriter } fr
 // "Lend a hand" on its own green, a rented room's letter) is shut wherever else the actor stands: every town's had been
 // grounded at every step, in every other town, to find it was not there (the golden walk's five greens, 28 times each).
 export class PresenceGate {
-  private static readonly gates = new WeakMap<Operator, string | null>();
-  private static readonly sites = new WeakMap<Operator, string | null>();
+  // Each action's gate, read once: who it needs beside the actor, and the place it is done at.
+  private static readonly gates = new WeakMap<Operator, { who?: string; site?: string }>();
   // Whether an action may be possible for an actor in this world, by who it needs beside the actor.
   static open(world: World, schema: Operator, actor: string): boolean {
     const who = this.gate(schema), site = this.site(schema);
@@ -38,19 +38,22 @@ export class PresenceGate {
     return (!!who && !present.has(who)) || (!!site && site !== here);
   }
   // The place an action is done at, named at the top of its precondition (at(actor, P), P no parameter), if one is.
-  static site(schema: Operator): string | undefined {
-    if (!this.sites.has(schema)) {
-      const names = new Set((schema.parameters ?? []).map(p => p.name));
-      const at = this.conjuncts(schema.requires).filter((p): p is Call => p.kind === 'call')
-        .find(p => p.name === 'at' && p.args[0] === 'actor' && p.args[1] !== undefined
-          && this.constant(p.args[1], names));
-      this.sites.set(schema, at?.args[1] ?? null);
-    }
-    return this.sites.get(schema) ?? undefined;
+  static site(schema: Operator): string | undefined { return this.gated(schema).site; }
+  private static placed(schema: Operator): string | undefined {
+    const names = new Set((schema.parameters ?? []).map(p => p.name));
+    return this.conjuncts(schema.requires).filter((p): p is Call => p.kind === 'call')
+      .find(p => p.name === 'at' && p.args[0] === 'actor' && p.args[1] !== undefined
+        && this.constant(p.args[1], names))?.args[1];
   }
-  static gate(schema: Operator): string | undefined {
-    if (!this.gates.has(schema)) { this.gates.set(schema, this.read(schema) ?? null); }
-    return this.gates.get(schema) ?? undefined;
+  static gate(schema: Operator): string | undefined { return this.gated(schema).who; }
+  private static gated(schema: Operator): { who?: string; site?: string } {
+    let g = this.gates.get(schema);
+    if (!g) {
+      const who = this.read(schema), site = this.placed(schema);
+      g = { ...who ? { who } : {}, ...site ? { site } : {} };
+      this.gates.set(schema, g);
+    }
+    return g;
   }
   private static read(schema: Operator): string | undefined {
     const parts = this.conjuncts(schema.requires);

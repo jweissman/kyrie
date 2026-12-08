@@ -107,7 +107,7 @@ export class Operators {
     const ground = this.grounding.bind(this, world, actor);
     if (actor === undefined) { return this.groundings.all(world, actor, schemas, { ground, ...only ? { only } : {} }); }
     const here = world.declares('at') ? world.one('at', actor) : undefined;
-    const closed = this.shut.bind(this, world, actor, PresenceGate.with(world, actor), here);
+    const closed = this.shut.bind(this, world, actor, { present: PresenceGate.with(world, actor), here });
     return this.groundings.all(world, actor, schemas, { ground, closed, ...only ? { only } : {} });
   }
   // What one schema grounds to (kept from world to world: see KeptGroundings).
@@ -116,9 +116,9 @@ export class Operators {
     return this.schemaOps(world, schema, actor);
   }
   // Whether a schema is shut for the actor by who it needs (see PresenceGate.with), checked as schemaOps checks it.
-  private shut(world: World, actor: string, present: ReadonlySet<string>, here: string | undefined, schema: Operator):
+  private shut(world: World, actor: string, by: { present: ReadonlySet<string>; here?: string }, schema: Operator):
     boolean {
-    if (!schema.parameters?.length || !PresenceGate.shut(schema, present, here)) { return false; }
+    if (!schema.parameters?.length || !PresenceGate.shut(schema, by.present, by.here)) { return false; }
     if (Operators.checking) { this.unneeded(world, schema, actor); }
     return true;
   }
