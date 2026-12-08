@@ -12,3 +12,10 @@ Feature: A moment replayed and inspected: a seed, a turn, a failure
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Testing, Inspection,
       and Verification of Emergent Behavior: "Replaying and inspecting weird world states"
     Note: crosses VI oracle
+
+  @OR-8145 @P2 @requirement
+  Scenario: The owner's routes as one command
+    Wanted: `bin/kyrie replay owner` plays the owner-style lives (a fresh life, the gold followed, through the oubliette and the
+      first town) and prints a transcript judged by the cold-play judge's caps: gold loops, untold consequences, pages over
+      four rows, silent stops | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)

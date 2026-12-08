@@ -398,3 +398,10 @@ Feature: Narration
       paintings, portraits, speakers' lines, the consequences told (OR-8131), the browser's speech synthesis to begin;
       its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the owner, 9 December (asks/2026-12-09-campaign-structure-2.md; doc/design/assessment-2026-12-09-campaign-structure.md, addendum)
     Status: open (9 Dec)
+
+  @OR-8138 @P2 @requirement
+  Scenario: A day's reckoning told at rest
+    Wanted: When the company sleeps, one short paragraph in the game's voice sums up the day from its typed consequences (OR-8131):
+      what was gained and spent, what was beaten, who joined or parted, and what waits on the morrow (a deadline met or
+      not); the session's end-of-chapter beat, durable in history, the same on every client | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)

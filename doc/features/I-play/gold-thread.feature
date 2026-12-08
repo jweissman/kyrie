@@ -393,3 +393,9 @@ Feature: Aims and the gold thread
     In: the row that takes up an aim worded as a question
     Test: is said by taking it up where the aim says how things stand, its words beside it
     Sources: OR-8003
+
+  @OR-8140 @P2 @requirement
+  Scenario: The followed aim on the resting scene
+    Wanted: One quiet line under the place's name names the followed aim and its progress ("Earn your living · 2 of 20", OR-8040's
+      count), so the player always knows what they mean to do, with or without the gold | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)

@@ -121,3 +121,10 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Status: open (7 Dec, register-1207)
     How: a design note first, against scripts/sheet-census.ts
     When: M23, Game
+
+  @OR-8141 @P2 @requirement
+  Scenario: A build's change shown in figures, before and after
+    Wanted: Wielding, wearing or taking off a thing says what it changes in the battle line's figures (CharacterSheets.compare,
+      BattleLines): on the row before it is pressed ("Wield the battleaxe: blow 1d8+2, +1.5 avg; armour unchanged") and in
+      the battle band after | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)

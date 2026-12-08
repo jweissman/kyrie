@@ -274,3 +274,9 @@ Feature: Companions and hirelings
     In: the company's limit, held whichever way someone joins
     Test: offers none that would join more than there is room for, and each that fits
     Sources: OR-8095 (a band of two asked to join a company of three had made it five)
+
+  @OR-8143 @P3 @requirement
+  Scenario: Companions react to what the act changed
+    Wanted: One authored line per companion for a few consequence kinds (Wenna on coin, Aled on the mill), keyed by the typed
+      consequence, data not code; at most one a turn, never repeated | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)

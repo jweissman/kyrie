@@ -24,3 +24,15 @@ Feature: What is shifting surfaced when causes collide, without flattening them
       Can Actually Read): "Legible stakes amidst emergent mess"
     Note: a fight's stakes are met; a situation's are this row
     When: M22-beta, feature map
+
+  @OR-8139 @P2 @requirement
+  Scenario: The clock said where a deadline rides on it
+    Wanted: During a situation whose stakes are an hour (the oubliette's noon), a quiet line in the head says the hour and what is
+      left ("Mid-morning — two hours to noon"), from the world's clock and the situation's own deadline, engine-owned | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)
+
+  @OR-8144 @P2 @requirement
+  Scenario: A risky row's odds and cost said in one pattern
+    Wanted: Every row with a check or a cost says both in one pattern after its label ("Wrench out the bar · likely · 10 minutes"),
+      the same on every client, and on a phone the count and odds stay visible (the dialect's counter rule) | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)

@@ -41,3 +41,9 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
       Left (remainder: to file): the weak caches keyed by a world onto the registry with a world's scope, weighed;
       CompiledModules onto it; the census brought down, each memo earning its place
     When: M22-beta, Instruments
+
+  @OR-8146 @P3 @requirement
+  Scenario: A latency overlay in dev mode
+    Wanted: On the page in a dev mode each press shows its settle time and its split across engine, frame and page, so the
+      browser p95's cost is seen locally, not only on CI | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+    Status: open (9 Dec)
