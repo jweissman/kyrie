@@ -85,8 +85,9 @@ describe('World › The reference loop', () => {
     // Someone's talk is opened by its row, the bare talk or the question it is led with, titled short (OR-802:
     // "Finnan: what is out in the country round"), which asks it and stays in the talk.
     // Or, where a life's aim leads to them (come over the hills, the work is asked after: OR-1075), the talk led with
-    // that question ("Ask Finnan"), which it asks.
-    const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}$)`);
+    // that question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up
+    // ("Resolve to ask Finnan", OR-8003: worded "Ask Finnan", it had only ever taken up the aim, never asked him).
+    const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}$|Resolve to ask ${who}$)`);
     // The settlement: three working places off its heart, and the woods.
     await to('green');
     expect(['shop', 'taproom', 'shrine', 'wood_edge'].every(p => rows(s).some(x => x.id === `exit:${P(p)}`))).toBe(true);
