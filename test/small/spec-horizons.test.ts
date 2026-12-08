@@ -107,6 +107,9 @@ import kept from '../../ratchets.json';
 // 316 → 317: a spec of main's moved onto its horizon, its note not kept.
 // 317 → 318: the rest past the four on one flat page, a town's walks no place's ways (menu-1214, OR-7989), on probing.
 // 318 → 319: one offer a revision, the page's frame asking it once, on the kernel (offered-1214, OR-7964).
+// 319 → 320: a spec of main's moved onto its horizon, its note not kept.
+// 320 → 321: a lead on to the unseen never past a keeper reckoned beyond the company, on the inhabitants
+// (gold-1215, OR-8094).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

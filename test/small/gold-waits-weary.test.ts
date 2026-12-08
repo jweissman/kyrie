@@ -50,4 +50,37 @@ describe('an aim whose every act is refused now', () => {
     expect(t.gold).toEqual([]);
     expect(t.glance.need).toContain(AimWaits.light);
   }, 30000);
+// An aim weariness does not bar (OR-7537: at Finnan's, weary, the gold led on to the debt's expedition and passed the
+// shrine's pallet by). The review of 9 December: a blocking bodily need outranks an aim whose acts are still possible
+// but unwise now. Weary, with a bed to be had, the bed leads before the way out to the barrow, and says why; rested,
+// the way out leads as ever. A company only ready to spend a development is not weary, and is not led to bed.
+const barrow = town.replace('Objective living when wages(party) < 20 toward shop "Earn your living at the store.".',
+  `Place mound "the barrow's mouth" is room at 2, 0 outdoors.
+  Passage track "the track to the barrow" is path between yard and mound.
+  Relation delved(group).
+  Objective delve when not delved(party) toward mound "Go down into the barrow.".`);
+const delving = async () => (await Tiny.start(barrow, { horizon: ['services', 'needs'] })).follow('delve');
+describe('an aim weariness does not bar', () => {
+  it('leads to the barrow while the company is rested', async () => {
+    const t = await delving();
+    expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
+  }, 30000);
+  it('leads to a bed, weary, before the way out, and says to rest first', async () => {
+    const t = assert(await delving(), 'weary', 'party');
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.rest });
+  }, 30000);
+});
+// The gold round the owner met (OR-8094; a commoner's life walked on a fresh seed): the day's hire, done once, had
+// counted as done at the store, so the store led nothing for the aim; the page led away, the aim led back, and round
+// four times, a torch bought at every turn. A hire the living counts on is its step again and again (AimRepeats).
+describe('an act the aim counts on doing again', () => {
+  it('is led again at the store once done, toward the twenty wages', async () => {
+    const t = await living();
+    await t.play('To the store', 'Hire on at the store');
+    expect(t.campaign.history.at(-1)?.action).toMatch(/hire/);
+    await t.play('To the yard', 'To the store');
+    expect(t.gold.map(a => a.label)).toEqual(['Hire on at the store']);
+  }, 30000);
+});
 });

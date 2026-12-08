@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Lodging and rest
 
+  Scenario: A weary company is led to a bed before the aim's way on (OR-7537)
+    Spec: test/small/gold-waits-weary.test.ts
+    In: an aim weariness does not bar
+    Test: leads to a bed, weary, before the way out, and says to rest first
+
   Scenario: is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
     Spec: test/features/world/a-room-of-ones-own.pin.test.ts
     In: a room of one's own at the inn

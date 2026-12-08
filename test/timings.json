@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/small/leads-past-keeper.test.ts": 860,
     "test/small/stand-witness.test.ts": 2590,
     "test/features/world/the-undercroft-opening.pin.test.ts": 5850,
     "data/adventures/leaven/specs": 14000,
@@ -738,7 +739,7 @@
     "test/small/gold-step-room.test.ts": 1037,
     "test/small/gold-thread.test.ts": 964,
     "test/small/gold-follows-the-job.test.ts": 1780,
-    "test/small/gold-waits-weary.test.ts": 1021,
+    "test/small/gold-waits-weary.test.ts": 1180,
     "test/small/gold.test.ts": 900,
     "test/small/guidance-calling.test.ts": 542,
     "test/small/hit-dice-met.test.ts": 811,
