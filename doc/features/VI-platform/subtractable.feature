@@ -26,7 +26,19 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
       neither reading the frame's lists. The four host specs that had read the frame's lists as a directory of places
       (journey-held, journey-kept-once, journey-receipt, first-goal) stand on the earned stage, as glance-host did.
       The frame's charting over twenty gold-led frames (kin): kite 259-277 to 134 ms, a1 223-232 to 138 ms.
-      The remainder, the leads still planned for the menu in a frame without the map, wants a row of its own
+      The remainder, the leads still planned for the menu in a frame without the map: OR-8083
     Sources: the lead's perf map (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December
       (asks/2026-12-07-maturity-path.md, Slice 4); the critical-path review's Gate 5
+    When: M22-beta, Instruments
+
+  @OR-8083 @P2 @requirement
+  Scenario: A frame without the map plans no itinerary for its leads either
+    Wanted: Where no map is earned, a frame plans no itinerary for its leads: Itineraries.framed still plans every
+      lead the company knows (Itineraries.destinations) for the menu, though the four promote few of them and no row
+      draws the rest. A lead is planned only for a row the four promote, or lazily when one is chosen | split from
+      OR-7965 (map-1214, 8 December), the lead
+    Status: open (8 Dec)
+    How: the frame lays the leads unplanned (their ids and names) and plans the few the four promote; a lead chosen
+      is planned as it is set out on (Travel.go plans for itself). Acceptance: a spec that counts the plans a frame
+      without the map lays (Itineraries.plan), no more than the four promote, the scene's rows the same
     When: M22-beta, Instruments
