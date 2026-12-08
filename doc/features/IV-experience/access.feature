@@ -56,10 +56,10 @@ Feature: Accessibility and readability
     In: Interface › Type and affordance on the paper
     Test: sets the paper's words in four sizes, and what is read at a measure of 45 to 75 characters
 
-  Scenario: lays a faint grain on the paper, never a glow
+  Scenario: lays a faint light from above on the table, never a glow
     Spec: test/features/interface/type-and-affordance.pin.test.ts
     In: Interface › Type and affordance on the paper
-    Test: lays a faint grain on the paper, never a glow
+    Test: lays a faint light from above on the table, never a glow
 
   Scenario: changes a companion by the engine's rows, each naming what it changes and to what, and no select
     Spec: test/features/interface/type-and-affordance.pin.test.ts

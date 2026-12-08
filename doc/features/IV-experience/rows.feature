@@ -584,10 +584,10 @@ Feature: Rows, lenses and the frame
     In: an offer whose presenting throws
     Test: is dropped alone when presenting it throws
 
-  Scenario: lays the paper under the whole window, no dark table, no glass and no leaf laid on it
+  Scenario: lays the dark table under the whole window, no glass slab and no leaf laid on it
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
     In: Interface › The backstage owns the page
-    Test: lays the paper under the whole window, no dark table, no glass and no leaf laid on it
+    Test: lays the dark table under the whole window, no glass slab and no leaf laid on it
 
   Scenario: is hinted by the engine, every page of the Book alike
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts

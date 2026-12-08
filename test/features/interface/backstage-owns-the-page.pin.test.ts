@@ -20,16 +20,19 @@ describe('Interface › The backstage owns the page', () => {
     expect(SheetTree.books(screen).theme).toBe('folio');
     expect(readFileSync('web/reader/stage/book-stage.tsx', 'utf8')).toMatch(/question\?\.books\?\.theme/);
   });
-  it('lays the paper under the whole window, no dark table, no glass and no leaf laid on it', () => {
+  // On the dark glass since OR-8148 (the owner, 9 December: "Options absolutely cannot be in parchment"): the game's
+  // table under the whole window, as the library's, never the parchment it had been (test/small/no-parchment).
+  it('lays the dark table under the whole window, no glass slab and no leaf laid on it', () => {
     const frame = rule(/^:root \.shell \.frame > \[data-theme="folio"\]/);
     expect(frame.some(r => /width: var\(--vw\)/.test(r.body) && /height: var\(--vh\)/.test(r.body))).toBe(true);
-    expect(frame.some(r => /background:[^;]*#978668/.test(r.body))).toBe(true);
-    expect(rules.filter(r => /data-theme="folio"/.test(r.selector) && /#0A0B0E|backdrop-filter: blur/.test(r.body))
+    expect(frame.some(r => /background:[^;]*var\(--folio-paper\)/.test(r.body))).toBe(true);
+    expect(rule(/^\[data-theme="folio"\]$/)[0]!.body).toMatch(/--folio-paper: #0D1014/);
+    expect(rules.filter(r => /data-theme="folio"/.test(r.selector) && /backdrop-filter: blur/.test(r.body))
       .map(r => r.selector)).toEqual([]);
     const sheet = rule(/^:root \[data-theme="folio"\] \.folio-sheet\.folio-sheet$/)[0]!;
     expect(sheet.body).toMatch(/background: none/);
     expect(sheet.body).toMatch(/box-shadow: none/);
-    expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/#978668/);
+    expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/var\(--folio-paper\)/);
   });
   it('sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type', () => {
     const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
