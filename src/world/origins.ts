@@ -91,8 +91,10 @@ export class Origins {
   // first page (the stock opening's after-template tells the origin once the life has come up) and the country painted
   // behind its words is not where the life is. A forest had risen behind "Inside your shirt is the map you won off a
   // drover", and then the oubliette under the mill came up in the dark (the owner's play, 8 December, OR-8021).
-  static told(choices: OriginChoice[], opening?: string): OriginChoice[] {
-    return opening ? choices.map(c => ({ ...c, opening: undefined })) : choices;
+  // In their place, the stock opening's own first lines, where it tells some (StockOpenings.told, OR-8078): the wait
+  // while the world is drawn is the life's own first page, over the dark it begins in.
+  static told(choices: OriginChoice[], opening?: string, own?: OriginOpening): OriginChoice[] {
+    return opening ? choices.map(c => ({ ...c, opening: own })) : choices;
   }
   // Where an origin begins a life in this country, if it can.
   static begins(binder: string, region: Region, placements: Placement[]): string | undefined {

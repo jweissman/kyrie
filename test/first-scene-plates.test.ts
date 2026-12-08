@@ -56,14 +56,17 @@ describe('the way from Set out now to the first scene', () => {
       expect(frame.screen.place.id).toContain('oubliette');
       expect(frame.screen.dark).toBe(true);
       expect(frame.question?.opening).toBeUndefined();
-      // From the press to the first scene, no painting raised and none told: one cut, from dark to the dark.
+      // From the press to the first scene, no painting raised: dark to the dark. And what is told while the world is
+      // made is the life's own opening, the mill at the ford, its first lines over the dark (OR-8078), no other.
       const set = page.seen.findIndex(x => x.phase === 'loading');
       expect(set).toBeGreaterThanOrEqual(0);
       expect(page.seen.slice(set).map(x => x.plate).filter(Boolean)).toEqual([]);
-      expect(page.seen.slice(set).map(x => x.told).filter(Boolean)).toEqual([]);
-      // The country tells no reason for coming's opening while the world is made: none is the life's first page.
-      expect(page.state.setting?.origins?.length).toBeGreaterThan(0);
-      expect(page.state.setting?.origins?.filter(o => o.opening).map(o => o.id)).toEqual([]);
+      expect([...new Set(page.seen.slice(set).map(x => x.told).filter(Boolean))]).toEqual(['The mill at the ford']);
+      // The country tells no reason for coming's opening while the world is made, but the stock opening's own lines.
+      const told = page.state.setting?.origins ?? [];
+      expect(told.length).toBeGreaterThan(0);
+      expect([...new Set(told.map(o => `${o.opening?.title}: ${o.opening?.beats[0]?.slice(0, 19)} (${o.opening?.dark})`))])
+        .toEqual(['The mill at the ford: Boots on the boards (true)']);
       await page.host.idle();
     }, 120000);
 });

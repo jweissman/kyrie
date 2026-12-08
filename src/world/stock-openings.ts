@@ -9,6 +9,7 @@ import { RegionUndertown } from './region-undertown';
 import { RegionKey } from './region-key';
 import { StoryPeople } from './story-people';
 import type { Placement } from './world-assembler';
+import type { OriginOpening } from './origin-opening';
 
 // A stock opening (BRIEF §3.1; the owner, 23 November: two rooms, one person, one ration, one fight, a small hazard,
 // then the open world): a short situation a new life begins in, ahead of where its origin begins, chosen at creation
@@ -39,6 +40,9 @@ export interface OpeningManifest {
     within?: { scenario: string; place: string; part?: string } }[];
   binds?: Record<string, { region?: string; module?: string; type: string }>;
   exit?: { from: string; way: string; minutes: number };
+  // told: its own first lines, told over the dark while the world is drawn (OR-8078): the observations of its source
+  // the life first hears, by their ids, in their order (the oubliette's voices through the grate).
+  told?: string[];
 }
 type Room = Omit<OpeningManifest['rooms'][number], 'within'> & { within?: string };
 // The opening as the region writes it: its rooms (ids the region's own), the one the life begins in, and the way from
@@ -73,6 +77,14 @@ export class StockOpenings {
     let h = 0;
     for (const c of `opening:${seed}`) { h = (h * 31 + c.charCodeAt(0)) >>> 0; }
     return this.drawable[h % this.drawable.length];
+  }
+  // The opening's own first lines as its source says them (manifest.told), under its title, over the dark: none where
+  // it names none, or a line it names is not in its source.
+  static told(o: StockOpening): OriginOpening | undefined {
+    const beats = (o.manifest.told ?? [])
+      .map(id => new RegExp(`\\bObserve ${id} at [^"]*"([^"]+)"`).exec(o.source)?.[1]);
+    return beats.length && beats.every(Boolean) ? { title: o.manifest.title, beats: beats as string[], dark: true }
+      : undefined;
   }
   static async load(base: BundleSource, id: string): Promise<StockOpening> {
     const index = base.resolve(this.library);
