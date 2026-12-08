@@ -1,4 +1,4 @@
-import { SceneModules } from 'kyr-lang';
+import { SceneModules, SceneNames } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
@@ -41,8 +41,9 @@ export interface OpeningManifest {
   binds?: Record<string, { region?: string; module?: string; type: string }>;
   exit?: { from: string; way: string; minutes: number };
   // told: its own first lines, told over the dark while the world is drawn (OR-8078): the observations of its source
-  // the life first hears, by their ids, in their order (the oubliette's voices through the grate).
-  told?: string[];
+  // the life first hears, by their ids, in their order; or, where its script names its pages in words (OR-8097), by
+  // the page and how many of its voices ("the pit, dark: its first three voices").
+  told?: string[] | string;
 }
 type Room = Omit<OpeningManifest['rooms'][number], 'within'> & { within?: string };
 // The opening as the region writes it: its rooms (ids the region's own), the one the life begins in, and the way from
@@ -81,10 +82,22 @@ export class StockOpenings {
   // The opening's own first lines as its source says them (manifest.told), under its title, over the dark: none where
   // it names none, or a line it names is not in its source.
   static told(o: StockOpening): OriginOpening | undefined {
-    const beats = (o.manifest.told ?? [])
-      .map(id => new RegExp(`\\bObserve ${id} at [^"]*"([^"]+)"`).exec(o.source)?.[1]);
+    const told = o.manifest.told;
+    const beats = typeof told === 'string' ? this.voices(o.source, told)
+      : (told ?? []).map(id => new RegExp(`\\bObserve ${id} at [^"]*"([^"]+)"`).exec(o.source)?.[1]);
     return beats.length && beats.every(Boolean) ? { title: o.manifest.title, beats: beats as string[], dark: true }
       : undefined;
+  }
+  // A page's first voices (`the pit, dark: its first three voices`): the lines heard on it, as its script lowers them
+  // (its observations heard as a sound, in their order); none where the page holds fewer.
+  private static voices(source: string, told: string): (string | undefined)[] {
+    const m = /^(.+?):\s*its first (\w+) voices?$/.exec(told.trim());
+    const n = m ? ['one', 'two', 'three', 'four', 'five', 'six'].indexOf(m[2]!) + 1 : 0;
+    if (!m || n < 1) { return [undefined]; }
+    const page = SceneNames.ident(m[1]!);
+    const heard = [...source.matchAll(new RegExp(`\\bObserve ${page}_\\d+ at \\S+ as sound when [^"]*"([^"]+)"`, 'g'))]
+      .map(x => x[1]);
+    return heard.length >= n ? heard.slice(0, n) : [undefined];
   }
   static async load(base: BundleSource, id: string): Promise<StockOpening> {
     const index = base.resolve(this.library);
