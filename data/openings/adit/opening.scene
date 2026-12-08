@@ -1,0 +1,68 @@
+---
+id: adit
+title: Under the fall
+description: A life that begins in the dark: the roof of an old adit above {town} has come down behind you. Ahead are a frightened boy, a badger standing its ground in the old drift and a fallen prop across the way out.
+---
+// Darkness: the fall is black until the company makes a light, and the way on is not walked blind.
+SITUATION fall-dark at fall
+[id fall_dark] [if benighted] [as felt] *Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the drove road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.*
+[id fall_lit] [unless benighted] *In the light the fall is a slope of broken shale and split timber, packed to the roof. The adit runs on ahead into the hill, low and wet.*
+[id voice] [when able(dai) and not travelsWith(dai, party) and not willing(dai, party)] [as sound] *From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'*
+---
+// Personhood: Dai, who went in out of the rain to sleep and has not moved since the roof came down, met by the light
+// in the gallery, before the beast he is afraid of, so that he can be asked along and stand with you against it.
+PERSON dai: Dai Probert, at gallery
+Role "a charcoal-burner's boy from the ridge above {town}". Pronouns he. Peaceable. Manner grim.
+---
+SCENE dai-help with dai
+> [id dai_help] [once] [when not willing(dai, party) and not travelsWith(dai, party)] Tell Dai you will get him out
+DAI (Dai says). The old drift comes out on the hill above the road. There's a beast in it, and a prop down across the end. I couldn't get by the one or shift the other on my own.
+*He gets up, keeping the wall at his back, and picks up a stick of pit-prop.*
+DAI. There's two of us now.
+(you can recruit dai)
+---
+PERSON badger: an old boar badger, at drift
+Role "a grey boar badger, waked by the fall, whose sett runs back under the drift wall". Species badger.
+Numbers 1. Level 4. Temperament territorial. Lair drift.
+WARNS:
+*Low by the drift wall something chatters at you and stamps: a badger, by the rank smell of it, standing its ground.*
+COMES:
+*The badger comes at your legs, quick and low.*
+PLEADS:
+*The badger backs into its sett, chattering, and does not come out again.*
+---
+// Seen by a light, it is a bout: whoever goes down first is beaten, not killed, and the badger, beaten, keeps to its
+// sett. Met in the dark it is a fight to the end, struck at by sound (the dark's own cost, Environment.dark).
+EVENT badger_seen when not benighted(party) and not yields(badger)
+(Assert yields(badger).)
+---
+EVENT badger_unseen when benighted(party) and yields(badger)
+(Retract yields(badger).)
+---
+SITUATION gallery-dark at gallery
+[id gallery_dark] [if benighted] [as felt] *The wall turns away under your hand. The floor is wet. Further in, something chatters and stamps.*
+[id gallery_lit] [unless benighted] *The gallery is wider, cut square, its roof held on black props. At its far end the old drift goes on into the hill, lower and narrower.*
+---
+SITUATION drift-dark at drift
+[id drift_dark] [if benighted] [as felt] *The drift is low and close. Close by, something breathes.*
+[id drift_lit] [unless benighted] *The old drift is low, its props grey with age. An old sett runs back under the wall, the earth at its mouth fresh-scraped.*
+---
+// Discovery: in the drift wall, bared by the badger's digging, a seam of starstone that takes in light and gives it
+// back slowly, further into the hill than can be followed (OR-440): no one's errand leads to it, and held to a light
+// it keeps the drift lit of itself, by the ordinary rule of a place's light.
+THING seam: the seam of starstone, at drift
+DULL. A seam of pale, glassy stone a hand's width across runs through the shale of the drift wall.
+KINDLED. The seam of starstone glows of itself, blue-white, along the drift wall and on into the hill further than you can follow: the light you gave it, given back slowly.
+Change kindle "Hold your light to the seam" from dull to kindled when not benighted(party) "It is too dark to see what is in the wall.".
+Wonder natural rare for aesthetic, scientific "In the drift wall, where the badger's digging has bared it, runs a seam of pale, glassy stone. Your light sinks into it as into still water, and for a moment the stone around the light is brighter than the light.".
+---
+EVENT seam_lights when state(seam, kindled) and unlit(drift)
+*The light runs out along the seam into the hill, and stays.*
+(Retract unlit(drift).)
+---
+THING prop: the fallen prop, at drift
+DOWN. A pit-prop has come down across the end of the old drift, one end wedged in the floor. Beyond it the dark is grey.
+RAISED. The fallen prop is wedged up on a lump of shale. There is room to get by under it.
+---
+SITUATION mouth-out at mouth
+*The old drift comes out in a bank of bracken above the drove road. Rain is coming in off the fen. Below, {town} sits on its water, all salt-houses and masts.*
