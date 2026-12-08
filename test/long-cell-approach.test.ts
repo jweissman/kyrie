@@ -43,6 +43,7 @@ describe('different kinds of supply cell', () => {
         expect(j.holds('lcCellDelivered', 'party')).toBe(result === 'failure');
       }
       expect(outcomes).toEqual(new Set(['success', 'failure']));
-    }, 10000);
+      // Four lives a kind, about six seconds a test here: ten had timed out on a loaded runner (CI, 8 December).
+    }, 30000);
   }
 });
