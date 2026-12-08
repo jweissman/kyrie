@@ -10,4 +10,12 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       source opens that line in the editor; on save the module is lowered again (OR-8072's cache), linted, and the
       session replays its commands to the same point; the ordinary languages and corpus, no separate model. The
       demonstration: add a question to a person, save, replay, ask it, in under a minute | the owner, 9 December (asks/2026-12-09-campaign-structure-2.md; doc/design/assessment-2026-12-09-campaign-structure.md, addendum)
-    Status: open (9 Dec)
+    Status: open (9 Dec; the survey, studio-1216: what carries its source today is an act's identity (OR-7968,
+      {installation, declaration}) on every act and so on every row and on the committed event (CampaignEvent.act);
+      its file and line are had only by reading its installation's files again (the symbol table's spans, a scene
+      script's lowered line through SceneMap to the line its author wrote), and an installation does not record which
+      files it was read from; no told line carries its source. Replay to the same point is had already: a session's
+      transcript is its commands by their stable ids (traces replay by semantic id), begun again from the same world,
+      seed and opening, the edited file lowered again (its text's hash: OR-8072) and every other read from the caches.
+      What it needs besides: the installation's own files kept with it (in the studio only), a command an edit has
+      taken away said as where the replay stopped, and the edited module linted before it is played)
