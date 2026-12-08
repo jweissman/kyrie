@@ -5,6 +5,7 @@ description: A life that begins in the dark, in the toll-pit under the mill at t
 cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Kell), riders (Morrow's riders), rats (the race rats)
 carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
+things: bellrope (the alarm-bell rope)
 ---
 ## Glossary
 the pit is dark: unlit(pit)
@@ -35,8 +36,9 @@ Aled is on the rope: noosed(miller)
 Aled is dead: dead(miller)
 you yielded in the yard: yielded(you, captain) or yielded(you, riders)
 you are in the yard: at(you, yard)
+you are out of the yard: not at(you, yard)
 you were thrown out: thrown(you)
-you are thrown out: thrown(you) and at(you, to) and not at(you, yard)
+you are thrown out: thrown(you) and at(you, road) and not at(you, yard)
 you are out of it: beaten(you) or paid(you) or slipped(you) or thrown(you)
 you are in the cellar: at(you, cellar)
 you are ready to fight: travelsWith(wenna, you) or gearBack(you)
@@ -51,8 +53,8 @@ you carry the toll-silver: dug(you)
 your gear is back: gearBack(you)
 you slipped out: slipped(you)
 you were seen: seen(you)
-you are on the road below the mill: slipped(you) and at(you, to) and not at(you, cellar)
-you are pitched into the ford: seen(you) and thrown(you) and at(you, to) and not at(you, cellar)
+you are on the road below the mill: slipped(you) and at(you, road) and not at(you, cellar)
+you are pitched into the ford: seen(you) and thrown(you) and at(you, road) and not at(you, cellar)
 the bell-rope is cut: state(bellrope, cut)
 Morrow is in the yard: at(captain, yard)
 the riders are in the yard: at(riders, yard)
@@ -89,14 +91,35 @@ your gear lies in the heap: {held_lying}
 your gear is taken up: not {held_lying}
 your gear is not yet back: not gearBack(you)
 ---
+## Places
+THE PIT: The oubliette
+THE CELLAR: The wheel-race cellar
+THE YARD: The mill yard
+THE ROAD: The road below the mill
+---
+## Ways
+the wall of the oubliette, up to the grate: a stair from the pit to the cellar, open when the grate is forced
+    shut: The grate is shut far above. One bar of it is rusted through.
+the stone steps up into the yard: a stair from the cellar to the yard
+the ford road down into {town}: a road from the yard to the road, 20 minutes, open when the mill is free of Morrow or you are out of the yard
+    shut: Morrow stands between you and the ford gate.
+---
+## Things
+THE ALARM-BELL ROPE: the alarm-bell rope (in the cellar)
+    taut: The ford-keepers' bell-rope, rung when a toll-dodger ran. It runs up to the bell over the yard gate. One pull wakes the barn.
+    cut: The bell-rope hangs cut, a yard above the floor.
+    * Cut the bell-rope [taut to cut; when the rats are dealt with; refused: The rats are between you and the rope.]
+---
 ## Cast
+// For the world builder: a miller and his daughter as warriors is the old Kyr's choice, kept so that play is the same
+// (OR-8097); a calling of their own (a commoner's) wants the fights at the mill weighed again.
 CAPTAIN MORROW: Captain Morrow, a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt (in the yard)
-    a human warrior of the second level, in leather; he; territorial, keeps the yard; yields; worth 60
+    a human warrior of the second level, in leather; he; territorial, keeps the yard; yields; worth 60 experience
     warns: Captain Morrow turns from the wheel, his axe already out.
     comes: Morrow comes at you across the cobbles.
     pleads: Morrow throws down his axe. 'Enough! Enough. Take your mill.'
 MORROW'S RIDERS: Morrow's riders, Morrow's band of sell-swords, half-dressed, woken by the bell (nowhere)
-    six human warriors of the first level; they; territorial, keeps the yard; yields; worth 30; beside Morrow
+    six human warriors of the first level; they; territorial, keeps the yard; yields; worth 30 experience; beside Morrow
     arrives in the yard when you are in the yard and the bell can ring and Morrow is unbeaten
     arrives: The bell over the gate clangs.
     warns: Six riders stand at the captain's back, blades out.
@@ -108,7 +131,7 @@ WENNA HALE: Wenna Hale, the miller's daughter, thrown down for spitting at the c
 ALED HALE: Aled Hale, the miller at the ford, roped to his own wheel-shaft (in the cellar)
     a human warrior; he; peaceable, stoic
 THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain (nowhere)
-    two rats of the first level; territorial; worth 20
+    two rats of the first level; territorial; worth 20 experience
     arrives in the cellar when you are in the cellar and you are ready to fight
     warns: Two rats the size of cats come up out of the race, squealing.
     comes: The rats come at your ankles, all together.

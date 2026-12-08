@@ -7,7 +7,7 @@ import type { Beat, SceneFile } from './scene-types';
 // who comes on later), its parts on the lines below in words, `;` and `,` apart:
 //   a human warrior of the second level · two rats of the first level · six human warriors   (who, how many, how good)
 //   in leather   (what they carry)   · he, she, they   · peaceable · territorial, wary, tame (temper) · grim (manner)
-//   keeps the yard (their lair) · yields (beaten, never killed) · worth 60 (what besting them teaches) · beside Morrow
+//   keeps the yard (their lair) · yields (beaten, never killed) · worth 60 experience · beside Morrow
 // and their lines (`joins: …`, `warns: …`, `comes: …`, `pleads: …`, `arrives: …`), and when they come
 // (`arrives in the cellar when <words>`). Each lowers to the Person the engine holds, and what is so of them at the
 // start.
@@ -73,7 +73,7 @@ export class SceneCast {
       if (level > 0) { parts.push(`Level ${level}.`); }
       return;
     }
-    const m = /^(in)\s+(\w+)$|^keeps\s+(.+)$|^worth\s+(\d+)$|^beside\s+(.+)$/.exec(part);
+    const m = /^(in)\s+(\w+)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|^beside\s+(.+)$/.exec(part);
     if (/^(he|she|they|it)$/.test(part)) { parts.push(`Pronouns ${part}.`); }
     else if (part === 'peaceable') { parts.push('Peaceable.'); }
     else if (this.tempers.has(part)) { parts.push(`Temperament ${part}.`); }

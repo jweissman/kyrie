@@ -8,6 +8,9 @@ open finding ([../architecture/findings/index.md](../history/findings/index.md) 
 The trail itself is now the introduction to Kyr's user guide: [the user guide](../../packages/kyr-lang/doc/user-guide/index.md), in
 kyr-lang, read in order.
 
+**A scene script** (`.scene`) is written in the script dialect, read aloud like a screenplay and lowered to Kyr: [its
+guide, line by line](script-dialect.md).
+
 **Before handing an adventure in,** take [the author's checklist](checklist.md): `bin/kyrie new` prints it, and
 `bin/kyrie verify <id>` runs it whole and says which kinds of evidence there are and which there are not.
 

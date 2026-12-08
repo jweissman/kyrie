@@ -108,8 +108,8 @@ export class SceneScript {
   private static page(this: void, _b: Node, header: Node, _e: Node, lines: Node): ScenePage {
     const line = SceneScript.at(header), beats = SceneScript.beats(lines), head = header.children[0]!;
     if (head.ctorName === 'glossaryHead') {
-      const cast = /Cast/.test(head.sourceString);
-      return { kind: cast ? 'CAST' : 'GLOSSARY', id: cast ? 'cast' : 'glossary', head: '', line, beats };
+      const word = head.sourceString.replace(/^\s*##\s*/, '').trim().toUpperCase() as PageKind;
+      return { kind: word, id: word.toLowerCase(), head: '', line, beats };
     }
     const [, kind, , id] = head.children as [Node, Node, Node, Node];
     const named = SceneScript.named(`${id.children[0]!.sourceString}${id.children[1]!.sourceString}`);

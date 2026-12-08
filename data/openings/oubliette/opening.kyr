@@ -21,8 +21,6 @@ Module oubliette "The mill at the ford" {
     Turn "Morrow is gone from the mill" when beaten(party) or paid(party).
     Done when slipped(party) or thrown(party) or ((beaten(party) or paid(party)) and at(party, yard)).
   }
-  Place pit "The oubliette" is room. Place cellar "The wheel-race cellar" is room.
-  Place yard "The mill yard" is room.
   Relation ropeFound(group). Relation freed(group). Relation beaten(group). Relation doubted(group).
   Entity charter: fact "The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.".
   Entity tollpit: fact "The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.".
@@ -64,7 +62,6 @@ Module oubliette "The mill at the ford" {
   // time it takes runs on toward noon; but it loosens the bar, so that a weak arm comes through in the end, never
   // held at the grate (a mage's first hour, CI's full run of d728d9c93).
   Relation grateForced(group).
-  Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when grateForced(party) "The grate is shut far above. One bar of it is rusted through.".
   // ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
   Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put a spy down here to listen for where it's hid. One word about my father and this goes in your eye.'".
   // The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
@@ -89,11 +86,6 @@ Module oubliette "The mill at the ford" {
   // recruitment, then a fight, quickly); one alone and bare-handed meets them only with its gear back from the heap.
   Query clear(a: group) means not able(rats) or routed(rats) or yielded(a, rats).
   // ── Knot one: the alarm-bell rope. Cut, the riders asleep in the barn are never woken ────────────────────────────
-  Thing bellrope "the alarm-bell rope" at cellar {
-    State taut "The ford-keepers' bell-rope, rung when a toll-dodger ran. It runs up to the bell over the yard gate. One pull wakes the barn.".
-    State cut "The bell-rope hangs cut, a yard above the floor.".
-    Change cut "Cut the bell-rope" from taut to cut when clear(party) "The rats are between you and the rope.".
-  }
   // ── Knot two: the miller, roped to his wheel-shaft in the cellar. Freed, he stands with you in the yard ──────────────────────────
   // What Morrow's men took off the company when they threw it down: its own gear, thrown in a heap by the
   // wheel-shaft (OpeningHeld: the life begins with nothing in hand), to be taken back in the cellar.
@@ -120,10 +112,7 @@ Module oubliette "The mill at the ford" {
   // Wenna, out with the company, leaves it over him, and is found under the wheel.
   Observe wenna_bitter near wenna of wenna when grudge(wenna, party) "Wenna Hale sits under the wheel and will not look at you.".
   // ── The culmination: the captain in the yard, with whoever the knots left him ───────────────────────────────────
-  Passage cellar_yard "the stone steps up into the yard" is stair between cellar and yard.
   // The road out, the module's own, gated by the world (OR-7772): refused from the yard while Morrow holds it.
-  Place to "The road below the mill" is room.
-  Passage exit "the ford road down into {town}" is road between yard and to taking 20 minutes opening when not holds(captain, yard) or not at(party, yard) "Morrow stands between you and the ford gate.".
   // His band of six, asleep in the barn after the night's ride, until the bell wakes them (Numbers: the prose's six).
   // The confrontation, in their own words: who stands in the yard says so, by what the knots left there.
   // A bout, not a killing: whoever goes down first is beaten (the adit badger's rule), so a lost yard is a lesson.
