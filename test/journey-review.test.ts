@@ -66,15 +66,18 @@ describe('a journey reviewed', () => {
     expect(rest[0]!.consequence).toBe(1);
   });
   it('gives what the world did of its own to the rule that did it, a measure with its values', () => {
-    const asked = review.steps.find(s => s.chosen?.command === 'drove__owain_count_t')!;
-    const dear = asked.delta.by.find(b => b.source.kind === 'kyr' && b.source.declaration === 'region__s3_dear');
-    expect(dear?.source).toMatchObject({ type: 'Rule', via: 'rule fired' });
-    expect(dear?.changes).toContain('+ goodsPrice(region__s3_innkeeper, rations) = 3');
-    expect(asked.delta.measures).toContainEqual({ measure: 'goodsPrice(region__s3_innkeeper, rations)', before: 2, after: 3 });
+    // The rhyne come to: the kernel's came_here counts the company's arrivals (the toll-keepers' dear rations, which
+    // had been this case, hold from the start since a game's rules fire as it begins: OR-7975).
+    const asked = review.steps.find(s => s.chosen?.command === 'go(drove__rhyne_bank,drove__rhyne)')!;
+    const came = asked.delta.by.find(b => b.source.kind === 'kyr' && b.source.declaration === 'came_here');
+    expect(came?.source).toMatchObject({ type: 'Rule', via: 'rule fired' });
+    expect(came?.changes).toContain('+ arrivedAt(party) = 2');
+    expect(asked.delta.measures).toContainEqual({ measure: 'arrivedAt(party)', before: 1, after: 2 });
     // Owain goes to the pens once the company has left the green, not in the middle of what he asked it (OR-149).
     const owain = review.steps.flatMap(s => s.delta.by).find(b => b.changes.includes('+ at(drove__owain, drove__pens)'));
     expect(owain?.source).toMatchObject({ kind: 'kyr', declaration: 'drove__owain_to_pens', type: 'Rule' });
-    expect(asked.delta.by.find(b => b.source.kind === 'kyr' && b.source.via === 'command')?.changes)
+    const owainAsked = review.steps.find(s => s.chosen?.command === 'drove__owain_count_t')!;
+    expect(owainAsked.delta.by.find(b => b.source.kind === 'kyr' && b.source.via === 'command')?.changes)
       .toContain('+ knows(party, drove__boy_count)');
   });
   it('renders every line as it was shown, word for word, read aloud or inspected', () => {
