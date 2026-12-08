@@ -16,6 +16,7 @@ import { RuleWakes } from './rule-wakes';
 import { RulePass, type Wakes, type Asleep } from './rule-pass';
 import { RuleHolds, type Held } from './rule-holds';
 import { RuleTimers, type Timer } from './rule-timers';
+import { BegunRules } from './begun-rules';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 
@@ -166,17 +167,18 @@ export class CampaignTick {
     also: { shared?: readonly WorldRule[]; actors?: ReadonlySet<string> } = {}): Happening[] {
     const before = rules.filter(r => !this.stands(r.when)), said: Happening[] = [], current = host.tickState.current;
     const end = now.elapsed, clock = { ...now }, acting = also.actors?.size ? also.actors : undefined;
+    // Begun as the world installed whole began (CampaignAssembly.begin): the rules that say nothing fired once at the
+    // start, before the first watch, the company's where it stands left out as in the watches before.
+    current.elapsed = 0; host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed: 0 })));
+    this.rules(host, [], host.world, BegunRules.caught(also.shared ?? before, rules, before));
     for (let elapsed = 1; elapsed <= end; elapsed++) {
-      current.elapsed = elapsed;
-      host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed })));
+      current.elapsed = elapsed; host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed })));
       const began = host.world, last = elapsed === end, these = last ? also.shared ?? [] : before;
       if (acting) { this.npcs(host, [], acting); }
-      this.pass(host, these, false, { happenings: last ? said : [], began });
-      this.pass(host, these, true, { happenings: last ? said : [], began });
+      for (const again of [false, true]) { this.pass(host, these, again, { happenings: last ? said : [], began }); }
       Consequences.strike(host, []); Consequences.hand(host, []); Consequences.restore(host); Consequences.slay(host);
     }
-    current.elapsed = end;
-    return said;
+    current.elapsed = end; return said;
   }
   // Whether a rule waits on the company itself (what it knows, carries or is with, where it is: at, near or within a
   // place; or someone's standing with it, held: hostile(chief, party), which only a company that has dealt with the
