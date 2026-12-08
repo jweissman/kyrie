@@ -115,9 +115,6 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Rule temper_rallies when routed(?g) and refuge(?g, ?r) and at(?g, ?r) and untilLight(clock) == 1 {
     Retract routed(?g).
   }
-  // One the company no longer sees (the lights in the dome, seen only after dark, at sunrise) warns it no longer, and
-  // does not come on (OR-8041): it is not there to.
-  Rule temper_fades when warned(?g, ?c) and company(?c) and not sees(?c, ?g) { Retract warned(?g, ?c). }
   // Lying where a trap left it, asleep or held, a company is not staying against a warning: whoever warned it waits
   // until it can answer, and then gives it the time it gave (E102: a sleep in the barrow-dead's room had been certain
   // death, with nothing to choose).
@@ -140,7 +137,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     and not tolerates(?g, ?c) and patience(?g) <= watch(clock) and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c). Retract warned(?g, ?c).
   }
-  Rule temper_let_go when warned(?g, ?c) and not together(?g, ?c) { Retract warned(?g, ?c). }
+  // Gone from it, or no longer seen by it (the lights in the dome, seen only after dark, at sunrise: OR-8041), it warns
+  // the company no longer, and does not come on.
+  Rule temper_let_go when warned(?g, ?c) and (not together(?g, ?c) or not sees(?c, ?g)) { Retract warned(?g, ?c). }
   // The first meeting: a warning stops the company where it stands, whatever it was doing, and it must answer.
   Rule temper_warns when faced() and temperament(?g, ?t) and warnsFirst(?t) and company(?c) and confronts(?g, ?c) and not warned(?g, ?c)
     and warning(?g, ?w) says "{?w}" {

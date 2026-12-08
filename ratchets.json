@@ -483,7 +483,7 @@
   "reads-census.held.max": {"direction":"max","value":588},
   "reads-census.held.min": {"direction":"min","value":588},
   "reads-census.nothing": {"direction":"min","value":2879},
-  "reads-census.rules": {"direction":"min","value":4102},
+  "reads-census.rules": {"direction":"min","value":4090},
   "reads-census.unmet": {"direction":"max","value":2388},
   "repetition-census.empty": {"direction":"min","value":63},
   "repetition-census.longest": {"direction":"min","value":9},
