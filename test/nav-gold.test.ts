@@ -76,11 +76,13 @@ describe('Go… and the gold, for a player come home', () => {
     await Page.walk(g, 'region__s2_green');
     const page = Page.at(g), list = new Map(page.list());
     expect(page.where()).toBe('The bridge-foot at Brightbridge');
-    // The heart's part of the town is called as the heart is; the shops off it are in it, each by its own name.
+    // The heart's part of the town is called as the heart is; its own places are in it, each by its own name, and the
+    // shops are off the market street, gone to by the market's one way (ways follow topology, OR-8098).
     expect([...list.keys()]).toEqual(['In the bridge-foot', 'About Brightbridge', 'Out of Brightbridge']);
-    expect(list.get('In the bridge-foot')).toEqual(expect.arrayContaining(['Averil’s chandlery', 'Adran’s wood-yard']));
-    expect([...list.values()].flat().filter(n => /^(Market|Green|Bridge-foot)/.test(n))).toEqual([]);
-    expect(list.get('About Brightbridge')).toEqual(['Edge of town', 'Waterside']);
+    expect(list.get('In the bridge-foot')).toEqual(expect.arrayContaining(['Shrine of Boann', 'Taproom of the Merry Sun']));
+    expect(list.get('In the bridge-foot')).not.toEqual(expect.arrayContaining(['Averil’s chandlery']));
+    expect([...list.values()].flat().filter(n => /^(Green|Bridge-foot)/.test(n))).toEqual([]);
+    expect(list.get('About Brightbridge')).toEqual(['Edge of town', 'Market', 'Waterside']);
     // Nothing is marked as an aim the company follows here, so nothing is said beside the list unasked, and Go… is
     // not marked either.
     // The country's roads are the map's (the owner, 15 November: not among the four, nor in Go… unless the map is
@@ -98,10 +100,6 @@ describe('Go… and the gold, for a player come home', () => {
   it('goes by a way at one click, to a part of the town at its own open place, which has been', async () => {
     await Page.walk(g, 'region__s2_green');
     const page = Page.at(g);
-    // A shut way is not gone by: its reason is said.
-    const shut = page.row('Old corn-store');
-    Wayfinder.go(page.app, shut);
-    expect([page.touched.length, page.preview()]).toEqual([0, expect.stringMatching(/padlock/i)]);
     Wayfinder.go(page.app, page.row('Waterside'));
     expect(page.touched).toHaveLength(1);
     await g.perform(page.touched[0]!.command!);
@@ -113,6 +111,11 @@ describe('Go… and the gold, for a player come home', () => {
     there.setState({ hovered: back.c.id });
     expect(there.preview()).toContain('You have been there.');
     expect(there.preview()).not.toMatch(/Market|the green/);
+    // A shut way is not gone by: its reason is said (the corn-store's padlock, off the market street).
+    await Page.walk(g, 'region__s2_q_market_way');
+    const street = Page.at(g), shut = street.row('Old corn-store');
+    Wayfinder.go(street.app, shut);
+    expect([street.touched.length, street.preview()]).toEqual([0, expect.stringMatching(/padlock/i)]);
   }, 60000);
 
   it('opens the map from within the town on where the company stands in it, not at the gate', async () => {

@@ -1,3 +1,4 @@
+import { KnownWays } from '../../../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { AutoplayRun } from '../../../src/autoplay/run';
 import { AutoPlayer } from '../../../src/autoplay/player';
@@ -22,7 +23,7 @@ describe('under the town, by the gold', () => {
       protagonist: { name: 'Wenna', raceId: 'human', classId: 'warrior', level: 4 } };
     const metrics = AutoplayRun.empty(), s = await AutoplayRun.start(spec, metrics), c = s.campaign;
     for (const act of ['region__s1_u_notice_read(party,region__s1_green)', 'go(region__s1_shop_door,region__s1_shop)',
-      'region__s1_u_rats_job_ask']) { await s.leg(act); }
+      'region__s1_u_rats_job_ask']) { for (const a of KnownWays.quarterFirst(c, act)) { await s.leg(a); } }
     const player = new AutoPlayer('gold', new Draw('iscoed:under:gold'));
     for (let step = 0; step < spec.steps && c.running && !c.world.test({ kind: 'call', name: 'region__s1_ud_beheld',
       args: ['party'] } as never); step++) {

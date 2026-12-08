@@ -1,3 +1,4 @@
+import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { FirstQuarter } from '../scripts/first-quarter';
 import { AutoplayRun } from '../src/autoplay/run';
@@ -23,7 +24,7 @@ describe('the keeper of the vault', () => {
     const opened = q.steps.findIndex(x => x.command === 'region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
     expect(opened).toBeGreaterThan(0);
     const s = await AutoplayRun.start(spec, AutoplayRun.empty()), c = s.campaign;
-    for (const a of asked) { await s.leg(a); }
+    for (const a of asked) { for (const x of KnownWays.quarterFirst(s.campaign, a)) { await s.leg(x); } }
     for (const x of q.steps.slice(0, opened + 1)) { await s.leg(x.command); }
     const look = () => {
       Undertakings.follow(c, 'region__s1_u_vault_sought');

@@ -1,3 +1,4 @@
+import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { FirstQuarter } from '../scripts/first-quarter';
 import { AutoplayRun } from '../src/autoplay/run';
@@ -43,7 +44,10 @@ describe('Porthalen Hall, by the gold', () => {
     for (const x of ['change_thing(region__s1_receipt_a_read)', 'go(region__s1_manor_avenue,region__s1_manor_front)',
       'go(region__s1_manor_door,region__s1_manor_hall)', 'go(region__s1_manor_libdoor,region__s1_manor_library)',
       'push(region__s1_manor_press)', 'go(region__s1_manor_libdoor,region__s1_manor_hall)',
-      'go(region__s1_manor_door,region__s1_manor_front)']) { await s.leg(x); }
+      'go(region__s1_manor_door,region__s1_manor_front)']) {
+      // (The Hall's avenue off the home fields, its quarter: KnownWays.quarterFirst, OR-8098.)
+      for (const a of KnownWays.quarterFirst(c, x)) { await s.leg(a); }
+    }
     Undertakings.follow(c, 'region__s1_rooke_aim_seal');
     const screen = ScreenModel.build(c), g = Narrator.leaf(c, screen).glance!;
     expect(screen.place.name).toBe('the forecourt of Porthalen Hall');

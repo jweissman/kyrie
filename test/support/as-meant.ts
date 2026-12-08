@@ -1,6 +1,7 @@
 import type { Runner, Said } from '../../src/cli/runner';
 import { RunnerFight } from '../../src/cli/runner-fight';
 import { RunnerFind } from './runner-find';
+import { KnownWays } from '../../src/presentation/known-ways';
 
 // A kept play's line asked as it was meant, by what it does and to whom, not by where its row stood (MT-15: the
 // owner, 19 November). A line is its act's id, as the play sent it; where the world has more in it than when it was
@@ -57,19 +58,10 @@ export class AsMeant {
     return [...traps.flatMap(t => members.map(m => [`risk(${t},${m})`])), ...AsMeant.quartered(r, act)];
   }
   // A way that opens off a quarter's heart now, where it had opened off the place the company stands in (ways follow
-  // topology, OR-8098: the drove pens off the home fields, not the landing): the way to the heart first, as a player
-  // walking it would take it; and a way out that now comes out at the heart, to there.
+  // topology, OR-8098: the drove pens off the home fields, not the landing): as KnownWays.quarterFirst restates it.
   private static quartered(r: Runner, act: string): string[][] {
-    const w = r.session.campaign.world, [, p, to] = /^go\(([^,]+),([^)]+)\)$/.exec(act) ?? [];
-    const here = w.one('at', 'party'), hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
-    const sides = w.related('connects').filter(x => x.args[0] === p).map(x => x.args[1]!);
-    if (!p || !here || !sides.length) { return []; }
-    if (sides.includes(here) && !sides.includes(to!)) {
-      const out = sides.find(x => x !== here && hearts.has(x));
-      return out ? [[`go(${p},${out})`]] : [];
-    }
-    const near = sides.find(x => x !== to && hearts.has(x));
-    const step = near && w.related('connects').find(x => x.args[1] === here && x.args[2] === near);
-    return step ? [[`go(${step.args[0]},${near})`, act]] : [];
+    const ways = KnownWays.quarterFirst(r.session.campaign, act);
+    return ways.length === 1 && ways[0] === act ? [] : [ways];
   }
+
 }

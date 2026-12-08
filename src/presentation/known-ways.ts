@@ -81,6 +81,25 @@ export class KnownWays {
       return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);
     });
   }
+  // A written way (`go(<passage>,<place>)`, a script's or a kept walk's) as the town's ways lie now that they follow
+  // its quarters (OR-8098): from where the passage no longer opens, the way to the quarter's heart it opens off first;
+  // a way out that now comes out at that heart, to there; else the act as written.
+  static quarterFirst(campaign: Campaign, act: string): string[] {
+    const w = campaign.world, [, p, to] = /^go\(([^,]+),([^)]+)\)$/.exec(act) ?? [];
+    const here = w.one('at', campaign.playerActor ?? 'party'), sides = w.related('connects').filter(x => x.args[0] === p)
+      .map(x => x.args[1]!);
+    if (!p || !here || !sides.length || (sides.includes(here) && sides.includes(to!)) || !w.relates('heartOf')) {
+      return [act];
+    }
+    const hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
+    if (sides.includes(here)) {
+      const out = sides.find(x => x !== here && hearts.has(x));
+      return out ? [`go(${p},${out})`] : [act];
+    }
+    const near = sides.find(x => x !== to && hearts.has(x));
+    const step = near && w.related('connects').find(x => x.args[1] === here && x.args[2] === near);
+    return step ? [`go(${step.args[0]},${near})`, act] : [act];
+  }
   // Where the company has been, and the streets of a town it has stood in (Quarters.known).
   private static been(campaign: Campaign, actor: string): Set<string> {
     return this.streets(campaign.world, VisitedPlaces.of(campaign, actor));

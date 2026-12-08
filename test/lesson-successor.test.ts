@@ -19,7 +19,7 @@ class Stones {
     let s = await r.ask(JSON.stringify({ follow: 'quarrel__stones' })) as Said;
     // The drill-yard looked into first, and Ebba seen there: the gold leads only to someone the company knows where to
     // find (OR-881), and a mentor never met is not one.
-    for (const label of [/^To the landing at/, /^To the drill-yard/, /^To the taproom of the Lucky Phoenix/,
+    for (const label of [/^To the landing at/, /^To the home fields/, /^To the drill-yard/, /^To the taproom of the Lucky Phoenix/,
       /^Out to the inn's back garden/, /^Search here/, /^To Mik's salt-house/, /^Tell Mik about the old holes/]) {
       const o = [...s.offer.primary, ...s.offer.rest].find(x => label.test(x.label));
       if (!o) { throw new Error(`not offered: ${label} (${[...s.offer.primary, ...s.offer.rest].map(x => x.label).join(' | ')})`); }

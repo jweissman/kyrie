@@ -35,7 +35,9 @@ describe('an aim left unmet', () => {
     const w = await Walked.start();
     await w.take(/^Give Eogan the brothers' letter/);
     await w.follow(/old writing/);
-    for (const step of [/^To the landing/, /general store/, /^To the landing/, /general store/]) { await w.take(step); }
+    // (The general store off the market street, its quarter: ways follow topology, OR-8098.)
+    for (const step of [/^To the landing/, /^To the market street/, /general store/, /^To the landing/,
+      /^To the market street/, /general store/]) { await w.take(step); }
     expect(w.said.scene.lines[0]).toMatch(/general store/);
     expect(w.gold()).toHaveLength(1);
   }, 120000);
