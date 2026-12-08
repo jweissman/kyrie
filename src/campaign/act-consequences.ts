@@ -5,11 +5,11 @@ import type { CombatEvent } from '../model';
 // the consequences or outcome of an action very clearly"): read off the world's writes as the act was committed
 // (World.changesSince), never off its words. A thing come into the company or gone out of it (ownedItem of one of its
 // members; one passed between two of them is neither), what it holds of a kind changed (quantity: coin and goods), and
-// someone come into it or gone (memberOf the company). The narration tells them (ToldConsequences); the census
-// holds that none goes untold (scripts/continuity-census.ts). name: as the world calls it now (or, of what has gone,
-// as it did).
+// someone come into it or gone (memberOf the company). The narration tells them (ToldConsequences); the census holds
+// that none goes untold (scripts/continuity-census.ts). name: as the world calls it now (or, of what has gone, as it
+// did); owner: the member's, the same.
 export type ActConsequence =
-  | { kind: 'gained' | 'lost'; item: string; name: string; by: string }
+  | { kind: 'gained' | 'lost'; item: string; name: string; by: string; owner: string }
   | { kind: 'quantity'; of: string; name: string; delta: number }
   | { kind: 'joined' | 'parted'; who: string; name: string };
 export class ActConsequences {
@@ -44,9 +44,9 @@ export class ActConsequences {
     after: World): ActConsequence[] {
     const came = this.owned(changes, 'assert', members), went = this.owned(changes, 'retract', members);
     return [...[...came].filter(([item]) => !went.has(item)).map(([item, by]) => ({ kind: 'gained' as const, item,
-      name: ObservationText.label(after, item), by })),
+      name: ObservationText.label(after, item), by, owner: ObservationText.label(after, by) })),
     ...[...went].filter(([item]) => !came.has(item)).map(([item, by]) => ({ kind: 'lost' as const, item,
-      name: ObservationText.label(before, item), by }))];
+      name: ObservationText.label(before, item), by, owner: ObservationText.label(before, by) }))];
   }
   private static held(changes: readonly Change[], members: Set<string>, before: World,
     after: World): ActConsequence[] {
