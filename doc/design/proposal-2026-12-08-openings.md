@@ -400,3 +400,18 @@ extract a kit only where it repeats an obligation of the first.
 5. **The army opening** in the reference country, or held for a second country?
 6. **Expansive starts** (the villa, the glade) in the reference pool, given that the first town is thin and the
    starting world almost nothing but a dungeon and a few traders? Or kept for later countries?
+
+## Decided (the lead as creative director, 8 December)
+
+1. **The walk-out:** allowed, at its cost (Aled hangs at noon, the mill stays Morrow's, Wenna holds it against you),
+   written to the world.
+2. **A hostage's death:** within the fiction: Aled can hang at noon on the world's clock. "Fiction rarely kills" is the
+   company's; an ally's death as the price of the company's own choice is the stakes the opening needs. Told, not
+   dwelt on.
+3. **The origin and the opening:** the reason for coming weights the draw three to one, and the last life's opening is
+   never drawn again at once. Built with OR-8023, which waits on OR-8022.
+4. **Morrow:** a sell-sword after the toll-silver, his band asleep because he rode all night for it.
+5. **The army opening:** held for a later country.
+6. **Expansive starts:** held for later countries; the first town stays thin.
+
+Order: OR-8022 (the mill caused) first; the other openings only once a cold round reads it as coherent.

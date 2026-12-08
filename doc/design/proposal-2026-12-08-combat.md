@@ -309,3 +309,18 @@ choice measures.
    ruling)? This design offers it always, held by `PressOn` and the brink.
 6. **Tactics as the player's toy.** Should gambits per character, set at the yard and read by Play and the forecast,
    be how BUILD roles (7 December) enter combat?
+
+## Decided (the lead as creative director, 8 December)
+
+1. **Pacing:** SRD 5.1's round kept, initiative rolled once a fight and the order drawn (option (a), everything
+   shown). The AP timeline is an experiment on the yard's ladder later, not the game.
+2. **Spells:** a declared windup that lands next turn and can be broken.
+3. **Foe numbers:** hurt in words and bands, as ruled on 7 November, with harm ranges on intents.
+4. **Identical foes:** always told apart (I, II, III), on cards and in the telling: overrides the 4 December ruling,
+   for the clarity the owner asked for.
+5. **Play:** offered in every fight not at the brink, held by PressOn and the brink.
+6. **Tactics:** gambits per character, set at the yard, read by Play and the forecast, are how build roles enter
+   combat; after Play lands.
+
+Order: the head (OR-8024, building); initiative once and the order drawn; foes numbered; Play from round one; the
+windup; tactics. Each proved on fight-timings' cases and a cold round's reading of a fight.
