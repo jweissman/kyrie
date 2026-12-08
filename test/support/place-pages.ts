@@ -7,12 +7,15 @@ import type { Page } from 'playwright-core';
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
   static readonly back = '[data-choice="place:back"]';
+  // Back as it can be pressed: since four-1215 the frame's Back is always drawn, greyed (aria-disabled) where there
+  // is nowhere to go back to, so "a Back is there" no longer means "there is a page before".
+  static readonly backable = '[data-choice="place:back"]:not([aria-disabled="true"])';
   static readonly turn = `${PlacePages.more}, ${PlacePages.back}`;
   static async seek(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
     // Back to the first page (the pages after the four are few: OR-1495).
-    for (let turns = 0; turns < 8 && !await page.locator(find).count() && await page.locator(PlacePages.back).count();
-      turns++) {
-      await page.locator(PlacePages.back).click(); await settle();
+    const back = page.locator(PlacePages.backable);
+    for (let turns = 0; turns < 8 && !await page.locator(find).count() && await back.count(); turns++) {
+      await back.click(); await settle();
     }
     for (let turns = 0; turns < 8; turns++) {
       if (await page.locator(find).count()) { return true; }
