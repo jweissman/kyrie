@@ -60,7 +60,7 @@ const opened = async (world: string): Promise<void> => {
   expect(j.choices().some(c => /^light_\w*\(|^use_item\(/.test(c.command))).toBe(false);
   expect(j.choices().some(c => c.command?.startsWith('follow:'))).toBe(false);
   // The threat is heard in the dark before any press, through the grate (OR-8022), and known by the first act.
-  expect(j.screen().observed.some(o => o.id === 'oubliette__dark_noon')).toBe(true);
+  expect(j.screen().observed.some(o => /Noon, miller, from your own wheel/.test(o.text))).toBe(true);
   await go(j, into[0]!);
   expect(j.holds('knows', 'party', 'oubliette__threat')).toBe(true);
   await go(j, ...into.slice(1, 3));
@@ -274,9 +274,11 @@ describe('the contested opening, the oubliette under the mill', () => {
   // origin's, a fact it knows), the mill Morrow's, noon the hour Aled hangs, and the band the prose counts.
   it('holds its premise as facts, the threat said in the dark before any press', async () => {
     const j = await begin('s0'), w = j.campaign.world;
-    const heard = j.screen().observed.map(o => o.id);
-    expect(heard).toEqual(expect.arrayContaining(['oubliette__dark_morrow', 'oubliette__dark_noon',
-      'oubliette__dark_default']));
+    // Said in the script as lines heard through the grate (OR-8097): known by what is said, not by the observes' ids.
+    const heard = j.screen().observed.map(o => o.text).join(' ');
+    expect(heard).toMatch(/Forty years of ford-pennies/);
+    expect(heard).toMatch(/Noon, miller, from your own wheel/);
+    expect(heard).toMatch(/That one broke my nose/);
     expect(j.holds('knows', 'party', 'oubliette__why_default')).toBe(true);
     expect(holds(j)).toBe(true);
     expect(w.number(ModuleWriter.call('oubliette__hangsAt', 'oubliette__miller'))).toBe(12);
@@ -345,7 +347,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const j = await life('s0', 'order');
     expect(j.holds('knows', 'party', 'oubliette__why_order')).toBe(true);
     expect(j.holds('knows', 'party', 'oubliette__why_default')).toBe(false);
-    expect(j.screen().observed.find(o => o.id === 'oubliette__dark_order')?.text).toContain('the clerk');
+    expect(j.screen().observed.some(o => o.text.includes('the clerk'))).toBe(true);
     await go(j, ...dark, "Make the brothers' sign for Wenna");
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
   }, 60000);

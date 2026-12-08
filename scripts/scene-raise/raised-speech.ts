@@ -92,7 +92,7 @@ export class RaisedSpeech {
     const want = r.voice.tag({ id, tag: id === 'you' ? 'you' : r.names.speaker(cue)!.tag });
     const marks = !tag ? want ? ["CONT'D"] : [] : [...want === tag.said ? [] : [tag.said], ...tag.how ? [tag.how] : []];
     r.voice.spoke(id);
-    r.out.push({ beat: { kind: 'speech', speaker: cue, parentheticals: marks, words, acts: [], directions: [], line: 0 },
+    r.out.push({ beat: { kind: 'speech', speaker: cue, parentheticals: marks, words, acts: [], directions: [], guards: [], line: 0 },
       line: `${cue}${marks.map(m => ` (${m})`).join('')}. ${words}` });
     if (tag?.rest) { this.narration(r, tag.rest); }
     return last;

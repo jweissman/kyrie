@@ -191,7 +191,7 @@ export class SceneOptions {
   // them), narrated, and done, and where it leads.
   private static beat(condition: string, option: Option, beats: readonly Beat[],
     by: { head: Head; at: PageWhere; n: number }): void {
-    const { head, at, n } = by, party: PageWhere = { ...at, who: 'party' }, r = this.read(option, at);
+    const { head, at } = by, party: PageWhere = { ...at, who: 'party' }, r = this.read(option, at);
     const speaker = beats.find((b): b is Extract<Beat, { kind: 'speech' }> => b.kind === 'speech');
     const by_ = speaker ? at.names.person(speaker.speaker) : undefined;
     if (speaker && !by_) { throw new Error(`${at.file}:${speaker.line}: ${speaker.speaker} is no one the cast names`); }
@@ -201,7 +201,8 @@ export class SceneOptions {
     const h: Head = { ...head, when: [...head.when, SceneHeads.said(condition, at.file, option.line), ...r.when],
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };
     const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs].join(' and ');
-    const id = r.id ?? `${at.page}_${n}`;
+    // Named by its first words, as a choice is by its label (Light in the hole, Captain! is light_in_the_hole_captain).
+    const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' '), at);
     at.origins[id] = { file: at.file, line: option.line };
     ScenePages.emit(at, option.line, `Event ${id} at ${head.at} when ${when} ${JSON.stringify(told.text)}`
       + `${by_ ? ` said by ${by_}` : ''}${r.teaches ? ` teaches ${r.teaches}` : ''} then { ${[...acts.statements, ...this.leads(link, at, 'party')].join(' ')} }`);

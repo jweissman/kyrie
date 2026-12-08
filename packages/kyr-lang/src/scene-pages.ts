@@ -141,6 +141,8 @@ export class ScenePages {
         ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [], '}'].join('\n'));
     }
   }
+  // The manners of a line only heard: from beyond a wall, a grate, a floor, out of sight.
+  static readonly heard = /\b(through|overhead|above|below|beneath|far off|outside|beyond|off|unseen|in the dark)\b/i;
   // A page's prose before its choices: told where it holds, a run at a time (a guarded line is a run of its own).
   static observes(page: ScenePage, head: Head, at: PageWhere): void {
     const runs: Beat[][] = [];
@@ -151,7 +153,10 @@ export class ScenePages {
     }
     if (runs.length && !head.at) { throw new Error(`${at.file}:${page.line}: ${page.id} tells what is there, but is at no place`); }
     for (const [i, run] of runs.entries()) {
-      const first = run[0]!, h = SceneHeads.guards('guards' in first ? first.guards : [], head, at.file, first.line);
+      const first = run[0]!, said = SceneHeads.guards('guards' in first ? first.guards : [], head, at.file, first.line);
+      // A line said where it is only heard (`MORROW (through the grate).`) is a sound (OR-8097: speech as lines).
+      const h = !said.aspect && first.kind === 'speech' && first.parentheticals.some(p => ScenePages.heard.test(p))
+        ? { ...said, aspect: 'sound' } : said;
       const told = SceneTold.told(run, { ...at, who: 'party' }), when = this.conditions(h, at, 'party');
       // [id <name>] keeps an observation's stable id (a raise, OR-7875); else the page's, numbered among several.
       const id = h.id ?? `${at.page}${runs.length > 1 ? `_${i + 1}` : ''}`;

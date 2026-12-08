@@ -2,12 +2,15 @@
 id: oubliette
 title: The mill at the ford
 description: A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sell-sword, rode all night after forty years of toll-silver, took the mill at midnight and threw you down there with the miller's daughter. At noon he hangs the miller from his own wheel.
-cast: captain (Captain Morrow), wenna (Wenna Hale)
+cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Kell), riders (Morrow's riders)
 carries: 3 matches
 ---
 ## Glossary
 the pit is dark: unlit(pit)
 the pit is lit: not unlit(pit)
+no match is struck yet: matches(you) >= 3
+two matches are left: matches(you) == 2
+one match is left: matches(you) == 1
 no matches are left: matches(you) == 0
 you have a match left: matches(you) >= 1
 your back is to the draught: sheltered(you)
@@ -43,18 +46,41 @@ SCENE IN THE PIT at pit
     (you have the straw rope) -> back
 ---
 SCENE THE PIT, DARK at pit when the pit is dark
+[when no match is struck yet] *Boots on the boards overhead.*
+[when no match is struck yet] MORROW (through the grate). Forty years of ford-pennies, Hale! You hid them from the lord, and now you hide them from me?
+[when no match is struck yet] ALED (far off, hoarse). There's no lord, and there's no silver. Hang me and dig.
+[when no match is struck yet] MORROW (through the grate). Oh, I'll hang you. Noon, miller, from your own wheel. Unless your girl remembers where you hid it.
+[when no match is struck yet and your reason is the loft] KELL (through the grate). And the one from the loft? That one broke my nose, Captain.
+[when no match is struck yet and your reason is the loft] MORROW (through the grate). Let that one rot down there with her.
+[when no match is struck yet and your reason is the brothers' letter] KELL (through the grate). And the clerk, Captain? Swears the seal's a priest's.
+[when no match is struck yet and your reason is the brothers' letter] MORROW (through the grate). A clerk can count a toll-roll. Let it sweat till noon.
+[when no match is struck yet and your reason is the dead man's map] KELL (through the grate). This one had a map, Captain. A cross on it.
+[when no match is struck yet and your reason is the dead man's map] MORROW (through the grate). Every fool at a ford has a map. Throw it on the heap, and the fool in the hole.
+[when no match is struck yet and your reason is your sister] ALED (through the grate, hoarse). Leave that one out of it, Morrow! Came asking after a sister, that's all!
+[when no match is struck yet and your reason is your sister] MORROW (through the grate). Then let them ask in the dark till noon.
+[as felt] [when no match is struck yet] *The boots go. Close by in the black, breathing. Three dry matches in your boot.*
+[as felt] [when two matches are left] *Pitch dark. Two matches left.*
+[as felt] [when one match is left] *Pitch dark. One match left.*
 * Turn your back to the draught [when you have a match left and not your back is to the draught; 1 minute; press hold; about: The cold falls straight down from the grate. A body can stand in its way.]
     *You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now.*
     (your back is to the draught) (the draught against 16) -> again
 * Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last; about: A sulphur match, dry in its oilcloth. The draught from the grate wants it out.]
     success: *The straw takes. Across the fire, a young woman holds a rusty nail at your eye.* -> the pit, lit
     failure: *The match flares blue, and the draught snuffs it.* -> again
+* when two matches are left:
+    RIDERS (above). Light in the hole, Captain!
+* when two matches are left: [teaches the threat]
+    MORROW (above). Let them burn their fingers, Kell. Come noon it won't matter.
+* when one match is left:
+    WENNA (in the dark). Careful. That's two.
 * when no matches are left:
     WENNA. Stop. You'll wake the whole barn.
     *Steel rings on flint. A flame in the straw, and a young woman behind it, a rusty nail at your eye.*
     WENNA. I wanted to see your face. -> the pit, lit
 ---
 SCENE THE PIT, LIT at pit when the pit is lit
+*A bottle-shaped pit of wet stone and old straw. The grate is shut far above.*
+[when you have the straw rope and not the grate is forced] *The straw rope reaches the grate. A bar of it is rusted through.*
 * when you can see and not Morrow has heard you: [teaches the threat]
     MORROW. Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (Morrow has heard you)
 * Show Wenna the knuckles you broke Kell's nose with [when Wenna can be won and your reason is the loft; 1 minute]
