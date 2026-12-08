@@ -174,6 +174,21 @@ describe('a script\'s names, read with the Kyr beside it', () => {
   it('finds one by their id before a thing by a part of its name: (huw to limbo) is Huw, not his barrel', () => {
     expect(low()).toContain('Assert at(huw, limbo).');
   });
+  it('reads a guard by an id before a part of a name: [if ned is at shed] is Ned, not Ned\'s brake (OR-8084)', () => {
+    const page = '---\nid: c\ntitle: C\n---\nSCENE oath with ned\n> [if ned is at shed] Tell Ned the company is sworn\n'
+      + 'NED. Good.\n';
+    const kyr = ['Module c "C" {\n  Person ned "Ned Wray" at shed { Role "a carter". }\n'
+      + '  Thing brake "Ned Wray\'s brake" at shed { State on "On.". }\n}'];
+    expect(SceneLowering.texts([{ file: 'c.scene', text: page }], SceneTexts.phrases('.'), undefined, kyr)[0]!.kyr)
+      .toContain('at(ned, shed)');
+  });
+  it('moves one by their id, not the thing named after them: (jennet to hobday_room) (OR-8085)', () => {
+    const page = '---\nid: w\ntitle: W\n---\nEVENT home when true\n(jennet to hobday_room)\n';
+    const kyr = ['Module w "W" {\n  Person jennet "Jennet Hobday" at yard { Role "a widow". }\n'
+      + '  Thing hobday_shut "Jennet Hobday\'s shutters" at hobday_room { State shut "Shut.". }\n}'];
+    expect(SceneLowering.texts([{ file: 'w.scene', text: page }], SceneTexts.phrases('.'), undefined, kyr)[0]!.kyr)
+      .toContain('Assert at(jennet, hobday_room).');
+  });
   it('finds one kept as Kyr, by the name the Kyr gives them', () => {
     expect(low()).toContain('Topic ask_1 with kestrel');
     expect(low()).toContain("'Forty years,' says Kestrel.");

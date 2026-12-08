@@ -18,6 +18,9 @@ import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 // spec that names the adventure's files, by path or as a text import, as before; verify and the adventure's specs run
 // none of those (test/corpus-aftercare cut wrongboat's Kyr by its text): find them with
 //   grep -rlE "adventures/<id>/" test --include=*.ts
+// Before and after are measured on one base: main moves (the-patient-star read 692 on an older main, 693 on the one
+// raised on), so a before taken on another main reads as a raise's drift. Where they differ, diff the raised module
+// against main's declaration by declaration, then the reach's walk step by step, before anything else.
 interface Counted { pages: number; raised: number; fenced: number; fenceLines: number; kyr: number; spoken: number;
   passages: number; lines: Record<string, number> }
 export class SceneRaise {
@@ -134,8 +137,9 @@ export class SceneRaise {
   // and acts, people), the first of them taken first by a player who takes the first (OR-8052).
   // A person or thing, and what is set of it before play (Initially): what the person's declaration gives (their purse)
   // would else be given after the Kyr set it (the-house-that-grows: Dace's thousand marks).
-  static readonly orders: Record<string, string> = { Rule: 'rule', Topic: 'offer', Action: 'offer', Person: 'entity',
-    Thing: 'entity', Initially: 'entity', Observe: 'seen', Ending: 'ending', Chapter: 'ending' };
+  // A rule and an event are weighed in one pass (let-one-remember: Ida's hum, an Event, after a raised rule).
+  static readonly orders: Record<string, string> = { Rule: 'rule', Event: 'rule', Topic: 'offer', Action: 'offer',
+    Person: 'entity', Thing: 'entity', Initially: 'entity', Observe: 'seen', Ending: 'ending', Chapter: 'ending' };
   // The pages a file raises, each kind in the order it was written: its kept Kyr is read before its script, so a
   // declaration raised ahead of one of its kind kept as Kyr would come after it; it is kept as Kyr too.
   static ordered(pages: readonly (RaisedPage | undefined)[], own: readonly { keyword: string }[]):

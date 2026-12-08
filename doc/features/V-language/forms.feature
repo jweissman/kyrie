@@ -49,6 +49,16 @@ Feature: Authoring forms and their lint
     In: an opening in scene form
     Test: is read as one module of its Kyr and its script lowered
 
+  Scenario: A script names one by their id before a thing named after them (OR-8084, OR-8085)
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: a script's names, read with the Kyr beside it
+    Test: reads a guard by an id before a part of a name: [if ned is at shed] is Ned, not Ned's brake (OR-8084)
+
+  Scenario: A raised question put once is offered again as its Kyr was
+    Spec: test/small/scene-raise-shapes.test.ts
+    In: a raised question put once
+    Test: is offered again, as the Kyr it was raised from was: its guard said of whoever asks, as its lesson is
+
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own
