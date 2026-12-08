@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StockOpenings } from '../../src/world/stock-openings';
+import { SceneLint } from '../../src/cli/scene-lint';
 
 // An opening written as a scene script and the Kyr kept beside it (OR-7825: the adit, Under the fall): read as one
 // module, the Kyr's head over both bodies, the script lowered, the template's slots ({town}) left for the world to
@@ -15,5 +16,8 @@ describe('an opening in scene form', () => {
     expect(o.source).toMatch(/Person dai "Dai Probert" at gallery \{/);
     expect(o.source).toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
     expect(o.source).toContain('{town}');
+  });
+  it('is linted as the world fills it: its company, rooms and binds given, its gear\'s slots and reason filled', () => {
+    expect(SceneLint.compiled(['data/openings/oubliette/opening.scene']).filter(f => f.level === 'error')).toEqual([]);
   });
 });

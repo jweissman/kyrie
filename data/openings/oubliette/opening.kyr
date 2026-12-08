@@ -1,5 +1,4 @@
 Module oubliette "The mill at the ford" {
-  Description "A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sell-sword, rode all night after forty years of toll-silver, took the mill at midnight and threw you down there with the miller's daughter. At noon he hangs the miller from his own wheel.".
   Entity party: group "You".
   // The contested opening (doc/design/direction-2026-12-06-contested.md; its teleplay, doc/design/teleplays/
   // oubliette.md): a light made first; the captain's threat heard through the grate; Wenna won over, against her will;
@@ -33,7 +32,6 @@ Module oubliette "The mill at the ford" {
   Measure hangsAt(group). Initially Set hangsAt(miller) to 12.
   Query noon() means day(clock) > 1 or hour(clock) >= hangsAt(miller).
   Query inMill(a: group) means at(a, pit) or at(a, cellar) or at(a, yard).
-
   // ── The light: pitch dark, a grey square far above, a straw fire, and daylight in the yard ─────────────────────────
   // Three dry matches against a draught (the owner, 6 December: "you have three dry matches. You have a contested
   // roll to turn on your lantern … something actively pushes back against you; you have to keep pressing"): each strike
@@ -144,7 +142,6 @@ Module oubliette "The mill at the ford" {
   Relation lightSeen(group).
   Event morrow_speaks at pit when not benighted(party) and not lightSeen(party) "'Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon.'" said by captain teaches threat then {
     Assert lightSeen(party). }
-
   // ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
   Action feel_straw(actor: group) "Feel through the straw" {
     Description "Old straw, a foot deep. Toll-dodgers slept on it.".
@@ -155,7 +152,6 @@ Module oubliette "The mill at the ford" {
   }
   Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when ropeFound(party) or travelsWith(wenna, party) "The walls are wet and sheer. Nothing up there to hold.".
   Observe pit_way at pit when ropeFound(party) and not benighted(party) "The straw rope reaches the grate. A bar of it is rusted through.".
-
   // ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
   Person wenna "Wenna Hale" at pit {
     Role "the miller's daughter, thrown down for spitting at the captain". Ancestry human. Calling warrior. Pronouns she. Peaceable. Manner grim.
@@ -198,8 +194,6 @@ Module oubliette "The mill at the ford" {
     Result "You show her the bruise Morrow's men gave you. 'Nobody spies with a head like that.'".
     Otherwise "'Pretty words. Morrow talks pretty too.' The nail stays up.".
   }
-
-
   // ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
   Observe cellar_seen at cellar when true "Black water runs under the floor. Grey daylight falls through the wheel-slot. A bell-rope runs up through the vault.".
   // Come up out of the race as soon as the company stands in the cellar with Wenna (the owner, 6 December: a talk, a
@@ -214,14 +208,12 @@ Module oubliette "The mill at the ford" {
   Initially Set encounterXp(rats) to 20.
   Event rats_done at cellar when clear(party) and at(party, cellar) and travelsWith(wenna, party) "'Good. Now that bell-rope, before one of them up there leans on it.'" said by wenna.
   Query clear(a: group) means not able(rats) or routed(rats) or yielded(a, rats).
-
   // ── Knot one: the alarm-bell rope. Cut, the riders asleep in the barn are never woken ────────────────────────────
   Thing bellrope "the alarm-bell rope" at cellar {
     State taut "The ford-keepers' bell-rope, rung when a toll-dodger ran. It runs up to the bell over the yard gate. One pull wakes the barn.".
     State cut "The bell-rope hangs cut, a yard above the floor.".
     Change cut "Cut the bell-rope" from taut to cut when clear(party) "The rats are between you and the rope.".
   }
-
   // ── Knot two: the miller, roped to his wheel-shaft in the cellar. Freed, he stands with you in the yard ──────────────────────────
   Person miller "Aled Hale" at cellar {
     Role "the miller at the ford, roped to his own wheel-shaft". Ancestry human. Calling warrior. Pronouns he. Peaceable. Manner stoic.
@@ -240,7 +232,6 @@ Module oubliette "The mill at the ford" {
     On success { Assert freed(actor). Assert travelsWith(miller, actor). }
     Result "The ropes fall. Aled takes his threshing-flail off its hook. 'Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they're all on us. Then I'll stand with you.'".
   }
-
   // Aled, cut loose, says where the silver lies; and, to one who came asking after a sister, where she went. Said in the
   // cellar as he joins, never a talk held open.
   Event aled_charter at cellar when freed(party) and travelsWith(miller, party) and not knows(party, charter) "'Forty years of the lord's share under that floor. The charter gave the mill the toll, and no lord has come for his share since.'" said by miller teaches charter.
@@ -289,14 +280,11 @@ Module oubliette "The mill at the ford" {
   Observe wenna_bitter near wenna of wenna when grudge(wenna, party) "Wenna Hale sits under the wheel and will not look at you.".
   Event bell_cut at cellar when state(bellrope, cut) and travelsWith(miller, party) "'Now they can sleep till Michaelmas.'" said by miller.
   Event gear_seen at cellar when gearBack(party) and travelsWith(wenna, party) and at(party, cellar) "'A real blade. Maybe you're some use after all.'" said by wenna.
-
   // ── The culmination: the captain in the yard, with whoever the knots left him ───────────────────────────────────
   Passage cellar_yard "the stone steps up into the yard" is stair between cellar and yard.
   // The road out, the module's own, gated by the world (OR-7772): refused from the yard while Morrow holds it.
   Place to "The road below the mill" is room.
   Passage exit "the ford road down into {town}" is road between yard and to taking 20 minutes opening when not holds(captain, yard) or not at(party, yard) "Morrow stands between you and the ford gate.".
-  Observe yard_seen at yard when holds(captain, yard) and not noosed(miller) and not dead(miller) "Full daylight. The wheel stands still over the ford. A noose hangs from its rim.".
-  Observe yard_noose at yard when noosed(miller) "Aled Hale stands on the wheel's rim with the noose round his neck.".
   Person captain "Captain Morrow" at yard {
     Role "a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt". Ancestry human. Calling warrior. Level 2. Carries leather. Pronouns he. Temperament territorial. Lair yard.
     Warns "Captain Morrow turns from the wheel, his axe already out.".
@@ -326,7 +314,6 @@ Module oubliette "The mill at the ford" {
   Initially Set encounterXp(captain) to 60. Initially Set encounterXp(riders) to 30.
   Rule captain_down when not beaten(party) and (routed(captain) or routed(riders) or dead(captain)) {
     Assert beaten(party). Retract holds(captain, yard). Retract at(riders, yard). Retract at(captain, yard). Retract noosed(miller). }
-
   // ── The resolution: the riders gone, the toll-chest opened, the road down to {town} ─────────────────────────────
   Entity freed_mill: fact "The mill at the ford is the Hales' again, and Morrow's riders are gone.".
   Event mill_paid at yard when paid(party) and at(party, yard) and not knows(party, freed_mill) "Hoofbeats on the ford, going away." teaches freed_mill.
@@ -342,7 +329,6 @@ Module oubliette "The mill at the ford" {
   Event miller_parts at yard when (beaten(party) or paid(party)) and travelsWith(miller, party) "Aled cuts the noose down from the wheel and stays by his mill." then {
     Retract travelsWith(miller, party). Assert grateful(miller, party). Assert at(miller, yard). }
   Event wenna_road at yard when (beaten(party) or paid(party)) and travelsWith(wenna, party) "'Down to {town}, then. I'm coming. Who else will watch that face?'" said by wenna.
-  Observe yard_after at yard when not holds(captain, yard) "The wheel turns again over the ford.".
   // ── The drama as the aim (ContestedOpening): followed without being taken up, each leading the next by gold; won,
   // the opening lets go, and the origin's errand is the company's again ──────────────────────────────────────────
   // Who joins comes along: their standing place let go by a rule, so that the act that wins them is not a way gone.
@@ -375,9 +361,5 @@ Module oubliette "The mill at the ford" {
   // A lost bout in the yard (yielded): Morrow's men pitch the company out over the ford, where the origin begins. The
   // world keeps the cost as it keeps a slip's: gone from the mill at noon, Aled hangs.
   Relation thrown(group).
-  Rule thrown_out when (yielded(party, captain) or yielded(party, riders)) and holds(captain, yard) and at(party, yard)
-    and not thrown(party) says "Morrow's men drag you to the gate and pitch you into the ford. 'Come back, and you hang beside him.'" {
-    Retract at(party, yard). Assert at(party, to). Assert thrown(party). }
-  Rule released when (beaten(party) or paid(party) or slipped(party) or thrown(party)) and contested(?p) { Retract contested(?p). }
   Goal false.
 }
