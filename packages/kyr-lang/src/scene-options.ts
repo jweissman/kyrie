@@ -147,12 +147,12 @@ export class SceneOptions {
     // A counter spent either way: a row for each count left, the last its own press.
     const { measure, count } = r.spent;
     for (let k = count; k >= 1; k--) {
-      this.act(option, beats, { ...by, label: `${option.label} · ${SceneCounters.words[k] ?? k} left`,
+      this.act(option, beats, { ...by, label: `${option.label}, ${SceneCounters.words[k] ?? k} left`,
         r: { ...r, when: [...r.when, `${measure}(actor) == ${k}`], ...k === 1 && r.last ? { press: r.last } : {} },
         spends: `Decrease ${measure}(actor) by 1.` });
     }
   }
-  // A Kyr name the module has not used: the label's words (Strike a match · two left is strike_a_match_two_left).
+  // A Kyr name the module has not used: the label's words (Strike a match, two left is strike_a_match_two_left).
   private static named(label: string, at: PageWhere): string {
     const base = SceneNames.ident(label.replace(/·/g, ' ')) || at.page;
     let id = base;
