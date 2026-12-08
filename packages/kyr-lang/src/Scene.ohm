@@ -94,7 +94,9 @@ Scene {
   transitionWord = "LATER." | "CUT TO:" | "OTHERWISE:" | "MONTAGE" | "INTERCUT" | "CLOSE ON" | "WIDE ON" | "PAN TO"
     | "GREETS:" | "AGAIN:" | "FAREWELL:" | "ARRIVES:" | "COMES:" | "JOINS:" | "LEAVES:" | "WARNS:" | "PLEADS:"
   // Who speaks (NAME. or NAME:), how (a parenthetical, O.S., V.O.), and what is said, then any acts.
-  speech = sp* speaker parenthetical* speechRest
+  // A line may be said only where its guard holds (`[when your reason is the loft] KELL. …`).
+  speech = speechStart speaker parenthetical* speechRest
+  speechStart = sp* guard*
   speechRest = sp* ("." | ":") sp* said
   said = words tail lineEnd
   speaker = upper (upper | "'" | "-" | " " ~(sp* ("." | ":" | "(")))*

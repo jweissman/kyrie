@@ -16,11 +16,13 @@ describe("the mill's reason for coming", () => {
     expect(source).toContain('Initially Assert knows(party, why_{reason}).');
     for (const r of ['default', 'order', 'map', 'lost']) {
       expect(source).toMatch(new RegExp(`Entity why_${r}: fact "`));
-      expect(source).toMatch(new RegExp(`Observe dark_${r} at pit as sound when [^"]*knows\\(party, why_${r}\\)`));
+
       // Said in the script's words: its glossary's reason, and the deed that reads it.
       const reason = new RegExp(`^(your reason is [^:]+): knows\\(you, why_${r}\\)$`, 'm').exec(script)?.[1];
       expect(reason).toBeDefined();
       expect(script).toContain(`[when Wenna can be won and ${reason};`);
+      // Said in the dark through the grate, as lines heard (OR-8097: speech as lines).
+      expect(script).toMatch(new RegExp(`^\\[when no match is struck yet and ${reason}\\] [A-Z]+ \\(through the grate`, 'm'));
     }
   });
   it("gates the ford road on Morrow holding the yard, in the module's own words", () => {
