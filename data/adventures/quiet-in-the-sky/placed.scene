@@ -1,9 +1,0 @@
----
-id: larum
-title: The Quiet in the Sky
----
-EVENT word_old when outcomeDecided(field_country) and morningAfter() and not stale(word)
-(Assert stale(word).)
----
-EVENT word_loud_old when skyLoud() and morningAfter() and not stale(word_loud)
-(Assert stale(word_loud).)

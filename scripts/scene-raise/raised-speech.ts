@@ -48,7 +48,10 @@ export class RaisedSpeech {
     const m = /^(says ([^.,]+?)|(he|she|they|it|you) says?|([A-Z][\w' ]*?) says)(?:, ([^.]+?))?(?:\.\s*(.*)|(,))$/
       .exec(part.text);
     if (!m) { return undefined; }
-    const name = m[2] ?? m[4], known = name && names.speaker(name.toUpperCase());
+    const name = m[2] ?? m[4];
+    // `says {steward}`: a name the world fills in as it tells, not one a cue can write (it would be told as {STEWARD}).
+    if (name && /[{}]/.test(name)) { return undefined; }
+    const known = name && names.speaker(name.toUpperCase());
     // `says the man on the bollard`: whoever is in view, described; `Then he says` is narration, not a tag.
     if (name && !known && !m[2]) { return undefined; }
     return { said: m[1]!, described: !!name && !known, name: known ? name : undefined, pronoun: m[3], how: m[5],

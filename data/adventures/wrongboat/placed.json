@@ -2,21 +2,15 @@
   "version": 1,
   "source": [
     "places.kyr",
-    "scenes.scene",
+    "scenes.kyr",
     "clock.kyr",
-    "clock.scene",
     "hunt.kyr",
     "folk.kyr",
-    "folk.scene",
     "box.kyr",
-    "box.scene",
     "sides.kyr",
-    "sides.scene",
     "wake.kyr",
     "count.kyr",
-    "count.scene",
-    "placed.kyr",
-    "placed.scene"
+    "placed.kyr"
   ],
   "rules": [
     "world"
