@@ -52,17 +52,20 @@ export class QuantitySaving {
     }
     const most = Math.max(...a.slice(0, k + 1).map(r => EconomyLoop.total(r.earned)));
     if (most >= price) { return { held: false, why: `a trip before her brought home ${most}` }; }
-    if (this.after(hired, k, 'attacks') <= this.after(alone, k, 'attacks')) {
+    if (this.after(hired, k, t => t.fights ?? 0) <= this.after(alone, k, t => t.fights ?? 0)) {
       return { held: false, why: 'no more fights with her' };
     }
-    if (this.after(hired, k, 'avoided') > this.after(alone, k, 'avoided')) {
+    if (this.after(hired, k, t => t.approach.avoided) > this.after(alone, k, t => t.approach.avoided)) {
       return { held: false, why: 'more gone round with her' };
     }
     return { held: true, why: `taken on at return ${k + 2}` };
   }
-  // The fights begun, or the bands gone round, over every trip from her hire on (the trip after return k).
-  private static after(l: Played, k: number, what: 'attacks' | 'avoided'): number {
-    return l.trips.slice(k + 1).reduce((n, t) => n + t.approach[what], 0);
+  // The fights, or the bands gone round, over every trip from her hire on (the trip after return k). A fight is every
+  // one begun (QuantityDays: initiative rolled), not only those the policy began by an attack: read so, tazegoze's trip
+  // with her into halls emptied the trip before, then a third level whose bands came at her company, had read as no
+  // more fights (4 attacks against 4 alone, 7 fights against 5).
+  private static after(l: Played, k: number, f: (t: Trip) => number): number {
+    return l.trips.slice(k + 1).reduce((n, t) => n + f(t), 0);
   }
   // The lives in which she is saved for, bought, and changes the expedition after (%).
   static saved(lives?: Saved[]): Reading {
