@@ -531,3 +531,8 @@ Feature: Openings
       9 December
     Status: open (9 Dec)
     When: M22-beta, Game
+
+  Scenario: paints nothing but the first scene, the oubliette in the dark, and tells no opening the life is not in
+    Spec: test/first-scene-plates.test.ts
+    In: the way from Set out now to the first scene
+    Test: paints nothing but the first scene, the oubliette in the dark, and tells no opening the life is not in
