@@ -33,5 +33,11 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
       not tuned; a ratchet counts the caches not yet registered (327 made at module load). The three largest dead
       memos were deleted first (r3-1213: 131 MB, the heap after a walk's start 192.9 to 156.2 MB) | the lead's spike
       (cache-spike.md), the r3 brief, 7 December
-    Status: open (7 Dec)
+    Status: open (14 Dec): the registry is on main (kyr-lang's Caches and Cache: layer, scope, weight, one budget the
+      host sets, 24 MB for the player and 6 MB for a spec worker; packages/kyr-lang/test/caches.test.ts), ParseCache's
+      and ModuleBundle's parses, rules joined and situations drawn moved onto it (none saves no time: deleted none);
+      the memos outside it counted by layer and held from rising (scripts/memo-census.ts, test/small/memo-census:
+      235); weighed after the gate's walk by scripts/performance/memo-weights.ts (cache-spike.md, the first slice).
+      Left (remainder: to file): the weak caches keyed by a world onto the registry with a world's scope, weighed;
+      CompiledModules onto it; the census brought down, each memo earning its place
     When: M22-beta, Instruments
