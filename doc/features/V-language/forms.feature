@@ -987,3 +987,15 @@ Feature: Authoring forms and their lint
       coordinates | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Instruments
+
+  @OR-8055 @P2 @direction
+  Scenario: Generated families authored in scene syntax, lowered once and filled as values
+    Wanted: The Kyr templates a region is generated from (the home: data/generation/town/room.kyrt; the return:
+      town/notice.kyrt; the reference dungeon: data/generation/deep/*.kyrt; the town's four: town/*.kyrt) authored
+      story-first in scene syntax, lowered once with their holes, and filled per region as declared values handed to
+      the bundle, never as .scene text parsed again (OR-7970's gate); the same binder and conformer as authored source.
+      The raise builder found these families cannot be converted today (no scene template form); a .scene written per
+      region was refused by the lead as more text across the boundary | the raise builder (raise-1214), the lead's
+      call, 8 December (asks/2026-12-08-critical-path-review.md, Gate 6)
+    Status: open (8 Dec)
+    When: M22-beta, Instruments
