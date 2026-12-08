@@ -166,6 +166,9 @@ export interface ItemRow {
   stow: 'worn' | 'supplies' | 'carried'; packed?: string;
   // Using it brings light; and what it burns, where it is a lamp (the catalog's fuel).
   light?: boolean; fuel?: string;
+  // The light it gives by being about its bearer, said by whose it is (a card that burns in the dark: Charm.gives,
+  // "Edith's Bonfire"; OR-7987), where it is wanted.
+  shines?: string;
   // Using it heals, or lifts something (a salve, an antidote): it is offered to one who is hurt (see Tending).
   mends?: boolean;
   // What it is kept for, when its use is not offered now (see ItemUses).

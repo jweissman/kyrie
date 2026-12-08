@@ -85,6 +85,8 @@ describe('Character › The black cards', () => {
     const more = 'Person watch "the watchman" at yard { Role "a watchman". Peaceable. } Initially Assert unseen(party, watch). '
       + 'Initially Assert sleeps(party).';
     const t = await holding(['bonfire'], more), none = await holding([], more);
+    // Its light is the card's from the first, before anyone acts (OR-7987).
+    expect(holds(t, 'capable', 'party', 'light')).toBe(true);
     await t.play('Wait an hour');
     expect(holds(t, 'unseen', 'party', 't__watch')).toBe(false);
     expect(holds(t, 'capable', 'party', 'light')).toBe(true);

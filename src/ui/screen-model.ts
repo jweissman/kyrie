@@ -245,7 +245,7 @@ export class ScreenModel {
   private static light(view: PlayerSnapshot, items: ItemRow[], unlit: boolean): { light?: string } {
     const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => `${m.name}'s ${this.burning[c]}`
       + `${c !== 'lit' && !unlit ? ', put out' : ''}${m.lasting?.[c] ? `${c !== 'lit' && !unlit ? ' with' : ','} `
-        + `${FictionalTime.spoken(m.lasting[c])} left` : ''}`));
+        + `${FictionalTime.spoken(m.lasting[c])} left` : ''}`)).concat(unlit ? items.flatMap(i => i.shines ?? []) : []);
     if (!lit.length && !unlit) { return {}; }
     const spare = ([[this.count(items, 'torch'), 'torch', 'torches'], [this.count(items, 'candle'), 'candle', 'candles'],
       [this.count(items, 'lamp_oil'), 'flask of oil', 'flasks of oil']] as [number, string, string][])
@@ -450,6 +450,7 @@ export class ScreenModel {
         description: d.description, ...plate ? { plate } : {},
         owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, this.lights(d.use)),
         ...(this.lights(d.use) ? { light: true } : {}), ...d.fuel ? { fuel: d.fuel } : {}, ...mends ? { mends } : {},
+        ...d.charm?.gives?.includes('light') ? { shines: `${c.name}'s ${d.name.replace(/^the /i, '')}` } : {},
         acts, ...kept ? { kept } : {}, ...points ? { points } : {} };
     }));
   }

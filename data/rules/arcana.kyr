@@ -201,11 +201,9 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule bonfire_seen when company(?c) and holding(?c, bonfire) and unseen(?c, ?o) and not secondHeld(?c, bonfire) {
     Retract unseen(?c, ?o).
   }
-  Relation bonfireLit(group).
-  Rule bonfire_light when company(?c) and holding(?c, bonfire) and not bonfireLit(?c) {
-    Assert granted(?c, light). Assert bonfireLit(?c).
-  }
-  Rule bonfire_dark when bonfireLit(?c) and not holding(?c, bonfire) { Retract granted(?c, light). Retract bonfireLit(?c). }
+  // Its gift, the light, is the card's own (data/catalog/items/arcana.json's charm gives): whoever has it about them
+  // brings light, carried or worn, as one holding a lit candle does, from the first frame of a life on (OR-7987: a rule
+  // that granted it fired only after the first act, and a life made with the card began its opening benighted).
   // ---- Aphrodite: jealousy (no one joins the company while a companion travels in it), and every eye on her bearer
   // (no one the company would go unseen by fails to see it); her gift, that whoever has met the company forgives it
   // once it is out of their sight.
