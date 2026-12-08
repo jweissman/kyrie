@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import { readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { Glob } from 'bun';
 import { SceneNames } from 'kyr-lang';
 import { KyrDeclarations as K } from './scene-raise/kyr-declarations';
 import { RaisedIds } from './scene-raise/raised-ids';
@@ -36,7 +37,7 @@ export class SceneRaise {
       return { script: this.script(t, names, c), c };
     });
     const chosen = sources.map((s, i) => ({ s, i })).filter(({ i }) => raised[i]!.c.pages > 0);
-    this.cast(chosen.map(({ i }) => raised[i]!.script), names);
+    this.cast(chosen.map(({ i }) => raised[i]!.script), names, texts.join('\n'));
     for (const { i } of chosen) { SceneRaise.add(counted, raised[i]!.c); }
     console.log(JSON.stringify({ sources: chosen.map(x => x.s), keptKyr: sources.filter((_, i) => !raised[i]!.c.pages),
       kyrLines: chosen.reduce((n, { i }) => n + texts[i]!.trimEnd().split('\n').length, 0),
@@ -53,13 +54,15 @@ export class SceneRaise {
   }
   // One a script's page is with whose Person stays Kyr (its words hold what a page cannot say) is named in the
   // script's front matter (`cast: chalk_boy (the chalk boy)`): the script names only who its pages declare.
-  private static cast(scripts: { scene: string }[], names: SceneNames): void {
+  private static cast(scripts: { scene: string }[], names: SceneNames, kyr: string): void {
     const paged = new Set(scripts.flatMap(x => [...x.scene.matchAll(/^PERSON (\w+):/gm)].map(m => m[1]!)));
     for (const x of scripts) {
       const kept = [...new Set([...x.scene.matchAll(/^(?:SCENE|SITUATION) \S+ with (\w+)/gm)].map(m => m[1]!))]
         .filter(id => !paged.has(id)).flatMap(id => {
-          const n = names.cast.find(c => c.id === id);
-          return n ? [/[(),]/.test(n.name) ? id : `${id} (${n.name})`] : [];
+          // A person, or a group the Kyr declares as an entity (tallow's `Entity elland: group "Tib Elland"`).
+          const n = names.cast.find(c => c.id === id)?.name
+            ?? new RegExp(String.raw`\bEntity ${id}: group "([^"]*)"`).exec(kyr)?.[1];
+          return n ? [/[(),]/.test(n) ? id : `${id} (${n})`] : [];
         });
       if (kept.length) { x.scene = x.scene.replace(/^---\n/, `---\ncast: ${kept.join(', ')}\n`); }
     }
@@ -90,6 +93,21 @@ export class SceneRaise {
       const m = JSON.parse(readFileSync(f, 'utf8')) as { source: string[] | string };
       m.source = SceneRaise.listed(f).flatMap(s => !sources.includes(s) ? [s]
         : [...kept.has(s) ? [s] : [], s.replace(/\.kyr$/, '.scene')]);
+      writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
+    }
+    this.fixtures(dir, sources, kept);
+  }
+  // A test's own module that names the adventure's Kyr by path (test/fixtures/thrume-tomb: ../../../data/adventures/
+  // thrume/shoulder.kyr) names what replaced it, as the adventure's manifests do.
+  private static fixtures(dir: string, sources: string[], kept: ReadonlySet<string>): void {
+    const own = new Map(sources.map(s => [resolve(dir, s), s]));
+    for (const f of [...new Glob('test/fixtures/**/*.json').scanSync('.')]) {
+      const m = JSON.parse(readFileSync(f, 'utf8')) as { source?: unknown };
+      if (!Array.isArray(m.source) || !m.source.some(x => own.has(resolve(dirname(f), String(x))))) { continue; }
+      m.source = (m.source as string[]).flatMap(x => {
+        const s = own.get(resolve(dirname(f), x));
+        return !s ? [x] : [...kept.has(s) ? [x] : [], x.replace(/\.kyr$/, '.scene')];
+      });
       writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
     }
   }
