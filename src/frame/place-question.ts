@@ -48,6 +48,10 @@ interface Kind { id: string; label: string }
 interface Worth { marked: Record<string, Leaf[]>; aimed: Set<string>; unseen: Set<string>; ranked: Map<string, number> }
 // A heading on the page after the four: its words, and the row it stands before.
 export interface Group { label: string; at: number }
+// A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
+export interface Heading { label: string; before: string }
+// The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
+export interface Turns { at: number; of: number; next?: string; back?: string; headings?: Heading[] }
 export class PlaceQuestion {
   static readonly more = 'place:more';
   static readonly back = 'place:back';
@@ -312,10 +316,21 @@ export class PlaceQuestion {
   }
   // The page, and the commands of see more and Back, as a client given commands takes them (the runner's page), none
   // where neither is offered.
-  static turns(place: PlaceAsked): { at: number; of: number; next?: string; back?: string } | undefined {
-    const next = this.next(place), back = this.previous(place);
+  static turns(place: PlaceAsked): Turns | undefined {
+    const next = this.next(place), back = this.previous(place), headings = this.headings(place);
     return next || back ? { at: place.page.at, of: place.page.of, ...next ? { next: next.command } : {},
-      ...back ? { back: back.command } : {} } : undefined;
+      ...back ? { back: back.command } : {}, ...headings.length ? { headings } : {} } : undefined;
+  }
+  // The page's headings (PlaceAsked.groups) as a client that lists rows by what they do draws them (OR-8080: the
+  // terminal and the runner, as the page and the Spectrum): each before the first row under it that does something by
+  // a command (PlaceQuestion.paged), by that command; none over a kind with no such row (Yourself's page alone).
+  static headings(place: PlaceAsked): Heading[] {
+    const paged = new Set(this.paged(place).map(r => r.command));
+    return (place.groups ?? []).flatMap((g, i, all) => {
+      const end = all[i + 1]?.at ?? place.rows.length;
+      const row = place.rows.slice(g.at, end).find(r => !!r.command && paged.has(r.command));
+      return row ? [{ label: g.label, before: row.command! }] : [];
+    });
   }
   private static control(place: PlaceAsked, id: string) {
     const r = place.controls.find(x => x.id === id);
