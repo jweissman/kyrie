@@ -150,8 +150,25 @@ Module oubliette "The mill at the ford" {
     On success { Assert ropeFound(actor). }
     Result "Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.".
   }
-  Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when ropeFound(party) or travelsWith(wenna, party) "The walls are wet and sheer. Nothing up there to hold.".
-  Observe pit_way at pit when ropeFound(party) and not benighted(party) "The straw rope reaches the grate. A bar of it is rusted through.".
+  // The grate is forced, never walked through (the owner, 9 December, OR-8092: "you can just walk out of the oubliette
+  // without breaking door or any skill check"): reached by the rope or Wenna's shoulders, its rusted bar wrenched out by
+  // a roll of brawn, easier with Wenna's nail to lever it (a tool given). A failure is heard: the bar rings, and the
+  // time it takes runs on toward noon.
+  Relation grateForced(group).
+  Entity dc_grate: difficulty "against the rusted bar". Initially Set toBeat(dc_grate) to 15.
+  Action force_grate(actor: group) "Wrench out the rusted bar of the grate" {
+    Description "One bar of the grate is rusted through. A pull that fails rings over the yard, and the time runs on toward noon.".
+    Requires able(actor) and at(actor, pit) and not benighted(actor) and (ropeFound(actor) or travelsWith(wenna, actor))
+      and not grateForced(actor).
+    Time 10 minutes.
+    Resolve check(actor, brawn, dc_grate).
+    On success { Assert grateForced(actor). }
+    Result "The bar comes out of the stone with a scream of rust. The grate swings up on one hinge.".
+    Otherwise "The bar groans and holds. Overhead, boots stop, and walk on.".
+  }
+  Rule nail_lever when travelsWith(wenna, party) and toBeat(dc_grate) > 10 { Set toBeat(dc_grate) to 10. }
+  Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when grateForced(party) "The grate is shut far above. One bar of it is rusted through.".
+  Observe pit_way at pit when ropeFound(party) and not benighted(party) and not grateForced(party) "The straw rope reaches the grate. A bar of it is rusted through.".
   // ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
   Person wenna "Wenna Hale" at pit {
     Role "the miller's daughter, thrown down for spitting at the captain". Ancestry human. Calling warrior. Pronouns she. Peaceable. Manner grim.
@@ -248,20 +265,28 @@ Module oubliette "The mill at the ford" {
   }
   Action give_silver(actor: group) "Give Morrow the toll-silver" {
     Speaker captain.
+    Description "Forty years of the Hales' tolls, given to the man who would hang Aled for them.".
     Requires able(actor) and at(actor, yard) and at(captain, yard) and dug(actor) and not beaten(actor) and not paid(actor).
     Time 5 minutes.
     On success { Assert paid(actor). Retract holds(captain, yard). Retract at(captain, yard). Retract at(riders, yard). Retract noosed(miller). }
     Result "Morrow weighs the sack and laughs. 'Forty years of pennies. The mill's yours.' His band saddles, and they splash away over the ford.".
   }
   // The third: out through the wheel-slot and down the race to the ford, past Morrow at the wheel overhead, while the
-  // band sleeps. Allowed, at its cost, which the world keeps (Aled hanged at noon, the mill Morrow's, Wenna's grudge).
-  Relation slipped(group).
+  // band sleeps. Earned, never a sure act (the owner, 9 December, OR-8092): a roll of stealth past Morrow, its failure
+  // met (seen, hauled up into the yard, the band roused). Made, at its cost, which the world keeps (Aled hanged at noon,
+  // the mill Morrow's, Wenna's grudge), said before it is taken.
+  Relation slipped(group). Relation seen(group).
+  Entity dc_slip: difficulty "past Morrow at the wheel". Initially Set toBeat(dc_slip) to 13.
   Action slip_out(actor: group) "Slip out through the wheel-slot to the ford" {
-    Description "Grey daylight through the slot, and the race running out under the wheel. Morrow stands up there.".
-    Requires able(actor) and at(actor, cellar) and gearBack(actor) and holds(captain, yard) and not slipped(actor).
+    Description "Morrow stands at the wheel overhead. Seen, his band wakes. Gone, you leave Aled to hang at noon.".
+    Requires able(actor) and at(actor, cellar) and gearBack(actor) and holds(captain, yard) and not slipped(actor)
+      and not seen(actor).
     Time 10 minutes.
+    Resolve check(actor, stealth, dc_slip).
     On success { Assert slipped(actor). Retract at(actor, cellar). Assert at(actor, to). }
+    On failure { Assert seen(actor). Retract at(actor, cellar). Assert at(actor, yard). }
     Result "Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.".
+    Otherwise "A paddle groans under you. Morrow looks down into the race. 'Rats in my wheel!' His men haul you up into the yard.".
   }
   // Noon (hangsAt): with the company in the mill, Aled is dragged to the wheel, and hangs within the hour unless Morrow
   // is beaten or paid; with the company gone from it, he hangs at noon.
@@ -294,7 +319,7 @@ Module oubliette "The mill at the ford" {
   // His band of six, asleep in the barn after the night's ride, until the bell wakes them (Numbers: the prose's six).
   Person riders "Morrow's riders" nowhere {
     Role "Morrow's band of sell-swords, half-dressed, woken by the bell". Ancestry human. Calling warrior. Level 1. Numbers 6. Pronouns they. Temperament territorial. Lair yard.
-    Arrives at yard when at(party, yard) and state(bellrope, taut) and not beaten(party).
+    Arrives at yard when at(party, yard) and (state(bellrope, taut) or seen(party)) and not beaten(party).
     Arrives "The bell over the gate clangs.".
     Warns "Six riders stand at the captain's back, blades out.".
   }
@@ -341,7 +366,8 @@ Module oubliette "The mill at the ford" {
   Rule gear_back when not {held_lying} and not gearBack(party) { Assert gearBack(party). }
   Objective o_dark when unlit(pit) and at(party, pit) and matches(party) <= 3 and toBeat(dc_draught) > 0 "Pitch dark, and three matches. Make a light.".
   Objective o_rope when not unlit(pit) and not ropeFound(party) and not travelsWith(wenna, party) "Noon, and Aled Hale hangs from his own wheel. Find a way up out of the pit.".
-  Objective o_pit when (ropeFound(party) or travelsWith(wenna, party)) and not been(party, cellar) toward cellar "Climb out of the pit, up to the grate.".
+  Objective o_grate when (ropeFound(party) or travelsWith(wenna, party)) and not grateForced(party) and not benighted(party) "The grate is shut far above, and one bar of it is rusted through. Wrench it out.".
+  Objective o_pit when grateForced(party) and not been(party, cellar) toward cellar "Climb out of the pit, through the grate.".
   // Its gear taken back in one act, the heap gathered (take_pile), never a press for each thing in it: the aim reads
   // the gathering, not where each thing lies.
   Objective o_gear when been(party, cellar) and not gearBack(party) and not slipped(party) and not pileGathered(party, cellar)
@@ -357,7 +383,7 @@ Module oubliette "The mill at the ford" {
   // The way out where Morrow is beyond the company: held beside the fight, the gold leads here only where the yard
   // reads grave or deadly (ContestedLead), at its cost.
   Objective o_slip when been(party, yard) and holds(captain, yard) and inMill(party) and gearBack(party) and not slipped(party)
-    and not routed(captain) toward cellar "Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.".
+    and not seen(party) and not routed(captain) toward cellar "Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.".
   // A lost bout in the yard (yielded): Morrow's men pitch the company out over the ford, where the origin begins. The
   // world keeps the cost as it keeps a slip's: gone from the mill at noon, Aled hangs.
   Relation thrown(group).
