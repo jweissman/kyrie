@@ -1,5 +1,5 @@
-import { SymbolTable, VocabularyContext, ActionIdentities, type ActionIdentity, type ActionReference, type Module,
-  type Operator } from 'kyr-lang';
+import { SymbolTable, VocabularyContext, ActionIdentities, Diagnostics, type ActionIdentity, type ActionReference,
+  type Module, type Operator } from 'kyr-lang';
 
 // Every reference a module makes to an act, bound before it is installed (OR-7968): among its installation's own acts
 // (every file's, by the names their declarations gave them, whatever a shadowing renamed them to: ModuleShadow), then
@@ -7,6 +7,11 @@ import { SymbolTable, VocabularyContext, ActionIdentities, type ActionIdentity, 
 // before anything of it is installed. What it binds to is the act's identity, its installation's own (installation)
 // or the shared rules module's that declared it, never the name the installation will store it by.
 export class ActionBinding {
+  // A file's own copy, parsed: its references to acts said where they were written, in it.
+  static filed(module: Module, path: string): Module {
+    for (const r of module.bound?.acts ?? []) { r.file ??= Diagnostics.short(path); }
+    return module;
+  }
   // As a module is loaded: its request's id, or the host's it is a part of (ModuleExtension), whose acts are its own.
   static of(id: string, host: { record: { id: string }; module: Module } | undefined, own: Module, rules: Module) {
     return this.bind(host?.record.id ?? id, own, rules, host?.module);
