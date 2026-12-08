@@ -1949,7 +1949,7 @@
     "test/small/kyr-observations.test.ts": 1426,
     "test/small/kyr-reference.test.ts": 2203,
     "test/small/kyr-symbol-table.test.ts": 773,
-    "test/small/action-identity.test.ts": 1203,
+    "test/small/act-bound-identity.test.ts": 1203,
     "test/small/kyr-tutorial.test.ts": 448,
     "test/small/kyr-writers.test.ts": 260,
     "test/small/label-length.test.ts": 222,
