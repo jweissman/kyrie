@@ -24,7 +24,8 @@ type Observed = NonNullable<Campaign['module']['observations']>[number];
 // what was rolled, against what); carried on as it is told, never read back from its words nor joined to them by
 // its words (OR-5201, OR-5203).
 // item: of a thing taken (a gain's), its entity, so that the telling can fold several into one (ToldConsequences).
-export type FeedbackLine = Tidied & { rolled?: true; item?: string };
+// Told: a line of a fight's own telling, as a client gives it (CombatTelling's Telling), and whether it turned it.
+export type FeedbackLine = Tidied & { rolled?: true; item?: string }; type Told = { text: string; turning?: true };
 export interface ActionFeedback {
   // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
   attempt: string; result: string; resources: string[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
@@ -383,7 +384,7 @@ export class ActionFeedbackView {
   // torch gone out in the fight in the bone hall had been told nowhere, and the dark came on with no word (cold play 4,
   // CL-42). keep: what else is told (how it ended). opened: what the fight opened on (FightBegun), told as it began and
   // not again after it is won (GR-05: "The fight is won." and then "The conger comes at you out of the silt").
-  static fought(feedback: ActionFeedback, told: string[] = [], keep: string[] = [], opened: string[] = [])
+  static fought(feedback: ActionFeedback, told: readonly Told[] = [], keep: string[] = [], opened: string[] = [])
     : ActionFeedback {
     const lapsed = new Set(feedback.lapsed ?? []), said = new Set(opened);
     // The fight's own lines (its page's, or the runner's turns) are given as it said them: each the line made of its
@@ -393,8 +394,11 @@ export class ActionFeedbackView {
     events: feedback.events.filter(t => !said.has(t)),
     observations: feedback.observations.filter(t => !said.has(t)) };
   }
-  private static made(feedback: ActionFeedback, text: string): FeedbackLine {
-    return feedback.immediate.find(l => l.text === text) ?? { text };
+  // A line of the fight's own telling not made of one event is an exchange of it (from its action), a turning point
+  // where its events were one (Telling: turning).
+  private static made(feedback: ActionFeedback, t: Told): FeedbackLine {
+    return feedback.immediate.find(l => l.text === t.text)
+      ?? { text: t.text, from: 'action' as const, ...t.turning ? { turning: true as const } : {} };
   }
   // A fight told after it names a band's members by the band (see BandNames), not by their numbers in it: drawn only
   // where something of a fight is told (every creature the world holds had been drawn as a fighter for each act).

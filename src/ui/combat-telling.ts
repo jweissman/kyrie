@@ -3,6 +3,7 @@ import { BlowWeight } from '../blows/blow-weight';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { CombatPresenter } from '../presentation/combat-presenter';
 import { DefenseTelling } from '../presentation/defense-telling';
+import { LineMoments } from '../presentation/line-moments';
 import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
@@ -16,8 +17,10 @@ import { ItemNames } from 'kyr-lang';
 // that reads one line.
 // struck: each fighter its blows hurt, by how much and how much was left them (OR-3052: a struck foe drawn struck, a
 // heavy blow taken felt, by every client that draws one, from the engine's events and never from the words).
+// turning: a turning point of the fight among its events (LineMoments.turning), or one struck down: what a fight told
+// after it keeps of its exchanges (Narration), by its events, never its words (OR-5203).
 export interface Telling { text: string; detail: string; round: number; actor?: string; cause?: string; effect?: string;
-  bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[] }
+  bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[]; turning?: true }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
 interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm }
@@ -102,7 +105,7 @@ export class CombatTelling {
         .filter(Boolean)
         .map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`).join(' '),
       round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(group),
-      ...CombatTelling.missed(group) };
+      ...CombatTelling.missed(group), ...CombatTelling.turned(group) ? { turning: true as const } : {} };
   }
   // Whom an exchange's attacks missed (an attack roll failed, evaded or turned), for a client's sound of it.
   private static missed(group: CombatEvent[]): Pick<Telling, 'missed'> {
@@ -110,6 +113,9 @@ export class CombatTelling {
     return missed.length ? { missed: [...new Set(missed)] } : {};
   }
   // Each fighter an exchange's blows hurt, by how much in all and how much was left them.
+  private static turned(group: CombatEvent[]): boolean {
+    return group.some(e => LineMoments.turning(e) || (e.type === 'damage' && e.amount > 0 && e.hp === 0));
+  }
   private static struck(group: CombatEvent[]): Pick<Telling, 'struck'> {
     const by = new Map<string, { id: string; amount: number; hp: number }>();
     for (const e of group) {
