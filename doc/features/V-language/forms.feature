@@ -44,10 +44,19 @@ Feature: Authoring forms and their lint
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own
       source span; generated references also need source mapping or an explicit no-authored-span origin | split from
       OR-700, 27 Nov: the first table records declaration spans while its reference walker is built from lowered IR
-    Status: open (27 Nov)
     How: the first-slice relation, kind and verb lowering references now carry exact whole/chunked/cached source
       spans; remaining acceptance is complete authored-reference provenance and explicit generator provenance
     When: M22, maturity
+    Status: closed (8 Dec, record-1214, on its authored half; OR-7951): a reference the table walks is placed at its own
+      identifier, not its declaration: a relation's call and each argument through whole, chunked and cached parses
+      (test/small/kyr-symbol-table), an unresolved one reported there, `done(<act>)` at its own column
+      (packages/kyr-lang/test/action-once, 95894fc00), and a script's reference at its authored line through the
+      lowering (SymbolSource.lowered; test/small/script-binding). The remainder held elsewhere: a generated
+      reference's origin, explicit where no author wrote it, by OR-8067 (one generated family through the binder); the
+      spans of the reference families the walker does not yet inventory by OR-7968 · before: open (27 Nov)
+    Spec: test/small/kyr-symbol-table.test.ts
+    In: the installation symbol table
+    Test: keeps exact relation parameter positions through whole, chunked and cached parses
 
   @OR-1371 @P1 @requirement
   Scenario: The symbol table's reference walker does not yet inventory every name-bearing field or bind…
@@ -55,10 +64,19 @@ Feature: Authoring forms and their lint
       a declaration identity: imports are absent, and catalog/language names are status-only external bindings | split
       from OR-700, 27 Nov: prototype coverage is limited to common lowered calls, arguments, action uses and type
       signatures
-    Status: open (27 Nov)
     How: real manifest relation/measure imports and re-exports now bind identity and the slice rejects mismatched
       identities; remaining acceptance is complete grammar/lowering inventory, external provenance and corpus parity
     When: M22, maturity
+    Status: closed (8 Dec, record-1214, on its imports; OR-7951): a manifest's relation and measure imports bind to the
+      declaration of the installation named, through a re-export, and a mismatched, cyclic or equally spelled but
+      distinct import is refused rather than bound to a local stand-in (test/small/kyr-symbol-table); a script's names
+      bind within the canon its manifest names, catalog kinds and the setting's abilities among them (OR-7448, OR-7829;
+      test/small/script-binding, test/small/scene-raise-shapes). The remainder (every name-bearing field of the grammar
+      and its lowerings inventoried, catalog and language names bound with their external origin, the corpus at
+      parity) is OR-7968's, one declaration family at a time, Action and Topic first · before: open (27 Nov)
+    Spec: test/small/kyr-symbol-table.test.ts
+    In: the installation symbol table
+    Test: binds an imported relation to the specified installed declaration, through a re-export
 
   @OR-700 @P1 @requirement
   Scenario: Kyr's compiler as binding authority
@@ -67,8 +85,38 @@ Feature: Authoring forms and their lint
       Lint findings retain parity and spans; no regex dependency discovery, ambient fallback or compile-time
       regression. Research/prototype: doc/architecture/kyr-symbol-table-design.md | the owner, 26 Nov: commissioned
       symbol-table spike; implementation follows compilation-context slices 0–3
-    Status: open (26 Nov)
     When: M22, maturity
+    Status: closed (8 Dec, record-1214, on its first slice; OR-7951): the installation symbol table
+      (packages/kyr-lang/src/symbol-table.ts, 591148380 and after) gives each authored declaration one identity, its
+      namespace, declaring unit, signature and span, read from the catalog context it is given; it binds each reference
+      it walks or reports it unresolved at its identifier, keeps installations apart, prefers a module's declaration
+      and reports its collision with the shared rules, and keeps the twins lint's findings exactly
+      (test/small/kyr-symbol-table); an act's one identity answered for `done(<act>)` (packages/kyr-lang/test/
+      action-once); the bind held by the experience gate (quality `bind`, local 8.1 ms;
+      doc/architecture/perf/language-budgets-1205.md). The remainder held elsewhere: a reference's own span (OR-1370,
+      closed on its authored half), every name-bearing field (OR-1371, closed on its imports), and the binding made
+      authoritative, carried into the conformed module and read by the runtime without a name looked up again
+      (OR-7968, Action and Topic first) · before: open (26 Nov)
+    Spec: test/small/kyr-symbol-table.test.ts
+    In: the installation symbol table
+    Test: binds a reference to a declaration in another module
+
+  @OR-8065 @P2 @requirement
+  Scenario: A module's phases told apart by type
+    Wanted: a module's phases declared as views without rewriting its storage: a parsed unit, a bound unit and a
+      conformed module distinct types, an installed instance apart from a campaign's, each function taking the
+      narrowest it needs, nothing added to what is serialized | the language track's gate 3, phase views (the external
+      architecture review of 5 December; the analyst's consolidated audit of 2 December, Resolution 6.2:
+      packages/kyr-lang/doc/reviews/kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md), filed by OR-7951
+    When: M22-beta, Instruments
+    Status: closed (8 Dec, record-1214, on f526d3ed7 of 4 Dec): ModulePhases (packages/kyr-lang/src/module-phases.ts)
+      brands ParsedUnit, BoundUnit and ConformedModule, a fresh and a cached parse are each a ConformedModule
+      serialized as the whole parse is, and ModuleInstallations.populate takes only an InstalledInstance
+      (test/small/install-batched). The views are nominal, as the resolution asked first: a bound unit's references are
+      not yet resolved into it, and a conformed module is a branded Module; making them real is OR-7968
+    Spec: test/small/declaration-parses.test.ts
+    In: a module parsed a declaration at a time
+    Test: keeps phase types distinct without adding serialized fields
 
   @ST-08 @P1 @requirement
   Scenario: The adventure-structure brief (the owner, 17 November
@@ -461,8 +509,10 @@ Feature: Authoring forms and their lint
   @AU-15 @P2 @requirement
   Scenario: About 200 legacy objectives without `toward` still rely on inference from their words
     Wanted: About 200 legacy objectives without `toward` still rely on inference from their words
-    Status: open (19 Nov, re-checked): of 293 Objective lines in data, 162 say toward on the line (grep by line, 19
-      Nov), so about 130 still rely on inference, down from about 200
+    Status: open (8 Dec, record-1214, re-counted): of 406 Objective lines in data/, 258 say toward on the line (grep
+      by line), so about 150 still rely on inference · before: open (19 Nov, re-checked): of 293 Objective lines in
+      data, 162 say toward on the line (grep by line, 19 Nov), so about 130 still rely on inference, down from about
+      200
     Sources: M19 closure §1, M19-225, opening-brief backlog
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a migration of legacy objectives to `toward`,
       about 130 left; inference still reads them, nothing a player meets broken
@@ -769,7 +819,9 @@ Feature: Authoring forms and their lint
     Wanted: every tool that reads an adventure's .kyr text from its folder (bin/kyrie stats, prose, voice repeats,
       the author lints, the corpus counts) reads its .scene files lowered (SceneTexts), as the suggestions' shapes do
       now | the port of 1 December (scene-1201)
-    Status: open (1 Dec)
+    Status: open (8 Dec, record-1214): `bin/kyrie verify` (OR-7826) and `bin/kyrie lint`'s sources
+      (src/cli/lint-source.ts) read an adventure's .scene files lowered (SceneTexts); the other tools it names not
+      re-checked · before: open (1 Dec)
     When: M22-beta, Instruments
 
   @OR-6209 @P2 @requirement
@@ -815,7 +867,29 @@ Feature: Authoring forms and their lint
       2,021 flags that only one unit asserts and others read, and 318 `not knows` latches on a unit that teaches the
       same: about 9,400 clauses and up to 3,360 Relation declarations | doc/architecture/kyr-corpus-anatomy-1201.md §5.1
       (`bun scripts/kyr-corpus/census.ts idioms`, once-latch/*)
-    Status: open (1 Dec)
+    When: M22-beta, Instruments
+    Status: closed (8 Dec, record-1214, on the form; OR-7951): `Action <id> "…" once` and `done(<act>)` landed
+      (95894fc00, 4 Dec): the act is offered until it succeeds, its success kept as the world's receipt
+      (WorldReceipts, lowered to a done_<id> relation), saved, resumed and replayed with the world; `done(<act>)` binds
+      to the act at its own column; Hollins' six private latches retired by it. The remainder held elsewhere: the
+      corpus's hand latches lifted (5 acts in data/ are written `once`), OR-8066; the receipt made a committed-action
+      record keyed by the act's identity and the done_<id> latch deleted, OR-7634 · before: open (1 Dec)
+    Spec: packages/kyr-lang/test/action-once.test.ts
+    In: an act written once, and its receipt
+    Test: keeps its receipt through a save and a resume, and a replay comes to the same world
+
+  @OR-8066 @P2 @requirement
+  Scenario: The corpus's hand latches lifted to once and done
+    Wanted: the latches the corpus still writes by hand lifted to `once` and `done(<act>)` by codemod, adventure by
+      adventure, each proved the same by the corpus digest and its adventure's specs: 1,339 pure once-latches (589
+      acts, 409 rules, 341 topics), 2,021 flags one unit asserts and others read, 318 `not knows` latches on a unit that
+      teaches the same (kyr-corpus-anatomy-1201.md §5.1); the census's once-latch count (`bun
+      scripts/kyr-corpus/census.ts idioms`) held as a ratchet that only falls | split from OR-6500 (record-1214, 8
+      December): the form landed with Hollins' six latches, and 5 acts in data/ are written `once`
+    Status: open (8 Dec)
+    How: a codemod per idiom, as `at <place>` was (OR-2601), the reference loop's adventures first (the critical-path
+      review of 8 December: each conversion deletes legacy machinery); the receipts it writes become committed-action
+      records with OR-7634, the corpus unchanged
     When: M22-beta, Instruments
 
   @OR-6501 @P2 @direction
@@ -974,7 +1048,12 @@ Feature: Authoring forms and their lint
       have scene scripts after raise-1209 (skirl, seventhdark and winnard raised by scripts/scene-raise.ts, each with
       its scene lint clean and `bin/kyrie verify` reaching what it reached before); the rest wait on the raise's
       defects OR-7826–7834
-    Status: open (9 Dec, raise-1209)
+    Status: open (8 Dec, record-1214): 24 of 59 adventures have scene scripts (5438c4fb9, Woadsel and Over Exall; the
+      floor in test/small/adventures-raised is 24); of the raise's defects OR-7826–7834, OR-7831 (observations renamed)
+      and OR-7832 (rejoinder and sennow play differently raised) are open. The critical-path review of 8 December
+      orders the rest by the reference experience (the opening, the home and return, the first dungeon's two
+      expeditions, OR-2324's conversations, the cold routes' content), each conversion deleting legacy source, rather
+      than by count · before: open (9 Dec, raise-1209)
     How: mend the raise's defects, then raise the rest in batches, each held by verify's reach line unchanged; the
       floor in test/small/adventures-raised rises with each batch
     When: M22-beta, Instruments

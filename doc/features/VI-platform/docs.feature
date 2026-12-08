@@ -35,8 +35,19 @@ Feature: Documentation and the register
     Wanted: Broad language rows split into their landed slice and what remains (binding families, once/done semantics
       vs latch removal, the phase views filed, Gate 6 narrowed to one direct silver constructor), and the health
       page's readings refreshed | the external review adopted by the lead, 6 December
-    Status: open (7 Dec)
     When: M22-beta, Game
+    Status: closed (8 Dec, record-1214): the language track's rows walked against main at 575078820. OR-700, OR-1370,
+      OR-1371 and OR-6500 closed on their landed slices (test/small/kyr-symbol-table, packages/kyr-lang/test/
+      action-once), each remainder named: the binding families OR-7968, once/done's receipts and the latch's removal
+      OR-7634, the corpus's hand latches OR-8066 (split); the phase views filed and met (OR-8065, on f526d3ed7);
+      Gate 6 narrowed to one generated family as values (OR-8067, split from OR-7970); gates 2, 4, 5 and 6 of
+      doc/architecture/mission-22/beta/gates.json name their rows (OR-7968; OR-7634; OR-6503 and OR-6504; OR-8067),
+      what has landed gate by gate in doc/architecture/mission-22/beta/language-gates.md; the health page written
+      again from the tree (its nightly readings are the nightly's, the critical-path review's Gate 0) · before: open
+      (7 Dec)
+    Spec: test/small/mission-gates.test.ts
+    In: the mission's gates
+    Test: files a row for every criterion of the language track, each gate reconciled with the code (OR-7951)
 
   @OR-7959 @P1 @direction
   Scenario: The authoring trail taught story-first and scene-first

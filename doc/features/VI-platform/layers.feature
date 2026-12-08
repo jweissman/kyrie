@@ -691,6 +691,19 @@ Feature: Architecture and layers
       files wholly as text, each story placed and the origin
     When: M22-beta, Instruments
 
+  @OR-8067 @P2 @requirement
+  Scenario: One generated family handed to the bundle as values
+    Wanted: one generated reference-country family, its writer the first, emitted as declaration values rather than
+      Kyr text, through the same binder and conformer as authored source; its semantic output compared equal with the
+      text path's across seeds; an invalid value refused at its generator's origin, a generated reference carrying that
+      origin and never an authored span (OR-1370's remainder); its writer and its parse and cache path deleted; the
+      generated-text count (quality `text`) falls; the fresh-process start measured again | split from OR-7970 as the
+      language track's gate 6 narrowed to one direct silver constructor (OR-7951; the critical-path review of 8
+      December, Gate 6; asks/2026-12-07-maturity-path.md, Slice 6)
+    Status: open (8 Dec): nothing landed; a world's start on s0 hands the bundle 3 738 of 10 915 declarations as text
+      (OR-7970). By the review's order it waits on OR-7968, the binding identity made authoritative
+    When: M22-beta, Instruments
+
   @OR-7972 @P2 @direction
   Scenario: One slice of the screen reads only its campaign, not the setting's globals
     Wanted: One row family (people and portraits, or items) presented from the installed vocabulary, campaign-scoped

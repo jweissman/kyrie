@@ -23,6 +23,12 @@ describe('the mission\'s gates', () => {
     const played = gates.find(g => g.id === 'exit-4')!;
     expect(played.criteria.some(c => /next departure/.test(c.name) && c.target === 'OR-2053 closed')).toBe(true);
   });
+  it('files a row for every criterion of the language track, each gate reconciled with the code (OR-7951)', () => {
+    const language = gates.filter(g => g.track === 'language');
+    expect(language.flatMap(g => g.criteria).filter(c => c.reading === 'no row filed')).toEqual([]);
+    expect(language.filter(g => g.met).map(g => g.id)).toEqual(expect.arrayContaining(['language-0', 'language-1',
+      'language-3']));
+  });
   it('says a gate without a row filed as unmet, never met by default', () => {
     const none = MissionGates.rows('phase views', []);
     expect(none).toEqual({ name: 'phase views', reading: 'no row filed', target: 'a row filed and closed', met: false,
