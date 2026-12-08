@@ -512,6 +512,6 @@
   "thread-census.holds": {"direction":"min","value":0},
   "thread-census.promotion": {"direction":"min","value":0},
   "thread-census.views": {"direction":"min","value":0},
-  "untimed-specs": {"direction":"min","value":61},
+  "untimed-specs": {"direction":"min","value":60},
   "world-starters": {"direction":"min","value":702}
 }
