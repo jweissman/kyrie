@@ -4,6 +4,8 @@ import type { Offered } from '../presentation/offer';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
 import { Attending } from '../presentation/attending';
+import { Sentences } from '../presentation/sentences';
+import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { SpeechOwed } from '../presentation/speech-owed';
@@ -66,9 +68,21 @@ export class PlaceQuestion {
     if (!opener) { return undefined; }
     const rows = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
     const back: Choice = { id: this.back, label: 'Back', tone: 'way', command: 'focus:place' };
-    return this.greyed(frame, { rows, promoted: 0, page: { at: 1, of: 2, top: 2 }, says: opener.focus!,
+    return this.greyed(frame, { rows, promoted: 0, page: { at: 1, of: 2, top: 2 },
+      says: this.unsaid(frame, opener.focus!),
       marks: { ...this.marks(menu, rows), [this.back]: [] }, controls: [back] });
   }
+  // What a focus reads out, less the sentences the scene has just told (the speaking door's "A door of one grey stone
+  // fills the way in", said by the place and again at the head of its riddle): the riddle begins where the scene
+  // leaves off, at the words cut across it. Whole where the scene told none of it.
+  private static unsaid(frame: Pick<Frame, 'leaf'>, says: string): string {
+    const l = frame.leaf;
+    const told = new Set([...l.situation ?? [], ...l.presence ?? [], ...l.glanced?.situation ?? [],
+      ...l.glanced?.presence ?? []].flatMap(t => Sentences.split(t)).map(t => this.plain(t)));
+    const left = Sentences.split(says).filter(x => !told.has(this.plain(x)));
+    return left.length ? left.join(' ') : says;
+  }
+  private static plain(t: string): string { return Typography.plain(t).trim(); }
   static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0, owed?: Owed):
     PlaceAsked | undefined {
     // The row that asks for the rest stands among the four, not beside them (the owner, 1 December: "five menu
