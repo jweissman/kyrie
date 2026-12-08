@@ -420,3 +420,30 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: comes home with Wenna to the loft, by what the trip met, and looks to the level below
+
+  @OR-8060 @P2 @requirement
+  Scenario: Each origin's own reason for coming in the oubliette, beyond the reference country's
+    Wanted: The origins outside the reference country (kin, courier, herbs, pans, drove, weir) take the oubliette's
+      default reason; the proposal's kin (Aled your uncle), courier (Morrow has your letter) and herbs (feverwort for
+      Wenna's brother) each a fact the opening reads, a deed that wins Wenna and a later line that answers it, as order,
+      map and lost now are | mill-1214's remainder (OR-8022), 8 December
+    Status: open (8 Dec)
+    When: M22-beta, Game
+
+  @OR-8061 @P2 @requirement
+  Scenario: After a slip out of the mill, the world invites the company back
+    Wanted: A life that slipped over the ford (Aled hanged at noon, the mill Morrow's, Wenna's grudge) meets the held
+      mill again from the town: a hook or rumour that leads back, and the town's people reading the grudge and the
+      hanging (what the world keeps, read later); today only the yard reads the grudge, and nothing leads back |
+      mill-1214's remainder (OR-8022), 8 December
+    Status: open (8 Dec)
+    When: M22-beta, Game
+
+  @OR-8062 @P3 @requirement
+  Scenario: The hostage's knot whole: Aled cut down in the yard, freed when Morrow is paid
+    Wanted: At noon Aled is put on the wheel and hangs an hour later unless Morrow is beaten or paid; wanted, the act
+      that cuts him down in the yard, and once Morrow is paid Aled freed by an aim rather than left roped as an act; the
+      radio's oubliette recordings (doc/design/teleplays/radio/oubliette-*) said again where they still say "granary" |
+      mill-1214's remainder (OR-8022), 8 December
+    Status: open (8 Dec)
+    When: M22-beta, Game

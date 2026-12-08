@@ -999,3 +999,11 @@ Feature: Authoring forms and their lint
       call, 8 December (asks/2026-12-08-critical-path-review.md, Gate 6)
     Status: open (8 Dec)
     When: M22-beta, Instruments
+
+  @OR-8064 @P3 @requirement
+  Scenario: A fact an opening teaches is read by some condition
+    Wanted: A lint and a ratchet that only falls: every fact an opening (and, after it, a situation) teaches is read by
+      at least one condition, so a taught premise is never prose alone (the openings proposal's lint;
+      doc/design/proposal-2026-12-08-openings.md, Proof) | mill-1214's remainder (OR-8022), 8 December
+    Status: open (8 Dec)
+    When: M22-beta, Instruments
