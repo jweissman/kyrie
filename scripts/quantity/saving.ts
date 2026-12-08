@@ -1,7 +1,6 @@
 import { EconomyLoop, type Return } from '../economy-loop';
 import { TownReturn } from '../../src/world/town-return';
 import type { Trip } from './expeditions';
-import { QuantityExpeditions } from './expeditions';
 import { QuantityEarnings } from './earnings';
 import { QuantityLadder } from './ladder';
 import { QuantityStaging } from './staging';
@@ -25,7 +24,7 @@ export class QuantitySaving {
   static readonly trips = 7;
   // The reference lives (the quantity gate's s0, s4 and s7) and the page's (the economy group's): on three alone the
   // claim and the medians turned on one fight each (s0's 381-coin fifth trip, s7 never holding her price).
-  static readonly seeds = [...QuantityExpeditions.seeds, ...QuantityEarnings.seeds];
+  static readonly seeds = QuantityEarnings.seeds;
   static async run(seeds = this.seeds): Promise<Saved[]> {
     const out: Saved[] = [];
     for (const seed of seeds) {

@@ -335,7 +335,9 @@ jobs:
   earnings:
     name: "2 · quantity, the purse over the first expeditions"
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Seven reference lives since 8 December (OR-7390): eight lives on each for the purse, two on each for the old hand;
+    # about an hour on this machine's measure, where four seeds had taken twenty minutes.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:

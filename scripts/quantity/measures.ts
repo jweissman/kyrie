@@ -224,7 +224,9 @@ export class QuantityMeasures {
         + 'companion\'s share) on most lives, so that going down pays (OR-7354); each life\'s net said', read: 'earned' },
     { id: 'fresh', label: '3. Lives whose second return can buy a ware the first could not (%)', kind: 'band',
       floor: 75, why: 'a second return buys or opens something the first could not (the sprint of 3 December\'s '
-        + 'economy direction: a better light, armour, a hand, a draught); the dearest such ware said', read: 'fresh' },
+        + 'economy direction: a better light, armour, a hand, a draught); the dearest such ware said. Read over the seven '
+        + 'reference lives (the gate\'s s0, s4 and s7 and the page\'s four, every origin and calling on each): on the '
+        + 'page\'s four alone it moved with one life\'s route (OR-7390, as OR-6800 found of one seed)', read: 'fresh' },
     { id: 'owed', label: '3. Debt lives whose first return holds the fifty coin owed (%)', kind: 'band', floor: 75,
       why: 'the debt is payable from the barrow\'s first level, not only by selling the company\'s own gear '
         + '(OR-7354)', read: 'owed' },

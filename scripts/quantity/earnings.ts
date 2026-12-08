@@ -17,7 +17,12 @@ export interface Earned { seed: string; origin: string; calling: string; start: 
   wares: [string, number][]; fell: boolean }
 export class QuantityEarnings {
   // The page's seed pool (web/engine: the four seeds a new life on the page is drawn from).
-  static readonly seeds = ['pufopude', 'talirawe', 'nuvabefu', 'tazegoze'];
+  static readonly pages = ['pufopude', 'talirawe', 'nuvabefu', 'tazegoze'];
+  // The lives read: the quantity gate's reference seeds and the page's, the seven the saving measure walks (OR-7390,
+  // OR-6800's pattern): on the page's four alone, one life's second trip going another way moved the share a whole
+  // 3 points, and every sound change to the careful player's route (the drawn band gone home, the spent rows left)
+  // reshuffled which lives passed (nuvabefu's monk 123 → 31, tazegoze's monk 78 → 303), not the world's economy.
+  static readonly seeds = [...QuantityExpeditions.seeds, ...this.pages];
   static readonly origins = ['wanderer', 'debt', 'order', 'map', 'lost'];
   static readonly callings = ['mage', 'thief', 'monk'];
   static readonly trips = 3;
