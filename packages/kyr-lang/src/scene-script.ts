@@ -54,7 +54,21 @@ export class SceneScript {
     });
   }
   private static value(this: void, n: Node): unknown { return (n as Node & { read(): unknown }).read(); }
-  private static at(this: void, n: Node): number { return n.source.getLineAndColumn().lineNum; }
+  // A node's line, by the starts of the lines of the text it was read from, counted once a text (ohm's own
+  // getLineAndColumn counts the text again for every node: a sixth of lowering a large adventure).
+  private static starts?: { text: string; at: number[] };
+  private static at(this: void, n: Node): number {
+    const text = n.source.sourceString;
+    if (SceneScript.starts?.text !== text) {
+      const at = [0];
+      for (let i = text.indexOf('\n'); i >= 0; i = text.indexOf('\n', i + 1)) { at.push(i + 1); }
+      SceneScript.starts = { text, at };
+    }
+    const at = SceneScript.starts.at, i = n.source.startIdx;
+    let lo = 0, hi = at.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (at[mid]! <= i) { lo = mid; } else { hi = mid - 1; } }
+    return lo + 1;
+  }
   private static iter(this: void, ...children: Node[]): unknown[] { return children.map(SceneScript.value); }
   private static blank(this: void, _s: Node, _n: Node): undefined { return undefined; }
   private static comment(this: void, _s: Node, _c: Node, _t: Node, _e: Node): undefined { return undefined; }
