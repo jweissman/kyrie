@@ -86,6 +86,14 @@ export class Origins {
         ...o.manifest.fits ? { fits: o.manifest.fits } : {} }] : [];
     });
   }
+  // The reasons for coming as the page is told them while the world is made, where a new life there begins first in a
+  // stock opening (opening: StockOpenings.chosen's): none tells its opening then, since that opening is not the life's
+  // first page (the stock opening's after-template tells the origin once the life has come up) and the country painted
+  // behind its words is not where the life is. A forest had risen behind "Inside your shirt is the map you won off a
+  // drover", and then the oubliette under the mill came up in the dark (the owner's play, 8 December, OR-8021).
+  static told(choices: OriginChoice[], opening?: string): OriginChoice[] {
+    return opening ? choices.map(c => ({ ...c, opening: undefined })) : choices;
+  }
   // Where an origin begins a life in this country, if it can.
   static begins(binder: string, region: Region, placements: Placement[]): string | undefined {
     return this.bind(binder, region, placements)?.start.place;
