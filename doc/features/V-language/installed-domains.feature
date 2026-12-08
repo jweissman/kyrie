@@ -30,13 +30,23 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       nothing reparses source or searches prose for it; compile and bind budgets held. The families after it are
       OR-8068's. Receipts keyed by it follow (OR-7634) | the owner, 7 December (asks/2026-12-07-maturity-path.md,
       Slice 1)
-    Status: open (8 Dec, record-1214): nothing of it landed yet. What it builds on: the installation symbol table
-      binds and spans references as a side table (OR-700, OR-1370 and OR-1371 closed on their slices), an act's one
-      identity is answered for `done(<act>)` (packages/kyr-lang/test/action-once), and the module's phases are
-      distinct types (OR-8065), but a BoundUnit holds an ordinary Module, `conformed()` returns it, and the runtime still
-      reads bare names. The Action and Topic slice alone (8 Dec, the lead): the later families, and OR-1371's and
-      OR-1370's remainders with them, split as OR-8068. The language track's gate 2; the critical-path review of 8
-      December's Gate 4 (OR-2324's talk/action slice proves it)
+    Status: closed (8 Dec, identity-1214; test/small/action-identity): every Action and Topic has its identity
+      ({installation, declaration}: packages/kyr-lang/src/action-identity.ts) on the act itself in the conformed module
+      (ModulePhases.conformed gives it; a topic asked again its own), qualified by its installation as installed
+      (ModuleNamespace), so that two installations of one bell keep two identities and a module's own `wait`, stored as
+      home__own_wait apart from the shared rules' (ModuleShadow), is still home's wait. The conformed module carries
+      its act references (people's acts, pursuits' using, `done(<act>)`, a topic's answering and asking again), each
+      with its span and, where the Kyr is a scene script's or a persona's lowering, the line its author wrote (SceneMap);
+      each is bound before installation by the symbol table's resolution (its own acts by their declared names, then
+      the shared rules': ActionBinding), or refused there at `file:line:col`. The consumer: the act carried out writes
+      its identity into the committed event (CampaignEvent.act), the session's receipt (Receipt.act) and the reference
+      interpreter's trace, read off the act, no name looked up. Kept traces unmoved; the corpus digest written again
+      for the identities and references alone (stripped of them, 0 of 1,159 texts differ); the kyr-oracle 0 differ.
+      Compile and bind held: the binding costs 2–3 ms of a start's 37 installs, inside `compile` (warm A/B on this
+      machine, main 1,235 ms and the branch 1,327 ms, within the run-to-run spread of 1,235–3,392), `bind` untouched
+      (9.1 and 10.2–10.9 ms over 4 bindings). What remains is other rows': a receipt keyed by the identity and the
+      `done_<id>` latch deleted (OR-7634); the offered row carrying the identity (FourAsks matching the word a row leads
+      for by identity, not by its command) with OR-2324's slice; the other families (OR-8068)
     When: M22-beta, Instruments
 
   @OR-8068 @P2 @direction
