@@ -14,6 +14,21 @@ Feature: Aims and the gold thread
     In: a lead on to the unseen
     Test: never past the well whose conger the company reckons beyond it
 
+  Scenario: The way out of a site walked through goes toward the town, not down into the workings nearest (OR-8094)
+    Spec: test/small/gold-out-townward.test.ts
+    In: the way out of a site walked through
+    Test: goes toward the town from the root cellar, not down the seam to the stair
+
+  Scenario: A way on toward the unseen from a site's room leads with no way out beside it (OR-8094)
+    Spec: test/small/gold-out-townward.test.ts
+    In: the way out of a site walked through
+    Test: gives way at the fallen stones to the way on toward the working unseen below the stair
+
+  Scenario: The owner's commoner ranger on seed owner10 is led on for 160 moves, round nowhere and silent nowhere (OR-8094)
+    Spec: test/gold-rounds.test.ts
+    In: the gold on seed owner10, a commoner ranger from the oubliette
+    Test: leads on for 160 moves, round nowhere and silent nowhere
+
   Scenario: goes down by the wheel on the gold alone, never twice in one place under one lead
     Spec: test/features/world/aim-lead.pin.test.ts
     In: World › The gold never goes round

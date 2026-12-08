@@ -2244,6 +2244,7 @@
     "test/small/scene-lowerings-kept.test.ts": 463,
     "test/small/battle-line.test.ts": 541,
     "test/small/quarters-topology.test.ts": 623,
-    "test/small/quarter-imports.test.ts": 402
+    "test/small/quarter-imports.test.ts": 402,
+    "test/small/gold-out-townward.test.ts": 890
   }
 }

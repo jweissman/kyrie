@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// The way out of a site walked through goes toward the town, and never against the way on to the unseen (OR-8094; the
+// owner, 9 December: gold paths that "go in circles or else just peter out"). On seed owner10 a commoner ranger,
+// the gold followed from the oubliette, stopped after 142 moves at the stair under the fallen stones with nothing led
+// and nothing said: the root cellar of the glasshouse in the old woods, a room of the woods' site within the town, had
+// stood for the town itself, and from the root cellar the way out of the woods was the nearest place outside them, the
+// seam down to the stair; at the stair every way had gone round. A place of a site is not the town (AimContinuity
+// .townly); the way out of a site goes toward the town where the way there is known, else to the nearest place outside
+// it (Glance.outward); and where a way on toward the unseen leads from a site's room, no way back out leads beside it.
+// Holm: the green; the old woods within it, their edge, the fallen stones and a root cellar; under the stones a stair,
+// and below the stair a working, a short seam from the cellar down to the stair.
+const holm = (deep: boolean) => `
+  Place town "Holm" is settlement at 0, 0.
+  Place green "the green" is room within town at 0, 0 outdoors.
+  Place woods "the old woods" is site within town at 0, 1.
+  Place edge "the edge of the woods" is room within woods at 0, 1 outdoors.
+  Place stones "the fallen stones" is room within woods at 0, 2 outdoors.
+  Place cellar "the root cellar" is room within woods at 1, 2 indoors.
+  Place stair "the stair under the stones" is room within town at 0, 3 underground 1 down.
+  Passage woodpath "the path into the woods" is path between green and edge taking 20 minutes.
+  Passage ride "the ride" is path between edge and stones taking 10 minutes.
+  Passage barley "the line of flattened barley" is path between edge and cellar taking 10 minutes.
+  Passage slot "the dark slot between the stones" is stair between stones and stair taking 2 minutes.
+  Passage seam "the seam in the cellar floor" is stair between cellar and stair taking 2 minutes.
+  ${deep ? `Place working "the deep working" is room within town at 0, 4 underground 2 down.
+  Passage adit "the adit" is path between stair and working.` : ''}
+  Company party "You" of 1 at green.
+  Goal false.`;
+const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'ranger' as const }];
+// Walked as the company walked it: into the woods, the stones, down to the stair and up the seam to the cellar; or to
+// the cellar first, down the seam and up the slot to the stones, the working below the stair not gone into.
+const walked = async (deep: boolean) => {
+  const t = await Tiny.start(holm(deep), { party, horizon: [] });
+  const steps = deep ? ['go(t__woodpath,t__edge)', 'go(t__barley,t__cellar)', 'go(t__seam,t__stair)', 'go(t__slot,t__stones)']
+    : ['go(t__woodpath,t__edge)', 'go(t__ride,t__stones)', 'go(t__slot,t__stair)', 'go(t__seam,t__cellar)'];
+  for (const step of steps) { await t.perform(step); }
+  return t;
+};
+const led = (t: Tiny) => t.glance.acts.map(a => `${a.why} ${a.label}`);
+describe('the way out of a site walked through', () => {
+  it('goes toward the town from the root cellar, not down the seam to the stair', async () => {
+    const t = await walked(false);
+    expect(led(t)[0]).toBe('out To the edge of the woods');
+    expect(led(t).some(x => /stair/.test(x))).toBe(false);
+  });
+  it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
+    const t = await walked(true);
+    expect(led(t)[0]).toMatch(/^leads Down to the stair/);
+    expect(led(t).some(x => x.startsWith('out '))).toBe(false);
+  });
+});

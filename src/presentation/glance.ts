@@ -430,6 +430,9 @@ export class Glance {
     }
     // Where every way goes somewhere been, the one that leads on to the unseen (OR-1502).
     const on = LeadsOn.of(campaign, screen, { ways: KnownWays.unseen, named: aims.named, inward });
+    // And no way back out of a site beside it (OR-8094: at the fallen stones the way out up the ride had gone round to
+    // the green, which led back down to them toward the workings unseen).
+    for (const id of on.on?.size ? [...inward] : []) { if (!on.on!.has(id.slice(1)) && id[0] === '^') { inward.delete(id); } }
     return { toward, inward, within, ...on };
   }
   // The first way toward the nearest place where something the aim waits on lies hidden (see AimAdvances.sought), from
@@ -478,12 +481,13 @@ export class Glance {
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
     return exit ? new Set([`~${exit.id}`]) : this.outward(campaign, screen, at);
   }
-  // Nothing in it left to go into: the way back out of it, toward the nearest place outside it (the hobs' hold walked
-  // to its last room, and the page had led with nothing at all: Mission 20's honest play).
+  // Nothing in it left to go into: the way back out of it, toward the town where the way there is known (as Aim
+  // Continuity.townward), else the nearest place outside it (the hobs' hold walked to its last room, and the page had
+  // led with nothing at all: Mission 20's honest play; OR-8094: the root cellar's way out down the seam to the stair).
   private static outward(campaign: Campaign, screen: Screen,
     at: { byId: Map<string, Entity>; site: string }): Set<string> {
-    const here = screen.place.id;
-    const first = KnownWays.first(campaign, here, id => this.siteOf(at.byId, id) !== at.site, { able: true });
+    const first = KnownWays.first(campaign, screen.place.id, AimContinuity.townly(campaign, at.byId), { able: true })
+      ?? KnownWays.first(campaign, screen.place.id, id => this.siteOf(at.byId, id) !== at.site, { able: true });
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
     return new Set(exit ? [`^${exit.id}`] : []);
   }
