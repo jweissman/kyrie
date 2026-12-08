@@ -50,13 +50,20 @@ export class AimWaits {
   // one that something must not be (not weary, not dark), never one that must come about, which going there and
   // waiting may bring (the cellar watched after dark is gone to by day, and waited in).
   private static bar(campaign: Campaign, act: Operator, actor: string): Call | undefined {
-    const who = act.parameters?.[0]?.name;
+    const who = act.parameters?.[0]?.name, own = this.done(act);
     return this.conjuncts(act.requires).flatMap(p => {
       const call = p.kind === 'not' ? p.value : undefined;
-      if (call?.kind !== 'call' || call.name === 'at' || !call.args.every(a => a === who)) { return []; }
+      if (call?.kind !== 'call' || call.name === 'at' || own.has(call.name) || !call.args.every(a => a === who)) {
+        return [];
+      }
       const grounded = ModuleWriter.call(call.name, ...call.args.map(() => actor));
       return Knowing.ownState(campaign, grounded) ? [grounded] : [];
     })[0];
+  }
+  // What an act makes so of itself: a guard against doing it again (asked once: lead_led), which done means the act is
+  // spent, not waited for; the lead asked on the green had read as waiting, and nothing led to the map (CI, 7 Dec).
+  private static done(act: Operator): Set<string> {
+    return new Set([...act.success, ...act.failure].flatMap(c => c.kind === 'assert' ? [c.call.name] : []));
   }
   private static conjuncts(p: Predicate): Predicate[] {
     return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];

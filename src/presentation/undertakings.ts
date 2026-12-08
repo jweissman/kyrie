@@ -51,6 +51,9 @@ export class Undertakings {
   static errand(campaign: Campaign, o: Objective): boolean {
     return Stakes.own(o) || !this.originated(campaign);
   }
+  // The errand the life itself sets, in the background of whatever it takes on: its origin's or its kin's (Stakes.own),
+  // or its standing's (Earn your living: data/standing).
+  static background(o: Objective): boolean { return Stakes.own(o) || /^standing__/.test(o.id); }
   // Whether the company came into the country by an origin, a life chosen at the start (its parts are origin__'s).
   // Kept by the module it was read of: asked for each aim several times a turn, it had scanned the whole module each
   // time (an eighth of a golden-walk turn, the performance map's profile of 24 November), and a module is not changed
@@ -265,20 +268,26 @@ export class Undertakings {
     const a = id.split('_'), b = of.split('_');
     return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
-  // asked: the command was a question put to someone (a topic), the player's own asking.
-  static after(campaign: Campaign, before: string[], asked = false) {
+  // asked: the question put to someone (a topic) the command was, by its id, where it was one.
+  static after(campaign: Campaign, before: string[], asked?: string) {
     const current = campaign.tickState.current, kept = current.following, held = this.held(campaign);
     const was = new Set(before), now = new Set(held.map(o => o.id));
     const arisen = held.filter(o => !was.has(o.id)), gone = before.filter(id => !now.has(id));
     const then = (campaign.module.objectives ?? []).filter(o => was.has(o.id));
     const followed = kept?.chosen && then.some(o => o.id === kept.id) ? kept.id : undefined;
-    // A job asked for is taken up and followed, the aim followed before set aside to be gone back to once it is done
-    // (OR-7985): the one aim a question put to someone gave rise to, while another is followed. The player's newest
-    // commitment leads. Edith, following "Earn your living", took the corn-store's rats from Holgar, and every step of
-    // the job was "another aim", the gold leading back to the salt-house. Never where nothing is followed (the player
-    // has not chosen the gold yet: HeldActs offers it), nor among several that arose (none is the one asked for).
-    if (asked && followed && !gone.includes(followed) && arisen.length === 1) {
-      this.follow(campaign, arisen[0]!.id);
+    // A job asked for is taken up and followed in place of the company's own errand, which is set aside to be gone back
+    // to once the job is done (OR-7985): the one aim that arose of a question put to someone, where the question is
+    // that job's own asking (by their ids, as part reads a job's parts: …_job_ask, …_job_aim), while what is followed
+    // is the errand the life itself sets (its standing's or its origin's: Earn your living, Bran's sale), which waits
+    // in the background of every job. Edith, following "Earn your living", took the corn-store's rats from Holgar, and
+    // every step of the job was "another aim", the gold leading back to the salt-house. Never a rumour a question let
+    // fall (Gesk at the windlass had told of the road-wood's writing, and the gold had gone off the sea-gate: CL-33);
+    // nor over a story's aim the player follows (a lead, an opening's drama: the monk following Captain Morrow, asked
+    // for work at Finnan's, had gone round between the stair and the stones), which the Follow rows turn from.
+    const job = asked && arisen.length === 1 && this.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
+    const errand = followed && then.find(o => o.id === followed);
+    if (job && errand && !gone.includes(errand.id) && this.background(errand)) {
+      this.follow(campaign, job.id);
       return;
     }
     if (followed && gone.includes(followed)) {

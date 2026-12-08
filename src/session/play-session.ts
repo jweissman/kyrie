@@ -339,12 +339,14 @@ export class PlaySession {
   }
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
   // (one row, one act: HeldLead, OR-466).
-  // asked: a question put to someone (a topic), whose one aim arisen is taken up (Undertakings.after, OR-7985).
-  private resolving(command: string, known?: string): { id: string; aims: string[]; asked: boolean } {
+  // asked: the question put to someone (a topic), by its schema, whose job arisen is taken up (Undertakings.after,
+  // OR-7985).
+  private resolving(command: string, known?: string): { id: string; aims: string[]; asked?: string } {
     const id = known ?? PlayerView.resolve(this.campaign, command), action = this.campaign.operator(id);
     const takes = HeldLead.taken(this.campaign, command, action);
     if (takes) { this.follow(takes); }
-    return { id, aims: Undertakings.held(this.campaign).map(o => o.id), asked: !!action?.topic };
+    return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
+      ...action?.topic ? { asked: action.schema ?? action.id } : {} };
   }
   // What a placement taken up after the command said in its watch is kept in the command's record
   // (PendingPlacements.nearing), and told with it.
