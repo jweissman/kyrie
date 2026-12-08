@@ -6,42 +6,63 @@ import { Words } from './words';
 // from its committed writes) that no line of the engine's has told already (a thing a resolution took, told by its
 // gain), in one sentence, in the game's voice: "You now carry a bone comb and a gold ring.", "You gain 14 gold.",
 // "Wenna joins you." The author's sentence is the feeling; this is what came of it, the engine's for every client.
+// Several things a resolution took at once (a pile gathered) are told together, the one sentence in place of a line
+// each (OR-8133: "You gather a purse of fourteen silver pennies and a bone comb."), their lines folded into it (folds).
 // told: the consequences the sentence tells, for the census (scripts/continuity-census.ts) to hold none untold.
-export interface ToldLine { text: string; told: ActConsequence[] }
+export interface ToldLine { text: string; told: ActConsequence[]; folds: string[] }
 export class ToldConsequences {
   static of(campaign: Campaign, event: CampaignEvent): ToldLine | undefined {
-    const left = ActConsequences.untold(event.consequences ?? [], event.combat);
-    if (!left.length) { return undefined; }
-    const solo = campaign.readout.partyIds.length === 1, parts: string[] = [];
-    for (const [kind, verb] of [['gained', 'now carr'], ['lost', 'no longer carr']] as const) {
-      const by = new Map<string, { owner: string; names: string[] }>();
-      for (const c of left) {
-        if (c.kind === kind) { by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] }); }
-      }
-      for (const [who, { owner, names }] of by) {
-        const subject = solo || who === campaign.playerActor ? 'you' : owner;
-        parts.push(`${subject} ${verb}${subject === 'you' ? 'y' : 'ies'} ${Words.listed(this.counted(names))}`);
+    const all = event.consequences ?? [], left = ActConsequences.untold(all, event.combat);
+    const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
+    const gathered = all.filter((c): c is Extract<ActConsequence, { item: string }> => c.kind === 'gained'
+      && taken.has(c.item));
+    const folded = gathered.length > 1 ? gathered : [];
+    if (!left.length && !folded.length) { return undefined; }
+    const solo = campaign.readout.partyIds.length === 1, verb = event.act?.declaration === 'take_pile' ? 'gather' : 'take';
+    const parts = [...this.owned(campaign, folded, [verb, `${verb}s`], solo),
+      ...this.owned(campaign, left.filter(c => c.kind === 'gained'), ['now carry', 'now carries'], solo),
+      ...this.owned(campaign, left.filter(c => c.kind === 'lost'), ['no longer carry', 'no longer carries'], solo),
+      ...this.held(left), ...this.people(left), ...this.ways(left)];
+    const text = parts.join('; ');
+    return { text: `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, told: [...folded, ...left],
+      folds: folded.map(c => c.item) };
+  }
+  // As a line of the act's telling, after its own (Narrator.exchange): an event, with what it tells and folds.
+  static lines(campaign: Campaign, event: CampaignEvent):
+    { text: string; kind: 'event'; consequences: ActConsequence[]; folds: string[] }[] {
+    const told = this.of(campaign, event);
+    return told ? [{ text: told.text, kind: 'event', consequences: told.told, folds: told.folds }] : [];
+  }
+  // Things by who has them now (or had them), each said once with its count ("two bone combs").
+  private static owned(campaign: Campaign, things: readonly ActConsequence[], verbs: [string, string], solo: boolean) {
+    const by = new Map<string, { owner: string; names: string[] }>();
+    for (const c of things) {
+      if (c.kind === 'gained' || c.kind === 'lost') {
+        by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] });
       }
     }
+    return [...by].map(([who, { owner, names }]) => {
+      const you = solo || who === campaign.playerActor;
+      return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(names))}`;
+    });
+  }
+  private static held(left: readonly ActConsequence[]): string[] {
     const held = left.filter(c => c.kind === 'quantity');
     const gained = held.filter(c => c.delta > 0).map(c => `${c.delta} ${c.name}`);
     const spent = held.filter(c => c.delta < 0).map(c => `${-c.delta} ${c.name}`);
-    if (gained.length) { parts.push(`you gain ${Words.listed(gained)}`); }
-    if (spent.length) { parts.push(`you give up ${Words.listed(spent)}`); }
+    return [...gained.length ? [`you gain ${Words.listed(gained)}`] : [],
+      ...spent.length ? [`you give up ${Words.listed(spent)}`] : []];
+  }
+  private static people(left: readonly ActConsequence[]): string[] {
     const joined = left.filter(c => c.kind === 'joined').map(c => c.name);
     const parted = left.filter(c => c.kind === 'parted').map(c => c.name);
-    if (joined.length) { parts.push(`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`); }
-    if (parted.length) { parts.push(`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`); }
-    const text = parts.join('; ');
-    return { text: `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, told: left };
+    return [...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
+      ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : []];
   }
-  // As a line of the act's telling, after its own (Narrator.exchange): an event, with what it tells.
-  static lines(campaign: Campaign, event: CampaignEvent):
-    { text: string; kind: 'event'; consequences: ActConsequence[] }[] {
-    const told = this.of(campaign, event);
-    return told ? [{ text: told.text, kind: 'event', consequences: told.told }] : [];
+  private static ways(left: readonly ActConsequence[]): string[] {
+    const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);
+    return ways.length ? [`${Words.listed(ways)} ${ways.length === 1 ? 'is' : 'are'} open to you now`] : [];
   }
-  // Things of one name said once with their count ("two bone combs").
   private static counted(names: string[]): string[] {
     const n = new Map<string, number>();
     for (const x of names) { n.set(x, (n.get(x) ?? 0) + 1); }

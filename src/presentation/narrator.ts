@@ -482,15 +482,15 @@ export class Narrator {
     // A chapter opens the telling, of a walk or a wait; one come to by an act that passed the time follows the act (the
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
-    const rolled = Spoken.rolled(event.speaker, fight, feedback);
+    const rolled = Spoken.rolled(event.speaker, fight, feedback), consequent = ToldConsequences.lines(campaign, event);
     const lines: ExchangeLine[] = [
       ...first ? opened : [], ...(feedback.way ?? []).map(text => ({ text, kind: 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...changing || fight ? [] : events, ...voiced, ...put,
-      ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text)).map(l => ({ ...l, text: l.text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(l.text)
+      ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text) && !consequent.some(c => c.folds.includes(l.item ?? ''))).map(l => ({ ...l, text: l.text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(l.text)
         ? 'event' as const : fight ? 'fight' as const : l.rolled ? 'roll' as const : 'event' as const })),
-      ...outcome, ...ToldConsequences.lines(campaign, event),
+      ...outcome, ...consequent,
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,

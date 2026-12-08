@@ -38,12 +38,31 @@ describe('what an act did, told (OR-8131)', () => {
     expect(t.campaign.history.at(-1)?.consequences?.map(c => c.kind === 'gained' && c.name)).toEqual(['a bone comb']);
     expect(lines(t)).toEqual(['‘Have it,’ says Ama.', 'You take a bone comb.']);
   });
-  it('tells a thing gathered up once, by its own line, what and how many', async () => {
+  it('tells what a pile gathered held, what and how many, in one sentence', async () => {
     const t = await Tiny.start(yard, { horizon: ['belongings'] });
     await t.perform(t.campaign.offered().find(o => o.id.startsWith('take_pile'))!.id);
     expect(t.campaign.history.at(-1)?.consequences?.map(c => c.kind === 'gained' && c.name))
       .toEqual(['a bone comb', 'a purse of fourteen silver pennies']);
-    expect(lines(t)).toEqual(['You gather up what lies here.', 'You take a bone comb.',
-      'You take a purse of fourteen silver pennies.']);
+    // Gathered at once, said together in one sentence, the line of each folded into it (OR-8133).
+    expect(lines(t)).toEqual(['You gather up what lies here.',
+      'You gather a bone comb and a purse of fourteen silver pennies.']);
+  });
+  it('tells a way the act opened to the company', async () => {
+    const t = await Tiny.start(`
+  Place green "the green" is room at 0, 0 outdoors.
+  Place close "the close" is room at 1, 0 outdoors.
+  Passage gate "the lych-gate" is gate between green and close.
+  Company party "You" of 1 at green.
+  Thing rope "the rope across the gate" on gate {
+    State roped blocking "A rope is stretched across the lych-gate.".
+    State dropped "The rope lies coiled by the gate.".
+  }
+  Action unbar(actor: group) "Drop the rope" { Requires at(actor, green) and state(rope, roped). Time 1.
+    On success { Assert state(rope, dropped). } Result "The rope comes away.". }
+  Goal false.`, { horizon: ['probing'] });
+    await t.perform(t.campaign.offered().find(o => o.id.includes('unbar'))!.id);
+    expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'opened', way: 't__gate', name: 'the lych-gate' }]);
+    expect(lines(t)).toContain('The lych-gate is open to you now.');
   });
 });
+
