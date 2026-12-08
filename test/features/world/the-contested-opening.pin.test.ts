@@ -403,10 +403,10 @@ describe('the contested opening, the oubliette under the mill', () => {
     await j.play('Gather up what lies here');
     expect(j.holds('oubliette__gearBack', 'party')).toBe(true);
     const slip = wayOut(j, 'Slip out through the wheel-slot');
-    expect(slip?.about).toMatch(/Seen, his band wakes.*Aled to hang at noon/);
+    expect(slip?.about).toMatch(/Seen, you are pitched into the ford.*Aled hangs at noon/);
     expect(await census(j, /oubliette_(pit|cellar|yard)$/)).toEqual([]);
   }, 300000);
-  it('meets a failed pull and a failed slip: the grate holds, and Morrow sees, hauls the company up and rouses his band',
+  it('meets a failed pull and a failed slip: the grate holds, looser, and Morrow sees, and the company is pitched into the ford',
     async () => {
       const j = await begin('s0');
       await j.play('Strike a match', 'Strike the second match', 'Strike the last match', 'Feel through the straw',
@@ -415,6 +415,8 @@ describe('the contested opening, the oubliette under the mill', () => {
       await j.play('Wrench out the rusted bar');
       expect([j.holds('oubliette__grateForced', 'party'), /oubliette_pit$/.test(whereAt(j))]).toEqual([false, true]);
       expect(j.latest).toContain('The bar groans and holds');
+      // Loosened, never held at the grate: each failed pull makes the next easier.
+      expect(j.campaign.world.number(ModuleWriter.call('toBeat', 'dc_grate'))).toBe(8);
       j.roll('pass');
       await j.play('Wrench out the rusted bar', 'To the wheel-race cellar', 'Attack', 'Gather up what lies here',
         'Cut the bell-rope');
@@ -422,10 +424,10 @@ describe('the contested opening, the oubliette under the mill', () => {
       await j.play('Slip out through the wheel-slot');
       j.roll();
       expect([j.holds('oubliette__slipped', 'party'), j.holds('oubliette__seen', 'party')]).toEqual([false, true]);
-      expect(whereAt(j)).toMatch(/oubliette_yard$/);
+      // Met as a lost bout is: hauled out and pitched into the ford, the opening left, Aled to hang at noon.
+      expect(j.holds('oubliette__thrown', 'party')).toBe(true);
+      expect(/oubliette_(pit|cellar|yard)$/.test(whereAt(j))).toBe(false);
       expect(j.latest).toContain('Rats in my wheel');
-      // Roused, though the bell-rope is cut: the band stands at Morrow's back.
-      expect(j.holds('at', 'oubliette__riders', whereAt(j))).toBe(true);
-      expect(j.offers('Slip out through the wheel-slot')).toBe(false);
+      expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
     }, 300000);
 });
