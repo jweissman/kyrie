@@ -51,6 +51,7 @@ export class CharacterPage {
           </div>
         </header>
         {exchange?.act && CharacterPage.grows.has(exchange.act) && <Told.Happened exchange={exchange} />}
+        <CharacterPage.Battle member={m} />
         <CharacterPage.Qualities member={m} />
         <CharacterPage.Development member={m} draw={draw} choices={sections.find(s => s.id === 'development')?.choices ?? []} />
         <div className="sheet-grid">
@@ -198,13 +199,32 @@ export class CharacterPage {
       <dl className="rows">{sheet.qualities.map(q => <div key={q.id}><dt>{q.name} <b>{q.said}</b></dt>
         <dd>{Typography.curl(q.rests)}</dd></div>)}</dl></section>;
   }
+  // Their fight in figures, first under the head (the owner, 9 December: battle numbers to the front): the blow and its
+  // average, the die it needs, the armour, the hit points and who goes first; then their best in a fight, each with its
+  // own figures (BattleLines).
+  static Battle({ member: m }: { member: MemberRow }) {
+    const b = m.sheet?.battle;
+    if (!b) { return null; }
+    // Hit points are the head's gauge, and the weapon is the Blow: neither said twice.
+    const figures: [string, string][] = [['Blow', `${b.blow} · ${b.average} avg`], ['Hits on', `${b.hits}+`],
+      ['Armour', `${b.armour}`], ['First', CharacterPage.signed(b.first)]];
+    return <section className="battle" aria-label="In a fight">
+      <dl className="figures">{figures.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <ul className="best">{b.best.filter(x => x.kind !== 'weapon').map(x => <li key={x.name}><b>{x.name}</b> <span>{Typography.curl(x.does)}</span>
+        {x.average !== undefined && <small>{x.average} avg</small>}
+        {x.left !== undefined && <small>{x.left} left</small>}</li>)}</ul>
+    </section>;
+  }
+  // What the battle band and the head already say, not said again in the Fighting column.
+  static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first']);
+  static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
   // How they fight and how they save, as the rules will read them. A save whose kinds differ says each figure once with
   // the kinds it holds against (Bearing.parts), never the figure, then the kinds again beneath it.
   static Fighting({ member: m }: { member: MemberRow }) {
     const sheet = m.sheet;
     if (!sheet) { return <section className="fighting" />; }
     return <section className="fighting"><h3>Fighting</h3>
-      <dl className="rows">{sheet.fighting.filter(b => b.label !== 'Hit points').map(b => <div key={b.label}>
+      <dl className="rows">{sheet.fighting.filter(b => !CharacterPage.banded.has(b.label)).map(b => <div key={b.label}>
         <dt>{b.label}</dt><dd>{Typography.curl(b.value)}</dd></div>)}</dl>
       <h3>Saves</h3>
       <dl className="rows saves">{sheet.saves.map(b => <div key={b.quality ?? b.label}>

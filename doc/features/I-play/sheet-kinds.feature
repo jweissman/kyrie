@@ -121,3 +121,13 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Status: open (7 Dec, register-1207)
     How: a design note first, against scripts/sheet-census.ts
     When: M23, Game
+
+  Scenario: says a member's fight in figures at the head of their page, each the one a fight reads
+    Spec: test/small/battle-line.test.ts
+    In: the battle line
+    Test: says the figures a fight reads: the die to land a blow, the armour class, the hit points, who goes first
+    Sources: the owner, 9 December ("The character page is still a mess … We need to frontload some clear battle damage
+      stats; representative magical attacks/special abilities and _their_ battle stats", asks/2026-12-09-campaign-structure.md);
+      the blow with its average, the die, the armour and who goes first under the head, then up to two harms the member
+      can use, strongest first, each by its line and average (BattleLines); contact sheets of the character walk at
+      1280x800 and 390x844, looked at, none below AA

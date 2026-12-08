@@ -20,6 +20,7 @@ import { QualityWords } from './quality-words';
 import { SettingPort } from '../ports/setting-port';
 import { Persona, type Quarter } from '../ports/persona';
 import { CompanySenses } from './company-senses';
+import { BattleLines, type BattleLine } from './battle-line';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
@@ -46,6 +47,8 @@ export interface Bearing { label: string; value: string; quality?: string; again
 // stand (equipment, wounds and conditions counted), how they fight and are fought, their saves, and their skills.
 export interface CharacterSheet {
   qualities: QualityRow[]; fighting: Bearing[]; saves: Bearing[]; skills: SkillRow[];
+  // Their fight in figures, for the head of the page (BattleLines): the blow, the die, the armour, their best.
+  battle?: BattleLine;
   // A specialist's school or domain, which its first spells are of (Orsino's specialists).
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
@@ -177,6 +180,7 @@ export class CharacterSheets {
         fight: Fighting.statMod(scores[id]), check: Math.floor((catalog.quality(c, id) - 10) / 2),
         rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
+      battle: BattleLines.of(catalog, c),
         ...this.specialty(c), ...this.born(c) };
   }
   // The sign and its gifts as the reference says them ("Quick: +2 initiative.").
