@@ -30,8 +30,9 @@ describe("the mill's reason for coming", () => {
     expect(source).toMatch(/Passage exit "[^"]*" is road between yard and to [^"]*when not holds\(captain, yard\)/);
   });
   it('counts the band the prose says: six riders in the barn', () => {
-    expect(source).toMatch(/Person riders "Morrow's riders" nowhere \{[^}]*Numbers 6\./);
-    const said = [...source.matchAll(/\b(one|two|three|four|five|six|seven) riders\b/gi)].map(m => m[1]!.toLowerCase());
+    // The band in the script's cast, in words (OR-8097): six of them, and every count of them the prose says, six.
+    expect(script).toMatch(/^MORROW'S RIDERS: .*\n {4}six human warriors/m);
+    const said = [...`${source}\n${script}`.matchAll(/\b(one|two|three|four|five|six|seven) riders\b/gi)].map(m => m[1]!.toLowerCase());
     expect(said.length).toBeGreaterThan(0);
     expect(new Set(said)).toEqual(new Set(['six']));
   });

@@ -43,9 +43,6 @@ Module oubliette "The mill at the ford" {
   Relation sheltered(group).
   // The premise before any press (OR-8022): the threat as voices through the grate, in the dark; then why the life is
   // down here, its origin's.
-  Person kell "Kell" nowhere {
-    Role "one of Morrow's riders, a sell-sword with a broken nose". Ancestry human. Calling warrior. Pronouns he.
-  }
   // Why the life is down here, its origin's own ({reason}: the origin's where a reason below is named for it, else the
   // default): a fact the life knows from the start, said in the dark after Morrow's threat, and read by a deed that wins
   // Wenna and by a line later play says.
@@ -69,10 +66,6 @@ Module oubliette "The mill at the ford" {
   Relation grateForced(group).
   Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when grateForced(party) "The grate is shut far above. One bar of it is rusted through.".
   // ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
-  Person wenna "Wenna Hale" at pit {
-    Role "the miller's daughter, thrown down for spitting at the captain". Ancestry human. Calling warrior. Pronouns she. Peaceable. Manner grim.
-    Joins "'Then we go up together.' Wenna puts the nail in her belt. 'You lead. I still don't like your face.'".
-  }
   Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put a spy down here to listen for where it's hid. One word about my father and this goes in your eye.'".
   // The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
   // before she trusts you; each once.
@@ -94,14 +87,6 @@ Module oubliette "The mill at the ford" {
   // ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
   // Come up out of the race as soon as the company stands in the cellar with Wenna (the owner, 6 December: a talk, a
   // recruitment, then a fight, quickly); one alone and bare-handed meets them only with its gear back from the heap.
-  Person rats "the race rats" nowhere {
-    Role "the rats of the millrace, fat on the mill's grain". Species rat. Numbers 2. Level 1. Temperament territorial.
-    Arrives at cellar when at(party, cellar) and (travelsWith(wenna, party) or gearBack(party)).
-    Warns "Two rats the size of cats come up out of the race, squealing.".
-    Comes "The rats come at your ankles, all together.".
-    Pleads "The rats slide back into the race and are gone.".
-  }
-  Initially Set encounterXp(rats) to 20.
   Query clear(a: group) means not able(rats) or routed(rats) or yielded(a, rats).
   // ── Knot one: the alarm-bell rope. Cut, the riders asleep in the barn are never woken ────────────────────────────
   Thing bellrope "the alarm-bell rope" at cellar {
@@ -110,9 +95,6 @@ Module oubliette "The mill at the ford" {
     Change cut "Cut the bell-rope" from taut to cut when clear(party) "The rats are between you and the rope.".
   }
   // ── Knot two: the miller, roped to his wheel-shaft in the cellar. Freed, he stands with you in the yard ──────────────────────────
-  Person miller "Aled Hale" at cellar {
-    Role "the miller at the ford, roped to his own wheel-shaft". Ancestry human. Calling warrior. Pronouns he. Peaceable. Manner stoic.
-  }
   // What Morrow's men took off the company when they threw it down: its own gear, thrown in a heap by the
   // wheel-shaft (OpeningHeld: the life begins with nothing in hand), to be taken back in the cellar.
   // Aled, cut loose, says where the silver lies; and, to one who came asking after a sister, where she went. Said in the
@@ -142,24 +124,9 @@ Module oubliette "The mill at the ford" {
   // The road out, the module's own, gated by the world (OR-7772): refused from the yard while Morrow holds it.
   Place to "The road below the mill" is room.
   Passage exit "the ford road down into {town}" is road between yard and to taking 20 minutes opening when not holds(captain, yard) or not at(party, yard) "Morrow stands between you and the ford gate.".
-  Person captain "Captain Morrow" at yard {
-    Role "a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt". Ancestry human. Calling warrior. Level 2. Carries leather. Pronouns he. Temperament territorial. Lair yard.
-    Warns "Captain Morrow turns from the wheel, his axe already out.".
-    Comes "Morrow comes at you across the cobbles.".
-    Pleads "Morrow throws down his axe. 'Enough! Enough. Take your mill.'".
-  }
   // His band of six, asleep in the barn after the night's ride, until the bell wakes them (Numbers: the prose's six).
-  Person riders "Morrow's riders" nowhere {
-    Role "Morrow's band of sell-swords, half-dressed, woken by the bell". Ancestry human. Calling warrior. Level 1. Numbers 6. Pronouns they. Temperament territorial. Lair yard.
-    Arrives at yard when at(party, yard) and state(bellrope, taut) and not beaten(party).
-    Arrives "The bell over the gate clangs.".
-    Warns "Six riders stand at the captain's back, blades out.".
-  }
-  Initially Assert beside(riders, captain).
   // The confrontation, in their own words: who stands in the yard says so, by what the knots left there.
   // A bout, not a killing: whoever goes down first is beaten (the adit badger's rule), so a lost yard is a lesson.
-  Initially Assert yields(captain). Initially Assert yields(riders).
-  Initially Set encounterXp(captain) to 60. Initially Set encounterXp(riders) to 30.
   // ── The resolution: the riders gone, the toll-chest opened, the road down to {town} ─────────────────────────────
   Entity freed_mill: fact "The mill at the ford is the Hales' again, and Morrow's riders are gone.".
   // What is told of the allies is what the life did (OR-7770): Aled opens his chest only if he was cut loose, and

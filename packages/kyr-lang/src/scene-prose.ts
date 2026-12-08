@@ -13,6 +13,14 @@ export class SceneProse {
     const rows = text.split('\n'), script = SceneScript.read(text, file);
     // A thing's state is written as a line under its name, but it is a description, not a saying.
     return script.pages.flatMap(page => {
+      // The glossary's words are conditions, never told; the cast's are who they are, but for their lines (`warns: …`).
+      if (page.kind === 'GLOSSARY') { return []; }
+      if (page.kind === 'CAST') {
+        return page.beats.flatMap(b => {
+          const said = b.kind === 'plain' ? /^(?:joins|warns|comes|pleads|arrives|greets|farewell):\s*(.+)$/.exec(b.text) : null;
+          return said ? [{ ...this.at(rows, b.line, said[1]!, 'narration'), text: said[1]! }] : [];
+        });
+      }
       const parts = page.kind === 'PERSON' || page.kind === 'THING';
       return page.beats.flatMap(b => page.kind === 'THING' && b.kind === 'speech'
         ? [{ ...this.at(rows, b.line, b.words, 'narration'), text: b.words }] : this.told(b, rows, parts));

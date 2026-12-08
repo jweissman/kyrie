@@ -1,6 +1,6 @@
 // The scene script read (Scene.ohm, SceneScript): a file's front matter and its pages, each a run of beats as the
 // author wrote them, with the line each began on. Nothing here is lowered yet (SceneLowering).
-export type PageKind = 'SCENE' | 'SITUATION' | 'EVENT' | 'QUEST' | 'PERSON' | 'ENDING' | 'CHAPTER' | 'THING' | 'GLOSSARY';
+export type PageKind = 'SCENE' | 'SITUATION' | 'EVENT' | 'QUEST' | 'PERSON' | 'ENDING' | 'CHAPTER' | 'THING' | 'GLOSSARY' | 'CAST';
 export interface SceneAct { text: string; line: number }
 interface Said { line: number; acts: SceneAct[] }
 export type Beat =

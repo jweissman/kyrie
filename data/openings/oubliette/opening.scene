@@ -2,7 +2,7 @@
 id: oubliette
 title: The mill at the ford
 description: A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sell-sword, rode all night after forty years of toll-silver, took the mill at midnight and threw you down there with the miller's daughter. At noon he hangs the miller from his own wheel.
-cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Kell), riders (Morrow's riders)
+cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Kell), riders (Morrow's riders), rats (the race rats)
 carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
 ---
@@ -39,6 +39,8 @@ you were thrown out: thrown(you)
 you are thrown out: thrown(you) and at(you, to) and not at(you, yard)
 you are out of it: beaten(you) or paid(you) or slipped(you) or thrown(you)
 you are in the cellar: at(you, cellar)
+you are ready to fight: travelsWith(wenna, you) or gearBack(you)
+the bell can ring: state(bellrope, taut)
 you are in the mill: inMill(you)
 the rats are dealt with: clear(you)
 Aled is roped in the cellar: at(miller, cellar)
@@ -86,6 +88,31 @@ you are still on your feet: not thrown(you)
 your gear lies in the heap: {held_lying}
 your gear is taken up: not {held_lying}
 your gear is not yet back: not gearBack(you)
+---
+## Cast
+CAPTAIN MORROW: Captain Morrow, a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt (in the yard)
+    a human warrior of the second level, in leather; he; territorial, keeps the yard; yields; worth 60
+    warns: Captain Morrow turns from the wheel, his axe already out.
+    comes: Morrow comes at you across the cobbles.
+    pleads: Morrow throws down his axe. 'Enough! Enough. Take your mill.'
+MORROW'S RIDERS: Morrow's riders, Morrow's band of sell-swords, half-dressed, woken by the bell (nowhere)
+    six human warriors of the first level; they; territorial, keeps the yard; yields; worth 30; beside Morrow
+    arrives in the yard when you are in the yard and the bell can ring and Morrow is unbeaten
+    arrives: The bell over the gate clangs.
+    warns: Six riders stand at the captain's back, blades out.
+KELL: Kell, one of Morrow's riders, a sell-sword with a broken nose (nowhere)
+    a human warrior; he
+WENNA HALE: Wenna Hale, the miller's daughter, thrown down for spitting at the captain (in the pit)
+    a human warrior; she; peaceable, grim
+    joins: 'Then we go up together.' Wenna puts the nail in her belt. 'You lead. I still don't like your face.'
+ALED HALE: Aled Hale, the miller at the ford, roped to his own wheel-shaft (in the cellar)
+    a human warrior; he; peaceable, stoic
+THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain (nowhere)
+    two rats of the first level; territorial; worth 20
+    arrives in the cellar when you are in the cellar and you are ready to fight
+    warns: Two rats the size of cats come up out of the race, squealing.
+    comes: The rats come at your ankles, all together.
+    pleads: The rats slide back into the race and are gone.
 ---
 SCENE IN THE PIT at pit
 * Feel through the straw [once; 5 minutes; about: Old straw, a foot deep. Toll-dodgers slept on it.]

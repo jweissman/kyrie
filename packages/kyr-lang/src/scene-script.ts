@@ -107,7 +107,10 @@ export class SceneScript {
   }
   private static page(this: void, _b: Node, header: Node, _e: Node, lines: Node): ScenePage {
     const line = SceneScript.at(header), beats = SceneScript.beats(lines), head = header.children[0]!;
-    if (head.ctorName === 'glossaryHead') { return { kind: 'GLOSSARY', id: 'glossary', head: '', line, beats }; }
+    if (head.ctorName === 'glossaryHead') {
+      const cast = /Cast/.test(head.sourceString);
+      return { kind: cast ? 'CAST' : 'GLOSSARY', id: cast ? 'cast' : 'glossary', head: '', line, beats };
+    }
     const [, kind, , id] = head.children as [Node, Node, Node, Node];
     const named = SceneScript.named(`${id.children[0]!.sourceString}${id.children[1]!.sourceString}`);
     return { kind: kind.sourceString as PageKind, ...named ?? { id: id.children[0]!.sourceString,
