@@ -207,7 +207,9 @@ export interface Frame {
 export type Request =
   | { kind: 'catalog' }
   | { kind: 'setting'; campaign: string }
-  | { kind: 'world'; seed: string; terrain?: string }
+  // opening: the stock opening the life will be asked to begin in, as set-out's ("none" for none); unsaid, its
+  // country's own (StockOpenings.chosen). The origins' openings are told only where none is (Origins.told, OR-8021).
+  | { kind: 'world'; seed: string; terrain?: string; opening?: string }
   // The seed a new life's world is drawn from where none is named: the engine's, so that every client's new life
   // begins where the setting says a new life begins (FreshSeeds: the reference game's first town).
   // A new life's seed; one whose first country is a people's own, where a people is asked (FreshSeeds.home).

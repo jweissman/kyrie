@@ -14,7 +14,12 @@ import { Typography } from '../src/presentation/typography';
 describe('the opening while the world is made', () => {
   it('is the origin\'s own first page, the same the opening then tells, and not told again by the first place', async () => {
     const host = new EngineHost(() => undefined);
-    const setting = await host.handle({ kind: 'world', seed: 'iscoed' } as never) as Setting;
+    // With the stock opening the country names (the adit, iscoed's), the life's first page is that opening's, and no
+    // origin's page is told while the world is made (OR-8021: a forest had risen behind words never the life's).
+    const stocked = await host.handle({ kind: 'world', seed: 'iscoed' } as never) as Setting;
+    expect(stocked.origins?.filter(o => o.opening).map(o => o.id)).toEqual([]);
+    // A life with no stock opening (opening "none", as begin is asked below) is told its origin's own first page.
+    const setting = await host.handle({ kind: 'world', seed: 'iscoed', opening: 'none' } as never) as Setting;
     const opening = setting.origins?.find(o => o.id === 'drove')?.opening;
     expect(opening?.title).toBe('Down the drove road');
     expect(opening?.beats[0]).toBe("Eleven days you have walked Bran ap Ifor's drove down from the fells to sell. The last "
