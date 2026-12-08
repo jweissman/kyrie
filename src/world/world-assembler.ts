@@ -95,7 +95,7 @@ export class WorldAssembler {
     const vocabulary = Content.vocabulary();
     // The country as drawn for this seed and ask, its own copy (drawn once: see WorldDrawings).
     const { region, context, eligibility, placements, library, heralds, standing } =
-      await WorldDrawings.of(seed, base, options);
+      await WorldDrawings.of(seed, base, options, options.countries);
     region.calendar = RegionWeather.year(new Expressions(RandomStreams.key(seed, 'world', 'calendar')));
     // One protagonist, with an origin in this world; or a company, each with an old acquaintance somewhere in it.
     const origin = options.origin ? (await Origins.load(base)).find(o => o.manifest.id === options.origin) : undefined;

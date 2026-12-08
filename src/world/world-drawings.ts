@@ -1,5 +1,7 @@
 import type { DeemValue } from 'deem';
 import type { BundleSource } from '../campaign/bundle-source';
+import type { CountryCache } from '../campaign/country-cache';
+import { TextHash } from 'kyr-lang';
 import { Countries } from './countries';
 import { PlaceNames } from './place-names';
 import { Provinces } from './provinces';
@@ -29,12 +31,13 @@ type Own = Pick<Drawing, 'region' | 'context' | 'eligibility' | 'placements'>;
 export class WorldDrawings {
   private static readonly kept = new WeakMap<BundleSource, Map<string, Promise<Drawing>>>();
   static readonly held = 4;
-  static async of(seed: string, base: BundleSource, ask: Ask = {}): Promise<Drawing> {
+  // by: the countries a player's starts keep (CountryCache), where its store keeps the drawing on disk beside them.
+  static async of(seed: string, base: BundleSource, ask: Ask = {}, by?: CountryCache): Promise<Drawing> {
     const kept = this.kept.get(base) ?? new Map<string, Promise<Drawing>>(), key = this.key(seed, ask);
     this.kept.set(base, kept);
     let drawing = kept.get(key);
     if (!drawing) {
-      drawing = Costs.timed('drawing', () => this.draw(seed, base, ask));
+      drawing = this.read(by, key) ?? this.written(by, key, Costs.timed('drawing', () => this.draw(seed, base, ask)));
       kept.set(key, drawing);
       // One that failed is not kept: asked again, it is drawn again (and fails again, saying why).
       drawing.catch(() => { if (kept.get(key) === drawing) { kept.delete(key); } });
@@ -42,6 +45,25 @@ export class WorldDrawings {
     }
     const { region, context, eligibility, placements, ...shared } = await drawing;
     return { ...structuredClone({ region, context, eligibility, placements } satisfies Own), ...shared };
+  }
+  // Kept on disk where the countries kept have a store (OR-7850: a life set out into a kept country had drawn its
+  // country again to ask where it begins, 0.15 s), under the tree's content hash: what it reads of the source is the
+  // tree's own files. Only a cache: one that will not read is drawn again.
+  private static file(by: CountryCache, key: string): string { return `${by.store!.content}-drawing-${TextHash.of(key)}`; }
+  private static read(by: CountryCache | undefined, key: string): Promise<Drawing> | undefined {
+    const text = by?.store?.readNow?.(this.file(by, key));
+    if (!text) { return undefined; }
+    try {
+      const kept = JSON.parse(text) as { key: string; drawing: Drawing };
+      return kept.key === key ? Promise.resolve(kept.drawing) : undefined;
+    } catch { return undefined; }
+  }
+  private static written(by: CountryCache | undefined, key: string, drawing: Promise<Drawing>): Promise<Drawing> {
+    const store = by?.store;
+    if (store?.write) {
+      by!.writes(drawing.then(d => store.write!(this.file(by!, key), JSON.stringify({ key, drawing: d }))));
+    }
+    return drawing;
   }
   // Every drawing let go, so that the next is drawn afresh (for the specs that compare the two).
   static forget(base: BundleSource): void { this.kept.delete(base); }

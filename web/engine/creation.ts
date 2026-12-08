@@ -262,9 +262,11 @@ export class Creation {
   // Only the reasons the country offers for coming into it (generate's origins), where nothing else of it is asked: a
   // life begun by name with no past (PlayTool.given) had drawn the country's names for a protagonist it never made
   // (a seventh of a second of every scripted start: OR-7774).
-  static async origins(seed: string, source: BundleSource = Scenarios.source()): Promise<Setting['origins']> {
+  // kept: the countries a player's starts keep, which keep its drawing on disk where they have a store (OR-7850).
+  static async origins(seed: string, source: BundleSource = Scenarios.source(), kept?: CountryCache)
+    : Promise<Setting['origins']> {
     await ParsePack.ready();
-    const { region, placements } = await WorldDrawings.of(seed, source, {});
+    const { region, placements } = await WorldDrawings.of(seed, source, {}, kept);
     return Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
   }
   // The country first, then what is set in it. Its texts are the same whoever comes into it for the same reason (only
