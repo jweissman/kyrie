@@ -14,6 +14,14 @@ export class AimSaid {
     if (offered) { return { text: this.title(offered.text), followed: false, offered: offered.id }; }
     return glanced ? { text: glanced, followed: false } : undefined;
   }
+  // The aim followed, as the resting scene keeps it in view (OR-8140): its title, and how far along it is where its
+  // parts are counted ("Free the miller · 1 of 3 done"), from the aim's own parts (AimParts), never its words.
+  static resting(screen: Screen): string | undefined {
+    const followed = screen.aims?.find(a => a.followed);
+    if (!followed) { return undefined; }
+    const parts = followed.parts ?? [], done = parts.filter(p => p.done).length;
+    return `${this.short(followed.text)}${parts.length > 1 ? ` · ${done} of ${parts.length} done` : ''}`;
+  }
   // An aim by its first clause, as a title: what the aim is, before what it says of it.
   static title(aim: string): string {
     return /^[^,;:.!?]+/.exec(aim)?.[0]?.trim() ?? aim;

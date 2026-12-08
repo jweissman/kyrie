@@ -94,6 +94,7 @@ export class Told {
       <h1 className="place" data-id="place">{Typography.curl(Words.upper(frame.screen.place.name))}</h1>
       <Stage.When frame={frame} {...app ? { app } : {}} />
       <Stage.Purse screen={frame.screen} />
+      <Stage.Aim screen={frame.screen} />
     </>;
   }
   // Where the company left off, taken up again: what it is about, and the last thing it did.

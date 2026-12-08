@@ -17,6 +17,7 @@
 .when .depth { color: var(--ivory); }
 /* The purse, quiet under where and when (CL-66). */
 .stage-purse { margin: 2px 0 0; font: 500 11.5px/1.5 var(--do); letter-spacing: .06em; color: var(--dim); }
+.stage-aim { margin: 2px 0 0; font: 450 13px/1.45 var(--do); color: var(--dim); max-width: 46ch; }
 .when::before { content: ''; flex: none; width: 20px; height: 2px; margin-right: -2px; background: var(--faint); }
 /* The place's own mark in place of the hour's (see PlaceMark): its kind said in words, and a short neutral dash, dim
    with nothing new. Neither dash takes a tone: the Atlas's colours are the menu's action rows' alone (OR-513). */
