@@ -21,10 +21,10 @@ export class LintSource {
     const declares = new RegExp(`\\b${keyword}\\s+${local}\\b`);
     const path = resolve(this.root, campaign), file = campaign.endsWith('.json') && existsSync(path);
     if (!file && !this.drawn.has(campaign)) { return ''; }
-    const found = module && file ? this.files(this.bundle(path, module)).filter(f => declares.test(this.text(f))) : [];
+    const found = module && file ? this.declaring(this.files(this.bundle(path, module)), declares) : [];
     // (Not the shared rules': a name a module shares with them is declared there too.)
-    const hits = found.length ? found : (this.data ??= this.files(join(this.root, 'data'))
-      .filter(f => !f.includes('/data/rules/'))).filter(f => declares.test(this.text(f)));
+    const hits = found.length ? found : this.declaring(this.data ??= this.files(join(this.root, 'data'))
+      .filter(f => !f.includes('/data/rules/')), declares, module);
     // Of two in data, the one in a directory of its module's name (walk's riot_breaks, not Tessary's).
     const mine = hits.length > 1 && module ? hits.filter(f => f.includes(`/${module}/`)) : hits;
     if (mine.length !== 1) { return ''; }
@@ -33,6 +33,19 @@ export class LintSource {
     const place = SceneModules.is(mine[0]!) ? SceneMap.at(text, line, lines[line - 1]!.search(/\S/) + 1) : undefined;
     return place ? `${mine[0]!.slice(this.root.length + 1)}:${place.line}:${place.column}: `
       : `${mine[0]!.slice(this.root.length + 1)}:${line}: `;
+  }
+  // The files that declare it: of the Kyr as written first, and only where none does, of the scene scripts lowered (a
+  // folder's scripts are lowered at once, which across data/ costs seconds: the corpus raised, OR-7825).
+  // Those in a directory of its module's name are read first (walk's riot_breaks, not Tessary's).
+  private static declaring(files: readonly string[], declares: RegExp, module?: string): string[] {
+    const mine = files.filter(f => !!module && f.includes(`/${module}/`));
+    for (const group of [mine, files.filter(f => !mine.includes(f))]) {
+      for (const scripts of [false, true]) {
+        const hits = group.filter(f => SceneModules.is(f) === scripts && declares.test(this.text(f)));
+        if (hits.length) { return hits; }
+      }
+    }
+    return [];
   }
   // The directory of the campaign's module of that id, by its bundle.
   private static bundle(path: string, module: string): string | undefined {

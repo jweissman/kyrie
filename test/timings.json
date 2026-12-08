@@ -1265,7 +1265,7 @@
     "test/small/indicator-condition.test.ts": 12,
     "test/small/indicator-witness.test.ts": 32,
     "test/small/intent-catalogue.test.ts": 8,
-    "test/small/intention-lint.test.ts": 1281,
+    "test/small/intention-lint.test.ts": 2080,
     "test/small/journey-fold.test.ts": 2,
     "test/small/journey-land-once.test.ts": 161,
     "test/small/journey-reader.test.ts": 2463,
