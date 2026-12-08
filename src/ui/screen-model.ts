@@ -75,9 +75,11 @@ export class ScreenModel {
     const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped);
     const dark = view.observations.some(o => o.id === 'darkness'), stakes = Stakes.of(campaign), owed = Owed.of(campaign);
     const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
+    // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
+    const asked = new Set(frame.offered.flatMap(a => a.speaker ? [a.speaker] : []));
     // Each person in the one painting they are met in wherever they are (see Portraits).
     const rows = this.stack(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
-      ...this.marks(campaign, p.id, { along, stakes, owed }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
+      ...this.marks(p.id, { along, stakes, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
       ...scene.says.has(p.id) ? { says: scene.says.get(p.id)! } : {},
       ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? []) })));
     const screen: Screen = {
@@ -120,10 +122,9 @@ export class ScreenModel {
   // How someone here stands to the company: with it, one it has a stake in, one with something to be asked now (not
   // only written: the hobs' Gaffer, whose terms wait on a parley, had been led "Talk to the Gaffer" onto nothing to
   // say, M21's PL-20), one with something for it now (see Owed).
-  private static marks(campaign: Campaign, id: string,
-    sets: { along: Set<string>; stakes: Set<string>; owed: Set<string> }) {
+  private static marks(id: string, sets: Record<'along' | 'stakes' | 'owed' | 'asked', Set<string>>) {
     return { ...sets.along.has(id) ? { companion: true } : {}, ...sets.stakes.has(id) ? { stake: true } : {},
-      ...campaign.offered().some(a => a.speaker === id) ? { asked: true } : {},
+      ...sets.asked.has(id) ? { asked: true } : {},
       ...sets.owed.has(id) ? { owed: true } : {} };
   }
   // Whoever travels with the company is with it, not met where it is.

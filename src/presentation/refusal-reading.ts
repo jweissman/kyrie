@@ -40,7 +40,8 @@ export class RefusalReading {
     if (!actor || !refusals.length || !gated.size) { return []; }
     const served = world.apply(refusals.map(r => ({ kind: 'retract' as const,
       call: ModuleWriter.call('refusesService', ...r.args) })));
-    const legal = new Set(campaign.offered().map(a => a.id)), refusing = new Set(refusals.map(r => r.args[0]!));
+    const legal = new Set(PlayerRevision.of(campaign).offered.map(a => a.id));
+    const refusing = new Set(refusals.map(r => r.args[0]!));
     const opened = campaign.operators.applicable(served, actor, gated).filter(op => !legal.has(op.id));
     // As the page would offer them, each with the one who refuses it.
     const refused = PlayerView.offer(campaign, opened).flatMap(row => {
