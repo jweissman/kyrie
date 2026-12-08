@@ -28,6 +28,7 @@ import { QuantityLeads } from './leads';
 import { QuantityPainted } from './painted';
 import { QuantityOrigins } from './origins';
 import { QuantityEarnings } from './earnings';
+import { QuantitySaving } from './saving';
 import { Reckon } from './reckon';
 import { QuantityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
@@ -73,7 +74,9 @@ export class Quantity {
       for (const seed of seeds) { r.countries.push(await QuantityCountry.read(seed)); console.error(`read ${seed}`); }
     }
     if (groups.includes('stranded')) { r.stranded = await ActivationCensus.stranded(seeds); }
-    if (groups.includes('economy')) { r.earnings = await QuantityEarnings.run(); console.error('economy'); }
+    if (groups.includes('economy')) {
+      r.earnings = await QuantityEarnings.run(); r.saving = await QuantitySaving.run(); console.error('economy');
+    }
     if (groups.includes('paintings')) { r.painted = await QuantityPainted.run(lives); console.error('paintings'); }
     return r;
   }

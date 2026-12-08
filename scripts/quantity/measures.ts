@@ -7,6 +7,7 @@ import type { Ladder } from './ladder';
 import type { Painted } from './painted';
 import type { Found } from './origins';
 import type { Earned } from './earnings';
+import type { Saved } from './saving';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
@@ -21,7 +22,9 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   callings?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[];
   // Each life's purse over its first three expeditions, on the page's seeds (QuantityEarnings).
-  earnings?: Earned[] }
+  earnings?: Earned[];
+  // Each reference life's seven expeditions, with the old hand taken on and never (QuantitySaving).
+  saving?: Saved[] }
 // A number as read: one for the measure, and where it is read per seed or walk, each (a band holds each).
 export interface Reading { value: number | null; each?: Record<string, number>; note: string }
 // band: held between a floor and a ceiling (either may be open); up, down: a ratchet that may only rise, or only
@@ -35,7 +38,8 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
-  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse';
+  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse'
+  | 'saved' | 'piled' | 'spentShare';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -227,6 +231,18 @@ export class QuantityMeasures {
     { id: 'purse', label: '3. The first return\'s purse, the median life (coin)', kind: 'band', floor: 26, ceiling: 250,
       why: 'poor at the start, so that the economy matters (composition by contrast), yet a first return reaches the '
         + 'first rung (26 to 250) and never the second', read: 'purse' },
+    // Something worth saving for, over the reference lives (scripts/quantity/saving.ts; OR-5443, OR-6800: read on s0
+    // alone it moved with the dice, so held over several lives, its first values main's on 8 December).
+    { id: 'saved', label: '3. Lives in which the old hand is saved for, bought, and changes the expedition after (%)',
+      kind: 'up', why: 'something in the first town worth saving for: the same trips until the purse first holds her '
+        + 'price, her hire at the next, and the trips after otherwise (OR-5443); each life\'s reason said',
+      read: 'saved' },
+    { id: 'piled', label: '3. Coin piled at the fifth return, the median reference life', kind: 'down',
+      why: 'an economy no flatter: what the purse holds at the fifth return falls as the town gives it more to want '
+        + '(OR-5443, EconomyLoop.flat)', read: 'piled' },
+    { id: 'spentShare', label: '3. Share of the third to fifth trips\' takings spent, the median reference life (%)',
+      kind: 'up', why: 'an economy no flatter: what the later trips bring home is spent, not piled (OR-5443)',
+      read: 'spentShare' },
     // Painting misses in a new life's first steps (the owner, 27 November: scripts/quantity/painted.ts).
     { id: 'unpainted', label: '11. Frames of a new life\'s first five steps with no painting, one against the sky, or a '
       + 'talk with no portrait (%)', kind: 'band', ceiling: 2, why: 'the painting is the place (the resting scene) and a '

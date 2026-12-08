@@ -7,6 +7,7 @@ import type { Trip } from './expeditions';
 import { QuantityPainted } from './painted';
 import { QuantityDays } from './days';
 import { QuantityEarnings } from './earnings';
+import { QuantitySaving } from './saving';
 
 // How each quantity is worked out from what was read (see QuantityMeasures for what each is held to).
 export class Reckon {
@@ -362,4 +363,8 @@ export class Reckon {
   static fresh(r: Readings): Reading { return QuantityEarnings.fresh(r.earnings); }
   static owed(r: Readings): Reading { return QuantityEarnings.owed(r.earnings); }
   static purse(r: Readings): Reading { return QuantityEarnings.purse(r.earnings); }
+  // Something worth saving for, over the reference lives (QuantitySaving, OR-6800).
+  static saved(r: Readings): Reading { return QuantitySaving.saved(r.saving); }
+  static piled(r: Readings): Reading { return QuantitySaving.piled(r.saving); }
+  static spentShare(r: Readings): Reading { return QuantitySaving.spent(r.saving); }
 }

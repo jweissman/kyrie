@@ -172,8 +172,10 @@ against the same life never taking her on):
 - The first four trips are the same either way. The life saves to her price by the fourth return (415 coin) and takes
   her on before the fifth. The fifth goes as it did: there is nothing there to go round.
 - The sixth goes otherwise: the band the company went round alone, it fights with her.
-- **Held:** test/worth-saving-for proves it, and holds the flatness by scripts/economy-loop.json (piled only falls,
-  spent only rises).
+- **Held:** test/worth-saving-for proves she is taken on at her price once the purse holds it; the world gate's
+  economy group holds, over seven reference lives (scripts/quantity/saving.ts, OR-6800), the share of lives in which
+  she is saved for and changes the expedition after, and the flatness (piled only falls, spent only rises), in
+  ratchets.json (`quantity.saved`, `quantity.piled`, `quantity.spentShare`). Read on s0 alone they moved with the dice.
 
 ## What is still flat (rows filed)
 

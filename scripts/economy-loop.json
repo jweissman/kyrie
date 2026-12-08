@@ -1,4 +1,0 @@
-{
- "about": "How flat the reference loop's economy is (scripts/economy-loop.ts's flat, OR-5443): the coin piled at the fifth return on s0 (only falls), and the share in hundredths of what the third to fifth trips earned that was spent (only rises). Held by test/worth-saving-for. Before OR-5443: 465 and 12.",
- "flat": { "piled": 315, "spent": 43 }
-}
