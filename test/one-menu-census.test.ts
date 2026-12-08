@@ -9,6 +9,7 @@ import { AsMeant } from './support/as-meant';
 import { HonestPlayer } from './support/honest-player';
 import { MenuCensus, type Counted } from './support/menu-census';
 import { ContinuityCensus } from '../scripts/continuity-census';
+import kept from '../ratchets.json';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): on every resting page of the census's
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
@@ -66,8 +67,11 @@ describe('every resting page of the census walks', () => {
       console.log(`${w.name}: pages per place ${mean(paged.map(p => p.of))} (most ${Math.max(0, ...paged.map(p => p.of))}),`
         + ` turned through ${mean(paged.map(p => p.top))} (most ${Math.max(0, ...paged.map(p => p.top))})`);
       expect(pages.length).toBeGreaterThan(turns.length / 4);
-      // Since OR-8098 the pages are four rows at most, as many as the place needs, turned by the frame's own controls:
-      // the count is printed, held by no ceiling (before OR-1495 Something else… had turned through 10.2, 6.9 and 8.8).
+      // Since OR-8098 the pages are four rows at most, a page for each kind, turned by the frame's own controls: pages
+      // per place held by a ratchet that only falls (the lead's ceiling is six; a town's hub of twenty-odd ways is what
+      // holds it above: before OR-1495 Something else… had turned through 10.2, 6.9 and 8.8).
+      const ceiling = (kept as Record<string, { value: number } | undefined>)[`menu-pages.${w.name}`]?.value ?? 6;
+      expect(Number(mean(paged.map(p => p.of)))).toBeLessThanOrEqual(ceiling);
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
       met.set(w.name, across);
       expect(wrong).toEqual([]);

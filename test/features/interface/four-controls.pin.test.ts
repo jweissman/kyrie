@@ -35,9 +35,10 @@ describe('Interface › The question\'s controls', () => {
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0).question!.place!, second = page(1).question!.place!;
     expect([first.rows.length, first.promoted]).toEqual([4, 4]);
-    // Four, always (OR-8098): Back greyed with nowhere to go back to, and the next page, never a row.
+    // Four, always (OR-8098): Back greyed with nowhere to go back to, and the next page named by the kind it begins
+    // (the yard's ways both among the four, its people first: "People ›"), never a row.
     expect(first.controls.map(c => [c.label, c.command ?? c.disabled])).toEqual([['Back', 'Nowhere to go back to'],
-      ['Next page', 'focus:page:1']]);
+      [expect.stringMatching(/^(People|Things|Yourself) ›$/), 'focus:page:1']]);
     expect(second.rows.length).toBeLessThanOrEqual(4);
     expect(second.controls.map(c => [c.label, c.command])).toContainEqual(['Back', 'focus:page:0']);
     // The page: the acts as rows, the controls on the menu's last line, each by the engine's id.

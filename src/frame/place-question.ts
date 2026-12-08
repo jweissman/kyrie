@@ -4,6 +4,7 @@ import type { Offered } from '../presentation/offer';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
 import { Attending } from '../presentation/attending';
+import { Spent } from '../presentation/spent';
 import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
@@ -101,6 +102,20 @@ export class PlaceQuestion {
   }
   // Each row the company has done here with nothing new to give, or a way to a place with nothing new for now, said
   // spent (Glance.spent, Glance.idle: Spent, OR-6700), for every client to draw grey.
+  // What never stands on the pages past the four (OR-8098, the lead's call of 10 December: "sanely ordered and
+  // hierarchized"): what is spent here (Glance.spent: done with nothing new, the owner's ruling of 1 December: never in
+  // the four; past them, off the pages until it is renewed), and the rules' tries at a way (pushing, listening at a
+  // padlock: Spent.tried), which its own act, or the way, stands for.
+  // Never a way itself (a way to a place with nothing new is still the way out), and a try only where something else
+  // stands for its way (the thief's wrench at the padlock; with none, pushing and listening are all there is).
+  private static gone(spent: ReadonlySet<string>, c: Choice, all: Choice[]): boolean {
+    const way = /^(exit|travel):/.test(c.id), of = /^(exit:[^/]+)\//.exec(c.id)?.[1];
+    if (of) {
+      return this.tried(c) && all.some(x => (x.id === of || x.id.startsWith(`${of}/`)) && !!x.command && !this.tried(x));
+    }
+    return !way && (spent.has(c.id) || (!!c.command && spent.has(c.command)));
+  }
+  private static tried(c: Choice): boolean { return Spent.tried.has((c.command ?? '').split('(')[0]!); }
   private static greyed(frame: Pick<Frame, 'leaf'>, asked: PlaceAsked | undefined): PlaceAsked | undefined {
     const g = frame.leaf.glance, spent = new Set(g?.spent ?? []), idle = new Set(g?.idle ?? []);
     if (!asked || (!spent.size && !idle.size)) { return asked; }
@@ -116,9 +131,10 @@ export class PlaceQuestion {
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
     const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)];
-    const far = this.far(frame);
-    const rest = [...bumped, ...own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
-      && !far.has(c.command ?? c.id) && !this.idle(frame, menu, c, led))];
+    const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
+    const kept = own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
+      && !far.has(c.command ?? c.id) && !this.gone(spent, c, own) && !this.idle(frame, menu, c, led));
+    const rest = [...bumped, ...kept];
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room - reserved) {
       const rows = [...four, ...rest];
@@ -156,8 +172,13 @@ export class PlaceQuestion {
   private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode,
     at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }, page: number): PlaceAsked {
     const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
-    const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(rows).map((r, i) => ({ rows: r, label: '',
-      groups: this.within(groups, i * this.room, r.length) }))];
+    // A page for each kind (the lead's call, 10 December: the four, then ways, people, things, yourself, a kind with
+    // more than four paging within itself), each under its heading, the next page named by its kind where it begins.
+    const kinds = groups.map((g, i) => ({ g, rows: rows.slice(g.at, groups[i + 1]?.at ?? rows.length) }));
+    const before = rows.slice(0, groups[0]?.at ?? rows.length);
+    const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(before).map(r => ({ rows: r, label: '' })),
+      ...kinds.flatMap(k => this.chunk(k.rows).map((r, i) => ({ rows: r, label: i ? '' : this.short(k.g.label),
+        groups: [{ label: k.g.label, at: 0 }] })))];
     return this.pager(menu, pages, { page, promoted: at.four.length });
   }
   // The question's pages turned by the frame's two quiet controls (OR-8098; the owner, 9 December: "we should _never_
@@ -173,7 +194,8 @@ export class PlaceQuestion {
     const back = n ? `focus:page:${n - 1}` : out;
     const controls: Choice[] = [...back ? [{ id: this.back, label: 'Back', tone: 'way' as const, command: back }]
       : pages.length > 1 ? [{ id: this.back, label: 'Back', tone: 'way' as const, disabled: 'Nowhere to go back to' }]
-        : [], ...last ? [] : [{ id: this.more, label: 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }]];
+        : [], ...last ? [] : [{ id: this.more, label: pages[n + 1]!.label ? `${pages[n + 1]!.label} ›`
+          : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }]];
     return { rows: shown.rows, promoted: n ? 0 : promoted, page: { at: n, of: pages.length, top: pages.length },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {},
       marks: { ...marks, ...last ? {} : { [this.more]: this.held(menu, marks, pages.slice(n + 1)) },
@@ -240,6 +262,8 @@ export class PlaceQuestion {
   private static at(ranked: Map<string, number>, c: Choice): number {
     return ranked.get(c.id) ?? ranked.get(c.command ?? '') ?? Number.MAX_SAFE_INTEGER;
   }
+  // A kind's page as the control that turns to it names it: "People ›".
+  private static short(label: string): string { return label.replace(/ (from here|here)$/, ''); }
   static readonly kinds: Kind[] = [
     { id: 'ways', label: 'Ways from here' }, { id: 'people', label: 'People here' },
     { id: 'things', label: 'Things here' }, { id: 'yours', label: 'Yourself' }];

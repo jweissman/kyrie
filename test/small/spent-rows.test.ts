@@ -51,11 +51,13 @@ describe('Spent: done here with nothing new to give', () => {
     let now = read(t);
     expect(now.spent).toContain(rummage);
     expect(now.four).not.toContain(rummage);
-    expect(now.row?.spent).toBe(true);
+    // Off the place's pages until it is renewed (OR-8098, the lead's call of 10 December), where it had been grey.
+    expect(now.row).toBeUndefined();
     // The loft changed: its lamp lit. What was tried there may give something new.
     await t.journey.step('Light the loft\'s lamp');
     now = read(t);
     expect(now.spent).not.toContain(rummage);
+    expect(now.row).toBeDefined();
     expect(now.row?.spent).toBeUndefined();
     // Tried again, it rests five world days (Spent.days), then comes back.
     await t.journey.step('Rummage through the old straw');
