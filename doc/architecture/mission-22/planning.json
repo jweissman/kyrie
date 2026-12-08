@@ -253,7 +253,11 @@
    "OR-7985",
    "OR-7986",
    "OR-7987",
-   "OR-7537"
+   "OR-7537",
+   "OR-8002",
+   "OR-8003",
+   "OR-2324",
+   "OR-7989"
   ],
   "outside": {
    "OR-7632": "Gate 3's compile/bind budget: the Instruments maturity track, not a defect a first-hour player meets",

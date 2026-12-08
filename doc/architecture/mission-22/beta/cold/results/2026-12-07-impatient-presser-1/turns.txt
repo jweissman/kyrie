@@ -1,0 +1,157 @@
+> look
+> press Set out now
+> press #1
+> press #1
+> press #1
+> press #1
+> press #2
+> press #1
+> press #1
+> press #3
+> press #2
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> press Go on
+> press #2
+> press #1
+> press #1
+> press #2
+> press #1
+> press #1
+> press #1
+> press #2
+> press Take your leave
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #2
+> press #2
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #6
+> press The compass
+> shot
+> press To the landing
+> press #1
+> press #1
+> press Take your leave
+> press Something else
+> press woman in black
+> look
+> press #1
+> press #1
+> press Take your leave
+> press #1
+> press #2
+> press #1
+> press Take your leave
+> press Your character
+> press #1
+> press Read the notice
+> press Look up at the hill
+> press Something else
+> press #5
+> press Other ways
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> press Into the old stones
+> press #1
+> press #1
+> press The compass
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> look
+> press #1
+> press #1
+> press #1
+> press The compass
+> press Your character
+> press #1
+> press To the country
+> press ←
+> press Something else
+> press Something else
+> press Other ways
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> look
+> press Into the old stones
+> press The compass
+> press More…
+> press More…
+> press More…
+> press More…
+> press More…
+> press To the old tree
+> press Something else
+> press To the shrine
+> press Talk to Leif
+> look
+> press Ask about the noises
+> press Take your leave
+> press Something else
+> press Something else
+> press Other ways
+> press More of other ways
+> press To the churchyard
+> press Down to the crypt
+> press To the ossuary
+> press Attack the man
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> press Go on
+> press Look at the black candle
+> press Pinch out
+> press Turn back
+> press Out to the churchyard
+> press Something else
+> press Something else
+> press Other ways
+> press More of other ways
+> press To the shrine
+> press Tell Leif
+> look
+> press #1
+> press Ask for news
+> press Take your leave
+> press Climb the tower
+> press Something else
+> press Something else
+> press Other ways
+> press More of other ways
+> look
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> press More of other ways
+> look

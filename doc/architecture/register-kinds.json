@@ -4660,8 +4660,8 @@
   "OR-2324": {
    "kind": "defect",
    "was": "requirement",
-   "pri": "P2",
-   "why": "a row that says an act and opens a talk without it: an act that lies"
+   "pri": "P1",
+   "why": "a row that says an act and opens a talk without it: an act that lies; P1 since 7 December: a phone cold round met it on every led talk, seven times"
   },
   "OR-2325": {
    "kind": "defect",
