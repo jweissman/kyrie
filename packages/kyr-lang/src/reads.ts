@@ -1,4 +1,5 @@
 import type { Change, Module, Predicate, Query, Value } from './module';
+import { ComputedRelations } from './computed-relations';
 
 type Part = Predicate | Value | Change;
 
@@ -10,7 +11,7 @@ export class Reads {
   private static readonly byName = new WeakMap<Module, Map<string, Query>>();
   static names(module: Module, parts: readonly (Part | undefined)[]): string[] {
     const queries = this.queries(module), names = new Set<string>();
-    for (const part of parts) { if (part) { this.visit(part, queries, names); } }
+    for (const part of parts) { if (part) { this.visit(part, { module, queries }, names); } }
     return [...names].sort();
   }
   private static queries(module: Module): Map<string, Query> {
@@ -19,7 +20,7 @@ export class Reads {
     return queries;
   }
   // (What a part reads keyed by the one thing it asks of: KeyedReads.)
-  private static visit(part: Part, queries: Map<string, Query>, names: Set<string>) {
+  private static visit(part: Part, at: { module: Module; queries: Map<string, Query> }, names: Set<string>) {
     switch (part.kind) {
       case 'call': {
         if (names.has(part.name)) { return; }
@@ -31,20 +32,22 @@ export class Reads {
         // Whether something is within an area is where it is (see ComputedRelations): a rule asking it is asked again
         // when the company moves (the Lull's friction F3, LUL-03: never, before).
         if (part.name === 'within') { names.add('at'); }
-        const query = queries.get(part.name);
-        if (query) { this.visit(query.body, queries, names); }
+        // Whether one sees another is what its condition of being seen reads (OR-8041).
+        if (part.name === 'sees') { for (const p of ComputedRelations.sights(at.module)) { this.visit(p, at, names); } }
+        const query = at.queries.get(part.name);
+        if (query) { this.visit(query.body, at, names); }
         return;
       }
-      case 'not': this.visit(part.value, queries, names); return;
+      case 'not': this.visit(part.value, at, names); return;
       case 'and': case 'or': case 'compare': case 'arith':
-        this.visit(part.left, queries, names); this.visit(part.right, queries, names); return;
-      case 'count': this.visit(part.of, queries, names); return;
+        this.visit(part.left, at, names); this.visit(part.right, at, names); return;
+      case 'count': this.visit(part.of, at, names); return;
       // A change reads what its guard does (Change.when), as well as writing what it names.
       case 'assert': case 'retract':
-        this.visit(part.call, queries, names); if (part.when) { this.visit(part.when, queries, names); } return;
+        this.visit(part.call, at, names); if (part.when) { this.visit(part.when, at, names); } return;
       case 'set': case 'increase': case 'decrease':
-        this.visit(part.call, queries, names); this.visit(part.value, queries, names);
-        if (part.when) { this.visit(part.when, queries, names); }
+        this.visit(part.call, at, names); this.visit(part.value, at, names);
+        if (part.when) { this.visit(part.when, at, names); }
         return;
       default: return;
     }

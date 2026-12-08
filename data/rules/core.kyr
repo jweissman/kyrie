@@ -73,6 +73,9 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // Someone or something in a place of an area, however deep ("within(party, cherrett_lodging)": the parlour, the
   // stair or her room). Computed, as distinct is, of what is bound: never asserted.
   Relation within(entity, place).
+  // Whether one sees someone or something: anything not seen only by some (Person … Seen when), or one whose condition
+  // holds with the one looking as its viewer. Computed, as within is: never asserted (OR-8041).
+  Relation sees(group, entity).
   Relation closed(place). Relation indoors(place). Relation settled(place).
   Relation peaceable(group). Relation routed(group).
   // A fight with a band its author says yields (Initially Assert yields(lads).) is a bout, not a killing: it is over at

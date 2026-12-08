@@ -89,7 +89,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Measure patience(group).
   // A company that yielded to it in a bout (see yields) is not set upon again by it.
   Query confronts(g: group, c: group) means together(g, c) and company(c) and able(g) and not routed(g)
-    and not tolerates(g, c) and not assails(g, c) and not captured(g, c) and not yielded(c, g).
+    and not tolerates(g, c) and not assails(g, c) and not captured(g, c) and not yielded(c, g) and sees(c, g).
   // Whether anyone of a temperament stands where a company does: what every rule a temperament meets the company by
   // asks, said first and asked from the company's place (the few there), so that a watch with no one there asks no
   // more of the rest; asked from the temperaments, every rule had gone through all of them every watch (AX-10).
@@ -115,6 +115,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Rule temper_rallies when routed(?g) and refuge(?g, ?r) and at(?g, ?r) and untilLight(clock) == 1 {
     Retract routed(?g).
   }
+  // One the company no longer sees (the lights in the dome, seen only after dark, at sunrise) warns it no longer, and
+  // does not come on (OR-8041): it is not there to.
+  Rule temper_fades when warned(?g, ?c) and company(?c) and not sees(?c, ?g) { Retract warned(?g, ?c). }
   // Lying where a trap left it, asleep or held, a company is not staying against a warning: whoever warned it waits
   // until it can answer, and then gives it the time it gave (E102: a sleep in the barrow-dead's room had been certain
   // death, with nothing to choose).
