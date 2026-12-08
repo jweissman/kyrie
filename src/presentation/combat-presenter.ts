@@ -57,6 +57,15 @@ export class CombatPresenter {
     if (event.amount === 1 && /^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return `${target} takes ${Words.article(what.toLowerCase())}.`; }
     return `${target} gains ${event.amount} ${this.counted(event)}.`;
   }
+  // One thing got, as its line says it (gained: "Elen takes the silver.", "Elen gains 1 Torch."): who, and the thing in
+  // the line's words, from the event itself (LineMoments: got; OR-5203), never read back from the line.
+  static got(event: { detail?: string; amount?: number }, target: string): { who: string; what: string } | undefined {
+    const what = event.detail ?? '';
+    if (event.amount !== 1 || what.startsWith('level ')) { return undefined; }
+    if (what !== 'experience' && /^(the|a|an) |\w['’]s /i.test(what)) { return { who: target, what }; }
+    if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: Words.article(what.toLowerCase()) }; }
+    return { who: target, what: this.counted(event) };
+  }
   private static counted(event: { detail?: string; amount?: number }): string {
     const what = event.detail ?? '';
     return (event.amount ?? 0) > 1 && /^[A-Z]/.test(what) ? Counted.plural(`${what.charAt(0).toLowerCase()}${what.slice(1)}`)
