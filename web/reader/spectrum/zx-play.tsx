@@ -61,10 +61,10 @@ export class ZxPlay {
     const listed = asked ? PlaceQuestion.drawn(asked) : app.menu.choices;
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : 0;
-    // The place's question a page at a time, the engine's (PlaceQuestion): its four drawn as they are, never paged
-    // again; the one flat page after them (OR-7989), longer than the box holds, a screen at a time, as any long list.
+    // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,
+    // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
-      ...asked && !asked.page.at ? { paged: true } : {},
+      ...asked ? { paged: true } : {},
       ...ZxPlay.head(app, frame), ...ZxPlay.picture(frame), rows, lit,
       lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }

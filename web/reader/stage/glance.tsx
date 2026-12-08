@@ -189,7 +189,7 @@ export class GlanceStage {
     if (!controls.length) { return null; }
     const marks = app.state.frame?.question?.place?.marks ?? {};
     return <li className="question-controls" data-question="controls">{controls.map(c =>
-      <ChoiceRow.Act key={c.id} choice={c} draw={draw} className="led-act asked control quiet-row"
+      <ChoiceRow.Act key={c.id} choice={c} draw={draw} quiet={!!c.disabled} className="led-act asked control quiet-row"
         {...ChoiceRow.mark(Fold.mark(marks[c.id] ?? [], Guidance.shown(app)))} label={Typography.curl(c.label)} />)}</li>;
   }
   // A row of the place's question that is not one of the four (a page's rows, Something else…): plain, its mark the

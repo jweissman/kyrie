@@ -7,12 +7,12 @@ Feature: Acts offered in a scene
   Scenario: The place at rest is one menu, the engine's four first
     Spec: test/small/one-menu.test.ts
     In: the place at rest
-    Test: is one menu: the engine's four, then the rest on one flat page, every row of the scene on one of them
+    Test: is one menu: the engine's four, then the rest four at a time, every row of the scene on a page
 
   Scenario: The rest past the four is one flat page by kind, a place's ways its own (OR-7989)
     Spec: test/small/place-one-page-after.test.ts
     In: the rest past the four
-    Test: is one flat page, by kind, the ways first: no page under a page, no other place of the town
+    Test: is one list four at a time, by kind, the ways first: no page under a page, no other place of the town
 
   Scenario: The ways past the four lead with those not yet taken (OR-7989)
     Spec: test/small/place-one-page-after.test.ts
@@ -32,7 +32,7 @@ Feature: Acts offered in a scene
   Scenario: A row standing alone on the page after the four says whom it is done to (OR-8081)
     Spec: test/small/one-menu.test.ts
     In: the place at rest
-    Test: is one menu: the engine's four, then the rest on one flat page, every row of the scene on one of them
+    Test: is one menu: the engine's four, then the rest four at a time, every row of the scene on a page
 
   Scenario: A riddle's focus is asked in place of the four, its words the rows, the four back once put aside (OR-1301)
     Spec: test/riddle-focus.test.ts

@@ -47,10 +47,12 @@ describe('every resting page of the census walks', () => {
         const lost = MenuCensus.unreached(frame), unnamed = MenuCensus.unnamed(frame);
         const crossed = MenuCensus.crossing(s.campaign, frame);
         across += MenuCensus.across(s.campaign).length;
+        const crowded = MenuCensus.crowded(frame);
         const why = [c.menus !== 1 ? `${c.menus} menus (${c.holders.join(' ')})` : '',
           c.promoted > 4 ? `${c.promoted} promoted` : '', c.sources.opener ? `${c.sources.opener} rows of the page's own` : '',
           c.rail && !screen.surfaces?.length ? 'a rail, nothing earned' : '', lost.length ? `out of reach: ${lost.join('; ')}` : '',
-          unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : ''].filter(Boolean);
+          unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : '',
+          crowded.length ? `more than four, or a turning row: ${crowded.join('; ')}` : ''].filter(Boolean);
         crossings.push(...crossed.map(x => `${w.name} t${turn} ${screen.place.id}: ${x}`));
         if (why.length) { wrong.push(`t${turn} ${screen.place.id}: ${why.join(', ')}`); }
       }
@@ -64,9 +66,8 @@ describe('every resting page of the census walks', () => {
       console.log(`${w.name}: pages per place ${mean(paged.map(p => p.of))} (most ${Math.max(0, ...paged.map(p => p.of))}),`
         + ` turned through ${mean(paged.map(p => p.top))} (most ${Math.max(0, ...paged.map(p => p.top))})`);
       expect(pages.length).toBeGreaterThan(turns.length / 4);
-      // Before OR-1495, Something else… turned through every page: on average 10.2, 6.9 and 8.8, and as many as 16.
-      // Since OR-7989, two pages at every place, the four and the one flat page after them (warrior, mage, gold: 2.0).
-      expect(Math.max(0, ...paged.map(p => p.top))).toBeLessThanOrEqual(3);
+      // Since OR-8098 the pages are four rows at most, as many as the place needs, turned by the frame's own controls:
+      // the count is printed, held by no ceiling (before OR-1495 Something else… had turned through 10.2, 6.9 and 8.8).
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
       met.set(w.name, across);
       expect(wrong).toEqual([]);

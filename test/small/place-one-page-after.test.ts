@@ -44,7 +44,7 @@ const framed = (t: Tiny) => MenuTree.framed({ screen: Itineraries.charted(t.camp
   unknown as Frame);
 const page = (t: Tiny, n: number) => MenuTree.question(framed(t), { kind: 'place', page: n }).place!;
 describe('the rest past the four', () => {
-  it('is one flat page, by kind, the ways first: no page under a page, no other place of the town', async () => {
+  it('is one list four at a time, by kind, the ways first: no page under a page, no other place of the town', async () => {
     const t = await Tiny.start(town, { horizon: ['probing'] });
     // The back yard known, two steps off by the lane: a walk of the town's (Itineraries.around).
     await t.play('To the lane'); await t.play('To the back yard'); await t.play('To the lane'); await t.play('To the square');
@@ -52,14 +52,16 @@ describe('the rest past the four', () => {
     // The four are the engine's offer, in its order.
     const offer = t.glance.offer!.primary.slice(0, 4).map(o => o.command ?? o.choice);
     expect(first.rows.slice(0, first.promoted).map(r => r.command ?? r.id)).toEqual(offer);
-    expect(first.controls.map(c => c.command)).toEqual(['focus:page:1']);
-    // One page after them, Back its one control, no kind folded into pages of its own; a page further is the same.
-    expect(after.controls.map(c => [c.id, c.command])).toEqual([[PlaceQuestion.back, 'focus:page:0']]);
-    expect(after.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
-    expect(page(t, 2).rows.map(r => r.id)).toEqual(after.rows.map(r => r.id));
+    expect(first.controls.map(c => c.command ?? '')).toEqual(['', 'focus:page:1']);
+    // The rest four at a time (OR-8098), the frame's Back and next page, no kind folded into pages of its own.
+    const all = Array.from({ length: first.page.of - 1 }, (_, i) => page(t, i + 1));
+    expect(all.every(p => p.rows.length <= 4)).toBe(true);
+    expect(after.controls.map(c => [c.id, c.command])[0]).toEqual([PlaceQuestion.back, 'focus:page:0']);
+    expect(all.flatMap(p => p.rows).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
+      .toEqual([]);
     expect(after.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
-    // Every way of the square's own is on one of the two; the back yard, two steps off by the lane, is on neither.
-    const drawn = new Set([...first.rows, ...after.rows].flatMap(r => [r.id, r.command ?? '']));
+    // Every way of the square's own is on a page; the back yard, two steps off by the lane, is on none.
+    const drawn = new Set([...first.rows, ...all.flatMap(p => p.rows)].flatMap(r => [r.id, r.command ?? '']));
     expect(t.screen.exits.map(e => e.id).filter(id => !drawn.has(id))).toEqual([]);
     expect((t.screen.around ?? []).map(d => d.id)).toContain('t__yard');
     expect(drawn.has('travel:t__yard')).toBe(false);
@@ -68,7 +70,8 @@ describe('the rest past the four', () => {
     const t = await Tiny.start(town, { horizon: ['probing'] });
     await t.play('To the quay');
     await t.play('To the square');
-    const after = page(t, 1), ways = after.rows.slice(0, after.groups?.[1]?.at ?? after.rows.length);
+    const n = page(t, 0).page.of, rows = Array.from({ length: n - 1 }, (_, i) => page(t, i + 1)).flatMap(p => p.rows);
+    const ways = rows.filter(r => r.tone === 'way');
     const quay = ways.findIndex(r => r.id === 'exit:t__quay');
     const fresh = (id: string) => t.screen.exits.some(e => e.id === id && !e.visited);
     // Unless the four hold it, the quay stands behind every way not yet taken on the page.

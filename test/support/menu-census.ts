@@ -101,6 +101,21 @@ export class MenuCensus {
       .map(r => `${r.id} ("${r.words}")`))];
   }
   private static readonly dangling = /\b(of|a|an|the|some|with|to|for|from|on|in|at|into|about|by)$/i;
+  // Each page of the place's question that shows more than four selectable rows, or a row that turns or leaves the
+  // page rather than doing something (a Back, a Leave, Something else, More: OR-8098, "we should _never_ show more than
+  // four items, even including 'Back' or 'something else...'"), which are the frame's controls, never rows.
+  static crowded(frame: Frame): string[] {
+    const first = frame.question?.place;
+    if (!first) { return []; }
+    return Array.from({ length: first.page.of }, (_, n) => MenuTree.question(frame, { kind: 'place', page: n }).place)
+      .flatMap((q, n) => {
+        if (!q) { return []; }
+        const turning = q.rows.filter(r => /^(Back|Leave|Something else|More)\b/.test(r.label)
+          || /^focus:page:/.test(r.command ?? ''));
+        return [...q.rows.length > 4 ? [`page ${n}: ${q.rows.length} rows`] : [],
+          ...turning.map(r => `page ${n}: a row "${r.label}"`)];
+      });
+  }
   private static reached(ids: Set<string>, a: { choice: string; command?: string; subject?: string }): boolean {
     if (ids.has(a.choice) || (a.command && ids.has(a.command))) { return true; }
     const of = [a.subject, /^(.+?)[#/]/.exec(a.choice)?.[1]].filter((x): x is string => !!x);

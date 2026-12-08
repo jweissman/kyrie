@@ -30,28 +30,33 @@ const yard = `
   Company party "You" of 1 at yard.`;
 
 describe('the place at rest', () => {
-  it('is one menu: the engine\'s four, then the rest on one flat page, every row of the scene on one of them', async () => {
+  it('is one menu: the engine\'s four, then the rest four at a time, every row of the scene on a page', async () => {
     const t = await Tiny.start(yard);
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0), asked = first.question!.place!;
     expect(asked.promoted).toBe(4);
     expect(asked.rows).toHaveLength(4);
-    expect(asked.controls.map(r => [r.id, r.label, r.command])).toEqual([['place:more', 'Something else…', 'focus:page:1']]);
-    // The rest is one flat page after the four (OR-7989: never a page under a page, nor a kind's own pages).
-    expect([asked.page.of, asked.page.top]).toEqual([2, 2]);
+    // Four, always (OR-8098): the frame's Back, greyed here, and the next page; never a row.
+    expect(asked.controls.map(r => [r.id, r.command ?? r.disabled])).toEqual([['place:back', 'Nowhere to go back to'],
+      ['place:more', 'focus:page:1']]);
     const drawn = MenuCensus.count(MenuCensus.html(first));
-    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4, question: 1 }]);
-    // Turned to: one menu of all the rest, each kind under its heading, and Back its only control.
-    const p = page(1), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
-    expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
-    expect(q.controls.map(r => [r.id, r.label, r.command])).toEqual([['place:back', 'Back', 'focus:page:0']]);
-    expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
+    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4, question: 2 }]);
+    // The rest of the one list four at a time: each page a menu of four rows at most, under its kinds' headings, Back
+    // to the page before and the next page while there is one; nothing folded under anything.
+    const seen = new Set<string>(), headings: string[] = [], labels: string[] = [];
+    for (let n = 1; n < asked.page.of; n++) {
+      const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
+      expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
+      expect(q.rows.length).toBeLessThanOrEqual(4);
+      expect(q.controls.map(r => r.command)).toEqual([`focus:page:${n - 1}`,
+        ...n < asked.page.of - 1 ? [`focus:page:${n + 1}`] : []]);
+      expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
+      q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
+      headings.push(...(q.groups ?? []).map(g => g.label));
+    }
     // (Both the yard's ways are among the four.)
-    expect(q.groups?.map(g => g.label)).toEqual(['People here', 'Things here', 'Yourself']);
-    // No page past it: a page asked further on is the same page.
-    expect(page(3).question!.place!.rows.map(r => r.id)).toEqual(q.rows.map(r => r.id));
-    const seen = new Set(q.rows.map(r => r.id));
+    expect([...new Set(headings)]).toEqual(['People here', 'Things here', 'Yourself']);
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
@@ -60,7 +65,7 @@ describe('the place at rest', () => {
     expect(missing.map(c => c.label)).toEqual([]);
     // Each in whole words, standing alone: the dog's "Make much of" is "Make much of Fly" (OR-8081).
     expect(MenuCensus.unnamed(first)).toEqual([]);
-    expect(q.rows.filter(r => /^Make much of/.test(r.label)).map(r => r.label)).toEqual(['Make much of Fly']);
+    expect(labels.filter(l => /^Make much of/.test(l))).toEqual(['Make much of Fly']);
   });
   // The owner, 1 December, on the Spectrum: "five menu actions on one page, which violates the four". A speaker's rest
   // asked for (SpeechOwed) had stood after the four, five acts and Something else…: it stands among them, the fourth
