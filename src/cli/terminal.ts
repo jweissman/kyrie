@@ -23,6 +23,7 @@ import { ActionTime } from '../campaign/action-time';
 import type { BattleState, Command } from '../model';
 import { Tactics } from '../tactics'; import { Foregone } from '../ui/foregone'; import { Pressing } from '../pressing';
 import { BandNames } from '../narrative/band-names';
+import { FightNames } from '../fight-names';
 import { CombatTelling } from '../ui/combat-telling';
 import { PlaySession } from '../session/play-session';
 import { RepeatGuard } from '../session/repeat-guard';
@@ -96,7 +97,7 @@ export class Terminal {
   static async battle(battle: Battle, input: Asking): Promise<Command[] | null> {
     const commands: Command[] = [];
     while (!battle.state.outcome) {
-      const state = battle.state;
+      const state = FightNames.state(battle);
       const actor = state.combatants.find(f => f.id === state.actor)!;
       const legal = battle.legalCommands();
       const command = actor.team === 'fighters' ? await Terminal.command(state, legal, input) :
@@ -104,7 +105,7 @@ export class Terminal {
       if (!command) { return null; }
       const events = battle.step(command);
       commands.push(command);
-      CombatTelling.since(battle.events, battle.events.length - events.length, battle.state)
+      CombatTelling.since(battle.events, battle.events.length - events.length, FightNames.state(battle))
         .forEach(t => console.log(t.text));
     }
     console.log(`Encounter: ${battle.state.outcome ?? 'active'}`);
@@ -433,7 +434,7 @@ export class Terminal {
         if (press.halted) { console.log(`${press.halted} Choose again.`); pressing = false; }
         const called = BandNames.of(session.campaign);
         told.set(battle, TerminalFight.told(battle, { from: told.get(battle), rounds, called }));
-        const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {
+        const command = await Terminal.command(FightNames.state(battle, called), battle.legalCommands(), input, () => {
           pressing = true;
         });
         if (!command) { throw new Error(quitPlay); }

@@ -373,6 +373,9 @@ export class Battle {
   // initiative, rolled once), as the next round has them. What the order ribbon draws (CombatModel.build).
   get sequence(): string[] {
     return this.outcome ? [] : this.initiative.next(this.order.slice(this.cursor), this.fighters); }
+  // Each in the fight by its stable place in it: those it began with as they stood, then each that joined as it came
+  // (BattleDraws). How those called alike are told apart (FightNames).
+  get roster(): readonly string[] { return this.draws.ids; }
   private first(id: string): number { return Number(this.fighters.find(f => f.id === id)?.team === 'fighters'); }
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
   // a band that breaks, broken (see Morale).

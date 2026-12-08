@@ -5,6 +5,7 @@
 export class BattleDraws {
   private readonly at = new Map<string, number>();
   constructor(ids: readonly string[]) { ids.forEach(id => this.of(id)); }
+  get ids(): readonly string[] { return [...this.at.keys()]; }
   of(id: string): number {
     let n = this.at.get(id);
     if (n === undefined) { n = this.at.size; this.at.set(id, n); }

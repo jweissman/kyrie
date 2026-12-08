@@ -4,6 +4,7 @@ import { Peril } from './peril';
 import type { BattleState, Fighter } from './model';
 import { Tactics } from './tactics';
 import { FightTurn } from './fight-turn';
+import { FightNames } from './fight-names';
 
 type ArenaAbility = Battle['repertoire'][number];
 
@@ -38,7 +39,7 @@ export class PressOn {
   // Why pressing on stops before this turn of the company's, in words, or nothing if it goes on. called: what the
   // company calls each in the fight (BandNames), where a client knows it.
   halt(battle: Battle, called?: ReadonlyMap<string, string>): string | undefined {
-    const reason = this.reasons(battle, called).find(([key]) => !this.said.has(key));
+    const reason = this.reasons(battle, FightNames.of(battle, called)).find(([key]) => !this.said.has(key));
     if (!reason) { return undefined; }
     this.said.add(reason[0]);
     return reason[1];

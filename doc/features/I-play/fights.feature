@@ -480,10 +480,12 @@ Feature: Fights that cost
       `library`, with a fragment spec that wins the fight with no book destroyed
     When: M22-beta, Game
 
-  Scenario: calls each of a band by its kind, and numbers them only as targets
+  Scenario: calls each of a band by its kind, told apart by a numeral everywhere
     Spec: test/features/conflict/foes-by-kind.pin.test.ts
     In: Conflict › Foes by their kind
-    Test: calls each of a band by its kind, and numbers them only as targets
+    Test: calls each of a band by its kind, told apart by a numeral everywhere
+    Note: the 4 December ruling numbered them only as targets; the combat design of 8 December (its Decided §4)
+      tells them apart always
 
   Scenario: is a sword and the round in words, and the fight page draws no red of its own
     Spec: test/features/conflict/fight-head.pin.test.ts
@@ -513,6 +515,14 @@ Feature: Fights that cost
       rolled once a fight and the order drawn); the order ribbon under the head then says the fight's order
       (Battle.sequence), and one that joins is placed by its own roll (the same spec's other tests); contact sheet of
       the fight walk (KYRIE_FIGHT_BLOWS=1, 1x1 and 2x3) at 1280x800 and 390x844, before and after
+
+  Scenario: names each of a band by its kind and a numeral, in the order it stood, on the engine's cards and order
+    Spec: test/small/fight-foes-told-apart.test.ts
+    In: identical foes, told apart
+    Test: names each of a band by its kind and a numeral, in the order it stood, on the engine's cards and order
+    Sources: OR-8025's design (Decided §4: identical foes always told apart, I, II, III, on cards and in the telling,
+      over the 4 December ruling); the page, the Spectrum's field and the terminal's fight in the same spec; contact
+      sheet of the fight walk at 1280x800 and 390x844, before and after
 
   @OR-7739 @P2 @direction
   Scenario: Asperity: tactics and terrain in a fight

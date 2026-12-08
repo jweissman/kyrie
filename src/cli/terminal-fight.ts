@@ -9,6 +9,7 @@ import type { Battle } from '../battle';
 import { CombatTelling } from '../ui/combat-telling';
 import { RoundsTold } from '../ui/rounds-told';
 import { FoeIntents } from '../foe-intents';
+import { FightNames } from '../fight-names';
 
 // A fight in the terminal, on the company's turn: its moves in one order from turn to turn, a strike first and the
 // rest by name, four in the hand and every one a step further, as the page's fight leads with. Typed (headless) by
@@ -21,7 +22,7 @@ export class TerminalFight {
   static told(battle: Battle, at: { from?: number; rounds: Map<Battle, number>; called?: ReadonlyMap<string, string> })
     : number {
     const events = battle.events;
-    for (const t of CombatTelling.since(events, at.from ?? events.length, battle.state)) {
+    for (const t of CombatTelling.since(events, at.from ?? events.length, FightNames.state(battle, at.called))) {
       if (t.round !== at.rounds.get(battle)) {
         at.rounds.set(battle, t.round);
         console.log(RoundsTold.heading(t.round));

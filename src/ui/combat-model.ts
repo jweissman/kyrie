@@ -21,14 +21,16 @@ import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense';
 import { FoeLore } from './foe-lore';
 import { RoundsTold } from './rounds-told';
+import { FightNames } from '../fight-names';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
-// account afterwards call it, never "the second of the agile bone hounds"; told apart ("Agile bone hound 2") only as
-// a target to choose (CombatModel.told). The company's own are shown by their
+// account afterwards call it, never "the second of the agile bone hounds"; those called alike always told apart, "the
+// agile bone hound II", on the cards, in the order, in the targets and the telling (FightNames). The company's own are
+// shown by their
 // portraits (faces, by id: see CompanyPortraits), where they have one.
 export class CombatModel {
   // said: the words each of the company is spoken of in (he, she, they), where the world says them (see Barks).
@@ -39,21 +41,19 @@ export class CombatModel {
     const standing = battle.opening || battle.state.outcome ? undefined
       : quick ? DangerSense.known(battle).reckoning : DangerSense.of(battle);
     const moment = battle.opening && !battle.state.outcome ? DangerSense.of(battle) : undefined;
-    const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
+    const state = this.called(battle.state, FightNames.of(battle, called));
+    const actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
-    const told = CombatModel.told(state.combatants);
     const foes = state.combatants.filter(f => f.team !== 'fighters')
-      .map(f => this.row(battle.catalog, f, state,
-        { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id) }));
+      .map(f => this.row(battle.catalog, f, state, portraits.face(battle.catalog, f.raceId)));
     return {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
       // A creature by its kind's painting (a summoned hawk, a den's wolves), as one of the company by their portrait.
       foes,
       allies: state.combatants.filter(f => f.team === 'fighters')
-        .map(f => this.row(battle.catalog, f, state,
-          { face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId), told: told.get(f.id) })),
+        .map(f => this.row(battle.catalog, f, state, faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId))),
       abilities: choices.map(c => ({ id: c.ability.id, name: this.named(c.ability, actor),
         text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
         cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
@@ -62,7 +62,7 @@ export class CombatModel {
         rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
         ...(c.ability.spell ? { spell: { level: c.ability.spell.level,
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
-        targets: c.requiresTarget ? c.commands.map(cmd => this.target(c.ability, actor!, cmd.target!, { state, told }))
+        targets: c.requiresTarget ? c.commands.map(cmd => this.target(c.ability, actor!, cmd.target!, state))
           : [],
         ...c.ability.effects.some(e => e.kind === 'flee') ? { odds: battle.flight() } : {},
         ...c.ability.id === 'demand' && actor ? { odds: battle.parley() } : {},
@@ -121,16 +121,6 @@ export class CombatModel {
     const gist = MechanicsText.gist(ability, actor && Effects.context(actor));
     return gist ? { gist } : {};
   }
-  // Each of those called alike told apart, where the player must choose between them (whom to strike): "Beetle 1",
-  // "Beetle 2", in the order given; one called as no other is, as called.
-  static told<T extends { id: string; name: string }>(fighters: readonly T[]): Map<string, string> {
-    const alike = new Map<string, string[]>();
-    for (const f of fighters) { alike.set(f.name.toLowerCase(), [...alike.get(f.name.toLowerCase()) ?? [], f.id]); }
-    return new Map(fighters.map(f => {
-      const ids = alike.get(f.name.toLowerCase())!, bare = f.name.replace(/^(the|a|an|one of the) /i, '');
-      return [f.id, ids.length > 1 ? `${bare.charAt(0).toUpperCase()}${bare.slice(1)} ${ids.indexOf(f.id) + 1}` : f.name];
-    }));
-  }
   private static called(state: BattleState, called?: ReadonlyMap<string, string>): BattleState {
     if (!called) { return state; }
     return { ...state, combatants: state.combatants.map(f => ({ ...f, name: called.get(f.id) ?? f.name })),
@@ -140,7 +130,7 @@ export class CombatModel {
   // command told after each of its fights ended, before another began (the end, and the experience gained).
   static ended(battle: Battle, told: CombatEvent[], { called, faces, said }: { called?: ReadonlyMap<string, string>;
     faces?: ReadonlyMap<string, Face>; said?: ReadonlyMap<string, string> } = {}): CombatScreen {
-    const lines: Tidied[] = [], state = this.called(battle.state, called);
+    const lines: Tidied[] = [], state = this.called(battle.state, FightNames.of(battle, called));
     let over = false;
     for (const e of told) {
       over = e.type === 'end' || (over && e.type !== 'initiative');
@@ -152,11 +142,11 @@ export class CombatModel {
     return { ...this.build(battle, called, faces, { said }), after };
   }
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number],
-    state: BattleState, { face, told }: { face?: Face; told?: string } = {}): CombatantRow {
+    state: BattleState, face?: Face): CombatantRow {
     const race = Content.race(catalog, f.raceId)?.name ?? f.raceId;
     const klass = f.classId ? Content.classes[f.classId as keyof typeof Content.classes]?.name ?? f.classId : '';
     const worn = f.statuses.filter(s => !ConditionSense.law(s.id));
-    return { id: f.id, name: f.name, ...told && told !== f.name ? { told } : {}, line: [race, klass].filter(Boolean).join(' ').toLowerCase(), hp: f.hp, maxHp: f.maxHp,
+    return { id: f.id, name: f.name, line: [race, klass].filter(Boolean).join(' ').toLowerCase(), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // A place's law is everyone's and is told once for the fight, not worn by each.
       statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
@@ -193,7 +183,7 @@ export class CombatModel {
   // A target as an ability would meet it: its name, and whether it is immune to, resists or is vulnerable to the
   // damage the ability deals.
   private static target(ability: ArenaAbility, actor: Fighter, id: string,
-    { state, told }: { state: BattleState; told: ReadonlyMap<string, string> }) {
+    state: BattleState) {
     const target = state.combatants.find(f => f.id === id);
     const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
@@ -212,8 +202,8 @@ export class CombatModel {
     const pool = ability.effects.find(e => e.hitDice !== undefined);
     const caught = area ? Positions.caught(actor, id, area, state.combatants) : [];
     const name = area ? `${Positions.where(Positions.zone(target, state.combatants), actor)}: ${(pool
-      ? HitDicePool.held(pool, caught) : caught).map(f => told.get(f.id) ?? f.name).join(', ')}`
-      : told.get(id) ?? target?.name ?? id;
+      ? HitDicePool.held(pool, caught) : caught).map(f => f.name).join(', ')}`
+      : target?.name ?? id;
     return { id, name, ...against ? { against } : {}, ...odds !== undefined ? { odds } : {} };
   }
   private static name(state: BattleState, id: string): string {

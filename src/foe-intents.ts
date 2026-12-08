@@ -1,3 +1,4 @@
+import { FightNames } from './fight-names';
 import type { Battle } from './battle';
 import type { Fighter } from './model';
 import { Peril } from './peril';
@@ -14,10 +15,11 @@ type ArenaAbility = Battle['repertoire'][number];
 // November: the one fight rated best was the she-bear's, which said it was rearing up to strike). How each looks is
 // its kind's and its blow's (Telegraph): a wolf slinks round, an archer draws, a mage's hands kindle.
 export class FoeIntents {
-  // called: what the company calls each in the fight (BandNames), where a client knows it.
+  // called: what the company calls each in the fight (BandNames), where a client knows it; those called alike told
+  // apart (FightNames).
   static lines(battle: Battle, called?: ReadonlyMap<string, string>): string[] {
     const state = battle.view, pending = new Set(state.order ?? []);
-    const name = FoeIntents.name.bind(undefined, called), out: string[] = [];
+    const name = FoeIntents.name.bind(undefined, FightNames.of(battle, called)), out: string[] = [];
     const plain = new Map<string, Readonly<Fighter>[]>();
     for (const foe of state.combatants.filter(f => f.team !== 'fighters' && f.hp > 0)) {
       const meant = foe.windup ?? (pending.has(foe.id) ? state.intents?.[foe.id] : undefined);
