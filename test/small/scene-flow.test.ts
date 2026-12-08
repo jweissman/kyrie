@@ -100,6 +100,8 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     expect(SceneOptions.nowhere(f)).toEqual([]);
     const lower = SceneLowering.lower([{ file: 'opening.scene', text }], phrases);
     expect([lower.counts.fences, lower.counts.inline]).toEqual([0, 0]);
-    expect(Grammars.kyr.match(lower.modules[0]!.kyr).failed()).toBe(false);
+    // The opening's slots filled as the world fills them for a life with nothing taken (PersonaLint.filled).
+    const filled = lower.modules[0]!.kyr.replace(/^ *\{held\}\n/m, '').replace(/\{held_lying\}/g, 'false');
+    expect(Grammars.kyr.match(filled).failed()).toBe(false);
   });
 });
