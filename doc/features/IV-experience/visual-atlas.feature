@@ -47,16 +47,20 @@ Feature: Paintings by terrain, subject, season, weather and light
       1280 and 390
     When: the grammar of the interface, filed 2 Dec
 
-  @OR-7721 @P2 @direction
-  Scenario: Dark glass for Westernesse: the backstage, Options and the encyclopedia
-    Wanted: "We should consider the parchment a trap ... move fully into dark glass and absorb whatever visual
-      consequences that has for the encyclopedia." The backstage, Options and the encyclopedia in the app's dark glass;
-      parchment only as another world's theme. Supersedes OR-7203's parchment where the encyclopedia surfaces, and the
-      AGENTS.md folio once the owner confirms it | the owner, 6 December (asks/2026-12-06-dark-glass.md)
-    Status: open (7 Dec, register-1207). 7 Dec (r3): the encyclopedia is on dark glass (f44223cbc); the backstage still lays the paper over the whole window
-      (e26e0b38c's Books.theme), seen on the backstage contact sheet at 1280 and 390 on main d8f374ea6
-    How: contact sheets at 1280 and 390 of every backstage page, the contrast ratchet held
-    When: M22-beta, Game
+  Scenario: No page draws the parchment: Options, the Book, the encyclopedia over the game, creation's book and the callings' wheel on the dark glass (OR-7721, OR-8148)
+    Spec: test/small/no-parchment.test.ts
+    In: no page draws the parchment
+    Test: sets no light colour scheme, and none of the parchment's paper or inks
+
+  Scenario: Every page read is laid on the dark, no ground on it lighter than the glass (OR-7721, OR-8148)
+    Spec: test/small/no-parchment.test.ts
+    In: no page draws the parchment
+    Test: lays every page read on the dark: no ground on it lighter than the glass
+
+  Scenario: The folio is drawn in the dark colour scheme (OR-8148)
+    Spec: test/small/no-parchment.test.ts
+    In: no page draws the parchment
+    Test: draws the folio in the dark colour scheme
 
   @OR-7941 @P2 @requirement
   Scenario: The sky's stars as spheres, its interaction smooth
