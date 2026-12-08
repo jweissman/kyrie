@@ -398,6 +398,26 @@ export class Itineraries {
     return [...ids].filter(id => !listed.has(id))
       .flatMap(id => { const p = this.plan(campaign, id); return p?.legs.length ? [p] : []; });
   }
+  // A step written to a place of the town in another quarter (a script's "To Mik's salt-house" from the landing), where
+  // the way to that quarter is offered and the place opens off its heart: the quarter's way first, as a player would
+  // (ways follow topology, OR-8098: a town's walks further than a step are no place's ways); then the step's own row.
+  static async byQuarter<O extends { label: string; command: string }>(j: { campaign: Campaign; choices(): O[];
+    find(step: string): O | undefined; perform(command: string, label?: string): Promise<string> }, step: string):
+    Promise<O | undefined> {
+    const to = /^(?:To|Into) (.+)$/.exec(step)?.[1], world = j.campaign.world;
+    if (!to || !world.relates('heartOf')) { return undefined; }
+    let named: RegExp;
+    try { named = new RegExp(`^${to}`, 'i'); } catch { return undefined; }
+    const hearts = new Set(world.related('heartOf').map(r => r.args[1]!)), byId = ObservationText.presented(world);
+    const ways = world.related('connects').filter(c => named.test(byId.get(c.args[2]!)?.name ?? ''));
+    const via = j.choices().find(c => {
+      const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];
+      return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);
+    });
+    if (!via) { return undefined; }
+    await j.perform(via.command, via.label);
+    return j.find(step);
+  }
   // The other places of the town the company is in that are further than a step: each a walk by the town's own ways
   // (from a shop to the inn, by the square), so that going about a town is not going back to its square every time
   // (the owner's interim report: the same few places walked between, over and over).

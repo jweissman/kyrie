@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
+import { Quarters } from './quarters';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
@@ -53,9 +54,13 @@ export class KnownWays {
   // Every way the company knows, as the chart reads them (and across the country not yet seen, roaming).
   private static known(campaign: Campaign, roam: boolean): WayInfo[] {
     const actor = campaign.playerActor!, at = `${actor}:${campaign.history.length}:${roam}`;
-    return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign)
-      .ways(VisitedPlaces.of(campaign, actor), true), ...Overland.unseen(campaign)]
-      : this.chart(campaign).ways(VisitedPlaces.of(campaign, actor)));
+    const been = this.been.bind(this, campaign, actor);
+    return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign).ways(been(), true),
+      ...Overland.unseen(campaign)] : this.chart(campaign).ways(been()));
+  }
+  // Where the company has been, and the streets of a town it has stood in (Quarters.known).
+  private static been(campaign: Campaign, actor: string): Set<string> {
+    return Quarters.known(campaign.world, VisitedPlaces.of(campaign, actor));
   }
   // The ways a search goes by, each by where it is from, its passage and where it comes to, as first listed.
   private static edges(ways: readonly WayInfo[], { clear, roam, barred }: Flags): Map<string, WayInfo> {

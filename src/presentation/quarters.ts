@@ -31,6 +31,15 @@ export class Quarters {
     const named = Object.entries(table.quarters).find(([, q]) => q.roles.includes(role))?.[0];
     return named ? [...at.own].find(q => q.endsWith(`_q_${named}`)) : undefined;
   }
+  // The places a company has been, with the heart of every quarter of a town whose own heart it has stood on: a town's
+  // streets are known to whoever has stood in it (ways follow topology, OR-8098: the shops off the market street had
+  // been no walk from the inn until the street was walked, so "To Mik's salt-house" was gone from the taproom).
+  static known(world: World, visited: Set<string>): Set<string> {
+    if (!world.relates('heartOf')) { return visited; }
+    const hearts = world.related('heartOf').map(r => [r.args[0]!.replace(/_q_[a-z]+$/, ''), r.args[1]!] as const);
+    const towns = new Set(hearts.filter(([, h]) => visited.has(h)).map(([t]) => t));
+    return towns.size ? new Set([...visited, ...hearts.filter(([t]) => towns.has(t)).map(([, h]) => h)]) : visited;
+  }
   // Kept from one world to the next while nothing they read has been written and the company stands where it stood
   // (see KeptParts): every place of the world walked up through for every page (OR-91).
   static shown(world: World, byId: Map<string, Entity>, at?: string): { quarters?: QuarterRow[] } {
