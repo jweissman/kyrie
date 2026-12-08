@@ -2,27 +2,6 @@
 id: pentrice
 title: Gosse's Company
 ---
-SITUATION wd-lawn-scene at wd_lawn
-*A lawn cut into the beech wood and set with trestles, an arbour of ribbons, and a heap of hampers. The village players have built a stage out of two carts and a door. A smell of cut grass and cheese, and, from the dark of the wood, an absolutely steady sound of someone not laughing.*
----
-SITUATION wd-edge-scene at wd_edge
-*Where the lawn ends the wood begins, with no fuss: a wall of beech and a ride that closes behind you, if you look back, sooner than it should. Midges. A faint, warm smell of hay and honey, the smell of nothing in particular, that you realise you have been smelling since the lawn.*
----
-SITUATION wd-ring-scene at wd_ring
-*A ring of old oaks around a clearing carpeted in moss, lit from no source. In the middle, on a bed of cut flowers, someone is sleeping with enormous dignity.*
----
-SITUATION wd-glade-scene at wd_glade
-*A glade of trampled grass and cold fires, where a revel is just ending or about to begin. The air tastes of cider that has been left out in the moon. Goat-hoofed prints go round and round.*
----
-SITUATION wd-bog-scene at wd_bog
-*A black bog with islands of reed and a hundred small blue lights moving over it in no pattern, politely, like guests who have not been introduced. The boardwalk goes on into them.*
----
-SITUATION wd-hollow-scene at wd_hollow
-*A bank under a tree-root, soft with moss, in which something small has made a bed and lined it with stolen things: a thimble, a bell, a lock of hair. Round the bank grow low blue flowers, and, among them, some red ones, with heavy heads.*
----
-SITUATION wd-ash-scene at wd_ash
-*A great ash in a clearing, which has the shoulders of a tall woman and a bark like a grey cloak. Her roots go down into the earth like a skirt. She is watching you.*
----
 PERSON rafe: Squire Rafe Hartigan, at wd_lawn
 Role "the groom, a loud, kind young man". Ancestry human. Peaceable. Pronouns he. Manner jovial.
 THE SQUIRE (shaking your hand to the elbow). HARTIGAN! Marrying! Dawn! A play! My bride says you are clever. I say you are welcome. Have you seen a girl? Idony, this tall, with a hat?
@@ -70,72 +49,6 @@ PERSON ash: the Ash, at wd_ash
 Role "a dryad, in her tree". Species dryad. Level 3. Peaceable.
 *The ash says, in a voice like a branch on a roof: 'I have a long memory and a short temper. Which do you wish to meet?'*
 ---
-// The commission: the Squire's steward asks for the company; Gosse, backstage, is already beside himself.
-EVENT e4_begin when at(party, wd_lawn) and not e4On(rierdan)
-(Assert e4On(rierdan).) (Set e4Start(rierdan) to watch(clock).) (Assert gosseBeside(rierdan).)
----
-// The troupe is wherever the party finds it: whoever of the troupe is not on the lawn when the party stands there is fetched, every time.
-EVENT e4_fetch when e4On(rierdan) and not e4Done(rierdan) and at(party, wd_lawn) and troupe(?p) and distinct(?p, clemency) and not at(?p, wd_lawn) and at(?p, ?q)
-(Retract at(?p, ?q).) (Assert at(?p, wd_lawn).)
----
-SCENE gosse-beside with gosse
-> [id gosse_beside] [once] [when e4On(rierdan) and not gosseCalm(rierdan)] Ask Gosse how the rehearsal is going
-*Gosse is on the stage, if it is a stage, with one hand clasped to his forehead and the other pointing at a villager.*
-ABSALOM. He is a LION, (beat) and he will not be a lion. He is a WALL, and he will not be a wall. He says he can do both at once and he is correct, and it is DREADFUL.
-*He turns to you, eyes wet.*
-ABSALOM. Eight rehearsals, Heaven help me, and not one person in the wood is following the SCRIPT.
----
-// His hat only where he has it: gone west bareheaded from the green (the players' going-on, hat_gone), he has none.
-SITUATION gosse-rested-obs at wd_lawn
-[id gosse_rested_obs] [unless you know hat_gone] [when e4Rested(rierdan) and e4Hunt(rierdan) and not e4Dawn(rierdan)] *The prompt book is open on a hamper and Gosse is asleep face-down on it, with his hat over his ear, snoring in iambics.*
-[id gosse_rested_bare] [if you know hat_gone] [when e4Rested(rierdan) and e4Hunt(rierdan) and not e4Dawn(rierdan)] *The prompt book is open on a hamper and Gosse is asleep face-down on it, his bare head on his arms, snoring in iambics.*
----
-// What the troupe carried into the wood from the road: each earlier answer is read here.
-SCENE kit-wood-a with kit
-> [id kit_wood_a] [once] [when e4On(rierdan) and kitSaysSo(party)] Ask Kit how he is, here, among the lovers
-KIT. I said I was the sort of boy who says so, (beat) and it turns out to be true. It is awkward. I told Nan Sellars she had lovely handwriting, and she said thank you, and I have been dying ever since.
-*He grins, miserable.*
-KIT. Is this what it is?
-> [id kit_wood_b] [once] [when e4On(rierdan) and kitHolds(party)] Ask Kit how he is, here, among the lovers
-KIT. I am holding it back, (beat) the way you said.
-*He looks at the pairs on the grass.*
-KIT. I see now why one might. It looks like hard work, and none of them is any good at it.
-> [id kit_wood_c] [once] [when e4On(rierdan) and kitLeaned(party)] Ask Kit how he is, here, among the lovers
-KIT. I stayed near you, (beat) and it was the right thing, because the wood is full of people who are all going to be someone else's by morning.
-*He kicks a root.*
-KIT. I like being nobody's. It is restful.
----
-SCENE swale-wood-a with swale
-> [id swale_wood_a] [once] [when e4On(rierdan) and swaleHand(party)] Ask Swale who he thinks will play the Wall
-SWALE (unexpectedly). The Prince of Harrowmere, (beat) writes better than I do, and I find it has made me generous. Let the carpenter be the Wall. I never knew a Wall that was not improved by being someone's best part.
-> [id swale_wood_b] [once] [when e4On(rierdan) and swaleVain(party)] Ask Swale who he thinks will play the Wall
-SWALE. I shall play the Wall, (beat) and the Lion, and the Moon, and I shall have all the best lines, and the carpenter may hold the lantern. I have been cut before and I do not intend to be again.
----
-// The night. Four beats.
-EVENT rp_w1 when e4On(rierdan) and not e4Mischief(rierdan) and watch(clock) >= e4Start(rierdan) + 8
-(Assert e4Mischief(rierdan).) (robin to wd_hollow)
----
-EVENT rp_w1s when e4Mischief(rierdan) and not e4Quarrel(rierdan) and (hour(clock) >= 18 or hour(clock) < 4) and at(rafe, ?r1) and at(jack, ?j1) and at(idony, ?i1) and at(maud, ?m1)
-(Assert e4Quarrel(rierdan).) (Set e4Dusk(rierdan) to watch(clock).) (Retract at(rafe, ?r1).) (rafe to wd_edge) (Retract at(jack, ?j1).) (jack to wd_edge) (Retract at(idony, ?i1).) (idony to wd_edge) (Retract at(maud, ?m1).) (maud to wd_edge)
----
-SITUATION w-dusk-told at wd_lawn
-[when e4Quarrel(rierdan) and not e4Dawn(rierdan)] *At dusk Rafe and Wat walked into the wood to find a better hat; Idony and Nan followed them with a lantern, to lecture. Nobody has come back out.*
----
-EVENT rp_w2 when e4Quarrel(rierdan) and not e4LoomAss(rierdan) and watch(clock) >= e4Dusk(rierdan) + 6
-(Assert e4LoomAss(rierdan).) (Retract at(loom, wd_lawn).) (loom to wd_ring) (Assert e4QueenLoves(rierdan).) (queen to wd_ring)
----
-EVENT rp_w3 when e4LoomAss(rierdan) and not e4Hunt(rierdan) and watch(clock) >= e4Dusk(rierdan) + 16
-(Assert e4Hunt(rierdan).) (greenlord to wd_glade) (Retract loves(rafe, idony).) (Retract loves(idony, rafe).) (Retract loves(jack, maud).) (Retract loves(maud, jack).) (Assert loves(rafe, maud).) (Assert loves(jack, idony).) (Assert loves(maud, rafe).) (Assert loves(idony, jack).)
----
-SITUATION w-hunt at wd_lawn
-[when e4Hunt(rierdan) and not e4Dawn(rierdan)] [as sound] *From deep in the wood a horn, a goat's, a long way off, and the sound of hooves going the wrong way round.*
----
-EVENT rp_edge_clear when e4EdgeSeen(rierdan) and not at(party, wd_edge)
-(Retract e4EdgeSeen(rierdan).)
----
-EVENT rp_bog_clear when e4BogSeen(rierdan) and not at(party, wd_bog)
-(Retract e4BogSeen(rierdan).)
----
 // The lovers: three ways to the pairs, and one price.
 THING wd_ofbit: the ofbit, at wd_hollow is scenery
 GROWING. Low blue flowers, ofbit, grow round the bank in the moss, with delicate heads and thin stems; the wood's own old remedy for the heart.
@@ -143,40 +56,15 @@ GROWING. Low blue flowers, ofbit, grow round the bank in the moss, with delicate
 THING wd_poppy: the red poppies, at wd_hollow is scenery
 GROWING. Red poppies, heavy-headed, grow among the blue: the wood's own old remedy for the same thing.
 ---
-SITUATION anoint-true-a
-> [id anoint_true_a] [when e4Hunt(rierdan) and at(rafe, site) and at(idony, site) and loves(rafe, maud)] "Touch the lovers' eyes with poppy and let them sleep it off: all four, side by side"
-*You pinch the poppy over four pairs of eyelids and they lie down in the bracken like children. It is a clean sleep. When they wake they will remember the wedding, and the hats, and that there was someone they were fond of; they will not remember who.*
-(time 1) (-1 poppy_gathered) (Retract loves(rafe, maud).) (Retract loves(maud, rafe).) (Retract loves(idony, jack).) (Retract loves(jack, idony).) (Assert e4Slept(rierdan).)
-> [id anoint_cross] [when e4Hunt(rierdan) and at(rafe, site) and at(idony, site) and loves(rafe, maud) and not e4Slept(rierdan)] Touch Rafe's eyes and Idony's with ofbit, so that each wakes to the other
-*A little ofbit, the old rule: the first face seen. Rafe opens his eyes on Idony's hat and says*
-SQUIRE (CONT'D). My dear.
-*Wat, a yard off, opens his on Nan and cannot speak.*
-(check woodcraft fair) (time 1) (-1 ofbit_gathered) (Retract loves(rafe, maud).) (Retract loves(maud, rafe).) (Retract loves(idony, jack).) (Retract loves(jack, idony).) (Assert loves(rafe, idony).) (Assert loves(idony, rafe).) (Assert loves(jack, maud).) (Assert loves(maud, jack).)
-OTHERWISE:
-*The sprig is too dry, or your hand is too quick; the juice runs into the moss. You have one fewer sprig, and four people who are still, tenderly, wrong.*
-(Spend ofbit_gathered from actor.)
-> [id leave_them] [unless e4Gathered] [when e4Hunt(rierdan) and at(rafe, site) and loves(rafe, maud)] Stand at the edge and let the lovers be as they are; it is none of the company's business
-*You nod. After all, the Squire will be in love with whoever he is told to marry by the time the bell goes. It has been done before.*
-(time 6) (e4Gathered) (Assert e4Left(rierdan).)
----
 // Dawn. The wedding goes ahead, in whatever pairs it finds.
 EVENT rp_acted when e4Hunt(rierdan) and not e4Acted(rierdan) and (e4LoomFree(rierdan) or e4Slept(rierdan) or e4LordTolerates(rierdan) or loves(rafe, idony))
 (Assert e4Acted(rierdan).)
 ---
-SITUATION w-left-told at wd_lawn
-[when e4Left(rierdan) and e4Dawn(rierdan) and e4Fiasco(rierdan)] *At first light the company stands at the back of the lawn with its arms folded, having decided it was none of its business, and has the grace to look as if it had not enjoyed it.*
----
 EVENT rp_loom_pay when e4Done(rierdan) and e4LoomFree(rierdan) and not e4Paid(rierdan)
 (Assert e4Paid(rierdan).) (8 gold more)
 ---
-SITUATION w-loom-pay at wd_lawn
-[when e4Paid(rierdan)] *The Squire's mother pays the fiddler, and, seeing the weaver in his own head, pays him as well, and he gives the company his half in the speech of a man who has just played a Lion for the first time to a full house.*
----
 EVENT rp_pyramus when e4Dawn(rierdan) and puddingPyramus(party) and not e4LoomFree(rierdan) and not pyramusPlayed(rierdan)
 (Assert pyramusPlayed(rierdan).)
----
-SITUATION w-pyramus at wd_lawn
-[when pyramusPlayed(rierdan)] *With no weaver in his own head, Jem Pudding plays Pyramus. He dies seven times, on the carts, with three onions, and the third time the audience stands.*
 ---
 EVENT rp_dawn when e4Hunt(rierdan) and not e4Dawn(rierdan) and hour(clock) >= 5 and hour(clock) < 12 and watch(clock) >= e4Dusk(rierdan) + 40 and at(rafe, ?a) and at(idony, ?b) and at(jack, ?c) and at(maud, ?d)
 (Assert e4Dawn(rierdan).) (Retract at(rafe, ?a).) (rafe to wd_lawn) (Retract at(idony, ?b).) (idony to wd_lawn) (Retract at(jack, ?c).) (jack to wd_lawn) (Retract at(maud, ?d).) (maud to wd_lawn)
@@ -184,30 +72,11 @@ EVENT rp_dawn when e4Hunt(rierdan) and not e4Dawn(rierdan) and hour(clock) >= 5 
 EVENT rp_restored when e4Dawn(rierdan) and loves(rafe, idony) and loves(jack, maud) and not e4Done(rierdan)
 (Assert e4Restored(rierdan).) (Assert e4Done(rierdan).)
 ---
-SITUATION w-humbled at wd_lawn
-[when e4Humbled(rierdan) and e4Dawn(rierdan)] *The horn does not sound at sunrise. In the beech wood a goat-legged shape stands a long way back from the trees, with its arms folded, and does not come any nearer. The Lady's changeling boy is sitting on the Squire's mother's lap, eating a bun.*
----
 EVENT rp_blank when e4Dawn(rierdan) and e4Slept(rierdan) and not e4Done(rierdan)
 (Assert e4Blank(rierdan).) (Assert e4Done(rierdan).)
----
-SITUATION w-blank at wd_lawn
-[when e4Blank(rierdan)] *The wedding goes ahead at sunrise between two people who like one another much and cannot say why. The Squire and Idony stand side by side with the faintly puzzled courtesy of people who have been introduced. Wat plays the fiddle as if he were mourning something. Gosse, at the side of the lawn, finds he has no complaint, and cannot account for the lump in his throat.*
 ---
 EVENT rp_fiasco when e4Dawn(rierdan) and (loves(rafe, maud) or loves(jack, idony)) and not e4Done(rierdan)
 (Assert e4Fiasco(rierdan).) (Assert e4Done(rierdan).)
 ---
-SITUATION w-restored at wd_lawn
-[id w_restored] [when e4Restored(rierdan) and not e4Price(rierdan)] *The wedding goes ahead at sunrise in the pairs it was meant for, with a long grey light, a fiddler who will not stop, and a lion who is good. Pyramus dies seven times. The Squire cries into his cuffs. Gosse, at the side of the lawn, finds that he is weeping, and that he has been enjoying himself.*
-[id w_priced] [when e4Restored(rierdan) and e4Price(rierdan)] *The wedding goes ahead in the right pairs. At the vows one of the company says a name that is nearly theirs, and the Squire's mother looks round to see whom they are speaking to. Nobody says anything. In the grass at the edge of the lawn a pair of small hoof-prints goes away towards the wood.*
-[id w_fiasco] [when e4Fiasco(rierdan)] *At sunrise Squire Hartigan, still beautifully in love, marries Nan Sellars before the whole village, and Wat Dunstable, shining, stands up for him, and weeps for Idony, who stands up for Nan with a smile on her face that is much too steady. The play follows. The Wall falls on the Lion. The Lion is a woman in a ram's mask, and nobody, afterwards, can say which of the villagers she was. The audience gives a standing ovation that lasts until noon.*
----
 CHAPTER ch_wood: The Wood near Athens-under-Hollin when e4On(rierdan) and not e4Done(rierdan)
 *A wedding at dawn, a play by a weaver, and a wood that has taken an interest.*
----
-// Pudding, who is to be Pyramus if the weaver is not; and who finds he can be.
-SCENE pudding-part with pudding
-> [id pudding_part] [once] [when e4On(rierdan) and e4LoomAss(rierdan)] Ask Jem Pudding whether he would play Pyramus if the weaver does not come back
-*Jem Pudding puts down the onions.*
-JEM. I am a juggler. I have said it so often it has set. I'd like to be a person who is Pyramus.
-*He looks at his hands.*
-JEM. Do you think I could?

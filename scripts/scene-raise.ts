@@ -71,7 +71,7 @@ export class SceneRaise {
     const source = (JSON.parse(readFileSync(manifest, 'utf8')) as { source: string[] | string }).source;
     return typeof source === 'string' ? [source] : source;
   }
-  private static counted(): Counted {
+  static counted(): Counted {
     return { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0, lines: {} };
   }
   private static add(to: Counted, c: Counted): void {
@@ -119,7 +119,22 @@ export class SceneRaise {
     const d = RaisedIds.diff(RaisedIds.of(texts.join('\n')), RaisedIds.lowered(kyr, scenes, '.'));
     return d.lost.length || d.gained.length ? d : undefined;
   }
-  private static script(text: string, names: SceneNames, counted: Counted): { scene: string; kyr: string } {
+  // The kinds whose order within a module is read as written: the rules weighed in a pass, and what is offered (talk
+  // and acts, people), the first of them taken first by a player who takes the first (OR-8052).
+  static readonly orders: Record<string, string> = { Rule: 'rule', Topic: 'offer', Action: 'offer', Person: 'person',
+    Observe: 'seen', Thing: 'thing', Ending: 'ending', Chapter: 'ending' };
+  // The pages a file raises, each kind in the order it was written: its kept Kyr is read before its script, so a
+  // declaration raised ahead of one of its kind kept as Kyr would come after it; it is kept as Kyr too.
+  static ordered(pages: readonly (RaisedPage | undefined)[], own: readonly { keyword: string }[]):
+    (RaisedPage | undefined)[] {
+    const last = new Map<string, number>();
+    own.forEach((d, i) => { const k = this.orders[d.keyword]; if (k && !pages[i]) { last.set(k, i); } });
+    return pages.map((p, i) => {
+      const k = this.orders[own[i]!.keyword];
+      return p && k && i < (last.get(k) ?? -1) ? undefined : p;
+    });
+  }
+  static script(text: string, names: SceneNames, counted: Counted): { scene: string; kyr: string } {
     const { id, title, declarations } = K.split(text);
     const description = declarations.find(d => /^\s*Description "/.test(d.text) && !d.text.includes('\n'));
     const front = ['---', `id: ${id}`, `title: ${title}`,
@@ -135,8 +150,10 @@ export class SceneRaise {
     const own = declarations.filter(x => x !== description);
     const endings = own.filter(d => /^(Ending|Chapter)$/.test(d.keyword));
     const split = endings.some(d => !RaisedPages.raise(d, names));
-    for (const d of own) {
-      const page = split && endings.includes(d) ? undefined : RaisedPages.raise(d, names);
+    const raisedPages = SceneRaise.ordered(own.map(d => split && endings.includes(d) ? undefined
+      : RaisedPages.raise(d, names)), own);
+    for (const [at, d] of own.entries()) {
+      const page = raisedPages[at];
       if (!page) {
         kyr.push(...d.comments.map(c => `  // ${c}`), d.text);
         counted.fenced++; counted.fenceLines += d.text.split('\n').length; continue;

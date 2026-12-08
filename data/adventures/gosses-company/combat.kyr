@@ -12,14 +12,27 @@ Module pentrice_danger "Gosse's Company: the dogs and the weir" {
   Relation bowleLet(group). Relation dogsLoosed(group). Relation dogsHushed(group).
   // Bowle sleeps over the kennels; the dogs run the ring at night.
   Query bearNight() means hour(clock) >= 23 or hour(clock) < 6.
+  Rule bowle_abed when bearNight() and at(bowle, bear_pen) { Retract at(bowle, bear_pen). Assert at(bowle, kennels). }
+  Rule bowle_up when not bearNight() and at(bowle, kennels) { Retract at(bowle, kennels). Assert at(bowle, bear_pen). }
+  Rule dogs_run when bearNight() and at(mastiffs, kennels) and not routed(mastiffs) and not dogsHushed(mastiffs) {
+    Retract at(mastiffs, kennels). Assert at(mastiffs, bear_pen). }
+  Rule dogs_kennelled when not bearNight() and at(mastiffs, bear_pen) and not dogsLoosed(mastiffs) and not assails(mastiffs, party) {
+    Retract at(mastiffs, bear_pen). Assert at(mastiffs, kennels). }
   // Opening the pen under Bowle's nose.
   Rule dogs_loosed at bear_pen when state(bear_pen_gate, open) and at(bowle, bear_pen) and not bowleLet(bowle) and not dogsLoosed(mastiffs)
     says "Bowle sees the pen open, and doesn't shout. He walks to the kennels, very quickly for a short man, and draws the bolt." {
     Assert dogsLoosed(mastiffs). Retract at(mastiffs, kennels). Assert at(mastiffs, bear_pen). }
+  Rule dogs_done when dogsLoosed(mastiffs) and (routed(mastiffs) or tolerates(mastiffs, party) or not at(party, bear_pen)) and at(mastiffs, bear_pen) {
+    Retract dogsLoosed(mastiffs). Retract at(mastiffs, bear_pen). Assert at(mastiffs, kennels). }
   // Ways round them.
   Relation triedHush(group).
   // What a captor's rule says as the fight ends is not told (see friction); it is told where the company comes round.
   Relation bitten(place). Relation ducked(place). Measure cameRound(place).
+  Rule mastiffs_captured when captured(mastiffs, party) {
+    Retract captured(mastiffs, party). Assert bitten(pentrice). Set cameRound(pentrice) to watch(clock). Retract at(party, bear_pen). Assert at(party, soke_lane).
+    Retract assails(mastiffs, party). Retract dogsLoosed(mastiffs).
+    Retract following(the_bear, party). Retract acceptsEscort(the_bear, party).
+    Assert at(the_bear, bear_pen). Assert state(bear_pen_gate, penned). Retract state(bear_pen_gate, open). Assert bearTaken(the_bear). }
   Rule bitten_told at soke_lane when bitten(pentrice) and watch(clock) > cameRound(pentrice)
     says "Bowle whistled, once, and the dogs let go. You come round on the cobbles of Soke Lane with Bowle standing over you, wiping his hands. 'Stray,' he says, 'found loose in the Liberty,' and goes back in. You are bitten in three places. Patience is in her pen again, and the padlock is a new one." { Retract bitten(pentrice). }
   // ── The weir stones ───────────────────────────────────────────────────────────────────────────────────────────
@@ -27,6 +40,13 @@ Module pentrice_danger "Gosse's Company: the dogs and the weir" {
   Initially Set tribute(weir_rats) to 2. Initially Assert takesPrisoners(weir_rats).
   Relation ratsGone(group). Relation gulletSent(group).
   Query ratNight() means hour(clock) >= 20 or hour(clock) < 2.
+  Rule rats_out when ratNight() and at(weir_rats, weir_mill) and not routed(weir_rats) and not ratsGone(weir_rats) {
+    Retract at(weir_rats, weir_mill). Assert at(weir_rats, weir_stones). }
+  Rule rats_in when not ratNight() and at(weir_rats, weir_stones) { Retract at(weir_rats, weir_stones). Assert at(weir_rats, weir_mill). }
+  Rule rats_scattered when crowdLed(pentrice) and not ratsGone(weir_rats) { Assert ratsGone(weir_rats). Retract at(weir_rats, weir_stones). Assert at(weir_rats, weir_mill). }
+  Rule rats_captured when captured(weir_rats, party) {
+    Retract captured(weir_rats, party). Assert ducked(pentrice). Set cameRound(pentrice) to watch(clock). Retract at(party, weir_stones). Assert at(party, soke_landing).
+    Retract assails(weir_rats, party). Decrease quantity(party, gold) by 6. }
   Rule ducked_told at soke_landing when ducked(pentrice) and watch(clock) > cameRound(pentrice)
     says "The Arle took you at the lip of the weir and rolled you over twice and put you down, a long way off, among the piles of the Soke landing, where a waterman fished you out with a boat-hook for a penny and charges you two. Somebody has been through your purse." { Retract ducked(pentrice). }
 }

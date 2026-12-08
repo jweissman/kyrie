@@ -2,14 +2,6 @@
 id: pentrice
 title: Gosse's Company
 ---
-SITUATION pay-fines with tunstall
-> [id pay_fines] [when playEnded(pentrice) and fines(pentrice) > 0 and not finesPaid(pentrice) and not verdictRead(pentrice) and quantity(actor, gold) >= fines(pentrice)] "Pay the company's fines to the Office, {fines(pentrice)} coin"
-*Tunstall counts it twice and writes a receipt in his small grey hand, and blots it, and gives it to you.*
-ABEL. Paid.
-*He hesitates, and then says, not as a clerk:*
-ABEL. It was worth every line.
-(2 minutes) (Decrease quantity(actor, gold) by fines(pentrice).) (Increase quantity(tunstall, gold) by fines(pentrice).) (Assert finesPaid(pentrice).)
----
 EVENT fines_owl when playEnded(pentrice) and fines(pentrice) > 0 and not finesPaid(pentrice) and regard(callow) >= slight(callow) + 4 and tday(pentrice) >= 5 and hour(clock) >= 9
 (Assert finesPaid(pentrice).) (Assert owlPaid(pentrice).)
 ---
@@ -217,23 +209,6 @@ EVENT house_share when verdictRead(pentrice) and inCompany(party) and ghostPlay(
 EVENT house_share_told when shared(party) and not fateTold(share_known) and inCity()
 *Hepzibah counts out your share of the house onto the trestle in the loft, coin by coin, from the book, less the candles; the fuller the yard, the taller the pile.*
 (Assert fateTold(share_known).)
----
-SCENE gosse-crown with gosse
-> [id gosse_crown] [once] [when verdictRead(pentrice) and (plays(party, part_tapwell) or plays(party, part_ghost)) and not crownOffered(gosse)] Ask Gosse what he means to do with his crown
-*Gosse takes the crown of paste off his own head, the gilt tin and the glass, and holds it a moment, and then writes something in the band with Hepzibah's pencil.*
-ABSALOM. Forty-one years. It goes to whoever stood on the boards with us when it mattered.
-*He holds it out to you.*
-ABSALOM. Look inside.
-(Assert crownOffered(gosse).)
----
-SCENE clem-licence with clemency
-> [id clem_licence] [once] [when verdictRead(pentrice) and clemBowed(clemency) and not licenceOffered(clemency)] Ask the Master what she will do now
-THE MASTER. Write. At night. As before. Only now with the door open.
-*She takes a sheet of the Office's paper and writes four lines on it, and seals it, and holds it out.*
-CLEMENCY (she says). A licence, (beat) for whatever you say, on any stage, in any city. It is worthless outside Pentrice and you must never tell anyone that.
-*She almost smiles.*
-CLEMENCY. What is said is done. Go and say something.
-(Assert licenceOffered(clemency).)
 ---
 // ── How it ends ─────────────────────────────────────────────────────────────────────────────────────────────────
 // An ending is the company's only if it came for the Trial (see clock.kyr): one that never went down the West Road,

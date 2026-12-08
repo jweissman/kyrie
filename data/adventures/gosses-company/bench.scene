@@ -2,47 +2,10 @@
 id: pentrice
 title: Gosse's Company
 ---
-// On a Trial night the Bench sits in the lords' room over the stage; otherwise each is where their trade is.
-EVENT bench_to_wheel when critic(?c) and trialNight() and hour(clock) >= 18 and hour(clock) < 22 and at(?c, ?p) and not at(?c, wheel)
-(Retract at(?c, ?p).) (Assert at(?c, wheel).)
----
-EVENT clay_back when (hour(clock) >= 23 or hour(clock) < 8) and at(clay, wheel)
-(Retract at(clay, wheel).) (clay to owl_room)
----
-EVENT gammage_back when (hour(clock) >= 23 or hour(clock) < 8) and at(gammage, wheel)
-(Retract at(gammage, wheel).) (gammage to gullet)
----
-EVENT mallory_back when (hour(clock) >= 23 or hour(clock) < 8) and at(mallory, wheel)
-(Retract at(mallory, wheel).) (mallory to canon_study)
----
-EVENT callow_back when (hour(clock) >= 23 or hour(clock) < 8) and at(callow, wheel)
-(Retract at(callow, wheel).) (callow to owl_room)
----
-SITUATION bench-at-wheel at wheel
-[if clay is at wheel] [if gammage is at wheel] *Over the stage, in the lords' room, the Bench sits in a row like a jury: a thin man in black with a book open on his knee, a big woman in a bonnet with a bag of nuts, a plump clergyman, and a young man in a coat too good for him, already yawning.*
----
 // ── Ormsby Clay, the Guildhall's critic ─────────────────────────────────────────────────────────────────────────
 PERSON clay: Ormsby Clay, at owl_room
 Role "the Guildhall's critic". Ancestry human. Peaceable. Pronouns he. Manner proud. Wants dido_kind.
 *Ormsby Clay is a thin man in black with a face like a closed book and a closed book in front of him, which he opens, so as to have something to look at while you speak.*
----
-SCENE clay-taste with clay
-> [id clay_taste] [once] Ask Ormsby Clay what a play is for
-CLAY. For order. A play is a small world made right: every person in it given their proper end, every line its proper measure. A tragedy shows us the fall of what was high, a comedy the righting of what was crooked, and both in verse, if they are worth anything.
-*He turns a page.*
-ORMSBY. I do not attend for the bear.
-(learn taste_clay)
-> [id clay_gosse] [once] Ask Ormsby Clay about Gosse's Company
-*Clay closes his book.*
-ORMSBY. Twenty years ago, (beat) a tragedy of mine was played at the Wheel. Dido. In five acts and in verse. It was played before Gosse's Company's jig, and when it was done, and the house was, I may say, attentive, their clown came on and did the whole of my fourth act in eight minutes in rhyme, with a ham for the funeral pyre.
-*He opens the book again.*
-ORMSBY. The pit preferred the ham. I have not written for the stage since, and I have not forgiven Absalom Gosse, who stood in the wings and laughed.
-(learn clay_grudge)
----
-SCENE gosse-dido with gosse
-> [id gosse_dido] [once] [if you know clay_grudge] [if you know dido_found] [if inCompany] [when not swaleGone(swale) and not curtainRaiser(gosse)] Ask Gosse to play the lament from Clay's Dido before the play, as a curtain-raiser
-*Gosse is quiet. Then: 'Dido,' he says. 'The lament. Thirty lines, in the old measure, before the house is warm.' He makes a face. 'It is very long, and very beautiful, and the Gullet will throw nuts.' He looks at you. 'And Ormsby Clay will sit in the lords' room and hear his verses spoken by Ambrose Swale at the Wheel, properly, after twenty years.' He nods slowly. 'Swale will do it. Swale will do it like a bishop.'*
-(Assert curtainRaiser(gosse).)
 ---
 // ── Dame Thalia Gammage, the Gullet's critic ──────────────────────────────────────────────────────────────────
 PERSON gammage: Dame Thalia Gammage, at gullet
@@ -51,92 +14,15 @@ Manner jovial. Wants gull_note.
 *Dame Thalia Gammage is a big woman in a bonnet with ribbons, behind a stall papered with ballad-sheets, eating hazelnuts out of a bag and cracking the shells in her teeth.*
 DAME. Buy a ballad, (beat) or buy me a drink, or go away.
 ---
-SCENE gammage-taste with gammage
-> [id gammage_taste] [once] [when not royalCall(pentrice)] Ask Dame Gammage what a play is for
-DAME (says Dame Gammage) (through a nut). Joy. A play is for a fishwife who has stood in the Gullet since four in the morning, to stand in the yard of the Wheel at seven and forget she has feet. Laugh, cry, see a bear, go home.
-*She spits a shell.*
-DAME. Not to be talked at. Not to be preached at. Not to stand three hours watching Ambrose Swale die by inches in iambics.
-*She cracks another.*
-DAME. Fifteen years I've been telling him so in print.
-(learn taste_gammage)
-> [id gammage_swale] [once] [when not royalCall(pentrice)] Ask Dame Gammage about Ambrose Swale
-DAME (says Dame Gammage) (with relish). The Wooden Lear. I called him that in the year thirty and it stuck. The Wooden Lear, the Walking Cathedral, the Man Who Played Hamlet as a Bell-Tower.
-*She is smiling.*
-DAME. Fifteen years, every time he's played the Wheel, I've gone and stood in the yard and written him down.
-*She stops smiling, though not on purpose.*
-DAME. He has a voice, mind. Under all that marble. If he ever let it out, you'd hear it in the Close.
-> [id gammage_dorcas] [once] [when not royalCall(pentrice)] Ask Dame Gammage what she thinks of Dorcas Quaile
-DAME (CONT'D). Dorcas Quaile!
-*Dame Gammage slaps the stall.*
-DAME. Twelve years ago she played the Miller's Widow at the Wheel and I laughed so hard they carried me out. I wrote it up. I said, let her play nothing but widows.
-*She sighs.*
-DAME. And she went on playing girls. They all do. They'd sooner be pretty than great.
-*She rummages under the stall.*
-DAME. I've the cutting somewhere. I keep everything.
-(learn notice_given)
----
-SCENE pudding-gull with pudding
-> [id pudding_gull] [once] [if inCompany] [when tday(pentrice) >= 1 and not dorcasGone(dorcas) and not gullOffered(pudding)] Ask Pudding what he and Dorcas are whispering about
-*Pudding looks round the loft, and then at Dorcas, who looks at the ceiling.*
-JEM. A comedy. An old one. Two people who've hated each other in public for fifteen years, and the company lets each one find a letter from the other.
-*He takes two folded notes out of his sleeve.*
-JEM. Ambrose Swale and Thalia Gammage. Dorcas wrote his, I wrote hers, and we can neither of us go near them, because we'd laugh.
-*He holds them out.*
-JEM. You carry them. Give hers to her at her stall, his to him in the loft. Then, tomorrow at four, they'll both be at the Owl, and so shall we, under a table.
-(Assert gullOffered(pudding).)
----
-SITUATION forge-note
-> [id forge_note] [unless triedForge] [when carries(actor, note_gammage) and not noteFair(gammage)] Copy Pudding's note for Dame Gammage out fair, in a hand like Swale's
-*You copy it out in a tall formal hand with long descenders, the hand of a man who signs his name across a whole playbill, and sign it with a flourish like a cloak. It looks like Ambrose Swale. It looks, if anything, more like Ambrose Swale than Swale does.*
-(check deception fair) (time 3) (Assert noteFair(gammage).)
-OTHERWISE:
-*Your copy looks like what it is: somebody trying to write like somebody else.*
-(triedForge)
-> [id spell_note] [unless triedSpell] [when carries(actor, note_gammage) and not noteFair(gammage)] Mend the spelling of Pudding's note for Dame Gammage, and put the metre right
-*Pudding spells sincerely with one R and admiration with a Q. You put them right, and the metre too, so that every line of it scans as Ambrose Swale's lines scan, like a man walking slowly up a staircase. It is quite a good poem now.*
-(check lore fair) (time 3) (Assert noteFair(gammage).)
-OTHERWISE:
-*You correct the spelling, and in correcting it make it worse, and the metre goes on limping.*
-(triedSpell)
----
-SITUATION tell-swale-truth with swale
-> [id tell_swale_truth] [if you know gammage_loves] [when swaleGulled(swale) and not truthTold(swale) and not understanding(swale) and not humiliated(swale)] Tell Swale the note was Pudding's, and tell him about Dame Gammage's scrapbook and its flowers
-*Swale hears it all, the forged note, Pudding's thumb, the scrapbook under the ballad stall, the flowers. He does not interrupt. When you have finished he sits down on a hamper. 'A pansy,' he says. 'Against the Walking Cathedral.' He puts his face in his hands, and his shoulders shake, and you see he is laughing. 'Very well,' he says at last, wiping his eyes. 'I shall go to the Owl at four, as the comedy requires, and I shall take her a flower.'*
-(5 minutes) (Assert truthTold(swale).)
----
-EVENT tryst_set when swaleGulled(swale) and tryst(swale) == 0
-(Set tryst(swale) to tday(pentrice) + 1.)
----
 // ── Canon Mallory, the Close's critic, and the Children of the Close ────────────────────────────────────────────
 PERSON mallory: Canon Mallory, at canon_study
 Role "the minster's precentor, and the Close's critic". Ancestry human. Peaceable. Pronouns he.
 Manner compassionate. Profession priest. Offers healing "a dressing, and a psalm said over it" for 2 coin.
 *Canon Mallory is a plump pink clergyman with a pipe, a harpsichord and a kind, worried face. He rises when you come in, which nobody else in Pentrice does.*
 ---
-SCENE mallory-taste with mallory
-> [id mallory_taste] [once] Ask Canon Mallory what a play is for
-*'Ah.' The Canon knocks out his pipe on the leg of the harpsichord, which he plainly allows nobody else to do. 'Home better. That is all I ask of it. Not preached at; I have the pulpit for that, and, well, they do not come.' He refills the pipe. 'A kindness done, a pride brought low, a quarrel made up, and nobody the worse. They go home kinder for a week. A week, mind. I would take a week.' He lights it. 'Filth I will not have. Nor the dead mocked, who cannot answer. Beyond that I find I am very easily pleased,' he adds, in the voice of a man confessing to a vice.*
-(learn taste_mallory)
-> [id mallory_voice] [once] [when knows(actor, kit_fear) or knows(actor, ned_wants)] Ask Canon Mallory how the choir keeps a breaking voice through a season
-THE CANON (and sits down at the harpsichord and plays a note, and then a lower one). Ah. Honey and horehound, the horehound bruised and the honey stirred in off the boil. But that is not the trick.
-*He plays the first note again.*
-CANON. The trick is to sing under the voice, not over it. A breaking voice breaks reaching up. Let every line come down to you, as if you were tired; never go up after the top of it.
-*He closes the lid.*
-CANON. It will hold a night, done so. A season, perhaps. Not two.
-*He sighs.*
-CANON. Ned Cherry's will go before the year is out, and then I shall lose him.
-(learn mallory_trick)
----
 PERSON ned: Ned Cherry, at school_yard
 Role "a treble of the Children of the Close". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
 *A small boy in a surplice with a cardboard wing hanging off one shoulder detaches himself from the procession round the pump and comes over to the gate, fast, before the man with the stick can see.*
----
-SCENE ned-talk with ned
-> [id ned_talk] [once] [when not nedRuns(ned) and not nedLent(ned)] Ask the boy what he wants
-NED CHERRY (in a rush). To be a player. A real one, not an angel. I saw Gosse's Company at the Wheel when I was eight, and the clown, and the bear, and I've been an angel every Trial since and I'm sick of it.
-*He looks over his shoulder.*
-NED. The Children play The Patient Daughter on the third night and I'm the Fourth Angel and I have one line and it's Behold. I'd play anything for Gosse. I'd play the bear.
-(learn ned_wants)
 ---
 SITUATION ask-ned-lent with mallory
 > [id ask_ned_lent] [if you know ned_wants] [unless triedLend] [when not nedRuns(ned) and not nedLent(ned) and week()] Ask Canon Mallory to lend Ned Cherry to Gosse's Company for the Trial

@@ -8,11 +8,6 @@ EVENT herald_leaves when verdictRead(pentrice) and not heraldGone(pentrice) and 
 EVENT herald_warns once when verdictRead(pentrice) and not heraldGone(pentrice) and watch(clock) >= verdictAt(pentrice) + 150 and inCity()
 *A servant of the Painted Moon is leading a tall horse out of the stable to the mounting-block, and the herald in blue is standing in the yard looking at the sun. He will not wait much longer.*
 ---
-SCENE aubrey-refuse with aubrey
-> [id aubrey_refuse] [once] [when verdictRead(pentrice) and not heraldGone(pentrice)] Tell Aubrey Lintel the company has had enough of masters, and will stay
-*'Ah,' says Aubrey Lintel, who has been refused by better, and says it kindly. 'I shall say you were indisposed. It is what the Household says, when it does not wish to know.' He remounts as though the yard had been laid for it. 'The King is eighty-one. He will not remember.'*
-(Assert heraldGone(pentrice).)
----
 PERSON aubrey: Aubrey Lintel, nowhere
 Role "a herald of the King's Household, in a tabard with a crowned tower on it". Ancestry human. Peaceable.
 Pronouns he. Manner proud. Arrives at moon_yard when verdictRead(pentrice).
@@ -22,15 +17,6 @@ GREETS:
 AUBREY LINTEL. I am sent, (beat) to the players that played The Alderman's Ghost, or the ones that did not, and to anyone who was in the house or says so.
 *He consults a roll, upside down, and rights it.*
 AUBREY. His Majesty, Casimir of the House of Orvane, has been told a story of the Trial, and wishes the story to be played for him. That is all. It is not a command. It is not a command in a way that has never in the history of the Household been refused.
----
-SCENE aubrey-writ with aubrey
-> [id aubrey_writ] [once] [when verdictRead(pentrice) and not summoned(pentrice)] Take the King's writ
-*He gives you a writ, sealed in blue wax with a tower, and holds out the other hand for you to kiss it, and, on seeing your face, puts it away. The writ is addressed to GOSSE'S COMPANY OF PLAYERS AND SUCH AS GO WITH THEM, and it says: COME TO DUN RIERDAN BY THE KING'S ROAD, BEING FOUND SUFFICIENT, AND PLAY. Under it, in a different hand, someone has added: BRING THE BEAR.*
-(Assert summoned(pentrice).) (Assert heraldGone(pentrice).) (writHeld) (learn writ_known)
-> [id aubrey_why] [once] Ask Aubrey Lintel why the King has heard of them
-AUBREY. Because the King, (beat) is eighty-one and has not been amused since the Siege of Thrall. The Chamberlain keeps a list of things that might do it. A Trial of three companies and a riot is the first new thing on it in three years.
-*He considers.*
-AUBREY. He is also, I am told, afraid of something, and would like to be somewhere else for an evening. I did not say that.
 ---
 // The troupe goes ahead. They lodge at the Sparrow until they have a house of their own.
 EVENT royal_arrival when at(party, road_head) and summoned(pentrice) and not royalCall(pentrice)
@@ -48,30 +34,11 @@ EVENT swale_found once when royalCall(pentrice) and swaleGone(swale)
 EVENT clem_follows once when royalCall(pentrice)
 (Assert troupe(clemency).) (Assert lodged(clemency).)
 ---
-SCENE dorcas-return with dorcas
-> [id dorcas_return] [once] [when royalCall(pentrice) and dorcasGone(dorcas)] Ask Dorcas whether the Rotunda is all she thought it would be
-*Dorcas Quaile is sitting in the Rotunda's front of house in a gown she did not pay for, drinking something clear.*
-DORCAS. It has a roof. It has a Fallow. It has a Lord Rask who is the second-largest man in the realm and the first-most-patient.
-*She turns the glass.*
-DORCAS. Master Gosse is the King's, they say. Is there a part?
-*It is the nearest she will come to saying it.*
----
 EVENT dorcas_returns when dorcasHome(party) and dorcasGone(dorcas)
 (Retract dorcasGone(dorcas).) (Assert troupe(dorcas).) (Assert lodged(dorcas).) (dorcas to lant_ward)
 ---
-SCENE swale-return with swale
-> [id swale_return] [once] [when royalCall(pentrice) and swaleGone(swale)] Ask Swale what brings a man of his gifts to a taproom in Dun Rierdan
-*Ambrose Swale rises, magnificently, and sits again.*
-AMBROSE. I heard. In a coach, from a tallow-chandler, that Gosse had been sent for by the King. I thought: he will want a Ghost.
-*He studies his hands.*
-AMBROSE. I did not think: he will not want me. I thought it afterward, on the road, and I am here, and I am drunk, and it is a splendid city.
----
 EVENT swale_returns when swaleHome(party) and swaleGone(swale)
 (Retract swaleGone(swale).) (Assert troupe(swale).) (Assert lodged(swale).) (swale to lant_ward)
----
-SITUATION kit-voice at sparrow_loft
-[id kit_voice] [when royalCall(pentrice) and kitVoiceHeld(kit)] *Kit Arden's voice has held through the winter, on a spoonful of honey a day and a great deal of will. He is sixteen, and plays girls, and is aware that this is a loan.*
-[id kit_broke] [when royalCall(pentrice) and not kitVoiceHeld(kit)] *Kit Arden's voice broke somewhere between Pentrice and the River Gate, and he plays the girls now in a falsetto he hates, and knows exactly how many more months it has.*
 ---
 SCENE clem-left with clemency
 > [id clem_left] [once] [when royalCall(pentrice) and clemBowed(clemency)] Ask Clemency Orde why she left the Office of Plain Speech

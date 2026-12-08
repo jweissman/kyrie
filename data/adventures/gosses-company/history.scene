@@ -6,23 +6,6 @@ title: Gosse's Company
 SITUATION chepe-lamps at chepe
 [if from 18 o'clock] [when hour(clock) < 20] *A boy with a pole and a little ladder goes along the Chepe lighting the lamps, one by one, very carefully, as if somebody were watching to see that he did it right. The Chepe's lamps are lit before any others in the City: it is in the Ordinances.*
 ---
-SCENE tunstall-father with tunstall
-> [id tunstall_father] [once] [if you know plate_read] [unless you know lamplighter_known] Ask Tunstall about the lamplighter's plate in the minster
-*Tunstall does not answer at once. He squares the ledger on the desk, and squares it again.*
-ABEL. My father. I was nine. They came up the Chepe singing it, a thousand of them, and somebody shook his ladder for the joke, and he came down on the cobbles with the pole in his hand and the lamp still lit.
-*He opens the ledger and does not look at it.*
-ABEL. Lord Mayor Orde came to our house the next morning and sat on our stool, which was too small for him, and asked my mother what she needed. She said she needed it not to happen again. So he made an Office.
-*A pause.*
-ABEL. He wrote the Eighth Ordinance himself, so that the stonecutter might put on the plate what my father was singing when he fell. It is the only line in Pentrice the Office may not strike. I took the Office's shilling at twelve. It has been very good to me.
-*He picks up his ruler.*
-ABEL (he says) (though there is nobody there). Next.
-(learn lamplighter_known)
----
-SCENE gosse-fall with gosse
-> [id gosse_fall] [once] [if you know lamplighter_known] [when not gosseKnowsFall(gosse) and not pensionTaken(gosse)] Tell Gosse about the lamplighter who fell on the second night of the singing
-*Gosse hears all of it standing up, and then sits down on the nearest thing, which is a hamper, and is quiet for longer than you have ever known him quiet. 'I went out of the Westgate on the first night,' he says at last, 'with a bag and the Fool's cap, laughing, and walked to Arle Bridge, and did not come back. I heard they had made an Office. I was proud of it.' He turns his hands over and looks at them, as if they were somebody else's. 'Forty years I have told that story in taprooms. I made an Office. How many players can say that.' He gets up. 'The clerk with the ruler. Tunstall.' He nods, slowly. 'He will be on the bench.'*
-(Assert gosseKnowsFall(gosse).)
----
 // The morning after: two old men at a brass plate.
 EVENT fate_plate when verdictRead(pentrice) and gosseKnowsFall(gosse) and not fateTold(fate_plate_known) and inCity()
 *On the morning after the verdict Absalom Gosse goes to the minster, and stands a long time in front of the small brass plate by the west door, with his hat in his hands; and Abel Tunstall, who comes every week to polish it, finds him there. They do not say anything. After a while they polish it together.*
@@ -36,35 +19,6 @@ Role "the late Lord Mayor's widow, the Master's mother". Ancestry human. Peaceab
 Manner cheerful.
 *A small upright old woman in lavender, with very bright eyes, is sitting in a chair that is plainly not hers: a big chair with the arms worn pale by somebody else's hands.*
 URANIA (she says). You're not the coal. Sit down anyway.
----
-SCENE urania-ezra with urania
-> [id urania_ezra] [once] Ask Mistress Orde about her husband
-URANIA (CONT'D). Ezra?
-*She laughs, a laugh like a tray of cups going over.*
-URANIA. He was ridiculous. Everybody said so, except to his face. He paved the Chepe badly and was proud of it; he made speeches about drains. He proposed to me on that hearth-rug, there, on his knees, with crumbs on them, and I said no the first time, because of the crumbs.
-*She looks at the rug.*
-URANIA. He went to the Wheel every Trial and sat in the gallery and laughed louder than anybody. The night the fool said it, he laughed too. He sang it all the way home with Clemency asleep on his shoulder.
-*She stops laughing.*
-URANIA. Then on the second night a lamplighter fell off his ladder in the Chepe, singing it. Ezra never laughed in a theatre again. He made the Office the week after, and took the man's boy into it. People think it was his pride. It wasn't his pride. It was his conscience, which is much worse to live with, and much worse to be married to.
-(learn ezra_known) (learn lamplighter_known)
-> [id urania_daughter] [once] Ask Mistress Orde about her daughter
-URANIA (CONT'D). Clemency.
-*She looks at the mantel, where a child's crayon drawing hangs in a good frame: a man in a fool's cap with his mouth very wide.*
-URANIA. She keeps her father's Office, harder than he did. She was the funniest child in Pentrice, and she drew; she drew that the night of the riot, and I framed it to annoy her. She hasn't laughed since she was nine, that I have heard.
-*She smiles.*
-URANIA. She writes at night. She thinks I think it's letters.
-> [id urania_supper] [once] [unless guest] [when not verdictRead(pentrice)] Ask Mistress Orde about the Bench's supper
-URANIA (she says). After the last night of the Trial the Bench sups here. It always has. It was Ezra's custom, and I keep it to annoy them: nobody votes till they've eaten, and nobody eats till they've said one true thing about the play.
-*She looks at you with her bright eyes.*
-URANIA. Come. You look as if you could say a true thing, if you were frightened enough. It will do them good.
-(guest)
----
-// Sukey, who keeps the doors.
-SCENE sukey-house with sukey
-> [id sukey_house] [once] Ask Sukey about the house she serves
-SUKEY. The old mistress and the young one. The old mistress laughs at everything and the young one at nothing, and I keep the doors between them.
-*She considers.*
-SUKEY. The old mistress makes a pie. On the last night of the Trial she makes it for the Bench, and they argue over it till one in the morning, and then they go and vote however they were going to anyway.
 ---
 // ── Under the Wheel: the oldest stage in Pentrice ──────────────────────────────────────────────────────────────
 // The Wheel stands on the ring of an Aenean theatre whose stone seats run on under the yard. At the back of the

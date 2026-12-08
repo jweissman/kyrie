@@ -8,9 +8,23 @@ Module pentrice "Gosse's Company" {
   // The Pentrice epilogue waits for the herald: it closes only when the writ is refused, ignored for three hours, or the
   // book is not yet read. Once the company is summoned (and after, through Dun Rierdan) it does not close at all.
   Query pentriceCloses() means not summoned(pentrice) and not royalCall(pentrice) and (heraldGone(pentrice) or not verdictRead(pentrice)).
+  Topic aubrey_refuse with aubrey "Tell Aubrey Lintel the company has had enough of masters, and will stay" when verdictRead(pentrice) and not heraldGone(pentrice) once {
+    Says "'Ah,' says Aubrey Lintel, who has been refused by better, and says it kindly. 'I shall say you were indisposed. It is what the Household says, when it does not wish to know.' He remounts as though the yard had been laid for it. 'The King is eighty-one. He will not remember.'".
+    On discuss { Assert heraldGone(pentrice). }
+  }
+  Topic aubrey_writ with aubrey "Take the King's writ" when verdictRead(pentrice) and not summoned(pentrice) once {
+    Says "He gives you a writ, sealed in blue wax with a tower, and holds out the other hand for you to kiss it, and, on seeing your face, puts it away. The writ is addressed to GOSSE'S COMPANY OF PLAYERS AND SUCH AS GO WITH THEM, and it says: COME TO DUN RIERDAN BY THE KING'S ROAD, BEING FOUND SUFFICIENT, AND PLAY. Under it, in a different hand, someone has added: BRING THE BEAR.".
+    On discuss { Assert summoned(pentrice). Assert heraldGone(pentrice). Assert writHeld(actor). Assert knows(actor, writ_known). }
+  }
   Discovery writ_known "King Casimir Orvane has sent a writ to Gosse's Company to come to Dun Rierdan by the King's Road, and play.".
+  Topic aubrey_why with aubrey "Ask Aubrey Lintel why the King has heard of them" when true once {
+    Says "'Because the King,' says Aubrey, 'is eighty-one and has not been amused since the Siege of Thrall. The Chamberlain keeps a list of things that might do it. A Trial of three companies and a riot is the first new thing on it in three years.' He considers. 'He is also, I am told, afraid of something, and would like to be somewhere else for an evening. I did not say that.'".
+  }
   // Whoever is still of the company lodges at the Sparrow; whoever left it in Pentrice is found where they went.
   Relation lodged(group).
+  Topic dorcas_return with dorcas "Ask Dorcas whether the Rotunda is all she thought it would be" when royalCall(pentrice) and dorcasGone(dorcas) once {
+    Says "Dorcas Quaile is sitting in the Rotunda's front of house in a gown she did not pay for, drinking something clear. 'It has a roof,' she says. 'It has a Fallow. It has a Lord Rask who is the second-largest man in the realm and the first-most-patient.' She turns the glass. 'Master Gosse is the King's, they say. Is there a part?' It is the nearest she will come to saying it.".
+  }
   Topic dorcas_home with dorcas "There is a part, and a wardrobe, and a Gosse who has not got over you" answering dorcas_return when true {
     Says "'He has not,' says Dorcas. 'He told me a thing in Pentrice and I was a coward.' She puts down the glass. 'I'll come. I'll want it in writing that I was not asked to.' She is already getting up.".
     On discuss { Assert dorcasHome(actor). }
@@ -19,6 +33,9 @@ Module pentrice "Gosse's Company" {
     Says "Dorcas looks at you for a good while. 'Thank you,' she says. 'Nobody has said that to me and meant it.' She finishes the glass.".
   }
   Relation dorcasHome(group). Relation swaleHome(group).
+  Topic swale_return with swale "Ask Swale what brings a man of his gifts to a taproom in Dun Rierdan" when royalCall(pentrice) and swaleGone(swale) once {
+    Says "Ambrose Swale rises, magnificently, and sits again. 'I heard,' he says. 'In a coach, from a tallow-chandler, that Gosse had been sent for by the King. I thought: he will want a Ghost.' He studies his hands. 'I did not think: he will not want me. I thought it afterward, on the road, and I am here, and I am drunk, and it is a splendid city.'".
+  }
   Topic swale_back with swale "He wants you. He has never said so" answering swale_return when true {
     Says "Swale puts both hands over his face. 'He has not,' he says through them. 'Nineteen years. He has not said it once.' He drops them. 'Take me to him before I think better of it.'".
     On discuss { Assert swaleHome(actor). }
@@ -28,6 +45,8 @@ Module pentrice "Gosse's Company" {
   Observe gosse_pension near gosse when royalCall(pentrice) and pensionTaken(gosse) "Gosse wears Fallow's thirty crowns like a good coat that belongs to someone else. He is gracious about it and does not speak of the Trial.".
   Observe gosse_neither near gosse when royalCall(pentrice) and not patentWon(pentrice) and not pensionTaken(gosse) "Gosse has no Patent and no pension, and the grey patience of one who has been refused a roof before, in a better year.".
   Observe hepzibah_wife near hepzibah when royalCall(pentrice) and (proposed(gosse) or emptyWing(gosse)) "Hepzibah Dimmock is Mrs Gosse, and writes it in the prompt-book's margin in a small hand when she thinks nobody is looking, and then rubs it out.".
+  Observe kit_voice at sparrow_loft when royalCall(pentrice) and kitVoiceHeld(kit) "Kit Arden's voice has held through the winter, on a spoonful of honey a day and a great deal of will. He is sixteen, and plays girls, and is aware that this is a loan.".
+  Observe kit_broke at sparrow_loft when royalCall(pentrice) and not kitVoiceHeld(kit) "Kit Arden's voice broke somewhere between Pentrice and the River Gate, and he plays the girls now in a falsetto he hates, and knows exactly how many more months it has.".
   Observe fallow_won near fallow when royalCall(pentrice) and not patentWon(pentrice) "Corin Fallow holds the Patent of the Wheel and is, accordingly, a power in a bigger room, which he has taken the trouble to learn the shape of.".
   Observe fallow_lost near fallow when royalCall(pentrice) and patentWon(pentrice) "Corin Fallow lost the Patent of the Wheel to Gosse's Company and has been given the Rotunda by way of a consolation. He is gracious about it, and has made a list.".
   Query rehoused() means houseGranted(rierdan).

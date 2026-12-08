@@ -3,12 +3,6 @@ id: pentrice
 title: Gosse's Company
 description: What each of the company makes of Pentrice by what they are; the requiem for the lamplighter, said alone or said before his son; a playbill for a ship that came ashore; the lamplighter's pole.
 ---
-EVENT tunstall_polishes when hour(clock) == 6 and tday(pentrice) >= 1 and tday(pentrice) <= 4 and at(tunstall, office_hall) and not pensionTaken(gosse)
-(Retract at(tunstall, office_hall).) (tunstall to nave)
----
-EVENT tunstall_polished when hour(clock) >= 7 and at(tunstall, nave)
-(Retract at(tunstall, nave).) (tunstall to westgate)
----
 // ── The Ship That Came Late: a playbill from the south ─────────────────────────────────────────────────────────
 // Players are the first to hear any prodigy and the first to put it on. If, in the world, the ship Remainder has been
 // given harbour at the House of Doors, the story has come up the roads by now, and Inchbald has been sent the bill.

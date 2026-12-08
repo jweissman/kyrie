@@ -2,81 +2,11 @@
 id: pentrice
 title: Gosse's Company
 ---
-EVENT supper_begins when playEnded(pentrice) and ghostPlay(pentrice) and watch(clock) >= endedAt(pentrice) + 6 and not supperOn(pentrice) and not supperOver(pentrice)
-(Assert supperOn(pentrice).) (Set supperBeat(pentrice) to 1.) (Set supperAt(pentrice) to watch(clock).)
----
-// The Bench, the Master and the clerk go up to the Hill; Sukey keeps the door.
-EVENT supper_gathers when supperOn(pentrice) and critic(?c) and at(?c, ?p) and not at(?c, orde_parlour)
-(Retract at(?c, ?p).) (Assert at(?c, orde_parlour).)
----
-EVENT supper_clerk when supperOn(pentrice) and at(tunstall, ?p) and not at(tunstall, orde_parlour)
-(Retract at(tunstall, ?p).) (tunstall to orde_parlour)
----
-EVENT supper_master when supperOn(pentrice) and at(clemency, ?p) and not at(clemency, orde_parlour)
-(Retract at(clemency, ?p).) (clemency to orde_parlour)
----
-EVENT supper_door when supperOn(pentrice) and at(party, orde_parlour) and not guest(party) and not servant(party)
-*Sukey Rowe meets you in the hall with a tray in her hands and her foot already against the door.*
-SUKEY. The Bench is at supper, (beat) and the old mistress said nobody, and she meant you particularly, whoever you are.
-*And you are on the step in Hill Street with the door shut and the sound of argument on the other side of it.*
-(Retract at(party, orde_parlour).) (party to hill)
----
-EVENT supper_ends when supperOver(pentrice) and critic(?c) and at(?c, orde_parlour) and bedFor(?c, ?h)
-(Retract at(?c, orde_parlour).) (Assert at(?c, ?h).)
----
-EVENT supper_clerk_home when supperOver(pentrice) and at(tunstall, orde_parlour)
-(Retract at(tunstall, orde_parlour).) (tunstall to office_hall)
----
-SCENE clem-invite with clemency
-> [id clem_invite] [once] [unless guest] [when supperAhead() and (clemTold(clemency) or clemBowed(clemency)) and not clemCold(clemency)] Ask the Master whether you may come to the Bench's supper
-*The Master considers you.*
-CLEMENCY (she says). My mother's house. Her table. She will want to look at you, and then she will want to know what you think, and then she will tell you what you think.
-*She very nearly smiles.*
-CLEMENCY. Come. Sit by me, and if Mr Carrow says allegory again you may kick him.
-(guest)
----
-SCENE gammage-invite with gammage
-> [id gammage_invite] [once] [unless guest] [when supperAhead() and (understanding(swale) or gammageWon())] Ask Dame Gammage where the Bench goes now
-DAME (says Dame Gammage). To supper, (beat) at the Ordes', to be fed and to argue and to be fed again. Old Urania makes a pie.
-*She hands you her bag of nuts and her bonnet.*
-DAME. You'll carry these. Nobody ever looks at who carries a critic's bag; it's the most invisible thing in Imbar.
-(guest)
----
-SCENE tunstall-invite with tunstall
-> [id tunstall_invite] [once] [unless guest] [when supperAhead() and (tallyman(actor) or stickStill(actor))] Ask Tunstall what becomes of the sticks now
-TUNSTALL. They are read to the Bench at supper, (beat) by the custom of the Orde house, which is older than the Office.
-*He looks at you.*
-ABEL. A tallyman carries the sticks. Even one who laid his down.
-*He gives you the bundle.*
-(guest)
----
 SITUATION c1-true at orde_parlour
 [id c1_true] [when supperOn(pentrice) and supperBeat(pentrice) == 1 and midCourse()] *CLAY: It was too long. GAMMAGE: It was not long enough. MALLORY: It was... very well acted. (He looks into his empty plate as if the soup might be at the bottom of it.) CALLOW: It was an allegory. URANIA: That is four true things, and one of them Mr Carrow's. Sukey: the soup.*
 [id c1_guest] [if guest] [when supperOn(pentrice) and supperBeat(pentrice) == 1 and midCourse()] *Urania Orde turns her bright eyes on you. 'And you. You were in it, or near it; I saw you. You may say yours when you have thought of one. Nobody ever has one ready.'*
 [id c1_waiter] [if servant] [when supperOn(pentrice) and supperBeat(pentrice) == 1 and midCourse()] *Urania Orde looks twice at the new waiter, and says nothing, and holds out her glass.*
----
-EVENT c1_close when supperOn(pentrice) and supperBeat(pentrice) == 1 and courseDone()
-(Set supperBeat(pentrice) to 2.) (Set supperAt(pentrice) to watch(clock).)
----
-SITUATION c2-more at orde_parlour
-[when supperOn(pentrice) and supperBeat(pentrice) == 2 and midCourse()] *CALLOW (to his soup): Allegory. CLEMENCY (from the window, very gravely): Mr Clay is right, of course. The play went to four places. I counted. A licensed comedy should stay where it is put, like a clerk.*
----
-EVENT c2_close when supperOn(pentrice) and supperBeat(pentrice) == 2 and courseDone()
-(Set supperBeat(pentrice) to 3.) (Set supperAt(pentrice) to watch(clock).)
----
-EVENT c3_close when supperOn(pentrice) and supperBeat(pentrice) == 3 and courseDone()
-(Set supperBeat(pentrice) to 4.) (Set supperAt(pentrice) to watch(clock).)
----
-EVENT c4_close when supperOn(pentrice) and supperBeat(pentrice) == 4 and courseDone()
-(Set supperBeat(pentrice) to 5.) (Set supperAt(pentrice) to watch(clock).)
----
-EVENT c5_close when supperOn(pentrice) and supperBeat(pentrice) == 5 and courseDone()
-(Set supperBeat(pentrice) to 6.) (Set supperAt(pentrice) to watch(clock).)
----
-EVENT c6_close when supperOn(pentrice) and supperBeat(pentrice) == 6 and courseDone()
-(Set supperBeat(pentrice) to 7.) (Set supperAt(pentrice) to watch(clock).)
----
-SITUATION c7-clay-for at orde_parlour
+[id c2_more] [when supperOn(pentrice) and supperBeat(pentrice) == 2 and midCourse()] *CALLOW (to his soup): Allegory. CLEMENCY (from the window, very gravely): Mr Clay is right, of course. The play went to four places. I counted. A licensed comedy should stay where it is put, like a clerk.*
 [id c7_clay_for] [when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and clayWon()] *CLAY: For it. Against every rule I hold. I shall write a very severe notice and vote for it, and I do not expect to be understood.*
 [id c7_clay_against] [when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not clayWon()] *CLAY: Against. It is a fine thing broken into pieces, and a Patent should go to a whole thing. I am sorry for it. I am often sorry; it is my profession.*
 [id c7_gammage_for] [when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and gammageWon()] *GAMMAGE: For. Of course for. It made me laugh till I hurt and then it made me cry, which is all I have ever asked of a play, and I have been asking for forty years.*
@@ -85,25 +15,7 @@ SITUATION c7-clay-for at orde_parlour
 [id c7_mallory_against] [when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not malloryWon()] *MALLORY: Against. Not for the verb. For Ezra. Forgive me, Urania. URANIA: Nothing to forgive, Hugh. You were always wrong about him.*
 [id c7_callow_for] [when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and callowWon()] *CALLOW: For. Obviously. It's— (he stops, and for once does not say it) —it is very good.*
 [id c7_callow_against] [when supperOn(pentrice) and supperBeat(pentrice) == 7 and midCourse() and not callowWon()] *CALLOW: Against. It lost its nerve. A satire that loves its target is a sermon with a bear in it.*
----
-// The case made: each judge not yet won is moved a little toward it.
-EVENT appeal_clay when appealMade(pentrice) and not clayWon() and not appealTook(clay)
-(Assert appealTook(clay).) (Increase regard(clay) by 1.)
----
-EVENT appeal_gammage when appealMade(pentrice) and not gammageWon() and not appealTook(gammage)
-(Assert appealTook(gammage).) (Increase regard(gammage) by 1.)
----
-EVENT appeal_mallory when appealMade(pentrice) and not malloryWon() and not appealTook(mallory)
-(Assert appealTook(mallory).) (Increase regard(mallory) by 1.)
----
-EVENT appeal_callow when appealMade(pentrice) and not callowWon() and not appealTook(callow)
-(Assert appealTook(callow).) (Increase regard(callow) by 1.)
----
-EVENT c7_close when supperOn(pentrice) and supperBeat(pentrice) == 7 and courseDone()
-(Set supperBeat(pentrice) to 8.) (Set supperAt(pentrice) to watch(clock).)
----
-SITUATION c8-farewell at orde_parlour
-[when supperOn(pentrice) and supperBeat(pentrice) == 8 and midCourse() and (guest(party) or servant(party))] *At the door Urania Orde takes your hand. 'Come again when there isn't a play,' she says. 'We don't have anything to say then, and it is very restful.'*
+[id c8_farewell] [when supperOn(pentrice) and supperBeat(pentrice) == 8 and midCourse() and (guest(party) or servant(party))] *At the door Urania Orde takes your hand. 'Come again when there isn't a play,' she says. 'We don't have anything to say then, and it is very restful.'*
 ---
 EVENT c8_close when supperOn(pentrice) and supperBeat(pentrice) == 8 and courseDone()
 (Assert supperOver(pentrice).) (Retract supperOn(pentrice).)

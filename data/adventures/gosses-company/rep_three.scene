@@ -2,21 +2,6 @@
 id: pentrice
 title: Gosse's Company
 ---
-SITUATION moor-cairns-scene at moor_cairns
-*Three heaps of grey stones on a rise in brown heather, like three loaves of different ages. The wind has a sound in it. There is a small fire with a kettle on it, and three women sitting round it, who do not look up. The rise is the only place on the moor from which you cannot see the keep.*
----
-SITUATION ck-yard-scene at ck_yard
-*The yard of a keep that has been held for a king who forgot it: a well, a midden, thirty soldiers' washing, and a flag of a colour the weather has decided. Lord Valtry's men do their work as men do who have not been paid on time and have decided it is a matter of personal honour.*
----
-SITUATION ck-hall-scene at ck_hall
-*A long hall with a roof of black beams and a floor of flags. A hearth like a cave. A table laid for a feast, and a smaller table, to one side, where a lean lady in a green gown keeps the accounts.*
----
-SITUATION ck-stair-scene at ck_stair
-*A turnpike of worn stone, with a rope for a rail and a window the width of a man's two hands. At the top is a door with a bar on the inside.*
----
-SITUATION ck-chamber-scene at ck_chamber
-*A bedchamber for an old man: a bed with curtains, a chair by the fire, a basin, a shelf of tonics and one window over the dark moor. There is a smell of camphor and of a long life.*
----
 PERSON valtry: Lord Ranulf Valtry, at ck_hall
 Role "the Lord of Cairnholt, a soldier". Ancestry human. Calling warrior. Level 4. Peaceable. Pronouns he.
 Manner grim.
@@ -42,57 +27,12 @@ Role "three women of the moor, round a kettle, at a cairn". Ancestry human. Numb
 Pronouns they.
 *The three do not turn their heads. 'Valtry's,' says the first. 'Or the Lady's,' says the second. 'Or the strangers',' says the third, and takes the kettle off the fire.*
 ---
-// The employment: Toon engages the company, in the yard.
-SCENE toon-job with toon
-> [id toon_job] [once] Ask the steward what the Lord wants of the company
-TOON. A thing he will not say himself. Three women on the moor told him, at the harvest feast, that he would be Warden of the March, and that Cairnholt would stand until the heather walks. He has not slept since. He wants to know if they are real. He has asked the priest, who says no; and the farrier, who says yes, which settles nothing.
-*He lowers his voice.*
-STEWARD. He thinks you are people who know what is pretended. Test them. Come back and tell him straight.
-(Assert e2On(rierdan).) (Set e2Start(rierdan) to watch(clock).)
----
-// The report: the company's word, and what the Lord does with it. Three answers, each acted on.
-SCENE valtry-report with valtry
-> [id valtry_report] [once] [when e2On(rierdan) and not e2Reported(rierdan)] Report to Lord Valtry what you found on the moor
-*He listens with his arms folded and his eyes on the fire. 'Straight,' he says. 'As you would tell a man what is in his coat. Are they what they say?'*
----
 // The loop: from here the Lord begins to arrange what he has been told. The company is asked for the means.
 EVENT e2_unreported when e2On(rierdan) and not e2Reported(rierdan) and watch(clock) >= e2Start(rierdan) + 40
 (Assert e2Reported(rierdan).) (Assert e2Genuine(rierdan).) (Assert e2Unreported(rierdan).) (Increase c2(rierdan) by 1.)
 ---
 EVENT e2_stroud when e2Reported(rierdan) and not e2StroudComes(rierdan) and not e2Done(rierdan) and watch(clock) >= e2Start(rierdan) + 60
 (Assert e2StroudComes(rierdan).) (Set e2StroudAt(rierdan) to watch(clock).) (stroud to ck_hall)
----
-SITUATION e2-summons at wend_cross
-[when e2On(rierdan) and not e2Reported(rierdan) and not e2Done(rierdan) and watch(clock) >= e2Start(rierdan) + 30] *A rider in Cairnholt's green has been up and down the Fourways road twice asking for the Players. Lord Valtry's message is short: the Warden comes in a day and a half, and he will decide without the company's word if he has none by tomorrow noon.*
----
-SITUATION e2-stroud-told at ck_yard
-[when e2StroudComes(rierdan) and not e2Night(rierdan) and not e2Done(rierdan)] *Outriders in the Warden's colours have come in under the gate with a cart of good bedding, and the yard has gone quiet to look. The feast will be tonight, when the lamps are lit, and the whole keep is saying so.*
----
-SCENE toon-guards with toon
-> [id toon_guards] [once] [when e2Reported(rierdan) and e2StroudComes(rierdan) and not e2GuardDoor(rierdan) and not e2GuardGate(rierdan)] Ask the steward where the guards are to stand on the feast night
-TOON. My Lord's instruction, (beat) is that the company's soldiers stand wherever the company thinks best. He says the Warden should see he is trusted. I should put two at the gate and none at the Warden's door, which is what my lady suggests, but it is a matter for you.
----
-SCENE marit-asks with marit
-> [id marit_asks] [once] [when e2StroudComes(rierdan) and not e2Done(rierdan)] Ask Lady Marit how the Warden is to be received
-LADY (says Lady Marit) (ruling a line). He is old. He will want to be left alone and to be thought well of. I would put the guard on the gate, where they can be seen, and let him sleep without a soldier on his stair; he will take it as a courtesy. And someone he does not know should bring him the cup. It is a family cup, and spiced.
----
-SITUATION refuse-cup with marit
-> [id refuse_cup] [when e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan)] Tell Lady Marit that the company does not carry cups to guests it has not tasted for
-LADY (says Lady Marit). As you like.
-*She does not move, and she does not say it again. After a while the steward comes for the cup, and the cup goes down to the kitchen with a cloth over it, and you do not see it again.*
-(check persuasion fair) (time 0) (Assert e2CupRefused(rierdan).)
-OTHERWISE:
-LADY (says Lady Marit). You are particular for a hired company.
-*She gives the cup to the steward, who takes it up the stair on the company's authority, because a cup, once refused by the people who were told to carry it, has had the company's name put on it.*
-(Assert e2Carried(rierdan).) (Increase c2(rierdan) by 1.)
----
-SITUATION warn-stroud with stroud
-> [id warn_stroud] [when e2StroudComes(rierdan) and not e2Warned(rierdan) and not e2Done(rierdan) and not f_warn(rierdan)] Tell the Warden he is not safe in this keep, and why
-*The old man listens with his head turned to one side. 'I have been told I am in danger from Cairnholt every year for twenty years,' he says, 'by people who wanted a fee. You, I think, want nothing.' He sits up. 'A man at my door, then. And no cup for me.'*
-(check persuasion fair) (time 0) (Assert e2Warned(rierdan).) (Assert e2GuardDoor(rierdan).)
-OTHERWISE:
-THE WARDEN (and smiles). Danger, (beat) is a thing I have outlived.
-(Assert f_warn(rierdan).)
 ---
 // The night.
 EVENT e2_clear when e2Done(rierdan) and at(stroud, ?sx)
@@ -101,14 +41,8 @@ EVENT e2_clear when e2Done(rierdan) and at(stroud, ?sx)
 EVENT e2_night when e2StroudComes(rierdan) and not e2Night(rierdan) and not e2Done(rierdan) and (hour(clock) >= 21 or hour(clock) < 4) and watch(clock) >= e2StroudAt(rierdan) + 12
 (Assert e2Night(rierdan).) (Set e2NightAt(rierdan) to watch(clock).)
 ---
-SITUATION e2-night-told at ck_hall
-[when e2Night(rierdan) and not e2Stair(rierdan) and not e2Done(rierdan)] *The feast is cleared. The Warden has been helped up the stair with a lamp. Lady Marit sits in her corner with her ledger shut, and every soldier in the hall is looking at the company.*
----
 EVENT e2_stair when e2Night(rierdan) and not e2Stair(rierdan) and not e2Done(rierdan) and hour(clock) >= 2 and hour(clock) < 12 and watch(clock) >= e2NightAt(rierdan) + 6
 (Assert e2Stair(rierdan).) (Set e2StairAt(rierdan) to watch(clock).)
----
-SITUATION e2-stair-told at ck_hall
-[when e2Stair(rierdan) and not e2Done(rierdan)] *A step on the keep stair, slow and careful, with something carried. In an hour the hall will know what it was.*
 ---
 EVENT e2_kill when e2Night(rierdan) and not e2Done(rierdan) and not e2GuardDoor(rierdan) and not e2Warned(rierdan) and not e2CupRefused(rierdan) and c2(rierdan) >= 1 and e2Stair(rierdan) and watch(clock) >= e2StairAt(rierdan) + 6
 (Assert e2Murder(rierdan).) (Assert e2Done(rierdan).)
@@ -116,50 +50,8 @@ EVENT e2_kill when e2Night(rierdan) and not e2Done(rierdan) and not e2GuardDoor(
 EVENT e2_quiet when e2Night(rierdan) and not e2Done(rierdan) and not e2GuardDoor(rierdan) and not e2Warned(rierdan) and not e2CupRefused(rierdan) and c2(rierdan) < 1 and e2Stair(rierdan) and watch(clock) >= e2StairAt(rierdan) + 6
 (Assert e2Left(rierdan).) (Assert e2Quiet(rierdan).) (Assert e2Done(rierdan).)
 ---
-SITUATION e2-left-broadside at wend_cross
-[when e2Left(rierdan) and not e2Quiet(rierdan)] *A month later, on a broadside nailed to the milestone: the Lord of Cairnholt, found in the morning in his own hall with his gorget off and no mark on him, a heart, they said. The Warden was chosen again at midsummer by the usual vote.*
----
-SITUATION e2-quiet-told at ck_hall
-[when e2Quiet(rierdan)] *The feast is long and dull. Nobody tries the Warden's stair, because nobody has been given a reason; the Lord of Cairnholt gets drunk at the high table, and says to the company that he has been a fool about three old women. In the morning the kettle has gone from the cairns and, they say, the women from the moor.*
----
-SITUATION e2-heather at moor_cairns
-[when e2Murder(rierdan)] *The south slope of the moor has been cut for the new Warden's winter bonfire, and a long cart of heather is coming down the hill towards Cairnholt, so that from the cairns the whole hillside seems to be walking. The three women have gone from the kettle. The kettle has not.*
----
-SITUATION e2-broadside at wend_cross
-[when e2Murder(rierdan)] *A broadside is nailed to the milestone: the Warden of the March died in his bed at Cairnholt, of the cold, and the Lord of Cairnholt is chosen Warden by acclamation. A carter says that he has not been seen to sleep since. Someone has drawn a small kettle in the corner, in chalk.*
----
-SITUATION e2-murder-told at ck_hall
-[when e2Murder(rierdan)] *In the morning there is a noise in the keep that is not a noise: the sound of thirty soldiers standing still. The Warden's chamber door is open and the old man lies in his bed with the cup beside him, peaceful, and warm. Lord Valtry stands at the foot of the bed in his gorget. He turns. 'You see,' he says, 'it was true.' By noon the keep has a new Warden, and the company has a letter of thanks.*
----
 EVENT e2_survive when e2Night(rierdan) and not e2Done(rierdan) and (e2GuardDoor(rierdan) or e2Warned(rierdan) or e2CupRefused(rierdan)) and e2Stair(rierdan) and watch(clock) >= e2StairAt(rierdan) + 6
 (Assert e2Left(rierdan).) (Assert e2Done(rierdan).)
 ---
-SITUATION e2-survive-told at ck_hall
-[when e2Left(rierdan) and not e2Quiet(rierdan)] *In the grey, someone tries the Warden's stair. Two soldiers stand at the door with their spears crossed, as they were told, and the footstep stops, and goes down again. Nobody says who it was. At breakfast the Warden eats his egg with great attention and Lord Valtry does not come down. Lady Marit pours the tea. You leave on the stroke of ten.*
----
-// The two ways out of the loop that take nerve: expose the Lady's purse, or turn the Lord.
-SITUATION show-purse with valtry
-> [id show_purse] [when e2Boots(rierdan) and e2On(rierdan) and not e2Revealed(rierdan) and not e2Turned(rierdan) and not e2Rebuffed(rierdan) and not e2Done(rierdan)] Put the Lady's purse on the table in front of the Lord, and the ribbon, and the seal
-*He looks at it. He picks up the ribbon and puts it down. 'She said,' he says at last, to nobody, 'that I had always had the hands for it.' He sits. He keeps his back to the door, behind which, you can hear, his sister is not listening. 'I think I would rather be a tired man,' he says, 'than the thing I had been told.' He sends for the Warden to be told that his chamber is warm. In the morning the Lady is not at the table, and her accounts are balanced.*
-(check persuasion hard) (time 0) (Assert e2Revealed(rierdan).) (Assert e2Done(rierdan).)
-OTHERWISE:
-*'You say that,' says Valtry, 'because you are afraid of what I might be.' He is quiet. 'Go, before I decide whether you are right.' He will not hear it from you again.*
-(Assert e2Rebuffed(rierdan).)
-> [id turn_the_lord] [if you know e2_loop_known] [when not e2Revealed(rierdan) and not e2Turned(rierdan) and not e2Rebuffed(rierdan) and not e2Done(rierdan)] Say to the Lord, alone, that a man told he will be a king is not told to do anything
-*He is still. 'Go on.' You say that a prophecy is the shape of a thing, and a man who is told it can walk round it or into it, and it is not your business which; and that you have been the hands for what he had begun to want and are going to stop. He does not say anything for a time. 'Stop, then,' he says. 'I'll go up and wake the Warden and ask him to tell me why he is tired. It is my habit that I do not do that.'*
-(check persuasion hard) (time 0) (Assert e2Turned(rierdan).) (Assert e2Done(rierdan).)
-OTHERWISE:
-VALTRY. It is easy, (beat) to say what a man should do who is not me.
-*He turns his back, and it is a back that has stopped listening.*
-(Assert e2Rebuffed(rierdan).)
----
 CHAPTER ch_three: The Three when e2On(rierdan) and not e2Done(rierdan)
 *A soldier on a bad frontier has been told something. You have been hired to find out if it is true.*
----
-// Dorcas, and whom she will play.
-SCENE dorcas-marit with dorcas
-> [id dorcas_marit] [once] [if dorcas is at wend_taproom] [when e2On(rierdan)] Ask Dorcas how she would play the Lady
-*Dorcas puts down the stocking.*
-DORCAS. There is the thing everyone does, (beat) where she wants it. Cold, hungry, the whole of it. I never believed it. I think she is afraid of what her brother will turn into if nobody gives him something to be for.
-*She looks at you.*
-DORCAS. Which is it? You have seen her.
