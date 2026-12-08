@@ -94,6 +94,9 @@ import kept from '../ratchets.json';
 // from the start: the toll-keepers' dear rations at s3 and s4, the s1 odds, the factors' abroad note, the howe's two
 // fates and the like), rules solved 4,110 -> 4,102; one schema fewer asked over the walk each way, so groundings
 // 3,346 -> 3,345, nothing 2,880 -> 2,879 and settled unmet 2,389 -> 2,388, nothing grounded that had been settled.
+// witness-1214 (OR-8041, 8 December): confronts asks sees (a Person's Seen when), and temper_let_go lets a warning go
+// when its giver is gone or no longer seen, in one rule. Measured over rest-1213 on main: rules solved 4,102 -> 4,090
+// (4,112 -> 4,110 before it, on its own base), the rest the same.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
