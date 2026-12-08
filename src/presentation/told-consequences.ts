@@ -1,5 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { ActConsequences, type ActConsequence } from '../campaign/act-consequences';
+import { ActConsequences, type ActConsequence, type Thing } from '../campaign/act-consequences';
 import { Words } from './words';
 
 // What an act did to the company, told after the act's own words (OR-8131): its typed consequences (ActConsequences,
@@ -14,17 +14,16 @@ export class ToldConsequences {
   static of(campaign: Campaign, event: CampaignEvent): ToldLine | undefined {
     const all = event.consequences ?? [], left = ActConsequences.untold(all, event.combat);
     const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
-    const gathered = all.filter((c): c is Extract<ActConsequence, { item: string }> => c.kind === 'gained'
-      && taken.has(c.item));
+    const gathered = all.filter(ActConsequences.thing).filter(c => c.kind === 'acquired' && taken.has(c.item));
     const folded = gathered.length > 1 ? gathered : [];
     if (!left.length && !folded.length) { return undefined; }
     const solo = campaign.readout.partyIds.length === 1, verb = event.act?.declaration === 'take_pile' ? 'gather' : 'take';
     // What came at once is told together, whichever way it came (a resolution's gain, or the act's own write), each
     // thing once, counted by its name and whose it is: "Ilse takes a lantern and two flasks of lamp oil".
-    const came = left.filter(c => c.kind === 'gained');
+    const things = left.filter(ActConsequences.thing), came = things.filter(c => c.kind === 'acquired');
     const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
-      ...this.owned(campaign, left.filter(c => c.kind === 'lost'), ['no longer carry', 'no longer carries'], solo),
+      ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...this.held(left), ...this.people(left), ...this.ways(left)];
     const text = parts.join('; ');
     return { text: `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, told: [...folded, ...left],
@@ -37,28 +36,25 @@ export class ToldConsequences {
     return told ? [{ text: told.text, kind: 'event', consequences: told.told, folds: told.folds }] : [];
   }
   // Things by who has them now (or had them), each said once with its count ("two bone combs").
-  private static owned(campaign: Campaign, things: readonly ActConsequence[], verbs: [string, string], solo: boolean) {
+  private static owned(campaign: Campaign, things: readonly Thing[], verbs: [string, string], solo: boolean) {
     const by = new Map<string, { owner: string; names: string[] }>();
-    for (const c of things) {
-      if (c.kind === 'gained' || c.kind === 'lost') {
-        by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] });
-      }
-    }
+    for (const c of things) { by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] }); }
     return [...by].map(([who, { owner, names }]) => {
       const you = solo || who === campaign.playerActor;
       return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(names))}`;
     });
   }
   private static held(left: readonly ActConsequence[]): string[] {
-    const held = left.filter(c => c.kind === 'quantity');
-    const gained = held.filter(c => c.delta > 0).map(c => `${c.delta} ${c.name}`);
-    const spent = held.filter(c => c.delta < 0).map(c => `${-c.delta} ${c.name}`);
+    const held = left.filter(ActConsequences.held);
+    const gained = held.filter(c => c.kind === 'acquired').map(c => `${c.quantity} ${c.name}`);
+    // What is spent is said with what is left of it ("you give up 6 coin (4 left)"): the price was the row's.
+    const spent = held.filter(c => c.kind === 'spent').map(c => `${c.quantity} ${c.name} (${c.left} left)`);
     return [...gained.length ? [`you gain ${Words.listed(gained)}`] : [],
       ...spent.length ? [`you give up ${Words.listed(spent)}`] : []];
   }
   private static people(left: readonly ActConsequence[]): string[] {
-    const joined = left.filter(c => c.kind === 'joined').map(c => c.name);
-    const parted = left.filter(c => c.kind === 'parted').map(c => c.name);
+    const joined = left.flatMap(c => c.kind === 'joined' ? [c.name] : []);
+    const parted = left.flatMap(c => c.kind === 'parted' ? [c.name] : []);
     return [...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : []];
   }

@@ -13,7 +13,7 @@ type Case = [adventure: string, campaign: string, module: string, coin: string, 
   digest: string, acts: string[]];
 const cases: Case[] = [
   ['skeel', 'skeel', 'skeel', 'church', 'coast_road', 'holding(actor, pilchard_pie)',
-    '98cfb9bb3786db13', [
+    '99c8730ea6ce41c2', [
       'Lift the loose flagstone behind Lir Who Gives',
       'Offer the green coin as the first wreck payment',
       'Show the company’s place on the Ash board',
@@ -29,7 +29,7 @@ const cases: Case[] = [
       'Cross by Seddon’s keeper-line',
       'Hold the chalk causeway against Sergeant Chale']],
   ['tailrace', 'tailrace', 'tailrace', 'sill', 'road', 'holding(actor, tr_herring)',
-    '9da27d54d2450dcb', [
+    '708b175c907ee60a', [
       'Turn over the flat stone beside the loch road',
       'Offer the blank coin as a mill token',
       'Show the company’s place on the Ash board',
@@ -70,7 +70,7 @@ const cases: Case[] = [
       'Lift the wheelhouse hatch with Nesta’s maul',
       'Hold the cold-wheel road against Sergeant Crake']],
   ['wetdrusilla', 'wetdrusilla', 'wetdrusilla', 'bilge', 'road', 'holding(actor, ds_bucket)',
-    '945c10e27d799d2e', [
+    '58e352d864931b53', [
       'Lift the bright-nailed plank under the third rib',
       'Offer the old coin as the Mary’s passage mark',
       'Show the company’s place on the Ash board',
@@ -86,7 +86,7 @@ const cases: Case[] = [
       'Use Nan’s tide-table to cross below Wyle’s board',
       'Keep Sergeant Wyle from closing the causeway']],
   ['windfall', 'windfall', 'windfall', 'sluice_house', 'road', 'holding(actor, wf_sack)',
-    '3e6f7e4e35421c67', [
+    '3c7f25d3f5b9e05a', [
       'Turn the stone beneath the sluice-house lintel',
       'Offer the blank coin as the old tide-gate toll',
       'Show the company’s place on the Ash board',
@@ -171,6 +171,9 @@ async function digest(c: Case): Promise<string> {
 // its scene, choices and errors the same; "The third human hits Tamar." now "The quay assessor hits Tamar.", and the
 // felling blow told before each who falls where two alike had dropped it ("The causeway spearman hits Ivo.");
 // tailrace's, warmwall's and windfall's unmoved.
+// Re-pinned 10 December (told2-1216, OR-8131): skeel's, tailrace's, wetdrusilla's and windfall's moved by one sentence
+// on their local way alone, what the act gave up told after its words ("You no longer carry a sack of windfalls."):
+// played again with that sentence withheld, each comes to its old digest byte for byte.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
