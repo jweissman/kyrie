@@ -30,5 +30,11 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       nothing reparses source or searches prose for it; compile and bind budgets held. Then relations, measures,
       observations, rules, routes and promises, one family at a time. Receipts keyed by it follow (OR-7634) | the
       owner, 7 December (asks/2026-12-07-maturity-path.md, Slice 1)
-    Status: open (7 Dec)
+    Status: open (8 Dec, record-1214): nothing of it landed yet. What it builds on: the installation symbol table
+      binds and spans references as a side table (OR-700, OR-1370 and OR-1371 closed on their slices), an act's one
+      identity is answered for `done(<act>)` (packages/kyr-lang/test/action-once), and the module's phases are
+      distinct types (OR-8065), but a BoundUnit holds an ordinary Module, `conformed()` returns it, and the runtime still
+      reads bare names. It holds OR-1371's remainder (every name-bearing field inventoried, catalog and language names
+      bound with their external origin) and OR-1370's for the families the walker does not yet reach. The language
+      track's gate 2; the critical-path review of 8 December's Gate 4 (OR-2324's talk/action slice proves it)
     When: M22-beta, Instruments
