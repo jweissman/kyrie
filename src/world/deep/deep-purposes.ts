@@ -50,6 +50,9 @@ export interface DeepGroup {
   variations?: string[];
   // What a band that talks says, and what comes of each answer to it (DeepParley).
   parley?: Parley;
+  // Newcomers who come in to dig at the place (a barrow's gnolls at its dead): what they carry is what they dug out of
+  // it, the place's own finds of their tier, not what such dwellers carry anywhere (DeepCarried).
+  dug?: boolean;
 }
 import type { Alteration } from './deep-history';
 import type { Parley } from './deep-parley';

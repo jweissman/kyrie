@@ -76,7 +76,7 @@
     "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
   },
   "dwellerHabitats": ["barrow", "cave", "ruin"],
-  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial" }],
+  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial", "dug": true }],
   "dwellers": [
     { "depth": 0, "groups": [
       { "species": "rat", "count": 5, "label": "the rats", "role": "rats that live on what the mound gives up", "temperament": "wary" },
