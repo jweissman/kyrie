@@ -122,7 +122,9 @@ export type CombatEvent = (
   // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05).
   | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel' | 'expire';
     turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string;
-    clock?: 'owner-turn' | 'world-time' | 'until-removed' }
+    clock?: 'owner-turn' | 'world-time' | 'until-removed';
+    // item: of a thing taken (a gain of one), the thing's entity, so that what tells it is known by it (OR-8131).
+    item?: string }
   | { type: 'end'; turn: number; outcome: Outcome; reason: 'elimination' | 'turn-limit' | 'retreat' | 'yielded' | 'routed';
     fled?: { actor: string; team: Team } }) & { visibility?: 'private' };
 export interface BattleState {

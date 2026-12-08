@@ -1,5 +1,5 @@
 import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
-import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution';
+import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
 import { ActionParts, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext, SemanticRecords } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
@@ -354,7 +354,7 @@ export class Campaign implements WatchHost {
     const after = this.world;
     if (action.resolve) { this.encounter++; }
     this.updateOutcome();
-    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure',
+    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after),
       changes: CampaignTick.diff(before, after), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };

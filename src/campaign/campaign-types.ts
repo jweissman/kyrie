@@ -72,6 +72,8 @@ export interface CampaignEvent {
   // The act committed, by its one identity (OR-7968): read off the act carried out, never looked up by its name; the
   // same act under whatever name its installation stores it by (action).
   act?: ActionIdentity;
+  // What it did to the company, typed from its committed writes (ActConsequences, OR-8131): the narration's to tell.
+  consequences?: import('./act-consequences').ActConsequence[];
   result: 'success' | 'failure'; combat: CombatEvent[]; npc?: NpcDecision[];
   response?: string;
   // Who said the words after it: its transition's (Transitions.speaker), kept with what was told so that every

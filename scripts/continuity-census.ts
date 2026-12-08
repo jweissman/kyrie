@@ -21,6 +21,10 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { QuestionMenu } from '../src/frame/question-menu';
 import type { Screen } from '../src/presentation/screen-types';
 import { EngagedRows } from '../test/support/engaged-rows';
+import { ActConsequences } from '../src/campaign/act-consequences';
+import { ActionFeedbackView } from '../src/presentation/action-feedback';
+import { Narrator } from '../src/presentation/narrator';
+import type { PlayerSnapshot } from '../src/presentation/player-view';
 
 // The three continuity invariants of the alpha acceptance record (mission-22/alpha-acceptance.md), counted over every
 // turn of the golden walks as shipped, before beta changes anything (mission-22/beta/preparation-report.md, Sprint 0).
@@ -138,6 +142,7 @@ export class ContinuityCensus {
     const s = journey.session, r = new Runner(s), breaches: Breach[] = [];
     const lines = w.lines ? this.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => ''), honest = new HonestPlayer(s);
     let engaged = 0, played = 0, before = this.aims(s), held = ScreenModel.build(s.campaign);
+    let told = s.campaign.history.length, snapshot = PlayerView.observe(s.campaign);
     for (const [turn, line] of lines.entries()) {
       breaches.push(...this.opportunity(s, w.name, turn));
       let asked: Said | { error: string } | undefined;
@@ -153,9 +158,27 @@ export class ContinuityCensus {
       breaches.push(...this.talks(s, asked, { walk: w.name, turn }));
       breaches.push(...this.undertaking(before, after, { walk: w.name, turn }));
       breaches.push(...this.company(s, { walk: w.name, turn }));
+      breaches.push(...this.told(s, { from: told, snapshot, screen }, { walk: w.name, turn }));
+      told = s.campaign.history.length; snapshot = PlayerView.observe(s.campaign);
       before = after;
     }
     return { breaches, turns: played, engaged };
+  }
+  // What an act did to the company told (OR-8131): each act committed this turn whose writes gave or took something of
+  // the company's (ActConsequences), each such write told in the act's telling as the narrator makes it for every
+  // client (Narrator.leaf: a line that tells it, or an engine line of the thing taken).
+  static told(s: PlaySession, at: { from: number; snapshot: PlayerSnapshot; screen: Screen },
+    where: { walk: string; turn: number }): Breach[] {
+    const c = s.campaign;
+    return c.history.slice(at.from).flatMap(event => {
+      const owed = ActConsequences.untold(event.consequences ?? [], event.combat);
+      if (!owed.length) { return []; }
+      const feedback = ActionFeedbackView.read(c, event, at.snapshot);
+      const lines = Narrator.leaf(c, at.screen, { event, feedback, moved: false }).exchange?.lines ?? [];
+      const told = new Set(lines.flatMap(l => l.consequences ?? []));
+      return owed.filter(o => ![...told].some(t => JSON.stringify(t) === JSON.stringify(o)))
+        .map(o => ({ ...where, invariant: 'told', what: `untold: ${event.action}: ${JSON.stringify(o)}` }));
+    });
   }
   // The company never over its limit, the one who plays and three companions, at any step (OR-8095).
   static company(s: PlaySession, where: { walk: string; turn: number }): Breach[] {
@@ -216,7 +239,7 @@ export class ContinuityCensus {
       all.push(...breaches);
       console.log(`${w.name}: ${turns} turns, ${engaged} engaged; opportunity ${this.count(breaches, 'opportunity')}, `
         + `undertaking ${this.count(breaches, 'undertaking')}, focus ${this.count(breaches, 'focus')}, `
-        + `company ${this.count(breaches, 'company')}`);
+        + `company ${this.count(breaches, 'company')}, told ${this.count(breaches, 'told')}`);
     }
     for (const b of all) { console.log(`  ${b.walk} t${b.turn} ${b.invariant}: ${b.what}`); }
     if (args[0]) { writeFileSync(args[0], JSON.stringify(all, null, 1)); }
