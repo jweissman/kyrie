@@ -57,6 +57,12 @@ export class Knowing {
     const world = campaign.world;
     return world.measures('quantity') ? world.number(ModuleWriter.call('quantity', id, 'gold')) : undefined;
   }
+  // Whether something holds of the company itself, or of the hour (a call on the company alone, or on nothing): weary,
+  // dark. What it feels and sees of itself, never of anyone else (AimWaits: what bars the acts its aim wants).
+  static ownState(campaign: Campaign, call: Call): boolean {
+    const actor = campaign.playerActor ?? 'party';
+    return call.args.every(a => a === actor) && campaign.world.test(call);
+  }
   // Whoever and whatever is in view where the company stands (PlayerView.present), by id: someone there unseen is not.
   get present(): ReadonlySet<string> { return this.sights.present ??= new Set(this.perceived.present.map(e => e.id)); }
   // The marvels among what is in view (`Marvel.`: marvel(thing)), by id: the Atlas's uncanny, of what the company sees
