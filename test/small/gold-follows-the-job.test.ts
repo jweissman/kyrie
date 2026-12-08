@@ -11,17 +11,19 @@ import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 // asked Holgar about the rats in the corn-store and took the job; for the rest of the round the gold led back to the
 // salt-house and every step of the job was "another aim", and her character page drew only the aim followed, so she
 // could follow no other. A job asked for is followed now, the living set aside and gone back to once the job is done;
-// and the company's page draws the engine's Follow row for every aim held.
+// and the company's page draws the engine's Follow row for every aim held. The question and the aim are one job's by
+// their ids (rats_job_ask, rats_job_aim), as a town's jobs are written (undertown.kyrt).
 const town = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place shop "the salt-house" is room at 1, 0 indoors.
-  Place store "the corn-store" is room at 0, 1 indoors.
+  Place field "Field" is wilderness.
+  Place yard "the yard" is room within field at 0, 0 outdoors.
+  Place shop "the salt-house" is room within field at 1, 0 indoors.
+  Place store "the corn-store" is room within field at 0, 1 indoors.
   Passage door "the salt-house door" is door between yard and shop.
   Passage hatch "the corn-store's door" is door between yard and store.
   Company party "You" of 1 at yard.
   Person holgar "Holgar" at yard { Role "the salter". Ancestry human. Peaceable. Pronouns he. }
   Measure wages(group). Relation given(group). Relation cleared(group). Relation heard(group).
-  Topic holgar_rats with holgar "Ask Holgar about the rats in the corn-store" when not given(actor) once {
+  Topic rats_job_ask with holgar "Ask Holgar about the rats in the corn-store" when not given(actor) once {
     Says "'Kill them,' says Holgar. 'Ten coin.'". On discuss { Assert given(actor). } }
   Topic holgar_news with holgar "Ask Holgar for news" when not heard(actor) once {
     Says "'A light at the mill, and a ford gone,' says Holgar.". On discuss { Assert heard(actor). } }
@@ -30,37 +32,46 @@ const town = `
     On success { Assert cleared(actor). }
   }
   Objective living when wages(party) < 20 toward shop "Earn your living at the salt-house.".
-  Objective rats when given(party) and not cleared(party) toward store "Clear the rats out of the corn-store.".
+  Objective rats_job_aim when given(party) and not cleared(party) toward store "Clear the rats out of the corn-store.".
   Objective mill when heard(party) toward yard "Look into the light at the mill.".
   Objective ford when heard(party) toward yard "Look into the ford.".
   Goal false.`;
-const start = () => Tiny.start(town, { horizon: [], seed: 'job',
+// Written as a standing's module (data/standing/commoner), so that its living is the life's own errand.
+const start = () => Tiny.start(`Module standing "A standing" { ${town} }`, { horizon: [], seed: 'job',
   party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
 describe('a job taken up', () => {
   it('is followed, the gold on its way, and the aim it was taken over is followed again once it is done', async () => {
     const t = await start(), c = t.campaign;
-    t.follow('living');
+    Undertakings.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store');
-    expect(Undertakings.followed(c)?.id).toBe('t__rats');
+    expect(Undertakings.followed(c)?.id).toBe('standing__rats_job_aim');
     await t.play('Take your leave');
     expect(t.gold.map(a => a.label)).toEqual(["To the corn-store"]);
     await t.play('To the corn-store', 'Clear the rats out');
-    expect(Undertakings.followed(c)?.id).toBe('t__living');
+    expect(Undertakings.followed(c)?.id).toBe('standing__living');
+  }, 30000);
+  // Nor over a story's aim the player follows (a lead, an opening's drama): the monk following Captain Morrow, asked
+  // for work at Finnan's, had gone round between the stair and the stones (World › The first level led on).
+  it('is not followed over an aim of a story the player follows, only over the life\'s own errand', async () => {
+    const t = await Tiny.start(town, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
+    Undertakings.follow(t.campaign, 't__living'); t.look();
+    await t.play('Talk to Holgar', 'about the rats in the corn-store');
+    expect(Undertakings.followed(t.campaign)?.id).toBe('t__living');
   }, 30000);
   it('is not a rumour among several that a question gave rise to', async () => {
     const t = await start(), c = t.campaign;
-    t.follow('living');
+    Undertakings.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'for news');
-    expect(Undertakings.followed(c)?.id).toBe('t__living');
+    expect(Undertakings.followed(c)?.id).toBe('standing__living');
   }, 30000);
   it('can be set aside for any aim held, by the Follow rows the company\'s page draws', async () => {
     const t = await start();
-    t.follow('living');
+    Undertakings.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store', 'Take your leave');
     const frame = Glanced.of(t.session).frame(), state = { frame, view: 'here', open: [], cursor: 0 } as unknown as AppState;
     const app = { get state() { return state; } } as unknown as ReaderApp;
     const page = renderToStaticMarkup(createElement(CompanyGoals.View, { app }));
     expect(page).toContain('Following Clear the rats out of the corn-store');
-    expect(page).toContain('data-act="follow:t__living"');
+    expect(page).toContain('data-act="follow:standing__living"');
   }, 30000);
 });
