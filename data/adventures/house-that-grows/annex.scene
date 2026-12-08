@@ -1,0 +1,7 @@
+---
+id: hhg
+title: The House That Grows
+description: The Annex: the wing of the house that fell into Haddo's barley, and the watchers on their stools around it.
+---
+EVENT drawer_fills when folded(pammu) and state(drawer, shut)
+(drawer is full)

@@ -1,0 +1,12 @@
+---
+cast: sabe (Sabe Orrel)
+id: hhg
+title: The House That Grows
+description: Where Sabe Orrel's name comes from.
+---
+SCENE lore-sabe-post with sabe
+> [id lore_sabe_post] [once] Ask Sabe why people call her by her given name first
+SABE. It is not a given name. It is the post. The one who keeps the lamp is Sabe, and the lamp has always been kept by an Orrel. My mother was Sabe, and her mother.
+*She turns the lamp with her foot.*
+SABE. They say there is another Orrel somewhere, on a ship in a place with no weather, who keeps a stair lit and is called the same. I would like to meet him.
+(learn lore_orrel_post)

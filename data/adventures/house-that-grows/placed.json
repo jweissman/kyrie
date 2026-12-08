@@ -2,14 +2,23 @@
   "version": 1,
   "source": [
     "cobble-ring.kyr",
+    "cobble-ring.scene",
     "attention.kyr",
+    "attention.scene",
     "annex.kyr",
+    "annex.scene",
     "keel.kyr",
+    "keel.scene",
     "slope.kyr",
+    "slope.scene",
     "lowmere.kyr",
+    "lowmere.scene",
     "lore.kyr",
+    "lore.scene",
     "count.kyr",
-    "placed.kyr"
+    "count.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"

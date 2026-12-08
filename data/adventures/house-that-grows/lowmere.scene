@@ -1,0 +1,53 @@
+---
+cast: sennu (Sennu Arru)
+id: hhg
+title: The House That Grows
+description: The causeway to Lowmere, and a red door on its pond arc.
+---
+SITUATION causeway-scene at causeway
+[as fixture] *The causeway runs along crater-rims from town to town, a raised road of packed earth between ponds. Out on the plain, cribs of timber packed with wool-bale run in a fan toward the middle of the country: Lowmere's net, to catch the city.*
+---
+SITUATION arc-scene at pond_arc
+[as fixture] *Lowmere is bigger than Cobble Ring: nine arcs of houses facing a wide pond, and every yard full of cord-weaving. On the pond arc one door is painted red.*
+---
+SITUATION kitchen-scene-l at sennu_kitchen
+[as fixture] *A cord-weaver's kitchen, cord on every peg, and a loom by the window onto the pond.*
+---
+SCENE sennu-son with sennu
+> [id sennu_son] [when not cameHome(quill)] Ask Sennu Arru about the red door
+SENNU. My husband painted it, (beat) so the boy would know it from the sky.
+*She does not stop weaving.*
+SENNU. He was five. The famine year. They took him up as a Netter, for the tax.
+*The shuttle goes back and forth.*
+SENNU. They told us they'd call him something else.
+---
+SITUATION quill-stays at sennu_kitchen
+[if quill is at sennu_kitchen] [when reunited(quill)] [as ambience] *Ottie sits by the loom winding cord for his mother, very badly, and she lets him.*
+---
+// Lowmere's net: the cribs on the plain, and the woman who walks them at first light.
+PERSON ketu: Ketu Sorrell, at pond_arc
+Role "keeper of Lowmere's crib-line, who walks the wool-bale cribs at dawn to see what the city dropped".
+Ancestry human. Peaceable. Pronouns she. Buys ithren_lamp for 2 coin. Buys dreg for 2 coin.
+---
+SCENE ketu-net with ketu
+> [id ketu_net] [once] Ask Ketu Sorrell what the cribs have caught
+KETU. Wool, mostly, that the wind took off the city's washing-lines. A pot. A pair of boots, once, with a man's feet gone out of them a long time since. And lamps.
+*She holds up her palm, flat, for the size of a pear.*
+KETU. Dead as stones. The Company's clerk gives two marks apiece, and so do I, and the difference is that I do not write it on a slate.
+*She watches the sky the way other people watch a road.*
+KETU. Nothing living, in my time. My mother's time, a girl. She said she walked home.
+> [id ketu_boy] [once] [when not cameHome(quill)] Ask Ketu Sorrell whether the cribs ever catch children
+KETU (too quickly). The cribs are for wool. Sennu Arru asks me that every first light, and every first light I tell her.
+*She is looking at the red door.*
+KETU. They do not let them fall. They put them down. There is a hatch, Sennu says, and a rope. If you know the knot on the rope you know the child went up and not down.
+*She turns away to her cribs.*
+KETU. Ask her about the knot. Not me.
+---
+SCENE sennu-knot with sennu
+> [id sennu_knot] [once] [if you know knot_custom] [when not cameHome(quill)] Ask Sennu Arru about the knot on the rope
+*The shuttle stops, for the first time since you came in. 'The Netters' knot,' says Sennu. 'Tied like a fist, sealed with tar. My husband saw it once, on the rope they let down for the tax-man's barrel.' She puts her palm flat on the cord on the loom as if it were a face. 'You have seen where it goes.'*
+> [id sennu_after] [once] [when reunited(quill)] Ask Sennu Arru how the boy is
+*'Bad at it,' says Sennu, with enormous satisfaction. 'The winding. The knot. He pulls it the Netters' way and I have to take it out.' She will not look at the door, which is open, which is how a house with a red door says it has stopped waiting. 'He asks what the nights are for. He says up there he was told they were for being counted.' The shuttle goes across. 'I told him they were for the other thing.'*
+---
+SITUATION red-door-open at pond_arc
+[when reunited(quill)] [as ambience] *The red door of the house on the pond arc stands open in the daytime, which neighbours have noticed: nobody has seen it open in the daytime since the famine year.*

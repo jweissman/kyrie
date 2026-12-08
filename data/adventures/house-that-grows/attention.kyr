@@ -1,6 +1,4 @@
 Module hhg "The House That Grows" {
-  Description "The law the Strewnfield lives by: dream-matter sets where nobody attends to it. A watched room is fixed; an unwatched one grows; a dream-door opens only behind your back, onto the less-watched copy of the room beyond it.".
-
   // ---- Who attends to a room ----
   // Attention comes in three degrees. Someone in a room looking at it (the company, a watcher who keeps watch, a lit
   // Ithren lamp set down) holds it. Cobble Ring's watchers on their stools in the barley overlook every Annex room
@@ -13,7 +11,6 @@ Module hhg "The House That Grows" {
   Measure avertedUntil(group).
   Relation lit(entity). Relation seventhLit(entity). Measure burnsOut(entity).
   Relation stareTrained(group).
-
   Query keepsWatch(g: group) means able(g) and not averted(g) and not drowsing(g).
   Query companyLooks(c: group, p: place) means company(c) and at(c, p) and not averted(c) and not benighted(c)
     and memberOf(?m, c) and awake(?m).
@@ -32,11 +29,6 @@ Module hhg "The House That Grows" {
   Query eyesOn(o: place) means (watcher(?w) and at(?w, o) and keepsWatch(?w) and not staying(?w)) or (sitting(?s) and at(?s, o))
     or (overlooks(?v, ?r) and keepsWatch(?v) and post(?v, o) and at(?v, o) and annexMouth(o)).
   Relation annexMouth(place).
-
-  // ---- Looking away ----
-  Rule eyes_back when averted(?g) and watch(clock) >= avertedUntil(?g) { Retract averted(?g). }
-  Rule stands_up when sitting(?s) and not at(?s, long_hall) { Retract sitting(?s). }
-
   // ---- Dream-doors: they open only behind your back ----
   Action back_through(actor: group, way: passage, origin: place, there: place) "Close your eyes and back through {way}" {
     Description "Turn your back on the door, shut your eyes, and step back through when you hear it give. You will not see where it opens until you are there.".
@@ -61,7 +53,6 @@ Module hhg "The House That Grows" {
     On success { Assert at(actor, far). }
     Result "Behind you the glass sighs. You step back through it with your eyes shut, and open them. The light is wrong.".
   }
-
   // Someone keeping watch beyond a door keeps it shut; knock, and ask them to look away.
   Action knock_watcher(actor: group, way: passage, origin: place, there: place, keeper: group) "Knock on {way} and ask {keeper} to look away" {
     Description "Whoever is watching the room beyond holds it; nobody can come in while they look.".
@@ -70,25 +61,16 @@ Module hhg "The House That Grows" {
     On success { Assert averted(keeper). Set avertedUntil(keeper) to watch(clock). Increase avertedUntil(keeper) by 3. }
     Result "Through the glass, a voice: 'Who's that?' Then, after a moment, 'All right. I'm not looking.'".
   }
-
   Action ask_look_away(actor: group, keeper: group, site: place) "Ask {keeper} to look at you, not the door" {
     Requires able(actor) and company(actor) and at(actor, site) and at(keeper, site) and watcher(keeper) and keepsWatch(keeper)
       and not company(keeper) and not following(keeper, actor) and not staying(keeper) and not post(keeper, site).
     On success { Assert averted(keeper). Set avertedUntil(keeper) to watch(clock). Increase avertedUntil(keeper) by 3. }
     Result "{keeper} looks at you instead, and waits.".
   }
-
   // ---- Growth ----
   // An unwatched room changes on about a 1 in 6 each turn. The world throws one die a watch, so each room is given
   // its own band of the die: no two rooms of one body grow in the same turn.
   Measure grown(place). Measure bandLo(place). Measure bandHi(place).
-  Rule house_grows when houseRoom(?p) and not watchedRoom(?p) and dice(clock) >= bandLo(?p) and dice(clock) <= bandHi(?p) {
-    Increase grown(?p) by 1.
-  }
-
-  // ---- Ithren lamps: a lit one, set down, watches its room for an hour ----
-  Rule lamp_set when lit(?l) and at(?l, ?p) and burnsOut(?l) == 0 { Set burnsOut(?l) to watch(clock). Increase burnsOut(?l) by 6. }
-  Rule lamp_out when lit(?l) and burnsOut(?l) > 0 and watch(clock) >= burnsOut(?l) { Retract lit(?l). Retract seventhLit(?l). }
   Action fuel_lamp(actor: group, lamp: item, fuel: item, carrier: member) "Put {fuel} into the chimney of {lamp}" {
     Description "Ithren lamps burned a spark of star-matter. Dreg is a dream set hard; whatever dreamed this one, it was not small.".
     Requires able(actor) and company(actor) and memberOf(carrier, actor) and awake(carrier) and ownedItem(lamp, carrier)
@@ -104,7 +86,6 @@ Module hhg "The House That Grows" {
   Observe lamp_a_watching near lamp_a as revelation when lit(lamp_a) and at(lamp_a, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
   Observe lamp_b_watching near lamp_b as revelation when lit(lamp_b) and at(lamp_b, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
   Observe lamp_c_watching near lamp_c as revelation when lit(lamp_c) and at(lamp_c, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
-
   // ---- Sleep ----
   // A long rest cannot be seen by rules while it is going on, so sleeping here is two things: lying down, which the
   // house can see, and the night going by. Whoever lies down is not watching. Sleeping where nobody watches: on
@@ -123,18 +104,5 @@ Module hhg "The House That Grows" {
     Result "You lie down on the bench by the fire, and close your eyes.".
   }
   Query sleepWatched(c: group, p: place) means watcher(?w) and at(?w, p) and keepsWatch(?w) and not company(?w).
-  Rule wakes_watched when abed(?c) and not dark() and at(?c, ?p) {
-    Retract abed(?c).
-    If not sleepWatched(?c, ?p), Assert sleptUnwatched(?c, ?p).
-  }
-  Rule waking_dreg when sleptUnwatched(?c, ?p) and houseRoom(?p) and dice(clock) > 33 and at(sleep_dreg, nowhere)
-    says "You wake with something warm against your hand: a small hard thing, glassy, the colour of weak tea." {
-    Retract at(sleep_dreg, nowhere). Assert at(sleep_dreg, ?p). Assert seventhDreg(sleep_dreg). Retract sleptUnwatched(?c, ?p).
-  }
-  Rule waking_dreg_ground when sleptUnwatched(?c, ?p) and not houseRoom(?p) and dice(clock) > 66 and at(sleep_dreg, nowhere)
-    says "You wake with something warm against your hand: a small hard thing, glassy, the colour of weak tea." {
-    Retract at(sleep_dreg, nowhere). Assert at(sleep_dreg, ?p). Retract sleptUnwatched(?c, ?p).
-  }
-  Rule waking_plain when sleptUnwatched(?c, ?p) { Retract sleptUnwatched(?c, ?p). }
   Item sleep_dreg "a dreg shaped like your father's leather knife, nick and all" is dreg at nowhere.
 }

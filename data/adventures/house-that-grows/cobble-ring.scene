@@ -1,0 +1,215 @@
+---
+cast: kezu (Kezu), hanu (Hanu), tobu (Tobu), wenu (Wenu), tessa (Ammu Tessa), haddo (Haddo)
+id: hhg
+title: The House That Grows
+description: Cobble Ring, a crater-ring town of the Strewnfield, the morning after Kezu opened the door in Haddo's barley.
+---
+SCENE seat-reflection with kezu
+> [id seat_reflection] [once] [if you know kezu_dreams_house] [if kezu is waking] Ask Kezu what the house has taught the next king
+*Kezu holds her cup in both hands.*
+KEZU (CONT'D). They want a ruler who never closes an eye. We tried that. It grows behind your back anyway.
+*She hums three notes.*
+KEZU. The thing at the front door sings the old royal lullaby. Gets the last note wrong, as my husband did.
+*Her smile vanishes.*
+KEZU. Seren will know who else sang it. I shall go to Dun Rì if Hanu goes with me. No more people keeping watch alone.
+(learn seat_witness)
+---
+// She is sleeping too much: by day she is up only for the afternoon.
+EVENT kezu_rises when state(kezu, sleeping) and not dark() and untilDark(clock) <= 36 and untilDark(clock) > 6 and at(kezu, kezu_bed)
+(kezu is waking) (kezu to kezu_kitchen)
+---
+EVENT kezu_lies_down when state(kezu, waking) and untilDark(clock) <= 6
+(kezu is sleeping) (kezu to kezu_bed)
+---
+SCENE hanu-sitting with hanu
+> [id hanu_sitting] [once] Ask Hanu why she is sitting up over her sister
+*Hanu does not take her eyes off the shutter.*
+HANU (CONT'D). Because she sleeps too much, and in Cobble Ring what nobody watches changes.
+*Her hand rests by the bell.*
+HANU. Since the barley she's down all morning and all night, and up grey for the afternoon. She's sat up for this town since she was Tobu's age. Somebody can sit up for her for a week.
+> [id hanu_tobu] [once] Ask Hanu about Tobu
+HANU (says Hanu fondly) (to the shutter). Sleeps like an ox. Seventeen, and he'd sleep through the hall bell. That's why she's teaching him. She says a boy who can sleep can learn to stay awake; it's the ones who can't sleep who see things that aren't there.
+*The corner of her mouth goes up and comes down again.*
+HANU. He was with her in the barley. He won't tell me what she did. He might tell you.
+---
+// What Kezu did, and what Tobu wants to understand.
+SCENE tobu-night with tobu
+> [id tobu_night] [when not told(tobu, night)] Ask Tobu what happened in the barley
+*Tobu looks at the curtain before he answers.*
+TOBU (CONT'D). We held it all night, she and me and the Company man. Eleven and a third, by his cord. Then the girl asked her to open the door.
+*He swallows.*
+TOBU. She told me to look at her, and then she shut her eyes. On purpose. And the door opened, and something went out through the barley, and the room's nineteen knots now.
+*He looks at his hands.*
+TOBU. I want to know why she did it.
+(Assert told(tobu, night).) (learn door_opened)
+> [id tobu_come] [if you know door_opened] [when not acceptsEscort(tobu, actor) and not following(tobu, actor)] Ask Tobu to come with you into the house
+TOBU (CONT'D). Into it?
+*Tobu looks at the curtain again, and then at you.*
+TOBU. She'd skin me.
+*He gets his coat off the peg.*
+TOBU. I'm coming. Somebody has to look at the doors while you don't.
+(Assert acceptsEscort(tobu, actor).)
+> [id tobu_look] [when following(tobu, actor) and not averted(tobu)] "Tell Tobu: 'Look at me, not the door'"
+*Tobu looks at you. He is trying not to blink.*
+(Assert averted(tobu).) (Set avertedUntil(tobu) to watch(clock).) (Increase avertedUntil(tobu) by 3.)
+> [id tobu_stay] [when following(tobu, actor) and at(actor, ?p) and houseRoom(?p)] Ask Tobu to stay here and keep his eyes on this room
+*Tobu sits down with his back to the glass and looks at the room as Kezu taught him, at the count of things, not the shape of them. 'Go on, then,' he says. 'Don't be long.' He does not look at you as you go.*
+(Retract following(tobu, actor).) (Assert dismissed(tobu, actor).) (Assert staying(tobu).)
+> [id tobu_fetch] [when staying(tobu) and together(tobu, actor)] Tell Tobu he can stop watching and come
+*Tobu gets up stiffly. 'Eleven of the coat-hooks,' he says. 'I counted them a hundred times. Nothing moved.' He falls in beside you.*
+(Retract staying(tobu).) (Retract dismissed(tobu, actor).) (Assert following(tobu, actor).)
+---
+// Tobu leaves if his aunt is harmed.
+EVENT tobu_goes_home when following(tobu, party) and harmed(kezu)
+*Tobu hears it in your voice before you have finished. He goes white, and then he goes, without a word, the way home.*
+(Retract following(tobu, party).) (Retract acceptsEscort(tobu, party).) (tobu to kezu_kitchen)
+---
+// Kezu, awake: she does not dream, she says.
+SCENE kezu-dreams with kezu
+> [id kezu_dreams] [if kezu is waking] [when not confessed(kezu)] Ask Kezu what she dreams
+KEZU. Nothing. I sleep like the dead, and I'm too old to be dreaming.
+*She drinks. Her other hand is on the ox at her throat.*
+KEZU. It's the two nights awake. It'll pass.
+> [id kezu_why] [if kezu is waking] [if you know door_opened] [when not told(kezu, night)] Ask Kezu why she shut her eyes
+*Kezu looks at the fire. 'She asked,' she says. 'She was fourteen and she'd been fourteen a long time, and there's always a room behind her, she said. I had a daughter.' She turns the ox on its cord. 'Nineteen years I never looked away from anything I was paid to watch. That's the Watch. You'll tell me I broke it, and I did.'*
+(Assert told(kezu, night).)
+> [id kezu_cup] [if kezu is waking] [if you know cups_match] [when not confessed(kezu)] Tell Kezu her cracked cup has a twin on a shelf in the house
+*Kezu sets her cup down.*
+KEZU (CONT'D). Then I'll tell you, since you've been in.
+*She does not lower her voice; she has no one to hide it from but herself.*
+KEZU. I dream a hallway with a great many doors, every night since. And someone knocking at the front one, wrong. Not loud. Wrong. And last night I was walking toward it.
+*She looks at the curtain to her room.*
+KEZU. Hanu sat up with me. If she nods off, I don't know where I go.
+(Assert confessed(kezu).) (learn kezu_dreams_house)
+---
+EVENT kezu_misses_cup once when carries(party, kezu_cup) and state(kezu, waking) and together(kezu, party)
+*Kezu sees the cup in your hands, and goes very still. 'Put it back,' she says. 'Please. Where it was. I don't want it, and I don't want it gone.'*
+---
+EVENT low_hour when dark() and untilLight(clock) <= 6 and untilLight(clock) > 0 and watcher(?w) and not drowsing(?w) and not (together(?w, party) and not abed(party)) and not stareTrained(?w)
+(Assert drowsing(?w).)
+---
+EVENT day_wakes when not dark() and drowsing(?w)
+(Retract drowsing(?w).)
+---
+EVENT kezu_dreams_on when state(kezu, sleeping) and dark() and untilLight(clock) == 2 and not watchedRoom(kezu_bed)
+(Increase dreamt(kezu) by 1.)
+---
+EVENT kezu_is_a_door when dreamt(kezu) >= 2 and not doorIn(kezu_bed)
+(Assert doorIn(kezu_bed).)
+---
+EVENT kezu_walks when doorIn(kezu_bed) and state(kezu, sleeping) and dark() and not watchedRoom(kezu_bed) and at(kezu, kezu_bed)
+(kezu to long_hall) (Assert sleepwalking(kezu).)
+---
+EVENT kezu_comes_back when sleepwalking(kezu) and not dark()
+(Retract sleepwalking(kezu).) (kezu to kezu_bed)
+---
+EVENT bolt_settles when state(bolt, fussed) and not at(party, hall_floor)
+(bolt is asleep)
+---
+SCENE wenu-watch with wenu
+> [id wenu_watch] [once] Ask Wenu about the house in Haddo's barley
+WENU. Four on it day and night, (beat) and we charge a mark to go and look, which the reeve says is the town's due and I say is a scandal. They turn their backs for you while the little door opens. That's what the mark is for.
+*She looks at you.*
+WENU. Kezu's girl. You'll know better than to go in.
+(learn visit_custom)
+---
+SCENE tessa-offer with tessa
+> [id tessa_offer] [when not voted(tessa)] Ask the reeve about the Company's offer
+AMMU TESSA (and taps a slate). Two thousand marks. For a thing we pay four watchers to sit by and that grows if they so much as yawn. Haddo would sell it tonight; it's his field, and his barley's spoiled. The council meets at noon the day after tomorrow. Four arcs for selling, three against, two who'll go with whoever spoke to them last.
+*She looks up.*
+AMMU. If you've something to say to the council, say it to me first.
+(learn vote_due)
+> [id tessa_house] [if you know house_one] [when not persuaded(tessa, house_one) and not voted(tessa)] Tell the reeve the house is one house with rooms up in the Keel
+*The reeve puts down her stylus.*
+AMMU (CONT'D). Up there.
+*She looks at the ceiling, and then, ceilings telling her nothing, at the slates.*
+AMMU. Then what the Company is buying is a door into the city.
+*She makes a mark on a slate.*
+AMMU. That's a different vote.
+(Assert persuaded(tessa, house_one).) (Decrease sellVotes(tessa) by 2.)
+> [id tessa_well] [if you know well_reached] [when not persuaded(tessa, well_reached) and not voted(tessa)] Tell the reeve the house is growing a cellar toward Haddo's well
+AMMU (says the reeve). Haddo's well is the east arc's well. Forty households.
+*She is on her feet.*
+AMMU. Whoever owns it, the town will want it watched by people who were born watching.
+(Assert persuaded(tessa, well_reached).) (Decrease sellVotes(tessa) by 2.)
+> [id tessa_sell] [when not voted(tessa) and not persuaded(tessa, sale_backed)] Tell the reeve you think the town should sell
+AMMU (CONT'D). Do you.
+*The reeve counts something on her fingers.*
+AMMU. Your teacher opened its door. I'd have thought you'd want it kept.
+*She makes a mark anyway.*
+(Assert persuaded(tessa, sale_backed).) (Increase sellVotes(tessa) by 1.)
+---
+// Noon on the third day: the council votes. Five or more of nine arcs for the sale carries it.
+EVENT council_sells when watch(clock) >= 312 and not voted(tessa) and sellVotes(tessa) >= 5
+(Assert voted(tessa).) (Assert sold(annex).)
+---
+EVENT council_keeps when watch(clock) >= 312 and not voted(tessa) and sellVotes(tessa) < 5
+(Assert voted(tessa).)
+---
+SCENE tessa-kept with tessa
+> [id tessa_kept] [once] [when voted(tessa) and not sold(annex)] Ask the reeve what the council decided
+AMMU (CONT'D). Kept.
+*Ammu Tessa squares the stack of slates.*
+AMMU. And Haddo voted a mark a week for his barley, which he'll spend complaining.
+*She looks toward the east lip as if she could see the green glass through the wall.*
+AMMU. So it's ours to watch, the way it always was. Four on the stools, day and night, and nobody yawns.
+> [id tessa_sold] [once] [when sold(annex)] Ask the reeve what the council decided
+AMMU (CONT'D). Sold.
+*The reeve turns the Company draft face down on the slates.*
+AMMU. Two thousand marks. The Company's guards take the stools at dusk.
+*She taps the draft.*
+AMMU. They don't know how to sit up. I told Dace. He wrote it down.
+---
+SITUATION vote-kept at reeve_room
+[id vote_kept] [when voted(tessa) and not sold(annex)] [as event] *The council's slates are stacked on the table. The house stays Cobble Ring's to watch, and Haddo has been voted a mark a week for his barley.*
+[id vote_sold] [when sold(annex)] [as event] *The council's slates are stacked on the table, and on top of them a Company draft for two thousand marks.*
+---
+// ---- Return visits: the hall's customs, the loft after the door, the town after the vote ----
+SCENE wenu-dregs with wenu
+> [id wenu_dregs] [once] Ask Wenu about the small glassy things people wake holding
+WENU (and tucks a blanket tighter than it needs). Dregs. Sleep where nobody's sat up with you and you may wake with one in your fist: weak-tea glass, warm, shaped like something you loved when you were small. A ladle. A horse.
+*She does not say what hers was.*
+WENU. The reed-growers bury them under the beds, they say it keeps the reeds sweet. The polishers pay by the weight. I say that is selling somebody's childhood by the pound, and I take their money for the bed all the same.
+(learn dreg_custom)
+> [id wenu_north] [once] Tell Wenu how the towns you come from keep their sleepers
+*Wenu stops with a blanket half folded.*
+WENU (CONT'D). Nobody sits up?
+*She waits for you to say you are joking.*
+WENU. In a bed, alone, with the door on a bar, and the whole night going by with nobody counting it?
+*She shakes the blanket out harder than it needs.*
+WENU. Don't say that in the hall, or thirty of them will walk north to try it and I will have a hall of empty beds and a mouth full of I-told-you.
+*But she pushes the stool with the wax plugs on it an inch toward you, as a woman does who has been told something dreadful and wants to be of use.*
+---
+SCENE hanu-door with hanu
+> [id hanu_door] [once] [if you know kezu_door_known] [when not told(hanu, door)] Tell Hanu about the green door in the wall beside her sister's bed
+*Hanu looks at the shutter, and then, for the first time since you came in, not at the shutter. She leans over the rail of the loft until she can see the whitewash by the bed, and the green that is not whitewash. The hand-bell is still in her fist. 'It was not there at supper,' she says. 'I have not looked away. I have not.' She sits back. 'It does not open while I am looking at it. So I will look at it. And Tobu can look at her.'*
+(Assert told(hanu, door).)
+---
+SITUATION hanu-door-after at kezu_loft
+[when told(hanu, door) and doorIn(kezu_bed)] [as ambience] *Hanu has moved her stool a hand's breadth along the loft, so that the shutter shows her the bed and the green door both. She does not look at either as one looks at a child; she looks as one looks at a pot about to boil.*
+---
+SCENE kezu-ox with kezu
+> [id kezu_ox] [once] [if kezu is waking] [when not told(kezu, ox)] Ask Kezu about the little ox at her throat
+*Kezu's hand closes round it. 'It is a dreg,' she says, as if you had called it something else. 'It was in my fist the morning after my girl went. I had slept the first night in nineteen years with nobody sitting up, because there was nobody left to sit.' She holds it out on the cord for you to see: a glassy ox the colour of weak tea, one horn broken short. 'She had one in wood. It lost its horn on the pond stair. This is what I did with the not watching.' She puts it back inside her collar. 'So when I tell you what happens to what nobody watches, I am not repeating a saying.'*
+(Assert told(kezu, ox).)
+---
+SITUATION lofts-hour at pond_side
+[id lofts_hour] [when dark() and untilLight(clock) > 6] [as ambience] *Somewhere round the rim a hand-bell rings the hour, and the next loft takes it up, and the next, house to house all round the crater, until the sound has come back to where it began. Nobody on the causeway hurries. Nobody on it is alone, either.*
+[id market_morning] [when not dark() and not voted(tessa)] [as ambience] *At the anchor-stone the market is half set out, and every stall has a stool beside it with someone on it who is not selling: a boy, a widow, a man with a goose under his arm. They are the stall-sitters, and they sit with their backs to their own goods, facing the rim, so that nothing in Cobble Ring is ever watched by only one pair of eyes.*
+[id market_after] [when voted(tessa) and not dark()] [as ambience] *At the anchor-stone the talk is of the vote, and nobody will say how they voted, though everybody knows how everybody else did. A child has chalked a tally on the stone: four, then three, then two more with a question mark.*
+---
+SCENE haddo-vote-kept with haddo
+> [id haddo_vote_kept] [once] [when voted(tessa) and not sold(annex)] Ask Haddo how he voted
+HADDO (and looks astonished to hear it). Against myself. The reeve asked me to say what a field is for, and I said barley, and then I could not say it with a straight face.
+*He leans on the fence.*
+HADDO. A mark a week. For the barley that will not come up. I have decided to take it as pity and not as wages.
+> [id haddo_vote_sold] [once] [when sold(annex)] Ask Haddo what the sale has left him
+HADDO. A fence. Mended, with the town's money, round a field I cannot cross without a clerk's leave.
+*He nods toward the stools, where blue coats sit.*
+HADDO. I wanted it gone. It is gone, and I find I know where it is every minute of the day.
+---
+SCENE wenu-vote with wenu
+> [id wenu_vote] [once] [when voted(tessa)] Ask Wenu what the hall says of the council's vote
+WENU. The hall, (beat) has said nothing, which is a thing to hear from thirty people.
+*She squares the blankets.*
+WENU. Six slept sound last night. They always do after a vote. It is the ones who lie awake who voted the way they wanted.

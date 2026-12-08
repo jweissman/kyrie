@@ -1,0 +1,15 @@
+---
+id: hhg
+title: The House That Grows
+---
+EVENT word_old when (voted(tessa) or nemeFree(party) or nemeSits(party)) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_free_old when nemeFree(party) and not stale(word_free)
+(Assert stale(word_free).)
+---
+EVENT word_chair_old when nemeSits(party) and not stale(word_chair)
+(Assert stale(word_chair).)
+---
+EVENT word_sold_old when sold(annex) and not stale(word_sold)
+(Assert stale(word_sold).)
