@@ -42,3 +42,11 @@ Feature: The oracle: what is seen, for a developer
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
     Test: in the browser, the ball keeps where it was opened from and its Back goes there
+
+  @OR-8154 @P2 @requirement
+  Scenario: A bounded model checker over a fragment's reachable worlds
+    Wanted: The trust contracts as temporal properties checked over a fragment's reachable worlds (bounded): every offered act
+      executable, no softlock (from every reachable world some act or the goal), every promise eventually received or
+      explicitly refused, rules settle; a counterexample reported as the acts that reach it. The oubliette's no-free-way-out
+      census and the fixed-point specs are its first instances | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md)
+    Status: open (10 Dec)

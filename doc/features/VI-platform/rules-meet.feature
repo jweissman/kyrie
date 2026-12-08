@@ -42,3 +42,10 @@ Feature: Two rules met coherently: side effects and secondary collisions
     Sources: OR-7975 (the nightly's kyr lint, 7 December: the oracle's 3 tiny worlds differing at the start); the
       fragment corpus beside the reference (`bun scripts/kyr-oracle.ts oracle.jsonl --check`: 0 differ)
     Note: one that says something waits for the first watch (OR-8030)
+
+  @OR-8155 @P3 @direction
+  Scenario: Rules classified by what they are
+    Wanted: Derived (stratified, monotone views), reactive (once, on a triggering event), constraints (checked at admission,
+      before commit), scheduled (at a declared boundary), maintenance (an invariant restored); each with its own
+      semantics, and the lint naming a rule whose form fits none (with OR-7973) | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md)
+    Status: open (10 Dec)
