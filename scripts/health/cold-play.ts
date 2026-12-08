@@ -23,11 +23,12 @@ export class ColdPlay {
     1: ColdPlay.criteria, 2: [...ColdPlay.criteria, 'economy', 'anchors', 'pleasure'] };
   // The reference loop (the owner, 3 December: "make the rubric more comprehensive/challenging"; three reports in a
   // row at 100 are when work may spin down, no human the gate): a session of at least three expeditions, scored on the
-  // first hour's eight and on what only shows over time.
+  // first hour's eight and on what only shows over time. Its version 2 (the owner, 9 December: "How are our cold play
+  // scores so decent while the experience is so poor?") keeps the fourteen and is scored by a judge, failures capping.
+  static readonly loop = [...ColdPlay.versions[2]!, 'return', 'variety', 'responsiveness', 'danger', 'prose', 'memory'];
   static readonly rubrics: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
     'first-hour': ColdPlay.versions,
-    'reference-loop': { 1: [...ColdPlay.versions[2]!, 'return', 'variety', 'responsiveness', 'danger', 'prose',
-      'memory'] },
+    'reference-loop': { 1: ColdPlay.loop, 2: ColdPlay.loop },
   };
 
   static date(value: string): number {

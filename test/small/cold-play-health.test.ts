@@ -39,7 +39,10 @@ describe('cold-play evidence', () => {
     expect(() => ColdPlay.validate(r, '2026-12-03-reader.json', '.')).not.toThrow();
     const short = Object.fromEntries(Object.entries(r.criteria).filter(([key]) => key !== 'memory'));
     expect(() => ColdPlay.validate({ ...r, criteria: short, total: 50 }, '2026-12-03-reader.json', '.')).toThrow();
+    // Version 2 (9 December) keeps the fourteen, judged with caps; no version beyond it is read.
     expect(() => ColdPlay.validate({ ...r, rubric: { id: 'reference-loop', version: '2' } },
+      '2026-12-03-reader.json', '.')).not.toThrow();
+    expect(() => ColdPlay.validate({ ...r, rubric: { id: 'reference-loop', version: '3' } },
       '2026-12-03-reader.json', '.')).toThrow();
   });
 
