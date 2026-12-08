@@ -1,4 +1,4 @@
-{ "id": "adit", "title": "Under the fall", "source": "opening.kyr", "after": "after.kyrt",
+{ "id": "adit", "title": "Under the fall", "source": ["opening.kyr", "opening.scene"], "after": "after.kyrt",
   "rooms": [
     { "id": "fall", "name": "the fall in the old adit", "under": true, "unlit": true },
     { "id": "gallery", "name": "the old gallery", "under": true, "unlit": true },

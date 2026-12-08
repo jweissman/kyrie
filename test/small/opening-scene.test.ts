@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'bun:test';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { StockOpenings } from '../../src/world/stock-openings';
+
+// An opening written as a scene script and the Kyr kept beside it (OR-7825: the adit, Under the fall): read as one
+// module, the Kyr's head over both bodies, the script lowered, the template's slots ({town}) left for the world to
+// fill.
+describe('an opening in scene form', () => {
+  it('is read as one module of its Kyr and its script lowered', async () => {
+    const o = await StockOpenings.load(NodeBundleSource.shared, 'adit');
+    expect(o.manifest.source).toEqual(['opening.kyr', 'opening.scene']);
+    expect(o.source.split('\n')[0]).toBe('Module adit "Under the fall" {');
+    expect(o.source.match(/^Module /gm)).toHaveLength(1);
+    expect(o.source).toContain('Situation under_the_fall "Under the fall" at fall {');
+    expect(o.source).toMatch(/Person dai "Dai Probert" at gallery \{/);
+    expect(o.source).toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
+    expect(o.source).toContain('{town}');
+  });
+});

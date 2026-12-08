@@ -44,6 +44,11 @@ Feature: Authoring forms and their lint
     In: a script names the member a person of its module makes
     Test: as member_<id>_person, where the module declares that person
 
+  Scenario: An opening is written as a scene script and its Kyr, read as one module
+    Spec: test/small/opening-scene.test.ts
+    In: an opening in scene form
+    Test: is read as one module of its Kyr and its script lowered
+
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own

@@ -18,9 +18,11 @@ export class SceneRaise {
   static main(args: string[]): number {
     const dir = args.find(a => !a.startsWith('--'));
     if (!dir) { console.error('usage: bun scripts/scene-raise.ts <adventure dir> [--write]'); return 1; }
+    // A module's manifests (module.json, placed.json), or an opening's (opening.json, whose one source is a string).
     const manifests = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => join(dir, f))
-      .filter(f => { const m = JSON.parse(readFileSync(f, 'utf8')) as { source?: unknown }; return Array.isArray(m.source); });
-    const sources = [...new Set(manifests.flatMap(f => (JSON.parse(readFileSync(f, 'utf8')) as { source: string[] }).source))]
+      .filter(f => { const m = JSON.parse(readFileSync(f, 'utf8')) as { source?: unknown };
+        return Array.isArray(m.source) || typeof m.source === 'string'; });
+    const sources = [...new Set(manifests.flatMap(f => SceneRaise.listed(f)))]
       .filter(s => s.endsWith('.kyr'));
     const texts = sources.map(s => readFileSync(join(dir, s), 'utf8'));
     const names = SceneNames.of([{ file: 'all', front: {}, pages: [],
@@ -62,6 +64,10 @@ export class SceneRaise {
       if (kept.length) { x.scene = x.scene.replace(/^---\n/, `---\ncast: ${kept.join(', ')}\n`); }
     }
   }
+  private static listed(manifest: string): string[] {
+    const source = (JSON.parse(readFileSync(manifest, 'utf8')) as { source: string[] | string }).source;
+    return typeof source === 'string' ? [source] : source;
+  }
   private static counted(): Counted {
     return { pages: 0, raised: 0, fenced: 0, fenceLines: 0, kyr: 0, spoken: 0, passages: 0, lines: {} };
   }
@@ -81,8 +87,8 @@ export class SceneRaise {
     // then the Lamp of Sennet; read the other way round, the ending waits a turn).
     const kept = new Set(sources.filter((_, i) => scripts[i]!.kyr));
     for (const f of manifests) {
-      const m = JSON.parse(readFileSync(f, 'utf8')) as { source: string[] };
-      m.source = m.source.flatMap(s => !sources.includes(s) ? [s]
+      const m = JSON.parse(readFileSync(f, 'utf8')) as { source: string[] | string };
+      m.source = SceneRaise.listed(f).flatMap(s => !sources.includes(s) ? [s]
         : [...kept.has(s) ? [s] : [], s.replace(/\.kyr$/, '.scene')]);
       writeFileSync(f, `${JSON.stringify(m, null, 2)}\n`);
     }

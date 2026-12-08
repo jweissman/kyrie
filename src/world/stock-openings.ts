@@ -1,3 +1,4 @@
+import { SceneModules } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
@@ -28,7 +29,8 @@ import type { Placement } from './world-assembler';
 // {reason} in its source: why the life came, by its origin: the origin's id where the module names a reason for it
 // (why_<origin>), else default (the oubliette's reasons, each a fact it reads: OR-8022).
 export interface OpeningManifest {
-  id: string; title: string; source: string; after?: string; start: string;
+  // source: its Kyr, or its scene script and the Kyr kept beside it (OR-7825), read as one module.
+  id: string; title: string; source: string | string[]; after?: string; start: string;
   // contested: its drama is the life's aim until it is left for the town (ContestedOpening).
   contested?: boolean;
   // holds: the room of its module the company's gear is taken to ({held} in its source: OpeningHeld).
@@ -78,11 +80,21 @@ export class StockOpenings {
     for (const file of list.openings) {
       const at = base.resolve(file, index), manifest = JSON.parse(await base.read(at)) as OpeningManifest;
       if (manifest.id !== id) { continue; }
-      return { manifest, source: await base.read(base.resolve(manifest.source, at)),
+      return { manifest, source: await this.source(base, manifest.source, at),
         ...manifest.after ? { after: await base.read(base.resolve(manifest.after, at)) } : {} };
     }
     throw new Error(`No opening ${id} (${this.library})`);
   }
+  // Its source as one module's Kyr: each file read (a scene script lowered), their bodies under the first's head.
+  static async source(base: BundleSource, source: string | string[], at: string): Promise<string> {
+    const paths = (typeof source === 'string' ? [source] : source).map(f => base.resolve(f, at));
+    const read: string[] = [];
+    for (const p of paths) { read.push(await base.read(p)); }
+    const texts = await SceneModules.lower(paths, read, base);
+    if (texts.length === 1) { return texts[0]!; }
+    return [texts[0]!.split('\n')[0]!, ...texts.map(t => this.body(t)), '}', ''].join('\n');
+  }
+  private static body(module: string): string { return module.trimEnd().split('\n').slice(1, -1).join('\n'); }
   // The opening written against this world, ahead of the start its origin gives: its module, and the start with the
   // opening in it (the life in its first room; the way out to where the origin begins).
   static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string>;
