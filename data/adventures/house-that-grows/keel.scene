@@ -1,0 +1,78 @@
+---
+cast: quill (Ottie)
+id: hhg
+title: The House That Grows
+description: The Keel's upper decks, 3.5 km over the Strewnfield: the Long Hall the Seventh has dreamed for two and a half thousand years, grown through the Lifted children's old dormitories.
+---
+EVENT far_door_bleeds when grown(coats_high) >= 2 and state(high_far_leaf, shut)
+(high_far_leaf is bled)
+---
+// Glass mice eat light: a lit lamp near them burns down faster.
+EVENT mice_eat_light when lit(?l) and at(?l, bunk_room) and at(mice, bunk_room) and able(mice)
+(Decrease burnsOut(?l) by 1.)
+---
+EVENT wind_rises when state(edge_wind, still) and untilLight(clock) == 1
+(edge_wind is gusting)
+---
+// A boy being taken home is not keeping a watch.
+EVENT quill_leaves_post when following(quill, ?c) and watcher(quill)
+(Retract watcher(quill).)
+---
+SCENE quill-bundles with quill
+> [id quill_bundles] [once] Ask Ottie what he is doing down here
+OTTIE. Minding. Captain Isele's span. The Ballast-Reeve's going to drop our houses over the side, so we're hiding what's ours down here where he won't look.
+*He hugs his knees.*
+OTTIE. Nobody comes down here. The doors move.
+> [id quill_home] [when not acceptsEscort(quill, actor)] Ask Ottie where he comes from
+OTTIE (which is what the city calls the ground). The floor. I don't know the town. There was a pond, and our door was red. My mother sang.
+*He looks at you.*
+OTTIE. You're from the floor. Is it true you have to have someone watch you sleep?
+> [id quill_red_door] [if you know red_door_known] [when not acceptsEscort(quill, actor)] Tell Ottie about the red door scratched on the bunk shelf
+*Ottie is on his feet before you have finished. 'Lowmere,' he says, trying it. 'Lowmere.' He looks at the bundles he is supposed to be minding, and then at you. 'Will you take me? I can't go back up by the stair. Isele will be cross, but she'd go, if it was hers.'*
+(Assert acceptsEscort(quill, actor).)
+> [id quill_lamps] [once] Ask Ottie about the lamps
+OTTIE (CONT'D). Two marks apiece on the floor, Isele says, for curiosities.
+*Ottie picks one off a shelf and turns it.*
+OTTIE. My gran said when they were lit they looked at you. They used them for night watches, before the court took the scrapings for drinking.
+(learn lamp_lore)
+---
+THING choir: forty glass cradles, at choir_room
+HUMMING. Forty glass cradles rock and hum one lullaby in one voice.
+HUSHED. The forty cradles have stopped humming. They are rocking very slightly, toward you. They are listening.
+Change sing "Sing the lullaby back to the cradles" from humming to hushed.
+---
+EVENT choir_resumes when state(choir, hushed) and not at(party, choir_room)
+(choir is humming)
+---
+EVENT choir_lulls when at(party, choir_room) and state(choir, humming) and not holding(party, wax_plugs)
+(Increase listened(party) by 1.)
+---
+EVENT choir_rests when not at(party, choir_room) and listened(party) > 0
+(Set listened(party) to 0.)
+---
+EVENT choir_sleeps when listened(party) >= 3 and dice(clock) <= 60
+*The lullaby has got into your eyelids. You think you will just close them for the length of one verse.*
+(party to lull_dream) (Set wakesAt(party) to watch(clock).) (Increase wakesAt(party) by 6.) (Set listened(party) to 0.)
+---
+EVENT choir_shrugged when listened(party) >= 3 and at(party, choir_room)
+(Set listened(party) to 0.)
+---
+EVENT lull_wakes when at(party, lull_dream) and watch(clock) >= wakesAt(party)
+*You wake on the glass floor of the choir room with your cheek cold and the cradles rocking.*
+(party to choir_room)
+---
+// ---- The dormitory stair and the knot-door ----
+SITUATION stair-scene at dorm_stair
+[as fixture] *A stone stair, older than the glass, climbing out of the house into the dark. At its head, a door of rope.*
+---
+THING knot_door: the knot-door, on knot_way
+KNOTTED (blocking). The head of the stair is closed by a door of net, its edge tied to its frame in a Netter's knot as big as a fist, sealed with tar.
+UNDONE. The Netters' knot hangs undone, and the net door swings.
+Change undo "Undo the Netters' knot" from knotted to undone needing lockwork or climbing.
+---
+EVENT knot_known when state(knot_door, undone) and not knotBroken(rigging_foot)
+(Assert knotBroken(rigging_foot).)
+---
+SITUATION rigging-scene at rigging_foot
+[id rigging_scene] [as fixture] *You come up through a hatch into wind and rigging: a street of houses hung in caul-cable between two terraces of garden, its floor a net. Somewhere along it a bell is ringing, and people are coming, roped, along the net toward the hatch you came through.*
+[id rigging_angry] [when knotBroken(rigging_foot)] [as event] *A Netter in a harness reaches the hatch first and looks at the undone knot, and then at you. 'From the wrong side,' she says. 'That's theft, floor-dirt. The Knot House will hear of it.'*

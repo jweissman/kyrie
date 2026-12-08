@@ -1,0 +1,36 @@
+---
+cast: haddo (Haddo)
+id: hhg
+title: The House That Grows
+---
+SITUATION htg-coin-hint at haddo_well
+[unless htgCoinFound] *A stone beside Haddo's well has been reset with pale mortar. The old cut on its underside points toward the barley.*
+---
+SITUATION htg-count-barley at barley
+[when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands against the annex. Twelve panes are ruled on it; the last has no name.*
+---
+SITUATION htg-count-ring at pond_side
+[when befell(ash_count_begun) and not befell(ash_broken)] *Kezu has hung a lamp in the window. Below it a clerk has chalked a count on the pond stones.*
+---
+SITUATION htg-ash-broken at barley
+[when befell(ash_broken)] *The grey board is facedown in Haddo's furrow. A row of barley has come up through its twelfth column.*
+---
+SITUATION htg-ash-triumphs at pond_side
+[when befell(ash_triumphs)] *A grey board leans against the pond wall. Kezu has shut the door in her loft and does not answer.*
+---
+SITUATION htg-sabine-at-barley at barley
+[if htg_sabine is at barley] *Sabine studies the glass room's doors. Four soldiers wait behind her with their hands on their belts.*
+---
+EVENT htg_panes_arrive when at(htg_sabine, barley) and not htgGlassGone(party)
+(htg_panes to barley)
+---
+EVENT htg_sabine_broken when at(htg_sabine, barley) and assails(htg_panes, party) and (not able(htg_panes) or routed(htg_panes))
+(htgGlassGone) (Retract at(htg_sabine, barley).) (Retract at(htg_panes, barley).) (Assert befell(glass_mage_broken).)
+---
+SITUATION htg-ri-path-taken at barley
+[if htgRiAid] *Two marks from the barley rent are missing. Haddo has left the west path open.*
+---
+SCENE htg-tally with haddo
+> [id htg_tally] [once] [if you hold ash_tally] [unless htgAshRefused] Show Haddo the Ash's tally-board
+*Haddo turns the board over. 'No names in my well,' he says. He drops it into the bucket and hauls it up without the tally.*
+(Spend ash_tally from actor.) (2 gold more)

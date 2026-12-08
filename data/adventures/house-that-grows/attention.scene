@@ -1,0 +1,35 @@
+---
+id: hhg
+title: The House That Grows
+description: The law the Strewnfield lives by: dream-matter sets where nobody attends to it. A watched room is fixed; an unwatched one grows; a dream-door opens only behind your back, onto the less-watched copy of the room beyond it.
+---
+// ---- Looking away ----
+EVENT eyes_back when averted(?g) and watch(clock) >= avertedUntil(?g)
+(Retract averted(?g).)
+---
+EVENT stands_up when sitting(?s) and not at(?s, long_hall)
+(Retract sitting(?s).)
+---
+EVENT house_grows when houseRoom(?p) and not watchedRoom(?p) and dice(clock) >= bandLo(?p) and dice(clock) <= bandHi(?p)
+(Increase grown(?p) by 1.)
+---
+// ---- Ithren lamps: a lit one, set down, watches its room for an hour ----
+EVENT lamp_set when lit(?l) and at(?l, ?p) and burnsOut(?l) == 0
+(Set burnsOut(?l) to watch(clock).) (Increase burnsOut(?l) by 6.)
+---
+EVENT lamp_out when lit(?l) and burnsOut(?l) > 0 and watch(clock) >= burnsOut(?l)
+(Retract lit(?l).) (Retract seventhLit(?l).)
+---
+EVENT wakes_watched when abed(?c) and not dark() and at(?c, ?p)
+(Retract abed(?c).) (If not sleepWatched(?c, ?p), Assert sleptUnwatched(?c, ?p).)
+---
+EVENT waking_dreg when sleptUnwatched(?c, ?p) and houseRoom(?p) and dice(clock) > 33 and at(sleep_dreg, nowhere)
+*You wake with something warm against your hand: a small hard thing, glassy, the colour of weak tea.*
+(Retract at(sleep_dreg, nowhere).) (Assert at(sleep_dreg, ?p).) (Assert seventhDreg(sleep_dreg).) (Retract sleptUnwatched(?c, ?p).)
+---
+EVENT waking_dreg_ground when sleptUnwatched(?c, ?p) and not houseRoom(?p) and dice(clock) > 66 and at(sleep_dreg, nowhere)
+*You wake with something warm against your hand: a small hard thing, glassy, the colour of weak tea.*
+(Retract at(sleep_dreg, nowhere).) (Assert at(sleep_dreg, ?p).) (Retract sleptUnwatched(?c, ?p).)
+---
+EVENT waking_plain when sleptUnwatched(?c, ?p)
+(Retract sleptUnwatched(?c, ?p).)

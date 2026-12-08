@@ -1,6 +1,4 @@
 Module hhg "The House That Grows" {
-  Description "The Annex: the wing of the house that fell into Haddo's barley, and the watchers on their stools around it.".
-
   Place annex "the room in the barley" is building within barley_field.
   Place barley "the flattened barley" is room within barley_field at 1, 1.
   Place haddo_well "Haddo's well" is room within barley_field at 2, 2.
@@ -8,7 +6,6 @@ Module hhg "The House That Grows" {
   Place cup_shelf "the cup shelf" is room within annex at 2, 1 indoors.
   Place coats_low "the hall of coats" is room within annex at 1, 0 indoors.
   Place root_cellar "the root cellar" is room within annex at 1, 2 underground.
-
   Passage barley_path "the line of flattened barley" is path between east_lip and barley taking 10 minutes.
   Passage well_path "the field edge" is path between barley and haddo_well.
   Passage small_door "the small door" is door between barley and bedroom.
@@ -21,7 +18,6 @@ Module hhg "The House That Grows" {
   Initially Assert dreamDoor(small_door). Initially Assert dreamDoor(shelf_door). Initially Assert dreamDoor(coats_door).
   Initially Assert dreamDoor(shelf_coats). Initially Assert dreamDoor(cellar_door).
   Initially Assert annexMouth(barley).
-
   Initially Assert houseRoom(bedroom). Initially Assert houseRoom(cup_shelf). Initially Assert houseRoom(coats_low).
   Initially Assert houseRoom(root_cellar).
   Initially Set bandLo(bedroom) to 1. Initially Set bandHi(bedroom) to 17.
@@ -30,7 +26,6 @@ Module hhg "The House That Grows" {
   Initially Set bandLo(root_cellar) to 52. Initially Set bandHi(root_cellar) to 68.
   // The hall of coats is the room the house has in both bodies.
   Initially Assert copyOf(coats_low, coats_high). Initially Assert copyOf(coats_high, coats_low).
-
   // Every dream-door is shut to anyone looking at it.
   Thing small_leaf "the small door" on small_door {
     State shut blocking "The small door, the only door in the house at a person's height, is shut. It has eleven panes in three rows of four, with one missing at the top right where the handle comes through.".
@@ -42,7 +37,6 @@ Module hhg "The House That Grows" {
   Observe doors_wont at bedroom as revelation when tried(coats_leaf, pushing) or tried(shelf_leaf, pushing) or tried(small_leaf, pushing)
     "The door does not give. It is not stuck, or locked. It is waiting for you to stop looking at it." teaches doors_known.
   Discovery doors_known "The doors of the house do not open while anyone is looking at them. They open behind your back.".
-
   // ---- The watchers on the stools ----
   Person watchers "Cobble Ring's watchers" at barley {
     Role "watchers on stools round the glass, two widows and a stare-student". Ancestry human. Numbers 3. Peaceable.
@@ -80,7 +74,6 @@ Module hhg "The House That Grows" {
   Topic pammu_hour with pammu "Ask Old Pammu about the low hour" when true once {
     Says "'The thief,' says Old Pammu. 'An hour before light. There's not a watcher born it doesn't take, if they sit. You stand, you walk, you keep a friend by you.' He rings the bell very softly against his knee. 'We had four. Now Kezu's not here, we've three and me.'".
   }
-
   // ---- If the council sells ----
   // The Company's guards take the stools. They are paid to watch and they do, after their fashion: they were not
   // born to it, and the low hour takes them as it takes anyone who sits.
@@ -104,7 +97,6 @@ Module hhg "The House That Grows" {
     On success { Assert averted(guards). Set avertedUntil(guards) to watch(clock). Increase avertedUntil(guards) by 3. }
     Result "The guards look at Dace's slate under your arm, shrug, and turn their stools round.".
   }
-
   // ---- Dace, the Company man, and Haddo ----
   Person dace "Dace" at barley {
     Role "a Company clerk in a Littoral coat, with a knotted cord and a slate". Ancestry human. Peaceable.
@@ -165,14 +157,12 @@ Module hhg "The House That Grows" {
   Topic haddo_field with haddo "Ask Haddo what he means to do with it" when true once {
     Says "'Sell it,' says Haddo. 'It's in my field and it's spoiled my barley and it's grown a cellar under my turnips. Relic law says it's mine. Council says it's the town's to watch.' He spits. 'Then the town can pay me for the barley.'".
   }
-
   // ---- The rooms ----
   Observe barley_scene at barley as fixture when true "The barley lies flat in a line, like hair under a comb, to a room of glass the green of pond-ice that sits on a slab of dark stone pressed a hand deep into the soil. Its panes are as long as a man is tall, and between them, where you would put lead, runs something brown and soft. Through the glass you can see a bed the size of a hay wagon.".
   Observe barley_grown at barley as ambience when grown(bedroom) >= 1 "The room in the barley is longer than it was.".
   Observe well_scene at haddo_well as fixture when true "A stone well-head in the corner of the field, a bucket on a chain, and the turf round it trodden bare by forty households waiting their turn.".
   Observe well_warm at haddo_well as revelation when grown(root_cellar) >= 2 "The water in Haddo's well is warm, and brown seams thread the stones of the shaft a little below the rim, soft when you press them." teaches well_reached.
   Discovery well_reached "The house's root cellar has grown into Haddo's well. There is a way into the house there that nobody on the stools is watching.".
-
   Observe bedroom_scene at bedroom as fixture when true "A giant's bedroom for a child: a bed the size of a hay wagon with its blanket folded at the foot, a chair you would need a ladder for, the green light of the glass, and the warm brown seams between the panes. Through the walls you can see the barley, and the watchers on their stools.".
   Thing bed "the great bed" at bedroom {
     State folded "The blanket at the foot of the bed lies in seven folds.".
@@ -201,7 +191,6 @@ Module hhg "The House That Grows" {
     State jammed blocking "The foot of the bed has grown across the door to the cup shelf. The glass behind it is cracked.".
   }
   Rule bed_jams when grown(bedroom) >= 3 and state(bed_foot, clear) { Assert state(bed_foot, jammed). }
-
   Observe shelf_scene at cup_shelf as fixture when true "A shelf at the height of a barn's eaves runs the length of the room, and on it a row of cups of orange glass, each the size of a bucket.".
   Observe shelf_twin at cup_shelf as revelation when knows(party, kezu_cup_seen) and not carries(party, kezu_cup) "One of the cups on the shelf has a crack in its rim, low on the left, exactly the crack in the little cup by Kezu's bed." teaches cups_match.
   Observe shelf_carried at cup_shelf as revelation when carries(party, kezu_cup) "The little cup in your pack has gone warm, the way the door handle was warm. On the shelf above you its twin, a hundred times its size, has the same crack." teaches cups_match.
@@ -212,13 +201,11 @@ Module hhg "The House That Grows" {
   Discovery keel_seen "The long window of the house in the barley does not look out on the barley. It looks into a long hallway lit from below, with cloud beyond its glass: somewhere up in the city.".
   Discovery house_one "The house in the barley and the rooms under the city are one house. A door in one can open in the other.".
   Observe high_window at coats_high as revelation when knows(party, keel_seen) "This is the hall the long window showed you, and the long window is behind you now, small, with a bit of barley in it." teaches house_one.
-
   Observe coats_scene at coats_low as fixture when true "A hall of hooks at the height of a barn roof, every one hung with a child's coat, in sizes from a child of five to a girl of fourteen. Doors go out of it on every side.".
   Observe coats_fifteen at coats_low as ambience when grown(coats_low) >= 1 "At the end of the row, a new coat hangs on a new hook: a girl's coat, for a girl of fifteen.".
   Observe cellar_scene at root_cellar as fixture when true "A low room under the floor, its floor not glass but turf, warm underfoot and threaded with brown seams that are softer than the turf. It goes on into the dark further than the room above it.".
   Observe cellar_longer at root_cellar as ambience when grown(root_cellar) >= 1 and grown(root_cellar) < 2 "The cellar goes further than it did, toward the corner of the field.".
   Observe cellar_well at root_cellar as revelation when grown(root_cellar) >= 2 "At the far end of the cellar the turf gives onto dressed stone, wet and round: the inside of a well shaft. Daylight comes down it." teaches well_reached.
-
   // ---- The Footman of Folded Glass ----
   // It cannot move while it is watched. It tidies: it puts people away into drawers. It can be broken while watched,
   // and is whole again by any unwatched hour. It is a thing, not a fighter: nobody has ever made it fight.
@@ -269,7 +256,6 @@ Module hhg "The House That Grows" {
     State shut "Against the far wall stands a chest of drawers as tall as a barn door. Its bottom drawer is shut.".
     State full "Against the far wall stands a chest of drawers as tall as a barn door. Its bottom drawer is shut, and from inside it comes, very faintly, the sound of a hand-bell.".
   }
-  Rule drawer_fills when folded(pammu) and state(drawer, shut) { Assert state(drawer, full). }
   Initially Assert state(drawer, shut).
   Observe pammu_gone at barley as event when folded(pammu) and at(watchers, barley) "One of the stools is empty, and the widows will not look at it. 'Pammu,' says one. 'In the low hour. We were all three nodding.'" teaches pammu_taken.
   Discovery pammu_taken "In the low hour, while the watchers nodded, the folded man came out of the house and put Old Pammu away.".
