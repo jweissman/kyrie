@@ -1,12 +1,24 @@
 import type { ItemCatalog } from '../item-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions';
-import type { Act } from './screen-types';
+import type { Act, Screen } from './screen-types';
 
 // What a thing carried is kept for, when its use is not offered now: a salve when none of the company needs it, a
 // flask of fire outside a fight (PT-18: moss that "binds a wound better than linen" could not be used, and nothing
 // said why).
 export class ItemUses {
   static readonly using = /^(use_item|light_item|light_lamp)\(/;
+  // A light made only where the dark is near (the lead's call, 10 December): in the dark, in the evening or by night,
+  // or a way from here going down under the ground; by day on a green, a torch lit had been two rows of its own. The
+  // engine's offer keeps the others out of its rest (Offers.scene), so that the page, the terminal and the runner
+  // offer alike (test/focus-parity), and the place's question out of its pages (PlaceQuestion).
+  static readonly lights = /^(light_item|light_lamp)\(/;
+  static unlit(command: string | undefined, screen: Screen): boolean {
+    return this.lights.test(command ?? '') && !this.dim(screen);
+  }
+  static dim(screen: Screen): boolean {
+    return !!screen.dark || ['evening', 'night'].includes(screen.expedition.daylight) || !!screen.place.underground
+      || screen.exits.some(e => !!e.destination.underground);
+  }
   // A lamp with nothing to burn says so, by what the company carries (CL-62: a lantern bought with no oil sat in the
   // pack as if it were a light, and only the torch and the candles were offered).
   static kept(catalog: ItemCatalog, kind: string, acts: Act[], carried: ReadonlySet<string> = new Set()):

@@ -1,3 +1,4 @@
+import { ItemUses } from '../presentation/item-uses';
 import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import type { Offered } from '../presentation/offer';
@@ -115,14 +116,6 @@ export class PlaceQuestion {
     }
     return !way && (spent.has(c.id) || (!!c.command && spent.has(c.command)));
   }
-  // A light made only where the dark is near (the lead's call, 10 December): in the dark, in the evening or by night,
-  // or a way from here going down under the ground; by day on a green, a torch lit had been two rows of its own.
-  private static readonly lights = /^(light_item|light_lamp)\(/;
-  private static lit(c: Choice): boolean { return this.lights.test(c.command ?? ''); }
-  private static dim(screen: Frame['screen']): boolean {
-    return !!screen.dark || ['evening', 'night'].includes(screen.expedition.daylight) || !!screen.place.underground
-      || screen.exits.some(e => !!e.destination.underground);
-  }
   // Of the waits, an hour first; the others after the rest of yourself, on its own pages (the lead's call, 10 Dec.).
   private static waits(c: Choice): number {
     return /^Wait /.test(c.label) && c.label !== 'Wait an hour' ? 1 : 0;
@@ -143,7 +136,7 @@ export class PlaceQuestion {
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
     const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
-      .filter(c => !this.lit(c) || this.dim(frame.screen));
+      .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
     const kept = own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
       && !far.has(c.command ?? c.id) && !this.gone(spent, c, own) && !this.idle(frame, menu, c, led));
