@@ -32,7 +32,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       in yields something to a company that turns back (a find near its stair, the first level's renewed bounty), or
       the careful policy prepares by what the last trip used; acceptance: the economy group's "second return buys a
       ware the first could not" at 90% | the economy measure, 3 December (economy-1203)
-    Status: open (3 Dec)
+    Status: open (3 Dec; 7 Dec, purse-1213: 72% → 78%, over the nightly's band of 75, short of the 90 asked). Read on
+      7 December, the second trips that came home poorer had met the first level's newcomers, two gnoll warriors moved
+      into the way in where its first dwellers fell, on three of the four page seeds (the workings, the singing halls
+      and the waterworks; the barrow's were diggers since OR-6805): a company fought them, came home hurt with nothing,
+      and had spent its draught and bandages (talirawe's warrior 107 → 74, nuvabefu's thief 71 → 38). Those three
+      purposes' incomers are now diggers too, two gnoll commoners (data/generation/deep/deep.json, singing.json,
+      waterworks.json): talirawe's warrior 107 → 230, pufopude's order 57 → 179, map 130 → 252, monk 61 → 193. Left: a
+      lone mage or thief on the barrow gains nothing on its second and third trips (tazegoze 38, 39, 34 and 48, 49, 44:
+      every band below reckoned mortal and gone round), nuvabefu's mage 50 → 17, pufopude's mage 65 → 66; and three
+      lives whose purse grew past no ware's price (nuvabefu's map 131 → 220 and tazegoze's lost 122 → 192, the town
+      selling nothing between 120 and 250; nuvabefu's thief 71 → 87, nothing between 70 and 100)
 
   @OR-7451 @P1 @requirement
   Scenario: A new life's purse is the wealth chart's, by standing and level
