@@ -341,7 +341,7 @@
   "kyr-writers.files.src/world/town-matters.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/tract-values.ts": {"direction":"min","value":1},
   "kyr-writers.templates": {"direction":"min","value":78},
-  "label-lint": {"direction":"min","value":652},
+  "label-lint": {"direction":"min","value":634},
   "layers.src/ability-use.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/campaign/cast.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/campaign/company-choices.ts -> src/canon/canon": {"direction":"min","value":1},
@@ -507,6 +507,6 @@
   "thread-census.holds": {"direction":"min","value":0},
   "thread-census.promotion": {"direction":"min","value":0},
   "thread-census.views": {"direction":"min","value":0},
-  "untimed-specs": {"direction":"min","value":62},
+  "untimed-specs": {"direction":"min","value":61},
   "world-starters": {"direction":"min","value":702}
 }
