@@ -240,7 +240,8 @@ export class ModuleBundle {
   }
   // Its references to acts said where they were written: in its file (its own copy, parsed: see parsed).
   private static filed(module: Module, path: string): Module {
-    for (const r of module.bound?.acts ?? []) { r.file ??= Diagnostics.short(path); }
+    const file = Diagnostics.short(path), acts = module.bound?.acts ?? [];
+    for (const at of [...acts, ...module.actions.flatMap(a => a.declared ?? [])]) { at.file ??= file; }
     return module;
   }
   // Several files of one module, joined: the first's identity, everything each declares. What each file declares

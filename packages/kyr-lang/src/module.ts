@@ -50,6 +50,8 @@ export interface Operator {
   // Its one identity, an Action's or a Topic's (ActionIdentities, OR-7968): what a receipt and an event record it
   // by, whatever the installation stores or shows it as. A grounded act keeps its schema's.
   identity?: import('./action-identity').ActionIdentity;
+  // Where it was declared (ActionIdentities.place): what its receipt and its event lead back to (OR-7634).
+  declared?: import('./action-identity').DeclaredPlace;
   searchPlace?: string;
   report?: string; seen?: string; speaker?: string; movement?: ExitDefinition;
   // Written as a Topic: something to be asked of its speaker, who is someone to talk to for it. An action merely

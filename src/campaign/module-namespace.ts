@@ -1,5 +1,6 @@
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
-  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename, type ActionIdentity } from 'kyr-lang';
+  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename, type ActionIdentity,
+  WorldReceipts } from 'kyr-lang';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import type { ExportRole } from './module-exports';
@@ -50,7 +51,9 @@ export class ModuleNamespace {
     this.entities = Object.fromEntries(instance.module.entities.map(e => [e.id,
       bindings.imports[e.id] ?? ((bindings.globals.includes(e.id) || ModuleNamespace.canonical.includes(e.type)) ? e.id
         : scope + e.id)]));
-    const shared = [...rules.relations, ...rules.measures, ...rules.queries].map(f => f.name);
+    // The language's receipt relation is one for every installation (WorldReceipts), its keys each installation's.
+    const shared = [...rules.relations, ...rules.measures, ...rules.queries].map(f => f.name)
+      .concat(WorldReceipts.relation);
     // A relation or measure imported (KX-03) is the installed one its manifest binds it to; the shared rules' keep
     // their names; the rest are the installation's own.
     this.functions = Object.fromEntries([...instance.module.relations, ...instance.module.measures,
@@ -80,6 +83,7 @@ export class ModuleNamespace {
     return { catalog: { ...catalog, items } };
   }
   private call(call: Call, bound: string[] = []): Call {
+    if (WorldReceipts.is(call)) { return this.receipt(call); }
     return { ...call, name: this.functions[call.name] ?? call.name,
       args: call.args.map(arg => bound.includes(arg) ? arg : this.entities[arg] ?? arg) };
   }
@@ -139,6 +143,12 @@ export class ModuleNamespace {
       success: action.success.map(c => this.change(c, bound)), failure: action.failure.map(c => this.change(c, bound)),
       ...(action.resolve ? { resolve: this.call(action.resolve, bound) } : {}),
       ...(action.duration ? { duration: this.value(action.duration, bound) } : {}) }, action, this.names);
+  }
+  // A receipt of the module's own act keyed by its installation's identity of it (OR-7634); a shared act's, its own.
+  private receipt(call: Call): Call {
+    const id = WorldReceipts.identity(call.args[0]!);
+    const own = id && id.installation === this.instance.module.id;
+    return { ...call, args: [own ? WorldReceipts.key(this.bindings.id, id.declaration) : call.args[0]!] };
   }
   // An act's one identity as installed (OR-7968): the installation's own, by the name its declaration gave it, however
   // it is stored (its id here, a shadowing's own_ before it: ModuleShadow); a shared rule's, the rules module's.

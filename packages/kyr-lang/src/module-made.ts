@@ -71,13 +71,17 @@ export class ModuleMade {
     module.sites = sites.finish(at.text, references);
     SceneMap.made(at.text, module, context);
     // Its references to acts, each where it was written (a scene script's at the line its author wrote: SceneMap).
-    const acts = ActionIdentities.references(module, occurrences, (line, column) => {
-      const place = SceneMap.at(at.text, line, column);
-      return place && { file: place.file, line: place.line, column: place.column };
-    });
+    const authored = ModuleMade.authored.bind(ModuleMade, at.text);
+    const acts = ActionIdentities.references(module, occurrences, authored);
+    ActionIdentities.place(module, authored);
     // A module that never says what would end it goes on: Goal false is the default, and one file of a module in
     // several files says it for all of them.
     return ModulePhases.conformed(bound, acts);
+  }
+  // The line its author wrote of a line and column of a lowered script's Kyr (SceneMap), where the Kyr is one.
+  private static authored(text: string, line: number, column: number) {
+    const place = SceneMap.at(text, line, column);
+    return place && { file: place.file, line: place.line, column: place.column };
   }
   // The module's own kinds of thing and of creature, each where it is declared.
   private static kinds(fields: Field[], starts: number[]) {
