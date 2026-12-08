@@ -1,6 +1,6 @@
 {
- "written": "2026-12-04T22:28:29.713Z",
- "by": "a local run",
+ "written": "2026-12-08T05:45:34.992Z",
+ "by": "a local run (record-1214)",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -15,33 +15,33 @@
    "fresh": 21
   },
   "defects": {
-   "said": "0 P0 and 6 P1 open in the supported slice",
-   "at": "2026-12-04T22:28:29.713Z",
-   "from": "the tree at a01e0354a",
+   "said": "0 P0 and 15 P1 open in the supported slice",
+   "at": "2026-12-08T05:45:34.992Z",
+   "from": "the tree at 36571091f",
    "fresh": 2
   },
   "features": {
-   "said": "144 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (157 represented, 13 with one open)",
-   "at": "2026-12-04T22:28:29.713Z",
-   "from": "the tree at a01e0354a",
+   "said": "140 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (157 represented, 18 with one open)",
+   "at": "2026-12-08T05:45:34.992Z",
+   "from": "the tree at 36571091f",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-04T22:28:29.713Z",
-   "from": "the tree at a01e0354a",
+   "at": "2026-12-08T05:45:34.992Z",
+   "from": "the tree at 36571091f",
    "fresh": 2
   },
   "debt": {
    "said": "wrong-way layer edges 51, edges in folder cycles 28, closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-04T22:28:29.713Z",
-   "from": "the tree at a01e0354a",
+   "at": "2026-12-08T05:45:34.992Z",
+   "from": "the tree at 36571091f",
    "fresh": 2
   },
   "exit": {
    "said": "3 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-04T22:28:29.713Z",
-   "from": "the tree at a01e0354a",
+   "at": "2026-12-08T05:45:34.992Z",
+   "from": "the tree at 36571091f",
    "fresh": 2
   },
   "quality": {
@@ -116,7 +116,7 @@
    "criteria": [
     {
      "name": "P0 and P1 defects live in the supported slice",
-     "reading": "6 (0 P0) of 170 declared",
+     "reading": "15 (0 P0) of 193 declared",
      "target": "0",
      "met": false,
      "blockers": [
@@ -125,7 +125,16 @@
       "OR-1138",
       "OR-7110",
       "OR-5201",
-      "OR-5203"
+      "OR-5203",
+      "OR-7976",
+      "OR-7978",
+      "OR-7987",
+      "OR-7537",
+      "OR-8003",
+      "OR-2324",
+      "OR-7989",
+      "OR-8021",
+      "OR-8041"
      ]
     }
    ],
@@ -251,15 +260,20 @@
     },
     {
      "name": "the owner's reports open at P0 or P1",
-     "reading": "12",
+     "reading": "17",
      "target": "0",
      "met": false,
      "blockers": [
+      "OR-2324",
+      "OR-8021",
+      "OR-8025",
       "OR-310",
       "OR-678",
       "OR-173",
       "OR-75",
       "OR-4570",
+      "OR-8022",
+      "OR-8023",
       "OR-149",
       "OR-2082",
       "OR-677",
@@ -280,7 +294,7 @@
     },
     {
      "name": "cold rounds counting, each above 60 of 100",
-     "reading": "85, 80, 75",
+     "reading": "84, 85, 80",
      "target": "three, each above 60",
      "met": true,
      "blockers": []
@@ -383,14 +397,14 @@
     },
     {
      "name": "the compile budget kept by the experience gate",
-     "reading": "941 (scripts/quality/baseline.json)",
+     "reading": "941 (ratchets.json)",
      "target": "kept",
      "met": true,
      "blockers": []
     },
     {
      "name": "the bind budget kept by the experience gate",
-     "reading": "8.1 (scripts/quality/baseline.json)",
+     "reading": "8.1 (ratchets.json)",
      "target": "kept",
      "met": true,
      "blockers": []
@@ -406,32 +420,36 @@
    "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
-     "name": "every declaration and reference has one identity and its own source span",
-     "reading": "0 of 2 rows closed",
+     "name": "every declaration and reference has one identity and its own source span (the installation symbol table, its authored half)",
+     "reading": "2 of 2 rows closed",
      "target": "OR-700, OR-1370 closed",
-     "met": false,
-     "blockers": [
-      "OR-700",
-      "OR-1370"
-     ]
+     "met": true,
+     "blockers": []
     }
    ],
-   "met": false,
-   "readiness": 0
+   "met": true,
+   "readiness": 100
   },
   {
    "id": "language-2",
-   "name": "Gate 2: references bound, and one inference from words deleted",
+   "name": "Gate 2: references bound authoritatively, and one inference from words deleted",
    "track": "language",
    "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
-     "name": "every name-bearing field bound to a declaration identity",
-     "reading": "0 of 1 rows closed",
+     "name": "every name-bearing field bound to a declaration identity (imports first)",
+     "reading": "1 of 1 rows closed",
      "target": "OR-1371 closed",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "the binding carried into the conformed module and read by the runtime without a name looked up again, Action and Topic first",
+     "reading": "0 of 1 rows closed",
+     "target": "OR-7968 closed",
      "met": false,
      "blockers": [
-      "OR-1371"
+      "OR-7968"
      ]
     },
     {
@@ -445,7 +463,7 @@
     }
    ],
    "met": false,
-   "readiness": 0
+   "readiness": 33
   },
   {
    "id": "language-3",
@@ -454,15 +472,15 @@
    "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
-     "name": "phase views (with the owner's own system)",
-     "reading": "no row filed",
-     "target": "a row filed and closed",
-     "met": false,
+     "name": "phase views: parsed, bound and conformed told apart by type (Resolution 6.2)",
+     "reading": "1 of 1 rows closed",
+     "target": "OR-8065 closed",
+     "met": true,
      "blockers": []
     }
    ],
-   "met": false,
-   "readiness": 0
+   "met": true,
+   "readiness": 100
   },
   {
    "id": "language-4",
@@ -471,17 +489,24 @@
    "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
-     "name": "an act's once and done read a receipt keyed by its identity, the latch deleted",
-     "reading": "0 of 1 rows closed",
+     "name": "an act's once and done(<act>) as a form, its receipt saved and replayed",
+     "reading": "1 of 1 rows closed",
      "target": "OR-6500 closed",
+     "met": true,
+     "blockers": []
+    },
+    {
+     "name": "once and done read a committed-action receipt keyed by the act's identity, the done_<id> latch deleted",
+     "reading": "0 of 1 rows closed",
+     "target": "OR-7634 closed",
      "met": false,
      "blockers": [
-      "OR-6500"
+      "OR-7634"
      ]
     }
    ],
    "met": false,
-   "readiness": 0
+   "readiness": 50
   },
   {
    "id": "language-5",
@@ -490,11 +515,14 @@
    "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
-     "name": "the next form (with a person, for an amount of gold)",
-     "reading": "no row filed",
-     "target": "a row filed and closed",
+     "name": "the next form: an act with a person, and for an amount of gold",
+     "reading": "0 of 2 rows closed",
+     "target": "OR-6503, OR-6504 closed",
      "met": false,
-     "blockers": []
+     "blockers": [
+      "OR-6503",
+      "OR-6504"
+     ]
     }
    ],
    "met": false,
@@ -507,12 +535,12 @@
    "source": "doc/architecture/mission-22/beta/gates.json",
    "criteria": [
     {
-     "name": "one silver form, written by the compiler and the generators alone",
+     "name": "one generated family handed to the bundle as values, through the binder (OR-7970's first writer)",
      "reading": "0 of 1 rows closed",
-     "target": "OR-2153 closed",
+     "target": "OR-8067 closed",
      "met": false,
      "blockers": [
-      "OR-2153"
+      "OR-8067"
      ]
     }
    ],
@@ -596,5 +624,5 @@
    "readiness": null
   }
  ],
- "gatesAt": "2026-12-04T22:28:29.713Z"
+ "gatesAt": "2026-12-08T05:45:34.992Z"
 }
