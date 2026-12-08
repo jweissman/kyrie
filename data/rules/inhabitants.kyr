@@ -339,7 +339,17 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       and at(lurker, whence) and drawnFirst(lurker, whence) and connects(way, whence, site) and visibleTo(way, actor)
       and passable(way, lurker).
     Time 5 minutes.
-    On success { Assert at(lurker, site). Assert awaits(actor, lurker). }
+    On success { Assert at(lurker, site). Assert awaits(actor, lurker). Assert drawnFrom(lurker, whence). }
     Result "You make a noise at the way into {whence}, and step back to wait, weapons out. Something comes.".
+  }
+  // What was drawn out goes back to where it was drawn from once the company it came out to meet has parted from it
+  // (the waiting over, and it still on its feet and not put to flight): it does not stand for ever in the way it was
+  // drawn into. On s7 the barrow's robbers' captain, drawn out of his recess into the long passage, the first level's
+  // one way on, and the fight broken off, had stood there on every expedition after, and the company never went down
+  // to the halls again. Kept as a change of the world: a later trip finds the passage clear and the captain at his post.
+  Relation drawnFrom(group, place).
+  Query awaited(lurker: group) means awaits(?c, lurker).
+  Rule drawn_home when drawnFrom(?g, ?p) and able(?g) and not routed(?g) and not awaited(?g) {
+    Retract drawnFrom(?g, ?p). Assert at(?g, ?p).
   }
 }

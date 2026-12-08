@@ -113,6 +113,12 @@ Feature: Engagements and warnings
     In: Conflict › A band heard below, reckoned on the way down
     Test: reckons the fight on the way down to it and says it is met going in, the way still a way
 
+  Scenario: sends a band drawn into the way on back to its room once the company has parted from it
+    Spec: test/features/conflict/drawn-home.pin.test.ts
+    In: Conflict › What was drawn out goes back to its post
+    Test: sends a band drawn into the way on back to its room once the company has parted from it
+    Status: met (8 Dec, purse3-1214; the buglist's OR-8091, closed there on this spec)
+
   Scenario: A situation escalating in stages: words offered to a band that would hear them, each at a turn it gives
     Spec: test/features/conflict/words-before-blows.pin.test.ts
     In: Conflict › Words before blows
