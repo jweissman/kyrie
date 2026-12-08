@@ -41,12 +41,19 @@ class Talk {
 describe('talking to Owain on the green', () => {
   it('is said as said, short, with his own question, and nothing of the green told over him', async () => {
     const t = await Talk.begin();
-    const greeted = await t.say(/^drove__owain#talk$/);
+    // One press: his row among the four is titled "Ask Owain how many head came down", and asks it as his talk opens
+    // (OR-2324), where it had opened the talk and offered the question again. The engine's lines of the talk, as every
+    // client draws them: his greeting, what you asked, and his answer, in that order.
+    await t.say(/^drove__owain#talk$/);
+    const opened = t.frame.question!.talk!.lines;
+    t.lines = [...opened];
+    const greeted = opened.slice(0, opened.findIndex(l => l.kind === 'you'));
     expect(greeted.map(l => l.text).join(' ')).toContain('What do we do?');
-    const asked = await t.say(/^Ask Owain how many head came down$/);
+    const asked = opened.slice(greeted.length).map(l => { const o = { ...l }; delete o.turn; return o; });
     expect(asked[0]).toEqual({ kind: 'you', text: 'You ask Owain how many head came down.' });
     const speech = asked.find(l => l.kind === 'speech')!;
     expect(speech.text).toContain('Will they hang him?');
+    expect(opened.filter(l => l.kind === 'speech')).toHaveLength(1);
     for (const l of [...greeted, ...asked]) {
       expect(l.text).not.toMatch(/salter|notice is nailed|caulking|Gwil Pryce|Boats put in/);
     }

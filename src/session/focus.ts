@@ -29,10 +29,11 @@ export interface Opening { beats: string[] }
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
 // acts the place led with about them as they were turned to (those inside their talk, by command). untold: the step
 // whose telling the next frame adds to the lines (opening: the turning itself, which they answer; exchange: whether an
-// act of the world was done, whose exchange is told).
+// act of the world was done, whose exchange is told; greeted: their greeting, where a word was said as the talk opened
+// at the same press, told before it: OR-2324).
 export interface Conversation {
   with: string; since: number; at: number; lines: TalkLine[]; asked: string[]; heard?: string[]; turned: string[];
-  untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number };
+  untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number; greeted?: string[] };
 }
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
@@ -119,7 +120,8 @@ export class Focusing {
     // Trading, the trade's page stays where it was (a thing bought on its third page, the third page again).
     const page = focus.trading ? focus.page : 0;
     return { focus: { ...this.unarmed(focus), page }, conversation: { ...was, at: event.elapsed, asked,
-      ...at.heard ? { heard: at.heard } : {}, untold: { opening: !!was.untold?.opening, exchange: true } } };
+      ...at.heard ? { heard: at.heard } : {}, untold: { opening: !!was.untold?.opening, exchange: true,
+        ...was.untold?.greeted ? { greeted: was.untold.greeted } : {} } } };
   }
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.
