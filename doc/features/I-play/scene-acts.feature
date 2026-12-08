@@ -24,6 +24,16 @@ Feature: Acts offered in a scene
     In: the rest past the four
     Test: puts a way an aim names first among its ways, a walk of the town's among them
 
+  Scenario: A way the act just done told of leads the ways past the four (OR-8006)
+    Spec: test/small/place-one-page-after.test.ts
+    In: the rest past the four
+    Test: leads its ways with the one the act just done told of
+
+  Scenario: A row standing alone on the page after the four says whom it is done to (OR-8081)
+    Spec: test/small/one-menu.test.ts
+    In: the place at rest
+    Test: is one menu: the engine's four, then the rest on one flat page, every row of the scene on one of them
+
   Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
     Spec: test/small/one-menu.test.ts
     In: the place at rest
