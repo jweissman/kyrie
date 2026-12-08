@@ -31,8 +31,9 @@ class Both {
       if (m.kind === 'frame' && m.frame.combat) { setTimeout(() => void host.handle({ kind: 'fight', through: true }), 0); }
     });
     host.wholeLegs = whole;
-    const frame = await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer',
-      party }) as Frame;
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party });
+    // On the earned stage (OR-1245): the places set out for are the map's (Itineraries.framed, OR-7965).
+    const frame = await host.handle({ kind: 'earn' }) as Frame;
     // Told of every town, as the milestones tell them: the journeys are the matter here, not how the company hears of
     // where they go (the map draws what the company knows since OR-810, and a fresh wanderer's offered few).
     Heard.towns((host as unknown as { session: PlaySession }).session.campaign);

@@ -108,6 +108,31 @@ describe('the map\'s journeys, planned on demand', () => {
     const asked = TravelQuestion.on(Narrator.leaf(c, charted), charted).travel!;
     expect(asked.rows.map(r => r.place)).toEqual(expect.arrayContaining(['t__barrow']));
   });
+  it('plan no road and nothing for the map in a frame while it is hidden, the scene\'s rows the same (OR-7965)',
+    async () => {
+      // No map earned: the frame (Itineraries.framed, the page's host's and the terminal's) lays the leads the menu
+      // offers, and neither the roads nor the places only the map reaches, which no row shows; route planning had
+      // been 13% of every frame. The map asked for (charted) is laid whole all the same, and travel plans for itself.
+      const t = await Tiny.start(fen, { chart }), c = t.campaign;
+      await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
+      const s = ScreenModel.build(c);
+      const { out: framed, n } = counted('mapped', () => Itineraries.framed(c, s));
+      expect(n).toBe(0);
+      expect({ roads: framed.roads, mapped: framed.mapped }).toEqual({ roads: [], mapped: [] });
+      expect(framed.destinations!.map(d => d.id)).toEqual(Itineraries.destinations(c).map(d => d.id));
+      const rows = (x: Screen) => Doable.of(Narrator.leaf(c, x).glance!, x);
+      expect(scene(rows(framed))).toEqual(scene(rows(s)));
+      // The map's chart is apart from the frame's: asked for, every place it draws, the barrow among them.
+      const charted = Itineraries.charted(c, s);
+      expect(charted.mapped!.length).toBeGreaterThan(0);
+      expect([...charted.destinations!, ...charted.roads!, ...charted.mapped!].map(d => d.id))
+        .toEqual(expect.arrayContaining(['t__barrow']));
+      // And earned, the frame is the map's chart.
+      const e = await Tiny.start(fen, { chart, earned: true });
+      await e.session.leg(PlayerView.choices(e.campaign).find(r => r.choice.id.includes('green_out'))!.choice.id);
+      const es = ScreenModel.build(e.campaign);
+      expect(Itineraries.framed(e.campaign, es)).toBe(Itineraries.charted(e.campaign, es));
+    });
   it('walk about the town by its own ways, as a search across the open country walks it', async () => {
     const t = await Tiny.start(fen, { chart, earned: true }), c = t.campaign;
     // Down the lane and back to the green: the yard gate known, the tanyard a walk of two ways from the green.

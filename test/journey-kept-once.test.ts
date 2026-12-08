@@ -11,8 +11,10 @@ describe('a journey', () => {
   it('keeps the game once, however many legs it goes', async () => {
     let saves = 0;
     const host = new EngineHost((m: Message) => { if (m.kind === 'saved') { saves++; } });
-    const first = await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'debt',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] }) as Frame;
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'debt',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
+    // On the earned stage (OR-1245): the far place set out for is the map's (Itineraries.framed, OR-7965).
+    const first = await host.handle({ kind: 'earn' }) as Frame;
     // The opening is kept first (its world packed whole), before the journey is counted.
     await new Promise(r => setTimeout(r, 2000));
     const far = [...first.screen.destinations ?? [], ...first.screen.roads ?? []].at(-1)!;

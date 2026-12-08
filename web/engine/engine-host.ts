@@ -480,8 +480,9 @@ export class EngineHost {
   }
   private frame(): Frame {
     const session = this.session!, campaign = session.campaign;
-    // The page draws the map from its frame: charted (Itineraries.charted), its leaf asked the map's question (leaf).
-    this.screen = Itineraries.charted(campaign, this.screen ?? ScreenModel.build(campaign));
+    // The page draws the map from its frame: charted where the map is earned, and with no road nor anything for the
+    // map where it is not (Itineraries.framed, OR-7965), its leaf asked the map's question (leaf).
+    this.screen = Itineraries.framed(campaign, this.screen ?? ScreenModel.build(campaign));
     // A generated world is named on the page for the region the company is in, as it goes on past the first.
     const region = this.frontier && this.screen.path.find(p => p.kind === 'region')?.name;
     // In a fight, the company's own by their one face, as on their pages and on the scene (Portraits.member, OR-1070).

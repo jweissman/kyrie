@@ -117,8 +117,8 @@ export class Terminal {
     const began = performance.now();
     const c = session.campaign, screen = ScreenModel.build(c), scene = turn.scene ??= new TerminalScene();
     // The terminal lists the map's journeys among its choices, so it asks the map's question (TravelQuestion) of the
-    // screen charted (Itineraries.charted), as the page's frame does.
-    const leaf = TravelQuestion.on(scene.leaf(c, screen, turn.told), Itineraries.charted(c, screen), c);
+    // screen as the page's frame is (Itineraries.framed: charted where the map is earned).
+    const leaf = TravelQuestion.on(scene.leaf(c, screen, turn.told), Itineraries.framed(c, screen), c);
     // Following an aim or letting it go changes what is led with, not where the company is (attended).
     const turned = whole ? 'look' : turn.attended ? 'act' : !turn.told || turn.told.moved ? 'arrive' : 'act';
     turn.attended = false;
