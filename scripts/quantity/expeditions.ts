@@ -1,4 +1,5 @@
 import { PlayTool } from '../../src/cli/play-tool';
+import { QuantityFresh } from './fresh-rows';
 import { Journey } from '../../src/session/journey';
 import type { PlaySession } from '../../src/session/play-session';
 import type { CampaignEvent } from '../../src/campaign/campaign';
@@ -240,7 +241,7 @@ export class QuantityExpeditions {
       sought: Set<string>; shunned: Set<string>; met: { n: number }; arrival: { room: string; bands: Set<string> } }) {
     // Whoever is there is fought where the company's own reckoning says it would not fall (slight, fair or hard, and
     // not mortal); one it says could end a life is gone round.
-    const ids = this.ids(s), c = s.campaign, attacks = ids.filter(id => id.startsWith('attack('));
+    const ids = QuantityFresh.ids(s, this.ids(s)), c = s.campaign, attacks = ids.filter(id => id.startsWith('attack('));
     const beyond = new Set(attacks.filter(id => QuantityCaution.mortal(s, QuantityCaution.band(id))));
     at.avoided.push(...[...beyond].filter(id => !at.avoided.includes(id)));
     const fight = attacks.find(id => !beyond.has(id));
