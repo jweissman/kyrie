@@ -149,3 +149,8 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     Status: open (7 Dec, register-1207)
     How: held for the next sprint; beside OR-7490 and OR-7516
     When: M23, World
+
+  Scenario: keeps the Bonfire's light from the first frame of a life made through creation, and never wants for it
+    Spec: test/features/character/standing-commoner.pin.test.ts
+    In: Character › The commoner lives in the engine
+    Test: keeps the Bonfire's light from the first frame of a life made through creation, and never wants for it
