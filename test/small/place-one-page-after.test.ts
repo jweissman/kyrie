@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import { Itineraries } from '../../src/presentation/itinerary';
+import type { Frame } from '../../src/creation/protocol';
+
+// The rest past the four is one flat page (OR-7989; AGENTS.md: "Unfolding menus only in a fight. Elsewhere rows are
+// one flat level"). The phone's cold round had spent a third of its presses paging four-row menus, the hill's way the
+// fifth page under Something else… › Something else… › Other ways from here…, and the whole town stood in every
+// place's ways (MenuModel.around: the shrine one press from the hilltop). A small town's square: six ways out of it,
+// a yard two steps off by the lane, a dog, a well and a cart. Something else… turns to one page, every other row on it
+// under its kind's heading, the ways first and those not yet taken first among them; the yard two steps off is no way
+// of the square's; the four are the engine's offer as before.
+const town = `
+  Place town "Ash" is settlement.
+  Place square "the square" is room within town at 0, 0 outdoors.
+  Place lane "the lane" is room within town at 1, 0 outdoors.
+  Place yard "the back yard" is room within town at 2, 0 outdoors.
+  Place shrine "the shrine" is room within town at 0, 1 indoors.
+  Place smithy "the smithy" is room within town at 0, 2 indoors.
+  Place byre "the byre" is room within town at 1, 1 indoors.
+  Place loft "the loft" is room within town at 1, 2 indoors.
+  Place quay "the quay" is room within town at 2, 1 outdoors.
+  Passage lane_way "the lane" is path between square and lane.
+  Passage yard_gate "the yard gate" is path between lane and yard.
+  Passage shrine_door "the shrine door" is door between square and shrine.
+  Passage smithy_door "the smithy door" is door between square and smithy.
+  Passage byre_door "the byre door" is door between square and byre.
+  Passage loft_stair "the loft stair" is stair between square and loft.
+  Passage quay_way "the quay steps" is path between square and quay.
+  Thing well "the well" at square { State full "The well is full.". Change draw "Draw a bucket" from full to full. }
+  Thing cart "a cart" at square { State empty "An empty cart.". State loaded "A loaded cart.".
+    Change load "Load the cart" from empty to loaded. }
+  Person dog "Fly" at square { Role "a yard dog". Species dog. Peaceable. }
+  Company party "You" of 1 at square.
+  Goal false.`;
+// The screen as the page is given it, the town's walks charted (Itineraries.charted).
+const framed = (t: Tiny) => MenuTree.framed({ screen: Itineraries.charted(t.campaign, t.screen), leaf: t.leaf } as
+  unknown as Frame);
+const page = (t: Tiny, n: number) => MenuTree.question(framed(t), { kind: 'place', page: n }).place!;
+describe('the rest past the four', () => {
+  it('is one flat page, by kind, the ways first: no page under a page, no other place of the town', async () => {
+    const t = await Tiny.start(town, { horizon: ['probing'] });
+    // The back yard known, two steps off by the lane: a walk of the town's (Itineraries.around).
+    await t.play('To the lane'); await t.play('To the back yard'); await t.play('To the lane'); await t.play('To the square');
+    const first = page(t, 0), after = page(t, 1);
+    // The four are the engine's offer, in its order.
+    const offer = t.glance.offer!.primary.slice(0, 4).map(o => o.command ?? o.choice);
+    expect(first.rows.slice(0, first.promoted).map(r => r.command ?? r.id)).toEqual(offer);
+    expect(first.controls.map(c => c.command)).toEqual(['focus:page:1']);
+    // One page after them, Back its one control, no kind folded into pages of its own; a page further is the same.
+    expect(after.controls.map(c => [c.id, c.command])).toEqual([[PlaceQuestion.back, 'focus:page:0']]);
+    expect(after.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
+    expect(page(t, 2).rows.map(r => r.id)).toEqual(after.rows.map(r => r.id));
+    expect(after.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
+    // Every way of the square's own is on one of the two; the back yard, two steps off by the lane, is on neither.
+    const drawn = new Set([...first.rows, ...after.rows].flatMap(r => [r.id, r.command ?? '']));
+    expect(t.screen.exits.map(e => e.id).filter(id => !drawn.has(id))).toEqual([]);
+    expect((t.screen.around ?? []).map(d => d.id)).toContain('t__yard');
+    expect(drawn.has('travel:t__yard')).toBe(false);
+  });
+  it('leads its ways with those not yet taken, a way been along after them', async () => {
+    const t = await Tiny.start(town, { horizon: ['probing'] });
+    await t.play('To the quay');
+    await t.play('To the square');
+    const after = page(t, 1), ways = after.rows.slice(0, after.groups?.[1]?.at ?? after.rows.length);
+    const quay = ways.findIndex(r => r.id === 'exit:t__quay');
+    const fresh = (id: string) => t.screen.exits.some(e => e.id === id && !e.visited);
+    // Unless the four hold it, the quay stands behind every way not yet taken on the page.
+    expect(quay < 0 || !ways.slice(quay + 1).some(r => fresh(r.id))).toBe(true);
+    expect(ways.filter(r => fresh(r.id)).length).toBeGreaterThan(0);
+  });
+  // A held aim's way (Glance.aimed) is the page's first way, never folded: the gold-follower's corn-store had been four
+  // presses deep, Something else… › Something else… › Other ways from here… › More of… (OR-7989). And a walk of the
+  // town's an aim names stays among the ways though it is no step of this place's.
+  it('puts a way an aim names first among its ways, a walk of the town\'s among them', async () => {
+    const t = await Tiny.start(town, { horizon: ['probing'] });
+    await t.play('To the lane'); await t.play('To the back yard'); await t.play('To the lane'); await t.play('To the square');
+    const four = new Set(page(t, 0).rows.slice(0, 4).map(r => r.id));
+    const held = t.screen.exits.map(e => e.id).filter(id => !four.has(id)).at(-1)!;
+    const f = framed(t), aimed = [held, 'travel:t__yard'];
+    const leaf = { ...f.leaf, glance: { ...f.leaf.glance!, aimed } } as Frame['leaf'];
+    const after = MenuTree.question({ ...f, leaf }, { kind: 'place', page: 1 }).place!;
+    expect(after.rows.slice(0, 2).map(r => r.id).sort()).toEqual([held, 'travel:t__yard'].sort());
+  });
+});

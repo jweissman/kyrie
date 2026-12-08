@@ -203,6 +203,10 @@ ol.led > li { list-style: none; min-width: 0; }
    the menu's foot, in one fixed place on every page of the question: Back at its left, see more at its right, as a
    pager's, plain words on no ground of a row's (their words dim, never a hue; a control's one indicator its fold's, as
    any row's). */
+/* A heading of a kind on the page after the four (PlaceAsked.groups, OR-7989): plain small words, dim, never a hue. */
+ol.led > li.asked-heading { margin: 10px 0 0; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim); }
+ol.led > li.asked-heading:first-child { margin-top: 0; }
 ol.led > li.question-controls { display: flex; justify-content: space-between; gap: var(--row-gap); margin-top: 2px; }
 ol.led > li.question-controls > * { flex: 0 1 auto; min-width: 0; }
 ol.led > li.question-controls > [data-choice="place:more"] { margin-left: auto; }

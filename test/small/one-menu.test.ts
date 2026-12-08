@@ -7,10 +7,10 @@ import { MenuCensus } from '../support/menu-census';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): the yard of test/small/offer-page,
 // its well, pail, bench, hatch, dog, carter, gate and door. The page at rest draws one menu, from one source (the
-// place's question): the engine's four, then Something else…, which turns to the next four of the scene's rows, the
-// company's own page among them, and Back; every row of the scene stands on one of its pages, so nothing is out of
-// reach, and nothing is drawn beside the menu. Something else… and Back are the question's controls, never among its
-// acts nor counted in the four (the owner's play, 4 December: five rows on the first page;
+// place's question): the engine's four, then Something else…, which turns to one flat page of the rest of the scene's
+// rows by kind (OR-7989), the company's own page among them, and Back; every row of the scene stands on one of the two,
+// so nothing is out of reach, and nothing is drawn beside the menu. Something else… and Back are the question's
+// controls, never among its acts nor counted in the four (the owner's play, 4 December: five rows on the first page;
 // doc/design/four-controls.md). test/one-menu-census holds the same over the census walks.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
@@ -30,7 +30,7 @@ const yard = `
   Company party "You" of 1 at yard.`;
 
 describe('the place at rest', () => {
-  it('is one menu: the engine\'s four, then the rest a page at a time, every row of the scene on a page', async () => {
+  it('is one menu: the engine\'s four, then the rest on one flat page, every row of the scene on one of them', async () => {
     const t = await Tiny.start(yard);
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
@@ -38,24 +38,20 @@ describe('the place at rest', () => {
     expect(asked.promoted).toBe(4);
     expect(asked.rows).toHaveLength(4);
     expect(asked.controls.map(r => [r.id, r.label, r.command])).toEqual([['place:more', 'Something else…', 'focus:page:1']]);
-    // What is worth doing leads the pages after the four, and the rest folds by kind (OR-1495): Something else…
-    // turns through fewer pages than there are.
-    expect(asked.page.top).toBeLessThanOrEqual(asked.page.of);
+    // The rest is one flat page after the four (OR-7989: never a page under a page, nor a kind's own pages).
+    expect([asked.page.of, asked.page.top]).toEqual([2, 2]);
     const drawn = MenuCensus.count(MenuCensus.html(first));
     expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4, question: 1 }]);
-    // Turned page by page: each a menu of its own rows, four at most, and its controls, Back on each and Something
-    // else… on each but the last of its run.
-    const seen = new Set<string>();
-    for (let n = 1; n < asked.page.of; n++) {
-      const p = page(n), q = p.question!.place!, rows = q.rows, c = MenuCensus.count(MenuCensus.html(p));
-      expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, rows.length + q.controls.length]);
-      expect(rows.length).toBeLessThanOrEqual(4);
-      expect(q.controls.map(r => r.id)).toContain('place:back');
-      expect(q.controls.every(r => /^focus:page:\d+$/.test(r.command ?? ''))).toBe(true);
-      rows.forEach(r => seen.add(r.id));
-    }
-    // The last of the first run has no Something else…: Back turns it back (no page comes round to the first).
-    expect(page(asked.page.top! - 1).question!.place!.controls.map(r => r.label)).toEqual(['Back']);
+    // Turned to: one menu of all the rest, each kind under its heading, and Back its only control.
+    const p = page(1), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
+    expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
+    expect(q.controls.map(r => [r.id, r.label, r.command])).toEqual([['place:back', 'Back', 'focus:page:0']]);
+    expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
+    // (Both the yard's ways are among the four.)
+    expect(q.groups?.map(g => g.label)).toEqual(['People here', 'Things here', 'Yourself']);
+    // No page past it: a page asked further on is the same page.
+    expect(page(3).question!.place!.rows.map(r => r.id)).toEqual(q.rows.map(r => r.id));
+    const seen = new Set(q.rows.map(r => r.id));
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
@@ -71,10 +67,10 @@ describe('the place at rest', () => {
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const owed = { with: 'wat', by: 'Wat', turns: ['And the rest.'], said: 'Wat says.' };
     const plain = MenuTree.question(framed, { kind: 'place', page: 0 }).place!;
-    const pages = [0, 1, 2].map(n => MenuTree.question(framed, { kind: 'place', page: n, owed }).place!.rows);
+    const pages = [0, 1].map(n => MenuTree.question(framed, { kind: 'place', page: n, owed }).place!.rows);
     const acts = (rows: { command?: string }[]) => rows.filter(r => !/^focus:page:/.test(r.command ?? ''));
     expect(acts(pages[0]!).map(r => r.command)).toEqual([...plain.rows.slice(0, 3).map(r => r.command), 'focus:on']);
-    expect(pages.every(rows => acts(rows).length <= 4)).toBe(true);
+    expect(acts(pages[0]!).length).toBeLessThanOrEqual(4);
     expect(pages[1]![0]!.command).toBe(plain.rows[3]!.command);
     const ids = pages.flat().map(r => r.id).filter(id => id !== PlaceQuestion.more);
     expect(new Set(ids).size).toBe(ids.length);

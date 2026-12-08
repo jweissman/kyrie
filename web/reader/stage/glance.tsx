@@ -208,12 +208,16 @@ export class GlanceStage {
   // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
   // four, by the act the glance leads with.
   static depth(app: ReaderApp, id: string): Depth | undefined { return app.state.frame?.question?.place?.depths?.[id]; }
-  // A page of the place's question past its four: its rows, and its controls (Something else…, Back).
+  // The page of the place's question past its four (OR-7989: one flat page, never a page under a page): its rows, each
+  // kind under the plain heading the engine gives it (PlaceAsked.groups: the ways from here, who is here, what is at
+  // hand, yourself), and its controls (Back).
   static Paged({ app, draw, rows, controls }: { app: ReaderApp; draw: Draw; rows: Choice[]; controls: Choice[] }) {
-    const open = SecondLook.use(app);
+    const open = SecondLook.use(app), groups = app.state.frame?.question?.place?.groups ?? [];
     return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now"
       {...SecondLook.considering(app)}>
-      {rows.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />)}
+      {rows.map((r, i) => [...groups.filter(g => g.at === i).map(g =>
+        <li key={`heading:${g.label}`} className="asked-heading" data-question="heading" aria-hidden="true">{g.label}</li>),
+      <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />])}
       <GlanceStage.Controls app={app} draw={draw} controls={controls} />
       <SecondLook.Line app={app} /></ol>;
   }

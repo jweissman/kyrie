@@ -7,7 +7,22 @@ Feature: Acts offered in a scene
   Scenario: The place at rest is one menu, the engine's four first
     Spec: test/small/one-menu.test.ts
     In: the place at rest
-    Test: is one menu: the engine's four, then the rest a page at a time, every row of the scene on a page
+    Test: is one menu: the engine's four, then the rest on one flat page, every row of the scene on one of them
+
+  Scenario: The rest past the four is one flat page by kind, a place's ways its own (OR-7989)
+    Spec: test/small/place-one-page-after.test.ts
+    In: the rest past the four
+    Test: is one flat page, by kind, the ways first: no page under a page, no other place of the town
+
+  Scenario: The ways past the four lead with those not yet taken (OR-7989)
+    Spec: test/small/place-one-page-after.test.ts
+    In: the rest past the four
+    Test: leads its ways with those not yet taken, a way been along after them
+
+  Scenario: A way an aim names is the first way past the four, a walk of the town's kept for it (OR-7989)
+    Spec: test/small/place-one-page-after.test.ts
+    In: the rest past the four
+    Test: puts a way an aim names first among its ways, a walk of the town's among them
 
   Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
     Spec: test/small/one-menu.test.ts

@@ -13,30 +13,37 @@ import type { Owed } from '../presentation/speech-turns';
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
 // done where the company stands, worked out once here for every client, in one menu from one source. Its first page is
 // the engine's four (the glance's offer: Offers.scene, the places among them, never beside them); every other row of
-// the scene, one flat level (each way, each thing at hand by its look, each person by a talk, each wait), is on the
-// pages after it, four at a time, turned by Something else… (focus:page:<n>, a step of the session's focus that takes
-// no time), so that nothing the lenses gave is out of reach and nothing stands in a second menu or a block of its own.
-// The company's own page (the character, save and Options: the backstage) is the first of them, its own row. rows: this
-// page's acts, in the order drawn; promoted: how many of them lead are the four (the first page's); controls: the
+// the scene, one flat level (each way from here, each thing at hand by its look, each person by a talk, each wait), is
+// on the one page after it, grouped by kind under plain headings, turned to by Something else… (focus:page:1, a step of
+// the session's focus that takes no time; OR-7989: never a page under a page), so that nothing the lenses gave is out
+// of reach and nothing stands in a second menu or a block of its own.
+// The company's own page (the character, save and Options: the backstage) is among them, the first of its kind. rows:
+// this page's acts, in the order drawn; promoted: how many of them lead are the four (the first page's); controls: the
 // question's own, never among the acts and never counted in the four (the owner's play, 4 December: five rows on the
-// first page, "Something else…" among them; doc/design/four-controls.md): see more (Something else…, More of…) where
-// there is a page after this one, and Back where there is one before it, each drawn by every client in one fixed place;
-// marks: each row's leaves and each control's (the four's as the glance leads them, every other as the scene's drawer
-// marks it, see more the fold of what is ahead, Back of what is behind); depths: each row's intent, title and why, by
-// its id and each of the four by its act's choice too (RowDepths, OR-2223), set as the question is asked
-// (MenuTree.question). others: what the question's other pages hold that does something by a command, in their order
-// (PlaceQuestion.others), which every client lists beside the page shown (the terminal's rest, the runner's).
+// first page, "Something else…" among them; doc/design/four-controls.md): see more (Something else…) where there is a
+// page after this one, and Back where there is one before it, each drawn by every client in one fixed place; marks:
+// each row's leaves and each control's (the four's as the glance leads them, every other as the scene's drawer marks
+// it, see more the fold of what is ahead, Back of what is behind); depths: each row's intent, title and why, by its id
+// and each of the four by its act's choice too (RowDepths, OR-2223), set as the question is asked (MenuTree.question).
+// others: what the question's other pages hold that does something by a command, in their order (PlaceQuestion.others),
+// which every client lists beside the page shown (the terminal's rest, the runner's).
 export interface PlaceAsked {
   rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number }; marks: Record<string, Leaf[]>;
   controls: Choice[]; depths?: Record<string, Depth>; others?: Elsewhere[];
+  // On the page after the four, the headings of its kinds (the ways from here, who is here, what is at hand, yourself).
+  groups?: Group[];
 }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
 export interface Elsewhere { id: string; label: string; command: string }
 // A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
 // words.
 interface Page { rows: Choice[]; next?: number; back?: number; label: string }
-// A kind of row folded into pages of its own (OR-1495), named for what it holds.
-interface Kind { id: string; label: string; tone: Choice['tone']; rows: Choice[] }
+// A kind of row on the page after the four, under its heading.
+interface Kind { id: string; label: string }
+// What a row's standing on the page after the four is read from (PlaceQuestion.standing).
+interface Worth { marked: Record<string, Leaf[]>; aimed: Set<string>; unseen: Set<string>; ranked: Map<string, number> }
+// A heading on the page after the four: its words, and the row it stands before.
+export interface Group { label: string; at: number }
 export class PlaceQuestion {
   static readonly more = 'place:more';
   static readonly back = 'place:back';
@@ -70,8 +77,9 @@ export class PlaceQuestion {
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
     const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)];
-    const rest = [...bumped, ...own
-      .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)) && !this.idle(frame, menu, c, led))];
+    const far = this.far(frame);
+    const rest = [...bumped, ...own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
+      && !far.has(c.command ?? c.id) && !this.idle(frame, menu, c, led))];
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room - reserved) {
       const rows = [...four, ...rest];
@@ -79,6 +87,15 @@ export class PlaceQuestion {
         controls: [] };
     }
     return this.turned(frame, menu, { four, rest, bumped }, page);
+  }
+  // The walks to the town's places further than a step (MenuModel.around), which are not this place's ways: the whole
+  // town had stood in every place's ways, the shrine and the taproom one press from the hilltop (OR-7989; the phone's
+  // cold round, C9). Kept: a way down the company made sure (a descent), and one an aim names (Glance.aimed), the
+  // corn-store of the rats job held; the four may still lead with any (the engine's offer).
+  private static far(frame: Pick<Frame, 'screen' | 'leaf'>): Set<string> {
+    const aimed = new Set(frame.leaf.glance?.aimed ?? []);
+    return new Set((frame.screen.around ?? []).filter(d => !d.descent).map(d => `travel:${d.id}`)
+      .filter(id => !aimed.has(id)));
   }
   // A row that would do nothing (OR-6160): no command, and no page of its own (a way whose acts an engagement held
   // back); or the look at what the company is engaged in, every move of which is among the four (the cards on the
@@ -91,39 +108,28 @@ export class PlaceQuestion {
     const kids = Attending.all(menu.scene.subjects.flatMap(s => s.choices)).find(k => k.id === c.id)?.children ?? [];
     return !Attending.all(kids).some(k => k.command && !led.has(k.id) && !led.has(k.command));
   }
-  // The rest chosen by reason (OR-1495: fourteen pages in Iscoed's square had been too many to page through): what is
-  // worth doing here leads, each row whose mark bears an opportunity and each way to somewhere not yet seen; the rest
-  // folds by what it is, each kind of two rows or more one row that turns to its own pages, named for what it holds
-  // (the other ways from here, the others here, the things at hand, yourself). Something else… turns the first pages
-  // on, Back turns them back; a kind's own pages turn among themselves (More of…), and Back from the first of them
-  // comes to the page its row stands on.
-  private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, at: { four: Choice[]; rest: Choice[]; bumped: Choice[] },
-    page: number): PlaceAsked {
-    const { top, folded, starts } = this.folded(frame, menu, at.rest, at.bumped);
-    const pages: Page[] = [{ rows: at.four, ...top.length ? { next: 1 } : {}, label: 'Something else…' },
-      ...top.map((p, i) => ({ rows: p, ...i + 1 < top.length ? { next: i + 2 } : {}, back: i, label: 'Something else…' })),
-      ...folded.flatMap(k => this.chunk(k.rows).map((rows, i, all) => ({ rows,
-        ...i + 1 < all.length ? { next: starts[k.id]! + i + 1 } : {}, back: i ? starts[k.id]! + i - 1 : this.on(top, k),
-        label: `More of ${k.label.toLowerCase()}…` })))];
-    const n = ((page % pages.length) + pages.length) % pages.length, shown = pages[n]!;
-    const marks = { ...this.marks(menu, shown.rows),
-      ...Object.fromEntries(folded.map(k => [`place:kind:${k.id}`, Object.values(this.marks(menu, k.rows)).flat()])) };
-    // See more the fold of what the first pages hold ahead of this one, Back of what they hold behind it; a kind's own
-    // pages, of nothing.
-    const ahead = this.held(menu, marks, pages.slice(n + 1, n > top.length ? n + 1 : top.length + 1));
-    const behind = this.held(menu, marks, n > top.length ? [] : pages.slice(0, n));
+  // The rest at one flat level (OR-7989: the phone's cold round spent a third of its presses paging four-row menus,
+  // the hill's way the fifth page under Something else… › Something else… › Other ways from here…): Something else…
+  // turns to one page that holds all of it, scrolled, never a page under a page. Grouped by kind under plain headings
+  // (the ways from here first, then who is here, what is at hand, yourself), and within each what is worth doing
+  // first: a way an aim names, then each row whose mark bears an opportunity, then a way to somewhere not yet been,
+  // each in the order the glance's offer ranks its rest, then the rest as the scene has them. Back turns to the four.
+  private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode,
+    at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }, page: number): PlaceAsked {
+    const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
+    const pages: Page[] = [{ rows: at.four, next: 1, label: 'Something else…' }, { rows, back: 0, label: '' }];
+    const n = page > 0 ? 1 : 0, shown = pages[n]!;
+    const marks = this.marks(menu, shown.rows);
     const more: Choice[] = shown.next === undefined ? [] : [{ id: this.more, label: shown.label, tone: 'way',
       command: `focus:page:${shown.next}` }];
     const back: Choice[] = shown.back === undefined ? [] : [{ id: this.back, label: 'Back', tone: 'way',
       command: `focus:page:${shown.back}` }];
-    return { rows: shown.rows, promoted: n ? 0 : at.four.length, page: { at: n, of: pages.length, top: 1 + top.length },
-      controls: [...more, ...back],
-      marks: { ...marks, ...more.length ? { [this.more]: ahead } : {},
-        ...back.length ? { [this.back]: behind } : {} }, others: this.elsewhere(pages, n) };
-  }
-  // The page a kind's row stands on.
-  private static on(top: Choice[][], k: Kind): number {
-    return 1 + top.findIndex(p => p.some(c => c.id === `place:kind:${k.id}`));
+    // See more the fold of what the page after the four holds, Back of the four's.
+    return { rows: shown.rows, promoted: n ? 0 : at.four.length, page: { at: n, of: 2, top: 2 },
+      controls: [...more, ...back], ...n ? { groups } : {},
+      marks: { ...marks, ...more.length ? { [this.more]: this.held(menu, marks, [pages[1]!]) } : {},
+        ...back.length ? { [this.back]: this.held(menu, marks, [pages[0]!]) } : {} },
+      others: this.elsewhere(pages, n) };
   }
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
@@ -140,41 +146,42 @@ export class PlaceQuestion {
   }
   // What a client lists beside the page shown (PlaceAsked.others), none where the question is one page.
   static others(place: PlaceAsked): Elsewhere[] { return place.others ?? []; }
-  // The rest by reason, then by kind: the first pages' rows (each kind of two or more its one row), the kinds folded,
-  // and the page each kind's own pages begin at.
-  // bumped: one of the four put off to the next page (a speaker's rest asked for among them), at its head.
-  private static folded(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, all: Choice[], bumped: Choice[] = []):
-    { top: Choice[][]; folded: Kind[]; starts: Record<string, number> } {
-    const rest = all.filter(c => !bumped.includes(c)), marked = this.marks(menu, rest);
-    const unseen = new Set(frame.screen.exits.filter(e => !e.visited && !e.crosses).map(e => e.id));
-    // What is worth doing, one page of it at most, in the order the glance's offer ranks its rest (by reason).
-    const ranked = new Map((frame.leaf.glance?.offer?.rest ?? []).flatMap((o, i) => [[o.choice, i], [o.command ?? '', i]]));
-    const worth = rest.filter(c => (marked[c.id] ?? []).some(l => l.witnesses.some(w => w.aspects.length > 0))
-      || unseen.has(c.id)).sort((a, b) => this.at(ranked, a) - this.at(ranked, b)).slice(0, this.room);
-    const kinds = this.kinds.map(k => ({ ...k, rows: rest.filter(c => !worth.includes(c) && this.kind(c) === k.id) }))
-      .filter(k => k.rows.length);
-    const folded = kinds.filter(k => k.rows.length > 1);
-    const loose = kinds.filter(k => k.rows.length < 2).flatMap(k => k.rows);
-    const top = this.chunk([...bumped, ...worth, ...loose, ...folded.map(k => this.opener(k, 0))]);
-    const starts: Record<string, number> = {};
-    let n = 1 + top.length;
-    for (const k of folded) { starts[k.id] = n; n += this.chunk(k.rows).length; }
-    return { top: top.map(p => p.map(c => { const k = folded.find(x => c.id === `place:kind:${x.id}`);
-      return k ? this.opener(k, starts[k.id]!) : c; })), folded, starts };
+  // The page after the four: bumped (one of the four put off by a speaker's rest asked for) at its head, then each kind
+  // in its order under its heading, what is worth doing first within it (see turned).
+  private static flat(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, all: Choice[], bumped: Choice[] = []):
+    { rows: Choice[]; groups: Group[] } {
+    const rest = all.filter(c => !bumped.includes(c)), worth = this.worth(frame, menu, rest);
+    const rows = [...bumped], groups: Group[] = [];
+    for (const k of this.kinds) {
+      const of = rest.map((c, i) => ({ c, i, w: this.standing(worth, c) })).filter(x => this.kind(x.c) === k.id)
+        .sort((a, b) => a.w[0] - b.w[0] || a.w[1] - b.w[1] || a.i - b.i).map(x => x.c);
+      if (!of.length) { continue; }
+      groups.push({ label: k.label, at: rows.length });
+      rows.push(...of);
+    }
+    return { rows, groups };
+  }
+  // Each row's standing on the page after the four, first first: its tier (a way an aim names, a row whose mark bears
+  // an opportunity, a way to somewhere not yet been, the rest), and within a tier above the rest the order the
+  // glance's offer ranks it in.
+  private static worth(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, rest: Choice[]): Worth {
+    const g = frame.leaf.glance;
+    return { marked: this.marks(menu, rest), aimed: new Set(g?.aimed ?? []),
+      unseen: new Set(frame.screen.exits.filter(e => !e.visited && !e.crosses).map(e => e.id)),
+      ranked: new Map((g?.offer?.rest ?? []).flatMap((o, i) => [[o.choice, i], [o.command ?? '', i]])) };
+  }
+  private static standing(w: Worth, c: Choice): [number, number] {
+    // A way's own acts (a padlock on the corn-store's door) by the way the aim names (exit:<place>/0:…).
+    const tier = w.aimed.has(c.id.split('/')[0]!) || (!!c.command && w.aimed.has(c.command)) ? 0
+      : (w.marked[c.id] ?? []).some(l => l.witnesses.some(x => x.aspects.length > 0)) ? 1 : w.unseen.has(c.id) ? 2 : 3;
+    return [tier, tier < 3 ? this.at(w.ranked, c) : Number.MAX_SAFE_INTEGER];
   }
   private static at(ranked: Map<string, number>, c: Choice): number {
     return ranked.get(c.id) ?? ranked.get(c.command ?? '') ?? Number.MAX_SAFE_INTEGER;
   }
-  private static opener(k: Kind, page: number): Choice {
-    return { id: `place:kind:${k.id}`, label: `${k.label}…`, tone: k.tone, command: `focus:page:${page}` };
-  }
-  private static chunk<T>(xs: T[]): T[][] {
-    return Array.from({ length: Math.ceil(xs.length / this.room) },
-      (_, i) => xs.slice(i * this.room, (i + 1) * this.room));
-  }
-  static readonly kinds: Omit<Kind, 'rows'>[] = [
-    { id: 'ways', label: 'Other ways from here', tone: 'way' }, { id: 'people', label: 'Others here', tone: 'person' },
-    { id: 'things', label: 'Things at hand', tone: 'thing' }, { id: 'yours', label: 'Yourself', tone: 'company' }];
+  static readonly kinds: Kind[] = [
+    { id: 'ways', label: 'Ways from here' }, { id: 'people', label: 'People here' },
+    { id: 'things', label: 'Things here' }, { id: 'yours', label: 'Yourself' }];
   private static kind(c: Choice): string {
     return ['ways', 'people', 'things', 'yours'][this.rank(c)]!;
   }
