@@ -58,6 +58,11 @@ Feature: Belongings with a history
     In: Character › The black cards
     Test: the Bonfire: a fever, it will not be hidden, and it burns in the dark
 
+  Scenario: the Bonfire's light kept from the first frame of a life made through creation
+    Spec: test/features/character/standing-commoner.pin.test.ts
+    In: Character › The commoner lives in the engine
+    Test: keeps the Bonfire's light from the first frame of a life made through creation, and never wants for it
+
   Scenario: the Sun: never benighted, and never unseen
     Spec: test/features/character/the-major-arcana.pin.test.ts
     In: Character › The Major Arcana
