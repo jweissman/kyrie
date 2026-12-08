@@ -1,3 +1,4 @@
+import { CombatPresenter } from './combat-presenter';
 import type { BattleState, CombatEvent } from '../model';
 
 // What a line of the telling is, said by the engine that wrote it, so that no client reads it back from its words
@@ -23,6 +24,8 @@ export type SightPart = { part: 'sight'; bearing: string; distance: string; plac
 // that says so (ActionFeedback.downed): what says a fall twice is known by these, never by the words (OR-5203).
 export interface Typed {
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; down?: string[];
+  // got: one thing got, who and the thing in its line's words (CombatPresenter.got): said already, not said again.
+  got?: { who: string; what: string };
 }
 export class LineMoments {
   static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
@@ -59,6 +62,11 @@ export class LineMoments {
     const roll = this.thrown(e, state);
     if (e.type === 'death') {
       return { fell: [...state.combatants, ...state.departed ?? []].find(f => f.id === e.actor)?.name ?? e.actor };
+    }
+    if (e.type === 'gain') {
+      const target = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
+      const got = CombatPresenter.got(e, target);
+      if (got) { return { got, ...this.gained(e, state) }; }
     }
     return roll ? { roll } : this.concluded(e) ? { concluded: true } : this.gained(e, state);
   }
