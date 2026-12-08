@@ -92,7 +92,7 @@ export class PlaceQuestion {
   // town had stood in every place's ways, the shrine and the taproom one press from the hilltop (OR-7989; the phone's
   // cold round, C9). Kept: a way down the company made sure (a descent), and one an aim names (Glance.aimed), the
   // corn-store of the rats job held; the four may still lead with any (the engine's offer).
-  private static far(frame: Pick<Frame, 'screen' | 'leaf'>): Set<string> {
+  static far(frame: Pick<Frame, 'screen' | 'leaf'>): Set<string> {
     const aimed = new Set(frame.leaf.glance?.aimed ?? []);
     return new Set((frame.screen.around ?? []).filter(d => !d.descent).map(d => `travel:${d.id}`)
       .filter(id => !aimed.has(id)));
