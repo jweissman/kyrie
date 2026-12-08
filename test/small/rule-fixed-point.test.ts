@@ -5,7 +5,8 @@ import { Tiny } from '../support/tiny';
 // (OR-7793): a rule that reads what a rule declared after it wrote in the same watch fires in that watch. Each fires
 // at most once a pass, so rules that write each other's grounds still end. Every other module keeps the order: a rule
 // is asked once a pass, and one reading what a later rule wrote waits for the next watch. A rule comparing two
-// measures fires where the one passes the other, in either.
+// measures fires where the one passes the other, in either. A game begins with its rules fired once, as a watch
+// fires them, before anyone acts (OR-7975): the start is their first pass.
 const rung = `Place yard "the yard" is room. Company party "You" of 1 at yard.
       Relation rung(group). Relation answered(group).
       Action wait(actor: group) "Wait a while" { Time 1. }
@@ -15,7 +16,6 @@ const rung = `Place yard "the yard" is room. Company party "You" of 1 at yard.
 describe('a watch\'s rules, to a fixed point', () => {
   it('keeps a module\'s order by default: a rule on what a later rule asserted waits a watch', async () => {
     const t = await Tiny.start(rung, { horizon: [] });
-    await t.play('Wait a while');
     expect(t.journey.holds('rung', 'party')).toBe(true);
     const later = t.journey.holds('answered', 'party');
     await t.play('Wait a while');
@@ -23,8 +23,20 @@ describe('a watch\'s rules, to a fixed point', () => {
   });
   it('fires a rule on a fact a rule declared after it asserted in the same watch, where its rules settle', async () => {
     const t = await Tiny.start(`Rules settle. ${rung}`, { horizon: [] });
+    expect([t.journey.holds('rung', 'party'), t.journey.holds('answered', 'party')]).toEqual([true, true]);
     await t.play('Wait a while');
     expect([t.journey.holds('rung', 'party'), t.journey.holds('answered', 'party')]).toEqual([true, true]);
+  });
+  // Fired once as the game begins, before anyone acts, as the reference begins a module (OR-7975).
+  it('fires a module\'s rules as it begins, before anyone acts', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+      Relation rung(group). Measure peals(group).
+      Action wait(actor: group) "Wait a while" { Time 1. }
+      Rule ring when not rung(party) { Assert rung(party). Increase peals(party) by 1. }
+      Goal false.`, { horizon: [] });
+    expect([t.journey.holds('rung', 'party'), t.journey.measure('peals', 'party')]).toEqual([true, 1]);
+    await t.play('Wait a while');
+    expect(t.journey.measure('peals', 'party')).toBe(1);
   });
   it('fires a rule comparing two measures', async () => {
     const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
@@ -33,6 +45,7 @@ describe('a watch\'s rules, to a fixed point', () => {
       Action wait(actor: group) "Wait a while" { Time 1. }
       Rule square when paid(party) > owed(party) and not squared(party) { Assert squared(party). }
       Goal false.`, { horizon: [] });
+    expect(t.journey.holds('squared', 'party')).toBe(true);
     await t.play('Wait a while');
     expect(t.journey.holds('squared', 'party')).toBe(true);
   });

@@ -140,8 +140,9 @@ export class CampaignTick {
   // before the rule that lets the company through is open as soon as it has (Low Water's 1, the Assayers' gate; What
   // Tessary Owes' W10, the black wall that shut a watch late). began is the world as the watch began, before anyone
   // acted in it: what the company perceived then it heard said in the watch (see heard).
-  static rules(host: TickHost, happenings: Happening[], began: World = host.world) {
-    const rules = host.module.rules ?? [];
+  // rules: those asked, the module's by default (a game begun asks those that say nothing: CampaignAssembly.begin).
+  static rules(host: TickHost, happenings: Happening[], began: World = host.world,
+    rules: readonly WorldRule[] = host.module.rules ?? []) {
     this.pass(host, rules, false, { happenings, began });
     this.pass(host, rules, true, { happenings, began });
     CampaignTick.ruled?.(host.world);

@@ -56,7 +56,10 @@ own words. A rule written `once` keeps its own latch (`outside_once()` in door.k
 Each firing is told with why: each test of its `when` as it held, bound (`at(party, yard) and not outside_once()`).
 
 Kyrie's runtime reads its rules a pass a watch, as time passes, where the reference reads them to rest. For a rule
-that latches what it does, which is how the corpus is written, the two agree.
+that latches what it does, which is how the corpus is written, the two agree. As a game begins it fires them once,
+before anyone acts, as a watch fires them, so that what they make true holds from the start; but only those that say
+nothing. One that says something waits for the first watch, where the company hears it and the runtime answers it (a
+warning, a foe falling on the company), until an opening can tell it (OR-8030).
 
 ## A query and the goal
 
