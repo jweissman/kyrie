@@ -764,7 +764,7 @@
     "test/small/sky.test.ts": 611,
     "test/small/state-changes.test.ts": 1515,
     "test/small/stated-time.test.ts": 1368,
-    "test/small/stock-opening-told.test.ts": 480,
+    "test/small/stock-opening-told.test.ts": 670,
     "test/small/stress.test.ts": 79,
     "test/small/talk-learned.test.ts": 740,
     "test/small/talk-weight.test.ts": 636,

@@ -455,8 +455,9 @@ export class EngineHost {
     const prologue = opening && this.apart ? Prologue.of(campaign, screen, chapter) : undefined;
     // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on the
     // copy its travel question is asked on (TravelQuestion.on).
+    // Or what the wait told over the dark, a stock opening's own first lines: the first place goes on after them.
     const leaf = this.session!.spend('narrate', () => TravelQuestion.on(Narrator.leaf(campaign, screen, this.told,
-      prologue?.opening), screen, campaign));
+      prologue?.opening ?? Prologue.dark(screen, opening && this.apart ? this.made.told() : [])), screen, campaign));
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
     if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = { ...leaf.exchange, held: true }; }
