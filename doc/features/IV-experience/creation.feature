@@ -560,3 +560,15 @@ Feature: Character creation
     Spec: test/features/interface/sky-drift.pin.test.ts
     In: Interface › The sky floats
     Test: lays each depth of the sky as a strip drawn once, drawn again only past its margin
+
+  @OR-8124 @P2 @requirement
+  Scenario: The character's past told in play, asked by the people met
+    Wanted: Very little of the character is defined in play; creation asks it all up front. The owner, 9 December: "the
+      idea was we can skip a lot of character setup if there are situations where companions ask you questions about
+      your past". Decided (the lead): what creation asks about the past (origin, reason for coming, standing, a bond) is
+      asked by people in play at moments where it matters, and the answer is written to the world as the character's
+      own fact; creation keeps only what the first fight needs (calling, ancestry, name). The oubliette is the first
+      case: Wenna in the pit asks why you are there, and the answer is the reason ({reason}). Acceptance: a reference life
+      made with no reason asked at creation is asked it by Wenna, and later play reads the answer | the owner,
+      9 December (asks/2026-12-09-loose-not-a-game.md)
+    Status: open (9 Dec)

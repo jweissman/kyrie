@@ -34,8 +34,10 @@ whether the result reads as a script. Three things followed.
    `?p`) never appear in a page.
 4. **A choice is written where it is offered.** Its label, its check, what success and failure say and do, and its
    cost, under the scene that offers it.
-5. **Kyr is an escape hatch, fenced and counted.** A ```` ```kyr ```` block may hold what the dialect cannot yet say. The
-   lint counts its lines, and a ratchet holds that count falling.
+5. **No Kyr in a script.** A ```` ```kyr ```` fence is a lint error (the owner, 9 December: "forbid Kyr fences unless
+   they're absolutely required"). The only exception is an allowlist entry naming the file, its lines and the dialect gap
+   it stands in for; the allowlist's count is a ratchet that only falls. A builder who meets a gap stops and grows the
+   dialect rather than fencing.
 6. **The script is the source.** What the author writes is what is kept. No `.kyr` beside it holds the play.
 
 ## The target: the oubliette, as its author should write it
