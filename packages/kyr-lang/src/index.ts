@@ -88,6 +88,7 @@ export * from './scene-types';
 export * from './scene-voice';
 export * from './scene-map';
 export * from './scene-prose';
+export * from './scene-options';
 export * from './persona-script';
 export * from './persona-binding';
 export * from './party-names';

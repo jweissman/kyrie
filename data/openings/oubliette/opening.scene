@@ -1,8 +1,72 @@
 ---
-cast: captain (Captain Morrow)
+cast: captain (Captain Morrow), wenna (Wenna Hale)
 id: oubliette
 title: The mill at the ford
 description: A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sell-sword, rode all night after forty years of toll-silver, took the mill at midnight and threw you down there with the miller's daughter. At noon he hangs the miller from his own wheel.
+---
+SCENE the-pit at pit
+* Feel through the straw [id feel_straw; once; 5 minutes; about: Old straw, a foot deep. Toll-dodgers slept on it.]
+    *Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.*
+    (ropeFound) -> back
+---
+SCENE pit-dark at pit
+* Turn your back to the draught [id shelter_match; when unlit(pit) and matches(actor) >= 1 and not sheltered(actor); 1 minute; press hold; about: The cold falls straight down from the grate. A body can stand in its way.]
+    *You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now.*
+    (sheltered) (Set toBeat(dc_draught) to 16.) -> again
+* Strike a match [id strike_light; when unlit(pit) and matches(actor) == 3; woodcraft against draught 25; 1 minute; about: A sulphur match, dry in its oilcloth. The draught from the grate wants it out.]
+    (Decrease matches(actor) by 1.)
+    success: *The straw takes. Across the fire, a young woman holds a rusty nail at your eye.* (Retract unlit(pit).) -> pit-lit
+    failure: *The match flares blue, and the draught snuffs it.* -> again
+* Strike the second match [id strike_second; when unlit(pit) and matches(actor) == 2; woodcraft against draught; 1 minute; about: Two left. The draught still falls from the grate.]
+    (Decrease matches(actor) by 1.)
+    success: *The straw takes. Across the fire, a young woman holds a rusty nail at your eye.* (Retract unlit(pit).) -> pit-lit
+    failure: *The match flares blue, and the draught snuffs it.* -> again
+* Strike the last match [id strike_last; when unlit(pit) and matches(actor) == 1; woodcraft against draught; 1 minute; press long; about: The last one. After it, the dark.]
+    (Decrease matches(actor) by 1.)
+    success: *The straw takes. Across the fire, a young woman holds a rusty nail at your eye.* (Retract unlit(pit).) -> pit-lit
+    failure: *The match flares blue, and the draught snuffs it.* -> again
+* when unlit(pit) and matches(party) == 0: [id wenna_whispers]
+    WENNA. Stop. You'll wake the whole barn.
+    *Steel rings on flint. A flame in the straw, and a young woman behind it, a rusty nail at your eye.*
+    WENNA. I wanted to see your face. (Retract unlit(pit).) -> pit-lit
+---
+SCENE pit-lit at pit
+* when not benighted(party) and not lightSeen(party): [id morrow_speaks; teaches threat]
+    MORROW. Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (lightSeen)
+* Show Wenna the knuckles you broke Kell's nose with [id own_default; when winnable(actor) and knows(actor, why_default); 1 minute]
+    WENNA. Kell's nose? That was you?
+    *She lowers the nail an inch.*
+    WENNA. Then you're a fool, not a spy. Get me up there.
+    (Wenna joins you) -> back
+* Make the brothers' sign for Wenna [id own_order; when winnable(actor) and knows(actor, why_order); 1 minute]
+    WENNA. The brothers'? Not the lord's?
+    *The nail comes down.*
+    WENNA. Then Morrow's a fool as well. Get me up there.
+    (Wenna joins you) -> back
+* Draw the dead man's map in the straw for Wenna [id own_map; when winnable(actor) and knows(actor, why_map); 1 minute]
+    WENNA. The works up in the woods? Not our wheel-pit?
+    *The nail comes down.*
+    WENNA. Then you're no use to Morrow either. Get me up there.
+    (Wenna joins you) -> back
+* Say your sister's name to Wenna [id own_lost; when winnable(actor) and knows(actor, why_lost); 1 minute]
+    WENNA. At Father's table. I saw you there.
+    *The nail comes down.*
+    WENNA. Get me up there, and he'll tell you the rest.
+    (Wenna joins you) -> back
+* Throw the straw rope at Wenna's feet [id rope_to_wenna; when at(wenna, pit) and ropeFound(actor) and not willing(wenna, actor) and not travelsWith(wenna, actor) and not companyFull(actor); 1 minute]
+    *Wenna looks at the rope, then at you.*
+    WENNA. A spy would have climbed.
+    *She picks up the end.*
+    (Wenna joins you) -> back
+* Swear to Wenna you are no man of Morrow's [id swear_wenna; speaker wenna; when at(wenna, pit) and not willing(wenna, actor) and not travelsWith(wenna, actor) and not doubted(actor) and not companyFull(actor); 2 minutes; persuasion against fair]
+    success: *You show her the bruise Morrow's men gave you.* (Wenna will join you) -> back
+        YOU. Nobody spies with a head like that.
+    failure: (doubted) -> again
+        WENNA. Pretty words. Morrow talks pretty too.
+        *The nail stays up.*
+* Wrench out the rusted bar of the grate [id force_grate; when (ropeFound(actor) or travelsWith(wenna, actor)) and not grateForced(actor); brawn against grate 15; 10 minutes; cost: A pull that fails rings over the yard, and the time runs on toward noon.]
+    success: *The bar comes out of the stone with a scream of rust. The grate swings up on one hinge.* (grateForced) -> back
+    failure: *The bar groans and holds, looser than it was. Overhead, boots stop, and walk on.* (Decrease toBeat(dc_grate) by 2.) -> again
 ---
 SITUATION yard-seen at yard
 [id yard_seen] [when holds(captain, yard) and not noosed(miller) and not dead(miller)] *Full daylight. The wheel stands still over the ford. A noose hangs from its rim.*

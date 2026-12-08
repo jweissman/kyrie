@@ -39,52 +39,12 @@ Module oubliette "The mill at the ford" {
   // Wenna's whisper and her own flint, so that the light always comes. A strike is a tap, and a failed one is offered
   // again, held: the first acts teach the presses the game uses.
   Measure matches(group). Initially Set matches(party) to 3.
-  Entity dc_draught: difficulty "against the draught". Initially Set toBeat(dc_draught) to 25.
   Observe pit_dark_two at pit as felt when benighted(party) and matches(party) == 2 "Pitch dark. Two matches left.".
   Observe pit_dark_one at pit as felt when benighted(party) and matches(party) == 1 "Pitch dark. One match left.".
   Observe pit_lit at pit when not benighted(party) "A bottle-shaped pit of wet stone and old straw. The grate is shut far above.".
-  // Each match its own act (a tried act rests, Spent; each match is a new one), the last named as the last.
-  Action strike_light(actor: group) "Strike a match" {
-    Description "A sulphur match, dry in its oilcloth. The draught from the grate wants it out.".
-    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) == 3.
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_draught).
-    On success { Retract unlit(pit). Decrease matches(actor) by 1. }
-    On failure { Decrease matches(actor) by 1. }
-    Result "The straw takes. Across the fire, a young woman holds a rusty nail at your eye.".
-    Otherwise "The match flares blue, and the draught snuffs it.".
-  }
-  Action strike_second(actor: group) "Strike the second match" {
-    Description "Two left. The draught still falls from the grate.".
-    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) == 2.
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_draught).
-    On success { Retract unlit(pit). Decrease matches(actor) by 1. }
-    On failure { Decrease matches(actor) by 1. }
-    Result "The straw takes. Across the fire, a young woman holds a rusty nail at your eye.".
-    Otherwise "The match flares blue, and the draught snuffs it.".
-  }
-  Action strike_last(actor: group) "Strike the last match" {
-    Description "The last one. After it, the dark.".
-    Press long.
-    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) == 1.
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_draught).
-    On success { Retract unlit(pit). Decrease matches(actor) by 1. }
-    On failure { Decrease matches(actor) by 1. }
-    Result "The straw takes. Across the fire, a young woman holds a rusty nail at your eye.".
-    Otherwise "The match flares blue, and the draught snuffs it.".
-  }
-  // The draught is the push-back, and it can be met: a back turned to the grate brings the roll within reach.
+  // The pit's choices are written under its pages in opening.scene (the script dialect, OR-8097): the matches and the
+  // draught, the straw rope, Wenna won and the grate forced. What they read and write is kept here.
   Relation sheltered(group).
-  Action shelter_match(actor: group) "Turn your back to the draught" {
-    Description "The cold falls straight down from the grate. A body can stand in its way.".
-    Press hold.
-    Requires able(actor) and at(actor, pit) and unlit(pit) and matches(actor) >= 1 and not sheltered(actor).
-    Time 1 minute.
-    On success { Assert sheltered(actor). Set toBeat(dc_draught) to 16. }
-    Result "You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now.".
-  }
   // The premise before any press (OR-8022): the threat as voices through the grate, in the dark; then why the life is
   // down here, its origin's.
   Person kell "Kell" nowhere {
@@ -108,66 +68,20 @@ Module oubliette "The mill at the ford" {
   // The deed by the reason that wins Wenna: one act, as the rope is, never a second "Ask to join".
   Query winnable(a: group) means able(a) and at(a, pit) and at(wenna, pit) and not benighted(a) and not willing(wenna, a)
     and not travelsWith(wenna, a) and not companyFull(a).
-  Action own_default(actor: group) "Show Wenna the knuckles you broke Kell's nose with" {
-    Requires winnable(actor) and knows(actor, why_default).
-    Time 1 minute. Resolve enlist(wenna, actor).
-    On success { Assert travelsWith(wenna, actor). }
-    Result "'Kell's nose? That was you?' She lowers the nail an inch. 'Then you're a fool, not a spy. Get me up there.'".
-  }
-  Action own_order(actor: group) "Make the brothers' sign for Wenna" {
-    Requires winnable(actor) and knows(actor, why_order).
-    Time 1 minute. Resolve enlist(wenna, actor).
-    On success { Assert travelsWith(wenna, actor). }
-    Result "'The brothers'? Not the lord's?' The nail comes down. 'Then Morrow's a fool as well. Get me up there.'".
-  }
-  Action own_map(actor: group) "Draw the dead man's map in the straw for Wenna" {
-    Requires winnable(actor) and knows(actor, why_map).
-    Time 1 minute. Resolve enlist(wenna, actor).
-    On success { Assert travelsWith(wenna, actor). }
-    Result "'The works up in the woods? Not our wheel-pit?' The nail comes down. 'Then you're no use to Morrow either. Get me up there.'".
-  }
-  Action own_lost(actor: group) "Say your sister's name to Wenna" {
-    Requires winnable(actor) and knows(actor, why_lost).
-    Time 1 minute. Resolve enlist(wenna, actor).
-    On success { Assert travelsWith(wenna, actor). }
-    Result "'At Father's table. I saw you there.' The nail comes down. 'Get me up there, and he'll tell you the rest.'".
-  }
   Observe pit_dark at pit as felt when benighted(party) and matches(party) >= 3 "The boots go. Close by in the black, breathing. Three dry matches in your boot.".
   Event boots_stop at pit when unlit(pit) and matches(party) == 2 "'Light in the hole, Captain!'" said by riders.
   Event morrow_above at pit when unlit(pit) and matches(party) == 2 "'Let them burn their fingers, Kell. Come noon it won't matter.'" said by captain teaches threat.
   Event drip_falls at pit when unlit(pit) and matches(party) == 1 "'Careful. That's two.'" said by wenna.
-  Event wenna_whispers at pit when unlit(pit) and matches(party) == 0 "'Stop. You'll wake the whole barn.' Steel rings on flint. A flame in the straw, and a young woman behind it, a rusty nail at your eye. 'I wanted to see your face.'" said by wenna then { Retract unlit(pit). }
   // The inciting event: the captain's threat, heard through the grate as soon as the pit is lit.
   Entity threat: fact "Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.".
   Relation lightSeen(group).
-  Event morrow_speaks at pit when not benighted(party) and not lightSeen(party) "'Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon.'" said by captain teaches threat then {
-    Assert lightSeen(party). }
   // ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
-  Action feel_straw(actor: group) "Feel through the straw" {
-    Description "Old straw, a foot deep. Toll-dodgers slept on it.".
-    Requires able(actor) and at(actor, pit) and not ropeFound(actor).
-    Time 5 minutes.
-    On success { Assert ropeFound(actor). }
-    Result "Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.".
-  }
   // The grate is forced, never walked through (the owner, 9 December, OR-8092: "you can just walk out of the oubliette
   // without breaking door or any skill check"): reached by the rope or Wenna's shoulders, its rusted bar wrenched out by
   // a roll of brawn, easier with Wenna's nail to lever it (a tool given). A failure is heard: the bar rings, and the
   // time it takes runs on toward noon; but it loosens the bar, so that a weak arm comes through in the end, never
   // held at the grate (a mage's first hour, CI's full run of d728d9c93).
   Relation grateForced(group).
-  Entity dc_grate: difficulty "against the rusted bar". Initially Set toBeat(dc_grate) to 15.
-  Action force_grate(actor: group) "Wrench out the rusted bar of the grate" {
-    Description "One bar of the grate is rusted through. A pull that fails rings over the yard, and the time runs on toward noon.".
-    Requires able(actor) and at(actor, pit) and not benighted(actor) and (ropeFound(actor) or travelsWith(wenna, actor))
-      and not grateForced(actor).
-    Time 10 minutes.
-    Resolve check(actor, brawn, dc_grate).
-    On success { Assert grateForced(actor). }
-    On failure { Decrease toBeat(dc_grate) by 2. }
-    Result "The bar comes out of the stone with a scream of rust. The grate swings up on one hinge.".
-    Otherwise "The bar groans and holds, looser than it was. Overhead, boots stop, and walk on.".
-  }
   Rule nail_lever when travelsWith(wenna, party) and toBeat(dc_grate) > 10 { Set toBeat(dc_grate) to 10. }
   Passage pit_up "the wall of the oubliette, up to the grate" is stair between pit and cellar opening when grateForced(party) "The grate is shut far above. One bar of it is rusted through.".
   Observe pit_way at pit when ropeFound(party) and not benighted(party) and not grateForced(party) "The straw rope reaches the grate. A bar of it is rusted through.".
@@ -193,25 +107,6 @@ Module oubliette "The mill at the ford" {
   Topic wenna_morrow with wenna "Ask Wenna about Morrow" when knows(actor, threat) once {
     Says "'A sell-sword. His six rode till dawn from the upper ford for our silver. Now they're asleep in our barn, and Morrow's alone in the yard. The bell-rope runs down the cellar wall. One pull and they're all up with their swords.'".
     On discuss { Assert knows(actor, band). }
-  }
-  Action rope_to_wenna(actor: group) "Throw the straw rope at Wenna's feet" {
-    Requires able(actor) and at(actor, pit) and at(wenna, pit) and ropeFound(actor) and not benighted(actor)
-      and not willing(wenna, actor) and not travelsWith(wenna, actor) and not companyFull(actor).
-    Time 1 minute.
-    // Won, she comes: one act, never a second "Ask to join" (the teleplay's gap list).
-    Resolve enlist(wenna, actor).
-    On success { Assert travelsWith(wenna, actor). }
-    Result "Wenna looks at the rope, then at you. 'A spy would have climbed.' She picks up the end.".
-  }  Action swear_wenna(actor: group) "Swear to Wenna you are no man of Morrow's" {
-    Speaker wenna.
-    Requires able(actor) and at(actor, pit) and at(wenna, pit) and not benighted(actor) and not willing(wenna, actor)
-      and not travelsWith(wenna, actor) and not doubted(actor) and not companyFull(actor).
-    Time 2 minutes.
-    Resolve check(actor, persuasion, dc_fair).
-    On success { Assert willing(wenna, actor). }
-    On failure { Assert doubted(actor). }
-    Result "You show her the bruise Morrow's men gave you. 'Nobody spies with a head like that.'".
-    Otherwise "'Pretty words. Morrow talks pretty too.' The nail stays up.".
   }
   // ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
   Observe cellar_seen at cellar when true "Black water runs under the floor. Grey daylight falls through the wheel-slot. A bell-rope runs up through the vault.".

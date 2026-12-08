@@ -18,6 +18,8 @@ export interface PageWhere extends SceneWhere {
   // What is written, and the script's line each declaration came from (a fence's, line by line): SceneMap.
   front: Record<string, string>; out: string[]; from: { line: number; fence?: boolean }[];
   open: ReadonlySet<string>; done: ReadonlySet<string>;
+  // The file's pages in order, by their Kyr names: where `-> next` leads (SceneOptions).
+  order?: string[];
   counts: { inline: number };
   // Where each act lowered was written (its id in the module, the file and line of its choice or turn).
   origins: Record<string, { file: string; line: number }>;
@@ -136,7 +138,7 @@ export class ScenePages {
     }
   }
   // A page's prose before its choices: told where it holds, a run at a time (a guarded line is a run of its own).
-  private static observes(page: ScenePage, head: Head, at: PageWhere): void {
+  static observes(page: ScenePage, head: Head, at: PageWhere): void {
     const runs: Beat[][] = [];
     for (const b of this.before(page)) {
       if (!['narration', 'plain', 'speech'].includes(b.kind)) { continue; }
