@@ -472,9 +472,17 @@ Feature: Incremental computation
       narration; presentation never calls offered() itself (a lint or a spec counting the calls); the decision's time
       and the count of groundings measured before and after; the frame built so and built whole equal | the owner,
       7 December (asks/2026-12-07-maturity-path.md, Slice 3)
-    Status: open (7 Dec). Measured the same night: offered() is already kept per world and player
-      (CampaignGrounding.offered's memo), so ScreenModel.marks' further calls are hits; the cut is integrity (one
-      derivation, and a lint that presentation asks none), not time
+    Status: closed (8 Dec, offered-1214; test/small/one-offer-a-revision): what is on offer is worked out once for a
+      revision (CampaignReading, read through PlayerRevision and PlayerFrame), no new memo; ScreenModel's marks read
+      who has something to be asked from the frame's one offer, and the skills', coins', refusals', prospects',
+      outmatched, owed and command readings read the revision's: one frame after a wait asked campaign.offered() 7
+      times and asks it once, the spec counting it; presentation asks the campaign for itself nowhere (the spec reads
+      src/presentation and src/ui, CampaignReading the one asker); the frame drawn of the revision kept equals the
+      frame drawn whole (PlayerRevision.keeping off). Measured as the night before foresaw, the cut is integrity, not
+      time: quality --only=decision,decision95,turn, main then the branch, twice each on this machine: decision 27/33
+      and 31/30 ms, decision95 67/87 and 71/77 ms, turn 117/139 and 115/124 ms (the noise of a loaded machine either
+      way: the further calls were already the grounding memo's hits). The session's own reads (focus, session-focus,
+      play-session) are the session's, outside presentation
     When: M22-beta, Instruments
 
   @OR-7966 @P1 @requirement

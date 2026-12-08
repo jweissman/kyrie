@@ -2,6 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Tiny } from '../support/tiny';
+import { PlayerRevision } from '../../src/presentation/player-revision';
 
 // One offer for each revision of a campaign (OR-7964; asks/2026-12-07-maturity-path.md, Slice 3): what is on offer is
 // worked out once for a revision (CampaignReading, read through PlayerRevision and PlayerFrame), and every row and
@@ -29,6 +30,10 @@ describe('one offer for each revision of a campaign (OR-7964)', () => {
     } finally { asked.mockRestore(); }
     const asks = t.screen.people.filter(p => p.asked).map(p => p.name).sort();
     expect(asks).toEqual(['Ama, a carter', 'Bo, a smith']);
+    // The frame drawn of the revision kept is the frame drawn whole, every reading worked out afresh.
+    const kept = t.screen;
+    PlayerRevision.keeping = false;
+    try { expect(t.look().screen).toEqual(kept); } finally { PlayerRevision.keeping = true; }
   });
   it('is never asked by presentation itself: the screen and its readings read the revision\'s', () => {
     const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(d => d.isDirectory()
