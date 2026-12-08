@@ -31,7 +31,7 @@ export class CoinReading {
     const have = world.number(ModuleWriter.call('quantity', actor, 'gold'));
     const rich = world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', actor, 'gold'),
       value: { kind: 'number', value: have + 100000 } }]);
-    const legal = new Set(campaign.offered().map(a => a.id));
+    const legal = new Set(PlayerRevision.of(campaign).offered.map(a => a.id));
     const opened = campaign.operators.applicable(rich, actor, priced).filter(op => !legal.has(op.id));
     // As the page would offer them: of what the company sees, named as it would name them (the architecture review's
     // A20: they bypassed what the page keeps from the company).

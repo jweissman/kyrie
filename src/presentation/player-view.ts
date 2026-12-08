@@ -196,7 +196,7 @@ export class PlayerView {
     const id = ChoiceIds.resolve(command, rows.map(c => c.choice.id));
     const match = id === undefined ? undefined : rows.find(c => c.choice.id === id);
     if (match) { return match.action.id; }
-    if (campaign.offered().some(a => a.id === command)) { return command; }
+    if (PlayerRevision.of(campaign).offered.some(a => a.id === command)) { return command; }
     throw Crossing.withheld(campaign, command) ?? new Error(`Unavailable command: ${command}`);
   }
   // The entities a relation holds between the actor and, in the module's order.

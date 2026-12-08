@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Operator, type World, ModuleWriter } from 'kyr-lang';
+import { PlayerRevision } from './player-revision';
 
 // What could come of the acts offered now, a few decisions on (the forward-design record's third prototype): a bounded
 // search over the company's own moves through hypothetical worlds (a World forks by what it changes, and nothing here
@@ -17,7 +18,7 @@ export class Prospects {
   static readonly gains = new Set(['take_item']);
   static of(campaign: Campaign, depth = 3, budget = 400): Prospect[] {
     const actor = campaign.playerActor!, start = campaign.world;
-    const now = new Set(campaign.offered().filter(a => this.gains.has(a.schema ?? '')).map(a => a.id));
+    const now = new Set(PlayerRevision.of(campaign).offered.filter(a => this.gains.has(a.schema ?? '')).map(a => a.id));
     const seen = new Set([start.key()]), found: Prospect[] = [];
     let frontier: { world: World; chain: Operator[] }[] = [{ world: start, chain: [] }], expanded = 0;
     for (let d = 0; d < depth && frontier.length && expanded < budget; d++) {

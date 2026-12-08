@@ -90,7 +90,7 @@ export class SkillReading {
     const live = campaign.readout, creatures = live.creatures.filter(c => live.partyIds.includes(c.id));
     const needs = world.related('needs');
     // Who does a skilled choice: the providers of the skill it names, or of what its thing or way needs.
-    for (const op of campaign.offered()) {
+    for (const op of PlayerRevision.of(campaign).offered) {
       const schema = op.schema ?? op.id, bound = Object.values(op.bindings ?? {});
       const skills = [...[...named].filter(([, ids]) => ids.has(schema)).map(([skill]) => skill),
         ...(needing.has(schema) || schema === 'go'
@@ -102,7 +102,7 @@ export class SkillReading {
     }
     // What a skill nobody has would open here: the schemas that could ask for it, in a world where the company has it.
     // Only needs of what is near the company count: the things here, the ways out, and what stands on them.
-    const legal = new Set(campaign.offered().map(a => a.id)), near = this.near(campaign, actor);
+    const legal = new Set(PlayerRevision.of(campaign).offered.map(a => a.id)), near = this.near(campaign, actor);
     const nearNeeds = needs.filter(r => near.has(r.args[0]!));
     const lacking = [...this.capabilities(campaign).filter(e => !this.has(campaign, actor, e.id))
       .map(skill => ({ skill, only: new Set([...named.get(skill.id) ?? [],

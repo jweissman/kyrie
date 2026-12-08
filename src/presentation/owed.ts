@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Change, Module, Operator, World } from 'kyr-lang';
 import { Treasure } from './treasure';
 import type { ItemCatalog } from '../item-catalog';
+import { PlayerRevision } from './player-revision';
 
 // Who has something for the company now (the owner, 7 November: the wagoner got out of the ditch would pay two coin
 // to be told so, and nothing showed it; "a payoff waiting is invisible"): someone with a thing to be said to them,
@@ -26,7 +27,7 @@ export class Owed {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor) { return []; }
     const paying = Owed.paid(campaign, campaign.offeredOf(Owed.spoken(campaign.module)) ?? [], actor, world);
-    if (Owed.checking) { Owed.check(paying, Owed.paid(campaign, campaign.offered(), actor, world)); }
+    if (Owed.checking) { Owed.check(paying, Owed.paid(campaign, PlayerRevision.of(campaign).offered, actor, world)); }
     return paying;
   }
   private static paid(campaign: Campaign, offered: readonly Operator[], actor: string, world: World): Operator[] {

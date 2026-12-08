@@ -13,6 +13,7 @@ import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
 import { SiteOutsides } from './site-outsides';
 import { SituationCores } from '../campaign/situation-cores';
+import { PlayerRevision } from './player-revision';
 
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
@@ -49,7 +50,7 @@ export class Outmatched {
   // giver says as it is given: reckoned ahead while the player reads (DangerAhead, OR-145 (b)), so that the act reads
   // its verdict kept. A guess at what is worth reckoning, never at what is said: the verdict is the same either way.
   static ahead(campaign: Campaign): string[] {
-    const asserted = new Set(campaign.offered().flatMap(a => (a.success ?? [])
+    const asserted = new Set(PlayerRevision.of(campaign).offered.flatMap(a => (a.success ?? [])
       .flatMap(c => c.kind === 'assert' ? [World.format(c.call)] : [])));
     const held = new Set(Undertakings.held(campaign).map(o => o.id));
     return [...new Set((campaign.module.objectives ?? []).filter(o => !held.has(o.id)
