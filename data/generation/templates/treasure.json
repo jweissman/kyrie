@@ -21,5 +21,9 @@
   "things": "=genList(loot, #_count)",
   "count": "=count(#things)",
   "coin": "=#purse * (1 + (#depth ?? 0))"
+ },
+ "keptWonder": {
+  "__no_id": true,
+  "kind": "=lookup(keptWonders, #town ?? first)"
  }
 }

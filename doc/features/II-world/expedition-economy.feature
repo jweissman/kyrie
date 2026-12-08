@@ -65,7 +65,11 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       +4 to +9 on the lives that beat them. Left at 25 of 32: tazegoze's wanderer, debt, order (84 → 84, 93 → 93,
       84 → 82) and monk (71 → 78), the halls' stair a lottery for a first-level pair; tazegoze's mage 28 → 11 (a lone
       mage of four hit points reckons every band mortal, and the camp's pack lay in a living band's lair until her
-      third trip); pufopude's mage 55 → 54; talirawe's lost 84 → 81
+      third trip); pufopude's mage 55 → 54; talirawe's lost 84 → 81. 8 Dec, purse2-1214: the town's dealer keeps one
+      wonder worn between the greater potion and the wand, a ring of strength (150) or boots of swiftness (200), rolled
+      on Deem's keptWonders by the town's own key (ReferenceSettlement.wonder), and the careful company buys it once the
+      Company's old hand is taken on (QuantityWorn); over the seven reference lives the fifth return's pile falls from
+      272 to 120 (main 239), saved 43%, spent 81; the economy group stays 78%
 
   @OR-7451 @P1 @requirement
   Scenario: A new life's purse is the wealth chart's, by standing and level

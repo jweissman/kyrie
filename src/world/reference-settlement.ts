@@ -18,6 +18,10 @@ import neighbours from '../../data/generation/town/neighbours.kyrt' with { type:
 import { KyrTemplates } from './kyr-template';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
+import { Content } from '../content';
+import { RandomStreams } from '../rules/random-streams';
+import { RegionKey } from './region-key';
+import { Canon } from '../canon/canon';
 import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
@@ -117,6 +121,15 @@ export class ReferenceSettlement {
     ['major_healing_potion', 120, 1], ['wand_of_magic_missile', 250, 1], ['ring_of_protection', 300, 1],
     ['wand_of_wonder', 500, 1], ['ring_of_regeneration', 800, 1], ['ring_of_spell_turning', 1200, 1],
     ['belt_of_giant_strength', 2500, 1]];
+  // And one wonder worn that makes a body better below, between the greater potion and the wand (OR-7390, OR-5443:
+  // nothing in the town between 120 and 250 but the Company's old hand, so a purse that grew past her kept growing,
+  // unspent): a ring of strength or boots of swiftness, rolled on Deem's keptWonders table by the town's own key, at
+  // the catalog's worth, one of it.
+  static wonder(s: Settlement, region: Region): [string, number, number] {
+    const kind = (new Content(RandomStreams.key(RegionKey.of(region), 'keptWonder', s.id)).generate('keptWonder', {}) as
+      unknown as { kind: string }).kind;
+    return [kind, Canon.item(kind)?.value ?? 0, 1];
+  }
   // Trader 2's: what the country gives (the settlement's own trade's stock) and the woods' remedies.
   static readonly remedies: [string, number, number][] = [['herbs', 1, 4], ['yarrow_poultice', 2, 2],
     ['antidote', 3, 2], ['minor_healing_potion', 18, 1]];
@@ -211,7 +224,7 @@ export class ReferenceSettlement {
       .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
     return `  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${words.role ?? own.role} at ${s.name}, who`
       + ` ${words.dealer}". ${SettlementWriter.of(s, 'innkeeper', region)}`
-      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }\n`
+      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest, this.wonder(s, region)])}${buys ? ` ${buys}` : ''} }\n`
       + `  Initially Assert buysValuables(${t}_innkeeper). Initially Set purse(${t}_innkeeper) to 200.`
       + ` Initially Set quantity(${t}_innkeeper, gold) to 200.${RegionShops.dealsIn(`${t}_innkeeper`, 'remedies')}`
       + `${RegionShops.dealsIn(`${t}_innkeeper`, 'rare')}`;
