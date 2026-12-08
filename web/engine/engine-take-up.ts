@@ -3,6 +3,7 @@ import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
 import { AttentionReads } from '../../src/presentation/attention-reads';
+import { PresentationResources } from '../../src/ports/presentation-resources';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -27,8 +28,17 @@ export class EngineTakeUp {
     setTimeout(() => {
       if (asked !== this.asked || this.taking) { return; }
       this.ready(session);
-      void this.run(session).then(took => { if (took) { this.again(); } });
+      void this.run(session).then(took => { if (took) { this.warm(session); this.again(); } });
     }, EngineTakeUp.grace);
+  }
+  // What the module taken up into is read with on the next frame, worked out now while the player reads (OR-7614): who
+  // sits for which painting, worked out whole for the module as it stands (Sittings), had been the first act's, 80 to
+  // 110 ms of its screen, as a1's green came within reach. The same as the frame would work it out then.
+  warm(session: PlaySession): void {
+    const charged = session.charging('background');
+    try { PresentationResources.sittings().ready?.(session.campaign); } catch { /* the frame's to say */ } finally {
+      charged();
+    }
   }
   // And what the attention reads of every act of the module, worked out in the same slot (AttentionReads.ready: the
   // first telling leg's cold scans), carried to what the taking up joins.

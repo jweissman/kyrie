@@ -31,6 +31,9 @@ export interface CreaturePortraitResources {
 export interface SittingResources {
   painted(campaign: Campaign, id: string): boolean;
   of(campaign: Campaign, id: string): string | undefined;
+  // Who sits for which painting, worked out for the module as it stands now (between frames, after a take-up), so that
+  // the next frame drawn finds it worked out (OR-7614): the same as it would work it out then.
+  ready?(campaign: Campaign): void;
 }
 export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;

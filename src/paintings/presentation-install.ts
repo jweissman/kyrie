@@ -15,6 +15,7 @@ class InstalledPresentation {
   static creature(...args: Parameters<typeof CreaturePortraits.of>) { return CreaturePortraits.of(...args); }
   static painted(...args: Parameters<typeof Sittings.painted>) { return Sittings.painted(...args); }
   static sitting(...args: Parameters<typeof Sittings.of>) { return Sittings.of(...args); }
+  static ready(...args: Parameters<typeof Sittings.held>) { Sittings.held(...args); }
   static item(...args: Parameters<typeof ItemPlates.of>) { return ItemPlates.of(...args); }
   static kind(...args: Parameters<typeof ItemPlates.kind>) { return ItemPlates.kind(...args); }
 }
@@ -26,6 +27,7 @@ PresentationResources.provide({
     portrait: InstalledPresentation.portrait },
   companyPortraits: { said: InstalledPresentation.said, member: InstalledPresentation.member },
   creaturePortraits: { face: InstalledPresentation.face, of: InstalledPresentation.creature },
-  sittings: { painted: InstalledPresentation.painted, of: InstalledPresentation.sitting },
+  sittings: { painted: InstalledPresentation.painted, of: InstalledPresentation.sitting,
+    ready: InstalledPresentation.ready },
   itemPlates: { of: InstalledPresentation.item, kind: InstalledPresentation.kind },
 });
