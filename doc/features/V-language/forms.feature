@@ -9,6 +9,11 @@ Feature: Authoring forms and their lint
     In: an aim the page can lead by
     Test: is advised where it is about a fact alone, and not where it names someone or somewhere
 
+  Scenario: A module that settles plays the same turn however its files are ordered (OR-8077, OR-8052)
+    Spec: test/small/rule-fixed-point.test.ts
+    In: a module of two files, in either order
+    Test: plays the same turn either way where the module settles, said in a file without rules
+
   Scenario: A name holding a comma is raised quoted and lowered whole (OR-7827, OR-7833)
     Spec: test/small/scene-raise-shapes.test.ts
     In: the raise writes what its lowering reads
