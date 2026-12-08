@@ -23,7 +23,10 @@ import type { Placement } from './world-assembler';
 // opening is staged inside a placed adventure rather than the region's own places.
 // A room's within: the place of a placed scenario it is in (the ravine's rooms in the land of the arcology's works,
 // by the placement's binding and a part of it: works, land), so that it lies in that place's hex, not the town's.
-// exit: the road from its last room to where the origin begins; none where the module makes its own ways out.
+// exit: the road from its last room to where the origin begins; none where the module makes its own ways out (the
+// oubliette's, gated by Morrow's holding the yard: OR-8022), bound to where the origin begins by {start}.
+// {reason} in its source: why the life came, by its origin: the origin's id where the module names a reason for it
+// (why_<origin>), else default (the oubliette's reasons, each a fact it reads: OR-8022).
 export interface OpeningManifest {
   id: string; title: string; source: string; after?: string; start: string;
   // contested: its drama is the life's aim until it is left for the town (ContestedOpening).
@@ -83,7 +86,8 @@ export class StockOpenings {
   // The opening written against this world, ahead of the start its origin gives: its module, and the start with the
   // opening in it (the life in its first room; the way out to where the origin begins).
   static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string>;
-    placements?: Placement[]; held?: string[]; lying?: string }): { request: BundleRequest; start: Start } {
+    placements?: Placement[]; held?: string[]; lying?: string; origin?: string })
+    : { request: BundleRequest; start: Start } {
     const s = at.start.approach?.settlement ?? /^(s\d+)_/.exec(at.start.place)?.[1] ?? at.region.settlements[0]!.id;
     const town = at.region.settlements.find(x => x.id === s)?.name ?? '', m = o.manifest, dir = `${at.root}/opening`;
     const names = m.rooms.map(r => r.id), binds = Object.entries(m.binds ?? {});
@@ -94,25 +98,25 @@ export class StockOpenings {
       ...m.exit ? { exit: { id: this.own(s, m, 'exit'), from: this.own(s, m, m.exit.from),
         way: this.town(m.exit.way, town), minutes: m.exit.minutes } } : {},
       ...binds.some(([, b]) => b.region) ? { bound: binds.flatMap(([, b]) => b.region
-        ? [this.bound(b.region, at.region, s)] : []) } : {} };
+        ? [this.bound(b.region, at.region, s, at.start)] : []) } : {} };
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'opening.kyr', rules: ['world'],
       globals: ['party'], imports: ['party', ...names, ...binds.map(([n]) => n)],
       roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
         ...binds.map(([n, b]) => [n, { type: b.type }])]) });
     at.files[`${dir}/opening.kyr`] = this.filled(this.town(o.source, town), at.region, s, m.id)
       .replace(/^ *\{held\}\n/m, (at.held ?? []).map(l => `${l}\n`).join(''))
-      .replace(/\{held_lying\}/g, at.lying ?? 'false');
+      .replace(/\{held_lying\}/g, at.lying ?? 'false').replace(/\{reason\}/g, this.reason(o.source, at.origin));
     return { request: { id: m.id, bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, `region.${this.own(s, m, n)}`])),
-        ...Object.fromEntries(binds.map(([n, b]) => [n, b.module ?? `region.${this.bound(b.region!, at.region, s)}`])) } },
+        ...Object.fromEntries(binds.map(([n, b]) => [n, b.module ?? `region.${this.bound(b.region!, at.region, s, at.start)}`])) } },
     start: { ...at.start, opening } };
   }
   // A region id bound: the town's ({s}), and the way into the deep under it as it is laid out ({deep.mouth}, its first
   // level's mouth; {deep.in}, the room the mouth opens on), which differ by country (a barrow's, an adit's).
-  private static bound(id: string, region: Region, settlement: string): string {
+  private static bound(id: string, region: Region, settlement: string, start: Start): string {
     const s = region.settlements.find(x => x.id === settlement), entry = s && /\{deep\./.test(id)
       ? RegionUndertown.entry(region, s) : undefined;
-    return id.replace(/\{s\}/g, settlement).replace(/\{deep\.(mouth|in)\}/g, (whole, k: 'mouth' | 'in') => entry?.[k] ?? whole);
+    return id.replace(/\{start\}/g, start.place).replace(/\{s\}/g, settlement).replace(/\{deep\.(mouth|in)\}/g, (whole, k: 'mouth' | 'in') => entry?.[k] ?? whole);
   }
   // The place of a placed scenario a room is within (see OpeningManifest): an opening staged in an adventure the world
   // has not placed cannot be begun there.
@@ -123,6 +127,10 @@ export class StockOpenings {
     return within.part ? `${bound}_${within.part}` : bound;
   }
   private static town(text: string, town: string): string { return text.replace(/\{town\}/g, town); }
+  // Why the life came, as the module names its reasons (why_<origin>): the origin's own, else the default.
+  static reason(source: string, origin: string | undefined): string {
+    return origin && new RegExp(`\\bwhy_${origin}:`).test(source) ? origin : 'default';
+  }
   // And the country's terrain, and the names of whoever its module brings in drawn from the town's people by the
   // opening's own key ({handhe}, {handshe}: the undercroft's novice), never by the order anything is drawn in.
   private static filled(text: string, region: Region, settlement: string, id: string): string {
