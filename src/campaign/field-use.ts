@@ -19,6 +19,7 @@ import { RandomStreams } from '../rules/random-streams';
 import { QuietWatches } from './quiet-watches';
 import { Exposure } from './exposure';
 import type { CreatureStore } from '../creature-store';
+import { DeclaredChoices } from './declared-choices';
 import type { CombatEvent, Fighter } from '../model';
 import type { Attribute, Creature } from '../creature';
 
@@ -190,7 +191,9 @@ export class FieldUse {
   static study(store: CreatureStore, name: string, args: string[]): CombatEvent[] {
     if (name === 'prepare') { return this.prepare(store, args as [string, string, string, string]); }
     if (name === 'endow') { return this.endow(store, args as [string, string, string]); }
-    const [member, choice] = args as [string, string], lease = store.acquire([member]);
+    const [member, declared] = args as [string, string], lease = store.acquire([member]);
+    // A perk or feat by its catalog's id, not the one its installation declares it by (DeclaredChoices).
+    const choice = name === 'perk' || name === 'feat' ? DeclaredChoices.bare(declared) : declared;
     try {
       const c = lease.creatures[0]!;
       if (name === 'improve') { Advancement.improve(c, choice as Attribute); } else if (name === 'feat') {
