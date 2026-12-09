@@ -591,3 +591,15 @@ Feature: Character creation
     Spec: test/features/character/calling-emblems.pin.test.ts
     In: Character › The callings' emblems
     Test: gives each name its own cell of the owner's sheet: the monk the beads and lotus, the commoner the pack
+
+  @OR-8188 @P2 @requirement
+  Scenario: The tarot cards drawn as cards: their image, a black rounded border, a slight motion
+    Wanted: A card treatment for the tarot cards (the arcana): the card's own image brought to the page where today none is; a black border with rounded corners; a slight three-dimensional motion on hover or tilt that moves no row and no words, and never flashes (test/small/no-flash); one treatment wherever a card is drawn (creation, the character page, an item's focus). Acceptance: a contact sheet at 1280 and 390 of a card in creation and on the character page, held by its contrast ratchet | the owner, 10 December (asks/2026-12-10-character-page.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
+
+  @OR-8178 @P2 @requirement
+  Scenario: Starting gear specific to calling and profession, each piece read by something
+    Wanted: A scribe begins with quills and ink, a herb-wife with a knife and twine, each calling and profession with the tools its work names, and each tool read by an act or a check (a tool that helps nothing is a prop). Acceptance: a census of every starting kit, no piece unread | the owner, 10 December (asks/2026-12-10-character-page.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
