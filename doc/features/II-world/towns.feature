@@ -146,3 +146,8 @@ Feature: Towns and their frames
     Status: open (6 Dec)
     How: an undertown market found by investigation, its goods and its buyers real; a teleplay first
     When: M22-beta, World
+
+  Scenario: told, shakes the children's legend by what they heard, and pays nothing
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: World › The fading folk hero
+    Test: told, shakes the children's legend by what they heard, and pays nothing
