@@ -8,7 +8,8 @@ import { LedAgain } from '../../src/presentation/led-again';
 // for so many moves. What is read is whether the gold ever goes round: two places between which the company is led
 // back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
 // saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
-export interface Rounds { life: string; places: string[]; rounds: string[]; stopped?: string }
+// installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
+export interface Rounds { life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[] }
 export interface Life { seed: string; standing: string; calling: string }
 export class GoldRounds {
   static readonly seed = 's0';
@@ -45,7 +46,8 @@ export class GoldRounds {
         }
       } catch (e) { stopped = (e as Error).message; break; }
     }
-    return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {} };
+    return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
+      installed: c.installations.map(i => i.id) };
   }
   // Each pair of places the company went back and forth between more than twice running, the story unmoved: led
   // from one to the other, and back three times over (once round is the page's own allowance: LedAgain, CompanyRecall
