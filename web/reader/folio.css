@@ -239,8 +239,39 @@
 :root [data-theme="folio"] .character .persona dd span { white-space: nowrap; }
 /* B, what they do; E, the build; C, what they carry; D, where they stand. */
 :root [data-theme="folio"] .character :is(.progress, .development) { font-size: var(--fs-body); }
-/* The blow on a line of its own, what it needs and who goes first under it, the same at every width. */
-:root [data-theme="folio"] .character .battle .figures > div:first-child { flex-basis: 100%; }
+/* What they do (slice 2): each act a line read in place, its name, its kind small, its dice, its figures quiet after;
+   the blow's need and who goes first under it. A school is its emblem in ink, never a hue; a slot a circle in ink,
+   filled while ready, empty when spent, never lit. */
+:root [data-theme="folio"] .character .does > .acts-group:first-child h3 { margin-top: 4px; }
+:root [data-theme="folio"] .character .does h4 { margin: 10px 0 2px; font: 500 var(--fs-caption)/1.3 var(--do); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+:root [data-theme="folio"] .character .acts-done { list-style: none; margin: 0; padding: 0; }
+:root [data-theme="folio"] .character .acts-done li { border-top: 1px solid var(--hair); }
+:root [data-theme="folio"] .character .acts-done button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 0 10px; width: 100%; padding: 5px 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink); }
+:root [data-theme="folio"] .character .acts-done button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+:root [data-theme="folio"] .character .acts-done button[aria-pressed="true"] .name { text-decoration: underline; text-underline-offset: 3px; }
+:root [data-theme="folio"] .character .acts-done .act-head { display: inline-flex; align-items: baseline; gap: 6px; }
+:root [data-theme="folio"] .character .acts-done .name { font-weight: 500; }
+:root [data-theme="folio"] .character .acts-done .kind { font: 500 var(--fs-caption)/1 var(--do); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+:root [data-theme="folio"] .character .acts-done .school { width: 16px; height: 16px; align-self: center; fill: none; stroke: currentColor; stroke-width: 1.4; color: var(--ink); }
+:root [data-theme="folio"] .character .acts-done .what { font-variant-numeric: tabular-nums; }
+:root [data-theme="folio"] .character .acts-done .figures { display: inline-flex; gap: 10px; }
+:root [data-theme="folio"] .character .acts-done small { font: 400 var(--fs-caption)/1.4 var(--do); color: var(--dim); font-variant-numeric: tabular-nums; }
+:root [data-theme="folio"] .character .acts-done .needs { flex-basis: 100%; font: 400 var(--fs-caption)/1.4 var(--do); color: var(--dim); }
+:root [data-theme="folio"] .character .spells .dc { margin: 0 0 2px; font: 400 var(--fs-body)/1.4 var(--do); color: var(--dim); }
+:root [data-theme="folio"] .character .spells .dc b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+:root [data-theme="folio"] .character .spell-level h4 .count { margin-left: 10px; letter-spacing: 0; text-transform: none; }
+:root [data-theme="folio"] .character .slots { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+:root [data-theme="folio"] .character .slots li { font: 400 var(--fs-body)/1.5 var(--do); color: var(--ink); }
+:root [data-theme="folio"] .character .slots li.spent { color: var(--dim); }
+:root [data-theme="folio"] .character .slots .circle { margin-right: 6px; color: var(--ink); }
+:root [data-theme="folio"] .character .slots .instead { flex-basis: 100%; margin: 2px 0; }
+:root [data-theme="folio"] .character .slots .instead .label { font: 400 var(--fs-caption)/1.4 var(--do); color: var(--dim); }
+:root [data-theme="folio"] .character .slots .acts.swaps { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; }
+:root [data-theme="folio"] .character .not-yet { margin: 10px 0 0; font: 400 var(--fs-body)/1.45 var(--do); color: var(--dim); }
+:root [data-theme="folio"] .character .not-yet .label { margin-right: 6px; font: 500 var(--fs-caption)/1 var(--do); letter-spacing: .12em; text-transform: uppercase; }
+:root [data-theme="folio"] .character .does > .read { margin: 8px 0 0; max-width: 62ch; font: 400 var(--fs-body)/1.45 var(--do); color: var(--ink); }
+:root [data-theme="folio"] .character .skill-line .check { font-weight: 500; font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character .development { padding-top: 4px; }
 :root [data-theme="folio"] .character .build { padding-top: 12px; }
 :root [data-theme="folio"] .character .build .gauge .bar { height: 4px; }
@@ -252,9 +283,6 @@
   border-top: 1px solid var(--hair); }
 :root [data-theme="folio"] .character .rows dt { font: 500 var(--fs-caption)/1.5 var(--do); color: var(--dim); }
 :root [data-theme="folio"] .character .rows dd { margin: 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink); }
-:root [data-theme="folio"] .character .can .chips { line-height: 1.7; }
-:root [data-theme="folio"] .character .can .chips button { font-size: var(--fs-body); }
-:root [data-theme="folio"] .character .can .read { margin: 6px 0 0; font-size: var(--fs-body); max-width: 62ch; }
 :root [data-theme="folio"] .character .skill-line { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
 :root [data-theme="folio"] .character .kit .pack-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 :root [data-theme="folio"] .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }

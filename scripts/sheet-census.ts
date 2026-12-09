@@ -90,6 +90,9 @@ export class SheetCensus {
       for (const b of s.fighting) { out[`fighting:${b.label}`] = b.value; }
       for (const b of s.saves) { out[`saves:${b.label}`] = b.value; }
       for (const r of s.skills) { out[`skill:${r.id}`] = JSON.stringify([r.from, r.check]); }
+      // What they do (slice 2 of the character page): every act by its kind, its dice and its difficulty, as one row
+      // (an act every life holds, Defend, moves under no variation: the acts are read as the fight's hand, whole).
+      out.does = JSON.stringify(s.does.map(d => [d.id, d.kind, d.dice ?? d.does, d.dc, d.yet, d.hits, d.first]));
       out.specialty = JSON.stringify(s.specialty ?? null);
       out.born = JSON.stringify(s.born ?? null);
       return out;
@@ -108,6 +111,11 @@ export class SheetCensus {
     if (part === 'skill') { return new RegExp(`^(check|brings|auto):${id}$`); }
     if (part === 'saves') { return /^(save:|level$)/; }
     if (part === 'specialty') { return /^abilities$/; }
+    // An act is there by what the fight's hand holds; its dice and difficulty by the qualities, the level, the weapon
+    // and what is added to a blow or a spell's difficulty; a blow's need and who goes first by the fight's own.
+    if (part === 'does') {
+      return /^(abilities|weapon|level|toHit|initiative|score:\w+|mod:(bonusSpellDC|bonusDamage|bonusMeleeDamage))$/;
+    }
     if (part === 'born') { return /./; }
     return this.bearings[id ?? ''] ?? /^$/;
   }

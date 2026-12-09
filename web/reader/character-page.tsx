@@ -1,5 +1,4 @@
-import type { SkillRow } from '../../src/presentation/character-sheet';
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, useState } from 'react';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
@@ -13,8 +12,10 @@ import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
 import { PackGrid } from './pack-grid';
+import { CharacterDoes } from './character-does';
+import { ReadInPlace } from './read-in-place';
 
-// The character's home (doc/design/character-page-2026-12-11.md, slice 1: the frame and the body): every fact the rules
+// The character's home (doc/design/character-page-2026-12-11.md, slices 1 and 2: the frame, the body and what they do): every fact the rules
 // hold about the character that changes play, worked out by the engine (CharacterSheets) and drawn here, composed by
 // the four questions a player brings to it. The company's faces across the top, in the page's flow, choose whose page
 // it is (a company of one draws none). Under them one fixed frame of three columns at a desk: A, the character and the
@@ -58,9 +59,8 @@ export class CharacterPage {
               <CharacterPage.Development member={m} draw={draw}
                 choices={sections.find(s => s.id === 'development')?.choices ?? []} />
               <section className="does" aria-label="What they do">
-                <CharacterPage.Battle member={m} />
+                <CharacterDoes.View member={m} swaps={sections.find(s => s.id === 'prepare')?.choices ?? []} draw={draw} />
                 {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
-                <CharacterPage.Can member={m} swaps={sections.find(s => s.id === 'prepare')?.choices ?? []} draw={draw} />
                 <CharacterPage.Fighting member={m} />
               </section>
             </div>
@@ -96,12 +96,6 @@ export class CharacterPage {
           : <span className="face initial" aria-hidden="true">{c.label.charAt(0)}</span>}
         <span className="n">{c.label}</span></Act.View>;
     })}</nav>;
-  }
-  // A spell of a level the member has no slot for is still to come, and says so (the cold playtest read second- and
-  // third-level spells beside a first-level mage's, and could not tell which could be cast).
-  static yet(m: MemberRow, price: string): string {
-    const level = Number(/^(\d)(?:st|nd|rd|th)-level slot$/.exec(price)?.[1] ?? 0);
-    return level > (m.maxSlots ?? []).length ? ' · not yet' : '';
   }
   // What the member is sworn or schooled to, and so what their first spells are of: "Deathspeaker. You are a herald
   // of death and the afterlife. Aldith's first prayers are of death."
@@ -202,17 +196,11 @@ export class CharacterPage {
     if (!sheet) { return null; }
     return <section className="quality-grid" aria-label="Qualities">
       <dl className="values">{sheet.qualities.map(q => <div key={q.id}><dt>{q.short}</dt>
-        <dd><CharacterPage.Read id={q.id} read={read} set={setRead} said={`${q.name} ${CharacterPage.signed(q.mod)}, ${q.said}`}>
-          <b className="figure-of">{CharacterPage.signed(q.mod)}</b><i className="word">{q.said}</i></CharacterPage.Read></dd>
+        <dd><ReadInPlace.Button id={q.id} read={read} set={setRead} said={`${q.name} ${CharacterPage.signed(q.mod)}, ${q.said}`}>
+          <b className="figure-of">{CharacterPage.signed(q.mod)}</b><i className="word">{q.said}</i></ReadInPlace.Button></dd>
       </div>)}</dl>
       {shown && <p className="read"><b>{shown.name} {shown.score}.</b> {Typography.curl(`It bears on ${shown.rests}.`)}</p>}
     </section>;
-  }
-  // A thing read in place, pressed again to close (an ability's text, a quality's score): the book's own reading.
-  static Read({ id, read, set, said, children }: { id: string; read?: string; set: (id?: string) => void; said?: string;
-    children: ReactNode }) {
-    return <button type="button" data-action="read" aria-pressed={id === read} aria-label={said}
-      onClick={() => set(id === read ? undefined : id)}>{children}</button>;
   }
   // The saves the SRD's way: a line each ("CON save +2", a kind that differs after it on the same line), and under it,
   // small, what it holds out against (Bearing.line and against).
@@ -235,23 +223,7 @@ export class CharacterPage {
       </div>)}</dl>
     </section>;
   }
-  // Their fight in figures, first under the head (the owner, 9 December: battle numbers to the front): the blow and its
-  // average, the die it needs, the armour, the hit points and who goes first; then their best in a fight, each with its
-  // own figures (BattleLines).
-  static Battle({ member: m }: { member: MemberRow }) {
-    const b = m.sheet?.battle;
-    if (!b) { return null; }
-    // Hit points and armour are the body's, and the weapon is the Blow: none said twice.
-    const figures: [string, string][] = [['Blow', `${b.blow} · ${b.average} avg`], ['Hits on', `${b.hits}+`],
-      ['First', CharacterPage.signed(b.first)]];
-    return <section className="battle" aria-label="In a fight">
-      <dl className="figures">{figures.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <ul className="best">{b.best.filter(x => x.kind !== 'weapon').map(x => <li key={x.name}><b>{x.name}</b> <span>{Typography.curl(x.does)}</span>
-        {x.average !== undefined && <small>{x.average} avg</small>}
-        {x.left !== undefined && <small>{x.left} left</small>}</li>)}</ul>
-    </section>;
-  }
-  // What the battle band and the head already say, not said again in the Fighting column.
+  // What the blow's line and the body already say, not said again in the Fighting column.
   static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first',
     'Armour']);
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
@@ -262,19 +234,6 @@ export class CharacterPage {
     return <section className="fighting"><h3>Fighting</h3>
       <dl className="rows">{rows.map(b => <div key={b.label}>
         <dt>{b.label}</dt><dd>{Typography.curl(b.value)}</dd></div>)}</dl>
-    </section>;
-  }
-  // What they can do and know: techniques and spells as names, one read at a time beneath them; what is prepared
-  // today; skills in a line.
-  static Can({ member: m, swaps, draw }: { member: MemberRow; swaps: Choice[]; draw: Draw }) {
-    const [read, setRead] = useState<string>(), sheet = m.sheet, shown = m.abilities.find(a => a.id === read);
-    return <section className="can"><h3>Can do</h3>
-      <ul className="chips">{m.abilities.map(a => <li key={a.id}><CharacterPage.Read id={a.id} read={read} set={setRead}>
-        {a.name}{a.price && <small>{a.price}{CharacterPage.yet(m, a.price)}</small>}</CharacterPage.Read></li>)}</ul>
-      {shown && <p className="read"><b>{shown.name}.</b> {Typography.curl(shown.text)}</p>}
-      <CharacterPage.Prepared member={m} swaps={swaps} draw={draw} />
-      {sheet && <CharacterPage.Skills heading="Knows" skills={sheet.skills.filter(k => !k.means)} />}
-      {sheet && <CharacterPage.Skills heading="Holds" skills={sheet.skills.filter(k => k.means)} />}
     </section>;
   }
   // Where they stand in the world, as far as the sheet holds it now: what they were before (the background), the
@@ -289,12 +248,6 @@ export class CharacterPage {
         <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>}
       {goals && <CompanyGoals.View app={app} />}
     </section>;
-  }
-  // What they know (a craft learned) and, apart, what they hold (a means: a light, an oath they have been given).
-  static Skills({ heading, skills }: { heading: string; skills: SkillRow[] }) {
-    if (!skills.length) { return null; }
-    return <><h3>{heading}</h3><p className="skill-line">{skills.map((k, i) =>
-      <span key={k.id}>{i > 0 && ' · '}{k.name}</span>)}</p></>;
   }
   // What they carry: what is in hand and worn first, then the rest, the same things together.
   // On the page whole (OR-1492), the grid of what they carry, each thing chosen beside it with what can be done with
@@ -313,20 +266,6 @@ export class CharacterPage {
       {used.length > 0 && <p className="in-hand">{named(used)}</p>}
       {rest.length > 0 ? <p className="gear-line">{named(rest)}</p> : !used.length && <p className="none">Nothing.</p>}
     </section>;
-  }
-  // The spells prepared today, each with what could be prepared in its place (an hour's study or prayer), chosen
-  // there: on the place's page it had been a fold three deep, "Prepare spells › In place of Bless (first-level slot) ›
-  // Dark Bolt" (play 9: M17-25).
-  static Prepared({ member: m, swaps, draw }: { member: MemberRow; swaps: Choice[]; draw: Draw }) {
-    if (!(m.spells ?? []).length) { return null; }
-    const offered = new Set<Choice>();
-    return <section className="prepared"><h3>Prepared today</h3><ul>{m.spells!.map((x, i) => {
-      const swap = swaps.find(c => c.label.startsWith(`In place of ${x.name} (`) && !offered.has(c));
-      if (swap) { offered.add(swap); }
-      return <li key={`${x.name}${i}`}><b>{x.name}</b><span className="from">{` level ${x.level}${x.ready ? '' : ', spent'}`}</span>
-        {(swap?.children ?? []).length > 0 && <div className="instead"><span className="label">Or prepare instead</span>
-          <Act.List choices={swap!.children!} draw={draw} className="small swaps" /></div>}</li>;
-    })}</ul></section>;
   }
   // The company's coin and rations, under what is carried.
   static purse(screen: Screen): string {

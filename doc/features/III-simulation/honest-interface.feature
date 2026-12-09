@@ -5,12 +5,23 @@
 Feature: A page that shows only what the character may know, uncertainty included
 
   @OR-6304 @P2 @requirement
-  Scenario: The character page draws what the engine's sheet holds, and the yard's reading as an engine page
-    Wanted: The page draws the sheet's skills by name only (web/reader/character-page.tsx: CharacterPage.Skills),
-      though the engine's sheet holds each skill's check; and the yard's reading (spar) is told as narration, three
-      sentences, where a small page of its own (the ladder's rungs as marks, how far the company stands, its strengths
-      and weaknesses) would let a build be compared at a glance | the sheet census and the yard, 1 Dec (yard-1201)
-    Status: open (1 Dec)
+  Scenario: says each skill with its check, as the engine's sheet holds it
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: draws the slots as circles in ink, filled while ready, and says each skill with its check
+    Status: closed (20 Dec, sheet2-1220): the page had drawn the sheet's skills by name only, though the engine's sheet
+      holds each skill's check (the sheet census and the yard, 1 Dec, yard-1201). Slice 2 of the character page
+      (doc/design/character-page-2026-12-11.md) draws each skill with its check ("Lore +5 · Stealth +4"), the means
+      held apart, and every act the member can choose by its kind and its dice (CharacterSheet.does); the Spectrum's
+      statbox and the terminal say the same. The yard's reading as an engine page is split to OR-8190
+
+  @OR-8190 @P2 @requirement
+  Scenario: The yard's reading drawn as an engine page
+    Wanted: The yard's reading (spar) is told as narration, three sentences, where a small page of its own (the
+      ladder's rungs as marks, how far the company stands, its strengths and weaknesses) would let a build be compared
+      at a glance | split from OR-6304 (the sheet census and the yard, 1 Dec, yard-1201) when slice 2 of the character
+      page closed its first half, 20 Dec (sheet2-1220)
+    Status: open (20 Dec)
     How: the frame carries the reading as a page hint (an instrument, as the stars are for astronomy), the page drawing
       it in its fixed frame with the emblems it already has; a contact sheet at 1280 and 390
     When: M22-beta, Game

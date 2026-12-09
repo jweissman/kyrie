@@ -4,7 +4,8 @@ import { Itineraries } from '../presentation/itinerary';
 import type { PlaySession } from '../session/play-session';
 import { Typography } from '../presentation/typography';
 import { MapWays } from '../presentation/map-ways';
-import { CharacterSheets } from '../presentation/character-sheet';
+import { CharacterSheets, type CharacterSheet } from '../presentation/character-sheet';
+import type { DoesRow } from '../presentation/does-rows';
 import type { Glance } from '../presentation/glance-types';
 import type { Listed } from './terminal';
 
@@ -43,9 +44,32 @@ export class TerminalBooks {
         : Object.entries(m.attributes).map(([k, v]) => `${k} ${v}`).join(' · '));
       if (m.sheet?.saves.length) { console.log(m.sheet.saves.map(b => b.line ?? b.label).join(' · ')); }
       if (m.conditions.length || m.boons?.length) { console.log(`Conditions: ${[...m.conditions, ...m.boons ?? []].join(', ')}`); }
-      if (m.spells?.length) { console.log(`Spells: ${m.spells.map(s => `${s.name}${s.ready ? '' : ' (spent)'}`).join(', ')}`); }
+      if (m.sheet) { TerminalBooks.does(m.sheet); }
     }
     console.log(`${screen.purse.uncounted ? 'Purse not counted' : `Coin ${screen.purse.coin}`} · rations ${screen.purse.rations}`);
+  }
+  // What they do, as the sheet says it (slice 2 of the character page, one projection): each act by its kind and its
+  // dice, the slots by level (● ready, ○ spent), what is not yet, the difficulty their spells are resisted at, and the
+  // skills each with its check.
+  static does(sheet: CharacterSheet) {
+    console.log(`Does: ${sheet.does.filter(d => !d.yet).map(d => TerminalBooks.act(d, sheet.spellcasting?.dc))
+      .join(' · ')}`);
+    const c = sheet.spellcasting;
+    if (c) {
+      console.log(`Spells${c.dc === undefined ? '' : `, resisted at DC ${c.dc}`}: ${c.levels.map(l => `level ${l.level} `
+        + `${l.slots.map(s => `${s.ready ? '●' : '○'} ${s.name}`).join(' ')}`).join(' · ')}`);
+    }
+    const yet = sheet.does.filter(d => d.yet);
+    if (yet.length) { console.log(`Not yet: ${yet.map(d => `${d.name} (level ${d.level})`).join(', ')}`); }
+    if (sheet.skills.length) {
+      console.log(`Skills: ${sheet.skills.map(k => `${k.name}${k.check === undefined ? '' : ` ${CharacterSheets.signed(k.check)}`}`)
+        .join(' · ')}`);
+    }
+  }
+  // An act as the dossier says it: "Burning Hands (spell, 1d4 per caster level, to 5d4 fire, DC 12)".
+  static act(d: DoesRow, dc?: number): string {
+    return `${d.name} (${d.kind}${d.dice ?? d.does ? `, ${d.dice ?? d.does}` : ''}`
+      + `${d.dc !== undefined && d.dc !== dc ? `, DC ${d.dc}` : ''})`;
   }
   // A journey's legs, one line each, and why it stopped short, as the page's map tells them.
   static legs(session: PlaySession) {

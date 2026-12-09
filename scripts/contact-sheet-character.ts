@@ -31,6 +31,11 @@ export class SheetCharacter {
         await page.waitForSelector('.character');
         await SheetCharacter.still(page);
       });
+      // What they do (section B, slice 2), scrolled to its head: on a phone it follows the body, below the first view.
+      await cam.step('does', `The character, ${company.caption}: what they do`, async () => {
+        await page.evaluate(() => document.querySelector('.character .does')?.scrollIntoView({ block: 'start' }));
+        await d.settle();
+      });
       // The rest of the first one's page, scrolled to its foot (the figures, at act II, are there).
       await cam.step('foot', `The character, ${company.caption}: scrolled to the foot of the page`, async () => {
         await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => {

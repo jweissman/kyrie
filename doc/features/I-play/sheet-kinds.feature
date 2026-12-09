@@ -22,11 +22,14 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
   @OR-6300 @P2 @requirement
   Scenario: Every difference the rules make shows on the character sheet: the census's hidden count at zero
     Wanted: Every difference in the engine that makes a difference also makes one on the character sheet (the owner,
-      1 December: "character sheets out"): the 160 still hidden of scripts/sheet-census.ts, chiefly what a condition
-      held does (evasion, all rolls, lost turns, harm at a turn's end: 75), a caster's spell difficulty (27), what can
-      be carried (9), a perk's bonus to a check its holder is untrained in (12), a save of a kind outside the six rows
-      (will), the search, and the level | the sheet census, 1 Dec (yard-1201)
-    Status: open (1 Dec)
+      1 December: "character sheets out"): the 124 still hidden of scripts/sheet-census.ts, chiefly what a condition
+      held does (evasion, all rolls, lost turns, harm at a turn's end, extra and lost attacks, reflection: about 90), a
+      perk's bonus to a check its holder is untrained in (12), resistances a coat gives (7), a save of a kind outside
+      the six rows (will, 6), and the search (3) | the sheet census, 1 Dec (yard-1201)
+    Status: open (1 Dec); advanced 20 Dec (sheet2-1220): 129 → 124, the abilities a card worn gives now shown as acts
+      (CharacterSheet.does, test/features/interface/character-does.pin.test.ts); a caster's spell difficulty and what can
+      be carried were already off the hidden count (the sheet's "Their spells" and "Can carry"), and the spells'
+      difficulty is now said under their heading and on each act whose own differs
     How: a Bearing per reading (Under: what each condition held does, said as MechanicsText says it; Spells: their
       difficulty; Carries: up to N), and a skill row for a check a trait moves though untrained; the ratchet
       (ratchets.json) lowered with each
