@@ -614,3 +614,15 @@ Feature: Character creation
       (asks/2026-12-10-character-page.md)
     Status: open (11 Dec)
     When: M22-beta, World
+
+  @OR-8194 @P3 @requirement
+  Scenario: A deck of multiplicity made by a mage from eleven cards of different names
+    Wanted: A mage holding eleven cards of different names (the arcana, black, major or lesser) may make a deck of multiplicity from them, the cards spent; the deck's use (Orsino's item:deck_of_multiplicity, represented and not executable) made playable as a proof slice. Acceptance: a fragment where a mage with eleven named cards makes the deck and draws from it, and one with ten cannot | the owner, 11 December (asks/2026-12-10-character-page.md)
+    Status: open (11 Dec)
+    When: M22-beta, Game
+
+  @OR-8195 @P3 @requirement
+  Scenario: The cartomancer perk: a build start that begins with a deck of multiplicity
+    Wanted: Perks as fast-tracks to build starts, each testing a part of the game from the start, as the aristocrat begins with the coin to buy anything: the cartomancer (background:cartomancer exists) begins holding a deck of multiplicity (OR-8194). Acceptance: a life begun with the perk holds the deck and can draw from it on its first day | the owner, 11 December (asks/2026-12-10-character-page.md)
+    Status: open (11 Dec)
+    When: M22-beta, Game

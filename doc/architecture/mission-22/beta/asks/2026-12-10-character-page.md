@@ -60,3 +60,25 @@ The call: the seven as lesser arcana (OR-8179): carried, a quality +1, worn in t
 (Spring charisma, Summer strength, Autumn dexterity, Faith wisdom, Hope constitution, Time intelligence); found, never
 bought, rolled on the reference dungeon's and the woods' treasure tables; their faces cropped from their paintings as
 faces.json's are. The zoom to the whole painting goes to the card builder (OR-8188).
+
+## The owner's third and fourth follow-ups (verbatim, 11 December)
+
+> I'm not sure you should find that many cards in the world. I feel like they should be pretty rare, and linked to
+> quest progress, although perhaps not always.
+
+> Maybe if you collect 11 cards with different names, a mage can craft a deck of multiplicity from them. It would be
+> neat to have a cartomancer perk that starts with one; that's kind of my vision of the perks, ie fast-tracks to
+> different build starts that can help test different things. To some extent that's the idea with aristocrat (ie have
+> enough money to test buying anything)
+
+The calls (lead):
+- Rare: the lesser arcana are not rolled, save Autumn alone in the grand tier; Hope is given by Lambert's brother
+  brought up from the deep, Time by Garrick Thorne owning the truth; Spring, Summer and Faith are not dealt until a
+  quest gives each (OR-8179 stays open until they are).
+- The deck of multiplicity (OR-8194): a mage holding eleven cards of different names may make the deck from them (the
+  cards spent). The item exists already as Orsino's (item:deck_of_multiplicity), represented and not executable: its
+  use is to be made playable as one proof slice.
+- The cartomancer perk (OR-8195): a build start that begins with the deck, as the aristocrat begins with the coin to
+  buy anything. The background exists (background:cartomancer, the PHB's backgrounds of learning).
+- Perks as fast-tracks to build starts, each one a way to test a part of the game from the start: a standing direction
+  for the perk map (OR-8195 its first case).
