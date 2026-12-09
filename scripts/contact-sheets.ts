@@ -8,7 +8,8 @@
 //   bun scripts/contact-sheets.ts [--out dir] [--sizes 390x844,820x1180] [--motion full|reduce|both]
 //     [--walks title,make,kept,hour,books] (some of the walks only, for a page change's own sheet: OR-508) [--update]
 //     [--core] (the core pages alone, full size, at 1280×800, 820×1180 and 390×844: OR-1091)
-// A whole run holds the lines below AA to a ratchet that may only fall (OR-506: SheetRatchet).
+// A whole run holds the lines below AA to a ratchet that may only fall (OR-506: SheetRatchet), and the frame's
+// geometry, its breaches by page and size, to another (OR-8297: SheetGeometry, geometry.json).
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -100,9 +101,12 @@ export class ContactSheets {
     console.log(`${shots.length} pictures, ${misses.length} not reached: ${join(out, 'index.html')}`);
     for (const m of misses) { console.log(`  not reached ${m.size} ${m.walk}/${m.step}: ${m.why}`); }
     const failing = shots.reduce((n, s) => n + (s.contrast?.failing ?? 0), 0);
-    const held = SheetRatchet.hold(sizes.join(','), failing, { whole: walks.length === ContactSheets.walks.length
-      && motion === 'full' && !misses.length, update: args.includes('--update') });
-    return shots.length && held && SheetRatchet.heads(shots) ? 0 : 1;
+    const at = { whole: walks.length === ContactSheets.walks.length && motion === 'full' && !misses.length,
+      update: args.includes('--update') };
+    const held = SheetRatchet.hold(sizes.join(','), failing, at);
+    const breaches = shots.reduce((n, s) => n + (s.geometry?.breaches.length ?? 0), 0);
+    const framed = SheetRatchet.hold(sizes.join(','), breaches, at, SheetRatchet.geometry);
+    return shots.length && held && framed && SheetRatchet.heads(shots) ? 0 : 1;
   }
   static commit(): string {
     const git = Bun.spawnSync(['git', 'rev-parse', '--short', 'HEAD']);

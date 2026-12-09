@@ -122,6 +122,7 @@
   "empty-words.similes": {"direction":"min","value":71},
   "empty-words.stock": {"direction":"min","value":9},
   "frame-census": {"direction":"min","value":13},
+  "geometry.1280x800,820x1180,390x844": {"direction":"min","value":53},
   "knowledge-door.[\"src/cli/play-tool.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/cli/play-tool.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/cli/playtext.ts\",\"facts\"]": {"direction":"min","value":1},

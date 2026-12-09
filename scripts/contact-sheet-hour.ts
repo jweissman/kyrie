@@ -77,10 +77,13 @@ export class SheetHour {
   // Whether a check was pictured.
   async talk(): Promise<boolean> {
     const { page, d, cam } = this;
-    const people = (await d.offered()).filter(c => /#talk$/.test(c.id) && !this.talked.has(c.id)).slice(0, 3);
     let first = !this.talked.size;
-    for (const who of people) {
-      if (cam.broken) { return false; }
+    for (let n = 0; n < 3; n++) {
+      // Each read again after the last talk: only one the menu now holds is pressed (the boy had been listed while the
+      // keeper was talked to, and stood on another page of the place's question after it).
+      const held = new Set((await d.inspect()).choices.map(c => c.id));
+      const who = (await d.offered()).find(c => /#talk$/.test(c.id) && !this.talked.has(c.id) && held.has(c.id));
+      if (!who || cam.broken) { return false; }
       this.talked.add(who.id);
       if (!await cam.step(first ? 'talk' : `talk-${who.id.split('#')[0]!.replace(/\W+/g, '-')}`,
         `A conversation: ${who.label}`, () => d.pick(c => c.id === who.id, who.label))) { return false; }
@@ -121,6 +124,10 @@ export class SheetHour {
       const aim = (await d.offered()).find(c => c.id.startsWith('follow:'));
       if (aim) { await d.pick(c => c.id === aim.id, aim.label); }
       for (let n = 0; n < 20; n++) {
+        // A led act that opened a conversation (the map-maker's loft) is left, as a player leaves it, to go on.
+        await d.away();
+        const leave = (await d.offered()).find(c => /#leave$/.test(c.id) && !c.disabled);
+        if (leave) { await d.pick(c => c.id === leave.id, leave.label); }
         const offered = await d.offered(), attack = offered.find(c => /\/0:Attack$/.test(c.id) && !c.disabled);
         if (attack) {
           await d.pick(c => c.id === attack.id, attack.label);

@@ -2200,6 +2200,7 @@
     "test/small/session-copy.test.ts": 1982,
     "test/small/set-upon.test.ts": 1536,
     "test/small/sheet-census.test.ts": 2411,
+    "test/small/sheet-geometry.test.ts": 603,
     "test/small/sheet-tree.test.ts": 2191,
     "test/small/sheet-word-or-number.test.ts": 1451,
     "test/small/shut-told.test.ts": 1614,

@@ -2,29 +2,38 @@ import { join } from 'node:path';
 import type { SheetShot } from './contact-sheet-camera';
 import { Ratchets } from './ratchet-ledger';
 
+// What a ratchet of the sheets counts: its key in the ledger, its words, its row.
+export interface Measure { key: string; said: string; row: string }
+
 // The contact sheets' contrast as a ratchet (OR-506, the coordinator's call of 24 November): the lines below WCAG AA
 // over every page of a whole run may only fall. Kept by the run's sizes (each set of sizes pictures other lines), and
 // held only where the run is whole (every walk, full motion): a run of some walks for a page change's own sheet says
 // its count and holds nothing. A run that finds more than the kept count fails; one that finds fewer says so, and
 // --update writes the lower count.
-//   ratchets.json: contrast.<sizes> holds the lines below AA
+// The frame's geometry is held so too (OR-8297, SheetGeometry): the breaches of the one frame over every page of a
+// whole run may only fall, and are held at none once none is reached.
+//   ratchets.json: contrast.<sizes> holds the lines below AA; geometry.<sizes> the frame's breaches
 export class SheetRatchet {
   static readonly file = join(import.meta.dir, '..', 'ratchets.json');
-  static kept(file = this.file): Record<string, number> {
-    return Ratchets.group('contrast', file);
+  static kept(file = this.file, measure: Measure = SheetRatchet.contrast): Record<string, number> {
+    return Ratchets.group(measure.key, file);
   }
+  static readonly contrast: Measure = { key: 'contrast', said: 'lines below AA', row: 'OR-506' };
+  static readonly geometry: Measure = { key: 'geometry', said: 'breaches of the frame', row: 'OR-8297' };
   // Whether the run holds: its count against the kept one for its sizes, said; a new size set kept as it is found.
-  static hold(sizes: string, failing: number, at: { whole: boolean; update: boolean; ledger?: string }): boolean {
-    if (!at.whole) { console.log(`contrast: ${failing} lines below AA (some walks only: no ratchet)`); return true; }
-    const file = at.ledger ?? this.file, kept = this.kept(file), was = kept[sizes];
+  static hold(sizes: string, failing: number, at: { whole: boolean; update: boolean; ledger?: string },
+    measure: Measure = SheetRatchet.contrast): boolean {
+    const { key, said, row } = measure;
+    if (!at.whole) { console.log(`${key}: ${failing} ${said} (some walks only: no ratchet)`); return true; }
+    const file = at.ledger ?? this.file, kept = this.kept(file, measure), was = kept[sizes];
     if (was !== undefined && failing > was) {
-      console.log(`contrast: ${failing} lines below AA at ${sizes}, more than the ${was} kept (OR-506: it may only fall)`);
+      console.log(`${key}: ${failing} ${said} at ${sizes}, more than the ${was} kept (${row}: it may only fall)`);
       return false;
     }
     if (was === undefined || (failing < was && at.update)) {
-      Ratchets.update({ [`contrast.${sizes}`]: { direction: 'min', value: failing } }, file);
+      Ratchets.update({ [`${key}.${sizes}`]: { direction: 'min', value: failing } }, file);
     }
-    console.log(`contrast: ${failing} lines below AA at ${sizes}${was === undefined ? ', kept' : `, ${was} kept`}`
+    console.log(`${key}: ${failing} ${said} at ${sizes}${was === undefined ? ', kept' : `, ${was} kept`}`
       + `${was !== undefined && failing < was && !at.update ? ' (--update keeps the lower)' : ''}`);
     return true;
   }

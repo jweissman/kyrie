@@ -4,10 +4,12 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import type { MonoDriver } from '../test/support/mono-driver';
 import { SheetContrast, type PageContrast } from './contact-sheet-contrast';
+import { SheetGeometry, type PageGeometry } from './contact-sheet-geometry';
 
 // contrast: each line of the page's text against what is drawn behind it (UI-19: SheetContrast), where it was measured.
+// geometry: the frame's slots measured as boxes, and what breaks the one frame (OR-8297: SheetGeometry).
 export interface SheetShot { size: string; n: number; name: string; file: string; caption: string; walk: string;
-  contrast?: PageContrast }
+  contrast?: PageContrast; geometry?: PageGeometry }
 export interface SheetMiss { size: string; walk: string; step: string; why: string }
 
 // One walk's pictures at one size (see scripts/contact-sheets.ts): each page as it stands once the engine has
@@ -29,7 +31,12 @@ export class SheetCamera {
       console.log(`  contrast not measured: ${String(e).split('\n')[0]}`);
       return undefined;
     });
-    shots.push({ size, n, name, file, caption, walk, ...contrast ? { contrast } : {} });
+    const geometry = await SheetGeometry.measure(this.page).catch((e: unknown) => {
+      console.log(`  geometry not measured: ${String(e).split('\n')[0]}`);
+      return undefined;
+    });
+    shots.push({ size, n, name, file, caption, walk, ...contrast ? { contrast } : {},
+      ...geometry ? { geometry } : {} });
     console.log(`shot ${file}: ${caption}`);
   }
   // A step of the walk, and its picture: false (and nothing more done in this walk) where it could not be taken.
