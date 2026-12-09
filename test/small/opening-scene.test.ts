@@ -34,6 +34,10 @@ describe('an opening in scene form', () => {
     expect(o.source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
     expect(o.source).toMatch(/Rule noon_hangs when .* \{ Slay miller\. Retract noosed\(miller\)\./);
     expect(kyr).not.toMatch(/^\s*(Situation|Topic|Objective|Relation|Entity \w+: fact|Rule noon)\b/m);
+    // A breed before its kind (`two midden rats`, OR-8129): the race rats are the SRD's dire rats, the kind and its
+    // variant.
+    expect(o.source)
+      .toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);
   });
   it('is linted as the world fills it: its company, rooms and binds given, its gear\'s slots and reason filled', () => {
     expect(SceneLint.compiled(['data/openings/oubliette/opening.scene']).filter(f => f.level === 'error')).toEqual([]);

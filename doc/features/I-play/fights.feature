@@ -72,6 +72,21 @@ Feature: Fights that cost
     In: Conflict › Small fights said truly and settled quickly
     Test: has a band of rats lose heart, and is over sooner for it
 
+  Scenario: is the SRD's dire rats, giant fire beetles and human zombies, not Orsino's
+    Spec: test/features/conflict/first-band-costs.pin.test.ts
+    In: Conflict › The barrow's first band costs
+    Test: is the SRD's dire rats, giant fire beetles and human zombies, not Orsino's
+
+  Scenario: costs a first-level company about a quarter of its hit points a fight, and every band costs something
+    Spec: test/features/conflict/first-band-costs.pin.test.ts
+    In: Conflict › The barrow's first band costs
+    Test: costs a first-level company about a quarter of its hit points a fight, and every band costs something
+
+  Scenario: says hard or worse of a band that beats the fragile pair one time in four, and fair only of one that seldom does
+    Spec: test/features/conflict/first-band-costs.pin.test.ts
+    In: Conflict › The barrow's first band costs
+    Test: says hard or worse of a band that beats the fragile pair one time in four, and fair only of one that seldom does
+
   Scenario: says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
     Spec: test/features/conflict/fights-turn.pin.test.ts
     In: Conflict › A fight blows cannot win has a turn in it

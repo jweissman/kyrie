@@ -58,7 +58,7 @@
   }
   // The beast of the woods: it fights for its wallow, and it is there again a season later.
   Person {t}_wood_boar "the old boar of the woods" at {t}_wood_wallow {
-    Role "a boar the size of a pony, grey on the back, one tusk broken off short". Species boar. Numbers 1. Level 2. Temperament territorial. Lair {t}_wood_wallow.
+    Role "a boar the size of a pony, grey on the back, one tusk broken off short". Species boar. Variant wild. Numbers 1. Level 2. Temperament territorial. Lair {t}_wood_wallow.
     Warns "The boar comes up out of the mud all at once, and stands, blowing.".
   }
   Initially Set encounterXp({t}_wood_boar) to 100.

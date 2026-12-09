@@ -1606,6 +1606,7 @@
     "test/features/conflict/parley.pin.test.ts": 3647,
     "test/features/conflict/recruit-arms.pin.test.ts": 2199,
     "test/features/conflict/small-fights.pin.test.ts": 2299,
+    "test/features/conflict/first-band-costs.pin.test.ts": 6450,
     "test/features/conflict/the-banshees-turn.pin.test.ts": 13463,
     "test/features/conflict/words-at-a-cost.pin.test.ts": 1997,
     "test/features/interface/attention-lifecycle.pin.test.ts": 639,
