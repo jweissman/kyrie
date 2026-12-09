@@ -81,7 +81,7 @@
   /* Creation's question on one line across the page, as a place's name is (at 36% of the width it had wrapped under
      the line beneath it). */
   .composed .ask { width: auto; right: 10%; max-width: none; }
-  .composed .composed-col { top: calc(max(72px, 9vh) + 64px); }
+  .composed .composed-col { top: calc(var(--page-top) + 64px); }
   /* Options on the folio: its name and rows a size up, as the Book's are. */
   [data-theme="folio"] .folio-sheet h1 { font-size: 44px; }
   [data-theme="folio"].options-page .colophon { font-size: 17px; }

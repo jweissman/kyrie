@@ -570,6 +570,15 @@
   :root .fight.layout-field > .slot > .moves { grid-column: 2; grid-row: 6; align-self: stretch; min-height: 0;
     overflow-y: auto; padding-top: 0; }
 }
+/* The hand scrolls within itself, its foot at the safe zone's foot: the zone's margin outside its box, never padding
+   inside it (a scroller shows its padding, and the last row, "Let Roger fight this turn", had been drawn in the outer
+   tenth at every size: OR-8297's census). Its fade says there is more (Scrolled). */
+:root .fight.layout-field > .slot > .moves { padding-bottom: 0; margin-bottom: var(--safe-b); }
+/* Upright or narrow, the page one column: the hand gives way and scrolls rather than running past the window's foot
+   (at 820 by 1180 "Let Roger fight this turn" had stood under it), as on a phone. */
+@media (max-width: 899px), (orientation: portrait) {
+  :root .fight.layout-field > .slot > .moves { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+}
 /* A short stage (a laptop's 1366 by 650, six foes, the larger type): the foes' cards close set, so that six are in view
    at once, each still its name and how hurt, its bar and what it means to do. */
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {

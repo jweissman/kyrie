@@ -31,6 +31,10 @@
      it (see Shell.Safe), and the checks measure against what it draws. A painting goes to the edge. */
   --safe-t: max(10vh, calc(env(safe-area-inset-top) + 8px)); --safe-r: max(10vw, calc(env(safe-area-inset-right) + 8px));
   --safe-b: max(10vh, calc(env(safe-area-inset-bottom) + 8px)); --safe-l: max(10vw, calc(env(safe-area-inset-left) + 8px));
+  /* A page's question stands this far down, the line over it (a making's stages) at the safe zone's top: one line for
+     every page that places its parts from the top (OR-8297's census: the stages at max(72px, 9vh) - 30px had stood above
+     the zone on every page of the making). */
+  --page-top: calc(var(--safe-t) + 30px);
   /* Ground and surfaces, darkest to lightest: the room, the stage, a raised control, one lifted under the hand. */
   --ground: #0A0B0E; --surface: #121318; --raised: #191B21; --lift: #22252D; --deep: #07080A;
   /* The inks (OR-506: every text at least 4.5:1 on the ground; the second design opinion, 24 November: the body a warm
