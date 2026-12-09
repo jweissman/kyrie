@@ -47,3 +47,13 @@ Well, that's too confusing. Arcane monk should be a monk feat, not mage I think.
 - **The Mystic is the monk's path, not a feat open to every calling** (OR-8166 amended): what was gated on the mystic
   calling reads "has the Mystic path" (OR-8165).
 
+**The owner, again**, verbatim:
+
+````text
+Let's call the arcane monk the 'guru' and the iron hand just 'the teacher' with an epic version 'the master' (available if you've gathered all these build feats and completed monk's paragon quest)
+````
+
+**Named:** the monk's paths are the Mystic, the Guru (arcane ki), the Hermit, the Teacher (the unarmed body) and the
+Seeker. The Master is the Teacher's epic form, open to a monk who has gathered all the paths' build feats and completed
+the monk's paragon quest (OR-8169).
+

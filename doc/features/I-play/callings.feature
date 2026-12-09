@@ -143,11 +143,17 @@ Feature: Each calling with something of its own
     Status: open (10 Dec)
 
   @OR-8168 @P3 @direction
-  Scenario: The monk's path at the second level: the Mystic, the Arcane Monk, the Hermit, the Iron Hand or the Seeker
+  Scenario: The monk's path at the second level: the Mystic, the Guru, the Hermit, the Teacher or the Seeker
     Wanted: An unusually broad early choice for the monk (the owner, 10 December): the Mystic (psionic, the SRD psion),
-      the Arcane Monk (arcane ki, a short list cast spontaneously, no thermal shaping, spells that feed the body and the
-      fist), the Hermit (divine, prayers of its own: healing, warding, sanctuary), the Iron Hand (the SRD monk's unarmed
+      the Guru (arcane ki, a short list cast spontaneously, no thermal shaping, spells that feed the body and the
+      fist), the Hermit (divine, prayers of its own: healing, warding, sanctuary), the Teacher (the SRD monk's unarmed
       fighting at its fullest) and the Seeker (perception, the senses, skills and lore); each changing the build from
       the second level, proved by a player who takes it and meets its first gift | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
+    Status: open (10 Dec)
+
+  @OR-8169 @P3 @direction
+  Scenario: The Master, the Teacher's epic form, after every path's build feats and the monk's paragon quest
+    Wanted: An epic monk's form (the owner, 10 December): open to a monk who has gathered all the monk's paths' build
+      feats and completed the monk's paragon quest; the Teacher's discipline at its height | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
     Status: open (10 Dec)
 
