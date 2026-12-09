@@ -23,6 +23,26 @@ Module world_belief "What people hold true, and how they come to let it go" {
   Rule overheard when heardOf(?a, ?f) and overhears(?k) and together(?k, ?a) and able(?k) and not heardOf(?k, ?f) {
     Assert heardOf(?k, ?f).
   }
+  // What tells against a claim, once heard of by one who holds it, is a reason the world gave (the fading folk hero,
+  // 10 December: the children told that Garrick Thorne's sword hand shakes): it shakes them a degree, once for each
+  // such fact (heeded), and a claim let go for it stays let go (reasoned; see sway_wears_off). Before let_go, so that a claim
+  // shaken to nothing is let go in the same act (the module's rules fire once, in the order written).
+  Relation heeded(group, entity).
+  Rule refuted_heard when believes(?g, ?c) and refutes(?f, ?c) and heardOf(?g, ?f) and not heeded(?g, ?f) {
+    Assert heeded(?g, ?f). Assert reasoned(?g, ?c). Decrease conviction(?g, ?c) by 1.
+  }
+  // What bears a claim out (supports: the pelts on a door, a kill come upon), once heard of or seen by one who holds
+  // it, holds them the firmer, to the third degree; by one who doubts it for no reason the world gave, it is believed
+  // again, shaken. Forged evidence bears a claim out as well as true: the world keeps whether it was forged.
+  Relation supports(entity, claim).
+  Rule borne_out when believes(?g, ?c) and supports(?e, ?c) and heardOf(?g, ?e) and not heeded(?g, ?e)
+    and conviction(?g, ?c) < 3 {
+    Assert heeded(?g, ?e). Increase conviction(?g, ?c) by 1.
+  }
+  Rule believed_again when doubts(?g, ?c) and supports(?e, ?c) and heardOf(?g, ?e) and not heeded(?g, ?e)
+    and not reasoned(?g, ?c) {
+    Assert heeded(?g, ?e). Retract doubts(?g, ?c). Assert believes(?g, ?c). Set conviction(?g, ?c) to 1.
+  }
   Rule let_go when believes(?g, ?c) and conviction(?g, ?c) < 1 { Retract believes(?g, ?c). Assert doubts(?g, ?c). }
   Rule sway_wears_off when doubts(?g, ?c) and swayedBy(?g, ?c, ?a) and not reasoned(?g, ?c) and untilLight(clock) == 1 {
     Retract doubts(?g, ?c). Retract swayedBy(?g, ?c, ?a). Assert believes(?g, ?c). Set conviction(?g, ?c) to 2.

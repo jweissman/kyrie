@@ -113,6 +113,8 @@ import kept from '../../ratchets.json';
 // 322 → 324: what an act did, told after its own words, on the belongings, and an act told alike by the page, the
 // runner and the terminal, on the kernel (told-1215, OR-8131, OR-8135).
 // 325 → 326: a site's way out toward the town, on the kernel alone (stop-1208, OR-8094).
+// 326 → 327: belief moved by the world (a refuting fact heard, evidence heard of), on the belief package alone
+// (belief-1217, the corpus thread).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

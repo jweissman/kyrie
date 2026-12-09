@@ -70,3 +70,13 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       adventure's knowledge reads and writes through belief.kyr (believes, conviction, refutes, heardOf, passesTo); the
       census counts adventures still on private knowledge relations, a ratchet that only falls | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
     Status: open (10 Dec)
+
+  Scenario: moves a belief by the world: a refuting fact heard shakes it, evidence heard of holds it firmer
+    Spec: test/small/belief-laws.test.ts
+    In: belief moved by the world
+    Test: shakes a claim a degree when a fact against it is heard, once, and the second such telling changes nothing
+    Sources: the corpus thread's first laws (doc/design/worked-example-2026-12-10-fading-hero.md, gaps 4 and 5; OR-8164,
+      OR-8158): data/rules/belief.kyr's refuted_heard (a refuting fact heard: a degree, once a fact, a reason kept),
+      borne_out (evidence heard of: a degree, to the third) and believed_again (one who doubts without a reason); on the
+      kernel and belief alone
+
