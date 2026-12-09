@@ -59,4 +59,28 @@ describe('a question led with', () => {
     await t.perform(row.for!);
     expect(t.world.related('knows').some(r => r.args[1] === 't__mill_burned')).toBe(true);
   });
+  // The four's title of a talk led for a question names whom it asks once and keeps the question whole: "Absalom
+  // Gosse: Gosse what has happened" (OR-2340) and a row cut to "Ask Finnan" (OR-1132).
+  it('names whom it asks once, and keeps the question whole', async () => {
+    const t = await Tiny.start(`
+      Place vale "Oakhythe" is settlement.
+      Place verge "the herb-garden" is room within vale at 0, 0 outdoors.
+      Company party "You" of 1 at verge.
+      Person finnan "Finnan" at verge { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
+      Person gosse "Absalom Gosse" at verge { Role "a ringleader". Ancestry human. Peaceable. Pronouns he. }
+      Entity woods_old: fact "The old woods are older than the town.".
+      Topic ask_woods with finnan "Ask Finnan about the old woods" when true once {
+        Says "'Older than the town,' she says.". On discuss { Assert knows(actor, woods_old). }
+      }
+      Topic ask_gosse with gosse "Ask Gosse what has happened" when true once {
+        Says "'Ask the river,' he says.". On discuss { Assert knows(actor, woods_old). }
+      }
+      Goal false.`);
+    const called = (who: string) => Doable.of(t.glance, t.screen).find(r => r.id === `t__${who}#talk`)?.called;
+    expect(called('gosse')).toBe('Absalom Gosse: what has happened');
+    expect(called('finnan')).toBe('Talk to Finnan — ask about the old woods');
+    const asked = Doable.of(t.glance, t.screen).map(r => r.label);
+    expect(asked).toContain('Ask Finnan about the old woods');
+    expect(asked).toContain('Ask Gosse what has happened');
+  });
 });
