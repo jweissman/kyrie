@@ -61,6 +61,24 @@ run 8 to 15 minutes past the rest; the branch's own push started no run.
    had stopped arch1's landing (12 December, "STOP: test/fixtures/kyr-corpus-digest.json"); either side is taken and
    the digest written again from the tree, as the other generated files are.
 
+7. **check:fast's memory** (the owner, 12 December: "Why does check:fast exhaust 2gb heap? Doesn't it just run
+   ultrafast tests?"). It does not: check:fast is the haystack, tsc twice (the root and the web), ESLint with
+   type-aware rules, then test:ultrafast (bun test --no-isolate, in parallel workers). Measured peaks:
+
+   | Step | Warm | Cold (a new worktree, a gate) |
+   |---|---|---|
+   | haystack | 157 MB, 0.4 s | the same |
+   | tsc (root, web) | 1.5 GB, 10.8 s both | 2.6 GB and 42 s (root), 1.3 GB and 19 s (web) |
+   | ESLint (type-aware) | 245 MB, 3.1 s | 3.5 GB, 73 s |
+   | test:ultrafast | 545 MB, 3.6 s | the same |
+
+   The heap goes to the two TypeScript programs (tsc's, and typescript-eslint's own, 5,232 files each), not to the
+   tests. Every gate ran them cold: the cache seed had stood from 27 November (tsc rechecks every file a changed one
+   reaches, and twelve days of landings reach nearly all), and ESLint's cache is valid only for the root it was made
+   in, which a gate named for each landing never repeated. Cut (loop2-1212): the gate keeps the seed fresh after each
+   check:fast it passes (a seed at most one landing behind), and gates in one fixed worktree (wt-gate) whose ESLint
+   cache the seed keeps.
+
 ## Proposed (not yet done)
 
 - **Split the declarations test** ("a drawn country's declarations made as values", 139 s) by country, as the gold's

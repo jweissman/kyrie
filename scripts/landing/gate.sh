@@ -10,7 +10,9 @@ L=$(cd "$(dirname "$0")" && pwd)
 W=${KYRIE_WORKTREES:-/var/tmp/kyrie}; S=${KYRIE_LOGS:-$W/logs}; mkdir -p "$S"
 R=$(git -C "$L" worktree list --porcelain | awk 'NR == 1 { print $2 }')
 src=$W/${WT:?}; sha=${SHA:-$(git -C "$src" rev-parse HEAD)} || exit 9
-G=$W/wt-gate-${TAG:?}
+# One fixed worktree for every gate (12 December): ESLint's cache is valid only for the root it was made in, so a
+# worktree named for each landing linted cold every time (3.5 GB, 73 s); the gate's own is kept with the seed.
+: "${TAG:?}"; G=$W/wt-gate
 : > "$S/${TAG}-run.log"
 echo "gating $sha" >> "$S/${TAG}-run.log"
 git -C "$R" worktree remove --force "$G" 2> /dev/null
@@ -28,6 +30,8 @@ for g in check:fast test:small; do
     "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?; fi
   echo "$g exit $r" >> "$S/${TAG}-run.log"
   [ $r -ne 0 ] && done_ 1
+  # A passed check:fast leaves the worktree's caches warm: kept as the seed for the next worktree and gate.
+  [ "$g" = check:fast ] && "$L/../machine/cache-seed.sh" out "$G" >> "$S/${TAG}-run.log" 2>&1
 done
 # Main may have moved while the gates ran: rebased again with the register's resolver, so land.sh's own rebase meets
 # nothing (and land.sh runs check:fast again when main moved).
