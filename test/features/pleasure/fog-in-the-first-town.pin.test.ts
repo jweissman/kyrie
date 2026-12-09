@@ -59,9 +59,8 @@ describe('Pleasure › The antler tavern (a Fun Friday)', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/ranger/Wenna']));
     const r = new Runner(journey.session), c = journey.session.campaign;
     let s = await RunnerFind.act(r, said(r), /^To Finnan's house/);
-    // Asked by its row, or by his talk where it is one of the four led for it, which asks it at one press (FourAsks,
-    // OR-2324): since the aim to ask Finnan folds into his talk (OR-8069), Oswy's talk is one of the four.
-    s = await RunnerFind.act(r, s, /^(Ask Oswy Hart about the antlers|Talk to Oswy Hart$)/);
+    // Asked within his talk: "Talk to Oswy Hart" among the four only opens it, as it says (OR-8201).
+    s = await RunnerFind.act(r, s, /^Ask Oswy Hart about the antlers/);
     expect(text(s)).toContain("The seventeenth isn't delighting nobody.");
     s = await RunnerFind.act(r, s, /^To the bare room over the taproom/);
     s = await RunnerFind.act(r, s, /^Ask Bet Hart what the room should be/);
