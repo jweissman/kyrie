@@ -16,6 +16,9 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // 8765 (8755) and its run-ons 3375 (3374), and the first hour's clusters 103 (101) and run-ons 64 (63).
 // Then lowered as the first deep's three approaches said their way in fewer words (overused 8762, first hour 506),
 // and to 8759 when Cleave's dialogue was raised into scene scripts, and 8756 as raise-1214's were.
+// Lowered again (defects-1223, OR-7226) once a mark after a dash closed a speech broken off: the narration after
+// such a line had been read as speech, its marks paired wrong (clusters 1434, overused 8745, run-ons 3364, lists 1335,
+// clutter 926).
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
   corpus: Ratchets.group('speech.corpus') as SpeechCount,
   firstHour: Ratchets.group('speech.firstHour') as SpeechCount,
