@@ -192,3 +192,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/features/world/the-tally-board.pin.test.ts
     In: World › The tally-board
     Test: every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one
+
+  Scenario: keeps the town's news of who came in below from a company still in the deep
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: keeps the town's news of who came in below from a company still in the deep
