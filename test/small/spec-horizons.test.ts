@@ -147,7 +147,6 @@ import kept from '../../ratchets.json';
 // +1: an aim toward a place under the ground gilded from the place above, on the probing (defects-1224, OR-1991).
 // +1: a find put on a shelf, said so by the one schema, on the belongings (defects-1225, OR-8203).
 // +1: a row titled for asking someone to join joins them at its press, on the inhabitants (defects-1225, OR-8017).
-// +1: the gold through a talk nothing in it advances, on the inhabitants (defects-1226, OR-7914).
 // +1: something given to who wants it, and handed back, on the belongings (defects-1226, FH-20).
 // +1: a mark's promise read whole (a press's every event, a telling's sway), on the inhabitants (OR-8303, OR-8304).
 describe('the specs by horizon', () => {
