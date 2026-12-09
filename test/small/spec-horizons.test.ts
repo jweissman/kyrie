@@ -126,6 +126,7 @@ import kept from '../../ratchets.json';
 // 329 → 330: what a rest and a meal mend, said on their rows, on the care, the needs and the belongings
 // (polish-1219, OR-6189).
 // 330 → 331: the pack in the dark, its flames alight, on the belongings and the services (polish-1219, OR-6187).
+// 331 → 332: a lantern lit told once, on the belongings and the services (polish-1219, OR-6186).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
