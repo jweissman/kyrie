@@ -603,3 +603,14 @@ Feature: Character creation
     Wanted: A scribe begins with quills and ink, a herb-wife with a knife and twine, each calling and profession with the tools its work names, and each tool read by an act or a check (a tool that helps nothing is a prop). Acceptance: a census of every starting kit, no piece unread | the owner, 10 December (asks/2026-12-10-character-page.md)
     Status: open (10 Dec)
     When: M22-beta, Game
+
+  @OR-8179 @P2 @requirement
+  Scenario: The lesser arcana: seven cards from the old masters, a quality for carrying each
+    Wanted: Spring, Summer and Autumn (with the black Winter, the four seasons), Faith, Hope and Time, each an old master's
+      painting of the corpus cropped to a card; carried, a quality one higher, worn in the charm slot two (Spring charisma,
+      Summer strength, Autumn dexterity, Faith wisdom, Hope constitution, Time intelligence); found, never bought, on the
+      reference dungeon's and the woods' treasure tables (Deem). Acceptance: a fragment where carrying each raises its
+      quality and wearing it raises it more, and the tables' census holds each card | the owner, 10 December
+      (asks/2026-12-10-character-page.md)
+    Status: open (11 Dec)
+    When: M22-beta, World
