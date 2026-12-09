@@ -5,7 +5,7 @@ import { StockOpenings } from '../../src/world/stock-openings';
 
 // Why the life is in the mill's toll-pit is its origin's (OR-8022): a reason in the oubliette's module for each origin
 // the reference country offers (order, map, lost; the wanderer and the debt the default's), each a fact the life knows,
-// said in the dark, and read by the deed that wins Wenna. And the band the prose counts is the band the world fights.
+// said in the dark by Wenna's voice (the oubliette as a situation, OR-8322), and read again later (the yard, the cellar). And the band the prose counts is the band the world fights.
 // Read from the files, no world: the Kyr beside the script, and the module lowered from both (the reasons are the
 // script's facts, OR-8097).
 const source = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
@@ -13,19 +13,19 @@ const lowered = (await StockOpenings.load(NodeBundleSource.shared, 'oubliette'))
 // The pit's choices are written under its pages in the script (OR-8097).
 const script = readFileSync('data/openings/oubliette/opening.scene', 'utf8');
 describe("the mill's reason for coming", () => {
-  it('writes each reference origin its own reason, a known fact said in the dark and read by a deed', () => {
+  it('writes each reference origin its own reason, a known fact said in the dark and read again later', () => {
     expect(['wanderer', 'debt', 'order', 'map', 'lost'].map(o => StockOpenings.reason(lowered, o)))
       .toEqual(['default', 'default', 'order', 'map', 'lost']);
     expect(source).toContain('Initially Assert knows(party, why_{reason}).');
     for (const r of ['default', 'order', 'map', 'lost']) {
       expect(lowered).toMatch(new RegExp(`Entity why_${r}: fact "`));
 
-      // Said in the script's words: its glossary's reason, and the deed that reads it.
+      // Said in the script's words: its glossary's reason, said in the dark and read again by a later line.
       const reason = new RegExp(`^(your reason is [^:]+): knows\\(you, why_${r}\\)$`, 'm').exec(script)?.[1];
       expect(reason).toBeDefined();
-      expect(script).toContain(`[when Wenna can be won and ${reason};`);
-      // Said in the dark through the grate, as lines heard (OR-8097: speech as lines).
-      expect(script).toMatch(new RegExp(`^\\[when no match is struck yet and ${reason}\\] [A-Z]+ \\(through the grate`, 'm'));
+      expect(script.split(`and ${reason}`).length).toBeGreaterThan(2);
+      // Said in the dark by Wenna, as a line heard (OR-8097: speech as lines; heard in the dark, ScenePages.heard).
+      expect(script).toMatch(new RegExp(`^\\[when no match is struck yet and ${reason}\\] WENNA \\(in the dark`, 'm'));
     }
   });
   it("gates the ford road on Morrow holding the yard, in the module's own words", () => {
