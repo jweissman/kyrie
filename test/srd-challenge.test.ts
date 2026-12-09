@@ -14,19 +14,22 @@ import { Challenge } from '../src/world/challenge';
 // Measured for the fell owlbear by the SRD's numbers (20 November, case 62): 8, the SRD's challenge 4 for a company of
 // four met by one warrior alone. The long centipede (21 November, case 63): a third, as the SRD's challenge 1/2; the
 // midden rat (case 64): a third, as the SRD's 1/3; the wild boar (case 65): 2, the SRD's 2.
+// Measured again under the SRD's arithmetic (srd-b-1224: a fighter's d10 and the floored modifier): the lone warrior
+// is weaker, and the barrow ghoul is 3 at the first rank and 2 at the fifth (a second-level warrior wins half of its
+// fights, a first-level one 0.4); Orsino's ghoul a quarter.
 describe('the challenge of the SRD kinds', () => {
   it('measures each of them, and none by its base', () => {
     for (const kind of ['unicorn', 'ghoul/barrow', 'golem/flesh', 'owlbear/fell',
       'centipede/long', 'rat/midden', 'boar/wild']) {
       expect([kind, Challenge.measured(kind)]).toEqual([kind, true]);
     }
-    // The barrow ghoul is twice Orsino's: one first-level warrior, against half of one for the base.
-    expect([Challenge.of('ghoul/barrow'), Challenge.of('ghoul')]).toEqual([1, 0.5]);
-    expect(Challenge.of('ghoul/barrow', 5)).toBe(1);
+    // The barrow ghoul is far beyond Orsino's: three first-level warriors' worth, a quarter of one for the base.
+    expect([Challenge.of('ghoul/barrow'), Challenge.of('ghoul')]).toEqual([3, 0.25]);
+    expect(Challenge.of('ghoul/barrow', 5)).toBe(2);
   }, 60000);
-  it('measures the ghoul as a first-level match, but not a pair as one', () => {
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 2 }, BestiaryTool.measured)).toBeLessThan(0.5);
+  it('measures the ghoul as a second-level warrior\'s match, beyond a first-level one', () => {
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
   }, 60000);
   it('feels a level apart: the wild boar beats a first-level warrior, not a second-level one', () => {
     expect(Challenge.of('boar/wild')).toBe(2);
