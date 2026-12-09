@@ -123,6 +123,8 @@ import kept from '../../ratchets.json';
 // on the belongings and the probing (polish-1219, OR-1781, OR-7538).
 // 328 → 329: a herb that says what it is for where it is offered, on the growing and the services (polish-1219,
 // OR-6188).
+// 329 → 330: what a rest and a meal mend, said on their rows, on the care, the needs and the belongings
+// (polish-1219, OR-6189).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

@@ -181,6 +181,7 @@ Module belongings "What the company carries" {
   // not, and is the company's meal: one act for it, not a "Use … on" beside an "Eat" (the adit's bait-bag had both).
   Relation food(itemkind).
   Action eat_item(actor: group, dose: item, form: itemkind, eater: member) "Eat {dose}" {
+    Description "Eaten now, it is the company's meal: hunger lifts, and no ration is eaten for a day. It mends no wound.".
     Time 5 minutes.
     Requires able(actor) and memberOf(eater, actor) and awake(eater) and ownedItem(dose, eater) and itemKind(dose, form)
       and food(form).
