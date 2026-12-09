@@ -119,7 +119,8 @@
   }
   // The brother himself (OR-2132: "If we find him, we bring him up" had been a talk whose words were all it did): he
   // reached the bottom he meant to, and lies there with a broken leg, living on the seep and the moss. Found, he is
-  // brought up one of three ways, each read later at the Company's house: carried up on a rope, his leg bound with
+  // brought up one of three ways, each read later at the Company's house, and gives the card that kept him, Hope (a
+  // lesser arcanum: OR-8179, the cards given by quests): carried up on a rope, his leg bound with
   // herbs so that he walks out beside the company, or sent up with {name}, who goes with him and is the company's no
   // more. Brought up, {name} has no one left below to go on after.
   Person {w}_wt_brother "{name}'s brother" at {last} { Role "a delver of the Company, lying hurt, one leg splinted with a lamp-pole". Ancestry {folk}. Level 1. Peaceable. Pronouns he. }
@@ -128,8 +129,8 @@
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, rope) and not {w}_wt_saved(actor).
     Time 2 hours.
     Resolve check(actor, brawn, dc_fair).
-    On success { Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Retract at(actor, site). Assert at(actor, {house}). Assert {w}_wt_saved(actor). }
-    Result "You bring him up level by level on the rope, his weight on your shoulder. At the top you lay him by the Company's fire.".
+    On success { Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Retract at(actor, site). Assert at(actor, {house}). Assert {w}_wt_saved(actor). Give lesser_hope to actor. }
+    Result "You bring him up level by level on the rope, his weight on your shoulder. At the top you lay him by the Company's fire. He gives you the card that kept him: Hope.".
     Otherwise "Halfway up the first shaft the rope slips, and you let him down again as gently as you can. Not like that.".
   }
   Action {w}_wt_bind(actor: group, site: place) "Bind {name}'s brother's leg with herbs, so that he can walk out with you" {
@@ -142,10 +143,10 @@
     Speaker {w}_waiting.
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and travelsWith({w}_waiting, actor) and not {w}_wt_saved(actor).
     Time 10 minutes.
-    On success { Retract travelsWith({w}_waiting, actor). Retract at({w}_waiting, site). Assert at({w}_waiting, {house}). Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(actor). Assert {w}_wt_settled(actor). }
-    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. 'Go on without me.' The two of them go back toward the stair, slowly.".
+    On success { Retract travelsWith({w}_waiting, actor). Retract at({w}_waiting, site). Assert at({w}_waiting, {house}). Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(actor). Assert {w}_wt_settled(actor). Give lesser_hope to actor. }
+    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. His brother gives you the card that kept him: Hope. The two of them go back toward the stair, slowly.".
   }
-  Rule {w}_wt_walked_home when travelsWith({w}_wt_brother, party) and at(party, {house}) and not {w}_wt_saved(party) says "{name}'s brother lowers himself onto the bench by the Company's fire. 'Home,' he says." { Retract travelsWith({w}_wt_brother, party). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(party). }
+  Rule {w}_wt_walked_home when travelsWith({w}_wt_brother, party) and at(party, {house}) and not {w}_wt_saved(party) says "{name}'s brother lowers himself onto the bench by the Company's fire. 'Home,' he says. He gives you the card that kept him: Hope." { Retract travelsWith({w}_wt_brother, party). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(party). Give lesser_hope to party. }
   Observe {w}_wt_brothers at {house} as fixture when {w}_wt_saved(party) and at({w}_wt_brother, {house}) "{name}'s brother sits by the Company's fire with his leg up. He tells anyone who will listen what lies at the bottom of {site}.".
 // The ledge companion's arc, whichever waits there (OR-7452): what the turn bound them to, played out. Bound for the
 // deep, at the last level {he} says so; an hour on, unless talked out of it, {he} goes on alone into the dark and is

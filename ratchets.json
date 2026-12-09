@@ -512,7 +512,7 @@
   "repetition-census.told": {"direction":"min","value":27},
   "repetition-census.unchosen": {"direction":"min","value":2},
   "sheet-census.dead": {"direction":"min","value":1},
-  "sheet-census.hidden": {"direction":"min","value":138},
+  "sheet-census.hidden": {"direction":"min","value":129},
   "sheet-census.unread": {"direction":"min","value":14},
   "spec-horizons.horizon": {"direction":"max","value":339},
   "spec-horizons.rules": {"direction":"min","value":86},

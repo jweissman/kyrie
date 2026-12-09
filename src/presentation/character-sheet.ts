@@ -4,6 +4,7 @@ import { Canon } from '../canon/canon';
 import { Content } from '../content';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
+import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Checks } from '../rules/checks';
 import { Advancement } from '../rules/advancement';
@@ -238,6 +239,9 @@ export class CharacterSheets {
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },
       ...this.quick(f), ...this.proof(f),
       { label: 'Hit points', value: `${c.state.hp} of ${f.maxHp}` }, ...this.drained(catalog, c, f.level),
+      // What they can carry, and what they do (Burden: ten and twice their strength; a belt, a card of Summer, a perk
+      // that raises it showed nowhere on the sheet: the sheet census's capacity, OR-8179).
+      { label: 'Can carry', value: `${Burden.capacity(catalog, c)}, carrying ${Burden.load(catalog, c)}` },
       { label: 'Each level adds', value: `1d${Canon.classes[c.classId ?? '']?.hitDie ?? 6}`
         + `${Fighting.statMod(c.base.constitution) ? ` ${this.signed(Fighting.statMod(c.base.constitution))}` : ''}`
         + ' hit points' }];

@@ -1,5 +1,5 @@
 {
- "about": "The arcana's faces (the owner, 29 November; doc/design/arcana-2026-11-29.md): the twenty-two major arcana, each an old master's painting of the corpus (assets/portraits, assets/bg; the page reads web/reader/paintings/<painting>.webp) chosen by its subject, cropped as a card (crop: the fraction of the painting's width and height, a card of 128 by 200), with its meaning upright and reversed and its game effect stated; the further cards of rituals and of events, from paintings of rituals and events the owner named; and the black cards, the dark suit apart from the twenty-two (data/catalog/items/arcana.json; the first three cells of assets/cards.png, each later one a sheet of its own, assets/<id>.png). built: whether its game effect is built yet (data/generation/town/neighbours.kyrt's table, data/rules/arcana.kyr); the rest are stated, to be built (OR-2584). found: the cards come by apart from the twenty-two and the black cards, each by its catalog id (data/catalog/items/arcana.json) and an old master's painting cropped as a card (the Wick: the wizard, the hooded man at the table's end bowed over his book). elsewhere: the files that already show its painting, at the time it was chosen.",
+ "about": "The arcana's faces (the owner, 29 November; doc/design/arcana-2026-11-29.md): the twenty-two major arcana, each an old master's painting of the corpus (assets/portraits, assets/bg; the page reads web/reader/paintings/<painting>.webp) chosen by its subject, cropped as a card (crop: the fraction of the painting's width and height, a card of 128 by 200), with its meaning upright and reversed and its game effect stated; the further cards of rituals and of events, from paintings of rituals and events the owner named; and the black cards, the dark suit apart from the twenty-two (data/catalog/items/arcana.json; the first three cells of assets/cards.png, each later one a sheet of its own, assets/<id>.png). built: whether its game effect is built yet (data/generation/town/neighbours.kyrt's table, data/rules/arcana.kyr); the rest are stated, to be built (OR-2584). found: the cards come by apart from the twenty-two and the black cards, each by its catalog id (data/catalog/items/arcana.json) and an old master's painting cropped as a card (the Wick: the wizard, the hooded man at the table's end bowed over his book). elsewhere: the files that already show its painting, at the time it was chosen. The lesser arcana (OR-8179) are found cards too: Spring, Summer, Autumn, Faith, Hope and Time, each an old master's allegory.",
  "major": [
   {
    "n": 0,
@@ -1088,6 +1088,72 @@
     "x": 0,
     "y": 0,
     "w": 0.746,
+    "h": 1
+   }
+  },
+  {
+   "id": "lesser_spring",
+   "name": "Spring",
+   "painting": "spring",
+   "crop": {
+    "x": 0,
+    "y": 0.25,
+    "w": 1,
+    "h": 0.698
+   }
+  },
+  {
+   "id": "lesser_summer",
+   "name": "Summer",
+   "painting": "summer",
+   "crop": {
+    "x": 0.05,
+    "y": 0,
+    "w": 0.863,
+    "h": 1
+   }
+  },
+  {
+   "id": "lesser_autumn",
+   "name": "Autumn",
+   "painting": "autumn",
+   "crop": {
+    "x": 0.221,
+    "y": 0,
+    "w": 0.779,
+    "h": 1
+   }
+  },
+  {
+   "id": "lesser_faith",
+   "name": "Faith",
+   "painting": "faith",
+   "crop": {
+    "x": 0.06,
+    "y": 0,
+    "w": 0.812,
+    "h": 1
+   }
+  },
+  {
+   "id": "lesser_hope",
+   "name": "Hope",
+   "painting": "hope",
+   "crop": {
+    "x": 0,
+    "y": 0.05,
+    "w": 1,
+    "h": 0.891
+   }
+  },
+  {
+   "id": "lesser_time",
+   "name": "Time",
+   "painting": "time",
+   "crop": {
+    "x": 0.12,
+    "y": 0,
+    "w": 0.759,
     "h": 1
    }
   }

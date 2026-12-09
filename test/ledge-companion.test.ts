@@ -98,6 +98,8 @@ describe('the companion on the ledge above the first deep', () => {
     await t.play('>p__far', '>p__ledge', '>p__house');
     expect(Ledge.holds(t, 'ledge_wt_saved')).toBe(true);
     expect(t.where('p__ledge_wt_brother')).toBe('p__house');
+    // And the card that kept him, Hope (OR-8179).
+    expect(t.world.test(ModuleWriter.call('holding', 'party', 'lesser_hope'))).toBe(true);
     await t.play('Ask Lambert what he means to do now');
     expect(Ledge.holds(t, 'ledge_wt_bound_home')).toBe(true);
     expect(Ledge.holds(t, 'ledge_wt_bound_deep')).toBe(false);
