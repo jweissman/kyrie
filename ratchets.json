@@ -18,6 +18,7 @@
   "adventure-census.s7.open": {"direction":"max","value":1},
   "adventure-census.s7.placed": {"direction":"max","value":58},
   "answer-census.mean": {"direction":"min","value":2.62},
+  "atlas-honesty.all": {"direction":"min","value":10},
   "canon-ports.character ontology": {"direction":"min","value":53},
   "canon-ports.fantasy rules": {"direction":"min","value":24},
   "canon-ports.resolution": {"direction":"min","value":30},

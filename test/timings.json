@@ -2201,6 +2201,7 @@
     "test/small/set-upon.test.ts": 1536,
     "test/small/sheet-census.test.ts": 2411,
     "test/small/sheet-geometry.test.ts": 603,
+    "test/small/atlas-honesty.test.ts": 371,
     "test/small/rail-marks.test.ts": 734,
     "test/small/sheet-tree.test.ts": 2191,
     "test/small/sheet-word-or-number.test.ts": 1451,
