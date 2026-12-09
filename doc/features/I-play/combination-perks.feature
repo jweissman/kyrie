@@ -39,3 +39,9 @@ Feature: Combinations of a life's properties that grant perks of their own
     Spec: test/small/perk-forms.test.ts
     In: a perk at every level
     Test: offers "Howdy, Sheriff" only to a life of the law begun in the desert, first among the rest
+
+  @OR-8356 @P3 @direction
+  Scenario: Alchemy in play: two reagents make a third by the objects and elements algebras
+    Wanted: A bench as an activity; two found reagents combined by the algebra, a discovery a rule the character learns and keeps; the Arcane Chandler's reagents found this way. Waits on the reference game's fifth-expedition question. Acceptance: a discovery made at a bench and used again from what the character knows | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M25, Game
