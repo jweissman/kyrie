@@ -130,9 +130,7 @@ export class ActionSchemas {
     delete body.parameters;
     return { ...body, id: `${action.id}(${args.join(',')})`, schema: action.id, bindings,
       actor: bindings.actor, name: action.speaker || this.placeholders(action.name).length
-        || !this.named(action, bindings, labels) ? this.pronouns(action.name, bindings, labels).replace(
-          /\{([A-Za-z_][A-Za-z0-9_]*)\}/g,
-          (_, name: string) => labels.get(bindings[name] ?? name) ?? bindings[name] ?? name)
+        || !this.named(action, bindings, labels) ? this.label(action.name, bindings, labels)
         : `${action.name} (${this.named(action, bindings, labels)})`,
       requires: this.predicate(action.requires, bindings),
       ...(action.interrupt ? { interrupt: this.predicate(action.interrupt, bindings) } : {}),
@@ -142,10 +140,24 @@ export class ActionSchemas {
       ...(action.told ? { told: action.told.map(t => ({ ...t, text: this.text(t.text, bindings),
         when: this.predicate(t.when, bindings) })) } : {}),
       ...(action.seen ? { seen: this.text(action.seen, bindings) } : {}),
+      ...(action.called ? { called: action.called.map(c => ({ text: this.label(c.text, bindings, labels),
+        when: this.predicate(c.when, bindings) })) } : {}),
       success: action.success.map(c => this.change(c, bindings)),
       failure: action.failure.map(c => this.change(c, bindings)),
       ...(action.resolve ? { resolve: this.call(action.resolve, bindings) } : {}),
       ...(action.duration ? { duration: this.value(action.duration, bindings) } : {}) };
+  }
+  // A label with its parameters named as the company knows them.
+  private static label(text: string, bindings: Record<string, string>, labels: Map<string, string>): string {
+    return this.pronouns(text, bindings, labels).replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g,
+      (_, name: string) => labels.get(bindings[name] ?? name) ?? bindings[name] ?? name);
+  }
+  // What a grounded act is called as the world stands: the first of its labels for a moment that holds, else its own
+  // (`Called "Put {cargo} on {box}" when surface(box)`, OR-8203). Read as it is offered, so a kept grounding asks
+  // nothing more of the rules: one schema, its label chosen as its Result is.
+  static called(op: Operator, world: { test(p: Predicate): boolean }): Operator {
+    const fits = op.called?.find(c => world.test(c.when));
+    return fits && fits.text !== op.name ? { ...op, name: fits.text } : op;
   }
   // A label that names none of its parameters is told apart by what they are bound to, by name, less the actor and
   // where it stands: the site, or a place it requires the actor to be at, is where the company already is, so it

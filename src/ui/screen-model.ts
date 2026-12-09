@@ -340,7 +340,7 @@ export class ScreenModel {
     const plate = p.type === 'item' ? PresentationResources.itemPlates().of(w, p.id, at.campaign.catalog) : undefined;
     // A treasure lying here, not for sale: what a delve is for, and led with (see Affordances).
     return { id: p.id, kind: ['mechanism', 'door'].includes(p.type) ? 'feature' : 'thing', name: p.name,
-      ...p.within ? { within: p.within } : {}, ...(note ? { note } : {}),
+      ...p.within ? { within: p.within, ...p.on ? { on: p.on } : {} } : {}, ...(note ? { note } : {}),
       ...(look ? { look } : {}), ...use ? { use } : {}, ...plate ? { portrait: plate } : {},
       ...(p.type === 'item' && !forSale && !owner && Treasure.valuable(w, p.id) ? { valuable: true } : {}), acts };
   }

@@ -1,4 +1,4 @@
-import type { Change, NumberValue, Predicate, Value } from './module';
+import type { Change, NumberValue, Operator, Predicate, Value } from './module';
 import type { Dice } from './module-compiler';
 
 // A definition's dice settled as it is instantiated (ModuleCompiler.instantiate): each roll in parentheses, `(2d6)`, a
@@ -33,5 +33,11 @@ export class Settling {
       case 'not': return { ...predicate, value: this.predicate(expressions, predicate.value) };
       default: return predicate;
     }
+  }
+  // An action's words and labels for a moment, their conditions settled as its Requires is (`Result … when …`,
+  // `Called … when …`).
+  static worded(a: Operator, when: (p: Predicate) => Predicate): Pick<Operator, 'told' | 'called'> {
+    return { ...a.told ? { told: a.told.map(t => ({ ...t, when: when(t.when) })) } : {},
+      ...a.called ? { called: a.called.map(t => ({ ...t, when: when(t.when) })) } : {} };
   }
 }

@@ -395,6 +395,7 @@ export class ModuleParser {
       const { field, value, once } = ModuleParser.ast(child) as Field & { once?: true };
       // Words for a moment may be several, each with its own condition (see ActionParts.told).
       if (field === 'told') { (action.told ??= []).push(value as NonNullable<Operator['told']>[number]); continue; }
+      if (field === 'called') { (action.called ??= []).push(value as NonNullable<Operator['called']>[number]); continue; }
       if (seen.has(field)) { throw new Error(`Duplicate ${field} in action ${action.id}`); }
       seen.add(field);
       // A resolve tried once (`… once.`) is latched on its action: WorldConstructs.tried.

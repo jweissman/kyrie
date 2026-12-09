@@ -391,7 +391,10 @@ Kyr <: KyrEffect {
   ActionParameters = "(" ListOf<Parameter, ","> ")"
   ActionPlace = "at" ident
   ActionPart = Requires | Success | Failure | Cost | Time | Resolve | Description | Result | Otherwise | Speaker | Seen | Grave | Press
-    | Interruption | Watchful | Meanwhile | Perceived
+    | Interruption | Watchful | Meanwhile | Perceived | ActionCalled
+  // What it is called while something holds, in place of its label (OR-8203): Called "Put {cargo} on {box}" when
+  // surface(box). The first that holds as it is offered.
+  ActionCalled = "Called" string TextWhen "."
   // The senses what comes of it reaches the company by (OR-4920): "Perceived by sound and touch.".
   Perceived = "Perceived" "by" NonemptyListOf<Sense, "and"> "."
   Interruption = "Interrupted" "when" Predicate "."

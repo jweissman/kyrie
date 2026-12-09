@@ -1607,6 +1607,15 @@ Grand Tour's 6; `test/fixtures/probes/the-hour`):
     Result "Up through the cloud into the dark, and the stars over it." when dark().
 ```
 
+So too what it is called: `Called "…" when <condition>.` is its label while that holds, the first that does, and its
+own label otherwise; read as it is offered. A shelf is no box, and a find is put on it, by the one act that puts a thing
+in a chest (`put_in`; `test/small/put-on-shelf`):
+
+```text
+    Called "Put {cargo} on {box}" when surface(box).
+    Result "{carrier} sets {cargo} on {box}." when surface(box).
+```
+
 ### A change only where something holds
 
 A change in `On success` or `On failure` can be made only where something holds as the act is done: `If <condition>,

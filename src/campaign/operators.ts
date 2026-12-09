@@ -140,7 +140,12 @@ export class Operators {
     }
     return this.grounded(world, schema, actor);
   }
+  // Each called as the world stands, where its schema has labels for a moment (ActionSchemas.called, OR-8203).
   private grounded(world: World, schema: Operator, actor?: string): Operator[] {
+    const ops = this.bound(world, schema, actor);
+    return schema.called ? ops.map(op => ActionSchemas.called(op, world)) : ops;
+  }
+  private bound(world: World, schema: Operator, actor?: string): Operator[] {
     // A family the IR runs is offered by its transition's plan (HostTransitions), its Operator made only for what it
     // offers.
     const t = HostTransitions.of(schema);
