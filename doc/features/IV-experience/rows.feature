@@ -866,20 +866,29 @@ Feature: Rows, lenses and the frame
 
   @OR-8196 @P1 @requirement
   Scenario: The resting scene's rows free on the painting, the telling in a black square
+    Spec: test/small/rows-free.test.ts
+    In: the resting scene's rows, and a phone's frame
+    Test: sets each row on a faint ground of its own, the painting between them
     Wanted: The place's head and the telling on solid ground, the panel no longer a box, the rows standing on the
       painting in their own space, each on a faint ground of its own at most. Acceptance: a contact sheet at 1280 and
       390 looked at, page by page, its contrast ratchet held | the owner, 11 December (asks/2026-12-11-resting-scene.md)
-    Status: open (11 Dec)
+    Status: closed (12 Dec, rest-1219): the head and the telling on solid ground, the panel no box, each row on a faint ground of its own; the contact sheets at 1280 and 390, 4 lines below AA → 0
     When: M22-beta, Game
 
   @OR-8197 @P1 @requirement
   Scenario: On a phone the rail on top with the game menu in it, the four rows pinned to the foot
+    Spec: test/small/rows-free.test.ts
+    In: the resting scene's rows, and a phone's frame
+    Test: puts a phone's rail at the top of the safe zone and the four at its foot
     Wanted: On a phone (390 by 844): the rail at the top of the page, the game menu (GAME) one of its marks rather than a hamburger of its own; the four rows pinned to the foot of the page inside the safe zone, the telling above them. Acceptance: a contact sheet at 390 looked at page by page, the safe-zone and contrast ratchets held, test/small four-rows guards green | the owner, 11 December (asks/2026-12-11-resting-scene.md)
-    Status: open (11 Dec)
+    Status: closed (12 Dec, rest-1219): the rail at the top of the safe zone under the game's mark, the four at the zone's foot; the contact sheets at 390 and 820, 0 lines below AA. The game's mark joined into the rail as one control is the engine's, with OR-8198's rail
     When: M22-beta, Game
 
   @OR-8198 @P1 @requirement
   Scenario: Back and Yourself out of the four: a way back on the compass, the person lens from the start
+    Spec: test/small/way-back-on-the-compass.test.ts
+    In: the way back and the person lens
+    Test: stand out of the four: the way back on the compass, the person lens from the first page
     Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md)
-    Status: open (11 Dec)
+    Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client
     When: M22-beta, Game
