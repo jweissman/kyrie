@@ -24,10 +24,7 @@ Module oubliette "The mill at the ford" {
   // default): a fact the life knows from the start, said in the dark after Morrow's threat, and read by a deed that wins
   // Wenna and by a line later play says.
   Initially Assert established(why_{reason}). Initially Assert knows(party, why_{reason}).
-  // The deed by the reason that wins Wenna: one act, as the rope is, never a second "Ask to join".
-  Query winnable(a: group) means able(a) and at(a, pit) and at(wenna, pit) and not benighted(a) and not willing(wenna, a)
-    and not travelsWith(wenna, a) and not companyFull(a).
-  Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put a spy down here to listen for where it's hid. One word about my father and this goes in your eye.'".
+  Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.".
   // The rats dealt with: down, routed, or yielded to.
   Query clear(a: group) means not able(rats) or routed(rats) or yielded(a, rats).
   // Wenna, out with the company while Aled hangs, leaves it over him, and is found under the wheel.
