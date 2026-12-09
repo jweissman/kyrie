@@ -78,4 +78,14 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     expect(ConsequencePolicy.witnessed('+ tinker__closedUp(party)', [], 'party', heard))
       .toEqual({ class: 'covered', witness: 'rule:tinker__shuts' });
   });
+  it('witnesses a kernel relation\'s covered change by the line that says it, else by the table alone', () => {
+    const lines = new Map([['knows:seam', 'note:seam'], ['fallen:badger', 'fight:death']]);
+    const authored = { ...ConsequencePolicy.none, lines };
+    expect(ConsequencePolicy.witnessed('+ knows(party, seam)', [], 'party', authored))
+      .toEqual({ class: 'covered', witness: 'note:seam' });
+    expect(ConsequencePolicy.witnessed('+ fallen(badger)', [], 'party', authored))
+      .toEqual({ class: 'covered', witness: 'fight:death' });
+    const t = ConsequencePolicy.tally(['+ knows(party, ford)', '- untilDark(clock) = 78'], [], 'party', authored);
+    expect([t.tabled, [...t.witnesses]]).toEqual([['knows'], [['kernel', 2]]]);
+  });
 });
