@@ -89,14 +89,18 @@ export class ZxSides {
       gauges: m ? ZxSides.stats(m) : [], rows, lit: 0,
       back: path.length ? () => go(path.slice(0, -1)) : app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
-  // Who they are, in the statbox's words: what they are, their level and how far to the next, how they are.
+  // Who they are, in the statbox's words: what they are, their level and how far to the next, how they are; the skills
+  // each with its check and the difficulty their spells are resisted at, as the sheet says them (OR-6304, slice 2).
   static who(m: MemberRow): ZxLine[] {
     const sheet = m.sheet;
     return [{ text: ZxPages.plain(m.line), kind: 'who' },
       ...m.progress ? [{ text: ZxPages.plain(m.progress), kind: 'line' }] : [],
       ...m.conditions.length ? [{ text: ZxPages.plain(m.conditions.join(', ')) }] : [],
       ...sheet?.skills.some(k => !k.means) ? [{ text: ZxPages.plain(`Knows ${sheet.skills.filter(k => !k.means)
-        .map(k => k.name.toLowerCase()).join(', ')}.`), kind: 'line' }] : []];
+        .map(k => `${k.name.toLowerCase()}${k.check === undefined ? '' : ` ${k.check >= 0 ? '+' : '−'}${Math.abs(k.check)}`}`)
+        .join(', ')}.`), kind: 'line' }] : [],
+      ...sheet?.spellcasting?.dc !== undefined ? [{ text: ZxPages.plain(`Spells resisted at DC ${sheet.spellcasting.dc}.`),
+        kind: 'line' }] : []];
   }
   // The book's fifth tier, bonds: one line of whom the company holds a bond with (the engine's rows: BondsShown).
   static bonds(screen: { bonds?: { line: string }[] }): ZxLine[] {

@@ -22,6 +22,7 @@ import { SettingPort } from '../ports/setting-port';
 import { Persona, type Quarter } from '../ports/persona';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
+import { DoesRows, type DoesRow, type SpellSlots } from './does-rows';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
@@ -54,6 +55,9 @@ export interface CharacterSheet {
   qualities: QualityRow[]; fighting: Bearing[]; saves: Bearing[]; skills: SkillRow[];
   // Their fight in figures, for the head of the page (BattleLines): the blow, the die, the armour, their best.
   battle?: BattleLine;
+  // What they do (section B): every act they can choose, each by its kind and its dice (DoesRows); and a caster's
+  // slots by level with the difficulty their spells are resisted at.
+  does: DoesRow[]; spellcasting?: SpellSlots;
   // A specialist's school or domain, which its first spells are of (Orsino's specialists).
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
@@ -183,8 +187,8 @@ export class CharacterSheets {
         said: QualityWords.of(id, scores[id]), mod: this.check(catalog, c, id),
         fight: Fighting.statMod(scores[id]), check: this.check(catalog, c, id), rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
-      battle: BattleLines.of(catalog, c),
-        ...this.specialty(c), ...this.born(c) };
+      battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
+      ...this.specialty(c), ...this.born(c) };
   }
   // What a check on a quality adds: its modifier, rounded down.
   private static check(catalog: ItemCatalog, c: Creature, id: Attribute): number {

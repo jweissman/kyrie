@@ -40,6 +40,30 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     In: Interface › The character and the body
     Test: says the armour class a fight reads, and the armour worn by its name
 
+  Scenario: holds every act the fight's hand offers as a row with its kind, and none it would not offer
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: holds every act the fight's hand offers as a row with its kind, and none it would not offer
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+
+  Scenario: calls a cantrip a cantrip, a first-level spell a spell of level 1, and a third-level one not yet
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: calls a cantrip a cantrip, a first-level spell a spell of level 1, and a third-level one not yet
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+
+  Scenario: shows the difficulty a cast rolls against, for the spells and each act that is resisted
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: shows the difficulty a cast rolls against, for the spells and each act that is resisted
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+
+  Scenario: draws the slots as circles in ink, filled while ready, and says each skill with its check
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: draws the slots as circles in ink, filled while ready, and says each skill with its check
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+
   Scenario: draws the modifier large and the word under it, never the score beside the word
     Spec: test/small/sheet-word-or-number.test.ts
     In: a quality said by its modifier, its word the caption

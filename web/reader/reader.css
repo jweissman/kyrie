@@ -243,11 +243,6 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .skills dd, .character .abilities dd { margin: 0; font-size: 16.5px; color: var(--ivory); }
 .character .from { font: 400 13px var(--do); color: var(--grey); margin-left: 6px; }
 /* Each spell prepared today, and what could be prepared in its place, chosen there. */
-.character .prepared > ul { list-style: none; padding: 0; margin: 0; }
-.character .prepared > ul > li { padding: 6px 0; border-top: 1px solid var(--hair); font-size: 16px; }
-.character .prepared .instead { margin: 3px 0 2px; }
-.character .prepared .instead .label { font: 400 13px var(--do); color: var(--grey); }
-.character .prepared .acts.swaps { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; }
 .character :is(.prepared, .can) .spell-glyph { width: 1.1em; height: 1.1em; margin-right: .35em; vertical-align: -.18em;
   fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .85; }
 .character .gear { list-style: none; padding: 0; }
@@ -355,14 +350,6 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
   color: var(--grey); }
 .character .stat-row .score { font: 400 30px/1.1 var(--told); font-variant-numeric: tabular-nums; }
 .character .stat-row .mod { font: 500 14px var(--do); color: var(--accent); margin-left: 8px; }
-.character .battle { margin: 0 0 6px; border-bottom: 1px solid var(--hair); padding: 12px 0; }
-.character .battle .figures { display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 2.4vw, 34px); margin: 0; }
-.character .battle .figures dt { font: 500 12px var(--do); color: var(--grey); letter-spacing: .04em; }
-.character .battle .figures dd { margin: 0; font: 400 22px/1.15 var(--told); color: var(--ink);
-  font-variant-numeric: tabular-nums; }
-.character .battle .best { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
-.character .battle .best li { font: 450 15px/1.35 var(--do); color: var(--ink); }
-.character .battle .best small { margin-left: 10px; color: var(--grey); font-variant-numeric: tabular-nums; }
 .character .sheet-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .8fr);
   gap: 0 clamp(22px, 3vw, 44px); align-items: start; }
 .character .sheet-grid h3 { margin: 18px 0 8px; }
@@ -373,13 +360,6 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .character .rows dd { margin: 0; font: 400 14.5px/1.4 var(--do); color: var(--ivory); }
 .character .rows.saves dd b { font-weight: 600; margin-right: 6px; }
 .character .rows.saves dd small { color: var(--grey); font-size: 12px; }
-.character .can .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.character .can .chips button { all: unset; cursor: pointer; padding: 5px 10px; border: 1px solid var(--hair);
-  font: 500 13.5px/1.2 var(--do); color: var(--ivory); }
-.character .can .chips button small { color: var(--grey); margin-left: 6px; font-weight: 400; }
-.character .can .chips button:hover, .character .can .chips button[aria-pressed="true"] { border-color: var(--accent-line);
-  color: var(--accent); }
-.character .can .read { margin: 10px 0 0; font: 400 14.5px/1.5 var(--do); color: var(--ivory); }
 .character .skill-line { margin: 0; font: 500 14.5px/1.6 var(--do); }
 .character .skill-line small { color: var(--grey); font-weight: 400; }
 .character .in-hand { font: 500 16px/1.5 var(--do); color: var(--ivory); margin: 0 0 4px; }
@@ -404,13 +384,6 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .character .values .quality-word { font-size: 20px; }
 .character .values .quality-score { font: 400 13px/1 var(--do); color: var(--grey); font-variant-numeric: tabular-nums; }
 .book-page .character h3 { color: var(--grey); }
-.character .can .chips { display: block; line-height: 1.9; }
-.character .can .chips > li { display: inline; }
-.character .can .chips li + li::before { content: '·'; margin: 0 8px; color: var(--faint); }
-.character .can .chips button { padding: 2px 0; border: 0; font: 400 15px/1.4 var(--told); text-decoration: underline;
-  text-decoration-color: var(--hair); text-underline-offset: 3px; }
-.character .can .chips button:hover, .character .can .chips button[aria-pressed="true"] { border: 0; color: var(--ink);
-  text-decoration-color: var(--ink); }
 .character .head-of { border-bottom-color: var(--edge); }
 .character .head-of.pc .sat, .character .head-of .sat { border: 1px solid var(--edge); }
 
