@@ -39,14 +39,20 @@ const bands = (s: PlaySession, room: string): string[] => {
     .map(r => r.args[0]!).filter(g => w.test({ kind: 'call', name: 'able', args: [g] }));
 };
 // What the company reckons of the first band on the way, as it stands at the stair made ready, before it goes down.
-let reckoned: { first?: string; danger?: string; mortal: boolean } | undefined;
+// And the bands on the way that fall on whoever comes in, read there too: as the level is placed, before the trip. A
+// savage band of the level goes about it (sites.kyrt's wanders) and may come to the company on the way, and stay
+// there after; on s7 the mound's dead (zombie/mound, OR-8129) came along the passage to the company during its trip.
+let reckoned: { first?: string; danger?: string; mortal: boolean; rooms: number; savage: string[] } | undefined;
 const stage = QuantityStaging.stage.bind(QuantityStaging);
 QuantityStaging.stage = async (s, by) => {
   await stage(s, by);
-  const first = way(s).flatMap(r => bands(s, r))[0];
+  const rooms = way(s), w = s.campaign.world, first = rooms.flatMap(r => bands(s, r))[0];
   if (!reckoned) {
     const r = first ? DangerSense.reckon(s.campaign, first) : undefined;
-    reckoned = { ...first ? { first } : {}, ...r ? { danger: r.danger } : {}, mortal: !!r?.mortal };
+    const savage = rooms.flatMap(room => bands(s, room)).filter(g => w.test({ kind: 'call', name: 'temperament',
+      args: [g, 'temper_savage'] }));
+    reckoned = { ...first ? { first } : {}, ...r ? { danger: r.danger } : {}, mortal: !!r?.mortal,
+      rooms: rooms.length, savage };
   }
 };
 const read = () => reckoned;
@@ -54,11 +60,9 @@ describe('the first dungeon\'s way in', () => {
   it.each([['s0'], ['s4'], ['s7']])('is secure on %s, as the company reckons its first band', async seed => {
     reckoned = undefined;
     await QuantityExpeditions.run(1, { grammar: true }, seed);
-    const s = QuantityExpeditions.session!, w = s.campaign.world, rooms = way(s);
-    expect(rooms.length).toBeGreaterThan(0);
-    expect(rooms.flatMap(r => bands(s, r)).filter(g => w.test({ kind: 'call', name: 'temperament',
-      args: [g, 'temper_savage'] }))).toEqual([]);
     const first = read();
+    expect(first?.rooms).toBeGreaterThan(0);
+    expect(first?.savage).toEqual([]);
     expect(first?.first).toBeDefined();
     expect(first?.mortal).toBe(false);
     expect(first?.danger).not.toMatch(/grave|deadly/);
