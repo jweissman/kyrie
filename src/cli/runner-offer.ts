@@ -8,6 +8,8 @@ import { RunnerTalks } from './runner-talks';
 import type { Offered, Said } from './runner';
 import { ChoiceWords } from '../presentation/choice-words';
 import { Leaving } from '../presentation/leaving';
+import { RailMarks, type Framed, type Railed } from '../frame/rail-marks';
+export type { Railed };
 import { TerminalMarks } from './terminal-marks';
 
 // Where the runner keeps a row of the rest: the page's lenses, the place's own first; then the company's gear, and
@@ -21,6 +23,8 @@ type Glance = NonNullable<Leaf['glance']>;
 // opener with its rows under it, never done by its first (the speaking door's gold opener had been done as "Push and
 // pull": cold play 5, CL-34). The rest an opener's rows each its own, by lens, every row by the command that does it.
 export class RunnerOffer {
+  // The rail as every client lists it (RailMarks, OR-8296), the runner's turn's rail.
+  static railed(frame: Framed): { rail?: Railed[] } { return RailMarks.listed(frame); }
   // Each row done here with nothing new to give said spent, as the page draws it grey (Glance.spent, OR-6700).
   static greyed<T extends { offer: { primary: Offered[]; rest: Offered[] } }>(out: T, g?: Leaf['glance']): T {
     const spent = new Set(g?.spent ?? []);

@@ -15,18 +15,19 @@
 @media (max-width: 899px), (orientation: portrait) {
   :root .scene-rail { bottom: max(calc(var(--safe-b) + 4px), calc(env(safe-area-inset-bottom) + 16px)); }
 }
-/* On a phone the eight marks do not stand 44 px apart in one line inside the safe zone: taken up, the lenses stand in
-   a strip of their own over the rail's right end, never beside it past the zone's edge, and the scene's panel makes
-   room under its rows for them (lenses-up: WorldStage). */
+/* Where the rail stands at the top of the safe zone (a phone, an upright tablet: OR-8197), taken up, the lenses stand
+   in a strip of their own under the rail, as wide as the rail and wrapping within it, never beside it over the place's
+   head nor above it past the zone's edge (OR-8297's census: the strip had stood over the title block at 820 and past
+   the zone at 390); and the panel keeps no room at its foot for a strip that is no longer there (the telling had been
+   squeezed to an empty band at 390). */
+@media (max-width: 899px), (orientation: portrait) {
+  :root .shell.scene-full .scene-rail[data-fold="folded"] .lenses-fold { top: calc(100% + 6px); bottom: auto; right: -1px;
+    width: max-content; max-width: calc(100% + 2px); box-sizing: border-box; flex-wrap: wrap; justify-content: flex-end;
+    border-radius: 22px; }
+}
 @media (max-width: 600px) {
-  :root .scene-rail[data-fold="folded"] .lenses-fold { right: -1px; bottom: calc(100% + 8px); }
   :root .scene-rail .rail-gap { margin: 0 2px; }
   :root .scene-rail[data-fold="folded"] .rail-mark.lenses-mark .glint { inset: 9px; }
-  .shell.scene-full .world-page.scale-scene.lenses-up .world-body > .focus {
-    padding-bottom: calc(var(--safe-b) + 64px + 60px); }
-  /* Unfolded by the engine at rest (OR-1880), the telling gives way, scrolled to its newest, rather than the strip
-     standing over the menu's last row. */
-  .shell.scene-full .world-page.scale-scene.lenses-up .focus > .glance > .told-col { min-height: 0; }
 }
 
 @media (max-width: 899px), (orientation: portrait) {

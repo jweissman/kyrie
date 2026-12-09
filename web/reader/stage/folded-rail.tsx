@@ -5,6 +5,8 @@ import { Surfaces } from '../../../src/presentation/surfaces';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
 import { SecondLook } from './second-look';
+import { Fold } from '../../../src/presentation/fold';
+import { RailMarks } from '../../../src/frame/rail-marks';
 
 // The lenses folded behind one faceted diamond (OR-1084, the owner, 26 November: "fade the lenses rail in the resting
 // scene, or at least let it be folded into a single icon"), always there (the owner, 27 November, late, OR-1880: "if
@@ -37,14 +39,23 @@ export class Folded {
     app.setState(Folded.open(app) ? { rail: undefined, folded: here, exploring: undefined, talking: false }
       : { rail: here, folded: undefined });
   }
-  // Whether the diamond stands, with the lenses folded behind it: only where the engine draws it, a lens had that adds
-  // a row to the menu (Rail.drawn, OR-2108); the world map, once earned, stands beside the compass where it does not.
-  static holds(app: ReaderApp): boolean { return !!app.state.frame?.leaf.glance?.rail?.drawn; }
+  // Whether the diamond stands, with the lenses folded behind it: wherever the rail offers two lenses or more, the
+  // person lens among them (RailMarks.gathered, OR-8296: the diamond had been drawn only where a lens added a row to
+  // the menu, OR-2108, which under compactification almost none did, so that it was never drawn).
+  static holds(app: ReaderApp): boolean { return RailMarks.of(app.state.frame).gathered; }
   static mapped(app: ReaderApp): boolean {
     return !!app.state.frame?.screen.surfaces?.includes('the_map') && !app.state.frame?.leaf.glance?.enclosed;
   }
-  // What the diamond holds, as the engine says it (Surfaces.diamond), the aim's gold only where the way is shown.
-  static held(app: ReaderApp) { return Surfaces.diamond(app.state.frame?.leaf.glance?.rail, Guidance.shown(app)); }
+  // What the diamond holds, as the engine says it (Surfaces.diamond), the aim's gold only where the way is shown; and
+  // what the person lens's page holds out of view, its leaves folded as its own mark folds them.
+  static held(app: ReaderApp) {
+    const shown = Guidance.shown(app), held = Surfaces.diamond(app.state.frame?.leaf.glance?.rail, shown);
+    const own = RailMarks.of(app.state.frame).marks.flatMap(m => m.kind === 'lens' && m.leaves
+      ? Fold.mark(m.leaves, shown) ?? [] : []);
+    return { ...held, tones: [...new Set([...held.tones, ...own.flatMap(m => m.tone ?? [])])],
+      words: [...new Set([...held.words, ...own.flatMap(m => m.words || [])])],
+      companion: held.companion || own.some(m => !!m.companion) };
+  }
   // Its fill: none (dim), one tone, or a restrained OKLab gradient across several, in the precedence they come in.
   static fill(tones: readonly string[]): string | undefined { return Folded.gradient([...tones]); }
   // A place-mark's fill, by the same rule, from its own leaves' marks (see PlaceMark).
