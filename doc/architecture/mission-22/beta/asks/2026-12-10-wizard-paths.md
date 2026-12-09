@@ -29,3 +29,21 @@ Elementalist. Some elementalists believe they are the only pure form of magic. T
   Annals), Arcane Trickster, Mystic Theurge, Dragon Disciple (the Elementalist through fire), Thaumaturgist, Arcane
   Archer (the ranger who casts). By proof slices, each met by a player (OR-8130).
 - Held with the SRD alignment (OR-8129, OR-8130): after combat's accuracy, the paths before the prestige classes.
+
+**The owner, a moment later**, verbatim:
+
+````text
+Well, that's too confusing. Arcane monk should be a monk feat, not mage I think. The monk should get a choice, maybe an unusually broad one: mystic path (psychic), arcane monk (arcane caster), hermit (divine caster), maybe a combat focused one, and maybe a perception and skills focused build? In any case it's definitely an early choice.
+````
+
+**Revised (the lead as creative director):**
+- **The monk's path, at the second level, an unusually broad choice** (OR-8168): **the Mystic** (psionic, the SRD
+  psion: power points and powers); **the Arcane Monk** (arcane ki, a short list cast spontaneously from any slot, no
+  thermal shaping, spells that feed the body and the fist); **the Hermit** (divine, prayers of the hermit's own:
+  healing, warding, sanctuary; the holy one without a shrine); **the Iron Hand** (no casting: the SRD monk's unarmed
+  fighting at its fullest, flurry, stunning fist, armour from discipline); **the Seeker** (no casting: perception, the
+  senses, skills and lore).
+- **The mage's path** narrows to the Scholar and the Elementalist (OR-8167); the arcane prestige classes still follow.
+- **The Mystic is the monk's path, not a feat open to every calling** (OR-8166 amended): what was gated on the mystic
+  calling reads "has the Mystic path" (OR-8165).
+

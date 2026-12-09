@@ -177,8 +177,9 @@ Feature: Perks that make possible what was impossible
     When: M22-beta, Game
 
   @OR-8166 @P2 @requirement
-  Scenario: The Mystic, a feat from the third level, functionally the SRD psion
-    Wanted: A feat any calling may take from the third level (the owner, 10 December: "make 'mystic' unlockable as a feat
+  Scenario: The Mystic, a monk's path from the second level, functionally the SRD psion
+    Wanted: The monk's psionic path (OR-8168; first filed as a feat any calling takes from the third level, the owner,
+      10 December: "make 'mystic' unlockable as a feat
       pretty early, say l. 3 or so -- it should be functionally equivalent to srd psion"): power points by level, powers
       known by level and discipline, the psion's manifesting rules, its powers from the psionic SRD content already
       installable (OR-2440), proved by a player who takes it at the third level and manifests a first-level power. It
