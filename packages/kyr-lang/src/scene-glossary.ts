@@ -38,6 +38,18 @@ export class SceneGlossary {
     const ident = `said_${SceneNames.ident(words)}`;
     this.phrases.set(SceneGlossary.key(words), { words, ident, condition: kyr, you: /\byou\b/.test(kyr), line });
   }
+  // The flags the script keeps (its front matter's `flags:`, OR-8097): each a relation of its own, declared here with
+  // as many arguments as its glossary writes it with, and private (bookkeeping the script and its Kyr alone read: the
+  // continuity census counts a change of it silent where no line of its telling witnesses it, OR-8131).
+  declared(names: readonly string[]): string[] {
+    return names.map(name => {
+      const call = new RegExp(String.raw`\b${name}\(([^)]*)\)`);
+      const use = [...this.phrases.values()].map(p => call.exec(p.condition)).find(Boolean);
+      if (!use) { throw new Error(`${this.file}: flags: ${name}: no phrase of the glossary reads it`); }
+      const n = use[1]!.split(',').filter(x => x.trim()).length;
+      return `Relation ${name}(${Array.from({ length: n }, () => 'group').join(', ')}) private.`;
+    });
+  }
   private static key(words: string): string { return words.trim().toLowerCase().replace(/\s+/g, ' '); }
   // Each phrase as a Query of the module.
   queries(): string[] {

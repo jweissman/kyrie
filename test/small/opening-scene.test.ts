@@ -19,8 +19,8 @@ describe('an opening in scene form', () => {
     expect(o.source).toContain('{town}');
   });
   // The oubliette's stakes, talk and facts in words (OR-8097): ## Stakes its Situation, a talk page Wenna's questions,
-  // the front matter's facts its premise; none of them Kyr beside the script.
-  it('lowers the oubliette\'s stakes, talk and facts from the script alone', async () => {
+  // the front matter's facts its premise.
+  it('lowers the oubliette\'s stakes, talk, facts, flags, aims and clock from the script alone', async () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette');
     const kyr = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
     expect(o.source).toContain('Situation mill_held "The mill at the ford" at pit {');
@@ -28,7 +28,12 @@ describe('an opening in scene form', () => {
       + 'or (paid(party)).');
     expect(o.source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
     expect(o.source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
-    expect(kyr).not.toMatch(/^\s*(Situation|Topic|Entity \w+: fact)\b/m);
+    // And its flags (front matter's flags:, declared by the glossary, private), its aims (## Aims) and its clock (the
+    // EVENTs at noon): none of them Kyr beside the script either.
+    expect(o.source).toContain('Relation grudge(group, group) private.');
+    expect(o.source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
+    expect(o.source).toMatch(/Rule noon_hangs when .* \{ Slay miller\. Retract noosed\(miller\)\./);
+    expect(kyr).not.toMatch(/^\s*(Situation|Topic|Objective|Relation|Entity \w+: fact|Rule noon)\b/m);
   });
   it('is linted as the world fills it: its company, rooms and binds given, its gear\'s slots and reason filled', () => {
     expect(SceneLint.compiled(['data/openings/oubliette/opening.scene']).filter(f => f.level === 'error')).toEqual([]);

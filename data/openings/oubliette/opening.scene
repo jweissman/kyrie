@@ -6,8 +6,64 @@ cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Ke
 carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
 things: bellrope (the alarm-bell rope)
+flags: ropeFound, freed, beaten, doubted, sheltered, lightSeen, grateForced, dug, paid, slipped, seen, noosed, grudge, gearBack, thrown
 facts: charter (The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.), tollpit (The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.), band (Morrow is a sell-sword. His band of six rode all night from the upper ford after the toll-silver, and sleeps in the barn.), why default (You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.), why order (You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.), why map (Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.), why lost (You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.), freed mill (The mill at the ford is the Hales' again, and Morrow's riders are gone.)
 ---
+// The design of the opening, beat by beat (kept from its Kyr as it moved into this script, OR-8097):
+// ── The light: pitch dark, a grey square far above, a straw fire, and daylight in the yard ─────────────────────────
+// Three dry matches against a draught (the owner, 6 December: "you have three dry matches. You have a contested
+// roll to turn on your lantern … something actively pushes back against you; you have to keep pressing"): each strike
+// a roll against twenty-five, each failure a match spent and the pit answering (the boots, the drip); the three spent,
+// Wenna's whisper and her own flint, so that the light always comes. A strike is a tap, and a failed one is offered
+// again, held: the first acts teach the presses the game uses.
+// The pit's choices are written under its pages in opening.scene (the script dialect, OR-8097): the matches and the
+// draught, the straw rope, Wenna won and the grate forced. What they read and write is kept here.
+// The premise before any press (OR-8022): the threat as voices through the grate, in the dark; then why the life is
+// down here, its origin's.
+// Why the life is down here, its origin's own ({reason}: the origin's where a reason below is named for it, else the
+// The inciting event: the captain's threat, heard through the grate as soon as the pit is lit.
+// ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
+// The grate is forced, never walked through (the owner, 9 December, OR-8092: "you can just walk out of the oubliette
+// without breaking door or any skill check"): reached by the rope or Wenna's shoulders, its rusted bar wrenched out by
+// a roll of brawn, easier with Wenna's nail to lever it (a tool given). A failure is heard: the bar rings, and the
+// time it takes runs on toward noon; but it loosens the bar, so that a weak arm comes through in the end, never
+// held at the grate (a mage's first hour, CI's full run of d728d9c93).
+// ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
+// ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
+// Come up out of the race as soon as the company stands in the cellar with Wenna (the owner, 6 December: a talk, a
+// recruitment, then a fight, quickly); one alone and bare-handed meets them only with its gear back from the heap.
+// ── Knot one: the alarm-bell rope. Cut, the riders asleep in the barn are never woken ────────────────────────────
+// ── Knot two: the miller, roped to his wheel-shaft in the cellar. Freed, he stands with you in the yard ──────────────────────────
+// What Morrow's men took off the company when they threw it down: its own gear, thrown in a heap by the
+// wheel-shaft (OpeningHeld: the life begins with nothing in hand), to be taken back in the cellar.
+// Aled, cut loose, says where the silver lies; and, to one who came asking after a sister, where she went. Said in the
+// cellar as he joins, never a talk held open.
+// The second way out (the toll-silver used, OR-7759): dug up where the charter's share was kept, and given Morrow.
+// The third: out through the wheel-slot and down the race to the ford, past Morrow at the wheel overhead, while the
+// band sleeps. Earned, never a sure act (the owner, 9 December, OR-8092): a roll of stealth past Morrow, its failure
+// met: seen, hauled out of the race and pitched into the ford before the roused barn, as a lost bout is (the opening
+// left; a slip failed had stood the company in the yard with nothing to do there: CI's full run of d728d9c93). Made
+// or not, at its cost, which the world keeps (Aled hanged at noon, the mill Morrow's, Wenna's grudge), said before
+// it is taken.
+// Noon (hangsAt): with the company in the mill, Aled is dragged to the wheel, and hangs within the hour unless Morrow
+// is beaten or paid; with the company gone from it, he hangs at noon.
+// Wenna, out with the company, leaves it over him, and is found under the wheel.
+// ── The culmination: the captain in the yard, with whoever the knots left him ───────────────────────────────────
+// The road out, the module's own, gated by the world (OR-7772): refused from the yard while Morrow holds it.
+// His band of six, asleep in the barn after the night's ride, until the bell wakes them (Numbers: the prose's six).
+// The confrontation, in their own words: who stands in the yard says so, by what the knots left there.
+// A bout, not a killing: whoever goes down first is beaten (the adit badger's rule), so a lost yard is a lesson.
+// ── The resolution: the riders gone, the toll-chest opened, the road down to {town} ─────────────────────────────
+// What is told of the allies is what the life did (OR-7770): Aled opens his chest only if he was cut loose, and
+// speaks of Wenna only if she climbed out with the company. Left bound, he is not in the yard to open it.
+// ── The drama as the aim (ContestedOpening): followed without being taken up, each leading the next by gold; won,
+// the opening lets go, and the origin's errand is the company's again ──────────────────────────────────────────
+// Its gear taken back in one act, the heap gathered (take_pile), never a press for each thing in it: the aim reads
+// the gathering, not where each thing lies.
+// The way out where Morrow is beyond the company: held beside the fight, the gold leads here only where the yard
+// reads grave or deadly (ContestedLead), at its cost.
+// A lost bout in the yard (yielded): Morrow's men pitch the company out over the ford, where the origin begins. The
+// world keeps the cost as it keeps a slip's: gone from the mill at noon, Aled hangs.
 ## Glossary
 the pit is dark: unlit(pit)
 the pit is lit: not unlit(pit)
@@ -68,6 +124,23 @@ the bell-rope is cut: state(bellrope, cut)
 Morrow is in the yard: at(captain, yard)
 the riders are in the yard: at(riders, yard)
 it is noon: noon()
+you are in the pit: at(you, pit)
+you hold no more than three matches: matches(you) <= 3
+the draught still stands: toBeat(dc_draught) > 0
+you have seen the cellar: been(you, cellar)
+you have yet to see the yard: not been(you, yard)
+you have seen the yard: been(you, yard)
+the heap is not yet gathered: not pileGathered(you, cellar)
+the cellar is safe to search: clear(you) or not at(rats, cellar)
+the bell-rope comes next: freed(you) or companyFull(you)
+the rats are in the cellar: at(rats, cellar)
+the rats are alive: not dead(rats)
+Morrow is not routed: not routed(captain)
+Morrow is alive: not dead(captain)
+Aled is still alive: not dead(miller)
+Aled is not with you: not travelsWith(miller, you)
+Aled is off the rope: not noosed(miller)
+Aled's hour is up: not inMill(you) or day(clock) > 1 or hour(clock) >= hangsAt(miller) + 1
 you have beaten Morrow: beaten(you)
 you have paid Morrow: paid(you)
 Morrow is gone: beaten(you) or paid(you)
@@ -110,6 +183,20 @@ MILL HELD: The mill at the ford (at the pit)
     core captain: Captain Morrow in the mill yard; of Morrow; resolved when you have beaten Morrow or you have paid Morrow
     turn: Morrow is gone from the mill; when you have beaten Morrow or you have paid Morrow
     done when you slipped out or you were thrown out or you have beaten Morrow and you are in the yard or you have paid Morrow and you are in the yard
+---
+## Aims
+// What the company is told it might do next (Objectives), each when its words hold, and toward what.
+o_dark: Pitch dark, and three matches. Make a light.; when the pit is dark and you are in the pit and you hold no more than three matches and the draught still stands
+o_rope: Noon, and Aled Hale hangs from his own wheel. Find a way up out of the pit.; when the pit is lit and not you have the straw rope and you are without Wenna
+o_grate: The grate is shut far above, and one bar of it is rusted through. Wrench it out.; when you can reach the grate and the grate still holds and you can see
+o_pit: Climb out of the pit, through the grate.; when the grate is forced and you have yet to see the cellar; toward the cellar
+o_gear: Your gear lies in a heap by the wheel-shaft. Take it back.; when you have seen the cellar and your gear is not yet back and not you slipped out and the heap is not yet gathered and Morrow is unbeaten and the cellar is safe to search; toward the cellar
+o_miller: Aled Hale is roped to his own wheel-shaft. Cut him loose.; when the rats are dealt with and your gear is back and Aled is still bound and Aled is roped in the cellar and Morrow holds the mill and you are in the mill and the company has room; toward Aled
+o_rats: Rats the size of cats stand on the race-edge, between you and the bell-rope. Drive them off.; when the rats are in the cellar and you are in the mill and not the rats are dealt with and the rats are alive and not the rats are routed; toward the cellar
+o_bell: The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.; when the rats are dealt with and your gear is back and the bell-rope comes next and not the bell-rope is cut and Morrow holds the mill and you are in the mill; toward the alarm-bell rope
+o_yard: Captain Morrow keeps the mill yard. Stop him before noon.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill; toward the yard
+o_morrow: Captain Morrow stands in the mill yard, under the noose on the wheel. Beat him.; when you have seen the yard and Morrow holds the mill and you are in the mill and Morrow is not routed and Morrow is alive; toward the yard
+o_slip: Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.; when you have seen the yard and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed; toward the cellar
 ---
 ## Places
 THE PIT: The oubliette
@@ -156,6 +243,15 @@ THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain 
     warns: Two rats the size of cats come up out of the race, squealing.
     comes: The rats come at your ankles, all together.
     pleads: The rats slide back into the race and are gone.
+---
+// The clock: noon, the hour Morrow hangs Aled (hangsAt). With the company in the mill, Aled is dragged to the wheel,
+// and hangs within the hour unless Morrow is beaten or paid; with the company gone from it, he hangs at noon. First
+// of the pages, so that the world's clock moves before any page reads it.
+EVENT noon_wheel when it is noon and Morrow holds the mill and you are in the mill and Aled is still bound and Aled is still below
+(Aled is taken from the cellar) (Aled is brought to the yard) (Aled is on the rope)
+---
+EVENT noon_hangs when it is noon and Morrow holds the mill and Aled is still alive and Aled is not with you and Aled's hour is up
+(Aled dies) (Aled is off the rope) (Aled is taken from the cellar) (Aled is taken from the yard)
 ---
 SCENE IN THE PIT at pit
 * Feel through the straw [once; 5 minutes; about: Old straw, a foot deep. Toll-dodgers slept on it.]

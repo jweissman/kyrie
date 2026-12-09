@@ -8,6 +8,7 @@ import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneOptions } from './scene-options';
 import { SceneGlossary } from './scene-glossary';
+import { SceneAims } from './scene-aims';
 import { SceneStakes } from './scene-stakes';
 import { SceneClaims } from './scene-claims';
 import { SceneCounters } from './scene-counters';
@@ -60,6 +61,11 @@ export class SceneLowering {
       if (f.front.gear) { declared.set('held', '{held}'); }
       // `claims:` and `facts:`: what its people hold true, and what tells for or against it (belief.kyr).
       for (const d of SceneClaims.lower(f.front, names, f.file)) { declared.set(`claim_${declared.size}`, d); }
+      // `flags:`: the facts the script keeps for itself, declared by the glossary that names them.
+      if (f.front.flags && !glossary) { throw new Error(`${f.file}: flags: with no glossary to name them`); }
+      for (const d of glossary?.declared(SceneNames.list(f.front.flags ?? '')) ?? []) {
+        declared.set(`flag_${declared.size}`, d);
+      }
       SceneHeads.glossary = glossary;
       try {
         // The cast in words (## Cast): each a Person, and what is so of them at the start.
@@ -68,6 +74,8 @@ export class SceneLowering {
         for (const d of SceneSets.lower(f, names)) { declared.set(`set_${declared.size}`, d); }
         // What is at stake (## Stakes): its Situation.
         for (const d of SceneStakes.lower(f, names)) { declared.set(`stakes_${declared.size}`, d); }
+        // The aims it offers (## Aims): its Objectives.
+        for (const d of SceneAims.lower(f, names)) { declared.set(`aims_${declared.size}`, d); }
         f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
         for (const page of pages) {
           counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;

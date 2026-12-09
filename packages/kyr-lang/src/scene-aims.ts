@@ -1,0 +1,30 @@
+import { SceneHeads } from './scene-heads';
+import { SceneNames } from './scene-names';
+import type { SceneFile } from './scene-types';
+
+// The aims the script offers, in words (OR-8097; ## Aims): each what the company is told it might do next, when, and
+// toward what, its condition in the glossary's words.
+//   ## Aims
+//   o_pit: Climb out of the pit, through the grate.; when the grate is forced and you have yet to see the cellar;
+//       toward the cellar
+// Each lowers to the Objective the engine holds (its id as written, kept as the aims' own names are).
+export class SceneAims {
+  static lower(file: SceneFile, names: SceneNames): string[] {
+    const beats = file.pages.find(p => p.kind === 'AIMS')?.beats ?? [];
+    return beats.flatMap(b => {
+      if (b.kind !== 'plain' || !b.text.trim()) { return []; }
+      const m = /^(\w+):\s*(.+?);\s*when\s+(.+?)(?:;\s*toward\s+(.+))?$/.exec(b.text.trim());
+      if (!m) { throw new Error(`${file.file}:${b.line}: an aim is <id>: <what it says>; when <words>[; toward <what>]`); }
+      const when = SceneHeads.said(m[3]!, file.file, b.line).replace(/\byou\b/g, 'party');
+      const toward = m[4] ? ` toward ${this.toward(m[4], names, { file, line: b.line })}` : '';
+      return [`Objective ${m[1]} when ${when}${toward} ${JSON.stringify(m[2]!.trim())}.`];
+    });
+  }
+  // What an aim leads toward: someone of the cast, a thing, or a place of the sets, by its words.
+  private static toward(words: string, names: SceneNames, at: { file: SceneFile; line: number }): string {
+    const bare = words.trim().replace(/^the\s+/, '');
+    const id = names.person(words.trim()) ?? names.thing(words.trim()) ?? SceneNames.ident(bare);
+    if (!id) { throw new Error(`${at.file.file}:${at.line}: toward ${words}: no one, nothing and nowhere it names`); }
+    return id;
+  }
+}
