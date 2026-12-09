@@ -5,6 +5,7 @@ import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import { ItemCatalog } from '../src/item-catalog';
 import { ModuleWriter, World } from 'kyr-lang';
+import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
@@ -28,20 +29,30 @@ export class SheetTurn {
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
       await d.settle();
     });
-    // A candle lit, as Ulf's was in F6: the banshees, seen, come on him at once.
-    await cam.step('fight', 'A candle lit, and the banshees on Ulf at once', async () => {
-      await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
+    // A candle lit, as Ulf's was in F6: the banshees, seen, come on him at once; a warrior made since carries none, and
+    // falls on them in the dark, as the place offers.
+    await cam.step('fight', 'The banshees met: a candle lit, or Ulf falling on them in the dark', async () => {
+      const offered = await d.offered(), candle = offered.find(c => /^light:.*candle/.test(c.id));
+      const attack = offered.find(c => /_gallery_dwellers\/0:Attack$/.test(c.id));
+      const act = candle ?? attack;
+      if (!act) { throw new Error('neither a candle nor the banshees to fall on'); }
+      await d.pick(c => c.id === act.id, act.label);
       await page.waitForSelector('.fight', { timeout: 30000 });
     });
-    await cam.step('turn', 'The fight\'s turn: the blows barely bite, Flee beside Attack', async () => {
-      for (let i = 0; i < 40 && !await page.locator('[data-region="grind"]').count(); i++) {
-        if (!await page.locator('.fight').count()) { throw new Error('the fight ended before its turn'); }
-        await d.key('t');
+    // Its turn where the blows barely bite (the grind's line, Flee beside Attack), or, where the banshees overbear him
+    // first (a warrior made since fights them in the dark), the fight lost and its way on: either a page of the fight.
+    await cam.step('turn', 'The fight\'s turn, or its end: Flee beside Attack, or the way on', async () => {
+      for (let i = 0; i < 40 && !await SheetTurn.turned(page); i++) {
+        if (!await page.locator('.fight').count()) { break; }
+        await d.key('t'); await d.settle();
       }
-      await page.waitForSelector('[data-region="grind"]', { timeout: 5000 });
-      console.log((await page.locator('.fight').innerText()).split('\n').filter(Boolean).map(l => `  | ${l}`).join('\n'));
+      if (!await SheetTurn.turned(page)) { throw new Error('neither the fight\'s turn nor its end'); }
     });
     await page.close();
+  }
+  // Whether the fight has come to its turn (the grind's line) or to its end (its way on).
+  static turned(page: Page): Promise<number> {
+    return page.locator('[data-region="grind"], [data-choice="onward"]').count();
   }
   // The save: a new life in s0, Ulf the warrior, put in the hall of the bones with the long gallery's banshees there,
   // its keeper gone.

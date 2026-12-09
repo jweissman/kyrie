@@ -45,16 +45,18 @@ export class ContactSheets {
   }
   static readonly walks: [string, (run: SheetRun) => Promise<void>][] = [
     ['title', SheetWalks.title], ['make', SheetWalks.creation], ['kept', SheetWalks.kept], ['hour', SheetHour.walk],
-    ['books', SheetWalks.books]];
-  // Walked only when asked for by name, held to no ratchet: the rail's own pages (OR-1880), the fight's turn
-  // (OR-1971), its layout (OR-4280), the undercroft's first minutes (OR-2320), the hole's and the ravine's (OR-2310),
-  // the callings' pages and figures (OR-2512, OR-2513, OR-2514); the way out of play and the Spectrum's embers
-  // (OR-4480, OR-4490); the backstage as a new life first sees it (OR-5140); a line known for sure, its deep blue mark
-  // (OR-4916); the title and the class page in both renderings, attention moving across the callings (OR-7190..7192);
-  // the encyclopedia by the owner's emblems, its book in both renderings and its pages apart (OR-7170, OR-7171); the
-  // character's page with a company of one, three and five, hurt and at act II (OR-7410, OR-7412).
+    ['books', SheetWalks.books], ['turn', SheetTurn.walk]];
+  // The fight's turn (OR-1971) is among the whole run's walks since OR-8307 (its hall had held the narrative over
+  // the place's head at 1280, unheld). Walked only when asked for by name, held to no ratchet: the rail's own pages
+  // (OR-1880), the fight's layout (OR-4280), the undercroft's first minutes (OR-2320), the hole's and the ravine's
+  // (OR-2310), the callings' pages and figures (OR-2512, OR-2513, OR-2514); the way out of play and the Spectrum's
+  // embers (OR-4480, OR-4490); the backstage as a new life first sees it (OR-5140); a line known for sure, its deep
+  // blue mark (OR-4916); the title and the class page in both renderings, attention moving across the callings
+  // (OR-7190..7192); the encyclopedia by the owner's emblems, its book in both renderings and its pages apart
+  // (OR-7170, OR-7171); the character's page with a company of one, three and five, hurt and at act II (OR-7410,
+  // OR-7412).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
-    ['turn', SheetTurn.walk], ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
+    ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
     ['oubliette', SheetOpenings.walkOubliette], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],

@@ -2202,6 +2202,8 @@
     "test/small/sheet-census.test.ts": 2411,
     "test/small/sheet-geometry.test.ts": 603,
     "test/small/page-template-census.test.ts": 367,
+    "test/small/head-beside-telling.test.ts": 435,
+    "test/small/talk-mark-band.test.ts": 480,
     "test/small/atlas-honesty.test.ts": 371,
     "test/small/rail-marks.test.ts": 734,
     "test/small/sheet-tree.test.ts": 2191,
