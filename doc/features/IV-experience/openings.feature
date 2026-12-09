@@ -566,3 +566,16 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more
+
+  @OR-8322 @P1 @requirement
+  Scenario: The oubliette rewritten as an introduction to the world, its onboarding beats kept
+    Wanted: The owner, 12 December: "In terms of onboarding the beats are right but as a narratological device it's
+      pretty miserable". The beats kept (dark, a scarce light, an ally won by a fact, a way forced, a hostage, a
+      confrontation that ends without a death); the story rewritten: a dramatic question the player understands on its
+      first page, why the mill, the ford and the toll-silver matter to the country beyond, what the player is to it by
+      the origin chosen, told in speech first (in medias res, start at a 7), the world explained by what is done to the
+      player. Acceptance: a teleplay first (doc/design/teleplays), then the script; the opening's pins kept; a cold
+      reader can say what the dispute is and why it matters after the yard | the owner, 12 December
+      (asks/2026-12-12-oubliette.md)
+    Status: open (12 Dec)
+    When: M22-beta, World
