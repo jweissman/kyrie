@@ -19,15 +19,28 @@ every prestige class is entered by something done in the world (the Theurge's oa
 
 ## 1. Paths (the second level)
 
-The SRD's specialist wizard, one path per school: the specialist prepares one more spell of each level from the school
-(an extra slot, school only) and gives up one or two schools it cannot learn. The Scholar is the generalist (no
-school, no school given up, one more spell known at each level and the library's knowledge checks). SRD-accurate, cheap
-(the slot table and the school field exist), and eight builds at once.
+The mage's path stands as the owner decided on 10 December (asks/2026-12-10-wizard-paths.md; OR-8167): **the Scholar**
+or **the Elementalist**, an early choice that changes the build as much as a school does. The monk's paths are the
+monk's own (OR-8168, OR-8169): the Mystic (psionic, the SRD psion), the Guru (arcane ki), the Hermit (divine), the
+Teacher (the unarmed body; the Master its epic form) and the Seeker. Arcane ki is the Guru's, never the mage's.
 
-| Path | School | Gives up | What it tests in play |
+**The Elementalist** (the owner's, 10 December): channels the elements within and around them, and no longer learns
+spells. Slots per level per day as a wizard has, prepared, but each slot shapes an effect of the element's family (a
+bolt, a ward, a shove, a burst) in place of a learned spell: less variety, less finesse. Better with weapons than a
+study-bound mage. An element chosen at the path, with its bonus to the body: air initiative, earth armour, fire the
+attack roll, water damage. Mastery packages at later levels, each elemental spells and a lasting gift (air feather fall
+at will, hydromancy speak with fish). Element-knowledge and element-resistance feats (below).
+
+**The Scholar** (today's wizard, the default): prepares from a book that grows (the real spellbook, OR-8181); the widest
+variety of effects. A Scholar may also **specialise in a school**, the SRD's specialist wizard: one more prepared spell
+of each level from the school, and one or two schools given up. A Scholar's specialisation is chosen with the path or
+at any level after, once; the generalist keeps every school and gains one more spell known at each level and the
+library's knowledge checks.
+
+| The Scholar's school | School | Gives up | What it tests in play |
 |---|---|---|---|
-| **the Scholar** | none (generalist) | none | the library, lore checks, the encyclopedia earned (OR-8167) |
-| **the Elementalist** | evocation | enchantment | fights: fire, cold, lightning, acid (OR-8167) |
+| (generalist) | none | none | the library, lore checks, the encyclopedia earned |
+| **the Evoker** | evocation | enchantment | fights: fire, cold, lightning, force (the Elementalist's cousin by study, not by nature) |
 | **the Warden** | abjuration | necromancy | wards, the barrow's dead held off, dispelling |
 | **the Summoner** | conjuration | divination | creatures called, the ways between places (teleportation's subschool) |
 | **the Seer** | divination | conjuration | the sky, augury, the Wick (data/rules/arcana.kyr), knowing before going |
@@ -49,6 +62,8 @@ Small and sharp; each one a row of perks.mercy once Mercy can name spells (OR-81
 - **Spell Mastery** (OR-8180): a known spell cast in place of a ready one, at DC 20 + twice its level.
 - **The Academician of a subschool** (OR-8183): every spell of one subschool known; able to teach it whole.
 - **The Cartomancer** (OR-8195): a build start holding a deck of multiplicity.
+- **The Elementalist's own** (10 December): element knowledge (the element's lore, checks and what it reveals) and
+  element resistance, one feat each element; mastery packages taken as feats from the path's later levels.
 - **Apprenticed** (new): a non-mage learns a mage's cantrips and one first-level slot. It is the door for the mixed
   prestige classes below without a second calling (the engine has one calling a life).
 
@@ -118,8 +133,11 @@ Westernesse; a few are Westernesse's own.
 | **Thaumaturgist** | the Summoner; a planar ally's pact | planar allies, extended summonings, contingent conjuring | the planes, companions called |
 | **Dragon Disciple** | sorcerous blood (a bard or a draconic origin); a dragon met | scales, breath, wings; becoming draconic | the body changing, a dragon's favour |
 
-The SRD's mystic theurge (two casters' progressions) is not taken: the Theurge covers the holy wizard, and "the Mystic"
-is already the monk's psion path (OR-8166).
+Each follows a path, as decided on 10 December: Archmage and Loremaster the Scholar's (the Loremaster ties to the
+Glossary and the Annals); Eldritch Knight and Dragon Disciple (through fire) the Elementalist's; Arcane Archer the
+ranger who casts; Arcane Trickster and Thaumaturgist open to either. The SRD's mystic theurge (two casters'
+progressions, kept on 10 December) is now the Theurge's: the owner's holy wizard is the arcane caster who takes a god's
+domains, and "the Mystic" is the monk's psion path (OR-8166), so the SRD's name would read as the monk's.
 
 ### Westernesse's own
 
@@ -136,8 +154,9 @@ is already the monk's psion path (OR-8166).
 
 ## 5. Order of proof slices
 
-1. **The eight specialist paths** (OR-8290): SRD-accurate, the slot table and the school field already there; each
-   path's extra slot and prohibited schools held by a fragment spec. Replaces the two-path OR-8167 with eight.
+1. **The two paths and the Scholar's schools** (OR-8167, OR-8290): the Elementalist as the owner wrote it (element
+   chosen, its body bonus, slots shaping the element's effects) and the Scholar's eight specialisations (the SRD's
+   extra slot and given-up schools), each held by a fragment spec.
 2. **The Theurge** (OR-8291): *contact other plane* and *commune* added; the rite as a quest; the domain slot; turning.
 3. **The feats that touch spells**: Mercy's perk form over spells known (OR-8183), then metamagic (OR-8184) and Spell
    Mastery (OR-8180) on action costs (OR-8185).
