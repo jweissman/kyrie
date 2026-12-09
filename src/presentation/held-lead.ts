@@ -22,7 +22,14 @@ export class HeldLead {
     if (!def || Undertakings.followed(campaign, held)) { return undefined; }
     const rows = PlayerFrame.of(campaign).rows, moving = AimAdvances.of(campaign, rows, def);
     const lead = rows.find(r => moving.has(r.choice.id));
-    return lead && lead.choice.name === said ? lead.choice.id : undefined;
+    return lead && this.says(lead.choice.name, said) ? lead.choice.id : undefined;
+  }
+  // Whether a row's words say the aim's act: the same words, or those words said further, as an aim's act is cut to
+  // its title (AimSaid.short). "Ask Finnan, woodwright at Oakhythe, about the old woods: …" is said "Ask Finnan", and
+  // his talk "Ask Finnan about the old woods" had stood beside "Resolve to ask Finnan", two rows for one intention
+  // (OR-8069). Only the row that moves the aim on is asked (AimAdvances), never another of his.
+  static says(name: string, said: string): boolean {
+    return name === said || name.startsWith(`${said} `);
   }
   // The aim the command (a choice's id) takes up, where it is the step of the aim to follow, as the glance drew it.
   // The screen's aims are read only where the command moves some aim held on: most acts move none.
@@ -66,7 +73,9 @@ export class HeldLead {
       // any talk led for a question is: drawn in the aim's words it had been "Ask Owain how many head came down" in
       // the engine's rows and "Talk to your cousin" on his likeness and in the lens (offer-parity, 25 November).
       // The step itself, done, is the deed the aim bids, and is said by it ("Ask Owain how many head came down").
-      ...act.command === lead ? { label: said } : { for: lead, label: act.label } };
+      // Said by the step's own words where they say the aim further ("Ask Finnan about the old woods", "Ask Finnan").
+      ...act.command === lead ? { label: PlayerFrame.of(campaign).row(lead)?.choice.name ?? said }
+        : { for: lead, label: act.label } };
     return { acts: i < 0 ? at.acts : [...at.acts.slice(0, i), ...at.acts.slice(i + 1)], pull: taken };
   }
   private static steps(x: Stepping, lead: string, speaker?: string): boolean {

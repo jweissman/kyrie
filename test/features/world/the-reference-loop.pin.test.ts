@@ -86,8 +86,9 @@ describe('World › The reference loop', () => {
     // "Finnan: what is out in the country round"), which asks it and stays in the talk.
     // Or, where a life's aim leads to them (come over the hills, the work is asked after: OR-1075), the talk led with
     // that question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up
-    // ("Resolve to ask Finnan", OR-8003: worded "Ask Finnan", it had only ever taken up the aim, never asked him).
-    const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}$|Resolve to ask ${who}$)`);
+    // ("Resolve to ask Finnan", OR-8003: worded "Ask Finnan", it had only ever taken up the aim, never asked him), or
+    // that aim folded into the talk that asks it ("Ask Finnan about the old woods", OR-8069).
+    const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}( about .*)?$|Resolve to ask ${who}$)`);
     // The settlement: three working places off its heart, and the woods.
     await to('green');
     expect(['shop', 'taproom', 'shrine', 'wood_edge'].every(p => rows(s).some(x => x.id === `exit:${P(p)}`))).toBe(true);
@@ -97,8 +98,11 @@ describe('World › The reference loop', () => {
     expect(coin()).toBe(purse - 3);
     // Trader 2: the woods asked about, and someone at the fire taken on.
     await to('green'); await to('taproom');
-    await talk(dealer); await maybe('about the old woods');
-    expect(s.scene.lines.join(' ')).toMatch(/Go up by the field path and stay on the ride/);
+    // The aim folded into his talk asks him at once (OR-8069); else his talk opened, the woods asked about.
+    await talk(dealer);
+    const woods = s.scene.lines.join(' ');
+    if (!(await maybe('about the old woods'))) { expect(woods).toMatch(/Go up by the field path and stay on the ride/); }
+    else { expect(s.scene.lines.join(' ')).toMatch(/Go up by the field path and stay on the ride/); }
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     expect(c.readout.partyIds.length).toBe(2);
     // The woods: woundwort on the ride, the stones in sight from it and the deer-path up to them, and the way down
