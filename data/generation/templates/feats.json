@@ -1,0 +1,27 @@
+{
+ "srd_feat_record": {
+  "__no_id": true,
+  "_feat": "=select(srdFeat, defined('pool') ? #pool : any, 'defined(\"id\") ? dig(#__it, \"_key\") == #id : true')",
+  "id": "=dig(#_feat, 'id')",
+  "name": "=dig(#_feat, 'name')",
+  "types": "=dig(#_feat, 'types')",
+  "family": "=dig(#_feat, 'family')",
+  "grade": "=dig(#_feat, 'grade')",
+  "hasPrerequisites": "=dig(#_feat, 'hasPrerequisites')",
+  "repeatable": "=dig(#_feat, 'repeatable')",
+  "fighterBonus": "=dig(#_feat, 'fighterBonus')",
+  "capabilities": "=dig(#_feat, 'capabilities')",
+  "mapped": "=dig(#_feat, 'mapped')"
+ },
+ "local_feat_record": {
+  "__no_id": true,
+  "_feat": "=select(localFeat, defined('pool') ? #pool : any, 'defined(\"id\") ? dig(#__it, \"_key\") == #id : true')",
+  "id": "=dig(#_feat, 'id')",
+  "localId": "=dig(#_feat, 'localId')",
+  "source": "=dig(#_feat, 'source')",
+  "name": "=dig(#_feat, 'name')",
+  "family": "=dig(#_feat, 'family')",
+  "capabilities": "=dig(#_feat, 'capabilities')",
+  "srd": "=dig(#_feat, 'srd')"
+ }
+}

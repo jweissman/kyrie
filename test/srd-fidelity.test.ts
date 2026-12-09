@@ -9,17 +9,45 @@ import concordance from '../data/sources/srd35/concordance.json';
 import type { Encounters } from '../src/cli/srd-encounters';
 import { AtomicFile } from '../src/cli/atomic-file';
 import { SrdManifest } from '../scripts/srd-manifest';
+import { SrdCreatureManifest } from '../scripts/srd-creature-manifest';
+import { SrdFeatManifest } from '../scripts/srd-feat-manifest';
 
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 describe('the SRD fidelity census', () => {
+  it('keeps every extracted SRD creature visible, mapped or not', () => {
+    expect(SrdCreatureManifest.main([])).toBe(0);
+    const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-creature-manifest.json', 'utf8')) as
+      { id: string; grade: string; mapped: { id: string }[]; capabilities: string[] }[];
+    expect(records).toHaveLength(Object.keys(CreatureFidelity.monsters).length);
+    expect(records.find(r => r.id === 'rat')?.mapped.map(m => m.id)).toEqual(['rat', 'rat/cellar']);
+    expect(records.find(r => r.id === 'badger')?.capabilities).toContain('special.attack.rage');
+    expect(readFileSync('doc/architecture/mission-21/rules/srd-creature-manifest.md', 'utf8'))
+      .toContain('# The SRD creature manifest');
+  });
   it('builds the SRD spell manifest from the current catalog', () => {
     expect(SrdManifest.main([])).toBe(0);
     const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as unknown[];
     expect(records.length).toBeGreaterThan(0);
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
+    expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
+      .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
+    expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
+      .toMatchObject({ id: 'fireball', localId: 'fireball', tradition: 'arcane', srd: 'fireball' });
+  });
+  it('keeps every core feat and every local feat or perk visible and selectable through Deem', () => {
+    expect(SrdFeatManifest.main([])).toBe(0);
+    const manifest = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-feat-manifest.json', 'utf8')) as {
+      entries: { id: string; grade: string }[]; locals: { source: string; id: string }[] };
+    expect(manifest.entries).toHaveLength(110);
+    expect(manifest.locals.filter(local => local.source === 'mercy')).toHaveLength(26);
+    expect(manifest.locals.filter(local => local.source === 'orsino')).toHaveLength(10);
+    expect(new Content('feat:weapon-focus').generate('srd_feat_record', { id: 'weapon-focus' }))
+      .toMatchObject({ id: 'weapon-focus', family: 'combat', grade: 'E1' });
+    expect(new Content('feat:mercy-focus').generate('local_feat_record', { id: 'mercy:focus_?w' }))
+      .toMatchObject({ id: 'mercy:focus_?w', localId: 'focus_?w', source: 'mercy', srd: ['weapon-focus'] });
   });
   it('builds the census page from the catalog and kept encounters', async () => {
     const file = 'doc/architecture/mission-21/rules/srd-fidelity.md';

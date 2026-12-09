@@ -1,0 +1,27 @@
+{
+ "srd_spell_record": {
+  "__no_id": true,
+  "_spell": "=select(srdSpell, defined('pool') ? #pool : any, 'defined(\"id\") ? dig(#__it, \"_key\") == #id : true')",
+  "id": "=dig(#_spell, 'id')",
+  "name": "=dig(#_spell, 'name')",
+  "levels": "=dig(#_spell, 'levels')",
+  "school": "=dig(#_spell, 'school')",
+  "family": "=dig(#_spell, 'family')",
+  "needs": "=dig(#_spell, 'needs')",
+  "missing": "=dig(#_spell, 'missing')",
+  "mapped": "=dig(#_spell, 'mapped')",
+  "grade": "=dig(#_spell, 'grade')"
+ },
+ "local_spell_record": {
+  "__no_id": true,
+  "_spell": "=select(localSpell, defined('pool') ? #pool : any, 'defined(\"id\") ? dig(#__it, \"_key\") == #id : true')",
+  "id": "=dig(#_spell, 'id')",
+  "localId": "=dig(#_spell, 'localId')",
+  "name": "=dig(#_spell, 'name')",
+  "tradition": "=dig(#_spell, 'tradition')",
+  "level": "=dig(#_spell, 'level')",
+  "school": "=dig(#_spell, 'school')",
+  "unsupported": "=dig(#_spell, 'unsupported')",
+  "srd": "=dig(#_spell, 'srd')"
+ }
+}

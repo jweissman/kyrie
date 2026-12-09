@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Generation and tables
 
+  Scenario: keeps every SRD spell and every local executable spell visible and selectable through Deem
+    Spec: test/srd-fidelity.test.ts
+    In: the SRD fidelity census
+    Test: builds the SRD spell manifest from the current catalog
+
+  Scenario: keeps every core SRD feat and every local feat or perk visible and selectable through Deem
+    Spec: test/srd-fidelity.test.ts
+    In: the SRD fidelity census
+    Test: keeps every core feat and every local feat or perk visible and selectable through Deem
+
   Scenario: A template's draws keyed by group
     Spec: test/small/keyed-draws.test.ts
     In: a template's draws, keyed by group

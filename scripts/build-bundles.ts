@@ -28,6 +28,10 @@ const { FeatureMap } = await import('./feature-map');
 await FeatureMap.run(['--write']);
 const { SrdManifest } = await import('./srd-manifest');
 if (SrdManifest.main([])) { throw new Error('SRD manifest build failed'); }
+const { SrdCreatureManifest } = await import('./srd-creature-manifest');
+if (SrdCreatureManifest.main([])) { throw new Error('SRD creature manifest build failed'); }
+const { SrdFeatManifest } = await import('./srd-feat-manifest');
+if (SrdFeatManifest.main([])) { throw new Error('SRD feat manifest build failed'); }
 const { SpecAudit } = await import('./spec-audit');
 if (SpecAudit.main([])) { throw new Error('Spec audit build failed'); }
 const { MissionExit } = await import('./health/exit');

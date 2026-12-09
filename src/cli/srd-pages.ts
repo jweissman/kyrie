@@ -1,5 +1,5 @@
 
-// The Revised (v.3.5) SRD's monsters and spells as reference values (the concordance the SRD adaptation briefing
+// The Revised (v.3.5) SRD's monsters, spells and feats as reference values (the concordance the SRD adaptation briefing
 // asks for: raw source values kept apart from live records). Read from the HTML conversion at
 // github.com/olimot/srd-v3.5, downloaded into a directory of its own: bun scripts/srd-extract.ts <that directory>.
 // scripts/srd-extract.ts writes data/sources/srd35/monsters.json and spells.json from it. Only what the fidelity
@@ -20,6 +20,10 @@ export interface Spell {
   attack: 'none' | 'melee touch' | 'ranged touch' | 'attack';
   damage?: { dice: string; per?: 'level' | 'two levels'; max?: string; type: string; plus?: string };
   heal?: { dice: string; plus?: string; max?: string };
+}
+export interface SrdFeat {
+  name: string; types: string[]; prerequisites: string; repeatable: boolean; fighterBonus: boolean;
+  benefit: string; normal: string; special: string;
 }
 export class SrdPages {
   static text(s: string): string {
@@ -122,6 +126,25 @@ export class SrdPages {
       Object.assign(spell, this.harm(body, spell.descriptors), { attack: SrdPages.aimed(body, spell) });
       const like = body.match(/functions like ([a-z’' ]+?)(?:,| except|\.)/i)?.[1];
       return [[id, like ? { ...spell, like: like.toLowerCase() } : spell] as [string, Spell]];
+    });
+  }
+  // Each feat is one h3 section. The introductory example has no real id and is discarded. Source prose remains in
+  // the provenance-only extraction so later adapters can be checked against the primary benefit instead of a name.
+  static feats(html: string): [string, SrdFeat][] {
+    return html.split(/<h3 id="/).slice(1).flatMap(part => {
+      const id = part.slice(0, part.indexOf('"'));
+      if (id === 'feat-name') { return []; }
+      const heading = part.slice(part.indexOf('>') + 1, part.indexOf('</h3>'));
+      const name = SrdPages.text(heading.replace(/<small>[\s\S]*$/, ''));
+      const types = [...heading.matchAll(/\[([^\]]+)\]/g)].flatMap(m => m[1]!.split(/,\s*/));
+      if (!types.length) { return []; }
+      const ps = [...part.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(p => SrdPages.text(p[1]!));
+      const prerequisites = SrdPages.said(ps, 'Prerequisite') || SrdPages.said(ps, 'Prerequisites');
+      const benefit = SrdPages.said(ps, 'Benefit') || SrdPages.said(ps, 'Benefits');
+      const normal = SrdPages.said(ps, 'Normal');
+      const special = SrdPages.said(ps, 'Special');
+      return [[id, { name, types, prerequisites, repeatable: /multiple times/i.test(special),
+        fighterBonus: /fighter (?:may|can) select/i.test(special), benefit, normal, special }] as [string, SrdFeat]];
     });
   }
   // A spell whose page says it "functions like" another (Cure Moderate Wounds, Cure Light Wounds) takes that one's
