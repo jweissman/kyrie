@@ -231,7 +231,7 @@ export class ScreenModel {
     const meal = world.module.measures.some(m => m.name === 'nextMeal') ? world.number(ModuleWriter.call('nextMeal', actor)) : 0;
     const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
     return { time: FictionalTime.at(elapsed, view.minutes), daylight, ...this.light(view, items, unlit),
-      ...CarriedFlame.of(view, unlit),
+      ...CarriedFlame.of(view, unlit), ...CarriedFlame.alight(view, unlit),
       rations: world.module.measures.some(m => m.name === 'quantity') ? world.number(ModuleWriter.call('quantity', actor, 'rations')) : 0,
       hungry: world.module.relations.some(r => r.name === 'hungry') && world.test(ModuleWriter.call('hungry', actor)),
       weary: world.relates('weary') && world.test(ModuleWriter.call('weary', actor)),

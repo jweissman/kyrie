@@ -309,11 +309,13 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Query armed(w: passage) means on(?t, w) and state(?t, ?s) and harmsWhen(?t, ?s).
   // A proud creature's price, paid: it lets the company be.
   // Said without a pronoun, which a band and one alike agree with ("Give the footpads what it asks": Hessel friction 8).
+  // Offered only where a price was set: an unset tribute reads as nothing, and "the price named" had then taken no coin
+  // and said it was paid (OR-1480). A proud one without a price is met by talk, a warning off or a fight.
   Action pay_tribute(actor: group, lord: group, site: place) "Pay {lord} the price named" {
     Time 2 minutes.
     Description "A proud creature names a price for letting you pass; paid, it keeps its word.".
     Requires able(actor) and company(actor) and at(actor, site) and at(lord, site) and warned(lord, actor) and able(lord)
-      and temperament(lord, temper_proud) and quantity(actor, gold) >= tribute(lord).
+      and temperament(lord, temper_proud) and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
     On success {
       Decrease quantity(actor, gold) by tribute(lord). Increase quantity(lord, gold) by tribute(lord).
       Assert tolerates(lord, actor). Retract warned(lord, actor).

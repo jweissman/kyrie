@@ -121,6 +121,15 @@ import kept from '../../ratchets.json';
 // (belief-1217, the corpus thread).
 // 331 → 332: a companion asked to stay, or to come on, answers in their own name, on the kernel alone (bugs-1219,
 // OR-7001).
+// 332 → 339 (seven specs, polish-1219): a company of one gathering without its name, on the growing, and what is
+// put in a casket held under it, on the belongings and the probing (OR-1781, OR-7538).
+// · a herb that says what it is for where it is offered, on the growing and the services (polish-1219,
+// OR-6188).
+// · what a rest and a meal mend, said on their rows, on the care, the needs and the belongings
+// (polish-1219, OR-6189).
+// · the pack in the dark, its flames alight, on the belongings and the services (polish-1219, OR-6187).
+// · a lantern lit told once, on the belongings and the services (polish-1219, OR-6186).
+// · a close look that says what it finds, on the probing (polish-1219, OR-6200).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

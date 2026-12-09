@@ -129,6 +129,7 @@ export class Doable {
       [...l.promoted.map(p => p.choice), ...l.rest.map(r => r.choice)].map(id => [id, lens as Lens] as const)));
     const acts = new Map(glance.acts.map(a => [a.choice, a]));
     this.whose(screen, glance, parents);
+    this.boxed(glance, tree, parents);
     const commands = new Map([...tree.values()].flatMap(c => c.command ? [[c.command, c] as const] : []).reverse());
     const at = { tree, parents, acts, glance, legal: this.legal(glance, tree), commands,
       packed: this.packed(screen, built), screen };
@@ -314,6 +315,15 @@ export class Doable {
     for (const o of [...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []]) {
       const id = o.command ?? o.choice, asked = /^ask\(([^,]+),/.exec(id)?.[1];
       if (asked && ids.has(asked) && !parents.has(id)) { parents.set(id, `${asked}#talk`); }
+    }
+  }
+  // What is put in a box of the place is held under that box's look, never among the place's rows (OR-7538: a "Put in
+  // X" for every thing carried, nineteen at the bone hall's casket, had buried the rows that mattered). The box's own
+  // page offers them, one flat level, as a thing's acts are its page's (OR-1295).
+  private static boxed(glance: Offered, tree: Map<string, Choice>, parents: Map<string, string>): void {
+    for (const o of [...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []]) {
+      const id = o.command ?? o.choice, box = /^put_in\([^,]+,([^,()]+)\)$/.exec(id)?.[1];
+      if (box && tree.has(`${box}#look`) && !parents.has(id)) { parents.set(id, `${box}#look`); }
     }
   }
   private static acts(acts: Act[]): Act[] { return acts.flatMap(a => [a, ...this.acts(a.children ?? [])]); }

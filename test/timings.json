@@ -1,6 +1,15 @@
 {
   "version": 1,
   "files": {
+    "test/small/look-closely-says.test.ts": 710,
+    "test/small/lantern-told-once.test.ts": 880,
+    "test/small/pack-alight.test.ts": 1000,
+    "test/small/rest-and-food-said.test.ts": 730,
+    "test/small/herb-said.test.ts": 770,
+    "test/small/put-in-held.test.ts": 900,
+    "test/small/gather-unnamed.test.ts": 870,
+    "test/small/hidden-seen.test.ts": 540,
+    "test/small/tribute-named.test.ts": 1140,
     "test/small/leads-past-keeper.test.ts": 860,
     "test/small/no-parchment.test.ts": 430,
     "test/small/adventure-census.test.ts": 940,
