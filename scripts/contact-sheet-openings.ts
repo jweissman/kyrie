@@ -54,21 +54,23 @@ export class SheetOpenings {
     ['edge', 'Out along the strand to the foot of the headland'],
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
-  // The contested opening (doc/design/teleplays/oubliette.md): its first clicks, the pit in the dark, three matches
-  // against the draught (the shelter a hold, the last a long press) and Wenna's whisper, Wenna turned to and won,
-  // to the cellar's rats (OR-7911, OR-7921).
+  // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md): its first clicks, the pit in the
+  // dark and Wenna's whisper from the wet pen, three matches against the draught (the shelter a hold, the last a long
+  // press) and her flint, the drain-grille worked loose and Wenna helped through, her plan, the ruse on Kell (or the
+  // race crawled where he gets away), to the cellar's rats (OR-7911, OR-7921, OR-8322).
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
     party: SheetOpenings.party }, steps: [
     ['pit', 'The pit in the dark: three matches, the back to the draught held (a hold)'],
     ['shelter', 'The back turned to the draught, held: the matches within reach'],
     ['match', 'The first match: the draught snuffs it, the rider and Morrow overhead'],
     ['second', 'The second match: Wenna in the dark; the last match held long (the long press)'],
-    ['flint', 'The last match: Wenna\'s whisper and her flint, and Morrow\'s threat through the grate'],
-    ['straw', 'The straw felt through: the rope the last prisoner plaited'],
-    ['talk', 'Turned to Wenna: the nail at your eye'],
-    ['rope', 'The rope thrown at Wenna\'s feet: she is won, and joins; the grate shut, its rusted bar to wrench'],
-    ['grate', 'The rusted bar wrenched out (a roll of brawn, Wenna\'s nail to lever it): the way up open'],
-    ['cellar', 'Up the rope to the wheel-race cellar: the rats on the race-edge']] };
+    ['flint', 'The last match: Wenna\'s flint through the bars, and Morrow\'s threat through the grate'],
+    ['talk', 'Turned to Wenna, behind the drain-grille'],
+    ['grille', 'The drain-grille\'s pins worked out (lockwork), against a listening Kell'],
+    ['hand', 'Wenna helped up through the drain-arch: she joins, and tells her plan'],
+    ['bank', 'The fire banked, Wenna calling up to Kell, the ladder coming down'],
+    ['kell', 'Kell taken off the ladder (stealth), or missed and the race crawled'],
+    ['cellar', 'Up to the wheel-race cellar: the rats on the race-edge']] };
   static walkOubliette(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.oubliette); }
   private readonly began = performance.now();
   constructor(readonly page: Page, readonly d: MonoDriver, readonly cam: SheetCamera,
@@ -87,10 +89,19 @@ export class SheetOpenings {
     await page.close();
   }
   // The grate's bar pulled until it comes out (OR-8092): a roll of brawn each pull, a failure rung and pulled again.
-  private async grate(): Promise<void> {
+  // The pins worked until the grille comes out (a ring eases the next: never held there).
+  private async grille(): Promise<void> {
+    await this.d.away();
     for (let n = 0; n < 8; n++) {
-      if (await this.page.locator('[data-choice]', { hasText: 'To the wheel-race cellar' }).count()) { return; }
-      await this.d.choose('Wrench out the rusted bar');
+      if (await this.page.locator('[data-choice]', { hasText: 'Give Wenna a hand up' }).count()) { return; }
+      await this.d.choose('Work the pins out of the drain-grille');
+    }
+  }
+  // One try at Kell; missed, the second way, the race crawled with Wenna.
+  private async kell(): Promise<void> {
+    await this.d.choose('Take Kell as he steps off the ladder');
+    if (await this.page.locator('[data-choice]', { hasText: 'Crawl out under the race-grating' }).count()) {
+      await this.d.choose('Crawl out under the race-grating with Wenna');
     }
   }
   private logged(said: string) {
@@ -106,8 +117,10 @@ export class SheetOpenings {
       case 'second': return d.choose('Strike a match, two left');
       case 'flint': return d.choose('Strike a match, one left');
       case 'straw': return d.choose('Feel through the straw');
-      case 'grate': return this.grate();
-      case 'rope': return d.choose('Throw the straw rope');
+      case 'grille': return this.grille();
+      case 'hand': return d.choose('Give Wenna a hand up');
+      case 'bank': return d.choose('Bank the fire under the straw');
+      case 'kell': return this.kell();
       case 'cellar': return d.choose('To the wheel-race cellar');
       case 'strand': return d.go('region__s1_green');
       case 'house': return d.go('region__s1_taproom');
