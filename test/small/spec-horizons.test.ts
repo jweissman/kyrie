@@ -145,6 +145,7 @@ import kept from '../../ratchets.json';
 // +1: the pedlar in the ditch greeting as one hurt, on the inhabitants (defects-1224, OR-7267).
 // +1: the aim's way out of the undercroft by the ways known, on the probing (defects-1224, OR-2326).
 // +1: an aim toward a place under the ground gilded from the place above, on the probing (defects-1224, OR-1991).
+// +1: a find put on a shelf, said so by the one schema, on the belongings (defects-1225, OR-8203).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

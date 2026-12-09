@@ -140,7 +140,9 @@ Module belongings "What the company carries" {
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(cargo, carrier).
     Resolve drop(cargo, carrier).
     On success { Assert inside(cargo, box). }
-    // On a shelf, not in it (OR-7861: "Aud puts a broken dagger in the shelf over the bed").
+    // On a shelf, not in it (OR-7861: "Aud puts a broken dagger in the shelf over the bed"), and its row said so
+    // (OR-8203: "Put a battleaxe in the shelf over the bed").
+    Called "Put {cargo} on {box}" when surface(box).
     Result "{carrier} sets {cargo} on {box}." when surface(box).
     Result "{carrier} puts {cargo} in {box}.".
   }

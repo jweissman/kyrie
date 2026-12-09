@@ -83,6 +83,8 @@ export interface Operator {
   until?: { hour: number; day?: number };
   // Words told in place of its Result (or, failed, its Otherwise) while something holds: the first that does.
   told?: { text: string; when: Predicate; failed?: boolean }[];
+  // What it is called while something holds, in place of its label: the first that does (`Called "…" when …`).
+  called?: { text: string; when: Predicate }[];
   // An activity that something can interrupt: its time passes a watch at a time, and it stops when this comes to
   // hold (having not held when it began) or something happens where the company is. Its success changes apply only
   // if it runs its course; if it is interrupted, its failure changes apply instead.

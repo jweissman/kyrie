@@ -44,8 +44,8 @@ export interface PresentEntity {
   members?: { name: string; raceId: string; classId?: string; level: number; hp: number; maxHp: number;
     backgroundId?: string; professionId?: string }[];
   state?: 'dead' | 'incapacitated'; intact?: boolean; activity?: string; condition?: string;
-  // The container it is seen in.
-  within?: string;
+  // The container it is seen in, and whether it lies on it (a shelf, a surface) rather than in it.
+  within?: string; on?: true;
 }
 export interface PlayerSnapshot {
   spatial?: SpatialScene;
@@ -360,7 +360,8 @@ export class PlayerView {
     const condition = this.condition(world, e.id);
     const box = world.one('inside', e.id);
     return { id: e.id, name: e.name, type: e.type, ...(condition ? { condition } : {}),
-      ...(box ? { within: ObservationText.label(world, box) } : {}),
+      ...(box ? { within: ObservationText.label(world, box), ...this.test(world, 'surface', box) ? { on: true as const } : {} }
+        : {}),
       ...(e.type === 'source' ? { intact: this.test(world, 'intact', e.id) } : {}) };
   }
   private static condition(world: World, id: string, company?: string): string | undefined {

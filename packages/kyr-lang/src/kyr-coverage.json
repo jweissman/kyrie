@@ -60,6 +60,7 @@
     "minutes": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-time.ts"], "note": "carried by the act's transition (Takes) and read by the host only from it (Transitions.takes)"},
     "until": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-time.ts"], "note": "carried by the act's transition (Takes) and read by the host only from it (Transitions.takes)"},
     "told": {"tier": "projection", "by": ["src/campaign/module-exports.ts", "src/campaign/action-schemas.ts"]},
+    "called": {"tier": "projection", "by": ["src/campaign/action-schemas.ts", "src/campaign/operators.ts"], "note": "the label for a moment, chosen as the act is offered (ActionSchemas.called)"},
     "interrupt": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/action-schemas.ts"], "note": "carried by the act's transition (Watching) and read by the host only from it (Transitions.watch)"},
     "watchful": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/interruption.ts"], "note": "carried by the act's transition (Watching) and read by the host only from it (Transitions.watch)"},
     "meanwhile": {"tier": "lowered", "by": ["packages/kyr-lang/src/transition.ts", "src/campaign/watch-loop.ts"], "note": "carried by the act's transition (Watching) and read by the host only from it (Transitions.watch)"},

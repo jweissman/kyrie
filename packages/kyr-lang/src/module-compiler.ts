@@ -235,7 +235,7 @@ export class ModuleCompiler {
     this.text(module, action.report ?? '', bindings);
     this.text(module, action.otherwise ?? '', bindings);
     this.text(module, action.seen ?? '', bindings);
-    for (const t of action.told ?? []) {
+    for (const t of [...action.told ?? [], ...action.called ?? []]) {
       this.predicate(module, t.when, bindings); this.text(module, t.text, bindings);
     }
     if (action.resolve) { this.call(module, action.resolve, this.capabilities, bindings); }
@@ -256,7 +256,7 @@ export class ModuleCompiler {
       actions: definition.actions.map(a => CheckedActions.derived({ ...a, requires: when(a.requires),
         success: a.success.map(change), failure: a.failure.map(change),
         ...a.interrupt ? { interrupt: when(a.interrupt) } : {},
-        ...a.told ? { told: a.told.map(t => ({ ...t, when: when(t.when) })) } : {},
+        ...Settling.worded(a, when),
         ...a.duration ? { duration: Settling.value(expressions, a.duration) } : {} }, a)),
       ...definition.rules ? { rules: definition.rules.map(r => CheckedActions.derived({ ...r, when: when(r.when),
         effects: r.effects.map(change) }, r)) } : {},

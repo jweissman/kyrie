@@ -281,7 +281,7 @@ export class ChoiceGrouping {
     const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : ItemUses.offered(schema, b, context);
     Object.assign(leaf, told ? { about: told } : {});
     const data = { choice: choice.name, b, context };
-    const path = rule.path.map(text => this.fill(text, data));
+    const path = this.called(action, choice.name) ?? rule.path.map(text => this.fill(text, data));
     if (!Carriers.handed(rule.path.at(-1), `${schema}|${b.find}`, data, { path, leaf })) { return; }
     const doer = rule.doer && b[rule.doer];
     if (doer && !leaf.by && !context.solo) { leaf.by = [context.names.get(doer) ?? doer]; }
@@ -306,6 +306,11 @@ export class ChoiceGrouping {
     else if (rule.slot === 'item' && subject) { this.insert(this.slot(out.items, subject), path, risky); }
     else if (rule.slot === 'member' && subject) { this.insert(this.slot(out.members, subject), path, risky); }
     else { this.insert(out.camp, path, risky); }
+  }
+  // An act called otherwise for the moment (Called … when …: "Put a battleaxe on the shelf over the bed", OR-8203) is
+  // said whole, as it is called, not by its rule's words for the usual case.
+  private static called(action: Row['action'], name: string): string[] | undefined {
+    return action.called?.some(c => c.text === action.name) ? [name] : undefined;
   }
   // A rule's path said as one row, in whole words, where it is no store's or the Book's (ChoiceWords.unfolds): "Take
   // for Bran", "Put in a weight-stone", "Risk the pit — Bran goes first". Only a fight, a store and creation unfold

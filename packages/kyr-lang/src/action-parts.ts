@@ -11,7 +11,7 @@ type Field = { field: string; value: unknown };
 // author counts them, the hour of the clock it lasts until, and words told only while something holds.
 export class ActionParts {
   static readonly actions = { Time_hours: ActionParts.hours, Time_until: ActionParts.until, TimeUntil: ActionParts.at,
-    Result: ActionParts.result, Otherwise: ActionParts.otherwise };
+    Result: ActionParts.result, Otherwise: ActionParts.otherwise, ActionCalled: ActionParts.called };
   // "Time 3 hours.": six watches an hour, as a passage's `taking 3 hours` is (Quittance's bg 16, QTC-A13: an author
   // wrote `Time 18.` for three hours, not knowing whether hours were said).
   static hours(_time: Node, value: Node, _unit: Node, _dot: Node): Field {
@@ -35,6 +35,11 @@ export class ActionParts {
   static result(_r: Node, text: Node, when: Node, _dot: Node): Field { return ActionParts.words('report', text, when); }
   static otherwise(_o: Node, text: Node, when: Node, _dot: Node): Field {
     return ActionParts.words('otherwise', text, when);
+  }
+  // "Called "Put {cargo} on {box}" when surface(box).": its label while that holds (OR-8203), one of several.
+  static called(_c: Node, text: Node, when: Node, _dot: Node): Field {
+    return { field: 'called', value: { text: ModuleParser.ast(text) as string,
+      when: ModuleParser.ast(when.children[1]!) as Predicate } };
   }
   private static words(field: 'report' | 'otherwise', text: Node, when: Node): Field {
     const said = ModuleParser.ast(text) as string;

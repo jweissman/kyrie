@@ -52,7 +52,7 @@ export class ModuleExports {
       ?? (this.types.outcome.includes(entity.type) ? 'outcome' : undefined);
     if (role !== 'fact') { return role; }
     const id = entity.id, reads = this.reads.bind(this);
-    const played = module.actions.some(a => reads(a.requires, id) || reads(a.told, id))
+    const played = module.actions.some(a => reads(a.requires, id) || reads(a.told, id) || reads(a.called, id))
       || (module.rules ?? []).some(r => !this.marks(r.effects) && reads(r.when, id))
       || (module.observations ?? []).some(o => reads(o.when, id));
     return played || reads(module.initial, id) ? 'fact' : 'outcome';

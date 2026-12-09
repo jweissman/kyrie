@@ -126,7 +126,7 @@ export class SymbolReferences {
       for (const c of [...a.success, ...a.failure]) { this.change(c, within, own); }
       if (a.duration) { this.value(a.duration, within, own); }
       if (a.resolve) { this.call(a.resolve, 'read', within, own); }
-      for (const t of a.told ?? []) { this.predicate(t.when, within, own); }
+      for (const t of [...a.told ?? [], ...a.called ?? []]) { this.predicate(t.when, within, own); }
       if (a.interrupt) { this.predicate(a.interrupt, within, own); }
       for (const call of a.meanwhile ?? []) { this.call(call, 'read', within, own); }
     }
