@@ -1,6 +1,7 @@
 import type { Section } from './model';
 import type { Chapter } from './encyclopedia';
 import { EncyclopediaParts, type Part } from './encyclopedia-parts';
+import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { HandbookHtml } from './render-html';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 
@@ -33,13 +34,19 @@ export class EncyclopediaContents {
   private static head(c: Chapter, s: Section): string {
     return `<a href="${c.id}.html#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
   }
-  // The whole book's contents, on its opening page: each part by its emblem, its chapters, their heads and groups.
+  // The whole encyclopedia's contents, on its opening page: its three books (OR-7716, OR-7788), in each its parts by
+  // their emblems, their chapters, and their heads and groups.
   landing(count: (c: Chapter) => number): string {
-    const parts = EncyclopediaParts.parts.map(p => this.part(p, count)).filter(Boolean).join('');
+    const books = EncyclopediaBooks.books.map(b => this.book(b, count)).filter(Boolean).join('');
     return `<section class="contents" aria-labelledby="contents-head"><h2 class="over" id="contents-head">Contents</h2>`
-      + `<div class="parts">${parts}</div></section>`;
+      + `<div class="books">${books}</div></section>`;
   }
-  private part(p: Part, count: (c: Chapter) => number): string {
+  private book(b: Book, count: (c: Chapter) => number): string {
+    const parts = EncyclopediaBooks.parts(b).map(p => this.part(b, p, count)).filter(Boolean).join('');
+    return parts ? `<section class="book" id="book-${b.id}"><h2>${EncyclopediaContents.esc(b.title)}</h2>`
+      + `<p class="lede">${EncyclopediaContents.esc(b.lede)}</p><div class="parts">${parts}</div></section>` : '';
+  }
+  private part(b: Book, p: Part, count: (c: Chapter) => number): string {
     const chapters = p.chapters.flatMap(id => this.chapters.filter(c => c.id === id));
     if (!chapters.length) { return ''; }
     const items = chapters.map(c => {
@@ -49,7 +56,7 @@ export class EncyclopediaContents {
         + `<span class="n">${count(c)}</span></a>${heads.length ? `<p class="heads">${heads.map(s =>
           EncyclopediaContents.head(c, s)).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}</li>`;
     }).join('');
-    return `<section class="part" id="part-${p.id}"><h3>${EncyclopediaContents.mark(p.emblem, 'mark part-mark')}`
+    return `<section class="part" id="${EncyclopediaBooks.anchor(b, p)}"><h3>${EncyclopediaContents.mark(p.emblem, 'mark part-mark')}`
       + `${EncyclopediaContents.esc(p.title)}</h3><ol class="chapters">${items}</ol></section>`;
   }
   // A chapter's own contents: every section, and every group under it, each by its emblem (no group dropped for being
@@ -61,11 +68,12 @@ export class EncyclopediaContents {
     return `<li><a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>${
       deep && s.sections?.length ? `<ol>${s.sections.map(x => this.li(x, false)).join('')}</ol>` : ''}</li>`;
   }
-  // A chapter's head over its name: its part's emblem and word, back to that part in the contents.
+  // A chapter's head over its name: its book, and its part's emblem and word, back to that part in its book.
   static over(c: Chapter): string {
-    const p = EncyclopediaParts.part(c.id);
-    return p ? `<p class="over part-of"><a href="index.html#part-${p.id}">${this.mark(p.emblem, 'mark')}${
-      this.esc(p.title)}</a></p>` : '';
+    const p = EncyclopediaParts.part(c.id), b = EncyclopediaBooks.book(c.id);
+    return p && b ? `<p class="over part-of"><a href="index.html#book-${b.id}">${this.esc(b.title)}</a>`
+      + `<span class="sep" aria-hidden="true"> · </span><a href="index.html#${EncyclopediaBooks.anchor(b, p)}">${
+        this.mark(p.emblem, 'mark')}${this.esc(p.title)}</a></p>` : '';
   }
   static readonly css = `
 /* The emblems: ink on nothing at the text's size (OR-7171), multiplied into the paper so that they are its ink. */
@@ -79,6 +87,9 @@ h2 img.mark, h3 img.mark { width: 1.6em; height: 1.6em; vertical-align: -.45em; 
 td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .toc img.mark { width: 20px; height: 20px; vertical-align: -5px; margin-right: 6px; }
 .contents { margin: 34px 0 0; } .contents > .over { margin: 0 0 6px; padding: 0; border: 0; color: var(--ink); }
+.book { margin: 0 0 40px; } .book > h2 { margin: 0; font: 400 30px/1.2 var(--told); }
+.book > .lede { margin: 4px 0 12px; font: 400 15px/1.5 var(--do); color: var(--dim); }
+.part-of .sep { color: var(--dim); }
 .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 44px;
   border-top: 1px solid var(--rule); }
 .part { padding: 16px 0 14px; border-bottom: 1px solid var(--hair); }

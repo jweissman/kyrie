@@ -10,6 +10,7 @@ import { Handbooks } from '../../src/handbook/handbooks';
 import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaParts } from '../../src/handbook/encyclopedia-parts';
+import { EncyclopediaBooks } from '../../src/handbook/encyclopedia-books';
 import { HandbookHtml } from '../../src/handbook/render-html';
 import { Folio } from '../../src/handbook/folio';
 import type { Section } from '../../src/handbook/model';
@@ -78,11 +79,25 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     expect(book.chapters.map(c => c.id).filter(id => !placed.includes(id))).toEqual([]);
     expect(new Set(placed).size).toBe(placed.length);
   });
-  it('opens on a contents that holds every part, chapter, heading and group, each part by its emblem', () => {
-    for (const p of EncyclopediaParts.parts) {
-      expect(landing).toContain(`<section class="part" id="part-${p.id}"><h3><img class="mark part-mark"`);
+  // Three books (OR-7716, OR-7788: a players', a bestiary, a keeper's), every chapter in one, each book read by the
+  // parts that hold its chapters: nine or fewer, so a part may appear in more than one book.
+  it('reads as three books, every chapter in one, each by the parts that hold its chapters', () => {
+    expect(EncyclopediaBooks.books.map(b => b.id)).toEqual(['players', 'bestiary', 'keepers']);
+    const shelved = EncyclopediaBooks.books.flatMap(b => b.chapters);
+    expect(book.chapters.map(c => c.id).filter(id => !shelved.includes(id))).toEqual([]);
+    expect(new Set(shelved).size).toBe(shelved.length);
+    for (const b of EncyclopediaBooks.books) {
+      expect(EncyclopediaBooks.parts(b).length).toBeLessThanOrEqual(9);
+      expect(landing).toContain(`<section class="book" id="book-${b.id}"><h2>`);
     }
-    const contents = /<section class="contents"[^]*?<\/section><\/div><\/section>/.exec(landing)![0];
+  });
+  it('opens on a contents that holds every part, chapter, heading and group, each part by its emblem', () => {
+    for (const b of EncyclopediaBooks.books) {
+      for (const p of EncyclopediaBooks.parts(b)) {
+        expect(landing).toContain(`<section class="part" id="${EncyclopediaBooks.anchor(b, p)}"><h3><img class="mark part-mark"`);
+      }
+    }
+    const contents = /<section class="contents"[^]*?<\/section><\/div><\/section><\/div><\/section>/.exec(landing)![0];
     for (const c of book.chapters) {
       expect([c.id, contents.includes(`href="${c.id}.html" data-chapter="${c.id}"`)]).toEqual([c.id, true]);
       // Every top-level section and each of its groups, unless it is the chapter's own name.

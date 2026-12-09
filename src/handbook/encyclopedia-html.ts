@@ -10,6 +10,7 @@ import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
 import { FigureMark } from '../presentation/figure-mark';
 import { EncyclopediaContents } from './encyclopedia-contents';
+import { EncyclopediaBooks } from './encyclopedia-books';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaParts } from './encyclopedia-parts';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
@@ -40,7 +41,8 @@ export class EncyclopediaHtml {
   }
   page(title: string, body: string, current?: string): string {
     const nav = [EncyclopediaHtml.tab('index.html', 'The Encyclopedia', !current),
-      ...this.book.chapters.map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title, c.id === current))].join('');
+      ...EncyclopediaBooks.shelved(this.book.chapters).map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title,
+        c.id === current))].join('');
     // Its head on the table, as the Book's is: the way back to the game, then its pages; opened over the game, the
     // game's head holds the way back (.within).
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'

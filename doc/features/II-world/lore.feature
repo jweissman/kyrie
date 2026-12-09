@@ -140,7 +140,12 @@ Feature: Lore, history and the codex
     Wanted: The encyclopedia is three tomes (the Game Manual; the Menagerie of creatures and ancestries; the Design
       Manual, the lore bible and the planes), its rail at most nine top kinds, each able to appear in each tome; the
       tomes differ by depth and kind of knowledge | the owner, 4 and 5 December
-    Status: open (7 Dec, register-1207)
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: reads as three books, every chapter in one, each by the parts that hold its chapters
+    Status: closed (12 Dec): three books (EncyclopediaBooks: the Players' Book, the Bestiary, the Keeper's Book), every
+      chapter in one; the contents read book by book, each by the nine parts' emblems holding its chapters, so a part
+      appears in each book it has chapters in; a chapter's head names its book and part; the tabs in the books' order
     How: the contents' kinds counted by a spec, nine or fewer
     When: M23, Game
 
@@ -187,7 +192,11 @@ Feature: Lore, history and the codex
   Scenario: The encyclopedia ordered as three books
     Wanted: the encyclopedia ordered as three tomes (a players', a bestiary, a keeper's: PHB, MM, DMG), at most nine
       top kinds, a page for each entity with its flavour, not single entries in long chapters. A separate pass
-    Status: open (8 Dec)
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: reads as three books, every chapter in one, each by the parts that hold its chapters
+    Status: closed (12 Dec): ordered as the three books (OR-7716's closure); its remainder, a page for each entity
+      with its flavour rather than entries in long chapters, is OR-7719's
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
 
