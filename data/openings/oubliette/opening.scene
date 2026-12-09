@@ -41,6 +41,10 @@ Aled is on the rope: noosed(miller)
 Aled is dead: dead(miller)
 you yielded in the yard: yielded(you, captain) or yielded(you, riders)
 you are in the yard: at(you, yard)
+Wenna is willing: willing(wenna, you)
+the rats are down: not able(rats)
+the rats are routed: routed(rats)
+you yielded to the rats: yielded(you, rats)
 you are out of the yard: not at(you, yard)
 you were thrown out: thrown(you)
 you are thrown out: thrown(you) and at(you, road) and not at(you, yard)
@@ -95,6 +99,17 @@ you are still on your feet: not thrown(you)
 your gear lies in the heap: {held_lying}
 your gear is taken up: not {held_lying}
 your gear is not yet back: not gearBack(you)
+---
+## Stakes
+MILL HELD: The mill at the ford (at the pit)
+    dark: the dark of the oubliette: a light made; of you; resolved when you can see
+    wenna will: Wenna Hale, who takes you for one of Morrow's men; of Wenna; resolved when Wenna is with you or Wenna is willing
+    rats: the rats of the wheel-race; of the race rats; resolved when the rats are down or the rats are routed or you yielded to the rats
+    bell: the alarm-bell rope that runs up to the yard; of the alarm-bell rope; resolved when the bell-rope is cut
+    miller: Aled Hale, roped to his own wheel-shaft; of Aled; resolved when Aled is free
+    core captain: Captain Morrow in the mill yard; of Morrow; resolved when you have beaten Morrow or you have paid Morrow
+    turn: Morrow is gone from the mill; when you have beaten Morrow or you have paid Morrow
+    done when you slipped out or you were thrown out or you have beaten Morrow and you are in the yard or you have paid Morrow and you are in the yard
 ---
 ## Places
 THE PIT: The oubliette
