@@ -3,6 +3,7 @@ import type { Screen } from './screen-types';
 import type { Choice } from './choice-list';
 import { SceneModel, type Scene } from './scene';
 import { Attending } from './attending';
+import { Doable } from './doable';
 
 // What one of the four does that the engine leads for a word within someone's talk, titled by it ("Ask Owain how
 // many head came down", FourWords.title): it opens their talk with the word said in it, its answer told, at one press
@@ -19,7 +20,12 @@ export class FourAsks {
     const i = place?.rows.findIndex(r => r.command === command && r.opens === 'talk') ?? -1;
     const row = i >= 0 && i < place!.promoted ? place!.rows[i] : undefined;
     const a = row && (g?.acts.find(x => x.choice === row.id) ?? g?.offer?.primary.find(o => o.choice === row.id));
-    return row && a ? this.word(Attending.place(SceneModel.build(asked.screen)), a, row)?.command : undefined;
+    const word = row && a ? this.word(Attending.place(SceneModel.build(asked.screen)), a, row)?.command : undefined;
+    // Only the word the row is called by (OR-8201): a talk among the four the engine titles "Talk to Bran Ross" (one
+    // the offer fills the four with, not one the glance leads for a word) had asked his question at its press, its
+    // label not saying so. What it is called and what it does are read of one row (Doable).
+    const called = word && g ? Doable.one(g, asked.screen, row!.id, row!.command) : undefined;
+    return word && called?.for === word && called.called !== undefined ? word : undefined;
   }
   // The word within someone's talk a row led for it asks, as their talk holds it; none for any other row.
   static word(scene: Scene | undefined, a: Pick<Promoted, 'for' | 'inside'>, c: Choice): Choice | undefined {
