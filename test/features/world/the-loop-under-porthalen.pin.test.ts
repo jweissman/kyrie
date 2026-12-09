@@ -154,10 +154,25 @@ describe('the reference journey under Porthalen', () => {
   // was won, where on the old stream it had killed.
   it('fought at the second level, taken at the undercroft\'s rest, the vault\'s keeper can still kill', async () => {
     const walk = await Walk.begun();
-    await walk.play([...established, ...churchyard]);
+    const rested = churchyard.indexOf('~Rest six hours') + 1;
+    await walk.play([...established, ...churchyard.slice(0, rested)]);
     // The second level, taken at the undercroft's rest: four fights are worth it by the SRD's awards (OR-8123).
     expect(walk.level()).toBe(2);
-    const c = walk.session.campaign, read = c.readout;
+    // And its perk asked there as the four lead, and taken by its row (OR-8260): the leader has the perk chosen, and
+    // the four ask no other. (Before the keeper the company is engaged, and only what answers the threat is asked.)
+    const c = walk.session.campaign, leader = c.readout.partyIds[0]!;
+    const perks = (s: Said) => (s.offer?.primary ?? []).filter(o => o.does?.startsWith('take_perk('));
+    const asked = perks(walk.s);
+    expect(asked.length).toBeGreaterThan(0);
+    expect(walk.s.offer!.primary.slice(0, asked.length)).toEqual(asked);
+    const traits = () => c.readout.creatures.find(x => x.id === leader)!.traits ?? [], before = traits().length;
+    const taken = await AsMeant.ask(walk.r, JSON.stringify({ act: asked[0]!.id }));
+    expect('error' in taken ? taken.error : '').toBe('');
+    walk.s = taken as Said;
+    expect(traits().length).toBe(before + 1);
+    expect(perks(walk.s)).toEqual([]);
+    await walk.play(churchyard.slice(rested));
+    const read = c.readout;
     const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
     const keeper = Beside.members(c.world, read.inhabitants, 'region__s1_u_keeper')
       .map(id => read.creatures.find(x => x.id === id)!);
