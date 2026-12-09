@@ -21,7 +21,8 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { QuestionMenu } from '../src/frame/question-menu';
 import type { Screen } from '../src/presentation/screen-types';
 import { EngagedRows } from '../test/support/engaged-rows';
-import { ActConsequences } from '../src/campaign/act-consequences';
+import { ActConsequences, type ActConsequence } from '../src/campaign/act-consequences';
+import type { CombatEvent } from '../src/model';
 import { ConsequencePolicy } from '../src/campaign/consequence-policy';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
@@ -172,11 +173,14 @@ export class ContinuityCensus {
   // covered, merged, deferred or silent, none unclassified (the critical path review of 9 December).
   static told(s: PlaySession, at: { from: number; snapshot: PlayerSnapshot; screen: Screen },
     where: { walk: string; turn: number }): Breach[] {
-    const c = s.campaign;
+    const c = s.campaign, known = new Set(at.snapshot.knowledge.map(k => k.id));
+    const learned = PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id);
     return c.history.slice(at.from).flatMap(event => {
-      const { classes, witnesses, unclassified } = ConsequencePolicy.tally(event.changes,
-        event.consequences ?? [], c.playerActor ?? '', ConsequencePolicy.authored(c.module, event));
+      const authored = { ...ConsequencePolicy.authored(c.module, event), lines: this.drawn(event, learned) };
+      const { classes, witnesses, tabled, unclassified } = ConsequencePolicy.tally(event.changes,
+        event.consequences ?? [], c.playerActor ?? '', authored);
       this.add(this.classes, classes); this.add(this.witnesses, witnesses);
+      this.add(this.tabled, new Map(tabled.map(n => [n, tabled.filter(x => x === n).length])));
       const out: Breach[] = unclassified.map(line => ({ ...where, invariant: 'classified',
         what: `unclassified: ${event.action}: ${line}` }));
       const owed = ActConsequences.untold(event.consequences ?? [], event.combat);
@@ -195,12 +199,33 @@ export class ContinuityCensus {
   // How many changes of each class the walks committed, and by each kind of witness (ConsequencePolicy).
   static readonly classes = new Map<string, number>();
   static readonly witnesses = new Map<string, number>();
+  // The kernel's covered changes no line of the telling witnessed, by relation (the table's alone).
+  static readonly tabled = new Map<string, number>();
+  // The lines an act's telling drew, by what each tells (ConsequencePolicy's Authored.lines): a fact come into the
+  // journal this turn (note:<fact>), whoever a fight's event named (fight:<type>: a fall, a death, a yielding, the
+  // end), a condition come or gone (condition:<c>).
+  private static drawn(event: { combat: readonly CombatEvent[]; consequences?: readonly ActConsequence[] },
+    learned: readonly string[]): Map<string, string> {
+    const out = new Map<string, string>();
+    for (const k of learned) { out.set(`knows:${k}`, `note:${k}`); out.set(`learned:${k}`, `note:${k}`); }
+    for (const e of event.combat) {
+      const who = [(e as { actor?: string }).actor, (e as { target?: string }).target].filter(x => x) as string[];
+      for (const x of who) {
+        for (const n of ['fallen', 'dead', 'yields', 'yielded', 'routed']) { out.set(`${n}:${x}`, `fight:${e.type}`); }
+      }
+    }
+    for (const o of event.consequences ?? []) {
+      if (o.kind === 'condition') { out.set(`${o.condition}:${o.who}`, `condition:${o.condition}`); }
+    }
+    return out;
+  }
   private static add(into: Map<string, number>, from: ReadonlyMap<string, number>): void {
     for (const [k, n] of from) { into.set(k, (into.get(k) ?? 0) + n); }
   }
   // The classes and witnesses as one report (the census's and the experience gate's log).
   static coverage(): string[] {
-    return [`changes by class: ${this.line(this.classes)}`, `witnessed by: ${this.line(this.witnesses)}`];
+    return [`changes by class: ${this.line(this.classes)}`, `witnessed by: ${this.line(this.witnesses)}`,
+      `covered by the kernel's table alone: ${this.line(this.tabled)}`];
   }
   private static line(m: Map<string, number>): string {
     return [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ');
