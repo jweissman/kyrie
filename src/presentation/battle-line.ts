@@ -19,6 +19,8 @@ export interface BattleLine {
   blow: string; average: number;
   // What the die must show to land a blow on one unarmoured (armour class 10), and the member's own armour class.
   hits: number; armour: number;
+  // The armour worn, by its name ("chain mail"), where any is: the caption under the armour class.
+  worn?: string;
   hp: number; maxHp: number;
   // Added to the roll for who goes first.
   first: number;
@@ -47,7 +49,8 @@ export class BattleLines {
     const average = Math.max(1, this.average(dice));
     const blow = `${dice} ${weapon.type}`;
     const first = Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0);
-    return {
+    const worn = (c.state.inventory ?? []).find(i => i.equipped && catalog.find(i.definition)?.armor);
+    return { ...worn ? { worn: catalog.get(worn.definition).name.toLowerCase() } : {},
       blow, average, hits: Math.max(2, Fighting.thac0(f.level) - 10 - Fighting.toHit(combatant)),
       armour: Fighting.armorClass(combatant), hp: c.state.hp, maxHp: f.maxHp, first,
       best: [{ name: weapon.name, kind: 'weapon', does: blow, average }, ...this.harms(c, average)],

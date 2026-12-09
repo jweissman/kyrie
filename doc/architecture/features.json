@@ -67,6 +67,7 @@
    "conflict/words-before-blows": "fight",
    "interface/attention-lifecycle": "page-ui",
    "interface/backstage-owns-the-page": "page-ui",
+   "interface/character-body": "creation",
    "interface/commit-grammar": "creation",
    "interface/committed-press": "page-ui",
    "interface/creation-curtain": "creation",

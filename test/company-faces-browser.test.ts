@@ -40,12 +40,11 @@ class Frames {
       const roster = document.querySelector('.character .members.roster');
       const floating = roster && ['fixed', 'absolute', 'sticky'].includes(getComputedStyle(roster).position)
         ? [`${at}: the company's row is ${getComputedStyle(roster).position}`] : [];
-      const head = box(document.querySelector('.character .head-of')!), nav = roster ? box(roster) : undefined;
-      if (nav && (nav.top < head.top - 0.5 || nav.bottom > head.bottom + 0.5)) {
-        floating.push(`${at}: outside the head`);
-      }
+      // Across the top of the page, above the frame's columns (doc/design/character-page-2026-12-11.md).
+      const frame = box(document.querySelector('.character .sheet-frame')!), nav = roster ? box(roster) : undefined;
+      if (nav && nav.bottom > frame.top + 0.5) { floating.push(`${at}: not above the frame`); }
       const words = [...document.querySelectorAll(
-        '.character :is(.who-is, .values, .sheet-grid, .gauges, .development, .progress)')];
+        '.character :is(.who-is, .values, .saves, .sheet-frame, .gauges, .development, .progress)')];
       const over = !nav ? [] : words.filter(w => {
         const b = box(w);
         return b.width > 0 && b.left < nav.right - 0.5 && b.right > nav.left + 0.5 && b.top < nav.bottom - 0.5

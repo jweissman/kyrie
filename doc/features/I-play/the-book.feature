@@ -14,7 +14,34 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     In: the natures of the first town's people
     Test: say a person by one word, their wealth read from their purse, which changes when the coin does
 
-  Scenario: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
+  Scenario: sets the character in a frame of three columns: the body, what they do, what they carry
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
     In: Interface › The backstage owns the page
-    Test: sets the character as a statblock: a small likeness, the qualities in one line, three columns of small type
+    Test: sets the character in a frame of three columns: the body, what they do, what they carry
+
+  Scenario: says each quality by its signed modifier and its graded word, both from one score
+    Spec: test/features/interface/character-body.pin.test.ts
+    In: Interface › The character and the body
+    Test: says each quality by its signed modifier and its graded word, both from one score
+
+  Scenario: says each save the SRD's way, by its quality short and its figure, in the SRD's order
+    Spec: test/features/interface/character-body.pin.test.ts
+    In: Interface › The character and the body
+    Test: says each save the SRD's way, by its quality short and its figure, in the SRD's order
+
+  Scenario: holds no persona word for a quality's faculty: one word per faculty
+    Spec: test/features/interface/character-body.pin.test.ts
+    In: Interface › The character and the body
+    Test: holds no persona word for a quality's faculty: one word per faculty
+    Sources: OR-7999 (the cold rounds of 7 and 8 December: "INTELLIGENCE dense" beside "Mental incisive")
+
+  Scenario: says the armour class a fight reads, and the armour worn by its name
+    Spec: test/features/interface/character-body.pin.test.ts
+    In: Interface › The character and the body
+    Test: says the armour class a fight reads, and the armour worn by its name
+
+  Scenario: draws the modifier large and the word under it, never the score beside the word
+    Spec: test/small/sheet-word-or-number.test.ts
+    In: a quality said by its modifier, its word the caption
+    Test: draws the modifier large and the word under it, never the score beside the word
+    Sources: OR-8189 (slice 1 of doc/design/character-page-2026-12-11.md), reversing OR-7410 for the sheet alone

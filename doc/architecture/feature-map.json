@@ -583,7 +583,10 @@
       {
        "id": "the-book",
        "title": "The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions",
-       "feature": "creation"
+       "feature": "creation",
+       "pins": [
+        "Interface › The character and the body"
+       ]
       },
       {
        "id": "routes-to-agency",

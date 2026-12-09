@@ -11,7 +11,7 @@ import { PartyCapabilities } from '../rules/party-capabilities';
 import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
 import type { Campaign } from '../campaign/campaign';
-import { Earned, ModuleWriter } from 'kyr-lang';
+import { ModuleWriter } from 'kyr-lang';
 import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
 import { SkyGifts } from '../rules/sky-gifts';
@@ -28,12 +28,15 @@ export interface QualityRow {
   short: string;
   // The score said as a graded word (QualityWords: mighty, nimble, brilliant).
   word: string;
-  // What the page says of it, one or the other, never both (the owner, 3 December: "We shouldn't present both the
-  // eco-humanized description of the attribute and the number"; OR-7410): its word on the ordinary sheet, its score
-  // and what a check on it adds once the figures are earned (Earned's the_figures, at act II: CharacterSheets.shown).
+  // What the page says of it in words: its graded word, the caption under its modifier. The sheet says both, the
+  // modifier large and the word under it (doc/design/character-page-2026-12-11.md, reversing OR-7410 for the sheet
+  // alone: the owner's 3 December objection was to the two said as equals, "robust 13").
   said: string;
+  // The modifier a check on it adds (the check's), the sheet's figure for it: "+3".
+  mod: number;
   // What a fight reads (Orsino's rounding) and what a check reads (rounded down): the same score, two rules.
   fight: number; check: number;
+  // What it bears on, read in the quality's focus with its score.
   rests: string;
 }
 export interface SkillRow { id: string; name: string; text: string; from: string; check?: number; means?: boolean }
@@ -41,8 +44,9 @@ export interface SkillRow { id: string; name: string; text: string; from: string
 // out of its label, "Against poison and disease (Constitution)").
 // Where some kinds of a save hold out better than the rest (a perk's +2 against charms), each figure with the kinds it
 // holds against, lowest first ("+1 sleep", "+2 magic, charms and fear"), so that no kind is said twice.
+// A save is said the SRD's way besides (short and line: "CON save +2", "WIS save +4 · magic, charms and fear +5").
 export interface Bearing { label: string; value: string; quality?: string; against?: string;
-  parts?: { value: string; against: string }[] }
+  parts?: { value: string; against: string }[]; short?: string; line?: string }
 // What a member is, worked out by the rules the game plays by, never written beside them: their qualities as they
 // stand (equipment, wounds and conditions counted), how they fight and are fought, their saves, and their skills.
 export interface CharacterSheet {
@@ -53,10 +57,9 @@ export interface CharacterSheet {
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
   born?: { sign: string; gifts: string[] };
-  // Whether the figures are earned (act II): the qualities said by their scores, and what each bears on (rests).
-  figures?: boolean;
   // Who they are, in the four quarters of eco's graded words (see Persona), as the world holds them (core.kyr's
-  // persona): a portrait in words, each word alone, never its figure beside it.
+  // persona): a portrait in words, each word alone, never its figure beside it; a quality's own faculty (the brawn
+  // of strength, the acuity of intelligence) said once, by the quality's word, not again here (OR-7999).
   persona?: PersonaQuarter[];
 }
 export interface PersonaQuarter { id: Quarter; name: string; words: { id: string; word: string }[] }
@@ -82,6 +85,9 @@ export class CharacterSheets {
     constitution: 'Constitution', intelligence: 'Intelligence', wisdom: 'Wisdom', charisma: 'Charisma' };
   static readonly shorts: Record<Attribute, string> = { strength: 'STR', dexterity: 'DEX', constitution: 'CON',
     intelligence: 'INT', wisdom: 'WIS', charisma: 'CHA' };
+  // The six in the order the SRD gives them (STR, DEX, CON, INT, WIS, CHA): the body's three, then the mind's.
+  static readonly srd: readonly Attribute[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom',
+    'charisma'];
   static readonly rests: Record<Attribute, string> = {
     strength: 'blows struck with a weapon in hand, and what they do; lifting and climbing',
     dexterity: 'how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen',
@@ -102,24 +108,21 @@ export class CharacterSheets {
     const development = this.development(catalog, c, {
       ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
-    const figures = Earned.of(world, campaign.playerActor).includes('the_figures');
     const persona = at.ref ? this.persona(campaign, at.ref) : undefined;
-    const sheet = this.shown(this.sheet(catalog, c), figures);
+    const sheet = this.sheet(catalog, c);
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
   }
   // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), quarter by
-  // quarter, each word alone (never its figure, with or without the figures: doc/design/character-page.md); none
-  // where it holds none of them.
+  // quarter, each word alone (never its figure: doc/design/character-page-2026-12-11.md); none where it holds none of
+  // them. One word per faculty: the words that grade a quality's faculty (QualityWords.faculty: intellect under
+  // mental, might under physical) are left to the quality's own word, which the sheet says from the score the rules
+  // read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
   static persona(campaign: Campaign, ref: string): PersonaQuarter[] | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
+    const faculties = new Set(Object.values(QualityWords.faculty));
     return held && Persona.quarters.map(q => ({ id: q, name: q.replace(/^./, x => x.toUpperCase()),
-      words: Persona.of.quarters[q].map(a => ({ id: a, word: Persona.word(a, held[a]!) })) }));
-  }
-  // The sheet as the page shows it: each quality by its word, or once the figures are earned, by its score and what a
-  // check on it adds ("16 · +3"); never both (OR-7410).
-  static shown(sheet: CharacterSheet, figures: boolean): CharacterSheet {
-    return { ...sheet, figures, qualities: sheet.qualities.map(q => ({ ...q,
-      said: figures ? `${q.score} · ${this.signed(q.check)}` : q.word })) };
+      words: Persona.of.quarters[q].filter(a => !faculties.has(a))
+        .map(a => ({ id: a, word: Persona.word(a, held[a]!) })) }));
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).
@@ -174,14 +177,17 @@ export class CharacterSheets {
   private static made(catalog: ItemCatalog, c: Creature): CharacterSheet {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
     return {
-      qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], short: this.shorts[id],
+      qualities: this.srd.map(id => ({ id, name: this.names[id], short: this.shorts[id],
         score: scores[id], base: c.base[id], word: QualityWords.of(id, scores[id]),
-        said: QualityWords.of(id, scores[id]),
-        fight: Fighting.statMod(scores[id]), check: Math.floor((catalog.quality(c, id) - 10) / 2),
-        rests: this.rests[id] })),
+        said: QualityWords.of(id, scores[id]), mod: this.check(catalog, c, id),
+        fight: Fighting.statMod(scores[id]), check: this.check(catalog, c, id), rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
       battle: BattleLines.of(catalog, c),
         ...this.specialty(c), ...this.born(c) };
+  }
+  // What a check on a quality adds: its modifier, rounded down.
+  private static check(catalog: ItemCatalog, c: Creature, id: Attribute): number {
+    return Math.floor((catalog.quality(c, id) - 10) / 2);
   }
   // The sign and its gifts as the reference says them ("Quick: +2 initiative.").
   private static born(c: Creature): Pick<CharacterSheet, 'born'> {
@@ -267,14 +273,18 @@ export class CharacterSheets {
       if (word) { by.set(quality, [...by.get(quality) ?? [], word]); }
     }
     const all = Effects.saveModifier(f);
-    return [...by].map(([quality, list]) => {
-      const n = Fighting.statMod(scores[quality]) + f.level + all;
+    // In the SRD's order (CharacterSheets.srd), each quality a save rests on.
+    return this.srd.filter(q => by.has(q)).map(quality => {
+      const list = by.get(quality)!, n = Fighting.statMod(scores[quality]) + f.level + all;
       const more = Object.entries(kinds).filter(([k, q]) => q === quality && this.harms[k])
         .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
         .map(x => ` · ${x.word} ${this.signed(n + x.more)}`).join('');
+      const parts = more ? this.parts(f, quality, n, all) : undefined;
+      // The SRD's line: the save's figure, then each kind that differs, grouped by its figure ("· charms +4").
+      const differs = (parts ?? []).filter(p => p.value !== this.signed(n)).map(p => ` · ${p.against} ${p.value}`).join('');
       return { label: `Against ${this.list(list)} (${this.names[quality]})`, value: `${this.signed(n)}${more}`,
-        quality: this.names[quality], against: this.list(list),
-        ...more ? { parts: this.parts(f, quality, n, all) } : {} };
+        quality: this.names[quality], against: this.list(list), short: this.shorts[quality],
+        line: `${this.shorts[quality]} save ${this.signed(n)}${differs}`, ...parts ? { parts } : {} };
     });
   }
   // A save's kinds grouped by what each adds, lowest first: "+1 sleep", "+2 magic, charms and fear".

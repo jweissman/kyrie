@@ -43,9 +43,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
       });
       expect([sheet.light, sheet.dark, sheet.boxes, sheet.signs, sheet.skillSigns]).toEqual([true, true, 0, 0, false]);
       expect(sheet.values.length).toBe(6);
-      // Each by its name, said as its graded word (the chancery's ratings, 24a1f9d51), the score no longer beside it
-      // on the ordinary sheet (the owner, 3 December: OR-7410; the figures at act II say it instead).
-      const plain = (v: { name: string; word: string }) => v.name.length > 3 && /^[a-z]+$/i.test(v.word);
+      // Each by its short name over its modifier, its graded word under it (the chancery's ratings, 24a1f9d51), the
+      // score never beside the word (doc/design/character-page-2026-12-11.md, reversing OR-7410 for the sheet).
+      const plain = (v: { name: string; word: string }) => /^[A-Z]{3}$/.test(v.name)
+        && /^[+−]\d+[a-z-]+$/i.test(v.word);
       expect(sheet.values.every(plain)).toBe(true);
       if (process.env.KYRIE_SHOTS) { await page.screenshot({ path: `${process.env.KYRIE_SHOTS}/folio-${size.width}.png` }); }
       expect(errors).toEqual([]);

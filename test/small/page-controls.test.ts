@@ -41,7 +41,7 @@ const allowed: Record<string, [string, Why][]> = {
   // interaction you can do to 'zoom' into a tarot card and get a full-screen version of the painting"): the card
   // itself, in the book or looked at, read closer; it does nothing in the world.
   'web/reader/card-face.tsx': [['card-whole', 'book']],
-  'web/reader/character-page.tsx': [['ability', 'book']],
+  'web/reader/character-page.tsx': [['read', 'book']],
   'web/reader/encyclopedia-overlay.tsx': [['close-entry', 'book']],
   'web/reader/stage/fight-stage.tsx': [['fight-log', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],

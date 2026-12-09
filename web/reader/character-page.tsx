@@ -1,5 +1,5 @@
 import type { SkillRow } from '../../src/presentation/character-sheet';
-import { Fragment, useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
@@ -14,14 +14,14 @@ import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
 import { PackGrid } from './pack-grid';
 
-// The character: the kernel of the game (the owner, 4 December), composed by what a player asks of it at a glance
-// (doc/design/character-page.md): who they are and how they stand, a band across the head (their likeness held round
-// by its face, the name and their line, what is changing them, the measures of harm, power and the next level, and the
-// company by their faces beside them); their temper in six words; then what they can do now, how they fight and hold
-// out, and what they carry, side by side; the figures behind the words only once earned (act II: the_figures).
-// Everything on it is worked out by the rules the game plays by (see CharacterSheets), so what it says is what a fight
-// or a check will read. A level's development, when there is one to spend, comes before the columns. With more than
-// one in the company, each is a page of their own, chosen by their faces.
+// The character's home (doc/design/character-page-2026-12-11.md, slice 1: the frame and the body): every fact the rules
+// hold about the character that changes play, worked out by the engine (CharacterSheets) and drawn here, composed by
+// the four questions a player brings to it. The company's faces across the top, in the page's flow, choose whose page
+// it is (a company of one draws none). Under them one fixed frame of three columns at a desk: A, the character and the
+// body (the likeness, the name and line, the health and armour, the qualities' modifiers with their words, the saves
+// the SRD's way, who they are); B, what they do, with E, the build, under it; C, what they carry, with D, where they
+// stand in the world, under it. Between 641 and 1100 px A and B side by side, C and D under them, E across; on a phone
+// one column: A, a development to spend, B, C, E, D. A level's development, when there is one, opens column two.
 export class CharacterPage {
   // What is done from the sheet, told on it when done: by the act's name, which the page had read off its words
   // ("Have …", "Raise …", "Take up …": AR-05).
@@ -35,36 +35,44 @@ export class CharacterPage {
     const acts = sections.find(s => s.id === 'acts')?.choices ?? [];
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
-        <header className={`head-of${m.likeness ? ' faced' : ''}`}>
-          {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
-          <div className="who-is">
-            <h2 className="who">{Typography.curl(m.name)}</h2>
-            <p className="line-of">{Words.upper(Words.article(m.line))}, level {m.level}{m.background
-              ? `, once ${Words.article(m.background.toLowerCase())}` : ''}</p>
-            <CharacterPage.Standing member={m} />
-            {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
-            {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
-          </div>
-          <div className="side">
-            {members.length > 0 && <CharacterPage.Roster members={members} party={screen.party} here={m.id} draw={draw} />}
-            <CharacterPage.Gauges member={m} />
-          </div>
-        </header>
+        {members.length > 0 && <CharacterPage.Roster members={members} party={screen.party} here={m.id} draw={draw} />}
         {exchange?.act && CharacterPage.grows.has(exchange.act) && <Told.Happened exchange={exchange} />}
-        <CharacterPage.Battle member={m} />
-        <CharacterPage.Qualities member={m} />
-        <CharacterPage.Development member={m} draw={draw} choices={sections.find(s => s.id === 'development')?.choices ?? []} />
-        <div className="sheet-grid">
-          <CharacterPage.Can member={m} swaps={sections.find(s => s.id === 'prepare')?.choices ?? []} draw={draw} />
-          <CharacterPage.Fighting member={m} />
-          <div className="kit"><CharacterPage.Carries app={app} member={m} screen={screen} />
-            {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
-            </section>}</div>
+        <div className="sheet-frame">
+          <div className="col one">
+            <section className="body" aria-label="The character and the body">
+              <header className={`head-of${m.likeness ? ' faced' : ''}`}>
+                {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
+                <div className="who-is">
+                  <h2 className="who">{Typography.curl(m.name)}</h2>
+                  <p className="line-of">{Words.upper(m.line)}, level {m.level}</p>
+                </div>
+              </header>
+              <CharacterPage.Body member={m} />
+              <CharacterPage.Qualities member={m} />
+              <CharacterPage.Saves member={m} />
+              <CharacterPage.Persona member={m} />
+            </section>
+          </div>
+          <div className="col two">
+            <div className="acts-of">
+              <CharacterPage.Development member={m} draw={draw}
+                choices={sections.find(s => s.id === 'development')?.choices ?? []} />
+              <section className="does" aria-label="What they do">
+                <CharacterPage.Battle member={m} />
+                {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
+                <CharacterPage.Can member={m} swaps={sections.find(s => s.id === 'prepare')?.choices ?? []} draw={draw} />
+                <CharacterPage.Fighting member={m} />
+              </section>
+            </div>
+            <CharacterPage.Build member={m} />
+          </div>
+          <div className="col three">
+            <section className="kit" aria-label="What they carry"><CharacterPage.Carries app={app} member={m} screen={screen} />
+              {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
+              </section>}</section>
+            <CharacterPage.Stands app={app} member={m} screen={screen} />
+          </div>
         </div>
-        <CharacterPage.Persona member={m} />
-        <CharacterPage.Figures member={m} />
-        <CharacterPage.Bonds screen={screen} />
-        {!Surfaces.has(screen, 'the_journal') && <CompanyGoals.View app={app} />}
       </article>
     );
   }
@@ -105,18 +113,11 @@ export class CharacterPage {
   static Born({ born: b }: { born: NonNullable<CharacterSheet['born']> }) {
     return <p className="born"><b>Born under {b.sign.replace(/^The /, 'the ')}.</b> {Typography.curl(b.gifts.join(' '))}</p>;
   }
-  // A level's development: what it is, and each way of spending it with what it would change. Without one, how far
-  // the next level is and what it will bring.
+  // A level's development: what it is, and each way of spending it with what it would change (the head of E, the
+  // build, lifted above what they do: the one thing on the page to decide).
   static Development({ member: m, draw, choices }: { member: MemberRow; draw: Draw; choices: Choice[] }) {
     const d = m.development;
-    // How far the next level is, where the measure above does not say it (ready for a level, at the highest).
-    if (!d) {
-      if (m.toward && !m.toward.ready) {
-        return m.next?.length ? <p className="progress">{Typography.curl(`Level ${m.toward.level} brings ${m.next
-          .join(', ')}.`)}</p> : null;
-      }
-      return m.progress ? <p className="progress">{Typography.curl(m.progress)}.</p> : null;
-    }
+    if (!d) { return null; }
     const chosen = (o: DevelopmentOption) => choices.find(c => c.command === o.command);
     const skills = d.options.filter(o => o.kind === 'skill'), qualities = d.options.filter(o => o.kind === 'quality');
     return (
@@ -143,21 +144,43 @@ export class CharacterPage {
       </li>
     );
   }
-  // How much harm they can still take, and how far they are from the next level, as two measures.
-  static Gauges({ member: m }: { member: MemberRow }) {
-    const [got, of] = m.toward && !m.toward.ready ? [m.toward.have, m.toward.need] : [m.experience, 0];
+  // How hurt they are and how well armoured, beside each other: the health as a bar the column's width, 8 px, the one
+  // colour in the column, its figures above it at the right; the power points under it, for a mystic; what is changing
+  // them on one line beneath; the armour class large beside it, the armour's name under it (BattleLine.worn).
+  static Body({ member: m }: { member: MemberRow }) {
+    const b = m.sheet?.battle;
     return (
-      <div className="gauges">
-        <p className="gauge"><span className="label">Hit points</span><b>{m.hp}</b><span className="of"> of {m.maxHp}</span>
-          <span className="bar" aria-hidden="true"><i className={m.hp < m.maxHp ? 'hurt' : undefined}
+      <div className="body-of">
+        <div className="gauges">
+          <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.hp}</b> of {m.maxHp}
+          </span><span className="bar" aria-hidden="true"><i className={m.hp < m.maxHp ? 'hurt' : undefined}
             style={{ width: `${m.maxHp ? (m.hp / m.maxHp) * 100 : 0}%` }} /></span></p>
-        {m.maxMana > 0 && <p className="gauge"><span className="label">Power points</span><b>{m.mana}</b>
-          <span className="of"> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
-            style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}
-        {of > 0 && <p className="gauge"><span className="label">To level {m.level + 1}</span><b>{got}</b>
-          <span className="of"> of {of}</span><span className="bar" aria-hidden="true"><i className="experience"
-            style={{ width: `${Math.min(100, (got / of) * 100)}%` }} /></span></p>}
+          {m.maxMana > 0 && <p className="gauge power"><span className="label">Power points</span><span className="of">
+            <b>{m.mana}</b> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
+              style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}
+          <CharacterPage.Standing member={m} />
+        </div>
+        {b && <p className="armour"><span className="label">Armour</span><b>{b.armour}</b>
+          <span className="worn">{b.worn ?? 'none worn'}</span></p>}
       </div>
+    );
+  }
+  // The build, as far as the sheet holds it now: how far the next level is (a measure) and what it will bring, and the
+  // sign they were born under with its gifts. Its later parts (three levels ahead, perks, legends, the book's open
+  // places) are the design's later slices.
+  static Build({ member: m }: { member: MemberRow }) {
+    const [got, of] = m.toward && !m.toward.ready ? [m.toward.have, m.toward.need] : [m.experience, 0];
+    const brings = m.toward && !m.toward.ready ? m.next?.length ? `Level ${m.toward.level} brings ${m.next.join(', ')}.`
+      : undefined : m.progress && !m.development ? `${m.progress}.` : undefined;
+    if (!of && !brings && !m.sheet?.born) { return null; }
+    return (
+      <section className="build" aria-label="The build">
+        {of > 0 && <p className="gauge"><span className="label">To level {m.level + 1}</span><span className="of">
+          <b>{got}</b> of {of}</span><span className="bar" aria-hidden="true"><i className="experience"
+            style={{ width: `${Math.min(100, (got / of) * 100)}%` }} /></span></p>}
+        {brings && <p className="progress">{Typography.curl(brings)}</p>}
+        {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
+      </section>
     );
   }
   // How they are now: hurt or whole, what holds them, what helps them; the hit points are the measure's beside it.
@@ -170,14 +193,35 @@ export class CharacterPage {
         {m.fallen && <span> · {Typography.curl(m.fallen)}</span>}</p>
     );
   }
-  // The six qualities in a row, each by its name and what the engine says of it: its graded word on the ordinary sheet,
-  // its score and what a check on it adds once the figures are earned (OR-7410: never both; QualityRow.said). No box,
-  // no abbreviation (OR-307).
+  // The six qualities, three by two: each its modifier large, the name short above it, its graded word under it in
+  // italic (QualityRow.mod and said: both, the number the figure and the word its caption, on the sheet alone:
+  // OR-8189, reversing OR-7410). A quality opened in place says its score and what it bears on (the page's one
+  // disclosure: nothing written, the reader's as scrolling is).
   static Qualities({ member: m }: { member: MemberRow }) {
-    const sheet = m.sheet;
+    const [read, setRead] = useState<string>(), sheet = m.sheet, shown = sheet?.qualities.find(q => q.id === read);
     if (!sheet) { return null; }
-    return <dl className={`values${sheet.figures ? ' figures' : ''}`} aria-label="Qualities">{sheet.qualities.map(q =>
-      <div key={q.id}><dt>{q.name}</dt><dd>{q.said}</dd></div>)}</dl>;
+    return <section className="quality-grid" aria-label="Qualities">
+      <dl className="values">{sheet.qualities.map(q => <div key={q.id}><dt>{q.short}</dt>
+        <dd><CharacterPage.Read id={q.id} read={read} set={setRead} said={`${q.name} ${CharacterPage.signed(q.mod)}, ${q.said}`}>
+          <b className="figure-of">{CharacterPage.signed(q.mod)}</b><i className="word">{q.said}</i></CharacterPage.Read></dd>
+      </div>)}</dl>
+      {shown && <p className="read"><b>{shown.name} {shown.score}.</b> {Typography.curl(`It bears on ${shown.rests}.`)}</p>}
+    </section>;
+  }
+  // A thing read in place, pressed again to close (an ability's text, a quality's score): the book's own reading.
+  static Read({ id, read, set, said, children }: { id: string; read?: string; set: (id?: string) => void; said?: string;
+    children: ReactNode }) {
+    return <button type="button" data-action="read" aria-pressed={id === read} aria-label={said}
+      onClick={() => set(id === read ? undefined : id)}>{children}</button>;
+  }
+  // The saves the SRD's way: a line each ("CON save +2", a kind that differs after it on the same line), and under it,
+  // small, what it holds out against (Bearing.line and against).
+  static Saves({ member: m }: { member: MemberRow }) {
+    const saves = m.sheet?.saves ?? [];
+    if (!saves.length) { return null; }
+    return <section className="saves-of" aria-label="Saves"><h3>Saves</h3>
+      <ul className="saves">{saves.map(b => <li key={b.short ?? b.label}><span className="line">{b.line ?? b.label}</span>
+        {b.against && <small>{Typography.curl(`vs ${b.against}`)}</small>}</li>)}</ul></section>;
   }
   // Who they are (eco's persona): the four quarters of their graded words as the world holds them, each word alone and
   // in its quarter's order (CharacterSheet.persona), kept whole at a line's end: a portrait in words, never a table of
@@ -191,23 +235,15 @@ export class CharacterPage {
       </div>)}</dl>
     </section>;
   }
-  // The figures, once earned (act II): what each quality bears on, by its score, as the reference says it.
-  static Figures({ member: m }: { member: MemberRow }) {
-    const sheet = m.sheet;
-    if (!sheet?.figures) { return null; }
-    return <section className="figures-of" aria-label="The figures"><h3>What the qualities bear on</h3>
-      <dl className="rows">{sheet.qualities.map(q => <div key={q.id}><dt>{q.name} <b>{q.said}</b></dt>
-        <dd>{Typography.curl(q.rests)}</dd></div>)}</dl></section>;
-  }
   // Their fight in figures, first under the head (the owner, 9 December: battle numbers to the front): the blow and its
   // average, the die it needs, the armour, the hit points and who goes first; then their best in a fight, each with its
   // own figures (BattleLines).
   static Battle({ member: m }: { member: MemberRow }) {
     const b = m.sheet?.battle;
     if (!b) { return null; }
-    // Hit points are the head's gauge, and the weapon is the Blow: neither said twice.
+    // Hit points and armour are the body's, and the weapon is the Blow: none said twice.
     const figures: [string, string][] = [['Blow', `${b.blow} · ${b.average} avg`], ['Hits on', `${b.hits}+`],
-      ['Armour', `${b.armour}`], ['First', CharacterPage.signed(b.first)]];
+      ['First', CharacterPage.signed(b.first)]];
     return <section className="battle" aria-label="In a fight">
       <dl className="figures">{figures.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <ul className="best">{b.best.filter(x => x.kind !== 'weapon').map(x => <li key={x.name}><b>{x.name}</b> <span>{Typography.curl(x.does)}</span>
@@ -216,22 +252,16 @@ export class CharacterPage {
     </section>;
   }
   // What the battle band and the head already say, not said again in the Fighting column.
-  static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first']);
+  static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first',
+    'Armour']);
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
-  // How they fight and how they save, as the rules will read them. A save whose kinds differ says each figure once with
-  // the kinds it holds against (Bearing.parts), never the figure, then the kinds again beneath it.
+  // How they fight and are fought besides what the battle band and the body say, as the rules will read them.
   static Fighting({ member: m }: { member: MemberRow }) {
-    const sheet = m.sheet;
-    if (!sheet) { return <section className="fighting" />; }
+    const rows = (m.sheet?.fighting ?? []).filter(b => !CharacterPage.banded.has(b.label));
+    if (!rows.length) { return null; }
     return <section className="fighting"><h3>Fighting</h3>
-      <dl className="rows">{sheet.fighting.filter(b => !CharacterPage.banded.has(b.label)).map(b => <div key={b.label}>
+      <dl className="rows">{rows.map(b => <div key={b.label}>
         <dt>{b.label}</dt><dd>{Typography.curl(b.value)}</dd></div>)}</dl>
-      <h3>Saves</h3>
-      <dl className="rows saves">{sheet.saves.map(b => <div key={b.quality ?? b.label}>
-        <dt>{b.quality ?? Words.upper(b.against ?? b.label)}</dt>
-        <dd>{(b.parts ?? [{ value: b.value, against: b.quality ? b.against ?? '' : '' }]).map(p => <span key={p.value}
-          className="part"><b>{p.value}</b>{p.against && <small>{Typography.curl(p.against)}</small>}</span>)}</dd>
-      </div>)}</dl>
     </section>;
   }
   // What they can do and know: techniques and spells as names, one read at a time beneath them; what is prepared
@@ -239,21 +269,26 @@ export class CharacterPage {
   static Can({ member: m, swaps, draw }: { member: MemberRow; swaps: Choice[]; draw: Draw }) {
     const [read, setRead] = useState<string>(), sheet = m.sheet, shown = m.abilities.find(a => a.id === read);
     return <section className="can"><h3>Can do</h3>
-      <ul className="chips">{m.abilities.map(a => <li key={a.id}><button type="button" data-action="ability" aria-pressed={a.id === read}
-        onClick={() => setRead(a.id === read ? undefined : a.id)}>{a.name}
-        {a.price && <small>{a.price}{CharacterPage.yet(m, a.price)}</small>}</button></li>)}</ul>
+      <ul className="chips">{m.abilities.map(a => <li key={a.id}><CharacterPage.Read id={a.id} read={read} set={setRead}>
+        {a.name}{a.price && <small>{a.price}{CharacterPage.yet(m, a.price)}</small>}</CharacterPage.Read></li>)}</ul>
       {shown && <p className="read"><b>{shown.name}.</b> {Typography.curl(shown.text)}</p>}
       <CharacterPage.Prepared member={m} swaps={swaps} draw={draw} />
       {sheet && <CharacterPage.Skills heading="Knows" skills={sheet.skills.filter(k => !k.means)} />}
       {sheet && <CharacterPage.Skills heading="Holds" skills={sheet.skills.filter(k => k.means)} />}
     </section>;
   }
-  // The book's fifth tier, bonds: whom the company holds a bond with, each by name, the one word they are said by and the
-  // step their standing has come to (the engine's rows: BondsShown).
-  static Bonds({ screen }: { screen: Screen }) {
-    if (!(screen.bonds ?? []).length) { return null; }
-    return <section className="bonds"><h3>Bonds</h3><p className="skill-line">{screen.bonds!.map((b, i) =>
-      <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>;
+  // Where they stand in the world, as far as the sheet holds it now: what they were before (the background), the
+  // company's bonds (the book's fifth tier: BondsShown, each by name, word and step), and the company's goals while no
+  // scribe keeps a journal. Station, distinctions and the name heard are the design's later slices.
+  static Stands({ app, member: m, screen }: { app: ReaderApp; member: MemberRow; screen: Screen }) {
+    const bonds = screen.bonds ?? [], goals = !Surfaces.has(screen, 'the_journal');
+    if (!m.background && !bonds.length && !goals) { return null; }
+    return <section className="stands" aria-label="Where they stand in the world">
+      {m.background && <p className="once">{Typography.curl(`Once ${Words.article(m.background.toLowerCase())}.`)}</p>}
+      {bonds.length > 0 && <section className="bonds"><h3>Bonds</h3><p className="skill-line">{bonds.map((b, i) =>
+        <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>}
+      {goals && <CompanyGoals.View app={app} />}
+    </section>;
   }
   // What they know (a craft learned) and, apart, what they hold (a means: a light, an oath they have been given).
   static Skills({ heading, skills }: { heading: string; skills: SkillRow[] }) {

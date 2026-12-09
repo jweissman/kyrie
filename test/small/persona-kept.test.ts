@@ -5,15 +5,17 @@ import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Persona } from '../../src/ports/persona';
+import { QualityWords } from '../../src/presentation/quality-words';
 import { PersonaFacts } from '../../src/campaign/persona-facts';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { PersonaQuarter } from '../../src/presentation/character-sheet';
 
-// Who each of the company is (eco's persona; the owner, 3 and 4 December): drawn by the person template, the one way
-// a person is made, keyed by their own identity, kept on their record and held by the world (core.kyr's persona), and
-// shown on their page in four quarters of words, never a word with its figure. Their wealth is the company's coin and
-// their sway its station, where the world holds one. The SRD six and names are drawn as before (OR-7420 derives them).
+// Who each of the company is (eco's persona; the owner, 3 and 4 December): drawn by the person template, the one way a
+// person is made, keyed by their own identity, kept on their record and held by the world (core.kyr's persona), and
+// shown on their page in four quarters of words, never a word with its figure, nor a word for a quality's faculty
+// (OR-7999). Their wealth is the company's coin and their sway its station, where the world holds one. The SRD six and
+// names are drawn as before (OR-7420 derives them).
 const place = (of: number, station = '') => `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of ${of} at yard.${station ? `\n  Initially Assert stationOf(party, ${station}).` : ''}
@@ -60,7 +62,9 @@ describe('a person\'s persona', () => {
     for (const quarters of shown) {
       expect(quarters!.map(q => q.name)).toEqual(['Physical', 'Social', 'Mental', 'Spiritual']);
       const all = quarters!.flatMap(q => q.words);
-      expect(all.map(w => w.id).sort()).toEqual(Object.keys(words).sort());
+      // Every word but those that grade a quality's own faculty, which the quality's word says (OR-7999).
+      const faculties = Object.values(QualityWords.faculty);
+      expect(all.map(w => w.id).sort()).toEqual(Object.keys(words).filter(w => !faculties.includes(w)).sort());
       for (const w of all) { expect(words[w.id]).toContain(w.word); }
       expect(JSON.stringify(quarters)).not.toMatch(/\d/);
     }

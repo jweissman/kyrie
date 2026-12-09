@@ -103,14 +103,14 @@ export class ZxSides {
     return (screen.bonds ?? []).length ? [{ text: ZxPages.plain(`Bonds: ${screen.bonds!.map(b => b.line).join('; ')}.`),
       kind: 'line' }] : [];
   }
-  // The statbox: hurt and spells as bars, then each quality as a bar (out of twenty) and what the engine says of it: its
-  // word (the owner's chancery ratings), or its score once the figures are earned, never both (OR-7410).
+  // The statbox: hurt and spells as bars, then each quality as a bar (out of twenty) and what the engine's sheet says of
+  // it: its modifier, then its word as the modifier's caption ("+3 SPRY": the sheet's form, OR-8189 reversing OR-7410).
   static stats(m: MemberRow): ZxGauge[] {
     return [{ id: 'hurt', name: 'HEALTH', bar: m.hp / Math.max(1, m.maxHp), value: `${m.hp}/${m.maxHp}` },
       ...m.maxMana ? [{ id: 'mana', name: 'MANA', bar: m.mana / m.maxMana, value: `${m.mana}/${m.maxMana}` }] : [],
       { id: 'level', name: 'LEVEL', value: String(m.level),
         ...m.toward ? { bar: Math.min(1, m.toward.have / Math.max(1, m.toward.need)) } : {} },
       ...(m.sheet?.qualities ?? []).map(q => ({ id: q.id, name: q.name.toUpperCase(), short: q.short, bar: q.score / 20,
-        value: q.said.toUpperCase() }))];
+        value: `${q.mod >= 0 ? '+' : '−'}${Math.abs(q.mod)} ${q.said.toUpperCase()}` }))];
   }
 }
