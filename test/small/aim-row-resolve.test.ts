@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { HeldActs } from '../../src/presentation/held-acts';
+import { Doable } from '../../src/presentation/doable';
 
 // The row that takes an aim up says it is a decision, in its own words, never the deed it bids (OR-8003). In the
 // customs-house, Owain out on the landing, the first of the four had read "Ask Owain how many head came down"; pressed,
@@ -34,5 +35,31 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(take).toMatchObject({ label: HeldActs.taking, note: 'Fifty coin by market day' });
     await t.perform(take!.command!);
     expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain(HeldActs.made);
+  });
+});
+
+// An aim to ask someone here, said by its title ("Ask Owain"), folds into the talk that asks it ("Ask Owain about the
+// drove"): in Oakhythe's taproom "Resolve to ask Finnan" had stood beside "Ask Finnan about the old woods", two rows
+// for one intention, the aim's words cut at its first comma and matched to a row only where they were the same
+// (OR-8069).
+const asked = `
+  Place house "the customs-house" is room at 0, 0.
+  Company party "You" of 1 at house.
+  Person owain "Owain" at house { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
+  Entity drove_known: fact "The drove came down by the pens.".
+  Topic drove_asked with owain "Ask Owain about the drove" when not knows(actor, drove_known) once {
+    Says "'It came down by the pens,' says Owain.".
+    On discuss { Assert knows(actor, drove_known). }
+  }
+  Objective head when not knows(party, drove_known) toward owain "Ask Owain, the drover at the house, about the drove: the head came down by him.".
+  Goal false.`;
+describe('the aim to ask someone here', () => {
+  it('is one row with the talk that asks it, which takes the aim up', async () => {
+    const t = await Tiny.start(asked, { horizon: ['probing', 'inhabitants'] });
+    expect(t.glance.acts.filter(a => a.command?.startsWith('follow:'))).toEqual([]);
+    const row = t.glance.acts.find(a => a.aim === 't__head');
+    expect([row?.command, row?.for]).toEqual(['talk_to(t__owain)', 't__drove_asked']);
+    const drawn = Doable.of(t.glance, t.screen).filter(x => !x.within).map(x => x.label);
+    expect(drawn.filter(l => /Owain/.test(l))).toHaveLength(1);
   });
 });
