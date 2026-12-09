@@ -518,3 +518,9 @@ Feature: Testing instruments
     Spec: test/small/walker-fights.test.ts
     In: a walker that meets a fight
     Test: fights it through by the company's tactics and returns, never hanging
+
+  @OR-8330 @P2 @requirement
+  Scenario: test/ ordered by the feature map, not spread on the table
+    Wanted: The 1,344 specs at test's root moved to test/<aspect>/<capability>/ by the capability whose met scenario names them, by a move script that carries every key naming a spec by path (timings.json, lanes.json, quarantine.json, canary.json, the feature files) in the same commit; test/small, support and fixtures stay; specs no scenario names listed, then each given its capability or retired with its reason. Acceptance: test's root holds folders alone; every lane's count unchanged by the move | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
