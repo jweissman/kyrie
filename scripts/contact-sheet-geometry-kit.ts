@@ -23,10 +23,12 @@ export class GeometryKit {
     }
     return getComputedStyle(el).visibility === 'visible';
   }
-  static clip(el: Element, r: DOMRect): [number, number, number, number] | undefined {
+  // own: a line is clipped by the element it is in too (a mark cut short by its own ellipsis), a box only by those
+  // about it.
+  static clip(el: Element, r: DOMRect, own = false): [number, number, number, number] | undefined {
     let [l, t, rr, b] = [Math.max(0, r.left), Math.max(0, r.top), Math.min(innerWidth, r.right),
       Math.min(innerHeight, r.bottom)];
-    for (let e = el.parentElement; e; e = e.parentElement) {
+    for (let e = own ? el : el.parentElement; e; e = e.parentElement) {
       const s = getComputedStyle(e);
       if (s.overflowX !== 'visible' || s.overflowY !== 'visible') {
         // Within its padding box, where a scroller clips what it holds (its borders outside it).
@@ -63,7 +65,7 @@ export class GeometryKit {
     // A line drawn outside every slot is still measured (the ending's head and telling had been drawn over each other,
     // neither in a slot): of none.
     const slot = GeometryKit.slotOf(el) ?? (kind === 'text' ? 'unslotted' : undefined);
-    const rect = slot && GeometryKit.clip(el, r);
+    const rect = slot && GeometryKit.clip(el, r, kind === 'text');
     const where = `${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className.trim()
       ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : ''}`;
     return slot && rect ? { slot, kind, rect, where, ...text ? { text } : {} } : undefined;
