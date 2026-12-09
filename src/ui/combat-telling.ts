@@ -285,8 +285,8 @@ export class CombatTelling {
       case 'flee': return e.success ? `${this.name(e.actor)} gets away.` : `${this.name(e.actor)} tries to get away, and cannot.`;
       case 'expire': return CombatPresenter.told(e.detail, 'ends')?.replace('{target}', this.name(e.target));
       // A state its holder's own act ends (the hidden, seen as they strike) is told as it ends: Hidden had gone with
-      // the blow unsaid, and Backstab stood refused "only while hidden" with nothing to say why (OR-8045). One lifted by
-      // another's cure is told by the cure.
+      // the blow unsaid, and Backstab stood refused "only while hidden" with nothing to say why (OR-8045). One lifted
+      // by another's cure is left to the cure's own telling.
       case 'remove': return e.actor === e.target
         ? CombatPresenter.told(e.detail, 'ends')?.replace('{target}', this.name(e.target)) : undefined;
       case 'end': case 'attack': case 'action': case 'initiative': return undefined;
