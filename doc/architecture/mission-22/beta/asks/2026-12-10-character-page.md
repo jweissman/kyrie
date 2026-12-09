@@ -40,3 +40,23 @@ Verbatim:
 The call: a card's face is its old master's painting (data/arcana/faces.json already pairs the twenty-two major arcana
 with paintings of the corpus), cropped to the card inside the treatment; the five black cards keep the owner's pixel
 art. Passed to the card builder (cards-1219).
+
+## The owner's second follow-up (verbatim)
+
+> Maybe go a little deeper and do another scan of the old masters paintings. Some are beautiful and would be nice. It
+> would be neat to have a special interaction you can do to 'zoom' into a tarot card and get a full-screen version of
+> the painting. But in any case eg `autumn` should be tarot card here. They should give you permanent bonuses just for
+> carrying them
+
+The scan (lead, 11 December): of the corpus's 1,322 portraits nearly all are already some calling's or person's
+likeness, so a card reuses a painting under a new role, as the major arcana do. By their names and then by eye, the
+allegories that read at once as cards: **Spring** (the procession on the stair), **Summer** (the harvest goddess
+with the lion and the sickle), **Autumn** (the ravine in gold, a figure carried off through it), with Winter already
+the owner's black card, the four seasons; **Faith** (watering the lilies), **Hope** (at the sea wall); **Time** (the
+half-skeleton vanitas). Held for a second set, with gifts other than a quality: Dawn, the Dream, the Siren, the Muse.
+Not cards: Prudence (a king's portrait), the Sibyl (a lady's).
+
+The call: the seven as lesser arcana (OR-8179): carried, a quality +1, worn in the charm slot +2, as every card is
+(Spring charisma, Summer strength, Autumn dexterity, Faith wisdom, Hope constitution, Time intelligence); found, never
+bought, rolled on the reference dungeon's and the woods' treasure tables; their faces cropped from their paintings as
+faces.json's are. The zoom to the whole painting goes to the card builder (OR-8188).
