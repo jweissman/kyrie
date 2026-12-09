@@ -66,7 +66,7 @@
   Observe {t}_tie_after_nan at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and {t}_tie_nan_first(party) "The old woman sits in the doorway with a grey pouch flat in her lap. The innkeeper has said nothing to you since you went to her first, and has twice brought out more tea than she can drink.".
   Observe {t}_tie_after_hope at {t}_green when {t}_tie_hope(party) and not {t}_tie_lost(party) "The old woman in the doorway asks every cart, 'Have you seen a lad on the road?', and every carter, who has been told what to answer, says, 'Not yet, mother.'".
 --- shape debt 3
-  Relation {t}_tie_gone(group). Relation {t}_tie_back(group).
+  Relation {t}_tie_gone(group) private. Relation {t}_tie_back(group) private.
   Kind {t}_tie_kind "a brass-bound measure" is treasure worth 6 weighing 2 described "A brass-bound dry measure with the merchant's pierced mark struck in the rim and a dent on the side: lent to somebody who needed to know how much a thing was worth, and not brought back.".
   Item {t}_tie_token "a brass-bound measure" is {t}_tie_kind at {site}.
   Initially Assert owns({t}_merchant, {t}_tie_token).

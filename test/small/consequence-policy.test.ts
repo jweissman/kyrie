@@ -22,7 +22,7 @@ describe('every committed change classified (ConsequencePolicy)', () => {
   });
   it('covers a module\'s fact only by a witness of its telling, and counts one of none as assumed', () => {
     const authored = { wrote: new Map([['drove__paid', 'act:drove__pay']]), perceived: new Map([['drove__seen', 'drove__o']]),
-      kept: new Set(['drove__asked']) };
+      kept: new Set(['drove__asked']), elsewhere: new Map() };
     expect(ConsequencePolicy.witnessed('+ drove__paid(party)', [], 'party', authored))
       .toEqual({ class: 'covered', witness: 'act:drove__pay' });
     expect(ConsequencePolicy.witnessed('+ drove__seen(party)', [], 'party', authored))
@@ -64,5 +64,18 @@ describe('every committed change classified (ConsequencePolicy)', () => {
       + 'Entity bran: person "Bran". Event gate_shut at yard when true "The gate bangs shut.". '
       + 'Topic bran_ask with bran "Ask Bran the way" when true once { Says "West.". } Goal false. }');
     expect(m.relations.filter(r => r.private).map(r => r.name).sort()).toEqual(['once_gate_shut', 'said_bran_ask']);
+  });
+  it('keeps a rule\'s writes heard at a place and unheard as the world elsewhere, and a witness before a declaration', () => {
+    const call = (name: string) => ({ kind: 'call' as const, name, args: ['party'] });
+    const shuts = { id: 'tinker__shuts', when: call('tinker__open'), say: 'Eluned folds the board.', place: 'market',
+      effects: [{ kind: 'assert' as const, call: call('tinker__closedUp') }] };
+    const module = { actions: [], rules: [shuts], relations: [{ name: 'tinker__closedUp', types: ['group'],
+      exclusive: false, private: true }], measures: [] } as never;
+    const away = ConsequencePolicy.authored(module, { action: 'wait', result: 'success' });
+    expect(ConsequencePolicy.witnessed('+ tinker__closedUp(party)', [], 'party', { ...away, kept: new Set() }))
+      .toEqual({ class: 'silent', witness: 'elsewhere:tinker__shuts' });
+    const heard = ConsequencePolicy.authored(module, { action: 'wait', result: 'success', unsaid: ['tinker__shuts'] });
+    expect(ConsequencePolicy.witnessed('+ tinker__closedUp(party)', [], 'party', heard))
+      .toEqual({ class: 'covered', witness: 'rule:tinker__shuts' });
   });
 });

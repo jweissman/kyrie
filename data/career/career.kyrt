@@ -19,7 +19,7 @@ Module career "The Rì's commission" {
   // Seen under the notices when the company is next on the green after reading them: never what reading the town's own
   // jobs opens, which leads with them (test/decision-frame); and never by a commoner (station.kyr's lowly), who is not
   // the Rì's to commission until vouched for.
-  Relation passed(group).
+  Relation passed(group) private.
   Rule passed_by when knows(party, notice) and not at(party, green) and not passed(party) { Assert passed(party). }
   Action read_commission(actor: group, site: place) "Search under the notices for the Rì's commission" {
     Requires able(actor) and at(actor, site) and at(actor, green) and knows(actor, notice) and passed(actor) and not knows(actor, commission)

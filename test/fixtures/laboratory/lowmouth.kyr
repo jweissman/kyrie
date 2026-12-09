@@ -39,9 +39,9 @@ Module lab "The undercroft at Lowmouth" {
     Says "'The dead do not all lie quiet here,' says {low_priest}, 'and the living bring me their quarrels.'".
     On discuss { Assert toldMatter(low_priest, actor). }
   }
-  Relation low_u_paid(entity). Relation low_u_done(entity). Relation low_u_given(entity).
-  Relation low_u_onward_by(entity).
-  Relation low_u_came(entity).
+  Relation low_u_paid(entity). Relation low_u_done(entity) private. Relation low_u_given(entity).
+  Relation low_u_onward_by(entity) private.
+  Relation low_u_came(entity) private.
   Relation low_u_halved(entity).
   Place low_u_store "the old corn-store" is room within low at 0, 1 indoors.
   Kind corn_store_key "the corn-store key" like cell_key described "A heavy iron key on a loop of string, with the corn-store's mark burned into its wooden tag.".
@@ -176,7 +176,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Relation low_u_rats_lulled(entity).
   Rule low_u_rats_cleared when (dead(low_u_rats) or (not able(low_u_rats) and not low_u_rats_lulled(low_u_rats_job))) and not low_u_done(low_u_rats_job) { Assert low_u_done(low_u_rats_job). }
-  Relation low_u_nest_cleared(entity).
+  Relation low_u_nest_cleared(entity) private.
   Rule low_u_nest_ended when not able(low_u_buck) and not low_u_nest_cleared(low_u_rats_job) { Assert low_u_nest_cleared(low_u_rats_job). }
   Observe low_u_buck_hoard near low_u_buck as sign when able(low_u_buck) "The old buck rat sits on the heap with a ring round one forefoot. It does not run from your light: it watches what you carry.".
   Discovery low_u_nest_hoard "Under the nest's sacking, what the rats dragged in over the years." {
@@ -507,7 +507,7 @@ Module lab "The undercroft at Lowmouth" {
     Change prop "Prop the trapdoor open above and let the air down the culvert" from foul to clear needing brawn.
   }
   Hazard low_u_drain_foul "The foul air of the culvert" means "Deal (1d4) poison damage to ally unless constitution save against (11).".
-  Relation low_u_restocked().
+  Relation low_u_restocked() private.
   Rule low_u_restocks when low_u_done(low_u_onward) and not low_u_restocked() and (at(party, low_green) or at(party, low_taproom) or at(party, low_shop) or at(party, low_chapel)) { Assert low_u_restocked(). }
   Rule low_u_restock_drain_in when low_u_restocked() and low_u_onward_by(low_u_warren) and not low_u_came(low_u_drain_rats) { Assert low_u_came(low_u_drain_rats). Assert at(low_u_drain_rats, low_u_drain). Assert at(low_u_drain_lead, low_u_drain). }
   Rule low_u_restock_charnel_in when low_u_restocked() and low_u_onward_by(low_u_ossuary) and not low_u_came(low_u_charnel_rats) { Assert low_u_came(low_u_charnel_rats). Assert at(low_u_charnel_rats, low_u_charnel). Assert at(low_u_charnel_lead, low_u_charnel). }
