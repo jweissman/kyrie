@@ -96,5 +96,5 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     In: a debt, owed by a day, called in, and paid
     Test: calls a debt in once its day is past and still owed, and lifts it once paid
     Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gap 6; OR-8159): dominion.kyr's
-      owes with dueBy, called_in and paid_up over people's inDebtTo; scene.mercy's owedYou, youOwe, paysYou and youPay,
+      owes with dueBy, debt_called and debt_settled over people's inDebtTo; scene.mercy's owedYou, youOwe, paysYou and youPay,
       a count said in words to twenty

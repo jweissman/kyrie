@@ -116,7 +116,8 @@ import kept from '../../ratchets.json';
 // 326 → 327: belief moved by the world (a refuting fact heard, evidence heard of), on the belief package alone
 // 327 → 328: claims and facts in a script's front matter, and testimony in its words, on the belief package alone
 // 328 → 329: a debt owed by a day, called in and paid, in Kyr and in a script's words, on dominion alone
-// 329 → 331: stacked with the census (census-1210) and the drop never led into stranded ground (OR-8094), each a spec on its horizon.
+// 329 → 331: stacked with the census (census-1210) and the drop never led into stranded ground (OR-8094), each a
+// spec on its horizon.
 // (belief-1217, the corpus thread).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
