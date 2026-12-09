@@ -240,7 +240,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.holds(P('home_remembers'), P('ud_barrow_back_stone_find0'))).toBe(true);
     expect(told()).toContain('past the deepest level you have walked');
     await j.perform(`put_in(${P('ud_barrow_back_stone_find0')},${P('room_shelf')})`);
-    expect(told()).toContain('You set a broken dagger on the shelf over the bed.');
+    // Told once, by the act that sets it there (OR-7861).
+    expect(told()).toMatch(/sets a broken dagger on the shelf over the bed\./);
+    expect(told()).not.toMatch(/in the shelf|You set a broken dagger/);
   }, 120000);
   it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
     expect(StockOpenings.drawable).toContain('oubliette');
