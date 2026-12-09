@@ -15,13 +15,14 @@ import { ActConsequences, type ActConsequence } from './act-consequences';
 // perceived (rule:<id>); or an observation perceived as it was told that reads it (observation:<id>). One its schema
 // keeps private (Relation tried(group) private.) is silent by that declaration (private), told, if at all, by the
 // observations and topics that read it; one a rule heard at a place writes, its words not heard, is silent as the
-// world elsewhere (elsewhere:<rule>). One of none of these is assumed: counted by the census, its last escape hatch
-// (OR-8131's closure; doc/architecture/mission-22/beta/baseline-2026-12-12.md). A relation of none is unclassified,
-// which the census fails (scripts/continuity-census.ts): a new kernel fact arrives with how it is told.
-export type ChangeClass = 'told' | 'covered' | 'merged' | 'deferred' | 'silent' | 'assumed';
+// world elsewhere (elsewhere:<rule>). A relation of none of these is unclassified, which the census fails
+// (scripts/continuity-census.ts): a new kernel fact arrives with how it is told, and a module's with its witness or
+// its schema's declaration. No relation is covered for being a module's own: that fallback, the old escape hatch, is
+// gone (OR-8131's closure; doc/architecture/mission-22/beta/baseline-2026-12-12.md).
+export type ChangeClass = 'told' | 'covered' | 'merged' | 'deferred' | 'silent';
 // A change's class and what witnesses it: engine (the act's consequences, told or merged by the engine's line), kernel
 // (the kernel's table), act:<id>, rule:<id> or observation:<id> (an authored telling), private (its schema's
-// declaration), elsewhere:<rule> (a rule heard at a place, unheard), none (assumed).
+// declaration), elsewhere:<rule> (a rule heard at a place, unheard).
 export interface Witnessed { class: ChangeClass; witness: string }
 // What of an act's authored telling witnesses a module's change: the relations its own changes wrote, by the act
 // (act:<id>), where its words were said, and those a rule wrote whose words were perceived (rule:<id>); those an
@@ -43,7 +44,7 @@ const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yields', 'yield
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
 export interface Tally {
-  classes: Map<ChangeClass, number>; witnesses: Map<string, number>; assumed: string[]; unclassified: string[];
+  classes: Map<ChangeClass, number>; witnesses: Map<string, number>; unclassified: string[];
 }
 export class ConsequencePolicy {
   static readonly kernel: Readonly<Record<string, ChangeClass>> = Object.fromEntries([
@@ -72,20 +73,19 @@ export class ConsequencePolicy {
     if (seen) { return { class: 'covered', witness: `observation:${seen}` }; }
     if (authored.kept.has(name)) { return { class: 'silent', witness: 'private' }; }
     if (away) { return { class: 'silent', witness: `elsewhere:${away}` }; }
-    return name.includes('__') ? { class: 'assumed', witness: 'none' } : undefined;
+    return undefined;
   }
-  // Each class, each witness's kind (engine, kernel, act, observation, none), the relations assumed, and the changes
+  // Each class, each witness's kind (engine, kernel, act, rule, observation, private, elsewhere), and the changes
   // unclassified, of an event's record.
   static tally(lines: readonly string[], consequences: readonly ActConsequence[], company: string,
     authored: Authored = this.none): Tally {
-    const out: Tally = { classes: new Map(), witnesses: new Map(), assumed: [], unclassified: [] };
+    const out: Tally = { classes: new Map(), witnesses: new Map(), unclassified: [] };
     for (const line of lines) {
       const w = this.witnessed(line, consequences, company, authored);
       if (!w) { out.unclassified.push(line); continue; }
       out.classes.set(w.class, (out.classes.get(w.class) ?? 0) + 1);
       const kind = w.witness.split(':')[0]!;
       out.witnesses.set(kind, (out.witnesses.get(kind) ?? 0) + 1);
-      if (w.class === 'assumed') { out.assumed.push(this.read(line).name); }
     }
     return out;
   }
