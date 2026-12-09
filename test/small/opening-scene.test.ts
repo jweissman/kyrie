@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { SceneLint } from '../../src/cli/scene-lint';
+import { SceneModules } from 'kyr-lang';
 
 // An opening written as a scene script and the Kyr kept beside it (OR-7825: the adit, Under the fall): read as one
 // module, the Kyr's head over both bodies, the script lowered, the template's slots ({town}) left for the world to
@@ -34,6 +35,17 @@ describe('an opening in scene form', () => {
     expect(o.source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
     expect(o.source).toMatch(/Rule noon_hangs when .* \{ Slay miller\. Retract noosed\(miller\)\./);
     expect(kyr).not.toMatch(/^\s*(Situation|Topic|Objective|Relation|Entity \w+: fact|Rule noon)\b/m);
+  });
+  // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
+  // written in Kyr; a calling after an ancestry, and a kind alone, as before.
+  it('reads a breed before its kind in a cast entry', async () => {
+    const path = 'data/openings/oubliette/opening.scene', text = readFileSync(path, 'utf8');
+    const bred = text.replace('two rats of the first level', 'two midden rats of the first level');
+    const [plain, breed] = await Promise.all([text, bred].map(async t =>
+      (await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!));
+    expect(breed).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);
+    expect(plain).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Level 1\./);
+    expect(plain).toMatch(/Ancestry human\.\s+Calling warrior\.\s+Level 2\./);
   });
   it('is linted as the world fills it: its company, rooms and binds given, its gear\'s slots and reason filled', () => {
     expect(SceneLint.compiled(['data/openings/oubliette/opening.scene']).filter(f => f.level === 'error')).toEqual([]);

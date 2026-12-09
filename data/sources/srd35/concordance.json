@@ -263,6 +263,16 @@
   "hound/cave": {
    "srd": "dog-riding",
    "notes": "The cave hound, a breed of the hound: the SRD's riding dog, as the hound is."
+  },
+  "wolf/grey": {
+   "srd": "wolf",
+   "notes": "Trip omitted."
+  },
+  "beetle/fire": {
+   "srd": "giant-fire-beetle"
+  },
+  "zombie/mound": {
+   "srd": "human-commoner-zombie"
   }
  },
  "spells": {
