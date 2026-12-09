@@ -21,6 +21,18 @@ Feature: Levels and growth
     Test: takes the perk chosen, the four the place's own again, and the next fight reads it
     Sources: OR-8123
 
+  Scenario: reckons a won fight by the SRD's table, from each creature's challenge and the company's level
+    Spec: test/advancement.test.ts
+    In: advancement
+    Test: reckons a won fight by the SRD's table, from each creature's challenge and the company's level
+    Sources: OR-8123 (the DMG's experience table)
+
+  Scenario: shares a won fight's award among those who stood
+    Spec: test/advancement.test.ts
+    In: advancement
+    Test: shares a won fight's award among those who stood
+    Sources: OR-8123
+
   Scenario: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     Wanted: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Skill and attribute progression:

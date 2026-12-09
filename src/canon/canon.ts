@@ -22,6 +22,7 @@ import plants from '../../data/catalog/plants.json';
 import habitats from '../../data/catalog/habitats.json';
 import religion from '../../data/catalog/religion.json';
 import rules from '../../data/catalog/vocabulary.json';
+import challenge from '../../data/catalog/challenge.json';
 import skills from '../../data/catalog/skills.json';
 import animals from '../../data/catalog/animals.json';
 import monsters from '../../data/catalog/monsters.json';
@@ -100,7 +101,10 @@ export class Canon {
   }
   // The rules' vocabulary: what the runtime asks of it through the rule constants' port (src/ports/rule-constants.ts),
   // and what the canon reads of it itself (the attributes, the elements, the procedures).
-  static readonly rules = rules as unknown as RuleConstantsDomain & {
+  // With the challenge of each kind the bestiary measured (data/catalog/challenge.json), which a fight's award is
+  // reckoned from (Advancement.encounter, OR-8123).
+  static readonly rules = { ...rules, advancement: { ...rules.advancement, challenge: challenge.kinds } } as unknown as
+    RuleConstantsDomain & {
     attributes: string[]; elements: Record<string, string>; procedures: Record<string, Procedure>;
   };
   static readonly abilities = Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities);

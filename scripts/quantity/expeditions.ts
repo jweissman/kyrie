@@ -14,6 +14,7 @@ import { QuantityStaging, type Stager } from './staging';
 import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
 import { QuantityReturns } from './returns';
+import { QuantityTrace } from './expedition-trace';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
 // boredom-stimulation.md §8, §9): a rung-3 player with an explicit policy, not a search.
@@ -24,9 +25,9 @@ import { QuantityReturns } from './returns';
 // - It delves room by room as the delver does: whoever is there fought where its reckoning says no one would fall,
 //   what lies about taken up, a room not yet been in first and deeper first, a way the page calls grave gone round,
 //   a trap looked at, prodded and risked where it would not kill; else back by a way not yet taken from where it
-//   stands; no deeper than one level more than the last expedition went. It is careful as a player reading the page
-//   is (QuantityCaution, OR-1860): never beside a band that could kill it, what is heard drawn out before it is gone
-//   in on, a fight going badly broken off.
+//   stands; no deeper than one level more than the last expedition went, nor than one past the leader's level. It
+//   is careful as a player reading the page is (QuantityCaution, OR-1860): never beside a band that could kill it,
+//   what is heard drawn out before it is gone in on, a fight going badly broken off.
 // - It turns back when anyone is below three fifths or has fallen, when what could kill it has met it twice, or after
 //   so many steps; comes home, and sells what it found below.
 // Every command is classed (decision, consequence, traversal, recovery, administration, exposition), and each return
@@ -132,7 +133,7 @@ export class QuantityExpeditions {
       changed: { options: 0, world: 0, learned: 0, risk: 0, memory: 0 } };
     let options = 0;
     const began = this.watch(s), clock = QuantityDays.clock(s);
-    this.tally = trip.routine; this.pressed = trip.presses;
+    this.tally = trip.routine; this.pressed = trip.presses; QuantityTrace.trip = n;
     if (n === 1) {
       const h = new HonestPlayer(s), at = s.campaign.history.length;
       for (let i = 0; i < 80 && s.campaign.running && this.here(s) !== 'region__s1_ud'; i++) {
@@ -154,7 +155,11 @@ export class QuantityExpeditions {
     }
     options += this.offered(s, seen, 'region__s1_ud');
     trip.prepared = this.items(s).filter(k => !before.includes(k));
-    await this.delve(s, trip, n - 1);
+    // No deeper than one level more than the last went, nor than one more than the leader's level (OR-8261: under the
+    // SRD's awards s0's thief, still at the first level after four trips, took the veteran down to the deep's fourth
+    // level and the company fell there to a band at full health; a careful player keeps a first-level life to the
+    // first three).
+    await this.delve(s, trip, Math.min(n - 1, this.leader(s) + 1));
     // Home: what was found sold to Trader 1, and the wonders among it to Trader 2, who keeps the chest.
     for (const room of ['region__s1_shop', 'region__s1_taproom']) {
       await this.walk(s, room);
@@ -391,7 +396,8 @@ export class QuantityExpeditions {
     if (!id) { return undefined; }
     try {
       const below = this.here(s).startsWith('region__s1_ud'), from = s.campaign.history.length;
-      const event = await s.leg(id, b => Promise.resolve(this.fight(b)));
+      const forecast = QuantityTrace.forecast(s, id), event = await s.leg(id, b => Promise.resolve(this.fight(b)));
+      QuantityTrace.said(s, id, forecast);
       this.pressed[this.kind(id)]++;
       for (const e of s.campaign.history.slice(from)) {
         if (['traversal', 'administration'].includes(this.kind(e.action))) { this.tally[below ? 'below' : 'above']++; }
@@ -423,6 +429,11 @@ export class QuantityExpeditions {
   private static ids(s: PlaySession): string[] { return Journey.of(s).choices().map(c => c.command); }
   private static here(s: PlaySession): string { return s.campaign.world.one('at', 'party') ?? ''; }
   static tally = { below: 0, above: 0 }; static pressed: Record<Kind, number> = this.zero();
+  // The leader's level, as their sheet says it.
+  private static leader(s: PlaySession): number {
+    const r = s.campaign.readout;
+    return r.creatures.find(c => c.id === r.partyIds[0])?.base.level ?? 1;
+  }
   private static watch(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'watch', args: ['clock'] });
   }

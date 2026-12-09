@@ -24,21 +24,21 @@ import type { CombatEvent, Fighter } from '../model';
 import type { Attribute, Creature } from '../creature';
 
 export class FieldUse {
-  // Experience for a won encounter: its authored value for each who stood; or half of Orsino's reward (what its
-  // creatures are worth, Advancement.worth, ten for each of them, and 25) to each who stood. It was the whole reward
-  // shared among them, so a companion halved what one earned, and one ruin took a lone character to the fifth level
-  // (the play-structure investigation's PT-02, PT-03); ten for the square of their number made four rats worth more
-  // than a level (the cold review of 1 November: experience in accelerating bursts).
+  // Experience for a won encounter, the SRD's (OR-8123): what its creatures are worth to a company of the level of
+  // those who stood (Advancement.encounter, by each one's challenge), shared among them; or its authored value for
+  // each, where that is more. Half of Orsino's reward each (what its creatures are worth, ten for each of them, and
+  // 25) had given about a tenth of it: the race rats 22, so that a second level, at 1,000, came after some eleven
+  // outings and no perk was chosen in a first hour (the open-ended playthrough of 8 December). Before that it had been
+  // the whole of Orsino's reward shared, and a lone character reached the fifth level in one ruin (PT-02, PT-03).
   static award(store: CreatureStore, party: string[], world: World,
     result: { opponent: string; members: string[]; events: CombatEvent[] }) {
     const authored = world.module.measures.some(m => m.name === 'encounterXp')
       ? world.number(ModuleWriter.call('encounterXp', result.opponent)) : 0;
-    if (authored) { this.grant(store, party, authored, result.events); return; }
-    const n = result.members.length;
+    const stood = party.filter(id => store.get(id).state.hp > 0);
+    const level = stood.reduce((sum, id) => sum + store.get(id).base.level, 0) / Math.max(1, stood.length);
     const won = result.members.reduce(
-      (sum, id) => sum + Advancement.worth(store.catalog, store.get(id)), 0,
-    ) + 10 * n + 25;
-    this.grant(store, party, Math.floor(won / 2), result.events);
+      (sum, id) => sum + Advancement.encounter(Advancement.challenge(store.catalog, store.get(id)), level), 0);
+    this.grant(store, party, Math.max(authored, Math.floor(won / Math.max(1, stood.length))), result.events);
   }
   // Living members whose experience has reached their next level gain it (Advancement.train).
   static train(store: CreatureStore, members: string[], seed: string): CombatEvent[] {

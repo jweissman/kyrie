@@ -12,6 +12,9 @@ export interface AdvancementTable {
   thresholds: number[];
   // What defeating one is worth for each of its levels: by a creature's type, a person's people, or anyone else.
   species: Record<string, number>; ancestry: Record<string, number>; person: number;
+  // How dangerous one of a kind is, at its first level and its fifth, as levels of a lone warrior (the setting's
+  // measure, data/catalog/challenge.json): the challenge an award is reckoned from (Advancement.encounter).
+  challenge?: Record<string, [number, number]>;
 }
 export interface RuleConstantsDomain {
   // The kinds of harm the domain's effects may deal, and those of them a blow's armour and guard read as physical.
