@@ -25,4 +25,11 @@ describe('the fight\'s opening lines', () => {
     expect(FightBegun.lines(told(['The rats boil out of the runs.'], 'You lift the lid.'), 0))
       .toEqual(['The rats boil out of the runs.', 'You lift the lid.']);
   });
+  // A fight the company began by its own Attack opens on that, not on a line of hit points (OR-749: the footpads in
+  // the road at the fen of Addermoss, the ossuary's adders: test/iscoed-cold-four's replay).
+  it('open on the company falling on its foe, where it began the fight', () => {
+    expect(FightBegun.lines(told([]), 1, 'Attack the footpads')).toEqual(['You fall on the footpads.']);
+    expect(FightBegun.lines(told([]), 1, 'Attack an adder')).toEqual(['You fall on the adder.']);
+    expect(FightBegun.lines(told(['Two footpads come at you.']), 0, 'Attack the footpads')).toEqual(['Two footpads come at you.']);
+  });
 });
