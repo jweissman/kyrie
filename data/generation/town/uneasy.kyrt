@@ -145,7 +145,7 @@
   Passage {t}_th_hollow_way "the sheep-track into the hollow" is path between {t}_wood_edge and {t}_th_hollow taking 20 minutes hidden until {t}_th_wolves_known.
   Observe {t}_th_hollow_scene at {t}_th_hollow as fixture when true "A dip of bracken under a rock, gnawed bones in it, and a smell like wet dog.".
   Person {t}_th_wolves "the wolves of the hollow" at {t}_th_hollow {
-    Role "lean grey wolves come down off the hill for the sheep". Species wolf. Numbers 2. Level 1. Temperament territorial. Lair {t}_th_hollow.
+    Role "lean grey wolves come down off the hill for the sheep". Species wolf. Variant grey. Numbers 2. Level 1. Temperament territorial. Lair {t}_th_hollow.
     Warns "Two grey shapes stand up out of the bracken, heads low.".
   }
   Initially Set encounterXp({t}_th_wolves) to 60.

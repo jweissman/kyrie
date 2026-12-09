@@ -6,6 +6,7 @@ import type { Beat, SceneFile } from './scene-types';
 // a `## Cast` section, an entry each, its head `NAME: Their Name, what they are (in the cellar)` (or `(nowhere)`, one
 // who comes on later), its parts on the lines below in words, `;` and `,` apart:
 //   a human warrior of the second level · two rats of the first level · six human warriors   (who, how many, how good)
+//   two midden rats   (a breed before its kind: Variant midden)
 //   in leather   (what they carry)   · he, she, they   · peaceable · territorial, wary, tame (temper) · grim (manner)
 //   keeps the yard (their lair) · yields (beaten, never killed) · worth 60 experience · beside Morrow
 // and their lines (`joins: …`, `warns: …`, `comes: …`, `pleads: …`, `arrives: …`), and when they come
@@ -68,7 +69,9 @@ export class SceneCast {
       const n = this.counts.indexOf(who[1]!), level = who[4] ? this.levels.indexOf(who[4]) : 0;
       if (n > 1) { parts.push(`Numbers ${n}.`); }
       const a = who[2]!.replace(/s$/, ''), c = who[3]?.replace(/s$/, '');
-      parts.push(this.ancestries.has(a) ? `Ancestry ${a}.` : `Species ${a}.`);
+      // A breed before its kind (`two midden rats`): the kind and its variant (Variant midden).
+      if (c && !this.ancestries.has(a) && !this.callings.has(c)) { parts.push(`Species ${c}.`, `Variant ${a}.`); }
+      else { parts.push(this.ancestries.has(a) ? `Ancestry ${a}.` : `Species ${a}.`); }
       if (c && this.callings.has(c)) { parts.push(`Calling ${c}.`); }
       if (level > 0) { parts.push(`Level ${level}.`); }
       return;
