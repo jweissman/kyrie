@@ -894,14 +894,20 @@ Feature: Rows, lenses and the frame
 
   @OR-8296 @P1 @requirement
   Scenario: The rail as one list: lenses in the fold, the diamond back, one highlight
+    Spec: test/small/rail-marks.test.ts
+    In: the rail as one list
+    Test: lists the way back, the lenses with the person lens among them, then the tools, and gathers them
     Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on. Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
-    Status: open (12 Dec)
+    Status: closed (13 Dec, frame-1223 and frame-1224): the rail drawn from the engine's one list (RailMarks: each mark a way, a lens or a tool, on or lit by its leaves), the way back and the person lens in it, every mark drawn by one component (SceneRail.Drawn), the terminal's keys and the runner's turn listing the same marks; the person lens one of the lenses, in the fold; the diamond whenever two lenses or more are offered (RailMarks.gathered; test/small/folded-rail); a mark on shown by its lit ground alone, the underline bar gone; no ground behind a mark not on (the hover's and the keys' ground gone, the keys' focus a ring). Acceptance: the geometry census at zero on the rail (the whole run of 13 December at 1280, 820 and 390: no breach names the rail, the making's edge clear of its column and the unfolded strip under the rail upright), the contact sheets at 1280, 820 and 390 looked at page by page. The Spectrum's diamond still read by Rail.drawn is OR-8302
     When: M22-beta, Game
 
   @OR-8297 @P1 @requirement
   Scenario: The frame's geometry census: no two slots overlap, no text under a slot, every slot in the zone
+    Spec: test/small/sheet-geometry.test.ts
+    In: the frame's geometry census
+    Test: names a line of the narrative under the title block, once for the pair however many lines
     Wanted: On every page of the contact sheets at 1280, 820 and 390, the frame's slots measured as boxes; an overlap, text under another slot or a slot outside the safe zone a breach named by page and size; held to a ratchet that only falls, at zero once reached. Acceptance: the census run in the contact sheets' workflow, its first reading recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
-    Status: open (12 Dec)
+    Status: closed (13 Dec, frame-1223 and frame-1224): the census in the contact sheets' run (scripts/contact-sheet-geometry.ts, so in the contact-sheets workflow): every page and size, the slots (data-slot and the place's title block) measured as boxes by their pieces, a breach named by page and size in the sheet's index and geometry.json: a line under or over another slot or two lines of one slot over each other (a line in no slot measured too), an overlap, a touch outside the safe zone; held by its ratchet (ratchets.json geometry.1280x800,820x1180,390x844, only falling). Its first reading 53 (38 the making's stages above the zone, 6 its edge over the column, the fight's last row past the zone, the sky over the sign's rows, the card's spread); its breaches mended in the frame (one --page-top, the making's column above its edge, the spread inside the zone, the fight's hand ending at the zone's foot, the ending one column upright) to 1, that one a row: OR-8300 (the conversation on a phone scrolled under the game's mark); and the rows the mends left, OR-8306
     When: M22-beta, Game
 
   @OR-8298 @P2 @requirement
@@ -912,6 +918,9 @@ Feature: Rows, lenses and the frame
 
   @OR-8299 @P1 @requirement
   Scenario: The Atlas's honesty census: every mark a row carries kept by pressing it
+    Spec: test/small/atlas-honesty.test.ts
+    In: the Atlas's honesty census
+    Test: holds its count of breaches to only fall, and a run of some routes to nothing
     Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
-    Status: open (12 Dec)
+    Status: closed (13 Dec, frame-1224): the census (scripts/atlas-honesty.ts) over the golden walk and the seven cold plays' routes: each Atlas mark a row carries (an aspect in its colour, or someone who might join) with its witness (Attest: every one witnessed) and whether pressing it keeps its promise (RunnerFidelity, the act done in a copy of the world: knowledge learnt, a way opened, a thing given, danger met); a mark unkept a breach by colour and place, a roll's promise told apart; held by its ratchet (atlas-honesty.all, only falling, at zero once reached). Its first reading: 1,142 marks over 449 turns, 10 breaches, filed as defects: OR-8303 (the reeve's talk green, nine), OR-8304 (the starstone seam violet, one); and the 60 unkept promises of rows with no colour, told apart, OR-8305
     When: M22-beta, Game
