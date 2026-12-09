@@ -156,9 +156,13 @@
 --- road pedlar 2
   // A pedlar being robbed on the road: stand up to the two men, buy them off, help yourself with them, or keep to the
   // far side and walk on. What a pedlar's pack holds goes to whoever ends up with it; the pedlar tells the inn.
+  // Hurt on the road, and he takes the company as one hurt does, until his head is bound at the inn (OR-7267: "The
+  // pedlar sets down what he is doing. 'Well?'", bleeding in the ditch).
   Person pedlar "the pedlar" at {approach} {
     Role "a pedlar sitting in the ditch with a hand to his head". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
+    State hurt "He holds a hand to his head.". State bandaged "A clean bandage is round his head.".
   }
+  Rule pedlar_bound when at(pedlar, {inn}) and state(pedlar, hurt) { Assert state(pedlar, bandaged). }
   // The two men are people of the road, there to be fought if it comes to it (OR-146, the owner's playtest of 20
   // November: a defeat had been narrated, "one shove", with no fight and no hurt). Not killers: a fight with them is a
   // bout (yields), over at the first fall, and whoever loses it is the worse for wear.
