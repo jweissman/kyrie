@@ -93,11 +93,13 @@ describe('the expeditions\' caution', () => {
     // The reckoning plays the fight the company fights (the same fighters, the same place, the same engine), so what it
     // says holds over draws: s4's two losses there were its first two draws, both in the tail. Two warriors of the
     // first level against three goblins: not reckoned grave; fought through, won nearly always; broken off by the
-    // careful company's rule, near death in fewer than one in five.
+    // careful company's rule, near death in at most one in four. It had been fewer than one in five (4 of 40);
+    // under the SRD's hit die and modifier (srd-b-1224) the warriors have fewer hit points, the fight is still said
+    // fair and still won through 40 times in 40, and a third of a smaller pool is reached sooner: 10 of 40.
     const seeds = Array.from({ length: 40 }, (_, i) => `adit:${i}`);
     expect(DangerSense.grave.has(DangerSense.of(lineup('reckoned')).danger)).toBe(false);
     const through = seeds.map(seed => adit(seed, false)), careful = seeds.map(seed => adit(seed));
     expect(through.filter(x => x.won).length).toBeGreaterThanOrEqual(36);
-    expect(careful.filter(x => x.broke && x.near).length).toBeLessThan(seeds.length / 5);
+    expect(careful.filter(x => x.broke && x.near).length).toBeLessThanOrEqual(seeds.length / 4);
   });
 });
