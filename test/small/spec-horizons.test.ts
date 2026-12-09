@@ -135,6 +135,8 @@ import kept from '../../ratchets.json';
 // 342 → 345 (defects-1221): a talk's rows in the runner with their own leaves, on the probing and the inhabitants
 // (OR-4440); a species like another with its own looks, on the inhabitants (OR-2429); and a danger come to in play
 // named once, on the same (CL-37).
+// 345 → 347: measured on main after the rebase (88c615442).
+// 347 → 350 (defects-1222), three:
 // +1: one of the four asking only the question its label says, on the probing and the inhabitants (defects-1222,
 // OR-8201).
 // +1: a sign of life told once, on the belongings (defects-1222, OR-7265).
