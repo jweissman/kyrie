@@ -76,7 +76,9 @@ export class Progression {
       // Its title said as any authored text is, the names its roles were bound to filled in: "kept Holgar's pans
       // burning", not "kept {region__s1_merchant}'s pans burning" (the cold pans, 19 November).
       const title = ObservationText.render(m.title, world, false);
-      for (const e of award.events.slice(from)) { if (e.type === 'gain') { e.detail = `experience: ${title}`; } }
+      for (const e of award.events.slice(from)) {
+        if (e.type === 'gain') { e.detail = `experience: ${title}`; e.milestone = m.id; }
+      }
     }
   }
   private static earned(world: World, id: string, own: boolean | undefined,

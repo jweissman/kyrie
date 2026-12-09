@@ -93,4 +93,9 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     expect(ConsequencePolicy.witnessed('+ willing(wenna, party)', [], 'party', authored))
       .toEqual({ class: 'covered', witness: 'act:wenna_swear' });
   });
+  it('witnesses a kernel relation\'s covered change by an observation that reads it, where nothing else says it', () => {
+    const authored = { ...ConsequencePolicy.none, perceived: new Map([['dead', 'oubliette__yard_hanged']]) };
+    expect(ConsequencePolicy.witnessed('+ dead(miller)', [], 'party', authored))
+      .toEqual({ class: 'covered', witness: 'observation:oubliette__yard_hanged' });
+  });
 });
