@@ -57,6 +57,10 @@ landing stopped by the ledger. The next full runs measure it; this document reco
 where it had been 19 to 23; its sixteen suites ended between 14:38 and 14:47, a spread of 9 minutes where one shard had
 run 8 to 15 minutes past the rest; the branch's own push started no run.
 
+6. **Kyr's corpus digest regenerated in a rebase** (rebase-register.sh, loop2-1212): a generated file both sides rewrite
+   had stopped arch1's landing (12 December, "STOP: test/fixtures/kyr-corpus-digest.json"); either side is taken and
+   the digest written again from the tree, as the other generated files are.
+
 ## Proposed (not yet done)
 
 - **Split the declarations test** ("a drawn country's declarations made as values", 139 s) by country, as the gold's
