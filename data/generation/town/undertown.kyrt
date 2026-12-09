@@ -16,13 +16,13 @@
   // Each fight under the town is worth three times its plain worth, so that a company that clears all of it (some
   // thousand) comes to the stair below the vault at the second level, not the first (the builder's descent of 8
   // November: a lone warrior cleared the town's ten fights at level one, and died at the first of the deep site).
-  Relation {t}_u_paid(entity). Relation {t}_u_done(entity). Relation {t}_u_given(entity).
+  Relation {t}_u_paid(entity). Relation {t}_u_done(entity) private. Relation {t}_u_given(entity).
   // Which way down the old ways were first said to go on by: the room the job that said so ended in (see below).
-  Relation {t}_u_onward_by(entity).
+  Relation {t}_u_onward_by(entity) private.
   // Whether what lives in a room under the town has come at the company already: once, when the company has stood
   // there a while (lingered: searching, lighting, waiting), not as it passes through. Until then it is nowhere, out of
   // sight in the runs, the roof or the dark (a walk through the empty room had stopped at it: main's browser specs).
-  Relation {t}_u_came(entity).
+  Relation {t}_u_came(entity) private.
   // A job half paid for (done, its cause not yet seen to) is paid only the rest when it is finished (REV-21: the
   // half and then the whole had both been paid).
   Relation {t}_u_halved(entity).
@@ -428,7 +428,7 @@
   }
   Relation {t}_u_rats_lulled(entity).
   Rule {t}_u_rats_cleared when (dead({t}_u_rats) or (not able({t}_u_rats) and not {t}_u_rats_lulled({t}_u_rats_job))) and not {t}_u_done({t}_u_rats_job) { Assert {t}_u_done({t}_u_rats_job). }
-  Relation {t}_u_nest_cleared(entity).
+  Relation {t}_u_nest_cleared(entity) private.
   Rule {t}_u_nest_ended when not able({t}_u_buck) and not {t}_u_nest_cleared({t}_u_rats_job) { Assert {t}_u_nest_cleared({t}_u_rats_job). }
   // Fewer, stranger things below (the first hour's beats, 15–35 minutes): the old buck rat keeps what it has dragged in,
   // and sits on it rather than run.
@@ -1017,7 +1017,7 @@
   // and the old one that leads them, there the next time the company comes down. And they have turned over what lay
   // hidden in that room, so that it shows: the drain's purse, the charnel's grave-goods, the quarryman's bag, a sign
   // the page leads a search to. Fixed ids, no draw: nothing drawn before them moves.
-  Relation {t}_u_restocked().
+  Relation {t}_u_restocked() private.
   // While the company is up in the town: what comes in comes in behind it, never under its eyes on the same trip.
   Rule {t}_u_restocks when {t}_u_done({t}_u_onward) and not {t}_u_restocked() and (at(party, {t}_green) or at(party, {innkeeperat}) or at(party, {merchantat}) or at(party, {priestat})) { Assert {t}_u_restocked(). }
   Rule {t}_u_restock_drain_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_warren) and not {t}_u_came({t}_u_drain_rats) { Assert {t}_u_came({t}_u_drain_rats). Assert at({t}_u_drain_rats, {t}_u_drain). Assert at({t}_u_drain_lead, {t}_u_drain). }
