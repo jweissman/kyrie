@@ -49,7 +49,7 @@ export class ModuleDeclarations {
     const rule: WorldRule & { once?: boolean } = { ...r };
     const latch = { kind: 'call' as const, name: `${r.id}_once`, args: [] };
     delete rule.once;
-    module.relations.push({ name: latch.name, types: [], exclusive: false });
+    module.relations.push({ name: latch.name, types: [], exclusive: false, private: true });
     return { ...rule, when: { kind: 'and', left: rule.when, right: { kind: 'not', value: latch } },
       effects: [...rule.effects, { kind: 'assert', call: latch }] };
   }

@@ -175,7 +175,7 @@ export class PersonParser {
   // One who has been with the company, and is with it no longer, goes where their parting says.
   private static goes(module: Module, id: string, place: string, when: string) {
     const been = `${id}_was_with`, call = ModuleWriter.call;
-    module.relations.push({ name: been, types: [], exclusive: false });
+    module.relations.push({ name: been, types: [], exclusive: false, private: true });
     (module.rules ??= []).push({ id: been, effects: [{ kind: 'assert', call: call(been) }],
       when: ModuleParser.predicate(`company(?c) and (travelsWith(${id}, ?c) or following(${id}, ?c)) and not ${been}()`) },
     { id: `${id}_goes`, effects: [{ kind: 'retract', call: call(been) }, { kind: 'retract', call: call('at', id, '?p') },
@@ -187,7 +187,7 @@ export class PersonParser {
   // the company. The shared rules say it as they come, in their own words, if the company is there (Arrives "…").
   private static arrives(module: Module, id: string, arrival: NonNullable<Person['arrives']>) {
     const latch = `${id}_arrived`, call = ModuleWriter.call, when = arrival.when;
-    module.relations.push({ name: latch, types: [], exclusive: false });
+    module.relations.push({ name: latch, types: [], exclusive: false, private: true });
     const come = [{ kind: 'assert' as const, call: call(latch) }, { kind: 'assert' as const, call: call('at', id, arrival.place) }];
     (module.rules ??= []).push({ id: `${id}_arrives`, effects: [come[0]!, { kind: 'retract', call: call('at', id, '?p') }, come[1]!],
       when: PersonParser.and(when, ModuleParser.predicate(`at(${id}, ?p) and not ${latch}()`)) },
@@ -198,7 +198,7 @@ export class PersonParser {
   // Said when the company comes to the place with them, travelling with it or following it, once.
   private static remark(module: Module, id: string, m: Manner) {
     const latch = `${id}_remarks_${m.place}`;
-    module.relations.push({ name: `${latch}_once`, types: [], exclusive: false });
+    module.relations.push({ name: `${latch}_once`, types: [], exclusive: false, private: true });
     (module.rules ??= []).push({ id: latch, say: m.text,
       effects: [{ kind: 'assert', call: { kind: 'call', name: `${latch}_once`, args: [] } }],
       // One who has joined is able as a member, not as their own group, which is empty (The House That Grows' 4).

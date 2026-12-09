@@ -11,17 +11,24 @@ import { ActConsequences, type ActConsequence } from './act-consequences';
 // - deferred: told by the focused page it opens (an occasion engaged, the tricks of a hand of cards);
 // - silent: bookkeeping, of the clock, the dice, the rules' own reckoning, or the world elsewhere.
 // A kernel relation has its class here. A module's own (namespaced, "drove__paid") is covered only by a witness of the
-// authored telling (Authored): the act that wrote it, its words said (act:<id>), or an observation perceived as it was
-// told that reads it (observation:<id>). One of neither is assumed: counted by the census, its last escape hatch
+// authored telling (Authored): the act that wrote it, its words said (act:<id>), the rule that wrote it, its words
+// perceived (rule:<id>), or an observation perceived as it was
+// told that reads it (observation:<id>). One its schema keeps private (Relation tried(group) private.) is silent by
+// that declaration (private). One of none of these is assumed: counted by the census, its last escape hatch
 // (OR-8131's closure, slice 1; doc/architecture/mission-22/beta/baseline-2026-12-12.md). A relation of none is
 // unclassified, which the census fails (scripts/continuity-census.ts): a new kernel fact arrives with how it is told.
 export type ChangeClass = 'told' | 'covered' | 'merged' | 'deferred' | 'silent' | 'assumed';
 // A change's class and what witnesses it: engine (the act's consequences, told or merged by the engine's line), kernel
-// (the kernel's table), act:<id> or observation:<id> (an authored telling), none (assumed).
+// (the kernel's table), private (its schema's declaration), act:<id>, rule:<id> or observation:<id> (an authored
+// telling), none (assumed).
 export interface Witnessed { class: ChangeClass; witness: string }
-// What of an act's authored telling witnesses a module's change: the relations its own changes wrote, by the act, where
-// its words were said; and those an observation perceived as it was told reads, by the observation.
-export interface Authored { wrote: ReadonlyMap<string, string>; perceived: ReadonlyMap<string, string> }
+// What of an act's authored telling witnesses a module's change: the relations its own changes wrote, by the act
+// (act:<id>), where its words were said, and those a rule wrote whose words were perceived (rule:<id>); those an
+// observation perceived as it was told reads, by the observation; and the relations and measures the module's schemas
+// keep private.
+export interface Authored {
+  wrote: ReadonlyMap<string, string>; perceived: ReadonlyMap<string, string>; kept: ReadonlySet<string>;
+}
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
   'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
@@ -57,9 +64,10 @@ export class ConsequencePolicy {
     const told = this.told(name, args, consequences, company);
     if (told) { return { class: told, witness: 'engine' }; }
     if (Object.hasOwn(this.kernel, name)) { return { class: this.kernel[name]!, witness: 'kernel' }; }
+    if (authored.kept.has(name)) { return { class: 'silent', witness: 'private' }; }
     if (!name.includes('__')) { return undefined; }
     const act = authored.wrote.get(name), seen = authored.perceived.get(name);
-    return act ? { class: 'covered', witness: `act:${act}` } : seen ? { class: 'covered', witness: `observation:${seen}` }
+    return act ? { class: 'covered', witness: act } : seen ? { class: 'covered', witness: `observation:${seen}` }
       : { class: 'assumed', witness: 'none' };
   }
   // Each class, each witness's kind (engine, kernel, act, observation, none), the relations assumed, and the changes
@@ -77,19 +85,28 @@ export class ConsequencePolicy {
     }
     return out;
   }
-  static readonly none: Authored = { wrote: new Map(), perceived: new Map() };
+  static readonly none: Authored = { wrote: new Map(), perceived: new Map(), kept: new Set() };
   // An event's authored telling, from the module that committed it: the act's own changes, of the result it had, where
-  // it said words (its response); and each observation perceived with it, by the relations its condition reads.
-  static authored(module: Pick<Module, 'actions' | 'observations'>,
+  // it said words (its response), by the act (its id, the event's grounded act less its arguments); each rule's whose
+  // words were perceived with it (a rule says "…"), by the rule; and each observation perceived with it, by the
+  // relations its condition reads.
+  static authored(module: Pick<Module, 'actions' | 'observations' | 'rules' | 'relations' | 'measures'>,
     event: { action: string; result: string; response?: string; perceptions?: readonly { id: string }[] }): Authored {
-    const act = event.response ? module.actions.find(a => a.id === event.action) : undefined;
+    const id = event.action.split('(')[0]!, act = event.response ? module.actions.find(a => a.id === id) : undefined;
     const changes = act ? event.result === 'success' ? act.success : act.failure : [];
-    const wrote = new Map(changes.map(c => [c.call.name, act!.id]));
+    const wrote = new Map(changes.map(c => [c.call.name, `act:${act!.id}`]));
     const ids = new Set((event.perceptions ?? []).map(p => p.id.split('@')[0]!)), perceived = new Map<string, string>();
+    for (const r of (module.rules ?? []).filter(x => x.say && ids.has(x.id))) {
+      for (const c of r.effects) { if (!wrote.has(c.call.name)) { wrote.set(c.call.name, `rule:${r.id}`); } }
+    }
     for (const o of (module.observations ?? []).filter(x => ids.has(x.id))) {
       for (const n of this.reads(o.when)) { if (!perceived.has(n)) { perceived.set(n, o.id); } }
     }
-    return { wrote, perceived };
+    return { wrote, perceived, kept: this.kept(module) };
+  }
+  // The relations and measures a module's schemas keep private.
+  private static kept(module: Pick<Module, 'relations' | 'measures'>): ReadonlySet<string> {
+    return new Set([...module.relations, ...module.measures].filter(s => s.private).map(s => s.name));
   }
   private static reads(p: Predicate): string[] {
     switch (p.kind) {

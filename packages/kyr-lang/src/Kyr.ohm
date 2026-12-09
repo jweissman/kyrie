@@ -367,9 +367,10 @@ Kyr <: KyrEffect {
               | "temperament" ident -- temperament
               | "described" string -- described
               | "living" "in" NonemptyListOf<ident, ","> -- living
-  Relation = "Relation" ident "(" ListOf<RelationParameter, ","> ")" exclusive? "."
+  // A relation or measure its schema keeps private: bookkeeping, never a change the player is told (OR-8131).
+  Relation = "Relation" ident "(" ListOf<RelationParameter, ","> ")" exclusive? kept? "."
   RelationParameter = Parameter | ident
-  Measure = "Measure" ident "(" ListOf<ident, ","> ")" MeasureMost? "."
+  Measure = "Measure" ident "(" ListOf<ident, ","> ")" MeasureMost? kept? "."
   MeasureMost = "at" "most" integer
   Query = "Query" ident "(" ListOf<Parameter, ","> ")" "means" Predicate "."
   Verb = "Verb" ident "(" ListOf<Parameter, ","> ")" string "lowers" "to" Change "."
@@ -474,6 +475,7 @@ Kyr <: KyrEffect {
   argument = term | digit+
   comparator = ">=" | "<=" | "==" | "!=" | ">" | "<"
   exclusive = "exclusive"
+  kept = "private"
   // A kind as the catalog composes it, its base and each variation laid over it (hound/skeletal): OR-158.
   kindPath = ident ("/" ident)*
 }
