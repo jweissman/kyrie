@@ -164,6 +164,7 @@ Kell is taken: kellTaken(you)
 Kell got away: ruseFailed(you)
 the ruse is untried: not kellTaken(you) and not ruseFailed(you)
 you know Wenna's plan: knows(you, plan)
+you have yet to hear Wenna's plan: not knows(you, plan)
 you crawled the race: crawled(you)
 the race is uncrawled: not crawled(you)
 it is before noon: not noon()
@@ -194,7 +195,9 @@ MILL HELD: The mill at the ford (at the pit)
 // What the company is told it might do next (Objectives), each when its words hold, and toward what.
 o_dark: Pitch dark, and three matches. Make a light.; when the pit is dark and you are in the pit and you hold no more than three matches and the draught still stands
 o_grille: Wenna Hale is behind the drain-grille, to her waist in water. Work its pins loose, quietly.; when the pit is lit and the grille still holds and you are in the pit
-o_ruse: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.; when you know Wenna's plan and the ruse is untried and the grate still holds
+o_wenna: The grille is out. Give Wenna a hand up through the drain-arch.; when the grille is out and you are without Wenna and Wenna is in the pit
+o_ruse: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.; when you know Wenna's plan and the ruse is untried and the grate still holds and the fire is not banked
+o_kell: Kell's lantern comes down the ladder. Take him as he steps off it.; when the fire is banked and the ruse is untried and the grate still holds
 o_crawl: Kell got away. Crawl out under the race-grating with Wenna.; when Kell got away and the race is uncrawled
 o_pit: Up the ford-keepers' ladder, through the grate.; when the grate is forced and you have yet to see the cellar; toward the cellar
 o_race: Through the drowned race into the cellar.; when you crawled the race and you have yet to see the cellar; toward the cellar
@@ -304,9 +307,11 @@ SCENE THE PIT, LIT at pit when the pit is lit
         WENNA. Slowly. Slowly. Yes.
     failure: *A pin rings on the stone. Overhead, the boots stop. A lantern swings over the grate, and goes away.* (Kell is listening) (the grille easier by 2) -> again
         WENNA. Wait. … Wait. … Now.
-* when the grille is out and you are without Wenna and the company has room: [teaches plan]
+* Give Wenna a hand up through the drain-arch [when the grille is out and you are without Wenna and Wenna is in the pit and the company has room; 1 minute]
+    *She comes through on her elbows, wet to the ribs, and you haul her up onto the straw by the fire.* (Wenna joins you) -> back
+* when the grille is out and Wenna is with you and you have yet to hear Wenna's plan: [teaches plan]
     WENNA. Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone, before his captain hears. The ladder hangs by the grate. He has the key.
-    WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands. (Wenna joins you)
+    WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.
 * Bank the fire under the straw, and wait in the dark at the ladder's foot [when Wenna is with you and you know Wenna's plan and the grate still holds and the ruse is untried and the fire is not banked; 5 minutes]
     *You heap wet straw over the fire until only a red eye shows under it.*
     WENNA (calling up). Kell! Kell, I'll show you where Father hid it. You alone. Not him.

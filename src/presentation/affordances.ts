@@ -129,7 +129,9 @@ export class Affordances {
       .map(c => this.candidate(c, { kind: 'act', r, whys: ['danger'] }));
   }
   private static subject(s: SceneSubject, screen: Screen, r: Reading): Candidate[] {
-    if (s.kind === 'companion') { return []; }
+    // One who has joined is never talked to for the aim's sake; but what is done with them that the aim waits on is
+    // its step (the oubliette's ruse: the fire banked, Wenna calling up to Kell, had been gold nowhere).
+    if (s.kind === 'companion') { return this.remains(s, r); }
     if (s.state) { return this.remains(s, r); }
     if (SceneModel.threat(s)) { return this.threat(s, r, this.asked(s, screen)); }
     // Talking to them, or looking at it, is one choice; what is done about them stands beside it (see Attending).
