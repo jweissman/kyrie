@@ -269,12 +269,12 @@ SCENE IN THE PIT at pit
     (you have the straw rope) -> back
 ---
 SCENE THE PIT, DARK at pit when the pit is dark
-[when no match is struck yet] WENNA (a fierce whisper, off to your left, low to the stone). Wake up. Wake up! That was quite a fall. Kell threw you down himself.
+[when no match is struck yet] WENNA (a fierce whisper, off to your left, low to the stone). Wake up. Wake up! You fell hard. Kell threw you down himself.
 [when no match is struck yet and your reason is the loft] WENNA (in the dark). You paid a penny to sleep in our loft, and broke Kell's nose when Morrow's riders came in at midnight. You picked a bad ford to cross, stranger.
 [when no match is struck yet and your reason is the brothers' letter] WENNA (in the dark). You came over the ford at dusk with a sealed letter. Morrow saw the seal and took you for the lord's clerk, come to count our tolls.
 [when no match is struck yet and your reason is the dead man's map] WENNA (in the dark). They found a dead man's map on you at the ford, with a cross on it. Morrow thinks you came for our silver.
-[when no match is struck yet and your reason is your sister] WENNA (in the dark). You were at Father's table, asking after your sister, when Morrow's riders came in. Wrong night, stranger.
-[when no match is struck yet] WENNA (in the dark). Morrow hangs my father from our own wheel at noon. I've a flint, and nothing dry to strike it on. You're lying on the only dry straw down here. Have you anything to make a light?
+[when no match is struck yet and your reason is your sister] WENNA (in the dark). You were at Father's table, asking after your sister, when Morrow's riders came in. Bad luck, stranger.
+[when no match is struck yet] WENNA (in the dark). Morrow hangs my father from our own wheel at noon. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
 [as felt] [when no match is struck yet] *Three dry matches in your boot. Overhead, boots on the boards: Kell, sitting on the grate.*
 [as felt] [when two matches are left] *Pitch dark. Two matches left.*
 [as felt] [when one match is left] *Pitch dark. One match left.*
@@ -306,16 +306,16 @@ SCENE THE PIT, LIT at pit when the pit is lit
         WENNA. Wait. … Wait. … Now.
 * when the grille is out and you are without Wenna and the company has room: [teaches plan]
     WENNA. Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone, before his captain hears. The ladder hangs by the grate. He has the key.
-    WENNA. Bury the fire under the straw, so he sees nothing but me. Then stand where the ladder lands. (Wenna joins you)
+    WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands. (Wenna joins you)
 * Bank the fire under the straw, and wait in the dark at the ladder's foot [when Wenna is with you and you know Wenna's plan and the grate still holds and the ruse is untried and the fire is not banked; 5 minutes]
     *You heap wet straw over the fire until only a red eye shows under it.*
-    WENNA (calling up). Kell! Kell, I'll show you where Father hid it. Just you. Not him.
-    KELL (above). Just me? And the stranger?
+    WENNA (calling up). Kell! Kell, I'll show you where Father hid it. You alone. Not him.
+    KELL (above). Me alone? And the stranger?
     WENNA. Hasn't stirred since you threw him. Dead, or near it.
     *A key in a lock. A bolt drawn back. The ford-keepers' ladder comes down, and a lantern after it.* (the fire is banked) -> back
 * Take Kell as he steps off the ladder [when the fire is banked and the ruse is untried; stealth against the ambush 13, or 10 when you have the straw rope; 1 minute; cost: Missed, Kell shouts for his captain and is back up the ladder with the key.]
     success: *You come at him out of the dark. The lantern rolls in the straw, and Kell goes down under you.* (Kell is taken) (the grate is forced) -> back
-        WENNA. Not a sound, Kell, or the next one's mine.
+        WENNA. Quiet, Kell. The next blow is mine.
         *She binds his wrists with his own belt. Above, the grate stands open, and the ladder with it.*
     failure: *Kell twists away and goes up the ladder like a cat, shouting.* (Kell got away) -> back
         KELL (above). Captain! They're loose in the hole!
@@ -335,7 +335,7 @@ WENNA (CONT'D). The mill takes the ford toll by charter. When the last lord died
 WENNA. So at noon he hangs, the stubborn fool.
 (you know where the silver lies)
 > [id wenna_out] [once] [when you have yet to see the cellar] Ask Wenna how to get out
-WENNA (CONT'D). It's the toll-pit. The grate's bolted from above, and Kell sits on it with the key. Nobody climbs out of here. Somebody has to come down.
+WENNA (CONT'D). It's the toll-pit. The grate's bolted from above, and Kell sits on it with the key. You can't climb out of here. Kell has to come down to us.
 (you know the pit is the toll-pit)
 > [id wenna_morrow] [once] [when you know Morrow's threat] Ask Wenna about Morrow
 WENNA (CONT'D). A sell-sword. His six rode till dawn from the upper ford for our silver. Now they're asleep in our barn, and Morrow's alone in the yard. The bell-rope runs down the cellar wall. One pull and they're all up with their swords.

@@ -525,7 +525,7 @@ Feature: Openings
   Scenario: The wait while the world is drawn filled by the opening's own first lines
     Spec: test/small/stock-opening-told.test.ts
     In: a stock opening's own first lines, told while the world is drawn
-    Test: are the oubliette's voices through the grate, over the dark, in every reason for coming's place
+    Test: are the oubliette's voice in the dark, over the dark, in every reason for coming's place
     Wanted: A cold set-out into a stock opening waits about 14 s in the browser on the plain setting-out page (embers and
       its steps, no story) since flash-1214 withheld the origin's told pages, which an oubliette life never lives
       (OR-8021). Decided (the lead): the stock opening's own first lines (the voices through the grate, as data/openings
