@@ -30,3 +30,15 @@ Feature: Generated stories that play authored patterns with local people, places
     Status: open (7 Dec, register-1207)
     How: held for the next sprint
     When: M23, Instruments
+
+  @OR-8320 @P1 @requirement
+  Scenario: Scene's five kinds: Places, Faces, Ways, Things and Matters, one line and one page each
+    Wanted: The dialect organised by the five kinds, each a section of one-line entries and a page form for a deep one (PLACE, FACE, WAY, THING, MATTER); one way to say each thing (cast:, things:, facts:, claims:, flags: moved from the front matter into their sections); a short reference in packages/kyr-lang/doc; the old forms retired by lint. Acceptance: the reference written, the oubliette and the fading hero on the five, the lint warning on an old form | the owner, 12 December (asks/2026-12-12-scene-fivefold.md; doc/design/scene-fivefold-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8321 @P2 @requirement
+  Scenario: A deep place factored into its own scene file, found by the same name
+    Wanted: A point of interest with subplaces (the barrow's first level, or the woods' glasshouse) written as a PLACE page with its own Places and Faces, then moved to its own file (within: in its front matter) with no reference changed, the module read as one. Acceptance: a fragment spec lowering the same module from one file and from two | the owner, 12 December (asks/2026-12-12-scene-fivefold.md; doc/design/scene-fivefold-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
