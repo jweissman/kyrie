@@ -325,7 +325,7 @@ Feature: Spellcasting
 
   @OR-8335 @P3 @direction
   Scenario: The domain lights: a cantrip for each of the eighteen domains
-    Wanted: The eighteen of doc/design/lights-2026-12-12.md (soothing, corpse-, dawn, black, flirtatious, marshalling, capricious, signal, firefly, drowned, corposant, foxfire, reading, seeking, will-o'-wisp, way-, hearth and remembering lights), each granted with its domain and cast as arcane by a theurge who takes it. Acceptance: each met by a caster of its domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Wanted: The eighteen of doc/design/lights-2026-12-12.md (soothing, corpse-, dawn, black, flirtatious, marshalling, capricious, signal, drowned, reading, seeking, way-, hearth and remembering lights; and foxfire, fireflies, will-o'-wisp and corposant, already words for a light, without the affix), each granted with its domain and cast as arcane by a theurge who takes it. Acceptance: each met by a caster of its domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
     Status: open (12 Dec)
     When: M23, Game
 
