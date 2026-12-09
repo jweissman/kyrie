@@ -351,13 +351,11 @@
      text, the owner's; at 390 wide "The landing at Porthalen" had run under Nearer and Further). */
   .shell.scene-full .world-page.scale-board > .world-bar { padding-right: calc(var(--safe-x, 16px) + 52px); }
 }
-/* A lens on: its mark brighter, with a short line under it, not a filled circle (the owner, 12 November: "more
-   subtle at least"). */
+/* A mark on (a lens shown, the diamond unfolded, the map open): its lit ground, the one highlight (the owner, 12 December,
+   OR-8296: "we don't need two different highlighting strategies"; the short line under it is gone). Which lens is on
+   is said by the mark itself, plainly (the owner, 17 November, FM-05). */
 .rail-mark.pressed, .rail-mark[aria-expanded="true"] { color: var(--ivory); background: rgba(236, 230, 217, .18);
   box-shadow: inset 0 0 0 1.5px rgba(236, 230, 217, .55); }
-/* Which lens is on is said by the mark itself, plainly (the owner, 17 November, FM-05: the rail had not shown it). */
-.rail-mark:is(.pressed, [aria-expanded="true"])::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 2.5px;
-  border-radius: 2px; background: var(--ivory); }
 .scene-rail .rail-gap { width: 1px; height: 22px; margin: 0 6px; background: var(--edge-strong); }
 /* The lenses folded at rest (Folded, OR-1084): the diamond in their place on the rail, and the lenses in a strip of
    the rail's own beside it, where they stood, never over the menu's column. Folded, the strip is not there to be
@@ -382,8 +380,10 @@
 /* A hover lights only a mark with an active pip in it (the owner's play of 28 November, OR-2108): lit, the diamond
    glinting, or a pip or the book's unread mark within; one with none is not lit as if it held something. The keys'
    focus is always shown. */
-.rail-mark:is(.lit, .glinting, :has(> .pip, > .pip-icon, > .unread)):hover, .rail-mark:focus-visible {
-  color: var(--ivory); background: rgba(236, 230, 217, .05); outline: none; }
+/* No ground behind a mark that is not on (OR-8296: a hover's or the keys' ground had been left behind a mark after a
+   press, a square behind it): its ink brightens, and the keys' focus is a ring at its edge. */
+.rail-mark:is(.lit, .glinting, :has(> .pip, > .pip-icon, > .unread)):hover { color: var(--ivory); }
+.rail-mark:focus-visible { color: var(--ivory); outline: 1.5px solid rgba(236, 230, 217, .55); outline-offset: -1.5px; }
 /* Lit: something new in it, or the aim's (where the way is shown), in that tone, with its dot. */
 /* Lit: the icon stays neutral, brighter; its small dot alone carries the tone (one indicator). */
 .rail-mark.lit { color: var(--ivory); }
@@ -572,7 +572,6 @@
 .lens-tile.bare > .pip { position: static; }
 .lens-name { font: 500 11.5px/1.2 var(--do); text-align: center; max-width: 100%; overflow: hidden;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
-.opens-talk.pressed { background: rgba(236, 230, 217, .14); }
 
 /* A thing that can change the world, drawn among the touches (a posted notice beyond the four, something of yours
    here, a thing found to look at): a row like the acts led with, its words in sentence case and its line at the left,
@@ -670,6 +669,9 @@
    head leaving it the room each mark more takes, never running under it. ---- */
 @media (max-width: 899px), (orientation: portrait) {
   .shell.scene-full .scene-rail { gap: 2px; }
+  /* No rule between the lenses and the tools where the rail stands over the place's head: the head leaves it the room
+     its marks take, and no more (OR-8297: the rule had pushed the rail over the title block at 820). */
+  .shell.scene-full .scene-rail > .rail-gap { display: none; }
   :root .shell.scene-full .scene-rail > .rail-mark { width: 40px; height: 40px; }
   .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) .world-page.scale-scene > .world-bar .title-block {
     max-width: calc(100% - 172px); }

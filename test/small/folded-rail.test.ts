@@ -107,10 +107,12 @@ describe('the rail\'s marks on the page', () => {
       unfolded: false, drawn: true, ...rail } } } } } }) as unknown as ReaderApp;
   const mark = (rail: Partial<Rail>) => renderToStaticMarkup(createElement(Folded.Mark,
     { app: app(rail), open: false }));
-  it('draws the diamond only where the engine says (Rail.drawn), lit only with a pip in it', () => {
-    expect(mark({ drawn: false })).toBe('');
-    expect(mark({ drawn: true })).toContain('lenses-mark dim');
-    expect(mark({ drawn: true, diamond: ['knowledge'] })).toContain('lenses-mark glinting');
+  // OR-8296 (the owner, 12 December: "We seem to have lost the diamond that was supposed to gather up the lenses"):
+  // wherever two lenses or more are offered (RailMarks.gathered), not only where one adds a row (Rail.drawn, OR-2108).
+  it('draws the diamond wherever two lenses or more are offered, lit only with a pip in it', () => {
+    expect(mark({ drawn: true })).toBe('');
+    expect(mark({ drawn: false, lenses: ['look', 'wait'] })).toContain('lenses-mark dim');
+    expect(mark({ lenses: ['look', 'wait'], diamond: ['knowledge'] })).toContain('lenses-mark glinting');
   });
   // The owner's play of 28 November (OR-2108): "Rail items with no active pips … shouldn't have an on-hover action
   // that highlights them."

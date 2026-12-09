@@ -27,7 +27,7 @@ import { RunnerLed } from './runner-led';
 import { Glance } from '../presentation/glance';
 import { Promotion } from '../presentation/promotion';
 import { TerminalMarks } from './terminal-marks';
-import { RunnerOffer, type Kept } from './runner-offer';
+import { RunnerOffer, type Kept, type Railed } from './runner-offer';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import { Itineraries } from '../presentation/itinerary';
 import { RunnerTalks } from './runner-talks';
@@ -91,8 +91,8 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // Instruments (the experience measures): where the company stands, what the act just done changed beyond time and
   // position, and, come back where a bond was made or a fact learned, how much of it still holds.
   at?: string; changed?: string[]; kept?: { held: number; of: number };
-  // Asked for ({"why": true}): why the four are the four, row by row, and every duty not met (FourWhys.lines).
-  why?: string[] }
+  // why, asked for: why the four are the four, and every duty not met (FourWhys.lines); rail: its marks (OR-8296).
+  why?: string[]; rail?: Railed[] }
 // What pulls once an aim is seen through (Succession): its words, and the act that takes it up, or the aim to follow.
 export interface Next { text: string; act?: string; label?: string; follow?: string }
 // An aim held, as the Notes list it: following one (as Follow this does) takes no time.
@@ -174,7 +174,7 @@ export class Runner {
       purse: { coin: screen.purse.coin, rations: screen.purse.rations }, ...Runner.company(screen),
       ...aim ? { aim: Typography.plain(aim.text) } : {}, ...Runner.aims(screen),
       ...g?.need?.length ? { need: g.need } : {}, ...g?.continuance ? { going: Runner.going(g.continuance) } : {},
-      ...g?.next ? { next: Runner.next(g.next) } : {},
+      ...g?.next ? { next: Runner.next(g.next) } : {}, ...RunnerOffer.railed({ screen, leaf, question }),
       ...RunnerAmid.of(c, screen) ? { amid: true as const } : {}, ...this.instruments(screen, turned),
       ...Runner.promised(screen), ...c.running ? {} : Runner.ended(c) };
   }

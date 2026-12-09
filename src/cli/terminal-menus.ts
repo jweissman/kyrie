@@ -4,6 +4,7 @@ import { TerminalColour } from './terminal-colour';
 import type { Instrument } from '../presentation/instruments';
 import type { Lens, Rail, RailLens } from '../presentation/glance-types';
 import { Surfaces } from '../presentation/surfaces';
+import type { RailMark, RailPart } from '../frame/rail-marks';
 import { Earned, type Surface } from 'kyr-lang';
 import type { ActType } from '../presentation/offer';
 import type { Menu, Row } from './terminal-picker';
@@ -24,10 +25,11 @@ export interface Listing extends Marked { id: string; name: string; time: number
 // with: whom the company is speaking with, by name.
 // surfaces: what the company has earned (Screen.surfaces): a lens's key and the map's only once earned (OR-1241).
 // rail: the engine's rail (Glance.rail, OR-1880), where the scene has one: a lens's key where it stands on it, the
-// compass's (the places lens) from the start.
+// compass's (the places lens) from the start. marks: the rail as every client lists it (RailMarks, OR-8296), whose
+// lenses and tools are the keys where it is given, the person lens among them.
 export interface Scene {
   first: Listing[]; all: Listing[]; lens?: Lens; with?: string; instruments?: Instrument[]; focus?: string;
-  surfaces?: Surface[]; rail?: Rail;
+  surfaces?: Surface[]; rail?: Rail; marks?: RailMark[];
 }
 
 // The human mode's menus (TP-01), made from what the terminal already lists: a scene's four and the rest of the legal
@@ -44,11 +46,11 @@ export class TerminalMenus {
     time: 'wait' };
   static scene(s: Scene): Menu {
     const shown = new Set(s.first.map(c => c.id));
-    const keys = Object.fromEntries(Object.entries(this.lenses)
+    const keys = s.marks ? this.marked(s) : Object.fromEntries(Object.entries(this.lenses)
       .filter(([, lens]) => (s.rail ? Surfaces.lens(s.rail, this.railed[lens])
         : Earned.has(s.surfaces, this.earns[lens])))
       .map(([k, lens]) => [k, { command: s.lens === lens ? 'here' : lens, said: this.lensSaid[lens] }]));
-    const map: Record<string, { command: string; said: string }> = Earned.has(s.surfaces, 'the_map')
+    const map: Record<string, { command: string; said: string }> = !s.marks && Earned.has(s.surfaces, 'the_map')
       ? { m: { command: 'map', said: 'map' } } : {};
     return { rows: s.first.map(c => this.row(c)), rest: this.grouped(s.all.filter(c => !shown.has(c.id))), fold: true,
       info: (s.instruments ?? []).filter(i => i.relevant).map(i => this.instrument(i)),
@@ -58,6 +60,18 @@ export class TerminalMenus {
         c: { command: 'character', said: 'company' }, a: { command: 'aims', said: 'aims' },
         s: { command: 'save', said: 'save' } },
       ...s.focus ? { focus: s.focus } : {} };
+  }
+  // The rail's marks as keys, in its order (RailMarks): each lens and tool by its key, the person lens's page by y.
+  private static readonly railKeys: Partial<Record<RailPart, [string, Lens | 'map' | 'you']>> = { talk: ['t', 'people'],
+    compass: ['g', 'places'], look: ['l', 'things'], wait: ['w', 'time'], map: ['m', 'map'], person: ['y', 'you'] };
+  private static marked(s: Scene): Record<string, { command: string; said: string }> {
+    return Object.fromEntries((s.marks ?? []).flatMap(m => {
+      const key = this.railKeys[m.part];
+      if (!key) { return []; }
+      const [k, does] = key, said = does === 'map' || does === 'you' ? m.part === 'person' ? 'yourself' : 'map'
+        : this.lensSaid[does];
+      return [[k, { command: s.lens === does ? 'here' : does, said: m.on ? `${said} (on)` : said }]];
+    }));
   }
   // The map's kinds of journey, each under its heading, in the order the map's own lists come.
   private static readonly headings: Record<Journeyed, string> = { onward: 'Onward', town: 'About the town',
