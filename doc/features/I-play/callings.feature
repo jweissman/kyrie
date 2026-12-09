@@ -132,3 +132,14 @@ Feature: Each calling with something of its own
       every elf warrior is the same | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-8167 @P3 @direction
+  Scenario: A mage's path at the second level: the Scholar, the Elementalist or the Arcane Monk; then the SRD's arcane prestige classes
+    Wanted: A choice early, separate from school, that changes how magic is used: the Scholar (today's wizard), the
+      Elementalist (prepared slots shaping an element's family of effects in place of learned spells, better with
+      weapons, an element's physical bonus, mastery packages with at-will gifts), the Arcane Monk (arcane ki, a short
+      list cast spontaneously, no thermal shaping, spells that feed the body and the fist); then from about the fifth
+      level the SRD's arcane prestige classes as each path's next step (Eldritch Knight, Archmage, Loremaster, Arcane
+      Trickster, Mystic Theurge, Dragon Disciple, Thaumaturgist, Arcane Archer), by proof slices | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
+    Status: open (10 Dec)
+
