@@ -228,12 +228,12 @@ Feature: Openings
   Scenario: Captain Morrow a warrior again in the oubliette, beaten with the knots tied (OR-7729)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
 
   Scenario: The forecast before the oubliette's yard reads beatable with the knots tied (OR-7763)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
 
   Scenario: The forecast before the oubliette's yard reads grave and asks with the knots untied (OR-7763)
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -268,17 +268,17 @@ Feature: Openings
   Scenario: The light orchestrated: three matches against the draught, and Wenna's whisper when all fail (OR-7911)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+    Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
 
   Scenario: A talk, a recruitment and a fight, in that order, within nine acts of the first (OR-7912)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: comes to a talk, a recruitment and a fight within eight acts, in that order
+    Test: comes to a talk, a recruitment and a fight within eleven acts, in that order
 
   Scenario: Speech in an event is its speaker's, and the light teaches the presses (OR-7920)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+    Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
 
   Scenario: An event's quoted words said by a declared speaker are parted as their speech (OR-7921)
     Spec: test/small/said-by.test.ts
@@ -336,12 +336,12 @@ Feature: Openings
   Scenario: on s0: the threat in the dark, light first, and Wenna won
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: on s0: the threat in the dark, light first, and Wenna won
+    Test: on s0: the threat in the dark, light first, and Wenna won by rescue
 
   Scenario: on fresh1: the threat in the dark, light first, and Wenna won
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: on fresh1: the threat in the dark, light first, and Wenna won
+    Test: on fresh1: the threat in the dark, light first, and Wenna won by rescue
 
   Scenario: changes the yard by the bell-rope: cut, the captain stands alone
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -391,7 +391,7 @@ Feature: Openings
   Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign (OR-8022)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
+    Test: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
       here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
 
@@ -432,12 +432,12 @@ Feature: Openings
   Scenario: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: lights the pit by three matches against the draught, and Wenna's whisper when all three fail
+    Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
 
   Scenario: comes to a talk, a recruitment and a fight within eight acts, in that order
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: comes to a talk, a recruitment and a fight within eight acts, in that order
+    Test: comes to a talk, a recruitment and a fight within eleven acts, in that order
 
   Scenario: throws the company's gear in a heap in the cellar, to be taken back there in one act
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -447,12 +447,12 @@ Feature: Openings
   Scenario: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
 
   Scenario: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
 
   Scenario: reads the yard grave before it with the knots untied
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -519,7 +519,7 @@ Feature: Openings
   Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
+    Test: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
 
   @OR-8078 @P2 @requirement
   Scenario: The wait while the world is drawn filled by the opening's own first lines
@@ -556,11 +556,25 @@ Feature: Openings
     Test: is never left for the road below the mill from the cellar by acts that earn nothing, the slip a stealth roll
       whose cost is said (OR-8092)
 
-  Scenario: meets a failed pull and a failed slip: the grate holds, looser, and Morrow sees, and the company is pitched into the ford
+  Scenario: meets a pin that rings: Kell listens, the grille holds, looser
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: meets a failed pull and a failed slip: the grate holds, looser, and Morrow sees, and the company is pitched
-      into the ford
+    Test: meets a pin that rings: Kell listens, the grille holds, looser
+
+  Scenario: takes Kell off the ladder by Wenna's plan, and the grate stands open
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: takes Kell off the ladder by Wenna’s plan, and the grate stands open
+
+  Scenario: misses Kell, and crawls out under the race-grating with Wenna into the cellar
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: misses Kell, and crawls out under the race-grating with Wenna into the cellar
+
+  Scenario: meets a failed slip: Morrow sees, and the company is pitched into the ford
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: meets a failed slip: Morrow sees, and the company is pitched into the ford
 
   Scenario: pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more
     Spec: test/features/world/the-contested-opening.pin.test.ts
