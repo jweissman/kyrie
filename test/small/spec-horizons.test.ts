@@ -119,6 +119,8 @@ import kept from '../../ratchets.json';
 // 329 → 331: stacked with the census (census-1210) and the drop never led into stranded ground (OR-8094), each a
 // spec on its horizon.
 // (belief-1217, the corpus thread).
+// 331 → 333: a company of one gathering without its name, on the growing, and what is put in a casket held under it,
+// on the belongings and the probing (polish-1219, OR-1781, OR-7538).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

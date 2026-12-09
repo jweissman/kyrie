@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/small/put-in-held.test.ts": 900,
     "test/small/gather-unnamed.test.ts": 870,
     "test/small/hidden-seen.test.ts": 540,
     "test/small/tribute-named.test.ts": 1140,
