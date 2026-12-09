@@ -121,13 +121,13 @@ import kept from '../../ratchets.json';
 // (belief-1217, the corpus thread).
 // 331 → 333: a company of one gathering without its name, on the growing, and what is put in a casket held under it,
 // on the belongings and the probing (polish-1219, OR-1781, OR-7538).
-// 328 → 329: a herb that says what it is for where it is offered, on the growing and the services (polish-1219,
+// 333 → 334: a herb that says what it is for where it is offered, on the growing and the services (polish-1219,
 // OR-6188).
-// 329 → 330: what a rest and a meal mend, said on their rows, on the care, the needs and the belongings
+// 334 → 335: what a rest and a meal mend, said on their rows, on the care, the needs and the belongings
 // (polish-1219, OR-6189).
-// 330 → 331: the pack in the dark, its flames alight, on the belongings and the services (polish-1219, OR-6187).
-// 331 → 332: a lantern lit told once, on the belongings and the services (polish-1219, OR-6186).
-// 332 → 333: a close look that says what it finds, on the probing (polish-1219, OR-6200).
+// 335 → 336: the pack in the dark, its flames alight, on the belongings and the services (polish-1219, OR-6187).
+// 336 → 337: a lantern lit told once, on the belongings and the services (polish-1219, OR-6186).
+// 337 → 338: a close look that says what it finds, on the probing (polish-1219, OR-6200).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
