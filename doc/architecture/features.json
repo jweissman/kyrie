@@ -68,6 +68,7 @@
    "interface/attention-lifecycle": "page-ui",
    "interface/backstage-owns-the-page": "page-ui",
    "interface/character-body": "creation",
+   "interface/character-carries": "creation",
    "interface/character-does": "creation",
    "interface/commit-grammar": "creation",
    "interface/committed-press": "page-ui",

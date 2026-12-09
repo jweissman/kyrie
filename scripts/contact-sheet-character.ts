@@ -36,6 +36,11 @@ export class SheetCharacter {
         await page.evaluate(() => document.querySelector('.character .does')?.scrollIntoView({ block: 'start' }));
         await d.settle();
       });
+      // What they carry (section C, slice 4), its foot in view: the body plan's lower slots, the pack and the load.
+      await cam.step('carries', `The character, ${company.caption}: what they carry`, async () => {
+        await page.evaluate(() => document.querySelector('.character .kit .burden')?.scrollIntoView({ block: 'end' }));
+        await d.settle();
+      });
       // The rest of the first one's page, scrolled to its foot (the figures, at act II, are there).
       await cam.step('foot', `The character, ${company.caption}: scrolled to the foot of the page`, async () => {
         await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => {

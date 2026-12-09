@@ -90,7 +90,8 @@ export class ZxSides {
       back: path.length ? () => go(path.slice(0, -1)) : app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
   // Who they are, in the statbox's words: what they are, their level and how far to the next, how they are; the skills
-  // each with its check and the difficulty their spells are resisted at, as the sheet says them (OR-6304, slice 2).
+  // each with its check and the difficulty their spells are resisted at, as the sheet says them (OR-6304, slice 2); what
+  // they carry against what they can (slice 4).
   static who(m: MemberRow): ZxLine[] {
     const sheet = m.sheet;
     return [{ text: ZxPages.plain(m.line), kind: 'who' },
@@ -100,7 +101,8 @@ export class ZxSides {
         .map(k => `${k.name.toLowerCase()}${k.check === undefined ? '' : ` ${k.check >= 0 ? '+' : '−'}${Math.abs(k.check)}`}`)
         .join(', ')}.`), kind: 'line' }] : [],
       ...sheet?.spellcasting?.dc !== undefined ? [{ text: ZxPages.plain(`Spells resisted at DC ${sheet.spellcasting.dc}.`),
-        kind: 'line' }] : []];
+        kind: 'line' }] : [],
+      ...sheet?.burden ? [{ text: ZxPages.plain(`${sheet.burden.said}.`), kind: 'line' }] : []];
   }
   // The book's fifth tier, bonds: one line of whom the company holds a bond with (the engine's rows: BondsShown).
   static bonds(screen: { bonds?: { line: string }[] }): ZxLine[] {

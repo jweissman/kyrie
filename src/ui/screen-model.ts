@@ -22,6 +22,7 @@ import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { ChartModel } from '../presentation/chart-model'; import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame';
+import { WornSlots } from '../presentation/worn-slots';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Services } from './services'; import { Headings } from '../presentation/headings'; import { TradeModel } from '../presentation/trade-model';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
@@ -72,7 +73,9 @@ export class ScreenModel {
     const unclaimed = new Map([...grouped.targets].filter(([id]) => !present.has(id)));
     const companions = this.companions(campaign, view.actor, { unclaimed, present });
     const scene = this.scene(campaign, view, present), along = this.along(world, view.actor);
-    const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped);
+    // Whether where they stand is unlit, read once: the company's light and each member's flame borne say it.
+    const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
+    const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, unlit);
     const dark = view.observations.some(o => o.id === 'darkness'), stakes = Stakes.of(campaign), owed = Owed.of(campaign);
     const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
     // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
@@ -102,7 +105,7 @@ export class ScreenModel {
       trade: here ? TradeModel.at(world, here, names, catalog) : [], services: Services.of(campaign, names),
       ...Undertakings.shown(campaign, view.objectives ?? [], here), ...Owed.shown(campaign),
       ...TalkWeight.shown(campaign, frame), ...stakes.size ? { aimed: [...stakes] } : {},
-      ...charted, expedition: this.expedition(world, view, items, here),
+      ...charted, expedition: this.expedition(world, view, items, unlit),
       map: view.map.places.map(p => ({ id: p.id, name: p.name, visited: p.visited, here: p.id === here,
         zone: passages.path(p.id).slice(0, -1).at(-1)?.name ?? p.zone ?? '' })),
       ...Itineraries.shown(campaign, entities, charted.region), ...Quarters.shown(world, entities, here),
@@ -222,14 +225,13 @@ export class ScreenModel {
     return result;
   }
   // What a provisioning party plans around: the hour, whether it is light, food in hand, and when they next must eat.
-  private static expedition(world: Campaign['world'], view: PlayerSnapshot, items: ItemRow[], here?: string) {
+  private static expedition(world: Campaign['world'], view: PlayerSnapshot, items: ItemRow[], unlit: boolean) {
     // Light as the world has it (dark), and the evening as the one clock says it: two formulas disagreed by an hour
     // (the review's H5).
     const actor = view.actor, elapsed = view.elapsed, part = FictionalTime.part(elapsed);
     const dark = world.relates('dark') ? world.test(ModuleWriter.call('dark')) : part === 'night';
     const daylight = dark ? 'night' : part === 'evening' ? 'evening' : 'day';
     const meal = world.module.measures.some(m => m.name === 'nextMeal') ? world.number(ModuleWriter.call('nextMeal', actor)) : 0;
-    const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
     return { time: FictionalTime.at(elapsed, view.minutes), daylight, ...this.light(view, items, unlit),
       ...CarriedFlame.of(view, unlit), ...CarriedFlame.alight(view, unlit),
       rations: world.module.measures.some(m => m.name === 'quantity') ? world.number(ModuleWriter.call('quantity', actor, 'rations')) : 0,
@@ -238,8 +240,7 @@ export class ScreenModel {
       ...(meal ? { nextMeal: FictionalTime.clock(meal), mealAt: meal } : {}) };
   }
   // What gives the company light: a flame, or a light conjured (the cold playtest read "Nothing lit" under its Light).
-  static readonly burning: Record<string, string> = { torchlit: 'torch', lamplit: 'lantern', candlelit: 'candle',
-    lit: 'conjured light' };
+  static readonly burning: Record<string, string> = { ...WornSlots.flames, lit: 'conjured light' };
   // How long the company's light will last, where that matters: somewhere unlit, or while something burns. A flame of
   // its own is put out where it is not wanted, and keeps what is left of it (FieldUse.advance): a torch said to have
   // "10 minutes left" in daylight, and after a night's sleep, read as burning on (play 7).
@@ -356,7 +357,8 @@ export class ScreenModel {
     return (member?.traits ?? []).map(id => Canon.traits[Canon.resolve('traits', id)]).filter(t => t?.category === 'party')
       .map(t => ({ name: t!.name, perks: (t!.perks ?? []).map(p => PerkText.of(p)) }));
   }
-  private static party(view: PlayerSnapshot, campaign: Campaign, grouped: Grouped): MemberRow[] {
+  // Where they stand is unlit or not: a flame borne burns there, and is put out and carried elsewhere (OR-8008).
+  private static party(view: PlayerSnapshot, campaign: Campaign, grouped: Grouped, unlit: boolean): MemberRow[] {
     const entities = campaign.module.entities, taken = new Set<string>();
     return view.party.map(m => {
       const ref = entities.find(e => e.creatureId === m.id)?.id,
@@ -380,12 +382,14 @@ export class ScreenModel {
         experience: m.experience, gold: m.gold, next: Advancement.next(m.classId, m.level),
         ...this.progress(m.level, m.experience, Advancement.next(m.classId, m.level)),
         conditions: m.conditions.filter(c => !this.boon(c)).map(c => this.condition(c)), ...Standing.of(m),
-        boons: m.conditions.filter(c => this.boon(c))
+        // A flame put out is carried, not a boon held (the body plan's light cell says it: WornSlots.lit).
+        boons: m.conditions.filter(c => this.boon(c) && (unlit || !WornSlots.flames[c]))
           .map(c => `${this.condition(c)}${m.lasting?.[c] ? ` · ${FictionalTime.duration(m.lasting[c])} left` : ''}`),
         abilities: AbilityRows.of(m),
         attributes: m.attributes ?? {}, acts: ref ? Wards.mark(Illumination.mark([...grouped.members.get(ref) ?? [],
           ...this.orders(campaign, ref, grouped)]), member => this.warded(view, campaign, member)) : [],
-        overlays: this.overlays(campaign, m.id), ...this.sheet(campaign, m.id, ref, grouped.members.get(ref ?? '') ?? []) };
+        overlays: this.overlays(campaign, m.id), ...CharacterSheets.of(campaign, m.id,
+          { ...ref ? { ref } : {}, unlit, offered: new Set(this.offered(grouped.members.get(ref ?? '') ?? [])) }) };
     });
   }
   // Whether a member of the company (by their member id) bears a lasting ward already (see Wards).
@@ -399,9 +403,6 @@ export class ScreenModel {
   private static orders(campaign: Campaign, ref: string, grouped: Grouped): Act[] {
     const as = campaign.world.related('joinedAs').find(f => f.args[0] === ref)?.args[1];
     return as ? grouped.targets.get(as) ?? [] : [];
-  }
-  private static sheet(campaign: Campaign, id: string, ref: string | undefined, acts: Act[]) {
-    return CharacterSheets.of(campaign, id, { ...ref ? { ref } : {}, offered: new Set(this.offered(acts)) });
   }
   private static offered(acts: Act[]): string[] {
     return acts.flatMap(a => [...a.command ? [a.command] : [], ...this.offered(a.children ?? [])]);

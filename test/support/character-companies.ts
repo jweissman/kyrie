@@ -5,6 +5,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { CreatureStore } from '../../src/creature-store';
 import { ItemCatalog } from '../../src/item-catalog';
+import type { Creature } from '../../src/creature';
 
 // Companies of one, three and five for the character's page (the owner, 4 December: OR-7412), each a new life in s0 as
 // the engine host begins it, kept as a save the page takes up (kyrieMono.resume): one at the first level, whole; three
@@ -13,13 +14,22 @@ import { ItemCatalog } from '../../src/item-catalog';
 // Likeness.portrait's focus). Every playable people and calling has a portrait of its own, so none is drawn by an
 // initial. The members are the ready companies' own.
 type Member = { name: string; raceId: string; classId: string; backgroundId?: string; level?: number };
+// What the first member carries, where the company is given a kit (the character page's section C, slice 4): each
+// thing by its kind, worn or not; and a flame borne, by its condition and what is left of it in ticks.
+type Kit = { gear: [string, boolean][]; flame?: [string, number] };
 export interface CharacterCompany { id: string; caption: string; members: Member[]; hurt?: boolean;
-  painted?: Record<string, string> }
+  painted?: Record<string, string>; carries?: Kit }
 export class CharacterCompanies {
   static readonly pool: Member[] = (companies as { companies: { members: Member[] }[] }).companies
     .flatMap(c => c.members);
   static readonly all: CharacterCompany[] = [
-    { id: 'one', caption: 'a company of one, first level, whole', members: CharacterCompanies.pool.slice(0, 1) },
+    // Armed, armoured and ringed, a card worn and one carried, a lantern and torches packed, and a torch lit in the
+    // dark of the morning and put out in daylight, with half an hour left of it (OR-8008).
+    { id: 'one', caption: 'a company of one, first level, whole, with a kit',
+      members: CharacterCompanies.pool.slice(0, 1),
+      carries: { gear: [['longsword', true], ['leather', true], ['ring_of_minor_protection', true],
+        ['lesser_spring', true], ['the_fool', false], ['lantern', false], ['torch', false], ['torch', false], ['rope', false],
+        ['waterskin', false], ['bedroll', false], ['shortbow', false]], flame: ['torchlit', 3] } },
     { id: 'three', caption: 'a company of three, second level, hurt and held', hurt: true,
       members: CharacterCompanies.pool.slice(3, 6).map(m => ({ ...m, level: 2 })) },
     { id: 'five', caption: 'a company of five at act II (fourth level): the figures earned, one by an old master\'s painting',
@@ -36,12 +46,13 @@ export class CharacterCompanies {
   private static async made(company: CharacterCompany): Promise<string> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', party: company.members });
-    if (company.hurt || company.painted) {
+    if (company.hurt || company.painted || company.carries) {
       const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
       const laid = company.hurt ? [['poisoned', 'weary'], ['bleeding', 'fevered']] : [];
       save.creatures.filter(c => company.members.some(m => m.name === c.name)).forEach((c, i) => {
         const painting = company.painted?.[c.name];
         if (painting) { c.likeness = painting; }
+        if (i === 0 && company.carries) { CharacterCompanies.kit(c, company.carries); }
         const on = laid[i] ?? [];
         if (!on.length) { return; }
         c.state.hp = Math.max(1, Math.floor(c.base.maxHp / 3));
@@ -52,5 +63,10 @@ export class CharacterCompanies {
       held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
     }
     return await host.handle({ kind: 'checkpoint' }) as string;
+  }
+  private static kit(c: Creature, kit: Kit) {
+    c.state.inventory = [...c.state.inventory ?? [], ...kit.gear.map(([definition, equipped], n) =>
+      ({ id: `${c.id}__kit_${n}`, definition, ...equipped ? { equipped } : {} }))];
+    if (kit.flame) { c.state.conditions = [...c.state.conditions, { id: kit.flame[0], remaining: kit.flame[1], clock: 'world-time' }]; }
   }
 }

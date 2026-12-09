@@ -44,7 +44,7 @@ export class TerminalBooks {
         : Object.entries(m.attributes).map(([k, v]) => `${k} ${v}`).join(' · '));
       if (m.sheet?.saves.length) { console.log(m.sheet.saves.map(b => b.line ?? b.label).join(' · ')); }
       if (m.conditions.length || m.boons?.length) { console.log(`Conditions: ${[...m.conditions, ...m.boons ?? []].join(', ')}`); }
-      if (m.sheet) { TerminalBooks.does(m.sheet); }
+      if (m.sheet) { TerminalBooks.does(m.sheet); TerminalBooks.carries(m.sheet); }
     }
     console.log(`${screen.purse.uncounted ? 'Purse not counted' : `Coin ${screen.purse.coin}`} · rations ${screen.purse.rations}`);
   }
@@ -65,6 +65,14 @@ export class TerminalBooks {
       console.log(`Skills: ${sheet.skills.map(k => `${k.name}${k.check === undefined ? '' : ` ${CharacterSheets.signed(k.check)}`}`)
         .join(' · ')}`);
     }
+  }
+  // What they carry, as the sheet says it (slice 4, one projection): each slot of the body plan with something in it,
+  // the flame borne (lit, or put out and carried), and the load.
+  static carries(sheet: CharacterSheet) {
+    const worn = sheet.worn.filter(w => w.item || w.flame).map(w => `${w.slot} ${[w.item?.name.toLowerCase(),
+      w.flame && `${w.flame.name.toLowerCase()}, ${w.flame.said}`].filter(Boolean).join('; ')}`);
+    console.log(`Wears: ${worn.length ? worn.join(' · ') : 'nothing'}`);
+    console.log(sheet.burden.said);
   }
   // An act as the dossier says it: "Burning Hands (spell, 1d4 per caster level, to 5d4 fire, DC 12)".
   static act(d: DoesRow, dc?: number): string {

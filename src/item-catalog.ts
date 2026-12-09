@@ -252,14 +252,19 @@ export class CatalogContext {
     }
     return stock;
   }
-  // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
   // A body's hide: its kind's (a unicorn's), else its people's (a lizardfolk's scales).
   static hide(raceId: string, natural?: Statistics): number { return natural?.hide ?? CanonRuntime.hide(raceId) ?? 0; }
   // The weapon a wielder of a people fights with, of its own size (see CanonRuntime.wielded).
   static wielded(raceId: string | undefined, kind: string): string { return CanonRuntime.wielded(raceId, kind); }
   // What a dealer in rare things buys: a wonder, or a thing of a rare make (dagger/ironglass).
   static wonder(id: string): boolean { return CanonRuntime.isWonder(id); }
+  // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }
+  // The slots things are worn in, as the body bears them, head to foot and left to right (the character page's body
+  // plan, doc/design/character-page-2026-12-11.md §2 C), each as often as it holds (two rings); the book a reader
+  // studies from last, carried at the foot.
+  static readonly bodyPlan: readonly string[] = ['head', 'neck', 'cloak', 'light', 'arms', 'body', 'hands', 'ring',
+    'waist', 'ring', 'weapon', 'feet', 'shield', 'charm', 'focus', 'tool', 'book'];
   // A quality as its bearer has it with what they wear (a belt of giant strength's six), out of a fight as in one (the
   // item audit's G9: a field check and what one can carry had read the bare quality).
   // And with a charm it carries unworn: the charm's carried bonus, the smaller (the arcana: doc/design/

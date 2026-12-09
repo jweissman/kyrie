@@ -23,6 +23,7 @@ import { Persona, type Quarter } from '../ports/persona';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
 import { DoesRows, type DoesRow, type SpellSlots } from './does-rows';
+import { WornSlots, type WornSlot, type Load } from './worn-slots';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
@@ -58,6 +59,9 @@ export interface CharacterSheet {
   // What they do (section B): every act they can choose, each by its kind and its dice (DoesRows); and a caster's
   // slots by level with the difficulty their spells are resisted at.
   does: DoesRow[]; spellcasting?: SpellSlots;
+  // What they carry (section C): the body plan, every slot in the body's order with what is worn in it (WornSlots),
+  // and how much they carry against what they can.
+  worn: WornSlot[]; burden: Load;
   // A specialist's school or domain, which its first spells are of (Orsino's specialists).
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
@@ -101,7 +105,8 @@ export class CharacterSheets {
     wisdom: 'reading people and country; tending wounds; holding out against fear and charms; a cleric\'s prayers',
     charisma: 'talking people round, or down; a lie that holds; a bard\'s songs' };
   // A member of a campaign's company: their sheet, and their development with what the world offers of it now.
-  static of(campaign: Campaign, id: string, at: { ref?: string; offered: Set<string> }) {
+  // Where the member stands is unlit or not (at.unlit): a flame borne is lit there, or put out and carried.
+  static of(campaign: Campaign, id: string, at: { ref?: string; offered: Set<string>; unlit?: boolean }) {
     const c = campaign.readout.creatures.find(x => x.id === id), world = campaign.world;
     if (!c) { return {}; }
     const named = this.capabilities(campaign.module.entities);
@@ -114,7 +119,7 @@ export class CharacterSheets {
       ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
     const persona = at.ref ? this.persona(campaign, at.ref) : undefined;
-    const sheet = this.sheet(catalog, c);
+    const kept = this.sheet(catalog, c), sheet = { ...kept, worn: WornSlots.lit(kept.worn, c, !!at.unlit) };
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
   }
   // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), quarter by
@@ -188,6 +193,7 @@ export class CharacterSheets {
         fight: Fighting.statMod(scores[id]), check: this.check(catalog, c, id), rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
       battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
+      worn: WornSlots.of(catalog, c), burden: WornSlots.load(catalog, c),
       ...this.specialty(c), ...this.born(c) };
   }
   // What a check on a quality adds: its modifier, rounded down.

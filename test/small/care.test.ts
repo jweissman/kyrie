@@ -26,7 +26,8 @@ describe('who needs care', () => {
   it('is not whoever has lit a torch', async () => {
     const t = await start(cellar);
     await t.perform('light_item(t__party_1__torch)');
-    expect(t.screen.party[0]!.boons?.some(b => /Torchlit/.test(b))).toBe(true);
+    // The torch is borne (where nothing is unlit it is said put out and carried, OR-8008), and no one is bound for it.
+    expect(t.screen.party[0]!.sheet!.worn.find(w => w.slot === 'light')?.flame?.kind).toBe('torchlit');
     expect(t.world.related('needsCare')).toEqual([]);
     expect(t.leaf.changed.join(' ') + (t.leaf.exchange?.lines.map(l => l.text).join(' ') ?? '')).not.toMatch(/binds the hurt/);
   });

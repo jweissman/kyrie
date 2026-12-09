@@ -5,17 +5,16 @@ import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/c
 import type { ReaderApp } from './reader-app';
 import type { LikenessFrame } from '../../src/presentation/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
-import { Counted } from '../../src/counted';
 import { Act, type Draw } from './stage/act';
 import { Told } from './stage/told';
 import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
-import { PackGrid } from './pack-grid';
+import { CharacterCarries } from './character-carries';
 import { CharacterDoes } from './character-does';
 import { ReadInPlace } from './read-in-place';
 
-// The character's home (doc/design/character-page-2026-12-11.md, slices 1 and 2: the frame, the body and what they do): every fact the rules
+// The character's home (doc/design/character-page-2026-12-11.md, slices 1, 2 and 4: the frame, the body, what they do and what they carry): every fact the rules
 // hold about the character that changes play, worked out by the engine (CharacterSheets) and drawn here, composed by
 // the four questions a player brings to it. The company's faces across the top, in the page's flow, choose whose page
 // it is (a company of one draws none). Under them one fixed frame of three columns at a desk: A, the character and the
@@ -67,7 +66,7 @@ export class CharacterPage {
             <CharacterPage.Build member={m} />
           </div>
           <div className="col three">
-            <section className="kit" aria-label="What they carry"><CharacterPage.Carries app={app} member={m} screen={screen} />
+            <section className="kit" aria-label="What they carry"><CharacterCarries.View app={app} member={m} screen={screen} />
               {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
               </section>}</section>
             <CharacterPage.Stands app={app} member={m} screen={screen} />
@@ -225,7 +224,7 @@ export class CharacterPage {
   }
   // What the blow's line and the body already say, not said again in the Fighting column.
   static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first',
-    'Armour']);
+    'Armour', 'Can carry']);
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
   // How they fight and are fought besides what the battle band and the body say, as the rules will read them.
   static Fighting({ member: m }: { member: MemberRow }) {
@@ -248,33 +247,5 @@ export class CharacterPage {
         <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>}
       {goals && <CompanyGoals.View app={app} />}
     </section>;
-  }
-  // What they carry: what is in hand and worn first, then the rest, the same things together.
-  // On the page whole (OR-1492), the grid of what they carry, each thing chosen beside it with what can be done with
-  // it (PackGrid: the pack's page had been a tab of its own); a line of names only where there is no grid to draw.
-  static Carries({ app, member: m, screen }: { app: ReaderApp; member: MemberRow; screen: Screen }) {
-    const section = app.menu.sections.find(s => s.id === `pack:${m.id}`);
-    if (section) {
-      return <section className="carries"><PackGrid.Owner app={app} draw={Act.draw(app)} section={section}
-        items={screen.items} /><p className="how">{CharacterPage.purse(screen)}</p></section>;
-    }
-    const gear = CharacterPage.counted(screen.items.filter(i => i.owner === m.id));
-    const used = gear.filter(g => g.item.equipped), rest = gear.filter(g => !g.item.equipped);
-    const named = (xs: typeof gear) => xs.map(({ item: i, count }) =>
-      Words.upper(count > 1 ? Words.many(count, Words.bare(i.name)) : Words.bare(i.name))).join(' · ');
-    return <section className="carries"><h3>Carries</h3>
-      {used.length > 0 && <p className="in-hand">{named(used)}</p>}
-      {rest.length > 0 ? <p className="gear-line">{named(rest)}</p> : !used.length && <p className="none">Nothing.</p>}
-    </section>;
-  }
-  // The company's coin and rations, under what is carried.
-  static purse(screen: Screen): string {
-    const p = screen.purse;
-    return `${p.coin} ${p.currency ?? 'coin'} · ${p.rations} ${p.rations === 1 ? 'ration' : 'rations'}`
-      + `${p.other.length ? ` · ${p.other.join(', ')}` : ''}`;
-  }
-  // What is carried, the same things together (three torches, not a torch three times), what is in use apart.
-  static counted<T extends { name: string; equipped?: boolean }>(items: T[]): { item: T; count: number }[] {
-    return Counted.together(items);
   }
 }

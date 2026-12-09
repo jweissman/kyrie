@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { CardFace } from './card-face';
 import type { Choice, Section } from '../../src/presentation/choice-list';
 import type { ItemRow, Screen } from '../../src/presentation/screen-types';
@@ -24,8 +25,10 @@ export class PackGrid {
   // November: everything carried and worn had been one grid).
   static readonly stows: [ItemRow['stow'], string][] = [['worn', 'Worn and in hand'], ['supplies', 'Supplies'],
     ['carried', 'Carried']];
-  // One of the company's things: the grid, and the one chosen beside it.
-  static Owner({ app, draw, section, items }: { app: ReaderApp; draw: Draw; section: Section; items: ItemRow[] }) {
+  // One of the company's things: the grid, and the one chosen beside it. Only the stows asked for are drawn (the
+  // character page draws what is worn in its body plan, and the rest here), though any thing may be the one chosen.
+  static Owner({ app, draw, section, items, stows = PackGrid.stows }: { app: ReaderApp; draw: Draw; section: Section;
+    items: ItemRow[]; stows?: [ItemRow['stow'], string][] }) {
     // Something is always beside the grid: the one chosen, or else the first thing worn (the right of the book had stood
     // empty until a plate was touched).
     const chosen = section.choices.find(c => c.id === app.state.hovered) ?? section.choices.find(c => draw.open.has(c.id))
@@ -34,7 +37,7 @@ export class PackGrid {
       <section className="pack-owner" data-owner={section.id}>
         <h3>{section.title}</h3>
         <div className="pack-body">
-          <div className="pack-kept">{PackGrid.stows.map(([stow, title]) => {
+          <div className="pack-kept">{stows.map(([stow, title]) => {
             const kept = section.choices.filter(c => (items.find(i => i.id === c.id)?.stow ?? 'carried') === stow);
             return kept.length ? <div key={stow} className={`pack-stow ${stow}`} data-stow={stow}>
               <h4>{title}</h4>
@@ -52,15 +55,19 @@ export class PackGrid {
   // read, as a pointer rests on it.
   static Tile({ app, draw, choice: c, item, chosen }: { app: ReaderApp; draw: Draw; choice: Choice; item?: ItemRow;
     chosen: boolean }) {
-    const body = <><span className={`pack-plate${item?.plate ? '' : ' blank'}`} aria-hidden="true">
-      {item?.plate?.card ? <CardFace.View picture={item.plate.card} />
-        : item?.plate && <img src={item.plate.src} alt="" decoding="async" />}</span>
-      <span className="n">{Typography.curl(Words.upper(c.label))}</span>
-      </>;
-    const classes = `pack-tile${chosen ? ' chosen' : ''}`;
-    if (c.children) { return <Act.View choice={c} draw={draw} quiet variant="glyph" className={classes}>{body}</Act.View>; }
-    return <button type="button" className={classes} data-action="consider-item" data-pick={c.id} aria-pressed={chosen}
-      onClick={() => app.setState({ hovered: c.id })}>{body}</button>;
+    return <PackGrid.Pick app={app} draw={draw} choice={c} className={`pack-tile${chosen ? ' chosen' : ''}`} chosen={chosen}>
+      <span className={`pack-plate${item?.plate ? '' : ' blank'}`} aria-hidden="true">
+        {item?.plate?.card ? <CardFace.View picture={item.plate.card} />
+          : item?.plate && <img src={item.plate.src} alt="" decoding="async" />}</span>
+      <span className="n">{Typography.curl(Words.upper(c.label))}</span></PackGrid.Pick>;
+  }
+  // A thing chosen by pressing it, wherever it is drawn (its tile, its cell in the body plan): its acts opened, or,
+  // with nothing to be done with it, chosen to be read beside the grid.
+  static Pick({ app, draw, choice: c, className, chosen, children }: { app: ReaderApp; draw: Draw; choice: Choice;
+    className: string; chosen: boolean; children: ReactNode }) {
+    if (c.children) { return <Act.View choice={c} draw={draw} quiet variant="glyph" className={className}>{children}</Act.View>; }
+    return <button type="button" className={className} data-action="consider-item" data-pick={c.id} aria-pressed={chosen}
+      onClick={() => app.setState({ hovered: c.id })}>{children}</button>;
   }
   // Its kind's entry in the encyclopedia, opened beside the game, not instead of it (M19-147: nothing in play led to
   // it, and going there from a game and back found no game to carry on). Found there by its id (see
