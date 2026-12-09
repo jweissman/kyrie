@@ -174,9 +174,10 @@ export class ContinuityCensus {
     where: { walk: string; turn: number }): Breach[] {
     const c = s.campaign;
     return c.history.slice(at.from).flatMap(event => {
-      const { classes, unclassified } = ConsequencePolicy.tally(event.changes, event.consequences ?? [],
-        c.playerActor ?? '');
-      for (const [k, n] of classes) { this.classes.set(k, (this.classes.get(k) ?? 0) + n); }
+      const { classes, witnesses, assumed, unclassified } = ConsequencePolicy.tally(event.changes,
+        event.consequences ?? [], c.playerActor ?? '', ConsequencePolicy.authored(c.module, event));
+      this.add(this.classes, classes); this.add(this.witnesses, witnesses);
+      this.add(this.assumed, new Map(assumed.map(n => [n, assumed.filter(x => x === n).length])));
       const out: Breach[] = unclassified.map(line => ({ ...where, invariant: 'classified',
         what: `unclassified: ${event.action}: ${line}` }));
       const owed = ActConsequences.untold(event.consequences ?? [], event.combat);
@@ -192,8 +193,22 @@ export class ContinuityCensus {
         .map(o => ({ ...where, invariant: 'told', what: `untold: ${event.action}: ${JSON.stringify(o)}` }))];
     });
   }
-  // How many changes of each class the walks committed.
+  // How many changes of each class the walks committed, by each kind of witness, and each relation assumed (a module's
+  // own, no authored telling witnessing it: ConsequencePolicy), by how often.
   static readonly classes = new Map<string, number>();
+  static readonly witnesses = new Map<string, number>();
+  static readonly assumed = new Map<string, number>();
+  private static add(into: Map<string, number>, from: ReadonlyMap<string, number>): void {
+    for (const [k, n] of from) { into.set(k, (into.get(k) ?? 0) + n); }
+  }
+  // The classes, witnesses and relations assumed as one report (the census's and the experience gate's log).
+  static coverage(): string[] {
+    return [`changes by class: ${this.line(this.classes)}`, `witnessed by: ${this.line(this.witnesses)}`,
+      `assumed (${this.assumed.size} relations): ${this.line(this.assumed)}`];
+  }
+  private static line(m: Map<string, number>): string {
+    return [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ');
+  }
   // The company never over its limit, the one who plays and three companions, at any step (OR-8095).
   static company(s: PlaySession, where: { walk: string; turn: number }): Breach[] {
     const n = s.campaign.readout.partyIds.length;
@@ -256,7 +271,7 @@ export class ContinuityCensus {
         + `company ${this.count(breaches, 'company')}, told ${this.count(breaches, 'told')}, `
         + `classified ${this.count(breaches, 'classified')}`);
     }
-    console.log(`changes by class: ${[...this.classes].map(([k, n]) => `${k} ${n}`).join(', ')}`);
+    for (const l of this.coverage()) { console.log(l); }
     for (const b of all) { console.log(`  ${b.walk} t${b.turn} ${b.invariant}: ${b.what}`); }
     if (args[0]) { writeFileSync(args[0], JSON.stringify(all, null, 1)); }
     return 0;

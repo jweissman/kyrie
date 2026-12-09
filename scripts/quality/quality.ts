@@ -89,6 +89,8 @@ export class Quality {
       total += breaches.length;
       counts.push(`${w.name} ${breaches.length}`);
     }
+    // And what every change the walks committed was classed as, and witnessed by (OR-8131's closure): the log's.
+    for (const l of ContinuityCensus.coverage()) { console.log(`consequence coverage, ${l}`); }
     return { value: total, note: counts.join(', ') };
   }
   static ci(): Reading {
