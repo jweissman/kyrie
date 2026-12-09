@@ -14,8 +14,16 @@ import { GeneratedWorld } from './support/generated';
 import { Checks } from '../src/rules/checks';
 import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { CharacterSheets } from '../src/presentation/character-sheet';
+import { Fighting } from '../src/rules/fighting';
+import { Creation } from '../src/rules/creation';
+import { Callings } from '../src/ports/callings';
 
 describe('advancement', () => {
+  it('uses the SRD modifier, first-level Constitution, and fighter and ranger hit dice', () => {
+    expect([9, 10, 11, 15].map(score => Fighting.statMod(score))).toEqual([-1, 0, 0, 2]);
+    expect(Creation.hitPoints(10, 1, 7)).toBe(8);
+    expect([Callings.of('warrior')!.hitDie, Callings.of('ranger')!.hitDie]).toEqual([10, 8]);
+  });
   it('follows Orsino\'s experience curve and values creatures by kind and level', () => {
     expect([2, 3, 4].map(l => Advancement.threshold(l))).toEqual([1000, 3000, 6200]);
     const content = new Content('worth');

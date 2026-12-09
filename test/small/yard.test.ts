@@ -37,16 +37,21 @@ describe('the yard', () => {
   // perk's +2 to act first has the company act first more often and costs it no rung. (Before the draws were keyed,
   // a Tactician had read a rung lower than the same build without it.)
   it('reads plate as harder to strike and a quicker build as quicker, no lower on the ladder, under any seeds', () => {
-    const quick = { ...base, traits: [...base.traits ?? [], 'tactician'] };
+    // Late is read from each fight's first round alone, a dozen fights a ladder, and a +2 flips the order of one
+    // fight in ten: on one ladder of three it can flip none (rising-s2 under the SRD's modifier, srd-b-1224: 0.38
+    // and 0.38). So each ladder is never later, and over the three it is quicker.
+    const quick = { ...base, traits: [...base.traits ?? [], 'tactician'] }, lates: [number, number][] = [];
     for (const ladder of [Yard.rising, { id: 'rising-s1', rungs: Yard.rising.rungs },
       { id: 'rising-s2', rungs: Yard.rising.rungs }]) {
       const mail = Yard.read(catalog, [base], ladder), plate = Yard.read(catalog, [equip(base, 'plate', 'armor')], ladder);
       const quicker = Yard.read(catalog, [quick], ladder);
       expect({ ladder: ladder.id, struck: plate.struck < mail.struck, stands: plate.stands >= mail.stands })
         .toEqual({ ladder: ladder.id, struck: true, stands: true });
-      expect({ ladder: ladder.id, late: quicker.late < mail.late, stands: quicker.stands >= mail.stands })
+      expect({ ladder: ladder.id, late: quicker.late <= mail.late, stands: quicker.stands >= mail.stands })
         .toEqual({ ladder: ladder.id, late: true, stands: true });
+      lates.push([quicker.late, mail.late]);
     }
+    expect(lates.reduce((n, [q]) => n + q, 0)).toBeLessThan(lates.reduce((n, [, m]) => n + m, 0));
     // And the reading says the difference (whether plate crosses "hard to strike", a fifth of blows landing, is the
     // dice's: 0.13 to 0.29 of them over eight seeds, mail 0.28 to 0.38).
     const [mail, plate] = [Yard.read(catalog, [base]), Yard.read(catalog, [equip(base, 'plate', 'armor')])];

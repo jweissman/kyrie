@@ -26,8 +26,12 @@ const store = `
   Goal false.`;
 
 describe('gold where the aim waits on a fight', () => {
+  // A warrior of fourteen Constitution (srd-b-1224): under the SRD's hit die and modifier the one drawn had ten hit
+  // points, the rats (Orsino's, a bite of 1d3 where the SRD's is 1d3-4) were reckoned able to kill her, and the gold
+  // went back to the cellar.
   it('is on the fight in front of the company, not the way back to the place the aim names', async () => {
-    const t = await start(store);
+    const t = await start(store, { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior',
+      rolled: { strength: 15, dexterity: 13, constitution: 14, intelligence: 10, wisdom: 12, charisma: 8 } }] });
     t.follow('clear');
     await t.perform('light_item(t__party_1__torch)');
     await t.play('To the rat-runs');

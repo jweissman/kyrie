@@ -10,7 +10,7 @@
       "regard": "Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling.",
       "gather": "Warriors gather where wages are paid: a garrison's yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant's word on a stranger counts for more there than any letter.",
       "paid": "A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares.",
-      "hitDie": 12,
+      "hitDie": 10,
       "attributes": {
         "strength": 2,
         "dexterity": 1,
@@ -135,7 +135,7 @@
       "attributes": {
         "strength": -2,
         "dexterity": 1,
-        "constitution": -1,
+        "constitution": 1,
         "intelligence": 3,
         "wisdom": 1
       },
@@ -983,7 +983,7 @@
       "regard": "Townsfolk find rangers rough, and are glad of them when the wolves come down. A ranger is trusted to know the way and not to say where it goes. Lords hire them to keep the marches, and suspect them of keeping the deer as well.",
       "gather": "Rangers do not gather much. They meet at the last inn before the wild country, or at the lodges the marches keep for them. A ranger knows a few others by name and leaves word for them where only a ranger would look.",
       "paid": "A ranger is paid by the day to guide and by the carcass to hunt. A march-warden's ranger has a lord's wage and a cottage. The rest sell meat and furs in the autumn and guide whoever pays in the spring.",
-      "hitDie": 10,
+      "hitDie": 8,
       "attributes": {
         "strength": 1,
         "dexterity": 2,

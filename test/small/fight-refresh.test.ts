@@ -9,13 +9,16 @@ import type { Battle } from '../../src/battle';
 
 // A fight's frame sent again with only its standing reckoned (OR-1351) keeps the keyboard's place: the cursor on the
 // same row by its id, the first row only where that row is gone; a new moment (more told, another turn) is no refresh.
+// Ilse's rolls are given (srd-b-1224): under the SRD's hit die and modifier a mage of the rolls drawn here had three
+// hit points, and one rat's bite ended the fight before its first frame.
 const cellar = `
   Place cellar "the cellar" is room at 0, 0 indoors.
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 4. Level 1. Lair cellar. }
   Company party "You" of 1 at cellar.`;
 describe('a fight\'s frame sent again', () => {
   it('keeps the cursor on its row by id, and is no refresh where the moment moved', async () => {
-    const t = await Tiny.start(cellar, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
+    const t = await Tiny.start(cellar, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage',
+        rolled: { strength: 8, dexterity: 13, constitution: 14, intelligence: 16, wisdom: 12, charisma: 10 } }] });
     const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
     (host as unknown as { session: PlaySession }).session = t.session;
     void host.handle({ kind: 'perform', command: 'attack(t__rats)' });

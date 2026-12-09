@@ -18,6 +18,8 @@ const sections: Section[] = [
   { id: 'strike', title: 'Strike', tone: 'ability', glyph: '·', choices: [row('blow', [row('blow:a'), row('blow:b')])] },
   { id: 'prepare', title: 'Prepared today', tone: 'spell', glyph: '✦', choices: [row('sleep', [row('in:light')])] },
   { id: 'other', title: 'Other', tone: 'ability', glyph: '·', choices: [row('flee'), row('more', [row('x', [row('x:1')])])] }];
+// Ilse's rolls are given (srd-b-1224): under the SRD's hit die and modifier a mage of the rolls drawn here had three
+// hit points, and one rat's bite ended the fight before its first frame.
 const cellar = `
   Place cellar "the cellar" is room at 0, 0 indoors.
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 4. Level 1. Lair cellar. }
@@ -36,7 +38,8 @@ describe('the sheets as nodes of the frame', () => {
   });
   it('is the frame\'s: the fight\'s hand asked with the question, the pack and the character with the menu', async () => {
     const t = await Tiny.start(cellar, { horizon: ['inhabitants', 'canon'],
-      party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
+      party: [{ name: 'Ilse', raceId: 'human', classId: 'mage',
+        rolled: { strength: 8, dexterity: 13, constitution: 14, intelligence: 16, wisdom: 12, charisma: 10 } }] });
     const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
     (host as unknown as { session: PlaySession }).session = t.session;
     void host.handle({ kind: 'perform', command: 'attack(t__rats)' });

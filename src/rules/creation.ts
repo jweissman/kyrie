@@ -55,8 +55,8 @@ export class Creation {
       traits: [...a.traits, ...features.traits], weapons: c.weapons.map(w => CharacterFacts.given.wielded(raceId, w)),
       armor: c.armor };
   }
-  // A level-1 character has its hit die plus its positive CON modifier (the pc template). A creature made above level 1
-  // uses Orsino's NPC formula: max(2, round(hitDie + (level − 1) × hitDie / 2 + statMod(con))).
+  // A level-1 character has its hit die plus its CON modifier, to a minimum of one (the SRD). A creature made above
+  // level 1 uses Orsino's NPC formula: max(2, round(hitDie + (level − 1) × hitDie / 2 + statMod(con))).
   // A creature's hit points: its Hit Dice's listed average (or the throw given for them), fixed, grown by Orsino's
   // monster template, or rolled from its hit die. Hit Dice come first, so no growth can reach a fixed stat block.
   static health(chassis: Chassis, level: number, constitution: number,
@@ -70,12 +70,11 @@ export class Creation {
   }
   // Orsino's monster template: max(1, the line's hit points + statMod(con) + perLevel × level).
   static grown(growth: { base: number; perLevel: number }, level: number, constitution: number): number {
-    return Math.max(1, growth.base + Fighting.statMod(constitution) + growth.perLevel * level);
+    return Math.max(1, growth.base + Fighting.orsinoMod(constitution) + growth.perLevel * level);
   }
   static hitPoints(hitDie: number, level: number, constitution: number): number {
-    const mod = Fighting.statMod(constitution);
-    return level <= 1 ? Math.max(1, hitDie + Math.max(0, mod))
-      : Math.max(2, Math.round(hitDie + ((level - 1) * hitDie) / 2 + mod));
+    return level <= 1 ? Math.max(1, hitDie + Fighting.statMod(constitution))
+      : Math.max(2, Math.round(hitDie + ((level - 1) * hitDie) / 2 + Fighting.orsinoMod(constitution)));
   }
   // Combat.maxSpellSlotsForCombatant: 2 + level for everyone; a mage, cleric or bard adds a base and a multiple of the
   // positive modifier of intelligence, wisdom or charisma.

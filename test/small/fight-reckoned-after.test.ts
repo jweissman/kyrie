@@ -14,12 +14,14 @@ import type { Battle } from '../../src/battle';
 // who draws them, OR-6302, the rats' turns after it ended the fight before any frame of it could answer).
 // Who stands in the fight and how hurt: what its standing is reckoned from.
 const standingOf = (b: Battle) => b.state.combatants.map(f => `${f.id}:${f.hp}`).join(' ');
+// Four rats, not six (srd-b-1224): under the SRD's hit die and modifier a first-level warrior has nine to twelve hit
+// points here (twelve and more before), and six rats had brought her down in the round she defended.
 let moved = 0;
 describe('a blow in a fight', () => {
   it.each(['tiny', 'tiny2', 'tiny3'])('is answered before its standing is reckoned, and the standing sent after (%s)', async seed => {
     const t = await Tiny.start(`
       Place cellar "the cellar" is room at 0, 0 indoors.
-      Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 6. Level 1. Lair cellar. }
+      Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 4. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }], seed });
     const posts: { frame: Frame; reckoned: number }[] = [], reckon = spyOn(DangerSense, 'of');
     const host = new EngineHost(m => { if (m.kind === 'frame') { posts.push({ frame: m.frame, reckoned: reckon.mock.calls.length }); } });

@@ -35,13 +35,21 @@ export interface AttackRoll {
   concealment?: { die: number; chance: number; missed: boolean };
 }
 
-// Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers.
+// The fantasy domain's fight arithmetic. Ability modifiers follow the SRD; the rest of the descending-armour
+// projection keeps its named Westernesse conversions.
 export class Fighting {
   static statMod(score: unknown): number {
     if (typeof score !== 'number' || !Number.isSafeInteger(score) || score < 1) {
       throw new Error('statMod expects a positive integer ability score');
     }
-    // Orsino's Fighting.statMod: round((score − 10) / 2), with JavaScript's half-up rounding (9 → 0, 11 → +1).
+    // The SRD's ability modifier: floor((score − 10) / 2), so odd scores are not rounded up.
+    return Math.floor((score - 10) / 2) || 0;
+  }
+  // Orsino's modifier, round((score − 10) / 2) with JavaScript's half-up rounding, kept for Orsino's own formulas
+  // alone (its monster template's hit points and its NPC formula above the first level: Creation.grown and
+  // Creation.hitPoints), so that its bestiary and its people keep the bodies they were written with.
+  static orsinoMod(score: number): number {
+    Fighting.statMod(score);
     return Math.round((score - 10) / 2) || 0;
   }
   static thac0(level: number): number { return 20 - Math.floor(level / 2); }
