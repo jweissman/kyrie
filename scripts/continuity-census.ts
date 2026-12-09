@@ -209,7 +209,9 @@ export class ContinuityCensus {
     const out = new Map<string, string>();
     for (const k of learned) { out.set(`knows:${k}`, `note:${k}`); out.set(`learned:${k}`, `note:${k}`); }
     for (const e of event.combat) {
-      const who = [(e as { actor?: string }).actor, (e as { target?: string }).target].filter(x => x) as string[];
+      // A fighter as the fight names it (a creature's instance, adit__badger#1) and as the world does.
+      const who = [(e as { actor?: string }).actor, (e as { target?: string }).target].filter(x => x)
+        .flatMap(x => [x!, x!.split(/[#@]/)[0]!]);
       for (const x of who) {
         for (const n of ['fallen', 'dead', 'yields', 'yielded', 'routed']) { out.set(`${n}:${x}`, `fight:${e.type}`); }
       }

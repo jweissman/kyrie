@@ -88,4 +88,9 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     const t = ConsequencePolicy.tally(['+ knows(party, ford)', '- untilDark(clock) = 78'], [], 'party', authored);
     expect([t.tabled, [...t.witnesses]]).toEqual([['knows'], [['kernel', 2]]]);
   });
+  it('witnesses a kernel relation\'s covered change by the act that wrote it, where no line says it', () => {
+    const authored = { ...ConsequencePolicy.none, wrote: new Map([['willing', 'act:wenna_swear']]) };
+    expect(ConsequencePolicy.witnessed('+ willing(wenna, party)', [], 'party', authored))
+      .toEqual({ class: 'covered', witness: 'act:wenna_swear' });
+  });
 });
