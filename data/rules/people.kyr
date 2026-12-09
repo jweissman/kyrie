@@ -58,6 +58,8 @@ Module world_people "Company and intention" {
     Requires able(actor) and company(actor) and at(actor, site) and travelsWith(retainer, actor) and distinct(actor, retainer)
       and not lostRetainer(retainer).
     On success { Retract travelsWith(retainer, actor). Assert waitsHere(retainer, actor). }
+    // Said in their name, whoever they are (OR-7001: "Ask Thea to stay here" had been answered with no words at all).
+    Result "{retainer} stays here, to wait for you.".
   }
   Action call_on(actor: group, retainer: group, site: place) "Ask {retainer} to come on again" {
     Time 1 minute.
@@ -66,6 +68,7 @@ Module world_people "Company and intention" {
       and not companyFull(actor).
     Resolve enlist(retainer, actor).
     On success { Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, site). }
+    Result "{retainer} takes up a place beside you again.".
   }
   Action lead(actor: group, companion: group, site: place) "Ask {companion} to come with you" {
     Time 1 minute.

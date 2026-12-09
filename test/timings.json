@@ -2172,6 +2172,7 @@
     "test/small/scene-script.test.ts": 1581,
     "test/small/scene-told.test.ts": 1544,
     "test/small/screen-economy.test.ts": 348,
+    "test/small/stay-here-told.test.ts": 913,
     "test/small/second-expedition.test.ts": 4920,
     "test/small/seen-typed.test.ts": 983,
     "test/small/senses-told.test.ts": 992,
