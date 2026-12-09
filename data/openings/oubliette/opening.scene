@@ -6,6 +6,7 @@ cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Ke
 carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
 things: bellrope (the alarm-bell rope)
+facts: charter (The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.), tollpit (The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.), band (Morrow is a sell-sword. His band of six rode all night from the upper ford after the toll-silver, and sleeps in the barn.), why default (You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.), why order (You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.), why map (Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.), why lost (You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.), freed mill (The mill at the ford is the Hales' again, and Morrow's riders are gone.)
 ---
 ## Glossary
 the pit is dark: unlit(pit)
@@ -17,6 +18,10 @@ no matches are left: matches(you) == 0
 you have a match left: matches(you) >= 1
 your back is to the draught: sheltered(you)
 you have the straw rope: ropeFound(you)
+you know Morrow's threat: knows(you, threat)
+you know the pit is the toll-pit: knows(you, tollpit)
+you know of Morrow's band: knows(you, band)
+you have yet to see the cellar: not been(you, cellar)
 you can reach the grate: ropeFound(you) or travelsWith(wenna, you)
 the grate is forced: grateForced(you)
 Wenna is in the pit: at(wenna, pit)
@@ -214,6 +219,24 @@ SCENE THE PIT, LIT at pit when the pit is lit
 * Wrench out the rusted bar of the grate [when you can reach the grate and the grate still holds; brawn against the grate 15, or 10 when Wenna is with you; 10 minutes; cost: A pull that fails rings over the yard, and the time runs on toward noon.]
     success: *The bar comes out of the stone with a scream of rust. The grate swings up on one hinge.* (the grate is forced) -> back
     failure: *The bar groans and holds, looser than it was. Overhead, boots stop, and walk on.* (the grate easier by 2) -> again
+---
+// The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
+// before she trusts you; each once. Each answer runs on from the talk her drawer opens (CONT'D): untagged.
+SCENE wenna-talk with wenna
+> [id wenna_who] [once] [when you can see] Ask Wenna who she is
+WENNA (CONT'D). Wenna Hale. The miller's daughter. I spat in Morrow's face, so he threw me down here to cool off.
+> [id wenna_silver] [once] [when you know Morrow's threat] Ask Wenna about the toll-silver
+WENNA (CONT'D). The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.
+WENNA. So at noon he hangs, the stubborn fool.
+(you know where the silver lies)
+> [id wenna_out] [once] [when you have yet to see the cellar] Ask Wenna how to get out
+WENNA (CONT'D). It's the toll-pit. The last lord put toll-dodgers down here. One bar of the grate is rusted through.
+*She looks at your shoulders.*
+WENNA. Two of us might reach it. Or one with a rope.
+(you know the pit is the toll-pit)
+> [id wenna_morrow] [once] [when you know Morrow's threat] Ask Wenna about Morrow
+WENNA (CONT'D). A sell-sword. His six rode till dawn from the upper ford for our silver. Now they're asleep in our barn, and Morrow's alone in the yard. The bell-rope runs down the cellar wall. One pull and they're all up with their swords.
+(you know of Morrow's band)
 ---
 SCENE THE CELLAR at cellar
 *Black water runs under the floor. Grey daylight falls through the wheel-slot. A bell-rope runs up through the vault.*
