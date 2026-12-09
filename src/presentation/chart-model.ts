@@ -84,7 +84,7 @@ export class ChartModel {
     const passages = new Set([...this.directions(),
       ...this.country.told.flatMap(place => Spatial
         .ancestry(this.entities, place).filter(e => e.id === place || e.space?.kind === 'wilderness')
-        .flatMap(e => this.into(e.id)))]);
+        .flatMap(e => this.into(e.id))), ...this.below(visited)]);
     return w.related('connects').filter(c => passages.has(c.args[0]!)
       && (visited.has(c.args[1]!) || this.entities.get(c.args[1]!)?.space?.shelter !== 'underground'))
       .flatMap(c => model.ways(c.args[1]!).filter(x => x.passage === c.args[0] && x.to === c.args[2]));
@@ -125,6 +125,13 @@ export class ChartModel {
       .filter(x => passages.has(x.passage) && tracts.has(x.to)));
   }
   // The ways into a place from outside it.
+  // The way down into a place under the ground an aim names, not walked to, from the place above it its way down
+  // starts from (OR-1991: an aim toward a stair under fallen stones had gilded nothing from the town, the slot between
+  // the stones being no way the company knew): the company can go to that place by the ways it knows, and down.
+  private below(visited: Set<string>): string[] {
+    return [...this.country.aimed()].filter(p => !visited.has(p)
+      && this.entities.get(p)?.space?.shelter === 'underground').flatMap(p => [...this.into(p)]);
+  }
   private into(place: string): readonly string[] {
     return WaysInto.of(this.world.related('connects'), EntityIndex.of(this.world.module.entities).byId, place);
   }
