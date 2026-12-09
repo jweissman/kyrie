@@ -142,6 +142,7 @@ import kept from '../../ratchets.json';
 // +1: a sign of life told once, on the belongings (defects-1222, OR-7265).
 // +1: a device's warning in a device's words, on the inhabitants (defects-1222, OR-1863).
 // +1: a way by water told in water's words, on the kernel (defects-1223, OR-7225).
+// +1: the pedlar in the ditch greeting as one hurt, on the inhabitants (defects-1224, OR-7267).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
