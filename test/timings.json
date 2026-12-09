@@ -2267,6 +2267,7 @@
     "test/small/aim-row-resolve.test.ts": 1770,
     "test/small/pedlar-hurt.test.ts": 1300,
     "test/small/aim-by-known-ways.test.ts": 900,
+    "test/small/aim-below-gilded.test.ts": 900,
     "test/small/typography-dash.test.ts": 20,
     "test/small/ferry-told.test.ts": 1250,
     "test/small/runner-talk-own-aspects.test.ts": 900,
