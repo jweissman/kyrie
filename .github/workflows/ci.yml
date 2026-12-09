@@ -26,6 +26,47 @@ concurrency: { group: "ci-${{ github.ref }}-${{ github.event_name }}", cancel-in
 defaults:
   run: { working-directory: kyrie }
 jobs:
+  # The parse store (ParseStore) warmed whole and saved, the one job that saves it (OR-8230): every other job only
+  # restores it. Each had saved what it had parsed, the first to finish winning the key (the lint job, with next to
+  # nothing parsed; "Unable to reserve cache" for the rest), and every later run hit that key exactly and never saved
+  # again, its shards parsing cold behind a cache hit (the inert-acts corpus at 70 to 91 s, 9 December). Read where
+  # the store this run's key names is not yet kept: every campaign and each default start (scripts/parse-warm.ts).
+  parse:
+    name: the parse store
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - id: restored
+        uses: actions/cache/restore@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-
+      - if: steps.restored.outputs.cache-hit != 'true'
+        uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - if: steps.restored.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.restored.outputs.cache-hit != 'true'
+        id: orsino
+        run: echo "revision=$(jq -r .source.revision data/sources/orsino/registry.json)" >> "$GITHUB_OUTPUT"
+      - if: steps.restored.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with: { repository: jweissman/orsino, ref: "${{ steps.orsino.outputs.revision }}", path: orsino }
+      - if: steps.restored.outputs.cache-hit != 'true'
+        run: bun scripts/parse-warm.ts
+      - if: steps.restored.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
   check:
     name: lint and types
     runs-on: ubuntu-latest
@@ -45,12 +86,13 @@ jobs:
       - run: bun install --frozen-lockfile
       # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
       # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
-      - uses: actions/cache@v4
+      # by the language's own sources and the data; an older store of the same language is restored. Restored only:
+      # the parse job alone saves it, warmed whole (OR-8230).
+      - uses: actions/cache/restore@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-
       - run: bun run lint
       - run: bun run typecheck
   # The player's contracts, first and on their own, so that a broken one says so in minutes rather than at the end
@@ -74,12 +116,13 @@ jobs:
       - run: bun install --frozen-lockfile
       # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
       # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
-      - uses: actions/cache@v4
+      # by the language's own sources and the data; an older store of the same language is restored. Restored only:
+      # the parse job alone saves it, warmed whole (OR-8230).
+      - uses: actions/cache/restore@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-
       - run: bun run test:intent
       - run: bun run test:honest
       # The rules on small worlds (test/small, Mission 21's fast loop): seconds, and the first to say a rule broke.
@@ -128,12 +171,13 @@ jobs:
       - run: bun install --frozen-lockfile
       # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
       # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
-      - uses: actions/cache@v4
+      # by the language's own sources and the data; an older store of the same language is restored. Restored only:
+      # the parse job alone saves it, warmed whole (OR-8230).
+      - uses: actions/cache/restore@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-
       - run: bunx playwright-core install --with-deps chromium
       - run: bun test test/frame-browser.test.ts -t "820 by 1180" --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
@@ -179,12 +223,13 @@ jobs:
       - run: bun install --frozen-lockfile
       # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
       # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
-      - uses: actions/cache@v4
+      # by the language's own sources and the data; an older store of the same language is restored. Restored only:
+      # the parse job alone saves it, warmed whole (OR-8230).
+      - uses: actions/cache/restore@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/information/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**', 'kyrie/src/campaign/module-bundle.ts', 'kyrie/src/campaign/module-shadow.ts', 'kyrie/src/campaign/compiled-modules.ts', 'kyrie/src/campaign/parse-store.ts') }}-
       - name: Run tests
         run: |
           # Quarantined specs (test/quarantine.json) are in neither lane; quarantine.yml runs them, optionally.
