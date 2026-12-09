@@ -44,8 +44,9 @@ export class Journeys {
         used, values }, [['journey-depart', {}]]);
     }
     const kinds: [string, Record<string, string>][] = [
+      // By water or by land: a ferry is no road, pale with dust (OR-7225).
       ...this.going(campaign, event, from, start) ? [] : [['journey-depart', { time: FictionalTime.part(start),
-        sky: this.sky(campaign, from, start),
+        sky: this.sky(campaign, from, start), by: this.kind(campaign, way) === 'ferry' ? 'water' : 'land',
         ...FictionalTime.early(start) ? { light: 'early' } : {} }] as
         [string, Record<string, string>]],
       ...(march || chart) && !again ? [['journey-land', march?.land ?? this.ground(campaign, chart!, { way, from, to })] as
