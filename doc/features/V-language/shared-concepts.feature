@@ -111,3 +111,21 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       10 December (asks/2026-12-10-casters.md; asks/2026-12-10-kyr-formal-analysis.md)
     Status: open (10 Dec)
     When: M22-beta, Instruments
+
+  @OR-8351 @P2 @requirement
+  Scenario: The combination algebras loaded: one line form, one Deem table, one lint
+    Wanted: The owner's A + B = C rules (Cartesia's sixteen domains and the general list, 46,750 lines) kept as text under data/generation/algebra/, one file a domain, compiled to a Deem table answering combine, parents, depth, neighbours and roots by stable ids; a lint that every result is reachable from the roots and no concept is named two ways. The occupations algebra (356 rules, 288 concepts) first. Acceptance: the table built for occupations; a fragment spec of combine, parents and depth; the lint in check:fast | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Instruments
+
+  @OR-8353 @P3 @requirement
+  Scenario: The alchemy workbench: bin/kyrie algebra combine, tree, near, census and bench
+    Wanted: A tool over the algebras: two concepts combined with the result, its depth and how it was made (a rule, by kind, or a candidate); a concept's lineages to the roots and its neighbours; a census by domain; an interactive bench where a candidate is kept or rejected, the kept written to the algebra's file as a rule. Acceptance: a candidate kept at the bench is a rule the next combine answers | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Instruments
+
+  @OR-8354 @P3 @direction
+  Scenario: Open-ended combination: by rule, by kind, or a candidate
+    Wanted: Where no rule combines two concepts, their kinds' small algebra answers, else a candidate composed by Deem's templates (a name, a kind, its parents) shown as a proposal and never put in play unreviewed. Acceptance: every pair of the occupation roots answered, each saying how | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, Instruments
