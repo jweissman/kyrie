@@ -1,3 +1,4 @@
+import { CardFace } from './card-face';
 import type { Choice, Section } from '../../src/presentation/choice-list';
 import type { ItemRow, Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
@@ -52,7 +53,8 @@ export class PackGrid {
   static Tile({ app, draw, choice: c, item, chosen }: { app: ReaderApp; draw: Draw; choice: Choice; item?: ItemRow;
     chosen: boolean }) {
     const body = <><span className={`pack-plate${item?.plate ? '' : ' blank'}`} aria-hidden="true">
-      {item?.plate && <img src={item.plate.src} alt="" decoding="async" />}</span>
+      {item?.plate?.card ? <CardFace.View picture={item.plate.card} />
+        : item?.plate && <img src={item.plate.src} alt="" decoding="async" />}</span>
       <span className="n">{Typography.curl(Words.upper(c.label))}</span>
       </>;
     const classes = `pack-tile${chosen ? ' chosen' : ''}`;
@@ -64,13 +66,14 @@ export class PackGrid {
   // it, and going there from a game and back found no game to carry on). Found there by its id (see
   // EncyclopediaHtml.script); a kind with no entry of its own opens the search for its name.
   static entry(kind: string): string { return `encyclopedia/index.html?id=item-${kind.replace(/_/g, '-')}`; }
-  // The thing chosen: its plate large, its name, what it is, and what can be done with it.
+  // The thing chosen: its plate large (a card drawn as a card, opened whole at a press: CardFace), its name, what it is, and what can be done with it.
   // Its entry only once the encyclopedia is earned (read: a library stood in, OR-1243).
   static Chosen({ draw, choice: c, item, read }: { draw: Draw; choice: Choice; item?: ItemRow; read?: boolean }) {
     const acts = draw.open.has(c.id) ? c.children ?? [] : [];
     return (
       <section className="pack-chosen" aria-live="polite" data-held={c.id}>
-        {item?.plate && <img className="pack-large" src={item.plate.src} alt="" decoding="async" />}
+        {item?.plate?.card ? <CardFace.View picture={item.plate.card} className="pack-large" open={c.label} />
+          : item?.plate && <img className="pack-large" src={item.plate.src} alt="" decoding="async" />}
         <h4>{Typography.curl(Words.upper(c.label))}</h4>
         {c.note && <p className="pack-note">{Typography.curl(c.note)}</p>}
         {c.about && <p className="pack-about">{Typography.curl(c.about)}</p>}

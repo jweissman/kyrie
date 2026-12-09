@@ -8,8 +8,9 @@ import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';
 import { Stage } from './stage';
 import { Told } from './told';
+import { CardFace } from '../card-face';
 
-// One thing, looked at. The thing itself first and large: what it is, what can be seen of it, and what came of the
+// One thing, looked at. The thing itself first and large (a card drawn as a card, opened whole at a press: CardFace): what it is, what can be seen of it, and what came of the
 // last thing done to it; beside it, what can be done with it, by kind of doing (look closer, handle it, work it, take
 // from it, and going through it anyway, last and in red). Turning away goes back to the place.
 export class ThingStage {
@@ -24,8 +25,9 @@ export class ThingStage {
     return (
       <div className="thing" id="page">
         <div className="face">
-          {thing.portrait && <span className="likeness" aria-hidden="true"><img src={thing.portrait.src} alt="" decoding="async"
-            style={{ objectPosition: `50% ${thing.portrait.focus}%` }} /></span>}
+          {thing.portrait?.card ? <CardFace.View picture={thing.portrait.card} className="likeness" open={thing.name} />
+            : thing.portrait && <span className="likeness" aria-hidden="true"><img src={thing.portrait.src} alt=""
+              decoding="async" style={{ objectPosition: `50% ${thing.portrait.focus}%` }} /></span>}
           <p className="kicker">Looking at</p>
           <h1 className="n">{Typography.curl(Words.upper(thing.name))}</h1>
           <Stage.When frame={frame} extra={frame.screen.place.name} />

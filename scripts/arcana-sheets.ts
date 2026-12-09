@@ -3,7 +3,9 @@
 // looked at, at 1280 and 390): creation's card step, the character's page with a card set in the book, and Fog at the
 // first town's table, a hand dealt, each painted and in the Spectrum. One PNG a page a size a dress, and a captioned
 // sheet of each size (SheetCompose).
-//   bun scripts/arcana-sheets.ts [--out dir] [--site built-site]
+// The cards drawn as cards (OR-8188): the card step's three turned over, a card carried chosen in the pack, and opened
+// whole, a black card and a major arcanum each.
+//   bun scripts/arcana-sheets.ts [--out dir] [--site built-site] [--dress painted|spectrum] [--cards: the cards alone]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -14,7 +16,7 @@ import { MonoBrowser } from '../test/support/mono-browser';
 import type { SheetShot } from './contact-sheet-camera';
 import { SheetCompose } from './contact-sheet-compose';
 
-interface Walked { site: string; size: string; dress: string; out: string; shots: SheetShot[] }
+interface Walked { site: string; size: string; dress: string; out: string; shots: SheetShot[]; cards?: boolean }
 interface Row { label: string; command?: string; id: string; children?: Row[] }
 class ArcanaSheets {
   static readonly sizes = ['1280x800', '390x844'];
@@ -26,9 +28,12 @@ class ArcanaSheets {
     if (!given) { await SiteBuild.site(site, {}); }
     const browser = await MonoBrowser.launch(['--allow-file-access-from-files']), shots: SheetShot[] = [];
     try {
+      const dresses = ArcanaSheets.flag(args, '--dress')?.split(',') ?? ArcanaSheets.dresses;
       for (const size of ArcanaSheets.sizes) {
-        for (const dress of ArcanaSheets.dresses) {
-          await ArcanaSheets.walk(browser, { site, size, dress, out, shots });
+        for (const dress of dresses) {
+          const cards = args.includes('--cards');
+          await ArcanaSheets.walk(browser, { site, size, dress, out, shots, cards });
+          if (dress === 'painted') { await ArcanaSheets.major(browser, { site, size, dress, out, shots }); }
         }
       }
       await SheetCompose.write(browser, out, { sizes: ArcanaSheets.sizes, shots, misses: [],
@@ -61,8 +66,16 @@ class ArcanaSheets {
     await page.waitForTimeout(700);
     await page.evaluate('window.kyrieMono.step("card")');
     await ArcanaSheets.shoot(page, at, 'card-step', 'A card to begin with');
+    if (at.dress === 'painted') {
+      await ArcanaSheets.turned(page);
+      await ArcanaSheets.shoot(page, at, 'card-faces', 'The three turned over, each drawn as a card');
+    }
     await ArcanaSheets.play(page);
-    await ArcanaSheets.click(page, /^Your character/);
+    if (at.dress === 'painted') {
+      await ArcanaSheets.character(page);
+      await ArcanaSheets.carried(page, at, /Masked Heart/i, 'masked-heart');
+      if (at.cards) { await page.close(); return; }
+    } else { await ArcanaSheets.click(page, /^Your character/); }
     await ArcanaSheets.act(page, /Set the Masked Heart in bonds/);
     await ArcanaSheets.shoot(page, at, 'book', 'The character, a card set in the book');
     await page.evaluate(() => {
@@ -95,6 +108,49 @@ class ArcanaSheets {
     await ArcanaSheets.shoot(page, at, 'walked-out', 'Walked out on the hand: the landing, as the way out said');
     await page.close();
   }
+  // Every card of the draw turned over by a press on it, as a player turns them (CardDraw: face down until pressed).
+  static async turned(page: Page) {
+    for (let i = 0; i < 3; i++) {
+      const down = page.locator('.draw-card[data-down]').first();
+      if (!await down.count()) { break; }
+      await down.click();
+      await page.waitForTimeout(900);
+    }
+  }
+  // A card carried, chosen in the pack (a card's face, large) and then opened whole by a press on it, and put away.
+  static async carried(page: Page, at: Walked, name: RegExp, id: string) {
+    const tile = page.locator('.pack-tile').filter({ hasText: name }).first();
+    if (!await tile.count()) { console.log(`no tile ${name}`); return; }
+    await tile.scrollIntoViewIfNeeded();
+    await tile.click();
+    await page.locator('.pack-chosen .card-face').first().scrollIntoViewIfNeeded();
+    await ArcanaSheets.shoot(page, at, `${id}-chosen`, `The character's pack, ${id} chosen: drawn as a card`);
+    await page.locator('.pack-chosen button.card-face').first().click();
+    await ArcanaSheets.shoot(page, at, `${id}-whole`, `${id} opened whole, over the page`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(800);
+  }
+  // The character's page, by its key (the book's mark: data-key c), or its mark on the rail.
+  static async character(page: Page) {
+    await page.waitForTimeout(1200);
+    const mark = page.locator('[data-action="mode"][data-key="c"], [data-action="keep"]').first();
+    if (await mark.count()) { await mark.click(); } else { await page.keyboard.press('c'); }
+    await page.waitForSelector('.character', { timeout: 30000 }).catch(() => console.log('no character page'));
+    await page.waitForTimeout(1200);
+  }
+  // A life set out with a major arcanum carried (the Star), its card chosen and opened whole.
+  static async major(browser: Browser, at: Walked) {
+    const [width, height] = at.size.split('x').map(Number) as [number, number], phone = width < 600;
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: phone ? 3 : 1,
+      hasTouch: phone });
+    await page.goto(`file://${join(at.site, 'mono.html')}?render=${at.dress}&opening&world=s0`);
+    await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
+    await ArcanaSheets.making(page, at.dress);
+    await ArcanaSheets.play(page, 'arcanum_star', 'mage');
+    await ArcanaSheets.character(page);
+    await ArcanaSheets.carried(page, at, /Star/i, 'the-star');
+    await page.close();
+  }
   // Into making a life: the title's New Game, as a player begins one.
   static async making(page: Page, dress: string) {
     if (dress === 'spectrum') {
@@ -110,9 +166,9 @@ class ArcanaSheets {
     await page.waitForFunction(() => /how do you present/i.test(document.body.innerText), null, { timeout: 180000 });
   }
   // Set out with a warrior carrying the Masked Heart, as creation's card step makes one.
-  static async play(page: Page) {
+  static async play(page: Page, charm = 'masked_heart', classId = 'warrior') {
     await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed: 's0',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she', charm: 'masked_heart' }],
+      party: [{ name: 'Wenna', raceId: 'human', classId, pronouns: 'she', charm }],
       opening: 'none' })})`);
     await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
   }

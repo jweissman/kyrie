@@ -1,6 +1,7 @@
 import type { Catalog, CardFace, Figure, Member } from './protocol';
 import type { CreationCard, CreationEntry, CreationStep, CreationStepId } from './creation-flow';
 import { Words } from '../presentation/words';
+import { CardPictures, type CardPicture } from '../ports/card-picture';
 
 type Card = NonNullable<Catalog['cards']>[number];
 // The cards dealt a life, and the difficult choice that drew a darker one among them.
@@ -8,9 +9,10 @@ export interface Dealt { cards: Card[]; why?: string }
 // A card as the draw lays it (CreationCard.face): face down, nothing of it shown but its place in the spread; turned
 // over, its numeral (a Major Arcanum's), its painting and the card's crop of it (or a black card's figure, a cell of
 // the owner's sheet), and its two plain lines, each labelled by the engine: Gift, and Bound (a Major Arcanum's
-// drawback) or Price (a black card's).
+// drawback) or Price (a black card's). picture: the face as every page draws a card (CardPictures, OR-8188).
 export interface DrawnFace {
   down: boolean; numeral?: string; painting?: string; crop?: CardFace['crop']; figure?: Figure; placeholder?: true;
+  picture?: CardPicture;
   lines: [string, string][];
 }
 // Who is offered a card at the making, and how it is drawn (the owner, 1 December: "Tarot cards are not for every
@@ -84,7 +86,9 @@ export class CardDraw {
     return { id: x.id, name: Words.upper(x.name), say: lines.map(([k, v]) => `${k}: ${CardDraw.low(v)}`).join(' '),
       ...major ? { aside: major.numeral } : {},
       face: { down: false, lines, ...major ? { numeral: major.numeral, painting: major.painting, crop: major.crop,
-        ...major.placeholder ? { placeholder: true as const } : {} } : x.figure ? { figure: x.figure } : {} },
+        picture: CardPictures.painted(major.painting, major.crop),
+        ...major.placeholder ? { placeholder: true as const } : {} }
+        : x.figure ? { figure: x.figure, picture: CardPictures.figure(x.figure) } : {} },
       entry: CardDraw.entry(x) };
   }
   // Its two plain lines: a Major Arcanum's gift and what binds its holder; a black card's gift and its price.

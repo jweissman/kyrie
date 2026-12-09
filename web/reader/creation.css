@@ -501,10 +501,9 @@
     repeating-linear-gradient(-45deg, rgba(236, 230, 217, .13) 0 1px, transparent 1px 12px), rgb(12, 13, 16); }
 .draw-card .draw-back i { width: 28%; aspect-ratio: 1; border: 1px solid rgba(236, 230, 217, .45); transform: rotate(45deg);
   background: rgb(12, 13, 16); }
-.draw-card .draw-picture { background-color: rgb(12, 13, 16); background-repeat: no-repeat; }
-.draw-card .draw-picture.black { position: relative; overflow: hidden; }
-.draw-card .draw-figure { position: absolute; left: 50%; top: 4%; height: 92%; width: auto; transform: translateX(-50%);
-  color: var(--ivory); }
+/* The face a card (CardFace, foundations.css): of a card's proportions wherever the room for it is squarer, narrower
+   and centred within it, the back the same, so that a card turned over keeps its size. */
+.draw-card .card-face.draw-picture { aspect-ratio: 16 / 25; border-radius: 0; }
 .draw-card .draw-title { display: grid; justify-items: center; gap: 2px; }
 .draw-card .draw-numeral { font: 400 15px/1.1 var(--told); letter-spacing: .12em; color: var(--ivory); }
 .draw-card .draw-name { font: 500 14px/1.25 var(--do); letter-spacing: var(--track-label); text-transform: uppercase;
@@ -520,7 +519,7 @@
 .draw-card[data-press="hold"][data-holding]::after { transform: scaleY(1); transition: transform var(--hold, 650ms) linear; }
 .draw-card[data-press="hold"][data-committed]::after { transform: scaleY(1); transition: none; }
 @media (max-height: 860px) and (min-width: 900px) {
-  .draw-card .draw-back, .draw-card .draw-picture { aspect-ratio: 4 / 5; }
+  .draw-card .draw-back, .draw-card .draw-picture { width: 80%; align-self: center; }
 }
 @media (orientation: portrait), (max-width: 899px) {
   .composed .draw-spread { position: relative; inset: auto; width: auto; margin: 0 0 16px; padding: 0 var(--safe-r) 4px var(--safe-l);
@@ -528,7 +527,7 @@
     scrollbar-width: none; }
   .draw-spread > li { flex: 0 0 min(64vw, 260px); scroll-snap-align: center; }
   .draw-card { gap: 6px; padding: 8px 8px 10px; }
-  .draw-card .draw-back, .draw-card .draw-picture { aspect-ratio: 3 / 2; }
+  .draw-card .draw-back, .draw-card .draw-picture { width: 43%; align-self: center; }
   .draw-card .draw-lines { gap: 4px; }
   .draw-card .draw-name { font-size: 13px; }
   .draw-card .draw-lines dd { font-size: 14.5px; }

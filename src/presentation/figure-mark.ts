@@ -1,4 +1,5 @@
 import type { Figure } from '../creation/protocol';
+import { CardPictures } from '../ports/card-picture';
 
 export type FigureSize = 'tiny' | 'icon' | 'whole';
 // A figure as the design system draws it (doc/design/foundations.md, the figure; the owner, 29 November: "if we use
@@ -14,7 +15,7 @@ export class FigureMark {
   static readonly px: Readonly<Record<FigureSize, number>> = { tiny: 16, icon: 32, whole: 64 };
   // Where a page finds a sheet: beside the paintings (callings.png is assets/classes.png, byte for byte); root: the
   // way from the page to the site's root (the encyclopedia's pages are a folder down).
-  static src(sheet: string, root = ''): string { return `${root}paintings/figures/${sheet}.png`; }
+  static src(sheet: string, root = ''): string { return `${root}${CardPictures.sheet(sheet)}`; }
   // The mask's id on the page: one per figure, so that the same figure drawn twice reads one mask; a figure drawn apart
   // (the stab's, which the page puts away) by a name of its own.
   static id(f: Figure, apart = 'figure'): string { return `${apart}-${f.sheet}-${f.at}`; }
