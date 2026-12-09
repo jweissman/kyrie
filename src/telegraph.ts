@@ -43,9 +43,18 @@ export class Telegraph {
   }
   // How it winds a blow up, as its body does: the ability's own (a bear rears up on its hind legs) for a beast, its
   // kind of creature's otherwise (a titan raises both fists high).
-  static gesture(foe: Pick<Fighter, 'raceId'>, ability: Pick<ArenaAbility, 'windup'>): string {
+  static gesture(foe: Pick<Fighter, 'raceId'> & Partial<Pick<Fighter, 'equipment'>>,
+    ability: Pick<ArenaAbility, 'windup'> & { id?: string }): string {
     const type = Telegraph.book.type(foe.raceId);
-    return (type && type !== 'beast' ? Telegraph.book.gestures[type] : undefined) ?? ability.windup ?? 'gathers itself';
+    return (type && type !== 'beast' ? Telegraph.book.gestures[type] : undefined)
+      ?? (Telegraph.fits(foe, ability) ? ability.windup : undefined) ?? 'gathers itself';
+  }
+  // Whether the body that does it is one an ability's own words are written for (OR-1863: three beetles had "risen
+  // over Odile, to maul" and "reared up on their hind legs"): a natural weapon the setting names for it, or any where
+  // it names none; one that holds a weapon, or has no natural one, is not asked.
+  private static fits(foe: Partial<Pick<Fighter, 'equipment'>>, ability: { id?: string }): boolean {
+    const bodies = ability.id ? Telegraph.book.bodies?.[ability.id] : undefined, weapon = foe.equipment?.weapon;
+    return !bodies || !weapon?.natural || bodies.includes(weapon.id);
   }
   private static find(catalog: ItemCatalog, foe: Who, ability: ArenaAbility, self: boolean):
     { line: string; source: Source } | undefined {
@@ -56,7 +65,10 @@ export class Telegraph {
     const type = species ? Telegraph.book.types[species]?.[key] : undefined;
     if (kind) { return { line: kind, source: 'kind' }; }
     if (type) { return { line: type, source: 'type' }; }
-    const own = Telegraph.book.abilities[ability.id];
+    const own = Telegraph.fits(foe, ability) ? Telegraph.book.abilities[ability.id] : undefined;
+    if (!own && !blow && foe.equipment?.weapon?.natural && Telegraph.book.abilities[ability.id]) {
+      return Telegraph.blow(catalog, foe.equipment.weapon);
+    }
     if (own) { return { line: typeof own === 'string' ? own : species ? own.creature : own.person, source: 'ability' }; }
     if (blow) { return Telegraph.blow(catalog, weapon); }
     return Telegraph.spell(ability, self);

@@ -395,8 +395,9 @@ export class Narrator {
   // A beast does not bargain: it watches, and comes on when the time is up (round 10, S: "will give you N minutes, no
   // more" of every monster). Whoever can speak gives the company its minutes.
   static waits(w: { by: string; left: number; id?: string }, screen?: Pick<Screen, 'people'>): string {
-    const time = w.left <= 5 ? 'a few minutes' : `${w.left} minutes`;
-    const who = screen?.people.find(p => p.id === w.id);
+    const time = w.left <= 5 ? 'a few minutes' : `${w.left} minutes`, who = screen?.people.find(p => p.id === w.id);
+    // A device does not watch, it goes off (OR-1863: a blasting charge "is watching you … it will be on you").
+    if (who?.device) { return `In ${time} ${w.by.replace(/^(a|an|A|An) /, 'the ')} will go off.`; }
     if (who?.kind === 'creature' || who?.kind === 'animal') {
       return who.many ? `${this.upper(w.by)} are watching you. In ${time} they will be on you.`
         : `${this.upper(w.by)} is watching you. In ${time} it will be on you.`;

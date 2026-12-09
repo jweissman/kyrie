@@ -138,6 +138,7 @@ import kept from '../../ratchets.json';
 // +1: one of the four asking only the question its label says, on the probing and the inhabitants (defects-1222,
 // OR-8201).
 // +1: a sign of life told once, on the belongings (defects-1222, OR-7265).
+// +1: a device's warning in a device's words, on the inhabitants (defects-1222, OR-1863).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

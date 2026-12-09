@@ -18,7 +18,7 @@ export interface SettingTelegraphs {
   natural: Record<string, string>; held: Record<string, string>; together: Record<string, string>;
   abilities: Record<string, string | { creature: string; person: string }>;
   types: Record<string, Record<string, string>>; kinds: Record<string, Record<string, string>>;
-  gestures: Record<string, string>; gathered: Record<string, string>;
+  gestures: Record<string, string>; gathered: Record<string, string>; bodies?: Record<string, string[]>;
   spells: { harm: Record<string, string>; school: Record<string, string>; tradition: Record<string, string> };
   type(raceId: string): string | undefined;
 }

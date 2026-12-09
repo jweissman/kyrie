@@ -82,3 +82,31 @@ describe('telegraphs', () => {
     expect(intents(['bear'])).toMatch(/The first (rises over Wenna, to maul|towers over Wenna)/);
   });
 });
+
+// A blow in words the kind has (OR-1863): three beetles on s0's back-stone had "risen over Odile, to maul" and "reared
+// up on their hind legs", the maul's own line and windup, written for a bear's body. A body the maul is not written for
+// says it by its own natural weapon, and gathers itself; the she-bear still rears up.
+describe('a maul', () => {
+  const maul = repertoire.get('maul')!;
+  const as = (kind: string) => {
+    const foe = new Content(`${kind}-m`).creature(kind, `${kind}-m`, 'goblins', 3);
+    const named = (f: { id: string; name: string }) => f.id === foe.id ? `the ${kind}` : called(f);
+    return { line: Telegraph.of(ItemCatalog.canon, foe, maul, { target: hero(), called: named }).line,
+      gesture: Telegraph.gesture(foe, maul) };
+  };
+  it('by a beetle is its mandibles, never a bear\'s rearing', () => {
+    expect(as('beetle')).toEqual({ line: 'The beetle scuttles at Wenna, mandibles clacking.', gesture: 'gathers itself' });
+  });
+  it('by any kind of the bestiary is in words its body has', () => {
+    const bodies = ['claws', 'slam', 'great_slam', 'fist', 'bite', 'hooves', 'tusks'], wrong: string[] = [];
+    for (const foe of foes().filter(f => f.equipment?.weapon?.natural && !bodies.includes(f.equipment.weapon.id))) {
+      const line = Telegraph.of(ItemCatalog.canon, foe, maul, { target: hero(), called }).line;
+      const gesture = Telegraph.gesture(foe, maul);
+      if (/rises over|to maul/.test(line) || /hind legs/.test(gesture)) { wrong.push(`${foe.raceId}: ${line} ${gesture}`); }
+    }
+    expect(wrong).toEqual([]);
+  });
+  it('by a bear rises over its prey, rearing on its hind legs', () => {
+    expect(as('bear')).toEqual({ line: 'The bear rises over Wenna, to maul.', gesture: 'rears up on its hind legs' });
+  });
+});
