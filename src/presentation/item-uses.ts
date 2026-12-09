@@ -54,4 +54,17 @@ export class ItemUses {
   static mends(ability: { effects: { kind: string }[] } | undefined): boolean {
     return !!ability?.effects.some(e => e.kind === 'heal' || e.kind === 'remove');
   }
+  // What a thing offered is for, where it is offered (bought, gathered, taken) and has a use: a herb or a salve says
+  // what it mends there, as it does in the pack, in place of the act's own general words (OR-6188: willow bark sold
+  // and gathered said nothing of a fever). offers: the acts that offer a thing, by the parameter that names it.
+  static readonly offers: Readonly<Record<string, string>> = { buy_item: 'find', gather: 'find', take_item: 'find',
+    take_out: 'find' };
+  static offered(schema: string, b: Record<string, string>,
+    at: { catalog: ItemCatalog; world?: { one(name: string, first: string): string | undefined } }):
+    string | undefined {
+    const ware = this.offers[schema] ? b[this.offers[schema]] : undefined;
+    const kind = ware ? at.world?.one('itemKind', ware) : undefined;
+    const known = kind && at.catalog.find(kind);
+    return known && at.catalog.use(kind) ? known.description : undefined;
+  }
 }

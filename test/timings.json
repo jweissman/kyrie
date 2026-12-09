@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/small/herb-said.test.ts": 770,
     "test/small/put-in-held.test.ts": 900,
     "test/small/gather-unnamed.test.ts": 870,
     "test/small/hidden-seen.test.ts": 540,

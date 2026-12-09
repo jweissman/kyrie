@@ -9,7 +9,7 @@ import { ChoiceFight } from './choice-fight';
 import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
-import { Carriers } from '../presentation/carriers';
+import { Carriers } from '../presentation/carriers'; import { ItemUses } from '../presentation/item-uses';
 import { Leaders } from './leaders';
 import { ChoiceIds } from '../presentation/choice-ids';
 import { ChoiceWords } from '../presentation/choice-words';
@@ -278,7 +278,7 @@ export class ChoiceGrouping {
     if (by) { this.insert(this.slot(out.targets, by), this.spoken(action, choice.name), leaf); return; }
     const rule = this.rules[schema];
     if (!rule) { this.fallback(out, row, context, leaf); return; }
-    const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : undefined;
+    const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : ItemUses.offered(schema, b, context);
     Object.assign(leaf, told ? { about: told } : {});
     const data = { choice: choice.name, b, context };
     const path = rule.path.map(text => this.fill(text, data));
