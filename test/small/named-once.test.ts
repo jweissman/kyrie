@@ -3,6 +3,7 @@ import { Introduced } from '../../src/presentation/introduced';
 import type { Exchange } from '../../src/presentation/narrator';
 import type { Glance } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
+import { Tiny } from '../support/tiny';
 
 // A danger named by the glance as the company comes is not named again by what it does (cold play 5, CL-37's 19:
 // "The rats under the corn-store are here, each a brown rat … / The rats under the corn-store stand their ground").
@@ -34,5 +35,27 @@ describe('a band a generated place is written with', () => {
       .matchAll(/Person \{\w\}_\w+ "([a-z][^"]*)"/g)].map(m => m[1]!))
       .filter(n => !/^(the|a|an|some|two|three|four) /.test(n));
     expect(bare).toEqual([]);
+  });
+});
+
+// And played, not staged (CL-37's remainder): the company comes down into the rats' cellar, the glance names them as
+// they are come to, and what they do in the same telling is theirs as They, never their name again.
+const cellar = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place cellar "the cellar under the corn-store" is room at 1, 0.
+  Passage hatch "the hatch" is path between yard and cellar.
+  Company party "You" of 1 at yard.
+  Person rats "the rats under the corn-store" at cellar { Role "rats". Species rat. Numbers 3. Level 1.
+    Temperament territorial. Lair cellar. Warns "The rats under the corn-store stand their ground and watch you.". }
+  Goal false.`;
+describe('a danger come to in play', () => {
+  it('is named by the glance once, and is They in what it does as it is come to', async () => {
+    const t = await Tiny.start(cellar, { horizon: ['inhabitants'] });
+    await t.perform(t.glance.acts.find(a => a.command?.startsWith('go('))!.command!);
+    expect(t.glance.life).toMatchObject({ subject: 't__rats', danger: true });
+    expect(t.glance.life?.text).toMatch(/^The rats under the corn-store are here/);
+    const lines = (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    expect(lines).toContain('They stand their ground and watch you.');
+    expect(lines.filter(l => /rats under the corn-store/.test(l))).toEqual([]);
   });
 });
