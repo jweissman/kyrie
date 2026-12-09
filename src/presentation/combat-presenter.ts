@@ -109,6 +109,21 @@ export class CombatPresenter {
       ? `${target} is beaten, and yields.` : detail === 'rises again' ? `${target} rises again.`
         : `${target} returns with ${hp} HP.`;
   }
+  // A line as the act's telling says it, made from its event as format makes the chronicle's (OR-5203): a blow with
+  // what one of the company has left, its dice the chronicle's alone ("Wenna takes 7 slashing damage (8 HP left)."),
+  // a foe's with nothing counted; a save said as resisted ("Bran resists (wisdom)."). Undefined where the telling says
+  // the line as made.
+  static retold(event: CombatEvent, state: BattleState): string | undefined {
+    const known = [...state.combatants, ...state.departed ?? []];
+    const target = 'target' in event ? known.find(f => f.id === event.target)?.name ?? event.target : '';
+    if (event.type === 'damage') {
+      const type = event.damageType === 'true' ? '' : event.damageType ?? '';
+      return `${target} takes ${event.amount} ${type} damage${this.foe(event, state) ? '' : ` (${event.hp} HP left)`}.`;
+    }
+    if (event.type !== 'save' || event.immune || (event.kind === 'death' && this.foe(event, state))) { return undefined; }
+    const kind = event.kind ?? event.stat ?? '';
+    return /^\w+$/.test(kind) ? `${target} ${event.success ? 'resists' : 'fails to resist'} (${kind}).` : undefined;
+  }
   // dice: whether a blow's rolls are said ("rolled 5, needed 14"): the chronicle's, not a scene's (see blows in
   // ActionFeedbackView: a flight had been told with them).
   static format(event: CombatEvent, state: BattleState, dice = true): string {

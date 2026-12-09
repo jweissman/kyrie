@@ -75,3 +75,27 @@ describe('a thing got told once (OR-5203)', () => {
   });
 });
 
+// A blow's dice and hit points, and a save told as resisted (OR-5203's last family): the telling's words made from the
+// event (CombatPresenter.retold, LineMoments' retold), never rewritten from the chronicle's by its words.
+describe('a blow and a save, told from their events (OR-5203)', () => {
+  const both = { combatants: [{ id: 'w', name: 'Wenna', team: 'fighters' }, { id: 'r', name: 'the rat', team: 'goblins' }],
+    turn: 1, actor: '', outcome: null } as unknown as BattleState;
+  const told = (e: object) => {
+    const event = { turn: 1, ...e } as unknown as CombatEvent, moment = LineMoments.moment(event, both);
+    return Narration.tidy([{ text: moment.retold?.made ?? 'unchanged', kind: 'fight', ...moment }]);
+  };
+  it('says what one of the company has left of a blow, a foe\'s with nothing counted, and a save resisted', () => {
+    expect(told({ type: 'damage', actor: 'r', target: 'w', amount: 3, rolled: 3, hp: 8, damageType: 'piercing' }))
+      .toEqual(['Wenna takes 3 piercing damage (8 HP left).']);
+    expect(told({ type: 'damage', actor: 'w', target: 'r', amount: 5, rolled: 5, hp: 2, damageType: 'slashing' }))
+      .toEqual(['The rat takes 5 slashing damage.']);
+    expect(told({ type: 'save', actor: 'r', target: 'w', success: true, kind: 'wisdom', rolled: 14, difficulty: 12 }))
+      .toEqual(['Wenna resists (wisdom).']);
+  });
+  it('keeps a line whose words were changed after it was made, rather than reading them', () => {
+    const event = { type: 'damage', turn: 1, actor: 'r', target: 'w', amount: 3, rolled: 3, hp: 8, damageType: 'piercing' };
+    const moment = LineMoments.moment(event as unknown as CombatEvent, both);
+    expect(Narration.tidy([{ text: 'You take 3 piercing damage (8 HP; roll 3).', kind: 'fight', ...moment }]))
+      .toEqual(['You take 3 piercing damage (8 HP; roll 3).']);
+  });
+});

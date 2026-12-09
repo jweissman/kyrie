@@ -90,10 +90,10 @@ export class Narration {
   }
   // A line as it is made again: in its sentence's case, its counts and dice as the telling says them (see told). Its
   // who set so too where only its case changed; where its words changed, it is no longer what it was.
+  // Its words as the telling says them, from its event (Typed's retold, CombatPresenter.retold), where they are still
+  // the words it was made with; never rewritten from its words (OR-5203).
   private static retold(l: Tidied): Owned {
-    const text = this.sentence(l.text.replace(/ \((\d+) HP; [^)]*\)/, ' ($1 HP left)').replace(/ \(roll [^)]*\)/, '')
-      .replace(/(passes|fails) the (\w+) save \([^)]*\)/, (_m, verb: string, stat: string) =>
-        `${verb === 'passes' ? 'resists' : 'fails to resist'} (${stat})`));
+    const text = this.sentence(l.retold && l.retold.made === l.text ? l.retold.to : l.text);
     if (text === l.text) { return { ...l, own: true }; }
     const { roll, ended, levelled, gained, ...rest } = l;
     if (text !== this.sentence(l.text)) { return { ...rest, text, own: true }; }
@@ -106,7 +106,7 @@ export class Narration {
   // What a line was to its fight's condensing (from, turning, hit, hurt) is the tidying's alone, not handed on.
   private static made(l: Owned): Tidied {
     const out = { ...l };
-    delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt;
+    delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
     return out;
   }
   private static none(this: void): boolean { return false; }
