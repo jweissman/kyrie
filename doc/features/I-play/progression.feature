@@ -46,3 +46,15 @@ Feature: Levels and growth
     Spec: test/small/perk-forms.test.ts
     In: a perk at every level
     Test: offers at least one perk at every level gained, for every calling, and takes it
+
+  @OR-8294 @P2 @requirement
+  Scenario: Every Orsino trait moved over whole: the eight that do not run, and a life able to take each
+    Wanted: Orsino's 100 traits: 92 run; the 8 that do not (automatic_fire, counter_arcane, illusory, inanimate, inventive, natural_bond, skald, wildfolk) need five effects Kyr lacks (hooked statuses, a summoned animal's bonus, a reflected spell, a consumable's multiplier, a body that cannot be raised), each made to run by a fragment; then a census that each of the 100 is offered to a life somewhere, a trait no life can take a row of its own. Acceptance: the coverage report's traits all executable, the census held at zero | the owner, 12 December (asks/2026-12-12-feats.md; doc/design/feats-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8295 @P2 @requirement
+  Scenario: New feats for every calling, Deny Death first
+    Wanted: Three feats a calling (doc/design/feats-2026-12-12.md), each a resource the calling has, spent at a moment of risk the rules already roll, a better edge on a natural 20: the monk's Deny Death (the owner's) on a ki pool and the death save first, then one feat a calling that needs nothing new (Second Wind, Arcane Ward, Light Fingers, Votive, Mocking Verse, Forager, Foreseen, Stubborn, Commanding Presence). Acceptance: a fragment for each feat, offered at a level and read by play | the owner, 12 December (asks/2026-12-12-feats.md; doc/design/feats-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
