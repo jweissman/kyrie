@@ -8,7 +8,7 @@ import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's statbox says every name
 // whole (OR-2544, the lookbook's character frame at 390×844: HEAL, LEVE, STRE, DEXT, INTE, WISD, CONS, CHAR, where a
-// desk said them whole). Each quality is one line, its name, its bar and its word (or its score: OR-7410). At a desk
+// desk said them whole). Each quality is one line, its name, its bar, its modifier and its word (OR-8189). At a desk
 // its name is whole and its bar eight cells; on a phone it is the engine's short name for it (STR, DEX:
 // CharacterSheets.shorts, as a stat block says them), the rest whole (HEALTH, LEVEL), and its bar four, so that the
 // longest name beside the bar and the longest word fits the box's line: the whole width of a phone's narrowest grid
@@ -17,12 +17,12 @@ import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
 // names whole but pushed Wisdom and below out of the box; short names with a bar of eight still cut HEALTH on the
 // narrowest grid.
 class Statbox {
-  // A member at their longest: every quality said by its longest word (the figures' "18 · +4" is shorter).
+  // A member at their longest: every quality said by its longest word, after its modifier ("+4").
   static member(): MemberRow {
     const qualities = (Object.keys(QualityWords.scales) as (keyof typeof QualityWords.scales)[]).map(id => ({ id,
       name: CharacterSheets.names[id], short: CharacterSheets.shorts[id], score: 18,
       word: [...QualityWords.scales[id]].sort((a, b) => b.length - a.length)[0]! }))
-      .map(q => ({ ...q, said: q.word }));
+      .map(q => ({ ...q, said: q.word, mod: 4 }));
     return { hp: 14, maxHp: 14, level: 1, sheet: { qualities } } as unknown as MemberRow;
   }
   // Characters a line of the box is sure to hold.

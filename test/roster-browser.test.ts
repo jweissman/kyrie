@@ -1,9 +1,10 @@
 /// <reference lib="dom" />
 // The company chosen by their faces (OR-308, the owner's playtests of 23-24 November: the roster took some 40% of the
-// backstage to choose among four): on the character's page, a small row of portraits in the head, in the page's flow
-// (OR-7412: it had floated over the pack at the foot of the right side, and nothing floats over text), inside the safe
-// zone, taking a small part of the page; each the choice of whose page it is, the one shown ringed. At a desk's size
-// and a phone's. Opt in with KYRIE_BROWSER=1.
+// backstage to choose among four): on the character's page, a small row of portraits across its top (above the frame's
+// columns since doc/design/character-page-2026-12-11.md: they choose whose page it is, so they head it), in the page's
+// flow (OR-7412: it had floated over the pack at the foot of the right side, and nothing floats over text), inside the
+// safe zone, taking a small part of the page; each the choice of whose page it is, the one shown ringed. At a desk's
+// size and a phone's. Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -22,7 +23,7 @@ const roster = (page: Page) => page.evaluate(() => {
     inside: nav.right <= innerWidth - px(shell.getPropertyValue('--safe-r')) + 1
       && nav.bottom <= innerHeight - px(shell.getPropertyValue('--safe-b')) + 1,
     flowing: getComputedStyle(document.querySelector('.character .members.roster')!).position === 'static'
-      && !!document.querySelector('.character .head-of .members.roster'), here: document.querySelector('.character .members > .act.here')?.getAttribute('data-choice'),
+      && !!document.querySelector('.character > .members.roster'), here: document.querySelector('.character .members > .act.here')?.getAttribute('data-choice'),
     who: document.querySelector('.character h2.who')?.textContent };
 });
 describe.skipIf(!process.env.KYRIE_BROWSER)('the company chosen by their faces', () => {

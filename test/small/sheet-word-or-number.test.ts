@@ -1,30 +1,42 @@
 import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import pcs from '../../data/paintings/pcs.json';
 import { Tiny } from '../support/tiny';
 import { LikenessFrames } from '../../src/presentation/likeness-frame';
+import { CharacterPage } from '../../web/reader/character-page';
+import type { MemberRow } from '../../src/presentation/screen-types';
 
-// The character page says each quality by its word or by its number, never both (the owner, 3 December: "We
-// shouldn't present both the eco-humanized description of the attribute and the number here. Maybe there's a more
-// advanced version of the character sheet you get at act II along with the map"; OR-7410): the engine's sheet as every
-// client draws it (QualityRow.said: the page's values, the Spectrum's statbox) says its graded word until the figures
-// are earned at act II (Earned's the_figures), its score and what a check on it adds after, and the word no longer.
+// The sheet says each quality by its modifier and its word, the number the figure and the word its caption
+// (doc/design/character-page-2026-12-11.md, slice 1; OR-8189, reversing OR-7410 for the sheet alone: the owner's 3
+// December objection, "We shouldn't present both the eco-humanized description of the attribute and the number here",
+// was to the two said as equals in one line, "robust 13"). The engine's sheet as every client draws it holds both
+// from one score (QualityRow.mod, the check's; said, its graded word), the same before act II and after (the sheet
+// no longer reads the figures earned); the page draws the modifier large with the word under it, never the score
+// beside the word (the score is the quality's focus, read on a press).
 const rooms = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
 const company = (level: number) => Tiny.start(rooms, { horizon: [], party: [{ name: 'Wenna', raceId: 'human',
   classId: 'warrior', level, backgroundId: 'soldier' }] });
+const signed = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n)}`;
 
-describe('a quality said by its word or by its number', () => {
-  it('says each by its graded word alone on the ordinary sheet, no figure in it', async () => {
-    const sheet = (await company(1)).screen.party[0]!.sheet!;
-    expect(sheet.figures).toBe(false);
-    expect(sheet.qualities.map(q => q.said)).toEqual(sheet.qualities.map(q => q.word));
-    expect(sheet.qualities.filter(q => /\d/.test(q.said)).map(q => q.id)).toEqual([]);
-  });
-  it('says each by its score and what a check on it adds once the figures are earned, the word no longer', async () => {
-    const sheet = (await company(4)).screen.party[0]!.sheet!;
-    expect(sheet.figures).toBe(true);
-    expect(sheet.qualities.map(q => q.said)).toEqual(sheet.qualities.map(q =>
-      `${q.score} · ${q.check >= 0 ? '+' : '−'}${Math.abs(q.check)}`));
-    expect(sheet.qualities.filter(q => q.said.includes(q.word)).map(q => q.id)).toEqual([]);
+describe('a quality said by its modifier, its word the caption', () => {
+  for (const level of [1, 4]) {
+    it(`holds each quality's modifier and graded word from one score at level ${level}`, async () => {
+      const sheet = (await company(level)).screen.party[0]!.sheet!;
+      expect('figures' in sheet).toBe(false);
+      expect(sheet.qualities.map(q => q.said)).toEqual(sheet.qualities.map(q => q.word));
+      expect(sheet.qualities.map(q => q.mod)).toEqual(sheet.qualities.map(q => q.check));
+      expect(sheet.qualities.filter(q => /\d/.test(q.said)).map(q => q.id)).toEqual([]);
+    });
+  }
+  it('draws the modifier large and the word under it, never the score beside the word', async () => {
+    const m = (await company(1)).screen.party[0]!;
+    const html = renderToStaticMarkup(createElement(CharacterPage.Qualities, { member: m as MemberRow }));
+    const cell = /<dt>([A-Z]{3})<\/dt><dd>.*?<b class="figure-of">([^<]+)<\/b><i class="word">([^<]+)<\/i>/g;
+    const cells = [...html.matchAll(cell)].map(x => [x[1], x[2], x[3]]);
+    expect(cells).toEqual(m.sheet!.qualities.map(q => [q.short, signed(q.mod), q.word]));
+    expect(m.sheet!.qualities.filter(q => html.includes(`${q.word} ${q.score}`) || html.includes(`${q.score} · `))
+      .map(q => q.id)).toEqual([]);
   });
 });
 

@@ -12,6 +12,11 @@ export class QualityWords {
     intelligence: ['dense', 'intuitive', 'incisive', 'brilliant'],
     wisdom: ['superficial', 'substantial', 'profound', 'inscrutable'],
     charisma: ['bland', 'charismatic', 'captivating', 'magnetic'] };
+  // The persona's word (eco's: see Persona) that grades each quality's own faculty, on the same scale of four words:
+  // the sheet says it once, by the quality's word from the score the rules read, and the persona's quarters leave it
+  // out (one word per faculty: OR-7999, "INTELLIGENCE dense" beside "Mental incisive").
+  static readonly faculty: Record<Attribute, string> = { strength: 'brawn', dexterity: 'agility',
+    constitution: 'verve', intelligence: 'acuity', wisdom: 'gravity', charisma: 'presence' };
   static of(id: Attribute, score: number): string {
     const modifier = Math.floor((score - 10) / 2);
     return this.scales[id][modifier < 0 ? 0 : modifier < 2 ? 1 : modifier < 4 ? 2 : 3];

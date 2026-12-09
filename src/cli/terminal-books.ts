@@ -4,6 +4,7 @@ import { Itineraries } from '../presentation/itinerary';
 import type { PlaySession } from '../session/play-session';
 import { Typography } from '../presentation/typography';
 import { MapWays } from '../presentation/map-ways';
+import { CharacterSheets } from '../presentation/character-sheet';
 import type { Glance } from '../presentation/glance-types';
 import type { Listed } from './terminal';
 
@@ -36,7 +37,11 @@ export class TerminalBooks {
       // elf thief had been "level 1, Drifter", a mage "Trader" (round 12, B; M21's cold mage).
       console.log(`\n${m.name} — ${m.line}, level ${m.level}${m.background ? ` · ${m.background}` : ''}`);
       console.log(`HP ${m.hp}/${m.maxHp} · mana ${m.mana}/${m.maxMana} · XP ${m.experience}`);
-      console.log(Object.entries(m.attributes).map(([k, v]) => `${k} ${v}`).join(' · '));
+      // The qualities and saves as the sheet says them: the modifier, its word under it (here beside it), and the
+      // saves the SRD's way (OR-8189: one projection, the page's form).
+      console.log(m.sheet ? m.sheet.qualities.map(q => `${q.short} ${CharacterSheets.signed(q.mod)} ${q.said}`).join(' · ')
+        : Object.entries(m.attributes).map(([k, v]) => `${k} ${v}`).join(' · '));
+      if (m.sheet?.saves.length) { console.log(m.sheet.saves.map(b => b.line ?? b.label).join(' · ')); }
       if (m.conditions.length || m.boons?.length) { console.log(`Conditions: ${[...m.conditions, ...m.boons ?? []].join(', ')}`); }
       if (m.spells?.length) { console.log(`Spells: ${m.spells.map(s => `${s.name}${s.ready ? '' : ' (spent)'}`).join(', ')}`); }
     }

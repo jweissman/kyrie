@@ -37,7 +37,7 @@ const allowed: Record<string, [string, Why][]> = {
   // A note's card of your own encyclopedia, which opens its page (Notebook, OR-5141): the book's own, as an entry is.
   'web/reader/sheet.tsx': [['note', 'book']],
   'web/reader/pack-grid.tsx': [['consider-item', 'book']],
-  'web/reader/character-page.tsx': [['ability', 'book']],
+  'web/reader/character-page.tsx': [['read', 'book']],
   'web/reader/encyclopedia-overlay.tsx': [['close-entry', 'book']],
   'web/reader/stage/fight-stage.tsx': [['fight-log', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],

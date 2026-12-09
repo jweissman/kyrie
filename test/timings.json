@@ -1594,6 +1594,7 @@
     "test/features/conflict/words-at-a-cost.pin.test.ts": 1997,
     "test/features/interface/attention-lifecycle.pin.test.ts": 639,
     "test/features/interface/backstage-owns-the-page.pin.test.ts": 279,
+    "test/features/interface/character-body.pin.test.ts": 755,
     "test/features/interface/commit-grammar.pin.test.ts": 2944,
     "test/features/interface/committed-press.pin.test.ts": 384,
     "test/features/interface/creation-curtain.pin.test.ts": 2155,
