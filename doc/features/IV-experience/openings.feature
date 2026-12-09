@@ -574,9 +574,15 @@ Feature: Openings
       confrontation that ends without a death); the story rewritten: a dramatic question the player understands on its
       first page, why the mill, the ford and the toll-silver matter to the country beyond, what the player is to it by
       the origin chosen, told in speech first (in medias res, start at a 7), the world explained by what is done to the
-      player. Acceptance: a teleplay first (doc/design/teleplays), then the script; the opening's pins kept; a cold
-      reader can say what the dispute is and why it matters after the yard | the owner, 12 December
-      (asks/2026-12-12-oubliette.md)
+      player. Amended the same day (asks/2026-12-12-oubliette-situation.md: "why is it so easy to escape? … if it was
+      easy for Wenna to turn on the light, she would have tried"): structured as a situation, each obstacle with its
+      reason (doc/design/oubliette-situation-2026-12-12.md): Wenna in the wet pen wakes you with a whisper, the light
+      kept from the draught and Kell's eyes, the drain-grille worked loose under a guard who hears, Wenna's plan, the
+      ruse that brings Kell down with his key, the drowned crawl only when the ruse fails; the grate's wrench, the
+      straw rope as a way up and the persuasion removed. Acceptance: a teleplay first (doc/design/teleplays), then the
+      script; the opening's pins re-pinned on the new sequence; a cold reader can say why Wenna needed them, what they
+      did to open the grate, and what the dispute is after the yard | the owner, 12 December
+      (asks/2026-12-12-oubliette.md; asks/2026-12-12-oubliette-situation.md)
     Status: open (12 Dec)
     When: M22-beta, World
 
@@ -595,5 +601,11 @@ Feature: Openings
   @OR-8325 @P2 @requirement
   Scenario: The voice rolled from parts: tens of variations, perks and build among them
     Wanted: Deem tables for each of the voice's three speeches, keyed by name, standing, origin, calling, perks and scenario, a perk or build choice adding its own line where it has one; stable by identity. Acceptance: a census of the distinct voices over the reference seeds' lives, held to a floor that only rises | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, World
+
+  @OR-8332 @P1 @requirement
+  Scenario: A trapped scenario is a situation: each obstacle with its reason, each person with why they have not solved it
+    Wanted: Before a trapped scenario is written (the oubliette, the ravine, the mountain fall), its table is filled in: each obstacle, who could solve it, why they have not, and what solving it gives the next step; an empty cell is a hole in the story. The table kept beside the scenario's teleplay, and the authoring guide teaches it. Acceptance: the oubliette's table (doc/design/oubliette-situation-2026-12-12.md) and one for each scenario drawn; no way out opened by a single roll with nothing resisting it | the owner, 12 December (asks/2026-12-12-oubliette-situation.md)
     Status: open (12 Dec)
     When: M22-beta, World
