@@ -281,3 +281,27 @@ Feature: Spellcasting
       the catalog, every learnable list and every item's use | the owner, 10 December (asks/2026-12-10-casters.md)
     Status: open (10 Dec)
     When: M22-beta, Instruments
+
+  @OR-8290 @P2 @requirement
+  Scenario: The eight specialist paths at the second level, the SRD's schools
+    Wanted: A mage's path at the second level one of eight: the Scholar (generalist) or a specialist of a school (the Elementalist, the Warden, the Summoner, the Seer, the Charmer, the Veiled, the Bone-Reader, the Shaper), each one more prepared spell a level of its school and one or two schools given up. Acceptance: a fragment for each path, its extra slot cast and its given-up school refused; supersedes OR-8167's two paths | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8291 @P2 @requirement
+  Scenario: The Theurge, the holy wizard: an arcane caster sworn to a god
+    Wanted: Entered by a rite: contact other plane cast to swear fealty, its risk waived; commune cast as arcane; two of the god's domains, one domain slot a level, the granted powers, a divine focus from the fourth level, undead turned at theurge levels; the faithful's support held to a high standard. contact other plane and commune added (SRD). Acceptance: a life that swears the oath and casts a domain spell from its domain slot; one who falls from the standard finds the temple closed | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8292 @P3 @requirement
+  Scenario: Professions learned in the world, and their algebra
+    Wanted: A profession taught by someone who has it (the Arcane Tinker first, in the reference town), its checks and makings read by play; two held together opening a third (Mechatronics + Mathematician = Technomancer; Astronomer + Mathematician = Orrerist; Alchemist + Physician = Iatromancer). Acceptance: one profession taught and used, one combination opened | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8293 @P3 @requirement
+  Scenario: The Technomancer: devices labored over for a week and kept for years
+    Wanted: Very rare: a temporal refugee's origin, or the profession algebra carried to its end and a device made to prove it; a week's labor makes a device with seasonal charges, animated objects with one role, effects on chance itself at the top. Acceptance: a life of the origin makes a device that the world keeps and uses it a season later | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
