@@ -2259,6 +2259,7 @@
     "test/small/after-told.test.ts": 210,
     "test/small/aim-row-act.test.ts": 1392,
     "test/small/aim-row-resolve.test.ts": 1770,
+    "test/small/typography-dash.test.ts": 20,
     "test/small/runner-talk-own-aspects.test.ts": 900,
     "test/small/species-own-looks.test.ts": 1200,
     "test/small/hessel-chair-at-eight.test.ts": 1600,

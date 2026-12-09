@@ -35,9 +35,23 @@ export class Typography {
   // Never a raw asterisk on a page: where a surface does not set stress apart (spans), the marks are dropped and the
   // word stays (CO-10: "*habit*" in the Story, "*written*" in a companion's talk).
   static curl(text: string): string {
-    return Typography.plain(text)
+    return Typography.dashed(Typography.plain(text)
       .replace(/(^|[\s([{—–‘])"/g, '$1“').replace(/"/g, '”')
       .replace(Typography.elided, '$1’')
-      .replace(/(^|[\s([{—–“])'/g, '$1‘').replace(/'/g, '’');
+      .replace(/(^|[\s([{—–“])'/g, '$1‘').replace(/'/g, '’'));
+  }
+  // A mark after a dash closes a speech broken off where one is open, and opens one only where none is (OR-7226:
+  // "'Forty years she's—' She stops." had been set "‘Forty years she’s—‘ She stops.", and the rest paired wrong).
+  private static dashed(text: string): string {
+    const open = { '“': false, '‘': false }, out = [...text];
+    for (let i = 0; i < out.length; i++) {
+      const c = out[i]!, kind = c === '“' || c === '”' ? '“' : c === '‘' || c === '’' ? '‘' : undefined;
+      if (!kind) { continue; }
+      // An apostrophe within a word ("she’s") opens and closes nothing.
+      if (c === '’' && /[\p{L}\p{N}]/u.test(out[i - 1] ?? '') && /[\p{L}\p{N}]/u.test(out[i + 1] ?? '')) { continue; }
+      if (c === kind && /[—–]/.test(out[i - 1] ?? '') && open[kind]) { out[i] = kind === '“' ? '”' : '’'; }
+      open[kind] = out[i] === kind;
+    }
+    return out.join('');
   }
 }
