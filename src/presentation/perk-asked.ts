@@ -1,0 +1,27 @@
+import type { Act, Screen } from './screen-types';
+import type { Candidate } from './promotion';
+import type { Offered } from './offer';
+
+// A perk to take, asked as the four (OR-8123; the owner, 9 December: "We don't seem to select perks"): a member who
+// has gained a level at a sheltered rest has a perk to choose (Advancement.train), and the place's first page leads
+// with the perks open to them, one row each (at most three, Advancement.perksAtOnce), until one is taken; the rest of
+// the scene stays a page away. The first member with one to take is asked first, and the next after. A perk had been
+// offered only on the character's page, under Advance, and no player found it there.
+export class PerkAsked {
+  // The candidates that take the first member's perks, of those the scene offers (none, where no one has one).
+  static of(screen: Screen | undefined, live: readonly Candidate[]): Candidate[] {
+    for (const m of screen?.party ?? []) {
+      const takes = new Set(this.all(m.acts).filter(a => a.does === 'take_perk' && a.command).map(a => a.command!));
+      const asked = live.filter(c => !!c.command && takes.has(c.command));
+      if (asked.length) { return asked; }
+    }
+    return [];
+  }
+  // The rows the four would lead with, the perks to take before them (and not again among them).
+  static lead(screen: Screen | undefined, live: readonly Candidate[], rows: Offered[],
+    offered: (c: Candidate) => Offered): Offered[] {
+    const perks = this.of(screen, live).map(offered), asking = new Set(perks.map(o => o.choice));
+    return [...perks, ...rows.filter(o => !asking.has(o.choice))];
+  }
+  private static all(acts: readonly Act[]): Act[] { return acts.flatMap(a => [a, ...this.all(a.children ?? [])]); }
+}

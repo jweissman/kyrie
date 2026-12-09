@@ -22,6 +22,7 @@ import { Conditions as ConditionSense } from '../ports/conditions';
 import { DeclaredJoined } from './declared-joined';
 import { Content } from '../content';
 import { PersonaFacts } from './persona-facts';
+import { DeclaredChoices } from './declared-choices';
 
 type Entity = Module['entities'][number];
 export interface Declared {
@@ -86,7 +87,8 @@ export class CreatureFacts {
       if (scope.has.has('learnable')) { changes.push(...this.lessons(world, members, scope.references)); }
       if (scope.has.has('featOpen')) { changes.push(...this.feats(world, members, scope.references)); }
       if (scope.has.has('perkOpen')) {
-        changes.push(...this.choices(world, 'perkOpen', members.map(c => [scope.references.get(c.id)!, Advancement.perks(c)])));
+        changes.push(...this.choices(world, 'perkOpen', members.map(c => [scope.references.get(c.id)!,
+          DeclaredChoices.of(world.module, 'perk', Advancement.perks(c))])));
       }
       if (scope.has.has('skillOpen')) { changes.push(...this.schooling(world, members, scope)); }
       if (scope.has.has('temperament')) { changes.push(...this.temperament(world, actor.id, members, scope.catalog)); }
@@ -387,7 +389,8 @@ export class CreatureFacts {
   }
   // The feats each companion with one to take may choose.
   private static feats(world: World, members: Creature[], references: Map<string, string>): Change[] {
-    return this.choices(world, 'featOpen', members.map(c => [references.get(c.id)!, Advancement.feats(c)]));
+    return this.choices(world, 'featOpen', members.map(c => [references.get(c.id)!,
+      DeclaredChoices.of(world.module, 'feat', Advancement.feats(c))]));
   }
   // The skills each companion with a development to spend could take up, of those the world names.
   private static schooling(world: World, members: Creature[], scope: Scope): Change[] {
