@@ -579,3 +579,21 @@ Feature: Openings
       (asks/2026-12-12-oubliette.md)
     Status: open (12 Dec)
     When: M22-beta, World
+
+  @OR-8323 @P1 @requirement
+  Scenario: A voice in the dark: who you are, how you came to this country, how you came to be here
+    Wanted: Before the opening's first scene, one page: the scenario's ally speaks to you in at most three speeches, pulp register (the owner: "Prince Althaniel, that was quite a fall! Are you just coming around?"), saying your name and standing, the origin's reason for the country, and how the scenario put you here; composed from those parts, the same life the same words. Acceptance: in the oubliette first; a fragment that two lives of different standing and origin hear different words; a cold reader after the page can say who they are, why they came and how they came to be here | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, World
+
+  @OR-8324 @P1 @requirement
+  Scenario: The trapped start drawn among scenarios: the oubliette, the arcology's ravine, a mountain fall
+    Wanted: One situation (the dark, a scarce light, a voice then an ally won by a fact, a way forced, something taken back, a stake above with an hour on it), several scenarios: the ravine (already in an arcology's works) and a mountain fall brought to the beats with their stakes and voices, then added to StockOpenings.drawable beside the oubliette. Acceptance: each scenario played through its beats by its pin; the reference game draws among the three | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, World
+
+  @OR-8325 @P2 @requirement
+  Scenario: The voice rolled from parts: tens of variations, perks and build among them
+    Wanted: Deem tables for each of the voice's three speeches, keyed by name, standing, origin, calling, perks and scenario, a perk or build choice adding its own line where it has one; stable by identity. Acceptance: a census of the distinct voices over the reference seeds' lives, held to a floor that only rises | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, World
