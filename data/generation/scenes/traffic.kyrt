@@ -9,8 +9,10 @@
 // once it is renowned ({!unraised}: and the deep's heart not yet up); `heart` what is said once it is ({raised});
 // `country` a place off the road it knows of ({named}); and `trouble` what comes on it some mornings, and the help.
 --- region
-  Relation journeysTo(group, place). Relation inTrouble(group). Relation helpedBy(group, group).
-  Relation renowned(group).
+  // Where a traveller is bound, whether they are in trouble, and the company's renown are the world's reckoning, kept
+  // private: each is told by what is seen of the traveller on the road and by the topics that read it (OR-8131).
+  Relation journeysTo(group, place) private. Relation inTrouble(group) private. Relation helpedBy(group, group).
+  Relation renowned(group) private.
   Rule renown when grateful(?someone, party) and not renowned(party) { Assert renowned(party). }
 --- person
   Person {t} {!name} at {rest} { Role {!role}. Ancestry {ancestry}. Background {background}.{!likeness} Peaceable. Pronouns {pronoun}. Manner {manner}.{!sells} }

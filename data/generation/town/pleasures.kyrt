@@ -17,7 +17,7 @@
     Change grease "Help her work tallow into the new leather" from held to greased.
     Change work "Work the pump handle" from greased to drawing.
   }
-  Relation {s}_pl_pump_left(group).
+  Relation {s}_pl_pump_left(group) private.
   Rule {s}_pl_pump_gone when state({s}_pl_pump, drawing) and not at(party, {s}_green) and not {s}_pl_pump_left(party) { Assert {s}_pl_pump_left(party). }
   Observe {s}_pl_pump_after at {s}_green when {s}_pl_pump_left(party) "A girl fills a bucket at the pump. It draws clear, first time.".
 --- fiddle
@@ -31,7 +31,7 @@
     Change scrape "Try a tune on it" from taken to scraped.
     Change again "Try the tune again, slower" from scraped to played.
   }
-  Relation {s}_pl_fiddle_left(group).
+  Relation {s}_pl_fiddle_left(group) private.
   Rule {s}_pl_fiddle_gone when state({s}_pl_fiddle, played) and not at(party, {s}_green) and not {s}_pl_fiddle_left(party) { Assert {s}_pl_fiddle_left(party). }
   Observe {s}_pl_fiddle_after at {s}_green when {s}_pl_fiddle_left(party) "On the bench by the well the old man is humming your tune, sharp note and all.".
 --- cards
@@ -45,7 +45,7 @@
     Change play "Play the hand out" from dealt to beaten.
     Change redeal "Ask for another hand" from beaten to won.
   }
-  Relation {s}_pl_cards_left(group).
+  Relation {s}_pl_cards_left(group) private.
   Rule {s}_pl_cards_gone when state({s}_pl_cards, won) and not at(party, {s}_green) and not {s}_pl_cards_left(party) { Assert {s}_pl_cards_left(party). }
   Observe {s}_pl_cards_after at {s}_green when {s}_pl_cards_left(party) "On the doorstep the old woman lays out patience. A second hand lies dealt, face down, for you.".
 --- skittles
@@ -59,7 +59,7 @@
     Change again "Bowl again, lower" from first to second.
     Change last "Bowl the last ball" from second to felled.
   }
-  Relation {s}_pl_skittles_left(group).
+  Relation {s}_pl_skittles_left(group) private.
   Rule {s}_pl_skittles_gone when state({s}_pl_skittles, felled) and not at(party, {s}_green) and not {s}_pl_skittles_left(party) { Assert {s}_pl_skittles_left(party). }
   Observe {s}_pl_skittles_after at {s}_green when {s}_pl_skittles_left(party) "Your mark is chalked on the skittles board now. One of the men raises a hand.".
 --- dog
@@ -72,7 +72,7 @@
     Change sit "Sit down by the old dog" from lying to sat.
     Change scratch "Scratch the old dog behind the ears" from sat to asleep.
   }
-  Relation {s}_pl_dog_left(group).
+  Relation {s}_pl_dog_left(group) private.
   Rule {s}_pl_dog_gone when state({s}_pl_dog, asleep) and not at(party, {s}_green) and not {s}_pl_dog_left(party) { Assert {s}_pl_dog_left(party). }
   Observe {s}_pl_dog_after at {s}_green when {s}_pl_dog_left(party) "The old dog by the wall lifts its head when it sees you, and thumps its tail twice.".
 --- hens
@@ -84,7 +84,7 @@
     Change scatter "Scatter some crumbs for the hens" from scratching to scattered.
     Change hand "Hold out the last crumbs to the brown hen" from scattered to tame.
   }
-  Relation {s}_pl_hens_left(group).
+  Relation {s}_pl_hens_left(group) private.
   Rule {s}_pl_hens_gone when state({s}_pl_hens, tame) and not at(party, {s}_green) and not {s}_pl_hens_left(party) { Assert {s}_pl_hens_left(party). }
   Observe {s}_pl_hens_after at {s}_green when {s}_pl_hens_left(party) "The brown hen comes across to you at a trot, and looks at your hands.".
 --- tag
@@ -96,7 +96,7 @@
     Change chase "Give chase" from playing to chasing.
     Change catch "Catch one of them" from chasing to caught.
   }
-  Relation {s}_pl_tag_left(group).
+  Relation {s}_pl_tag_left(group) private.
   Rule {s}_pl_tag_gone when state({s}_pl_tag, caught) and not at(party, {s}_green) and not {s}_pl_tag_left(party) { Assert {s}_pl_tag_left(party). }
   Observe {s}_pl_tag_after at {s}_green when {s}_pl_tag_left(party) "A child runs past, taps your arm, and runs off laughing. 'You're it!'".
 --- gossip
@@ -108,7 +108,7 @@
     Change sit "Sit on the end of the bench" from full to shelling.
     Change listen "Shell peas and listen" from shelling to heard.
   }
-  Relation {s}_pl_bench_left(group).
+  Relation {s}_pl_bench_left(group) private.
   Rule {s}_pl_bench_gone when state({s}_pl_bench, heard) and not at(party, {s}_green) and not {s}_pl_bench_left(party) { Assert {s}_pl_bench_left(party). }
   Observe {s}_pl_bench_after at {s}_green when {s}_pl_bench_left(party) "On the bench by the well the two women shift along to make room for you.".
 --- kite
@@ -120,7 +120,7 @@
     Change hold "Hold the boy's kite up into the wind" from grounded to held.
     Change release "Let the kite go" from held to flying.
   }
-  Relation {s}_pl_kite_left(group).
+  Relation {s}_pl_kite_left(group) private.
   Rule {s}_pl_kite_gone when state({s}_pl_kite, flying) and not at(party, {s}_green) and not {s}_pl_kite_left(party) { Assert {s}_pl_kite_left(party). }
   Observe {s}_pl_kite_after at {s}_green when {s}_pl_kite_left(party) "High over the roofs a paper kite hangs on the wind. Somewhere below it a boy is holding on.".
 --- needle
@@ -132,7 +132,7 @@
     Change thread "Thread the old man's needle for him" from squinting to threaded.
     Change watch "Watch him sew" from threaded to mended.
   }
-  Relation {s}_pl_needle_left(group).
+  Relation {s}_pl_needle_left(group) private.
   Rule {s}_pl_needle_gone when state({s}_pl_needle, mended) and not at(party, {s}_green) and not {s}_pl_needle_left(party) { Assert {s}_pl_needle_left(party). }
   Observe {s}_pl_needle_after at {s}_green when {s}_pl_needle_left(party) "The old man on his doorstep holds up a needle as you pass. It is threaded already.".
 --- puppies
@@ -144,7 +144,7 @@
     Change pick "Pick up the smallest puppy" from boxed to held.
     Change settle "Let it fall asleep" from held to asleep.
   }
-  Relation {s}_pl_puppies_left(group).
+  Relation {s}_pl_puppies_left(group) private.
   Rule {s}_pl_puppies_gone when state({s}_pl_puppies, asleep) and not at(party, {s}_green) and not {s}_pl_puppies_left(party) { Assert {s}_pl_puppies_left(party). }
   Observe {s}_pl_puppies_after at {s}_green when {s}_pl_puppies_left(party) "One puppy in the box by the door stops climbing when it sees you.".
 --- hopscotch
@@ -156,7 +156,7 @@
     Change hop "Take a turn at the hopscotch" from chalked to hopped.
     Change again "Try the hopscotch again" from hopped to won.
   }
-  Relation {s}_pl_hop_left(group).
+  Relation {s}_pl_hop_left(group) private.
   Rule {s}_pl_hop_gone when state({s}_pl_hop, won) and not at(party, {s}_green) and not {s}_pl_hop_left(party) { Assert {s}_pl_hop_left(party). }
   Observe {s}_pl_hop_after at {s}_green when {s}_pl_hop_left(party) "The hopscotch is chalked longer now. It goes up to twelve.".
 --- riddles
@@ -195,7 +195,7 @@
   }
   Rule {s}_pl_riddle_off when engaged_in(party, {s}_pl_riddle) and not at(party, {s}_green) { Assert {s}_pl_riddle_walked(party). Retract engaged_in(party, {s}_pl_riddle). Assert state({s}_pl_riddle, asked). }
   Observe {s}_pl_riddle_back at {s}_green when {s}_pl_riddle_walked(party) and state({s}_pl_riddle, asked) "The old woman on her stool watches you come. 'Walked off with my riddle,' she says. 'Have you found the answer yet?'".
-  Relation {s}_pl_riddle_left(group).
+  Relation {s}_pl_riddle_left(group) private.
   Rule {s}_pl_riddle_gone when state({s}_pl_riddle, answered) and not at(party, {s}_green) and not {s}_pl_riddle_left(party) { Assert {s}_pl_riddle_left(party). }
   Observe {s}_pl_riddle_after at {s}_green when {s}_pl_riddle_left(party) "The old woman on her stool nods to you. 'I have a harder one,' she says. 'Another day.'".
 --- garland
@@ -207,7 +207,7 @@
     Change weave "Weave the garland a little" from loose to woven.
     Change give "Give her the garland" from woven to hung.
   }
-  Relation {s}_pl_garland_left(group).
+  Relation {s}_pl_garland_left(group) private.
   Rule {s}_pl_garland_gone when state({s}_pl_garland, hung) and not at(party, {s}_green) and not {s}_pl_garland_left(party) { Assert {s}_pl_garland_left(party). }
   Observe {s}_pl_garland_after at {s}_green when {s}_pl_garland_left(party) "Your garland hangs on a door, wilting a little. Nobody has taken it down.".
 --- washing
@@ -219,7 +219,7 @@
     Change wring "Help wring out a sheet" from scrubbing to wringing.
     Change sing "Sing the chorus with them" from wringing to sung.
   }
-  Relation {s}_pl_washing_left(group).
+  Relation {s}_pl_washing_left(group) private.
   Rule {s}_pl_washing_gone when state({s}_pl_washing, sung) and not at(party, {s}_green) and not {s}_pl_washing_left(party) { Assert {s}_pl_washing_left(party). }
   Observe {s}_pl_washing_after at {s}_green when {s}_pl_washing_left(party) "At the trough a woman hums your way of the chorus, and stops when she sees you.".
 --- conkers
@@ -231,6 +231,6 @@
     Change borrow "Take a conker from him" from swinging to lent.
     Change strike "Strike his conker" from lent to struck.
   }
-  Relation {s}_pl_conkers_left(group).
+  Relation {s}_pl_conkers_left(group) private.
   Rule {s}_pl_conkers_gone when state({s}_pl_conkers, struck) and not at(party, {s}_green) and not {s}_pl_conkers_left(party) { Assert {s}_pl_conkers_left(party). }
   Observe {s}_pl_conkers_after at {s}_green when {s}_pl_conkers_left(party) "The boy with the conkers has a new one. He holds it up as you pass: this one has never lost either.".
