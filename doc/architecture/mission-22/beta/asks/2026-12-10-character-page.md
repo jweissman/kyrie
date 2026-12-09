@@ -32,3 +32,11 @@ Verbatim:
   again") folds into it. It meets the casters' spellbook (OR-8181) in its spellbook slot.
 - Specific starting gear by calling and profession (OR-8178): a scribe's quills and ink, each read by something.
 - The encyclopedia's redesign stays with its rows (OR-8149, OR-8152).
+
+## The owner's follow-up (verbatim)
+
+> We should use the old masters paintings for the tarot cards; many are aligned with arcana or function well as cards
+
+The call: a card's face is its old master's painting (data/arcana/faces.json already pairs the twenty-two major arcana
+with paintings of the corpus), cropped to the card inside the treatment; the five black cards keep the owner's pixel
+art. Passed to the card builder (cards-1219).
