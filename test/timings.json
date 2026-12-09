@@ -1,6 +1,9 @@
 {
   "version": 1,
   "files": {
+    "test/gold-rounds.test.ts": 283072,
+    "test/gold-rounds-b.test.ts": 255839,
+    "test/adventures-entered.test.ts": 254492,
     "test/small/look-closely-says.test.ts": 710,
     "test/small/lantern-told-once.test.ts": 880,
     "test/small/pack-alight.test.ts": 1000,

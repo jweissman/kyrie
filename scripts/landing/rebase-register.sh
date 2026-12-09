@@ -21,6 +21,11 @@ for i in $(seq 1 80); do
       doc/architecture/feature-census.json) git checkout --theirs "$f" && features=1 ;;
       doc/architecture/feature-map.json) python3 "$L/feature-map-merge.py" || { git rebase --abort; exit 2; } ;;
       doc/architecture/mission-22/planning.json) python3 "$L/planning-merge.py" || { git rebase --abort; exit 2; } ;;
+      # The horizon census's ledger, a line appended by every branch that starts a tiny world (OR-407): both sides'
+      # lines kept (a union), the count itself measured again below (ratchets.ts update). Three branches of 11
+      # December had stopped here, one rebase each, on nothing but two appended comments.
+      test/small/spec-horizons.test.ts) d=$(mktemp -d) && git show ":1:$f" > "$d/b" && git show ":2:$f" > "$d/o" \
+        && git show ":3:$f" > "$d/t" && git merge-file --union "$d/o" "$d/b" "$d/t" && cp "$d/o" "$f" && git add "$f" ;;
       # Generated (fold.sh's mechanical set): either side, written again below from the tree as it stands.
       web/bundles.generated.json) git rm -f --cached "$f" ;;
       doc/handbook/*|doc/architecture/capability-audit.md) git rm -f --cached "$f" ;;

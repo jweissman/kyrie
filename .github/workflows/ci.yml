@@ -13,7 +13,10 @@ name: CI
 # Mission 21 had run only a push lane of the faster files on each push, the rest nightly: it stopped the bleeding,
 # and hid regressions until a full run was asked for (the owner, 14 November: every test every time, and fast).
 on:
+  # A push runs on main alone (12 December): a branch asks for its own full run (workflow_dispatch) when it is ready,
+  # and every builder's push had started an eight-shard run only to cancel it.
   push:
+    branches: [main]
     paths-ignore: ['assets/bg/**']
   pull_request:
   workflow_dispatch:
