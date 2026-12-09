@@ -132,6 +132,9 @@ import kept from '../../ratchets.json';
 // · a close look that says what it finds, on the probing (polish-1219, OR-6200).
 // +1: the lesser arcana, a quality carried and worn, on the arcana (arcana-1219, OR-8179).
 // +1: the way back on the compass and the person lens from the start, on the kernel (back-1219, OR-8198).
+// 342 → 345 (defects-1221): a talk's rows in the runner with their own leaves, on the probing and the inhabitants
+// (OR-4440); a species like another with its own looks, on the inhabitants (OR-2429); and a danger come to in play
+// named once, on the same (CL-37).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
