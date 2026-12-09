@@ -13,8 +13,8 @@
 .composed-write > input:focus { border-bottom-color: var(--ivory); box-shadow: 0 1px 0 var(--ivory); }
 /* The reference's entry for the option considered, in the room beside the question (PA-05): its words, a few facts, its
    rules, quiet under the question; on an upright screen, none (the question and the four have the room). */
-.composed .creation-entry { position: absolute; left: 10%; top: calc(max(72px, 9vh) + 84px); width: 34%; max-width: 480px;
-  max-height: calc(var(--vh) - max(72px, 9vh) - 84px - var(--safe-b)); overflow: hidden; z-index: 1; color: var(--ivory); }
+.composed .creation-entry { position: absolute; left: 10%; top: calc(var(--page-top) + 84px); width: 34%; max-width: 480px;
+  max-height: calc(var(--vh) - var(--page-top) - 84px - var(--safe-b)); overflow: hidden; z-index: 1; color: var(--ivory); }
 .composed .creation-entry h2 { margin: 0 0 8px; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
   color: var(--accent); }
 .composed .creation-entry dl { margin: 0 0 12px; display: grid; gap: 6px; }
@@ -176,12 +176,18 @@
    of what is considered and the menu are the right column, top-aligned where the scene's own are; nothing is centred and
    every box has its height, so that nothing moves when the choice changes. The sign's sky is the left of the page. */
 .composed .composed-step { display: block; padding: 0; }
-.composed .ask { position: absolute; left: 10%; top: max(72px, 9vh); width: 36%; max-width: 520px; margin: 0; text-align: left;
+.composed .ask { position: absolute; left: 10%; top: var(--page-top); width: 36%; max-width: 520px; margin: 0; text-align: left;
   font: var(--t-title); font-style: normal; letter-spacing: 0; color: var(--ivory); z-index: 1; }
 /* The column the frame's menu column (OR-380): the scene's own place and measure, so that the rows of a step stand
    where the scene's will. */
 .composed .composed-col { position: absolute; left: auto; right: var(--menu-edge); top: max(96px, 11.5vh);
   width: var(--menu-rows); max-width: none; max-height: none; align-items: stretch; gap: 14px; }
+/* Its foot above the making's edge (Back, Set out now, the life's emblems: 40 px at the zone's foot), what is more
+   scrolling within it, never under the edge (OR-8297's census: the sign's entry and a caster's last row of spells had
+   run under Set out now at 1280). */
+@media (min-width: 900px) and (orientation: landscape) {
+  .composed .composed-col { bottom: calc(var(--safe-b) + 48px); overflow-y: auto; scrollbar-width: none; }
+}
 /* Four lines whole at 1.5 (5.4em had cut the fourth in half: OR-45). */
 .composed .consider { order: -1; height: 6em; min-height: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4;
   -webkit-box-orient: vertical; text-align: left; max-width: none; }
@@ -191,7 +197,9 @@
    that the row that learns them stands clear of the rail's marks at the foot of the page (OR-98's browser check). */
 .composed .composed-col:has(.composed-rows[data-many]) .consider { height: 3em; -webkit-line-clamp: 2; }
 @media (max-width: 760px) {
-  .composed .composed-step { position: absolute; overflow-y: auto; padding: 64px 0 24px; }
+  /* The step scrolls inside the safe zone (its top margin outside its box: a scroller shows its padding, and the rows
+     scrolled up under the sign's sky had shown again above it, at the screen's top: OR-8297's census). */
+  .composed .composed-step { position: absolute; overflow-y: auto; top: var(--safe-t); padding: 0 0 24px; }
   /* Its rows end above Back, Set out now and the life's emblems at the foot, and scroll there, never under them (a
      caster's hand of spells had run under the emblems at 390: nothing floats over text). */
   .composed .composed-step { bottom: calc(var(--safe-b) + 80px); }
@@ -230,7 +238,7 @@
    begun is a press back to it. The calling taken stands beside its phase as its tiny figure (the owner, 29 November:
    "tiny icons, indicators in the rail where the person is being built"), the design system's figure at its tiny size, 16 px, a quarter of its cell
    (OR-2512). On a phone in the question's flow, only the phase it stands at named: the ticks say how far remains. */
-.stages-rail { position: absolute; left: 10%; top: calc(max(72px, 9vh) - 30px); z-index: 1; }
+.stages-rail { position: absolute; left: 10%; top: calc(var(--page-top) - 30px); z-index: 1; }
 .stages-rail ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
 .stages-rail li > :is(button, .stage-mark) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0;
   padding: 0; border: 0; background: none; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
@@ -271,7 +279,7 @@
    one to each of the menu's rows. A card is a dark leaf with a fine double rule, its people's emblem in ink, its name
    and its line; the one considered is lit in ink as its row is, nothing moving or growing to show it. Pressed, it turns
    over to its page in the book. ---- */
-.composed .creation-cards { position: absolute; left: 10%; top: calc(max(72px, 9vh) + 84px); z-index: 1;
+.composed .creation-cards { position: absolute; left: 10%; top: calc(var(--page-top) + 84px); z-index: 1;
   width: min(40vw, 500px); margin: 0; padding: 0; list-style: none; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; perspective: 1200px; }
 .creation-cards .card { all: unset; box-sizing: border-box; width: 100%; aspect-ratio: 5 / 7; cursor: pointer;
@@ -298,7 +306,7 @@
    parchment (folio.css, the paper and its inks shared), in the room the cards had, scrolling within itself; its running
    head, its name, its words under run-in heads, its facts, what it is born with; at its foot the menu's own row for
    it and the way back to the cards. Set as a book is: a serif text, ragged right, a drop at its first letter. ---- */
-.composed .creation-book { position: absolute; left: 10%; top: calc(max(72px, 9vh) + 76px); z-index: 1;
+.composed .creation-book { position: absolute; left: 10%; top: calc(var(--page-top) + 76px); z-index: 1;
   width: min(40vw, 500px); bottom: calc(var(--safe-b) + 64px); display: flex; flex-direction: column; min-height: 0; }
 :root .composed .creation-book .book-page.book-page { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
   padding: 0; border-radius: 2px; }
@@ -337,7 +345,7 @@
 @media (orientation: portrait) and (min-width: 761px) {
   .composed .creation-cards { top: auto; left: var(--safe-l); right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 96px); }
   /* Under the menu's column (its question's telling, five rows' height and how a choice is made), never over it. */
-  .composed .creation-book { top: calc(max(72px, 9vh) + 64px + var(--choice-h) * 5 + 200px); left: var(--safe-l);
+  .composed .creation-book { top: calc(var(--page-top) + 64px + var(--choice-h) * 5 + 200px); left: var(--safe-l);
     right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 72px); }
 }
 @media (max-width: 760px) {
@@ -483,8 +491,10 @@
    figure in ink), its numeral over its name, and its two lines under it, each by the engine's word, in the name's ink
    and as large: never muted beneath. The one considered is lit in ink as its row is; nothing moves to show it. On a
    phone, one card at a time across the page, the next one's edge in view. ---- */
-.composed .draw-spread { position: absolute; left: 6%; top: calc(max(72px, 9vh) + 84px); z-index: 1;
-  width: min(41vw, 600px); margin: 0; padding: 0; list-style: none; display: grid;
+/* Inside the safe zone and clear of the menu's column (OR-8297's census: at 6% the first card had stood in the outer
+   tenth). */
+.composed .draw-spread { position: absolute; left: var(--safe-l); top: calc(var(--page-top) + 84px); z-index: 1;
+  width: min(37vw, 540px); margin: 0; padding: 0; list-style: none; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .draw-spread > li { min-width: 0; }
 .draw-card { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; flex-direction: column;
@@ -522,7 +532,9 @@
   .draw-card .draw-back, .draw-card .draw-picture { width: 80%; align-self: center; }
 }
 @media (orientation: portrait), (max-width: 899px) {
-  .composed .draw-spread { position: relative; inset: auto; width: auto; margin: 0 0 16px; padding: 0 var(--safe-r) 4px var(--safe-l);
+  /* The spread scrolls inside the zone, its cards never drawn in the outer tenth as they pass (the census). */
+  .composed .draw-spread { position: relative; inset: auto; width: auto; margin: 0 var(--safe-r) 16px var(--safe-l);
+    padding: 0 0 4px;
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     scrollbar-width: none; }
   .draw-spread > li { flex: 0 0 min(64vw, 260px); scroll-snap-align: center; }
@@ -531,6 +543,13 @@
   .draw-card .draw-lines { gap: 4px; }
   .draw-card .draw-name { font-size: 13px; }
   .draw-card .draw-lines dd { font-size: 14.5px; }
+}
+/* An upright tablet keeps the wide page's question and stages where they stand (absolute): the spread in the flow
+   under them, never over the question at the page's top (OR-8297's census, 820 by 1180). */
+@media (orientation: portrait) and (min-width: 761px) {
+  .composed .draw-spread { margin-top: calc(var(--page-top) + 84px); }
+  /* And the rows in the flow under the spread, not over it at the column's own place. */
+  .composed:has(.draw-spread) .composed-col { position: relative; inset: auto; width: auto; margin: 0 var(--safe-r) 0 var(--safe-l); }
 }
 
 /* ---- The callings' wheel (CallingStep, CallingWheel, CallingNote; the owner, 2 December: the class page as an
@@ -544,7 +563,7 @@
 @property --wheel-turn { syntax: '<angle>'; inherits: true; initial-value: 0turn; }
 :root .composed[data-instrument="emblems"] :is(.folio-leaf.folio-leaf, .folio-sheet.folio-sheet) { display: contents; }
 .composed[data-instrument="emblems"] .calling-wheel { position: absolute; z-index: 1; left: var(--safe-l);
-  right: calc(100% - var(--menu-x) + 3vw); top: calc(max(72px, 9vh) + 64px); bottom: calc(var(--safe-b) + 56px); }
+  right: calc(100% - var(--menu-x) + 3vw); top: calc(var(--page-top) + 64px); bottom: calc(var(--safe-b) + 56px); }
 .composed[data-instrument="emblems"] .composed-col { bottom: calc(var(--safe-b) + 56px); gap: 0; }
 .composed[data-instrument="emblems"] .composed-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
   gap: 0; overflow: hidden; }
@@ -603,7 +622,7 @@
    the note. */
 @media (orientation: portrait), (max-width: 899px) {
   .composed[data-instrument="emblems"] .composed-step { position: absolute; inset: 0 0 auto; height: auto;
-    bottom: calc(var(--safe-b) + 64px); padding: calc(max(72px, 9vh) - 30px) 0 0; overflow: hidden; display: flex;
+    bottom: calc(var(--safe-b) + 64px); padding: calc(var(--page-top) - 30px) 0 0; overflow: hidden; display: flex;
     flex-direction: column; align-items: stretch; }
   .composed[data-instrument="emblems"] :is(.stages-rail, .ask) { position: relative; inset: auto; flex: none; width: auto;
     max-width: none; padding: 0 var(--safe-r) 0 var(--safe-l); }
@@ -614,7 +633,7 @@
     width: auto; display: flex; flex-direction: column; padding: 0 var(--safe-r) 0 var(--safe-l); }
 }
 @media (max-width: 760px) {
-  .composed[data-instrument="emblems"] .composed-step { padding-top: 64px; bottom: calc(var(--safe-b) + 80px); }
+  .composed[data-instrument="emblems"] .composed-step { padding-top: var(--safe-t); bottom: calc(var(--safe-b) + 80px); }
   /* On a phone the wheel's name is the lit row's: the ring has the whole window. The rows three to a line. */
   .composed[data-instrument="emblems"] .calling-wheel { height: clamp(130px, 19vh, 220px); }
   .calling-wheel .wheel-ring { inset: 0; }

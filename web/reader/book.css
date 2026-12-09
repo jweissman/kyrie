@@ -28,13 +28,13 @@
    ground of its own, not grey on a picture; the two acts are the menu's rows. */
 .ending-page { position: absolute; inset: 0; overflow-y: auto; z-index: 3; display: block; padding: 0;
   background: linear-gradient(180deg, rgba(8, 9, 12, .97), rgba(12, 12, 15, .98)); color: var(--ivory); }
-.ending-head { position: absolute; left: 10%; top: max(72px, 9vh); width: 36%; max-width: 520px; }
+.ending-head { position: absolute; left: 10%; top: var(--page-top); width: 36%; max-width: 520px; }
 .ending-head .eyebrow { margin: 0 0 14px; font: 600 12px/1 var(--do); letter-spacing: var(--track-label); text-transform: uppercase;
   color: rgba(236, 230, 217, .78); }
 .ending-head .who { margin: 0; font: 300 clamp(40px, 5vw, 64px)/1.05 var(--do); color: var(--ivory); }
 .ending-head .what { margin: 14px 0 0; font: italic 400 19px/1.4 var(--told); color: rgba(236, 230, 217, .9); }
 /* What is told and the two rows in the frame's menu column (OR-380), as a step of a life and the scene stand. */
-.ending-col { position: absolute; left: auto; right: var(--menu-edge); width: var(--menu-rows); top: max(72px, 9vh); display: grid;
+.ending-col { position: absolute; left: auto; right: var(--menu-edge); width: var(--menu-rows); top: var(--page-top); display: grid;
   gap: 22px; padding-bottom: 60px; }
 .ending-told p { margin: 0 0 10px; font: 400 18px/1.55 var(--told); color: var(--ivory); }
 .ending-told p.how { font-size: 22px; line-height: 1.45; }
@@ -44,9 +44,14 @@
 .ending-did li { font: 400 16px/1.45 var(--told); color: rgba(236, 230, 217, .92); }
 .ending-fellows { margin: 0; font: italic 400 16px/1.45 var(--told); color: rgba(236, 230, 217, .88); }
 .ending-menu { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
-@media (max-width: 760px) {
+/* Upright or narrow, the head over what is told, one column: side by side, at 820 by 1180 the menu's column (nearly the
+   page's width) had stood over the head, the name under how it came to that (OR-8297's census). */
+@media (max-width: 899px), (orientation: portrait) {
   .ending-head, .ending-col { position: static; width: auto; max-width: none; padding: 0 var(--safe-r) 0 var(--safe-l); }
-  .ending-head { padding-top: 64px; padding-bottom: 20px; }
+  .ending-head { padding-top: 0; padding-bottom: 20px; }
+  /* What is told scrolls inside the safe zone: the zone's margins the page's own edges, outside what scrolls (a scroller
+     shows its padding, and Back to the title had stood in the outer tenth at 390). */
+  .ending-page { border-top: var(--safe-t) solid rgb(9, 10, 13); border-bottom: var(--safe-b) solid rgb(12, 12, 15); }
 }
 
 /* ---- The map: the whole screen, an illustrated hex crawl (Mission 18, the owner's correction). One palette, dusk

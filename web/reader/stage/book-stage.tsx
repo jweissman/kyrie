@@ -57,14 +57,14 @@ export class BookStage {
     const frame = app.state.frame!, ending = EndingPage.of(frame), did = ending.did;
     return (
       <div className="ending-page" id="page">
-        <header className="ending-head">
+        <header className="ending-head" {...PageFrame.slot('header')}>
           <p className="eyebrow">{Typography.curl(ending.title)}</p>
           <h1 className="who">{Typography.curl(ending.who)}</h1>
           {ending.what && <p className="what">{Typography.curl(ending.what)}</p>}
           <Stage.When frame={frame} />
         </header>
         <div className="ending-col">
-          <div className="ending-told">
+          <div className="ending-told" {...PageFrame.slot('narrative')}>
             {ending.lines.map((l, i) => <p key={i} className={i === 0 ? 'how' : undefined}>{Typography.curl(l)}</p>)}
           </div>
           {did.length > 0 && <section className="ending-did" aria-label="What you did">
