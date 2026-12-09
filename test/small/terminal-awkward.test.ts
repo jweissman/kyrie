@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Awkward } from '../support/awkward';
 import { Keyed } from '../support/keyed';
+import { Hythe } from '../support/hythe';
+import { Tiny } from '../support/tiny';
 import { Indicator } from '../../src/presentation/indicator';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { Signs } from '../../src/presentation/signs';
@@ -160,8 +162,11 @@ describe('the terminal\'s human mode, in the awkward world', () => {
     // Every turn struck with the first move; the turns at the last rat asked nothing.
     expect(turns.size).toBeGreaterThan(new Set(asked.map(f => f.menu)).size);
   });
+  // Aud's rolls are given here (srd-b-1224): under the SRD's hit die and modifier the ranger drawn had seven hit
+  // points, the rats could kill her, and a fight that could is not among the four the page leads with.
   it('fights through the same picker: the moves, a target, back to the moves', async () => {
-    const t = await Awkward.start();
+    const t = await Tiny.start(Awkward.kyr, { calendar: Hythe.calendar, earned: true, party: [{ ...Hythe.party[0]!,
+      rolled: { strength: 13, dexterity: 15, constitution: 14, intelligence: 10, wisdom: 12, charisma: 9 } }] });
     t.journey.put('party', 't__cellar');
     const k = await Keyed.play(t.session, ['return', 'return', 'left', 'return', 'return']);
     const titles = k.frames.map(f => f.menu.title ?? '');

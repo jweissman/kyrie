@@ -67,6 +67,8 @@ describe('a killing blow said only where it is a chance worth weighing', () => {
   const swarm = (hp = 10) => {
     const hero = new Content('w').character('warrior', 'w', 'fighters', 'human');
     hero.hp = hp;
+    // A warrior of so many hit points (her hit die and Constitution may give fewer, under the SRD's modifier).
+    hero.maxHp = Math.max(hero.maxHp, hp);
     hero.equipment.armorAc = 0;
     const rats = [0, 1, 2, 3, 4].map(i => new Content(`f${i}`).creature('rat', `f${i}`, 'goblins', 1));
     const battle = new Battle({ id: 'bout', combatants: [hero, ...rats], abilities: Content.abilities }, 'swarm');
@@ -75,8 +77,11 @@ describe('a killing blow said only where it is a chance worth weighing', () => {
     expect((battle.state.order ?? []).filter(id => id !== 'w').length).toBeGreaterThan(1);
     return battle;
   };
+  // Of ten at her turn: under the SRD's modifier the rats' first bites take two before it, so she comes in at twelve
+  // (srd-b-1224).
   it('is not said of five rats at a warrior of ten', () => {
-    const battle = swarm(), w = battle.state.combatants.find(f => f.id === 'w')!;
+    const battle = swarm(12), w = battle.state.combatants.find(f => f.id === 'w')!;
+    expect(w.hp).toBe(10);
     expect(PressOn.threat(battle).get('w')!.harm).toBeGreaterThanOrEqual(w.hp);
     const chance = Peril.chance(battle, w, Peril.aimed(battle, w));
     expect(chance).toBeGreaterThan(0);
