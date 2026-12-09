@@ -81,14 +81,22 @@ export class SceneActs {
     switch (type) {
       case 'person': case 'group': return words === undefined ? undefined : at.names.person(words);
       case 'place': return words === undefined ? undefined : at.names.place(words);
+      case 'belief': return words === undefined ? undefined : at.names.belief(words);
       case 'thing': return words === undefined ? undefined : at.names.thing(words) ?? one;
-      case 'integer': return words !== undefined && /^\d+$/.test(words) ? words : undefined;
+      case 'integer': return words === undefined ? undefined : /^\d+$/.test(words) ? words : this.count(words);
       case 'string': return words === undefined ? undefined : JSON.stringify(words);
       case 'dc': return one && (one.startsWith('dc_') ? one : `dc_${one.toLowerCase()}`);
       case 'thread': return words === undefined ? undefined : this.thread(words, at);
       case 'clue': return this.clue(at, told);
       default: return one;
     }
+  }
+  // A count said in words, to twenty (`Garrick owes you twelve coin`).
+  static readonly numbers = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  private static count(words: string): string | undefined {
+    const n = this.numbers.indexOf(words.trim().toLowerCase());
+    return n < 0 ? undefined : String(n);
   }
   // A thread named in brackets: a fact of the module's own, declared once.
   private static thread(words: string, at: SceneWhere): string {

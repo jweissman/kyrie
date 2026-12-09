@@ -123,7 +123,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // waits. The Third Night could say none of them without keeping when it came by hand (its friction 15, TTN-15).
   Relation stoodAt(group, place) exclusive. Measure arrivedAt(group). Measure lingered(group).
   // Where it stood as the world began, it has stood since the first watch; anywhere else, since it came.
-  Rule stood_first when company(?c) and at(?c, ?p) and not stoodAt(?c, ?q) { Assert stoodAt(?c, ?p). }
+  // Whether the company has stood anywhere yet, asked before where it stands: once it has, no move wakes it again.
+  Rule stood_first when company(?c) and not stoodAt(?c, ?q) and at(?c, ?p) { Assert stoodAt(?c, ?p). }
   Rule came_here when company(?c) and at(?c, ?p) and stoodAt(?c, ?q) and distinct(?p, ?q) {
     Assert stoodAt(?c, ?p). Set arrivedAt(?c) to watch(clock).
   }

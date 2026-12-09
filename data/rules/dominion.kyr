@@ -20,6 +20,17 @@ Module dominion "Who holds what, how a power stands toward a company, and how it
   Relation tolls(group, place).
   // Where a power buys on credit, and what it owes there.
   Relation credit(group, group). Measure owes(group, group).
+  // A debt as one concept (OR-8159; the corpus thread, gap 6): what one owes another (owes), by when (dueBy, a minute of
+  // the watch, where the debt has a day), called in once that is past and still owed: the creditor will not deal with
+  // the debtor (refusesService) until it is paid, and paid it is settled. Each asks first whom a debt is owed to
+  // (people's inDebtTo) or whether it is called in, so that a world with neither never wakes them. A debt paid is the
+  // payer's act (scene.mercy's pays).
+  Measure dueBy(group, group). Relation calledIn(group, group).
+  Rule called_in when inDebtTo(?d, ?c) and dueBy(?d, ?c) > 0 and not calledIn(?d, ?c) and owes(?d, ?c) > 0
+    and watch(clock) >= dueBy(?d, ?c) {
+    Assert calledIn(?d, ?c). Assert refusesService(?c, ?d).
+  }
+  Rule paid_up when calledIn(?d, ?c) and owes(?d, ?c) == 0 { Retract calledIn(?d, ?c). Retract refusesService(?c, ?d). }
   // What raiders, tithe-takers and foragers have taken from a place.
   Measure losses(place).
   // A stronghold its holder has left. A power that covets it sends the band it posts, by night, and holds it.

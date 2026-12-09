@@ -9,6 +9,10 @@ export class SceneNames {
   readonly cast: Named[] = [];
   readonly sets: Named[] = [];
   readonly things: Named[] = [];
+  // What the script's people may hold true and what tells for or against it (`claims:`, `facts:`), by the words the
+  // front matter keys each by ("the legend", "his hand shakes"): what a testimony names (`you tell the children that
+  // his hand shakes`).
+  readonly beliefs: Named[] = [];
   // Each person's pronoun, where their Kyr gives one (`Pronouns she.`): how a line of theirs is tagged in view.
   readonly pronouns = new Map<string, string>();
   static of(files: readonly SceneFile[]): SceneNames {
@@ -37,6 +41,12 @@ export class SceneNames {
       const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
       if (m) { this.add(this.things, m[1]!, m[2]?.trim() ?? SceneNames.titled(m[1]!), []); }
     }
+    for (const key of ['claims', 'facts']) {
+      for (const entry of SceneNames.list(f.front[key] ?? '')) {
+        const m = SceneNames.held.exec(entry);
+        if (m) { this.add(this.beliefs, SceneNames.ident(m[1]!), m[2]!.trim(), [m[1]!]); }
+      }
+    }
     for (const b of f.lead) { if (b.kind === 'fence') { this.declared(b.text); } }
     for (const page of f.pages) {
       if (page.kind === 'PERSON') {
@@ -53,6 +63,9 @@ export class SceneNames {
       for (const b of page.beats) { if (b.kind === 'fence') { this.declared(b.text); } }
     }
   }
+  // A claim or a fact in the front matter: the words it is known by, then in parentheses what it says and, after `;`,
+  // who holds it or what it tells for or against (`the legend (Garrick Thorne kills wolves; held by the children)`).
+  static readonly held = /^([^()]+?)\s*\(([^;()]+)(?:;([^()]*))?\)$/;
   // The name a PERSON's or THING's head gives: bare, to its first comma; or quoted, where it holds a comma of its own
   // (`PERSON finder: "Odo Pannick, Finder of Wendmouth", at well_square`; OR-7827).
   static readonly headName = String.raw`"(?:[^"\\]|\\.)*"|[^,"]+?`;
@@ -95,6 +108,7 @@ export class SceneNames {
       ?? among.find(n => this.bare(n.name).split(/[\s,]+/).includes(w));
   }
   person(words: string): string | undefined { return SceneNames.find(this.cast, words)?.id; }
+  belief(words: string): string | undefined { return SceneNames.find(this.beliefs, words)?.id; }
   place(words: string): string | undefined {
     return SceneNames.find(this.sets, words)?.id ?? (/^[a-z]\w*$/.test(words.trim()) ? words.trim() : undefined);
   }

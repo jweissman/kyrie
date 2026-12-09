@@ -34,7 +34,8 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
   Scenario: Payment and debt: what is paid, owed, counted and sold, as one concept
     Wanted: paid… in 10 adventures, counted… 10, sold… 6: private latches for a price met or a debt settled. One shared
       relation family (owes, paid, sold) with its laws (a debt defaults, a payment settles it, a sale moves the thing) | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
-    Status: open (10 Dec)
+    Status: open (10 Dec; 11 Dec, belief-1217: owes, a day, called in and paid are shared, test/small/debt-laws; the
+      sale and the corpus moved onto them are not)
 
 
   @OR-8160 @P2 @requirement
@@ -70,3 +71,30 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       adventure's knowledge reads and writes through belief.kyr (believes, conviction, refutes, heardOf, passesTo); the
       census counts adventures still on private knowledge relations, a ratchet that only falls | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
     Status: open (10 Dec)
+
+  Scenario: moves a belief by the world: a refuting fact heard shakes it, evidence heard of holds it firmer
+    Spec: test/small/belief-laws.test.ts
+    In: belief moved by the world
+    Test: shakes a claim a degree when a fact against it is heard, once, and the second such telling changes nothing
+    Sources: the corpus thread's first laws (doc/design/worked-example-2026-12-10-fading-hero.md, gaps 4 and 5; OR-8164,
+      OR-8158): data/rules/belief.kyr's refuted_heard (a refuting fact heard: a degree, once a fact, a reason kept),
+      borne_out (evidence heard of: a degree, to the third) and believed_again (one who doubts without a reason); on the
+      kernel and belief alone
+
+
+  Scenario: lets a script say what its people hold true and who is told what, lowered to belief.kyr's own
+    Spec: test/small/scene-belief.test.ts
+    In: claims and facts in a script's front matter, and testimony in its words
+    Test: plays the telling: the children shaken by the refuting fact through belief.kyr's own law
+    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gaps 2 and 3; OR-8164, OR-8158):
+      the dialect's `claims:` (who holds it, how firmly) and `facts:` (what each refutes or bears out), lowered by
+      packages/kyr-lang/src/scene-claims.ts; testimony phrases in data/rules/scene.mercy (`you tell {person} that
+      {told}`, `you hear {told}`) over belief.kyr's heardOf
+
+  Scenario: keeps a debt as one concept: owed by a day, called in once past, lifted once paid, said in a script's words
+    Spec: test/small/debt-laws.test.ts
+    In: a debt, owed by a day, called in, and paid
+    Test: calls a debt in once its day is past and still owed, and lifts it once paid
+    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gap 6; OR-8159): dominion.kyr's
+      owes with dueBy, called_in and paid_up over people's inDebtTo; scene.mercy's owedYou, youOwe, paysYou and youPay,
+      a count said in words to twenty

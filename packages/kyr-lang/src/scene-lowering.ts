@@ -8,6 +8,7 @@ import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneOptions } from './scene-options';
 import { SceneGlossary } from './scene-glossary';
+import { SceneClaims } from './scene-claims';
 import { SceneCounters } from './scene-counters';
 import { SceneHeads } from './scene-heads';
 import { SceneCast } from './scene-cast';
@@ -56,6 +57,8 @@ export class SceneLowering {
       // `gear: …`: the company's gear taken from it at the start, laid where the opening's manifest holds it, by the
       // opening's own slot ({held}: StockOpenings.write).
       if (f.front.gear) { declared.set('held', '{held}'); }
+      // `claims:` and `facts:`: what its people hold true, and what tells for or against it (belief.kyr).
+      for (const d of SceneClaims.lower(f.front, names, f.file)) { declared.set(`claim_${declared.size}`, d); }
       SceneHeads.glossary = glossary;
       try {
         // The cast in words (## Cast): each a Person, and what is so of them at the start.
