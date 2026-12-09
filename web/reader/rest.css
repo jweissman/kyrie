@@ -610,3 +610,43 @@
   .shell.scene-full .world-page.scale-scene .world-body > .focus.focus { padding: 12px 0; top: calc(var(--safe-t) - 12px);
     max-height: calc(var(--vh) - var(--safe-t) - var(--safe-y) - 52px); }
 }
+
+/* ---- The rows free (the owner, 11 December: "the menu action items -- why can't they be free, in their own space,
+   without any background? We can give them a subtle background if we have to but get them free, they're the
+   lifeblood"). The place's head and what is told stay on solid ground, the black square the owner asked for behind
+   the narration as behind the title; the panel itself is no longer a box: the rows stand on the painting in their own
+   space, each on a faint ground of its own so that it reads at any painting (held by the contact sheet's contrast
+   ratchet), the painting showing between them. ---- */
+.shell.scene-full .world-page.scale-scene .world-body > .focus.focus { background: none; }
+.shell.scene-full .world-page.scale-scene .focus .told-col { box-sizing: border-box; padding: 14px 18px;
+  background: var(--ground); }
+.shell.scene-full .world-page.scale-scene .focus [data-slot="menu"] { margin-top: 10px; display: flex;
+  flex-direction: column; gap: 6px; background: none; }
+:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
+  .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--ground) 74%, transparent); }
+:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
+  .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, color-mix(in oklab, var(--row-tone) var(--row-hover), var(--ground)) 82%,
+    transparent); }
+:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
+  .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled], [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, color-mix(in oklab, var(--row-tone) var(--row-lit), var(--ground)) 88%,
+    transparent); }
+:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
+  .choice-row.choice-row:is(.shut, [disabled], [aria-disabled="true"]) { background-color: color-mix(in oklab,
+    var(--ground) 74%, transparent); }
+/* What lies below the telling is said by a fade into its own black, not by a mask (a mask let the painting through the
+   square: the contact sheet, 11 December, the first line at 3.2:1), a sticky band of the ground at the foot within the
+   square's padding; what lies above is clipped at the square's top edge, on black (a band there lay across the first
+   line like a stroke through it). */
+.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col:is([data-more], [data-above]) {
+  mask-image: none; -webkit-mask-image: none; }
+.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-more]::after {
+  content: ''; position: sticky; z-index: 1; display: block; height: 14px; pointer-events: none;
+  bottom: 0; margin: 0 0 -14px; background: linear-gradient(0deg, var(--ground) 20%, transparent); }
+@media (max-width: 899px), (orientation: portrait) {
+  /* The telling's own square keeps its padding on a phone (a rule above sets the column's sides to nothing, for the
+     panel's box it no longer has). */
+  .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding: 12px 14px; }
+}
