@@ -891,4 +891,27 @@ Feature: Rows, lenses and the frame
     Test: stand out of the four: the way back on the compass, the person lens from the first page
     Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md)
     Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client
+
+  @OR-8296 @P1 @requirement
+  Scenario: The rail as one list: lenses in the fold, the diamond back, one highlight
+    Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on. Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8297 @P1 @requirement
+  Scenario: The frame's geometry census: no two slots overlap, no text under a slot, every slot in the zone
+    Wanted: On every page of the contact sheets at 1280, 820 and 390, the frame's slots measured as boxes; an overlap, text under another slot or a slot outside the safe zone a breach named by page and size; held to a ratchet that only falls, at zero once reached. Acceptance: the census run in the contact sheets' workflow, its first reading recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8298 @P2 @requirement
+  Scenario: One page template: page-specific placements counted and falling
+    Wanted: The CSS rules that place a frame slot by a page's own class or a size counted (rest.css alone over 650 lines of overrides); a ratchet that only falls as pages move onto PageFrame's one grid, placed by the frame from the engine's hints. Acceptance: the count recorded and held, the resting scene and the character page the first moved | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8299 @P1 @requirement
+  Scenario: The Atlas's honesty census: every mark a row carries kept by pressing it
+    Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
     When: M22-beta, Game
