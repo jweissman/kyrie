@@ -190,7 +190,8 @@
     "types": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts"]},
     "exclusive": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts", "packages/kyr-lang/src/kyr-interpreter.ts"]},
     "most": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},
-    "roles": {"tier": "tooling", "by": ["packages/kyr-lang/src/module-diagnostic-text.ts"]}
+    "roles": {"tier": "tooling", "by": ["packages/kyr-lang/src/module-diagnostic-text.ts"]},
+    "private": {"tier": "tooling", "by": ["packages/kyr-lang/src/world-constructs.ts", "src/campaign/consequence-policy.ts"], "row": "OR-8131", "note": "bookkeeping its schema keeps: counted silent by the continuity census, never told"}
   },
   "Query": {
     "name": {"tier": "reference", "by": ["packages/kyr-lang/src/query-modes.ts", "packages/kyr-lang/src/asking.ts"]},

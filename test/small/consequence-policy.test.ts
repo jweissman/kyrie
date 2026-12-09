@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { ActConsequence } from '../../src/campaign/act-consequences';
 import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
+import { ModuleParser } from 'kyr-lang';
 
 // Every change an act commits is told, covered, merged, deferred or silent (the critical path review of 9 December):
 // by the act's consequences where the engine tells it, by the kernel's table, or by a witness of its authored telling
@@ -20,11 +21,14 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     expect(ConsequencePolicy.classify('- untilDark(clock) = 78', [], 'party')).toBe('silent');
   });
   it('covers a module\'s fact only by a witness of its telling, and counts one of none as assumed', () => {
-    const authored = { wrote: new Map([['drove__paid', 'drove__pay']]), perceived: new Map([['drove__seen', 'drove__o']]) };
+    const authored = { wrote: new Map([['drove__paid', 'act:drove__pay']]), perceived: new Map([['drove__seen', 'drove__o']]),
+      kept: new Set(['drove__asked']) };
     expect(ConsequencePolicy.witnessed('+ drove__paid(party)', [], 'party', authored))
       .toEqual({ class: 'covered', witness: 'act:drove__pay' });
     expect(ConsequencePolicy.witnessed('+ drove__seen(party)', [], 'party', authored))
       .toEqual({ class: 'covered', witness: 'observation:drove__o' });
+    expect(ConsequencePolicy.witnessed('+ drove__asked(party)', [], 'party', authored))
+      .toEqual({ class: 'silent', witness: 'private' });
     expect(ConsequencePolicy.witnessed('+ drove__owed(party)', [], 'party', authored))
       .toEqual({ class: 'assumed', witness: 'none' });
     const t = ConsequencePolicy.tally(['+ drove__owed(party)', '- untilDark(clock) = 78'], [], 'party', authored);
@@ -35,14 +39,30 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     const act = { id: 'drove__pay', success: [{ kind: 'assert' as const, call: call('drove__paid') }], failure: [] };
     const o = { id: 'drove__o', place: 'yard', text: 'The drover nods.',
       when: { kind: 'not' as const, value: call('drove__owed') } };
-    const module = { actions: [act], observations: [o] } as never;
-    const a = ConsequencePolicy.authored(module, { action: 'drove__pay', result: 'success', response: 'Paid.',
-      perceptions: [{ id: 'drove__o@yard' }] });
-    expect([[...a.wrote], [...a.perceived]]).toEqual([[['drove__paid', 'drove__pay']], [['drove__owed', 'drove__o']]]);
+    const rule = { id: 'drove__thanks', when: call('drove__paid'), say: 'Bran grips your hand.',
+      effects: [{ kind: 'assert' as const, call: call('drove__thanked') }] };
+    const module = { actions: [act], observations: [o], rules: [rule], relations: [], measures: [] } as never;
+    const a = ConsequencePolicy.authored(module, { action: 'drove__pay(party,yard)', result: 'success',
+      response: 'Paid.', perceptions: [{ id: 'drove__o@yard' }, { id: 'drove__thanks' }] });
+    expect([[...a.wrote], [...a.perceived]]).toEqual([[['drove__paid', 'act:drove__pay'],
+      ['drove__thanked', 'rule:drove__thanks']], [['drove__owed', 'drove__o']]]);
     expect([...ConsequencePolicy.authored(module, { action: 'drove__pay', result: 'success' }).wrote]).toEqual([]);
   });
   it('leaves a kernel fact of no class unclassified', () => {
     expect(ConsequencePolicy.tally(['+ knows(party, seam)', '+ omen(party)'], [], 'party'))
       .toMatchObject({ classes: new Map([['covered', 1]]), unclassified: ['+ omen(party)'] });
+  });
+  it('reads a relation or measure its schema keeps private, as Kyr declares it', () => {
+    const m = ModuleParser.parse('Module m "M" { Relation asked(group) private. Relation told(group). '
+      + 'Measure tries(group) at most 3 private. Goal false. }');
+    expect(m.relations.map(r => [r.name, r.private ?? false])).toEqual([['asked', true], ['told', false]]);
+    const a = ConsequencePolicy.authored(m, { action: 'none', result: 'success' });
+    expect([...a.kept]).toEqual(['asked', 'tries']);
+  });
+  it('keeps the latches the language lowers private: an event\'s once, a topic put once', () => {
+    const m = ModuleParser.parse('Module m "M" { Entity party: group "You". Entity yard: place "Yard". '
+      + 'Entity bran: person "Bran". Event gate_shut at yard when true "The gate bangs shut.". '
+      + 'Topic bran_ask with bran "Ask Bran the way" when true once { Says "West.". } Goal false. }');
+    expect(m.relations.filter(r => r.private).map(r => r.name).sort()).toEqual(['once_gate_shut', 'said_bran_ask']);
   });
 });

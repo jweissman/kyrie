@@ -370,7 +370,7 @@ export class WorldConstructs {
   // An event happens once, when its condition first holds, and is perceived only by those at its anchor.
   static event(context: VocabularyContext, module: Module, e: EventSpec) {
     const latch = `once_${e.id}`;
-    module.relations.push({ name: latch, types: [], exclusive: false });
+    module.relations.push({ name: latch, types: [], exclusive: false, private: true });
     (module.rules ??= []).push({ id: e.id, when: { kind: 'and', left: e.when,
       right: { kind: 'not', value: { kind: 'call', name: latch, args: [] } } },
     effects: [{ kind: 'assert', call: { kind: 'call', name: latch, args: [] } }, ...e.effects], say: e.text,
@@ -416,7 +416,7 @@ export class WorldConstructs {
     const put = { kind: 'call' as const, name: `said_${question}`, args: [] };
     const given = { kind: 'call' as const, name: `answered_${question}`, args: [] };
     if (!module.relations.some(r => r.name === given.name)) {
-      module.relations.push({ name: given.name, types: [], exclusive: false });
+      module.relations.push({ name: given.name, types: [], exclusive: false, private: true });
     }
     action.requires = { kind: 'and', left: action.requires,
       right: { kind: 'and', left: put, right: { kind: 'not', value: given } } };
@@ -428,14 +428,14 @@ export class WorldConstructs {
   static tried(module: Module, action: Module['actions'][number]) {
     const parameters = action.parameters ?? [], latch = `tried_${action.id}`;
     const call = { kind: 'call' as const, name: latch, args: parameters.map(p => p.name) };
-    module.relations.push({ name: latch, types: parameters.map(p => p.type), exclusive: false });
+    module.relations.push({ name: latch, types: parameters.map(p => p.type), exclusive: false, private: true });
     action.requires = { kind: 'and', left: action.requires, right: { kind: 'not', value: call } };
     action.success = [...action.success, { kind: 'assert', call }];
     action.failure = [...action.failure, { kind: 'assert', call }];
   }
   static once(module: Module, action: Module['actions'][number]) {
     const latch = `said_${action.id}`;
-    module.relations.push({ name: latch, types: [], exclusive: false });
+    module.relations.push({ name: latch, types: [], exclusive: false, private: true });
     action.requires = { kind: 'and', left: action.requires, right: { kind: 'not', value: { kind: 'call', name: latch, args: [] } } };
     action.success = [...action.success, { kind: 'assert', call: { kind: 'call', name: latch, args: [] } }];
   }
