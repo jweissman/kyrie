@@ -863,3 +863,27 @@ Feature: Rows, lenses and the frame
     Spec: test/features/interface/attention-lifecycle.pin.test.ts
     In: Interface › The lifecycle of attention and commitment
     Test: catches a page that undoes its own focus (the sky's old return after three seconds over no row)
+
+  @OR-8296 @P1 @requirement
+  Scenario: The rail as one list: lenses in the fold, the diamond back, one highlight
+    Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on. Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8297 @P1 @requirement
+  Scenario: The frame's geometry census: no two slots overlap, no text under a slot, every slot in the zone
+    Wanted: On every page of the contact sheets at 1280, 820 and 390, the frame's slots measured as boxes; an overlap, text under another slot or a slot outside the safe zone a breach named by page and size; held to a ratchet that only falls, at zero once reached. Acceptance: the census run in the contact sheets' workflow, its first reading recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8298 @P2 @requirement
+  Scenario: One page template: page-specific placements counted and falling
+    Wanted: The CSS rules that place a frame slot by a page's own class or a size counted (rest.css alone over 650 lines of overrides); a ratchet that only falls as pages move onto PageFrame's one grid, placed by the frame from the engine's hints. Acceptance: the count recorded and held, the resting scene and the character page the first moved | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8299 @P1 @requirement
+  Scenario: The Atlas's honesty census: every mark a row carries kept by pressing it
+    Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
