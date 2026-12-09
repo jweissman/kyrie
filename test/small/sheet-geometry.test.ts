@@ -7,7 +7,7 @@ describe('the frame\'s geometry census', () => {
   const piece = (slot: string, kind: Piece['kind'], rect: Piece['rect']): Piece => ({ slot, kind, rect, where: 'div' });
   it('names a line of the narrative under the title block, once for the pair however many lines', () => {
     const found = SheetGeometry.breaches({ pieces: [piece('title', 'ground', [100, 60, 400, 140]),
-      piece('narrative', 'text', [120, 180, 300, 24]), piece('narrative', 'text', [120, 190, 300, 24])] });
+      piece('narrative', 'text', [120, 180, 300, 24]), piece('narrative', 'text', [120, 204, 300, 24])] });
     expect(found.breaches.map(b => [b.kind, b.slots])).toEqual([['text', ['narrative', 'title']]]);
     expect(found.slots).toEqual(['narrative', 'title']);
   });
@@ -21,5 +21,12 @@ describe('the frame\'s geometry census', () => {
     const found = SheetGeometry.breaches({ pieces: [piece('menu', 'ground', [0, 0, 100, 100]),
       piece('menu', 'text', [10, 10, 50, 20]), piece('rail', 'touch', [99, 0, 40, 40])] });
     expect(found.breaches).toEqual([]);
+  });
+  it('names two lines of one slot drawn over each other, not the lines of one paragraph that touch', () => {
+    const found = SheetGeometry.breaches({ pieces: [piece('unslotted', 'text', [80, 100, 300, 24]),
+      piece('unslotted', 'text', [80, 108, 400, 24]), piece('narrative', 'text', [80, 300, 300, 24]),
+      piece('narrative', 'text', [80, 321, 300, 24])] });
+    expect(found.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['text unslotted']);
+    expect(found.slots).toEqual(['narrative']);
   });
 });
