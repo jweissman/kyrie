@@ -21,6 +21,9 @@ git -C "$R" worktree add -q --detach "$G" "$sha" && cd "$G" && bun install --fro
 "$L/../machine/cache-seed.sh" in "$G"
 done_() { cd /; git -C "$R" worktree remove --force "$G"; exit "$1"; }
 "$L/rebase-register.sh" >> "$S/${TAG}-run.log" 2>&1 || { echo "rebase exit $?" >> "$S/${TAG}-run.log"; done_ 1; }
+# Installed again from the tree as rebased: a branch made before main's package.json moved had installed its own, and
+# the gate then ran main's scripts without main's tools (12 December: tsgo, check:fast exit 127 on two landings).
+bun install --frozen-lockfile > /dev/null 2>&1 || { echo "install after rebase failed" >> "$S/${TAG}-run.log"; done_ 1; }
 "$L/reverts-guard.sh" >> "$S/${TAG}-run.log" 2>&1 || { echo "reverts guard exit $?" >> "$S/${TAG}-run.log"; done_ 1; }
 for g in check:fast test:small; do
   "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?
