@@ -82,7 +82,7 @@
       { "species": "rat", "count": 5, "label": "the rats", "role": "rats that live on what the mound gives up", "temperament": "wary" },
       { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the passage roof", "temperament": "wary" },
       { "ancestry": "human", "calling": "thief", "count": 3, "label": "the grave-robbers", "role": "grave-robbers working the passage-grave", "temperament": "wary" },
-      { "species": "beetle", "count": 3, "label": "the beetles", "role": "beetles as big as a hand, among the bones", "temperament": "wary" },
+      { "species": "beetle/fire", "count": 3, "label": "the beetles", "role": "beetles as long as a forearm, red light in the glands over their eyes, among the bones", "temperament": "wary" },
       { "species": "zombie", "count": 2, "label": "the dead of the mound", "role": "the barrow's dead, risen and going nowhere", "temperament": "savage" }
     ] },
     { "depth": 1, "groups": [
