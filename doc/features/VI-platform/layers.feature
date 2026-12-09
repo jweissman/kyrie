@@ -743,3 +743,9 @@ Feature: Architecture and layers
     Wanted: Each of the 47 files at src's root moved to the folder of the layer the import lint places it in, after the packages' order (platform-separation.md) so no file moves twice. Acceptance: src's root holds Kyrie.ts and folders alone; the lint's baseline does not rise | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
     Status: open (12 Dec)
     When: M23, Instruments
+
+  @OR-8360 @P2 @requirement
+  Scenario: No generated code in the language's core: the grammars read from their source
+    Wanted: kyr-lang's parser keeps no generated artefact committed beside its grammars: each of its five grammars (Kyr, KyrEffect, KyrQuick, Mercy, Scene) is read from its .ohm source, or its recipe built at install as an output (scripts/generated-outputs.json), never committed; the same held for the runtime's core. Measured first: the cold-start cost of reading a grammar from source against its recipe. Acceptance: no *.recipe.json or *.recipe.d.json.ts in git under packages/kyr-lang/src; the cold start not regressed past its band | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md)
+    Status: open (12 Dec)
+    When: M23, Instruments
