@@ -570,6 +570,11 @@
   :root .fight.layout-field > .slot > .moves { grid-column: 2; grid-row: 6; align-self: stretch; min-height: 0;
     overflow-y: auto; padding-top: 0; }
 }
+/* What is told on the dark at every size, never on the painting showing through beneath it (OR-506, as the scene's
+   panel and a conversation's words): the older blows in the faint ink and what is coming in the dim had stood at 2.7
+   and 3.9:1 over the bailey's painting at 1280 by 800, once the contact sheets' hour walk came to its fight. */
+:root .fight.layout-field .telling > :is(.telling-head, .beat) { background: var(--ground); padding-left: 12px;
+  padding-right: 12px; }
 /* The hand scrolls within itself, its foot at the safe zone's foot: the zone's margin outside its box, never padding
    inside it (a scroller shows its padding, and the last row, "Let Roger fight this turn", had been drawn in the outer
    tenth at every size: OR-8297's census). Its fade says there is more (Scrolled). */
