@@ -151,3 +151,14 @@ Feature: Towns and their frames
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: World › The fading folk hero
     Test: told, shakes the children's legend by what they heard, and pays nothing
+
+  @OR-8172 @P2 @requirement
+  Scenario: Elara's house a first planning page: a few distinct ways on, each with its cost and likely consequence
+    Wanted: At Elara's house the fork is strong but not explicit (the open-ended playthrough, 8 December): woundwort,
+      the map, the boar, Morrow's riders and hiring on are each there, but not how they change one another. Its few
+      distinct ways on (prepare for woundwort, buy the map, look into Morrow's riders, take the tally-board's work)
+      said with what each costs and what it is likely to change, within the four rows (OR-8098), from what the
+      character knows. Acceptance: the house's page at the golden walk's arrival offers those ways, each said with a
+      cost or consequence the world then honours | the open-ended playthrough, 8 December
+    Status: open (11 Dec)
+    When: M22-beta, Game

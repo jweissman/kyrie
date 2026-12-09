@@ -145,3 +145,15 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Spec: test/features/world/the-purse-by-standing.pin.test.ts
     In: World › The purse by standing
     Test: rises by level as the Dungeon Master's Guide's starting wealth does
+
+  @OR-8170 @P1 @requirement
+  Scenario: The first expedition makes the second: a choice in town changes the preparation, the preparation the trip
+    Wanted: Conversion, the missing proof of the owner's open-ended cold play (doc/reviews/2026-12-08-open-ended-playthrough.md,
+      Copilot, careful cold play, 8 December): coin appeared but no purchase changed an expedition's outcome. From
+      Elara's house in Broadbourne: Petronel's five-coin map reveals a way or a warning that changes the woundwort
+      trip; the woundwort brought home changes Elara's, a companion's or a patient's situation at once; success in the
+      woods opens a way, a person or a job the first trip had not. Acceptance: a seeded headless walk from Elara's house
+      that buys the map, gathers woundwort and returns, each step read later by the world (a way, a price, a person),
+      and the same walk without the map the poorer for it | the open-ended playthrough, 8 December
+    Status: open (11 Dec)
+    When: M22-beta, Game

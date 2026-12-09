@@ -593,3 +593,15 @@ Feature: Fights that cost
       pass over data/catalog/orsino for content no proof slice carries, each listed with what would prove it; no
       catalogue import | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
     Status: open (9 Dec)
+
+  @OR-8171 @P1 @requirement
+  Scenario: One beat of a fight made legible, and the rounds that change nothing kept short
+    Wanted: The yard against Morrow (the open-ended playthrough, 8 December): several rounds of misses and full bars,
+      only attack names varying, until Charge stunned him. Before a fight, the decisive thing said in physical terms
+      (a lane to charge, a stance, a limb, cover, a companion's part); during it, the page leads with what changed (a
+      weakness opened, a position, a stun, cover lost, a companion in danger, a way to retreat), the misses folded.
+      Acceptance: the yard's fight read headlessly says its decisive thing before the first round, and no two
+      consecutive rounds of the golden walk's fights are said alike; beside OR-8129 | the open-ended playthrough,
+      8 December
+    Status: open (11 Dec)
+    When: M22-beta, Game
