@@ -53,3 +53,9 @@ Feature: Voices and dialogue
       stabs (Cosmopolite) | the owner, OR-7724's remainder
     Status: open (5 Dec)
     When: M23, World
+
+  @OR-8359 @P2 @direction
+  Scenario: Jokes and puzzles as generated forms, by register, culture and rival
+    Wanted: The voicing made general: a joke as a form with holes (a structure, a register, a butt), filled by Deem by the teller's culture and its regional rivals, its tone by the moment (and mood whiplash where the scene is grave); a library of puzzle forms beyond riddles (ciphers, weights, ferrying, locks of words, codes in a place's own things), each generated with its answer checked; both drawn in talk and in places. Acceptance: a census of distinct jokes and puzzles over the reference seeds, a floor that only rises, and none repeated in a first hour | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md)
+    Status: open (12 Dec)
+    When: M23, World

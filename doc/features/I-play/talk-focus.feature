@@ -169,3 +169,9 @@ Feature: Conversation held to its focus
       status says (exchanges with progression; asking anyone of one's own aim): a capability wanted, no claimed
       contract observed broken
     When: M21, playability
+
+  @OR-8358 @P2 @direction
+  Scenario: Talk as a query of the world: anyone asked what they would know
+    Wanted: Any person may be asked a question the world can answer ("where's the nearest smith?", "who buys furs?", "is there a healer near?"), answered from what that person would know (their place, their trade, their bonds, what they have seen and heard), in their voice, and shaped by what the company needs now (hurt: the healer; poor: work; lost: the road); a wrong or partial answer where they know no better, never the system's omniscience. One query layer over what is known (OR-7718), asked through talk. Acceptance: in the reference town, three people asked the same question answer by what each would know | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md)
+    Status: open (12 Dec)
+    When: M23, Game
