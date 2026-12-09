@@ -871,3 +871,15 @@ Feature: Rows, lenses and the frame
       390 looked at, page by page, its contrast ratchet held | the owner, 11 December (asks/2026-12-11-resting-scene.md)
     Status: open (11 Dec)
     When: M22-beta, Game
+
+  @OR-8197 @P1 @requirement
+  Scenario: On a phone the rail on top with the game menu in it, the four rows pinned to the foot
+    Wanted: On a phone (390 by 844): the rail at the top of the page, the game menu (GAME) one of its marks rather than a hamburger of its own; the four rows pinned to the foot of the page inside the safe zone, the telling above them. Acceptance: a contact sheet at 390 looked at page by page, the safe-zone and contrast ratchets held, test/small four-rows guards green | the owner, 11 December (asks/2026-12-11-resting-scene.md)
+    Status: open (11 Dec)
+    When: M22-beta, Game
+
+  @OR-8198 @P1 @requirement
+  Scenario: Back and Yourself out of the four: a way back on the compass, the person lens from the start
+    Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md)
+    Status: open (11 Dec)
+    When: M22-beta, Game
