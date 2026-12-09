@@ -76,8 +76,9 @@ describe('a mage in the king-barrow', () => {
     expect(Barrow.seen(s)).toContain('You have read the words cut on the passage stone.');
   }, 60000);
   it('sets out with the dew on the grass only early in the morning', () => {
-    const early = Voice.tiers('journey-depart', { time: 'morning', sky: 'fair', light: 'early' }).flat();
-    const late = Voice.tiers('journey-depart', { time: 'morning', sky: 'fair' }).flat();
+    // By land, as the setting out says it (by: land or water, OR-7225).
+    const early = Voice.tiers('journey-depart', { time: 'morning', sky: 'fair', light: 'early', by: 'land' }).flat();
+    const late = Voice.tiers('journey-depart', { time: 'morning', sky: 'fair', by: 'land' }).flat();
     expect(early.some(l => /dew/.test(l.text))).toBe(true);
     expect(late.some(l => /dew|shadow long/.test(l.text))).toBe(false);
   });
