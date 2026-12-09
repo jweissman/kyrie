@@ -59,8 +59,11 @@ export class LocalKinds {
     const name = Canon.resolve('species', spec.like), body = this.species[name] ?? Canon.species[name];
     if (!body && !Canon.isBody(spec.like)) { throw new Error(`Species ${spec.id} is like ${spec.like}, which is no species`); }
     const base = body ?? Canon.creature(spec.like);
+    // Its own description is its looks (OR-2429): merged over its model (Canon.creature), the model's looks had been
+    // said of it, a sweeping-engine like a rat told as "a brown rat of the barns".
     return { name: spec.name, description: spec.description ?? base.description,
-      variantOf: spec.like, ...spec.temperament ? { temperament: spec.temperament } : {},
+      ...spec.description ? { looks: spec.description } : {}, variantOf: spec.like,
+      ...spec.temperament ? { temperament: spec.temperament } : {},
       ...spec.habitats ? { habitats: spec.habitats } : {},
       source: { kyr: true, notes: `Declared by the module ${module}.` } };
   }
