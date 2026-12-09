@@ -20,6 +20,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // diggers under every kind of deep, not the barrow's alone, and wren's country holds workings (w9's adit) whose
 // newcomers wait from the start, so the world's key moves at the first step; the three steps (the green, the shrine,
 // the climb to its view) go nowhere near them, and it comes where it came.
+// Re-pinned again, 11 December (arcana-1219, OR-8179): a lesser arcanum, Autumn, rolled in the grand treasure tier,
+// moves the world's key at the first step; the three steps go nowhere near a grand hoard, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
