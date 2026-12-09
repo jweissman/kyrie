@@ -17,7 +17,8 @@ export class Typography {
   // entry it opens; a plain client gives its label alone.
   static spans(text: string): { text: string; stressed?: true; link?: string }[] {
     if (!Wikilinks.has(text)) { return this.stressed(text); }
-    return Wikilinks.spans(text).flatMap(s => s.link ? [{ text: s.text, link: s.link }] : this.stressed(s.text));
+    return Wikilinks.spans(text).flatMap<{ text: string; stressed?: true; link?: string }>(s =>
+      s.link ? [{ text: s.text, link: s.link }] : this.stressed(s.text));
   }
   private static stressed(text: string): { text: string; stressed?: true }[] {
     const out: { text: string; stressed?: true }[] = [];

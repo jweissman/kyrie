@@ -79,6 +79,27 @@ run 8 to 15 minutes past the rest; the branch's own push started no run.
    check:fast it passes (a seed at most one landing behind), and gates in one fixed worktree (wt-gate) whose ESLint
    cache the seed keeps.
 
+8. **check:fast typechecks with TypeScript 7's native compiler** (tsgo, @typescript/native-preview, which the owner
+   added on 12 December). Measured cold on the whole tree:
+
+   | Project | tsc 5.9 | tsgo 7 |
+   |---|---|---|
+   | root (5,225 files) | 2.3–2.6 GB, 41–53 s | 2.3 GB, 6.7 s |
+   | web (1,884 files) | 1.1–1.3 GB, 18–19 s | 1.0 GB, 2.7 s |
+
+   Two differences mended so both pass: the ambient types named in tsconfig.json (TypeScript 7 includes no @types
+   package unless named; 5.9 had included every one installed, three.js's and WebXR's globals in the root's program),
+   and one flatMap's element type said (src/presentation/typography.ts: 7 infers a union of arrays where 5.9 had
+   widened). CI's `typecheck` stays tsc 5.9, the parity check until 7 is released; ESLint's typed rules keep their own
+   TypeScript 5.9 (typescript-eslint), so the two never meet. Memory is the same; the time falls about sevenfold.
+
+   **Not taken, measured:** kyr-lang as a prebuilt library (project references) would take 15,000 of the 352,000 lines
+   tsc reads out of its program, a few per cent: the program is the tests, the scripts and src itself. Every importer
+   already names it `kyr-lang` (1,053 files, none by a path into packages/); renaming it `@kyr/lang` is mechanical when
+   the packages are lifted. Untyped JSON (a `.d.json.ts` beside each large data file, so tsc reads a declared type and
+   never parses the data) would save about 400 MB and a few seconds of tsc's; with tsgo's 9 s it is not worth the
+   churn of typing each importer.
+
 ## Proposed (not yet done)
 
 - **Split the declarations test** ("a drawn country's declarations made as values", 139 s) by country, as the gold's

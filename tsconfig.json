@@ -18,6 +18,9 @@
     // Best practices
     "strict": true,
     "skipLibCheck": true,
+    // The ambient types named (TypeScript 7 includes none by default; 5.9 included every @types package installed,
+    // three.js's and WebXR's globals in the root's program too). A module's own types come with its import.
+    "types": ["bun", "node"],
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
