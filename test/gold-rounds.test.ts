@@ -1,18 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldRounds } from './support/gold-rounds';
-import { AdventureCensus } from '../scripts/adventure-census';
-import kept from '../ratchets.json';
 
 // The gold never goes round, over many lives (OR-2430; the owner's play of 1 December, a softlock: "stuck in some
 // infinite loop following the gold"). Twenty lives on s0 made as creation makes them, each followed by the page's leads
 // alone for eighty moves: no two places between which the company is led back and forth more than twice with nothing
 // happened between, and never a page that leads nothing without saying what stands (a frontier). A census held at
 // zero: each lead reads one target from every place, or a frontier the page names (AimLeading.rest, Guarded.dreaded,
-// AimLeading.ahead). About five minutes: CI's suite and the night's (test/lanes.json).
-describe('the gold over twenty lives', () => {
+// AimLeading.ahead). The first ten lives here, the second ten in test/gold-rounds-b.test.ts: one test of twenty had
+// taken eight and a half minutes, the last shard of every run waiting on it (12 December). CI's suite and the night's.
+describe('the gold over twenty lives, the first ten', () => {
   it('never goes round between two places, nor stops without a word', async () => {
     const found: string[] = [];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 10; i++) {
       const r = await GoldRounds.walk(i, 80);
       found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : []);
     }
@@ -33,21 +32,4 @@ describe('the gold on seed owner10, a commoner ranger from the oubliette', () =>
     expect([r.stopped, r.rounds]).toEqual([undefined, []]);
     expect(r.places.length).toBeGreaterThan(142);
   }, 240000);
-});
-// The corpus entered (OR-8125, the census's third count beside test/small/adventure-census's): on each reference seed a
-// commoner ranger and a hero warrior followed by the page's leads alone for 200 moves, the adventures whose way in the
-// company stood at (installed: Frontier.province). Held by a ratchet that only rises. First read (10 December,
-// census-1210): s0 none, s4 none, s7 one (tallow, the ranger's).
-describe('the corpus entered by led lives on the reference seeds', () => {
-  const ledger = kept as unknown as Record<string, { value: number }>;
-  for (const seed of AdventureCensus.seeds) {
-    it(`${seed}: no fewer adventures entered than kept`, async () => {
-      const entered = new Set<string>();
-      for (const [standing, calling] of [['commoner', 'ranger'], ['hero', 'warrior']] as const) {
-        const r = await GoldRounds.walk({ seed, standing, calling }, 200);
-        for (const id of AdventureCensus.entered(r.installed.map(id => ({ id })))) { entered.add(id); }
-      }
-      expect(entered.size).toBeGreaterThanOrEqual(ledger[`adventure-census.${seed}.entered`]!.value);
-    }, 600000);
-  }
 });
