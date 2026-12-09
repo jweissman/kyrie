@@ -314,7 +314,7 @@ Feature: Spellcasting
   @OR-8333 @P2 @requirement
   Scenario: The SRD's missing conditions: dazzled, blinded, fascinated, shaken, frightened, confused, sickened, nauseated, stunned, mad
     Wanted: The conditions the SRD's spells and the lights family rest on, none of which data/catalog/conditions.json has (62 today): each with its SRD effect on rolls and actions, its duration and what ends it, and a fragment spec each (a Kyr fragment with a minimal prelude, no world). Acceptance: each condition applied and ended in a fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
-    Status: open (12 Dec)
+    Status: duplicate (12 Dec): split into OR-8344 to OR-8347; the conditions exist in Orsino's catalogue, scoped to a fight and graded against Orsino (doc/design/conditions-2026-12-12.md)
     When: M22-beta, Game
 
   @OR-8334 @P2 @requirement
@@ -376,3 +376,21 @@ Feature: Spellcasting
     Wanted: The candle's first proof before any chandler exists: a gold candle rolled on the barrow's treasure table; lit, set down, its place candlelit, each of the company's acts a turn, everyone in its light healed 1d6 a turn; snuffed and lit again, its turns a budget. Acceptance: a fragment with a candle burnt through its turns; the barrow's table draws it on some seeds | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
     Status: open (12 Dec)
     When: M23, Game
+
+  @OR-8348 @P3 @direction
+  Scenario: The sonic caster, a first slice: ghost sound, keening, jarring and still tones, shout; the Resonant start
+    Wanted: The stem and four of the family met in the reference game, each heard: a sonic spell carries through its place and beyond (the build that can't sneak); silence ends the family. Then the Resonant start through the oubliette. Needs the conditions (OR-8345, OR-8346) and hearing as a state. Acceptance: each spell's defining behaviour pinned; a sonic spell cast in the cellar heard in the yard | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Game
+
+  @OR-8349 @P3 @direction
+  Scenario: The Bellwright: bells that ring by turns, the Chandler's counterpart
+    Wanted: Bronze (an alarm), silver (the dead turned), iron (a door, lock or chain shattered a turn), glass (fascinated), lead (the dead bell, silence); entered at a foundry; the bronze handbell found on a treasure table first, as a ringing item. Acceptance: the handbell rung through its turns in a fragment, then a Bellwright's life casting and ringing each | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, Game
+
+  @OR-8350 @P3 @direction
+  Scenario: The six instruments, the chords and anthems, the knell, and the Lost Chord
+    Wanted: The foci (voice, bell, drum, horn, strings, pipe), each favouring a tone family with a tone of its own; the chords (stunning, shattering, countering, binding, resonant) and anthems; thunderclap and the knell; the Lost Chord's seven notes, sounded once to retune a hex for a season, written to the world. Acceptance: each piece pinned as it comes; the Lost Chord's season read by the world | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M25, Game

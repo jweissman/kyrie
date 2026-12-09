@@ -605,3 +605,27 @@ Feature: Fights that cost
       8 December
     Status: open (11 Dec)
     When: M22-beta, Game
+
+  @OR-8344 @P1 @requirement
+  Scenario: Every SRD condition graded against the SRD, in one census
+    Wanted: Each of the SRD's conditions read against both catalogues (data/catalog/conditions.json, data/catalog/orsino/conditions.json) and graded faithful, adapted (the difference said), divergent or absent; each record carrying its SRD grade beside its Orsino source; held as a ratchet (the absent and divergent only fall), in the SRD ledger's one contract. Acceptance: the census and its ratchet in test/small | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8345 @P1 @requirement
+  Scenario: The divergent conditions mended to the SRD: prone, paralyzed, deafened, blinded, fatigue, entangled
+    Wanted: Prone as the SRD's (−4 melee attacks, +4 AC against ranged, −4 against melee, a move action to stand) instead of no actions; paralyzed helpless; deafened's −4 initiative and verbal spell failure instead of sonic resistance; blinded's miss chance, lost Dexterity and half speed; fatigue's and entangled's numbers. The modifiers they need added (a miss chance, Dexterity lost to AC, actions limited, speed, spell failure, helpless), each proved in a fragment. Then the SRD wolf's trip restored. Acceptance: each condition's fragment; the world gate read before and after | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8346 @P2 @requirement
+  Scenario: The absent conditions on ladders: fear, sight, sickness, weariness, stunning, holding
+    Wanted: shaken → frightened → panicked → cowering; dazzled → blinded; sickened → nauseated; fatigued → exhausted; dazed → stunned; entangled → grappling → pinned; and fascinated (ended by a threat) and helpless (coup de grace). A condition of the same kind and worse escalates; recovery steps back down. Acceptance: a fragment for each ladder, escalation and recovery | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Game
+
+  @OR-8347 @P2 @requirement
+  Scenario: How a condition ends, declared, not only told
+    Wanted: Each condition's record says when it ends (rounds; minutes, hours or days on the world's clock; at rest; when cured by a named spell family or remedy; a save each round; until removed), replacing encounter/persistent; the words said match the record; a persistent condition kept by the world. Acceptance: a lint that no condition's prose names a duration its record does not; a fatigue that ends at rest and a curse that outlasts a fight, in fragments | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Instruments
