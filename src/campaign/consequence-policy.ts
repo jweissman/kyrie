@@ -1,3 +1,4 @@
+import type { Module, Predicate } from 'kyr-lang';
 import { ActConsequences, type ActConsequence } from './act-consequences';
 
 // How each change an act committed is told (the relevance policy of the critical path review of 9 December: committed
@@ -9,10 +10,18 @@ import { ActConsequences, type ActConsequence } from './act-consequences';
 // - merged: told within another (a thing's place gone as it is taken, a shelf one fewer as it is bought);
 // - deferred: told by the focused page it opens (an occasion engaged, the tricks of a hand of cards);
 // - silent: bookkeeping, of the clock, the dice, the rules' own reckoning, or the world elsewhere.
-// A kernel relation has its class here; a module's own (namespaced, "drove__paid") is the authored rule's, covered by
-// its words. A relation of neither is unclassified, which the census counts (scripts/continuity-census.ts): a new
-// kernel fact arrives with how it is told.
-export type ChangeClass = 'told' | 'covered' | 'merged' | 'deferred' | 'silent';
+// A kernel relation has its class here. A module's own (namespaced, "drove__paid") is covered only by a witness of the
+// authored telling (Authored): the act that wrote it, its words said (act:<id>), or an observation perceived as it was
+// told that reads it (observation:<id>). One of neither is assumed: counted by the census, its last escape hatch
+// (OR-8131's closure, slice 1; doc/architecture/mission-22/beta/baseline-2026-12-12.md). A relation of none is
+// unclassified, which the census fails (scripts/continuity-census.ts): a new kernel fact arrives with how it is told.
+export type ChangeClass = 'told' | 'covered' | 'merged' | 'deferred' | 'silent' | 'assumed';
+// A change's class and what witnesses it: engine (the act's consequences, told or merged by the engine's line), kernel
+// (the kernel's table), act:<id> or observation:<id> (an authored telling), none (assumed).
+export interface Witnessed { class: ChangeClass; witness: string }
+// What of an act's authored telling witnesses a module's change: the relations its own changes wrote, by the act, where
+// its words were said; and those an observation perceived as it was told reads, by the observation.
+export interface Authored { wrote: ReadonlyMap<string, string>; perceived: ReadonlyMap<string, string> }
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
   'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
@@ -23,6 +32,9 @@ const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yields', 'yield
   'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
+export interface Tally {
+  classes: Map<ChangeClass, number>; witnesses: Map<string, number>; assumed: string[]; unclassified: string[];
+}
 export class ConsequencePolicy {
   static readonly kernel: Readonly<Record<string, ChangeClass>> = Object.fromEntries([
     ...silent.map(n => [n, 'silent'] as const), ...covered.map(n => [n, 'covered'] as const),
@@ -34,21 +46,60 @@ export class ConsequencePolicy {
     return { name, args: inner ? inner.split(', ') : [] };
   }
   // The class of one change of an act, by its consequences (what the act did to the company); undefined, unclassified.
-  static classify(line: string, consequences: readonly ActConsequence[], company: string): ChangeClass | undefined {
+  static classify(line: string, consequences: readonly ActConsequence[], company: string,
+    authored: Authored = this.none): ChangeClass | undefined {
+    return this.witnessed(line, consequences, company, authored)?.class;
+  }
+  // Its class and its witness: the engine's, the kernel's table, an authored telling, or none (assumed).
+  static witnessed(line: string, consequences: readonly ActConsequence[], company: string,
+    authored: Authored = this.none): Witnessed | undefined {
     const { name, args } = this.read(line);
     const told = this.told(name, args, consequences, company);
-    if (told) { return told; }
-    return Object.hasOwn(this.kernel, name) ? this.kernel[name] : name.includes('__') ? 'covered' : undefined;
+    if (told) { return { class: told, witness: 'engine' }; }
+    if (Object.hasOwn(this.kernel, name)) { return { class: this.kernel[name]!, witness: 'kernel' }; }
+    if (!name.includes('__')) { return undefined; }
+    const act = authored.wrote.get(name), seen = authored.perceived.get(name);
+    return act ? { class: 'covered', witness: `act:${act}` } : seen ? { class: 'covered', witness: `observation:${seen}` }
+      : { class: 'assumed', witness: 'none' };
   }
-  // Each class, and the changes unclassified, of an event's record.
-  static tally(lines: readonly string[], consequences: readonly ActConsequence[],
-    company: string): { classes: Map<ChangeClass, number>; unclassified: string[] } {
-    const classes = new Map<ChangeClass, number>(), unclassified: string[] = [];
+  // Each class, each witness's kind (engine, kernel, act, observation, none), the relations assumed, and the changes
+  // unclassified, of an event's record.
+  static tally(lines: readonly string[], consequences: readonly ActConsequence[], company: string,
+    authored: Authored = this.none): Tally {
+    const out: Tally = { classes: new Map(), witnesses: new Map(), assumed: [], unclassified: [] };
     for (const line of lines) {
-      const c = this.classify(line, consequences, company);
-      if (c) { classes.set(c, (classes.get(c) ?? 0) + 1); } else { unclassified.push(line); }
+      const w = this.witnessed(line, consequences, company, authored);
+      if (!w) { out.unclassified.push(line); continue; }
+      out.classes.set(w.class, (out.classes.get(w.class) ?? 0) + 1);
+      const kind = w.witness.split(':')[0]!;
+      out.witnesses.set(kind, (out.witnesses.get(kind) ?? 0) + 1);
+      if (w.class === 'assumed') { out.assumed.push(this.read(line).name); }
     }
-    return { classes, unclassified };
+    return out;
+  }
+  static readonly none: Authored = { wrote: new Map(), perceived: new Map() };
+  // An event's authored telling, from the module that committed it: the act's own changes, of the result it had, where
+  // it said words (its response); and each observation perceived with it, by the relations its condition reads.
+  static authored(module: Pick<Module, 'actions' | 'observations'>,
+    event: { action: string; result: string; response?: string; perceptions?: readonly { id: string }[] }): Authored {
+    const act = event.response ? module.actions.find(a => a.id === event.action) : undefined;
+    const changes = act ? event.result === 'success' ? act.success : act.failure : [];
+    const wrote = new Map(changes.map(c => [c.call.name, act!.id]));
+    const ids = new Set((event.perceptions ?? []).map(p => p.id.split('@')[0]!)), perceived = new Map<string, string>();
+    for (const o of (module.observations ?? []).filter(x => ids.has(x.id))) {
+      for (const n of this.reads(o.when)) { if (!perceived.has(n)) { perceived.set(n, o.id); } }
+    }
+    return { wrote, perceived };
+  }
+  private static reads(p: Predicate): string[] {
+    switch (p.kind) {
+      case 'call': return [p.name];
+      case 'not': return this.reads(p.value);
+      case 'and': case 'or': return [...this.reads(p.left), ...this.reads(p.right)];
+      case 'compare': return [p.left, p.right].flatMap(v => v.kind === 'call' ? [v.name]
+        : v.kind === 'count' ? this.reads(v.of) : []);
+      default: return [];
+    }
   }
   // The relations the engine tells, as the act's consequences say: a thing, a count, someone, a way, the company's
   // place; of the company's, told (or covered, or merged into a thing taken); of the world elsewhere, silent.
