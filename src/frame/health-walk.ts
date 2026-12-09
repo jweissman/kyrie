@@ -35,8 +35,10 @@ export class HealthWalk {
   private static async turned(ask: (r: Request) => Promise<Frame>, frame: Frame): Promise<Frame> {
     for (let n = 0; n < this.pages && !this.acts(frame).length; n++) {
       const place = frame.question?.place;
+      // At the end of the place's pages, the person lens's own (OR-8198), once.
+      const self = place && PlaceQuestion.personal(place);
       const more = place && (place.rows.find(r => r.command?.startsWith('focus:page:'))?.command
-        ?? PlaceQuestion.next(place)?.command);
+        ?? PlaceQuestion.next(place)?.command ?? (self && !self.on ? self.command : undefined));
       if (!more) { break; }
       frame = await ask({ kind: 'perform', command: more });
     }

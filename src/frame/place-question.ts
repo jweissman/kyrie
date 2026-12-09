@@ -32,18 +32,36 @@ import type { Owed } from '../presentation/speech-turns';
 // others: what the question's other pages hold that does something by a command, in their order (PlaceQuestion.others),
 // which every client lists beside the page shown (the terminal's rest, the runner's).
 export interface PlaceAsked {
-  rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number }; marks: Record<string, Leaf[]>;
+  // page: at, of: the page shown, of every page; own: where the person lens's pages begin (OR-8198), after the
+  // place's.
+  rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number; own?: number };
+  marks: Record<string, Leaf[]>;
   controls: Choice[]; depths?: Record<string, Depth>; others?: Elsewhere[];
   // On the page after the four, the headings of its kinds (the ways from here, who is here, what is at hand, yourself).
   groups?: Group[];
   // An opener's focus asked in place of the four, said above its rows (the speaking door's riddle: OR-1301).
   says?: string;
+  // The way back (OR-8198; the owner, 11 December: "Back can become an icon on a nav-path that takes you back, so you
+  // could find it from the compass"): the page before, out of a focus asked in place of the four, or on the first page
+  // the way the company came into a site (Glance.back). Offered on the compass, by its back icon and in its Go… lens,
+  // never among the rows nor beside them; none where there is nowhere to go back to.
+  back?: Choice;
+  // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"): the company's own
+  // acts (its page, its waits, a thing it carries used) on a page of their own, out of the four's frame and never
+  // turned to by the pages' next, given from the first page of a life. on: that page is the one shown, and the lens
+  // turns back to the four. emblem: the leader's own, which the rail draws it by.
+  self?: PersonLens;
 }
+export interface PersonLens extends Choice { on: boolean; emblem: string }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
 export interface Elsewhere { id: string; label: string; command: string }
 // A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
 // words.
 interface Page { rows: Choice[]; label: string; groups?: Group[] }
+// How a question's pages are turned (PlaceQuestion.pager): the page shown, how many of the first page lead, where Back
+// goes from the first page (out of a focus; else the way the company came), how many pages next turns through, and
+// the person lens's emblem.
+interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number; emblem?: string }
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
@@ -53,10 +71,14 @@ export interface Group { label: string; at: number }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
-export interface Turns { at: number; of: number; next?: string; back?: string; headings?: Heading[] }
+// self: the person lens's command (OR-8198).
+export interface Turns { at: number; of: number; next?: string; back?: string; self?: string; headings?: Heading[] }
 export class PlaceQuestion {
   static readonly more = 'place:more';
   static readonly back = 'place:back';
+  static readonly person = 'place:self';
+  // The way back that is a way (the way the company came, Glance.back), apart from a page turned back.
+  static readonly wayCame = 'place:came';
   static readonly room = 4;
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
     command: 'view:company' };
@@ -140,14 +162,29 @@ export class PlaceQuestion {
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
     const kept = own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
       && !far.has(c.command ?? c.id) && !this.gone(spent, c, own) && !this.idle(frame, menu, c, led));
-    const rest = [...bumped, ...kept];
+    // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
+    // next.
+    const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
+    const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
+    const selves = this.chunk(mine.rows).map(r => ({ rows: r, label: '', groups: [{ label: 'Yourself', at: 0 }] }));
+    const at = { page, promoted: four.length, came: this.came(frame, menu), emblem: this.emblem(frame) };
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room - reserved) {
-      const rows = [...four, ...rest];
-      return { rows, promoted: four.length, page: { at: 0, of: 1, top: 1 }, marks: this.marks(menu, rows),
-        controls: [] };
+      return this.pager(menu, [{ rows: [...four, ...rest], label: '' }, ...selves], { ...at, chain: 1 });
     }
-    return this.turned(frame, menu, { four, rest, bumped }, page);
+    return this.turned(frame, menu, { four, rest, bumped, selves }, at);
+  }
+  // The way the company came into the site it is in (Glance.back), as the scene's row for it does it: the first
+  // page's way back (OR-8198).
+  private static came(frame: Pick<Frame, 'leaf'>, menu: MenuNode): Choice | undefined {
+    const id = frame.leaf.glance?.back;
+    const way = id ? [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))]
+      .find(c => c.id === id && !!c.command && !c.disabled) : undefined;
+    return way && { id: this.wayCame, label: 'The way back', tone: 'way', command: way.command!, note: way.label };
+  }
+  // The leader's emblem, the person lens's mark: their calling's where they have one, else anyone's hooded head.
+  private static emblem(frame: Pick<Frame, 'screen'>): string {
+    return frame.screen.party?.[0]?.emblems?.at(-1) ?? 'someone';
   }
   // The walks to the town's places further than a step (MenuModel.around), which are not this place's ways: the whole
   // town had stood in every place's ways, the shrine and the taproom one press from the hilltop (OR-7989; the phone's
@@ -174,9 +211,10 @@ export class PlaceQuestion {
   // turns to one page that holds all of it, scrolled, never a page under a page. Grouped by kind under plain headings
   // (the ways from here first, then who is here, what is at hand, yourself), and within each what is worth doing
   // first: a way an aim names, then each row whose mark bears an opportunity, then a way to somewhere not yet been,
-  // each in the order the glance's offer ranks its rest, then the rest as the scene has them. Back turns to the four.
+  // each in the order the glance's offer ranks its rest, then the rest as the scene has them; yourself the person
+  // lens's.
   private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode,
-    at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }, page: number): PlaceAsked {
+    at: { four: Choice[]; rest: Choice[]; bumped: Choice[]; selves: Page[] }, paging: Paging): PlaceAsked {
     const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
     // A page for each kind (the lead's call, 10 December: the four, then ways, people, things, yourself, a kind with
     // more than four paging within itself), each under its heading, the next page named by its kind where it begins.
@@ -185,28 +223,41 @@ export class PlaceQuestion {
     const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(before).map(r => ({ rows: r, label: '' })),
       ...kinds.flatMap(k => this.chunk(k.rows).map((r, i) => ({ rows: r, label: i ? '' : this.short(k.g.label),
         groups: [{ label: k.g.label, at: 0 }] })))];
-    return this.pager(menu, pages, { page, promoted: at.four.length });
+    return this.pager(menu, [...pages, ...at.selves], { ...paging, chain: pages.length });
   }
-  // The question's pages turned by the frame's two quiet controls (OR-8098; the owner, 9 December: "we should _never_
+  // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
-  // four. Next page while there is one; Back to the page before while there is one (where it may be had: out of a
-  // focus asked in place of the four, back to them), greyed with nowhere to go back to. Each marked with the fold of
-  // what the pages it turns to hold.
-  private static pager(menu: MenuNode, pages: Page[], at: { page: number; promoted: number; out?: string }):
-    PlaceAsked {
-    const { page, promoted, out } = at;
-    const n = Math.max(0, Math.min(page, pages.length - 1)), shown = pages[n]!;
-    const marks = this.marks(menu, shown.rows), last = n === pages.length - 1;
-    const back = n ? `focus:page:${n - 1}` : out;
-    const controls: Choice[] = [...back ? [{ id: this.back, label: 'Back', tone: 'way' as const, command: back }]
-      : pages.length > 1 ? [{ id: this.back, label: 'Back', tone: 'way' as const, disabled: 'Nowhere to go back to' }]
-        : [], ...last ? [] : [{ id: this.more, label: pages[n + 1]!.label ? `${pages[n + 1]!.label} ›`
-          : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }]];
-    return { rows: shown.rows, promoted: n ? 0 : promoted, page: { at: n, of: pages.length, top: pages.length },
-      controls, ...shown.groups?.length ? { groups: shown.groups } : {},
-      marks: { ...marks, ...last ? {} : { [this.more]: this.held(menu, marks, pages.slice(n + 1)) },
-        ...controls.some(c => c.id === this.back) ? { [this.back]: this.held(menu, marks, pages.slice(0, n)) } : {} },
+  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is the way back
+  // (OR-8198), offered on the compass, never beside the rows: to the page before, out of the person lens's pages or a
+  // focus asked in place of the four (out), or from the first page the way the company came (came). chain: how many
+  // pages lead, turned by next; those after them are the person lens's. Next and the person lens marked with the fold
+  // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
+  // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
+  private static pager(menu: MenuNode, pages: Page[], at: Paging): PlaceAsked {
+    const { promoted, out, came } = at, chain = at.chain ?? pages.length;
+    const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
+    const marks = this.marks(menu, shown.rows), end = mine ? pages.length - 1 : chain - 1;
+    const to = mine ? `focus:page:${n === chain ? 0 : n - 1}` : n ? `focus:page:${n - 1}` : out;
+    const back: Choice | undefined = to ? { id: this.back, label: 'The way back', tone: 'way', command: to }
+      : came;
+    const controls: Choice[] = n < end ? [{ id: this.more, label: pages[n + 1]!.label ? `${pages[n + 1]!.label} ›`
+      : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }] : [];
+    const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself',
+      tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine, emblem: at.emblem ?? 'someone' }
+      : undefined;
+    return { rows: shown.rows, promoted: n ? 0 : promoted,
+      page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
+      controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
+      ...self ? { self } : {},
+      marks: { ...marks, ...n < end ? { [this.more]: this.held(menu, marks, pages.slice(n + 1, end + 1)) } : {},
+        ...back && !to ? { [back.id]: this.way(menu, back) } : {},
+        ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
       others: this.elsewhere(pages, n) };
+  }
+  // The way back's leaves, as the scene's drawer marks the row for that way (by its command).
+  private static way(menu: MenuNode, back: Choice): Leaf[] {
+    const id = Attending.all(menu.choices).find(c => c.command === back.command)?.id;
+    return id ? this.marks(menu, [{ ...back, id }])[id] ?? [] : [];
   }
   // The headings of a page cut from the one list: each kind begun on it, and the kind it begins inside of, again.
   private static within(groups: Group[], from: number, length: number): Group[] {
@@ -359,22 +410,34 @@ export class PlaceQuestion {
       ...r.note ? { note: r.note } : {}, ...r.spent ? { spent: r.spent } : {} }]);
   }
   // The rows and then the controls, as a client that lists everything in one column draws them (the Spectrum).
-  static drawn(place: PlaceAsked): Choice[] { return [...place.rows, ...place.controls]; }
+  // And the way back and the person lens after them (OR-8198), as such a client lists them.
+  static drawn(place: PlaceAsked): Choice[] {
+    return [...place.rows, ...place.controls, ...place.back ? [place.back] : [], ...place.self ? [place.self] : []];
+  }
   // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
   // next, the runner's page.next), none where no page is after this one.
   static next(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
     return this.control(place, this.more);
   }
   // Back, the page turned back (the terminal's back, the runner's page.back), none on the first page.
+  // The way back (PlaceAsked.back, OR-8198): the compass's, never among the controls.
   static previous(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
-    return this.control(place, this.back);
+    const b = place.back;
+    return b?.command ? { command: b.command, label: b.label, at: place.page.at, of: place.page.of } : undefined;
+  }
+  // The person lens (PlaceAsked.self, OR-8198): the terminal's you, the runner's page.self.
+  static personal(place: PlaceAsked): { command: string; label: string; on: boolean } | undefined {
+    const s = place.self;
+    return s?.command ? { command: s.command, label: s.label, on: s.on } : undefined;
   }
   // The page, and the commands of see more and Back, as a client given commands takes them (the runner's page), none
   // where neither is offered.
   static turns(place: PlaceAsked): Turns | undefined {
     const next = this.next(place), back = this.previous(place), headings = this.headings(place);
-    return next || back ? { at: place.page.at, of: place.page.of, ...next ? { next: next.command } : {},
-      ...back ? { back: back.command } : {}, ...headings.length ? { headings } : {} } : undefined;
+    const self = this.personal(place);
+    return next || back || self ? { at: place.page.at, of: place.page.of, ...next ? { next: next.command } : {},
+      ...back ? { back: back.command } : {}, ...self ? { self: self.command } : {},
+      ...headings.length ? { headings } : {} } : undefined;
   }
   // The page's headings (PlaceAsked.groups) as a client that lists rows by what they do draws them (OR-8080: the
   // terminal and the runner, as the page and the Spectrum): each before the first row under it that does something by

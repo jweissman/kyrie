@@ -52,11 +52,13 @@ describe('the rest past the four', () => {
     // The four are the engine's offer, in its order.
     const offer = t.glance.offer!.primary.slice(0, 4).map(o => o.command ?? o.choice);
     expect(first.rows.slice(0, first.promoted).map(r => r.command ?? r.id)).toEqual(offer);
-    expect(first.controls.map(c => c.command ?? '')).toEqual(['', 'focus:page:1']);
-    // The rest four at a time (OR-8098), the frame's Back and next page, no kind folded into pages of its own.
+    expect(first.controls.map(c => c.command ?? '')).toEqual(['focus:page:1']);
+    // The rest four at a time (OR-8098), the next page, the way back the compass's (OR-8198), no kind folded into pages
+    // of its own.
     const all = Array.from({ length: first.page.of - 1 }, (_, i) => page(t, i + 1));
     expect(all.every(p => p.rows.length <= 4)).toBe(true);
-    expect(after.controls.map(c => [c.id, c.command])[0]).toEqual([PlaceQuestion.back, 'focus:page:0']);
+    expect([after.back?.id, after.back?.command]).toEqual([PlaceQuestion.back, 'focus:page:0']);
+    expect(after.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(all.flatMap(p => p.rows).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
       .toEqual([]);
     expect(after.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });

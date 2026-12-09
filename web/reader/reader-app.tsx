@@ -12,6 +12,7 @@ import { WorldStage } from './stage/world-stage';
 import { Explorer, type Part } from './stage/explorer';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
+import { PlaceQuestion } from '../../src/frame/place-question';
 import { Focusing } from '../../src/session/focus';
 import { Grave } from '../../src/presentation/grave';
 import type { Attention } from '../../src/presentation/attending';
@@ -530,7 +531,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     add(this.menu.choices); for (const sec of this.menu.sections) { add(sec.choices); }
     // And the engine's question's rows (the place's pages and its controls, Something else… and Back: PlaceQuestion; a
     // talk's).
-    add(frame?.question?.place?.rows); add(frame?.question?.place?.controls); add(frame?.question?.talk?.rows);
+    add(frame?.question?.place && PlaceQuestion.drawn(frame.question.place)); add(frame?.question?.talk?.rows);
     for (const a of frame?.leaf.glance?.acts ?? []) {
       ids.add(a.choice); if (a.command) { ids.add(a.command); }
       for (const x of a.inside ?? []) { ids.add(x.command); }

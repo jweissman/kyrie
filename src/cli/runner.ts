@@ -68,8 +68,8 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // rest that, flat, in the same order.
   // more: how many of a lens are folded out of the rest, there to be looked at through it ({"lens":"journeys"}: CL-33;
   // {"lens":"pack"}, what is done with the things carried: CL-67).
-  // page: at the place, the page of its question offered, Something else… (OR-1494), its act the command next, and
-  // Back, its act the command back.
+  // page: at the place, the page of its question offered, Something else… (OR-1494), its act the command next; the
+  // way back (the compass's), its act the command back; and the person lens, its act the command self (OR-8198).
   offer: { primary: Offered[]; rest: Offered[]; lenses?: Partial<Record<Kept, Offered[]>>;
     more?: Partial<Record<Kept, number>>; page?: Turns };
   aim?: string; aims?: Aim[]; need?: string[]; next?: Next;

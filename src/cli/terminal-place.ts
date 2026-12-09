@@ -16,23 +16,33 @@ export class TerminalPlace {
     // beside them.
     // Something else… marked as the page marks it: the fold of what the pages hold out of view.
     const turn = PlaceQuestion.next(place), next = turn && { ...turn, leaves: place.marks[PlaceQuestion.more] ?? [] };
-    const prior = PlaceQuestion.previous(place);
-    const back = prior && { ...prior, leaves: place.marks[PlaceQuestion.back] ?? [] };
+    // The way back and the person lens (OR-8198), out of the rows, offered as back and you.
+    const prior = PlaceQuestion.previous(place), lens = PlaceQuestion.personal(place);
+    const back = prior && { ...prior, leaves: place.marks[place.back!.id] ?? [] };
+    const self = lens && { ...lens, at: place.page.at, of: place.page.of,
+      leaves: place.marks[PlaceQuestion.person] ?? [] };
+    const lensed = { ...back ? { back } : {}, ...self ? { self } : {} };
     // Asking the one who last spoke to go on, after the four, as the page draws it (SpeechOwed).
     const asking = place.rows.find(r => r.id === SpeechOwed.id), owed = asking?.command
       ? [{ id: asking.command, name: asking.label, time: 0 } as Listed] : [];
     // Beside the page shown, what the question's other pages hold (PlaceQuestion.others), as the page reaches it by
     // Something else… and the runner lists it: none of the terminal's own.
     if (!place.page.at) {
-      const rest = TerminalPlace.others(place, byId, [...at.shown, ...owed]);
-      return (next || owed.length) && at.shown.length ? { all: at.all, first: [...at.shown, ...owed],
-        ...rest.length ? { rest } : {}, more: at.all.length - at.shown.length, ...next ? { next } : {} } : undefined;
+      // The first page's own rows past the turn's few (where all of the place's fit on it: OR-8198 put the person
+      // lens's apart), then the other pages'.
+      const few = new Set([...at.shown, ...owed].map(c => c.id));
+      const here = PlaceQuestion.paged(place).flatMap(r => few.has(r.command) ? []
+        : [byId.get(r.command) ?? { id: r.command, name: r.label, time: 0 } as Listed]);
+      const rest = [...here, ...TerminalPlace.others(place, byId, [...at.shown, ...owed, ...here])];
+      return (next || owed.length || back || self) && at.shown.length ? { all: at.all, first: [...at.shown, ...owed],
+        ...rest.length ? { rest } : {}, more: at.all.length - at.shown.length, ...next ? { next } : {}, ...lensed }
+        : undefined;
     }
     // Each marked by the leaves the question holds for it, as the page folds them.
     const first = PlaceQuestion.paged(place).map(r => ({ ...byId.get(r.command) ?? { id: r.command, name: r.label,
       time: 0 }, leaves: place.marks[r.id] ?? [], gilded: true, ...r.spent ? { spent: true } : {} }) as Listed);
     // A page of things looked at alone (each opened by the page, listed under all) still turns: its Back and next.
-    if (!first.length && !next && !back) { return undefined; }
+    if (!first.length && !next && !back && !self) { return undefined; }
     const on = new Set(first.map(c => c.id)), shown = at.shown.filter(c => !on.has(c.id));
     const rest = [...shown, ...TerminalPlace.others(place, byId, [...first, ...shown])];
     // The engine's headings over the rows they stand before (PlaceQuestion.headings, OR-8080), as the page draws them;
@@ -40,7 +50,7 @@ export class TerminalPlace {
     const headings = PlaceQuestion.headings(place)
       .map(h => ({ label: h.label, at: first.findIndex(c => c.id === h.before) })).filter(h => h.at >= 0);
     return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {},
-      ...back ? { back } : {}, ...headings.length ? { headings } : {}, ...place.says ? { says: place.says } : {} };
+      ...lensed, ...headings.length ? { headings } : {}, ...place.says ? { says: place.says } : {} };
   }
   // The question's other pages' rows, each as the turn lists its act, but those listed already.
   private static others(place: PlaceAsked, byId: Map<string, Listed>, listed: Listed[]): Listed[] {
@@ -55,11 +65,13 @@ export class TerminalPlace {
     if (depth === 'none') { return mark?.said.length && !mark.faint ? `${line}  [${mark.said.join(', ')}]` : line; }
     return mark?.tone ? `${TerminalColour.pip(mark, { depth, unicode: true })}   ${line}` : line;
   }
-  // The place's next page, as the page's Something else… turns it, or the page before, as its Back does: no time.
+  // The place's next page, as the page's Something else… turns it, or the way back, as the compass's back icon does,
+  // or the person lens's page (you): no time.
   static async next(session: PlaySession, answer: string, turn: { current?: { question?: Question } }):
     Promise<boolean> {
-    const place = answer === 'next' || answer === 'back' ? turn.current?.question?.place : undefined;
-    const next = place && (answer === 'next' ? PlaceQuestion.next(place) : PlaceQuestion.previous(place));
+    const place = ['next', 'back', 'you'].includes(answer) ? turn.current?.question?.place : undefined;
+    const next = place && (answer === 'next' ? PlaceQuestion.next(place) : answer === 'back'
+      ? PlaceQuestion.previous(place) : PlaceQuestion.personal(place));
     if (!next) { return false; }
     await session.perform(next.command);
     turn.current = undefined;

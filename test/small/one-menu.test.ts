@@ -8,10 +8,11 @@ import { MenuCensus } from '../support/menu-census';
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): the yard of test/small/offer-page,
 // its well, pail, bench, hatch, dog, carter, gate and door. The page at rest draws one menu, from one source (the
 // place's question): the engine's four, then Something else…, which turns to one flat page of the rest of the scene's
-// rows by kind (OR-7989), the company's own page among them, and Back; every row of the scene stands on one of the two,
-// so nothing is out of reach, and nothing is drawn beside the menu. Something else… and Back are the question's
-// controls, never among its acts nor counted in the four (the owner's play, 4 December: five rows on the first page;
-// doc/design/four-controls.md). test/one-menu-census holds the same over the census walks.
+// rows by kind (OR-7989); the company's own on the person lens's page (OR-8198); every row of the scene stands on one
+// of them, so nothing is out of reach, and nothing is drawn beside the menu. Something else… is the question's control,
+// never among its acts nor counted in the four (the owner's play, 4 December: five rows on the first page;
+// doc/design/four-controls.md); the way back is the compass's. test/one-menu-census holds the same over the census
+// walks.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -37,11 +38,11 @@ describe('the place at rest', () => {
     const first = page(0), asked = first.question!.place!;
     expect(asked.promoted).toBe(4);
     expect(asked.rows).toHaveLength(4);
-    // Four, always (OR-8098): the frame's Back, greyed here, and the next page; never a row.
-    expect(asked.controls.map(r => [r.id, r.command ?? r.disabled])).toEqual([['place:back', 'Nowhere to go back to'],
-      ['place:more', 'focus:page:1']]);
+    // Four, always (OR-8098): the next page, never a row; no Back, nowhere to go back to (OR-8198).
+    expect(asked.controls.map(r => [r.id, r.command ?? r.disabled])).toEqual([['place:more', 'focus:page:1']]);
+    expect(asked.back).toBeUndefined();
     const drawn = MenuCensus.count(MenuCensus.html(first));
-    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4, question: 2 }]);
+    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4, question: 1 }]);
     // The rest of the one list four at a time: each page a menu of four rows at most, under its kinds' headings, Back
     // to the page before and the next page while there is one; nothing folded under anything.
     const seen = new Set<string>(), headings: string[] = [], labels: string[] = [];
@@ -49,14 +50,18 @@ describe('the place at rest', () => {
       const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
       expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
       expect(q.rows.length).toBeLessThanOrEqual(4);
-      expect(q.controls.map(r => r.command)).toEqual([`focus:page:${n - 1}`,
-        ...n < asked.page.of - 1 ? [`focus:page:${n + 1}`] : []]);
+      // The way back the compass's (OR-8198): to the page before, or from the person lens's to the four.
+      // Next within its run: the place's pages, or the person lens's.
+      const own = asked.page.own!, end = (n < own ? own : asked.page.of) - 1;
+      expect(q.controls.map(r => r.command)).toEqual(n < end ? [`focus:page:${n + 1}`] : []);
+      expect(q.back?.command).toBe(`focus:page:${n === own ? 0 : n - 1}`);
       expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
       q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
       headings.push(...(q.groups ?? []).map(g => g.label));
     }
     // (Both the yard's ways are among the four.)
     expect([...new Set(headings)]).toEqual(['People here', 'Things here', 'Yourself']);
+    expect(page(asked.page.own!).question!.place!.self).toMatchObject({ on: true, command: 'focus:page:0' });
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
