@@ -208,6 +208,11 @@ export class ContinuityCensus {
     learned: readonly string[]): Map<string, string> {
     const out = new Map<string, string>();
     for (const k of learned) { out.set(`knows:${k}`, `note:${k}`); out.set(`learned:${k}`, `note:${k}`); }
+    // A milestone achieved, told by the experience its line gives for it (gain:<milestone>).
+    for (const e of event.combat) {
+      const m = (e as { milestone?: string }).milestone;
+      if (m) { out.set(`achieved:${m}`, `gain:${m}`); }
+    }
     for (const e of event.combat) {
       // A fighter as the fight names it (a creature's instance, adit__badger#1) and as the world does.
       const who = [(e as { actor?: string }).actor, (e as { target?: string }).target].filter(x => x)
