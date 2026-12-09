@@ -127,6 +127,7 @@ import kept from '../../ratchets.json';
 // (polish-1219, OR-6189).
 // 330 → 331: the pack in the dark, its flames alight, on the belongings and the services (polish-1219, OR-6187).
 // 331 → 332: a lantern lit told once, on the belongings and the services (polish-1219, OR-6186).
+// 332 → 333: a close look that says what it finds, on the probing (polish-1219, OR-6200).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

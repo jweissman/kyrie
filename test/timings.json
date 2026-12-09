@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/small/look-closely-says.test.ts": 710,
     "test/small/lantern-told-once.test.ts": 880,
     "test/small/pack-alight.test.ts": 1000,
     "test/small/rest-and-food-said.test.ts": 730,
