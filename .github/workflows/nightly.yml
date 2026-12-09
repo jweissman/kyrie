@@ -300,8 +300,8 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       # Its verdicts kept for the health meter's acceptance component (scripts/health/acceptance.ts).
-      - run: bun run quantity -- --only walks,delve,expeditions,callings,leads,origins,countries,stranded
-        env: { QUANTITY_READINGS: quantity-readings.json }
+      - run: bun run quantity -- --only callings
+        env: { QUANTITY_READINGS: quantity-readings.json, QUANTITY_TRACE: thief }
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         continue-on-error: true

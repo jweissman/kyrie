@@ -1,3 +1,4 @@
+import { QuantityTrace } from './expedition-trace';
 import { QuantityExpeditions, type Trip } from './expeditions';
 
 // The five careful expeditions on s0 (QuantityExpeditions) made as each of the reference game's core callings beside
@@ -11,9 +12,10 @@ export class QuantityCallings {
     try {
       for (const calling of names) {
         QuantityExpeditions.as = `human/${calling}/Wenna`;
+        QuantityTrace.on = process.env.QUANTITY_TRACE === calling;
         out[calling] = await QuantityExpeditions.run(5, { grammar: true });
       }
-    } finally { QuantityExpeditions.as = was; }
+    } finally { QuantityExpeditions.as = was; QuantityTrace.on = false; }
     return out;
   }
 }
