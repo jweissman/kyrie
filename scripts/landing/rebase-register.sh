@@ -26,6 +26,9 @@ for i in $(seq 1 80); do
       # December had stopped here, one rebase each, on nothing but two appended comments.
       test/small/spec-horizons.test.ts) d=$(mktemp -d) && git show ":1:$f" > "$d/b" && git show ":2:$f" > "$d/o" \
         && git show ":3:$f" > "$d/t" && git merge-file --union "$d/o" "$d/b" "$d/t" && cp "$d/o" "$f" && git add "$f" ;;
+      # Kyr's corpus digest (test/fixtures/kyr-corpus-digest.json): generated from the corpus as it stands; either side,
+      # written again below (arch1's landing of 12 December stopped here on a file no person writes).
+      test/fixtures/kyr-corpus-digest.json) git checkout --theirs "$f" && digest=1 ;;
       # Generated (fold.sh's mechanical set): either side, written again below from the tree as it stands.
       web/bundles.generated.json) git rm -f --cached "$f" ;;
       doc/handbook/*|doc/architecture/capability-audit.md) git rm -f --cached "$f" ;;
@@ -39,7 +42,8 @@ for i in $(seq 1 80); do
     bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
     [ -z "${regen:-}" ] || bun -e "import { AssetCatalog } from './src/cli/asset-catalog'; await AssetCatalog.write(process.cwd());"
     [ -z "${features:-}" ] || bun scripts/features.ts census --write > /dev/null 2>&1
-    git add doc/architecture/open-register.md doc/architecture/bugs.md doc/architecture/features.json doc/architecture/register-kinds.json doc/features test/timings.json ratchets.json 2> /dev/null; regen=; features=
+    [ -z "${digest:-}" ] || { bun scripts/kyr-corpus-digest.ts --write > /dev/null 2>&1 && git add test/fixtures/kyr-corpus-digest.json; }
+    git add doc/architecture/open-register.md doc/architecture/bugs.md doc/architecture/features.json doc/architecture/register-kinds.json doc/features test/timings.json ratchets.json 2> /dev/null; regen=; features=; digest=
   fi
   GIT_EDITOR=true git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
     -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase --continue > /dev/null 2>&1 || true
