@@ -13,9 +13,12 @@ export interface SpeechLine { file: string; line: number; text: string }
 export class SpeechCorpus {
   static readonly firstHour = /^data\/(origins|generation|voice)\//;
   private static readonly tables = 'data/{voice,generation,origins,goings-on,kits,situations,openings}/**/*.json';
+  // A generated table (*.generated.json) projects an authored source for installation (the SRD's feats and spells, the
+  // stones): its words are counted where they are written, never twice.
   static files(firstHour = false): string[] {
     return [...new Glob('data/**/*.{kyr,kyrt,scene,persona}').scanSync('.'), ...new Glob(this.tables).scanSync('.')]
-      .filter(f => !f.startsWith('data/assembly/') && !f.endsWith('.ir.json') && (!firstHour || this.firstHour.test(f)))
+      .filter(f => !f.startsWith('data/assembly/') && !f.endsWith('.ir.json') && !f.endsWith('.generated.json')
+        && (!firstHour || this.firstHour.test(f)))
       .sort();
   }
   static lines(firstHour = false, files = this.files(firstHour)): SpeechLine[] {
@@ -44,8 +47,9 @@ export class SpeechCorpus {
     if (keyed) { return / /.test(keyed[2]!) && /[a-z]/.test(keyed[2]!) ? [`'${keyed[2]!.trim()}'`] : []; }
     return /['"‘“]/.test(line) && / /.test(line) ? [line.trim()] : [];
   }
+  // A Deem template's expression ("=dig(#_feat, 'name')") is no words: its quotes are a key's, not speech.
   private static walk(v: unknown, out: string[]) {
-    if (typeof v === 'string') { if (v.includes(' ')) { out.push(v); } return; }
+    if (typeof v === 'string') { if (v.includes(' ') && !v.startsWith('=')) { out.push(v); } return; }
     if (Array.isArray(v)) { v.forEach(x => this.walk(x, out)); return; }
     if (v && typeof v === 'object') {
       Object.entries(v).filter(([k]) => !/^(about|note|notes|why|evidence|_.*)$/.test(k)).forEach(([, x]) => {
