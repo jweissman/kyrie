@@ -9,6 +9,30 @@ Feature: Levels and growth
     In: advancement
     Test: a level rolls the hit die, adds Constitution, and moves a caster's slot table on, the same way every time
 
+  Scenario: asks no perk before the level is taken, and asks it as the four at the sheltered rest past the threshold
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A perk at rest
+    Test: asks no perk before the level is taken, and asks it as the four at the sheltered rest past the threshold
+    Sources: OR-8123
+
+  Scenario: takes the perk chosen, the four the place's own again, and the next fight reads it
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A perk at rest
+    Test: takes the perk chosen, the four the place's own again, and the next fight reads it
+    Sources: OR-8123
+
+  Scenario: reckons a won fight by the SRD's table, from each creature's challenge and the company's level
+    Spec: test/advancement.test.ts
+    In: advancement
+    Test: reckons a won fight by the SRD's table, from each creature's challenge and the company's level
+    Sources: OR-8123 (the DMG's experience table)
+
+  Scenario: shares a won fight's award among those who stood
+    Spec: test/advancement.test.ts
+    In: advancement
+    Test: shares a won fight's award among those who stood
+    Sources: OR-8123
+
   Scenario: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     Wanted: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Skill and attribute progression:

@@ -35,6 +35,32 @@ export class Advancement {
       : this.table.ancestry[creature.raceId] ?? this.table.person;
     return each * creature.base.level;
   }
+  // A creature's challenge (Challenge's measure: as levels of a lone warrior), from its kind's at its first level and
+  // its fifth (a kind not measured by its base's; a person, or anyone unmeasured, a warrior of their own level).
+  static challenge(catalog: ItemCatalog, creature: Creature): number {
+    const kinds = this.table.challenge ?? {}, id = creature.raceId;
+    const pair = kinds[id] ?? (catalog.isBody(id) ? kinds[catalog.creature(id).variantOf ?? ''] : undefined) ?? [1, 5];
+    return this.challengeAt(pair, creature.base.level);
+  }
+  // Between the first level and the fifth, and beyond, by how it grows; never under a quarter of its first.
+  static challengeAt([first, fifth]: readonly [number, number], level: number): number {
+    return Math.max(first / 4, first + (fifth - first) * (level - 1) / 4);
+  }
+  // What defeating one of a challenge is worth to a company of a level, all of it, to be shared among those who stood:
+  // the SRD's experience award (its DMG table, OR-8123). For a company of the first three levels, 300 for each level
+  // of challenge up to the third (a challenge of a half, 150), then twice as much each two levels more, half again at
+  // an odd one (1,350 the fourth, 1,800 the fifth, 2,700 the sixth). Past the third level, 300 for each of the
+  // company's levels where the challenge is the company's own, halved each two levels below it and doubled each two
+  // above, a half step three quarters or half again (the table's diagonal and its doublings; its few uneven cells
+  // between are not kept), and nothing for one eight levels below. A challenge under one is that part of one of the
+  // first.
+  static encounter(challenge: number, level: number): number {
+    if (challenge < 1) { return Math.round(this.encounter(1, level) * challenge); }
+    const l = Math.max(3, Math.round(level));
+    if (l === 3 && challenge <= 3) { return Math.round(300 * challenge); }
+    const d = Math.round(challenge) - l, half = Math.floor(d / 2), odd = d - 2 * half;
+    return d <= -8 ? 0 : Math.round(300 * l * 2 ** half * (odd ? 1.5 : 1));
+  }
   // Raises a creature as many levels as its experience allows; the events say what changed.
   static train(creature: Creature, seed: string): CombatEvent[] {
     const events: CombatEvent[] = [];
