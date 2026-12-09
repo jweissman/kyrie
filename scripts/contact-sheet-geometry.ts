@@ -8,7 +8,8 @@ import { GeometryKit } from './contact-sheet-geometry-kit';
 // header, narrative, menu, rail), and the place's title block (.world-bar .title-block) a slot of its own within its
 // head. A slot is measured by its pieces as drawn: each line of its text, each thing that can be touched, each picture,
 // each ground (a box with a background or an edge of its own), each within the window and whatever clips it. Breaches:
-// text: a line of one slot under or over a piece of another (nothing floats over text);
+// text: a line of one slot under or over a piece of another (nothing floats over text), or two lines of one slot
+// drawn over each other; a line drawn in no slot is measured as of none (unslotted);
 // overlap: a piece of one slot over a piece of another, neither of them text;
 // outside: a thing of a slot that can be touched standing outside the safe zone (as test/support/safe-zone measures
 // it).
@@ -16,8 +17,9 @@ import { GeometryKit } from './contact-sheet-geometry-kit';
 // its touches are.
 export type GeometryKind = 'text' | 'overlap' | 'outside';
 export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
+// node: a line's text node, by its order in the page (its own line boxes never one over another).
 export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
-  text?: string }
+  text?: string; node?: number }
 export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
 // slots: the slots found on the page (none: a page drawn outside the one frame).
 export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
@@ -31,13 +33,20 @@ export class SheetGeometry {
   }
   // The breaches of one page's pieces: each kind once a pair of slots (or a slot, outside), its first piece named.
   static breaches(m: Measured): PageGeometry {
-    const slots = [...new Set(m.pieces.map(p => p.slot))].sort(), found = new Map<string, GeometryBreach>();
+    const slots = [...new Set(m.pieces.map(p => p.slot))].filter(s => s !== 'unslotted').sort();
+    const found = new Map<string, GeometryBreach>();
     const t = SheetGeometry.tolerance;
     for (let i = 0; i < m.pieces.length; i++) {
       const a = m.pieces[i]!;
       for (let j = i + 1; j < m.pieces.length; j++) {
         const b = m.pieces[j]!;
-        if (a.slot === b.slot || !SheetGeometry.cross(a.rect, b.rect, t)) { continue; }
+        if (a.slot === b.slot) {
+          if (SheetGeometry.overwritten(a, b)) {
+            SheetGeometry.say(found, { kind: 'text', slots: [a.slot], where: `${SheetGeometry.named(a)} × ${SheetGeometry.named(b)}` });
+          }
+          continue;
+        }
+        if (!SheetGeometry.cross(a.rect, b.rect, t)) { continue; }
         const text = a.kind === 'text' || b.kind === 'text', [x, y] = a.slot < b.slot ? [a, b] : [b, a];
         SheetGeometry.say(found, { kind: text ? 'text' : 'overlap', slots: [x.slot, y.slot],
           where: `${SheetGeometry.named(x)} × ${SheetGeometry.named(y)}` });
@@ -47,6 +56,14 @@ export class SheetGeometry {
       }
     }
     return { slots, breaches: [...found.values()] };
+  }
+  // Two lines of one slot drawn over each other: crossing by more than half the lower one's height (a line's box is
+  // its font's, a little taller than its line, so that the lines of one paragraph touch and are not this).
+  static overwritten(a: Piece, b: Piece): boolean {
+    if (a.kind !== 'text' || b.kind !== 'text' || (a.node !== undefined && a.node === b.node)) { return false; }
+    const w = Math.min(a.rect[0] + a.rect[2], b.rect[0] + b.rect[2]) - Math.max(a.rect[0], b.rect[0]);
+    const h = Math.min(a.rect[1] + a.rect[3], b.rect[1] + b.rect[3]) - Math.max(a.rect[1], b.rect[1]);
+    return w > SheetGeometry.tolerance && h > Math.min(a.rect[3], b.rect[3]) / 2;
   }
   private static say(found: Map<string, GeometryBreach>, b: GeometryBreach): void {
     const key = `${b.kind} ${b.slots.join('/')}`;
@@ -80,14 +97,16 @@ export class SheetGeometry {
   // Each line of text of a slot, by its text node's own line boxes.
   private static readonly texts = (): Piece[] => {
     const kit = (window as unknown as { GeometryKit: typeof GeometryKit }).GeometryKit, out: Piece[] = [];
+    let nodes = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n && out.length < 600; n = walker.nextNode()) {
       const el = n.parentElement, text = n.textContent?.replace(/\s+/g, ' ').trim() ?? '';
       if (!el || !text || el.closest('script, style, [aria-hidden="true"]') || !kit.shown(el)) { continue; }
       const range = document.createRange(); range.selectNodeContents(n);
+      nodes++;
       for (const r of range.getClientRects()) {
         const p = r.width >= 2 && r.height >= 2 ? kit.piece(el, 'text', r, text.slice(0, 40)) : undefined;
-        if (p) { out.push(p); }
+        if (p) { out.push({ ...p, node: nodes }); }
       }
     }
     return out;

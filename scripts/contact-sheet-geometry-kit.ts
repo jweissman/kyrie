@@ -29,14 +29,41 @@ export class GeometryKit {
     for (let e = el.parentElement; e; e = e.parentElement) {
       const s = getComputedStyle(e);
       if (s.overflowX !== 'visible' || s.overflowY !== 'visible') {
-        const c = e.getBoundingClientRect();
-        [l, t, rr, b] = [Math.max(l, c.left), Math.max(t, c.top), Math.min(rr, c.right), Math.min(b, c.bottom)];
+        // Within its padding box, where a scroller clips what it holds (its borders outside it).
+        const b0 = e.getBoundingClientRect(), x0 = b0.left + e.clientLeft, y0 = b0.top + e.clientTop;
+        const c = { left: x0, top: y0, right: x0 + (e.clientWidth || b0.width),
+          bottom: y0 + (e.clientHeight || b0.height) };
+        // What a scroller holds is seen only below the head it holds stuck at its top, the rows going out of sight
+        // under it (the sign's sky on a phone, OR-7181): the head is no slot drawn over them.
+        const head = GeometryKit.stuck(e, el);
+        [l, t, rr, b] = [Math.max(l, c.left), Math.max(t, c.top, head), Math.min(rr, c.right), Math.min(b, c.bottom)];
       }
     }
     return rr - l >= 1 && b - t >= 1 ? [l, t, rr - l, b - t] : undefined;
   }
+  // Each scroller's sticky things, found once a page.
+  static readonly sticky = new WeakMap<Element, Element[]>();
+  // The foot of what a scroller holds stuck at its top (position: sticky, stuck there now), unless it is that or in it.
+  static stuck(scroller: Element, el: Element): number {
+    let foot = -Infinity;
+    const top = scroller.getBoundingClientRect().top;
+    let held = GeometryKit.sticky.get(scroller);
+    if (!held) {
+      held = [...scroller.querySelectorAll('*')].filter(s => getComputedStyle(s).position === 'sticky');
+      GeometryKit.sticky.set(scroller, held);
+    }
+    for (const s of held) {
+      if (s.contains(el)) { continue; }
+      const b = s.getBoundingClientRect();
+      if (Math.abs(b.top - top - parseFloat(getComputedStyle(s).top || '0')) < 2) { foot = Math.max(foot, b.bottom); }
+    }
+    return foot;
+  }
   static piece(el: Element, kind: PieceKind, r: DOMRect, text?: string): Piece | undefined {
-    const slot = GeometryKit.slotOf(el), rect = slot && GeometryKit.clip(el, r);
+    // A line drawn outside every slot is still measured (the ending's head and telling had been drawn over each other,
+    // neither in a slot): of none.
+    const slot = GeometryKit.slotOf(el) ?? (kind === 'text' ? 'unslotted' : undefined);
+    const rect = slot && GeometryKit.clip(el, r);
     const where = `${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className.trim()
       ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : ''}`;
     return slot && rect ? { slot, kind, rect, where, ...text ? { text } : {} } : undefined;
