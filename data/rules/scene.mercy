@@ -89,3 +89,12 @@ Phrase onDay(n: integer) reads "on day {n}" needs day(clock) == n {}
 Phrase byDay(n: integer) reads "by day {n}" needs day(clock) <= n {}
 Phrase fromDay(n: integer) reads "from day {n}" needs day(clock) >= n {}
 Phrase fromHour(n: integer) reads "from {n} o'clock" needs hour(clock) >= n {}
+// What the world does to someone (the script dialect, OR-8097: the clock's pages): killed, as Slay kills; taken from a
+// place, or brought to one (`(Aled is taken from the cellar) (Aled is brought to the yard)`).
+Phrase dies(person: person) reads "{person} dies", "{person} is killed" { Slay person. }
+Phrase takenFrom(person: person, place: place) reads "{person} is taken from the {place}", "{person} is taken from {place}" {
+  Retract at(person, place).
+}
+Phrase broughtTo(person: person, place: place) reads "{person} is brought to the {place}", "{person} is brought to {place}" {
+  Assert at(person, place).
+}
