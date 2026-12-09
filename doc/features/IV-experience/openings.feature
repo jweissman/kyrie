@@ -556,6 +556,11 @@ Feature: Openings
     Test: is never left for the road below the mill from the cellar by acts that earn nothing, the slip a stealth roll
       whose cost is said (OR-8092)
 
+  Scenario: sees the pit by a mage's Light, no match struck, and Wenna says so
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: sees the pit by a mage's Light, no match struck, and Wenna says so
+
   Scenario: meets a pin that rings: Kell listens, the grille holds, looser
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill

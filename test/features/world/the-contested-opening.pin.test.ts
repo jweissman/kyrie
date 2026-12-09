@@ -373,6 +373,23 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
     expect(road(j)).toBe(true);
   }, 60000);
+  // A light of the company's own lights the pit as the straw does (the owner: "you could use the spell Light but the
+  // narration and actions never seemed to really get this"): a mage's Light cast in the dark, no match struck, the
+  // pit's lit page and its grille offered, Wenna's word on it, and the light as plain from the grate as a match's.
+  it('sees the pit by a mage\'s Light, no match struck, and Wenna says so', async () => {
+    const j = (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/mage/Ilse', '--opening',
+      'oubliette']))).journey;
+    expect(j.holds('benighted', 'party')).toBe(true);
+    const light = j.choices().find(c => /^field_spell\([^,]+,conjure_light,/.test(c.command))!;
+    await j.perform(light.command, light.label);
+    expect(j.holds('benighted', 'party')).toBe(false);
+    expect(j.campaign.world.number(ModuleWriter.call('oubliette__matches', 'party'))).toBe(3);
+    expect(j.latest).toContain('Witchlight? Shade it. Kell’s on the grate.');
+    expect(j.latest).toContain('A witch, then. Use it on these pins.');
+    expect(j.offers('Strike a match')).toBe(false);
+    expect(j.offers('Work the pins out of the drain-grille')).toBe(true);
+    expect(has(j, 'kellStirred')).toBe(true);
+  }, 60000);
   // Why the life came is its origin's, a fact the opening reads and says in the dark, in Wenna's whisper.
   it("says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter", async () => {
     const j = await life('s0', 'order');

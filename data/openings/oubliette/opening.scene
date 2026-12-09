@@ -6,7 +6,7 @@ cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Ke
 carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
 things: bellrope (the alarm-bell rope)
-flags: ropeFound, grilleOut, kellStirred, banked, kellTaken, ruseFailed, crawled, freed, beaten, sheltered, lightSeen, grateForced, dug, paid, slipped, seen, noosed, grudge, gearBack, thrown
+flags: witchlit, ropeFound, grilleOut, kellStirred, banked, kellTaken, ruseFailed, crawled, freed, beaten, sheltered, lightSeen, grateForced, dug, paid, slipped, seen, noosed, grudge, gearBack, thrown
 facts: charter (The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.), tollpit (The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day: a dry pen, and a wet pen at the race's level beside it, joined by a barred drain-arch.), plan (Wenna's plan: Kell wants the silver more than Morrow does. Told she will show him where it is hid, he will come down the ladder for it alone, with the grate's key.), band (Morrow is a sell-sword. His band of six rode all night from the upper ford after the toll-silver, and sleeps in the barn.), why default (You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.), why order (You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.), why map (Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.), why lost (You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.), freed mill (The mill at the ford is the Hales' again, and Morrow's riders are gone.)
 ---
 // The design of the opening, beat by beat (kept from its Kyr as it moved into this script, OR-8097):
@@ -87,6 +87,8 @@ your reason is the brothers' letter: knows(you, why_order)
 your reason is the dead man's map: knows(you, why_map)
 your reason is your sister: knows(you, why_lost)
 you can see: not benighted(you)
+Wenna has seen your own light: witchlit(you)
+Wenna has yet to see your own light: not witchlit(you)
 Morrow has heard you: lightSeen(you)
 Morrow holds the mill: holds(captain, yard)
 Aled is on the rope: noosed(miller)
@@ -293,6 +295,11 @@ SCENE THE PIT, DARK at pit when the pit is dark
     WENNA. Again. Slower. Let it take before you breathe.
 * when one match is left:
     WENNA. Careful. That's two.
+// A light of your own (a spell's, a lantern's) lights the pit as the straw does, and is as plain from the grate as a
+// match (the owner: "the logic wasn't actually predicated on light at all"): no match struck, and Wenna sees you.
+* when you can see and Wenna has yet to see your own light:
+    WENNA. Witchlight? Shade it. Kell's on the grate.
+    WENNA. A witch, then. Use it on these pins. (Wenna has seen your own light) (the pit is lit)
 * when no matches are left:
     WENNA. Here. Reach through the bars.
     *A flint and steel comes into your hand, warm from her bodice. Steel rings on flint, close to the straw, and the straw takes.*
@@ -308,7 +315,7 @@ SCENE THE PIT, LIT at pit when the pit is lit
     failure: *A pin rings on the stone. Overhead, the boots stop. A lantern swings over the grate, and goes away.* (Kell is listening) (the grille easier by 2) -> again
         WENNA. Wait. … Wait. … Now.
 * Give Wenna a hand up through the drain-arch [when the grille is out and you are without Wenna and Wenna is in the pit and the company has room; 1 minute]
-    *She comes through on her elbows, wet to the ribs, and you haul her up onto the straw by the fire.* (Wenna joins you) -> back
+    *She comes through on her elbows, wet to the ribs. You haul her up onto the straw.* (Wenna joins you) -> back
 * when the grille is out and Wenna is with you and you have yet to hear Wenna's plan: [teaches plan]
     WENNA. Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone, before his captain hears. The ladder hangs by the grate. He has the key.
     WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.
