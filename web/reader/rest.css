@@ -650,3 +650,14 @@
      panel's box it no longer has). */
   .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding: 12px 14px; }
 }
+
+/* ---- A phone's frame (the owner, 11 December, OR-8197: "perhaps the main rail _should_ go on top for the phone
+   build … the four items are pinned to very bottom of the page on the phone"). The rail at the top of the safe zone
+   on the right, under the game's mark in its corner, the two one cluster; the place's head leaves it its room; the
+   panel keeps no room for the rail at its foot, so the four rows stand at the foot of the safe zone, the telling above
+   them. Touched things stay inside the zone (test/safe-zone-browser); the game's mark alone is the corner's. ---- */
+@media (max-width: 899px), (orientation: portrait) {
+  .shell.scene-full .scene-rail { top: var(--safe-t); bottom: auto; right: var(--safe-x); }
+  .shell.scene-full .world-page.scale-scene > .world-bar .title-block { max-width: calc(100% - 132px); }
+  .shell.scene-full .world-page.scale-scene .world-body > .focus { padding-bottom: var(--safe-b); }
+}
