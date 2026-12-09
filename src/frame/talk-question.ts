@@ -23,6 +23,7 @@ import type { OpeningAsked } from './opening-question';
 import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
 import type { ToldPart } from './scene-told';
+import { TalkGold } from './talk-gold';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -156,8 +157,8 @@ export class TalkQuestion {
     const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, rows,
-      marks: this.marks(rows, replies, { services: counted, hidden,
-        talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+      marks: TalkGold.of(g, talk, this.marks(rows, replies, { services: counted, hidden,
+        talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] })) };
   }
   // Every colour the talk bears on its first page where it can be: one past the page's More… takes the place of the
   // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
