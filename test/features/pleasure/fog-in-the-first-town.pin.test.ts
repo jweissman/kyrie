@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
+import { Presence } from '../../../src/presentation/presence';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { RunnerFind } from '../../support/runner-find';
@@ -97,6 +98,30 @@ describe('World › The fading folk hero', () => {
     expect(coin()).toBe(before + 12);
     s = await RunnerFind.act(r, s, /^To the landing/);
     expect(text(r.said('look') as Said)).toContain("Two wolf pelts hang on Garrick Thorne's door");
+  }, 180000);
+  // Told, the legend is shaken by belief's own law, not a flag of the encounter's: the children heard that his hand
+  // shakes (the corpus thread, doc/design/worked-example-2026-12-10-fading-hero.md), and the bargain is broken unpaid.
+  it('told, shakes the children\'s legend by what they heard, and pays nothing', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    let s = await RunnerFind.act(r, said(r), /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
+    s = await RunnerFind.act(r, s, /^Ask Finnan about Garrick Thorne/);
+    s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
+    s = await RunnerFind.act(r, s, /^To the landing/);
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('able', 'region__s1_th_wolves') }]));
+    const before = coin();
+    s = await RunnerFind.act(r, said(r), /^Tell the children on the green the truth/);
+    expect(text(s)).toContain("'It wasn't Garrick?' says Wat");
+    expect(c.world.number(ModuleWriter.call('conviction', 'region__s1_th_wat', 'region__s1_th_hero'))).toBe(1);
+    expect(c.world.test(ModuleWriter.call('reasoned', 'region__s1_th_wat', 'region__s1_th_hero'))).toBe(true);
+    expect(coin()).toBe(before);
+    // The green shows it: the door shut, the wolf game no longer played (what is sensed there, whether or not the
+    // look has room to say it).
+    const sensed = Presence.sensed(Presence.stand(c, 'party')).map(o => o.id);
+    expect(sensed).toContain('region__s1_th_truth');
+    expect(sensed).not.toContain('region__s1_th_play');
   }, 180000);
 });
 describe('World › The Wizard of the Wicks', () => {

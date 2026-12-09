@@ -81,22 +81,30 @@
 // to the old woods, and let him bring their pelts home as his. The company keeps his secret, or lets the truth out;
 // a mystic may counsel him to tell it himself, and a thief may stage the kill for the children to find.
 --- hero
-  Relation {t}_th_pact(group). Relation {t}_th_kept(group). Relation {t}_th_told(group). Relation {t}_th_owned(group).
-  Relation {t}_th_staged(group). Relation {t}_th_heard(group).
+  // The legend a claim the children hold (belief.kyr: Wat for them), his shaking hand a fact against it, the pelts on
+  // his door or a kill come upon a fact for it; the bargain his debt to the company (dominion's owes), settled by
+  // whichever ending comes. Six private flags had stood for these (the corpus thread,
+  // doc/design/worked-example-2026-12-10-fading-hero.md); what is left is his own telling (owned).
+  Relation {t}_th_owned(group).
+  Entity {t}_th_hero: claim "Garrick Thorne kills wolves".
   Entity {t}_th_legend: fact "The children of {town} play at Garrick Thorne killing the Blackwater wolf. He is the town's hero.".
   Entity {t}_th_shakes: fact "Garrick Thorne's sword hand shakes. He cannot fight any more, and hides it.".
+  Entity {t}_th_pelts: fact "Two wolf pelts hang on Garrick Thorne's door.".
+  Entity {t}_th_kill: fact "The children found Garrick Thorne over two dead wolves in the hollow, his sword bloody.".
+  Initially Assert refutes({t}_th_shakes, {t}_th_hero). Initially Assert supports({t}_th_pelts, {t}_th_hero).
+  Initially Assert supports({t}_th_kill, {t}_th_hero).
   Entity {t}_th_wolves_known: fact "Wolves have come back to a hollow off the edge of the old woods, and Garrick Thorne cannot face them.".
-  Observe {t}_th_play at {t}_green as sign when not dark() and not {t}_th_told(party) and not {t}_th_owned(party) "Children in the lane fight with sticks. One is the wolf; the rest are all Garrick Thorne." teaches {t}_th_legend.
+  Observe {t}_th_play at {t}_green as sign when not dark() and not reasoned({t}_th_wat, {t}_th_hero) "Children in the lane fight with sticks. One is the wolf; the rest are all Garrick Thorne." teaches {t}_th_legend.
   Person {t}_th_garrick "Garrick Thorne" at {t}_taproom {
     Role "a grey, broad old man with a famous sword he no longer draws". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns he.
     Greets "'Garrick Thorne, bane of the Blackwater wolf!' says the grey man, and lifts his cup. 'Sit. Never mind the shaking.'".
-    Greets "'They still come calling,' says Garrick Thorne. 'I let them.'" when {t}_th_kept(party).
-    Greets "'You told them,' says Garrick Thorne. 'Twenty years, and you told them in an afternoon. Sit, then.'" when {t}_th_told(party).
-    Greets "'I teach them to run now,' says Garrick Thorne. 'It is the better half of it.'" when {t}_th_owned(party).
+    Greets "'They still come calling,' says Garrick Thorne. 'I let them.'" when conviction({t}_th_wat, {t}_th_hero) >= 3.
+    Greets "'You told them,' says Garrick Thorne. 'Twenty years, and you told them in an afternoon. Sit, then.'" when reasoned({t}_th_wat, {t}_th_hero) and not {t}_th_owned({t}_th_garrick).
+    Greets "'I teach them to run now,' says Garrick Thorne. 'It is the better half of it.'" when {t}_th_owned({t}_th_garrick).
   }
   Topic {t}_th_ask with {t}_th_garrick "Ask Garrick Thorne about the Blackwater wolf" when knows(actor, {t}_th_legend) once {
     Says "'Twenty winters ago, on the Blackwater ice!' says Garrick Thorne, and his cup rattles. 'It came for the miller's girl, and I put my spear down its throat.'".
-    On discuss { Assert {t}_th_heard(actor). }
+    On discuss { Assert heardOf(actor, {t}_th_hero). }
   }
   Action {t}_th_watch(actor: group, site: place) "Watch Garrick Thorne's sword hand" {
     Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and knows(actor, {t}_th_legend) and not knows(actor, {t}_th_shakes).
@@ -107,18 +115,20 @@
     Otherwise "An old man with a cup and a famous sword. He looks well enough.".
   }
   // Or asked of the one who hears everything in the town (Trader 2), once Garrick has told his own tale.
-  Topic {t}_th_gossip with {t}_innkeeper "Ask {{t}_innkeeper} about Garrick Thorne" when {t}_th_heard(actor) and not knows(actor, {t}_th_shakes) once {
+  Topic {t}_th_gossip with {t}_innkeeper "Ask {{t}_innkeeper} about Garrick Thorne" when heardOf(actor, {t}_th_hero) and not knows(actor, {t}_th_shakes) once {
     Says "'Garrick?' says {{t}_innkeeper}, leaning over the board. 'Not drawn that sword in five years. His fingers shake so, he drinks with two.'".
     On discuss { Assert knows(actor, {t}_th_shakes). }
   }
-  Topic {t}_th_confide with {t}_th_garrick "Ask Garrick Thorne about his hand" when knows(actor, {t}_th_shakes) and not {t}_th_pact(actor) once {
+  Topic {t}_th_confide with {t}_th_garrick "Ask Garrick Thorne about his hand" when knows(actor, {t}_th_shakes) and not knows(actor, {t}_th_wolves_known) once {
     Says "'Wolves, in a hollow past the edge of the woods,' says Garrick Thorne, low. 'Kill them for me, and let me carry the pelts home. Twelve coin, and not a word to the children.'".
-    On discuss { Assert {t}_th_pact(actor). Assert knows(actor, {t}_th_wolves_known). }
+    On discuss {
+      Assert inDebtTo({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 12. Assert knows(actor, {t}_th_wolves_known).
+    }
   }
-  Topic {t}_th_why with {t}_th_garrick "Ask Garrick Thorne why he will not go himself" when {t}_th_pact(actor) once {
+  Topic {t}_th_why with {t}_th_garrick "Ask Garrick Thorne why he will not go himself" when knows(actor, {t}_th_wolves_known) once {
     Says "'See this!' says Garrick Thorne, holding up the shaking fist. 'I'd drop the sword at the sight of a wolf. Every child in {town} would see their hero on his back!'".
   }
-  Topic {t}_th_kids with {t}_th_garrick "Ask Garrick Thorne about the children" when {t}_th_pact(actor) once {
+  Topic {t}_th_kids with {t}_th_garrick "Ask Garrick Thorne about the children" when knows(actor, {t}_th_wolves_known) once {
     Says "'At my step every morning,' says Garrick Thorne. 'Show us the spear, Garrick! Tell the ice again!'".
   }
   Topic {t}_th_game with {t}_th_wat "Ask Wat about the wolf game" when knows(actor, {t}_th_legend) once {
@@ -127,9 +137,10 @@
   Person {t}_th_wat "Wat" at {t}_green {
     Role "a boy of eight with a stick for a sword". Ancestry human. Level 1. Peaceable. Manner jovial. Pronouns he.
     Greets "'Stand back, wolf!' shouts Wat, and waves his stick. 'I'm Garrick Thorne, and I've killed a hundred of you!'".
-    Greets "'Did you see him? He killed two!' shouts Wat. 'Garrick Thorne!'" when {t}_th_kept(party) or {t}_th_staged(party).
-    Greets "'I'm the wolf-killer now,' says Wat. 'Garrick says anybody can be, if they practise.'" when {t}_th_owned(party).
-  }
+    Greets "'Did you see him? He killed two!' shouts Wat. 'Garrick Thorne!'" when conviction({t}_th_wat, {t}_th_hero) >= 3.
+    Greets "'I'm the wolf-killer now,' says Wat. 'Garrick says anybody can be, if they practise.'" when {t}_th_owned({t}_th_garrick).
+  }  Initially Assert believes({t}_th_wat, {t}_th_hero). Initially Set conviction({t}_th_wat, {t}_th_hero) to 2.
+
   Place {t}_th_hollow "the wolf hollow" is room within {t}_wood at 1, 3 outdoors.
   Passage {t}_th_hollow_way "the sheep-track into the hollow" is path between {t}_wood_edge and {t}_th_hollow taking 20 minutes hidden until {t}_th_wolves_known.
   Observe {t}_th_hollow_scene at {t}_th_hollow as fixture when true "A dip of bracken under a rock, gnawed bones in it, and a smell like wet dog.".
@@ -141,42 +152,45 @@
   // The four endings, each kept: his secret, the truth told, his own telling (a mystic's counsel), or the kill staged
   // for the children to find (a thief's). Kept and staged pay; told and owned do not.
   Action {t}_th_keep(actor: group, site: place) "Give Garrick Thorne the pelts, and keep his secret" {
-    Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and {t}_th_pact(actor) and not able({t}_th_wolves)
-      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+    Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and inDebtTo({t}_th_garrick, actor) and not able({t}_th_wolves).
     Time 10 minutes.
-    On success { Assert {t}_th_kept(actor). Increase quantity(actor, gold) by 12. }
+    On success {
+      Increase quantity(actor, gold) by owes({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor).
+      Assert heardOf({t}_th_wat, {t}_th_pelts).
+    }
     Result "'Twelve, as I swore,' says Garrick Thorne, counting under the table. 'Not a word, ever.' He goes out with the pelts over his shoulder, to cheering.".
   }
   Action {t}_th_tell "Tell the children on the green the truth about the wolves" at {t}_green {
-    Requires {t}_th_pact(actor) and not able({t}_th_wolves) and not dark()
-      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+    Requires inDebtTo({t}_th_garrick, actor) and not able({t}_th_wolves) and not dark().
     Time 10 minutes.
-    On success { Assert {t}_th_told(actor). }
+    On success { Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor). Assert heardOf({t}_th_wat, {t}_th_shakes). }
     Result "'It wasn't Garrick?' says Wat, and his stick drops. 'Then he's only a grandad.'".
   }
   Action {t}_th_counsel(actor: group, site: place, mystic: member) "Counsel Garrick Thorne to tell the children himself" {
     Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and memberOf(mystic, actor) and hasCalling(mystic, calling_mystic)
-      and {t}_th_pact(actor) and not able({t}_th_wolves)
-      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+      and inDebtTo({t}_th_garrick, actor) and not able({t}_th_wolves).
     Time 30 minutes.
     Resolve check(actor, insight, dc_fair).
-    On success { Assert {t}_th_owned(actor). }
+    On success {
+      Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor). Assert {t}_th_owned({t}_th_garrick). Assert heardOf({t}_th_wat, {t}_th_shakes).
+    }
     Result "'Curse you, but so be it,' says Garrick Thorne. 'Children! My sword-arm shakes, and I'll not lie to you.'".
     Otherwise "'Not yet,' says Garrick Thorne. 'Not today.'".
   }
   Action {t}_th_stage(actor: group, site: place, thief: member) "Stage Garrick over the dead wolves for the children to find" {
     Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and memberOf(thief, actor) and hasCalling(thief, calling_thief)
-      and {t}_th_pact(actor) and not able({t}_th_wolves)
-      and not {t}_th_kept(actor) and not {t}_th_told(actor) and not {t}_th_owned(actor) and not {t}_th_staged(actor).
+      and inDebtTo({t}_th_garrick, actor) and not able({t}_th_wolves).
     Time 2 hours.
     Resolve check(actor, deception, dc_fair).
-    On success { Assert {t}_th_staged(actor). Increase quantity(actor, gold) by 15. }
+    On success {
+      Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor). Increase quantity(actor, gold) by 15. Assert heardOf({t}_th_wat, {t}_th_kill).
+    }
     Result "'Help! In the hollow!' you shout, and the children come running. 'Back, children!' roars Garrick Thorne over the dead wolves, his bloody sword high. Later he pays you fifteen without counting.".
     Otherwise "'Who's that with him?' says Wat, too soon. 'Home, all of you,' says Garrick Thorne.".
   }
-  Observe {t}_th_hero at {t}_green as sign when {t}_th_kept(party) or {t}_th_staged(party) "Two wolf pelts hang on Garrick Thorne's door, and the children leave him flowers on the step.".
-  Observe {t}_th_truth at {t}_green as sign when {t}_th_told(party) "Garrick Thorne's door stays shut. The children play at wolves now, and a stranger always wins.".
-  Observe {t}_th_teaches at {t}_green as sign when {t}_th_owned(party) "Outside his door Garrick Thorne shows the children how to set a spear against a wolf, sitting down.".
+  Observe {t}_th_hero at {t}_green as sign when conviction({t}_th_wat, {t}_th_hero) >= 3 "Two wolf pelts hang on Garrick Thorne's door, and the children leave him flowers on the step.".
+  Observe {t}_th_truth at {t}_green as sign when reasoned({t}_th_wat, {t}_th_hero) and not {t}_th_owned({t}_th_garrick) "Garrick Thorne's door stays shut. The children play at wolves now, and a stranger always wins.".
+  Observe {t}_th_teaches at {t}_green as sign when {t}_th_owned({t}_th_garrick) "Outside his door Garrick Thorne shows the children how to set a spear against a wolf, sitting down.".
 //
 // ---- The Wizard of the Wicks: a narrow door off the green, wax running out under it. Within, a man in a lumpy white
 // cloak sells candles that never stop growing. Helped to heat, scrape and find the mother candle, he gives the company
