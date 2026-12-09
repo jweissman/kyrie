@@ -156,9 +156,10 @@
     Time 10 minutes.
     On success {
       Increase quantity(actor, gold) by owes({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor).
-      Assert heardOf({t}_th_wat, {t}_th_pelts).
+      Assert heardOf({t}_th_wat, {t}_th_pelts). Give lesser_time to actor.
     }
-    Result "'Twelve, as I swore,' says Garrick Thorne, counting under the table. 'Not a word, ever.' He goes out with the pelts over his shoulder, to cheering.".
+    // And a card of the lesser arcana, Time (OR-8179: the cards rare and given by quests): he has bought a little more.
+    Result "'Twelve, as I swore,' says Garrick Thorne. He lays a card on the coins: Time. 'I have had my share. Not a word, ever.' He goes out with the pelts to cheering.".
   }
   Action {t}_th_tell "Tell the children on the green the truth about the wolves" at {t}_green {
     Requires inDebtTo({t}_th_garrick, actor) and not able({t}_th_wolves) and not dark().

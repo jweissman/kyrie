@@ -96,6 +96,8 @@ describe('World › The fading folk hero', () => {
     const before = coin();
     s = await RunnerFind.act(r, said(r), /^Give Garrick Thorne the pelts/);
     expect(coin()).toBe(before + 12);
+    // And Time, a card of the lesser arcana (OR-8179), laid on the coins.
+    expect(c.world.test(ModuleWriter.call('holding', 'party', 'lesser_time'))).toBe(true);
     s = await RunnerFind.act(r, s, /^To the landing/);
     expect(text(r.said('look') as Said)).toContain("Two wolf pelts hang on Garrick Thorne's door");
   }, 180000);
