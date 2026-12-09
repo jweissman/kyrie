@@ -11,20 +11,8 @@ Module oubliette "The mill at the ford" {
   // pit is its origin's (why.kyrt, {why} below). Three ways out, each kept by the world: Morrow beaten; the silver dug
   // up and given him; the wheel-slot slipped through, at the cost of Aled hanged at noon, the mill Morrow's and
   // Wenna's grudge.
-  Situation mill_held "The mill at the ford" at pit {
-    Incident dark "the dark of the oubliette: a light made" of party resolved when not benighted(party).
-    Incident wenna_will "Wenna Hale, who takes you for one of Morrow's men" of wenna resolved when travelsWith(wenna, party) or willing(wenna, party).
-    Incident rats "the rats of the wheel-race" of rats resolved when not able(rats) or routed(rats) or yielded(party, rats).
-    Incident bell "the alarm-bell rope that runs up to the yard" of bellrope resolved when state(bellrope, cut).
-    Incident miller "Aled Hale, roped to his own wheel-shaft" of miller resolved when freed(party).
-    Core captain "Captain Morrow in the mill yard" of captain resolved when beaten(party) or paid(party).
-    Turn "Morrow is gone from the mill" when beaten(party) or paid(party).
-    Done when slipped(party) or thrown(party) or ((beaten(party) or paid(party)) and at(party, yard)).
-  }
+  // What is at stake, and what settles each, is the script's (opening.scene, ## Stakes).
   Relation ropeFound(group). Relation freed(group). Relation beaten(group). Relation doubted(group).
-  Entity charter: fact "The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.".
-  Entity tollpit: fact "The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.".
-  Entity band: fact "Morrow is a sell-sword. His band of six rode all night from the upper ford after the toll-silver, and sleeps in the barn.".
   Initially Assert holds(captain, yard).
   // Noon, on the world's clock (a life begins at eight): the hour Morrow hangs Aled.
   Measure hangsAt(group). Initially Set hangsAt(miller) to 12.
@@ -44,16 +32,11 @@ Module oubliette "The mill at the ford" {
   // Why the life is down here, its origin's own ({reason}: the origin's where a reason below is named for it, else the
   // default): a fact the life knows from the start, said in the dark after Morrow's threat, and read by a deed that wins
   // Wenna and by a line later play says.
-  Entity why_default: fact "You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.".
-  Entity why_order: fact "You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.".
-  Entity why_map: fact "Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.".
-  Entity why_lost: fact "You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.".
   Initially Assert established(why_{reason}). Initially Assert knows(party, why_{reason}).
   // The deed by the reason that wins Wenna: one act, as the rope is, never a second "Ask to join".
   Query winnable(a: group) means able(a) and at(a, pit) and at(wenna, pit) and not benighted(a) and not willing(wenna, a)
     and not travelsWith(wenna, a) and not companyFull(a).
   // The inciting event: the captain's threat, heard through the grate as soon as the pit is lit.
-  Entity threat: fact "Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.".
   Relation lightSeen(group).
   // ── The basic need: the pit. A straw rope found by feel, or Wenna's shoulders ────────────────────────────────────
   // The grate is forced, never walked through (the owner, 9 December, OR-8092: "you can just walk out of the oubliette
@@ -64,23 +47,7 @@ Module oubliette "The mill at the ford" {
   Relation grateForced(group).
   // ── The companion, contested: Wenna takes you for Morrow's spy ───────────────────────────────────────────────────
   Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale keeps the nail between you. 'They put a spy down here to listen for where it's hid. One word about my father and this goes in your eye.'".
-  // The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
-  // before she trusts you; each once.
-  Topic wenna_who with wenna "Ask Wenna who she is" when not benighted(actor) once {
-    Says "'Wenna Hale. The miller's daughter. I spat in Morrow's face, so he threw me down here to cool off.'".
-  }
-  Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when knows(actor, threat) once {
-    Says "'The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.' 'So at noon he hangs, the stubborn fool.'".
-    On discuss { Assert knows(actor, charter). }
-  }
-  Topic wenna_out with wenna "Ask Wenna how to get out" when not been(actor, cellar) once {
-    Says "'It's the toll-pit. The last lord put toll-dodgers down here. One bar of the grate is rusted through.' She looks at your shoulders. 'Two of us might reach it. Or one with a rope.'".
-    On discuss { Assert knows(actor, tollpit). }
-  }
-  Topic wenna_morrow with wenna "Ask Wenna about Morrow" when knows(actor, threat) once {
-    Says "'A sell-sword. His six rode till dawn from the upper ford for our silver. Now they're asleep in our barn, and Morrow's alone in the yard. The bell-rope runs down the cellar wall. One pull and they're all up with their swords.'".
-    On discuss { Assert knows(actor, band). }
-  }
+  // Wenna's talk is the script's (opening.scene, SCENE wenna-talk): the knots, said by the one who knows them.
   // ── The vermin: the race rats, fought in the cellar by the light through the wheel-slot ────────────────────────
   // Come up out of the race as soon as the company stands in the cellar with Wenna (the owner, 6 December: a talk, a
   // recruitment, then a fight, quickly); one alone and bare-handed meets them only with its gear back from the heap.
@@ -108,7 +75,6 @@ Module oubliette "The mill at the ford" {
   Rule noon_hangs when noon() and holds(captain, yard) and not dead(miller) and not travelsWith(miller, party)
     and (not inMill(party) or day(clock) > 1 or hour(clock) >= hangsAt(miller) + 1) {
     Slay miller. Retract noosed(miller). Retract at(miller, cellar). Retract at(miller, yard). }
-  Entity hanged: fact "Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.".
   // Wenna, out with the company, leaves it over him, and is found under the wheel.
   Observe wenna_bitter near wenna of wenna when grudge(wenna, party) "Wenna Hale sits under the wheel and will not look at you.".
   // ── The culmination: the captain in the yard, with whoever the knots left him ───────────────────────────────────
@@ -117,7 +83,6 @@ Module oubliette "The mill at the ford" {
   // The confrontation, in their own words: who stands in the yard says so, by what the knots left there.
   // A bout, not a killing: whoever goes down first is beaten (the adit badger's rule), so a lost yard is a lesson.
   // ── The resolution: the riders gone, the toll-chest opened, the road down to {town} ─────────────────────────────
-  Entity freed_mill: fact "The mill at the ford is the Hales' again, and Morrow's riders are gone.".
   // What is told of the allies is what the life did (OR-7770): Aled opens his chest only if he was cut loose, and
   // speaks of Wenna only if she climbed out with the company. Left bound, he is not in the yard to open it.
   // ── The drama as the aim (ContestedOpening): followed without being taken up, each leading the next by gold; won,

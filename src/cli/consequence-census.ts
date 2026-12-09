@@ -11,7 +11,8 @@ import { ClaimLint } from './claim-lint';
 //            the rules' own resolution of it, which any independently authored situation can read (level 3);
 //   local:   a write of the adventure's own that something besides the act reads (a rule, another act, an aim), or a
 //            shared write of another kind: real here, not what the claim says to the rest of the world (level 2);
-//   private: only a flag of its own that nothing else reads, or the talk's bookkeeping (level 1);
+//   private: only a flag of its own that nothing else reads, the talk's bookkeeping, or a relation its schema keeps
+//            private (level 1);
 //   opaque:  resolved by the rules (endow, acquire…) where the census cannot see what is written;
 //   absent:  words alone (level 0).
 // A diagnostic: test/consequence-census holds its counts over the reference country as a ratchet, and a new absent
@@ -63,11 +64,13 @@ export class ConsequenceCensus {
   static census(module: Module): Counted[] {
     const inert = new Set([...Consequence.census(module, 'adventure'), ...Consequence.census(module, 'region')]
       .map(x => x.id));
-    const ids = new Set(module.actions.map(a => a.id));
+    const ids = new Set(module.actions.map(a => a.id)), kept = new Set([...module.relations, ...module.measures]
+      .filter(r => r.private).map(r => r.name));
     return module.actions.filter(a => this.authored(a.id) && !a.movement && !a.searchPlace && !this.again(a.id, ids))
       .flatMap(a => {
       const kinds = this.claims(a);
-      return kinds.length ? [{ id: a.id, kinds, class: this.classed(a, kinds, inert), loop: this.loop(a.id) }] : [];
+      if (!kinds.length) { return []; }
+      return [{ id: a.id, kinds, class: this.classed(a, kinds, { inert, kept }), loop: this.loop(a.id) }];
     });
   }
   // Counts by class, and by kind and class: the ratchet's shape.
@@ -107,12 +110,17 @@ export class ConsequenceCensus {
   private static lesson(a: Operator): boolean {
     return ClaimLint.lesson.test(a.name) && !ClaimLint.question.test(a.name) && !/^Ask .+ about\b/.test(a.name);
   }
-  private static classed(a: Operator, kinds: readonly Kind[], inert: ReadonlySet<string>): Class {
+  // read: the acts nothing reads (inert), and the relations the module's schemas keep private (Signature.private: the
+  // latches the language lowers, said_ and tried_ among them, and an author's own bookkeeping).
+  private static classed(a: Operator, kinds: readonly Kind[],
+    read: { inert: ReadonlySet<string>; kept: ReadonlySet<string> }): Class {
+    const { inert, kept } = read;
     const writes = [...a.success, ...a.failure].map(c => this.base(c.call.name));
     const ruled = !!a.resolve && a.resolve.name !== 'check';
     if (kinds.every(k => writes.some(w => this.writes[k].has(w)))) { return 'shared'; }
     if (ruled) { return 'opaque'; }
-    const real = writes.filter(w => !this.bookkeeping.has(w) && !w.startsWith('said_') && !w.startsWith('tried_'));
+    const real = [...a.success, ...a.failure].filter(c => !kept.has(c.call.name)).map(c => this.base(c.call.name))
+      .filter(w => !this.bookkeeping.has(w));
     if (real.length && (!inert.has(a.id) || real.some(w => !this.own(a, w)))) { return 'local'; }
     return writes.length ? 'private' : 'absent';
   }

@@ -32,6 +32,10 @@ export interface Witnessed { class: ChangeClass; witness: string }
 export interface Authored {
   wrote: ReadonlyMap<string, string>; perceived: ReadonlyMap<string, string>; kept: ReadonlySet<string>;
   elsewhere: ReadonlyMap<string, string>;
+  // The lines the act's telling drew, by what they tell: a kernel relation's change ("name:argument", any of its
+  // arguments) witnessed by the line that says it (note:<fact>, the journal's; fight:<event>, a fight's;
+  // condition:<c>).
+  lines?: ReadonlyMap<string, string>;
 }
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
@@ -44,7 +48,8 @@ const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yields', 'yield
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
 export interface Tally {
-  classes: Map<ChangeClass, number>; witnesses: Map<string, number>; unclassified: string[];
+  // tabled: the relations of the changes covered by the kernel's table alone, no line of the telling witnessing them.
+  classes: Map<ChangeClass, number>; witnesses: Map<string, number>; tabled: string[]; unclassified: string[];
 }
 export class ConsequencePolicy {
   static readonly kernel: Readonly<Record<string, ChangeClass>> = Object.fromEntries([
@@ -67,7 +72,12 @@ export class ConsequencePolicy {
     const { name, args } = this.read(line);
     const told = this.told(name, args, consequences, company);
     if (told) { return { class: told, witness: 'engine' }; }
-    if (Object.hasOwn(this.kernel, name)) { return { class: this.kernel[name]!, witness: 'kernel' }; }
+    if (Object.hasOwn(this.kernel, name)) {
+      // A covered one witnessed by the line that says it, else by the act or the rule that wrote it, its words said.
+      const line = this.kernel[name] === 'covered' ? args.map(a => authored.lines?.get(`${name}:${a}`)).find(x => x)
+        ?? authored.wrote.get(name) : undefined;
+      return { class: this.kernel[name]!, witness: line ?? 'kernel' };
+    }
     const act = authored.wrote.get(name), seen = authored.perceived.get(name), away = authored.elsewhere.get(name);
     if (act) { return { class: 'covered', witness: act }; }
     if (seen) { return { class: 'covered', witness: `observation:${seen}` }; }
@@ -79,13 +89,14 @@ export class ConsequencePolicy {
   // unclassified, of an event's record.
   static tally(lines: readonly string[], consequences: readonly ActConsequence[], company: string,
     authored: Authored = this.none): Tally {
-    const out: Tally = { classes: new Map(), witnesses: new Map(), unclassified: [] };
+    const out: Tally = { classes: new Map(), witnesses: new Map(), tabled: [], unclassified: [] };
     for (const line of lines) {
       const w = this.witnessed(line, consequences, company, authored);
       if (!w) { out.unclassified.push(line); continue; }
       out.classes.set(w.class, (out.classes.get(w.class) ?? 0) + 1);
       const kind = w.witness.split(':')[0]!;
       out.witnesses.set(kind, (out.witnesses.get(kind) ?? 0) + 1);
+      if (w.class === 'covered' && w.witness === 'kernel') { out.tabled.push(this.read(line).name); }
     }
     return out;
   }

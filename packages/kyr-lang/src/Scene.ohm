@@ -41,7 +41,7 @@ Scene {
   header = glossaryHead | pageHead
   pageHead = sp* pageKind sp+ headId
   // The script's own words for its conditions (OR-8097): a line each, `<words>: <condition>`.
-  glossaryHead = sp* "##" sp* ("Glossary" | "Cast" | "Places" | "Ways" | "Things") sp*
+  glossaryHead = sp* "##" sp* ("Glossary" | "Cast" | "Places" | "Ways" | "Things" | "Stakes") sp*
   headId = pageId text
   pageKind = "SCENE" | "SITUATION" | "EVENT" | "QUEST" | "PERSON" | "ENDING" | "CHAPTER" | "THING"
   pageId = idChar+
