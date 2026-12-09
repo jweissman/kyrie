@@ -435,4 +435,30 @@ describe('the contested opening, the oubliette under the mill', () => {
       expect(j.latest).toContain('Rats in my wheel');
       expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
     }, 300000);
+  // A bout lost in the yard leaves it: Morrow's men pitch the company into the ford, the opening left, and the
+  // attack on him offered no more (OR-7771: a company at 1 HP had been offered it again, bout after bout).
+  it('pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more',
+    async () => {
+      const j = await begin('s0');
+      await j.play('Strike a match', 'Strike a match, two left', 'Strike a match, one left', 'Feel through the straw',
+        "Throw the straw rope at Wenna's feet");
+      j.roll('pass');
+      await j.play('Wrench out the rusted bar', 'To the wheel-race cellar', 'Attack', 'Gather up what lies here',
+        'Cut the bell-rope', 'Up to the mill yard');
+      j.roll();
+      expect(/oubliette_yard$/.test(whereAt(j))).toBe(true);
+      expect(j.offers('Attack')).toBe(true);
+      // The bout lost: the company come up at 1 HP, its first fall the bout's decision (a-bout-fall-stands).
+      for (const x of j.campaign.readout.creatures.filter(x => j.campaign.readout.partyIds.includes(x.id))) {
+        x.state.hp = 1;
+      }
+      await j.play('Attack');
+      expect(j.holds('yielded', 'party', 'oubliette__captain') || j.holds('yielded', 'party', 'oubliette__riders'))
+        .toBe(true);
+      expect(j.holds('oubliette__thrown', 'party')).toBe(true);
+      expect(/oubliette_(pit|cellar|yard)$/.test(whereAt(j))).toBe(false);
+      expect(j.latest).toContain('pitch you into the ford');
+      expect(j.choices().filter(c => /Morrow|captain/i.test(c.label) && /^Attack|^Fight/.test(c.label))).toEqual([]);
+      expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
+    }, 300000);
 });
