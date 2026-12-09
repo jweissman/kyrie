@@ -346,3 +346,33 @@ Feature: Spellcasting
     Wanted: The epic series, each operation a deed and a spell the world keeps; the seventh, Second Dawn, a season without night over one hex, its undead destroyed and its sky, crops, trade and creatures changed, written to the world. Acceptance: Second Dawn's consequences read by the world after a season, not only told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
     Status: open (12 Dec)
     When: M25, Game
+
+  @OR-8339 @P3 @direction
+  Scenario: Tracer lights: motes that strike far foes unrolled and trace them for the bow
+    Wanted: A 1st-level evocation (wizard, sorcerer, ranger): motes to a seen creature at long range, 1d4 radiant each without a roll (one per two levels, at most five), the creature traced a minute (it glows, cannot hide, and ranged attacks ignore range penalties, concealment and darkness against it). Needs the fight to read range, not only positions. Acceptance: a fragment where an archer's attacks against a traced far foe lose their penalties | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Game
+
+  @OR-8340 @P3 @direction
+  Scenario: The glares: witness, exposure, memory, revelation, rectifying, destiny, judgement
+    Wanted: Seven glares (4th to 7th, the Mystic's and the light domain's), each laying bare one truth: speech (no lie spoken), seeming (illusions and disguises ended), a place's past (told as told), the true and alignments with their strength and source, the mind (rectifying glare), the way (find the path in large, shown on the map leg by leg), and deeds (radiant by the grave deeds the world keeps, never the caster's word). Acceptance: each glare's truth read from the world, pinned in a fragment; glare of destiny's way drawn only on the map | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, Game
+
+  @OR-8341 @P3 @direction
+  Scenario: More lights: beacon, lamplighter's, guttering, funeral, festival, prism, mirror, passage
+    Wanted: The eight of doc/design/lights-2026-12-12.md, each met on its occasion in play: beacon lights in the survival cycle (lost alive), festival lights as a pleasant activity in a town, guttering lights for stealth. Acceptance: each spell's defining behaviour pinned | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, Game
+
+  @OR-8342 @P3 @direction
+  Scenario: The Arcane Chandler: a craft prestige class that makes the coloured candles
+    Wanted: Entered by an arcane caster of the 5th level after a season in the Lantern's chandlery; a candle made in a day of rest from wax, wick, a found reagent and a spell slot; five levels opening black and gold, blue, red, green, then the white and candles burning twice as long. The candles: black (6 turns, a curse a turn, no light), blue (protection from evil or good, secret ways revealed), red (a detection or divination without a slot; the followed aim shown from afar and one step past what the character knows), green (wall of fire), gold (1d6 healed a turn), and the lead's white (undead kept out) and grey (silence). Acceptance: a chandler's life makes each candle and spends it in play | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, Game
+
+  @OR-8343 @P2 @requirement
+  Scenario: A burning item: a found gold candle lit, spent by turns and snuffed
+    Wanted: The candle's first proof before any chandler exists: a gold candle rolled on the barrow's treasure table; lit, set down, its place candlelit, each of the company's acts a turn, everyone in its light healed 1d6 a turn; snuffed and lit again, its turns a budget. Acceptance: a fragment with a candle burnt through its turns; the barrow's table draws it on some seeds | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Game
