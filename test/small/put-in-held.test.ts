@@ -23,7 +23,7 @@ describe('what can be put in a casket', () => {
     expect(rows.find(r => r.id === 't__casket#look')?.holds).toEqual(put.map(r => r.id));
     const menu = QuestionMenu.drawn(Glanced.of(t.session).frame(), 'here', []).choices;
     expect(menu.some(c => /^Put /.test(c.label) || /^put_in\(/.test(c.command ?? ''))).toBe(false);
-    expect(menu.some(c => c.label === 'a casket')).toBe(true);
+    expect(menu.some(c => c.label === 'Look at a casket')).toBe(true);
   });
   it('is still done from there', async () => {
     const t = await Tiny.start(hall, { horizon: ['belongings', 'probing'], party: [{ name: 'Hawise', raceId: 'human', classId: 'warrior' }] });

@@ -40,7 +40,10 @@ export class Attending {
         ...talk?.command ? { command: talk.command, does: 'talk_to' } : {}, children: rest.length ? rest : [] }, ...deeds] };
     }
     if (s.kind === 'thing' && s.choices.length) {
-      return { ...s, choices: [{ id: `${s.id}#look`, label: s.name, tone: 'thing', opens: 'look', children: s.choices }] };
+      // Said as an act, as a person's is ("Talk to …"): a row is never a bare name in lower case (OR-7266: "the marks
+      // on the kerb-stones" among the four).
+      return { ...s, choices: [{ id: `${s.id}#look`, label: `Look at ${s.name}`, tone: 'thing', opens: 'look',
+        children: s.choices }] };
     }
     return s;
   }
