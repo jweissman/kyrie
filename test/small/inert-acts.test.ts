@@ -9,8 +9,7 @@ import { AuthorLint } from '../../src/cli/author-lint';
 // shared rules and the engine), or only what its own condition asks. Counted over every authored adventure and held
 // to a baseline that can only fall: a few set-pieces are the author's (the seals sung to on the skerry), and the
 // plotting stays tight. A yard with a dog in it shows each kind; kyrie lint gives an act of them as advice. Every
-// authored adventure read whole against the baseline is test/inert-acts-corpus (CI's suite: 30 s, past the push lane's
-// ten).
+// authored adventure read whole against the baseline is test/inert-acts-corpus-1 to 4 (a part each, for CI's shards).
 const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
   Entity dog: entity "the dog". Entity cat: entity "the cat".
   Relation stroked(entity). Relation sung(entity). Relation fed(entity). Measure regard(entity).

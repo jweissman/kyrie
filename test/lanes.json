@@ -64,7 +64,11 @@
    "test/soak-life.test.ts": "one short life of the long-horizon runner (OR-7364): a mage on s0, a whole drawn life and two expeditions with the invariants read at every turn (about thirty seconds): CI's suite and the night's, never the push lane's ten seconds; the soak workflow plays every calling's whole life",
    "test/features/world/the-contested-opening.pin.test.ts": "the oubliette begun on s0, fresh1 and pufopude, its light, threat, companion and the bell-rope's knot, the life home to the loft, and its premise caused (OR-8022: noon on the clock, the wheel-slot slipped through at its cost, the toll-silver given, the order's own reason; about a minute and a half, ten drawn lives): CI's suite and the night's, never the push lane's ten seconds",
    "test/country-snapshot.test.ts": "the golden walk's country drawn three times, each in a process of its own, cold, kept for another company and taken up (about fifteen seconds): CI's suite and the night's, never the push lane's ten seconds",
-   "test/gold-rounds-b.test.ts": "the second ten of the gold's twenty lives on s0, eighty moves each: about four minutes, CI's suite and the night's"
+   "test/gold-rounds-b.test.ts": "the second ten of the gold's twenty lives on s0, eighty moves each: about four minutes, CI's suite and the night's",
+   "test/inert-acts-corpus-1.test.ts": "every fourth authored campaign assembled whole for the acts that change nothing (part 1 of 4: 8 to 13 s cold, 2 to 3 s with the parse store warm): CI's suite and the night's, never the push lane's ten seconds",
+   "test/inert-acts-corpus-2.test.ts": "every fourth authored campaign assembled whole for the acts that change nothing (part 2 of 4: 8 to 13 s cold, 2 to 3 s with the parse store warm): CI's suite and the night's, never the push lane's ten seconds",
+   "test/inert-acts-corpus-3.test.ts": "every fourth authored campaign assembled whole for the acts that change nothing (part 3 of 4: 8 to 13 s cold, 2 to 3 s with the parse store warm): CI's suite and the night's, never the push lane's ten seconds",
+   "test/inert-acts-corpus-4.test.ts": "every fourth authored campaign assembled whole for the acts that change nothing (part 4 of 4: 8 to 13 s cold, 2 to 3 s with the parse store warm): CI's suite and the night's, never the push lane's ten seconds"
   }
  },
  "night": {
