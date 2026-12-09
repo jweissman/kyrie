@@ -561,3 +561,8 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: meets a failed pull and a failed slip: the grate holds, looser, and Morrow sees, and the company is pitched
       into the ford
+
+  Scenario: pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more
