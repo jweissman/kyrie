@@ -2265,6 +2265,7 @@
     "test/small/four-asks-what-it-says.test.ts": 800,
     "test/small/life-told-once.test.ts": 950,
     "test/small/a-device-does-not-watch.test.ts": 1150,
+    "test/small/open-never-a-room.test.ts": 450,
     "test/small/answer-length.test.ts": 296,
     "test/small/antique-books.test.ts": 2620,
     "test/small/lesser-arcana.test.ts": 1281,

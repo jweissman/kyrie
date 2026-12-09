@@ -127,6 +127,9 @@ export class Scenery {
     // Deep in a site, a kind whose commissioned rooms do not fit the place (a scrivener's window four levels down) is
     // the site's vaults and passages, as one of no kind is (the old masters had fitted: Commissioned).
     if (known && (kind || !(at.underground && site))) { return kind; }
+    // A place in the open is never a room (OR-1140: a fen in rain, nothing of the country fitting its sky, had been
+    // shown a hearth): nothing, and the page draws a dim ground.
+    if (!at.roofed && !at.underground) { return undefined; }
     const views = at.underground ? this.within[site ? 'underground:site' : 'underground'] : this.within.indoors;
     return this.pick(views ?? [], screen.place.id, screen);
   }
