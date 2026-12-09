@@ -293,7 +293,10 @@ export interface Screen {
     light?: string;
     // The flame it goes by there, if one burns: its kind, who carries it, and the minutes it has left (see the stage's
     // glow, which rises with it and draws in as it runs down).
-    flame?: { kind: 'lantern' | 'torch' | 'candle' | 'conjured'; who: string; left?: number } };
+    flame?: { kind: 'lantern' | 'torch' | 'candle' | 'conjured'; who: string; left?: number };
+    // Each flame burning somewhere unlit, by whose pack it is in (owner: the member's id), its minutes left: the pack
+    // shows it (see CarriedFlame.alight).
+    alight?: { owner: string; kind: 'lantern' | 'torch' | 'candle' | 'conjured'; left?: number }[] };
   unplaced: Act[];
   // The places the company knows the way to and could set out for, more than a step away, with the legs of the way;
   // and those it could set out toward, as far as the wild country a place is said to lie in.

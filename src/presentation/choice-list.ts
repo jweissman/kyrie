@@ -6,7 +6,7 @@ import type { Mark } from './glance-types';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
-import { WayNames } from './way-names'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
+import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
 
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
@@ -333,12 +333,12 @@ export class ChoiceList {
   static journey(command?: string): boolean { return !!command?.startsWith('travel:'); }
   // The pack: each companion's things, and what each can do with them.
   static pack(screen: Screen): Section[] {
-    const owners = [...new Set(screen.items.map(i => i.owner))];
     return [
-      ...owners.map(owner => {
-        const items = screen.items.filter(i => i.owner === owner);
-        return { id: `pack:${owner}`, title: `${items[0]!.ownerName} carries`, tone: 'item' as const, glyph: '○',
-          choices: Counted.together(items, i => i.kept ?? i.slot ?? '').map(({ item, count }) => this.item(item, count)) };
+      ...PackAlight.owners(screen).map(owner => {
+        const items = PackAlight.carried(screen, owner);
+        return { id: `pack:${owner}`, title: `${PackAlight.whose(screen, owner)} carries`, tone: 'item' as const, glyph: '○',
+          choices: [...PackAlight.rows(screen, owner),
+            ...Counted.together(items, i => i.kept ?? i.slot ?? '').map(({ item, count }) => this.item(item, count))] };
       }),
       ...this.tending(screen.party),
     ];
