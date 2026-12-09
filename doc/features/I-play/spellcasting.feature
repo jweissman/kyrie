@@ -310,3 +310,39 @@ Feature: Spellcasting
     Wanted: Very rare: a temporal refugee's origin, or the profession algebra carried to its end and a device made to prove it; a week's labor makes a device with seasonal charges, animated objects with one role, effects on chance itself at the top. Acceptance: a life of the origin makes a device that the world keeps and uses it a season later | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8333 @P2 @requirement
+  Scenario: The SRD's missing conditions: dazzled, blinded, fascinated, shaken, frightened, confused, sickened, nauseated, stunned, mad
+    Wanted: The conditions the SRD's spells and the lights family rest on, none of which data/catalog/conditions.json has (62 today): each with its SRD effect on rolls and actions, its duration and what ends it, and a fragment spec each (a Kyr fragment with a minimal prelude, no world). Acceptance: each condition applied and ended in a fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8334 @P2 @requirement
+  Scenario: The lights, a first slice: dancing, glaring, blinding, inspiring and soothing lights, and the Illuminationist start
+    Wanted: The stem and four of its family as spells a caster knows and the reference game gives occasion to cast: each lights spell sets the place's light level; a lights effect is undone by darkness of higher level. Then the Illuminationist perk (dancing lights and a homologue known, a scroll of another, the place lit a step brighter) played through the oubliette. Acceptance: a pin for each spell's defining behaviour; the Illuminationist's oubliette walked to the cellar without a match struck | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Game
+
+  @OR-8335 @P3 @direction
+  Scenario: The domain lights: a cantrip for each of the eighteen domains
+    Wanted: The eighteen of doc/design/lights-2026-12-12.md (soothing, corpse-, dawn, black, flirtatious, marshalling, capricious, signal, firefly, drowned, corposant, foxfire, reading, seeking, will-o'-wisp, way-, hearth and remembering lights), each granted with its domain and cast as arcane by a theurge who takes it. Acceptance: each met by a caster of its domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Game
+
+  @OR-8336 @P3 @direction
+  Scenario: The great lights: terrifying radiance, rectifying glare, apocalyptic lights, lumina cannon
+    Wanted: The four as written, on what they need: an affliction with a daily course (radiance-sickness), alignment on creatures (rectifying glare's −2 to the evil-aligned), madness as a lasting confusion, vaporising by HD threshold; each taught by its paragon quest. Acceptance: each spell's defining behaviour pinned; the sickness's course kept by the world | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, Game
+
+  @OR-8337 @P3 @direction
+  Scenario: The Lantern: a secret school of light in the College of Dun Rì, its scrolls, quests and perk
+    Wanted: Monks and theurges of light keeping a school the House of Doors does not list, found only on grounds the character has (a scroll's marginalia, a lit window in a wall, a priest's remark); lights scrolls on Deem treasure tables; the three paragon quests; the Illuminationist perk. World content: waits on the reference game's fifth-expedition question. Acceptance: the Lantern found on each of its three grounds by a cold-play agent, never handed | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M24, World
+
+  @OR-8338 @P3 @direction
+  Scenario: The Great Work: seven operations ending in a Second Dawn
+    Wanted: The epic series, each operation a deed and a spell the world keeps; the seventh, Second Dawn, a season without night over one hex, its undead destroyed and its sky, crops, trade and creatures changed, written to the world. Acceptance: Second Dawn's consequences read by the world after a season, not only told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M25, Game
