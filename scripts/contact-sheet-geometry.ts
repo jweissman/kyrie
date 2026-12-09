@@ -1,0 +1,124 @@
+/// <reference lib="dom" />
+import type { Page } from 'playwright-core';
+import { GeometryKit } from './contact-sheet-geometry-kit';
+
+// The frame's geometry census (OR-8297; the owner, 12 December: "lots of composition errors … narrative text block
+// overlapping the title hero area"): on every page a contact sheet pictures, the frame's slots measured as boxes, and
+// what breaks the one frame named by page and size. A slot is what PageFrame.slot marks (data-slot: background,
+// header, narrative, menu, rail), and the place's title block (.world-bar .title-block) a slot of its own within its
+// head. A slot is measured by its pieces as drawn: each line of its text, each thing that can be touched, each picture,
+// each ground (a box with a background or an edge of its own), each within the window and whatever clips it. Breaches:
+// text: a line of one slot under or over a piece of another (nothing floats over text);
+// overlap: a piece of one slot over a piece of another, neither of them text;
+// outside: a thing of a slot that can be touched standing outside the safe zone (as test/support/safe-zone measures
+// it).
+// The background's paintings and grounds stand behind every slot by design and are no piece of it; its text and
+// its touches are.
+export type GeometryKind = 'text' | 'overlap' | 'outside';
+export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
+export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
+  text?: string }
+export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
+// slots: the slots found on the page (none: a page drawn outside the one frame).
+export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
+interface Measured { pieces: Piece[]; zone?: [number, number, number, number] }
+
+export class SheetGeometry {
+  // Pieces must cross by more than this each way to be said to overlap: a hair's touch at an edge is no breach.
+  static readonly tolerance = 2;
+  static async measure(page: Page): Promise<PageGeometry> {
+    return SheetGeometry.breaches(await SheetGeometry.pieces(page));
+  }
+  // The breaches of one page's pieces: each kind once a pair of slots (or a slot, outside), its first piece named.
+  static breaches(m: Measured): PageGeometry {
+    const slots = [...new Set(m.pieces.map(p => p.slot))].sort(), found = new Map<string, GeometryBreach>();
+    const t = SheetGeometry.tolerance;
+    for (let i = 0; i < m.pieces.length; i++) {
+      const a = m.pieces[i]!;
+      for (let j = i + 1; j < m.pieces.length; j++) {
+        const b = m.pieces[j]!;
+        if (a.slot === b.slot || !SheetGeometry.cross(a.rect, b.rect, t)) { continue; }
+        const text = a.kind === 'text' || b.kind === 'text', [x, y] = a.slot < b.slot ? [a, b] : [b, a];
+        SheetGeometry.say(found, { kind: text ? 'text' : 'overlap', slots: [x.slot, y.slot],
+          where: `${SheetGeometry.named(x)} × ${SheetGeometry.named(y)}` });
+      }
+      if (m.zone && a.kind === 'touch' && !SheetGeometry.within(a.rect, m.zone)) {
+        SheetGeometry.say(found, { kind: 'outside', slots: [a.slot], where: SheetGeometry.named(a) });
+      }
+    }
+    return { slots, breaches: [...found.values()] };
+  }
+  private static say(found: Map<string, GeometryBreach>, b: GeometryBreach): void {
+    const key = `${b.kind} ${b.slots.join('/')}`;
+    if (!found.has(key)) { found.set(key, b); }
+  }
+  static cross(a: [number, number, number, number], b: [number, number, number, number], t: number): boolean {
+    const w = Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]);
+    const h = Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]);
+    return w > t && h > t;
+  }
+  static within(r: [number, number, number, number], zone: [number, number, number, number]): boolean {
+    return r[0] >= zone[0] - 0.5 && r[1] >= zone[1] - 0.5 && r[0] + r[2] <= zone[0] + zone[2] + 0.5
+      && r[1] + r[3] <= zone[1] + zone[3] + 0.5;
+  }
+  private static named(p: Piece): string {
+    return `${p.slot} ${p.kind} ${p.where}${p.text ? ` "${p.text}"` : ''}`;
+  }
+  static readonly touched = 'button, a[href], [role="button"], input, select, textarea, [data-action], [data-choice], '
+    + '[data-pick], .portrait';
+  private static async pieces(page: Page): Promise<Measured> {
+    await SheetGeometry.install(page);
+    const texts = await page.evaluate(SheetGeometry.texts);
+    const drawn = await page.evaluate(SheetGeometry.drawn, SheetGeometry.touched);
+    const zone = await page.evaluate(SheetGeometry.zone);
+    return { pieces: [...texts, ...drawn], ...zone ? { zone } : {} };
+  }
+  // The kit the page's measures share (GeometryKit), laid in the page by its own source.
+  private static async install(page: Page): Promise<void> {
+    await page.addScriptTag({ content: `window.GeometryKit = ${GeometryKit.toString()};` });
+  }
+  // Each line of text of a slot, by its text node's own line boxes.
+  private static readonly texts = (): Piece[] => {
+    const kit = (window as unknown as { GeometryKit: typeof GeometryKit }).GeometryKit, out: Piece[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n && out.length < 600; n = walker.nextNode()) {
+      const el = n.parentElement, text = n.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+      if (!el || !text || el.closest('script, style, [aria-hidden="true"]') || !kit.shown(el)) { continue; }
+      const range = document.createRange(); range.selectNodeContents(n);
+      for (const r of range.getClientRects()) {
+        const p = r.width >= 2 && r.height >= 2 ? kit.piece(el, 'text', r, text.slice(0, 40)) : undefined;
+        if (p) { out.push(p); }
+      }
+    }
+    return out;
+  };
+  // Each thing of a slot that can be touched, each picture and each ground (not the background's pictures and grounds,
+  // which stand behind every slot by design, nor what is inside a thing that can be touched, which is its own).
+  private static readonly drawn = (touched: string): Piece[] => {
+    const kit = (window as unknown as { GeometryKit: typeof GeometryKit }).GeometryKit, out: Piece[] = [];
+    for (const el of document.querySelectorAll('[data-slot] *, [data-slot], .world-bar .title-block')) {
+      const s = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (s.display === 'contents' || !kit.shown(el) || !r.width || !r.height) { continue; }
+      const behind = kit.slotOf(el) === 'background', touch = el.matches(touched);
+      const alpha = Number(/rgba?\(([^)]+)\)/.exec(s.backgroundColor)?.[1]?.split(',')[3] ?? 1);
+      const ground = (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && alpha > 0.05) || s.backgroundImage !== 'none'
+        || (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' && !/rgba\([^)]*,\s*0\)/.test(s.borderTopColor));
+      const kind: PieceKind | undefined = touch ? el.matches('.game-mark') || el.closest('[inert]') ? undefined : 'touch'
+        : behind || el.closest(touched) || el.closest('svg:not(:scope)') ? undefined
+          : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
+      const p = kind && kit.piece(el, kind, r);
+      if (p) { out.push(p); }
+    }
+    return out;
+  };
+  // The safe zone as the page draws it (--safe-*: a probe laid as Shell's ?safe lays it, and taken away).
+  private static readonly zone = (): [number, number, number, number] | undefined => {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position: fixed; inset: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l); '
+      + 'pointer-events: none; visibility: hidden';
+    document.body.append(probe);
+    const z = probe.getBoundingClientRect();
+    probe.remove();
+    return z.width && z.height ? [z.left, z.top, z.width, z.height] : undefined;
+  };
+}

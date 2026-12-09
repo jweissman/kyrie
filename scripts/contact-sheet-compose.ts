@@ -48,7 +48,8 @@ export class SheetCompose {
     return `<!doctype html><html><head><meta charset="utf-8"><title>Kyrie contact sheets</title>`
       + `<style>${SheetCompose.style} body { max-width: 900px; }</style></head><body><h1>Kyrie contact sheets</h1>`
       + `<p class="meta">${SheetCompose.escape(meta)}</p><h2>Sheets</h2><ul>${sheets}</ul>`
-      + `<h2>Not reached</h2><ul>${missed}</ul>${SheetCompose.contrast(shots)}${all.join('')}</body></html>`;
+      + `<h2>Not reached</h2><ul>${missed}</ul>${SheetCompose.geometry(shots)}${SheetCompose.contrast(shots)}`
+      + `${all.join('')}</body></html>`;
   }
   // Each page's text against what is behind it (UI-19, SheetContrast: a line's 10th percentile against WCAG AA, 4.5:1
   // and 3:1 large): how many lines, how many fail, and the worst of them.
@@ -65,6 +66,20 @@ export class SheetCompose {
       + `18.66 px), each line's 10th percentile against the page drawn with its text hidden; contrast.json has every `
       + 'page\'s worst five.</p><table><tr><th>size</th><th>page</th><th>lines</th><th>failing</th><th>worst</th>'
       + `<th>worst line</th></tr>${rows}</table>`;
+  }
+  // The frame's geometry (OR-8297, SheetGeometry): each page's breaches, by kind and the slots they are between, the
+  // first piece of each named; geometry.json has them all.
+  static geometry(shots: SheetShot[]): string {
+    const rows = shots.filter(s => s.geometry?.breaches.length).flatMap(s => s.geometry!.breaches.map(b =>
+      `<tr class="fails"><td>${s.size}</td><td><a href="${s.file}">${SheetCompose.escape(s.name)}</a></td>`
+      + `<td>${b.kind}</td><td>${SheetCompose.escape(b.slots.join(' / '))}</td><td><small>${SheetCompose.escape(b.where)}`
+      + '</small></td></tr>')).join('');
+    const total = shots.reduce((n, s) => n + (s.geometry?.breaches.length ?? 0), 0);
+    const bare = shots.filter(s => s.geometry && !s.geometry.slots.length).map(s => SheetCompose.escape(`${s.size} ${s.name}`));
+    return `<h2>The frame's geometry</h2><p class="meta">${total} breaches: a line of one slot under or over another `
+      + 'slot (text), a piece of one slot over another (overlap), a thing that can be touched outside the safe zone '
+      + `(outside). ${bare.length ? `Drawn outside the frame, no slot found: ${bare.join(', ')}.` : ''}</p>`
+      + `<table><tr><th>size</th><th>page</th><th>kind</th><th>slots</th><th>first piece</th></tr>${rows}</table>`;
   }
   static async write(browser: Browser, out: string, at: { sizes: string[]; shots: SheetShot[];
     misses: SheetMiss[]; meta: string }): Promise<void> {
@@ -85,5 +100,10 @@ export class SheetCompose {
     await writeFile(join(out, 'contrast.json'), `${JSON.stringify({ about: 'Each page\'s text against what is drawn '
       + 'behind it (UI-19): lines measured, lines below WCAG AA, the worst five (scripts/contact-sheet-contrast.ts).',
     failing: contrast.reduce((n, c) => n + (c.failing ?? 0), 0), pages: contrast }, null, 1)}\n`);
+    const geometry = at.shots.filter(s => s.geometry)
+      .map(s => ({ size: s.size, page: s.name, file: s.file, ...s.geometry }));
+    await writeFile(join(out, 'geometry.json'), `${JSON.stringify({ about: 'The frame\'s slots measured as boxes on '
+      + 'every page (OR-8297): each page\'s slots, and its breaches (scripts/contact-sheet-geometry.ts).',
+    breaches: geometry.reduce((n, g) => n + (g.breaches?.length ?? 0), 0), pages: geometry }, null, 1)}\n`);
   }
 }
