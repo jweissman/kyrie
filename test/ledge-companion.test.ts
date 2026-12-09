@@ -11,7 +11,7 @@ import { ModuleWriter, World } from 'kyr-lang';
 // last level's, and the Company's house, a step apart.
 class Ledge {
   static readonly template = KyrTemplates.parse(readFileSync('data/generation/town/below.kyrt', 'utf8'));
-  static async start(kind: 'delver' | 'mourner') {
+  static async start(kind: 'delver' | 'mourner', gear = '') {
     const values = { w: 'ledge', site: 'the old workings', name: 'Lambert', he: 'he', his: 'his', him: 'him',
       calling: 'warrior', fee: '0', town: 'Oakhythe', folk: 'human', t: 'oak', first: 'far', last: 'bottom',
       house: 'house' };
@@ -26,9 +26,10 @@ class Ledge {
       Passage stair "the stair" between house and ledge. Passage on "a gallery" between ledge and far.
       Passage down "a shaft" between far and bottom. Place elsewhere "somewhere else" is room.
       Company party "You" of 1 at ledge.
+      ${gear}
       ${lines.join('\n')}
     }`;
-    return Tiny.start(kyr, { seed: 'ledge', horizon: ['care'], party: [{ name: 'Hawise', raceId: 'human', classId: 'warrior' }] });
+    return Tiny.start(kyr, { seed: 'ledge', horizon: ['care', 'belongings'], party: [{ name: 'Hawise', raceId: 'human', classId: 'warrior' }] });
   }
   static traits(t: Tiny, name: string): string[] {
     const store = (t.campaign as unknown as { tickState: { creatures: { peek(id: string): { name?: string;
@@ -84,5 +85,31 @@ describe('the companion on the ledge above the first deep', () => {
         expect(t.world.holds(World.key(ModuleWriter.call('travelsWith', 'p__ledge_waiting', 'party')))).toBe(false);
       }
     }
+  }, 60000);
+  // Lambert's brother is below (OR-2132: "If we find him, we bring him up" had been words and nothing else): at the
+  // bottom he meant to reach, with a broken leg. Brought up, he keeps the Company's fire, and Lambert has no one left
+  // below to go on after.
+  it('finds the brother at the bottom, his leg bound so that he walks out with the company', async () => {
+    const t = await Ledge.start('mourner', 'Initially Give herbs to party.');
+    await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join', '>p__far', '>p__bottom');
+    expect(t.where('p__ledge_wt_brother')).toBe('p__bottom');
+    await t.play('Bind Lambert\'s brother\'s leg with herbs');
+    expect(t.world.holds(World.key(ModuleWriter.call('travelsWith', 'p__ledge_wt_brother', 'party')))).toBe(true);
+    await t.play('>p__far', '>p__ledge', '>p__house');
+    expect(Ledge.holds(t, 'ledge_wt_saved')).toBe(true);
+    expect(t.where('p__ledge_wt_brother')).toBe('p__house');
+    await t.play('Ask Lambert what he means to do now');
+    expect(Ledge.holds(t, 'ledge_wt_bound_home')).toBe(true);
+    expect(Ledge.holds(t, 'ledge_wt_bound_deep')).toBe(false);
+  }, 60000);
+  it('or sends Lambert up with him, and goes on without Lambert', async () => {
+    const t = await Ledge.start('mourner');
+    await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join', '>p__far', '>p__bottom');
+    expect(t.journey.offers('Carry Lambert\'s brother up on the rope')).toBe(false);
+    await t.play('Send Lambert up with his brother');
+    expect(t.where('p__ledge_wt_brother')).toBe('p__house');
+    expect(t.where('p__ledge_waiting')).toBe('p__house');
+    expect(t.world.holds(World.key(ModuleWriter.call('travelsWith', 'p__ledge_waiting', 'party')))).toBe(false);
+    expect(Ledge.holds(t, 'ledge_wt_saved')).toBe(true);
   }, 60000);
 });

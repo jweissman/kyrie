@@ -105,22 +105,56 @@
     Result "The lamp stands cold in a niche, its blue glass whole. {name} sits beside it a long while, listening to the dark.".
   }
   // The turn: what {he} means to do, once the lamp is found, by whether the company has seen the bottom of it all.
-  Topic {w}_wt_turn_deep with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) once {
+  Topic {w}_wt_turn_deep with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) and not {w}_wt_saved(actor) once {
     Says "'He is not at the bottom you reached,' says {name}. 'So there is more of it. Next time we are down there, I go on.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_deep(actor). }
   }
-  Topic {w}_wt_turn_home with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) once {
+  Topic {w}_wt_turn_home with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) and not {w}_wt_saved(actor) once {
     Says "'The lamp is enough,' says {name}. 'When we are next up at the Company's fire, I stop there.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
   }
+  Topic {w}_wt_turn_saved with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_saved(actor) and not {w}_wt_bound(actor) once {
+    Says "'He is up, and that is all I came down for,' says {name}. 'When we are next at the Company's fire, I stop there with him.'".
+    On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
+  }
+  // The brother himself (OR-2132: "If we find him, we bring him up" had been a talk whose words were all it did): he
+  // reached the bottom he meant to, and lies there with a broken leg, living on the seep and the moss. Found, he is
+  // brought up one of three ways, each read later at the Company's house: carried up on a rope, his leg bound with
+  // herbs so that he walks out beside the company, or sent up with {name}, who goes with him and is the company's no
+  // more. Brought up, {name} has no one left below to go on after.
+  Person {w}_wt_brother "{name}'s brother" at {last} { Role "a delver of the Company, lying hurt, one leg splinted with a lamp-pole". Ancestry {folk}. Level 1. Peaceable. Pronouns he. }
+  Observe {w}_wt_brother_seen at {last} as fixture when at({w}_wt_brother, {last}) "A man lies against the far wall under a rag of blanket. His leg is splinted with a lamp-pole. He has {name}'s face.".
+  Action {w}_wt_carry(actor: group, site: place) "Carry {name}'s brother up on the rope" {
+    Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, rope) and not {w}_wt_saved(actor).
+    Time 2 hours.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Retract at(actor, site). Assert at(actor, {house}). Assert {w}_wt_saved(actor). }
+    Result "You bring him up level by level on the rope, his weight on your shoulder. At the top you lay him by the Company's fire.".
+    Otherwise "Halfway up the first shaft the rope slips, and you let him down again as gently as you can. Not like that.".
+  }
+  Action {w}_wt_bind(actor: group, site: place) "Bind {name}'s brother's leg with herbs, so that he can walk out with you" {
+    Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, herbs) and not {w}_wt_saved(actor) and not travelsWith({w}_wt_brother, actor).
+    Time 30 minutes.
+    On success { Spend herbs from actor. Assert travelsWith({w}_wt_brother, actor). }
+    Result "The poultice takes the heat out of it, and the splint holds. He stands, grey in the face, and puts a hand on your shoulder. 'Up, then.'".
+  }
+  Action {w}_wt_send(actor: group, site: place) "Send {name} up with {his} brother" {
+    Speaker {w}_waiting.
+    Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and travelsWith({w}_waiting, actor) and not {w}_wt_saved(actor).
+    Time 10 minutes.
+    On success { Retract travelsWith({w}_waiting, actor). Retract at({w}_waiting, site). Assert at({w}_waiting, {house}). Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(actor). Assert {w}_wt_settled(actor). }
+    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. 'Go on without me.' The two of them go back toward the stair, slowly.".
+  }
+  Rule {w}_wt_walked_home when travelsWith({w}_wt_brother, party) and at(party, {house}) and not {w}_wt_saved(party) says "{name}'s brother lowers himself onto the bench by the Company's fire. 'Home,' he says." { Retract travelsWith({w}_wt_brother, party). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(party). }
+  Observe {w}_wt_brothers at {house} as fixture when {w}_wt_saved(party) and at({w}_wt_brother, {house}) "{name}'s brother sits by the Company's fire with his leg up. He tells anyone who will listen what lies at the bottom of {site}.".
 // The ledge companion's arc, whichever waits there (OR-7452): what the turn bound them to, played out. Bound for the
 // deep, at the last level {he} says so; an hour on, unless talked out of it, {he} goes on alone into the dark and is
 // not the company's again. Talked out of it, or bound for home, {he} keeps a quiet life at the Company's house.
 --- arc
   Relation {w}_wt_found(group). Relation {w}_wt_bound(group). Relation {w}_wt_bound_deep(group). Relation {w}_wt_bound_home(group).
-  Relation {w}_wt_parting(group). Relation {w}_wt_gone(group). Relation {w}_wt_settled(group).
+  Relation {w}_wt_saved(group). Relation {w}_wt_parting(group). Relation {w}_wt_gone(group). Relation {w}_wt_settled(group).
   Relation {w}_perk_given(member, perk). Measure {w}_wt_at(group).
-  Rule {w}_wt_brink when {w}_wt_bound_deep(party) and travelsWith({w}_waiting, party) and at(party, {last}) and not {w}_wt_parting(party) says "{name} looks past the last of the lamplight. 'Here is where I go on,' {he} says." { Assert {w}_wt_parting(party). Set {w}_wt_at(party) to watch(clock). }
+  Rule {w}_wt_brink when {w}_wt_bound_deep(party) and travelsWith({w}_waiting, party) and at(party, {last}) and not {w}_wt_parting(party) and not {w}_wt_saved(party) says "{name} looks past the last of the lamplight. 'Here is where I go on,' {he} says." { Assert {w}_wt_parting(party). Set {w}_wt_at(party) to watch(clock). }
   Action {w}_wt_stay(actor: group, site: place) "Talk {name} out of going on" {
     Speaker {w}_waiting.
     Requires able(actor) and at(actor, site) and {w}_wt_parting(actor) and travelsWith({w}_waiting, actor) and not {w}_wt_gone(actor).
