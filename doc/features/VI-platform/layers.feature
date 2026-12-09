@@ -713,3 +713,33 @@ Feature: Architecture and layers
       (asks/2026-12-07-maturity-path.md, §6)
     Status: open (7 Dec)
     When: M22-beta, Instruments
+
+  @OR-8326 @P2 @requirement
+  Scenario: Kyrie.boot is the one composition root, and nothing shared imports it
+    Wanted: Kyrie.boot() does the four installs (the setting's parts, the paintings, the carried installation, the parse store) once, in order, idempotent, and reads Kyrie.config (the six environment variables, the CLI's common flags); bunfig's preload, bin/kyrie, the browser's worker and pages each call it in place of their side-effect imports; the import lint holds at zero any import of src/Kyrie.ts from src, packages or web/engine. Acceptance: a spec that boots twice and finds each port given once; the lint's count; no process.env read left in shared src | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8327 @P2 @requirement
+  Scenario: The front door: a life begun, offered, acted and followed through Kyrie
+    Wanted: Kyrie.begin({ world, as, opening, ahead }) chooses among PlayTool.start, SetOut.begin and RunnerCreation, and the life it returns offers rows, acts, follows the gold and says its turn; the CLI's play, the runner, the teleplay and the bots go through it, other commands through Kyrie.cli(args). Acceptance: the teleplay and bin/kyrie play reach a life only by Kyrie.begin; presentCreature retired with its spec | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8328 @P3 @requirement
+  Scenario: Services resolved by Kyrie and hot-swapped in a scope
+    Wanted: Static members of Kyrie resolving to memoized services over the ports (the setting, the paintings, the store), and Kyrie.with(overrides, fn) swapping some for one call, carried through awaits; a service added only when a second implementation exists. Acceptance: Tethys's setting and Westernesse's in one process by Kyrie.with, each life reading its own | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Instruments
+
+  @OR-8329 @P1 @requirement
+  Scenario: data/ in three parts an author can latch onto: kernel, settings, scenarios
+    Wanted: The move of doc/architecture/mission-22/beta/data-layout.md: a path alias in BundleSource.resolve first, a re-exporting module a folder for src's 339 static imports, then folder by folder, each a gated commit with the census (scripts/census/data-paths.ts) rerun; today's scenarios/ placement records dissolved beside their stories. Acceptance: data/'s top level is kernel, settings, scenarios and campaigns; the alias table empty and removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8331 @P3 @requirement
+  Scenario: src's root is Kyrie.ts and folders
+    Wanted: Each of the 47 files at src's root moved to the folder of the layer the import lint places it in, after the packages' order (platform-separation.md) so no file moves twice. Acceptance: src's root holds Kyrie.ts and folders alone; the lint's baseline does not rise | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Status: open (12 Dec)
+    When: M23, Instruments
