@@ -57,12 +57,14 @@ describe('the way from Set out now to the first scene', () => {
       expect(frame.screen.place.id).toContain('oubliette');
       expect(frame.screen.dark).toBe(true);
       expect(frame.question?.opening).toBeUndefined();
-      // The first scene goes on after the lines the wait told over the dark, never saying them again (OR-8078): Morrow,
-      // Aled and noon once, on the wait; the scene's telling begins after them, with what Aled says next.
+      // The first scene goes on after the line the wait told over the dark, never saying it again (OR-8078): Wenna's
+      // waking whisper once, on the wait; the scene's telling begins after it, with why the life is down here, said by
+      // her in the dark.
       const said = JSON.stringify(frame.leaf), beats = page.state.setting?.origins?.[0]?.opening?.beats ?? [];
-      expect(beats.length).toBe(3);
+      expect(beats.length).toBe(1);
       expect(beats.filter(b => said.includes(Typography.curl(b).slice(0, 40)))).toEqual([]);
-      expect(said).toContain('Leave that one out of it');
+      expect(said).toContain('says Wenna, in the dark');
+      expect(said).toContain('Morrow hangs my father from our own wheel at noon');
       // From the press to the first scene, no painting raised: dark to the dark. And what is told while the world is
       // made is the life's own opening, the mill at the ford, its first lines over the dark (OR-8078), no other.
       const set = page.seen.findIndex(x => x.phase === 'loading');
@@ -73,8 +75,8 @@ describe('the way from Set out now to the first scene', () => {
       const told = page.state.setting?.origins ?? [];
       expect(told.length).toBeGreaterThan(0);
       expect([...new Set(told.map(o => `${o.opening?.title}: ${o.opening?.beats[0]?.slice(0, 19)} (${o.opening?.dark})`))])
-        // Morrow's line through the grate, as the script tells it (OR-8097: speech as lines).
-        .toEqual(["The mill at the ford: 'Forty years of for (true)"]);
+        // Wenna's whisper from the wet pen, as the script tells it (OR-8097: speech as lines).
+        .toEqual(["The mill at the ford: 'Wake up,' says Wen (true)"]);
       await page.host.idle();
     }, 120000);
 });
