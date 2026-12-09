@@ -61,7 +61,7 @@ export class SheetCensus {
       weapon: JSON.stringify([w.damage, w.type, w.damageBonus, w.missile, w.tags]), hp: `${c.state.hp}`,
       maxHp: `${f.maxHp}`, level: `${f.level}`, hitDie: `${Canon.classes[c.classId ?? '']?.hitDie ?? 6}`,
       initiative: `${Fighting.statMod(scores.dexterity) + (m.initiative ?? 0)}`,
-      search: `${Searching.score(c)}`, capacity: `${Burden.capacity(catalog, c)}`,
+      search: `${Searching.score(c)}`, capacity: `${Burden.capacity(catalog, c)}`, load: `${Burden.load(catalog, c)}`,
       abilities: JSON.stringify([...f.abilities].sort()) };
     for (const kind of kinds) {
       out[`save:${kind}`] = `${(q[kind] ? Fighting.statMod(scores[q[kind]]) : 0) + Effects.saveModifier(f, kind)}`;
@@ -116,7 +116,7 @@ export class SheetCensus {
     'To be struck': /^ac$/, 'Hit points': /^(hp|maxHp)$/, Drained: /^level$/,
     'Each level adds': /^(hitDie|score:constitution)$/, 'To act first': /^initiative$/,
     'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/,
-    'Their spells': /^mod:bonusSpellDC$/, 'Out of reach': /^mod:untargetable$/ };
+    'Their spells': /^mod:bonusSpellDC$/, 'Can carry': /^(capacity|load)$/, 'Out of reach': /^mod:untargetable$/ };
   private static plus(c: Creature, more: Partial<Creature>): Creature { return { ...c, ...more }; }
   // A thing worn or wielded in place of what was in its slot.
   private static wear(c: Creature, id: string): Creature {

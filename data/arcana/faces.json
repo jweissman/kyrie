@@ -1078,5 +1078,79 @@
    "sheet": "winter",
    "cell": 0
   }
+ ],
+ "lesser": [
+  {
+   "id": "spring",
+   "item": "lesser_spring",
+   "name": "Spring",
+   "painting": "spring",
+   "crop": {
+    "x": 0,
+    "y": 0.25,
+    "w": 1,
+    "h": 0.698
+   }
+  },
+  {
+   "id": "summer",
+   "item": "lesser_summer",
+   "name": "Summer",
+   "painting": "summer",
+   "crop": {
+    "x": 0.05,
+    "y": 0,
+    "w": 0.863,
+    "h": 1
+   }
+  },
+  {
+   "id": "autumn",
+   "item": "lesser_autumn",
+   "name": "Autumn",
+   "painting": "autumn",
+   "crop": {
+    "x": 0.221,
+    "y": 0,
+    "w": 0.779,
+    "h": 1
+   }
+  },
+  {
+   "id": "faith",
+   "item": "lesser_faith",
+   "name": "Faith",
+   "painting": "faith",
+   "crop": {
+    "x": 0.06,
+    "y": 0,
+    "w": 0.812,
+    "h": 1
+   }
+  },
+  {
+   "id": "hope",
+   "item": "lesser_hope",
+   "name": "Hope",
+   "painting": "hope",
+   "crop": {
+    "x": 0,
+    "y": 0.05,
+    "w": 1,
+    "h": 0.891
+   }
+  },
+  {
+   "id": "time",
+   "item": "lesser_time",
+   "name": "Time",
+   "painting": "time",
+   "crop": {
+    "x": 0.12,
+    "y": 0,
+    "w": 0.759,
+    "h": 1
+   }
+  }
  ]
 }

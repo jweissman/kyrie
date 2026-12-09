@@ -8,6 +8,9 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert arcanum(masked_heart). Initially Assert arcanum(horned_bride). Initially Assert arcanum(bonfire).
   Initially Assert arcanum(aphrodite). Initially Assert arcanum(winter).
   Initially Assert arcanum(the_fool).
+  // The lesser arcana: seven of the old masters' allegories (OR-8179), each a quality carried, as every card is.
+  Initially Assert arcanum(lesser_spring). Initially Assert arcanum(lesser_summer). Initially Assert arcanum(lesser_autumn).
+  Initially Assert arcanum(lesser_faith). Initially Assert arcanum(lesser_hope). Initially Assert arcanum(lesser_time).
   // The rest of the twenty-two Major Arcana (doc/design/direction-2026-12-01-perks.md): cards as the Fool is, each its
   // gift and its binding drawback below where built (the catalog's charm.arcanum names the row a half waits on).
   Initially Assert arcanum(arcanum_magician). Initially Assert arcanum(arcanum_priestess).
@@ -83,6 +86,9 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert teachesQuality(masked_heart, charisma). Initially Assert teachesQuality(horned_bride, strength).
   Initially Assert teachesQuality(bonfire, constitution). Initially Assert teachesQuality(the_fool, dexterity).
   Initially Assert teachesQuality(aphrodite, charisma). Initially Assert teachesQuality(winter, wisdom).
+  Initially Assert teachesQuality(lesser_spring, charisma). Initially Assert teachesQuality(lesser_summer, strength).
+  Initially Assert teachesQuality(lesser_autumn, dexterity). Initially Assert teachesQuality(lesser_faith, wisdom).
+  Initially Assert teachesQuality(lesser_hope, constitution). Initially Assert teachesQuality(lesser_time, intelligence).
   Measure heldSince(group, itemkind). Relation learntFrom(member, itemkind).
   Rule card_taken_up when company(?c) and holding(?c, ?k) and arcanum(?k) and heldSince(?c, ?k) < 1 {
     Set heldSince(?c, ?k) to watch(clock) + 1.

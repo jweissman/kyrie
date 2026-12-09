@@ -121,6 +121,7 @@ import kept from '../../ratchets.json';
 // (belief-1217, the corpus thread).
 // 331 → 332: a companion asked to stay, or to come on, answers in their own name, on the kernel alone (bugs-1219,
 // OR-7001).
+// 332 → 333: the lesser arcana, a quality carried and worn, on the arcana (arcana-1219, OR-8179).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
