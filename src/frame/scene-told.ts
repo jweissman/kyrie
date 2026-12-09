@@ -130,6 +130,10 @@ export class SceneTold {
     if (!life) { return undefined; }
     const told = leaf.situation.map(t => Typography.curl(t));
     if (!life.danger && told.includes(Typography.curl(life.text))) { return undefined; }
+    // Nor where what it would say is in the place's telling as drawn, a line of it or within one (OR-7265: on the
+    // stair under the fallen stones "Your foot finds the edge of a ledge." stood two lines under the paragraph that
+    // said it, a sign of life joined of the place's own lines and told again by its first sentence).
+    const drawn = (leaf.glanced?.situation ?? leaf.situation).map(t => Typography.curl(t)).join(' ');
     const subject = life.subject ? subjects.find(x => x.id === life.subject) : undefined;
     const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
     if (life.danger && subject) {
@@ -141,6 +145,7 @@ export class SceneTold {
     // verbatim in every client; OR-4914): the doing before the words had stood alone, the words dropped.
     const spoken = SpeechTurns.spans(Typography.curl(life.text)).some(s => s.quoted);
     const text = spoken ? life.text : this.first(life.text);
+    if (drawn.includes(Typography.curl(text))) { return undefined; }
     return { kind: 'life', text, ...ids, ...this.sure(leaf, [text]) };
   }
   // The place as it is, whole, wherever the company is at rest in it (the owner, 5 November, late: never folded away),
