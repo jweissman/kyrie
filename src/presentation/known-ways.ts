@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, type Module, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
+import { type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
@@ -53,9 +53,62 @@ export class KnownWays {
   // Every way the company knows, as the chart reads them (and across the country not yet seen, roaming).
   private static known(campaign: Campaign, roam: boolean): WayInfo[] {
     const actor = campaign.playerActor!, at = `${actor}:${campaign.history.length}:${roam}`;
-    return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign)
-      .ways(VisitedPlaces.of(campaign, actor), true), ...Overland.unseen(campaign)]
-      : this.chart(campaign).ways(VisitedPlaces.of(campaign, actor)));
+    const been = this.been.bind(this, campaign, actor);
+    return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign).ways(been(), true),
+      ...Overland.unseen(campaign)] : this.chart(campaign).ways(been()));
+  }
+  // The places a company has been, with the heart of every quarter of a town it has stood anywhere in: a town's streets
+  // are known to whoever has stood in it (ways follow topology, OR-8098: the shops off the market street had been no
+  // walk from the inn until the street was walked, so "To Mik's salt-house" was gone from the taproom; and a life
+  // begun at the salt-pans knew no way out of the town).
+  private static streets(world: World, visited: Set<string>): Set<string> {
+    if (!world.relates('heartOf')) { return visited; }
+    // (Not the town's own heart, the green: what is off it is known once it has been stood on, as before.)
+    const hearts = world.related('heartOf').filter(r => !r.args[0]!.endsWith('_q_green'))
+      .map(r => [r.args[0]!.replace(/_q_[a-z]+$/, ''), r.args[1]!] as const);
+    const towns = new Set(hearts.map(([t]) => t).filter(t => [...visited].some(v => v.startsWith(`${t}_`))));
+    return towns.size ? new Set([...visited, ...hearts.filter(([t]) => towns.has(t)).map(([, h]) => h)]) : visited;
+  }
+  // The way to take first for a step written to a place of the town in another quarter (Itineraries.byQuarter): one of
+  // the choices that goes to a quarter's heart from which a way of that name, or to a place of that name, goes.
+  static quarterWay<O extends { command: string }>(campaign: Campaign, step: string, choices: O[]): O | undefined {
+    const way = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;
+    if (!world.relates('heartOf')) { return undefined; }
+    let named: RegExp;
+    try { named = new RegExp(way ? `^${way}` : step, 'i'); } catch { return undefined; }
+    const hearts = new Set(world.related('heartOf').map(r => r.args[1]!)), byId = ObservationText.presented(world);
+    const ways = world.related('connects')
+      .filter(c => [byId.get(c.args[2]!)?.name, byId.get(c.args[0]!)?.name,
+        `${byId.get(c.args[0]!)?.name} to ${byId.get(c.args[2]!)?.name}`].some(n => named.test(n ?? '')));
+    return choices.find(c => {
+      const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];
+      return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);
+    });
+  }
+  // A written way (`go(<passage>,<place>)`, a script's or a kept walk's) as the town's ways lie now that they follow
+  // its quarters (OR-8098): from where the passage no longer opens, the way to the quarter's heart it opens off first;
+  // a way out that now comes out at that heart, to there; else the act as written.
+  static quarterFirst(campaign: Campaign, act: string): string[] {
+    const w = campaign.world, [, p, to] = /^go\(([^,]+),([^)]+)\)$/.exec(act) ?? [];
+    const here = w.one('at', campaign.playerActor ?? 'party'), sides = w.related('connects').filter(x => x.args[0] === p)
+      .map(x => x.args[1]!);
+    if (!p || !here || !sides.length || (sides.includes(here) && sides.includes(to!)) || !w.relates('heartOf')) {
+      return [act];
+    }
+    const hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
+    if (sides.includes(here)) {
+      // Out by it to where it now comes out (its quarter's heart), and on to the place written where a way goes there.
+      const out = sides.find(x => x !== here && hearts.has(x));
+      const on = out && w.related('connects').find(x => x.args[1] === out && x.args[2] === to);
+      return out ? [`go(${p},${out})`, ...on ? [`go(${on.args[0]},${to})`] : []] : [act];
+    }
+    const near = sides.find(x => x !== to && hearts.has(x));
+    const step = near && w.related('connects').find(x => x.args[1] === here && x.args[2] === near);
+    return step ? [`go(${step.args[0]},${near})`, act] : [act];
+  }
+  // Where the company has been, and the streets of a town it has stood in (Quarters.known).
+  private static been(campaign: Campaign, actor: string): Set<string> {
+    return this.streets(campaign.world, VisitedPlaces.of(campaign, actor));
   }
   // The ways a search goes by, each by where it is from, its passage and where it comes to, as first listed.
   private static edges(ways: readonly WayInfo[], { clear, roam, barred }: Flags): Map<string, WayInfo> {

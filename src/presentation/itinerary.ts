@@ -282,8 +282,10 @@ export class Itineraries {
     const presented = ObservationText.presented(world), names = at.names ?? presented;
     if (!actor || names !== presented) { return read(names); }
     const following = campaign.tickState.current.following;
+    // (And by the aims held, which rank what is charted: an aim taken up by a talk, the reeve's sea-gate, had left the
+    // chart ranked as before it while the company stood where it stood: test/screen-oracle.)
     const from = [campaign.running, following?.id, following?.chosen, KeptParts.token(region),
-      ...VisitedPlaces.of(campaign, actor), at.also ?? ''].join('\u0000');
+      ...VisitedPlaces.of(campaign, actor), at.also ?? '', ...Undertakings.aimed(campaign).held].join('\u0000');
     return KeptParts.of(world, `${key}:${actor}`, from, () => read(ObservationText.presented(world)));
   }
   // The scene's journeys: the walks about the town, and, in a country not drawn in hexes, every lead and road; in one
@@ -397,6 +399,17 @@ export class Itineraries {
     const ids = new Set([...region?.areas.map(a => a.id) ?? [], ...region?.land?.marks.map(m => m.id) ?? []]);
     return [...ids].filter(id => !listed.has(id))
       .flatMap(id => { const p = this.plan(campaign, id); return p?.legs.length ? [p] : []; });
+  }
+  // A step written to a place of the town in another quarter (a script's "To Mik's salt-house" from the landing), where
+  // the way to that quarter is offered and the place opens off its heart: the quarter's way first, as a player would
+  // (ways follow topology, OR-8098: a town's walks further than a step are no place's ways); then the step's own row.
+  static async byQuarter<O extends { label: string; command: string }>(j: { campaign: Campaign; choices(): O[];
+    find(step: string): O | undefined; perform(command: string, label?: string): Promise<string> }, step: string):
+    Promise<O | undefined> {
+    const via = KnownWays.quarterWay(j.campaign, step, j.choices());
+    if (!via) { return undefined; }
+    await j.perform(via.command, via.label);
+    return j.find(step);
   }
   // The other places of the town the company is in that are further than a step: each a walk by the town's own ways
   // (from a shop to the inn, by the square), so that going about a town is not going back to its square every time

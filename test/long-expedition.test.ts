@@ -1,3 +1,4 @@
+import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -50,7 +51,12 @@ class Expedition {
   }
   static async play(s: PlaySession, steps: readonly string[]) {
     for (const step of steps) {
-      const re = new RegExp(step, 'i'), c = PlayerView.choices(s.campaign).find(x => re.test(x.choice.name));
+      const re = new RegExp(step, 'i'), all = () => PlayerView.choices(s.campaign);
+      // A door off a quarter's heart, taken from where the way to that heart is (ways follow topology, OR-8098).
+      const via = all().some(x => re.test(x.choice.name)) ? undefined
+        : KnownWays.quarterWay(s.campaign, step, all().map(x => ({ command: x.choice.id })));
+      if (via) { await s.leg(via.command); }
+      const c = all().find(x => re.test(x.choice.name));
       if (!c) { throw new Error(`No choice ${step}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
       await s.leg(c.choice.id);
     }

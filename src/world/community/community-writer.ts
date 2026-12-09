@@ -41,7 +41,8 @@ export class CommunityWriter {
         const [x, y] = this.spots[i] ?? [3, i];
         return [...this.placed('workplace', { t: s.id, w: w.id, name: q(w.name), x: `${x}`, y: `${y}`,
           indoors: w.indoors ? ' indoors' : '', way: q(w.indoors ? `the door of ${w.name}` : `the way to ${w.name}`),
-          kind: w.indoors ? 'door' : 'path', scene: q(w.scene) }), ...w.place ? this.depth(s.id, w) : []];
+          kind: w.indoors ? 'door' : 'path', time: w.indoors ? '' : ' taking 2 minutes', scene: q(w.scene) }),
+        ...w.place ? this.depth(s.id, w) : []];
       }),
       ...c.residents.flatMap(r => this.resident(region, c, r)),
       ...c.animals.filter(a => a.at).flatMap(a => this.animal(a)),

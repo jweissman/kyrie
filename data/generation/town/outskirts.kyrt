@@ -14,7 +14,7 @@
   Place {t}_manor_loggia "the loggia" is room within {t}_manor at 2, 0 indoors.
   Place {t}_manor_library "the library" is room within {t}_manor at 0, 0 indoors.
   Place {t}_manor_garden "the walled garden" is room within {t}_manor at 2, 1 outdoors.
-  Passage {t}_manor_avenue "the avenue up to {town} Hall" is path between {t}_green and {t}_manor_front taking 10 minutes.
+  Passage {t}_manor_avenue "the avenue up to {town} Hall" is path between {t}_green and {t}_manor_front taking 8 minutes.
   Passage {t}_manor_door "the Hall's front door" is door between {t}_manor_front and {t}_manor_hall.
   Passage {t}_manor_arches "the arches into the loggia" is arch between {t}_manor_hall and {t}_manor_loggia.
   Passage {t}_manor_libdoor "the library door" is door between {t}_manor_hall and {t}_manor_library.

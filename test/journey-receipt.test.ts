@@ -105,7 +105,10 @@ describe('a journey told leg by leg from its receipts', () => {
   // adds a way in to what the map offers, and so moved which place every seventh was (integrate-1129: Woadsel, Selve
   // and Sennow's three ways in made 123 places 127, and the company set out for Wrayford's gate at the fourth journey
   // and was set upon there before night came on, every frame, story and game still the same both ways). Without the
-  // ways in, the journeys do not move as adventures are placed; every thirteenth meets all four in seventeen.
+  // ways in, the journeys do not move as adventures are placed; every thirteenth met all four in seventeen. Since a way
+  // about a town takes a short walk's minutes (OR-8151) and a town's ways follow its quarters (OR-8098), every
+  // thirteenth meets no band on the way within forty-five; every seventeenth meets all four, and weariness and the
+  // danger, by the twenty-second, its band's fight ending the life.
   it('comes to the same frames, story and game through a fight on the way, with a companion beside', async () => {
     const two = [...Both.alone, { name: 'Tam', raceId: 'human', classId: 'thief' }];
     const whole = await Both.begin(true, two), told = await Both.begin(false, two);
@@ -116,7 +119,7 @@ describe('a journey told leg by leg from its receipts', () => {
       // moved which place every thirteenth was as the ways in had.
       const offered = [...a.screen.roads ?? [], ...a.screen.destinations ?? [], ...a.screen.mapped ?? []]
         .filter(p => !p.id.startsWith('region__gate_') && p.id !== 'origin__survey');
-      const to = a.bound?.id ?? offered[(n * 13) % Math.max(1, offered.length)]?.id;
+      const to = a.bound?.id ?? offered[(n * 17) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       a = await whole.host.handle({ kind: 'travel', destination: to }) as Frame;
       b = await told.host.handle({ kind: 'travel', destination: to }) as Frame;

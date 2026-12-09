@@ -1,8 +1,8 @@
+import { CountryWritten, type Kept } from './country-written';
 import { Memorials } from './memorial'; import type { Memorial } from '../memorial';
 import { RegionWeather } from './region-weather';
 import type { DeemValue } from 'deem';
 import { Content, type CreatureGenerationContext } from '../content';
-import type { VocabularyContext } from 'kyr-lang';
 import { RandomStreams } from '../rules/random-streams'; import { Costs } from '../costs';
 import type { BundleSource } from '../campaign/bundle-source'; import type { BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source'; import { Expressions } from '../rules/expressions';
@@ -15,7 +15,7 @@ import { RegionGeography } from './region-geography';
 import { RegionRecruits } from './region-recruits';
 import { Countries } from './countries';
 import { StoryPeople } from './story-people';
-import { RegionWriter, type Carrier, type Company, type Contact, type Region, type Site } from './region-writer';
+import { RegionWriter, type Carrier, type Contact, type Region, type Site } from './region-writer';
 import { SettlementWriter } from './settlement-writer';
 import { ScenarioTowns } from './scenario-towns';
 import { Origins } from './origins';
@@ -76,7 +76,6 @@ export interface Entry { path: string; manifest: ScenarioManifest; named?: strin
 // declare (a Deem select over the library); each is bound to the region's places, given any sites it needs, and
 // spread by word of mouth. The result is an ordinary campaign manifest over generated and authored modules.
 // (The countries a player's starts keep: CountryCache.)
-type Kept = Parameters<typeof RegionWriter.write>[3]['kept'];
 export class WorldAssembler {
   static readonly speakers: Record<Carrier['channel'], string> = { tavern: 'innkeeper', road: 'traveller',
     temple: 'priest', market: 'merchant' };
@@ -119,13 +118,16 @@ export class WorldAssembler {
     const path = base.resolve(`${root}.campaign.json`);
     const framework = options.framework === null ? [] : await this.framework(base, region, options.framework);
     const company = { size: party.length, contacts, ...WorldStart.started(told, origin && party[0]) };
-    const kept = options.countries, at = this.write(region, { files, root, placements, company, vocabulary, kept });
+    const kept = options.countries;
+    const at = CountryWritten.write(region, { files, root, placements, company, vocabulary, kept, modules });
     // What the inn's count says of the places the kits make their own, written once they are placed (FH-24).
     const written = new OverlayBundleSource(base, files);
     const listed = [...modules, ...life, ...framework.map(k => ({ ...k, optional: true }))];
     const held = await RegionHeld.of(region, listed, { seed, path, source: written, vocabulary, kept, files: at });
     region.told = held.told;
-    if (Object.keys(region.told).length) { this.write(region, { files, root, placements, company, vocabulary, kept }); }
+    if (Object.keys(region.told).length) {
+      CountryWritten.write(region, { files, root, placements, company, vocabulary, kept, modules });
+    }
     if (options.memorial) { Memorials.remember(options.memorial, files, `${root}/region`); }
     // Its stories' people drawn apart from its own people's names (OR-418: see StoryCasts).
     const names = StoryPeople.held(region, files, `${root}/region/`);
@@ -168,7 +170,7 @@ export class WorldAssembler {
       imports: { party: `${RegionWriter.id}.party` }, randomIdentity: rid }];
     this.spread(placements, { library: [...lib, ...own, ...recurrent], base, region, contacts: [], context, files,
       root, modules });
-    RegionWriter.write(files, root, region, { company: null, taken: this.taken(placements), beyond: true,
+    CountryWritten.write(region, { files, root, placements, company: null, beyond: true, modules,
       vocabulary: Content.vocabulary() });
     return { requests: modules, source: new OverlayBundleSource(base, files), region,
       names: StoryPeople.held(region, files, `${root}/region/`) };
@@ -276,24 +278,11 @@ export class WorldAssembler {
     return true;
   }
   static readonly frontier = 'data/frameworks/frontier.json';
-  // Writes the region, its module and its manifest. The framework's kits are composed against it as the campaign
-  // loads: wild country gives a kit the places off the roads it wants, and one refused all the same is left out of the
-  // world (they are optional there), the trace saying why.
-  private static write(region: Region, at: { files: Record<string, string>; root: string; placements: Placement[];
-    company: Company; vocabulary: VocabularyContext; kept?: Kept }): string | undefined {
-    return RegionWriter.write(at.files, at.root, region, { company: at.company, taken: this.taken(at.placements),
-      vocabulary: at.vocabulary, ...at.kept ? { kept: at.kept } : {} });
-  }
   // A framework's kits, with their paths made absolute, to be composed into the campaign when it loads.
   // And the country's own, where the atlas places some (StrategicAtlas.kits), their paths as the framework's are.
   private static async framework(base: BundleSource, region: Region, file = this.frontier): Promise<KitEntry[]> {
     const path = base.resolve(file), framework = JSON.parse(await base.read(path)) as { kits: KitEntry[] };
     return [...framework.kits, ...StrategicAtlas.kits(region)].map(k => ({ ...k, kit: base.resolve(k.kit, path) }));
-  }
-  // The sites scenarios have taken, which no kit may also take.
-  private static taken(placements: Placement[]): Record<string, string> {
-    return Object.fromEntries(placements.flatMap(p => p.generated.concat(Object.values(p.bindings))
-      .filter(id => /^w\d+$/.test(id)).map(id => [id, p.scenario.replace(/[^A-Za-z0-9]/g, '_')])));
   }
   // Each member whose background brings a contact knows someone of that channel in one of the region's settlements.
   private static contacts(region: Region, party: CreatureGenerationContext[], seed: string): Contact[] {

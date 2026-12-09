@@ -19,6 +19,7 @@
         "party": "@party",
         "town_a": "@a", "town_b": "@b", "town_c": "@c", "town_d": "@d",
         "green_a": "@a.green", "green_b": "@b.green", "green_c": "@c.green", "green_d": "@d.green",
+        "edge_a": "@a.edge_quarter", "edge_b": "@b.edge_quarter", "edge_c": "@c.edge_quarter", "edge_d": "@d.edge_quarter",
         "innkeeper_a": "@a.innkeeper", "innkeeper_b": "@b.innkeeper", "innkeeper_c": "@c.innkeeper", "innkeeper_d": "@d.innkeeper",
         "priest_a": "@a.priest", "priest_b": "@b.priest", "priest_c": "@c.priest", "priest_d": "@d.priest",
         "merchant_a": "@a.merchant", "merchant_b": "@b.merchant", "merchant_c": "@c.merchant", "merchant_d": "@d.merchant"

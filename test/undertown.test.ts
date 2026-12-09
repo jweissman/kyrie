@@ -45,7 +45,7 @@ describe('under the town the company begins in', () => {
       .toContain('Ask Xyn at Xyn\'s salt-house for the key');
     // Locked until asked.
     expect(PlayerView.choices(c).some(x => /^Take the corn-store door/.test(x.choice.name))).toBe(false);
-    await Town.take(s, /^Take Xyn's door/, /^Ask .* about the rats/);
+    await Town.take(s, /^Take the market street/, /^Take Xyn's door/, /^Ask .* about the rats/);
     expect(aims()).toContain('Clear the rats out of the corn-store cellar');
     await Town.take(s, /^Take Xyn's door/, /^Take the corn-store door/, /^Take the trapdoor/, /^Light a torch/,
       /^Take a hole gnawed/, /^Attack the rats/);

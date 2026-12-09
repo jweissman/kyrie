@@ -14,6 +14,8 @@ describe('the drove road, after the third cold play', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
     said(await r.ask(JSON.stringify({ act: 'region__s1_u_notice_read(party,region__s1_green)' })));
+    // The salt-house off the market street, its quarter (ways follow topology, OR-8098).
+    said(await r.ask(JSON.stringify({ act: 'go(region__s1_q_market_path,region__s1_q_market_way)' })));
     said(await r.ask(JSON.stringify({ act: 'go(region__s1_shop_door,region__s1_shop)' })));
     // The notice's jobs are leads, not aims (HP-01): the question it sent the company to ask weighs in the talk with
     // the one it names, for the aim asking it gives (TalkWeight.sought), and is offered there; no longer among the

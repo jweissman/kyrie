@@ -21,7 +21,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Place yard_r "the backyard of the circus" is room within town_b at 10, 1.
   Place wagons_r "the ring of living-wagons" is room within town_b at 10, 0.
   Place beasts_r "the menagerie tent" is room within town_b at 10, 2 indoors.
-  Passage hill_road "the hill road to the King's Rest" is road between green_b and rest_gate taking 40 minutes hidden until rest_heard.
+  Passage hill_road "the hill road to the King's Rest" is road between edge_b and rest_gate taking 40 minutes hidden until rest_heard.
   Passage tower_stair "the broken gatehouse stair" is path between rest_gate and gate_tower taking 5 minutes needing climbing or rope.
   Passage gate_arch "the arch of the gatehouse" is arch between rest_gate and tober_r.
   Passage yard_arch "the archway to the Beast Yard" is arch between tober_r and beast_yard.

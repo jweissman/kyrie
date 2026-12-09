@@ -36,11 +36,11 @@
 {"act":"talk:pans__ianto"}
 {"act":"pans__pole_boat"}
 {"act":"travel:region__s1"}
-{"act":"go(region__s1_shop_door,region__s1_shop)"}
+{"act":"travel:region__s1_shop"}
 {"act":"pans__boat_come"}
 {"act":"travel:region__s1_chandlery"}
 {"act":"buy_item(region__s1_chandler_lantern_1,region__member_party_1)"}
-{"act":"go(region__s1_chandlery_door,region__s1_green)"}
+{"act":"travel:region__s1_green"}
 {"act":"gate__reeve#talk"}
 {"follow":"gate__gate_aim"}
 {"act":"travel:region__s4"}

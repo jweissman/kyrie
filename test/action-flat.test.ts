@@ -35,7 +35,8 @@ describe('the foreground, flat', () => {
     expect(shown.map(a => a.label)).not.toContain('the tower of the shrine');
   }, 120000);
   it('names what a try is done to, and listens at the way, not at its padlock', async () => {
-    const { s } = await Town.at('region__s1_green');
+    // At the market street, where the corn-store's door now is (ways follow topology, OR-8098).
+    const { s } = await Town.at('region__s1_q_market_way');
     const store = ScreenModel.build(s.campaign).exits.find(e => e.destination.id === 'region__s1_u_store')!;
     const tries = store.acts.find(a => a.label === 'Look at the corn-store padlock')!.children!;
     // The door is named for the passage it is on, not for where it goes (PB-29).

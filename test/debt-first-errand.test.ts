@@ -87,7 +87,8 @@ describe('the hobs’ store, after a parley', () => {
       const j = await debtor(), at = j.session.campaign.world.one('at', 'party')!.replace(/^region__/, '');
       // The notice read first, and back: the job is asked after only by one who has heard of it (OR-370).
       await j.play('To the landing', 'Read the notice', `>${at}`);
-      await j.play(first, 'To the landing');
+      // Looked at from the market street, where its door is (ways follow topology, OR-8098).
+      await j.play(first, 'To the landing', 'To the market street');
       return Glanced.of(j.session).screen.exits.find(e => e.destination.name === 'the old corn-store');
     };
     expect((await keyed('Ask Tuck about the rats'))?.keyed).toBe(true);

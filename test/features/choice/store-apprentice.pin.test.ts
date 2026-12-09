@@ -33,13 +33,13 @@ class Store {
 describe('Choice & Consequence › A trouble with more than one cause', () => {
   it('finds no rat under the corn-store: a swept path first, then a night\'s watch and a word decide it', async () => {
     const { journey: j, r } = await Store.start();
-    let s = await Store.walk(r, r.said() as Said, /^To the market/, /^Read the notice/);
+    let s = await Store.walk(r, r.said() as Said, /^To the market(?! street)/, /^Read the notice/);
     expect(said(s)).toContain('GRAIN going from the old corn-store, a sack a night. Rats, says Caw.');
     // Caw is turned to for the question the notice sent the company to ask, his talk led with it (OR-199).
     s = await Store.walk(r, s, /chandlery/, /^Caw: the rats in the corn-store$/);
     expect(said(s)).toContain('and never a hole gnawed');
     const given = Store.fork(j);
-    s = await Store.walk(r, s, /^To the market/, /^To the old corn-store/, /^Down to the corn-store cellar/,
+    s = await Store.walk(r, s, /^To the market(?! street)/, /^To the old corn-store/, /^Down to the corn-store cellar/,
       /light a candle/);
     // Shown before the crux: no droppings, and a path swept to the hole in the wall.
     expect(said(s)).toMatch(/A broom has swept a path through it/);
@@ -57,7 +57,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(j.holds('region__s1_u_apprentice_kept', job)).toBe(true);
     s = await Store.walk(r, s, /^Up to the old corn-store/, /chandlery/, /^Tell Caw the grain is safe now/);
     expect(said(s)).toMatch(/Six, for a thing I.m not to know/);
-    s = await Store.walk(r, s, /^To the market/, /^Into the Lucky Pixie/, /Show .*factor.s brass tally/);
+    s = await Store.walk(r, s, /^To the market(?! street)/, /^Into the Lucky Pixie/, /Show .*factor.s brass tally/);
     expect(j.holds('knows', 'party', 'region__s1_u_apprentice_factor')).toBe(true);
     s = await Store.walk(r, s, /^Take your leave/, /chandlery/, /^The apprentice: the old drain/);
     expect(j.holds('knows', 'party', 'region__s1_u_drain_warm')).toBe(true);

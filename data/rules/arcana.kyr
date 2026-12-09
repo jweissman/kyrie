@@ -255,7 +255,9 @@ Module world_arcana "The arcana: cards that are charms" {
   Query beast(b: group) means able(b) and not talks(b) and not company(b).
   Query strengthSpares(c: group, b: group) means holding(c, arcanum_strength) and beast(b).
   Query vowSpares(c: group, b: group) means holding(c, arcanum_hierophant) and able(b) and not company(b).
-  Query sparing(c: group, b: group) means company(c) and at(c, ?p) and at(b, ?p) and distinct(b, c)
+  // A card that binds asked first, so that a company holding neither is held on its hand, not asked at every step.
+  Query sparer(c: group) means holding(c, arcanum_strength) or holding(c, arcanum_hierophant).
+  Query sparing(c: group, b: group) means company(c) and sparer(c) and at(c, ?p) and at(b, ?p) and distinct(b, c)
     and not assails(b, c) and (strengthSpares(c, b) or vowSpares(c, b)).
   Rule card_spares when sparing(?c, ?b) and not spares(?c, ?b) { Assert spares(?c, ?b). }
   Rule card_spares_no_more when spares(?c, ?b) and not sparing(?c, ?b) { Retract spares(?c, ?b). }

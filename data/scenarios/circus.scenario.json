@@ -32,6 +32,7 @@
         "party": "@party",
         "town_a": "@a",
         "green_a": "@a.green",
+        "edge_a": "@a.edge_quarter", "waterside_a": "@a.waterside_quarter", "edge_b": "@b.edge_quarter", "waterside_b": "@b.waterside_quarter", "edge_c": "@c.edge_quarter",
         "keeper_a": "@a.innkeeper",
         "priest_a": "@a.priest",
         "merchant_a": "@a.merchant",

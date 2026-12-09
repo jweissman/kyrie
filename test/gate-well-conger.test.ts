@@ -18,6 +18,8 @@ import { AsMeant } from './support/as-meant';
 // (test/weir-mage-odds): fought 200 times from where the company stands, by the game's own tactics.
 const lines = readFileSync('doc/architecture/mission-22/golden/warrior-lines.txt', 'utf8').split('\n').filter(Boolean);
 const conger = 'gate__conger', trials = 200;
+// Where the route comes into the gatehouse (39 when it was kept; later as the town's ways are walked: OR-8098).
+const g = lines.indexOf('{"act":"go(gate__gate_door,gate__gatehouse)"}');
 const text = (s: Said) => s.scene.lines.join(' ');
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const keepers = (campaign: Campaign) => {
@@ -48,7 +50,7 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     r = new Runner(journey.session); c = journey.session.campaign;
     keeperWalk = keepers(c);
-    for (const [turn, line] of lines.slice(0, 43).entries()) {
+    for (const [turn, line] of lines.slice(0, g + 4).entries()) {
       const s = await AsMeant.ask(r, line);
       at.push('error' in s ? at.at(-1)! : s);
       if (!('error' in s)) { keeperWalk.after(turn); }
@@ -57,16 +59,16 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
     // threat stands): it stands its ground where the route searched, and the conger comes on.
     const stand = at.at(-1)!.offer.primary.concat(at.at(-1)!.offer.rest).find(o => o.label === 'Stand your ground')!;
     at.push(said(await r.ask(JSON.stringify({ act: stand.id }))));
-    keeperWalk.after(43);
+    keeperWalk.after(g + 4);
   }, 120000);
   it('is heard from the gatehouse before anyone goes down, and warns in the well', () => {
-    expect([at[39]!.at, text(at[39]!)]).toEqual(['gate__gatehouse', expect.stringContaining(
+    expect([at[g]!.at, text(at[g]!)]).toEqual(['gate__gatehouse', expect.stringContaining(
       'Something big is feeding in the gate-well')]);
-    expect([at[41]!.at, at[41]!.moment]).toEqual(['gate__well', 'arrive']);
-    expect(text(at[41]!)).toContain('A grey back as long as you are rolls past the chain');
+    expect([at[g + 2]!.at, at[g + 2]!.moment]).toEqual(['gate__well', 'arrive']);
+    expect(text(at[g + 2]!)).toContain('A grey back as long as you are rolls past the chain');
   });
   it('comes at whoever stays in the well, keeps the keeper equal to fresh, and leaves the pawl under the silt', async () => {
-    const fight = at[43]!;
+    const fight = at[g + 4]!;
     expect([fight.moment, fight.scene.lines[0]]).toEqual(['fight',
       'The conger comes at you out of the silt, its jaws wide.']);
     // A blow at it is offered first, whoever's turn it is (Wenna's melee; Carlin's ranged where, on the dice keyed by
@@ -77,15 +79,15 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
     let s = fight;
     for (let n = 0; s.moment === 'fight' && n < 40; n++) {
       s = said(await r.ask('{"act":"fight:auto"}'));
-      keeperWalk.after(44 + n);
+      keeperWalk.after(g + 5 + n);
     }
     expect(keeperWalk.differences).toEqual([]);
     expect(text(s)).toContain('The fight is won.');
     // Its coming is told as the fight begins, never again after it is won (GR-05, S3-0's warrior step 43).
     expect(text(s)).not.toContain('comes at you out of the silt');
     // The search it broke off, made again; then the pawl taken, as the route took it.
-    expect(text(said(await r.ask(lines[43]!)))).toContain('under the silt, a curved bar of iron');
-    expect(text(said(await r.ask(lines[44]!)))).toContain('pawl');
+    expect(text(said(await r.ask(lines[g + 4]!)))).toContain('under the silt, a curved bar of iron');
+    expect(text(said(await r.ask(lines[g + 5]!)))).toContain('pawl');
     // Dead, it feeds no more: the gatehouse above says the windlass as by day (GR-04, S3-0's warrior step 46).
     const up = said(await r.ask('{"act":"go(gate__well_ladder,gate__gatehouse)"}'));
     expect([up.at, text(up)]).toEqual(['gate__gatehouse', expect.not.stringContaining('Something big is feeding')]);

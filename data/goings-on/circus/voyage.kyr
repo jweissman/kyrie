@@ -15,7 +15,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Measure sailDay(concern). Measure stormAt(concern).
 
   Rule berth_set when voyageReady(wapshotts) and not berthA(wapshotts) and not berthS(wapshotts) and not atSea(wapshotts) and not voyaged(wapshotts) { Assert berthA(wapshotts). }
-  Passage gangway_a "the Sundial's gangway" is passage between green_a and deck
+  Passage gangway_a "the Sundial's gangway" is passage between waterside_a and deck
     opening when berthA(wapshotts) "The gangway is drawn in.".
   Passage gangway_s "the gangway to the Progress's quay" is passage between deck and landing
     opening when berthS(wapshotts) "The gangway is drawn in.".

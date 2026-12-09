@@ -1,3 +1,4 @@
+import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
 import { RunnerFind } from './support/runner-find';
 import { readFileSync } from 'node:fs';
@@ -15,7 +16,7 @@ describe('the drove life, after Bran is let out', () => {
   it('takes the drove to the sales, is answered at the landing, and is given the road west', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session), c = journey.session.campaign;
-    for (const line of lines.slice(0, 12)) { said(await r.ask(line)); }
+    for (const line of lines.slice(0, 12)) { said(await AsMeant.ask(r, line)); }
     // Found as a player finds it, under someone's talk too (MT-18: what is said to Bran is held within his).
     const take = (label: RegExp) => RunnerFind.act(r, r.said(), label);
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));

@@ -14,7 +14,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Query fairThird() means fairOn(wapshotts) and day(clock) == fairDay(wapshotts) + 2.
 
   Place sallow_ground "Sallow's Imperial Hippodrome" is room within town_a at 4, 0.
-  Passage sallow_lane "the lane to the far meadow" is path between green_a and sallow_ground taking 10 minutes hidden until note_known.
+  Passage sallow_lane "the lane to the far meadow" is path between edge_a and sallow_ground taking 10 minutes hidden until note_known.
   Observe sallow_scene at sallow_ground when noteServed(wapshotts) and not sallowGone(wapshotts) "In the far meadow along the lane stands Sallow's Imperial Hippodrome: a big top twice the size of Wapshott's, blue and gold, every guy-rope new and white, its wagons all painted alike in blue with gold lettering, its canvasmen in blue jackets with brass buttons. A camel stands by the front, eating a hat. A painted board says THE IMPERIAL HIPPODROME. COMFORT. ELEGANCE. SATISFACTION. NO ANIMALS HAVE BEEN HARMED EXCEPT IN THE ADVERTISED MANNER.".
   Relation sallowGone(concern).
   Person sallow "Madame Cordelia Sallow" at tober_a {

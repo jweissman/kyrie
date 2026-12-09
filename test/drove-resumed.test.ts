@@ -1,3 +1,4 @@
+import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
 import { RunnerFind } from './support/runner-find';
 import { readFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ describe('the drove life, kept and taken up again', () => {
   it('keeps Bran out, the drove sold and his share paid, and the world still answers it', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
-    for (const line of lines.slice(0, 12)) { said(await r.ask(line)); }
+    for (const line of lines.slice(0, 12)) { said(await AsMeant.ask(r, line)); }
     await take(r, /^To the drove pens/);
     await take(r, /^Help Bran take the drove to the sales/);
     const kept = JSON.parse(JSON.stringify(journey.session.checkpoint())), was = journey.session.campaign;

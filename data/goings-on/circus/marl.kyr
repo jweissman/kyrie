@@ -51,7 +51,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Entity sluice_known: fact "An old sluice at the foot of the marl-pit, on the river side, would drain it in a night if it could be opened; it is rusted solid.".
   Place marl_lip "the lip of the marl-pit" is room within town_c at 4, 4.
   Place pit_water "the flooded bottom of the marl-pit" is room within town_c at 4, 5.
-  Passage marl_lane "the diggers' lane to the marl-pit" is path between green_c and marl_lip taking 25 minutes hidden until marl_heard.
+  Passage marl_lane "the diggers' lane to the marl-pit" is path between edge_c and marl_lip taking 25 minutes hidden until marl_heard.
   Passage pit_ladder "the diggers' ladder" is path between marl_lip and pit_water taking 5 minutes.
   Observe lip_scene at marl_lip when not pitDrained(wapshotts) "A great raw bowl cut in the hillside, terraced in grey-white steps by a hundred years of digging, and at the bottom, forty feet down, black water, perfectly still. A ladder goes down into it and does not come out. On the far side, at the foot, a stone sluice-gate with an iron wheel, red with rust.".
   Observe lip_drained at marl_lip when pitDrained(wapshotts) "The marl-pit is empty: a great grey bowl, its floor a field of wet white clay pocked with puddles, the old sluice open at its foot and still running a little. Down on the floor, near the middle, something stands up out of the clay like the rib of a boat.".

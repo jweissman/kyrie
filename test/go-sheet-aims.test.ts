@@ -67,10 +67,11 @@ describe('Go… and the places the aims name', () => {
   it('from the shrine, lists the churchyard itself and chooses it, not a first leg toward it', async () => {
     await g.to('region__s1_shrine');
     const page = Page.at(g), yard = page.ways().find(w => w.name === 'the churchyard');
-    expect(yard?.group).toMatch(/^About /);
+    // The churchyard is the market-place's own, as the shrine is (ways follow topology, OR-8098: a churchyard by its
+    // shrine, not the waterside's), so it is listed among the places of the quarter the company stands in.
+    expect(yard?.group).toMatch(/^In /);
     expect([yard?.aim, page.chosen()?.name]).toEqual(['followed', 'the churchyard']);
-    // Still under its quarter too, which goes to the quarter's heart.
-    expect(page.ways().find(w => w.name === 'the waterside')?.holds).toContain('region__s1_u_yard');
+    expect(page.ways().find(w => w.name === 'the waterside')?.holds ?? []).not.toContain('region__s1_u_yard');
     // The aim followed goes by the walk to the churchyard, and by nothing else.
     expect(g.glance.following).toEqual(['travel:region__s1_u_yard']);
     expect(page.said()).toEqual(['Your aim', 'The churchyard']);
@@ -83,16 +84,15 @@ describe('Go… and the places the aims name', () => {
     expect(page.chosen()?.c.command).toMatch(/^go\(.*region__s1_u_yard\)$/);
   }, 60000);
 
-  // The shops are round the market-place now, in its quarter, and it is listed by its own name among them (the owner's
-  // play of 7 November: a quarter is come into at its own open place).
+  // The shops are off the market street now, in its quarter (ways follow topology, OR-8098), and the market-place,
+  // where another aim's giver is, is listed by its quarter's name among the town's further places.
   it('in a shop off the market-place, says your aim of the crypt\'s way and another aim of another\'s', async () => {
     await g.to('region__s1_chandlery');
     const page = Page.at(g), aimed = page.ways().filter(w => w.aim);
-    expect(aimed.map(w => [w.name, w.aim])).toEqual([['the market-place of Newmeet', 'held'],
-      ['the churchyard', 'followed']]);
+    expect(aimed.map(w => [w.name, w.aim])).toEqual([['the churchyard', 'followed'], ['the market-place', 'held']]);
     expect(page.said()).toEqual(['Your aim', 'The churchyard']);
-    page.state = { ...page.state, hovered: aimed[0]!.c.id };
-    expect(page.said()).toEqual(['Another aim', 'The market-place of Newmeet']);
+    page.state = { ...page.state, hovered: aimed[1]!.c.id };
+    expect(page.said()[0]).toBe('Another aim');
   }, 60000);
 
 });

@@ -1,3 +1,4 @@
+import { AsMeant } from './support/as-meant';
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -16,7 +17,9 @@ class Road {
     return { r: new Runner(journey.session), c: journey.session.campaign };
   }
   static said(x: Said | { error: string }): Said { if ('error' in x) { throw new Error(x.error); } return x; }
-  static async act(r: Runner, act: string): Promise<Said> { return Road.said(await r.ask(JSON.stringify({ act }))); }
+  static async act(r: Runner, act: string): Promise<Said> {
+    return Road.said(await AsMeant.ask(r, JSON.stringify({ act })));
+  }
   static text(s: Said): string { return s.scene.lines.join(' ').replace(/[‘’]/g, "'"); }
   static labels(s: Said): string[] { return [...s.offer.primary, ...s.offer.rest].map(o => o.label); }
   static readonly town = /salter|notice is nailed|caulking|tinker has set|Hesper Lowe|every dog/i;

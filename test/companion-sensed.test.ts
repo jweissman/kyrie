@@ -47,8 +47,9 @@ describe('a companion perceived', () => {
     expect(g.glance.acts.find(a => a.subject === 'region__s1_u_hand')?.aspects).toContain('companionship');
     expect(g.glance.lenses!.places.aspects).toContain('companionship');
     expect(g.glance.lenses!.places.promoted.filter(p => p.aspects.includes('companionship')).every(p => !!p.exit)).toBe(true);
-    // From the salt-house the inn is two places off, and the hand on the green one.
-    Inn.put(c, 'region__s1_shop');
+    // From the market street (where the salt-house is, since ways follow topology: OR-8098) the inn is two places off,
+    // and the hand on the green one.
+    Inn.put(c, 'region__s1_q_market_way');
     expect(Glanced.of(s).glance.sensed).toEqual([
       { to: 'region__s1_green', aspect: 'companionship', far: 1, who: 'region__s1_u_hand' }]);
     Inn.put(c, 'region__s1_taproom');
@@ -63,7 +64,7 @@ describe('a companion perceived', () => {
   }, 120000);
   it('three places off for a Gregarious company, in the same world, the traveller alone', async () => {
     const s = await Inn.start(true), c = s.campaign, world = Inn.facts(c);
-    Inn.put(c, 'region__s1_shop');
+    Inn.put(c, 'region__s1_q_market_way');
     expect(Glanced.of(s).glance.sensed).toBeUndefined();
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('capable', 'party', 'gregarious') }]));
     expect(Glanced.of(s).glance.sensed?.map(({ who: _, ...x }) => x)).toEqual([

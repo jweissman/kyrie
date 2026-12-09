@@ -192,7 +192,7 @@ export class Journey {
     if (step.startsWith('~')) { return this.through(step.slice(1)); }
     if (step.startsWith('>')) { return this.go(step.slice(1)); }
     if (step.startsWith('map:')) { return this.setOut(step.slice(4)); }
-    const c = this.chosen(step);
+    const c = this.find(step) ? this.chosen(step) : await Itineraries.byQuarter(this, step) ?? this.chosen(step);
     return this.perform(c.command, c.label, c.grave);
   }
   private async optional(step: string): Promise<string> {

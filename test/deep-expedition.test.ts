@@ -1,3 +1,4 @@
+import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -28,6 +29,10 @@ class Delve {
   static names(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.name); }
   // Takes the first choice whose words match, and says what the player would read after it.
   static async take(s: PlaySession, pattern: RegExp) {
+    // A door off a quarter's heart, taken from where the way to that heart is (ways follow topology, OR-8098).
+    const all = PlayerView.choices(s.campaign), via = all.some(c => pattern.test(c.choice.name)) ? undefined
+      : KnownWays.quarterWay(s.campaign, pattern.source, all.map(c => ({ command: c.choice.id })));
+    if (via) { await s.leg(via.command); }
     const choice = PlayerView.choices(s.campaign).find(c => pattern.test(c.choice.name));
     if (!choice) { throw new Error(`No choice ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await s.leg(choice.choice.id);

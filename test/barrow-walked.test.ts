@@ -27,7 +27,10 @@ class Walk {
     await w.act('go(region__s1_inn_door,region__s1_taproom)');
     if (warned) { await w.act('region__s1_innkeeper_matter'); await w.act('region__w8_rumour'); await w.act('region__w8_saying'); }
     for (const id of ['region__s1_traveller_brings', 'recruit(region__s1_traveller)', 'go(region__s1_inn_door,region__s1_green)',
-      'go(region__s1_shop_door,region__s1_shop)', 'region__s1_merchant_matter', 'region__w8_rumour2', 'go(region__s1_shop_door,region__s1_green)',
+      // The salt-house off the market street, its quarter (ways follow topology, OR-8098).
+      'go(region__s1_q_market_path,region__s1_q_market_way)', 'go(region__s1_shop_door,region__s1_shop)',
+      'region__s1_merchant_matter', 'region__w8_rumour2', 'go(region__s1_shop_door,region__s1_q_market_way)',
+      'go(region__s1_q_market_path,region__s1_green)',
       'travel:region__w8']) { await w.act(id); }
     said(await w.r.ask(JSON.stringify({ follow: warned ? 'region__w8_bane_aim' : 'region__w8_bring' })));
     // The embalmers' room's elite (the mourners when this was written, another of the barrow's elites in iscoed's

@@ -5,7 +5,7 @@ Module walk "The Walk of the Milestones" {
   // post's stray cow had stood under a notice nailed to the same post (M20's integration of this branch).
   Place camp_a "The Walkers' camp" is room within town_a at 3, 1.
   Place station_a "The Station" is room within town_a at 4, 1.
-  Passage gate_a "the camp gate" is door between green_a and camp_a.
+  Passage gate_a "the camp gate" is door between edge_a and camp_a.
   Passage arch_a "the Station arch" is door between camp_a and station_a.
   Thing gate_bar_a "the camp gate's bar" on gate_a {
     State open "".
@@ -59,7 +59,7 @@ Module walk "The Walk of the Milestones" {
   // ---- The second town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
   Place camp_b "The Walkers' camp" is room within town_b at 3, 1.
   Place station_b "The Station" is room within town_b at 4, 1.
-  Passage gate_b "the camp gate" is door between green_b and camp_b.
+  Passage gate_b "the camp gate" is door between edge_b and camp_b.
   Passage arch_b "the Station arch" is door between camp_b and station_b.
   Thing gate_bar_b "the camp gate's bar" on gate_b {
     State open "".
@@ -113,7 +113,7 @@ Module walk "The Walk of the Milestones" {
   // ---- The third town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
   Place camp_c "The Walkers' camp" is room within town_c at 3, 1.
   Place station_c "The Station" is room within town_c at 4, 1.
-  Passage gate_c "the camp gate" is door between green_c and camp_c.
+  Passage gate_c "the camp gate" is door between edge_c and camp_c.
   Passage arch_c "the Station arch" is door between camp_c and station_c.
   Thing gate_bar_c "the camp gate's bar" on gate_c {
     State open "".
@@ -167,7 +167,7 @@ Module walk "The Walk of the Milestones" {
   // ---- The fourth town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
   Place camp_d "The Walkers' camp" is room within town_d at 3, 1.
   Place station_d "The Station" is room within town_d at 4, 1.
-  Passage gate_d "the camp gate" is door between green_d and camp_d.
+  Passage gate_d "the camp gate" is door between edge_d and camp_d.
   Passage arch_d "the Station arch" is door between camp_d and station_d.
   Thing gate_bar_d "the camp gate's bar" on gate_d {
     State open "".

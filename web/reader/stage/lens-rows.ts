@@ -91,14 +91,18 @@ export class LensRows {
   // The quarter of the town a way of the places lens goes into, where it is not the one the company is in: such ways,
   // where they do not fit, are one row for the quarter, focused to its ways (AT-04's stopgap; the Wayfinder had set a
   // town out by its quarters, and the lens that replaced it listed every way in the town one row each).
-  // The lens's ranked four stay rows of their own; the rest of the company's own quarter is one row too.
+  // The lens's ranked four stay rows of their own; the rest of the company's own quarter is one row too. The four are
+  // known by being the lens's promoted, not by a reason carried: a way of the rest carries one too (the churchyard
+  // off the drove landing, unvisited, had stood as a row of its own and turned the lens to a fourth page).
   static part(app: ReaderApp, lens: Lens): Part | undefined {
     const screen = app.state.frame?.screen, quarters = screen?.quarters ?? [];
-    return lens === 'places' && screen && quarters.length ? LensRows.quarter.bind(null, screen, quarters) : undefined;
+    const four = new Set(app.state.frame?.leaf.glance?.lenses?.[lens]?.promoted.map(p => p.choice) ?? []);
+    return lens === 'places' && screen && quarters.length ? LensRows.quarter.bind(null, screen, quarters, four)
+      : undefined;
   }
   // And a way out of the town into the country about it, or over into the next stretch of it: one row, beyond.
-  private static quarter(screen: Screen, quarters: QuarterRow[], a: LensAct): ReturnType<Part> {
-    if ('why' in a) { return undefined; }
+  private static quarter(screen: Screen, quarters: QuarterRow[], four: Set<string>, a: LensAct): ReturnType<Part> {
+    if (four.has(a.choice)) { return undefined; }
     const exit = screen.exits.find(e => ChoiceIds.under(a.choice, e.id));
     const dest = exit?.destination.id ?? ChoiceIds.journey(a.choice);
     const q = dest ? quarters.find(x => x.places.includes(dest)) : undefined;

@@ -10,8 +10,10 @@ export interface QuarterRow { id: string; name: string; heart: string; places: s
 // by its parts (the owner, 6 November), the company's own first. None where the town has none.
 export class Quarters {
   // A place of another module standing in the town with no quarter of its own (a going-on's ground, a scenario's
-  // yard): in the quarter its role names (the last word of its id, as the town's quarters table has them), else in the
-  // quarter of a place of the town it opens off, else none.
+  // yard): in the quarter of a place of the town it opens off, else in the quarter its role names (the last word of its
+  // id, as the town's quarters table has them), else none. By where it opens first (ways follow topology, 9 December):
+  // a tober opening off the green had been put in the edge of town by its role, folded at the green into the way to
+  // the home fields, and not a way from there, so no page went to it.
   // A room of a site standing in the town (the Hall, the old stones on the hill) is in the quarter of the place it
   // opens off, if it opens off one: they had stood apart from every quarter, a group of their own at the green.
   private static placed(world: World, e: Entity, at: { town: string; chain: Entity[]; own: Set<string> }):
@@ -21,13 +23,13 @@ export class Quarters {
       || e.space?.shelter === 'underground') {
       return undefined;
     }
-    const role = e.id.replace(/_[a-z]$/, '').split(/_+/).at(-1) ?? '';
-    const named = Object.entries(table.quarters).find(([, q]) => q.roles.includes(role))?.[0];
-    const mine = named && [...at.own].find(q => q.endsWith(`_q_${named}`));
-    if (mine) { return mine; }
     const ends = world.related('connects').filter(c => c.args[1] === e.id || c.args[2] === e.id)
       .map(c => (c.args[1] === e.id ? c.args[2] : c.args[1])!);
-    return ends.map(id => world.one('inQuarter', id)).find(Boolean);
+    const off = ends.map(id => world.one('inQuarter', id)).find(Boolean);
+    if (off) { return off; }
+    const role = e.id.replace(/_[a-z]$/, '').split(/_+/).at(-1) ?? '';
+    const named = Object.entries(table.quarters).find(([, q]) => q.roles.includes(role))?.[0];
+    return named ? [...at.own].find(q => q.endsWith(`_q_${named}`)) : undefined;
   }
   // Kept from one world to the next while nothing they read has been written and the company stands where it stood
   // (see KeptParts): every place of the world walked up through for every page (OR-91).
