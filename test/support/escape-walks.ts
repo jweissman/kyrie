@@ -153,8 +153,8 @@ export class EscapeWalks {
   // What a walk found that is filed and open, by its row: held here until it is mended, and said as known, never
   // as new (a finding that matches none of these fails the walk).
   static readonly known: { row: string; at: string; found: RegExp }[] = [
-    { row: 'OR-4702', at: 'region__w8_beacon', found: /the same lead round: exit:region__w8/ },
-    { row: 'OR-4702', at: 'region__w5_wheel_room', found: /the same lead round: exit:region__w5/ },
+    // s0's beacon no longer goes round (OR-4702, closed on this walk): only s4's wheel room is known.
+    { row: 'OR-8204', at: 'region__w5_wheel_room', found: /the same lead round: exit:region__w5/ },
   ];
   static unknown(walked: readonly Walked[]): string[] {
     return this.said(walked.map(w => ({ ...w, found: w.found.filter(f => !this.known.some(k => k.at === w.condition.at
