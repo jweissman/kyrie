@@ -1,0 +1,1330 @@
+{
+ "about": "Revised (v.3.5) SRD core feats as reference values (scripts/srd-feats-extract.ts); never read by play.",
+ "source": {
+  "url": "https://github.com/olimot/srd-v3.5",
+  "commit": "faab739130921026db42b96e6adff6d3661bffbd",
+  "licence": "Open Game License v1.0a (System Reference Document, Wizards of the Coast)"
+ },
+ "feats": {
+  "acrobatic": {
+   "name": "Acrobatic",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Jump checks and Tumble checks.",
+   "normal": "",
+   "special": ""
+  },
+  "agile": {
+   "name": "Agile",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Balance checks and Escape Artist checks.",
+   "normal": "",
+   "special": ""
+  },
+  "alertness": {
+   "name": "Alertness",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Listen checks and Spot checks.",
+   "normal": "",
+   "special": "The master of a familiar gains the benefit of the Alertness feat whenever the familiar is within arm’s reach."
+  },
+  "animal-affinity": {
+   "name": "Animal Affinity",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Handle Animal checks and Ride checks.",
+   "normal": "",
+   "special": ""
+  },
+  "feat-descriptions--armor-proficiency-heavy": {
+   "name": "Armor Proficiency (Heavy)",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Armor Proficiency (light), Armor Proficiency (medium).",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "See Armor Proficiency (light).",
+   "normal": "See Armor Proficiency (light).",
+   "special": "Fighters, paladins, and clerics automatically have Armor Proficiency (heavy) as a bonus feat. They need not select it."
+  },
+  "feat-descriptions--armor-proficiency-light": {
+   "name": "Armor Proficiency (Light)",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "When you wear a type of armor with which you are proficient, the armor check penalty for that armor applies only to Balance, Climb, Escape Artist, Hide, Jump, Move Silently, Sleight of Hand, and Tumble checks.",
+   "normal": "A character who is wearing armor with which she is not proficient applies its armor check penalty to attack rolls and to all skill checks that involve moving, including Ride.",
+   "special": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat. They need not select it."
+  },
+  "armor-proficiency-medium": {
+   "name": "Armor Proficiency (Medium)",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Armor Proficiency (light).",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "See Armor Proficiency (light).",
+   "normal": "See Armor Proficiency (light).",
+   "special": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat. They need not select it."
+  },
+  "athletic": {
+   "name": "Athletic",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Climb checks and Swim checks.",
+   "normal": "",
+   "special": ""
+  },
+  "augment-summoning": {
+   "name": "Augment Summoning",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Spell Focus (conjuration).",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "Each creature you conjure with any summon spell gains a +4 enhancement bonus to Strength and Constitution for the duration of the spell that summoned it.",
+   "normal": "",
+   "special": ""
+  },
+  "blind-fight": {
+   "name": "Blind-Fight",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "In melee, every time you miss because of concealment, you can reroll your miss chance percentile roll one time to see if you actually hit.",
+   "normal": "Regular attack roll modifiers for invisible attackers trying to hit you apply, and you lose your Dexterity bonus to AC. The speed reduction for darkness and poor visibility also applies.",
+   "special": "The Blind-Fight feat is of no use against a character who is the subject of a blink spell."
+  },
+  "brew-potion": {
+   "name": "Brew Potion",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 3rd.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create a potion of any 3rd-level or lower spell that you know and that targets one or more creatures. Brewing a potion takes one day. When you create a potion, you set the caster level, which must be sufficient to cast the spell in question and no higher than your own level. The base price of a potion is its spell level x its caster level x 50 gp. To brew a potion, you must spend 1/25 of this base price in XP and use up raw materials costing one half this base price.",
+   "normal": "",
+   "special": ""
+  },
+  "cleave": {
+   "name": "Cleave",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Str 13, Power Attack.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "If you deal a creature enough damage to make it drop (typically by dropping it to below 0 hit points or killing it), you get an immediate, extra melee attack against another creature within reach. You cannot take a 5-foot step before making this extra attack. The extra attack is with the same weapon and at the same bonus as the attack that dropped the previous creature. You can use this ability once per round.",
+   "normal": "",
+   "special": "A fighter may select Cleave as one of his fighter bonus feats."
+  },
+  "combat-casting": {
+   "name": "Combat Casting",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +4 bonus on Concentration checks made to cast a spell or use a spell-like ability while on the defensive or while you are grappling or pinned.",
+   "normal": "",
+   "special": ""
+  },
+  "combat-expertise": {
+   "name": "Combat Expertise",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Int 13.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you use the attack action or the full attack action in melee, you can take a penalty of as much as -5 on your attack roll and add the same number (+5 or less) as a dodge bonus to your Armor Class. This number may not exceed your base attack bonus. The changes to attack rolls and Armor Class last until your next action.",
+   "normal": "A character without the Combat Expertise feat can fight defensively while using the attack or full attack action to take a -4 penalty on attack rolls and gain a +2 dodge bonus to Armor Class.",
+   "special": "A fighter may select Combat Expertise as one of his fighter bonus feats."
+  },
+  "combat-reflexes": {
+   "name": "Combat Reflexes",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You may make a number of additional attacks of opportunity equal to your Dexterity bonus.",
+   "normal": "A character without this feat can make only one attack of opportunity per round and can’t make attacks of opportunity while flat-footed.",
+   "special": "The Combat Reflexes feat does not allow a rogue to use her opportunist ability more than once per round."
+  },
+  "craft-magic-arms-and-armor": {
+   "name": "Craft Magic Arms and Armor",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 5th.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create any magic weapon, armor, or shield whose prerequisites you meet. Enhancing a weapon, suit of armor, or shield takes one day for each 1,000 gp in the price of its magical features. To enhance a weapon, suit of armor, or shield, you must spend 1/25 of its features’ total price in XP and use up raw materials costing one-half of this total price.",
+   "normal": "",
+   "special": ""
+  },
+  "craft-rod": {
+   "name": "Craft Rod",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 9th.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create any rod whose prerequisites you meet. Crafting a rod takes one day for each 1,000 gp in its base price. To craft a rod, you must spend 1/25 of its base price in XP and use up raw materials costing one-half of its base price.",
+   "normal": "",
+   "special": ""
+  },
+  "craft-staff": {
+   "name": "Craft Staff",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 12th.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create any staff whose prerequisites you meet.",
+   "normal": "",
+   "special": ""
+  },
+  "craft-wand": {
+   "name": "Craft Wand",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 5th.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create a wand of any 4th-level or lower spell that you know. Crafting a wand takes one day for each 1,000 gp in its base price. The base price of a wand is its caster level x the spell level x 750 gp. To craft a wand, you must spend 1/25 of this base price in XP and use up raw materials costing one-half of this base price. A newly created wand has 50 charges.",
+   "normal": "",
+   "special": ""
+  },
+  "craft-wondrous-item": {
+   "name": "Craft Wondrous Item",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 3rd.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create any wondrous item whose prerequisites you meet. Enchanting a wondrous item takes one day for each 1,000 gp in its price. To enchant a wondrous item, you must spend 1/25 of the item’s price in XP and use up raw materials costing half of this price.",
+   "normal": "",
+   "special": ""
+  },
+  "deceitful": {
+   "name": "Deceitful",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Disguise checks and Forgery checks.",
+   "normal": "",
+   "special": ""
+  },
+  "deflect-arrows": {
+   "name": "Deflect Arrows",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Improved Unarmed Strike.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You must have at least one hand free (holding nothing) to use this feat. Once per round when you would normally be hit with a ranged weapon, you may deflect it so that you take no damage from it. You must be aware of the attack and not flatfooted.",
+   "normal": "",
+   "special": "A monk may select Deflect Arrows as a bonus feat at 2nd level, even if she does not meet the prerequisites."
+  },
+  "deft-hands": {
+   "name": "Deft Hands",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Sleight of Hand checks and Use Rope checks.",
+   "normal": "",
+   "special": ""
+  },
+  "diehard": {
+   "name": "Diehard",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Endurance.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "When reduced to between -1 and -9 hit points, you automatically become stable. You don’t have to roll d% to see if you lose 1 hit point each round.",
+   "normal": "A character without this feat who is reduced to between -1 and -9 hit points is unconscious and dying.",
+   "special": ""
+  },
+  "diligent": {
+   "name": "Diligent",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Appraise checks and Decipher Script checks.",
+   "normal": "",
+   "special": ""
+  },
+  "dodge": {
+   "name": "Dodge",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "During your action, you designate an opponent and receive a +1 dodge bonus to Armor Class against attacks from that opponent. You can select a new opponent on any action.",
+   "normal": "",
+   "special": "A fighter may select Dodge as one of his fighter bonus feats."
+  },
+  "empower-spell": {
+   "name": "Empower Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "All variable, numeric effects of an empowered spell are increased by one-half.",
+   "normal": "",
+   "special": ""
+  },
+  "endurance": {
+   "name": "Endurance",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You gain a +4 bonus on the following checks and saves: Swim checks made to resist nonlethal damage, Constitution checks made to continue running, Constitution checks made to avoid nonlethal damage from a forced march, Constitution checks made to hold your breath, Constitution checks made to avoid nonlethal damage from starvation or thirst, Fortitude saves made to avoid nonlethal damage from hot or cold environments, and Fortitude saves made to resist damage from suffocation. Also, you may sleep in light or medium armor without becoming fatigued.",
+   "normal": "A character without this feat who sleeps in medium or heavier armor is automatically fatigued the next day.",
+   "special": "A ranger automatically gains Endurance as a bonus feat at 3rd level. He need not select it."
+  },
+  "enlarge-spell": {
+   "name": "Enlarge Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can alter a spell with a range of close, medium, or long to increase its range by 100%. An enlarged spell with a range of close now has a range of 50 ft. + 5 ft./level, while medium-range spells have a range of 200 ft. + 20 ft./level and long-range spells have a range of 800 ft. + 80 ft./level. An enlarged spell uses up a spell slot one level higher than the spell’s actual level.",
+   "normal": "",
+   "special": ""
+  },
+  "eschew-materials": {
+   "name": "Eschew Materials",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can cast any spell that has a material component costing 1 gp or less without needing that component. (The casting of the spell still provokes attacks of opportunity as normal.) If the spell requires a material component that costs more than 1 gp, you must have the material component at hand to cast the spell, just as normal.",
+   "normal": "",
+   "special": ""
+  },
+  "exotic-weapon-proficiency": {
+   "name": "Exotic Weapon Proficiency",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Base attack bonus +1 (plus Str 13 for bastard sword or dwarven waraxe).",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You make attack rolls with the weapon normally.",
+   "normal": "A character who uses a weapon with which he or she is not proficient takes a -4 penalty on attack rolls.",
+   "special": "You can gain Exotic Weapon Proficiency multiple times. Each time you take the feat, it applies to a new type of exotic weapon. Proficiency with the bastard sword or the dwarven waraxe has an additional prerequisite of Str 13."
+  },
+  "extend-spell": {
+   "name": "Extend Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "An extended spell lasts twice as long as normal. A spell with a duration of concentration, instantaneous, or permanent is not affected by this feat. An extended spell uses up a spell slot one level higher than the spell’s actual level.",
+   "normal": "",
+   "special": ""
+  },
+  "extra-turning": {
+   "name": "Extra Turning",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ability to turn or rebuke creatures.",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "Each time you take this feat, you can use your ability to turn or rebuke creatures four more times per day than normal.",
+   "normal": "Without this feat, a character can typically turn or rebuke undead (or other creatures) a number of times per day equal to 3 + his or her Charisma modifier.",
+   "special": "You can gain Extra Turning multiple times. Its effects stack. Each time you take the feat, you can use each of your turning or rebuking abilities four additional times per day."
+  },
+  "far-shot": {
+   "name": "Far Shot",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Point Blank Shot.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you use a projectile weapon, such as a bow, its range increment increases by one-half (multiply by 1-1/2). When you use a thrown weapon, its range increment is doubled.",
+   "normal": "",
+   "special": "A fighter may select Far Shot as one of his fighter bonus feats."
+  },
+  "forge-ring": {
+   "name": "Forge Ring",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 12th.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create any ring whose prerequisites you meet. Crafting a ring takes one day for each 1,000 gp in its base price. To craft a ring, you must spend 1/25 of its base price in XP and use up raw materials costing one-half of its base price.",
+   "normal": "",
+   "special": ""
+  },
+  "great-cleave": {
+   "name": "Great Cleave",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Str 13, Cleave, Power Attack, base attack bonus +4.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "This feat works like Cleave, except that there is no limit to the number of times you can use it per round.",
+   "normal": "",
+   "special": "A fighter may select Great Cleave as one of his fighter bonus feats."
+  },
+  "great-fortitude": {
+   "name": "Great Fortitude",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Fortitude saving throws.",
+   "normal": "",
+   "special": ""
+  },
+  "greater-spell-focus": {
+   "name": "Greater Spell Focus",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "Add +1 to the Difficulty Class for all saving throws against spells from the school of magic you select. This bonus stacks with the bonus from Spell Focus.",
+   "normal": "",
+   "special": "You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new school of magic to which you already have applied the Spell Focus feat."
+  },
+  "greater-spell-penetration": {
+   "name": "Greater Spell Penetration",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Spell Penetration.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature’s spell resistance. This bonus stacks with the one from Spell Penetration.",
+   "normal": "",
+   "special": ""
+  },
+  "greater-two-weapon-fighting": {
+   "name": "Greater Two-Weapon Fighting",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 19, Improved Two-Weapon Fighting, Two-Weapon Fighting, base attack bonus +11.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You get a third attack with your off-hand weapon, albeit at a -10 penalty.",
+   "normal": "",
+   "special": "A fighter may select Greater Two-Weapon Fighting as one of his fighter bonus feats."
+  },
+  "greater-weapon-focus": {
+   "name": "Greater Weapon Focus",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 8th.",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You gain a +1 bonus on all attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including the one from Weapon Focus (see below).",
+   "normal": "",
+   "special": "You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  },
+  "greater-weapon-specialization": {
+   "name": "Greater Weapon Specialization",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Proficiency with selected weapon, Greater Weapon Focus with selected weapon, Weapon Focus with selected weapon, Weapon Specialization with selected weapon, fighter level 12th.",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus stacks with other bonuses on damage rolls, including the one from Weapon Specialization (see below).",
+   "normal": "",
+   "special": "You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  },
+  "heighten-spell": {
+   "name": "Heighten Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "A heightened spell has a higher spell level than normal (up to a maximum of 9th level). Unlike other metamagic feats, Heighten Spell actually increases the effective level of the spell that it modifies. All effects dependent on spell level (such as saving throw DCs and ability to penetrate a lesser globe of invulnerability) are calculated according to the heightened level. The heightened spell is as difficult to prepare and cast as a spell of its effective level.",
+   "normal": "",
+   "special": ""
+  },
+  "improved-bull-rush": {
+   "name": "Improved Bull Rush",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Str 13, Power Attack.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you perform a bull rush you do not provoke an attack of opportunity from the defender. You also gain a +4 bonus on the opposed Strength check you make to push back the defender.",
+   "normal": "",
+   "special": "A fighter may select Improved Bull Rush as one of his fighter bonus feats."
+  },
+  "improved-counterspell": {
+   "name": "Improved Counterspell",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "When counterspelling, you may use a spell of the same school that is one or more spell levels higher than the target spell.",
+   "normal": "Without this feat, you may counter a spell only with the same spell or with a spell specifically designated as countering the target spell.",
+   "special": ""
+  },
+  "improved-critical": {
+   "name": "Improved Critical",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Proficient with weapon, base attack bonus +8.",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "When using the weapon you selected, your threat range is doubled.",
+   "normal": "",
+   "special": "You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  },
+  "improved-disarm": {
+   "name": "Improved Disarm",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Int 13, Combat Expertise.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You do not provoke an attack of opportunity when you attempt to disarm an opponent, nor does the opponent have a chance to disarm you. You also gain a +4 bonus on the opposed attack roll you make to disarm your opponent.",
+   "normal": "See the normal disarm rules.",
+   "special": "A fighter may select Improved Disarm as one of his fighter bonus feats."
+  },
+  "improved-familiar": {
+   "name": "Improved Familiar",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ability to acquire a new familiar, compatible alignment, sufficiently high level (see below).",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "When choosing a familiar, the creatures listed below are also available to the spellcaster. The spellcaster may choose a familiar with an alignment up to one step away on each of the alignment axes (lawful through chaotic, good through evil).",
+   "normal": "",
+   "special": ""
+  },
+  "improved-feint": {
+   "name": "Improved Feint",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Int 13, Combat Expertise.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can make a Bluff check to feint in combat as a move action.",
+   "normal": "Feinting in combat is a standard action.",
+   "special": ""
+  },
+  "improved-grapple": {
+   "name": "Improved Grapple",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Improved Unarmed Strike.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You do not provoke an attack of opportunity when you make a touch attack to start a grapple. You also gain a +4 bonus on all grapple checks, regardless of whether you started the grapple.",
+   "normal": "Without this feat, you provoke an attack of opportunity when you make a touch attack to start a grapple.",
+   "special": "A fighter may select Improved Grapple as one of his fighter bonus feats."
+  },
+  "improved-initiative": {
+   "name": "Improved Initiative",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You get a +4 bonus on initiative checks.",
+   "normal": "",
+   "special": "A fighter may select Improved Initiative as one of his fighter bonus feats."
+  },
+  "improved-overrun": {
+   "name": "Improved Overrun",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Str 13, Power Attack.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you attempt to overrun an opponent, the target may not choose to avoid you. You also gain a +4 bonus on your Strength check to knock down your opponent.",
+   "normal": "Without this feat, the target of an overrun can choose to avoid you or to block you.",
+   "special": "A fighter may select Improved Overrun as one of his fighter bonus feats."
+  },
+  "improved-precise-shot": {
+   "name": "Improved Precise Shot",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 19, Point Blank Shot, Precise Shot, base attack bonus +11.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "Your ranged attacks ignore the AC bonus granted to targets by anything less than total cover, and the miss chance granted to targets by anything less than total concealment. Total cover and total concealment provide their normal benefits against your ranged attacks.",
+   "normal": "See the normal rules on the effects of cover and concealment. Without this feat, a character who shoots or throws a ranged weapon at a target involved in a grapple must roll randomly to see which grappling combatant the attack strikes.",
+   "special": "A fighter may select Improved Precise Shot as one of his fighter bonus feats."
+  },
+  "improved-shield-bash": {
+   "name": "Improved Shield Bash",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Shield Proficiency.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you perform a shield bash, you may still apply the shield’s shield bonus to your AC.",
+   "normal": "Without this feat, a character who performs a shield bash loses the shield’s shield bonus to AC until his or her next turn.",
+   "special": "A fighter may select Improved Shield Bash as one of his fighter bonus feats."
+  },
+  "improved-sunder": {
+   "name": "Improved Sunder",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Str 13, Power Attack.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you strike at an object held or carried by an opponent (such as a weapon or shield), you do not provoke an attack of opportunity.",
+   "normal": "Without this feat, you provoke an attack of opportunity when you strike at an object held or carried by another character.",
+   "special": "A fighter may select Improved Sunder as one of his fighter bonus feats."
+  },
+  "improved-trip": {
+   "name": "Improved Trip",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Int 13, Combat Expertise.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You do not provoke an attack of opportunity when you attempt to trip an opponent while you are unarmed. You also gain a +4 bonus on your Strength check to trip your opponent.",
+   "normal": "Without this feat, you provoke an attack of opportunity when you attempt to trip an opponent while you are unarmed.",
+   "special": "At 6th level, a monk may select Improved Trip as a bonus feat, even if she does not have the prerequisites."
+  },
+  "improved-turning": {
+   "name": "Improved Turning",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ability to turn or rebuke creatures.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You turn or rebuke creatures as if you were one level higher than you are in the class that grants you the ability.",
+   "normal": "",
+   "special": ""
+  },
+  "improved-two-weapon-fighting": {
+   "name": "Improved Two-Weapon Fighting",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 17, Two-Weapon Fighting, base attack bonus +6.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "In addition to the standard single extra attack you get with an off-hand weapon, you get a second attack with it, albeit at a -5 penalty.",
+   "normal": "Without this feat, you can only get a single extra attack with an off-hand weapon.",
+   "special": "A fighter may select Improved Two-Weapon Fighting as one of his fighter bonus feats."
+  },
+  "improved-unarmed-strike": {
+   "name": "Improved Unarmed Strike",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You are considered to be armed even when unarmed -that is, you do not provoke attacks or opportunity from armed opponents when you attack them while unarmed. However, you still get an attack of opportunity against any opponent who makes an unarmed attack on you.",
+   "normal": "Without this feat, you are considered unarmed when attacking with an unarmed strike, and you can deal only nonlethal damage with such an attack.",
+   "special": "A monk automatically gains Improved Unarmed Strike as a bonus feat at 1st level. She need not select it."
+  },
+  "investigator": {
+   "name": "Investigator",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Gather Information checks and Search checks.",
+   "normal": "",
+   "special": ""
+  },
+  "iron-will": {
+   "name": "Iron Will",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Will saving throws.",
+   "normal": "",
+   "special": ""
+  },
+  "leadership": {
+   "name": "Leadership",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Character level 6th.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her. See the table below for what sort of cohort and how many followers the character can recruit.",
+   "normal": "",
+   "special": ""
+  },
+  "lightning-reflexes": {
+   "name": "Lightning Reflexes",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Reflex saving throws.",
+   "normal": "",
+   "special": ""
+  },
+  "magical-aptitude": {
+   "name": "Magical Aptitude",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Spellcraft checks and Use Magic Device checks.",
+   "normal": "",
+   "special": ""
+  },
+  "manyshot": {
+   "name": "Manyshot",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 17, Point Blank Shot, Rapid Shot, base attack bonus +6",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "As a standard action, you may fire two arrows at a single opponent within 30 feet. Both arrows use the same attack roll (with a -4 penalty) to determine success and deal damage normally (but see Special).",
+   "normal": "",
+   "special": "Regardless of the number of arrows you fire, you apply precision-based damage only once. If you score a critical hit, only the first arrow fired deals critical damage; all others deal regular damage."
+  },
+  "martial-weapon-proficiency": {
+   "name": "Martial Weapon Proficiency",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You make attack rolls with the selected weapon normally.",
+   "normal": "When using a weapon with which you are not proficient, you take a -4 penalty on attack rolls.",
+   "special": "Barbarians, fighters, paladins, and rangers are proficient with all martial weapons. They need not select this feat."
+  },
+  "maximize-spell": {
+   "name": "Maximize Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "All variable, numeric effects of a spell modified by this feat are maximized. Saving throws and opposed rolls are not affected, nor are spells without random variables. A maximized spell uses up a spell slot three levels higher than the spell’s actual level.",
+   "normal": "",
+   "special": ""
+  },
+  "mobility": {
+   "name": "Mobility",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Dodge.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You get a +4 dodge bonus to Armor Class against attacks of opportunity caused when you move out of or within a threatened area. A condition that makes you lose your Dexterity bonus to Armor Class (if any) also makes you lose dodge bonuses.",
+   "normal": "",
+   "special": "A fighter may select Mobility as one of his fighter bonus feats."
+  },
+  "mounted-archery": {
+   "name": "Mounted Archery",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ride 1 rank, Mounted Combat.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "The penalty you take when using a ranged weapon while mounted is halved: -2 instead of -4 if your mount is taking a double move, and -4 instead of -8 if your mount is running.",
+   "normal": "",
+   "special": "A fighter may select Mounted Archery as one of his fighter bonus feats."
+  },
+  "mounted-combat": {
+   "name": "Mounted Combat",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ride 1 rank.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "Once per round when your mount is hit in combat, you may attempt a Ride check (as a reaction) to negate the hit. The hit is negated if your Ride check result is greater than the opponent’s attack roll. (Essentially, the Ride check result becomes the mount’s Armor Class if it’s higher than the mount’s regular AC.)",
+   "normal": "",
+   "special": "A fighter may select Mounted Combat as one of his fighter bonus feats."
+  },
+  "natural-spell": {
+   "name": "Natural Spell",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Wis 13, wild shape ability.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can complete the verbal and somatic components of spells while in a wild shape. You substitute various noises and gestures for the normal verbal and somatic components of a spell.",
+   "normal": "",
+   "special": ""
+  },
+  "negotiator": {
+   "name": "Negotiator",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Diplomacy checks and Sense Motive checks.",
+   "normal": "",
+   "special": ""
+  },
+  "nimble-fingers": {
+   "name": "Nimble Fingers",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Disable Device checks and Open Lock checks.",
+   "normal": "",
+   "special": ""
+  },
+  "persuasive": {
+   "name": "Persuasive",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Bluff checks and Intimidate checks.",
+   "normal": "",
+   "special": ""
+  },
+  "point-blank-shot": {
+   "name": "Point Blank Shot",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You get a +1 bonus on attack and damage rolls with ranged weapons at ranges of up to 30 feet.",
+   "normal": "",
+   "special": "A fighter may select Point Blank Shot as one of his fighter bonus feats."
+  },
+  "power-attack": {
+   "name": "Power Attack",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Str 13.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "On your action, before making attack rolls for a round, you may choose to subtract a number from all melee attack rolls and add the same number to all melee damage rolls. This number may not exceed your base attack bonus. The penalty on attacks and bonus on damage apply until your next turn.",
+   "normal": "",
+   "special": "If you attack with a two-handed weapon, or with a one-handed weapon wielded in two hands, instead add twice the number subtracted from your attack rolls. You can’t add the bonus from Power Attack to the damage dealt with a light weapon (except with unarmed strikes or natural weapon attacks), even though the penalty on attack rolls still applies. (Normally, you treat a double weapon as a one-handed weapon and a light weapon. If you choose to use a double weapon like a two-handed weapon, attacking with only one end of it in a round, you treat it as a two-handed weapon.)"
+  },
+  "precise-shot": {
+   "name": "Precise Shot",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Point Blank Shot.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You can shoot or throw ranged weapons at an opponent engaged in melee without taking the standard -4 penalty on your attack roll.",
+   "normal": "",
+   "special": "A fighter may select Precise Shot as one of his fighter bonus feats."
+  },
+  "quick-draw": {
+   "name": "Quick Draw",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Base attack bonus +1.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You can draw a weapon as a free action instead of as a move action. You can draw a hidden weapon (see the Sleight of Hand skill) as a move action.",
+   "normal": "Without this feat, you may draw a weapon as a move action, or (if your base attack bonus is +1 or higher) as a free action as part of movement. Without this feat, you can draw a hidden weapon as a standard action.",
+   "special": "A fighter may select Quick Draw as one of his fighter bonus feats."
+  },
+  "quicken-spell": {
+   "name": "Quicken Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "Casting a quickened spell is a free action. You can perform another action, even casting another spell, in the same round as you cast a quickened spell. You may cast only one quickened spell per round. A spell whose casting time is more than 1 full round action cannot be quickened. A quickened spell uses up a spell slot four levels higher than the spell’s actual level. Casting a quickened spell doesn’t provoke an attack of opportunity.",
+   "normal": "",
+   "special": "This feat can’t be applied to any spell cast spontaneously (including sorcerer spells, bard spells, and cleric or druid spells cast spontaneously), since applying a metamagic feat to a spontaneously cast spell automatically increases the casting time to a full-round action."
+  },
+  "rapid-reload": {
+   "name": "Rapid Reload",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Weapon Proficiency (crossbow type chosen).",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "The time required for you to reload your chosen type of crossbow is reduced to a free action (for a hand or light crossbow) or a move action (for a heavy crossbow). Reloading a crossbow still provokes an attack of opportunity.",
+   "normal": "A character without this feat needs a move action to reload a hand or light crossbow, or a full-round action to reload a heavy crossbow.",
+   "special": "You can gain Rapid Reload multiple times. Each time you take the feat, it applies to a new type of crossbow."
+  },
+  "rapid-shot": {
+   "name": "Rapid Shot",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Point Blank Shot.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round (the extra one and the normal ones) takes a -2 penalty. You must use the full attack action to use this feat.",
+   "normal": "",
+   "special": "A fighter may select Rapid Shot as one of his fighter bonus feats."
+  },
+  "ride-by-attack": {
+   "name": "Ride-by Attack",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ride 1 rank, Mounted Combat.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you are mounted and use the charge action, you may move and attack as if with a standard charge and then move again (continuing the straight line of the charge). Your total movement for the round can’t exceed double your mounted speed. You and your mount do not provoke an attack of opportunity from the opponent that you attack.",
+   "normal": "",
+   "special": "A fighter may select Ride-By Attack as one of his fighter bonus feats."
+  },
+  "run": {
+   "name": "Run",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "When running, you move five times your normal speed (if wearing medium, light, or no armor and carrying no more than a medium load) or four times your speed (if wearing heavy armor or carrying a heavy load). If you make a jump after a running start (see the Jump skill description), you gain a +4 bonus on your Jump check. While running, you retain your Dexterity bonus to AC.",
+   "normal": "You move four times your speed while running (if wearing medium, light, or no armor and carrying no more than a medium load) or three times your speed (if wearing heavy armor or carrying a heavy load), and you lose your Dexterity bonus to AC.",
+   "special": ""
+  },
+  "scribe-scroll": {
+   "name": "Scribe Scroll",
+   "types": [
+    "Item Creation"
+   ],
+   "prerequisites": "Caster level 1st.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can create a scroll of any spell that you know. Scribing a scroll takes one day for each 1,000 gp in its base price. The base price of a scroll is its spell level x its caster level x 25 gp. To scribe a scroll, you must spend 1/25 of this base price in XP and use up raw materials costing one-half of this base price.",
+   "normal": "",
+   "special": ""
+  },
+  "self-sufficient": {
+   "name": "Self-Sufficient",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Heal checks and Survival checks.",
+   "normal": "",
+   "special": ""
+  },
+  "shield-proficiency": {
+   "name": "Shield Proficiency",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can use a shield and take only the standard penalties.",
+   "normal": "When you are using a shield with which you are not proficient, you take the shield’s armor check penalty on attack rolls and on all skill checks that involve moving, including Ride checks.",
+   "special": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat. They need not select it."
+  },
+  "shot-on-the-run": {
+   "name": "Shot on the Run",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Dodge, Mobility, Point Blank Shot, base attack bonus +4.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When using the attack action with a ranged weapon, you can move both before and after the attack, provided that your total distance moved is not greater than your speed.",
+   "normal": "",
+   "special": "A fighter may select Shot on the Run as one of his fighter bonus feats."
+  },
+  "silent-spell": {
+   "name": "Silent Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "A silent spell can be cast with no verbal components. Spells without verbal components are not affected. A silent spell uses up a spell slot one level higher than the spell’s actual level.",
+   "normal": "",
+   "special": "Bard spells cannot be enhanced by this metamagic feat."
+  },
+  "simple-weapon-proficiency": {
+   "name": "Simple Weapon Proficiency",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You make attack rolls with simple weapons normally.",
+   "normal": "When using a weapon with which you are not proficient, you take a -4 penalty on attack rolls.",
+   "special": "All characters except for druids, monks, and wizards are automatically proficient with all simple weapons. They need not select this feat."
+  },
+  "skill-focus": {
+   "name": "Skill Focus",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You get a +3 bonus on all checks involving that skill.",
+   "normal": "",
+   "special": "You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new skill."
+  },
+  "snatch-arrows": {
+   "name": "Snatch Arrows",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 15, Deflect Arrows, Improved Unarmed Strike.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When using the Deflect Arrows feat you may catch the weapon instead of just deflecting it. Thrown weapons can immediately be thrown back at the original attacker (even though it isn’t your turn) or kept for later use.",
+   "normal": "",
+   "special": "A fighter may select Snatch Arrows as one of his fighter bonus feats."
+  },
+  "spell-focus": {
+   "name": "Spell Focus",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "Add +1 to the Difficulty Class for all saving throws against spells from the school of magic you select.",
+   "normal": "",
+   "special": "You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new school of magic."
+  },
+  "spell-mastery": {
+   "name": "Spell Mastery",
+   "types": [
+    "Special"
+   ],
+   "prerequisites": "Wizard level 1st.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "Each time you take this feat, choose a number of spells equal to your Intelligence modifier that you already know. From that point on, you can prepare these spells without referring to a spellbook.",
+   "normal": "Without this feat, you must use a spellbook to prepare all your spells, except read magic.",
+   "special": ""
+  },
+  "spell-penetration": {
+   "name": "Spell Penetration",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature’s spell resistance.",
+   "normal": "",
+   "special": ""
+  },
+  "spirited-charge": {
+   "name": "Spirited Charge",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ride 1 rank, Mounted Combat, Ride-By Attack.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When mounted and using the charge action, you deal double damage with a melee weapon (or triple damage with a lance).",
+   "normal": "",
+   "special": "A fighter may select Spirited Charge as one of his fighter bonus feats."
+  },
+  "spring-attack": {
+   "name": "Spring Attack",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Dodge, Mobility, base attack bonus +4.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When using the attack action with a melee weapon, you can move both before and after the attack, provided that your total distance moved is not greater than your speed. Moving in this way does not provoke an attack of opportunity from the defender you attack, though it might provoke attacks of opportunity from other creatures, if appropriate. You can’t use this feat if you are wearing heavy armor.",
+   "normal": "",
+   "special": "A fighter may select Spring Attack as one of his fighter bonus feats."
+  },
+  "stealthy": {
+   "name": "Stealthy",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You get a +2 bonus on all Hide checks and Move Silently checks.",
+   "normal": "",
+   "special": ""
+  },
+  "still-spell": {
+   "name": "Still Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "A stilled spell can be cast with no somatic components.",
+   "normal": "",
+   "special": ""
+  },
+  "stunning-fist": {
+   "name": "Stunning Fist",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Wis 13, Improved Unarmed Strike, base attack bonus +8.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You must declare that you are using this feat before you make your attack roll (thus, a failed attack roll ruins the attempt). Stunning Fist forces a foe damaged by your unarmed attack to make a Fortitude saving throw (DC 10 + 1/2 your character level + your Wis modifier), in addition to dealing damage normally. A defender who fails this saving throw is stunned for 1 round (until just before your next action). A stunned character can’t act, loses any Dexterity bonus to AC, and takes a -2 penalty to AC. You may attempt a stunning attack once per day for every four levels you have attained (but see Special), and no more than once per round. Constructs, oozes, plants, undead, incorporeal creatures, and creatures immune to critical hits cannot be stunned.",
+   "normal": "",
+   "special": "A monk may select Stunning Fist as a bonus feat at 1st level, even if she does not meet the prerequisites. A monk who selects this feat may attempt a stunning attack a number of times per day equal to her monk level, plus one more time per day for every four levels she has in classes other than monk."
+  },
+  "toughness": {
+   "name": "Toughness",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You gain +3 hit points.",
+   "normal": "",
+   "special": "A character may gain this feat multiple times. Its effects stack."
+  },
+  "tower-shield-proficiency": {
+   "name": "Tower Shield Proficiency",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Shield Proficiency.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can use a tower shield and suffer only the standard penalties.",
+   "normal": "A character who is using a shield with which he or she is not proficient takes the shield’s armor check penalty on attack rolls and on all skill checks that involve moving, including Ride.",
+   "special": "Fighters automatically have Tower Shield Proficiency as a bonus feat. They need not select it."
+  },
+  "track": {
+   "name": "Track",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "To find tracks or to follow them for 1 mile requires a successful Survival check. You must make another Survival check every time the tracks become difficult to follow.",
+   "normal": "Without this feat, you can use the Survival skill to find tracks, but you can follow them only if the DC for the task is 10 or lower. Alternatively, you can use the Search skill to find a footprint or similar sign of a creature’s passage using the DCs given above, but you can’t use Search to follow tracks, even if someone else has already found them.",
+   "special": "A ranger automatically has Track as a bonus feat. He need not select it."
+  },
+  "trample": {
+   "name": "Trample",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Ride 1 rank, Mounted Combat.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you attempt to overrun an opponent while mounted, your target may not choose to avoid you. Your mount may make one hoof attack against any target you knock down, gaining the standard +4 bonus on attack rolls against prone targets.",
+   "normal": "",
+   "special": "A fighter may select Trample as one of his fighter bonus feats."
+  },
+  "two-weapon-defense": {
+   "name": "Two-Weapon Defense",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 15, Two-Weapon Fighting.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When wielding a double weapon or two weapons (not including natural weapons or unarmed strikes), you gain a +1 shield bonus to your AC.",
+   "normal": "",
+   "special": "A fighter may select Two-Weapon Defense as one of his fighter bonus feats."
+  },
+  "two-weapon-fighting": {
+   "name": "Two-Weapon Fighting",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 15.",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "Your penalties on attack rolls for fighting with two weapons are reduced. The penalty for your primary hand lessens by 2 and the one for your off hand lessens by 6.",
+   "normal": "If you wield a second weapon in your off hand, you can get one extra attack per round with that weapon. When fighting in this way you suffer a -6 penalty with your regular attack or attacks with your primary hand and a -10 penalty to the attack with your off hand. If your off-hand weapon is light the penalties are reduced by 2 each. (An unarmed strike is always considered light.)",
+   "special": "A 2nd-level ranger who has chosen the two-weapon combat style is treated as having Two-Weapon Fighting, even if he does not have the prerequisite for it, but only when he is wearing light or no armor."
+  },
+  "weapon-finesse": {
+   "name": "Weapon Finesse",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Base attack bonus +1.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "With a light weapon, rapier, whip, or spiked chain made for a creature of your size category, you may use your Dexterity modifier instead of your Strength modifier on attack rolls. If you carry a shield, its armor check penalty applies to your attack rolls.",
+   "normal": "",
+   "special": "A fighter may select Weapon Finesse as one of his fighter bonus feats."
+  },
+  "weapon-focus": {
+   "name": "Weapon Focus",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Proficiency with selected weapon, base attack bonus +1.",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You gain a +1 bonus on all attack rolls you make using the selected weapon.",
+   "normal": "",
+   "special": "You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  },
+  "weapon-specialization": {
+   "name": "Weapon Specialization",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th.",
+   "repeatable": true,
+   "fighterBonus": false,
+   "benefit": "You gain a +2 bonus on all damage rolls you make using the selected weapon.",
+   "normal": "",
+   "special": "You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon."
+  },
+  "whirlwind-attack": {
+   "name": "Whirlwind Attack",
+   "types": [
+    "General"
+   ],
+   "prerequisites": "Dex 13, Int 13, Combat Expertise, Dodge, Mobility, Spring Attack, base attack bonus +4.",
+   "repeatable": false,
+   "fighterBonus": true,
+   "benefit": "When you use the full attack action, you can give up your regular attacks and instead make one melee attack at your full base attack bonus against each opponent within reach.",
+   "normal": "",
+   "special": "A fighter may select Whirlwind Attack as one of his fighter bonus feats."
+  },
+  "widen-spell": {
+   "name": "Widen Spell",
+   "types": [
+    "Metamagic"
+   ],
+   "prerequisites": "",
+   "repeatable": false,
+   "fighterBonus": false,
+   "benefit": "You can alter a burst, emanation, line, or spread shaped spell to increase its area. Any numeric measurements of the spell’s area increase by 100%.A widened spell uses up a spell slot three levels higher than the spell’s actual level.",
+   "normal": "",
+   "special": ""
+  }
+ }
+}

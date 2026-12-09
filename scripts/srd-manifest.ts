@@ -14,7 +14,8 @@ import { SpellFidelity, type SrdSpell } from '../src/cli/srd-spell-fidelity';
 import { AtomicFile } from '../src/cli/atomic-file';
 
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
-interface Entry { id: string; name: string; levels: string; school: string; family: string; needs: string[];
+export interface SrdManifestEntry {
+  id: string; name: string; levels: string; school: string; family: string; needs: string[];
   missing: string[]; mapped?: string; grade: Grade }
 
 export class SrdManifest {
@@ -75,7 +76,7 @@ export class SrdManifest {
     if (/^see text/i.test(s.save) || /see text/i.test(t)) { out.add('review.text'); }
     return [...out].sort();
   }
-  static entries(): Entry[] {
+  static entries(): SrdManifestEntry[] {
     const mapped = new Map(Object.entries(SpellFidelity.map).map(([ours, key]) => [key, ours]));
     const rows = new Map(SpellFidelity.rows().map(r => [r.srd, r]));
     return Object.entries(this.spells).map(([id, s]) => {
@@ -87,11 +88,13 @@ export class SrdManifest {
         levels: Object.entries(s.levels).map(([list, n]) => `${list} ${n}`).join(', '), ...ours ? { mapped: ours } : {} };
     }).sort((a, b) => a.id.localeCompare(b.id));
   }
-  private static counter(es: Entry[]): (f: (e: Entry) => boolean) => number {
+  private static counter(es: SrdManifestEntry[]): (f: (e: SrdManifestEntry) => boolean) => number {
     return SrdManifest.tally.bind(undefined, es);
   }
-  private static tally(this: void, es: Entry[], f: (e: Entry) => boolean): number { return es.filter(f).length; }
-  static report(es: Entry[]): string {
+  private static tally(this: void, es: SrdManifestEntry[], f: (e: SrdManifestEntry) => boolean): number {
+    return es.filter(f).length;
+  }
+  static report(es: SrdManifestEntry[]): string {
     const count = this.counter(es), grades = ['E0', 'E1', 'E2', 'E3'] as const;
     const families = [...new Set(es.map(e => e.family))].sort();
     const caps = [...new Set(es.flatMap(e => e.missing))].sort();

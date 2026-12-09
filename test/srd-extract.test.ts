@@ -37,3 +37,15 @@ describe('SRD creature extraction', () => {
     ]);
   });
 });
+
+describe('SRD feat extraction', () => {
+  it('keeps the type, prerequisites, benefit and repeatability of a feat section', () => {
+    const html = '<h3 id="weapon-focus">Weapon Focus <small>[General]</small></h3>'
+      + '<p><strong>Prerequisite:</strong> Proficiency with selected weapon.</p>'
+      + '<p><strong>Benefit:</strong> You gain a +1 bonus with it.</p>'
+      + '<p><strong>Special:</strong> You can gain this feat multiple times.</p>';
+    expect(SrdPages.feats(html)).toEqual([['weapon-focus', { name: 'Weapon Focus', types: ['General'],
+      prerequisites: 'Proficiency with selected weapon.', repeatable: true, fighterBonus: false,
+      benefit: 'You gain a +1 bonus with it.', normal: '', special: 'You can gain this feat multiple times.' }]]);
+  });
+});

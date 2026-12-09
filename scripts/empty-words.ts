@@ -21,7 +21,7 @@ export class EmptyWords {
   static readonly simile = SpeechProse.simile;
   static files(): string[] {
     return [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'), ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')]
-      .filter(f => ClauseCensus.firstHour.test(f)).sort();
+      .filter(f => ClauseCensus.authored(f) && ClauseCensus.firstHour.test(f)).sort();
   }
   // Every narrated sentence of a table: its strings, less what is declared literary, less what is spoken.
   static said(file: string): Said[] {

@@ -12,6 +12,8 @@ out
 /doc/lookbook/specimens.html
 /doc/lookbook/frame-census.json
 /data/generation/tables/stones.generated.json
+/data/generation/tables/feats.generated.json
+/data/generation/tables/spells.generated.json
 /data/generation/scenes/orsino-world.json
 /data/sources/orsino/inventory.json
 /doc/architecture/orsino-inventory.md
@@ -30,6 +32,10 @@ out
 /doc/architecture/mission-21/rules/srd-fidelity.md
 /doc/architecture/mission-21/rules/srd-manifest.md
 /doc/architecture/mission-21/rules/srd-manifest.json
+/doc/architecture/mission-21/rules/srd-creature-manifest.md
+/doc/architecture/mission-21/rules/srd-creature-manifest.json
+/doc/architecture/mission-21/rules/srd-feat-manifest.md
+/doc/architecture/mission-21/rules/srd-feat-manifest.json
 /doc/architecture/mission-21/spec-audit.md
 /doc/architecture/mission-22/beta/exit.md
 /scripts/quality/baseline.json

@@ -14,6 +14,8 @@ import { ScreenEconomy } from '../src/presentation/screen-economy';
 
 interface Counted { file: string; sentences: number; heavy: string[] }
 export class ClauseCensus {
+  // Generated JSON projects an authored source for installation; counting it again would charge the same prose twice.
+  static authored(file: string): boolean { return !file.endsWith('.generated.json'); }
   static strings(file: string): string[] {
     const text = readFileSync(file, 'utf8');
     if (file.endsWith('.kyr') || file.endsWith('.kyrt')) { return [...text.matchAll(/"([^"\n]{40,})"/g)].map(m => m[1]!); }
@@ -36,7 +38,7 @@ export class ClauseCensus {
   static count(firstHour = false): Counted[] {
     const files = [...new Glob('data/**/*.{kyr,kyrt,scene}').scanSync('.'),
       ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')]
-      .filter(f => !firstHour || this.firstHour.test(f));
+      .filter(f => this.authored(f) && (!firstHour || this.firstHour.test(f)));
     return files.map(file => {
       const load = ClauseLoad.said(this.strings(file));
       return { file, sentences: load.sentences, heavy: load.heavy };
@@ -47,7 +49,8 @@ export class ClauseCensus {
   // ScreenCensus.bounds), by file.
   static pages(bound: number): { file: string; page: string; clauses: number }[] {
     const files = [...new Glob('data/**/*.{kyr,kyrt,scene}').scanSync('.'),
-      ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')].filter(f => this.firstHour.test(f));
+      ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')]
+      .filter(f => this.authored(f) && this.firstHour.test(f));
     return files.flatMap(file => this.strings(file)
       .map(page => ({ file, page, clauses: ScreenEconomy.clausesOf([page]) }))).filter(p => p.clauses > bound);
   }

@@ -8,6 +8,10 @@ import kept from '../../ratchets.json';
 // meets (origins, the town and its undertown, the region's generated places, the voice tables) may grow lighter and
 // never heavier; lower `held` as it is edited.
 describe('the clause load', () => {
+  it('counts an authored source once, not its generated installation projection', () => {
+    expect(ClauseCensus.authored('data/generation/tables/creatures.generated.json')).toBe(false);
+    expect(ClauseCensus.authored('data/generation/tables/creatures.json')).toBe(true);
+  });
   it('finds the sentence that chains clause on clause, and passes the one that says one thing', () => {
     expect(ClauseLoad.heavy('The causeway runs on its piles across the last of the fen, and at the end of it is '
       + 'Misthythe: low roofs against the sky, masts at the landing, eel-traps stacked against the walls.')).toBe(true);
