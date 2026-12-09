@@ -349,21 +349,23 @@ export class ModuleParser {
   // group)`): two of one kind are told apart by their names, in the handbook and in what is refused (WPC-07: written
   // the other way round, the circus's metCircus never held, and nothing said so).
   static Relation(this: Node, _relation: Node, name: Node, _open: Node, types: Node,
-    _close: Node, exclusive: Node, _dot: Node): Field {
+    _close: Node, exclusive: Node, kept: Node, _dot: Node): Field {
     const children = types.asIteration().children;
     const parameters = children.map(p => p.children[0]!.ctorName === 'Parameter'
       ? ModuleParser.ast(p.children[0]!) as { name: string; type: string } : { name: '', type: p.sourceString });
     const roles = parameters.some(p => p.name) ? { roles: parameters.map(p => p.name) } : {};
     return { field: 'relation', value: { name: name.sourceString, types: parameters.map(p => p.type), ...roles,
-     exclusive: exclusive.children.length > 0 },
+     exclusive: exclusive.children.length > 0, ...kept.children.length ? { private: true } : {} },
      typeSpans: children.map(p => {
        const node = p.children[0]!.ctorName === 'Parameter' ? p.children[0]!.children[2]! : p.children[0]!;
        return { at: node.source.startIdx - this.source.startIdx, end: node.source.endIdx - this.source.startIdx };
      }) } as Field;
   }
-  static Measure(_measure: Node, name: Node, _open: Node, types: Node, _close: Node, most: Node, _dot: Node): Field {
+  static Measure(_measure: Node, name: Node, _open: Node, types: Node, _close: Node, most: Node, kept: Node,
+    _dot: Node): Field {
     return { field: 'measure', value: { name: name.sourceString,
       types: types.asIteration().children.map(ModuleParser.text), exclusive: false,
+      ...kept.children.length ? { private: true } : {},
       ...most.children.length ? { most: Number(most.children[0]!.children[2]!.sourceString) } : {} } };
   }
   static Query(_query: Node, name: Node, _open: Node, parameters: Node, _close: Node,

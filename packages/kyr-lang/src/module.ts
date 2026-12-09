@@ -41,7 +41,11 @@ export interface Entity {
 }
 // A measure may say the most it can be (Measure fondness(group) at most 10): a change past it stops there. A
 // relation may name the part each argument plays (roles), the same length as its types.
-export interface Signature { name: string; types: string[]; exclusive: boolean; most?: number; roles?: string[] }
+// private: its schema keeps it as bookkeeping (Relation tried(group) private.): a change of it is never told, and the
+// continuity census counts it silent by that declaration (ConsequencePolicy; OR-8131).
+export interface Signature {
+  name: string; types: string[]; exclusive: boolean; most?: number; roles?: string[]; private?: true;
+}
 export interface Query { name: string; parameters: { name: string; type: string }[]; body: Predicate }
 export interface VerbDeclaration {
   name: string; parameters: { name: string; type: string }[]; phrase: string; lowering: Change;

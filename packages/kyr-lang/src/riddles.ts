@@ -123,7 +123,7 @@ export class Riddles {
     const declared = new Set<string>();
     return [...states, ...acts.flatMap(({ transition, offer }) => [
       ...Transitions.latches(transition, offer).filter(name => !declared.has(name) && declared.add(name))
-        .map(name => ({ field: 'relation', value: { name, types: [], exclusive: false } })),
+        .map(name => ({ field: 'relation', value: { name, types: [], exclusive: false, private: true } })),
       { field: 'action', value: Transitions.operator(transition, offer) }])];
   }
   // Its acts as transitions, each with its offer: the question put, its answers, the recall and the again.
