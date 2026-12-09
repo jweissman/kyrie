@@ -325,11 +325,13 @@
 // forewarned, and meets them ready (core.kyr). Blessed, it carries the shrine's ward against what digs at the dead:
 // they will not come at it while the ash is on its brow, and break once half of them are down if it comes at them.
 // {b} the band, {bandname} and {bandup}; {beyond} the workings they come in from.
+// The town's news of who came in below is told only up in the town, never to a company in one of the deep's levels
+// (which are within the town: "since you came up" had been told in the passage-grave's guard-chamber, OR-7002).
 --- returnwarn
   Rule {t}_rumour_{b} when {t}_stood(party) and at({b}, {beyond}) and not {t}_kit(party) once says "'And {bandname} have been seen on the hills, digging at graves,' says {{keeper}}." { }
-  Rule {t}_warn_priest_{b} when {t}_stake(party) and within(party, {t}) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {priest}) says "'{bandup} have gone down into {firstname} since you came up,' says {{priest}}. '{witness} saw them go.'" { Assert forewarned(party, {b}). }
-  Rule {t}_warn_keeper_{b} when {t}_stake(party) and within(party, {t}) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {keeper}) says "'{bandup} have gone down into {firstname} since you came up,' says {{keeper}}. '{witness} saw them go.'" { Assert forewarned(party, {b}). }
-  Rule {t}_warn_{b} when {t}_stake(party) and within(party, {t}) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and not together(party, {priest}) and not together(party, {keeper}) says "Word goes round the town: {bandname} have gone down into {firstname} since you came up. {witness} saw them go." { Assert forewarned(party, {b}). }
+  Rule {t}_warn_priest_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {priest}) says "'{bandup} have gone down into {firstname} since you came up,' says {{priest}}. '{witness} saw them go.'" { Assert forewarned(party, {b}). }
+  Rule {t}_warn_keeper_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {keeper}) says "'{bandup} have gone down into {firstname} since you came up,' says {{keeper}}. '{witness} saw them go.'" { Assert forewarned(party, {b}). }
+  Rule {t}_warn_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and not together(party, {priest}) and not together(party, {keeper}) says "Word goes round the town: {bandname} have gone down into {firstname} since you came up. {witness} saw them go." { Assert forewarned(party, {b}). }
   Rule {t}_warded_{b} when {t}_blessed(party) and not tolerates({b}, party) { Assert tolerates({b}, party). Assert breaks({b}). }
   Rule {t}_unwarded_{b} when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and tolerates({b}, party) { Retract tolerates({b}, party). }
   // Said as a clue where they are met, never held behind the arrival's three sentences (Narrator.revealed).

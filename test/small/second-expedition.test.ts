@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { TallyTown as T } from '../support/tally-town';
 import { Environment } from '../../src/campaign/environment';
+import { ModuleWriter } from 'kyr-lang';
 
 // The second expedition set by the first return (data/generation/town/notice.kyrt's return groups,
 // src/world/town-return.ts; the owner's focus strike, 29 November, late night), in the tally-board's fragment
@@ -80,6 +81,19 @@ describe('the second expedition', () => {
         .toEqual([kit === 'bless', kit === 'bless']);
       if (kit === 'bless') { expect(T.told(t)).toMatch(/The gnolls catch the ash on your brow and draw back/); }
     }
+  });
+  // Never to a company still below (OR-7002: "since you came up" had been told in the passage-grave's guard-chamber,
+  // the deep's levels being within the town): the news waits until it is up.
+  it('keeps the town\'s news of who came in below from a company still in the deep', async () => {
+    const t = await T.second({ hailed: true, comers: true });
+    const gnolls = 't__oak_ud_one_newcomers', forget = () => t.campaign.commitWorld(t.campaign.world.apply([
+      { kind: 'retract', call: ModuleWriter.call('forewarned', 'party', gnolls) }]));
+    await t.play('^Ask Finnan what the Company will stand you');
+    await down(t);
+    forget();
+    await t.play('^Wait a while');
+    expect(T.holds(t, 'forewarned', 'party', gnolls)).toBe(false);
+    expect(T.told(t)).not.toMatch(/since you came up/);
   });
   it('brings the overdue delver up: paid, the deed recorded, and owing the company his life', async () => {
     const t = await T.second({ hailed: true });
