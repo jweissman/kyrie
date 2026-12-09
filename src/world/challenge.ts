@@ -1,5 +1,6 @@
 import table from '../../data/catalog/challenge.json';
 import { Canon } from '../canon/canon';
+import { Advancement } from '../rules/advancement';
 
 // How dangerous one creature of a kind is, as levels of a lone warrior (data/catalog/challenge.json, measured by
 // `bin/kyrie bestiary challenge`: the kind fought by the game's own fights against a standard warrior): a rat is a
@@ -14,7 +15,7 @@ export class Challenge {
     const id = Canon.resolve('species', kind);
     const [first, fifth] = this.kinds[id] ?? this.kinds[Canon.isBody(id) ? Canon.creature(id).variantOf ?? '' : '']
       ?? [1, 5];
-    return Math.max(first / 4, first + (fifth - first) * (level - 1) / 4);
+    return Advancement.challengeAt([first, fifth], level);
   }
   static measured(kind: string): boolean { return Object.hasOwn(this.kinds, Canon.resolve('species', kind)); }
   // The highest level, up to a ceiling, at which one of the kind is still within a budget; none if not even its first.

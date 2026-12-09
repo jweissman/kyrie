@@ -152,10 +152,11 @@ describe('the reference journey under Porthalen', () => {
   // Read over a hundred fights from where the company stands at its door, by the game's own tactics (as the gate-well's
   // conger is), not the one the walk would fight: on the dice keyed by who draws them (OR-6302) the walk's own fight
   // was won, where on the old stream it had killed.
-  it('fought at the first level, the vault\'s keeper can kill', async () => {
+  it('fought at the second level, taken at the undercroft\'s rest, the vault\'s keeper can still kill', async () => {
     const walk = await Walk.begun();
     await walk.play([...established, ...churchyard]);
-    expect(walk.level()).toBe(1);
+    // The second level, taken at the undercroft's rest: four fights are worth it by the SRD's awards (OR-8123).
+    expect(walk.level()).toBe(2);
     const c = walk.session.campaign, read = c.readout;
     const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
     const keeper = Beside.members(c.world, read.inhabitants, 'region__s1_u_keeper')

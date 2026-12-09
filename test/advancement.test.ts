@@ -24,22 +24,29 @@ describe('advancement', () => {
     expect(Advancement.worth(ItemCatalog.canon, content.createCreature(ItemCatalog.canon, 'h',
       { raceId: 'human', classId: 'warrior', level: 2 }))).toBe(60);
   });
-  // Half of Orsino's reward (worth, ten for each of them, and 25) to each who stood: shared among them, a companion had
-  // halved what one earned (the play-structure investigation's PT-03); by the square of their number, four rats had
-  // been more than a level (the cold review of 1 November).
-  it('gives each who stood half of Orsino\'s reward for a won fight, so a companion costs nothing', () => {
+  // The SRD's experience award (its DMG table, OR-8123): 300 a level of challenge for a company of the first three
+  // levels, twice as much each two levels more, the company's own challenge 300 a level of theirs; shared among those
+  // who stood. Half of Orsino's reward each had given about a tenth of it, and no second level came in a first hour.
+  it('reckons a won fight by the SRD\'s table, from each creature\'s challenge and the company\'s level', () => {
+    expect([[1, 1], [0.5, 2], [3, 3], [4, 1], [5, 3], [6, 2], [8, 1]].map(([c, l]) => Advancement.encounter(c!, l!)))
+      .toEqual([300, 150, 900, 1350, 1800, 2700, 5400]);
+    expect([[4, 4], [6, 4], [2, 4], [1, 12]].map(([c, l]) => Advancement.encounter(c!, l!)))
+      .toEqual([1200, 2400, 600, 0]);
+  });
+  it('shares a won fight\'s award among those who stood', () => {
     const content = new Content('share');
     const hounds = ['h1', 'h2'].map(id => content.createCreature(ItemCatalog.canon, id, { raceId: 'bone_hound', level: 2 }));
     const company = ['a', 'b', 'c', 'd'].map(id => content.createCreature(ItemCatalog.canon, id, { raceId: 'human', classId: 'warrior' }));
     company[2]!.state.hp = 0;
     const store = new CreatureStore(ItemCatalog.canon, [...hounds, ...company]),
       world = { module: { measures: [] } } as unknown as World;
-    const half = Math.floor((2 * Advancement.worth(ItemCatalog.canon, hounds[0]!) + 10 * 2 + 25) / 2);
+    const won = 2 * Advancement.encounter(Advancement.challenge(ItemCatalog.canon, hounds[0]!), 1);
+    expect(won).toBeGreaterThan(0);
     FieldUse.award(store, ['a', 'b', 'c'], world, { opponent: 'hounds', members: ['h1', 'h2'], events: [] });
     FieldUse.award(store, ['d'], world, { opponent: 'hounds', members: ['h1', 'h2'], events: [] });
     // Humans, each a Fast Learner: a tenth more of the same share (FieldUse.learned).
-    const learned = Math.round(half * 1.1);
-    expect(['a', 'b', 'c', 'd'].map(id => store.get(id).state.experience)).toEqual([learned, learned, 0, learned]);
+    const half = Math.round(Math.floor(won / 2) * 1.1);
+    expect(['a', 'b', 'c', 'd'].map(id => store.get(id).state.experience)).toEqual([half, half, 0, Math.round(won * 1.1)]);
   });
   it('a level rolls the hit die, adds Constitution, and moves a caster\'s slot table on, the same way every time', () => {
     const make = () => new Content('train').createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'],
