@@ -283,12 +283,13 @@ export class PlaySession {
     this.attending.greet((event.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
     return this.performing(then, controller);
   }
-  // A word said to them, offered now: a question (Topic) or something spoken (Speaker), never a trade or any other act
+  // A word said to them, offered now: a question (Topic), something spoken (Speaker) or asking them to join the company
+  // (recruit: the row titled "to join the company" had only opened the talk, OR-8017), never a trade or any other act
   // done within the talk (Levan's talk, led for buying the bell the shrine-keeper was owed, had sold it as it opened).
   private says(command: string): boolean {
     try {
       const id = PlayerView.resolve(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
-      return !!op && (!!op.topic || !!op.speaker);
+      return !!op && (!!op.topic || !!op.speaker || op.schema === 'recruit');
     } catch { return false; }
   }
   private async performing(command: string, controller: CombatController, id?: string): Promise<CampaignEvent> {

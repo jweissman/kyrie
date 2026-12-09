@@ -145,8 +145,11 @@ export class SheetOpenings {
   }
   light(): Promise<void> { return this.d.pick(c => /^light:.*torch/.test(c.id), 'a torch'); }
   aim(): Promise<void> { return this.d.pick(c => c.id.startsWith('follow:'), 'the aim to take up'); }
+  // The companion's row pressed: a row titled for asking them along asks it at its press (OR-8017); else in the talk.
   async join(talk: string): Promise<void> {
-    await this.d.pick(c => c.id.endsWith(talk), 'the companion'); await this.d.choose('Ask'); return this.d.away();
+    await this.d.pick(c => c.id.endsWith(talk), 'the companion');
+    if ((await this.d.inspect()).choices.some(c => c.label.startsWith('Ask'))) { await this.d.choose('Ask'); }
+    return this.d.away();
   }
   async fight(attack: RegExp): Promise<void> {
     await this.d.pick(c => attack.test(c.id), 'the fight');
