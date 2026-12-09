@@ -1561,6 +1561,7 @@
     "test/exposure-asked.test.ts": 1450,
     "test/features/character/a-bond-with-the-keeper.pin.test.ts": 15888,
     "test/features/character/a-card-to-begin.pin.test.ts": 1886,
+    "test/features/character/a-perk-at-rest.pin.test.ts": 1160,
     "test/features/character/a-portrait-drawn-by-who-you-are.pin.test.ts": 1747,
     "test/features/character/a-portrait-for-anyone-met.pin.test.ts": 285,
     "test/features/character/a-portrait-of-ones-own-people.pin.test.ts": 1320,

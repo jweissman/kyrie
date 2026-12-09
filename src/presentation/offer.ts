@@ -1,5 +1,6 @@
 import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
+import { PerkAsked } from './perk-asked';
 import { Promotion, type Candidate, type Kind } from './promotion';
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
@@ -117,8 +118,9 @@ export class Offers {
     // once the hand on the green was led before it, had been offered nowhere, nor the notice on the well-post (MT-15).
     // An occasion engaged in (a hand of cards) is the four itself, its moves and nothing else; its way out a
     // deliberate step further (OR-6160).
-    const moves = this.moves(live, screen);
-    const primary = (moves.length ? moves : [...led, ...fill]).slice(0, this.four);
+    // A perk to take after a level gained at rest leads the four, the scene's own after it (PerkAsked, OR-8123).
+    const moves = this.moves(live, screen), primary = (moves.length ? moves
+      : PerkAsked.lead(screen, live, [...led, ...fill], c => this.candidate(c))).slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
     const rest = [...this.once(live.filter(c => !kept.has(c.choice)), [...kept])
       .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c)),
