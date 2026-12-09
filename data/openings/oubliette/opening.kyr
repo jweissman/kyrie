@@ -11,16 +11,7 @@ Module oubliette "The mill at the ford" {
   // pit is its origin's (why.kyrt, {why} below). Three ways out, each kept by the world: Morrow beaten; the silver dug
   // up and given him; the wheel-slot slipped through, at the cost of Aled hanged at noon, the mill Morrow's and
   // Wenna's grudge.
-  Situation mill_held "The mill at the ford" at pit {
-    Incident dark "the dark of the oubliette: a light made" of party resolved when not benighted(party).
-    Incident wenna_will "Wenna Hale, who takes you for one of Morrow's men" of wenna resolved when travelsWith(wenna, party) or willing(wenna, party).
-    Incident rats "the rats of the wheel-race" of rats resolved when not able(rats) or routed(rats) or yielded(party, rats).
-    Incident bell "the alarm-bell rope that runs up to the yard" of bellrope resolved when state(bellrope, cut).
-    Incident miller "Aled Hale, roped to his own wheel-shaft" of miller resolved when freed(party).
-    Core captain "Captain Morrow in the mill yard" of captain resolved when beaten(party) or paid(party).
-    Turn "Morrow is gone from the mill" when beaten(party) or paid(party).
-    Done when slipped(party) or thrown(party) or ((beaten(party) or paid(party)) and at(party, yard)).
-  }
+  // What is at stake, and what settles each, is the script's (opening.scene, ## Stakes).
   Relation ropeFound(group). Relation freed(group). Relation beaten(group). Relation doubted(group).
   Initially Assert holds(captain, yard).
   // Noon, on the world's clock (a life begins at eight): the hour Morrow hangs Aled.

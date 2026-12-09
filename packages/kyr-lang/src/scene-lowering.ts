@@ -8,6 +8,7 @@ import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneOptions } from './scene-options';
 import { SceneGlossary } from './scene-glossary';
+import { SceneStakes } from './scene-stakes';
 import { SceneClaims } from './scene-claims';
 import { SceneCounters } from './scene-counters';
 import { SceneHeads } from './scene-heads';
@@ -65,6 +66,8 @@ export class SceneLowering {
         for (const d of SceneCast.lower(f, names)) { declared.set(`cast_${declared.size}`, d); }
         // The sets in words (## Places, ## Ways, ## Things).
         for (const d of SceneSets.lower(f, names)) { declared.set(`set_${declared.size}`, d); }
+        // What is at stake (## Stakes): its Situation.
+        for (const d of SceneStakes.lower(f, names)) { declared.set(`stakes_${declared.size}`, d); }
         f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });
         for (const page of pages) {
           counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
