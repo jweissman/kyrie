@@ -4,6 +4,8 @@ import { VisitedPlaces } from '../presentation/visited-places';
 import { KnownWays } from '../presentation/known-ways';
 import type { Aspect, Glance, Promoted } from '../presentation/glance-types';
 import { Knowing } from '../presentation/knowing';
+import { Telling } from '../presentation/telling';
+import { PlayerView } from '../presentation/player-view';
 
 // Whether each facet a glance draws is kept by what its act does (promise fidelity: the owner, 15 November). The act
 // is done in a fresh copy of the world, and an opener's facet by the act within it that it is for; what came of it is
@@ -44,8 +46,10 @@ export class RunnerFidelity {
         drawn.add(aspect);
         const session = await fork(), checked = this.checked(session, act, aspect);
         const before = aspect === 'exploration' && act.why === 'leads' ? this.unseen(session) : undefined;
+        const swayed = aspect === 'payoff' ? this.sway(session, act) : undefined;
         const changes = await this.done(session, act, aspect);
-        if (!changes.some(c => this.brings[aspect]!.test(c) || (aspect === 'exploration' && this.seen(c, act)))
+        if (!changes.some(c => this.brings[aspect]!.test(c) || (aspect === 'exploration' && this.seen(c, act))
+          || !!swayed?.some(w => c.startsWith(w)))
           && !(aspect === 'companionship' && this.met(session))
           && !(before !== undefined && this.unseen(session) < before)) {
           if (checked) { chance.push(`${act.label}: drawn ${aspect}, not on this roll`); continue; }
@@ -84,9 +88,33 @@ export class RunnerFidelity {
       || change.startsWith(`+ changedBy(${a},`));
   }
   // The act done, and, where it opens onto others, the one within it that the facet is for.
+  // Every change the press made, each event it brought read (OR-8304: the starstone seam kindled, then the badger in
+  // the drift fell on the company, and only the fight's event, the press's last, had been read: a wonder woken read as
+  // none).
+  // (Unless it was said at the press already: a word a talk is titled by is, OR-2324.)
   private static async done(session: PlaySession, act: Promoted, aspect: Aspect): Promise<string[]> {
-    const first = await session.leg(act.command!);
+    const log = session.campaign.history, from = log.length;
+    await session.leg(act.command!);
     const inside = act.inside?.find(i => i.aspects.includes(aspect) && i.command !== act.command);
-    return inside ? [...first.changes, ...(await session.leg(inside.command)).changes] : first.changes;
+    if (inside && !this.said(log.slice(from), inside.command)) { await session.leg(inside.command); }
+    return log.slice(from).flatMap(e => e.changes ?? []);
+  }
+  private static said(events: readonly { action: string }[], c: string): boolean {
+    return events.some(e => e.action === c || e.action.startsWith(`${c}(`));
+  }
+  // A telling's payoff (CL-31, Aspects: sways is what the company gains by what it learned): the hearer moved to act,
+  // the rule it wakes writing what it writes (OR-8303: the reeve, told how Mardle counts the droves, takes his book;
+  // the census had read only an item, coin or a member come to the company). Each of that rule's writes, as a change
+  // says it.
+  private static sway(session: PlaySession, act: Promoted): string[] | undefined {
+    const c = session.campaign, word = act.inside?.find(i => i.whys?.includes('sways'))?.command
+      ?? (act.whys?.includes('sways') ? act.command : undefined);
+    if (!word) { return undefined; }
+    let id: string;
+    try { id = PlayerView.resolve(c, word); } catch { return undefined; }
+    const op = c.offered().find(o => o.id === id), moved = op && Telling.moved(c.world, op, Knowing.of(c));
+    const rule = moved && (c.module.rules ?? []).find(r => r.id === moved.act);
+    return rule?.effects.map(e => `${e.kind === 'retract' ? '-' : '+'} ${e.call.name}(`
+      + `${e.call.args[0] && !e.call.args[0].startsWith('?') ? e.call.args[0] : ''}`);
   }
 }

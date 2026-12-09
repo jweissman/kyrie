@@ -149,6 +149,7 @@ import kept from '../../ratchets.json';
 // +1: a row titled for asking someone to join joins them at its press, on the inhabitants (defects-1225, OR-8017).
 // +1: the gold through a talk nothing in it advances, on the inhabitants (defects-1226, OR-7914).
 // +1: something given to who wants it, and handed back, on the belongings (defects-1226, FH-20).
+// +1: a mark's promise read whole (a press's every event, a telling's sway), on the inhabitants (OR-8303, OR-8304).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
