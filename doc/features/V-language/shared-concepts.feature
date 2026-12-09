@@ -98,3 +98,16 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gap 6; OR-8159): dominion.kyr's
       owes with dueBy, debt_called and debt_settled over people's inDebtTo; scene.mercy's owedYou, youOwe, paysYou and youPay,
       a count said in words to twenty
+
+  @OR-8187 @P2 @requirement
+  Scenario: One semantic model under every Kyr fragment
+    Wanted: Kyr is written in six forms that lower separately: World Kyr (.kyr), effect strings (KyrEffect.ohm: spells,
+      items, hazards), the catalog's typed effects (Orsino's translation), Mercy (perks, phrases), the scene dialect and
+      Deem's templates (.kyrt). Each lowered into one semantic model (an act: who may, what it needs, what it changes,
+      at what cost, with what it tells), so that a spell, an item's use, a perk, a scene's choice and a world action are
+      the same kind of thing, checked by one lint and read by one oracle (OR-8154). First slice: effect strings and
+      typed effects lowered into the act model World Kyr already has, so a field spell and a fight's spell share it;
+      the formal analysis's relation kinds (OR-8156) and rule kinds (OR-8155) on the same model | the owner,
+      10 December (asks/2026-12-10-casters.md; asks/2026-12-10-kyr-formal-analysis.md)
+    Status: open (10 Dec)
+    When: M22-beta, Instruments

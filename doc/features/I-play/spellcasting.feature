@@ -270,3 +270,14 @@ Feature: Spellcasting
     Wanted: Combat counts actions per turn as one number; the shared blocker of Spell Mastery's free action and quicken, and of the effects pipeline's honesty about what a turn holds. Acceptance: a fight's turn offers a free action beside its standard one, and a fragment spec proves one free action does not spend the turn | the owner, 10 December (asks/2026-12-10-casters.md)
     Status: open (10 Dec)
     When: M22-beta, Game
+
+  @OR-8186 @P1 @requirement
+  Scenario: A spell that does nothing is an error, never a row
+    Wanted: Seven spells load with no effect (dispel magic, zephyrwild: a target Kyr has no form for; major image, minor
+      image, weird: a phantasmal summoning; create poison, goodberry: an item conjured), labelled "(not playable)" in
+      creation rather than refused. The catalog's load refuses a spell with no effect unless it is marked unsupported,
+      and no caster can learn, be taught, be given or find (a scroll, a wand) an unsupported spell; the count of
+      unsupported spells a ratchet that only falls (20 Orsino spells carry a note today). Acceptance: a small spec over
+      the catalog, every learnable list and every item's use | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Instruments
