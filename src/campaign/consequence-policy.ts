@@ -73,8 +73,9 @@ export class ConsequencePolicy {
     const told = this.told(name, args, consequences, company);
     if (told) { return { class: told, witness: 'engine' }; }
     if (Object.hasOwn(this.kernel, name)) {
+      // A covered one witnessed by the line that says it, else by the act or the rule that wrote it, its words said.
       const line = this.kernel[name] === 'covered' ? args.map(a => authored.lines?.get(`${name}:${a}`)).find(x => x)
-        : undefined;
+        ?? authored.wrote.get(name) : undefined;
       return { class: this.kernel[name]!, witness: line ?? 'kernel' };
     }
     const act = authored.wrote.get(name), seen = authored.perceived.get(name), away = authored.elsewhere.get(name);
