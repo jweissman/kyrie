@@ -115,6 +115,7 @@ import kept from '../../ratchets.json';
 // 325 → 326: a site's way out toward the town, on the kernel alone (stop-1208, OR-8094).
 // 326 → 327: belief moved by the world (a refuting fact heard, evidence heard of), on the belief package alone
 // 327 → 328: claims and facts in a script's front matter, and testimony in its words, on the belief package alone
+// 328 → 329: a debt owed by a day, called in and paid, in Kyr and in a script's words, on dominion alone
 // (belief-1217, the corpus thread).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();

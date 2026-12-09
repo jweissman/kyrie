@@ -114,6 +114,7 @@ import kept from '../ratchets.json';
 // belief-1217 (the corpus thread, 10 December): three shared laws of belief asked once each (refuted_heard, borne_out,
 // believed_again: rules 4,045 -> 4,048), and core's stood_first asking whether the company has stood anywhere before
 // where it stands, so that no move wakes it once it has: rules 4,021.
+// The debt's two shared laws (called_in, paid_up: OR-8159), each asked once: 4,023, below main's 4,045.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

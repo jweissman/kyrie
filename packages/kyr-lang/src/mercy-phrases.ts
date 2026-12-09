@@ -70,7 +70,8 @@ export class MercyPhrases {
           const hole = /^\{(\w+)\}$/.exec(part)?.[1];
           if (!hole) { return part.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'); }
           holes.push(hole);
-          return phrase.holes.find(h => h.name === hole)?.type === 'integer' ? '(\\d+)' : '(.+?)';
+          // A count in figures, or in one word (`twelve`: SceneActs reads it).
+          return phrase.holes.find(h => h.name === hole)?.type === 'integer' ? '(\\d+|[a-z]+)' : '(.+?)';
         }).join('');
         const m = new RegExp(`^${pattern}$`, 'i').exec(said);
         if (m) { found.push({ phrase, words: Object.fromEntries(holes.map((h, i) => [h, m[i + 1]!])) }); }

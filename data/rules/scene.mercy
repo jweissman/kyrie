@@ -36,6 +36,21 @@ Phrase tells(who: group, person: person, told: belief) reads "you tell {person} 
 Phrase hears(who: group, told: belief) reads "you hear that {told}", "you hear {told}", "you hear of {told}" {
   Assert heardOf(who, told).
 }
+// A debt (dominion's owes; OR-8159): owed one way or the other, and paid; paid, what was owed is nothing.
+Phrase owedYou(who: group, person: person, n: integer) reads "{person} owes you {n} coin", "{person} owes you {n} gold" {
+  Assert inDebtTo(person, who). Increase owes(person, who) by n.
+}
+Phrase youOwe(who: group, person: person, n: integer) reads "you owe {person} {n} coin", "you owe {person} {n} gold" {
+  Assert inDebtTo(who, person). Increase owes(who, person) by n.
+}
+Phrase paysYou(who: group, person: person) reads "{person} pays what he owes", "{person} pays what she owes",
+  "{person} pays what they owe", "{person} pays you what is owed" {
+  Increase quantity(who, gold) by owes(person, who). Set owes(person, who) to 0. Retract inDebtTo(person, who).
+}
+Phrase youPay(who: group, person: person) reads "you pay {person} what you owe", "you pay what you owe {person}"
+  needs quantity(who, gold) >= owes(who, person) {
+  Decrease quantity(who, gold) by owes(who, person). Set owes(who, person) to 0. Retract inDebtTo(who, person).
+}
 Phrase learn(who: group, fact: fact) reads "learn {fact}", "you learn {fact}", "known: {fact}" {
   Assert knows(who, fact).
 }
