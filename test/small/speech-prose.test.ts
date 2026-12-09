@@ -18,7 +18,8 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // and to 8759 when Cleave's dialogue was raised into scene scripts, and 8756 as raise-1214's were.
 // Lowered again (defects-1223, OR-7226) once a mark after a dash closed a speech broken off: the narration after
 // such a line had been read as speech, its marks paired wrong (clusters 1434, overused 8745, run-ons 3364, lists 1335,
-// clutter 926).
+// clutter 926). Lowered 24 December (srd-align-1224): a Deem template's expression ("=dig(#_feat, 'name')") is
+// no words, and its quoted keys had been read as speech (overused 8734, run-ons 3360; the first hour's overused 503).
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
   corpus: Ratchets.group('speech.corpus') as SpeechCount,
   firstHour: Ratchets.group('speech.firstHour') as SpeechCount,
