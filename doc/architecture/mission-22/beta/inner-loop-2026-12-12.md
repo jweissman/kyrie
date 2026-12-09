@@ -53,6 +53,10 @@ The other shards end at 7 to 15 minutes; shard 5 at 18 to 23.
 Expected: a branch's full run about 13 to 15 minutes of wall time where it was 19 to 23; no cancelled push runs; no
 landing stopped by the ledger. The next full runs measure it; this document records the reading when they are in.
 
+**Read (12 December, run 48324884035 on loop-1212):** the full run 16 minutes of wall time (14:31:30 to 14:47:30)
+where it had been 19 to 23; its sixteen suites ended between 14:38 and 14:47, a spread of 9 minutes where one shard had
+run 8 to 15 minutes past the rest; the branch's own push started no run.
+
 ## Proposed (not yet done)
 
 - **Split the declarations test** ("a drawn country's declarations made as values", 139 s) by country, as the gold's
