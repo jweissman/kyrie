@@ -39,7 +39,7 @@ interface Read {
 export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
-    from?: string; came?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
+    from?: string; came?: string; left?: string; acted?: boolean; grown: number; failed?: boolean; eased?: boolean;
     went: Map<string, string | undefined> }) {}
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
   // Itineraries.enclosed), the way the company came, open to it, for the page to keep in sight beside Go… (PR-08: five
@@ -76,7 +76,8 @@ export class CompanyRecall {
     const went = last && from && !moved ? this.went(r, last, from) : new Map<string, string | undefined>();
     return new CompanyRecall(r, { talked, done, went, ...from ? { from } : {}, ...came ? { came } : {},
       ...left ? { left } : {}, acted: !!last && !moved && CompanyRecall.news(last), grown: r.grown
-        + (last && this.grew(last) ? 1 : 0), ...last?.result === 'failure' ? { failed: true } : {} });
+        + (last && this.grew(last) ? 1 : 0), ...last?.result === 'failure' ? { failed: true } : {},
+      ...last && this.eased(campaign, last) ? { eased: true } : {} });
   }
   // One command: what it was done to, where, and what it showed; and where it left the company.
   private static take(campaign: Campaign, r: Read, event: CampaignEvent) {
@@ -86,7 +87,8 @@ export class CompanyRecall {
     if (here && event.result === 'failure') {
       r.failed.set(here, (r.failed.get(here) ?? new Map()).set(event.action, r.grown));
       const tried = CompanyRecall.tried(here, event.action, r.grown);
-      r.tries.set(tried, (r.tries.get(tried) ?? 0) + 1);
+      if (this.eased(campaign, event)) { r.tries.delete(tried); }
+      else { r.tries.set(tried, (r.tries.get(tried) ?? 0) + 1); }
     } else if (here) { r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action)); }
     if (CompanyRecall.grew(event)) { r.grown++; }
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
@@ -149,6 +151,18 @@ export class CompanyRecall {
   // Whether a command made the company more than it was: someone come along, a level gained.
   private static grew(event: CampaignEvent): boolean {
     return event.changes.some(c => /^\+ (memberOf|travelsWith)\(|\blevel\(/.test(c));
+  }
+  // Whether a try failed and its failure eased its own check: what it must beat fell (the oubliette's grate, "looser
+  // than it was", two easier at each pull that fails). The next try is a fresh one, at a check the world has changed:
+  // never a try done twice with nothing changed (OR-8094: owner10's commoner, the grate pulled twice at a likely chance
+  // and failed, had been told nothing in the pit bore on the aim, the wrench out of the four).
+  private static eased(campaign: Campaign, event: CampaignEvent): boolean {
+    if (event.result !== 'failure') { return false; }
+    const act = campaign.module.actions.find(a => a.id === event.action.split('(')[0]);
+    const dc = act?.resolve?.name === 'check' ? act.resolve.args[2] : undefined;
+    const [before, after] = dc ? ['-', '+'].map(sign => event.changes
+      .find(c => c.startsWith(`${sign} toBeat(${dc}) = `))?.split(' = ')[1]) : [];
+    return before !== undefined && after !== undefined && Number(after) < Number(before);
   }
   // Whether a command brought the company news: something it knows now, someone with it, a level gained.
   private static news(event: CampaignEvent): boolean {
@@ -244,7 +258,7 @@ export class CompanyRecall {
     if (!this.did(place, command) || done.some(d => CompanyRecall.same(command, d))) { return false; }
     const at = this.lastly.grown, tried = [...this.r.tries].filter(([k]) => k.startsWith(`${place} ${at} `)
       && CompanyRecall.same(command, k.slice(`${place} ${at} `.length))).reduce((n, [, t]) => n + t, 0);
-    const now = this.lastly.failed && this.lastly.from === place
+    const now = this.lastly.failed && !this.lastly.eased && this.lastly.from === place
       && [...this.lastly.done].some(d => CompanyRecall.same(command, d)) ? 1 : 0;
     return tried + now < 2;
   }
