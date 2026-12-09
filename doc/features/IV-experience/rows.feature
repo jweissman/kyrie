@@ -863,3 +863,11 @@ Feature: Rows, lenses and the frame
     Spec: test/features/interface/attention-lifecycle.pin.test.ts
     In: Interface › The lifecycle of attention and commitment
     Test: catches a page that undoes its own focus (the sky's old return after three seconds over no row)
+
+  @OR-8196 @P1 @requirement
+  Scenario: The resting scene's rows free on the painting, the telling in a black square
+    Wanted: The place's head and the telling on solid ground, the panel no longer a box, the rows standing on the
+      painting in their own space, each on a faint ground of its own at most. Acceptance: a contact sheet at 1280 and
+      390 looked at, page by page, its contrast ratchet held | the owner, 11 December (asks/2026-12-11-resting-scene.md)
+    Status: open (11 Dec)
+    When: M22-beta, Game
