@@ -17,7 +17,7 @@ import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
-import { Home } from './home';
+import { Home } from './home'; import { Stranded } from './stranded';
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
@@ -60,9 +60,10 @@ export class Glance {
     // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
     // And what was done here with nothing new to give is spent: drawn grey, never in the four (Spent, OR-6700).
     // And never a row no client draws: a way across the hex with no map carried (DoableJourneys.undrawn, OR-7280).
+    // Nor a drop into ground the company could not leave as it stands, unless the aim asks for it (Stranded, OR-8094).
     const afforded = Affordances.of(scene, screen, reading);
     const cands = Spent.mark(campaign, screen, { idle: reading.idle, aimed: !!s.aimed }, LedUnchosen.hold(campaign,
-      LedAgain.hold(campaign, here, DoableJourneys.drawn(screen, afforded)), s,
+      LedAgain.hold(campaign, here, Stranded.hold(campaign, screen, DoableJourneys.drawn(screen, afforded))), s,
       c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice));
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     const helped = !!reading.help && cands.some(x => x.whys.includes('help'));

@@ -1769,6 +1769,7 @@
     "test/small/fact-unwritten.test.ts": 319,
     "test/small/failed-led-round.test.ts": 2277,
     "test/small/eased-try-fresh.test.ts": 1700,
+    "test/small/drop-stranded.test.ts": 1900,
     "test/small/fall-awaited-joined.test.ts": 2008,
     "test/small/families-carried.test.ts": 4364,
     "test/small/fault-boundary.test.ts": 5043,
