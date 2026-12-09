@@ -160,7 +160,9 @@
 /* An upright screen: the two sides side by side over what has passed, the hand at the foot. */
 @media (max-width: 1023px), (orientation: portrait) {
   .fight > .slot > .sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .fight .beat { grid-column: 1 / -1; grid-row: 2; padding-top: 14px; }
+  /* The log a few lines at most, scrolled to its newest, never a band of its own height (OR-8306): what just happened
+     is said in the turn's own lines (Fresh) under it. */
+  .fight .beat { grid-column: 1 / -1; grid-row: 2; padding-top: 14px; max-height: 4.5em; overflow-y: auto; }
 }
 /* A short stage (a small laptop's, a phone's): the hand of cards a little lower and shorter, so the company above it
    is seen whole, each face with its card (at 1180 by 820 the third of three had been cut at the mouth; at 1440 by
@@ -183,7 +185,7 @@
   .fight .fighter { padding: 10px 11px; }
   .fight > .slot > .sides { min-height: max(calc(var(--frame-h) * .2), min(var(--held, 0px), calc(var(--frame-h) * .36))); }
   /* 48px at least: inside the safe zone a card is narrower, and 56 had been more than a third of it (12 November). */
-  .fight .fighter.faced { --panel: clamp(48px, 34cqw, 72px); padding: 10px 9px 10px calc(var(--panel) + 9px); }
+  .fight .fighter.faced { --panel: clamp(48px, 34cqw, 72px); padding: 5px 9px 5px calc(var(--panel) + 9px); }
   .fight .fighter .face.plate { font-size: 24px; }
   /* A phone's narrow card: the name whole beside what is left of them where both fit ("Bran" had been "Br…" beside
      "15 of 15"), what is left under it where they do not; only a name longer than the card is cut short. */
@@ -514,8 +516,9 @@
   .fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 36px; }
 }
 @media (max-width: 600px), (max-width: 899px) and (orientation: landscape) {
-  .fight.layout-field { --plate: 64px; }
-  .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 48px; }
+  /* A small likeness on a phone, so that three foes leave the hand its rows (OR-8306). */
+  .fight.layout-field { --plate: 30px; }
+  .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 30px; }
 }
 :root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 24px); min-height: calc(var(--plate) + 12px);
   align-content: center; }
@@ -547,7 +550,10 @@
      the rows under it never move), whose turn, the rows. The telling stands over the rows in the menu column, cause
      over answer; the field (the foes, the company under them) is the left column, whole. */
   :root .fight.layout-field.fight { --cols: 1; --card-w: clamp(19rem, 24vw, 25rem);
-    --tell-h: clamp(4.5rem, calc(var(--frame-h) - 37rem), 20rem);
+    /* The telling's share, all that is left once the hand's five rows, whose turn and the head have theirs above the
+       zone's foot (OR-8306: at 37rem from the top it had left the hand three rows and a half at 1280 by 800, "Other"
+       under the fade and "Let Roger fight" out of view); held, so that the rows never move. */
+    --tell-h: clamp(4.5rem, calc(var(--frame-h) - var(--safe-b) - 37.5rem), 20rem);
     grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr);
     /* The column as wide as the telling under the cards reads at (a measure, not a card's width). */
     grid-template-columns: minmax(0, calc(var(--safe-l) + max(var(--card-w), min(34vw, 34rem)) + 12px))
@@ -558,8 +564,8 @@
     width: var(--menu-rows); max-width: 100%; margin-right: var(--menu-edge); }
   :root .fight.layout-field .telling > .telling-head { grid-row: 3; margin-top: 4px; }
   :root .fight.layout-field .side.company { grid-template-columns: minmax(0, var(--card-w)); }
-  :root .fight.layout-field .telling > .beat { grid-row: 4; align-self: stretch; min-height: 0; overflow-y: auto;
-    overscroll-behavior: contain; padding: 8px 0 0; }
+  :root .fight.layout-field .telling > .beat { grid-row: 4; align-self: start; max-height: 100%; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 0; }
   /* A foe's card as every card is on a wide screen: its name, its bar and how hurt beside it, what it means to do under,
      beside its plate; and the card no wider than the column's one track. */
   :root .fight.layout-field .foes .fighter { max-width: var(--card-w); box-sizing: border-box; padding-top: 6px;
@@ -569,6 +575,19 @@
   :root .fight.layout-field > .slot > .turn { grid-column: 2; grid-row: 5; padding-top: 0; }
   :root .fight.layout-field > .slot > .moves { grid-column: 2; grid-row: 6; align-self: stretch; min-height: 0;
     overflow-y: auto; padding-top: 0; }
+}
+/* On a phone the foes close set (OR-8306, the lead: "three wolves should not take a third of a phone"): a small
+   likeness (--plate, below), the name and the bar on one line, what it means to do under them; the hand keeps the room
+   for its rows. The company's line under them on the dark, as the cards are. */
+@media (max-width: 600px) {
+  :root .fight.layout-field .foes .fighter.faced.faced { display: flex; flex-wrap: wrap; align-items: center;
+    column-gap: 10px; row-gap: 2px; }
+  :root .fight.layout-field .foes .fighter.faced > .n { flex: 0 1 auto; }
+  :root .fight.layout-field .foes .fighter.faced > .hp { flex: 1 1 40px; }
+  :root .fight.layout-field .foes .fighter.faced > :is(.tags, .intent, .intent-held) { flex: 0 0 100%; }
+  :root .fight.layout-field .foes .fighter.faced > :is(.tags:not(:has(.part)), .intent-held) { display: none; }
+  :root .fight.layout-field .foes { gap: 4px; }
+  :root .fight.layout-field .side.company { background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
 }
 /* What is told on the dark at every size, never on the painting showing through beneath it (OR-506, as the scene's
    panel and a conversation's words): the older blows in the faint ink and what is coming in the dim had stood at 2.7
@@ -598,7 +617,7 @@
      among six) would run under the window's foot. */
   :root .fight.layout-field > .slot > .sides {
     min-height: max(calc(var(--frame-h) * .2), min(var(--held, 0px), calc(var(--frame-h) * .38))); }
-  :root .fight.layout-field > .slot > .moves { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  /* (The hand gives way and scrolls, upright as on a phone: below, at max-width 899px.) */
   /* The company side by side under the foes, each a small face, the name and numbers over the bar; their faces and
      bars say whose they are, without the label. */
   :root .fight .side.company { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin-top: 8px; }
@@ -667,7 +686,7 @@
   :root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }
 }
 @media (max-width: 899px), (orientation: portrait) {
-  .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 150px;
+  .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 100px;
     flex: none; flex-flow: column nowrap; justify-content: flex-end; align-items: stretch; overflow: hidden; }
   /* The newest lines scroll within the turn's fixed region, the newest at its foot (Scrolled.useEnd), what came before
      them under a fade at its head, as the wide log fades: the rows under it never move. */
