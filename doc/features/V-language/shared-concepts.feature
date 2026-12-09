@@ -80,3 +80,12 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       borne_out (evidence heard of: a degree, to the third) and believed_again (one who doubts without a reason); on the
       kernel and belief alone
 
+
+  Scenario: lets a script say what its people hold true and who is told what, lowered to belief.kyr's own
+    Spec: test/small/scene-belief.test.ts
+    In: claims and facts in a script's front matter, and testimony in its words
+    Test: plays the telling: the children shaken by the refuting fact through belief.kyr's own law
+    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gaps 2 and 3; OR-8164, OR-8158):
+      the dialect's `claims:` (who holds it, how firmly) and `facts:` (what each refutes or bears out), lowered by
+      packages/kyr-lang/src/scene-claims.ts; testimony phrases in data/rules/scene.mercy (`you tell {person} that
+      {told}`, `you hear {told}`) over belief.kyr's heardOf

@@ -81,6 +81,7 @@ export class SceneActs {
     switch (type) {
       case 'person': case 'group': return words === undefined ? undefined : at.names.person(words);
       case 'place': return words === undefined ? undefined : at.names.place(words);
+      case 'belief': return words === undefined ? undefined : at.names.belief(words);
       case 'thing': return words === undefined ? undefined : at.names.thing(words) ?? one;
       case 'integer': return words !== undefined && /^\d+$/.test(words) ? words : undefined;
       case 'string': return words === undefined ? undefined : JSON.stringify(words);

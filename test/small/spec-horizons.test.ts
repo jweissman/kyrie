@@ -114,6 +114,7 @@ import kept from '../../ratchets.json';
 // runner and the terminal, on the kernel (told-1215, OR-8131, OR-8135).
 // 325 → 326: a site's way out toward the town, on the kernel alone (stop-1208, OR-8094).
 // 326 → 327: belief moved by the world (a refuting fact heard, evidence heard of), on the belief package alone
+// 327 → 328: claims and facts in a script's front matter, and testimony in its words, on the belief package alone
 // (belief-1217, the corpus thread).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();

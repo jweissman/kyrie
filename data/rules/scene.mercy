@@ -27,6 +27,15 @@ Phrase recruit(who: group, person: person) reads "You can recruit {person} now",
   "{person} will join you" {
   Assert willing(person, who).
 }
+// Testimony (the corpus thread, gap 3): a claim or a fact of the front matter heard by the company, or told by it to
+// someone, who has then heard of it (belief.kyr's heardOf: what moves belief, and what is passed on).
+Phrase tells(who: group, person: person, told: belief) reads "you tell {person} that {told}", "you tell {person} {told}",
+  "{person} hears that {told}", "{person} hears {told}" {
+  Assert heardOf(person, told).
+}
+Phrase hears(who: group, told: belief) reads "you hear that {told}", "you hear {told}", "you hear of {told}" {
+  Assert heardOf(who, told).
+}
 Phrase learn(who: group, fact: fact) reads "learn {fact}", "you learn {fact}", "known: {fact}" {
   Assert knows(who, fact).
 }

@@ -1785,6 +1785,7 @@
     "test/small/fight-fresh.test.ts": 2676,
     "test/small/fight-head-one-line.test.ts": 2010,
     "test/small/belief-laws.test.ts": 780,
+    "test/small/scene-belief.test.ts": 815,
     "test/small/fight-fresh-scrolls.test.ts": 1990,
     "test/small/fight-last-blow-told.test.ts": 314,
     "test/small/fight-line.test.ts": 498,
