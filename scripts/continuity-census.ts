@@ -15,7 +15,7 @@ import { GoldenWalk } from '../test/support/golden-walk';
 import { DrawerTruth } from '../test/support/drawer-truth';
 import { TalkTruth } from '../test/support/talk-truth';
 import { Outcome } from '../src/presentation/outcome';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, type Module } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { QuestionMenu } from '../src/frame/question-menu';
@@ -176,7 +176,7 @@ export class ContinuityCensus {
     const c = s.campaign, known = new Set(at.snapshot.knowledge.map(k => k.id));
     const learned = PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id);
     return c.history.slice(at.from).flatMap(event => {
-      const authored = { ...ConsequencePolicy.authored(c.module, event), lines: this.drawn(event, learned) };
+      const authored = { ...ConsequencePolicy.authored(c.module, event), lines: this.drawn(event, learned, c.module) };
       const { classes, witnesses, tabled, unclassified } = ConsequencePolicy.tally(event.changes,
         event.consequences ?? [], c.playerActor ?? '', authored);
       this.add(this.classes, classes); this.add(this.witnesses, witnesses);
@@ -204,25 +204,35 @@ export class ContinuityCensus {
   // The lines an act's telling drew, by what each tells (ConsequencePolicy's Authored.lines): a fact come into the
   // journal this turn (note:<fact>), whoever a fight's event named (fight:<type>: a fall, a death, a yielding, the
   // end), a condition come or gone (condition:<c>).
-  private static drawn(event: { combat: readonly CombatEvent[]; consequences?: readonly ActConsequence[] },
-    learned: readonly string[]): Map<string, string> {
+  private static drawn(event: { combat: readonly CombatEvent[]; consequences?: readonly ActConsequence[];
+    perceptions?: readonly { id: string }[] }, learned: readonly string[],
+  module: Pick<Module, 'observations' | 'rules'>): Map<string, string> {
     const out = new Map<string, string>();
     for (const k of learned) { out.set(`knows:${k}`, `note:${k}`); out.set(`learned:${k}`, `note:${k}`); }
+    // A fact an observation or a rule's words teach, perceived with the act: told by them (teaches).
+    const ids = new Set((event.perceptions ?? []).map(p => p.id.split('@')[0]!));
+    for (const o of [...module.observations ?? [], ...module.rules ?? []]) {
+      if (o.teaches && ids.has(o.id) && !out.has(`knows:${o.teaches}`)) { out.set(`knows:${o.teaches}`, `taught:${o.id}`); }
+    }
     // A milestone achieved, told by the experience its line gives for it (gain:<milestone>).
     for (const e of event.combat) {
       const m = (e as { milestone?: string }).milestone;
       if (m) { out.set(`achieved:${m}`, `gain:${m}`); }
     }
     for (const e of event.combat) {
-      // A fighter as the fight names it (a creature's instance, adit__badger#1) and as the world does.
+      // A fighter as the fight names it (a creature's instance, adit__badger#1; its person, gate__conger_person) and
+      // as the world does (gate__conger, and the member it stands for, gate__member_conger_person).
       const who = [(e as { actor?: string }).actor, (e as { target?: string }).target].filter(x => x)
-        .flatMap(x => [x!, x!.split(/[#@]/)[0]!]);
+        .flatMap(x => { const id = x!.split(/[#@]/)[0]!, bare = id.replace(/_person$/, '');
+          return [x!, id, bare, id.replace(/^(\w+?__)/, '$1member_')]; });
       for (const x of who) {
         for (const n of ['fallen', 'dead', 'yields', 'yielded', 'routed']) { out.set(`${n}:${x}`, `fight:${e.type}`); }
       }
     }
     for (const o of event.consequences ?? []) {
       if (o.kind === 'condition') { out.set(`${o.condition}:${o.who}`, `condition:${o.condition}`); }
+      // Who joins is no longer only willing: told by the engine's "joins you".
+      if (o.kind === 'joined') { out.set(`willing:${o.who}`, `joined:${o.who}`); }
     }
     return out;
   }
