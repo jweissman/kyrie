@@ -234,3 +234,39 @@ Feature: Spellcasting
     Spec: test/features/character/a-diviners-cantrip.pin.test.ts
     In: Character › A diviner's cantrip
     Test: a mage is not offered Focused Casting, which would do nothing
+
+  @OR-8180 @P2 @requirement
+  Scenario: Spell Mastery: a known spell cast in place of a ready one, at a casting check
+    Wanted: A feat: burn a ready spell as a free action to cast a known spell with mastery, the spontaneous attempt a check at DC 20 + twice the spell's level, counting as a simple change; failure loses the burnt spell. Blocked by action costs (OR-8185). Acceptance: a fragment fight where a mage with the feat burns a first-level slot for a known spell, the check rolled at the stated DC, the turn's action not spent | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
+
+  @OR-8181 @P2 @requirement
+  Scenario: A real spellbook: an arcane caster knows what the book holds
+    Wanted: The spellbook an item holding its spells (instance contents), an arcane caster's known spells read from it, a book lost or found mattering, shown as a page of the backstage; preparation stays loose until play asks more. Acceptance: a mage whose book is taken cannot learn or prepare from it, and a found book's spells can be copied | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
+
+  @OR-8182 @P1 @requirement
+  Scenario: Spells learned from scrolls
+    Wanted: An arcane caster copies a scroll's spell into their book: a scroll's use names its spell; the act takes time and an Arcana check, and spends the scroll; only an arcane tradition (classes.json's scroll proficiency read at last). Acceptance: a fragment where a mage reads a scroll of a spell they lack, copies it, and casts it; a warrior cannot copy it | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
+
+  @OR-8183 @P3 @requirement
+  Scenario: Academician of a subschool: every spell of one subschool known
+    Wanted: A perk or paragon path for a caster whose book holds every spell of one subschool (calling, summoning, teleportation…), named for it (Academician (caller)); able to teach it whole. Needs subschool data (re-extract the SRD with subschools, map to our ids; 152 divine spells have no school) and a Mercy perk form over spells known; distinct from the party trait academician (the Academy). Acceptance: the census of subschools on the catalog, and a fragment caster granted the perk on learning the last spell | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
+
+  @OR-8184 @P3 @direction
+  Scenario: Metamagic
+    Wanted: Empower, maximize and extend as changes to an effect's amounts and durations at cast time, a spell cast through a higher slot by choice; quicken once there are action costs (OR-8185); feats to take them and a way to choose them in the fight's menu | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
+
+  @OR-8185 @P2 @requirement
+  Scenario: Action costs in a fight: free, move and standard
+    Wanted: Combat counts actions per turn as one number; the shared blocker of Spell Mastery's free action and quicken, and of the effects pipeline's honesty about what a turn holds. Acceptance: a fight's turn offers a free action beside its standard one, and a fragment spec proves one free action does not spend the turn | the owner, 10 December (asks/2026-12-10-casters.md)
+    Status: open (10 Dec)
+    When: M22-beta, Game
