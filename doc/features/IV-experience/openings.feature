@@ -395,10 +395,10 @@ Feature: Openings
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
       here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
 
-  Scenario: writes each reference origin its own reason, a known fact said in the dark and read by a deed (OR-8022)
+  Scenario: writes each reference origin its own reason, a known fact said in the dark and read again later (OR-8022)
     Spec: test/small/mill-why.test.ts
     In: the mill's reason for coming
-    Test: writes each reference origin its own reason, a known fact said in the dark and read by a deed
+    Test: writes each reference origin its own reason, a known fact said in the dark and read again later
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
       here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
 

@@ -5,7 +5,8 @@ import { StockOpenings } from '../../src/world/stock-openings';
 
 // Why the life is in the mill's toll-pit is its origin's (OR-8022): a reason in the oubliette's module for each origin
 // the reference country offers (order, map, lost; the wanderer and the debt the default's), each a fact the life knows,
-// said in the dark by Wenna's voice (the oubliette as a situation, OR-8322), and read again later (the yard, the cellar). And the band the prose counts is the band the world fights.
+// said in the dark by Wenna's voice (the oubliette as a situation, OR-8322), and read again later (the yard, the
+// cellar). And the band the prose counts is the band the world fights.
 // Read from the files, no world: the Kyr beside the script, and the module lowered from both (the reasons are the
 // script's facts, OR-8097).
 const source = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
