@@ -1,6 +1,5 @@
 import { News } from '../news';
 import type { ReaderApp } from '../reader-app';
-import type { Draw } from './act';
 import { CompassStage } from './compass-stage';
 import { Explorer } from './explorer';
 import { Glyphs } from '../creation/glyphs';
@@ -19,6 +18,7 @@ import { WorldStage } from './world-stage';
 import { PageFrame } from '../page-frame';
 import { Folded } from './folded-rail';
 import { Surfaces } from '../../../src/presentation/surfaces';
+import { Act, type Draw } from './act';
 
 // How a touch on the rail stands now (amendment 6, the owner's notes of 11 November): lit, by the tone of what it has
 // that is new or the aim's; ordinary, with something in it still useful; dim, with nothing new for now (it can still
@@ -99,6 +99,7 @@ export class SceneRail {
   static Books({ app, alone, onMap }: { app: ReaderApp; alone?: boolean; onMap?: boolean }) {
     const rail = app.state.frame?.leaf.glance?.rail, journal = Surfaces.has(app.state.frame?.screen, 'the_journal');
     const marks = <>
+      {!onMap && <SceneRail.Back app={app} />}
       {onMap ? <SceneRail.MapMark app={app} onMap /> : Surfaces.tool(rail, 'compass') ? <SceneRail.Compass app={app} />
         : null}
       {/* Without the engine's rail (the map, a thing looked at), the map's own mark beside the compass, once earned. */}
@@ -107,9 +108,34 @@ export class SceneRail {
       {!Surfaces.tool(rail, 'book') ? null : journal ? <button type="button" className="rail-mark"
         data-action="book" aria-label="Your book" onClick={() => app.show(SceneRail.book(app))}>
         <Glyphs.View id="the_book" className="rail-glyph" /><News.Pip app={app} /></button> : <SceneRail.Keep app={app} />}
+      {!onMap && <SceneRail.Person app={app} />}
     </>;
     return alone ? <nav {...PageFrame.slot('rail')} className={`scene-rail${onMap ? ' on-map' : ''}`} aria-label="The compass and your book">{marks}</nav>
       : marks;
+  }
+  // The way back on the compass's side (OR-8198; the owner, 11 December: "Back can become an icon on a nav-path that
+  // takes you back, so you could find it from the compass"): the engine's (PlaceAsked.back), never a row, drawn by the
+  // one act as a glyph (Act.View); its pip the fold of what it goes back to. None where there is nowhere to go back to.
+  static Back({ app }: { app: ReaderApp }) {
+    const place = app.state.frame?.question?.place, back = place?.back;
+    if (!place || !back?.command) { return null; }
+    const lit = Fold.mark(place.marks[back.id] ?? [], Guidance.shown(app));
+    return <Act.View choice={back} draw={Act.draw(app)} variant="glyph" className={`rail-mark back-mark${lit ? ' lit' : ''}`}
+      said={back.note ? `${back.label}: ${back.note}` : back.label}>
+      <Glyphs.View id="back" className="rail-glyph" /><Pip.View mark={lit} /></Act.View>;
+  }
+  // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"), given from the first
+  // page of a life: the company's own acts on a page of their own (PlaceAsked.self), pressed while it is shown, and
+  // touched again back to the four. Its mark the leader's emblem.
+  static Person({ app }: { app: ReaderApp }) {
+    const place = app.state.frame?.question?.place, self = place?.self;
+    if (!place || !self) { return null; }
+    const lit = Fold.mark(place.marks[self.id] ?? [], Guidance.shown(app));
+    return <Act.View choice={self} draw={Act.draw(app)} variant="glyph"
+      className={`rail-mark person-mark${self.on ? ' pressed' : ''}${lit ? ' lit' : ''}`}
+      said={self.on ? `${self.label}: back to the place` : self.label}>
+      <Glyphs.View id={Glyphs.has(self.emblem) ? self.emblem : 'someone'} className="rail-glyph" />
+      <Pip.View mark={lit} /></Act.View>;
   }
   // The company's own page, the book where the journal is not earned (Rail.keep, OR-1685: "minimally we may always
   // want the book available, even if tucked away"): a mark that opens the page the engine names, in its words.

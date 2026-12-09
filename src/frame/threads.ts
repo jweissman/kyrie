@@ -55,7 +55,8 @@ export class Threads {
   }
   // A row that turns a page, or folds a kind of row: its mark is the fold of rows the place draws on other pages.
   private static paging(id: string): boolean {
-    return id === PlaceQuestion.more || id === PlaceQuestion.back || id.startsWith('place:kind:') || id === 'talk:more';
+    return [PlaceQuestion.more, PlaceQuestion.back, PlaceQuestion.person, PlaceQuestion.wayCame].includes(id)
+      || id.startsWith('place:kind:') || id === 'talk:more';
   }
   // Each talk the place's page offers, opened: its colours against what the talk draws.
   private static talks(frame: Framed, q: Question): ThreadBreach[] {

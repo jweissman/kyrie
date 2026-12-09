@@ -661,3 +661,15 @@
   .shell.scene-full .world-page.scale-scene > .world-bar .title-block { max-width: calc(100% - 132px); }
   .shell.scene-full .world-page.scale-scene .world-body > .focus { padding-bottom: var(--safe-b); }
 }
+
+/* ---- The way back and the person lens on a phone's rail (OR-8198): the rail longer by them, its marks a little
+   smaller and closer (40 px, as the folded rail's are smaller still), three in the room two had had, and the place's
+   head leaving it the room each mark more takes, never running under it. ---- */
+@media (max-width: 899px), (orientation: portrait) {
+  .shell.scene-full .scene-rail { gap: 2px; }
+  :root .shell.scene-full .scene-rail > .rail-mark { width: 40px; height: 40px; }
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) .world-page.scale-scene > .world-bar .title-block {
+    max-width: calc(100% - 172px); }
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(5)) .world-page.scale-scene > .world-bar .title-block {
+    max-width: calc(100% - 214px); }
+}

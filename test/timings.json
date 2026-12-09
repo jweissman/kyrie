@@ -2018,6 +2018,7 @@
     "test/small/one-flat-level.test.ts": 1722,
     "test/small/one-map-row.test.ts": 2725,
     "test/small/one-menu.test.ts": 1858,
+    "test/small/way-back-on-the-compass.test.ts": 1512,
     "test/features/world/the-way-made-sure.pin.test.ts": 3482,
     "test/features/world/the-way-on.pin.test.ts": 1585,
     "test/features/world/the-writing-copied-where-cut.pin.test.ts": 14296,

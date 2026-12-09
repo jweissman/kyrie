@@ -29,8 +29,9 @@ class Both {
     const c = this.t.campaign, screen = ScreenModel.build(c), leaf = new TerminalScene().leaf(c, screen);
     const question = QuestionAsked.settle(this.t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const o = Terminal.foreground(this.t.session, leaf.glance, screen, { question });
-    // Something else…, typed as next, and Back, typed as back: the question's controls.
-    const next = [o.next, o.back].flatMap(x => x ? [{ id: x.command, name: x.label, time: 0, leaves: x.leaves }] : []);
+    // Something else…, typed as next, the way back, typed as back, and the person lens, typed as you (OR-8198).
+    const next = [o.next, o.back, o.self]
+      .flatMap(x => x ? [{ id: x.command, name: x.label, time: 0, leaves: x.leaves }] : []);
     return { question, listed: [...o.first, ...o.rest ?? [], ...o.all, ...next] };
   }
   // Each row the page draws now, by the command it submits and its mark as the page folds it; and the terminal's.

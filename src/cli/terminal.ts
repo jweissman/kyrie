@@ -57,11 +57,12 @@ export interface Listed {
 // What a turn offers: every act, the few led with (or said to whoever is spoken with), and the lens they come through.
 // rest: where the few are a surface's own (a lens, a talk), the rest of its own, as the page's All or Something
 // else… has them.
-// next: at the place, Something else… (PlaceQuestion.next): its command, typed as next; back: Back
-// (PlaceQuestion.previous), typed as back.
+// next: at the place, Something else… (PlaceQuestion.next): its command, typed as next; back: the way back
+// (PlaceQuestion.previous, the compass's), typed as back; self: the person lens (PlaceQuestion.personal), typed as you.
 export interface Offered { all: Listed[]; first: Listed[]; talk?: boolean; more?: number; rest?: Listed[];
   next?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
   back?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
+  self?: { command: string; label: string; at: number; of: number; leaves: Leaf[]; on: boolean };
   lens?: { name: Lens; more: number }; opened?: string; says?: string;
   // On the place's page after the four, the engine's headings, each over the row of first at its index (OR-8080).
   headings?: { label: string; at: number }[] }
@@ -88,7 +89,7 @@ interface Turn {
 // A text client over the same public projection and command path as the browser. It decides layout and input only:
 // PlayerView decides what is legal, ScreenModel/Narrator what the player knows, and PlaySession performs every act.
 export class Terminal {
-  static readonly commands = 'Commands: a number · things · people · places · time · here · all · look · map · character'
+  static readonly commands = 'Commands: a number · things · people · places · time · here · all · look · map · character · you · back'
     + ' · aims · follow <n> · about <n> · journeys · save [path] · game · ball · oracle · q';
   static readonly lenses = new Set(['things', 'people', 'places', 'time', 'here']);
   // A fight's turn, as TerminalFight takes it (typed, or picked in the human mode).
@@ -293,6 +294,7 @@ export class Terminal {
     if (offered.more) { console.log(this.more(glance, offered.all, offered.more)); }
     if (offered.next) { console.log(TerminalPlace.said(offered.next, TerminalColour.depth())); }
     if (offered.back) { console.log(TerminalPlace.said(offered.back, TerminalColour.depth(), 'back')); }
+    if (offered.self) { console.log(TerminalPlace.said(offered.self, TerminalColour.depth(), 'you')); }
     // The commands when asked, and a word of where they are once: a line said the same after every act, and a
     // heading over the choices, are static context (the owner, 14 November: TM-02).
     if (!turn.helped) { console.log('(? for commands)'); turn.helped = true; }

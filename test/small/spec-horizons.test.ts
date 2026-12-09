@@ -119,6 +119,7 @@ import kept from '../../ratchets.json';
 // 329 → 331: stacked with the census (census-1210) and the drop never led into stranded ground (OR-8094), each a
 // spec on its horizon.
 // (belief-1217, the corpus thread).
+// 331 → 332: the way back on the compass and the person lens from the first page (back-1219, OR-8198), on probing.
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
