@@ -108,7 +108,12 @@ Feature: Lore, history and the codex
       line where none is named, as a scene script's is (Wikilinks.lines, SceneModules.links); today only scene scripts
       and the encyclopedia's own text resolve, and a .kyr's passes through as written | the owner, 2 December
       (`SONYA. So you want to visit [[the big city|Dun Rierdan, City of Seven Gates]]`)
-    Status: open (2 Dec, encyc-1202)
+    Spec: test/small/wikilinks.test.ts
+    In: wikilinks in told words
+    Test: resolves a .kyr's wikilink as its module is read, and fails it at its line where none is named
+    Status: closed (12 Dec): a .kyr's wikilinks resolved where every reader of a module's sources goes
+      (SceneModules.lower), against the encyclopedia's names, the module failed at its file and line otherwise; a
+      template's (.kyrt), read by another path, split to OR-8357
     How: the module compiler's string literals through Wikilinks.resolve with the names file; the page and the plain
       clients already draw them (Typography.spans, Told.Link)
     When: the encyclopedia's emblems, filed 2 Dec
@@ -221,3 +226,9 @@ Feature: Lore, history and the codex
       reader know, redacted where the truth is unknown or kept uncertain even to the authors, linked to where it is met;
       generated from the corpus's named entities, never hand-kept | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
     Status: open (10 Dec)
+
+  @OR-8357 @P3 @requirement
+  Scenario: A template's wikilink resolved when the template is read
+    Wanted: A `[[label|Entry]]` in a Kyr template (.kyrt) resolved against the encyclopedia's names as the template is read, failing at its line, as a module's .kyr now is (split from OR-7300) | the owner, 2 December
+    Status: open (12 Dec)
+    When: M23, Instruments

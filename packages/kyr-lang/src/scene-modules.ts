@@ -2,11 +2,12 @@ import { MercyPhrases } from './mercy-phrases';
 import { SceneLowering } from './scene-lowering';
 import { Wikilinks, type WikiIndex } from './wikilinks';
 
-// A module's own files, a scene script (.scene, OR-5630) read as the World Kyr it lowers to: every .scene of the
-// module lowered at once (its cast and sets are the module's), by the phrases the shared rules give
-// (data/rules/scene.mercy, read through whatever source the module is read from, as the rules are). A .kyr is read as
-// written. Every reader of a module's sources goes through here (its loading, its people's names, its composition,
-// the canon's), so that none reads a script as Kyr.
+// A module's own files, a scene script (.scene, OR-5630) read as the World Kyr it lowers to: every .scene of the module
+// lowered at once (its cast and sets are the module's), by the phrases the shared rules give (data/rules/scene.mercy,
+// read through whatever source the module is read from, as the rules are). A .kyr is read as written, but for its
+// wikilinks (OR-7300): each `[[label|Entry]]` in it resolved against the encyclopedia's names, or the module failed at
+// its line, as a scene's are. Every reader of a module's sources goes through here (its loading, its people's names,
+// its composition, the canon's), so that none reads a script as Kyr.
 export interface SceneReader { read(path: string): Promise<string>; resolve(relative: string): string }
 export class SceneModules {
   static readonly phrasesPath = 'data/rules/scene.mercy';
@@ -19,8 +20,9 @@ export class SceneModules {
     return this.lower(paths, await Promise.all(paths.map(p => source.read(p))), source);
   }
   static async lower(paths: readonly string[], texts: readonly string[], source: SceneReader): Promise<string[]> {
-    const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: texts[i]!, i }] : []);
-    if (!scenes.length) { return [...texts]; }
+    const linked = await this.linked(paths, texts, source);
+    const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: linked[i]!, i }] : []);
+    if (!scenes.length) { return linked; }
     const key = scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001');
     let kyr = this.lowered.get(key);
     if (!kyr) {
@@ -28,8 +30,17 @@ export class SceneModules {
       kyr = SceneLowering.texts(scenes, await this.phrases(source), links).map(m => m.kyr);
       this.lowered.set(key, kyr);
     }
-    const out = [...texts];
+    const out = [...linked];
     scenes.forEach((s, j) => { out[s.i] = kyr[j]!; });
+    return out;
+  }
+  // The module's Kyr with its wikilinks resolved (OR-7300); the names read only where a .kyr holds one.
+  private static async linked(paths: readonly string[], texts: readonly string[],
+    source: SceneReader): Promise<string[]> {
+    const at = paths.flatMap((p, i) => !this.is(p) && Wikilinks.has(texts[i]!) ? [i] : []);
+    if (!at.length) { return [...texts]; }
+    const index = await this.links(source), out = [...texts];
+    for (const i of at) { out[i] = Wikilinks.lines(texts[i]!, index, paths[i]!); }
     return out;
   }
   // The encyclopedia's names a wikilink is resolved against (data/rules/encyclopedia-names.json, written by

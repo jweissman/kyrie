@@ -54,6 +54,19 @@ describe('wikilinks in told words', () => {
     // A script with none lowers as it did, with or without the names.
     expect(bare('AMA. Mind the bar.')).not.toContain('[[');
   });
+  // A .kyr's says as well (OR-7300): resolved as its module is read, every reader going through SceneModules.lower,
+  // failed at its file and line where the encyclopedia holds no such entry.
+  it('resolves a .kyr\'s wikilink as its module is read, and fails it at its line where none is named', async () => {
+    const source = { read: async () => names, resolve: (p: string) => p };
+    const kyr = 'Module m "M" {\n  Observe a at quay "The [[fair folk|Dryad]] keep the wood.".\n}';
+    const [read] = await SceneModules.lower(['m/module.kyr'], [kyr], source);
+    expect(read).toContain('[[fair folk|species-dryad]]');
+    await expect(SceneModules.lower(['m/module.kyr'], [kyr.replace('Dryad', 'Nobody Here')], source))
+      .rejects.toThrow('m/module.kyr:2: [[fair folk|Nobody Here]]: the encyclopedia has no entry "Nobody Here"');
+    // One with none is read as written, and the names never read.
+    expect(await SceneModules.lower(['m/module.kyr'], ['Module m "M" {}'], { read: async () => { throw new Error('read'); },
+      resolve: (p: string) => p })).toEqual(['Module m "M" {}']);
+  });
   it('is drawn by the page as a link into the entry, in the words\' ink, and said by a plain client as its label', () => {
     const said = 'The [[fair folk|species-dryad]] keep the *old* wood.';
     expect(Typography.spans(said)).toEqual([{ text: 'The ' }, { text: 'fair folk', link: 'species-dryad' },
