@@ -29,7 +29,8 @@ const inTheDark = async (page: Page, d: MonoDriver) => {
 };
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
-    /^the fallen prop$/, /^Heave the fallen prop up alone/, /^Up to the old drift/, /^To the landing at Porthalen/]) {
+    /^Look at the fallen prop$/, /^Heave the fallen prop up alone/, /^Up to the old drift/,
+    /^To the landing at Porthalen/]) {
     const row = (await d.offered()).find(c => words.test(c.label));
     expect([String(words), row?.id]).toEqual([String(words), expect.any(String)]);
     const how = await d.act(row!.id);

@@ -41,7 +41,7 @@ describe('the gold\'s thread, in miniature', () => {
   it('goes to the door, searches there, takes the box, and is done', async () => {
     const t = (await Tiny.start(murkweard)).follow('marked');
     const trail = await thread(t);
-    expect(trail).toEqual(['t__inn: To the door of Murkweard', 't__door: Search here', 't__door: the dead man\'s box']);
+    expect(trail).toEqual(['t__inn: To the door of Murkweard', 't__door: Search here', 't__door: Look at the dead man\'s box']);
     expect(t.world.test({ kind: 'call', name: 'carries', args: ['party', 't__cache'] })).toBe(true);
     expect(t.gold).toEqual([]);
   });

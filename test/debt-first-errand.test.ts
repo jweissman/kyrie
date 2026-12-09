@@ -61,7 +61,7 @@ describe('the hobs’ store, after a parley', () => {
     const j = await debtor();
     await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
       'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch');
-    expect(Glanced.of(j.session).glance.acts.map(a => a.label)).toContain('a chapel handbell');
+    expect(Glanced.of(j.session).glance.acts.map(a => a.label)).toContain('Look at a chapel handbell');
     await j.play('handbell: Take', 'Ring the bell', 'To the smoky cavern');
     const cavern = Glanced.of(j.session);
     expect(cavern.screen.people.some(p => /raiding party/.test(p.name))).toBe(false);

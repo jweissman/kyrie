@@ -62,7 +62,7 @@ describe('cold play 1, heard', () => {
     const labels = Array.from({ length: first.page.of }, (_, n) =>
       MenuTree.question(framed, { kind: 'place', page: n })!.place!.rows.map(r => r.label)).flat();
     expect(labels.filter(l => /^(Take|Ask (him|her|them) )/.test(l))).toEqual([]);
-    expect(labels).toEqual(expect.arrayContaining(['a cord of rings', 'a moonstone', 'Talk to Faz',
+    expect(labels).toEqual(expect.arrayContaining(['Look at a cord of rings', 'Look at a moonstone', 'Talk to Faz',
       'Talk to Osmund Pyle']));
     // Inside each talk, the ask to join says whom.
     const joins = t.journey.choices().filter(c => /join|come with you/.test(c.full)).map(c => c.full);

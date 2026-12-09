@@ -90,8 +90,8 @@ describe('World › The loft kept', () => {
     // The home's own acts lead in it (OR-7794): the bed, the chest, the shelf and the friend waiting up there.
     const four = t.glance.acts.map(a => a.label);
     expect(four).toContain('Sleep in your own room');
-    expect(four).toContain('the chest at the foot of your bed');
-    expect(four).toContain('the shelf over the bed');
+    expect(four).toContain('Look at the chest at the foot of your bed');
+    expect(four).toContain('Look at the shelf over the bed');
     expect(four).toContain('Talk to Thea');
   });
   // One projection (OR-7795): the loft at rest is told by the engine's lines, within its budget, at a phone's width as
