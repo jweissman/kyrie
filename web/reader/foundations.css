@@ -170,3 +170,32 @@
 .calling-figure.figure-whole image { image-rendering: pixelated; }
 @media (min-resolution: 2dppx) { .calling-figure.figure-icon image { image-rendering: pixelated; } }
 @media (min-resolution: 4dppx) { .calling-figure.figure-tiny image { image-rendering: pixelated; } }
+/* ---- A card of the arcana, the design system's element (CardFace, OR-8188; the owner, 10 December: "a black-bordered
+   rounded edge kind of treatment, or slight 3-d motion design"): wherever a card shows, a card's proportions (128 by
+   200), its face on black within a black border and rounded corners, a hairline of the page's edge round it so that
+   the black reads on dark glass. An old master's painting is cut by the card's crop; a black card's cell is drawn at a
+   whole multiple of its pixels, never smoothed (a whole fraction, where the card is smaller, an even mean). The face
+   alone leans toward the hand (CardTilt: --card-rx, --card-ry) and eases back; the card's box keeps its place, and no
+   colour moves. No light, glow or shadow behind it. Where the reader asks for less motion, it never leans. ---- */
+.card-face { all: unset; box-sizing: border-box; display: block; position: relative; aspect-ratio: 16 / 25;
+  perspective: 700px; -webkit-tap-highlight-color: transparent; }
+button.card-face { cursor: zoom-in; }
+button.card-face:focus-visible { outline: 1px solid var(--edge-strong); outline-offset: 3px; border-radius: 10px; }
+.card-face .card-leaf { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  background: #000; border: 3px solid #000; border-radius: 9px; box-shadow: 0 0 0 1px var(--edge-strong);
+  transform: rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
+  transition: transform 480ms cubic-bezier(.2, .7, .2, 1); }
+.card-face:hover .card-leaf { transition-duration: 140ms; }
+.card-face .card-picture { display: block; }
+.card-face .card-cell, .card-whole-cell { position: relative; overflow: hidden; flex: none; }
+.card-face .card-cell img, .card-whole-cell img { position: absolute; left: 0; width: 100%; max-width: none;
+  display: block; image-rendering: pixelated; }
+.card-face .card-cell.halved img { image-rendering: auto; }
+@media (prefers-reduced-motion: reduce) { .card-face .card-leaf { transform: none; transition: none; } }
+/* A card opened whole (CardWhole): its picture uncropped over the whole screen on a dark ground, its name small under
+   it; put away by a press anywhere, Escape or Backspace. */
+.card-whole { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; align-content: center;
+  gap: 14px; padding: 16px; background: rgb(6, 7, 9); cursor: zoom-out; }
+.card-whole-painting { display: block; max-width: 100%; max-height: calc(100dvh - 88px); object-fit: contain; }
+.card-whole-name { margin: 0; font: 500 13px/1.3 var(--do); letter-spacing: var(--track-label);
+  text-transform: uppercase; color: var(--ivory); }

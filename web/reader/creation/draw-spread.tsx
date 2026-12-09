@@ -1,19 +1,17 @@
-import type { CSSProperties } from 'react';
 import type { CreationCard, CreationStep } from '../../../src/creation/creation-flow';
 import type { DrawnFace } from '../../../src/creation/card-draw';
 import { Typography } from '../../../src/presentation/typography';
 import { Presses } from '../../../src/presentation/press';
 import { HeldPress } from '../held-press';
-import { Shell } from '../shell';
-import { Figures } from './figures';
+import { CardFace } from '../card-face';
 
 // A step the engine hints as a draw (CreationPresent 'draw', CardDraw: the owner, 1 December, "it isn't clear you're
 // picking cards, and what they do is muted"): the cards dealt, drawn large, side by side on a wide page and one after
 // another across a phone's, the step's own cards in the menu's order (Set the cards aside is the menu's alone). A card
 // the engine says is face down is drawn as its back and nothing else; a press turns it over, as its row's does (the
 // making's choice 'face', the engine's to keep); turned, it is its face (a painting of the corpus cropped as the
-// engine says, or a black card's figure), its numeral and its name, and its two lines as the engine labels them, as
-// large as its name. Where the engine holds the choice, a hold on the card takes it, as a hold on its row does. The
+// engine says, or a black card's own pixels: drawn as every card is, CardFace, OR-8188), its numeral and its name, and
+// its two lines as the engine labels them, as large as its name. Where the engine holds the choice, a hold on the card takes it, as a hold on its row does. The
 // page invents nothing: no animation of a turn, no deck, no control of the card's own.
 export class DrawSpread {
   static View({ step, lit, consider, turn, choose }: { step: CreationStep; lit: string;
@@ -40,20 +38,12 @@ export class DrawSpread {
   }
   static Face({ card: c, face }: { card: CreationCard; face: DrawnFace }) {
     return <>
-      <span className={`draw-picture${face.figure ? ' black' : ''}`} aria-hidden="true"
-        {...face.painting ? { style: DrawSpread.crop(face) } : {}} {...face.placeholder ? { 'data-placeholder': true } : {}}>
-        {face.figure && <Figures.View figure={face.figure} size="whole" className="draw-figure" />}</span>
+      {face.picture ? <CardFace.View picture={face.picture} className="draw-picture" />
+        : <span className="draw-picture" aria-hidden="true" />}
       <span className="draw-title">{face.numeral && <span className="draw-numeral">{face.numeral}</span>}
         <b className="draw-name">{Typography.curl(c.name)}</b></span>
       <dl className="draw-lines">{face.lines.map(([k, v]) => <div key={k}><dt>{k}</dt>
         <dd>{Typography.curl(v)}</dd></div>)}</dl>
     </>;
-  }
-  // The painting as the card's face: covering the card, centred where the engine's crop of it is centred (its
-  // fractions of the painting's width and height), so that a card drawn squarer on a phone keeps its proportions.
-  static crop(face: DrawnFace): CSSProperties {
-    const { x, y, w, h } = face.crop ?? { x: 0, y: 0, w: 1, h: 1 };
-    return { backgroundImage: `url("${Shell.url(face.painting!)}")`, backgroundSize: 'cover',
-      backgroundPosition: `${Math.round((x + w / 2) * 100)}% ${Math.round((y + h / 2) * 100)}%` };
   }
 }

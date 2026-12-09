@@ -233,6 +233,7 @@
 :root [data-theme="folio"] .character .skill-line { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
 :root [data-theme="folio"] .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
 :root [data-theme="folio"] .character .kit .pack-chosen .pack-large { width: 56px; height: 56px; }
+:root [data-theme="folio"] .character .kit .pack-chosen .card-face.pack-large { width: auto; height: 100px; }
 :root [data-theme="folio"] .character .kit .pack-chosen h4 { font-size: var(--fs-body); }
 /* Who they are: the persona's four quarters side by side, each its name small over its words, read as a line of prose. */
 :root [data-theme="folio"] .character .persona { margin-top: 10px; border-top: 1px solid var(--edge); }

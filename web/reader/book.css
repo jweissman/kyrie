@@ -381,6 +381,10 @@
 .pack-chosen { padding: 4px 0 0; }
 .pack-chosen .pack-large { display: block; width: 128px; height: 128px; object-fit: contain; margin: 0 0 10px;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4)); }
+/* A card carried is drawn as a card (CardFace, OR-8188): the plate's height, a card's width; chosen, a card's own
+   size, opened whole at a press; no shadow behind it. */
+.pack-plate > .card-face { height: 100%; }
+.pack-chosen .card-face.pack-large { width: auto; height: 200px; filter: none; }
 .pack-chosen h4 { margin: 0 0 4px; font: 400 26px/1.15 var(--told); color: var(--ivory); }
 .pack-chosen .pack-note { margin: 0 0 8px; font: 500 11.5px/1.4 var(--do); letter-spacing: .14em; text-transform: uppercase;
   color: var(--dim); }
@@ -438,4 +442,5 @@
 .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
 .character .kit .pack-owner > h3 { display: none; }
 .character .kit .pack-chosen .pack-large { width: 72px; height: 72px; }
+.character .kit .pack-chosen .card-face.pack-large { width: auto; height: 150px; }
 .character .kit .pack-chosen h4 { font-size: 20px; }

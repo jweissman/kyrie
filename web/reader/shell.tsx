@@ -4,6 +4,7 @@ import { Scenery } from '../../src/ui/scenery';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { Stage } from './stage/stage';
 import { Flame } from './stage/flame';
+import { CardWhole } from './card-whole';
 import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { Guidance } from './guidance';
 import { OracleMark } from './oracle-mark';
@@ -76,6 +77,7 @@ export class Shell {
           style={{ '--plate': `url(${Plates.url(was)})` } as CSSProperties} />}
         <div className="frame"><Flame.View app={app} />{children}</div>
         <EncyclopediaOverlay.View app={app} />
+        <CardWhole.View />
         <OracleMark.View app={app} />
         <GameMark.View app={app} />
         {app.props.query.has('safe') && <div className="safe-zone" data-region="safe-zone" aria-hidden="true" />}
