@@ -283,8 +283,13 @@ Feature: Spellcasting
     When: M22-beta, Instruments
 
   @OR-8290 @P2 @requirement
-  Scenario: The eight specialist paths at the second level, the SRD's schools
-    Wanted: A mage's path at the second level one of eight: the Scholar (generalist) or a specialist of a school (the Elementalist, the Warden, the Summoner, the Seer, the Charmer, the Veiled, the Bone-Reader, the Shaper), each one more prepared spell a level of its school and one or two schools given up. Acceptance: a fragment for each path, its extra slot cast and its given-up school refused; supersedes OR-8167's two paths | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+  Scenario: The Scholar's specialisation in a school, the SRD's specialist wizard
+    Wanted: Beside the mage's two paths of 10 December (the Scholar and the Elementalist, OR-8167), a Scholar may
+      specialise in a school once: the Evoker, the Warden, the Summoner, the Seer, the Charmer, the Veiled, the
+      Bone-Reader or the Shaper, each one more prepared spell a level of its school and one or two schools given up;
+      the generalist one more spell known a level. Acceptance: a fragment for each school, its extra slot cast and its
+      given-up school refused | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      doc/design/arcane-paths-2026-12-12.md)
     Status: open (12 Dec)
     When: M22-beta, Game
 
