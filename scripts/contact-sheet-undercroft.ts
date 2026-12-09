@@ -52,8 +52,11 @@ export class SheetUndercroft {
         return d.settle();
       case 'light': return d.pick(c => /^light:.*torch/.test(c.id), 'a torch');
       case 'aim': return d.pick(c => c.id.startsWith('follow:'), 'the aim to take up');
+      // Asked along at the row's press where it is titled so (OR-8017), else in his talk.
       case 'novice':
-        await d.pick(c => c.id.endsWith('novice#talk'), 'the novice'); await d.choose('Ask'); return d.away();
+        await d.pick(c => c.id.endsWith('novice#talk'), 'the novice');
+        if ((await d.inspect()).choices.some(c => c.label.startsWith('Ask'))) { await d.choose('Ask'); }
+        return d.away();
       case 'search': return d.choose('Search');
       case 'barrow': return d.choose('Into the barrow');
       case 'fought':
