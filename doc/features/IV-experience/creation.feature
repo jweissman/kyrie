@@ -594,8 +594,11 @@ Feature: Character creation
 
   @OR-8188 @P2 @requirement
   Scenario: The tarot cards drawn as cards: their image, a black rounded border, a slight motion
+    Spec: test/small/card-faces.test.ts
+    In: the cards' faces
+    Test: are drawn by the one treatment wherever a card shows
     Wanted: A card treatment for the tarot cards (the arcana): the card's own image brought to the page where today none is; a black border with rounded corners; a slight three-dimensional motion on hover or tilt that moves no row and no words, and never flashes (test/small/no-flash); one treatment wherever a card is drawn (creation, the character page, an item's focus). Acceptance: a contact sheet at 1280 and 390 of a card in creation and on the character page, held by its contrast ratchet | the owner, 10 December (asks/2026-12-10-character-page.md)
-    Status: open (10 Dec)
+    Status: closed (12 Dec, cards-1219): every card's own face (the old master's, cropped as a card; the black cards' pixel art, crisp) in one card frame, a black border and rounded corners, a slight tilt that moves no row nor words and none under reduced motion; opened whole to its painting, full screen (CardWhole); the contact sheet at 1280 and 390 looked at
     When: M22-beta, Game
 
   @OR-8178 @P2 @requirement
@@ -612,7 +615,7 @@ Feature: Character creation
       reference dungeon's and the woods' treasure tables (Deem). Acceptance: a fragment where carrying each raises its
       quality and wearing it raises it more, and the tables' census holds each card | the owner, 10 December
       (asks/2026-12-10-character-page.md)
-    Status: open (11 Dec)
+    Status: open (11 Dec); 12 Dec, built and landed (arcana-1219, batch5: test/small/lesser-arcana; Hope given by Lambert's brother, Time by Garrick Thorne, Autumn in the grand tier); Spring, Summer and Faith wait for the quests that give them
     When: M22-beta, World
 
   @OR-8194 @P3 @requirement
