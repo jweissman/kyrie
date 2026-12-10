@@ -59,9 +59,18 @@ export class AimRoute {
   private static holding(campaign: Campaign, screen: Screen, named: Set<string>): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const mine = new Set([screen.place.id, ...Spatial.ancestry(byId, screen.place.id).map(e => e.id)]);
-    // The journeys the company knows, as the map sets out for them (none are listed from inside: CN-02): not every
-    // town the country's roads reach, which the map does not draw (OR-880).
-    const known = new Set(Itineraries.drawnJourneys(campaign, screen.region).map(d => d.id));
+    // The towns and sites holding what the aim names, in its order: the candidates.
+    const holders = [...named].flatMap(id => {
+      const to = id === campaign.playerActor ? undefined : this.known(campaign, screen, id);
+      return to ? Spatial.ancestry(byId, to).filter(e => ['settlement', 'site'].includes(e.space?.kind ?? '')
+        && !mine.has(e.id)).map(e => e.id) : [];
+    });
+    if (!holders.length) { return undefined; }
+    // Of those, the journeys the company knows, as the map sets out for them (none are listed from inside: CN-02):
+    // not every town the country's roads reach, which the map does not draw (OR-880). Asked of the candidates alone.
+    const asked = new Set(holders);
+    const known = new Set(Itineraries.drawnJourneys(campaign, screen.region, { only: asked.has.bind(asked) })
+      .map(d => d.id));
     for (const id of named) {
       const to = this.known(campaign, screen, id);
       if (!to || id === campaign.playerActor) { continue; }

@@ -381,9 +381,12 @@ export class Itineraries {
   // The journeys the map sets out for: where the company could set out for, and of the towns and march-stones its
   // roads go to, those the map draws (see onMap). Never a town the map does not show (OR-880: the way out of a
   // building toward an aim had led toward any town the country's roads reach).
-  static drawnJourneys(campaign: Campaign, region: RegionChart | undefined): Itinerary[] {
-    const leads = this.destinations(campaign);
-    return [...leads, ...this.onMap(this.roads(campaign, leads), region)];
+  // Of only the places a reader asks after (on.only), each planned alone: the way out of a building toward an aim asks
+  // whether one or two towns are among them, and had planned a journey to every road and destination the company
+  // knows on every act to answer it, a map drawn or not (about 13 ms an act: the owner, 13 December).
+  static drawnJourneys(campaign: Campaign, region: RegionChart | undefined, on: Laying = {}): Itinerary[] {
+    const leads = this.destinations(campaign, on);
+    return [...leads, ...this.onMap(this.roads(campaign, leads, on), region)];
   }
   private static onMap(roads: Itinerary[], region: RegionChart | undefined): Itinerary[] {
     if (!region) { return roads; }
