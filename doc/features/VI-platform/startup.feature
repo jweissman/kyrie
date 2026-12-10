@@ -662,9 +662,18 @@ Feature: Start-up and loading
       neared, the world installed whole equal to it (OR-3181's oracle) | the owner, 13 December ("keep going on
       the perf work"); the reference game's ruling (deterministic and lazily realised, the world still living
       where unvisited)
-    Status: open (13 Dec)
-    How: the region's company files per settlement (RegionWriter.company) written as held placements where they
-      are beyond the company's hex; the catch-up kept within OR-2403's costs; measured by the fresh begin's
-      creature count and time, the world gate (bun run quantity) unchanged
+    Status: open (13 Dec) · **13 Dec, found on starting it:** the stories are not where the people are. Of wren's
+      twelve placements that may wait, one is held (players): the rest read as 0 hexes off, because their word is
+      told in the first town's taproom, shrine and shop (the unquiet tower's site is 4 to 9 hexes away), and a word
+      imports its story's hook facts (ScenarioWord.of), so a story cannot wait while its word is installed. Dropping
+      the words to let them wait by their own places alone held two more (the tower, brood hollow), took the
+      creatures only from 676 to 664, and made the begin slower (7.5-8.2 s against 4.4; not yet explained, likely
+      the take-up). The people are the country module's own: the settlements' residents and the region's company,
+      written whole as one installation
+    How: the country itself split into installable units (each settlement beyond the company's hex, and the deep
+      sites, written by RegionWriter as units of their own), held back and taken up on approach as placements are;
+      the word's hooks declared where its carriers are, so that a story may wait while its word is told; the
+      catch-up kept within OR-2403's costs; measured by the fresh begin's creature count and time, the world gate
+      (bun run quantity) unchanged
     When: M22-beta, Instruments
 
