@@ -1,4 +1,5 @@
 import type { Land } from './land/terrain';
+import { Bearings } from '../rules/bearings';
 
 // What can be seen from somewhere high (Mission 17's vantage points): each place of a region on the land in sight of
 // it, by the lie of the land between, near or far. The eye stands a little above the land where it is (on a crag, a
@@ -20,7 +21,6 @@ export class Vantage {
   static readonly top = 0.04;
   // Land that stands only a little above the line is rolling country, seen over.
   static readonly rolling = 0.03;
-  static readonly bearings = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
   // Those of the places that can be seen from a cell, nearest first, as many as are told (most): by eye, or through a
   // spyglass those past the edge of sight (glass).
   static seen(land: Land, from: number, places: { id: string; cell: number }[],
@@ -48,9 +48,7 @@ export class Vantage {
     return true;
   }
   // A direction as it is said, from where the eye stands (north up, as the map has it).
-  static bearing(dx: number, dy: number): string {
-    return this.bearings[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8]!;
-  }
+  static bearing(dx: number, dy: number): string { return Bearings.of(dx, dy); }
   // How far off, as a view says it (ObservationView's reach: the page says it as LineMoments.reaches does), and in
   // words.
   static readonly reaches = { near: 'not far off', off: 'some way off', far: 'a long way off',

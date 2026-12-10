@@ -1,5 +1,5 @@
 import { AuthoredLand } from '../world/authored-land';
-import { Vantage } from '../world/vantage';
+import { Bearings } from '../rules/bearings';
 import { LandModel } from './land-model';
 import type { Entity, Module } from 'kyr-lang';
 import type { ExitRow, PlaceRef } from './screen-types';
@@ -16,7 +16,7 @@ export class Headings {
       const to = LandModel.tract.test(e.destination.id) ? chart.places[e.destination.id] : undefined;
       if (to === undefined || to === from) { return e; }
       const [a, b] = [this.at(from, chart.width), this.at(to, chart.width)];
-      return { ...e, bearing: Vantage.bearing(b[0] - a[0], b[1] - a[1]) };
+      return { ...e, bearing: Bearings.of(b[0] - a[0], b[1] - a[1]) };
     });
   }
   // Which way one stretch of open country lies from where the company stands, if both are on the land (see of).
