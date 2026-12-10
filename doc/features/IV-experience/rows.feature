@@ -1097,3 +1097,45 @@ Feature: Rows, lenses and the frame
     Wanted: Juice for pressing a row, done so many times that it must reward in itself, and an unlocking most of all: a long press that shudders, prismatic glass where the indicator is a gradient of several colours (OR-125), and kinds of press conceived for kinds of act: a heavy pull, a complex mechanism investigated, a huge door knocked on, a press contested against an opponent or a crowd, a triple press to rap on a door or cast knock. The engine names the kind of press as a render hint; the page plays it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
     Status: open (13 Dec; with OR-125)
     When: M22-beta, Game
+
+  @OR-8542 @P1 @defect
+  Scenario: Scattered coins are gathered in one act, in the scene
+    Wanted: Collecting scattered coins is not a single action, and their taking goes to the item focus page, which is forbidden since it is not the resting scene. Acceptance: a heap or a scatter of coins gathered by one act from the scene's menu, its count told; no focus page for it | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: with OR-8133: the scene's own act (take_pile) for coins, the focus page not drawn for them
+    When: M22-beta, Game
+
+  @OR-8545 @P0 @defect
+  Scenario: Menu rows are the frame's alone: no quasi-rows on the character sheet
+    Wanted: The character sheet draws quasi-menu rows of its own. Menu rows are on every page, embedded by the page's frame; there are no other interactive items, and they are never hidden by a fold or a scroll (as a component: an absurd number of options may scroll within it). Acceptance: no interactive element outside the frame's menu on any page, held by a contact-sheet census and the design-system check (OR-8547) | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: a census of interactive elements outside the frame's menu (scripts/contact-sheet-geometry.ts' row breach, widened); the sheet's own controls made the frame's rows
+    When: M22-beta, Game
+
+  @OR-8547 @P1 @defect
+  Scenario: No icon in a menu row's label; a pre-production build fails on one
+    Wanted: Icons are mixed into the labels of menu rows, which the design system forbids. Acceptance: a label holding a glyph or an icon is refused by the engine's row check, and in a pre-production build (a query flag the browser walk sets) the page throws, so that one quick browser walk meets it and fails | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: the label rule in the engine's rows (every selectable row has an intelligible label), and a strict mode for the page the walks turn on
+    When: M22-beta, Game
+
+  @OR-8546 @P1 @defect
+  Scenario: The Options page rethought whole
+    Wanted: The Options page is miserable on mono, worse on the Spectrum: it does not work and is deeply unpleasant. Acceptance: an engine page with no more than four promoted rows, its settings said plainly, seen on mono at 1280 and 390 and on the Spectrum, the owner's verdict asked | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: a design pass with contact sheets before and after; Options as an engine page (Every screen is an engine page)
+    When: M22-beta, Game
+
+  @OR-8548 @P1 @defect
+  Scenario: The Spectrum shows all its options at once, under one line or none
+    Wanted: On the Spectrum, Options needs every option seen at once; its header takes two rows (one is enough, none better); the menu is fixed hard to the bottom (it would float a little above it); and far more than four menu rows are shown, against the basic principle. Acceptance: no Spectrum page over four promoted rows; Options one list on one screen; a one-line header or none | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: the Spectrum's frame (ZxFrame) and its Options page; the four-row census extended to the Spectrum's frames
+    When: M22-beta, Game
+
+  @OR-8549 @P2 @defect
+  Scenario: "Westernesse" is not said on every page
+    Wanted: The setting's name is said everywhere and on every page. Acceptance: the product's identity small and once (the title's hard right, AGENTS.md), never a page's header | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: a census of the name on the frames of the golden walk
+    When: M22-beta, Game

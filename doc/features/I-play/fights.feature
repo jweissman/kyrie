@@ -658,3 +658,17 @@ Feature: Fights that cost
     Wanted: Combat active and engaging by default: the player controls the hero alone at first (a companion's casting and items in hand only at a certain intimacy, later), everyone else acting by themselves on a clock; the acts chosen go into a queue; automations that answer a condition, each role or archetype beginning with one (a healer heals one at 20%, a tank strikes the highest defence, a skirmisher the lowest hit points), the player able to set them | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
     Status: open (13 Dec; after the fast combat simulation, OR-8477)
     When: M22-beta, Game
+
+  @OR-8543 @P1 @defect
+  Scenario: A bed and a place to rest can be found, and a safehouse set up
+    Wanted: It is impossible to find a bed or a place to rest, much less to set up a safehouse. Acceptance: in the reference town a bed to be had (the inn's, paid), a place to rest outdoors (a camp, its risk), and a way to make a place one's own (the home of the basic fantasy: OR-7792), each found from the scene's menu | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: the reference town's inn and the camp offered where they are; the home's first form
+    When: M22-beta, Game
+
+  @OR-8544 @P1 @direction
+  Scenario: Combat dangerous and understandable, never dull: the OSR posture
+    Wanted: Combat is still incomprehensibly boring and terminally dull. The lead's call: slow and lethal, not a rush to level 3; fights the player can read before joining, choose against (parley, flight, a bout) and win by a plan, never by grinding; the dullness fixed in the fight's grammar and stakes (OR-8489, the active fight on a clock), magic users kept alive by companions and by choosing their fights | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Status: open (13 Dec)
+    How: OR-8477 (a fast combat simulation) then OR-8489; the reference fights read against the encounter budget (OR-8129)
+    When: M22-beta, Game
