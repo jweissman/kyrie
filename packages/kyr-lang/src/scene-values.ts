@@ -125,7 +125,9 @@ export class SceneValues {
     if (press) { action.press = press; }
     action.requires = this.condition(a.requires);
     if (minutes) { action.minutes = Number(minutes); }
-    if (check) { action.resolve = ModuleWriter.call('check', check[1]!, check[2]!, check[3]!); }
+    // The check its Kyr puts (`Resolve check(actor, …).`), the call as its line reads it: a call the dialect writes,
+    // not a name the engine reads (test/engine-names).
+    if (check) { action.resolve = { kind: 'call', name: 'check', args: [check[1]!, check[2]!, check[3]!] }; }
     const bound = new Set(['actor']);
     if (a.values.success.length) { action.success = Guards.read(`Action ${a.id}`, a.values.success, bound); }
     if (a.values.failure.length) { action.failure = Guards.read(`Action ${a.id}`, a.values.failure, bound); }
