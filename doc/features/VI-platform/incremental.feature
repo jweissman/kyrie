@@ -509,3 +509,19 @@ Feature: Incremental computation
       before this one proves it | the owner, 7 December (asks/2026-12-07-maturity-path.md, Cut C)
     Status: open (7 Dec)
     When: M22-beta, Instruments
+
+  @OR-8432 @P1 @requirement
+  Scenario: A journey leg under 5 ms, its watches' rules asked only for what changed
+    Wanted: A leg of the golden walk's journeys whole (Travel.step) under 5 ms median, from 17 on CI (the night's
+      quality, 48501573705: 3.4 times the target, the furthest of the three over) and 17.5-22.2 here (walk-timings,
+      three runs). By its receipts a leg's mean is the act's execute 28, the frame told 28, its narration 25 and what
+      it expands 12 ms; by profile (one walk, 23 legs) most of a leg is its watches (WatchLoop.pass, 30% of it), and
+      of them the world's rules (CampaignTick.rules, 20%: the rules' instances 12, those fired 14), then reading what
+      interrupts it (ArrivalAttention, 8%) and the world's kept reads (WorldReads.of, 9%), each already incremental
+      (RuleWakes, RuleHolds, ReadDependents) and spread over many small pieces; no one cut halves it. The next is the
+      frame told after each leg (28 ms) kept while nothing it read changed (OR-7967's section kept), then a watch's
+      rule pass asked only of the rules a change since the last pass wakes, measured by walk-timings over alternating
+      runs | the coordinator's round 27 (10 December)
+    Status: open (10 Dec, turn-1210): measured; the decision 17 ms on CI against 15 (1.1 times; 26-31 here), a turn
+      setting out on no journey 63 against 30 (2.1 times; 95-108 here), a leg 17 against 5 (3.4 times; 17.5-22.2 here)
+    When: M22-beta, Instruments
