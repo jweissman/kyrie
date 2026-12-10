@@ -650,3 +650,21 @@ Feature: Start-up and loading
       and into it kept by another life's start: every file equal byte for byte. The oracle any keeping of the writing
       must pass; it passes on today's keeping (CountryWritings, RegionHeld, WorldDrawings)
     When: M22-beta, Instruments
+
+  @OR-8490 @P1 @requirement
+  Scenario: A fresh start realises the first town's hex, the rest of the country held back until neared
+    Wanted: A fresh start makes the whole country at once: 676 people on wren (the company's hex, region__s1, holds
+      91 of them; the other settlements, lands and deep sites the rest), with their creatures made (233 ms), their
+      facts projected (163 ms) and placed (180 ms), and the region's files written whole (715 ms), of a fresh
+      process's 4.2-4.3 s begin (13 December, the lead's profile of one begin in a fresh process, warm parse store).
+      What the start makes is held to where the company can reach: the other settlements, lands and deep sites
+      held back as placements (OR-6680's take-up, between frames at a recorded step), each realised when first
+      neared, the world installed whole equal to it (OR-3181's oracle) | the owner, 13 December ("keep going on
+      the perf work"); the reference game's ruling (deterministic and lazily realised, the world still living
+      where unvisited)
+    Status: open (13 Dec)
+    How: the region's company files per settlement (RegionWriter.company) written as held placements where they
+      are beyond the company's hex; the catch-up kept within OR-2403's costs; measured by the fresh begin's
+      creature count and time, the world gate (bun run quantity) unchanged
+    When: M22-beta, Instruments
+
