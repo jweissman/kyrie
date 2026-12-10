@@ -15,6 +15,11 @@
    "since": "2026-11-27",
    "why": "\"what pulls after an aim > offers the asking that would tell of somewhere\" passes alone (5 of 5) and failed under the machine's load in three unrelated gates in a night (the rules gate twice, a docs-only commit; the combat builder's test:small twice), at 2.9 to 4.0 s: a walk that runs near its time bound when other suites share the machine",
    "lower": "the asking found by AimSuccessor over a Tiny world where nothing known leads anywhere, its offered row asserted directly, without walking the first town"
+  },
+  "test/crossing-batched.test.ts": {
+   "since": "2026-12-13",
+   "why": "a count of projections and settles (expected 2) read as 4 on main's CI run 48452750623 for 26c131534, a batch that touched no installation code; green on that job's re-run and three times in a row locally: the count moves with what else a loaded worker has projected",
+   "lower": "test/small/install-batched, the batch's fragment (its comment's own), already on push; the crossing's whole world nightly"
   }
  }
 }
