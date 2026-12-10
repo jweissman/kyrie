@@ -5,6 +5,7 @@ import { Asking } from './asking'; import { QueryModes } from './query-modes'; i
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff';
 import { ForkedMap } from './forked-map';
+import { SharedFacts } from './shared-facts';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -301,27 +302,31 @@ export class World {
   }
   private add(key: string, call: Call) {
     let named = this.byName.get(call.name);
-    if (!named) { named = new Map(); this.byName.set(call.name, named); this.owned.add(call.name); }
+    if (!named) { named = new SharedFacts<Call>(); this.byName.set(call.name, named); this.owned.add(call.name); }
     if (!named.has(key)) { this.sum(key, 1); this.count++; }
     named.set(key, call);
   }
   private put(key: string, m: Measure) {
     let named = this.measuresByName.get(m.call.name);
-    if (!named) { named = new Map(); this.measuresByName.set(m.call.name, named); this.ownedMeasures.add(m.call.name); }
+    if (!named) {
+      named = new SharedFacts<Measure>(); this.measuresByName.set(m.call.name, named);
+      this.ownedMeasures.add(m.call.name);
+    }
     if (!named.has(key)) { this.measureCount++; }
     named.set(key, m); this.sum(`${key}=${m.value}`, 1);
   }
-  // Copy-on-write: a forked world shares per-name maps with its parent until it first writes that name.
-  // Each copied with its line (FactLineage), so that what is read of it after is read off what it was copied from.
+  // Copy-on-write: a forked world shares per-name maps with its parent until it first writes that name, and then
+  // shares what it holds still, keeping its own writes apart (SharedFacts, OR-8437: a move had copied all of `at`).
+  // Each with its line (FactLineage), so that what is read of it after is read off what it was derived from.
   private named(name: string): Map<string, Call> {
     if (this.owned.has(name)) { return this.byName.get(name)!; }
-    const from = this.byName.get(name), own = new Map(from ?? []);
+    const from = this.byName.get(name), own = SharedFacts.of(from);
     FactLineage.derived(from, own); this.byName.set(name, own); this.owned.add(name);
     return own;
   }
   private namedMeasures(name: string): Map<string, Measure> {
     if (this.ownedMeasures.has(name)) { return this.measuresByName.get(name)!; }
-    const from = this.measuresByName.get(name), own = new Map(from ?? []);
+    const from = this.measuresByName.get(name), own = SharedFacts.of(from);
     FactLineage.derived(from, own); this.measuresByName.set(name, own); this.ownedMeasures.add(name);
     return own;
   }
