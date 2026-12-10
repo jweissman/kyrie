@@ -653,3 +653,8 @@ Feature: Fights that cost
       fight sheet's end at 1280: the banshee's blow that felled Naivara, "The fight is lost.", what it cost
     When: M22-beta, Game
 
+  @OR-8489 @P1 @direction
+  Scenario: A fight is active: the hero in the hand, the rest on a timer
+    Wanted: Combat active and engaging by default: the player controls the hero alone at first (a companion's casting and items in hand only at a certain intimacy, later), everyone else acting by themselves on a clock; the acts chosen go into a queue; automations that answer a condition, each role or archetype beginning with one (a healer heals one at 20%, a tank strikes the highest defence, a skirmisher the lowest hit points), the player able to set them | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Status: open (13 Dec; after the fast combat simulation, OR-8477)
+    When: M22-beta, Game

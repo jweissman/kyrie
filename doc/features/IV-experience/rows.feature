@@ -1068,3 +1068,32 @@ Feature: Rows, lenses and the frame
       the landing at Lowmouth's lenses folded, the diamond filled with the knowledge blue the look lens holds
     When: M22-beta, Game
 
+  @OR-8484 @P1 @defect
+  Scenario: A row's title is one line, on every client
+    Wanted: A row's title spilled onto two lines, unreadable on the clients narrower than the page. Acceptance: every row's title one line at 1280 and 390 and on the Spectrum and the terminal, a title too long for its row refused where it is written (a lint, OR-139's) and held by the contact sheets' geometry (a breach of its own) | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8485 @P1 @defect
+  Scenario: Every row is one height, its inside composed
+    Wanted: Inside a row, a wide empty middle with its title and marks pressed to its edges, sometimes not fitting; a subtitle broken onto two lines made its row taller than the others. Acceptance: every row of a menu one height whatever it bears; a subtitle one line, cut and never broken; the row's parts set by one composition with no empty middle; held by the contact sheets' geometry (rows of one menu of unequal height a breach); seen at 1280 and 390 | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8486 @P1 @requirement
+  Scenario: No solid rounded right border on a row
+    Wanted: The solid rounded right-border effect on a row removed, and any hint of it, for now. Acceptance: no row in any state draws a right border, a rounded right edge or a shade standing for one; the colour grammar's spec holds it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8487 @P2 @requirement
+  Scenario: A row is spare: few rows carry a subtitle
+    Wanted: What is inside a row is spare; few rows carry a subtitle. Acceptance: a census of the subtitles the golden walk's menus draw, held by a ratchet that only falls | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8488 @P2 @direction
+  Scenario: Pressing a row is satisfying, and an unlocking is felt
+    Wanted: Juice for pressing a row, done so many times that it must reward in itself, and an unlocking most of all: a long press that shudders, prismatic glass where the indicator is a gradient of several colours (OR-125), and kinds of press conceived for kinds of act: a heavy pull, a complex mechanism investigated, a huge door knocked on, a press contested against an opponent or a crowd, a triple press to rap on a door or cast knock. The engine names the kind of press as a render hint; the page plays it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Status: open (13 Dec; with OR-125)
+    When: M22-beta, Game
