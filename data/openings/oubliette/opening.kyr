@@ -24,9 +24,6 @@ Module oubliette "The mill at the ford" {
   // default): a fact the life knows from the start, said in the dark after Morrow's threat, and read by a deed that wins
   // Wenna and by a line later play says.
   Initially Assert established(why_{reason}). Initially Assert knows(party, why_{reason}).
-  Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.".
-  // Wenna, out with the company while Aled hangs, leaves it over him, and is found under the wheel.
-  Observe wenna_bitter near wenna of wenna when grudge(wenna, party) "Wenna Hale sits under the wheel and will not look at you.".
   // Who joins comes along: their standing place let go by a rule, so that the act that wins them is not a way gone.
   // Won by word, she comes in the same act (the teleplay's gap list: never a second "Ask to join").
   Rule wenna_won when willing(wenna, party) and not travelsWith(wenna, party) and not companyFull(party) {

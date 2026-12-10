@@ -1173,3 +1173,16 @@ Feature: Authoring forms and their lint
       fragment (test/small/scene-values) fact for fact as its Kyr's; its twin written by ModuleWriter.query, so the
       core's generated Kyr does not rise (178 sites, 119 read back)
     When: M22-beta, Instruments
+
+  @OR-8436 @P2 @requirement
+  Scenario: How someone is seen near them, said in the cast's words
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: hands the cast, a PERSON page and a persona over as the parser's own Persons
+    Sources: OR-8097's census, its second form (the coordinator's round 33, 10 December)
+    Status: closed (10 Dec, leak-1210): a cast entry's `seen when <words>: …` (theirs, <id>_seen) or `seen <name>
+      when <words>: …` (<id>_<name>) is an observation of them, told near them, its condition in the glossary's words
+      (SceneCast.seen; SceneValues.observe near); words the glossary lacks said at the line (test/small/scene-flow).
+      The oubliette's two of Wenna (wenna_seen, wenna_bitter) move into its cast, its Kyr beside the script 8
+      statements to 6; the cast's fragment fact for fact as its Kyr's; the core's generated Kyr holds (178, 119)
+    When: M22-beta, Instruments

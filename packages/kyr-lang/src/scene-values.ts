@@ -64,14 +64,18 @@ export class SceneValues {
   // What is told where it holds (Observe): the parser's own field for its line, its condition the author's words as
   // the dialect said them in Kyr (read as a predicate is where it is written). Its spans are its twin's: a fault in its
   // condition is placed by its Kyr read again (SceneMap.placing, OR-8391).
+  // near: told near someone, wherever they are, of them (about), as the cast's `seen:` lines are (OR-8436).
   static observe(o: { id: string; place: string; when: When; text: string; aspect?: string; sense?: string;
-    teaches?: string }): string {
-    const kyr = `Observe ${o.id} at ${o.place}${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}`
+    teaches?: string; near?: boolean }): string {
+    const kyr = `Observe ${o.id} ${o.near ? 'near' : 'at'} ${o.place}${o.near ? ` of ${o.place}` : ''}`
+      + `${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}`
       + ` when ${this.words(o.when)} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
     // A slot the world fills before it is compiled (`{held_lying}`) is no condition yet: its line stays its Kyr.
     if (/\{\w+\}/.test(this.words(o.when))) { return kyr; }
-    const value = { id: o.id, place: o.place, when: this.condition(o.when), text: o.text,
-      ...o.aspect ? { aspect: o.aspect } : {}, ...o.sense ? { sense: o.sense } : {},
+    // In the parser's order (ModuleParser.Observation): where, when, what is told, of whom, how.
+    const value = { id: o.id, place: o.place, ...o.near ? { anchor: 'near' } : {}, when: this.condition(o.when),
+      text: o.text, ...o.near ? { about: o.place } : {}, ...o.aspect ? { aspect: o.aspect } : {},
+      ...o.sense ? { sense: o.sense } : {},
       ...o.teaches ? { teaches: o.teaches } : {} };
     return ModuleSource.field({ field: 'observation', value }, kyr, this.of('Observe'));
   }

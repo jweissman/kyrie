@@ -58,6 +58,11 @@ export class SceneCast {
     const initially: string[] = [];
     for (const b of e.parts) {
       const text = b.kind === 'plain' ? b.text : b.kind === 'speech' ? `${b.speaker}. ${b.words}` : '';
+      // How they are seen near them, and while what holds (OR-8436): `seen when <words>: …` (theirs, <id>_seen), or
+      // `seen <name> when <words>: …` (<id>_<name>), each an observation of them, its condition in the glossary's
+      // words.
+      const seen = /^seen(?:\s+([a-z]\w*))?(?:\s+when\s+(.+?))?:\s*(.+)$/.exec(text);
+      if (seen) { initially.push(this.seen(e, seen, { file, line: b.line })); continue; }
       const said = /^(\w+)(?:\s+(in|on|at)\s+(.+?)\s+when\s+(.+)|:\s*(.+))$/.exec(text);
       if (said && this.lines[said[1]!.toLowerCase()]) {
         const word = this.lines[said[1]!.toLowerCase()]!;
@@ -123,6 +128,10 @@ export class SceneCast {
     else { throw new Error(`${by.file.file}:${by.line}: ${part}: no part of who they are reads it`); }
   }
   private static add(parts: Part[], kyr: string, field: Part['field']): void { parts.push({ kyr, field }); }
+  private static seen(e: Entry, m: RegExpExecArray, at: { file: SceneFile; line: number }): string {
+    const when = m[2] ? SceneHeads.said(m[2], at.file.file, at.line).replace(/\byou\b/g, 'party') : 'true';
+    return SceneValues.observe({ id: `${e.id}_${m[1] ?? 'seen'}`, place: e.id, near: true, when, text: m[3]!.trim() });
+  }
   private static someone(words: string, by: { file: SceneFile; names: SceneNames; line: number }): string {
     const id = by.names.person(words);
     if (!id) { throw new Error(`${by.file.file}:${by.line}: ${words}: no one the cast names`); }
