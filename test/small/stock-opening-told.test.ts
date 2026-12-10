@@ -32,6 +32,20 @@ describe('a stock opening\'s own first lines, told while the world is drawn', ()
     expect(StockOpenings.told({ ...o, manifest: { ...o.manifest, told: 'the pit, lit: its first three voices' } }))
       .toBeUndefined();
   });
+  // Told to every life, they are the lines every life hears: a line guarded besides the page's own condition (an
+  // origin's reason) is some lives' only, and not counted among them (the oubliette's rebuild: the loft's reason had
+  // been told over the dark to every life).
+  it('counts only the lines every life hears among a page\'s first voices', async () => {
+    const o = await StockOpenings.load(Scenarios.source(), 'oubliette');
+    const source = ['Observe cell_1 at cell as sound when (unlit(cell)) "\'Awake?\' says Moll."',
+      'Observe cell_2 at cell as sound when (unlit(cell)) and (knows(party, why_loft)) "\'The loft, was it?\'"',
+      'Observe cell_3 at cell as felt when (unlit(cell)) "Cold stone."',
+      'Observe cell_4 at cell as sound when (unlit(cell)) "\'Noon, then.\' says Moll."'].join('\n');
+    const told = (n: string) => StockOpenings.told({ ...o, source,
+      manifest: { ...o.manifest, told: `the cell: its first ${n}` } });
+    expect(told('two voices')?.beats).toEqual(['\'Awake?\' says Moll.', '\'Noon, then.\' says Moll.']);
+    expect(told('three voices')).toBeUndefined();
+  });
   // The first place goes on after them (Prologue.dark): the lines here that say what the wait told are left out of
   // it, by their ids; where the wait told nothing (the adit, an origin's opening), nothing is.
   it('leaves what the wait told out of the first place, and nothing where it told nothing', async () => {

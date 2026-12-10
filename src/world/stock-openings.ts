@@ -89,15 +89,19 @@ export class StockOpenings {
       : undefined;
   }
   // A page's first voices (`the pit, dark: its first three voices`): the lines heard on it, as its script lowers them
-  // (its observations heard as a sound, in their order); none where the page holds fewer.
+  // (its observations heard as a sound, in their order); none where the page holds fewer. Told over the dark to every
+  // life, whatever its origin, they are the lines every life hears there: those held by the page's own condition
+  // alone, its least guarded. A line guarded besides (an origin's reason: `[when your reason is the loft]`) is some
+  // lives' only, and is not counted (the oubliette's rebuild: the loft's reason had been told to every life).
   private static voices(source: string, told: string): (string | undefined)[] {
     const m = /^(.+?):\s*its first (\w+) voices?$/.exec(told.trim());
     const n = m ? ['one', 'two', 'three', 'four', 'five', 'six'].indexOf(m[2]!) + 1 : 0;
     if (!m || n < 1) { return [undefined]; }
     const page = SceneNames.ident(m[1]!);
-    const heard = [...source.matchAll(new RegExp(`\\bObserve ${page}_\\d+ at \\S+ as sound when [^"]*"([^"]+)"`, 'g'))]
-      .map(x => x[1]);
-    return heard.length >= n ? heard.slice(0, n) : [undefined];
+    const heard = [...source.matchAll(new RegExp(`\\bObserve ${page}_\\d+ at \\S+ as sound when ([^"]*?) "([^"]+)"`, 'g'))]
+      .map(x => ({ when: x[1]!.split(/\)\s+and\s+\(/).length, text: x[2] }));
+    const least = Math.min(...heard.map(h => h.when)), every = heard.filter(h => h.when === least).map(h => h.text);
+    return every.length >= n ? every.slice(0, n) : [undefined];
   }
   static async load(base: BundleSource, id: string): Promise<StockOpening> {
     const index = base.resolve(this.library);

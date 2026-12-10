@@ -680,3 +680,16 @@ Feature: Openings
     Wanted: The constrained opening's promises measured on every reference start and held as ratchets: acts to the first fight, to the first companion, to the open world; and the opening's contest telegraphed (what is contested, by whom, why it matters) on its first pages; every Atlas colour met in it. Acceptance: a census of the three counts on the reference seeds, each under its bound; the colours the opening shows counted | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8384 @P2 @defect
+  Scenario: A page's first voices told over the dark are the lines every life hears there
+    Spec: test/small/stock-opening-told.test.ts
+    In: a stock opening's own first lines, told while the world is drawn
+    Test: counts only the lines every life hears among a page's first voices
+    Sources: the oubliette's rebuild (the lead, 9 December): `told: "the pit, dark: its first three voices"` counted the
+      page's heard lines in order, the loft's reason (a guarded line) among them, so every life was told it over the
+      dark, whatever its origin
+    Status: closed (9 Dec, scene-traps-1209): StockOpenings.voices counts only the heard lines held by the page's least
+      guarded condition; a line guarded besides (an origin's reason) is some lives' only, and is not counted. The
+      oubliette's manifest (its first one voice) is told as before
+    When: M22-beta, Instruments
