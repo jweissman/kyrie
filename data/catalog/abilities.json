@@ -330,7 +330,7 @@
         {
           "kind": "apply",
           "status": "asleep",
-          "duration": 10,
+          "duration": { "kind": "deem", "expression": "10 * #castingLevel" },
           "target": "enemies",
           "hitDice": 4,
           "save": {
@@ -349,7 +349,7 @@
         "srd35": "spell:sleep",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Sleep (doc/architecture/mission-22/srd-proving-cases.md, case 14): first level, a burst (the rules' areas: everyone in the place it falls on, friend or foe), four Hit Dice of them, fewest first, none of five or more (HitDicePool; a Kyr creature's Hit Dice are its level), a Will save to negate (the sleep save, made with Wisdom, which the undead are proof against), at case 7's difficulty for a first-level spell. A blow that wounds wakes the sleeper (the asleep condition's own). Converted: a minute, ten rounds, at every casting level (Kyr's durations do not grow with the caster: the SRD's is a minute a level); outside a fight, ten watches (FieldUse). Omitted: the sleeper helpless (a blow at one is an ordinary blow); the nearest first among equals (the fight's order). Before, Orsino's third level, every foe, three rounds, against 16 + the caster's level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Sleep (doc/architecture/mission-22/srd-proving-cases.md, case 14): first level, a burst (the rules' areas: everyone in the place it falls on, friend or foe), four Hit Dice of them, fewest first, none of five or more (HitDicePool; a Kyr creature's Hit Dice are its level), a Will save to negate (the sleep save, made with Wisdom, which the undead are proof against), at case 7's difficulty for a first-level spell. A blow that wounds wakes the sleeper (the asleep condition's own). It lasts a minute a casting level (Lasting). Outside a fight FieldUse keeps the same countdown on the world's clock. Omitted: the sleeper helpless (a blow at one is an ordinary blow); the nearest first among equals (the fight's order). Before, Orsino's third level, every foe, three rounds, against 16 + the caster's level; Kyr had then kept ten rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "chain_lightning": {
@@ -718,8 +718,15 @@
     "resist_fire": {
       "name": "Resist Fire",
       "kind": "spell",
-      "description": "Lay a hand on yourself or one of the company, and fire's heat is held off them for the fight: ten less from every burn.",
-      "effect": "Apply fire_resistant to ally for 20 turns.",
+      "description": "Lay a hand on yourself or one of the company, and fire's heat is held off them for ten minutes for every level you have: ten less from every burn.",
+      "effects": [
+        {
+          "kind": "apply",
+          "status": "fire_resistant",
+          "duration": { "kind": "deem", "expression": "100 * #castingLevel" },
+          "target": "ally"
+        }
+      ],
       "cost": 1,
       "spell": { "tradition": "divine", "level": 2, "domain": "life", "school": "abjuration" },
       "source": {
@@ -727,7 +734,7 @@
         "srd35": "spell:resist-energy",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Resist Energy, against fire (doc/architecture/mission-22/srd-proving-cases.md, case 38): second level, its school abjuration beside Life, on the caster or one ally (the creature touched), fire-resistant: ten off each blow of fire (a flat resistance, the new resist modifier). Converted: ten at every casting level (the SRD's twenty from the seventh and thirty from the eleventh omitted: a condition's amount does not read its caster); the fight, twenty rounds, where the SRD's is ten minutes a level; fire alone, where the SRD's caster chooses the energy. Its save is the SRD's harmless one. Before, Orsino's fireproof (half of fire's harm) for three rounds."
+        "notes": "The SRD's Resist Energy, against fire (doc/architecture/mission-22/srd-proving-cases.md, case 38): second level, its school abjuration beside Life, on the caster or one ally (the creature touched), fire-resistant: ten off each blow of fire (a flat resistance, the new resist modifier), for ten minutes a casting level (Lasting). Converted: ten at every casting level (the SRD's twenty from the seventh and thirty from the eleventh omitted: a condition's amount does not read its caster); fire alone, where the SRD's caster chooses the energy. Its save is the SRD's harmless one. Before, Orsino's fireproof (half of fire's harm) for three rounds; Kyr had then kept twenty rounds at every casting level."
       }
     },
     "protection_from_evil": {
@@ -801,7 +808,7 @@
         {
           "kind": "apply",
           "status": "paralyzed",
-          "duration": 5,
+          "duration": { "kind": "deem", "expression": "#castingLevel" },
           "target": "enemy",
           "targetTrait": "humanoid",
           "save": {
@@ -821,7 +828,7 @@
         "srd35": "spell:hold-person",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Hold Person (doc/architecture/mission-22/srd-proving-cases.md, case 18): one humanoid, second level, its school enchantment beside Law, a Will save to negate at case 7's difficulty, and a new save on each turn the held one loses to it, a success ending it (ShakingOff). Converted: five rounds, a fifth-level caster's, at every casting level (the SRD's is a round a level). Omitted: the held helpless. Before, Orsino's three rounds against 20 + the caster's level, saved with Strength, once. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Hold Person (doc/architecture/mission-22/srd-proving-cases.md, case 18): one humanoid, second level, its school enchantment beside Law, a Will save to negate at case 7's difficulty, and a new save on each turn the held one loses to it, a success ending it (ShakingOff), for one round a casting level (Lasting). Omitted: the held helpless. Before, Orsino's three rounds against 20 + the caster's level, saved with Strength, once; Kyr had then kept five rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "paralyzing_touch": {

@@ -79,6 +79,16 @@ describe('the SRD fidelity census', () => {
     const off = { ...listed, spell: { ...listed.spell, level: listed.spell.level + 1 } };
     expect(SpellFidelity.row('fireball', 'fireball', off).level.verdict).toBe('differs');
   });
+  it('compares durations at four casting levels instead of calling every long duration equal', () => {
+    expect(SpellFidelity.row('sleep', 'sleep').duration)
+      .toEqual({ verdict: 'exact', ours: '10/50/100/200 rounds', theirs: '10/50/100/200 rounds' });
+    expect(SpellFidelity.row('hold_person', 'hold-person').duration)
+      .toEqual({ verdict: 'exact', ours: '1/5/10/20 rounds', theirs: '1/5/10/20 rounds' });
+    expect(SpellFidelity.row('resist_fire', 'resist-energy').duration)
+      .toEqual({ verdict: 'exact', ours: '100/500/1000/2000 rounds', theirs: '100/500/1000/2000 rounds' });
+    expect(SpellFidelity.row('armor', 'mage-armor').duration.verdict).toBe('converted');
+    expect(SpellFidelity.row('calm_emotions', 'calm-emotions').duration.verdict).toBe('converted');
+  });
   it('does not borrow a level or save difficulty from an unrelated class or domain', () => {
     const cloudkill = SpellFidelity.row('cloudkill', 'cloudkill');
     expect(cloudkill.level).toEqual({ verdict: 'differs', ours: '5', theirs: 'not on Clr list' });

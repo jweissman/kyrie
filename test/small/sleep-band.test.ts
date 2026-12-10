@@ -101,10 +101,11 @@ describe('Sleep cast over a band outside a fight', () => {
     const t = await Tiny.start(run('rats'), { party: [enchanter], seed: 'lull' });
     await t.play('Have Ysabel cast Sleep over the rats');
     expect(fell(t)).toBe(false);
-    // Ten rounds, ten watches outside a fight (FieldUse: as many watches as turns).
+    // At Ysabel's fifth level, the SRD's minute a level is fifty rounds and therefore fifty watches outside a fight
+    // (FieldUse: as many watches as turns).
     await t.play('Wait an hour');
     expect(band(t).every(c => c.state.conditions.some(s => s.id === 'asleep'))).toBe(true);
-    await t.play('Wait an hour');
+    for (let hour = 1; hour < 9; hour++) { await t.play('Wait an hour'); }
     expect(band(t).some(c => c.state.conditions.some(s => s.id === 'asleep'))).toBe(false);
     expect(fell(t)).toBe(true);
   });
