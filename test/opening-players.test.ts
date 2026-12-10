@@ -35,3 +35,39 @@ describe('the opening, played cold', () => {
     console.log(`the cold walk: out of the adit in ${turns} turns`);
   }, 240000);
 });
+
+// The oubliette's yard is no place to talk Morrow round (the owner's playtest, 12 December, night, OR-8376): the band's
+// generic parleys (inhabitants.kyr: ask them to let you by, warn them off, say you are after the same thing) had been
+// offered there, and one that succeeded made Morrow tolerate the company while the ford road stayed shut "while Morrow
+// holds the yard", with nothing to do. The opening says the band already spoken to (spokenTo, opening.kyr), so no
+// parley is offered; the yard is fought for, or left by the wheel-slot. Played as the gold leads, from the pit.
+class Yard {
+  static readonly parley = /^(talk_round|face_down|pass_off)\(/;
+  static rows(s: Said): Said['offer']['primary'] { return [...s.offer.primary, ...s.offer.rest]; }
+  static async reached(): Promise<Said['offer']['primary'] | undefined> {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', '7', '--as', 'human/fighter/Odo',
+      '--opening', 'oubliette']));
+    const runner = new Runner(journey.session);
+    let said = await Yard.ask(runner, '{"look":true}');
+    for (let n = 0; n < 30 && said && journey.session.campaign.running; n++) {
+      if (said.at === 'region__s1_oubliette_yard' && said.moment !== 'fight') { return Yard.rows(said); }
+      const id = said.led?.[0] ?? Yard.rows(said)[0]?.id;
+      if (!id) { return undefined; }
+      said = await Yard.ask(runner, JSON.stringify({ act: id }));
+      while (said?.moment === 'fight') { said = await Yard.ask(runner, '{"act":"fight:through"}'); }
+    }
+    return undefined;
+  }
+  static async ask(runner: Runner, line: string): Promise<Said | undefined> {
+    const said = await runner.ask(line);
+    return 'error' in said ? undefined : said;
+  }
+}
+describe('the oubliette\'s yard', () => {
+  it('offers Morrow no generic parley, and goes on by the fight or the wheel-slot', async () => {
+    const yard = await Yard.reached();
+    expect(yard).toBeDefined();
+    expect(yard!.filter(r => Yard.parley.test(r.does ?? r.id)).map(r => r.label)).toEqual([]);
+    expect(yard!.some(r => /Morrow/.test(r.label))).toBe(true);
+  }, 120_000);
+});

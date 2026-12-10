@@ -65,6 +65,12 @@ describe('Character › The calling as an instrument', () => {
     expect(note).toMatch(/^<aside class="calling-note" data-region="note" data-note="monk"/);
     expect(note).toContain('<span>The Encyclopedia of Imbar</span><span>Callings</span>');
     expect(note).toContain('data-region="statbox"');
+    // Brief, never scrolled (OR-8371): its six alone, no lines nor levels, its account one paragraph without heads.
+    expect(note).toContain('class="book-scores"');
+    expect(note).not.toContain('data-region="levels"');
+    expect(note).not.toContain('book-lines');
+    expect(note).not.toContain('run-in');
+    expect(note.match(/class="book-(lede|para)"/g)).toHaveLength(1);
   });
   it('once taken, stands for the life tiny in the rail, and at its icon size in the life made', () => {
     const e = made();
