@@ -98,7 +98,7 @@ CORWIN. The House would protect its own. It has a guard-boat in Orsett. For thir
 SITUATION redeem-the-bond
 > [id redeem_the_bond] [if bonded] [when at(latch, site) and owesHouse(actor) >= 1] Redeem the House's bond at the Tolleth desk, thirty coin
 *Latch strikes it through in red. 'Paid,' he writes, and then, because he is a decent young man in an indecent trade, 'with thanks.'*
-(time 1) (pay 30 gold) (Increase quantity(latch, gold) by 30.) (Set owesHouse(actor) to 0.)
+(time 1) (pay Corwin Latch 30 gold) (Set owesHouse(actor) to 0.)
 ---
 EVENT raid_ends when raidLanded(party) and not raidTurned(party) and not raided(party) and watch(clock) >= raidAt(house) + 30
 (raided) (Retract at(raiders, ness_quay).) (raiders to nowhere)

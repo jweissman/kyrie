@@ -55,7 +55,7 @@ SITUATION lc-recon-reported at green
 SITUATION lc-buy-scout
 > [id lc_buy_scout] [unless lcReconBought] [unless lcReconReported] [unless lcRoadTold] [unless lcTruce] [when at(lc_road_scout, site) and able(lc_road_scout) and not lc_recon_fighting()] Pay the scout two coin to leave the road alone
 *She weighs the coins, then folds the scrap of paper into her pocket. 'I can look for work farther west.' She goes without reporting.*
-(10 minutes) (pay 2 gold) (Increase quantity(lc_road_scout, gold) by 2.) (lcReconBought) (lc_road_scout leaves)
+(10 minutes) (pay the Ferryman's road scout 2 gold) (lcReconBought) (lc_road_scout leaves)
 ---
 EVENT lc_recon_withdraws when lcTruce(party) and at(lc_road_scout, ?place) and able(lc_road_scout) and not lc_recon_fighting()
 (Retract at(lc_road_scout, ?place).)

@@ -7,6 +7,13 @@ Phrase clue(who: group, clue: clue, thread: thread) reads "+1 Clue [{thread}]", 
   Assert knows(who, clue). Assert clueOn(clue, thread).
 }
 Phrase gold(who: group, n: integer) reads "+{n} gold", "{n} gold more" { Increase quantity(who, gold) by n. }
+// Gold paid to someone: taken from whoever pays and given to them, in one act, so that the gold's way to where it goes
+// is the phrase's, never an author's second line (OR-6504; the trust contract: the gold stays continuous to its
+// destination). Its one reading names the payee first ("pay Widow Arkle 6 gold"): "6 gold to Widow Arkle" reads as a
+// move too (test/small/phrase-collisions). A narrower reading than `pay`'s, so it stands before it.
+Phrase payTo(who: group, n: integer, person: person) reads "pay {person} {n} gold" needs quantity(who, gold) >= n {
+  Decrease quantity(who, gold) by n. Increase quantity(person, gold) by n.
+}
 Phrase pay(who: group, n: integer) reads "-{n} gold", "pay {n} gold" needs quantity(who, gold) >= n {
   Decrease quantity(who, gold) by n.
 }

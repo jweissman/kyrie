@@ -180,4 +180,4 @@ ABEL. Two hundred Swale ewes at Hawsfold, and the tups, and the gimmers, (beat) 
 *He blows his nose.*
 ABEL. You'll be good to them.
 *Somewhere on the fells, two hundred ewes that were a lie this morning are the truth.*
-(time 2) (pay 40 gold) (Increase quantity(abel, gold) by 40.) (Assert abelSold(abel).) (flockReal)
+(time 2) (pay Abel Haws 40 gold) (Assert abelSold(abel).) (flockReal)

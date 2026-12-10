@@ -55,7 +55,7 @@ SITUATION pay-gant
 *Kemble counts it, writes a receipt, and sands it.*
 SILAS. Master Harker will be gratified. He had quite given up hope of Sir Lionel.
 *He does not look surprised that anyone would pay thirty coin for Sir Lionel Gant. Nothing surprises Kemble.*
-(2 minutes) (pay 30 gold) (Increase quantity(harker, gold) by 30.) (Assert gantPaid(gant).) (Assert gantFree(gant).)
+(2 minutes) (pay Master Josias Harker 30 gold) (Assert gantPaid(gant).) (Assert gantFree(gant).)
 ---
 // Or get him to the Clink, at night, when the bailiffs have gone home.
 PERSON bailiffs: the bailiffs, at hay_stairs

@@ -51,7 +51,7 @@ EVENT hand_broken_fine once when handBroken(callow_bargain) and brokeHand(party)
 SITUATION pay-restitution
 > [id pay_restitution] [unless restitution] [unless pilloried] [when exposedCried(lisk) and flockCase()] Pay Master Harker back his thirty, and thirty more for the trouble, before the Reeve
 *Sixty coin, counted into Kemble's hands in front of the whole Fair, and the hand is unmade. Harker takes it without a word. You are poorer than you came, and free.*
-(1 minutes) (pay 60 gold) (Increase quantity(harker, gold) by 60.) (restitution) (Assert handBroken(flock_bargain).)
+(1 minutes) (pay Master Josias Harker 60 gold) (restitution) (Assert handBroken(flock_bargain).)
 ---
 EVENT flock_rest_paid once when flockLanded(lisk) and earnestTaken(party)
 (30 gold more) (Decrease quantity(harker, gold) by 30.)

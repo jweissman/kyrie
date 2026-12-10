@@ -82,7 +82,7 @@ SITUATION borrow-register
 > [id borrow_register] [if you know register_known] [unless registerLent] [when at(doody, site)] Pay Parson Doody a shilling to borrow the old register
 *A shilling in the brass bowl.*
 DOODY (sneezing). Bring it back. It's a historical document.
-(1 minutes) (pay 1 gold) (Increase quantity(doody, gold) by 1.) (registerLent) (Assert lends(doody, old_register, actor).)
+(1 minutes) (pay Parson Doody 1 gold) (registerLent) (Assert lends(doody, old_register, actor).)
 > [id cloth_register] [if you know register_known] [unless registerLent] [when at(doody, site) and craft(actor, craft_faith)] Ask Parson Doody, as one of the cloth, to lend you the old register
 *'Brother,' says Doody, or 'Sister,' and wipes his nose, and gives it you. 'The cloth must stick together. Nobody else will.'*
 (1 minutes) (registerLent) (Assert lends(doody, old_register, actor).)

@@ -76,7 +76,7 @@ SITUATION pay-postage with faith
 > [id pay_postage] [if you know page_held] [when not pageGot(party)] Pay Faith Penny three coin postage due on the Keys' page
 *Faith Penny counts the coins twice, enters them, and stamps the register with a stamp cut from a cork. Then she goes into NEWS, OLDER and comes back with a folded sheet of ordinary paper, ordinary-sized, which looks absurd in the drift, like a moth in a barn.*
 FAITH (with enormous satisfaction). Postage paid. Tell Ludovic Flatt the Post has been waiting ninety-one years for him to grow up.
-(pay 3 gold) (Increase quantity(faith, gold) by 3.) (Assert pageGot(party).) (+1 score_page)
+(pay Faith Penny 3 gold) (Assert pageGot(party).) (+1 score_page)
 > [id plead_postage] [if you know page_held] [when not pageGot(party) and not pleadedPage(party)] Argue to Faith Penny that a letter to oneself was never posted
 *Faith Penny opens her mouth, and shuts it, and looks at the register.*
 FAITH. It was addressed. But it was not sent anywhere. It went from him to him. It was never in the post. It was in a cupboard that happened to be the post.
@@ -214,7 +214,7 @@ SITUATION pay-riser
 MA. One up, paid!
 *The cry goes up the cliffs from family to family and comes back down, faint, from the top:*
 MA. One up, paid!
-(pay 1 gold) (Increase quantity(riser, gold) by 1.) (riser_ladders is paid)
+(pay Ma Riser 1 gold) (riser_ladders is paid)
 ---
 EVENT ladders_retoll when hour(clock) == 0 and state(riser_ladders, paid) and not freeLadders(party)
 (riser_ladders is tolled)
