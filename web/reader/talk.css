@@ -223,10 +223,6 @@
   .talk .sitter { height: clamp(160px, 28vh, 420px); }
   .talk:has(.sitter.unpainted) .sitter { height: auto; }
   .talk .dialogue { max-height: none; overflow: visible; }
-  /* A band of its own for the game's mark at the page's top, as the frame reserves the menu's column (OR-8300): what
-     was said scrolls up under the band's edge, never under the mark (it had at 390, "You ask the tinker's daughter"
-     under Game). The painting starts under the band. */
-  .talk { box-sizing: border-box; border-top: calc(env(safe-area-inset-top) + 40px) solid var(--ground); }
 }
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */

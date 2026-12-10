@@ -578,7 +578,7 @@
 }
 /* On a phone the foes close set (OR-8306, the lead: "three wolves should not take a third of a phone"): a small
    likeness (--plate, below), the name and the bar on one line, what it means to do under them; the hand keeps the room
-   for its rows. */
+   for its rows. The company's line under them on the dark, as the cards are. */
 @media (max-width: 600px) {
   :root .fight.layout-field .foes .fighter.faced.faced { display: flex; flex-wrap: wrap; align-items: center;
     column-gap: 10px; row-gap: 2px; }
@@ -587,10 +587,8 @@
   :root .fight.layout-field .foes .fighter.faced > :is(.tags, .intent, .intent-held) { flex: 0 0 100%; }
   :root .fight.layout-field .foes .fighter.faced > :is(.tags:not(:has(.part)), .intent-held) { display: none; }
   :root .fight.layout-field .foes { gap: 4px; }
+  :root .fight.layout-field .side.company { background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
 }
-/* The company's line on the dark at every size, as the foes' cards are (one down, its name in the dim ink, had stood at
-   4.46:1 over the bailey's painting at 820 by 1180, and at 3.9 on a phone). */
-:root .fight.layout-field .side.company { background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
 /* What is told on the dark at every size, never on the painting showing through beneath it (OR-506, as the scene's
    panel and a conversation's words): the older blows in the faint ink and what is coming in the dim had stood at 2.7
    and 3.9:1 over the bailey's painting at 1280 by 800, once the contact sheets' hour walk came to its fight. */
