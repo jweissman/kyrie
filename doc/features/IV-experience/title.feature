@@ -481,3 +481,8 @@ Feature: The title and Play
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
     In: Interface › The encyclopedia, brought back subtly
     Test: opens the ancestries and the perks in the frame, each a chapter and each thing a page
+
+  Scenario: asks which book first, the referee's guide once a life has gone past its first few scenes, in both clients
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: asks which book first, the referee's guide once a life has gone past its first few scenes, in both clients
