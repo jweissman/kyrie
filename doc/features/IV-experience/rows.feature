@@ -962,11 +962,11 @@ Feature: Rows, lenses and the frame
   @OR-8400 @P1 @defect
   Scenario: One light lit tells once, and lights one thing
     Wanted: In the screen census (scripts/quality/screen-census.ts), every first hour's first dark (warrior 8, mage 8, monk 8, thief 9 at region__s1_ud) shows one press, "Odo: light your torch" (or candle), telling two lights on one screen: "Odo lights your torch." and "Odo lights a torch.", both light_item's own result line. Either one act lights two of the carrier's lights (a torch burnt for nothing) or the one act is told twice; each such screen is crowded (17 clauses) and the quality gate's words, crowded screens and sentences of no sense all read it. Acceptance: one press, one light lit and one line, in a fragment; the four screens no longer crowded | the lead, 13 December (the quality gate out of band: words 1021 > 978, crowded 20 > 15, unsensed 279 > 217)
-    Note: 13 Dec: the first line is the act's own echo, made from its row's label ("Odo: light your torch"), not the
-      act's Result (removing light_item's Result changed nothing); the second is the light's condition beginning
-      (torchlit's "{target} lights a torch.", data/catalog/conditions.json). The begins line must stay (a light lit with
-      no act of the player's, "Brann lights a torch." at a fight's start: fight-begun.ts); the mend is where an act's
-      echo meets its consequences: an echo whose own consequence restates it (Words.restates, widened past "you" and
-      past the article: "your torch" and "a torch") is not said. The lantern's light_lamp doubles the same way
+    Note: 13 Dec, corrected: not the act's Result (removed, with the parse store off: KYRIE_PARSE_STORE=0, both lines
+      still told) and not a talk echo (Words.echo is talk's alone). The order on the screen is a light, the ledge's
+      description, a second light, more description: two events in one move, likely the light and then the walk going
+      on (a continuance) into a second dark where another light is lit, or the light's condition (torchlit's begins,
+      "{target} lights a torch.") told for an event of its own. To find first: the move's events in order
+      (campaign.history between the two screens), before any mend
     Status: open (13 Dec)
     When: M22-beta, Game
