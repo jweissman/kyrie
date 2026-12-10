@@ -8,6 +8,9 @@
 //   ... --countries: the life begun into its country kept on disk (CountryCache's store, OR-7774), made first in a
 //   process of its own for another company (an elf ranger), as a player's earlier life had made it
 //   ... --title: the terminal's New Game, Set out now at once (from the worlds made ahead where they are)
+//   ... --kept: --countries, read as the kept-country start's six stages (OR-7850): the country restored, its drawing
+//   taken up, who comes installed (by its parts), the joined check, the settling and the first frame, and what is
+//   left of the start outside them
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -29,7 +32,24 @@ export class StartStages {
   // Into a country kept (OR-7850): its drawing taken, its kits placed, the country taken up, who comes installed, the
   // facts settled and the joined whole checked.
   static readonly tallied = ['install', 'compiled kept', 'parse', 'parse kept', 'creature', 'region', 'bind', 'kits',
-    'world', 'drawing', 'placed', 'country', 'company', 'settle', 'joined', 'campaign', 'session', 'screen', 'leaf', 'menu', 'observe', 'rows'] as const;
+    'world', 'drawing', 'placed', 'country', 'company', 'settle', 'joined', 'campaign', 'session', 'screen', 'leaf', 'menu', 'observe', 'rows',
+    'prepare', 'populate', 'project', 'rules settled'] as const;
+  // The kept-country start's stages, each from what one start tallied (OR-7850); who comes installed by its parts
+  // (its modules loaded and compiled, their creatures made, joined to the world, placed, projected and settled).
+  static cost(s: Stages, k: string): number { return s[`cost: ${k}`] ?? 0; }
+  static kept(s: Stages): Stages {
+    const c = StartStages.cost.bind(StartStages, s), company = c('company');
+    const parts = { load: c('install'), creatures: c('creature'), prepare: c('prepare'), populate: c('populate'),
+      project: c('project'), 'rules settled': c('rules settled') };
+    const counted = c('install') + c('prepare') + c('populate') + c('project') + c('rules settled');
+    const named = { '1 restore': c('country'), '2 drawing': c('world'), '3 company install': company,
+      '4 joined check': c('joined'), '5 settle': c('settle'), '6 first frame': s['first frame told'] ?? 0 };
+    const sum = Object.values(named).reduce((a, b) => a + b, 0);
+    return { ...Object.fromEntries(Object.entries(named).map(([k, v]) => [`kept ${k}`, v])),
+      ...Object.fromEntries(Object.entries(parts).map(([k, v]) => [`kept 3 · ${k}`, v])),
+      'kept 3 · the rest': company - counted, 'kept: outside the six': (s['to the first frame'] ?? 0) - sum,
+      'kept: to the first frame': s['to the first frame'] ?? 0 };
+  }
   // One start, its stages in ms.
   static async once(countries?: string, as?: string): Promise<Stages> {
     if (countries) { PlayTool.countries = new CountryCache(StartSnapshotFiles.open(process.cwd(), countries)); }
@@ -89,9 +109,10 @@ if (import.meta.main) {
     process.exit(0);
   }
   const i = a.indexOf('--runs'), n = i >= 0 ? Number(a[i + 1]) : 5;
-  const dir = a.includes('--countries') ? mkdtempSync(join(tmpdir(), 'kyrie-countries-')) : undefined;
+  const dir = a.includes('--countries') || a.includes('--kept') ? mkdtempSync(join(tmpdir(), 'kyrie-countries-')) : undefined;
   if (dir) { StartStages.runs(1, 'once', [dir, 'elf/ranger/Bera']); }
-  const runs = a.includes('--title') ? StartStages.runs(n, 'title') : StartStages.runs(n, 'once', dir ? [dir] : []);
+  const all = a.includes('--title') ? StartStages.runs(n, 'title') : StartStages.runs(n, 'once', dir ? [dir] : []);
+  const runs = a.includes('--kept') ? all.map(r => StartStages.kept(r)) : all;
   if (dir) { rmSync(dir, { recursive: true, force: true }); }
   console.log(a.includes('--json') ? JSON.stringify(runs) : `${'stage'.padEnd(44)} ${'p50'.padStart(6)} ${
     'p95'.padStart(6)}\n${StartStages.table(runs)}`);
