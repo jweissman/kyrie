@@ -141,3 +141,9 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       the blow with its average, the die, the armour and who goes first under the head, then up to two harms the member
       can use, strongest first, each by its line and average (BattleLines); contact sheets of the character walk at
       1280x800 and 390x844, looked at, none below AA
+
+  @OR-8373 @P1 @requirement
+  Scenario: The character page as a game's hero screen, not an administrative sheet
+    Wanted: A huge image of the hero intruding from beyond the viewport, their name as the huge title, quick vitals; clear sections for each kind of thing that belongs there (perks, gear, bonds, knowledge…), compact, never scrolled; a lookbook entry of several heroes at different levels to judge it by. Acceptance: the lookbook entry looked at; a cold aesthetic evaluation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game

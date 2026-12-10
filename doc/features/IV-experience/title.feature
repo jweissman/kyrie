@@ -457,3 +457,9 @@ Feature: The title and Play
     Spec: test/features/interface/embers-varied.pin.test.ts
     In: Interface › The embers varied
     Test: is the same field from the same seed
+
+  @OR-8372 @P2 @requirement
+  Scenario: The embers alive: wind, flicker, snap, heat; and the tiny gradient at the foot
+    Wanted: The title's embers motion-designed: gusts of wind, flicker, the snap of a spark, intensity and heat, mobile and powerful, still nothing behind the title (no glow, no band); the owner's earlier tiny gradient at the bottom tried and judged against distraction. Acceptance: the embers looked at in motion; the frame budget held | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
