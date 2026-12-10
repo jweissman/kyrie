@@ -73,11 +73,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       // Each by their likeness, and one led with for something also among the acts (the owner, 12 November), no more.
       expect(Object.values(people).every(n => n <= 2)).toBe(true);
       expect((await MonoBrowser.metrics(page)).scroll).toBe(false);
-      // Turned to someone: the conversation's leave-taking is on the screen, and still is after a question.
+      // Turned to someone: the conversation's leave-taking is on the screen, and still is after a question. The row
+      // that turns to your brother is titled by what he is led for, and asks it at that press (OR-2324): the
+      // question is asked as the talk opens (OR-8415: the spec had looked for it among the rows after).
       await driver.pick(c => /#talk$/.test(c.id) && /brother|drover__son/i.test(c.label + c.id), 'your brother');
       expect((await driver.inspect()).mode).toBe('talk');
+      expect(await page.locator('.dialogue').innerText()).toMatch(/what he means to do/);
       expect(await Frame.inView(page, '.dialogue .leave .act')).toBe(true);
-      await driver.pick(c => /^Ask what he means/.test(c.label), 'what he means to do');
+      // His answer goes on: asked to, and the leave is still in view.
+      const on = (await driver.inspect()).choices.find(c => /to go on$/.test(c.label));
+      if (on) { await driver.pick(c => c.id === on.id, 'him to go on'); }
       expect([(await MonoBrowser.metrics(page)).scroll, await Frame.inView(page, '.dialogue .leave .act')])
         .toEqual([false, true]);
       // A book is a page of its own under the head, scrolled within itself.

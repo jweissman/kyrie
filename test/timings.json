@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/brother-turned.test.ts": 13210,
     "test/gold-rounds.test.ts": 283072,
     "test/gold-rounds-b.test.ts": 255839,
     "test/adventures-entered.test.ts": 254492,
@@ -47,7 +48,7 @@
     "test/action-flat.test.ts": 13800,
     "test/action-hours.test.ts": 723,
     "test/advancement.test.ts": 18834,
-    "test/adventure-library.test.ts": 21434,
+    "test/adventure-library.test.ts": 7330,
     "test/adventure-names.test.ts": 11320,
     "test/after-by-way.test.ts": 201,
     "test/aim-continuation.test.ts": 9,
@@ -867,6 +868,7 @@
     "test/thing-kept.test.ts": 11231,
     "test/thing-nowhere.test.ts": 985,
     "test/thrume-depth.test.ts": 15886,
+    "test/thrume-placed.test.ts": 12210,
     "test/thrume.test.ts": 32288,
     "test/tie-order.test.ts": 273,
     "test/ties-forms.test.ts": 13700,

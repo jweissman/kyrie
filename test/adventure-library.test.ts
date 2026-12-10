@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { PlaySession } from '../src/session/play-session';
 import { Countries } from '../src/world/countries';
 import { SceneTexts } from '../src/cli/scene-texts';
 import { WorldGrid } from '../src/world/world-grid';
 import { Borders } from '../src/world/land/borders';
-import { ProvincePlay } from './support/province-play';
+import { RegionActs } from './support/region-acts';
 
 // One continuing world holds every authored adventure (Mission 16's XIII). Where each lies is decided by the seed
 // before anyone goes anywhere: the first country's marches lead where its folk have always said, and every other
@@ -57,20 +56,17 @@ describe('a world of every adventure', () => {
   });
 
   // One country, every adventure in it (Mission 18's Gate B): each a province of the first country, its way in on the
-  // country's own land with a road to it from a town, told of in every town, and gone into by that road.
-  it('holds every adventure as a province of the first country, each told of and each with its road in', async () => {
+  // country's own land with a road to it from a town, and told of in every town: read from the world as assembled,
+  // what its region declares (OR-8414: begun, and a province gone into, it had been 16.7 s of the file's 21; going in
+  // by the road is thrume-placed's, as each placed adventure's is its own).
+  it('holds every adventure as a province of the first country, each told of in its towns', async () => {
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     expect(w.report.region.provinces!.map(p => p.country).sort()).toEqual(Countries.list.map(c => c.id).sort());
     expect(Countries.marches).toEqual([]);
-    const s = await PlaySession.start(w.path, 'kite', w.source), c = s.campaign;
+    const acts = RegionActs.declared(w.source);
     for (const country of Countries.list.filter(x => x.rumour)) {
-      expect(c.module.actions.some(a => a.id.startsWith(`region__gate_${country.id}_beyond_told_`)), country.id).toBe(true);
+      expect(acts.some(id => id.startsWith(`gate_${country.id}_beyond_told_`)), country.id).toBe(true);
     }
-    const { c: into, told } = await ProvincePlay.enter('kite', 'thrume',
-      { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
-    expect(told).toContain('salt town');
-    expect(into.installations.find(m => m.id === 'pthrume')?.chapter).toBe(true);
-    expect(into.world.one('at', 'party')).toBe('pthrume__salt_road');
-  }, 300000);
+  }, 60000);
 });

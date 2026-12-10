@@ -524,3 +524,29 @@ Feature: Testing instruments
     Wanted: The 1,344 specs at test's root moved to test/<aspect>/<capability>/ by the capability whose met scenario names them, by a move script that carries every key naming a spec by path (timings.json, lanes.json, quarantine.json, canary.json, the feature files) in the same commit; test/small, support and fixtures stay; specs no scenario names listed, then each given its capability or retired with its reason. Acceptance: test's root holds folders alone; every lane's count unchanged by the move | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
     Status: open (12 Dec)
     When: M22-beta, Instruments
+
+  @OR-8414 @P2 @requirement
+  Scenario: A world canary pays only for what it asks of the world
+    Spec: test/adventure-library.test.ts
+    In: a world of every adventure
+    Test: holds every adventure as a province of the first country, each told of in its towns
+    Sources: the coordinator's round 20 (10 December): the file at 21.4 s on CI (48553141062), its third test 16.7 s
+    Status: closed (10 Dec, library-1210): what the first country holds and tells is read from the world as assembled
+      (the region's declared values: test/support/region-acts), no session begun; going into a province by its road is
+      test/thrume-placed's, as each placed adventure's is its own. The file cold on a fresh parse store 17.2 s to 7.3 s
+    When: M22-beta, Instruments
+
+  @OR-8415 @P2 @defect
+  Scenario: A conversation's leave kept in view at a desktop's and a phone's size, as the turn asks its question
+    Spec: test/brother-turned.test.ts
+    In: the brothers' errand, turned to at the bridge-foot
+    Test: asks your brother what he means to do as the talk opens, and keeps the leave
+    Sources: OR-8425 (frame-browser's 1440 by 900 and 390 by 844 red on main, at d8b1b99ff as well; CI's push runs only
+      820 by 1180, the night's browser lane all three, red there unread)
+    Status: closed (10 Dec, library-1210): not a topic lost: since OR-2324 (cec62b641) turning to your brother from the
+      place asks the word its four led him for at that press (FourAsks.after), and the spec had looked for it among the
+      rows after. The spec follows: the question is on the page as the talk opens, his answer goes on, the leave in
+      view; all three sizes pass in a browser (one run, this machine). Held headless by test/brother-turned (the page's
+      own engine host). The night already runs every size (scripts/test-lane.ts browser); its red was unread
+    When: M22-beta, Instruments
+
