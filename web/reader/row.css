@@ -152,21 +152,28 @@
    back at once. Nothing on the press path changes a box's size or place (IG-08). ---- */
 [data-press="hold"] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 :root .choice-row.choice-row[data-press="hold"] { position: relative; isolation: isolate; }
+/* The fill is the row's own ground revealed from its mark under a moving, feathered edge (the owner, 12 December, P0:
+   "the rounded-right border treatment is being carried over … it should be a flat fill, or possibly a transparent
+   gradient at the border"): a full-size layer in the row's own shape, masked to the hold's progress (--fill), so the
+   row's corners stay where they are and no rounded cap crosses it, as a layer scaled from zero had. */
+@property --fill { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 :root .choice-row.choice-row[data-press="hold"]::after { content: ''; position: absolute; inset: 0; z-index: -1;
-  border-radius: inherit; pointer-events: none; transform: scaleX(0); transform-origin: 0 50%;
+  border-radius: inherit; pointer-events: none; --fill: 0%;
+  -webkit-mask: linear-gradient(to right, #000 calc(var(--fill) - 12%), transparent var(--fill));
+  mask: linear-gradient(to right, #000 calc(var(--fill) - 12%), transparent var(--fill));
   background: linear-gradient(to right, color-mix(in oklab, var(--accent, #d9b46a) 30%, transparent),
     color-mix(in oklab, var(--accent, #d9b46a) 16%, transparent));
-  border-bottom: 2px solid var(--accent, #d9b46a); transition: transform 160ms var(--ease); }
-:root .choice-row.choice-row[data-press="hold"][data-holding]::after { transform: scaleX(1);
-  transition: transform var(--hold, 650ms) linear; }
+  border-bottom: 2px solid var(--accent, #d9b46a); transition: --fill 160ms var(--ease); }
+:root .choice-row.choice-row[data-press="hold"][data-holding]::after { --fill: 112%;
+  transition: --fill var(--hold, 650ms) linear; }
 @media (prefers-reduced-motion: reduce) {
-  :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transition: transform var(--hold, 650ms) steps(4); }
+  :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transition: --fill var(--hold, 650ms) steps(4); }
 }
 /* Taken by its hold (OR-2225: "if accepted, need to shift the row visibly into a 'committed' state"): the fill stays
    full, at once and with nothing run back, and the row stands taken; the rest of the page is held, drawn as play's
    stage is while it is busy (above: faded, taking no press), until the engine's next screen lets it go (CommitHold),
    or a timeout, which says so under the menu. */
-:root .choice-row.choice-row[data-press="hold"][data-committed]::after { transform: scaleX(1); transition: none; }
+:root .choice-row.choice-row[data-press="hold"][data-committed]::after { --fill: 112%; transition: none; }
 :root[data-held] #page { cursor: progress; }
 :root[data-held] #page, :root[data-held] #page * { pointer-events: none; }
 :root[data-held] #page :is(.choice-row, [data-press], .act-glyph):not([data-committed]) {
