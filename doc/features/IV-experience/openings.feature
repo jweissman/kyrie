@@ -672,7 +672,13 @@ Feature: Openings
   @OR-8376 @P0 @defect
   Scenario: Morrow is not talked round: no generic parley in the yard, so no success that leads nowhere
     Wanted: The yard offered the band's generic parleys (ask to let you by, warn off, after the same thing); a talk-round that succeeded made Morrow tolerate the company and left the ford road shut ("while Morrow holds the yard") with nothing to do: the owner's soft stop ("when Captain Morrow lets you go no new path seems to open up … aren't you escaped prisoners?"). Morrow and his riders have said their piece (spokenTo from the start), so the yard offers its own choices alone: the fight, the silver, the way back down. Acceptance: no parley among the yard's rows on s0; the contested opening's pin green | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
-    Status: open (12 Dec)
+    Spec: test/oubliette-yard-no-parley.test.ts
+    In: the oubliette's yard
+    Test: offers Morrow no generic parley, and goes on by the fight or the wheel-slot
+    Status: closed (13 Dec): the opening says the band already spoken to (Initially spokenTo(captain, party) and
+      spokenTo(riders, party), opening.kyr), so the yard offers no parley; played from the pit to the yard in a drawn
+      world (seed 7) as the gold leads, the yard offers Morrow's fight and none of the three; with the two facts taken
+      out the same walk is offered all three
     When: M22-beta, Game
 
   @OR-8377 @P1 @requirement
