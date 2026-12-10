@@ -359,10 +359,10 @@ Feature: The title and Play
     In: Interface › The encyclopedia, brought back subtly
     Test: is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
 
-  Scenario: opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
+  Scenario: sets out a book's subjects as cards, most urgent first, opened here or apart, and back to the books
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
     In: Interface › The encyclopedia, brought back subtly
-    Test: opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
+    Test: sets out a book's subjects as cards, most urgent first, opened here or apart, and back to the books
 
   Scenario: gives each calling its page a page deep in the frame, drawn by both clients
     Spec: test/features/interface/encyclopedia-four.pin.test.ts

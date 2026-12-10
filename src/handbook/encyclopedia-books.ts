@@ -1,27 +1,26 @@
-import { EncyclopediaParts, type Part } from './encyclopedia-parts';
+import { Books, type Book, type Part } from '../presentation/books';
+import { EncyclopediaParts } from './encyclopedia-parts';
 
-// A book of the encyclopedia: its title, what it is for, and the chapters it holds.
-export interface Book { id: string; title: string; lede: string; chapters: string[] }
+export type { Book } from '../presentation/books';
 
-// The encyclopedia as three books (OR-7716, OR-7788; the owner, 4, 5 and 8 December: "a players', a bestiary, a
-// keeper's: PHB, MM, DMG"): each chapter in one book, and the nine parts read within each, so that a part may appear in
-// more than one book with that book's chapters alone. The books differ by the kind of knowledge, not by the ontology.
-// Ancestries are the players' (creation asks for them), not the bestiary's.
+// The three books as the book apart reads them (Books, the player's: the one source of the books, their subjects in
+// the order of urgency and the referee's guide's gate, for the book in the frame and this alike): a book's parts, the
+// chapters shelved in the books' order, and where each part stands in a book's index.
 export class EncyclopediaBooks {
-  static readonly books: Book[] = [
-    { id: 'players', title: 'The Players\' Book', lede: 'What a life is made of, and what it can do.',
-      chapters: ['callings', 'perks', 'peoples', 'lives', 'magic', 'conditions', 'arms'] },
-    { id: 'bestiary', title: 'The Bestiary', lede: 'What lives in the world besides its peoples.',
-      chapters: ['creatures', 'plants'] },
-    { id: 'keepers', title: 'The Keeper\'s Book', lede: 'The world\'s wonders, its gods, its past and its far places.',
-      chapters: ['wonders', 'history', 'gods', 'tongues', 'planes', 'lands'] }];
-  static book(chapter: string): Book | undefined { return this.books.find(b => b.chapters.includes(chapter)); }
+  static readonly books = Books.books;
+  static readonly kept = Books.kept;
+  static readonly keptSaid = Books.keptSaid;
+  static readonly seasoned = Books.seasoned;
+  static subject(chapter: string) { return Books.subject(chapter); }
+  static title(chapter: string): string { return Books.title(chapter); }
+  static book(chapter: string): Book | undefined { return Books.book(chapter); }
+  static byId(id: string): Book | undefined { return Books.byId(id); }
   // A book's parts in the ontology's order, each holding only the book's own chapters; a part with none is left out.
   static parts(b: Book): Part[] {
     return EncyclopediaParts.parts.map(p => ({ ...p, chapters: p.chapters.filter(c => b.chapters.includes(c)) }))
       .filter(p => p.chapters.length);
   }
-  // Chapters in the books' order (the players', the bestiary, the keeper's), each book's in its own; any no book holds
+  // Chapters in the books' order (the player's, the bestiary, the referee's), each book's in its own; any no book holds
   // at the end, as they came.
   static shelved<T extends { id: string }>(chapters: readonly T[]): T[] {
     return [...chapters].sort((a, b) => this.place(a.id) - this.place(b.id));

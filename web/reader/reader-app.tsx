@@ -1,3 +1,4 @@
+import { BooksSeasoned } from './books-seasoned';
 import type { BallFrom } from '../../src/creation/opening-pages';
 import { Failure } from './failure';
 import { News, type Item } from './news';
@@ -217,6 +218,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       const s = this.state, cursor = FightRefresh.cursor(s.frame!, message.frame, s);
       this.setState({ frame: message.frame, cursor });
     } else if (message.kind === 'frame') {
+      BooksSeasoned.mark(message.frame);
       const combat = message.frame.combat, fight = combat ? this.state.frame?.combat ? this.state.fight
         : { seen: 0, hp: {}, first: true, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];

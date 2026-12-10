@@ -35,7 +35,7 @@ describe('a row before play', () => {
     const acts = (p: { rows: { act: PageAct }[] }) => p.rows.map(r => r.act);
     expect(acts(OpeningPages.title(kept))).toEqual([{ kind: 'new' }, { kind: 'continue' }]);
     // And its rail's (OR-4850): Options, and the encyclopedia's first page.
-    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'options' }, { kind: 'book', at: 'four' }]);
+    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'options' }, { kind: 'book', at: 'books' }]);
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
     expect(acts(OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true)).map(a => a.kind))

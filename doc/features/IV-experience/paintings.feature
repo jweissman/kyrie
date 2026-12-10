@@ -322,6 +322,10 @@ Feature: Paintings and portraits
     Wanted: The encyclopedia's images are down-converted to 1 or 2 bits, which suits a light page; on dark glass they
       want their ground keyed out and their ink lightened, beside OR-7510 | the owner, 6 December
       (asks/2026-12-06-dark-glass.md)
-    Status: open (7 Dec, register-1207)
-    How: a sample keyed first, judged on a contact sheet
+    Spec: test/small/books-material.test.ts
+    In: the books' material
+    Test: prints every plate the books show in the book's ink, one bit, its paper clear
+    Status: closed (10 Dec, encyc-1210): the plates are converted to one bit (scripts/ink-plates.py, Atkinson
+      diffusion, the ground let go), for the light page the owner's ask of 13 December made the books (OR-8507); the
+      dark page's inverse this row asked for is retired with the photo negative
     When: M22-beta, Game

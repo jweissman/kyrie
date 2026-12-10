@@ -10,24 +10,28 @@ import { PressGuard } from './press-guard';
 import { Figures } from './creation/figures';
 import { CreationCards } from './creation/creation-cards';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
+import { BooksSeasoned } from './books-seasoned';
 
-// The encyclopedia's own pages in the frame (BookPages, OR-2514), opened from the title's quiet book link: a page of
-// the backstage's folio, as Options is, every part of it the engine's. Its four cards held up where the engine says its
-// grouped rows are cards (PageHints.present), each its words, what it is for, and the callings' their figures; the
+// The encyclopedia's own pages in the frame (BookPages, OR-2514, OR-8503), opened from the title's quiet book link: the
+// folio's form on the books' parchment (the theme the engine hints for every page of the books, OR-8507), every part of
+// it the engine's. Its books, then a book's subjects, held up as cards where the engine says its grouped rows are cards
+// (PageHints.present), each its emblem, its words, what it is for, and the callings' their figures; the
 // callings each a row by its figure; a calling's page its leaf, a page deep (its statbox, its levels, its account and
 // its ways: the same parts creation's book draws, CreationCards), its rows the pages either side and the way back.
 // Every row sends its act (PageActs); Escape takes the row the engine names its way back.
 export class BookPage {
   static View({ app }: { app: ReaderApp }) {
-    const page = BookPages.page(app.state.book ?? BookPages.four, app.state.catalog, app.state.options);
+    const at = app.state.book ?? BookPages.shelf;
+    const page = BookPages.page(at, app.state.catalog, app.state.options, BooksSeasoned.read());
     const named = Identity.named(app.props.query), leaf = page.leaf;
     const cards = page.hints.present === 'cards' ? page.rows.filter(r => r.group) : [];
     const rows = page.rows.filter(r => !cards.includes(r));
-    return <PageFrame.View kind="book" className="opening book-page" attrs={{ 'data-mode': 'book', 'data-book':
-      app.state.book ?? BookPages.four }} {...page.hints.theme === 'folio' ? { theme: page.hints.theme } : {}}
+    const theme = page.hints.theme === 'books' || page.hints.theme === 'folio' ? page.hints.theme : undefined;
+    return <PageFrame.View kind="book" className="opening book-page" attrs={{ 'data-mode': 'book', 'data-book': at }}
+      {...theme ? { theme } : {}}
       header={<p className="label folio-head">{Identity.spoken(named.game)}</p>}
       narrative={<>
-        {page.ask !== BookPages.heading && <p className="book-running">{BookPages.heading}</p>}
+        <p className="book-running">{BookPages.heading}</p>
         <h1 className="book-heading">{leaf?.figure && <Figures.View figure={leaf.figure} size="icon"
           className="book-figure" apart="leaf" />}{Typography.curl(page.ask)}</h1>
         {page.line && <p className="book-line">{Typography.curl(page.line)}</p>}

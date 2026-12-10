@@ -27,7 +27,9 @@ export interface PageParts {
   // The theme the engine's page hints (PageHints.theme): the backstage's folio (Folio.theme, OR-1073), which the frame
   // applies, never the page: the dark table under the whole page, the header a quiet line on it, and the narrative and
   // menu on one parchment leaf of one size (.folio-leaf, scrolling, holding .folio-sheet), as every page of the Book is.
-  theme?: 'folio';
+  // Or the books (OR-8507): the same form, on the books' own parchment, their rubrics red (books.css), written as the
+  // folio and the books both, so that the folio's form holds and the books' material is laid over it.
+  theme?: 'folio' | 'books';
   // What stands behind the page as the engine hints it (PageHints.backdrop): drawn by the frame under whatever the page
   // sets in its background (an instrument, the sky), never chosen by the page (creation's curtain, OR-1800).
   backdrop?: Kind;
@@ -50,7 +52,7 @@ export class PageFrame {
     const slots = <>{!apart && head}{theme ? PageFrame.leaf(inner) : inner}</>;
     return (
       <article className={`page-frame${className ? ` ${className}` : ''}`} id="page" data-page={kind}
-        {...theme ? { 'data-theme': theme } : {}} {...attrs}>
+        {...theme ? { 'data-theme': 'folio' } : {}} {...theme === 'books' ? { 'data-books': '' } : {}} {...attrs}>
         {(background || backdrop) && <div className="slot" {...PageFrame.slot('background')}>
           <Backdrop.View kind={backdrop} />{background}</div>}
         {apart && head}

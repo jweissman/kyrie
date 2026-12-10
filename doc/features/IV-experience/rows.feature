@@ -278,10 +278,12 @@ Feature: Rows, lenses and the frame
     Wanted: The encyclopedia has no way in outside play: the owner would bring it back subtly, "no more than a book
       link from the title page and nice entrypoint into it which gives you clear entrypoints. Four big cards: wonders,
       ancestries, classes, perks." | the owner, 29 November, evening
-    Status: open (29 Nov)
-    How: acceptance: the title's one book link opens an entry page of four cards (wonders, ancestries, callings,
-      perks), each to its chapter, the calling chapters a page deep (callings-1129); in play, unearned until a library
-      is visited, as compactification says (AGENTS.md)
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: is a book on the title's rail, the engine's row with its own act, beside Options and never one of the rows
+    Status: closed (10 Dec, encyc-1210): the title's book mark is the way in outside play, opening the engine's pages
+      in the frame; its four cards became the owner's question of 13 December, which book, then a book's subjects as
+      cards (OR-8503); in play it stays unearned until a library is stood in
     When: M22-beta, Game
 
   @OR-2534 @P2 @requirement

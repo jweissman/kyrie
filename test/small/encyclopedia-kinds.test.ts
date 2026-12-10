@@ -47,14 +47,15 @@ describe('the encyclopedia files each thing by its kind', () => {
     expect(mind.text?.join(' ')).toContain('octopus');
     expect(mind.rules?.length).toBeGreaterThan(3);
   });
-  it('sets its chapters\' tabs on one line at every width, on dark glass (OR-7786)', () => {
+  // On the books' parchment since the owner's ask of 13 December (OR-8507): light, the dark glass gone from it.
+  it('sets its chapters\' tabs on one line at every width, on the books\' parchment (OR-7786, OR-8507)', () => {
     const page = new EncyclopediaHtml(book).landing();
     const css = /<style>([^]*?)<\/style>/.exec(page)![1]!;
     // The one-line rule stands outside every media query, after the folio's wrapping one.
     const top = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, '');
     expect(top.lastIndexOf('.head .sheets { flex: 1; flex-wrap: nowrap; overflow-x: auto'))
       .toBeGreaterThan(top.lastIndexOf('.head .sheets { display: flex; flex: 1 1 0; flex-wrap: wrap'));
-    expect(top).toContain('color-scheme: dark');
-    expect(top.lastIndexOf('color-scheme: dark')).toBeGreaterThan(top.lastIndexOf('color-scheme: light'));
+    expect(top).toContain('color-scheme: light');
+    expect(top).not.toContain('color-scheme: dark');
   });
 });

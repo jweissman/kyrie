@@ -8,7 +8,12 @@ import { readFileSync } from 'fs';
 // the game's dark table in its own inks. Read from the stylesheets every page is drawn by: no light colour scheme, no
 // parchment paper or its inks, and on every rule of a page read, no ground lighter than the table's glass. The
 // ?look= experiments (look.css, Look) are the lookbook's, never a page of the game's, and are not read.
-const sheets = [...new Bun.Glob('web/reader/**/*.css').scanSync('.')].filter(f => !f.endsWith('/look.css')).sort();
+// The one exception is the books (the owner, 13 December: "consider moving back to parchment for encyclopedia";
+// OR-8507; asks/2026-12-13-encyclopedia.md): their own light application, in books.css alone, every rule of it scoped
+// to the books (data-books, which the frame writes only for the books' theme), so that no other page draws it.
+const books = 'web/reader/books.css';
+const sheets = [...new Bun.Glob('web/reader/**/*.css').scanSync('.')].filter(f => !f.endsWith('/look.css')
+  && f !== books).sort();
 const css = (f: string) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = (f: string) => [...css(f).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ at: f, selector: m[1]!.trim(),
   body: m[2]! }));
@@ -36,6 +41,12 @@ describe('no page draws the parchment', () => {
       [...r.body.matchAll(grounds)]
         .filter(m => luminance(m[1]!) > 0.05).map(m => `${r.at} ${r.selector}: ${m[1]}`)));
     expect(light).toEqual([]);
+  });
+  it('keeps the books\' parchment to the books: every rule of books.css scoped to them', () => {
+    // Each selector of a rule, split at its commas outside any :is() or :not().
+    const each = (sel: string) => sel.split(/,(?![^()]*\))/);
+    expect(rules(books).filter(r => !each(r.selector).every(x => x.includes('[data-books'))).map(r => r.selector))
+      .toEqual([]);
   });
   it('draws the folio in the dark colour scheme', () => {
     const folio = rules('web/reader/folio.css').find(r => r.selector === '[data-theme="folio"]');

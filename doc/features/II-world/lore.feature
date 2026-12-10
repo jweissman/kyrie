@@ -224,7 +224,8 @@ Feature: Lore, history and the codex
     Wanted: The encyclopedia's content drawn on the dark glass inside a quiet SVG frame in the table's inks (a book's for a
       chapter, a letter's for a short entry, a note's for a line), never a switch of theme; its overleaf of sections
       the entry to the three books (OR-7716) | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
-    Status: open (10 Dec)
+    Status: duplicate (10 Dec, encyc-1210): its overleaf of the three books is OR-8503's question; its frame on the
+      dark glass is overruled by the owner's ask of 13 December (the books their own parchment, OR-8507)
 
   @OR-8152 @P2 @requirement
   Scenario: A Glossary of every named entity of the lore and the stories
@@ -242,8 +243,16 @@ Feature: Lore, history and the codex
   @OR-8503 @P1 @requirement
   Scenario: The encyclopedia asks which book first, then sets out the book's subjects as cards
     Wanted: Entered (from play, or the title's quiet book link), the encyclopedia asks which book is wanted: the player's handbook, the bestiary and the referee's guide, the referee's guide only once a life has played past a few scenes. Then that book's subjects are cards to choose, and a subject its entries. Wandering is kept (cross-links, a book's index), never the way in | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
-    Status: open (13 Dec)
-    How: an engine page for the question (Every screen is an engine page), the books its rows; the referee's guide's gate read from the kept lives; contact sheets at 1280, 390 and 1920
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: asks which book first, the referee's guide once a life has gone past its first few scenes, in both clients
+    Status: closed (10 Dec, encyc-1210): the title's book mark opens the engine's question, which book (BookPages:
+      the player's handbook, the bestiary; the referee's guide once this browser has kept a life past its first six
+      chronicled moments, BooksSeasoned, said plainly where it is not yet open); a book its subjects as cards in the
+      order of urgency (Books, the one source); the callings, ancestries and perks opened in the frame, the rest apart.
+      The book apart opens the same way (EncyclopediaShelf: the question, a book's page of subject cards over its
+      whole index, the search after the question). Also proved by › sets out a book's subjects as cards, most urgent
+      first, opened here or apart, and back to the books. Contact sheets at 1280, 390 and 1920 (encyclopedia walk)
     When: M22-beta, Game
 
   @OR-8504 @P1 @defect
@@ -270,8 +279,18 @@ Feature: Lore, history and the codex
   @OR-8507 @P1 @requirement
   Scenario: The encyclopedia is parchment, organic, its rubrics red
     Wanted: The darklight treatment (the plates in photo negative on the dark glass) does not work, and the muddy mid-dark ground tried before made its plates stand out. The encyclopedia becomes the books' own light application: organic parchment, carefully designed, its plates in 1-2 bit ink, its words in ink, red rubrics the one eased colour (headings, initials, a rule's number), monochrome the fallback. Acceptance: the contact sheets at 1280, 390 and 1920, looked at; their contrast ratchet held | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
-    Status: open (13 Dec)
-    How: the books' theme as an engine hint for the whole application (themes set globally); the plates converted (OR-7722's inverse); the rubrics' red the only colour
+    Spec: test/small/books-material.test.ts
+    In: the books' material
+    Test: lays the book in the frame on the same paper and inks as the book apart
+    Status: closed (10 Dec, encyc-1210): one vellum for the book apart and the book in the frame (Folio.ink at
+      luminance .66, books.css held equal), a slow mottle and grain, never a glow; the theme `books` the engine's hint
+      for every page of them (BookPages.hints), drawn as the folio's form with data-books; red rubrics on a page's
+      name, a section's head, its kicker, a rule's label and an initial alone (test/small/encyclopedia-register); the
+      449 plates the books show printed in one-bit ink by Atkinson diffusion (scripts/ink-plates.py, 2.6 MB), no filter
+      or negative; the dark glass gone from the book apart. AGENTS.md's two rulings updated to the owner's. Also proved
+      by › prints every plate the books show in the book's ink, one bit, its paper clear; › sets the books' theme
+      once, for every page of them, and the Spectrum's dress over it. Contact sheets at 1280, 390 and 1920 looked at;
+      red read as rubrication, so the monochrome fallback was not taken
     When: M22-beta, Game
 
   @OR-8508 @P1 @requirement

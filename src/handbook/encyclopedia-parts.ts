@@ -1,26 +1,17 @@
 import type { Entry, Section } from './model';
 import { EmblemCategories } from '../presentation/emblem-categories';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
+import { Books, type Part } from '../presentation/books';
 
-// A part of the book: one of the owner's ontology emblems and the chapters it holds
-// (doc/design/encyclopedia-architecture.md). The contents read the book top-down by them.
-export interface Part { id: string; title: string; emblem: string; chapters: string[] }
+export type { Part } from '../presentation/books';
 
 // The encyclopedia organised by the owner's emblems (OR-7171): nine parts, each the ontology's emblem; each section and
 // entry named its category, so that every client heads it with that category's emblem; the wonders worn and wielded
 // grouped by their kinds. The engine's naming, never the page's.
 export class EncyclopediaParts {
-  static readonly parts: Part[] = [
-    { id: 'wonder', title: 'Wonders and things', emblem: 'ontology:wonder', chapters: ['wonders', 'arms'] },
-    { id: 'life', title: 'Folk and their lives', emblem: 'ontology:life', chapters: ['peoples', 'lives', 'tongues'] },
-    { id: 'calling', title: 'Callings', emblem: 'ontology:calling', chapters: ['callings'] },
-    { id: 'perk', title: 'Perks', emblem: 'ontology:perk', chapters: ['perks'] },
-    { id: 'magic', title: 'Magic', emblem: 'ontology:magic', chapters: ['magic', 'conditions'] },
-    { id: 'animal', title: 'Creatures', emblem: 'ontology:animal', chapters: ['creatures'] },
-    { id: 'plant', title: 'Plants', emblem: 'ontology:plant', chapters: ['plants'] },
-    { id: 'god', title: 'Gods and the old makers', emblem: 'ontology:god', chapters: ['gods', 'history'] },
-    { id: 'plane', title: 'The world and the planes', emblem: 'ontology:plane', chapters: ['planes', 'lands'] }];
-  static part(chapter: string): Part | undefined { return this.parts.find(p => p.chapters.includes(chapter)); }
+  // The nine parts (Books.parts, the player's, so that the book in the frame reads them too).
+  static readonly parts = Books.parts;
+  static part(chapter: string): Part | undefined { return Books.part(chapter); }
   // A section's category by its id: the creatures' orders and a calling's levels and slots by what the id names
   // (order, calling), and the families whose every entry is one category by theirs.
   private static readonly sections: [RegExp, string][] = [
