@@ -22,7 +22,7 @@ This is the lead's reading of main as it stands (ebde7856f), with measurements. 
 
 ## What breaks the boundary
 
-1. **The observations are not condensed.** A first frame is **301 KB** of JSON, structured-cloned across the worker on
+1. **The observations are not condensed (OR-8470).** A first frame is **301 KB** of JSON, structured-cloned across the worker on
    every act:
 
    | Part | Size | What it is |
@@ -33,13 +33,13 @@ This is the lead's reading of main as it stands (ebde7856f), with measurements. 
 
    The region is the world's own representation crossing the boundary. The marks' four lists of the same rows are a
    client-side convenience paid for on every frame.
-2. **Engine pages computed on the page's side.** `OpeningPages`, `BookPages` and parts of the creation flow are called
+2. **Engine pages computed on the page's side (OR-8472).** `OpeningPages`, `BookPages` and parts of the creation flow are called
    57 times from web/reader: the engine's pages built in the page's thread from data the engine sent (the catalog,
    the settings). Every client must then carry that logic; the boundary should carry the page, not its makings.
-3. **The other clients bypass it.** The terminal, the runner, the soak and the specs hold a `PlaySession` in process
+3. **The other clients bypass it (OR-8471).** The terminal, the runner, the soak and the specs hold a `PlaySession` in process
    (13 files of src/cli construct or drive one) and read the world through it (`session.campaign.world`, in 276 spec
    files). Headless simulation therefore never crosses the boundary, and nothing proves the boundary is sufficient.
-4. **No command advances the world apart from the player.** An autonomous party, an institution's undertaking or a
+4. **No command advances the world apart from the player (OR-8473).** An autonomous party, an institution's undertaking or a
    speculative branch has no command: the world advances only as the company acts. OR-8443's headless party is the
    first.
 
