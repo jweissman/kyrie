@@ -270,6 +270,29 @@ describe('the contested opening, the oubliette under the mill', () => {
   }, 120000);
 });
 
+// A lost yard (OR-8531, OR-8532, the owner, 13 December): a thief who frees Aled and cuts the bell-rope, Wenna and Aled
+// both down before Morrow, two of three, and the company yields; never one fall. Back in the pit, Aled roped in the
+// cellar again; noon heard from below and Aled hanged; Kell lets the company out on the road, and Wenna stays to cut
+// her father down. Never the town walked into at once, and never Aled said hanged while he stands in the company.
+describe('the contested opening, the oubliette under the mill', () => {
+  it('drops a company that loses the yard back in the pit, to hear the noon hanging and be let out', async () => {
+    const j = (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Cecily',
+      '--opening', 'oubliette']))).journey;
+    await armed(j);
+    await j.play('Cut Aled Hale loose from the wheel-shaft', 'Cut the bell-rope', 'Up to the mill yard');
+    expect(j.latest).not.toMatch(/hangs from the rim/);
+    await j.play('Attack');
+    expect(j.latest).toMatch(/Wenna Hale falls[\s\S]*Aled Hale falls[\s\S]*You are beaten, and yield/);
+    expect([pit(j), has(j, 'caged'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
+    for (let n = 0; n < 8 && !j.offers('Climb out past Kell'); n++) { await j.play('Sit in the straw and wait'); }
+    expect(j.campaign.world.test(ModuleWriter.call('dead', 'oubliette__miller'))).toBe(true);
+    await j.play('Climb out past Kell');
+    expect(j.holds('at', 'party', 'region__s1_oubliette_pit')).toBe(false);
+    expect(j.latest).toMatch(/cut him down/);
+    expect(j.campaign.readout.partyIds.length).toBe(1);
+  }, 120000);
+});
+
 describe('the contested opening, the oubliette under the mill', () => {
   it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
     expect(StockOpenings.drawable).toContain('oubliette');
