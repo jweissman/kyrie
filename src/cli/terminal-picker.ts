@@ -20,6 +20,8 @@ export interface Row {
 export interface Menu {
   rows: Row[]; rest?: Row[]; info?: Row[]; title?: string;
   keys?: Record<string, { command: string; said: string }>; back?: string; focus?: string;
+  // Told each row the focus comes to (the session's attention: OR-7613).
+  attend?: (id: string) => void;
   // quiet: what is chosen leaves no line of itself above, where what follows says it already (an aim followed).
   quiet?: true;
   // fold: the rest's groups each folded under a row of their own, opened one at a time (a town's rest).
@@ -68,8 +70,13 @@ export class TerminalPicker {
   }
   static readonly head = '…group:';
   get focused(): Row | undefined { return this.visible[this.focus]; }
-  // A key: what was chosen, or undefined to go on picking.
+  // A key: what was chosen, or undefined to go on picking; the row the focus came to told (Menu.attend).
   press(key: Key): Picked | undefined {
+    const before = this.focused?.id, picked = this.pressed(key), now = this.focused?.id;
+    if (now && now !== before) { this.menu.attend?.(now); }
+    return picked;
+  }
+  private pressed(key: Key): Picked | undefined {
     const had = this.said;
     this.said = undefined;
     if (key.ctrl && (key.name === 'c' || key.name === 'd')) { return null; }
