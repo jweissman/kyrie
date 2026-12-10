@@ -6,6 +6,7 @@ import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
 import { ZxGrids, type ZxGrid } from './zx-grid';
 import { ZxKeys, type ZxNow } from './zx-keys';
+import { ZxAttention } from './zx-attention';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxField, type ZxFieldParts } from './zx-field';
@@ -82,6 +83,7 @@ export class ZxScreen {
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
+    ZxAttention.use(shown.rows, lit, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
     const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
