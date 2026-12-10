@@ -142,17 +142,29 @@ export class SpellFidelity {
     const theirs = /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';
     return this.same(a.spell?.resistance ? 'yes' : '', theirs);
   }
-  // How long what it lays lasts: at once, a number of rounds (at caster level 5), or past the fight.
+  // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration
+  // of twenty rounds or more `long`, falsely making a minute, ten minutes and an hour the same spell duration.
   private static lasts(a: Ability): string {
     const laid = a.effects?.find(e => e.kind === 'apply');
     if (laid?.kind !== 'apply') { return 'instant'; }
-    const rounds = Lasting.at(laid.duration, Lasting.nominal);
-    return rounds < 20 ? `${rounds} rounds` : 'long';
+    return this.duration(this.levels.map(level => Lasting.at(laid.duration, level)));
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase();
     if (d.startsWith('instantaneous')) { return 'instant'; }
-    const rounds = d.match(/^(\d+) rounds?(\/level)?/);
-    return rounds ? `${Number(rounds[1]) * (rounds[2] ? 5 : 1)} rounds` : 'long';
+    const scaled = d.match(/^(\d+)\s+(rounds?|min(?:ute)?s?[.]?|hours?)\/level/);
+    if (scaled) {
+      const unit = scaled[2]!, multiplier = unit.startsWith('round') ? 1 : unit.startsWith('hour') ? 600 : 10;
+      return this.duration(this.levels.map(level => Number(scaled[1]) * multiplier * level));
+    }
+    const day = d.match(/^one day\/level/);
+    if (day) { return this.duration(this.levels.map(level => 14_400 * level)); }
+    const fixed = d.match(/^(\d+)\s+(rounds?|min(?:ute)?s?[.]?|hours?)(?:\s|$)/);
+    if (fixed) {
+      const unit = fixed[2]!, multiplier = unit.startsWith('round') ? 1 : unit.startsWith('hour') ? 600 : 10;
+      return this.duration(this.levels.map(() => Number(fixed[1]) * multiplier));
+    }
+    return d.replace(/\s*\(d\).*$/, '');
   }
+  private static duration(rounds: number[]): string { return `${rounds.join('/')} rounds`; }
 }

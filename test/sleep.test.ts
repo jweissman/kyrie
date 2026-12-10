@@ -5,6 +5,7 @@ import { Amounts } from '../src/rules/amounts';
 import { Positions } from '../src/rules/positions';
 import { Creation } from '../src/rules/creation';
 import { HitDicePool } from '../src/rules/hit-dice-pool';
+import { Lasting } from '../src/rules/lasting';
 import type { CombatEvent, Fighter } from '../src/model';
 
 // Sleep, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 14): first level, a burst falling on friend
@@ -14,6 +15,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 const c = new Content('sleep');
 const sleep = Content.abilities.find(a => a.id === 'sleep')!;
 const effect = sleep.effects[0]!;
+if (effect.kind !== 'apply') { throw new Error('Sleep must apply its asleep condition'); }
 const hardy = (f: Fighter, level: number): Fighter => ({ ...f, level, hp: 500, maxHp: 500 });
 const mage = (): Fighter => ({ ...hardy(c.character('mage', 'mage', 'fighters'), 5), intelligence: 16, abilities: ['sleep'],
   maxSlots: [1], slots: [1], prepared: [['sleep']], ready: [['sleep']] });
@@ -38,6 +40,7 @@ describe('Sleep, by the SRD\'s numbers', () => {
     const dc = (castingLevel: number, castingScore: number) => Amounts.mean(effect.save!.difficulty.kind === 'deem'
       ? effect.save!.difficulty.expression : '', { castingLevel, castingScore, bonusSpellDC: 0 });
     expect([dc(1, 16), dc(5, 16), dc(10, 10)]).toEqual([14, 16, 16]);
+    expect([1, 5, 10, 20].map(level => Lasting.at(effect.duration, level))).toEqual([10, 50, 100, 200]);
   });
   it('falls on four Hit Dice of those in the place, the fewest first, the company\'s own among them', () => {
     // The press: the warrior of the third level, foes of the first, first and second: the foes' four are held.
