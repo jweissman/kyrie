@@ -157,3 +157,12 @@ names no act or rule. So the next cut is not the 42 sites themselves, but what t
    - the Persons and Things, whose parts are their own dialect.
 
 That is the order for OR-8390's remainder, behind scene-diagnostics' file:line:col as the oracle.
+
+## Values placed by their twin, and the Observes (spans-1210, OR-8391)
+
+A value carries no spans, and none are needed: a lowering that holds values is kept with its twin (each value's line
+its Kyr again), and only a fault's path reads the twin again, with every call's span, to say where the fault was
+(SceneMap.placing). The pages' Observes are values now, and a fault in an Observe's condition is said at the script's
+line and column as before (scene-diagnostics: street-debts.scene:37:7). Read back 150 -> 149. Events and Rules come
+after SceneActs gives an act's changes as values: what they do is Mercy's phrases, written today as Kyr statements.
+

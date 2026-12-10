@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { ModuleParser, PersonaBinding, PersonaScript, SceneModules, SceneScript, SymbolTable, type LoweredScene,
-  type PersonaHost, type SymbolSource, type VocabularyContext } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, PersonaBinding, PersonaScript, SceneModules, SceneScript, SymbolTable,
+  type LoweredScene, type PersonaHost, type SymbolSource, type VocabularyContext } from 'kyr-lang';
 import { RuntimeCapabilities } from '../campaign/runtime-capabilities';
 import type { Finding } from './kyr-lint';
 import { StockOpenings } from '../world/stock-openings';
@@ -25,8 +25,10 @@ export class PersonaLint {
     // voices: Imbar's lamplighter_seal), and would not parse before it.
     const shared = [...this.shared(context), ...this.canon(dir, context), ...this.opening(dir, context)];
     const files = this.sources(dir).flatMap(file => {
-      const kyr = mine.get(resolve(file))?.kyr
-        ?? (SceneModules.is(file) ? undefined : this.filled(dir, readFileSync(file, 'utf8')));
+      // A lowering read in its Kyr twin (DeclaredLines.text), whose every call has its span to bind it by.
+      const lowered = mine.get(resolve(file))?.kyr;
+      const kyr = lowered !== undefined ? DeclaredLines.text(lowered)
+        : SceneModules.is(file) ? undefined : this.filled(dir, readFileSync(file, 'utf8'));
       if (kyr === undefined) { return []; }
       const own = mine.get(resolve(file));
       try {

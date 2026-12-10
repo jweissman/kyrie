@@ -40,7 +40,7 @@ describe('the scene lowering\'s head, as values', () => {
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
     expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual(['Entity',
       'Entity', 'Entity', 'Entity', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially',
-      'Measure', 'Measure', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule']);
+      'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];

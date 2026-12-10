@@ -4,18 +4,26 @@
 // A fenced line is the script's own, its column the script's less the module's indent; a written one (a choice
 // lowered to an Action) is said at its script line, at the column where the words the Kyr stops on are found there.
 import type { Module } from './module';
+import { DeclaredLines } from './declared-lines';
 import type { VocabularyContext } from './vocabulary';
 import { SymbolReferences } from './symbol-references';
 
 export interface SceneLine { line: number; fence: boolean }
 export interface ScenePlace { file: string; line: number; column: number; text: string }
-interface Kept { file: string; map: SceneLine[]; rows: string[]; module?: Module; context?: VocabularyContext }
+// twin: the lowering with each value's line its Kyr again (DeclaredLines.text), where it holds values: what a fault is
+// placed by, read again with every call's span, as a value has none (OR-8391); placing, that reading.
+interface Kept { file: string; map: SceneLine[]; rows: string[]; module?: Module; context?: VocabularyContext;
+  twin?: string; placing?: Module }
 export class SceneMap {
   private static readonly kept = new Map<string, Kept>();
   static keep(kyr: string, file: string, map: SceneLine[], script: string): void {
     // A long process lowering many scripts (a spec run) keeps the last few hundred.
     if (this.kept.size > 400) { this.kept.delete(this.kept.keys().next().value!); }
-    this.kept.set(kyr, { file, map, rows: script.split('\n') });
+    const twin = DeclaredLines.text(kyr);
+    const kept: Kept = { file, map, rows: script.split('\n'), ...twin !== kyr ? { twin } : {} };
+    this.kept.set(kyr, kept);
+    // And under its twin, whose lines a fault is placed at (see at).
+    if (twin !== kyr) { this.kept.set(twin, kept); }
   }
   // The same lowering as the parser reads it, its values parted out (DeclaredLines: each value's line left empty, so
   // every other line where it was): placed as the lowering is (OR-8390).
@@ -86,21 +94,31 @@ export class SceneMap {
       // A lowering kept under its parted text as well (alias) is read once.
       if (read.has(k)) { continue; }
       read.add(k);
-      if (!k.module) { try { k.module = this.reread?.(kyr, k.context ?? this.last); } catch { /* not this one */ } }
-      const sites = k.module?.sites;
+      const text = k.twin ?? kyr, module = this.placing(k, kyr), sites = module?.sites;
       if (!sites || !sites.declared.some(d => (d.namespace === 'act' || d.namespace === 'rule') && local.has(d.name))) {
         continue;
       }
-      SymbolReferences.of(k.module!).forEach((r, i) => {
+      SymbolReferences.of(module!).forEach((r, i) => {
         const at = sites.references?.[i];
         if (r.name === name && r.sought === 'function' && at?.line) {
-          found.set(`${kyr}\u0000${at.line}:${at.column}`, { kyr, line: at.line, column: at.column! });
+          found.set(`${text}\u0000${at.line}:${at.column}`, { kyr: text, line: at.line, column: at.column! });
         }
       });
     }
     const one = found.size === 1 ? [...found.values()][0]! : undefined;
     const place = one && this.at(one.kyr, one.line, one.column);
     return place ? `${place.file}:${place.line}:${place.column}: ${message}\n  ${place.line} | ${place.text}` : message;
+  }
+  // The lowering's parse to place a fault by: as it was made, or, where it holds values, its twin read again.
+  private static placing(k: Kept, kyr: string): Module | undefined {
+    if (k.twin) {
+      if (!k.placing) {
+        try { k.placing = this.reread?.(k.twin, k.context ?? this.last); } catch { /* not this one */ }
+      }
+      return k.placing;
+    }
+    if (!k.module) { try { k.module = this.reread?.(kyr, k.context ?? this.last); } catch { /* not this one */ } }
+    return k.module;
   }
   // What the lowering says of a script (`folk.scene:12: [when …] is not a Kyr condition`, or its grammar's `Line 4,
   // col 9`) said at its column too, where the words it names are found on that line, with the line beneath.

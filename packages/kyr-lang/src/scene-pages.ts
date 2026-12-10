@@ -165,9 +165,9 @@ export class ScenePages {
       // [id <name>] keeps an observation's stable id (a raise, OR-7875); else the page's, numbered among several.
       const id = h.id ?? `${at.page}${runs.length > 1 ? `_${i + 1}` : ''}`;
       at.origins[id] = { file: at.file, line: first.line };
-      this.emit(at, first.line, `Observe ${id} at ${head.at}${h.aspect ? ` as ${h.aspect}` : ''}`
-        + `${h.sense ? ` by ${h.sense}` : ''} when ${when.join(' and ') || 'true'} ${this.quoted(told.text)}`
-        + `${h.teaches ? ` teaches ${h.teaches}` : ''}.`);
+      this.emit(at, first.line, SceneValues.observe({ id, place: head.at!, when: when.join(' and ') || 'true',
+        text: told.text, ...h.aspect ? { aspect: h.aspect } : {}, ...h.sense ? { sense: h.sense } : {},
+        ...h.teaches ? { teaches: h.teaches } : {} }));
     }
   }
   private static talk(page: ScenePage, head: Head, at: PageWhere): void {

@@ -32,6 +32,11 @@ describe('a scene script\'s diagnostics', () => {
       .toMatch(/^street-debts\.scene:40:9: Unknown function or arity: knowz\(party, ledger\)/);
     expect(await fails(script.replace('(+5 gold)', '(Assert nonesuch(party).)')))
       .toMatch(/^street-debts\.scene:22:9: Unknown function or arity: nonesuch\(party\)/);
+    // And in an observation's condition, the observation handed to the compiler as a value (OR-8391): placed by its
+    // Kyr read again, at the script's line and the column of the words.
+    expect(await fails(script.replace('You are facing a grave dilemma.',
+      '[when seenz(party, ledger)] You are facing a grave dilemma.')))
+      .toMatch(/^street-debts\.scene:37:7: Unknown function or arity: seenz\(party, ledger\)/);
     expect(await fails(script)).toBe('loaded');
   });
   it('advises the prose rules on the line written', () => {

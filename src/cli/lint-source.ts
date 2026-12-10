@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { SceneLowering, SceneMap, SceneModules } from 'kyr-lang';
+import { DeclaredLines, SceneLowering, SceneMap, SceneModules } from 'kyr-lang';
 import { SceneTexts } from './scene-texts';
 
 // Where in its author's files a lint finding's declaration is ("data/situations/arcology/halls.kyr:105"), so that an
@@ -69,7 +69,7 @@ export class LintSource {
       const scenes = readdirSync(dir).filter(f => SceneModules.is(f)).sort().map(f => join(dir, f));
       const lowered = SceneLowering.lower(scenes.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
         SceneTexts.phrases(this.root));
-      for (const m of lowered.modules) { this.texts.set(m.file, m.kyr); }
+      for (const m of lowered.modules) { this.texts.set(m.file, DeclaredLines.text(m.kyr)); }
       text = this.texts.get(file) ?? '';
     }
     if (text === undefined) { text = readFileSync(file, 'utf8'); this.texts.set(file, text); }

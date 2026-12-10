@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MercyPhrases, SceneLowering, SceneModules, Wikilinks, type SceneText, type WikiIndex } from 'kyr-lang';
+import { DeclaredLines, MercyPhrases, SceneLowering, SceneModules, Wikilinks, type SceneText, type WikiIndex } from 'kyr-lang';
 
 // An adventure's own Kyr as a tool reads it from its folder (the suggestions' shapes, the corpus's counts): its .kyr as
 // written, and its scene scripts (.scene, OR-5630; a person's own, .persona, OR-7445) as the World Kyr they lower to,
@@ -20,8 +20,8 @@ export class SceneTexts {
   static files(paths: readonly string[], root: string): string[] {
     const scenes = paths.filter(f => SceneModules.is(f)).map(file => ({ file, text: readFileSync(file, 'utf8') }));
     return [...paths.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
-      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes)).map(m => m.kyr)
-        : []];
+      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes))
+        .map(m => DeclaredLines.text(m.kyr)) : []];
   }
   // The texts of the folder's Kyr (and Kyr templates, where asked), each scene lowered.
   static read(dir: string, root: string, kyr = /\.kyr$/): string[] {
@@ -29,7 +29,7 @@ export class SceneTexts {
     const scenes = files.filter(f => SceneModules.is(f)).map(f => ({ file: join(dir, f),
       text: readFileSync(join(dir, f), 'utf8') }));
     return [...own.map(f => readFileSync(join(dir, f), 'utf8')),
-      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes)).map(m => m.kyr)
-        : []];
+      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes))
+        .map(m => DeclaredLines.text(m.kyr)) : []];
   }
 }

@@ -784,3 +784,18 @@ Feature: Architecture and layers
     Status: open (10 Dec)
     When: M22-beta, Instruments
 
+  @OR-8391 @P2 @requirement
+  Scenario: A value's fault is placed at the script's line and column, the Observes handed over as values
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: says a name the compiler does not know at the script line that wrote it, in a guard or an act
+    Sources: OR-8390's first step (the coordinator's round 11, 10 December)
+    Status: closed (10 Dec, spans-1210): a lowering that holds values is kept with its twin (each value's line its Kyr
+      again: DeclaredLines.text), and a fault is placed by the twin read again with every call's span, only on the
+      fault's path (SceneMap.placing); so a value needs no spans of its own. The pages' Observes are handed over as
+      values (SceneValues.observe; one with a slot the world fills, {held_lying}, stays its Kyr), a fault in one's
+      condition said at street-debts.scene:37:7 (and refused unplaced without the twin). The module fact for fact as
+      its Kyr's (test/small/scene-values); read back 150 -> 149. Events and Rules wait: what they do is Mercy's phrases
+      written as Kyr statements, which are given as values only once SceneActs gives changes as values
+    When: M22-beta, Instruments
+

@@ -1,4 +1,4 @@
-import { SceneModules, SceneNames } from 'kyr-lang';
+import { DeclaredLines, SceneModules, SceneNames } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
@@ -83,8 +83,10 @@ export class StockOpenings {
   // it names none, or a line it names is not in its source.
   static told(o: StockOpening): OriginOpening | undefined {
     const told = o.manifest.told;
-    const beats = typeof told === 'string' ? this.voices(o.source, told)
-      : (told ?? []).map(id => new RegExp(`\\bObserve ${id} at [^"]*"([^"]+)"`).exec(o.source)?.[1]);
+    // Read in its Kyr, its observations being values (DeclaredLines.text: each line its twin).
+    const source = DeclaredLines.text(o.source);
+    const beats = typeof told === 'string' ? this.voices(source, told)
+      : (told ?? []).map(id => new RegExp(`\\bObserve ${id} at [^"]*"([^"]+)"`).exec(source)?.[1]);
     return beats.length && beats.every(Boolean) ? { title: o.manifest.title, beats: beats as string[], dark: true }
       : undefined;
   }

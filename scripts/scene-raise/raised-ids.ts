@@ -1,4 +1,4 @@
-import { SceneLowering, type SceneText } from 'kyr-lang';
+import { DeclaredLines, SceneLowering, type SceneText } from 'kyr-lang';
 import { SceneTexts } from '../../src/cli/scene-texts';
 
 // The stable ids of a module's declarations (OR-7875): what saves, replays, kept traces and the register key on. A
@@ -14,7 +14,8 @@ export class RaisedIds {
   // The ids of Kyr and scripts together, the scripts lowered at once, as the module is read.
   static lowered(kyr: readonly string[], scenes: readonly SceneText[], root: string): Set<string> {
     const low = scenes.length
-      ? SceneLowering.texts(scenes, SceneTexts.phrases(root), SceneTexts.links(root, scenes)).map(m => m.kyr) : [];
+      ? SceneLowering.texts(scenes, SceneTexts.phrases(root), SceneTexts.links(root, scenes))
+        .map(m => DeclaredLines.text(m.kyr)) : [];
     return this.of([...kyr, ...low].join('\n'));
   }
   // What one set has and the other lacks, each way.

@@ -3,7 +3,7 @@
 // must be clean; legacy campaigns are reported so the migration can be measured, not hidden.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { ModuleParser, SceneLowering, SceneModules, SymbolTable, type Module, EngineOwned } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, SceneLowering, SceneModules, SymbolTable, type Module, EngineOwned } from 'kyr-lang';
 import { SceneTexts } from './scene-texts';
 import { SceneLint } from './scene-lint';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
@@ -85,7 +85,8 @@ export class KyrLint {
     const dirs = [...new Set(scenes.map(f => dirname(f)))];
     return [...this.files().map(file => ({ file, text: readFileSync(file, 'utf8') })), ...dirs.flatMap(dir => {
       const own = scenes.filter(f => dirname(f) === dir).map(file => ({ file, text: readFileSync(file, 'utf8') }));
-      return SceneLowering.lower(own, SceneTexts.phrases(this.root)).modules.map(m => ({ file: m.file, text: m.kyr }));
+      return SceneLowering.lower(own, SceneTexts.phrases(this.root)).modules.map(m => ({ file: m.file,
+        text: DeclaredLines.text(m.kyr) }));
     })];
   }
   static parsed(): { file: string; module: Module }[] {
