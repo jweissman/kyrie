@@ -684,7 +684,13 @@ Feature: Openings
   @OR-8377 @P1 @requirement
   Scenario: The opening's onboarding measured: a fight within 5 acts, a companion within 10, the open world within 20
     Wanted: The constrained opening's promises measured on every reference start and held as ratchets: acts to the first fight, to the first companion, to the open world; and the opening's contest telegraphed (what is contested, by whom, why it matters) on its first pages; every Atlas colour met in it. Acceptance: a census of the three counts on the reference seeds, each under its bound; the colours the opening shows counted | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
-    Status: open (12 Dec)
+    Spec: test/opening-players.test.ts
+    In: the oubliette's promises
+    Test: come to a fight, a companion and the open country in no more acts than kept
+    Status: closed (13 Dec): measured on the oubliette, the gold followed from its first page (fighter, mage, thief and
+      monk alike): a fight at act 12, a companion at 6, the open country at 17, each held where it is so that it only
+      falls; the companion and the open country within their promise. The fight's promise split to OR-8428; the
+      contest telegraphed and every Atlas colour met, to OR-8429
     When: M22-beta, Game
 
   @OR-8384 @P2 @defect
@@ -714,3 +720,16 @@ Feature: Openings
       TaughtSigns tells no sign that was shown so and that no earlier act perceived (a life's first page). A sign the
       act brings into view is still told as it teaches, and one perceived during a talk still once the talk is over
     When: M22-beta, Instruments
+
+  @OR-8428 @P1 @requirement
+  Scenario: The oubliette comes to a fight within five acts
+    Wanted: The constrained opening's promise of a fight within 5 acts (the owner, 12 December): the oubliette, the gold followed, first fights at act 12 (the race rats, after the pit's matches, the grille and Wenna's hand up). A fight brought nearer without padding: Kell taken as he steps off the ladder made the first fight, or a threat in the pit itself. Acceptance: test/opening-players' kept fight act at 5 or fewer | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8429 @P1 @requirement
+  Scenario: The oubliette's contest telegraphed on its first pages, and every Atlas colour met in it
+    Wanted: What is contested, by whom, and why it matters said on the opening's first pages (Morrow's hold on the mill and the noon hanging, Wenna's father), and every Atlas colour met within the opening. Split from OR-8377 (its measures closed 13 December). Acceptance: the first three pages name the contest; a census of the Atlas colours the opening's walk meets, all of them | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
