@@ -57,13 +57,18 @@ export class StatementParser {
   // silver and a pie into no one's purse (CL-32).
   static Give(_give: Node, what: Node, _to: Node, group: Node) {
     const { count, item } = ModuleParser.ast(what) as { count: number; item: string };
+    return StatementParser.given(count, item, group.sourceString);
+  }
+  // What a Give makes of so many of a thing to a company: what it is and how many decide (a phrase's Give, filled,
+  // is made so again: MercyPhrases, OR-8406).
+  static given(count: number, item: string, group: string) {
     if (item === 'gold' || item === 'rations') {
-      return { kind: 'increase', call: { kind: 'call', name: 'quantity', args: [group.sourceString, item] },
+      return { kind: 'increase', call: { kind: 'call', name: 'quantity', args: [group, item] },
         value: { kind: 'number', value: count } };
     }
-    return count > 1 ? { kind: 'increase', call: { kind: 'call', name: 'gifts', args: [item, group.sourceString] },
+    return count > 1 ? { kind: 'increase', call: { kind: 'call', name: 'gifts', args: [item, group] },
       value: { kind: 'number', value: count } }
-      : { kind: 'assert', call: { kind: 'call', name: 'handed', args: [item, group.sourceString] } };
+      : { kind: 'assert', call: { kind: 'call', name: 'handed', args: [item, group] } };
   }
   static GiveWhat(count: Node, item: Node) {
     return { count: count.children.length ? Number(count.sourceString) : 1, item: item.sourceString };

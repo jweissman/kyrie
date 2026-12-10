@@ -2,6 +2,7 @@ import * as ohm from 'ohm-js';
 import mercy from './Mercy.recipe.json';
 import { Grammars } from './grammars';
 import { ModuleParser } from './module-parser';
+import { StatementParser } from './statement-parser';
 import { TextHash } from './text-hash';
 import type { Change } from './module';
 
@@ -121,6 +122,8 @@ export class MercyPhrases {
   // Each mark replaced by its value: a name or a word where it is a string, a figure where it is a number.
   private static filled(x: unknown, by: ReadonlyMap<string | number, unknown>): unknown {
     if (typeof x === 'string') { return by.has(x) ? by.get(x) : x; }
+    const given = MercyPhrases.handedOver(x, by);
+    if (given) { return given; }
     if (Array.isArray(x)) { return x.map(y => MercyPhrases.filled(y, by)); }
     if (x && typeof x === 'object') {
       const o = x as Record<string, unknown>;
@@ -130,6 +133,20 @@ export class MercyPhrases {
       return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, MercyPhrases.filled(v, by)]));
     }
     return x;
+  }
+  // A Give whose thing or count is a hole, made again from what fills them: what a Give makes depends on both (one
+  // thing handed, several counted, gold or rations so much more), and its marks had stood for neither (OR-8406: a
+  // talk's `(give the kit)` had counted one kit in gifts where its Kyr hands it).
+  private static handedOver(x: unknown, by: ReadonlyMap<string | number, unknown>): Change | undefined {
+    const c = x as { call?: { name?: string; args?: string[] }; value?: { value?: unknown } };
+    if (!c || typeof c !== 'object' || !c.call || !['handed', 'gifts'].includes(c.call.name ?? '')) { return undefined; }
+    const [item, group] = c.call.args ?? [];
+    const count = c.call.name === 'gifts' ? c.value?.value : 1;
+    if (typeof item !== 'string' || typeof group !== 'string' || typeof count !== 'number') { return undefined; }
+    if (!by.has(item) && !by.has(count)) { return undefined; }
+    const n = by.has(count) ? by.get(count) : count, thing = by.has(item) ? by.get(item) : item;
+    if (typeof n !== 'number' || typeof thing !== 'string') { return undefined; }
+    return StatementParser.given(n, thing, by.has(group) ? by.get(group) as string : group) as Change;
   }
   private check(p: Phrase): void {
     const at = `${this.file}:${p.line}: phrase ${p.name}`;
