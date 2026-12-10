@@ -573,7 +573,7 @@ Feature: Incremental computation
       to 33, the screen 12 to 17, the telling 60 to 73); the request's way in 13 to 16 (the worker busy, not the clone:
       the request is a few bytes); the 300 KB frame's way back 1 ms; the render 17 to 22 (two animation frames). The
       envelope is no killer: condensing it is the boundary's hygiene (the world's map not the page's to hold), not its
-      speed. The act's weight is the telling (OR-8474) and the worker's queue (OR-8475)
+      speed. The act's weight is the glance's reasoning about the aim, timed as the telling (OR-8474) and the worker's queue (OR-8475)
     When: M22-beta, Instruments
 
   @OR-8471 @P1 @requirement
@@ -595,8 +595,8 @@ Feature: Incremental computation
     When: M22-beta, Instruments
 
   @OR-8474 @P1 @requirement
-  Scenario: An act's telling under 20 ms
-    Wanted: The telling of an act is the largest piece of a page's act: 60 to 73 ms of 142 to 163 in Chromium (13 December, OR-8470's note), against the act itself 21 to 33 and the screen 12 to 17. Profiled by layer (the narrator, Mercy's phrases, the told lines' de-duplication, the kept leaf) and its largest piece cut, incrementally. Acceptance: the narrative share of kyrieMono's timings under 20 ms median over the oubliette's first acts; the told words unchanged (the first hour's prose ratchets, kept traces) | the lead, 13 December (the owner: "does our profiling capture it well")
+  Scenario: The glance's reasoning about the aim under 20 ms an act, and the timing named for what it measures
+    Wanted: What the frame's timing calls "narrative" (60 to 73 ms of an act in Chromium, 43 to 73 headless) is the whole frame after the screen, and 93% of it is the glance working out the aim (a CPU profile of ten oubliette acts, 13 December: Glance.of 655 of 704 ms): whether the aim's fight would end a lone fighter (Outmatched and DangerSense, fights played out six at a time, 190 ms, 27%: its kept reckonings missing as the company's hit points and spells change), the aim's route (AimRoute.routed, 166 ms, 24%), the ways (116 ms, 16%), the player's frame (51 ms, 7%); the telling itself about 18 ms. Each cut incrementally: the danger reckoned once per who fights and how they stand, kept across acts that change neither (or the reckoning played off the act's path, ahead); the route kept while the ways it read are unchanged. And the timing split, glance apart from the telling. Acceptance: the glance under 20 ms median over the oubliette's first acts, headless and in the browser; the glance's choices unchanged (kept traces, the aim's pins) | the lead, 13 December (the owner: "How can narration possibly be so expensive??")
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
