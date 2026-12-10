@@ -4,7 +4,7 @@ import care from '../../data/rules/care.kyr' with { type: 'text' };
 import belongings from '../../data/rules/belongings.kyr' with { type: 'text' };
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
 import fight from '../../data/rules/fantasy-fight.kyr' with { type: 'text' };
-import { ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Amount, type Change, type Effect,
+import { Caches, ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Amount, type Change, type Effect,
   type SymbolSource, type Target, type Value, type VerbOperand, type VerbResolver } from 'kyr-lang';
 
 interface BoundVerbs { resolve: VerbResolver; key: string }
@@ -38,8 +38,23 @@ export class FantasyVerbs {
       })),
     ], VocabularyContext.none.fork());
   }
+  // The verbs a bundle's rules bind, made once for the same rules read in the same vocabulary: every bundle a start
+  // loads had bound them again (a symbol table of the shared rules declared afresh, about 250 ms of a fresh start's
+  // 4 s, the owner's startup lever, 13 December). The rules are kept parses (ModuleBundle.kept: the same modules for
+  // the same text), so a module's identity says its rules; the vocabulary's fingerprint, the kinds they are read in.
+  private static readonly made = Caches.make<string, { modules: readonly unknown[]; verbs: BoundVerbs }>({
+    name: 'rules bound to verbs', layer: 'setting', scope: 'process', weigh: FantasyVerbs.weighed,
+    most: 32 });
+  // Its weight: the key's words, and the verbs' index (a few kilobytes).
+  private static weighed(this: void, key: string): number { return Caches.text(key) + 4096; }
   static forRules(sources: SymbolSource[], context: VocabularyContext): BoundVerbs {
-    return FantasyVerbs.fromSources(sources, context);
+    const key = `${context.fingerprint()}\u0000${sources.map(s => s.file).join('\u0000')}`, had = FantasyVerbs.made.get(key);
+    if (had && had.modules.length === sources.length && had.modules.every((m, i) => m === sources[i]!.module)) {
+      return had.verbs;
+    }
+    const verbs = FantasyVerbs.fromSources(sources, context);
+    FantasyVerbs.made.set(key, { modules: sources.map(s => s.module), verbs });
+    return verbs;
   }
   private static fromSources(sources: SymbolSource[], context: VocabularyContext): BoundVerbs {
     const symbols = SymbolTable.of(context, { shared: [...sources, FantasyVerbs.fight], modules: [] });
