@@ -481,6 +481,18 @@ Feature: Start-up and loading
       joined to the world 82, the rest 51), the joined check 24, settling 15, the first frame 329, outside them 202. The
       night's quality job prints the same table (an instrument, never a gate). The dominant stage is who comes
       installed, its load the first cut (OR-5411's shared rules validated again at each install)
+    Note: measured again (10 Dec, start-1210, on e6ab179e8: start-stages.ts --kept, p50, local; warm: five runs a
+      side twice; fresh parse store: three runs, one each): to the first frame warm 1608-1642 ms, fresh 1629/1879/2329;
+      restore 121-125, drawing 276-280, who comes installed 729-755 (load 302-308, project 152-153, populate 77-81,
+      rules settled 72-82, prepare 68-70, creatures 61-64, the rest 43-44), joined check 21, settle 12, first frame
+      261-283, outside the six 174-183. Of the load, the company's part of the region (region-company) is about 200-235
+      of the seven installs' 300, every one a compiled hit (CompiledModules): composing it 125-150 (its validation
+      70-90, the host's header and the shared rules joined), drafted 30-40. Tried and taken back: checking only what an
+      extension adds against its host's header (the header's entities not each again): 35 ms less by an instrument
+      within the process, nothing by start-stages (load 303-316 against 308-310), so not landed. No one cut of a
+      stage reaches the second: the next are the projection kept with the country (152), the country's writings
+      shared as kept, not copied (CountryWritings.take and companyIds, about 100 of the drawing), and the region-company
+      compose (about 130)
     How: the country's writings for who comes taken up whole beside it (RegionWriter, WorldStart, spread); the
       shared rules validated once per content (OR-5411); the country's actors projected as it is kept, its projection's
       inputs kept with it, so that the last install reads again only those a remedy helps
