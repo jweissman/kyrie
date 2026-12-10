@@ -1,4 +1,3 @@
-import { Deem } from 'deem';
 import { Expressions } from './expressions';
 import { Amounts } from './amounts';
 
@@ -14,7 +13,7 @@ export class StatExpressions {
   // blow by blow) does not come to a whole number with every bound name at one; one read as it is made (`made`) is
   // taken at its mean, which may be any number.
   static refused(text: string, names: readonly string[], made = false): string | undefined {
-    if (typeof text !== 'string' || Deem.parse(text.trim()).failed()) { return `${String(text)} is not an expression`; }
+    if (typeof text !== 'string' || Amounts.parse(text.trim()).failed()) { return `${String(text)} is not an expression`; }
     const context = Object.fromEntries(names.map(n => [n, 1]));
     try {
       if (made) { Amounts.mean(text, context); } else { new Expressions('stat-expressions').integer(text, context); }

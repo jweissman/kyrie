@@ -14,14 +14,14 @@ export class Amounts {
   static of(text: string | number): Amount {
     const said = String(text).trim();
     if (/^\d+$/.test(said)) { return { kind: 'literal', value: Number(said) }; }
-    if (Deem.parse(said).failed()) { throw new Error(`Not a number or dice: ${said}`); }
+    if (Amounts.parse(said).failed()) { throw new Error(`Not a number or dice: ${said}`); }
     return { kind: 'deem', expression: said };
   }
   static text(amount: Amount): string { return amount.kind === 'literal' ? String(amount.value) : amount.expression; }
   // Whether a catalog's field holds a number or dice the grammar reads.
   static valid(text: unknown): boolean {
     if (typeof text === 'number') { return Number.isFinite(text); }
-    return typeof text === 'string' && !!text.trim() && !Deem.parse(text.trim()).failed();
+    return typeof text === 'string' && !!text.trim() && !Amounts.parse(text.trim()).failed();
   }
   // The expectation of an amount, exactly: a die of n sides is (n + 1) / 2, sums and differences add, a product of
   // independent throws multiplies, division is by a constant, and roll, min, max, floor, ceil and round of what is
@@ -34,8 +34,9 @@ export class Amounts {
     return (Amounts.semantics()(match) as unknown as MeanNode).mean(context);
   }
   // An expression read once (the catalog's are few): a fight had read a condition's duration through the grammar
-  // twice for every act that laid one, a tenth of a fight's time (yard-1201).
-  private static parse(text: string): ohm.MatchResult {
+  // twice for every act that laid one, a tenth of a fight's time (yard-1201); and the catalog's amounts and a stat
+  // block's expressions checked through it too, 355 matches at every start read afresh beside it (OR-7439).
+  static parse(text: string): ohm.MatchResult {
     let match = Amounts.parsed.get(text);
     if (!match) {
       match = Deem.parse(text);
