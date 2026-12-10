@@ -2,13 +2,19 @@
 // ahead, Set out now's frame, then a few acts each as the page performs the first it offers; each frame as JSON, its
 // timing taken off (how long a step took is no part of what it says). --dir: the worlds made ahead there are taken up
 // (EngineAhead; scripts/site-snapshots.ts made them). test/engine-ahead compares the two, each in a process of its own.
-//   bun test/support/ahead-walk.ts <seed> [--dir <dir>] [--acts 6]
+// --made: a life made at creation instead (the rolled life renamed, so no start was kept for it): with --dir, it comes
+// into the seed's country kept beside its start (EngineStarts.countryStore, OR-7850), not one drawn again.
+//   bun test/support/ahead-walk.ts <seed> [--dir <dir>] [--acts 6] [--made]
 import '../../src/canon/setting-install';
 import '../../src/paintings/presentation-install';
 import { Costs } from '../../src/costs';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { EngineHost } from '../../web/engine/engine-host';
+import { EngineStarts } from '../../web/engine/engine-starts';
+import { EngineCreation } from '../../web/engine/engine-creation';
+import { Creation } from '../../web/engine/creation';
+import type { Setting } from '../../src/creation/protocol';
 import { Walked } from './walked';
 import type { Frame } from '../../src/creation/protocol';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -30,10 +36,26 @@ export class AheadWalk {
     }
     return { took, ms, frames };
   }
+  // A life made at creation for the seed: its country drawn, or taken up as kept beside the seed's start (--dir).
+  static async made(seed: string, dir?: string): Promise<{ drawn: boolean; kept: boolean; ms: number; frame: string }> {
+    if (dir) {
+      const store = StartSnapshotFiles.plain(dir, StartSnapshotFiles.hash(process.cwd()));
+      EngineAhead.store = store; EngineStarts.countryStore = store;
+    }
+    const host = new EngineHost(() => undefined), creation = new EngineCreation();
+    const setting = await host.handle({ kind: 'world', seed }) as Setting;
+    creation.begun(setting, { campaign: Creation.generated, seed });
+    const r = creation.rolled(), party = r.party.map(m => ({ ...m, name: 'Ottilie' }));
+    const mark = Costs.mark(), t0 = performance.now();
+    const frame = await host.handle({ kind: 'begin', ...r, party }) as Frame;
+    const ms = Math.round(performance.now() - t0), c = Costs.since(mark);
+    return { drawn: !!c.drawing, kept: (c.country?.ms ?? 0) > 20, ms, frame: this.said(frame) };
+  }
   static said(frame: Frame): string { return JSON.stringify({ ...frame, timing: undefined }); }
 }
 if (import.meta.main) {
   const args = process.argv.slice(2), dir = args.indexOf('--dir'), acts = args.indexOf('--acts');
-  console.log(JSON.stringify(await AheadWalk.walked(args[0]!, dir >= 0 ? args[dir + 1] : undefined,
-    acts >= 0 ? Number(args[acts + 1]) : 6)));
+  const at = dir >= 0 ? args[dir + 1] : undefined;
+  console.log(JSON.stringify(args.includes('--made') ? await AheadWalk.made(args[0]!, at)
+    : await AheadWalk.walked(args[0]!, at, acts >= 0 ? Number(args[acts + 1]) : 6)));
 }

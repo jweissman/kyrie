@@ -19,6 +19,9 @@ import { Creation } from '../web/engine/creation';
 import { EngineAhead, type AheadIndex } from '../web/engine/engine-ahead';
 import { EngineCreation } from '../web/engine/engine-creation';
 import { EngineStarts } from '../web/engine/engine-starts';
+import type { CountryStore } from '../src/campaign/country-cache';
+import { WorldDrawings } from '../src/world/world-drawings';
+import { Scenarios } from '../web/scenarios';
 
 export class SiteSnapshots {
   static readonly pool = 4;
@@ -52,16 +55,31 @@ export class SiteSnapshots {
   }
   private static async making(seed: string, dir: string, census: boolean):
     Promise<AheadIndex['seeds'][string] | undefined> {
-    const store = StartSnapshotFiles.plain(dir, StartSnapshotFiles.hash(process.cwd()));
+    const store = StartSnapshotFiles.plain(dir, StartSnapshotFiles.hash(process.cwd())), countries: string[] = [];
+    // The seed's country kept beside its start, with its drawing and its kits' placing (CountryCache's store,
+    // OR-7850): a life made at creation for the seed comes into it, not into a country drawn and composed again.
+    if (!census) { EngineStarts.countryStore = this.recorded(store, countries); }
     const creation = new Creation(), made = new EngineCreation(), starts = new EngineStarts(creation, () => undefined);
     const setting = await creation.generate(seed), settingKey = StartSnapshots.key(EngineAhead.settingAsk(seed),
       store.content);
     if (!census) { await store.write(settingKey, JSON.stringify(setting)); }
     made.begun(setting, { campaign: Creation.generated, seed });
+    // The country drawn again by the start, so that its drawing is kept beside it (WorldDrawings, by its store).
+    if (!census) { WorldDrawings.forget(Scenarios.source()); }
     const r = made.rolled(), session = await starts.made(r);
+    await starts.countries.written();
     if (census) { return undefined; }
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(r)), session, store))!;
-    return { setting: settingKey, starts: [key] };
+    return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {} };
+  }
+  // The store, each key written to it kept in the order written: what the index names for the worker to fetch.
+  private static recorded(store: StartSnapshotFiles, keys: string[]): CountryStore {
+    return { content: store.content, read: store.read.bind(store), readNow: store.readNow.bind(store),
+      write: this.write.bind(this, store, keys) };
+  }
+  private static async write(store: StartSnapshotFiles, keys: string[], key: string, text: string): Promise<void> {
+    keys.push(key);
+    await store.write(key, text);
   }
   static async main(args: string[]): Promise<number> {
     const dir = args[0];

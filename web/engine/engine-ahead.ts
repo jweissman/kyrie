@@ -4,8 +4,10 @@ import type { Setting } from '../../src/creation/protocol';
 // What the site was built with ahead (see EngineAhead.index): its content, and for each seed made ahead, its country as
 // creation reads it and the starts kept for it, by key.
 // parses: the key of the parses every new world asks for, made as the site was built (ParsePack), where it was.
-export interface AheadIndex { content: string; seeds: Record<string, { setting: string; starts: string[] }>;
-  parses?: string }
+// countries: the keys of a seed's country kept beside its start (its drawing, its kits' placing and the country itself,
+// CountryCache's store), for any life made for the seed to come into (OR-7850).
+export interface AheadIndex { content: string;
+  seeds: Record<string, { setting: string; starts: string[]; countries?: string[] }>; parses?: string }
 
 // The worlds the page's New Game draws first, made ahead as the site is built (OR-2711; StartSnapshots, OR-2710): for
 // each seed of the pool, the country as creation reads it (its Setting) and the start Set out now asks (the life rolled
@@ -47,6 +49,14 @@ export class EngineAhead {
     const store = this.store, index = await this.index();
     return !!store && Object.values(index?.seeds ?? {})
       .some(s => s.starts.includes(StartSnapshots.key(this.ask(key), store.content)));
+  }
+  // The country kept for a seed made ahead, fetched while a life is made for it (a store that can hold it ahead:
+  // SiteSnapshots), so that its setting out comes into the country, not a country drawn and composed again (OR-7850).
+  // Asked again, the fetch under way is waited for (SiteSnapshots.preload).
+  static async countries(seed: string): Promise<void> {
+    const store = this.store as (SnapshotStore & { preload?(keys: readonly string[]): Promise<void> }) | undefined;
+    if (!store?.preload) { return; }
+    await store.preload((await this.index())?.seeds[seed]?.countries ?? []).catch(() => undefined);
   }
   static async start(key: string): Promise<PlaySession | undefined> {
     return await this.has(key) ? StartSnapshots.take(this.ask(key), this.store) : undefined;

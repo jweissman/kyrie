@@ -61,6 +61,8 @@ export class EngineStarts {
     }
     const warm = this.warm.done;
     if (only) { this.next = undefined; return; }
+    // A life made for a seed made ahead: its country fetched while it is made (EngineAhead.countries, OR-7850).
+    if (r.campaign === Creation.generated) { void EngineAhead.countries(r.seed); }
     this.soon = setTimeout(() => {
       this.soon = undefined;
       void warm.then(() => { if (!this.soon && this.next === key) { this.prepare(r); } });
@@ -178,6 +180,7 @@ export class EngineStarts {
       return EngineStarts.read(kept);
     }
     if (asked) { this.said('Drawing the world'); }
+    if (r.campaign === Creation.generated) { await EngineAhead.countries(r.seed); }
     const began = performance.now();
     const origin = await this.origin(r, at);
     if (asked) { this.said('Placing its people'); }

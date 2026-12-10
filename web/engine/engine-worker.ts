@@ -6,6 +6,7 @@ import { EngineGuard } from './engine-guard';
 import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';
 import { SiteSnapshots } from './site-snapshots';
+import { EngineStarts } from './engine-starts';
 import { ParsePack } from './parse-pack';
 import { ParseCache } from 'kyr-lang';
 import type { Envelope, Message } from '../../src/creation/protocol';
@@ -13,7 +14,15 @@ import type { Envelope, Message } from '../../src/creation/protocol';
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.
 class EngineWorker {
   static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
+  // The site's worlds made ahead, opened (no fetch: see ahead) before the host, whose starts come into the countries
+  // kept beside them (EngineStarts.countryStore, OR-7850).
+  static readonly site = EngineWorker.sited();
   static readonly host = new EngineGuard(EngineWorker.post);
+  static sited(this: void): SiteSnapshots | undefined {
+    const site = SiteSnapshots.open();
+    if (site) { EngineStarts.countryStore = site; }
+    return site;
+  }
   static post(this: void, message: Message) { EngineWorker.scope.postMessage(message); }
   static async receive(this: void, event: MessageEvent<Envelope>) {
     const { id, request } = event.data, received = EngineWorker.now();
@@ -30,7 +39,7 @@ class EngineWorker {
   static now(this: void): number { return performance.timeOrigin + performance.now(); }
   // The worlds the site made ahead, their index read at once (EngineAhead: none from a file).
   static ahead(this: void) {
-    EngineAhead.store = SiteSnapshots.open();
+    EngineAhead.store = EngineWorker.site;
     ParsePack.fetch(EngineAhead.store, EngineAhead.index().then(index => index?.parses));
   }
   // What this browser parsed before, read in before anything is asked of the engine (see ParseKeep).
