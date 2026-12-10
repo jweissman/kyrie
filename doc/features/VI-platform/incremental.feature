@@ -638,6 +638,17 @@ Feature: Incremental computation
   Scenario: The glance's reasoning about the aim under 20 ms an act, and the timing named for what it measures
     Wanted: What the frame's timing calls "narrative" (60 to 73 ms of an act in Chromium, 43 to 73 headless) is the whole frame after the screen, and 93% of it is the glance working out the aim (a CPU profile of ten oubliette acts, 13 December: Glance.of 655 of 704 ms): whether the aim's fight would end a lone fighter (Outmatched and DangerSense, fights played out six at a time, 190 ms, 27%: its kept reckonings missing as the company's hit points and spells change), the aim's route (AimRoute.routed, 166 ms, 24%), the ways (116 ms, 16%), the player's frame (51 ms, 7%); the telling itself about 18 ms. Each cut incrementally: the danger reckoned once per who fights and how they stand, kept across acts that change neither (or the reckoning played off the act's path, ahead); the route kept while the ways it read are unchanged. And the timing split, glance apart from the telling. Acceptance: the glance under 20 ms median over the oubliette's first acts, headless and in the browser; the glance's choices unchanged (kept traces, the aim's pins) | the lead, 13 December (the owner: "How can narration possibly be so expensive??")
     Status: open (13 Dec)
+    Note: the timing split (10 Dec, ways-1210): a receipt's narrate is the telling alone, its glance a part of its
+      own (Costs' glance within the narrator's leaf: PlaySession.spend), so that a decision's receipt over the golden
+      walk says glance 17.3 ms, narrate 8.4 (test/small/receipt-timings)
+    Note: the ways measured (10 Dec, ways-1210; scripts/performance/glance-parts.ts --oubliette, each method's own time
+      and its whole, 29 glances): Glance.ways whole 7.9-9.0 ms a glance, 7 of it AimRoute.door's way out (outward,
+      holding: the journeys to every road planned again, Itineraries.plan 70 times a glance); with journeys-1213's
+      holding (OR-8478) applied, Glance.ways 2.8-3.2 ms whole, AimRoute.door 0.2, Itineraries.plan once: what is left
+      is small pieces (the way sought by the known ways 1.0, join 0.5, toward 0.5, LeadsOn 0.3), no cut of size. In
+      this harness (no reckoning made ahead between acts) four fifths of a glance is the danger played out
+      (DangerSense.there 104 ms a glance, advance 74 over 25 calls, under ArrivalAttention.asks): what the page has
+      made ahead (OR-8476), so a headless measure of the glance reads it unless the ahead-work is let run
     When: M22-beta, Instruments
 
   @OR-8475 @P2 @requirement
