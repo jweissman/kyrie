@@ -91,6 +91,7 @@
   "contrast.1280x800,390x844": {"direction":"min","value":1},
   "contrast.1280x800,820x1180,390x844": {"direction":"min","value":1},
   "contrast.390x844,820x1180": {"direction":"min","value":210},
+  "creation.presses": {"direction":"min","value":9},
   "cycles.src/campaign/module-bundle.ts -> src/world/compose/composition": {"direction":"min","value":1},
   "cycles.src/canon/canon-validation.ts -> src/paintings/painting-concepts": {"direction":"min","value":1},
   "cycles.src/narrative/days.ts -> src/presentation/narrator": {"direction":"min","value":1},

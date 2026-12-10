@@ -2,6 +2,7 @@ import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { Ratchets } from './ratchet-ledger';
 import { WorldStarters } from './world-starters';
+import { CreationPresses } from './census/creation-presses';
 import { CanonPorts } from './canon-ports';
 import { CanonReads } from './canon-reads';
 import { Layers } from './layers';
@@ -60,7 +61,8 @@ if (import.meta.main) {
       'perk-map.tradedOff': { direction: 'max' as const, value: perks.tradedOff },
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
-      'world-starters': { direction: 'min' as const, value: WorldStarters.list().length } };
+      'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
+      'creation.presses': { direction: 'min' as const, value: CreationPresses.total() } };
     Ratchets.update(measured);
     await QualityBaseline.write();
     await QuantityBaseline.write();
