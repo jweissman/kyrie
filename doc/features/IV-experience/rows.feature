@@ -936,8 +936,9 @@ Feature: Rows, lenses and the frame
     Wanted: The four axiom made structural: every element drawn as a choice row (.choice-row, a held press, or anything styled like one) is inside the menu's four or the rail; any other is a breach counted on the contact sheets at every size (the geometry census's own walk) and held to zero. First breach to mend: "Be born to this" under the standing's selection (a confirming row beside the four; a hold on the standing's own row takes it). And the held row's look explored further: its fill, its arming, its commit, each tried on the sheets. A selectable thing that is itself pressed (a calling's emblem with its own small progress) is allowed only where it is the same act as choosing it by its row among the four, and never drawn to look like a menu row (the owner's second note of the night) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Note: 13 Dec: the first breach mended: the row that took what was read (TakeRow: "Be born to this" and its like at
       an entry's foot, in the book, on the callings' step) is gone; a held choice is taken on itself by a hold or a second
-      press (ReadTwice, test/small/read-twice.test.ts), the action census's allowance for it removed. Next: the book's
-      "Back to the cards", still drawn in the row's look (allowed by the census), then the census held to zero
+      press (ReadTwice, test/small/read-twice.test.ts), the action census's allowance for it removed. The book's "Back to the
+      cards" then drawn in the book's own quiet word, as its leaves are (creation.css), no longer in the row's look. Next:
+      the census of row-looking things outside the four held to zero on the contact sheets
     Status: open (12 Dec)
     When: M22-beta, Game
 

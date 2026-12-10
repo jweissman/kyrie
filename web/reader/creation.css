@@ -433,6 +433,14 @@
 .creation-book .book-body { touch-action: pan-y; }
 .creation-book .book-pages { display: flex; align-items: center; gap: 8px; }
 .creation-book .book-pages > .book-out { order: 1; flex: 1 1 auto; min-width: 0; }
+/* The way back to the cards in the book's own quiet word, as its leaves are drawn, never in the look of a row of the
+   four (the owner's playtest, 12 December, OR-8367): no ground, no edge, no mark; the same control, the same press. */
+:root .creation-book .book-pages > .choice-row.choice-row.book-out { justify-content: center; min-height: 36px;
+  padding: 4px 8px; background: none; box-shadow: none; border: 0; border-radius: 3px;
+  font: 500 12px/1.2 var(--do); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+:root .creation-book .book-pages > .choice-row.choice-row.book-out:is(:hover, :focus-visible) {
+  background: var(--choice-ground-hot); }
+:root .creation-book .book-pages > .choice-row.choice-row.book-out > .row-mark { display: none; }
 .creation-book .book-leaf.after { order: 2; }
 .creation-book .book-leaf { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
   min-height: 36px; padding: 4px 8px; cursor: pointer; border-radius: 3px; font: 500 12px/1.2 var(--do);
