@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'bun:test';
+import generated from '../../scripts/generated-outputs.json';
+import { Ratchets } from '../../scripts/ratchet-ledger';
+import { SrdConditionManifest } from '../../scripts/srd-condition-manifest';
+
+describe('Conflict › Fights that cost', () => {
+  it('grades every SRD condition against both catalogues, beside its source, under a falling ratchet', () => {
+    const entries = SrdConditionManifest.entries(), locals = SrdConditionManifest.locals(entries);
+    const counts = SrdConditionManifest.counts(entries), held = Ratchets.group('srd-conditions');
+    expect(entries).toHaveLength(38);
+    expect(entries.every(entry => entry.difference.length > 0)).toBe(true);
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(62);
+    expect(locals.filter(entry => entry.catalog === 'orsino')).toHaveLength(162);
+    expect(locals.find(entry => entry.catalog === 'orsino' && entry.id === 'prone')).toMatchObject({
+      claimed: 'faithful', source: 'status:prone', srd: [{ id: 'prone', grade: 'divergent' }],
+    });
+    expect(counts.absent).toBeLessThanOrEqual(held.absent!);
+    expect(counts.divergent).toBeLessThanOrEqual(held.divergent!);
+    expect(generated.outputs.filter(output => output.producer === 'scripts/srd-condition-manifest.ts')
+      .map(output => output.path).sort()).toEqual([
+      'doc/architecture/mission-21/rules/srd-condition-manifest.json',
+      'doc/architecture/mission-21/rules/srd-condition-manifest.md',
+    ]);
+  });
+});

@@ -2220,6 +2220,7 @@
     "test/small/speech-prose.test.ts": 7176,
     "test/small/speech-turns.test.ts": 925,
     "test/small/speech-verbatim.test.ts": 1593,
+    "test/small/srd-condition-manifest.test.ts": 442,
     "test/small/spent-rows.test.ts": 3311,
     "test/small/stagings.test.ts": 3264,
     "test/small/start-crossings.test.ts": 265,

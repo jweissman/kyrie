@@ -28,6 +28,8 @@ const { FeatureMap } = await import('./feature-map');
 await FeatureMap.run(['--write']);
 const { SrdManifest } = await import('./srd-manifest');
 if (SrdManifest.main([])) { throw new Error('SRD manifest build failed'); }
+const { SrdConditionManifest } = await import('./srd-condition-manifest');
+if (SrdConditionManifest.main([])) { throw new Error('SRD condition manifest build failed'); }
 const { SrdCreatureManifest } = await import('./srd-creature-manifest');
 if (SrdCreatureManifest.main([])) { throw new Error('SRD creature manifest build failed'); }
 const { SrdFeatManifest } = await import('./srd-feat-manifest');

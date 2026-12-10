@@ -608,8 +608,12 @@ Feature: Fights that cost
 
   @OR-8344 @P1 @requirement
   Scenario: Every SRD condition graded against the SRD, in one census
-    Wanted: Each of the SRD's conditions read against both catalogues (data/catalog/conditions.json, data/catalog/orsino/conditions.json) and graded faithful, adapted (the difference said), divergent or absent; each record carrying its SRD grade beside its Orsino source; held as a ratchet (the absent and divergent only fall), in the SRD ledger's one contract. Acceptance: the census and its ratchet in test/small | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
-    Status: open (12 Dec)
+    Spec: test/small/srd-condition-manifest.test.ts
+    In: Conflict › Fights that cost
+    Test: grades every SRD condition against both catalogues, beside its source, under a falling ratchet
+    Status: closed (9 Dec, codex/2026-12-09-srd-encyclopedia): 38 SRD conditions read against all 224 local records;
+      the authored concordance states every difference, the generated audit places its grade beside the imported
+      source and claim, and ratchets.json holds the 17 absent and 12 divergent conditions to fall
     When: M22-beta, Instruments
 
   @OR-8345 @P1 @requirement

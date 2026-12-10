@@ -16,6 +16,8 @@
     {"path":"doc/architecture/feature-map.md","producer":"scripts/feature-map.ts","when":"install"},
     {"path":"doc/architecture/feature-pins.md","producer":"scripts/feature-pins.ts","when":"on-demand"},
     {"path":"doc/architecture/mission-21/rules/srd-fidelity.md","producer":"scripts/srd-fidelity.ts","when":"install"},
+    {"path":"doc/architecture/mission-21/rules/srd-condition-manifest.json","producer":"scripts/srd-condition-manifest.ts","when":"install"},
+    {"path":"doc/architecture/mission-21/rules/srd-condition-manifest.md","producer":"scripts/srd-condition-manifest.ts","when":"install"},
     {"path":"doc/architecture/mission-21/rules/srd-creature-manifest.json","producer":"scripts/srd-creature-manifest.ts","when":"install"},
     {"path":"doc/architecture/mission-21/rules/srd-creature-manifest.md","producer":"scripts/srd-creature-manifest.ts","when":"install"},
     {"path":"doc/architecture/mission-21/rules/srd-feat-manifest.json","producer":"scripts/srd-feat-manifest.ts","when":"install"},

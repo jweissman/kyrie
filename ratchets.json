@@ -531,6 +531,8 @@
   "speech.firstHour.overused": {"direction":"min","value":503},
   "speech.firstHour.run-on": {"direction":"min","value":64},
   "speech.turns": {"direction":"min","value":215},
+  "srd-conditions.absent": {"direction":"min","value":17},
+  "srd-conditions.divergent": {"direction":"min","value":12},
   "subtitle-census.repeats": {"direction":"min","value":0},
   "thread-census.fold": {"direction":"min","value":0},
   "thread-census.forecast": {"direction":"min","value":0},
