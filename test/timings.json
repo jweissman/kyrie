@@ -2325,6 +2325,7 @@
     "test/small/quarters-topology.test.ts": 623,
     "test/small/quarter-imports.test.ts": 402,
     "test/small/gold-out-townward.test.ts": 890,
-    "test/small/encyclopedia-depth.test.ts": 630
+    "test/small/encyclopedia-depth.test.ts": 630,
+    "test/small/asserted-facts.test.ts": 514
   }
 }

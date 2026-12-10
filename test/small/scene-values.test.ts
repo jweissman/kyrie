@@ -53,7 +53,7 @@ describe('the scene lowering\'s head, as values', () => {
   it('writes no Kyr for its head, and the module is the same fact for fact as its Kyr would make it', () => {
     const values = lowered(false), text = lowered(true);
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
-    expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual([
+    expect(head.map(l => DeclaredLines.kyr(DeclaredLines.read(l.trimStart())).split(/[ (:]/)[0]).sort()).toEqual([
       'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
       'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
       'Initially', 'Initially', 'Measure', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe',
@@ -100,7 +100,7 @@ describe('the scene lowering\'s head, as values', () => {
     };
     const [values, text] = [both(false), both(true)];
     const kinds = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()))
-      .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '')
+      .map(l => DeclaredLines.kyr(DeclaredLines.read(l.trimStart())).split(/[ (:]/)[0] ?? '')
       .filter(k => /^(Action|Topic|Rule)$/.test(k));
     expect(kinds.sort()).toEqual(['Action', 'Action', 'Rule', 'Topic']);
     const strip = (m: Record<string, unknown>): Record<string, unknown> => {
@@ -133,7 +133,7 @@ describe('the scene lowering\'s head, as values', () => {
     };
     const [values, text] = [both(false), both(true)];
     expect(values.split('\n').filter(l => DeclaredLines.is(l.trimStart()))
-      .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '').filter(k => k === 'Thing'))
+      .map(l => DeclaredLines.kyr(DeclaredLines.read(l.trimStart())).split(/[ (:]/)[0] ?? '').filter(k => k === 'Thing'))
       .toEqual(['Thing', 'Thing', 'Thing']);
     const strip = (m: Record<string, unknown>): Record<string, unknown> => {
       const sites = { ...m.sites as Record<string, unknown> };
@@ -174,7 +174,7 @@ describe('the scene lowering\'s head, as values', () => {
     };
     const [values, text] = [both(false), both(true)];
     expect(values.flatMap(v => v.split('\n')).filter(l => DeclaredLines.is(l.trimStart()))
-      .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '').filter(k => k === 'Person'))
+      .map(l => DeclaredLines.kyr(DeclaredLines.read(l.trimStart())).split(/[ (:]/)[0] ?? '').filter(k => k === 'Person'))
       .toEqual(['Person', 'Person', 'Person', 'Person']);
     const strip = (m: Record<string, unknown>): Record<string, unknown> => {
       const sites = { ...m.sites as Record<string, unknown> };

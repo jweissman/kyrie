@@ -36,7 +36,7 @@ export class SceneValuesCensus {
       // An author's own Kyr (a fence) is Kyr by design, never a fallback: only what the dialect lowered is counted.
       for (const line of lowered.flatMap(m => m.kyr.split('\n').filter((_l, i) => !m.map[i]?.fence))) {
         const t = line.trimStart();
-        const word = DeclaredLines.is(t) ? DeclaredLines.read(t).kyr.split(/[ (:]/)[0]! : /^(\w+)\s/.exec(t)?.[1];
+        const word = DeclaredLines.is(t) ? ModuleSource.twin(t).split(/[ (:]/)[0]! : /^(\w+)\s/.exec(t)?.[1];
         if (!word || !this.kinds.includes(word) || line.length - t.length !== 2) { continue; }
         const into = DeclaredLines.is(t) ? values : kyr;
         into[word] = (into[word] ?? 0) + 1;

@@ -21,14 +21,15 @@ import type { Field } from './module-made';
 export interface Provenance { generator: string; construct: string }
 // at: where its line was in the file's text, by the character (see parted); a passage is the parser's own field for
 // it, declared as the line would be, an observation and a topic the Module elements their lines make.
-// An initial, the Change its Initially line makes; a field, a declaration's as the parser makes it of its line (a
+// An initial, the Change its Initially line makes (a fact a generator asserts with no Kyr of its own: its Kyr, kyr,
+// written only when asked, DeclaredLines.kyr); a field, a declaration's as the parser makes it of its line (a
 // Topic put once, a Place), declared as the line's is (ModuleDeclarations.declare: a topic's latch, its asking again);
 // or any declaration of a template's, its field filled from the template's holes (TemplateShapes).
 export type DeclaredField = { field: 'action'; value: Operator & { once: true } } | { field: 'place'; value: Entity }
   | Field;
 export type Declared = ({ observation: Observation } | { action: Operator } | { passage: PassageSpec }
   | { initial: Change } | { field: DeclaredField })
-  & { kyr: string; provenance: Provenance; at?: number };
+  & { kyr?: string; provenance: Provenance; at?: number };
 // One file's declarations made here. Each keeps its place among the file's own by where its line was (at): a file's
 // observations and actions are made by many of its declarations (a thing's states, a discovery's finds, a thing's
 // changes), in the order they are written, so the parser declares each value as it comes to that place, between the
@@ -89,9 +90,11 @@ export class ModuleSource {
       kyr: filled.slice(h.from, h.to + 1).join('\n'), provenance })] : filled.slice(h.from, h.to + 1));
   }
   // `Initially Assert <name>(<args>).`, made as the fact its line asserts.
+  // Its own line, its value in so many words, never JSON and with no Kyr written beside it (DeclaredLines.fact,
+  // OR-8067); as its Kyr where values are written so (asText).
   static asserted(provenance: Provenance, name: string, ...args: string[]): string {
-    return ModuleSource.initially(ModuleSource.assert(name, ...args), `  Initially Assert ${name}(${args.join(', ')}).`,
-      provenance);
+    return ModuleSource.asText ? `  Initially Assert ${name}(${args.join(', ')}).`
+      : DeclaredLines.asserted(provenance.generator, name, args);
   }
   // An Observe made as a value with its Kyr written from it (`Observe <id> at <place>[ as <aspect>] when <condition>
   // "<text>"[ teaches <fact>].`): a generator that says only the value writes no Kyr of its own (OR-2155).
@@ -151,14 +154,16 @@ export class ModuleSource {
   // no measurable time (cache-spike.md, 7 December).
   private static line(d: Declared): string { return `${ModuleSource.mark}${JSON.stringify(d)}`; }
   // A declaration's line as it is made: its value, or its Kyr where values are written as their Kyr (asText).
-  static value(d: Declared): string { return ModuleSource.asText ? d.kyr : ModuleSource.line(d); }
-  static is(line: string): boolean { return line.startsWith(ModuleSource.mark); }
-  static read(line: string): Declared {
-    return JSON.parse(line.slice(ModuleSource.mark.length)) as Declared;
-  }
+  static value(d: Declared): string { return ModuleSource.asText ? DeclaredLines.kyr(d) : ModuleSource.line(d); }
+  static is(line: string): boolean { return DeclaredLines.is(line); }
+  static read(line: string): Declared { return DeclaredLines.read(line); }
+  // A value's line as the Kyr it stands for (written now, for a fact: DeclaredLines.kyr).
+  static twin(line: string): string { return DeclaredLines.kyr(DeclaredLines.read(line)); }
+  // How wide a value's line is as its Kyr (a file is parted by its size), without writing a fact's Kyr.
+  static width(line: string): number { return DeclaredLines.width(DeclaredLines.read(line)); }
   // A writer's lines as Kyr, each value written as its line (for inspection, and for what reads a writer's words).
   static text(lines: readonly string[]): string[] {
-    return lines.map(l => ModuleSource.is(l) ? ModuleSource.read(l).kyr : l);
+    return lines.map(l => ModuleSource.is(l) ? ModuleSource.twin(l) : l);
   }
   // A file's lines parted: the text to be parsed, and what was declared, each at the character where its line would
   // have begun (start: where the first line begins in the file, after its head). A declaration's lines are kept in the
@@ -169,7 +174,7 @@ export class ModuleSource {
     let at = start;
     for (const line of lines) {
       if (ModuleSource.is(line)) {
-        const d = ModuleSource.read(line), n = d.kyr.split('\n').length;
+        const d = ModuleSource.read(line), n = DeclaredLines.lines(d);
         declared.push({ ...d, at });
         for (let i = 0; i < n; i++) { text.push(''); }
         at += n; continue;
@@ -201,7 +206,7 @@ export class ModuleSource {
     for (const d of declared) {
       const at = d.at ?? 0;
       if (at < from) { return ModuleSource.backward(text, declared); }
-      parts.push(text.slice(from, at), d.kyr, '\n'); from = at + d.kyr.split('\n').length;
+      parts.push(text.slice(from, at), DeclaredLines.kyr(d), '\n'); from = at + DeclaredLines.lines(d);
     }
     parts.push(text.slice(from));
     return parts.join('');
@@ -210,10 +215,10 @@ export class ModuleSource {
     let out = text;
     for (const d of [...declared].sort((a, b) => (b.at ?? 0) - (a.at ?? 0))) {
       const at = d.at ?? 0;
-      out = `${out.slice(0, at)}${d.kyr}\n${out.slice(at + d.kyr.split('\n').length)}`;
+      out = `${out.slice(0, at)}${DeclaredLines.kyr(d)}\n${out.slice(at + DeclaredLines.lines(d))}`;
     }
     return out;
   }
   // The Kyr the declarations stand for, as a file to read (never parsed in play).
-  static kyr(source: FileSource): string { return source.declared.map(d => d.kyr).join('\n'); }
+  static kyr(source: FileSource): string { return source.declared.map(d => DeclaredLines.kyr(d)).join('\n'); }
 }

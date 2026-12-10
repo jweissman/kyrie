@@ -703,6 +703,20 @@ Feature: Architecture and layers
     Status: open (8 Dec): nothing landed; a world's start on s0 hands the bundle 3 738 of 10 915 declarations as text
       (OR-7970). By the review's order it waits on OR-7968, the binding identity made authoritative
     Note: 13 Dec, no longer blocked (OR-7968 closed 8 Dec); its first slice, oracle and measure in doc/architecture/mission-22/beta/language-unblock-2026-12-13.md: the writers' values already made travel as marked JSON lines with eager twins, and the first family (the region's Initially facts) goes into FileSource.declared directly
+    Note: first family, 10 Dec (init-1210): a fact a generator asserts (ModuleSource.asserted: region-growth, the
+      stretches, the quarters, the rovers) is its own line, its value in so many words (DeclaredLines.fact: who wrote
+      it, the relation, its arguments, by tabs), never a JSON line and with no Kyr written beside it; its Kyr is
+      written only when asked (DeclaredLines.kyr: the ir.kyr beside a file, a writer's words read, asText), its width
+      reckoned without writing it (the files part where the text's would). The family's JSON line path is gone from
+      the generators (the scene lowering keeps ModuleSource.initially). A kept country keeps the same line
+      (CountryWritings stores lines): the fact line is its serialized form, so it needs no value store of its own.
+      The module from values equals the text's, fact for fact and game for game, on kite, s0, a1 and iscoed (the
+      generated-ir harness's way); test/small/asserted-facts. A warm fresh start's fourth life (s0 after kite, thorn,
+      wren, one process; scripts/performance/warm-start.ts, two alternating runs each): JSON.parse 54,788 calls to
+      46,126, the files written (RegionWriter.files, whole) 1,066/675 ms to 716/588 ms. Quality's `text` count is
+      unchanged (3,741 here, as on main): the facts were values already, and this slice moves their transport, not
+      what is text. Left: the observations, passages and template fields, which still travel as JSON lines and are
+      read several times each (50,848 line reads on main; RegionWriter's sizing read every line)
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

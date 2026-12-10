@@ -1,18 +1,51 @@
 import type { Declared } from './module-source';
+import type { Change } from './module';
 
 // A declaration handed to the compiler as a value in a module's text: its line, a mark and the value as JSON, written
 // by ModuleSource (a generator's, the scene lowering's head: OR-8360), never parsed as Kyr. A text that holds such
 // lines is parted where it is read (ModuleParser), each value declared where its line was and the line left empty, so
 // that every reader of a lowered script (its loading, its people's names, its composition, the canon's, the lints)
 // reads it as the compiler does, and every line keeps its number.
+// A fact a generator asserts (`Initially Assert <name>(<args>).`, ModuleSource.asserted) is its own line, its value in
+// so many words: who wrote it, the relation and its arguments, apart by tabs (fact); never a JSON line, its Kyr written
+// only when something asks for it (kyr: a fault, the inspection tool, the text a writer's words are read in), as the
+// facts a country begins with are the most of its declarations (OR-8067: 1 683 on s0).
 export class DeclaredLines {
   static readonly mark = '\u0000kyr-ir ';
+  static readonly fact = '\u0000kyr-fact\t';
   static line(d: Declared): string { return `${DeclaredLines.mark}${JSON.stringify(d)}`; }
-  static is(line: string): boolean { return line.startsWith(DeclaredLines.mark); }
-  static read(line: string): Declared { return JSON.parse(line.slice(DeclaredLines.mark.length)) as Declared; }
+  static is(line: string): boolean {
+    return line.startsWith(DeclaredLines.mark) || line.startsWith(DeclaredLines.fact);
+  }
+  static read(line: string): Declared {
+    if (!line.startsWith(DeclaredLines.fact)) { return JSON.parse(line.slice(DeclaredLines.mark.length)) as Declared; }
+    const [generator, name, ...args] = line.slice(DeclaredLines.fact.length).split('\t');
+    return { initial: { kind: 'assert', call: { kind: 'call', name: name!, args } },
+      provenance: { generator: generator!, construct: 'Initially' } };
+  }
+  // Whether a text holds a value's line, of either kind.
+  static holds(text: string): boolean { return text.includes(DeclaredLines.mark) || text.includes(DeclaredLines.fact); }
+  // A fact asserted as its line (see fact).
+  static asserted(generator: string, name: string, args: readonly string[]): string {
+    return [`${DeclaredLines.fact}${generator}`, name, ...args].join('\t');
+  }
+  // What a declaration stands for, as Kyr: its own, or a fact's written now (see fact).
+  static kyr(d: Declared): string {
+    if (d.kyr !== undefined) { return d.kyr; }
+    const call = (d as { initial: Change }).initial.call as { name: string; args: string[] };
+    return `  Initially Assert ${call.name}(${call.args.join(', ')}).`;
+  }
+  // How many lines its Kyr takes, and how wide it is on them all, without writing a fact's.
+  static lines(d: Declared): number { return d.kyr === undefined ? 1 : d.kyr.split('\n').length; }
+  static width(d: Declared): number {
+    if (d.kyr !== undefined) { return d.kyr.replace(/\n/g, '').length; }
+    const { name, args } = (d as { initial: Change }).initial.call as { name: string; args: string[] };
+    return '  Initially Assert '.length + name.length + 2 + args.reduce((n, a) => n + a.length, 0)
+      + Math.max(0, args.length - 1) * 2 + 1;
+  }
   // The text parted where it holds values and nothing was declared beside it; else as it is.
   static within(text: string, declared: readonly Declared[]): { text: string; declared: readonly Declared[] } {
-    if (declared.length || !text.includes(DeclaredLines.mark)) { return { text, declared }; }
+    if (declared.length || !DeclaredLines.holds(text)) { return { text, declared }; }
     const lines: string[] = [], made: Declared[] = [];
     let at = 0;
     for (const line of text.split('\n')) {
@@ -34,12 +67,13 @@ export class DeclaredLines {
   // The text with each value's line its Kyr again (for inspection: what `kyrie scene lower` prints), the empty lines
   // that pad it taken by its Kyr's own.
   static text(text: string): string {
-    if (!text.includes(DeclaredLines.mark)) { return text; }
+    if (!DeclaredLines.holds(text)) { return text; }
     const lines = text.split('\n'), out: string[] = [];
     for (let i = 0; i < lines.length; i++) {
       const l = lines[i]!;
       if (!DeclaredLines.is(l.trimStart())) { out.push(l); continue; }
-      const indent = l.slice(0, l.length - l.trimStart().length), kyr = DeclaredLines.read(l.trimStart()).kyr.split('\n');
+      const indent = l.slice(0, l.length - l.trimStart().length);
+      const kyr = DeclaredLines.kyr(DeclaredLines.read(l.trimStart())).split('\n');
       out.push(...kyr.map((k, j) => j ? (k ? `${indent}${k}` : k) : `${indent}${k}`));
       i += kyr.length - 1;
     }
