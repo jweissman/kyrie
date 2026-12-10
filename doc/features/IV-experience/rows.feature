@@ -924,3 +924,15 @@ Feature: Rows, lenses and the frame
     Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
     Status: closed (13 Dec, frame-1224): the census (scripts/atlas-honesty.ts) over the golden walk and the seven cold plays' routes: each Atlas mark a row carries (an aspect in its colour, or someone who might join) with its witness (Attest: every one witnessed) and whether pressing it keeps its promise (RunnerFidelity, the act done in a copy of the world: knowledge learnt, a way opened, a thing given, danger met); a mark unkept a breach by colour and place, a roll's promise told apart; held by its ratchet (atlas-honesty.all, only falling, at zero once reached). Its first reading: 1,142 marks over 449 turns, 10 breaches, filed as defects: OR-8303 (the reeve's talk green, nine), OR-8304 (the starstone seam violet, one); and the 60 unkept promises of rows with no colour, told apart, OR-8305
     When: M22-beta, Game
+
+  @OR-8366 @P0 @requirement
+  Scenario: The held row's fill is the row's own ground under a moving edge, never a rounded cap crossing it
+    Spec: test/hold-fill-browser.test.ts
+    Test: fills a held row while it is down; lifted early it reads, held it takes; a row not held is taken at a tap
+    Status: closed (12 Dec): the fill a full-size layer in the row's shape masked to the hold's progress (--fill) with a feathered leading edge (row.css), chosen at 390 mid-hold against a flat clip and a fainter ground; the experiment goes on (OR-8367)
+
+  @OR-8367 @P0 @requirement
+  Scenario: Nothing drawn as a menu row stands anywhere but the four or the rail, by a census that only falls
+    Wanted: The four axiom made structural: every element drawn as a choice row (.choice-row, a held press, or anything styled like one) is inside the menu's four or the rail; any other is a breach counted on the contact sheets at every size (the geometry census's own walk) and held to zero. First breach to mend: "Be born to this" under the standing's selection (a confirming row beside the four; a hold on the standing's own row takes it). And the held row's look explored further: its fill, its arming, its commit, each tried on the sheets | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game

@@ -175,3 +175,9 @@ Feature: Conversation held to its focus
     Wanted: Any person may be asked a question the world can answer ("where's the nearest smith?", "who buys furs?", "is there a healer near?"), answered from what that person would know (their place, their trade, their bonds, what they have seen and heard), in their voice, and shaped by what the company needs now (hurt: the healer; poor: work; lost: the road); a wrong or partial answer where they know no better, never the system's omniscience. One query layer over what is known (OR-7718), asked through talk. Acceptance: in the reference town, three people asked the same question answer by what each would know | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md)
     Status: open (12 Dec)
     When: M23, Game
+
+  @OR-8374 @P2 @requirement
+  Scenario: The hero's own portrait large in conversation, subject and field composed
+    Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M23, Game

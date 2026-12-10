@@ -653,3 +653,27 @@ Feature: Character creation
     Wanted: A perk (a build start testing the items part of the game) rolling two or three starting items on a richer table, one possibly a set's piece; minor items generated from Deem tables of bases × enchantments × makes (elven, dwarven, eastern, arcane), true uniques authored; the Pouch of Marvels as the procedural showcase (twelve kinds of six, 1d20+10 draws, then gone to another hoard the world places). Acceptance: a life with the gift begins with what it rolled; a census of generated items by make | the owner, 12 December (asks/2026-12-12-caster-sets.md; doc/design/caster-sets-2026-12-12.md)
     Status: open (12 Dec)
     When: M24, Game
+
+  @OR-8368 @P1 @requirement
+  Scenario: Creation snappy: no instrument still moving when its page is left
+    Wanted: The sky's turn and zoom and the callings' carousel settle before their hold completes (or the hold the ultra-long press where the instrument needs the time); every transition snappy, elegant and refined; the cosmos majestic, its motion designed, not defaulted. Acceptance: no animation of a step running when the next page draws (a browser spec at the commit); the sky and the carousel looked at on contact sheets in motion | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8369 @P1 @requirement
+  Scenario: Creation's step marker apart from the page's title, without rules under it
+    Wanted: The step (its pip and word) set apart from the title it overlaps, with its own space above the hero; the horizontal lines under the current step removed (the pip and the word already say it). Acceptance: the geometry census reads no overlap between the step and the title at 1280, 820 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8370 @P1 @requirement
+  Scenario: The standing's page says what is being chosen: its levels, and the sociology behind them
+    Wanted: The page lays out what a standing is and what its levels mean (commoner, yeoman, landholder and so on: what each owns, owes and may do), with the country's demographics and sociology (how many are born to each, who rules whom), chosen by a held row among the four, never a confirming row beside them (OR-8367). Acceptance: a cold reader can say what they picked and what it changes | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8371 @P1 @requirement
+  Scenario: The calling's note one paragraph, no page in creation scrolled
+    Wanted: The calling's encyclopedia note without its little headers ("who becomes one", "where they gather"), its content one compact paragraph; no page of creation (or any page, on any client) needing a scroll at 1280, 820 or 390. Acceptance: a census of pages whose content exceeds the frame, held to zero for creation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
