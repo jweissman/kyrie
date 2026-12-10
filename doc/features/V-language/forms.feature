@@ -1144,3 +1144,16 @@ Feature: Authoring forms and their lint
       its text ended it, and to write a full stop or a comma. 0 hits in data/ (the error would fail the lowering)
     When: M22-beta, Instruments
 
+
+  @OR-8433 @P2 @requirement
+  Scenario: What is so of someone from the start said in the cast's words
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: hands the cast, a PERSON page and a persona over as the parser's own Persons
+    Sources: OR-8097's census (the coordinator's round 31, 10 December)
+    Status: closed (10 Dec, dialect-1210): a cast entry's `holds the yard` (a place theirs: Initially Assert holds)
+      and `has spoken to you` (their piece said already, so not met as strangers: Initially Assert spokenTo) lower to
+      the parser's own Initially facts, as values (SceneCast); the oubliette's Morrow and his riders say them, and its
+      Kyr beside the script loses its three (test/small/mill-why reads them from the cast and finds them gone from the
+      Kyr); the cast's fragment, fact for fact as its Kyr's
+    When: M22-beta, Instruments
