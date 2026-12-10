@@ -1,0 +1,71 @@
+# The language track unblocked: OR-5201, OR-6503, OR-6504, OR-8067 (13 December)
+
+The owner, 13 December: "spend a cycle deliberately unblocking the language track (or at least derisking things)".
+Each row read against main as it stands (after the scene dialect's values, rounds 10 to 19, and the start's profile),
+with what blocks it, its smallest first slice, the oracle that proves the slice and the measure that shows it.
+
+## OR-8067: one generated family handed to the bundle as values (P2 → the first of the language track)
+
+- **Blocker: none left.** It waited on OR-7968 (one binding identity per declaration), closed 8 December. The values
+  path it asks for exists: ModuleSource's Declared channel, which the scene lowering now uses for nearly every kind
+  (rounds 10 to 19, 2 declarations of 3 619 left as Kyr).
+- **What the start's profile found (13 December):**
+  - A world's writers already make many declarations as values: Observe, Initially, passages, and template fields
+    (ModuleSource.observed, initially, passage, field, filled).
+  - But each value still travels as a marked line of the writer's text: serialized whole (`JSON.stringify`), parsed
+    back (`ModuleSource.read`, `JSON.parse`), with its Kyr twin built eagerly beside it for inspection.
+  - The region's files are about 610 ms of a warm fresh start's 3.7 s (RegionWriter.files). Its writers are spread
+    thin, 50 to 70 ms each: region works, settlements, gates, border rumours, deep sites, about 200 ms of templates
+    filled as text.
+- **First slice:** one family (the region's Initially facts, the largest by count: 1 683 on s0) handed to the file's
+  `declared` list directly, as `FileSource` already carries them. No marked line, no JSON round trip, and its twin
+  written only when asked (a fault, the inspection tool); the family's line path deleted.
+- **Oracle:** the module made from the values equals the text path's, fact for fact, across seeds (the scene oracle's
+  way: test/scene-values-corpus). A bad value refused at its generator, by its provenance.
+- **Measure:** quality's `text` count falls; the warm fresh start's RegionWriter.files and its compile measured before
+  and after (a CPU profile of the fourth start in one process, as here).
+- **Size:** one round for the first family; the families after it a round or less each, ordered by startup gain.
+
+## OR-6503: an act done with a person (P2)
+
+- **Today:** Kyr still writes a person's presence by hand in 2 119 Requires clauses `at(<someone>, …)`, re-counted
+  13 December. Of these, 1 185 in 69 owners were counted on 1 December as an act's participant.
+- **Blocker: a decision, not code.** Does the form belong to Kyr (`Action … with <person>`) or to the scene dialect,
+  where most new content is written? The dialect's choices already know their speaker; the hand-written presences
+  are mostly in older Kyr adventures.
+- **The lead's call:** the form in Kyr, since that is where the 2 119 are, lowered to `at(<person>, site)` and the
+  act's Speaker, with the codemod converting them.
+- **First slice:** the form and its lowering in the parser, one adventure converted by codemod, the corpus digest
+  unchanged for it.
+- **Oracle:** the corpus digest, fact for fact, after each owner's conversion.
+- **Measure:** the count of hand-written presences, a ratchet that only falls.
+
+## OR-6504: an act's price said once (P3)
+
+- **Today:** the scene dialect already says prices in words: "for N coin" in 218 choices, "(pay N gold" in 33.
+- **Risk to check first:** whether those lower to one form the economy can read (a price with its payee), or still to
+  hand-written guards and changes. If the latter, the gold's continuity to its destination (the trust contract) is
+  checked per author, not by the form.
+- **First slice:** read the dialect's price lowering. If it is already one form, add the census that reads every price
+  from it, and close the dialect half. Then the same form for Kyr Actions and Topics (`for <n> gold`, `using up
+  <kind>`).
+- **Oracle:** a gold census: every price paid reaches its payee or the void, by the form, over the corpus.
+
+## OR-5201: the page and the engine reading meaning from words (P2, defect)
+
+- **Today:** test/small/text-inference-ratchet holds 11 word reads and 1 id spelling in web/reader, and the engine's
+  own word reads (LineMoments, Narration.shared and tidy, ChoicePrice.lesson, Promotion.allowed). Each has its
+  field named in the row.
+- **Blocker: none.** It is a list of small, independent cuts, each a field the engine adds and the reader reads.
+- **First slice:** the engine's own: LineMoments reading its own sentences back for a moment, a level, a roll and a
+  sight. The fields exist since OR-2223 (ExchangeLine.ended, levelled, roll, sight). Then Narration.once, which reads
+  "said again in other articles" by words; it could read each line's source event instead.
+- **Oracle:** the ratchet falls; the kept traces and the told words unchanged.
+
+## Order
+
+1. **OR-8067:** language and startup at once. The helper takes it after round 36 (KeptParts), as the Kyr-to-zero
+   plan's first round.
+2. **OR-5201's engine half:** small and independent. The lead takes it in the foreground between landings.
+3. **OR-6504's check:** one reading, which decides whether the dialect half is done.
+4. **OR-6503:** the parser form and one codemodded adventure, after OR-8067's first family.

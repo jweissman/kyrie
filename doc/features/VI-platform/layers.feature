@@ -702,6 +702,7 @@ Feature: Architecture and layers
       December, Gate 6; asks/2026-12-07-maturity-path.md, Slice 6)
     Status: open (8 Dec): nothing landed; a world's start on s0 hands the bundle 3 738 of 10 915 declarations as text
       (OR-7970). By the review's order it waits on OR-7968, the binding identity made authoritative
+    Note: 13 Dec, no longer blocked (OR-7968 closed 8 Dec); its first slice, oracle and measure in doc/architecture/mission-22/beta/language-unblock-2026-12-13.md: the writers' values already made travel as marked JSON lines with eager twins, and the first family (the region's Initially facts) goes into FileSource.declared directly
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

@@ -932,6 +932,7 @@ Feature: Authoring forms and their lint
       participant in the semantic record; the 1,185 acts in 69 owners that write the person's presence by hand
       converted by codemod, proved by the corpus digest | kyr-corpus-anatomy-1201.md §5.4
     Status: open (1 Dec)
+    Note: 13 Dec, re-counted: 2 119 Requires clauses write at(<someone>, …) by hand; the form goes in Kyr, where they are (the lead's call), first slice in language-unblock-2026-12-13.md
     When: M22-beta, Instruments
 
   @OR-6504 @P3 @requirement
@@ -941,6 +942,7 @@ Feature: Authoring forms and their lint
       handings in 34, 88 things used up), so the gold's continuity to its destination is the form's, checked, and the
       economy's census reads every price from one place | kyr-corpus-anatomy-1201.md §5.5
     Status: open (1 Dec)
+    Note: 13 Dec, the scene dialect already says prices (218 "for N coin", 33 "(pay N gold"); first check whether they lower to one form the economy reads (language-unblock-2026-12-13.md)
     When: M22-beta, Instruments
 
   @OR-6505 @P3 @direction
