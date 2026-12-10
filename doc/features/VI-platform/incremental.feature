@@ -658,6 +658,18 @@ Feature: Incremental computation
       AimRoute.routed plans a journey to every road and destination for the map (Itineraries.drawnJourneys, roads,
       plan: about 13 ms an act) where no map is drawn, and the ways (about 13 ms). The first cut is the map's journeys
       planned only where a map is asked for (with OR-8470's region)
+
+    Note: the timing split (10 Dec, ways-1210): a receipt's narrate is the telling alone, its glance a part of its
+      own (Costs' glance within the narrator's leaf: PlaySession.spend), so that a decision's receipt over the golden
+      walk says glance 17.3 ms, narrate 8.4 (test/small/receipt-timings)
+    Note: the ways measured (10 Dec, ways-1210; scripts/performance/glance-parts.ts --oubliette, each method's own time
+      and its whole, 29 glances): Glance.ways whole 7.9-9.0 ms a glance, 7 of it AimRoute.door's way out (outward,
+      holding: the journeys to every road planned again, Itineraries.plan 70 times a glance); with journeys-1213's
+      holding (OR-8478) applied, Glance.ways 2.8-3.2 ms whole, AimRoute.door 0.2, Itineraries.plan once: what is left
+      is small pieces (the way sought by the known ways 1.0, join 0.5, toward 0.5, LeadsOn 0.3), no cut of size. In
+      this harness (no reckoning made ahead between acts) four fifths of a glance is the danger played out
+      (DangerSense.there 104 ms a glance, advance 74 over 25 calls, under ArrivalAttention.asks): what the page has
+      made ahead (OR-8476), so a headless measure of the glance reads it unless the ahead-work is let run
     When: M22-beta, Instruments
 
   @OR-8475 @P2 @requirement
