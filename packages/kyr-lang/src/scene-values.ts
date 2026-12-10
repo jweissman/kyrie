@@ -52,12 +52,38 @@ export class SceneValues {
       ...o.teaches ? { teaches: o.teaches } : {} };
     return ModuleSource.field({ field: 'observation', value }, kyr, this.of('Observe'));
   }
+  // A beat a page plays itself (SceneOptions' beat): an Event where words are told, said by whoever speaks, else a
+  // Rule of the world's; each the parser's own field for its line (its Kyr given whole, kyr, as its twin's words).
+  // then: what it does as Kyr, its twin's words; effects, the same as values, where all of it is (else its Kyr).
+  static beat(b: { id: string; when: string; then: string; effects?: Change[]; at?: string; text?: string; by?: string;
+    teaches?: string }): string {
+    const kyr = b.text !== undefined ? `Event ${b.id}${b.at ? ` at ${b.at}` : ''} when ${b.when} `
+      + `${JSON.stringify(b.text)}${b.by ? ` said by ${b.by}` : ''}${b.teaches ? ` teaches ${b.teaches}` : ''} then { ${b.then} }`
+      : `Rule ${b.id} when ${b.when} { ${b.then} }`;
+    if (!b.effects || /\{\w+\}/.test(b.when)) { return kyr; }
+    const when = this.condition(b.when);
+    if (b.text === undefined) {
+      return ModuleSource.field({ field: 'rule', value: { id: b.id, when, effects: b.effects } }, kyr,
+        this.of('Rule'));
+    }
+    const value = { id: b.id, ...b.by ? { by: b.by } : {}, ...b.at ? { anchor: { kind: 'at', id: b.at } } : {}, when,
+      text: b.text, ...b.teaches ? { teaches: b.teaches } : {}, effects: b.effects };
+    return ModuleSource.field({ field: 'event', value }, kyr, this.of('Event'));
+  }
   // A rule of the world's: when its condition holds, its changes made.
   static rule(id: string, when: Predicate, effects: Change[]): string {
     const value = { id, when, effects };
     return ModuleSource.field({ field: 'rule', value },
       `Rule ${id} when ${ModuleWriter.predicate(when)} { ${effects.map(e => ModuleWriter.change(e)).join(' ')} }`,
       this.of('Rule'));
+  }
+  // A fact asserted or retracted as the dialect writes one (`Assert unlit(pit).`, a glossary's phrase made so, a link's
+  // page opened), as the parser makes it; none where it is anything else.
+  static fact(statement: string): Change | undefined {
+    const m = /^(Assert|Retract) (\w+)\(([\w, ]*)\)\.$/.exec(statement.trim());
+    if (!m) { return undefined; }
+    const args = m[3]!.split(',').map(a => a.trim()).filter(Boolean);
+    return { kind: m[1] === 'Assert' ? 'assert' : 'retract', call: ModuleWriter.call(m[2]!, ...args) };
   }
   // An author's condition, as the parser reads a predicate where it is written (the glossary's words already said as
   // its conditions: SceneGlossary).

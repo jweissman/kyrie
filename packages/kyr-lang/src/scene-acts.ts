@@ -2,6 +2,8 @@ import { MercyPhrases, type PhraseMatch } from './mercy-phrases';
 import { SceneNames } from './scene-names';
 import type { SceneAct, Seam } from './scene-types';
 import { SceneHeads } from './scene-heads';
+import { SceneValues } from './scene-values';
+import type { Change } from './module';
 
 // A scene's acts (the interstitials an author writes in parentheses), each lowered by the first Mercy phrase whose
 // reading it is and whose holes its words fill (SceneNames: a person by the cast, a place by the sets), or written as
@@ -11,11 +13,14 @@ export interface SceneWhere { file: string; names: SceneNames; phrases: MercyPhr
   declared: Map<string, string>; who: string; here?: string; page: string;
   // Whom the page is with: in view from its first line (SceneVoice).
   with?: string }
-export interface Lowered { statements: string[]; parts: string[]; needs: string[]; kyr: number }
+// changes: the statements as the parser's own changes (OR-8392: a phrase's, MercyPhrases.changes; a glossary
+// phrase made so), where every one of them is one; none where any is Kyr the author wrote in place.
+export interface Lowered { statements: string[]; parts: string[]; needs: string[]; kyr: number; changes?: Change[] }
 const raw = /^(Assert|Retract|Set|Increase|Decrease|Give|Spend|Restore|Slay|Bring|If|Resolve|Time)\b/;
 export class SceneActs {
   static lower(acts: readonly SceneAct[], at: SceneWhere, told: string): Lowered {
     const out: Lowered = { statements: [], parts: [], needs: [], kyr: 0 };
+    let changes: Change[] | undefined = [];
     for (const act of acts) {
       if (!act.text.trim()) {
         throw new Error(`${at.file}:${act.line}: an empty () is no act. Name one: ${at.phrases.vocabulary().join(' ')}`
@@ -23,7 +28,12 @@ export class SceneActs {
       }
       // A phrase of the script's glossary said as an act makes it so (SceneGlossary.makes): `(the pit is lit)`.
       const made = SceneHeads.glossary?.makes(act.text, at.who);
-      if (made) { out.statements.push(...made); continue; }
+      if (made) {
+        out.statements.push(...made);
+        const facts = made.map(m => SceneValues.fact(m));
+        changes = changes && facts.every(Boolean) ? [...changes, ...facts as Change[]] : undefined;
+        continue;
+      }
       if (SceneHeads.glossary && raw.test(act.text)) {
         throw new Error(`${at.file}:${act.line}: (${act.text}): an act on a page is said in words (a phrase of the `
           + 'glossary, or of data/rules/scene.mercy), never as Kyr');
@@ -31,7 +41,7 @@ export class SceneActs {
       if (raw.test(act.text)) {
         const s = act.text.trim().endsWith('.') || act.text.trim().endsWith('}') ? act.text.trim() : `${act.text.trim()}.`;
         (/^(Resolve|Time)\b/.test(s) ? out.parts : out.statements).push(s);
-        out.kyr++;
+        out.kyr++; changes = undefined;
         continue;
       }
       const filled = this.phrase(act, at, told);
@@ -40,10 +50,12 @@ export class SceneActs {
           wants: 'a phrase that reads it (data/rules/scene.mercy), or Kyr in place' });
         continue;
       }
-      out.statements.push(...filled.statements); out.parts.push(...filled.parts);
-      if (filled.needs) { out.needs.push(filled.needs); }
+      out.statements.push(...filled.filled.statements); out.parts.push(...filled.filled.parts);
+      if (filled.filled.needs) { out.needs.push(filled.filled.needs); }
+      const own = filled.filled.statements.length ? MercyPhrases.changes(filled.phrase, filled.values) : [];
+      changes = changes && own ? [...changes, ...own] : undefined;
     }
-    return out;
+    return changes ? { ...out, changes } : out;
   }
   // A condition as an author says it ([if you know …], [unless the wall is built]): the first phrase of no act, only
   // a need, whose reading the words are and whose holes they fill; undefined where none reads it.
@@ -60,7 +72,7 @@ export class SceneActs {
     for (const m of at.phrases.matches(act.text)) {
       if (!m.phrase.body.trim()) { continue; }
       const values = this.values(m, at, told);
-      if (values) { return MercyPhrases.fill(m.phrase, values); }
+      if (values) { return { filled: MercyPhrases.fill(m.phrase, values), phrase: m.phrase, values }; }
     }
     return undefined;
   }

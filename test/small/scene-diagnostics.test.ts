@@ -39,6 +39,23 @@ describe('a scene script\'s diagnostics', () => {
       .toMatch(/^street-debts\.scene:37:7: Unknown function or arity: seenz\(party, ledger\)/);
     expect(await fails(script)).toBe('loaded');
   });
+  // A fault in what a beat does, the beat handed to the compiler as an Event of values (OR-8392): a glossary's phrase
+  // made so whose relation nothing declares, said at the beat's line, as its Kyr's was.
+  it('says a fault in a beat\'s act at the beat\'s line, the beat a value', async () => {
+    const cellar = ['---', 'id: cellar', 'cast: moll (Moll)', '---', '## Glossary', 'the cellar is cold: cold(cellar)',
+      'Moll is here: at(moll, cellar)', '---', '## Places', 'THE CELLAR: The cellar', '---', '## Cast',
+      'MOLL: Moll, a prisoner (in the cellar)', '    a human warrior; she', '---', 'SCENE THE CELLAR at cellar',
+      '*A cellar.*', '* when Moll is here:', '    MOLL. Brr. (the cellar is cold)', '* Wait [1 minute]', '    *Nothing.*',
+      ''].join('\n');
+    const kyr = SceneLowering.texts([{ file: 'cellar.scene', text: cellar }], phrases)[0]!.kyr;
+    expect(kyr).toContain('"field":"event"');
+    let said = 'loaded';
+    try {
+      await Tiny.start(kyr.replace(/^Module cellar "cellar" \{/, 'Module cellar "cellar" {\n  Company party "You" of 1 at cellar.'),
+        { rules: ['world'] });
+    } catch (e) { said = (e as Error).message; }
+    expect(said).toMatch(/^cellar\.scene:18:1: Unknown function or arity: cold\(cellar\)/);
+  });
   it('advises the prose rules on the line written', () => {
     const dir = mkdtempSync(join(tmpdir(), 'scene-lint-')), file = join(dir, 'street-debts.scene');
     writeFileSync(file, script.replace('SONYA. I could do better. With you.', 'SONYA. I could do better. With you. '
