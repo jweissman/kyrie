@@ -555,3 +555,18 @@ Feature: Start-up and loading
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
+  @OR-8388 @P2 @requirement
+  Scenario: A life into a kept country takes its country's writing up, and writes only what differs by who comes
+    Wanted: A start into a kept country writes the country's files again for whoever comes (the drawing taken up:
+      261-281 ms locally, 257 on CI), and two lives of the golden walk's, a human warrior and a dwarf cleric, wrote 112 of
+      113 files byte for byte the same (6.06 MB); only the campaign manifest differs, at its party | the maturity track's
+      measure (drawing-1210, doc/architecture/mission-22/beta/drawing-taken-up-2026-12-10.md)
+    How: the written files kept beside the country (CountryCache), keyed by the country's key and all else the assembler
+      is asked (origin, opening, memorial, chain, standing, framework), and of who comes as far as it reaches the files
+      (the party's size; an origin-less company's members, whose contacts are drawn from them; an origin's protagonist,
+      kin binder and held gear); only the manifest written per life. Held by an oracle of lives that share and lives that
+      do not, the files equal byte for byte and the module fact for fact; kept traces and the first frame unchanged.
+      About 250 ms of a kept start
+    Status: open (10 Dec)
+    When: M22-beta, Instruments
+
