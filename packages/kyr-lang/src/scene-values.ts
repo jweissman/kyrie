@@ -1,7 +1,9 @@
-import type { Change, Predicate, Value } from './module';
+import type { Change, Operator, Predicate, Value } from './module';
 import { ModuleParser } from './module-parser';
 import { ModuleSource, type Provenance } from './module-source';
 import { ModuleWriter } from './module-writer';
+import { TemplatedPredicates } from './templated-predicates';
+import { DeclaredLines } from './declared-lines';
 
 // The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut; the census of
 // generated Kyr, doc/architecture/mission-22/beta/generated-kyr-census.md): a difficulty, its easing, a counter, a
@@ -70,6 +72,28 @@ export class SceneValues {
       text: b.text, ...b.teaches ? { teaches: b.teaches } : {}, effects: b.effects };
     return ModuleSource.field({ field: 'event', value }, kyr, this.of('Event'));
   }
+  // A talk's row (Topic): put to whom it is with, where they can be talked to (TemplatedPredicates.topic, as a
+  // generator's topic is: ModuleSource.topic), its words said, what discussing it does; put once, its latch declared
+  // as the parser's own field. Its Kyr, written here from the same, is its twin's words; a row that puts a check
+  // (resolve: the dialect's own part) or does what is not all values (success: none) is its Kyr.
+  static topic(t: { id: string; with: string; label: string; when: string; says: string; discuss: string[];
+    success?: Change[]; resolve?: string[]; once?: boolean; only?: boolean; otherwise?: string }): string {
+    const kyr = [`Topic ${t.id} with ${t.with} ${JSON.stringify(t.label)} when ${t.when}${t.once ? ' once' : ''}`
+      + `${t.only ? ' only' : ''} {`, ...(t.resolve ?? []).map(r => `  ${r}`), `  Says ${JSON.stringify(t.says)}.`,
+    ...t.otherwise ? [`  Otherwise ${JSON.stringify(t.otherwise)}.`] : [],
+    ...t.discuss.length ? [`  On discuss { ${t.discuss.join(' ')} }`] : [], '}'].join('\n');
+    if (!t.success || t.resolve?.length || /\{\w+\}/.test(t.when)) { return kyr; }
+    const value = { id: t.id, name: t.label, description: '', speaker: t.with, topic: true, report: t.says,
+      ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {},
+      ...t.otherwise ? { otherwise: t.otherwise } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
+      requires: { kind: 'and', left: TemplatedPredicates.topic(t.with, false, ModuleParser.predicate),
+        right: this.condition(t.when) },
+      success: t.success, failure: [], cost: 1, time: 0 } as unknown as Operator & { once: true };
+    return DeclaredLines.padded(ModuleSource.value({ ...t.once ? { field: { field: 'action' as const, value } }
+      : { action: value }, kyr, provenance: this.of('Topic') }), kyr);
+  }
+  // A change as Kyr, for a twin's words (ModuleWriter.change).
+  static said(change: Change): string { return ModuleWriter.change(change); }
   // A rule of the world's: when its condition holds, its changes made.
   static rule(id: string, when: Predicate, effects: Change[]): string {
     const value = { id, when, effects };

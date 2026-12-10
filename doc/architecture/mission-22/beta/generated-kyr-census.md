@@ -175,3 +175,10 @@ phrase's or a glossary phrase made so; an author's own Kyr in place (`(Assert â€
 (SceneOptions' `* when â€¦:`) are Events and Rules of values. Read back 149 -> 147. Next: the Topics, then the Actions,
 whose parts (Resolve, Time, a cost, a press) and checks are the dialect's own and come next to the acts' changes.
 
+## The talk's rows (topics-1210, OR-8393)
+
+A talk page's rows and a script's own turns are Topics of values, what discussing each does its moves, its acts'
+changes and its pages opened. A value that stands for several lines (a Topic's) is padded with empty ones
+(DeclaredLines.padded), and its twin takes them back, so every line keeps its number. A row that puts a check
+(Resolve) stays its Kyr until the Actions' parts are values. Read back 147 -> 140.
+

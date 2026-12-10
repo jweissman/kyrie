@@ -814,3 +814,19 @@ Feature: Architecture and layers
       149 -> 147, its ratchet lowered. The phrase's wrapper for its check and its shape is one (MercyPhrases.used)
     When: M22-beta, Instruments
 
+  @OR-8393 @P2 @requirement
+  Scenario: A talk's rows handed to the compiler as Topics of values
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: says a fault in a talk row's act at the row's line, the row a value
+    Sources: OR-8390's order (the coordinator's round 13, 10 December)
+    Status: closed (10 Dec, topics-1210): a talk page's rows (`>` choices) and a script's own turns (PROTAGONIST lines)
+      are Topics of values (SceneValues.topic: the parser's own field, put where its speaker can be talked to by
+      TemplatedPredicates.topic as a generator's topic is, its latch declared where it is put once), what discussing it
+      does its moves, its acts' changes and its pages opened (ScenePages.changed). A row that puts a check (Resolve)
+      or does what is not all values stays its Kyr. A value standing for several lines is padded with as many empty ones
+      (DeclaredLines.padded), so every line after it keeps its number. The module fact for fact as its Kyr's
+      (test/small/scene-values); a fault in a row's act said at the row's line (cellar.scene:16:1). Read back 147 -> 140,
+      its ratchet lowered. The Actions wait: their check, time, cost, press and once are the dialect's own parts
+    When: M22-beta, Instruments
+

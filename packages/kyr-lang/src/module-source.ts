@@ -150,6 +150,8 @@ export class ModuleSource {
   // A declaration as its line, read back from its words each time: a memo of the lines met lately held 40 MB and saved
   // no measurable time (cache-spike.md, 7 December).
   private static line(d: Declared): string { return `${ModuleSource.mark}${JSON.stringify(d)}`; }
+  // A declaration's line as it is made: its value, or its Kyr where values are written as their Kyr (asText).
+  static value(d: Declared): string { return ModuleSource.asText ? d.kyr : ModuleSource.line(d); }
   static is(line: string): boolean { return line.startsWith(ModuleSource.mark); }
   static read(line: string): Declared {
     return JSON.parse(line.slice(ModuleSource.mark.length)) as Declared;

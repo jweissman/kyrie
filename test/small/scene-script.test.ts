@@ -21,7 +21,8 @@ Relation paid(group).
 \`\`\`
 `;
 const lower = (body: string) => SceneLowering.lower([{ file: 'h.scene', text: `${cast}${body}` }], phrases);
-const kyr = (body: string) => lower(body).modules[0]!.kyr;
+// The lowering as its Kyr, its values each its twin (DeclaredLines.text).
+const kyr = (body: string) => DeclaredLines.text(lower(body).modules[0]!.kyr);
 // The Kyr the parser reads of it: its head's values parted out (DeclaredLines).
 const reads = (text: string) => !Grammars.kyr.match(DeclaredLines.within(text, []).text).failed();
 describe('the scene script', () => {

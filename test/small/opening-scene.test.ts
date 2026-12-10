@@ -16,7 +16,8 @@ describe('an opening in scene form', () => {
     expect(o.source.match(/^Module /gm)).toHaveLength(1);
     expect(o.source).toContain('Situation under_the_fall "Under the fall" at fall {');
     expect(o.source).toMatch(/Person dai "Dai Probert" at gallery \{/);
-    expect(o.source).toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
+    expect(DeclaredLines.text(o.source))
+      .toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
     expect(o.source).toContain('{town}');
   });
   // The oubliette's stakes, talk and facts in words (OR-8097): ## Stakes its Situation, a talk page Wenna's questions,

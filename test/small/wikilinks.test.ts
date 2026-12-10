@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Grammars, MercyPhrases, SceneLowering, SceneModules, Wikilinks } from 'kyr-lang';
+import { DeclaredLines, Grammars, MercyPhrases, SceneLowering, SceneModules, Wikilinks } from 'kyr-lang';
 import { Typography } from '../../src/presentation/typography';
 import { Told } from '../../web/reader/stage/told';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
@@ -34,9 +34,12 @@ SCENE talk with ama
 > Ask Ama about the fair folk
 ${line}
 `;
-const lower = (line: string) => SceneLowering.texts([{ file: 'h.scene', text: script(line) }], phrases, index)[0]!.kyr;
+// Each read as its Kyr, its values their twins (DeclaredLines.text).
+const lower = (line: string) => DeclaredLines.text(SceneLowering.texts([{ file: 'h.scene', text: script(line) }],
+  phrases, index)[0]!.kyr);
 // Lowered with no encyclopedia's names given.
-const bare = (line: string) => SceneLowering.texts([{ file: 'h.scene', text: script(line) }], phrases)[0]!.kyr;
+const bare = (line: string) => DeclaredLines.text(SceneLowering.texts([{ file: 'h.scene', text: script(line) }],
+  phrases)[0]!.kyr);
 const book = HandbookPublisher.book(new Handbooks(root, CanonVocabulary.context(), CatalogContext.canon));
 
 describe('wikilinks in told words', () => {
