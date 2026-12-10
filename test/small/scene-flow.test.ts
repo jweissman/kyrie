@@ -98,6 +98,11 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     expect(glossed('held(you): at(you, mouth)\nheld(you): seen(you)')).toThrow(/a condition defined is of you, once/);
     expect(glossed('the cave is (dark): dark_cave(mouth)')).toThrow(/a phrase is words, or <name>\(you\)/);
     expect(glossed('held(you): at(you, mouth)')).not.toThrow();
+    // A sighting's condition is said in the glossary's words too (OR-8436).
+    const cast = (line: string) => () => SceneLowering.lower([{ file: 'cave.scene', text: `${head}${body}---\n## Cast\n`
+      + `HOB GARTH: Hob Garth, a hob (in the mouth)\n    a hob mage; he\n    ${line}\n` }], phrases);
+    expect(cast('seen when the moon is up: Hob waits.')).toThrow(/"the moon is up" is no phrase of the glossary/);
+    expect(cast('seen when Hob is with you: Hob waits.')).not.toThrow();
     const nowhere = SceneScript.read(`${head}${body}---\nSCENE STUCK at mouth\n* Wait [1 minute]\n`, 'cave.scene');
     expect(SceneOptions.nowhere(nowhere).map(n => n.page)).toEqual(['STUCK']);
   });
