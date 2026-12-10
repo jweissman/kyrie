@@ -25,7 +25,6 @@ import { RunnerAmid } from './runner-amid';
 import { RunnerPayoff } from './runner-payoff';
 import { RunnerLed } from './runner-led';
 import { Glance } from '../presentation/glance';
-import { Promotion } from '../presentation/promotion';
 import { TerminalMarks } from './terminal-marks';
 import { RunnerOffer, type Kept, type Railed } from './runner-offer';
 import { DoableJourneys } from '../presentation/doable-journeys';
@@ -167,8 +166,7 @@ export class Runner {
     const lines = [...this.scene.lines(screen, leaf, turned), Typography.plain(question?.place?.says ?? '')].filter(l => l.trim());
     const g = leaf.glance, aim = AimSaid.of(screen, g?.aim);
     const { offer } = c.running ? this.offer(screen, g, question) : { offer: RunnerEnding.offer(this.session) };
-    const led = RunnerLed.of(now.frame, screen, offer.primary, { lead: g?.lead, rest: offer.rest, gilt: (g?.acts ?? [])
-      .filter(a => a.facets?.includes('aimed') && Promotion.continuing.includes(a.why)).map(a => a.choice) });
+    const led = RunnerLed.of(now.frame, screen, offer.primary, { ...RunnerLed.glanced(g), rest: offer.rest });
     return { turn: this.n, moment: turned === 'arrive' ? 'arrive' : turned === 'act' ? 'outcome' : 'inspect',
       scene: { lines, prose: this.scene.told.at(-1)?.lines ?? [] }, offer, ...led.length ? { led } : {},
       purse: { coin: screen.purse.coin, rations: screen.purse.rations }, ...Runner.company(screen),

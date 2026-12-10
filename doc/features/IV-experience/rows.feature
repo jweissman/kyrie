@@ -976,3 +976,13 @@ Feature: Rows, lenses and the frame
       the begins "gains torchlit for 1h"), so Narration.once tells a line said again in other articles once. The
       screen census's first darks tell one light; first-hour words 1021 to 1013
     When: M22-beta, Game
+
+  @OR-8401 @P1 @defect
+  Scenario: The runner leads what the page leads toward the aim
+    Wanted: In the oubliette (a generated world, a warrior), the runner's account led nothing on three turns where the glance's continuance named the aim's way on and it was offered: Aled to cut loose from the wheel-shaft (gilded), the race rats and Captain Morrow (steps). RunnerLed read only the lead's next step and the gilt acts, never the continuance, so a gold-follower pressed the first row. Acceptance: the continuance's witness is led where the page leads it (the four, a way out put last), never from the rest; a frontier leads nothing | the lead, 13 December (the runner's led gap in the opening)
+    Spec: test/small/led-way-out-last.test.ts
+    In: the aim's way on
+    Test: is led first, among the four
+    Status: closed (13 Dec): RunnerLed leads the continuance's witness first (RunnerLed.glanced reads the glance once);
+      the oubliette's walk is led on every turn the page leads, the road to Fendrel's (no continuance) still unled
+    When: M22-beta, Instruments

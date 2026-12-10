@@ -34,3 +34,21 @@ describe('a way out led toward the aim', () => {
       .toEqual([]);
   });
 });
+
+// The aim's way on, as the glance says it (Continuance), is led where the page leads it, with no lead at all: the
+// oubliette's cellar, Aled to cut loose from the wheel-shaft gilded on the page, had been led nowhere here (OR-8401).
+describe('the aim\'s way on', () => {
+  const cut = row('oubliette__miller/0:Cut', 'Cut Aled Hale loose', 'cut_loose(miller)');
+  it('is led first, among the four', () => {
+    expect(RunnerLed.of(frame, screen, [wind, cut], { lead: undefined, going: { kind: 'gilded', witness: cut.id } }))
+      .toEqual(['cut_loose(miller)']);
+  });
+  it('but not from the rest, where the page does not lead it', () => {
+    expect(RunnerLed.of(frame, screen, [wind], { lead: undefined, rest: [cut], going: { kind: 'step', witness: cut.id } }))
+      .toEqual([]);
+  });
+  it('and a frontier leads nothing', () => {
+    expect(RunnerLed.of(frame, screen, [wind, cut], { lead: undefined, going: { kind: 'frontier', said: 'Shut.' } }))
+      .toEqual([]);
+  });
+});
