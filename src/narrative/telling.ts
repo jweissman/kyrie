@@ -42,7 +42,7 @@ export class Telling {
       .filter(h => h.kind !== 'farewell' || event.action.startsWith('take_leave('))
       // The dead and the senseless say nothing at all.
       .filter(h => !h.actor || !this.silent(campaign, h.actor))
-      .filter(h => !(['thank', 'turn', 'object'].includes(h.kind) && said.includes(this.called(campaign, h.actor ?? ''))))
+      .filter(h => !(['thank', 'turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
       .filter(h => !(h.kind === 'thank' && VoiceContext.species(campaign, h.actor ?? '')))
       // What was held from a conversation is told after what this command brought.
       .sort((a, b) => Number(a.cause !== event.action) - Number(b.cause !== event.action)
@@ -193,6 +193,14 @@ export class Telling {
   }
   // One's own mother or father is "your mother" in what is said of them, not her name: "'What is it?' says Jassin
   // Galanodel" was said of the mother of one come home (play 10). Choices keep the name ("Talk to Maudie").
+  // Whether the world's own words name them, by their name or its first word (a scene says "Aled", not "Aled Hale"):
+  // its thanks or its parting is theirs, and the voice's is not said beside it (the oubliette's yard had Aled's "You
+  // know where to find me" and "will not forget" told before the fight that freed his mill, the scene's "Aled cuts
+  // the noose down … and stays by his mill" after it: the owner, 13 December).
+  private static named(campaign: Campaign, said: string, id: string): boolean {
+    const name = this.called(campaign, id), first = name.split(' ')[0] ?? '';
+    return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp(`\\b${first}\\b`).test(said)));
+  }
   static called(campaign: Campaign, id: string): string {
     const w = campaign.world, kin = w.relates('kinship') ? w.one('kinship', id) : undefined;
     const word = kin && campaign.module.entities.find(e => e.id === kin)?.name;
