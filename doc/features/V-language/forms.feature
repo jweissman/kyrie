@@ -941,7 +941,14 @@ Feature: Authoring forms and their lint
       lowered to the guard and the changes written by hand today (323 guarded prices in 54 owners, 168 purse-to-purse
       handings in 34, 88 things used up), so the gold's continuity to its destination is the form's, checked, and the
       economy's census reads every price from one place | kyr-corpus-anatomy-1201.md §5.5
-    Status: open (1 Dec)
+    Spec: test/small/gold-paid-to.test.ts
+    In: gold paid in a scene script
+    Test: goes to whoever it is paid to by the phrase, never by a hand-written line beside it
+    Status: closed (13 Dec) for the scene dialect: gold paid to someone is one phrase, "pay Widow Arkle 6 gold"
+      (scene.mercy's payTo: the guard, the gold taken and given), its payee named first so that it reads one way
+      (test/small/phrase-collisions); the 19 scripts that paid and gave by hand converted by a codemod, the corpus
+      digest unchanged (1151 texts, 0 differ), the corpus oracle green; a cast's stock was a form already (Sells).
+      Kyr's Actions and Topics, and `using up <kind>`, split to OR-8483
     Note: 13 Dec, checked: the dialect's 218 "for N coin" are a cast's stock (Sells, already a form); an act's price is still a phrase (33 "(pay N gold") or hand-written Kyr, so the form is wanted for acts in both (language-unblock-2026-12-13.md)
     When: M22-beta, Instruments
 
@@ -1188,3 +1195,10 @@ Feature: Authoring forms and their lint
       The oubliette's two of Wenna (wenna_seen, wenna_bitter) move into its cast, its Kyr beside the script 8
       statements to 6; the cast's fragment fact for fact as its Kyr's; the core's generated Kyr holds (178, 119)
     When: M22-beta, Instruments
+
+  @OR-8483 @P3 @requirement
+  Scenario: An act's price said once in Kyr, and a thing used up said once
+    Wanted: `for <n> gold` on a Kyr Action and Topic (paid to the one the act is with, or spent) and `using up <kind>`, lowered to the guard and the changes written by hand today (323 guarded prices in 54 owners, 168 purse-to-purse handings in 34, 88 things used up, on 1 December), so that the gold's continuity is the form's in Kyr as it is in the scene dialect (OR-6504's dialect half, closed 13 December: payTo); converted by codemod owner by owner, the corpus digest unchanged | split from OR-6504 (kyr-corpus-anatomy-1201.md §5.5)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+

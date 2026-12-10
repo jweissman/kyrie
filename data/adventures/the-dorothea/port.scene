@@ -76,7 +76,7 @@ SITUATION pay-fare
 > [id pay_fare] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 1] Pay Captain Bascom six coin for a passage to Skerrow
 *Bascom counts the coin twice into her palm and puts it away in a pocket that has seen it before.*
 CAPTAIN. Gangway's down. Mind the third rung.
-(time 1) (pay 6 gold) (Increase quantity(bascom, gold) by 6.) (booked) (paidFare)
+(time 1) (pay Captain Ingrith Bascom 6 gold) (booked) (paidFare)
 ---
 SCENE bascom-calls with bascom
 > [id bascom_calls] [once] [if asked] Ask Captain Bascom where else she calls
@@ -102,19 +102,19 @@ BASCOM (as if tasting it). Port Ness. Four coin. Salt and sulphur and a clerk wh
 > [id pay_fare_mangrow] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 5] Pay Captain Bascom sixteen coin for a passage to Mangrow
 *Sixteen coin, counted three times.*
 BASCOM. South, (beat) until the sea goes the colour of tea. Mind your hats.
-(time 1) (pay 16 gold) (Increase quantity(bascom, gold) by 16.) (booked) (paidFare)
+(time 1) (pay Captain Ingrith Bascom 16 gold) (booked) (paidFare)
 > [id pay_fare_ashkeld] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 4] Pay Captain Bascom twelve coin for a passage to Ashkeld
 *Twelve coin, counted twice.*
 BASCOM. South-west by west, (beat) until the sea goes the wrong colour.
-(time 1) (pay 12 gold) (Increase quantity(bascom, gold) by 12.) (booked) (paidFare)
+(time 1) (pay Captain Ingrith Bascom 12 gold) (booked) (paidFare)
 > [id pay_fare_ness] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 2] Pay Captain Bascom four coin for a passage to Port Ness
 *Four coin into the broad palm.*
 BASCOM. Salt. Mind your boots, the barn eats leather.
-(time 1) (pay 4 gold) (Increase quantity(bascom, gold) by 4.) (booked) (paidFare)
+(time 1) (pay Captain Ingrith Bascom 4 gold) (booked) (paidFare)
 > [id pay_fare_antlers] [if you are at quay] [if asked] [unless booked] [when at(bascom, site) and bound(hull) == 3] Pay Captain Bascom eight coin for a passage to the Antlers
 *Eight coin. Bascom counts it, and then looks along the quay for something she has not found.*
 CAPTAIN. The pilot. Find him before noon.
-(time 1) (pay 8 gold) (Increase quantity(bascom, gold) by 8.) (booked) (paidFare)
+(time 1) (pay Captain Ingrith Bascom 8 gold) (booked) (paidFare)
 ---
 // The Antlers' pilot: asleep at the foot of the board, with his hat over his face. The race is not run drunk.
 PERSON rudd: Fenwick Pelham, at quay

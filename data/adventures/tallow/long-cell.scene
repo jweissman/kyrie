@@ -40,7 +40,7 @@ EVENT lc_cell_delivers when lcCellAtPortal(party) and at(lc_cell, calx_portal) a
 SITUATION lc-buy-cell-food
 > [id lc_buy_cell_food] [unless lcCellDefied] [unless lcCellPaid] [unless lcCellLeft] [when at(lc_cell, site) and able(lc_cell) and quantity(lc_cell, rations) >= 1] Buy the Ferryman's people out of their food for three coin
 *They count the coins, then hand over the food. 'We will have to tell him,' one says. 'He will not be pleased.'*
-(10 minutes) (pay 3 gold) (Increase quantity(lc_cell, gold) by 3.) (Increase quantity(actor, rations) by quantity(lc_cell, rations).) (Set quantity(lc_cell, rations) to 0.) (lcCellPaid)
+(10 minutes) (pay the Ferryman's people 3 gold) (Increase quantity(actor, rations) by quantity(lc_cell, rations).) (Set quantity(lc_cell, rations) to 0.) (lcCellPaid)
 > [id lc_threaten_cell] [unless lcCellDefied] [unless lcCellPaid] [unless lcCellLeft] [when at(lc_cell, site) and able(lc_cell)] Draw on the Ferryman's people
 *The nearest of them puts the pack down. They draw together.*
 (time 0) (lcCellDefied) (Retract peaceable(lc_cell).) (Assert assails(lc_cell, actor).)

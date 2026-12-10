@@ -101,11 +101,11 @@ MABYN GALE (and pushes a honey-cake at you before you can speak). There you are.
 SITUATION courtesy-bread
 > [id courtesy_bread] [when at(mabyn, site) and lullOpen() and hour(clock) < 19] "Exchange courtesies with Mabyn Gale: two coin and a loaf of bread for the road each way"
 *You put two coins on the table and Mabyn puts down three loaves wrapped in a cloth, at the same moment, and the Glosser looks from one to the other and says, 'Courtesy,' and Mabyn says, 'Thank you,' and so, you find, do you.*
-(pay 2 gold) (Increase quantity(mabyn, gold) by 2.) (Increase quantity(actor, rations) by 3.)
+(pay Mabyn Gale 2 gold) (Increase quantity(actor, rations) by 3.)
 > [id courtesy_candles] [unless candlesGiven] [when at(mabyn, site) and lullOpen() and hour(clock) < 19] "Exchange courtesies with Mabyn Gale: a coin and a bundle of Spurling's candles each way"
 *Mabyn puts down a bunch of green bay-scented candles, tied by their wicks, as you put down your coin.*
 MABYN. Wenna Spurling's. She dips them for whoever's going into the dark. You'd be surprised who does.
-(pay 1 gold) (Increase quantity(mabyn, gold) by 1.) (+1 spurling_candles) (candlesGiven)
+(pay Mabyn Gale 1 gold) (+1 spurling_candles) (candlesGiven)
 ---
 SCENE mabyn-courtesy with mabyn
 > [id mabyn_courtesy] [once] [when lullOpen()] Ask Mabyn Gale why the Glosser watches every courtesy

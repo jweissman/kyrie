@@ -155,7 +155,7 @@ WIDOW. I've three. Nobody's bought one in years. Six coin the three.
 SITUATION buy-sulphur
 > [id buy_sulphur] [if you know sulphur_seen] [when at(arkle, site) and not sulphurBought(party) and not pyeOrdered(pye)] Buy Widow Arkle's three sulphur candles, for six coin
 *The widow reaches them down and wraps them in brown paper without a word, and looks at you while she ties the string. 'Whatever you mean to smoke,' she says, 'mind you're not under the smoke.'*
-(pay 6 gold) (Increase quantity(arkle, gold) by 6.) (Assert sulphurBought(party).) (+1 sulphur_stock)
+(pay Widow Arkle 6 gold) (Assert sulphurBought(party).) (+1 sulphur_stock)
 ---
 SCENE arkle-warned with arkle
 > [id arkle_warned] [once] [if you know sulphur_seen] [if you know wainscot_told] [when not pyeOrdered(pye) and not sulphurBought(party)] Tell Widow Arkle what Mrs Pyecroft will want the yellow candles for

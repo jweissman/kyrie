@@ -87,7 +87,7 @@ SITUATION buy-chest-cawse
 > [id buy_chest_cawse] [when at(cawse, site) and cawseHasChest(cawse)] Buy the officer's sea-chest off Jack Cawse for four coin
 *Jack Cawse is delighted.*
 BIG. Couldn't get it open. Tried with a cleaver.
-(time 0) (pay 4 gold) (Increase quantity(cawse, gold) by 4.) (Retract cawseHasChest(cawse).) (+1 sea_chest) (chestBought)
+(time 0) (pay Big Jack Cawse 4 gold) (Retract cawseHasChest(cawse).) (+1 sea_chest) (chestBought)
 > [id open_chest] [unless chestOpened] [when carries(actor, sea_chest)] Force the sea-chest marked M.F.
 *The lid comes up with a crack of swollen oak. Inside, wet through: shirts, a razor, a quadrant in a box, a child's book of sea-stories with a girl's name written in it, CONSTANCE, and under them a ring on a string, gold, with a ship cut into it, and a letter in an oilskin wrapper, dry, addressed to Miss Constance Ferrar.*
 (check brawn fair) (time 2) (chestOpened) (+1 matthew_ring) (+1 matthew_letter) (learn matthew_known)

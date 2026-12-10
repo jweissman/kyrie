@@ -1906,6 +1906,7 @@
     "packages/kyr-lang/test/fact-lineage.test.ts": 353,
     "packages/kyr-lang/test/forked-map.test.ts": 315,
     "packages/kyr-lang/test/shared-facts.test.ts": 598,
+    "test/small/gold-paid-to.test.ts": 378,
     "packages/kyr-lang/test/kept-put-back.test.ts": 196,
     "packages/kyr-lang/test/kyr-readme.test.ts": 197,
     "packages/kyr-lang/test/transition-perceived.test.ts": 212,

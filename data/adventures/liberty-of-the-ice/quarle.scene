@@ -46,7 +46,7 @@ SITUATION buy-share
 > [id buy_share] [unless shareBought] [when at(quarle, site) and not frostCrashed(lisk)] Buy a share in the Perpetual Frost Company, for five coin
 *Mr. Quarle signs your share with a flourish that goes off the edge of the paper.*
 AMBROSE. You will tell your grandchildren, (beat) that you were in at the beginning of the end of thaws.
-(2 minutes) (pay 5 gold) (Increase quantity(quarle, gold) by 5.) (shareBought) (Retract at(share, limbo).) (share to site)
+(2 minutes) (pay Mr. Ambrose Quarle 5 gold) (shareBought) (Retract at(share, limbo).) (share to site)
 ---
 // At the Exchange, in front of the factors: why a tub is not a river.
 SITUATION exchange-scene at exchange_floor
