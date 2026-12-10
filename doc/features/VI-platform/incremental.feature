@@ -556,6 +556,19 @@ Feature: Incremental computation
   Scenario: The TypeScript runtime optimized first, by the isolated benchmarks
     Wanted: Unnecessary instantiation, smart durations (a condition's end computed, not polled), rule applicability (a rule asked only where it can apply), execution flow; each cut measured by OR-8443's benchmarks of the journey's parts, kept traces and the oracles unchanged | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
     Status: open (13 Dec)
+    Note: 13 Dec, the old performance rows read against a CPU profile of ten oubliette acts after OR-8478 (681 ms,
+      about 68 ms an act headless: the act 25, the screen 16, the frame 23), cheapest first:
+      (1) the map's chart built on every screen (ChartModel.kept in ScreenModel.built: about 6 ms an act) where no
+      map is offered: OR-8470's map, built only where asked;
+      (2) ObservationText.lent under the world's reads, re-lent through KeptParts and WorldMemo (about 6 ms an act):
+      OR-2790 and OR-7967's sections kept, at the reads that lend;
+      (3) deep copies on settling an act (structuredClone in FieldResolver.items, in Checks.known, at the checkpoint:
+      about 4 ms an act): the copies a read never writes to, dropped (instantiation, as the owner named it);
+      (4) Glance.ways (about 13 ms an act before OR-8478; re-measure): OR-8474's next;
+      (5) danger reckoned in the frame (OR-4540, OR-7966): no longer an act's cost (OR-8476's measure), to be closed on
+      a spec that a still turn plays no fight;
+      (6) the company's remedies projecting everyone (OR-5110): narrowed by OR-8418's relieved-only path, to be
+      re-measured and closed or split
     When: M22-beta, Instruments
 
   @OR-8449 @P2 @requirement
