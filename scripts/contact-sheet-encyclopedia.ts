@@ -4,15 +4,17 @@ import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
-// The encyclopedia organised by the owner's emblems (doc/design/encyclopedia-architecture.md; OR-7170, OR-7171,
-// OR-7175): the game's own book from the title's mark, its four cards each by its emblem, the callings and a calling's
-// page, painted and in the Spectrum; then the book apart: its contents, a calling's page, a creature's plate (one of
-// menagerie viii's, keyed by its deeper ground, never faded) and an item's kind, the rings.
-//   bun scripts/contact-sheets.ts --walks encyclopedia --sizes 1280x800,390x844
+// The encyclopedia as three books on the books' parchment (OR-8503, OR-8507; before them OR-7170, OR-7171, OR-7175):
+// the game's own books from the title's mark, the question and a book's subjects as cards, the callings and a calling's
+// page, painted and in the Spectrum; then the books apart: the question, a book's subjects and index, a calling's
+// page, a creature's plate printed in ink, an item's kind (the rings).
+//   bun scripts/contact-sheets.ts --walks encyclopedia --sizes 1280x800,390x844,1920x1080
 export class SheetEncyclopedia {
   static readonly renders = ['painted', 'spectrum'] as const;
-  static readonly apart: [string, string, string][] = [['contents', 'index.html', 'The encyclopedia: its contents'],
-    ['contents-parts', 'index.html#contents-head', 'The encyclopedia: its contents, every part by its emblem'],
+  static readonly apart: [string, string, string][] = [['question', 'index.html', 'The encyclopedia apart: which book'],
+    ['handbook', 'players.html', 'The Player\'s Handbook apart: its subjects, then its index'],
+    ['handbook-index', 'players.html#contents-head', 'The Player\'s Handbook apart: its index, every part by its emblem'],
+    ['bestiary', 'bestiary.html', 'The Bestiary apart: its subjects'],
     ['calling', 'callings.html#class-warrior', 'The encyclopedia: a calling\'s page'],
     ['creature', 'creatures.html#species-tyrant', 'The encyclopedia: a creature, its plate whole'],
     ['order', 'creatures.html#species-beast', 'The encyclopedia: an order of creatures by its emblem'],
@@ -33,26 +35,31 @@ export class SheetEncyclopedia {
     }
     await page.close();
   }
-  // The game's book from the title's mark: the four, the callings, a calling's page.
+  // The game's books from the title's mark (OR-8503): the question, a book's subjects, the callings and a calling's
+  // page; the referee's guide shut and then open once a life has gone past its first few scenes.
   private static async book(run: SheetRun, render: string): Promise<void> {
     const { page } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: `?render=${render}`,
       reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, `encyclopedia-${render}`);
-    if (!await cam.step('four', `The book's four, each by its emblem (${render})`, async () => {
+    if (!await cam.step('books', `The encyclopedia asks which book (${render})`, async () => {
       await page.waitForTimeout(2500);
       await SheetEncyclopedia.press(page, '[data-action="encyclopedia"], [data-row="encyclopedia"]');
       await page.waitForSelector('[data-mode="book"], [data-book]', { timeout: 15000 }).catch(() => undefined);
       await page.waitForTimeout(900);
     })) { await page.close(); return; }
+    await cam.step('players', `The Player's Handbook: its subjects as cards (${render})`, async () => {
+      await SheetEncyclopedia.press(page, '[data-action="players"], [data-row="players"]'); await page.waitForTimeout(900);
+    });
     await cam.step('callings', `The book: the callings (${render})`, async () => {
       await SheetEncyclopedia.press(page, '[data-action="callings"], [data-row="callings"]'); await page.waitForTimeout(900);
     });
     await cam.step('calling', `The book: a calling's page (${render})`, async () => {
       await SheetEncyclopedia.press(page, '[data-action="warrior"], [data-row="warrior"]'); await page.waitForTimeout(900);
     });
-    // The ancestries and the perks in the frame too (OR-2901): each chapter and a page of it, back by the four.
-    for (const [chapter, thing, said] of SheetEncyclopedia.chapters) {
+    // The ancestries and the perks in the frame too (OR-2901): each chapter and a page of it, back by the handbook;
+    // painted alone, since the Spectrum pages a book's subjects four at a time and these stand under More.
+    for (const [chapter, thing, said] of render === 'painted' ? SheetEncyclopedia.chapters : []) {
       await cam.step(chapter, `The book: the ${said} (${render})`, async () => {
         await SheetEncyclopedia.back(page, 2, render);
         await SheetEncyclopedia.press(page, `[data-action="${chapter}"], [data-row="${chapter}"]`); await page.waitForTimeout(900);
@@ -61,6 +68,13 @@ export class SheetEncyclopedia {
         await SheetEncyclopedia.press(page, `[data-action="${thing}"], [data-row="${thing}"]`); await page.waitForTimeout(900);
       });
     }
+    await cam.step('seasoned', `The books once a life has gone past its first few scenes (${render})`, async () => {
+      await page.evaluate(() => { localStorage.setItem('kyrie.books.seasoned', '1'); });
+      await SheetEncyclopedia.back(page, 3, render); await page.waitForTimeout(900);
+    });
+    await cam.step('referee', `The Referee's Guide: its subjects (${render})`, async () => {
+      await SheetEncyclopedia.press(page, '[data-action="referee"], [data-row="referee"]'); await page.waitForTimeout(900);
+    });
     await page.close();
   }
   static readonly chapters: [string, string, string][] = [['peoples', 'elf', 'ancestries'],

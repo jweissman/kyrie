@@ -1,0 +1,42 @@
+/* ---- The books' own light application (the owner, 13 December: "consider moving back to parchment for encyclopedia
+   (which is fine as long as we can make it organic, design the page carefully etc)"; the lead's call, OR-8507;
+   doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md). Every page of the encyclopedia in the frame is the
+   folio's form (folio.css) on the books' parchment, set once for all of them by the engine's theme hint (BookPages.hints:
+   theme books; PageFrame writes data-books), never page by page; the title, play and Options keep the dark glass. The
+   paper and its inks are the book apart's (Folio.ink, src/handbook/folio.ts; test/small/books-material holds them
+   equal): a warm vellum, its slow mottle and its grain, the words in iron-gall ink, and red rubrics the one colour eased
+   (a page's name, the running head, a card's count), as an old rulebook was rubricated. Read after folio.css. ---- */
+[data-books] { --folio-paper: #E2D3B4; --ink: #24180E; --ivory: #24180E; --dim: #4E3E2C; --grey: #4E3E2C;
+  --faint: #5C4A36; --rubric: #8A2313; --text-meta: #4E3E2C;
+  --hair: rgba(60, 40, 20, .17); --edge: rgba(60, 40, 20, .17); --edge-strong: rgba(60, 40, 20, .34);
+  --choice-ground: rgba(60, 40, 20, .045); --choice-edge: rgba(60, 40, 20, .2);
+  --choice-ground-hot: rgba(60, 40, 20, .09); --choice-edge-hot: rgba(60, 40, 20, .34);
+  --accent: #24180E; --touch: rgba(60, 40, 20, .5);
+  color: var(--ink); color-scheme: light; }
+.shell:has([data-books]) { background: #E2D3B4; }
+/* The vellum under the whole window: its grain, its mottle and its laid lines (Folio.paper), never a glow. */
+:root .shell .frame > [data-books][data-theme="folio"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 0 0 0 -.4 .24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(92, 66, 32, .03) 0 1px, rgba(0, 0, 0, 0) 1px 3px), #E2D3B4; }
+[data-books] .folio-head { color: var(--rubric); }
+[data-books] .book-running { color: var(--rubric); }
+/* A page's name in the told face, rubricated; its line in ink. */
+[data-books].book-page .book-heading { font: 400 clamp(32px, 3.4vw, 44px)/1.1 var(--told); color: var(--rubric); }
+[data-books].book-page .book-line { color: var(--dim); }
+/* The cards ruled in ink on the paper: no ground of glass, the emblem printed in the paper's ink as the book apart
+   prints it (no inversion: the emblems are ink on nothing already). */
+[data-books] :is(.book-page, .notes-book) .book-card, [data-books].book-page .book-card {
+  background: rgba(60, 40, 20, .035); border-color: var(--edge-strong); }
+[data-books].book-page .book-card:is(:hover, :focus-visible) { background: rgba(60, 40, 20, .08);
+  border-color: var(--ink); }
+[data-books].book-page .book-card h2 { font: 400 26px/1.15 var(--told); color: var(--ink); }
+[data-books].book-page .book-card-emblem { filter: brightness(.55) sepia(.6); }
+[data-books].book-page .book-card-n { color: var(--rubric); letter-spacing: .08em; text-transform: none;
+  font: 400 var(--fs-caption)/1.45 var(--do); }
+[data-books].book-page .book-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+/* A row on the paper: its ground and a fine edge in ink, its words ink. */
+:root [data-books] .choice-row.choice-row { color: var(--ink); }
+:root [data-books] .choice-row.choice-row :is(.row-aside, .aside) { color: var(--dim); }
+:root [data-books] .choice-row .row-glyph, :root [data-books] .choice-row svg { color: var(--ink); stroke: currentColor; }
+:root [data-books] :is(h1, h2, h3, p, li, span, b, dt, dd, th, td) { text-shadow: none; }

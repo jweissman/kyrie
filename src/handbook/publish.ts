@@ -7,6 +7,7 @@ import { CapabilityAudit } from './audit';
 import tongues from 'languages';
 import { Encyclopedia, type Land, type Tongue } from './encyclopedia';
 import { EncyclopediaHtml } from './encyclopedia-html';
+import { EncyclopediaBooks } from './encyclopedia-books';
 
 // Writes the books: HTML pages and coverage.json for the site, Markdown and coverage.json for the repository.
 export class HandbookPublisher {
@@ -39,6 +40,7 @@ export class HandbookPublisher {
     await mkdir(out, { recursive: true });
     const html = new EncyclopediaHtml(HandbookPublisher.book(handbooks));
     for (const c of html.book.chapters) { await writeFile(join(out, `${c.id}.html`), html.chapter(c)); }
+    for (const b of EncyclopediaBooks.books) { await writeFile(join(out, `${b.id}.html`), html.bookPage(b)); }
     await writeFile(join(out, 'index.html'), html.landing());
   }
   // Who speaks each tongue (src/world/place-names.ts names the land's tongue by its people; Aenean is the makers' old

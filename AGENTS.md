@@ -203,7 +203,9 @@ this help the player forget the interface and become interested in what happens 
 - **Colour grammar:**
   - one small left indicator per opportunity (a colour, or a restrained OKLab gradient);
   - the title modestly tinted;
-  - supporting text and surfaces neutral; words never in a hue (test/small/colour-grammar);
+  - supporting text and surfaces neutral; words never in a hue (test/small/colour-grammar), but in the books: there
+    red rubrics alone (a page's name, a section's head, an initial, a rule's label), as an old rulebook was
+    rubricated, never the Atlas's other colours (the owner, 13 December; asks/2026-12-13-encyclopedia.md);
   - nothing flashes or blinks a colour, the map least of all (test/small/no-flash);
   - one exception, the folded lenses' diamond in the resting scene (the owner, 26 November; OR-1084): it is filled,
     through its shape, with the colours of the opportunities the folded lenses hold, in place of pips, and it is
@@ -244,9 +246,12 @@ this help the player forget the interface and become interested in what happens 
 - **Nothing floats over text** (the owner, 24 November): the frame reserves the menu column and no content runs under
   it. Transparency is used very sparingly, never where it makes words unreadable ("it just looks cheap").
 - **Themes are set globally:** a theme is an engine hint for a whole application of the page (the backstage, the
-  title), applied by the frame, never chosen page by page. Westernesse is dark glass throughout, the backstage, Options
-  and the encyclopedia included: parchment is a trap against it (the owner, 6 December;
-  doc/architecture/mission-22/beta/asks/2026-12-06-dark-glass.md). Plates are converted to 1–2 bit for a light page.
+  title, the books), applied by the frame, never chosen page by page. Westernesse is dark glass throughout, the
+  backstage and Options included: parchment is a trap against it (the owner, 6 December;
+  doc/architecture/mission-22/beta/asks/2026-12-06-dark-glass.md). The one exception is the books (the owner, 13
+  December; doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md): the encyclopedia is its own light
+  application, organic parchment set once for all its pages, never a parchment slab on the glass; its plates are
+  printed in 1–2 bit ink, never a photo negative.
 - **The title has no hero wordmark:** negative space, the painting or the embers, and the product's identity small at
   the hard right.
 - **Every change to the page is looked at:** it lands with a contact sheet at 1280 and 390 that its builder has looked

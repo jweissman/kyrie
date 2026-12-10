@@ -16,13 +16,20 @@ export class Folio {
   // the deeper ground). And lowered once more (the external review of 29 November, OR-2483: the step from the dark
   // stage to the parchment was still a jump), .57 to .51, its edges falling off softly into the table (Folio.falloff),
   // its inks darkened again so that the body ink reads no lower than it did: 9.4:1, the dim 6.0, the faint 5.6, the
-  // link 6.6, the sepia 6.0 (each above 4.5 on the deeper ground too).
-  // And darkened to a dusk parchment (the owner, 29 November: "too bright to sit on dark glass … it also needs to clash
-  // less … a darkened parchment hue"), .51 to .34, laid over the whole page rather than a leaf lit on the table; the
-  // body ink at WCAG AAA (7.25:1, where no ink could keep 9.25 on paper this dark), the dim 5.7, the faint 5.3, the
-  // link 5.6, the sepia 5.35 (each above 4.5 on the deeper ground too).
-  static readonly ink = { table: '#0A0B0E', paper: '#AE9C7C', deep: '#A39173', ink: '#120C08', dim: '#2E241A',
-    faint: '#33291F', link: '#4A140C', sepia: '#3A2614', rule: 'rgba(30, 22, 14, .3)', hair: 'rgba(30, 22, 14, .16)' };
+  // link 6.6, the sepia 6.0 (each above 4.5 on the deeper ground too). And darkened to a dusk parchment (the owner, 29
+  // November: "too bright to sit on dark glass … it also needs to clash less … a darkened parchment hue"), .51 to .34,
+  // laid over the whole page rather than a leaf lit on the table; the body ink at WCAG AAA (7.25:1, where no ink could
+  // keep 9.25 on paper this dark), the dim 5.7, the faint 5.3, the link 5.6, the sepia 5.35 (each above 4.5 on the
+  // deeper ground too). And the books made their own light application (the owner, 13 December: "consider moving back
+  // to parchment for encyclopedia … as long as we can make it organic, design the page carefully"; the lead's call,
+  // OR-8507): no longer a dusk paper sat on the dark glass, but a vellum under the whole page of a book read apart from
+  // play, its luminance .66 (a warm vellum, never white), its inks a dark iron-gall brown measured on it: the body ink
+  // 11.7:1, the dim 6.9, the faint 5.7, the link 8.9, the sepia 9.2; and the rubric, the one colour eased there, a
+  // brick vermilion at 6.1:1 (darkened from 5.2, where small capitals over the mottle had measured 4.0 on the sheets)
+  // (each above 4.5 on the deeper ground too). The plates are printed in `plate` (scripts/ink-plates.py).
+  static readonly ink = { table: '#0A0B0E', paper: '#E2D3B4', deep: '#D8C8A6', ink: '#24180E', dim: '#4E3E2C',
+    faint: '#5C4A36', link: '#5A1A0E', sepia: '#3E2A16', rubric: '#8A2313', plate: '#2A1C10',
+    rule: 'rgba(60, 40, 20, .34)', hair: 'rgba(60, 40, 20, .17)' };
   // The leaf's edge falling off into the dark table (OR-2483): a soft shade inside its edge, so that the paper's light
   // is met gradually rather than at a hard line; with the shadow it casts on the table.
   static readonly falloff = 'inset 0 0 56px rgba(52, 36, 16, .3), inset 0 0 12px rgba(30, 20, 8, .22)';
@@ -36,8 +43,15 @@ export class Folio {
   // edges).
   // (No binding's shadow at the left since it covers the whole page: a leaf's binding, drawn on a screen's edge, read
   // as a smudge.)
-  static readonly paper = `${Folio.grain}, `
-    + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
+  // The vellum's mottle (OR-8507: organic, not a flat tone): its skin's slow unevenness, a low fractal noise at a few
+  // hundredths of the ink, tiled seamlessly (four whole cycles of its lowest octave to the tile's 800 pixels, or its
+  // edges show as seams); a tone that wanders, never a light pooled or an edge shaded (OR-5145).
+  static readonly mottle = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' '
+    + 'height=\'800\'%3E%3Cfilter id=\'m\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.005\' '
+    + 'numOctaves=\'4\' seed=\'7\' stitchTiles=\'stitch\'/%3E%3CfeColorMatrix values=\'0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 '
+    + '0 0 0 -.4 .24\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23m)\'/%3E%3C/svg%3E")';
+  static readonly paper = `${Folio.grain}, ${Folio.mottle}, `
+    + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .03) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
   // The table's inks, the game's own on its dark ground (web/reader/foundations.css: --ivory, --dim, --accent, --edge,
   // held equal by test/small/encyclopedia-register): what a book built beside the game writes on the table about its
   // paper (its head) is written in them, as the Book's head is.
@@ -94,45 +108,22 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
    under it (Folio.plates). */
 @media (prefers-reduced-motion: reduce) { .head .sheet-key::after { transition: none; } }
 `;
-  // The plates settled onto the paper (the owner, 29 November: the yellower illustrations "look stranded … favor making
-  // the images feel settled and 'bound off' with as few borders as we can"). Each sheet was painted on a ground of its
-  // own: the beasts' and monsters' apricot (253, 207, 140 at the median of their edges), the plants' cream (249, 229,
-  // 193), each even across its family (scripts/animal-portraits.py cuts them whole, ground and all). Keyed by that
-  // ground (each channel raised by the ground's inverse, so the ground goes to white), then multiplied, the ground
-  // becomes the page's paper and the subject keeps its colours; no frame, and no fade at its edge.
-  // No feathering at the plate's edge (the owner, 2 December: "should never be faded out/feathered on top"): the
-  // ground is lifted a little past white (lift), so that a ground a few points off its family's still goes to the paper
-  // and no box shows where the plate ends; the one family laid on a deeper ground (menagerie viii's, a darker margin
-  // about a lighter card: data/paintings/animals.json, ground: deep) keyed by that ground. Emblems are the paper's ink
-  // itself (emblem-ink: every pixel the sepia, its alpha the drawing).
-  private static readonly lift = 1.04;
-  static readonly keys = '<svg class="keys" width="0" height="0" aria-hidden="true" focusable="false">'
-    + Folio.key('plate-warm', [253, 207, 140]) + Folio.key('plate-cream', [249, 229, 193])
-    + Folio.key('plate-deep', [222, 168, 102]) + Folio.inked() + '</svg>';
+  // The plates printed on the paper in its ink (OR-8507, the lead's call of 13 December, after OR-7722's dark-glass
+  // negative): each painting converted once to one bit, its ground let go and its subject the plate ink
+  // (scripts/ink-plates.py), so that it is laid on the paper as it is, unframed, with no blend, filter or fade (the
+  // owner, 2 December: "should never be faded out/feathered on top"; 29 November: images "settled and 'bound off' with
+  // as few borders as we can"). Only the emblems are still inked by a filter (emblem-ink: every pixel the sepia, its
+  // alpha the drawing), drawn as they are for the game's other pages.
+  static readonly keys = `<svg class="keys" width="0" height="0" aria-hidden="true" focusable="false">${Folio.inked()}</svg>`;
   private static inked(): string {
     const [r, g, b] = [1, 3, 5].map(i => (parseInt(Folio.ink.sepia.slice(i, i + 2), 16) / 255).toFixed(3));
     return `<filter id="emblem-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 ${r} `
       + `0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 1 0"/></filter>`;
   }
-  private static key(id: string, ground: [number, number, number]): string {
-    const [r, g, b] = ground.map(c => (255 * Folio.lift / c).toFixed(3));
-    // Then one ink for every plate (the owner: "a uniform monochrome treatment of illustrations"): its lightness
-    // drawn from the page's sepia (dark) to white (the paper, once multiplied), a duotone printed in the book's ink.
-    const [ir, ig, ib] = [1, 3, 5].map(i => (parseInt(Folio.ink.sepia.slice(i, i + 2), 16) / 255).toFixed(3));
-    return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${r} 0 0 0 0 `
-      + `0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 1 0"/><feColorMatrix type="saturate" values="0"/>`
-      // Its middle tones deepened, so that a plate holds its weight on the darker paper.
-      + '<feComponentTransfer><feFuncR type="gamma" exponent="1.45"/><feFuncG type="gamma" exponent="1.45"/>'
-      + `<feFuncB type="gamma" exponent="1.45"/></feComponentTransfer><feComponentTransfer>`
-      + `<feFuncR type="table" tableValues="${ir} 1"/><feFuncG type="table" tableValues="${ig} 1"/>`
-      + `<feFuncB type="table" tableValues="${ib} 1"/></feComponentTransfer></filter>`;
-  }
   static readonly plates = `
 .keys { position: absolute; width: 0; height: 0; overflow: hidden; }
 .entry .painting { float: right; width: 168px; height: 168px; margin: -2px -10px 6px 14px; padding: 0; border: 0;
-  background: none; mix-blend-mode: multiply; filter: url(#plate-warm); }
-.entry .painting[src*="/plants/"] { filter: url(#plate-cream); }
-.entry .painting[data-ground="deep"] { filter: url(#plate-deep); }
+  background: none; image-rendering: auto; }
 @media (max-width: 560px) { .entry .painting { width: 112px; height: 112px; margin: 0 -6px 4px 10px; } }
 `;
   // A book built beside the game, the handbooks: on the paper across the whole page, as the encyclopedia is (the owner,

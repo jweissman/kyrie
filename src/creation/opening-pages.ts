@@ -18,14 +18,16 @@ import type { BookLeaf } from './book-pages';
 export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
 export type Instrument = 'stars' | 'emblems';
 // theme: the backstage's one folio (Folio.theme, OR-1073), which the frame applies to a page read rather than lived:
-// the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's.
-// Or the Spectrum (OR-2222), the whole application's dress where Options sets it (OpeningPages.theme): the frame then
-// draws every page, the title among them, in the Spectrum's dress, and no page's own theme stands over it.
-// sky: where the stars' instrument stands its signs, each round the ring in degrees from overhead, and the one overhead
-// as the page comes (CreationReview.sky, OR-1976): the page turns the ring from there and reads the sign overhead.
-// present: the page's grouped rows held up as cards (the encyclopedia's four, OR-2514), each its words, what it is for
-// and its figures; every other row as a row.
-export type Theme = 'folio' | 'spectrum';
+// the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's. Or
+// the Spectrum (OR-2222), the whole application's dress where Options sets it (OpeningPages.theme): the frame then
+// draws every page, the title among them, in the Spectrum's dress, and no page's own theme stands over it. sky: where
+// the stars' instrument stands its signs, each round the ring in degrees from overhead, and the one overhead as the
+// page comes (CreationReview.sky, OR-1976): the page turns the ring from there and reads the sign overhead. present:
+// the page's grouped rows held up as cards (the encyclopedia's four, OR-2514), each its words, what it is for and its
+// figures; every other row as a row. Or the books (OR-8507; the owner, 13 December, the lead's call): the encyclopedia
+// is its own light application, the folio's form on the books' parchment (Folio.ink), its rubrics red; set once for
+// every page of the books, never page by page, while the title, play and Options keep the dark glass.
+export type Theme = 'folio' | 'spectrum' | 'books';
 export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: Theme;
   present?: 'cards';
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
@@ -131,7 +133,7 @@ export class OpeningPages {
   // its emblem, drawn where play's rail stands (the book at the corner, the tools beside it) and never among the rows.
   // In play the encyclopedia stays unearned until a library is stood in (OR-2514); Options there is the game's page's.
   static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
-    said: 'The encyclopedia: where to begin', act: { kind: 'book', at: 'four' } };
+    said: 'The encyclopedia: which book', act: { kind: 'book', at: 'books' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
     said: 'Options: the letters, the dice, the client, a save file', act: { kind: 'options' } };
   static readonly rail: readonly PageRow[] = [OpeningPages.tools, OpeningPages.book];

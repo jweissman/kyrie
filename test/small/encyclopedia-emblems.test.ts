@@ -71,7 +71,8 @@ describe('the owner\'s emblems, cut and registered (OR-7170)', () => {
 });
 
 describe('the encyclopedia organised by them (OR-7171)', () => {
-  const landing = html.landing();
+  // Each book's index on its own page since the book question (OR-8503): the three pages read together.
+  const landing = EncyclopediaBooks.books.map(b => html.bookPage(b)).join('\n');
   it('reads the book by nine parts, the ontology\'s, every chapter in one', () => {
     expect(EncyclopediaParts.parts.map(p => p.emblem).sort()).toEqual(emblems.drawn.sheets
       .find(s => s.set === 'ontology')!.cells.map(c => `ontology:${c}`).sort());
@@ -82,13 +83,13 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
   // Three books (OR-7716, OR-7788: a players', a bestiary, a keeper's), every chapter in one, each book read by the
   // parts that hold its chapters: nine or fewer, so a part may appear in more than one book.
   it('reads as three books, every chapter in one, each by the parts that hold its chapters', () => {
-    expect(EncyclopediaBooks.books.map(b => b.id)).toEqual(['players', 'bestiary', 'keepers']);
+    expect(EncyclopediaBooks.books.map(b => b.id)).toEqual(['players', 'bestiary', 'referee']);
     const shelved = EncyclopediaBooks.books.flatMap(b => b.chapters);
     expect(book.chapters.map(c => c.id).filter(id => !shelved.includes(id))).toEqual([]);
     expect(new Set(shelved).size).toBe(shelved.length);
     for (const b of EncyclopediaBooks.books) {
       expect(EncyclopediaBooks.parts(b).length).toBeLessThanOrEqual(9);
-      expect(landing).toContain(`<section class="book" id="book-${b.id}"><h2>`);
+      expect(landing).toContain(`<section class="contents book" id="book-${b.id}"`);
     }
   });
   it('opens on a contents that holds every part, chapter, heading and group, each part by its emblem', () => {
@@ -97,7 +98,8 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
         expect(landing).toContain(`<section class="part" id="${EncyclopediaBooks.anchor(b, p)}"><h3><img class="mark part-mark"`);
       }
     }
-    const contents = /<section class="contents"[^]*?<\/section><\/div><\/section><\/div><\/section>/.exec(landing)![0];
+    const contents = [...landing.matchAll(/<section class="contents book"[^]*?<\/section><\/div><\/section>/g)]
+      .map(m => m[0]).join('\n');
     for (const c of book.chapters) {
       expect([c.id, contents.includes(`href="${c.id}.html" data-chapter="${c.id}"`)]).toEqual([c.id, true]);
       // Every top-level section and each of its groups, unless it is the chapter's own name.
@@ -106,10 +108,13 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
       expect([c.id, missing.map(s => s.id)]).toEqual([c.id, []]);
     }
   });
-  it('gives each of the four its part\'s emblem, and a chapter\'s contents every group, no group dropped for being many', () => {
-    const four = /<nav class="four"[^]*?<\/nav>/.exec(landing)![0];
-    expect([...four.matchAll(/<img class="card-emblem" src="\.\.\/paintings\/emblems\/ontology\/(\w+)\.webp"/g)]
-      .map(m => m[1])).toEqual(['wonder', 'life', 'calling', 'perk']);
+  it('gives each book and each subject its part\'s emblem, and a chapter\'s contents every group, none dropped', () => {
+    const emblem = /<img class="card-emblem" src="\.\.\/paintings\/emblems\/ontology\/(\w+)\.webp"/g;
+    const books = /<nav class="four books-three"[^]*?<\/nav>/.exec(html.landing())![0];
+    expect([...books.matchAll(emblem)].map(m => m[1])).toEqual(['calling', 'animal', 'plane']);
+    const players = /<nav class="four subjects"[^]*?<\/nav>/.exec(html.bookPage(EncyclopediaBooks.books[0]!))![0];
+    expect([...players.matchAll(emblem)].map(m => m[1])).toEqual(['calling', 'magic', 'wonder', 'magic', 'perk',
+      'life', 'life']);
     const lives = book.chapters.find(c => c.id === 'lives')!, page = html.chapter(lives);
     const toc = /<aside class="toc">[^]*?<\/aside>/.exec(page)![0];
     for (const s of Walk.all(lives.sections).filter(x => lives.sections.includes(x)
@@ -141,12 +146,12 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     // A people has no drawing: its line glyph by its name.
     expect(peoples).toMatch(/<h3><svg class="emblem"[^>]*><path[^>]*\/><\/svg>Human<\/h3>/);
   });
-  it('prints a creature\'s plate whole, keyed into the paper, never masked or faded at its edge', () => {
+  // Printed in the book's ink since OR-8507 (scripts/ink-plates.py): laid on the paper as it is, no filter or blend.
+  it('prints a creature\'s plate whole in the book\'s ink, never masked, filtered or faded at its edge', () => {
     const plates = /\.entry \.painting \{[^}]*\}/.exec(Folio.plates)![0];
-    expect(plates).not.toMatch(/mask|gradient|opacity/);
-    expect(Folio.plates + EncyclopediaHtml.css).not.toMatch(/\.painting[^{]*\{[^}]*mask-image/);
-    expect(Folio.keys).toContain('<filter id="plate-deep"');
+    expect(plates).not.toMatch(/mask|gradient|opacity|filter|blend/);
+    expect(Folio.plates + EncyclopediaHtml.css).not.toMatch(/\.painting[^{]*\{[^}]*(mask-image|invert)/);
     expect(html.chapter(book.chapters.find(c => c.id === 'creatures')!))
-      .toContain('src="../paintings/animals/tyrant.webp" alt="" loading="lazy" data-ground="deep"');
+      .toContain('src="../paintings/ink/animals/tyrant.png" alt="" loading="lazy"');
   });
 });

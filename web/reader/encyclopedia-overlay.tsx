@@ -12,7 +12,8 @@ import { PlaceMark } from './stage/place-mark';
 // others are (the owner, 27 November: "the change in tone for the encyclopedia is really galling"; OR-1830): the
 // backstage's folio (Folio.theme) applied as BookStage applies it, its head the Book's quiet line on the table, the way
 // back a quiet word naming where it goes back to (a page of the Book, or the place), not a boxed Close over it; the
-// encyclopedia's own head (its chapters) on the same table beneath it, its leaf where the Book's is.
+// encyclopedia's own head (its chapters) on the same table beneath it, its leaf where the Book's is. On the books'
+// parchment throughout since OR-8507 (data-books, books.css), never a parchment slab on the glass (OR-7203).
 export class EncyclopediaOverlay {
   static readonly link = 'a[href^="encyclopedia/"]';
   // A link into the encyclopedia, clicked in play: opened over the game, not followed.
@@ -39,7 +40,7 @@ export class EncyclopediaOverlay {
     if (!entry) { return null; }
     const here = !Act.named(app)[app.state.view];
     return (
-      <div className="enc-overlay" data-theme={Folio.theme} role="dialog" aria-modal="true" aria-label="The encyclopedia">
+      <div className="enc-overlay" data-theme={Folio.theme} data-books="" role="dialog" aria-modal="true" aria-label="The encyclopedia">
         <header className="book-head">
           <button type="button" className="quiet-word back-to" data-action="close-entry" onClick={close}>
             <span className="back-sign" aria-hidden="true">{Signs.way('Out')}</span>

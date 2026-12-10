@@ -150,7 +150,7 @@ export class SiteBuild {
   // stands apart from them all (OR-2222).
   static readonly sheets = ['foundations.css', 'reader.css', 'frame.css', 'stage.css', 'glance.css', 'world.css',
     'rest.css', 'talk.css', 'fight.css', 'book.css', 'light.css', 'menu.css', 'look.css', 'row.css', 'creation.css',
-    'folio.css', 'scale.css', 'spectrum.css'];
+    'folio.css', 'books.css', 'scale.css', 'spectrum.css'];
   // The page, its title the game's name (src/presentation/identity.ts) and the given script before its end.
   private static async page(out: string, script: string) {
     const html = SiteBuild.dress(await readFile(join(this.root, 'web/reader/index.html'), 'utf8'))

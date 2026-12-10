@@ -34,17 +34,12 @@ export class EncyclopediaContents {
   private static head(c: Chapter, s: Section): string {
     return `<a href="${c.id}.html#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
   }
-  // The whole encyclopedia's contents, on its opening page: its three books (OR-7716, OR-7788), in each its parts by
-  // their emblems, their chapters, and their heads and groups.
-  landing(count: (c: Chapter) => number): string {
-    const books = EncyclopediaBooks.books.map(b => this.book(b, count)).filter(Boolean).join('');
-    return `<section class="contents" aria-labelledby="contents-head"><h2 class="over" id="contents-head">Contents</h2>`
-      + `<div class="books">${books}</div></section>`;
-  }
-  private book(b: Book, count: (c: Chapter) => number): string {
+  // A book's index, on its own page under its subjects' cards (OR-8503: wandering kept, never the way in): its parts
+  // by their emblems, their chapters, and their heads and groups.
+  index(b: Book, count: (c: Chapter) => number): string {
     const parts = EncyclopediaBooks.parts(b).map(p => this.part(b, p, count)).filter(Boolean).join('');
-    return parts ? `<section class="book" id="book-${b.id}"><h2>${EncyclopediaContents.esc(b.title)}</h2>`
-      + `<p class="lede">${EncyclopediaContents.esc(b.lede)}</p><div class="parts">${parts}</div></section>` : '';
+    return parts ? `<section class="contents book" id="book-${b.id}" aria-labelledby="contents-head">`
+      + `<h2 class="over" id="contents-head">The whole book</h2><div class="parts">${parts}</div></section>` : '';
   }
   private part(b: Book, p: Part, count: (c: Chapter) => number): string {
     const chapters = p.chapters.flatMap(id => this.chapters.filter(c => c.id === id));
@@ -68,11 +63,11 @@ export class EncyclopediaContents {
     return `<li><a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>${
       deep && s.sections?.length ? `<ol>${s.sections.map(x => this.li(x, false)).join('')}</ol>` : ''}</li>`;
   }
-  // A chapter's head over its name: its book, and its part's emblem and word, back to that part in its book.
+  // A chapter's head over its name: its book, and its part's emblem and word, back to that part in its book's page.
   static over(c: Chapter): string {
     const p = EncyclopediaParts.part(c.id), b = EncyclopediaBooks.book(c.id);
-    return p && b ? `<p class="over part-of"><a href="index.html#book-${b.id}">${this.esc(b.title)}</a>`
-      + `<span class="sep" aria-hidden="true"> · </span><a href="index.html#${EncyclopediaBooks.anchor(b, p)}">${
+    return p && b ? `<p class="over part-of"><a href="${b.id}.html">${this.esc(b.title)}</a>`
+      + `<span class="sep" aria-hidden="true"> · </span><a href="${b.id}.html#${EncyclopediaBooks.anchor(b, p)}">${
         this.mark(p.emblem, 'mark')}${this.esc(p.title)}</a></p>` : '';
   }
   static readonly css = `
@@ -86,7 +81,7 @@ h2 img.mark, h3 img.mark { width: 1.6em; height: 1.6em; vertical-align: -.45em; 
 .entry .kind a { color: inherit; } .entry .kind a:hover { text-decoration: underline 1px var(--hair); }
 td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .toc img.mark { width: 20px; height: 20px; vertical-align: -5px; margin-right: 6px; }
-.contents { margin: 34px 0 0; } .contents > .over { margin: 0 0 6px; padding: 0; border: 0; color: var(--ink); }
+.contents { margin: 34px 0 0; } .contents > .over { margin: 0 0 6px; padding: 0; border: 0; }
 .book { margin: 0 0 40px; } .book > h2 { margin: 0; font: 400 30px/1.2 var(--told); }
 .book > .lede { margin: 4px 0 12px; font: 400 15px/1.5 var(--do); color: var(--dim); }
 .part-of .sep { color: var(--dim); }
