@@ -21,9 +21,11 @@ export class CallingNote {
       <header className="note-running"><span>The Encyclopedia of Imbar</span><span>{section}</span></header>
       <div className="note-body" key={card.id}>
         <h2 className="note-title">{Typography.curl(card.name)}</h2>
-        {entry?.statbox ? <CreationCards.Statbox entry={entry} /> : entry && <CreationCards.Gives entry={entry} />}
-        <CreationCards.Words entry={entry} text={card.text} />
-        <CreationCards.Ways entry={entry} />
+        {/* Brief, at a glance and never scrolled (the owner's playtest, 12 December, night, OR-8371): its six, and
+            its account one paragraph without its heads; its lines, its levels and its ways are the encyclopedia's own
+            page's (the book beside it), and the ways are chosen on their own step. */}
+        {entry?.statbox ? <CreationCards.Statbox entry={entry} brief /> : entry && <CreationCards.Gives entry={entry} />}
+        <CreationCards.Words entry={entry} text={card.text} one />
       </div>
     </aside>;
   }

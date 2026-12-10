@@ -147,7 +147,14 @@ export class CreationCards {
   }
   // A page's words: its lede and its paragraphs under their heads, and the reference's facts of a people beside them.
   // The same on creation's book and on the encyclopedia's own pages in the frame (BookPage, OR-2514).
-  static Words({ entry, text }: { entry?: CreationCard['entry']; text?: string }) {
+  // one: its first paragraph alone, without a head (creation's calling note, OR-8371: read at a glance, never
+  // scrolled; the encyclopedia's own page keeps them all, under their heads).
+  static Words({ entry, text, one }: { entry?: CreationCard['entry']; text?: string; one?: boolean }) {
+    if (one) {
+      const said = (entry?.text ?? (text ? [{ text }] : []))[0]?.text;
+      return said && <section className="book-people" aria-label="The calling">
+        <p className="book-lede">{Typography.curl(said)}</p></section>;
+    }
     return <section className="book-people" aria-label={entry?.statbox ? 'The calling' : 'The people'}>
       {(entry?.text ?? (text ? [{ text }] : [])).map((p, i) => <p key={i}
         className={i === 0 && !p.heading ? 'book-lede' : 'book-para'}>
@@ -167,7 +174,9 @@ export class CreationCards {
   // SRD statbox and definition"; OR-2513): its six as a stat block's row, its lines (hit die, the quality it leans on,
   // saves, armour and weapons, gear and coin, what it casts with, skills), then its levels from the first, each by its
   // experience, what it casts with and what it brings in kind. Read from the engine's catalog (CallingPage).
-  static Statbox({ entry }: { entry: NonNullable<CreationCard['entry']> }) {
+  // brief: its six alone, without its lines or its levels (creation's calling note, OR-8371: read at a glance, never
+  // scrolled); the encyclopedia's own page has them all.
+  static Statbox({ entry, brief }: { entry: NonNullable<CreationCard['entry']>; brief?: boolean }) {
     const levels = entry.levels ?? [], casts = levels.some(l => l.casts);
     return <section className="book-gives book-statbox" aria-label="Statbox" data-region="statbox">
       <h3>In play</h3>
@@ -175,13 +184,13 @@ export class CreationCards {
         <tr>{entry.scores.map(([k]) => <th key={k} scope="col">{k}</th>)}</tr>
         <tr>{entry.scores.map(([k, v]) => <td key={k}>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—'}</td>)}</tr>
       </tbody></table>}
-      <dl className="book-facts book-lines">{entry.statbox!.map(([k, v]) =>
-        <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>
-      <table className="book-levels" data-region="levels"><thead><tr><th scope="col">Level</th>
+      {!brief && <dl className="book-facts book-lines">{entry.statbox!.map(([k, v]) =>
+        <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
+      {!brief && <table className="book-levels" data-region="levels"><thead><tr><th scope="col">Level</th>
         {casts && <th scope="col">{levels.some(l => /power/.test(l.casts ?? '')) ? 'Powers' : 'Slots'}</th>}
         <th scope="col">Brings</th></tr></thead>
       <tbody>{levels.map(l => <tr key={l.level} data-level={l.level}><td>{l.level}</td>
-        {casts && <td>{l.casts}</td>}<td>{Typography.curl(l.gains.join('; ') || '—')}</td></tr>)}</tbody></table>
+        {casts && <td>{l.casts}</td>}<td>{Typography.curl(l.gains.join('; ') || '—')}</td></tr>)}</tbody></table>}
     </section>;
   }
   // What it gives in play, first on its page (OR-1973): its six qualities as a stat block's row, what it is born with,

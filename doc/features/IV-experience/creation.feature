@@ -681,7 +681,12 @@ Feature: Character creation
   @OR-8371 @P1 @requirement
   Scenario: The calling's note one paragraph, no page in creation scrolled
     Wanted: The calling's encyclopedia note without its little headers ("who becomes one", "where they gather"), its content one compact paragraph; no page of creation (or any page, on any client) needing a scroll at 1280, 820 or 390. Acceptance: a census of pages whose content exceeds the frame, held to zero for creation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
-    Status: open (12 Dec)
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: notes the calling attended to, from the encyclopedia, and keeps the last where none is found
+    Status: closed (13 Dec): creation's calling note its six and its account's first paragraph, without heads, lines
+      or levels (the encyclopedia's own page keeps them all); the make walk at 1280, 820 and 390: the note whole in
+      the frame, on a phone two lines ended; the census of pages past the frame split to OR-8426
     When: M22-beta, Game
 
   @OR-8378 @P1 @requirement
@@ -695,4 +700,10 @@ Feature: Character creation
     Wanted: The sky (birth signs) and the callings' carousel do not yet feel precision engineered: what a press, a drag, a key and a hold each do on them, what answers under the hand, and how a choice is read and taken, designed as an instrument's controls are, not defaulted. Beside OR-8368 (their motion settled before their page is left). Acceptance: each instrument's interactions written down (press, drag, keys, hold, the answer each gets), built to it, and looked at in motion on contact sheets at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
     Status: open (13 Dec)
     When: M22-beta, Game
+
+  @OR-8426 @P1 @requirement
+  Scenario: No page of creation needs a scroll, by a census that only falls
+    Wanted: A census of pages whose content runs past the frame (a slot's scrollHeight over its clientHeight, or content cut by its box), read on the contact sheets' walks at 1280, 820 and 390, held by a ratchet that only falls and at zero for creation. Split from OR-8371 (its calling note closed 13 December) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
 

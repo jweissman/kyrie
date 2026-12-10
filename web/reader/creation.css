@@ -326,6 +326,12 @@
 :is(.creation-book, .calling-note) .book-lede { font-style: italic; }
 :is(.creation-book, .calling-note) .book-lede::first-letter { float: left; margin: 2px 6px 0 0; font: 400 46px/.8 var(--told); font-style: normal; }
 :is(.creation-book, .calling-note) .run-in { font: 600 11.5px/1 var(--do); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+/* On a phone the note's room is two lines under the rows: its paragraph ends there, never scrolled (OR-8371), and
+   without the drop capital, which two lines cannot hold. */
+@media (max-width: 760px) {
+  .calling-note .book-lede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .calling-note .book-lede::first-letter { float: none; margin: 0; font: inherit; }
+}
 :is(.creation-book, .calling-note) .book-facts { margin: 14px 0 6px; padding: 10px 0 0; border-top: 1px solid var(--hair); display: grid; gap: 4px; }
 :is(.creation-book, .calling-note) .book-facts > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; }
 :is(.creation-book, .calling-note) .book-facts dt { font: 500 11.5px/1.6 var(--do); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
@@ -347,10 +353,10 @@
   .creation-cards .card b { margin-top: 6px; font-size: 9.5px; letter-spacing: .05em; }
 }
 @media (orientation: portrait) and (min-width: 761px) {
-  .composed .creation-cards { top: auto; left: var(--safe-l); right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 96px); }
-  /* One line, however many (six ancestries): set from the foot, a second line had grown up over how a choice is made
-     (the geometry census at 820 by 1180). */
-  .composed .creation-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  /* In one line, however many (six ancestries): set from the foot, a second line had grown up over how a choice is
+     made (the geometry census at 820 by 1180). */
+  .composed .creation-cards { top: auto; left: var(--safe-l); right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 96px);
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   /* Under the menu's column (its question's telling, five rows' height and how a choice is made), never over it. */
   .composed .creation-book { top: calc(var(--page-top) + 64px + var(--choice-h) * 5 + 200px); left: var(--safe-l);
     right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 72px); }
