@@ -35,6 +35,9 @@ export interface Declared {
 export interface Scope extends Declared { world: World; catalog: ItemCatalog; at?: PerkContext }
 // The player's company read again only for where it has come (see project).
 export interface Partly { actor: CampaignActor; moved: boolean; environment: boolean }
+// What a projection reads again of whom: the player's company for where it has come (partly), and those whom only a
+// remedy joined touches for what relieves them (relieved: OR-8418).
+export interface Reread { partly?: Partly; relieved?: ReadonlySet<CampaignActor> }
 // A materialized planning view. CreatureStore remains authoritative for health and personal currency.
 export class CreatureFacts {
   // Every relation or measure `project` writes.
@@ -50,8 +53,10 @@ export class CreatureFacts {
   // partly: the player's company where only where it has come is read again (see Projection): the surfaces it earns
   // there, where it has moved, and what it can do and who brings it, where its ground is other (its environment); of
   // all its facts nothing else reads where it stands. Its changes are those the whole would make, in their order.
-  static project(world: World, actors: CampaignActor[], store: CreatureStore, partly?: Partly): World {
-    const different = this.changes(world, actors, store, partly);
+  // relieved: those whose facts nothing but a remedy joined reads (Projection, OR-8418): what relieves each of them
+  // alone, which is all the whole would change of them.
+  static project(world: World, actors: CampaignActor[], store: CreatureStore, partly?: Partly | Reread): World {
+    const different = this.changes(world, actors, store, partly && 'actor' in partly ? { partly } : partly);
     return different.length ? world.apply(different) : world;
   }
   // What a save from an earlier build may hold otherwise, its projection since corrected: needing care had held of a
@@ -67,10 +72,13 @@ export class CreatureFacts {
     if (different.every(c => this.revised.has(c.call.name))) { return 'stale'; }
     throw new Error('Inconsistent saved creature facts');
   }
-  private static changes(world: World, actors: CampaignActor[], store: CreatureStore, partly?: Partly): Change[] {
-    const scope = this.scope(world, store.catalog), changes: Change[] = [];
+  private static changes(world: World, actors: CampaignActor[], store: CreatureStore, reread: Reread = {})
+    : Change[] {
+    const scope = this.scope(world, store.catalog), changes: Change[] = [], { partly, relieved } = reread;
     for (const actor of actors) {
-      const members = actor.members.map(id => store.peek(id)), environment = Environment.of(world, actor.id);
+      const members = actor.members.map(id => store.peek(id));
+      if (relieved?.has(actor)) { changes.push(...this.reliefOf(members, scope)); continue; }
+      const environment = Environment.of(world, actor.id);
       const placed: Scope = { ...scope, ...environment ? { at: { environment } } : {} };
       const part = actor === partly?.actor
         ? [...partly.environment ? CreatureCapabilities.of(actor, members, placed) : [],
@@ -329,6 +337,12 @@ export class CreatureFacts {
   // once for a projection, not for each member over every kind (the lead's profile of 27 November: a member's facts had
   // been most of a world's first projection).
   private static readonly relieving = new WeakMap<Scope, { id: string; remedy?: ArenaAbility }[]>();
+  // What relieves each member, as the member's whole projection writes it (see member).
+  private static reliefOf(members: readonly Creature[], scope: Scope): Change[] {
+    if (!scope.has.has('memberOf') || !scope.has.has('relieves')) { return []; }
+    return members.flatMap(c => this.set(scope, 'relieves', scope.references.get(c.id)!, this.relievers(scope)
+      .filter(r => !r.remedy || this.helps(r.remedy, c)).map(r => r.id)));
+  }
   private static relievers(scope: Scope): { id: string; remedy?: ArenaAbility }[] {
     const kept = this.relieving.get(scope);
     if (kept) { return kept; }

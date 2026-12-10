@@ -13,7 +13,7 @@ const run = (...args: string[]) => {
   const r = Bun.spawnSync(['bun', walk, String(lines), ...args], { stderr: 'inherit' });
   expect(r.exitCode).toBe(0);
   return JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as { installs: number; kits: number;
-    drawn: number; said: string[] };
+    drawn: number; said: string[]; projected: { missing: string[]; extra: string[]; same: boolean } };
 };
 
 describe('a life begun into a country kept', () => {
@@ -30,6 +30,10 @@ describe('a life begun into a country kept', () => {
       expect(warm.said[0]).toBe(cold.said[0]!);
       expect(warm.said).toEqual(cold.said);
       expect(warm.said).toHaveLength(lines + 1);
+      // Its creatures' facts as every actor projected afresh would make them, at the first frame of each life: the
+      // country's projection kept or not (OR-8417, the oracle a narrower re-reading had failed by 3,100 facts).
+      const none = { missing: [], extra: [], same: true };
+      for (const life of [cold, other, warm]) { expect(life.projected).toEqual(none); }
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }, 120000);
 });

@@ -28,9 +28,11 @@ export class Projection {
     const joined = !!this.seen && this.seen.module !== world.module;
     const dirty = this.dirty(world, actors, store), player = dirty.find(a => this.partly.has(a));
     const partly = player && { actor: player, ...this.partly.get(player)! };
-    const projected = dirty.length ? CreatureFacts.project(world, dirty, store, partly) : world;
+    const relieved = this.relieved.size ? new Set(this.relieved) : undefined;
+    const projected = dirty.length ? CreatureFacts.project(world, dirty, store, { ...partly ? { partly } : {},
+      ...relieved ? { relieved } : {} }) : world;
     if (joined && Projection.oracle) { Projection.whole(world, projected, actors, store); }
-    this.partly.clear();
+    this.partly.clear(); this.relieved.clear();
     this.seen = projected; this.store = store; this.revision = store.version;
     return projected;
   }
@@ -102,6 +104,15 @@ export class Projection {
   // facts and measures, in the same order. Afresh, everyone is projected again (as before Redeclared), for a game
   // played so to be compared with one played as the game plays it.
   static oracle = false;
+  // Whether every actor projected afresh would change anything of the world (OR-8417, the kept projection's oracle):
+  // what it would hold that the world does not, what the world holds that it would not, and none at all (same).
+  static against(world: World, actors: readonly CampaignActor[], store: CreatureStore)
+    : { missing: string[]; extra: string[]; same: boolean } {
+    const whole = CreatureFacts.project(world, [...actors], store), has = new Set(world.describe());
+    const had = new Set(whole.describe());
+    return { missing: [...had].filter(f => !has.has(f)), extra: [...has].filter(f => !had.has(f)),
+      same: whole === world };
+  }
   static afresh = false;
   private static whole(world: World, projected: World, actors: readonly CampaignActor[], store: CreatureStore) {
     const whole = CreatureFacts.project(world, [...actors], store);
@@ -124,8 +135,14 @@ export class Projection {
     if (keep) { this.inputs.set(actor.id, { actor, members, environment }); }
     if (at.all || !kept || Projection.replaced(kept.members, members)
       || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))
-      || (at.joined && Redeclared.reads(at.joined, actor, members,
+      || (at.joined && Redeclared.others(at.joined, actor, members,
         { world: at.world, catalog: at.store.catalog, environment }))) {
+      return true;
+    }
+    // One a remedy joined would help, and nothing else of whom changed: what relieves them alone, read again
+    // (CreatureFacts' relieved; OR-8418). Under the oracle, all of it.
+    if (at.joined && Redeclared.relieved(at.joined, members)) {
+      if (keep && !QuietWatches.afresh && !Projection.oracle) { this.relieved.add(actor); }
       return true;
     }
     // The player's company come somewhere new may have earned a surface there (a library: see Earned); and what it can
@@ -140,6 +157,8 @@ export class Projection {
   }
   // The player's company, where it is read again only for where it has come (see stale).
   private readonly partly = new Map<CampaignActor, { moved: boolean; environment: boolean }>();
+  // Those read again only for what relieves them (see stale).
+  private readonly relieved = new Set<CampaignActor>();
   // The actors last read whole, and by whom each is named (itself, its members, or who stands for them).
   private scanned: readonly CampaignActor[] = [];
   private index?: { references: Map<string, string>; named: Map<string, number[]> };
