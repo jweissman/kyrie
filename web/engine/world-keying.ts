@@ -1,9 +1,12 @@
 import type { PlaySession, SessionCheckpoint } from '../../src/session/play-session';
 import { KeptGame, type Keyed, type WorldPart } from './kept-game';
+import { SaveCodec } from './save-codec';
 
 type Written = Keyed & { text: string };
 // The world the host keeps the game in: kept in this browser, or sent and not yet said to be, and its text till then.
-export type HeldWorld = Keyed & { kept: boolean; sent?: boolean; text?: string };
+// packed: its text as it is sent, packed once (SaveCodec.pack) for every keep that sends it: keeps under way at once
+// had each packed the same sixteen megabytes again, a second and more of the worker's for each (13 December).
+export type HeldWorld = Keyed & { kept: boolean; sent?: boolean; text?: string; packed?: Promise<string> };
 interface Writing { pieces: string[]; since: number; turn: () => Promise<void> }
 // A world new to keep, keyed a part at a time (OR-5001): its text written and its key folded a slice at a time, a turn
 // of the worker's loop between, so that an act pressed meanwhile is answered between two slices, not after the whole.
@@ -40,7 +43,15 @@ export class WorldKeying {
     const world = this.held;
     if (world?.key !== key) { return; }
     world.sent = false;
-    if (ok) { world.kept = true; world.text = undefined; } else { this.held = undefined; }
+    if (ok) { world.kept = true; world.text = undefined; world.packed = undefined; } else { this.held = undefined; }
+  }
+  // Its text as it is sent, packed once for every keep that sends it (see HeldWorld); a packing that fails is not
+  // kept, so that the keep tried again packs it again (KeepFailure).
+  static packed(world: HeldWorld): Promise<string> {
+    if (world.packed) { return world.packed; }
+    const packing = world.packed = SaveCodec.pack(world.text!);
+    packing.catch(() => { if (world.packed === packing) { world.packed = undefined; } });
+    return packing;
   }
   // How much text is written, or folded into the key, between two turns of the loop: a few milliseconds of either.
   static slice = 1 << 18;

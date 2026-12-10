@@ -420,7 +420,7 @@ export class EngineHost {
       const save = session.spend('checkpoint', () => JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log,
         session.campaign.world), ...this.bound ? { bound: this.bound } : {} }));
       // The world goes with the state until the page says it has kept it (see WorldKeying.acknowledged).
-      const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await SaveCodec.pack(world.text!) };
+      const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await WorldKeying.packed(world) };
       this.post({ kind: 'saved', save: await SaveCodec.pack(save), summary: KeptGame.summary(this.session.campaign,
         this.screen?.place.name ?? '', this.frontier && this.session.seed), key: world.key,
         ...fresh ? { world: fresh } : {} });
