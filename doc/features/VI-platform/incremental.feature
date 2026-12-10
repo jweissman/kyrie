@@ -538,12 +538,52 @@ Feature: Incremental computation
       be had: the rest of its cost is the woken rules themselves, four in five of whose asks come to nothing, each
       some 14 microseconds. The next lever is the wakes' own precision (a rule woken only by a write to what its
       held part reads), or the leg's other parts (ArrivalAttention, WorldReads)
+    Note: redefined by OR-8443's parts (10 Dec, bench-1210): the leg it measures is a composite, the player's turn
+      measure (leg, leg95), its 5 ms the player's budget; the simulation's economy is held apart by the quality step's
+      five parts, its headless leg and its elementary readings (journey-parts-2026-12-10.md), each with its target.
+      Of a leg's middle half, the world's own work (its rules and processes) is about 11 ms and the player-facing
+      (derived reads, the glue) about 12; the next cuts are OR-8437 (a move flat in the world) and OR-8438 (the rules)
     When: M22-beta, Instruments
 
   @OR-8443 @P1 @requirement
   Scenario: The journey's cost measured apart, its elementary transactions on a microsecond scale
-    Wanted: OR-8432's leg (17 ms on CI) is a composite. Benchmarks apart, each with its own target, so that the architectural problem can be reasoned about: (1) the elementary movement calculation and its state transaction against a warm world; (2) the evaluation of the rules it wakes; (3) journey scheduling and interruption detection; (4) advancement of other world processes; (5) derived reads, projection and player-facing consequences. An autonomous party advanced headless, without the interaction machinery; the cost of movement against the world's size (does it scale with the world?); many independent journey commitments advanced at once without running unrelated machinery. The owner: elementary transactions on a microsecond scale, evaluation pure and local, an inexpensive authoritative commit; a misleading metric retired or redefined rather than the ambition lowered. Acceptance: the five measured apart in a benchmark script and the nightly's quality step, each with a stated target; OR-8432 redefined by what they show | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
-    Status: open (13 Dec)
+    Spec: test/small/journey-ledger.test.ts
+    In: a journey leg taken apart by the ledger
+    Test: charges each method its own time, the leg its glue, and nothing outside a leg
+    Sources: OR-8432's leg (17 ms on CI) is a composite. Benchmarks apart, each with its own target, so that the architectural problem can be reasoned about: (1) the elementary movement calculation and its state transaction against a warm world; (2) the evaluation of the rules it wakes; (3) journey scheduling and interruption detection; (4) advancement of other world processes; (5) derived reads, projection and player-facing consequences. An autonomous party advanced headless, without the interaction machinery; the cost of movement against the world's size (does it scale with the world?); many independent journey commitments advanced at once without running unrelated machinery. The owner: elementary transactions on a microsecond scale, evaluation pure and local, an inexpensive authoritative commit; a misleading metric retired or redefined rather than the ambition lowered. Acceptance: the five measured apart in a benchmark script and the nightly's quality step, each with a stated target; OR-8432 redefined by what they show (the owner, 13 December, afternoon: asks/2026-12-13-contact-sheets-review-journey.md)
+    Status: closed (10 Dec, bench-1210): measured apart by scripts/performance/journey-parts.ts, held each night by the
+      quality step (scripts/quality/journey-timings.ts: legMove, legRules, legSchedule, legWorld, legDerived, headless,
+      move, commitment), each with its target (doc/architecture/mission-22/beta/journey-parts-2026-12-10.md). A leg of
+      the golden walk, the middle half: the move 1.5 ms (target 0.1), the rules 7.5-8.5 (1), scheduling 0.8 (0.1),
+      the world's processes 3.2 (0.5), derived reads and the player-facing 8.3-9.9 (3), the glue 2.4-2.8. The company
+      departed and arrived pure of the warm world 37-39 µs (5); the act's journey reckoned 375 µs to 1.2 (Journey.of
+      by the entity index). The move scales with the relation it writes, not the world (`at` grown by 30,000: 633 µs;
+      another relation: 67), a relation copied whole at a fork's first write of it (OR-8437). A party advanced by the
+      campaign alone 15-24 ms a leg, as the player's: its cost is the act's watches and rules (OR-8438), not the
+      interaction machinery. A thousand commitments in one transaction 2.8-7 µs each, flat in N (1); unread parties
+      wake no rule. OR-8432 redefined: its leg the player's turn measure, the simulation's economy these
+    When: M22-beta, Instruments
+
+  @OR-8437 @P1 @requirement
+  Scenario: A move flat in the world's size, a fork writing only what it changes
+    Wanted: A world forked and written copies the whole map of each relation it first writes (World.named), so that
+      the company's place written costs 32 µs against 1,614 places of `at`, 633 µs with 30,000 more and 3.9 ms with
+      300,000, where another relation grown leaves it flat; one party moved at a time among a thousand pays 112 µs.
+      Acceptance: the company departed and arrived (the quality step's move) under 5 µs against the warm world, and
+      within 1.5 times of it with `at` grown by 300,000 (scripts/performance/journey-parts.ts); every world's reading
+      as before (the facts of a relation in its order, its stamps) | OR-8443's measurement (10 December)
+    Status: open (10 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8438 @P1 @requirement
+  Scenario: A headless leg under a millisecond, its watches' rules the first cut
+    Wanted: The company advanced by the campaign alone (Campaign.execute, no session) takes 15-24 ms a leg, as the
+      player's leg does: the rules its watches wake 6-10 ms (6.8 passes a leg, about 1.2 ms a watch), the world's
+      processes 3-4.5 (the people's plans), derived reads 4-6 (the projection's 26 refreshes, perceptions settled).
+      Acceptance: the quality step's headless under 1 ms a leg, by cuts each measured there: the wakes' precision (a
+      rule woken only by a write to what its held part reads), one pass for a leg's watches where nothing between
+      them is read, the projection refreshed once a watch | OR-8443's measurement (10 December)
+    Status: open (10 Dec)
     When: M22-beta, Instruments
 
   @OR-8447 @P1 @direction
