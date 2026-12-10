@@ -5,6 +5,9 @@ import { EntityIndex } from 'kyr-lang';
 import { Itineraries } from '../presentation/itinerary';
 import { Leaving } from '../presentation/leaving';
 import type { Offered } from './runner';
+import type { Glance } from '../presentation/glance-types';
+import type { Continuance } from '../presentation/aim-continuity';
+import { Promotion } from '../presentation/promotion';
 
 // Which of the four act on the aim followed's next step (US-07's AimLead): done to or with what the step names, or
 // going where it is. A turn that leads with one is led, gold or not: the speaking door's words are a1's step at
@@ -17,9 +20,26 @@ export class RunnerLed {
   // rest: the offer's rest, whose ways out are the four's that leave, put last (OR-800, Leaving): a way out toward the
   // aim is led there as it was among the four (OR-930: the way out of the Wardens' gatehouse, gold on the page, had
   // been led nowhere once it stood last).
-  static of(frame: PlayerFrame, screen: Screen, four: Offered[],
-    { lead, gilt = [], rest = [] }: { lead: AimLead | undefined; gilt?: readonly string[]; rest?: Offered[] })
-    : string[] {
+  // going: the glance's continuance, the aim's way on, whose witness (a step, a gilded act, a grave act) is led
+  // where the page leads it; the oubliette's were gold or led on the page and led nowhere here,
+  // and a gold-follower had pressed the first row (OR-8401).
+  static of(frame: PlayerFrame, screen: Screen, four: Offered[], { lead, gilt = [], rest = [], going }:
+    { lead: AimLead | undefined; gilt?: readonly string[]; rest?: Offered[]; going?: Continuance }): string[] {
+    // Among the four (and the ways out put last) alone: a witness left in the rest is no lead of the page's, and at
+    // the speaking door the way in, gone through, had been pressed again for fifty turns (the repetition census).
+    const ways = rest.filter(o => Leaving.is(o, Leaving.ways(screen)));
+    const witness = going && 'witness' in going ? [...four, ...ways].find(o => o.id === going.witness) : undefined;
+    const led = this.stepped(frame, screen, four, { lead, gilt, rest });
+    const first = witness ? witness.does ?? witness.id : undefined;
+    return first ? [first, ...led.filter(id => id !== first)] : led;
+  }
+  // What the glance says of the aim: its lead, its acts drawn toward the aim (gilt) and its way on.
+  static glanced(g: Glance | undefined): { lead: AimLead | undefined; gilt: string[]; going?: Continuance } {
+    return { lead: g?.lead, going: g?.continuance, gilt: (g?.acts ?? [])
+      .filter(a => a.facets?.includes('aimed') && Promotion.continuing.includes(a.why)).map(a => a.choice) };
+  }
+  private static stepped(frame: PlayerFrame, screen: Screen, four: Offered[],
+    { lead, gilt, rest }: { lead: AimLead | undefined; gilt: readonly string[]; rest: Offered[] }): string[] {
     if (!lead?.next.length) { return []; }
     const ways0 = Leaving.ways(screen), primary = [...four, ...rest.filter(o => Leaving.is(o, ways0))];
     const campaign = frame.campaign, w = campaign.world, byId = EntityIndex.of(campaign.module.entities).byId;
