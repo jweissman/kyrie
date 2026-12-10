@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneNames, SymbolTable, VocabularyContext,
-  type Vocabulary } from 'kyr-lang';
+import { DeclaredLines, MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneNames, SymbolTable,
+  VocabularyContext, type Vocabulary } from 'kyr-lang';
 import { KyrDeclarations as K } from '../../scripts/scene-raise/kyr-declarations';
 import { RaisedPages } from '../../scripts/scene-raise/raised-pages';
 import { SceneRaise } from '../../scripts/scene-raise';
@@ -24,7 +24,8 @@ function raised(kyr: string): string {
   return [page.header, ...page.lines].join('\n');
 }
 function lowered(scene: string): string {
-  return SceneLowering.texts([{ file: 'm.scene', text: `---\nid: m\ntitle: M\ncast: aubrey\n---\n${scene}\n` }], phrases)[0]!.kyr;
+  return DeclaredLines.text(SceneLowering.texts([{ file: 'm.scene',
+    text: `---\nid: m\ntitle: M\ncast: aubrey\n---\n${scene}\n` }], phrases)[0]!.kyr);
 }
 describe('the raise writes what its lowering reads', () => {
   it('a thing or a person whose name holds a comma, quoted (OR-7827, OR-7833)', () => {
@@ -118,7 +119,7 @@ describe('a script names the member a person of its module makes', () => {
       + '  Relation greeting(group, entity). Relation regreeting(group, entity).\n}');
     const table = SymbolTable.of(ctx, { shared: [{ file: 'rules.kyr', module: shared }], modules: [{ id: 'm', files: [
       { file: 'site.kyr', module: parse('Module m "M" {\n  Entity quay: place "the quay".\n}') },
-      { file: low.file, module: parse(low.kyr), lowered: low.map }] }] });
+      { file: low.file, module: parse(DeclaredLines.text(low.kyr)), lowered: low.map }] }] });
     return PersonaBinding.unbound({ table, unit: 'm', lowered: low, text, written: [] }).map(u => u.name);
   }
   it('as member_<id>_person, where the module declares that person', () => {
@@ -153,8 +154,9 @@ describe('a raise keeps each kind in the order it was written (OR-8052)', () => 
 });
 describe('a script\'s cast', () => {
   it('finds one named in it by a part of their name, as their own page does (cast: assessor (Hanne Orrow))', () => {
-    const kyr = SceneLowering.texts([{ file: 'h.scene', text: '---\nid: h\ntitle: H\ncast: assessor (Hanne Orrow)\n---\n'
-      + 'SCENE weigh with assessor\n> Ask Hanne what the weights say\nHANNE. Nothing yet.\n' }], phrases)[0]!.kyr;
+    const kyr = DeclaredLines.text(SceneLowering.texts([{ file: 'h.scene',
+      text: '---\nid: h\ntitle: H\ncast: assessor (Hanne Orrow)\n---\n'
+        + 'SCENE weigh with assessor\n> Ask Hanne what the weights say\nHANNE. Nothing yet.\n' }], phrases)[0]!.kyr);
     expect(kyr).toContain('Topic weigh_1 with assessor "Ask Hanne what the weights say"');
   });
 });

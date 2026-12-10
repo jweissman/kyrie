@@ -5,6 +5,7 @@ import { SceneTold } from './scene-told';
 import type { Beat, ScenePage } from './scene-types';
 import { SceneValues } from './scene-values';
 import { DeclaredLines } from './declared-lines';
+import type { Change } from './module';
 
 // Each kind of page lowered to World Kyr (SceneLowering):
 //   SITUATION  a predicament (its prose an Observe where it holds) and its choices, each an Action whose words are
@@ -97,12 +98,22 @@ export class ScenePages {
     const won = cut < 0 ? beats : beats.slice(0, cut), lost = cut < 0 ? [] : beats.slice(cut + 1);
     const told = SceneTold.told(won, at), failed = SceneTold.told(lost, at);
     const acts = SceneActs.lower(told.acts, at, told.text), worse = SceneActs.lower(failed.acts, at, failed.text);
+    const lowered = acts.statements.length;
     this.transitions(won, at, acts.statements, acts.parts);
     const opens = [...link ? [`Assert ${this.flag(link, at.front)}_open(${at.who}).`] : [],
       ...at.done.has(at.page) ? [`Assert ${at.page}_done(${at.who}).`] : []];
     at.counts.inline += acts.kyr + worse.kyr;
-    return { told, failed, acts, worse, success: [...told.moves, ...acts.statements, ...opens],
-      failure: [...failed.moves, ...worse.statements] };
+    const success = [...told.moves, ...acts.statements, ...opens];
+    return { told, failed, acts, worse, success, failure: [...failed.moves, ...worse.statements],
+      changes: ScenePages.changed(told.moves, acts.statements.length === lowered ? acts.changes : undefined, opens) };
+  }
+  // What a choice does as the parser's own changes (OR-8393): its moves and its pages opened, facts, and its acts'
+  // changes; none where any of it is not (an author's Kyr in place, a cut to a place).
+  private static changed(moves: readonly string[], acts: Change[] | undefined, opens: readonly string[])
+    : Change[] | undefined {
+    const before = moves.map(l => SceneValues.fact(l)), after = opens.map(l => SceneValues.fact(l));
+    return acts && before.every(Boolean) && after.every(Boolean) ? [...before, ...acts, ...after] as Change[]
+      : undefined;
   }
   // LATER. and CUT TO: in a choice are time and a move; a camera, a montage or a cut elsewhere is a seam.
   private static transitions(beats: readonly Beat[], at: PageWhere, statements: string[], parts: string[]): void {
@@ -181,10 +192,11 @@ export class ScenePages {
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
-      this.emit(at, choice.line, [`Topic ${id} with ${withWho} ${this.quoted(choice.label)} when ${when.join(' and ') || 'true'}`
-        + `${h.once ? ' once' : ''}${h.only ? ' only' : ''} {`, ...resolve.map(r => `  ${r}`), `  Says ${this.quoted(o.told.text || choice.label)}.`,
-        ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [],
-        ...o.success.length ? [`  On discuss { ${o.success.join(' ')} }`] : [], '}'].join('\n'));
+      // As values, where all it does is (OR-8393); a check it puts (Resolve) is the dialect's part, still its Kyr.
+      this.emit(at, choice.line, SceneValues.topic({ id, with: withWho, label: choice.label,
+        when: when.join(' and ') || 'true', says: o.told.text || choice.label, discuss: o.success, resolve,
+        ...o.changes ? { success: o.changes } : {}, ...h.once ? { once: true } : {}, ...h.only ? { only: true } : {},
+        ...o.failed.text ? { otherwise: o.failed.text } : {} }));
     }
   }
   private static firstSpeaker(beats: readonly Beat[], at: PageWhere): string | undefined {
@@ -217,11 +229,15 @@ export class ScenePages {
       last = withWho;
       at.origins[`${at.page}_${i + 1}`] = { file: at.file, line: line.line };
       const o = this.outcome(answer, { ...at, who: 'actor' }), silent = line.words === '...' || line.words === '…';
-      this.emit(at, line.line, [`Topic ${at.page}_${i + 1} with ${withWho} ${this.quoted(silent ? 'Wait' : line.words)} when `
-        + `${[...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == ${base + i}`].join(' and ')} {`,
-        `  Says ${this.quoted(o.told.text || `'${line.words}'`)}.`,
-        `  On discuss { Set ${beat} to ${base + i + 1}. ${[...o.success, ...line.acts.length ? SceneActs.lower(line.acts,
-          { ...at, who: 'actor' }, '').statements : []].join(' ')} }`, '}'].join('\n'));
+      const own = line.acts.length ? SceneActs.lower(line.acts, { ...at, who: 'actor' }, '') : undefined;
+      const when = [...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == ${base + i}`].join(' and ');
+      // As values, where all it does is (OR-8393): the turn's beat set on, its answer's changes, the player's own acts.
+      const next = SceneValues.set(`${at.page}_beat`, [], base + i + 1);
+      const success = o.changes && (!own || own.changes) ? [next, ...o.changes, ...own?.changes ?? []] : undefined;
+      this.emit(at, line.line, SceneValues.topic({ id: `${at.page}_${i + 1}`, with: withWho,
+        label: silent ? 'Wait' : line.words, when, says: o.told.text || `'${line.words}'`,
+        discuss: [SceneValues.said(next), ...o.success, ...own ? own.statements : []],
+        ...success ? { success } : {} }));
     }
   }
   private static event(page: ScenePage, head: Head, at: PageWhere): void {

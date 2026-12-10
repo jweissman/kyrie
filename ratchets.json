@@ -124,7 +124,7 @@
   "empty-words.stock": {"direction":"min","value":9},
   "frame-census": {"direction":"min","value":13},
   "generated-kyr.campaign": {"direction":"min","value":1},
-  "generated-kyr.kyr-lang": {"direction":"min","value":70},
+  "generated-kyr.kyr-lang": {"direction":"min","value":63},
   "generated-kyr.session": {"direction":"min","value":0},
   "generated-kyr.world": {"direction":"min","value":76},
   "geometry.1280x800,390x844": {"direction":"min","value":1},

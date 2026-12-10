@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneScript, SymbolTable, VocabularyContext,
-  type LoweredScene } from 'kyr-lang';
+import { DeclaredLines, MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneScript, SymbolTable,
+  VocabularyContext, type LoweredScene } from 'kyr-lang';
 
 // A person's own file (.persona, OR-7445; doc/design/persona-form.md): read as the scene script it is, lowered to the
 // Person, Topics and Actions a script beside it would have written, and every name it writes bound to one identity or
@@ -54,7 +54,7 @@ YSMAY. There's a hammock under the boom.
     const parse = ModuleParser.parseWithin.bind(ModuleParser, ctx);
     const table = SymbolTable.of(ctx, { shared: [{ file: 'rules.kyr', module: parse(this.shared) }], modules: [{
       id: 'leaven', files: [{ file: 'site.kyr', module: parse(this.companion) },
-        ...lowered.map(m => ({ file: m.file, module: parse(m.kyr), lowered: m.map }))] }] });
+        ...lowered.map(m => ({ file: m.file, module: parse(DeclaredLines.text(m.kyr)), lowered: m.map }))] }] });
     return PersonaBinding.unbound({ table, unit: 'leaven', lowered: mine, text,
       written: SceneScript.read(text, 'ysmay.persona').persona!.written })
       .map(u => `${u.line}:${u.column} ${u.message}`);
@@ -74,7 +74,7 @@ describe('a person\'s own file', () => {
       .toEqual(['deck@5:5', 'human@7:9', 'persona_wit@10:10', 'persona_demeanor@10:17']);
   });
   it('lowers to the forms it stands for, in the module its scripts are', () => {
-    const kyr = Ysmay.lower(Ysmay.persona(front))[1]!.kyr;
+    const kyr = DeclaredLines.text(Ysmay.lower(Ysmay.persona(front))[1]!.kyr);
     expect(kyr).toStartWith('Module leaven "The Mild Intention" {\n  Person ysmay "Ysmay Dreel" at deck {');
     expect(kyr).toContain('    Persona wit 6, demeanor 2.\n');
     expect(kyr).toContain('Greets again "\'Well?\' says Ysmay.".');

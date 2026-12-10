@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Countries } from '../../src/world/countries';
-import { MercyPhrases, ModuleParser, SceneLowering, SceneModules, VocabularyContext } from 'kyr-lang';
+import { DeclaredLines, MercyPhrases, ModuleParser, SceneLowering, SceneModules, VocabularyContext } from 'kyr-lang';
 import { Knowing } from '../../src/presentation/knowing';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Tiny } from '../support/tiny';
@@ -16,7 +16,7 @@ const witnesses = Countries.provinces.map(country => {
   const files = (typeof bundle.source === 'string' ? [bundle.source] : bundle.source).map(f => join(dirname(manifest), f));
   const scenes = files.filter(f => SceneModules.is(f)).map(file => ({ file, text: readFileSync(file, 'utf8') }));
   const sources = [...files.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
-    ...scenes.length ? SceneLowering.texts(scenes, phrases).map(m => m.kyr) : []];
+    ...scenes.length ? SceneLowering.texts(scenes, phrases).map(m => DeclaredLines.text(m.kyr)) : []];
   // The witness's fact and its topic, read wherever the province keeps them: in one Kyr file, or the fact in a script's
   // companion Kyr and the topic in the script (2 Dec: no fences in a script).
   const source = sources.join('\n');
