@@ -145,12 +145,14 @@ describe('the scene lowering\'s head, as values', () => {
   });
   // The cast's Persons, a PERSON page's and a persona's (OR-8413): the parser's own Person, made of its parts as the
   // parser makes them (PersonFields), an author's lines read where they stand, several to a line; the module fact for
-  // fact as its Kyr's, what the vocabulary holds of them (pronouns, manners) read where each is declared.
+  // fact as its Kyr's, what the vocabulary holds of them (pronouns, manners) read where each is declared; and what is
+  // so of them from the start in words (OR-8433: `holds the yard`, `has spoken to you`).
   it('hands the cast, a PERSON page and a persona over as the parser\'s own Persons', () => {
     const script = ['---', 'id: yard', 'cast: rats (the rats), hob (Hob)', '---', 'SCENE yard at yard', '```kyr',
       'Place yard "the yard" is room at 0, 0 indoors. Company party "You" of 1 at yard. Relation lit(place).', '```',
       '*A yard.*', '---', '## Cast', 'RATS: the rats, a mischief (in the yard)', '    two midden rats of the second level',
-      '    they; territorial, grim; keeps the yard; yields; worth 20 experience', '    warns: They squeal.',
+      '    they; territorial, grim; keeps the yard; yields; worth 20 experience', '    holds the yard; has spoken to you',
+      '    warns: They squeal.',
       '    arrives in the yard when lit(yard)', 'HOB: Hob, a hob (nowhere)', '    a hob mage; he; peaceable; beside rats',
       '---', 'PERSON wenna: Wenna Pellow, at yard', 'Pronouns she. Manner proud. Peaceable.',
       'Role "the miller" when lit(yard). Level 2.', 'WENNA. Well met.', 'AGAIN:', 'WENNA. You again.', 'FAREWELL:',

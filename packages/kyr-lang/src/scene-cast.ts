@@ -98,7 +98,7 @@ export class SceneCast {
       if (level > 0) { SceneCast.add(parts, `Level ${level}.`, PersonFields.level(level)); }
       return;
     }
-    const m = /^(in)\s+(\w+)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|^beside\s+(.+)$/.exec(part);
+    const m = /^(in)\s+(\w+)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|^beside\s+(.+)$|^holds\s+(.+)$/.exec(part);
     if (/^(he|she|they|it)$/.test(part)) { SceneCast.add(parts, `Pronouns ${part}.`, PersonFields.pronouns(part)); }
     else if (part === 'peaceable') { SceneCast.add(parts, 'Peaceable.', PersonFields.peaceable()); }
     else if (this.tempers.has(part)) { SceneCast.add(parts, `Temperament ${part}.`, PersonFields.temperament(part)); }
@@ -107,6 +107,14 @@ export class SceneCast {
         + `the rules' own: ${[...this.tempers].join(', ')})`);
     }
     else if (part === 'yields') { initially.push(SceneValues.initially(SceneValues.assert('yields', e.id))); }
+    // What is so of them from the start, said in words (OR-8433): a place theirs (`holds the yard`), and their piece
+    // said already, so that they are not met as strangers (`has spoken to you`).
+    else if (part === 'has spoken to you') {
+      initially.push(SceneValues.initially(SceneValues.assert('spokenTo', e.id, 'party')));
+    }
+    else if (m?.[6]) {
+      initially.push(SceneValues.initially(SceneValues.assert('holds', e.id, this.placed(m[6], e, by))));
+    }
     else if (m?.[1]) { SceneCast.add(parts, `Carries ${m[2]}.`, PersonFields.carries(m[2]!)); }
     else if (m?.[3]) { SceneCast.add(parts, `Lair ${SceneNames.ident(m[3])}.`, PersonFields.haunt('Lair', SceneNames.ident(m[3]))); }
     else if (m?.[4]) { initially.push(SceneValues.initially(SceneValues.set('encounterXp', [e.id], Number(m[4])))); }

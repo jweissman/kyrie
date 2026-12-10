@@ -237,11 +237,13 @@ THE ALARM-BELL ROPE: the alarm-bell rope (in the cellar)
 // (OR-8097); a calling of their own (a commoner's) wants the fights at the mill weighed again.
 CAPTAIN MORROW: Captain Morrow, a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt (in the yard)
     a human warrior of the second level, in leather; he; territorial, keeps the yard; yields; worth 60 experience
+    holds the yard; has spoken to you
     warns: Captain Morrow turns from the wheel, his axe already out.
     comes: Morrow comes at you across the cobbles.
     pleads: Morrow throws down his axe. 'Enough! Enough. Take your mill.'
 MORROW'S RIDERS: Morrow's riders, Morrow's band of sell-swords, half-dressed, woken by the bell (nowhere)
     six human warriors of the first level; they; territorial, keeps the yard; yields; worth 30 experience; beside Morrow
+    has spoken to you
     arrives in the yard when you are in the yard and the bell can ring and Morrow is unbeaten
     arrives: The bell over the gate clangs.
     warns: Six riders stand at the captain's back, blades out.
