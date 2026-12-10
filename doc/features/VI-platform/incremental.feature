@@ -530,4 +530,12 @@ Feature: Incremental computation
       way taken; the 28 ms its receipts call the frame told are spent after the step, outside the measure. The page's
       parts are kept already while nothing they read is written (KeptParts, the screen's oracle). The leg's next cut is
       its watches' rule pass (CampaignTick.rules, a fifth of it) and ArrivalAttention (8%)
+    Note: the watches' rule pass already asks only the rules woken (10 Dec, rulepass-1210; the golden walk's 23 legs,
+      instrumented within Travel.step): 780 passes passed over 217,412 rules asleep unasked (RuleWakes, OR-4881) and
+      fired 5,812 woken; of the 8,491 asks of a rule's instances among them, 359 found any, 3,774 were held still (the
+      part a rule is held on failing yet: RuleHolds) and 3,206 found nothing it is held on written. The pass took
+      202-218 ms of the legs, about 9 ms a leg (fired 141-144, their instances 119-121). So no woken-only pass is to
+      be had: the rest of its cost is the woken rules themselves, four in five of whose asks come to nothing, each
+      some 14 microseconds. The next lever is the wakes' own precision (a rule woken only by a write to what its
+      held part reads), or the leg's other parts (ArrivalAttention, WorldReads)
     When: M22-beta, Instruments
