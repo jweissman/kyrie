@@ -35,7 +35,7 @@ describe('Interface › Type and affordance on the paper', () => {
     expect(rules.some(r => r.selector.includes('.note-facts p') && /max-width: 66ch/.test(r.body))).toBe(true);
     expect(readFileSync('src/handbook/encyclopedia-html.ts', 'utf8')).toMatch(/\.entry :is\(\.text[^{]*\{ max-width: 66ch/);
   });
-  // The glass since OR-8148: a faint light from above, as the library's (EncyclopediaHtml.glass), never a glow.
+  // The glass since OR-8148: a faint light from above, as the library's had been, never a glow.
   it('lays a faint light from above on the table, never a glow', () => {
     const ground = rules.filter(r => /data-theme="folio"/.test(r.selector) && /background:/.test(r.body));
     expect(ground.filter(r => /radial-gradient|box-shadow: 0 0 \d+px/.test(r.body)).map(r => r.selector)).toEqual([]);

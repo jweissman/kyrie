@@ -1,3 +1,4 @@
+import { BooksSeasoned } from '../books-seasoned';
 import type { ChangeEvent } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages, type PageRow } from '../../../src/creation/opening-pages';
@@ -39,10 +40,12 @@ export class ZxPages {
     return { id: row.id, label: row.label, ...row.said ? { said: row.said } : {}, ...row.glyph ? { glyph: row.glyph } : {},
       go: PageActs.take(app, row) };
   }
-  // A page of the encyclopedia (BookPages, OR-2514): the four as rows, each what it is for when lit; the callings;
+  // A page of the encyclopedia (BookPages, OR-2514, OR-8503): the books, then a book's subjects, as rows, each what it
+  // is for when lit; the callings;
   // a calling's page a page deep as lines (its line in play, its six, its statbox, its levels, its account, its ways).
   static book(app: ReaderApp): ZxParts {
-    const at = app.state.book ?? BookPages.four, page = BookPages.page(at, app.state.catalog, app.state.options);
+    const at = app.state.book ?? BookPages.shelf;
+    const page = BookPages.page(at, app.state.catalog, app.state.options, BooksSeasoned.read());
     const rows: ZxRow[] = page.rows.map(row => ({ id: row.id, label: ZxPages.plain(row.label),
       ...row.aside ? { aside: ZxPages.plain(row.aside) } : {}, ...row.say ? { say: ZxPages.plain(row.say) } : {},
       ...row.act.kind === 'read' ? { href: row.act.href } : {}, go: PageActs.take(app, row) }));

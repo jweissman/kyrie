@@ -6,6 +6,7 @@ import type { Book, Entry, Section, Status } from './model';
 import { EncyclopediaLore } from './encyclopedia-lore';
 import { EncyclopediaParts } from './encyclopedia-parts';
 import { EncyclopediaKinds } from './encyclopedia-kinds';
+import { EncyclopediaBooks } from './encyclopedia-books';
 import { Canon } from '../canon/canon';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
@@ -37,48 +38,48 @@ export class Encyclopedia {
       // The four the encyclopedia opens on (the owner, 29 November: "Four big cards: wonders, ancestries, classes,
       // perks"; OR-2514), then the rest.
       // Wonders by kind, never by worth (the owner, 5 December; OR-7782): singular things pointing past the story.
-      { id: 'wonders', title: 'Wonders', sections: EncyclopediaKinds.wonders(handbooks.items), lede: [
+      { id: 'wonders', title: EncyclopediaBooks.title('wonders'), sections: EncyclopediaKinds.wonders(handbooks.items), lede: [
         'The singular things of Imbar, met once and never forgotten: instruments and engines the old makers left, '
         + 'lights and weathers that keep to one place, and the few relics told of by name. What each looks like, and '
         + 'what befalls whoever meets it.'] },
-      { id: 'peoples', title: 'Ancestries', sections: Encyclopedia.take(phb, ['ancestries']), lede: [
+      { id: 'peoples', title: EncyclopediaBooks.title('peoples'), sections: Encyclopedia.take(phb, ['ancestries']), lede: [
         'Who lives in Imbar, and what each people is like to be born among: what they are good at, what they are slow '
         + 'to, and which lives they most often take up.'] },
-      { id: 'callings', title: 'Callings', sections: Encyclopedia.take(phb, ['callings']), lede: [
+      { id: 'callings', title: EncyclopediaBooks.title('callings'), sections: Encyclopedia.take(phb, ['callings']), lede: [
         'What a person is trained to: the calling they fight and travel by. Each is set out as the reference sets it, its '
         + 'statbox and its levels, and then as Imbar knows it, who takes it up and what folk make of them.'] },
-      { id: 'perks', title: 'Perks', sections: Encyclopedia.take(phb, ['traits-perk', 'feats']), lede: [
+      { id: 'perks', title: EncyclopediaBooks.title('perks'), sections: Encyclopedia.take(phb, ['traits-perk', 'feats']), lede: [
         'What sets a person apart: the gift a life begins with, and the feats a calling offers as it goes on. Each says '
         + 'what it does in play.'] },
-      { id: 'lives', title: 'Lives and skills', sections: Encyclopedia.take(phb, ['backgrounds', 'skills', 'traits-lineage',
+      { id: 'lives', title: EncyclopediaBooks.title('lives'), sections: Encyclopedia.take(phb, ['backgrounds', 'skills', 'traits-lineage',
         'traits-character', 'traits-sign', 'traits-calling', 'advancement']), lede: ['What a person did before they set '
           + 'out, what they know how to do, what they are born with, and what comes to them as they go on.'] },
-      { id: 'magic', title: 'Magic and prayer', sections: Encyclopedia.take(phb, ['magic', 'techniques']), lede: [
+      { id: 'magic', title: EncyclopediaBooks.title('magic'), sections: Encyclopedia.take(phb, ['magic', 'techniques']), lede: [
         'The spells learnt by study and the prayers granted by the gods, level by level, and the techniques of those '
         + 'who fight without them. Each says what it does when it is used.'] },
-      { id: 'arms', title: 'Arms, gear and treasure', sections: [...Encyclopedia.take(phb, ['equipment']),
+      { id: 'arms', title: EncyclopediaBooks.title('arms'), sections: [...Encyclopedia.take(phb, ['equipment']),
         ...EncyclopediaKinds.treasure(handbooks.items),
         ...EncyclopediaLore.making(handbooks.vocabulary.fork(), handbooks.items)], lede: [
         'What can be carried, bought and sold: weapons and armour, the gear an expedition lives by, and the things '
         + 'of power worth bringing back.'] },
-      { id: 'creatures', title: 'Creatures', sections: mm.sections.filter(x => x.id !== 'plants'), lede: [
+      { id: 'creatures', title: EncyclopediaBooks.title('creatures'), sections: mm.sections.filter(x => x.id !== 'plants'), lede: [
         'The beasts, monsters and strange folk of Imbar: what each is, how it fights, and what it is born with.'] },
-      { id: 'plants', title: 'Plants', sections: mm.sections.filter(x => x.id === 'plants'), lede: [
+      { id: 'plants', title: EncyclopediaBooks.title('plants'), sections: mm.sections.filter(x => x.id === 'plants'), lede: [
         'What grows wild in Imbar, and where to look for it: by the water, on the heath, in the woods and the gardens.'] },
-      { id: 'conditions', title: 'Conditions', sections: Encyclopedia.take(phb, ['conditions']), lede: [
+      { id: 'conditions', title: EncyclopediaBooks.title('conditions'), sections: Encyclopedia.take(phb, ['conditions']), lede: [
         'What can come over a body in a fight or after it: wounds, poisons, curses, blessings, and how long each lasts.'] },
-      { id: 'history', title: 'The old makers, and after', sections: EncyclopediaLore.history(), lede: [
+      { id: 'history', title: EncyclopediaBooks.title('history'), sections: EncyclopediaLore.history(), lede: [
         'Before the folk who live in Imbar now, other peoples made things in its land, each by its own art, and were '
         + 'gone; kingdoms came after them and used what they left. Their works are still there to be found.'] },
-      { id: 'gods', title: 'The gods', sections: EncyclopediaLore.gods(), lede: [
+      { id: 'gods', title: EncyclopediaBooks.title('gods'), sections: EncyclopediaLore.gods(), lede: [
         'The gods of Imbar, each by the domains it answers in: what a priest prays to, and what a shrine is kept for.'] },
-      { id: 'tongues', title: 'Tongues', sections: [Encyclopedia.tongues(tongues)], lede: [
+      { id: 'tongues', title: EncyclopediaBooks.title('tongues'), sections: [Encyclopedia.tongues(tongues)], lede: [
         'The languages of Imbar, who speaks each, and a few of their words: the names of its towns and hills are in '
         + 'them, worn down by the folk who live there.'] },
-      { id: 'planes', title: 'Imbar and the planes', sections: [Encyclopedia.planes(planes)], lede: [
+      { id: 'planes', title: EncyclopediaBooks.title('planes'), sections: [Encyclopedia.planes(planes)], lede: [
         'Imbar is the world under the sky; beyond it lie the planes, inner and outer, each with a threshold where doors '
         + 'from elsewhere open. What is seen there is all that most travellers ever tell of them.'] },
-      { id: 'lands', title: 'Lands of rumour', sections: [Encyclopedia.lands(lands)], lede: [
+      { id: 'lands', title: EncyclopediaBooks.title('lands'), sections: [Encyclopedia.lands(lands)], lede: [
         'Countries spoken of in the inns of Imbar, as the people who live near them tell it. What is true of them is '
         + 'for whoever goes.'] },
     ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? []).map(s => Encyclopedia.filed(s))

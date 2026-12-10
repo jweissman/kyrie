@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { OpeningPages } from '../../../src/creation/opening-pages';
 import { BookPages } from '../../../src/creation/book-pages';
+import { Books } from '../../../src/presentation/books';
 import { TitlePage } from '../../../web/reader/title-page';
 import { BookPage } from '../../../web/reader/book-page';
 import { PageActs } from '../../../web/reader/page-acts';
@@ -20,8 +21,9 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 // page and nice entrypoint into it which gives you clear entrypoints. Four big cards: wonders, ancestries, classes,
 // perks"; OR-2514). The title's book is a row of the engine's with its own act (OpeningPages.book), a mark on its rail
 // (the owner, 30 November, night, OR-4850), never one of its rows; what it opens is the engine's pages (BookPages),
-// drawn by both of the page's clients: the four
-// cards, the callings, and each calling's page a page deep. In play nothing changes: it is unearned until a library.
+// drawn by both of the page's clients: since the owner's ask of 13 December (OR-8503), the question which book, a
+// book's subjects as cards, the callings, and each calling's page a page deep. In play nothing changes: it is
+// unearned until a library.
 const catalog = Creation.catalog();
 const settings = (render: 'painted' | 'spectrum') => ({ size: 'usual', rolls: 'shown', render }) as const;
 const app = (book: string, render: 'painted' | 'spectrum' = 'painted') => {
@@ -36,47 +38,62 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
   it('is a book on the title\'s rail, the engine\'s row with its own act, beside Options and never one of the rows', () => {
     const page = OpeningPages.title();
     expect(page.rail).toContainEqual({ id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
-      said: 'The encyclopedia: where to begin', act: { kind: 'book', at: 'four' } });
+      said: 'The encyclopedia: which book', act: { kind: 'book', at: 'books' } });
     expect(page.rows.map(r => r.id)).not.toContain('encyclopedia');
-    const html = renderToStaticMarkup(createElement(TitlePage.View, { app: app('four') }));
+    const html = renderToStaticMarkup(createElement(TitlePage.View, { app: app('books') }));
     // A mark at the corner (OR-4850: "just a book icon by itself, down near the Rail"): its emblem, its words said.
     expect(html).toMatch(new RegExp('<button type="button" class="rail-mark title-mark" data-control="title-mark" '
-      + 'data-action="encyclopedia"[^>]*aria-label="The encyclopedia: where to begin"[^>]*><svg class="rail-glyph"'));
+      + 'data-action="encyclopedia"[^>]*aria-label="The encyclopedia: which book"[^>]*><svg class="rail-glyph"'));
     // The Spectrum draws the same row in its console line, by its emblem, and both send its act.
-    const painted = app('four'), zx = app('four', 'spectrum'), book = page.rail!.find(r => r.id === 'encyclopedia')!;
+    const painted = app('books'), zx = app('books', 'spectrum'), book = page.rail!.find(r => r.id === 'encyclopedia')!;
     PageActs.take(painted, book)();
     expect(ZxPages.title(zx).rail!.map(m => m.id)).toContain('encyclopedia');
-    expect(painted.did).toEqual(['book four']);
+    expect(painted.did).toEqual(['book books']);
     // Not on how a new game begins, nor on Quit's page.
     expect(OpeningPages.begin().rail).toBeUndefined();
     expect(OpeningPages.closed(false).rail).toBeUndefined();
   });
-  it('opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine\'s page in both clients', () => {
-    const page = BookPages.page('four', catalog, settings('painted'));
-    const four = page.rows.filter(r => r.group);
-    expect(page.hints.present).toBe('cards');
-    expect(four.map(r => [r.id, r.label])).toEqual([['wonders', 'Wonders'], ['peoples', 'Ancestries'],
-      ['callings', 'Callings'], ['perks', 'Perks']]);
-    // The callings', the ancestries' and the perks' open their chapters here (OR-2901), the callings each by its
-    // figure; the wonders, which a life's making does not hold, open the encyclopedia apart.
-    expect(four.map(r => r.act)).toEqual([{ kind: 'read', href: 'encyclopedia/wonders.html' },
-      { kind: 'book', at: 'peoples' }, { kind: 'book', at: 'callings' }, { kind: 'book', at: 'perks' }]);
-    expect(four[2]!.figures!.length).toBe(catalog.callings.filter(c => c.figure).length);
-    const html = renderToStaticMarkup(createElement(BookPage.View, { app: app('four') }));
-    const cards = [...html.matchAll(/class="book-card"[^>]*data-action="(\w+)"/g)].map(m => m[1]);
-    expect(cards).toEqual(['wonders', 'peoples', 'callings', 'perks']);
-    // Each by its part's drawn emblem (the owner, 2 December: "only one of which has an image"; OR-7171).
+  // OR-8503 (the owner, 13 December: "when you enter, we ask which book are you after (maybe we gate the dmg
+  // _slightly_ …) then bring you in, where you can navigate the various subjects as card selection").
+  it('asks which book first, the referee\'s guide once a life has gone past its first few scenes, in both clients', () => {
+    const fresh = BookPages.page('books', catalog, settings('painted'));
+    expect(fresh.ask).toBe('Which book are you after?');
+    expect(fresh.hints.present).toBe('cards');
+    expect(fresh.rows.filter(r => r.group).map(r => [r.id, r.label])).toEqual([['players', 'The Player’s Handbook'],
+      ['bestiary', 'The Bestiary']]);
+    expect(fresh.line).toBe('The Referee’s Guide opens once a life has gone past its first few scenes.');
+    expect(BookPages.page('book:referee', catalog, settings('painted')).ask).toBe('Which book are you after?');
+    const seasoned = BookPages.page('books', catalog, settings('painted'), true);
+    expect(seasoned.rows.filter(r => r.group).map(r => r.act)).toEqual(['players', 'bestiary', 'referee']
+      .map(id => ({ kind: 'book', at: `book:${id}` })));
+    expect(Books.past(Books.scenes - 1)).toBe(false);
+    expect(Books.past(Books.scenes)).toBe(true);
+    const html = renderToStaticMarkup(createElement(BookPage.View, { app: app('books') }));
+    expect([...html.matchAll(/class="book-card"[^>]*data-action="(\w+)"/g)].map(m => m[1])).toEqual(['players',
+      'bestiary']);
     expect([...html.matchAll(/<img class="book-card-emblem" src="paintings\/emblems\/ontology\/(\w+)\.webp"/g)]
-      .map(m => m[1])).toEqual(['wonder', 'life', 'calling', 'perk']);
-    expect(html).toContain('data-theme="folio"');
-    const zx = ZxPages.book(app('four', 'spectrum'));
-    expect(zx.rows.map(r => r.id)).toEqual(page.rows.map(r => r.id));
-    // Each card's chapter is in the encyclopedia, and its own landing opens on the same four.
+      .map(m => m[1])).toEqual(['calling', 'animal']);
+    expect(html).toContain('data-theme="folio" data-books=""');
+    const zx = ZxPages.book(app('books', 'spectrum'));
+    expect(zx.rows.map(r => r.id)).toEqual(fresh.rows.map(r => r.id));
+  });
+  it('sets out a book\'s subjects as cards, most urgent first, opened here or apart, and back to the books', () => {
+    const page = BookPages.page('book:players', catalog, settings('painted'));
+    const cards = page.rows.filter(r => r.group);
+    expect(cards.map(r => r.id)).toEqual(Books.byId('players')!.chapters);
+    expect(cards.find(r => r.id === 'callings')!.act).toEqual({ kind: 'book', at: 'callings' });
+    expect(cards.find(r => r.id === 'conditions')!.act).toEqual({ kind: 'read', href: 'encyclopedia/conditions.html' });
+    expect(cards.find(r => r.id === 'callings')!.figures!.length).toBe(catalog.callings.filter(c => c.figure).length);
+    expect(page.rows.find(r => r.id === page.back)!.act).toEqual({ kind: 'book', at: 'books' });
+    expect(BookPages.page('peoples', catalog, settings('painted')).rows.at(-1)!.act)
+      .toEqual({ kind: 'book', at: 'book:players' });
+    // The book apart opens the same way: the question, then a book's subjects as cards.
     const book = new Encyclopedia(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon), []);
-    const site = new EncyclopediaHtml(book), landing = site.landing();
-    const big = [...(/<nav class="four" aria-label="Where to begin">([^]*?)<\/nav>/.exec(landing)![1]!)
-      .matchAll(/<a class="card big" href="(\w+)\.html"/g)].map(m => m[1]);
-    expect(big).toEqual(['wonders', 'peoples', 'callings', 'perks']);
+    const site = new EncyclopediaHtml(book);
+    expect([...site.landing().matchAll(/<a class="card big" href="(\w+)\.html" data-book/g)].map(m => m[1]))
+      .toEqual(['players', 'bestiary', 'referee']);
+    expect([...site.bookPage(Books.byId('players')!).matchAll(/<a class="card big" href="(\w+)\.html" data-chapter/g)]
+      .map(m => m[1])).toEqual(Books.byId('players')!.chapters);
     expect(site.chapter(book.chapters.find(c => c.id === 'perks')!)).toContain('id="trait-far-seeing"');
     expect(site.chapter(book.chapters.find(c => c.id === 'wonders')!)).toContain('id="wonder-celestial-observatory"');
   });

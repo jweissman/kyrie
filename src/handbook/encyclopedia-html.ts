@@ -8,13 +8,12 @@ import { Emblems } from '../presentation/emblems';
 import { SpellSchools } from '../presentation/spell-schools';
 import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
-import { FigureMark } from '../presentation/figure-mark';
 import { EncyclopediaContents } from './encyclopedia-contents';
-import { EncyclopediaBooks } from './encyclopedia-books';
+import { EncyclopediaBooks, type Book } from './encyclopedia-books';
+import { EncyclopediaShelf } from './encyclopedia-shelf';
+import { EncyclopediaPlates } from './encyclopedia-plates';
 import { EncyclopediaWords } from './encyclopedia-words';
-import { EncyclopediaParts } from './encyclopedia-parts';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
-import animals from '../../data/paintings/animals.json';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
@@ -24,11 +23,10 @@ export class EncyclopediaHtml {
   private readonly contents: EncyclopediaContents;
   constructor(readonly book: Encyclopedia) {
     this.where = book.where(); this.contents = new EncyclopediaContents(book.chapters);
+    this.shelf = new EncyclopediaShelf(book.chapters, ss => EncyclopediaHtml.count(ss));
   }
+  private readonly shelf: EncyclopediaShelf;
   static readonly title = 'The Encyclopedia of Imbar';
-  // The plates laid on a deeper ground by their sheet (data/paintings/animals.json, ground: deep), keyed by it.
-  private static readonly deep = new Set(animals.portraits.filter(p => (p as { ground?: string }).ground === 'deep')
-    .map(p => p.file.replace(/^paintings\//, '').replace(/\.webp$/, '')));
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private link(id: string): string {
     const w = this.where.get(id);
@@ -40,55 +38,38 @@ export class EncyclopediaHtml {
     return `<a class="sheet-key" href="${href}"${open ? ' aria-current="page"' : ''}>${EncyclopediaHtml.esc(said)}</a>`;
   }
   page(title: string, body: string, current?: string): string {
+    // The tabs of the book one is in (a book's page, or a chapter's): the way out to the question, then its subjects.
+    const book = current ? EncyclopediaBooks.byId(current) ?? EncyclopediaBooks.book(current) : undefined;
+    const subjects = book ? book.chapters.flatMap(id => this.book.chapters.filter(c => c.id === id)) : [];
     const nav = [EncyclopediaHtml.tab('index.html', 'The Encyclopedia', !current),
-      ...EncyclopediaBooks.shelved(this.book.chapters).map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title,
-        c.id === current))].join('');
+      ...book ? [EncyclopediaHtml.tab(`${book.id}.html`, book.title, current === book.id)] : [],
+      ...subjects.map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title, c.id === current))].join('');
     // Its head on the table, as the Book's is: the way back to the game, then its pages; opened over the game, the
     // game's head holds the way back (.within).
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
       + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}${Folio.plates}${
-        EncyclopediaHtml.glass}</style>`
+        EncyclopediaShelf.css}</style>`
       + '<script>if (self !== top) { document.documentElement.classList.add(\'within\'); }</script></head><body>' + Folio.keys
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>${Identity.spoken()}</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`
       + `<script>${EncyclopediaHtml.script}</script></body></html>\n`;
   }
-  // The four chapters the book opens on, by their cards (the owner, 29 November: "a nice entrypoint into it which
-  // gives you clear entrypoints. Four big cards: wonders, ancestries, classes, perks"; OR-2514).
-  static readonly four = ['wonders', 'peoples', 'callings', 'perks'];
-  // The title page, a composed contents (doc/design/encyclopedia-architecture.md): what the book is, its four big cards
-  // each by its part's emblem, a search over everything in it, and then the whole book's contents, every part by its
-  // emblem, every chapter and every heading and group in it.
+  // The opening page asks which book (OR-8503: EncyclopediaShelf), then holds the search over every entry, for
+  // whoever would look one thing up; the books' contents are each book's own page.
   landing(): string {
     const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', `${w.chapter}.html#${HandbookHtml.anchor(id)}`]);
-    const four = EncyclopediaHtml.four.flatMap(id => this.book.chapters.filter(c => c.id === id))
-      .map(c => this.card(c));
-    const body = '<main class="landing"><p class="over">A reference for travellers</p>'
-      + `<h1>${EncyclopediaHtml.title}</h1><nav class="four" aria-label="Where to begin">${four.join('')}</nav>`
-      + '<p class="lede">Imbar is old, and full of people who were there before you: '
-      + 'farmers and clerks, priests and thieves, the folk of the hills and the things under them. This book tells what '
-      + 'is known of its peoples and callings, its magic, its creatures and the countries spoken of at its inns. What '
-      + 'your own protagonist knows is in their notes; this is what anyone might read.</p>'
-      + '<input type="search" id="find-all" placeholder="Look something up" aria-label="Look something up">'
-      + `<ol id="found" hidden></ol>${this.contents.landing(c => EncyclopediaHtml.count(c.sections))}`
+    const body = `<main class="landing">${this.shelf.question()}`
+      + '<input type="search" id="find-all" placeholder="Or look something up" aria-label="Look something up">'
+      + '<ol id="found" hidden></ol>'
       + `<script type="application/json" id="index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script></main>`;
     return this.page(EncyclopediaHtml.title, body);
   }
-  // A chapter's card, one of the four: its part's emblem, its title, its lede and how many entries it has.
-  private card(c: Chapter): string {
-    const part = EncyclopediaParts.part(c.id);
-    return `<a class="card big" href="${c.id}.html" data-chapter="${c.id}">${DrawnEmblems.html(part?.emblem, '../',
-      'card-emblem')}<h2>${EncyclopediaHtml.esc(c.title)}</h2>${c.id === 'callings' ? this.figures(c) : ''}${
-      c.lede.map(p => `<p>${EncyclopediaHtml.esc(p)}</p>`).join('')}<span class="n">${
-      EncyclopediaHtml.count(c.sections)} entries</span></a>`;
-  }
-  // The callings' figures in a row, each the design system's at its icon size, in the paper's ink.
-  private figures(c: Chapter): string {
-    const entries = c.sections.flatMap(s => s.entries ?? []).filter(e => e.figure);
-    return `<span class="figures" aria-hidden="true">${entries.map(e => FigureMark.svg(e.figure!,
-      { size: 'icon', root: '../', apart: 'card' })).join('')}</span>`;
+  // A book's own page: its subjects as cards, then its index for whoever would wander.
+  bookPage(b: Book): string {
+    const body = `<main class="landing">${this.shelf.book(b, this.contents.index(b, c => EncyclopediaHtml.count(c.sections)))}</main>`;
+    return this.page(`${b.title} · ${EncyclopediaHtml.title}`, body, b.id);
   }
   chapter(c: Chapter): string {
     const body = `<div class="layout"><aside class="toc"><input type="search" id="find" placeholder="Search ${
@@ -154,8 +135,9 @@ export class EncyclopediaHtml {
     return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.named(e.id)}${
       EncyclopediaHtml.esc(e.title)}</h3>`
       // A creature by its painting, as play shows it (the owner, 6 November: the bestiary and the menagerie).
-      + (e.painting ? `<img class="painting" src="../paintings/${EncyclopediaHtml.esc(e.painting)}.webp" alt="" loading="lazy"${
-        EncyclopediaHtml.deep.has(e.painting) ? ' data-ground="deep"' : ''}>` : '')
+      // Its plate printed in the book's ink (OR-8507: EncyclopediaPlates).
+      + (e.painting ? `<img class="painting" src="../${EncyclopediaHtml.esc(EncyclopediaPlates.ink(e.painting))}" alt="" `
+        + 'loading="lazy">' : '')
       + this.kind(e)
       + EncyclopediaWords.html(e.text ?? [], this.where, 'text')
       + (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
@@ -182,15 +164,19 @@ export class EncyclopediaHtml {
   static readonly css = `
 :root { color-scheme: light; --paper: ${Folio.ink.paper}; --paper-deep: ${Folio.ink.deep}; --ink: ${Folio.ink.ink};
   --dim: ${Folio.ink.dim}; --faint: ${Folio.ink.faint}; --rule: ${Folio.ink.rule}; --hair: ${Folio.ink.hair};
-  --sepia: ${Folio.ink.sepia}; --choice-ground: rgba(42, 33, 25, .05); --choice-edge: rgba(42, 33, 25, .15); }
+  --sepia: ${Folio.ink.sepia}; --rubric: ${Folio.ink.rubric}; --choice-ground: rgba(60, 40, 20, .05);
+  --choice-edge: rgba(60, 40, 20, .2); }
 * { box-sizing: border-box; }
 body { color: var(--ink); font: 400 18px/1.6 var(--told); }
 a { color: var(--ink); text-decoration: none; }
 .see a, #found a, a.wikilink { text-decoration: underline 1px var(--hair); text-underline-offset: 3px; }
 .folio a:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
 .over, .label, .kind { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
-/* A page's name on the paper as the Book's are (Notes, The story so far: folio.css). */
-h1 { margin: 0 0 22px; font: 300 34px/1.1 var(--do); letter-spacing: .01em; }
+/* Rubricated as an old rulebook was (the owner, 13 December: red "important I think for conveying a rulebook of that
+   era"; OR-8507): a page's name, a section's head, its kicker, a rule's label and an initial in the rubric's red, the one
+   colour the books ease; the entries' names and every word told in ink. */
+.over, .label { color: var(--rubric); }
+h1 { margin: 0 0 22px; font: 400 40px/1.1 var(--told); letter-spacing: .005em; color: var(--rubric); }
 .landing .over { margin: 0 0 10px; }
 .lede { max-width: 62ch; font: italic 400 19px/1.55 var(--told); color: var(--ink); }
 /* The search as the story's is (stage.css: .story-search). */
@@ -205,15 +191,15 @@ input[type=search]::placeholder { color: var(--dim); } input[type=search]:focus-
   border-top: 1px solid var(--rule); }
 .card { display: block; padding: 18px 0 16px; border-bottom: 1px solid var(--hair); color: var(--ink); }
 .folio .card:hover { text-decoration: none; } .card:hover h2 { text-decoration: underline 1px var(--ink); text-underline-offset: 4px; }
-.card h2 { font: 300 24px/1.2 var(--do); margin: 0 0 6px; color: var(--ink); border: 0; padding: 0; }
+.card h2 { font: 400 26px/1.2 var(--told); margin: 0 0 6px; color: var(--ink); border: 0; padding: 0; }
 .card p { margin: 0 0 8px; color: var(--dim); font-size: 16px; }
 .card .n { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
 /* The four the book opens on: big cards, two to a line, one on a phone; ruled in ink on the paper, never a hue. */
 .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 30px 0 8px; }
 .card.big { display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 22px 24px 18px;
-  border: 1px solid var(--rule); border-radius: 2px; background: rgba(42, 33, 25, .035); }
+  border: 1px solid var(--rule); border-radius: 2px; background: rgba(60, 40, 20, .035); }
 .card.big h2 { font-size: 30px; } .card.big p { flex: 1 1 auto; }
-.card.big:hover { background: rgba(42, 33, 25, .07); }
+.card.big:hover { background: rgba(60, 40, 20, .07); }
 .card.big .figures { display: flex; gap: 10px; margin: 4px 0 8px; color: var(--ink); }
 .rest { margin: 34px 0 0; }
 @media (max-width: 640px) { .four { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -223,7 +209,8 @@ input[type=search]::placeholder { color: var(--dim); } input[type=search]:focus-
   font: 400 14.5px/1.55 var(--do); } .toc ol { list-style: none; padding-left: 0; margin: 0; } .toc ol ol { padding-left: 14px; }
 .toc a { color: var(--dim); } .toc a:hover { color: var(--ink); } .toc input { margin-top: 0; }
 #book { min-width: 0; }
-h2 { font: 300 26px/1.2 var(--do); margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+h2 { font: 400 29px/1.2 var(--told); margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+  color: var(--rubric); }
 h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em;
   text-transform: uppercase; color: var(--dim); margin: 30px 0 10px; }
 .intro { max-width: 66ch; color: var(--dim); font-style: italic; }
@@ -231,7 +218,7 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
    each kept whole. The one gone to is lit as a row of the Book is, in neutral ink. */
 .entries { columns: 2 330px; column-gap: 44px; column-rule: 1px solid var(--hair); }
 .entry { break-inside: avoid; padding: 14px 0 16px; border-bottom: 1px solid var(--hair); scroll-margin-top: 16px; }
-.entry:target, tr:target td { background: rgba(42, 33, 25, .07); }
+.entry:target, tr:target td { background: rgba(60, 40, 20, .07); }
 .entry::after { content: ''; display: block; clear: both; }
 .entry h3 { display: flex; align-items: center; gap: 10px; }
 .emblem.inline { width: 1.05em; height: 1.05em; margin-right: .25em; vertical-align: -.15em; stroke-width: 1.6; }
@@ -252,7 +239,7 @@ ${CallingPage.css}
 p { text-align: left; hyphens: manual; }
 .text + .text, .lede + .lede, .intro + .intro, .rules p + p { margin-top: 0; text-indent: 1.4em; }
 .entry .text:first-of-type::first-letter, #book > .lede:first-of-type::first-letter { float: left; margin: .06em .08em 0 0;
-  font: 400 3.1em/.82 var(--told); font-style: normal; color: var(--ink); }
+  font: 400 3.1em/.82 var(--told); font-style: normal; color: var(--rubric); }
 .rules { margin-top: 10px; padding-top: 8px; border-top: 1px dotted var(--rule); font-size: 16px; } .rules p { margin: 4px 0; }
 .see { font-size: 15px; margin: 10px 0 0; } .see .label { margin-right: 8px; }
 .scroll { overflow-x: auto; } table { border-collapse: collapse; font: 14.5px/1.45 var(--do); margin: 8px 0 18px;
@@ -274,28 +261,6 @@ th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); 
 .head .sheet-key { padding: 0 11px; } .head .sheet-key::after { left: 11px; right: 11px; }
 @media (max-width: 640px) { .head { gap: 4px 8px; } td:first-child { white-space: nowrap; } .head .back-to { padding-right: 10px; margin-right: 0; } }
 @media (max-width: 760px) { .entries { columns: 1; } }
-`;
-  // Dark glass (the owner, 6 December: "parchment is a trap … move fully into dark glass"; OR-7721, OR-7786): the
-  // game's dark table under the whole book, its words in the table's inks (Folio.table), its rules hairlines of light;
-  // the plates, printed for paper, turned to light lines on the dark (their full conversion is OR-7722's).
-  static readonly glass = `
-:root { color-scheme: dark; --paper: #101317; --paper-deep: #15191E; --ink: ${Folio.table.ivory};
-  --dim: ${Folio.table.dim}; --faint: #9C968C; --rule: rgba(236, 230, 217, .22); --hair: rgba(236, 230, 217, .11);
-  --sepia: ${Folio.table.accent}; --choice-ground: rgba(236, 230, 217, .05); --choice-edge: rgba(236, 230, 217, .18); }
-html, body { background: #0D1014; }
-body { color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 40%),
-  #0D1014; color-scheme: dark; }
-.head .back-to { color: var(--ink); border-right-color: var(--rule); } .head .sheet-key { color: var(--dim); }
-.head .sheet-key:hover, .head .sheet-key:focus-visible, .head .sheet-key[aria-current] { color: var(--ink); }
-.head .sheet-key::after { background: var(--ink); }
-.leaf { border-top-color: var(--hair); scrollbar-color: var(--rule) transparent; }
-.card.big { background: rgba(236, 230, 217, .035); } .card.big:hover { background: rgba(236, 230, 217, .07); }
-.entry:target, tr:target td { background: rgba(236, 230, 217, .07); }
-.entry .painting, .entry .painting[src*="/plants/"], .entry .painting[data-ground="deep"] { mix-blend-mode: screen; }
-.entry .painting { filter: url(#plate-warm) invert(1); }
-.entry .painting[src*="/plants/"] { filter: url(#plate-cream) invert(1); }
-.entry .painting[data-ground="deep"] { filter: url(#plate-deep) invert(1); }
-img.mark, .card-emblem { filter: url(#emblem-ink) invert(1); }
 `;
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `

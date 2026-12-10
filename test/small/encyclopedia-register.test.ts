@@ -20,10 +20,17 @@ describe('the encyclopedia in the one register', () => {
     const { ivory, dim, accent, edge } = Folio.table;
     expect([ivory, dim, accent, edge]).toEqual([token('ivory'), token('dim'), token('accent'), token('edge')]);
   });
-  it('sets its words in the paper\'s inks, never a hue', () => {
-    const colours = [...EncyclopediaHtml.css.matchAll(/(?:^|[;{\s])color:\s*([^;}]+)/g)].map(m => m[1]!.trim());
+  // Its words in the paper's inks; the rubric's red (OR-8507: the one colour the books ease) only on a page's name, a
+  // section's head, its kicker, a rule's label and an initial.
+  it('sets its words in the paper\'s inks, the rubric\'s red on its heads and initials alone', () => {
+    const rules = [...EncyclopediaHtml.css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => [m[1]!.trim(), m[2]!] as const);
+    const coloured = rules.flatMap(([sel, body]) => [...body.matchAll(/(?:^|[;\s])color:\s*([^;}]+)/g)]
+      .map(m => [sel, m[1]!.trim()] as const));
     const inks = new Set(['var(--ink)', 'var(--dim)', 'var(--faint)', 'inherit']);
-    expect(colours.filter(c => !inks.has(c))).toEqual([]);
+    const rubricated = new RegExp(['h1', 'h2', '\\.over, \\.label',
+      '\\.entry \\.text:first-of-type::first-letter, #book > \\.lede:first-of-type::first-letter'].map(x => `^${x}$`)
+      .join('|'));
+    expect(coloured.filter(([sel, c]) => !inks.has(c) && !(c === 'var(--rubric)' && rubricated.test(sel)))).toEqual([]);
     expect(EncyclopediaHtml.css).not.toMatch(/--link|Folio\.ink\.link|#6B2418/i);
   });
   it('lays its head and its pages on the one paper, the plates\' keys before them', () => {

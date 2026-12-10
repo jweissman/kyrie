@@ -101,6 +101,9 @@ export class ColourCensus {
   static readonly instruments = new RegExp(['field-land', 'atlas-key', '\\.board', '\\.fight', '\\.obs', '\\.flame',
     '\\.gauge', '\\.strip', '\\.throw', '\\.ident', '\\.fields', '\\.campaign-sheet',
     '\\.world-page\\.threatened', 'face(?:\\.whole| img\\.whole)', 'data-theme="folio"', '\\.sheet-key',
+    // The books' own parchment and their red rubrics (the owner, 13 December, OR-8507; AGENTS.md's colour grammar):
+    // their paper, never an indicator, and the one colour eased there.
+    '\\[data-books',
     // The KYR console's line pulsed once at a level gained, the BRIGHT inverse: no Atlas tone and nothing at the left
     // of words.
     'zx-app\\[data-pulse\\]'].join('|'));

@@ -1,0 +1,71 @@
+// A part of the book: one of the owner's ontology emblems and the chapters it holds.
+export interface Part { id: string; title: string; emblem: string; chapters: string[] }
+// A book of the encyclopedia: its title, what it is for, its emblem, and its subjects (the chapters it holds), most
+// urgent first.
+export interface Book { id: string; title: string; lede: string; emblem: string; chapters: string[] }
+// A subject of a book: its title and what it is for, said on its card.
+export interface Subject { title: string; line: string }
+
+// The encyclopedia as three books (OR-7716, OR-7788; the owner, 4, 5 and 8 December: "a players', a bestiary, a
+// keeper's: PHB, MM, DMG"), and the way in asking which (the owner, 13 December: "when you enter, we ask which book are
+// you after (maybe we gate the dmg _slightly_ to 'you have played at least one game past a few scenes') then bring you
+// in, where you can navigate the various subjects as card selection"; OR-8503): the player's handbook, the bestiary
+// and the referee's guide, each chapter in one, its subjects in the order of how intolerable it is not to know them
+// (OR-8506: what decides a life first). The books differ by the kind of knowledge, not by the ontology; ancestries are
+// the player's (creation asks for them), not the bestiary's. The one source of the books' names and subjects, for the
+// book apart (EncyclopediaHtml) and the book in the frame (BookPages) alike.
+export class Books {
+  static readonly books: Book[] = [
+    { id: 'players', title: 'The Player’s Handbook', emblem: 'ontology:calling',
+      lede: 'What a life is made of, what can end it, and what it can do.',
+      chapters: ['callings', 'conditions', 'arms', 'magic', 'perks', 'peoples', 'lives'] },
+    { id: 'bestiary', title: 'The Bestiary', emblem: 'ontology:animal',
+      lede: 'What lives in the world besides its peoples, and what each will do to whoever meets it.',
+      chapters: ['creatures', 'plants'] },
+    { id: 'referee', title: 'The Referee’s Guide', emblem: 'ontology:plane',
+      lede: 'What the world keeps from a newcomer: its wonders, its far countries, its gods and its past.',
+      chapters: ['wonders', 'lands', 'gods', 'history', 'planes', 'tongues'] }];
+  // The book kept from a newcomer (the owner's "gate the dmg slightly"), and why, said where it is not yet open.
+  static readonly kept = 'referee';
+  static readonly keptSaid = 'The Referee’s Guide opens once a life has gone past its first few scenes.';
+  // The name this browser keeps once a life in it has gone past its first few scenes (set by the reader as play goes,
+  // in its channel), and how many moments of a life's chronicle that is.
+  static readonly seasoned = 'kyrie.books.seasoned';
+  static readonly scenes = 6;
+  static past(chronicled: number): boolean { return chronicled >= this.scenes; }
+  static readonly subjects: Record<string, Subject> = {
+    callings: { title: 'Callings', line: 'What a person is trained to: each calling\'s statbox, its levels and its ways.' },
+    conditions: { title: 'Conditions', line: 'What can come over a body in a fight or after it, and how long it lasts.' },
+    arms: { title: 'Arms, gear and treasure', line: 'Weapons and armour, what an expedition lives by, what to bring back.' },
+    magic: { title: 'Magic and prayer', line: 'Spells learnt by study and prayers granted, level by level.' },
+    perks: { title: 'Perks', line: 'The gift a life begins with, and the feats a calling offers as it goes on.' },
+    peoples: { title: 'Ancestries', line: 'Who lives in Imbar, and what each people is like to be born among.' },
+    lives: { title: 'Lives and skills', line: 'What a person did before setting out, and what they know how to do.' },
+    creatures: { title: 'Creatures', line: 'The beasts, monsters and strange folk: what each is, and how it fights.' },
+    plants: { title: 'Plants', line: 'What grows wild, where to look for it, and what it is good for.' },
+    wonders: { title: 'Wonders', line: 'The singular things of Imbar: instruments, engines, strange lights, relics.' },
+    lands: { title: 'Lands of rumour', line: 'Countries spoken of at the inns, as the folk who live near them tell it.' },
+    gods: { title: 'The gods', line: 'Each god by the domains it answers in, and what its shrines are kept for.' },
+    history: { title: 'The old makers, and after', line: 'The peoples who made things here before, and the kingdoms after.' },
+    planes: { title: 'Imbar and the planes', line: 'The world under the sky, and the planes beyond it.' },
+    tongues: { title: 'Tongues', line: 'The languages of Imbar, who speaks each, and a few of their words.' } };
+  static subject(chapter: string): Subject | undefined { return this.subjects[chapter]; }
+  static title(chapter: string): string { return this.subjects[chapter]?.title ?? chapter; }
+  static book(chapter: string): Book | undefined { return this.books.find(b => b.chapters.includes(chapter)); }
+  static byId(id: string): Book | undefined { return this.books.find(b => b.id === id); }
+  // The books a reader may open: all three once a life has gone past its first few scenes, else all but the kept one.
+  static open(seasoned: boolean): Book[] { return this.books.filter(b => seasoned || b.id !== this.kept); }
+  // The nine parts of the ontology (doc/design/encyclopedia-architecture.md, OR-7171): each the owner's emblem and the
+  // chapters it holds, the contents read top-down by them.
+  static readonly parts: Part[] = [
+    { id: 'wonder', title: 'Wonders and things', emblem: 'ontology:wonder', chapters: ['wonders', 'arms'] },
+    { id: 'life', title: 'Folk and their lives', emblem: 'ontology:life', chapters: ['peoples', 'lives', 'tongues'] },
+    { id: 'calling', title: 'Callings', emblem: 'ontology:calling', chapters: ['callings'] },
+    { id: 'perk', title: 'Perks', emblem: 'ontology:perk', chapters: ['perks'] },
+    { id: 'magic', title: 'Magic', emblem: 'ontology:magic', chapters: ['magic', 'conditions'] },
+    { id: 'animal', title: 'Creatures', emblem: 'ontology:animal', chapters: ['creatures'] },
+    { id: 'plant', title: 'Plants', emblem: 'ontology:plant', chapters: ['plants'] },
+    { id: 'god', title: 'Gods and the old makers', emblem: 'ontology:god', chapters: ['gods', 'history'] },
+    { id: 'plane', title: 'The world and the planes', emblem: 'ontology:plane', chapters: ['planes', 'lands'] }];
+  static part(chapter: string): Part | undefined { return this.parts.find(p => p.chapters.includes(chapter)); }
+}
