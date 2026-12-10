@@ -691,14 +691,27 @@ Feature: Rows, lenses and the frame
       Spectrum's lit row and the page's considered row are the rest of OR-7613
     When: M22-beta, Instruments
 
+  @OR-8430 @P2 @requirement
+  Scenario: The page's considered row is the attention the session holds
+    Spec: test/set-out-origin.test.ts
+    In: a life set out from Play
+    Test: holds the page's considered row in the session, as the hand tells it
+    Sources: OR-7613's second client (the coordinator's round 25, 10 December)
+    Status: closed (10 Dec, considering-1210): the page tells the engine each row the hand or the keys come to and the
+      rows offered (a request of its own, attention: answered at once, nothing of the world or of what is reckoned ahead
+      touched; SessionAttention.hosted), and draws the second look's line from what the session answers
+      (Considering: only each row's words kept, by the screen they are said on); a row taken (perform) lets it go. No
+      frame carries it, so no kept trace reads it. The Spectrum's lit row is the rest of OR-7613
+    When: M22-beta, Instruments
+
   @OR-7613 @P2 @requirement
   Scenario: The engine holds the attention every client draws
     Wanted: The engine holds the attention every client draws: the machine (src/presentation/attention) is pure and
       shared, but only the painted page runs it; the session never holds what is attended, soft-committed or
       committed, and the Spectrum (zx-screen.tsx: its lit row its own) and the terminal keep their own, so the
       lifecycle is one in rule but not in state | split from OR-7201 (gate 0 of the language track, 5 December)
-    Status: open (5 Dec); the terminal's cursor held by the session (10 Dec, attention-1210: OR-8419), the Spectrum's
-      lit row and the page's considered row still their own
+    Status: open (5 Dec); the terminal's cursor held by the session (10 Dec, attention-1210: OR-8419), and the page's
+      considered row (considering-1210: OR-8430); the Spectrum's lit row still its own
     How: the session keeps an AttentionState beside its question and steps it by the clients' events (attend, read,
       commit, return); each client draws it. Cheapest acceptance: ThreeClients (test/support/three-clients) sends the
       same attention events to the three and reads one state from the session, and the Spectrum's lit row is that

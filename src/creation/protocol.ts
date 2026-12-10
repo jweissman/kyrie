@@ -248,6 +248,10 @@ export type Request =
   // hand: pressed by a player's hand, so refused when it repeats the act just answered, back to back, unless again: a
   // repeat meant, sent by the hold the frame asks for it (Frame.repeat, OR-2226).
   | { kind: 'perform'; command: string; hand?: boolean; again?: boolean }
+  // What the hand or the keys attend to among the rows offered (OR-8430): told to the session's attention, which every
+  // client draws; answered with it as it stands. offered: the rows on the screen, by their ids.
+  | { kind: 'attention'; event: import('../presentation/attention').AttentionEvent
+    | { kind: 'offered'; available: readonly string[] } }
   // A companion's choice in a fight ("ability>target"); none lets them fight this turn on their own.
   | { kind: 'fight'; choice?: string; through?: boolean }
   // Travel along known ways to a place the company knows (see Travel): leg after leg, until it arrives or something

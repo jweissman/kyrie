@@ -19,6 +19,18 @@ export class SessionAttention {
   send(e: AttentionEvent): void { this.s = Attention.step(this.s, e, SessionAttention.kind); }
   // A client's cursor come to a row (bound for a client to tell: the terminal's picker, Menu.attend).
   attend(id: string): void { this.send({ kind: 'attend', id }); }
+  // What a request to the engine (EngineHost) tells of the attention: an event of the rows (the page's hand), answered
+  // with the attention as it then stands, none where no game is begun; a row taken (perform), which lets it go and is
+  // answered by the engine as before (undefined). Any other, nothing.
+  static hosted(attention: SessionAttention | undefined, request: { kind: string; command?: string;
+    event?: AttentionEvent | { kind: 'offered'; available: readonly string[] } }): AttentionState | undefined {
+    if (request.kind === 'perform' && request.command) { attention?.taken(request.command); return undefined; }
+    if (request.kind !== 'attention' || !request.event) { return undefined; }
+    if (!attention) { return Attention.start([]); }
+    const event = request.event;
+    if (event.kind === 'offered') { attention.offered(event.available); } else { attention.send(event); }
+    return attention.state;
+  }
   // A row taken: committed, and answered by whatever is offered next; one the offer does not hold (a command typed)
   // lets the attention go all the same, as an act done does.
   taken(id: string): void {

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import type { Choice } from '../src/presentation/choice-list';
+import type { AttentionState } from '../src/presentation/attention';
+import { Considering } from '../web/reader/considering';
 
 const rows = (f: Frame): Choice[] => (f.question as { talk?: { rows: Choice[] } }).talk?.rows ?? [];
 
@@ -39,5 +41,28 @@ describe('a life set out from Play', () => {
     expect(lines.filter(l => l.kind === 'you').map(l => l.text)).toEqual([expect.stringMatching(/what he means to do/)]);
     expect(rows(f).map(c => c.command)).toContain('take_leave(drover__son)');
     expect(rows(f).some(c => /what he means to do/.test(c.label))).toBe(false);
+  }, 60000);
+  // The page's considered row is the session's attention (OR-8430): what the hand comes to, told the host as the page
+  // tells it (Considering), is what the host answers, and what the page's line says; an offer recomposed keeps it
+  // where it is still offered; a row taken lets it go.
+  it('holds the page\'s considered row in the session, as the hand tells it', async () => {
+    const host = new EngineHost(() => undefined);
+    await host.handle({ kind: 'world', seed: 'kite' });
+    await host.handle({ kind: 'creation' });
+    const f = await host.handle({ kind: 'set-out', origin: 'kin' }) as Frame;
+    const ids = ((f.question as { place?: { rows: Choice[] } }).place?.rows ?? []).map(c => c.command ?? c.id);
+    const considering = new Considering(), screen = {};
+    considering.tell = host.handle.bind(host);
+    considering.set(`The look of ${ids[1]}`, screen, ids[1]!, ids);
+    const asked = async () => await host.handle({ kind: 'attention', event: { kind: 'leave' } }) as AttentionState;
+    expect((await asked()).attended).toBe(ids[1]);
+    expect(considering.now(screen)).toBe(`The look of ${ids[1]}`);
+    await host.handle({ kind: 'attention', event: { kind: 'offered', available: ids.slice(1) } });
+    expect((await asked()).attended).toBe(ids[1]);
+    await host.handle({ kind: 'attention', event: { kind: 'offered', available: ids.slice(2) } });
+    expect((await asked()).attended).toBeUndefined();
+    considering.set(`The look of ${ids[0]}`, screen, ids[0]!, ids);
+    await host.handle({ kind: 'perform', command: ids[0]! });
+    expect((await asked()).attended).toBeUndefined();
   }, 60000);
 });
