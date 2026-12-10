@@ -404,7 +404,13 @@
     "accept": "kept-country start stages (restore, drawing, company install, joined check, settle, first frame) measured in CI; then the dominant stage cut; first frame under 1 s"
    }
   ],
-  "platform": [],
+  "platform": [
+   {
+    "id": "OR-8432",
+    "owner": "the maturity builder (turn-1210, 10 Dec)",
+    "accept": "a journey leg of the golden walk under 5 ms median (walk-timings, the quality gate's leg on CI), kept traces and the corpus oracle unchanged, its baseline lowered only after a measured fall"
+   }
+  ],
   "urgent": []
  }
 }
