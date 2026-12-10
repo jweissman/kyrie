@@ -1,12 +1,12 @@
 import { AbilityParser } from './parse'; import type { DiscoveryDefinition } from './discovery';
 import type { Declared } from './module-source'; import * as ohm from 'ohm-js';
 import { Grammars } from './grammars'; import { ModuleActions } from './module-actions';
-import type { Call, Change, Operator, Predicate } from './module';
-import type { PassageSpec } from './world-constructs'; import { PersonParser } from './person-parser';
+import type { Call, Change, Operator, Predicate } from './module'; import type { PassageSpec } from './world-constructs';
+import { PersonParser } from './person-parser';
 import { ObjectParser } from './object-parser'; import { InformationParser } from './information-parser';
 import { VocabularyContext } from './vocabulary'; import { type Parts } from './declaration-parses';
-import { ObjectiveParser } from './objective-parser';
-import { TemplatedPredicates } from './templated-predicates'; import { ModuleReads } from './module-reads';
+import { ObjectiveParser } from './objective-parser'; import { TemplatedPredicates } from './templated-predicates';
+import { ModuleReads } from './module-reads';
 import { ReferenceSpans } from './reference-spans'; import { SceneMap } from './scene-map';
 import { Guards } from './guards'; import { ActPlace } from './act-place';
 import type { ConformedModule } from './module-phases'; import { DeclaredLines } from './declared-lines';
@@ -340,7 +340,7 @@ export class ModuleParser {
   // An observation may teach a fact: what the company sees here, it knows from then on. One "of" an entity is not
   // perceived while the company has not noticed that entity.
   static Observation(_observe: Node, id: Node, anchor: Node, instead: Node, about: Node, aspect: Node, sense: Node,
-    by: Node, against: Node, _when: Node, predicate: Node, text: Node, teaches: Node, _dot: Node): Field {
+    by: Node, against: Node, view: Node, _when: Node, predicate: Node, text: Node, teaches: Node, _dot: Node): Field {
     const where = ModuleParser.ast(anchor) as { kind: string; id: string; from?: string };
     return { field: 'observation', value: { id: id.sourceString, place: where.id, ...where.from ? { from: where.from } : {},
       ...(where.kind === 'at' ? {} : { anchor: where.kind }), when: ModuleParser.ast(predicate), text: ModuleParser.ast(text),
@@ -349,7 +349,7 @@ export class ModuleParser {
       ...(sense.children.length ? { sense: sense.children[0]!.children[1]!.sourceString } : {}),
       ...(by.children.length ? { by: ModuleParser.ast(by.children[0]!) } : {}),
       ...(against.children.length ? { against: against.children[0]!.children[1]!.sourceString } : {}),
-      ...(instead.children.length ? { instead: ModuleParser.ast(instead.children[0]!) } : {}),
+      ...instead.children.length ? { instead: ModuleParser.ast(instead.children[0]!) } : {}, ...ObjectParser.view(view),
       ...(teaches.children.length ? { teaches: teaches.children[0]!.children[1]!.sourceString } : {}) } };
   }
   // A relation's arguments may each be named for the part it plays (`Relation addressed(person: group, company:

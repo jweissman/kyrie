@@ -1,5 +1,6 @@
 import { CombatPresenter } from './combat-presenter';
 import type { BattleState, CombatEvent } from '../model';
+import { ObservationText, World, type ObservationView } from 'kyr-lang';
 
 // What a line of the telling is, said by the engine that wrote it, so that no client reads it back from its words
 // (AR-05, MT-18's remainder: the page had read "seen through", "reaches level", a roll's sum and a panorama's bearings
@@ -16,8 +17,12 @@ export interface Ended { who: string; gain: string; amount: string; what: string
 export interface Levelled { who: string; level: string; hp: string }
 // One part of what is seen from up high (Mission 17's vantage points, see RegionSights): a sight round the compass,
 // the knowing of it by its look, whose knowledge that was, the way to it, and over a march what lies beyond.
+// Each as the view's generator said it (ObservationView, OR-5204), its words rendered as the company names things;
+// whose knowledge it was, as the feedback said it (ActionFeedback.credit).
 export type SightPart = { part: 'sight'; bearing: string; distance: string; place: string }
   | { part: 'known'; place: string } | { part: 'credit' } | { part: 'way'; way: string } | { part: 'beyond'; beyond: string };
+// How far off a sight is, as a view says it.
+export type Reach = 'near' | 'off' | 'far' | 'glass';
 // concluded: a line that says how a fight ended, as the fight says it once (OR-5203): set from its end event, never
 // read from its sentence ("The fight is won."). A band's yielding and a foe's flight are their own lines, not the end.
 // fell: who fell, the line of their fall (a death event); down: those of the company down after a fight, the line
@@ -35,31 +40,26 @@ export interface Typed {
   retold?: { made: string; to: string };
 }
 export class LineMoments {
-  static readonly sightAt = new RegExp('^To the (north|north-east|east|south-east|south|south-west|west|north-west), '
-    + '(not far off|some way off|a long way off|far off, through the glass): (.+)\\.$');
-  static readonly known = /^You know it by its look: that is (.+)\.$/;
-  static readonly credit = /^It is .+ that makes it out\.$/;
-  static readonly way = /^The way to .+?: (.+)\.$/;
-  static readonly beyond = /^Beyond it, over the march: (.+)\.$/;
-  // Each line with a part of a view from up high, by its words still (OR-5204); what else a line is, it carries from
-  // where it was made (see moment).
-  static typed<L extends { text: string }>(lines: L[]): (L & Typed)[] {
-    return lines.map(l => ({ ...l, ...this.of(l.text) }));
-  }
+  // How far off, in words.
+  static readonly reaches: Record<Reach, string> = { near: 'not far off', off: 'some way off', far: 'a long way off',
+    glass: 'far off, through the glass' };
   // What a line is said to be, alone (a line made with one carries it on: see Narration.tidied).
   static carried(l: Typed): Typed {
     return { ...l.roll ? { roll: l.roll } : {}, ...l.ended ? { ended: l.ended } : {},
-      ...l.levelled ? { levelled: l.levelled } : {}, ...l.concluded ? { concluded: true as const } : {} };
+      ...l.levelled ? { levelled: l.levelled } : {}, ...l.concluded ? { concluded: true as const } : {},
+      ...l.sight ? { sight: l.sight } : {} };
   }
-  static of(text: string): Typed {
-    const sight = this.sight(text);
-    return sight ? { sight } : {};
+  // A part of a view from up high as its observation says it, what it names as the company names it (label: through
+  // the knowledge door, CompanySenses.label).
+  static viewed(v: ObservationView, label: (id: string) => string): SightPart {
+    const said = this.said.bind(this, label);
+    return v.part === 'sight' ? { part: 'sight', bearing: v.bearing.replace('_', '-'),
+      distance: this.reaches[v.reach as Reach] ?? v.reach, place: said(v.seen) }
+      : v.part === 'known' ? { part: 'known', place: said(v.name) } : v.part === 'way' ? { part: 'way', way: said(v.way) }
+        : { part: 'beyond', beyond: said(v.beyond) };
   }
-  private static sight(text: string): SightPart | undefined {
-    const m = this.sightAt.exec(text), k = this.known.exec(text), w = this.way.exec(text), b = this.beyond.exec(text);
-    return m ? { part: 'sight', bearing: m[1]!, distance: m[2]!, place: m[3]! } : k ? { part: 'known', place: k[1]! }
-      : this.credit.test(text) ? { part: 'credit' } : w ? { part: 'way', way: w[1]! }
-      : b ? { part: 'beyond', beyond: b[1]! } : undefined;
+  private static said(label: (id: string) => string, text: string): string {
+    return ObservationText.map(text, World.format.bind(World), label);
   }
   // What a check, a save or a gain is as its line tells it (CombatPresenter.format), from the event itself: a roll
   // (who made it, by name as the line says them; what, as the page says it; the face; the least face that would have

@@ -1,6 +1,6 @@
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
-  type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename, type ActionIdentity,
-  WorldReceipts } from 'kyr-lang';
+  type ObservationView, type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename,
+  type ActionIdentity, WorldReceipts } from 'kyr-lang';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import type { ExportRole } from './module-exports';
@@ -159,6 +159,11 @@ export class ModuleNamespace {
     return shared ? action.identity ?? { installation: this.rules.id, declaration }
       : { installation: this.bindings.id, declaration };
   }
+  // A part of a view in the installation's names: what is seen, and the names in its words.
+  private view(v: ObservationView): ObservationView {
+    return v.part === 'sight' ? { ...v, seen: this.text(v.seen) } : v.part === 'known' ? { ...v, name: this.text(v.name) }
+      : v.part === 'way' ? { ...v, way: this.text(v.way) } : { ...v, beyond: this.text(v.beyond) };
+  }
   private text(text: string, bound: string[] = []): string {
     return ObservationText.scope(text, call => this.call(call, bound),
       id => bound.includes(id) ? id : this.entities[id] ?? id);
@@ -186,6 +191,7 @@ export class ModuleNamespace {
       text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),
       ...(o.about ? { about: this.entities[o.about] ?? o.about } : {}),
       ...(o.against ? { against: this.entities[o.against] ?? o.against } : {}),
+      ...o.view ? { view: this.view(o.view) } : {},
       ...o.instead ? { instead: `${this.bindings.id}__${o.instead}` } : {} }, o, this.names);
   }
   draft(): ModuleDraft {

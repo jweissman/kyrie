@@ -1,6 +1,8 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Told } from './narrator';
 import { FictionalTime } from '../campaign/fictional-time';
+import { FeedbackSights } from './feedback-sights';
+import type { SightPart } from './line-moments';
 
 // What is read in a thing changed is told after how the thing is now: a receipt read had told "A wheel; no wing."
 // before the receipt it reads, "He was hit…" before the body under the cloth (cold play 6, CL-55). A reading is an
@@ -15,8 +17,8 @@ export class Readings {
   // What was seen where the company stayed, what was read in a thing changed last; and the act's result, unless it is
   // only what was read (told there).
   static last<R extends { text: string }>(campaign: Campaign, told: Told, changing: boolean, result: R[]):
-    { seen: { text: string; kind: 'change' }[]; result: R[] } {
-    const seen = (told.moved ? [] : told.feedback.observations).map(text => ({ text, kind: 'change' as const }));
+    { seen: { text: string; kind: 'change'; sight?: SightPart }[]; result: R[] } {
+    const seen = told.moved ? [] : FeedbackSights.lines(told.feedback);
     const read = changing ? this.of(campaign, told.event) : new Set<string>();
     if (!read.size) { return { seen, result }; }
     const later = seen.filter(l => read.has(FictionalTime.prose(l.text)));

@@ -47,7 +47,8 @@ export class RegionSights {
       .flatMap((s, k) => {
       const glass = s.glass ? ' and holding(party, spyglass)' : '';
       const fact = `${h.at}_saw${k + 1}`, text = this.told(s), seen = `state(${h.at}_view, above)${glass}${s.far ? clear : ''}`;
-      return [...this.group('saw', { fact, to: s.id, at: h.at, seen, told: q(text) }),
+      return [...this.group('saw', { fact, to: s.id, at: h.at, seen, told: q(text), bearing: s.bearing.replace('-', '_'),
+        reach: Vantage.reach(s), place: q(`{${s.id}}`) }),
         ...this.site(region, s, { id: fact, at: h.at, seen }),
         ...this.beyond(region, s, { id: fact, at: h.at, seen: s.far ? seen : `${seen}${clear}` })];
     }));
@@ -64,7 +65,7 @@ export class RegionSights {
     // A long way off, only the glass shows it well enough (past the edge of sight, it is seen through the glass only).
     const seen = `${o.seen}${s.far && !s.glass ? ' and holding(party, spyglass)' : ''}`;
     return this.group('site', { fact: id, at, to: s.id, seen, known: q(`You know it by its look: that is ${seat.site.name}.`),
-      way: q(RegionSites.way(seat, region)) });
+      name: q(seat.site.name), way: q(RegionSites.way(seat, region)), route: q(RegionSites.route(seat, region)) });
   }
   // Over a march-stone seen from up there, something of the country beyond it, when its authors give it a skyline;
   // and over the way into a province of the country (Gate B), something of the province.
@@ -73,8 +74,8 @@ export class RegionSights {
     const province = (region.provinces ?? []).find(p => Provinces.room(p.country) === s.id);
     const skyline = side ? region.beyond?.[side]?.skyline : province && Provinces.country(province.country).skyline;
     const where = side ? 'Beyond it, over the march' : `Beyond it, in ${province?.name ?? ''}`;
-    return skyline ? this.group('beyond', { fact: o.id, at: o.at, seen: o.seen,
-      skyline: JSON.stringify(`${where}: ${skyline}.`) }) : [];
+    return skyline ? this.group(side ? 'beyond' : 'within', { fact: o.id, at: o.at, seen: o.seen,
+      skyline: JSON.stringify(`${where}: ${skyline}.`), sky: JSON.stringify(skyline) }) : [];
   }
   // What is seen from a high place: by eye, and past the edge of sight through the glass, a few.
   private static sighted(land: Land, h: { cell: number; kind?: string }, places: { id: string; cell: number }[]) {

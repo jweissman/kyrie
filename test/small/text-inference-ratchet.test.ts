@@ -69,6 +69,17 @@ describe('the page\'s reads of words', () => {
       expect(moments).not.toContain(gone);
     }
   });
+  // Nor any part of a view from up high out of its words (OR-5204): a sight, the knowing of it, whose knowledge, the
+  // way and what lies beyond are each its observation's (ObservationView) or the feedback's, as their generator said.
+  it('in the engine, read no part of a view from up high out of a line\'s words', () => {
+    const root = join(import.meta.dir, '../..');
+    const read = ['src/presentation/line-moments.ts', 'src/presentation/spoken.ts', 'src/presentation/narrator.ts',
+      'src/presentation/feedback-sights.ts'].map(f => readFileSync(join(root, f), 'utf8')).join('\n');
+    for (const gone of ['sightAt', 'static typed(', '^To the (north', 'You know it by its look: that is (',
+      '^It is .+ that makes it out', '^The way to .+?', '^Beyond it, over the march']) {
+      expect(read).not.toContain(gone);
+    }
+  });
   // Nor a question asked again by its command's suffix, nor a lesson out of its row's words (OR-5201): each is the
   // row's own field (Operator.recalls, Act.lesson).
   it('in the engine, know no question asked again by "_again" and no lesson by a row\'s words', () => {

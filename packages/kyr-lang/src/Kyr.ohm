@@ -335,7 +335,7 @@ Kyr <: KyrEffect {
   RuleAgain = "again" string RuleThen*
   RuleThen = "then" string
   RuleTeaches = "teaches" ident
-  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationSense? ObservationBy? ObservationAgainst? "when" Predicate string ObservationTeaches? "."
+  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationSense? ObservationBy? ObservationAgainst? ObservationView? "when" Predicate string ObservationTeaches? "."
   // Told in place of another while it holds (QTC-A25).
   ObservationInstead = "instead" "of" ident
   ObservationAbout = "of" term
@@ -349,6 +349,14 @@ Kyr <: KyrEffect {
   // (OR-4912); met by a wide margin, it is sure (OR-4913).
   ObservationAgainst = "against" ident
   ObservationTeaches = "teaches" ident
+  // A part of what is seen from up high (a vantage point's view, OR-5204): a sight round the compass (its bearing, how
+  // far off, and what is seen, in words), the knowing of it by its look (its name), the way to it, or over a march what lies
+  // beyond; said by the generator that wrote the view, so that no client reads it back from the line's words.
+  ObservationView = "view" ViewPart
+  ViewPart = "sight" ident ident string -- sight
+    | "known" string -- known
+    | "way" string -- way
+    | "beyond" string -- beyond
   Kind = "Kind" ident "."
   LocalKind = "Kind" ident string KindBody
   KindBody = KindBase KindPart* "."

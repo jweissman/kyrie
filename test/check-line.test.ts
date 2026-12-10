@@ -57,7 +57,7 @@ describe('a roll made outside a fight', () => {
   // Looked at: the dice are behind a deliberate look (BP-03), and here the look is made.
   // Told with each roll as the engine made it, carried on its line from its event (ActionFeedback.immediate).
   const html = (lines: ExchangeLine[]) => renderToStaticMarkup(createElement(Told.Happened,
-    { exchange: { lines: LineMoments.typed(lines), notes: [], tone: 'act' }, looked: true }));
+    { exchange: { lines, notes: [], tone: 'act' }, looked: true }));
   const roll = (e: CombatEvent): ExchangeLine => ({ text: CombatPresenter.format(e, state), kind: 'roll',
     ...LineMoments.moment(e, state) });
   it('is drawn as the twenty faces, those that would do it lit, and the die where it came down', () => {
@@ -94,10 +94,8 @@ describe('a roll made outside a fight', () => {
   // as a roll that the engine did not make is no roll.
   it('knows a roll by what the engine made, however it is worded', () => {
     const at = checked({ die: 14, stat: 'wisdom', modifier: 2, rolled: 16, success: true });
-    const reworded = LineMoments.typed([{ text: 'Wren looks hard, and sees it.', kind: 'roll' as const,
-      roll: rolled(at)! }]);
-    expect(reworded[0]!.roll).toMatchObject({ who: 'Wren', die: 14, need: 11, made: true });
-    expect(LineMoments.typed([{ text: CombatPresenter.format(at, state), kind: 'roll' as const }])[0]!.roll)
-      .toBeUndefined();
+    const reworded = LineMoments.carried({ roll: rolled(at)! });
+    expect(reworded.roll).toMatchObject({ who: 'Wren', die: 14, need: 11, made: true });
+    expect(LineMoments.carried({}).roll).toBeUndefined();
   });
 });

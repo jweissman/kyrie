@@ -3,7 +3,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { TalkLines } from '../../src/frame/talk-lines';
-import { LineMoments } from '../../src/presentation/line-moments';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 
@@ -17,13 +16,13 @@ const nest = 'Nest makes the persuasion check (d20 17 + charisma 0 = 17 against 
 const roll = { roll: { who: 'Nest', what: 'persuasion', kind: 'check' as const, die: 17, need: 13, made: true } };
 describe('a conversation\'s lines', () => {
   it('know a check\'s dice by what the engine says the line is, and nothing else', () => {
-    const lines = LineMoments.typed([{ text: nest, ...roll },
+    const lines: { text: string; roll?: object }[] = [{ text: nest, ...roll },
       ...['Nest fails the stealth check (d20 4 + agility 1 = 5 against 12).', 'Vance is quiet a long time.',
-        'You make the bed and lie down.'].map(text => ({ text }))]);
+        'You make the bed and lie down.'].map(text => ({ text }))];
     expect(lines.map(l => !!l.roll)).toEqual([true, false, false, false]);
   });
   it('leave the dice out, in the engine for every client, and the page draws no fold for them', () => {
-    const exchange = { lines: LineMoments.typed([{ kind: 'speech' as const, text: 'Vance is quiet a long time.' },
+    const exchange = { lines: ([{ kind: 'speech' as const, text: 'Vance is quiet a long time.' },
       { kind: 'telling' as const, text: nest, ...roll }, { kind: 'roll' as const, text: nest, ...roll }]), notes: [],
       tone: 'act' };
     const frame = { leaf: { exchange } } as unknown as Frame;
@@ -31,7 +30,7 @@ describe('a conversation\'s lines', () => {
     expect(lines.map(l => l.text).join(' ')).not.toContain('d20');
     expect(lines.map(l => l.text)).toContain('Vance is quiet a long time.');
     // The page reads what the engine says the line is (AR-05), never its words: a roll come to it is not drawn.
-    const html = renderToStaticMarkup(createElement(TalkStage.Lines, { lines: LineMoments.typed([
+    const html = renderToStaticMarkup(createElement(TalkStage.Lines, { lines: ([
       { kind: 'speech' as const, text: 'Vance is quiet a long time.' }, { kind: 'telling' as const, text: nest, ...roll }])
     }));
     expect(html).toContain('Vance is quiet a long time.');

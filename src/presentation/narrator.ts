@@ -12,7 +12,7 @@ import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
-import { LineMoments, type Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
+import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
 import { SaidBy } from './said-by'; import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -549,7 +549,7 @@ export class Narrator {
     ReturnType<typeof SpeechOwed.told> {
     // (Given the event whole, for its speaker.)
     const id = at.speaker ?? at.informant;
-    const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator, at.speaker)),
+    const told = SpeechOwed.told(Spoken.by(lines, campaign, operator, at.speaker),
       id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log, a sentence at a time.
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };

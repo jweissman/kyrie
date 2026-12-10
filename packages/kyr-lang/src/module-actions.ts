@@ -24,6 +24,8 @@ export class ModuleActions {
       PlaceAlias: M.PlaceAlias, PlaceShelter: M.text, PlaceDepth: M.PlaceDepth,
       ObservationAspect: M.Second, ItemPlace_at: ObjectParser.At, WonderPart: ObjectParser.WonderPart,
       ObservationBy: M.Third, ObservationInstead: M.Third, TopicAnswering: M.Second,
+      ObservationView: ObjectParser.View, ViewPart_sight: ObjectParser.ViewSight, ViewPart_way: ObjectParser.ViewWay,
+      ViewPart_known: ObjectParser.ViewKnown, ViewPart_beyond: ObjectParser.ViewBeyond,
       Passage: M.Passage, PassagePart_oneway: M.OneWay, PassagePart_hidden: M.Hidden,
       PassagePart_needs: M.Needs, NeedsEnd_to: M.NeedsTo, NeedsEnd_from: M.Anchor,
       Thing: M.Thing, ThingSite_in: ObjectParser.In, ItemEnd_parts: ObjectParser.ItemParts,

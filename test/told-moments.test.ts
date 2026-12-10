@@ -20,7 +20,7 @@ describe('a moment on the page', () => {
     // Each line made from its event carries what it is (ActionFeedback.immediate).
     const lines = said.map((x, i) => typeof x === 'string' ? { text: x, kind: 'event' as const, at: i }
       : { text: CombatPresenter.format(x, state), kind: 'event' as const, at: i, ...LineMoments.moment(x, state) });
-    const { plain, levels } = Moments.of(LineMoments.typed(lines));
+    const { plain, levels } = Moments.of(lines);
     return { plain: plain.map(l => l.text),
       html: levels.length ? renderToStaticMarkup(createElement(Moments.Levelled, { levels })) : '' };
   };

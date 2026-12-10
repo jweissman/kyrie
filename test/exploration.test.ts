@@ -6,7 +6,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Moments } from '../web/reader/stage/moments';
 import { Panorama } from '../web/reader/stage/panorama';
-import { LineMoments } from '../src/presentation/line-moments';
+import { Narrator } from '../src/presentation/narrator';
+import { ActionFeedbackView } from '../src/presentation/action-feedback';
+import { PlayerView } from '../src/presentation/player-view';
+import { ScreenModel } from '../src/ui/screen-model';
 import { LandModel } from '../src/presentation/land-model';
 
 // Leaving a town simply to explore (the owner's correction of Mission 18: exploration as one of the game's central
@@ -26,7 +29,7 @@ describe('exploring the open country', () => {
     for (let k = 0; k < 4 && !/fell|heath|heights/.test(j.screen().place.name); k++) {
       await j.step('^(North|South|East|West)[a-z-]*: .*(heath|fell|heights)');
     }
-    const before = j.screen().region!.land!;
+    const before = j.screen().region!.land!, seenBefore = PlayerView.observe(j.session.campaign);
     await j.step('^Look out over the country from here');
     const after = j.screen().region!.land!, W = after.width, x = after.here! % W, y = Math.floor(after.here! / W);
     const within = (c: number, r: number) => Math.abs(c % W - x) <= r && Math.abs(Math.floor(c / W) - y) <= r;
@@ -34,11 +37,15 @@ describe('exploring the open country', () => {
     expect(after.known.length).toBeGreaterThan(before.known.length);
     expect(after.known.filter(c => !before.known.includes(c) && !within(c, LandModel.lookout))).toEqual([]);
     // What is seen, told once in words: no row for any of it, none to set out for it.
-    const seen = LineMoments.typed((j.taken.at(-1)!.event.perceptions ?? []).map(p => ({ text: p.text,
-      kind: 'change' as const })));
-    const { sights } = Moments.of(seen);
+    // Each line of the view typed by the observation it is, as its generator said it (OR-5204), never by its words: as
+    // the narrator tells the look.
+    const campaign = j.session.campaign, event = j.taken.at(-1)!.event;
+    const leaf = Narrator.leaf(campaign, ScreenModel.build(campaign),
+      { event, feedback: ActionFeedbackView.read(campaign, event, seenBefore), said: 'Look out', moved: false });
+    const { sights } = Moments.of(leaf.exchange?.lines ?? []);
     const html = renderToStaticMarkup(createElement(Panorama.View, { sights }));
     expect(html).not.toMatch(/<button|data-action/);
+    expect(sights.length).toBeGreaterThan(0);
     expect(sights.every(s => s.distance !== 'far off, through the glass')).toBe(true);
   }, 300000);
 });
