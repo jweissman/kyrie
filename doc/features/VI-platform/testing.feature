@@ -558,3 +558,26 @@ Feature: Testing instruments
       line below AA (a fight's blow, 4.38:1, OR-8444)
     When: M22-beta, Instruments
 
+  @OR-8479 @P2 @requirement
+  Scenario: A ratchet-zero party: every open ratchet driven toward zero
+    Wanted: Every ratchet in ratchets.json and the quality and quantity baselines listed with its value, its gap to zero and what zero would take; the cheap ones driven to zero first, each its own commit, the party held over the next days. Acceptance: the census written, and the count of ratchets at zero risen | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8480 @P2 @requirement
+  Scenario: The file limit tightened by five, to see where the logic centres
+    Wanted: max-lines 380 to 375: the files that break it listed as where the core logic centres, each split along a seam the code already has, never merely to meet the number. Acceptance: the lint passing at 375, the list of the files split and their seams written down | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8481 @P3 @direction
+  Scenario: The patterns repeated across the largest files, and what they suggest
+    Wanted: The obligations the largest files repeat (not their shapes), and the helpers, support classes, frameworks or language forms that would lighten the footprint, written up before anything is extracted | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8482 @P2 @requirement
+  Scenario: Each boundary's source lines held by a ratchet
+    Wanted: A ratchet on the source lines of each architectural boundary (kyr-lang, the runtime, the player, the setting modules, web), read by the layers the import lint knows; each may only fall. Acceptance: the ratchets in ratchets.json, measured by a census script, held by a spec | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
