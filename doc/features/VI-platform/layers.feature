@@ -766,5 +766,21 @@ Feature: Architecture and layers
       ModuleWriter's printer, 34, and ModuleSource's twins, 2). The scene lowering is 79 of them. First cut: its head
       declarations (difficulties, eased rules, counters, claims, glossary flags and queries, the open and done flags:
       9 sites) handed as ModuleSource Declared values (doc/architecture/mission-22/beta/generated-kyr-census.md)
+    Note: the pages' first (10 Dec, pagevalues-1210, OR-8390): a talk's beat and a predicament's once handed as values;
+      read back 152 -> 150 (kyr-lang 73), its ratchet lowered. The rest of the pages wait on values with their spans,
+      so that an error in an author's words is still said at the script's file:line:col (generated-kyr-census.md)
     Status: open (12 Dec)
     When: M23, Instruments
+
+  @OR-8390 @P2 @requirement
+  Scenario: The scene lowering's page declarations handed to the compiler as values, an error still at the script's column
+    Wanted: The pages' declarations (Actions, Topics, Observes, Events, Rules, Persons, Things: 42 sites by the census)
+      handed as values as the head's are, each value's sites naming the script's line and column so that an error in an
+      author's words is still said there (test/small/scene-diagnostics) | the coordinator's round 10, 10 December
+    How: values read with their spans (a condition, an act's changes, offset where the author's words begin), then the
+      Observes, the Events and Rules, the Topics, the Actions (Mercy's phrases giving changes as values), the Persons and
+      Things. Begun (10 Dec, pagevalues-1210): a talk's beat and a predicament's once, which hold no author's words
+      (test/small/scene-values; read back 152 -> 150)
+    Status: open (10 Dec)
+    When: M22-beta, Instruments
+

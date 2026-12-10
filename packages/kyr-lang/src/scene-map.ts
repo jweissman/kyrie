@@ -17,6 +17,12 @@ export class SceneMap {
     if (this.kept.size > 400) { this.kept.delete(this.kept.keys().next().value!); }
     this.kept.set(kyr, { file, map, rows: script.split('\n') });
   }
+  // The same lowering as the parser reads it, its values parted out (DeclaredLines: each value's line left empty, so
+  // every other line where it was): placed as the lowering is (OR-8390).
+  static alias(kyr: string, parted: string): void {
+    const kept = this.kept.size ? this.kept.get(kyr) : undefined;
+    if (kept && !this.kept.has(parted)) { this.kept.set(parted, kept); }
+  }
   // How a kept Kyr is read again for its records (DeclarationSites: where its names were declared and its calls
   // written, the symbol table's ground) when a fault must be placed: the parser's syntax alone, set by ModuleParser as
   // it loads (it imports this, so is not imported here). Read only on that path, so a start pays nothing for it.
@@ -75,7 +81,11 @@ export class SceneMap {
     if (!name) { return message; }
     const local = new Set(ids.map(id => id.split('__').at(-1)!));
     const found = new Map<string, { kyr: string; line: number; column: number }>();
+    const read = new Set<Kept>();
     for (const [kyr, k] of this.kept) {
+      // A lowering kept under its parted text as well (alias) is read once.
+      if (read.has(k)) { continue; }
+      read.add(k);
       if (!k.module) { try { k.module = this.reread?.(kyr, k.context ?? this.last); } catch { /* not this one */ } }
       const sites = k.module?.sites;
       if (!sites || !sites.declared.some(d => (d.namespace === 'act' || d.namespace === 'rule') && local.has(d.name))) {

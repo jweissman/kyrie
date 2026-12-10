@@ -31,16 +31,16 @@ export class ModuleParser {
   // A lowered script's (SceneMap) is said at the script's line where it fails.
   // A text holding values made by a writer (DeclaredLines) is parted first: the values declared, the Kyr parsed.
   static parse(text: string, declared: readonly Declared[] = []): ConformedModule {
-    const p = DeclaredLines.within(text, declared);
+    const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return SceneMap.located(text, () => ModuleReads.syntax(this, p.text, p.declared));
   }
   static parseWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
-    const p = DeclaredLines.within(text, declared);
+    const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return SceneMap.located(text, () => ModuleReads.parse(this, context, p.text, p.declared));
   }
   static whole(text: string, declared: readonly Declared[] = []): ConformedModule {
-    const p = DeclaredLines.within(text, declared);
+    const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return SceneMap.located(text, () => ModuleReads.wholeSyntax(this, p.text, p.declared));
   }
   // A kept script's Kyr read again for its records (SceneMap.placed), within a fork of the vocabulary it was read in.
@@ -49,18 +49,18 @@ export class ModuleParser {
   }
   static wholeWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
-    const p = DeclaredLines.within(text, declared);
+    const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return SceneMap.located(text, () => ModuleReads.whole(this, context, p.text, p.declared));
   }
   // The text's declarations, each its kept field where it was parsed before, the rest matched (DeclarationParses),
   // read as its header and each declaration's field and text.
   static chunked(text: string, declared: readonly Declared[] = []): ConformedModule | undefined {
-    const p = DeclaredLines.within(text, declared);
+    const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return ModuleReads.chunkedSyntax(this, p.text, p.declared);
   }
   static chunkedWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []):
     ConformedModule | undefined {
-    const p = DeclaredLines.within(text, declared);
+    const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return ModuleReads.chunked(this, context, p.text, p.declared);
   }
   static Parts(_m: Node, id: Node, name: Node, _o: Node, declarations: Node, _c: Node): Parts {
