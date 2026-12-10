@@ -14,6 +14,7 @@ out
 /data/generation/tables/stones.generated.json
 /data/generation/tables/feats.generated.json
 /data/generation/tables/spells.generated.json
+/data/rules/encyclopedia-names.json
 /data/generation/scenes/orsino-world.json
 /data/sources/orsino/inventory.json
 /doc/architecture/orsino-inventory.md

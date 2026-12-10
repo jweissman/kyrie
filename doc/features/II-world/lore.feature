@@ -197,7 +197,8 @@ Feature: Lore, history and the codex
     Test: shows each kind through the information that makes it useful
     Status: closed (9 Dec, codex/2026-12-09-srd-encyclopedia): every creature page has its own description; the
       turret's existing description is no longer mistaken for engine metadata, and the seven lineage adaptations
-      formerly without prose now say what their resistance means
+      formerly without prose now say what their resistance means. Of the four under 120 characters two remain short
+      (the cow's 114, the hen's 102), real descriptions left to OR-8508's deepening, never padded
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
 
@@ -215,13 +216,13 @@ Feature: Lore, history and the codex
 
   @OR-7789 @P3 @direction
   Scenario: The encyclopedia goes deeper
-    Spec: test/small/encyclopedia-depth.test.ts
-    In: the encyclopedia gives every part of Imbar a useful account
-    Test: leaves no chapter as an index of empty names
-    Status: closed (9 Dec, codex/2026-12-09-srd-encyclopedia): all fifteen chapters have substantive entries; this
-      pass adds interaction and aftermath to wonders, full accounts to thin callings, fourteen kinds of life, item
-      materials, plant stands, creature prose, folk traditions and the Mathematicians, deity profiles and domain
-      meaning, and material-world context. Further entity-page coverage remains the explicit OR-7719 requirement
+    Wanted: the encyclopedia goes deeper and presents its material more richly ("still pretty miserable"): more of
+      each thing's place in the world, its lore and its uses, not a statline
+    Status: duplicate (10 Dec, encyc-1210): of OR-8508, which carries the bar since the owner's ask of 13 December
+      (the content still "beneath basic standards of interest and importance"). The codex pass of 9 December
+      (codex/2026-12-09-srd-encyclopedia, test/small/encyclopedia-depth) gave every chapter substantive entries, full
+      accounts to the thin callings, fourteen kinds of life, plant stands, materials, domain meanings and the
+      Mathematicians; the depth itself is not claimed done
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
 
