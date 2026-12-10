@@ -29,6 +29,11 @@
 //              engine update in the flow; unsensed and mixed, sentences of no sense and of more than one. Counts.
 //   fight:     a rehearsed fight whole, a company of three against three gnolls, and duel, a warrior against a rat, in
 //              ms a fight (scripts/quality/fight-timings.ts: what the yard's ladder and every reckoning pay a fight)
+//   legMove, legRules, legSchedule, legWorld, legDerived: a journey leg's five parts apart, in ms a leg (the middle
+//              half of the golden walk's legs, each method's own time); headless, a leg by the campaign alone (no
+//              session, frame or telling), in ms; move, the company departed and arrived pure of the warm world, and
+//              commitment, a thousand parties each advanced a leg in one transaction, in µs
+//              (scripts/quality/journey-timings.ts, OR-8443: the simulation's economy apart from the player's leg)
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 //   text:      the generated declarations a world's start on s0 hands the bundle as Kyr text, not values
@@ -55,10 +60,11 @@ import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
 import { GeneratedText } from './generated-text';
 import { type Fought, FightTimings } from './fight-timings';
+import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Worded | Screened | 'breaches' | 'ci' | 'text';
+type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | 'breaches' | 'ci' | 'text';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
@@ -71,6 +77,7 @@ export class Quality {
   static readonly cased: Cased[] = ['case', 'case80'];
   static readonly worded: Worded[] = ['words', 'answer'];
   static readonly fought: Fought[] = ['fight', 'duel'];
+  static readonly journeyed: Journeyed[] = [...QualityBands.journeyed];
   static readonly screened: Screened[] = [...ScreenCensus.measures];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
@@ -122,6 +129,10 @@ export class Quality {
     if (this.fought.some(m => this.want(only, m))) {
       const fought = await FightTimings.played();
       for (const m of this.fought.filter(f => this.want(only, f))) { read[m] = fought[m]; }
+    }
+    if (this.journeyed.some(m => this.want(only, m))) {
+      const journeyed = await JourneyTimings.played();
+      for (const m of this.journeyed.filter(j => this.want(only, j))) { read[m] = journeyed[m]; }
     }
     if (this.worded.some(m => this.want(only, m))) {
       const worded = await WordsRead.played();

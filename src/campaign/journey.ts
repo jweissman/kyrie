@@ -1,4 +1,5 @@
-import { ModuleWriter, ObservationText, type Change, type Module, type Operator, Reads, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ObservationText, type Change, type Module, type Operator, Reads,
+  type World } from 'kyr-lang';
 import { QuietWatches } from './quiet-watches';
 
 // effects: what the command does besides moving the company (the ice a risk breaks), by which the way is judged.
@@ -24,8 +25,10 @@ export class Journey {
     const destination = action.success.find(c => c.kind === 'assert' && c.call.name === 'at'
       && c.call.args[0] === player)?.call.args[1];
     if (!origin || !destination || destination === origin) { return undefined; }
-    const way = Object.values(action.bindings ?? {})
-      .find(id => world.module.entities.some(e => e.id === id && e.type === 'passage'));
+    // Its way found by the module's index of its entities, not by a walk of every one of them for each binding (about
+    // 0.35 ms a leg of 12,000 entities: OR-8443's journey-parts).
+    const byId = EntityIndex.of(world.module.entities).byId;
+    const way = Object.values(action.bindings ?? {}).find(id => byId.get(id)?.type === 'passage');
     const moved = new Set(action.success.filter(c => c.kind === 'assert' && c.call.name === 'at')
       .map(c => c.call.args[0]!));
     const followers = world.related('following').filter(r => r.args[1] === player && !moved.has(r.args[0]!)

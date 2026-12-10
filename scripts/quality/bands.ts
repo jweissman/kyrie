@@ -16,12 +16,17 @@ export class QualityBands {
   // its installs within it) are the start's too, so its slack.
   // A start from a world made ahead (ahead, aheadFirst) is a new process's too: three local runs at load spread 1.53
   // (29 November: 482-738 ms to the frame, 826-1138 to the act), so the start's.
-  static readonly slack: Readonly<Record<string, number>> = { start: 1.75, ahead: 1.75, aheadFirst: 1.75, leg: 2,
+  // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
+  // median of thousands of runs that a collection moves.
+  static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
+    legDerived: 2, headless: 2, move: 2, commitment: 2, start: 1.75, ahead: 1.75, aheadFirst: 1.75, leg: 2,
     still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
     country: 1.75, compose: 1.75 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
     'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose'] as const;
+  static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
+    'commitment'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
     start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
@@ -51,10 +56,19 @@ export class QualityBands {
     doubled: 'Aims narrated that the menu offers, four first hours',
     updates: 'Engine updates in the narrative flow, four first hours',
     unsensed: 'Sentences of no sense, four first hours', mixed: 'Sentences of more than one sense, four first hours',
+    legMove: 'A journey leg\'s move and its transaction, warrior walk (headless ms)',
+    legRules: 'A journey leg\'s rules woken, warrior walk (headless ms)',
+    legSchedule: 'A journey leg\'s scheduling and interruption, warrior walk (headless ms)',
+    legWorld: 'A journey leg\'s other world processes, warrior walk (headless ms)',
+    legDerived: 'A journey leg\'s derived reads and player-facing, warrior walk (headless ms)',
+    headless: 'Median journey leg by the campaign alone, no session (headless ms)',
+    move: 'The company departed and arrived, the warm world (µs)',
+    commitment: 'A thousand journey commitments in one transaction (µs each)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)',
     text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0' } as const;
   // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
-  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',
+  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'),
+    ...this.journeyed, 'case',
     'case80', 'fight', 'duel', 'ci']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value === null || base === undefined) { return true; }
