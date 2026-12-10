@@ -568,6 +568,12 @@ Feature: Incremental computation
   Scenario: The frame condensed: a first frame under 60 KB, an act's under 30 KB
     Wanted: A first frame is 301 KB (question 143 KB: the menu's marks 72 as four lists of largely the same rows, the resting scene 35 repeating the screen; the screen 120 KB, its region 62: the hex map's land, edges and areas every frame though no map is drawn). The region only where a client asks; the marks one list with memberships; the resting scene not repeating the screen. Measured: bytes and clone time per act (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
     Status: open (13 Dec)
+    Note: 13 Dec, measured in Chromium (the page's own timings, the crossing split by the worker's reply times,
+      EngineClient): three acts of the oubliette, 142 to 163 ms press to paint; in the worker 101 to 119 (the act 21
+      to 33, the screen 12 to 17, the telling 60 to 73); the request's way in 13 to 16 (the worker busy, not the clone:
+      the request is a few bytes); the 300 KB frame's way back 1 ms; the render 17 to 22 (two animation frames). The
+      envelope is no killer: condensing it is the boundary's hygiene (the world's map not the page's to hold), not its
+      speed. The act's weight is the telling (OR-8474) and the worker's queue (OR-8475)
     When: M22-beta, Instruments
 
   @OR-8471 @P1 @requirement
@@ -587,3 +593,16 @@ Feature: Incremental computation
     Wanted: An advance command (a span of the world's time with no act) and a party's undertaking advanced headless (OR-8443's benchmark its first use); then speculative execution: a branch of the authoritative state advanced, compared, discarded or committed (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
     Status: open (13 Dec)
     When: M22-beta, Instruments
+
+  @OR-8474 @P1 @requirement
+  Scenario: An act's telling under 20 ms
+    Wanted: The telling of an act is the largest piece of a page's act: 60 to 73 ms of 142 to 163 in Chromium (13 December, OR-8470's note), against the act itself 21 to 33 and the screen 12 to 17. Profiled by layer (the narrator, Mercy's phrases, the told lines' de-duplication, the kept leaf) and its largest piece cut, incrementally. Acceptance: the narrative share of kyrieMono's timings under 20 ms median over the oubliette's first acts; the told words unchanged (the first hour's prose ratchets, kept traces) | the lead, 13 December (the owner: "does our profiling capture it well")
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8475 @P2 @requirement
+  Scenario: An act waits on nothing the worker is still doing for the last one
+    Wanted: An act's request takes 13 to 16 ms to reach the worker's handler though it is a few bytes (13 December, OR-8470's note): the worker is still busy, most likely keeping the game after the last act or reckoning ahead. What runs after a frame yields to the next request (the keeping deferred behind it, or done in slices). Acceptance: the crossing's way in under 2 ms median over the oubliette's first acts, kyrieMono's timings | the lead, 13 December
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+

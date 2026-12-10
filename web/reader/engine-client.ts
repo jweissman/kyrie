@@ -1,6 +1,8 @@
 import type { Envelope, Message, Request } from '../../src/creation/protocol';
+import { Timings } from './timings';
 
-interface Waiting { resolve: (value: unknown) => void; reject: (error: Error) => void }
+// sent: when the request left the page, on the clock the worker's own times share (timeOrigin + now).
+interface Waiting { resolve: (value: unknown) => void; reject: (error: Error) => void; sent: number }
 
 // The page's side of the engine: requests go to the worker and come back as promises; frames, saves and progress
 // the engine sends of its own accord go to the listener.
@@ -37,11 +39,13 @@ export class EngineClient {
   request<T>(request: Request): Promise<T> {
     const id = ++this.serial;
     return new Promise<T>((resolve, reject) => {
-      this.waiting.set(id, { resolve: resolve as (value: unknown) => void, reject });
+      this.waiting.set(id, { resolve: resolve as (value: unknown) => void, reject, sent: EngineClient.now() });
       const envelope = { id, request } satisfies Envelope;
       if (this.worker) { this.worker.postMessage(envelope); } else { this.queued.push(envelope); }
     });
   }
+  // The clock the worker's times are on: the page's performance.now() plus its timeOrigin is the same instant.
+  private static now(): number { return performance.timeOrigin + performance.now(); }
   private started(worker: Worker) {
     this.worker = worker;
     worker.onmessage = this.receive;
@@ -68,6 +72,12 @@ export class EngineClient {
     if (message.kind !== 'reply') { this.listener(message); return; }
     const waiting = this.waiting.get(message.id);
     this.waiting.delete(message.id);
+    // The crossing, apart from the engine's own work (the owner, 13 December: does our profiling capture the
+    // serialization across the boundary?): to the worker (sent, cloned, queued), in it, and back (cloned, received).
+    if (waiting && message.at) {
+      const [received, replied] = message.at;
+      Timings.crossed({ to: received - waiting.sent, worker: replied - received, back: EngineClient.now() - replied });
+    }
     if (message.error !== undefined) { waiting?.reject(new Error(message.error)); }
     else { waiting?.resolve(message.value); }
   };
