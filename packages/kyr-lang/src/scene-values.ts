@@ -4,6 +4,8 @@ import { ModuleSource, type Provenance } from './module-source';
 import { ModuleWriter } from './module-writer';
 import { TemplatedPredicates } from './templated-predicates';
 import { DeclaredLines } from './declared-lines';
+import { PersonParser } from './person-parser';
+import { Guards } from './guards';
 
 // The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut; the census of
 // generated Kyr, doc/architecture/mission-22/beta/generated-kyr-census.md): a difficulty, its easing, a counter, a
@@ -88,7 +90,10 @@ export class SceneValues {
       ...t.otherwise ? { otherwise: t.otherwise } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
       requires: { kind: 'and', left: TemplatedPredicates.topic(t.with, false, ModuleParser.predicate),
         right: this.condition(t.when) },
-      success: t.success, failure: [], cost: 1, time: 0 } as unknown as Operator & { once: true };
+      // What is learnt by asking is told by whom it was asked of (PersonParser.told), its guards read, as the parser
+      // lowers a Topic's discussing (ModuleParser.Topic).
+      success: PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), t.with),
+      failure: [], cost: 1, time: 0 } as unknown as Operator & { once: true };
     return DeclaredLines.padded(ModuleSource.value({ ...t.once ? { field: { field: 'action' as const, value } }
       : { action: value }, kyr, provenance: this.of('Topic') }), kyr);
   }

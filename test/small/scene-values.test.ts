@@ -23,7 +23,7 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'carries: 3 matches', 'f
   '* Force the door [brawn against the door 15, or 10 when Moll is free; 1 minute]', '    *It gives.* (Moll is free) -> back',
   '---', 'SCENE THE HALL at hall after the cell', '*A long hall.*', '* Wait [1 minute]', '    *Nothing.* -> back',
   // And the pages' own (OR-8390): a talk's beat, a predicament played once.
-  '---', 'SCENE moll-talk at cell with moll', 'MOLL. Who are you?', 'PROTAGONIST. A friend.', 'MOLL. Prove it.',
+  '---', 'SCENE moll-talk at cell with moll', 'MOLL. Who are you?', 'PROTAGONIST. A friend.', 'MOLL. Prove it. (learn the_ring)',
   '---', 'SITUATION the-bars at cell once', 'The bars are loose.', '> Pull them: they give. -> the hall',
   // And a page's beats (OR-8392): an Event told by who speaks, its act and its link values; a Rule of the world's.
   '---', 'SCENE THE DOOR at hall', '*An iron door.*', '* when Moll is free:', '    MOLL. Out. (+2 gold) -> back',
