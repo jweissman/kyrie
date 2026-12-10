@@ -830,3 +830,22 @@ Feature: Architecture and layers
       its ratchet lowered. The Actions wait: their check, time, cost, press and once are the dialect's own parts
     When: M22-beta, Instruments
 
+  @OR-8394 @P2 @requirement
+  Scenario: A page's choices handed to the compiler as Actions of values, each placed at its script's line
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: writes no Kyr for its head, and the module is the same fact for fact as its Kyr would make it
+    Sources: OR-8390's order (the coordinator's round 14, 10 December)
+    Status: closed (10 Dec, actions-1210): a page's choices (SceneOptions' `*` rows) are Actions of values
+      (SceneValues.action: the parser's own Action, its parts assigned in the order its Kyr writes them, as
+      ModuleParser.Action assigns them: its speaker, its cost's words, its press, its condition, its minutes, its check,
+      what it does on success and on failure, read by Guards as the parser reads them, its words, once), what it does
+      its counter spent, its acts' changes and its pages opened. A choice whose parts the dialect's phrases give, or a
+      time in hours, stays its Kyr. A scene's value is now placed as its line parsed is, by its script's line and column
+      (ModuleMade, DeclaredLines keeping a value's line as wide as its indent), so an act's identity keeps the line its
+      author wrote; only its calls' and types' spans are its twin's. The module and its sites fact for fact as its Kyr's
+      (test/small/scene-values, a choice with every part); a fault in a choice's condition said at its line
+      (scene-diagnostics: cellar.scene:17:1). Read back 140 -> 132, its ratchet lowered. A SITUATION's `>` choices
+      remain its Kyr: they are the next
+    When: M22-beta, Instruments
+

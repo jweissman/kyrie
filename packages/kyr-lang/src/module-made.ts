@@ -46,7 +46,10 @@ export class ModuleMade {
       i => sites.during({ field: fields[i]!.field, at: starts[i]! }, DeclarationSites.primary(fields[i]!),
         fields[i]!.typeSpans,
         () => locate(i, () => ModuleDeclarations.declare(context, module, fields[i]!, into))),
-      (d, place) => sites.during({ field: d.kind, at: d.at, generator: d.generator }, d.name, undefined, place));
+      // A scene's value stands where its script's line was (DeclaredLines, OR-8394): placed as a parsed line is, by
+      // its line and column; a generator's, by its generator.
+      (d, place) => sites.during({ field: d.kind, at: d.at, ...d.generator.startsWith('scene/') ? {}
+        : { generator: d.generator } }, d.name, undefined, place));
     return ModulePhases.bound({ parsed: at, module, information, sites });
   }
   private static conform(context: VocabularyContext, bound: BoundUnit): ConformedModule {

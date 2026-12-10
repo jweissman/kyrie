@@ -182,3 +182,10 @@ changes and its pages opened. A value that stands for several lines (a Topic's) 
 (DeclaredLines.padded), and its twin takes them back, so every line keeps its number. A row that puts a check
 (Resolve) stays its Kyr until the Actions' parts are values. Read back 147 -> 140.
 
+## A page's choices (actions-1210, OR-8394)
+
+A page's `*` choices are Actions of values, their parts assigned as ModuleParser.Action assigns them. A scene's value
+is now placed by its line and column as a parsed line is (no generator on its site), so an act's identity keeps the
+line its author wrote; only its calls' and types' spans are its twin's. Read back 140 -> 132. Next: a SITUATION's `>`
+choices (ScenePages.situation), then the Persons and Things.
+

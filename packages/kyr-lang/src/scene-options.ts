@@ -200,14 +200,24 @@ export class SceneOptions {
       ...acts.needs];
     const id = r.id ?? this.named(by.label, at), parts = [...new Set([...acts.parts, ...worse.parts])];
     at.origins[id] = { file: at.file, line: option.line };
-    ScenePages.emit(at, option.line, [`Action ${id}(actor: group) ${JSON.stringify(by.label)}${r.once ? ' once' : ''} {`,
-      ...r.speaker ? [`  Speaker ${r.speaker}.`] : [], ...r.about ? [`  Description ${JSON.stringify(r.about)}.`] : [],
-      ...r.press ? [`  ${r.press}`] : [], `  Requires ${requires.join(' and ')}.`, ...r.time ? [`  ${r.time}`] : [],
-      ...r.resolve ? [`  ${r.resolve}`] : [], ...parts.map(x => `  ${x}`),
-      ...success.length ? [`  On success { ${success.join(' ')} }`] : [],
-      ...failure.length ? [`  On failure { ${failure.join(' ')} }`] : [],
-      ...told.text ? [`  Result ${JSON.stringify(told.text)}.`] : [],
-      ...failed.text ? [`  Otherwise ${JSON.stringify(failed.text)}.`] : [], '}'].join('\n'));
+    // As values where all of it is (OR-8394): its acts' changes, its counter spent, its links' pages opened.
+    const spent = by.spends ? [SceneValues.spent(by.spends)] : [];
+    const won_ = SceneOptions.done(spent, acts.changes, this.leads(p.success?.branch.link ?? option.link, at, 'actor'));
+    const lost_ = r.resolve ? SceneOptions.done(spent, worse.changes, this.leads(p.failure?.branch.link, at, 'actor'))
+      : [];
+    ScenePages.emit(at, option.line, SceneValues.action({ id, label: by.label, once: r.once,
+      requires: requires.join(' and '), parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {}, ...r.about ? { about: r.about } : {},
+      ...r.press ? { press: r.press } : {}, ...r.time ? { time: r.time } : {},
+      ...r.resolve ? { resolve: r.resolve } : {},
+      ...told.text ? { result: told.text } : {}, ...failed.text ? { otherwise: failed.text } : {},
+      ...won_ && lost_ ? { values: { success: won_, failure: lost_ } } : {} }));
+  }
+  // What a choice does as changes: its counter spent, its acts', its pages opened; none where any of it is not.
+  private static done(spent: (Change | undefined)[], acts: Change[] | undefined, leads: readonly string[])
+    : Change[] | undefined {
+    const opened = leads.map(l => SceneValues.fact(l));
+    return acts && spent.every(Boolean) && opened.every(Boolean) ? [...spent, ...acts, ...opened] as Change[]
+      : undefined;
   }
   // A beat the page plays itself, when its condition holds: what is said in it (its first speaker's words, as said by
   // them), narrated, and done, and where it leads.

@@ -71,6 +71,21 @@ describe('a scene script\'s diagnostics', () => {
     } catch (e) { said = (e as Error).message; }
     expect(said).toMatch(/^cellar\.scene:16:1: Unknown function or arity: cold\(cellar\)/);
   });
+  // And in a choice's condition, the choice handed over as an Action of values (OR-8394): said at the choice's line.
+  it('says a fault in a choice\'s condition at the choice\'s line, the choice a value', async () => {
+    const cellar = ['---', 'id: cellar', 'cast: moll (Moll)', '---', '## Glossary', 'the cellar is cold: cold(cellar)', '---',
+      '## Places', 'THE CELLAR: The cellar', '---', '## Cast', 'MOLL: Moll, a prisoner (in the cellar)',
+      '    a human warrior; she', '---', 'SCENE THE CELLAR at cellar', '*A cellar.*',
+      '* Stamp your feet [when the cellar is cold; 1 minute]', '    *It helps.*', ''].join('\n');
+    const kyr = SceneLowering.texts([{ file: 'cellar.scene', text: cellar }], phrases)[0]!.kyr;
+    expect(kyr).toContain('"name":"Stamp your feet"');
+    let said = 'loaded';
+    try {
+      await Tiny.start(kyr.replace(/^Module cellar "cellar" \{/,
+        'Module cellar "cellar" {\n  Company party "You" of 1 at cellar.'), { rules: ['world'] });
+    } catch (e) { said = (e as Error).message; }
+    expect(said).toMatch(/^cellar\.scene:17:1: Unknown function or arity: cold\(cellar\)/);
+  });
   it('advises the prose rules on the line written', () => {
     const dir = mkdtempSync(join(tmpdir(), 'scene-lint-')), file = join(dir, 'street-debts.scene');
     writeFileSync(file, script.replace('SONYA. I could do better. With you.', 'SONYA. I could do better. With you. '
