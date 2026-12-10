@@ -38,7 +38,9 @@ export class CanonPorts {
     const out: { port: Port; member: string; file: string }[] = [];
     for (const file of [...new Glob('src/**/*.ts').scanSync('.')].sort()) {
       if (!this.generic(file)) { continue; }
-      for (const m of readFileSync(file, 'utf8').matchAll(/\bCanon\.(\w+)/g)) {
+      // A read is code, not a comment's word for it (the rule constants' port had counted its own comment as a read).
+      const code = readFileSync(file, 'utf8').split('\n').map(l => l.replace(/^\s*\/\/.*$/, '')).join('\n');
+      for (const m of code.matchAll(/\bCanon\.(\w+)/g)) {
         out.push({ port: this.portOf(m[1]!), member: m[1]!, file });
       }
     }
