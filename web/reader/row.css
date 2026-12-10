@@ -155,7 +155,9 @@
 /* The fill is the row's own ground revealed from its mark under a moving, feathered edge (the owner, 12 December, P0:
    "the rounded-right border treatment is being carried over … it should be a flat fill, or possibly a transparent
    gradient at the border"): a full-size layer in the row's own shape, masked to the hold's progress (--fill), so the
-   row's corners stay where they are and no rounded cap crosses it, as a layer scaled from zero had. */
+   row's corners stay where they are and no rounded cap crosses it, as a layer scaled from zero had. And no line under
+   it (the owner, 13 December): its hard underline followed the row's rounded corners up its side, thinning as it went,
+   and said again what the fill's back-light already says. */
 @property --fill { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 :root .choice-row.choice-row[data-press="hold"]::after { content: ''; position: absolute; inset: 0; z-index: -1;
   border-radius: inherit; pointer-events: none; --fill: 0%;
@@ -163,7 +165,7 @@
   mask: linear-gradient(to right, #000 calc(var(--fill) - 12%), transparent var(--fill));
   background: linear-gradient(to right, color-mix(in oklab, var(--accent, #d9b46a) 30%, transparent),
     color-mix(in oklab, var(--accent, #d9b46a) 16%, transparent));
-  border-bottom: 2px solid var(--accent, #d9b46a); transition: --fill 160ms var(--ease); }
+  transition: --fill 160ms var(--ease); }
 :root .choice-row.choice-row[data-press="hold"][data-holding]::after { --fill: 112%;
   transition: --fill var(--hold, 650ms) linear; }
 @media (prefers-reduced-motion: reduce) {
