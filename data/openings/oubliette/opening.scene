@@ -279,7 +279,7 @@ SCENE THE PIT, DARK at pit when the pit is dark
 [when no match is struck yet and your reason is the brothers' letter] WENNA (in the dark). You came over the ford at dusk with a sealed letter. Morrow saw the seal and took you for the lord's clerk, come to count our tolls.
 [when no match is struck yet and your reason is the dead man's map] WENNA (in the dark). They found a dead man's map on you at the ford, with a cross on it. Morrow thinks you came for our silver.
 [when no match is struck yet and your reason is your sister] WENNA (in the dark). You were at Father's table, asking after your sister, when Morrow's riders came in. Bad luck, stranger.
-[when no match is struck yet] WENNA (in the dark). Morrow hangs my father from our own wheel at noon. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
+[when no match is struck yet] WENNA (through the bars). Morrow hangs my father from our own wheel at noon. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
 [as felt] [when no match is struck yet] *Three dry matches in your boot. Overhead, boots on the boards: Kell, sitting on the grate.*
 [as felt] [when two matches are left] *Pitch dark. Two matches left.*
 [as felt] [when one match is left] *Pitch dark. One match left.*
