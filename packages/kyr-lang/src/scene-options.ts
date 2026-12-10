@@ -206,7 +206,8 @@ export class SceneOptions {
     const lost_ = r.resolve ? SceneOptions.done(spent, worse.changes, this.leads(p.failure?.branch.link, at, 'actor'))
       : [];
     ScenePages.emit(at, option.line, SceneValues.action({ id, label: by.label, once: r.once,
-      requires: requires.join(' and '), parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {}, ...r.about ? { about: r.about } : {},
+      requires, parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {},
+      ...r.about ? { about: r.about } : {},
       ...r.press ? { press: r.press } : {}, ...r.time ? { time: r.time } : {},
       ...r.resolve ? { resolve: r.resolve } : {},
       ...told.text ? { result: told.text } : {}, ...failed.text ? { otherwise: failed.text } : {},
@@ -229,10 +230,11 @@ export class SceneOptions {
     if (speaker && !by_) { throw new Error(`${at.file}:${speaker.line}: ${speaker.speaker} is no one the cast names`); }
     const told = this.told(beats, party), acts = SceneActs.lower(told.acts, party, told.text);
     at.counts.inline += acts.kyr;
+    ScenePages.unspent([acts], at.file, 'a beat the page plays itself', true);
     const link = [...beats].reverse().map(b => 'link' in b ? b.link : undefined).find(Boolean) ?? option.link;
     const h: Head = { ...head, when: [...head.when, SceneHeads.said(condition, at.file, option.line), ...r.when],
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };
-    const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs].join(' and ');
+    const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs];
     // Named by its first words, as a choice is by its label (Light in the hole, Captain! is light_in_the_hole_captain).
     const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' ')
       || `${at.page} ${condition}`.split(/\s+/).slice(0, 8).join(' '), at);

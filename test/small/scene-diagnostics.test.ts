@@ -88,6 +88,31 @@ describe('a scene script\'s diagnostics', () => {
     } catch (e) { said = (e as Error).message; }
     expect(said).toMatch(/^cellar\.scene:17:1: Unknown function or arity: cold\(cellar\)/);
   });
+  // And in a THING page's own line, the thing handed over as the parser's own (OR-8410): said at the author's line.
+  it('says a fault in a thing\'s own line at that line, the thing a value', async () => {
+    const cellar = ['---', 'id: cellar', '---', '## Places', 'THE CELLAR: The cellar', '---',
+      'THING stove: the stove, at cellar', 'COLD. It is cold.', 'LIT. It roars.',
+      'Change light "Light the stove" from cold to lit when cold(cellar) "Too damp".', ''].join('\n');
+    const kyr = SceneLowering.texts([{ file: 'cellar.scene', text: cellar }], phrases)[0]!.kyr;
+    expect(kyr).toContain('"name":"the stove"');
+    let said = 'loaded';
+    try {
+      await Tiny.start(kyr.replace(/^Module cellar "cellar" \{/,
+        'Module cellar "cellar" {\n  Company party "You" of 1 at cellar.'), { rules: ['world'] });
+    } catch (e) { said = (e as Error).message; }
+    expect(said).toMatch(/^cellar\.scene:10:\d+: Unknown function or arity: cold\(cellar\)/);
+  });
+  // An act a talk or an event has no line for (`Time 3.`), refused at its line, never dropped (OR-8402).
+  it('refuses time spent in a talk or an event, which it had dropped unsaid', () => {
+    const cell = (page: string[]) => SceneLowering.texts([{ file: 'cellk.scene', text: ['---', 'id: cellk',
+      'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr', 'Place cell "the cell" is room at 0, 0 indoors.',
+      '```', '*A cell.*', '* Wait', '    *Still.* (Time 2.)', ...page.length ? ['---', ...page] : []].join('\n') }], phrases);
+    expect(() => cell(['SCENE talk at cell with moll', '> Ask Moll', 'MOLL. Hm. (Time 3.)']))
+      .toThrow(/^cellk\.scene:15:\d+: \(Time 3\) is no act of a talk, which takes no time\n/);
+    expect(() => cell(['EVENT bell at cell once when true', '*A bell.* (Time 4.)']))
+      .toThrow(/^cellk\.scene:14:\d+: \(Time 4\) is no act of an EVENT page, which takes no time and puts no check\n/);
+    expect(() => cell([])).not.toThrow();
+  });
   it('advises the prose rules on the line written', () => {
     const dir = mkdtempSync(join(tmpdir(), 'scene-lint-')), file = join(dir, 'street-debts.scene');
     writeFileSync(file, script.replace('SONYA. I could do better. With you.', 'SONYA. I could do better. With you. '

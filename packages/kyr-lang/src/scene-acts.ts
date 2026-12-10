@@ -16,7 +16,9 @@ export interface SceneWhere { file: string; names: SceneNames; phrases: MercyPhr
   with?: string }
 // changes: the statements as the parser's own changes (OR-8392: a phrase's, MercyPhrases.changes; a glossary
 // phrase made so), where every one of them is one; none where any is Kyr the author wrote in place.
-export interface Lowered { statements: string[]; parts: string[]; needs: string[]; kyr: number; changes?: Change[] }
+// partAt: the line of the act that gave the first part, where a page that has no line for one says so (OR-8402).
+export interface Lowered { statements: string[]; parts: string[]; needs: string[]; kyr: number; changes?: Change[];
+  partAt?: number }
 const raw = /^(Assert|Retract|Set|Increase|Decrease|Give|Spend|Restore|Slay|Bring|If|Resolve|Time)\b/;
 export class SceneActs {
   static lower(acts: readonly SceneAct[], at: SceneWhere, told: string): Lowered {
@@ -42,10 +44,12 @@ export class SceneActs {
       if (raw.test(act.text)) {
         const s = act.text.trim().endsWith('.') || act.text.trim().endsWith('}') ? act.text.trim() : `${act.text.trim()}.`;
         (/^(Resolve|Time)\b/.test(s) ? out.parts : out.statements).push(s);
+        if (/^(Resolve|Time)\b/.test(s)) { out.partAt ??= act.line; }
         out.kyr++;
-        // The author's words read where they stand, as the statement grammar reads them (OR-8397): its changes, or
-        // none where it is a part (Resolve, Time) or the grammar refuses them as one statement.
-        const own = /^(Resolve|Time)\b/.test(s) ? undefined : StatementsInPlace.read(act.text.trim());
+        // The author's words read where they stand, as the statement grammar reads them (OR-8397): its changes, none
+        // of them where it is a part (Resolve, Time: its line's own field, OR-8399), or not where the grammar refuses
+        // them as one statement.
+        const own = /^(Resolve|Time)\b/.test(s) ? [] : StatementsInPlace.read(act.text.trim());
         changes = changes && own ? [...changes, ...own] : undefined;
         continue;
       }
@@ -56,6 +60,7 @@ export class SceneActs {
         continue;
       }
       out.statements.push(...filled.filled.statements); out.parts.push(...filled.filled.parts);
+      if (filled.filled.parts.length) { out.partAt ??= act.line; }
       if (filled.filled.needs) { out.needs.push(filled.filled.needs); }
       const own = filled.filled.statements.length ? MercyPhrases.changes(filled.phrase, filled.values) : [];
       changes = changes && own ? [...changes, ...own] : undefined;

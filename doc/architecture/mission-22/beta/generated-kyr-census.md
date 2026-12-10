@@ -254,3 +254,47 @@ is counted. Counted again:
 Written as Kyr, of these kinds: 2688 -> 438 (the ratchet scene-values.fallbacks recorded at 438). Read back 121
 unchanged. What is left: the Things (317: a THING page's own Kyr, or a thing that changes), and 119 Actions whose
 acts the statement grammar does not take as one statement or that carry a part a phrase gives, not yet sorted by cause.
+
+## The Actions sorted, the Things, and the cold cost (things-1210, OR-8399, OR-8410, OR-8403)
+
+The 119 Actions still written as Kyr, sorted by cause:
+
+| Cause | Actions |
+|---|---:|
+| a part `Time N.` (watches said bare: Time 1 44, Time 0 22, Time 2 21, Time 6 13, Time 36 9, Time 12 4, the rest 6) | 119 |
+| several statements in one act | 0 |
+| the statement grammar refusing an act | 0 |
+| a Resolve the dialect cannot hand over | 0 |
+
+The one cause is the cheapest: a bare `Time N.` is the parser's own time, as StatementParser.Time reads it (OR-8399).
+Then the Things: a THING page's head, states and own lines, and a set's thing that changes, each read as the grammar
+reads a ThingSite or a ThingPart where it stands (OR-8410). Counted again:
+
+| Kind | As values | As Kyr |
+|---|---:|---:|
+| Action | 189 -> 308 | 0 |
+| Topic | 1884 | 0 |
+| Observe | 2542 | 1 |
+| Event | 32 | 0 |
+| Rule | 2555 | 1 |
+| Place | 4 | 0 |
+| Thing | 0 -> 317 | 0 |
+| Entity | 16 | 0 |
+| Relation | 21 | 0 |
+| Measure | 1 | 0 |
+
+Written as Kyr, of these kinds: 438 -> 2 (the ratchet scene-values.fallbacks recorded at 2: an observation whose
+condition is a slot the world fills, and one rule). Read back 121 unchanged.
+
+The cold cost. inplace-1210 failed test/adventure-library twice on CI (30.9 s against 30 s). The in-place reading
+itself is 3842 grammar matches, 0.26 s of a cold lowering of the corpus, one match each already. The rest was the
+values: 2341 more conditions read whole, each made of pieces the head had already read to check them. Each condition
+is now read once and kept (SceneConditions), and a line's joined conditions are made from what each piece was read as.
+On a fresh parse store, the spec takes 10.0-10.2 s on base, 10.9-11.1 s on inplace-1210 and 9.9-10.4 s here. On CI the
+spec is bimodal whatever the branch: suite shards run their files `--parallel`, so it took 15.5-16.2 s on two runs and
+27.3-29.6 s on four others. inplace-1210's 30.9 s was its slow mode plus 8%, not a doubling.
+
+And a differential oracle over the whole corpus (test/scene-values-corpus; `scene-values.ts --differences`): every
+script lowered with its values and as their Kyr, both parsed, fact for fact. It found OR-8406 on main: 121 rows whose
+phrase's Give the values counted in gifts where the Kyr hands it over. It also found OR-8407 (two scripts that were all
+values placed by the first one). Columns are read apart (OR-8408, wanted).

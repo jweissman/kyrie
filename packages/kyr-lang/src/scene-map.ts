@@ -27,9 +27,12 @@ export class SceneMap {
   }
   // The same lowering as the parser reads it, its values parted out (DeclaredLines: each value's line left empty, so
   // every other line where it was): placed as the lowering is (OR-8390).
+  // Set again as each is read: lowerings all of whose lines are values part to the same blank lines (a folder's
+  // scripts of one length), and the first one's had been what the next was placed by (OR-8407: an act of
+  // long-raven-song.scene said written in long-pool.scene).
   static alias(kyr: string, parted: string): void {
     const kept = this.kept.size ? this.kept.get(kyr) : undefined;
-    if (kept && !this.kept.has(parted)) { this.kept.set(parted, kept); }
+    if (kept && this.kept.get(parted) !== kept) { this.kept.set(parted, kept); }
   }
   // How a kept Kyr is read again for its records (DeclarationSites: where its names were declared and its calls
   // written, the symbol table's ground) when a fault must be placed: the parser's syntax alone, set by ModuleParser as
@@ -83,6 +86,12 @@ export class SceneMap {
   // has no line of its own: said at the script line that wrote it, where a script lowered into that module did (its
   // acts and rules declared among the module's, by their local names, as its parse declared them) and called it at one
   // place, as its parse placed that call (OR-700's references, exact spans; no reading of the Kyr's text).
+  // Whose lowering a module is, by what it declares: its acts, its rules, and its things (a change's condition is a
+  // thing's: OR-8404).
+  static owned(module: Module): string[] {
+    return [...module.actions.map(a => a.id), ...(module.rules ?? []).map(r => r.id),
+      ...module.entities.filter(e => e.type === 'thing').map(e => e.id)];
+  }
   static placed(message: string, ids: readonly string[]): string {
     if (/^\S+:\d+:\d+: |Line \d+, col \d+/.test(message)) { return message; }
     const name = /: (\w+)\(/.exec(message)?.[1];
@@ -95,7 +104,7 @@ export class SceneMap {
       if (read.has(k)) { continue; }
       read.add(k);
       const text = k.twin ?? kyr, module = this.placing(k, kyr), sites = module?.sites;
-      if (!sites || !sites.declared.some(d => (d.namespace === 'act' || d.namespace === 'rule') && local.has(d.name))) {
+      if (!sites || !sites.declared.some(d => /^(act|rule|entity)$/.test(d.namespace) && local.has(d.name))) {
         continue;
       }
       SymbolReferences.of(module!).forEach((r, i) => {

@@ -1,4 +1,5 @@
 import { Grammars } from './grammars';
+import { SceneConditions } from './scene-conditions';
 import { SceneNames } from './scene-names';
 import type { Beat, Seam, ScenePage } from './scene-types';
 import type { SceneGlossary } from './scene-glossary';
@@ -51,14 +52,12 @@ export class SceneHeads {
   static said(text: string, file: string, line: number): string {
     return this.glossary ? this.glossary.condition(text.trim(), line) : this.checked(text, file, line).trim();
   }
-  // The conditions already read as Kyr predicates: an adventure says many alike (not benighted(party)).
-  private static readonly predicates = new Set<string>();
+  // Read as the parser reads a predicate, and kept (SceneConditions: an adventure says many alike, not
+  // benighted(party)), for the line that joins it to be made of what it was read as (OR-8403).
   static checked(text: string, file: string, line: number): string {
-    if (this.predicates.has(text)) { return text; }
-    if (Grammars.kyr.match(text, 'Predicate').failed()) {
+    try { SceneConditions.piece(text); } catch {
       throw new Error(`${file}:${line}: [${text}] is not a Kyr condition: ${Grammars.why(text, 'Predicate')}`);
     }
-    this.predicates.add(text);
     return text;
   }
   // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, and `id <name>` (what a choice is

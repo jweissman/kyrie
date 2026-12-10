@@ -51,35 +51,43 @@ export class SceneSets {
     return out.map(w => `${w.kyr.join(' ')}.`);
   }
   private static things(beats: readonly Beat[], file: SceneFile, names: SceneNames): string[] {
-    const out: { id: string; name: string; at: string; states: { id: string; text: string }[]; parts: string[] }[] = [];
+    type Part = { field: string; value: unknown };
+    const out: { id: string; name: string; at: string; lines: string[]; parts: Part[] }[] = [];
     for (const b of beats) {
       if (b.kind === 'speech') {
         const id = names.thing(b.speaker);
         if (!id) { throw new Error(`${file.file}:${b.line}: ${b.speaker}: no thing the front matter's things name`); }
         const at = b.acts.map(a => a.text).find(t => /^(in|on|at)\s/.test(t));
         if (!at) { throw new Error(`${file.file}:${b.line}: ${b.speaker}: where it is ((in the cellar))`); }
-        out.push({ id, name: b.words.trim(), at: SceneNames.ident(at.replace(/^(in|on|at)\s+/, '')), states: [],
+        out.push({ id, name: b.words.trim(), at: SceneNames.ident(at.replace(/^(in|on|at)\s+/, '')), lines: [],
           parts: [] });
       } else if (b.kind === 'plain' && out.length) {
         const state = /^(\w+):\s*(.+)$/.exec(b.text);
         if (!state) { throw new Error(`${file.file}:${b.line}: a state is <its name>: <what it looks like>`); }
-        out.at(-1)!.states.push({ id: state[1]!, text: state[2]!.trim() });
+        out.at(-1)!.lines.push(`State ${state[1]!} ${JSON.stringify(state[2]!.trim())}.`);
+        out.at(-1)!.parts.push({ field: 'state', value: { id: state[1]!, flags: [], text: state[2]!.trim() } });
       } else if (b.kind === 'option' && out.length) {
-        out.at(-1)!.parts.push(this.change(b, file));
+        const change = this.change(b, file);
+        out.at(-1)!.lines.push(change.kyr); out.at(-1)!.parts.push(change.part);
       }
     }
-    return out.map(t => SceneValues.thing(t));
+    return out.map(t => SceneValues.thing({ id: t.id, name: t.name, head: `at ${t.at}`, lines: t.lines,
+      values: { site: { anchor: 'at', id: t.at }, parts: t.parts } }));
   }
   // `* Cut the bell-rope [taut to cut; when <words>; refused: …]`: a change from one state to another, made while the
   // condition holds, and what is said where it does not.
-  private static change(b: Extract<Beat, { kind: 'option' }>, file: SceneFile): string {
+  private static change(b: Extract<Beat, { kind: 'option' }>, file: SceneFile):
+    { kyr: string; part: { field: string; value: unknown } } {
     const items = b.guards.flatMap(g => g.split(';')).map(g => g.trim());
     const move = items.map(i => /^(\w+)\s+to\s+(\w+)$/.exec(i)).find(Boolean);
     if (!move) { throw new Error(`${file.file}:${b.line}: ${b.label}: which state to which ([taut to cut])`); }
     const when = items.find(i => i.startsWith('when '))?.slice(5);
     const refused = items.find(i => i.startsWith('refused:'))?.slice(8).trim();
-    const condition = when ? ` when ${SceneHeads.said(when, file.file, b.line).replace(/\byou\b/g, 'party')}` : '';
-    return `Change ${move[2]} ${JSON.stringify(b.label)} from ${move[1]} to ${move[2]}${condition}`
-      + `${refused ? ` ${JSON.stringify(refused)}` : ''}.`;
+    const said = when ? SceneHeads.said(when, file.file, b.line).replace(/\byou\b/g, 'party') : undefined;
+    // As the parser makes a ChangePart: made only while its condition holds, and why not while it does not (OR-8410).
+    const part = { field: 'change', value: { id: move[2]!, label: b.label, from: move[1]!, to: move[2]!,
+      ...said ? { when: SceneValues.condition(said), ...refused ? { why: refused } : {} } : {} } };
+    return { kyr: `Change ${move[2]} ${JSON.stringify(b.label)} from ${move[1]} to ${move[2]}`
+      + `${said ? ` when ${said}` : ''}${refused ? ` ${JSON.stringify(refused)}` : ''}.`, part };
   }
 }

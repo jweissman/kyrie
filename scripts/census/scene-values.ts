@@ -4,10 +4,11 @@
 // a declaration of a kind the dialect hands over as values that was written as Kyr all the same (its condition holds
 // a slot the world fills, a part a phrase gives, an author's own Kyr in place): held by a ratchet that only falls
 // (ratchets.json's scene-values.fallbacks, test/scene-values-census), a fall written back by --write.
-//   bun scripts/census/scene-values.ts [--write] [--json]
+//   bun scripts/census/scene-values.ts [--write] [--json] [--differences]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { DeclaredLines, SceneLowering, SceneModules } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, ModuleSource, SceneLowering, SceneModules } from 'kyr-lang';
+import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { SceneTexts } from '../../src/cli/scene-texts';
 import { Ratchets } from '../ratchet-ledger';
 
@@ -44,9 +45,48 @@ export class SceneValuesCensus {
     const fallbacks = this.pages.reduce((n, k) => n + (kyr[k] ?? 0), 0);
     return { values, kyr, fallbacks, folders };
   }
+  // Every script lowered with its values and as their Kyr (ModuleSource.asText), each module parsed both ways: the
+  // declarations whose parses differ, fact for fact (OR-8406), where a value's line has no column of its own (where
+  // its characters begin; an act it names said at its line's first column, not its own: OR-8408). Those the canon's
+  // vocabulary alone does not read (a module's own kinds of item) are counted apart.
+  static differences(): { same: number; differ: string[]; unread: number } {
+    const phrases = SceneTexts.phrases(this.root), out = { same: 0, differ: [] as string[], unread: 0 };
+    for (const dir of this.dirs()) {
+      const files = readdirSync(dir).filter(f => SceneModules.is(f)).sort()
+        .map(f => ({ file: relative(this.root, join(dir, f)), text: readFileSync(join(dir, f), 'utf8') }));
+      let values, text;
+      try { [values, text] = [this.lowered(files, phrases, false), this.lowered(files, phrases, true)]; } catch {
+        continue;
+      }
+      for (const [i, m] of values.entries()) {
+        let x: Record<string, unknown>, y: Record<string, unknown>;
+        try { [x, y] = [this.parsed(m.kyr), this.parsed(text[i]!.kyr)]; } catch { out.unread++; continue; }
+        const keys = [...new Set([...Object.keys(x), ...Object.keys(y)])]
+          .filter(k => this.unplaced(x[k]) !== this.unplaced(y[k]));
+        if (keys.length) { out.differ.push(`${m.file}: ${keys.join(', ')}`); } else { out.same++; }
+      }
+    }
+    return out;
+  }
+  private static lowered(files: { file: string; text: string }[], phrases: ReturnType<typeof SceneTexts.phrases>,
+    asText: boolean) {
+    ModuleSource.asText = asText;
+    try { return SceneLowering.lower(files, phrases).modules; } finally { ModuleSource.asText = false; }
+  }
+  private static parsed(kyr: string): Record<string, unknown> {
+    return ModuleParser.parseWithin(CanonVocabulary.context(), kyr) as unknown as Record<string, unknown>;
+  }
+  // A file said from the root as from where it runs: a parse kept by its Kyr keeps the file its first reader named
+  // (OR-8409).
+  private static unplaced(x: unknown): string {
+    const root = `${this.root}/`;
+    return JSON.stringify(x, (k, v: unknown) => ['at', 'end', 'column', 'references', 'signatureTypes'].includes(k)
+      ? undefined : k === 'file' && typeof v === 'string' && v.startsWith(root) ? v.slice(root.length) : v) ?? '';
+  }
   static main(args: string[]): void {
     const c = this.count();
     if (args.includes('--json')) { console.log(JSON.stringify(c)); return; }
+    if (args.includes('--differences')) { console.log(this.differences()); return; }
     for (const k of this.kinds) { console.log(`${k.padEnd(10)} values ${String(c.values[k] ?? 0).padStart(5)}   Kyr ${c.kyr[k] ?? 0}`); }
     console.log(`${c.folders} folders; written as Kyr of the kinds handed over as values (${this.pages.join(', ')}): `
       + `${c.fallbacks}`);
