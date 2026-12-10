@@ -30,6 +30,8 @@ describe('a scene script\'s diagnostics', () => {
   it('says a name the compiler does not know at the script line that wrote it, in a guard or an act', async () => {
     expect(await fails(script.replace('[when knows(party, ledger)]', '[when knowz(party, ledger)]')))
       .toMatch(/^street-debts\.scene:40:9: Unknown function or arity: knowz\(party, ledger\)/);
+    // An author's Kyr in place, read where it stands into a value (OR-8397), its fault still at its own column.
+    expect(lowered(script.replace('(+5 gold)', '(Assert nonesuch(party).)'))).toContain('"name":"nonesuch"');
     expect(await fails(script.replace('(+5 gold)', '(Assert nonesuch(party).)')))
       .toMatch(/^street-debts\.scene:22:9: Unknown function or arity: nonesuch\(party\)/);
     // And in an observation's condition, the observation handed to the compiler as a value (OR-8391): placed by its

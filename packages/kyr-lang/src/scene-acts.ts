@@ -3,6 +3,7 @@ import { SceneNames } from './scene-names';
 import type { SceneAct, Seam } from './scene-types';
 import { SceneHeads } from './scene-heads';
 import { SceneValues } from './scene-values';
+import { StatementsInPlace } from './statements-in-place';
 import type { Change } from './module';
 
 // A scene's acts (the interstitials an author writes in parentheses), each lowered by the first Mercy phrase whose
@@ -41,7 +42,11 @@ export class SceneActs {
       if (raw.test(act.text)) {
         const s = act.text.trim().endsWith('.') || act.text.trim().endsWith('}') ? act.text.trim() : `${act.text.trim()}.`;
         (/^(Resolve|Time)\b/.test(s) ? out.parts : out.statements).push(s);
-        out.kyr++; changes = undefined;
+        out.kyr++;
+        // The author's words read where they stand, as the statement grammar reads them (OR-8397): its changes, or
+        // none where it is a part (Resolve, Time) or the grammar refuses them as one statement.
+        const own = /^(Resolve|Time)\b/.test(s) ? undefined : StatementsInPlace.read(act.text.trim());
+        changes = changes && own ? [...changes, ...own] : undefined;
         continue;
       }
       const filled = this.phrase(act, at, told);

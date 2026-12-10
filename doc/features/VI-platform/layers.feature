@@ -882,3 +882,29 @@ Feature: Architecture and layers
       3550 -> 2688; read back 123 -> 121
     When: M22-beta, Instruments
 
+  @OR-8397 @P2 @requirement
+  Scenario: An author's Kyr written in place as an act, read where it stands into the parser's own changes
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: reads an author's Kyr in place as the statement grammar does, in a choice, a talk and an event
+    Sources: OR-8360; the coordinator's round 17 (10 December)
+    Status: closed (10 Dec, inplace-1210): an act's Kyr in place is matched by the Kyr statement grammar as written
+      (StatementsInPlace.read: a Consequence, else a Change) into the parser's own changes, no statement assembled as
+      text; what the grammar refuses, and Resolve and Time, stay Kyr and are counted. Over the corpus: Actions 77 ->
+      189 as values (119 Kyr), Topics 1437 -> 1884 (0 Kyr), Rules 864 -> 2555 (1 Kyr). Written as Kyr 2688 -> 438
+      (scene-values.fallbacks); read back 121 unchanged
+    When: M22-beta, Instruments
+
+  @OR-8398 @P2 @defect
+  Scenario: A lowered script's fault is placed at its line on a start whose compiled modules were kept
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: says a name the compiler does not know at the script line that wrote it, in a guard or an act
+    Sources: found in inplace-1210 (10 December): the spec alone, on a warm parse store, said `Unknown function or
+      arity: knowz(party, ledger)` with no place, on base 4e4201423 as well; the whole file passed, a test before it
+      having read a script within its vocabulary
+    Status: closed (10 Dec, inplace-1210): a module's own files compiled before (CompiledModules) are told to SceneMap
+      within the vocabulary they would have been read in, so the twin is read again to place the fault; the spec
+      alone passes cold and warm
+    When: M22-beta, Instruments
+

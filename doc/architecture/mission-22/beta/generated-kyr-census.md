@@ -230,3 +230,27 @@ saying what an act does. The dialect keeps it as text by design. Reading it into
 author wrote, so it is allowed, and it would retire most of what is left: the decision for the next cut, before the
 cast's Persons.
 
+
+## An author's Kyr in place (inplace-1210, OR-8397)
+
+An act's Kyr in place (`(Assert lit(cell).)`, `(If lit(cell), Assert seen(actor).)`) is read where it stands by the Kyr
+statement grammar, exactly as the author wrote it, into the parser's own changes: nothing is generated around it, and
+its spans are the author's line and column in the .scene file. What the grammar refuses as one statement stays Kyr and
+is counted. Counted again:
+
+| Kind | As values | As Kyr |
+|---|---:|---:|
+| Action | 189 | 119 |
+| Topic | 1884 | 0 |
+| Observe | 2542 | 1 |
+| Event | 32 | 0 |
+| Rule | 2555 | 1 |
+| Place | 4 | 0 |
+| Thing | 0 | 317 |
+| Entity | 16 | 0 |
+| Relation | 21 | 0 |
+| Measure | 1 | 0 |
+
+Written as Kyr, of these kinds: 2688 -> 438 (the ratchet scene-values.fallbacks recorded at 438). Read back 121
+unchanged. What is left: the Things (317: a THING page's own Kyr, or a thing that changes), and 119 Actions whose
+acts the statement grammar does not take as one statement or that carry a part a phrase gives, not yet sorted by cause.
