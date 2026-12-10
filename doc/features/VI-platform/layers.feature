@@ -747,5 +747,10 @@ Feature: Architecture and layers
   @OR-8360 @P2 @requirement
   Scenario: No generated Kyr in the parser or the runtime's core
     Wanted: The core never writes Kyr as text to read it back: a script's lowering (SceneLowering, its difficulties and rules written as `Entity …`/`Rule …` strings), a template's expansion and the world assembler's modules made as Kyr source become structured declarations handed to the compiler, so the parser reads only what an author wrote; generated Kyr, where any is kept, lives outside the core as an author's tool. Measured first: every place in packages/kyr-lang/src and the runtime that builds Kyr text, counted by a census that only falls. Acceptance: the census at zero in the parser and the runtime's core; the scene dialect and the assembler compiling with no Kyr text between them and the compiler | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md: "less generated code, certainly none in the parser/runtime core"; corrected the same evening: "I really meant no generated Kyr, not generated Ohm")
+    Note: measured (9 Dec, scene-traps-1209): scripts/census/generated-kyr.ts finds 197 sites in the core (kyr-lang 120,
+      world 76, campaign 1, session 0) and 89 lines filling a .kyrt template; 161 of the sites are read back (less
+      ModuleWriter's printer, 34, and ModuleSource's twins, 2). The scene lowering is 79 of them. First cut: its head
+      declarations (difficulties, eased rules, counters, claims, glossary flags and queries, the open and done flags:
+      9 sites) handed as ModuleSource Declared values (doc/architecture/mission-22/beta/generated-kyr-census.md)
     Status: open (12 Dec)
     When: M23, Instruments

@@ -1,0 +1,104 @@
+# Generated Kyr in the core: a census (OR-8360)
+
+9 December, the maturity track (scene-traps-1209). Measured only: nothing changes here.
+
+The owner, 12 December: "less generated code, certainly none in the parser/runtime core", and the same evening, "I
+really meant no generated Kyr, not generated Ohm". So the core must not write Kyr as text in order to read it back.
+This census counts the places that do. It covers the language (packages/kyr-lang/src) and the runtime's core
+(src/campaign, src/world, src/session).
+
+Run it with `bun scripts/census/generated-kyr.ts [--list] [--json]`.
+
+## What it counts
+
+A site is a string or template literal in code (not in a comment) that begins the way a Kyr declaration or statement
+begins: a declaration word followed by its name and a Kyr mark (`Entity ${dc}: difficulty …`, `Rule ${id} when …`,
+`Observe ${id} at …`), or a statement word followed by a call or a value (`Assert at(${who}, ${place}).`,
+`Requires ${…}.`, `On success { … }`). Two kinds of literal look like Kyr and are left out:
+
+- diagnostics: an Error's words, and English after the name (`Situation ${r.name} has no Turn`);
+- labels: a declaration's name on its own (`` `Rule ${r.id}` ``), handed to Guards.read or ModuleCompiler for its
+  messages.
+
+Each line that names a Kyr template (`*.kyrt` in data/generation, filled as text) is counted apart, as a second figure.
+
+The count is a floor. A generator that builds a declaration out of fragments (`when ${…}`, `${q(text)}`) counts once,
+at the literal that begins it. The runtime figure, how many declarations a drawn world writes as text and then parses,
+is the quality gate's GeneratedText (scripts/quality/generated-text.ts): on 7 December it was 3 738 of 10 915 on s0.
+
+## The numbers (main at ec0dabefb, with this branch)
+
+| area | sites | files | lines naming a .kyrt |
+|---|---:|---:|---:|
+| kyr-lang | 120 | 17 | 0 |
+| campaign | 1 | 1 | 0 |
+| world | 76 | 30 | 89 (66 files) |
+| session | 0 | 0 | 0 |
+| **core** | **197** | **48** | **89** |
+
+The kyr-lang sites, grouped:
+
+| group | sites | read back? |
+|---|---:|---|
+| the scene lowering (scene-pages 27, scene-options 19, scene-cast 14, scene-lowering 4, scene-sets 4, scene-acts, -claims, -glossary, -told 2 each, scene-aims, -counters, -stakes 1 each) | 79 | yes: SceneModules.lower hands the text to ModuleParser (module-files.ts:18, stock-openings.ts:122) |
+| module-writer.ts, the printer of a Module as Kyr | 34 | no: its users are tools and the handbook (inspect-tool, kyr-doc, why-process, fate-chain-lint), plus Guards' messages |
+| mercy-phrases.ts (3), mercy-macros.ts (1): a phrase or macro's use written as a one-act module, then parsed | 4 | yes |
+| module-source.ts: the Kyr twin of a declared value (Observe, Entity) | 2 | no: written beside the value for inspection and the differential harness (test/generated-ir), never parsed |
+| template-shapes.ts: a template's lines wrapped in `Module t "t" { … }` and split | 1 | yes |
+
+In campaign the one site is single-module.ts:24, the tiny world's `Module ${id} …` wrapper (test/support/tiny). It is
+read back, but it wraps an author's text and generates no content.
+
+The world's 76 sites are its writers. The most are in reference-settlement.ts (12), settlement-writer.ts (6),
+region-writer.ts, region-gates.ts, region-stock.ts and deep/deep-rivals.ts (4 each), and deep-argument.ts,
+deep-rooms.ts, deep-sites.ts, region-works.ts and tract-values.ts (3 each). The 89 `.kyrt` lines are where the
+world's templates (78 in data/generation) are filled as text. Everything the world writes reaches the bundle, and is
+parsed there except what ModuleSource hands as values (DeclaredValues).
+
+So **161** sites write Kyr that the core reads back: 197, less the 34 of the printer and the 2 twins. Then come the 89
+template fills.
+
+## Findings
+
+1. **The scene lowering is the language's own generated Kyr, and the largest family in the parser's package.** It
+   writes every page as World Kyr text (`Action …`, `Topic …`, `Observe …`, `Event …`), then the module's head
+   declarations, which have no script line of their own (map line 0): the difficulties
+   (`Entity dc_…: difficulty …`), the eased rules (`Rule dc_…_eased when …`), the counters (`Measure … Initially Set
+   …`), the glossary's flags and queries (`Relation … private.`, `Query said_… means …`), the claims and facts
+   (`Entity …: claim|fact …`) and the open and done flags. SceneMap then has to map the parser's errors back to the
+   script line by line, and the lint knows a page only by lowering it to text and parsing that.
+2. **The values channel already exists.** ModuleSource's Declared (observation, action, passage, initial, field)
+   carries a value with its provenance, and DeclaredValues declares it in its place among the text's declarations.
+   The world's writers use it, so far for an Observe, a Topic, a tract's Passage and Place, and Initially. The scene
+   lowering does not use it at all.
+3. **The printer is not the problem.** ModuleWriter (34 sites) prints a Module for people and tools. It is a
+   presentation, and nothing reads it back in play. It can stay as the author's tool the requirement allows.
+4. **Mercy's phrase and macro checks** write a one-act module as text to parse a phrase's use (4 sites). They are
+   small and local, and they go once the act parts can be handed as values.
+
+## Recommended first cut
+
+The first cut is **the scene lowering's head declarations, handed as values** (scene-options.ts's difficulty and
+eased rule, scene-counters.ts, scene-claims.ts, the glossary's flags and queries, and the lowering's open and done
+flags: 9 sites):
+
+- They are already kept apart from the page text, in `PageWhere.declared` and in the `flags` that head each module,
+  with no script line, so no diagnostic depends on where they sit in the text.
+- Each is one declaration of a kind the parser already makes: an Entity, a Relation, a Measure with its Initially
+  Set, a Query, a Rule. Each becomes a `Declared` `field` value (or an `initial`) with provenance
+  `{ generator: 'scene', construct }`.
+- It proves the channel for the scene dialect without touching the page lowering or SceneMap. The difficulty strings
+  are the known case (`Entity ${dc}: difficulty …. Initially Set toBeat(${dc}) to ${n}.` and the eased `Rule`), so
+  OR-8360's acceptance can begin there.
+
+The order after that, by sites:
+
+1. The page declarations (scene-pages and scene-options, the other 44 sites), each a Declared `action`,
+   `observation` or `field` with the script's line as its provenance. SceneMap's line mapping then becomes the provenance itself.
+2. The cast and sets (scene-cast and scene-sets, 18 sites): a Person and a Place are already DeclaredField kinds.
+3. Mercy's phrase and macro checks (4 sites).
+4. The world's writers, by bytes, following the GeneratedText ratchet (reference-settlement first, the reference
+   game's own), then the `.kyrt` families. Those need a template form that fills values, not text (OR-8055).
+
+A ratchet that only falls fits once the first cut lands: this census's 161 read-back sites, held in ratchets.json.
+It is not held yet, because this round changes nothing.
