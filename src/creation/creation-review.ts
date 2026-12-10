@@ -36,7 +36,7 @@ export class CreationReview {
   // _document_ all the different ways we ask you to commit (ie short press/single tap, long press, 'ultralong' press"):
   // first the steps a press takes, then those a hold takes, and last the long hold that makes the life.
   static readonly hows = { tap: 'Press one to choose it.',
-    hold: 'From here a choice is held: press one to read of it; hold it to take it. Back undoes the choice.',
+    hold: 'From here a choice is held: press one to read of it; hold it, or press it again, to take it. Back undoes the choice.',
     made: 'Hold it a long while to make your character.' };
   static readonly how = CreationReview.hows.hold;
   // Setting out, the making's last: the long hold (Presses.made).

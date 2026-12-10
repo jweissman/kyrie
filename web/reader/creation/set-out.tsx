@@ -9,7 +9,7 @@ import { HeldPress } from '../held-press';
 // over the whole hold, so that how far it has come is seen throughout; let go early, it runs back and nothing is made.
 // Held to its end, the life is made: the row stays full and taken, the name over it comes forward (no light crosses it:
 // the owner, 29 November, "No wavey lights/spotlights/etc"; OR-2510), and a moment after, the life sets out (SetOut.moment). A press arms it, and a second press while armed takes it, for
-// one who cannot hold (as TakeRow). It is the engine's choice, taken as the engine says it is taken.
+// one who cannot hold (as ReadTwice's second press). It is the engine's choice, taken as the engine says it is taken.
 export class SetOut {
   // How long the made life is shown before it sets out, in milliseconds.
   static readonly moment = 900;

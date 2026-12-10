@@ -40,7 +40,7 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     // Each card read at a press and taken at a hold, as the engine says (CreationStep.press).
     expect([...cards.matchAll(/data-press="hold"/g)].length).toBe(step().cards.length);
   });
-  it('opens to the encyclopedia\'s page, the menu\'s own row at its foot and the way back to the cards', () => {
+  it('opens to the encyclopedia\'s page and the way back to the cards, taking nothing itself', () => {
     const page = beside({ ...shut, reading: true }, 'elf');
     expect(page).toContain('<span>The Encyclopedia of Imbar</span><span>Ancestries</span>');
     expect(page).toMatch(/<h2 class="book-title">Elf<\/h2>/);
@@ -48,9 +48,10 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     expect(page).toMatch(/<b class="run-in">How they look\. <\/b>Pale or nut-brown/);
     expect(page).toMatch(/<dt>Ages<\/dt><dd>Grown at a hundred/);
     expect(page).toMatch(/<h4>Born with<\/h4>.*Keen Senses/);
-    // At its foot the row that takes it, held, in the engine's words, not the menu's row taken at a press.
-    expect(page).toMatch(/data-action="take" data-take="elf"[^>]*data-press="hold"/);
-    expect(page).toContain('Be born of this people');
+    // It takes nothing of its own: no row of the four's look at its foot (OR-8367); the four beside it take it, by a
+    // hold or a second press (ReadTwice).
+    expect(page).not.toContain('data-action="take"');
+    // The way back to the cards is still drawn in the row's look: OR-8367's next breach, filed there.
     expect(page).not.toContain('data-option');
     expect(page).toContain('data-action="cards"');
   });

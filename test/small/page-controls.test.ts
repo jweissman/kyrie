@@ -88,7 +88,6 @@ const rows: Record<string, string[]> = {
   // The ancestry's page's way back to the cards (OR-1801).
   'web/reader/creation/creation-cards.tsx': ['cards'],
   // The row that takes what is read, in the engine's words for it (CreationStep.press, OR-1975): the engine's choice.
-  'web/reader/creation/take-row.tsx': ['take'],
   // Setting out, held long (CreationState.made, OR-2228): the engine's last choice of the making.
   'web/reader/creation/set-out.tsx': ['option'],
   'web/reader/map-menu.tsx': ['go-on', 'enter', 'set-out', 'action', 'more-places', 'put-away-map'],

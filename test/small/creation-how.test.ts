@@ -16,7 +16,7 @@ describe('creation\'s first step', () => {
   it('says that a press chooses at the first, and at the first held that a press reads and a hold takes, once each', () => {
     const flow = new CreationFlow(setting, Creation.catalog());
     expect(flow.steps().filter(s => s.how).map(s => [s.id, s.how])).toEqual([['presenting', CreationReview.hows.tap],
-      ['you', 'From here a choice is held: press one to read of it; hold it to take it. Back undoes the choice.']]);
+      ['you', 'From here a choice is held: press one to read of it; hold it, or press it again, to take it. Back undoes the choice.']]);
     flow.choose('presenting', 'she'); flow.choose('you', 'human');
     expect(flow.steps().slice(2).filter(s => s.how).map(s => s.id)).toEqual([]);
   });

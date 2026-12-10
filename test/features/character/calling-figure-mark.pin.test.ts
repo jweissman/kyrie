@@ -61,7 +61,7 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
   });
   it('stands at its icon size by the calling\'s name on its page in the book, in the life made and in the review', () => {
     const e = made(), step = e.state().steps.find(s => s.id === 'calling')!, card = step.cards.find(c => c.id === 'thief')!;
-    const page = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings', choose: null,
+    const page = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings',
       back: () => undefined, before: card, after: card, page: () => undefined }));
     expect(drawn(/<h2 class="book-title">.*?<\/h2>/.exec(page)![0])).toEqual([['icon', 32, 32]]);
     e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('calling', 'thief');

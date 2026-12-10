@@ -49,10 +49,10 @@ Feature: Character creation
     In: Character › Ancestries as cards beside the menu, each a page of the book
     Test: hints cards for the ancestry alone, one card to each of its rows, none of them a choice
 
-  Scenario: opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
+  Scenario: opens to the encyclopedia's page and the way back to the cards, taking nothing itself
     Spec: test/features/character/ancestry-cards.pin.test.ts
     In: Character › Ancestries as cards beside the menu, each a page of the book
-    Test: opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
+    Test: opens to the encyclopedia's page and the way back to the cards, taking nothing itself
 
   Scenario: says first, on every people's page, what it gives in play, read from the rules, and its people after
     Spec: test/features/character/ancestry-cards.pin.test.ts

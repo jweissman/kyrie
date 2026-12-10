@@ -18,7 +18,7 @@ import { Observatory } from './observatory';
 import { Signature } from './signature';
 import { CreationCards } from './creation-cards';
 import { CallingStep } from './calling-step';
-import { TakeRow } from './take-row';
+import { ReadTwice } from './read-twice';
 import { ComposedGo } from './composed-go';
 import { StagesRail } from '../stages-rail';
 import { Presses, type Press } from '../../../src/presentation/press';
@@ -88,7 +88,7 @@ export class ComposedCreation {
   // on) is let go when the step changes.
   // A step whose choice is consequential (CreationStep.press, OR-1975) is read at a press and taken at a hold: a press
   // on a row opens what it is (the people's page in the book, the sign drawn up in the sky, the entry beside the
-  // question, or under the rows on a phone), and the row that takes it stands at that entry's foot (TakeRow).
+  // question, or under the rows on a phone); a hold on the choice, or a second press on it, takes it (ReadTwice).
   static Step({ app, step, onward, frame }: { app: ReaderApp; step?: CreationStep; onward: () => void;
     frame: Frame }) {
     // What is lit first: the choice already made where it is among those offered, else the first (M22's review: a mage's
@@ -135,6 +135,8 @@ export class ComposedCreation {
       open(id);
       if (narrow) { ComposedCreation.reveal(); }
     };
+    // Pressed again where it is already read, a held choice is taken (ReadTwice), as by a hold: no row of its own.
+    const reads = ReadTwice.use(step?.id, !!step && Presses.held(step.press), read, choose);
     if (shown !== step?.id) {
       show(step?.id); flared(undefined); open(undefined); change(false); leaving.current = false;
     }
@@ -148,14 +150,13 @@ export class ComposedCreation {
           consider={told.consider} choose={choose} read={told.read} press={step.press} after={told.after} />} />;
     }
     const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
-    // At a step of many, only the row that goes on with them is held: a spell is taken or let go at a press.
-    const takes = card && !card.shut && (!step.many || card.id === step.cards.at(-1)?.id);
-    const take = held && takes ? <TakeRow.View press={held} id={card.id} name={card.name} take={choose} /> : undefined;
-    const entry = <ComposedCreation.Entry card={card} take={take} />;
+    // The entry says what is read; it takes nothing: a held choice is taken on the choice itself, by a hold or a second
+    // press (ReadTwice), never by a row of the four's look at the entry's foot (OR-8367).
+    const entry = <ComposedCreation.Entry card={card} />;
     // The sky the signs are read in (OR-1976): behind the page on a wide screen, set in it under the question on a phone.
     const instrument = (inset: boolean) => <Observatory.View signs={app.state.catalog!.signs} focus={zoom ?? lit}
       attention={att.phase} onArrived={id => ComposedCreation.arrived(send, id)}
-      at={step.hints?.sky} chosen={step.chosen} flare={flare} onFocus={look} onRead={read} inset={inset}
+      at={step.hints?.sky} chosen={step.chosen} flare={flare} onFocus={look} onRead={reads} inset={inset}
       onTurn={id => { consider(id); open(id); }} onChoose={choose} press={step.press} whole={!!step.all}
       zoom={inset ? undefined : zoom} onOut={out} />;
     // Where the entry stands: beside the question on a wide page; over the sky, and on a phone once a row is read,
@@ -174,13 +175,13 @@ export class ComposedCreation {
           : step.present === 'cards'
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
           : step.present === 'figures' && book.reading
-            ? <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} choose={choose} />
+            ? <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} />
             : !under && !narrow && entry}</>}
       narrative={step.present === 'draw' ? undefined
         : <p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
       menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit}
         {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}
-        consider={row} choose={choose} read={read} press={step.press} list={step.present === 'list' || (sky && !!step.all)}
+        consider={row} choose={choose} read={reads} press={step.press} list={step.present === 'list' || (sky && !!step.all)}
         after={<><ComposedCreation.Own app={app} step={step} onward={onward} />{under && entry}
           {step.how && <p className="composed-how" role="note">{Typography.curl(step.how)}</p>}</>} />} />;
   }
@@ -303,10 +304,10 @@ export class ComposedCreation {
   // What the reference says of the option considered, beside the question (the owner, 17 November: "hovering over Elf
   // shows the details for elves in the left main render area"; PA-05): the engine's entry, its line in play, its facts
   // and its rules (its sentence is the one said over the four already), and what it brings, each by its emblem.
-  // take: the row that takes it, where a hold takes it (TakeRow), at the entry's foot; an entry with nothing of the
-  // reference's (a perk) is then its name and that row.
-  static Entry({ card, take }: { card?: CreationStep['cards'][number]; take?: ReactNode }) {
-    if (!card || (!card.entry && !take)) { return null; }
+  // It takes nothing: the choice is taken on itself (ReadTwice, OR-8367); an entry with nothing of the reference's is
+  // not drawn.
+  static Entry({ card }: { card?: CreationStep['cards'][number] }) {
+    if (!card?.entry) { return null; }
     const entry = card.entry;
     return <aside className="creation-entry" data-region="entry" data-entry={card.id} aria-live="polite">
       <h2>{Typography.curl(card.name)}</h2>
@@ -319,7 +320,6 @@ export class ComposedCreation {
           className="entry-glyph" />}<b>{Typography.curl(x.name)}</b> <span>{Typography.curl(x.line)}</span></li>)}</ul>
       </section>)}
       {entry.after && <p className="entry-after">{Typography.curl(entry.after)}</p>}</>}
-      {take && <div className="entry-take">{take}</div>}
     </aside>;
   }
   static readonly none: Offer = { options: [], say: () => '' };

@@ -7,7 +7,7 @@ import { PageFrame, type PageParts } from '../page-frame';
 import { StagesRail } from '../stages-rail';
 import { CallingWheel } from './calling-wheel';
 import { CallingNote } from './calling-note';
-import { TakeRow } from './take-row';
+import { ReadTwice } from './read-twice';
 
 type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'theme'>;
 // What the menu's rows are given by the page: what attending to a row does, what reading one does, and what stands
@@ -30,17 +30,17 @@ export class CallingStep {
     rows: (told: Rowed) => ReactNode }) {
     const [facing, face, soon] = CallingWheel.useFacing(step.id, lit);
     const read = (id: string) => { consider(id); face(id); if (narrow) { CallingStep.reveal(); } };
-    const card = step.cards.find(c => c.id === lit), held = Presses.held(step.press) ? step.press : undefined;
-    const take = held && card && !card.shut ? <TakeRow.View press={held} id={card.id} name={card.name} take={choose} />
-      : undefined;
+    const card = step.cards.find(c => c.id === lit);
+    // Pressed again where it is already read, a held calling is taken (ReadTwice), on its emblem or its row alike.
+    const reads = ReadTwice.use(step.id, Presses.held(step.press), read, choose);
     return <PageFrame.View kind="creation" {...frame} body="composed-step" column="composed-col"
       header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.id}
         label="The making's stages" go={id => app.opening.to(id as never)} />}
         <h1 className="ask">{Typography.curl(step.ask)}</h1>
         <CallingWheel.View cards={step.cards} lit={lit} facing={facing} taken={app.state.waiting}
-          look={CallingStep.look(consider)} read={read} choose={choose} press={step.press} /></>}
-      menu={rows({ consider: id => { consider(id); soon(id); }, read,
-        after: <>{take}<CallingNote.View cards={step.cards} lit={lit} section={card?.entry?.book ?? 'Callings'} /></> })} />;
+          look={CallingStep.look(consider)} read={reads} choose={choose} press={step.press} /></>}
+      menu={rows({ consider: id => { consider(id); soon(id); }, read: reads,
+        after: <><CallingNote.View cards={step.cards} lit={lit} section={card?.entry?.book ?? 'Callings'} /></> })} />;
   }
   // The hand come to an emblem attends to it alone: the keys' focus let go of the row it was on, so that one card is
   // lit (as the hand coming to a row takes the keys' focus with it), and the wheel not turned under the hand.

@@ -58,7 +58,7 @@ describe('Character › Each calling\'s page, a page deep', () => {
   });
   it('opens in creation\'s book as its page, read from its figure: statbox, levels, account and ways', () => {
     for (const card of cards) {
-      const html = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings', choose: null,
+      const html = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings',
         back: () => undefined, before: card, after: card, page: () => undefined, out: 'All the callings' }));
       expect(html).toContain('data-region="statbox"');
       expect((html.match(/<tr data-level="\d"/g) ?? []).length).toBe(card.entry!.levels!.length);

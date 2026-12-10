@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { CreationCard, CreationStep } from '../../../src/creation/creation-flow';
 import { Typography } from '../../../src/presentation/typography';
 import { Presses, type Press } from '../../../src/presentation/press';
@@ -6,8 +6,6 @@ import { PressGuard } from '../press-guard';
 import { HeldPress } from '../held-press';
 import { ChoiceRow } from '../stage/choice-row';
 import { Glyphs } from './glyphs';
-import { ComposedRow } from './composed-row';
-import { TakeRow } from './take-row';
 import type { Offer } from './composed-options';
 import { Figures } from './figures';
 
@@ -25,7 +23,7 @@ export interface Book { reading: boolean; turning?: string; open: (id: string) =
 // is chosen is chosen as the engine says, by the row, the card or the row at the page's foot that takes it.
 export class CreationCards {
   // Beside the menu: the cards, or the page of the one considered where a card has been opened, with the row that takes
-  // it at its foot (TakeRow: the engine's words; else the menu's own row for it), the way back to the cards, and the
+  // it opened, the way back to the cards, and the
   // pages before and after it, turned to without closing it (OR-1974).
   static Beside({ step, offer, lit, book, look, choose }: { step: CreationStep; offer: Offer; lit: string; book: Book;
     look: (id: string) => void; choose: (id: string) => void }) {
@@ -33,21 +31,17 @@ export class CreationCards {
       return <CreationCards.View cards={step.cards} lit={lit} turning={book.turning} consider={look} open={book.open}
         choose={choose} press={step.press} />;
     }
-    return <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} choose={choose} />;
+    return <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} />;
   }
-  // The page of the one considered, opened: a people's from its card, a calling's from its figure (OR-2513), with the
-  // row that takes it at its foot and the pages either side.
-  static Opened({ step, offer, lit, book, choose }: { step: CreationStep; offer: Offer; lit: string; book: Book;
-    choose: (id: string) => void }) {
+  // The page of the one considered, opened: a people's from its card, a calling's from its figure (OR-2513), and the
+  // pages either side. It takes nothing: the four beside it take it, by a hold or a second press (OR-8367).
+  static Opened({ step, offer, lit, book }: { step: CreationStep; offer: Offer; lit: string; book: Book }) {
     const card = step.cards.find(c => c.id === lit), option = offer.options.find(o => o.id === lit);
     if (!card || !option) { return null; }
-    const take = Presses.held(step.press)
-      ? <TakeRow.View press={step.press} id={card.id} name={card.name} take={choose} />
-      : <ComposedRow.View option={option} chosen={step.chosen === lit} onConsider={() => undefined} onChoose={choose} />;
     const at = step.cards.indexOf(card), n = step.cards.length;
     const leaf = (by: 1 | -1) => step.cards[(at + by + n) % n]!;
     const section = card.entry?.book ?? step.ask;
-    return <CreationCards.Book card={card} section={section} back={book.back} choose={take}
+    return <CreationCards.Book card={card} section={section} back={book.back}
       before={leaf(-1)} after={leaf(1)} page={book.page}
       out={step.present === 'figures' ? `All the ${section.toLowerCase()}` : 'Back to the cards'} />;
   }
@@ -103,8 +97,8 @@ export class CreationCards {
   // pages either side (turned to by them, by the arrows and Page keys, or by a finger drawn across), and the way back to
   // the cards.
   // out: the words of the way back (to the cards, or to the callings' figures).
-  static Book({ card, section, choose, back, before, after, page, out = 'Back to the cards' }: { card: CreationCard;
-    section: string; choose: ReactNode; back: () => void; before: CreationCard; after: CreationCard;
+  static Book({ card, section, back, before, after, page, out = 'Back to the cards' }: { card: CreationCard;
+    section: string; back: () => void; before: CreationCard; after: CreationCard;
     page: (id: string) => void; out?: string }) {
     const entry = card.entry, from = useRef<[number, number]>(undefined), [went, go] = useState<1 | -1>(1);
     const turn = (by: 1 | -1) => { go(by); page((by > 0 ? after : before).id); };
@@ -138,7 +132,7 @@ export class CreationCards {
           <CreationCards.Words entry={entry} text={card.text} />
           <CreationCards.Ways entry={entry} />
         </div>
-        <footer className="book-foot">{choose}
+        <footer className="book-foot">
           {/* The way back to the cards between the two leaves, the pages either side, by their names. */}
           <nav className="book-pages" aria-label="The other pages">
             {([[-1, before], [1, after]] as const).map(([by, leaf]) => <button key={by} type="button"

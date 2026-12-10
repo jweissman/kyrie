@@ -34,7 +34,7 @@ describe('the press each choice of creation is taken by', () => {
     expect(steps[0]!.how).toBe('Press one to choose it.');
     const you = steps.find(s => s.id === 'you')!;
     expect(you.press).toEqual({ kind: 'hold', ms: 650, take: 'Be born of this people' });
-    expect(you.how).toBe('From here a choice is held: press one to read of it; hold it to take it. Back undoes the choice.');
+    expect(you.how).toBe('From here a choice is held: press one to read of it; hold it, or press it again, to take it. Back undoes the choice.');
     // Setting out, held long (Presses.long).
     expect(e.state().made.press).toEqual({ kind: 'hold', ms: 4000, take: 'Make this life' });
   });

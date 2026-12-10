@@ -30,8 +30,6 @@ export class ActionCensus {
       + '(OR-1801)'],
     ['.stages-rail [data-control="stage"]', "a stage of the making done, a press back to it (5e6639580, the owner's "
       + 'phases), as Back is: the engine goes back, the page chooses nothing'],
-    ['.take-row', "the row that takes what a step's entry is about, at the entry's foot: a press on a row reads, this "
-      + "hold takes (OR-1975, the engine's touch grammar), choosing as the menu's own row does"],
   ];
   // Every pressable thing in view on the page as it is now, outside the menu, the rail and what is allowed.
   static stray(page: Page, surface: string): Promise<Pressable[]> {

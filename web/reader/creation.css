@@ -576,7 +576,6 @@
 :root .composed[data-instrument="emblems"]
   .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active, [data-taken]) {
   color: var(--emblem-ink); }
-.composed[data-instrument="emblems"] .composed-rows > .take-row { flex: none; margin-top: 8px; }
 /* The wheel: a turntable seen a little from above, its emblems on its ring (an ellipse of --rx by --ry about --cy), the
    front one whole (--s) at the ring's foot, the one behind it at two fifths and the fainter, every one by where the
    turn has carried it (--at, a share of a turn, and --wheel-turn); the turn eased slowly, the shorter way round. The
