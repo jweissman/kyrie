@@ -276,6 +276,7 @@
   }
  },
  "spells": {
+  "flare": "flare",
   "acid_arrow": "acid-arrow",
   "acid_splash": "acid-splash",
   "animate_dead": "animate-dead",
@@ -445,6 +446,9 @@
   "life_drain": "test/vampiric-touch.test.ts"
  },
  "conversions": {
+  "flare": {
+   "duration": "The SRD header's instantaneous light leaves its target dazzled for one minute; Kyr records those ten rounds on the applied condition."
+  },
   "magic_missile": {
    "target": "every missile on the one foe chosen, passing on as it falls (rules/magic-missile.md)"
   },

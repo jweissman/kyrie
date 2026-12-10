@@ -978,6 +978,30 @@
         "notes": "The SRD's Acid Splash: a conjuration cantrip, one foe by ranged touch, 1d3 acid and no spell resistance. Its acid sets off none of Orsino's acid burn. Omitted: its close range; cantrips use Kyr's unlimited casting."
       }
     },
+    "flare": {
+      "name": "Flare",
+      "kind": "spell",
+      "description": "A hard point of light bursts before one foe; unless it masters the glare, its attacks are less sure for a minute.",
+      "effects": [{
+        "kind": "apply",
+        "status": "dazzled",
+        "duration": 10,
+        "target": "enemy",
+        "save": {
+          "kind": "fortitude",
+          "difficulty": { "kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" }
+        }
+      }],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 0, "school": "evocation", "resistance": true },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:flare",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Flare: an evocation cantrip with the light descriptor, one foe, Fortitude negates, spell resistance, dazzled for one minute. Kyr keeps the dazzled attack penalty; sight-based checks are omitted until checks carry their senses. Close range is abstracted, and cantrips are cast at will."
+      }
+    },
     "disrupt_undead": {
       "name": "Disrupt Undead",
       "kind": "spell",

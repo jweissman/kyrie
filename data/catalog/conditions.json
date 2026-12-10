@@ -1,6 +1,22 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "dazzled": {
+      "name": "Dazzled",
+      "description": "Light swims before the eyes: attacks are one point less sure.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": -1 },
+      "saveKind": "fortitude",
+      "begins": "The flare leaves {target} dazzled.",
+      "ends": "{target}'s sight clears.",
+      "source": {
+        "kyr": true,
+        "srd35": "condition:dazzled",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's dazzled condition: -1 on attack rolls. Sight-based checks are omitted until checks carry their senses."
+      }
+    },
     "poisoned": {
       "name": "Poisoned",
       "description": "Poison works through the body, hurting a little at a time until it is cured.",

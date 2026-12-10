@@ -10,3 +10,4 @@ bun --cwd "$temporary" "$root/scripts/generation-feats.ts" --write
 bun --cwd "$temporary" "$root/scripts/generation-spells.ts" --write
 bun --cwd "$temporary" "$root/scripts/orsino-world-build.ts" "$root"
 bun "$root/scripts/build-bundles.ts"
+bun "$root/scripts/encyclopedia-names.ts"

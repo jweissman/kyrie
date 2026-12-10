@@ -9,7 +9,7 @@
   "confused": {"name":"Confused","grade":"adapted","difference":"Random action selection exists, but has not been proved against the SRD percentile table.","mapped":[{"catalog":"orsino","id":"confused"}]},
   "cowering": {"name":"Cowering","grade":"absent","difference":"The fear ladder has no helpless, frozen end state.","mapped":[]},
   "dazed": {"name":"Dazed","grade":"absent","difference":"There is no one-round loss of actions without the stunned AC penalty.","mapped":[]},
-  "dazzled": {"name":"Dazzled","grade":"absent","difference":"There is no minus one penalty to attacks and sight-based checks.","mapped":[]},
+  "dazzled": {"name":"Dazzled","grade":"adapted","difference":"The SRD's minus one to attacks is exact; sight-based checks await checks carrying their senses.","mapped":[{"catalog":"hand","id":"dazzled"}]},
   "dead": {"name":"Dead","grade":"adapted","difference":"The persistent slain condition represents death; the complete SRD death and revival contract is not proved.","mapped":[{"catalog":"hand","id":"slain"}]},
   "deafened": {"name":"Deafened","grade":"divergent","difference":"The local bonuses and sonic resistance are not the SRD's initiative penalty, failed hearing checks and verbal spell failure.","mapped":[{"catalog":"orsino","id":"deafened"}]},
   "disabled": {"name":"Disabled","grade":"divergent","difference":"The local condition permits no actions; the SRD permits one move or standard action and exacts hit points for strenuous acts.","mapped":[{"catalog":"orsino","id":"disabled"}]},
