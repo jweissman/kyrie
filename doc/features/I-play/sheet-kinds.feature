@@ -147,3 +147,17 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Wanted: A huge image of the hero intruding from beyond the viewport, their name as the huge title, quick vitals; clear sections for each kind of thing that belongs there (perks, gear, bonds, knowledge…), compact, never scrolled; a lookbook entry of several heroes at different levels to judge it by. Acceptance: the lookbook entry looked at; a cold aesthetic evaluation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8540 @P1 @direction
+  Scenario: The character sheet, a surgical strike: columns that each develop an aspect
+    Wanted: The character page is still a mess. After the encyclopedia's first iterations, a slice: the sheet as columns that each develop one aspect of the character: inventory; stats (the SRD's six and the supporting ones, HP, AC, XP and saves); skills; abilities and spells; feats, perks and flaws; legends and myths; distinctions (achievements, faction status). Each standing has its own: a commoner only inventory, stats, skills and abilities. The register's historical sheet asks and rows reviewed and gathered into it | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: after OR-8503 to OR-8508's first rounds; a review of the register's sheet rows first, then one slice through the reference life; contact sheets at 1280, 390 and 1920
+    When: M22-beta, Game
+
+  @OR-8541 @P1 @requirement
+  Scenario: The inventory is a body plan, by drag and drop, its slots by who you are
+    Wanted: The inventory is still not a body plan. Not every life has every slot: nobles a cloak and a charm, and a second ring in place of the tool; a book only for the literate, books for mystics; a focus object for divine casters, for the most part; more slots overall, the psion's orbit of buff stones circling the head. Arranged by drag and drop | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: slots as data of standing and calling (the engine's), the body plan drawn from them; drag and drop as the page's gesture for the engine's own moves
+    When: M22-beta, Game

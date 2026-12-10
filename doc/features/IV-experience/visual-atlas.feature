@@ -88,3 +88,37 @@ Feature: Paintings by terrain, subject, season, weather and light
     Status: open (13 Dec)
     When: M22-beta, Game
 
+  @OR-8535 @P2 @direction
+  Scenario: The diamond, closed, lets the Atlas be ignored
+    Wanted: The diamond open or closed decides whether the Atlas indicators show at all: closed, no gold and no colour on any row, so the player may wander without being led, which is hard otherwise and may be part of the wandering feeling | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: a HUD state the engine keeps (the session's), every client drawing the rows' indicators by it
+    When: M22-beta, Game
+
+  @OR-8536 @P2 @direction
+  Scenario: The compass leads, quietly, where it is asked to
+    Wanted: The non-lens tools draw what they find in dim grey when selected: the compass the routes. A point of interest may be set for it to lead to; by default it points out of the current structure, never solving a maze for the player | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: the compass's leading a projection the engine owns (Bearings), its target the session's; a maze's own ways not given away
+    When: M22-beta, Game
+
+  @OR-8537 @P1 @defect
+  Scenario: The key lens says what it marks
+    Wanted: What the key lens indicates is unclear; at the least a hover names the kind of thing it marks ("places", "people"). Acceptance: every lens names its kind on hover, on every client | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: a lens's kind as an engine hint beside its marks (one derivation per lens)
+    When: M22-beta, Game
+
+  @OR-8538 @P2 @requirement
+  Scenario: The rail is unobtrusive and still easy to press
+    Wanted: The rail hidden until the player presses something that is not a menu row, then shown; still easily pressed when shown; seen at 1280 and 390 | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: the rail's showing a HUD state; contact sheets at 1280 and 390
+    When: M22-beta, Game
+
+  @OR-8539 @P1 @defect
+  Scenario: A lens chosen stays chosen across screens and acts
+    Wanted: Lens selections are lost when the screen changes or an act is done; they are part of the HUD, not the scene. Acceptance: a lens chosen stays chosen across acts, screens and a page drawn again, until the player puts it away | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Status: open (13 Dec)
+    How: the chosen lens held by the session (as attention is: SessionAttention), never by the page alone
+    When: M22-beta, Game
