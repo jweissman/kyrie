@@ -737,3 +737,38 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: drops a company that loses the yard back in the pit, to hear the noon hanging and be let out
+
+  @OR-8530 @P1 @defect
+  Scenario: The yard tells Aled where he is
+    Wanted: Up to the mill yard with Aled cut loose and in the company, the yard says "Aled Hale hangs from the rim of his own wheel". Acceptance: the yard's arrival tells Aled on the wheel only while he is roped there | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Status: open (13 Dec)
+    How: the yard's line conditioned on Aled bound (data/openings/oubliette/opening.scene); a pin over the freed walk
+    When: M22-beta, Game
+
+  @OR-8531 @P1 @defect
+  Scenario: A bout is lost by most of a side, never by one fall
+    Wanted: In a bout (Terms.yields) whoever fell first ended it for their side: one companion down, the whole company yielded with two still standing (Morale.yielded). Acceptance: a side yields when more than half of those who stood when it began are down; one who falls before that yields alone and stays down to the end; alone, the first fall is the side's | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Status: open (13 Dec)
+    How: Morale.yielded counting each side's fallen against its upright; test/small/a-bout-fall-stands extended (a company of three, one down, the bout goes on)
+    When: M22-beta, Game
+
+  @OR-8532 @P1 @defect
+  Scenario: A lost yard does not walk the company into town
+    Wanted: Lost in the yard, the company was pitched into the ford and walked into the town at once, Aled still in it, while Wenna at noon said he was on the rope. Acceptance: a lost yard puts the company back in the pit and Aled back on the rope; at noon he hangs, the band rides, and only then is the company let out, into a mill that is Morrow's; never a softlock | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Status: open (13 Dec)
+    How: the scene's thrown_out event rewritten; a pin over the lost yard on three seeds, its way out at noon held
+    When: M22-beta, Game
+
+  @OR-8533 @P2 @requirement
+  Scenario: Who stays with the company after the pit stays for a reason
+    Wanted: Freed, the other prisoners stay with the company for no reason the story gives (Wenna "to watch that face"). Acceptance: each who stays says why, by what the life did and where the story goes next (the road Morrow's riders took); one with no reason stays home | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Status: open (13 Dec)
+    How: Wenna's line at the release given her own reason, pointing forward; Aled at his mill as now
+    When: M22-beta, Game
+
+  @OR-8534 @P1 @direction
+  Scenario: The opening hangs together before it is multiplied
+    Wanted: Variation in openings is wanted badly, and waits on the one there is making sense end to end: lost, won, slipped and paid, each told as a story. Acceptance: a story read of each ending of the oubliette (a cold player's account), no contradiction between what is told and what the world keeps | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Status: open (13 Dec)
+    How: OR-8530 to OR-8533, then a cold play of each ending
+    When: M22-beta, Game
