@@ -5,12 +5,16 @@
 // begins with; counted by area and by file. Beside them, each line that names a Kyr template (`*.kyrt`, filled as
 // text from data/generation), a family of Kyr made as text from data rather than from the code. It changes nothing,
 // and reads no comment.
-//   bun scripts/census/generated-kyr.ts [--list] [--json]
+// Read back: the sites less what writes Kyr only to be read by people (ModuleWriter, the printer) and the twins written
+// beside a value for inspection (ModuleSource's, SceneValues'): held by a ratchet that only falls (ratchets.json's
+// generated-kyr.<area>, test/small/generated-kyr), a fall written back by --write.
+//   bun scripts/census/generated-kyr.ts [--list] [--json] [--write]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { Ratchets } from '../ratchet-ledger';
 
 interface Site { file: string; line: number; word: string; text: string }
-class GeneratedKyr {
+export class GeneratedKyr {
   static readonly root = resolve(import.meta.dir, '..', '..');
   // The core, by area: the language, and the runtime's campaign, world and session.
   static readonly areas: Record<string, string> = { 'kyr-lang': 'packages/kyr-lang/src', campaign: 'src/campaign',
@@ -74,6 +78,13 @@ class GeneratedKyr {
     return Object.fromEntries(Object.entries(this.areas).map(([area, dir]) =>
       [area, this.walk(join(this.root, dir)).sort().flatMap(f => this.sites(f))]));
   }
+  // Kyr written to be read by people, never parsed in play: the printer, and the twins beside a value.
+  static readonly apart = ['packages/kyr-lang/src/module-writer.ts', 'packages/kyr-lang/src/module-source.ts',
+    'packages/kyr-lang/src/scene-values.ts'];
+  static readBack(by = this.census()): Record<string, number> {
+    return Object.fromEntries(Object.entries(by).map(([area, sites]) =>
+      [area, sites.filter(s => !this.apart.includes(s.file)).length]));
+  }
   static main(args: string[]): void {
     const by = this.census();
     if (args.includes('--json')) { console.log(JSON.stringify(by, null, 2)); return; }
@@ -92,7 +103,10 @@ class GeneratedKyr {
     const kyrt = Object.entries(this.areas).map(([area, dir]) => [area, this.templates(dir)] as const);
     console.log(`templates filled as text (lines naming a .kyrt): ${kyrt.map(([a, t]) =>
       `${a} ${t.length} in ${new Set(t.map(x => x.file)).size} files`).join(', ')}`);
-    console.log(`generated Kyr in the core: ${total} sites`);
+    const back = this.readBack(by);
+    console.log(`generated Kyr in the core: ${total} sites; read back ${Object.values(back).reduce((a, b) => a + b, 0)}`
+      + ` (${Object.entries(back).map(([a, n]) => `${a} ${n}`).join(', ')})`);
+    if (args.includes('--write')) { Ratchets.update(Ratchets.falling('generated-kyr', back)); }
   }
 }
-GeneratedKyr.main(process.argv.slice(2));
+if (import.meta.main) { GeneratedKyr.main(process.argv.slice(2)); }

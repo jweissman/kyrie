@@ -1,4 +1,5 @@
 import { SceneActs } from './scene-acts';
+import { SceneValues } from './scene-values';
 import { SceneHeads, type Head } from './scene-heads';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneNames } from './scene-names';
@@ -111,8 +112,8 @@ export class SceneOptions {
   private static check(skill: string, name: string, n: string | undefined, at: PageWhere): string {
     const dc = name.startsWith('dc_') ? name : `dc_${name}`;
     if (n !== undefined && !at.declared.has(dc)) {
-      at.declared.set(dc, `Entity ${dc}: difficulty ${JSON.stringify(`against the ${name.replace(/^dc_/, '')}`)}. `
-        + `Initially Set toBeat(${dc}) to ${n}.`);
+      at.declared.set(dc, [SceneValues.entity(dc, 'difficulty', `against the ${name.replace(/^dc_/, '')}`),
+        SceneValues.initially(SceneValues.set('toBeat', [dc], Number(n)))].join('\n'));
     }
     return `Resolve check(actor, ${skill}, ${dc}).`;
   }
@@ -120,7 +121,8 @@ export class SceneOptions {
   // lower number while the condition holds and it stands above it.
   private static eased(name: string, n: number, when: string, by: { at: PageWhere; line: number }): void {
     const dc = `dc_${name}`, condition = SceneHeads.said(when, by.at.file, by.line).replace(/\byou\b/g, 'party');
-    by.at.declared.set(`${dc}_eased`, `Rule ${dc}_eased when ${condition} and toBeat(${dc}) > ${n} { Set toBeat(${dc}) to ${n}. }`);
+    by.at.declared.set(`${dc}_eased`, SceneValues.rule(`${dc}_eased`, SceneValues.both(SceneValues.condition(condition),
+      SceneValues.above('toBeat', [dc], n)), [SceneValues.set('toBeat', [dc], n)]));
   }
   // The lines under a bullet: those before its first branch (told, and done, whatever comes), and each branch's.
   private static parts(beats: readonly Beat[]): { before: Beat[]; success?: { branch: Branch; beats: Beat[] };

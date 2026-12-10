@@ -774,6 +774,8 @@
     "test/small/scene-flow.test.ts": 1560,
     "test/small/scene-fences.test.ts": 930,
     "test/small/scene-traps.test.ts": 815,
+    "test/small/scene-values.test.ts": 480,
+    "test/small/generated-kyr.test.ts": 390,
     "test/small/kept-lowerings-edition.test.ts": 600,
     "test/small/map-ways.test.ts": 1510,
     "test/small/own-hex.test.ts": 1037,

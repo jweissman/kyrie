@@ -9,7 +9,7 @@ import { ObjectiveParser } from './objective-parser';
 import { TemplatedPredicates } from './templated-predicates'; import { ModuleReads } from './module-reads';
 import { ReferenceSpans } from './reference-spans'; import { SceneMap } from './scene-map';
 import { Guards } from './guards'; import { ActPlace } from './act-place';
-import type { ConformedModule } from './module-phases';
+import type { ConformedModule } from './module-phases'; import { DeclaredLines } from './declared-lines';
 
 type Node = ohm.Node; type AstNode = ohm.Node & { ast(): unknown }; type Field = { field: string; value: unknown };
 interface UnmadeModule { id: string; name: string; fields: Field[]; starts: number[] }
@@ -29,15 +29,19 @@ export class ModuleParser {
   // declared: what a generator declared for the text as values, each declared where its line was (ModuleSource,
   // AX-04), and kept with the text (the same text with other values is another module).
   // A lowered script's (SceneMap) is said at the script's line where it fails.
+  // A text holding values made by a writer (DeclaredLines) is parted first: the values declared, the Kyr parsed.
   static parse(text: string, declared: readonly Declared[] = []): ConformedModule {
-    return SceneMap.located(text, () => ModuleReads.syntax(this, text, declared));
+    const p = DeclaredLines.within(text, declared);
+    return SceneMap.located(text, () => ModuleReads.syntax(this, p.text, p.declared));
   }
   static parseWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
-    return SceneMap.located(text, () => ModuleReads.parse(this, context, text, declared));
+    const p = DeclaredLines.within(text, declared);
+    return SceneMap.located(text, () => ModuleReads.parse(this, context, p.text, p.declared));
   }
   static whole(text: string, declared: readonly Declared[] = []): ConformedModule {
-    return SceneMap.located(text, () => ModuleReads.wholeSyntax(this, text, declared));
+    const p = DeclaredLines.within(text, declared);
+    return SceneMap.located(text, () => ModuleReads.wholeSyntax(this, p.text, p.declared));
   }
   // A kept script's Kyr read again for its records (SceneMap.placed), within a fork of the vocabulary it was read in.
   static reread(text: string, context?: VocabularyContext): ConformedModule {
@@ -45,16 +49,19 @@ export class ModuleParser {
   }
   static wholeWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
-    return SceneMap.located(text, () => ModuleReads.whole(this, context, text, declared));
+    const p = DeclaredLines.within(text, declared);
+    return SceneMap.located(text, () => ModuleReads.whole(this, context, p.text, p.declared));
   }
   // The text's declarations, each its kept field where it was parsed before, the rest matched (DeclarationParses),
   // read as its header and each declaration's field and text.
   static chunked(text: string, declared: readonly Declared[] = []): ConformedModule | undefined {
-    return ModuleReads.chunkedSyntax(this, text, declared);
+    const p = DeclaredLines.within(text, declared);
+    return ModuleReads.chunkedSyntax(this, p.text, p.declared);
   }
   static chunkedWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []):
     ConformedModule | undefined {
-    return ModuleReads.chunked(this, context, text, declared);
+    const p = DeclaredLines.within(text, declared);
+    return ModuleReads.chunked(this, context, p.text, p.declared);
   }
   static Parts(_m: Node, id: Node, name: Node, _o: Node, declarations: Node, _c: Node): Parts {
     const c = declarations.children;

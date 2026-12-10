@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { ModuleParser, SceneLowering, SceneModules, type Seam, type SceneLowered } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, SceneLowering, SceneModules, type Seam, type SceneLowered } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { PlaySession } from '../session/play-session';
@@ -35,7 +35,10 @@ export class SceneTool {
         await SceneModules.phrases(NodeBundleSource.shared));
     } catch (e) { console.error(e instanceof Error ? e.message : String(e)); return 1; }
     if (!rest.includes('--seams')) {
-      for (const m of lowered.modules) { console.log(`// ${m.file}, lowered (bin/kyrie scene lower)\n${m.kyr}`); }
+      // Its head's values each printed as its Kyr (DeclaredLines.text): what they stand for.
+      for (const m of lowered.modules) {
+        console.log(`// ${m.file}, lowered (bin/kyrie scene lower)\n${DeclaredLines.text(m.kyr)}`);
+      }
     }
     const seams = [...lowered.seams, ...this.claims(lowered)];
     console.log(this.report(seams, lowered));

@@ -4,6 +4,7 @@ import { ModuleParser } from './module-parser';
 import { ModuleWriter } from './module-writer';
 import { TemplatedPredicates } from './templated-predicates';
 import { TemplateShapes } from './template-shapes';
+import { DeclaredLines } from './declared-lines';
 import type { Field } from './module-made';
 
 // What a generator declares as typed values rather than Kyr text (AX-04; doc/architecture/mission-22/generated-ir.md,
@@ -42,7 +43,7 @@ export interface TopicSpec {
   then?: Change[];
 }
 export class ModuleSource {
-  private static readonly mark = '\u0000kyr-ir ';
+  private static readonly mark = DeclaredLines.mark;
   // Written as their Kyr instead, to be parsed as before: the text the values stand for, for the differential
   // harness that holds the two to one module (test/generated-ir), and for nothing in play.
   static asText = false;

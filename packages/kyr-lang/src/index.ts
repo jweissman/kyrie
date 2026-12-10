@@ -91,6 +91,7 @@ export * from './scene-prose';
 export * from './scene-options';
 export * from './scene-glossary';
 export * from './scene-traps';
+export * from './declared-lines';
 export * from './scene-cast';
 export * from './kept-lowerings';
 export * from './persona-script';

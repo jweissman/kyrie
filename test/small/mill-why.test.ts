@@ -1,3 +1,4 @@
+import { DeclaredLines } from 'kyr-lang';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -10,7 +11,7 @@ import { StockOpenings } from '../../src/world/stock-openings';
 // Read from the files, no world: the Kyr beside the script, and the module lowered from both (the reasons are the
 // script's facts, OR-8097).
 const source = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
-const lowered = (await StockOpenings.load(NodeBundleSource.shared, 'oubliette')).source;
+const lowered = DeclaredLines.text((await StockOpenings.load(NodeBundleSource.shared, 'oubliette')).source);
 // The pit's choices are written under its pages in the script (OR-8097).
 const script = readFileSync('data/openings/oubliette/opening.scene', 'utf8');
 describe("the mill's reason for coming", () => {

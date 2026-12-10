@@ -1,5 +1,5 @@
 import { Grammars } from './grammars';
-import { SceneNames } from './scene-names';
+import { SceneValues } from './scene-values';
 import type { SceneFile } from './scene-types';
 
 // A script's own words for its conditions (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slice 3): its
@@ -9,7 +9,7 @@ import type { SceneFile } from './scene-types';
 // line. A phrase whose condition is facts alone (`the pit is lit: not unlit(pit)`) is also an act: said in
 // parentheses, it makes them so (`(the pit is lit)` retracts unlit(pit)), and a link to a page whose head is that
 // phrase makes it true.
-interface Phrase { words: string; ident: string; condition: string; you: boolean; line: number }
+interface Phrase { words: string; condition: string; line: number }
 export class SceneGlossary {
   // The marker a condition's company stands at until it is lowered for the company or for whoever acts.
   static readonly you = 'you';
@@ -35,8 +35,7 @@ export class SceneGlossary {
     if (Grammars.kyr.match(kyr.replace(/\{\w+\}/g, 'true'), 'Predicate').failed()) {
       throw new Error(`${this.file}:${line}: ${words}: ${condition} is not a condition: ${Grammars.why(kyr, 'Predicate')}`);
     }
-    const ident = `said_${SceneNames.ident(words)}`;
-    this.phrases.set(SceneGlossary.key(words), { words, ident, condition: kyr, you: /\byou\b/.test(kyr), line });
+    this.phrases.set(SceneGlossary.key(words), { words, condition: kyr, line });
   }
   // The flags the script keeps (its front matter's `flags:`, OR-8097): each a relation of its own, declared here with
   // as many arguments as its glossary writes it with, and private (bookkeeping the script and its Kyr alone read: the
@@ -47,15 +46,10 @@ export class SceneGlossary {
       const use = [...this.phrases.values()].map(p => call.exec(p.condition)).find(Boolean);
       if (!use) { throw new Error(`${this.file}: flags: ${name}: no phrase of the glossary reads it`); }
       const n = use[1]!.split(',').filter(x => x.trim()).length;
-      return `Relation ${name}(${Array.from({ length: n }, () => 'group').join(', ')}) private.`;
+      return SceneValues.relation(name, Array.from({ length: n }, () => 'group'), true);
     });
   }
   private static key(words: string): string { return words.trim().toLowerCase().replace(/\s+/g, ' '); }
-  // Each phrase as a Query of the module.
-  queries(): string[] {
-    return [...this.phrases.values()].map(p => `Query ${p.ident}(${p.you ? 'who: group' : ''}) means `
-      + `${p.condition.replace(/\byou\b/g, 'who')}.`);
-  }
   // A condition said in the glossary's words, as Kyr (the company at the marker): each term a phrase, or `not` one,
   // joined by `and` and `or`. A predicate written in place, or words the glossary does not hold, is said at its line.
   condition(text: string, line: number): string {
