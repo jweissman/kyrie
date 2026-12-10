@@ -22,6 +22,7 @@ import { Conditions as ConditionSense } from '../ports/conditions';
 import { DeclaredJoined } from './declared-joined';
 import { Content } from '../content';
 import { PersonaFacts } from './persona-facts';
+import { JoinedLives } from './joined-lives';
 import { DeclaredChoices } from './declared-choices';
 
 type Entity = Module['entities'][number];
@@ -84,7 +85,7 @@ export class CreatureFacts {
         ? [...partly.environment ? CreatureCapabilities.of(actor, members, placed) : [],
           ...partly.moved ? this.earning(actor, members, scope) : []] : undefined;
       if (part) { changes.push(...part); continue; }
-      changes.push(...this.group(actor, members, placed));
+      changes.push(...this.group(actor, members, placed, JoinedLives.of(world, actor, store)));
       if (scope.has.has('memberOf')) {
         for (const c of members) { changes.push(...this.member(c, actor.id, scope, !!actor.player)); }
       }
@@ -189,7 +190,8 @@ export class CreatureFacts {
   private static scope(world: World, catalog: ItemCatalog): Scope {
     return { ...this.declared(world.module), world, catalog }; }
   // What the company as a whole can do and is: its skills, who brings each, whether it can act, and its coin.
-  private static group(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
+  // joined: where its people have joined a company, their bodies there, which its life is read by (JoinedLives).
+  private static group(actor: CampaignActor, members: Creature[], scope: Scope, joined: Creature[] = []): Change[] {
     const changes: Change[] = CreatureCapabilities.of(actor, members, scope), { has, references } = scope;
     for (const c of has.has('improvable') ? members : []) {
       const open = c.state.hp > 0 && (c.state.advances?.qualities ?? 0) > 0;
@@ -206,8 +208,9 @@ export class CreatureFacts {
       }
     }
     changes.push(...this.earning(actor, members, scope));
-    const alive = members.some(c => c.state.hp > 0);
-    const able = members.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
+    const lives = members.length ? members : joined;
+    const alive = lives.some(c => c.state.hp > 0);
+    const able = lives.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
     for (const [name, active] of [['able', able], ['dead', !alive]] as const) {
       changes.push({ kind: active ? 'assert' : 'retract', call: ModuleWriter.call(name, actor.id) });
     }
