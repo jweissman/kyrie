@@ -677,3 +677,9 @@ Feature: Character creation
     Wanted: The calling's encyclopedia note without its little headers ("who becomes one", "where they gather"), its content one compact paragraph; no page of creation (or any page, on any client) needing a scroll at 1280, 820 or 390. Acceptance: a census of pages whose content exceeds the frame, held to zero for creation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8378 @P1 @requirement
+  Scenario: Creation measured by its presses, and a proposed character to begin from
+    Wanted: The presses creation takes (taps, holds, long holds) counted on the reference walk and held by a ratchet that only falls; creation able to begin by proposing a whole character, its details shown and each changeable, unlike a cold start which shows none. Acceptance: the census in test/small; the proposed character taken in one press | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game

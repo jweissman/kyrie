@@ -16,6 +16,11 @@ Module oubliette "The mill at the ford" {
   // world's first facts, the hour of noon, the reckonings the pages read, two observations and the rules that bring
   // whoever joins along (doc/architecture/mission-22/beta/baseline-2026-12-12.md §6 counts what is left).
   Initially Assert holds(captain, yard).
+  // Morrow and his riders are the company's captors, not a band to be talked round, warned off or lied to (the owner's
+  // playtest, 12 December: "why is he letting you by? … aren't you escaped prisoners?"; a talk-round that succeeded
+  // left the ford road shut and nothing to do). Morrow has said his piece through the grate: the band's parleys
+  // (inhabitants.kyr, each for one not yet spoken to) are not offered; the yard's own choices are (fight, the silver).
+  Initially Assert spokenTo(captain, party). Initially Assert spokenTo(riders, party).
   // Noon, on the world's clock (a life begins at eight): the hour Morrow hangs Aled.
   Measure hangsAt(group). Initially Set hangsAt(miller) to 12.
   Query noon() means day(clock) > 1 or hour(clock) >= hangsAt(miller).

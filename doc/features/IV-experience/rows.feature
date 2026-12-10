@@ -933,6 +933,12 @@ Feature: Rows, lenses and the frame
 
   @OR-8367 @P0 @requirement
   Scenario: Nothing drawn as a menu row stands anywhere but the four or the rail, by a census that only falls
-    Wanted: The four axiom made structural: every element drawn as a choice row (.choice-row, a held press, or anything styled like one) is inside the menu's four or the rail; any other is a breach counted on the contact sheets at every size (the geometry census's own walk) and held to zero. First breach to mend: "Be born to this" under the standing's selection (a confirming row beside the four; a hold on the standing's own row takes it). And the held row's look explored further: its fill, its arming, its commit, each tried on the sheets | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The four axiom made structural: every element drawn as a choice row (.choice-row, a held press, or anything styled like one) is inside the menu's four or the rail; any other is a breach counted on the contact sheets at every size (the geometry census's own walk) and held to zero. First breach to mend: "Be born to this" under the standing's selection (a confirming row beside the four; a hold on the standing's own row takes it). And the held row's look explored further: its fill, its arming, its commit, each tried on the sheets. A selectable thing that is itself pressed (a calling's emblem with its own small progress) is allowed only where it is the same act as choosing it by its row among the four, and never drawn to look like a menu row (the owner's second note of the night) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8375 @P1 @requirement
+  Scenario: No browser tooltip on a menu row; a second look is our own drawing or nothing
+    Wanted: No title attribute (a browser's hover text) inside the menu or the rail: a row's second look (why it bears its colour, RowDepth.look) drawn by the page's own means where it is drawn at all (an encyclopedia card on hover is welcome; a minor modal is not), never the browser's; a lint over the page's components and a census on the contact sheets. Acceptance: no [title] under [data-menu] or the rail on any sheet | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
     Status: open (12 Dec)
     When: M22-beta, Game
