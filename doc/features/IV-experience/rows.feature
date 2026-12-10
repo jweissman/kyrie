@@ -942,3 +942,9 @@ Feature: Rows, lenses and the frame
     Wanted: No title attribute (a browser's hover text) inside the menu or the rail: a row's second look (why it bears its colour, RowDepth.look) drawn by the page's own means where it is drawn at all (an encyclopedia card on hover is welcome; a minor modal is not), never the browser's; a lint over the page's components and a census on the contact sheets. Acceptance: no [title] under [data-menu] or the rail on any sheet | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8379 @P2 @defect
+  Scenario: The fight's rows held still, measured on a fight that grinds again
+    Wanted: test/fight-rows-hold-browser (nightly) starts its fight by lighting a candle from SheetTurn's save, and a warrior made since carries none: it reaches no fight on main. Falling on the banshees in the dark (the turn walk's fallback) loses before the grind the spec reads, so the save itself needs a light again (or a fight chosen that grinds), never the claim weakened. Acceptance: the spec green in the nightly at 1280 and 390 | the lead, 13 December (the frame builder's note of round 3)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
