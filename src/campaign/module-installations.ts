@@ -1,4 +1,5 @@
 import { LocalKinds } from '../canon/local-catalog';
+import { Costs } from '../costs';
 import { RoleRequirements } from './role-requirements';
 import { ModuleWriter, type Instance, type Module, type Signature, World,
   EngineOwned } from 'kyr-lang';
@@ -50,7 +51,14 @@ export class ModuleInstallations {
   // part: a part joined among its host's own (ModuleExtension), its creatures where its campaign keeps them.
   // prior: the campaign it joins, whose goals and outcomes were checked as they came: only what is new is (OR-1363: a
   // world's every goal and outcome had been checked again at each of its forty installs).
-  static populate(next: InstalledInstance, creatures: CreatureStore,
+  // Each timed as an install's part (Costs: populate, prepare), for the kept-country start's stages (OR-7850).
+  static populate(...a: Parameters<typeof ModuleInstallations.populated>) {
+    return Costs.time('populate', () => this.populated(...a));
+  }
+  static prepare(...a: Parameters<typeof ModuleInstallations.prepared>) {
+    return Costs.time('prepare', () => this.prepared(...a));
+  }
+  private static populated(next: InstalledInstance, creatures: CreatureStore,
     current: Parameters<typeof Membership.live>[1], { part = false, prior }: { part?: boolean;
       prior?: CampaignDefinition } = {}) {
     const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
@@ -186,7 +194,7 @@ export class ModuleInstallations {
       ...draft.rolled ? { rolled: (m.rolled ?? 0) + draft.rolled } : {} });
   }
   // base.live: the world the installation joins, as it is (given, it is not built again from every fact).
-  static prepare(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
+  private static prepared(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
     checked = true): InstalledInstance {
     // A draft is made for the one installation, and is the installation's own to change; a part's, its header taken
     // out again (ModuleExtension).

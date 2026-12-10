@@ -140,10 +140,10 @@ export class Campaign implements WatchHost {
       if (!this.current.partyIds.length) { this.current.partyIds = [...actors.find(a => a.player)?.members ?? []]; }
       // Everyone's facts projected, by the campaign's own projection (so that what it asks next is only what changed);
       // or, joined unchecked for a game being assembled, nobody's yet: everyone's once the last is in.
-      if (everyone) { this.refresh(); }
+      if (everyone) { Costs.time('project', () => this.refresh()); }
       // Settled unless joined unchecked and for its newcomers only, as a game assembled joins all but its last (a start
       // had asked its country's every rule once for each of its 37 installs: 0.6 s; see assemble).
-      if (checked || everyone) { CampaignTick.settle(this); } this.updateOutcome();
+      if (checked || everyone) { Costs.time('rules settled', () => CampaignTick.settle(this)); } this.updateOutcome();
       // What it stages, after it, as a scenario's modules are (StagedSituations).
       for (const staged of draft.staged ?? []) { await this.install(staged, source, checked, everyone); }
   }); }

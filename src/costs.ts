@@ -32,6 +32,9 @@ export type Stage =
   // into it (the company's part, the start's modules, the kits), everyone's facts settled once the last is in, and the
   // joined whole checked.
   | 'drawing' | 'placed' | 'country' | 'company' | 'settle' | 'joined'
+  // An install by its parts beside its load ('install'): the module joined to the world's (ModuleInstallations.
+  // prepare), its people placed and their creatures made (populate), everyone's facts projected, its rules settled.
+  | 'prepare' | 'populate' | 'project' | 'rules settled'
   // Within a turn: what the company perceives worked out (PlayerView.observe, not taken from what it kept), the glance
   // (within the leaf), the ways set out on (Itineraries.shown, within the screen), and a command done (the engine's own
   // act, a fight's waits on its controller within it); and what the player may do worked out (Campaign.offered, timed

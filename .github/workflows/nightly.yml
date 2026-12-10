@@ -106,6 +106,14 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "quality-readings-${{ github.run_attempt }}", path: kyrie/quality-readings.json, if-no-files-found: ignore }
+      # The kept-country start by its six stages (OR-7850: restore, drawing, who comes installed by its parts, the joined
+      # check, settling, the first frame), three runs, p50 and p95: an instrument read beside the gate, never a gate.
+      - name: The kept-country start by stage
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          bun scripts/performance/start-stages.ts --kept --runs 3 | tee kept-stages.txt
+          { echo '### The kept-country start by stage (ms)'; echo '```'; cat kept-stages.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       # The README's cold-start shield, from the gate's start tonight (scripts/health/start-shield.ts).
       - name: The cold-start shield
         id: start
