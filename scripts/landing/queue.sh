@@ -42,6 +42,9 @@ while :; do
     sha=$shas
   fi
   say "$tag: gating $sha"
+  # A tag gated before leaves its landing's log: a gate that stopped before landing had read that one's "CI RED" as its
+  # own (13 December: the encyclopedia's second line, stopped by the reverts guard, read the morning's slow shard).
+  rm -f "$S/$tag-land.log"
   WT=$wt TAG=$tag SHA=$sha "$L/gate.sh"; r=$?
   if [ $r -eq 0 ]; then say "$tag: landed"; mark "$tag" done; continue; fi
   if grep -q "CI RED" "$S/$tag-land.log" 2> /dev/null; then say "$tag: pushed and main is red: stopped"; mark "$tag" red; exit 4; fi
