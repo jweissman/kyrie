@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import type { CombatEvent, Fighter } from '../src/model';
+import { Lasting } from '../src/rules/lasting';
 
 // Hold Person, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 18), and the shaking off it runs by
 // (ShakingOff): one humanoid held, a Will save to negate, and on each turn the held one loses to it a new save, a
@@ -26,8 +27,10 @@ const saves = (events: CombatEvent[]) => events.flatMap(e => e.type === 'save' &
 describe('Hold Person, by the SRD\'s numbers', () => {
   it('is a second-level enchantment of Law on one humanoid, saved with Will, and saved again', () => {
     const e = hold.effects[0]!;
+    if (e.kind !== 'apply') { throw new Error('Hold Person must apply its held condition'); }
     expect([hold.spell!.level, hold.spell!.school, e.target, e.targetTrait, e.save?.kind, e.save?.again])
       .toEqual([2, 'enchantment', 'enemy', 'humanoid', 'will', true]);
+    expect([1, 5, 10, 20].map(level => Lasting.at(e.duration, level))).toEqual([1, 5, 10, 20]);
   });
   it('lets the held one save again on each turn it loses, at the first save\'s difficulty, and a success frees it', () => {
     let freed = 0;

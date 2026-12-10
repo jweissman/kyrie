@@ -39,6 +39,11 @@ Feature: Spellcasting
     In: World › The spell foreseen
     Test: marks Fire Bolt at the linen to learn by what it would burn, and it teaches what it showed
 
+  Scenario: SRD spell durations distinguish rounds, minutes and hours and scale with the caster
+    Spec: test/srd-fidelity.test.ts
+    In: the SRD fidelity census
+    Test: compares durations at four casting levels instead of calling every long duration equal
+
   @OR-1328 @P1 @requirement
   Scenario: The effect language cannot refer back to what a sentence did
     Wanted: The effect language cannot refer back to what a sentence did: "heal half the damage dealt" (vampiric
