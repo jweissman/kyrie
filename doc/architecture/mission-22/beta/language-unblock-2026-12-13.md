@@ -69,3 +69,17 @@ with what blocks it, its smallest first slice, the oracle that proves the slice 
 2. **OR-5201's engine half:** small and independent. The lead takes it in the foreground between landings.
 3. **OR-6504's check:** one reading, which decides whether the dialect half is done.
 4. **OR-6503:** the parser form and one codemodded adventure, after OR-8067's first family.
+
+## Found on starting them (13 December, evening)
+
+- **OR-8067:** the marked JSON lines are also how a kept country's writings are stored between starts
+  (CountryWritings, a country kept to disk), so "values, not text" keeps a serialized form for a kept country; only a
+  fresh start's in-memory path can skip the lines. The JSON round trip itself is well under 100 ms of a start, by the
+  profile. A fresh start's larger costs are the generation itself, the templates still parsed as text (about 200 ms:
+  TemplateShapes) and validation. So the first family's gain is the language track's (no generated Kyr in the core),
+  and a modest start's. The start's own levers are the templates as values and validation trusted for writer-made
+  values.
+- **OR-5201's engine half:** what LineMoments still reads by words is the view from up high (OR-5204). Those lines
+  are written by the world's generator (region-sights.ts, vantage.ts) as observation text, then told, then parsed
+  back by the narrator to lay the view out. Typed at the source means a sight part on the Observation value, carried
+  through Spoken.by to the narrator: several layers, a round of its own rather than a reader's fix.
