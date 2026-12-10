@@ -775,6 +775,7 @@
     "test/small/scene-fences.test.ts": 930,
     "test/small/phrase-values.test.ts": 420,
     "test/small/scene-traps.test.ts": 815,
+    "test/small/kept-parse-places.test.ts": 1357,
     "test/small/session-attention.test.ts": 440,
     "test/small/three-attentions.test.ts": 348,
     "test/small/scene-values.test.ts": 480,

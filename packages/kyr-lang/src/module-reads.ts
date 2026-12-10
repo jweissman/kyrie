@@ -20,6 +20,7 @@ export class ModuleReads {
     if (known) {
       context.install(known.catalog);
       const copy = structuredClone(known);
+      ModuleMade.filed(copy, text);
       this.abilities(context, copy, text); return ModulePhases.cached(copy);
     }
     const split = context.reading(() => this.chunked(parser, context, text, declared)), matched = performance.now();

@@ -80,9 +80,17 @@ export class ModuleMade {
     // several files says it for all of them.
     return ModulePhases.conformed(bound, acts);
   }
+  // A parse kept by its Kyr, handed to a reader: its references to acts said written in that reader's file (OR-8409),
+  // as CompiledModules.filed says a compiled module's records; one script lowers to the same Kyr whichever name it was
+  // read by (relative, absolute), and the parse kept had kept its first reader's.
+  static filed(module: Module, text: string): void {
+    const file = SceneMap.of(text)?.file;
+    if (!file) { return; }
+    for (const act of module.bound?.acts ?? []) { if (act.authored) { act.authored = { ...act.authored, file }; } }
+  }
   // The line its author wrote of a line and column of a lowered script's Kyr (SceneMap), where the Kyr is one.
-  private static authored(text: string, line: number, column: number) {
-    const place = SceneMap.at(text, line, column);
+  private static authored(text: string, line: number, column: number, named?: string) {
+    const place = SceneMap.at(text, line, column, named);
     return place && { file: place.file, line: place.line, column: place.column };
   }
   // The module's own kinds of thing and of creature, each where it is declared.
