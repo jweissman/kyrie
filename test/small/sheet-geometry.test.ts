@@ -29,4 +29,12 @@ describe('the frame\'s geometry census', () => {
     expect(found.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['text unslotted']);
     expect(found.slots).toEqual(['narrative']);
   });
+  // The four axiom made structural (OR-8367): a thing drawn as a menu row (.choice-row) stands in the menu or the rail,
+  // nowhere else (the book's way back and the sky's All twelve had been rows of the header and the background).
+  it('names a thing drawn as a menu row anywhere but the menu or the rail', () => {
+    const row = (slot: string, rect: Piece['rect']): Piece => ({ ...piece(slot, 'touch', rect), row: true });
+    const found = SheetGeometry.breaches({ pieces: [row('menu', [640, 200, 480, 44]), row('rail', [960, 680, 40, 40]),
+      row('header', [128, 600, 400, 36]), row('background', [128, 560, 200, 36])] });
+    expect(found.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['row header', 'row background']);
+  });
 });

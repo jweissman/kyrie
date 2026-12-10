@@ -4,7 +4,6 @@ import { Typography } from '../../../src/presentation/typography';
 import { Presses, type Press } from '../../../src/presentation/press';
 import { PressGuard } from '../press-guard';
 import { HeldPress } from '../held-press';
-import { ChoiceRow } from '../stage/choice-row';
 import { Glyphs } from './glyphs';
 import type { Offer } from './composed-options';
 import { Figures } from './figures';
@@ -135,15 +134,23 @@ export class CreationCards {
         <footer className="book-foot">
           {/* The way back to the cards between the two leaves, the pages either side, by their names. */}
           <nav className="book-pages" aria-label="The other pages">
-            {([[-1, before], [1, after]] as const).map(([by, leaf]) => <button key={by} type="button"
-              className={`book-leaf ${by > 0 ? 'after' : 'before'}`} data-control="book-page" data-leaf={leaf.id}
-              aria-label={`${by > 0 ? 'Next' : 'Before'}: ${leaf.name}`} {...PressGuard.once(() => turn(by))}>
-              <Glyphs.View id="back" className="leaf-glyph" /><span>{Typography.curl(leaf.name)}</span></button>)}
-            <ChoiceRow.Button className="book-out" data={{ action: 'cards' }} label={out} glyph="back"
-              plain="neutral" own={{ 'data-nav': true, ...PressGuard.once(back) }} />
+            {/* The pages either side, and between them the way back to the cards as a leaf of the book is drawn,
+                never a row of the four (OR-8367): one kind of control, the book's leaf. */}
+            {CreationCards.leaves({ before, after, out, turn, back }).map(l => <button key={l.key} type="button"
+              className={`book-leaf ${l.key}`} data-control="book-page" {...l.leaf ? { 'data-leaf': l.leaf } : { 'data-nav': true }}
+              aria-label={l.said} {...PressGuard.once(l.press)}>
+              <Glyphs.View id="back" className="leaf-glyph" /><span>{Typography.curl(l.name)}</span></button>)}
           </nav></footer>
       </article>
     </aside>;
+  }
+  // The book's foot, in its order: the page before, the way back to the cards, the page after.
+  static leaves({ before, after, out, turn, back }: { before: CreationCard; after: CreationCard; out: string;
+    turn: (by: 1 | -1) => void; back: () => void }): { key: string; leaf?: string; name: string; said: string;
+    press: () => void }[] {
+    return [{ key: 'before', leaf: before.id, name: before.name, said: `Before: ${before.name}`, press: () => turn(-1) },
+      { key: 'book-out', name: out, said: out, press: back },
+      { key: 'after', leaf: after.id, name: after.name, said: `Next: ${after.name}`, press: () => turn(1) }];
   }
   // A page's words: its lede and its paragraphs under their heads, and the reference's facts of a people beside them.
   // The same on creation's book and on the encyclopedia's own pages in the frame (BookPage, OR-2514).
