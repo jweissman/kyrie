@@ -663,7 +663,13 @@ Feature: Character creation
   @OR-8369 @P1 @requirement
   Scenario: Creation's step marker apart from the page's title, without rules under it
     Wanted: The step (its pip and word) set apart from the title it overlaps, with its own space above the hero; the horizontal lines under the current step removed (the pip and the word already say it). Acceptance: the geometry census reads no overlap between the step and the title at 1280, 820 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
-    Status: open (12 Dec)
+    Spec: test/small/creation-step-apart.test.ts
+    In: creation's step marker
+    Test: stands at the safe top, the pages begun lower by its room
+    Status: closed (13 Dec): the marker at the safe zone's top and creation's pages begun 18 px lower (.composed's
+      --page-top), its rule under the step gone; the make walk at 1280, 820 and 390: the marker on its own line over
+      the title, no breach of the frame (the 820 ancestry cards, which had grown a second line up over how a choice is
+      made, now one line)
     When: M22-beta, Game
 
   @OR-8370 @P1 @requirement
