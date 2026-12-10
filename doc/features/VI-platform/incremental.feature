@@ -524,4 +524,10 @@ Feature: Incremental computation
       runs | the coordinator's round 27 (10 December)
     Status: open (10 Dec, turn-1210): measured; the decision 17 ms on CI against 15 (1.1 times; 26-31 here), a turn
       setting out on no journey 63 against 30 (2.1 times; 95-108 here), a leg 17 against 5 (3.4 times; 17.5-22.2 here)
+    Note: the frame kept across a leg is no cut of the leg as measured (10 Dec, legframe-1210): over the golden walk's
+      23 legs, no frame is built within a leg (ScreenModel.build asked 0 times inside Travel.step, no part of the page
+      asked: KeptParts told of none), so the leg's 17 ms on CI is the act and its watches, what interrupts it, and the
+      way taken; the 28 ms its receipts call the frame told are spent after the step, outside the measure. The page's
+      parts are kept already while nothing they read is written (KeptParts, the screen's oracle). The leg's next cut is
+      its watches' rule pass (CampaignTick.rules, a fifth of it) and ArrivalAttention (8%)
     When: M22-beta, Instruments
