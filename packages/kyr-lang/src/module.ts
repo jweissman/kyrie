@@ -161,7 +161,13 @@ export interface Observation {
   against?: string;
   // Another observation it is told in place of, while it holds (see Superseded): lowered as the module is joined.
   instead?: string;
+  // A part of a view from up high, as its generator says it (ObservationView, OR-5204).
+  view?: ObservationView;
 }
+// A sight round the compass (bearing and reach as written: north_east, near, off, far, glass; and what is seen), a
+// place known by its look (its name), the way to it, or what lies beyond a march, each in the view's own words.
+export type ObservationView = { part: 'sight'; bearing: string; reach: string; seen: string }
+  | { part: 'known'; name: string } | { part: 'way'; way: string } | { part: 'beyond'; beyond: string };
 // toward: whom or where the aim is pursued at, as its author says (Objective … toward keeper "…"): the page leads
 // there and to nothing else its words name (see Stakes.named).
 // route: where a way toward it leads until the company is there or at what it is toward (toward crypt by yard: the

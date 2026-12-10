@@ -51,7 +51,12 @@ export class Vantage {
   static bearing(dx: number, dy: number): string {
     return this.bearings[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8]!;
   }
-  static said(s: Sighting): string {
-    return s.glass ? 'far off, through the glass' : s.distance <= 2.5 ? 'not far off' : s.far ? 'a long way off' : 'some way off';
+  // How far off, as a view says it (ObservationView's reach: the page says it as LineMoments.reaches does), and in
+  // words.
+  static readonly reaches = { near: 'not far off', off: 'some way off', far: 'a long way off',
+    glass: 'far off, through the glass' } as const;
+  static reach(s: Sighting): keyof typeof Vantage.reaches {
+    return s.glass ? 'glass' : s.distance <= 2.5 ? 'near' : s.far ? 'far' : 'off';
   }
+  static said(s: Sighting): string { return this.reaches[this.reach(s)]; }
 }

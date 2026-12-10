@@ -26,6 +26,15 @@ export class ObjectParser {
     return { states: spec.states, changes: spec.changes };
   }
   static At(_at: Node, id: Node) { return { anchor: 'at', id: id.sourceString }; }
+  // A part of a view from up high (ObservationView).
+  static View(_view: Node, part: Node) { return ModuleParser.ast(part); }
+  static view(view: Node) { return view.children.length ? { view: ModuleParser.ast(view.children[0]!) } : {}; }
+  static ViewSight(_part: Node, bearing: Node, reach: Node, seen: Node) {
+    return { part: 'sight', bearing: bearing.sourceString, reach: reach.sourceString, seen: ModuleParser.ast(seen) };
+  }
+  static ViewKnown(_part: Node, name: Node) { return { part: 'known', name: ModuleParser.ast(name) }; }
+  static ViewWay(_part: Node, way: Node) { return { part: 'way', way: ModuleParser.ast(way) }; }
+  static ViewBeyond(_part: Node, beyond: Node) { return { part: 'beyond', beyond: ModuleParser.ast(beyond) }; }
   static In(_in: Node, id: Node) { return { anchor: 'inside', id: id.sourceString }; }
   // Nowhere: lying in no place, nor inside anything, until something puts it somewhere (a rule, an act, a gift), as a
   // person nowhere is (M19-95: seven adventures had each declared a place of their own called nowhere or offstage).

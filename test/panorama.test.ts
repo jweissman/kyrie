@@ -3,21 +3,34 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Moments } from '../web/reader/stage/moments';
 import { Panorama } from '../web/reader/stage/panorama';
-import { LineMoments } from '../src/presentation/line-moments';
+import { LineMoments, type SightPart } from '../src/presentation/line-moments';
+import type { ObservationView } from 'kyr-lang';
+import { Vantage } from '../src/world/vantage';
 
 // What can be seen from somewhere high, on the page (Mission 17's vantage points): the view from the top as told, then
 // the compass, each way once and nearest first, a ruin known for what it is by its name with what it looked like and
 // whose knowledge named it under it, and the way down after; each way somewhere to set out for, where it is one.
 describe('a panorama', () => {
-  const lines = ['From the top of the tower Weligtún lies below you.', 'To the north-west, some way off: Fearnglaed.',
-    'To the north-west, not far off: a square doorway in a hillside in Beorquudu.',
-    'You know it by its look: that is Paliduslac.', 'It is your wayfinding that makes it out.',
-    'The way to a square doorway in a hillside in Beorquudu: to the edge of Beorquudu, and on to the old bank, where the track to it starts.',
-    'To the north, not far off: the edge of Beorquudu by Weligtún.', 'To the north, far off, through the glass: the pollards.',
-    'To the west, some way off: the march-stone of the Corrow.',
-    'Beyond it, over the march: a mountain hanging in the sky, with nothing under it but air.',
-    'The way down is the stair you came up.']
-    .map(text => ({ text, kind: 'change' as const })).map(l => ({ ...l, ...LineMoments.of(l.text) }));
+  // Each line with the part of the view its observation says it is (ObservationView, OR-5204), never read from its
+  // words; whose knowledge it was, as the feedback made it.
+  const sight = (bearing: string, reach: string, seen: string): ObservationView => ({ part: 'sight', bearing, reach, seen });
+  const parts: [string, ObservationView | SightPart | undefined][] = [
+    ['From the top of the tower Weligtún lies below you.', undefined],
+    ['To the north-west, some way off: Fearnglaed.', sight('north_west', 'off', 'Fearnglaed')],
+    ['To the north-west, not far off: a square doorway in a hillside in Beorquudu.',
+      sight('north_west', 'near', 'a square doorway in a hillside in Beorquudu')],
+    ['You know it by its look: that is Paliduslac.', { part: 'known', name: 'Paliduslac' }],
+    ['It is your wayfinding that makes it out.', { part: 'credit' }],
+    ['The way to a square doorway in a hillside in Beorquudu: to the edge of Beorquudu, and on to the old bank, where the track to it starts.',
+      { part: 'way', way: 'to the edge of Beorquudu, and on to the old bank, where the track to it starts' }],
+    ['To the north, not far off: the edge of Beorquudu by Weligtún.', sight('north', 'near', 'the edge of Beorquudu by Weligtún')],
+    ['To the north, far off, through the glass: the pollards.', sight('north', 'glass', 'the pollards')],
+    ['To the west, some way off: the march-stone of the Corrow.', sight('west', 'off', 'the march-stone of the Corrow')],
+    ['Beyond it, over the march: a mountain hanging in the sky, with nothing under it but air.',
+      { part: 'beyond', beyond: 'a mountain hanging in the sky, with nothing under it but air' }],
+    ['The way down is the stair you came up.', undefined]];
+  const lines = parts.map(([text, p]) => ({ text, kind: 'change' as const,
+    ...p ? { sight: p.part === 'credit' ? p : LineMoments.viewed(p as ObservationView, id => id) } : {} }));
   it('sets the ways round the compass between the view from the top and the way down', () => {
     const { plain, rest, sights } = Moments.of(lines);
     expect(plain.map(l => l.text)).toEqual(['From the top of the tower Weligtún lies below you.']);
@@ -49,6 +62,10 @@ describe('a panorama', () => {
     const noted = (text: string) => ({ kind: 'learned' as const, text });
     expect(Panorama.unsaid([noted('Paliduslac: a square doorway in a hillside in Beorquudu'), noted('Fearnglaed lies west')],
       sights)).toEqual([noted('Fearnglaed lies west')]);
+  });
+  // The view's generator and the page say how far off alike: a reach as its words.
+  it('says how far off as the generator tells it', () => {
+    expect({ ...Vantage.reaches } as Record<string, string>).toEqual(LineMoments.reaches);
   });
   it('leaves an exchange with nothing seen from up high as it was', () => {
     const { plain, rest, sights } = Moments.of([{ text: 'To the inn, then.', kind: 'telling' }]);

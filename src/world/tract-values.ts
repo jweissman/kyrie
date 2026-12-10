@@ -1,4 +1,4 @@
-import { ModuleSource, type Entity, type Predicate } from './kyr-values';
+import { ModuleSource, ModuleWriter, type Entity, type ObservationView, type Predicate } from './kyr-values';
 
 // The country's stretches declared as values (ModuleSource; AX-04, generated-ir.md): a stretch's ways across country
 // and onto its road and what stands on it, and what is seen there, each the parser's field or element for its line
@@ -29,14 +29,14 @@ export class TractValues {
   static fact(name: string, ...args: string[]): string {
     return ModuleSource.asserted(this.provenance('Initially'), name, ...args);
   }
-  // `Observe <id> at <place> as <aspect> when <when> "<text>"[ teaches <fact>].`
+  // `Observe <id> at <place> as <aspect>[ view …] when <when> "<text>"[ teaches <fact>].`
   static seen(id: string, place: string, o: { aspect: 'fixture' | 'sign'; when?: [string, string]; text: string;
-    teaches?: string }): string {
+    teaches?: string; view?: ObservationView }): string {
     const when: Predicate = o.when ? { kind: 'call', name: o.when[0], args: o.when[1].split(', ') }
       : { kind: 'boolean', value: true };
-    const kyr = `  Observe ${id} at ${place} as ${o.aspect} when ${o.when ? `${o.when[0]}(${o.when[1]})` : 'true'} `
-      + `${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
-    return ModuleSource.observe({ id, place, when, text: o.text, aspect: o.aspect, ...o.teaches ? { teaches: o.teaches }
-      : {} }, kyr, this.provenance('Observe'));
+    const kyr = `  Observe ${id} at ${place} as ${o.aspect}${ModuleWriter.view(o.view)} when `
+      + `${o.when ? `${o.when[0]}(${o.when[1]})` : 'true'} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
+    return ModuleSource.observe({ id, place, when, text: o.text, aspect: o.aspect, ...o.view ? { view: o.view } : {},
+      ...o.teaches ? { teaches: o.teaches } : {} }, kyr, this.provenance('Observe'));
   }
 }

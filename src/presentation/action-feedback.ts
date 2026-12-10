@@ -1,4 +1,4 @@
-import { LineMoments } from './line-moments';
+import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { Narration, type Tidied } from './narration';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
@@ -12,7 +12,6 @@ import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../campaign/fictional-time';
 import { type Operator, type Predicate, ObservationText } from 'kyr-lang';
-import { PartyCapabilities } from '../rules/party-capabilities';
 import { Canon } from '../canon/canon';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
@@ -25,11 +24,16 @@ type Observed = NonNullable<Campaign['module']['observations']>[number];
 // its words (OR-5201, OR-5203).
 // item: of a thing taken (a gain's), its entity, so that the telling can fold several into one (ToldConsequences).
 // Told: a line of a fight's own telling, as a client gives it (CombatTelling's Telling), and whether it turned it.
+// Taught: what an act taught as it was seen; credit, whose knowledge made it out (FeedbackSights.credit).
 export type FeedbackLine = Tidied & { rolled?: true; item?: string }; type Told = { text: string; turning?: true };
+type Taught = { id: string; text: string; credit?: true };
 export interface ActionFeedback {
   // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
   attempt: string; result: string; resources: string[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
   observations: string[]; available: string[]; unavailable: string[]; events: string[];
+  // Of the observations, each one's part of a view from up high, where it is one (its observation's ObservationView,
+  // or whose knowledge made it out), in step with them; given only where one is (OR-5204).
+  viewed?: (SightPart | null)[];
   // Of the events, what came with the purse changing (RuleWords.paying): told as a change, never held for room.
   paid?: string[];
   // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
@@ -178,14 +182,14 @@ export class ActionFeedbackView {
     const member = before.party.find(p => p.id === target);
     return !!member && !member.conditions.includes(status);
   }
-  private static taught(campaign: Campaign, event: CampaignEvent): { id: string; text: string }[] {
+  private static taught(campaign: Campaign, event: CampaignEvent): Taught[] {
     // Whatever the command taught, a mark with no words included (the brother kneeling by the cart, seen once).
     const learned = new Set(event.changes.flatMap(c => /^\+ knows\([^,]+, ([^)]+)\)$/.exec(c)?.[1] ?? []));
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
       const o = this.observation(campaign, p.id);
       if (!o?.teaches || !learned.has(o.teaches)) { return []; }
-      const credit = this.credit(campaign, o.when);
-      return [{ id: p.id, text: p.text }, ...credit ? [{ id: `${p.id}:credit`, text: credit }] : []];
+      const credit = FeedbackSights.credit(campaign, o.when, s => Canon.skills[s]?.name);
+      return [{ id: p.id, text: p.text }, ...credit ? [{ id: `${p.id}:credit`, text: credit, credit: true as const }] : []];
     });
   }
   // An observation by the id a perception of it has (its own, or `id@where`), the module's first of that id: found by
@@ -215,26 +219,6 @@ export class ActionFeedbackView {
       return o && fact ? [[fact.id, fact.name === o.text ? t.text : undefined] as const] : [];
     }));
   }
-  // What was found only with a skill says whose it was (the free play of M16 read the Mower's breastplate by a
-  // scribe's lore, and nothing said so): "It is Hild's lore that makes it out." One who has come alone is told it is
-  // theirs (see SecondPerson).
-  private static credit(campaign: Campaign, when: Predicate): string | undefined {
-    const skills = this.capabilities(when), live = campaign.readout;
-    const members = live.creatures.filter(c => live.partyIds.includes(c.id));
-    for (const skill of skills) {
-      const who = PartyCapabilities.providers(campaign.catalog, skill, members).map(c => c.name);
-      const name = Canon.skills[skill]?.name.toLowerCase(), whose = members.length === 1 ? ['your'] : who.map(n => `${n}'s`);
-      if (who.length && name) { return `It is ${this.list(whose)} ${name} that makes it out.`; }
-    }
-    return undefined;
-  }
-  private static capabilities(p: Predicate): string[] {
-    if (p.kind === 'call') { return p.name === 'capable' && p.args[1] ? [p.args[1]] : []; }
-    return p.kind === 'and' || p.kind === 'or' ? [...this.capabilities(p.left), ...this.capabilities(p.right)] : [];
-  }
-  private static list(items: string[]): string {
-    return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)!}`;
-  }
   // Whether an observation shows because the company has come to know something it knows now: its condition holds
   // that the company knows it (not that it does not).
   private static follows(campaign: Campaign, id: string, known: Set<string>): boolean {
@@ -250,7 +234,7 @@ export class ActionFeedbackView {
   // ditch-mud"): the place shows it from now on, and it is not told again; nor is what was seen, by the name the
   // seeing taught (the doorway a ruin known for what it is).
   private static changed(campaign: Campaign, event: CampaignEvent, { before, after, taught, known }: { before:
-    PlayerSnapshot; after: PlayerSnapshot; taught: { id: string; text: string }[]; known: Set<string> }) {
+    PlayerSnapshot; after: PlayerSnapshot; taught: Taught[]; known: Set<string> }) {
     const fresh = after.observations.filter(o => !taught.some(t => t.text === o.text || t.id === o.id)
       && !before.observations.some(b => b.id === o.id && b.text === o.text) && !this.follows(campaign, o.id, known));
     return [...taught, ...fresh].map((o, i) => ({ o, i, at: this.seenAt(event, o.id) }))
@@ -393,8 +377,7 @@ export class ActionFeedbackView {
     // event where the act made one so (what it is goes with it), else as said.
     return { ...feedback, immediate: [...told.map(t => ActionFeedbackView.made(feedback, t)),
       ...feedback.immediate.filter(l => l.text.startsWith('You witness: ') || lapsed.has(l.text) || keep.includes(l.text))],
-    events: feedback.events.filter(t => !said.has(t)),
-    observations: feedback.observations.filter(t => !said.has(t)) };
+    events: feedback.events.filter(t => !said.has(t)), ...FeedbackSights.unsaid(feedback, said) };
   }
   // A line of the fight's own telling not made of one event is an exchange of it (from its action), a turning point
   // where its events were one (Telling: turning).
@@ -468,6 +451,7 @@ export class ActionFeedbackView {
       // Not the world's words held back as told lately (see RuleWords).
       events: RuleWords.said(event).map(p => p.text), ...this.paid(campaign, event),
       observations: changed.map(o => FictionalTime.prose(o.text)),
+      ...FeedbackSights.viewed(campaign, changed, this.observation.bind(this)),
       available: before.location?.id === after.location?.id ?
         after.choices.filter(c => !old.has(c.id)).map(c => c.name) : [],
       unavailable: before.location?.id === after.location?.id ?

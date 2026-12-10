@@ -1,4 +1,4 @@
-import type { Call, Change, Module, NumberValue, Operator, Person, Predicate, Value } from './module';
+import type { Call, Change, Module, NumberValue, ObservationView, Operator, Person, Predicate, Value } from './module';
 import { World } from './world';
 import { Arithmetic } from './arithmetic';
 
@@ -16,6 +16,13 @@ export class ModuleWriter {
   static query(query: Module['queries'][number]): string {
     const parameters = query.parameters.map(p => `${p.name}: ${p.type}`).join(', ');
     return `Query ${query.name}(${parameters}) means ${ModuleWriter.predicate(query.body)}.`;
+  }
+  // A part of a view from up high, as Kyr says it (` view sight north_east near "{w2}"`, ` view way "…"`).
+  static view(v: ObservationView | undefined): string {
+    if (!v) { return ''; }
+    const said = v.part === 'sight' ? `${v.bearing} ${v.reach} ${JSON.stringify(v.seen)}`
+      : JSON.stringify(v.part === 'known' ? v.name : v.part === 'way' ? v.way : v.beyond);
+    return ` view ${v.part} ${said}`;
   }
   static predicate(predicate: Predicate): string {
     switch (predicate.kind) {
@@ -71,7 +78,7 @@ export class ModuleWriter {
       lines.push('  }');
     }
     for (const o of module.observations ?? []) {
-      const how = `${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}${o.by ? ` noticed by ${o.by}` : ''}${o.against ? ` against ${o.against}` : ''}`;
+      const how = `${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}${o.by ? ` noticed by ${o.by}` : ''}${o.against ? ` against ${o.against}` : ''}${ModuleWriter.view(o.view)}`;
       lines.push(`  Observe ${o.id} ${o.anchor ?? 'at'} ${o.place}${o.from ? ` from ${o.from}` : ''}${o.about ? ` of ${o.about}` : ''}${how} when ${ModuleWriter.predicate(o.when)} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`);
     }
     for (const o of module.objectives ?? []) {

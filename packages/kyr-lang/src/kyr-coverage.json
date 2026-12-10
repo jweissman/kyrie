@@ -103,7 +103,8 @@
     "by": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/presentation/narrator.ts"]},
     "instead": {"tier": "lowered", "by": ["packages/kyr-lang/src/superseded.ts"]},
     "sense": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "packages/kyr-lang/src/senses.ts"]},
-    "against": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]}
+    "against": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-namespace.ts"]},
+    "view": {"tier": "projection", "by": ["src/presentation/feedback-sights.ts", "src/campaign/module-namespace.ts"], "note": "a part of a view from up high, as its generator says it: the page sets the view out by it (OR-5204)"}
   },
   "Objective": {
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},

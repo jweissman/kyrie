@@ -163,6 +163,7 @@ export class RegionTracts {
         // Said as from any height (RegionSights), so the page sets each out on its compass, with setting out for it.
         lines.push(TractValues.seen(`${this.id(c)}_saw_${s.id}`, this.id(c), { aspect: 'sign',
           when: ['surveyed', `party, ${this.id(c)}`], text: `To the ${s.bearing}, ${Vantage.said(s)}: ${what.afar}.`,
+          view: { part: 'sight', bearing: s.bearing.replace('-', '_'), reach: Vantage.reach(s), seen: what.afar! },
           teaches: fact }));
       }
     }
