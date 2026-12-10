@@ -539,3 +539,10 @@ Feature: Incremental computation
       some 14 microseconds. The next lever is the wakes' own precision (a rule woken only by a write to what its
       held part reads), or the leg's other parts (ArrivalAttention, WorldReads)
     When: M22-beta, Instruments
+
+  @OR-8443 @P1 @requirement
+  Scenario: The journey's cost measured apart, its elementary transactions on a microsecond scale
+    Wanted: OR-8432's leg (17 ms on CI) is a composite. Benchmarks apart, each with its own target, so that the architectural problem can be reasoned about: (1) the elementary movement calculation and its state transaction against a warm world; (2) the evaluation of the rules it wakes; (3) journey scheduling and interruption detection; (4) advancement of other world processes; (5) derived reads, projection and player-facing consequences. An autonomous party advanced headless, without the interaction machinery; the cost of movement against the world's size (does it scale with the world?); many independent journey commitments advanced at once without running unrelated machinery. The owner: elementary transactions on a microsecond scale, evaluation pure and local, an inexpensive authoritative commit; a misleading metric retired or redefined rather than the ambition lowered. Acceptance: the five measured apart in a benchmark script and the nightly's quality step, each with a stated target; OR-8432 redefined by what they show | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+

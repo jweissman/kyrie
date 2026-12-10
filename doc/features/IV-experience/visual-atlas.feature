@@ -69,3 +69,22 @@ Feature: Paintings by terrain, subject, season, weather and light
       December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-8444 @P1 @requirement
+  Scenario: Secondary text bright enough on every page, at every size
+    Wanted: An external review (13 December): secondary text too dark against the black, unreadable on a bright monitor or a handheld. Measured on today's sheets: one line below AA at 1920x1440 (a fight's blow, 4.38:1), one at 390 (the hand's talk). Acceptance: no line below AA on the full contact sheet at 390, 820, 1280 and 1920; the contrast ratchet at zero | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8445 @P2 @requirement
+  Scenario: The external review's notes that hold, built; those the rulings refuse, answered
+    Wanted: The external review's notes read against today's pages and the standing rulings (the triage in the ask): centered body text left-aligned; justified text flush left; a portrait's lower edge faded into its ground; the name field's affordance; the story page's scroll thumb. Refused, with why: words in a hue (banes red, boons green), a bright filled call to action, parchment, a card round each calling's icon | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
+  @OR-8446 @P1 @requirement
+  Scenario: The frame grows with a large desk
+    Wanted: At 1920x1440 the fight's field, its telling and its rows keep their 1280 sizes in a sea of painting (the external review: "the combat UI is tucked into a tiny box"). The frame's type, its columns and the fight's cards scale with a large desk, as the frame's grid does at its other sizes. Acceptance: the 1920x1440 sheets of the fight, a resting scene and a talk looked at: the field and the rows a proportion of the window, not a fixed size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+

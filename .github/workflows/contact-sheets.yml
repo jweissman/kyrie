@@ -49,6 +49,11 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/information/**', 'kyrie/src/canon/**', 'kyrie/data/catalog/**') }}-
       - run: bunx playwright-core install --with-deps chromium
       - run: bun scripts/contact-sheets.ts --out "${{ runner.temp }}/contact-sheets" --sizes "${{ inputs.sizes || '390x844,820x1180' }}" --motion "${{ inputs.motion || 'full' }}" ${{ inputs.walks && format('--walks {0}', inputs.walks) || '' }}
+      # The key pages at a large desk's size too, each night (the owner, 13 December: "add 1920x1440 to the contact sheets
+      # nightly job, at least for key pages"): the title, creation, the first hour, a fight and the rail, in a folder of
+      # their own (some walks only: no ratchet).
+      - if: github.event_name == 'schedule'
+        run: bun scripts/contact-sheets.ts --out "${{ runner.temp }}/contact-sheets/desk" --sizes 1920x1440 --walks title,make,hour,fight,rail
       - if: always()
         run: |
           f="${{ runner.temp }}/contact-sheets/shots.json"

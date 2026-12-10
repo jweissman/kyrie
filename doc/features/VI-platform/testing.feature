@@ -550,3 +550,11 @@ Feature: Testing instruments
       own engine host). The night already runs every size (scripts/test-lane.ts browser); its red was unread
     When: M22-beta, Instruments
 
+  @OR-8441 @P2 @requirement
+  Scenario: The key pages sheeted at a large desk's size each night
+    Wanted: The contact sheets' nightly job adds 1920x1440 for the key pages: the title, creation, the first hour, a fight and the rail, in a folder of their own beside the nightly's sizes (some walks only, no ratchet). Acceptance: the nightly's artifact holds the 1920x1440 pages; the walk reaches every page at that size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Status: closed (13 Dec): .github/workflows/contact-sheets.yml's scheduled run sheets title, make, hour, fight and rail
+      at 1920x1440 into contact-sheets/desk; run here at that size: 37 pages, none missed, no breach of the frame, one
+      line below AA (a fight's blow, 4.38:1, OR-8444)
+    When: M22-beta, Instruments
+

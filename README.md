@@ -1,5 +1,6 @@
 # Westernesse
 [![main CI](https://img.shields.io/github/actions/workflow/status/jweissman/kyrie/ci.yml?branch=main&event=push&label=main%20CI)](https://github.com/jweissman/kyrie/actions/workflows/ci.yml)
+[![nightly](https://img.shields.io/github/actions/workflow/status/jweissman/kyrie/nightly.yml?branch=main&event=schedule&label=nightly)](https://github.com/jweissman/kyrie/actions/workflows/nightly.yml)
 [![cold start](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjweissman%2Fkyrie%2Fbadges%2Fstart.json)](scripts/health/start-shield.ts)
 [![page deploys](https://img.shields.io/github/actions/workflow/status/jweissman/kyrie/pages.yml?branch=main&event=workflow_run&label=page%20deploys)](https://github.com/jweissman/kyrie/actions/workflows/pages.yml)
 
