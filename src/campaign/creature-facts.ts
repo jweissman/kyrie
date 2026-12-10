@@ -208,9 +208,9 @@ export class CreatureFacts {
       }
     }
     changes.push(...this.earning(actor, members, scope));
-    const lives = members.length ? members : joined;
-    const alive = lives.some(c => c.state.hp > 0);
-    const able = lives.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
+    // Alive by its bodies in the company too; able by its own alone: one gone into the company acts as the company's.
+    const alive = (members.length ? members : joined).some(c => c.state.hp > 0);
+    const able = members.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
     for (const [name, active] of [['able', able], ['dead', !alive]] as const) {
       changes.push({ kind: active ? 'assert' : 'retract', call: ModuleWriter.call(name, actor.id) });
     }
