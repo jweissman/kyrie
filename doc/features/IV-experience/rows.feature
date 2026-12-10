@@ -704,18 +704,33 @@ Feature: Rows, lenses and the frame
       frame carries it, so no kept trace reads it. The Spectrum's lit row is the rest of OR-7613
     When: M22-beta, Instruments
 
+  @OR-8431 @P2 @requirement
+  Scenario: The Spectrum's lit row is the attention the session holds, a key drawn within its frame
+    Spec: test/small/three-attentions.test.ts
+    In: the three clients' attention
+    Test: is one state the session holds, the same events from each for the same walk
+    Sources: OR-7613's third client (the coordinator's round 26, 10 December)
+    Status: closed (10 Dec, lit-1210): the Spectrum lights a row at once, by its keys or the hand, and tells the session
+      the row it comes to, never waiting on it (ZxAttention.lit); a screen drawn anew (a new offer, a lens put away, a
+      page come back to) tells the session its rows and lights what the session says is attended, where it is shown and
+      nothing has been lit since (ZxAttention.offered). Measured once in the browser (test/spectrum-browser's walk by
+      the keys, through heavy.sh): a key's next row lit 1-7 ms after it, eight keys. The Spectrum's browser walks fail
+      as they do on main (last night's Nightly, 48501573705: the same four), not by this
+    When: M22-beta, Instruments
+
   @OR-7613 @P2 @requirement
   Scenario: The engine holds the attention every client draws
-    Wanted: The engine holds the attention every client draws: the machine (src/presentation/attention) is pure and
-      shared, but only the painted page runs it; the session never holds what is attended, soft-committed or
-      committed, and the Spectrum (zx-screen.tsx: its lit row its own) and the terminal keep their own, so the
-      lifecycle is one in rule but not in state | split from OR-7201 (gate 0 of the language track, 5 December)
-    Status: open (5 Dec); the terminal's cursor held by the session (10 Dec, attention-1210: OR-8419), and the page's
-      considered row (considering-1210: OR-8430); the Spectrum's lit row still its own
-    How: the session keeps an AttentionState beside its question and steps it by the clients' events (attend, read,
-      commit, return); each client draws it. Cheapest acceptance: ThreeClients (test/support/three-clients) sends the
-      same attention events to the three and reads one state from the session, and the Spectrum's lit row is that
-      state's attended
+    Spec: test/small/three-attentions.test.ts
+    In: the three clients' attention
+    Test: is one state the session holds, the same events from each for the same walk
+    Sources: split from OR-7201 (gate 0 of the language track, 5 December)
+    Status: closed (10 Dec, lit-1210): the session holds the attention (SessionAttention: the one machine, Attention,
+      stepped by the clients' events) and every client draws it: the terminal's cursor (OR-8419), the page's
+      considered row (OR-8430), the Spectrum's lit row (OR-8431). Its acceptance: the three clients given
+      the same walk over the same rows (the terminal's picker, the page's Considering and the Spectrum's ZxAttention,
+      the page and the Spectrum told through the engine as EngineHost answers them) send the same events, and their
+      sessions hold the same attention after every step; a screen drawn anew, the Spectrum lights what its session
+      says · before: open (5 Dec): the machine pure and shared, but only the painted page ran it
     When: filed 5 Dec
 
   @OR-7204 @P2 @requirement
