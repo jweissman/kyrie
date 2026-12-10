@@ -493,6 +493,22 @@ Feature: Start-up and loading
       stage reaches the second: the next are the projection kept with the country (152), the country's writings
       shared as kept, not copied (CountryWritings.take and companyIds, about 100 of the drawing), and the region-company
       compose (about 130)
+    Note: the two cheaper cuts (10 Dec, writings-1210; each by start-stages --kept, five runs, alternated with
+      start-1210). The country's kept writings are not copied: CountryWritings.take copies a record of strings
+      (shallow, no cost); its 32 ms are reading the kept files back from disk (JSON.parse), and companyIds' 23-32 are
+      the town's workings generated whole to learn which rooms they hold (FirstAims.rooms, twice a start, 37 ms each).
+      Cut: the rooms read once a start (FirstAims.rooms, kept on the region, not enumerable; equal to a fresh reading
+      at every call of a kept start, 2 of 2): drawing 266/266 -> 251/245, to the first frame 1539/1567 ->
+      1612/1544 (within the load's noise). The region-company compose is not the country's alone: its files are the
+      company's lines (its contacts, approach, opening and home: RegionWriter.company), written for each life, so it is
+      not kept with the country; what could be is its host's header and the shared rules' join, checked as the country
+      is kept (a check of what the extension adds alone moved nothing: start-1210)
+    Note: what the projection cut (152 ms) would take: the country's creature facts kept as projected when it is kept
+      (CreatureFacts' projection of every actor, with the inputs it read: each actor's creatures, their conditions and
+      gear, the remedies held), restored with it, and at the last install a re-projection of only the actors whose
+      inputs the company's part changed or whom a remedy it adds helps; checked against a whole projection by a spec
+      that compares every fact (the narrower re-reading tried before wrote 3,100 facts fewer, a country restored
+      settled registering the kits' actors as projected though they never were)
     How: the country's writings for who comes taken up whole beside it (RegionWriter, WorldStart, spread); the
       shared rules validated once per content (OR-5411); the country's actors projected as it is kept, its projection's
       inputs kept with it, so that the last install reads again only those a remedy helps

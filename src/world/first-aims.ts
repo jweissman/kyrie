@@ -27,11 +27,26 @@ export class FirstAims {
   static readonly found = ['cellar', 'crypt', 'adit'];
   static readonly explored = ['nest', 'drain', 'undercroft', 'charnel', 'face', 'brood'];
   // The workings' rooms the town has, as the region writes and exports them (RegionWriter), by their own names.
+  // Read once a start for each town (OR-7850): the town's workings written whole to read which rooms they hold had
+  // been 37 ms each time, twice at a start (the company's ids, RegionWriter; its standing, Standings). Kept on the
+  // region itself, apart from what it is (not enumerable: no key or copy of it holds it).
   static rooms(region: Region, home: Settlement | undefined): { found: string[]; explored: string[] } {
     if (!home || !RegionUndertown.noticed(region, home)) { return { found: [], explored: [] }; }
+    const kept = FirstAims.kept(region), had = kept.get(home.id);
+    if (had) { return { found: [...had.found], explored: [...had.explored] }; }
     const lines = ModuleSource.text(RegionUndertown.lines(region, home)).join('\n');
-    return { found: this.found.filter(r => lines.includes(`Place ${home.id}_u_${r} `)),
+    const rooms = { found: this.found.filter(r => lines.includes(`Place ${home.id}_u_${r} `)),
       explored: this.explored.filter(r => lines.includes(`Place ${home.id}_u_${r} `)) };
+    kept.set(home.id, rooms);
+    return { found: [...rooms.found], explored: [...rooms.explored] };
+  }
+  private static readonly roomsKey = Symbol('first aims rooms');
+  private static kept(region: Region): Map<string, { found: string[]; explored: string[] }> {
+    const on = region as unknown as Record<symbol, Map<string, { found: string[]; explored: string[] }>>;
+    if (!on[FirstAims.roomsKey]) {
+      Object.defineProperty(region, FirstAims.roomsKey, { value: new Map(), enumerable: false });
+    }
+    return on[FirstAims.roomsKey]!;
   }
   // The town the life begins in, as the commission finds it.
   static home(region: Region, start?: { place?: string; approach?: { settlement: string } }): Settlement | undefined {
