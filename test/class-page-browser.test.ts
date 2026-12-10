@@ -113,15 +113,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the class page as an instrument', (
       await page.waitForTimeout(1200);
       const read = await ClassPage.materials(page);
       ClassPage.coherent(read);
-      expect(read.paper).toBeGreaterThan(0.5);
+      // On the dark glass, the note too (the owner, 6 December: Westernesse dark glass throughout, parchment a trap
+      // against it); the parchment this had held was withdrawn by that ruling.
+      expect(read.dark).toBeGreaterThan(0.5);
       const p = await ClassPage.parts(page);
       ClassPage.inside(p.view, p.wheel);
       ClassPage.inside(p.view, p.note);
       for (const e of p.emblems) { ClassPage.inside(p.view, e); }
       for (const r of p.rowBoxes) { ClassPage.inside(p.view, r); }
-      // Every calling offered, in the engine's order, round the wheel as in the rows; the note no thinner than a few
-      // lines.
-      expect(p.order.length).toBeGreaterThanOrEqual(6);
+      // Every calling offered (the country's five), in the engine's order, round the wheel as in the rows; the note no
+      // thinner than a few lines.
+      expect(p.order.length).toBeGreaterThanOrEqual(5);
       expect(p.order).toEqual(p.rows);
       expect(p.note!.h).toBeGreaterThan(90);
       expect(errors).toEqual([]);
