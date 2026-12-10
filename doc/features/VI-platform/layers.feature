@@ -745,7 +745,7 @@ Feature: Architecture and layers
     When: M23, Instruments
 
   @OR-8360 @P2 @requirement
-  Scenario: No generated code in the language's core: the grammars read from their source
-    Wanted: kyr-lang's parser keeps no generated artefact committed beside its grammars: each of its five grammars (Kyr, KyrEffect, KyrQuick, Mercy, Scene) is read from its .ohm source, or its recipe built at install as an output (scripts/generated-outputs.json), never committed; the same held for the runtime's core. Measured first: the cold-start cost of reading a grammar from source against its recipe. Acceptance: no *.recipe.json or *.recipe.d.json.ts in git under packages/kyr-lang/src; the cold start not regressed past its band | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md)
+  Scenario: No generated Kyr in the parser or the runtime's core
+    Wanted: The core never writes Kyr as text to read it back: a script's lowering (SceneLowering, its difficulties and rules written as `Entity …`/`Rule …` strings), a template's expansion and the world assembler's modules made as Kyr source become structured declarations handed to the compiler, so the parser reads only what an author wrote; generated Kyr, where any is kept, lives outside the core as an author's tool. Measured first: every place in packages/kyr-lang/src and the runtime that builds Kyr text, counted by a census that only falls. Acceptance: the census at zero in the parser and the runtime's core; the scene dialect and the assembler compiling with no Kyr text between them and the compiler | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md: "less generated code, certainly none in the parser/runtime core"; corrected the same evening: "I really meant no generated Kyr, not generated Ohm")
     Status: open (12 Dec)
     When: M23, Instruments
