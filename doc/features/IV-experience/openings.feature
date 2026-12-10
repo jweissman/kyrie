@@ -668,3 +668,15 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: takes Kell off the ladder by Wenna’s plan, and the grate stands open
+
+  @OR-8376 @P0 @defect
+  Scenario: Morrow is not talked round: no generic parley in the yard, so no success that leads nowhere
+    Wanted: The yard offered the band's generic parleys (ask to let you by, warn off, after the same thing); a talk-round that succeeded made Morrow tolerate the company and left the ford road shut ("while Morrow holds the yard") with nothing to do: the owner's soft stop ("when Captain Morrow lets you go no new path seems to open up … aren't you escaped prisoners?"). Morrow and his riders have said their piece (spokenTo from the start), so the yard offers its own choices alone: the fight, the silver, the way back down. Acceptance: no parley among the yard's rows on s0; the contested opening's pin green | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
+
+  @OR-8377 @P1 @requirement
+  Scenario: The opening's onboarding measured: a fight within 5 acts, a companion within 10, the open world within 20
+    Wanted: The constrained opening's promises measured on every reference start and held as ratchets: acts to the first fight, to the first companion, to the open world; and the opening's contest telegraphed (what is contested, by whom, why it matters) on its first pages; every Atlas colour met in it. Acceptance: a census of the three counts on the reference seeds, each under its bound; the colours the opening shows counted | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Status: open (12 Dec)
+    When: M22-beta, Game
