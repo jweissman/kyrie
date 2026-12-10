@@ -75,4 +75,36 @@ describe('the scene lowering\'s head, as values', () => {
     // Read for inspection, each value is its Kyr again (`kyrie scene lower`).
     expect(DeclaredLines.text(values)).toBe(text);
   });
+  // An author's own Kyr in place (OR-8397), read where it stands by the statement grammar: each of Assert, Retract,
+  // Increase, Set, Decrease and If, in an Action, a Topic and a Rule, the module fact for fact as its Kyr's.
+  it('reads an author\'s Kyr in place as the statement grammar does, in a choice, a talk and an event', () => {
+    // (The guard first: a guard is read as the act begins, before its changes.)
+    const acts = ['(If lit(cell), Assert seen(actor).)', '(Assert lit(cell).)', '(Retract lit(cell).)',
+      '(Increase quantity(actor, gold) by 2.)', '(Set mood(moll) to 3.)', '(Decrease mood(moll) by 1.)'];
+    const inplace = ['---', 'id: cellk', 'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr',
+      'Place cell "the cell" is room at 0, 0 indoors. Company party "You" of 1 at cell.',
+      'Relation lit(place). Relation seen(group). Measure mood(group).', '```', '*A cell.*',
+      '* Stamp [1 minute]', `    *Dust.* ${acts.join(' ')}`, '---', 'SCENE talk at cell with moll', '> Ask Moll',
+      `MOLL. Hm. ${acts.join(' ')}`, '---', 'EVENT bell at cell once when true',
+      `*A bell.* ${acts.join(' ').replace(/actor/g, 'party')}`].join('\n');
+    const both = (asText: boolean) => {
+      ModuleSource.asText = asText;
+      try { return SceneLowering.lower([{ file: 'cellk.scene', text: inplace }], phrases).modules[0]!.kyr; }
+      finally { ModuleSource.asText = false; }
+    };
+    const [values, text] = [both(false), both(true)];
+    const kinds = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()))
+      .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '')
+      .filter(k => /^(Action|Topic|Rule)$/.test(k));
+    expect(kinds.sort()).toEqual(['Action', 'Rule', 'Topic']);
+    const strip = (m: Record<string, unknown>): Record<string, unknown> => {
+      const sites = { ...m.sites as Record<string, unknown> };
+      delete sites.references; delete sites.signatureTypes;
+      return { ...m, sites };
+    };
+    const [x, y] = [strip(parsed(values)), strip(parsed(text))];
+    for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+      expect([key, unplaced(x[key])]).toEqual([key, unplaced(y[key])]);
+    }
+  });
 });

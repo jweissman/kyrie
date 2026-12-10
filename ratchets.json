@@ -519,7 +519,7 @@
   "repetition-census.same": {"direction":"min","value":0},
   "repetition-census.told": {"direction":"min","value":27},
   "repetition-census.unchosen": {"direction":"min","value":2},
-  "scene-values.fallbacks": {"direction":"min","value":2688},
+  "scene-values.fallbacks": {"direction":"min","value":438},
   "sheet-census.dead": {"direction":"min","value":1},
   "sheet-census.hidden": {"direction":"min","value":124},
   "sheet-census.unread": {"direction":"min","value":14},
