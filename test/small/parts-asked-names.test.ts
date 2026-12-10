@@ -42,6 +42,18 @@ describe('a part of the page, kept by the names it asks', () => {
     expect(part(w.apply([move('hen', 'yard')]), 'hen', 'hen')).toBe('the hen in the yard');
     expect(worked).toBe(2);
   });
+  it('is held without asking each name again, the names presented the very ones it asked of (OR-8450)', () => {
+    const w = new World(yard).apply(yard.initial);
+    part(w, 'tower', 'tower');
+    // The keeper walks into the yard: no name turns on it, the world presents the same names, and none is asked.
+    const there = w.apply([move('keeper', 'yard')]), names = ObservationText.presented(there);
+    expect(names).toBe(ObservationText.presented(w));
+    const get = names.get.bind(names);
+    let asked = 0;
+    names.get = (id: string) => { asked++; return get(id); };
+    try { expect(part(there, 'tower', 'tower')).toBe('the tower'); } finally { delete (names as { get?: unknown }).get; }
+    expect([worked, asked]).toEqual([1, 0]);
+  });
   it('asks the names a part kept inside it asked, so that it is worked out again with them', () => {
     const w = new World(yard).apply(yard.initial), outer = (at: World) => KeptParts.of(at, 'outer', '', () => {
       worked++; return `${part(at, 'inner', 'hen')} and ${named(at, 'tower')}`;

@@ -500,6 +500,26 @@ Feature: Incremental computation
       of three against three), and fewer trials would move verdicts (OR-6803)
     When: M22-beta, Instruments
 
+  @OR-8450 @P1 @requirement
+  Scenario: A kept part held by the names it asked without asking each again
+    Spec: test/small/parts-asked-names.test.ts
+    In: a part of the page, kept by the names it asks
+    Test: is held without asking each name again, the names presented the very ones it asked of (OR-8450)
+    Sources: the coordinator's profile of ten oubliette acts (10 December): the kept parts (KeptParts, WorldMemo)
+      validated every act by asking again what they depended on, about 6 ms an act under AskedEntities, where nothing
+      a part read had changed; validate by what changed since, not by reading again
+    Status: closed (10 Dec, kept-1210): measured first (scripts/performance/kept-acts.ts, the oubliette's 17 acts by
+      gold, each method's own time): a kept reading's stamps (KeptReading.holds, 667 an act) were held already by
+      what was written since, 4-5 ms an act; what cost was the names a part asked, asked again one by one
+      (ObservationText.held, AskedEntities.same: 2,038 an act, 13.6 ms), some 330,000 names an act and never one of
+      them changed. A part's names are now kept with the token of the names it asked of, and held at once where the
+      world presents the very same names (it presents the same map while no name has changed), an outer part noting
+      them asked: 13.6 ms to 2.0 an act, ids asked again 327,000 to none where no name changed. The screen built kept
+      and afresh is the same at every turn of the golden walk and every hour of Ombra (test/screen-oracle). Of an
+      act's kept parts what is left is what is worked out (ObservationText.lent, KeptReading.read: 25 ms an act,
+      most of it the ways read again for the matches struck, which they read)
+    When: M22-beta, Instruments
+
   @OR-7967 @P2 @direction
   Scenario: One section of the screen kept while nothing it read has changed
     Wanted: One costly section of the screen (people and danger, or the map and its routes) kept across acts while

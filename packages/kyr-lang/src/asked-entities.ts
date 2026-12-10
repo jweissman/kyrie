@@ -7,7 +7,9 @@ import type { World } from './world';
 // which a part kept would hold, and with it every name of the world it was worked out in. Held by its names, not by
 // what naming them read.
 // Each id and its name are kept in two lists, not a map: a part kept holds them as long as it is kept (64 of them).
-export interface Asked { ids: readonly string[]; names: readonly (string | undefined)[]; every?: number }
+// of: the token of the names they were asked of (see token), so that a part asked again of the very same names is
+// held without asking each again (OR-8450).
+export interface Asked { ids: readonly string[]; names: readonly (string | undefined)[]; every?: number; of?: number }
 // A part's names lent for its world; or none lent at all, inside a reading kept by its reads alone (suspended).
 type Lent = { world?: World; entities?: AskedEntities };
 // The entities as the company names them, lent to a part of the page while it is worked out (KeptParts), and noting
@@ -48,7 +50,7 @@ export class AskedEntities extends Map<string, Entity> {
   get used(): boolean { return this.all || this.asked.size > 0; }
   said(): Asked {
     if (this.all) { return { ids: [], names: [], every: AskedEntities.token(this.of) }; }
-    return { ids: [...this.asked.keys()], names: [...this.asked.values()] };
+    return { ids: [...this.asked.keys()], names: [...this.asked.values()], of: AskedEntities.token(this.of) };
   }
   // The names' token: the same map, the same token; another, another (an outer part's, the map it asks through).
   private static readonly tokens = new WeakMap<ReadonlyMap<string, Entity>, number>();
@@ -92,11 +94,22 @@ export class AskedEntities extends Map<string, Entity> {
     return same;
   }
   private readonly agreed = new WeakSet<Asked>();
+  // Off, every name is asked again one by one, as before OR-8450 (a comparison's, between runs in one process).
+  static byToken = true;
   private static alike(asked: Asked, now: ReadonlyMap<string, Entity>): boolean {
     if (asked.every !== undefined) {
       // Through them all again, of an outer part's names, which so goes through them all too.
       if (now instanceof AskedEntities) { now.all = true; }
       return this.token(now) === asked.every;
+    }
+    // Asked of the very names it was asked of (the world presents the same map while no name has changed): each is
+    // what it was, and is not asked again one by one; an outer part's names note them asked all the same. A screen had
+    // asked some 300,000 names again an act, never one of them changed (the oubliette's acts, OR-8450).
+    if (this.byToken && asked.of !== undefined && this.token(now) === asked.of) {
+      if (now instanceof AskedEntities) {
+        for (let i = 0; i < asked.ids.length; i++) { now.asked.set(asked.ids[i]!, asked.names[i]); }
+      }
+      return true;
     }
     for (let i = 0; i < asked.ids.length; i++) {
       if (now.get(asked.ids[i]!)?.name !== asked.names[i]) { return false; }
