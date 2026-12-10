@@ -68,6 +68,7 @@ export * from './module-line';
 export * from './world-constructs';
 export * from './world-memo';
 export * from './forked-map';
+export * from './shared-facts';
 export * from './world-reads';
 export { Lesson } from './lesson';
 export { DeclaredReads } from './declared-reads';

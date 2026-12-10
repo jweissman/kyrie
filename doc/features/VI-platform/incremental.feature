@@ -592,7 +592,16 @@ Feature: Incremental computation
       Acceptance: the company departed and arrived (the quality step's move) under 5 µs against the warm world, and
       within 1.5 times of it with `at` grown by 300,000 (scripts/performance/journey-parts.ts); every world's reading
       as before (the facts of a relation in its order, its stamps) | OR-8443's measurement (10 December)
-    Status: open (10 Dec)
+    Spec: packages/kyr-lang/test/shared-facts.test.ts
+    In: shared facts
+    Test: write a move into a fork of a large relation without copying it
+    Status: closed (13 Dec): a relation's facts and its arguments' stamps shared with the world forked from and
+      written apart (SharedFacts: what it sets, what it deleted of the base, made whole only once its own writes are a
+      share of the base), where each had been copied whole on a fork's first write; read and iterated as the copy
+      would be (the oracle against a map copied at every fork). The move against the world's size (journey-parts):
+      79, 63, 517, 4941 µs at 0, 3000, 30000, 300000 facts of at, now 17.5, 4.1, 4.2, 4.5; N parties each in turn at
+      10000, 1064 µs a commitment to 218. Saves byte-identical (country-kept, country-lives), the projection oracle
+      (country-snapshot) green
     When: M22-beta, Instruments
 
   @OR-8438 @P1 @requirement

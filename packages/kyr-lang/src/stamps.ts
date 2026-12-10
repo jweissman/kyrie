@@ -1,4 +1,5 @@
 import { ForkedMap } from './forked-map';
+import { SharedFacts } from './shared-facts';
 
 // A world's stamps: for each relation or measure name, the stamp of the last write to it, globally unique (so views
 // derived from some names can tell whether those names changed between two worlds of one line); and for each name and
@@ -98,7 +99,9 @@ export class Stamps {
   private argument(name: string, arg: string, stamp: number, at: 0 | 1) {
     const by = this.by[at], owned = this.owned[at];
     let own = by.get(name);
-    if (!owned.has(name)) { own = new Map(own ?? []); by.set(name, own); owned.add(name); }
+    // Shared with the stamps it was forked from, its own writes apart (SharedFacts, OR-8437): copied whole, a move
+    // in a world of 300,000 places had copied every one of their stamps.
+    if (!owned.has(name)) { own = SharedFacts.of(own); by.set(name, own); owned.add(name); }
     own!.set(arg, stamp);
   }
 }
