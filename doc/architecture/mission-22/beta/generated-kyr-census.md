@@ -166,3 +166,12 @@ its Kyr again), and only a fault's path reads the twin again, with every call's 
 line and column as before (scene-diagnostics: street-debts.scene:37:7). Read back 150 -> 149. Events and Rules come
 after SceneActs gives an act's changes as values: what they do is Mercy's phrases, written today as Kyr statements.
 
+## Mercy's phrases as values, and the pages' beats (actvalues-1210, OR-8392)
+
+A phrase's body (the library author's words, data/rules/scene.mercy) is read once with a mark for each hole; a use of
+it is its marks replaced by what fills them, the parser's own changes, with no Kyr written between (MercyPhrases.changes,
+held to the text fill for every phrase by test/small/phrase-values). A page's acts are changes wherever each is a
+phrase's or a glossary phrase made so; an author's own Kyr in place (`(Assert …)`) stays text. On that, a page's beats
+(SceneOptions' `* when …:`) are Events and Rules of values. Read back 149 -> 147. Next: the Topics, then the Actions,
+whose parts (Resolve, Time, a cost, a press) and checks are the dialect's own and come next to the acts' changes.
+

@@ -3,6 +3,7 @@ import mercy from './Mercy.recipe.json';
 import { Grammars } from './grammars';
 import { ModuleParser } from './module-parser';
 import { TextHash } from './text-hash';
+import type { Change } from './module';
 
 // Mercy's phrases (OR-5630; doc/design/direction-2026-12-01-authoring.md): the scene script's acts. A phrase is a macro
 // of statements called by the words an author writes in parentheses (`(+5 gold)`, `(Sonya liked that)`): each of its
@@ -14,8 +15,9 @@ import { TextHash } from './text-hash';
 //   Phrase gold(who: group, n: integer) reads "+{n} gold" { Increase quantity(who, gold) by n. }
 type Node = ohm.Node;
 export interface PhraseHole { name: string; type: string }
+// shaped: its statements as changes, its holes marked (see changes), read once, the first time it is used.
 export interface Phrase { name: string; holes: PhraseHole[]; readings: string[]; needs?: string; body: string;
-  line: number }
+  line: number; shaped?: Change[] }
 // A phrase matched: the words that filled each hole it reads, as the author wrote them.
 export interface PhraseMatch { phrase: Phrase; words: Record<string, string> }
 // A phrase filled: its statements, the parts it gives its act (Resolve, Time), and what the act needs.
@@ -87,6 +89,48 @@ export class MercyPhrases {
       needs: phrase.needs && MercyPhrases.substitute(phrase.needs, values) };
   }
   private static part(this: void, s: string): boolean { return /^(Resolve|Time|Cost)\b/.test(s); }
+  // A phrase's statements as the parser's own changes, filled (OR-8392): its body read once, each hole marked by a
+  // value of its own (a name, a figure, a string: its mark), and each mark then replaced by what fills it. So an act
+  // read by a phrase is handed to the compiler as values, with no Kyr written between them; the phrase's words are
+  // the only Kyr read, as an author's are (data/rules/scene.mercy). Undefined where a hole's value is no name, figure
+  // or string (what the mark could not stand for), which is then written as before.
+  static changes(phrase: Phrase, values: Record<string, string>): Change[] | undefined {
+    const shaped = phrase.shaped ??= this.shape(phrase);
+    const by = new Map<string | number, unknown>();
+    for (const [i, h] of phrase.holes.entries()) {
+      const v = values[h.name];
+      if (v === undefined) { return undefined; }
+      if (h.type === 'integer') {
+        if (!/^\d+$/.test(v)) { return undefined; }
+        by.set(MercyPhrases.figure(i), Number(v));
+      }
+      else if (/^"/.test(v)) { by.set(MercyPhrases.word(i), JSON.parse(v) as string); }
+      else if (/^[A-Za-z_]\w*$/.test(v)) { by.set(MercyPhrases.name(i), v); }
+      else { return undefined; }
+    }
+    return MercyPhrases.filled(shaped, by) as Change[];
+  }
+  private static name(i: number): string { return `hzq${i}`; }
+  private static word(i: number): string { return `szq${i}`; }
+  private static figure(i: number): number { return 900001 + i; }
+  private static shape(phrase: Phrase): Change[] {
+    const marks = Object.fromEntries(phrase.holes.map((h, i) => [h.name, h.type === 'integer'
+      ? String(MercyPhrases.figure(i)) : h.type === 'string' ? `"${MercyPhrases.word(i)}"` : MercyPhrases.name(i)]));
+    return ModuleParser.parse(MercyPhrases.used(phrase, MercyPhrases.fill(phrase, marks))).actions[0]!.success;
+  }
+  // Each mark replaced by its value: a name or a word where it is a string, a figure where it is a number.
+  private static filled(x: unknown, by: ReadonlyMap<string | number, unknown>): unknown {
+    if (typeof x === 'string') { return by.has(x) ? by.get(x) : x; }
+    if (Array.isArray(x)) { return x.map(y => MercyPhrases.filled(y, by)); }
+    if (x && typeof x === 'object') {
+      const o = x as Record<string, unknown>;
+      if (o.kind === 'number' && typeof o.value === 'number' && by.has(o.value)) {
+        return { ...o, value: by.get(o.value) };
+      }
+      return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, MercyPhrases.filled(v, by)]));
+    }
+    return x;
+  }
   private check(p: Phrase): void {
     const at = `${this.file}:${p.line}: phrase ${p.name}`;
     for (const r of p.readings) {
@@ -96,13 +140,18 @@ export class MercyPhrases {
     }
     const sample = Object.fromEntries(p.holes.map(h => [h.name, h.type === 'integer' ? '1'
       : h.type === 'string' ? '"…"' : 'phrase_name']));
-    const { statements, parts, needs } = MercyPhrases.fill(p, sample);
-    const text = `Module phrase_${p.name} "a use of ${p.name}" {\n  Action phrase_act "an act" {\n`
-      + `${needs ? `    Requires ${needs}.\n` : ''}${parts.map(s => `    ${s}\n`).join('')}`
-      + `    On success { ${statements.join(' ')} }\n  }\n}`;
+    const text = MercyPhrases.used(p, MercyPhrases.fill(p, sample));
     if (ModuleParser.grammar.match(text).failed()) {
       throw new Error(`${at}: its body is not World's act: ${Grammars.why(text)}`);
     }
+  }
+  // A phrase's use, filled, as the one act of a module of its own: its body read as World reads an act (the phrase's
+  // words are the library author's), to check it and to shape its changes.
+  private static used(p: Phrase, filled: PhraseFilled): string {
+    const { statements, parts, needs } = filled;
+    return `Module phrase_${p.name} "a use of ${p.name}" {\n  Action phrase_act "an act" {\n`
+      + `${needs ? `    Requires ${needs}.\n` : ''}${parts.map(s => `    ${s}\n`).join('')}`
+      + `    On success { ${statements.join(' ')} }\n  }\n}`;
   }
   // Each name outside a string that is a hole's, replaced.
   private static substitute(text: string, values: Record<string, string>): string {

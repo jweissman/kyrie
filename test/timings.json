@@ -773,6 +773,7 @@
     "test/small/own-hex-engine.test.ts": 828,
     "test/small/scene-flow.test.ts": 1560,
     "test/small/scene-fences.test.ts": 930,
+    "test/small/phrase-values.test.ts": 420,
     "test/small/scene-traps.test.ts": 815,
     "test/small/scene-values.test.ts": 480,
     "test/small/generated-kyr.test.ts": 390,

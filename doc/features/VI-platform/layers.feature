@@ -799,3 +799,18 @@ Feature: Architecture and layers
       written as Kyr statements, which are given as values only once SceneActs gives changes as values
     When: M22-beta, Instruments
 
+  @OR-8392 @P2 @requirement
+  Scenario: Mercy's phrases give an act's changes as values, and a page's beats are Events and Rules of values
+    Spec: test/small/phrase-values.test.ts
+    In: a phrase's changes, as values
+    Test: are, for every phrase filled, the changes its statements written out make
+    Sources: OR-8390's enabler (the coordinator's round 12, 10 December)
+    Status: closed (10 Dec, actvalues-1210): each phrase's body read once with a mark for each hole and each mark then
+      replaced by what fills it (MercyPhrases.changes): for every phrase of data/rules/scene.mercy, filled two ways, the
+      very changes its statements written out make. SceneActs gives a page's acts as changes where all are a phrase's or
+      a glossary phrase made so (Kyr an author wrote in place stays text, by design), and a page's beats are handed over
+      as Events and Rules of values (SceneValues.beat): the module fact for fact as its Kyr's (test/small/scene-values),
+      a fault in a beat's act said at the beat's line as its Kyr's was (scene-diagnostics: cellar.scene:18:1). Read back
+      149 -> 147, its ratchet lowered. The phrase's wrapper for its check and its shape is one (MercyPhrases.used)
+    When: M22-beta, Instruments
+

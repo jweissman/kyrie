@@ -5,6 +5,7 @@ import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneNames } from './scene-names';
 import { SceneCounters } from './scene-counters';
 import { sections, type Beat, type SceneFile, type ScenePage } from './scene-types';
+import type { Change } from './module';
 
 // A scene whose choices are written under it (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slices 1 and
 // 2): its prose told where it holds, as a situation's is; each bullet an Action of the company where the page stands,
@@ -226,11 +227,14 @@ export class SceneOptions {
     const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' ')
       || `${at.page} ${condition}`.split(/\s+/).slice(0, 8).join(' '), at);
     at.origins[id] = { file: at.file, line: option.line };
-    const then = [...acts.statements, ...this.leads(link, at, 'party')].join(' ');
+    const leads = this.leads(link, at, 'party'), then = [...acts.statements, ...leads].join(' ');
     // Words told, an Event (said by whoever speaks); none, a Rule of the world's (Morrow's side broken: he is beaten).
-    ScenePages.emit(at, option.line, told.text ? `Event ${id}${head.at ? ` at ${head.at}` : ''} when ${when} `
-      + `${JSON.stringify(told.text)}${by_ ? ` said by ${by_}` : ''}${r.teaches ? ` teaches ${r.teaches}` : ''} then { ${then} }`
-      : `Rule ${id} when ${when} { ${then} }`);
+    // Handed to the compiler as values where all it does is (OR-8392): its acts' changes, its links' pages opened.
+    const opened = leads.map(l => SceneValues.fact(l)), effects = acts.changes && opened.every(Boolean)
+      ? [...acts.changes, ...opened as Change[]] : undefined;
+    ScenePages.emit(at, option.line, SceneValues.beat({ id, when, then, ...effects ? { effects } : {},
+      ...head.at ? { at: head.at } : {}, ...told.text ? { text: told.text } : {}, ...by_ ? { by: by_ } : {},
+      ...r.teaches ? { teaches: r.teaches } : {} }));
   }
   // What a run of lines tells as one passage: narration as written, each line said in quotes (who says it is the
   // row's speaker or the event's), and the acts in it.

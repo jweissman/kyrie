@@ -24,7 +24,10 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'carries: 3 matches', 'f
   '---', 'SCENE THE HALL at hall after the cell', '*A long hall.*', '* Wait [1 minute]', '    *Nothing.* -> back',
   // And the pages' own (OR-8390): a talk's beat, a predicament played once.
   '---', 'SCENE moll-talk at cell with moll', 'MOLL. Who are you?', 'PROTAGONIST. A friend.', 'MOLL. Prove it.',
-  '---', 'SITUATION the-bars at cell once', 'The bars are loose.', '> Pull them: they give. -> the hall'].join('\n');
+  '---', 'SITUATION the-bars at cell once', 'The bars are loose.', '> Pull them: they give. -> the hall',
+  // And a page's beats (OR-8392): an Event told by who speaks, its act and its link values; a Rule of the world's.
+  '---', 'SCENE THE DOOR at hall', '*An iron door.*', '* when Moll is free:', '    MOLL. Out. (+2 gold) -> back',
+  '* when you have a match left:', '    (Moll is free)', '* Knock [1 minute]', '    *A hollow sound.*'].join('\n');
 const lowered = (asText: boolean): string => {
   ModuleSource.asText = asText;
   try { return SceneLowering.lower([{ file: 'cell.scene', text: script }], phrases).modules[0]!.kyr; }
@@ -38,9 +41,10 @@ describe('the scene lowering\'s head, as values', () => {
   it('writes no Kyr for its head, and the module is the same fact for fact as its Kyr would make it', () => {
     const values = lowered(false), text = lowered(true);
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
-    expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual(['Entity',
-      'Entity', 'Entity', 'Entity', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially',
-      'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule']);
+    expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual([
+      'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
+      'Initially', 'Initially', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe', 'Relation',
+      'Relation', 'Relation', 'Relation', 'Rule', 'Rule']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];
