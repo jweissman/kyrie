@@ -697,3 +697,16 @@ Feature: Start-up and loading
     Status: open (13 Dec)
     How: profile the first act alone (--worker-profile over one step), and move what it reads cold into the first frame's after-work, as AttentionReads.ready is
     When: M22-beta, Instruments
+
+  @OR-8509 @P2 @requirement
+  Scenario: A life's first frame reads the danger its start reckoned, never fights it out
+    Wanted: Served as the site is, a site seed's life begins in 2.28 s, the worker busy 1.7 s of it: the first frame
+      418 ms, its telling 254 ms, of which 141 ms is a whole fight played out (the narration's culmination asking the
+      danger's forecast: forecast, trial, fought), the danger reckoned ahead not yet run for a life just begun. A site's
+      start is made at its build (EngineAhead): its first room's reckonings kept with it (the same fights, keyed by
+      their seeds, DangerSense), read by the first frame as a later frame reads them. Acceptance: the first frame plays
+      no fight; its telling unchanged | the lead's browser profile of a life begun, 13 December (scripts/journey-browser.ts --url, --worker-profile)
+    Status: open (13 Dec)
+    How: the kept start's snapshot carrying ReckonedAhead's results for its first room (scripts/site-snapshots.ts); the
+      browser begin measured before and after; told words held equal by the snapshot's own spec
+    When: M22-beta, Instruments
