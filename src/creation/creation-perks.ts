@@ -8,6 +8,9 @@ export type Family = 'gold' | 'blue' | 'red' | 'green' | 'violet';
 // OR-6090), held as a trait of the perk category. Its family is not written: it is read from what its effects touch
 // (PerkForms.tone), for the reference to say; no row is coloured by it. Its emblem is its glyph.
 export class CreationPerks {
+  // Each family by what it is about, as a page says it (a colour's name means nothing to a reader: OR-2901).
+  static readonly about: Readonly<Record<Family, string>> = { gold: 'Wisdom and insight', blue: 'Perception and lore',
+    red: 'Tactics', green: 'Trade', violet: 'Mathematics' };
   static get offered(): readonly (readonly [string, Family])[] {
     return Object.entries(Traits.table()).flatMap(([id, t]) => t.perk?.offered === 'creation' && t.perk.tone
       ? [[id, t.perk.tone as Family] as const] : []);

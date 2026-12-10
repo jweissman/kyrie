@@ -389,7 +389,14 @@ Feature: The title and Play
     Wanted: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the title's
       four, Wonders, Ancestries and Perks open their chapters of the static encyclopedia apart (a new tab), while
       Callings opens the engine's pages in the one frame; a reader moves between two kinds of page
-    Status: open (29 Nov)
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: opens the ancestries and the perks in the frame, each a chapter and each thing a page
+    Status: closed (13 Dec): the Ancestries and the Perks open their chapters in the one frame as the Callings do
+      (BookPages: each a chapter of its things from the catalog, each thing's page a page deep, the pages either side
+      and the way back), on the page and on the Spectrum; a people's page its six, what it is born with and its
+      account (CreationEntries.people), a perk's what it is, what it buys and its family by what it is about. The
+      encyclopedia walk at 1280 and 390 looked at, painted and in the Spectrum. The Wonders split to OR-8440
     How: the peoples' pages from the catalog's entries as creation's book draws them (CreationEntries.people), the
       perks' from the catalog's perks, the wonders' from the item catalog, each a BookPages leaf both clients draw
     Sources: callport-1129, porting OR-2514 onto main (29 Nov)
@@ -463,3 +470,10 @@ Feature: The title and Play
     Wanted: The title's embers motion-designed: gusts of wind, flicker, the snap of a spark, intensity and heat, mobile and powerful, still nothing behind the title (no glow, no band); the owner's earlier tiny gradient at the bottom tried and judged against distraction. Acceptance: the embers looked at in motion; the frame budget held | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8440 @P3 @direction
+  Scenario: The Wonders open their chapter in the frame, as the other three do
+    Wanted: From the title's four, the Wonders still open their chapter of the static encyclopedia apart (a new tab): the catalog of a life's making holds no wonders. Their chapter and each wonder's page drawn in the one frame from the item catalog's wonders, as BookPages draws the ancestries, the callings and the perks. Split from OR-2901 (closed 13 December) | the lead, 13 December
+    Status: open (13 Dec)
+    When: M22-beta, Game
+
