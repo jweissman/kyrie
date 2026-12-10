@@ -48,8 +48,16 @@ for i in $(seq 1 40); do
     [ -n "$id" ] || { echo "CI RUN NOT FOUND $h"; exit 1; }
     # The run's own conclusion, read after the watch: a watch broken off by the network had read as red.
     gh run watch "$id" --interval 60 > /dev/null 2>&1
-    green=0; [ "$(gh run view "$id" --json conclusion -q .conclusion)" = success ] && green=1
-    [ "$green" = 1 ] && echo "CI GREEN $h" || echo "CI RED $h"
+    # Red only on a conclusion that is one: an empty answer (a call that failed) or a run not yet concluded is read
+    # again, watched again where it still runs (13 December: a green run read as red, and the queue stopped).
+    c=""
+    for i in $(seq 1 10); do
+      c=$(gh run view "$id" --json status,conclusion -q 'if .status == "completed" then .conclusion else "" end' 2>/dev/null)
+      [ -n "$c" ] && break
+      gh run watch "$id" --interval 60 > /dev/null 2>&1 || sleep 30
+    done
+    green=0; [ "$c" = success ] && green=1
+    [ "$green" = 1 ] && echo "CI GREEN $h" || echo "CI RED $h (${c:-unread})"
     # The owner's checkout is fast-forwarded only to a green main: a red one is mended or reverted first (25 November:
     # a red main had been brought into the owner's checkout).
     if [ "$green" != 1 ] && [ -n "${KYRIE_LAND_FF:-}" ]; then echo "FF HELD (main is red)"; exit 1; fi
