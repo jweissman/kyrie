@@ -104,7 +104,7 @@ describe('Interface › A long press that commits visibly', () => {
   });
   it('draws the taken full, at once, and the held page faded and taking no press', () => {
     expect(rule(rows, ':root .choice-row.choice-row[data-press="hold"][data-committed]::after'))
-      .toMatch(/transform: scaleX\(1\); transition: none/);
+      .toMatch(/--fill: 112%; transition: none/);
     expect(rule(creation, '.creation-cards .card[data-press="hold"][data-committed]::after'))
       .toMatch(/transform: scaleY\(1\); transition: none/);
     expect(rule(creation, '.obs-sign[data-committed] .obs-hold')).toMatch(/stroke-dashoffset: 0; transition: none/);
