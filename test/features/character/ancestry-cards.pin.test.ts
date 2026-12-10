@@ -51,9 +51,10 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     // It takes nothing of its own: no row of the four's look at its foot (OR-8367); the four beside it take it, by a
     // hold or a second press (ReadTwice).
     expect(page).not.toContain('data-action="take"');
-    // The way back to the cards is still drawn in the row's look: OR-8367's next breach, filed there.
+    // The way back to the cards a leaf of the book beside the pages either side, never a row of the four (OR-8367).
     expect(page).not.toContain('data-option');
-    expect(page).toContain('data-action="cards"');
+    expect(page).not.toContain('choice-row');
+    expect(page).toContain('class="book-leaf book-out" data-control="book-page"');
   });
   it('says first, on every people\'s page, what it gives in play, read from the rules, and its people after', () => {
     for (const card of step().cards) {
