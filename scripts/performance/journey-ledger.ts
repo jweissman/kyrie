@@ -34,18 +34,22 @@ export class JourneyLedger {
   }
   begin(): void { this.open = true; this.charges = new Map(); this.stack.push(this.frame('leg', JourneyLedger.glue)); }
   end(): Map<string, Charge> {
-    const leg = this.stack.pop(); if (leg) { this.charge(leg, performance.now()); }
+    const leg = this.stack.pop(), now = performance.now();
+    // The leg's whole is its span: what every part was charged adds up to it.
+    if (leg) { this.charge(leg, now); this.calls(leg, now); }
     this.open = false;
     return this.charges;
   }
-  private frame(name: string, part: string): Frame {
-    const now = performance.now(); return { name, part, resumed: now, entered: now };
+  // A frame begun at the very moment the one it is within was charged to, so that no time falls between them (a
+  // collection there had gone uncharged: CI's player contracts read a leg's parts 8 to 21 ms short of it).
+  private frame(name: string, part: string, now = performance.now()): Frame {
+    return { name, part, resumed: now, entered: now };
   }
   private applied(t: Timed, f: Fn, self: unknown, a: unknown[]): unknown {
     if (!this.open) { return Reflect.apply(f, self, a); }
     const part = t.by?.(a) ?? t.part, now = performance.now(), parent = this.stack.at(-1);
     if (parent) { this.charge(parent, now); }
-    const frame = this.frame(t.method, part); this.stack.push(frame);
+    const frame = this.frame(t.method, part, now); this.stack.push(frame);
     let out: unknown;
     try { out = Reflect.apply(f, self, a); } catch (e) { this.leave(frame); throw e; }
     if (out instanceof Promise) { return out.finally(this.leave.bind(this, frame)); }
