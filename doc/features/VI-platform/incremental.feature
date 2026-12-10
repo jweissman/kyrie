@@ -546,3 +546,44 @@ Feature: Incremental computation
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
+  @OR-8447 @P1 @direction
+  Scenario: The runtime isolated behind the worker: authoritative state, rule execution, scheduling and headless simulation its own
+    Wanted: The worker as the runtime's boundary, coarse-grained commands and condensed observations, never the world's internal representation; an alternative implementation conceivable. The lead's reading of main with measurements: doc/architecture/runtime-boundary-2026-12-13.md (a boundary exists, its commands coarse; its observations 301 KB a frame; engine pages built on the page's side; the other clients bypass it). Its stages are OR-8470 to OR-8473, OR-8448 and OR-8449 | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8448 @P1 @requirement
+  Scenario: The TypeScript runtime optimized first, by the isolated benchmarks
+    Wanted: Unnecessary instantiation, smart durations (a condition's end computed, not polled), rule applicability (a rule asked only where it can apply), execution flow; each cut measured by OR-8443's benchmarks of the journey's parts, kept traces and the oracles unchanged | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8449 @P2 @requirement
+  Scenario: The ply expressed structurally in Mercy, and execution plans prepared from authored rules
+    Wanted: A ply (a turn of a fight, a step of a journey) declared as structure in Mercy rather than worked out in code, and each authored rule's applicability compiled once at load to the indexes and wakes it needs: research first, a prototype behind a spec | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8470 @P1 @requirement
+  Scenario: The frame condensed: a first frame under 60 KB, an act's under 30 KB
+    Wanted: A first frame is 301 KB (question 143 KB: the menu's marks 72 as four lists of largely the same rows, the resting scene 35 repeating the screen; the screen 120 KB, its region 62: the hex map's land, edges and areas every frame though no map is drawn). The region only where a client asks; the marks one list with memberships; the resting scene not repeating the screen. Measured: bytes and clone time per act (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8471 @P1 @requirement
+  Scenario: One runtime contract, two transports: every client speaks commands and reads observations
+    Wanted: A Runtime contract (the protocol's commands and observations) implemented in process and across the worker; the terminal, the runner and the soak speak it; specs that need only observations read observations, world-level oracles by a named inspection command. Today 13 src/cli files hold a PlaySession and 276 spec files read session.campaign.world (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8472 @P2 @requirement
+  Scenario: The book's, the title's and creation's pages answered by the engine as pages
+    Wanted: OpeningPages, BookPages and parts of the creation flow are called 57 times from web/reader: engine pages built on the page's side from the catalog and the settings. The engine answers each as a page (the question and its rows), as play's are, so no client computes them (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8473 @P1 @requirement
+  Scenario: Commands that advance the world without the player
+    Wanted: An advance command (a span of the world's time with no act) and a party's undertaking advanced headless (OR-8443's benchmark its first use); then speculative execution: a branch of the authoritative state advanced, compared, discarded or committed (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
