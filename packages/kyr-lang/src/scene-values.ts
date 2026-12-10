@@ -32,6 +32,15 @@ export class SceneValues {
     return ModuleSource.field({ field: 'entity', value }, `Entity ${id}: ${type} ${JSON.stringify(name)}.`,
       this.of('Entity'));
   }
+  // A query of the glossary's (SceneGlossary: a condition defined of whoever it asks of, you), the parser's own field:
+  // its condition read as written, whom it asks of named as a query's own argument (a), never `you`, which the engine
+  // reads as the company where it stands in a query (a talk's grounds had read `you` so).
+  static query(name: string, condition: string): string {
+    const body = ModuleWriter.conditionCalls(this.condition(condition),
+      c => ({ ...c, args: c.args.map(x => x === 'you' ? 'a' : x) }));
+    const value = { name, parameters: [{ name: 'a', type: 'group' }], body };
+    return ModuleSource.field({ field: 'query', value }, ModuleWriter.query(value), this.of('Query'));
+  }
   static relation(name: string, types: string[], own = false): string {
     const value = { name, types, exclusive: false, ...own ? { private: true } : {} };
     return ModuleSource.field({ field: 'relation', value },

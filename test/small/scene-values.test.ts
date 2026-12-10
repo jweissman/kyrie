@@ -16,6 +16,8 @@ const phrases = MercyPhrases.library(readFileSync(join(root, 'data/rules/scene.m
 const script = ['---', 'id: cell', 'cast: moll (Moll)', 'things: lamp (the lamp)', 'carries: 3 matches', 'flags: freed',
   'claims: the key (Moll has the key; held by Moll, firmly)', 'facts: the ring (A ring of keys hangs on her belt; '
     + 'bears out the key)', '---', '## Glossary', 'the cell is dark: unlit(cell)', 'Moll is free: freed(you)',
+  // A condition defined of whoever it asks of (OR-8434), read by a phrase by its name.
+  'held(you): at(you, cell) and not freed(you)', 'you are held: held(you)',
   'you have a match left: matches(you) >= 1', '---', '## Places', 'THE CELL: The cell', 'THE HALL: The hall', '---',
   '## Things', 'THE LAMP: the lamp (in the cell)', '    lit: It burns.', '    out: It is cold.', '---',
   '## Cast', 'MOLL: Moll, a prisoner (in the cell)', '    a human warrior; she', '---',
@@ -55,7 +57,8 @@ describe('the scene lowering\'s head, as values', () => {
       'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
       'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
       'Initially', 'Initially', 'Measure', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe',
-      'Observe', 'Person', 'Place', 'Place', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Rule',
+      'Observe', 'Person', 'Place', 'Place', 'Query', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule',
+      'Rule',
       'Rule', 'Rule', 'Thing', 'Topic', 'Topic']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
