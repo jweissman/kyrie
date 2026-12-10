@@ -5,9 +5,12 @@ import belongings from '../../data/rules/belongings.kyr' with { type: 'text' };
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
 import fight from '../../data/rules/fantasy-fight.kyr' with { type: 'text' };
 import { Caches, ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Amount, type Change, type Effect,
-  type SymbolSource, type Target, type Value, type VerbOperand, type VerbResolver } from 'kyr-lang';
+  type ReadAmong, type SymbolSource, type Target, type Value, type VerbOperand, type VerbResolver } from 'kyr-lang';
 
 interface BoundVerbs { resolve: VerbResolver; key: string }
+// The verbs bound for one set of rules: the modules and the kind of vocabulary they were bound in, and each binding
+// with the kinds it read (see forRules).
+interface Bound { modules: readonly unknown[]; ground: object; variants: ReadAmong<BoundVerbs>[] }
 // The ability verbs the fantasy rules declare, each read as the effect the fight and the world execute, by the change
 // it lowers to (OR-1332): by the relation or measure it writes, never by its word. A verb of the world's rules
 // (data/rules/fantasy.kyr: Teach, Try) carries its change for the forecast and the world to read; a verb of the
@@ -41,20 +44,26 @@ export class FantasyVerbs {
   // The verbs a bundle's rules bind, made once for the same rules read in the same vocabulary: every bundle a start
   // loads had bound them again (a symbol table of the shared rules declared afresh, about 250 ms of a fresh start's
   // 4 s, the owner's startup lever, 13 December). The rules are kept parses (ModuleBundle.kept: the same modules for
-  // the same text), so a module's identity says its rules; the vocabulary's fingerprint, the kinds they are read in.
-  private static readonly made = Caches.make<string, { modules: readonly unknown[]; verbs: BoundVerbs }>({
+  // the same text), so a module's identity says its rules; the kinds they bind, what the binding read of the
+  // vocabulary (VocabularyContext.reading), as a parse is kept. Kept by the whole vocabulary's fingerprint, they had
+  // been bound twelve times a fresh start, once for each bundle, as each installed the country's own items.
+  private static readonly made = Caches.make<string, Bound>({
     name: 'rules bound to verbs', layer: 'setting', scope: 'process', weigh: FantasyVerbs.weighed,
     most: 32 });
-  // Its weight: the key's words, and the verbs' index (a few kilobytes).
-  private static weighed(this: void, key: string): number { return Caches.text(key) + 4096; }
+  // Its weight: the key's words, and the verbs' index (a few kilobytes) for each reading kept.
+  private static weighed(this: void, key: string, bound: Bound): number {
+    return Caches.text(key) + 4096 * bound.variants.length;
+  }
   static forRules(sources: SymbolSource[], context: VocabularyContext): BoundVerbs {
-    const key = `${context.fingerprint()}\u0000${sources.map(s => s.file).join('\u0000')}`, had = FantasyVerbs.made.get(key);
-    if (had && had.modules.length === sources.length && had.modules.every((m, i) => m === sources[i]!.module)) {
-      return had.verbs;
-    }
-    const verbs = FantasyVerbs.fromSources(sources, context);
-    FantasyVerbs.made.set(key, { modules: sources.map(s => s.module), verbs });
-    return verbs;
+    const key = sources.map(s => s.file).join('\u0000'), had = FantasyVerbs.made.get(key);
+    const same = had && had.ground === context.ground && had.modules.length === sources.length
+      && had.modules.every((m, i) => m === sources[i]!.module);
+    const kept = same ? context.kept(had.variants) : undefined;
+    if (kept) { return kept.value; }
+    const reading = context.reading(() => FantasyVerbs.fromSources(sources, context));
+    FantasyVerbs.made.set(key, { modules: sources.map(s => s.module), ground: context.ground,
+      variants: context.keep(same ? had.variants : undefined, reading) });
+    return reading.value;
   }
   private static fromSources(sources: SymbolSource[], context: VocabularyContext): BoundVerbs {
     const symbols = SymbolTable.of(context, { shared: [...sources, FantasyVerbs.fight], modules: [] });

@@ -112,6 +112,9 @@ export class VocabularyContext {
       { edition: { resolve, key }, bind: this.bindVerbs, ...this.macros ? { macros: this.macros } : {} });
   }
   fingerprint(): string { return this.vocabulary.fingerprint(); }
+  // What kind of vocabulary it is (the canon's, none), apart from the kinds modules install: a reading kept by what it
+  // read says only the local kinds it asked after (asked: the canon's leave no signature), so is kept on this too.
+  get ground(): object { return Object.getPrototypeOf(this.vocabulary) as object; }
   local(name: string): boolean {
     const signature = this.vocabulary.signature(name);
     return signature !== undefined && signature !== '';
