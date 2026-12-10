@@ -61,8 +61,10 @@ export interface ActionFeedback {
   borne?: { text: string; from?: string }[];
   // The ids of the choices it opened, where the company stayed: what it has made possible (see DecisionFrame).
   opened?: string[];
-  // The aim followed, by its id, seen through by it with nothing to follow on into (see Succession, PL-06).
-  closed?: string;
+  // The aim followed, by its id, seen through by it with nothing to follow on into (see Succession, PL-06); and shown,
+  // the words of what the place showed before it (PlayerSnapshot.observations): what a life's first page showed is
+  // not told again where the first act teaches by it (TaughtSigns).
+  closed?: string; shown?: string[];
 }
 export class ActionFeedbackView {
   // An aim is new when it was not one before: the same aim told again with its count gone up (graves opened, five,
@@ -470,7 +472,7 @@ export class ActionFeedbackView {
         after.choices.filter(c => !old.has(c.id)).map(c => c.name) : [],
       unavailable: before.location?.id === after.location?.id ?
         before.choices.filter(c => !now.has(c.id)).map(c => c.name) : [],
-      ...this.opened(before, after, old), ...this.closed(before, after) };
+      ...this.opened(before, after, old), ...this.closed(before, after), shown: before.observations.map(o => o.text) };
   }
   private static closed(before: PlayerSnapshot, after: PlayerSnapshot): { closed?: string } {
     const was = before.followed;

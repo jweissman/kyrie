@@ -24,12 +24,16 @@ export class TaughtSigns {
     const learnt = new Set(perceived.filter(p => p.kind === 'discovery').map(p => p.id));
     if (!learnt.size) { return []; }
     const before = new Set(past.slice(0, talk).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
+    // What the page showed before any act perceived it (a life's first page: the dark's own lines, told over the
+    // loading) was read there, and only teaches now: a line that teaches had been read twice (the oubliette's rebuild).
+    const witnessed = new Set(past.flatMap(e => (e.perceptions ?? []).map(p => p.id)));
+    const shown = new Set(told.feedback.shown ?? []);
     // As it was seen: a sign that teaches is often gone once what it taught is known (the reeve's notice, newer than
     // the others, is unread no more), so its words are the perception's, not the screen's.
     return [...new Map(perceived.filter(o => {
       const def = o.kind === 'observation' ? defs.get(o.id.split('@')[0]!) : undefined;
       return !!def?.teaches && learnt.has(def.teaches) && SceneBudget.bears(def) && def.place === screen.place.id
-        && !before.has(o.id);
+        && !before.has(o.id) && !(shown.has(o.text) && !witnessed.has(o.id));
     }).map(o => [o.id, Narration.sentence(FictionalTime.prose(o.text))])).values()];
   }
   // Told after what the act told, each not told already.

@@ -66,6 +66,7 @@ export class SceneOptions {
   // the row says of it before it is taken), `press long`/`press hold`, `speaker <who>`.
   private static read(option: Option, at: PageWhere): Read {
     const out: Read = { once: false, when: [], said: [] };
+    let words: string | undefined;
     for (const item of option.guards.flatMap(g => g.split(';')).map(g => g.trim()).filter(Boolean)) {
       const check = /^(\w+)\s+against\s+(?:the\s+)?(\w+)(?:\s+(\d+))?(?:,\s*or\s+(\d+)\s+when\s+(.+))?$/.exec(item);
       const spent = /^an?\s+(\w+)\s+spent(?:\s+either\s+way)?$/.exec(item);
@@ -86,16 +87,25 @@ export class SceneOptions {
         if (!out.spent) { throw new Error(`${at.file}:${option.line}: ${item}: the company carries no ${spent[1]} (carries: …)`); }
       }
       else if (/^press\s+(long|hold)\s+on\s+the\s+last$/.test(item)) { out.last = `Press ${item.split(/\s+/)[1]}.`; }
-      else if (/^(cost|about):/.test(item)) { out.about = item.replace(/^(cost|about):\s*/, ''); }
+      else if (/^(cost|about):/.test(item)) { out.about = item.replace(/^(cost|about):\s*/, ''); words = item; continue; }
       else if (/^press\s+(long|hold)$/.test(item)) { out.press = `Press ${item.slice(6)}.`; }
       else if (/^teaches\s+.+$/.test(item)) { out.teaches = SceneNames.ident(item.slice(8)); }
       else if (/^speaker\s+\S+$/.test(item)) { out.speaker = at.names.person(item.slice(8)) ?? item.slice(8); }
-      else {
-        throw new Error(`${at.file}:${option.line}: [${item}] is not read: a check (<skill> against <difficulty> [n]), a `
-          + 'time (10 minutes), once, when <condition>, if/unless …, cost: …, press long|hold, speaker <who>, teaches <fact>, id <name>');
-      }
+      else { throw new Error(this.unread(item, words, at.file, option.line)); }
+      words = undefined;
     }
     return out;
+  }
+  // An item of the bracket no word reads. Just after a `cost:` or `about:`, it is most likely the rest of that text,
+  // cut off by a `;` in it (the bracket's items are `;` apart): said so, with what to write instead.
+  private static unread(item: string, after: string | undefined, file: string, line: number): string {
+    if (after) {
+      const kind = after.split(':')[0]!;
+      return `${file}:${line}: [${item}] is not read: a ";" inside the ${kind}: text ends it, and "${item}" is read as `
+        + `an item of its own. Write the ${kind}: without ";" (a full stop or a comma)`;
+    }
+    return `${file}:${line}: [${item}] is not read: a check (<skill> against <difficulty> [n]), a time (10 minutes), `
+      + 'once, when <condition>, if/unless …, cost: …, press long|hold, speaker <who>, teaches <fact>, id <name>';
   }
   // A check against a difficulty of the module's (dc_<name>), declared where its number is first written.
   private static check(skill: string, name: string, n: string | undefined, at: PageWhere): string {

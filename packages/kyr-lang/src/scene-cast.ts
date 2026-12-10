@@ -7,7 +7,7 @@ import type { Beat, SceneFile } from './scene-types';
 // who comes on later), its parts on the lines below in words, `;` and `,` apart:
 //   a human warrior of the second level · two rats of the first level · six human warriors   (who, how many, how good)
 //   two midden rats   (a breed before its kind: Variant midden)
-//   in leather   (what they carry)   · he, she, they   · peaceable · territorial, wary, tame (temper) · grim (manner)
+//   in leather   (what they carry)   · he, she, they   · peaceable · territorial, wary, tame… (temper) · grim (manner)
 //   keeps the yard (their lair) · yields (beaten, never killed) · worth 60 experience · beside Morrow
 // and their lines (`joins: …`, `warns: …`, `comes: …`, `pleads: …`, `arrives: …`), and when they come
 // (`arrives in the cellar when <words>`). Each lowers to the Person the engine holds, and what is so of them at the
@@ -16,7 +16,13 @@ interface Entry { id: string; name: string; role: string; at: string; line: numb
 export class SceneCast {
   static readonly ancestries = new Set(['human', 'elf', 'dwarf', 'halfling', 'gnome', 'orc', 'goblin', 'hob']);
   static readonly callings = new Set(['warrior', 'mage', 'thief', 'ranger', 'monk', 'mystic', 'priest', 'commoner']);
-  static readonly tempers = new Set(['territorial', 'wary', 'tame', 'aggressive', 'hungry', 'cowardly']);
+  // The temperaments the rules define (data/rules/inhabitants.kyr: temper_<word>), and no others: a word the rules
+  // do not hold had lowered to a temperament nothing reads (test/small/scene-traps holds the two lists the same).
+  static readonly tempers = new Set(['territorial', 'defensive', 'wary', 'ambush', 'proud', 'obedient', 'savage',
+    'seizing', 'tame']);
+  // Words for a temper the rules do not hold, each with the rules' nearest: said at the line, never a manner.
+  static readonly untempered: Record<string, string> = { aggressive: 'savage or territorial', hungry: 'savage',
+    cowardly: 'wary', fierce: 'savage', timid: 'wary', ambushing: 'ambush' };
   static readonly levels = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
   static readonly counts = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   // Who they are and how many: `a human warrior of the second level`, `two rats`, `six human warriors`.
@@ -80,6 +86,10 @@ export class SceneCast {
     if (/^(he|she|they|it)$/.test(part)) { parts.push(`Pronouns ${part}.`); }
     else if (part === 'peaceable') { parts.push('Peaceable.'); }
     else if (this.tempers.has(part)) { parts.push(`Temperament ${part}.`); }
+    else if (this.untempered[part]) {
+      throw new Error(`${by.file.file}:${by.line}: ${part}: no temperament the rules hold (say ${this.untempered[part]}; `
+        + `the rules' own: ${[...this.tempers].join(', ')})`);
+    }
     else if (part === 'yields') { initially.push(`Initially Assert yields(${e.id}).`); }
     else if (m?.[1]) { parts.push(`Carries ${m[2]}.`); }
     else if (m?.[3]) { parts.push(`Lair ${SceneNames.ident(m[3])}.`); }

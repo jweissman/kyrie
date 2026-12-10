@@ -693,3 +693,18 @@ Feature: Openings
       guarded condition; a line guarded besides (an origin's reason) is some lives' only, and is not counted. The
       oubliette's manifest (its first one voice) is told as before
     When: M22-beta, Instruments
+
+  @OR-8380 @P2 @defect
+  Scenario: A line that teaches, shown on a life's first page, is told once
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: tells a line that teaches once, though the page it was shown on taught nothing until the first act
+    Sources: the oubliette's rebuild (the lead, 9 December): a `[teaches …]` line on the dark page was read on the first
+      page and again with the first act. Why: seeing is knowing only after a command (Perceptions.settle), and a life's
+      first page is drawn before any; the first act witnessed it, taught, and TaughtSigns told the sign with what came
+      of the act, as for a sign first seen on a turn spent staying. Not the lowering's: any module's first page
+      (Kyr or script) did so
+    Status: closed (9 Dec, scene-traps-1209): ActionFeedback.shown keeps the words the place showed before the act;
+      TaughtSigns tells no sign that was shown so and that no earlier act perceived (a life's first page). A sign the
+      act brings into view is still told as it teaches, and one perceived during a talk still once the talk is over
+    When: M22-beta, Instruments

@@ -1106,3 +1106,41 @@ Feature: Authoring forms and their lint
       doc/design/proposal-2026-12-08-openings.md, Proof) | mill-1214's remainder (OR-8022), 8 December
     Status: open (8 Dec)
     When: M22-beta, Instruments
+
+  @OR-8381 @P2 @defect
+  Scenario: A line spoken unheard on a page shown only in the dark is warned of at its line
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: warns of a line spoken unheard on a page shown only in the dark
+    Sources: the oubliette's rebuild (the lead, 9 December): a page whose head holds only in the dark (`when the pit is
+      dark`) lowers its plain speech as what is seen there, never told in the dark; only a heard parenthetical
+      (ScenePages.heard) or `[as …]` makes it told
+    Status: closed (9 Dec, scene-traps-1209): SceneTraps warns (`script dark`) of each speech line of a page's prose,
+      on a page or under a guard whose conjuncts hold an unlit place, night or the company benighted, with no heard
+      parenthetical and no aspect, at its line (`bin/kyrie scene lint`). A warning, since a light of the company's own
+      shows an unlit place. 0 hits in data/ (460 scripts)
+    When: M22-beta, Instruments
+
+  @OR-8382 @P2 @defect
+  Scenario: A cast's temperament is one the rules hold, or an error at its line
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: fails at the line a temperament the rules do not hold, and holds the rules' own
+    Sources: the oubliette's rebuild (the lead, 9 December): ## Cast took aggressive, hungry and cowardly, which no
+      temper_ of data/rules/inhabitants.kyr defines, and lowered them to a temperament nothing reads
+    Status: closed (9 Dec, scene-traps-1209): SceneCast.tempers is the rules' nine (the spec holds the two lists the
+      same); aggressive, hungry, cowardly (and fierce, timid, ambushing) fail at their line with the rules' nearest
+      word. 0 hits in data/
+    When: M22-beta, Instruments
+
+  @OR-8383 @P3 @defect
+  Scenario: A ";" inside a cost's words is named as the cause of the bracket's unread item
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: says a ";" inside a cost's words is what cut it
+    Sources: the oubliette's rebuild (the lead, 9 December): `[…; cost: It rings; the guard looks down.]` failed as
+      "[the guard looks down.] is not read", naming nothing of the cause
+    Status: closed (9 Dec, scene-traps-1209): an unread item just after a `cost:` or `about:` says that a ";" inside
+      its text ended it, and to write a full stop or a comma. 0 hits in data/ (the error would fail the lowering)
+    When: M22-beta, Instruments
+

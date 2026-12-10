@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { ModuleParser, SceneGlossary, SceneLowering, SceneOptions, SceneProse, SceneScript, type ScriptLine } from 'kyr-lang';
+import { ModuleParser, SceneGlossary, SceneLowering, SceneOptions, SceneProse, SceneScript, SceneTraps,
+  type ScriptLine } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { ClauseLoad } from '../presentation/clause-load';
 import { SpeechMeasure } from '../presentation/speech-measure';
@@ -63,7 +64,10 @@ export class SceneLint {
     const awkward = (SceneGlossary.of(read)?.awkward(read) ?? []).map(a => ({ level: 'warning' as const,
       check: 'script words', where: `${this.shown(file)}:${a.line}:1`,
       message: `"${a.said}": say "${a.opposite}", the glossary's own words for it` }));
-    return [...awkward, ...SceneOptions.nowhere(read).map(n => ({ level: 'warning' as const, check: 'script flow',
+    // What lowers without complaint and plays otherwise than it reads (SceneTraps): a line spoken unheard in the dark.
+    const traps = SceneTraps.of(read).map(t => ({ level: t.level, check: t.check,
+      where: `${this.shown(file)}:${t.line}:1`, message: t.message }));
+    return [...awkward, ...traps, ...SceneOptions.nowhere(read).map(n => ({ level: 'warning' as const, check: 'script flow',
       where: `${this.shown(file)}:${n.line}:1`, message: `${n.page} leads nowhere: no line of it ends in -> <page>, `
         + '-> next or -> back' }))];
   }
