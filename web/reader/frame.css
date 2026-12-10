@@ -221,14 +221,14 @@ html, body { overflow: hidden; }
 .creation-edge > :is(.quiet-word, .edge-mark) { pointer-events: auto; }
 .creation-edge .start { margin-left: auto; }
 /* Its marks as the scene's rail draws them: a line glyph in a quiet round, lit under the hand or the keys. */
-.creation-edge .edge-mark { all: unset; pointer-events: auto; box-sizing: border-box; width: 40px; height: 40px;
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky) { all: unset; pointer-events: auto; box-sizing: border-box; width: 40px; height: 40px;
   display: grid; place-items: center;
   border-radius: 50%; cursor: pointer; color: var(--dim); transition: color var(--quick), background var(--quick); }
-.creation-edge .edge-mark:is(:hover, :focus-visible) { color: var(--ivory);
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky):is(:hover, :focus-visible) { color: var(--ivory);
   background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent); }
-.creation-edge .edge-mark .rail-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky) .rail-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 /* Setting out, in its words (OR-120): the same quiet round drawn long about them, never a glyph alone. */
-.creation-edge .edge-mark.worded { width: auto; padding: 0 16px; border-radius: 20px; font: var(--t-aside);
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: 20px; font: var(--t-aside);
   letter-spacing: .04em; white-space: nowrap; }
 /* The life chosen so far, its emblems in a small row in the corner, the likeness last once it is settled. */
 .signature { position: absolute; right: var(--safe-r); bottom: var(--safe-b); margin: 0;

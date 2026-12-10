@@ -7,7 +7,6 @@ import { DrawSpread } from './draw-spread';
 import { PressGuard } from '../press-guard';
 import { ComposedRow } from './composed-row';
 import { Glyphs } from './glyphs';
-import { ChoiceRow } from '../stage/choice-row';
 import { PageFrame, type PageParts } from '../page-frame';
 
 // What every step's page shares: the page's own classes and marks, its rail (back, another country, set out now) and
@@ -165,8 +164,8 @@ export class ComposedCreation {
     return <PageFrame.View kind="creation" {...frame} body="composed-step"
       column="composed-col"
       background={sky && !narrow && <>{sky && instrument(false)}
-        {zoom && <ChoiceRow.Button className="sky-out" data={{ action: 'whole-sky' }} label="All twelve"
-          plain="neutral" onClick={out} />}</>}
+        {/* Back out to the twelve: the sky's own quiet word, never a row of the four (OR-8367). */}
+        {zoom && <ComposedCreation.Mark id="back" action="whole-sky" label="All twelve" words go={out} />}</>}
       header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.id} label="The making's stages"
         go={id => app.opening.to(id as never)} />}
         <h1 className="ask">{Typography.curl(step.ask)}</h1>

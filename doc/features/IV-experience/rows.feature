@@ -939,7 +939,14 @@ Feature: Rows, lenses and the frame
       press (ReadTwice, test/small/read-twice.test.ts), the action census's allowance for it removed. The book's "Back to the
       cards" then drawn in the book's own quiet word, as its leaves are (creation.css), no longer in the row's look. Next:
       the census of row-looking things outside the four held to zero on the contact sheets
-    Status: open (12 Dec)
+    Spec: test/small/sheet-geometry.test.ts
+    In: the frame's geometry census
+    Test: names a thing drawn as a menu row anywhere but the menu or the rail
+    Status: closed (13 Dec): the geometry census names a breach of kind row for anything drawn as a menu row
+      (.choice-row) outside the menu or the rail, held by the contact sheet's geometry ratchet; it found the book's
+      way back to the cards (a row in the header) and the sky's All twelve (a row on the background), now the book's
+      own leaf and the making's worded edge mark; "Be born to this" gone with TakeRow (12 Dec). The full contact sheet
+      at 1280 and 390: no row breach, the kept one breach unchanged
     When: M22-beta, Game
 
   @OR-8375 @P1 @requirement

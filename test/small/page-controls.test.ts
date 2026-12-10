@@ -83,10 +83,8 @@ const rows: Record<string, string[]> = {
   'web/reader/begin-menu.tsx': ['action'],
   // A companion changed on an authored campaign's company page: the engine's rows (CompanionRows, OR-5144), no select.
   'web/reader/companion-card.tsx': ['companion'],
-  'web/reader/creation/composed-creation.tsx': ['whole-sky'],
   'web/reader/creation/composed-row.tsx': ['option'],
   // The ancestry's page's way back to the cards (OR-1801).
-  'web/reader/creation/creation-cards.tsx': ['cards'],
   // The row that takes what is read, in the engine's words for it (CreationStep.press, OR-1975): the engine's choice.
   // Setting out, held long (CreationState.made, OR-2228): the engine's last choice of the making.
   'web/reader/creation/set-out.tsx': ['option'],

@@ -12,14 +12,17 @@ import { GeometryKit } from './contact-sheet-geometry-kit';
 // drawn over each other; a line drawn in no slot is measured as of none (unslotted);
 // overlap: a piece of one slot over a piece of another, neither of them text;
 // outside: a thing of a slot that can be touched standing outside the safe zone (as test/support/safe-zone measures
-// it).
+// it);
+// row: a thing drawn as a menu row (.choice-row) anywhere but the menu or the rail (the four axiom made structural:
+// the owner's playtest, 12 December, night, OR-8367).
 // The background's paintings and grounds stand behind every slot by design and are no piece of it; its text and
 // its touches are.
-export type GeometryKind = 'text' | 'overlap' | 'outside';
+export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row';
 export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
 // node: a line's text node, by its order in the page (its own line boxes never one over another).
+// row: drawn as a menu row (.choice-row).
 export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
-  text?: string; node?: number }
+  text?: string; node?: number; row?: true }
 export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
 // slots: the slots found on the page (none: a page drawn outside the one frame).
 export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
@@ -28,6 +31,8 @@ interface Measured { pieces: Piece[]; zone?: [number, number, number, number] }
 export class SheetGeometry {
   // Pieces must cross by more than this each way to be said to overlap: a hair's touch at an edge is no breach.
   static readonly tolerance = 2;
+  // Where a menu row may stand: the menu's four, and the rail.
+  static readonly rowed: readonly string[] = ['menu', 'rail'];
   static async measure(page: Page): Promise<PageGeometry> {
     return SheetGeometry.breaches(await SheetGeometry.pieces(page));
   }
@@ -53,6 +58,9 @@ export class SheetGeometry {
       }
       if (m.zone && a.kind === 'touch' && !SheetGeometry.within(a.rect, m.zone)) {
         SheetGeometry.say(found, { kind: 'outside', slots: [a.slot], where: SheetGeometry.named(a) });
+      }
+      if (a.row && !SheetGeometry.rowed.includes(a.slot)) {
+        SheetGeometry.say(found, { kind: 'row', slots: [a.slot], where: SheetGeometry.named(a) });
       }
     }
     return { slots, breaches: [...found.values()] };
@@ -126,7 +134,7 @@ export class SheetGeometry {
         : behind || el.closest(touched) || el.closest('svg:not(:scope)') ? undefined
           : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
       const p = kind && kit.piece(el, kind, r);
-      if (p) { out.push(p); }
+      if (p) { out.push(el.matches('.choice-row') ? { ...p, row: true } : p); }
     }
     return out;
   };
