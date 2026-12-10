@@ -1548,7 +1548,7 @@
     "test/engine-ahead.test.ts": 31300,
     "test/thread-census.test.ts": 51000,
     "test/thread-census-wide.test.ts": 63000,
-    "test/country-kept.test.ts": 28500,
+    "test/country-kept.test.ts": 23800,
     "test/country-lives.test.ts": 30000,
     "test/marked-left.test.ts": 150000,
     "test/small/led-unchosen.test.ts": 1100,

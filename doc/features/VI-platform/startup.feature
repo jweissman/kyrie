@@ -580,5 +580,15 @@ Feature: Start-up and loading
       do not, the files equal byte for byte and the module fact for fact; kept traces and the first frame unchanged.
       About 250 ms of a kept start
     Status: open (10 Dec)
-    When: M22-beta, Instruments
 
+  @OR-8389 @P2 @requirement
+  Scenario: A life into a kept country writes its files as the country drawn afresh does
+    Spec: test/country-kept.test.ts
+    In: a country's writing taken up for a life
+    Test: writes every file of each life as the country drawn afresh writes it
+    Sources: the maturity track's oracle for OR-8388 (writing-1210, doc/architecture/mission-22/beta/drawing-taken-up-measured-2026-12-10.md)
+    Status: closed (10 Dec, writing-1210): six lives (an origin under two names and two callings, a company of three
+      with no origin, the kin origin, a commoner alone, the oubliette's held gear) each set out into iscoed drawn afresh
+      and into it kept by another life's start: every file equal byte for byte. The oracle any keeping of the writing
+      must pass; it passes on today's keeping (CountryWritings, RegionHeld, WorldDrawings)
+    When: M22-beta, Instruments

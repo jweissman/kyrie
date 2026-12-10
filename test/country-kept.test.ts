@@ -1,4 +1,11 @@
 import { describe, expect, it, spyOn } from 'bun:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
+import { StartSnapshotFiles } from '../src/cli/start-snapshot-files';
+import type { CreatureGenerationContext } from '../src/content';
+import { WorldDrawings } from '../src/world/world-drawings';
 import { Content } from '../src/content';
 import { CountryCache } from '../src/campaign/country-cache';
 import { ModuleBundle } from '../src/campaign/module-bundle';
@@ -53,4 +60,48 @@ describe('a country kept for the lives after it', () => {
       expect(kept.checkpoint === whole.checkpoint).toBe(true);
     } finally { installs.mockRestore(); placed.mockRestore(); }
   }, 240000);
+});
+// The oracle of a country's writing taken up (OR-8388): a life set out into a country kept by another life's start
+// writes the same files, byte for byte, as the same life into the country drawn and written afresh. The lives are
+// those a keeping of the writing must tell apart, or may share: a company with an origin, by two names and two callings
+// (only the manifest's party should differ between them), a company of three with no origin (its contacts are drawn
+// from its members), the kin origin (the drover's family the protagonist's people), a commoner alone (its standing's
+// modules), and the oubliette, which takes the company's gear. About a minute: CI's suite and the night's, beside the
+// country kept above (test/small/world-starters: one spec file that starts whole worlds, not two).
+type Life = { party: CreatureGenerationContext[]; origin?: string; opening?: string };
+const one = (name: string, raceId: string, classId: string): CreatureGenerationContext => ({ name, raceId, classId });
+const lives: Record<string, Life> = {
+  'an origin, Aud the warrior': { party: [one('Aud', 'human', 'warrior')], origin: 'wanderer' },
+  'an origin, Brann the cleric': { party: [one('Brann', 'dwarf', 'cleric')], origin: 'wanderer' },
+  'a company of three, no origin': { party: [one('Elen', 'elf', 'ranger'), one('Bran', 'human', 'warrior'),
+    one('Dori', 'dwarf', 'cleric')] },
+  'the kin origin': { party: [one('Moll', 'halfling', 'thief')], origin: 'kin' },
+  'a commoner alone': { party: [{ ...one('Tam', 'human', 'commoner'), standing: 'commoner' }], origin: 'wanderer' },
+  'the oubliette, its gear taken': { party: [one('Wenna', 'human', 'warrior')], opening: 'oubliette' },
+};
+const writingSeed = 'iscoed';
+// What a start's assembly writes, by path, the manifest apart.
+const written = async (life: Life, countries?: CountryCache) => {
+  const { source } = await WorldAssembler.assemble(writingSeed, NodeBundleSource.shared, {
+    party: structuredClone(life.party),
+    ...life.origin ? { origin: life.origin } : {}, ...life.opening ? { opening: life.opening } : {},
+    ...countries ? { countries } : {} });
+  return Object.fromEntries([...(source as OverlayBundleSource).written]);
+};
+describe('a country\'s writing taken up for a life', () => {
+  it('writes every file of each life as the country drawn afresh writes it', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-writing-'));
+    try {
+      // The country kept by another life's start (an elf ranger with no origin), in a store of its own.
+      const kept = new CountryCache(StartSnapshotFiles.open(process.cwd(), dir));
+      await written({ party: [one('Bera', 'elf', 'ranger')] }, kept);
+      await kept.written();
+      for (const [name, life] of Object.entries(lives)) {
+        WorldDrawings.forget(NodeBundleSource.shared);
+        const fresh = await written(life), taken = await written(life, kept);
+        expect([name, Object.keys(taken).sort()]).toEqual([name, Object.keys(fresh).sort()]);
+        for (const path of Object.keys(fresh)) { expect([name, path, taken[path]]).toEqual([name, path, fresh[path]]); }
+      }
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 300000);
 });
