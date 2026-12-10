@@ -475,6 +475,12 @@ Feature: Start-up and loading
       country restored settled registers as projected the kits' actors, never projected before it was kept, so a
       narrower re-reading leaves their facts unwritten (tried: 3,100 facts fewer); first the country's projection kept
       as it stands at its keeping
+    Note: measured by its six stages (9 Dec, coldstart-1209: start-stages.ts --kept, five runs, p50, local): to the
+      first frame 1911 ms; the country restored 146, its drawing taken up 329, who comes installed 870 (its modules
+      loaded and compiled 350, everyone projected 185, its people placed 107, its rules settled 92, their creatures 88,
+      joined to the world 82, the rest 51), the joined check 24, settling 15, the first frame 329, outside them 202. The
+      night's quality job prints the same table (an instrument, never a gate). The dominant stage is who comes
+      installed, its load the first cut (OR-5411's shared rules validated again at each install)
     How: the country's writings for who comes taken up whole beside it (RegionWriter, WorldStart, spread); the
       shared rules validated once per content (OR-5411); the country's actors projected as it is kept, its projection's
       inputs kept with it, so that the last install reads again only those a remedy helps
@@ -517,3 +523,21 @@ Feature: Start-up and loading
     How: after OR-7968 gives silver its bound identities; the store's key named from them, proved by a catalog edit
       that reads none of the shared rules again
     When: M22-beta, Instruments
+
+  @OR-8385 @P1 @requirement
+  Scenario: A life made at creation for a seed made ahead comes into its kept country, never drawn again
+    Spec: test/engine-ahead.test.ts
+    In: the page's Set out now on a world made ahead
+    Test: brings a life made at creation into the seed's country kept, its first frame the same
+    Sources: OR-7110 and OR-1138 (the page's start two to four times the headless one); the coordinator's round 3,
+      9 December: the title always has a world ready, so pressing Play never waits on a fresh draw
+    Status: closed (9 Dec, coldstart-1209): the site kept only Set out now's start for each seed of its pool, so a life
+      made at creation (any choice changed) drew and composed its country again in the worker. scripts/site-snapshots
+      now keeps each seed's country beside its start (its drawing, its kits' placing, its writings, the country:
+      CountryCache's store, the keys named in the index); the worker's starts read them (SiteSnapshots, a read-only
+      CountryStore), fetched once a choice is made in creation, never on the title. Headless through the page's host:
+      a life made at creation 4.4-4.7 s -> 2.5 s, its first frame byte for byte the same. About 40 MB of plain JSON a
+      seed on the site, served compressed. What is left of OR-7110 (the worker's own start, the set-out's first look) is
+      untouched
+    When: M22-beta, Instruments
+
