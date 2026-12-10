@@ -623,9 +623,17 @@ Feature: Fights that cost
     When: M22-beta, Game
 
   @OR-8346 @P2 @requirement
-  Scenario: The absent conditions on ladders: fear, sight, sickness, weariness, stunning, holding
-    Wanted: shaken → frightened → panicked → cowering; dazzled → blinded; sickened → nauseated; fatigued → exhausted; dazed → stunned; entangled → grappling → pinned; and fascinated (ended by a threat) and helpless (coup de grace). A condition of the same kind and worse escalates; recovery steps back down. Acceptance: a fragment for each ladder, escalation and recovery | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+  Scenario: The remaining absent conditions on ladders: fear, sight, sickness, weariness, stunning, holding
+    Wanted: shaken → frightened → panicked → cowering; blinded as dazzled's second rung; sickened → nauseated; fatigued → exhausted; dazed → stunned; entangled → grappling → pinned; and fascinated (ended by a threat) and helpless (coup de grace). A condition of the same kind and worse escalates; recovery steps back down. Acceptance: a fragment for each remaining ladder, escalation and recovery | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md); dazzled split to OR-8484
     Status: open (12 Dec)
+    When: M23, Game
+
+  @OR-8484 @P2 @requirement
+  Scenario: Dazzled, the first rung of sight, and the SRD Flare that lays it
+    Spec: test/flare.test.ts
+    In: Conflict › Fights that cost
+    Test: casts the SRD Flare cantrip to dazzle for a minute, one less sure to hit, then end
+    Status: closed (10 Dec, codex/2026-12-10-srd-breadth-unlock): Dazzled lowers attacks by one, Flare is an evocation cantrip with its Fortitude save and spell resistance, and ten rounds later the condition ends; sight-based checks remain named on the adapted condition until checks carry senses
     When: M23, Game
 
   @OR-8347 @P2 @requirement

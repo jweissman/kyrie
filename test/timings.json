@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/flare.test.ts": 1000,
     "test/gold-rounds.test.ts": 283072,
     "test/gold-rounds-b.test.ts": 255839,
     "test/adventures-entered.test.ts": 254492,
