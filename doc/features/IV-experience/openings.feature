@@ -628,3 +628,43 @@ Feature: Openings
     Wanted: Before a trapped scenario is written (the oubliette, the ravine, the mountain fall), its table is filled in: each obstacle, who could solve it, why they have not, and what solving it gives the next step; an empty cell is a hole in the story. The table kept beside the scenario's teleplay, and the authoring guide teaches it. Acceptance: the oubliette's table (doc/design/oubliette-situation-2026-12-12.md) and one for each scenario drawn; no way out opened by a single roll with nothing resisting it | the owner, 12 December (asks/2026-12-12-oubliette-situation.md)
     Status: open (12 Dec)
     When: M22-beta, World
+
+  Scenario: on s0: the threat in the dark, light first, and Wenna won by rescue
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: on s0: the threat in the dark, light first, and Wenna won by rescue
+
+  Scenario: on fresh1: the threat in the dark, light first, and Wenna won by rescue
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: on fresh1: the threat in the dark, light first, and Wenna won by rescue
+
+  Scenario: lights the pit by three matches against the draught, and Wenna's flint when all three fail
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
+
+  Scenario: comes to a talk, a recruitment and a fight within eleven acts, in that order
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: comes to a talk, a recruitment and a fight within eleven acts, in that order
+
+  Scenario: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
+
+  Scenario: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
+
+  Scenario: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
+
+  Scenario: takes Kell off the ladder by Wenna’s plan, and the grate stands open
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: takes Kell off the ladder by Wenna’s plan, and the grate stands open
