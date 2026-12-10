@@ -92,8 +92,11 @@ For a falling ratchet, its gap to zero is its value.
 
 - **boundary-lines** (OR-8482, added after this census was taken): the source lines of each boundary (the language
   12,996, the runtime 15,841, the player 26,840, the setting's code 17,880, the clients in src 16,032, the web
-  19,192, on 10 December). Zero is not a target. Each count may only fall, so code that grows one boundary is paid
-  for by code taken out of it (`bun scripts/boundary-lines.ts --files=<boundary>` lists each one's largest files).
+  19,192, on 10 December). Zero is not a target. A fall is written back and kept; a growth is reported, not failed
+  (`bun scripts/boundary-lines.ts --files=<boundary>` lists each boundary's largest files).
+  - The reason it is soft: a boundary's size is not a defect. A strict count would hold every feature branch until it
+    took out as much as it put in, the encyclopedia's included.
+  - The counts are read nightly, and each fall is kept.
 
 ### Prose and the page: zero is right, the gap is content
 

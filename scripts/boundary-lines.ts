@@ -4,8 +4,8 @@
 // (scripts/layers.ts): the language (packages/kyr-lang/src), the runtime, the player, the setting modules (their
 // code, not their data), the clients in src (the terminal, autoplay, the handbook, the composition root), and the web
 // (web/engine and web/reader). A source line is a line of code: not blank, not a comment (as the lint's max-lines
-// counts them). Each count may only fall (test/small/boundary-lines, against ratchets.json); a fall written back
-// (`bun scripts/boundary-lines.ts --write`) so that the count holds the gain.
+// counts them). A fall is written back (`bun scripts/boundary-lines.ts --write`) so that the count holds the gain; a
+// growth is said (test/small/boundary-lines), not failed: a boundary's size is no defect.
 //   bun scripts/boundary-lines.ts [--write] [--files=<boundary>]
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
