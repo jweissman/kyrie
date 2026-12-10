@@ -97,6 +97,50 @@ export class SceneValues {
     return DeclaredLines.padded(ModuleSource.value({ ...t.once ? { field: { field: 'action' as const, value } }
       : { action: value }, kyr, provenance: this.of('Topic') }), kyr);
   }
+  // A choice of a page's (SceneOptions' act): the parser's own Action, its parts assigned in the order its Kyr writes
+  // them, as ModuleParser.Action assigns them (OR-8394); its Kyr, written here from the same, is its twin's words. Its
+  // Kyr alone where any of it is not values: a part the dialect's phrases give (parts), a time in hours, or what it
+  // does (values: none).
+  static action(a: { id: string; label: string; once: boolean; requires: string; parts: string[]; success: string[];
+    failure: string[]; speaker?: string; about?: string; press?: string; time?: string; resolve?: string;
+    result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] } }): string {
+    const kyr = [`Action ${a.id}(actor: group) ${JSON.stringify(a.label)}${a.once ? ' once' : ''} {`,
+      ...a.speaker ? [`  Speaker ${a.speaker}.`] : [], ...a.about ? [`  Description ${JSON.stringify(a.about)}.`] : [],
+      ...a.press ? [`  ${a.press}`] : [], `  Requires ${a.requires}.`, ...a.time ? [`  ${a.time}`] : [],
+      ...a.resolve ? [`  ${a.resolve}`] : [], ...a.parts.map(x => `  ${x}`),
+      ...a.success.length ? [`  On success { ${a.success.join(' ')} }`] : [],
+      ...a.failure.length ? [`  On failure { ${a.failure.join(' ')} }`] : [],
+      ...a.result ? [`  Result ${JSON.stringify(a.result)}.`] : [],
+      ...a.otherwise ? [`  Otherwise ${JSON.stringify(a.otherwise)}.`] : [], '}'].join('\n');
+    const minutes = a.time ? /^Time (\d+) minutes?\.$/.exec(a.time)?.[1] : undefined;
+    const press = a.press ? /^Press (long|hold)\.$/.exec(a.press)?.[1] : undefined;
+    const check = a.resolve ? /^Resolve check\((\w+), (\w+), (\w+)\)\.$/.exec(a.resolve) : undefined;
+    if (!a.values || a.parts.length || /\{\w+\}/.test(a.requires) || (a.time && !minutes) || (a.press && !press)
+      || (a.resolve && !check)) { return kyr; }
+    const action: Record<string, unknown> = { id: a.id, name: a.label, description: '', requires: { kind: 'boolean',
+      value: true }, success: [], failure: [], cost: 1, time: 1 };
+    action.parameters = [{ name: 'actor', type: 'group' }];
+    if (a.speaker) { action.speaker = a.speaker; }
+    if (a.about) { action.description = a.about; }
+    if (press) { action.press = press; }
+    action.requires = this.condition(a.requires);
+    if (minutes) { action.minutes = Number(minutes); }
+    if (check) { action.resolve = ModuleWriter.call('check', check[1]!, check[2]!, check[3]!); }
+    const bound = new Set(['actor']);
+    if (a.values.success.length) { action.success = Guards.read(`Action ${a.id}`, a.values.success, bound); }
+    if (a.values.failure.length) { action.failure = Guards.read(`Action ${a.id}`, a.values.failure, bound); }
+    if (a.result) { action.report = a.result; }
+    if (a.otherwise) { action.otherwise = a.otherwise; }
+    if (a.once) { action.done = true; }
+    return DeclaredLines.padded(ModuleSource.value({ field: { field: 'action', value: action as unknown as Operator & {
+      once: true } }, kyr, provenance: this.of('Action') }), kyr);
+  }
+  // A counter spent either way (`Decrease matches(actor) by 1.`), as the parser makes it.
+  static spent(statement: string): Change | undefined {
+    const m = /^Decrease (\w+)\((\w+)\) by (\d+)\.$/.exec(statement);
+    return m ? { kind: 'decrease', call: ModuleWriter.call(m[1]!, m[2]!), value: ModuleWriter.number(Number(m[3])) }
+      : undefined;
+  }
   // A change as Kyr, for a twin's words (ModuleWriter.change).
   static said(change: Change): string { return ModuleWriter.change(change); }
   // A rule of the world's: when its condition holds, its changes made.

@@ -27,7 +27,10 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'carries: 3 matches', 'f
   '---', 'SITUATION the-bars at cell once', 'The bars are loose.', '> Pull them: they give. -> the hall',
   // And a page's beats (OR-8392): an Event told by who speaks, its act and its link values; a Rule of the world's.
   '---', 'SCENE THE DOOR at hall', '*An iron door.*', '* when Moll is free:', '    MOLL. Out. (+2 gold) -> back',
-  '* when you have a match left:', '    (Moll is free)', '* Knock [1 minute]', '    *A hollow sound.*'].join('\n');
+  '* when you have a match left:', '    (Moll is free)', '* Knock [1 minute]', '    *A hollow sound.*',
+  // And a choice with every part the dialect gives one (OR-8394): its speaker, its cost, its press, once, its time.
+  '* Shout for the guard [once; speaker moll; press hold; 10 minutes; cost: The guard may not be kind.]',
+  '    MOLL. Guard! (+1 gold) -> back'].join('\n');
 const lowered = (asText: boolean): string => {
   ModuleSource.asText = asText;
   try { return SceneLowering.lower([{ file: 'cell.scene', text: script }], phrases).modules[0]!.kyr; }
@@ -42,18 +45,25 @@ describe('the scene lowering\'s head, as values', () => {
     const values = lowered(false), text = lowered(true);
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
     expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual([
-      'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
-      'Initially', 'Initially', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe', 'Relation',
-      'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Topic']);
+      'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Entity', 'Entity', 'Entity', 'Entity',
+      'Event', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Measure', 'Measure',
+      'Observe', 'Observe', 'Observe', 'Observe', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule',
+      'Topic']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];
-    for (const key of new Set([...Object.keys(a), ...Object.keys(b)].filter(k => k !== 'sites'))) {
-      expect([key, unplaced(a[key])]).toEqual([key, unplaced(b[key])]);
+    // Every key, and where each was declared among them: a value is placed by its script's line and column, as its
+    // line parsed is (OR-8394); its calls' and types' spans are its twin's, read again only where a fault is placed
+    // (SceneMap.placing), so they are the one part of its sites a value has not.
+    const placed = (m: Record<string, unknown>): Record<string, unknown> => {
+      const sites = { ...m.sites as Record<string, unknown> };
+      delete sites.references; delete sites.signatureTypes;
+      return { ...m, sites };
+    };
+    const [x, y] = [placed(a), placed(b)];
+    for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+      expect([key, unplaced(x[key])]).toEqual([key, unplaced(y[key])]);
     }
-    const sites = (m: Record<string, unknown>) => m.sites as { facts: unknown; spans: { generator?: string }[] };
-    expect(sites(a).facts).toEqual(sites(b).facts);
-    expect(sites(a).spans.filter(s => s.generator?.startsWith('scene/')).length).toBe(head.length);
     // Read for inspection, each value is its Kyr again (`kyrie scene lower`).
     expect(DeclaredLines.text(values)).toBe(text);
   });

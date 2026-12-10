@@ -17,8 +17,10 @@ export class DeclaredLines {
     let at = 0;
     for (const line of text.split('\n')) {
       if (DeclaredLines.is(line.trimStart())) {
-        made.push({ ...DeclaredLines.read(line.trimStart()), at });
-        lines.push(''); at += 1; continue;
+        // Its line kept as wide as its indent, the value where its Kyr would begin (its column, as a parsed line's).
+        const indent = line.slice(0, line.length - line.trimStart().length);
+        made.push({ ...DeclaredLines.read(line.trimStart()), at: at + indent.length });
+        lines.push(indent); at += indent.length + 1; continue;
       }
       lines.push(line); at += line.length + 1;
     }
