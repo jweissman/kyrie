@@ -58,7 +58,7 @@ describe('a world of every adventure', () => {
   // One country, every adventure in it (Mission 18's Gate B): each a province of the first country, its way in on the
   // country's own land with a road to it from a town, and told of in every town: read from the world as assembled,
   // what its region declares (OR-8414: begun, and a province gone into, it had been 16.7 s of the file's 21; going in
-  // by the road is thrume-placed's, as each placed adventure's is its own).
+  // by the road is test/thrume's, as each placed adventure's is its own).
   it('holds every adventure as a province of the first country, each told of in its towns', async () => {
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
