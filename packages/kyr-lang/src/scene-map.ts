@@ -54,13 +54,15 @@ export class SceneMap {
   private static last?: VocabularyContext;
   static of(kyr: string): Kept | undefined { return this.kept.get(kyr); }
   // The script's place of the Kyr's line and column (1-based), where the Kyr is a lowered script.
-  static at(kyr: string, line: number, column = 1): ScenePlace | undefined {
+  // named: the words to find where the Kyr's line holds none of its own (a value's line: OR-8408), its call first.
+  static at(kyr: string, line: number, column = 1, named?: string): ScenePlace | undefined {
     const kept = this.kept.get(kyr), from = kept?.map[line - 1];
     if (!kept || !from?.line) { return kept ? { file: kept.file, line: 1, column: 1, text: kept.rows[0] ?? '' } : undefined; }
     if (from.fence) {
       return { file: kept.file, line: from.line, column: Math.max(1, column - 2), text: kept.rows[from.line - 1] ?? '' };
     }
-    const said = kyr.split('\n')[line - 1] ?? '', word = /^[\w'’-]+\(?/.exec(said.slice(column - 1))?.[0];
+    const said = kyr.split('\n')[line - 1] ?? '';
+    const word = named ? this.called(kept.rows, from.line, named) : /^[\w'’-]+\(?/.exec(said.slice(column - 1))?.[0];
     // The words the Kyr stops on, on the declaration's own line or the lines of its page after it (an act below).
     for (let at = from.line; word && word.length > 1 && at <= kept.rows.length; at++) {
       const row = kept.rows[at - 1]!, found = row.indexOf(word);
@@ -69,6 +71,10 @@ export class SceneMap {
     }
     const row = kept.rows[from.line - 1] ?? '';
     return { file: kept.file, line: from.line, column: row.search(/\S/) + 1, text: row };
+  }
+  // A name as the script's rows say it from a line on: called (`name(`) where they call it, else bare.
+  private static called(rows: readonly string[], from: number, name: string): string {
+    return rows.slice(from - 1).some(r => r.includes(`${name}(`)) ? `${name}(` : name;
   }
   // A message of the Kyr's (`Line 3, col 7: …`, an Ohm excerpt after it) said at the script's place instead.
   static said(kyr: string, message: string): string {

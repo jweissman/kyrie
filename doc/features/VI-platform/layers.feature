@@ -1016,12 +1016,16 @@ Feature: Architecture and layers
 
   @OR-8408 @P3 @requirement
   Scenario: An act a value names is said at its own column, as its Kyr says it
-    Sources: found in things-1210 (10 December) by the corpus oracle: a bound act named in a value's line is said at
-      that line's first column (hollins/bedroom.scene:53:1), where its Kyr says its own (53:29); the oracle reads
-      columns apart (SceneValuesCensus.differences)
-    Wanted: a value's changes and conditions carry their calls' spans within the author's line (an in-place act
-      read by StatementsInPlace keeps its match's), so that ActionIdentities' authored places and the fault's column
-      are the author's own
+    Spec: test/scene-values-corpus-1.test.ts
+    In: the corpus lowered with its values and as their Kyr, part 1 of 4
+    Test: parses to the same module, fact for fact, and declares the same, in every script the canon reads
+    Sources: found in things-1210 (10 December) by the corpus oracle: a bound act named in a value's line was said at
+      that line's first column (hollins/bedroom.scene:53:1), where its Kyr says its own (53:29)
+    Status: closed (10 Dec, places-1210): an act a value names, which has no span of its own but its declaration's, is
+      placed by its own words on the script's rows (SceneMap.at's named: the call, where the rows call it, else the
+      name), so its authored place is the author's line and column, as its Kyr's is; the corpus oracle compares the
+      authored places whole now, line and column, the column of a parse's own span apart (a value's line has none of
+      its own): 452 modules the same, none differing (4 had, all at the first column)
     When: M22-beta, Instruments
 
   @OR-8411 @P2 @requirement

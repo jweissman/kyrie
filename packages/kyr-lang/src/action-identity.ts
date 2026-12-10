@@ -32,13 +32,14 @@ export class ActionIdentities {
   // own identifier's, else the declaration that holds it), bound to the module's own act where it names one.
   // place: the authored line and column of a lowered script's Kyr (SceneMap.at), where there is one.
   static references(module: Module, occurrences: readonly SymbolOccurrence[],
-    place: (line: number, column: number) => AuthoredPlace | undefined): BoundReferences {
+    place: (line: number, column: number, named?: string) => AuthoredPlace | undefined): BoundReferences {
     const sites = module.sites, own = new Set(module.actions.map(a => a.id)), acts: ActionReference[] = [];
     occurrences.forEach((o, i) => {
       if (o.sought !== 'act' || o.lexical) { return; }
       const within = 'fact' in o.within ? `fact ${o.within.fact}` : `${o.within.namespace}:${o.within.name}`;
-      const span = sites?.references?.[i] ?? this.declared(sites, o.within);
-      const authored = span?.line ? place(span.line, span.column ?? 1) : undefined;
+      const exact = sites?.references?.[i], span = exact ?? this.declared(sites, o.within);
+      // Placed by its own words where only the declaration that holds it has a place (a value's: OR-8408).
+      const authored = span?.line ? place(span.line, span.column ?? 1, exact ? undefined : o.name) : undefined;
       acts.push({ name: o.name, within, ...span ? { span } : {}, ...authored ? { authored } : {},
         ...own.has(o.name) ? { to: { installation: module.id, declaration: o.name } } : {} });
     });

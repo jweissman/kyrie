@@ -88,12 +88,12 @@ export class SceneValuesCensus {
   private static parsed(kyr: string): Record<string, unknown> {
     return ModuleParser.parseWithin(CanonVocabulary.context(), kyr) as unknown as Record<string, unknown>;
   }
-  // A file said from the root as from where it runs: a parse kept by its Kyr keeps the file its first reader named
-  // (OR-8409).
+  // Where its characters begin (at, end) apart, and the column of a parse's own span (a value's line has none of its
+  // own: its declaration's); the authored places compared whole, line and column (OR-8408), each in the files its
+  // reader named them by (OR-8409).
   private static unplaced(x: unknown): string {
-    const root = `${this.root}/`;
-    return JSON.stringify(x, (k, v: unknown) => ['at', 'end', 'column', 'references', 'signatureTypes'].includes(k)
-      ? undefined : k === 'file' && typeof v === 'string' && v.startsWith(root) ? v.slice(root.length) : v) ?? '';
+    return JSON.stringify(x, (k, v: unknown) => ['at', 'end', 'references', 'signatureTypes'].includes(k) ? undefined
+      : k === 'span' && v && typeof v === 'object' ? { ...v, column: undefined } : v) ?? '';
   }
   static main(args: string[]): void {
     const c = this.count();
