@@ -1,6 +1,7 @@
 import { Portraits } from '../../src/ui/portraits'; import { ActWhole } from './act-whole';
 import { CompanyPortraits } from '../../src/paintings/company-portraits';
 import { PlaySession } from '../../src/session/play-session';
+import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
 import { ActionFeedbackView, type ActionFeedback } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/campaign/fictional-time';
@@ -62,7 +63,7 @@ export class EngineHost {
   private apart = false; private resumed = false; private spent = 0; private waited = 0;
   private turn?: { battle: Battle; resolve: (c: Command) => void };
   // The last fight the company chose in, held on its page once it has ended, until the player goes on.
-  protected fought?: Battle;
+  protected fought?: Battle; protected game = 0; private busy?: number;
   private readonly creation = new Creation(); private readonly made = new EngineCreation();
   // A hand's press of the act just answered, again at once, not taken; the act just done held to repeat (OR-2226).
   private readonly repeats = new EngineRepeat(() => this.session, () => this.settled());
@@ -76,15 +77,16 @@ export class EngineHost {
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
   // writes nothing into it, and a fight it is in is fought on by the game's tactics (the architecture review's A2: a
   // new game took the old command's journal entry). The game a command is under way in, while it is.
-  protected game = 0; private busy?: number;
   constructor(private readonly post: (message: Message) => void) {}
   // The game begun, for a client in the same process (the terminal) that plays it on the same session.
-  get played(): PlaySession | undefined { return this.session; }
-  warm() { this.starts.warmRules(); }
+  get played(): PlaySession | undefined { return this.session; } warm() { this.starts.warmRules(); }
   async handle(request: Request): Promise<unknown> {
     // What a developer needs to reproduce what the player sees (the oracle, OR-1151): asked, it changes nothing, not
     // even the danger reckoned ahead is let go for it.
     if (request.kind === 'about') { return Oracle.of(BuildStamp.about, this.session, this.screen, this.last); }
+    // What is attended, told by a hand moving over the rows (OR-8430): it changes nothing of the world nor of what is
+    // reckoned ahead, and is answered at once.
+    const attended = SessionAttention.hosted(this.session?.attention, request); if (attended) { return attended; }
     this.danger.stop();
     switch (request.kind) {
       case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);
