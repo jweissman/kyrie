@@ -24,13 +24,14 @@ describe('the long-horizon soak, read', () => {
   });
   it('says one line for the health page, which reports it beside the gates, not gated', () => {
     const said = SoakReading.said(runs)!;
-    expect(said).toBe('longest life: warrior 23 days, mage 4 days; 4 lives over 2 runs, 1 with a broken invariant');
+    expect(said).toBe('longest life: warrior 23 days (alive at the trip cap), mage 4 days (died); 4 lives over 2 runs, '
+      + '1 with a broken invariant');
     expect(SoakReading.said([])).toBeUndefined();
     const doc: HealthDoc = { written: '2026-12-03T08:30:00Z', by: 'nightly', readings: {
       soak: { said, at: '2026-12-03T06:30:00Z', from: 'the soak', fresh: 2 },
       defects: { said: '0 P0 and 0 P1 open in the supported slice', at: '2026-12-03T08:00:00Z',
         from: 'the tree', fresh: 2 } } };
-    expect(HealthPage.said(doc, new Date('2026-12-03T12:00:00Z'))).toContain('longest life: warrior 23 days, mage 4 days');
+    expect(HealthPage.said(doc, new Date('2026-12-03T12:00:00Z'))).toContain('longest life: warrior 23 days (alive at the trip cap), mage 4 days (died)');
     expect(HealthPage.render(doc, new Date('2026-12-03T12:00:00Z')).at(-1)).toStartWith('Long lives: longest life: warrior');
   });
   it('names each breach with its turn and the line that plays the life again', () => {
@@ -51,7 +52,7 @@ describe('the long-horizon soak, read', () => {
       const kept = readFileSync(history, 'utf8').trim().split('\n');
       expect(kept).toHaveLength(1);
       expect((JSON.parse(kept[0]!) as SoakRun).lives.map(l => l.calling).sort()).toEqual(['mage', 'warrior']);
-      expect(HealthPageWriter.soak(history).soak?.said).toStartWith('longest life: warrior 12 days, mage 4 days');
+      expect(HealthPageWriter.soak(history).soak?.said).toStartWith('longest life: warrior 12 days (died), mage 4 days (died)');
       expect(HealthPageWriter.soak(join(dir, 'none.jsonl'))).toEqual({});
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });

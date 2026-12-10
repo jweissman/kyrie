@@ -54,12 +54,19 @@ export class SoakReading {
           + `${all.filter(x => x.end === 'died').length} |`;
       })];
   }
+  // How a life ended, said beside its length: a life stopped at a cap is alive, never a death (the owner, 12
+  // December: "Why do you think none of the classes makes it beyond 2 months?": four of six had reached the 60-day cap
+  // alive, two the 60-expedition cap).
+  private static readonly ends: Record<Life['end'], string> = { died: 'died', days: 'alive at the day cap',
+    trips: 'alive at the trip cap', budget: 'alive at the time budget', stuck: 'stuck', threw: 'threw' };
+  static ended(l: Life): string { return this.ends[l.end]; }
   // The health page's line: the longest life of each calling, the lives read and the breaches among them.
   static said(runs: readonly SoakRun[]): string | undefined {
     const lives = runs.flatMap(r => r.lives);
     if (!lives.length) { return undefined; }
     const broken = lives.filter(l => l.broken).length;
-    return `longest life: ${this.longest(runs).map(l => `${l.calling} ${Math.round(l.days)} days`).join(', ')}; `
+    return `longest life: ${this.longest(runs).map(l => `${l.calling} ${Math.round(l.days)} days (${this.ended(l)})`)
+      .join(', ')}; `
       + `${lives.length} lives over ${runs.length} runs, ${broken} with a broken invariant`;
   }
   // The runs written under a directory (each calling's job's soak.json), as one run: its lives in the callings' order.
