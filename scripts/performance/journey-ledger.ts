@@ -6,8 +6,9 @@ type Fn = (...a: unknown[]) => unknown;
 // What is timed: an object's method, the part it is charged to, and (where one method serves several parts, as Costs'
 // stages do) the part its arguments say.
 export interface Timed { on: object; method: string; part: string; by?: (a: unknown[]) => string | undefined }
-interface Frame { name: string; part: string; resumed: number }
-export interface Charge { part: string; name: string; ms: number; calls: number }
+interface Frame { name: string; part: string; resumed: number; entered: number }
+// ms: its own time alone; whole: its time with what it called (a method entered again within itself counted in each).
+export interface Charge { part: string; name: string; ms: number; calls: number; whole: number }
 
 export class JourneyLedger {
   private readonly stack: Frame[] = [];
@@ -37,7 +38,9 @@ export class JourneyLedger {
     this.open = false;
     return this.charges;
   }
-  private frame(name: string, part: string): Frame { return { name, part, resumed: performance.now() }; }
+  private frame(name: string, part: string): Frame {
+    const now = performance.now(); return { name, part, resumed: now, entered: now };
+  }
   private applied(t: Timed, f: Fn, self: unknown, a: unknown[]): unknown {
     if (!this.open) { return Reflect.apply(f, self, a); }
     const part = t.by?.(a) ?? t.part, now = performance.now(), parent = this.stack.at(-1);
@@ -53,15 +56,17 @@ export class JourneyLedger {
   private leave(frame: Frame): void {
     const now = performance.now(), at = this.stack.lastIndexOf(frame);
     if (at < 0) { return; }
-    this.charge(frame, now); this.calls(frame); this.stack.splice(at, 1);
+    this.charge(frame, now); this.calls(frame, now); this.stack.splice(at, 1);
     const parent = this.stack.at(-1); if (parent) { parent.resumed = now; }
   }
   private entry(frame: Frame): Charge {
     const key = `${frame.part}\u0000${frame.name}`;
     let c = this.charges.get(key);
-    if (!c) { c = { part: frame.part, name: frame.name, ms: 0, calls: 0 }; this.charges.set(key, c); }
+    if (!c) { c = { part: frame.part, name: frame.name, ms: 0, calls: 0, whole: 0 }; this.charges.set(key, c); }
     return c;
   }
   private charge(frame: Frame, now: number): void { this.entry(frame).ms += now - frame.resumed; frame.resumed = now; }
-  private calls(frame: Frame): void { this.entry(frame).calls++; }
+  private calls(frame: Frame, now: number): void {
+    const c = this.entry(frame); c.calls++; c.whole += now - frame.entered;
+  }
 }
