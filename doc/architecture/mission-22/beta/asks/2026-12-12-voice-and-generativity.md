@@ -22,3 +22,10 @@ Verbatim:
 
 The lead's answers: doc/architecture/mission-22/beta/srd-alignment-feedback-2026-12-12.md (for the SRD alignment's
 author); rows OR-8358 to OR-8360.
+
+The owner's correction, the same evening, verbatim:
+
+> I really meant no generated Kyr, not generated Ohm. But I think you got the idea on the others. You don't actually
+> have any builders going I think
+
+OR-8360 reworded to it: no Kyr written as text in the parser or the runtime's core.
