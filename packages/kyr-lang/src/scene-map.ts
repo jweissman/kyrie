@@ -21,10 +21,14 @@ export class SceneMap {
     if (this.kept.size > 400) { this.kept.delete(this.kept.keys().next().value!); }
     const twin = DeclaredLines.text(kyr);
     const kept: Kept = { file, map, rows: script.split('\n'), ...twin !== kyr ? { twin } : {} };
-    this.kept.set(kyr, kept);
+    this.newest(kyr, kept);
     // And under its twin, whose lines a fault is placed at (see at).
-    if (twin !== kyr) { this.kept.set(twin, kept); }
+    if (twin !== kyr) { this.newest(twin, kept); }
   }
+  // Kept again as the newest, so the next to go is the one longest unkept: a Map set again keeps its first place, and
+  // a lowering kept again had been the next evicted, its parted twin left placed by the reader before (OR-8409's spec
+  // in a long run: long-arena's acts said written in its absolute name).
+  private static newest(key: string, kept: Kept): void { this.kept.delete(key); this.kept.set(key, kept); }
   // The same lowering as the parser reads it, its values parted out (DeclaredLines: each value's line left empty, so
   // every other line where it was): placed as the lowering is (OR-8390).
   // Set again as each is read: lowerings all of whose lines are values part to the same blank lines (a folder's
@@ -32,7 +36,7 @@ export class SceneMap {
   // long-raven-song.scene said written in long-pool.scene).
   static alias(kyr: string, parted: string): void {
     const kept = this.kept.size ? this.kept.get(kyr) : undefined;
-    if (kept && this.kept.get(parted) !== kept) { this.kept.set(parted, kept); }
+    if (kept && this.kept.get(parted) !== kept) { this.newest(parted, kept); }
   }
   // How a kept Kyr is read again for its records (DeclarationSites: where its names were declared and its calls
   // written, the symbol table's ground) when a fault must be placed: the parser's syntax alone, set by ModuleParser as
