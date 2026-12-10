@@ -238,3 +238,45 @@ Feature: Lore, history and the codex
     Wanted: A `[[label|Entry]]` in a Kyr template (.kyrt) resolved against the encyclopedia's names as the template is read, failing at its line, as a module's .kyr now is (split from OR-7300) | the owner, 2 December
     Status: open (12 Dec)
     When: M23, Instruments
+
+  @OR-8503 @P1 @requirement
+  Scenario: The encyclopedia asks which book first, then sets out the book's subjects as cards
+    Wanted: Entered (from play, or the title's quiet book link), the encyclopedia asks which book is wanted: the player's handbook, the bestiary and the referee's guide, the referee's guide only once a life has played past a few scenes. Then that book's subjects are cards to choose, and a subject its entries. Wandering is kept (cross-links, a book's index), never the way in | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (13 Dec)
+    How: an engine page for the question (Every screen is an engine page), the books its rows; the referee's guide's gate read from the kept lives; contact sheets at 1280, 390 and 1920
+    When: M22-beta, Game
+
+  @OR-8504 @P1 @defect
+  Scenario: Every entity named in play opens its own entry
+    Wanted: An individual entity's entry cannot be seen: a person, a place, a thing, a kind or a rule the player meets has no page of its own to open. Acceptance: every entity of a census of the golden walk's frames opens an entry, which says what the company knows of it (knowledge belongs to characters) | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (13 Dec)
+    How: the encyclopedia's entries keyed by entity, read through the one query layer over the known (OR-7718); a census spec over the walk
+    When: M22-beta, Game
+
+  @OR-8505 @P1 @defect
+  Scenario: Everything in the encyclopedia has its emblem
+    Wanted: Many entries draw no emblem. Acceptance: a census of every entry's emblem, its ratchet falling to none missing; an emblem chosen from the emblem language by what the thing is, never a blank | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (13 Dec)
+    How: a census spec (entries without an emblem) and a ratchet, then the emblems
+    When: M22-beta, Game
+
+  @OR-8506 @P1 @requirement
+  Scenario: The encyclopedia is ordered by urgency
+    Wanted: Entries are ordered by how intolerable it is that the player does not know them: what decides a life (danger, a rule that kills, the economy at the start) first and fullest, the curious after. Acceptance: each book's order given by a stated urgency for each subject, held by a spec | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (13 Dec)
+    How: an urgency on each subject and entry, set where it is authored, the book's order read from it
+    When: M22-beta, Game
+
+  @OR-8507 @P1 @requirement
+  Scenario: The encyclopedia is parchment, organic, its rubrics red
+    Wanted: The darklight treatment (the plates in photo negative on the dark glass) does not work, and the muddy mid-dark ground tried before made its plates stand out. The encyclopedia becomes the books' own light application: organic parchment, carefully designed, its plates in 1-2 bit ink, its words in ink, red rubrics the one eased colour (headings, initials, a rule's number), monochrome the fallback. Acceptance: the contact sheets at 1280, 390 and 1920, looked at; their contrast ratchet held | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (13 Dec)
+    How: the books' theme as an engine hint for the whole application (themes set globally); the plates converted (OR-7722's inverse); the rubrics' red the only colour
+    When: M22-beta, Game
+
+  @OR-8508 @P1 @requirement
+  Scenario: The encyclopedia says what matters to play, worth reading
+    Wanted: Its content is beneath basic standards of interest and importance for the game: entries thin, generic or beside the point. Acceptance: each book's urgent subjects written fully and in the setting's voice, read against the prose ratchets; thin entries cut or deepened, never padded | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (13 Dec)
+    How: after OR-8506's order: the urgent subjects first; the prose ratchets of test/small
+    When: M22-beta, Game
