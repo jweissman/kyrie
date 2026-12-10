@@ -598,11 +598,30 @@ Feature: Incremental computation
   Scenario: The glance's reasoning about the aim under 20 ms an act, and the timing named for what it measures
     Wanted: What the frame's timing calls "narrative" (60 to 73 ms of an act in Chromium, 43 to 73 headless) is the whole frame after the screen, and 93% of it is the glance working out the aim (a CPU profile of ten oubliette acts, 13 December: Glance.of 655 of 704 ms): whether the aim's fight would end a lone fighter (Outmatched and DangerSense, fights played out six at a time, 190 ms, 27%: its kept reckonings missing as the company's hit points and spells change), the aim's route (AimRoute.routed, 166 ms, 24%), the ways (116 ms, 16%), the player's frame (51 ms, 7%); the telling itself about 18 ms. Each cut incrementally: the danger reckoned once per who fights and how they stand, kept across acts that change neither (or the reckoning played off the act's path, ahead); the route kept while the ways it read are unchanged. And the timing split, glance apart from the telling. Acceptance: the glance under 20 ms median over the oubliette's first acts, headless and in the browser; the glance's choices unchanged (kept traces, the aim's pins) | the lead, 13 December (the owner: "How can narration possibly be so expensive??")
     Status: open (13 Dec)
+    Note: 13 Dec, corrected by measurement: the danger reckoning is not an act's cost. Its 190 ms in the profile was
+      mostly the start's and what the host reckons ahead while the player reads; a CR estimate put in its place (the
+      owner's suggestion, OR-8476) moved neither ten acts' telling (553 and 542 ms played, 530 and 548 estimated,
+      alternated) nor the start (4.3 to 4.8 s either way), so it was not landed. An act's glance is the aim's route:
+      AimRoute.routed plans a journey to every road and destination for the map (Itineraries.drawnJourneys, roads,
+      plan: about 13 ms an act) where no map is drawn, and the ways (about 13 ms). The first cut is the map's journeys
+      planned only where a map is asked for (with OR-8470's region)
     When: M22-beta, Instruments
 
   @OR-8475 @P2 @requirement
   Scenario: An act waits on nothing the worker is still doing for the last one
     Wanted: An act's request takes 13 to 16 ms to reach the worker's handler though it is a few bytes (13 December, OR-8470's note): the worker is still busy, most likely keeping the game after the last act or reckoning ahead. What runs after a frame yields to the next request (the keeping deferred behind it, or done in slices). Acceptance: the crossing's way in under 2 ms median over the oubliette's first acts, kyrieMono's timings | the lead, 13 December
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8476 @P3 @direction
+  Scenario: Danger estimated from challenge against the company's levels, while the combat simulation is slow
+    Wanted: The owner's interim, 13 December: a simple CR estimate from the company's total levels in place of fights played out to reckon a danger. Built and measured the same day: no measurable gain (the played reckonings are kept and made ahead, so an act pays little for them), and it would change what a danger says; not landed. Kept as the fallback should a reckoning ever be paid on an act's path again (OR-8477's measures say) | the owner, 13 December
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8477 @P1 @requirement
+  Scenario: The combat simulation fast: a fight played out in well under a millisecond
+    Wanted: A dedicated effort at the combat simulation's speed (the owner, 13 December: "there should be a dedicated effort at that"): a fight of a typical size played out headless, measured alone (OR-8443's way: apart from the page and the world), its cost by part (legal actions, choosing, resolving a blow, events, the projection back), and cut until a reckoning of a dozen fights costs less than a frame. The danger sense, the war machine's sparring and speculative execution all stand on it. Acceptance: a benchmark of fights of one to four against one to six, each fight's median and p95; a dozen fights under 16 ms; the fights' outcomes unchanged (kept traces, the combat pins) | the owner, 13 December
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
