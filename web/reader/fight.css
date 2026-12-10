@@ -558,6 +558,9 @@
     /* The column as wide as the telling under the cards reads at (a measure, not a card's width). */
     grid-template-columns: minmax(0, calc(var(--safe-l) + max(var(--card-w), min(34vw, 34rem)) + 12px))
       minmax(calc(var(--menu-rows) + var(--menu-edge)), 1fr); }
+  /* Ended, the hand is one row (the way on): the telling takes the room the hand's five had, so that the last blows
+     and how it ended stand in view together (the owner's playtest, 13 December, OR-8422). */
+  :root .fight.layout-field.fight.ended { --tell-h: clamp(10rem, calc(var(--frame-h) - var(--safe-b) - 24rem), 30rem); }
   :root .fight.layout-field .sides > .field { grid-row: 3 / -1; padding-bottom: var(--safe-b); }
   :root .fight.layout-field > .slot > .telling { display: contents; }
   :root .fight.layout-field .telling > :is(.telling-head, .beat) { grid-column: 2; justify-self: end; box-sizing: border-box;

@@ -455,6 +455,8 @@ export interface CombatantRow {
   told?: string; slots?: number[]; maxSlots?: number[];
   // Conditions by name: those that hurt, and those that help (a guard, a blessing).
   statuses: string[]; boons?: string[]; acting: boolean; down: boolean;
+  // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).
+  yielded?: true;
   // For a foe: what it means to do this round, and the damage it shrugs off or fears.
   intent?: string; defenses?: string;
   // For a member of the company: their portrait, as on their page (see MemberRow).

@@ -60,9 +60,9 @@ export class FightStage {
     useLayoutEffect(() => {
       const el = told.current as HTMLElement | null;
       if (el && !log && combat.exchanges.length && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
-        // Ended, its foot: how it ended and what it cost, under the last blows (the log over the rows is shorter since
-        // OR-8024, and the end had stood under its fold).
-        if (combat.outcome) { el.scrollTop = el.scrollHeight; return; }
+        // Ended, as a turn is: from the newest blows' head, how it ended and what it cost under them in the taller log
+        // an end has (fight.css, .ended). At its foot, the blow that ended it had been scrolled away over the end's own
+        // lines, and the fight told only that someone fell (the owner's playtest, 13 December, OR-8422).
         // At its foot, but never past the newest line's head: what is coming, said under it, may run under the fold
         // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
         // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh).
@@ -90,7 +90,7 @@ export class FightStage {
     // each with a face and a bar; the telling under its own heading, which holds the way to the whole fight; whose
     // turn; the rows.
     return (
-      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${asField ? ' layout-field' : ''}${log ? ' reading' : ''}`}
+      <PageFrame.View kind="fight" className={`fight${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''}${asField ? ' layout-field' : ''}${log ? ' reading' : ''}${combat.outcome ? ' ended' : ''}`}
         header={<div className="status">
           <p className="head-line"><FightStage.Head combat={combat} /><span className="sep" aria-hidden="true"> · </span>
             <span data-id="place">{Typography.curl(frame.screen.place.name)}</span></p>
@@ -236,12 +236,12 @@ export class FightStage {
   // said so.
   static Company({ allies }: { allies: CombatantRow[] }) {
     return <ul className="side ours company" aria-label="The company" data-region="company">{allies.map(a => {
-      const down = a.down || a.hp <= 0;
+      const down = a.down || a.hp <= 0 || !!a.yielded;
       return <li key={a.id} className={`member${a.acting ? ' acting' : ''}${down ? ' down' : ''}`} data-fighter={a.id}
         aria-current={a.acting || undefined}>
         <FightStage.Face fighter={a} />
         <span className="who"><b>{Typography.curl(Words.short(a.name))}</b>
-          <span className="of">{down ? 'down' : `${a.hp}/${a.maxHp}`}</span></span>
+          <span className="of">{a.yielded ? 'yields' : down ? 'down' : `${a.hp}/${a.maxHp}`}</span></span>
         <span className="hp" aria-hidden="true"><i style={{ width: `${down || !a.maxHp ? 0 : (a.hp / a.maxHp) * 100}%` }} /></span>
       </li>;
     })}</ul>;
@@ -335,10 +335,11 @@ export class FightStage {
   }
   static Card({ fighter: f, took, foe, dark, app, target }: { fighter: CombatantRow; took: number; foe?: boolean;
     dark?: boolean; app?: ReaderApp; target?: Choice }) {
-    const hurt = foe && dark ? (f.hp > 0 ? 'standing' : 'down') : Words.hurt(f.hp, f.maxHp);
+    // Beaten in a bout, it yields: said so, and drawn as one beaten, never as merely hurt (OR-8422).
+    const hurt = f.yielded ? 'yields' : foe && dark ? (f.hp > 0 ? 'standing' : 'down') : Words.hurt(f.hp, f.maxHp);
     const band = foe ? FightStage.band(f, dark) : f.maxHp ? (f.hp / f.maxHp) * 100 : 0;
     // A face panel for one of the company, and for a foe that has a painting (a den's wolves, the rats).
-    const marks = [!foe || f.face ? ' faced' : '', f.down ? ' down' : '', f.acting ? ' acting' : '', took > 0 ? ' struck' : '',
+    const marks = [!foe || f.face ? ' faced' : '', f.down || f.yielded ? ' down' : '', f.acting ? ' acting' : '', took > 0 ? ' struck' : '',
       target ? ' target' : ''];
     return (
       <li className={`fighter${marks.join('')}`} data-fighter={f.id}>

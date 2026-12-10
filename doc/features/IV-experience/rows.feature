@@ -986,3 +986,34 @@ Feature: Rows, lenses and the frame
     Status: closed (13 Dec): RunnerLed leads the continuance's witness first (RunnerLed.glanced reads the glance once);
       the oubliette's walk is led on every turn the page leads, the road to Fendrel's (no continuance) still unled
     When: M22-beta, Instruments
+
+  @OR-8420 @P0 @defect
+  Scenario: Nothing told draws no box
+    Wanted: A resting scene with no narration drew the told column's black ground and padding with nothing in it, an empty box where words would go. Acceptance: with nothing told, the column has no ground and no padding, and the rows stand where it would have been; seen at 1280 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Spec: test/small/glyph-and-told-ground.test.ts
+    In: what is drawn only where there is something
+    Test: nothing told draws no ground
+    Status: closed (13 Dec): the told column's ground and padding only where it holds words (rest.css, :has); seen in
+      the built page at 1280, the oubliette's first page with its telling emptied: no box, the rows beside the head
+    When: M22-beta, Game
+
+  @OR-8421 @P0 @defect
+  Scenario: No square behind the rail's glyphs
+    Wanted: The row's diamond (.act::before, a small rotated square) was drawn for every act, and a glyph (a rail mark, a likeness, a way tile, the fight's reticle, an entrance) is an act too: a little square stood behind the rail's glyphs, some glyphs having hidden it one by one. Acceptance: no glyph draws the row's diamond; the rail looked at | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Spec: test/small/glyph-and-told-ground.test.ts
+    In: what is drawn only where there is something
+    Test: a glyph draws no row diamond
+    Status: closed (13 Dec): .act.act-glyph::before none (reader.css), once for every glyph; the rail's person mark's
+      ::before computed none in the built page
+    When: M22-beta, Game
+
+  @OR-8423 @P1 @defect
+  Scenario: The diamond absorbs the lenses
+    Wanted: The engine unfolded the rail's lenses after act I and whenever the diamond was lit (OR-1880's rule of 27 November), so the diamond never held what its colours showed: the lenses stood beside it with pips of their own, against the ruling of 26 November (OR-1084: the folded lenses' diamond filled with their colours, in place of pips). Acceptance: the lenses folded into the diamond whatever the act and however lit, the diamond filled with what they hold, the player unfolding them at it; seen at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Spec: test/small/folded-rail.test.ts
+    In: the rail
+    Test: is lit by what the folded lenses hold, and keeps them folded while it is
+    Status: closed (13 Dec): Rail.unfolded is never the engine's own (Surfaces.rail); the rail walk at 1280 and 390:
+      the landing at Lowmouth's lenses folded, the diamond filled with the knowledge blue the look lens holds
+    When: M22-beta, Game
+
