@@ -525,26 +525,25 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.latest).toContain('Rats in my wheel');
     expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
   }, 300000);
-  // A bout lost in the yard leaves it: Morrow's men pitch the company into the ford, the opening left, and the
-  // attack on him offered no more (OR-7771: a company at 1 HP had been offered it again, bout after bout).
-  it('pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more',
+  // A bout lost in the yard puts the company back in the pit (OR-8532, the owner, 13 December: it had been pitched into
+  // the ford, the town walked into at once), and the attack on Morrow is offered no more (OR-7771: a company at 1 HP
+  // had been offered it again, bout after bout).
+  it('drops the company back in the pit after a bout lost in the yard, and offers the attack on Morrow no more',
     async () => {
       const j = await begin('s0');
       await armed(j);
       await j.play('Cut the bell-rope', 'Up to the mill yard');
       expect(/oubliette_yard$/.test(whereAt(j))).toBe(true);
       expect(j.offers('Attack')).toBe(true);
-      // The bout lost: the company come up at 1 HP, its first fall the bout's decision (a-bout-fall-stands).
+      // The bout lost: the company come up at 1 HP, lost once more than half of it is down (a-bout-fall-stands).
       for (const x of j.campaign.readout.creatures.filter(x => j.campaign.readout.partyIds.includes(x.id))) {
         x.state.hp = 1;
       }
       await j.play('Attack');
       expect(j.holds('yielded', 'party', 'oubliette__captain') || j.holds('yielded', 'party', 'oubliette__riders'))
         .toBe(true);
-      expect(has(j, 'thrown')).toBe(true);
-      expect(/oubliette_(pit|cellar|yard)$/.test(whereAt(j))).toBe(false);
-      expect(j.latest).toContain('pitch you into the ford');
+      expect([has(j, 'caged'), has(j, 'thrown'), pit(j)]).toEqual([true, false, true]);
+      expect(j.latest).toContain('drop you through the grate');
       expect(j.choices().filter(c => /Morrow|captain/i.test(c.label) && /^Attack|^Fight/.test(c.label))).toEqual([]);
-      expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
     }, 300000);
 });
