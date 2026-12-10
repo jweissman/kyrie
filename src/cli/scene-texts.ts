@@ -25,11 +25,21 @@ export class SceneTexts {
   }
   // The texts of the folder's Kyr (and Kyr templates, where asked), each scene lowered.
   static read(dir: string, root: string, kyr = /\.kyr$/): string[] {
+    return this.folder(dir, root, kyr, (scenes, phrases, links) => SceneLowering.texts(scenes, phrases, links));
+  }
+  // The same, each scene lowered as far as what it declares (SceneLowering.declarations, OR-8411): all a folder's
+  // entities but the difficulties its pages' checks declare (dc_…), for a reader that asks only what it declares.
+  static declared(dir: string, root: string): string[] {
+    return this.folder(dir, root, /\.kyr$/, (scenes, phrases, links) =>
+      SceneLowering.declarations(scenes, phrases, links));
+  }
+  private static folder(dir: string, root: string, kyr: RegExp, lower: (scenes: SceneText[], phrases: MercyPhrases,
+    links?: WikiIndex) => { kyr: string }[]): string[] {
     const files = readdirSync(dir).sort(), own = files.filter(f => kyr.test(f));
     const scenes = files.filter(f => SceneModules.is(f)).map(f => ({ file: join(dir, f),
       text: readFileSync(join(dir, f), 'utf8') }));
     return [...own.map(f => readFileSync(join(dir, f), 'utf8')),
-      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes))
-        .map(m => DeclaredLines.text(m.kyr)) : []];
+      ...scenes.length ? lower(scenes, this.phrases(root), this.links(root, scenes)).map(m => DeclaredLines.text(m.kyr))
+        : []];
   }
 }

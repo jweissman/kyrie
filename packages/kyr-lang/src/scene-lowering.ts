@@ -4,6 +4,7 @@ import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneScript } from './scene-script';
 import { SceneMap, type SceneLine } from './scene-map';
+import { SceneDeclarations } from './scene-declarations';
 import { sections, type Beat, type Seam, type SceneFile, type ScenePage } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
@@ -36,16 +37,24 @@ export class SceneLowering {
   static lower(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): SceneLowered {
     return KeptLowerings.of(texts, { phrases, ...links ? { links } : {} }, () => this.lowering(texts, phrases, links));
   }
-  private static lowering(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): SceneLowered {
+  // What a folder's scripts declare, as their lowering declares it, and no page's play lowered (SceneDeclarations:
+  // OR-8411): its head's declarations, its fenced Kyr, its PERSON and THING pages. Never kept: a reader of the whole
+  // lowers it whole.
+  static declarations(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): LoweredScene[] {
+    return this.lowering(texts.map(t => ({ ...t, text: SceneDeclarations.reduced(t.text, t.file) })), phrases, links,
+      true).modules;
+  }
+  private static lowering(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex, only = false)
+    : SceneLowered {
     try {
-      return this.lowered(texts.map(t => ({ ...t, text: Wikilinks.lines(t.text, links, t.file) })), phrases);
+      return this.lowered(texts.map(t => ({ ...t, text: Wikilinks.lines(t.text, links, t.file) })), phrases, only);
     } catch (error) {
       if (!(error instanceof Error)) { throw error; }
       const said = SceneMap.column(error.message, texts);
       throw said === error.message ? error : new Error(said, { cause: error });
     }
   }
-  private static lowered(texts: readonly SceneText[], phrases: MercyPhrases): SceneLowered {
+  private static lowered(texts: readonly SceneText[], phrases: MercyPhrases, only = false): SceneLowered {
     const files = this.joined(texts.map(t => SceneScript.read(t.text, t.file))), names = SceneNames.of(files);
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
     const origins: SceneLowered['origins'] = {};
@@ -81,6 +90,7 @@ export class SceneLowering {
         for (const page of pages) {
           counts.pages[page.kind] = (counts.pages[page.kind] ?? 0) + 1;
           page.beats.forEach(b => { this.fenced(b, { ...at, counts }); });
+          if (only && page.kind !== 'PERSON' && page.kind !== 'THING') { continue; }
           if (SceneOptions.has(page)) { SceneOptions.lower(page, at); } else { ScenePages.lower(page, at); }
         }
       } finally { SceneHeads.glossary = undefined; }

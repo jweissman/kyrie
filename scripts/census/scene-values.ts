@@ -49,15 +49,22 @@ export class SceneValuesCensus {
   // declarations whose parses differ, fact for fact (OR-8406), where a value's line has no column of its own (where
   // its characters begin; an act it names said at its line's first column, not its own: OR-8408). Those the canon's
   // vocabulary alone does not read (a module's own kinds of item) are counted apart.
-  static differences(): { same: number; differ: string[]; unread: number } {
-    const phrases = SceneTexts.phrases(this.root), out = { same: 0, differ: [] as string[], unread: 0 };
-    for (const dir of this.dirs()) {
+  // part: the part'th of so many of the folders, in order (CI's shards spread the parts: OR-8412).
+  static differences(part = 0, of = 1): { same: number; differ: string[]; unread: number; declared: string[] } {
+    const phrases = SceneTexts.phrases(this.root), out = { same: 0, differ: [] as string[], unread: 0,
+      declared: [] as string[] };
+    for (const dir of this.dirs().filter((_d, i) => i % of === part)) {
       const files = readdirSync(dir).filter(f => SceneModules.is(f)).sort()
         .map(f => ({ file: relative(this.root, join(dir, f)), text: readFileSync(join(dir, f), 'utf8') }));
       let values, text;
       try { [values, text] = [this.lowered(files, phrases, false), this.lowered(files, phrases, true)]; } catch {
         continue;
       }
+      // And what it declares read alone as its lowering declares it (SceneLowering.declarations, OR-8411), but the
+      // difficulties its pages' checks declare.
+      const own = this.declares(values.map(m => m.kyr), true), only = this.declares(SceneLowering.declarations(files,
+        phrases).map(m => m.kyr), false);
+      if (own !== only) { out.declared.push(`${relative(this.root, dir)}: ${own} | ${only}`); }
       for (const [i, m] of values.entries()) {
         let x: Record<string, unknown>, y: Record<string, unknown>;
         try { [x, y] = [this.parsed(m.kyr), this.parsed(text[i]!.kyr)]; } catch { out.unread++; continue; }
@@ -67,6 +74,11 @@ export class SceneValuesCensus {
       }
     }
     return out;
+  }
+  private static declares(kyr: string[], checks: boolean): string {
+    const declared = /^\s*(?:Person|Place|Thing|Item|Entity|Company|Hazard|Passage|Discovery)\s+(\w+)\b/gm;
+    const ids = kyr.flatMap(k => [...DeclaredLines.text(k).matchAll(declared)].map(m => m[1]!));
+    return [...new Set(ids.filter(id => !checks || !id.startsWith('dc_')))].sort().join(' ');
   }
   private static lowered(files: { file: string; text: string }[], phrases: ReturnType<typeof SceneTexts.phrases>,
     asText: boolean) {

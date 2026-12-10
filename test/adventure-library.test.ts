@@ -42,13 +42,16 @@ describe('a world of every adventure', () => {
     const by = new Map<string, Set<string>>();
     for (const c of Countries.list) {
       const dir = `data/adventures/${c.bundle.split('/')[0]}`;
-      // Its scene scripts read as the Kyr they lower to (OR-5632), its .kyr as written.
-      for (const text of SceneTexts.read(dir, '.')) {
+      // Its scene scripts read as the Kyr they lower to (OR-5632) as far as what they declare (OR-8411: every page's
+      // play lowered had been 28 s of a busy shard's 30), its .kyr as written.
+      for (const text of SceneTexts.declared(dir, '.')) {
         for (const m of text.matchAll(declared)) {
           by.set(m[1]!, new Set([...by.get(m[1]!) ?? [], c.id]));
         }
       }
     }
+    // A marker is no difficulty, which only a page's check declares (and SceneTexts.declared does not read).
+    expect(Countries.list.filter(c => c.marker.startsWith('dc_'))).toEqual([]);
     expect(Countries.list.map(c => [c.id, [...by.get(c.marker) ?? []]]))
       .toEqual(Countries.list.map(c => [c.id, [c.id]]));
   });

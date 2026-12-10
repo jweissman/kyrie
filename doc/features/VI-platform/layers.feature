@@ -949,9 +949,9 @@ Feature: Architecture and layers
 
   @OR-8403 @P2 @requirement
   Scenario: A line's conditions read once each, so that values cost a cold lowering no more than its Kyr did
-    Spec: test/scene-values-corpus.test.ts
-    In: the corpus lowered with its values and as their Kyr
-    Test: parses to the same module, fact for fact, in every script the canon reads
+    Spec: test/scene-values-corpus-1.test.ts
+    In: the corpus lowered with its values and as their Kyr, part 1 of 4
+    Test: parses to the same module, fact for fact, and declares the same, in every script the canon reads
     Sources: the coordinator's round 18 (10 December): inplace-1210 failed test/adventure-library twice on CI
       (48534513158: 32.2 s and 30.9 s against its 30 s limit)
     Status: closed (10 Dec, things-1210): measured, the in-place reading is 3842 grammar matches and 0.26 s, one
@@ -980,9 +980,9 @@ Feature: Architecture and layers
 
   @OR-8405 @P2 @defect
   Scenario: A condition that says `or` is bracketed where a line joins it to others
-    Spec: test/scene-values-corpus.test.ts
-    In: the corpus lowered with its values and as their Kyr
-    Test: parses to the same module, fact for fact, in every script the canon reads
+    Spec: test/scene-values-corpus-1.test.ts
+    In: the corpus lowered with its values and as their Kyr, part 1 of 4
+    Test: parses to the same module, fact for fact, and declares the same, in every script the canon reads
     Sources: found in things-1210 (10 December): what-tessary-owes/history.scene:38, `[if you are at tideline_steps]
       [when at(tally, tideline_steps) or travelsWith(tally, actor)]`, joined bare, read `at(tally, …) or
       (travelsWith(tally, actor) and at(party, tideline_steps))`: asked anywhere while the Valuer stood at the Steps
@@ -992,9 +992,9 @@ Feature: Architecture and layers
 
   @OR-8406 @P1 @defect
   Scenario: A phrase's Give handed over as values makes what its Kyr makes
-    Spec: test/scene-values-corpus.test.ts
-    In: the corpus lowered with its values and as their Kyr
-    Test: parses to the same module, fact for fact, in every script the canon reads
+    Spec: test/scene-values-corpus-1.test.ts
+    In: the corpus lowered with its values and as their Kyr, part 1 of 4
+    Test: parses to the same module, fact for fact, and declares the same, in every script the canon reads
     Sources: found in things-1210 (10 December) by the corpus oracle: on main (4e4201423) 55 of the corpus's modules
       differed between their values and their Kyr, 121 rows in all, each a talk's or a rule's `(give …)` that its
       Kyr hands over (Assert handed) and its values counted in gifts (Increase gifts by 1): a phrase's body is read
@@ -1006,9 +1006,9 @@ Feature: Architecture and layers
 
   @OR-8407 @P2 @defect
   Scenario: Lowerings that part to the same blank lines are each placed by their own script
-    Spec: test/scene-values-corpus.test.ts
-    In: the corpus lowered with its values and as their Kyr
-    Test: parses to the same module, fact for fact, in every script the canon reads
+    Spec: test/scene-values-corpus-1.test.ts
+    In: the corpus lowered with its values and as their Kyr, part 1 of 4
+    Test: parses to the same module, fact for fact, and declares the same, in every script the canon reads
     Sources: found in things-1210 (10 December): tallow/long-raven-song.scene's bound act said written in
       long-pool.scene: two scripts all of values part to the same text, and SceneMap kept the first one's alias
     Status: closed (10 Dec, things-1210): the parted text is aliased again to the lowering being read (SceneMap.alias)
@@ -1022,5 +1022,29 @@ Feature: Architecture and layers
     Wanted: a value's changes and conditions carry their calls' spans within the author's line (an in-place act
       read by StatementsInPlace keeps its match's), so that ActionIdentities' authored places and the fault's column
       are the author's own
+    When: M22-beta, Instruments
+
+  @OR-8411 @P2 @requirement
+  Scenario: A folder's declarations read without lowering its pages' play
+    Spec: test/adventure-library.test.ts
+    In: a world of every adventure
+    Test: knows each country by an entity no other adventure declares
+    Sources: the coordinator's round 19 (10 December): the spec sat at about 28 s of its 30 s on a busy shard
+    Status: closed (10 Dec, persons-1210): SceneLowering.declarations reads a script as far as what it declares
+      (SceneDeclarations: its front matter, lead, sections, PERSON and THING pages whole, of every other page its head
+      and fenced Kyr, each other line left blank where it was) and lowers no page's play; SceneTexts.declared reads a
+      folder so. The spec, cold on a fresh parse store: 10.3 s to 3.1 s (the file whole 17.2 s: its other two tests
+      assemble a world). What it declares is the full lowering's but the difficulties its pages' checks declare
+      (dc_…), no country's marker; held corpus-wide by test/scene-values-corpus-1 to -4
+    When: M22-beta, Instruments
+
+  @OR-8412 @P2 @requirement
+  Scenario: The corpus oracle spread over four spec files
+    Spec: test/scene-values-corpus-4.test.ts
+    In: the corpus lowered with its values and as their Kyr, part 4 of 4
+    Test: parses to the same module, fact for fact, and declares the same, in every script the canon reads
+    Sources: the coordinator's round 19 (10 December): test/scene-values-corpus took 60.6 s on CI (48548006087)
+    Status: closed (10 Dec, persons-1210): a quarter of the corpus's folders a file, in order (SceneValuesCensus.
+      differences(part, of)), each comparing fact for fact and what it declares; nothing it compares is weakened
     When: M22-beta, Instruments
 
