@@ -1157,3 +1157,19 @@ Feature: Authoring forms and their lint
       Kyr beside the script loses its three (test/small/mill-why reads them from the cast and finds them gone from the
       Kyr); the cast's fragment, fact for fact as its Kyr's
     When: M22-beta, Instruments
+
+  @OR-8434 @P2 @requirement
+  Scenario: A condition the glossary defines of whoever it asks of, read by other lines by its name
+    Spec: test/small/scene-flow.test.ts
+    In: a script's pages, flowing by links, their choices under them, its conditions in words
+    Test: refuses a predicate on a page, words the glossary lacks, and a link to no page; names a page that leads nowhere
+    Sources: OR-8097's census, the most reusable of its forms (the coordinator's round 32, 10 December)
+    Status: closed (10 Dec, dialect2-1210): a glossary line `<name>(you): <condition of you>` (the one place a
+      predicate is written) is a query of one argument, the parser's own (SceneValues.query: its condition read as
+      written, whom it asks of its argument a, as the engine reads a query's own; you in a query is the company to
+      the engine, and a talk's grounds had read it so); other lines read it by its name (`you are in the mill:
+      inMill(you)`); one not of you, said twice, or a phrase with brackets in its words is said at its line. The
+      oubliette's inMill and clear move into its glossary, its Kyr beside the script 10 statements to 8; the head's
+      fragment (test/small/scene-values) fact for fact as its Kyr's; its twin written by ModuleWriter.query, so the
+      core's generated Kyr does not rise (178 sites, 119 read back)
+    When: M22-beta, Instruments

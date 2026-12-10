@@ -73,6 +73,8 @@ export class SceneLowering {
       for (const d of SceneClaims.lower(f.front, names, f.file)) { declared.set(`claim_${declared.size}`, d); }
       // `flags:`: the facts the script keeps for itself, declared by the glossary that names them.
       if (f.front.flags && !glossary) { throw new Error(`${f.file}: flags: with no glossary to name them`); }
+      // And the conditions it defines, each a query (OR-8434).
+      for (const d of glossary?.queries() ?? []) { declared.set(`query_${declared.size}`, d); }
       for (const d of glossary?.declared(SceneNames.list(f.front.flags ?? '')) ?? []) {
         declared.set(`flag_${declared.size}`, d);
       }

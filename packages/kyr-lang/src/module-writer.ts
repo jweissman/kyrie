@@ -12,6 +12,11 @@ export class ModuleWriter {
     if (value.kind === 'arith') { return `(${ModuleWriter.value(value.left)} ${value.op} ${ModuleWriter.value(value.right)})`; }
     return value.kind === 'number' ? String(value.value) : `(${value.expression})`;
   }
+  // A query as its declaration says it.
+  static query(query: Module['queries'][number]): string {
+    const parameters = query.parameters.map(p => `${p.name}: ${p.type}`).join(', ');
+    return `Query ${query.name}(${parameters}) means ${ModuleWriter.predicate(query.body)}.`;
+  }
   static predicate(predicate: Predicate): string {
     switch (predicate.kind) {
       case 'call': return World.format(predicate);
@@ -48,10 +53,7 @@ export class ModuleWriter {
     for (const measure of module.measures) {
       lines.push(`  Measure ${measure.name}(${measure.types.join(', ')})${measure.most !== undefined ? ` at most ${measure.most}` : ''}.`);
     }
-    for (const query of module.queries) {
-      const parameters = query.parameters.map(p => `${p.name}: ${p.type}`).join(', ');
-      lines.push(`  Query ${query.name}(${parameters}) means ${ModuleWriter.predicate(query.body)}.`);
-    }
+    for (const query of module.queries) { lines.push(`  ${ModuleWriter.query(query)}`); }
     if (module.company) {
       const c = module.company;
       lines.push(`  Company ${c.id} ${JSON.stringify(c.name)} of ${c.size} at ${c.place}.`);

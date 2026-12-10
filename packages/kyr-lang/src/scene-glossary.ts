@@ -14,6 +14,9 @@ export class SceneGlossary {
   // The marker a condition's company stands at until it is lowered for the company or for whoever acts.
   static readonly you = 'you';
   private readonly phrases = new Map<string, Phrase>();
+  // The conditions it defines of whoever it asks of (OR-8434): `inMill(you): at(you, pit) or …`, each a query of one
+  // argument, read by other lines of the glossary by its name (`you are out of the mill: not inMill(you)`).
+  private readonly defined = new Map<string, Phrase>();
   constructor(readonly file: string) {}
   static of(file: SceneFile): SceneGlossary | undefined {
     const page = file.pages.find(p => p.kind === 'GLOSSARY');
@@ -29,13 +32,25 @@ export class SceneGlossary {
     return g;
   }
   private add(words: string, condition: string, line: number): void {
-    const kyr = condition;
+    const kyr = condition, named = /^([a-z]\w*)\((\w+)\)$/.exec(words);
     // A slot the opening fills when it is written for a life (`{held_lying}`: whether its gear lies in a heap) stands
     // for a condition here, read as one when checked and filled before the module is compiled (StockOpenings.write).
     if (Grammars.kyr.match(kyr.replace(/\{\w+\}/g, 'true'), 'Predicate').failed()) {
       throw new Error(`${this.file}:${line}: ${words}: ${condition} is not a condition: ${Grammars.why(kyr, 'Predicate')}`);
     }
+    if (named) {
+      if (named[2] !== SceneGlossary.you || !/\byou\b/.test(kyr) || this.defined.has(named[1]!)) {
+        throw new Error(`${this.file}:${line}: ${words}: a condition defined is of you, once (<name>(you): <condition of you>)`);
+      }
+      this.defined.set(named[1]!, { words: named[1]!, condition: kyr, line });
+      return;
+    }
+    if (/[()]/.test(words)) { throw new Error(`${this.file}:${line}: ${words}: a phrase is words, or <name>(you)`); }
     this.phrases.set(SceneGlossary.key(words), { words, condition: kyr, line });
+  }
+  // The conditions it defines, each the parser's own query of one argument, you (OR-8434).
+  queries(): string[] {
+    return [...this.defined.values()].map(d => SceneValues.query(d.words, d.condition));
   }
   // The flags the script keeps (its front matter's `flags:`, OR-8097): each a relation of its own, declared here with
   // as many arguments as its glossary writes it with, and private (bookkeeping the script and its Kyr alone read: the

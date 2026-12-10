@@ -20,14 +20,11 @@ Module oubliette "The mill at the ford" {
   // Noon, on the world's clock (a life begins at eight): the hour Morrow hangs Aled.
   Measure hangsAt(group). Initially Set hangsAt(miller) to 12.
   Query noon() means day(clock) > 1 or hour(clock) >= hangsAt(miller).
-  Query inMill(a: group) means at(a, pit) or at(a, cellar) or at(a, yard).
   // Why the life is down here, its origin's own ({reason}: the origin's where a reason is named for it, else the
   // default): a fact the life knows from the start, said in the dark after Morrow's threat, and read by a deed that wins
   // Wenna and by a line later play says.
   Initially Assert established(why_{reason}). Initially Assert knows(party, why_{reason}).
   Observe wenna_seen near wenna of wenna when not benighted(party) and not willing(wenna, party) and not travelsWith(wenna, party) "Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.".
-  // The rats dealt with: down, routed, or yielded to.
-  Query clear(a: group) means not able(rats) or routed(rats) or yielded(a, rats).
   // Wenna, out with the company while Aled hangs, leaves it over him, and is found under the wheel.
   Observe wenna_bitter near wenna of wenna when grudge(wenna, party) "Wenna Hale sits under the wheel and will not look at you.".
   // Who joins comes along: their standing place let go by a rule, so that the act that wins them is not a way gone.
