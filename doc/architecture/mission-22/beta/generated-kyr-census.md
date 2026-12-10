@@ -189,3 +189,23 @@ is now placed by its line and column as a parsed line is (no generator on its si
 line its author wrote; only its calls' and types' spans are its twin's. Read back 140 -> 132. Next: a SITUATION's `>`
 choices (ScenePages.situation), then the Persons and Things.
 
+## A predicament's choices, the sets, and the count of what is still Kyr (situations-1210, OR-8395)
+
+A SITUATION's `>` choices are Actions of values, and so are the sets' places and the things that only have states.
+Read back 132 -> 123. What the corpus hands over, counted by scripts/census/scene-values.ts (49 folders, an author's
+fenced Kyr apart):
+
+| Kind | As values | As Kyr | Why the Kyr |
+|---|---:|---:|---|
+| Action | 77 | 231 | 203 do what is not all values (Kyr in place, a cut, a guarded change); the rest a part a phrase gives |
+| Topic | 1437 | 447 | a check (Resolve) or what is not all values |
+| Observe | 2542 | 1 | a slot the world fills |
+| Event | 32 | 0 | |
+| Rule | 2 | 2554 | an EVENT page's and a talk's opening Rule, not yet handed over |
+| Place | 4 | 0 | |
+| Thing | 0 | 317 | a THING page's own Kyr, or a thing that changes |
+
+3550 written as Kyr of those kinds, held by a ratchet that only falls (ratchets.json's scene-values.fallbacks,
+test/scene-values-census). The largest next cuts by that count: the EVENT pages' Rules (2554), then the acts' Kyr in
+place and guarded changes as values, then the cast's Persons.
+

@@ -1544,6 +1544,7 @@
     "test/ombry-placed.test.ts": 20000,
     "test/sennow.test.ts": 14000,
     "test/sennow-placed.test.ts": 20000,
+    "test/scene-values-census.test.ts": 12000,
     "test/country-snapshot.test.ts": 16000,
     "test/start-snapshot-world.test.ts": 25450,
     "test/engine-ahead.test.ts": 31300,

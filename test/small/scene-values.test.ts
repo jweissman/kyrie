@@ -13,10 +13,11 @@ import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 // generator, as a world's values say theirs, where a line said its line and column: none of them has a script line).
 const root = join(import.meta.dir, '../..');
 const phrases = MercyPhrases.library(readFileSync(join(root, 'data/rules/scene.mercy'), 'utf8'), 'scene.mercy');
-const script = ['---', 'id: cell', 'cast: moll (Moll)', 'carries: 3 matches', 'flags: freed',
+const script = ['---', 'id: cell', 'cast: moll (Moll)', 'things: lamp (the lamp)', 'carries: 3 matches', 'flags: freed',
   'claims: the key (Moll has the key; held by Moll, firmly)', 'facts: the ring (A ring of keys hangs on her belt; '
     + 'bears out the key)', '---', '## Glossary', 'the cell is dark: unlit(cell)', 'Moll is free: freed(you)',
   'you have a match left: matches(you) >= 1', '---', '## Places', 'THE CELL: The cell', 'THE HALL: The hall', '---',
+  '## Things', 'THE LAMP: the lamp (in the cell)', '    lit: It burns.', '    out: It is cold.', '---',
   '## Cast', 'MOLL: Moll, a prisoner (in the cell)', '    a human warrior; she', '---',
   'SCENE THE CELL at cell', '*Straw, and a door.*',
   '* Strike a match [woodcraft against the draught 25; a match spent either way]', '    *It flares.* -> the hall',
@@ -30,7 +31,10 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'carries: 3 matches', 'f
   '* when you have a match left:', '    (Moll is free)', '* Knock [1 minute]', '    *A hollow sound.*',
   // And a choice with every part the dialect gives one (OR-8394): its speaker, its cost, its press, once, its time.
   '* Shout for the guard [once; speaker moll; press hold; 10 minutes; cost: The guard may not be kind.]',
-  '    MOLL. Guard! (+1 gold) -> back'].join('\n');
+  '    MOLL. Guard! (+1 gold) -> back',
+  // And a predicament's choices (OR-8395): one with someone, a check its phrase puts, and what a failure tells.
+  '---', 'SITUATION the-lock at cell with moll', 'A lock, rusted.', '> Ask Moll to pick it: She tries. (check lockwork lock)',
+  'OTHERWISE:', '*It holds.*', '> Leave it -> the hall', '> Wait it out', 'LATER.', '*Footsteps go by.*'].join('\n');
 const lowered = (asText: boolean): string => {
   ModuleSource.asText = asText;
   try { return SceneLowering.lower([{ file: 'cell.scene', text: script }], phrases).modules[0]!.kyr; }
@@ -45,10 +49,10 @@ describe('the scene lowering\'s head, as values', () => {
     const values = lowered(false), text = lowered(true);
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
     expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual([
-      'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Entity', 'Entity', 'Entity', 'Entity',
-      'Event', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Measure', 'Measure',
-      'Observe', 'Observe', 'Observe', 'Observe', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule',
-      'Topic']);
+      'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
+      'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
+      'Initially', 'Initially', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe', 'Observe',
+      'Place', 'Place', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Thing', 'Topic']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];

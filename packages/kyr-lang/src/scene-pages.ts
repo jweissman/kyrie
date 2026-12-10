@@ -105,7 +105,8 @@ export class ScenePages {
     at.counts.inline += acts.kyr + worse.kyr;
     const success = [...told.moves, ...acts.statements, ...opens];
     return { told, failed, acts, worse, success, failure: [...failed.moves, ...worse.statements],
-      changes: ScenePages.changed(told.moves, acts.statements.length === lowered ? acts.changes : undefined, opens) };
+      changes: ScenePages.changed(told.moves, acts.statements.length === lowered ? acts.changes : undefined, opens),
+      failures: ScenePages.changed(failed.moves, worse.changes, []) };
   }
   // What a choice does as the parser's own changes (OR-8393): its moves and its pages opened, facts, and its acts'
   // changes; none where any of it is not (an author's Kyr in place, a cut to a place).
@@ -148,12 +149,13 @@ export class ScenePages {
       const requires = ['able(actor)', 'company(actor)', 'at(actor, site)',
         ...h.with ? [`at(${h.with}, site)`] : h.at ? [`at(actor, ${h.at})`] : [],
         ...this.conditions(h, actor, 'actor'), ...o.acts.needs, ...head.once ? [`not ${taken}(actor)`] : []];
-      this.emit(at, choice.line, [`Action ${id}(actor: group, site: place) ${this.quoted(choice.label)} {`,
-        ...h.with ? [`  Speaker ${h.with}.`] : [], `  Requires ${requires.join(' and ')}.`,
-        ...[...new Set([...o.acts.parts, ...o.worse.parts])].map(p => `  ${p}`),
-        `  On success { ${o.success.join(' ')} }`, ...o.failure.length ? [`  On failure { ${o.failure.join(' ')} }`] : [],
-        ...o.told.text ? [`  Result ${this.quoted(o.told.text)}.`] : [],
-        ...o.failed.text ? [`  Otherwise ${this.quoted(o.failed.text)}.`] : [], '}'].join('\n'));
+      // As values where all of it is (OR-8395): what it does, its predicament taken where it is played once.
+      const won = o.changes && head.once ? [...o.changes, SceneValues.fact(`Assert ${taken}(actor).`)!] : o.changes;
+      this.emit(at, choice.line, SceneValues.action({ id, label: choice.label, once: false, site: true,
+        requires: requires.join(' and '), parts: [...new Set([...o.acts.parts, ...o.worse.parts])],
+        success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {},
+        ...o.told.text ? { result: o.told.text } : {}, ...o.failed.text ? { otherwise: o.failed.text } : {},
+        ...won && o.failures ? { values: { success: won, failure: o.failures } } : {} }));
     }
   }
   // The manners of a line only heard: from beyond a wall, a grate, a floor, out of sight.

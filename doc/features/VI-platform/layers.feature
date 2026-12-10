@@ -849,3 +849,21 @@ Feature: Architecture and layers
       remain its Kyr: they are the next
     When: M22-beta, Instruments
 
+  @OR-8395 @P2 @requirement
+  Scenario: A predicament's choices and the sets' places and things handed to the compiler as values, the rest counted
+    Spec: test/scene-values-census.test.ts
+    In: the scene declarations written as Kyr, of the kinds handed over as values
+    Test: are no more than the count kept, and the count kept is no more than they are
+    Sources: OR-8390's order (the coordinator's round 15, 10 December)
+    Status: closed (10 Dec, situations-1210): a SITUATION's `>` choices are Actions of values (SceneValues.action, at
+      their site, a check or a call a phrase resolves and minutes or hours as the parser's own fields), the sets' places
+      and the things that only have states are values (SceneValues.place, .thing). The module fact for fact as its Kyr's
+      (test/small/scene-values: a predicament with someone, a check, an OTHERWISE, a LATER., a place, a thing).
+      Counted over the corpus (scripts/census/scene-values.ts, 49 folders, an author's fenced Kyr apart): Actions 77 as
+      values and 231 as Kyr (203 of those do what is not all values: Kyr in place, a cut, a guarded change), Topics 1437
+      and 447, Observes 2542 and 1, Events 32 and 0, Rules 2 and 2554 (an EVENT page's and a talk's opening, not yet
+      handed over), Places 4 and 0, Things 0 and 317 (a THING page's own Kyr, or a thing that changes): 3550 written as
+      Kyr of those kinds, held by a ratchet that only falls (scene-values.fallbacks). Read back 132 -> 123. The cast's
+      Persons are not yet values: their parts read the vocabulary (pronouns, manners as entities), the next step
+    When: M22-beta, Instruments
+

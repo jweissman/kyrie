@@ -1,4 +1,5 @@
 import { SceneHeads } from './scene-heads';
+import { SceneValues } from './scene-values';
 import { SceneNames } from './scene-names';
 import type { Beat, SceneFile } from './scene-types';
 
@@ -23,7 +24,7 @@ export class SceneSets {
   private static places(beats: readonly Beat[]): string[] {
     return beats.flatMap(b => {
       if (b.kind !== 'speech') { return []; }
-      return [`Place ${SceneNames.ident(b.speaker)} ${JSON.stringify(b.words.trim())} is room.`];
+      return [SceneValues.place(SceneNames.ident(b.speaker), b.words.trim())];
     });
   }
   // `<its words>: a <stair> from <place> to <place>[, 20 minutes][, open when <words>]`.
@@ -50,24 +51,24 @@ export class SceneSets {
     return out.map(w => `${w.kyr.join(' ')}.`);
   }
   private static things(beats: readonly Beat[], file: SceneFile, names: SceneNames): string[] {
-    const out: { head: string; parts: string[] }[] = [];
+    const out: { id: string; name: string; at: string; states: { id: string; text: string }[]; parts: string[] }[] = [];
     for (const b of beats) {
       if (b.kind === 'speech') {
         const id = names.thing(b.speaker);
         if (!id) { throw new Error(`${file.file}:${b.line}: ${b.speaker}: no thing the front matter's things name`); }
         const at = b.acts.map(a => a.text).find(t => /^(in|on|at)\s/.test(t));
         if (!at) { throw new Error(`${file.file}:${b.line}: ${b.speaker}: where it is ((in the cellar))`); }
-        out.push({ head: `Thing ${id} ${JSON.stringify(b.words.trim())} at ${SceneNames.ident(at.replace(/^(in|on|at)\s+/, ''))}`,
+        out.push({ id, name: b.words.trim(), at: SceneNames.ident(at.replace(/^(in|on|at)\s+/, '')), states: [],
           parts: [] });
       } else if (b.kind === 'plain' && out.length) {
         const state = /^(\w+):\s*(.+)$/.exec(b.text);
         if (!state) { throw new Error(`${file.file}:${b.line}: a state is <its name>: <what it looks like>`); }
-        out.at(-1)!.parts.push(`State ${state[1]} ${JSON.stringify(state[2]!.trim())}.`);
+        out.at(-1)!.states.push({ id: state[1]!, text: state[2]!.trim() });
       } else if (b.kind === 'option' && out.length) {
         out.at(-1)!.parts.push(this.change(b, file));
       }
     }
-    return out.map(t => [`${t.head} {`, ...t.parts.map(p => `  ${p}`), '}'].join('\n'));
+    return out.map(t => SceneValues.thing(t));
   }
   // `* Cut the bell-rope [taut to cut; when <words>; refused: …]`: a change from one state to another, made while the
   // condition holds, and what is said where it does not.

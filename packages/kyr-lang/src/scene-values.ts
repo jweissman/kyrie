@@ -103,39 +103,67 @@ export class SceneValues {
   // does (values: none).
   static action(a: { id: string; label: string; once: boolean; requires: string; parts: string[]; success: string[];
     failure: string[]; speaker?: string; about?: string; press?: string; time?: string; resolve?: string;
-    result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] } }): string {
-    const kyr = [`Action ${a.id}(actor: group) ${JSON.stringify(a.label)}${a.once ? ' once' : ''} {`,
-      ...a.speaker ? [`  Speaker ${a.speaker}.`] : [], ...a.about ? [`  Description ${JSON.stringify(a.about)}.`] : [],
-      ...a.press ? [`  ${a.press}`] : [], `  Requires ${a.requires}.`, ...a.time ? [`  ${a.time}`] : [],
-      ...a.resolve ? [`  ${a.resolve}`] : [], ...a.parts.map(x => `  ${x}`),
-      ...a.success.length ? [`  On success { ${a.success.join(' ')} }`] : [],
-      ...a.failure.length ? [`  On failure { ${a.failure.join(' ')} }`] : [],
-      ...a.result ? [`  Result ${JSON.stringify(a.result)}.`] : [],
-      ...a.otherwise ? [`  Otherwise ${JSON.stringify(a.otherwise)}.`] : [], '}'].join('\n');
-    const minutes = a.time ? /^Time (\d+) minutes?\.$/.exec(a.time)?.[1] : undefined;
+    result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] };
+    // A predicament's choice (ScenePages' situation, OR-8395): at the place it stands, and what it does said always.
+    site?: boolean }): string {
+    const kyr = [`Action ${a.id}(actor: group${a.site ? ', site: place' : ''}) ${JSON.stringify(a.label)}`
+      + `${a.once ? ' once' : ''} {`,
+    ...a.speaker ? [`  Speaker ${a.speaker}.`] : [], ...a.about ? [`  Description ${JSON.stringify(a.about)}.`] : [],
+    ...a.press ? [`  ${a.press}`] : [], `  Requires ${a.requires}.`, ...a.time ? [`  ${a.time}`] : [],
+    ...a.resolve ? [`  ${a.resolve}`] : [], ...a.parts.map(x => `  ${x}`),
+    ...a.success.length || a.site ? [`  On success { ${a.success.join(' ')} }`] : [],
+    ...a.failure.length ? [`  On failure { ${a.failure.join(' ')} }`] : [],
+    ...a.result ? [`  Result ${JSON.stringify(a.result)}.`] : [],
+    ...a.otherwise ? [`  Otherwise ${JSON.stringify(a.otherwise)}.`] : [], '}'].join('\n');
+    const parts = [...a.time ? [a.time] : [], ...a.resolve ? [a.resolve] : [], ...a.parts].map(p => this.part(p));
     const press = a.press ? /^Press (long|hold)\.$/.exec(a.press)?.[1] : undefined;
-    const check = a.resolve ? /^Resolve check\((\w+), (\w+), (\w+)\)\.$/.exec(a.resolve) : undefined;
-    if (!a.values || a.parts.length || /\{\w+\}/.test(a.requires) || (a.time && !minutes) || (a.press && !press)
-      || (a.resolve && !check)) { return kyr; }
+    const fields = parts.map(p => p?.[0]);
+    if (!a.values || parts.some(p => !p) || new Set(fields).size !== fields.length || /\{\w+\}/.test(a.requires)
+      || (a.press && !press)) { return kyr; }
     const action: Record<string, unknown> = { id: a.id, name: a.label, description: '', requires: { kind: 'boolean',
       value: true }, success: [], failure: [], cost: 1, time: 1 };
-    action.parameters = [{ name: 'actor', type: 'group' }];
+    action.parameters = [{ name: 'actor', type: 'group' }, ...a.site ? [{ name: 'site', type: 'place' }] : []];
     if (a.speaker) { action.speaker = a.speaker; }
     if (a.about) { action.description = a.about; }
     if (press) { action.press = press; }
     action.requires = this.condition(a.requires);
-    if (minutes) { action.minutes = Number(minutes); }
-    // The check its Kyr puts (`Resolve check(actor, …).`), the call as its line reads it: a call the dialect writes,
-    // not a name the engine reads (test/engine-names).
-    if (check) { action.resolve = { kind: 'call', name: 'check', args: [check[1]!, check[2]!, check[3]!] }; }
-    const bound = new Set(['actor']);
-    if (a.values.success.length) { action.success = Guards.read(`Action ${a.id}`, a.values.success, bound); }
+    for (const [field, value] of parts as [string, unknown][]) { action[field] = value; }
+    const bound = new Set(['actor', ...a.site ? ['site'] : []]);
+    if (a.values.success.length || a.site) { action.success = Guards.read(`Action ${a.id}`, a.values.success, bound); }
     if (a.values.failure.length) { action.failure = Guards.read(`Action ${a.id}`, a.values.failure, bound); }
     if (a.result) { action.report = a.result; }
     if (a.otherwise) { action.otherwise = a.otherwise; }
     if (a.once) { action.done = true; }
     return DeclaredLines.padded(ModuleSource.value({ field: { field: 'action', value: action as unknown as Operator & {
       once: true } }, kyr, provenance: this.of('Action') }), kyr);
+  }
+  // A part of an act as the parser's field for its line: its minutes (`Time 10 minutes.`), or a call it resolves
+  // (`Resolve check(actor, woodcraft, dc_draught).`, a phrase's `Resolve enlist(wenna, actor).`), the call as its line
+  // reads it: a call the dialect writes, not a name the engine reads (test/engine-names). None for any other.
+  private static part(text: string): [string, unknown] | undefined {
+    const minutes = /^Time (\d+) minutes?\.$/.exec(text)?.[1], hours = /^Time (\d+) hours?\.$/.exec(text)?.[1];
+    if (minutes) { return ['minutes', Number(minutes)]; }
+    // An hour is six watches, as the parser counts one (`Time 1 hour.`: LATER. in a predicament).
+    if (hours) { return ['time', Number(hours) * 6]; }
+    const resolve = /^Resolve (\w+)\(([\w, ]*)\)\.$/.exec(text);
+    return resolve ? ['resolve', { kind: 'call', name: resolve[1]!, args: resolve[2]!.split(',').map(x => x.trim())
+      .filter(Boolean) }] : undefined;
+  }
+  // A place of the script's sets (## Places), the parser's own field for its line (OR-8395).
+  static place(id: string, name: string): string {
+    return ModuleSource.field({ field: 'place', value: { id, name, type: 'place', space: { kind: 'room' } } },
+      `Place ${id} ${JSON.stringify(name)} is room.`, this.of('Place'));
+  }
+  // A thing of the script's sets (## Things): its states, the parser's own field; one that changes from state to state
+  // (its changes, the dialect's `* … [taut to cut]`) is its Kyr, its parts written as they are.
+  static thing(t: { id: string; name: string; at: string; states: { id: string; text: string }[]; parts: string[] })
+    : string {
+    const kyr = [`Thing ${t.id} ${JSON.stringify(t.name)} at ${t.at} {`, ...t.states.map(st =>
+      `  State ${st.id} ${JSON.stringify(st.text)}.`), ...t.parts.map(p => `  ${p}`), '}'].join('\n');
+    if (t.parts.length) { return kyr; }
+    const value = { id: t.id, name: t.name, type: 'thing', site: { anchor: 'at', id: t.at },
+      states: t.states.map(st => ({ id: st.id, flags: [], text: st.text })), changes: [] };
+    return DeclaredLines.padded(ModuleSource.field({ field: 'thing', value }, kyr, this.of('Thing')), kyr);
   }
   // A counter spent either way (`Decrease matches(actor) by 1.`), as the parser makes it.
   static spent(statement: string): Change | undefined {
