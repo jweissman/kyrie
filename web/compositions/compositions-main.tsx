@@ -1,6 +1,5 @@
-// The setting gives the page its parts (SettingPort, MT-16 S6).
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
+// Kyrie booted before anything is asked of it: the setting gives the page its parts (web/page-boot.ts).
+import '../page-boot';
 import { Component } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Choice } from '../../src/presentation/choice-list';

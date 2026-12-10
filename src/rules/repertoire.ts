@@ -10,5 +10,5 @@ export interface RepertoireDomain {
   playable(id: string): boolean;
   statuses(): Readonly<Record<string, Condition>>;
 }
-export const Repertoire = new Port<RepertoireDomain>('the setting\'s repertoire', 'import src/canon/setting-install '
-  + 'at the composition root (bunfig.toml preloads it for every bun run here)');
+export const Repertoire = new Port<RepertoireDomain>('the setting\'s repertoire', 'boot Kyrie at the '
+  + 'composition root (Kyrie.boot: bunfig.toml preloads it for every bun run here)');

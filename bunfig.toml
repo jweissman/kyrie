@@ -1,12 +1,12 @@
-# The setting gives the runtime its parts (src/setting-port.ts, MT-16 S6) before any file run here asks for them: the
-# specs, and the scripts and tools run with bun. The page, the worker and bin/kyrie fill it at their own roots. And an
-# installation is carried through awaits (src/cli/installed-carried.ts), so campaigns under two may run at once. And
-# what is parsed is kept on disk between processes (src/campaign/parse-store-install.ts).
-preload = ["./src/canon/setting-install.ts", "./src/paintings/presentation-install.ts", "./src/cli/installed-carried.ts", "./src/campaign/parse-store-install.ts"]
+# Kyrie booted (src/Kyrie.ts, OR-8326) before any file run here asks anything of it: the specs, and the scripts and
+# tools run with bun. One boot, in order: the configuration read, the setting's parts and paintings given, the
+# installation carried through awaits, the parse store kept on disk (src/boot/node-boot.ts). The page and the worker
+# boot at their own roots (web/page-boot.ts, web/engine/worker-boot.ts), and bin/kyrie at its own.
+preload = ["./src/boot/preload.ts"]
 
 [test]
 # A spec worker collects as it goes (smol): the heaviest pins peaked some 300 MB lower, no slower (OR-7963).
 smol = true
 # And every read of a relation no module declares fails the spec that makes it (MT-25; a read that may name another
 # module's relation says so: DeclaredReads.optional). And a spec worker keeps its caches lean (test/support/lean-caches).
-preload = ["./src/canon/setting-install.ts", "./src/paintings/presentation-install.ts", "./src/cli/installed-carried.ts", "./src/campaign/parse-store-install.ts", "./test/support/declared-strict.ts", "./test/support/lean-caches.ts"]
+preload = ["./src/boot/preload.ts", "./test/support/declared-strict.ts", "./test/support/lean-caches.ts"]

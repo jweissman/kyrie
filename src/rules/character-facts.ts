@@ -12,5 +12,5 @@ export interface CharacterFactsDomain {
   hitDice(actor: { raceId: string; level: number }): number;
   wielded(raceId: string | undefined, kind: string): string;
 }
-export const CharacterFacts = new Port<CharacterFactsDomain>('the setting\'s character facts', 'import '
-  + 'src/canon/setting-install at the composition root (bunfig.toml preloads it for every bun run here)');
+export const CharacterFacts = new Port<CharacterFactsDomain>('the setting\'s character facts', 'boot '
+  + 'Kyrie at the composition root (Kyrie.boot: bunfig.toml preloads it for every bun run here)');

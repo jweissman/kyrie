@@ -30,8 +30,8 @@ import { EffectsRead } from './effects-read';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
 // signs, and how its creatures and arms look as they come at the company (data/catalog/telegraphs.json); and the
-// player its presentation: its voices, emblems, how a painting fits, and its Atlas (data/rules/atlas.mercy). Imported
-// for what loading it does, at each composition root and by bunfig.toml's preload.
+// player its presentation: its voices, emblems, how a painting fits, and its Atlas (data/rules/atlas.mercy). Given by
+// the composition root's boot (Kyrie.boot, OR-8326), never as the module loads.
 export class SettingInstall {
   static install(): void {
     SettingPort.install({ reckoning, sky,
@@ -43,8 +43,9 @@ export class SettingInstall {
       emblems: emblems as unknown as EmblemTable,
       paintingFit: { rules: fit.rules, paintings: seen.paintings } as PaintingFitTable,
     });
-    // And the rules what they ask of the setting (OR-7212).
+    // And the rules what they ask of the setting (OR-7212), and the canon how it reads an effect.
     CanonOntology.give();
+    Canon.reader = EffectsRead;
   }
   private static voice<T>(this: void, id: string): T | undefined {
     return SettingInstall.voices.get(id) as T | undefined;
@@ -64,5 +65,3 @@ export class SettingInstall {
   }
 }
 
-SettingInstall.install();
-Canon.reader = EffectsRead;

@@ -23,6 +23,9 @@ export class Layers {
   // Which unit a path is of, or none (a test, a script, a type stub).
   static of(path: string): Layer | undefined {
     if (path.startsWith('packages/kyr-lang/src/')) { return 'lang'; }
+    // Kyrie, the composition root, and the boots of the roots (OR-8326): above everything, the setting included, as
+    // the clients are.
+    if (path === 'src/Kyrie.ts' || path.startsWith('src/boot/')) { return 'client'; }
     // The handbooks are a client of the installed catalogs: static reference and audit pages, not setting data. A drawn
     // world's assembly is likewise a composition helper (src/composition): it owns the hand-off from a setting to a
     // play session, and only the clients import it.

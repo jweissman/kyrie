@@ -716,8 +716,22 @@ Feature: Architecture and layers
 
   @OR-8326 @P2 @requirement
   Scenario: Kyrie.boot is the one composition root, and nothing shared imports it
+    Spec: test/small/kyrie-boot.test.ts
+    In: Kyrie booted
+    Test: gives each part once though booted twice, and a part asked for before says so by name
     Wanted: Kyrie.boot() does the four installs (the setting's parts, the paintings, the carried installation, the parse store) once, in order, idempotent, and reads Kyrie.config (the six environment variables, the CLI's common flags); bunfig's preload, bin/kyrie, the browser's worker and pages each call it in place of their side-effect imports; the import lint holds at zero any import of src/Kyrie.ts from src, packages or web/engine. Acceptance: a spec that boots twice and finds each port given once; the lint's count; no process.env read left in shared src | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
-    Status: open (12 Dec)
+    Status: closed (9 Dec, boot-1209): src/Kyrie.ts boots once and in order (the configuration read, SettingInstall,
+      PresentationInstall, the installation carried, the parse store), a second boot returning the Kyrie booted
+      (Kyrie.parts). The Node roots boot through src/boot/node-boot.ts (an AsyncLocalStorage, ParseStore.open);
+      bunfig's preload is src/boot/preload.ts alone, also bin/kyrie's first import; the worker boots by
+      web/engine/worker-boot.ts and the pages by web/page-boot.ts, with no store and no carrier, each the root's first
+      import (an IIFE bundle has no top-level await, and nothing Node-only may enter it). The four side-effect
+      installs are explicit (setting-install, presentation-install) or gone (installed-carried, parse-store-install).
+      Kyrie.config (src/ports/config.ts, read at boot) stands for NODE_ENV, KYRIE_DEBUG, KYRIE_PARSE_STORE,
+      JOURNEY_TRACE, JOURNEY_STRICT, KYRIE_CHECK_GATES and GITHUB_SHA: no process.env read left in shared src (the
+      terminal's own colour and slot variables stay the terminal's). The boot spec holds the imports at zero but the
+      roots' boots, and the layer lint places Kyrie and src/boot above the setting. presentCreature and
+      test/Kyrie.test.ts retired. The page boots (frame-browser at 820 by 1180) green locally
     When: M22-beta, Instruments
 
   @OR-8327 @P2 @requirement

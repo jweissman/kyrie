@@ -6,8 +6,9 @@ import { SettingPort } from '../../src/ports/setting-port';
 import { Calendar } from '../../src/campaign/calendar';
 
 // The setting port (MT-16, S6): the runtime asks its setting for the reckoning of days and the sky, and the setting
-// gives them at each composition root (bunfig.toml's preload here). The runtime's own files load without it, reading
-// nothing as they load (the browser boot gate), and a part asked for before it is given says so by name.
+// gives them at each composition root's boot (Kyrie.boot; bunfig.toml's preload here). The runtime's own files load
+// without it, reading nothing as they load (the browser boot gate), and a part asked for before it is given says so by
+// name.
 const root = resolve(import.meta.dir, '../..');
 class Bare {
   // A bun run outside the repository (no bunfig.toml, so no preload), importing the runtime's files by their paths.
@@ -33,8 +34,9 @@ describe('the setting installed', () => {
       await import(${JSON.stringify(`${root}/src/presentation/character-sheet.ts`)});
       try { Calendar.months; console.log('read'); } catch (e) { console.log(String(e)); }`);
     expect(loaded.ok).toBe(true);
-    expect(loaded.out).toMatch(/The setting has given the runtime nothing yet: import src\/canon\/setting-install/);
-    const filled = Bare.run(`await import(${JSON.stringify(`${root}/src/canon/setting-install.ts`)});
+    expect(loaded.out).toMatch(/The setting has given the runtime nothing yet: boot Kyrie at the composition root/);
+    const kyrie = JSON.stringify(`${root}/src/Kyrie.ts`);
+    const filled = Bare.run(`(await import(${kyrie})).Kyrie.boot();
       const { Calendar } = await import(${JSON.stringify(`${root}/src/campaign/calendar.ts`)});
       console.log(Calendar.short({ year: 1312, month: 1, day: 1 }, 0));`);
     expect(filled.out).toBe('1 Thaw');

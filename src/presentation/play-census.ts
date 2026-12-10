@@ -1,3 +1,4 @@
+import { Config } from '../ports/config';
 // What went wrong in play and was kept from the player (the owner, 30 November: never let an exception bubble through
 // to the player, or show a literal error in a production build; doc/architecture/rca/2026-11-30-ambiguous-command.md).
 // The counts since the process began, which the census and /health read, never the page:
@@ -22,7 +23,7 @@ export class PlayCensus {
   static readonly last: Caught[] = [];
   // undefined: strict under `bun test` alone (read when asked, never as the module loads).
   static strict?: boolean;
-  static get strictly(): boolean { return this.strict ?? process.env.NODE_ENV === 'test'; }
+  static get strictly(): boolean { return this.strict ?? Config.current.env === 'test'; }
   static get counts(): { collided: number; twinned: number; pruned: number; caught: number } {
     return { collided: this.collided, twinned: this.twinned, pruned: this.pruned, caught: this.caught };
   }

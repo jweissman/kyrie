@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { Campaign } from '../../src/campaign/campaign';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Consequence } from 'kyr-lang';
-import '../../src/canon/setting-install';
 
 // The acts and topics of every authored adventure that change nothing anything else asks after (AU-56, see
 // Consequence), each as "work: why id" (an act's id, or a topic's marked "topic"), for test/small/inert-acts.

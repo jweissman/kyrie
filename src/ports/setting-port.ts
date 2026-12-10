@@ -35,8 +35,8 @@ export class SettingPort {
   static get telegraphs(): SettingTelegraphs | undefined { return this.given?.telegraphs; }
   private static parts(): SettingParts {
     if (!this.given) {
-      throw new Error('The setting has given the runtime nothing yet: import src/canon/setting-install at the '
-        + 'composition root (bunfig.toml preloads it for every bun run here)');
+      throw new Error('The setting has given the runtime nothing yet: boot Kyrie at the composition root '
+        + '(Kyrie.boot: bunfig.toml preloads it for every bun run here)');
     }
     return this.given;
   }

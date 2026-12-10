@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import '../../../src/paintings/presentation-install';
 import { CompanyPortraits } from '../../../src/paintings/company-portraits';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import { CreationPortrait } from '../../../src/creation/creation-portrait';

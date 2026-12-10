@@ -5,8 +5,6 @@
 // --made: a life made at creation instead (the rolled life renamed, so no start was kept for it): with --dir, it comes
 // into the seed's country kept beside its start (EngineStarts.countryStore, OR-7850), not one drawn again.
 //   bun test/support/ahead-walk.ts <seed> [--dir <dir>] [--acts 6] [--made]
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
 import { Costs } from '../../src/costs';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { EngineAhead } from '../../web/engine/engine-ahead';

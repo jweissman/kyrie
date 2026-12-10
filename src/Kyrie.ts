@@ -1,8 +1,47 @@
-import type { Creature } from './creature';
-export type { Creature } from './creature';
+import { ParseCache, type ParseStorage } from 'kyr-lang';
+import { SettingInstall } from './canon/setting-install';
+import { PresentationInstall } from './paintings/presentation-install';
+import { Config, type KyrieConfig } from './ports/config';
+import { Installed, type Carrier } from './ports/installed';
 
-export default class Kyrie {
-  presentCreature(creature: Creature) {
-    return `${creature.name} (${creature.state.hp}/${creature.base.maxHp})`;
+// Kyrie, the composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md §1–3): above everything, the
+// setting's modules included, and imported only by the roots (bin/kyrie, the browser's worker and pages, the
+// preload the scripts and specs run under), never by shared code (test/small/kyrie-imports). Its boot does, once and
+// in order, what every root had done by its own side-effect imports, each its own subset:
+//   the configuration, read from the environment once (Config: never as a module loads);
+//   the setting's parts given the runtime (SettingInstall: SettingPort, the presentation's tables, the canon's
+//   ontology);
+//   the paintings given the presentation (PresentationInstall);
+//   the installation carried through awaits, where the process has a carrier (Node's and Bun's AsyncLocalStorage);
+//   the parse store kept on disk, where the process has one.
+// A second boot returns the Kyrie booted. A root leaves out what it has none of: the browser has no carrier and keeps
+// no store on disk (`Kyrie.boot({ store: false })`); a Node root gives both (src/boot/node-boot.ts).
+export interface KyrieBoot {
+  // The environment the configuration is read from (the process's, by default), or the configuration itself.
+  env?: Record<string, string | undefined>;
+  config?: Partial<KyrieConfig>;
+  // What carries an installation through awaits; none, where the process has one campaign (the page's worker).
+  carrier?: Carrier;
+  // The parse store, opened once the configuration is read (it says whether one is kept); false, none.
+  store?: false | (() => ParseStorage | undefined);
+}
+export type BootPart = 'config' | 'setting' | 'paintings' | 'carrier' | 'store';
+export class Kyrie {
+  private static done = false;
+  // What the boot did, in its order: once, however many times it is asked.
+  static readonly parts: BootPart[] = [];
+  static get booted(): boolean { return this.done; }
+  static get config(): KyrieConfig { return Config.current; }
+  static boot(o: KyrieBoot = {}): typeof Kyrie {
+    if (this.done) { return this; }
+    this.done = true;
+    const env = o.env ?? (typeof process === 'undefined' ? {} : process.env);
+    Config.give({ ...Config.read(env), ...o.config }); this.parts.push('config');
+    SettingInstall.install(); this.parts.push('setting');
+    PresentationInstall.install(); this.parts.push('paintings');
+    if (o.carrier) { Installed.carriedBy(o.carrier); this.parts.push('carrier'); }
+    if (o.store) { ParseCache.store ??= o.store(); this.parts.push('store'); }
+    return this;
   }
 }
+export default Kyrie;

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { Config } from '../ports/config';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync, renameSync }
   from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -22,7 +23,7 @@ export class ParseStore implements ParseStorage {
     'src/campaign/module-bundle.ts', 'src/campaign/module-shadow.ts', 'src/campaign/compiled-modules.ts',
     'src/campaign/parse-store.ts'];
   static open(root = process.cwd()): ParseStore | undefined {
-    if (process.env.KYRIE_PARSE_STORE === '0' || !existsSync(join(root, 'packages/kyr-lang/src/Kyr.ohm'))) {
+    if (!Config.current.parseStore || !existsSync(join(root, 'packages/kyr-lang/src/Kyr.ohm'))) {
       return undefined;
     }
     const hash = createHash('sha1');

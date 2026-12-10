@@ -397,7 +397,7 @@
     "test/known-as.test.ts": 781,
     "test/kyr-escapes.test.ts": 648,
     "test/kyr-template.test.ts": 246,
-    "test/Kyrie.test.ts": 272,
+    "test/small/kyrie-boot.test.ts": 650,
     "test/lab-regressions.test.ts": 23316,
     "test/land-knowing.test.ts": 14320,
     "test/land-map.test.ts": 12915,

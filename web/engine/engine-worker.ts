@@ -1,7 +1,6 @@
 /// <reference lib="webworker" />
-// The setting gives the runtime its parts before anything is asked of it (SettingPort, MT-16 S6).
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
+// Kyrie booted before anything is asked of it (the setting's parts and its paintings: worker-boot.ts).
+import './worker-boot';
 import { EngineGuard } from './engine-guard';
 import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';

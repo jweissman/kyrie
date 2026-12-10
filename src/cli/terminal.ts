@@ -1,4 +1,4 @@
-import { TerminalPlace } from './terminal-place';
+import { TerminalPlace } from './terminal-place'; import { Config } from '../ports/config';
 import { RailMarks } from '../frame/rail-marks';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
 import { TerminalFight } from './terminal-fight';
@@ -469,7 +469,7 @@ export class Terminal {
   // (KYRIE_DEBUG), as an author's terminal wants it.
   static refused(error: unknown, command: string): string {
     const said = PlayCensus.counted(error, 'terminal', command);
-    return process.env.KYRIE_DEBUG ? `${said} (${PlayCensus.said(error)})` : said;
+    return Config.current.debug ? `${said} (${PlayCensus.said(error)})` : said;
   }
   // The oracle's report (Oracle.of, as the page's host answers { kind: 'about' }), the commit the checkout's.
   static oracle(session: PlaySession, turn: { current?: { screen: Screen }; last?: OracleAct }): string {

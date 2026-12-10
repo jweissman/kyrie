@@ -21,7 +21,7 @@ export interface InstalledDomain {
   readonly presentation?: PresentationDomain;
 }
 // What carries an installation along an asynchronous operation, through its awaits, apart from any other under way at
-// once (Node's and Bun's AsyncLocalStorage, given by their composition roots: src/cli/installed-carried.ts). The page's
+// once (Node's and Bun's AsyncLocalStorage, given at boot: src/boot/node-boot.ts). The page's
 // worker plays one campaign and has none: there a scope is a stack, and two installations interleaving are refused.
 export interface Carrier {
   run<T>(store: InstalledDomain, run: () => T): T;

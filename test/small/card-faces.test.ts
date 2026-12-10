@@ -2,7 +2,6 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import '../../src/paintings/presentation-install';
 import { CardFaces } from '../../src/paintings/card-faces';
 import { ItemPlates } from '../../src/paintings/item-plates';
 import { ItemCatalog } from '../../src/item-catalog';

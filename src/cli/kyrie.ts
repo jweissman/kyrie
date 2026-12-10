@@ -1,9 +1,8 @@
 // The Kyrie command line (bin/kyrie): play a campaign in the terminal, and the authoring and checking tools.
 import { readFile } from 'node:fs/promises';
-// The setting gives the runtime its parts before anything is asked of it (SettingPort, MT-16 S6).
-import '../canon/setting-install';
-import '../paintings/presentation-install';
-import './installed-carried';
+// Kyrie booted before anything is asked of it (src/boot/preload.ts: the setting's parts, the paintings, the
+// installation carried and the parse store), whatever directory the command is run from.
+import '../boot/preload';
 import { TerminalCreation } from './terminal-creation';
 import { TerminalPlay } from './terminal-play';
 import { TerminalAhead } from './terminal-ahead';

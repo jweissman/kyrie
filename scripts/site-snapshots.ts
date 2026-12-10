@@ -10,8 +10,6 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { ParseCache, TextHash } from 'kyr-lang';
 import { ParseRecord } from '../src/cli/parse-record';
 import { join } from 'node:path';
-import '../src/canon/setting-install';
-import '../src/paintings/presentation-install';
 import { StartSnapshotFiles } from '../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../src/session/start-snapshots';
 import { FreshSeeds } from '../src/world/fresh-seeds';

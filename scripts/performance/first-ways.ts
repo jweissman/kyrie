@@ -7,8 +7,6 @@
 //   scripts/machine/heavy.sh bun scripts/performance/first-ways.ts [--world a1] [--ways 10] [--json] [--wait]
 // --rapid: nothing taken up between frames (a hand pressing on at once).
 // --wait: the first act a `wait`, not a way (the first watch alone); --stages: each act's stages (Costs).
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
 import { EngineGuard } from '../../web/engine/engine-guard';
 import type { Frame } from '../../src/creation/protocol';
 import { Costs } from '../../src/costs';

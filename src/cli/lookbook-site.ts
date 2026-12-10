@@ -1,5 +1,3 @@
-import '../canon/setting-install';
-import '../paintings/presentation-install';
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

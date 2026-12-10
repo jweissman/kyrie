@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
 import { isDeepStrictEqual } from 'node:util';
 import { ModuleParser, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };

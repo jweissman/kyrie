@@ -1,6 +1,5 @@
-// The setting gives the page its parts (the sky's signs on the character sheet: SettingPort, MT-16 S6).
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
+// Kyrie booted before anything is asked of it: the setting gives the page its parts (web/page-boot.ts).
+import '../page-boot';
 import { createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ReaderApp } from './reader-app';

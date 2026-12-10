@@ -1,6 +1,5 @@
-// The setting gives the page its parts, as the game's own page has them (reader-main.tsx).
-import '../../src/canon/setting-install';
-import '../../src/paintings/presentation-install';
+// Kyrie booted before anything is asked of it: the setting gives the page its parts (web/page-boot.ts).
+import '../page-boot';
 import { useLayoutEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { LookbookRowSet } from './lookbook-app';

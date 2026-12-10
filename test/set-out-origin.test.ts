@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import '../src/canon/setting-install';
-import '../src/paintings/presentation-install';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 

@@ -1,4 +1,5 @@
 import { AssetCatalog } from './asset-catalog';
+import { Config } from '../ports/config';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import type { PluginBuilder } from 'bun';
@@ -67,8 +68,7 @@ export class SiteBuild {
   }
   // The catalog as the engine's worker would compute it, its setting and presentation installed as the worker's are.
   static async catalog(): Promise<string> {
-    await import('../canon/setting-install');
-    await import('../paintings/presentation-install');
+    // Booted as every process here is (Kyrie.boot: the preload, or bin/kyrie), as the worker boots its own.
     const { Creation } = await import('../../web/engine/creation');
     return JSON.stringify(Creation.computed());
   }
@@ -109,7 +109,7 @@ export class SiteBuild {
   }
   // The commit built (CI's, else the checkout's), shown on the title page and in version.json.
   static commit(): string {
-    const sha = process.env.GITHUB_SHA ?? Bun.spawnSync(['git', 'rev-parse', 'HEAD'], { cwd: this.root }).stdout.toString();
+    const sha = Config.current.commit ?? Bun.spawnSync(['git', 'rev-parse', 'HEAD'], { cwd: this.root }).stdout.toString();
     return sha.trim().slice(0, 8) || 'local';
   }
   static async site(out: string, options: { fixtures?: boolean } = {}) {

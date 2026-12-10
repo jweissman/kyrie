@@ -1,4 +1,4 @@
-import { appendFile } from 'node:fs/promises';
+import { appendFile } from 'node:fs/promises'; import { Config } from '../ports/config';
 import type { PlaySession } from '../session/play-session';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
@@ -404,7 +404,7 @@ export class Runner {
     catch (e) {
       this.doing = undefined;
       const said = PlayCensus.counted(e, 'runner', doing.act);
-      return { error: `could not be done: ${doing.act}: ${process.env.KYRIE_DEBUG ? PlayCensus.said(e) : said}` };
+      return { error: `could not be done: ${doing.act}: ${Config.current.debug ? PlayCensus.said(e) : said}` };
     }
     // Each turn of a fight chosen is a turn of the runner's: the number had stood still through a whole fight, so
     // that thirty fight turns were all turn 30 (cold play 2, CL-11).

@@ -1,4 +1,4 @@
-import { PlaySession, type CombatController } from './play-session';
+import { PlaySession, type CombatController } from './play-session'; import { Config } from '../ports/config';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CampaignEvent } from '../campaign/campaign';
@@ -73,7 +73,7 @@ export class Journey {
     const source = options.source ?? NodeBundleSource.shared;
     return Journey.of(await PlaySession.start(campaign, seed, source, options.party), options.strict);
   }
-  static of(session: PlaySession, strict = !!process.env.JOURNEY_STRICT): Journey {
+  static of(session: PlaySession, strict = Config.current.journeyStrict): Journey {
     return new Journey(session, strict);
   }
   get campaign() { return this.session.campaign; }
@@ -249,7 +249,7 @@ export class Journey {
       ...Narration.placeFirst(moved, lines) ? [...place, ...happened] : [...happened, ...place]].join(' ');
     const chapter = leaf.heading?.kind === 'chapter' ? leaf.heading.title : undefined;
     this.taken.push({ label, command, told, page, event, ...grave ? { grave } : {}, ...chapter ? { chapter } : {} });
-    if (process.env.JOURNEY_TRACE) { console.log(`[${label}] ${page}`); }
+    if (Config.current.journeyTrace) { console.log(`[${label}] ${page}`); }
     this.contests(event);
     return told;
   }
