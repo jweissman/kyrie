@@ -22,7 +22,9 @@ export class Surfaces {
   }
   // The resting scene's rail (OR-1880, the owner, 27 November, late): the compass and the book from the start; the
   // lenses had folded behind the diamond, the compass's Go never among them; the diamond lit by what they hold, dim
-  // with nothing; and the lenses unfolded once act I is over, or while the diamond is lit.
+  // with nothing. The lenses stay folded into it, whatever the act and however lit: the player unfolds them at the
+  // diamond (the owner's playtest, 13 December, OR-8423: "it still feels we've completely lost the diamond to absorb
+  // lenses"; unfolded whenever it was lit, the diamond had never held what it showed, the lenses' own pips beside it).
   // In the pitch dark nothing is drawn the company cannot perceive (the owner, 28 November: "you begin in the dark"):
   // no compass to read nor book to open until there is a light (the undercroft's first frame, OR-2321).
   // The diamond is drawn only where it holds a lens that would change the menu (the owner's play of 28 November,
@@ -33,10 +35,9 @@ export class Surfaces {
     const lenses = Surfaces.lenses.filter(l => l !== 'go' && Surfaces.has(screen, `lens_${l}`));
     const held = new Set(lenses.flatMap(l => Surfaces.added(lensed?.[Surfaces.drawn[l]], offer)));
     const diamond = Surfaces.lights.filter(a => held.has(a));
-    const over = Math.max(0, ...(screen.party ?? []).map(m => m.level)) >= Earned.act;
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
     return { fold: 'folded', lenses, keep: Surfaces.keep, tools: screen.dark ? [] : Surfaces.tools(), diamond,
-      unfolded: drawn && (over || diamond.length > 0), drawn };
+      unfolded: false, drawn };
   }
   // Whether a lens, turned on, would show an act the menu's four do not: any, where the four are not known.
   static adds(lens: Lensed | undefined, offer?: Offer): boolean {

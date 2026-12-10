@@ -625,6 +625,10 @@
 .shell.scene-full .world-page.scale-scene .world-body > .focus.focus { background: none; }
 .shell.scene-full .world-page.scale-scene .focus .told-col { box-sizing: border-box; padding: 14px 18px;
   background: var(--ground); }
+/* Nothing told, no ground: the empty black box where words would go (the owner's playtest, 13 December, OR-8420).
+   The column stays, unpadded, for what measures it (the held place, the scroll's cue). */
+.shell.scene-full .world-page.scale-scene .focus .told-col:not(:has(p, h1, h2, h3, li, figure, img)) {
+  padding: 0; background: none; }
 .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"] { margin-top: 10px; display: flex;
   flex-direction: column; gap: 6px; background: none; }
 :root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]

@@ -633,3 +633,15 @@ Feature: Fights that cost
     Wanted: Each condition's record says when it ends (rounds; minutes, hours or days on the world's clock; at rest; when cured by a named spell family or remedy; a save each round; until removed), replacing encounter/persistent; the words said match the record; a persistent condition kept by the world. Acceptance: a lint that no condition's prose names a duration its record does not; a fatigue that ends at rest and a curse that outlasts a fight, in fragments | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
     Status: open (12 Dec)
     When: M23, Instruments
+
+  @OR-8422 @P1 @defect
+  Scenario: A fight's end shows its last blow, and one who yielded is said to
+    Wanted: At a fight's end the log was scrolled to its foot in a box three lines tall, so how it ended and what it cost pushed the blow that ended it out of view ("Naivara falls" with nothing of what felled her). And a bout to yielding (Morale.yielded) leaves the one beaten 1 HP, beaten, not killed, by design: their card drew that life as "hurt" with a bar not empty, and the page asked to go on. Acceptance: the end's last blows, how it ended and what it cost in view together at 1280; one who yielded said "yields" on their card and in the company, drawn as beaten | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Spec: test/small/bout-yielded-said.test.ts
+    In: one beaten in a bout
+    Test: is said to yield, with the little life the bout leaves
+    Status: closed (13 Dec): an ended fight's telling takes the hand's room (fight.css, .ended) and scrolls to its
+      newest blows' head; CombatantRow.yielded from the battle's record, said on the card and in the company. The
+      fight sheet's end at 1280: the banshee's blow that felled Naivara, "The fight is lost.", what it cost
+    When: M22-beta, Game
+

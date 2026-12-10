@@ -43,10 +43,10 @@ export class CombatModel {
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
-    const told = CombatModel.told(state.combatants);
+    const told = CombatModel.told(state.combatants), yielded = CombatModel.yielded(battle);
     const foes = state.combatants.filter(f => f.team !== 'fighters')
       .map(f => this.row(battle.catalog, f, state,
-        { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id) }));
+        { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id), yielded: yielded.has(f.id) }));
     return {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
@@ -54,7 +54,8 @@ export class CombatModel {
       foes,
       allies: state.combatants.filter(f => f.team === 'fighters')
         .map(f => this.row(battle.catalog, f, state,
-          { face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId), told: told.get(f.id) })),
+          { face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId), told: told.get(f.id),
+            yielded: yielded.has(f.id) })),
       abilities: choices.map(c => ({ id: c.ability.id, name: this.named(c.ability, actor),
         text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
         cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
@@ -153,8 +154,14 @@ export class CombatModel {
     const after = [...new Set(Narration.tidy(lines))];
     return { ...this.build(battle, called, faces, { said }), after };
   }
-  private static row(catalog: ItemCatalog, f: BattleState['combatants'][number],
-    state: BattleState, { face, told }: { face?: Face; told?: string } = {}): CombatantRow {
+  // Who was beaten in a bout and yielded (Morale.yielded): left a little life, beaten all the same, and said so on
+  // their card rather than as hurt (the owner's playtest, 13 December: "the 'defeated' enemy still shows positive hp",
+  // OR-8422).
+  private static yielded(battle: Battle): Set<string> {
+    return new Set(battle.record.flatMap(e => e.type === 'revive' && e.detail === 'yields' ? [e.target] : []));
+  }
+  private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
+    { face, told, yielded }: { face?: Face; told?: string; yielded?: boolean } = {}): CombatantRow {
     const race = Content.race(catalog, f.raceId)?.name ?? f.raceId;
     const klass = f.classId ? Content.classes[f.classId as keyof typeof Content.classes]?.name ?? f.classId : '';
     const worn = f.statuses.filter(s => !ConditionSense.law(s.id));
@@ -164,7 +171,7 @@ export class CombatModel {
       statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
       boons: worn.filter(s => ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
       acting: f.id === state.actor,
-      down: f.hp === 0, ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state) };
+      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state) };
   }
   // What the company can read off a foe: what it means to do this round, and what it shrugs off or fears.
   private static reading(f: Fighter, state: BattleState): Pick<CombatantRow, 'intent' | 'defenses'> {

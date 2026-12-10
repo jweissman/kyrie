@@ -683,3 +683,10 @@ Feature: Character creation
     Wanted: The presses creation takes (taps, holds, long holds) counted on the reference walk and held by a ratchet that only falls; creation able to begin by proposing a whole character, its details shown and each changeable, unlike a cold start which shows none. Acceptance: the census in test/small; the proposed character taken in one press | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-8424 @P1 @requirement
+  Scenario: The sky and the carousel precise in their interaction
+    Wanted: The sky (birth signs) and the callings' carousel do not yet feel precision engineered: what a press, a drag, a key and a hold each do on them, what answers under the hand, and how a choice is read and taken, designed as an instrument's controls are, not defaulted. Beside OR-8368 (their motion settled before their page is left). Acceptance: each instrument's interactions written down (press, drag, keys, hold, the answer each gets), built to it, and looked at in motion on contact sheets at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
+

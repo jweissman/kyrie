@@ -252,8 +252,8 @@ export type RailLens = 'talk' | 'go' | 'look' | 'wait' | 'search';
 // lenses: the lenses had (Surfaces), folded behind the diamond; the compass's Go is never among them.
 // diamond: always drawn; what the folded lenses hold, by their rows (Lensed.aspects), a coloured opportunity or someone
 // who might join, in the one precedence; none, and it is dim.
-// unfolded: whether the lenses stand open beside it: after act I, or while one of them holds something (the diamond
-// lit). A player may still fold or unfold them at the diamond.
+// unfolded: whether the lenses stand open beside it: never of the engine's own accord since OR-8423 (the diamond
+// absorbs them, lit by what they hold); the player unfolds them at the diamond.
 // keep: the company's own page, reachable from every resting scene whatever is earned (the owner's play, 27 November,
 // OR-1685: "minimally we may always want the book available, even if tucked away"): what the book opens.
 export type RailTool = 'compass' | 'book';

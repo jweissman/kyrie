@@ -12,7 +12,8 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // The rail as the owner set it (27 November, late; OR-1880), refining the lenses folded at rest (OR-1084): the engine
 // says it of the resting scene, for every client (Glance.rail). The character's compass and book from the start; the
 // lenses had (a perk's early, all of them after act I) folded behind the diamond, which is lit by what they hold and
-// dim with nothing; and the lenses unfolded after act I, or while one of them holds something. The diamond drawn only
+// dim with nothing; and the lenses kept folded into it, lit or not, the player unfolding them at the diamond (the
+// owner's playtest, 13 December, OR-8423: unfolded whenever lit, it had never absorbed them). The diamond drawn only
 // with a lens had that adds a row to the menu (the owner's play of 28 November, OR-2108: Rail.drawn).
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
@@ -31,21 +32,21 @@ describe('the rail', () => {
     expect(keen.screen.surfaces).toEqual(['lens_look', 'lens_search']);
     expect(keen.leaf.glance?.rail).toMatchObject({ lenses: ['look', 'search'], diamond: [], unfolded: false });
   });
-  it('holds every lens but the compass\'s once act I is over, and stands unfolded where one adds a row', async () => {
+  it('holds every lens but the compass\'s once act I is over, folded into the diamond', async () => {
     const later = await Tiny.start(yard, { party: [wenna({ level: 4 })] });
     expect(later.leaf.glance?.rail).toMatchObject({ lenses: ['talk', 'look', 'wait', 'search'],
       tools: ['compass', 'book'] });
     const rail = later.leaf.glance!.rail!;
-    expect(rail.unfolded).toBe(rail.drawn);
+    expect(rail.unfolded).toBe(false);
   });
-  // The diamond from the folded lenses' own rows (Lensed.aspects), never the compass's; and unfolded while lit.
-  it('is lit by what the folded lenses hold, and unfolds while it is', () => {
+  // The diamond from the folded lenses' own rows (Lensed.aspects), never the compass's; folded, lit or not.
+  it('is lit by what the folded lenses hold, and keeps them folded while it is', () => {
     const lensed = (...aspects: Lensed['aspects']) => ({ promoted: [], rest: [], aspects }) as Lensed;
     const screen = { surfaces: ['lens_look' as const], party: [{ level: 1 }] } as never;
     const look = { choice: 'look:t__well', label: 'Look at the well', command: 'look(t__well)' };
     const things = (...aspects: Lensed['aspects']) => ({ ...lensed(...aspects), rest: [look] }) as Lensed;
     expect(Surfaces.rail(screen, { things: things('knowledge', 'exploration'), places: lensed('undertaking') }))
-      .toMatchObject({ lenses: ['look'], diamond: ['knowledge'], unfolded: true, drawn: true });
+      .toMatchObject({ lenses: ['look'], diamond: ['knowledge'], unfolded: false, drawn: true });
     expect(Surfaces.rail(screen, { things: things('exploration'), people: lensed('danger') }))
       .toMatchObject({ diamond: [], unfolded: false, drawn: true });
   });
@@ -64,9 +65,9 @@ describe('the rail', () => {
     expect(Surfaces.rail(screen(['lens_look']), { things }, four('look(t__well)')).drawn).toBe(false);
     // A lens had with nothing in it: none.
     expect(Surfaces.rail(screen(['lens_look']), {}, four()).drawn).toBe(false);
-    // A lens had that adds a row: drawn, and only it may unfold.
+    // A lens had that adds a row: drawn, lit, and folded into it.
     expect(Surfaces.rail(screen(['lens_look']), { things }, four('wait')))
-      .toMatchObject({ drawn: true, unfolded: true, diamond: ['knowledge'] });
+      .toMatchObject({ drawn: true, unfolded: false, diamond: ['knowledge'] });
     expect(Surfaces.rail(screen(['lens_look']), { things }, four('look:t__well')).unfolded).toBe(false);
   });
   // The owner, 29 November: "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
