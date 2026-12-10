@@ -535,11 +535,13 @@ Feature: Start-up and loading
     Status: closed (10 Dec, projected-1210): at a kept start's last install 232 of the country's 315 actors were read
       again whole for one reason, an elixir of strength and a fireproof salve in the company's part, remedies that would
       help anyone (Redeclared.relieved); for those, only what relieves them is read again (CreatureFacts' relieving,
-      all a whole projection changes of them), and the country is kept with every actor projected (CountryCache.keep),
-      so that its kits' people, never projected, are not taken as projected when it is restored settled. Oracle at
-      none (OR-8417); the walk's 30 lines digest for digest. start-stages --kept, five runs, alternated with
-      writings-1210: project 147/155 -> 99/96 ms, who comes installed 702/695 -> 657/644, to the first frame 1537/1519
-      -> 1505/1478. The life that first keeps a country pays the projection once: 3405-3420 -> 3450-3498 ms
+      all a whole projection changes of them, in its order). The country is kept with the actors its projection had
+      read (CountryCache: projected), and restored settled as to those alone (Projection.settled), so that its kits'
+      people, joined unprojected, are read whole as the life begun whole reads them: a country kept projected whole
+      instead had kept the same facts in another order (test/country-kept, test/country-lives: the save byte for byte),
+      and one restored as all read had left 2,743 facts unwritten (OR-8417). start-stages --kept, five runs,
+      alternated with writings-1210: project 148/158 -> 122/122 ms, who comes installed 707/697 -> 685/676, to the
+      first frame 1546/1537 -> 1502/1504
     When: M22-beta, Instruments
 
   @OR-7851 @P3 @requirement

@@ -58,9 +58,11 @@ export class CountryCache {
     const text = this.store && await this.store.read(this.file(key)).catch(() => undefined);
     if (!text) { return undefined; }
     try {
-      const kept = JSON.parse(text) as { key: string; save: CampaignSave; checked?: boolean };
+      const kept = JSON.parse(text) as { key: string; save: CampaignSave; checked?: boolean; projected?: string[] };
       if (kept.key !== key) { return undefined; }
-      const campaign = Campaign.restore(kept.save, { owned: true, trusted: true, settled: true });
+      // Settled as its projection stood: those it had read, its kits' people not (OR-8418).
+      const campaign = Campaign.restore(kept.save, { owned: true, trusted: true, settled: true,
+        ...kept.projected ? { projected: kept.projected } : {} });
       if (kept.checked) { JoinedCheck.vouched(campaign.module); }
       this.kept.set(key, campaign);
       return campaign;
@@ -68,15 +70,11 @@ export class CountryCache {
   }
   // The country as it stands, kept (a copy: the one given goes on to be the life's); written to the store too, and
   // whether it was checked whole (JoinedCheck), so that the life restored from it is checked for what joins it.
-  // Kept with every actor's facts projected (OR-8418): a country is assembled with its installs joined unprojected,
-  // and restored as settled (Projection.settled) every actor stands projected; its kits' people, never projected,
-  // had been read again whole at a life's last install only because a remedy it joined touched them all.
   keep(key: string, campaign: Campaign): void {
-    const kept = campaign.copy();
-    kept.refreshProjection();
-    this.kept.set(key, kept.copy());
+    this.kept.set(key, campaign.copy());
     if (this.store?.write) {
-      const text = JSON.stringify({ key, save: kept.save(true), checked: JoinedCheck.held(campaign.module) });
+      const text = JSON.stringify({ key, save: campaign.save(true), checked: JoinedCheck.held(campaign.module),
+        projected: campaign.projected });
       this.writing.push(this.store.write(this.file(key), text).catch(() => undefined));
     }
     for (const oldest of this.kept.keys()) {
