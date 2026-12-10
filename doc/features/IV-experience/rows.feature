@@ -958,3 +958,9 @@ Feature: Rows, lenses and the frame
     Wanted: test/fight-rows-hold-browser (nightly) starts its fight by lighting a candle from SheetTurn's save, and a warrior made since carries none: it reaches no fight on main. Falling on the banshees in the dark (the turn walk's fallback) loses before the grind the spec reads, so the save itself needs a light again (or a fight chosen that grinds), never the claim weakened. Acceptance: the spec green in the nightly at 1280 and 390 | the lead, 13 December (the frame builder's note of round 3)
     Status: open (13 Dec)
     When: M22-beta, Instruments
+
+  @OR-8400 @P1 @defect
+  Scenario: One light lit tells once, and lights one thing
+    Wanted: In the screen census (scripts/quality/screen-census.ts), every first hour's first dark (warrior 8, mage 8, monk 8, thief 9 at region__s1_ud) shows one press, "Odo: light your torch" (or candle), telling two lights on one screen: "Odo lights your torch." and "Odo lights a torch.", both light_item's own result line. Either one act lights two of the carrier's lights (a torch burnt for nothing) or the one act is told twice; each such screen is crowded (17 clauses) and the quality gate's words, crowded screens and sentences of no sense all read it. Acceptance: one press, one light lit and one line, in a fragment; the four screens no longer crowded | the lead, 13 December (the quality gate out of band: words 1021 > 978, crowded 20 > 15, unsensed 279 > 217)
+    Status: open (13 Dec)
+    When: M22-beta, Game
