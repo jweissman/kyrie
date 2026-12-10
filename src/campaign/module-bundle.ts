@@ -3,7 +3,7 @@ import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
 import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
   type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
-  Routes, Caches, type WorldRule } from 'kyr-lang';
+  Routes, Caches, SceneMap, type WorldRule } from 'kyr-lang';
 import { LocalKinds } from '../canon/local-catalog';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
@@ -380,6 +380,9 @@ export class ModuleBundle {
     const texts = [...own.map(f => f.text), ...sources.some(Boolean) ? sources.map(x => x ? JSON.stringify(x) : '') : []];
     const key = CompiledModules.key(context, CompiledModules.edition(rules.map(f => f.text)), texts);
     const kept = CompiledModules.get(context, key, true, texts.reduce((n, t) => n + t.length, 0));
+    // A lowered script compiled before is still read again within its vocabulary to place a fault (SceneMap), as a
+    // parse of it would have said: on a kept store's start, nothing had (OR-8398).
+    if (kept) { for (const f of own) { SceneMap.within(f.text, context); } }
     // What reading them asked of the kinds, kept with what they compile to (see CompiledModules).
     const mine = kept ? { value: [], reads: [] } : context.reading(() => this.own(context, own, sources));
     return { key, kept, sources, read: mine.reads,
