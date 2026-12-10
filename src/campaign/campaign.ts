@@ -154,7 +154,7 @@ export class Campaign implements WatchHost {
   get schemas(): Operator[] { return structuredClone(this.definition?.schemas ?? []); }
   get actors(): readonly CampaignActor[] { return this.definition?.actors ?? []; }
   get playerActor(): string | undefined { return this.definition?.actors.find(a => a.player)?.id; }
-  get persistent(): boolean { return !!this.definition; }
+  get persistent(): boolean { return !!this.definition; } get projected(): string[] { return this.projection.read; }
   // What the world could not take (the canon, in a world kept from before it: see CanonInstall), said for the lint.
   get conflicts(): readonly string[] { return this.definition?.conflicts ?? []; }
   // The names its world holds, which what is drawn for it later is drawn apart from (see StoryCasts).

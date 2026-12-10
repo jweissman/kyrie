@@ -40,6 +40,8 @@ export class Projection {
   // copy of its creatures: an actor stands projected where it stood here, while each of its members' records is
   // the same in the copy as it was here (a copy's record is made again as it is taken in, and is compared, not
   // assumed). Not as it stands where it does not stand for this world and these creatures: then all of it again.
+  // The actors it has read, as it stands (kept beside a country: CountryCache, OR-8418).
+  get read(): string[] { return [...this.inputs.keys()]; }
   forked(world: World, was: CreatureStore, to: { world: World; store: CreatureStore }): Projection {
     const copy = new Projection(), store = to.store;
     if (this.seen !== world || this.store !== was || this.revision !== was.version) { return copy; }
@@ -58,14 +60,18 @@ export class Projection {
   // A save's facts as it is taken up: settled where it was kept whole by this engine, else checked against what its
   // creatures project (CreatureFacts.saved: the same, or stale and projected again).
   static restored(world: World, actors: readonly CampaignActor[], store: CreatureStore,
-    handed: { trusted?: boolean; settled?: boolean }): Projection | 'same' | 'stale' {
-    return handed.settled && handed.trusted ? Projection.settled(world, actors, store)
+    handed: { trusted?: boolean; settled?: boolean; projected?: readonly string[] }): Projection | 'same' | 'stale' {
+    return handed.settled && handed.trusted ? Projection.settled(world, actors, store, handed.projected)
       : CreatureFacts.saved(world, [...actors], store);
   }
-  static settled(world: World, actors: readonly CampaignActor[], store: CreatureStore): Projection {
-    const p = new Projection();
+  // projected: those it had read, where not all (a country kept, its kits' people joined unprojected: OR-8418); the
+  // rest stand unread, to be read whole when it is next refreshed.
+  static settled(world: World, actors: readonly CampaignActor[], store: CreatureStore, projected?: readonly string[])
+    : Projection {
+    const p = new Projection(), read = projected && new Set(projected);
     p.seen = world; p.store = store; p.revision = store.version; p.scanned = [...actors];
     for (const actor of actors) {
+      if (read && !read.has(actor.id)) { continue; }
       p.inputs.set(actor.id, { actor, members: actor.members.map(id => store.peek(id)),
         environment: Environment.of(world, actor.id) });
     }
