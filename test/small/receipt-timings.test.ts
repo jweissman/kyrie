@@ -6,9 +6,10 @@ import { Costs } from '../../src/costs';
 import type { PlaySession, Spent } from '../../src/session/play-session';
 
 // Every command's receipt says where its time went (the architecture review of 1 December): resolved, executed,
-// expanded, narrated, settled, checkpointed, projected and in the background, each charged once (a part within another
-// is charged to itself alone), so that the parts add up to no more than the request took whole; what comes after the
-// receipt (the frame, the game kept, what is reckoned ahead) charged to it by the host that does it.
+// expanded, narrated (and of the narrator's leaf, its glance apart: OR-8474), settled, checkpointed, projected and in
+// the background, each charged once (a part within another is charged to itself alone), so that the parts add up to no
+// more than the request took whole; what comes after the receipt (the frame, the game kept, what is reckoned ahead)
+// charged to it by the host that does it.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place byre "the byre" is room at 1, 0 indoors.
@@ -16,7 +17,8 @@ const yard = `
   Company party "You" of 1 at yard.
   Goal false.`;
 const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
-const parts: Spent[] = ['resolve', 'execute', 'expand', 'narrate', 'settle', 'checkpoint', 'project', 'background'];
+const parts: Spent[] = ['resolve', 'execute', 'expand', 'narrate', 'glance', 'settle', 'checkpoint', 'project',
+  'background'];
 const sum = (t: Record<Spent, number>) => parts.reduce((n, p) => n + t[p], 0);
 
 describe('a receipt\'s timings', () => {
@@ -31,7 +33,7 @@ describe('a receipt\'s timings', () => {
     const whole = performance.now() - began, t = s.receipts.at(-1)!.timings, costs = Costs.since(mark);
     expect(Object.keys(t).sort()).toEqual([...parts].sort());
     expect(parts.every(p => t[p] >= 0)).toBe(true);
-    for (const p of ['resolve', 'execute', 'narrate', 'settle', 'checkpoint', 'project'] as const) {
+    for (const p of ['resolve', 'execute', 'narrate', 'glance', 'settle', 'checkpoint', 'project'] as const) {
       expect(t[p]).toBeGreaterThan(0);
     }
     expect(sum(t)).toBeLessThanOrEqual(whole + 0.01);
@@ -46,8 +48,8 @@ describe('a receipt\'s timings', () => {
     const s = (await Tiny.start(yard, { party })).session, r = new Runner(s);
     r.said();
     await r.ask(JSON.stringify({ act: 'wait' }));
-    const t = s.receipts.at(-1)!.timings, projected = t.project, narrated = t.narrate;
-    expect([projected > 0, narrated > 0]).toEqual([true, true]);
+    const t = s.receipts.at(-1)!.timings, projected = t.project, narrated = t.narrate, glanced = t.glance;
+    expect([projected > 0, narrated > 0, glanced > 0]).toEqual([true, true, true]);
     r.idle();
     expect(t.background).toBeGreaterThan(0);
     expect(t.project).toBe(projected);

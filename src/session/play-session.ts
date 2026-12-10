@@ -1,6 +1,6 @@
 import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
-import { Costs } from '../costs';
+import { Costs, type Stage } from '../costs';
 import { Campaign, type CampaignEvent, type CampaignSave } from '../campaign/campaign';
 import type { Assembly } from '../campaign/load-cache';
 import type { BundleSource } from '../campaign/bundle-source';
@@ -98,11 +98,16 @@ export class PlaySession {
   // Work done for the last command after its receipt was written (its frame projected, the game kept, what is reckoned
   // ahead while the player reads), charged to that receipt (Receipt.timings); before any, to none. Nested, each part is
   // charged its own time alone: the narrator's leaf within a frame projected is narrated, not projected too.
+  // A part's stage of the world's costs charged apart from it: the glance within the narrator's leaf (Costs' glance,
+  // Glance.of), so that the telling and the glance are each measured (OR-8474).
+  private static readonly apart: Partial<Record<Spent, { stage: Stage; as: Spent }>> = {
+    narrate: { stage: 'glance', as: 'glance' } };
   spend<T>(spent: Spent, f: () => T): T {
-    const began = performance.now(), inner = this.within;
+    const began = performance.now(), inner = this.within, apart = PlaySession.apart[spent], was = apart && Costs.mark();
     try { return f(); } finally {
-      const ms = performance.now() - began;
-      this.spent(spent, ms - (this.within - inner)); this.within = inner + ms;
+      const ms = performance.now() - began, moved = apart ? Costs.since(was)[apart.stage]?.ms ?? 0 : 0;
+      this.spent(spent, ms - (this.within - inner) - moved); this.within = inner + ms;
+      if (apart && moved) { this.spent(apart.as, moved); }
     }
   }
   private within = 0;

@@ -14,9 +14,11 @@ export type Phase = 'resolved' | 'executed' | 'expanded' | 'told' | 'settled' | 
 // controller within it); expanded (the country beyond drawn and installed); narrated (what is told of it); settled
 // (its aims, after it and resumed); checkpointed (its step's digest, and the game kept by a host); projected (its
 // frame: the screen, the narrator's leaf, the question and its rows); and background (what is reckoned or prepared
-// ahead while the player reads). What comes after the receipt is written (projected, checkpointed by a host,
-// background) is charged to it by whoever does it (PlaySession.spend), as the work of the request it answers.
-export type Spent = 'resolve' | 'execute' | 'expand' | 'narrate' | 'settle' | 'checkpoint' | 'project'
+// ahead while the player reads); and, of the narrator's leaf, its glance apart (what the place offers at a glance,
+// its lead and its ways: Glance.of), so that the telling and the glance are each measured (OR-8474). What comes after
+// the receipt is written (projected, checkpointed by a host, background) is charged to it by whoever does it
+// (PlaySession.spend), as the work of the request it answers.
+export type Spent = 'resolve' | 'execute' | 'expand' | 'narrate' | 'glance' | 'settle' | 'checkpoint' | 'project'
   | 'background';
 export type Timings = Record<Spent, number>;
 // act: the act committed, by its one identity, as the campaign's event carried it out (CampaignEvent.act, OR-7968):
@@ -35,8 +37,8 @@ export class OpenCommand {
   readonly timings: Timings;
   // resolved: what resolving it took, before it was open.
   constructor(readonly id: string, resolved = 0) { this.timings = { ...OpenCommand.none, resolve: resolved }; }
-  static readonly none: Readonly<Timings> = { resolve: 0, execute: 0, expand: 0, narrate: 0, settle: 0, checkpoint: 0,
-    project: 0, background: 0 };
+  static readonly none: Readonly<Timings> = { resolve: 0, execute: 0, expand: 0, narrate: 0, glance: 0, settle: 0,
+    checkpoint: 0, project: 0, background: 0 };
   // A part of it done and timed: charged to its receipt.
   time<T>(spent: Spent, f: () => T): T {
     const began = performance.now();
