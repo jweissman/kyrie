@@ -74,6 +74,16 @@ describe('a coloured claim\'s grounds', () => {
     Grounds.mode = 'strict';
     expect(() => t.look()).toThrow(/t__eamon_barrow knowledge "Ask about the king-barrow": names king, barrow/);
   });
+  // One campaign's strict grounds are its own (OR-8435): a strict walk (a pin's, PlayTool's --strict-atlas) set the
+  // process's mode and left it, and every campaign after it in the process failed its glances (the undercroft's
+  // opening pin, then the contested opening's: "names get, which nothing the company has met names").
+  it('holds one campaign to strict grounds, and the next in the process to its own', async () => {
+    const strict = await start(), after = await start();
+    strict.campaign.grounds = 'strict';
+    expect(() => strict.look()).toThrow(/t__eamon_barrow knowledge/);
+    expect(Grounds.mode).toBe('production');
+    expect(() => after.look()).not.toThrow();
+  });
   it('says one perceived a place off is perhaps someone who might go with you, the way to her no more', async () => {
     const t = await Tiny.start(world(''), { horizon: ['canon'],
       party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior' }] });
