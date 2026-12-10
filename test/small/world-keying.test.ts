@@ -112,4 +112,19 @@ describe('a world new to keep, keyed a part at a time', () => {
         .toEqual(t.session.checkpoint(true).save.state.world);
       expect(t.session.keeping(undefined)).toBeUndefined();
     });
+  // Keeps under way at once each packed the same world again (13 December: a new life's world, sixteen megabytes,
+  // packed three times over its first acts, a second and more of the worker's each): packed once for all of them,
+  // and a packing that failed packed again by the keep tried after it.
+  it('packs a world once for every keep that sends it, and again after a packing that failed', async () => {
+    let packs = 0, fail = true;
+    spyOn(SaveCodec, 'pack').mockImplementation((text: string) => {
+      packs++;
+      return fail ? Promise.reject(new Error('full')) : Promise.resolve(`gz1:${text.length}`);
+    });
+    const world = { key: 'k', part: [], index: 0, shape: 0, kept: false, text: 'x'.repeat(10) } as never;
+    await expect(WorldKeying.packed(world)).rejects.toThrow('full');
+    fail = false;
+    const [a, b] = await Promise.all([WorldKeying.packed(world), WorldKeying.packed(world)]);
+    expect([a, b, packs]).toEqual(['gz1:10', 'gz1:10', 2]);
+  });
 });
