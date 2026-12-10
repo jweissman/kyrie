@@ -135,7 +135,13 @@ Feature: Lore, history and the codex
       something may show its note, which stays until the player directs attention elsewhere; it never flickers with
       the pointer, an animation or a recomposition, and retains the last meaningful object of attention | the owner, 2
       December (doc/design/direction-2026-12-02-grammar.md)
-    Status: open (2 Dec)
+    Spec: test/class-page-browser.test.ts
+    In: the class page as an instrument
+    Test: holds the note through the pointer leaving, the turn ending and the window resized; follows attention
+    Status: closed (13 Dec): creation's encyclopedia note keeps the last card attended (CallingNote.useKept), held
+      through the pointer leaving, the wheel's turn ending and the window resized, and following attention to the row
+      the hand rests on; the browser spec green at 1280, 1366 and 390, its stale claims (parchment, six callings)
+      brought to the dark glass ruling and the country's five
     How: the note keyed to the engine's attended object, not to hover; a browser spec through pointer-leave,
       animation end and recomposition
     When: the grammar of the interface, filed 2 Dec
