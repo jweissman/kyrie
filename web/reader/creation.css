@@ -238,7 +238,11 @@
    begun is a press back to it. The calling taken stands beside its phase as its tiny figure (the owner, 29 November:
    "tiny icons, indicators in the rail where the person is being built"), the design system's figure at its tiny size, 16 px, a quarter of its cell
    (OR-2512). On a phone in the question's flow, only the phase it stands at named: the ticks say how far remains. */
-.stages-rail { position: absolute; left: 10%; top: calc(var(--page-top) - 30px); z-index: 1; }
+/* Its own room above the page's title, never on it (the owner's playtest, 12 December, night, OR-8369: at 30 px above
+   the title, the marker's 34 had run its name into "Choose your calling"). It stands at the safe zone's top, and the
+   making's pages begin lower by the room it needs (.composed's --page-top). */
+.composed { --page-top: calc(var(--safe-t) + 48px); }
+.stages-rail { position: absolute; left: 10%; top: var(--safe-t); z-index: 1; }
 .stages-rail ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
 .stages-rail li > :is(button, .stage-mark) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0;
   padding: 0; border: 0; background: none; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
@@ -251,8 +255,8 @@
 .stages-rail .stage-ticks i { border-width: 1.5px; width: 6px; height: 6px; }
 .stages-rail .stage-ticks i[data-step="here"] { width: 9px; height: 9px; border-color: var(--ivory); background: var(--ivory); }
 /* Where the making stands, said plainly (the external critique of 3 December, OR-7503: a small dot had been all of it):
-   the stage's name ruled under in its ink, neutral, never an Atlas colour. */
-.stages-rail li[data-stage="here"] .stage-name { box-shadow: 0 2px 0 var(--ivory); padding-bottom: 3px; }
+   the stage's name in its ink beside its full pip, neutral, never an Atlas colour; no rule under it (OR-8369: the pip
+   and the word already say it). */
 .stages-rail .stage-name { display: flex; align-items: center; gap: 6px; min-height: 16px; }
 .stages-rail .stage-figure { color: inherit; }
 .stages-rail li[data-stage="done"] > * { color: var(--dim); }
@@ -260,7 +264,7 @@
 .stages-rail button { cursor: pointer; }
 .stages-rail li > button:is(:hover, :focus-visible) { color: var(--ivory); }
 @media (max-width: 760px) {
-  .stages-rail { position: relative; inset: auto; padding: 0 var(--safe-r) 8px var(--safe-l); }
+  .stages-rail { position: relative; inset: auto; padding: 0 var(--safe-r) 16px var(--safe-l); }
   .stages-rail ol { gap: 8px 12px; }
   .stages-rail li:not([data-stage="here"]) .stage-name > span { display: none; }
 }
@@ -344,6 +348,9 @@
 }
 @media (orientation: portrait) and (min-width: 761px) {
   .composed .creation-cards { top: auto; left: var(--safe-l); right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 96px); }
+  /* One line, however many (six ancestries): set from the foot, a second line had grown up over how a choice is made
+     (the geometry census at 820 by 1180). */
+  .composed .creation-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   /* Under the menu's column (its question's telling, five rows' height and how a choice is made), never over it. */
   .composed .creation-book { top: calc(var(--page-top) + 64px + var(--choice-h) * 5 + 200px); left: var(--safe-l);
     right: var(--safe-r); width: auto; bottom: calc(var(--safe-b) + 72px); }
@@ -633,7 +640,7 @@
     flex-direction: column; align-items: stretch; }
   .composed[data-instrument="emblems"] :is(.stages-rail, .ask) { position: relative; inset: auto; flex: none; width: auto;
     max-width: none; padding: 0 var(--safe-r) 0 var(--safe-l); }
-  .composed[data-instrument="emblems"] .ask { padding-top: 8px; }
+  .composed[data-instrument="emblems"] .ask { padding-top: 16px; }
   .composed[data-instrument="emblems"] .calling-wheel { position: relative; inset: auto; flex: none;
     height: clamp(150px, 24vh, 300px); margin: 6px var(--safe-r) 8px var(--safe-l); }
   .composed[data-instrument="emblems"] .composed-col { position: relative; inset: auto; flex: 1 1 auto; min-height: 0;
