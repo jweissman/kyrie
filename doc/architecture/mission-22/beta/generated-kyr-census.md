@@ -209,3 +209,24 @@ fenced Kyr apart):
 test/scene-values-census). The largest next cuts by that count: the EVENT pages' Rules (2554), then the acts' Kyr in
 place and guarded changes as values, then the cast's Persons.
 
+## The rules pages tell by (rules-1210, OR-8396)
+
+An EVENT page's rule and a talk's opening rule are Rules of values where all they do is. Counted again:
+
+| Kind | As values | As Kyr |
+|---|---:|---:|
+| Action | 77 | 231 |
+| Topic | 1437 | 447 |
+| Observe | 2542 | 1 |
+| Event | 32 | 0 |
+| Rule | 864 | 1692 |
+| Place | 4 | 0 |
+| Thing | 0 | 317 |
+
+Written as Kyr, of these kinds: 3550 -> 2688. Read back 123 -> 121. What is left of the Rules (1692), and most of the
+Actions and Topics, is one thing: an author's Kyr written in place as an act (`(Assert …)` 1938 times in the corpus,
+`(Retract …)` 780, `(Increase …)` 445, `(Set …)` 387, `(Decrease …)` 149, `(If …)` 34), the raised adventures' way of
+saying what an act does. The dialect keeps it as text by design. Reading it into values would be reading only what an
+author wrote, so it is allowed, and it would retire most of what is left: the decision for the next cut, before the
+cast's Persons.
+

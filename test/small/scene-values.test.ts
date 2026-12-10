@@ -34,7 +34,10 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'things: lamp (the lamp)
   '    MOLL. Guard! (+1 gold) -> back',
   // And a predicament's choices (OR-8395): one with someone, a check its phrase puts, and what a failure tells.
   '---', 'SITUATION the-lock at cell with moll', 'A lock, rusted.', '> Ask Moll to pick it: She tries. (check lockwork lock)',
-  'OTHERWISE:', '*It holds.*', '> Leave it -> the hall', '> Wait it out', 'LATER.', '*Footsteps go by.*'].join('\n');
+  'OTHERWISE:', '*It holds.*', '> Leave it -> the hall', '> Wait it out', 'LATER.', '*Footsteps go by.*',
+  // And the rules a page tells by (OR-8396): a talk's opening, an EVENT page heard where it holds, once.
+  '---', 'SCENE ask-moll at cell with moll', 'MOLL. You again.', 'PROTAGONIST. Me again.', 'MOLL. Sit.',
+  '---', 'EVENT the-bell at cell once when the cell is dark', '*A bell, far off.* (Moll is free) (+1 gold)'].join('\n');
 const lowered = (asText: boolean): string => {
   ModuleSource.asText = asText;
   try { return SceneLowering.lower([{ file: 'cell.scene', text: script }], phrases).modules[0]!.kyr; }
@@ -51,8 +54,9 @@ describe('the scene lowering\'s head, as values', () => {
     expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual([
       'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
       'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
-      'Initially', 'Initially', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe', 'Observe',
-      'Place', 'Place', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Thing', 'Topic']);
+      'Initially', 'Initially', 'Measure', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe',
+      'Observe', 'Place', 'Place', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Rule', 'Rule',
+      'Rule', 'Thing', 'Topic', 'Topic']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];

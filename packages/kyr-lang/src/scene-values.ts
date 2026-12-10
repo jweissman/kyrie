@@ -149,6 +149,21 @@ export class SceneValues {
     return resolve ? ['resolve', { kind: 'call', name: resolve[1]!, args: resolve[2]!.split(',').map(x => x.trim())
       .filter(Boolean) }] : undefined;
   }
+  // A rule a page tells by (an EVENT page, a talk's opening: OR-8396), the parser's own field: heard at its place or
+  // within its region, once, what it says, what it does. Its Kyr, written here from the same, is its twin's words;
+  // one that does what is not all values (effects: none) is its Kyr.
+  static told(r: { id: string; when: string; once: boolean; discuss: string[]; heard?: string; say?: string;
+    effects?: Change[] }): string {
+    const kyr = `Rule ${r.id}${r.heard ? ` ${r.heard}` : ''} when ${r.when}${r.once ? ' once' : ''}`
+      + `${r.say !== undefined ? ` says ${JSON.stringify(r.say)}` : ''} { ${r.discuss.join(' ')} }`;
+    const heard = r.heard ? /^heard (at|within) (\w+)$/.exec(r.heard) : undefined;
+    if (!r.effects || (r.heard && !heard) || /\{\w+\}/.test(r.when)) { return kyr; }
+    const value = { id: r.id, when: this.condition(r.when), effects: Guards.read(`Rule ${r.id}`, r.effects),
+      ...heard ? { place: heard[2]!, anchor: heard[1]!, heard: true } : {},
+      ...r.say !== undefined ? { say: r.say } : {},
+      ...r.once ? { once: true } : {} };
+    return ModuleSource.field({ field: 'rule', value }, kyr, this.of('Rule'));
+  }
   // A place of the script's sets (## Places), the parser's own field for its line (OR-8395).
   static place(id: string, name: string): string {
     return ModuleSource.field({ field: 'place', value: { id, name, type: 'place', space: { kind: 'room' } } },

@@ -219,9 +219,12 @@ export class ScenePages {
     this.emit(at, page.line, SceneValues.measure(`${at.page}_beat`, []));
     if (opening) {
       const o = this.outcome(turns[0]!, party);
-      this.emit(at, page.line, `Rule ${at.page}${head.at ? ` heard at ${head.at}` : head.heard ? ` ${head.heard}` : ''} when `
-        + `${[...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == 0`].join(' and ')}`
-        + `${o.told.text ? ` says ${this.quoted(o.told.text)}` : ''} { Set ${beat} to 1. ${o.success.join(' ')} }`);
+      // A talk's opening, as values where all it does is (OR-8396): its beat set on, and what its lines do.
+      const first = SceneValues.set(`${at.page}_beat`, [], 1), heard = head.at ? `heard at ${head.at}` : head.heard;
+      this.emit(at, page.line, SceneValues.told({ id: at.page, ...heard ? { heard } : {}, once: false,
+        when: [...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == 0`].join(' and '),
+        ...o.told.text ? { say: o.told.text } : {}, discuss: [SceneValues.said(first), o.success.join(' ')],
+        ...o.changes ? { effects: [first, ...o.changes] } : {} }));
     }
     let last = this.firstSpeaker(turns[0]!, at) ?? head.with;
     for (const [i, turn] of turns.slice(1).entries()) {
@@ -245,9 +248,10 @@ export class ScenePages {
   private static event(page: ScenePage, head: Head, at: PageWhere): void {
     const party: PageWhere = { ...at, who: 'party' }, o = this.outcome(page.beats, party);
     const anchor = head.heard ?? (head.at ? `heard at ${head.at}` : '');
-    this.emit(at, page.line, `Rule ${at.page}${anchor ? ` ${anchor}` : ''} when ${[...this.conditions(head, at, 'party'), ...o.acts.needs]
-      .join(' and ') || 'true'}${head.once ? ' once' : ''}${o.told.text ? ` says ${this.quoted(o.told.text)}` : ''}`
-      + ` { ${o.success.join(' ')} }`);
+    // As values where all it does is (OR-8396): its moves, its acts' changes, its pages opened.
+    this.emit(at, page.line, SceneValues.told({ id: at.page, ...anchor ? { heard: anchor } : {},
+      when: [...this.conditions(head, at, 'party'), ...o.acts.needs].join(' and ') || 'true', once: head.once,
+      ...o.told.text ? { say: o.told.text } : {}, discuss: o.success, ...o.changes ? { effects: o.changes } : {} }));
   }
   private static ending(page: ScenePage, head: Head, at: PageWhere): void {
     const title = /^:\s*(.*?)\s*(?:\bwhen\b.*)?$/.exec(page.head)?.[1];

@@ -867,3 +867,18 @@ Feature: Architecture and layers
       Persons are not yet values: their parts read the vocabulary (pronouns, manners as entities), the next step
     When: M22-beta, Instruments
 
+  @OR-8396 @P2 @requirement
+  Scenario: The rules an EVENT page and a talk's opening tell by, handed to the compiler as values
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: writes no Kyr for its head, and the module is the same fact for fact as its Kyr would make it
+    Sources: OR-8390's order (the coordinator's round 16, 10 December)
+    Status: closed (10 Dec, rules-1210): an EVENT page's rule and a talk's opening rule are the parser's own Rule
+      (SceneValues.told: heard at its place or within its region, once, what it says, what it does), where all it does
+      is values; the module fact for fact as its Kyr's (test/small/scene-values: an EVENT page heard where it holds,
+      once; a talk's opening). Over the corpus, Rules 2 -> 864 as values; 1692 remain Kyr, each one that does with an
+      author's Kyr in place (`(Assert …)`, `(Retract …)`, `(Increase …)`, `(Set …)`, `(If …)`: some 3700 such acts in
+      the raised adventures' scripts), which the dialect keeps as text by design. The count of what is written as Kyr
+      3550 -> 2688; read back 123 -> 121
+    When: M22-beta, Instruments
+
