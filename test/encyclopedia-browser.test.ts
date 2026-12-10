@@ -54,13 +54,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     const page = await browser.newPage({ viewport: { width, height } }), errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(`file://${join(site, 'encyclopedia', 'index.html')}`);
-    // The title page: its lede in ink on the paper.
-    const title = await Book.read(page, '.landing .lede');
-    expect(title.contrast).toBeGreaterThanOrEqual(7);
-    expect(title.wide).toBe(false);
     await Book.shot(page, `${width}x${height}-title`);
+    // The title page asks which book (OR-8503); a book's page its lede in ink on the paper, then its index.
+    const chapters: string[] = [];
+    for (const book of ['players', 'bestiary']) {
+      await page.goto(`file://${join(site, 'encyclopedia', `${book}.html`)}`);
+      const lede = await Book.read(page, '.landing .lede');
+      expect(lede.contrast).toBeGreaterThanOrEqual(7);
+      expect(lede.wide).toBe(false);
+      chapters.push(...await page.locator('.contents a.chapter').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).href)));
+    }
     // A chapter with pictures: the creatures.
-    const chapters = await page.locator('.contents a.chapter').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).href));
     expect(chapters.length).toBeGreaterThan(2);
     let pictured = '';
     for (const href of chapters) {
@@ -74,15 +78,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     expect(entry.size).toBeGreaterThanOrEqual(16);
     expect(entry.measure).toBeLessThanOrEqual(90);
     expect(entry.wide).toBe(false);
-    // The plate settled onto the paper (the owner, 29 November: "bound off with as few borders as we can"): keyed by
-    // its sheet's ground and multiplied into the paper, no frame; and never faded or feathered at its edge (the owner,
-    // 2 December: "should never be faded out/feathered on top").
+    // The plate printed on the paper in its ink (OR-8507: scripts/ink-plates.py), laid as it is: no blend or filter,
+    // no frame (the owner, 29 November: "bound off with as few borders as we can"), and never faded or feathered at its
+    // edge (the owner, 2 December: "should never be faded out/feathered on top").
     const plate = await page.locator('.entry .painting').first().evaluate(e => {
       const s = getComputedStyle(e);
-      return { blend: s.mixBlendMode, keyed: /url\(.*plate-(warm|cream)/.test(s.filter),
+      const ink = /\/paintings\/ink\/.+\.png$/.test((e as HTMLImageElement).src);
+      return { blend: s.mixBlendMode, filter: s.filter, ink,
         framed: s.borderTopStyle !== 'none', feathered: /gradient/.test(`${s.maskImage} ${s.webkitMaskImage}`) };
     });
-    expect(plate).toEqual({ blend: 'multiply', keyed: true, framed: false, feathered: false });
+    expect(plate).toEqual({ blend: 'normal', filter: 'none', ink: true, framed: false, feathered: false });
     await page.locator('.entry .painting').first().scrollIntoViewIfNeeded();
     await Book.shot(page, `${width}x${height}-chapter`);
     // Dark mode asked for: the book stays light by design, and as legible.
