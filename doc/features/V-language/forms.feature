@@ -942,7 +942,7 @@ Feature: Authoring forms and their lint
       handings in 34, 88 things used up), so the gold's continuity to its destination is the form's, checked, and the
       economy's census reads every price from one place | kyr-corpus-anatomy-1201.md §5.5
     Status: open (1 Dec)
-    Note: 13 Dec, the scene dialect already says prices (218 "for N coin", 33 "(pay N gold"); first check whether they lower to one form the economy reads (language-unblock-2026-12-13.md)
+    Note: 13 Dec, checked: the dialect's 218 "for N coin" are a cast's stock (Sells, already a form); an act's price is still a phrase (33 "(pay N gold") or hand-written Kyr, so the form is wanted for acts in both (language-unblock-2026-12-13.md)
     When: M22-beta, Instruments
 
   @OR-6505 @P3 @direction

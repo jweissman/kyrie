@@ -42,13 +42,13 @@ with what blocks it, its smallest first slice, the oracle that proves the slice 
 
 ## OR-6504: an act's price said once (P3)
 
-- **Today:** the scene dialect already says prices in words: "for N coin" in 218 choices, "(pay N gold" in 33.
-- **Risk to check first:** whether those lower to one form the economy can read (a price with its payee), or still to
-  hand-written guards and changes. If the latter, the gold's continuity to its destination (the trust contract) is
-  checked per author, not by the form.
-- **First slice:** read the dialect's price lowering. If it is already one form, add the census that reads every price
-  from it, and close the dialect half. Then the same form for Kyr Actions and Topics (`for <n> gold`, `using up
-  <kind>`).
+- **Today, checked 13 December:** the dialect's 218 "for N coin" are a cast's stock (`Sells rations for 2 coin from
+  6`), which is already one structured form, the shop's. An act's price in the dialect is a phrase, "(pay N gold"
+  (33), and in Kyr a hand-written guard and changes (323 guarded prices in 54 owners on 1 December). So the form the
+  row asks for exists for selling, and for acts in neither language.
+- **First slice:** `for <n> gold` on a dialect choice (paid to the one it is with, or spent), lowered to the guard and
+  the changes the phrase writes today; the 33 phrases moved to it. Then the same on Kyr Actions and Topics, and `using
+  up <kind>`.
 - **Oracle:** a gold census: every price paid reaches its payee or the void, by the form, over the corpus.
 
 ## OR-5201: the page and the engine reading meaning from words (P2, defect)
