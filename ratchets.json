@@ -405,7 +405,7 @@
   "layers.src/presentation/company-preview.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/presentation/danger-sense.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/presentation/headings.ts -> src/world/authored-land": {"direction":"min","value":1},
-  "layers.src/presentation/headings.ts -> src/world/vantage": {"direction":"min","value":1},
+  "layers.src/presentation/headings.ts -> src/world/vantage": {"direction":"min","value":0},
   "layers.src/presentation/mechanics-text.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/presentation/overland.ts -> data/generation/scenes/tracts.json": {"direction":"min","value":1},
   "layers.src/presentation/prose-lint.ts -> data/editorial/prose-lint.json": {"direction":"min","value":1},
