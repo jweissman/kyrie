@@ -514,6 +514,34 @@ Feature: Start-up and loading
       inputs kept with it, so that the last install reads again only those a remedy helps
     When: M22-beta, Instruments
 
+  @OR-8417 @P2 @requirement
+  Scenario: A kept start's creature facts held to a whole projection of its world
+    Spec: test/country-snapshot.test.ts
+    In: a life begun into a country kept
+    Test: is the same world, act by act, as one drawn whole
+    Sources: OR-7850's projection cut (the coordinator's round 23, 10 December)
+    Status: closed (10 Dec, projected-1210): at the first frame of a life drawn whole, of the life that kept the
+      country and of one begun into it, every actor projected afresh changes nothing of the world (Projection.
+      against: none missing, none extra, the world as it is); it failed the relief-only re-reading below before
+      the country was kept projected, 2,743 facts missing (able(arcology__ass) …), as the row's narrower attempt had
+    When: M22-beta, Instruments
+
+  @OR-8418 @P2 @requirement
+  Scenario: A remedy a company brings re-reads only what relieves whom it helps
+    Spec: test/country-snapshot.test.ts
+    In: a life begun into a country kept
+    Test: is the same world, act by act, as one drawn whole
+    Sources: OR-7850's projection cut (the coordinator's round 23, 10 December)
+    Status: closed (10 Dec, projected-1210): at a kept start's last install 232 of the country's 315 actors were read
+      again whole for one reason, an elixir of strength and a fireproof salve in the company's part, remedies that would
+      help anyone (Redeclared.relieved); for those, only what relieves them is read again (CreatureFacts' relieving,
+      all a whole projection changes of them), and the country is kept with every actor projected (CountryCache.keep),
+      so that its kits' people, never projected, are not taken as projected when it is restored settled. Oracle at
+      none (OR-8417); the walk's 30 lines digest for digest. start-stages --kept, five runs, alternated with
+      writings-1210: project 147/155 -> 99/96 ms, who comes installed 702/695 -> 657/644, to the first frame 1537/1519
+      -> 1505/1478. The life that first keeps a country pays the projection once: 3405-3420 -> 3450-3498 ms
+    When: M22-beta, Instruments
+
   @OR-7851 @P3 @requirement
   Scenario: The countries kept on disk let go when the tree moves on
     Wanted: Each country kept is some 1.7 MB (the campaign and the region's writings, gzipped) under the tree's content

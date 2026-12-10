@@ -58,11 +58,20 @@ export class Redeclared {
   }
   // Whether an actor's facts read what the installation declares otherwise (see between).
   static reads(joined: Joined, actor: CampaignActor, members: readonly Creature[], at: Standing): boolean {
+    return this.others(joined, actor, members, at) || this.relieved(joined, members);
+  }
+  // Whether it reads the installation's declarations for anything but a remedy it adds (see relieved).
+  static others(joined: Joined, actor: CampaignActor, members: readonly Creature[], at: Standing): boolean {
     return (joined.company && !!actor.player) || members.some(c => joined.references.has(c.id)
       || (!!c.classId && joined.callings.has(c.classId)) || joined.ancestries.has(c.raceId)
-      || (!!joined.items.size && (c.state.inventory ?? []).some(i => joined.items.has(i.id)))
-      || joined.remedies.some(r => CreatureFacts.helps(r, c)))
+      || (!!joined.items.size && (c.state.inventory ?? []).some(i => joined.items.has(i.id))))
       || (!!joined.capabilities.length && this.capable(joined.capabilities, actor, members, at));
+  }
+  // Whether a remedy it adds would help one of them: of all their facts, only what relieves them (CreatureFacts'
+  // relieves) reads it (OR-8418: an elixir of strength or a salve a company brings had read every actor of a kept
+  // country again, 232 of its 315, for the one relation).
+  static relieved(joined: Joined, members: readonly Creature[]): boolean {
+    return members.some(c => joined.remedies.some(r => CreatureFacts.helps(r, c)));
   }
   // Whether it has, is granted, brings or could take up a capability added: else it is written of it as it was, not
   // capable (CreatureFacts.capabilities, schooling).
