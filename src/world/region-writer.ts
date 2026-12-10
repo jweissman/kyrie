@@ -197,10 +197,11 @@ export class RegionWriter {
     for (const line of [...own, ...body.filter(l => !RegionWriter.ownKind.test(l))]) {
       if (depth === 0 && ended && size > 40000) { parts.push([]); size = 0; }
       // (A declaration made as a value counted as its Kyr, so that the files part where the text's would.)
-      parts.at(-1)!.push(line); size += ModuleSource.is(line) ? ModuleSource.read(line).kyr.replace(/\n/g, '').length
-        : line.length;
-      depth += RegionWriter.braces(line);
-      ended = /[.}]$/.test(line.trim()) || line.trim().startsWith('//');
+      const value = ModuleSource.is(line);
+      parts.at(-1)!.push(line); size += value ? ModuleSource.width(line) : line.length;
+      depth += value ? 0 : RegionWriter.braces(line);
+      // A value is a whole declaration, as its Kyr's line ends one.
+      ended = value || /[.}]$/.test(line.trim()) || line.trim().startsWith('//');
     }
     // What a writer declared as values (ModuleSource) goes beside its file, not in it: its declarations, each at the
     // character its line would have begun at (nothing of it in the text), and their Kyr for inspection, never parsed

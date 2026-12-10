@@ -57,7 +57,7 @@ export class RegionQuarters {
   }
   // Lines as their Kyr, a value's by its Kyr.
   private static text(lines: string[]): string[] {
-    return lines.map(l => ModuleSource.is(l) ? ModuleSource.read(l).kyr : l);
+    return ModuleSource.text(lines);
   }
   // Each town of the country with its quarters laid, where it has places enough for them.
   private static towns(region: Region, kyr: string[]): [Region['settlements'][number], Record<string, Laid>][] {

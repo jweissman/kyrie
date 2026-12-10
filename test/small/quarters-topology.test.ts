@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RegionQuarters } from '../../src/world/region-quarters';
 import type { Region } from '../../src/world/region-writer';
+import { ModuleSource } from 'kyr-lang';
 
 // Ways follow topology (the owner, 9 December: "we should never show more than four items" on a page; OR-8098's
 // remainder, OR-8006's root): a town's places in a quarter apart from the green open off that quarter's heart, never
@@ -50,7 +51,7 @@ describe('a town\'s ways follow its quarters', () => {
     const green = Object.values(ways).filter(s => s.includes(`${t}_green`)).length;
     expect(green).toBe(4);
     expect(laid).toContain(`  Place ${t}_q_market_way "the market street" is room within ${t}.`);
-    expect(laid.some(l => l.includes(`heartOf(${t}_q_market, ${t}_q_market_way)`))).toBe(true);
+    expect(ModuleSource.text(laid).some(l => l.includes(`heartOf(${t}_q_market, ${t}_q_market_way)`))).toBe(true);
   });
   it('does so for the company\'s part too: the corn-store off the market street, the Hall off the fields', () => {
     const ways = sides(RegionQuarters.repointed(region, body, company));

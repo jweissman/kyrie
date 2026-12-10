@@ -38,7 +38,7 @@ export class HexCensus {
   // The declarations a writer's lines make: a line at the module's indent begins one, deeper lines continue it.
   static declarations(lines: readonly string[]): string[] {
     const out: string[] = [];
-    for (const line of lines.map(l => ModuleSource.is(l) ? ModuleSource.read(l).kyr : l)) {
+    for (const line of lines.map(l => ModuleSource.is(l) ? ModuleSource.twin(l) : l)) {
       for (const part of line.split('\n')) {
         if (/^ {2}\S/.test(part) || !out.length) { out.push(part); } else { out[out.length - 1] += `\n${part}`; }
       }
