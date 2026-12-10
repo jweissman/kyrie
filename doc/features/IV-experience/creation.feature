@@ -692,7 +692,12 @@ Feature: Character creation
   @OR-8378 @P1 @requirement
   Scenario: Creation measured by its presses, and a proposed character to begin from
     Wanted: The presses creation takes (taps, holds, long holds) counted on the reference walk and held by a ratchet that only falls; creation able to begin by proposing a whole character, its details shown and each changeable, unlike a cold start which shows none. Acceptance: the census in test/small; the proposed character taken in one press | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
-    Status: open (12 Dec)
+    Spec: test/small/creation-presses.test.ts
+    In: the presses creation takes
+    Test: are no more than the count kept, each step taken by its own press
+    Status: closed (13 Dec): the reference walk's presses counted (CreationPresses) and held by ratchets.json's
+      creation.presses: nine, a tap, seven holds and the long hold that makes the life; the proposed character to
+      begin from split to OR-8427
     When: M22-beta, Game
 
   @OR-8424 @P1 @requirement
@@ -706,4 +711,10 @@ Feature: Character creation
     Wanted: A census of pages whose content runs past the frame (a slot's scrollHeight over its clientHeight, or content cut by its box), read on the contact sheets' walks at 1280, 820 and 390, held by a ratchet that only falls and at zero for creation. Split from OR-8371 (its calling note closed 13 December) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Status: open (13 Dec)
     When: M22-beta, Instruments
+
+  @OR-8427 @P1 @requirement
+  Scenario: Creation begins by proposing a whole character, each detail shown and changeable
+    Wanted: Creation able to begin from a proposed character: the life drawn whole (people, sign, calling, before, trade, perk, name), its details shown and each changeable by going to its step, taken by the long hold alone, unlike a cold start which shows none. Its fall is held by creation.presses (OR-8378: nine on the reference walk). Acceptance: the proposed life set out in two presses or fewer; the census's count falls | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
+    Status: open (13 Dec)
+    When: M22-beta, Game
 
