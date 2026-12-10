@@ -92,7 +92,7 @@ export class Consequences {
       // the Third Night's 16), with nothing to park in a room first.
       const made = this.made(world, given, creatures, changes), item = made?.id ?? given;
       const kind = made?.kind ?? world.one('itemKind', item), taker = members.find(id => this.up(creatures.get(id)));
-      const owner = creatures.snapshot.find(c => c.state.inventory?.some(i => i.id === item))?.id;
+      const owner = creatures.live.find(c => c.state.inventory?.some(i => i.id === item))?.id;
       if (!kind || !taker || (owner && members.includes(owner))) { continue; }
       const label = made ? world.module.entities.find(e => e.id === given)?.name ?? given
         : ObservationText.label(world, item);
@@ -139,9 +139,9 @@ export class Consequences {
   // A new one of a kind given, named for its kind, with an id of its own.
   // Two of a kind given at once are two (a priest's two draughts had been one): the ids made already in this giving,
   // whose kinds are among its changes, are taken too.
-  private static made(world: World, given: string, creatures: { snapshot: Creature[] }, changes: Change[]) {
+  private static made(world: World, given: string, creatures: { live: readonly Creature[] }, changes: Change[]) {
     if (world.module.entities.find(e => e.id === given)?.type !== 'itemkind') { return undefined; }
-    const ids = new Set([...creatures.snapshot.flatMap(c => (c.state.inventory ?? []).map(i => i.id)),
+    const ids = new Set([...creatures.live.flatMap(c => (c.state.inventory ?? []).map(i => i.id)),
       ...changes.filter(c => c.kind === 'assert' && c.call.name === 'itemKind').map(c => c.call.args[0]!)]);
     let n = 1;
     while (ids.has(`${given}_given${n}`)) { n++; }

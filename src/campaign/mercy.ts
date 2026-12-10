@@ -13,7 +13,7 @@ export class Mercy {
     const fought = new Set(at.combat.flatMap(e => e.type === 'action' ? [e.command.actor] : []));
     const captor = Object.entries(at.inhabitants).find(([group, members]) => members.some(m => fought.has(m))
       && world.test(ModuleWriter.call('takesPrisoners', group)))?.[0];
-    const fallen = at.partyIds.filter(id => creatures.snapshot.find(c => c.id === id)?.state.hp === 0);
+    const fallen = at.partyIds.filter(id => creatures.live.find(c => c.id === id)?.state.hp === 0);
     if (!captor || fallen.length < at.partyIds.length) { return undefined; }
     const lease = creatures.acquire(fallen);
     try {

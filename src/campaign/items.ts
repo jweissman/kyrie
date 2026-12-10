@@ -26,7 +26,7 @@ export class Items {
     : CombatEvent[] {
     const { id, definition, label } = item;
     store.catalog.get(definition);
-    if (store.snapshot.some(c => c.state.inventory?.some(i => i.id === id))) { throw new Error('Item already owned'); }
+    if (store.live.some(c => c.state.inventory?.some(i => i.id === id))) { throw new Error('Item already owned'); }
     const lease = store.acquire([owner]);
     try {
       const creature = lease.creatures[0]!;
