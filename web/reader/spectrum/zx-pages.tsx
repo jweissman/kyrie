@@ -58,6 +58,9 @@ export class ZxPages {
       ...e.scores ? [said(e.scores.map(([k, v]) => `${k.toUpperCase()} ${v > 0 ? `+${v}` : v < 0 ? `-${-v}` : '0'}`).join('  '))] : [],
       ...(e.statbox ?? []).map(([k, v]) => said(`${k}: ${v}`)),
       ...(e.levels ?? []).map(l => said(`Level ${l.level}: ${[l.casts, ...l.gains].filter(Boolean).join('; ') || '-'}`, 'how')),
+      // A people's gifts by birth and what it gives (OR-2901: the ancestries' and the perks' pages in the frame too).
+      ...(e.groups ?? []).flatMap(g => [said(g.heading, 'line'), ...g.rows.map(r => said(`${r.name}. ${r.line}`))]),
+      ...[...e.gives ?? [], ...e.facts].map(([k, v]) => said(`${k}: ${v}`)),
       ...(e.text ?? []).map(p => said(p.heading ? `${p.heading}. ${p.text}` : p.text, 'told')),
       ...e.ways?.length ? [said('Its ways', 'line'), ...e.ways.map(w => said(`${w.name}. ${w.line}`))] : []];
   }

@@ -33,7 +33,10 @@ export class BookPage {
         {page.line && <p className="book-line">{Typography.curl(page.line)}</p>}
         {page.waits && <p className="book-line" role="status">{page.waits}</p>}
         {leaf && <div className="creation-book book-sheet" data-region="leaf">
-          {leaf.entry.statbox && <CreationCards.Statbox entry={leaf.entry} />}
+          {/* A calling's statbox, else what a people or a perk gives (OR-2901), as creation's book draws them. */}
+          {leaf.entry.statbox ? <CreationCards.Statbox entry={leaf.entry} />
+            : (leaf.entry.scores || leaf.entry.groups?.length || leaf.entry.gives?.length)
+              && <CreationCards.Gives entry={leaf.entry} />}
           <CreationCards.Words entry={leaf.entry} />
           <CreationCards.Ways entry={leaf.entry} />
         </div>}

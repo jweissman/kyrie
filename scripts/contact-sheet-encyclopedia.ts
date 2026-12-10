@@ -51,7 +51,29 @@ export class SheetEncyclopedia {
     await cam.step('calling', `The book: a calling's page (${render})`, async () => {
       await SheetEncyclopedia.press(page, '[data-action="warrior"], [data-row="warrior"]'); await page.waitForTimeout(900);
     });
+    // The ancestries and the perks in the frame too (OR-2901): each chapter and a page of it, back by the four.
+    for (const [chapter, thing, said] of SheetEncyclopedia.chapters) {
+      await cam.step(chapter, `The book: the ${said} (${render})`, async () => {
+        await SheetEncyclopedia.back(page, 2, render);
+        await SheetEncyclopedia.press(page, `[data-action="${chapter}"], [data-row="${chapter}"]`); await page.waitForTimeout(900);
+      });
+      await cam.step(`${chapter}-page`, `The book: a page of the ${said} (${render})`, async () => {
+        await SheetEncyclopedia.press(page, `[data-action="${thing}"], [data-row="${thing}"]`); await page.waitForTimeout(900);
+      });
+    }
     await page.close();
+  }
+  static readonly chapters: [string, string, string][] = [['peoples', 'elf', 'ancestries'],
+    ['perks', 'haggler', 'perks']];
+  // Back by the page's own way back, so many times (a thing's page to its chapter, its chapter to the four); on the
+  // Spectrum by its key, Escape, as its rows are paged four at a time and the way back may stand under More.
+  private static async back(page: Page, times: number, render: string): Promise<void> {
+    for (let n = 0; n < times; n++) {
+      if (render === 'spectrum') { await page.keyboard.press('Escape'); } else {
+        await SheetEncyclopedia.press(page, '[data-action="back"], [data-row="back"]');
+      }
+      await page.waitForTimeout(600);
+    }
   }
   private static async press(page: Page, selector: string): Promise<void> {
     const at = page.locator(selector).first();
