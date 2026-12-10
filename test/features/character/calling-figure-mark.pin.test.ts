@@ -1,3 +1,4 @@
+import { Books } from '../../../src/presentation/books';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
@@ -84,7 +85,9 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
       expect([id, drawn(head?.[1] ?? '')]).toEqual([id, [['icon', 32, 32]]]);
       expect(head![1]).toContain(`href="../paintings/figures/callings.png" x="0" y="${-64 * making.figures.cells.indexOf(id)}"`);
     }
-    const card = /<a class="card big" href="callings.html"[^]*?<\/a>/.exec(html.landing())![0];
+    // On the Player's Handbook's page of subjects since the book question (OR-8503).
+    const players = html.bookPage(Books.byId('players')!);
+    const card = /<a class="card big" href="callings.html"[^]*?<\/a>/.exec(players)![0];
     // The card draws every figure of the sheet: the mystic's too, one calling with the monk and offered by no drawn
     // country (the owner, 9 December), its rules still in the book.
     expect(drawn(card)).toEqual(making.figures.cells.map(() => ['icon', 32, 32]));
