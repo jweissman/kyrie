@@ -677,3 +677,23 @@ Feature: Start-up and loading
       (bun run quantity) unchanged
     When: M22-beta, Instruments
 
+  @OR-8500 @P1 @defect
+  Scenario: No press waits behind the country beyond being drawn ahead
+    Wanted: The country beyond a march-stone is drawn ahead while the player reads (Frontier.prepare, WorldAssembler.beyond), and its writing (CountryWritten.write: RegionWriter's body, the region's templates matched as text) is one block of 0.4-0.55 s in the engine's worker. An act pressed then waits for it: 0.23-0.6 s before the worker hears it (the press's crossing, Timings.crossed), the browser walk's p99 of 0.6 s where its median is 60 ms. Acceptance: no block over 50 ms in the worker while a country is drawn ahead (its writers given a turn of the loop between them, or the drawing done in a worker of its own), the walk's p99 wait under 50 ms | the lead's browser spikes, 13 December (the owner: "keep pushing here very decisively"): kite's 40-step wander in Chromium, scripts/journey-browser.ts with its crossing columns and --worker-profile
+    Status: open (13 Dec)
+    How: RegionWriter's writers sequenced with a turn between (an async body for drawing ahead alone, the start's kept synchronous), or the drawing moved to a worker of its own (OR-8470's boundary); measured by scripts/journey-browser.ts --think 1000, the crossing's `to` column
+    When: M22-beta, Instruments
+
+  @OR-8501 @P2 @defect
+  Scenario: A life begun gives up what the title was making ready
+    Wanted: The title rolls a seed and makes ready the start Set out now asks for it (EngineForesight.foreseen, EngineStarts.foresee), and a life begun otherwise meanwhile did not give that up: the start for the title's seed (lemelefa) was assembled after the life's first act, a second of the worker's, and the second act pressed waited 0.4-0.7 s behind it. Seen when a life is begun before the title's work is done (the browser walk began at once: it now waits on kyrieMono.idle, as a player reading the title does); whether a player's own path meets it (a life made with a seed of its own, a game opened as the title draws) is not yet shown. Acceptance: a life begun drops the title's foresight (EngineForesight.drop), and no start is assembled while a game is played | the lead's browser spikes, 13 December (the owner: "keep pushing here very decisively"): kite's 40-step wander in Chromium, scripts/journey-browser.ts with its crossing columns and --worker-profile
+    Status: open (13 Dec)
+    How: the host's begin dropping the foresight it did not take, as opening a kept game does (EngineHost: abandon, foresight.drop); a spec that begins a life while the title's seed is drawn and counts the starts assembled after
+    When: M22-beta, Instruments
+
+  @OR-8502 @P2 @requirement
+  Scenario: The first act of a life is answered as quickly as the rest
+    Wanted: In the browser a life's first act takes 0.27-0.32 s in the worker against a median of 30 ms after it (kite's first road; the parts read cold: the glance's ways, the attention's scans, what KeptParts has not yet kept). Acceptance: the first act within twice the median; what it pays for is prepared while the first page is read | the lead's browser spikes, 13 December (the owner: "keep pushing here very decisively"): kite's 40-step wander in Chromium, scripts/journey-browser.ts with its crossing columns and --worker-profile
+    Status: open (13 Dec)
+    How: profile the first act alone (--worker-profile over one step), and move what it reads cold into the first frame's after-work, as AttentionReads.ready is
+    When: M22-beta, Instruments
