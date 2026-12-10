@@ -19,7 +19,8 @@ export type Beat =
   | { kind: 'slug'; text: string; line: number }
   | { kind: 'transition'; word: string; text: string; line: number }
   | { kind: 'fence'; text: string; line: number; lines: number }
-  | { kind: 'plain'; text: string; guards: string[]; line: number };
+  // made: what a reader that writes the line (a persona's key, PersonaScript) makes of it, as the parser's own part.
+  | { kind: 'plain'; text: string; guards: string[]; line: number; made?: { field: string; value: unknown } };
 export interface ScenePage { kind: PageKind; id: string; head: string; line: number; beats: Beat[] }
 // lead: the file's own World Kyr, before any page (its fences).
 export interface SceneFile { file: string; front: Record<string, string>; lead: Beat[]; pages: ScenePage[];

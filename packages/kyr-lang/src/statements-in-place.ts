@@ -12,6 +12,24 @@ export class StatementsInPlace {
   }
   // An author's words read as one rule of the grammar where they stand (a THING page's own line, `Change bank "Bank
   // the stove" from cold to lit.`, as a ThingPart: OR-8410): what the parser makes of it, or none where it refuses.
+  // A line of several such (`Pronouns he. Manner stoic.`), each read as the rule as written: the line cut after each
+  // full stop outside a quotation, nothing written between them; none where any is not one.
+  static each(text: string, rule: string): unknown[] | undefined {
+    const out: unknown[] = [];
+    let start = 0, quoted = false;
+    for (let i = 0; i <= text.length; i++) {
+      const c = text[i];
+      if (c === '"' && text[i - 1] !== '\\') { quoted = !quoted; }
+      if (i < text.length && (quoted || c !== '.' || (i + 1 < text.length && !/\s/.test(text[i + 1]!)))) { continue; }
+      const piece = text.slice(start, i + 1).trim();
+      start = i + 1;
+      if (!piece) { continue; }
+      const read = this.as(piece, rule);
+      if (!read) { return undefined; }
+      out.push(read.value);
+    }
+    return quoted ? undefined : out;
+  }
   static as(text: string, rule: string): { value: unknown } | undefined {
     const match = ModuleParser.grammar.match(text, rule);
     return match.failed() ? undefined : { value: ModuleParser.semantics(match).ast() };

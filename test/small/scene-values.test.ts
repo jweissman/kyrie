@@ -55,8 +55,8 @@ describe('the scene lowering\'s head, as values', () => {
       'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
       'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
       'Initially', 'Initially', 'Measure', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe',
-      'Observe', 'Place', 'Place', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Rule', 'Rule',
-      'Rule', 'Thing', 'Topic', 'Topic']);
+      'Observe', 'Person', 'Place', 'Place', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule', 'Rule',
+      'Rule', 'Rule', 'Thing', 'Topic', 'Topic']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];
@@ -141,6 +141,44 @@ describe('the scene lowering\'s head, as values', () => {
     expect((x.entities as { id: string }[]).map(e => e.id)).toEqual(expect.arrayContaining(['rope', 'stove', 'line']));
     for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
       expect([key, unplaced(x[key])]).toEqual([key, unplaced(y[key])]);
+    }
+  });
+  // The cast's Persons, a PERSON page's and a persona's (OR-8413): the parser's own Person, made of its parts as the
+  // parser makes them (PersonFields), an author's lines read where they stand, several to a line; the module fact for
+  // fact as its Kyr's, what the vocabulary holds of them (pronouns, manners) read where each is declared.
+  it('hands the cast, a PERSON page and a persona over as the parser\'s own Persons', () => {
+    const script = ['---', 'id: yard', 'cast: rats (the rats), hob (Hob)', '---', 'SCENE yard at yard', '```kyr',
+      'Place yard "the yard" is room at 0, 0 indoors. Company party "You" of 1 at yard. Relation lit(place).', '```',
+      '*A yard.*', '---', '## Cast', 'RATS: the rats, a mischief (in the yard)', '    two midden rats of the second level',
+      '    they; territorial, grim; keeps the yard; yields; worth 20 experience', '    warns: They squeal.',
+      '    arrives in the yard when lit(yard)', 'HOB: Hob, a hob (nowhere)', '    a hob mage; he; peaceable; beside rats',
+      '---', 'PERSON wenna: Wenna Pellow, at yard', 'Pronouns she. Manner proud. Peaceable.',
+      'Role "the miller" when lit(yard). Level 2.', 'WENNA. Well met.', 'AGAIN:', 'WENNA. You again.', 'FAREWELL:',
+      'WENNA. Go well.'].join('\n');
+    const persona = ['---', 'person: nim', 'name: Nim Sark', 'at: yard', 'role: a child of the Sarks',
+      'people: human', 'pronouns: she', 'manner: cheerful', 'peaceable: yes', 'persona: valor 4, wit 3', '---',
+      'NIM. Hello.'].join('\n');
+    const both = (asText: boolean) => {
+      ModuleSource.asText = asText;
+      try {
+        return SceneLowering.lower([{ file: 'yard.scene', text: script }, { file: 'nim.persona', text: persona }],
+          phrases).modules.map(m => m.kyr);
+      } finally { ModuleSource.asText = false; }
+    };
+    const [values, text] = [both(false), both(true)];
+    expect(values.flatMap(v => v.split('\n')).filter(l => DeclaredLines.is(l.trimStart()))
+      .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '').filter(k => k === 'Person'))
+      .toEqual(['Person', 'Person', 'Person', 'Person']);
+    const strip = (m: Record<string, unknown>): Record<string, unknown> => {
+      const sites = { ...m.sites as Record<string, unknown> };
+      delete sites.references; delete sites.signatureTypes;
+      return { ...m, sites };
+    };
+    for (const [i, v] of values.entries()) {
+      const [x, y] = [strip(parsed(v)), strip(parsed(text[i]!))];
+      for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+        expect([key, unplaced(x[key])]).toEqual([key, unplaced(y[key])]);
+      }
     }
   });
 });

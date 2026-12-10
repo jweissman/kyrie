@@ -298,3 +298,32 @@ And a differential oracle over the whole corpus (test/scene-values-corpus; `scen
 script lowered with its values and as their Kyr, both parsed, fact for fact. It found OR-8406 on main: 121 rows whose
 phrase's Give the values counted in gifts where the Kyr hands it over. It also found OR-8407 (two scripts that were all
 values placed by the first one). Columns are read apart (OR-8408, wanted).
+
+## Persons as values: the design (persons-1210, OR-8413)
+
+**What the parser makes of a Person.** It makes one field, `person`: `PersonParser.person` reads the head (id, name,
+where) and folds each part's own field into a Person. Each part is one action of the parser's: `Ancestry elf.` is
+`raceId`, `Pronouns she.` is a haunt `pron_she`, `Manner proud.` is a haunt `manner_proud`, `Greets "…"` is words of
+the kind Greets, `Arrives at x when …` is an arrival, `Role "…" when …` is a role while it holds. The fold also makes
+the person's states and changes (a ThingSpec), their manner list and the fields they authored.
+
+**What depends on the vocabulary.** None of the parse does. What the vocabulary holds is read later, where the field
+is declared into a module (`PersonParser.declare(context, module, value)`). That is where the facts are asserted that
+`pron_she` and `manner_proud` are their pronouns and manner, which the canon's vocabulary must hold. It is also where
+an entity is made of each of their words (`moll_greeting`), and where their stock is checked against the vocabulary's
+kinds (`context.kind`). A value runs through that same declaration, so the vocabulary is read where it always was.
+
+**How a value carries it, without text.** Each part's field is made once, by one function (`PersonFields`), and the
+parser's actions call it. A scene's cast (`## Cast`: `two midden rats of the second level; they; grim; keeps the
+yard`) and a persona's keys make the same fields from the author's words. An author's own lines on a PERSON page
+(`Pronouns he. Manner stoic.`) are each read where they stand as a PersonPart (StatementsInPlace.each: the line is cut
+after each full stop outside a quotation). The sections a page tells (GREETS, AGAIN:, FAREWELL: …) are made as their
+words. The Person is folded as the parser folds one (`PersonParser.made`, which `PersonParser.person` now calls). What
+the cast says only at the start (`yields`, `worth 20 experience`, `beside`) is an `Initially` of values. A Kyr twin is
+written from the same words for inspection and the differential harness, and is never parsed in play.
+
+**Built.** All 810 of the corpus's Persons are now values, and none is written as Kyr. Read back 121 -> 119
+(kyr-lang 44 -> 42, ratchet lowered). The corpus oracle (test/scene-values-corpus-1 to -4) still finds 0
+differences. test/small/scene-values has a fragment with a cast of two, a PERSON page with several parts to a line
+and its sections, and a persona; it compares them fact for fact. test/small/scene-diagnostics places a fault in a
+PERSON page's own line at that line.

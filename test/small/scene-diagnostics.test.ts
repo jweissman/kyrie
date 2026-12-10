@@ -102,6 +102,20 @@ describe('a scene script\'s diagnostics', () => {
     } catch (e) { said = (e as Error).message; }
     expect(said).toMatch(/^cellar\.scene:10:\d+: Unknown function or arity: cold\(cellar\)/);
   });
+  // And in a PERSON page's own line, the Person handed over as the parser's own (OR-8413): said at the author's line.
+  it('says a fault in a person\'s own line at that line, the person a value', async () => {
+    const cellar = ['---', 'id: cellar', '---', '## Places', 'THE CELLAR: The cellar', '---',
+      'PERSON moll: Moll, at cellar', 'Pronouns she. Peaceable.', 'Arrives at cellar when cold(cellar).',
+      'MOLL. Hello.', ''].join('\n');
+    const kyr = SceneLowering.texts([{ file: 'cellar.scene', text: cellar }], phrases)[0]!.kyr;
+    expect(kyr).toContain('"field":"person"');
+    let said = 'loaded';
+    try {
+      await Tiny.start(kyr.replace(/^Module cellar "cellar" \{/,
+        'Module cellar "cellar" {\n  Company party "You" of 1 at cellar.'), { rules: ['world'] });
+    } catch (e) { said = (e as Error).message; }
+    expect(said).toMatch(/^cellar\.scene:9:\d+: Unknown function or arity: cold\(cellar\)/);
+  });
   // An act a talk or an event has no line for (`Time 3.`), refused at its line, never dropped (OR-8402).
   it('refuses time spent in a talk or an event, which it had dropped unsaid', () => {
     const cell = (page: string[]) => SceneLowering.texts([{ file: 'cellk.scene', text: ['---', 'id: cellk',

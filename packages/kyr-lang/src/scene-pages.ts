@@ -1,6 +1,7 @@
 import { SceneActs, type Lowered, type SceneWhere } from './scene-acts';
 import { StatementsInPlace } from './statements-in-place';
 import { SceneConditions } from './scene-conditions';
+import { PersonFields } from './person-fields';
 import { SceneHeads, type Head } from './scene-heads';
 import { SceneNames } from './scene-names';
 import { SceneTold } from './scene-told';
@@ -313,15 +314,28 @@ export class ScenePages {
   private static person(page: ScenePage, _head: Head, at: PageWhere): void {
     const m = new RegExp(String.raw`^:\s*(${SceneNames.headName})\s*(?:,\s*(at\s+\w+|nowhere))?$`).exec(page.head);
     if (!m) { throw new Error(`${at.file}:${page.line}: PERSON ${page.id}: Name, at <place> (or nowhere)`); }
+    // Each line as the parser's own part (OR-8413): an author's read where it stands as a PersonPart, a persona's
+    // key as its reader makes it, what each section tells its words.
     const parts: string[] = [], sections: [string, Beat[]][] = [['Greets', []]];
+    type Part = { field: string; value: unknown };
+    let fields: Part[] | undefined = [];
     for (const b of page.beats) {
-      if (b.kind === 'plain') { parts.push(`  ${b.text}`); at.counts.inline++; }
+      if (b.kind === 'plain') {
+        parts.push(b.text); at.counts.inline++;
+        const own: Part[] | undefined = b.made ? [b.made] : StatementsInPlace.each(b.text, 'PersonPart') as Part[];
+        fields = fields && own ? [...fields, ...own] : undefined;
+      }
       else if (b.kind === 'transition' && this.words[b.word]) { sections.push([this.words[b.word]!, []]); }
       else if (b.kind === 'fence') { continue; }
       else { sections.at(-1)![1].push(b); }
     }
-    const said = sections.filter(([, beats]) => beats.length).map(([word, beats]) =>
-      `  ${word} ${this.quoted(SceneTold.told(beats, { ...at, who: 'party' }).text)}.`);
-    this.emit(at, page.line, [`Person ${page.id} ${this.quoted(this.unquoted(m[1]!))} ${m[2] ?? 'nowhere'} {`, ...parts, ...said, '}'].join('\n'));
+    for (const [word, beats] of sections.filter(([, beats]) => beats.length)) {
+      const told = SceneTold.told(beats, { ...at, who: 'party' }).text;
+      parts.push(`${word} ${this.quoted(told)}.`);
+      fields = fields && [...fields, PersonFields.words(word === 'Greets again' ? 'GreetsAgain' : word, told)];
+    }
+    const where = m[2] ?? 'nowhere', place = /^at\s+(\w+)$/.exec(where)?.[1];
+    this.emit(at, page.line, SceneValues.person({ id: page.id, name: this.unquoted(m[1]!), where, lines: parts,
+      ...fields ? { values: { place, parts: fields } } : {} }));
   }
 }

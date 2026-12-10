@@ -1048,3 +1048,17 @@ Feature: Architecture and layers
       differences(part, of)), each comparing fact for fact and what it declares; nothing it compares is weakened
     When: M22-beta, Instruments
 
+  @OR-8413 @P2 @requirement
+  Scenario: The cast's Persons, a PERSON page's and a persona's handed over as the parser's own
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: hands the cast, a PERSON page and a persona over as the parser's own Persons
+    Sources: OR-8360; the coordinator's round 19 (10 December)
+    Status: closed (10 Dec, persons-1210): each part of a Person made once (PersonFields), by the parser's actions and
+      by the cast's words, a persona's keys and a PERSON page's sections alike; an author's own lines read where they
+      stand as PersonParts, several to a line; the Person folded as the parser folds one (PersonParser.made); what the
+      vocabulary holds of it (pronouns, manners, stock) read where it is declared, as for a parse. Persons 0 -> 810
+      as values, 0 as Kyr; read back 121 -> 119; the corpus oracle at 0 differences
+      (doc/architecture/mission-22/beta/generated-kyr-census.md, "Persons as values: the design")
+    When: M22-beta, Instruments
+

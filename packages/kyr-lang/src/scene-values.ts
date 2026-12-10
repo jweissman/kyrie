@@ -1,6 +1,6 @@
 import type { Change, Operator, Predicate, Value } from './module';
 import { ModuleParser } from './module-parser';
-import { ModuleSource, type Provenance } from './module-source';
+import { ModuleSource, type DeclaredField, type Provenance } from './module-source';
 import { ModuleWriter } from './module-writer';
 import { TemplatedPredicates } from './templated-predicates';
 import { DeclaredLines } from './declared-lines';
@@ -194,6 +194,17 @@ export class SceneValues {
       ...t.values.hidden ? { hidden: t.values.hidden } : {} } as unknown as ThingSpec;
     for (const part of t.values.parts) { ObjectParser.thingPart(spec, part); }
     return DeclaredLines.padded(ModuleSource.field({ field: 'thing', value: spec }, kyr, this.of('Thing')), kyr);
+  }
+  // A Person (the cast's, a PERSON page's, a persona's), the parser's own field where every part of it is one
+  // (OR-8413): made as the parser makes it of its parts (PersonParser.made), what the vocabulary holds of them read
+  // where it is declared, as for a parse. Its Kyr, from the same words, its twin; one with a part that is not a value,
+  // its Kyr.
+  static person(p: { id: string; name: string; where: string; lines: string[];
+    values?: { place: string | undefined; parts: { field: string; value: unknown }[] } }): string {
+    const kyr = [`Person ${p.id} ${JSON.stringify(p.name)} ${p.where} {`, ...p.lines.map(l => `  ${l}`), '}'].join('\n');
+    if (!p.values) { return kyr; }
+    const field = PersonParser.made(p.id, p.name, p.values.place, p.values.parts);
+    return DeclaredLines.padded(ModuleSource.field(field as DeclaredField, kyr, this.of('Person')), kyr);
   }
   // A thing's head as the grammar reads it (`at deck`, `on lip_ladder from ledge is rope hidden until heart_seen`):
   // its site read as a ThingSite, its kind and the fact it is hidden until; none where the site is not one.

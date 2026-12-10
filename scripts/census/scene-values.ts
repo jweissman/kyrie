@@ -15,10 +15,10 @@ import { Ratchets } from '../ratchet-ledger';
 export class SceneValuesCensus {
   static readonly root = resolve(import.meta.dir, '..', '..');
   // The kinds a scene's lowering hands over as values (SceneValues).
-  static readonly kinds = ['Action', 'Topic', 'Observe', 'Event', 'Rule', 'Place', 'Thing', 'Entity', 'Relation',
-    'Measure'];
+  static readonly kinds = ['Action', 'Topic', 'Observe', 'Event', 'Rule', 'Place', 'Thing', 'Person', 'Entity',
+    'Relation', 'Measure'];
   // The page declarations counted as fallbacks where they are Kyr: every one the dialect could hand over as values.
-  static readonly pages = ['Action', 'Topic', 'Observe', 'Event', 'Rule', 'Place', 'Thing'];
+  static readonly pages = ['Action', 'Topic', 'Observe', 'Event', 'Rule', 'Place', 'Thing', 'Person'];
   static dirs(dir = join(this.root, 'data')): string[] {
     const here = readdirSync(dir), own = here.some(f => SceneModules.is(f)) ? [dir] : [];
     return [...own, ...here.flatMap(f => statSync(join(dir, f)).isDirectory() ? this.dirs(join(dir, f)) : [])];

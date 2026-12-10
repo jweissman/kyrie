@@ -15,7 +15,7 @@ describe('an opening in scene form', () => {
     expect(o.source.split('\n')[0]).toBe('Module adit "Under the fall" {');
     expect(o.source.match(/^Module /gm)).toHaveLength(1);
     expect(o.source).toContain('Situation under_the_fall "Under the fall" at fall {');
-    expect(o.source).toMatch(/Person dai "Dai Probert" at gallery \{/);
+    expect(DeclaredLines.text(o.source)).toMatch(/Person dai "Dai Probert" at gallery \{/);
     expect(DeclaredLines.text(o.source))
       .toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
     expect(o.source).toContain('{town}');
@@ -43,7 +43,7 @@ describe('an opening in scene form', () => {
     const path = 'data/openings/oubliette/opening.scene', text = readFileSync(path, 'utf8');
     const bred = text.replace('two rats of the first level', 'two midden rats of the first level');
     const [plain, breed] = await Promise.all([text, bred].map(async t =>
-      (await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!));
+      DeclaredLines.text((await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!)));
     expect(breed).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);
     expect(plain).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Level 1\./);
     expect(plain).toMatch(/Ancestry human\.\s+Calling warrior\.\s+Level 2\./);

@@ -1,3 +1,4 @@
+import { PersonFields } from './person-fields';
 import type { Beat, PersonaParts, PersonaWritten, SceneFile, ScenePage } from './scene-types';
 
 // A person's own file (.persona, OR-7445; doc/design/persona-form.md): one file for everything an author writes about
@@ -57,26 +58,38 @@ export class PersonaScript {
   // A key's part of the Person, as Kyr writes it, at the key's line; the names it writes kept.
   private static part(e: Entry, file: string, written: PersonaWritten[]): Beat[] {
     switch (e.key) {
-      case 'role': return this.quoted(e, 'Role');
-      case 'people': written.push(this.written(e, e.value)); return this.word(e, file, 'Ancestry');
-      case 'calling': written.push(this.written(e, e.value)); return this.word(e, file, 'Calling');
-      case 'pronouns': return this.word(e, file, 'Pronouns');
-      case 'manner': return this.word(e, file, 'Manner');
-      case 'likeness': written.push(this.written(e, e.value)); return this.quoted(e, 'Likeness');
+      case 'role': return this.quoted(e, 'Role', PersonFields.role(this.unquoted(e)));
+      case 'people': written.push(this.written(e, e.value)); return this.word(e, file, 'Ancestry', PersonFields.race);
+      case 'calling': written.push(this.written(e, e.value)); return this.word(e, file, 'Calling', PersonFields.calling);
+      case 'pronouns': return this.word(e, file, 'Pronouns', PersonFields.pronouns);
+      case 'manner': return this.word(e, file, 'Manner', PersonFields.manner);
+      case 'likeness': written.push(this.written(e, e.value));
+        return this.quoted(e, 'Likeness', PersonFields.words('Likeness', this.unquoted(e)));
       case 'peaceable':
         if (!['yes', 'no'].includes(e.value)) { throw new Error(`${file}:${e.line}: peaceable: ${e.value}: yes or no`); }
-        return e.value === 'yes' ? this.plain(e, 'Peaceable.') : [];
-      case 'persona': return this.plain(e, `Persona ${this.grades(e, file, written)}.`);
+        return e.value === 'yes' ? this.plain(e, 'Peaceable.', PersonFields.peaceable()) : [];
+      case 'persona': {
+        const grades = this.grades(e, file, written);
+        return this.plain(e, `Persona ${grades}.`, PersonFields.persona(grades.split(', ').map(g => {
+          const [word, grade] = g.split(' ');
+          return [word!, Number(grade)] as [string, number];
+        })));
+      }
       default: return [];
     }
   }
-  private static plain(e: Entry, text: string): Beat[] { return [{ kind: 'plain', text, guards: [], line: e.line }]; }
-  private static quoted(e: Entry, kyr: string): Beat[] {
-    return this.plain(e, `${kyr} ${JSON.stringify(e.value.replace(/^"(.*)"$/, '$1'))}.`);
+  // Each line as Kyr writes it, and what the parser makes of it (PersonFields: OR-8413).
+  private static plain(e: Entry, text: string, made: { field: string; value: unknown }): Beat[] {
+    return [{ kind: 'plain', text, guards: [], line: e.line, made }];
   }
-  private static word(e: Entry, file: string, kyr: string): Beat[] {
+  private static unquoted(e: Entry): string { return e.value.replace(/^"(.*)"$/, '$1'); }
+  private static quoted(e: Entry, kyr: string, made: { field: string; value: unknown }): Beat[] {
+    return this.plain(e, `${kyr} ${JSON.stringify(this.unquoted(e))}.`, made);
+  }
+  private static word(e: Entry, file: string, kyr: string, made: (id: string) => { field: string; value: unknown })
+    : Beat[] {
     if (!/^[a-z][\w-]*$/.test(e.value)) { throw new Error(`${file}:${e.line}: ${e.key}: ${e.value}: one word`); }
-    return this.plain(e, `${kyr} ${e.value}.`);
+    return this.plain(e, `${kyr} ${e.value}.`, made(e.value));
   }
   // `wit 6, demeanor 2`: each word kept as the personaword it names (persona_wit), at its own column.
   private static grades(e: Entry, file: string, written: PersonaWritten[]): string {

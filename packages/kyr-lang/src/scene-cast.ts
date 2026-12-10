@@ -1,5 +1,7 @@
 import { SceneHeads } from './scene-heads';
 import { SceneNames } from './scene-names';
+import { SceneValues } from './scene-values';
+import { PersonFields } from './person-fields';
 import type { Beat, SceneFile } from './scene-types';
 
 // The script's cast, each who they are in words (OR-8097, slice 4; doc/design/proposal-2026-12-09-script-dialect.md):
@@ -12,6 +14,7 @@ import type { Beat, SceneFile } from './scene-types';
 // and their lines (`joins: …`, `warns: …`, `comes: …`, `pleads: …`, `arrives: …`), and when they come
 // (`arrives in the cellar when <words>`). Each lowers to the Person the engine holds, and what is so of them at the
 // start.
+type Part = { kyr: string; field?: { field: string; value: unknown } };
 interface Entry { id: string; name: string; role: string; at: string; line: number; parts: Beat[] }
 export class SceneCast {
   static readonly ancestries = new Set(['human', 'elf', 'dwarf', 'halfling', 'gnome', 'orc', 'goblin', 'hob']);
@@ -48,56 +51,70 @@ export class SceneCast {
     }
     return out;
   }
+  // Each part as its Kyr and as the parser's own field (PersonFields, OR-8413): the Person handed over as values.
   private static person(e: Entry, by: { file: SceneFile; names: SceneNames }): string[] {
-    const { file } = by, where = e.at === 'nowhere' ? 'nowhere' : `at ${this.placed(e.at.replace(/^(in|on|at)\s+/, ''), e, by)}`;
-    const parts: string[] = [...e.role ? [`Role ${JSON.stringify(e.role)}.`] : []], initially: string[] = [];
+    const { file } = by, place = e.at === 'nowhere' ? undefined : this.placed(e.at.replace(/^(in|on|at)\s+/, ''), e, by);
+    const parts: Part[] = [...e.role ? [{ kyr: `Role ${JSON.stringify(e.role)}.`, field: PersonFields.role(e.role) }] : []];
+    const initially: string[] = [];
     for (const b of e.parts) {
       const text = b.kind === 'plain' ? b.text : b.kind === 'speech' ? `${b.speaker}. ${b.words}` : '';
       const said = /^(\w+)(?:\s+(in|on|at)\s+(.+?)\s+when\s+(.+)|:\s*(.+))$/.exec(text);
       if (said && this.lines[said[1]!.toLowerCase()]) {
         const word = this.lines[said[1]!.toLowerCase()]!;
-        if (said[5] !== undefined) { parts.push(`${word} ${JSON.stringify(said[5].trim())}.`); continue; }
+        if (said[5] !== undefined) {
+          parts.push({ kyr: `${word} ${JSON.stringify(said[5].trim())}.`, field: PersonFields.words(word, said[5].trim()) });
+          continue;
+        }
         const at = this.placed(said[3]!, e, by);
-        parts.push(`${word} at ${at} when ${SceneHeads.said(said[4]!, file.file, b.line).replace(/\byou\b/g, 'party')}.`);
+        const when = SceneHeads.said(said[4]!, file.file, b.line).replace(/\byou\b/g, 'party');
+        // `arrives in … when …` is their coming; any other line's place and condition, no part a Person has.
+        parts.push({ kyr: `${word} at ${at} when ${when}.`,
+          ...word === 'Arrives' ? { field: PersonFields.arrival(at, SceneValues.condition(when)) } : {} });
         continue;
       }
       for (const part of text.split(/[;,]\s*/).map(p => p.trim()).filter(Boolean)) {
         this.part(part, { e, file, names: by.names, line: b.line, parts, initially });
       }
     }
-    return [`Person ${e.id} ${JSON.stringify(e.name)} ${where} {`, ...parts.map(p => `  ${p}`), '}', ...initially];
+    return [SceneValues.person({ id: e.id, name: e.name, where: place ? `at ${place}` : 'nowhere', lines: parts.map(p =>
+      p.kyr), ...parts.every(p => p.field) ? { values: { place, parts: parts.map(p => p.field!) } } : {} }),
+    ...initially];
   }
-  private static part(part: string, by: { e: Entry; file: SceneFile; names: SceneNames; line: number; parts: string[];
+  private static part(part: string, by: { e: Entry; file: SceneFile; names: SceneNames; line: number; parts: Part[];
     initially: string[] }): void {
     const { e, parts, initially } = by;
     const who = SceneCast.who.exec(part);
     if (who) {
       const n = this.counts.indexOf(who[1]!), level = who[4] ? this.levels.indexOf(who[4]) : 0;
-      if (n > 1) { parts.push(`Numbers ${n}.`); }
+      if (n > 1) { SceneCast.add(parts, `Numbers ${n}.`, PersonFields.count(n)); }
       const a = who[2]!.replace(/s$/, ''), c = who[3]?.replace(/s$/, '');
       // A breed before its kind (`two midden rats`): the kind and its variant (Variant midden).
-      if (c && !this.ancestries.has(a) && !this.callings.has(c)) { parts.push(`Species ${c}.`, `Variant ${a}.`); }
-      else { parts.push(this.ancestries.has(a) ? `Ancestry ${a}.` : `Species ${a}.`); }
-      if (c && this.callings.has(c)) { parts.push(`Calling ${c}.`); }
-      if (level > 0) { parts.push(`Level ${level}.`); }
+      if (c && !this.ancestries.has(a) && !this.callings.has(c)) {
+        SceneCast.add(parts, `Species ${c}.`, PersonFields.species(c)); SceneCast.add(parts, `Variant ${a}.`, PersonFields.variant('Variant', a));
+      }
+      else if (this.ancestries.has(a)) { SceneCast.add(parts, `Ancestry ${a}.`, PersonFields.race(a)); }
+      else { SceneCast.add(parts, `Species ${a}.`, PersonFields.species(a)); }
+      if (c && this.callings.has(c)) { SceneCast.add(parts, `Calling ${c}.`, PersonFields.calling(c)); }
+      if (level > 0) { SceneCast.add(parts, `Level ${level}.`, PersonFields.level(level)); }
       return;
     }
     const m = /^(in)\s+(\w+)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|^beside\s+(.+)$/.exec(part);
-    if (/^(he|she|they|it)$/.test(part)) { parts.push(`Pronouns ${part}.`); }
-    else if (part === 'peaceable') { parts.push('Peaceable.'); }
-    else if (this.tempers.has(part)) { parts.push(`Temperament ${part}.`); }
+    if (/^(he|she|they|it)$/.test(part)) { SceneCast.add(parts, `Pronouns ${part}.`, PersonFields.pronouns(part)); }
+    else if (part === 'peaceable') { SceneCast.add(parts, 'Peaceable.', PersonFields.peaceable()); }
+    else if (this.tempers.has(part)) { SceneCast.add(parts, `Temperament ${part}.`, PersonFields.temperament(part)); }
     else if (this.untempered[part]) {
       throw new Error(`${by.file.file}:${by.line}: ${part}: no temperament the rules hold (say ${this.untempered[part]}; `
         + `the rules' own: ${[...this.tempers].join(', ')})`);
     }
-    else if (part === 'yields') { initially.push(`Initially Assert yields(${e.id}).`); }
-    else if (m?.[1]) { parts.push(`Carries ${m[2]}.`); }
-    else if (m?.[3]) { parts.push(`Lair ${SceneNames.ident(m[3])}.`); }
-    else if (m?.[4]) { initially.push(`Initially Set encounterXp(${e.id}) to ${m[4]}.`); }
-    else if (m?.[5]) { initially.push(`Initially Assert beside(${e.id}, ${this.someone(m[5], by)}).`); }
-    else if (/^[a-z]+$/.test(part)) { parts.push(`Manner ${part}.`); }
+    else if (part === 'yields') { initially.push(SceneValues.initially(SceneValues.assert('yields', e.id))); }
+    else if (m?.[1]) { SceneCast.add(parts, `Carries ${m[2]}.`, PersonFields.carries(m[2]!)); }
+    else if (m?.[3]) { SceneCast.add(parts, `Lair ${SceneNames.ident(m[3])}.`, PersonFields.haunt('Lair', SceneNames.ident(m[3]))); }
+    else if (m?.[4]) { initially.push(SceneValues.initially(SceneValues.set('encounterXp', [e.id], Number(m[4])))); }
+    else if (m?.[5]) { initially.push(SceneValues.initially(SceneValues.assert('beside', e.id, this.someone(m[5], by)))); }
+    else if (/^[a-z]+$/.test(part)) { SceneCast.add(parts, `Manner ${part}.`, PersonFields.manner(part)); }
     else { throw new Error(`${by.file.file}:${by.line}: ${part}: no part of who they are reads it`); }
   }
+  private static add(parts: Part[], kyr: string, field: Part['field']): void { parts.push({ kyr, field }); }
   private static someone(words: string, by: { file: SceneFile; names: SceneNames; line: number }): string {
     const id = by.names.person(words);
     if (!id) { throw new Error(`${by.file.file}:${by.line}: ${words}: no one the cast names`); }
