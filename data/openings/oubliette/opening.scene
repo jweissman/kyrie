@@ -96,6 +96,7 @@ Aled is dead: dead(miller)
 you yielded in the yard: yielded(you, captain) or yielded(you, riders)
 you are in the yard: at(you, yard)
 Wenna is willing: willing(wenna, you)
+Wenna holds a grudge: grudge(wenna, you)
 the rats are down: not able(rats)
 the rats are routed: routed(rats)
 you yielded to the rats: yielded(you, rats)
@@ -254,6 +255,8 @@ KELL: Kell, one of Morrow's riders, a sell-sword with a broken nose (nowhere)
 WENNA HALE: Wenna Hale, the miller's daughter, thrown into the wet pen for spitting at the captain (in the pit)
     a human warrior; she; peaceable, grim
     joins: Wenna wades through the arch and stands dripping by the fire.
+    seen when you can see and not Wenna is willing and you are without Wenna: Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
+    seen bitter when Wenna holds a grudge: Wenna Hale sits under the wheel and will not look at you.
 ALED HALE: Aled Hale, the miller at the ford, roped to his own wheel-shaft (in the cellar)
     a human warrior; he; peaceable, stoic
 THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain (nowhere)
