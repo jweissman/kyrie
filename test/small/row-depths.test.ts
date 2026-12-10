@@ -203,7 +203,9 @@ describe('the engine\'s question', () => {
       props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
     const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: news, draw: Act.draw(app),
       leaves: talk.marks[news.id], depth }));
-    expect(html).toContain(`title="${RowDepth.look(depth, depth.title).join('\n')}"`);
+    // Said for a reader that reads aloud, never as a browser's hover text (OR-8375).
+    expect(html).toContain(`aria-description="${RowDepth.look(depth, depth.title).join('\n')}"`);
+    expect(html).not.toContain('title="');
     expect(html).toContain('To learn: ');
   });
 });

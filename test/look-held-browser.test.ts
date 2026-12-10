@@ -22,7 +22,7 @@ class Look {
   static async row(page: Page) {
     const act = await page.evaluate(() => [...document.querySelectorAll('[data-look-line]')].flatMap(l =>
       [...l.closest('ol, .answer, [role="menu"], .led')?.querySelectorAll('.choice-row[data-act]') ?? []])
-      .find(r => r.querySelector('.row-label[title]'))?.getAttribute('data-act'));
+      .find(r => r.querySelector('.row-label[aria-description]'))?.getAttribute('data-act'));
     expect(act).toBeTruthy();
     return page.locator(`.choice-row[data-act="${act}"]`).first();
   }

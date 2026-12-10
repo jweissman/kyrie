@@ -82,7 +82,7 @@ export class SecondLook {
   private static consider(target: EventTarget, list: HTMLElement, on: unknown) {
     const row = SecondLook.row(target, list);
     if (!row) { return; }
-    SecondLook.considered.set(row.querySelector('.row-label')?.getAttribute('title') ?? '', on, SecondLook.id(row),
+    SecondLook.considered.set(row.querySelector('.row-label')?.getAttribute('aria-description') ?? '', on, SecondLook.id(row),
       SecondLook.offered(list));
   }
   private static row(target: EventTarget, list: HTMLElement): Element | undefined {

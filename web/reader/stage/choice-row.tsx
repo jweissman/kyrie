@@ -55,7 +55,9 @@ export class ChoiceRow {
         style={{ '--prism': fill } as CSSProperties} data-witness={indicator?.witnesses.map(w => w.id).join(' ') || undefined}
         {...indicator?.tone ? { role: 'img', 'aria-label': indicator.words } : { 'aria-hidden': true }} />
       {/* A companion is its icon alone, beside the words, wherever the row's indicator has one (TP-03). */}
-      <span className="n row-label" {...look ? { title: look } : {}}>{figure
+      {/* A second look is said by the page's own look line (data-look-line), never a browser's hover text on a row of
+          the four (the owner's playtest, 12 December, OR-8375); a reader that reads aloud still hears it. */}
+      <span className="n row-label" {...look ? { 'aria-description': look } : {}}>{figure
         ? <Figures.View figure={figure} size="icon" className="row-figure" />
         : glyph && <Glyphs.View id={glyph} className="row-glyph" />}{label}
         {indicator?.companion && <Glyphs.View id="companion" className="led-icon" label="could join you" />}</span>

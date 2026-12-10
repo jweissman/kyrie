@@ -940,7 +940,12 @@ Feature: Rows, lenses and the frame
   @OR-8375 @P1 @requirement
   Scenario: No browser tooltip on a menu row; a second look is our own drawing or nothing
     Wanted: No title attribute (a browser's hover text) inside the menu or the rail: a row's second look (why it bears its colour, RowDepth.look) drawn by the page's own means where it is drawn at all (an encyclopedia card on hover is welcome; a minor modal is not), never the browser's; a lint over the page's components and a census on the contact sheets. Acceptance: no [title] under [data-menu] or the rail on any sheet | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
-    Status: open (12 Dec)
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: is drawn by the page with its title and why on a second look
+    Status: closed (13 Dec): a row's second look said by the page's own look line (SecondLook, data-look-line) and, for a
+      reader that reads aloud, as the label's aria-description; never a title on a row (the browser's hover text); the
+      look line reads it from aria-description; look-held-browser green
     When: M22-beta, Game
 
   @OR-8379 @P2 @defect
