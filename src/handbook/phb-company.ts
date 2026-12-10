@@ -97,7 +97,14 @@ export class CompanyChapters {
   static readonly heard: Record<string, string> = { road: 'on the road', tavern: 'at an inn', temple: 'at a shrine',
     market: 'at a market' };
   static backgrounds(items: CanonItemReader): Section {
-    const sections = Object.entries(Canon.backgroundKinds).map(([kind, meaning]): Section => {
+    const meanings = Object.entries(Canon.backgroundKinds);
+    const kinds = meanings.map(([id, meaning]): Entry => {
+      const depth = this.kind(id, items);
+      return { id: `background-kind:${id}`, title: meaning.name, status: 'kyr', kind: 'kind of life',
+        text: meaning.life ? [meaning.life] : [], facts: depth.facts, rules: depth.rules,
+        refs: (meaning.skills ?? []).map(skill => `skill:${skill}`) };
+    });
+    const sections = meanings.map(([kind, meaning]): Section => {
       const ids = Object.keys(Canon.backgrounds).filter(id => Canon.backgrounds[id]!.kind === kind).sort();
       return { id: `backgrounds-${kind}`, title: meaning.name,
         intro: [...meaning.life ? [meaning.life] : [], `Brings ${meaning.skills?.length ? meaning.skills.map(s => Canon.skills[s]?.name ?? s).join(' and ').toLowerCase() : 'no skill'}`
@@ -115,7 +122,8 @@ export class CompanyChapters {
           ids: ids.map(id => `background:${id}`), statuses: ids.map(id => HandbookStatus.of(Canon.backgrounds[id]!)) } };
     });
     return { id: 'backgrounds', title: 'Backgrounds', intro: ['Where a companion comes from: Orsino\'s scores for each, the coin '
-      + 'it puts in the purse (a tenth of Orsino\'s gold), and what the kind of background means in Kyr. A background marked "for" one calling is open only to it.'], sections };
+      + 'it puts in the purse (a tenth of Orsino\'s gold), and what the kind of background means in Kyr. A background marked "for" one calling is open only to it.'],
+    entries: kinds, sections };
   }
   // The twelve signs of Imbar's sky, each with its month, what is said of those born under it, and the gifts everyone
   // born under it has (OR-89, OR-117): creation sets this entry beside the sign considered.
@@ -197,6 +205,7 @@ export class CompanyChapters {
     return { id: `item:${id}`, title: i.name, status: HandbookStatus.of(i), kind: i.category,
       facts: [...i.weapon ? [['Harm', `${i.weapon.damage} ${i.weapon.type}`] as [string, string]] : [],
         ...i.armor ? [['Armour class', String(i.armor.ac)] as [string, string]] : [],
+        ...i.material ? [['Made of', i.material.replaceAll('_', ' ')] as [string, string]] : [],
         ...i.value ? [['Worth', `${i.value}`] as [string, string]] : [], ...i.slot ? [['Worn', i.slot] as [string, string]] : []],
       rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
         ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],

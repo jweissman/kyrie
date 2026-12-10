@@ -1,0 +1,12 @@
+{
+ "about": "Historical traditions known in Imbar but not drawn as regional maker cultures. They enrich the keeper's encyclopedia without changing which old works generation places.",
+ "traditions": {
+  "mathematicians": {
+   "name": "The Mathematicians",
+   "kind": "surveyors of invariants and planar boundaries",
+   "description": "The Mathematicians treated distance, weather, chance and the boundaries between planes as quantities that could be measured. Their surviving instruments repeat a result after every language on their housings has worn away.",
+   "practice": "They did not make the planes. They found correspondences among them, fixed a few with anchors, and built apertures where the same ratio held on both sides. Later peoples copied their geometries as sacred signs without knowing what the signs measured.",
+   "legacy": "A Mathematical foundation may lie beneath a Star-Reader tower or a Stone-Singer door. A rubbing, a trained comparison and evidence encountered at the instrument can reveal the pattern; no proof makes an unknown machine safe to use."
+  }
+ }
+}

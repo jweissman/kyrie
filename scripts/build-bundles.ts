@@ -18,6 +18,7 @@ const { LookbookTool } = await import('../src/cli/lookbook');
 await LookbookTool.main(['--build-only']);
 const { HandbookTool } = await import('../src/cli/handbook');
 await HandbookTool.main([]);
+await import('./encyclopedia-names');
 const { SrdFidelityReport } = await import('../src/cli/srd-fidelity-report');
 const encounters = JSON.parse(await readFile('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 await AtomicFile.write('doc/architecture/mission-21/rules/srd-fidelity.md', SrdFidelityReport.markdown(encounters));
