@@ -36,7 +36,7 @@ export class EncyclopediaKinds {
     return { id: `wonder:${id}`, title: title.charAt(0).toUpperCase() + title.slice(1), status: 'kyr',
       kind: `${this.titles[k][1]}, ${w.where === 'wild' ? 'in the wild country' : 'within the old makers\' works'}`,
       text: [w.seen, w.taken], facts: [...w.sign ? [['Noticed', w.sign] as [string, string]] : [],
-        ['Afterwards', w.after]] };
+        ['Approached', w.verb], ['Afterwards', w.after]] };
   }
   // The things of power that are not wonders: treasure, worn and wielded or used up.
   static treasure(items: CanonItemReader): Section[] {

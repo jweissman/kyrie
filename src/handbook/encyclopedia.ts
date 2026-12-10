@@ -29,8 +29,9 @@ export interface Land { id: string; name: string; heard: string; terrain?: strin
 export class Encyclopedia {
   static readonly played = new Set<Status>(['faithful', 'adapted', 'represented', 'kyr']);
   // Words that belong to the making of the game, not to Imbar: an intro saying them is the handbooks', not this.
-  static readonly making =
-    /\b(Orsino|Kyr|catalog|definitions?|module|engine|status|this book|Handbook|Guide|Manual)\b/i;
+  static readonly making = new RegExp(
+    '\\b(?:Orsino|Kyr|catalog|definitions?|module|this book|Handbook|Dungeon Master\'?s Guide|'
+      + 'Player\'?s Handbook|Monster\\s+Manual)\\b', 'i');
   readonly chapters: Chapter[];
   constructor(handbooks: Handbooks, lands: Land[], planes: Plane[] = [], tongues: Tongue[] = []) {
     const phb = handbooks.books.find(b => b.id === 'phb')!, mm = handbooks.books.find(b => b.id === 'mm')!;
@@ -193,7 +194,7 @@ export class Encyclopedia {
   private static planes(planes: Plane[]): Section {
     return { id: 'planes-all', title: 'The planes', entries: planes.map(p => ({ id: `plane:${p.id}`, title: p.name
       .replace(/^the /, m => m.toUpperCase().slice(0, 1) + m.slice(1)), status: 'kyr' as const, kind: p.kind,
-      ...p.seen ? { text: [p.seen] } : {} })) };
+      text: [p.seen ?? 'The world under the sky: the material ground from which every road into the planes begins.'] })) };
   }
   private static lands(lands: Land[]): Section {
     return { id: 'lands-heard', title: 'What is said of them', entries: lands.map(l => ({ id: `land:${l.id}`,

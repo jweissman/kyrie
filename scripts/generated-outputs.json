@@ -10,6 +10,7 @@
     {"path":"data/generation/tables/stones.generated.json","producer":"scripts/generation-stones.ts","when":"install"},
     {"path":"data/generation/tables/feats.generated.json","producer":"scripts/generation-feats.ts","when":"install"},
     {"path":"data/generation/tables/spells.generated.json","producer":"scripts/generation-spells.ts","when":"install"},
+    {"path":"data/rules/encyclopedia-names.json","producer":"scripts/encyclopedia-names.ts","when":"install"},
     {"path":"data/sources/orsino/inventory.json","producer":"src/cli/orsino-registry.ts","when":"install"},
    {"path":"doc/INVENTORY.md","producer":"scripts/doc-inventory.ts","when":"install"},
     {"path":"doc/architecture/capability-audit.md","producer":"src/cli/handbook.ts","when":"install"},

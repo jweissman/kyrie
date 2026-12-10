@@ -4,6 +4,7 @@
     "chaos": {
       "name": "Chaos",
       "alignment": "evil",
+      "description": "Ruinous change, broken bonds and freedom without obligation.",
       "source": {
         "orsino": "deity:chaos",
         "fidelity": "adapted",
@@ -13,6 +14,7 @@
     "darkness": {
       "name": "Darkness",
       "alignment": "evil",
+      "description": "Night, secrecy and the fears that gather beyond the firelight.",
       "source": {
         "orsino": "deity:darkness",
         "fidelity": "adapted",
@@ -22,6 +24,7 @@
     "death": {
       "name": "Death",
       "alignment": "evil",
+      "description": "The last boundary, the keeping of graves and power over the unquiet dead.",
       "source": {
         "orsino": "deity:death",
         "fidelity": "adapted",
@@ -31,6 +34,7 @@
     "knowledge": {
       "name": "Knowledge",
       "alignment": "good",
+      "description": "Memory, learning and truths preserved against ignorance and time.",
       "source": {
         "orsino": "deity:knowledge",
         "fidelity": "adapted",
@@ -40,6 +44,7 @@
     "life": {
       "name": "Life",
       "alignment": "good",
+      "description": "Birth, healing and the stubborn renewal of living things.",
       "source": {
         "orsino": "deity:life",
         "fidelity": "adapted",
@@ -49,6 +54,7 @@
     "light": {
       "name": "Light",
       "alignment": "good",
+      "description": "The sun, revelation and courage that drives back darkness.",
       "source": {
         "orsino": "deity:light",
         "fidelity": "adapted",
@@ -58,6 +64,7 @@
     "love": {
       "name": "Love",
       "alignment": "neutral",
+      "description": "Desire, devotion and the bonds freely made between people.",
       "source": {
         "orsino": "deity:love",
         "fidelity": "adapted",
@@ -67,6 +74,7 @@
     "magic": {
       "name": "Magic",
       "alignment": "neutral",
+      "description": "Spellcraft, hidden correspondences and power shaped by disciplined will.",
       "source": {
         "orsino": "deity:magic",
         "fidelity": "adapted",
@@ -76,6 +84,7 @@
     "nature": {
       "name": "Nature",
       "alignment": "neutral",
+      "description": "Wild growth, beasts and the seasons beyond the settled road.",
       "source": {
         "orsino": "deity:nature",
         "fidelity": "adapted",
@@ -85,6 +94,7 @@
     "oceans": {
       "name": "Oceans",
       "alignment": "neutral",
+      "description": "Seas, rivers, tides and the wealth and peril carried by water.",
       "source": {
         "orsino": "deity:oceans",
         "fidelity": "adapted",
@@ -95,6 +105,7 @@
     "order": {
       "name": "Order",
       "alignment": "good",
+      "description": "Law, rightful measure and promises that hold a community together.",
       "source": {
         "orsino": "deity:order",
         "fidelity": "adapted",
@@ -105,6 +116,7 @@
     "poison": {
       "name": "Poison",
       "alignment": "neutral",
+      "description": "Venom, medicine and the narrow measure separating remedy from death.",
       "source": {
         "orsino": "deity:poison",
         "fidelity": "adapted",
@@ -114,6 +126,7 @@
     "storms": {
       "name": "Storms",
       "alignment": "neutral",
+      "description": "Thunder, rain and the sudden violence of sky and sea.",
       "source": {
         "orsino": "deity:storms",
         "fidelity": "adapted",
@@ -124,6 +137,7 @@
     "trickery": {
       "name": "Trickery",
       "alignment": "evil",
+      "description": "Deception, theft and wit used to overturn strength and station.",
       "source": {
         "orsino": "deity:trickery",
         "fidelity": "adapted",
@@ -133,6 +147,7 @@
     "war": {
       "name": "War",
       "alignment": "neutral",
+      "description": "Battle, command and the terrible obligations of armed fellowship.",
       "source": {
         "orsino": "deity:war",
         "fidelity": "adapted",
