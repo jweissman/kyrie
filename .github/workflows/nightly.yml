@@ -479,7 +479,7 @@ jobs:
   browser:
     if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/4"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4] } }
     steps:
@@ -509,7 +509,7 @@ jobs:
   tour:
     if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' tour ') }}
     name: "4 · reference hour, through the page"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     continue-on-error: true
     steps:

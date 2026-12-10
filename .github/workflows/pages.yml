@@ -52,7 +52,7 @@ jobs:
   # the browser: the verdict is read from the page (scripts/health-smoke.ts).
   smoke:
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
