@@ -9,6 +9,8 @@ import { Placed } from './support/placed';
 // or fought; the board broken; the board triumphant), read as the player has it (the page told, every choice offered,
 // the scene's prose, what is seen, known and carried) and digested, is byte for byte the digest of the same walk on
 // main before the staging (29 November, 136599fc3). Ids are not read: the kit's are its installation's own.
+// Re-pinned for warmwall and windfall (scene-traps-1209, OR-8380): set down at a place, its signs that teach were told
+// on its first page and again with the first act; now once.
 type Case = [adventure: string, campaign: string, module: string, coin: string, road: string, local: string,
   digest: string, acts: string[]];
 const cases: Case[] = [
@@ -62,7 +64,7 @@ const cases: Case[] = [
       'Carry Hesper’s hush-stone through the salt watch',
       'Break Deacon Lo’s watch at the salt road']],
   ['warmwall', 'warmwall', 'warmwall', 'cold_wheel', 'road', 'holding(actor, wm_maul)',
-    '28eb76e31013af5a', [
+    'd394d3a5934381f0', [
       'Pull the old wedge from the cold wheelhouse door',
       'Offer the old bath coin as a place in the queue',
       'Show the company’s place on the Ash board',
@@ -86,7 +88,7 @@ const cases: Case[] = [
       'Use Nan’s tide-table to cross below Wyle’s board',
       'Keep Sergeant Wyle from closing the causeway']],
   ['windfall', 'windfall', 'windfall', 'sluice_house', 'road', 'holding(actor, wf_sack)',
-    '3c7f25d3f5b9e05a', [
+    '396aecbf91dfa922', [
       'Turn the stone beneath the sluice-house lintel',
       'Offer the blank coin as the old tide-gate toll',
       'Show the company’s place on the Ash board',
