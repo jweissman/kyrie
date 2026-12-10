@@ -45,17 +45,21 @@ export class Morale {
     }).map(b => b.f);
   }
   // A bout to yielding (yields: Fair Weather's FWR-17, three village lads with their fists who killed or were killed;
-  // the Quiet in the Sky's QIS-04, a sparring bout): whoever falls first in it is beaten, not killed, and is left with
-  // a little life. Those who stood when it began, of either side; what was summoned does not count. The side that has
-  // won, if the bout is over.
+  // the Quiet in the Sky's QIS-04, a sparring bout): one who falls in it is beaten, not killed, and stays down; a side
+  // yields once more than half of those who stood for it when it began are down (one alone, at its first fall), and
+  // every fallen is left with a little life. The first fall of either side had ended it, so that a company of three
+  // yielded with two still standing (the owner, 13 December: the oubliette's yard, Wenna down and the company thrown
+  // out). What was summoned does not count. The side that has won, if the bout is over.
   static yielded(fighters: Fighter[], upright: Set<string>, at: { events: CombatEvent[]; turn: number }):
     Outcome | undefined {
-    const fallen = fighters.filter(f => f.hp === 0 && upright.has(f.id) && !f.summoner);
+    const stood = fighters.filter(f => upright.has(f.id) && !f.summoner), fallen = stood.filter(f => f.hp === 0);
+    const sides = new Set((['fighters', 'goblins'] as const).filter(team =>
+      2 * fallen.filter(f => f.team === team).length > stood.filter(f => f.team === team).length));
+    if (!sides.size) { return undefined; }
     for (const f of fallen) {
       f.hp = 1;
       at.events.push({ type: 'revive', turn: at.turn, actor: f.id, target: f.id, detail: 'yields', amount: 1 });
     }
-    const sides = new Set(fallen.map(f => f.team));
-    return !sides.size ? undefined : sides.size > 1 ? 'draw' : sides.has('fighters') ? 'goblins' : 'fighters';
+    return sides.size > 1 ? 'draw' : sides.has('fighters') ? 'goblins' : 'fighters';
   }
 }

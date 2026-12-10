@@ -37,4 +37,18 @@ describe('a fall in a bout', () => {
     const { aud, events } = struck(false);
     expect([aud.hp, events.some(e => e.type === 'revive' && e.detail === 'saved against death')]).toEqual([1, true]);
   });
+  // Most of a side, never one fall (OR-8531, the owner, 13 December): a company of three with one down fights on, the
+  // fallen staying down; a second down, the company yields, and each fallen is left a little life.
+  it('is lost by a side once more than half of it is down, one fallen staying down till then', () => {
+    const content = new Content('bout-most');
+    const make = (id: string, team: 'fighters' | 'goblins') => CombatProjection.fighter(ItemCatalog.canon,
+      content.createCreature(ItemCatalog.canon, id, { raceId: 'human', classId: 'warrior', level: 2 }), team);
+    const ours = ['aud', 'wenna', 'aled'].map(id => make(id, 'fighters')), captain = make('captain', 'goblins');
+    const all = [...ours, captain], upright = new Set(all.map(f => f.id)), events: CombatEvent[] = [];
+    ours[1]!.hp = 0;
+    expect([Morale.yielded(all, upright, { events, turn: 1 }), ours[1]!.hp]).toEqual([undefined, 0]);
+    ours[2]!.hp = 0;
+    expect(Morale.yielded(all, upright, { events, turn: 2 })).toBe('goblins');
+    expect([ours[1]!.hp, ours[2]!.hp, events.filter(e => e.type === 'revive').length]).toEqual([1, 1, 2]);
+  });
 });
