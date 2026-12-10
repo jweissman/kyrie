@@ -477,3 +477,7 @@ Feature: The title and Play
     Status: open (13 Dec)
     When: M22-beta, Game
 
+  Scenario: opens the ancestries and the perks in the frame, each a chapter and each thing a page
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: opens the ancestries and the perks in the frame, each a chapter and each thing a page
