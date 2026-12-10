@@ -49,7 +49,7 @@ export class Folio {
   static readonly mottle = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' '
     + 'height=\'800\'%3E%3Cfilter id=\'m\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.005\' '
     + 'numOctaves=\'4\' seed=\'7\' stitchTiles=\'stitch\'/%3E%3CfeColorMatrix values=\'0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 '
-    + '0 0 0 -.4 .24\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23m)\'/%3E%3C/svg%3E")';
+    + '0 0 0 -.3 .18\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23m)\'/%3E%3C/svg%3E")';
   static readonly paper = `${Folio.grain}, ${Folio.mottle}, `
     + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .03) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
   // The table's inks, the game's own on its dark ground (web/reader/foundations.css: --ivory, --dim, --accent, --edge,

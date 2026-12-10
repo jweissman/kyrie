@@ -171,7 +171,7 @@ body { color: var(--ink); font: 400 18px/1.6 var(--told); }
 a { color: var(--ink); text-decoration: none; }
 .see a, #found a, a.wikilink { text-decoration: underline 1px var(--hair); text-underline-offset: 3px; }
 .folio a:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
-.over, .label, .kind { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+.over, .label, .kind { font: 600 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
 /* Rubricated as an old rulebook was (the owner, 13 December: red "important I think for conveying a rulebook of that
    era"; OR-8507): a page's name, a section's head, its kicker, a rule's label and an initial in the rubric's red, the one
    colour the books ease; the entries' names and every word told in ink. */
@@ -218,7 +218,7 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
    each kept whole. The one gone to is lit as a row of the Book is, in neutral ink. */
 .entries { columns: 2 330px; column-gap: 44px; column-rule: 1px solid var(--hair); }
 .entry { break-inside: avoid; padding: 14px 0 16px; border-bottom: 1px solid var(--hair); scroll-margin-top: 16px; }
-.entry:target, tr:target td { background: rgba(60, 40, 20, .07); }
+.entry:target, tr:target td { background: rgba(60, 40, 20, .045); }
 .entry::after { content: ''; display: block; clear: both; }
 .entry h3 { display: flex; align-items: center; gap: 10px; }
 .emblem.inline { width: 1.05em; height: 1.05em; margin-right: .25em; vertical-align: -.15em; stroke-width: 1.6; }
