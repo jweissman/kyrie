@@ -541,3 +541,17 @@ Feature: Start-up and loading
       untouched
     When: M22-beta, Instruments
 
+  @OR-8386 @P2 @requirement
+  Scenario: A country restored is not validated whole again at its first install
+    Wanted: A start into a kept country validates, at its first install in a new process, all of the country's
+      declarations whole (1750 of 1750, 59-63 ms of the install load's 262-297 on a quiet machine): the country was
+      checked in the process that kept it, and its checks' notes were not kept with it. Within a process the shared rules
+      and the country hold after the first install (CheckedActions, OR-5411's first slice: 2633 of 4455 passed) | the
+      maturity track's measure (sharedcheck-1209, doc/architecture/mission-22/beta/shared-validation-2026-12-13.md)
+    How: CountryCache.keep writes each declaration's check notes beside the save, by position, and CountryCache.read gives
+      them back (CheckedActions.restore), so that the first install asks the notes as a pack and checks whole only where
+      an answer changed; the shared rules' notes beside their parse in the store. Held by check-packs' oracle
+      (CheckedActions.oracle) and a spec that the restored order is the kept one. About 50 ms of a kept start
+    Status: open (13 Dec)
+    When: M22-beta, Instruments
+
