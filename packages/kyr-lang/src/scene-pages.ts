@@ -3,6 +3,8 @@ import { SceneHeads, type Head } from './scene-heads';
 import { SceneNames } from './scene-names';
 import { SceneTold } from './scene-told';
 import type { Beat, ScenePage } from './scene-types';
+import { SceneValues } from './scene-values';
+import { DeclaredLines } from './declared-lines';
 
 // Each kind of page lowered to World Kyr (SceneLowering):
 //   SITUATION  a predicament (its prose an Observe where it holds) and its choices, each an Action whose words are
@@ -48,7 +50,9 @@ export class ScenePages {
   // A declaration written, with the script's line it came from: the line every diagnostic of it is said at.
   static emit(at: PageWhere, line: number, kyr: string): void {
     at.out.push(kyr); at.from.push({ line });
-    const id = /^(?:Relation|Measure|Action|Topic|Observe|Rule|Ending|Chapter|Person|Thing)\s+(\w+)/.exec(kyr)?.[1];
+    // Named by its Kyr, where it is a value (SceneValues): its line's twin (DeclaredLines.text).
+    const id = /^(?:Relation|Measure|Action|Topic|Observe|Rule|Ending|Chapter|Person|Thing)\s+(\w+)/
+      .exec(DeclaredLines.text(kyr))?.[1];
     if (id && !at.origins[id]) { at.origins[id] = { file: at.file, line }; }
   }
   // The page's condition, for the company (party) or whoever acts (actor).
@@ -123,7 +127,7 @@ export class ScenePages {
     this.observes(page, head, at);
     const actor: PageWhere = { ...at, who: 'actor', here: 'site' }, taken = `${at.page}_taken`;
     // Played once (SITUATION … once), the predicament ends at its first choice; else each stands while it holds.
-    if (head.once) { this.emit(at, page.line, `Relation ${taken}(group).`); }
+    if (head.once) { this.emit(at, page.line, SceneValues.relation(taken, ['group'])); }
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
       const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
       const o = this.outcome(beats, actor, choice.link);
@@ -198,7 +202,7 @@ export class ScenePages {
     }
     const beat = `${at.page}_beat()`, opening = turns[0]!.some(b => b.kind !== 'slug'), base = opening ? 1 : 0;
     const party: PageWhere = { ...at, who: 'party' }, where = head.at ? [`at(party, ${head.at})`] : [];
-    this.emit(at, page.line, `Measure ${at.page}_beat().`);
+    this.emit(at, page.line, SceneValues.measure(`${at.page}_beat`, []));
     if (opening) {
       const o = this.outcome(turns[0]!, party);
       this.emit(at, page.line, `Rule ${at.page}${head.at ? ` heard at ${head.at}` : head.heard ? ` ${head.heard}` : ''} when `

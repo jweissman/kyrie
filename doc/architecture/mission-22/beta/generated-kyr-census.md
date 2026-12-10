@@ -126,3 +126,34 @@ and the open and done flags (scene-lowering). The glossary's `queries()`, which 
   s0's start, the declarations in the files the world's generators write (scripts/quality/generated-text.ts). No
   scene lowering is among those files on s0, so this cut leaves it at 3741, before and after. That measure falls with
   the world's writers (reference-settlement first), which are this census's world rows.
+
+## The pages' declarations: the first of them, and what the rest need (pagevalues-1210, OR-8390)
+
+**Handed as values now:** the two page declarations that carry nothing an author wrote, a talk's beat
+(`Measure <page>_beat()`) and a predicament played once (`Relation <page>_taken(group)`). SceneValues writes them as
+it writes the head's. Their line in the lowered text stays a value's line, so the script's lines keep their numbers.
+- test/small/scene-values's fragment now holds a talk and a once-played situation, the same fact for fact as their
+  Kyr.
+- The census's read-back count goes from 152 to **150** (kyr-lang 75 to 73), and its ratchet is lowered to it.
+
+**Why the other page declarations wait.** Each of them (the Actions, Topics, Observes, Events and Rules, the Persons
+and Things) holds an author's words: a condition said in the glossary's words or as Kyr, an act read by Mercy's
+phrases, a text with slots. An error in those words is said today at the script's file, line and column
+(test/small/scene-diagnostics: `[when knowz(party, ledger)]` at `street-debts.scene:40:9`). That works because the
+parser makes each call's span, and SceneMap maps the lowered text's line and column back to the script's.
+
+A value has no such span: its place is said by its generator (DeclarationSites), not by a line and column. Handed
+over as they are made today, the pages' declarations would lose the author's column, and the line too where an error
+names no act or rule. So the next cut is not the 42 sites themselves, but what they need first:
+1. **Values with their spans.** A condition or an act the dialect reads from the author's words is read with its
+   spans relative to the script's line and column (ModuleParser's predicate and change with callSpans, offset where
+   the words begin). Each value's sites then name the script's line and column, as a parsed line's do.
+2. **Then the pages in order:**
+   - the Observes (one site, their conditions only);
+   - the Events and Rules;
+   - the Topics;
+   - the Actions, whose acts are Mercy's phrases written as Kyr statements: they need the phrases to give their changes
+     as values (SceneActs), the largest step;
+   - the Persons and Things, whose parts are their own dialect.
+
+That is the order for OR-8390's remainder, behind scene-diagnostics' file:line:col as the oracle.

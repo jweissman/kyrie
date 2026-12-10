@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { DeclaredLines, MercyPhrases, ModuleParser, ModuleSource, SceneLowering } from 'kyr-lang';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
-// The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut): a difficulty
+// The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut), and the pages'
+// own that carry nothing of an author's words (OR-8390: a talk's beat, a predicament's once): a difficulty
 // and its easing, a counter, a claim and a fact and who holds it, a flag the glossary declares, the open and done
 // flags of the pages' links. Lowered as values and lowered as their Kyr (ModuleSource.asText, the differential
 // harness), the module is the same fact for fact, and every line where it was: only where each declaration's
@@ -20,7 +21,10 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'carries: 3 matches', 'f
   'SCENE THE CELL at cell', '*Straw, and a door.*',
   '* Strike a match [woodcraft against the draught 25; a match spent either way]', '    *It flares.* -> the hall',
   '* Force the door [brawn against the door 15, or 10 when Moll is free; 1 minute]', '    *It gives.* (Moll is free) -> back',
-  '---', 'SCENE THE HALL at hall after the cell', '*A long hall.*', '* Wait [1 minute]', '    *Nothing.* -> back'].join('\n');
+  '---', 'SCENE THE HALL at hall after the cell', '*A long hall.*', '* Wait [1 minute]', '    *Nothing.* -> back',
+  // And the pages' own (OR-8390): a talk's beat, a predicament played once.
+  '---', 'SCENE moll-talk at cell with moll', 'MOLL. Who are you?', 'PROTAGONIST. A friend.', 'MOLL. Prove it.',
+  '---', 'SITUATION the-bars at cell once', 'The bars are loose.', '> Pull them: they give. -> the hall'].join('\n');
 const lowered = (asText: boolean): string => {
   ModuleSource.asText = asText;
   try { return SceneLowering.lower([{ file: 'cell.scene', text: script }], phrases).modules[0]!.kyr; }
@@ -36,7 +40,7 @@ describe('the scene lowering\'s head, as values', () => {
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
     expect(head.map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0]).sort()).toEqual(['Entity',
       'Entity', 'Entity', 'Entity', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially', 'Initially',
-      'Measure', 'Relation', 'Relation', 'Rule']);
+      'Measure', 'Measure', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];
