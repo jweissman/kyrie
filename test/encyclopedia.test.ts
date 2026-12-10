@@ -86,8 +86,9 @@ function adventureCastNames(adventure: AdventureCountry): string[] {
   if (!adventure.bundle) { return []; }
   const bundlePath = join('data/adventures', adventure.bundle);
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8')) as { source?: string[] };
-  // Its scene scripts read as the Kyr they lower to (OR-5632), its .kyr as written.
-  return SceneTexts.files((bundle.source ?? []).map(source => join(dirname(bundlePath), source)), '.')
+  // Its scene scripts read as the Kyr they lower to (OR-5632), its .kyr as written; as far as what they declare, which
+  // the cast is (a full lowering had held this case at 22 s of its 30 and timed out on a loaded shard, 13 December).
+  return SceneTexts.files((bundle.source ?? []).map(source => join(dirname(bundlePath), source)), '.', true)
     .flatMap(text => [...text.matchAll(/\bPerson\s+[\w-]+\s+"([^"]+)"/g)].map(match => match[1]!))
     .filter(name => name[0] === name[0]?.toUpperCase());
 }

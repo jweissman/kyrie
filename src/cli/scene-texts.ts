@@ -16,12 +16,16 @@ export class SceneTexts {
     return scenes.some(s => Wikilinks.has(s.text))
       ? SceneModules.index(readFileSync(join(root, SceneModules.namesPath), 'utf8')) : undefined;
   }
-  // The texts of the files named (a manifest's sources), each scene lowered, all of a module's at once.
-  static files(paths: readonly string[], root: string): string[] {
+  // The texts of the files named (a manifest's sources), each scene lowered, all of a module's at once; declared: each
+  // scene lowered only as far as what it declares (SceneLowering.declarations), for a reader that asks only that (the
+  // encyclopedia spec's cast names: a third of the time, the same names in every bundle).
+  static files(paths: readonly string[], root: string, declared = false): string[] {
     const scenes = paths.filter(f => SceneModules.is(f)).map(file => ({ file, text: readFileSync(file, 'utf8') }));
+    const phrases = this.phrases(root), links = this.links(root, scenes);
+    const lowered = !scenes.length ? [] : declared ? SceneLowering.declarations(scenes, phrases, links)
+      : SceneLowering.texts(scenes, phrases, links);
     return [...paths.filter(f => f.endsWith('.kyr')).map(f => readFileSync(f, 'utf8')),
-      ...scenes.length ? SceneLowering.texts(scenes, this.phrases(root), this.links(root, scenes))
-        .map(m => DeclaredLines.text(m.kyr)) : []];
+      ...lowered.map(m => DeclaredLines.text(m.kyr))];
   }
   // The texts of the folder's Kyr (and Kyr templates, where asked), each scene lowered.
   static read(dir: string, root: string, kyr = /\.kyr$/): string[] {
