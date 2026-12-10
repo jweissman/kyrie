@@ -1543,7 +1543,7 @@
     "test/sennow-placed.test.ts": 20000,
     "test/country-snapshot.test.ts": 16000,
     "test/start-snapshot-world.test.ts": 25450,
-    "test/engine-ahead.test.ts": 30000,
+    "test/engine-ahead.test.ts": 31300,
     "test/thread-census.test.ts": 51000,
     "test/thread-census-wide.test.ts": 63000,
     "test/country-kept.test.ts": 28500,
