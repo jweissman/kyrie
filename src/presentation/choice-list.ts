@@ -102,8 +102,9 @@ export class ChoiceList {
       const acts = i.acts.flatMap(a => a.children ?? [a]);
       const own = acts.find(a => a.command?.startsWith('light_item('))
         ?? acts.find(a => a.command?.startsWith('use_item(') && a.bound?.includes(i.ownerName));
-      // "a torch", "the lantern", but "Garth's spare torch" as it is named.
-      const name = /^(the|a|an) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
+      // "a torch", "the lantern", but "Garth's spare torch" as it is named, and "your torch" as it is (it had read
+      // "light a your torch").
+      const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
         : `a ${i.name.toLowerCase()}`;
       return own?.command ? [{ id: `light:${i.id}`, label: `${i.ownerName}: light ${name}`, tone: 'item' as const,
         command: own.command, about: i.description }] : [];
