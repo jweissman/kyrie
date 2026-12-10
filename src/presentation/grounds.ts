@@ -23,8 +23,13 @@ export type GroundsMode = 'production' | 'census' | 'strict';
 type Inside = NonNullable<Promoted['inside']>[number];
 interface Kept { at: GroundsAt; grounds: Record<string, Ground[]>; out: Unjustified[]; sensed: Glance['sensed'] }
 export class Grounds {
+  // The process's mode (a census, a spec that sets it about a walk); a start that asks one sets its campaign's
+  // (Campaign.grounds, OR-8435), which holds for that campaign alone: set here, one strict walk had left every
+  // campaign after it in the process strict (the undercroft's pin, the contested opening's after it).
   static mode: GroundsMode = 'production';
+  static of(campaign: Campaign): GroundsMode { return campaign.grounds ?? this.mode; }
   static apply(campaign: Campaign, screen: Screen, scene: Scene, view: Glance): Glance {
+    const mode = this.of(campaign);
     const at = GroundRules.at(campaign, screen), grounds: Record<string, Ground[]> = {}, out: Unjustified[] = [];
     const k: Kept = { at, grounds, out, sensed: view.sensed };
     const acts = view.acts.map(a => this.claim(k, a));
@@ -36,11 +41,11 @@ export class Grounds {
     this.replies(k, scene);
     for (const id of view.following ?? []) { this.put(k, { choice: id, label: id, aspects: ['undertaking'], marks: [] }); }
     this.subjects(k, scene, acts);
-    if (this.mode !== 'production') { out.push(...GroundWords.over(at, scene)); }
-    if (this.mode === 'strict' && out.length) { throw this.failed(out); }
+    if (mode !== 'production') { out.push(...GroundWords.over(at, scene)); }
+    if (mode === 'strict' && out.length) { throw this.failed(out); }
     const rail = this.rail(k, Surfaces.rail(screen, lenses, offer ?? view.offer), lenses);
     return { ...view, acts, lenses, ...offer ? { offer } : {}, ...sensed.length ? { sensed } : {},
-      rail, grounds, ...this.mode === 'census' && out.length ? { unjustified: out } : {} };
+      rail, grounds, ...mode === 'census' && out.length ? { unjustified: out } : {} };
   }
   private static failed(out: Unjustified[]): Error {
     return Object.assign(new Error(`Grounds: ${out.length} unjustified claim(s):\n${out.map(u =>

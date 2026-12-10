@@ -111,7 +111,7 @@ export class Campaign implements WatchHost {
       compiled, vocabulary, definition: this.definition && arrays(this.definition), current, creatures,
       log: structuredClone(this.log), encounter: this.encounter, observations: structuredClone(this.observations),
       executing: false, installation: Installed.current(), committed, grounding: new CampaignGrounding(),
-      projection });
+      projection, grounds: this.grounds });
     return copy;
   }
 
@@ -285,7 +285,8 @@ export class Campaign implements WatchHost {
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   // Made when first asked for: a campaign forked or restored is made without its fields (see fork).
-  private crossed?: Crossing;
+  // The grounds' mode this campaign's glances are drawn in, where its start asked one (OR-8435); else the process's.
+  private crossed?: Crossing; grounds?: 'production' | 'census' | 'strict';
   get crossing(): Crossing { return this.crossed ??= new Crossing(); }
   // What a command undoes to if it throws, and what its receipt is told against: the world itself and the creature
   // store's records, which are replaced when they change and never changed where they lie, so neither is copied.

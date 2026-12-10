@@ -95,7 +95,7 @@ export class Narrator {
   // page's host heads a copy). An opening is told once, as it is asked.
   static leaf(...a: Parameters<typeof Narrator.leafed>): Leaf {
     const [campaign, screen, told, opening] = a;
-    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf', [Grounds.mode, screen, told],
+    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf', [Grounds.of(campaign), screen, told],
       () => this.told(...a));
   }
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {

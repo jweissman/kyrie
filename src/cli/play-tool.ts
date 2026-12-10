@@ -16,7 +16,6 @@
 // --keep <name> keeps the play as a regression test (see Traces): the command it was, and where it came to.
 // --roll pass|fail has every check come out so, as a journey's roll() does (Quittance's friction 7, QTC-07).
 // --strict-atlas fails on any coloured claim the company has no grounds for (Grounds, the Atlas epistemology census).
-import { Grounds } from '../presentation/grounds';
 import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
 import { Stopwatch } from '../stopwatch';
@@ -75,8 +74,9 @@ export class PlayTool {
   static async start(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
     // --strict-atlas: every glance fails on a coloured claim the company has no grounds for (Grounds, OR-2033).
-    if (o.strict) { Grounds.mode = 'strict'; }
     const started = await PlayTool.begun(o, watch, made);
+    // --strict-atlas: this start's glances, its campaign's alone (OR-8435).
+    if (o.strict) { started.journey.session.campaign.grounds = 'strict'; }
     if (o.earned) { Earned.grant(started.journey.session.campaign); }
     return started;
   }
