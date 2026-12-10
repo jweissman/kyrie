@@ -153,7 +153,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky holds its focus, where it s
     await page.waitForTimeout(3600);
     expect([await Sky.zoom(page), await Sky.log(page)]).toEqual([c.id, expect.any(String)]);
     // All twelve lets it go.
-    await page.locator('.sky-out').click();
+    await page.locator('[data-action="whole-sky"]').click();
     await page.waitForFunction(() => document.querySelector('.observatory')?.getAttribute('data-zoom') === '');
     expect(errors).toEqual([]);
     await page.close();

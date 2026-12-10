@@ -67,7 +67,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
   it('goes back to the twelve by All twelve, by Escape, and by a touch on the sky', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: true, query: '?world=kite' });
     await toSign(page);
-    expect(await page.locator('.sky-out').count()).toBe(0);
+    expect(await page.locator('[data-action="whole-sky"]').count()).toBe(0);
     const rows = page.locator('.composed-rows [data-option]');
     await page.mouse.move(8, 792);
     const zoomTo = async (n: number) => {
@@ -76,9 +76,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
     };
     await zoomTo(3);
     expect(await page.locator('.composed-rows .creation-entry dt').allTextContents()).toEqual(['Month', 'Gifts']);
-    await page.locator('.sky-out').click();
+    await page.locator('[data-action="whole-sky"]').click();
     await settled(page, '');
-    expect(await page.locator('.sky-out').count()).toBe(0);
+    expect(await page.locator('[data-action="whole-sky"]').count()).toBe(0);
     await zoomTo(5);
     await page.keyboard.press('Escape');
     await settled(page, '');

@@ -20,13 +20,13 @@ export class ActionCensus {
     ['.note-card', 'a note of your own encyclopedia, opened to its page (Notebook, OR-5141: a presentation gesture, as a '
       + 'cell chosen on the map is)'],
     ['.fight .telling-head .quiet-word', 'the whole fight, a disclosure on the telling it opens (ruling 1)'],
-    ['.sky-out', "the sky's way back to the twelve from a sign drawn up, shown only while one is (OR-89, the owner's: a "
+    ['[data-action="whole-sky"]', "the sky's way back to the twelve from a sign drawn up, shown only while one is (OR-89, the owner's: a "
       + 'gesture of the instrument, as Escape and a touch on the open sky are; page-controls names it)'],
     ['.creation-cards [data-card]', "an ancestry's card, the instrument drawn from the menu's own rows: a press turns it "
       + 'over to its page, never chooses (the owner, 27 November; OR-1801)'],
     ['.creation-book [data-option]', "the menu's own row for the ancestry at the foot of its page, choosing as the "
       + "menu's does (OR-1801)"],
-    ['.creation-book [data-action="cards"]', "the page's way back to the cards, a gesture of the instrument, as Escape is "
+    ['.creation-book .book-out', "the page's way back to the cards, a gesture of the instrument, as Escape is "
       + '(OR-1801)'],
     ['.stages-rail [data-control="stage"]', "a stage of the making done, a press back to it (5e6639580, the owner's "
       + 'phases), as Back is: the engine goes back, the page chooses nothing'],
