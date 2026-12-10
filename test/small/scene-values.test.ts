@@ -157,6 +157,8 @@ describe('the scene lowering\'s head, as values', () => {
       '    they; territorial, grim; keeps the yard; yields; worth 20 experience', '    holds the yard; has spoken to you',
       '    warns: They squeal.',
       '    arrives in the yard when lit(yard)', 'HOB: Hob, a hob (nowhere)', '    a hob mage; he; peaceable; beside rats',
+      // How he is seen near him (OR-8436): an observation of him, while its condition holds.
+      '    seen when lit(yard): Hob squats by the lamp.', '    seen sulking: Hob sulks.',
       '---', 'PERSON wenna: Wenna Pellow, at yard', 'Pronouns she. Manner proud. Peaceable.',
       'Role "the miller" when lit(yard). Level 2.', 'WENNA. Well met.', 'AGAIN:', 'WENNA. You again.', 'FAREWELL:',
       'WENNA. Go well.'].join('\n');
