@@ -533,20 +533,20 @@ Feature: Testing instruments
     Sources: the coordinator's round 20 (10 December): the file at 21.4 s on CI (48553141062), its third test 16.7 s
     Status: closed (10 Dec, library-1210): what the first country holds and tells is read from the world as assembled
       (the region's declared values: test/support/region-acts), no session begun; going into a province by its road is
-      test/thrume-placed's, as each placed adventure's is its own. The file cold on a fresh parse store 17.2 s to 7.3 s
+      test/thrume's, as each placed adventure's is its own. The file cold on a fresh parse store 17.2 s to 7.3 s
     When: M22-beta, Instruments
 
   @OR-8415 @P2 @defect
   Scenario: A conversation's leave kept in view at a desktop's and a phone's size, as the turn asks its question
-    Spec: test/brother-turned.test.ts
-    In: the brothers' errand, turned to at the bridge-foot
+    Spec: test/set-out-origin.test.ts
+    In: a life set out from Play
     Test: asks your brother what he means to do as the talk opens, and keeps the leave
     Sources: OR-8425 (frame-browser's 1440 by 900 and 390 by 844 red on main, at d8b1b99ff as well; CI's push runs only
       820 by 1180, the night's browser lane all three, red there unread)
     Status: closed (10 Dec, library-1210): not a topic lost: since OR-2324 (cec62b641) turning to your brother from the
       place asks the word its four led him for at that press (FourAsks.after), and the spec had looked for it among the
       rows after. The spec follows: the question is on the page as the talk opens, his answer goes on, the leave in
-      view; all three sizes pass in a browser (one run, this machine). Held headless by test/brother-turned (the page's
+      view; all three sizes pass in a browser (one run, this machine). Held headless by test/set-out-origin (the page's
       own engine host). The night already runs every size (scripts/test-lane.ts browser); its red was unread
     When: M22-beta, Instruments
 
