@@ -19,6 +19,7 @@ import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
 import { HeldActs } from '../presentation/held-acts';
 import { Digest } from './digest';
+import { SessionAttention } from './session-attention';
 import { RepeatGuard } from './repeat-guard';
 import { KeptRecord } from './kept-record';
 import { SaidRecord, type Said } from './said-record';
@@ -82,6 +83,8 @@ export class PlaySession {
   last?: OpenCommand;
   // The same act again by a hand, back to back, refused (OR-2226: RepeatGuard).
   readonly repeats = new RepeatGuard();
+  // What the player attends to among what is offered, for every client to draw (OR-7613).
+  readonly attention = new SessionAttention();
   // What the game was last kept at: its receipts and the journey it holds (see keeping).
   private keptAt?: string;
   // Whether there is anything to keep since the game was last kept: a command committed (a receipt), or the journey

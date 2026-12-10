@@ -78,8 +78,6 @@ interface Turn {
   last?: OracleAct;
   // An opener taken: its rows listed, until anything is done (TerminalDoable).
   opened?: Listed;
-  // The row the human mode's focus was on, kept while nothing is done (a lens, the map), let go once something is.
-  focus?: string;
   // Whether the line between what was told and the picker has been given since the scene was told; whether a save
   // asks for a path (--save-as).
   spaced?: boolean; saveAs?: boolean;
@@ -277,7 +275,7 @@ export class Terminal {
       }
       // Picked again at once, the act just done (Enter struck twice): not taken, and said so (OR-2226; RepeatGuard).
       if (human && session.repeats.refuses(choice.id)) { console.log(RepeatGuard.said); continue; }
-      turn.focus = undefined;
+      session.attention.taken(choice.id);
       if (!await this.act(session, choice, turn, input)) { return undefined; }
     }
     this.scene(session, turn);
@@ -309,17 +307,19 @@ export class Terminal {
     : Promise<Listed | string | null> {
     if (!turn.spaced) { console.log(''); turn.spaced = true; }
     if (offered.says) { TerminalDoable.heading(offered).forEach(l => console.log(l)); }
-    const folded = this.folded(offered.all);
-    const picked = await input.pick(TerminalMenus.scene({ first: offered.first,
+    // What is attended is the session's (OR-7613): the cursor comes back to it, and each move is told it.
+    const folded = this.folded(offered.all), attention = session.attention;
+    attention.offered([...offered.first, ...offered.all].map(c => c.id));
+    const menu = TerminalMenus.scene({ first: offered.first,
       all: offered.rest ? [...offered.first, ...offered.rest] : offered.all.filter(c => !folded.has(c.id)),
       ...offered.lens ? { lens: offered.lens.name } : {}, instruments: turn.current?.leaf.instruments,
       ...turn.current?.screen.surfaces ? { surfaces: turn.current.screen.surfaces } : {},
       ...turn.current ? { marks: RailMarks.of(turn.current).marks } : {},
       ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with) } : {},
-      ...turn.focus ? { focus: turn.focus } : {} }));
+      ...attention.attended ? { focus: attention.attended } : {} });
+    const picked = await input.pick({ ...menu, attend: attention.attend.bind(attention) });
     if (!picked) { return null; }
     if ('command' in picked) {
-      turn.focus = picked.focus;
       return picked.command === 'map' ? this.journeys(input, offered, session, turn.current?.leaf.glance) : picked.command;
     }
     return [...offered.all, ...offered.first].find(c => c.id === picked.choice) ?? picked.choice;
