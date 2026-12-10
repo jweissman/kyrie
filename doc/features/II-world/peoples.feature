@@ -20,11 +20,12 @@ Feature: Peoples and ancestries
     When: M21, playability
 
   @OR-124 @P2 @requirement
-  Scenario: The ancestry glyphs and encyclopedia entries do not give enough meaningful information to…
-    Wanted: The ancestry glyphs and encyclopedia entries do not give enough meaningful information to choose among the
-      peoples (the owner, 19 November; after OR-83's stat blocks): what living as one of them means in play, and what
-      it changes
-    Status: open (19 Nov)
+  Scenario: tells every playable ancestry as a people and as a life begun
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: shows each kind through the information that makes it useful
+    Status: closed (9 Dec, codex/2026-12-09-srd-encyclopedia): every playable ancestry has its appearance,
+      demography, society, regard and the life begun as one beside its traits, qualities and available callings
     When: M22, lead
 
   @OR-2063 @P3 @requirement

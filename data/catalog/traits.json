@@ -35,6 +35,7 @@
     "frost_adapted": {
       "name": "Frost adapted",
       "category": "nature",
+      "description": "Made for bitter air and killing cold, but quick to suffer in flame and furnace heat.",
       "modifiers": {
         "resistances": {
           "cold": 0.5,
@@ -48,6 +49,7 @@
     "marsh_adapted": {
       "name": "Marsh adapted",
       "category": "nature",
+      "description": "At home among stagnant pools, biting flies and venomous reeds; common marsh poisons take hold poorly.",
       "modifiers": {
         "resistances": {
           "poison": 0.5
@@ -60,6 +62,7 @@
     "fire_lineage": {
       "name": "Fire lineage",
       "category": "nature",
+      "description": "Fire runs close to this blood, and ordinary flame loses much of its force against it.",
       "modifiers": {
         "resistances": {
           "fire": 0.75
@@ -72,6 +75,7 @@
     "cold_lineage": {
       "name": "Cold lineage",
       "category": "nature",
+      "description": "Winter runs close to this blood, and deadly cold loses much of its force against it.",
       "modifiers": {
         "resistances": {
           "cold": 0.75
@@ -84,6 +88,7 @@
     "acid_lineage": {
       "name": "Acid lineage",
       "category": "nature",
+      "description": "Corrosive blood answers corrosive harm, leaving acid with little purchase on flesh or scale.",
       "modifiers": {
         "resistances": {
           "acid": 0.75
@@ -96,6 +101,7 @@
     "lightning_lineage": {
       "name": "Lightning lineage",
       "category": "nature",
+      "description": "Storm-light runs close to this blood, carrying most lightning through without lasting harm.",
       "modifiers": {
         "resistances": {
           "lightning": 0.75
@@ -108,6 +114,7 @@
     "poison_lineage": {
       "name": "Poison lineage",
       "category": "nature",
+      "description": "Venom runs close to this blood, and other poisons struggle to master it.",
       "modifiers": {
         "resistances": {
           "poison": 0.75

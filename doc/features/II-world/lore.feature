@@ -192,10 +192,12 @@ Feature: Lore, history and the codex
 
   @OR-7812 @P2 @requirement
   Scenario: Every creature told with a description of its own
-    Wanted: every creature in the encyclopedia told with a description and its looks, from what exists (the
-      catalog's flavour, Orsino, the bestiary handbook); where none exists, the gap filed by creature, never invented.
-      Now: the turret has none; four have under 120 characters
-    Status: open (8 Dec, split from OR-7787)
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: shows each kind through the information that makes it useful
+    Status: closed (9 Dec, codex/2026-12-09-srd-encyclopedia): every creature page has its own description; the
+      turret's existing description is no longer mistaken for engine metadata, and the seven lineage adaptations
+      formerly without prose now say what their resistance means
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
 
@@ -213,9 +215,13 @@ Feature: Lore, history and the codex
 
   @OR-7789 @P3 @direction
   Scenario: The encyclopedia goes deeper
-    Wanted: the encyclopedia goes deeper and presents its material more richly ("still pretty miserable"): more of
-      each thing's place in the world, its lore and its uses, not a statline
-    Status: open (8 Dec)
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: leaves no chapter as an index of empty names
+    Status: closed (9 Dec, codex/2026-12-09-srd-encyclopedia): all fifteen chapters have substantive entries; this
+      pass adds interaction and aftermath to wonders, full accounts to thin callings, fourteen kinds of life, item
+      materials, plant stands, creature prose, folk traditions and the Mathematicians, deity profiles and domain
+      meaning, and material-world context. Further entity-page coverage remains the explicit OR-7719 requirement
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
     When: M22-beta, cyclo-1208
 
