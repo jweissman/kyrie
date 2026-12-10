@@ -56,8 +56,7 @@ export class ModuleCompiler {
     } catch (error) {
       // A lowered script's fault said at the script's line (SceneMap).
       if (!(error instanceof Error)) { throw error; }
-      const ids = [...module.actions.map(a => a.id), ...(module.rules ?? []).map(r => r.id)];
-      const placed = SceneMap.placed(error.message, ids);
+      const placed = SceneMap.placed(error.message, SceneMap.owned(module));
       throw placed === error.message ? error : new Error(placed, { cause: error });
     } finally {
       this.lookup = undefined; this.signatures = new WeakMap(); this.positions = undefined; this.answers = new Map();

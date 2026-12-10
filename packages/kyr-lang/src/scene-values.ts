@@ -6,6 +6,16 @@ import { TemplatedPredicates } from './templated-predicates';
 import { DeclaredLines } from './declared-lines';
 import { PersonParser } from './person-parser';
 import { Guards } from './guards';
+import { SceneConditions } from './scene-conditions';
+import { ObjectParser } from './object-parser';
+import { StatementsInPlace } from './statements-in-place';
+import type { ThingSpec } from './world-constructs';
+
+// A line's conditions: as Kyr, or each as said, for the line to join (SceneConditions).
+export type When = string | readonly string[];
+// A thing's parts as the parser's own (ObjectParser.thingPart's fields), its site, kind and concealment.
+export interface ThingValues { site: ThingSpec['site']; type?: string; hidden?: string;
+  parts: { field: string; value: unknown }[] }
 
 // The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut; the census of
 // generated Kyr, doc/architecture/mission-22/beta/generated-kyr-census.md): a difficulty, its easing, a counter, a
@@ -45,12 +55,12 @@ export class SceneValues {
   // What is told where it holds (Observe): the parser's own field for its line, its condition the author's words as
   // the dialect said them in Kyr (read as a predicate is where it is written). Its spans are its twin's: a fault in its
   // condition is placed by its Kyr read again (SceneMap.placing, OR-8391).
-  static observe(o: { id: string; place: string; when: string; text: string; aspect?: string; sense?: string;
+  static observe(o: { id: string; place: string; when: When; text: string; aspect?: string; sense?: string;
     teaches?: string }): string {
     const kyr = `Observe ${o.id} at ${o.place}${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}`
-      + ` when ${o.when} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
+      + ` when ${this.words(o.when)} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
     // A slot the world fills before it is compiled (`{held_lying}`) is no condition yet: its line stays its Kyr.
-    if (/\{\w+\}/.test(o.when)) { return kyr; }
+    if (/\{\w+\}/.test(this.words(o.when))) { return kyr; }
     const value = { id: o.id, place: o.place, when: this.condition(o.when), text: o.text,
       ...o.aspect ? { aspect: o.aspect } : {}, ...o.sense ? { sense: o.sense } : {},
       ...o.teaches ? { teaches: o.teaches } : {} };
@@ -59,12 +69,12 @@ export class SceneValues {
   // A beat a page plays itself (SceneOptions' beat): an Event where words are told, said by whoever speaks, else a
   // Rule of the world's; each the parser's own field for its line (its Kyr given whole, kyr, as its twin's words).
   // then: what it does as Kyr, its twin's words; effects, the same as values, where all of it is (else its Kyr).
-  static beat(b: { id: string; when: string; then: string; effects?: Change[]; at?: string; text?: string; by?: string;
+  static beat(b: { id: string; when: When; then: string; effects?: Change[]; at?: string; text?: string; by?: string;
     teaches?: string }): string {
-    const kyr = b.text !== undefined ? `Event ${b.id}${b.at ? ` at ${b.at}` : ''} when ${b.when} `
+    const kyr = b.text !== undefined ? `Event ${b.id}${b.at ? ` at ${b.at}` : ''} when ${this.words(b.when)} `
       + `${JSON.stringify(b.text)}${b.by ? ` said by ${b.by}` : ''}${b.teaches ? ` teaches ${b.teaches}` : ''} then { ${b.then} }`
-      : `Rule ${b.id} when ${b.when} { ${b.then} }`;
-    if (!b.effects || /\{\w+\}/.test(b.when)) { return kyr; }
+      : `Rule ${b.id} when ${this.words(b.when)} { ${b.then} }`;
+    if (!b.effects || /\{\w+\}/.test(this.words(b.when))) { return kyr; }
     const when = this.condition(b.when);
     if (b.text === undefined) {
       return ModuleSource.field({ field: 'rule', value: { id: b.id, when, effects: b.effects } }, kyr,
@@ -78,13 +88,13 @@ export class SceneValues {
   // generator's topic is: ModuleSource.topic), its words said, what discussing it does; put once, its latch declared
   // as the parser's own field. Its Kyr, written here from the same, is its twin's words; a row that puts a check
   // (resolve: the dialect's own part) or does what is not all values (success: none) is its Kyr.
-  static topic(t: { id: string; with: string; label: string; when: string; says: string; discuss: string[];
+  static topic(t: { id: string; with: string; label: string; when: When; says: string; discuss: string[];
     success?: Change[]; resolve?: string[]; once?: boolean; only?: boolean; otherwise?: string }): string {
-    const kyr = [`Topic ${t.id} with ${t.with} ${JSON.stringify(t.label)} when ${t.when}${t.once ? ' once' : ''}`
+    const kyr = [`Topic ${t.id} with ${t.with} ${JSON.stringify(t.label)} when ${this.words(t.when)}${t.once ? ' once' : ''}`
       + `${t.only ? ' only' : ''} {`, ...(t.resolve ?? []).map(r => `  ${r}`), `  Says ${JSON.stringify(t.says)}.`,
     ...t.otherwise ? [`  Otherwise ${JSON.stringify(t.otherwise)}.`] : [],
     ...t.discuss.length ? [`  On discuss { ${t.discuss.join(' ')} }`] : [], '}'].join('\n');
-    if (!t.success || t.resolve?.length || /\{\w+\}/.test(t.when)) { return kyr; }
+    if (!t.success || t.resolve?.length || /\{\w+\}/.test(this.words(t.when))) { return kyr; }
     const value = { id: t.id, name: t.label, description: '', speaker: t.with, topic: true, report: t.says,
       ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {},
       ...t.otherwise ? { otherwise: t.otherwise } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
@@ -101,7 +111,7 @@ export class SceneValues {
   // them, as ModuleParser.Action assigns them (OR-8394); its Kyr, written here from the same, is its twin's words. Its
   // Kyr alone where any of it is not values: a part the dialect's phrases give (parts), a time in hours, or what it
   // does (values: none).
-  static action(a: { id: string; label: string; once: boolean; requires: string; parts: string[]; success: string[];
+  static action(a: { id: string; label: string; once: boolean; requires: When; parts: string[]; success: string[];
     failure: string[]; speaker?: string; about?: string; press?: string; time?: string; resolve?: string;
     result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] };
     // A predicament's choice (ScenePages' situation, OR-8395): at the place it stands, and what it does said always.
@@ -109,7 +119,7 @@ export class SceneValues {
     const kyr = [`Action ${a.id}(actor: group${a.site ? ', site: place' : ''}) ${JSON.stringify(a.label)}`
       + `${a.once ? ' once' : ''} {`,
     ...a.speaker ? [`  Speaker ${a.speaker}.`] : [], ...a.about ? [`  Description ${JSON.stringify(a.about)}.`] : [],
-    ...a.press ? [`  ${a.press}`] : [], `  Requires ${a.requires}.`, ...a.time ? [`  ${a.time}`] : [],
+    ...a.press ? [`  ${a.press}`] : [], `  Requires ${this.words(a.requires)}.`, ...a.time ? [`  ${a.time}`] : [],
     ...a.resolve ? [`  ${a.resolve}`] : [], ...a.parts.map(x => `  ${x}`),
     ...a.success.length || a.site ? [`  On success { ${a.success.join(' ')} }`] : [],
     ...a.failure.length ? [`  On failure { ${a.failure.join(' ')} }`] : [],
@@ -118,7 +128,8 @@ export class SceneValues {
     const parts = [...a.time ? [a.time] : [], ...a.resolve ? [a.resolve] : [], ...a.parts].map(p => this.part(p));
     const press = a.press ? /^Press (long|hold)\.$/.exec(a.press)?.[1] : undefined;
     const fields = parts.map(p => p?.[0]);
-    if (!a.values || parts.some(p => !p) || new Set(fields).size !== fields.length || /\{\w+\}/.test(a.requires)
+    if (!a.values || parts.some(p => !p) || new Set(fields).size !== fields.length
+      || /\{\w+\}/.test(this.words(a.requires))
       || (a.press && !press)) { return kyr; }
     const action: Record<string, unknown> = { id: a.id, name: a.label, description: '', requires: { kind: 'boolean',
       value: true }, success: [], failure: [], cost: 1, time: 1 };
@@ -145,6 +156,9 @@ export class SceneValues {
     if (minutes) { return ['minutes', Number(minutes)]; }
     // An hour is six watches, as the parser counts one (`Time 1 hour.`: LATER. in a predicament).
     if (hours) { return ['time', Number(hours) * 6]; }
+    // Watches said bare (`Time 2.`: a phrase's or an author's), as the parser reads them (OR-8399).
+    const watches = /^Time (\d+)\.$/.exec(text)?.[1];
+    if (watches) { return ['time', Number(watches)]; }
     const resolve = /^Resolve (\w+)\(([\w, ]*)\)\.$/.exec(text);
     return resolve ? ['resolve', { kind: 'call', name: resolve[1]!, args: resolve[2]!.split(',').map(x => x.trim())
       .filter(Boolean) }] : undefined;
@@ -152,12 +166,12 @@ export class SceneValues {
   // A rule a page tells by (an EVENT page, a talk's opening: OR-8396), the parser's own field: heard at its place or
   // within its region, once, what it says, what it does. Its Kyr, written here from the same, is its twin's words;
   // one that does what is not all values (effects: none) is its Kyr.
-  static told(r: { id: string; when: string; once: boolean; discuss: string[]; heard?: string; say?: string;
+  static told(r: { id: string; when: When; once: boolean; discuss: string[]; heard?: string; say?: string;
     effects?: Change[] }): string {
-    const kyr = `Rule ${r.id}${r.heard ? ` ${r.heard}` : ''} when ${r.when}${r.once ? ' once' : ''}`
+    const kyr = `Rule ${r.id}${r.heard ? ` ${r.heard}` : ''} when ${this.words(r.when)}${r.once ? ' once' : ''}`
       + `${r.say !== undefined ? ` says ${JSON.stringify(r.say)}` : ''} { ${r.discuss.join(' ')} }`;
     const heard = r.heard ? /^heard (at|within) (\w+)$/.exec(r.heard) : undefined;
-    if (!r.effects || (r.heard && !heard) || /\{\w+\}/.test(r.when)) { return kyr; }
+    if (!r.effects || (r.heard && !heard) || /\{\w+\}/.test(this.words(r.when))) { return kyr; }
     const value = { id: r.id, when: this.condition(r.when), effects: Guards.read(`Rule ${r.id}`, r.effects),
       ...heard ? { place: heard[2]!, anchor: heard[1]!, heard: true } : {},
       ...r.say !== undefined ? { say: r.say } : {},
@@ -169,16 +183,25 @@ export class SceneValues {
     return ModuleSource.field({ field: 'place', value: { id, name, type: 'place', space: { kind: 'room' } } },
       `Place ${id} ${JSON.stringify(name)} is room.`, this.of('Place'));
   }
-  // A thing of the script's sets (## Things): its states, the parser's own field; one that changes from state to state
-  // (its changes, the dialect's `* … [taut to cut]`) is its Kyr, its parts written as they are.
-  static thing(t: { id: string; name: string; at: string; states: { id: string; text: string }[]; parts: string[] })
-    : string {
-    const kyr = [`Thing ${t.id} ${JSON.stringify(t.name)} at ${t.at} {`, ...t.states.map(st =>
-      `  State ${st.id} ${JSON.stringify(st.text)}.`), ...t.parts.map(p => `  ${p}`), '}'].join('\n');
-    if (t.parts.length) { return kyr; }
-    const value = { id: t.id, name: t.name, type: 'thing', site: { anchor: 'at', id: t.at },
-      states: t.states.map(st => ({ id: st.id, flags: [], text: st.text })), changes: [] };
-    return DeclaredLines.padded(ModuleSource.field({ field: 'thing', value }, kyr, this.of('Thing')), kyr);
+  // A thing (a THING page, or one of the script's sets: ## Things), the parser's own field where every part of it is
+  // one (OR-8410): its site, kind and concealment as its head reads, each state, and each of its own lines as the
+  // grammar reads a ThingPart. Its Kyr, written beside it from the same words, is its twin; one with a part that is
+  // not a value is its Kyr.
+  static thing(t: { id: string; name: string; head: string; lines: string[]; values?: ThingValues }): string {
+    const kyr = [`Thing ${t.id} ${JSON.stringify(t.name)} ${t.head} {`, ...t.lines.map(l => `  ${l}`), '}'].join('\n');
+    if (!t.values) { return kyr; }
+    const spec = { id: t.id, name: t.name, type: t.values.type ?? 'thing', site: t.values.site, states: [], changes: [],
+      ...t.values.hidden ? { hidden: t.values.hidden } : {} } as unknown as ThingSpec;
+    for (const part of t.values.parts) { ObjectParser.thingPart(spec, part); }
+    return DeclaredLines.padded(ModuleSource.field({ field: 'thing', value: spec }, kyr, this.of('Thing')), kyr);
+  }
+  // A thing's head as the grammar reads it (`at deck`, `on lip_ladder from ledge is rope hidden until heart_seen`):
+  // its site read as a ThingSite, its kind and the fact it is hidden until; none where the site is not one.
+  static head(words: string): Omit<ThingValues, 'parts'> | undefined {
+    const m = /^(.+?)(?:\s+is\s+(\w+))?(?:\s+hidden\s+until\s+(\w+))?$/.exec(words.trim());
+    const site = m ? StatementsInPlace.as(m[1]!, 'ThingSite') : undefined;
+    return site && { site: site.value as ThingSpec['site'], ...m![2] ? { type: m![2] } : {},
+      ...m![3] ? { hidden: m![3] } : {} };
   }
   // A counter spent either way (`Decrease matches(actor) by 1.`), as the parser makes it.
   static spent(statement: string): Change | undefined {
@@ -204,8 +227,12 @@ export class SceneValues {
     return { kind: m[1] === 'Assert' ? 'assert' : 'retract', call: ModuleWriter.call(m[2]!, ...args) };
   }
   // An author's condition, as the parser reads a predicate where it is written (the glossary's words already said as
-  // its conditions: SceneGlossary).
-  static condition(text: string): Predicate { return ModuleParser.predicate(text); }
+  // its conditions: SceneGlossary); or the conditions a line joins, each read once (SceneConditions: OR-8403).
+  static condition(text: When): Predicate {
+    return typeof text === 'string' ? SceneConditions.piece(text) : SceneConditions.read(text);
+  }
+  // A line's conditions as its Kyr says them: joined, `true` where there are none.
+  static words(when: When): string { return typeof when === 'string' ? when : SceneConditions.join(when) || 'true'; }
   static above(name: string, args: string[], n: number): Predicate {
     return { kind: 'compare', left: ModuleWriter.call(name, ...args), right: ModuleWriter.number(n), operator: '>' };
   }

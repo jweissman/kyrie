@@ -908,3 +908,119 @@ Feature: Architecture and layers
       alone passes cold and warm
     When: M22-beta, Instruments
 
+  @OR-8399 @P2 @requirement
+  Scenario: A choice's watches said bare handed over as the parser's own time, and a talk or event's part refused
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: reads an author's Kyr in place as the statement grammar does, in a choice, a talk and an event
+    Sources: OR-8360; the coordinator's round 18 (10 December)
+    Status: closed (10 Dec, things-1210): the 119 Actions still Kyr sorted by cause: all 119 a part `Time N.` (watches
+      said bare: Time 1 44, Time 0 22, Time 2 21, Time 6 13, Time 36 9, Time 12 4, the rest 6), none from several
+      statements in an act, the grammar refusing one, or a Resolve; each now the parser's own time (SceneValues.part,
+      as StatementParser.Time reads it), and an author's own `(Time 2.)` or `(Resolve …)` no change but its line's
+      part. Actions 189 -> 308 as values, 0 as Kyr
+    When: M22-beta, Instruments
+
+  @OR-8410 @P2 @requirement
+  Scenario: A thing handed over as the parser's own, its states and its own lines read where they stand
+    Spec: test/small/scene-values.test.ts
+    In: the scene lowering's head, as values
+    Test: hands a thing over as the parser's own, its states and its own lines read where they stand
+    Sources: OR-8360; the coordinator's round 18 (10 December)
+    Status: closed (10 Dec, things-1210): a THING page's head read as the grammar reads a ThingSite (at, on a way
+      from an end, in, nowhere), its kind and what it is hidden until; each state from its name, flags and words;
+      each of its own lines (Change, Tries, Hurts, Guards, Wonder, Marvel) read where it stands as a ThingPart
+      (StatementsInPlace.as), none assembled as text; a set's thing that changes (`* … [taut to cut; when …;
+      refused: …]`) made as the parser makes a ChangePart. Joined by ObjectParser.thingPart, as the parser joins
+      them. Things 0 -> 317 as values; written as Kyr 438 -> 2 (scene-values.fallbacks). A fault in a thing's own
+      line is said at that line (test/small/scene-diagnostics, OR-8404)
+    When: M22-beta, Instruments
+
+  @OR-8402 @P2 @defect
+  Scenario: Time spent or a check put in a talk or an event is refused at its line, never dropped
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: refuses time spent in a talk or an event, which it had dropped unsaid
+    Sources: found in things-1210 (10 December): `(Time 3.)` in a talk's answer and `(Time 4.)` in an EVENT page
+      lowered to nothing, in the Kyr and the values alike (an act that lies); none in the corpus
+    Status: closed (10 Dec, things-1210): a talk's choice takes a check and no time; a talk's opening, its turns, an
+      EVENT page and a beat a page plays itself take neither; each says so at the act's own line (ScenePages.unspent)
+    When: M22-beta, Instruments
+
+  @OR-8403 @P2 @requirement
+  Scenario: A line's conditions read once each, so that values cost a cold lowering no more than its Kyr did
+    Spec: test/scene-values-corpus.test.ts
+    In: the corpus lowered with its values and as their Kyr
+    Test: parses to the same module, fact for fact, in every script the canon reads
+    Sources: the coordinator's round 18 (10 December): inplace-1210 failed test/adventure-library twice on CI
+      (48534513158: 32.2 s and 30.9 s against its 30 s limit)
+    Status: closed (10 Dec, things-1210): measured, the in-place reading is 3842 grammar matches and 0.26 s, one
+      match each already (no act failed its first rule); the rest of the cost was the values themselves: 2341 more
+      conditions read whole (0.16 ms each), each made of conditions the head had read already to check them
+      (SceneHeads.checked: 1.05 s). Each condition is now read once by the grammar and kept (SceneConditions.piece,
+      a registered cache), the check included, and a line's joined conditions made of what each was read as, as the
+      parser reads their words (SceneConditions.read; the joined words read whole wherever they could read
+      otherwise); `true` read without a match; an act's statement matched by one rule. The spec, a fresh parse store
+      each run: base 4e4201423 10.0-10.2 s (six runs), inplace-1210 10.9-11.1 s (four), this branch 9.9-10.4 s (two). On CI
+      the spec is bimodal whatever the branch (suite --parallel: 15.5 and 16.2 s on actions-1210 and rules-1210, 27.3
+      to 29.6 s on led-1213, situations-1210, actions-1210), so inplace-1210's 30.9 s was its slow mode with 8% on
+      it, not a doubling
+    When: M22-beta, Instruments
+
+  @OR-8404 @P2 @defect
+  Scenario: A fault in a thing's change is said at the line that wrote it
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: says a fault in a thing's own line at that line, the thing a value
+    Sources: found in things-1210 (10 December): `Unknown function or arity: cold(cellar)` in a THING page's Change
+      said with no place, as values and as Kyr alike: SceneMap placed a fault only by a lowering that declares an
+      act or a rule of the module's
+    Status: closed (10 Dec, things-1210): a lowering is known as the module's by its things too (SceneMap.owned)
+    When: M22-beta, Instruments
+
+  @OR-8405 @P2 @defect
+  Scenario: A condition that says `or` is bracketed where a line joins it to others
+    Spec: test/scene-values-corpus.test.ts
+    In: the corpus lowered with its values and as their Kyr
+    Test: parses to the same module, fact for fact, in every script the canon reads
+    Sources: found in things-1210 (10 December): what-tessary-owes/history.scene:38, `[if you are at tideline_steps]
+      [when at(tally, tideline_steps) or travelsWith(tally, actor)]`, joined bare, read `at(tally, …) or
+      (travelsWith(tally, actor) and at(party, tideline_steps))`: asked anywhere while the Valuer stood at the Steps
+    Status: closed (10 Dec, things-1210): a condition with an `or` outside brackets is bracketed where a line joins
+      it (SceneConditions.join); of the corpus's 33 such conditions, that row's alone was joined to another
+    When: M22-beta, Instruments
+
+  @OR-8406 @P1 @defect
+  Scenario: A phrase's Give handed over as values makes what its Kyr makes
+    Spec: test/scene-values-corpus.test.ts
+    In: the corpus lowered with its values and as their Kyr
+    Test: parses to the same module, fact for fact, in every script the canon reads
+    Sources: found in things-1210 (10 December) by the corpus oracle: on main (4e4201423) 55 of the corpus's modules
+      differed between their values and their Kyr, 121 rows in all, each a talk's or a rule's `(give …)` that its
+      Kyr hands over (Assert handed) and its values counted in gifts (Increase gifts by 1): a phrase's body is read
+      once with marks for its holes (MercyPhrases.shape), and a Give's figure mark was more than one
+    Status: closed (10 Dec, things-1210): a Give whose thing or count is a hole is made again from what fills them
+      (StatementParser.given, which StatementParser.Give now calls: one thing handed, several counted, gold or rations
+      so much more). The corpus parses the same both ways but for what the canon's vocabulary alone does not read
+    When: M22-beta, Instruments
+
+  @OR-8407 @P2 @defect
+  Scenario: Lowerings that part to the same blank lines are each placed by their own script
+    Spec: test/scene-values-corpus.test.ts
+    In: the corpus lowered with its values and as their Kyr
+    Test: parses to the same module, fact for fact, in every script the canon reads
+    Sources: found in things-1210 (10 December): tallow/long-raven-song.scene's bound act said written in
+      long-pool.scene: two scripts all of values part to the same text, and SceneMap kept the first one's alias
+    Status: closed (10 Dec, things-1210): the parted text is aliased again to the lowering being read (SceneMap.alias)
+    When: M22-beta, Instruments
+
+  @OR-8408 @P3 @requirement
+  Scenario: An act a value names is said at its own column, as its Kyr says it
+    Sources: found in things-1210 (10 December) by the corpus oracle: a bound act named in a value's line is said at
+      that line's first column (hollins/bedroom.scene:53:1), where its Kyr says its own (53:29); the oracle reads
+      columns apart (SceneValuesCensus.differences)
+    Wanted: a value's changes and conditions carry their calls' spans within the author's line (an in-place act
+      read by StatementsInPlace keeps its match's), so that ActionIdentities' authored places and the fault's column
+      are the author's own
+    When: M22-beta, Instruments
+

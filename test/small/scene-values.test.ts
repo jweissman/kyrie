@@ -76,7 +76,8 @@ describe('the scene lowering\'s head, as values', () => {
     expect(DeclaredLines.text(values)).toBe(text);
   });
   // An author's own Kyr in place (OR-8397), read where it stands by the statement grammar: each of Assert, Retract,
-  // Increase, Set, Decrease and If, in an Action, a Topic and a Rule, the module fact for fact as its Kyr's.
+  // Increase, Set, Decrease and If, in an Action, a Topic and a Rule, the module fact for fact as its Kyr's; and a
+  // choice's bare watches (`Time 2.`).
   it('reads an author\'s Kyr in place as the statement grammar does, in a choice, a talk and an event', () => {
     // (The guard first: a guard is read as the act begins, before its changes.)
     const acts = ['(If lit(cell), Assert seen(actor).)', '(Assert lit(cell).)', '(Retract lit(cell).)',
@@ -84,7 +85,9 @@ describe('the scene lowering\'s head, as values', () => {
     const inplace = ['---', 'id: cellk', 'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr',
       'Place cell "the cell" is room at 0, 0 indoors. Company party "You" of 1 at cell.',
       'Relation lit(place). Relation seen(group). Measure mood(group).', '```', '*A cell.*',
-      '* Stamp [1 minute]', `    *Dust.* ${acts.join(' ')}`, '---', 'SCENE talk at cell with moll', '> Ask Moll',
+      '* Stamp [1 minute]', `    *Dust.* ${acts.join(' ')}`,
+      // And watches said bare, as a phrase or an author says them (OR-8399).
+      '* Wait', '    *Still.* (Time 2.)', '---', 'SCENE talk at cell with moll', '> Ask Moll',
       `MOLL. Hm. ${acts.join(' ')}`, '---', 'EVENT bell at cell once when true',
       `*A bell.* ${acts.join(' ').replace(/actor/g, 'party')}`].join('\n');
     const both = (asText: boolean) => {
@@ -96,13 +99,46 @@ describe('the scene lowering\'s head, as values', () => {
     const kinds = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()))
       .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '')
       .filter(k => /^(Action|Topic|Rule)$/.test(k));
-    expect(kinds.sort()).toEqual(['Action', 'Rule', 'Topic']);
+    expect(kinds.sort()).toEqual(['Action', 'Action', 'Rule', 'Topic']);
     const strip = (m: Record<string, unknown>): Record<string, unknown> => {
       const sites = { ...m.sites as Record<string, unknown> };
       delete sites.references; delete sites.signatureTypes;
       return { ...m, sites };
     };
     const [x, y] = [strip(parsed(values)), strip(parsed(text))];
+    for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+      expect([key, unplaced(x[key])]).toEqual([key, unplaced(y[key])]);
+    }
+  });
+  // A THING page's states and its own lines, and a set's thing that changes (OR-8410): the parser's own Thing, each
+  // line read as the grammar reads a ThingPart where it stands, the module fact for fact as its Kyr's.
+  it('hands a thing over as the parser\'s own, its states and its own lines read where they stand', () => {
+    const things = ['---', 'id: deckk', 'things: rope (the rope)', '---', 'SCENE deckk at deck', '```kyr',
+      'Place deck "the deck" is room at 0, 0 indoors. Place hold "the hold" is room at 0, 1 indoors.',
+      'Passage ladder "the ladder" is stair between deck and hold. Company party "You" of 1 at deck.',
+      'Relation dry(place). Relation seen_rope(group).', '```', '*A deck.*', '---',
+      '## Things', 'THE ROPE: the rope (on the deck)', '    taut: It sings.', '    cut: It hangs.',
+      '* Cut the rope [taut to cut; when dry(deck); refused: Too wet.]', '---',
+      'THING stove: the deck stove, at deck', 'COLD. An iron stove, "cold".', 'LIT (dangerous). It roars.',
+      'Change bank "Bank the stove" from cold to lit when dry(deck) "Too damp".', 'Tries brawn, woodcraft.',
+      'Marvel.', '---', 'THING line: the line, on ladder from deck is item hidden until seen_rope',
+      'TAUT (blocking). It holds.', 'SLACK. It sags.', 'Hurts with brawn when taut then slack.', 'Guards ladder.'].join('\n');
+    const both = (asText: boolean) => {
+      ModuleSource.asText = asText;
+      try { return SceneLowering.lower([{ file: 'deckk.scene', text: things }], phrases).modules[0]!.kyr; }
+      finally { ModuleSource.asText = false; }
+    };
+    const [values, text] = [both(false), both(true)];
+    expect(values.split('\n').filter(l => DeclaredLines.is(l.trimStart()))
+      .map(l => DeclaredLines.read(l.trimStart()).kyr.split(/[ (:]/)[0] ?? '').filter(k => k === 'Thing'))
+      .toEqual(['Thing', 'Thing', 'Thing']);
+    const strip = (m: Record<string, unknown>): Record<string, unknown> => {
+      const sites = { ...m.sites as Record<string, unknown> };
+      delete sites.references; delete sites.signatureTypes;
+      return { ...m, sites };
+    };
+    const [x, y] = [strip(parsed(values)), strip(parsed(text))];
+    expect((x.entities as { id: string }[]).map(e => e.id)).toEqual(expect.arrayContaining(['rope', 'stove', 'line']));
     for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
       expect([key, unplaced(x[key])]).toEqual([key, unplaced(y[key])]);
     }
