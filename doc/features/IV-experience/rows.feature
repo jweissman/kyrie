@@ -968,5 +968,11 @@ Feature: Rows, lenses and the frame
       on (a continuance) into a second dark where another light is lit, or the light's condition (torchlit's begins,
       "{target} lights a torch.") told for an event of its own. To find first: the move's events in order
       (campaign.history between the two screens), before any mend
-    Status: open (13 Dec)
+    Spec: test/small/told-once-light.test.ts
+    In: a line said again in other articles
+    Test: is told once, the first kept, and a fight's blows and different lines stay
+    Status: closed (13 Dec): one event, two tellings (light_item's Result "{carrier} lights {dose}." and torchlit's
+      begins "{target} lights a torch."); neither can go alone (without the Result the inventory change is said, without
+      the begins "gains torchlit for 1h"), so Narration.once tells a line said again in other articles once. The
+      screen census's first darks tell one light; first-hour words 1021 to 1013
     When: M22-beta, Game

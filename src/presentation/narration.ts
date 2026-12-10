@@ -26,9 +26,15 @@ export class Narration {
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
   // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never
   // one dropped for another's words, so the blow that felled is told (the end is said once all the same).
+  // A line said twice is said once; so is a line said again in other articles, an act's own telling and its light's
+  // beginning ("Odo lights your torch." and "Odo lights a torch.": one torch lit, OR-8400). A fight's blows are each
+  // their own.
   static once<L extends { text: string; kind: string } & Typed>(lines: L[]): L[] {
-    return lines.filter((l, i) => (l.kind === 'fight' && !l.concluded)
-      || lines.findIndex(o => o.text === l.text) === i);
+    const keys = lines.map(l => Narration.gist(l.text));
+    return lines.filter((l, i) => (l.kind === 'fight' && !l.concluded) || keys.indexOf(keys[i]!) === i);
+  }
+  private static gist(text: string): string {
+    return text.toLowerCase().replace(/\b(your|a|an|the|his|her|their|its)\s+/g, '').replace(/\s+/g, ' ').trim();
   }
   static tidy(lines: Tidied[], blows = 0): string[] { return this.told(lines, blows).map(l => l.text); }
   // Experience gained, as its event says it, where its line says it so (CombatPresenter.format: the line it is told
