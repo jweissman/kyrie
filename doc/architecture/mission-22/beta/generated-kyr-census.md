@@ -102,3 +102,27 @@ The order after that, by sites:
 
 A ratchet that only falls fits once the first cut lands: this census's 161 read-back sites, held in ratchets.json.
 It is not held yet, because this round changes nothing.
+
+## The first cut, landed (scenevalues-1209)
+
+The scene lowering's head declarations are now handed to the compiler as values (packages/kyr-lang/src/scene-values.ts,
+through ModuleSource's `Declared`). That covers the difficulty and its easing (scene-options), the counter
+(scene-counters), the claims, facts and their Initially facts (scene-claims), the glossary's flags (scene-glossary),
+and the open and done flags (scene-lowering). The glossary's `queries()`, which nothing called, is gone.
+
+- **How the values reach the compiler.** A value stands in the lowered text as one marked line. Every reader parts
+  that line where the parser is entered (DeclaredLines, in ModuleParser), so the loading, the composition, the canon
+  and the lints read the values as the compiler does, and every line keeps its number.
+- **What reads them as Kyr.** `kyrie scene lower` prints each value as its Kyr (DeclaredLines.text), from a twin
+  written beside the value, which is never parsed in play.
+- **Proof.** test/small/scene-values lowers a fragment both ways, as values and as their Kyr (ModuleSource.asText).
+  The two modules are the same fact for fact, line for line. Only two things differ: where each declaration's
+  characters begin, and where a value's place is said (its generator, where a parsed line had its line and column).
+  test/kyr-corpus-digest is unchanged.
+- **The census's fall.** The Kyr read back went from 161 to **152** (kyr-lang 84 to 75), held by the ratchet
+  `generated-kyr.<area>` in ratchets.json (test/small/generated-kyr). The census sets scene-values.ts apart as a twin,
+  as it does module-source.ts.
+- **The quality gate's measure is another count.** "Generated declarations handed the bundle as Kyr text" counts, at
+  s0's start, the declarations in the files the world's generators write (scripts/quality/generated-text.ts). No
+  scene lowering is among those files on s0, so this cut leaves it at 3741, before and after. That measure falls with
+  the world's writers (reference-settlement first), which are this census's world rows.

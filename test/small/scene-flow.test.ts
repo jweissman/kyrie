@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Grammars, MercyPhrases, SceneLowering, SceneOptions, SceneScript } from 'kyr-lang';
+import { DeclaredLines, Grammars, MercyPhrases, SceneLowering, SceneOptions, SceneScript } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // The script dialect (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md), slices 1 to 4: pages named in their
@@ -53,10 +53,11 @@ const world = `
 const lowered = (text: string) => SceneLowering.lower([{ file: 'cave.scene', text: `${head}${text}` }], phrases);
 describe('a script\'s pages, flowing by links, their choices under them, its conditions in words', () => {
   it('lowers a choice to an Action named by its label: its check, time, once, cost, and each branch', () => {
-    const kyr = lowered(body).modules[0]!.kyr;
-    expect(kyr).toContain('Measure candles(group). Initially Set candles(party) to 2.');
-    expect(kyr).toContain('Entity dc_damp: difficulty "against the damp". Initially Set toBeat(dc_damp) to 12.');
-    expect(kyr).toContain('Rule dc_damp_eased when (travelsWith(hob, party)) and toBeat(dc_damp) > 6');
+    // Its head's values read as the Kyr they stand for (DeclaredLines), each a line of its own.
+    const kyr = DeclaredLines.text(lowered(body).modules[0]!.kyr);
+    expect(kyr).toContain('Measure candles(group).\n  Initially Set candles(party) to 2.');
+    expect(kyr).toContain('Entity dc_damp: difficulty "against the damp".\n  Initially Set toBeat(dc_damp) to 12.');
+    expect(kyr).toContain('Rule dc_damp_eased when (travelsWith(hob, party)) and (toBeat(dc_damp) > 6)');
     // A candle spent either way: a row a count, naming what is left, the last its long press.
     expect(kyr).toContain('Action strike_a_light_two_left(actor: group) "Strike a light, two left" {');
     expect(kyr).toMatch(/"Strike a light, one left" \{\n {4}Description "The tinder is damp\."\.\n {4}Press long\./);
@@ -101,7 +102,7 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     const lower = SceneLowering.lower([{ file: 'opening.scene', text }], phrases);
     expect([lower.counts.fences, lower.counts.inline]).toEqual([0, 0]);
     // The opening's slots filled as the world fills them for a life with nothing taken (PersonaLint.filled).
-    const filled = lower.modules[0]!.kyr.replace(/^ *\{held\}\n/m, '').replace(/\{held_lying\}/g, 'false');
+    const filled = DeclaredLines.within(lower.modules[0]!.kyr, []).text.replace(/^ *\{held\}\n/m, '').replace(/\{held_lying\}/g, 'false');
     expect(Grammars.kyr.match(filled).failed()).toBe(false);
   });
 });

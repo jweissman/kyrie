@@ -6,6 +6,7 @@ import { Caches } from './caches';
 import { ParseCache } from './parse-cache';
 import { SceneMap } from './scene-map';
 import { TextHash } from './text-hash';
+import { ModuleSource } from './module-source';
 
 // A folder's scene scripts lowered, kept by their texts' hash (OR-8072), as a Kyr text's parse is (ParseCache): in the
 // process under the caches' budget, and in the parse store between processes, where the process has one. Lowering is
@@ -36,7 +37,8 @@ export class KeptLowerings {
     // And the edition of the language that lowered it (ParseStorage.edition): a change to the dialect's code lowers
     // every script afresh, never handed a module the old code made (the dialect's slices changed what a script
     // lowers to).
-    return `\u0003scene:${ParseCache.store?.edition ?? ''}:${written}:${phrases.key}:`
+    // And how its head's values are written (ModuleSource.asText: as their Kyr, for the differential harness).
+    return `\u0003scene:${ParseCache.store?.edition ?? ''}:${written}:${phrases.key}:${ModuleSource.asText ? 't' : ''}:`
       + `${links ? TextHash.of(JSON.stringify([...links])) : ''}`;
   }
   private static mapped(kept: SceneLowered, texts: readonly SceneText[]): void {

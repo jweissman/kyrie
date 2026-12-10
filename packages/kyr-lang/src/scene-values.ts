@@ -1,0 +1,56 @@
+import type { Change, Predicate, Value } from './module';
+import { ModuleParser } from './module-parser';
+import { ModuleSource, type Provenance } from './module-source';
+import { ModuleWriter } from './module-writer';
+
+// The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut; the census of
+// generated Kyr, doc/architecture/mission-22/beta/generated-kyr-census.md): a difficulty, its easing, a counter, a
+// claim and a fact, a flag the glossary declares, the open and done flags a page's links make. Each is the parser's
+// own field for the line it stands for (ModuleSource.field, .initially), declared where its line is (DeclaredLines),
+// never written as Kyr to be parsed back. Its Kyr is written beside it only for inspection (`kyrie scene lower`) and
+// for the differential harness (ModuleSource.asText), from the value: the twins of ModuleSource's own, never parsed in
+// play.
+export class SceneValues {
+  private static readonly by: Provenance = { generator: 'scene', construct: 'head' };
+  private static of(construct: string): Provenance { return { ...this.by, construct }; }
+  static entity(id: string, type: string, name: string): string {
+    const value = { id, type, name };
+    return ModuleSource.field({ field: 'entity', value }, `Entity ${id}: ${type} ${JSON.stringify(name)}.`,
+      this.of('Entity'));
+  }
+  static relation(name: string, types: string[], own = false): string {
+    const value = { name, types, exclusive: false, ...own ? { private: true } : {} };
+    return ModuleSource.field({ field: 'relation', value },
+      `Relation ${name}(${types.join(', ')})${own ? ' private' : ''}.`, this.of('Relation'));
+  }
+  static measure(name: string, types: string[]): string {
+    const value = { name, types, exclusive: false };
+    return ModuleSource.field({ field: 'measure', value }, `Measure ${name}(${types.join(', ')}).`,
+      this.of('Measure'));
+  }
+  // `Initially …`: the change as the parser makes it.
+  static initially(change: Change): string {
+    return ModuleSource.initially(change, `Initially ${ModuleWriter.change(change)}`, this.of('Initially'));
+  }
+  static set(name: string, args: string[], n: number): Change {
+    return { kind: 'set', call: ModuleWriter.call(name, ...args), value: ModuleWriter.number(n) };
+  }
+  static assert(name: string, ...args: string[]): Change {
+    return { kind: 'assert', call: ModuleWriter.call(name, ...args) };
+  }
+  // A rule of the world's: when its condition holds, its changes made.
+  static rule(id: string, when: Predicate, effects: Change[]): string {
+    const value = { id, when, effects };
+    return ModuleSource.field({ field: 'rule', value },
+      `Rule ${id} when ${ModuleWriter.predicate(when)} { ${effects.map(e => ModuleWriter.change(e)).join(' ')} }`,
+      this.of('Rule'));
+  }
+  // An author's condition, as the parser reads a predicate where it is written (the glossary's words already said as
+  // its conditions: SceneGlossary).
+  static condition(text: string): Predicate { return ModuleParser.predicate(text); }
+  static above(name: string, args: string[], n: number): Predicate {
+    return { kind: 'compare', left: ModuleWriter.call(name, ...args), right: ModuleWriter.number(n), operator: '>' };
+  }
+  static both(left: Predicate, right: Predicate): Predicate { return { kind: 'and', left, right }; }
+  static number(n: number): Value { return ModuleWriter.number(n); }
+}

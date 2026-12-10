@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { SceneLint } from '../../src/cli/scene-lint';
-import { SceneModules } from 'kyr-lang';
+import { DeclaredLines, SceneModules } from 'kyr-lang';
 
 // An opening written as a scene script and the Kyr kept beside it (OR-7825: the adit, Under the fall): read as one
 // module, the Kyr's head over both bodies, the script lowered, the template's slots ({town}) left for the world to
@@ -22,18 +22,18 @@ describe('an opening in scene form', () => {
   // The oubliette's stakes, talk and facts in words (OR-8097): ## Stakes its Situation, a talk page Wenna's questions,
   // the front matter's facts its premise.
   it('lowers the oubliette\'s stakes, talk, facts, flags, aims and clock from the script alone', async () => {
-    const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette');
+    const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
     const kyr = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
-    expect(o.source).toContain('Situation mill_held "The mill at the ford" at pit {');
-    expect(o.source).toContain('Core captain "Captain Morrow in the mill yard" of captain resolved when (beaten(party)) '
+    expect(source).toContain('Situation mill_held "The mill at the ford" at pit {');
+    expect(source).toContain('Core captain "Captain Morrow in the mill yard" of captain resolved when (beaten(party)) '
       + 'or (paid(party)).');
-    expect(o.source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
-    expect(o.source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
+    expect(source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
+    expect(source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
     // And its flags (front matter's flags:, declared by the glossary, private), its aims (## Aims) and its clock (the
     // EVENTs at noon): none of them Kyr beside the script either.
-    expect(o.source).toContain('Relation grudge(group, group) private.');
-    expect(o.source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
-    expect(o.source).toMatch(/Rule noon_hangs when .* \{ Slay miller\. Retract noosed\(miller\)\./);
+    expect(source).toContain('Relation grudge(group, group) private.');
+    expect(source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
+    expect(source).toMatch(/Rule noon_hangs when .* \{ Slay miller\. Retract noosed\(miller\)\./);
     expect(kyr).not.toMatch(/^\s*(Situation|Topic|Objective|Relation|Entity \w+: fact|Rule noon)\b/m);
   });
   // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is

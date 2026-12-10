@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Grammars, MercyPhrases, SceneLowering, SceneScript } from 'kyr-lang';
+import { DeclaredLines, Grammars, MercyPhrases, SceneLowering, SceneScript } from 'kyr-lang';
 
 // The scene script (Scene.ohm; doc/design/direction-2026-12-01-authoring.md, OR-5630): read as a screenplay, lowered
 // through Mercy's phrases (data/rules/scene.mercy) to World Kyr that World reads, each idiom to what the engine holds,
@@ -22,7 +22,8 @@ Relation paid(group).
 `;
 const lower = (body: string) => SceneLowering.lower([{ file: 'h.scene', text: `${cast}${body}` }], phrases);
 const kyr = (body: string) => lower(body).modules[0]!.kyr;
-const reads = (text: string) => !Grammars.kyr.match(text).failed();
+// The Kyr the parser reads of it: its head's values parted out (DeclaredLines).
+const reads = (text: string) => !Grammars.kyr.match(DeclaredLines.within(text, []).text).failed();
 describe('the scene script', () => {
   it('reads front matter, Kyr before any page, comments and pages by their ids', () => {
     const f = SceneScript.read(`${cast}// a note\nSCENE talk with ama\n> "Ask: why?"\nAMA. Because.\n`);

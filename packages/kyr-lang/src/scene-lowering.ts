@@ -1,4 +1,5 @@
 import type { MercyPhrases } from './mercy-phrases';
+import { SceneValues } from './scene-values';
 import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneScript } from './scene-script';
@@ -84,7 +85,8 @@ export class SceneLowering {
         }
       } finally { SceneHeads.glossary = undefined; }
       const own = [...declared].filter(([k]) => !before.has(k)).map(([, v]) => v);
-      const flags = i ? [] : [...open].map(p => `Relation ${p}_open(group).`).concat([...done].map(p => `Relation ${p}_done(group).`));
+      const flags = i ? [] : [...open].map(p => SceneValues.relation(`${p}_open`, ['group']))
+        .concat([...done].map(p => SceneValues.relation(`${p}_done`, ['group'])));
       const head = [...flags, ...own].map(() => ({ line: 0 }));
       const lowered = { file: f.file, ...this.module(f, [...flags, ...own, ...out], [...head, ...from]) };
       SceneMap.keep(lowered.kyr, f.file, lowered.map, texts[i]!.text);

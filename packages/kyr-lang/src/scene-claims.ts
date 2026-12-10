@@ -1,4 +1,5 @@
 import { SceneNames } from './scene-names';
+import { SceneValues } from './scene-values';
 
 // What the script's people hold true, said in its front matter (the corpus thread, gap 2 of
 // doc/design/worked-example-2026-12-10-fading-hero.md): its door to belief.kyr. `claims:` each a claim, and who holds
@@ -13,7 +14,7 @@ export class SceneClaims {
     const out: string[] = [];
     for (const entry of SceneNames.list(front.claims ?? '')) {
       const { id, said, rest } = this.entry(entry, 'claims', file);
-      out.push(`Entity ${id}: claim ${JSON.stringify(said)}.`);
+      out.push(SceneValues.entity(id, 'claim', said));
       const held = /^held by (.+?)(?:,\s*(\w+))?$/.exec(rest);
       if (rest && !held) { throw new Error(`${file}: claims: ${entry}: who holds it (held by the children, firmly)`); }
       if (!held) { continue; }
@@ -24,16 +25,17 @@ export class SceneClaims {
       for (const words of held[1]!.split(/\s*(?:,|\band\b)\s*/).filter(Boolean)) {
         const who = names.person(words);
         if (!who) { throw new Error(`${file}: claims: ${entry}: ${words}: no one the front matter's cast names`); }
-        out.push(`Initially Assert believes(${who}, ${id}). Initially Set conviction(${who}, ${id}) to ${degree}.`);
+        out.push([SceneValues.initially(SceneValues.assert('believes', who, id)),
+          SceneValues.initially(SceneValues.set('conviction', [who, id], degree))].join('\n'));
       }
     }
     for (const entry of SceneNames.list(front.facts ?? '')) {
       const { id, said, rest } = this.entry(entry, 'facts', file);
-      out.push(`Entity ${id}: fact ${JSON.stringify(said)}.`);
+      out.push(SceneValues.entity(id, 'fact', said));
       for (const part of rest ? rest.split(/\s*,\s*/) : []) {
         const m = /^(refutes|bears out)\s+(.+)$/.exec(part), claim = m && names.belief(m[2]!);
         if (!claim) { throw new Error(`${file}: facts: ${entry}: ${part}: what it refutes or bears out (refutes the legend)`); }
-        out.push(`Initially Assert ${m[1] === 'refutes' ? 'refutes' : 'supports'}(${id}, ${claim}).`);
+        out.push(SceneValues.initially(SceneValues.assert(m[1] === 'refutes' ? 'refutes' : 'supports', id, claim)));
       }
     }
     return out;

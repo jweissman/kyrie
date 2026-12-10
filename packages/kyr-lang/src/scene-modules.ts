@@ -1,6 +1,7 @@
 import { MercyPhrases } from './mercy-phrases';
 import { SceneLowering } from './scene-lowering';
 import { Wikilinks, type WikiIndex } from './wikilinks';
+import { ModuleSource } from './module-source';
 
 // A module's own files, a scene script (.scene, OR-5630) read as the World Kyr it lowers to: every .scene of the module
 // lowered at once (its cast and sets are the module's), by the phrases the shared rules give (data/rules/scene.mercy,
@@ -23,7 +24,7 @@ export class SceneModules {
     const linked = await this.linked(paths, texts, source);
     const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: linked[i]!, i }] : []);
     if (!scenes.length) { return linked; }
-    const key = scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001');
+    const key = `${ModuleSource.asText ? 't' : ''}\u0002${scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001')}`;
     let kyr = this.lowered.get(key);
     if (!kyr) {
       const links = scenes.some(s => Wikilinks.has(s.text)) ? await this.links(source) : undefined;

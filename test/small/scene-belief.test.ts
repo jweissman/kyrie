@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Grammars, MercyPhrases, ModuleWriter, SceneLowering } from 'kyr-lang';
+import { DeclaredLines, Grammars, MercyPhrases, ModuleWriter, SceneLowering } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // The script's door to belief.kyr (the corpus thread, gaps 2 and 3 of
@@ -32,12 +32,14 @@ const world = `
   Person kids "the children" at green { Role "children at play". Peaceable. Pronouns they. }
   Person garrick "Garrick Thorne" at green { Role "an old hero". Peaceable. Pronouns he. }
   Goal false.`;
-const lowered = (text: string) => SceneLowering.lower([{ file: 'hero.scene', text }], phrases).modules[0]!.kyr;
+// Its head's values read as the Kyr they stand for (DeclaredLines).
+const lowered = (text: string) => DeclaredLines.text(SceneLowering.lower([{ file: 'hero.scene', text }], phrases)
+  .modules[0]!.kyr);
 describe('claims and facts in a script\'s front matter, and testimony in its words', () => {
   it('lowers a claim held, the facts that refute and bear it out, and a testimony to who has heard', () => {
     const kyr = lowered(script);
     expect(kyr).toContain('Entity legend: claim "Garrick Thorne kills wolves".');
-    expect(kyr).toContain('Initially Assert believes(kids, legend). Initially Set conviction(kids, legend) to 2.');
+    expect(kyr).toContain('Initially Assert believes(kids, legend).\n  Initially Set conviction(kids, legend) to 2.');
     expect(kyr).toContain('Entity his_hand_shakes: fact "Garrick Thorne\'s sword hand shakes".');
     expect(kyr).toContain('Initially Assert refutes(his_hand_shakes, legend).');
     expect(kyr).toContain('Initially Assert supports(pelts, legend).');
