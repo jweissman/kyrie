@@ -139,10 +139,10 @@ Module dorothea "The Dorothea" {
     Result "Wat Garrick weighs the bale in his hand, and sniffs it, and goes the colour of a man who has been told a price in a dream. He counts out ten coin without bargaining, which has never happened in his shop, and puts the bale on a hook behind the door where a runner will fetch it. 'There's six households I could name,' he says, 'and I won't.'".
   }
   Initially Set quantity(pellow, gold) to 40.
-  Action sail_on_the_hesper "Pay nine coin to go home on the bark-cutter Hesper" at mangrow_pier {
-    Requires strandedMangrow(actor) and quantity(actor, gold) >= 9.
+  Action sail_on_the_hesper "Pay nine coin to go home on the bark-cutter Hesper" at mangrow_pier for 9 gold {
+    Requires strandedMangrow(actor).
     Time 1.
-    On success { Decrease quantity(actor, gold) by 9. Retract at(actor, mangrow_pier). Assert at(actor, quay). Retract strandedMangrow(actor). Set swelter(actor) to 0. }
+    On success { Retract at(actor, mangrow_pier). Assert at(actor, quay). Retract strandedMangrow(actor). Set swelter(actor) to 0. }
     Result "The Hesper is a cutter with a hold full of nothing and a master with a hand like a ham, and she takes five days to do what the Dorothea did in five, with a good deal less conversation. At Tolleth she puts you on the quay without a word, and is gone before you have your feet.".
   }
   // ── A voice: the ranger at the creek ────────────────────────────────────────────────────────────────────────────

@@ -52,11 +52,11 @@ Module dorothea "The Dorothea" {
     On success { Assert ruddSober(actor). }
     Result "You get him up between you and walk him the length of the quay and back, and again, with the gulls watching. By the third turn he has stopped swearing; by the fifth he is reading the sky. 'Southerly by dark,' he says, in a voice from a different man. 'Where am I wanted?'".
   }
-  Action pay_rudd_slate(actor: group, site: place) "Pay Fenwick Pelham's slate at the Anchor, four coin, so that he goes to bed early" {
+  Action pay_rudd_slate(actor: group, site: place) "Pay Fenwick Pelham's slate at the Anchor, four coin, so that he goes to bed early" for 4 gold {
     Description "The slate by the taproom door has sums on it. Four of them are his.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(rudd, site) and at(actor, quay) and not ruddSober(actor) and not sailed(hull) and quantity(actor, gold) >= 4.
+    Requires able(actor) and company(actor) and at(actor, site) and at(rudd, site) and at(actor, quay) and not ruddSober(actor) and not sailed(hull).
     Time 2.
-    On success { Decrease quantity(actor, gold) by 4. Assert ruddSober(actor). }
+    On success { Assert ruddSober(actor). }
     Result "The barman wipes four sums off the slate with a thumb. Pelham watches it done with the face of a man at his own funeral, and says nothing, and goes in to sleep, and comes out at noon looking like a bishop.".
   }
 }

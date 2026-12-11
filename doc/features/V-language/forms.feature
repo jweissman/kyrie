@@ -1211,5 +1211,17 @@ Feature: Authoring forms and their lint
   Scenario: An act's price said once in Kyr, and a thing used up said once
     Wanted: `for <n> gold` on a Kyr Action and Topic (paid to the one the act is with, or spent) and `using up <kind>`, lowered to the guard and the changes written by hand today (323 guarded prices in 54 owners, 168 purse-to-purse handings in 34, 88 things used up, on 1 December), so that the gold's continuity is the form's in Kyr as it is in the scene dialect (OR-6504's dialect half, closed 13 December: payTo); converted by codemod owner by owner, the corpus digest unchanged | split from OR-6504 (kyr-corpus-anatomy-1201.md §5.5)
     Status: open (13 Dec)
+    Note: first slice, 10 Dec (price-1210): `Action … [with <someone>] for <n> gold { … }` (Kyr.ohm's ActionPrice),
+      lowered by ActPrice to what the acts wrote by hand: quantity(actor, gold) >= n after the act's own Requires, and,
+      first of all on success, the gold taken from the company and handed to the one the act is with (OR-6503's with),
+      or spent where it is with no one. The codemod (scripts/kyr-price.ts) says so where an act wrote both the guard
+      last and the payment first, and where the gold goes where the form says (an act with no one that hands the gold
+      to someone is left: the form names its payee by with), each file proved to make what it made (KyrWith.made);
+      the Dorothea converted (its three spent prices: the Hesper's passage, the salt lighter, Rudd's slate), the corpus
+      digest written again for those files alone. The hand-written price guards counted (Requires clauses asking
+      quantity(actor, gold) >= n: 168 to 165), held by ratchets.json (prices.handwritten) and test/small/act-price; 30
+      files of the corpus hold acts the codemod would convert, 24 proved the same and 6 not (each left, its difference
+      to be read in its round). Left: the form on Topics (their when and effects), and `using up
+      <kind>`, the 88 things used up
     When: M22-beta, Instruments
 
