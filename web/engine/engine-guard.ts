@@ -3,7 +3,7 @@ import { PlayCensus, type Caught } from '../../src/presentation/play-census';
 import { EngineAside } from './engine-aside';
 import { EngineHost } from './engine-host';
 import { BuildStamp } from '../../src/session/build-stamp';
-import { Oracle, type OracleReport } from '../../src/presentation/oracle';
+import { Oracle, type OracleDecision, type OracleReport } from '../../src/presentation/oracle';
 
 export interface EngineHealth { commit: string; stamp: string; counts: typeof PlayCensus.counts; last: Caught[] }
 
@@ -20,7 +20,7 @@ export class EngineGuard extends EngineHost {
   static readonly acts = new Set<Request['kind']>(['perform', 'travel']);
   static readonly starts = new Set<Request['kind']>(['begin', 'set-out', 'resume']);
   // The start's time and each decision's, for the crystal ball (CrystalBall).
-  private readonly timings: { start?: number; decisions: number[] } = { decisions: [] };
+  private readonly timings: { start?: number; decisions: OracleDecision[] } = { decisions: [] };
   override async handle(request: Request): Promise<unknown> {
     if (request.kind === 'health') { return EngineGuard.health(); }
     // The oracle's report with the start's and the decisions' times this host has seen (OR-1151, the crystal ball).
@@ -30,7 +30,8 @@ export class EngineGuard extends EngineHost {
     try {
       const done = await super.handle(request), took = performance.now() - began;
       if (EngineGuard.starts.has(request.kind)) { this.timings.start = took; this.timings.decisions.length = 0; }
-      if (EngineGuard.acts.has(request.kind)) { this.timings.decisions.push(took); }
+      const decided = EngineGuard.acts.has(request.kind);
+      if (decided) { this.timings.decisions.push(EngineGuard.decision(request, done, took)); }
       return done;
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
@@ -39,6 +40,13 @@ export class EngineGuard extends EngineHost {
       return this.refused(error, 'command' in request ? request.command
         : `travel:${(request as { destination?: string }).destination ?? ''}`);
     }
+  }
+  // A decision as the crystal ball tells it: its act and its frame's parts (Frame.timing).
+  private static decision(request: Request, done: unknown, ms: number): OracleDecision {
+    const act = 'command' in request ? request.command : `travel:${(request as { destination?: string }).destination ?? ''}`;
+    const timing = (done as Partial<Frame> | undefined)?.timing as Record<string, number> | undefined;
+    return { ms, act, ...timing ? { parts: Object.fromEntries(Object.entries(timing)
+      .filter(([, v]) => typeof v === 'number').map(([k, v]) => [k, Math.round(v)])) } : {} };
   }
   // What is true of this build as it runs, for /health (health.html): nothing of it leaves the browser.
   static health(): EngineHealth {

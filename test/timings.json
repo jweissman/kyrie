@@ -1473,6 +1473,7 @@
     "test/features/conflict/engaged.pin.test.ts": 41885,
     "test/features/conflict/fights-cost.pin.test.ts": 43705,
     "test/features/interface/crystal-ball-back.pin.test.ts": 169,
+    "test/small/crystal-ball-slow.test.ts": 367,
     "test/pendles.test.ts": 2610,
     "test/teleplay-script.test.ts": 400,
     "test/features/world/the-contested-opening.pin.test.ts": 163900,

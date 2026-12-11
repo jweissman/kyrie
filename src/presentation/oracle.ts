@@ -11,6 +11,8 @@ export interface OracleAct {
   // The engine's share, in milliseconds: the act settled, the screen built, the telling (Frame.timing).
   timing?: { engine: number; screen?: number; narrative?: number };
 }
+// One decision as the host saw it (EngineGuard): how long, which act, and its frame's parts (Frame.timing).
+export interface OracleDecision { ms: number; act: string; parts?: Record<string, number> }
 export interface OracleReport {
   build: { commit: string; stamp: string };
   world?: { seed: string; scenario: string; installed: string[]; terrain?: string };
@@ -20,8 +22,11 @@ export interface OracleReport {
   // repro information").
   acts?: string[];
   census?: { collided: number; twinned?: number; pruned: number; caught: number; last?: string };
-  // The start's and the decisions' times, where the host has seen them (EngineGuard).
-  timings?: { start?: number; decisions: number; median?: number; slowest?: number };
+  // The start's and the decisions' times, where the host has seen them (EngineGuard): with the slowest acts and their
+  // parts, and the median over each quarter of the session (the owner, 13 December: an act of 11 s in 214, the ball
+  // saying neither which nor why, and "long-term runtime characteristics").
+  timings?: { start?: number; decisions: number; median?: number; p90?: number; slowest?: number;
+    slow?: OracleDecision[]; trend?: number[] };
   where?: { place: string; name: string; region?: string; hex?: number; clock: string; elapsed: number; turn: number };
   // The surfaces the company has earned (Screen.surfaces), and so what it has not: the developer's, all of them, by the
   // address's ?earned (compactification, OR-1245: "or accessible through oracle").
@@ -59,10 +64,29 @@ export class Oracle {
   }
   static readonly acts = 20;
   // The times a host has seen: the start (a life begun or opened) and each decision (an act, a journey).
-  static timings(report: OracleReport, t: { start?: number; decisions: readonly number[] }): OracleReport {
-    const d = [...t.decisions].sort((a, b) => a - b);
+  static timings(report: OracleReport, t: { start?: number; decisions: readonly OracleDecision[] }): OracleReport {
+    const d = t.decisions.map(x => x.ms).sort((a, b) => a - b);
+    const slow = [...t.decisions].sort((a, b) => b.ms - a.ms).slice(0, 3).map(x => ({ ...x, ms: Math.round(x.ms) }));
     return { ...report, timings: { ...t.start === undefined ? {} : { start: Math.round(t.start) }, decisions: d.length,
-      ...d.length ? { median: Math.round(d[Math.floor(d.length / 2)]!), slowest: Math.round(d.at(-1)!) } : {} } };
+      ...d.length ? { median: Oracle.at(d, 0.5), p90: Oracle.at(d, 0.9), slowest: Math.round(d.at(-1)!), slow,
+        ...d.length >= 8 ? { trend: Oracle.quarters(t.decisions) } : {} } : {} } };
+  }
+  // The value at a fraction of sorted times.
+  private static at(sorted: readonly number[], q: number): number {
+    return Math.round(sorted[Math.floor(sorted.length * q)]!);
+  }
+  // The decisions' median over each quarter of the session, in the order they were made.
+  private static quarters(decisions: readonly OracleDecision[]): number[] {
+    const n = decisions.length;
+    return [0, 1, 2, 3].map(q => {
+      const part = decisions.slice(Math.floor(q * n / 4), Math.floor((q + 1) * n / 4)).map(x => x.ms)
+        .sort((a, b) => a - b);
+      return part.length ? Oracle.at(part, 0.5) : 0;
+    });
+  }
+  private static decision(x: OracleDecision): string {
+    const parts = Object.entries(x.parts ?? {}).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(', ');
+    return `${x.ms} ms ${x.act}${parts ? ` (${parts})` : ''}`;
   }
   // The game's record: the transcript the replay tools read (Traces, scripts/trace-repin.ts), as JSON.
   static record(session: PlaySession): string { return `${JSON.stringify(session.transcript, null, 1)}\n`; }
@@ -103,7 +127,9 @@ export class Oracle {
     }
     if (t) {
       lines.push(`timings start ${t.start === undefined ? '-' : `${t.start} ms`} · ${t.decisions} decisions`
-        + `${t.median !== undefined ? `, median ${t.median} ms, slowest ${t.slowest} ms` : ''}`);
+        + `${t.median !== undefined ? `, median ${t.median} ms, p90 ${t.p90} ms, slowest ${t.slowest} ms` : ''}`);
+      if (t.slow?.length) { lines.push(`slowest acts: ${t.slow.map(x => Oracle.decision(x)).join(' | ')}`); }
+      if (t.trend) { lines.push(`median by quarter of the session: ${t.trend.map(m => `${m} ms`).join(' → ')}`); }
     }
     if (report.surfaces) { lines.push(`earned ${report.surfaces.join(', ') || '(nothing yet)'} · ?earned earns every one`); }
     lines.push(`save checkpoint v${save.checkpoint} · kept v${save.kept}`);
