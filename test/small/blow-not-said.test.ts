@@ -45,6 +45,27 @@ describe('a routed opponent', () => {
     expect(frame.repeat?.command).toBe(attack!.command);
     expect(pages.find(choice => choice.command === frame.repeat?.command)?.label).toMatch(/goblins/i);
   });
+  it('is not offered after yielding even if it is no longer routed', async () => {
+    const yielded = await Tiny.start(`${yard}\nInitially Assert yielded(gobs, party).`, { horizon: ['inhabitants'] });
+    expect(yielded.world.related('routed').some(fact => fact.args[0] === 't__gobs')).toBe(false);
+    expect(yielded.journey.choices().filter(choice => choice.command?.startsWith('attack(t__gobs'))).toEqual([]);
+  });
+  it('does not treat a yield to another group as a yield to the company', async () => {
+    const other = await Tiny.start(`${yard}\nPerson guard "the guard" at yard { Ancestry human. Peaceable. }
+      Initially Assert yielded(gobs, guard).`, { horizon: ['inhabitants'] });
+    expect(other.journey.choices().some(choice => choice.command?.startsWith('attack(t__gobs'))).toBe(true);
+  });
+  it('does not offer a yielded beast as an attack target', async () => {
+    const drift = `Place drift "the drift" is room at 0, 0 outdoors.
+      Company party "You" of 1 at drift.
+      Person badger "the badger" at drift { Species badger. Temperament wary. }`;
+    const active = await Tiny.start(drift, { horizon: ['inhabitants'] });
+    const yielded = await Tiny.start(`${drift}\nInitially Assert yielded(badger, party).`, { horizon: ['inhabitants'] });
+    const attacks = (tiny: Tiny) => tiny.journey.choices().filter(choice => choice.command?.startsWith('attack(t__badger'));
+    expect(attacks(active).length).toBeGreaterThan(0);
+    expect(yielded.world.one('yielded', 't__badger')).toBe('party');
+    expect(attacks(yielded)).toEqual([]);
+  });
 });
 
 // And one the company is held from while a threat warns it off is not shown as one nothing can be done toward: the
