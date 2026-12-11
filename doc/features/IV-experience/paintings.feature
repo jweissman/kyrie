@@ -110,6 +110,11 @@ Feature: Paintings and portraits
     Spec: test/small/lookbook.test.ts
     In: the lookbook
     Test: builds: its rows are the engine's answers now, and its specimens what the components draw of them now
+    Note: 14 December, the owner: "over time we should also build up a whole design system with foundations and atoms
+      and so on all the way to whole pay layouts but we can start top-down with a few seeds (global page template and
+      inventory components) … we shouldn't indulge in components for their own sake (we should in any case have a very
+      small number of them)"; the lookbook as the game's minimal working examples, one kept for each mission (OR-8571,
+      OR-8572; asks/2026-12-14-lookbook-mwes.md)
     When: M22-beta, presentation
 
   @OR-2541 @P3 @direction
@@ -357,4 +362,18 @@ Feature: Paintings and portraits
       painting moved down within its frame where the source has the hood | asks/2026-12-13-priest-plates-simplicity.md
     Status: open (13 Dec)
     When: M22-beta, World
+
+  @OR-8571 @P1 @requirement
+  Scenario: The page, working: a minimal working example of the frame and its menu
+    Wanted: "MWE component specs for overall page template with menu action items -- ideally 'working' and able to move
+      between several pages." The lookbook plays a tiny Kyr fragment live, through the engine's own host as its rows are
+      made now (OR-543): two places, a person to talk to, a chest, a company of two. The one page frame and its menu
+      move between the place, the other place, the talk and the character page in the browser, by press and key. It
+      is this mission's MWE, kept under its name; each mission after keeps one, so that the lookbook remembers them.
+      More game than webapp: what is drawn is the game's own page, never a mock | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md)
+    Status: open (14 Dec)
+    How: the fragment beside the lookbook's rows (src/cli/lookbook-rows.ts), served live by the page's worker host;
+      a page-object spec headless (each press moves the frame where the engine says) and one browser spec walking the
+      four pages at 1280 and 390
+    When: M22-beta, Instruments
 

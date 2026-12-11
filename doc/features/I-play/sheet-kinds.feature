@@ -161,3 +161,16 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Status: open (13 Dec)
     How: slots as data of standing and calling (the engine's), the body plan drawn from them; drag and drop as the page's gesture for the engine's own moves
     When: M22-beta, Game
+
+  @OR-8572 @P1 @requirement
+  Scenario: The inventory alone, as a working example cheap to test
+    Wanted: "The character page but perhaps with a special focus on the inventory system, which it would be nice to be
+      able to test extensively in isolation as well … I really would like us to nail the inventory!" The character
+      page's inventory drawn alone on a fixture company (a noble, a mystic, a warrior: their body plans differ, OR-8541),
+      every move a player makes there (equip, take off, move between slots, give to another, drop, read a thing) a
+      press or a drag through the engine's own moves, and its interaction specs cheap enough for the push lane. The
+      body plan is designed and proven here | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md)
+    Status: open (14 Dec)
+    How: an inventory specimen in the lookbook played live on a fixture company (as OR-8571); page-object specs of the
+      engine's moves headless, under a second each; one browser spec for drag and drop and touch
+    When: M22-beta, Game
