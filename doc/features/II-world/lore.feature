@@ -327,3 +327,10 @@ Feature: Lore, history and the codex
     Status: open (13 Dec)
     How: after OR-8506's order: the urgent subjects first; the prose ratchets of test/small
     When: M22-beta, Game
+
+  @OR-8552 @P1 @defect
+  Scenario: The encyclopedia hangs together: whole accounts, true tables of contents
+    Wanted: The encyclopedia is quite disappointing: no individual (member) pages; an ancestry's prose broken apart under "how they are seen" and "a life begun as one"; tables of contents impoverished, not showing a page's structure; broken navigationally and ontologically. Acceptance: each ancestry one account; each page's contents its sections as they stand; every member its page (OR-8504) | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Status: open (13 Dec)
+    How: with OR-8504 (the encyclopedia agent's round 2)
+    When: M22-beta, Game
