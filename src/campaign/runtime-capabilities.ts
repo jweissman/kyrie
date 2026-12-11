@@ -7,6 +7,7 @@ export class RuntimeCapabilities {
       { name: 'gather_pile', types: ['group', 'member', 'place'] },
       { name: 'bless', types: ['shrine', 'faith', 'member'] },
       { name: 'equip', types: ['item', 'member'] },
+      { name: 'unequip', types: ['item', 'member'] },
       { name: 'consume', types: ['item', 'member', 'member'] },
       { name: 'expose', types: ['entity', 'member'] },
       { name: 'train', types: ['ability', 'member'] },

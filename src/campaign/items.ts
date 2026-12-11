@@ -77,6 +77,17 @@ export class Items {
       return [];
     } finally { lease.release(); }
   }
+  // Taken off, back into the pack (OR-8578: what was worn came off only by being given away or set down).
+  static unequip(store: CreatureStore, owner: string, id: string): CombatEvent[] {
+    const lease = store.acquire([owner]);
+    try {
+      const item = lease.creatures[0]!.state.inventory?.find(i => i.id === id);
+      if (!item?.equipped) { throw new Error('Item is not worn'); }
+      item.equipped = false;
+      lease.commit(lease.creatures);
+      return [];
+    } finally { lease.release(); }
+  }
   static consume(store: CreatureStore, options: { owner: string; target: string; id: string; seed: string
   }): CombatEvent[] {
     const { owner, target, id, seed } = options;

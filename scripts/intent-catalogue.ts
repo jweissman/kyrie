@@ -26,7 +26,7 @@ export class IntentCatalogue {
     social: ['talk_to', 'ask', 'tell', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute', 'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares',
       'read_feeling'],
     manipulation: ['take_item', 'take_pile', 'take_from', 'take_out', 'put_item', 'put_in', 'give', 'give_back', 'give_valuable',
-      'transfer_item', 'equip_item', 'use_item', 'eat_item', 'draw_out', 'light', 'light_item', 'light_lamp',
+      'transfer_item', 'equip_item', 'unequip_item', 'use_item', 'eat_item', 'draw_out', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'bury_companion', 'raise_quality', 'change_thing'],
     practice: ['learn_skill', 'learn_spell', 'learn_reward', 'train_member', 'take_feat', 'take_perk', 'prepare_spell',
       'gather', 'make_remedy', 'make_plain', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',

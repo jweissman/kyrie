@@ -165,6 +165,14 @@ Module belongings "What the company carries" {
     Resolve equip(tool, wearer).
     Result "{wearer} readies {tool}.".
   }
+  // What is worn taken off, back into the pack (OR-8578: it came off only by being given away or set down).
+  Action unequip_item(actor: group, tool: item, form: itemkind, wearer: member) "Remove {tool}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(wearer, actor) and awake(wearer) and ownedItem(tool, wearer)
+      and itemKind(tool, form) and wearing(tool, wearer).
+    Resolve unequip(tool, wearer).
+    Result "{wearer} takes off {tool}.".
+  }
   // What reading a kind of thing teaches (Kind … is document teaching bill_read): read where it is carried, once, by a
   // company with light to read by (Quittance's pm 10: a stamp read by an action offered in every room).
   Relation kindTeaches(itemkind, fact).

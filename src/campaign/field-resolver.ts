@@ -92,6 +92,7 @@ export class FieldResolver {
     if (call.name === 'bless') { return Items.bless(creatures,
       { source: call.args[0]!, faith: call.args[1]!, target: call.args[2]!, seed, name: label }); }
     if (call.name === 'equip') { return Items.equip(creatures, call.args[1]!, call.args[0]!); }
+    if (call.name === 'unequip') { return Items.unequip(creatures, call.args[1]!, call.args[0]!); }
     if (call.name === 'consume') { return Items.consume(creatures,
       { owner: call.args[1]!, target: call.args[2]!, id: call.args[0]!, seed }); }
     if (call.name === 'expose') {

@@ -113,6 +113,7 @@ export class ChoiceGrouping {
     light_item: { slot: 'item', param: 'dose', path: ['Light'] },
     read_item: { slot: 'item', param: 'page', path: ['Read'] },
     equip_item: { slot: 'item', param: 'tool', path: ['Equip'] },
+    unequip_item: { slot: 'item', param: 'tool', path: ['Remove'] },
     transfer_item: { slot: 'item', param: 'cargo', path: ['Give to', '{recipient}'] },
     put_item: { slot: 'item', param: 'cargo', path: ['Set down here'] },
     field_spell: { slot: 'member', param: 'caster', path: ['{technique}', 'on {recipient}'] },

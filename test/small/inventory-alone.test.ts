@@ -28,5 +28,11 @@ describe('the inventory alone', () => {
     expect(m.moves('Averil', /minor protection/).map(x => x.label)).not.toContain('Equip');
     expect(m.moves('Averil', /minor strength/).map(x => x.label)).toContain('Equip');
   });
-  it.todo('takes off what is worn, back into the pack (OR-8578: belongings.kyr has no act for it)');
+  it('takes off what is worn, back into the pack, to be worn again (OR-8578)', async () => {
+    const m = await InventoryMwe.start();
+    await m.make(m.moves('Averil', /minor protection/).find(x => x.label === 'Remove'));
+    expect(m.worn('Averil').ring).toBeUndefined();
+    expect(m.carried('Averil')).toContain('a ring of minor protection');
+    expect(m.moves('Averil', /minor protection/).map(x => x.label)).toContain('Equip');
+  });
 });
