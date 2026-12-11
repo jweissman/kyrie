@@ -22,58 +22,40 @@ export class SheetCore {
     const cam = SheetWalks.camera(run, page, 'core', d), hour = new SheetHour(page, d, cam);
     await cam.step('creation', 'Creation: its first step, a people chosen', () =>
       page.waitForSelector('[data-mode="create"]', { timeout: 120000 }));
-    await cam.step('resting', "A place at rest: Millholm's green, the lenses folded", async () => {
+    // Where the life begins, played by the engine's question (OR-8082: the walk had gone to Millholm's green, and timed
+    // out once a1's life began on the causeway into Lowmouth).
+    await cam.step('resting', 'A place at rest: where the life begins', async () => {
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-      await hour.to('region__s2_green');
     });
-    await cam.step('resting-more', 'The same place, Something else…: the rest on one page, by kind (OR-7989)', async () => {
-      await d.click(PlacePages.more);
-    });
+    if (await page.locator(PlacePages.more).count()) {
+      await cam.step('resting-more', 'The same place, Something else…: the rest on one page, by kind (OR-7989)', async () => {
+        await d.click(PlacePages.more);
+      });
+    }
     await cam.step('character', 'Your character: the backstage, one page (OR-1492)', async () => {
       // Among what is worth doing, or under Yourself… (OR-1495).
       await PlacePages.seek(page, '[data-choice="view:company"]', () => d.settle());
       await d.click('[data-choice="view:company"]');
     });
     await page.keyboard.press('Escape'); await d.settle();
-    await cam.step('conversation', 'A conversation: Bask the salter, asked what the matter is', async () => {
-      // Talked to by her row, on whichever of the place's pages holds it (OR-1490: no lens, one menu).
-      const bask = '.glance ol.led [data-act="region__s2_merchant#talk"]';
-      if (await PlacePages.seek(page, bask, () => d.settle())) { await d.click(bask); } else {
-        await d.talk(); await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
-      }
-      await d.settle();
-      await d.pick(c => /what the matter is/.test(c.label), 'what the matter is');
-    });
-    await cam.step('trade', "Trade: Bask's stall, its goods", async () => {
-      for (let n = 0; n < 6 && !await page.locator('[data-action="trade"]').count()
-        && await page.locator('[data-action="more-talk"]').count(); n++) { await d.click('[data-action="more-talk"]'); }
-      await d.click('[data-action="trade"]');
-    });
+    await cam.step('conversation', 'A conversation: someone who keeps a stall', () => hour.trader());
+    await cam.step('trade', "Trade: the stall's goods", () => d.click('[data-action="trade"]'));
     await SheetCore.fight(page, d, cam, hour);
     await page.close();
   }
-  // The rats in the warren under the corn-store, the job taken up from the notes and followed there.
+  // The first fight the engine's leads go to, as the hour's walk finds it.
   private static async fight(page: Page, d: MonoDriver, cam: SheetCamera, hour: SheetHour): Promise<void> {
-    await cam.step('combat', 'A fight: the rats in the warren, the company to act', async () => {
+    await cam.step('combat', 'A fight: the company to act', async () => {
       if (await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }
-      // The rats' job heard from her, and followed from the notes, as the hour's walk follows it.
-      await d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');
       await d.away();
-      await d.mode('j');
-      await page.locator('.notes-group[data-kind="matter"] .note-card').last().click();
-      await page.locator('.note-page .keep [data-action="follow"]:not(.shut)').click(); await d.settle();
-      for (const place of ['region__s2_u_store', 'region__s2_u_cellar']) { await hour.to(place); }
-      await d.pick(c => /light|Light/.test(c.label), 'a light');
-      await hour.to('region__s2_u_warren');
-      await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
-      await page.waitForFunction(SheetCore.ours, null, { timeout: 30000 });
+      await hour.toFight();
     });
     await cam.step('combat-aim', 'A fight: Attack pressed, whom to strike being chosen', async () => {
       await page.locator('.fight .hand-menu .choice-row').first().click();
       await page.waitForSelector('.fight .fighter.target', { timeout: 10000 });
     });
-    await cam.step('combat-round', 'A fight a round on: a rat struck, blows taken, the company to act again', async () => {
+    await cam.step('combat-round', 'A fight a round on: a foe struck, blows taken, the company to act again', async () => {
       await page.locator('.fight .fighter.target .pick').first().click(); await d.settle();
       await page.waitForFunction(SheetCore.ours, null, { timeout: 30000 });
     });

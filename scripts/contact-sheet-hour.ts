@@ -106,6 +106,50 @@ export class SheetHour {
     }
     return false;
   }
+  // The first fight the engine's leads go to, the company to act in it (the hour's walk and the core sheet's).
+  async toFight(): Promise<void> {
+    const { page, d } = this;
+    const aim = (await d.offered()).find(c => c.id.startsWith('follow:'));
+    if (aim) { await d.pick(c => c.id === aim.id, aim.label); }
+    for (let n = 0; n < 20; n++) {
+      // A led act that opened a conversation (the map-maker's loft) is left, as a player leaves it, to go on.
+      await d.away();
+      const leave = (await d.offered()).find(c => /#leave$/.test(c.id) && !c.disabled);
+      if (leave) { await d.pick(c => c.id === leave.id, leave.label); }
+      const offered = await d.offered(), attack = offered.find(c => /\/0:Attack$/.test(c.id) && !c.disabled);
+      if (attack) {
+        await d.pick(c => c.id === attack.id, attack.label);
+        await page.waitForFunction(SheetHour.ours, null, { timeout: 30000 });
+        return;
+      }
+      const led = (await d.inspect()).glance?.acts.find(a => SheetHour.leads.includes(a.why)
+        && !this.visited.has(a.choice) && offered.some(c => c.id === a.choice));
+      if (led) { this.visited.add(led.choice); await d.pick(c => c.id === led.choice, led.choice); continue; }
+      await this.onward();
+    }
+    throw new Error('no fight within a score of steps');
+  }
+  // Someone on offer who keeps a stall, talked with until the talk offers their goods: each person on offer in turn
+  // (five at most, none twice), the talk's pages turned for its trade; where no one here keeps one, the first way on,
+  // once. Left in the talk, its trade on offer.
+  async trader(): Promise<void> {
+    const { page, d } = this;
+    for (let place = 0; place < 2; place++) {
+      for (let n = 0; n < 5; n++) {
+        const held = new Set((await d.inspect()).choices.map(c => c.id));
+        const who = (await d.offered()).find(c => /#talk$/.test(c.id) && !this.talked.has(c.id) && held.has(c.id));
+        if (!who) { break; }
+        this.talked.add(who.id);
+        await d.pick(c => c.id === who.id, who.label);
+        for (let turn = 0; turn < 6 && !await page.locator('[data-action="trade"]').count()
+          && await page.locator('[data-action="more-talk"]').count(); turn++) { await d.click('[data-action="more-talk"]'); }
+        if (await page.locator('[data-action="trade"]').count()) { return; }
+        await d.away().catch(SheetHour.none);
+      }
+      await this.onward();
+    }
+    throw new Error('no one keeping a stall here or the first way on');
+  }
   // A row on offer, the talk's pages turned (Something else…) until one holds it.
   private async seek(test: (c: ChoiceShape) => boolean): Promise<ChoiceShape | undefined> {
     for (let n = 0; n < 6; n++) {
@@ -120,27 +164,7 @@ export class SheetHour {
   // score of steps at most.
   async fight(): Promise<void> {
     const { page, d, cam } = this;
-    const found = await cam.step('fight', 'A fight: the company to act', async () => {
-      const aim = (await d.offered()).find(c => c.id.startsWith('follow:'));
-      if (aim) { await d.pick(c => c.id === aim.id, aim.label); }
-      for (let n = 0; n < 20; n++) {
-        // A led act that opened a conversation (the map-maker's loft) is left, as a player leaves it, to go on.
-        await d.away();
-        const leave = (await d.offered()).find(c => /#leave$/.test(c.id) && !c.disabled);
-        if (leave) { await d.pick(c => c.id === leave.id, leave.label); }
-        const offered = await d.offered(), attack = offered.find(c => /\/0:Attack$/.test(c.id) && !c.disabled);
-        if (attack) {
-          await d.pick(c => c.id === attack.id, attack.label);
-          await page.waitForFunction(SheetHour.ours, null, { timeout: 30000 });
-          return;
-        }
-        const led = (await d.inspect()).glance?.acts.find(a => SheetHour.leads.includes(a.why)
-          && !this.visited.has(a.choice) && offered.some(c => c.id === a.choice));
-        if (led) { this.visited.add(led.choice); await d.pick(c => c.id === led.choice, led.choice); continue; }
-        await this.onward();
-      }
-      throw new Error('no fight within a score of steps');
-    });
+    const found = await cam.step('fight', 'A fight: the company to act', () => this.toFight());
     if (!found) { return; }
     if (await page.locator('.moves .act.opens').count()) {
       await cam.step('fight-moves', 'A fight: a kind of move opened', () => page.locator('.moves .act.opens').first().click());
