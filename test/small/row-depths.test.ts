@@ -77,6 +77,12 @@ describe('a row\'s intent', () => {
       ['Find the jar of day the embalmers kept', 'Find the jar of day the embalmers kept']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
   });
+  it('keeps the words after an object pronoun when they complete the act', () => {
+    expect(RowDepth.intent('Ask the grave-robbers to let you by · an even chance · one try'))
+      .toBe('Ask the grave-robbers to let you by');
+    expect(RowDepth.intent('Ask the gatekeeper to let us through · one try'))
+      .toBe('Ask the gatekeeper to let us through');
+  });
   it('says under its intent what its title says beyond it, never its words again', () => {
     const cases: [string, string | undefined][] = [
       ['Pole Ianto\'s fuel boat down the cut to Porthalen · likely · one try', 'Down the cut to Porthalen · likely · one try'],
