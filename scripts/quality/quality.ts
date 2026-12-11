@@ -68,7 +68,7 @@ import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'ci' | 'text';
+type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'ci' | 'text';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Held = typeof SimplicityCensus.measures[number];
@@ -93,6 +93,13 @@ export class Quality {
     const rows = PlanningInstruments.placed().filter(r => r.instrument === 'defects' && r.slice
       && PlanningInstruments.high(r));
     return { value: rows.length, note: `of ${PlanningInstruments.placed().filter(r => r.slice).length} live in the slice` };
+  }
+  // The changes the census's walks covered by the kernel's table alone, no line of the telling witnessing them
+  // (OR-8131: "every covered change carrying evidence of what told it", the external review of 14 December): read
+  // after breaches, from the same walks.
+  static tabled(): Reading {
+    const total = [...ContinuityCensus.tabled.values()].reduce((n, k) => n + k, 0);
+    return { value: total, note: [...ContinuityCensus.tabled].map(([k, n]) => `${k} ${n}`).join(', ') || 'none' };
   }
   static async breaches(): Promise<Reading> {
     const counts: string[] = [];
@@ -152,7 +159,10 @@ export class Quality {
       const held = await SimplicityCensus.played();
       for (const m of this.held.filter(w => this.want(only, w))) { read[m] = held[m]; }
     }
-    if (this.want(only, 'breaches')) { read.breaches = await this.breaches(); }
+    if (this.want(only, 'breaches') || this.want(only, 'tabled')) {
+      read.breaches = await this.breaches();
+      read.tabled = this.tabled();
+    }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
     if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
     return read;

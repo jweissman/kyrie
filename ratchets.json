@@ -500,6 +500,7 @@
   "quality.local.still": {"direction":"min","value":77},
   "quality.local.still95": {"direction":"min","value":149},
   "quality.local.surfaces": {"direction":"min","value":4},
+  "quality.local.tabled": {"direction":"min","value":12},
   "quality.local.text": {"direction":"min","value":3738},
   "quality.local.turn": {"direction":"min","value":81},
   "quality.local.unsensed": {"direction":"min","value":326},
