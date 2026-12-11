@@ -26,13 +26,13 @@ export class EncyclopediaContents {
     return DrawnEmblems.html(category, '../', size);
   }
   private static esc(s: string): string { return HandbookHtml.esc(s); }
-  // A chapter's heads: its sections, or where one section is the whole chapter under its own name, that one's groups.
-  static heads(c: Chapter): Section[] {
-    const only = c.sections.length === 1 ? c.sections[0]! : undefined;
-    return only && only.sections?.length && only.title === c.title ? [only, ...only.sections] : c.sections;
-  }
   private static head(c: Chapter, s: Section): string {
     return `<a href="${c.id}.html#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
+  }
+  // A section in the book's index, its groups under it.
+  private static headed(c: Chapter, s: Section): string {
+    return `<li>${this.head(c, s)}${s.sections?.length ? `<ol>${s.sections.map(x => `<li>${this.head(c, x)}</li>`)
+      .join('')}</ol>` : ''}</li>`;
   }
   // A book's index, on its own page under its subjects' cards (OR-8503: wandering kept, never the way in): its parts
   // by their emblems, their chapters, and their heads and groups.
@@ -44,24 +44,34 @@ export class EncyclopediaContents {
   private part(b: Book, p: Part, count: (c: Chapter) => number): string {
     const chapters = p.chapters.flatMap(id => this.chapters.filter(c => c.id === id));
     if (!chapters.length) { return ''; }
+    // Each chapter's sections as they stand on its page, and their groups under them (OR-8552: the index mirrors the
+    // pages, never a run of heads strung together).
     const items = chapters.map(c => {
-      const heads = EncyclopediaContents.heads(c).flatMap(s => [s, ...s.sections ?? []])
-        .filter((s, i, all) => all.findIndex(x => x.id === s.id) === i && s.title !== c.title);
+      // A section under the chapter's own name stands for the chapter: its groups are the chapter's heads.
+      const heads = c.sections.flatMap(s => s.title === c.title ? s.sections ?? [] : [s]);
       return `<li><a class="chapter" href="${c.id}.html" data-chapter="${c.id}">${EncyclopediaContents.esc(c.title)}`
-        + `<span class="n">${count(c)}</span></a>${heads.length ? `<p class="heads">${heads.map(s =>
-          EncyclopediaContents.head(c, s)).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}</li>`;
+        + `<span class="n">${count(c)}</span></a>${heads.length ? `<ol class="heads">${heads.map(s =>
+          EncyclopediaContents.headed(c, s)).join('')}</ol>` : ''}</li>`;
     }).join('');
     return `<section class="part" id="${EncyclopediaBooks.anchor(b, p)}"><h3>${EncyclopediaContents.mark(p.emblem, 'mark part-mark')}`
       + `${EncyclopediaContents.esc(p.title)}</h3><ol class="chapters">${items}</ol></section>`;
   }
-  // A chapter's own contents: every section, and every group under it, each by its emblem (no group dropped for being
-  // many).
+  // A chapter's own contents, as its page stands (OR-8552: "TOCs very impoverished and don't reflect the structure of
+  // the page"): every section and group at every depth, each by its emblem, and every entry under it by its name, a
+  // long run of them folded under its count (open where there are a dozen or fewer).
   toc(c: Chapter): string {
-    return `<ol>${c.sections.map(s => EncyclopediaContents.li(s, true)).join('')}</ol>`;
+    return `<ol>${c.sections.map(s => EncyclopediaContents.li(s)).join('')}</ol>`;
   }
-  private static li(s: Section, deep: boolean): string {
-    return `<li><a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>${
-      deep && s.sections?.length ? `<ol>${s.sections.map(x => this.li(x, false)).join('')}</ol>` : ''}</li>`;
+  private static li(s: Section): string {
+    const members = [...(s.entries ?? []).map(e => [e.id, e.title] as const),
+      ...(s.table?.ids ?? []).map((id, i) => [id, s.table!.rows[i]![0] ?? id] as const)];
+    const listed = members.map(([id, t]) => `<li class="member"><a href="#${HandbookHtml.anchor(id)}">${
+      this.esc(t)}</a></li>`).join('');
+    const folded = members.length ? `<details${members.length <= 12 ? ' open' : ''}><summary>${members.length} ${
+      members.length === 1 ? 'entry' : 'entries'}</summary><ol class="members">${listed}</ol></details>` : '';
+    const inner = (s.sections ?? []).map(x => this.li(x)).join('');
+    return `<li><a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>${folded}${
+      inner ? `<ol>${inner}</ol>` : ''}</li>`;
   }
   // A chapter's head over its name: its book, and its part's emblem and word, back to that part in its book's page.
   static over(c: Chapter): string {
@@ -96,7 +106,10 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .chapters .chapter { display: flex; align-items: baseline; gap: 10px; font: 400 21px/1.25 var(--told); }
 .chapters .chapter:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
 .chapters .n { font: 500 11px/1 var(--do); letter-spacing: .18em; color: var(--dim); }
-.heads { margin: 6px 0 0; font: 400 14.5px/2 var(--do); color: var(--dim); }
+.heads { list-style: none; margin: 6px 0 0; padding: 0; font: 400 14.5px/1.9 var(--do); color: var(--dim); }
+.heads ol { list-style: none; margin: 0 0 2px; padding-left: 18px; }
+.toc details { margin: 0 0 4px 4px; } .toc summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+.toc .members { padding-left: 12px; } .toc .member a { color: var(--dim); }
 .heads a { display: inline-flex; align-items: center; gap: 5px; color: var(--dim); white-space: nowrap; vertical-align: middle; }
 .heads .sep { vertical-align: middle; } .heads a:hover { color: var(--ink); }
 .heads img.mark { width: 22px; height: 22px; vertical-align: 0; margin: 0; flex: none; }

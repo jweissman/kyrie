@@ -1,4 +1,4 @@
-import type { Ancestry, Skill } from '../rules/catalog-schema';
+import type { Skill } from '../rules/catalog-schema';
 import { Canon } from '../canon/canon';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
@@ -28,18 +28,12 @@ export class CompanyChapters {
         ...a.traits.length ? [['Born with', a.traits.map(t => Canon.traits[t]?.name ?? t).join(', ')] as [string, string]] : [],
         ...a.forbiddenTraits?.length ? [['May not take', a.forbiddenTraits.map(t => Canon.traits[t]?.name ?? t).join(', ')] as [string, string]] : []],
       rules: a.traits.flatMap(t => HandbookText.trait(t)),
-      text: [a.description], parts: CompanyChapters.parts(a),
+      // One continuous account after its description, never under heads (OR-8552).
+      text: [a.description, ...a.account ?? []],
       notes: HandbookStatus.notes(a),
       refs: [...a.classes.filter(c => Canon.classes[c]?.playable).map(c => `class:${c}`), ...a.traits.map(t => `trait:${t}`)] }));
     return { id: 'ancestries', title: 'Ancestries', intro: ['A companion\'s ancestry adds to their qualities, decides which '
       + 'callings are open to them, and gives the traits they are born with.'], entries };
-  }
-  // A people's words after its description, each under its head, as the encyclopedia sets them (OR-1801): how they
-  // look, where they live and how many, how they live together, how they are seen, and a life begun as one (OR-1802).
-  static parts(a: Ancestry): [string, string][] {
-    const heads: [string, string | undefined][] = [['How they look', a.appearance], ['Where they live', a.demography],
-      ['How they live', a.society], ['How they are seen', a.regard], ['A life begun as one', a.life]];
-    return heads.filter((h): h is [string, string] => !!h[1]);
   }
   // A calling's page (CallingPage, OR-2513): its statbox (its six as a stat block's row, then its lines), its levels
   // and its ways; what it is in play in a sentence; its definition, then its place among folk under their heads. Its

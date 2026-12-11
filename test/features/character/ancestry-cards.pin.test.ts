@@ -45,7 +45,9 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     expect(page).toContain('<span>The Encyclopedia of Imbar</span><span>Ancestries</span>');
     expect(page).toMatch(/<h2 class="book-title">Elf<\/h2>/);
     expect(page).toMatch(/<p class="book-lede">Elves of the frontier woods/);
-    expect(page).toMatch(/<b class="run-in">How they look\. <\/b>Pale or nut-brown/);
+    // One continuous account, never under heads (OR-8552).
+    expect(page).toMatch(/<p class="book-para">Elves are few, and fewer in the open country\. Pale or nut-brown/);
+    expect(page).not.toContain('run-in');
     expect(page).toMatch(/<dt>Ages<\/dt><dd>Grown at a hundred/);
     expect(page).toMatch(/<h4>Born with<\/h4>.*Keen Senses/);
     // It takes nothing of its own: no row of the four's look at its foot (OR-8367); the four beside it take it, by a

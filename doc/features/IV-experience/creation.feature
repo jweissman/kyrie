@@ -64,11 +64,10 @@ Feature: Character creation
     In: Character › Ancestries as cards beside the menu, each a page of the book
     Test: turns to the next and the last people while open, round again at the ends
 
-  Scenario: says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
+  Scenario: tells every people as one account, where it lives and how many among it, never under heads
     Spec: test/features/character/peoples-told.pin.test.ts
     In: Character › Each people told by where it lives, how it lives, and a life begun as one
-    Test: says of every people where it lives and how many, and of each a life may begin as how it is seen and what
-      that means
+    Test: tells every people as one account, where it lives and how many among it, never under heads
 
   Scenario: says it tersely, in plain words
     Spec: test/features/character/peoples-told.pin.test.ts

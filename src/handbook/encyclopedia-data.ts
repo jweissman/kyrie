@@ -9,7 +9,7 @@ import { EncyclopediaPlates } from './encyclopedia-plates';
 // The encyclopedia's content for the book in the frame (OR-8504; the owner, 13 December: "you still can't see an
 // individual entity's entries"): every chapter, section and entry of the book apart, and every row of its tables as an
 // entry of its own (a background, a weapon), each by its anchor, so that whatever a page of play links to is a page of
-// its own. Written beside the book apart (HandbookPublisher.encyclopedia: encyclopedia/book.json).
+// its own. Written beside the book apart (HandbookPublisher.encyclopedia: encyclopedia/book.js).
 export class EncyclopediaData {
   private readonly where: ReturnType<Encyclopedia['where']>;
   constructor(private readonly book: Encyclopedia) { this.where = book.where(); }

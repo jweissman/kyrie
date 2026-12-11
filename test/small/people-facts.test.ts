@@ -21,11 +21,10 @@ describe('the encyclopedia\'s peoples and callings', () => {
       const unsettled = ['goblin', 'glimmerkin', 'gnoll', 'minotaur', 'ogre', 'merfolk', 'fishfolk', 'kobold', 'troll'];
       expect([e.id, facts.has('Folk of') || facts.has('Lives among others in')
         || unsettled.includes(e.id.replace('ancestry:', ''))]).toEqual([e.id, true]);
-      // Its description, and under their heads how it looks, where it lives and how it lives together (OR-1801); a
-      // people a life may begin as, how it is seen and what that means too (OR-1802).
-      const heads = ['How they look', 'Where they live', 'How they live',
-        ...e.kind === 'playable ancestry' ? ['How they are seen', 'A life begun as one'] : []];
-      expect([e.id, e.text?.length, e.parts?.map(([h]) => h)]).toEqual([e.id, 1, heads]);
+      // Its description, then one continuous account of how it looks, where and how it lives (OR-1801); a people a
+      // life may begin as, how it is seen and what that means too (OR-1802), woven, never under heads (OR-8552).
+      expect([e.id, (e.text?.length ?? 0) >= (e.kind === 'playable ancestry' ? 4 : 3), e.parts]).toEqual([e.id, true,
+        undefined]);
     }
     const human = new Map(entries.find(e => e.id === 'ancestry:human')!.facts);
     expect(human.get('Tongue')).toMatch(/^Common/);
