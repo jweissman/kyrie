@@ -19,9 +19,12 @@ import { DrawnEmblems } from '../presentation/drawn-emblems';
 // like, what it does in play, and where to read on.
 export class EncyclopediaHtml {
   private readonly where: ReturnType<Encyclopedia['where']>;
+  private readonly ruleNames: Set<string>;
   private readonly contents: EncyclopediaContents;
   constructor(readonly book: Encyclopedia) {
-    this.where = book.where(); this.contents = new EncyclopediaContents(book.chapters);
+    this.where = book.where();
+    this.ruleNames = new Set([...this.where.values()].map(entry => entry.title.toLowerCase()));
+    this.contents = new EncyclopediaContents(book.chapters);
     this.shelf = new EncyclopediaShelf(book.chapters, ss => EncyclopediaHtml.count(ss));
   }
   private readonly shelf: EncyclopediaShelf;
@@ -82,12 +85,18 @@ export class EncyclopediaHtml {
   // A section headed by its category's emblem (OR-7171).
   private section(s: Section, depth: number): string {
     const h = `h${Math.min(depth, 4)}`;
+    const entries = s.entries ?? [];
+    const groups = [
+      entries.some(e => e.levels) && 'pages',
+      entries.some(e => e.id.startsWith('species:')) && 'creature-pages',
+      entries.some(e => e.id.startsWith('ancestry:')) && 'ancestry-pages',
+      entries.some(e => e.id.startsWith('ability:') && /\bspell\b/.test(e.kind ?? '')) && 'spell-pages',
+    ].filter((group): group is string => !!group).join(' ');
     return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}>${EncyclopediaContents.mark(s.category)}${
       EncyclopediaHtml.esc(s.title)}</${h}>`
       + (s.intro ?? []).map(p => `<p class="intro">${EncyclopediaHtml.esc(p)}</p>`).join('')
-      + (s.table ? this.table(s.table) : '') + (s.entries?.length ? `<div class="entries${
-        s.entries.some(e => e.levels) ? ' pages' : ''}">${
-        s.entries.map(e => this.entry(e)).join('')}</div>` : '')
+      + (s.table ? this.table(s.table) : '') + (entries.length ? `<div class="entries${groups ? ` ${groups}` : ''}">${
+        entries.map(e => this.entry(e)).join('')}</div>` : '')
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
   }
   private table(t: Table): string {
@@ -132,21 +141,35 @@ export class EncyclopediaHtml {
       return CallingPage.html(e, EncyclopediaHtml.esc, { see: also, anchor: HandbookHtml.anchor(e.id),
         kind: this.kind(e) });
     }
-    return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.named(e.id)}${
+    const creature = e.id.startsWith('species:');
+    const ancestry = e.id.startsWith('ancestry:');
+    const spell = e.id.startsWith('ability:') && /\bspell\b/.test(e.kind ?? '');
+    const family = creature ? ' creature-entry' : ancestry ? ' ancestry-entry' : spell ? ' spell-entry' : '';
+    const factClass = creature ? 'creature-facts' : spell ? 'spell-facts' : '';
+    const facts = StatBlock.html(e, EncyclopediaHtml.esc) ?? (e.facts?.length ? `<dl${factClass ? ` class="${factClass}"` : ''}>${
+      e.facts.map(([k, v]) => `<dt>${EncyclopediaHtml.esc(k)}</dt><dd>${EncyclopediaHtml.esc(v)}</dd>`).join('')}</dl>` : '');
+    const text = EncyclopediaWords.html(e.text ?? [], this.where, 'text');
+    const parts = (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
+      EncyclopediaWords.inline(p, this.where)}</p>`).join('');
+    const rules = e.rules?.length ? `<div class="rules"><p class="label">${spell ? 'Effect' : creature ? 'Special abilities' : 'In play'}</p>${
+      e.rules.map(r => this.rule(r)).join('')}</div>` : '';
+    const body = creature || ancestry ? facts + text + parts + rules
+      : spell ? facts + rules + text + parts
+        : text + parts + facts + rules;
+    return `<article class="item entry${family}" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.named(e.id)}${
       EncyclopediaHtml.esc(e.title)}</h3>`
       // A creature by its painting, as play shows it (the owner, 6 November: the bestiary and the menagerie).
       // Its plate printed in the book's ink (OR-8507: EncyclopediaPlates).
       + (e.painting ? `<img class="painting" src="../${EncyclopediaHtml.esc(EncyclopediaPlates.ink(e.painting))}" alt="" `
         + 'loading="lazy">' : '')
-      + this.kind(e)
-      + EncyclopediaWords.html(e.text ?? [], this.where, 'text')
-      + (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
-        EncyclopediaWords.inline(p, this.where)}</p>`).join('')
-      + (StatBlock.html(e, EncyclopediaHtml.esc) ?? (e.facts?.length ? `<dl>${e.facts.map(([k, v]) => `<dt>${
-        EncyclopediaHtml.esc(k)}</dt><dd>${EncyclopediaHtml.esc(v)}</dd>`).join('')}</dl>` : ''))
-      + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${
-        EncyclopediaWords.inline(r, this.where)}</p>`).join('')}</div>` : '')
-      + also + '</article>';
+      + this.kind(e) + body + also + '</article>';
+  }
+  private rule(text: string): string {
+    const named = /^([^:]+):\s*(.+)$/.exec(text);
+    const title = named?.[1]?.trim();
+    return named && title && this.ruleNames.has(title.toLowerCase())
+      ? `<p><b class="rule-name">${EncyclopediaHtml.esc(title)}.</b> ${
+      EncyclopediaWords.inline(named[2]!, this.where)}</p>` : `<p>${EncyclopediaWords.inline(text, this.where)}</p>`;
   }
   private static count(ss: Section[]): number {
     return ss.reduce((n, s) => n + (s.entries?.length ?? 0) + (s.table?.rows.length ?? 0)
@@ -231,9 +254,22 @@ ${CallingPage.css}
 /* What is read held to a measure (OR-5145: 45 to 75 characters a line), however wide the leaf. */
 .entry :is(.text, .kind, .see, dl), .rules p { max-width: 66ch; }
 /* A part's head run in to its paragraph, as an encyclopedia sets it (OR-1801). */
-.entry .run-in { font: 600 .74em/1 var(--do); letter-spacing: .12em; text-transform: uppercase; }
+.entry .run-in { font: 700 1em/1.2 var(--told); letter-spacing: 0; text-transform: none; }
 .entry dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px;
   margin: 8px 0; font: 14.5px/1.5 var(--do); } .entry dt { color: var(--dim); } .entry dd { margin: 0; }
+.entries.creature-pages, .entries.ancestry-pages { columns: 1; }
+.creature-entry, .ancestry-entry, .spell-entry { max-width: 54em; }
+.creature-entry .painting { float: right; width: min(40%, 340px); margin: 8px 0 16px 24px; }
+.creature-entry dl.creature-facts { grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.creature-entry dl.creature-facts dt { color: var(--ink); font-family: var(--told); font-weight: 700; }
+.creature-entry .rule-name { font-weight: 700; }
+.spell-entry dl.spell-facts { grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.spell-entry dl.spell-facts dt { color: var(--ink); font-family: var(--told); font-weight: 700; }
+.spell-entry .rules { margin-top: 12px; border-top: 2px solid var(--rule); }
+.spell-entry .rules .label { margin-top: 0; }
+.creature-entry .text, .ancestry-entry .text, .spell-entry .text { font-style: normal; }
 /* Set as a book is set (the owner's second design opinion, 24 November): paragraphs indented, not gapped, ragged
    right; a drop cap where a chapter or an entry begins, nowhere else, in the page's ink. */
 p { text-align: left; hyphens: manual; }
@@ -260,7 +296,8 @@ th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); 
 .head .sheets::-webkit-scrollbar { display: none; }
 .head .sheet-key { padding: 0 11px; } .head .sheet-key::after { left: 11px; right: 11px; }
 @media (max-width: 640px) { .head { gap: 4px 8px; } td:first-child { white-space: nowrap; } .head .back-to { padding-right: 10px; margin-right: 0; } }
-@media (max-width: 760px) { .entries { columns: 1; } }
+@media (max-width: 760px) { .entries { columns: 1; }
+  .creature-entry .painting { width: min(44%, 260px); margin-left: 16px; } }
 `;
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `
