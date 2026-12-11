@@ -1068,7 +1068,7 @@ Feature: Rows, lenses and the frame
       the landing at Lowmouth's lenses folded, the diamond filled with the knowledge blue the look lens holds
     When: M22-beta, Game
 
-  @OR-8484 @P1 @defect
+  @OR-8558 @P1 @defect
   Scenario: A row's title is one line, on every client
     Wanted: A row's title spilled onto two lines, unreadable on the clients narrower than the page. Acceptance: every row's title one line at 1280 and 390 and on the Spectrum and the terminal, a title too long for its row refused where it is written (a lint, OR-139's) and held by the contact sheets' geometry (a breach of its own) | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
     Status: open (13 Dec)

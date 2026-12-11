@@ -27,7 +27,7 @@ Verbatim:
 
 ## Rows
 
-- OR-8484 (P1, defect): a row's title broken onto two lines.
+- OR-8558 (P1, defect; first filed as OR-8484, renumbered: that id was taken on main by the SRD breadth branch): a row’s title broken onto two lines.
 - OR-8485 (P1, defect): a row's inside laid out as an empty middle with its parts pressed to the edges; a subtitle
   broken onto two lines makes that row taller than the rest.
 - OR-8486 (P1, requirement): no solid rounded right border on a row, nor any hint of one.
@@ -37,6 +37,6 @@ Verbatim:
 - OR-8489 (P1, direction): combat active by default, the hero alone in the hand, everything else on a timer, chosen
   acts queued, an automation for each role.
 
-The lead's call: filed, none started tonight (the owner: "not trying to disrupt"). OR-8484 to OR-8486 are the
+The lead's call: filed, none started tonight (the owner: "not trying to disrupt"). OR-8558, OR-8485 and OR-8486 are the
 cheapest and the slice's P1s; they go to the next Game slot, after startup-1213 and main's mend. OR-8489 changes the
 fight's model (rounds to a clock) and waits for the fast combat simulation (OR-8477).
