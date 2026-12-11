@@ -154,6 +154,41 @@ Feature: Pastimes and pleasures
     In: Pleasure › The antler tavern (a Fun Friday)
     Test: asks the room made over one way, keeps it, and takes the company after the elk next morning
 
+  Scenario: is a boat lent, rowed out in the mist and at sunset, and a fish brought home
+    Spec: test/features/pleasure/rowing-out.pin.test.ts
+    In: Pleasure › Rowing out
+    Test: is a boat lent, rowed out in the mist and at sunset, and a fish brought home
+
+  Scenario: is not lent while the lender is away, nor rowed in the dark
+    Spec: test/features/pleasure/rowing-out.pin.test.ts
+    In: Pleasure › Rowing out
+    Test: is not lent while the lender is away, nor rowed in the dark
+
+  Scenario: is read as an engagement, answered in chalk, and answered back a day later
+    Spec: test/features/pleasure/the-chalked-riddle.pin.test.ts
+    In: Pleasure › The chalked riddle
+    Test: is read as an engagement, answered in chalk, and answered back a day later
+
+  Scenario: crosses out a wrong answer the next day, with the right one under it
+    Spec: test/features/pleasure/the-chalked-riddle.pin.test.ts
+    In: Pleasure › The chalked riddle
+    Test: crosses out a wrong answer the next day, with the right one under it
+
+  Scenario: waits for another day when left, or walked away from
+    Spec: test/features/pleasure/the-chalked-riddle.pin.test.ts
+    In: Pleasure › The chalked riddle
+    Test: waits for another day when left, or walked away from
+
+  Scenario: is drawn for each waterside by its seed, two wrong words of its kind beside the answer
+    Spec: test/features/pleasure/the-chalked-riddle.pin.test.ts
+    In: Pleasure › The chalked riddle
+    Test: is drawn for each waterside by its seed, two wrong words of its kind beside the answer
+
+  Scenario: is drawn, kept, noticed, given and hung, and talked about the next day
+    Spec: test/features/pleasure/drawing-the-waterside.pin.test.ts
+    In: Pleasure › Drawing the waterside
+    Test: is drawn, kept, noticed, given and hung, and talked about the next day
+
   @OR-7887 @P3 @requirement
   Scenario: The elk hunt yields meat as the five-colour economy counts it
     Wanted: Oswy Hart's elk hunt (data/generation/town/uneasy.kyrt's antlers) yields four days of rations; where

@@ -155,6 +155,8 @@ import kept from '../../ratchets.json';
 // +1: whoever joins the company told once, on the kernel, and a spell learned, on the fantasy (spine-1214, OR-8574,
 // OR-8575).
 // +1: a figment seen through by a sense it does not fool, on the figments (figment-1214, OR-8585).
+// +3: the waterside's boat, chalked riddle and drawing, Fun Friday's pins, on the inhabitants, belongings and
+// probing (pins-1214).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
