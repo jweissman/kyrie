@@ -173,4 +173,11 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Status: open (14 Dec)
     How: an inventory specimen in the lookbook played live on a fixture company (as OR-8571); page-object specs of the
       engine's moves headless, under a second each; one browser spec for drag and drop and touch
+    Note: first slice, 14 December (pack-1214): the working example headless, test/support/inventory-mwe (a warrior with
+      two rings, a light and rope; a mage with an amulet, a cloak and her book; a yard with only the rules of
+      belongings), each move the page offers on a thing pressed made as the page makes it (its row's acts) and the body
+      plan and pack read back as the character page reads them, about 45 ms a move; test/small/inventory-alone holds
+      wearing a second ring in the second ring's cell, giving, setting down and offering to wear only what is not
+      worn. It found that nothing worn can be taken off (OR-8578). Left: the noble's and the mystic's body plans
+      (OR-8541), the lookbook specimen played live, drag and drop
     When: M22-beta, Game

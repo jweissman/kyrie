@@ -27,6 +27,7 @@
     "test/small/adventure-census.test.ts": 940,
     "test/small/boundary-lines.test.ts": 419,
     "test/small/check-alike.test.ts": 453,
+    "test/small/inventory-alone.test.ts": 1043,
     "test/small/fight-outcome.test.ts": 376,
     "test/small/checks-kept.test.ts": 545,
     "test/small/journey-ledger.test.ts": 420,
