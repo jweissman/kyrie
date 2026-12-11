@@ -610,7 +610,16 @@ Feature: Start-up and loading
       them back (CheckedActions.restore), so that the first install asks the notes as a pack and checks whole only where
       an answer changed; the shared rules' notes beside their parse in the store. Held by check-packs' oracle
       (CheckedActions.oracle) and a spec that the restored order is the kept one. About 50 ms of a kept start
-    Status: open (13 Dec)
+    Status: open (13 Dec) · **13 Dec, night (the lead, built and measured, reverted):** the How above saves nothing. A
+      kept country's declarations at keep are joined copies whose checks went with their originals (0 of 945 actions
+      kept a check), and checked again at keep and restored (4,388 declarations) the first install's validation is
+      the same, 105 against 108 ms over three alternating runs. Timed call by call, a kept start's validation is the
+      `region` bundle's own (526 actions, not joined: 65 of 95 ms), the others 2-5 ms each and the joined whole 12.
+      Its declarations are copies made as it is instantiated from the compiled store, and a copy is passed on its
+      original's check only in a joined pass (CheckedActions.copied, OR-5410), so it is checked whole at every start,
+      even a fourth in one process. The cut: the compiled module's checks kept beside it in the store, and an
+      instantiated copy passed on its original's notes in an unjoined pass too, held by the oracle
+      (CheckedActions.oracle) and check-packs. About 60 ms of every start, the kept and the fresh alike
 
   @OR-8387 @P3 @requirement
   Scenario: A join that adds remedies reprojects only what relieves those it would help
