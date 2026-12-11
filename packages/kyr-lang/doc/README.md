@@ -23,6 +23,8 @@ The distinction is useful:
 
 - [The little language](reviews/2026-11-29-the-little-language.md) — an initial review of Kyr's semantic core,
   authoring surface and principal design risk.
+- [One transition algebra](reviews/2026-12-08-one-transition-algebra-code-review.md) — a code-grounded review of
+  World, Effect, Mercy, host actions, time, combat and perception, with concerns and a migration plan.
 
 - [Kyr as an interactive-fiction authoring language](reviews/2026-10-30-if-fitness-and-affordances.md) — an
   independent review of 30 October (historical: its remedies IFR-01 to IFR-10 deferred).
