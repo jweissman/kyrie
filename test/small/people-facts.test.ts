@@ -30,11 +30,11 @@ describe('the encyclopedia\'s peoples and callings', () => {
     expect(human.get('Tongue')).toMatch(/^Common/);
     expect(new Map(entries.find(e => e.id === 'ancestry:dwarf')!.facts).get('Tongue')).toBe('Khuzdul');
   });
-  // Its definition and its place among folk under four heads where its page is written (OR-2513), else its
-  // description and its life.
+  // Its definition and its place among folk in four paragraphs where its page is written (OR-2513), one account
+  // never under heads (OR-8552), else its description and its life.
   it('give every calling its life in the world', () => {
     for (const e of CompanyChapters.callings(CatalogContext.canon).entries ?? []) {
-      expect([e.id, (e.text?.length ?? 0) + (e.parts?.length ?? 0)]).toEqual([e.id, e.parts?.length ? 5 : 2]);
+      expect([e.id, e.parts, [2, 5].includes(e.text?.length ?? 0)]).toEqual([e.id, undefined, true]);
     }
   });
 });
