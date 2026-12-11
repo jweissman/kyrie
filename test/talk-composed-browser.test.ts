@@ -50,6 +50,26 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
       expect([painted.inDialogue, painted.name, painted.overPainting, painted.seal]).toEqual([true, painted.heading, 0,
         undefined]);
       expect(painted.speaker!.y).toBeLessThan(painted.first!.y);
+      if (width === 390) {
+        const scroll = await page.evaluate(() => {
+          const talk = document.querySelector<HTMLElement>('.talk')!;
+          const lines = document.querySelector<HTMLElement>('.talk .lines')!;
+          const extra = document.createElement('p');
+          extra.textContent = 'A long conversation. '.repeat(100);
+          lines.append(extra);
+          talk.scrollTop = talk.scrollHeight;
+          const zone = document.createElement('div');
+          zone.style.cssText = 'position:fixed;top:var(--safe-t);height:1px';
+          document.body.append(zone);
+          const result = { top: talk.getBoundingClientRect().top, safe: zone.getBoundingClientRect().top,
+            scrolled: talk.scrollTop, overflow: getComputedStyle(talk).overflowY };
+          zone.remove(); extra.remove();
+          return result;
+        });
+        expect(scroll.overflow).toBe('auto');
+        expect(scroll.scrolled).toBeGreaterThan(0);
+        expect(scroll.top).toBeGreaterThanOrEqual(scroll.safe - 0.5);
+      }
       expect(errors).toEqual([]);
       await page.close();
     }, 180000);
