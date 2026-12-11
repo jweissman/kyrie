@@ -52,6 +52,9 @@
   text-transform: uppercase; color: var(--rubric); }
 [data-books].book-page .book-rules p { margin: 0 0 6px; font: 400 var(--fs-body)/1.5 var(--told); color: var(--ink); }
 [data-books].book-page .book-sheet::after { content: ''; display: block; clear: both; }
+/* Over the game, the one encyclopedia's pages (EncyclopediaOverlay), its own head and way back within them. */
+.enc-overlay.enc-frame[data-books] { display: block; }
+.enc-overlay.enc-frame[data-books] .enc-page { height: 100%; }
 /* Over the game: the books' page fills the overlay as it fills the frame, on the same paper. */
 .enc-overlay[data-books] { display: block; background: #E2D3B4; }
 .enc-overlay[data-books] > [data-books].page-frame { box-sizing: border-box; width: 100%; height: 100%; margin: 0;

@@ -35,7 +35,8 @@ describe('a row before play', () => {
     const acts = (p: { rows: { act: PageAct }[] }) => p.rows.map(r => r.act);
     expect(acts(OpeningPages.title(kept))).toEqual([{ kind: 'new' }, { kind: 'continue' }]);
     // And its rail's (OR-4850): Options, and the encyclopedia's first page.
-    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'options' }, { kind: 'book', at: 'books' }]);
+    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'options' },
+      { kind: 'read', href: 'encyclopedia/index.html' }]);
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
     expect(acts(OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true)).map(a => a.kind))
@@ -49,9 +50,15 @@ describe('a row before play', () => {
   it('is done by its act in both of the page\'s clients alike', () => {
     const painted = app(), zx = app();
     const title = OpeningPages.title(kept);
-    for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
-    for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
-    expect(painted.did).toEqual(['anew', 'way continue', 'phase options', 'phase book']);
+    // The encyclopedia opened apart by both (its front door: OpeningPages.book), as a link opens it.
+    const opened: string[] = [], was = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = { open: (href: string) => { opened.push(href); return null; } };
+    try {
+      for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
+      for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
+    } finally { (globalThis as { window?: unknown }).window = was; }
+    expect(opened).toEqual(['encyclopedia/index.html', 'encyclopedia/index.html']);
+    expect(painted.did).toEqual(['anew', 'way continue', 'phase options']);
     expect(zx.did).toEqual(painted.did);
     const begun = app('begin'), zxBegun = app('begin');
     for (const row of BeginMenu.rows(begun)) { row.go(); }

@@ -18,6 +18,10 @@ import { DrawnEmblems } from '../presentation/drawn-emblems';
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
 // like, what it does in play, and where to read on.
 export class EncyclopediaHtml {
+  // Opened over the game (EncyclopediaOverlay's frame): marked within, and its way back puts it away, said to the game.
+  static readonly within = 'if (self !== top) { document.documentElement.classList.add(\'within\'); '
+    + 'document.addEventListener(\'click\', e => { const a = e.target.closest && e.target.closest(\'.back-to\'); '
+    + 'if (a) { e.preventDefault(); parent.postMessage({ kyrie: \'encyclopedia-away\' }, \'*\'); } }); }';
   private readonly where: ReturnType<Encyclopedia['where']>;
   private readonly ruleNames: Set<string>;
   private readonly contents: EncyclopediaContents;
@@ -47,12 +51,12 @@ export class EncyclopediaHtml {
       ...book ? [EncyclopediaHtml.tab(`${book.id}.html`, book.title, current === book.id)] : [],
       ...subjects.map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title, c.id === current))].join('');
     // Its head on the table, as the Book's is: the way back to the game (said plainly, never the game's name on every
-    // page: OR-8549), then its pages; opened over the game, the game's head holds the way back (.within).
+    // page: OR-8549), then its pages; opened over the game (.within), the way back asks the game to put it away.
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
       + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}${Folio.plates}${
         EncyclopediaShelf.css}</style>`
-      + '<script>if (self !== top) { document.documentElement.classList.add(\'within\'); }</script></head><body>' + Folio.keys
+      + `<script>${EncyclopediaHtml.within}</script></head><body>${Folio.keys}`
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>The game</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`

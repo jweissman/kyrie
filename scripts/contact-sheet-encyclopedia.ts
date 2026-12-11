@@ -37,70 +37,26 @@ export class SheetEncyclopedia {
     }
     await page.close();
   }
-  // The game's books from the title's mark (OR-8503): the question, a book's subjects, the callings and a calling's
-  // page; the referee's guide shut and then open once a life has gone past its first few scenes.
+  // The one encyclopedia from the title's mark (the owner, 14 December: its rail, its front door, its chapters at
+  // once): pressed, it opens apart at its front door, which is shot as it opens.
   private static async book(run: SheetRun, render: string): Promise<void> {
     const { page } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: `?render=${render}`,
       reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, `encyclopedia-${render}`);
-    if (!await cam.step('books', `The encyclopedia asks which book (${render})`, async () => {
+    let opened: Page | undefined;
+    await cam.step('books', `The title's mark opens the encyclopedia apart (${render})`, async () => {
       await page.waitForTimeout(2500);
+      const popup = page.context().waitForEvent('page', { timeout: 15000 }).catch(() => undefined);
       await SheetEncyclopedia.press(page, '[data-action="encyclopedia"], [data-row="encyclopedia"]');
-      await page.waitForSelector('[data-mode="book"], [data-book]', { timeout: 15000 }).catch(() => undefined);
-      await page.waitForTimeout(900);
-    })) { await page.close(); return; }
-    await cam.step('players', `The Player's Handbook: its subjects as cards (${render})`, async () => {
-      await SheetEncyclopedia.press(page, '[data-action="players"], [data-row="players"]'); await page.waitForTimeout(900);
+      opened = await popup;
+      await opened?.setViewportSize(run.size);
+      await opened?.waitForLoadState().catch(() => undefined);
+      const shot = join(run.out, SheetWalks.label(run), `encyclopedia-${render}-opened.png`);
+      await opened?.screenshot({ path: shot });
     });
-    await cam.step('callings', `The book: the callings (${render})`, async () => {
-      await SheetEncyclopedia.press(page, '[data-action="callings"], [data-row="callings"]'); await page.waitForTimeout(900);
-    });
-    await cam.step('calling', `The book: a calling's page (${render})`, async () => {
-      await SheetEncyclopedia.press(page, '[data-action="class-warrior"], [data-row="class-warrior"]');
-      await page.waitForTimeout(900);
-    });
-    // The ancestries and the perks in the frame too (OR-2901): each chapter and a page of it, back by the handbook;
-    // painted alone, since the Spectrum pages a book's subjects four at a time and these stand under More.
-    for (const [chapter, thing, said] of render === 'painted' ? SheetEncyclopedia.chapters : []) {
-      await cam.step(chapter, `The book: the ${said} (${render})`, async () => {
-        await SheetEncyclopedia.back(page, 2, render);
-        await SheetEncyclopedia.press(page, `[data-action="${chapter}"], [data-row="${chapter}"]`); await page.waitForTimeout(900);
-      });
-      await cam.step(`${chapter}-page`, `The book: a page of the ${said} (${render})`, async () => {
-        await SheetEncyclopedia.press(page, `[data-action="${thing}"], [data-row="${thing}"]`); await page.waitForTimeout(900);
-      });
-    }
-    await cam.step('seasoned', `The books once a life has gone past its first few scenes (${render})`, async () => {
-      await page.evaluate(() => { localStorage.setItem('kyrie.books.seasoned', '1'); });
-      await SheetEncyclopedia.back(page, 3, render); await page.waitForTimeout(900);
-    });
-    await cam.step('referee', `The Referee's Guide: its subjects (${render})`, async () => {
-      await SheetEncyclopedia.press(page, '[data-action="referee"], [data-row="referee"]'); await page.waitForTimeout(900);
-    });
-    // Every entity its own page (OR-8504): the Bestiary's creatures by their orders, the beasts, the rat's own page.
-    for (const [id, said, back] of render === 'painted' ? SheetEncyclopedia.entity : []) {
-      await cam.step(`entity-${id}`, `${said} (${render})`, async () => {
-        if (back) { await SheetEncyclopedia.back(page, back, render); }
-        await SheetEncyclopedia.press(page, `[data-action="${id}"], [data-row="${id}"]`); await page.waitForTimeout(1200);
-      });
-    }
+    await opened?.close();
     await page.close();
-  }
-  static readonly entity: [string, string, number][] = [['bestiary', 'The Bestiary: its subjects', 1],
-    ['creatures', 'The creatures, by their orders', 0], ['species-beast', 'The beasts', 0],
-    ['species-rat', 'A creature\'s own page: the rat, its plate in ink', 0]];
-  static readonly chapters: [string, string, string][] = [['peoples', 'ancestry-elf', 'ancestries'],
-    ['perks', 'trait-haggler', 'perks']];
-  // Back by the page's own way back, so many times (a thing's page to its chapter, its chapter to the four); on the
-  // Spectrum by its key, Escape, as its rows are paged four at a time and the way back may stand under More.
-  private static async back(page: Page, times: number, render: string): Promise<void> {
-    for (let n = 0; n < times; n++) {
-      if (render === 'spectrum') { await page.keyboard.press('Escape'); } else {
-        await SheetEncyclopedia.press(page, '[data-action="back"], [data-row="back"]');
-      }
-      await page.waitForTimeout(600);
-    }
   }
   private static async press(page: Page, selector: string): Promise<void> {
     const at = page.locator(selector).first();

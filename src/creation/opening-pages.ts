@@ -133,7 +133,7 @@ export class OpeningPages {
   // its emblem, drawn where play's rail stands (the book at the corner, the tools beside it) and never among the rows.
   // In play the encyclopedia stays unearned until a library is stood in (OR-2514); Options there is the game's page's.
   static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
-    said: 'The encyclopedia: which book', act: { kind: 'book', at: 'books' } };
+    said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
     said: 'Options: the letters, the dice, the client, a save file', act: { kind: 'options' } };
   static readonly rail: readonly PageRow[] = [OpeningPages.tools, OpeningPages.book];

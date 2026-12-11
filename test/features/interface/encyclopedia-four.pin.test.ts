@@ -38,7 +38,7 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
   it('is a book on the title\'s rail, the engine\'s row with its own act, beside Options and never one of the rows', () => {
     const page = OpeningPages.title();
     expect(page.rail).toContainEqual({ id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
-      said: 'The encyclopedia: which book', act: { kind: 'book', at: 'books' } });
+      said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } });
     expect(page.rows.map(r => r.id)).not.toContain('encyclopedia');
     const html = renderToStaticMarkup(createElement(TitlePage.View, { app: app('books') }));
     // A mark at the corner (OR-4850: "just a book icon by itself, down near the Rail"): its emblem, its words said.
@@ -46,9 +46,12 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
       + 'data-action="encyclopedia"[^>]*aria-label="The encyclopedia: which book"[^>]*><svg class="rail-glyph"'));
     // The Spectrum draws the same row in its console line, by its emblem, and both send its act.
     const painted = app('books'), zx = app('books', 'spectrum'), book = page.rail!.find(r => r.id === 'encyclopedia')!;
-    PageActs.take(painted, book)();
+    // Opened apart, the one encyclopedia's front door (the owner, 14 December: its rail, its chapters at once).
+    const opened: string[] = [], was = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = { open: (href: string) => { opened.push(href); return null; } };
+    try { PageActs.take(painted, book)(); } finally { (globalThis as { window?: unknown }).window = was; }
     expect(ZxPages.title(zx).rail!.map(m => m.id)).toContain('encyclopedia');
-    expect(painted.did).toEqual(['book books']);
+    expect([painted.did, opened]).toEqual([[], ['encyclopedia/index.html']]);
     // Not on how a new game begins, nor on Quit's page.
     expect(OpeningPages.begin().rail).toBeUndefined();
     expect(OpeningPages.closed(false).rail).toBeUndefined();

@@ -72,8 +72,9 @@ export class Folio {
   // actually harmonizes well with itself (the change in tone for the encyclopedia is really galling)"): the dark table
   // under the whole screen; its head a quiet line on the table at the safe zone, the way back a quiet word with its
   // sign and the pages its tabs, in the Book's words and inks; one parchment leaf under it that scrolls, the paper
-  // filling it, its words beginning where the Book's do. Opened over the game (.within: EncyclopediaOverlay), the way
-  // back is the game's own head's, and the book's head starts at the top of its frame.
+  // filling it, its words beginning where the Book's do. Opened over the game (.within: EncyclopediaOverlay), its own
+  // way back puts it away (the owner, 14 December: the encyclopedia's own rail and front door, never the game's menu),
+  // and the book's head starts near the top of its frame.
   static readonly book = `${Folio.fonts}
 :root { --safe-t: max(10vh, calc(env(safe-area-inset-top) + 8px)); --safe-r: max(10vw, calc(env(safe-area-inset-right) + 8px));
   --safe-l: max(10vw, calc(env(safe-area-inset-left) + 8px)); --folio-x: clamp(18px, 3.4vw, 48px);
@@ -84,7 +85,7 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   overflow: hidden; color: ${Folio.ink.ink}; background: ${Folio.paper}; color-scheme: light; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0;
   padding: var(--safe-t) var(--safe-r) 12px var(--safe-l); font: 400 13px/1.35 var(--do); }
-.within .head { padding-top: 0; flex-wrap: nowrap; }
+.within .head { padding-top: 12px; flex-wrap: nowrap; }
 .within .head .sheets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 /* A line of tabs that scrolls fades at its ends rather than cutting a word at the edge. */
 .within .head .sheets { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
@@ -92,7 +93,6 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
 .head .back-to { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 0;
   margin-right: 6px; border-right: 1px solid ${Folio.ink.rule}; color: ${Folio.ink.ink}; text-decoration: none; }
 .head .back-sign { font-size: 15px; opacity: .7; }
-.within .head .back-to { display: none; }
 .head .sheets { display: flex; flex: 1 1 0; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
 .head .sheet-key { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
   color: ${Folio.ink.dim}; text-decoration: none; white-space: nowrap; transition: color 120ms; }

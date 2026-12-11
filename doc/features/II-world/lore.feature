@@ -278,6 +278,14 @@ Feature: Lore, history and the codex
       the book tells of says so. Also proved by › gives every entry of the book a page of its own, its name, its words
       and the way back to its section. The people and places named in play, with what the company knows of them, split
       to OR-8510
+    Note: 14 December (books-1214), the owner: "it shouldn't have to use the menu action items to navigate; and we
+      shouldn't completely lose the collective 'at once' view … We shouldn't lose the top Rail entirely … there needs to
+      be a link somewhere back to the encyclopedia front door" (asks/2026-12-14-encyclopedia-navigation.md). The entries are reached in the one encyclopedia
+      since: the title's mark opens it apart at its front door (OpeningPages.book: read), and a link in play opens it
+      over the game at the entry (EncyclopediaOverlay, an iframe of its own pages: the front door's ?id= takes it to
+      its chapter, the entry in view among the chapter's entries at once), its rail of books and chapters and its front
+      door in its own head, its own way back putting it away (EncyclopediaHtml.within). The frame's book pages unused
+      since, to be deleted (OR-8584)
     When: M22-beta, Game
 
   @OR-8510 @P1 @requirement
@@ -396,3 +404,16 @@ Feature: Lore, history and the codex
     Status: open (13 Dec)
     How: an experiment first (a scorer over stress patterns and phoneme clusters, checked against labelled lines); the denylist and the at-most-once words as prose ratchets
     When: M22-beta, World
+
+  @OR-8584 @P2 @requirement
+  Scenario: The frame's book pages deleted, the one encyclopedia standing
+    Wanted: Since the title's mark and play's links open the one encyclopedia (the owner, 14 December: its rail, its
+      front door, its chapters at once; OR-8504's note), the engine's book pages in the frame are reached by nothing:
+      BookPages' question and subjects, BookEntries' sections and entries, web/reader/book-page.tsx and book-content.ts,
+      the 'book' page act and its phase, and the specs that hold them (test/small/book-entries,
+      test/features/interface/encyclopedia-four's in-frame cases), deleted, not kept beside it | asks/2026-12-14-encyclopedia-navigation.md
+    Status: open (14 Dec)
+    How: a census of what still reads them first (the terminal's books, the Spectrum's), each moved to the one
+      encyclopedia or deleted with its reason
+    When: M22-beta, Game
+

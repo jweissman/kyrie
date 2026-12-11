@@ -21,7 +21,7 @@ describe('Interface › The title\'s two', () => {
     expect(OpeningPages.title({ ...kept, refused: 'no such world' }).rows.map(r => r.id)).toEqual(['begin']);
     // Options and the encyclopedia on its rail, by their emblems; no Quit anywhere on it.
     expect(OpeningPages.title(kept).rail!.map(r => [r.id, r.glyph, r.act.kind])).toEqual([
-      ['options', 'the_tools', 'options'], ['encyclopedia', 'the_book', 'book']]);
+      ['options', 'the_tools', 'options'], ['encyclopedia', 'the_book', 'read']]);
     const all = [...OpeningPages.title(kept).rows, ...OpeningPages.title(kept).rail!];
     expect(all.filter(r => r.act.kind === 'quit')).toEqual([]);
   });

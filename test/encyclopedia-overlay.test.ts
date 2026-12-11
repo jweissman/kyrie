@@ -18,13 +18,12 @@ describe('the encyclopedia, from a game', () => {
     const setState = (x: Record<string, unknown>) => set.push(x);
     return { app: { state: { phase }, setState } as unknown as ReaderApp, set };
   };
-  // Its own page of the book in the frame since OR-8504, by the anchor the link names (?id= or #).
-  it('opens an entry over the game in play, its own page of the book', () => {
+  // The one encyclopedia's own page, as the link names it (the owner, 14 December: its rail, its front door, its
+  // chapters at once), the front door's ?id= taking it to the entry.
+  it('opens an entry over the game in play, the encyclopedia\'s own page at it', () => {
     const { app: a, set } = app('play'), c = click('encyclopedia/index.html?id=item-battleaxe&q=Battleaxe');
     EncyclopediaOverlay.caught(a, c.e);
-    expect([c.stopped(), set]).toEqual([true, [{ entry: 'entry:item-battleaxe' }]]);
-    expect(EncyclopediaOverlay.address('encyclopedia/creatures.html#species-rat')).toBe('entry:species-rat');
-    expect(EncyclopediaOverlay.address('encyclopedia/index.html')).toBe('books');
+    expect([c.stopped(), set]).toEqual([true, [{ entry: 'encyclopedia/index.html?id=item-battleaxe&q=Battleaxe' }]]);
   });
   it('lets a link be a link on the title', () => {
     const { app: a, set } = app('title'), c = click('encyclopedia/index.html');
