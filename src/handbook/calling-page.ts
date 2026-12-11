@@ -110,20 +110,22 @@ export class CallingPage {
   // calling's, not said).
   private static first(c: CharacterClass): string[] {
     const known = c.abilities.filter(a => a !== 'defend').map(a => HandbookText.ability(a));
-    const way = (c.specializations ?? []).some(t => Canon.traits[t]?.spellAccess) ? ['its first spells, by its way'] : [];
+    const way = (c.specializations ?? []).some(t => CallingPage.traits[t]?.spellAccess) ? ['its first spells, by its way'] : [];
     return [...known.length ? [`Begins knowing ${known.join(', ')}`] : [], ...way];
   }
   // Its ways, each a small trait chosen at the making (or drawn): its name and what it does.
   static ways(c: CharacterClass): CallingWay[] {
     return (c.specializations ?? []).flatMap(t => {
-      const trait = Canon.traits[t];
+      const trait = CallingPage.traits[t];
       if (!trait) { return []; }
       const rule = HandbookText.trait(t).join(' ').replace(new RegExp(`^${trait.name}: `), '');
       return [{ id: t, name: trait.name, line: (rule || trait.description || '').trim() }];
     });
   }
+  // The rules' traits, read here once (a calling's ways, its first spells, its feats).
+  private static get traits() { return Canon.traits; }
   private static feats(id: string, esc: (s: string) => string): string {
-    const rows = Object.entries(Canon.traits).filter(([, t]) => t.category === 'feat'
+    const rows = Object.entries(CallingPage.traits).filter(([, t]) => t.category === 'feat'
       && (t.requires?.class === id || t.requires?.classes?.includes(id)))
       .sort(([, a], [, b]) => (a.requires?.level ?? 1) - (b.requires?.level ?? 1) || a.name.localeCompare(b.name))
       .map(([trait, t]) => `<tr><td>${t.requires?.level ?? 1}</td><td>${esc(t.name)}</td><td>${esc(
