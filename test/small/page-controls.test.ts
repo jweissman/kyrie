@@ -43,7 +43,6 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/card-face.tsx': [['card-whole', 'book']],
   // A rule read in place on the character page (ReadInPlace: an act's, a quality's), the page's one disclosure.
   'web/reader/read-in-place.tsx': [['read', 'book']],
-  'web/reader/encyclopedia-overlay.tsx': [['close-entry', 'book']],
   'web/reader/stage/fight-stage.tsx': [['fight-log', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
@@ -170,10 +169,11 @@ describe('the page\'s own controls', () => {
   // hard-refresh"): the engine's quiet mark, one in each client. 51 with the draw's card (OR-6087, the owner, 1
   // December: "a clean picker"), the engine's card dealt, face down until a press turns it over. 50 with the place's
   // dice toggle gone (OR-2081, 1 December: the dice are the engine's log's). 51 with a card opened whole (OR-8188, the
-  // owner, 10 December), the card itself read closer.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 51 now', async () => {
+  // owner, 10 December), the card itself read closer. 50 with the encyclopedia over the game the engine's page of the
+  // book (OR-8504), its way back to the place a row of the frame's (OR-8545), not a button of its own.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 50 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(51);
+    expect(Object.values(drawn).flat().length).toBe(50);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

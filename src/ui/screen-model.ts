@@ -335,18 +335,19 @@ export class ScreenModel {
     // Something growing is told by how it grows (its description), not by the name of its state.
     const note = p.condition && p.type !== 'scenery' ? p.condition : owner ? `${owner}'s` : p.within ? `in ${p.within}` : forSale ? 'for sale' : p.type === 'source' ? (p.intact === false ? 'destroyed' : acts.length ? 'can be read' : 'already read')
       : coin ? `${coin} coin` : food ? `${food} ration${food === 1 ? '' : 's'} left` : p.type === 'mechanism' ? 'mechanism' : undefined;
-    const look = p.type === 'item' ? this.described(at.campaign.catalog, w, p) : undefined;
+    const kind = p.type === 'item' && w.module.relations.some(r => r.name === 'itemKind') ? w.one('itemKind', p.id)
+      : undefined, look = p.type === 'item' ? this.described(at.campaign.catalog, kind, p) : undefined;
     const use = p.type === 'item' && !dark ? Treasure.use(at.campaign.catalog, w, p.id) : undefined;
-    const plate = p.type === 'item' ? PresentationResources.itemPlates().of(w, p.id, at.campaign.catalog) : undefined;
+    const plate = p.type === 'item' ? PresentationResources.itemPlates().of(w, p.id, at.campaign.catalog) : undefined,
+      entry = p.type === 'item' && !dark ? EncyclopediaEntry.thing(at.campaign.catalog, kind) : undefined;
     // A treasure lying here, not for sale: what a delve is for, and led with (see Affordances).
     return { id: p.id, kind: ['mechanism', 'door'].includes(p.type) ? 'feature' : 'thing', name: p.name,
       ...p.within ? { within: p.within, ...p.on ? { on: p.on } : {} } : {}, ...(note ? { note } : {}),
-      ...(look ? { look } : {}), ...use ? { use } : {}, ...plate ? { portrait: plate } : {},
+      ...(look ? { look } : {}), ...use ? { use } : {}, ...plate ? { portrait: plate } : {}, ...entry ? { entry } : {},
       ...(p.type === 'item' && !forSale && !owner && Treasure.valuable(w, p.id) ? { valuable: true } : {}), acts };
   }
   // A thing is described in its kind's own words, unless those words are only its name.
-  private static described(catalog: ItemCatalog, w: Campaign['world'], p: { id: string; name: string }) {
-    const kind = w.module.relations.some(r => r.name === 'itemKind') ? w.one('itemKind', p.id) : undefined;
+  private static described(catalog: ItemCatalog, kind: string | undefined, p: { id: string; name: string }) {
     const told = kind ? catalog.find(kind) : undefined;
     return !told || [p.name, told.name].some(n => ScreenModel.bare(n) === ScreenModel.bare(told.description))
       ? undefined : told.description; }

@@ -3,12 +3,20 @@ import type { CreationEntry } from './creation-flow';
 import { CreationEntries } from './creation-entries';
 import { CreationPerks } from './creation-perks';
 import { OpeningPages, type EnginePage, type PageRow, type Settings } from './opening-pages';
-import { Books as EncyclopediaBooks, type Book } from '../presentation/books';
+import { Books as EncyclopediaBooks, type Book, type BookData } from '../presentation/books';
+import { BookEntries } from './book-entries';
 
 // A page of the encyclopedia in the frame (BookPages.page): a calling's, a people's or a perk's, its figure by its
 // name, its line in play, and its page a page deep (CreationEntries: a calling's statbox, its levels, its account and
 // its ways, OR-2513; a people's six, what it is born with and its account, as creation's book draws it).
-export interface BookLeaf { figure?: Figure; play?: string; entry: CreationEntry }
+// An entry of the book's content (BookEntries) adds what it is (kind), its category's emblem and its plate in ink.
+export interface BookLeaf { figure?: Figure; play?: string; entry: CreationEntry; kind?: string; emblem?: string;
+  plate?: string }
+// What the book's pages are read from: the catalog of a life's making, and the encyclopedia's content (BookData),
+// each as it has come (OR-8504).
+// within: the place the books were opened over in play (EncyclopediaOverlay), which every page then offers the way
+// back to as its own row, the frame's, never a control of the page's (OR-8545).
+export interface BookSources { catalog?: Catalog | undefined; book?: BookData | undefined; within?: string }
 // A chapter the book opens in the frame: its things, each by its name, its line and its page.
 interface Item { id: string; name: string; line: string; figure?: Figure; entry: CreationEntry | undefined }
 interface Chapter { name: string; line: string; items: Item[] }
@@ -40,9 +48,22 @@ export class BookPages {
   }
   // seasoned: whether a life in this browser has gone past its first few scenes (Books.past), which opens
   // the referee's guide.
-  static page(at: string, catalog: Catalog | undefined, now: Settings, seasoned = false): EnginePage {
-    const hints = BookPages.hints(now), book = BookPages.bookAt(at, seasoned);
-    if (book) { return { ...BookPages.book(book, catalog), hints: { ...hints, present: 'cards' } }; }
+  static page(at: string, from: BookSources, now: Settings, seasoned = false): EnginePage {
+    const page = BookPages.inner(at, from, now, seasoned);
+    return from.within ? BookPages.over(page, from.within) : page;
+  }
+  // Over the game: the way back to the place the books were opened over, the page's way back (Escape's), last.
+  private static over(page: EnginePage, place: string): EnginePage {
+    return { ...page, back: 'out', rows: [...page.rows.filter(r => r.act.kind !== 'title'),
+      { id: 'out', label: `Back to ${place}`, act: { kind: 'play' } }] };
+  }
+  private static inner(at: string, from: BookSources, now: Settings, seasoned: boolean): EnginePage {
+    const hints = BookPages.hints(now), book = BookPages.bookAt(at, seasoned), catalog = from.catalog;
+    if (book) { return { ...BookPages.book(book, from), hints: { ...hints, present: 'cards' } }; }
+    // Every subject, section and entry of the book's content its own page (OR-8504), its cards as cards.
+    const entries = BookEntries.page(at, from.book);
+    if (entries) { return { ...entries, hints: { ...hints, ...entries.rows.some(r => r.group && r.group !== 'See also')
+      ? { present: 'cards' as const } : {} } }; }
     const [key, id] = BookPages.split(at), chapter = key ? BookPages.chapter(key, catalog) : undefined;
     if (key && chapter && id !== undefined) {
       const page = BookPages.leaf(key, id, chapter);
@@ -93,26 +114,28 @@ export class BookPages {
       line: seasoned ? 'A reference for travellers: what anyone might read of Imbar.' : EncyclopediaBooks.keptSaid,
       rows: [...rows, { id: 'search', label: 'Look something up', said: 'Look something up, opens apart',
         act: { kind: 'read', href: 'encyclopedia/index.html' } },
-      { id: 'back', label: 'Back', glyph: 'back', act: { kind: 'title' } }] };
+      { id: 'back', label: 'Back', act: { kind: 'title' } }] };
   }
   // A book: its subjects as cards, most urgent first, each opening its chapter here or apart; the whole book apart,
   // for wandering; and back to the question.
-  private static book(b: Book, catalog: Catalog | undefined): Omit<EnginePage, 'hints'> {
-    const rows = b.chapters.map(c => BookPages.subject(c, catalog));
+  private static book(b: Book, from: BookSources): Omit<EnginePage, 'hints'> {
+    const rows = b.chapters.map(c => BookPages.subject(c, from));
     return { id: 'book', ask: b.title, chosen: rows[0]!.id, back: 'back', line: b.lede,
       rows: [...rows, { id: 'whole', label: 'The whole book', said: 'The whole book, opens apart',
         act: { kind: 'read', href: `encyclopedia/${b.id}.html` } },
-      { id: 'back', label: 'The books', glyph: 'back', act: { kind: 'book', at: BookPages.shelf } }] };
+      { id: 'back', label: 'The books', act: { kind: 'book', at: BookPages.shelf } }] };
   }
-  // A subject's card: its part's emblem, its words and what it is for; opened here by how many things it holds (the
-  // callings by their figures), or apart.
-  private static subject(id: string, catalog: Catalog | undefined): PageRow {
+  // A subject's card: its part's emblem, its words and what it is for, by how many things it holds (the callings by
+  // their figures): the callings, ancestries and perks from the catalog of a life's making, the rest from the book's
+  // content (BookEntries), every one opened here.
+  private static subject(id: string, from: BookSources): PageRow {
     const said = EncyclopediaBooks.subject(id), label = said?.title ?? id, part = EncyclopediaBooks.part(id);
     const base = { id, label, say: said?.line ?? '', group: 'Subjects', ...part ? { emblem: part.emblem } : {} };
     if (!BookPages.framed.includes(id)) {
-      return { ...base, act: { kind: 'read', href: `encyclopedia/${id}.html` }, said: `${label}, opens apart` };
+      const n = BookEntries.held(id, from.book);
+      return { ...base, act: { kind: 'book', at: BookEntries.chapter(id) }, ...n ? { aside: `${n} entries` } : {} };
     }
-    const items = BookPages.chapter(id, catalog).items;
+    const items = BookPages.chapter(id, from.catalog).items;
     return { ...base, act: { kind: 'book', at: id },
       ...items.length ? { aside: `${items.length} ${label.toLowerCase()}` } : {},
       ...id === BookPages.callings ? { figures: items.flatMap(x => x.figure ? [x.figure] : []) } : {} };
@@ -125,7 +148,7 @@ export class BookPages {
     return { id: 'book', ask: chapter.name, chosen: rows[0]?.id ?? 'back', back: 'back', line: chapter.line,
       // Before the engine has given the catalog (it comes as the page starts), the page says it waits.
       ...rows.length ? {} : { waits: 'Wait a moment: the book is being opened.' },
-      rows: [...rows, { id: 'back', label: book?.title ?? 'The books', glyph: 'back',
+      rows: [...rows, { id: 'back', label: book?.title ?? 'The books',
         act: { kind: 'book', at: book ? BookPages.of(book.id) : BookPages.shelf } }] };
   }
   // A thing's page: its leaf, the things either side, and all of its chapter.
@@ -135,7 +158,7 @@ export class BookPages {
     return { id: 'book', ask: c.name, chosen: 'next', back: 'back',
       leaf: { entry, ...entry.play ? { play: entry.play } : {}, ...c.figure ? { figure: c.figure } : {} },
       rows: [...items.length > 1 ? [BookPages.turn(key, items, at, 1), BookPages.turn(key, items, at, -1)] : [],
-        { id: 'back', label: `All the ${chapter.name.toLowerCase()}`, glyph: 'back', act: { kind: 'book', at: key } }] };
+        { id: 'back', label: `All the ${chapter.name.toLowerCase()}`, act: { kind: 'book', at: key } }] };
   }
   // The page either side of a thing's, by its name.
   private static turn(key: string, items: Item[], at: number, by: 1 | -1): PageRow {
