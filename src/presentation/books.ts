@@ -17,7 +17,9 @@ export interface Part { id: string; title: string; emblem: string; chapters: str
 // urgent first.
 export interface Book { id: string; title: string; lede: string; emblem: string; chapters: string[] }
 // A subject of a book: its title and what it is for, said on its card.
-export interface Subject { title: string; line: string }
+// urgency: how intolerable it is that a player does not know it, 1 the most (OR-8506), its book's order; why: the
+// reason, said plainly.
+export interface Subject { title: string; line: string; urgency: number; why: string }
 
 // The encyclopedia as three books (OR-7716, OR-7788; the owner, 4, 5 and 8 December: "a players', a bestiary, a
 // keeper's: PHB, MM, DMG"), and the way in asking which (the owner, 13 December: "when you enter, we ask which book are
@@ -47,21 +49,36 @@ export class Books {
   static readonly scenes = 6;
   static past(chronicled: number): boolean { return chronicled >= this.scenes; }
   static readonly subjects: Record<string, Subject> = {
-    callings: { title: 'Callings', line: 'What a person is trained to: each calling\'s statbox, its levels and its ways.' },
-    conditions: { title: 'Conditions', line: 'What can come over a body in a fight or after it, and how long it lasts.' },
-    arms: { title: 'Arms, gear and treasure', line: 'Weapons and armour, what an expedition lives by, what to bring back.' },
-    magic: { title: 'Magic and prayer', line: 'Spells learnt by study and prayers granted, level by level.' },
-    perks: { title: 'Perks', line: 'The gift a life begins with, and the feats a calling offers as it goes on.' },
-    peoples: { title: 'Ancestries', line: 'Who lives in Imbar, and what each people is like to be born among.' },
-    lives: { title: 'Lives and skills', line: 'What a person did before setting out, and what they know how to do.' },
-    creatures: { title: 'Creatures', line: 'The beasts, monsters and strange folk: what each is, and how it fights.' },
-    plants: { title: 'Plants', line: 'What grows wild, where to look for it, and what it is good for.' },
-    wonders: { title: 'Wonders', line: 'The singular things of Imbar: instruments, engines, strange lights, relics.' },
-    lands: { title: 'Lands of rumour', line: 'Countries spoken of at the inns, as the folk who live near them tell it.' },
-    gods: { title: 'The gods', line: 'Each god by the domains it answers in, and what its shrines are kept for.' },
-    history: { title: 'The old makers, and after', line: 'The peoples who made things here before, and the kingdoms after.' },
-    planes: { title: 'Imbar and the planes', line: 'The world under the sky, and the planes beyond it.' },
-    tongues: { title: 'Tongues', line: 'The languages of Imbar, who speaks each, and a few of their words.' } };
+    callings: { title: 'Callings', line: 'What a person is trained to: each calling\'s statbox, its levels and its ways.', urgency: 1,
+      why: 'Everything a life does is its calling\'s: not knowing it is playing blind.' },
+    conditions: { title: 'Conditions', line: 'What can come over a body in a fight or after it, and how long it lasts.', urgency: 2,
+      why: 'What is killing a body, and for how long: a fight is lost for not knowing it.' },
+    arms: { title: 'Arms, gear and treasure', line: 'Weapons and armour, what an expedition lives by, what to bring back.', urgency: 3,
+      why: 'What an expedition carries, wears and pays for: a delve is lost for want of it.' },
+    magic: { title: 'Magic and prayer', line: 'Spells learnt by study and prayers granted, level by level.', urgency: 4,
+      why: 'The spells and prayers a company casts, and those cast at it.' },
+    perks: { title: 'Perks', line: 'The gift a life begins with, and the feats a calling offers as it goes on.', urgency: 5,
+      why: 'The gifts a life was given, easy to forget and costly to.' },
+    peoples: { title: 'Ancestries', line: 'Who lives in Imbar, and what each people is like to be born among.', urgency: 6,
+      why: 'Who a life was born as, and who it meets: known in part at the making.' },
+    lives: { title: 'Lives and skills', line: 'What a person did before setting out, and what they know how to do.', urgency: 7,
+      why: 'What a life did before and knows how to do: worth knowing, seldom urgent.' },
+    creatures: { title: 'Creatures', line: 'The beasts, monsters and strange folk: what each is, and how it fights.', urgency: 1,
+      why: 'What will kill a company, and how it fights: the first thing to look up.' },
+    plants: { title: 'Plants', line: 'What grows wild, where to look for it, and what it is good for.', urgency: 2,
+      why: 'What heals, poisons or feeds on the road: useful, rarely deadly.' },
+    wonders: { title: 'Wonders', line: 'The singular things of Imbar: instruments, engines, strange lights, relics.', urgency: 1,
+      why: 'The singular things met in the world, and what befalls whoever meets them.' },
+    lands: { title: 'Lands of rumour', line: 'Countries spoken of at the inns, as the folk who live near them tell it.', urgency: 2,
+      why: 'The countries spoken of: where an expedition might go next.' },
+    gods: { title: 'The gods', line: 'Each god by the domains it answers in, and what its shrines are kept for.', urgency: 3,
+      why: 'Whose shrines these are, and what a priest prays to.' },
+    history: { title: 'The old makers, and after', line: 'The peoples who made things here before, and the kingdoms after.', urgency: 4,
+      why: 'Who made the old works the company delves.' },
+    planes: { title: 'Imbar and the planes', line: 'The world under the sky, and the planes beyond it.', urgency: 5,
+      why: 'What lies beyond the world, for the few who go.' },
+    tongues: { title: 'Tongues', line: 'The languages of Imbar, who speaks each, and a few of their words.', urgency: 6,
+      why: 'The languages names are in: curious, never pressing.' } };
   static subject(chapter: string): Subject | undefined { return this.subjects[chapter]; }
   static title(chapter: string): string { return this.subjects[chapter]?.title ?? chapter; }
   static book(chapter: string): Book | undefined { return this.books.find(b => b.chapters.includes(chapter)); }

@@ -322,8 +322,23 @@ Feature: Lore, history and the codex
   @OR-8506 @P1 @requirement
   Scenario: The encyclopedia is ordered by urgency
     Wanted: Entries are ordered by how intolerable it is that the player does not know them: what decides a life (danger, a rule that kills, the economy at the start) first and fullest, the curious after. Acceptance: each book's order given by a stated urgency for each subject, held by a spec | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
-    Status: open (13 Dec)
-    How: an urgency on each subject and entry, set where it is authored, the book's order read from it
+    Spec: test/small/book-urgency.test.ts
+    In: the books ordered by urgency
+    Test: states every subject's urgency and why, and sets each book's subjects most urgent first
+    Status: closed (10 Dec, encyc2-1210): every subject states its urgency and why (Books.subjects: the callings
+      first, "everything a life does is its calling's", then conditions, arms, magic, perks, peoples, lives; the
+      creatures before the plants; the wonders before the lands, gods, history, planes and tongues), each book's
+      order read from it in the frame and apart. The order of the entries within a subject split to OR-8512
+    When: M22-beta, Game
+
+  @OR-8512 @P2 @requirement
+  Scenario: Within a subject, the entries most urgent to know come first
+    Wanted: A subject's entries ordered by urgency too, not by the catalog's order: the creatures by how deadly they are
+      to a company of its level, the conditions by what they do to a body, the arms by what an expedition needs first.
+      Split from OR-8506 | the encyclopedia's builder, 10 December
+    Status: open (10 Dec, encyc2-1210)
+    How: an urgency read from each entry's mechanics (a creature's worth, a condition's harm), the subject's order from
+      it, held by a spec
     When: M22-beta, Game
 
   @OR-8507 @P1 @requirement
