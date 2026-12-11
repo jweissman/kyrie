@@ -1090,3 +1090,18 @@ Feature: Architecture and layers
       December (asks/2026-12-14-perf-kyr-platform.md)
     Status: open (14 Dec)
     When: M23, Instruments
+
+  @OR-8589 @P3 @direction
+  Scenario: A Tethys mode: the world chosen before the title, one serial episode first
+    Wanted: "A separate Tethys adventure mode, selectable from before the title. So you'd pick the world (and maybe
+      implicitly the renderer; Tethys should default to spectrum for instance). It's a 'gilded age retro-space adventure'
+      … simple episodic conflict and exploration, with naval mechanics … adapted to space and planets … endless quest
+      scifi roguely fun with buck rogers energy and really melodramatic plotting. The TV show for it should be exciting
+      to watch." First, viable now: BX-01's Tethys grown into one melodramatic episode as an authored canonless
+      campaign, the world chosen on an engine page before the title with its default renderer (Tethys the Spectrum),
+      its own paintings and portraits (the Spectrum needs them too) and its own classes and emblems, and its TV
+      episode; then the endless serial, a Tethys generator, as the separation's last mile | the owner, 14
+      December (doc/design/tethys-mode-2026-12-14.md: how it went, what blocks it, what is viable now)
+    Status: open (14 Dec)
+    When: M24, Game
+
