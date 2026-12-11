@@ -1,0 +1,23 @@
+# Written by hs adopt provider (issue #5). native is the authority: hs reads what it prints, judges it, and keeps
+# the census of its IDs. hs provider check --name native checks it; hs adopt parity compares it with the native gate.
+[register]
+sources = ["provider:native"]
+
+[atlas]
+source = "provider:native"
+
+[provider.native]
+description = "the repository's own control plane, read as a provider"
+command = "bun scripts/haystack-provider.ts"
+inputs = ["doc/**", "scripts/haystack*.ts", "scripts/feature-map.ts", "scripts/features/**", "scripts/register-*.ts", "test/**"]
+census = "ratchets/haystack-census.json"
+
+[adopt]
+provider = "native"
+oracle = "bun scripts/haystack.ts verify --json"   # the native gate: migration evidence, not a second authority
+link = ["node_modules"]   # git-ignored paths symlinked from this checkout into each throwaway worktree (hs adopt parity, hs provider check)
+# setup = "bun install --frozen-lockfile"   # or a declared command run once in each throwaway worktree, after the links
+# How to remove one identity of each kind, for hs adopt parity (run in a throwaway worktree, never here). hs removes
+# an item by its file and line, and a pin by its proof's test line, when the provider gives them.
+# [adopt.mutations]
+# missing_capability = "…"
