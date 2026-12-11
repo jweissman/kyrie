@@ -42,3 +42,15 @@ Feature: Generated stories that play authored patterns with local people, places
     Wanted: A point of interest with subplaces (the barrow's first level, or the woods' glasshouse) written as a PLACE page with its own Places and Faces, then moved to its own file (within: in its front matter) with no reference changed, the module read as one. Acceptance: a fragment spec lowering the same module from one file and from two | the owner, 12 December (asks/2026-12-12-scene-fivefold.md; doc/design/scene-fivefold-2026-12-12.md)
     Status: open (12 Dec)
     When: M22-beta, Instruments
+
+  @OR-8582 @P2 @requirement
+  Scenario: The corpus exemplary: older mechanics and idiom found and modernised
+    Wanted: "Review the existing corpus for older/outdated mechanics and idiom, make sure everything is exemplary,
+      transparent, reasonable Kyr code." 1,058 .kyr and 687 .scene files; the legacy idiom kyr-modern counts (ratchets.json
+      kyr-modern.*, 90 left) at zero, and a census of the older mechanics beside it (hand-written price guards and
+      presences the new forms replace, private latches where a shared concept stands, text where a value would do)
+      held as ratchets that only fall | the owner, 14 December (asks/2026-12-14-perf-kyr-platform.md)
+    Status: open (14 Dec)
+    How: a census first, file by file and kind by kind; then codemods where the change is mechanical and a reading
+      where it is not; the reference adventures first
+    When: M23, World

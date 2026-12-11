@@ -1081,3 +1081,12 @@ Feature: Architecture and layers
       (doc/architecture/mission-22/beta/generated-kyr-census.md, "Persons as values: the design")
     When: M22-beta, Instruments
 
+  @OR-8583 @P3 @direction
+  Scenario: A narrow kyr-interpreter in packages, once the cycles are at zero
+    Wanted: "Maybe we could think about lifting a narrow `kyr-interpreter` if not the full `kyr-runtime` into packages?
+      But we should probaly wait until cycles-zero." The bounded core first (the world's facts and measures, guarded
+      acts, rules closed over, the receipts), the runtime's campaign and session left where they are; after the 28
+      cyclic edges are at zero (ratchets.json cycles.*) and the semantic spine has settled (OR-8131) | the owner, 14
+      December (asks/2026-12-14-perf-kyr-platform.md)
+    Status: open (14 Dec)
+    When: M23, Instruments

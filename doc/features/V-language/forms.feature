@@ -1225,3 +1225,31 @@ Feature: Authoring forms and their lint
       <kind>`, the 88 things used up
     When: M22-beta, Instruments
 
+  @OR-8580 @P2 @requirement
+  Scenario: An effect said without its verb: a fact becomes so, not so, or a measure moves
+    Wanted: "Saying 'Assert' everywhere is clunky, why not 'Let' and save three characters? Unless there is some
+      semantic difference here. In general our commands in Kyr feel overlong." Inside an effect block a bare fact is what
+      becomes so, `not` what stops being so, a measure takes its arithmetic (`On success { rung(bell). not lit(lamp).
+      gold(actor) - 3. }`): not "Let", which in nearly every language binds a name, as Kyr's own ?m and parameters do.
+      The corpus says Assert 14,569 times in its .kyr files and 2,922 in its scenes, Retract 2,163 | the owner, 14
+      December (asks/2026-12-14-perf-kyr-platform.md)
+    Status: open (14 Dec)
+    How: a grammar alternative beside Assert and Retract, lowered to the same Change; a codemod proved file by file to
+      make what it made (as OR-6503's and OR-8483's); the old forms deleted once the corpus has moved (canonical
+      vocabulary only)
+    When: M23, Instruments
+
+  @OR-8581 @P2 @direction
+  Scenario: How Kyr builds a World, from a blank slate
+    Wanted: "Start articulating a top-down idea of how Kyr creates a World … 'Okay, from a blank slate, here's how Kyr
+      builds a World. These are the sorts of things you can do...' … a language-side statement of development intent
+      (although still probably short of formal spec)." In order: kinds and entities; places and the ways between them;
+      people and groups; facts and measures; acts (their guards, resolutions and outcomes); rules (what follows of
+      itself); what is seen and said (observations, topics); aims and endings; and generation (Deem's templates, a
+      country installed). Each with what an author can do with it, an example from the corpus, what the runtime adds
+      (time, fights, consequences told), and where the formal analysis (asks/2026-12-10-kyr-formal-analysis.md) and
+      ground-up-kyr.md stand beside it | the owner, 14 December (asks/2026-12-14-perf-kyr-platform.md)
+    Status: open (14 Dec)
+    How: packages/kyr-lang/doc/design/how-kyr-builds-a-world.md, short of a formal spec, each example a fragment its
+      spec plays (a Tiny world), so the statement stays true
+    When: M22-beta, Instruments
