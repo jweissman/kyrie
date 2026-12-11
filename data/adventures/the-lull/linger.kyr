@@ -104,13 +104,17 @@ Module lull "The Lull" {
     Description "Everyone does. It is the Lull's theatre, and its court, and its news.".
     Requires lawDay() and lullOpen() and hour(clock) >= 18 and hour(clock) < 20.
     Time untilDusk(clock).
+    On success { Assert keptWatching(actor). }
     Result "You find a place on a bench and watch, the way the town watches: not the makings, at first, but the light on the Tump, going up it.".
   }
+  Relation keptWatching(group).
   // The Watching begins, for whoever is at the Table.
   Rule watching_opens at green when lullDusk() and at(party, green) and not watchingToday(lull_country)
     says "The sun goes down behind the Hangers and the light goes up the Tump, the way water goes out of a basin, and leaves the top of it last. Along the Long Table people stop eating. On the grass in front of the Table the day's makings stand in a row, each with its card, and four hundred people look at them." { Assert watchingToday(lull_country). }
   Rule watching_resets when hour(clock) == 0 and watchingToday(lull_country) { Retract watchingToday(lull_country). }
   Relation watchingToday(place).
+  Rule watching_witnessed at green when keptWatching(party) and lullDusk() once
+    says "You have watched long enough to see not only what holds, but the moment a thing is judged by the light before anyone touches it. The makers around the table have been doing the same." { }
   Rule unfed_daily when hour(clock) == 0 and fedToday(?g) { Retract fedToday(?g). }
   Initially Assert lullFolk(folk). Initially Assert dayAt(folk, green).
   Rule folk_afternoon when lullOpen() and hour(clock) >= 12 and hour(clock) < 19 and dayAt(folk, green) { Retract dayAt(folk, green). Assert dayAt(folk, gardens). }

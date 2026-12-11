@@ -156,7 +156,7 @@ Module season "The Patient Star" {
   Discovery hour_names "The twelve Seridane hour-names, in order and with their pitches: what the sounding locks are keyed to.".
   Discovery rhyme_known "The Weirs' counting rhyme for the cranes: twelve words in a ring.".
   // Any two of the three sources give the names (the Weirs' rhyme, the Ward names, the Plate Hall song).
-  Observe names_assembled near party when not knows(party, hour_names) and ((knows(party, rhyme_known) and knows(party, ward_names)) or (knows(party, rhyme_known) and knows(party, song_heard)) or (knows(party, ward_names) and knows(party, song_heard))) "The Weirs' twelve counting words, the twelve names the sick counted by, the children's twelve on the plate: they are one ring of hour-names, and you have them in order." teaches hour_names.
+  Observe names_assembled near party when not knows(party, hour_names) and ((knows(party, rhyme_known) and knows(party, ward_names)) or (knows(party, rhyme_known) and knows(party, song_heard)) or (knows(party, ward_names) and knows(party, song_heard)) or (knows(party, stair_refrain) and knows(party, rhyme_known)) or (knows(party, stair_refrain) and knows(party, ward_names)) or (knows(party, stair_refrain) and knows(party, song_heard))) "The Weirs' twelve counting words, the twelve names the sick counted by, the children's twelve on the plate, the stair's refusal of bare numbers: they are one ring of hour-names, and you have them in order." teaches hour_names.
   // H5: the Wall of the Stair. A Coverer's record of Selane's last weeks; beneath it, folded, her Veil.
   Thing stair_record "the Wall of the Stair" at stair_wall {
     State silent "A single chant-wall two metres long, untouched, in a small chamber.".

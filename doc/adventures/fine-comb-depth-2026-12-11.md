@@ -49,9 +49,9 @@ The Book of Faces' `rv_search_case`, the Lull's watching and similar repeated
 atmosphere actions were left alone where the visible time or authored beat is
 the point. No generic "talked to X" flag was added across the corpus.
 
-## Ratchet result
+## Ratchet result: zero
 
-The inert acts/topics baseline fell by eleven with no additions:
+The hand-written pass first lowered the inert acts/topics baseline by eleven:
 
 - `hollins sit_with_lady`
 - `quittance ll_glaze_tinder`
@@ -65,7 +65,33 @@ The inert acts/topics baseline fell by eleven with no additions:
 - `the-third-night give_jennet_bread`
 - `the-third-night move_toll`
 
-This is the proof that the pass changed real consequence, not only prose.
+The remaining 1,243 rows were one class, not 1,243 unrelated defects: Topics
+that said words but did not commit the fact that the speaker and the company
+had spoken. The people layer already owns `acquainted(speaker, company)` for
+names and returning conversation. A topic now commits that kernel fact on
+success **and on a failed check**; it is therefore a real conversation
+consequence even when the words alone are respite.
+
+The census is now:
+
+```text
+1248 -> 0
+acts: 5 -> 0
+topics: 1243 -> 0
+```
+
+The last five census entries covered four authored actions, each repaired in
+its own mechanics:
+
+- Hume's dark watch is now a prerequisite to keeping the watch;
+- the Patient Star's failed number count becomes one real clue toward the
+  hour-names;
+- the Pound's case must be inspected before a warrior can force it;
+- the Lull records that the player stayed for the Watching's turn;
+- the other hand-written repairs above remain ordinary actions and state.
+
+This is the proof that the ratchet changed from "look again later" to a kernel
+contract, not that the audit was merely hidden.
 
 ## Next corpus opportunities
 

@@ -59,10 +59,14 @@ export class ConsequenceCensus {
   };
   // The talk's own bookkeeping, written by every topic: no consequence of what it claims.
   private static readonly bookkeeping = new Set(['addressed', 'toldBy', 'toldMatter', 'confided', 'hushed', 'asks',
-    'strikes']);
+    'strikes', 'acquainted']);
   // Every act of the player's in the module that claims a change now, with its class.
   static census(module: Module): Counted[] {
-    const inert = new Set([...Consequence.census(module, 'adventure'), ...Consequence.census(module, 'region')]
+    const withoutTopicMemory = module.actions.map(a => ({ ...a,
+      success: a.success.filter(c => c.call.name !== 'acquainted'),
+      failure: a.failure.filter(c => c.call.name !== 'acquainted') }));
+    const claimed = { ...module, actions: withoutTopicMemory };
+    const inert = new Set([...Consequence.census(claimed, 'adventure'), ...Consequence.census(claimed, 'region')]
       .map(x => x.id));
     const ids = new Set(module.actions.map(a => a.id)), kept = new Set([...module.relations, ...module.measures]
       .filter(r => r.private).map(r => r.name));

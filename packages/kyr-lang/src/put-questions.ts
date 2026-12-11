@@ -19,6 +19,13 @@ type Action = Module['actions'][number];
 export class PutQuestions {
   static readonly relation = 'asks';
   static lower(module: Module) {
+    // A topic is still a first word to its speaker when the page offered it without the explicit Talk action. The
+    // people rules already keep acquaintance (a name may replace an old description); every kind of answer, failed
+    // as well as successful, must therefore commit it. This is a kernel conversation consequence, not an author's
+    // private latch, and the same rule is applied to Kyr and Scene topics after they join.
+    if (module.relations.some(r => r.name === 'acquainted')) {
+      module.actions = module.actions.map(a => this.remembers(a));
+    }
     const answered = new Map<string, Action[]>();
     for (const a of module.actions.filter(x => x.topic && x.answers)) {
       answered.set(a.answers!, [...answered.get(a.answers!) ?? [], a]);
@@ -47,6 +54,16 @@ export class PutQuestions {
       return own ? this.spoken(a, own, answered.get(own.id)!) : a;
     });
     module.rules = [...module.rules ?? [], ...put.map(q => this.rule(q))];
+  }
+  private static remembers(a: Action): Action {
+    if (!a.topic || !a.speaker) { return a; }
+    const acquaint: Change = { kind: 'assert', call: PutQuestions.call('acquainted', a.speaker, 'actor') };
+    return { ...a, success: this.acquaints(a.success, a.speaker) ? a.success : [...a.success, acquaint],
+      failure: this.acquaints(a.failure, a.speaker) ? a.failure : [...a.failure, structuredClone(acquaint)] };
+  }
+  private static acquaints(changes: Change[], speaker: string): boolean {
+    return changes.some(c => c.kind === 'assert' && c.call.name === 'acquainted'
+      && c.call.args[0] === speaker && c.call.args[1] === 'actor');
   }
   // Whatever is said to one with a question for the company begins speaking with them, as greeting them does: a talk
   // led for a question ("Talk to Finnan — ask what is out in the country round") is that question, and greets no one,
