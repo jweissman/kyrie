@@ -1,0 +1,100 @@
+---
+cast: reeve (Captain Brannoch Reeve), nobody (Sister Nobody), wr_dobb (Second Fenwick Dobb), wr_veil (a Second in a black domino)
+id: ombra
+title: The Book of Faces
+---
+SITUATION wr-l1-scene at wr_l1
+*The first landing is a stone shelf the width of a cart, roofed with nothing, with an iron rack on the wall for steel and a bucket by the rack. The rain has worn a dish in the paving where thirty generations of champions have stood to be asked the same thing.*
+---
+SITUATION wr-l2-scene at wr_l2
+*The second landing has a door in its wall, a narrow door with the Guild's iron ring on it, and a step down in front of it that is the only part of the Stair anybody ever sweeps. The rest is wet stone, and the sound of two men not quite whispering behind the door.*
+---
+SITUATION wr-l3-scene at wr_l3
+*On the third landing there is a smell of boiled sweets. A fool's cap with three bells hangs from the lamp-bracket, and on the top step, with her chin on a wooden sword, a girl of about seven sits and watches the stair below with the patience of someone who has been told to.*
+---
+SITUATION wr-l4-scene at wr_l4
+*The fourth landing is a counting-room with no walls: a high desk bolted to the stone and under a tin hood against the rain, a ledger chained to it, and a stool. Everything on it is dry but the clerk.*
+---
+SITUATION wr-l5-scene at wr_l5
+*The fifth landing has a bench, which none of the others has, and a view: from here the whole of Quiet Hill lies below with its shutters closed, and past it the Cuff, and across the Cuff the green copper of the Chapel roof going to blue in the rain. An old man sits on the bench with something long across his knees under a cloth.*
+---
+SITUATION wr-l6-scene at wr_l6
+*The sixth landing is hung with grey sailcloth on three sides, so that the rain is a drumming and the light is the colour of a tent. In the middle of it, standing quite still, is a Second in a domino of black lacquer, with his hands crossed on the pommel of a sword.*
+---
+SITUATION wr-l7-scene at wr_l7
+*The seventh landing has had its paving scrubbed white. It is the only clean thing on the Stair, and it smells of vinegar and, under the vinegar, of drink. A man in a Second's grey stands at the far side of it with his back to the rain, as one does who has stopped noticing it.*
+---
+SITUATION wr-l8-scene at wr_l8
+*The eighth landing has no lamp. Someone has put it out, and the iron bracket drips. By the grey light off the water you can make out a wall, a step, and a boy standing against the wall with a sword held out in front of him in both hands, as if it were something that had been handed to him in the street.*
+---
+SITUATION wr-l9-scene at wr_l9
+*The ninth landing is the widest, and it is bare. The Captain's table stands in the open, a plank on two barrels, and on it a lamp under a glass, a pen, and nothing else. Beyond it the last of the Stair goes up into the rain to a gate, and through the gate the flat grey roofs of the Fourteen.*
+---
+SITUATION wr-head-scene at stair_top
+[id wr_head_scene] *The head of the Stair is a small stone court with a gate in its far wall and, over the gate, the Seconds' motto, cut deep and filled with moss: WHAT I REFUSE. Below, the Hill; beyond, the water. Nobody who has come up ninety-nine steps in the rain has ever liked the motto, and everybody has stopped to read it.*
+[id wr_head_night] [when dark()] *The last lamp of the Stair is burning over the gate, and in its light the motto looks a little less like a boast.*
+---
+SITUATION wr-hold-steel with reeve
+> [id wr_hold_steel] [if you are at urn_hall] [unless wr_defender] [when drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair)] Order the Seconds to clear the stair with steel
+CAPTAIN (says the Captain) (and the Seconds go down the stair with their swords drawn, saying their names, and what follows is quick and not at all like the Stair: a crowd is not a Second, and does not yield when it is bloodied). On your word.
+*The Urn Hall's stair is held. It is held, you see afterwards, over eleven people lying on it, and the Captain does not look at you for the rest of the night, and is, throughout, entirely correct.*
+(10 minutes) (Assert handPlayed(actor, hand_stair).) (Assert arcDone(actor, hand_stair).) (Set handWay(hand_stair) to 2.) (wr_held) (wr_crowd_bled)
+> [id wr_open_line] [if you are at urn_hall] [if wr_breaker] [when drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair)] Tell the Seconds to stand aside, and let the crowd through
+REEVE (very softly, and looks along the line of her Seconds, and gives a signal that is not in the Guild's book). A breaker.
+*They step apart, forty of them, each a pace to the side, all at once, as men do who have been waiting to be told, and the crowd, which had braced for a wall, goes down the stair of the Urn Hall in a rush that is almost embarrassed.*
+CAPTAIN (says the Captain). It is the first time in three hundred years, (beat) that the Stair has refused to hold.
+(10 minutes) (Assert handPlayed(actor, hand_stair).) (Assert arcDone(actor, hand_stair).) (Set handWay(hand_stair) to 3.) (wr_line_opened)
+---
+EVENT wr_fate_reeve_plain once when newsHour() and wr_plain(party)
+*Of Captain Reeve: you are down in the book as plain, which is the commonest entry and the one she likes best. She has been seen to read it, on the ninth landing, in the rain.*
+---
+EVENT wr_fate_reeve_blooded once when newsHour() and wr_blooded(party) and not wr_sworn(party)
+*Of Captain Reeve: she has buried the Seconds she trained that you killed, with the Guild's honours, on the Hill, and has not said your name aloud, which on the Hill is the worst that can be done to anybody.*
+---
+EVENT wr_fate_reeve_never once when newsHour() and not wr_sworn(party) and not wr_blooded(party)
+*Of Captain Reeve: she keeps the ninth landing as she always has, and has been seen, at the hour when somebody might come up it, to lift her head.*
+---
+EVENT wr_fate_hesk once when newsHour() and wr_rook_waited(party)
+*Of Pen Hesk: the lamp on the eighth landing is lit again, and he sits by it with his sword across his knees, and has told nobody on the Stair that it was allowed to sit.*
+---
+EVENT wr_fate_bled once when newsHour() and wr_crowd_bled(party)
+*Of the Seconds' line at the Chapel: eleven of the crowd were carried across the Cuff by the Guild before dawn, and the Captain has had every name written down, in the Guild's own book, and read them aloud in the yard.*
+---
+EVENT wr_fate_promised once when newsHour() and wr_promised(party) and not wr_ullin_settled()
+*Of the Contessa's Second: she is still waiting, with the lamp on the third step of her private stair unlit, for somebody who said they would come.*
+---
+EVENT wr_fate_anselm once when newsHour() and wr_brother_spared(party)
+*Of Anselm Reeve: he has put down the vinegar, and holds the seventh landing steady, and says that he held. His sister has not told him that she knows.*
+---
+EVENT wr_fate_dobb_dead once when newsHour() and wr_orphan(wr_dobb)
+*Of Dilly, the Fool's daughter: she sits on the third landing's top step on the Third Bell days, with the wooden sword across her knees, and watches the stair below, and when a champion bows, she does not clap.*
+---
+EVENT wr_fate_dobb_fooled once when newsHour() and wr_fooled(party) and not wr_orphan(wr_dobb)
+*Of Fenwick Dobb: the Fool of the Stair has a new joke, and does it badly, on purpose, in your honour, to a child who has never in her life laughed at anything as hard.*
+---
+EVENT wr_fate_vask once when newsHour() and wr_vask_honest(party)
+*Of Corin Vask: the Ledger of the fourth landing records that he lost to a champion who would not be given the win, and that the loss was fair, in his own hand. He has framed the page.*
+---
+EVENT wr_fate_wend_blade once when newsHour() and wr_blade_taken(party)
+*Of Aldous Wend: on the Third Bell of the Drawing a boy comes up the Stair to ask whether the sword is still kept, and is told that it is, by somebody who does not tell him that it was a gift.*
+---
+EVENT wr_fate_wend_broken once when newsHour() and wr_blade_broken(party)
+*Of Aldous Wend: nine families on the Hill have been told that the sword is refused, and not broken, and nobody has disputed it, and he has been seen on his bench laughing, with his hands over his face.*
+---
+EVENT wr_fate_wend_helped once when newsHour() and wr_wend_helped(party)
+*Of Aldous Wend: somebody has put his water jar by his hand on the fifth landing every morning since the day somebody carried it down for him.*
+---
+EVENT wr_fate_veil_named once when newsHour() and named(wr_veil)
+*Of Tobias Vesper: he is no longer a Second of no name. He has gone from Quiet Hill by the water-gate, in the rain, with a trunk, and the Palazzo Vesper has taken the black domino down from the wall of the Guild's yard and burned it.*
+---
+EVENT wr_fate_veil_spared once when newsHour() and wr_veil_spared(party)
+*Of Tobias Vesper: he still stands on the sixth landing in a black domino, and says his no-name to the sailcloth, and has told nobody on the Hill what somebody said to him there.*
+---
+EVENT wr_fate_ullin_bound once when newsHour() and wr_ullin_bound(party)
+*Of Elinor Sarum and Dacre Ullin: she is the Lady Ullin, by the Rule, before the Seconds' Guild, and the eleventh spoon has been seen at the table with the fourteenth next to it. The Contessa said she was not at all sure it was permitted, and ate her soup.*
+---
+EVENT wr_fate_ullin_dead once when newsHour() and wr_ullin_dead(party)
+*Of Elinor Sarum: she has gone into the Bare Brothers' cloister, with her hand on her gown, and the child that was born, or will be, is to be a Sarum. The Contessa has had the sixty coin returned to her purse, and counted it twice.*
+---
+EVENT wr_fate_ullin_other once when newsHour() and wr_other_second(party)
+*Of Elinor Sarum: Lord Ullin was found in the practice ring of the Guild's yard on the ninth morning, and a Second whose name is not in the book has been paid. Elinor has gone into the cloister, and the Contessa has said that it was a thing that had to be done, in a voice that nobody on the Hill has heard her use before.*

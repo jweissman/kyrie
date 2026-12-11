@@ -1,0 +1,48 @@
+---
+id: sennet
+title: The Grand Tour
+---
+SITUATION threshold-fire at fire_threshold
+*Through the door, and the Hall is gone, and there is no ground, only a floor of red light like the floor of a forge, and over it a sky of slow orange cloud, and everything moving, flickering, changing its shape while you look at it: hills that are flames, flames that are towers. Behind you the Fire Door stands in nothing, a door-shaped piece of cool grey Sennet, with a halfling's ledger visible through it.*
+---
+SITUATION hour-court-scene at hour_court
+[id hour_court_scene] *The Hour Court is a great hall without walls, held up by pillars of fire that are never the same pillars twice. The court of the ifrit moves through it, tall and burning, in clothes of smoke, talking all at once and never about the same thing for more than a moment. In the middle, on a dais of embers, a brazier of white fire, and in the white fire, lying on it as if on a cushion, a petal of red glass. Beside the brazier, a throne, and on the throne, this hour's Monarch.*
+[id hour_monarch_a] [unless crowned] [when not emberCrowned(fire_land) and hour(clock) < 6] *This hour's Monarch is a little salamander in a paper crown, who seems as surprised as anyone.*
+[id hour_monarch_b] [unless crowned] [if from 6 o'clock] [when not emberCrowned(fire_land) and hour(clock) < 12] *This hour's Monarch is a song: a tune of three notes that somebody made up a little while ago, sitting on the throne as a wavering in the air. The court bows to it.*
+[id hour_monarch_c] [unless crowned] [if from 12 o'clock] [when not emberCrowned(fire_land) and hour(clock) < 18 and not rivalCrowned(fire_land)] *This hour's Monarch is a colour nobody had seen before this morning, a kind of blue-red, sitting on the throne as a light.*
+[id hour_monarch_d] [unless crowned] [if from 18 o'clock] [when not emberCrowned(fire_land)] *This hour's Monarch is an ifrit child of a few minutes old, asleep on the throne, glowing. The court tiptoes.*
+[id hour_monarch_you] [if crowned] *This hour's Monarch is you. The court of the ifrit stands about the throne, burning, and watches you with the most enormous interest, as they have watched nothing else in their lives, for the length of an hour.*
+[id hour_monarch_ember] [when emberCrowned(fire_land)] *This hour's Monarch, and the last hour's, and the hour's before, is a small coal on the throne, the size of a hen's egg, that remembers. The court has never had a Monarch that remembered anything, and stands about it, burning, in an uneasy and delighted silence.*
+---
+SITUATION ash-scene at ash_market
+*The Ash Market: stalls of flame selling flame. Everything on them is brand-new and burning, and will be ash within the hour, and the ifrit buying and selling it do not seem to mind; they mind only if it is not new. At the back of the market, where the stalls were an hour ago, lie drifts of grey ash, and a breeze is taking them.*
+---
+SITUATION lists-scene at lists
+*The Lists of the Salamanders: a ring of fire, and in the ring two salamanders as long as horses fighting, rolling over and over, biting, while the court of the ifrit watches and cheers each new hold and turns away bored at any it has seen before.*
+---
+// ── The hawker ────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hawker: a hawker of the Ash Market, at ash_market
+Role "an ifrit selling flames off a tray of flame". Species ifrit. Peaceable. Pronouns they.
+*An ifrit with a tray of fire hung round their neck turns to you and looks you over, flickering.*
+HAWKER (they say). New! You're new. I've never seen you.
+*They look again, and their face falls in on itself in smoke.*
+HAWKER. Oh. I have now.
+AGAIN:
+HAWKER (says the hawker) (and squints). Have I seen you? I have. Pity.
+---
+SITUATION book-burning at hour_court
+[if bookBurned] [if crowned] *On the white fire beside the petal Dame Philippa's Handbook is burning, very slowly, from one corner, page by page, the green ink going up last. The court will not take its eyes off it.*
+---
+EVENT ember_gives_petal when emberThanked(party) and not petalTaken(fire_petal) and not rivalHas(fire_petal) and not rectorHas(fire_petal)
+(+1 fire_petal) (Assert petalTaken(fire_petal).)
+---
+// ── The Lists ─────────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON salamander: the champion of the Lists, at lists
+Role "a salamander as long as a horse, in the ring of fire". Species fire_elemental. Level 3. Peaceable.
+Pronouns it.
+PLEADS:
+*The salamander rolls over on its back in the ring and goes dull red, and the court cheers you, a new thing, a Tourist who won.*
+---
+EVENT lists_won once when challenged(party) and not able(salamander) and not crowned(party) and not emberCrowned(fire_land)
+*The court carries you out of the Lists and across the floor of light to the Hour Court on its shoulders, burning, and puts the paper crown on your head, because nobody has seen that before.*
+(crowned) (Set reign(fire_land) to 6.) (party to hour_court) (Increase talk(party) by 1.)

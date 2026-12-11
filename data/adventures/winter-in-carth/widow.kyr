@@ -1,13 +1,4 @@
 Module gaunt "A Winter in Carth" {
-  // ── The widow's thoughts ──────────────────────────────────────────────────────────────────────────────────────────
-  // Mistress Joan Pickersgill, a tanner's widow, rich, fifty, hires Abel Lumb every week to fast for her impure
-  // thoughts. Her thoughts are about Abel Lumb. Abel Lumb is starving. Neither can say it. She is Hugh Thackray's
-  // cousin, and the only person in Gaunt who laughs at him.
-  Person joan "Mistress Joan Pickersgill" at pickersgill_parlour {
-    Role "a tanner's widow of fifty in plum silk, with a laugh like a dropped tray and a book of devotion on her knee that is not a book of devotion". Ancestry human. Peaceable. Pronouns she. Manner jovial.
-    Greets "Mistress Pickersgill peers at you over the top of her book and closes it on her thumb. 'Oh, good,' she says. 'A stranger. Sit down. Strangers don't count. Have a fig.'".
-    Greets again "'You again!' says Mistress Pickersgill, delighted, and has the fig on the table before you have sat. 'Strangers don't count, I said, and you have been twice, and I am beginning to wonder if I have been miscounting strangers. Have another.'".
-  }
   Relation joanKnows(group). Relation abelKnows(group). Relation abelBearing(group). Relation joanThinksHarder(group).
   Relation betrothed(group). Relation joanLaughed(group).
   Discovery joan_thinks "Mistress Joan Pickersgill pays a proxy at the Stand to fast every week for her impure thoughts, which are about a young man at the Stand.".
@@ -55,19 +46,5 @@ Module gaunt "A Winter in Carth" {
     On success { Assert betrothed(joan). Assert abelFed(abel). }
     Result "You put Abel Lumb down in the chair opposite Mistress Pickersgill's, masked, and stand back. Neither of them says anything while the fiddle goes once round, and the landlord comes by with his jug and says 'Midnight, mind,' and goes away. Then Mistress Pickersgill pushes her mask up on her forehead and says, quite loudly, because it is Fastens' Eve: 'They're about you. All of them. Every week. Eleven. I've been paying you to starve for wanting you, and I'm a wicked old woman and I want you to eat this pie.' Abel Lumb looks at the pie, and at her, and takes his own mask off. 'I'd sooner eat it,' he says, 'than anything,' which does not quite make sense, and then he does. The whole of the Fat Lamb applauds, because the whole of the Fat Lamb has been listening.".
   }
-  Rule joan_to_lamb when licence() and hour(clock) < 23 and not at(joan, fat_lamb) and (joanKnows(joan) or joanThinksHarder(joan)) { Assert at(joan, fat_lamb). }
-  Rule abel_to_lamb when licence() and hour(clock) < 23 and not at(abel, fat_lamb) and (abelKnows(abel) or abelFed(abel) or joanKnows(joan)) { Assert at(abel, fat_lamb). Assert abelAway(abel). }
-  Rule joan_home when (not licence() or hour(clock) >= 23) and at(joan, fat_lamb) { Assert at(joan, pickersgill_parlour). }
-  Rule abel_home when (not licence() or hour(clock) >= 23) and abelAway(abel) and not betrothed(joan) { Retract abelAway(abel). }
-  Rule abel_wed when betrothed(joan) and not licence() and at(abel, fat_lamb) { Assert abelAway(abel). Assert at(abel, pickersgill_parlour). }
-  Topic joan_cousin with joan "Ask Mistress Pickersgill about her cousin Hugh Thackray" when true once {
-    Says "'Hugh!' She laughs her dropped-tray laugh. 'Top of the Ladder. Holiest man in Gaunt, by the gold. He was a fat little boy who cried when he trod on a beetle, and he grew into a fat big man who cries when he puts the price of wood up.' She stops laughing. 'He's been strange all winter. Since the frost. He comes to dinner and doesn't eat and doesn't say anything. I thought it was his liver.'".
-    On discuss { Assert knows(actor, thackray_strange). }
-  }
   Discovery thackray_strange "Hugh Thackray, the Wood-reeve, has been strange all winter, since the great frost, his cousin says: silent at dinner, eating nothing.".
-  // Betrothed, she has a good deal of courage to spare, and spends some of it on her cousin.
-  Topic joan_tell_hugh with joan "Ask Mistress Pickersgill to tell her cousin Hugh to do his own penance" when betrothed(joan) and knows(actor, thackray_vigil) and not joanLaughed(thackray) once {
-    Says "'Forty nights,' says Joan Pickersgill, when you have told her, 'of a cold farm, for the Row he froze. Bought. By Hugh.' She stands up. Abel stands up too, because she has. 'I shall go round,' she says, 'and laugh at him. I've not laughed at Hugh since he was nine and it did him good then.' She puts on her cloak. At the door she turns. 'Abel. Come and watch. You're good at watching penance.'".
-    On discuss { Assert joanLaughed(thackray). }
-  }
 }

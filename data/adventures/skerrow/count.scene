@@ -1,0 +1,8 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+SCENE skr-ri-help with orrin
+> [id skr_ri_help] [once] [unless skrRiHelped] [when befell(company_sworn_ri)] Ask Edmund Seddon to lay the keeper’s line for the Rì
+*Edmund Seddon coils a length of line around his palm. “I know every post by touch. If the Ash wants a boundary, let them find me standing on it.”*
+(skrRiHelped) (lined)

@@ -1,6 +1,4 @@
 Module corrow "The Road the Star Came Down" {
-  Description "Act III, the Kin Fall: the new star breaks over the Teskarn, and the Unfolded come down the bearing toward the horn and the Well.".
-
   // ── The star breaks ──────────────────────────────────────────────────────────────────────────────────────────────
   // The slow star in the north-east, brightening since 2593, is the Varakiiri's kin. On the forty-second day it breaks
   // over the Teskarn. What comes out of it unfolds, as the cave bear saw in the Root: bodies of deadiron, as tall as a
@@ -15,19 +13,13 @@ Module corrow "The Road the Star Came Down" {
   Observe shielings_after at shielings when starFell(corrow) "The shielings are empty and their doors stand open. The snow above is black for a kilometre, and the corrie smokes.".
   Observe crater_scene at star_crater when starFell(corrow) "A corrie of the Teskarn blown open to the rock and glazed black. In the middle of it lies what is left of the star: a husk of dark iron the size of a church, split along seams like a seed-case, and empty. Round it the snow has melted into a ring of steaming mud printed with feet three times the length of a man's, going south, all of them, in step.".
   Observe crater_before at star_crater when not starFell(corrow) "A high corrie under the summit of the Teskarn, snow-filled and silent. Directly above it, in the north-east, the slow star stands.".
-
   Relation starFell(place). Measure kinStage(place). Measure kinNext(place). Relation kinLost(place). Relation bandRead(place).
   Relation hornwakeFled(place).
   Species unfolded_kind "an Unfolded" like iron_golem temperament savage described "Something that unfolded out of a falling star: a body of black iron as tall as a house, jointed wrongly, with a head like a closed hand. No spell touches it.".
   Person kin "the Unfolded" at limbo {
     Role "the Varakiiri's kin, come down out of the new star". Species unfolded_kind. Level 10. Numbers 4.
   }
-  Rule star_breaks when watch(clock) >= 5904 and not starFell(corrow)
-    says "In the small hours of the forty-second night the slow star in the north-east breaks. It does not fall like a star: it opens, like a seed-case, and the pieces come down over the Teskarn in long slow lines of fire, and the snow on the massif goes up in steam. Every dog in the Corrow howls at once. The horn, at Hornwake, swings round in its furrow by a hand's breadth, toward the Teskarn, and back." {
-    Assert starFell(corrow). Set kinStage(corrow) to 0. Set kinNext(corrow) to watch(clock) + 144. Assert at(kin, star_crater).
-  }
   Objective kin_coming when starFell(corrow) and not kinLost(corrow) and not bandRead(corrow) "The Unfolded are coming down from the Teskarn along the bearing of the horn, toward Hornwake, the Well and the Seam. No spell touches them.".
-
   // The march: a stage every two days (every day, with the Unsaid crossed and walking at their head).
   Relation kinRoute(place). Measure routeStage(place).
   Initially Assert kinRoute(socket_north). Initially Set routeStage(socket_north) to 1.
@@ -38,30 +30,7 @@ Module corrow "The Road the Star Came Down" {
   Initially Assert kinRoute(furrow_end). Initially Set routeStage(furrow_end) to 6.
   Initially Assert kinRoute(rim). Initially Set routeStage(rim) to 7.
   Initially Assert kinRoute(seam). Initially Set routeStage(seam) to 8.
-  Rule kin_advance when starFell(corrow) and not kinLost(corrow) and kinStage(corrow) < 8 and watch(clock) >= kinNext(corrow) {
-    Increase kinStage(corrow) by 1.
-    If not unsaidCrossed(margin), Set kinNext(corrow) to kinNext(corrow) + 288.
-    If unsaidCrossed(margin), Set kinNext(corrow) to kinNext(corrow) + 144.
-  }
-  Rule kin_move when starFell(corrow) and not kinLost(corrow) and kinRoute(?p) and routeStage(?p) == kinStage(corrow) and not at(kin, ?p) and able(kin) { Assert at(kin, ?p). }
   Observe unsaid_leads near kin when unsaidCrossed(margin) and starFell(corrow) and not kinLost(corrow) "At the head of the column walks something smaller than the rest, wearing a hundred lost coats, and the Unfolded keep pace with it as if it were telling them the way.".
-  Rule hornwake_flees when kinStage(corrow) >= 3 and not hornwakeFled(corrow) and not kinLost(corrow)
-    says "The Unfolded come into Hornwake at dawn, walking in step, and do not stop. They walk through the wagons and the hoist-towers without turning aside, over a hen coop and across a cook's table, to the horn, and stand round it a long time with their closed-hand heads bowed toward it, and then walk on south along the furrow. Hornwake runs to the Stake ruins with what it can carry." {
-    Assert hornwakeFled(corrow). Assert at(wakefolk, chimneys). Assert at(lene, chimneys). Assert at(ruth, chimneys).
-  }
-  Rule stake_flees when kinStage(corrow) >= 6 and not kinLost(corrow) once
-    says "The Unfolded reach the Stake ruins and walk through them to the rim, and the salvagers and the people of Hornwake go out the other side and down the Peleth road in the dark, a whole town and a half on the Scarp bends at once." {
-  }
-  Rule band_read when kinStage(corrow) >= 8 and not bandBroken(corrow) and not bandRead(corrow) and not kinLost(corrow)
-    says "Word comes up out of the Well, from the Registry, in a tone it has never used: the Unfolded went down the open shaft without ropes and through the Breach and down the low road, and stood at the Seam a night and a day with their hands on the newest band on the wall. Then they came up again, and went north-north-east across the plateau without stopping, and up. They know where she went." {
-    Assert bandRead(corrow). Assert at(kin, limbo).
-  }
-  Rule kin_baffled when kinStage(corrow) >= 8 and bandBroken(corrow) and not bandRead(corrow) and not kinLost(corrow)
-    says "Word comes up out of the Well: the Unfolded went down to the Seam and found the newest band on the wall broken in three, and stood there, and stand there still, with their heads bowed over the empty cup, as if they could not think where to go next." {
-    Assert kinLost(corrow). Assert at(kin, seam).
-  }
-  Observe hornwake_empty at horn_foot when hornwakeFled(corrow) "Hornwake is empty. The wagons stand where they were left, doors open; the hoist-towers have been walked through and lean at angles. Round the horn the frozen ground is printed with enormous feet in a ring.".
-
   // ── The Forgetting of the Way Home ───────────────────────────────────────────────────────────────────────────────
   // Three hundred who can forget, sitting across the road the enemy must take, before it takes it. No Keld. It takes
   // something in payment, and whoever holds it may choose what.
@@ -92,7 +61,6 @@ Module corrow "The Road the Star Came Down" {
     On discuss { Assert joinedRite(iniry). Assert at(iniry, askew_gate). }
   }
   Objective rite_ready when starFell(corrow) and knows(party, way_home_rite) and not riteHeld(corrow) and not kinLost(corrow) and not bandRead(corrow) toward saska "The Forgetting of the Way Home needs three hundred who can forget, sitting across the Drag before the Unfolded cross it.".
-
   // The rite itself: one of four prices. Each needs three hundred minds, the rite known, and the kin not yet past.
   Relation socketLet(place). Relation namesLet(place). Relation companyLet(place). Relation inirySpent(place).
   Action rite_socket(actor: group, site: place) "Hold the Forgetting of the Way Home here, and pay with the way to the Socket" {
@@ -128,12 +96,6 @@ Module corrow "The Road the Star Came Down" {
     On success { Assert riteHeld(corrow). Assert kinLost(corrow). Assert inirySpent(corrow). Assert at(iniry, short_grey_fog). Assert state(iniry, forgotten). }
     Result "Iniry Calde sits in the middle of the ring with her hands in her lap and leads it herself, in the old speech, and the words go round, and nobody can say afterwards what they were. The Unfolded walk into the ring and stop, and turn, and walk away, and do not come back. When the ring stands up there is nobody in the middle of it. Somebody asks who it was that led them. Nobody can say. There is a dent in the snow where someone sat.".
   }
-  Rule kin_wander when kinLost(corrow) and riteHeld(corrow) and not at(kin, limbo) and not at(kin, seam) { Assert at(kin, limbo). }
-  Observe kin_frozen at socket_south when kinLost(corrow) and riteHeld(corrow) "Out on the plateau, here and there, a figure of black iron as tall as a house stands quite still in the snow, facing nowhere, the way the old story says the raiders of 300 BB stood until they died.".
-  Observe kin_frozen_drag at askew_gate when kinLost(corrow) and riteHeld(corrow) "Two of the Unfolded stand in Jory Askew's field facing different ways, quite still, with snow on their shoulders. Jory has hung his gate on the nearer one.".
-  Observe stranger_company at inn_room when companyLet(corrow) "Agnes Ruddle looks up as you come in, smiles the smile she keeps for strangers, and asks if you want a room.".
-  Observe blank_names at cemetery when namesLet(corrow) "The grave-caller walks the rows with his book open at a blank page, and a Keld girl walks beside him, reading the stones aloud for him, one by one.".
-
   // ── Drevka's hammer, and Wenna's band ────────────────────────────────────────────────────────────────────────────
   // Only deadiron breaks a laid band cleanly. If the Unfolded reach the Seam and read the band, they know where she went.
   Relation bandBroken(place).
@@ -150,5 +112,4 @@ Module corrow "The Road the Star Came Down" {
     On success { Assert bandBroken(corrow). }
     Result "Three blows. The first rings like a bell, the whole chamber ringing; the second cracks the band from top to bottom; the third brings it down in pieces into the lake. Wherever Wenna Coyle went, nothing in Imbar can read it now but the horn.".
   }
-  Observe band_gone at seam when bandBroken(corrow) "Where the newest band was, the flowstone is broken back to the older bands under it, and three pieces lie in the shallows.".
 }

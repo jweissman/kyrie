@@ -1,0 +1,82 @@
+---
+id: corrow
+title: Let One Remember
+description: The Peleth road up the Scarp, and the Stake ruins on the rim of the Emptied Well.
+---
+// The Rope and Lantern.
+PERSON agnes: Agnes Ruddle, at inn_room
+Role "keeper of the Rope and Lantern". Ancestry human. Profession innkeeper. Peaceable.
+Sells rations for 1 coin from 12. Sells lamp for 2 coin from 4. Sells lamp_oil for 1 coin from 8.
+Sells rope for 3 coin from 4. Sells torch for 1 coin from 10.
+---
+// A stone-reader, drunk, who knows a thing nobody believes.
+PERSON tobin: Tobin Reach, at inn_room
+Role "a stone-reader from Wendhead, drinking". Ancestry human. Peaceable.
+---
+// The cistern guild remembers who drew water on the night of the Unfall.
+PERSON warden_sall: Warden Sall, at guild_room
+Role "warden of the cistern guild". Ancestry human. Peaceable.
+---
+SCENE sall-water with warden_sall
+> [id sall_water] [once] Ask Warden Sall about the night of the Unfall
+SALL. The ledger has it. Every bucket. My grandmother's grandmother kept it with the town burning round her, because if you don't write down who had water, somebody says afterwards it was them.
+*He taps the press.*
+WARDEN. Go on and look. It's not secret. It's just old.
+---
+PERSON rook: Prioress Imelda Rook, at hospice_hall
+Role "prioress of the Wendhead hospice". Ancestry human. Calling cleric. Level 3. Trait vitalist. Peaceable.
+---
+PERSON sisters: the Letting sisters, at long_ward
+Role "nurses of the hospice". Ancestry human. Numbers 3. Peaceable.
+Offers healing "a month's nursing, paid as you can" for 3 coin.
+---
+SCENE rook-rite with rook
+> [id rook_rite] [once] Ask Prioress Rook about the anchoring rite
+PRIORESS (says the prioress). We keep it. Nobody has asked for it in thirty years. If someone goes across, into the grey, the anchors stay up here and say their name aloud without stopping, in relays, day and night, until they come back. If every anchor falls silent, they stay.
+*She smiles a little.*
+PRIORESS. It is the only rite we have left that is about remembering instead of letting go. I am fonder of it than I ought to be.
+> [id rook_record] [once] Ask Prioress Rook about the Short Grey
+PRIORESS (says the prioress). Before my time. Brother Cosk's rite, in 2604. Three months of fog, and the Grey Mile below the bridge where nothing grows right still. Our sisters kept a record of it: who was lost, who came back, what was heard in the fog.
+*She glances toward the archive.*
+PRIORESS. There's a man from the consulate in Wendmouth who has asked twice to read it. A very pleasant man. I said I would think about it.
+(learn webb_asked)
+---
+// The nameless man in the long ward, whom nobody knows, his own wife included.
+PERSON nameless: the nameless man, at long_ward
+Role "a man nobody can name". Ancestry human. Peaceable.
+State unknown "In the end bed a man of fifty sits with his hands on the blanket, quite well, looking at the door. The sisters call him 'love' and 'dear'. Nobody has ever been able to keep his name in their head for longer than a sentence.".
+State known "Absalom Prew sits on the end bed in his coat, waiting for his wife, with his name on him like a coat as well.".
+---
+SCENE nameless-who with nameless
+> [id nameless_who] [once] [if nameless is unknown] Ask the man in the end bed who he is
+*'I had a desk,' he says, carefully, as if reading it off the inside of his own forehead. 'In Wendmouth. A good desk. I wrote letters for a man with a seal.' He looks at you hard. 'Seven months ago I went in to work and there was a man at my desk, and he looked up at me as if I were a stranger, and so did the consul, and so did my wife that night.' His hands open on the blanket. 'Everyone says I've been here for ever. I haven't. I'd remember.'*
+(learn displaced_clerk)
+---
+// The cellar door: the old way into the Commonplace, which the Lettings keep locked.
+THING commonplace_door: the oak door with the open hand, on bright_way
+LOCKED (blocking). The oak door with the open hand over it is locked.
+OPEN. The oak door stands open on darkness and the sound of dripping.
+Change unlock "Unlock the oak door with the prioress's key" from locked to open needing cellar_key.
+---
+SCENE rook-door with rook
+> [id rook_door] [if commonplace_door is locked] [when (knows(actor, low_road_known) or knows(actor, letting_prayer))] Ask Prioress Rook where the road under the water begins
+*The prioress looks at your boots, and then at your faces. 'The Commonplace is going dark,' she says. 'The bright galleries are blank already. Past them it is faint, and past that, at the Root, it is still clear, and from the Root the old road goes down to where the jewel lay.' She takes a key from her belt. 'The Lettings have kept that door for nine hundred years so that nobody goes down it by accident. You are not going by accident.' She gives it to you. 'Bring it back.'*
+(Assert lends(rook, cellar_key, actor).) (cellar_key to hospice_hall)
+---
+SITUATION grey-mile-scene at grey_mile
+*Below the bridge the valley goes wrong for a mile: the grass grows grey and short, the pears on the old trees ripen with no taste, birds cross it without landing. A long barn stands in the middle of it, freshly limewashed, with an open hand painted over the door.*
+---
+PERSON ferran: Ferran Cosk, at grey_mile
+Role "master of the Open Hand". Ancestry human. Calling cleric. Level 4. Peaceable.
+---
+PERSON open_hand: the Open Hand, at grey_mile
+Role "brothers and sisters of the Open Hand, in grey". Ancestry human. Numbers 4. Peaceable.
+---
+SCENE ferran-hand with ferran
+> [id ferran_hand] [once] Ask Ferran Cosk what the Open Hand is for
+FERRAN COSK (as if it were the simplest word in March). Letting.
+*He has kind eyes and ink on his cuffs.*
+FERRAN. My great-grandfather tried to let the star go into the Lap, and failed, and the valley called it a crime. The star went anyway. And in the grey there is something that has been waiting since 412 to go home, and speaks to us through the Strays, a syllable at a time.
+*He smiles.*
+FERRAN. We are writing it down. When we have all of it, we will say it at the Seam, and it can go where it belongs. That is all mercy is: letting a thing go where it belongs.
+(learn open_hand_plan)

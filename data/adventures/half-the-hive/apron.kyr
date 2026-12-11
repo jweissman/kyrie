@@ -1,11 +1,4 @@
 Module hume "Half the Hive" {
-  // ── The Apron and the Scenting House ──────────────────────────────────────────────────────────────────────────────
-  Person elspet "Elspet Garnock" at scenting_room {
-    Role "the Scent-warden: a small exact woman with a stained apron and very clean hands, who smells overwhelmingly of the Comb".
-    Ancestry human. Peaceable. Pronouns she. Manner stoic.
-    Greets "A small woman at the stone basin looks at you over her spectacles, and then, deliberately, leans close and smells you: hair, throat, hands. 'Lowland,' she says. 'Woodsmoke, sheep, somebody else's soap. Nothing of ours.' She wipes her hands. 'Two coin and I'll make you smell like a cousin for a day. The Sisters won't know you from a Hume child. They'll know you the day after, so come back.'".
-    Greets again "Elspet leans in and smells you, out of habit, and nods.".
-  }
   Action scent_paid(actor: group, site: place) "Ask Elspet to scent you for a day, two coin" {
     Speaker elspet.
     Requires at(actor, site) and able(actor) and company(actor) and at(actor, scenting_room) and at(elspet, scenting_room) and not searcher(actor) and not named(actor) and not scented() and quantity(actor, gold) >= 2.
@@ -50,21 +43,4 @@ Module hume "Half the Hive" {
     Result "You tell her all of it: the oil, the six years, the fourth row on the left. And then what Agnes Mellor said, that Tobit sealed Aldo Quarrie himself and wept doing it, and that Nell sat with Tobit's body last week in the dark when nobody else would. Elspet turns a stoppered jar on her bench a quarter-turn, and another. 'She has been coming up my stair,' she says at last, 'for six years, to sit in the dark with a dead man, because I would not let her do it in the light.' She puts her spectacles back on. 'Tell her to come in the morning. I will do it properly. The way it is done for a bride.'".
     Otherwise "Elspet hears you out and shakes her head. 'You are asking me to reward a forger for forging.' She turns back to the basin. 'Ask me again when I have slept on it.'".
   }
-
-  // The Apron's market: food, of the Comb's kind.
-  Person doll "Doll Rowntree" at apron {
-    Role "a stallholder by the troughs, with a griddle, a fly-whisk, and forearms like hams".
-    Ancestry human. Peaceable. Pronouns she. Manner jovial.
-    Sells rations for 1 coin from 20.
-    Sells bee_bread for 1 coin from 6.
-    Greets "'Honey-cake, bee-bread, comb on a leaf, mead by the horn,' says the woman at the griddle, 'and brood, fried, hot, the best in the Brow, a coin the cone. Go on. The Escort eat it every night and they're the handsomest men in the Wold.' She laughs until she has to hold on to the trough.".
-    Greets again "Doll Rowntree waves her fly-whisk at you. 'Hungry?'".
-  }
-  Topic doll_brood with doll "Ask Doll Rowntree why the Escort eat fried brood" when true once {
-    Says "'Because it's drone brood, love.' She flips a cone of it on the griddle: little pale curls in golden wax, crackling. 'Drones. Lads. Born to do nothing but follow the princess up the Toot. Fed and pampered and good for nothing else, and then turned out, come the autumn.' She grins. 'So we feed the Escort on drones. They think it's a compliment.' She shrugs. 'Might be. Might not. It's been done since before the Comb, and nobody's ever said which.'".
-  }
-  Topic doll_who with doll "Ask Doll Rowntree who is going" when not leavingBegun() {
-    Says "'Me? Staying. I've a griddle that weighs more than me and the Mother's got no use for brood fried or otherwise.' She fans the coals. 'My sister's going. My boy's going. Searcher, he is, like his dad was.' She fans harder. 'He's twenty-two. You can't keep them.' She does not look up for a while.".
-  }
-  Observe apron_after at apron when leavingBegun() "The Apron is too quiet. The Sisters still come and go overhead, but thinly, a stream where there was a river; half the stalls are bare boards; and the people who are left stand about in twos and threes, not talking much, looking up at the Comb as if it were somebody's house after a funeral.".
 }

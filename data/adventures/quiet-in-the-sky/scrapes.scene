@@ -1,0 +1,38 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+PERSON runners: the Runners, at warren
+Role "the dead who died running, in smocks with no device". Ancestry human. Numbers 4. Peaceable.
+*Nobody gets up. A man with a long scarred face says, not unkindly,*
+RUNNERS. Breather. You're in the wrong place. The halls are up the hill. This is where the Field puts what it doesn't want.
+---
+// ── Cuddy Wardle, foreman of the Runners ────────────────────────────────────────────────────────────────────────────
+PERSON cuddy: Cuddy Wardle, at scrapes_mouth
+Role "the foreman of the Runners". Ancestry human. Calling thief. Level 4. Peaceable. Pronouns she.
+Manner acerbic. Likeness "goose-girl". Wants tobacco_kind.
+*A thin sharp girl of sixteen or so, with a face that has been sixteen for a hundred and fifty years, looks you up and down from the sledge she is checking.*
+CUDDY (she says). Breather. You'll be wanting something. They always want something, the ones that come up. Iron for Larum, or the way to somewhere, or a look at the poor dead Runners.
+*She spits.*
+CUDDY. What've you got?
+AGAIN:
+*Cuddy Wardle looks up from a sledge.*
+CUDDY (CONT'D). You again.
+*It is not entirely unfriendly.*
+---
+SITUATION runners-bench at morrow_hall
+[when runnersSeated(cuddy) and (hour(clock) >= 19 or hour(clock) < 5)] [as sign] *At the low bench by the door, where the dogs sleep in the stories, a row of Runners in plain smocks sit with horn cups, very upright, not eating, looking at everything. Cuddy Wardle is at the end, swinging her legs.*
+---
+// ── Edith Marl ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Living, a fuller's widow from Wendmere, whose husband and daughter Halvard Eld's company burned in life. She came up
+// with the Runners' sledges dressed as a picker, and killed him in the Daily with a fuller's knife. Cuddy hides her,
+// because she is the first person in Ysgard who ever did a Runner's work and then did something else.
+PERSON edith: Edith Marl, at edith_nook
+Role "who breathes white". Ancestry human. Calling commoner. Peaceable. Pronouns she. Manner stoic.
+Likeness "seamstress". Known as "a woman wrapped in Runners' smocks" when not knows(party, edith_named).
+*The woman on the sacking looks up at you, and at your breath, white like hers in the lamplight, and something goes out of her shoulders that has been holding them up for a long time.*
+EDITH (she says). Oh. You're alive.
+*She does not get up.*
+EDITH. Have you come to take me to Torold Hame?
+AGAIN:
+*Edith Marl looks up from her sacking, and pulls the smocks closer.*

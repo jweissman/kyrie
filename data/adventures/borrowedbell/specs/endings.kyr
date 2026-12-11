@@ -1,0 +1,52 @@
+Module borrowedbell_specs "The Borrowed Bell, its endings" {
+  Spec earned "the shard is a consequence, not an idle lever" seed "borrowedbell-earned" {
+    Play "To the bell-market".
+    Expect no choice "Work the bell-shard free".
+    Play "Ask Mara Venn what was borrowed",
+      "Copy the bell-mark with Mara, and put your name under hers".
+    Expect choice "Work the bell-shard free".
+    Play "Work the bell-shard free".
+    Expect no choice "Give Mara Venn the bell-shard".
+    Play "Promise to call a weighing before the next market, with witnesses from every stall".
+    Expect no choice "Give Mara Venn the bell-shard".
+    Play "Tell Mara the living witness must not belong to the priory for ever".
+    Expect choice "Give Mara Venn the bell-shard".
+  }
+
+  Spec restored "the market names a replacement and the shard leaves in Mara's keeping" seed "borrowedbell-restored" {
+    Play "To the bell-market",
+      "Ask Mara Venn what was borrowed",
+      "Copy the bell-mark with Mara, and put your name under hers",
+      "Work the bell-shard free",
+      "Promise to call a weighing before the next market, with witnesses from every stall",
+      "Tell Mara the living witness must not belong to the priory for ever",
+      "Ask Mara Venn what a returned bell teaches a king",
+      "Give Mara Venn the bell-shard".
+    Expect state(bell_shard, carried).
+    Expect promiseRenewed(party) and shardNamed(party).
+    Expect knows(party, seat_witness).
+    Expect reached(bell_restored) and count(reached(?ending)) == 1.
+  }
+
+  Spec carried_duty "Mara may choose to hand the duty forward rather than lay it down" seed "borrowedbell-duty" {
+    Play "To the bell-market",
+      "Ask Mara Venn what was borrowed",
+      "Copy the bell-mark with Mara, and put your name under hers",
+      "Work the bell-shard free",
+      "Promise to call a weighing before the next market, with witnesses from every stall",
+      "Ask Mara to carry the duty until all nine fragments have new keepers",
+      "Give Mara Venn the bell-shard".
+    Expect maraKeepsDuty(party) and not maraReleased(party).
+    Expect reached(bell_duty) and count(reached(?ending)) == 1.
+  }
+
+  Spec left "the company removes the old rule without naming what replaces it" seed "borrowedbell-left" {
+    Play "To the bell-market",
+      "Ask Mara Venn what was borrowed",
+      "Work the bell-shard free",
+      "Leave the market to find its new measures without a common witness".
+    Expect state(bell_shard, loose) and marketLeft(party).
+    Expect not promiseRenewed(party).
+    Expect reached(bell_left) and count(reached(?ending)) == 1.
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Borrowed Bell",
+  "pitch": {
+    "heading": "The Borrowed Bell",
+    "text": "At Bell Landing, one fragment of a missing bell holds a town's promise in place. Mara Venn asks you to decide what will replace it."
+  },
+  "modules": [
+    {
+      "id": "borrowedbell",
+      "bundle": "../adventures/borrowedbell/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

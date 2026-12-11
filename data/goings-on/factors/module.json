@@ -2,7 +2,8 @@
   "version": 1,
   "source": [
     "situation.kyr",
-    "ring.kyr"
+    "ring.kyr",
+    "cavel.scene"
   ],
   "rules": [
     "world"
@@ -42,6 +43,11 @@
     "lieutenant_named": "lieutenant_named",
     "principal_traced": "principal_traced",
     "seal_seen": "seal_seen",
+    "cavel": "cavel",
+    "bell_borrowing": "bell_borrowing",
+    "bell_road": "bell_road",
+    "cavel_returns": "cavel_returns",
+    "cavel_keeps": "cavel_keeps",
     "waybill_read": "waybill_read",
     "ring_coast": "lieutenant",
     "ring_head": "principal"

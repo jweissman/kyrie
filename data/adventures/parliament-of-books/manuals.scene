@@ -1,0 +1,21 @@
+---
+id: calamy
+title: A Parliament of Books
+description: Manuals: books that read their readers back. Corday's Grammar of the Sword, Quillon's Constitution of the Mind, the Physick's gift, the Primer's last lesson.
+---
+// ── Corday's Grammar of the Sword, sulking at the edge of the Fore-edge, guarded by its own glosses. ──
+PERSON scholiasts: the Scholiasts, at gloss_wood
+Role "a swarm of glosses with teeth". Species scholiast_kind. Level 1. Numbers 4.
+WARNS:
+*The thicket of handwriting stirs, and things come out of it: tangles of tiny dense notes the size of cats, each one muttering, SIC, SIC, SIC, and showing a great many small sharp letters.*
+COMES:
+*The Scholiasts swarm you, biting, crying SIC.*
+PLEADS:
+*The Scholiasts scatter back into the thicket, muttering that they were only correcting you.*
+---
+PERSON corday: Corday's Grammar of the Sword, at margin_edge
+Role "a fencing manual, sulking". Peaceable. Pronouns he. Manner proud.
+*A long thin book in scuffed red calf sits with its back to the last of the glosses and its covers crossed like arms. 'Corday,' it says, without turning. 'The Grammar of the Sword. In nine positions and their answers.' A sniff. 'Nobody reads fencing any more. They read the Scholiasts, who have never held a sword in their lives, and who wrote all over me.'*
+---
+EVENT quillon_unready once when carries(party, quillon_book) and memberOf(?m, party) and levelOf(?m) < 5 and not studied(quillon_book)
+*Quillon's grey book is shut, and stays shut. It will read you when you have more in you to read.*

@@ -1,0 +1,122 @@
+---
+id: quittance
+title: Quittance
+description: Prewitt, Ottoline and Miss Pettifer, and the people of Candlewick Court and Gasket Yard: the levers on a man who wrote the Tables, the clerk who found the paradox, and the people to be warned.
+---
+EVENT ottoline_sees_ruin when travelsWith(ottoline, party) and ((at(party, candlewick) and burned(candlewick)) or (at(party, gasket_yard) and burned(gasket_yard)) or (at(party, cinder_ward) and burned(cinder_ward))) and not ottolineSees(party)
+*Ottoline stops at the mouth of the lane. She does not say anything. After a time she takes off her glove, and then, as though it had been quite another thing she meant to do, puts it back on.*
+(ottolineSees)
+---
+EVENT prewitt_turns when arc(prewitt) >= 3 and not prewittTurned(party)
+*Sedley Prewitt takes a pen. The nib scratches. He signs, and blots, and rings for a clerk, and says in an unhurried voice,*
+SEDLEY. The Appointed Losses are suspended. All of them. By my authority.
+*The clerk stares.*
+SEDLEY. Is that all, sir?
+PREWITT (says Prewitt). No. Fetch my hat.
+(prewittTurned) (Assert appointedHalted(city).) (Assert witness(prewitt).)
+---
+EVENT prewitt_watches_gasket when watch(clock) >= 810 and watch(clock) < 840 and not appointedHalted(city) and not at(prewitt, gasket_yard) and arc(prewitt) < 3
+(prewitt to gasket_yard)
+---
+EVENT prewitt_home when watch(clock) >= 840 and at(prewitt, gasket_yard)
+(prewitt to prewitt_room)
+---
+EVENT prewitt_watches_cinder when watch(clock) >= 1236 and not appointedHalted(city) and not at(prewitt, cinder_ward)
+(prewitt to cinder_ward)
+---
+SITUATION prewitt-in-yard at gasket_yard
+[id prewitt_in_yard] [if prewitt is at gasket_yard] [when not burned(gasket_yard)] *A man in a long grey coat stands at the mouth of the lane in the dark, quite still, with his hands behind him. He is not hiding. It is only that nobody here has ever seen him, and the Wards do not know his face.*
+[id prewitt_in_yard_burning] [if prewitt is at gasket_yard] [when burned(gasket_yard)] *The man in the grey coat has not moved. The light of the burning Yard is on his face, and he watches it exactly as he would watch a column of figures being added.*
+---
+SITUATION prewitt-witness with prewitt
+> [id prewitt_witness] [if gasketWarned] [unless witnessUsed] [unless prewittHardened] [when burned(gasket_yard) and arc(prewitt) < 3] Ask the man in the grey coat to stay, and watch the people on the street
+PREWITT. You know me. Yes.
+*He does not turn. You do not argue. You go and stand beside him, and after a while you say, only,*
+SEDLEY. Look at them.
+*There are three hundred people in the lane in their nightclothes, counted twice, standing in the light of their own houses, with their cats, with their clocks. Nobody is screaming. Someone is passing round a heel of bread. He looks for a very long time.*
+PREWITT (says Prewitt) (in a low voice). I had thought they would be fewer. On paper, they are always fewer.
+(20 minutes) (witnessUsed) (Increase arc(prewitt) by 1.) (learn d_prewitt_met)
+---
+// ── Cornelia Pettifer ───────────────────────────────────────────────────────────────────────────────────
+SCENE pettifer-pencils with pettifer
+> [id pettifer_pencils] [once] Ask Miss Pettifer what she is drawing
+CORNELIA (CONT'D). Nothing.
+*Cornelia Pettifer puts her hand over it.*
+CORNELIA. It is a— a curve. Two. One is the city. One is the other. It is not a thing one shows.
+*She looks up, anxious.*
+CORNELIA. I have only the one pencil, and it is nearly gone, which is why they are so faint.
+---
+SITUATION count-with-pettifer with pettifer
+> [id count_with_pettifer] [unless you know d_tables_paradox] [unless countedWith] Sit down and check her figures with her, column by column
+*You pull up a stool. She doesn't look at you; she moves the page a little so that you can see it. At first it is only columns. Then you see what she has seen, because she has made it very plain: the Brickfields, marked and mended and watched, burning a little more each year; the Bare Wards, tinder, unwatched, hung with fires, and the line there as flat as a table. She says nothing. She has the look of someone who has put down a heavy thing in front of a stranger and is waiting to be told it is not heavy.*
+(check lore fair) (40 minutes) (learn d_tables_paradox) (countedWith) (Increase pettiferTrust(pettifer) by 1.)
+OTHERWISE:
+*You take her figures one at a time, and every time you reach for a conclusion she is already there, a column ahead, gently waiting. After an hour you have only established that you are not as quick as she is.*
+CORNELIA (she says) (with great kindness). It's quite all right. Nobody is.
+(countedWith)
+---
+SCENE pettifer-pencil-gift with pettifer
+> [id pettifer_pencil_gift] [once] [if you hold steel_pencil] Give Miss Pettifer a new steel pencil
+*Cornelia Pettifer holds the pencil without speaking, turning it over, as one holds an animal that has come to the hand. 'It is a very good pencil,' she says at last, in a smaller voice than before. 'Nobody has ever— The Phoenix issues them in blunt. I shall have to be careful not to use it up.' She draws a line, once, to try it, and the line is exactly as thin as she meant. Then, without being asked, she turns the page round.*
+(Spend steel_pencil from actor.) (Increase pettiferTrust(pettifer) by 2.) (learn d_tables_paradox)
+> [id pettifer_ashby] [once] Ask why the clerks call her Ashby
+*'My mother was an Ashby,' says Cornelia Pettifer. 'The Pettifers are the sort who wouldn't have been counted at all. It's easier to be an Ashby in a clerks' room. It's a little like being a ghost: you get the quiet, and nobody asks you to speak.'*
+> [id pettifer_promise_topic] [once] [if you know d_tables_paradox] [when pettiferTrust(pettifer) >= 1] Promise to stand beside her when the Five sit
+*She goes the colour of the page.*
+CORNELIA (she says). In the Hall? In front of— with the Chairmen?
+*She puts both hands flat on the desk, as though the floor had moved.*
+CORNELIA (she says). If you stood beside me. Not in front. Beside. I could say the numbers. I can say numbers to anyone.
+(Assert promiseMade(pettifer_stand).) (Increase arc(pettifer) by 1.) (you can recruit pettifer) (Set hire(pettifer) to 0.) (Assert witness(pettifer).)
+---
+// ── Candlewick Court and Gasket Yard ────────────────────────────────────────────────────────────────────
+PERSON wickersham: Nell Wickersham, at candlewick
+Role "washerwoman, keeper of the pump". Ancestry human. Peaceable. Manner stoic. Pronouns she.
+*A woman is scrubbing a sheet on the rim of the pump with the concentrated hatred of someone who has to get it clean by dark.*
+NELL WICKERSHAM. The Court's paid up, (beat) if you're the collector. If you're not, you can hold the other end.
+AGAIN:
+NELL WICKERSHAM. Hold the other end.
+---
+SCENE wickersham-chalk with wickersham
+> [id wickersham_chalk] [once] Ask what the number on the pump means
+NELL. A man chalked it on Tuesday. Not our man. A clerk-sort, with a stamp. I scrubbed it off and it was back in the morning. It's a date, I think. I never was good with dates.
+---
+SITUATION warn-candlewick with wickersham
+> [id warn_candlewick] [if you know d_candlewick_next] [unless candlewickWarned] [when not burned(candlewick) and (measureRegardWards(actor) or entered_gap(actor))] Tell Nell the Court will burn on the second night, and to get everyone out of it
+*Nell listens with the sheet dripping in her hands. Then she wrings it out in one long twist, hangs it on the pump, and goes to the nearest door.*
+NELL (over her shoulder). Right. Everybody up. We're having a party in the lane.
+*By dusk every bed in Candlewick Court is stripped, and every pot, and the cat is in a basket. Nobody will say how they were persuaded; the Court only knows that you did not lie.*
+(15 minutes) (candlewickWarned)
+> [id warn_candlewick_talk] [if you know d_candlewick_next] [unless candlewickWarned] [unless measureRegardWards] [unless entered_gap] [when not burned(candlewick)] Tell Nell the Court will burn, and talk her into believing a stranger
+NELL. I've heard the Phoenix say a lot of things. You've got the wrong coat for it. Fine.
+*She goes round the Court with her arms folded, knocking on doors, and by dusk it is empty.*
+(check persuasion hard) (30 minutes) (candlewickWarned)
+OTHERWISE:
+NELL. A stranger comes to the Court and says it'll burn. A stranger. I've had that before, and it was a man selling insurance.
+---
+PERSON dolly: Dolly Orrimer, at gasket_yard
+Role "pump-woman of Gasket Yard". Ancestry human. Peaceable. Manner proud. Pronouns she.
+*A big woman with her hair in a rag is working the handle of the dry well as if it might still give.*
+DOLLY ORRIMER. It hasn't had water since the autumn. I pump it anyway. It's the principle.
+AGAIN:
+DOLLY ORRIMER. Nothing yet. Same as ever.
+---
+SITUATION warn-gasket with dolly
+> [id warn_gasket] [if you know d_gasket_next] [unless gasketWarned] [when not burned(gasket_yard) and (measureRegardWards(actor) or entered_gap(actor) or knows(actor, d_appointed_notice))] Tell Dolly the Yard will burn on the sixth night, and to get everyone out of it
+*Dolly reads the notice on the well-head again, aloud, which nobody has done.*
+DOLLY. Declared a hazard. Abated.
+*She drops the pump handle.*
+DOLLY. I'm a hazard, am I.
+*By nightfall the Yard has put its bedding on the cobbles and set out its chairs in rings, and a boy is chalking, on the notice, in large letters, MOVED.*
+(15 minutes) (gasketWarned)
+---
+SCENE dolly-notice with dolly
+> [id dolly_notice] [once] Ask Dolly about the notice on the well
+DOLLY. Nobody reads. The clerk who pasted it said it was for the sanitary inspector, and we've no sanitary inspector, so we took it as a compliment.
+---
+SCENE prewitt-bed with prewitt
+> [id prewitt_bed] [once] [if you know d_prewitt_met] [unless prewittBed] Ask whether the Phoenix keeps a bed for the adjusters it sends for
+*Prewitt looks at you, and at the shawl, and at you.*
+SEDLEY. It does not. It ought. A guest is owed a bed; it is the oldest rule of the trade, older than the marks.
+*He takes eight coin from a drawer, counts it twice, and pushes it across the desk with one finger, as if it might be hot.*
+SEDLEY. Mrs Pudsey at the Hen will not ask you for a reference. Do not tell Ottoline I did this. She would think I was ill.
+(prewittBed) (8 gold more)

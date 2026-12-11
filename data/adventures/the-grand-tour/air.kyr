@@ -14,11 +14,6 @@ Module sennet "The Grand Tour" {
   Rule air_leave when (halyardLeave(party) or travelsWith(aubrey, party) or following(aubrey, party)) and not keyholder(party, air_bar) { Assert keyholder(party, air_bar). }
   Rule seal_broken when state(air_bar, broken) and not sealBroken(party) says "Somewhere behind you on the Promenade a footman shouts." { Assert sealBroken(party). Increase talk(party) by 1. }
   Relation sealBroken(group).
-  Observe threshold_air at air_threshold when true "Through the arch, and there is nothing under your feet, and you do not fall. You stand on air, as on a floor of glass that is not there, and below you, a very long way below, cloud, and below the cloud, more sky. Wind goes past you in every direction at once, warm and cold, carrying voices. All the voices are talking about something.".
-  Observe gallery_scene at gallery when true "The Gallery of Winds is a long hall made of nothing, a hall you know is there by the way the wind goes round its pillars. The sylphs of the Air are in it, a great many of them, slight and quick and nearly transparent, talking, all of them, all the time, in voices that go past you and come back from behind. Every word said anywhere in the hall is said everywhere in it a moment later.".
-  Observe gallery_talk at gallery as ambience when inAir() "In the voices going past, you hear, over and over, the same few things: who the Rector of the House of Doors is dining with, what the Mottram boy said about his tailor, and your own name, which nobody here has been told.".
-  Observe eyrie_scene at eyrie when true "The eyrie of the North Wind is the top of the sky: blue going to black, stars in the day, cold enough to hurt. There is nothing here but the wind, and the wind is a person: a tall pale shape with hair of snow streaming from it, who has been looking out over the edge of the world at nothing for a very long time.".
-
   Person sylphs "the sylphs of the Gallery" at gallery {
     Role "the sylphs of the Air, a great many, all talking". Ancestry sylph. Numbers 5. Calling mage. Level 3. Peaceable. Pronouns they.
     Greets "A sylph comes past you, turns round in the air, comes back, and looks at you very close, as a bird does. 'Oh, it's you!' they say. 'We've heard all about you. Have you heard what they're saying about you?' They do not wait for an answer. 'Neither have we. Tell us something.'".
@@ -62,16 +57,9 @@ Module sennet "The Grand Tour" {
     Says "'We know!' they cry, all of them, enchanted. 'But nobody's ever said it! Out loud! In the Gallery!' And they are off, saying it, out loud, in every direction, all the way down.".
     On discuss { Assert heardOf(sylphs, keel_petal). Increase talk(actor) by 2. }
   }
-
   // ── Prince Tramontane, the North Wind ─────────────────────────────────────────────────────────────────────────────
   Passage eyrie_rise "the updraught" is path between gallery and eyrie taking 5 minutes
     opening when talk(party) >= 3 or following(imogen, party) "The north wind will not let you up: it puts you back down in the Gallery like a leaf. The sylphs say he receives only whoever is most talked of.".
-  Person tramontane "Tramontane" at eyrie {
-    Role "the North Wind, a prince of the Air, with hair of snow". Ancestry sylph. Calling mage. Trait conjurer. Level 10. Peaceable. Pronouns he. Manner grim.
-    Wants air_petal_kind. Wants ysabeau_letter_kind.
-    Greets "The tall pale shape turns from the edge of the world, slowly, and looks at you, and you are cold to the bone. 'They talk of you,' says the North Wind. His voice is the sound of a wind round a house at night. 'Down there, and up here. So you are let up.' He looks at you longer. 'You have come from Sennet. You smell of the sea.' And then, after a long time: 'Is it still there? The hill?'".
-    Greets again "The North Wind turns his head to you, and the cold comes with it.".
-  }
   Relation tramontaneHeard(group).
   Topic tramontane_ysabeau with tramontane "Tell the North Wind the hill is still there, and ask him about Ysabeau" when true once {
     Says "He is silent so long the stars move. 'She came up through the arch at seventeen, on a dare, with her skirts tied up, and stood on nothing, and was not afraid. Nobody had come up for a hundred years.' The wind goes round you, softer. 'We talked a summer. I was four hundred; I was young. At the end of it she said, give me something to remember you by, and I gave her the petal. The court's petal. I had no right.' His face does not change. 'She went home and set it in the bottom of her family's hill and lifted them into the sky above the smell of fish. And the sea came in under them, and her people's people drowned in their beds. And she never came back up the arch. Not once.' He looks at the edge of the world. 'She used it as a lever. I gave her my heart and she used it as a lever.' A pause. 'I have blown cold since. You will have noticed.'".
@@ -103,9 +91,5 @@ Module sennet "The Grand Tour" {
     Time 1 minute.
     On success { Spend wind_jar_kind from actor. Give north_jar to actor. }
     Result "The North Wind gets into the jar the way it gets into everything, and you stop it, and the glass goes white with frost in your hands and pulls a little upward. The tall pale shape at the edge of the world does not turn round.".
-  }
-  Topic tramontane_feather with tramontane "Ask the North Wind what he will give whoever brings his gift home" when (airHome(sennet_bay) or giftRenewed(sennet_bay)) and at(north_feather, offstage) once {
-    Says "He takes a feather out of the air, or out of himself; it is hard to tell. 'Carry this,' he says. 'Whoever carries it does not fall.' He gives it you. 'It seemed to me a thing somebody in your city should have.'".
-    On discuss { Give north_feather to actor. }
   }
 }

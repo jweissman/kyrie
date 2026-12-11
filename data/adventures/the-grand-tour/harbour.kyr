@@ -20,7 +20,6 @@ Module sennet "The Grand Tour" {
   Observe quay_scene at quay when true "The Quay: granite, wet, smelling of weed and tar and frying. Boats tied two deep. Eel barrows, lobster pots, a gull standing on a bollard with the air of having been appointed to it. Looking up from here, Cloudgate is directly overhead, and its underside is rock, brown and hanging, like the bottom of a turnip pulled out of the ground.".
   Observe fish_stairs_scene at fish_stairs when true "The Fish Stairs go down off the end of the Quay into the bay: green granite, worn hollow in the middle, going down and down under the water until the light gives up on them. A brass plate is let into the third step from the bottom of the dry ones: BY ORDER: NO PERSON OF THE SEA ABOVE THIS STEP. MCCXI.".
   Observe taproom_scene at taproom when true "The Sounding Line is low, and dark, and full of fishermen. A sounding-lead the size of a child's head hangs over the bar on its line, and every so often somebody pats it for luck without looking. The window looks straight out across the bay at nothing but water and, above the water, the underside of Cloudgate.".
-
   // ── The bell under the water ──────────────────────────────────────────────────────────────────────────────────────
   // Lir's church went down with the lower town, and its bell is still in the tower, under the bay. At each turn of the
   // tide, morning and evening, it rings. The harbour says it is the drowned. It is the merfolk children, who think it
@@ -30,18 +29,8 @@ Module sennet "The Grand Tour" {
   Observe bell_heard at quay as sound when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) "Out in the bay, under the water, a bell is ringing: slow, deep, a long way down, as if someone had rung it in a dream. On the Quay nobody looks up, and everybody stops.".
   Observe bell_heard_stairs at fish_stairs as sound when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) "Under your feet, under the stairs, under the water, a bell rings: slow, and deep, and very far down.".
   Observe bell_heard_line at taproom as sound when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) "Through the window, out of the bay, a bell rings under the water. The fishermen at the bar stop talking until it has done.".
-
   // ── Old Bethan ────────────────────────────────────────────────────────────────────────────────────────────────────
   Kind eel_basket_kind "a basket of live eels" is gear worth 2 weighing 2 described "A wicker creel of live eels under a wet sack, heavy and moving, from Old Bethan's barrow. Eels are what the harbour lives on, and what lives on the harbour.".
-  Person bethan "Old Bethan" at quay {
-    Role "an eel-wife, at a barrow of live eels" when not bethanAtPeace(bethan).
-    Role "an eel-wife, who has slept" when bethanAtPeace(bethan).
-    Ancestry human. Peaceable. Pronouns she. Manner acerbic.
-    Sells rations for 1 coin from 6.
-    Sells eel_basket_kind for 2 coin from 4.
-    Greets "A small old woman in three shawls looks up from a barrow of live eels, and looks at your boots, and says: 'Eel pie. A penny. You'll not get better in Sennet and you'll get worse up there.' She jerks her head at the sky without looking at it.".
-    Greets again "'Eel pie,' says Old Bethan, which is how she says good morning, and then, because she has had time to think: 'There's a boy been asking after you up the steps. Ate two. Didn't pay for either. I said you'd settle.'".
-  }
   Relation bethanAtPeace(group). Relation bethanFriend(group).
   Rule bethan_quay when hour(clock) >= 8 and hour(clock) < 18 and not at(bethan, quay) { Assert at(bethan, quay). }
   Rule bethan_eve when isaEve() and not at(bethan, quay) { Assert at(bethan, quay). }
@@ -84,7 +73,6 @@ Module sennet "The Grand Tour" {
   Rule bell_for_ned at quay when bellForNed(sennet_bay) and bethanWaiting(bethan) and hour(clock) == 18 and not bellRungForNed(sennet_bay)
     says "At the turn of the evening tide the harbour goes quiet, the way it does, and out in the bay under the water the bell rings once: slow, and deep, and a long time dying. Then nothing. Old Bethan is standing at the edge of the Quay in her three shawls with her hands folded. 'Ned Saltash,' she says, not loud, to the water. Then she turns round and goes home, with the barrow, at six in the evening, which nobody on the Quay has seen her do since January." {
     Assert bellRungForNed(sennet_bay). Assert bethanAtPeace(bethan). Assert bethanFriend(bethan). Assert bellStopped(sennet_bay). Retract at(bethan, quay). Assert at(bethan, offstage). }
-  Rule bell_rung_away when bellForNed(sennet_bay) and hour(clock) == 18 and not bethanWaiting(bethan) and not bellRungForNed(sennet_bay) { Assert bellRungForNed(sennet_bay). Assert bellStopped(sennet_bay). }
   Topic bethan_stopped with bethan "Tell Old Bethan the bell will not ring again" when bellStopped(sennet_bay) and not bellRungForNed(sennet_bay) and not bethanFriend(bethan) once {
     Says "'Won't it.' She listens, as if it might. 'Well.' She kills an eel. 'Well, that's something.' And then, not looking at you: 'Who'll I think of, at the turn, then?' She doesn't wait for an answer.".
     On discuss { Assert bethanFriend(bethan). }
@@ -103,21 +91,12 @@ Module sennet "The Grand Tour" {
     Result "You take her to the edge of the Quay, where the steps go down, and say the words for those the sea keeps: the old ones, that the harbour has half forgotten, about the deep and the returning path and a light left in the window. She says them after you, the bits she knows, with her eyes on the water. When you have finished she stands a while. 'He'll hear that,' she says. 'Better than any bell.' And then, at the turn of the tide, as if it had been waiting for her, the bell under the bay rings, slow and deep, and Old Bethan laughs out loud for the first time since January. 'There,' she says. 'That's him saying goodnight.'".
   }
   Relation bethanRite(group).
-  Observe bethan_asleep_after at quay when bethanAtPeace(bethan) and at(bethan, quay) "Old Bethan is asleep on an upturned crate behind her barrow, with her mouth open, in the sun. The harbour is stepping round her.".
   // What the words on the drowned church door are: the harbour remembers, Bethan's family above all.
   Topic bethan_mercy with bethan "Ask Old Bethan about the words cut on the drowned church door" when bethanFriend(bethan) and knows(actor, door_words) once {
     Says "'Mercy on us.' She says it straight away, the way you'd say your own address. 'Jinny Saltash cut that. My gran's gran's sister. The sexton's girl. They were in Lir's church when the water came, because the church was highest, and it came up the nave anyway, and she got up on the porch and cut that in the door with a fish-knife while it came. They found the knife on the Quay in the morning and nothing else.' She looks at the water. 'It's what you say, on the Quay, when the sea's up. Mercy on us. We say it without thinking.' She looks at you. 'Why?'".
     On discuss { Assert knows(actor, mercy_meaning). }
   }
   Discovery mercy_meaning "MERCY ON US, cut in the drowned church door, was cut by Jinny Saltash, the sexton's girl, with a fish-knife, as the sea came up the nave on the night of the Whelming. It is what the harbour still says when the sea is up.".
-
-  // ── Peg Arklow and the Sounding Line ───────────────────────────────────────────────────────────────────────────────
-  Person peg "Peg Arklow" at taproom {
-    Role "the landlady of the Sounding Line". Profession innkeeper. Ancestry human. Peaceable. Pronouns she. Manner jovial.
-    Sells rations for 2 coin from 8.
-    Greets "A broad woman with her sleeves rolled pulls you a pint before you ask for it. 'There. You've the look of the coast road.' She jerks her head at the window and Cloudgate in it. 'Not going up there, are you? Nobody goes up there but the laundry and the Tourists, and the laundry comes back.'".
-    Greets again "'There you are,' says Peg Arklow, and pulls you a pint, and pushes a folded paper along the bar under the glass without looking at it. 'Left by a man in a good coat. He said you would know. I said I did not hold with notes. I held it anyway.'".
-  }
   Topic peg_tour with peg "Ask Peg Arklow about the Grand Tour" when true once {
     Says "'Oh, the Tour.' She polishes a glass with great contempt. 'The Rector's proclaimed it. First in two hundred years. Whoever brings her the four petals of the Rose gets to go first through the Door of Doors, up in her tower, which opens on anywhere.' She holds the glass to the light. 'Anywhere. The town's full of rich boys from up there with bear-leaders, and boys from three countries off with fathers' money, buying fire-cloaks off Ollerenshaw.' She puts the glass down. 'You enter at the House, on the headland. She sees you herself, they say. Charming woman. Makes you feel you've been waiting all your life to be talked to.'".
     On discuss { Assert knows(actor, tour_known). }
@@ -133,40 +112,13 @@ Module sennet "The Grand Tour" {
     On discuss { Assert knows(actor, lifting_known). }
   }
   Discovery lifting_known "Two hundred years ago Lady Ysabeau Halyard came back through the Air Door with something that lifted Halyard Hill, the top of old Sennet, into the sky with its houses: Cloudgate. The sea came into the hole it left, and the lower town drowned in an hour. Cloudgate keeps the night as the Lifting, with lanterns; the harbour keeps it as the Whelming, with candles on the water.".
-
-  // ── Ha'penny and the third step ───────────────────────────────────────────────────────────────────────────────────
-  // A merfolk child comes up the Fish Stairs at the morning and evening tides to sell cockles to the harbour children,
-  // to the third step, which is as far as the Bylaw lets her. She wants to go to the Glass Market and buy a present.
-  Person hapenny "Ha'penny" at drowned_street {
-    Role "a merfolk child with a basket of cockles" when not hapennyUp(hapenny).
-    Role "a merfolk child in a fish-basket, delighted with everything" when hapennyUp(hapenny).
-    Ancestry undine. Peaceable. Pronouns she. Manner cheerful.
-    Greets "A merfolk child is sitting on the third step from the bottom of the dry ones, with her tail in the sea and a basket of cockles in her lap: green-skinned, freckled with silver, with gills under her ears like the gills of a fish, which open and shut when she is interested, which is always. 'Cockles,' she says. 'Ha'penny a scoop. That's my name too. Ha'penny. What's yours?'".
-    Greets again "'It's you!' says Ha'penny, and her gills go.".
-    Joins "Ha'penny grips the rim of the basket with both hands, like a queen in a carriage. 'Go on, then,' she says. 'Before the fat man looks.'".
-    Leaves "Ha'penny flicks her tail once and is gone into the green, the way the merfolk go: not leaving, just not there." to drowned_street.
-  }
   Relation hapennyUp(group). Relation hapennyWish(group). Relation hapennyShopped(group). Relation hapennyInvites(group).
   Query stairsTide() means (hour(clock) >= 7 and hour(clock) < 10) or (hour(clock) >= 16 and hour(clock) < 18).
-  Rule hapenny_up_stairs when stairsTide() and begun() and not hapennyUp(hapenny) and not following(hapenny, party) and not at(hapenny, fish_stairs) { Assert at(hapenny, fish_stairs). }
-  Rule hapenny_down when not stairsTide() and not hapennyUp(hapenny) and not following(hapenny, party) and not at(hapenny, drowned_street) { Assert at(hapenny, drowned_street). }
-  Observe hapenny_on_step at fish_stairs when at(hapenny, fish_stairs) and not hapennyUp(hapenny) "On the third step from the bottom, exactly on the brass plate, as if to make a point, a merfolk child sits with a basket of cockles and her tail in the water.".
   Topic hapenny_wish with hapenny "Ask Ha'penny what is up the stairs that she wants" when true once {
     Says "'The market.' She says it the way other children say Midsummer. 'The glass one. Where everything's glass and the light's in the bottles.' She looks up the stairs, all the way up, to where they turn the corner onto the Quay. 'I want to buy a present. With my own pearl.' She shows you: a pearl the size of a pea, in her fist. 'For Mercy. She's gone funny. She smiles at nothing all day and won't come to the shoals.' Her gills shut, offended. 'But it's above the plate. The fat man with the telescope says five coin to anybody who brings me.' She considers you. 'Have you got five coin?'".
     On discuss { Assert hapennyWish(hapenny). Assert knows(actor, third_step). }
   }
   Discovery third_step "By the Harbour Bylaw of 1109 no merfolk may come above the third step of the Fish Stairs, on pain of five coin to whoever brings them. Ha'penny, a merfolk child, wants to go up to the Glass Market and buy a present for Mercy with her own pearl.".
-
-  // ── Mr. Pumphrey, the Harbourmaster ───────────────────────────────────────────────────────────────────────────────
-  Person pumphrey "Mr. Josiah Pumphrey" at pumphrey_office {
-    Role "the Harbourmaster of Sennet, with a brass telescope and the Bylaws under his arm". Ancestry human. Peaceable. Pronouns he. Manner proud.
-    Greets "A stout man in a blue coat with brass buttons, a brass telescope and a bound copy of the Harbour Bylaws, looks at you through the telescope from four feet away, and then lowers it. 'Josiah Pumphrey,' he says. 'Harbourmaster. If you have business on the Quay, I am the Quay.'".
-    Greets again "'Ah,' says Mr. Pumphrey, and consults the Bylaws, in case. 'There is a new bylaw,' he says, with pride and a hint of dread. 'About boats that arrive from nowhere. It was drafted on your account, in a sense. I have not been able to find the clause that says what to do about you.'".
-  }
-  Rule pumphrey_office_hours when hour(clock) >= 8 and hour(clock) < 12 and not at(pumphrey, pumphrey_office) { Assert at(pumphrey, pumphrey_office). }
-  Rule pumphrey_patrol when hour(clock) >= 13 and hour(clock) < 18 and not at(pumphrey, fish_stairs) { Assert at(pumphrey, fish_stairs). }
-  Rule pumphrey_dines when ((hour(clock) >= 12 and hour(clock) < 13) or (hour(clock) >= 18 and hour(clock) < 21)) and not at(pumphrey, taproom) { Assert at(pumphrey, taproom). }
-  Rule pumphrey_bed when (hour(clock) >= 21 or hour(clock) < 8) and not at(pumphrey, offstage) { Assert at(pumphrey, offstage). }
   Topic pumphrey_bylaw with pumphrey "Ask Mr. Pumphrey about the brass plate on the third step" when true once {
     Says "'Bylaw Eleven-oh-Nine.' He opens the book without looking, at the page, which is worn grey. 'No person of the sea above the third step of the Fish Stairs, on pain of five coin to whoever brings them.' He closes it. 'Since the Whelming. The sea came up into the town once, and the town decided it would be the one to say how far, after.' He polishes the telescope. 'They trade at the third step. Proper. Orderly. Nobody on the Quay has a word against them. Below the plate.'".
     On discuss { Assert knows(actor, third_step). }
@@ -204,20 +156,7 @@ Module sennet "The Grand Tour" {
     }
     Result "She weighs about as much as a wet dog, and she is in the fish-basket before you have finished lifting it, with her tail curled round under her and her arms over the rim, and her gills going like bellows. Up the stairs, past the brass plate (she leans out to spit on it), along the Quay, where every head turns, up the Haul, and into the Glass Market, where she sees the bottles with the light moving in them and says nothing at all for the first time since you met her.".
   }
-  Rule hapenny_fined when hapennyUp(hapenny) and not pumphreyRelents(pumphrey) and not fined(party) and pumphreyWatching()
-    says "Behind you on the Quay a whistle goes, and Mr. Pumphrey comes along it at a pace he has not used in years, with the Bylaws open. 'Bylaw Eleven-oh-Nine!' he says. 'Five coin!' And he holds out his hand, and the Quay, which loves a fine as it loves a wedding, watches you pay." {
-    Assert fined(party). Decrease quantity(party, gold) by 5 or to nothing. }
   Relation fined(group).
-  Observe hapenny_market at glass_market when hapennyUp(hapenny) and following(hapenny, party) and not hapennyShopped(hapenny) "In her fish-basket Ha'penny is looking at everything at once: the bottles with the light in them, the glass floats, a stall of hand-mirrors, the crier's board, a dog. The stallholders have stopped crying their wares to look at her, and she at them.".
-  // At Prue Quickly's she buys her present with her pearl (lamp.kyr), and on the way back says what it is for.
-  Topic hapenny_gossip with hapenny "Ask Ha'penny why Mercy needs a present" when hapennyShopped(hapenny) and not knows(actor, sky_man) once {
-    Says "'Because she's gone soft.' Ha'penny holds the mirror up and looks at herself in it and makes a face. 'She caught a man. Out of the sky. He came down through the cloud in the fog like a gannet, twelve nights ago, and she caught him before the bottom got him, and took him to the air-bell, and she keeps him there, and feeds him, and he's broken his leg, and he reads books, and she won't come to the shoals.' She puts the mirror against her chest. 'Gran says he's a dry man and no good. I've seen him. He's all right. He talks to me.' She looks at you sideways. 'Don't tell. It's a secret. Everybody knows.'".
-    On discuss { Assert knows(actor, sky_man). }
-  }
   Discovery sky_man "Twelve nights ago, in the fog, a man came down out of the sky into the bay, and Mercy, a merfolk girl, caught him before the bottom did, and keeps him in an air-bell in the Whelm. He has broken his leg, and reads books. The merfolk all know.".
-  Topic hapenny_home with hapenny "Take Ha'penny back down to the Fish Stairs" when hapennyUp(hapenny) and hapennyShopped(hapenny) once {
-    Says "She is quiet on the way back, holding the mirror. At the third step she slides out of the basket and into the water to the shoulders and turns round. 'You can come to supper,' she says. 'In the Guildhall. Gran won't mind. She will, but she won't.' She looks at the stairs going down into the dark. 'You need breath to come. I can give you some. Mine doesn't last long. I'm little.' And she ducks, and is gone, and the mirror flashes once, going down.".
-    On discuss { Retract hapennyUp(hapenny). Retract following(hapenny, party). Assert at(hapenny, drowned_street). Assert hapennyInvites(hapenny). Retract at(actor, glass_market). Assert at(actor, fish_stairs). Assert knows(actor, supper_asked). }
-  }
   Discovery supper_asked "Ha'penny has asked the company to supper in the drowned Guildhall, at the table of her grandmother, the merfolk matriarch.".
 }

@@ -1,0 +1,30 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+EVENT oil_burns when reachedAt(tide) > 0 and watch(clock) >= oilTick(lamp) + 6 and oil(lamp) > 0
+(Decrease oil(lamp) by 1 or to nothing.) (Set oilTick(lamp) to watch(clock).)
+---
+EVENT lamp_goes_low when oil(lamp) < 4 and oil(lamp) > 0 and not state(lamp, low)
+(lamp is low) (Set lowSince(lamp) to watch(clock).)
+---
+EVENT lamp_goes_out when oil(lamp) <= 0 and not state(lamp, out)
+(lamp is out)
+---
+EVENT lamp_brightens when oil(lamp) >= 4 and not state(lamp, bright)
+(lamp is bright)
+---
+EVENT orrin_fills when orrinPost(orrin) and oil(lamp) < 6 and refills(lamp) > 0
+(Increase oil(lamp) by 4.) (Decrease refills(lamp) by 1.)
+---
+SITUATION seddon-store at lamp_room
+[id seddon_store] [if orrin is at lamp_room] [when orrinPost(orrin) and oil(lamp) < 3] *Seddon turns the empty oil-can in his hands. 'I don't go in the store after dark,' he says. 'The hatch.' He does not say whose errand that makes it.*
+[id cord_pulled] [if orrin is at lamp_room] [when bellRecent() and lastRang(tide) > 0] *Seddon has the bell-cord in his fist, and pulls to a count he does not say. Far out on the east point the bell answers.*
+---
+// The company may ring once between noons: the weights that drive the lens drive the bell, and the oil goes with it.
+EVENT bell_rested when hour(clock) >= 12 and hour(clock) < 13 and ringN(tide) > 0
+(Set ringN(tide) to 0.)
+---
+EVENT orrin_rings when orrinPost(orrin) and dark() and state(tide, high) and watch(clock) >= lastRang(tide) + 10 and not bellRecent()
+*From the east point the bell begins: slow, evenly, a stroke to every breath.*
+(Set bellUntil(tide) to watch(clock) + 4.) (Set lastRang(tide) to watch(clock).)

@@ -1,0 +1,9 @@
+Module borrowedbell "The Borrowed Bell" {
+  Company party "You" of 1 at road.
+  Entity cavel: group "Brother Cavel, a copyist who buys and sells old rubbings.".
+  Entity bell_borrowing: fact "A copyist carried the bell's mark.".
+  Entity bell_road: fact "The missing pieces went to Bell Landing.".
+  Entity cavel_returns: fact "Cavel chose to return to the priory road.".
+  Entity cavel_keeps: fact "Cavel chose to preserve the copies.".
+  Initially Set quantity(party, gold) to 10. Initially Set quantity(party, rations) to 2.
+}

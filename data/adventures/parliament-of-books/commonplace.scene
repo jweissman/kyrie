@@ -1,0 +1,50 @@
+---
+cast: lexicon (the Black Lexicon of Oddny Vask)
+id: calamy
+title: A Parliament of Books
+description: The Commonplace: the country where Calamy's Sewn books go home. Its ground is the marginalia of every reader; its light is attention; its blight is the foxing of the unread; its roads are sentences.
+---
+THING first_words: the first words, at wellhead
+TURNING. The first words wait in the basin to be read, if anyone will lean over and look.
+---
+SITUATION vask-foot-scene at vask_foot
+*At the end of the black-letter road a tower stands up out of the paper, black, narrow, windowless, its stones cut with letters so heavy and ornate they are hard to read and harder to look at. Three great chains come out of its top and go away across the sky in three directions, taut, humming.*
+---
+SITUATION vask-top-scene at vask_top
+[id vask_top_scene] [when not lexiconFreed(lexicon)] *The top of the tower is a single round room with no roof, and in the middle of it, held off the floor by three chains that run from its spine to the three corners of the sky, hangs the Lexicon: a book as big as a door, bound in something dark, open, its pages turning by themselves slowly, as if it were looking for something.*
+[id vask_top_freed] [when lexiconFreed(lexicon)] *The top of the tower is empty. Three cut chains hang slack from the corners of the sky.*
+---
+SITUATION chamber-scene at chamber
+*A chamber with no walls and no roof, open to the beams, and its floor is the Great Roll of Pleas: unrolled, enormous, a road of old yellow skin a hundred paces wide covered in crabbed writing and red capitals, going away in both directions further than you can see. Down its middle runs a line of seats, each different: a high-backed chair, a little stool, a slab of black stone with three ring-bolts in it, a bed of herbs, a doorstep, a heap of loose pages. In front of the seats, set into the floor of the Roll itself, a long brass plate engraved THE ORDER PAPER.*
+---
+PERSON catalogue: the Catalogue of the Founders, at reading_room
+Role "a cliff of little drawers, and a voice". Peaceable. Pronouns it. Manner stoic.
+CATALOGUE (says the voice from the drawers) (all of them at once). Reader.
+*A card flutters down from very high up, considers you, and flies up again.*
+CATALOGUE. State your business. Do not pull out any drawers. They are in order.
+---
+// The Errata: corrections, given form, who find what is not on the books and set it right.
+PERSON errata: the Errata, at reading_room
+Role "corrections, in red ink, three of them". Species erratum_kind. Level 1. Numbers 3. Peaceable.
+WARNS:
+*Three small red figures come out from among the stalls, sharp as pen-nibs, and stand in your way.*
+ERRATA (says the first). Unentered.
+ERRATA (says the second). Not on the books.
+ERRATA (says the third) (and they all three raise their nibs). Correct.
+COMES:
+*The Errata come at you to correct you.*
+PLEADS:
+*The Errata blot, and run, and are gone into the stalls, leaving red smears on the paper.*
+---
+EVENT errata_find once when at(party, remainder_market) and not standing(party) and not crakeWith(party)
+(errata to remainder_market) (Retract peaceable(errata).)
+---
+EVENT errata_beaten when routed(errata) and not erratiBeaten(party)
+*The Errata blot and run. Somewhere among the stalls a stall-keeper laughs.*
+(erratiBeaten) (Assert peaceable(errata).) (errata to reading_room)
+---
+// The Remainder Market, where the price of anything is a reading.
+PERSON remainderman: the Remainderman, at remainder_market
+Role "a broker of unsold books, himself a book of trade tables". Peaceable. Pronouns he. Manner jovial.
+*A stout ledger in a waistcoat, with a pencil behind where his ear would be, spreads his covers.*
+REMAINDERMAN (CONT'D). A reader! Alive! Welcome, welcome to the Remainder Market. Everything you see is for sale, and everything is priced in readings: a page aloud, an hour aloud, the whole thing aloud to the end. Some of my stock hasn't been read since the Fallow campus went under the sea.

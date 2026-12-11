@@ -1,0 +1,55 @@
+---
+id: ombra
+title: The Book of Faces
+---
+EVENT rg_porch_clears when rg_blind_porch(party) and watch(clock) >= rg_porch_end(party)
+(no longer rg_blind_porch)
+---
+EVENT rg_grating_clears when rg_blind_grating(party) and watch(clock) >= rg_grating_end(party)
+(no longer rg_blind_grating)
+---
+EVENT rg_runs_clears when rg_blind_runs(party) and watch(clock) >= rg_runs_end(party)
+(no longer rg_blind_runs)
+---
+EVENT rg_wild_set when rg_ranger(party) and hr_reeds_kept(party) and not hr_garden_deal(party) and not rg_wild(party)
+(rg_wild)
+---
+EVENT rg_tended_set when rg_ranger(party) and hr_garden_deal(party) and not rg_tended(party)
+(rg_tended)
+---
+EVENT rg_lone_set when rg_ranger(party) and hr_reeds_sunk(party) and not hr_garden_deal(party) and not rg_lone(party)
+(rg_lone)
+---
+EVENT rg_feather_taken_rule when carries(party, rg_feather) and not rg_feather_taken(party)
+*It comes up out of the water into your hand as if it had been waiting to, and for a moment, across the pool, the old heron lifts her head and looks at you with one round yellow eye, and puts it back on her shoulder.*
+(rg_feather_taken) (rg_feather_gone)
+---
+// ── Withy's lesson, and the vigil ──────────────────────────────────────────────────────────────────────────────────
+// A heron's stillness is the one technique in the Heronry, and Withy has been watching it for thirty years. It is the
+// ranger's own at the third level; to a ranger who has not come to it, it is the old heron's gift.
+EVENT rg_reed_teaches once when state(heron, hr_standing) and rg_ranger(party)
+(Assert teaches(withy, hide).)
+---
+EVENT rg_ready_heron when state(heron, hr_standing) and not rg_feather_taken(party) and not handReady(party, hand_heron)
+*The old bird stands in the pool like a sheet drawn off a face, and it comes to you, quite quietly, what a crowd would take her for.*
+(Assert handReady(party, hand_heron).)
+---
+EVENT rg_ready_pip when ci_asked(party) and ci_candle(party) and ci_told_warden(party) and ci_trust(pip) >= 3 and not handReady(party, hand_heron)
+*It comes to you that what a nine-year-old has told you, in the dark of the den, is a sentence that could be said in a hall, aloud, to everyone, by him, if he were asked.*
+(Assert handReady(party, hand_heron).)
+---
+// ── What became of them ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT rg_fate_flown once when newsHour() and rg_heron_flown(party)
+*Of the old heron: she went up through the Chapel roof on the ninth night and was seen at dawn on the Candle bridge, on one leg, looking at the water, like something that had been asked a question and was considering it. The Drip says it was the Registrar. The Post says it was a heron. She is in the pool by the Ninth Bell on the tenth, as a matter of fact, standing, to the knee, with her head on her shoulder, and Mistress Withy rings the bell.*
+---
+EVENT rg_fate_spoke once when newsHour() and rg_pip_spoke(party)
+*Of Pip Treen, at the Drawing: he said it, in the Urn Hall, aloud, at nine years old, before the nineteen Offices, and then sat on a step with a candle. He is not Named. He is not Faced. The Concord has not decided what to do with a child who has said a thing in public, and so, for the present, has done nothing at all, which in Ombra is the greatest kindness it has.*
+---
+EVENT rg_fate_wild once when newsHour() and rg_wild(party)
+*Of the ranger of the Heronry: in the reeds the company told Mistress Withy to hold the Writ, and the Writ held, and the reeds are the herons' to this day; and the six hundred of the Drip are somewhere else, which is a thing a keeper of the wild must learn to bear, and finds, in the evenings, that she cannot.*
+---
+EVENT rg_fate_tended once when newsHour() and rg_tended(party)
+*Of the ranger of the Heronry: in the reeds the company told Mistress Withy that the wild is mended best by those who live beside it, and the west reeds are a street, and the east reeds a pond, and the old heron stands in it, in sight of a good many windows. It is not the wild. It is, in the Drip's view, a good deal better than that.*
+---
+EVENT rg_fate_lone once when newsHour() and rg_lone(party)
+*Of the ranger of the Heronry: the reeds went to the Exchange, in the end, to the stake and the chain, and the ranger who had read a whole city off its walls could not read the one thing that would have kept them. Mistress Withy has not asked her what she is for again.*

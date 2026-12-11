@@ -1,4 +1,4 @@
-import { MercyPhrases, SceneTold, SceneVoice, type Beat, type SceneNames } from 'kyr-lang';
+import { MercyPhrases, SceneNames, SceneTold, SceneVoice, type Beat } from 'kyr-lang';
 
 // A passage of the engine's prose raised to a script's lines (scripts/scene-raise.ts): each saying a speaker's line
 // (`'It rings,' says Ysmay. 'Where …'` is `YSMAY. It rings. Where …`; `'Rabin,' she says.` is Ysmay's where she is in
@@ -51,11 +51,17 @@ export class RaisedSpeech {
     const name = m[2] ?? m[4];
     // `says {steward}`: a name the world fills in as it tells, not one a cue can write (it would be told as {STEWARD}).
     if (name && /[{}]/.test(name)) { return undefined; }
-    const known = name && names.speaker(name.toUpperCase());
+    const described = name && this.isDescribed(name, names);
+    const known = name && !described && names.speaker(name.toUpperCase());
     // `says the man on the bollard`: whoever is in view, described; `Then he says` is narration, not a tag.
     if (name && !known && !m[2]) { return undefined; }
     return { said: m[1]!, described: !!name && !known, name: known ? name : undefined, pronoun: m[3], how: m[5],
       rest: m[6] || undefined, split: !!m[7] };
+  }
+  private static isDescribed(name: string, names: SceneNames): boolean {
+    if (!/^(?:the|a|an)\s/i.test(name)) { return false; }
+    const bare = SceneNames.ident(name);
+    return !names.cast.some(n => [n.name, ...n.also].some(x => SceneNames.ident(x) === bare));
   }
   private static beats(text: string, names: SceneNames, withWho?: string): Raised[] | undefined {
     const r: Reading = { names, voice: new SceneVoice(names, withWho), parts: this.parts(text), out: [] };
@@ -102,7 +108,7 @@ export class RaisedSpeech {
   private static cue(id: string, names: SceneNames, written?: string): string | undefined {
     if (id === 'you') { return 'YOU'; }
     const parts = names.cast.find(c => c.id === id)?.name.split(/[\s,]+/) ?? [];
-    const cue = (written ?? parts.find(p => !p.endsWith('.')) ?? '').toUpperCase();
+    const cue = (written ?? parts.find(p => !p.endsWith('.') && !/^(the|a|an)$/i.test(p)) ?? '').toUpperCase();
     return names.speaker(cue)?.id === id ? cue : undefined;
   }
   private static narration(r: Reading, text: string): void {

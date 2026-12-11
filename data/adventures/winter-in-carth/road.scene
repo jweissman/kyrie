@@ -1,0 +1,106 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+// ── Ninian Hern ───────────────────────────────────────────────────────────────────────────────────────────────────
+// Sixty. For thirty years the most sought-after proxy in Gaunt: he has fasted, knelt, walked and kept vigil for half
+// the Guildhall. Last winter he was offered the Cold Vigil, forty nights of no fire, for a blood-fault, and refused it;
+// and then he began to say on the Minster steps that he had repented for a hundred men and been sorry for none of
+// them, and neither had they, so who had been forgiven? He is walking to his trial of his own will, because he wants to
+// say it in the Minster. He is funny, coarse, vain of his feet, generous, ill, and sometimes wrong.
+PERSON hern: Ninian Hern, at cross_road
+Role "a barefoot old man in a frieze coat, ignoring a cough" when not hernGaoled(hern) and not hernCoat(hern) and not hernKersey(hern) and not at(hern, chapter_house).
+Role "a barefoot old man in his shirt, grey as ash, with a cough that has stopped being ignorable" when not hernGaoled(hern) and hernCoat(hern) and not hernKersey(hern) and not at(hern, chapter_house).
+Role "a barefoot old man in a new grey coat, coughing, and pleased with the world" when not hernGaoled(hern) and hernKersey(hern) and not at(hern, chapter_house).
+Role "a barefoot old man in a warm cell, in a new grey coat of the Penitentiary's kersey, sitting on the end of the bed with his feet to the fire" when hernGaoled(hern) and not at(hern, chapter_house).
+Role "a barefoot old man in a new grey coat, standing on a square of different stone with his hands behind his back" when at(hern, chapter_house).
+Ancestry human. Calling commoner. Level 3. Peaceable. Pronouns he. Manner jovial.
+*Hern is interested in you enormously, as he is interested in everything, as if you were a new kind of weather. 'Ninian Hern,' he says, as he says to everybody every time, in case they have forgotten, and holds out a hand like a root. 'Heretic. I'm expected.'*
+AGAIN:
+*Hern is pleased to see you, in the unspecific way he is pleased by doors and weather, which he would be the first to tell you is not saying much. 'Ninian Hern,' he says again, in case you have forgotten. 'Heretic. Still expected.'*
+JOINS:
+*Hern picks up his stick and falls in at your shoulder, barefoot, as if he had been waiting all morning to be asked.*
+LEAVES:
+*For now, that is the last of Hern.*
+---
+// The beadle sent to fetch him, who has frozen his foot on the march.
+PERSON beadle: Beadle Clem Sutcliffe, at cross_road
+Role "a beadle of the Penitentiary in a black gown, sitting on the ledge of the Cross with one boot off and his foot in his hat".
+Ancestry human. Peaceable. Pronouns he. Manner grim.
+*The man in the beadle's gown does not get up.*
+BEADLE (he says). You'll be going north. Everybody's going north. It's the Fast.
+*He looks at his foot, which is the colour of a candle.*
+BEADLE. I'm not. I've a commission for whoever is.
+AGAIN:
+*Beadle Sutcliffe nods at you over his foot, which is no better, and has gone from the colour of a candle to the colour of a church window.*
+BEADLE. The commission still stands. I will not trouble you with it again. I will merely say that the offer remains, and so does the foot.
+---
+// Raistrick, met by day at the Cross: the vigils' warden, in his own house, polite.
+PERSON raistrick: Raistrick, at reeve_hut
+Role "the Ash-reeve, a long quiet man in a sheepskin, the Penitentiary's warden of vigils". Ancestry human.
+Calling warrior. Level 3. Peaceable. Pronouns he. Manner stoic.
+*The man at the table closes his book on one finger, and waits. He is perfectly polite.*
+RAISTRICK (he says). Raistrick. I keep the vigils on this side of the Levels.
+AGAIN:
+*Raistrick has not opened the book, and waits, as he waited the first time, with a courtesy that gives away nothing at all.*
+RAISTRICK. You have come again to the vigil. You will find nothing has altered, Mistress. It is our principal merit.
+---
+// A company that leaves him on the drovers' road and goes on up the fell has let him go.
+EVENT hern_left when hernTesting(hern) and (at(party, fell_top) or at(party, proxy_stone))
+*Behind you, nobody calls, and nobody comes back up the drovers' road.*
+(Retract hernTesting(hern).) (Assert hernFled(hern).) (hern to limbo) (Retract acceptsEscort(hern, party).) (Retract following(hern, party).)
+---
+// Left at the Cross with nothing said, he comes along anyway: if nobody is bringing him, he will come with whoever is going.
+EVENT hern_tags_along when at(party, proxy_stone) and at(hern, cross_road) and not custody(party) and not refusedCustody(party)
+*Behind you on the road there is someone singing, badly, in a cracked old voice; and in a while the barefoot old man from the Cross comes up level with you, and nods, as if you had arranged it. 'Clem's still sitting there,' he says. 'If nobody's bringing me I'll come with whoever's going. It's the same road.'*
+(Assert acceptsEscort(hern, party).) (Assert following(hern, party).) (hern to proxy_stone)
+---
+// Told to make his own way, he does: on up the fell ahead of the company.
+EVENT hern_sent_ahead when dismissed(hern, party) and not hernGaoled(hern) and not hernFled(hern) and not hernAhead(hern) and not following(hern, party)
+(Assert hernAhead(hern).) (hern to limbo)
+---
+// Refused at the Cross, he walks on alone, and is at Carth before you, because he means to be.
+EVENT hern_at_carth when hernAhead(hern) and snowing() and not at(hern, house_place) and not hernGaoled(hern)
+(hern to house_place)
+---
+// ── Talk on the road, and anywhere he can be talked to ────────────────────────────────────────────────────────────
+SCENE hern-why-walk with hern
+> [id hern_why_walk] [once] [when not hernGaoled(hern)] Ask Hern why he is walking to his own trial
+HERN. Because it's in the Minster. Ash Day, the whole city in the nave with the ash on its foreheads. I've said it on the steps for a year, to whoever went past. I want to say it once inside, where they can't walk past.
+*He coughs.*
+NINIAN. And then they'll put me out at the Gate of Ash, I expect, and I'll walk off into the Levels like a man in a story.
+*He grins at you with three teeth.*
+NINIAN. I've always wanted to be a man in a story. Proxies never are. We're in other people's.
+> [id hern_refused] [once] [when not hernGaoled(hern)] Ask Hern what penance it was that he refused
+*Hern is quiet for a while.*
+NINIAN. The Cold Vigil. Forty nights. No fire in the house, not a spark, from Candlemas on. It's the penance for blood. Somebody in Gaunt has blood on him, and was sorry, and went to the Penitentiary, and they set it at forty nights cold, and he paid for it, and they offered it to me.
+*He spits.*
+NINIAN. I've kept cold vigils. Three. I'm the best there is. And I thought, I'll freeze forty nights so some man in a warm house needn't, and he'll be forgiven, and the blood won't be any less on the floor. And I said no.
+*He looks at his feet.*
+NINIAN. So somebody else is keeping it.
+(learn vigil_refused)
+> [id hern_gate] [once] [when not hernGaoled(hern)] Ask Hern what becomes of a man put out of Gaunt
+HERN. He walks. Out of the Gate of Ash at dusk, into the Levels, in what he stands in, and they seal the gate behind him, and that's the end of the story.
+*He thinks about it.*
+NINIAN. Last one was nineteen years since. A mason, young Thwaite, for saying the Fabric's men took the tower down at night. I fasted three days for the Fabric the week he went: a thanksgiving, for a slander stopped. A shilling a day.
+*He coughs.*
+NINIAN. Best-paid fast I ever kept. Nobody's seen him since. Nobody's looked.
+(learn last_put_out)
+> [id hern_hawise] [once] [when not hernGaoled(hern)] Ask Hern who will judge him
+HERN (as if it were a joke he had made long ago). The Lady Penitentiary. Hawise Strake. We were proxies together in the Row when we were twelve: we fasted for a fishmonger's wife, the pair of us, a week, and ate her cat's dinner on the fourth day. She went up. I stayed down. She'll put me out.
+*He looks at the snow.*
+NINIAN. She'll be very fair about it. She always was. That was the trouble.
+(learn hern_and_hawise)
+> [id hern_law] [once] [unless you know sentence_borne] [when not hernGaoled(hern)] Ask Hern whether anybody could bear his sentence for him
+*Hern stops dead in the road. Then he laughs so hard he has to hold the snow-post.*
+NINIAN. Oh, (beat) oh, you've read the canons, or you've a mind like a proxy's. Yes. Putting-out's a penance. Any penance may be borne by another.
+*He wipes his eyes.*
+NINIAN. Nobody ever has. Nobody who's put out has friends; that's why they're put out.
+*He sobers.*
+NINIAN. Don't you get ideas. I didn't walk all this way to have a stranger walk out of the Gate of Ash in my coat.
+(learn sentence_borne)
+// His cough: he says nothing of it unless asked.
+> [id hern_cough] [once] [when not hernGaoled(hern) and not hernFailing(hern)] Ask Hern about his cough
+HERN (and coughs). What cough? Thirty winters on the Minster steps. It's not the cough you want to worry about; it's the thing the cough's about.
+*He thumps his chest.*
+NINIAN. It'll do till Ash Day. After that it can do what it likes.

@@ -1,0 +1,55 @@
+---
+id: larum
+title: The Quiet in the Sky
+---
+SITUATION oven-scene at oven
+[id oven_scene] [when not breadRisen(grimbold)] *Inside the war-mantlet it is warm, and you could weep for it: an oven of siege-stones and broken bell-bronze, a long board of loaves flat and grey and hard as tiles, and a mountain of a man in an apron looking at them. A sack of Larum flour sags against the wall. The man stands over the board with his great arms folded, looking at the loaves the way a man looks at a field after hail.*
+[id oven_risen] [when breadRisen(grimbold)] *Inside the war-mantlet it is warm, and it smells of bread: real bread, brown and sour and risen, so that your mouth runs. The loaves stand on the long board in rows, round as helms, split across the top where they have opened in the heat. Dead people keep putting their heads in at the mouth of the Oven just to smell it, and going away again with their eyes shut.*
+---
+PERSON grimbold: Grimbold Ure, at oven
+Role "a berserker of Morrowhall, who bakes". Ancestry human. Calling warrior. Level 7. Peaceable. Pronouns he.
+Manner compassionate. Likeness "berserker". Wants mother_kind.
+*The mountain of a man looks round from his flat loaves, and sees your breath, and his face goes soft all over, like dough.*
+GRIMBOLD (he says). Oh. You're warm. Come in by the oven, then, you'll want it more than any of us.
+*He holds out a hand the size of a spade, covered in flour.*
+GRIMBOLD. Grimbold Ure. I was a berserker. I'm trying to be a baker. It isn't going well.
+AGAIN:
+*Grimbold Ure lifts a floury hand.*
+GRIMBOLD. In by the oven. You're blue.
+---
+SCENE grimbold-bread with grimbold
+> [id grimbold_bread] [once] [when not breadRisen(grimbold)] Ask Grimbold Ure what is wrong with the bread
+*Grimbold picks up a loaf and taps it on the board. It sounds like a roof-slate.*
+GRIMBOLD. Flour from Larum. The Runners trade for it, a sack at a time. Water from the snow. Salt. And a cup of the old dough from yesterday's, to start it, the way my father did.
+*He puts it down.*
+GRIMBOLD. It won't rise. Forty mornings. I knead it, I set it by the oven, I wait, and it lies there like a dead thing.
+*He looks at his hands.*
+GRIMBOLD. They say up here nothing rises but the dead. I never thought that was a saying about bread.
+(learn grimbold_flat)
+> [id grimbold_past] [once] Ask Grimbold Ure how a berserker comes to bake
+*Grimbold sits down on a sack of flour, which groans.*
+GRIMBOLD. My father had a bakehouse in Ostry. Five hundred years gone. I was in it from when I could stand. Up at three, the oven, the smell.
+*He smiles at nothing.*
+GRIMBOLD. The Margrave's men came through when I was fifteen and took every lad who could lift a sack, and gave us axes, and found I went mad in a fight, and was good at it. I died at twenty at the Morning of Ashes with my teeth in a man's neck.
+*He looks at his flat loaves.*
+GRIMBOLD. I've not touched dough in five hundred years. I don't believe it'll work. I do it every morning anyway.
+*He shrugs, enormously.*
+GRIMBOLD. Somebody has to try first.
+> [id grimbold_why] [once] [if you know mother_alive] [if you know grimbold_flat] [when not breadRisen(grimbold) and not crockTaken(grimbold)] Tell Grimbold Ure why his bread will not rise
+*Grimbold listens, very still, with his hands on his knees.*
+GRIMBOLD. Alive. The thing in the dough that does it. And nothing alive keeps up here.
+*He looks at the old dough in its bowl, grey and quiet.*
+GRIMBOLD. So I've been starting every loaf with a dead one.
+*He laughs, a big helpless laugh, and wipes his eyes with a floury wrist.*
+GRIMBOLD. Forty mornings. Of course. Of course it is.
+*Then he looks at you, and at your breath going up white, and slowly his face changes.*
+GRIMBOLD. Unless it came up with something warm.
+> [id grimbold_feeds] [unless fedAtOven] Ask Grimbold Ure for something to eat
+*Grimbold gives you what he has, and stands over you while you eat it, and asks you what it tastes like. He wants to know very much what it tastes like.*
+(Increase quantity(actor, rations) by 2.) (fedAtOven)
+---
+EVENT oven_feeds_daily when hour(clock) == 0 and fedAtOven(?g)
+(Retract fedAtOven(?g).)
+---
+SITUATION halt-smells at halt_cross
+[when breadRisen(grimbold) and haltStands()] [as ambience] *Over everything in Halt, over the cold iron smell of the Field, there is a smell of bread.*

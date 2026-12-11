@@ -6,7 +6,6 @@ Module ombra "The Book of Faces" {
   // one of the sacks. Three threads: the Burning (the book's set-piece, and its clock); the Clerk Who Reads (Mabel Vickery
   // delivers by night what the Office cannot, which is a kindness and also Unfacing); and a Delivery to a Mask (a parcel
   // for whoever wore the Cockle at the fifth bell on a Michaelmas Eve, in a city that does not say who wore what).
-
   // ── Buildings and rooms of my own ─────────────────────────────────────────────────────────────────────────────────
   Place ps_lodgings "the Post-lodgings" is building within post_sleeve.
   Place ps_bakehouse "the Wet Post bakehouse" is building within post_sleeve.
@@ -18,7 +17,6 @@ Module ombra "The Book of Faces" {
   Passage ps_roof_way "the sweeps' ladder" is ladder between post_street and dlo_roof.
   Passage ps_stair_door "the lodgings door" is door between post_street and ps_stair.
   Passage ps_bake_door "the bakehouse door" is door between post_street and ps_bake_floor.
-
   // ── What the Office keeps ─────────────────────────────────────────────────────────────────────────────────────────
   // Forty sacks in eight lines of five. The Office sorts by a rhyme: each line of the first verse is a way of being
   // undeliverable, and the second verse says which sack of the line a thing goes into by what it is. The Book is a parcel
@@ -37,7 +35,6 @@ Module ombra "The Book of Faces" {
   // Where the sacks are: the sorting-hall all year, the burning-room from ten on the ninth morning.
   Relation ps_sacks_at(place).
   Initially Assert ps_sacks_at(dlo_sorting).
-
   Discovery ps_pell_is_pell "The Crow at the Dead Letter Office's counter, who gives his name as Dacre, is Tomas Pell, the Registrar's Clerk of the Book, who has not been seen on Chapel Island since the night she died.".
   Discovery ps_mabel_is_strake "The young Crow with her sleeves pinned, in the sorting-hall, is Mabel Vickery, a clerk of the Dead Letter Office.".
   Discovery ps_rule_read "The Rule of the Nobodies: what is posted to Nobody belongs to Nobody; on the ninth day, at noon, the Postmaster burns it in a dry furnace, by her own hand; if the furnace be wet she waits on it and does not hurry; and no piece is kept back unless some person redeems it before the stroke by paying its carriage and putting a name to it.".
@@ -48,7 +45,6 @@ Module ombra "The Book of Faces" {
   Discovery ps_rack_told "The Book of Faces went into the sorting-hall as a parcel directed To Nobody, Nowhere: the third sack of the seventh line, 'Wanting a name and wanting a door'.".
   Discovery ps_nobodies "The Dead Letter Office keeps eleven thousand pieces a year in forty sacks, and on the ninth day of the Novena, at noon, its Postmaster burns them all, as the Office has done since before the Concord.".
   Discovery ps_thanks_known "In 'Nobody's own' hundreds of letters thank Nobody for soup, boots and being found, in the careful hands of the poor of the Drip, and the Office has never been able to deliver one, because the Rule says Nobody is not a person.".
-
   Relation ps_sacks_looked(group). Relation ps_boy_paid(group). Relation ps_mabel_leave(group).
   Relation ps_book_found(group). Relation ps_book_burned(group). Relation ps_burned_by_choice(group). Relation ps_redeemed(group).
   Relation ps_snatched(group). Relation ps_pell_free(group). Relation ps_pell_admits(group). Relation ps_pell_robbed(group).
@@ -56,7 +52,6 @@ Module ombra "The Book of Faces" {
   Relation ps_flue_wet(group). Relation ps_flue_choked(group). Relation ps_burning_begun(place). Relation ps_burnt(place).
   Relation ps_drawer_open(group). Relation ps_boy_dismissed(group). Relation ps_own_up(group).
   Measure ps_tryDay(group).
-
   // Who may be in the sorting-hall. By day the hall is the Office's: a Crow is one of its own and walks through, as does
   // whoever the boy, Mabel or Pell has let by. By night the way to it runs past whoever keeps the counter lamp, and whoever
   // sits in the hall, so a stranger is let through only when Pell is away at the Chapel or has been brought to admit it.
@@ -75,7 +70,6 @@ Module ombra "The Book of Faces" {
   Query ps_burning() means ps_burning_begun(post_office) and not ps_burnt(post_office).
   Query ps_burn_done() means ps_burnt(post_office).
   Query ps_lawful_hour() means day(clock) < 9 or (day(clock) == 9 and hour(clock) < 12).
-
   // ── Scenes: the Wet Post ──────────────────────────────────────────────────────────────────────────────────────────
   Observe ps_street_day at post_street when publicHours() "The Wet Post is the street the rain was invented for. Pigeon-lofts lean out over the water on stilts, and under them the Crows run: post-clerks and runners in the black domino with the notched beak, each with paper under oilcloth, none looking at anyone. Over the Dead Letter Office's door, in gilt gone green, RETURN TO NOBODY, and under it, in a child's chalk, TRY AGAIN.".
   Observe ps_street_bare at post_street when not masked(party) and publicHours() "A Crow with a bundle steps round you without breaking stride, the way water goes round a post. Nobody on the Wet Post has ever been late for anything, and nobody here has ever been addressed.".
@@ -83,16 +77,13 @@ Module ombra "The Book of Faces" {
   Observe ps_street_pell at post_street when hour(clock) == 2 and not ps_pell_chapel(party) and not ps_pell_fled(party) and day(clock) < 9 "A man in a clerk's coat comes out of the Office with no mask and no lantern, and shuts the door as softly as a man leaving a sickroom. He goes away over the Candle bridge toward the Chapel, bare-faced in the dark, walking as if he were counting his steps.".
   Observe ps_street_ninth at post_street when day(clock) == 9 and hour(clock) >= 9 and hour(clock) < 20 and not ps_burn_done() "The Office chimney is smoking, thin and straight, and the Crows of the Wet Post have stopped running. They stand in the rain in their ranks under the lofts, masked, silent, each with a letter that has been delivered, watching the smoke the way a street watches a funeral it was not asked to.".
   Observe ps_street_after at post_street when ps_burn_done() "The smoke from the Office is gone, and the street smells of hot iron and wet ash. A grey flake the size of a thumbnail comes down on your sleeve out of the rain: it has a line of someone's handwriting on it.".
-
   Observe ps_counter_day at dlo_counter when publicHours() and not ps_sacksMoved() "The Dead Letter Office's counter is a long mahogany rail worn to the grain by forty years of elbows, and behind it a wall of pigeonholes labelled with the names of things that are not there: DECEASED, REMOVED, NO SUCH HOUSE, NOT KNOWN, UNKNOWN, and in the lowest and largest, NOBODY. A brass plate on the rail says T. DACRE, COUNTER. To the left the Postmaster's door; ahead, the sorting-hall, and the smell of it: wet wool, oilcloth, old glue, and paper that has been waiting.".
   Observe ps_counter_night at dlo_counter when privateHours() and not ps_sacksMoved() "By night the counter is a stool, a stove with a kettle on it and a lamp on a chain, and the pigeonholes go up into the dark like the cells of something enormous and asleep. The brass plate says T. DACRE. Somebody has been sitting on the stool for a long time, and the stool has taken a shape.".
   Observe ps_shelf at dlo_counter when not ps_parcel_given(party) and not ps_sacksMoved() "Over the pigeonholes, on a shelf under a card that says UNCLAIMED, a parcel in brown paper has been leaning for the best part of a year. Somebody has dusted it.".
   Observe ps_counter_ninth at dlo_counter when ps_sacksMoved() and not ps_burn_done() "The pigeonholes are empty and the Unclaimed shelf is bare; the Office has swept itself into the sacks, as it does once a year, and the counter has nobody behind it. The sorting-hall door stands open on a hall of empty hooks, and beyond it you can hear the furnace drawing.".
   Observe ps_counter_gone at dlo_counter when ps_pell_fled(pell) and publicHours() and not ps_sacksMoved() "The stool behind the rail is empty. The brass plate still says T. DACRE, COUNTER, and somebody has propped a card against it, in the boy's round hand: GONE OUT. Dickon is minding the shelf, and the forms, which are not square.".
   Observe ps_counter_after at dlo_counter when ps_burn_done() "The counter is clean. It has been wiped down with a wet cloth, the way you wipe a table after a wake.".
-
   Observe ps_office_scene at dlo_office when true "The Postmaster's room is a desk, a clock that has been four minutes slow since before the Concord, a taper-stand with one taper missing (she carries it), and on the wall a framed list of every Postmaster the Office has had, forty-one names, none with a face. In the desk, a drawer with a brass lock.".
-
   Observe ps_hall_day at dlo_sorting when publicHours() and not ps_sacksMoved() "A long cold hall under black beams, and from the beams on iron hooks, forty sacks of grey sailcloth in eight lines of five, each with a tin tag stamped with a number and nothing else. Down the middle run the sorting-tables, and at them the Office's clerks, in their Crows, file the morning's returns into the sacks with a flick of the wrist and a chant under their breath that is half a nursery rhyme and half a tally. A stove nobody has lit since the Concord. The smell is boiled glue.".
   Observe ps_hall_chant at dlo_sorting when publicHours() and not ps_sacksMoved() "The clerks' chant, when you stand still long enough to make it out, is a rhyme, sung flat, the way you sing a thing you have sung every day since you were seven: 'Gone to the water, gone to the wall, gone up the Hill where nobody calls, gone down the Drip and the lamps are out, gone to sea and who's to say', and on, and a second verse that only counts." teaches ps_rhyme_heard.
   Observe ps_hall_night at dlo_sorting when privateHours() and not ps_sacksMoved() "By night the sorting-hall is one lamp on a chain and forty sacks turning very slightly on their hooks in the draught from the furnace flue, as if each were being weighed. The tables are cleared. Somebody has left a stool in the aisle, between the seventh line and the eighth, with a coat folded on it.".
@@ -105,7 +96,6 @@ Module ombra "The Book of Faces" {
   Observe ps_hall_sealed at dlo_sorting when ps_sacks_at(dlo_sorting) and ps_dug(ps_rack_sealed) >= 1 "Letters that were sent, found, and refused. Each one has been opened by the person it was for and shut again, and marked on the back in a different hand, NOT KNOWN AT THIS ADDRESS, in the tone of a person closing a door.".
   Observe ps_hall_wanting at dlo_sorting when ps_sacks_at(dlo_sorting) and ps_dug(ps_rack_wanting) >= 1 "The letters of nobody to nobody, with no name and no door: a lock of hair, a child's drawing of a boat, a page of a hymnal, a key. They are the Office's saddest sack, and its clerks sort them in silence.".
   Observe ps_hall_nobody at dlo_sorting when ps_sacks_at(dlo_sorting) and ps_dug(ps_rack_nobody) >= 1 "'Nobody's own' is the heaviest line, and it is full of thanks: for soup, for boots, for a night's bed, for a name not asked, hundreds of them in the careful hands of the poor of the Drip, addressed To Nobody, at the Kitchen. The Office has never been able to deliver one. By the Rule, Nobody is not a person, and a person is what a letter needs." teaches ps_thanks_known.
-
   Observe ps_furnace_scene at dlo_furnace when not ps_sacksMoved() "The burning-room is whitewashed brick with a floor of iron plates, and in the end wall the furnace: a black mouth wide enough to take a sack and a clerk's arm to the shoulder, with a brass damper on a chain, and a brick chimney going up through the roof. Over the mouth, cut in a slate in a law-hand so old the s's are f's, THE RULE. It has not been lit since last year. It still smells of it, of a hot, sweet smell like sugar scorching, which is what burning paper smells like when there is enough of it.".
   Observe ps_furnace_ninth at dlo_furnace when ps_sacksMoved() and not ps_burning() and not ps_burn_done() and not ps_flue_wet(party) and not ps_flue_choked(party) "Forty grey sacks lie in a line along the iron floor in the order of the rhyme, tags outward, and at the back of the room the furnace stands laid and waiting: a bed of old envelopes and broken pigeon-boxes in its black throat, the brass damper open on its chain, and a cold breath coming down the flue that the clerks have all arranged to stand out of. The taper-holder on the lintel is empty. She carries it.".
   Observe ps_furnace_burning at dlo_furnace when ps_burning() and not ps_flue_wet(party) "The furnace door is open and the room is a held breath of heat. The Postmaster feeds it in her own hand, a sack at a time, tipping the paper into the fire so that it falls in a slow grey cascade, and the Office's clerks stand in a line along the wall in their Crows and say, at each sack, the number of it. The paper does not burn so much as depart.".
@@ -113,16 +103,12 @@ Module ombra "The Book of Faces" {
   Observe ps_furnace_wet at dlo_furnace when ps_flue_wet(party) and not ps_burn_done() "Water is coming down the inside of the flue in a thin continuous thread and hissing on the grate. The fire will not draw. The room is full of the smell of wet soot, and the Office's clerks have stopped, as people do at a funeral when the hearse will not start.".
   Observe ps_furnace_choked at dlo_furnace when ps_flue_choked(party) and not ps_burn_done() "The flue is choked with sodden sacking from the damper up; whatever you do to it a draught will not come down this chimney before a sweep does. The smoke has come back into the room in a low brown layer, and the clerks are crouching in it with wet cloths over their faces.".
   Observe ps_furnace_after at dlo_furnace when ps_burn_done() and ps_burnt(post_office) "The furnace is dark, and the iron floor under it is warm. A hundredweight of fine grey ash lies in the pan, and in it, here and there, a curl of vellum or a corner of a stamp that has not entirely given in.".
-
   Observe ps_roof_scene at dlo_roof when true "The Dead Letter Office's roof is a shallow valley of black slate between two chimneys, one for the stove and one for the furnace, a squat brick stack with an iron cowl like a bishop's hat. Pigeons walk about on it as if they owned the lease. The rain runs off in a hundred directions, and a good part of it, you notice, runs straight down the furnace stack.".
   Observe ps_roof_cowl at dlo_roof when ps_flue_wet(party) "The cowl has been turned on its pivot to face the weather. Rain is running into the stack as if into a funnel.".
-
   Observe ps_stair_day at ps_stair when publicHours() "The Post-lodgings stair: four floors of narrow steps in the dark and, on the landings, four doors, each with a card in a clerk's hand: BRANDT, WICK, ROKE, and at the top, under the slates, FENWICK. By day it is empty and smells of damp stairwell and other people's breakfasts, and of aniseed from the bakehouse across the way.".
   Observe ps_stair_night at ps_stair when privateHours() "The Post-lodgings stair by night is a ladder of lamps under doors. Behind BRANDT someone is practising a speech; behind ROKE, a kettle. The smell of aniseed comes in under the street door, and somewhere above you a cradle is being rocked by a person with no baby.".
-
   Observe ps_bake_day at ps_bake_floor when publicHours() "The Wet Post bakehouse: low, white, hot, and smelling of aniseed and burnt sugar. Four ovens in the wall, a trough, a table the colour of flour, and the post's bakers in the Cockle, the humblest face in Ombra, a plain half-mask of undyed linen, bent over their dough. Nobody here looks up for a Crow. They would not look up for a bishop.".
   Observe ps_bake_night at ps_bake_floor when privateHours() "The bakehouse is dark and warm, the ovens banked, the trough covered with a cloth. On the table, a row of loaves rises for morning under towels like a row of sleeping heads.".
-
   // ── The people ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Pell, Dunnage and Mabel have two registers: by day, masked, they are the Office, and a Crow is a colleague and
   // anyone else a customer; by night, bare, at the counter lamp or on the Chapel steps, they are what they are. A bare
@@ -137,14 +123,12 @@ Module ombra "The Book of Faces" {
     Greets again "'Yes,' says the clerk at the counter, to the forms.".
   }
   Initially Assert unmaskTeaches(pell, ps_pell_is_pell).
-
   Person dunnage "Mistress Dunnage" at dlo_office {
     Role "the Postmaster of the Dead Letter Office, who burns what is not claimed".
     Ancestry human. Peaceable. Pronouns she. Manner proud.
     Greets "A tall woman, grey to the roots, with her sleeves tied back and an unlit taper in her hand, stands up from the desk and looks at you the way a ledger looks at a figure that does not agree. 'The Office is open,' she says. 'State your business in one piece. Pieces are what we have too many of.'".
     Greets again "'State it in one piece,' says the Postmaster.".
   }
-
   Person strake "Mabel Vickery" at dlo_sorting {
     Role "a clerk of the sorting-hall, with her sleeves pinned back".
     Known as "a young Crow with ink to the elbow" when not knows(party, ps_mabel_is_strake) and publicHours().
@@ -154,14 +138,12 @@ Module ombra "The Book of Faces" {
     Greets again "'Sorting,' says the young clerk, and puts something face down.".
   }
   Initially Assert unmaskTeaches(strake, ps_mabel_is_strake).
-
   Person ps_corbin "Dickon" at dlo_sorting {
     Role "the Office's boy sorter, in a Crow's domino made for a man" when not ps_boy_dismissed(ps_corbin).
     Ancestry human. Peaceable. Pronouns he. Manner cheerful.
     Greets "A boy of twelve in a Crow made for a grown man comes out from under a sorting-table with a sack-hook, and looks at your belt, because that is as high as the domino lets him see. 'Staff only,' he says, with a conscience. 'Mostly.'".
     Greets again "'Staff only,' says the boy. 'Mostly.'".
   }
-
   // The bakehouse's four Cockles. The Cockle is the humblest face and two hundred wear it; these four are the ones on the
   // Wet Post bakehouse's floor, and one of them wore it at the fifth bell on a Michaelmas Eve (the third thread).
   Discovery ps_odile_is_she "The Cockle with the neat blue thread in her mask-string is Odile Ollerton, a baker's hand, who lodges in the garret of the Post-lodgings.".
@@ -202,7 +184,6 @@ Module ombra "The Book of Faces" {
     Greets again "'In the way of the buns,' says the young Cockle.".
   }
   Initially Assert unmaskTeaches(ps_bram, ps_bram_is_he).
-
   // ── Where they are ────────────────────────────────────────────────────────────────────────────────────────────────
   // Pell sits at the counter by day; at night he keeps the counter lamp until eleven, then sits in the hall beside the
   // seventh line until two, when he walks to the Chapel and stands on its steps for two hours, and then opens the Office
@@ -216,7 +197,6 @@ Module ombra "The Book of Faces" {
   Rule ps_pell_hall when ps_pell_home() and (hour(clock) >= 23 or hour(clock) < 2) and not at(pell, dlo_sorting) { Assert at(pell, dlo_sorting). }
   Rule ps_pell_vigil when ps_pell_home() and hour(clock) >= 2 and hour(clock) < 4 and not at(pell, chapel_steps) { Assert at(pell, chapel_steps). }
   Rule ps_pell_furnace when ps_pell_home() and ps_witnessing() and not at(pell, dlo_furnace) { Assert at(pell, dlo_furnace). }
-
   // Mistress Dunnage keeps her room by day, takes her dinner at the counter at noon, and sits on in it, bare, until eleven. On
   // the ninth day she is at the furnace from half past ten until the Burning is done.
   Rule ps_dunnage_office when publicHours() and hour(clock) != 12 and not ps_at_fire() and not at(dunnage, dlo_office) { Assert at(dunnage, dlo_office). }
@@ -224,7 +204,6 @@ Module ombra "The Book of Faces" {
   Rule ps_dunnage_fire when ps_at_fire() and not at(dunnage, dlo_furnace) { Assert at(dunnage, dlo_furnace). }
   Rule ps_dunnage_evening when hour(clock) >= 20 and hour(clock) < 23 and not at(dunnage, dlo_office) { Assert at(dunnage, dlo_office). }
   Rule ps_dunnage_home when (hour(clock) >= 23 or hour(clock) < 8) and not at(dunnage, offstage) { Assert at(dunnage, offstage). }
-
   // Mabel sorts by day, reads by the Office's lamp until ten, takes the night's letters round until two and sleeps.
   // If she has been turned off she sits on the lodgings stair, with her satchel, and waits for something to happen.
   Relation ps_mabel_dismissed(group).
@@ -234,11 +213,9 @@ Module ombra "The Book of Faces" {
   Rule ps_mabel_rounds when (hour(clock) >= 22 or hour(clock) < 2) and not at(strake, ps_stair) { Assert at(strake, ps_stair). }
   Rule ps_mabel_bed when hour(clock) >= 2 and hour(clock) < 8 and not ps_mabel_dismissed(strake) and not at(strake, offstage) { Assert at(strake, offstage). }
   Rule ps_mabel_idle when ps_mabel_dismissed(strake) and not at(strake, ps_stair) { Assert at(strake, ps_stair). }
-
   Rule ps_corbin_day when publicHours() and not ps_at_fire() and not ps_boy_dismissed(ps_corbin) and not at(ps_corbin, dlo_counter) { Assert at(ps_corbin, dlo_counter). }
   Rule ps_corbin_fire when ps_at_fire() and not ps_boy_dismissed(ps_corbin) and not at(ps_corbin, dlo_furnace) { Assert at(ps_corbin, dlo_furnace). }
   Rule ps_corbin_home when privateHours() and not at(ps_corbin, offstage) { Assert at(ps_corbin, offstage). }
-
   // The bakehouse's hands: all four by day; two of them lodge over the road and are home by night.
   Rule ps_bakers_day when publicHours() and not at(ps_wick, ps_bake_floor) { Assert at(ps_wick, ps_bake_floor). }
   Rule ps_bakers_day2 when publicHours() and not at(ps_odile, ps_bake_floor) { Assert at(ps_odile, ps_bake_floor). }
@@ -248,7 +225,6 @@ Module ombra "The Book of Faces" {
   Rule ps_odile_night when privateHours() and not at(ps_odile, ps_stair) { Assert at(ps_odile, ps_stair). }
   Rule ps_wynne_night when privateHours() and not at(ps_wynne, offstage) { Assert at(ps_wynne, offstage). }
   Rule ps_bram_night when privateHours() and not at(ps_bram, offstage) { Assert at(ps_bram, offstage). }
-
   // ══ THE BURNING OF THE NOBODIES ═══════════════════════════════════════════════════════════════════════════════════
   // The clock: until ten on the ninth morning the forty sacks hang in the sorting-hall; at ten the clerks carry them to the
   // burning-room and line them up in the order of the rhyme; at noon the Postmaster lights the fire from her taper and
@@ -256,7 +232,6 @@ Module ombra "The Book of Faces" {
   // carriage and putting a name to it (to the Office, a face is a name). After it, nobody may touch a Nobody. A wet
   // furnace puts the Burning off (the Rule's own dry clause); a choked one stops it for the book. What is in the sacks
   // at the end is ash, the Book included.
-
   Measure ps_rhymeDay(group). Measure ps_pellDay(group). Measure ps_stealDay(group). Measure ps_roofDay(group). Measure ps_chokeAt(group).
   Relation ps_held(group). Relation ps_mabel_trusts(group). Relation ps_pell_evidenced(group). Relation ps_pell_child_asked(group).
   Relation ps_pell_lied_to(group). Relation ps_pell_threatened(group). Relation ps_parcel_given(group). Relation ps_vigil_kept(group).
@@ -265,7 +240,6 @@ Module ombra "The Book of Faces" {
   Discovery ps_drawer_known "The Postmaster keeps the Filing, the card that says how the Office's rhyme sorts its sacks, in the locked drawer of her desk, and nowhere else, because a rhyme learned from a card is learned wrong.".
   Discovery ps_pell_suspect "The counter clerk who gives his name as Dacre came to the Office on the first morning, a few hours after a grey parcel with the Registrar's seal came in by the night-box, and spends his nights beside the seventh line of sacks.".
   Discovery ps_parcel_known "The Dead Letter Office has a parcel on its Unclaimed shelf directed to whoever wore the Cockle at the fifth bell on Michaelmas Eve; nobody has ever been able to say who that was.".
-
   // ── The Postmaster ────────────────────────────────────────────────────────────────────────────────────────────────
   Topic ps_dun_cold with dunnage "Speak to the Postmaster" when ps_cold_day(actor) {
     Says "'Bare,' says the Postmaster, to a point a little above your head, 'is a condition and not an address. Come back with something I can write on an envelope.'".
@@ -312,7 +286,6 @@ Module ombra "The Book of Faces" {
     Otherwise "'The Rule,' says the Postmaster, with enormous gentleness, 'does not mention the Drawing.' It is the kindest refusal you have ever had, and it does not move at all.".
   }
   Relation ps_dunnage_yielded(group).
-
   // Redeeming a piece: the lawful way. The Postmaster does not ask what a piece is; the Rule does not.
   Action ps_redeem(actor: group, site: place) "Redeem the parcel from the Nobodies: twelve coin by weight, in the name of your face" {
     Speaker dunnage.
@@ -322,7 +295,6 @@ Module ombra "The Book of Faces" {
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(dunnage, gold) by 12. Give book_of_faces to actor. Assert ps_redeemed(actor). }
     Result "You put the parcel on her desk. She looks at the seal, a bare oval with nothing in it, and at the grey vellum under the oilcloth, and you see her know exactly what it is, and decide that the Rule does not ask. 'Carriage,' she says. 'By weight. Two stone.' You pay it. She writes in the Redemptions: one parcel, grey, directed To Nobody, Nowhere, redeemed before the stroke by the face that was wearing a mask this morning, and blots it, and pushes the book across for your face's signature. 'The Office thanks you,' she says. It has never, you suspect, said it before.".
   }
-
   // ── The boy ───────────────────────────────────────────────────────────────────────────────────────────────────────
   // Dickon minds the Unclaimed shelf and runs between the counter and the hall, and he filed the grey parcel that came in
   // by the night-box on the first night. He is twelve and nobody has asked him what he thinks since he was hired.
@@ -364,7 +336,6 @@ Module ombra "The Book of Faces" {
     Result "Four hours at a sorting-table in a Crow, among Crows, who do not talk. A clerk puts a stack in front of you and you do what they do: read the direction, find the line, flick. The Office does not ask who you are; it asks only that you are not slow. By the end the rhyme is going in your head to the movement of your wrist, and you are paid four coin out of a tin, in pennies, by a hand that does not look up.".
   }
   Rule ps_shifts_teach when ps_shifts(party) >= 2 and not knows(party, ps_filing) says "By the second shift you are not reading the rhyme any more. Your hand knows it: a drowned man's letter goes to the first line, a Hill crest to the second, and the third sack of any line is where a parcel goes. It is simply how the Office is made." teaches ps_filing { }
-
   // ── The sacks ─────────────────────────────────────────────────────────────────────────────────────────────────────
   // The search, an hour a sack. Going through a line sack by sack, you meet the Book at the third; going straight to the
   // parcels' sack of a line takes the Filing, and knowing the line takes a person who filed it or hid it or read the
@@ -397,7 +368,6 @@ Module ombra "The Book of Faces" {
   Observe ps_book_wrapper at dlo_sorting when ps_book_found(party) and knows(party, ps_pell_is_pell) and not carries(party, book_of_faces) "The tape on the wrapper is tied in a clerk's knot, a Chapel knot, the kind the Clerk of the Book ties on a lectern's ribbon, and you know whose fingers it was. Somebody has tried, more than once, to untie it, and stopped.".
   Rule ps_wrapper_teaches within post_office when ps_book_found(party) and knows(party, ps_pell_is_pell) and not knows(party, pell_hid_book) says "You put the Chapel knot together with the Crow at the counter who squares forms that are square, and the parcel that came in the night the Registrar died, and it makes a single shape. Tomas Pell did not carry the Book out of the Chapel. He posted it, to the one address in Ombra that has never been delivered to, and went to work for the Post." teaches pell_hid_book { }
   Observe ps_hall_disturbed at dlo_sorting when ps_pell_moved_it(party) and ps_sacks_at(dlo_sorting) and (ps_dug(ps_rack_wanting) >= 3 or ps_pdone(ps_rack_wanting)) and not ps_book_found(party) "The third sack of the seventh line has been opened and retied since the first night. The knot is a Chapel knot, and the sack is lighter than it should be. Whoever sat beside it put something in another sack, and somebody has taken it for a place to hide.".
-
   // Reading the rhyme: heard from the clerks, understood by lore or insight, or read from the card in the drawer, or told by Mabel.
   Action ps_read_rhyme "Work out what the clerks' rhyme is sorting by" at dlo_sorting {
     Requires ps_sacks_at(dlo_sorting) and knows(actor, ps_rhyme_heard) and not knows(actor, ps_filing)
@@ -437,7 +407,6 @@ Module ombra "The Book of Faces" {
     Says "'It is a rhyme,' says Mabel, and sings it very quietly, with her finger tapping the table. 'Gone to the water, gone to the wall; and so on to the eighth. Eight lines, and five sacks to each line, and the second verse says which sack by what a thing is. Letter, card, parcel, bundle, bale. A parcel is always the third.' She looks pleased. 'You are not the first person who has asked me and had to be told it was a joke.'".
     On discuss { Assert knows(actor, ps_filing). Assert knows(actor, ps_rhyme_heard). }
   }
-
   // Getting in. A Crow is one of the Office's own, and walks through; anyone else is stopped at the hall door by whoever
   // is nearest. By night the hall is Pell's, and he turns a stranger out as gently as he would turn a cat.
   Rule ps_hall_challenged at dlo_sorting when at(party, dlo_sorting) and publicHours() and not ps_sacksMoved() and not ps_may_search(party)
@@ -446,11 +415,9 @@ Module ombra "The Book of Faces" {
     says "A lamp comes into the hall behind you. 'Go out, please,' says a man's voice, quite gently, from behind it; he does not say who he is, and does not need to. You go, and he goes with you, with the lamp, as far as the counter, and stands there until you are out of the door of the Office." { Assert at(party, dlo_counter). }
   Rule ps_furnace_cleared at dlo_furnace when at(party, dlo_furnace) and ps_sacksMoved() and not masked(party) and publicHours() and not ps_burn_done()
     says "The Office's clerks are in two lines along the wall, and a bare face is not a person, and at a Burning there is no room for something that is not. A Crow takes you by the elbow and walks you out to the counter, apologizing all the way." { Assert at(party, dlo_counter). }
-
   // The sacks are carried at ten on the ninth morning.
   Rule ps_sacks_carried at dlo_sorting when ps_sacksMoved() and ps_sacks_at(dlo_sorting)
     says "At ten the Office's clerks come into the hall in a line, eight of them, and take down the sacks without a word, two to a sack, and carry them out through the furnace door; and Mistress Dunnage stands at the head of the hall with her unlit taper and counts them out, forty, and the hooks swing a little, empty, as the last of them goes." { Retract ps_sacks_at(dlo_sorting). Assert ps_sacks_at(dlo_furnace). }
-
   // The Burning proper.
   Rule ps_burning_begins at dlo_furnace when ps_sacksMoved() and hour(clock) >= 12 and not ps_burning_begun(post_office) and not ps_flue_wet(party) and not ps_held(party) and not ps_flue_choked(party)
     says "The Postmaster takes down her taper. She has carried it unlit for a year. She lights it at the lamp on the lintel, once, and touches it to the kindling, and every Crow in the room takes one step back, all together, as if the room had breathed in. 'Noon,' says Mistress Dunnage, in the voice of a woman reading a will. The furnace takes. She picks up the first sack." { Assert ps_burning_begun(post_office). Set ps_burnStart(post_office) to watch(clock). }
@@ -465,7 +432,6 @@ Module ombra "The Book of Faces" {
   Rule ps_flue_dries when day(clock) == 9 and hour(clock) >= 17 and ps_flue_wet(party) and not ps_flue_choked(party) and not ps_burnt(post_office) { Retract ps_flue_wet(party). }
   Rule ps_flue_dried_told at dlo_furnace when day(clock) == 9 and hour(clock) == 17 and ps_wet_done(party) and not ps_flue_wet(party) and not ps_flue_choked(party) and not ps_burnt(post_office) once
     says "At five the boy comes in with a brazier on a pole, and stands it under the damper, and the Postmaster has the room cleared of everyone who is not a clerk. By six the flue has dried to a crackle. The Rule says dry, and the Rule says the Postmaster shall not hurry, and she has not hurried: she has only been very, very thorough." { }
-
   // ── Stopping the fire: a wet furnace, a choked one ────────────────────────────────────────────────────────────────
   Action ps_turn_cowl "Turn the cowl of the furnace stack into the wind, so that the rain goes down it" at dlo_roof {
     Requires day(clock) == 9 and hour(clock) < 12 and not ps_flue_wet(actor) and ps_roofDay(actor) < day(clock).
@@ -494,7 +460,6 @@ Module ombra "The Book of Faces" {
     On success { Assert ps_own_up(actor). Increase heat(actor) by 1. }
     Result "Mistress Dunnage squares a stack of forms that is already square. 'The Rule,' she says at last, 'does not say who may be wrong.' She does not tell you to leave; she does not need to. 'The boy keeps his place,' she says. 'You will not come into this Office again with that face.' It is, you gather, as near to a courtesy as the Postmaster has.".
   }
-
   // ── Taking the Book: stealing, snatching, burning ─────────────────────────────────────────────────────────────────
   Action ps_take_night(actor: group, site: place) "Lift the Book out of its sack, and go" {
     Requires able(actor) and company(actor) and at(actor, site) and ps_sacks_at(site) and ps_book_found(actor) and privateHours() and not at(pell, site)
@@ -544,7 +509,6 @@ Module ombra "The Book of Faces" {
     Otherwise "Mabel drops the table, and the clerks turn, and Pell, at the Postmaster's elbow, does not: he is looking at you. He does not say anything. The Crow with the sack takes it to the fire before you can reach it, and Mabel sinks to her knees among the letters, and does not look at you.".
   }
   Rule ps_pell_saw_it within post_office when ps_snatched(party) once says "Tomas Pell, at the Postmaster's elbow, closes his eyes as you go, the way a man does when someone has lifted a weight off his back and he has not yet found out whether he can stand." { }
-
   // ══ TOMAS PELL ════════════════════════════════════════════════════════════════════════════════════════════════════
   // The Clerk of the Book, hiding at the Office's counter in a Crow and a false name. He will not give the Book up to
   // evidence, because he has no doubt of what it proves; he is a man who cannot take a thing out of a sack because then it
@@ -569,7 +533,6 @@ Module ombra "The Book of Faces" {
     Says "'Sign for it,' says Pell, and pushes the book across. You sign. He does not read what you have signed; it is perhaps the only thing in the Office he has not read. 'It is the lightest thing we have,' he says. 'Not by weight.'".
     On discuss { Give ps_parcel to actor. Assert ps_parcel_given(actor). }
   }
-
   // Seeing who he is. The Clerk of the Book has ink on the wrong finger and a Chapel knot in his mask-string.
   Action ps_pell_watch(actor: group, site: place) "Watch the clerk's hands while you ask him about the Registrar" {
     Speaker pell.
@@ -611,7 +574,6 @@ Module ombra "The Book of Faces" {
     Result "It is a terrible thing to see. He does not shout or beg; he goes the colour of paper and says, 'Third sack, seventh line,' in a voice with nothing left in it, and takes off the Crow, and puts his coat on over his clerk's coat, and walks out of the Office into the rain, bare-faced, by day. It is the first time in thirty years that he has done anything at all without being told. Nobody at the Wet Post will see him again.".
     Otherwise "'Name me,' says the clerk, very softly. 'Please.' He has gone white and quite calm, and you see that you have made a mistake: you have threatened a man with the one thing that he has already been through, in his own head, a thousand times. When you come back to the Office after dark the third sack of the seventh line has been opened and retied, and he is sitting by it with his hands in his lap.".
   }
-
   // The talk when he has admitted it: the hardest and the best of the Office. Evidence does not move him.
   Topic ps_pell_why with pell "Ask him why he did not simply take it out of the sack" when ps_pell_admits(actor) and ps_speaks(actor) and ps_pell_home() once {
     Says "'Because I should have carried it,' says Pell. 'Do you see? If I leave it in the Office the Rule burns it, and the Rule is nobody's fault. If I take it out of the sack I am the man who took it out.' He lays both hands flat. 'She put it in my hands thirty years ago and said, Tomas, you will know when. I did not know when. I knew the Office had a box for people who did not know.' He looks at the wall as if it were glass. 'It is called the night-box.'".
@@ -655,12 +617,10 @@ Module ombra "The Book of Faces" {
     On success { Assert ps_vigil_kept(actor). Assert ps_pell_admits(actor). Assert knows(actor, pell_hid_book). Assert knows(actor, ps_pell_is_pell). }
     Result "You sit. The step is wet, and the Chapel is a black shape above you with one lamp in the lamp-room window, the Registrar's, which the Chaplain keeps. He does not look at you. After a long time, long enough for the lamp to want trimming, he says, 'I put her mask straight.' And after another long time he tells you the rest: the lamp-room, the Book in his lap, the Office, the night-box. He does not ask you what to do. He tells it as a man tells it who has been saying it to the wall of the sorting-hall for a week, and when he has finished he gets up, and bows to you, quite formally, and goes back across the Candle bridge to the counter and the lamp.".
   }
-
   // Named, he is ruined; ruined, he is free of the thing he was keeping, and not of the thing it was for.
   Rule ps_pell_named when named(pell) and not ps_pell_chapel(pell) and not ps_pell_fled(pell)
     says "By the Third Bell's end the name is in every Sleeve of Ombra: Tomas Pell, Clerk of the Book, who has been behind the Dead Letter Office's rail for a week under another man's name. Mistress Dunnage reads it from the counter's own register of persons, to herself, and writes in the Office's book a single line, in her own hand: DACRE, DISMISSED. The man himself, they say, left by the door without his coat. It is said too, in the way of the city, that he posted something to Nobody on the night the Registrar died." teaches pell_hid_book { Assert ps_pell_chapel(pell). Assert ps_pell_admits(party). }
   // Whoever has the Book at the ninth night, and whoever has not: the fates are with the closing news (below).
-
   // ══ THE CLERK WHO READS ═══════════════════════════════════════════════════════════════════════════════════════════
   // Mabel Vickery reads the dead letters the Rule leaves to burn and takes the ones that matter round by night, by hand,
   // to doors on the Post-lodgings stair: a kindness, and Unfacing too, since to deliver a letter you must know whose
@@ -681,7 +641,6 @@ Module ombra "The Book of Faces" {
   Relation ps_mabel_warranted(group). Relation ps_told_dunnage(group). Relation ps_dunnage_favour(group).
   Relation ps_roke_delivered(group). Relation ps_wick_delivered(group). Relation ps_brandt_delivered(group). Relation ps_brandt_withheld(group). Relation ps_hal_named(group).
   Measure ps_noticeDay(group). Measure ps_pleadDay(group).
-
   Topic ps_mabel_cold_day with strake "Speak to the young Crow" when ps_cold_day(actor) {
     Says "'Staff only,' says the young Crow, to a place beside your ear, and turns a letter face down with her left hand while her right points to the counter. It is a very quick turn. It is not her first.".
   }
@@ -725,7 +684,6 @@ Module ombra "The Book of Faces" {
     Result "'You are right,' says Mabel, after a long time. 'And I am right. That is what is so tiresome about it.' She lays the satchel across your hands like a cloth. 'I will stop. Mistress Dunnage will find nothing on the seventh day. She will find a clerk who sorts, and a hall that is perfectly orderly, and I shall go on being a person who knows that eleven thousand pieces are going to burn, and does nothing, in her own hand.' She does not look up. 'Carry them. And tell me what comes of it, if you are ever on this stair again.'".
     Otherwise "'No,' says Mabel, and there is nothing unkind in it at all. 'If I stopped, who would? The Rule? I have read what the Rule does with them.' She shuts the satchel. 'Ask me another night. I will not have changed, but you may have.'".
   }
-
   // The Postmaster: told, argued with, covered for.
   Action ps_tell_dunnage(actor: group, site: place) "Tell the Postmaster who is opening the dead letters" {
     Speaker dunnage.
@@ -776,7 +734,6 @@ Module ombra "The Book of Faces" {
     On success { Assert ps_mabel_kept(actor). Assert ps_mabel_warranted(actor). Assert ps_mabel_trusts(actor). Assert ps_mabel_leave(actor). Increase heat(actor) by 1. }
     Result "The Postmaster reads the Warrant, which is the first piece of paper in a long time that she has not been able to find a clause in. 'A letter opened under Warrant,' she says, slowly, 'is not opened. It is read.' She writes it in the Office's book, in her own hand, in the margin of the Redemptions: Vickery, M., reading under the Warrant of the Watch. 'It lasts as long as the Warrant,' she says. 'I expect you know that. I expect the Watch will want to know why a Bare has been asking for a clerk's good name.' You do not know either, at that moment.".
   }
-
   // Delivered, by night, on the stair, with a bare face and a bare knock.
   Action ps_deliver_roke "Take the letter to the third door on the stair" at ps_stair {
     Requires carries(actor, ps_letter_roke) and not masked(actor) and privateHours().
@@ -828,7 +785,6 @@ Module ombra "The Book of Faces" {
     Says "She is sitting on the stair with her Crow in her lap and the satchel on the step above, and she looks up with a face that has had the day and is not going to cry in front of a Bare. 'Seven years,' she says. 'And I was never once late.' She pushes the satchel an inch toward you with her foot. 'I have three that did not go. I should like them to go. I do not think I can be seen going.'".
     On discuss { Give ps_letter_roke to actor. Give ps_letter_wick to actor. Give ps_letter_brandt to actor. Assert ps_mabel_trusts(actor). }
   }
-
   // ══ DELIVERY TO A MASK ════════════════════════════════════════════════════════════════════════════════════════════
   // On the Unclaimed shelf a parcel has waited nearly a year, directed to whoever wore the Cockle at the fifth bell on
   // Michaelmas Eve. The Office delivers to faces, not to hours, and two hundred wear the Cockle; and to ask who wore it
@@ -843,14 +799,12 @@ Module ombra "The Book of Faces" {
   Discovery ps_clue_blue "The Cockle's mask-string had broken, and was mended with a blue thread.".
   Discovery ps_clue_bread "The Cockle told the sailor that bread is a promise kept warm.".
   Relation ps_parcel_read(group). Relation ps_parcel_delivered(group). Relation ps_odile_night(group). Relation ps_wrong_handed(group). Relation ps_kneaded(group). Relation ps_odile_ruined(group).
-
   Action ps_open_parcel(actor: group, site: place) "Open the parcel" {
     Requires able(actor) and company(actor) and at(actor, site) and carries(actor, ps_parcel) and not ps_parcel_read(actor).
     Time 5 minutes.
     On success { Assert ps_parcel_read(actor). Assert knows(actor, ps_note_text). Assert knows(actor, ps_clue_left). Assert knows(actor, ps_clue_blue). Assert knows(actor, ps_clue_bread). }
     Result "Under the brown paper, cedar shavings; in the shavings, folded in tissue gone soft, a wedding-dress of cream wool: not silk, a dress for a woman who works, high at the neck, and cut a little short in the hem so as not to trail in the flour. A paper is pinned to the bodice. 'To whoever wore the Cockle at the fifth bell on Michaelmas Eve at the bakehouse on the Wet Post. I do not know your name; you do not know mine; that was the beauty of it. You gave me my change in your left hand and said bread was a promise kept warm, and when I laughed you said it was not mine to laugh at. You had a blue thread in your mask-string where it had broken and flour to the elbows. I said I would come back in the spring and you said you would wait. The ship is held. My mother sewed this to the look of you. I was a fool to think a man could marry a mask. If you have married, burn it and be happy. If not, I am at the ferry-stairs at Valmere. J.'".
   }
-
   // The bakehouse's people: by day, masked, a question about bread; and one of them says it.
   Topic ps_odile_cold_day with ps_odile "Speak to the Cockle at the dough" when ps_cold_day(actor) {
     Says "'Counter is through there,' says the Cockle, to the dough, in the tone of one who cannot afford to have noticed. Her left hand goes on folding. It does not hurry and it does not stop.".
@@ -889,7 +843,6 @@ Module ombra "The Book of Faces" {
   Observe ps_bram_hand near ps_bram when publicHours() "The left side of his mask-string is knotted together in blue wool, hastily and often, as a boy knots a bootlace. He is right-handed to the point of rudeness.".
   Observe ps_odile_nail near ps_odile when privateHours() "On a nail beside the garret door hangs a Cockle, undyed linen gone soft with wear, and the string of it, where it passes behind the ear, has been mended with a single neat stitch of blue thread. It is hung where she will see it first thing in the morning.".
   Observe ps_odile_flinch near ps_odile when ps_wrong_handed(party) and not ps_parcel_delivered(party) "While the others look at the parcel in your hands, one of them does not. The woman at the dough has stopped, her left hand flat on the board, and then the hand goes up and touches the mask-string behind her ear, where a thread has been mended in blue. She has not looked at the parcel. She has looked at the floor in front of it." teaches ps_odile_is_she.
-
   // The wrong ones: each declines in his own way, and the declining is a clue of its own.
   Action ps_give_wick(actor: group, site: place) "Hand the parcel to the tall Cockle with the black string" {
     Speaker ps_wick.
@@ -940,35 +893,12 @@ Module ombra "The Book of Faces" {
     On success { Assert ps_kneaded(actor). Increase goodwill(face_cockle) by 1. }
     Result "Nobody says a word. A journeyman moves down the bench to make room, and the apprentice puts a scraper by your hand, and for two hours you push your arms into a trough of warm dough in a long silence broken only by the oven door. It is a good silence. It is the kind that is the whole of what a trade gives you, and by the end of it the Cockles of the Wet Post have decided something about you without anyone saying it.".
   }
-  Topic ps_bram_cockle with ps_bram "Ask the floor, Cockle to Cockle, whose string was mended in blue the Michaelmas before this" when wears(actor, face_cockle) and ps_kneaded(actor) and knows(actor, ps_clue_blue) once {
-    Says "'Cockle to Cockle,' says Bram Cutter, wiping his hands, as one says grace. 'A left hand and a thread of blue silk. Everybody on the floor knows it and nobody will say it, which is the whole of being a Cockle.' He lowers his voice. 'Odile. The garret, over the road. She had the string mended that very week. She has not changed it since. I think,' he says, with unusual care, 'that she does not want to be somebody who changed it.'".
-    On discuss { Assert knows(actor, ps_odile_is_she). }
-  }
-  // Named, in a public square, she is what the Concord says she is.
-  Rule ps_odile_named when named(ps_odile) and not ps_odile_ruined(party)
-    says "By the Ninth Bell the name is in the Sleeves: Odile Ollerton, who lodges in the garret over the Post bakehouse, and what she said to a stranger over a counter on Michaelmas Eve, and what was sent after her. Nobody is unkind about it, which is the cruelty. Hobart Ollerton the chandler hears it from a customer, and shuts his shop for the day, and does not say where he has gone." { Assert ps_odile_ruined(party). }
-
   // ══ THE THANKS TO NOBODY ══════════════════════════════════════════════════════════════════════════════════════════
   // In "Nobody's own" are the letters of the poor of the Drip, addressed To Nobody at the Kitchen, which the Rule has never
   // let be delivered because Nobody is not a person. The company may carry them to the one place they were meant for.
   Kind ps_thanks_kind "a bundle of thanks" is gear worth 0 weighing 1 described "A hundred and some letters tied in tens with string, in the careful hands of the poor of the Drip, each directed To Nobody, at the Kitchen. They say thank you for soup, for boots, for a night's bed, for a name not asked. They smell of eel and woodsmoke.".
   Item ps_thanks "a bundle of thanks" is ps_thanks_kind at offstage.
   Relation ps_thanks_taken(group). Relation ps_thanks_delivered(group).
-  Action ps_take_thanks(actor: group, site: place) "Take the bundle of thanks addressed To Nobody out of the sack" {
-    Requires able(actor) and company(actor) and at(actor, site) and ps_sacks_at(site) and ps_may_search(actor) and ps_dug(ps_rack_nobody) >= 1 and not ps_thanks_taken(actor) and ps_lawful_hour().
-    Time 3 minutes.
-    On success { Give ps_thanks to actor. Assert ps_thanks_taken(actor). }
-    Result "By the Rule a Nobody is nobody's, and nobody is going to miss a bundle of thanks. You tie the nearest hundred and some in their string and put them inside your coat, where they sit against your ribs like a small warm animal.".
-  }
-  Topic ps_nobody_thanks with nobody "Give Sister Nobody the bundle of thanks the Post could not deliver" when carries(actor, ps_thanks) once {
-    Says "She does not take them. She looks at the bundle and at the hand that holds it, and then she puts her own hands behind her back like a child at a shop. 'They are not for me,' she says. 'There is nobody here to thank.' She is silent. 'Leave them on the shelf by the ladle. If anybody should ever read them, it would be an accident.'".
-    On discuss { Spend ps_thanks from actor. Assert ps_thanks_delivered(actor). }
-  }
-
-  // ── What the Office does to those who have lost the Book from it ──────────────────────────────────────────────────
-  Observe ps_pell_robbed_day at dlo_counter when ps_pell_robbed(party) and ps_pell_home() and not ps_pell_free(party) and publicHours() "The forms on the rail are not square. For the first time since you came, one of them has been left crooked, and the clerk has not noticed. He is looking at the sorting-hall door.".
-  Observe ps_pell_robbed_night at dlo_sorting when ps_pell_robbed(party) and ps_pell_home() and not ps_pell_free(party) and privateHours() and not ps_sacksMoved() "The stool in the aisle between the seventh line and the eighth has been pushed back against the wall, and the coat that was on it is gone. The sack you took the Book from has been hung straight, and tied, with a clerk's knot, by someone who knew that it was light.".
-
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone ps_m_rhyme "learned the Office's rhyme" worth 25 when knows(party, ps_filing).
   Milestone ps_m_found "found the Book of Faces among the Nobodies" worth 75 when ps_book_found(party).
@@ -979,80 +909,4 @@ Module ombra "The Book of Faces" {
   Milestone ps_m_letter "put a dead letter in a living hand" worth 25 when ps_roke_delivered(party) or ps_wick_delivered(party) or ps_brandt_delivered(party).
   Milestone ps_m_cockle "found whom the wedding-dress was for" worth 50 when ps_parcel_delivered(party).
   Milestone ps_m_thanks "carried the Drip's thanks to Nobody" worth 25 when ps_thanks_delivered(party).
-
-  // ── The closing news ──────────────────────────────────────────────────────────────────────────────────────────────
-  // Pell: who he was to the Book at the end of the ninth night.
-  Rule ps_news_pell_free when newsHour() and ps_pell_free(party) and not ps_book_burned(party) once
-    says "Of Tomas Pell: he sat on the Chapel steps until Father Ansel came out with a lamp and a bench, and he has taken off the Crow and has not put it on again. He is said to be teaching the novices to square their forms, and to have been seen laughing once, at something the Chaplain said about the Rule." { }
-  Rule ps_news_pell_free_burned when newsHour() and ps_pell_free(party) and ps_book_burned(party) once
-    says "Of Tomas Pell: he was told that the Book had gone into the fire after all, by the hand that had carried it out of his. He said that it was the first thing that had come right since the night, and would not say what he meant. He has taken a room over the Candle bridge and keeps the Registrar's lamp trimmed." { }
-  Rule ps_news_pell_boy when newsHour() and ps_pell_free(party) and ps_pell_child_asked(party) once
-    says "Of Tomas Pell, also: he has sent a pair of boots down to the cisterns, by the lamp-boys' ladder, a size too large, with no note. A boy grows into them." { }
-  Rule ps_news_pell_lied when newsHour() and ps_pell_lied_to(party) once
-    says "Of Tomas Pell, and the Chaplain: Father Ansel has had it from him that a stranger once said the Chaplain had sent them, and that he had known it was not so, and had chosen to believe it. The Chaplain, who had sent nobody, said that it was a very good lie and that he would have believed it himself. Pell says he is not angry. He mentions it only to people who might have done it." { }
-  Rule ps_news_pell_robbed when newsHour() and ps_pell_robbed(party) and not ps_snatched(party) and not ps_pell_free(party) and not ps_pell_chapel(pell) and not ps_pell_fled(pell) once
-    says "Of Tomas Pell: he is at the counter of the Dead Letter Office still, under another man's name, with the forms squared, and the third sack of the seventh line hung straight. He has not asked who took it. He is observed, now and then, to look at the hall door as a man looks at a window he has left open for somebody." { }
-  Rule ps_news_pell_stayed when newsHour() and ps_burnt(post_office) and ps_book_burned(party) and not ps_pell_free(party) and not ps_burned_by_choice(party) and not ps_pell_fled(pell) and not ps_pell_chapel(pell) once
-    says "Of Tomas Pell: at noon on the ninth day he stood at Mistress Dunnage's elbow with the Crow on, and watched the third sack of the seventh line go into the fire, and said its number with the clerks. He has not been seen at the counter since. It is said that a man sits under the lamp-room window of the Chapel at night, and that nobody has gone out to ask him in." { }
-  Rule ps_news_pell_held when newsHour() and (ps_held(party) or ps_flue_choked(party)) and not ps_burnt(post_office) and not carries(party, book_of_faces) and not ps_pell_free(party) and not ps_pell_fled(pell) and not ps_pell_chapel(pell) and not ps_pell_robbed(party) once
-    says "Of Tomas Pell: the Burning did not come. He stood at Mistress Dunnage's elbow in front of a furnace that would not be lit, with the Crow on, and was seen, for the first time since he came, to smile, as a man does who has been reprieved from a thing he had arranged for himself. He is going to have to decide, now, and has not yet understood that it was only a day's delay he was given, and not the answer." { }
-  Rule ps_news_pell_snatched when newsHour() and ps_snatched(party) and not ps_pell_free(party) once
-    says "Of Tomas Pell: he watched it lifted out of the line at the fire by a masked stranger, and closed his eyes, and did not cry out. At the Chapel they say that a man in a clerk's coat came to the steps on the ninth night and asked to be heard, and was told that there was a bench." { }
-  Rule ps_news_pell_chose when newsHour() and ps_burned_by_choice(party) and not ps_pell_free(party) and not ps_pell_fled(pell) and not ps_pell_chapel(pell) once
-    says "Of Tomas Pell: he was told that the Book had gone into the furnace by a hand that was not the Rule's. He has not said whether it is better. He is at the counter, under another man's name, and his forms are square again, with the care of someone who has been spared a decision and does not know whether to be grateful." { }
-  Rule ps_news_pell_fled when newsHour() and ps_pell_fled(pell) once
-    says "Of Tomas Pell: he walked out of the Dead Letter Office on the day he was frightened, bare-faced, in the rain, and nobody on the Wet Post has seen him since. A man in a clerk's coat was taken across the Cuff on the Gull's ferry that evening, who paid in pennies, and would not say where to." { }
-  Rule ps_news_pell_named when newsHour() and named(pell) once
-    says "Of Tomas Pell: the Office has dismissed him, as Dacre, and the Chapel has taken him in, as Pell. He sits in the cloister with his name on him like a coat that does not fit, and is brought his dinner, and is not spoken to by the Bare Brothers, who have taken a vow, but is passed the salt." { }
-  Rule ps_news_book_redeemed when newsHour() and ps_redeemed(party) and not ps_pell_free(party) once
-    says "Of the Redemptions of the Dead Letter Office: the book for the year has one line in it, in the Postmaster's hand, which she shows to nobody. A parcel, grey, directed To Nobody, Nowhere. Redeemed. Pell, they say, was at the counter that morning and did not look up when it was done; and put his forms straight, for the first time in some days, as the Rule had put the thing straight for him." { }
-  // Dunnage and the Burning.
-  Rule ps_news_fire_done when newsHour() and ps_burnt(post_office) and not ps_held(party) and not ps_wet_done(party) once
-    says "Of Mistress Dunnage: she burned the Nobodies at noon on the ninth day, or as near as the furnace would let her, by her own hand, in a dry furnace, and the Rule was kept. She went home at the Ninth Bell and sat in the dark with her taper, which she lit for the first time in a year, at the wrong fire, to see what it was like." { }
-  Rule ps_news_fire_late when newsHour() and ps_burnt(post_office) and ps_wet_done(party) and not ps_held(party) once
-    says "Of the Dead Letter Office's chimney: it drew at last, at six in the evening, after a brazier and a boy and a great deal of Mistress Dunnage's patience, and she burned the Nobodies by the Rule's own clause and not a minute before. It is the first time in forty-one Postmasters that the Burning has been late, and it is entered in the Office's book as 'by the Rule'." { }
-  Rule ps_news_fire_stopped when newsHour() and ps_held(party) and not ps_dunnage_yielded(party) once
-    says "Of the Nobodies: they stand in the burning-room still, forty sacks in the order of the rhyme, with a hundredweight of wet sacking in the flue above them, and Mr. Penn the sweep is to come on the tenth with his brushes. Mistress Dunnage has said nothing to anyone. She has been seen to stand in front of the furnace with her taper for a quarter of an hour, not using it." { }
-  Rule ps_news_fire_asked when newsHour() and ps_dunnage_yielded(party) once
-    says "Of the Nobodies: the Burning has been put off to the tenth, by the Postmaster's own hand, on a request she says she has never had. She has entered it in the Office's book in the margin, with a mark that the clerks cannot read and that is, Mabel Vickery thinks, a question." { }
-  Rule ps_news_boy when newsHour() and ps_boy_dismissed(ps_corbin) once
-    says "Of Dickon, the Office's boy sorter: he has been let go for a wet flue, and has been taken on by the bakehouse across the way, where he cannot read the sacks and is excellent with the buns. He says that Wick has promised to teach him the knot." { }
-  Rule ps_news_boy_kept when newsHour() and ps_own_up(party) and not ps_boy_dismissed(ps_corbin) once
-    says "Of Dickon: he keeps his place, and does not know why. He has asked Mr. Dacre, who has told him that sometimes the Rule does not say who may be wrong. He has written that on the inside of his Crow." { }
-  // Mabel and the stair.
-  Rule ps_news_mabel_redeems when newsHour() and ps_mabel_redeems(party) once
-    says "Of the Dead Letter Office: the Redemptions has a new column. Mabel Vickery pays a penny a piece in the day, in the Office, as an agent, and signs; and the letters that mean something go out in the morning under the Postmaster's own seal, which has a crow on it. Mistress Dunnage has had the clause cut on a slate and hung it over the sorting-hall door." { }
-  Rule ps_news_mabel_warrant when newsHour() and ps_mabel_warranted(party) once
-    says "Of Mabel Vickery: she reads the Office's dead letters under the Warrant of the Watch, in the open, and has delivered eleven. The Warrant lapses with the Drawing. Mistress Dunnage has said that she will think of something by then, and has been seen to take down the Rule and read it standing up." { }
-  Rule ps_news_mabel_kept when newsHour() and ps_mabel_kept(party) and not ps_mabel_redeems(party) and not ps_mabel_stopped(party) and not ps_mabel_warranted(party) once
-    says "Of Mabel Vickery: she keeps her place, and has stopped doing it in the dark, mostly. The letters that mean something go into the satchel in the day now, under the nose of the Postmaster, who has learned to look the other way at the right moment. It is, Mabel says, the same crime done by a better-behaved criminal." { }
-  Rule ps_news_mabel_stopped when newsHour() and ps_mabel_stopped(party) once
-    says "Of Mabel Vickery: she sorts a hundred and ten pieces an hour and does not open any of them, and the Office has never been so quiet. She is reading, on her own time, a very long novel, and has been seen to cry at it. She has asked after the stair." { }
-  Rule ps_news_mabel_told when newsHour() and ps_told_dunnage(party) once
-    says "Of Mabel Vickery: she was dismissed on the seventh day, on the word of a stranger, and has taken a room over the road, and does not say whose word it was. She is taking in letters-to-be-written at the arcade, three a day, and reading all of them." { }
-  Rule ps_news_mabel_clock when newsHour() and ps_mabel_dismissed(strake) and not ps_told_dunnage(party) and not ps_mabel_kept(party) once
-    says "Of Mabel Vickery: she was dismissed on the seventh day, and has since been found by three households in the Drip, who say that a young woman with ink on her sleeves called at their doors with a letter and nothing to lose, and that they would like her to do it again." { }
-  Rule ps_news_roke when newsHour() and ps_roke_done() once
-    says "Of Aveline Roke: she has taken the ferry to Valmere to see whether the boat has been kept. It has. The oars are another matter, and are being discussed." { }
-  Rule ps_news_roke_not when newsHour() and not ps_roke_done() and not ps_burn_done() once
-    says "Of Aveline Roke: she keeps a kettle on the third landing, and does not know that there is a letter in a sack at the Dead Letter Office with her name on it, which will be ash by noon." { }
-  Rule ps_news_roke_burnt when newsHour() and not ps_roke_done() and ps_burn_done() once
-    says "Of Aveline Roke: there was a letter from her brother, in a sack of the Nobodies, which went in with the rest. She does not know. She sets two cups on the table in the evenings, out of a habit she cannot account for." { }
-  Rule ps_news_wick when newsHour() and ps_wick_done() once
-    says "Of Teodor Wick: he goes up the Wet Post by the front way now, past the late Master Corley's shop, and takes his hat off. He has bought the boy a pair of boots, and has been seen to put them on the boy's feet in the street, in public, in the rain." { }
-  Rule ps_news_brandt_delivered when newsHour() and ps_brandt_delivered(party) once
-    says "Of Lucia Brandt: she married Gerrit Hale at the Chapel on the eighth with a Watch domino in the front pew, and Hal Corry stood on the Post bridge at the Fifth Bell for an hour with his mouth open and said nothing to anybody. She is said to have sent him a loaf, by the common post, with no note. He has not been seen since." { }
-  Rule ps_news_brandt_named when newsHour() and ps_hal_named(party) once
-    says "Of Lucia Brandt: she was Named on the Post bridge on the eighth day, by a man in a Moth's half-mask whose letter nobody delivered, and married Gerrit Hale anyway, bare-faced, at the Chapel, with the whole of the Wet Post watching, and the Wet Post was not unkind. It is never unkind, about what it has already been told." { }
-  // The Cockle's parcel and the Michaelmas bride.
-  Rule ps_news_odile_night when newsHour() and ps_odile_night(party) once
-    says "Of Odile Ollerton: she has not worn the dress, and has not burnt it. It lies in its tissue in a drawer over the bakehouse. On the ninth night she walked as far as the Post bridge in her Cockle with a loaf under her arm, and stood there until the Ninth Bell, for nobody, and Hobart Ollerton came out of the chandler's with a lamp and stood beside her, and did not ask." { }
-  Rule ps_news_odile_day when newsHour() and ps_parcel_delivered(party) and not ps_odile_night(party) once
-    says "Of the Cockle at the bakehouse with the left hand: a parcel has gone home under her coat. She has told nobody, and the bakehouse has asked nobody. Bram Cutter says she has been folding dough more slowly, and that he does not mind." { }
-  Rule ps_news_odile_burnt when newsHour() and not ps_parcel_delivered(party) and ps_burn_done() and not ps_parcel_given(party) once
-    says "Of the parcel on the Unclaimed shelf: it went into the furnace with the rest, with its direction to whoever wore the Cockle, and the clerk who fed it in said that it smelt of cedar. Nobody on the Wet Post knows that anything was sent." { }
-  Rule ps_news_odile_named when newsHour() and ps_odile_ruined(party) once
-    says "Of Odile Ollerton: Named, and nobody unkind about it. Hobart Ollerton opened the chandler's again on the third day. They are seen walking, in their Cockles, a foot apart, on the Wet Post, at the hour when nobody is looking." { }
-  Rule ps_news_thanks when newsHour() and ps_thanks_delivered(party) once
-    says "Of the letters to Nobody: they stand on a shelf in the Anonymous Saint's kitchen, by the ladle, a hundred and some, tied in tens, and nobody has been seen to read them. The soup is, by common consent, a little better." { }
 }

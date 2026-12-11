@@ -1,0 +1,65 @@
+---
+id: gaunt
+title: A Winter in Carth
+description: Gaunt, a walled cathedral city on a white plain three days before the Fast, where every fault has its price in penance and any penance may be borne by another; the fell road that comes down to it past a farm keeping, for wages, a vigil of no fire; and a barefoot man walking to his trial.
+---
+EVENT snow_stops when snowing() and hour(clock) == 7 and watch(clock) >= snowFrom(fell_top) + 36
+(fell_snow is lying)
+---
+SITUATION lamb-scene at fat_lamb
+[id lamb_scene] [when not licence()] *The Fat Lamb: a big warm inn, the warmest room you have stood in since the march, full of people eating as if somebody were going to take the plates away, which on Wednesday somebody is. A fire with half a sheep turning over it, and a boy turning the sheep.*
+[id lamb_eve] [when licence()] *The Fat Lamb on Fastens' Eve: masks, music, a fiddle and a drum, the fire, the ox, couples at every table who would not be at one together on any other night, and the landlord going round with a jug saying 'Midnight, mind. Midnight.'*
+---
+SITUATION tanners-scene at tanners_row
+*Tanners' Row: once the tanneries, now the houses of the tanners' widows and grandchildren, who do not tan; tall houses with steps. A drapery, a bakehouse, and a door with a brass knocker in the shape of a hand.*
+---
+SITUATION pickersgill-scene at pickersgill_parlour
+*Mistress Pickersgill's parlour: Turkey carpet, a good fire, a cage of finches, three books of devotion with uncut pages, and one, much handled, without a title.*
+---
+SITUATION brewhouse-scene at dinsdale_brewhouse
+*Dinsdale's brewhouse: coppers, steam, the smell of malt, and at a high desk in the corner, in a velvet bonnet, Mistress Grizel Dinsdale, brewster, doing sums.*
+---
+SITUATION drapery-scene at sowerby_shop
+*Sowerby's drapery: bolts of broadcloth to the ceiling, a long counter, and on the wall behind it, framed, a drawing of the Ladder of Merit with SOWERBY on the second rung, and a space above it, waiting.*
+---
+SITUATION bakehouse-scene at bakehouse
+[id bakehouse_scene] [if oven is cold] *Mother Sugden's bakehouse: a cold oven the size of a cottage, trays of dough under cloths, rising, and nowhere to put them.*
+[id bakehouse_hot] [unless oven is cold] *Mother Sugden's bakehouse, roaring: the oven alight, trays going in and out on a peel, and the smell of shrove-cakes coming out of the door and down Tanners' Row like a crowd.*
+---
+SITUATION steps-scene at close_gate_street
+*The Bearer's Steps: thirty broad stone steps up to the Close Gate, every one worn into a dip in the middle by knees, and the Close Gate at the top with a porter behind a grille. On the left, in the Close wall, the masons' yard door. On the right, Gaol Lane.*
+---
+SITUATION gaol-lane-scene at gaol_lane
+*Gaol Lane: a narrow way between houses and the Close wall, and in the wall, at the height of a tall man's head, one barred window. Further on, the wall goes up past the north tower's scaffold, poles and ropes and ladders lashed against the sky.*
+---
+// The Close
+SITUATION close-scene at close_green
+[id close_scene] [when not visitedBefore(close_green)] *The Close: warm. You notice it before anything else: the wind does not come in here, and the snow on the lawn has been swept into heaps. Canons' houses with smoking chimneys; the Penitentiary, a long grey building with forty windows; the Schools; and the Minster, enormous, with one tower finished and the other a stump in a cage of scaffold. Everyone here has been forgiven.*
+[id close_again] [when visitedBefore(close_green)] *The Close: swept snow, smoking chimneys, the Penitentiary, the Schools, the Minster and its one and a half towers.*
+---
+SITUATION porch-walked at minster_porch
+[id porch_walked] [when sowerbyWalked(sowerby) or dinsdaleWalked(dinsdale)] *The Minster porch, and in it the Ladder of Merit: a board of black oak twice the height of a man, on which the most penitent men and women of Gaunt are listed in gold, in order of how much they have paid other people to suffer. At the top: HUGH THACKRAY, WOOD-REEVE. Under it, where the second name should go this morning, a gilder is up a ladder with his brush in the air, waiting to be told whose.*
+[id porch_scene] [when not sowerbyWalked(sowerby) and not dinsdaleWalked(dinsdale)] *The Minster porch, and in it the Ladder of Merit: a board of black oak twice the height of a man, on which the most penitent men and women of Gaunt are listed in gold, in order of how much they have paid other people to suffer. At the top: HUGH THACKRAY, WOOD-REEVE. Second, by a hair's breadth and a fresh coat of gold that was not there yesterday: GRIZEL DINSDALE and P. SOWERBY, alternately.*
+---
+SITUATION nave-scene at minster_nave
+[id nave_scene] [when not ashDay()] *The nave of the Minster: very high, very cold despite the Close, and at the crossing Saint Oswy's shrine, a stone man carrying another man on his back, both of them worn smooth by hands. Cut on the plinth: OSWY BORE HIM UP THE HILL THAT HE MIGHT BE FORGIVEN. Under it, a hand's breadth of the stone has been dressed back flat and smooth, as if something more had been cut there once, and taken off. A man in a blue gown is selling candles to burn for other people.*
+[id nave_ash] [when ashDay()] *The nave of the Minster on Ash Day, full: the whole city, it seems, with a grey thumb-mark on every forehead, standing, waiting, looking at the Chapter House door.*
+---
+SITUATION chapter-scene at chapter_house
+[when not sitting()] *The Chapter House: a round stone room with a stone bench all round it and a stone chair at the head, and in the middle, on the floor, a little square of different stone, where the accused stands. Round the wall above the bench, cut one under another, the names of every Lord and Lady Penitentiary of Gaunt, thirty-one of them, the oldest worn almost away; the newest, cut sharp and still pale, HAWISE STRAKE, OF THE ROW.*
+---
+SITUATION penitentiary-scene at penitentiary
+*The Penitentiary: a long room of clerks, and behind them forty great books on forty lecterns, the Register of Gaunt, every fault and every penance and who did it, back two hundred and eleven years, to the first line of the first book, in brown ink gone the colour of tea: In the year the Bishop went away, and the Penitentiary took up his keys; and at the end of the room, at a desk with a fire beside it, a woman in grey with a pen behind her ear.*
+---
+SITUATION schools-scene at schools
+*The Schools: a hall with two pulpits facing each other across it like a quarrel built in oak, and benches, and students on the benches, and on the wall a list of Determinations for sale, with prices.*
+---
+SITUATION tower-scene at tower_foot
+[id tower_scene] [when not nightfall()] *The foot of the north tower: the stump of it, eighty feet of fine stone and then nothing, in a cage of poles and lashings and ladders and platforms that has been there so long the poles have gone silver. On the top platform a course of new white stone has been laid today. A board: THE NORTH TOWER. BEGUN IN THE YEAR OF THE COMMERCE. GIVE TO THE FABRIC.*
+[id tower_night_known] [when nightfall() and seenOnce(unbuilding)] *The foot of the north tower at night, the scaffold a black net against the sky.*
+---
+SITUATION lodge-scene at masons_lodge
+*The masons' lodge: a long shed against the Close wall, banker-benches, chips of white stone on everything, the tracing-floor with the north tower drawn on it full size in scratched lines, finished, as it was meant to be, two hundred years ago.*
+---
+SITUATION gaol-scene at gaol_cell
+*The Consistory gaol: a warm room with a bed, a table, a fire, a barred window high up on Gaol Lane, and a door with a grille. The Consistory is merciful. It only means to put him out in the snow.*

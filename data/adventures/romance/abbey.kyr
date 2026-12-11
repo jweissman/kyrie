@@ -18,6 +18,14 @@ Module romance "The Rose of Orlane" {
     On success { Assert state(iron_screen, open). } Result "Old iron screams in the stairwell. The screen tears free of its lower hinge.".
     Otherwise "The iron bows, groans, and holds. The closed stone hand seems almost to tighten.".
   }
+  Relation bellBorneByPrisoners(group).
+  Action prisoners_bear_bell "Ask the freed treasure-seekers to help carry Orlane's bell down" at rose_road {
+    Requires prisonersFreed(actor) and (dead(avarrax) or dragonSpared(actor)) and at(abbey_bell, tower)
+      and not holding(actor, bell_kind) and not bellBorneByPrisoners(actor).
+    Time 1 hour.
+    On success { Give abbey_bell to actor. Assert bellBorneByPrisoners(actor). }
+    Result "The three come back up the hill with rope, a door-pole and the caution of people who have already once misjudged a dragon. They take the bell at its rim, not its lip. At the bridge the door-pole bows, the bell speaks once, and they carry on laughing because they are alive enough to argue about the proper knot.".
+  }
   Kind bell_kind "the bell of Orlane" is treasure worth 200 weighing 18 described "A bronze abbey bell small enough for three strong people to carry, green at the lip and bright where the dragon's claws held it.".
   Kind crown_kind "the briar crown" is treasure worth 350 weighing 2 described "A narrow gold crown worked as a briar, each thorn tipped with a seed pearl.".
   Kind spellbook_kind "Saint Arda's book of embers" is treasure worth 80 weighing 2 described "A book of blue leather with silver corners. Its first page is warm. Its last smells of rain on stone.".

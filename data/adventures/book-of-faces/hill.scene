@@ -1,0 +1,82 @@
+---
+cast: reeve (Captain Brannoch Reeve), hl_surgeon (Goodwife Tansy Ream), nobody (Sister Nobody), wr_ullin (Lord Dacre Ullin)
+id: ombra
+title: The Book of Faces
+---
+// ── The streets and the palazzi ───────────────────────────────────────────────────────────────────────────────────
+SITUATION hl-terrace-scene at hill_terrace
+[id hl_terrace_scene] *The Terrace of the Fourteen is a long flagged shelf with the Palaces facing the water, each with its shutters closed and its arms over the door, and in front of every door a pair of iron boot-scrapers, for a guest who has not come in three hundred years. There are no masks here. It is the strangest thing in Ombra, a street of bare faces that nobody looks at.*
+[id hl_terrace_noon] [if from 12 o'clock] [unless hl_vesper_gone] [when publicHours() and hour(clock) < 14] *At noon, because it is the only time the weather allows, the Old Names take the air: an old man with a stick, stiff as a hall-stand, at one end of the Terrace, and a thin old woman in grey with a fur collar at the other, walking toward each other, and not once looking at each other, in a great and perfect silence that has been going on for some years.*
+[id hl_terrace_night] [when privateHours()] *The Terrace at night is a line of dark houses and a line of dark water, and between them, now and again, a lamp carried across a window by somebody who has not been told it is night.*
+[id hl_terrace_dinner] [when hl_dining_hours()] *All of Quiet Hill has opened its shutters, once, for the Dinner, and every Palace has a lamp in its upper windows, and the Terrace smells of wet wool and wax and the cooking of fourteen kitchens. Servants in the Houses' liveries hurry along it with covered dishes held in front of them like shields.*
+---
+SITUATION hl-quay-scene at hill_quay
+[id hl_quay_scene] *The Hill's water-gate is a stone arch with a chain across it, and a landing-stage that has been repaired so many times that it is mostly the repairs. A heron stands on the chain. Beyond it is the Cuff, and the Chapel's green roof, and a boat now and then, going somewhere that is not here.*
+[id hl_quay_night] [when dark()] *The chain across the water-gate is wet, and the lamp on the arch has gone out. You can hear the tide taking the stage's old timbers one at a time.*
+---
+SITUATION hl-hall-scene at tarn_hall
+[id hl_hall_scene] *The hall of the Palazzo Tarn is as high as a chapel, and cold as one, with a stair going up out of it to a gallery nobody has used. In the middle of it, under a hanging lamp, there is a card-table with a green baize cloth and a game laid out on it; fourteen small silver spoons in a row, and one more, in a chair-arm's reach, as if it were the one that mattered.*
+[id hl_hall_dark] [when privateHours() and not hl_dining_hours()] *The hall is dark but for one lamp on the baize, and the spoons shine like a row of small teeth.*
+---
+SITUATION hl-dining-scene at tarn_dining
+[id hl_dining_scene] [when not hl_dining_hours()] *The great dining-room of the Palazzo Tarn is laid for the Fourteen and nobody else, a table forty feet long under a ceiling the colour of old cream, with fourteen high chairs down its sides, each with its spoon already laid, and its House's arms carved above it. The room has a smell of beeswax, damp, and a hunger of two hundred years' standing.*
+[id hl_dining_table_round] [if hl_round_table] [when not hl_dining_hours()] *They have not taken the long table away. They have put a round one at the end of the room, laid for fifteen, with a tureen at its centre and one ladle laid across the tureen's mouth, and nobody has said what it is for.*
+[id hl_dining_night] [unless hl_dinner_done] [when hl_dining_hours()] *The Dinner of Spoons is about to be eaten. The Fourteen stand in a ring behind their chairs, each with a hand on the back of it and an eye on the spoon, and the Seconds stand behind the Fourteen, in grey, with their hands loose, as men do who have been told not to be seen to be armed.*
+[id hl_dining_after] [if hl_dinner_done] [when hl_dining_hours()] *The Dinner of Spoons is being eaten, or its remains are. Candles, bones, a great deal of silver, and fourteen Old Names engaged, with the particular concentration of the very old, in a conversation that is the opposite of the one they had meant to have.*
+---
+SITUATION hl-study-scene at tarn_study
+[id hl_study_scene] *The Contessa's study is small and warm and the only room on Quiet Hill that looks lived in: a fire, a chair worn to the shape of one particular back, a bureau full of letters in a dozen hands, and, over the fire, in a black frame, a portrait of a thin woman in the dress of three hundred years ago, with one hand laid flat on a panel in the wall as if to keep it from opening.*
+[id hl_study_stair] [if privateStairOpen] *The portrait has been swung out from the wall on its hinge like a door, and behind it a stone stair goes down into a smell of cold and very old wax.*
+---
+SITUATION hl-venn-hall-scene at venn_hall
+[id hl_venn_hall_scene] *The hall of the Palazzo Venn has been dusted every day for fourteen years. You can see that: there is nothing in it, no chair out of its place, no mark on the black and white floor, and no one's step but one's own. A long table is laid for a dinner at the far end, with six places and a candle, and on every plate a napkin folded in the shape of a swan.*
+[id hl_venn_hall_night] [when privateHours()] *At night the Palazzo Venn keeps one lamp, in the hall, and somebody has trimmed it so exactly that its flame stands up straight as a pin.*
+---
+SITUATION hl-gallery-scene at venn_gallery
+[id hl_gallery_scene] *The Venn gallery is lined with the portraits of a family, in the order of their dying, and all of them are dusted. At the far end, under a dust-sheet, there is a round table; at the near end, on a lectern, a very thick book with a cord for a marker; and between the two, in the windows, the curtains hang in long loops where the moth has been at them for fourteen years, and the Cuff comes in grey between the loops.*
+[id hl_gallery_curtains] [if hl_curtains_hung] *The curtains of the gallery have been taken down, and mended, and hung again, and the grey light of the Cuff comes in through them as something nearer gold. Somebody has left a thimble on the sill.*
+---
+SITUATION hl-yard-scene at seconds_yard
+[id hl_yard_scene] *The yard of the Seconds' Guild is a cobbled square under an awning of sailcloth, with a practice-ring chalked in the middle and rows of wooden swords in racks along the walls, and at the end a bench with a woman on it with a needle, who looks up at everyone who comes in as if to see where they will need her.*
+[id hl_yard_night] [if wr_ullin is at seconds_yard] [when privateHours()] *A young man with a sword is practising alone in the lamplit ring, a lot harder than the light or the hour calls for, the way a man does who is trying to wear something out.*
+---
+SITUATION hl-loft-scene at lisbet_room
+[id hl_loft_scene] *A long low loft under the roof of a Drip house, four tables and as many lamps, and the smell of lamp-oil and steam and cloth. The sempstresses' work hangs from the beams on hooks, a whole city's masks' linings and domino-cloaks and gull-wings, and one table by the window has an almost finished cloak laid out on it with a thimble set on its hem like a paperweight.*
+[id hl_loft_night] [when privateHours()] *At night the loft is dark but for one lamp and one person, bent over one table, working by the particular quiet that comes of not being seen working.*
+---
+SITUATION hl-venn-after at venn_hall
+[if hl_end_told] [when privateHours()] *The long table in the hall of the Palazzo Venn is laid for two, tonight, and there are two candles in it. One of the swan-napkins has been unfolded, by somebody who did not know that it was not done.*
+---
+SITUATION hl-foot-sworn at hill_foot
+[if wr_sworn] *A Second you have never met, coming down the Stair in the rain, lifts two fingers to you as you pass, and says his name to nobody in particular, and goes on.*
+---
+SCENE hl-reeve-after with reeve
+> [id hl_reeve_after] [once] [if wr_sworn] Ask the Captain how the Stair does
+CAPTAIN (CONT'D). It holds.
+*She does not look up.*
+CAPTAIN. Sturry still says that the Open Hand is the toll. The Fool does a joke for the child that is yours, I think, and not very good. The boy on the eighth has a lamp.
+*She turns the pen.*
+CAPTAIN. You will not be thanked on the Hill, Second. The Hill does not know it has been held. It is the whole of the post.
+---
+SCENE hl-ream-stair with hl_surgeon
+> [id hl_ream_stair] [once] Ask the surgeon about the Stair
+GOODWIFE (CONT'D). The Stair is nothing, it is the Seconds.
+*She doesn't look up.*
+GOODWIFE. Nine landings, nine men in grey, and not one of them ever meant to hurt a stranger. It is what makes them dangerous. I have sewn more of them than the ones they sent down.
+*A stitch.*
+GOODWIFE. You will find that they are most careful with the ones who are afraid.
+---
+EVENT hl_fate_gaspar_ladle once when newsHour() and hl_end_ladle(party) and not hl_end_told(party) and not hl_end_curtains(party) and not hl_end_sold(party)
+*Of Gaspar: he called the Ladle, once, in a voice nobody on the Hill had known he had, and has been, since, quite insufferable about it, to the portraits.*
+---
+EVENT hl_fate_gaspar_none once when newsHour() and not hl_gaspar_at_peace()
+*Of Gaspar: the Palazzo Venn is aired on Tuesdays, and the long table is laid at nine, and cleared at ten, and nobody has told him it may stop.*
+---
+EVENT hl_fate_lisbet_told once when newsHour() and hl_end_told(party)
+*Of Lisbet Venn: she took the loft's best table to the gallery of the Palazzo, and mends the curtains of the Hill at half the Drip's price, and has been seen on the Terrace without a mask, which nobody has had the courage to tell her is a thing she cannot do.*
+---
+EVENT hl_fate_lisbet_curtains once when newsHour() and hl_end_curtains(party) and not hl_end_told(party)
+*Of Lisbet, the sempstress: she is back at the window table in the Drip, with a commission from the Hill and no idea why they asked for her, and has taken to touching her thimble when she hears the name Venn.*
+---
+EVENT hl_fate_lisbet_none once when newsHour() and not hl_end_told(party) and not hl_end_curtains(party)
+*Of Lisbet, the sempstress: she hems a Gull's cloak at a window table in the Drip, with a silver thimble on a ribbon. She does not know there is a house.*

@@ -1,0 +1,81 @@
+---
+cast: lene (Lene Tallow), ruth (Ruth Teake), runners (the chain-runners)
+id: corrow
+title: Let One Remember
+description: Hornwake, the town on wheels round the horn; the furrow and the Drag across the plateau; the Socket; and the Chain up to Hightown.
+---
+EVENT tower_falls when galeBlown(gale_one) and not towerFell(hornwake)
+*In the first great gale the north hoist-tower at Hornwake goes over: it leans, and the crew in the winch-house shout, and then it is down across the wagons in a long crash of timber, and two people who were holding its guy-ropes are under it.*
+(Assert towerFell(hornwake).)
+---
+EVENT ballast_day when ballasting(lene) and watch(clock) >= nextBallast(hightown) and not lost(hightown) and not crashed(hightown)
+(Increase ballast(hightown) by 72.) (Set nextBallast(hightown) to nextBallast(hightown) + 144.)
+---
+EVENT link_falls when (filing(ruth) or hartmarkFiling(esk)) and watch(clock) >= linkDue(hightown) and not lost(hightown) and not crashed(hightown)
+*Up on the plateau a sound goes through the ground like a dropped bell: the runners have filed through a link of the tail, and it has fallen away from the Chain.*
+(Decrease tailLinks(hightown) by 1.) (Assert linkCut(hightown).) (Assert cutWatched(hightown).)
+---
+// The next link due by what Esk pays: the full term unpaid, less with his bonus, least while the runners hasten.
+EVENT next_link_paid when linkCut(hightown)
+(Retract linkCut(hightown).) (If paying(esk) and not hastening(esk), Set linkDue(hightown) to watch(clock) + 1440.) (If paying(esk) and hastening(esk), Set linkDue(hightown) to watch(clock) + 288.) (If not paying(esk), Set linkDue(hightown) to watch(clock) + 4320.)
+---
+// A runner's apprentice told, the Esk bonus withdrawn: the next link takes the full thirty days.
+EVENT bonus_withdrawn when filing(ruth) and not paying(esk) and linkDue(hightown) < watch(clock) + 2880 and withdrawnFrom(esk)
+(Set linkDue(hightown) to linkDue(hightown) + 1440.) (Retract withdrawnFrom(esk).)
+---
+// Esk of Harrow, the Hartmark's envoy.
+PERSON esk: Esk of Harrow, at pavilion
+Role "envoy of the Hartmark". Ancestry human. Calling warrior. Level 5. Peaceable.
+---
+EVENT ruth_stopped when not filing(ruth) and ruthStoppedAt(hightown) == 0 and watch(clock) > 0
+(Set ruthStoppedAt(hightown) to watch(clock).)
+---
+EVENT esk_hires when not filing(ruth) and paying(esk) and ruthStoppedAt(hightown) > 0 and watch(clock) >= ruthStoppedAt(hightown) + 288 and not hartmarkFiling(esk) and not lost(hightown) and not crashed(hightown)
+*The files have started again on the last link of the tail, but the sound is wrong: a rasp where Ruth's crew had a rhythm. Hands in grey Hartmark coats, hired at Harrow for the winter, are working the cut by the lantern, and one of them is being sick behind the shed.*
+(Assert hartmarkFiling(esk).) (Set linkDue(hightown) to watch(clock) + 720.)
+---
+EVENT hartmark_withdrawn when hartmarkFiling(esk) and not paying(esk)
+(Retract hartmarkFiling(esk).)
+---
+// A First Anomaly (Player Portfolio): Tip, at the gate.
+PERSON granny: old Mother Sallow, at hesk_yard
+Role "the farmer's mother, ninety, shelling beans". Ancestry human. Peaceable.
+---
+PERSON ned: Ned Sallow, at hesk_yard
+Role "farmer below Hesk Dene". Ancestry human. Peaceable.
+---
+PERSON tip: Tip, at hesk_yard
+Role "a black-and-white sheepdog, grey in the muzzle". Species dog.
+---
+// A Meaningful Discovery (Player Portfolio): station 56 of the Drag, in Jory Askew's gatepost.
+PERSON jory: Jory Askew, at askew_gate
+Role "farmer, leaning on his gate". Ancestry human. Peaceable.
+---
+PERSON wil: Wil Fennimore, at socket_south
+Role "a Grounder from Hightown, measuring". Ancestry human. Peaceable.
+---
+PERSON scouts: the Hartmark scouts, at socket_north
+Role "two men in grey with a spyglass". Ancestry human. Calling ranger. Level 2. Numbers 2. Peaceable.
+---
+SITUATION reach-scene at runners_reach
+*Inside the curve of the thirtieth link the runners have bolted a platform of planks, and on it a shrine: a horseshoe of iron, five candles, five names cut on a board: the links they have cut since 2715. The Chain sways a few metres, slowly. Below, Hornwake is a horseshoe of toys.*
+---
+SITUATION wet-scene at wet_cradle
+*Inside the cloud. A Concord rest-cradle of iron, older than anything else on the Chain, hung inside the curve of a link. Everything is wet; everything drips. Where the sixty-first link and the sixty-second grind together, just above you, the grinding has words in it.*
+---
+SITUATION swing-scene at the_swing
+*Above the cloud, in the swing. The Chain moves tens of metres with every gust, slowly, so that the whole world tilts and comes back. The air is thin. The Linkmoot here is silent, or asleep, or listening.*
+---
+SITUATION cradles-scene at cable_cradles
+*The cable-cradles: great troughs cut into the granite underside of Hightown, and in them the first link of the Chain, held as a bow is held. Inside the curve of that link, riveted, a tally-chain. Above you the mountain's underside goes off in every direction, ribbed, like the inside of a bowl turned over.*
+---
+EVENT ice_on_the_links when at(party, wet_cradle) and not iced(party)
+*The links in the cloud are glazed with ice, and your hands are numb before you are halfway. Somebody slips, and hangs, and is hauled in.*
+(iced) (Assert strikes(chain_ice, party).)
+---
+EVENT ice_forgotten when iced(party) and not at(party, wet_cradle)
+(no longer iced)
+---
+// Links 61 and 62 remember the first campaign, and the night of 2641.
+PERSON hask: Hask of the Sixty-First Link, at wet_cradle
+Role "a soul bound in the Chain, speaking where the links grind". Peaceable.

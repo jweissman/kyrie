@@ -1,0 +1,52 @@
+---
+cast: kin (the Unfolded)
+id: corrow
+title: The Road the Star Came Down
+description: Act IV, Under Way: Hightown cast off its Chain and steered by memory, up the road the star came down, to the Gate of Being.
+---
+EVENT set_altitude when underWay(hightown) and altitude(hightown) == 0 and not relifted(hightown)
+(Set altitude(hightown) to 2400.)
+---
+EVENT hartmark_cuts once when underWay(hightown) and paying(esk)
+*From the rim you see grey-coated riders at the foot of the hoists, too late: Esk of Harrow's men, come to put a Hartmark crew aboard. They watch the mountain go. One of them lifts a hand, as if to wave, and does not.*
+---
+// The legs. Every six hours the mountain goes on, if it is where it must be.
+EVENT over_teskarn when underWay(hightown) and leg(hightown) == 0 and watch(clock) >= legNext(hightown) and altitude(hightown) >= 3200
+*Hightown goes over the Teskarn. From the rim the summits pass below like the backs of whales, a long way down, and the snow on them is pink with the low sun.*
+(Set leg(hightown) to 1.) (Set legNext(hightown) to watch(clock) + 36.)
+---
+EVENT into_cloud_sea when underWay(hightown) and leg(hightown) == 1 and watch(clock) >= legNext(hightown) and altitude(hightown) >= 4400
+*Hightown comes up through the last of the cloud into a sea of it, white, level, going on for ever under a sky that is nearly black at noon. There is no ground any more. There is only north-north-east.*
+(Set leg(hightown) to 2.) (Set legNext(hightown) to watch(clock) + 36.)
+---
+EVENT onto_road when underWay(hightown) and leg(hightown) == 2 and watch(clock) >= legNext(hightown) and carries(party, needle) and altitude(hightown) >= 5200 and altitude(hightown) <= 6800
+*There it is: the road the star came down. A band of burnt air going up out of the cloud sea toward the north-north-east, dark against the dark sky, glinting here and there with something like ash that does not fall. The needle in your hand pulls along it like a dog on a lead, and Hightown, held at the road's height, goes up it.*
+(Set leg(hightown) to 3.) (Set legNext(hightown) to watch(clock) + 72.)
+---
+EVENT to_the_gate when underWay(hightown) and leg(hightown) == 3 and watch(clock) >= legNext(hightown) and altitude(hightown) >= 7600
+*At the top of the road the sky stops. Not the light: the sky. Ahead of Hightown, close enough to touch from the rim, is a wall of nothing in particular that goes up and down and to either side for ever, and in it, where the road meets it, a door.*
+(Set leg(hightown) to 4.)
+---
+EVENT air_too_thin when underWay(hightown) and leg(hightown) < 3 and altitude(hightown) > 7200 and dice(clock) <= 10
+(Assert strikes(thin_air, party).)
+---
+// What went up the road before you.
+SITUATION kin-on-road at rim_walk
+[id kin_on_road] [when underWay(hightown) and leg(hightown) == 3 and bandRead(corrow)] *Far up the road, small with distance, a column of the Unfolded is climbing, in step, and does not look back.*
+[id unsaid_on_road] [when underWay(hightown) and leg(hightown) == 3 and (unsaidSent(margin) or unsaidCrossed(margin))] *On the burnt road, here and there, lie lost things: a glove, a hat, a Peleth ledger. Something went up this way wearing them, and is shedding them as it goes.*
+---
+SITUATION being-gate-scene at gate_edge
+*A ledge of nothing that holds you up, and in front of it a door in the wall at the end of the sky: plain, tall, the colour of the moment before a decision. Beside it stands someone in grey who is not a person, exactly, but who has chosen to look like one so that you can talk to it.*
+---
+PERSON arbiter: an Arbiter of the Virina, at gate_edge
+Role "one of those who divided the planes, keeping a door". Peaceable.
+---
+SCENE arbiter-answer with arbiter
+> [id arbiter_answer] [if you know one_rule] [when not gateOpen(hightown) and (oneKeeps(actor) or (not knows(actor, wenna_band) and not knows(actor, road_fragments) and carries(actor, needle)))] "Tell the Arbiter the rule: never none, never two"
+ARBITER (says the Arbiter) (as if tasting it). Never none, never two. A mortal rule, made by mortals, for the same reason we made ours.
+*It puts its hand on the door.*
+ARBITER. One of you knows the way. One. Go through.
+*The door opens on a country without colour, and a road going on.*
+(Assert gateOpen(hightown).)
+> [id arbiter_two] [if you know one_rule] [unless oneKeeps] [when not gateOpen(hightown) and (knows(actor, wenna_band) or knows(actor, road_fragments))] "Tell the Arbiter the rule: never none, never two"
+ARBITER (says the Arbiter). Then you know why I cannot. There are three of you who know the way. Make it one.

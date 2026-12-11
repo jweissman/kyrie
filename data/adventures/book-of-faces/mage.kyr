@@ -10,7 +10,6 @@ Module ombra "The Book of Faces" {
   // What a level-1 mage can actually learn and prepare was measured in play (see notes-counting.md): a first-level
   // spell is prepared at once; a second-level one is learned and waits for third-level slots, which a company that
   // ends the book on 1000 experience does not reach. So each lead teaches one of each.
-
   // ── The Master of Measures ────────────────────────────────────────────────────────────────────────────────────────
   Discovery mg_theory "Dr Thole's treatise On the Held Shape says a face is a shape held by bone, muscle and nerve, and that a mask cut to its measure must hold; the Fitting-frame measures to a sixty-fourth of an inch, and every mask it cuts falls off; Thole says the frame is warped.".
   Discovery mg_failure "The Collegium has a hundred and four masks cut by the Fitting-frame, and not one stays on a face; Thole has begun to wonder, in private, whether it is the rule that forbids masks over a measuring instrument, or the frame.".
@@ -75,7 +74,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mg_engine_seen(actor). Assert arcBegun(actor, hand_likeness). }
     Result "A hundred feelers come down on the plaster, delicately, each on its jewel; a bell rings; a brass arm pares a sheet of lacquered leather; and a mask comes out of the frame, a thing of such flawless correspondence that it makes the plaster look approximate. Thole fits it to the plaster, where it sits like a lid. Then he fits it to the face of his own student, who has come in to hold the lamp, and it holds for about as long as a held breath, and slides off, and rolls across the floor, and stops with its hollow upward. 'You see,' says Thole, not unkindly, to the slate.".
   }
-
   // ── Stage two: three sources ──────────────────────────────────────────────────────────────────────────────────────
   // Each gives a different understanding of why a mask fits. The company may take them in any order; each has a second
   // way in, in a different place and at a different cost, and a deeper reading for those who have done other work in the
@@ -138,7 +136,6 @@ Module ombra "The Book of Faces" {
   }
   Rule mg_sources when knows(party, mg_form) and knows(party, mg_measure) and knows(party, mg_cost) and not mg_sources_known(party) says "You lay them side by side as you would three witnesses to a crime they each saw from the other side of a wall. A face is a shape that is held, and what holds it is the person; a fit is a promise two sides keep to a measure; and a fit has been paid for, by whoever the face was cut from. They are not one thing. They are three, and each, followed far enough, is the whole of it. In the Collegium's workroom there is a table, and a pen, and a choice about which of the three to follow." { Assert mg_sources_known(party). }
   Relation mg_sources_known(group).
-
   // ── Stage three: the lead ─────────────────────────────────────────────────────────────────────────────────────────
   // The research can follow only one understanding; the other two become footnotes. The kind chosen is the spell's kind:
   // Form, the Likeness that sees; Measure, the Likeness that fits; Cost, the Likeness that gives.
@@ -167,7 +164,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mg_led(actor). Assert mg_led_cost(actor). Assert knows(actor, mg_lead_cost). }
     Result "You write it up by the study lamp, and stop twice. A likeness is not a thing taken but a thing given up; and the spell, if there is a spell, is the paying of a price: your own face, or somebody's, or shared out among a great many so that none of it is heavy. You are aware of having written a sentence that you would not like to have to say aloud to the man under the mask.".
   }
-
   // Dr Thole must be made to change his mind. He holds that the frame is warped; the truth is that it measures the shape
   // and leaves out the hand that holds it. Three ways to bring him to it, none of them evidence: he has had evidence
   // for forty years.
@@ -204,7 +200,6 @@ Module ombra "The Book of Faces" {
   // knows a mage, and not a bystander, has been taught.
   Initially Set lessonFee(thole) to 3.
   Initially Set quantity(thole, gold) to 0.
-  Rule mg_lesson_given when quantity(thole, gold) >= 3 and not mg_taught(party) says "Thole watches the spell go in, as one watches a pupil take the first step on a stair: not with pride, with a sort of terrified accuracy. 'There,' he says. 'It holds.' He sounds, for a moment, surprised that it does." { Assert mg_taught(party). Assert handReady(party, hand_likeness). }
   // The margin of the treatise, for all who helped: the Master's corrections, in a second ink. It sharpens the reader.
   Topic mg_thole_copy with thole "Ask him for a copy of the treatise, with his corrections" when mg_thole_agrees(actor) and not mg_margin_given(actor) once {
     Says "He is already writing. For an hour the pen goes, in the second ink, in the margin, and it is not a margin any more but the whole of the page: the original, entire, with the correction of every line beside it. HELD BY WHOM?, on the first, and on the last, and between them forty years' worth of the Frame, and where it was right. He sands it, and gives it to you. 'It is not the work of a man who was wrong,' says Thole. 'It is the work of a man who was exact about the wrong thing.'".
@@ -219,7 +214,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mg_studied(actor). }
     Result "{reader} reads it through, the original and its corrections in turn, twice, and the second time begins to see where the margin is wrong; and then where it is right in a way the margin did not know. By the end the page is a conversation, and {reader} has been in it.".
   }
-
   // ── Stage four: the casting at the Urn ────────────────────────────────────────────────────────────────────────────
   // On the ninth night, in the Urn Hall, the company casts the Likeness it followed. drawing.kyr reads handPlayed and
   // these three relations.
@@ -245,18 +239,10 @@ Module ombra "The Book of Faces" {
     On success { Assert handPlayed(actor, hand_likeness). Assert mg_burden_shared(actor). Assert mg_unremembered(actor). Assert arcDone(actor, hand_likeness). Retract masked(actor). }
     Result "You give it away. Not the lie, which is not yours, but the weight of it, spread among everyone in the Hall at the same moment, an ounce each, like a short pound: a little of the thirty-one years laid on every mask in the room, so that nobody has to carry the whole. And your own face, which you spend as the first payment, goes out of the memory of every person you have spoken to in Ombra, by degrees, like a coin spent where nobody counts. For a moment you are a person nobody has ever met. It is, you find, extremely restful.".
   }
-
   // ── Milestones and fates ──────────────────────────────────────────────────────────────────────────────────────────
   Milestone mg_m_theory "had the Master of Measures explain his failing theory" worth 25 when knows(party, mg_theory).
   Milestone mg_m_sources "found three understandings of a fit" worth 50 when mg_sources_known(party).
   Milestone mg_m_agrees "made Dr Thole ask by whom" worth 50 when mg_thole_agrees(party).
   Milestone mg_m_taught "was taught the Likeness" worth 50 when mg_taught(party).
   Milestone mg_m_cast "cast the Likeness at the Urn" worth 100 when handPlayed(party, hand_likeness).
-
-  Rule mg_fate_form when newsHour() and mg_urn_shown(party) once says "Of Dr Thole: he was in the Urn Hall, in his chair on wheels, and did not hear it, and was told afterwards by a student on the slate, in units; and the whole of the Collegium watched the Master of Measures read it and take, very carefully, his mask off the peg by the door, and put it on, and go down the steps in the rain with it." { }
-  Rule mg_fate_measure when newsHour() and mg_fit_false(party) once says "Of Dr Thole: the Offices, drawn on the ninth night, would not sit; the masks fell off the faces they had been cut for, one after another, in front of the Hall, and nobody could say why, and the Master of Measures, on the slate, in the Collegium, wrote 'by agreement' and underlined it twice." { }
-  Rule mg_fate_cost when newsHour() and mg_burden_shared(party) and mg_unremembered(party) once says "Of Dr Thole: the Collegium found, on the tenth morning, that it had mislaid the name of the Bare who had been its guest at night; Thole, who had it in a margin, did not tell them. 'A fit is paid for,' he is reported to have said, to the frame. 'By whoever it fitted before.'" { }
-  Rule mg_fate_agrees when newsHour() and mg_thole_agrees(party) and not handPlayed(party, hand_likeness) once says "Of Dr Thole: he has revised On the Held Shape; the new edition has three words on its title-page and a hundred and four masks in an appendix; the Frame has been fitted with a hook for a hand, and is not warped. He is said to be happier, and to hear less." { }
-  Rule mg_fate_failed when newsHour() and mg_audience(party) and not mg_thole_agrees(party) once says "Of Dr Thole: the Bursar has sent the brass, and the Frame has been corrected, and a hundred and five masks hang on the wall of the workroom, perfect, each by its ear-holes; and the Master of Measures is waiting, with the patience of eighty years, for someone to put a unit on the question." { }
-  Rule mg_fate_unmet when newsHour() and not mg_audience(party) once says "Of Dr Thole: he went on measuring, in the cold, until the ninth night, as he had every night for forty years, and did not hear the bells." { }
 }

@@ -1,0 +1,51 @@
+---
+id: quittance
+title: Quittance
+description: The Declaration Arch and the other ways into Quittance: what the company declares, what the Honest Bell makes of it, and the water-stair, the hearse and the Cinderwall gap.
+---
+// ── The Declaration Arch ────────────────────────────────────────────────────────────────────────────────
+PERSON prest: Mr Prest, at arch_hall
+Role "the Collector of Declarations". Ancestry human. Calling bard. Level 2. Peaceable. Manner acerbic.
+Pronouns he.
+*A clerk with a face like a closed ledger looks up from the nearest counter.*
+MR PREST. Declarations, (beat) are taken at this desk. Goods first, then purpose, then intentions, if any. The Bell is listening. It has always been listening. It is quite reliable.
+AGAIN:
+MR PREST. Ah. The Bell remembers you.
+---
+THING bell: the Honest Bell, at arch_hall
+HUNG. The Honest Bell hangs in the vault of the Arch, plain and dull and larger than a cart-wheel.
+TOLLED. The Honest Bell is still shivering; the note is going out of the stones.
+---
+// ── The Water-Stair ─────────────────────────────────────────────────────────────────────────────────────
+// A customs-man at the top of the stair. Three ways past him; each leaves the company a different thing.
+PERSON ridd: Tam Ridd, at towpath
+Role "lighterman, customs-man by courtesy". Ancestry human. Calling warrior. Level 2. Peaceable.
+Manner acerbic. Pronouns he.
+*A lighterman with a boathook sits on a bollard at the foot of the Water-Stair, between you and it.*
+TAM RIDD (without getting up). Handling. Everything that comes off the river pays handling. You are not off the river, which is a pity for you. Your best course is to be.
+AGAIN:
+TAM RIDD. Still not off the river.
+---
+THING stair_rope: the customs-man's rope, on towpath_stairs
+ROPED (blocking). Tam Ridd's rope is stretched across the foot of the Water-Stair, hitched to a bollard. It is a good rope.
+DROPPED. The customs-man's rope lies coiled on the bollard.
+---
+// ── The Mortmain road ───────────────────────────────────────────────────────────────────────────────────
+PERSON grieve: Obadiah Grieve, at mort_road
+Role "hearse-driver, with an onion". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful.
+Pronouns he.
+*The hearse-driver finishes his onion and wipes his hands on his black coat.*
+OBADIAH (CONT'D). Going up to Mortmain, are you? Dead or alive, it's two coin and I don't ask. The dead go in free. They don't get the box, though, it's mine.
+AGAIN:
+OBADIAH GRIEVE. Ah. Still above ground.
+---
+// ── The gap in the Cinderwall ───────────────────────────────────────────────────────────────────────────
+PERSON gap_boys: the gap boys, at gap_path
+Role "three children with a rope". Ancestry human. Peaceable. Numbers 3. Manner proud. Pronouns they.
+*Three children are sitting on the wall beside the gap with a rope across their knees. The eldest looks you up and down with great seriousness. 'A copper each to go through,' she says, 'and a copper to be remembered. We don't ask who you are. We're the Cinderwall Mutual.'*
+AGAIN:
+GAP (says the eldest). Still here. Good for you.
+---
+THING gap_rope: the gap boys' rope, on gap_gate
+HELD (blocking). A rope hitched between two nails bars the gap in the Cinderwall, at about the height of a child's idea of dignity.
+LOWERED. The rope lies on the ground across the gap, in a loop.

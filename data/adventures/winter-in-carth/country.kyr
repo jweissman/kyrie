@@ -1,6 +1,4 @@
 Module gaunt "A Winter in Carth" {
-  Description "Gaunt, a walled cathedral city on a white plain three days before the Fast, where every fault has its price in penance and any penance may be borne by another; the fell road that comes down to it past a farm keeping, for wages, a vigil of no fire; and a barefoot man walking to his trial.".
-
   // ── The country ───────────────────────────────────────────────────────────────────────────────────────────────────
   // A flat white country, the Levels, with the fell road coming up out of the south over Carth Fell and down to the
   // city; the city in three rings, the warmest in the middle; and to the east the Bishop's Wood, whose firewood is
@@ -12,7 +10,6 @@ Module gaunt "A Winter in Carth" {
   Place levels "the Levels" is wilderness within gaunt_country at 0, 1.
   Place gaunt_town "Gaunt" is settlement within gaunt_country at 0, 0.
   Place bishops_wood "the Bishop's Wood" is wilderness within gaunt_country at 1, 1.
-
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place reeve_house "the vigil-house at the Cross" is building within fell_road.
   Place carth_house "the house at Carth" is building within carth.
@@ -29,7 +26,6 @@ Module gaunt "A Winter in Carth" {
   Place bakery "Mother Sugden's bakehouse" is building within gaunt_town.
   Place hall_house "the Barefoot Hall" is building within gaunt_town.
   Place heb_house "Heb's cellar" is building within gaunt_town.
-
   // ── Rooms ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The fell road, from the march northward
   Place cross_road "the road at the Penitent's Cross" is room within fell_road at 0, 3 outdoors.
@@ -77,10 +73,8 @@ Module gaunt "A Winter in Carth" {
   Place fell_gate "the Fell Gate" is room within gaunt_town at 2, 7 outdoors.
   // Where what is not yet anywhere waits.
   Place limbo "nowhere" is room within levels at 9, 9.
-
   // Carth's house has had no flame in it for twenty-three nights.
   Initially Assert unlit(house_place). Initially Assert unlit(carth_byre).
-
   Initially Assert countryRoom(cross_road). Initially Assert countryRoom(reeve_hut). Initially Assert countryRoom(proxy_stone).
   Initially Assert countryRoom(drove_fork). Initially Assert countryRoom(drovers_way). Initially Assert countryRoom(fell_top).
   Initially Assert countryRoom(carth_yard). Initially Assert countryRoom(house_place). Initially Assert countryRoom(carth_byre).
@@ -110,7 +104,6 @@ Module gaunt "A Winter in Carth" {
   Query inClose() means at(party, ?p) and closeRoom(?p).
   Query atCarth() means at(party, carth_yard) or at(party, house_place) or at(party, carth_byre).
   Query inHouse() means at(party, house_place) or at(party, carth_byre).
-
   // ── The weather ───────────────────────────────────────────────────────────────────────────────────────────────────
   // The snow has been coming all morning, and comes in earnest when the company first stands on the top of the fell; it
   // shuts the fell until seven the next morning at the earliest.
@@ -133,8 +126,6 @@ Module gaunt "A Winter in Carth" {
     says "The snow comes in all at once, the way it does on a fell: one moment the road and the long white country beyond it, and the next nothing, a roaring grey, and your own breath going away sideways. You cannot see the road down." {
     Assert state(fell_snow, falling). Set snowFrom(fell_top) to watch(clock). }
   Query snowing() means state(fell_snow, falling).
-  Rule snow_stops when snowing() and hour(clock) == 7 and watch(clock) >= snowFrom(fell_top) + 36 { Assert state(fell_snow, lying). }
-
   // ── Ways ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   Passage cross_vigil_door "the door of the vigil-house" is door between cross_road and reeve_hut.
   Passage proxy_road "the fell road" is road between cross_road and proxy_stone taking 1 hour.
@@ -196,7 +187,6 @@ Module gaunt "A Winter in Carth" {
   Passage lodge_door "the lodge door" is door between tower_foot and masons_lodge.
   Passage gaol_door "the gaol door" is door between close_green and gaol_cell
     opening when hour(clock) >= 10 and hour(clock) < 16 and not ashDay() "The gaol door is shut. The Consistory's gaol admits visitors between ten and four, because the Consistory is merciful.".
-
   // ── How the places look ───────────────────────────────────────────────────────────────────────────────────────────
   Observe cross_scene at cross_road when not visitedBefore(cross_road) "The road comes up out of the march between snow-fields and stops being a road and starts being a fell road at a cross of grey stone, man-high, with a ledge round its foot worn hollow by knees. Someone has carved on its shaft, very neatly: FOR THE FAULTS OF ANOTHER. A low stone house stands beside it with smoke coming out of it, and on the step of the Cross a barefoot old man is mending a sandal.".
   Observe cross_again at cross_road when visitedBefore(cross_road) "The Penitent's Cross, with its worn ledge, and its vigil-house, and the road going north up the fell.".
@@ -250,28 +240,4 @@ Module gaunt "A Winter in Carth" {
   Initially Assert teachesAt(billet_known, wood_exchange).
   Observe billet_matched at wood_exchange when knows(party, billet_coin) and not seenOnce(billet_known) "You know that shape. You have had it under your thumb, in the dark, on a cold shilling: the little cut log over this door is the mark on the Scaifes' coin." teaches billet_known.
   Discovery billet_known "The little cut log struck on the Scaifes' shillings is the billet over the Wood Exchange: the forty nights at Carth were bought with the Wood Exchange's own coin.".
-  Observe lamb_scene at fat_lamb when not licence() "The Fat Lamb: a big warm inn, the warmest room you have stood in since the march, full of people eating as if somebody were going to take the plates away, which on Wednesday somebody is. A fire with half a sheep turning over it, and a boy turning the sheep.".
-  Observe lamb_eve at fat_lamb when licence() "The Fat Lamb on Fastens' Eve: masks, music, a fiddle and a drum, the fire, the ox, couples at every table who would not be at one together on any other night, and the landlord going round with a jug saying 'Midnight, mind. Midnight.'".
-  Observe tanners_scene at tanners_row when true "Tanners' Row: once the tanneries, now the houses of the tanners' widows and grandchildren, who do not tan; tall houses with steps. A drapery, a bakehouse, and a door with a brass knocker in the shape of a hand.".
-  Observe pickersgill_scene at pickersgill_parlour when true "Mistress Pickersgill's parlour: Turkey carpet, a good fire, a cage of finches, three books of devotion with uncut pages, and one, much handled, without a title.".
-  Observe brewhouse_scene at dinsdale_brewhouse when true "Dinsdale's brewhouse: coppers, steam, the smell of malt, and at a high desk in the corner, in a velvet bonnet, Mistress Grizel Dinsdale, brewster, doing sums.".
-  Observe drapery_scene at sowerby_shop when true "Sowerby's drapery: bolts of broadcloth to the ceiling, a long counter, and on the wall behind it, framed, a drawing of the Ladder of Merit with SOWERBY on the second rung, and a space above it, waiting.".
-  Observe bakehouse_scene at bakehouse when state(oven, cold) "Mother Sugden's bakehouse: a cold oven the size of a cottage, trays of dough under cloths, rising, and nowhere to put them.".
-  Observe bakehouse_hot at bakehouse when not state(oven, cold) "Mother Sugden's bakehouse, roaring: the oven alight, trays going in and out on a peel, and the smell of shrove-cakes coming out of the door and down Tanners' Row like a crowd.".
-  Observe steps_scene at close_gate_street when true "The Bearer's Steps: thirty broad stone steps up to the Close Gate, every one worn into a dip in the middle by knees, and the Close Gate at the top with a porter behind a grille. On the left, in the Close wall, the masons' yard door. On the right, Gaol Lane.".
-  Observe gaol_lane_scene at gaol_lane when true "Gaol Lane: a narrow way between houses and the Close wall, and in the wall, at the height of a tall man's head, one barred window. Further on, the wall goes up past the north tower's scaffold, poles and ropes and ladders lashed against the sky.".
-  // The Close
-  Observe close_scene at close_green when not visitedBefore(close_green) "The Close: warm. You notice it before anything else: the wind does not come in here, and the snow on the lawn has been swept into heaps. Canons' houses with smoking chimneys; the Penitentiary, a long grey building with forty windows; the Schools; and the Minster, enormous, with one tower finished and the other a stump in a cage of scaffold. Everyone here has been forgiven.".
-  Observe close_again at close_green when visitedBefore(close_green) "The Close: swept snow, smoking chimneys, the Penitentiary, the Schools, the Minster and its one and a half towers.".
-  Observe porch_walked at minster_porch when sowerbyWalked(sowerby) or dinsdaleWalked(dinsdale) "The Minster porch, and in it the Ladder of Merit: a board of black oak twice the height of a man, on which the most penitent men and women of Gaunt are listed in gold, in order of how much they have paid other people to suffer. At the top: HUGH THACKRAY, WOOD-REEVE. Under it, where the second name should go this morning, a gilder is up a ladder with his brush in the air, waiting to be told whose.".
-  Observe porch_scene at minster_porch when not sowerbyWalked(sowerby) and not dinsdaleWalked(dinsdale) "The Minster porch, and in it the Ladder of Merit: a board of black oak twice the height of a man, on which the most penitent men and women of Gaunt are listed in gold, in order of how much they have paid other people to suffer. At the top: HUGH THACKRAY, WOOD-REEVE. Second, by a hair's breadth and a fresh coat of gold that was not there yesterday: GRIZEL DINSDALE and P. SOWERBY, alternately.".
-  Observe nave_scene at minster_nave when not ashDay() "The nave of the Minster: very high, very cold despite the Close, and at the crossing Saint Oswy's shrine, a stone man carrying another man on his back, both of them worn smooth by hands. Cut on the plinth: OSWY BORE HIM UP THE HILL THAT HE MIGHT BE FORGIVEN. Under it, a hand's breadth of the stone has been dressed back flat and smooth, as if something more had been cut there once, and taken off. A man in a blue gown is selling candles to burn for other people.".
-  Observe nave_ash at minster_nave when ashDay() "The nave of the Minster on Ash Day, full: the whole city, it seems, with a grey thumb-mark on every forehead, standing, waiting, looking at the Chapter House door.".
-  Observe chapter_scene at chapter_house when not sitting() "The Chapter House: a round stone room with a stone bench all round it and a stone chair at the head, and in the middle, on the floor, a little square of different stone, where the accused stands. Round the wall above the bench, cut one under another, the names of every Lord and Lady Penitentiary of Gaunt, thirty-one of them, the oldest worn almost away; the newest, cut sharp and still pale, HAWISE STRAKE, OF THE ROW.".
-  Observe penitentiary_scene at penitentiary when true "The Penitentiary: a long room of clerks, and behind them forty great books on forty lecterns, the Register of Gaunt, every fault and every penance and who did it, back two hundred and eleven years, to the first line of the first book, in brown ink gone the colour of tea: In the year the Bishop went away, and the Penitentiary took up his keys; and at the end of the room, at a desk with a fire beside it, a woman in grey with a pen behind her ear.".
-  Observe schools_scene at schools when true "The Schools: a hall with two pulpits facing each other across it like a quarrel built in oak, and benches, and students on the benches, and on the wall a list of Determinations for sale, with prices.".
-  Observe tower_scene at tower_foot when not nightfall() "The foot of the north tower: the stump of it, eighty feet of fine stone and then nothing, in a cage of poles and lashings and ladders and platforms that has been there so long the poles have gone silver. On the top platform a course of new white stone has been laid today. A board: THE NORTH TOWER. BEGUN IN THE YEAR OF THE COMMERCE. GIVE TO THE FABRIC.".
-  Observe tower_night_known at tower_foot when nightfall() and seenOnce(unbuilding) "The foot of the north tower at night, the scaffold a black net against the sky.".
-  Observe lodge_scene at masons_lodge when true "The masons' lodge: a long shed against the Close wall, banker-benches, chips of white stone on everything, the tracing-floor with the north tower drawn on it full size in scratched lines, finished, as it was meant to be, two hundred years ago.".
-  Observe gaol_scene at gaol_cell when true "The Consistory gaol: a warm room with a bed, a table, a fire, a barred window high up on Gaol Lane, and a door with a grille. The Consistory is merciful. It only means to put him out in the snow.".
 }

@@ -8,20 +8,17 @@ Module ombra "The Book of Faces" {
   // The city does it to him; the Order only counts. Keeping a Quiet is not always right and breaking one is not always
   // wrong; Brother Amery, who is the Quiet, believes that stillness is refusal, and the arc argues, with the company's
   // hands, that it is presence. What changes his mind is not evidence: a failure told him, and a night sat through.
-
   Observe garth_scene at cloister_garth when publicHours() "The cloister garth: a square of wet grass with a well in the middle of it, and round it a covered walk of grey pillars, and in the corner, under a roof of its own, a bell on a beam. There are no masks here. A dozen men in undyed wool go about with their hoods back and their heads bare in the rain, doing small tasks with the slow exactness of men who have been told nobody is watching, and cannot be sure it is true.".
   Observe garth_night at cloister_garth when privateHours() "The garth at night: the well, the grass, the bell on its beam in the dark. Lamps in two of the cells. The rain has found the one gutter that does not work and made a long, steady, private sound of it. Along the walk, every few paces, a stone set in the paving with a knot cut in it, and no name.".
   Observe cells_scene at brothers_cells when publicHours() "A passage of whitewashed cells with the doors open, and in each one a pallet, a peg, a bowl and a window the size of a book. The Brothers keep nothing. A man's whole life here could be put in a hat, and the hat would still have room for the weather.".
   Observe cells_night at brothers_cells when privateHours() "The cells at night: the doors closed, the passage lit by one candle in a niche, and from behind the doors the sound of men not speaking, which is quite different from silence, and fills the passage like a held breath. At the far end the Quiet's door has a knot hung on its latch.".
   Observe refectory_scene at refectory when publicHours() "A long bare hall with two tables and a hatch, through which a great deal of steam and one loud voice emerge. The Brothers eat in silence, and pass the dishes by pointing, and the only sound at table is the rain, and the cook.".
   Observe refectory_night at refectory when privateHours() "The refectory after the Ninth Bell: the tables scrubbed, one lamp lit, and at the end of the long table a man with a ledger bound in sacking and a pencil, reading aloud, in the voice of one who reads to the dead because they cannot say it is dull.".
-
   Relation mo_vow(group). Relation mo_vow_pleaded(group). Relation mo_vow_read(group). Relation mo_vow_bell(group). Relation mo_asked(group). Relation mo_afraid(group). Relation mo_rule(group).
   Relation mo_reading(group). Relation mo_wick_stays(group). Relation mo_wick_gone(group). Relation mo_brothers_stand(group).
   Discovery mo_amery_afraid "Brother Amery is afraid, and not of the crowd: he counts something in his sleeve, nine times, whenever the Door is named.".
   Discovery mo_alder "Last year's Drawing a young Brother, Alder, stood in the Chapel's door as the Rule requires, and the crowd did not go round: he was trampled. Brother Amery, the Quiet, had told him to stand, and has not told the Order he thinks it a mistake.".
   Discovery mo_quiets_known "The Nine Quiets of the Bare Brothers are the Mouth, the Name, the Hand, the Back, the Step, the Hoard, the Tongue, the Face and the Crown: to speak, to name, to strike, to turn away, to step in, to hoard, to comfort falsely, to be seen, and to be proud.".
-
   Person amery "Brother Amery" at cloister_garth {
     Role "the Quiet of the Bare Brothers". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
     Greets "A Brother in undyed wool, with his hood back and his head bare, looks up from what he is doing, which is something small and exact, like a man who has been told that it is a prayer and has begun, privately, to doubt it. He is perhaps sixty. 'Brother Amery,' he says, to the nearest flat surface. 'The Quiet, which is a rank and not a temper. The Brothers do not take guests. A guest is a person. We are the other thing.'".
@@ -50,7 +47,6 @@ Module ombra "The Book of Faces" {
   Topic mo_wick_day with mo_wick "Ask Brother Wick what there is so much of" when not masked(actor) and publicHours() once {
     Says "'The day.' He sits back on his heels. 'The Rule says there are nine hours of the Silence and nine of work and nine of sleep, and it does not say what there is when you have done all three and are still nineteen.' He looks, quickly, at the garth door and the gate beyond it. 'At the Swap, you know, the Bare may take a face from any citizen who offers one. For a night. It is the only night we could.' He scrubs. 'I only wonder what it is like to be asked for something.'".
   }
-
   // ── Taking the cord: three ways in, and what each leaves ────────────────────────────────────────────────────────────
   // He will not teach the Quiets: they are happened to. The company is taken in as a guest by being heard (persuasion),
   // by being seen (insight: no one has looked at his hands in thirty years), or by freeing the bell (a rope, a ladder,
@@ -91,7 +87,6 @@ Module ombra "The Book of Faces" {
     Change heave "Heave the bell-rope free, hand over hand" from fouled to hung needing brawn.
   }
   Rule mo_bell_taken when state(mo_bell, hung) and changedBy(mo_bell, party) and not mo_vow(party) says "The bell speaks once, clean, and the Brother who stood under it all day sits down on the well-head and puts his face in his hands. Brother Amery has put down the broom. 'That bell,' he says, 'has been fouled since the morning of the Novena, and four of us have been up it. I cannot say no to a man who has mended my bell.' He takes a length of knotted rope from his sleeve, and puts it in your hand. 'Mouth, Name, Hand, Back, Step, Hoard, Tongue, Face, Crown. One a day. Do not look for them.'" teaches mo_quiets_known { Assert mo_vow(party). Assert mo_vow_bell(party). Assert arcBegun(party, hand_door). Give mo_cord to party. }
-
   // ── Brother Amery by night: the Door, and what he is afraid of ───────────────────────────────────────────────────────
   // By day he speaks in the Order's formulae; after the Ninth Bell, in the refectory, he reads aloud to the dead, and speaks
   // like a man. The Reading is a register of the Bare buried in the garth: a day, a weather, no name. Sitting through
@@ -127,16 +122,12 @@ Module ombra "The Book of Faces" {
     On success { Decrease moMercy(actor) by 1. Increase moAnswered(actor) by 1. Increase moKept(actor) by 1. Set conviction(amery, mo_refusal) to 1. }
     Result "You tell it badly, since it is a thing to be done well or not at all: the Quiet, the hour, what you did instead, and who it was for. He listens with his head down. 'You are telling me,' he says, 'that you broke it for another, and know that you broke it, and have not come to be told you were right.' He turns the pencil over. 'Then it is not broken. It was answered. The Rule has no word for it; I have always thought that a defect in the Rule.' He lays his hand, briefly and quite lightly, on your sleeve. 'I should be very sorry to be that sure of myself again.'".
   }
-  Rule mo_amery_lets_go when mo_reading(party) and (moAnswered(party) >= 1 or moPresence(party) >= 3) and not mo_brothers_stand(party) and at(party, cloister_garth) and hour(clock) >= 6 and hour(clock) < 20 once says "Brother Amery is sitting in the cloister garth at dawn, with the broom across his knees, and he does not get up as you come. 'I have been wrong about it,' he says, and it is quite quietly said. 'Not about Alder. About the Door. A post is not what they need. I thought stillness was a wall. It is a thing one gives, like a hand, and it was never meant to be given alone.' The cord in his sleeve has been cut in two. 'The Brothers will stand. All of us. You will not stand alone.'" { Assert mo_brothers_stand(party). Set conviction(amery, mo_refusal) to 0. }
-  Rule mo_amery_lets_go_word when mo_reading(party) and (moAnswered(party) >= 1 or moPresence(party) >= 3) and not mo_brothers_stand(party) and not at(party, cloister_garth) and hour(clock) >= 6 and hour(clock) < 20 once says "A Brother in undyed wool has come across the water after you, bare-headed, in the rain, to say what he was sent to say, and he says it like a man reading a register: that Brother Amery sat up all night over the book, and has changed his mind about the Door; that the Brothers will stand, all of them, nine abreast; and that you are not to stand alone." { Assert mo_brothers_stand(party). Set conviction(amery, mo_refusal) to 0. }
-
   Topic mo_amery_quiets with amery "Ask Brother Amery what the Quiets are for" when not masked(actor) and mo_vow(actor) and not knows(actor, mo_amery_for) once {
     Says "'For?' He sweeps. 'If I were to answer you I should have to be right.' A long pause, and the broom goes round the well-head. 'The Order says: that a man who can keep silent in the face of every provocation is a man nobody can use. It is a very good answer. It is the answer I was given at your age, and I gave it to Alder.' He looks at the flagstone as if it had spoken. 'I think I should like to be wrong about it. I should be wrong in a more interesting way than most.'".
     On discuss { Assert knows(actor, mo_amery_for). }
   }
   Discovery mo_amery_for "The Order teaches that a man who can keep silent in the face of every provocation is a man nobody can use. Brother Amery gave that answer to Alder, and would like, he says, to be wrong about it.".
   Observe mo_amery_cut at cloister_garth when mo_brothers_stand(party) and at(amery, cloister_garth) "Brother Amery's broom leans against the well-head, where it has not leaned before, and the cord he kept in his sleeve has been cut through and tied to the bell-rope, in two ends, as one ties up a thing that has been let go.".
-
   // ── The Nine Quiets: the machinery ──────────────────────────────────────────────────────────────────────────────────
   // A Quiet opens on its day, for a guest who has taken the cord, at a place in the city, between two hours; it closes
   // when it is met or when the window does. It is kept, or broken, or missed. Missing is neither: the thing happened and
@@ -155,20 +146,6 @@ Module ombra "The Book of Faces" {
   Initially Set mo_day(mo_q6) to 6. Initially Set mo_day(mo_q7) to 7. Initially Set mo_day(mo_q8) to 8. Initially Set mo_day(mo_q9) to 9.
   Initially Set mo_to(mo_q1) to 20. Initially Set mo_to(mo_q2) to 20. Initially Set mo_to(mo_q3) to 20. Initially Set mo_to(mo_q4) to 20. Initially Set mo_to(mo_q5) to 23.
   Initially Set mo_to(mo_q6) to 20. Initially Set mo_to(mo_q7) to 23. Initially Set mo_to(mo_q8) to 20. Initially Set mo_to(mo_q9) to 23.
-  Rule mo_count_kept when moQuiet(party, ?q) and not mo_counted(?q) { Assert mo_counted(?q). Increase moKept(party) by 1. }
-  Rule mo_count_broke when moBroke(party, ?q) and not mo_counted_broke(?q) { Assert mo_counted_broke(?q). Increase moBroken(party) by 1. }
-  Rule mo_missed_rule when mo_open(?q) and not mo_done(party, ?q) and hour(clock) >= mo_to(?q) says "The hour of {?q} has gone by, and nothing was kept or broken in it. The thing happened, as things in the city do, with nobody of yours there to see it. The Brothers will not say you failed. They will only say that it was not kept." { Assert mo_missed(party, ?q). Assert mo_done(party, ?q). }
-  Rule mo_closes when mo_open(?q) and (mo_done(party, ?q) or day(clock) != mo_day(?q) or hour(clock) >= mo_to(?q)) { Retract mo_open(?q). Assert mo_shut(?q). }
-  // Each Quiet opens at its own place and hour for a company that has the cord, and says where to look.
-  Rule mo_open_q1 when mo_vow(party) and day(clock) == 1 and hour(clock) >= 12 and hour(clock) < 20 and not mo_open(mo_q1) and not mo_shut(mo_q1) says "The cord in your sleeve is a little warmer than it was. Across the water, at the Gate, something has begun in the square that you would be a fool not to look at." { Assert mo_open(mo_q1). }
-  Rule mo_open_q2 when mo_vow(party) and day(clock) == 2 and hour(clock) >= 12 and hour(clock) < 20 and not mo_open(mo_q2) and not mo_shut(mo_q2) says "The second knot has begun to itch. It is something at the Wardrobe Annex, you think, and you do not know why you think it." { Assert mo_open(mo_q2). }
-  Rule mo_open_q3 when mo_vow(party) and day(clock) == 3 and hour(clock) >= 12 and hour(clock) < 20 and not mo_open(mo_q3) and not mo_shut(mo_q3) says "A sudden quiet comes across the square from the Hospice, such as you have not heard in that room, and you know it for a thing you are meant to go to." { Assert mo_open(mo_q3). }
-  Rule mo_open_q4 when mo_vow(party) and day(clock) == 4 and hour(clock) >= 12 and hour(clock) < 20 and not mo_open(mo_q4) and not mo_shut(mo_q4) says "It has begun to rain harder on the Customs Steps. You do not know how you know that." { Assert mo_open(mo_q4). }
-  Rule mo_open_q5 when mo_vow(party) and day(clock) == 5 and hour(clock) >= 17 and hour(clock) < 23 and not mo_open(mo_q5) and not mo_shut(mo_q5) says "Dusk, and the Swap. In the cloister garth a Brother has been standing by the door for an hour with a bundle, and has not yet moved." { Assert mo_open(mo_q5). }
-  Rule mo_open_q6 when mo_vow(party) and day(clock) == 6 and hour(clock) >= 12 and hour(clock) < 20 and not mo_open(mo_q6) and not mo_shut(mo_q6) says "The Flood has sent the low islands up to Chapel Island, and a queue has begun at the Brothers' refectory door that goes out of the cloister and round the corner of the wall." { Assert mo_open(mo_q6). }
-  Rule mo_open_q7 when mo_vow(party) and day(clock) == 7 and hour(clock) >= 20 and hour(clock) < 23 and not mo_open(mo_q7) and not mo_shut(mo_q7) says "After the Ninth Bell the seventh knot is warm. In the Hospice, a woman is sitting up with a string." { Assert mo_open(mo_q7). }
-  Rule mo_open_q8 when mo_vow(party) and day(clock) == 8 and hour(clock) >= 12 and hour(clock) < 20 and not mo_open(mo_q8) and not mo_shut(mo_q8) says "Crowds are gathering on the steps of the Chapel, the first of the Drawing's: and for the first time in the Novena a good many of them are looking, with interest, at the Bare." { Assert mo_open(mo_q8). }
-
   // ── 1. The Mouth: a child struck in the square ──────────────────────────────────────────────────────────────────────
   // To speak. The alternatives: speak (a face is heard; a bare mouth is only counted), or kneel and gather the pies. The
   // first costs heat if you are bare, and teaches the Standing in the plainest way there is: said to nobody, and charged.
@@ -186,9 +163,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q1). Assert moBroke(actor, mo_q1). Increase moMercy(actor) by 1. Assert mo_spoke1(actor). }
     Result "'Stop,' you say, aloud, in the square, in daylight, to a man in a mask.".
   }
-  Rule mo_q1_heard when mo_spoke1(party) and masked(party) once says "He turns, and finds a face to answer, which is what he has been trained for. One mask to another: he lets go of the collar, and says in the trade's form that he did not see your hand in the matter, and is very sorry. The boy is gone before the word is done. The man goes with some dignity, as one who has been corrected by a colleague. It has worked entirely, and for a wrong reason: nothing was said to him. It was said to your face." { }
-  Rule mo_q1_unheard when mo_spoke1(party) and not masked(party) once says "The man does not hear it. He goes on not hearing it with a thoroughness you can only admire, and in the pause the blow he had begun lands anyway, on the child, and the child cries. Three masked heads in the square have turned, as heads turn at a smell, and one grey Watch domino has stopped walking. You said a word to nobody, and have been counted for it." { Increase heat(party) by 1. }
-
   // ── 2. The Name: the Inspector of Rented Faces ─────────────────────────────────────────────────────────────────────
   // To name. A Bare may Name whom he likes: it is the only weapon the city lets him. The alternatives: Name him in the
   // Annex (the generic name_aloud: heat, and a man ruined by sundown); whisper the name to him, which is the Concord's
@@ -200,10 +174,7 @@ Module ombra "The Book of Faces" {
   }
   Discovery mo_pask_known "The Inspector of Rented Faces, who fines Moll a coin for every face returned a minute after the Ninth Bell by a clock a quarter of an hour fast, is Orrin Gadd.".
   Initially Assert unmaskTeaches(mo_inspector, mo_pask_known).
-  Rule mo_inspector_comes when mo_open(mo_q2) and not at(mo_inspector, annex_counter) { Assert at(mo_inspector, annex_counter). }
-  Rule mo_inspector_goes when not mo_open(mo_q2) and at(mo_inspector, annex_counter) { Assert at(mo_inspector, offstage). }
   Observe mo_q2_scene at annex_counter when mo_open(mo_q2) "A Heron's cowl stands at the counter with a ledger of its own, and before it, hands flat on the wood, Moll is counting coins out of his own purse: the Inspector of Rented Faces, fining the Annex a coin for each face returned a minute after the Ninth Bell, by a clock that is, Moll would tell you if he could, a quarter of an hour fast. By the Inspector's glove lies a chit signed in the neat hand of a man paid to be understood: O. GADD. It is the third such morning." teaches mo_pask_known.
-  Rule mo_q2_named when named(mo_inspector) and not mo_done(party, mo_q2) and not moBroke(party, mo_q2) says "The name goes across the Annex like a dropped tray, and out of the door, and across the square: Gadd. By dusk the whole Gate will have it, and every grudge that has not yet been told it: his creditors, his tailor, his wife's sister. The cowl stands quite still. Moll has gone the colour of the pegs. Nobody is fined. It is the first quiet hour the Annex has had in three mornings, and you have bought it with a man." { Assert mo_done(party, mo_q2). Assert moBroke(party, mo_q2). }
   Action mo_q2_whisper(actor: group) "Lean across the counter and say the Inspector's name to him, very low" {
     Requires able(actor) and company(actor) and at(actor, annex_counter) and mo_open(mo_q2) and not mo_done(actor, mo_q2) and knows(actor, mo_pask_known).
     Time 1 minute.
@@ -216,7 +187,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q2). Assert moQuiet(actor, mo_q2). }
     Result "You stand where a man could see you. The Inspector does not; the Bare are not there. He counts out the fine, and Moll counts it in, and the Annex clock, which is fast, strikes the quarter. When the cowl has gone Moll puts his hand on the counter beside yours, not touching, as a man rests a hand near a dog he does not know. 'Thank you for not saying anything,' he says. 'It is very rare.' He does not say what it cost him to be so thanked, and you do not ask. It cost him three coin.".
   }
-
   // ── 3. The Hand: a mask in the Hospice ────────────────────────────────────────────────────────────────────────────────
   // To strike. The alternatives: hit him (heat, and a wet glad roar); stand between, saying nothing (the body as a wall);
   // or ring Tibb's bell, and let the Hospice's own usage make him a burglar by daylight. The third is the Gate's lesson
@@ -240,7 +210,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q3). Assert moBroke(actor, mo_q3). Increase heat(actor) by 2. }
     Result "You hit him. It is not a good blow, but he is not expecting any; he sits down on the floor with his domino askew and the bill still in his fist, and for a moment you see the edge of a face under it: a plain frightened one, with a moustache. The hall roars, a great wet glad bare roar. He gets up and goes, and you have been, in front of thirty of the Bare and one window of the Watch, a Bare who struck a mask. Mother Tibb writes in her ledger, quite slowly. You do not know what.".
   }
-
   // ── 4. The Back: a woman on the Steps ────────────────────────────────────────────────────────────────────────────────
   // To turn away. The Quiet is kept by staying; what the Order did not teach is that a coin is the most courteous way of
   // going. The alternatives all break it: walk on, or pay and walk on. The one that keeps it costs three hours in the rain
@@ -264,7 +233,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q4). Assert moBroke(actor, mo_q4). }
     Result "You go on up the steps. It is perfectly easy; it is what the Bare do; the whole of Ombra goes up and down past her. You are nearly at the top when you notice that your own head has turned a little to one side, as the others' do. You are not aware of having turned it.".
   }
-
   // ── 5. The Step: Brother Wick and the Swap ────────────────────────────────────────────────────────────────────────────
   // To intervene. The Brother is going, tonight, as a Bare may at the Swap, if a stranger will give him a face. The
   // alternatives: argue him out of it (it may work, and it is not yours to do), carry his lantern while he goes (presence:
@@ -292,8 +260,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q5). Assert moQuiet(actor, mo_q5). Assert mo_wick_gone(actor). Assert at(mo_wick, offstage). }
     Result "You say nothing. He looks at you for a moment, in case. Then he picks up the bundle and goes out through the garth door with his hood back, into the rain, and the door is a long time swinging after him. Somewhere in the cloister a Brother who saw him go has begun, very softly, to sweep. It is a thing the Rule is for, you suppose. You do not feel that it was for him.".
   }
-  Rule mo_wick_unmet when day(clock) == 5 and hour(clock) >= 23 and not mo_wick_gone(party) and not mo_wick_stays(party) says "At some hour after the Swap has begun, somebody in the cloister goes out of the garth door with a bundle, bare-headed, without being asked, and the door is a long time swinging." { Assert mo_wick_gone(party). Assert at(mo_wick, offstage). }
-
   // ── 6. The Hoard: the Flood, and the Order's last sacks ────────────────────────────────────────────────────────────────
   // To hoard. The Flood sends the low islands up the hill to the cloister; the Order's last store is for the ninth night,
   // when the Brothers feed the Chapel's crowd. Giving what is yours keeps the Quiet and costs a little; opening the store
@@ -324,7 +290,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q6). Assert moBroke(actor, mo_q6). Increase moMercy(actor) by 1. Assert mo_stores_kept(actor). }
     Result "You tell Brother Dunstan that the ninth night will want its soup, and that tomorrow will not be less hungry than today. He nods slowly, with the face of a man who has made the same arithmetic. It is true. Every word of it is true; and at the hatch, as you say it, a woman with a hen turns and goes out of the queue with her face quite empty. You have done something which, tomorrow, will be right.".
   }
-
   // ── 7. The Tongue: Mother Tibb and the eleven ────────────────────────────────────────────────────────────────────────────
   // To comfort falsely. Tibb asks to be told that the eleven she sent out of the Gate were all right. The company knows no
   // such thing. The alternatives: lie, which she will see through and accept; say it does not know and sit with her; or
@@ -351,12 +316,10 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q7). Assert moQuiet(actor, mo_q7). }
     Result "You say nothing. She goes on knotting, and does not need you to do otherwise. After a time you understand that you were not asked to answer; it was only that she wished it said into the room. When she has finished she says, 'Good night, Bare,' and means it a little more than she did this morning.".
   }
-
   // ── 8. The Face: the Exchange offers a white domino ─────────────────────────────────────────────────────────────────────
   // To be seen. For the Drawing the Guilds have decided to look at the Brother of the Door, and to give him a face of
   // honour. A face makes a person, and a person can be pushed: the Door holds only as a post holds, because it is nobody.
   Relation mo_honoured(group).
-  Observe mo_q8_scene at chapel_steps when mo_open(mo_q8) "A knot of masks at the foot of the Chapel steps has been watching the cloister door, and now a delegation comes across: three Heron-cowls and a Cockle, with a white domino of fine linen on a cushion. 'Brother,' says the eldest, to you, which nobody has said to a Bare since the Novena began, 'the Exchange and the Guilds, who do not generally see you, have for the Drawing decided that they do. It is proposed that the Brother of the Door should stand as somebody. A face of honour; white; nobody's. You would be the first Bare in three hundred years the city has been so good as to look at.'".
   Action mo_q8_take(actor: group) "Take the white domino of honour, and put it on" {
     Requires able(actor) and company(actor) and at(actor, chapel_steps) and mo_open(mo_q8) and not mo_done(actor, mo_q8).
     Time 3 minutes.
@@ -375,16 +338,12 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q8). Assert moQuiet(actor, mo_q8). Increase moPresence(actor) by 1. }
     Result "You bow, which no Bare has done to a face in three hundred years without being asked, and you do not take the domino, and you do not go. You let them look. It is a long, odd, steady minute: the Heron-cowls, the Cockle, a child on her father's shoulders, all of them looking at a man with a bare face and nothing to give them, and being, for once, not looked away from. The eldest clears his throat. 'Well,' he says, rather helplessly. 'Well. There you are.' It is, you think, as near as the city has come to saying it.".
   }
-
   // ── 9. The Crown: the Door ───────────────────────────────────────────────────────────────────────────────────────────────
   // To be proud. On the ninth night the Chapel's door is held, as it has been held for ninety years, by a man standing in
   // it and doing nothing. It is available to a company that has kept five of the Quiets. What the crowd does depends on
   // how many were kept, whether the Brothers stand with you, and whether you stand as nobody. The alternative to standing is
   // to speak, from the top step, what you know; and that is for the Drawing, and for the integrator, to answer.
   Relation mo_door_stood(group). Relation mo_door_spoke(group). Relation mo_door_told(group). Measure moDoor(group).
-  Observe mo_q9_scene at chapel_steps when mo_open(mo_q9) and mo_vow(party) "The crowd of the Drawing has come over the Chapel bridge, and is still coming: all of Ombra in its Sunday faces, in the rain, with its lanterns, and the great doors of the Chapel standing open on a dark that smells of wax. They are not an angry crowd. They are only a very large one, and very tired, and nine days in the rain, and in every mouth a name that nobody has been allowed to say; and the doors are open, and at the far end of the nave, under the Urn Hall's arch, a stair goes down.".
-  Rule mo_open_q9 when mo_vow(party) and day(clock) == 9 and hour(clock) >= 18 and hour(clock) < 23 and not mo_open(mo_q9) and not mo_shut(mo_q9) says "The ninth knot is warm. At the Chapel steps the crowd has begun to gather, and you know what you are for." { Assert mo_open(mo_q9). }
-  Rule mo_door_ready when mo_vow(party) and moKept(party) >= 5 and drawingNight() and not handReady(party, hand_door) says "You have kept the five that are needed, and the cord in your sleeve is knotted tight where they were. The Door is open for you to stand in, if you choose to." { Assert handReady(party, hand_door). }
   Action mo_door_stand(actor: group) "Stand in the Chapel's door, and do nothing" {
     Requires able(actor) and company(actor) and at(actor, chapel_steps) and mo_open(mo_q9) and handReady(actor, hand_door) and not handPlayed(actor, hand_door) and not mo_done(actor, mo_q9).
     Time 18.
@@ -397,12 +356,6 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_done(actor, mo_q9). Assert moBroke(actor, mo_q9). Assert mo_door_spoke(actor). Assert handPlayed(actor, hand_door). Assert arcDone(actor, hand_door). }
     Result "You go up on the top step, with the door at your back, and open your mouth: and a Bare Brother speaking, in the rain, at the Drawing, is a thing that stops a crowd as a bell stops it. You tell them. You tell them in a plain, carrying, unpractised voice what you have seen of the Urn. It is quiet for as long as a held breath. And then the whole of the square is turning its head to see who has done this, and seeing a man with no face, and the thing you have said is no longer in your hands.".
   }
-  Rule mo_door_honoured when mo_door_stood(party) and mo_honoured(party) and not mo_door_told(party) once says "They see a face. A white domino of honour in the Chapel door, somebody, and the crowd does what a crowd does with a somebody: it takes hold. You hold. You hold with the whole of your body for a long, wet, shoving hour, as a person holds, and not as a post; and there are bruises that will last, and there is a moment near the end when the door gives a hand's breadth and you give it back. It is held. It is a near thing. You are not sure it was the Quiet that held it." { Assert mo_door_told(party). Set moDoor(party) to 1. }
-  Rule mo_door_calm when mo_door_stood(party) and mo_brothers_stand(party) and moKept(party) >= 7 and not mo_door_told(party) once says "The crowd comes up the steps, and finds a man standing in the door, and on either side of him, in the rain, in undyed wool, with their hoods back and their hands in their sleeves, the Bare Brothers: all of them, nine abreast, with Brother Amery at the end. There is a moment when the whole front of the crowd wavers like a held note. Then, somewhere at the back, someone sits down on the wet steps; and then another; and by the time the lamps are lit for the Drawing there are four thousand people sitting down in the rain, very quietly, as though they had been asked, and nobody has asked." { Assert mo_door_told(party). Set moDoor(party) to 3. }
-  Rule mo_door_goes_round when mo_door_stood(party) and (moKept(party) >= 7 or mo_brothers_stand(party)) and not mo_door_told(party) once says "The crowd comes up the steps, and finds a man in the door who does not move, and goes round him like water round a post. It takes a long time, and there is a good deal of shoving, and one man spits; but the water finds its way, and after the first quarter-hour it has forgotten you are there. You are not alone, you notice, in the doorway of the Chapel of the Bare Face: there are others standing, at the edge of the steps, with their hoods back, watching. It was always meant to be done like this." { Assert mo_door_told(party). Set moDoor(party) to 2. }
-  Rule mo_door_breaks when mo_door_stood(party) and not mo_door_told(party) once says "The crowd comes up the steps, and finds a man in the door who does not move, and does not go round him. It breaks on you: it spills at the edges, it shoves, it presses a lantern into your ribs; and for a long, wet, bruising hour you stand there with the rain going down your neck, and nothing in the world but your own feet. The door is held. At the end of it, the front of the crowd has learned, from its own weight, that there is something in front of it that is not going to give; and it goes, a little ashamed, to find another way in." { Assert mo_door_told(party). Set moDoor(party) to 1. }
-  Rule mo_door_spoken when mo_door_spoke(party) and not mo_door_told(party) once says "The silence breaks at the back, first as a murmur and then as a shout; and a Brother has spoken in the open air, and whatever it was that the speech was for, it is a crowd's now, and has gone off with it into the rain, and there is nothing left in the doorway but a man with no face who has said what he knew." { Assert mo_door_told(party). Set moDoor(party) to 0. }
-
   // ── What the guest is given ────────────────────────────────────────────────────────────────────────────────────────────
   Kind mo_mantle_kind "the Bare Brothers' mantle" like old_glossary granting insight worth 0 weighing 1 described "A grey woollen mantle, undyed, with a hood to put back. It is the colour of the cloister walls, and warmer than it looks. A Brother in the street, in this, is not seen: not because he is hidden, but because the eye of the city slides off a thing that does not want to be looked at.".
   Item mo_mantle "the Bare Brothers' mantle" is mo_mantle_kind at offstage.
@@ -417,33 +370,9 @@ Module ombra "The Book of Faces" {
     On success { Assert mo_endowed(actor). }
     Result "You sit in the garth by the well, in the rain, and work the last of the loose knots tight with your thumbs, and the nine days come down into the cord and stay there. It is a plain thing to do and takes an hour. When you are finished you find you are looking at the bell, and at the rain, and at the Brother with the broom, as if for the first time, and without wanting anything of them.".
   }
-
   // ── Milestones ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone mo_m_vow "was taken in by the Bare Brothers, and given the cord" worth 25 when mo_vow(party).
   Milestone mo_m_five "kept five of the Nine Quiets" worth 75 when moKept(party) >= 5.
   Milestone mo_m_mind "changed Brother Amery's mind about the Door" worth 50 when mo_brothers_stand(party).
   Milestone mo_m_door "stood in the Chapel's door at the Drawing, and did nothing" worth 100 when mo_door_stood(party).
-
-  // ── What became of them ──────────────────────────────────────────────────────────────────────────────────────────────────
-  Rule mo_fate_amery_stood when newsHour() and mo_door_stood(party) and mo_brothers_stand(party) once says "Of Brother Amery: he stood at the end of the line of nine in the Chapel's door with his hands in his sleeves, and when it was over he sat down on the top step, in the rain, and laughed, which the Brothers say they had not heard in forty years, and is not in the Rule. He says that he was wrong about the Rule and right about the Door, and that the first is more use. He has had the Alder stone recut, with a name." { }
-  Rule mo_fate_amery_alone when newsHour() and mo_door_stood(party) and not mo_brothers_stand(party) once says "Of Brother Amery: he did not stand. He watched from the cloister wall, with a broom in his hands, while the company held the door alone, and at the end of the night he put the broom down, and said, to the wall, that he had been wrong about the Order's silence, and had not had the courage to be wrong in time. He has gone about since with the cord in his sleeve cut through." { }
-  Rule mo_fate_amery_unmet when newsHour() and mo_vow(party) and not mo_door_stood(party) once says "Of Brother Amery: the Chapel's door stood open on the night of the Drawing, and nobody stood in it, and the crowd went in as water goes into a house. Nobody was hurt. It was, the Brothers say, the first year in ninety that the Door was only a door, and Brother Amery has been seen, in the garth, looking at it as though it had come out wrong." { }
-  Rule mo_fate_amery_novow when newsHour() and not mo_vow(party) once says "Of Brother Amery: the Brothers did not stand in the Chapel's door at the Drawing, for the Quiet had said they would not, and the crowd went in as water goes into a house. He swept the garth the whole of the night. It is not known whom he was sweeping it for." { }
-  Rule mo_fate_wick_stays when newsHour() and mo_wick_stays(party) once says "Of Brother Wick: he is still in the cloister, scrubbing the well-head, harder than anyone has ever scrubbed a well-head. He says it is only that there is so much of the day. He has been seen, once, at the garth door, at dusk, looking at the Square; and then at you, if you were there, with a face that had decided something unfair." { }
-  Rule mo_fate_wick_gone when newsHour() and mo_wick_gone(party) once says "Of Brother Wick: a boy in a pierrot half-mask was seen in the crowd at the Drawing, bare-headed in his heart, laughing; he has taken a trade, they say, in the Drip, and a face for it, and not once in his life since has he been asked for what he was." { }
-  Rule mo_fate_dunstan_given when newsHour() and mo_stores_given(party) once says "Of Brother Dunstan: on the ninth night the Brothers had no soup for the crowd, and the crowd, which had been told for ninety years that the Bare Brothers fed the Drawing, made a sound at the hatch that was not anger. A woman with a hen went up to the Chapel's well and drew water, and the Brothers served it, hot, in the soup-bowls, and said it was soup, and Brother Dunstan has not once since been sorry." { }
-  Rule mo_fate_dunstan_kept when newsHour() and mo_stores_kept(party) once says "Of Brother Dunstan: on the ninth night the Brothers fed the Drawing's crowd, as they had for ninety years, from the store he had held shut. A great many of the crowd were fed who had been refused on the sixth. He serves them with a face that has not forgiven itself, and says the soup is very good this year, and that he does not know why." { }
-  Rule mo_fate_quiets_all when newsHour() and moKept(party) >= 9 once says "Of the Nine Quiets: all nine were kept, which the Order does not count as a success, since there is no word in the Rule for the one who keeps them all. The cord in the cloister is knotted tight. The Brothers have hung it by the bell, where it will be seen, and where no one will ever read what it is." { }
-  Rule mo_fate_quiets_most when newsHour() and moKept(party) >= 7 and moKept(party) < 9 once says "Of the Nine Quiets: most were kept, and the two that were not are in the cloister's register as broken and answered, in a hand that has begun to be less certain which is which. The cord hangs by the bell. One knot has been left loose, on purpose, by a man who says the Order has always wanted one." { }
-  Rule mo_fate_quiets_some when newsHour() and moKept(party) >= 5 and moKept(party) < 7 once says "Of the Nine Quiets: five or six were kept, which is the number, and the rest were not; the cord hangs by the bell with its loose knots like a rope of weather. Brother Amery says that is the right number, since it is the number that can say it was wrong." { }
-  Rule mo_fate_quiets_few when newsHour() and mo_vow(party) and moKept(party) < 5 and moBroken(party) >= 3 once says "Of the Nine Quiets: more were broken than kept, and the Brothers say so without reproach. The cord hangs by the bell with its knots loose, and Brother Amery says that is the rope's honest condition, and that the Order, with its nine knots all tight, has been dishonest for ninety years." { }
-  Rule mo_fate_door_calm when newsHour() and moDoor(party) >= 3 once says "Of the Chapel's door: four thousand people sat down in the rain on the Chapel steps on the night of the Drawing, and nobody has been able to explain it. The Chaplain calls it a miracle, the Watch calls it weather, and the Brothers do not call it anything." { }
-  Rule mo_fate_woman_kept when newsHour() and moQuiet(party, mo_q4) once says "Of the woman on the Customs Steps: the Brothers have put her in the cell by the garth door, with a blanket and a bowl and the shoe, where she has been for five days, speaking to nobody, and no longer, they say, alone." { }
-  Rule mo_fate_woman_not when newsHour() and moBroke(party, mo_q4) once says "Of the woman on the Customs Steps: she has not been seen since the ninth morning. The sixth step has been mopped. The Brothers have a line in their register for a Bare found at the foot of the steps at dawn, and it is the line for a Tuesday." { }
-  Topic mo_amery_after with amery "Ask Brother Amery what he will do about the Door now" when mo_rule(actor) and not mo_brothers_stand(actor) once {
-    Says "'I do not know.' He does not sweep; the broom has been put against the wall. 'I have been thinking that a post is a very bad thing to be, when the thing that goes round is a boy of nineteen. I have been thinking that I was told a Rule, and that it was a lie, and that it was a lie told to me by a man who believed it. That is the worst kind.' He looks at his hand. 'I will tell you at the Drawing. If I tell you now I shall have to be sure.'".
-  }
-  Observe mo_amery_pleaded at cloister_garth when mo_vow_pleaded(party) and at(amery, cloister_garth) and day(clock) >= 2 "Brother Amery sweeps with his back to you, in the manner of a man who is listening for a voice he is not at all sure he wishes to hear again.".
-  Observe mo_amery_read at cloister_garth when mo_vow_read(party) and at(amery, cloister_garth) and day(clock) >= 2 "Brother Amery keeps his left hand in his sleeve, and when you come near he takes it out, quite slowly, and begins to sweep with both, so that you may see them.".
-  Observe mo_amery_bell at cloister_garth when mo_vow_bell(party) and at(amery, cloister_garth) and day(clock) >= 2 "The bell speaks the hours in a plain brown voice, and each time Brother Amery looks up at it, and then at you, as at the face of a thing that does not need to be thanked.".
 }

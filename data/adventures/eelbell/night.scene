@@ -52,6 +52,14 @@ EVENT sount_in_loft when within(party, washes) and state(bell, hung) and not nig
 *Sount has come along the bank after you, slowly, in the dark, and stands in the door at the foot of the tower with one palm flat on the stone.*
 (Assert nightTold(sount).) (sount to gate_foot)
 ---
+EVENT voice_compared when within(party, washes) and greyOn() and grandamCompared(party) and state(bell, hung) and not fateTold(bell)
+*Before the last turn of the tide, Sount lays one palm on the tower stone. Her other palm rests on the Grandam's empty cradle. She counts the two voices and nods once.*
+(Assert fateTold(bell).)
+---
+EVENT borrowed_voice when within(party, washes) and greyOn() and grandamCompared(party) and grandamBorrowed(party) and not borrowedTold(party)
+*Sount sets the borrowed rubbing on the Grandam's cradle. The old lip answers Cavel's mark without ringing. A bell can carry a town's promise without belonging to it.*
+(Assert borrowedTold(party).)
+---
 EVENT fate_maudlin when within(party, washes) and greyOn() and state(bell, hung) and ringer(greave) and cutNames(bell) and not fateTold(greave)
 *Maudlin Greave rings her turn with her left hand on the bell's shoulder, and as she rings she reads the seven names with her thumb, one at a time, as she would read a child's palm. Edric is the first.*
 (Assert fateTold(greave).)

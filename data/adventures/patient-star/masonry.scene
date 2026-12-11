@@ -1,0 +1,45 @@
+---
+cast: shore_remembrancer (a Remembrancer of the shore)
+id: season
+title: The Patient Star
+---
+EVENT breathes when at(party, ?p) and airOf(?p, air_good) and breath(party) < 12
+(Set breath(party) to 12.)
+---
+EVENT holds_breath when at(party, ?p) and airOf(?p, air_none) and breath(party) >= 1
+(Decrease breath(party) by 1.)
+---
+EVENT suffocates when at(party, ?p) and airOf(?p, air_none) and breath(party) < 1
+(Assert strikes(airless, party).)
+---
+EVENT poisoned when at(party, ?p) and airOf(?p, air_poison)
+(Assert strikes(bad_air, party).)
+---
+EVENT way_air when tookWay(party, ?w) and wayAir(?w) > 0 and not airPaid(party, ?w) and breath(party) >= wayAir(?w)
+(Decrease breath(party) by wayAir(?w).) (Assert airPaid(party, ?w).)
+---
+EVENT way_air_short when tookWay(party, ?w) and wayAir(?w) > 0 and not airPaid(party, ?w) and breath(party) < wayAir(?w)
+*Halfway across there is nothing left in your lungs to breathe.*
+(Set breath(party) to 0.) (Assert airPaid(party, ?w).) (Assert strikes(airless, party).)
+---
+EVENT way_air_clears when airPaid(party, ?w) and not tookWay(party, ?w)
+(Retract airPaid(party, ?w).)
+---
+EVENT still_counts when at(party, ?p) and lastPlace(party, ?p) and laidRoomM(?p)
+(Increase stillness(party) by 1.)
+---
+EVENT moved_on when at(party, ?p) and not lastPlace(party, ?p)
+(Assert lastPlace(party, ?p).) (Set stillness(party) to 0.)
+---
+EVENT laid_in when stillness(party) >= 6 and not laidIn(party)
+*You have stood still an hour. The next course is laid over your feet, and your knees, and you are part of the Masonry.*
+(laidIn) (hobbled)
+---
+EVENT quell_returned once when keeps(shore_remembrancer, quell_moment)
+---
+EVENT heart_falls when touched(patient_heart)
+(Increase fallHeld(patient_heart) by 1.)
+---
+EVENT exile_done when fallHeld(patient_heart) >= 6 and touched(patient_heart) and not exiled(corbel_site)
+*You have held an hour. The Patient is gone out past the planes, and the Masonry with it, and you with it, because you did not let go.*
+(Assert exiled(corbel_site).) (fellWith)

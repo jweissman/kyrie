@@ -33,7 +33,15 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "cavel",
+    "bell_borrowing",
+    "bell_road"
+  ],
+  "optional": [
+    "cavel",
+    "bell_borrowing",
+    "bell_road"
   ],
   "roles": {
     "party": {

@@ -1,0 +1,92 @@
+---
+cast: sylphs (the sylphs of the Gallery), watch (the Watch of the Remainder)
+id: sennet
+title: The Grand Tour
+---
+SITUATION hb-coast at coast_road
+[when handbook() and not visitedBefore(coast_road)] [as sign] *Murrey's Handbook, sixth edition: 'SENNET. A port of the second class, with a House of Doors of the first. The traveller is advised to arrive by day, to engage a bear-leader at the Landward Gate, and on no account to drink the water.'*
+---
+SITUATION hb-market at glass_market
+[when handbook() and not visitedBefore(glass_market)] [as sign] *Murrey's Handbook, sixth edition: 'The Glass Market is noisome and should be passed through briskly. The night-lights offered by hawkers hold an hour of the Fire Door's heat and should not be carried in the breast pocket.'*
+---
+SITUATION hb-quay at quay
+[when handbook() and not visitedBefore(quay)] [as sign] *Murrey's Handbook, sixth edition: 'From the Quay the traveller may watch the merfolk at their barter on the Fish Stairs, a spectacle of some charm. They are entirely harmless, and should not be fed.'*
+---
+SITUATION hb-stairs at fish_stairs
+[when handbook() and not visitedBefore(fish_stairs)] [as sign] *Murrey's Handbook, sixth edition: 'The merfolk do not come above the third step, by an excellent bylaw. The traveller who wishes to visit the Whelm should not.'*
+---
+SITUATION hb-line at taproom
+[when handbook() and not visitedBefore(taproom)] [as sign] *Murrey's Handbook, sixth edition: 'Not recommended.'*
+---
+SITUATION hb-lamp at lamp_street
+[when handbook() and not visitedBefore(lamp_street)] [as sign] *Murrey's Handbook, sixth edition: 'The glass-houses of Lamp Street may be visited for a small consideration. Messrs. Ollerenshaw, outfitters, are reliable, and moderate.' The second adjective has been crossed out in green ink.*
+---
+SITUATION hb-quad at quad
+[when handbook() and not visitedBefore(quad)] [as sign] *Murrey's Handbook, sixth edition: 'THE HOUSE OF DOORS. Founded in the reign of the Aeneans, rebuilt after, and kept since by the Collegium of Veyra. The Rector receives Tourists of good family on Tuesdays.'*
+---
+SITUATION hb-hall at hall_of_doors
+[when handbook() and not visitedBefore(hall_of_doors)] [as sign] *Murrey's Handbook, sixth edition: 'The Hall of Doors. A Doorward will see the Tourist through either door for a crown; it is customary to give him a shilling more on returning, and a crown more on not.'*
+---
+SITUATION hb-museum at museum
+[when handbook() and not visitedBefore(museum)] [as sign] *Murrey's Handbook, sixth edition: 'The Museum of the Tour, the finest of its kind, is the fruit of two centuries of enterprise by Tourists of good family. Cabinet Fourteen, an Ember of the Hour Court still burning, should not be missed.'*
+---
+SITUATION hb-stage at landing_stage
+[when handbook() and not visitedBefore(landing_stage)] [as sign] *Murrey's Handbook, sixth edition: 'CLOUDGATE. The traveller fortunate enough to obtain an introduction will find society here the most agreeable in the world, and the air incomparable. It is always afternoon.'*
+---
+SITUATION hb-balustrade at balustrade
+[when handbook() and not visitedBefore(balustrade)] [as sign] *Murrey's Handbook, sixth edition: 'The prospect from the Balustrade at sunset is justly celebrated. The traveller is advised not to lean.'*
+---
+SITUATION hb-court at wind_court
+[when handbook() and not visitedBefore(wind_court)] [as sign] *Murrey's Handbook, sixth edition: 'The Air Door is kept by the family of Halyard, to whom application should be made in writing, and in good time.'*
+---
+SITUATION hb-keel at keel
+[when handbook() and not visitedBefore(keel)] [as sign] *Murrey's Handbook, sixth edition: 'The keel of Cloudgate is solid rock, and of no interest.'*
+---
+SITUATION hb-whelm at drowned_street
+[when handbook() and not visitedBefore(drowned_street)] [as sign] *Murrey's Handbook, sixth edition, its pages wet through: 'The lower town, drowned in the regrettable events of the year 1090, is of no interest to the general traveller.'*
+---
+SITUATION hb-fire at hour_court
+[when handbook() and not visitedBefore(hour_court)] [as sign] *Murrey's Handbook, sixth edition, its pages curling in the heat: 'THE PLANE OF FIRE. The Hour Court cannot be missed. It is vulgar. Nothing said there is remembered, which is a comfort to the traveller.'*
+---
+SITUATION hb-earth at assembly
+[when handbook() and not visitedBefore(assembly)] [as sign] *Murrey's Handbook, sixth edition, which you read by lamplight: 'THE PLANE OF EARTH. The Slow Assembly may be observed from the gallery. A visit of less than a week is pointless, and of more than a week, dull.'*
+---
+SITUATION hb-air at gallery
+[when handbook() and not visitedBefore(gallery)] [as sign] *Murrey's Handbook, sixth edition, its pages riffling in the wind: 'THE PLANE OF AIR. The sylphs are charming, and a pack of fishwives. Do not tell them anything.'*
+---
+SITUATION hb-eyrie at eyrie
+[when handbook() and not visitedBefore(eyrie)] [as sign] *Murrey's Handbook, sixth edition: 'The North Wind does not receive.'*
+---
+EVENT begins_writing when travelsWith(fabian, party) and at(party, ?p) and entry(?p) and not writing(?p) and not wrote(?p)
+(Assert writing(?p).)
+---
+EVENT done_writing when writing(?p) and not at(party, ?p)
+(Retract writing(?p).) (Assert wrote(?p).)
+---
+SITUATION s7-stairs at fish_stairs
+[id s7_stairs] [when writing(fish_stairs) and hapennyShopped(hapenny)] [as sound] *Fabian frowns over the notebook, and reads it you: 'The merfolk come up the Fish Stairs as far as they are let. Ask one of the children what the Glass Market is for. You will not have thought of it that way.'*
+[id s7_stairs_plain] [when writing(fish_stairs) and not hapennyShopped(hapenny)] [as sound] *Fabian licks his pencil, writes, and reads it you: 'The merfolk come up the Fish Stairs to a brass plate, and no further. Nobody in Sennet could tell me why, except that it was written down.'*
+---
+SITUATION s7-fire at hour_court
+[when writing(hour_court)] [as sound] *Fabian's pencil is smoking at the tip. He scrawls, and shouts it you over the roar: 'Nothing in the Fire lasts an hour. Bring something old. Bring something you will miss.'*
+---
+SITUATION s7-earth at assembly
+[when writing(assembly)] [as sound] *Fabian bends over the notebook in the circle of your light, and reads it you in a whisper: 'The Assembly is slow because it is careful. The youngest of them is six hundred and forty, and I liked him best.'*
+---
+SITUATION s7-air at gallery
+[when writing(gallery)] [as sound] *Fabian holds the notebook against his chest with one arm, against the wind, and reads it you: 'They will tell you everything. Tell them one true thing about yourself, and listen to what comes back.'*
+---
+SITUATION s7-whelm at drowned_street
+[when writing(drowned_street)] [as sound] *Fabian tries to write through the glass of his helm, and holds the page up to show you, the pencil already running: 'The Whelm should be visited.'*
+---
+SITUATION s7-guildhall at guildhall
+[when writing(guildhall)] [as sound] *Fabian has got the notebook out, wet, and is writing in it with a stick of the merfolk's chalk: 'Eat what you are given.'*
+---
+SITUATION s7-keel at keel
+[when writing(keel)] [as sound] *Fabian, flat on his face on the rock with one arm round the ladder, writes without looking at the page: 'The keel of Cloudgate is not solid rock, and is of interest.'*
+---
+SITUATION s7-promenade at promenade
+[when writing(promenade)] [as sound] *Fabian murmurs as he writes, and reads it you under his breath: 'It is always afternoon in Cloudgate. Nobody there has ever had to wait for the morning.'*
+---
+SITUATION s7-museum at museum
+[when writing(museum)] [as sound] *Fabian writes, looking at the cabinets, and does not read it to you. When you look, it says: 'Everything in this room was somebody's.'*

@@ -1,0 +1,6 @@
+---
+id: sennet
+title: The Grand Tour
+---
+EVENT word_old when (doorOpen(sennet_bay) or cloudgateFell(sennet_bay) or closingDay()) and not stale(word)
+(Assert stale(word).)

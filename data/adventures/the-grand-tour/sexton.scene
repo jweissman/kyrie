@@ -1,0 +1,34 @@
+---
+cast: admittance (No Admittance)
+id: sennet
+title: The Grand Tour
+---
+PERSON sexton: the Sexton, at belfry
+Role "a conger as long as a boat, coiled round the bell-beam" when at(sexton, belfry).
+Role "a conger as long as a boat, loose in the drowned street" when not at(sexton, belfry).
+Species conger_kind. Level 5. Pronouns it.
+---
+SITUATION belfry-scene at belfry
+[id belfry_scene] [if sexton is at belfry] *The belfry of Lir's church: a square stone room at the top of the drowned tower, its louvres long gone, green light coming in sideways. The bell hangs on its beam in the middle, as big as a cart, and round the beam, round and round, so that at first you take it for the beam's own shadow, lies something grey-black and thick as a man, with a head like a shut fist, resting on the lip of the bell.*
+[id belfry_empty] [unless sexton is at belfry] *The belfry of Lir's church: the bell on its beam, and the beam rubbed smooth and pale all the way round, as a rope rubs a bollard.*
+---
+SITUATION tower-rubbed at drowned_church
+*Inside the tower, where the floors fell in, the stone has been rubbed smooth from the inside in a long slow spiral going up into the dark, as if something very large went round and round it, often.*
+---
+SITUATION sexton-still at belfry
+[if sextonCowed] [if sexton is at belfry] *The bell is ringing. You feel it in your teeth and your ribs and the roots of your hair, and on the beam the great grey shape has drawn itself in tight, head under its tail, and lies like a coil of hawser, shuddering at every stroke.*
+---
+SITUATION row-shut at drowned_street
+[if sexton is at drowned_street] *Chandlers' Row is shut: every door, every shutter of every drowned shop pulled to, and the white lamps out in half the windows. Nobody is in the street. Something is: it lies along the middle of the Row from CASH ONLY to the Guildhall steps, grey-black, thick as a man, its head lifted a little off the cobbles, waiting.*
+---
+// Killed: the Whelm is safe, and the bell is only a bell; the children lose their reason and keep the noise.
+EVENT sexton_slain when not able(sexton) and not sextonKilled(party)
+*The Sexton goes slack all at once, two hundred years of it, and lies along the cobbles; and after a while the doors of Chandlers' Row open, one, and then another, and the merfolk come out and stand round it, not close, the way the harbour stands round a wreck. No Admittance comes down the Guildhall steps and looks at it a long while.*
+NO (she says). It was old. It kept the tower. We kept it.
+*She touches its scarred head with her foot.*
+NO. Now nobody keeps anything.
+(sextonKilled) (no longer sextonDown)
+---
+// With it dead, the bell may stop for Bethan and nothing will come of it.
+SITUATION church-after at drowned_church
+[if sextonKilled] *The tower is empty. Up in the belfry the bell hangs on its pale-rubbed beam with nothing round it.*

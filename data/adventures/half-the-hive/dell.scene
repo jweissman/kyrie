@@ -1,0 +1,26 @@
+---
+id: hume
+title: Half the Hive
+---
+PERSON brocks: the brocks, at sett_mouth
+Role "two brock sows, honey badgers as big as ponies, grey-backed, lying in the cave mouth" when at(brocks, sett_mouth).
+Role "two brock sows, honey badgers as big as ponies, loose in the dark among the sleepers" when not at(brocks, sett_mouth).
+Species brock_kind. Level 2. Numbers 2. Lair sett_mouth. Refuge limbo. Fears flame.
+Flinches "The brocks back into the dark of the cave from the fire, hissing, and are gone, though you can hear them in there, waiting.".
+WARNS:
+*In the dark of the cave mouth something grey heaves up, and then another: two shapes, low and very broad, as big as ponies, with flat striped heads that swing toward you. One of them clacks its teeth, a sound like a shut book. They do not come. They wait, and the smell of musk rolls out of the cave at you so thick you could lean on it. A fire would send them back into the dark.*
+COMES:
+*The brocks come out of the cave low and fast, like grey water, and the first one hits you at the knee.*
+PLEADS:
+*The last brock, bloody, turns and drags herself back into the dark of the cave, and does not come out again.*
+---
+// The marks on the chalk.
+THING chalk_marks: the marks on the chalk, at dell_floor
+SCORED. Low on the white wall of the Dell, at the height of a hand, are scored marks: lines and loops and figure-eights, old, weathered, the edges gone soft.
+---
+SITUATION marks-unread at dell_floor
+[unless danceLearned] [when tried(chalk_marks, looking)] *They look like the marks on the walls of the Dancing Hall: lines and loops. Someone who knew the dance might read them.*
+---
+SITUATION dell-peace at sett_mouth
+[id dell_peace] [when brockTruce(brocks)] *The brocks lie in the cave mouth in the sun with their chins on their paws, and watch you, and do not get up.*
+[id dell_empty] [when brocksKilled(brocks)] *The cave mouth is empty and smells of blood and musk. Flies.*

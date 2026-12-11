@@ -1,0 +1,118 @@
+---
+cast: rusk (Rusk), dagny (Dagny Ferrow), ness (Ness Oakum), crew (Dagny's crew), wenda (Sister Wenda), saro (Saro), pike (Halloran Pike), hal (Hal Brewin), garret (Garret)
+id: season
+title: Hold One Season
+description: Quell, the Granaries of Tamaun and Ennick, late in Haying of the year 380: a cutter's uncle held eleven months in an open granary vault, and the people who want him, or his jars, brought up.
+---
+SCENE seat-reflection with rusk
+> [id seat_reflection] [once] [if you know water_falling] Ask Rusk what the falling water has taught the next king
+*Rusk measures a strip of felt against her wrist.*
+RUSK (CONT'D). A patient thing can still be taking the ground out from under you. That is what I shall tell the advisors.
+*She ties the strip into a bow.*
+RUSK. Their astronomer ordered two hundred blankets. He used to send dreadful poems with the orders. Now only the orders come.
+*She looks up.*
+RUSK. I am going to collect the money, of course. And find out who has learned to imitate his signature.
+(learn seat_witness)
+> [id rusk_felt] [once] Ask Rusk about the barrow boy's felt
+RUSK (without looking). Madder. Dyed wool. Wet your thumb and rub it: real felt leaves rust on you. That stuff leaves nothing, and lets everything through. Weigh it in your hand, while you are about it. A cloak of mine is six kilos and you feel every one.
+---
+SCENE dagny-garret with dagny
+> [id dagny_garret] [once] [when not cameUp(garret) and kin(actor, garret)] Ask Dagny about Garret
+DAGNY. Your uncle. You know as much as I do, or you should. Last Harvest he went into an open vault in the Granary Ring to take jars, and the light had him before he was three steps in. Ness saw him from the doorway. She could not get to him and nor could anyone.
+*She rubs out a chalk mark on the board with the side of her fist.*
+DAGNY. He is not dead. He is standing in there with his hand out, the way you'd reach for a jar.
+(learn garret_held)
+> [id dagny_offer] [once] [when not cameUp(garret) and not offered(dagny, actor) and kin(actor, garret)] Ask Dagny what she would have you do
+DAGNY. Your debt to this hall is fourteen felt-lengths. Twenty-eight crowns. I will rub out half of it the day Garret walks into this room on his own feet. The crew goes down when it has the felt, in three days or four. Go with them, or go down alone and before them, I don't care which. Only bring him up.
+*She looks at your hands.*
+DAGNY. And keep that knife of yours out of Pike's sight. It has no stamp.
+(Assert offered(dagny, actor).)
+> [id dagny_way] [once] [when not cameUp(garret)] Ask Dagny how the crew goes down
+DAGNY. By the North Well and the West Gallery, the way we always have. There is an Office chain on the well-head. A licence opens it, and the licences are drawn on the first of the month. Hal Brewin keeps the chain, and Hal drinks.
+*She shrugs.*
+DAGNY. Four hours from the well to the city, if the Neck lets you through. It is late summer: there is a metre of air under the Neck now, more than most years.
+---
+SCENE ness-vault with ness
+> [id ness_vault] [once] [when not cameUp(garret)] Ask Ness about the vault where Garret is
+NESS. Ninth vault of the Ring, on the north side. Shutter open, light coming down off the ceiling like a white post. Jars all round him. Forty jars in a vault, umber-glazed and not a crack in one, and a collector in Sorne pays three crowns a jar.
+*She spits.*
+NESS. He is not dying, you know. Nobody held is dying. He'll keep.
+---
+SCENE crew-plan with crew
+> [id crew_plan] [once] [when not cameUp(garret) and not descended(crew)] Ask the crew when they go down
+DAGNY'S (says the elder of the two). When the felt comes, three days, four. Felt, poles, rope, a sledge-cloth to drag him on. Ness knows the vault.
+*He does not look at Ness when he says it.*
+---
+SCENE wenda-saro with wenda
+> [id wenda_saro] [once] Ask Sister Wenda about Saro
+WENDA. She came in last Frost, walking, from the east. No fever, no cough, nothing I can treat. She eats, a little. She learns.
+*She lowers her voice.*
+SISTER. She does not warm. I have held her hands in mine for an hour by the stove and they are no warmer at the end than at the start, and no colder. The others have started to notice.
+(learn saro_cold)
+---
+SCENE saro-stone with saro
+> [id saro_stone] [once] Ask Saro what she wants
+*Saro answers in a Tovashi a month old and already good.*
+SARO (CONT'D). To go back into the glass. Down, where it is being built.
+*She looks at you with great attention.*
+SARO. Do you know of a stone that sings? Under here. It sings once in each hour. Everyone I ask says no.
+> [id saro_down] [once] [if you know garret_held] [when not willing(saro, actor) and not travelsWith(saro, actor)] Tell Saro you are going down into Tamaun
+SARO. Into the old city. Down.
+*She has already stood up.*
+SARO. I will come. I do not need felt.
+(you can recruit saro)
+---
+SCENE pike-licence with pike
+> [id pike_licence] [once] [unless licensed] Ask Pike about a salvage licence
+PIKE. Ten crowns to put your name in, (beat) and the names are drawn at this gate on the first of the month, one in four. Win, and the North Well chain opens to you for the month. Lose, and the ten crowns are the Crown's.
+*He blots a figure.*
+HALLORAN. Nobody goes down the Well without a licence. Nobody.
+> [id pike_son] [once] Ask Pike about the cough in his house
+*Pike's pen stops.*
+HALLORAN. My son. Glass-lung, at nineteen. There is a physician in Sorne who will see him for twenty crowns a visit, and I am paid nine a month.
+*He starts writing again, harder.*
+---
+SITUATION enter-lottery
+> [id enter_lottery] [unless licensed] [unless entered] [when at(pike, site)] Put your name in for this month's licences, ten crowns
+*Pike writes your name on a slip, folds it twice, and drops it in a box with a great many others.*
+(5 minutes) (pay pike 10 gold) (entered)
+---
+// The draw, at dawn on the first of the month; one in four.
+EVENT lottery_won when entered(party) and hour(clock) == 8 and day(clock) == 6 and dice(party) <= 25
+*At the weighing-yard gate the clerk calls the names drawn for the month. Yours is the third.*
+(no longer entered) (licensed) (Assert tolerates(hal, party).)
+---
+EVENT lottery_lost when entered(party) and hour(clock) == 8 and day(clock) == 6 and dice(party) > 25
+*The licences for the month are called at the weighing-yard gate. Your name is not among them.*
+(no longer entered)
+---
+// Hal can be had for wine, or for coin, and is asleep by midnight most nights.
+SITUATION bribe-hal
+> [id bribe_hal] [if hal is watching] [when at(hal, site) and not tolerates(hal, actor)] Give Hal Brewin a crown to look the other way
+*Hal looks at the crown, and up the lane, and puts it in his boot.*
+HAL (and unhooks the chain). Never saw you.
+(2 minutes) (pay hal 1 gold) (Assert tolerates(hal, actor).)
+---
+EVENT hal_sleeps when hour(clock) == 0 and state(hal, watching)
+(hal is drunk) (Assert asleep(hal).)
+---
+EVENT hal_wakes when hour(clock) == 6 and state(hal, drunk)
+(hal is watching) (Retract asleep(hal).)
+---
+EVENT chain_open_licensed when tolerates(hal, party) and state(chain_gate, locked) and (at(party, well_head) or at(party, well_foot))
+(chain_gate is unhooked)
+---
+// Unhooked under his nose, it is hooked again, and he remembers who did it.
+EVENT chain_rehooked when state(chain_gate, unhooked) and perceives(hal, party) and not tolerates(hal, party)
+*Hal Brewin gets up off his stool, hooks the chain back on its staple, and stands in front of it.*
+HAL. No.
+(chain_gate is locked)
+---
+EVENT chain_shut when state(chain_gate, unhooked) and not at(party, well_head) and not at(party, well_foot) and state(hal, watching)
+(chain_gate is locked)
+---
+EVENT brought_by when travelsWith(garret, party) and not broughtBy(garret, party)
+(Assert broughtBy(garret, party).)
+---
+EVENT led_by when following(garret, party) and not broughtBy(garret, party)
+(Assert broughtBy(garret, party).)

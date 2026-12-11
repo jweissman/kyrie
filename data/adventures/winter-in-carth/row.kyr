@@ -54,7 +54,6 @@ Module gaunt "A Winter in Carth" {
   Rule row_struck_told when struck(barefoot) and inTown() and ashDay() and not spread(row_struck)
     says "On Ash Day morning the Stand is empty. Every pen, every board rubbed out, and the clerk sitting at his desk at the gate with his ledger open and his pen up and nobody to write. In the Row, every doorstep has someone sitting on it with their feet in a bowl, watching the Middle Town, as if waiting for a procession. At half past eight it begins: the burgesses of Gaunt, who must be clean for the gilding, coming down the Shambles barefoot in the snow to do their own penance, one by one, white-faced, in their shirts, with their boards round their necks in their own hands. The Row watches from its doorsteps with its feet in its bowls. Somebody begins to count the burgesses aloud, and gets to forty before the counting stops being funny." { Assert spread(row_struck). }
   Entity row_struck: fact "the Barefoot out".
-  Observe stand_struck at the_stand when struck(barefoot) and ashDay() "The Stand on Ash Day: empty pens, rubbed-out boards, and the clerk at his desk with nobody to write.".
   // Bess's word for Hern, carried by someone the Row trusts.
   Topic bess_plea with bess "Ask Bess Ackroyd what she would say to Ninian Hern, if she could" when knows(actor, bess_view) and not strikeCalled(barefoot) and not hernHeardBess(hern) and (rowWorked(actor) or broughtWood(actor) or tibHelped(actor)) once {
     Says "Bess looks at the pegs, and then at her hands. 'Tell him,' she says, 'he can be right in heaven. Down here we eat.' She rubs her eyes with the heel of her hand. 'Tell him: recant, Ninian. Say it was the cough talking. Let them gild their Ladder. And next winter, when the Row's eating, he can come and sit by the stove and tell us all over again how none of it's worth anything, and we'll feed him while he says it.' She turns back to the ledger. 'Tell him I said, you don't kneel on your knees. He'll know.'".
@@ -68,7 +67,6 @@ Module gaunt "A Winter in Carth" {
     Result "Hern stands in the doorway of the Barefoot Hall with his bare feet on the sill and looks at the pegs, and then at Bess. Neither says anything. Then he goes and puts his hand flat on Tobias Kell's peg, which is the newest. 'I passed him on the fell,' he says. 'Kneeling yet, for Roper.' Bess says, 'Did you.' 'I knelt down with him a while.' 'Did you.' He turns round. 'Bess.' 'You can be right in heaven, Ninian,' Bess says. 'Down here we eat.' And they argue then, for an hour, the way old friends argue, not to win, with the whole Hall listening; and at the end of it Hern sits down on the bench with his feet in somebody's bowl, and coughs, and says to you, not to her: 'She's right, too. That's the devil of it. She's always been right too.'".
   }
   Measure hernReasons(group).
-
   // ── The Bishop's Wood ─────────────────────────────────────────────────────────────────────────────────────────────
   Kind gaunt_sledge "a sledge of dead wood from the Bishop's Wood" is treasure worth 4 weighing 4.
   Item sledge "a sledge of dead wood" is gaunt_sledge at limbo.
@@ -82,7 +80,6 @@ Module gaunt "A Winter in Carth" {
   }
   Initially Set tribute(woodmen) to 4.
   Rule woodmen_gone when woodOpened(thackray) and at(woodmen, wood_edge) { Assert at(woodmen, limbo). }
-  Observe wood_open at wood_edge when woodOpened(thackray) "Someone has taken down the board at the edge of the Bishop's Wood and leant it against the post face inward. Along the woodmen's path there are sledge-runners, many, and children's footprints.".
   Person wolves "the wolves of the Bishop's Wood" at limbo {
     Role "five grey wolves, thin from the winter, at the edge of the clearing". Species wolf. Numbers 5.
     Temperament territorial.
@@ -99,7 +96,6 @@ Module gaunt "A Winter in Carth" {
   }
   Event bess_gets_wood near bess when keeps(bess, sledge) "Bess Ackroyd stands in the Hall door and looks at the sledge, and at you, and at the sledge. 'From the Bishop's Wood,' she says. 'By right.' She calls over her shoulder, and in a minute the Row is round the sledge, and the wood is going away into every doorway an armful at a time, and somebody is lighting the stove in the Hall for the first time this winter. Bess does not touch it. 'They'll say we stole it,' she says. 'Let them say it at the Consistory.'" then { Assert broughtWood(party). Assert rowWarmed(barefoot). }
   Relation rowWarmed(group).
-
   // ── The slide ─────────────────────────────────────────────────────────────────────────────────────────────────────
   // Purely the Row's: a boy who has lost his skate-bones, cut by his dead father, under the ice by the culvert.
   Person tib "Tib Ackroyd" at row_ditch {
@@ -122,8 +118,6 @@ Module gaunt "A Winter in Carth" {
   }
   Event tib_skates near tib when keeps(tib, skates) "Tib Ackroyd takes the skate-bones and turns them over and wipes them on his sleeve and does not say thank you, which in the Row means thank you. He ties them on. Then he goes out onto the slide, and the line of children makes room, and as he goes they all begin to sing, the way they do, the sliding song, and for the first time you hear the end of it: Oswy, Oswy, up the hill, carry me and carry me still; at the top he set him down: NOW WALK, said Oswy, into town! And on NOW WALK whoever is at the front of the line has to get off the slide and walk, and everybody shrieks." teaches second_verse then { Assert tibHelped(party). }
   Discovery second_verse "The Row's children sing the end of Saint Oswy's rhyme, which is cut on no stone: at the top of the hill, Oswy set the sinner down, and said, Now walk.".
-  Observe ditch_tib_gone at row_ditch when tibBears(party) and not nightfall() "The children slide on the ditch in a line, singing. On the bank, where a boy was sitting yesterday, there is nobody: the boy is keeping somebody's seventeen cold nights, at a shilling a night, in a room in the Row with the window open.".
-
   // ── The Shrove baker ──────────────────────────────────────────────────────────────────────────────────────────────
   Person tunstall "Mother Sugden" at bakehouse {
     Role "a baker as round and floury as her own loaves, with her arms crossed, glaring at her oven". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
@@ -138,13 +132,6 @@ Module gaunt "A Winter in Carth" {
   Initially Assert state(oven, cold).
   Event oven_lit near tunstall when (keeps(tunstall, ?w) and itemKind(?w, gaunt_faggot) or keeps(tunstall, sledge)) and state(oven, cold) "Mother Sugden has the wood in the oven before you have let go of it, and the flint struck, and the bellows going; and in a quarter of an hour the bakehouse is roaring and she is sliding trays in on the peel two at a time, singing something rude. 'Come back on Ash Day morning,' she says over her shoulder. 'Not before. You'll not get anything before.'" then { Assert state(oven, hot). Assert bakerHelped(party). }
   Relation bakerHelped(group).
-  Observe baker_cake at bakehouse when bakerHelped(party) and ashDay() "On the bakehouse step, wrapped in a cloth with your name chalked on it, there is a shrove-cake, still faintly warm. It is Ash Day. You may not eat it. Mother Sugden, through the window, is watching to see whether you will.".
-  Person exchange_clerk "the Wood Exchange clerk" at wood_exchange {
-    Role "a clerk with chalk held between two fingers, putting prices up". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
-    Greets "'Wood?' says the clerk, chalk poised. 'Oak's thirty the cord. Faggots, a hundred, nine shillings; or one, for the poor, two shillings, which is cheaper by the faggot and dearer by the hundred.' He smiles. 'Arithmetic.'".
-    Sells gaunt_faggot for 2 coin from 6.
-  }
-
   // ── Fly ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The Scaifes' dog follows a company that was good to the house and to her, down the fell; and goes home the next time
   // it is at Carth, if there is a child there to go home to.

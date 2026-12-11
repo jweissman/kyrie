@@ -105,7 +105,7 @@ export class SceneNames {
     const w = this.bare(words);
     return among.find(n => n.id.toLowerCase() === w || this.ident(w) === n.id.toLowerCase())
       ?? among.find(n => [n.name, ...n.also].some(x => this.bare(x) === w))
-      ?? among.find(n => this.bare(n.name).split(/[\s,]+/).includes(w));
+      ?? among.find(n => [n.name, ...n.also].some(x => this.bare(x).split(/[\s,]+/).includes(w)));
   }
   person(words: string): string | undefined { return SceneNames.find(this.cast, words)?.id; }
   belief(words: string): string | undefined { return SceneNames.find(this.beliefs, words)?.id; }

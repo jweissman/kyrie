@@ -8,7 +8,6 @@ Module ombra "The Book of Faces" {
   // Breaker), and the Captain at the head of the Stair says which, at the end, and asks what it refuses.
   // A company with no blade to answer with (nobody in it of the warrior's calling) is let up as the weather is, and
   // can finish nothing but the climb; the water-gate and the Terrace are the other way up and need no answer at all.
-
   Relation wr_post(group, place). Relation wr_landing(place). Relation wr_counted(group).
   // What the company answered, landing by landing: the creed is whichever of these is the most.
   Measure wr_hire(group). Measure wr_defend(group). Measure wr_break(group). Measure wr_height(group).
@@ -18,7 +17,6 @@ Module ombra "The Book of Faces" {
   Hazard wr_bruise "A Second's fist, or the flat of a blade" means { Deal (1d3) physical damage to ally unless dexterity save against (11). }
   // Three falls on the Stair in one climb is the Guild's count: whoever has taken them is carried down and sent to the bench.
   Measure wr_falls(group).
-
   // ── The landings ──────────────────────────────────────────────────────────────────────────────────────────────────
   Place wr_l1 "the landing of the Open Hand" is room within duelling_stair at 0, 9 outdoors.
   Place wr_l2 "the landing of the Door" is room within duelling_stair at 0, 8 outdoors.
@@ -42,22 +40,9 @@ Module ombra "The Book of Faces" {
   Initially Assert wr_landing(wr_l1). Initially Assert wr_landing(wr_l2). Initially Assert wr_landing(wr_l3).
   Initially Assert wr_landing(wr_l4). Initially Assert wr_landing(wr_l5). Initially Assert wr_landing(wr_l6).
   Initially Assert wr_landing(wr_l7). Initially Assert wr_landing(wr_l8). Initially Assert wr_landing(wr_l9).
-
   Observe wr_stair_foot at hill_foot when true "Under the Hill the Duelling Stair goes up out of a stone yard like a throat, ninety-nine steps, with a landing at every eleventh and the rain coming down them in a sheet. A board by the bottom step lists what is not allowed on it: umbrellas, bargaining, and the word *quits*.".
   Observe wr_stair_foot_dark at hill_foot when dark() "At night the Stair is lit only at its landings, nine small yellow squares one above another, with a shadow standing in each.".
   Observe wr_dark_landing at ?p when wr_landing(?p) and dark() "The lamp on the wall is the only light, and the rain falls through it in lines.".
-  Observe wr_l1_scene at wr_l1 when true "The first landing is a stone shelf the width of a cart, roofed with nothing, with an iron rack on the wall for steel and a bucket by the rack. The rain has worn a dish in the paving where thirty generations of champions have stood to be asked the same thing.".
-  Observe wr_l2_scene at wr_l2 when true "The second landing has a door in its wall, a narrow door with the Guild's iron ring on it, and a step down in front of it that is the only part of the Stair anybody ever sweeps. The rest is wet stone, and the sound of two men not quite whispering behind the door.".
-  Observe wr_l3_scene at wr_l3 when true "On the third landing there is a smell of boiled sweets. A fool's cap with three bells hangs from the lamp-bracket, and on the top step, with her chin on a wooden sword, a girl of about seven sits and watches the stair below with the patience of someone who has been told to.".
-  Observe wr_l4_scene at wr_l4 when true "The fourth landing is a counting-room with no walls: a high desk bolted to the stone and under a tin hood against the rain, a ledger chained to it, and a stool. Everything on it is dry but the clerk.".
-  Observe wr_l5_scene at wr_l5 when true "The fifth landing has a bench, which none of the others has, and a view: from here the whole of Quiet Hill lies below with its shutters closed, and past it the Cuff, and across the Cuff the green copper of the Chapel roof going to blue in the rain. An old man sits on the bench with something long across his knees under a cloth.".
-  Observe wr_l6_scene at wr_l6 when true "The sixth landing is hung with grey sailcloth on three sides, so that the rain is a drumming and the light is the colour of a tent. In the middle of it, standing quite still, is a Second in a domino of black lacquer, with his hands crossed on the pommel of a sword.".
-  Observe wr_l7_scene at wr_l7 when true "The seventh landing has had its paving scrubbed white. It is the only clean thing on the Stair, and it smells of vinegar and, under the vinegar, of drink. A man in a Second's grey stands at the far side of it with his back to the rain, as one does who has stopped noticing it.".
-  Observe wr_l8_scene at wr_l8 when true "The eighth landing has no lamp. Someone has put it out, and the iron bracket drips. By the grey light off the water you can make out a wall, a step, and a boy standing against the wall with a sword held out in front of him in both hands, as if it were something that had been handed to him in the street.".
-  Observe wr_l9_scene at wr_l9 when true "The ninth landing is the widest, and it is bare. The Captain's table stands in the open, a plank on two barrels, and on it a lamp under a glass, a pen, and nothing else. Beyond it the last of the Stair goes up into the rain to a gate, and through the gate the flat grey roofs of the Fourteen.".
-  Observe wr_head_scene at stair_top when true "The head of the Stair is a small stone court with a gate in its far wall and, over the gate, the Seconds' motto, cut deep and filled with moss: WHAT I REFUSE. Below, the Hill; beyond, the water. Nobody who has come up ninety-nine steps in the rain has ever liked the motto, and everybody has stopped to read it.".
-  Observe wr_head_night at stair_top when dark() "The last lamp of the Stair is burning over the gate, and in its light the motto looks a little less like a boast.".
-
   // The Guild rule for the whole Stair: a Second guards the flight above his landing, and lets a company by when it has
   // answered his question. Whoever has no blade is not asked.
   Rule wr_unarmed_by when wr_post(?s, ?p) and at(party, ?p) and not capable(party, brawn) and not tolerates(?s, party) and not dead(?s)
@@ -78,13 +63,11 @@ Module ombra "The Book of Faces" {
   Rule wr_three_falls when wr_falls(party) >= 3 and at(party, ?p) and wr_landing(?p)
     says "Somebody on the landing below calls the count, and it is taken up from landing to landing, quite gently: three. Two Seconds you have not seen before come up the flight and take you under the arms, and carry you down ninety-nine steps in the rain. 'Three is the Guild's count,' says one of them. 'There is a bench. There is a surgeon. There is no hurry on the Stair, and nobody has ever once been late.'" {
     Set wr_falls(party) to 0. Assert at(party, hill_foot). }
-
   // The Seconds are Peaceable until a company chooses steel: then they are as dangerous as they are, and it is a real
   // fight, to the end, which the Mercy of the engine makes the end of the company only if all of it falls.
   Initially Assert takesPrisoners(wr_marl). Initially Assert takesPrisoners(wr_pair). Initially Assert takesPrisoners(wr_dobb).
   Initially Assert takesPrisoners(wr_vask). Initially Assert takesPrisoners(wr_veil). Initially Assert takesPrisoners(wr_anselm).
   Initially Assert takesPrisoners(wr_rook). Initially Assert takesPrisoners(reeve).
-
   // ── 1. Dignity: Second Odo Sturry ───────────────────────────────────────────────────────────────────────────────────
   Person wr_marl "Second Odo Sturry" at wr_l1 {
     Role "a Second of the Seconds' Guild, a heavy man on a bucket". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner jovial.
@@ -121,7 +104,6 @@ Module ombra "The Book of Faces" {
     On success { Retract peaceable(wr_marl). Assert assails(wr_marl, actor). Increase wr_break(actor) by 1. }
     Result "Sturry looks at the rack, and then at the sword in your hand, and then, for a long time, at you. 'Odo Sturry,' he says, getting up off the bucket with something like regret, and draws.".
   }
-
   // ── 2. The Door: Seconds Hale and Tace ────────────────────────────────────────────────────────────────────────────
   Person wr_pair "Seconds Hale and Tace" at wr_l2 {
     Role "two Seconds of the Guild, in the doorway of the second landing". Ancestry human. Calling warrior. Level 1. Numbers 2. Peaceable. Pronouns they.
@@ -151,7 +133,6 @@ Module ombra "The Book of Faces" {
     On success { Retract peaceable(wr_pair). Assert assails(wr_pair, actor). Increase wr_hire(actor) by 1. }
     Result "'In the open,' says Hale, as one who has heard it said before. 'The open is dearer.' They draw together, one half a beat after the other, and the landing is suddenly very small.".
   }
-
   // ── 3. The Fool: Second Fenwick Dobb ──────────────────────────────────────────────────────────────────────────────
   Person wr_dobb "Second Fenwick Dobb" at wr_l3 {
     Role "the Fool of the Stair, a Second in a motley cap, and a child's father". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner cheerful.
@@ -199,7 +180,6 @@ Module ombra "The Book of Faces" {
   // grandmother in the Drip, and by the Captain.
   Rule wr_dilly_orphaned when dead(wr_dobb) and not wr_orphan(wr_dobb) says "Dilly does not cry. She goes on standing on the step with the wooden sword held in both hands, and when the Seconds come up to carry her father down she steps out of their way, politely, as she has been taught to, and lets them by." { Assert wr_orphan(wr_dobb). }
   Relation wr_orphan(group).
-
   // ── 4. The Ledger: Second Corin Vask ──────────────────────────────────────────────────────────────────────────────
   Person wr_vask "Second Corin Vask" at wr_l4 {
     Role "the Stair's clerk and fourth Second, behind a ledger". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. Manner acerbic.
@@ -242,7 +222,6 @@ Module ombra "The Book of Faces" {
     On success { Retract peaceable(wr_vask). Assert assails(wr_vask, actor). Increase wr_break(actor) by 1. }
     Result "'Corin Vask,' says Vask, getting up off the stool and taking the sword off the ledger with a care for the page. 'I did try to make it easy.'".
   }
-
   // ── 5. The Yielding: Aldous Wend ──────────────────────────────────────────────────────────────────────────────────
   Kind wr_wend_blade_kind "the Wend sword" is gear worth 30 weighing 3 granting brawn described "A long plain sword in a greased scabbard, in the Guild's iron, with a hand-grip worn to the shape of a hand no longer quite strong enough for it. On the pommel, scratched in with a nail, nine small marks in a row, and a tenth begun.".
   Item wr_wend_blade "the Wend sword" is wr_wend_blade_kind at offstage.
@@ -289,7 +268,6 @@ Module ombra "The Book of Faces" {
     Result "It will not break over your knee, being the Guild's iron, and in the end you lay it across the rack-iron of the bench and put your weight on it and it goes with a sound like a bell being struck wrong. Wend watches the two halves. His mouth does something that is neither a flinch nor a smile. 'Nine families,' he says, 'will want to know what became of it. I shall say that it was refused.' He laughs, once, and very nearly cries. 'Twenty-two years. I never thought of it.'".
   }
   Relation wr_blade_taken(group). Relation wr_blade_broken(group). Relation wr_wend_helped(group).
-
   // ── 6. The Veil: a Second without a name ──────────────────────────────────────────────────────────────────────────
   Discovery wr_veil_face "The Second in the black lacquer domino on the sixth landing, hired by a House that may not be known, is Tobias Vesper, the younger son of Lord Vesper, who hires himself to the Stair under a mask to be someone who may be beaten.".
   Person wr_veil "a Second in a black domino" at wr_l6 {
@@ -341,7 +319,6 @@ Module ombra "The Book of Faces" {
     On success { Retract peaceable(wr_veil). Assert assails(wr_veil, actor). Increase wr_break(actor) by 1. }
     Result "'No name,' says the Second, to the cloth and to the rain, as if saying it to himself for the last time, and draws.".
   }
-
   // ── 7. The Brother: Second Anselm Reeve ───────────────────────────────────────────────────────────────────────────
   Person wr_anselm "Second Anselm Reeve" at wr_l7 {
     Role "the Captain's brother, who was the Guild's best sword, at the seventh landing". Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he. Manner proud.
@@ -389,7 +366,6 @@ Module ombra "The Book of Faces" {
     On success { Retract peaceable(wr_anselm). Assert assails(wr_anselm, actor). Increase wr_break(actor) by 1. }
     Result "'Anselm Reeve,' he says, and his sword comes up out of its low guard as if the thing had been waiting all winter to hear it.".
   }
-
   // ── 8. Fear: Second Hesk ──────────────────────────────────────────────────────────────────────────────────────────
   Person wr_rook "Second Pen Hesk" at wr_l8 {
     Role "a boy of sixteen, sworn to the Guild last week, with a lamp put out". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner cheerful.
@@ -426,7 +402,6 @@ Module ombra "The Book of Faces" {
     On success { Retract peaceable(wr_rook). Assert assails(wr_rook, actor). Increase wr_break(actor) by 1. }
     Result "'Hesk,' says the boy, in a thread of a voice. 'Pen Hesk,' and he swings, because he was told to, with his eyes shut.".
   }
-
   // ── 9. The Captain: Brannoch Reeve ────────────────────────────────────────────────────────────────────────────────
   Person reeve "Captain Brannoch Reeve" at wr_l9 {
     Role "Captain of the Seconds' Guild, at her table in the rain" when not at(reeve, urn_hall).
@@ -489,7 +464,6 @@ Module ombra "The Book of Faces" {
   Rule wr_reeve_lets_plain when wr_asked(party) and not wr_sworn(party) and not reeve_lets(party) { Assert reeve_lets(party). }
   Kind wr_seconds_blade_kind "a Second's blade" is gear worth 40 weighing 3 granting brawn described "A plain grey sword with a ring for a pommel, and the Guild's mark cut into the ricasso: a hand, open, held up. It has no name, which is the point. A Second signs his blows; the blade does not have to.".
   Item wr_seconds_blade "a Second's blade" is wr_seconds_blade_kind at offstage.
-
   // What the oath leaves with a company: the Guild's own creed, said at the head of the Stair, the standing invitation
   // into the Guild's yard (its infirmary, its practice ring) and, once, an hour's drill with the Captain.
   Relation wr_drilled(group).
@@ -512,7 +486,6 @@ Module ombra "The Book of Faces" {
   Milestone wr_m_five "climbed the Duelling Stair to the fifth landing" worth 25 when wr_height(party) >= 5.
   Milestone wr_m_top "answered every landing of the Duelling Stair, and the Captain's question" worth 50 when wr_asked(party).
   Milestone wr_m_sworn "was sworn a Second of the Seconds' Guild" worth 75 when wr_sworn(party).
-
   // ── The Contessa's killing ────────────────────────────────────────────────────────────────────────────────────────
   // At the top of the Stair the Contessa wants a Second for a killing: Lord Dacre Ullin has put a child in her
   // goddaughter, Elinor Sarum, and will not own it, and on the Hill what the Houses will not own is washed by a Second.
@@ -606,7 +579,6 @@ Module ombra "The Book of Faces" {
     says "In the small hours of the eighth night a Second whose name is not in the Guild's book goes into the practice ring of the yard by lamplight, and a young man with a sword is found in it in the morning." { Assert wr_other_second(party). Assert at(wr_ullin, offstage). }
   Milestone wr_m_ullin "settled the Ullin matter without a death" worth 50 when wr_ullin_bound(party).
   Milestone wr_m_killed "did the Contessa's killing" worth 25 when wr_ullin_dead(party).
-
   // ── The Stair held ────────────────────────────────────────────────────────────────────────────────────────────────
   // On the ninth night the Seconds keep the crowd off the Urn Hall's stair. The Captain brings forty of them across the
   // Cuff at dusk, and what they do is the sworn company's to say; drawing.kyr reads handPlayed(hand_stair) and handWay:
@@ -620,45 +592,12 @@ Module ombra "The Book of Faces" {
     On success { Assert handPlayed(actor, hand_stair). Assert arcDone(actor, hand_stair). Set handWay(hand_stair) to 1. Assert wr_held(actor). }
     Result "Forty Seconds in grey come down the Urn Hall stair in the lamplight and close their shields across the foot of it, a wall of plain painted wood, two ranks deep, in total silence, and the crowd, which has come to the Chapel with every sort of grievance, finds that it is looking at a line of faces that say *no* so politely. They do not draw. They do not need to. At each end of the line a Second says his name, quietly, to the people in front of him, and by the third repeating it has begun to sound like an apology.".
   }
-  Action wr_hold_steel(actor: group, site: place) "Order the Seconds to clear the stair with steel" {
-    Speaker reeve.
-    Requires able(actor) and company(actor) and at(actor, site) and at(reeve, site) and at(actor, urn_hall) and drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair) and not wr_defender(actor).
-    Time 10 minutes.
-    On success { Assert handPlayed(actor, hand_stair). Assert arcDone(actor, hand_stair). Set handWay(hand_stair) to 2. Assert wr_held(actor). Assert wr_crowd_bled(actor). }
-    Result "'On your word,' says the Captain, and the Seconds go down the stair with their swords drawn, saying their names, and what follows is quick and not at all like the Stair: a crowd is not a Second, and does not yield when it is bloodied. The Urn Hall's stair is held. It is held, you see afterwards, over eleven people lying on it, and the Captain does not look at you for the rest of the night, and is, throughout, entirely correct.".
-  }
   Relation wr_crowd_bled(group).
-  Action wr_open_line(actor: group, site: place) "Tell the Seconds to stand aside, and let the crowd through" {
-    Speaker reeve.
-    Requires able(actor) and company(actor) and at(actor, site) and at(reeve, site) and at(actor, urn_hall) and drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair) and wr_breaker(actor).
-    Time 10 minutes.
-    On success { Assert handPlayed(actor, hand_stair). Assert arcDone(actor, hand_stair). Set handWay(hand_stair) to 3. Assert wr_line_opened(actor). }
-    Result "'A breaker,' says Reeve, very softly, and looks along the line of her Seconds, and gives a signal that is not in the Guild's book. They step apart, forty of them, each a pace to the side, all at once, as men do who have been waiting to be told, and the crowd, which had braced for a wall, goes down the stair of the Urn Hall in a rush that is almost embarrassed. 'It is the first time in three hundred years,' says the Captain, 'that the Stair has refused to hold.'".
-  }
   Relation wr_line_opened(group).
   Milestone wr_m_held "held the Stair at the Drawing" worth 75 when wr_held(party).
   Milestone wr_m_opened "opened the Seconds' line at the Drawing" worth 75 when wr_line_opened(party).
-
   // ── What came of them ─────────────────────────────────────────────────────────────────────────────────────────────
   Rule wr_fate_reeve_hireling when newsHour() and wr_hireling(party) once says "Of Captain Reeve: she has written your name in the front of the Guild's book, with a price against it, and the Seconds have taken to quoting a rate for each landing, as you did, and calling it the Hireling's courtesy." { }
   Rule wr_fate_reeve_defender when newsHour() and wr_defender(party) once says "Of Captain Reeve: she has put your name in the front of the Guild's book with nothing against it. The Seconds say that when a company of the unarmed is in trouble on the Hill, there is now one door in the Guild they know to knock at." { }
   Rule wr_fate_reeve_breaker when newsHour() and wr_breaker(party) once says "Of Captain Reeve: she has written your name in the back of the Guild's book, in the hand that nobody else can read, and under it a single line: *The rule, and?*" { }
-  Rule wr_fate_reeve_plain when newsHour() and wr_plain(party) once says "Of Captain Reeve: you are down in the book as plain, which is the commonest entry and the one she likes best. She has been seen to read it, on the ninth landing, in the rain." { }
-  Rule wr_fate_reeve_blooded when newsHour() and wr_blooded(party) and not wr_sworn(party) once says "Of Captain Reeve: she has buried the Seconds she trained that you killed, with the Guild's honours, on the Hill, and has not said your name aloud, which on the Hill is the worst that can be done to anybody." { }
-  Rule wr_fate_reeve_never when newsHour() and not wr_sworn(party) and not wr_blooded(party) once says "Of Captain Reeve: she keeps the ninth landing as she always has, and has been seen, at the hour when somebody might come up it, to lift her head." { }
-  Rule wr_fate_hesk when newsHour() and wr_rook_waited(party) once says "Of Pen Hesk: the lamp on the eighth landing is lit again, and he sits by it with his sword across his knees, and has told nobody on the Stair that it was allowed to sit." { }
-  Rule wr_fate_bled when newsHour() and wr_crowd_bled(party) once says "Of the Seconds' line at the Chapel: eleven of the crowd were carried across the Cuff by the Guild before dawn, and the Captain has had every name written down, in the Guild's own book, and read them aloud in the yard." { }
-  Rule wr_fate_promised when newsHour() and wr_promised(party) and not wr_ullin_settled() once says "Of the Contessa's Second: she is still waiting, with the lamp on the third step of her private stair unlit, for somebody who said they would come." { }
-  Rule wr_fate_anselm when newsHour() and wr_brother_spared(party) once says "Of Anselm Reeve: he has put down the vinegar, and holds the seventh landing steady, and says that he held. His sister has not told him that she knows." { }
-  Rule wr_fate_dobb_dead when newsHour() and wr_orphan(wr_dobb) once says "Of Dilly, the Fool's daughter: she sits on the third landing's top step on the Third Bell days, with the wooden sword across her knees, and watches the stair below, and when a champion bows, she does not clap." { }
-  Rule wr_fate_dobb_fooled when newsHour() and wr_fooled(party) and not wr_orphan(wr_dobb) once says "Of Fenwick Dobb: the Fool of the Stair has a new joke, and does it badly, on purpose, in your honour, to a child who has never in her life laughed at anything as hard." { }
-  Rule wr_fate_vask when newsHour() and wr_vask_honest(party) once says "Of Corin Vask: the Ledger of the fourth landing records that he lost to a champion who would not be given the win, and that the loss was fair, in his own hand. He has framed the page." { }
-  Rule wr_fate_wend_blade when newsHour() and wr_blade_taken(party) once says "Of Aldous Wend: on the Third Bell of the Drawing a boy comes up the Stair to ask whether the sword is still kept, and is told that it is, by somebody who does not tell him that it was a gift." { }
-  Rule wr_fate_wend_broken when newsHour() and wr_blade_broken(party) once says "Of Aldous Wend: nine families on the Hill have been told that the sword is refused, and not broken, and nobody has disputed it, and he has been seen on his bench laughing, with his hands over his face." { }
-  Rule wr_fate_wend_helped when newsHour() and wr_wend_helped(party) once says "Of Aldous Wend: somebody has put his water jar by his hand on the fifth landing every morning since the day somebody carried it down for him." { }
-  Rule wr_fate_veil_named when newsHour() and named(wr_veil) once says "Of Tobias Vesper: he is no longer a Second of no name. He has gone from Quiet Hill by the water-gate, in the rain, with a trunk, and the Palazzo Vesper has taken the black domino down from the wall of the Guild's yard and burned it." { }
-  Rule wr_fate_veil_spared when newsHour() and wr_veil_spared(party) once says "Of Tobias Vesper: he still stands on the sixth landing in a black domino, and says his no-name to the sailcloth, and has told nobody on the Hill what somebody said to him there." { }
-  Rule wr_fate_ullin_bound when newsHour() and wr_ullin_bound(party) once says "Of Elinor Sarum and Dacre Ullin: she is the Lady Ullin, by the Rule, before the Seconds' Guild, and the eleventh spoon has been seen at the table with the fourteenth next to it. The Contessa said she was not at all sure it was permitted, and ate her soup." { }
-  Rule wr_fate_ullin_dead when newsHour() and wr_ullin_dead(party) once says "Of Elinor Sarum: she has gone into the Bare Brothers' cloister, with her hand on her gown, and the child that was born, or will be, is to be a Sarum. The Contessa has had the sixty coin returned to her purse, and counted it twice." { }
-  Rule wr_fate_ullin_other when newsHour() and wr_other_second(party) once says "Of Elinor Sarum: Lord Ullin was found in the practice ring of the Guild's yard on the ninth morning, and a Second whose name is not in the book has been paid. Elinor has gone into the cloister, and the Contessa has said that it was a thing that had to be done, in a voice that nobody on the Hill has heard her use before." { }
 }

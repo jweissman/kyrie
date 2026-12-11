@@ -41,3 +41,16 @@ Refinement pass: the one big change was composing the dawn out of what the playe
 - Journey: `=until` should accept a relation or query by its bare name in docs; I found tideOn() by trying it.
 - Deem: a sound/voice table (hums, strikes, pitch words) so craft prose is not rewritten by each author.
 - Lint: the "heard everywhere" advice fires for chapters and endings, which cannot be anchored.
+
+## Phase II, 10 December
+
+- The factor herald can carry Cavel's mark into Quillet, but the clue is only
+  useful because Sount reads it as evidence about the Grandam. The shared fact
+  did not become a second quest row.
+- The new bell/old lip comparison is still an ordinary `Action` in companion
+  Kyr. The Scene dialect can describe things and states, but its option route on
+  a `THING` page is not yet sound (the Bell's BB-3); the comparison lives in
+  `foundry.kyr` rather than inside the script's page.
+- A diagnostic needs a target. The late comparison used the bell as its
+  `fateTold` witness because an invented token has no entity signature. A
+  future local receipt form would make this less ad hoc.

@@ -1,0 +1,124 @@
+---
+cast: ds_fire (the Fire)
+id: quittance
+title: Quittance
+description: What the city does and nobody can account for: the saucers of salt on the sills, the eleven strokes on the cellar stair, the ninety-four steps, a pigeon on a policy; the Fire's replies to what the company has seen; and a candle, a coat and a Chief Underwriter's lie seen from the side.
+---
+// ── New history, away from the critical path ────────────────────────────────────────────────────────────
+THING qv_steps: the Brokers' Stair, at brokers_stair
+Tries looking.
+STEPS. The Stair that gives the quarter its name has ninety-four steps, and a boy comes at dawn with a bucket of whitewash and does one of them over. The last, at the top, is brighter than the rest, and cracks at the edge from this year's frost. The broker nearest says they do one a year, from the bottom, and that when the boy reaches the top they will start again at the bottom.
+---
+SITUATION qv-plate-painter at gate_plaza
+[if from 5 o'clock] [when hour(clock) < 8] *A man with a lantern on his hat is going from door to door along the Plaza repainting the little gilt birds, one coat to a bird, by candlelight, not letting the paint dry in the sun. He says the Phoenix pays a farthing a bird and that he is the thirty-first of his family to hold the brush. 'The colour's the Chief Underwriter's,' he says. 'But the hand is ours. You can tell a Pargeter bird by the left wing.'*
+---
+SITUATION qv-orange-peel at wards_gate
+*The Cinderwall smells of burnt orange. The Wards sell the peel, dried and twisted on a wick, as a light that costs a farthing and gives the smell of a hearth, because a flame is a nuisance under the Ordinance and a peel is, by a long judicial hair, a vegetable.*
+---
+SITUATION qv-bell-assay at arch_hall
+[id qv_bell_assay] *On the yoke of the Honest Bell, very small, under the soot, there is a stamp: a pair of scales, and under it, in the Measures' hand, TRUE TO ITS POUND. The Collegium of Measures weighs; it does not say what. Mr Prest says they came in his predecessor's day, weighed the Bell, put it back, and told the Collector that it was heavier than its bronze by about one clerk. 'I have never,' says Mr Prest, 'been able to prove which.'*
+[id qv_arch_notice] *A card pinned under the Rules of the Bell, in a hand older than Mr Prest's: PERSONS ARRIVING WITH A KEEPER'S TALLY, A PREFECT'S WRIT, OR A LAMP THAT HAS NOT BEEN LIT FOR HIRE MAY DECLARE AT THE END WINDOW. THE BELL WILL HEAR THEM TWICE. The end window has been bricked up. Somebody keeps the card dry.*
+[id qv_bell_below] [when befell(slack_opened)] *The Honest Bell has rung once in the night with nobody in the hall. Mr Prest says it was not a declaration. 'It was a draught,' he says, 'from somewhere without an Arch.' He has written it in the Roll, as an arrival, and left the columns blank.*
+---
+PERSON qv_spode: Bertram Spode, at hen_taproom
+Role "retired ringer of the Loss-Bell, claimant of the Hen". Ancestry human. Peaceable. Manner jovial.
+Pronouns he.
+*A man with the forearms of a bell-ringer and the eyes of a bereaved uncle is sitting at the end of the bar with a shoe-box in front of him and a slate propped against it, upon which is chalked, in Mrs Pudsey's hand, THE AMBROSE CLAIM.*
+BERTRAM (he says) (and half-rises). Spode. You'll be the adjusters. Thank goodness. I've been waiting since Tuesday.
+AGAIN:
+BERTRAM (says Mr Spode) (and then, remembering himself). Any news of Ambrose? (beat) I mean the claim.
+---
+SCENE qv-spode-claim with qv_spode
+> [id qv_spode_claim] [once] Ask Mr Spode what the claim is
+BERTRAM (says Mr Spode). Ambrose.
+*He opens the shoe-box a crack, not enough for you to see anything but a blue-grey gleam and a smell of camphor.*
+BERTRAM. Insured by the Hen Mutual at four coin the quarter against hawks, drains and the common cat. Ambrose was lost on Tuesday.
+*He lowers his voice.*
+BERTRAM. To the cat. The cat was the Phoenix's, so I was told it would not be a covered peril, but I put it to Mrs Pudsey that a cat is a common cat whatever it wears on its collar.
+(qv_pigeonHeard)
+---
+SCENE qv-pudsey-mutual with pudsey
+> [id qv_pudsey_mutual] [once] Ask Mrs Pudsey about the Wayward Hen Mutual
+MRS PUDSEY. It's the only Office in the city that pays out in beer. Forty-one policy-holders, mostly dogs. I pay for what the brigades won't touch: a lost glove, a failed pie, a cat's funeral. I have never once refused a claim for being silly. I refuse them for being late.
+*She lowers her voice.*
+MRS. Mr Spode is going to cost me a pigeon. He knows it. We are both enjoying it very much.
+---
+SITUATION qv-adjust-pigeon with qv_spode
+> [id qv_adjust_pigeon] [if qv_pigeonHeard] [unless qv_pigeonSettled] [when at(pudsey, site)] Adjust the Ambrose claim, in full and in form, at the bar of the Wayward Hen
+*You ask for the policy, which is a beer-mat; for the proof of loss, which is a pigeon, and is produced with ceremony, and has clearly been dead since a year before the Tuesday in question; for the cause, which is a cat. You write all of it down in a hand that the Phoenix would admire. You find the loss real, the peril common, and the cat's collar immaterial. Mrs Pudsey pays the claim in coin and a round, the whole bar rises, and Mr Spode weeps with great dignity into a napkin. Mrs Pudsey, who has not once in your acquaintance been quiet, takes a screw of paper from under the bar and presses it into your hand. 'Guest-salt, my duck,' she says. 'From the Row. My mother kept a saucer too. Don't ask me what it's for. It's for a guest.' The bar sings the policy to the tune of a hymn, and a man at the back, who has no policy and no pigeon, asks the landlady how one makes a claim.*
+(20 minutes) (qv_pigeonSettled) (2 gold more) (+1 qv_salt) (Increase regard(wardsfolk) by 1.)
+---
+// ── Persons, seen in play ───────────────────────────────────────────────────────────────────────────────
+// Skelter: wants to be paid and left alone; fears being read aloud; tells himself he only collects; and, pressed, does
+// what a man who only collects would never do.
+SCENE qv-skelter-candle with skelter
+> [id qv_skelter_candle] [once] [if skelter is at skelter_room] [unless candlewickWarned] [unless you hold skelter_book] [when burned(candlewick)] Ask Mr Skelter why the candle behind the grating is lit
+*He does not answer for so long that you think he has not heard. 'Against the Ordinance,' he says at last. 'Open flame. I could be declined for it.' He looks at the candle. 'One a block. I light it the night after. It burns till the wick's gone, and I sit up with it, and I do the sums.' His left hand goes quite still. 'Nineteen. I wrote the nineteen in the margin a week before. I thought it would be nothing, a number. I thought a number was what I was for.' He reaches under the counter and pushes the oilcloth book through the hatch with the flat of his hand, not as a thing that is hot, this time, but as a thing that is heavy. 'Take it,' says Mr Skelter. 'I'll say you took it. I'll say I fought.'*
+(+1 skelter_item) (learn d_skelter_book)
+---
+// Ottoline: wants to be useful; fears being the Phoenix's entire response; tells herself that the Tables are sound; and
+// takes the gilt bird off her own coat.
+SCENE qv-ottoline-coat with ottoline
+> [id qv_ottoline_coat] [once] [if you know d_tables_paradox] [when ottolineTrust(ottoline) >= 2] Ask Ottoline why the gilt bird on her coat is pencilled over
+*She looks down at her lapel, where somebody has drawn a small, firm rectangle of pencil over the bird, as one blots a word.*
+OTTOLINE (she says). Tuesday. The Tables are right. I want to say that first. I have checked every column, and the Tables are right, and they say that the Wards, unmarked, burn least.
+*She presses her lips together.*
+OTTOLINE. Which is why I put the pencil on. If they are right, then I am the Phoenix's apology for a fire it has not yet lit.
+*She unpins the bird and puts it in her pocket, and the coat looks younger.*
+OTTOLINE (says Ottoline). Don't tell my father. He'd say it was a sensible thing to do, and I should have to find something else.
+(Increase ottolineTrust(ottoline) by 1.)
+---
+SCENE qv-t-complain with ds_fire
+> [id qv_t_complain] [once] [if fireHeard] [unless fireWrathful] [when ds_accord(actor) >= 2] Tell the Fire it said it does not complain, and ask whether that is true
+*The coal is still for a long moment.*
+THE FIRE. It is a form. A creditor does not complain. A creditor counts.
+*The heat draws in, and in the draw you hear what it has been keeping under the form: a sound like a kettle left on an empty house, going from room to room.*
+FIRE. There is one night in the year when a house is lit that was not lit for me. I hear every hearth in this city. I hear them not be lit.
+*It adds, quite evenly:*
+FIRE. That is the complaint. You may enter it.
+(Increase ds_accord(actor) by 1.)
+> [id qv_t_salt] [once] [if fireHeard] [if you know qv_saucers] [unless fireWrathful] Ask the Fire what the saucers of salt on the Row are for
+THE FIRE (and the form drops out of its voice like a coin through a hole). Salt. It was set out for a guest who might come late. I have not been late.
+*The coal brightens.*
+FIRE. They did it on the first of the month, the whole Row, after the doors were walled. Nobody told them to. I think they were afraid. Fear is a very good host.
+(Increase ds_accord(actor) by 1.)
+---
+SITUATION qv-lay-salt with ds_fire
+> [id qv_lay_salt] [if fireHeard] [unless fireWrathful] [unless qv_saltLaid] Lay the twist of guest-salt on the ash, and say whose sill it came from
+*The paper takes light and goes, and the salt lies on the hot ash in a small white mound that does not melt.*
+THE FIRE (reading it as it reads everything). The Hen. The one that insures the cat.
+*It sounds, for a moment, almost amused.*
+FIRE. A guest's portion. It has been laid. You may tell them it was eaten.
+(5 minutes) (-1 qv_salt_kind) (qv_saltLaid) (Increase ds_accord(actor) by 2.) (fireFed)
+---
+SCENE qv-t-strokes with ds_fire
+> [id qv_t_strokes] [once] [if fireHeard] [if you know qv_strokes] [unless fireWrathful] Ask the Fire about the eleven strokes and the empty place on the cellar stair
+THE FIRE. Eleven came down with her on the second night. Notary, clerk, the founders. They cut their number in the stone going down, one stroke each, so that they should be counted when they came up.
+*The coal ticks.*
+FIRE. They came up. A place was left for a twelfth, as a host leaves one. I was told it was for whoever kept me. I have been keeping the place.
+(learn qv_twelfth_place) (Increase ds_accord(actor) by 1.)
+---
+EVENT qv_keeper_stays once when fireTermKeeper(party) and knows(party, qv_twelfth_place)
+THE FIRE (quite softly, and on the stair behind you there is one stroke more than there was, and the lintel is warm). Twelve.
+---
+SITUATION qv-show-tally with ds_fire
+> [id qv_show_tally] [if fireHeard] [unless fireWrathful] [if you hold watch_tally] [unless qv_tallyShown] Show the Fire a Watch's tally-stick
+*The Fire has no hands. The stick lifts a little off your palm in the heat and turns once in the air, and it goes along the notches, and stops where they stop.*
+THE FIRE (says the Fire). Kept. Not owned. Someone has been keeping a count a long way from here for a great many years, and has not been thanked.
+*It sets the stick down.*
+FIRE. My Offices do not know the word. They say owed. Owed is what you have of a thing you were lent. Kept is what you do for it.
+*It says, after a moment, almost shyly:*
+FIRE. It is a better word. I should like to have been kept.
+(5 minutes) (qv_tallyShown) (Increase ds_accord(actor) by 2.) (fireFed)
+---
+SCENE qv-t-draught with ds_fire
+> [id qv_t_draught] [once] [if fireHeard] [unless fireWrathful] Ask the Fire whether there are others like it
+THE FIRE. Others. Hearths, who keep a count? There are always others. There was an Auditor, once, a long way from any hearth, who counted the tide and was thanked by nobody, and I am told he thinks it is a mercy.
+*The coal brightens a little.*
+FIRE. I do not envy him. I have a stair.
+> [id qv_t_slack] [once] [if fireHeard] [unless fireWrathful] [when befell(slack_opened)] Tell the Fire a door has been opened, a long way off, under a college
+*The heat turns, as a face turns toward a draught.*
+THE FIRE. Yes. I felt it come under my own door, three nights ago, with the smell of a place that has no weather. Someone there has been keeping a house that was not theirs, for a very long time, with no one to tell them they might stop.
+*It is quiet.*
+FIRE. I hope they have been left a place at the table.
+(Increase ds_accord(actor) by 1.)

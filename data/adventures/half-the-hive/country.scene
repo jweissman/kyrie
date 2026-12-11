@@ -1,0 +1,111 @@
+---
+id: hume
+title: Half the Hive
+description: The Wold of Hume, high limestone country south over the march, where four hundred people live inside a honeycomb under a cliff and belong to bees as big as hounds by the smell of their queen; in the week the old queen swarms, and half the town walks out behind her to found another.
+---
+// ── The look of the country ───────────────────────────────────────────────────────────────────────────────────────
+SITUATION drove-end-scene at drove_end
+[id drove_end_scene] *The drove road comes up out of the lowland hedges onto open turf, short and springy and full of thyme, and the sky gets bigger. Ahead the Wold goes up in long dry swells, linden-dark on the tops. A cut in it, like a door left ajar, is the Hask gorge, with smoke standing up out of its mouth in a column the wind cannot quite knock over. A lane goes off west along the edge toward a hill with a tower on it.*
+[id drove_end_bees] [when not leavingBegun()] [as ambience] *Once, high up, something crosses the sky from north to south that you take for weather: a long brown smudge, unravelling and knitting up again, with a sound under it like a mill-race a long way off.*
+---
+SITUATION lane-scene at larkhill_lane
+*A sunken lane under ash trees, with the Wold going up on one side and the lowland falling away green on the other. Ahead, on its hill, a little grey chapel with a square tower, and a new slate roof on the house beside it that does not match.*
+---
+SITUATION smoke-scene at smoke_street
+[id smoke_scene] *Smoke End is one street of turf-roofed houses and timber yards strung along a stream at the mouth of the gorge, and all of it smokes. Smudge-fires of damp bracken and dung burn in iron baskets at every door and at the street's ends, and the smoke goes up the gorge on the draught, grey and sweetish, and makes your eyes run. People here walk with a hand over their mouths, out of habit. Somewhere a hammer. Up the gorge, through the smoke, a glow like a lamp behind a curtain.*
+[id smoke_notice] [when not leavingBegun()] [as feature] *On the post of the Smoker's Rest a notice is nailed up, in a square hand, in lowland letters: SEARCHERS WANTED. ANY WHO CAN WALK AND LOOK. PAID IN WAX. ASK FOR K. DUNN, THE DANCING HALL, UP THE COMB. And under it, smaller: GET SCENTED FIRST.*
+[id smoke_signs] [when not leavingBegun()] [as sign] *Handcarts go up the gorge empty and come down loaded: chests, chairs, a cradle, a loom in pieces, all with that faint golden tackiness of things that have lived a long time in the Comb.*
+---
+SITUATION taproom-scene at taproom
+*A low room under turf, with a bench round the wall, a smudge-basket by the door and a slate behind the bar headed SEARCHERS: a column of names, most rubbed to a smear, and room under them for yours. Everyone who comes in glances up the gorge, as if the hum could be heard through the roof, and then at the keeper, who is listening with his good ear.*
+---
+SITUATION yard-scene at leavers_yard
+*The Chandlers' Company's yard, behind a fence of split oak: a long shed, a weighing-beam, and today a field's worth of other people's lives set out on the trodden mud in rows. Wax in cakes and candles. Honey in crocks. Spinning wheels, bee-veils, carved chests, a child's cot, a pair of good boots. A man in a black coat walks the rows with a boy and a slate, saying a number at each thing, low, and the boy writing it, and the families standing by their things not looking at each other.*
+---
+SITUATION gorge-scene at gorge_path
+*The gorge closes in: grey limestone walls going up and up, ferns in every crack, a stream loud beside the path. The smoke thins behind you and something else takes its place: warmth, out of all proportion to the day, and a smell like a summer field baked and then poured into a jar, and a sound you feel first in your teeth.*
+---
+SITUATION apron-scene at apron
+[id apron_scene] *The gorge opens into a bowl under a lip of grey rock a quarter of a mile long, and hanging from the underside of the rock is a honeycomb the size of a town, with people going in and out of it, and bees as big as hounds. It is gold and amber and brown and in places nearly black; it hangs in great curved sheets, like curtains frozen in a wind, the oldest of them four hundred years old; and it is cut through with doors, and stairs, and windows. The light through the wax is the colour of beer. The hum is everywhere: in the walls of the gorge, in the ground, in your breastbone.*
+[id apron_sisters] [when not leavingBegun()] [as feature] *Overhead the Sisters come and go in brown streams the width of a road, gold-and-black, furred like a good coat, with eyes like wet coal. They land on the comb's lip and walk in. When one passes low the wind of her wings lifts your hair. The people on the Apron do not look up, the way people in a town do not look up at the weather.*
+[id apron_market] [when daytime()] [as sign] *Stalls along the troughs sell honey-cake, comb in squares on vine leaves, bee-bread in brown loaves, mead by the horn, and a fried thing in paper cones that smells of nuts and butter, which the stallholder says is brood: the drone brood, a delicacy, fried in its own wax.*
+---
+SITUATION scenting-scene at scenting_room
+*A low room cut into the rock beside the foot stair, very clean. Shelves of stoppered jars, a stone basin, a brazier with something resinous on it. A slate on the wall says in chalk: GUESTS SCENTED, ONE DAY. TWO COIN. SEARCHERS NOTHING.*
+---
+SITUATION brood-scene at brood_gallery
+*Inside, the Comb is warm as a kitchen and gold as the inside of an egg. The gallery is a corridor of six-sided rooms, each as big as a cottage, their walls thin enough to see shapes through: bees, people, a cradle. The floor gives very slightly underfoot and is tacky, like a well-polished table on a hot day, and everyone here goes barefoot or in felt. The hum is so close now that you hear words in it if you let yourself.*
+---
+SITUATION wax-scene at wax_gallery
+*The Waxwrights' gallery is cooler, and smells of warm candles and of something sharp they use to keep the wax workable. Benches, moulds, knives with long thin blades, cakes of wax from almost white to almost black. And going up out of the middle of it, through a hole in the ceiling, round and round, the Lantern Stair: a spiral of carved wax so fine the light comes through every tread, each step carved with flowers, bees, faces, hands, the whole of the Brow's life climbing up into the dark. It stops, three turns up, at nothing.*
+---
+SITUATION royal-scene at royal_gallery
+*A high room where the ceiling comes down in a fold, and from the fold hang three things like great acorns made of brown wax, each as big as a cradle, each pitted all over like the skin of a lemon. Princess cells. Under each a stool, and on each stool someone sitting, watching, not talking to the others. The air here is thick and sweet and makes your scalp prickle.*
+---
+SITUATION dancing-scene at dancing_hall
+*The Dancing Hall is the strangest room you have ever stood in. Its floor is tilted like a roof, steep enough that you would slide if it were not tacky; and its walls are written all over with marks scored into the wax: lines and loops and figure-eights, thousands of them, overlapping, generations deep. Up at the top of the slope a round window lets in the sun, and the Searchers dance on the slope below it: a straight run, waggling, then a loop back round, then the run again. The angle of the run from straight up is the angle from the sun. How long the waggle lasts is how far. How hard is how good.*
+---
+SITUATION garrow-scene at mellor_cell
+*A family's cell: one six-sided room with a hearth-stone in the middle that has never had a fire on it, a loom, a bed in a wax alcove, children's drawings pressed into the wall. A bundle tied up in a blanket by the door, ready to go. The other half of the room is not packed at all.*
+---
+SITUATION vaults-scene at honey_vaults
+*The honey vaults go back into the dark under the Brow: cell upon cell, each the size of a barrel, each capped with white wax, each full. Where the cap is thin, the honey shows through, dark gold, like looking into a lamp from the side. Bees stand on the comb fanning with their wings, and the air moves past you warm and thick and smelling of every flower you have ever known.*
+---
+SITUATION capped-scene at capped_gallery
+[id capped_scene] *The Capped Gallery is cool and silent, the only place in the Comb where the hum is far away. Here the walls are clear wax, very thick, and in the wax, upright, in rows going back further than you can see, are the Humefolk dead. They stand in their best clothes with their eyes shut and their hands folded, perfectly kept, the newest nearest, the oldest so far back they are only shapes, four hundred years deep. Here and there someone living sits on a little stool in front of one of them, and talks to it in a low voice, and is not embarrassed.*
+[id capped_dark] [as feature] *There is no light in the Capped Gallery but what comes down the arch from the vaults. By the arch a board is pegged, burnt in with a hot iron: NO FLAME AMONG THE CAPPED.*
+---
+SITUATION chamber-scene at mothers_chamber
+[id chamber_scene] *The Crown of the Comb is a long dim hall under the very rock of the Brow, where the comb is oldest and nearly black. In the middle of it, on a wide shallow cell like a bed, is the Mother: as long as a pony, slender, the gold of her body gone dark with age, her wings short on her long back. The Sisters stand round her in a ring facing in, touching her, stroking her, feeding her from their mouths. She is quite still. The hum here is so deep it is not a sound at all but a pressure, like being underwater.*
+[id chamber_restless] [when not leavingBegun()] [as sign] *Every little while the ring round the Mother breaks: a Sister pushes at her, butts her, runs up her back, and the Mother walks three steps, and the ring closes again. They are making her thin enough to fly.*
+---
+SITUATION drones-scene at drones_gallery
+*The Drones' Gallery is all yellow: yellow hangings, yellow cushions, yellow-painted wax, a long table laid with honey-cake and fried brood and mead in yellow glass. A dozen men and a few women in yellow coats lie about on the cushions in attitudes, being fed by nobody in particular, talking about horses they do not own. It is the most comfortable room in the Comb and the saddest.*
+---
+SITUATION wood-scene at linden_wood
+*The linden wood is tall and cool and full of the noise of bees: the limes are in flower, and the Sisters work the high branches, huge shapes in the green, and the scent of the flowers comes down so thick it is almost a taste. Paths go off every way: north to the moor, west to a knoll with one great tree on it, south-east downhill toward chalk, west along the edge toward Larkhill.*
+---
+SITUATION oak-scene at honey_oak
+*A clearing round one enormous old lime, its trunk split and healed and split again. Forty feet up, where a limb was lost, there is a dark mouth in the bark, and out of it hangs a lip of wild comb, black and gold, with small wild bees going in and out, ordinary bees, the size of your thumbnail, which seems very strange now. Old pegs go up the trunk, some of them new.*
+---
+SITUATION toot-scene at toot
+*The Toot is a round green hill above the gorge, with a single standing stone on top, leaning, and the whole Wold laid out round it: the wood, the moor going away purple to the east, the white scar of the Dell, the knoll with its great tree, and far off in the west the lowland, blue. Up here, on still afternoons, the drones gather: you can hear them, a deep rich droning over the hilltop, from bees you cannot see.*
+---
+SITUATION knoll-scene at gallow_knoll
+*The Gallowtree stands alone on its knoll, a linden so old it has outlived its own name: nobody was ever hanged on it; the name is older than hanging. Its trunk is as big round as a cottage, grey and ridged and hollow, and its crown is still full and green and loud with wild bees. In the trunk, at the height of a man, someone long ago cut a door, and shaped its sill in wax, and the wax has gone grey.*
+---
+SITUATION hollow-scene at gallow_hollow
+*Inside the tree is a room, round, tall as a chapel, lit greenly from cracks high up. The walls are comb: old grey comb, built up the inside of the trunk in sheets, abandoned, dry; and there are people in it.*
+---
+SITUATION dell-rim-scene at dell_rim
+*The ground falls away into a dell: a great bowl of white chalk, scooped out of the Wold as if by a spoon, its sides bare and bright, its floor green and sheltered and warm. It faces full south. In its far wall, at the back, a dark low cave. Chalk steps, cut long ago, go down.*
+---
+SITUATION dell-floor-scene at dell_floor
+*The floor of the Dell is the warmest place on the Wold, out of every wind, the grass full of harebells. The white walls throw the sun back. In the grass lies a bone the length of a man's thigh, gnawed pale and clean, and nobody has moved it.*
+---
+SITUATION sett-scene at sett_mouth
+*The cave mouth is low and wide and dry, and smells strongly of musk and old bones. The chalk round it is scored deep in long parallel grooves, four together, higher than your head. A path in and out is worn to bare earth, wide as a cart.*
+---
+SITUATION chantry-yard-scene at chantry_yard
+*A little walled yard round a grey stone chantry, very old, its windows empty, its tower square and stout and bigger than a chantry needs. Someone has been mending it: new mortar, a new door, beehives in a row along the south wall, ordinary straw skeps, with ordinary bees. Beside the chantry a farmhouse with the new slate roof.*
+---
+SITUATION nave-scene at chantry_nave
+*The chantry's nave has been cleared of everything but its stone. The tower stair goes up from the west end. On the walls, pinned in rows, are drawings: bees, the Sisters, done from life in brown ink and coloured, wings, legs, eyes, stings, each with a note in a small neat hand. Hundreds of them. Twelve years of them, by the dates.*
+---
+SITUATION study-scene at corve_study
+*A small warm room with books to the ceiling, a microscope of brass, a table covered with papers, a dead Sister's wing in a glass frame on the wall, gold and veined like a leaf of mica. Letters in a rack, each with the same seal broken: a hexagon.*
+---
+SITUATION moor-edge-scene at moor_edge
+*The trees stop and the moor begins: heather, purple and humming, going away east in long swells under an enormous sky. A path goes on across it, straight as a thrown stone. Off to the south, far away, a smudge of smoke from somewhere on the moor.*
+---
+SITUATION crag-scene at black_crag
+*Halfway across the moor a crag of black rock stands up out of the heather like a broken tooth, and the path goes right under it. The rock is split, and the splits are full of comb: black comb, and on it, and in the air round it, bees. Smaller than the Sisters, the size of a cat, black all over, quick and jerky in the air. Their sound is higher, and has an edge.*
+---
+SITUATION bothy-scene at bothy
+*A shepherds' bothy, low, stone, turf-roofed, with a peat fire somebody banked and left, a kettle, a bench, a pile of fleeces, and on the lintel, scratched with a knife, a dozen names and dates, the oldest two hundred years.*
+---
+SITUATION far-ledge-scene at far_ledge
+*The moor ends at the lip of another gorge, and across it, facing west into the afternoon sun, another Brow: a long grey overhang of limestone the twin of the one at home, with nothing under it at all.*
+---
+SITUATION far-hollow-scene at far_hollow
+*Under the Far Brow it is dry and still and warm. The rock overhead is stained all over in long brown streaks, the ghost of comb that hung here once, and in the floor dust there are scraps of old wax gone hard as horn. At the back, where the rock comes down to meet the ground, in a smooth patch of old wax, there are handprints, small ones, a child's, a row of them, pressed in long ago and never taken out.*

@@ -1,0 +1,64 @@
+---
+cast: bess (Bess Lowther), lads (the Trust's lads)
+id: wrongboat
+title: The Wrong Boat
+---
+// Bess has her own view of a weir.
+EVENT bess_leaves_swept when bessAlly(party) and ladsSwept(party)
+*Bess has been told what the weir did. She stops walking.*
+BESS. Tom went in at that weir. I did not think I would find that I knew people who could do it to two strangers on purpose.
+*She holds out nothing, asks for nothing, and turns around. She does not look back, and you do not call her.*
+(no longer bessAlly) (Retract following(bess, party).) (bessMet) (bess to quay) (Set trailLostAt(party) to watch(clock).)
+---
+EVENT bess_has_box when bessTook(party) and holding(party, music_box)
+(Spend music_box from party.)
+---
+EVENT bess_has_hamper when bessTook(party) and holding(party, hamper_kind)
+(Spend hamper_kind from party.)
+---
+SITUATION swear-false with bess
+> [id swear_false] [when confronted(party) and not bessAlly(party) and not bessKnows(party) and loot()] Swear to Bess that you have only cakes
+*You say it to her face and it does not feel like lying; it feels like acting. Bess takes it in with her head on one side.*
+BESS. Cakes. It's a big hamper for cakes.
+*But she goes, and she goes the wrong way, and at the end of the street she stops and stands there.*
+(check deception hard) (time 0) (Retract confronted(party).) (Assert bessMet(party).) (Assert liedToBess(party).) (Set trailLostAt(party) to watch(clock).) (bess leaves) (bess to quay)
+OTHERWISE:
+BESS. It plays. I can hear it from here. The spring is loose.
+*You had not known that. She holds out her hand.*
+(Assert bessKnows(party).)
+---
+SITUATION flee-bess
+> [id flee_bess] [when at(bess, site) and confronted(party) and not bessAlly(party)] Break from her and run for it
+*You do not decide to run. Your legs do, and the crowd, or the reeds, or the dark does the rest. Behind you a woman's voice says your name, which she cannot know, and then something else, which sounds like 'please'.*
+(check stealth hard) (time 0) (Retract confronted(party).) (Assert bessMet(party).) (Set trailLostAt(party) to watch(clock).) (bess leaves) (bess to quay)
+OTHERWISE:
+*Your foot finds a rope. She is there before you have finished falling, with one hand on your coat and the other under the box. 'Don't,' she says, and takes it.*
+(Assert bessTook(party).)
+---
+// The lads: the pair meets the company, has five watches of it, and then takes what is carried. Paid, swept, routed
+// or eluded, they do not. Nothing here is a fight the engine plays out.
+EVENT lads_meet when at(lads, ?r) and at(party, ?r) and ladsMetAt(party) == 0 and not ladsDealt() and not escort()
+*Two men step out of the reeds side by side, in the Trust's grey coats with the badges turned inward.*
+TRUST'S (says the larger) (in a voice that has not had to be raised before). The box. Or we do this the long way, and you carry the bits.
+*The smaller one has his hand on a cudgel and is looking at the water.*
+(Set ladsMetAt(party) to watch(clock).) (ladsMet)
+---
+EVENT lads_take_box when (caught(party) or beatenUp(party)) and holding(party, music_box)
+(Spend music_box from party.)
+---
+EVENT lads_take_hamper when (caught(party) or beatenUp(party)) and holding(party, hamper_kind)
+(Spend hamper_kind from party.)
+---
+EVENT lads_clear when ladsMetAt(party) > 0 and watch(clock) >= ladsMetAt(party) + 40
+(Set ladsMetAt(party) to 0.)
+---
+// The fight is a choice. A hard brawn check in front of the company's own coin: win and they are driven off, with
+// a coin or two lost in the grass and the noise of it carried on the water to a woman who is listening; lose and
+// they have everything you hold and leave you on the towpath.
+SITUATION fight-lads with lads
+> [id fight_lads] [when ladsMetAt(party) > 0 and not ladsDealt()] Stand and fight the lads
+*It is brief and it is ugly and the smaller one is better at it than he looks. When the larger sits down in the reeds with his hand to his head, the cudgel is in the water and two coins from your purse are somewhere in the grass. The noise has gone out over the river a long way. They do not follow.*
+(check brawn hard) (time 1) (Assert ladsRouted(party).) (lads leaves) (Assert accused(party).) (Decrease quantity(actor, gold) by 2 or to nothing.)
+OTHERWISE:
+*You get one good blow in. After that it is the bank, and then the sky, and the larger lad's knee, and then the underside of a willow.*
+(Assert beatenUp(party).)

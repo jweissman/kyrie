@@ -1,0 +1,126 @@
+---
+cast: bet (Bet Kettering), moll (Moll Garrow), hennet (Old Hennet), jonah (Jonah Pellow), nance (Goody Nance), heron (a grey heron), almanack (the Almanack)
+id: calamy
+title: A Parliament of Books
+description: The Hithe: the river port on the south bank, its quay and tavern, its rags and gulls, its ferry, and the garrets of Pudding Lane.
+---
+SCENE seat-reflection with bet
+> [id seat_reflection] [once] [if you know heron_seen] Ask Bet what the heron has taught the next king
+BET. You found a heron where I had found a conspiracy. Very educational. I reserve the right to find both next time.
+*She flattens a fish-wrapper: a printer's spoiled proclamation, two princes named king on the same line.*
+BET. They printed the victory before choosing the winner. I shall bring this to Dun Rì. Anyone asks why it smells, tell them I wrapped a herring in their constitution.
+(learn seat_witness)
+> [id bet_trouble] [once] Ask the fishwife what she has against the school on the hill
+BET KETTERING. Every morning, (beat) at the turn of the tide, I lose the best fish off the top of the basket. A dab. A nice eel. Gone, while I'm crying the skate. And every morning there's a pair of young gentlemen in gowns at the bridge foot, laughing.
+*She slaps a skate down.*
+BET. I've complained to the Provost. The Provost sent me a letter in Latin. I've had it read. It said nothing at all, in a great many words.
+(learn heron_suspected) (Assert fishLost(bet).)
+---
+EVENT heron_comes when hour(clock) == 10 and not heronSettled(bet) and not at(heron, quay)
+(heron to quay)
+---
+EVENT heron_goes when hour(clock) == 11 and at(heron, quay)
+(heron to quad)
+---
+SCENE bet-heron with bet
+> [id bet_heron] [once] [if you know heron_seen] [when not heronSettled(bet)] Tell Bet Kettering it is a heron that takes her fish
+*Bet looks up at the customs-house roof for a long moment.*
+BET. A heron. With a ring on.
+*She wipes her hands.*
+BET. Herons don't wear rings. Gentlemen ring herons.
+*She is already untying her apron.*
+BET. Mind the basket.
+---
+SCENE moll-almanack with moll
+> [id moll_almanack] [once] Ask Moll Garrow why you are not to mind the almanack
+MOLL GARROW (as if you had asked why not to mind the cat). It talks. Since Candlemas. All of them do, Doble's ones, the penny almanacks; every kitchen in the Hithe has one going on about the tides. Some say it's the printer playing a trick with a reed in the binding. Some say it's devils. The Binders say it's because they're not sewn proper, but the Binders would say that about the moon.
+*She hangs up the pot.*
+MOLL. Mine's no trouble. It knows when my Tom's birthday was. He's been dead nine years. I'd forgotten it myself.
+> [id moll_kindling] [once] Ask Moll Garrow about the Kindling
+MOLL (CONT'D). The Kindling? You'll be here for it, then. Nine days. Every house in Calamy brings its old almanack to the Ashpit on Kindling night and throws it on the fire, and you light your lamp from the fire and carry it home lit, and the new year's in. My gran did it. Her gran did.
+*She looks at the chimney-corner and lowers her voice.*
+MOLL. This year I don't know. You can't very well throw a thing on the fire that says good morning to you.
+(learn kindling_custom)
+> [id moll_city] [once] Ask Moll Garrow how a stranger gets about in Calamy
+MOLL (CONT'D). Bridge north to the old town: Stitchgate for binders and ink, the Close for the church and the courts and the Censor, the hill for the Lyceum. Newmarket's the printers', outside the wall, and the Gardens is the rich. Here's the Hithe.
+*She ticks them off on wet fingers.*
+MOLL. Bridge gates shut at ten and open at five. Jonah Pellow used to ferry at night, before they took his licence. Out on the flats at low water there's the reeds, but you want Coddy Fitch with you out there, or the tide will have you.
+> [id moll_censor] [once] [if you know bounty_known] Ask Moll Garrow about the Deputy Censor
+MOLL (CONT'D). Mistress Rhule? Binder's girl. Her father bound half the books in the Close. Clever, and straight as a ruler, and about as much fun.
+*Moll considers.*
+MOLL. She burns them on the Ashpit, the talking ones, every Thursday. People bring them in for the four pence. I don't hold with it. But then I didn't hold with the new bridge tolls either, and here we all are.
+---
+SCENE hennet-talk with hennet
+> [id hennet_talk] [once] Ask Old Hennet how the rag trade goes
+OLD HENNET. Up. Up, up. Doble's press eats white linen like a goat eats washing. Half Calamy's shirts are in his almanacks.
+*She laughs, and then fingers something in her apron.*
+OLD. My boy's at sea, out of Ostrey. He sent me a letter, look.
+*It is folded small and very soft.*
+OLD. I've not had it read. I never learnt. And if it's bad news, well. I'd sooner have it be good news a bit longer.
+(learn hennet_letter)
+> [id hennet_read] [once] [if you know hennet_letter] [when not readTo(hennet)] Offer to read Old Hennet her son's letter
+*She hands it to you as if it might break. It is in a sailor's careful capitals. DEAR MOTHER I AM WELL THE SHIP IS SOUND WE PUT IN AT OSTREY BEFORE THE KINDLING AND I WILL WALK OVER TO YOU FOR IT AND BRING YOU A SHAWL THE BLUE ONE YOUR LOVING SON NED. You read it twice, because she asks. Then she takes it back and puts it away in her apron without a word and goes on unpicking a seam, and does not look up for a while.*
+(Assert readTo(hennet).) (readToSomeone)
+---
+SCENE jonah-why with jonah
+> [id jonah_why] [once] Ask the ferryman why not after dark
+*'Licence,' says Jonah Pellow. 'Six coin to the Stationers' Hall at Michaelmas for the night ferry, and I didn't have it, because I'd paid it to the Binders for my Annet's indentures.' He spits into the river, carefully, downstream. 'So now there's no crossing at night, bridge gates shut at ten, and I sit here at dark with a boat and a daughter who sews books all day and cries all night because the Warden shouts. Good bargain, that.'*
+(learn jonah_licence)
+---
+SITUATION pay-licence
+> [id pay_licence] [if you know jonah_licence] [when at(jonah, site) and not licensed(jonah)] Give Jonah Pellow the six coin for his night licence
+*Jonah Pellow looks at the coins in his palm for a while. 'I'll pay it at the Stationers' Hall in the morning,' he says, 'and I'll ferry you for nothing at any hour you like till I'm dead, and after that my Annet will.' He rubs the chalk off his board with his sleeve.*
+(5 minutes) (pay jonah 6 gold) (Assert licensed(jonah).)
+---
+EVENT chain_up when (hour(clock) >= 22 or hour(clock) < 5) and state(bridge_chain, down) and not gateBribed(bridge_chain)
+(bridge_chain is up)
+---
+EVENT chain_down when hour(clock) >= 5 and hour(clock) < 22 and state(bridge_chain, up)
+(bridge_chain is down) (Retract gateBribed(bridge_chain).)
+---
+SITUATION bribe-gate
+> [id bribe_gate] [if bridge_chain is up] [when (at(actor, quay) or at(actor, bridge_middle))] Give the bridge gatekeeper two coin to let you through
+*A head in a nightcap comes out of the box, considers your coins, takes them, and lowers the chain without a word.*
+(2 minutes) (pay 2 gold) (Assert gateBribed(bridge_chain).) (bridge_chain is down)
+---
+SCENE nance-ague with nance
+> [id nance_ague] [once] [if you know ague_known] Ask Goody Nance about the ague
+GOODY NANCE. Marsh ague. Comes up off the flats every spring or two. Mostly it passes. This year it doesn't.
+*She pours water onto leaves.*
+GOODY. My gran had a cure for it out of Orme. Mother Orme's Physick, the old herbal; there's a copy up at the Lyceum and one in every apothecary's in Calamy and not one of them has the chapter. Cut. The Imprimatur cut it out, I don't know when, before my gran was born. She had it by heart.
+*She sets the cup down.*
+GOODY. I don't. I was nine. Calamus root, dug at the bottom of the tide. And something after that. I've lain awake on it.
+(learn orme_remedy)
+> [id nance_garret] [once] Ask Goody Nance who coughs at the top of the lane
+GOODY NANCE. Jonquil Annery. In the garret at the top. Consumption. He'll not see midsummer, and he knows it, and he's merrier about it than I am.
+*She sniffs.*
+GOODY. The Annerys had a ship and a warehouse and a pew in the Lamp when my mother was a girl. He's the last. Drank it and diced it, and sold the last of it last winter, the house and the furniture and the family book. Nobody sells their Housebook. He did.
+*She shakes her head.*
+GOODY. Take him some broth if you're going up. He won't eat it, but he'll like being brought it.
+(learn jonquil_known)
+---
+// Jonquil Annery: he sold his mother's Housebook to Sir Gideon Corvell for forty crowns, to pay a man named Vosper.
+PERSON jonquil: Jonquil Annery, at jonquil_garret
+Role "the last of the Annerys". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
+JONQUIL (says a young man in a bed under the sloping ceiling) (propped on four pillows and all of them grey). Visitors! You'll forgive me not getting up. I've given it up for the spring. Sit on the chest, it's the only thing I didn't sell.
+---
+SCENE jonquil-book with jonquil
+> [id jonquil_book] [once] [if you know jonquil_known] Ask Jonquil Annery about his family's Housebook
+*He laughs, and then coughs, and then laughs again when he can.*
+JONQUIL (CONT'D). You've been talking to Nance. Yes. I sold it. Four hundred years of Annery women writing down who was born and who owed what and how to pickle a herring, and I sold it to Gideon Corvell for forty crowns to pay a man called Vosper who had my note.
+*He looks at the window.*
+JONQUIL. It's the only thing I'm ashamed of, and I've done some very shameful things. My mother's hand is in it. Her last recipe is for a posset for a cough. Funny.
+*He coughs, and waits it out.*
+JONQUIL. Corvell won't sell it back. I asked. He keeps it in a glass case and shows it to people as a curiosity. The last of the Annerys.
+(learn housebook_sold)
+> [id jonquil_wish] [once] [if you know housebook_sold] Ask Jonquil Annery what he would do with it, if he had it again
+*'Read it,' he says at once. 'All of it. From the first page, Great-great-something-Agnes and her herrings, to my mother's posset.' He is quiet a while. 'I never read it, you know. You don't, when it's yours. It sits in the kitchen and your mother writes in it and you think, there's time.' He turns his face to the window. 'If you could get it from Corvell, even for a day, I'd die owing you a great deal, which is the only way I know how to die.'*
+(Assert wantsBook(jonquil).)
+> [id jonquil_write] [once] [if you know housebook_gone] [when wantsBook(jonquil) and not letterWritten(jonquil)] Tell Jonquil Annery where his family's book has gone
+*He listens with his eyes shut. When you have finished he is quiet so long you think he is asleep. 'Gone home,' he says at last. 'Somewhere books go. Well. It always did like its own company better than ours.' He opens his eyes. 'Give me the pen, and that bit of paper, the back of the bill from the wine-merchant.' He writes slowly, stopping to cough, and crosses out one word and puts it back. Then he folds it and seals it with a candle-end, and holds it out to you. 'If you ever go where it's gone. It's to my mother's book, not my mother. I know the difference.' He smiles. 'It won't want to read it. Tell it I said it doesn't have to. Tell it I'd like it to.'*
+(Assert letterWritten(jonquil).) (learn letter_given)
+---
+// He does not see midsummer, but he sees the Kindling, unless the ague goes up the lane first.
+// A traveller's guide, left on a settle at the Lamb: the city as a visitor is told it.
+THING travel_guide: a traveller's guide-book left on the settle, at taproom
+LEFT. On the settle by the window somebody has left a little guide-book, much thumbed.

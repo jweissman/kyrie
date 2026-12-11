@@ -10,6 +10,7 @@ Module sennet "The Grand Tour" {
   Milestone m_prue "kept Prue Quickly's heat on" worth 50 when prueSaved(prue).
   Milestone m_jem "found Jem Tuttle a place below the cloud" worth 50 when jemFree(jem).
   Milestone m_tolley "gave Edwin Tolley his own sentences back" worth 50 when tolleyFriend(tolley).
+  Milestone m_tolley_choice "let Edwin Tolley choose who his witness belonged to" worth 100 when tolleyPublished(tolley) or tolleyStayed(tolley).
   Milestone m_chert "showed a delegate of the Slow Assembly the sky" worth 50 when chertSaw(chert).
   Milestone m_ember "took the ember in Cabinet Fourteen home" worth 75 when emberHome(fire_land).
   Milestone m_fire "was crowned in the Hour Court" worth 75 when everCrowned(party).

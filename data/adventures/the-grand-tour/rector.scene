@@ -1,0 +1,13 @@
+---
+cast: admittance (No Admittance)
+id: sennet
+title: The Grand Tour
+---
+PERSON house_divers: the House's divers, at offstage
+Role "six men in brine-glass helms with harpoons". Ancestry human. Calling warrior. Level 3. Numbers 3.
+Pronouns they.
+ARRIVES:
+*Down the drowned street, out of the green, come men in brine-glass helms with harpoons, walking along the bottom in lead boots, slow, with the bladders on their backs hissing.*
+---
+SITUATION whelm-after-raid at guildhall
+[if admittance is at guildhall] [when whelmRaided(admittance)] *No Admittance sits in the mayor's chair with her arm bound up in weed, and no crown. The Guildhall is very quiet. Nobody looks at you.*

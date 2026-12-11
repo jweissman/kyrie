@@ -1,0 +1,61 @@
+---
+id: sennet
+title: The Grand Tour
+---
+// ── Fabian Murrey ─────────────────────────────────────────────────────────────────────────────────────────────────
+// Grandson of Dame Philippa Murrey, who did the Tour nine times and wrote the Handbook. Thirty-four. He has written
+// four hundred pages of the seventh edition out of the sixth, in the room over the shop, and has never been through
+// a door: at twelve his grandmother took him to the Fire Door and he fainted in the heat, and she said he had the
+// soul of an index. Frightened, funny, warm; he notices everything and believes none of it is worth writing down
+// unless somebody more important saw it first. If he comes on the Tour he writes the seventh edition as he goes,
+// and what it says depends on what he was shown.
+PERSON fabian: Fabian Murrey, at murrey_shop
+Role "a bookseller, long and thin, with ink on his cuffs and a pencil behind each ear" when not travelsWith(fabian, party).
+Role "a guidebook man, with a pencil behind each ear" when travelsWith(fabian, party). Ancestry human.
+Calling commoner. Background scholar. Level 2. Peaceable. Pronouns he. Manner compassionate.
+*A long thin man unfolds himself from behind a counter stacked with the same red book, knocks a pile of them over, catches two, and says,*
+FABIAN. Murrey's. Handbook for Travellers through the Doors. Sixth edition. Three coin.
+*He looks at the pile on the floor.*
+FABIAN. It's a bit out of date. Forty years. But the planes don't change much, do they?
+*A pause.*
+FABIAN. I wouldn't know.
+AGAIN:
+*'Oh! You,' says Fabian Murrey, and drops a pencil, and gets down on all fours after it and talks from under the counter. 'Seventh edition. In preparation. I wondered if I might have your account of the Fire. I would give you a credit on the title-page. In very small type. Smaller than Murrey's.'*
+JOINS:
+*Fabian Murrey puts on his hat, and takes it off, and puts it on again, and puts a second pencil behind his other ear.*
+FABIAN. I'll come. I've a notebook. I'll be no use at all in a fight, I want that understood.
+*He turns the sign on the shop door to CLOSED, and then, after a moment, turns it back to OPEN.*
+FABIAN. Somebody might want a book.
+LEAVES:
+FABIAN MURREY. I'll be at the shop. Writing it down. Come and tell me the rest.
+---
+EVENT fabian_shop when openHours() and not travelsWith(fabian, party) and not at(fabian, murrey_shop)
+(fabian to murrey_shop)
+---
+EVENT fabian_upstairs when not openHours() and not travelsWith(fabian, party) and not at(fabian, offstage)
+(fabian to offstage)
+---
+SITUATION murrey-scene at murrey_shop
+[id murrey_scene] *Murrey's: a narrow shop with a gilt key over the door, every wall shelved to the ceiling with the same red book, MURREY'S HANDBOOK FOR TRAVELLERS THROUGH THE DOORS, and over the counter a portrait of a formidable old woman in a fire-cloak, with one foot on a stone that is plainly from somewhere else.*
+[id fabian_crushed] [if fabian is at murrey_shop] [when fabianShamed(fabian) and not fabianDefended(fabian) and not travelsWith(fabian, party)] *Fabian Murrey is correcting commas in a proof with great concentration, and does not look up.*
+---
+// Home: back in the shop from wherever the Tour took him, with the Tour behind him.
+EVENT fabian_home_again when fabianWilling(fabian) and beenWith() and at(party, murrey_shop) and not travelsWith(fabian, party) and at(fabian, murrey_shop) and not fabianHome(party)
+(fabianHome)
+---
+EVENT fabian_back_through when fabianWilling(fabian) and travelsWith(fabian, party) and beenWith() and at(party, murrey_shop) and not fabianHome(party) and doorOpen(sennet_bay)
+(fabianHome)
+---
+EVENT fabian_went when travelsWith(fabian, party) and inPlanes() and not wentWith(fabian)
+(Assert wentWith(fabian).)
+---
+// A member slain leaves the company, and is a member of their own again (memberOf), not joinedAs: either holds.
+EVENT fabian_falls when (joinedAs(?m, fabian) or memberOf(?m, fabian)) and slain(?m) and not fabianLost(party)
+(fabianLost)
+---
+// His fondness, shown where he shows everything: in what he writes.
+EVENT fabian_we once when travelsWith(fabian, party) and fondness(fabian) >= 3
+*Fabian is writing in his notebook as you walk, and you see over his shoulder that he has stopped writing 'the traveller', as his grandmother did, in every line for four hundred pages. He has started writing 'we'.*
+---
+EVENT fabian_signed once when travelsWith(fabian, party) and fondness(fabian) >= 5
+*At the foot of a page, under 'we', Fabian has written your name, and crossed it out, and written it again.*

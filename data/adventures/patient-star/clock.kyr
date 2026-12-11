@@ -6,31 +6,12 @@ Module season "The Patient Star" {
   Initially Set corbelHeight(corbel_site) to 3000.
   Initially Set tipDistance(undersun) to 500.
   Relation docked(place). Relation unbound(place). Relation covered(place).
-  Rule corbel_descends when hour(clock) == 0 and corbelHeight(corbel_site) >= 2 and not covered(ghessil) and not docked(corbel_site)
-    and not exiled(corbel_site) and not rebound(corbel_site) { Decrease corbelHeight(corbel_site) by 2. }
-  Rule corbel_docks when corbelHeight(corbel_site) < 2 and not docked(corbel_site)
-    says "Far off, felt in the knees before it is heard, the plateau takes a blow like a door slammed under the world. The Corbel has docked at the Pit floor." {
-    Assert docked(corbel_site). }
-  Rule tip_descends when docked(corbel_site) and hour(clock) == 0 and tipDistance(undersun) >= 3 { Decrease tipDistance(undersun) by 3. }
-  Rule keeping_unbound when docked(corbel_site) and tipDistance(undersun) < 3 and inside(ithmar, cage) and not unbound(ghessil)
-    says "The hourly note under the Pit stops. After it, nothing; and then the plateau begins, very quietly, to forget last week." {
-    Assert unbound(ghessil). }
-
   // What can be seen of it, year by year.
   Observe spire_visible at collar_top when corbelHeight(corbel_site) <= 1500 "Over the Pit, out of the bottom of the Standing Cloud, hangs a dark spire two kilometres long, point down, in full daylight. Nobody on the Collar looks at it for long.".
   Observe spire_square at square when corbelHeight(corbel_site) <= 1500 "Every face in the market turns south-east now and then, to the dark spire hanging in the sky over the Pit, and turns back.".
   // A quarried season: Quell's 370s go, and the town cannot agree what happened in them (year 383).
   Observe quarried_quell at square when day(clock) >= 1050 and not rebound(corbel_site) "Two families are standing in the square with the same deed, each sure the house is theirs, each unable to say who lived in it in the year 74. The clerks cannot either; that season's ledgers are blank.".
   Observe unbound_world near party when unbound(ghessil) "Something is wrong with yesterday. You know you did things in it; you cannot say what.".
-
-  // A Second Covering, if the Concord passes it: three years of umber, a race against the Corbel's four.
-  Rule covering_starts when passed(motion_cover) and coverWork(ghessil) == 0 says "The Crown's carts come up the Stair again, loaded with umber; the Collar is to be finished." {
-    Set coverWork(ghessil) to 1. }
-  Rule covering_works when coverWork(ghessil) >= 1 and hour(clock) == 0 and not covered(ghessil) { Increase coverWork(ghessil) by 1. }
-  Rule covering_done when coverWork(ghessil) >= 1080 and not covered(ghessil)
-    says "The last light is cut at the Pit. The Corbel stops where it hangs. And every held one on the plateau wakes in the glass, in the dark." {
-    Assert covered(ghessil). }
-
   // The endings the world provides (The Keeping and the Masonry, How it can end); others are the party's.
   Relation rebound(place). Relation exiled(place). Relation seated(place).
   Objective long_clock when knows(party, corbel_seen) and not docked(corbel_site) and not rebound(corbel_site) and not exiled(corbel_site) "Something is coming down the light toward the Pit, two metres a day. When it docks, the growth beneath will drill for the stone that sings.".
@@ -59,48 +40,10 @@ Module season "The Patient Star" {
   // Concord has met and chosen nothing, the Crown acts on its own.
   Measure strain(place).
   Relation levied(group).
-  Rule step_levy when corbelHeight(corbel_site) <= 2400 and strain(ghessil) == 0 and not covered(ghessil)
-    says "The first rime of the year comes a month early, and with it the Mutual's levy: every cutter pays four crowns toward the Hall's felt, in the Corbel's name, and Dagny Ferrow chalks it on the board without looking up." {
-    Set strain(ghessil) to 1. }
-  Rule levy_debt when strain(ghessil) >= 1 and inDebtTo(party, dagny) and not levied(party) { Assert levied(party). Increase owes(party, dagny) by 4. }
-  Rule step_stocking when corbelHeight(corbel_site) <= 1800 and strain(ghessil) == 1 and not covered(ghessil)
-    says "The Warden's storehouse at New Orrel begins loading umber it has no order for. Nobody is told what it is for. Everybody can count the sacks." {
-    Set strain(ghessil) to 2. }
-  Rule step_shut when corbelHeight(corbel_site) <= 1200 and strain(ghessil) == 2 and not covered(ghessil)
-    says "The Mutual shuts the Granary Ring to new cutters. A vault that takes a man to the knee in the new light takes the rest of him by noon, and the Hall will not pay the widow's fine again." {
-    Set strain(ghessil) to 3. }
-  Rule step_holders when corbelHeight(corbel_site) <= 600 and strain(ghessil) == 3 and not covered(ghessil)
-    says "Ennick lets its holders go. The old are laid in the glass at the Hour, as they have always been, and nobody comes up the ramp to the cliff houses with honey any more; the honey is wanted for the Corbel's day." {
-    Set strain(ghessil) to 4. }
-  Observe strain_hall at mutual_hall when strain(ghessil) >= 1 and strain(ghessil) < 3 "Dagny Ferrow's board has a new column in her hand: the LEVY, a crown a cutter a month, and under it the names of those who have not paid, which is most of the board.".
-  Observe strain_hall_shut at mutual_hall when strain(ghessil) >= 3 "The board has been wiped. On it, in a hand that has not wiped anything before, is one line: NO ONE TO THE RING. Dagny sits under it with her sleeves rolled and a ledger shut in front of her, and does not look as if she has slept.".
-  Observe strain_store at storehouse when strain(ghessil) >= 2 "The storehouse is stacked to the beams with sacks of dry umber, in rows, and the rows are marked in the Warden's own hand with a day. The day is not this year's.".
-  Observe strain_square at square when strain(ghessil) >= 3 "There are fewer cutters in the Shift Market than there were, and more people standing about with nothing in their hands. Rusk has put up a card: NO FELT ON CREDIT.".
-  Observe strain_holders at holders_room when strain(ghessil) >= 4 "The holder's house is quiet and half the cots are made. Bren has not set a lamp in the window for a week.".
-
   // The Crown's own answer. The Concord is called to Stairhead (stairhead.kyr); if it has still passed nothing when the Corbel
   // is within eighteen hundred metres of the Pit, Aske does not wait for it: the Warden's seal is enough for a Warden. He presses the Coverers at double time,
   // so that the Pit is shut before the Corbel can dock, and the held with it.
   Relation decreed(place). Relation trainTurned(place).
-  Rule crown_decrees when convened(chapter) and corbelHeight(corbel_site) <= 1800 and not passed(motion_descend) and not passed(motion_bargain)
-    and not decreed(ghessil) and not trainTurned(ghessil) and not covered(ghessil) and not rebound(corbel_site) and not exiled(corbel_site)
-    says "Riders go out from the Warden's room at New Orrel along the Collar road, with a seal. The Concord has been called and has chosen nothing; the Crown, it seems, has chosen for it. The carts come up the Stair again, loaded with umber, and the Coverers are called out of every house in New Orrel." {
-    Assert decreed(ghessil). Set coverWork(ghessil) to 1. }
-  Rule decree_presses when decreed(ghessil) and coverWork(ghessil) >= 1 and hour(clock) == 0 and not covered(ghessil) and not trainTurned(ghessil) { Increase coverWork(ghessil) by 1. }
-  Rule decree_spent when trainTurned(ghessil) and decreed(ghessil) { Retract decreed(ghessil). Set coverWork(ghessil) to 1. }
-
-  // The umber train. Forty Coverers and a dozen carts come up to the top of the Collar on their way to the Pit; the
-  // foreman has an order and a day to keep, and no quarrel with the company. The train can be turned, one way for each
-  // trade, at a price; paid off by anyone; or fought, which is what the Warden would prefer, since a company that has
-  // killed Coverers has no standing at the Concord. Left alone, the carts reach the Pit, and the covering is on.
-  Person cover_train "the Coverers' umber train" nowhere {
-    Role "forty Coverers and a dozen carts of umber, under the Warden's seal". Ancestry human. Calling warrior. Level 3. Numbers 4. Temperament territorial.
-    Arrives at collar_top when decreed(ghessil).
-    Arrives "The first cart comes over the lip of the Collar road with a Coverer at the oxen's heads, and then another, and another, a dozen, all low with umber. The foreman walks ahead with the Warden's seal on a stick.".
-    Warns "The foreman holds up the stick. 'By the Warden's seal, the Pit is to be covered,' he says, in the voice of a man who has said it a dozen times today. 'Stand off the road. I will not move you, but they will.' Behind him the Coverers take their poles off the carts.".
-    Comes "The Coverers come on with their poles down, a line of forty across the Collar road, and the foreman, to his credit, shouts at them to mind the fill.".
-    Pleads "The foreman sits down on a sack of umber with his seal across his knees. 'I'd not have done it,' he says. 'I've a wife in New Orrel who'll want to know why.'".
-  }
   Topic train_foreman with cover_train "Ask the foreman who ordered the covering" when true once {
     Says "'The Warden,' says the foreman, 'on the Crown's word and the Crown's umber, and God forgive the lot of us. I'm to put the first course on the floor of the Pit by the new moon.' He scratches under his cap. 'They say there are people standing in the glass down there that breathe. I've a mate says he's seen them. I told him if he'd seen them he'd not be here.' He looks at the carts. 'I've not seen them. That's all I'm saying.'".
   }
@@ -140,27 +83,8 @@ Module season "The Patient Star" {
     On success { Retract at(cover_train, collar_top). Assert at(cover_train, no_market). Assert trainTurned(ghessil). Assert tolerates(cover_train, actor). }
     Result "{who} has the clause by heart before the foreman has found his spectacles: no Pit, no Collar, and no light of the Uplands to be covered, closed or shut but by the Concord, in session, by vote. The foreman reads it himself, slowly, with his lips. 'It says the Concord,' he says. 'It does not say the Warden.' The carts stop where they are, and begin, one at a time, to turn. Aske will now have to ask the Concord, and has every seat but one.".
   }
-  // The warrior's way is the plain one, and is the Warden's. If the train is beaten the carts do not reach the Pit, and
-  // the company has no friends among the Crown.
-  Rule train_broken when decreed(ghessil) and not able(cover_train) and not trainTurned(ghessil)
-    says "The carts stand where they are, with nobody at the oxen's heads. Somebody will have to tell the Warden." {
-    Assert trainTurned(ghessil). Retract admits(aske, party). }
-
   Milestone m_train_turned "turned the Coverers' umber train from the Pit" worth 100 when trainTurned(ghessil).
   Milestone m_concord_descent "had the Concord sanction a descent for Ithmar" worth 75 when passed(motion_descend).
-
-  // ── After the endings: the Uplands, afterwards ───────────────────────────────────────────────────────────────────
-  // An ending closes the book in a game played alone; in a generated world it closes the chapter and the plateau goes on
-  // without you, and these are the places that show it.
-  Observe after_covered_square at square when covered(ghessil) "The Shift Market is half-empty on market day. The Pit is under umber to the Collar; the light that lay on the glass is a stain on the Crown's maps. Nobody carries honey up the ramp. The Hour is silent, and the Mutual's hall is hung with grey cloth.".
-  Observe after_covered_hall at mutual_hall when covered(ghessil) "Dagny Ferrow has taken the held off the board with the side of her fist, one stroke each, Garret's among them. The felt is still being cut. There is nothing to sell it to.".
-  Observe after_covered_counter at counter_platform when covered(ghessil) "Coombe has begun a new column in the Counter's book, headed DAYS THE STAR DID NOT HOLD. It is very short, and he looks at it as if it might get longer.".
-  Observe after_rebound_square at square when rebound(corbel_site) "The Shift Market is busy and loud and nobody talks about the Corbel. The spire is gone from the sky over the Pit, and the light still lies on the glass, and the held still stand in it, alive. Rusk says the felt is back to the old price.".
-  Observe after_rebound_hall at mutual_hall when rebound(corbel_site) "The board has been cleaned and written up again, the old way: names, vaults, days. Beside each held man's name someone has chalked a small cross, which is the Mutual's mark for one who is held and counted. Dagny looks ten years older and more at ease.".
-  Observe after_exiled_square at square when exiled(corbel_site) "The Corbel has gone, and people in the Shift Market look at the sky over the Pit, and it is empty, and they look again. A child asks what was hanging there. The old have been telling her all morning.".
-  Observe after_seated_square at square when seated(ghessil) "In the Shift Market two families stand with the same deed. The clerks have given up and are offering to witness whichever they can remember. They cannot remember either.".
-  Observe after_seated_hall at mutual_hall when seated(ghessil) "The board is full of names in different hands, and some of them are crossed out, and some of the crossings-out are crossed out. Dagny sits under it with her chin on her fist, saying the names one by one so that someone will have heard them.".
-  Observe after_unbound_square at square when unbound(ghessil) and not seated(ghessil) "It is the same market, in the same light, and the traders are selling the same things, and no one in it can say what was sold last week.".
   // The module's Goal is a hint to the planner, not an ending (ledger, 28).
   Goal rebound(corbel_site) or exiled(corbel_site).
 }

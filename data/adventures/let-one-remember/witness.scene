@@ -1,0 +1,45 @@
+---
+cast: saska (Mother Saska), webb (Corin Webb)
+id: corrow
+title: Let One Remember
+description: What the company makes of the Corrow by what it is, a niche at Keld that is marked with how it is known, a way past the Old Silver that only a ranger reads, and a Finder who has never found anyone's.
+---
+SITUATION niche-plain at keld_chapel
+[id niche_plain] [unless you know evidential_known] [when not webbNamed(webb) and not nicheClosed(keld)] *Among the skulls, one niche is empty. Over it, scratched as deep as any: CORIN, aun. A sprig of juniper lies in it, fresh, and beside the sprig a small lamp is burning, with a thumb-width of oil left in it, as it has every time anyone has looked.*
+[id niche_read] [if you know evidential_known] [when not webbNamed(webb) and not nicheClosed(keld)] *Among the skulls, one niche is empty. Over it: CORIN, aun. Let: told, not seen. They did not see him go, and they will not write that they did, and they have kept a lamp at his niche for two hundred and twenty-five years in case the mark is wrong.*
+[id niche_home] [when webbNamed(webb)] *Over the empty niche, someone has gone up with a chisel in the night and re-cut the last word of the mark. It now reads CORIN, calve: kept, seen with her own eyes. The sprig is still fresh. The lamp has been put out, the way it is when a thing is finished. Nobody at Keld will say who held the ladder.*
+[id niche_closed] [when nicheClosed(keld)] *Over the empty niche the mark is the same, aun, and the lamp is out. The sprig has not been changed. Somebody has said an office here, and the chapel has the stillness of a room that has stopped waiting.*
+---
+SCENE saska-niche with saska
+> [id saska_niche] [once] [if you know corin_niche] [unless you know saska_saw] Ask Mother Saska whom the empty niche is kept for
+*'Corin,' says Saska. 'The Hollow's reeve's son. I told you that.' She is looking at the fire, not at you. 'I told you my grandmother was over there. That is let. I will say a thing kept, since you ask me to the face.' She sets her hands on the chair-arms. 'I was eight. I stood on the drove road with the other children and I saw the smoke go up straight from every chimney of the Hollow, nine days, when there was no Hollow to go up from. I saw it. Calve.' She does not look at the niche, which is on the north wall behind her. 'A person who cannot forget does not say that to a stranger. I have never said it to Teshen. She will think I have been afraid all her life.' A pause. 'I have.'*
+(learn saska_saw)
+---
+// ── The Finder of Wendmouth: a contrast ─────────────────────────────────────────────────────────────────────────
+// Things come home in the Corrow now, and by an old by-law of Wendmouth every thing that comes home must be offered to
+// whoever lost it. Nobody wants any of it. The Finder has spent forty years being refused.
+PERSON finder: "Odo Pannick, Finder of Wendmouth", at well_square
+Role "the town's Finder, by a by-law of 1840 that nobody has repealed". Ancestry human. Peaceable.
+Pronouns he. Manner acerbic.
+*A stout man in a coat with eleven pockets, each with a label, who looks up from a ledger as if you were a thing that had come home.*
+ODO (he says) (with no hope in it whatever). Lost anything?
+---
+SCENE finder-nail with finder
+> [id finder_nail] [once] Ask Odo Pannick what is hung on the great nail
+ODO (says the Finder) (with enormous weariness). Property. Property returned. It is my duty to offer each piece to the person who lost it, with a receipt in triplicate.
+*He takes a doll with one eye off a peg.*
+ODO. This came back in March. I took it to Mrs Dunstan, who lost it. Mrs Dunstan said it was not hers. Hers had two eyes.
+*He hangs the doll on the peg.*
+ODO. I have offered her this doll nine times. She says it is gaining weight.
+> [id finder_refusals] [once] Ask the Finder whether anybody ever takes anything back
+PANNICK. One man. A glove. He claimed it with enormous dignity, signed in three places, and went out of the square wearing it on the wrong hand. He came back next morning to say it had been the wrong glove.
+*He looks at the nail, which is hung with coats and doors and a gravestone name.*
+ODO. It is not that they do not want it. It is that it has come back changed, and so have they. What I deal in, sir, is not property. It is people's opinion of what they used to be.
+> [id finder_bell] [once] [when knows(actor, origin_known) or knows(actor, method_known)] Ask the Finder about the little bell in his drawer
+*He is slightly embarrassed, which in him is a visible event.*
+ODO (he says). A hand-bell. Brass, the size of a sheaf-measure, with a long figure cut into the side of it, like a man lying on a hill. It came home to the bar the winter before last. Nobody here ever lost it.
+*He opens the drawer a finger's width and shuts it.*
+ODO. A tinker of the Lesser Instruments, up from Corran, offered me a crown for the brass. I said it was held for the owner. The owner is the reeve of some dale in the south, I am told, who has not written.
+*He frowns at the drawer.*
+> [id finder_tinker] [once] Ask about the tinker from Corran
+ODO (says the Finder) (with distaste). Collects. That is the verb. Not buys; they say collects. Brass buttons by the pound, and keys, and anything with a notch in it. He will not say what for. A man who will not say what for is the only kind of customer this town has not yet refused.

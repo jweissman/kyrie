@@ -1,0 +1,34 @@
+---
+cast: nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+EVENT news_vail_trust once when newsHour() and vailTrust(party) >= 3
+*Of Sergeant Ottoline Vail: the Captain has asked her whom she was talking to in the Gatehouse in the small hours, and she has said, truthfully, the kettle.*
+---
+EVENT news_vail_cold once when newsHour() and vailTrust(party) < 3 and warrantHeld(party)
+*Of the Watch: it has filed the Warrant, as it files everything, under W, and the sergeant has gone back to the Customs Steps, where she stands with her hands behind her, looking along the line of the wet and unwanted for the next one.*
+---
+EVENT news_lacke_named once when newsHour() and lackeNamedAtHearing(party)
+*Of Corvin Lacke: the name was cried in the Drip by dusk, and by the next evening there was a queue outside his house with a list. He is understood to have left by water. Nobody has been able to find his clocks.*
+---
+EVENT news_lacke_spent once when newsHour() and lackeSpentAtHearing(party)
+*Of Corvin Lacke: the Key is Spent, and there is a cooper's-mark on a new clock-mender's shop in Counting Row, and a man behind its window with a loupe in his eye who is exceedingly good at it. He does not look up when the Watch goes by. They do not look in.*
+---
+EVENT news_urn_empty once when newsHour() and knows(party, urn_hollow) and not wayHonest(party)
+*Of the Urn: it stands on its plinth in the Urn Hall under a fresh bare oval of wax, as it always has, as heavy as the bronze it is. The Chaplain has suggested, mildly, that it be moved to a museum. The Chapel has declined.*
+---
+EVENT news_urn_filled once when newsHour() and wayHonest(party)
+*Of the Urn: they have put forty thousand tesserae in it, and a boy of nine with a very dirty face has been given the key to the lectern in which the Chaplain keeps the list. The Urn rattles, now. People come and shake it, as they would shake a child's money-box, to hear it.*
+---
+EVENT news_the_city_calm once when newsHour() and drawingHeld(party) and calm()
+*Of the night: nobody died. By the Chaplain's count that is the first Drawing in forty years of which that can be said, and he has had it written in the Chapel's book in the white ink that is kept for such things.*
+---
+EVENT news_the_city_uneasy once when newsHour() and drawingHeld(party) and uneasy()
+*Of the night: two people were hurt on the Chapel steps and one on the Hill stair, and a great deal of the Drip's glass was broken. By the Watch's count it is a good Drawing.*
+---
+EVENT news_the_city_riot once when newsHour() and drawingHeld(party) and riotous()
+*Of the night: the Chapel's doors were off their hinges by eleven. There are eight dead, and some forty in the Hospice and the Watch-house, and a great many people who said later that they had been somewhere else, in masks. The Drawing was held. It was, in the Watch's phrase, completed.*
+---
+EVENT news_the_city_none once when newsHour() and not drawingHeld(party)
+*Of the night: nobody drew, and the Urn Hall sat until the Ninth Bell struck midnight with a very great many people in it, saying nothing.*

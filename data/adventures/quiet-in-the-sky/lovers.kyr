@@ -1,22 +1,4 @@
 Module larum "The Quiet in the Sky" {
-  // ── Mab Treloar and Ansel Haverlock ─────────────────────────────────────────────────────────────────────────────────
-  // A pikewoman of Morrow, two hundred years dead, and a knight of Even, six hundred: old partners, the halls say, who
-  // always found each other on the Field. They have killed each other something like three thousand times. In the Truce
-  // they cannot be in the same lane. Each believes the other wants the war back, because it was the only way they had of
-  // meeting.
-  Person mab "Mab Treloar" at morrow_yard {
-    Role "pikewoman of Morrowhall". Ancestry human. Calling warrior. Level 6. Peaceable. Pronouns she. Manner jovial.
-    Likeness "heroine".
-    Greets "A broad freckled woman with a pike-butt in her fists and her sleeves rolled up over arms like a smith's looks round from the sparring and sees your breath, and her face splits into a grin. 'A breather!' she says. 'Well, there's something new, and Brindle be praised, because nothing else is. Mab Treloar, Morrow foot, two hundred and eleven years on the Field and bored to my back teeth.' She spins the pike. 'Can you fight? You've the look of somebody who's been taught.'".
-    Greets again "Mab Treloar looks round at you, and the pike stops spinning.".
-    Wants challenge_kind. Wants plain_kind.
-  }
-  Person ansel "Ansel Haverlock" at even_hall {
-    Role "a knight of Evenhall". Ancestry human. Calling warrior. Level 6. Trait knight. Peaceable. Pronouns he. Manner proud.
-    Likeness "squire".
-    Greets "A slender dark man in a surcoat so old its device has worn away rises from a bench as you come near, and bows, exactly as far as courtesy requires toward a stranger of unknown degree. 'Ansel Haverlock,' he says, 'of the household of Evenhall. You are the living guest. You are welcome to this hall.' He does not look at your breath. He is too well brought up.".
-    Greets again "Ansel Haverlock rises and bows, a little less far than the first time, which in him is warmth.".
-  }
   // Their days: Mab spars in Morrow's yard of a morning and haunts Trophy Row of an afternoon; Ansel keeps Even's hall of
   // a morning and walks down to the ford of the Lathe in the afternoon, where Morrow and Even always met.
   Relation paired(group). Relation wedded(group).
@@ -29,7 +11,6 @@ Module larum "The Quiet in the Sky" {
   // Married, they keep a tent in the banner lanes.
   Rule wedded_home when wedded(mab) and not at(mab, banner_lanes) and not testingUnder() { Assert at(mab, banner_lanes). Assert at(ansel, banner_lanes). }
   Observe ansel_at_ford at lathe_ford as sign when at(ansel, lathe_ford) and not paired(mab) "On the far bank of the frozen Lathe, where the ford is, a slender man in an old surcoat stands looking across the ice at the empty eastern bank, with his hands clasped behind him, very still, like a heron.".
-
   Topic mab_daily with mab "Ask Mab Treloar what she misses about the Daily" when beforeTesting() once {
     Says "Mab leans on the pike. 'Miss it? It was a job,' she says. 'You get up, you eat Brindle, you go down by the third horn, you kill some Even, they kill you, you get up. Two hundred year.' She looks down the Field, toward the ford. 'You get so you know them. The ones you always meet. Like the faces at market.' She spins the pike butt in the snow, a little circle. 'I don't miss it,' she says. 'I miss—' and stops. 'Nothing. Spar with me, breather, I'm going mad.'".
     On discuss { Increase mabTrust(mab) by 1. Assert knows(actor, mab_misses). }
@@ -107,7 +88,6 @@ Module larum "The Quiet in the Sky" {
     On discuss { Assert hildBlessed(hild). Increase hildTrust(hild) by 1. }
   }
   Relation hildBlessed(group).
-
   // ── Sparring in Morrow's yard ─────────────────────────────────────────────────────────────────────────────────────
   // Morrow spars all day, out of habit. It asks the breather in. A cut a living hand gives here does not close at the
   // Hour; Mab carries the first scar in Ysgard, and the company learns what it is by what it has done.
@@ -126,8 +106,6 @@ Module larum "The Quiet in the Sky" {
   Hazard pike_butt "a blunted pike-butt in the ribs" means { Deal (1d4) bludgeoning damage to ally. }
   Rule mab_scar near mab when mabCut(mab) and theHour() and not mabScarred(mab)
     says "The Hour comes over the Field: the light goes blue all at once, as if a glass had been put over the sun, and for a moment everyone near you stops what they are doing and closes their eyes, out of nine hundred years' habit. Mab Treloar opens hers and puts her fingers to her mouth, and takes them away, and looks at them. There is blood on them. Her lip is still split, exactly as you split it. She touches it again. All round her the dead are looking at her mouth, and then, one by one, at you." teaches living_kills { Assert mabScarred(mab). }
-  // Not there at the Hour, the company finds it out from her.
-  Rule mab_scar_unseen when mabCut(mab) and afterHour() and not mabScarred(mab) and not theHour() { Assert mabScarred(mab). }
   Topic mab_lip with mab "Ask Mab Treloar about her lip" when mabScarred(mab) and not knows(actor, living_kills) once {
     Says "Mab touches the split in her lip. It has scabbed, the way a living wound scabs. 'It didn't mend,' she says. 'At the Hour. Everything mends at the Hour. Two hundred years, I've had my head off, and it mended.' She looks at you, not angry, only very puzzled and a little frightened. 'You did that. With a blunt stick.' She swallows. 'What are you, breather?'".
     On discuss { Assert knows(actor, living_kills). }
@@ -141,8 +119,6 @@ Module larum "The Quiet in the Sky" {
     On success { Spend bandages from actor. Assert mabComforted(mab). Increase mabTrust(mab) by 1. }
     Result "You wet a clean strip with meltwater. Mab flinches before you touch her, then sits still. 'First time I've had to let anybody mend me,' she says. The scar stays. She folds the spare cloth into her sleeve. 'Don't tell the yard I was frightened.' After a moment: 'You can tell Ansel. He'd bow to the bandage.'".
   }
-  // She carries it to her Marshal that night.
-  Rule mab_tells_hild when mabScarred(mab) and hour(clock) >= 20 and not hildKnows(hild) { Assert hildKnows(hild). }
   Topic mab_show with mab "Ask Mab Treloar to show her lip at the ring of spears, to all Halt" when mabScarred(mab) and knows(actor, living_kills) and not truthSpoken(field_country) and beforeTesting() once {
     Grave "Once Halt knows that a living hand ends what it strikes here, it cannot be made not to know.".
     Says "Mab is quiet a long while. 'If I show them,' she says, 'they'll know nothing's come back. Not for us. Only for what you lot do.' She touches her lip. 'And then there's nothing stopping the Daily but whether we want it.' She looks down the Field to Halt, and the ford beyond it. 'All right,' she says. 'Let them want it or not, then, knowing. I'm sick of being afraid of a thing that isn't there.' She goes down to the ring of spears in the middle of Halt and stands on a barrel and shows them all her mouth, and tells them how she got it, and who from, and by the time she is done there is nobody in Halt who does not know.".

@@ -1,0 +1,52 @@
+---
+cast: bren (Bren of Ennick), amaru (Amaru), kesset (Kesset)
+id: season
+title: The Patient Star
+---
+EVENT steam_ticks when state(steam, ?s)
+(Increase steamTick(steam) by 1.)
+---
+EVENT steam_hisses when steamTick(steam) == 4 and state(steam, quiet)
+(steam is hissing)
+---
+EVENT steam_blasts when steamTick(steam) == 5 and state(steam, hissing)
+(steam is blasting)
+---
+EVENT steam_spent when steamTick(steam) >= 6
+(Set steamTick(steam) to 0.) (steam is quiet)
+---
+// Half way down when the hiss starts: the blast finds whoever started down hissing.
+EVENT caught_on_stair when tookWay(?c, steam_stair) and company(?c) and state(steam, blasting) and not niched(?c)
+(Assert strikes(scald, ?c).) (Assert niched(?c).)
+---
+EVENT niche_clears when niched(?c) and not tookWay(?c, steam_stair)
+(Retract niched(?c).)
+---
+EVENT amaru_third when day(clock) >= 29 and amaruRate(amaru) == 6
+(Set amaruRate(amaru) to 3.)
+---
+EVENT amaru_half when day(clock) >= 71 and amaruRate(amaru) == 3
+(Set amaruRate(amaru) to 2.)
+---
+EVENT amaru_whole when day(clock) >= 127 and amaruRate(amaru) == 2
+(Set amaruRate(amaru) to 1.)
+---
+EVENT kesset_wakes when day(clock) >= 36 and asleep(kesset)
+(Retract asleep(kesset).) (you can recruit kesset)
+---
+EVENT bren_seed when keeps(bren, ?j) and itemKind(?j, royal_seed) and not seeded(ennick)
+(Assert seeded(ennick).)
+---
+EVENT lock_jams when misses(sounding_lock) >= 3 and state(sounding_lock, shut)
+*Something heavy drops inside the door frame with a sound like a dropped anvil.*
+(sounding_lock is jammed) (Set misses(sounding_lock) to 0.)
+---
+EVENT record_ends when state(stair_record, playing) and not at(party, stair_wall)
+(stair_record is silent)
+---
+SITUATION veil-seen at stair_wall
+[if veil is at stair_wall] *Folded on the floor beneath the wall lies a square of dark iron lace.*
+---
+// H6: the Courses, the growth beneath the Late Sun breaking into the city. Saro opens them; a Mason's trowel does.
+SITUATION courses-scene at courses_face
+*At the bottom of the passage the wall is not stone. Bands of dark metal and clear glass are laid in perfect courses without a seam. Light runs inside them along their curves, around the corner of the passage. A cutter's boot sticks out of the third course.*

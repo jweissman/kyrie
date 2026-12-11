@@ -1,0 +1,18 @@
+---
+id: borrowedbell
+title: Mara hears what Cavel chose
+description: The placed-only reply to the factor's recurring witness.
+cast: mara (Mara Venn)
+---
+## Glossary
+Cavel has returned to the road: knows(you, cavel_returns)
+Cavel has kept the record: knows(you, cavel_keeps)
+Mara has not chosen: not maraChosen(you)
+---
+SCENE cavel-answer with mara
+> [id mara_cavel_return] [when Cavel has returned to the road and Mara has not chosen] Ask Mara what Cavel's return frees her from
+MARA. Nothing yet. A witness is not a pardon.
+*She looks east, toward the road he is on.*
+MARA. It means I can ask another witness to stand in the room while I learn the answer.
+> [id mara_cavel_copy] [when Cavel has kept the record and Mara has not chosen] Ask Mara what Cavel's copied witness is worth
+MARA. A burned room may still own a list. Copies are not bodies, but I have been given fewer things.

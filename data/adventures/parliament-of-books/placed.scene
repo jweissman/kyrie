@@ -1,0 +1,9 @@
+---
+id: calamy
+title: A Parliament of Books
+---
+EVENT word_old when kindlingDone(ashpit) and day(clock) >= 10 and hour(clock) >= 8 and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_ash_old when kindlingDone(ashpit) and day(clock) >= 10 and hour(clock) >= 8 and ashYear() and not stale(word_ash)
+(Assert stale(word_ash).)

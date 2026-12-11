@@ -1,0 +1,31 @@
+---
+cast: perrin (Perrin Halyard), quance (Magistra Isadora Quance), aubrey (Aubrey Halyard), watch (the Watch of the Remainder)
+id: sennet
+title: The Grand Tour
+---
+// Taken, she gives up what she held: the petals go back to the courts they came from, or to whoever won them.
+EVENT petals_released when rectorLostPetals(quance) and (rectorHas(fire_petal) or rectorHas(earth_petal) or rectorHas(water_petal))
+(Retract rectorHas(fire_petal).) (Retract rectorHas(earth_petal).) (Retract rectorHas(water_petal).) (Assert petalsHeld(sennet_bay).)
+---
+EVENT bassett_takes when bassettGoes(bassett) and not rectorTaken(quance) and not rectorThrough(quance) and not rectorFled(quance) and (within(quance, sennet_town) or at(quance, offstage)) and watch(clock) >= bassettAt(bassett) + 6
+*Sergeant Bassett of the Watch walks up the Headland Steps with his hat in his hand, and into the House of Doors, and is in the Rector's study for a quarter of an hour; and, in the hour after, the whole of Lamp Street sees him come down again with the Rector of the House of Doors walking beside him in her gown of four colours, her chain of keys in his other hand, talking to him pleasantly about the weather in Cloudgate.*
+(Assert rectorTaken(quance).) (quance to offstage) (Assert rectorLostPetals(quance).)
+---
+EVENT rector_led_off when rectorTaken(quance) and not at(quance, offstage)
+(quance to offstage)
+---
+EVENT aubrey_led_down when aubreyTakenSays(bassett) and watch(clock) >= bassettAt(bassett) + 6 and not at(aubrey, offstage) and not aubreyFreed(aubrey)
+*Within the hour Sergeant Bassett comes down the chain in the basket with Aubrey Halyard beside him, unshaven, in last night's shirt, not in irons, looking at the cloud going past as if he had never seen it. The whole Quay watches them walk to the Watch-house on Fish Street. Aubrey does not deny anything. He thanks the sergeant for the walk.*
+(aubrey to offstage)
+---
+SITUATION rector-pleased at rector_study
+[if quance is at rector_study] [when aubreyTaken(aubrey) and not aubreyFreed(aubrey)] *The Rector looks up from Tolley's pad as you come in. 'Poor Aubrey,' she says. 'I always thought it might be. One hopes the court is kind.' Her keys chime. She looks, for the first time since you have known her, entirely at rest.*
+---
+SCENE perrin-brother-taken with perrin
+> [id perrin_brother_taken] [once] [when aubreyTaken(aubrey) and not aubreyFreed(aubrey) and not perrinWantsUp(perrin)] Tell Perrin Halyard that his brother is in the Watch-house, for pushing him
+*He does not say anything. He puts the drowned book down on the weed, very carefully, open, so as not to lose his place, and then he looks at the oar splinted to his leg as if it were somebody else's. 'He'll say yes,' he says at last. 'He'll say yes to all of it, because he thinks it's true. The idiot. The great kind idiot.' He reaches for the oar. 'Get me up those stairs.'*
+(Assert perrinWantsUp(perrin).)
+---
+EVENT aubrey_released when aubreyTaken(aubrey) and not aubreyFreed(aubrey) and (perrinUp(party) or rectorExposed(quance))
+*Word comes along the Quay as fast as a gull: the Watch has let Aubrey Halyard go. He walked out of the Watch-house on Fish Street and stood on the step in the sun, and did not seem to know which way to go, and then went down to the Fish Stairs and sat on the third one, on the plate, and stayed there.*
+(Assert aubreyFreed(aubrey).) (Retract aubreyTaken(aubrey).) (aubrey to aubrey_rooms)

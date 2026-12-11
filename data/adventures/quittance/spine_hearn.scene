@@ -1,0 +1,84 @@
+---
+id: quittance
+title: Quittance
+description: Hearn House: the last Hearthkeeper, his coal, the three lines of the Return, and what an old man can give if he is kept company.
+---
+// ── The housekeeper ─────────────────────────────────────────────────────────────────────────────────────
+PERSON overend: Mrs Overend, at hearn_parlour
+Role "housekeeper at Hearn House". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A tall woman in grey with a ring of keys and a face like a shut door stands in the parlour with her back to the bricked-up fireplace, as though to keep it in.*
+MRS OVEREND. Mr Hearn is not receiving. He is not receiving anything. He has had a quiet week.
+AGAIN:
+MRS OVEREND. Wipe your feet. He may or may not know you.
+---
+// ── The hearth-room ─────────────────────────────────────────────────────────────────────────────────────
+THING hearn_lintel: the sooted lintel over the hearth, at hearn_hearth
+SOOTED. The stone lintel over the little hearth is black with a century of smoke. Under the soot, you think, there is something cut.
+CLEAN. The lintel has been scrubbed, and a line is cut in it, in a notary's capitals: WHAT WAS KEPT IS RETURNED.
+Change scrub "Scrub the soot from the lintel" from sooted to clean.
+---
+SITUATION auberon-lucid-scene at hearn_hearth
+[id auberon_lucid_scene] [when watch(clock) < lucidUntil(auberon)] *The old man has turned his chair a little from the fire. His hands are quite steady. He is looking at you with a keen, tired, intelligent attention, like a clerk at the end of a long day who has just been handed the one file that matters.*
+[id auberon_lost_scene] [when watch(clock) >= lucidUntil(auberon)] *The little red coal glows in the grate, no bigger than a hand. The old man has his own hands to it, and watches it as one watches a sleeping child, and now and then speaks to it.*
+---
+EVENT auberon_first_lucid when watch(clock) < lucidUntil(auberon) and arc(auberon) < 1
+(Set arc(auberon) to 1.)
+---
+SCENE auberon-who with auberon
+> [id auberon_who] [once] [when watch(clock) >= lucidUntil(auberon)] Ask whom he takes you for
+AUBERON (says Auberon Hearn comfortably). The coal-men. You will have come for the Return, but it is not yet, it is the autumn. Honora said it was never to be before the bells. You will take tea?
+*He offers you a cup he does not have.*
+AUBERON. I shall just feed my guest.
+*And he turns back to the hearth, and tends the coal with the end of a spoon.*
+> [id auberon_honora] [once] [when watch(clock) < lucidUntil(auberon)] Ask about Honora
+AUBERON HEARN. My great-grandmother. She was a notary. A very good one. They say she walked into the fire to look for a client.
+*He smiles.*
+AUBERON. That is rather what she did. The client was the fire. She told me once, I was seven, that every contract is a promise to be kind to someone you have not met yet. She said the Offices were the worst thing she ever drafted, and that she had made them so that someone would always be paid to remember.
+*He looks at the coal.*
+AUBERON. I am, I think, what they paid to remember. It is not much.
+(learn d_fire_is_real)
+> [id auberon_return] [once] [unless you know d_return_1] [when watch(clock) < lucidUntil(auberon)] Ask him to say the Return
+*He straightens, with an effort, and puts down the spoon.*
+AUBERON HEARN (clearly, in a voice that has done this a hundred times). What was lent, (beat) is not lost.
+*He waits. His lips move.*
+AUBERON (he says). And. And.
+*Something goes out of his face, like a lamp turned down, and he is looking at you with courteous bewilderment.*
+AUBERON (he says). I'm so sorry. I had it a moment ago.
+(learn d_return_1) (learn d_return) (Set lucidUntil(auberon) to watch(clock).)
+---
+EVENT return_learned when knows(party, d_return_1) and knows(party, d_return_2) and knows(party, d_return_3) and not returnLearned(party)
+(returnLearned)
+---
+EVENT auberon_second_stage when returnLearned(party) and arc(auberon) < 2
+(Set arc(auberon) to 2.)
+---
+SCENE auberon-say-back with auberon
+> [id auberon_say_back] [once] [if returnLearned] [when watch(clock) < lucidUntil(auberon)] Say the three lines of the Return back to him, in order
+*You say it: what was lent is not lost; what was kept is returned; quit, and welcome. The old man is quite still. His eyes have filled, and he does not seem to know it.*
+AUBERON (he says). Yes. That is the one.
+*He reaches out and takes hold of the nearest of you by the sleeve.*
+AUBERON HEARN (says Auberon Hearn). You will say it for me. I have been so afraid there would be nobody who could.
+*He lets go.*
+AUBERON (he says). The key is in the clock. And the coal is yours to carry. Do not let it go out.
+(hearnKeyGiven)
+> [id auberon_key] [once] [if hearnKeyGiven] [unless you hold cellar_key] Ask for the key to the Exchange cellars
+*He opens the case of the little carriage-clock on the mantel, and takes a black key from behind the pendulum as if he had put it there that morning.*
+AUBERON (he says). The cellars. Mind the Queue. They are very patient and they will want a pen.
+(+1 hearn_key_item) (cellarLeave)
+---
+SITUATION hearn-coal-one with auberon
+> [id hearn_coal_one] [if from day 7] [unless hearnCoalOne] [when watch(clock) < lucidUntil(auberon) and quantity(actor, coal) < 2] Ask Auberon Hearn for a coal to carry, for the Night
+*He takes the tongs himself, with a hand that trembles only at the start, and lifts a living coal out of the grate into your tin. It is the colour of the inside of a plum.*
+AUBERON (he says). One for every house that will have it. You must choose. I never could.
+(10 minutes) (hearnCoalOne) (Increase quantity(actor, coal) by 1.) (Set coalExpires(actor) to watch(clock) + 144.)
+> [id hearn_coal_two] [if from day 7] [if hearnCoalOne] [unless hearnCoalTwo] [when watch(clock) < lucidUntil(auberon) and quantity(actor, coal) < 2 and arc(auberon) >= 2] Ask Auberon Hearn for a second coal
+AUBERON. Another. Yes. If it is for the right sort of house.
+*His hand is steadier this time.*
+AUBERON. I have not given two in my life.
+(10 minutes) (hearnCoalTwo) (Increase quantity(actor, coal) by 1.) (Set coalExpires(actor) to watch(clock) + 144.)
+---
+EVENT hearn_keeps_hill when arc(auberon) >= 2 and not keeper(hill)
+(Assert keeper(hill).)
+---
+EVENT return_said_below when returnLearned(party) and at(party, hearth_below) and not returnSaid(party)
+(returnSaid)

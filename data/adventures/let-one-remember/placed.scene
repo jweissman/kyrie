@@ -1,0 +1,24 @@
+---
+id: corrow
+title: Let One Remember
+---
+EVENT word_old when (ended(beyond) or lost(hightown)) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_one_old when endedOne(beyond) and not stale(word_one)
+(Assert stale(word_one).)
+---
+EVENT word_given_old when endedGiven(beyond) and not stale(word_given)
+(Assert stale(word_given).)
+---
+EVENT word_none_old when endedNone(beyond) and not stale(word_none)
+(Assert stale(word_none).)
+---
+EVENT word_followed_old when endedFollowed(beyond) and not stale(word_followed)
+(Assert stale(word_followed).)
+---
+EVENT word_lost_old when lost(hightown) and not stale(word_lost)
+(Assert stale(word_lost).)
+---
+EVENT word_home_old when mountainHome(beyond) and not stale(word_home)
+(Assert stale(word_home).)

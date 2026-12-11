@@ -1,0 +1,26 @@
+---
+cast: sabe (Orrel Sabe), tamsin (Tamsin Quaye)
+id: sennet
+title: The Grand Tour
+description: What Sennet says of itself once the black square has been opened: the Roll in the Hall of Doors, the Remainder's name, and the lamp-keeper's name.
+---
+// ── World events, read from the House's own Hall ────────────────────────────────────────────────────────────────
+SITUATION lore-roll-chalk at hall_of_doors
+[id lore_roll_chalk] [when befell(remainder_harboured)] *Under the last gilt line of the Roll of the Grand Tour someone has chalked, not very straight: RELIQUA, OF THE SLACK. HARBOURED. Mr Threlkeld says it was not him, and that the House does not chalk. The chalk is rubbed off every morning and is back by noon.*
+[id lore_roll_gone] [when befell(remainder_kept)] *Under the last gilt line of the Roll someone has pencilled: RELIQUA, NOT HARBOURED. SAILING. Mr Threlkeld rubs it out each morning. It does not come back, but a smear stays, in the shape of a ship.*
+---
+SCENE lore-sabe-name with sabe
+> [id lore_sabe_name] [once] Ask Orrel Sabe why his name is the wrong way round
+SABE (mildly). It isn't. The Orrels keep the lamp. The one who keeps it is called Sabe, as the one who keeps the log is called Pursey and the one who rings the bell is called Tolly. It is a post.
+*He looks at his hands.*
+ORREL. I have heard it said that there is another Orrel somewhere, a woman, who keeps a lamp on a stair, a long way up and a long way off, and is called Sabe by her mother. If there is, I would like her to know that the post was not meant to be hereditary. It is only that there has never been anyone to hand it on to.
+(learn lore_sabe_title)
+---
+SCENE lore-tamsin-name with tamsin
+> [id lore_tamsin_name] [once] Ask Tamsin Quaye how the ship came by her name
+TAMSIN. Remainder? What is left when the sum is done.
+*She puts her pen behind her ear.*
+TAMSIN. Eleven generations ago the Watch were told to count something. They counted. When they had counted everything they could, there was a remainder, and the remainder was the ship. It is not a name so much as an entry.
+*She smiles, a little crookedly.*
+TAMSIN. There is a place somewhere with a wheel for each kind of being that is counted, and a ninth that is empty. My grandmother used to say that was ours.
+(learn lore_ship_name)

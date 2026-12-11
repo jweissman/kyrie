@@ -1,10 +1,4 @@
 Module ombra "The Book of Faces" {
-  // ── When the book closes ──────────────────────────────────────────────────────────────────────────────────────────
-  // At midnight on the ninth night, or when the Concord's offer of a face has been answered after a Drawing has been held.
-  // The first whose condition holds wins, in the order written. What became of each of the city's people is told in the
-  // hour before (aftermath.kyr). In a world that goes on, Ombra goes on after it.
-  Rule drawing_over when closing() and not drawingOver(ombra_delta) { Assert drawingOver(ombra_delta). }
-
   // The Concord's offer: the last act. A face, or the road home with the Concord's thanks.
   Kind white_domino_kind "the Warrant's white domino" is gear worth 0 weighing 0 granting insight described "A plain white half-mask of the kind a Registrar wears, with the bare oval of the Concord stamped on the inside of the brow, and no name on it anywhere. A Fitter has cut it to your face from a cast you never sat for, and it fits like a thing you were born holding. By day in Ombra it is answered as a person. It gives away nothing at all, which is its whole use.".
   Item white_domino "the Warrant's white domino" is white_domino_kind at offstage.
@@ -24,15 +18,7 @@ Module ombra "The Book of Faces" {
     On success { Assert faceDeclined(actor). Give countersigned_warrant to actor. Increase quantity(actor, gold) by 100. }
     Result "'Bare,' says the Watch, and then, after a time, in a voice she has not used all week, 'You are the second to refuse it in sixty-two years.' She does not seem surprised. She hands you the Warrant, stamped a second time, and a purse of a hundred coin in the Concord's grey leather, and says the thing the Concord says to its Bare, and which you are fairly sure she has just made up: 'The city thanks you, and does not ask you to stay.' Then she puts her mask straight and, more quietly: 'I should have asked.'".
   }
-  Action vail_joins(actor: group, site: place) "Ask Sergeant Vail whether she would walk out of Ombra with you, some day" {
-    Speaker vail.
-    Requires able(actor) and company(actor) and at(actor, site) and at(vail, site) and vailTrust(actor) >= 3 and (faceTaken(actor) or faceDeclined(actor)) and not vailWilling(actor).
-    Time 5.
-    On success { Assert vailWilling(actor). Assert willing(vail, actor). Set hire(vail) to 0. }
-    Result "'I have been a hound for nineteen years,' says Ottoline Vail. She takes the black domino off and looks at it in her hand, in the Urn Hall, in front of the Watch. 'I find that I am prepared to be a person for a little while, on the road, where nobody is anybody and it is allowed.' She hangs it on the Urn's wax. 'Ask me again when I have got used to it. I will say yes.'".
-  }
   Relation vailWilling(group).
-
   // Each ending is the Drawing's way, said as the city has it in the morning.
   Ending end_put_out "Put Out at the Gate" when gateShut(party) "By the sixth mark the Watch has stopped being patient and started being procedure. The Warrant is struck through with a line of white wax and the Gate of Strangers is closed on you with a very small, very civil sound, like a ledger shutting. Behind you the Novena goes on in its rain. You do not hear who is drawn. You hear, from a long way down the delta road, on the ninth night, a crowd breathing out, and cannot tell if it is relief.".
   Ending end_quiet_hand "The Quiet Hand" when closing() and wayQuiet(party) "Ombra goes to bed on the ninth night as it has done every year for thirty-one, and wakes to a city with nineteen new faces in it, none of whom knows how they came there. The Urn is sealed again. The Book is back on its lectern. A woman in a white mask is read the lots at the next Drawing, and the next; she has your handwriting, and goes about the streets by night in the Registrar's mask, mending. It is, by every measure that Ombra has, a very well-governed city. Only you know why. On the ninth night you walk out along the delta road with the grey Warrant folded in your sleeve, and nobody asks for it back.".

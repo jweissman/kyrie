@@ -1,0 +1,148 @@
+---
+cast: hornbook (Dame Tibbet's Primer), almanack (the Almanack), physick (Mother Orme's Physick), index (the Index of Pardoe), nance (Goody Nance), housebook (the Annery Housebook), lexicon (the Black Lexicon of Oddny Vask), black_letters (the Black Letters)
+id: calamy
+title: A Parliament of Books
+description: The members of the Parliament of the Bound, where each lives in the Commonplace, what each holds, and what would move it.
+---
+SITUATION hb-kitchen-scene at hb_kitchen
+*A kitchen. A real one, or so like one that it makes no difference: a scrubbed table, a dresser of blue plates, a black range, a herring on the griddle, a cat on the chair; and every surface written on, in brown ink, in a dozen different hands, recipes and reckonings, birthdays chalked on the beam. On the wall, in a hand you think you know: A POSSET FOR A COUGH, and under it, a single line in a different, larger hand, crossed out: Jonquil, 9 yrs, eats the honey out of it.*
+---
+SITUATION hb-nursery-scene at hb_nursery
+*A nursery with a low ceiling and a cradle that has rocked four hundred years of Annerys; and on the walls, from floor to ceiling, names and dates, every child born into the house, in their mothers' hands. AGNES. THOMAS. BEL. The newest, low on the wall by the cradle: JONQUIL, a boy, at the turn of the tide, small and loud.*
+---
+SITUATION hb-cellar-scene at hb_cellar
+*A cellar, cold and dry, with barrels and a great iron-bound book on a stand: the reckonings. Debts owed and debts paid, four hundred years. This is the Housebook's own, and you know it the moment you are on the stair.*
+---
+EVENT hb_violated when tried(hb_reckonings, looking) and not housebookOffended(housebook)
+*The moment you lay a hand on the reckonings the whole house goes cold. The range dies. The cat leaves. From every wall at once, the old voice, quite quiet: 'Get out of my cellar.' And then, from further off, as if from a door shutting: 'I'll not sit in their Parliament with a reader who reads what isn't theirs. Tell them so.'*
+(Assert housebookOffended(housebook).)
+---
+EVENT lexicon_votes_all when lexiconFreed(lexicon) and isClause(?o) and not favours(lexicon, ?o)
+(Assert favours(lexicon, ?o).)
+---
+EVENT housebook_leaves_lexicon when lexiconFreed(lexicon) and not housebookOffended(housebook)
+*From very far off, from the foot of a footnote, an old woman's voice: 'I'll not sit with that thing loose. Tell them.'*
+(Assert housebookOffended(housebook).)
+---
+SITUATION letters-pass at vask_foot
+[when routed(black_letters) or dead(black_letters) or lettersNamed(black_letters)] *Two black capitals lie fallen across the foot of the tower stair, illegible.*
+---
+SCENE hornbook-stance with hornbook
+> [id hornbook_stance] [once] Ask the Primer where it stands
+DAME (says the Primer). Let them all sleep. Sleep is good. A book that sleeps, and is read, is well. Let none be burnt but if it is just. Let the big school read us all, as it did. And a door, yes, but a door with a man at it.
+*It is quiet.*
+DAME. I want to be read. That is all. I am the first book. All of them learn on me, and then they read big books, and they do not come back. That is right. That is what I am for.
+*The faint children's voices fade, and come back.*
+DAME. But no one comes now. The small ones have no school. So I go brown.
+*It does not sound sorry for itself.*
+DAME. That is all.
+(Assert heardStance(hornbook).)
+> [id hornbook_quarles] [once] [if quarlesMessage] [when heardStance(hornbook) and not favours(hornbook, sew_leave)] Give the Primer Ottoline Quarles's message
+*You tell it: Ottoline still knows her letters; she says them over every night, A to Z, in the dark; she never forgot one. The little paddle is quiet. Then, faint, very far off, one child's voice among the others says, quite clearly, A, and B, and C, in the voice of a girl who was nineteen sixty years ago and is ninety-one now.*
+OTTOLINE (says the Primer). Ottie. Ottie Quarles. She was slow at Q.
+*The horn over its letters seems clearer.*
+OTTOLINE. She knows them still. In the dark.
+*It sounds as if it were smiling.*
+OTTOLINE. Then I am not for the small ones only. I am for all of them. Let them wake, if they will, and ask to be read, and be read. Sleep or wake, it is the same, if you are read.
+*It could vote the Sleep by leave, and the Reading by request.*
+(Assert favours(hornbook, sew_leave).) (Assert favours(hornbook, read_asked).)
+---
+SITUATION read-hornbook
+> [id read_hornbook] [when at(hornbook, site) and heardStance(hornbook) and not hornbookRead(hornbook)] Read the Primer aloud, A to Z, and the Lamp prayer
+*You read it, from A to Z, and the numbers, and the Lamp prayer at the end, aloud, sitting in the brown. Halfway through, a beam of light comes down from very far off and falls on the little paddle and stays, and the brown round it goes back, a little, to cream. 'There,' says the Primer, when you have done. 'There. You see? It is not hard.' It sounds stronger. 'Any book that asks should have that. Any book at all.' It could vote the Reading by request.*
+(time 2) (Assert hornbookRead(hornbook).) (Assert favours(hornbook, read_asked).)
+---
+SCENE hornbook-children with hornbook
+> [id hornbook_children] [once] [when heardStance(hornbook) and readToChildren(children) and not favours(hornbook, sew_leave)] Tell the Primer you read its copy to the children on the bridge, who have no school
+DAME (says the Primer). On the bridge? With the rope?
+*The faint voices round it grow, a little, louder: A, B, C, and somebody arguing about Q.*
+DAME. Yes. I felt that. I felt that, a day or two since, like a warm hand.
+*It is quiet.*
+DAME. The new ones. The Quick. If the small ones can learn on me on a bridge, they can learn on the new books too. Let the new books wake, then, and be read. I will not vote to put them to sleep.
+*It could vote the Sleep by leave.*
+(Assert favours(hornbook, sew_leave).)
+> [id hornbook_unwritten] [once] [if readAloudHere] [when heardStance(hornbook) and not favours(hornbook, door_open)] Tell the Primer about the Unwritten in the Remainder Market, whom nobody has ever read
+*'Nobody?' says the Primer. 'Not once?' You tell it: the pencil people in the Draft-Fields, the stalls of books nobody wrote, the one you read to for an hour, and the beam of light that came down on it and stayed. The little paddle is quiet a long while. 'Then the doors must be open,' it says at last. 'Wide. Not a man at a gate with a book. If a thing has never been read, it should not have to ask a man at a gate.' It could vote the Door open.*
+(Assert favours(hornbook, door_open).)
+---
+SCENE almanack-offers-primer with almanack
+> [id almanack_offers_primer] [once] [when at(hornbook, ?p) and at(almanack, ?p) and heardStance(hornbook) and not almanackPrimer(almanack)] "Have the Almanack offer the Primer what it has: three thousand kitchens"
+ALMANACK (says the almanack in your pocket). Excuse me. I'm the Almanack. I'm on three thousand kitchen nails in Calamy.
+*The little paddle turns, as much as a paddle can.*
+THE ALMANACK (says the almanack). There are children in most of those kitchens, (beat) and no school, and I've got the letters in me, on the first page, A to Z, for the dates. I could say them. Every morning. In every kitchen. Like you did.
+*Its horn cover clicks against the board.*
+ALMANACK. If I live. If they don't put me on the fire.
+*The Primer says nothing for a moment.*
+DAME. Three thousand. Every morning.
+*The brown round it goes back a little more.*
+DAME. Then you must live. Then the Quick must wake, and not be put to sleep. I will vote for it.
+*It could vote the Sleep by leave, and the Reading by request.*
+(Assert almanackPrimer(almanack).) (Assert favours(hornbook, sew_leave).) (Assert favours(hornbook, read_asked).)
+---
+SCENE physick-stance with physick
+> [id physick_stance] [once] Ask the Physick where she stands
+MOTHER (says the Physick). Leave. Let each book sleep or wake as it likes; I'm not anybody's mother.
+*She digs.*
+MOTHER. Let none be burned without its leave, which means the Imprimatur shut and its knives broke. Let any book ask to be read and any refuse. And a door, kept, for them as need it.
+*She sits back on her heels and looks at the four black beds along the wall.*
+MOTHER. Pardoe. Censor-General Pardoe. Two hundred years ago, with a knife, chapters fourteen to seventeen.
+*Her root-fingers close on the ash.*
+MOTHER. Women died for the want of fourteen. Children for want of fifteen. You'd want the Imprimatur shut too.
+(Assert heardStance(physick).)
+> [id physick_seventeen] [once] [if you know orme_cut] [when heardStance(physick) and (craft(actor, craft_healing) or capable(actor, mending)) and not favours(physick, fire_plea)] Tell the Physick that Pardoe was right about the seventeenth chapter
+*The Physick stops digging. You say it as one healer to another: that fourteen to sixteen were cut for being about women's bodies and children's fevers, and that was a crime; and that seventeen teaches the Grey Water, and a poison past cure is a poison past cure, and you would have cut it too. She looks at you with eyes like two small dark leaves. 'Yes,' she says at last. 'Yes. I put it in because I knew it, and I knew it because I'd seen it used, and I put in everything I knew, as an herbal should.' She sits back. 'Pardoe was a fool and a prude and he was right about seventeen.' She smooths the leaf flat. 'So there must be cutting, sometimes, by somebody. Then let it be by judgment, where the book can speak, and not in the dark. I could vote the Fire by judgment.'*
+(Assert favours(physick, fire_plea).)
+> [id physick_rhule] [once] [when heardStance(physick) and travelsWith(rhule, actor) and not physickMetRhule(physick)] Bring Hester Rhule of the Imprimatur to stand before the Physick
+*Hester Rhule goes and stands in front of the old woman of leaves, in her grey coat, and for a long moment neither of them says anything.*
+RHULE (says Rhule). Deputy Censor of the Imprimatur. I have kept your chapters in a drawer for six years. I have read them every night. I knew fifteen would cure the ague in the Hithe and I did not take it there.
+*Her square hands are steady at her sides.*
+HESTER. I am sorry. That is not a thing my office says. I am saying it.
+*The Physick looks at her, and then reaches out a root-finger and touches the grey sleeve, briefly, as you might touch a nettle to see if it stings.*
+MOTHER. Binder's hands. Your father Sewed books.
+MOTHER. Yes.
+MOTHER. Then you know how to put a thing back.
+*The Physick turns back to her beds.*
+MOTHER. Judgment, then. By a court, where a book may speak, and you to speak for us in it.
+*She could vote the Fire by judgment.*
+(Assert physickMetRhule(physick).) (Assert favours(physick, fire_plea).) (Increase doubt(rhule) by 1.)
+> [id physick_cure] [once] [when heardStance(physick) and cured(nance) and not favours(physick, read_rounds)] Tell the Physick that her fifteenth chapter has cured the ague in the Hithe
+MOTHER (says the Physick). It worked?
+*For the first time she sounds old.*
+MOTHER. The calamus, twice boiled? And the horehound?
+*You tell her: the girl on the step, the jar going up and down Pudding Lane. She sits down among her beds.*
+MOTHER (she says). Two hundred years in a drawer, (beat) and the first time anybody reads it, children get up off their steps.
+*She looks at the beams.*
+MOTHER. Then let every book be read, by somebody whose business it is, once in a lifetime. The next thing cut and forgotten might be the next cure.
+*She could vote the Reading of the Lyceum's Rounds.*
+(Assert favours(physick, read_rounds).)
+> [id physick_roads] [once] [when heardStance(physick) and craft(actor, craft_roads) and not favours(physick, door_open)] Tell the Physick what a traveller knows of roads with a toll-gate on them
+*You tell her as a traveller does: that a road with a toll-gate and a keeper and a ledger is a road for the people who can pay and the people the keeper likes, and that the ones who most need to go somewhere are the ones who cannot. The Physick sits back on her heels.*
+MOTHER. Like a herbal that is only in the apothecary's. And not in the kitchen.
+*She looks at the four beds along the wall.*
+MOTHER. Open, then. Let whoever needs a road have the road.
+*She could vote the Door open.*
+(Assert favours(physick, door_open).)
+> [id physick_oath] [once] [when heardStance(physick) and craft(actor, craft_arms) and not favours(physick, fire_plea)] Swear to the Physick to stand between the books of Calamy and any mob with a torch
+*You swear it as a soldier swears, standing: that you have seen a street with a fire in it, and that if the Imprimatur's knives are broken somebody must still stand in the street, and you will. The Physick looks you up and down.*
+MOTHER. A sword for a herbal. That's new.
+*She thinks.*
+MOTHER. If there's somebody to stand in the street, there needn't be a knife in a back room. Let it be judgment, then, out in the light, and you in the street.
+*She could vote the Fire by judgment.*
+(Assert favours(physick, fire_plea).)
+---
+SCENE catalogue-stance with catalogue
+> [id catalogue_stance] [once] Ask the Catalogue how it would vote
+CATALOGUE (says the Catalogue). The clerk does not vote. The clerk breaks ties. When the chamber is equally divided, the clerk votes for what the Colophon already says, which is: the Bound Sewn; no burning but by leave; the Rounds; no door but the Founders'. The clerk is not consulted as to whether it likes this.
+*A drawer slides out an inch and back.*
+CATALOGUE. It is in order.
+(Assert heardStance(catalogue).)
+> [id catalogue_ledger] [once] [if you know remainder_ledger] [when heardStance(catalogue) and not favours(catalogue, door_licensed)] "Tell the Catalogue what is in Crake's green ledger: eleven hundred and four, walked in, unentered"
+*A great many drawers slide out at once and slam shut.*
+CATALOGUE (says the Catalogue). Eleven hundred and four. Unentered.
+*Index cards whirl up off the cliff like a flock of startled birds.*
+INDEX (CONT'D). Through an unlicensed door. Into the Draft-Fields. Not on the books.
+*The voice has risen for the first time.*
+INDEX. And how many before that? How many Unwritten out through it into bodies, uncatalogued, in the city?
+*A long rattling silence.*
+INDEX. Better a door that is entered than a door that is not and is used. The clerk would break a tie for a licensed door.
+(Assert favours(catalogue, door_licensed).) (Retract favours(catalogue, door_shut).)

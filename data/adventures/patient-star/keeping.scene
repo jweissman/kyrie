@@ -1,0 +1,36 @@
+---
+cast: shore_remembrancer (a Remembrancer of the shore)
+id: season
+title: The Patient Star
+---
+EVENT step_costs when tookWay(?c, ?w) and keepingWay(?w) and carries(?c, ithmar) and not stepPaid(?c, ?w) and memories(?c) >= 1
+*Something of yours goes into the jewel's setting as you step: a morning, a face, a word somebody said once. You do not know which. Nobody does.*
+(Decrease memories(?c) by 1.) (Assert stepPaid(?c, ?w).)
+---
+EVENT step_paid_clears when stepPaid(?c, ?w) and not tookWay(?c, ?w)
+(Retract stepPaid(?c, ?w).)
+---
+EVENT tide_counts when at(party, tideline)
+(Increase tideWatches(party) by 1.)
+---
+EVENT tide_resets when not at(party, tideline) and tideWatches(party) > 0
+(Set tideWatches(party) to 0.)
+---
+EVENT tide_takes when at(party, tideline) and tideWatches(party) >= 6 and not setInPresent(party)
+*The present sets around you, and you are kept.*
+(setInPresent) (hobbled)
+---
+EVENT dane_returned when keeps(shore_remembrancer, dane_moment) and not reanchored(fourth_dane)
+(Assert reanchored(fourth_dane).)
+---
+EVENT fire_lands when touched(falling_fire)
+*For the length of your touch it falls, and lands.*
+(Retract touched(falling_fire).) (Assert strikes(landed, party).)
+---
+EVENT blow_lands when touched(blows)
+*You touch a blow that nearly unmade the world, and for a moment it goes on.*
+(Retract touched(blows).) (Assert strikes(unmaking, party).)
+---
+// K6: the Outer Wall: the quarry face, and the road to the Masonry.
+SITUATION wall-scene-k at outer_wall
+*At the far inland edge, before the beginning, a wall. Through it, moments are being carried out on long tendrils of course-work into black.*

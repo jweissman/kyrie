@@ -1,0 +1,60 @@
+---
+id: season
+title: The Patient Star
+---
+EVENT front_released when touched(shock_front)
+*The air goes. It throws you ten metres back through the arch.*
+(Retract touched(shock_front).) (Assert strikes(slap, party).) (party to crown_entry)
+---
+EVENT splinter_carried when carries(?c, splinter) and company(?c) and not carriesLight(?c)
+(Assert carriesLight(?c).)
+---
+EVENT splinter_dropped when carriesLight(?c) and not carries(?c, splinter)
+(Retract carriesLight(?c).)
+---
+EVENT splinter_doses when carriesLight(?c) and memberOf(?m, ?c) and not unslowed(?m) and not heldDeep(?m)
+(Increase dose(?m) by 2.)
+---
+EVENT crown_falls once when state(dog_course, unlaid)
+*The whole Crown drops three metres onto the Reach below, with a sound that goes on for a long time.*
+---
+EVENT smoke_flows when touched(smoke)
+*The curtain goes soft under your hand and pours over you, choking and hot, until you pull your hand back.*
+(Retract touched(smoke).) (Assert strikes(choke, party).)
+---
+EVENT hand_emptied when not inside(astrolabe, lirem_hand) and state(lirem_hand, holding_it)
+*Lirem's hand, with nothing in it, finishes its movement: it strikes the gong.*
+(lirem_hand is empty_hand) (Assert gonged(granary_noon).)
+---
+EVENT riot_loosed when gonged(granary_noon) and not rioted(riot_hall)
+(Assert rioted(riot_hall).)
+---
+EVENT selane_speaks when touched(selane_words) and sentences(selane_words) < 4
+(Increase sentences(selane_words) by 1.) (Retract touched(selane_words).)
+---
+// Said before the riot is told, because a three-minute act passes the rules once, in order (ledger, 9).
+EVENT speaking_door once when state(riot_door, open_g)
+(spokeAloud) (Increase wordsLaid(party) by 10.)
+---
+EVENT riot_given_time when at(party, riot_hall) and (spokeAloud(party) or rioted(riot_hall)) and not riotStruck(party)
+*Two hundred people take up their riot for five seconds: sickles, poles, screaming. Then they stop where they are.*
+(Assert strikes(riot, party).) (riotStruck)
+---
+EVENT riot_still when riotStruck(party) and not spokeAloud(party) and not at(party, riot_hall)
+(no longer riotStruck)
+---
+EVENT riot_spent when rioted(riot_hall) and riotStruck(party)
+(Retract rioted(riot_hall).)
+---
+// Speaking aloud in a laid room: talking to anyone, the company is heard, unless it whispers.
+EVENT heard_aloud when addressed(?p, ?c) and company(?c) and at(?c, ?r) and laidRoom(?r) and not whispering(?c) and not spokeAloud(?c)
+(Assert spokeAloud(?c).) (Increase wordsLaid(?c) by 10.)
+---
+EVENT quiet_again when spokeAloud(?c) and company(?c) and not addressedAny(?c)
+(Retract spokeAloud(?c).)
+---
+EVENT lower_dropped once when state(keystones, unlaid_k)
+*Far below, the lower Undersun drops thirty metres and stops. Twenty years of growth, gone. The Masons at the Tip put down their work, and look up.*
+---
+PERSON delver: the Delver, at tip_dome
+Role "the first Mason, working in the drill-face under the floor". Species delver_kind. Level 12.

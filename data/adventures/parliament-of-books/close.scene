@@ -1,0 +1,80 @@
+---
+cast: roll (the Great Roll of Pleas), heron (a grey heron)
+id: calamy
+title: A Parliament of Books
+description: The Close: the Church of the Lamp and a funeral for a book; the Court of Pleas and a suit brought by a treatise on sheep; the Stationers' Hall and the Sewing Ordinance.
+---
+THING exemplar: the chained book on the heron lectern, at nave
+OPEN. An old book lies open on the heron lectern, chained.
+---
+PERSON abery: Canon Ruth Abery, at vestry
+Role "Canon of the Lamp". Ancestry human. Calling cleric. Level 4. Profession priest. Peaceable.
+Manner compassionate. Pronouns she.
+*A tall grey woman in a cassock with the sleeves pinned back is sitting on a vestment chest eating an apple.*
+CANON (CONT'D). Ruth Abery. Canon. Don't mind the apple, I've been up since four with a funeral that won't settle.
+---
+// Martha Tansley, her husband's funeral, and his commonplace book.
+PERSON martha: Martha Tansley, at nave
+Role "a widow". Ancestry human. Peaceable. Manner grim. Pronouns she.
+*A small woman in new black sits on the front bench under the lamp with a fat book in her lap, holding it shut with both hands.*
+MARTHA (she says). I'm waiting for the Canon. For Harry. He's to be buried Thursday.
+---
+PERSON harrybook: Harry Tansley's commonplace book, at nave
+Role "a fat book in a widow's lap, quietly talking". Peaceable. Pronouns it. Manner compassionate.
+Seen when not bookBuried(harrybook).
+*The book in Martha Tansley's lap says, quietly, so that only someone close could hear:*
+MARTHA. Read me. Please. Someone. She can't.
+---
+PERSON haddon: Recorder Haddon, at court_hall
+Role "Recorder of the Court of Pleas". Ancestry human. Background judge. Peaceable. Manner acerbic.
+Pronouns he.
+*A round man in a black gown and a skullcap looks up from a heap of papers on the bench.*
+RECORDER (CONT'D). Recorder Haddon. If you are a litigant, you are early; if you are a witness, you are late; if you are a lawyer, I am out.
+---
+PERSON snow: Abel Snow, at court_hall
+Role "clerk of the Court". Ancestry human. Background scribe. Peaceable. Manner stoic. Pronouns he.
+*An old clerk at the table by the Roll lifts his head.*
+GREAT (CONT'D). Readings of the Roll, a coin. Copies, a coin a membrane. Certificates, two.
+---
+THING roll_body: the Great Roll on its drum, at court_hall
+CHAINED. The Great Roll lies chained across the table, unrolled at the Pleas.
+---
+// The suit of Pask's Treatise against Doble, heard on the fourth day at ten.
+PERSON pask: Pask's Treatise on the Diseases of Sheep, at court_hall
+Role "a small thin printed book on a red cushion; the plaintiff". Peaceable. Pronouns it. Manner grim.
+*The little book on the cushion clears its throat, which is a sound like a page being turned carefully.*
+PASK'S (CONT'D). Pask's Treatise on the Diseases of Sheep, Doble's edition, plaintiff. I am told I may not speak in my own cause. I am speaking now only because nobody has stopped me.
+---
+// ── The Stationers' Hall, and the Sewing Ordinance on the fifth day at noon. ──
+SITUATION guild-scene at guild_chamber
+*A panelled chamber with a horseshoe table and five high chairs, the middle one higher, and the arms of the city painted over it: a reed and a quill, crossed, and the motto WE WRITE IT DOWN.*
+---
+PERSON prowse: Alderman Prowse, at guild_chamber
+Role "alderman for Newmarket". Ancestry human. Background politician. Peaceable. Manner proud. Pronouns he.
+Wants ballad_kind.
+*A large pink alderman in a fur collar looks at you narrowly. 'If you have come to sing to me, I warn you, I have had the Watch called on the last three.'*
+---
+PERSON dunnock: Alderwoman Dunnock, at guild_chamber
+Role "alderwoman for the Hithe". Ancestry human. Background merchant. Peaceable. Manner stoic. Pronouns she.
+*A weathered woman with a tally-stick in her belt nods at you.*
+ALDERWOMAN (CONT'D). Dunnock, for the Hithe. If you're from the Hithe, say so; if you're not, say what you want.
+---
+PERSON baines: Alderman Baines, at guild_chamber
+Role "alderman for the Gardens". Ancestry human. Background aristocrat. Peaceable. Manner proud. Pronouns he.
+*A thin alderman with a very good wig looks you up and down. 'Baines. I sit for the Gardens. I am told I am to vote for the Ordinance, and I shall.'*
+---
+PERSON thrale: Alderwoman Thrale, at guild_chamber
+Role "alderwoman for Stitchgate". Ancestry human. Background scholar. Peaceable. Manner acerbic. Pronouns she.
+*A small old woman with ink on her fingers and the Canon's long face looks up from a book she is reading under the table.*
+CANON (CONT'D). Thrale. Stitchgate. I am against it. Go and bother the others.
+---
+SITUATION guild-sitting at guild_chamber
+[when ordinanceOpen(guildhall)] *The chamber is full. The Lord Mayor sits in the high chair with the city's mace in front of him; the four aldermen in theirs; Warden Mott on one side in his leather apron with half the Company of Binders behind him, and Ambrose Doble on the other with half of Newmarket. People are standing on the window ledges.*
+---
+EVENT ordinance_unwitnessed once when countedO(guildhall) and not ordinanceOpen(guildhall) and not at(party, guild_chamber) and (ordinancePassed(guildhall) or ordinanceFailed(guildhall))
+---
+SITUATION ordinance-news-p at needle_street
+[when ordinancePassed(guildhall)] *Every binder's door on Needle Street has a sprig of green over it: the Ordinance has passed.*
+---
+SITUATION ordinance-news-f at newmarket
+[when ordinanceFailed(guildhall)] *Every printer's window in Newmarket has a candle in it, by day: the Ordinance failed.*

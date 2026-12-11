@@ -1,0 +1,37 @@
+---
+cast: linnet (Linnet Vane), aron (Aron Fennimore), grounders (the Grounders), charge (the Charge)
+id: corrow
+title: Let One Remember
+description: Hightown: a granite bowl floating in and out of cloud, nine hundred people, half of them sworn not to know where they came from.
+---
+EVENT roster_turns when roster(aron) and watch(clock) >= nextRoster(hightown) and heard(hightown) < 150 and not crashed(hightown) and not lost(hightown)
+(Increase heard(hightown) by 1.) (Set nextRoster(hightown) to nextRoster(hightown) + 144.)
+---
+// Left alone, Aron finds the station-56 chain himself in the third week, and starts a roster of his own.
+EVENT aron_finds_it when watch(clock) >= 3024 and not roster(aron) and not crashed(hightown) and not lost(hightown) and not toldAll(aron)
+*Word comes along the furrow: Aron Fennimore of Hightown was out on the Drag yesterday with a Keld pilgrim, at the Askew gatepost, and paid the farmer twice over, and went back up the hoist white as wool.*
+(Assert roster(aron).) (Set nextRoster(hightown) to watch(clock) + 144.)
+---
+EVENT grounders_gather when overSocket(hightown) and heard(hightown) < 20 and not toldAll(aron) and not gathering(grounders) and not steadied(grounders) and not crashed(hightown) and not lost(hightown)
+*Bells ring in Hightown's hoist-houses, all three, and go on ringing. The Grounders are going up to the rim: the lake is under them and the roster is too slow, and Aron Fennimore has decided that if the mountain is going home it will go home now.*
+(Assert gathering(grounders).) (Set tellAt(hightown) to watch(clock) + 12.) (grounders to rim_walk) (aron to rim_walk)
+---
+EVENT grounders_tell_all when gathering(grounders) and watch(clock) >= tellAt(hightown) and not crashed(hightown) and not lost(hightown)
+*The bells stop. On Hightown's rim three hundred people look down at the lake, and Aron Fennimore tells them what it is, and they understand; and on the terraces behind them the people who came out to see what the bells were for look down too.*
+(Retract gathering(grounders).) (Assert toldAll(aron).) (Increase heard(hightown) by 500.)
+---
+// Linnet, told, keeps the roster.
+EVENT linnet_keeps when roster(aron) and holdsOrigin(linnet) and at(linnet, unasked_chapel)
+(linnet to grounders_hall)
+---
+EVENT hightown_grounds when heard(hightown) >= 150 and heard(hightown) < 450 and not grounded(hightown) and not crashed(hightown) and not lost(hightown)
+*Hightown is coming down. Not falling: settling, the way a feather settles, but a feather a kilometre across, all afternoon, while every soul in Hornwake stands in the furrow with their mouths open. The Chain piles up in loops under it. At dusk it touches, and the ground takes it with a long sigh, and its lights stay lit.*
+(Assert grounded(hightown).)
+---
+// The charge-holders sleep in the outer room; the sealed door's lock is a tally-chain bar.
+PERSON keepers: two charge-holders, at archive_outer
+Role "charge-holders sleeping before the sealed door". Ancestry human. Numbers 2. Peaceable.
+---
+THING unasked_lock: the tally-chain bar of the sealed door, on unasked_door
+SHUT (blocking). The granite door carved with the Unasked is shut. Its lock is a slot for a tally-chain bar.
+OPEN. The granite door carved with the Unasked stands open.

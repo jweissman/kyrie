@@ -162,3 +162,14 @@ Schedules (a rule per hour per person) are cheap and legible; `Occasion` with `M
 of Lanterns their running order for nothing; `Discovery` with `hidden until` made the keel ladder and the air-bell
 secrets that are real ways; `Promise` gave Fabian's and Perrin's promises their own lines; `Grave` asks before the
 keel and the engine, which is exactly the hesitation those moments want.
+
+## Phase II, 10 December
+
+- Cavel's clue binds through the shared factor herald; the provincial `placed`
+  bundle reads facts, not another city's people or rooms.
+- Tolley's two final choices now carry ordinary relation state into later news.
+  The scene still uses one `Topic` per choice; the dialect has no authored
+  fork/mutually-exclusive answer form, so the guard relation is repeated.
+- The Rector's existing guilty arc is intentionally not rewritten. Tolley's
+  choice changes what public authorship reaches her, while Perrin's exposure
+  and the witness evidence retain their older proofs.

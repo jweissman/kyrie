@@ -1,0 +1,23 @@
+---
+cast: linnet (Linnet Amory), pim (Pim Garnock), eben (Eben Candlish), corve (Squire Lucian Corve)
+id: hume
+title: Half the Hive
+---
+SITUATION stair-done at wax_gallery
+[when stairLit(eben)] [as feature] *The Lantern Stair goes all the way up now, to the Crown, its last course white, and in the white you can find, if you look, a face you know.*
+---
+SCENE linnet-corve with linnet
+> [id linnet_corve] [once] [if you know corve_refused] [when not linnetWillName(linnet) and not leavingBegun()] Tell Linnet about Squire Corve and his twelve years of drawings
+*'Corve.' She knows the name. 'He writes to the keeper every spring. Old Garnock used to read his letters out to us in the Crown, the drawings especially; they're better than anything in the Brow. Every leg-hair. And every spring he asks to be named, and every spring Elspet says no, because he's a lowland lord, and lowland lords own things.' She frowns. 'He's never asked me. I've only been keeper since Lady Day.' She thinks. 'If he gave up whatever he's doing at Larkhill, and if he gave the land, freely, so that whatever nested there was nobody's,' and she looks at the Mother. 'I'd name him myself. Elspet can't stop the keeper. A man who has drawn every hair on a Sister's leg for twelve years is more of the Comb than half the Escort.'*
+(Assert linnetWillName(linnet).)
+---
+SCENE pim-daughters with pim
+> [id pim_daughters] [when not leavingBegun()] Ask Pim about the Daughters
+PIM (CONT'D). Three princess cells. One's the Brecks', one's the Candlishes', one's the Ashdowns'. Every queen-cell has a household to watch it, it's an honour.
+*He swallows.*
+PIM. When the Mother goes, the first princess out pipes; you can hear it all through the Comb. And the others answer from inside their cells, because they're not out yet. And then the first one goes to their cells and stings them through the wax.
+*He looks at his bowl.*
+PIM. That's how it's always been. One queen.
+*He lowers his voice.*
+PIM. Unless the other cells are caged. Then she can't get at them, and the second one comes out and leaves with some of the bees: a cast, a little Leaving. Old Garnock did it once. Everybody said it was unnatural.
+(learn cages_known)

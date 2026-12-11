@@ -1,0 +1,31 @@
+---
+cast: qu_mother (Mother Quorn), qu_fence (Quorn's salvage men)
+id: quittance
+title: Quittance
+---
+SITUATION qu-coin-hint at cellar_arcade
+[id qu_coin_hint] [unless quCoinFound] *At the end of the arcade, a queue-stone rocks underfoot. Its underside is green with old bronze.*
+[id qu_count_exchange] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board has been set beside the old Exchange queue. The clerk now asks for a name before he asks what is owed.*
+[id qu_ash_broken] [when befell(ash_broken)] *The board is gone. The queue has become a queue again, with all its usual arguments.*
+[id qu_ash_triumphs] [when befell(ash_triumphs)] *The Exchange has shut its doors. A clerk reads its debtors into the street from a grey board.*
+---
+EVENT qu_mother_falls when at(qu_mother, cellar_arcade) and not able(qu_mother) and (not able(qu_fence) or routed(qu_fence)) and assails(qu_fence, party)
+*The salvage men drop their hooks. Quorn takes one last look at the queue-stone and goes up the steps alone.*
+(Assert befell(quorn_broken).)
+---
+SCENE qu-ri-oath with garrity
+> [id qu_ri_oath] [once] [unless quGift] [when befell(company_sworn_ri)] Tell Captain Garrity the company is sworn to the Rì
+*Garrity enters the company in the brigade's muster book.*
+CAPTAIN. The Phoenix will call you unpaid. The Rì will know where to find you.
+(quGift) (3 gold more)
+---
+SCENE qu-ash-oath with cray
+> [id qu_ash_oath] [once] [unless quRejected] [when befell(company_sworn_ash)] Tell Cray the company is sworn to the Ash
+*Cray draws a line through the company's account.*
+PENNINGTON (and withholds your advance). The Sovereign does not insure a seat that has not been built.
+(quRejected) (Assert refusesService(cray, actor).)
+---
+SCENE qu-board with tench
+> [id qu_board] [once] [if you hold ash_tally] [unless quBoardRead] Show Tench the company's grey board
+*Tench sets the board against the queue-stone. The name in the twelfth column matches no surety on the Exchange roll. He breaks the slate into the coal scuttle.*
+(quBoardRead) (Spend ash_tally from actor.)

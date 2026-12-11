@@ -1,0 +1,44 @@
+---
+id: hume
+title: Half the Hive
+---
+// ── The Apron and the Scenting House ──────────────────────────────────────────────────────────────────────────────
+PERSON elspet: Elspet Garnock, at scenting_room
+Role "the Scent-warden: a small exact woman with a stained apron and very clean hands, who smells overwhelmingly of the Comb".
+Ancestry human. Peaceable. Pronouns she. Manner stoic.
+*A small woman at the stone basin looks at you over her spectacles, and then, deliberately, leans close and smells you: hair, throat, hands.*
+ELSPET (she says). Lowland. Woodsmoke, sheep, somebody else's soap. Nothing of ours.
+*She wipes her hands.*
+ELSPET. Two coin and I'll make you smell like a cousin for a day. The Sisters won't know you from a Hume child. They'll know you the day after, so come back.
+AGAIN:
+*Elspet leans in and smells you, out of habit, and nods.*
+---
+// The Apron's market: food, of the Comb's kind.
+PERSON doll: Doll Rowntree, at apron
+Role "a stallholder by the troughs, with a griddle, a fly-whisk, and forearms like hams". Ancestry human.
+Peaceable. Pronouns she. Manner jovial. Sells rations for 1 coin from 20. Sells bee_bread for 1 coin from 6.
+DOLL (says the woman at the griddle). Honey-cake, bee-bread, comb on a leaf, mead by the horn, (beat) and brood, fried, hot, the best in the Brow, a coin the cone. Go on. The Escort eat it every night and they're the handsomest men in the Wold.
+*She laughs until she has to hold on to the trough.*
+AGAIN:
+*Doll Rowntree waves her fly-whisk at you.*
+DOLL (CONT'D). Hungry?
+---
+SCENE doll-brood with doll
+> [id doll_brood] [once] Ask Doll Rowntree why the Escort eat fried brood
+DOLL (CONT'D). Because it's drone brood, love.
+*She flips a cone of it on the griddle: little pale curls in golden wax, crackling.*
+DOLL. Drones. Lads. Born to do nothing but follow the princess up the Toot. Fed and pampered and good for nothing else, and then turned out, come the autumn.
+*She grins.*
+DOLL. So we feed the Escort on drones. They think it's a compliment.
+*She shrugs.*
+DOLL. Might be. Might not. It's been done since before the Comb, and nobody's ever said which.
+> [id doll_who] [when not leavingBegun()] Ask Doll Rowntree who is going
+DOLL (CONT'D). Me? Staying. I've a griddle that weighs more than me and the Mother's got no use for brood fried or otherwise.
+*She fans the coals.*
+DOLL. My sister's going. My boy's going. Searcher, he is, like his dad was.
+*She fans harder.*
+DOLL. He's twenty-two. You can't keep them.
+*She does not look up for a while.*
+---
+SITUATION apron-after at apron
+[when leavingBegun()] *The Apron is too quiet. The Sisters still come and go overhead, but thinly, a stream where there was a river; half the stalls are bare boards; and the people who are left stand about in twos and threes, not talking much, looking up at the Comb as if it were somebody's house after a funeral.*

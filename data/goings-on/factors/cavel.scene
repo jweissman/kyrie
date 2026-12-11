@@ -1,0 +1,32 @@
+---
+id: factors-cavel
+title: The copyist with the bell rubbing
+description: A recurring witness placed beside the factor who buys old bronze, before Merrowdale, Low Water and the other roads the Exchange serves.
+---
+PERSON cavel: Brother Cavel, at taproom
+Role "a copyist who buys and sells old rubbings, including marks in bronze". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+GREETS:
+*Brother Cavel has a small hand-press open on the taproom table. He lifts a wet sheet with a curved tooth and a seven-pointed star.*
+*The edge of a name has been ground away.*
+CAVEL. I have sold this mark three times. Nobody has yet sold me what it is.
+---
+SCENE cavel-rubbing with cavel
+> [id cavel_mark] [once] Ask Brother Cavel what the rubbing came off
+CAVEL. Bronze, once a bell. Nine pieces, nine keepers, one priory that never wanted the borrower's word written down.
+*He dries the sheet between two leaves.*
+CAVEL. The factor knows weight. I know who copied the mark. We are both short of one thing.
+(learn bell_borrowing)
+> [id cavel_road] [if you know bell_borrowing] [once] Ask Cavel where the pieces went
+CAVEL. Along the priory way, toward Bell Landing. A novice came this way barefoot last winter. I would take her with the same seriousness I take a missing bell.
+*He writes one word on the back of the rubbing: RETURN.*
+(learn bell_road)
+> [id cavel_return] [once] [when knows(actor, bell_road) and not knows(actor, cavel_returns) and not knows(actor, cavel_keeps)] Tell Cavel to go with you to Bell Landing and answer Mara Venn
+CAVEL. I left because the priory wanted one witness. I could be one again.
+*He folds the press carefully, though he does not set it out for sale.*
+CAVEL. Ask me by the gate. If I can still say it there, I will say it.
+(learn cavel_returns)
+> [id cavel_keep] [once] [when knows(actor, bell_road) and not knows(actor, cavel_returns) and not knows(actor, cavel_keeps)] Ask Cavel to keep copying the marks and let Mara go without him
+CAVEL. A coward's archive. Perhaps. A witness outside the room is still a witness when the room is gone.
+*He turns the wet sheet toward the next dry page.*
+CAVEL. I will copy every sheet. I will not guard her.
+(learn cavel_keeps)

@@ -1,0 +1,68 @@
+---
+cast: ds_fire (the Fire)
+id: quittance
+title: Quittance
+description: The Descent: the cellar stair and the flue, the heat of the Glass City, the glass men who audit, the Strongroom and the Founders' Policy, and the Fire at the Hearth Below.
+---
+THING ds_mood: the Fire's temper, at hearth_below is scenery
+DS-OWED. The Fire holds still, as a creditor does who has opened his book on the table. The heat in the hall is the heat of a sum.
+DS-LONELY. The coal has drawn in, and the heat with it. The Fire is not weighing you now; it is listening, and it has not done that in a long time.
+DS-TENDER. The ash is soft and low and the coal is rosy, like a hearth at the end of a night with company. The Fire has put its ledger away.
+DS-WARY. The Fire has stopped looking at your faces. It is looking at the walls, and the doors, and the stair you came by, and the heat has begun to climb.
+DS-WRATHFUL. The white ash is lifting off the floor of the hall. The Fire has stood up.
+---
+EVENT ds_sit_counts when ds_sat(party) > ds_satcounted(party) and ds_satcounted(party) < 3
+(Increase ds_accord(party) by 1.) (Increase ds_satcounted(party) by 1.)
+---
+EVENT ds_sit_fed when ds_sat(party) >= 3 and not fireFed(party)
+THE FIRE (to itself). Three hours. Present for three hours.
+*It writes it down somewhere, and you cannot see where.*
+(fireFed)
+---
+EVENT ds_read_a_counts once when ds_read(party) >= 4
+THE FIRE. Four hundred. I knew the Aldens. I had not known they were four.
+(Increase ds_accord(party) by 2.) (fireFed)
+---
+EVENT ds_read_b_counts once when ds_read(party) >= 11
+*The last name is read. The Fire is quiet for as long as it takes a candle to burn down.*
+FIRE. Eleven hundred and four. You have missed one. It is the clerk. He is behind you.
+(Increase ds_accord(party) by 3.)
+---
+EVENT ds_m_wrath when ds_slight(party) >= 3 and not fireWrathful(party)
+THE FIRE. Enough.
+*It does not raise its voice. The ash goes up in a column to the roof, and the hall is full of the light of a city burning. The Burning has begun.*
+(fireWrathful) (ds_mood is ds_wrathful) (Retract tolerates(ds_fire, party).) (Assert assails(ds_fire, party).)
+---
+EVENT ds_m_wary when ds_slight(party) >= 1 and ds_slight(party) < 3 and not fireWrathful(party) and not state(ds_mood, ds_wary)
+(ds_mood is ds_wary)
+---
+EVENT ds_m_tender when ds_slight(party) == 0 and ds_accord(party) >= 5 and not fireWrathful(party) and not state(ds_mood, ds_tender)
+(ds_mood is ds_tender)
+---
+EVENT ds_m_lonely when ds_slight(party) == 0 and ds_accord(party) >= 2 and ds_accord(party) < 5 and not fireWrathful(party) and not state(ds_mood, ds_lonely)
+(ds_mood is ds_lonely)
+---
+EVENT ds_m_owed when ds_slight(party) == 0 and ds_accord(party) < 2 and not fireWrathful(party) and not state(ds_mood, ds_owed)
+(ds_mood is ds_owed)
+---
+EVENT ds_accord_cap when ds_accord(party) > 10
+(Set ds_accord(party) to 10.)
+---
+// What the Fire gives, and lets.
+SITUATION ds-ask-leave with ds_fire
+> [id ds_ask_leave] [if fireHeard] [unless fireWrathful] [unless ds_leave] [when ds_accord(actor) >= 3] Ask the Fire for leave to go through its house unburned
+THE FIRE. You have sat in my house. A guest does not burn in it.
+*The heat goes off your skin as though a door had been shut. It will not hurt you in the Glass City now.*
+(2 minutes) (ds_leave)
+> [id ds_ask_flue] [if fireHeard] [unless fireWrathful] [unless ds_flue_asked] [when ds_accord(actor) >= 2] Ask the Fire to let you climb the First Flue
+THE FIRE. Go up. It is my flue. It was the way my guests came and went.
+*High above, in the flue, an iron damper that has been shut for ninety-four years draws back with a sound like a long breath let out.*
+(2 minutes) (ds_flue_asked) (ds_flue_gate is ds_drawn)
+> [id ds_ask_coals] [if fireHeard] [unless fireWrathful] [if from day 7] [unless ds_coals_given] [when (fireTerms(actor) or fireFed(actor))] Ask the Fire for coals to carry home to the hearths
+*The Fire draws two coals out of itself like a man taking coins from a purse.*
+FIRE. Lent. To be returned. Do not let them out. It will know, and it will mind.
+(5 minutes) (ds_coals_given) (Increase quantity(actor, coal) by 2.) (Set coalExpires(actor) to watch(clock) + 144.)
+---
+EVENT ds_slain when dead(ds_fire) and not fireSlain(party)
+*The Fire goes out. It goes out as a hearth does at the end of a long day, patiently, the last coal last: and all through the city, in a thousand grates, a red eye closes.*
+(fireSlain)

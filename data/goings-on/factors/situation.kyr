@@ -4,6 +4,10 @@ Module factors "The factor who buys old bronze" {
   Place taproom "The taproom" is room.
   Entity keeper: group "Whoever keeps the inn".
   Entity rumour: fact "A factor at the inn buys old bronze by the pound and asks no questions: bells, weir-metal, green fittings from the plough.".
+  Entity bell_borrowing: fact "Brother Cavel has seen the marks by which the borrowed pieces of one bell may be known.".
+  Entity bell_road: fact "The bell's missing pieces travelled by the old priory road toward Bell Landing.".
+  Entity cavel_returns: fact "Brother Cavel chose to return and answer Mara Venn.".
+  Entity cavel_keeps: fact "Brother Cavel chose to preserve the copies and let Mara go without him.".
   Initially Assert established(rumour).
   // Where the carter is once gone: on the south road, with the cart, a place like another and not a flag. The
   // yard gate opens on it; a company that follows finds the road, and, a day on, nothing it can overtake.

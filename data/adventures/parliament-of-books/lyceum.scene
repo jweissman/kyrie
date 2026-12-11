@@ -1,0 +1,59 @@
+---
+cast: bet (Bet Kettering), heron (a grey heron), almanack (the Almanack)
+id: calamy
+title: A Parliament of Books
+description: The Lyceum on Gannet Hill: the Rounds, the Archivist in her tower, the Chained Room and the books in it, the Provost, the cook, the disputation, and a heron.
+---
+PERSON quarles: Ottoline Quarles, at quarles_room
+Role "Archivist of the Lyceum". Ancestry human. Calling mage. Level 9. Background archivist. Peaceable.
+Manner acerbic. Pronouns she.
+OTTOLINE (says the old woman by the window) (without turning). You knocked twice. Good. Nobody knocks twice any more. Sit where you like, but don't sit on Pollexfen, he's under the cushion.
+*She turns her white eyes toward you, a little to one side.*
+OTTOLINE. Ottoline Quarles. I was the Archivist when your grandmother was born, I expect. I still am. Nobody has had the nerve to tell me otherwise.
+---
+// ── The Chained Room. ──
+THING chained_lock: the lock on the iron-bound door, on chained_door
+LOCKED (blocking). The iron-bound door of the Chained Room is locked. The Provost keeps the key.
+OPEN. The iron-bound door of the Chained Room stands unlocked.
+Change pick "Pick the lock of the Chained Room" from locked to open needing lockwork.
+---
+// The codex that chooses its readers: it opens for one who has read aloud to someone who could not read.
+THING codex: the Ambery Codex, at chained_room
+CLASPED. A thick old codex with brass clasps lies on its stand. The clasps are shut.
+OPENED. The Ambery Codex lies open on its stand, at its last leaf.
+---
+THING roof_leak: the leak over the Catalogue, at chained_room
+DRIPPING. Water drips from the ceiling into a bucket beside the Catalogue; the floor round the bucket is dark with old wet.
+MENDED. Where the leak was, a patch of new lead on the ceiling, and the bucket upside down.
+Change mend "Get up into the roof and stop the leak with the tarpaulin and a slate" from dripping to mended needing climbing.
+---
+PERSON provost: Provost Lucan Fairweather, at provost_room
+Role "Provost of the Lyceum". Ancestry human. Background scholar. Peaceable. Manner proud. Pronouns he.
+*A handsome silver-haired man in a velvet gown rises from behind a desk with nothing on it.*
+PROVOST (CONT'D). Fairweather. Provost. If you are a benefactor, sit down; if you are a parent, sit down and do not shout; if you are from the Imprimatur, I have nothing to say until I have spoken to my solicitor.
+---
+SITUATION buttery-scene at buttery
+*A stone-flagged buttery with a hatch onto the schoolroom, barrels of small beer, loaves, a great empty cheese-board with a knife on it, and on a nail by the hatch a penny almanack. A large floury woman is scrubbing the board as if it had insulted her.*
+---
+PERSON bunce: Mistress Bunce, at buttery
+Role "cook of the Lyceum". Ancestry human. Background chef. Peaceable. Manner acerbic. Pronouns she.
+MISTRESS (CONT'D). If you've come for bread, there's bread. If you've come for cheese, there isn't, and that's not my fault, and I'll thank you not to look at me like that.
+---
+// The students and their heron.
+PERSON students: the students on the lawn, at quad
+Role "young gentlemen and ladies of the Lyceum, in gowns". Ancestry human. Numbers 6. Peaceable.
+Manner cheerful.
+*A student lying on the lawn with a book over his face lifts the book.*
+STUDENTS (CONT'D). Hullo. Are you a Fellow? No? Thank God.
+---
+EVENT heron_rests when cheeseSettled(bunce) and not heronSettled(bet)
+*On the Lyceum lawn a grey heron with a brass ring on its leg stands on one leg among the students, being fed cheese rind, and does not go down to the Hithe any more.*
+(Assert heronSettled(bet).) (heron to quad)
+---
+SITUATION bet-settled at quay
+[when heronSettled(bet)] *Bet Kettering is crying her fish with her whole basket intact and an expression of deep suspicion, as if she expected it to be otherwise.*
+---
+// The disputation, on the third day at three in the schoolroom.
+SITUATION schoolroom-scene at schoolroom
+[id schoolroom_scene] [when not disputing()] *A long high room with benches in tiers and a pulpit at each end, facing each other like two people about to quarrel. Chalked on the board between them: WHETHER A BOOK BE ITS TEXT OR ITS BODY. THIRD DAY, AT THREE. WAGERS TO THE BUTTERY.*
+[id disputation] [when disputing()] *The schoolroom is packed. In one pulpit Doctor Wace, a Grammarian, small and fierce, is crying that a book is its text and nothing else: burn the paper, the poem lives in the next copy; burn every copy and it lives in the mind; the body is a coat. In the other Doctor Holloway, a Codicologist, large and calm, answers that a text is a ghost and a book is a thing: this binding, this hand, this coffee-stain, this one copy and no other. The students roar and bet.*

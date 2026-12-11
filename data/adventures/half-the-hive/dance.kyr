@@ -13,21 +13,10 @@ Module hume "Half the Hive" {
   Initially Set tally(far_brow) to 3. Initially Set tally(chalk_dell) to 2. Initially Set tally(gallowtree) to 1. Initially Set tally(larkhill) to 0.
   Initially Assert dancesFor(kestrel, far_brow). Initially Assert dancesFor(hannet, gallowtree). Initially Assert dancesFor(moss, chalk_dell).
   Relation sistersDell(place).
-
   // Where the Leaving camps at each, and the bivouac in the lindens.
   Relation siteRoom(place, place).
   Initially Assert siteRoom(gallowtree, gallow_knoll). Initially Assert siteRoom(chalk_dell, dell_floor).
   Initially Assert siteRoom(larkhill, chantry_yard). Initially Assert siteRoom(far_brow, far_hollow). Initially Assert siteRoom(high_wold, honey_oak).
-
-  // ── The Dancing Hall, as it leans ─────────────────────────────────────────────────────────────────────────────────
-  Observe hall_far at dancing_hall as sign when not leavingBegun() and tally(far_brow) > 0 "For the Far Brow, east over the moor, a long waggling run straight toward the window and a little left, a day's distance: {tally(far_brow) in words} dancing it.".
-  Observe hall_dell at dancing_hall as sign when not leavingBegun() and tally(chalk_dell) > 0 "For the Chalk Dell, south-east: {tally(chalk_dell) in words}.".
-  Observe hall_gallow at dancing_hall as sign when not leavingBegun() and tally(gallowtree) > 0 "For the Gallowtree, a short run west, two hours: {tally(gallowtree) in words}.".
-  Observe hall_lark at dancing_hall as sign when not leavingBegun() and tally(larkhill) > 0 "For Larkhill, west, toward the lowland: {tally(larkhill) in words}.".
-  Observe hall_sisters at dancing_hall as feature when not leavingBegun() "The Searchers do not dance alone. On the upper slope, where the wax is darkest, Sisters dance too, the bees' own scouts, huge and fast and silent, running their lines and turning; and where a Sister dances, the people watching go quiet and lean to read her.".
-  Observe hall_quorum at dancing_hall as sign when committed() and not leavingBegun() "Something has changed in the hall. The dancers have stopped arguing. Every run on the slope, bee and human, goes the same way now, over and over, and the hum has gone up and up until the wax buzzes under your bare feet. She will go at noon.".
-  Observe hall_empty at dancing_hall when leavingBegun() "The Dancing Hall is empty. The marks of this week's dances are the newest on the walls, pale and sharp among the old ones.".
-
   // ── Kestrel Dunn, Wardmistress of the Searchers ───────────────────────────────────────────────────────────────────
   Person kestrel "Kestrel Dunn" at dancing_hall {
     Role "the Wardmistress of the Searchers, lean and brown, two fingers short on her left hand" when not leavingBegun().
@@ -73,7 +62,6 @@ Module hume "Half the Hive" {
   Item cake_gallow "a cake of Brow wax" is wax_cake at limbo. Item cake_dell "a cake of Brow wax" is wax_cake at limbo. Item cake_lark "a cake of Brow wax" is wax_cake at limbo.
   Item cake_far "a cake of Brow wax" is wax_cake at limbo. Item cake_far2 "a cake of Brow wax" is wax_cake at limbo.
   Discovery merrit_aunt "Hannet Coke's aunt, Merrit Coke, went with the seventh Leaving to the Gallowtree eighty-one years ago.".
-
   // The company's dance.
   Relation partyDances(place).
   Query dancedAny() means partyDances(?s).
@@ -96,15 +84,6 @@ Module hume "Half the Hive" {
     On success { Retract partyDances(old). Decrease tally(old) by 1. Assert partyDances(dest). Increase tally(dest) by 1. }
     Result "You stop running the old line and run the new one, and the Searchers who knew your first dance look at each other.".
     Otherwise "Your feet keep finding the old line. Try again when you have your breath.".
-  }
-
-  // ── Hannet Coke ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Person hannet "Hannet Coke" at dancing_hall {
-    Role "the oldest of the Searchers, small and brown and bent, sitting on the slope with her stick across her knees" when not walked(hannet).
-    Role "the oldest of the Searchers, small and brown and bent, sitting on a fleece with her stick across her knees and two wax bees on a cord round her neck" when walked(hannet).
-    Ancestry human. Peaceable. Pronouns she. Manner cheerful.
-    Greets "A tiny old woman sitting on the slope pats the wax beside her. 'Sit, sit, you'll slide. You're Kestrel's new legs? Good. Mine are seventy and they've struck. Two hours and then they sit down wherever they are and won't get up for anybody.' She laughs, a startling young laugh.".
-    Greets again "Hannet pats the wax beside her. 'Sit.'".
   }
   Relation hannetStopped(group). Relation hannetToldRot(group).
   Topic hannet_why with hannet "Ask Hannet why she dances for the Gallowtree" when dancesFor(hannet, gallowtree) {
@@ -135,15 +114,6 @@ Module hume "Half the Hive" {
     On success { Assert dancesFor(hannet, dest). Increase tally(dest) by 1. }
     Result "Hannet gets up on her stick, and goes to the slope, and watches you run your line twice, with her head on one side; and then she runs it herself, very short, very slow, every waggle exact, an old woman's dance, and the Searchers round the walls stop talking to watch her do it.".
   }
-
-  // ── Moss Ashdown ──────────────────────────────────────────────────────────────────────────────────────────────────
-  Person moss "Moss Ashdown" at dancing_hall {
-    Role "a Searcher, nineteen, freckled, with a boar-spear he will not put down" when not mossHurt(moss).
-    Role "a Searcher, nineteen, freckled, with his arm and side bound up in bloody linen" when mossHurt(moss).
-    Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. Manner jovial.
-    Greets "A freckled boy with a boar-spear grins at you. 'You're the lowlander? I'm Moss. I'm dancing for the Dell. Best place in the Wold, the Dell: dry as a bone, warm as an oven, faces south, and the brocks are in it, which means there's nothing else is.' He hefts the spear. 'There'll be nothing in it at all, once I've been.'".
-    Greets again "Moss raises his spear to you.".
-  }
   Relation mossHurt(group). Relation mossWaits(group). Relation mossWent(group).
   Topic moss_brocks with moss "Ask Moss what he means to do about the brocks" when not mossHurt(moss) and not brocksSafe() and not mossWent(moss) {
     Says "'Kill them.' He says it the way you would say you were going to mend a gate. 'There's two. Sows, both, big as ponies. I'll go in at first light the day after the Calling, when they're sleepy, with this,' the spear, 'and there'll be a song about it in every comb in the Wold. Kestrel lost two fingers there. I'll bring her two claws.' He looks at you to see if you are impressed. Under the grin he is very young and a little white.".
@@ -166,7 +136,6 @@ Module hume "Half the Hive" {
   Topic moss_hurt with moss "Sit with Moss a while" when mossHurt(moss) once {
     Says "He is lying in the Mellors' cell because it was nearest, with Agnes Mellor sponging his side, and he is not grinning. 'There's no song,' he says. 'Is there. There's no song about the one who got carried home.' He can't go with the Leaving now; he can't walk. He knows. He turns his face to the wax.".
   }
-
   // ── When she goes ─────────────────────────────────────────────────────────────────────────────────────────────────
   // Called to a place, by quorum after the Calling, by the flask, or at noon on the fourth day by the most dances or none.
   Relation calledTo(place). Measure calledAt(place).
@@ -180,18 +149,12 @@ Module hume "Half the Hive" {
   Relation flaskCalled(place).
   Rule called_told at dancing_hall when committed() and not spread(called_told) says "On the slope every dance, bee and human, runs the same way now, over and over. The Searchers stand up one by one along the walls. Kestrel Dunn says, not loudly, 'That's it, then.'" { Assert spread(called_told). }
   Entity called_told: fact "the dance agreed".
-
   // She goes, between eleven and three, at least half an hour after she is called.
   Relation left(place). Measure leftDay(place).
   Query leavingBegun() means left(?s).
   Query leftNight() means leavingBegun() and (day(clock) == leftDay(hume_wold) and hour(clock) >= 20 or day(clock) == leftDay(hume_wold) + 1 and hour(clock) < 6).
   Query flightDay() means leavingBegun() and day(clock) >= leftDay(hume_wold) + 2.
-  Rule she_goes when calledTo(?s) and hour(clock) >= 11 and hour(clock) < 15 and watch(clock) >= calledAt(hume_wold) + 3 and not leavingBegun() {
-    Assert left(?s). Set leftDay(hume_wold) to day(clock). }
-  Rule leaving_seen when leavingBegun() and within(party, hume_brow) and not spread(leaving_seen) says "It begins as a change in the hum: up, and up, a whole octave, until the gorge rings with it like a struck bell. Then out of every door and crack and window of the Comb at once, the Sisters pour. Not in streams: in a flood, a brown roaring flood, filling the air of the gorge from wall to wall, so many and so loud that the sun goes dim and you cannot hear yourself shout. They boil up over the lip of the Brow in a column a quarter of a mile wide. Somewhere in the middle of it, invisible, is the Mother. And down the foot stair, out of the doors, with bundles on their backs and veils on their heads and little bells tied on their wrists so as not to lose each other, come the people who are going: two hundred of them, walking fast, not looking back, while the people who are staying stand at the troughs and on the Apron and in the doorways and watch them go. At the foot of the stair the keeper of the Leaving looks back once, at you, and lifts a hand: come, if you are coming. Behind you, up in the Comb, three cells hang in a quiet gallery with a night to wake in." { Assert spread(leaving_seen). }
-  Rule leaving_heard when leavingBegun() and inWold() and not within(party, hume_brow) and not spread(leaving_seen) says "From the direction of the gorge comes a sound like the sea getting up, and then the whole sky over the Brow goes brown, and moves." { Assert spread(leaving_seen). }
   Entity leaving_seen: fact "the Leaving seen".
-
   // Walking with it: from Hume Brow or Smoke End, on the day it goes, in the afternoon.
   Relation walkedWith(group).
   Query walkable(s: place) means left(s) and distinct(s, far_brow) and day(clock) == leftDay(hume_wold) and hour(clock) < 17.

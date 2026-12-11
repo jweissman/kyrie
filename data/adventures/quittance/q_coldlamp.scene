@@ -1,0 +1,121 @@
+---
+cast: wynne (Perpetua Wynne), gudgeon (Foreman Gudgeon), threlfall (Amos Threlfall), mallow (Ned Mallow), hesketh (Old Hesketh)
+id: quittance
+title: Quittance
+description: The Cold-Lamp Demonstration: Perpetua Wynne's lamps are to be shown to the Offices on the fourth day at three, each holds a spark that must be vented nightly, and the Gas Company needs them to fail.
+---
+// The day foreman minds the yard by day; the stokers go where the whistle puts them.
+EVENT cl_gudgeon_in when cl_h_foreman() and at(gudgeon, ?p) and distinct(?p, gas_yard)
+(Retract at(gudgeon, ?p).) (gudgeon to gas_yard)
+---
+EVENT cl_gudgeon_out when not cl_h_foreman() and at(gudgeon, gas_yard)
+(Retract at(gudgeon, gas_yard).) (gudgeon to nowhere)
+---
+EVENT cl_mallow_in when cl_h_day() and at(mallow, ?p) and distinct(?p, retort_house)
+(Retract at(mallow, ?p).) (mallow to retort_house)
+---
+EVENT cl_mallow_swap when cl_h_swap() and at(mallow, ?p) and distinct(?p, gas_yard)
+(Retract at(mallow, ?p).) (mallow to gas_yard)
+---
+EVENT cl_mallow_off when cl_h_night() and at(mallow, ?p) and distinct(?p, nowhere)
+(Retract at(mallow, ?p).) (mallow to nowhere)
+---
+EVENT cl_dace_in when cl_h_night() and at(hesketh, ?p) and distinct(?p, retort_house)
+(Retract at(hesketh, ?p).) (hesketh to retort_house)
+---
+EVENT cl_dace_swap when cl_h_swap() and at(hesketh, ?p) and distinct(?p, gas_yard)
+(Retract at(hesketh, ?p).) (hesketh to gas_yard)
+---
+EVENT cl_dace_off when cl_h_day() and at(hesketh, ?p) and distinct(?p, nowhere)
+(Retract at(hesketh, ?p).) (hesketh to nowhere)
+---
+EVENT cl_threlfall_board when cl_afternoon_four() and at(threlfall, ?p) and distinct(?p, board_room)
+(Retract at(threlfall, ?p).) (threlfall to board_room)
+---
+EVENT cl_threlfall_steps when cl_h_day() and not cl_afternoon_four() and at(threlfall, ?p) and distinct(?p, round_steps)
+(Retract at(threlfall, ?p).) (threlfall to round_steps)
+---
+EVENT cl_threlfall_home when not cl_h_day() and hour(clock) != 17 and at(threlfall, ?p) and distinct(?p, nowhere)
+(Retract at(threlfall, ?p).) (threlfall to nowhere)
+---
+EVENT cl_dim when state(cl_rack, bright) and watch(clock) >= cl_ventedAt(wynne) + 156
+(cl_rack is sickening)
+---
+THING cl_firedoor: the boiler's fire-door, at retort_house
+CHAINED. The great boiler's fire-door is chained shut with a company padlock, and a card tied to the chain says TO BE OPENED BY THE STOKER ON DUTY ONLY.
+OPEN. The fire-door hangs open on the great boiler's white heart.
+---
+EVENT cl_boiler_roars once when cl_boiled(wynne)
+*A long way across the Gasworks yard the gasometer rides up its guides as if it had been given a key. The Company's engineer opens the relief, and a flame twenty feet high stands on the relief-stack for a quarter of an hour, with no smoke at all. Every pilot-light in the Quarter, for a moment, leans toward the retort-house.*
+(cl_slighted_gasco) (Decrease regard(gasco) by 1 or to nothing.)
+---
+SITUATION cl-wharf-freed at round_furnace
+[when cl_freed(wynne)] *The warm bricks of the furnace-mouths are warmer than they were, and one of them has a shine on it, like a chestnut.*
+---
+// ── The Gas Company, and what moves it ──────────────────────────────────────────────────────────────────
+EVENT cl_notice_up when day(clock) == 4 and hour(clock) >= 12 and not cl_noticeUp(wynne) and not cl_stopped()
+*At noon a stoker in a Company cap nails a notice to the door of the demonstration hall: CLOSED PENDING EXAMINATION OF VAPOURS, BY ORDER OF THE GAS COMPANY'S INSPECTORATE. The stoker does not look at anyone while he does it.*
+(Assert cl_noticeUp(wynne).)
+---
+// ── The demonstration ───────────────────────────────────────────────────────────────────────────────────
+EVENT cl_d_exposed when cl_demo_due() and not cl_demoDone(wynne) and cl_exposed(wynne)
+*At three o'clock the Offices send word that they will not be attending. The hall is empty. The Gas Company, which does attend, is gracious about it. The Lamp-house's books are sealed; Perpetua Wynne is seen going out of the front door with a canvas apron over her arm.*
+(Assert cl_demoDone(wynne).) (Assert cl_gaswon(wynne).) (Assert cl_ruined(wynne).)
+---
+EVENT cl_d_confess when cl_demo_due() and not cl_demoDone(wynne) and cl_freed(wynne) and cl_stage(wynne) >= 1
+*At three o'clock the Offices sit on the benches, and Perpetua Wynne walks to the platform and does not light a lamp.*
+PERPETUA. These are glass. They were lit by something I kept in a jar. It is not in them now. I will not light them again, and I will tell you what it was.
+*She tells them. Mr Prewitt's daughter, in the second row, writes it all down. The Gas Company's Chairman, who has been looking forward to this afternoon for a month, finds that he has no appetite for it. The Smokeless Ordinance is referred to a committee.*
+(Assert cl_demoDone(wynne).) (Assert cl_confessed(wynne).)
+---
+EVENT cl_d_dark when cl_demo_due() and not cl_demoDone(wynne) and cl_freed(wynne)
+*At three o'clock the Offices sit on the benches and Perpetua Wynne throws the word, and a hundred lamps do nothing at all. She looks at the ceiling, and then, which is worse, at the Offices.*
+PERPETUA. Someone has been in.
+*The Gas Company sends her a basket of fruit.*
+(Assert cl_demoDone(wynne).) (Assert cl_gaswon(wynne).) (Assert cl_ruined(wynne).) (cl_slighted_wynne)
+---
+EVENT cl_d_refuse when cl_demo_due() and not cl_demoDone(wynne) and cl_stage(wynne) == 1
+*At three o'clock the Offices sit on the benches, and Perpetua Wynne comes out on to the platform, and says that she is very sorry, and that she will not light them. She does not say why. She goes back to the laboratory and shuts the door, and the Gas Company, with great delicacy, shows the Offices a gas chandelier it happens to have brought.*
+(Assert cl_demoDone(wynne).) (Assert cl_refused(wynne).)
+---
+EVENT cl_d_blocked when cl_demo_due() and not cl_demoDone(wynne) and cl_noticeUp(wynne) and not cl_stopped()
+*At three o'clock the Offices stand on the step reading a notice, and the Gas Company's Inspectorate regrets that the hall cannot be opened until the vapours have been examined, which will be some weeks. Lord Gaunt-Halloran, who has come in his best coat, is very sorry. Perpetua Wynne, behind the door, does not come out.*
+(Assert cl_demoDone(wynne).) (Assert cl_gaswon(wynne).) (Assert cl_ruined(wynne).)
+---
+EVENT cl_d_sick when cl_demo_due() and not cl_demoDone(wynne) and not state(cl_rack, bright)
+*At three o'clock the Offices sit on the benches and Perpetua Wynne throws the word, and a hundred lamps come up the colour of weak tea, whine, and begin to go out along the front row, one after another, as if the dark were being passed down a line. The Gas Company applauds. It is a very short ovation, and perfectly sincere.*
+(Assert cl_demoDone(wynne).) (Assert cl_gaswon(wynne).) (Assert cl_ruined(wynne).)
+---
+EVENT cl_d_open when cl_demo_due() and not cl_demoDone(wynne) and cl_stage(wynne) == 2
+*At three o'clock Perpetua Wynne throws the word, and a hundred lamps come up white and still. The Offices applaud.*
+WYNNE (says Wynne) (over it). These are the last I shall make like this. The next will have a door.
+*She holds up a drawing. The Phoenix's Chief Underwriter, in the front row, who has not smiled in six years, writes something and underlines it. The Smokeless Ordinance is read a fourth time, with a rider for the lamps.*
+(Assert cl_demoDone(wynne).) (Assert cl_adopted(wynne).) (Assert cl_adoptedOpen(wynne).) (Assert cl_ordinanceTight(wynne).)
+---
+EVENT cl_d_adopt when cl_demo_due() and not cl_demoDone(wynne)
+*At three o'clock Perpetua Wynne throws the word, and a hundred lamps come up white and still, and the Offices applaud as one applauds a thing that will save money. The Phoenix orders three hundred. The Smokeless Ordinance is read a fourth time, with a rider for the lamps. Perpetua Wynne, on the platform, takes her bow without looking at the ceiling.*
+(Assert cl_demoDone(wynne).) (Assert cl_adopted(wynne).) (Assert cl_ordinanceTight(wynne).)
+---
+EVENT cl_regard_won when cl_adopted(wynne) and cl_involved() and not cl_regarded(wynne)
+(Assert cl_regarded(wynne).) (Increase regard(phoenix) by 2.) (Decrease regard(gasco) by 1 or to nothing.)
+---
+EVENT cl_regard_lost when (cl_gaswon(wynne) or cl_refused(wynne)) and cl_involved() and not cl_regarded(wynne)
+(Assert cl_regarded(wynne).) (Increase regard(gasco) by 1.) (Decrease regard(phoenix) by 1 or to nothing.)
+---
+EVENT cl_regard_confessed when cl_confessed(wynne) and cl_involved() and not cl_regarded(wynne)
+(Assert cl_regarded(wynne).) (Decrease regard(phoenix) by 1 or to nothing.)
+---
+// ── What the demonstration leaves ───────────────────────────────────────────────────────────────────────
+SITUATION cl-notice-door at lamp_front
+[when cl_noticeUp(wynne) and not cl_demoDone(wynne)] *A printed notice is nailed to the demonstration hall door: CLOSED PENDING EXAMINATION OF VAPOURS.*
+---
+SITUATION cl-lab-ruined at wynne_lab
+[id cl_lab_ruined] [when cl_ruined(wynne)] *Perpetua Wynne is packing: the notebooks in one crate, the jars in another, with a cloth between them. She does not look up. 'The landlord,' she says, 'has been very understanding.'*
+[id cl_lab_adopted] [when cl_adopted(wynne)] *The laboratory has been given an extra bench and two assistants and a case of Phoenix stationery, and Perpetua Wynne sits at the end of it with her chin on her hand, designing a door.*
+[id cl_lab_refused] [when cl_refused(wynne)] *Perpetua Wynne sits with her back to the shelf of jars, which she has turned to face the wall, and her chin on her fists.*
+---
+SITUATION cl-slate-tight at slip_room
+[when cl_ordinanceTight(wynne)] *On the Slate, under PREMIUMS, in a fresh hand: the Smokeless Ordinance read a fourth time. An amended clause: cold-lamps recommended in all inner wards, and open hearths in them to be struck from the Roll after Reckoning.*
+---
+SITUATION cl-hall-after at demo_hall
+[unless cl_rack is empty] [when cl_demoDone(wynne)] *The benches have been put back and a boy is sweeping up programmes.*

@@ -1,0 +1,68 @@
+---
+cast: sprack (Master Sprack)
+id: quittance
+title: Quittance
+description: The Bell & Slip and the Wayward Hen: the Slate, the adjuster's licence, a bed, and what the Booths sell.
+---
+SCENE sprack-slate with sprack
+> [id sprack_slate] [once] Ask Master Sprack how the Slate works
+MASTER SPRACK (and counts them off on ink-black fingers). Three things. One. Someone loses. The Office is asked to pay and would rather not, so it hangs the claim here. Two. You take it. Three. You are paid a third of what the Office saves by your report, or a flat fee where it saves nothing. You may be wrong. You may not be dishonest.
+*He lowers the hand.*
+MASTER. That is reserved.
+> [id sprack_licence] [once] [unless you hold adjuster_licence] Ask about a licence
+*'Six coin. Three if the Arch has your name in its Roll,' says Master Sprack. 'Take claims. Enter the premises named in them. Certify a mark. Nothing else. Do not ask me for anything else.'*
+> [id sprack_nolicence] [once] [unless you hold adjuster_licence] Ask whether a claim can be taken without a licence
+MASTER SPRACK. Of course. Nobody will let you in. Six coin.
+---
+SITUATION buy-licence with sprack
+> [id buy_licence] [unless you hold adjuster_licence] [unless onTheRoll] "Take out an adjuster's licence (6 coin)"
+*Master Sprack writes your names on a card in a hand like a row of railings, blots it with a motion like a priest's, and slides it across.*
+MASTER. Do not lose it. You will be amazed how quickly the Slate stops believing in you.
+(10 minutes) (pay 6 gold) (+1 licence_card)
+> [id buy_licence_cheap] [unless you hold adjuster_licence] [if onTheRoll] "Take out an adjuster's licence (3 coin; the Arch has your name)"
+MASTER SPRACK. The Roll of Entrances. Says you are who you said you were. Three coin.
+*He writes the card.*
+(10 minutes) (pay 3 gold) (+1 licence_card)
+---
+// ── The Slate ───────────────────────────────────────────────────────────────────────────────────────────
+// The Slate is rewritten each morning. Its general news is here; each small adventure chalks its own claim in its own
+// file, at slip_room, with the days it is open.
+SITUATION slate-head at slip_room
+[id slate_head] *Over the fireplace the Slate is divided into columns, in chalk: CLAIMS OPEN, CLAIMS TAKEN, TOTAL LOSSES, FIXTURES, PREMIUMS.*
+[id slate_day0] [if on day 1] *TOTAL LOSSES (today): a hat; a ewe; a principle. FIXTURES: Phoenix v. Lamprey, buckets, the fire-house yard, dawn. PREMIUMS: moved up a farthing.*
+[id slate_day1] [if on day 2] *TOTAL LOSSES: a barn, a marriage, a lease. FIXTURES: the Providence bowls the Sovereign at skittles, noon. PREMIUMS: moved up a farthing, then down, then up.*
+[id slate_day2] [if on day 3] *TOTAL LOSSES: a chimney. FIXTURES: an auction of the late Teague's effects, postponed. PREMIUMS: reviewed.*
+[id slate_day4] [if on day 5] *TOTAL LOSSES: a chimney, a hat-shop, a reputation. FIXTURES: the Smokeless Ordinance is read a third time, and a fourth. PREMIUMS: firm.*
+[id slate_day6] [if on day 7] *TOTAL LOSSES: a kitchen, a library, a good name. FIXTURES: the Hall of the Five sits on Reckoning, at two; the public is advised that it is not invited. PREMIUMS: nervous.*
+[id slate_day7] [if on day 8] *RECKONING EVE. Brigades stood to. The Gas Company asks the public to remain indoors. The public, as ever, is advised that it is insured.*
+[id slate_day8] [if on day 9] *RECKONING. The Receipt will be hung at midnight on the Cinderwall. The Offices will meet in the Hall. Premiums are not quoted today, which has never happened.*
+---
+// ── The Wayward Hen ─────────────────────────────────────────────────────────────────────────────────────
+PERSON pudsey: Mrs Pudsey, at hen_taproom
+Role "landlady of the Wayward Hen". Ancestry human. Profession innkeeper. Peaceable. Manner jovial.
+Pronouns she. Sells rations for 2 coin from 8.
+*A broad woman in an apron stamped with a small gilt bird looks up from a ledger and calls, to the room at large,*
+MRS. New policy-holders!
+*A pewter pot is on the bar before you have sat down.*
+MRS PUDSEY (says Mrs Pudsey). A bed's four coin, a night, with breakfast. It is also fully insured. I mention it because I have never been paid out on a bed, and would be most interested to see it done.
+AGAIN:
+MRS PUDSEY (Mrs Pudsey says). Still alive. I do like to see that.
+---
+SCENE pudsey-hen with pudsey
+> [id pudsey_hen] [once] Ask Mrs Pudsey about the Hen's three burnt policies
+MRS PUDSEY. The first was an accident, my duck. The second was Pudsey. The third's on the wall because it's the only one I was sorry about, and he'd left by then, so it was just the beams.
+*She wipes a tankard that is dry.*
+MRS. Phoenix, Lamprey, Providence, I've paid them all a tuppence a week in my time, and I'll tell you for nothing, which is what it's worth: same Office, different hats. Mind the step, it's been a quarrel since Michaelmas.
+> [id pudsey_gossip] [once] Ask what the city is saying
+MRS PUDSEY. Same as ever, my duck. Premiums too high, that's one. Fires too few, that's two, and new: last year it was too many. The Gas Company's going to be the death of us, that's three, and nobody's said how. And Mr Skell's boys have been in for ham two nights running, which is four, and I've not liked it.
+---
+// ── The Policy Booths ───────────────────────────────────────────────────────────────────────────────────
+PERSON booth_clerk: the booth clerk, at booths
+Role "clerk at the Booths". Ancestry human. Peaceable. Manner cheerful. Pronouns she.
+Sells torch for 1 coin from 8. Sells rope for 1 coin from 4. Sells bandages for 1 coin from 6.
+Sells chandlers_candle for 1 coin from 12. Sells steel_pencil for 1 coin from 6.
+Sells hearn_kindling for 1 coin from 6.
+*A girl in a paper cap beams at you from a booth hung with rate cards.*
+BOOTH (she says). First night in the city! Insure your luggage, your lodging, your nerves?
+AGAIN:
+THE BOOTH CLERK. Welcome back! Have you considered insuring against our being glad to see you?

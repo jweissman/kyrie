@@ -1,6 +1,4 @@
 Module quittance "Quittance" {
-  Description "Pip's Tin: a child on the top landing of a Salt Lane stair keeps a Lent coal that is going out; to sit up with it, or to carry it where a fire will love it, and what it is to be called.".
-
   // ── Pip's stair ─────────────────────────────────────────────────────────────────────────────────────────
   // Everything happens on the top landing (pip_stair): the tin on the floor, the old woman in the chair across the
   // open door, the child on the boards. The coal's own clock is pt_dies_at(pt_pip), a watch: it is 384, the stroke
@@ -13,44 +11,17 @@ Module quittance "Quittance" {
   Relation pt_kept_penny(group). Relation pt_kept_hearn(group). Relation pt_kept_glass(group). Relation pt_kept_gas(group).
   Relation pt_gifted(group). Relation pt_gift_asked(group). Relation pt_witnessing(group). Relation pt_gift_refused(group).
   Relation pt_told_pump(group). Relation pt_rite_failed(group). Relation pt_stair_bare(group).
-
   Discovery pt_claim "A child on the top of a Salt Lane stair keeps a coal in a tin and cannot keep it lit.".
   Discovery pt_pump_seen "Pip carries Mr Larkworth his dinner, and saw him chalk the pump in Candlewick Court.".
-
-  Person pt_pip "Pip" at pip_stair {
-    Role "nine years old, who keeps a coal in a tin". Ancestry human. Peaceable. Manner proud. Pronouns she.
-    Greets "A child sits on the boards of the top landing with her knees up and her back against the doorpost, and a tin between her feet. She has the look of someone who has been told to guard a thing and has guarded it for a very long time. 'It's not for sale,' says Pip, 'and you can't have a look unless you say please.'".
-    Greets again "'You,' says Pip, and moves her feet a little further round the tin.".
-  }
-  Person pt_gran "Hester Tamsett" at pip_stair {
-    Role "Pip's grandmother, who has not left her chair in a month". Ancestry human. Peaceable. Manner stoic. Pronouns she.
-    Greets "An old woman sits in a kitchen chair set across the open door, wrapped to the chin in a blanket the colour of porridge. 'I am not dead,' says Hester Tamsett, 'though the stair has been told so. The child will not talk to you unless you say please. I mention it as a kindness.'".
-    Greets again "'Ah,' says Hester Tamsett, 'the polite ones.'".
-  }
-
-  Thing pt_tin "the tin" at pip_stair {
-    State lit "A flat tin with a loose lid stands on the boards of the landing, and in it, under a skin of ash, a coal the size of a plum gives a dull red light that swells and shrinks as if it were being breathed. The tin is warm. The wood under it is not scorched.".
-    State low "The tin on the boards has a coal in it the size of a thumb-joint. It is the colour of a plum, and when the draught moves it, it goes out of the corners of your eye and has to be looked for.".
-    State steady "The tin on the landing holds a coal of a clear steady red, and a hand held over it feels warmth that does not come from fire alone. Pip has taken to sitting a little nearer to it.".
-    State out "The tin on the boards holds a little grey ash, and a small black cinder that was a coal. There is no heat in it. Pip has not shut the lid.".
-    State away "There is a pale square on the boards of the landing where a tin stood.".
-  }
   Observe pt_tin_look near pt_tin when tried(pt_tin, looking) and (state(pt_tin, lit) or state(pt_tin, low) or state(pt_tin, steady)) "You get down beside the tin, with Pip's leave, which she gives like a coin she will want back. Under the ash the coal is not wood or coke or sea-coal. It has a grain in it, as of something that was once alive, and a faint glaze, and at the heart of it a seam of white that moves when you do not. Pip says: 'It listens.'".
   Observe pt_tin_ash near pt_tin when tried(pt_tin, looking) and state(pt_tin, out) "You get down beside the tin. In the ash is a cinder like a black bean, with a seam through it that was once white.".
-
   // ── The clock of the coal ───────────────────────────────────────────────────────────────────────────────
   Rule pt_dims at pip_stair when watch(clock) + 96 >= pt_dies_at(pt_pip) and state(pt_tin, lit) says "The coal in the tin has shrunk to a plum-coloured thread, and Pip has stopped talking." {
     Assert state(pt_tin, low). }
-  Rule pt_goes_out when watch(clock) >= pt_dies_at(pt_pip) and (state(pt_tin, low) or state(pt_tin, lit)) {
-    Assert state(pt_tin, out). Assert pt_lost(party). }
   Observe pt_out_told at pip_stair when state(pt_tin, out) and not pt_gifted(party) "Pip sits with the tin in her lap and the lid off, and does not look up.".
-  Rule pt_dies_carried when pt_carried(party) and watch(clock) >= pt_carry_until(party) says "The lid of the tin has stopped being warm. When you lift it the coal is a grey cinder, and the draught takes its ash. You were too slow with it." {
-    Retract pt_carried(party). Assert pt_lost(party). }
-
   // ── The slate, and the stair ────────────────────────────────────────────────────────────────────────────
   Observe pt_slate at slip_room when day(clock) <= 3 and not pt_saved(party) and not pt_lost(party) "CLAIMS OPEN, in a child's capitals pasted over a corner of the Slate: WANTED. SOMEONE TO SIT WITH A FIRE. SALT LANE, TOP OF THE STAIR. PAYS NOTHING. ASK FOR PIP. Underneath, in the chalk boy's hand: 'Pays nothing' has been underlined twice, in admiration." teaches pt_claim.
   Objective pt_tin_obj when knows(party, pt_claim) and not pt_saved(party) and not pt_lost(party) toward pip_stair "A coal in a tin at the top of a Salt Lane stair is going out, and a child will not let anyone but a polite person near it. It has until the end of the third day.".
-
   Topic pip_tin with pt_pip "Say please, and ask Pip about the tin" when true once {
     Says "Pip considers the please, and finds it genuine. 'It's Gran's,' she says. 'It was her mam's. I'm to keep it. It has to be kept in a tin because the stair is draughty, and you have to talk to it, only not much, because it gets embarrassed.' She looks at the tin. 'It's gone a bit small.'".
   }
@@ -79,7 +50,6 @@ Module quittance "Quittance" {
     Result "'Properly brought?' says Pip. 'Not just told?' She puts out her hand, and you shake it, once. 'Then it can go,' she says. 'But it has to be somewhere I could walk to. I'm not allowed far.'".
   }
   Relation pt_promised(group).
-
   // ── Gran ────────────────────────────────────────────────────────────────────────────────────────────────
   Topic gran_tin with pt_gran "Ask Hester Tamsett what is in the tin" when true once {
     Says "'What it looks like,' says Hester Tamsett. 'A coal. It came out of my mother's grate, and hers, and it goes back to a grate in a cellar I have never seen. We keep it in. That is the whole of the art: you do not sell it, and you do not let the Gas Company put a stove in the room.' She smiles, thinly. 'They have called twice. The second time they brought a man with a tape.'".
@@ -115,7 +85,6 @@ Module quittance "Quittance" {
     Says "The old woman looks at you for some time. 'No,' she says at last, 'it is not. I wondered if you would see that.' It is not clear whether she is pleased. 'It will do without. It has before.'".
     On discuss { Assert coalNamedNone(actor). Assert pt_named(actor). }
   }
-
   // ── Sitting with it ─────────────────────────────────────────────────────────────────────────────────────
   Action pt_sit "Sit up with the coal through the night, until it takes" at pip_stair {
     Requires (state(pt_tin, lit) or state(pt_tin, low)) and not pt_sat(actor) and not pt_carried(actor) and (hour(clock) >= 18 or hour(clock) < 3).
@@ -136,7 +105,6 @@ Module quittance "Quittance" {
   Topic gran_ways with pt_gran "Ask Hester Tamsett how the family says it" when pt_clock_known(actor) and not pt_rite_done(actor) once {
     Says "'We talk to it,' she says. 'Wipe your hands first. It likes a person who has wiped their hands. Tell it the day, and what the weather is, and who is dead.' She waves a hand. 'It is not liturgy. It is manners.'".
   }
-
   // ── Carrying it away ────────────────────────────────────────────────────────────────────────────────────
   Action pt_take_tin "Take up the tin with Pip's leave, to carry it where a fire will keep it" at pip_stair {
     Requires pt_consent(actor) and (state(pt_tin, lit) or state(pt_tin, low)) and not pt_carried(actor).
@@ -154,8 +122,6 @@ Module quittance "Quittance" {
     Result "Pip goes down for water, with the pail, and she is gone as long as it takes to count thirty-one stairs. You take the tin by its lid, which is the wrong end, and you are on the lane with it before the bucket has reached the pump. Behind you, from five floors up, a child's voice says the only word that she has, which is a name, and it is not yours.".
     Otherwise "A board speaks. 'I know what you are going to do,' says Hester Tamsett, from her chair, without opening her eyes. Pip, on the doorpost, has not taken her hand off the lid. Neither of them says anything more. They do not have to.".
   }
-
-
   // The places that will keep it: a coal laid on a grate that loves it. Each is a different thing to have done.
   Action pt_lay_penny(actor: group, site: place) "Lay Pip's coal on the Penny Mutual's grate" {
     Speaker pm_trendle.
@@ -184,11 +150,7 @@ Module quittance "Quittance" {
     On success { Retract pt_carried(actor). Assert pt_saved(actor). Assert pt_kept_gas(actor). Assert coalSource(retort_house). Increase regard(gasco) by 1. Decrease regard(wardsfolk) by 1 or to nothing. Assert pm_slighted_wards(actor). }
     Result "A stoker shows you the warmest oven, and does not ask. The cat on it gets up, looks into the tin, and goes out of the room with its tail very straight. The coal takes at once. It is a good fire, deep and fed, that nobody has ever let go out; and a stoker with a shovel says, with respect, 'That's old, that is,' and writes in the shift-book that a coal was received. It is on the Company's books now. Pip will not be able to walk here.".
   }
-  Rule pt_promise_broken when pt_promised(party) and (pt_kept_hearn(party) or pt_kept_glass(party) or pt_kept_gas(party)) and not pt_wronged(party) { Assert pt_wronged(party). }
   Observe pt_reached_empty near pt_pip when pt_stair_bare(party) and (pt_kept_penny(party) or pt_kept_hearn(party) or pt_kept_glass(party) or pt_kept_gas(party)) "Pip is sitting by the pale square on the boards where the tin stood, drawing a tin on it with her finger. 'Is it warm?' she says. 'Where it is.'".
-
-  // ── Afterwards ──────────────────────────────────────────────────────────────────────────────────────────
-  Rule pt_trust_earned when pt_saved(party) and pt_named(party) and not pt_wronged(party) and not pt_trusted(party) { Assert pt_trusted(party). }
   Observe pt_trusted_greets near pt_pip when pt_trusted(party) and not pt_stair_bare(party) "Pip has moved her stool so that you can sit down. 'You can come in,' she says. 'You wiped your hands.'".
   Observe pt_wronged_greets near pt_pip when pt_wronged(party) "Pip looks past you, at a point on the wall. Her grandmother, from her chair, says 'The child is not at home.' The child is at home.".
   Observe pt_ash_greets near pt_gran when state(pt_tin, out) "Hester Tamsett has the tin in her lap, closed. She looks at you without any anger at all, which is worse.".
@@ -196,7 +158,6 @@ Module quittance "Quittance" {
     Says "'It was never yours to be sorry for,' says Hester Tamsett. 'It was ours, and we kept it for ninety years, and a polite person is no use against ninety years of draught.' She is silent. 'There will be others in the Wards, I suppose. There always were. Tell them to wipe their hands.'".
     On discuss { Increase regard(wardsfolk) by 0. }
   }
-
   // The Night: Pip's coal, offered, or her word, offered, and not both. A child's hearth is bare after the one;
   // a child's day is gone after the other.
   Topic pip_gift_q with pt_pip "Ask Pip whether she would give her coal to the Return, if it is asked of her" when pt_trusted(party) and state(pt_tin, steady) and day(clock) >= 7 and not pt_gift_asked(actor) and not pt_witnessing(actor) once {

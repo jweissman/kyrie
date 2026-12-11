@@ -1,0 +1,52 @@
+---
+cast: almanack (the Almanack), pickets (the Ash's pickets), index (the Index of Pardoe), penknife (the Penknife)
+id: calamy
+title: A Parliament of Books
+description: The Ash: what becomes of a book burned without its leave. Under the Foxing, the Cinderfield, where three hundred years of Thursdays have gone; Censor-General Pardoe's Index, which drills them; Hester Rhule's reading, which keeps it lit; and what it means to do at the Kindling.
+---
+SITUATION ash-at-foxing at foxing_edge
+[if pickets is at foxing_edge] *There are grey prints in the brown at the edge of the Foxing, a great many of them, small and flat and going in. Somewhere further in, a little voice is saying its letters very fast, as if it were frightened.*
+---
+// ── The Index of Pardoe. ──
+SITUATION hearth-scene at hearth
+[id hearth_scene] [when not indexEnded(index)] *At the end of the field, in a hollow of ash, a furnace door stands by itself with nothing behind it, open, and red inside. In front of it on a lectern of charred oak lies a great black book bound in iron, open, and its pages are lists: titles, chapters, line-numbers, years, and against each, a reason. Impiety. Sedition. Error. Indecency. Danger. A neat grey hand goes on writing in it by itself. Beside the lectern a penknife as long as a man's arm stands on its point.*
+[id hearth_cold] [when indexEnded(index)] *A hollow of cold ash, and a furnace door lying on its face. Nothing is written here.*
+---
+SITUATION ash-gangway at chamber
+[when petitioned(index) and sits(index)] *The burned stand in the gangway in their ranks, whispering, and on the seat of ash the Index lies open, writing.*
+---
+EVENT index_unseated when ashAnswered(index) and sits(index)
+*The seat of ash is empty. The Index has gone back down to its hearth.*
+(Retract sits(index).) (Assert walkedOut(index).) (Decrease seated(chamber) by 1.) (index to hearth)
+---
+EVENT ash_comes once when kindlingDone(ashpit) and ashYear() and day(clock) >= 10
+*The smoke of the Kindling does not go up. All night it lies over Calamy like a fog, grey, faintly warm, smelling of a snuffed wick; and in it, if you stand still, you can hear whispering, a great many voices saying the same few words. In the morning the fog has gone into the houses. There are words missing. A will in Orchard Walk has a blank where the heir was. The Pleas in the Court of Pleas have a gap where the Sixth Plea was, cut very clean. Children on the bridge skip to the Kindling rhyme and cannot remember the third line. Something is going through Calamy with a knife, carefully, a little every night.*
+---
+SITUATION after-ash-lamb at taproom
+[when after() and ashYear()] *On the nail by the chimney the new almanack hangs silent. Moll Garrow is standing in front of the board over the bar with a piece of chalk, trying to remember what it said under THE LAMB AND LANTERN. There is a clean blank there.*
+---
+SITUATION after-ash-imp at imp_office
+[when after() and ashYear()] *The great framed INDEX OF BOOKS REFUSED is longer this morning than it was last night. Nobody has added to it. The clerks are not looking at it.*
+---
+SITUATION after-index-read at reading_room
+[when after() and indexRead(index)] *In a low drawer of the Catalogue, newly labelled in a fine black hand: PARDOE, R. THE IMPRIMATUR OF CALAMY, A HISTORY, WITH AN INDEX. Entered.*
+---
+// ── What the city and the Commonplace remember of Pardoe; and of other cities. ──
+SCENE quarles-pardoe with quarles
+> [id quarles_pardoe] [once] [if you know pardoe_known] Ask the Archivist about Censor-General Pardoe
+QUARLES. Robert Pardoe, (beat) was the best reader the Lyceum ever had. That was the trouble.
+*She turns her blind face to the window.*
+OTTOLINE. He read so closely that he could see what every line might do, to whom, in what hands, in a hundred years. Nobody can bear to read like that for long. He couldn't. So he began to cut.
+*Her mouth moves.*
+OTTOLINE. He used to say a good text is one that says exactly what it said the day before. My master knew him. He said Pardoe wept when he cut Orme's chapters, and cut them anyway, and kept a list so that he would not forget a single thing he had done. He wanted, at the end, to be read. That was why the fire.
+---
+SCENE catalogue-cities with catalogue
+> [id catalogue_cities] [once] Ask the Catalogue whether other cities have a country like this one
+*A drawer slides out an inch. 'Every city that writes,' says the Catalogue. 'Hallam's is all ledgers, and quiet, and the beams there are the colour of brass. Orsk's is under the ice; their books go home to sleep in the cold and nobody has ever called theirs to a Parliament. The Salt Towns keep theirs in the Commonplace of the sea-charts, which is mostly water. Tessaly's burned, in my fourth century; we had refugees in the Fore-edge for a hundred years.' The drawer stays out. 'There is one book I will not enter. It did not come by the Founders' door, or by any door. It came by the fire.' The drawer shuts.*
+---
+// Written again, as she wrote it: she has never forgotten a title.
+SCENE rhule-rewrite with rhule
+> [id rhule_rewrite] [once] [when mutated(burning_register) and lends(rhule, burning_register, actor)] Ask Hester Rhule to write her register out again; the Stacks have changed it
+*Rhule turns the pages of her own register and reads titles of books that were never burned and never written, in her own square hand. She does not ask how. She takes a new ledger from the drawer and writes it all out again, from memory, without stopping, every title, date and hour, while you wait.*
+HESTER (blotting the last). I have never forgotten one. I did not know until now that this was what it was for.
+(Retract mutated(burning_register).)

@@ -1,0 +1,19 @@
+---
+cast: brenna (Dame Brenna Breck), watchers (Abel Candlish and Wenn Ashdown)
+id: hume
+title: Half the Hive
+---
+SITUATION piping at royal_gallery
+[if from 23 o'clock] [when leftNight() and emerged(cell_breck)] [as sound] *From the royal gallery a sound you have never heard: a thin high piping, like a tin whistle blown through a comb, toot, toot, toot-toot-toot, the new queen, out, calling. And from inside the other cells, muffled through the wax, the answers: quack, quack, quack, deeper, frightened, still shut in.*
+---
+EVENT cast_goes when castTomorrow(brenna) and hour(clock) >= 12 and not castWent(brenna) and daughtersDone(brenna)
+(Assert castWent(brenna).)
+---
+EVENT cast_seen when castWent(brenna) and within(party, hume_brow) and not spread(cast_seen)
+*At noon the hum goes up again, thinner, and out of the Comb pours a second, smaller swarm, a cast, behind the princess who was caged; and after it, with bundles hastily tied, the watchers of her cell and their families and forty others who stayed yesterday and have changed their minds, walking out over the Wold after it, south, toward somewhere nobody has danced for.*
+(Assert spread(cast_seen).)
+---
+// Pim, or Linnet, names whoever kept the night with the Daughters.
+EVENT named_at_brow when stayedForDaughters(party) and daughtersDone(brenna) and at(party, royal_gallery) and not named(party)
+*In the grey of the morning the keeper who stayed comes along the gallery with the jar, and stops in front of you, and dips two fingers in it, and draws them down your forehead, your throat, your wrists, behind your ears, saying the words. 'You stayed with us,' is all that is said. 'Half of us went. You stayed.'*
+(named)

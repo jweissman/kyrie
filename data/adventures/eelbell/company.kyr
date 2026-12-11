@@ -1,4 +1,7 @@
 Module eelbell "The Eel Bell" {
   Company party "You" of 1 at road.
+  Entity cavel: group "Brother Cavel, a copyist of old metal.".
+  Entity bell_borrowing: fact "A copyist carried the mark of borrowed bell-metal.".
+  Entity bell_road: fact "The borrowed pieces went toward an old priory road.".
   Initially Set quantity(party, gold) to 14. Initially Set quantity(party, rations) to 2.
 }

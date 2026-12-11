@@ -36,7 +36,6 @@ Module hume "Half the Hive" {
   }
   Initially Assert royalCell(cell_candlish). Initially Assert royalCell(cell_ashdown).
   Observe spoon_seen at royal_gallery when night() and not leavingBegun() and at(party, royal_gallery) and not knows(party, breck_spoon) "In the dark of the royal gallery, a tall figure in black is standing on a stool under the first cell, with a pot in one hand and a long spoon in the other, feeding something through a hole in the wax. The other two watchers are asleep on their stools. The figure sees you, and goes very still, and then gets down, and goes out without a word." teaches breck_spoon.
-
   Topic brenna_cells with brenna "Ask Dame Brenna about the princess-cells" when not leavingBegun() once {
     Says "'Three. One will reign.' She looks up at her cell. 'Every princess-cell has its household. It is the greatest honour the Comb gives: to watch a cell. And when your princess wakes first, your household is the Mother's household, for her whole life. Thirty years.' A pause. 'The Brecks have watched a cell at every Leaving for a hundred years. Ours has never woken first.' Another pause. 'My mother watched. She sat on this stool for nine days and nights, and her princess was stung in the cell, and she went home and died that winter. People said it was the cold.'".
   }
@@ -70,13 +69,11 @@ Module hume "Half the Hive" {
     On success { Assert state(cell_breck, pierced). Assert breckPierced(brenna). }
     Result "The wax is thicker than you thought, and then it gives. Something inside moves once, hard, against the blade, and then not. Dame Brenna Breck makes no sound at all. She gets down off her stool, and puts her hand flat on the cell, and stands there with her eyes shut, and does not move again while you are in the room.".
   }
-
   // The night: at eleven the first wakes; at two she goes to the others.
   Rule daughter_wakes when leftNight() and hour(clock) >= 23 and not emerged(cell_breck) and not emerged(cell_candlish) {
     Assert emerged(cell_breck). }
   Rule breck_wakes when emerged(cell_breck) and state(cell_breck, sealed) { Assert state(cell_breck, open). }
   Rule candlish_first when emerged(cell_breck) and breckPierced(brenna) and not emerged(cell_candlish) and state(cell_candlish, sealed) { Assert emerged(cell_candlish). Assert state(cell_candlish, open). }
-  Observe piping at royal_gallery as sound when leftNight() and emerged(cell_breck) and hour(clock) >= 23 "From the royal gallery a sound you have never heard: a thin high piping, like a tin whistle blown through a comb, toot, toot, toot-toot-toot, the new queen, out, calling. And from inside the other cells, muffled through the wax, the answers: quack, quack, quack, deeper, frightened, still shut in.".
   Rule daughters_told at royal_gallery when emerged(cell_breck) and leftNight() and within(party, comb) and not spread(daughters_told) says "All over the half-empty Comb people wake and sit up in the dark and listen to the piping, and nobody goes back to sleep." { Assert spread(daughters_told). }
   Entity daughters_told: fact "the piping".
   Relation stayedForDaughters(group).
@@ -90,10 +87,5 @@ Module hume "Half the Hive" {
   Rule stinging_caged at royal_gallery when daughtersDone(brenna) and at(party, royal_gallery) and state(cell_candlish, caged) and state(cell_ashdown, caged) and not spread(stinging_seen) says "At two the new queen comes along the ceiling of the royal gallery: long, gold, new, quick as a cat. She goes to each cell in turn, and at each she walks round and round the cage, piping, frantic, and cannot get in; and inside, the quacking goes on, frightened and alive. Abel Candlish and Wenn Ashdown sit under their cages with their hands clenched in their laps and do not look at Dame Brenna, and Dame Brenna does not look at them." { Assert spread(stinging_seen). }
   Rule stinging_seen at royal_gallery when daughtersDone(brenna) and at(party, royal_gallery) and not spread(stinging_seen) says "At two the new queen comes along the ceiling of the royal gallery: long, gold, new, quick as a cat. She goes to each cell in turn. Where a cell is caged she walks round and round the cage, piping, frantic, and cannot get in. Where it is not, she clings to the wax and curls her body under her, and the quacking from inside stops. Under the Candlish cell old Abel Candlish puts his face in his hands; under the Ashdown cell Wenn Ashdown stands up, and sits down again, and stands up." { Assert spread(stinging_seen). }
   Entity stinging_seen: fact "the stinging".
-  Rule cast_goes when castTomorrow(brenna) and hour(clock) >= 12 and not castWent(brenna) and daughtersDone(brenna) {
-    Assert castWent(brenna). }
-  Rule cast_seen when castWent(brenna) and within(party, hume_brow) and not spread(cast_seen) says "At noon the hum goes up again, thinner, and out of the Comb pours a second, smaller swarm, a cast, behind the princess who was caged; and after it, with bundles hastily tied, the watchers of her cell and their families and forty others who stayed yesterday and have changed their minds, walking out over the Wold after it, south, toward somewhere nobody has danced for." { Assert spread(cast_seen). }
   Entity cast_seen: fact "the cast".
-  // Pim, or Linnet, names whoever kept the night with the Daughters.
-  Rule named_at_brow when stayedForDaughters(party) and daughtersDone(brenna) and at(party, royal_gallery) and not named(party) says "In the grey of the morning the keeper who stayed comes along the gallery with the jar, and stops in front of you, and dips two fingers in it, and draws them down your forehead, your throat, your wrists, behind your ears, saying the words. 'You stayed with us,' is all that is said. 'Half of us went. You stayed.'" { Assert named(party). }
 }

@@ -15,7 +15,6 @@ Module season "The Patient Star" {
   Place separation_gallery "the Gallery of the Separation" is room within way_lower at 0, 2 underground.
   Place vault_ward "the Ward of the Vault" is room within way_lower at 0, 3 underground.
   Place arbiter_vault "the Arbiters' Vault" is room within way_lower at 0, 4 underground.
-
   Passage gorge_road "the gorge road" is road between lower_road and stair_top taking 4 hours.
   Passage chapel_door_sh "the chapel door" is door between stair_top and chapel_sh.
   Passage vestry_door "the vestry door" is door between chapel_sh and vestry_sh.
@@ -28,7 +27,6 @@ Module season "The Patient Star" {
   Passage counted_way "the ringing steps" is stair between counting_stair and separation_gallery taking 3 hours.
   Passage gallery_way "the length of the relief" is passage between separation_gallery and vault_ward taking 12 hours.
   Passage ward_way "the Ward's threshold" is doorway between vault_ward and arbiter_vault.
-
   Observe stair_top_scene at stair_top when true "The Stair road comes up beside the falls to a walled house of grey stone on the lip of the Scarp. Bells mark the offices. Below, four falls stand one above another, and the lowland goes off green to the edge of the sky.".
   Observe chapel_scene_sh at chapel_sh when true "A plain Arbitral chapel. The brothers sing seven offices a day; at the night office the cellarer hangs his keys in the vestry, and every man of them is in here.".
   Observe vestry_scene at vestry_sh when true "A narrow vestry that smells of wet wool and beeswax, copes hung in a row, and by the door a row of iron hooks worn bright where seven offices a day have hung seven kinds of key.".
@@ -36,7 +34,6 @@ Module season "The Patient Star" {
   Discovery way_found "Under the platform's centre flagstones a stair goes down into rock that has not changed since it was cut: the Way's door is the House's own platform." {
     Found by searching platform "The centre flagstones ring hollow. Under them, a stair of white stone goes down into rock that has the look of something that has never once been touched by weather.".
   }
-
   // Prior Aurel Mance and Brother Tam (Stairhead House).
   Person mance "Prior Aurel Mance" at chapel_sh {
     Role "Prior of Stairhead House". Ancestry human. Calling cleric. Peaceable. Pronouns he. Manner proud.
@@ -65,9 +62,6 @@ Module season "The Patient Star" {
     State keys_hung "The cellarer's keys hang on the hook by the vestry door.".
   }
   Item strongkey "the strongroom key" is strong_key in key_hooks owned by tam.
-  // The night office: the brothers in chapel, the keys on the hook, the vestry unwatched.
-  Rule night_office when hour(clock) == 0 and state(key_hooks, empty_hook) and inside(strongkey, key_hooks) { Assert state(key_hooks, keys_hung). }
-  Rule office_ends when hour(clock) == 1 and state(key_hooks, keys_hung) { Assert state(key_hooks, empty_hook). }
   Thing strong_lock "the strongroom lock" on strong_door {
     State locked blocking "The strongroom door is iron-bound and locked.".
     State open "The strongroom door stands open.".
@@ -91,7 +85,6 @@ Module season "The Patient Star" {
     Tries listening.
   }
   Observe block_wind near ilis_block when tried(ilis_block, listening) "It gives back a sound, very faint, from the day it stopped, out on the heath before anyone was born. It is only wind.".
-
   // The Arbiters' Way (The Undersun, The Arbiters' Way): ordinary rock kept unchanged by the Virina, which nothing of
   // the Varakiiri can enter. Four gates test whoever walks it; each is answered from the world's own history.
   Observe way_door_scene at way_door_room when true "A door of white stone with no hinges, in white rock. Over it, in a hand the eye follows easily, is carved one question: WAS THE HOUR GIVEN?".
@@ -110,8 +103,6 @@ Module season "The Patient Star" {
     On success { Assert state(the_door, sealed_year). Set doorSealedAt(the_door) to watch(clock). }
     Result "The Door does not move. Below the question, letters you had not seen fill with light: a year and a day.".
   }
-  Rule door_reopens when state(the_door, sealed_year) and watch(clock) >= doorSealedAt(the_door) + 52704 { Assert state(the_door, asking). }
-
   Observe counting_scene at counting_stair when true "The Way goes down by a stair of nine thousand steps. Each rings a note when trodden, and each note is different, and they do not repeat.".
   Thing ringing "the ringing steps" on counted_way is scenery {
     State uncounted blocking "The steps ring under your feet. A walker who loses the count, the carving at the top says, comes back to the top.".
@@ -123,7 +114,6 @@ Module season "The Patient Star" {
     Time 18.
     Result "Somewhere past four thousand the notes run together, and you find you have said a number twice. You are standing at the top again, and three hours have gone.".
   }
-
   Observe relief_scene at separation_gallery when true "A relief two kilometres long, carved by no hand you know: a war across a sky divided, figures with light for wings and figures made of darkness and hooks, struck and striking; and below them tall figures in white, in a ring, holding the world apart like the pages of a book.".
   Relation wroteDown(group).
   Action write_as_you_walk "Walk the relief writing down only what you see" at separation_gallery {
@@ -145,7 +135,6 @@ Module season "The Patient Star" {
   Topic keeper_memory with gallery_keeper "Tell the Remembrancer what you remember of it" when not wroteDown(actor) and not tolerates(gallery_keeper, actor) {
     Says "You tell it. Somewhere in the telling you say the dark figures had faces, and they had not. 'Added,' says the Remembrancer, gently, and you are standing at the start of the relief.".
   }
-
   // The Ward of the Vault: three questions, in order. A party guessing is turned away for a year.
   Discovery held_feed "What the held feed: the instant a person is held, their moment is taken and laid in the Undersun as a keystone. The Holdfolk's mercy has been building the Masonry's vaults for three hundred and forty years.".
   Observe ward_scene_v at vault_ward when true "A round white chamber with a white door, and over it three questions in a ring: WAS THE HOUR GIVEN? WHO KILLED THE KEEPER'S DAUGHTER? WHAT DO THE HELD FEED?".
@@ -166,8 +155,6 @@ Module season "The Patient Star" {
     On success { Assert state(vault_seal, turned). Set doorSealedAt(vault_seal) to watch(clock). }
     Result "The light goes out of the questions one by one, and the white door does not open.".
   }
-  Rule ward_reopens when state(vault_seal, turned) and watch(clock) >= doorSealedAt(vault_seal) + 52560 { Assert state(vault_seal, first_q). }
-
   // U6, the Arbiters' Vault: Ithmar in its cage of rods, the Tally, and a Remembrancer at the door.
   Kind ithmar_kind "Ithmar" is treasure worth 0 weighing 0
     described "A hen's egg of something like dark opal, cut with sigils the mind will not name. It hums at the pitch of the note under the Pit.".
@@ -197,17 +184,12 @@ Module season "The Patient Star" {
     Says "'How much of the Keeping has been cut away,' says the Remembrancer. 'Since your year 371, thirty-one hollows, most of them in your last years. Each is a season nobody can remember, and claims that rested on it are loose.'".
     On discuss { Assert knows(actor, quarrying). }
   }
-
   // The Concord (The Corbel and the Concord), compactly: called to Stairhead when the Corbel can no longer be denied;
   // each seat for or against three motions; evidence shown moves the seats that care about it; a vote.
   Kind motion. Entity motion_cover: motion "cover the Pit again". Entity motion_descend: motion "a sanctioned descent for Ithmar".
   Entity motion_bargain: motion "bargain with the Interlocutor".
   Relation favours(group, motion). Relation seat(group). Relation convened(place). Relation redLine(group, motion).
   Measure tally_of(motion). Relation counted(group, motion). Relation passed(motion). Relation voting(place).
-  Rule concord_called when not convened(chapter) and ((knows(party, corbel_seen) and knows(party, sinking)) or day(clock) >= 720)
-    says "Riders go out from Sorne along every road on the plateau: the Crown calls a Concord at Stairhead House, of every power that will come." {
-    Assert convened(chapter). Assert at(aske, chapter). Assert at(ayzhe, chapter). Assert at(bren, chapter).
-    Assert at(dagny, chapter). Assert at(mance, chapter). Assert at(ruan, chapter). }
   Initially Assert seat(aske). Initially Assert seat(ayzhe). Initially Assert seat(bren). Initially Assert seat(dagny).
   Initially Assert seat(mance). Initially Assert seat(ruan).
   Initially Assert favours(aske, motion_cover). Initially Assert favours(aske, motion_descend).
@@ -251,14 +233,8 @@ Module season "The Patient Star" {
     On success { Assert voting(chapter). }
     Result "The prior calls the seats, one by one.".
   }
-  // A motion passes when four seats there favour it and no seat there holds a red line against it.
-  Rule vote_counts when voting(chapter) and seat(?s) and at(?s, chapter) and favours(?s, ?m) and not counted(?s, ?m) {
-    Increase tally_of(?m) by 1. Assert counted(?s, ?m). }
   Query blocked(m: motion) means redLine(?s, m) and at(?s, chapter).
   Relation onTable(motion).
   Initially Assert onTable(motion_cover). Initially Assert onTable(motion_descend). Initially Assert onTable(motion_bargain).
-  Rule motion_passes when voting(chapter) and onTable(?m) and tally_of(?m) >= 4 and not blocked(?m) and not passed(?m)
-    says "The Concord resolves: {?m}." { Assert passed(?m). }
   Observe concord_descend at chapter when passed(motion_descend) and not knows(party, way_found) "The Concord, the chorus of the seats, has sanctioned a descent. The prior, very stiffly, tells the seats what the mother-church has always suspected and he has lately confirmed: there is a stair under his platform." teaches way_found.
-  Rule descent_sanctioned when passed(motion_descend) and not admits(aske, party) { Assert admits(aske, party). }
 }

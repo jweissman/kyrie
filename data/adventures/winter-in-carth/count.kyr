@@ -1,6 +1,5 @@
 Module gaunt "A Winter in Carth" {
   Relation carDangerSettled(group). Relation carRiHelped(group).
-
   Person car_counting_leader "Sister Mera Ord" nowhere {
     Role "a vigil sister sent to take the deadfall road’s names in penance". Ancestry human. Calling cleric. Level 4.
     Temperament proud. Uses go, assail. Plans 5 steps.
@@ -41,9 +40,4 @@ Module gaunt "A Winter in Carth" {
     On success { Assert carDangerSettled(actor). Retract at(car_counting_party, cross_road). Retract at(car_counting_leader, cross_road). }
     Result "Hern leads the party around the deadfall by the path he once walked barefoot. The collectors keep their count on the road.".
   }
-  Topic car_ri_help with hern "Ask Hern to lead the Rì’s company past the deadfall" when befell(company_sworn_ri) and not carRiHelped(actor) once {
-    Says "Ninian Hern takes his stick from the snow. “I know the fell paths where a man can walk barefoot and leave no sound. Stay close.”".
-    On discuss { Assert carRiHelped(actor). Assert following(hern, actor). }
-  }
-
 }

@@ -1,0 +1,6 @@
+---
+id: quittance
+title: Quittance
+---
+EVENT word_old when (reached(end_burning) or reached(end_slaying) or reached(general_average) or reached(hospitality) or reached(quittance_best) or reached(quittance_contested) or reached(controlled_loss) or reached(evacuated_loss) or reached(end_lapse)) and not stale(word)
+(Assert stale(word).)

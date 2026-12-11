@@ -1,12 +1,4 @@
 Module larum "The Quiet in the Sky" {
-  // ── The Old Ice ───────────────────────────────────────────────────────────────────────────────────────────────────
-  // North, where the Field rises into a glacier, a stair cut by nobody knows whom goes up to a cave in the blue ice, and
-  // in the cave sit the Sitters: ten of the oldest dead in Ysgard, from before the halls, who refused the Daily seven
-  // hundred years ago and have played a game of stones ever since, forgotten. Their bear wanders the stair.
-  Observe north_scene at field_north when true "The northern Field rises in long white swells toward a wall of ice that fills the north from side to side: the Old Ice, blue-green, cracked into towers, very slow. There is less iron here. The battle-lines never came this far. The snow is unmarked except for a line of very big footprints going up toward the ice, each one a yard across.".
-  Observe ice_foot_scene at ice_foot when true "At the foot of the Old Ice the cold comes off the glacier like a draught from a door. Steps go up it, cut into the blue, old, worn hollow in the middle by feet. Beside the bottom step somebody has built a little cairn of stones, which is the only cairn on the Field, and on the top stone is cut a word in letters you cannot read.".
-  Observe ice_stair_scene at ice_stair when true "Halfway up the ice the steps come out on a shelf, wide as a room, with the whole Field below you, the two halls tiny at its ends, Halt's smoke in the middle. Behind you the blue ice goes up into towers. The shelf is trodden all over by the same huge prints, and smells, faintly, of animal.".
-  Observe cave_known_tell at ice_stair as feature when knows(party, sitters_known) "At the back of the shelf, where the ice is darkest, there is a low mouth, and from it, very faint, comes the click of stones on a board.".
   Discovery sitters_known "At the back of the shelf on the Old Ice's stair there is a mouth into the ice, and in it, the Runners say, old men who never come down.".
   Discovery sitters_rumour "The Runners say there are old ones under the Old Ice who never come down, who would know things.".
   Topic cuddy_sitters with cuddy "Ask Cuddy Wardle about the old ones under the ice" when (knows(actor, sitters_rumour) or cuddyTrust(cuddy) >= 2) and not knows(actor, sitters_known) once {
@@ -23,21 +15,9 @@ Module larum "The Quiet in the Sky" {
     Result "At the back of the shelf, where the ice goes darkest, you find a low mouth in the blue, and stop, because from somewhere inside it comes a small dry sound, over and over: click. Click. Stones on a board.".
     Otherwise "You go along the back of the shelf, and find nothing but ice, and the bear's prints going everywhere.".
   }
-
   // A search that found nothing may be made again by a company that has gone away and come back: the latch had held
   // for good, so whether the Sitters were found at all came down to one roll (the Imbar authors' friction, M19-205).
   Rule stair_search_again when searchedStair(party) and not at(party, ice_stair) { Retract searchedStair(party). }
-
-  // ── The bear ──────────────────────────────────────────────────────────────────────────────────────────────────────
-  // A war-bear of a dwarven host, dead nine hundred years, who mends at the Hour like anyone. It is the Sitters', and
-  // likes honey and roast ox, and does not like strangers on its stair.
-  Person bear "a great white bear" at ice_stair {
-    Role "who keeps the Sitters' stair". Species bear. Level 7. Temperament territorial.
-    Lair ice_stair.
-    Warns "On the shelf a white shape that you had taken for a heap of snow gets up, and goes on getting up, until it is twice the height of a man, a bear, white as the ice, with the rags of an iron harness still on its shoulders and its breath not steaming. It looks at you with small black eyes and opens its mouth and makes a sound like a door the size of a hall. It will not have you on its stair. A slab of something to eat would not come amiss; nor would going round it, if you are a climber.".
-    Comes "The bear comes at you across the shelf faster than anything that big should move.".
-    Pleads "The bear sits down suddenly in the snow, heavily, like a tired old dog, and licks its paw, and looks away from you. It is done.".
-  }
   Relation bearKilled(group).
   Action feed_bear(actor: group, site: place) "Throw the bear the slab of roast Brindle" {
     Requires able(actor) and company(actor) and at(actor, site) and at(bear, site) and able(bear) and holding(actor, brindle_kind) and not tolerates(bear, actor).
@@ -61,19 +41,6 @@ Module larum "The Quiet in the Sky" {
   Rule bear_stays_dead near bear when bearKilled(bear) and theHour() and not spoke(bear_dead_told)
     says "The Hour comes over the Old Ice, blue, and the bear does not get up. It lies on the shelf in its rags of harness, white on the white, with its small eyes open. From the back of the shelf, from the mouth in the ice, somebody old is crying out in a language you do not know, the same word over and over." { Assert spoke(bear_dead_told). }
   Entity bear_dead_told: fact "the bear".
-
-  // ── The Sitters ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Observe cave_scene at sitters_cave when true "In a cave of blue ice, in a cold green underwater light, ten very old men and women sit round a board of stones, in harness older than anything on the Field. They sit on stools of stone round a low table, in harness older than anything you have seen on the Field: bronze scale, leather, a cuirass of linen glued in layers. On the table is a board scratched into the stone, and on the board, stones, black and white. One of them is moving a stone. The others are watching as if it were the most important thing in the world. Nobody looks up.".
-  Person sitters "the Sitters" at sitters_cave {
-    Role "the oldest dead in Ysgard, round a board of stones". Ancestry human. Numbers 9. Peaceable.
-    Greets "Nine very old faces turn to you, slowly, the way old trees would turn if they could, and look at your breath, and turn back to the board.".
-  }
-  Person aulus "Aulus" at sitters_cave {
-    Role "the eldest of the Sitters". Ancestry human. Calling warrior. Level 9. Peaceable. Pronouns he. Manner acerbic.
-    Likeness "sage".
-    Greets "The old man moving the stone finishes moving it, with enormous care, and sits back, and only then looks up. He has a face like a walnut and a legionary's bronze cuirass gone green, and his eyes are very bright and very malicious. He says something in a tongue that has been dead a thousand years, and then, in a strange heavy old Common, 'A breather. Ha. The last breather on this stair was Ithel, and he would not play either.' He gestures at the board. 'Do you play Tabula? You do not. Nobody plays Tabula now. Sit. Lose. I will tell you things while you lose.'".
-    Greets again "Aulus looks up from the board. 'Again? Good. Sit.'".
-  }
   Measure tabulaLost(group). Relation tabulaWon(group).
   Discovery ithel_told "Three hundred years ago Ithel the Smith, a living man from Larum, came up looking for his son among the dead, quarrelled with a man of Even and killed him with a hammer, and the Even man never rose at the Hour. The Sitters buried him in the Old Ice. A living hand ends what it strikes in Ysgard. Ithel went home, made a bell, and died of grief.".
   Discovery living_kills "In Ysgard a wound given by a living hand does not mend at the Hour: the living kill truly here, and nothing else does. Death has not come back to the Field. It came up the Pass.".
@@ -117,7 +84,6 @@ Module larum "The Quiet in the Sky" {
     Says "Aulus looks at the board for a long time. Then he looks round at the nine, and they look back at him. 'A town,' he says. 'On the Field. With no fighting in it.' He picks up a stone and puts it down. 'Seven hundred years we have sat here waiting for them to get bored.' He stands up, slowly, all of him creaking like a ship. 'Very well. We will come down and look. If it is no good we will come back up. Somebody bring the board.'".
     On discuss { Assert sittersDown(aulus). Assert at(aulus, truce). Assert at(sitters, truce). }
   }
-  Observe sitters_in_truce at truce as sign when sittersDown(aulus) and at(aulus, truce) "In the middle of the Truce ten very old people in bronze and leather sit round a board on the floor, playing stones, surrounded by a ring of the dead of both halls who have never seen anyone play anything and are arguing about the rules. Aulus is winning, and saying so.".
   Topic aulus_speak with aulus "Ask Aulus to tell Halt at the ring of spears what a living hand does here" when sittersDown(aulus) and knows(actor, ithel_told) and not truthSpoken(field_country) and beforeTesting() once {
     Grave "Once Halt knows that only a living hand kills here, it cannot be made not to know.".
     Says "Aulus considers it, with a stone in his fingers. 'They will not like it,' he says. 'They will find out nothing came back but what came up the Pass. Then they must decide whether they want their war, with nothing to be afraid of.' He puts the stone down. 'Good. It is time they decided something.' He goes to the ring of spears with the nine behind him, and tells the whole of Halt, in his heavy old Common, about Ithel the Smith; and at the end he points at the cairn of shields where Halvard lies and says: 'A living hand. Not death. Death did not come back. It came up the stair.'".

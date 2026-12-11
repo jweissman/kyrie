@@ -1,0 +1,144 @@
+---
+cast: office_guard (the Coverers' Stair guard), aske (Ivo Aske), coyle (Annet Sorrel), lenna (Lenna Marsh), ruan (Ruan Haldane), bren (Bren of Ennick), ayzhe (Ayzhe of the Split Ear), halu (Halu), listeners (six of the Waiting), amaru (Amaru), kesset (Kesset), ezh (Ezh of the Split Ear)
+id: season
+title: The Patient Star
+---
+EVENT pit_burns when at(party, pit_floor) and not pitScorched(party)
+(Assert strikes(pit_heat, party).) (pitScorched)
+---
+EVENT pit_cools when pitScorched(party) and not at(party, pit_floor)
+(no longer pitScorched)
+---
+EVENT fill_slides when at(party, inner_fill) and dice(inner_fill) <= 4
+*The terrace you are on lets go with a sound like a sigh and carries you down toward the light.*
+(Assert strikes(fill_slide, party).) (party to pit_floor)
+---
+SCENE guard-stair with office_guard
+> [id guard_stair] [once] [when not tolerates(office_guard, actor)] Ask the stair guard what it takes to go down
+COVERERS' (says the clerk) (before either of the men can open his mouth). A pass from the Warden, (beat) or a licence of the Office, stamped. Neither of which, I think, you have.
+*One of the Office men shifts on his stool and says, not unkindly,*
+COVERERS'. The Warden's in the barracks. He likes to be asked. He likes it better with money in it.
+---
+EVENT licence_stair when licensed(party) and not tolerates(office_guard, party)
+(Assert tolerates(office_guard, party).)
+---
+SCENE aske-king with aske
+> [id aske_king] [once] Ask the Warden about the king below
+ASKE. Royal property, (beat) and a wonder. When he is well enough I mean to bring him up to Sorne, and the court will see what the Crown holds under this plateau.
+*He smiles without warmth.*
+IVO. You will have heard he wakes. I have it in a book.
+> [id aske_balloon] [once] Ask the Warden about the shed by the Sink
+ASKE. A fire-balloon. Haldrish silk and Haldrish craftsmen. It will lift six to the bottom of the Cloud on a calm autumn dawn.
+*He watches you.*
+IVO. Whoever goes up in it goes in the Crown's name. Bring me something from up there the court can hold in its hands, and you go in mine.
+(Assert offered(aske, actor).)
+---
+SITUATION pay-aske
+> [id pay_aske] [when at(aske, site) and not admits(aske, actor)] Pay the Warden twenty crowns toward his men's wages
+*Aske counts it twice.*
+IVO (and writes you a pass for the Coverers' Stair and a place on the balloon). The Crown is grateful.
+(5 minutes) (pay aske 20 gold) (Assert admits(aske, actor).) (Assert serves(office_guard, aske).)
+---
+// In the eighth week, if nobody has taken the king, Aske's men carry him up the Coverers' Stair; at his age and
+// rate, without careful feeding, he has a fever within a fortnight.
+EVENT king_carried when day(clock) >= 56 and at(amaru, last_hour) and not grieves(amaru)
+*Word comes up the Coverers' Stair: the Warden's men have carried the old king up out of the Hour on a litter.*
+(Retract at(amaru, last_hour).) (amaru to barracks) (Assert fevered(amaru).)
+---
+SCENE coyle-breach with coyle
+> [id coyle_breach] [once] Ask Annet Sorrel about the Breach
+ANNET SORREL. Sixty-three men. Mine among them. Somebody cut the Collar's drain in the storm of 352 and let the water into the Pit, and the steam came back up the chutes. Nobody was hanged for it.
+*She looks at you.*
+ANNET. They say the Tovash did it. I want the name. And I want the pensions, which have not been paid since 71.
+> [id coyle_named] [once] [if you know breach_cut] Tell Annet Sorrel who cut the Breach
+*She hears it out without sitting down.*
+ANNET (she says). Bren of Ennick. Who holds the dying.
+*Behind her a clerk puts his pen down very quietly.*
+ANNET (she says). I will go to Ennick myself, (beat) and look at his door.
+(Assert accused(coyle, bren).)
+---
+// She said she would go to Ennick herself and look at his door; she goes, once the company has gone from the Board.
+EVENT coyle_to_ennick when accused(coyle, bren) and at(coyle, widows) and not at(party, widows)
+(Retract at(coyle, widows).) (coyle to holders_room)
+---
+SCENE marsh-logs-t with lenna
+> [id marsh_logs_t] [once] Ask Lenna Marsh what her logs say
+MARSH. That the Sun is going down a metre a year, (beat) and nobody in Sorne reads past the first line.
+*She flips back a year.*
+LENNA. And this. Third of Frost, last year: bare footprints on the fill, going up from the edge. I took it for a soldier's prank.
+*She closes the book.*
+LENNA. Nobody walks up out of that.
+(learn footprints)
+---
+SCENE ruan-voice with ruan
+> [id ruan_voice] [once] Ask Ruan Haldane what the Waiting wait for
+RUAN (and his voice drops, as in a church). For the answer. Teodar wrote in 71 that the name was finished. What comes after is not more name. It is the thing named.
+*He spreads his hands.*
+RUAN. The Office has closed the Hour to us. My people go down anyway, and are not sorry.
+> [id ruan_tone] [once] [if you know tone_below] Tell Ruan Haldane about the tone below
+*Ruan sits down.*
+RUAN. Once an hour. And they did not tell me.
+*After a while he laughs, very quietly.*
+RUAN. Then it has answered. Teodar was right.
+*He gives you a tablet from his sleeve: the Waiting's copy of the transcript.*
+SIX (CONT'D). Take it to whoever can read it.
+(learn ward_names)
+---
+EVENT quarry_cuts when not halted(quarry) and hour(clock) == 14 and quarryFace(quarry) > 0 and dice(quarry) <= 30
+(Decrease quarryFace(quarry) by 2.)
+---
+SCENE bren-quarry with bren
+> [id bren_quarry] [once] Tell Bren the Office is cutting toward Kell's dead
+*Bren's face does not move.*
+BREN. Then the road shuts. No Office cart comes up through Ennick while that quarry cuts.
+*He is already reaching for his coat.*
+(Assert roadClosed(ennick).)
+---
+EVENT aske_halts when roadClosed(ennick) and not halted(quarry) and day(clock) >= 10
+*Word comes across the plateau: the Warden has stopped the dark-glass quarry, and blames the licencer.*
+(Assert halted(quarry).)
+---
+SCENE ayzhe-wife with ayzhe
+> [id ayzhe_wife] [once] Ask Ayzhe what she wants
+AYZHE. The drum-maker's wife. Out among the Sixty. We count our line from her, ten mothers back.
+*She looks toward the light.*
+AYZHE. The last time someone buried the Pit, every held one on this plateau woke in the glass and choked. I will not leave her there for the next.
+(you can recruit ezh)
+> [id ayzhe_drum] [once] Ask Ayzhe about the drum at the fair
+AYZHE (says Ayzhe at once) (and beats it on her knee: three, a rest, two, three). The moot song. It is what the drum was playing when the light came up at the fair. My grandmother's grandmother told it.
+*She stops.*
+AYZHE. Why?
+(learn moot_count)
+> [id ayzhe_breach] [once] [if you know breach_cut] Ask Ayzhe who cut the Collar's drain
+*Ayzhe's hand stops on her knee.*
+AYZHE. We thought the fill would drink it. Sixty-three. I count them every night.
+*She does not ask you what you will do.*
+---
+EVENT halu_climbs when day(clock) >= 33 and not walkedOut(halu)
+*Word goes round the Tovash camps: a dead woman of the old people climbed out of one of the wells in the night, talking.*
+(halu to split_ear_camp) (Assert walkedOut(halu).)
+---
+SCENE halu-kesset with halu
+> [id halu_kesset] [once] [when travelsWith(kesset, actor) or knows(actor, kings_book)] Tell Halu that Kesset is looking for her
+*Halu understands one word in three of what you say, and the one she understands is the chamberlain's name. She sits down on the glass and weeps, and then she gets up and asks, in Old Seridan, the way to the city above.*
+(you can recruit halu)
+---
+EVENT watching_sixty when at(party, the_sixty) and not benighted(party)
+(Increase sixtyWatched(party) by 1.)
+---
+EVENT sixty_reset when not at(party, the_sixty) and sixtyWatched(party) > 0
+(Set sixtyWatched(party) to 0.)
+---
+THING wife_block: the drum-maker's wife, at the_sixty
+HELD. A woman in a red felt cap stands in the glass beside the drummer, half-turned toward him.
+CUT-FREE. The drum-maker's wife sits on a blanket on the glass, wrapped in felt, staring at the fair she was part of.
+Change cut_wife "Grind the drum-maker's wife out of the glass" from held to cut_free needing digging.
+---
+EVENT wife_tovash once when state(wife_block, cut_free)
+*Two Split Ear riders come across the glass at a gallop and kneel by the woman in the red cap.*
+(Assert grateful(ayzhe, party).)
+---
+THING count_shelf: the shelf of wax tablets, at the_ear
+SHELVED. A shelf of wax tablets runs along one wall: the count, year by year.
+READ. The count's tablets have been taken down and read, and put back out of order.
+Change read_count "Read the count through" from shelved to read.

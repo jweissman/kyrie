@@ -1,0 +1,92 @@
+---
+cast: corvell (Sir Gideon Corvell)
+id: calamy
+title: A Parliament of Books
+description: The Gardens: Corvell House and its empty library, Mrs. Quennell's subscription library, and the physic garden.
+---
+SCENE corvell-loss with corvell
+> [id corvell_loss] [once] Ask Sir Gideon Corvell what has happened to his library
+SIR (says Sir Gideon). Gone. Eleven hundred and four volumes, gone in a night. The doors locked. The key here.
+*He shows you a key on a chain.*
+SIR. The windows barred. My man heard nothing, and my man hears me turn over in bed two floors up.
+*He polishes the glass on his ribbon with great violence.*
+SIR. The Watch say thieves. The Imprimatur say they will look into it, which means they will not. I say Crake. Absalom Crake, of Lantern Yard, who owes me four hundred crowns and sold me half of them.
+*He breathes.*
+SIR. Find them, or find who took them, and I will pay you twenty crowns and let you sit in my library. When there is one.
+(learn library_vanished)
+> [id corvell_crake] [once] [if you know library_vanished] Ask Sir Gideon why he suspects the bookseller
+SIR (says Sir Gideon). Because he is the only man in Calamy who knew what was on my shelves as well as I do, (beat) and because he owes me money, and because he sold me things he should not have been able to sell me.
+*He lowers his voice, which does not make it quieter.*
+SIR. Books that were never written. The second volume of the Lantern-Bearers. Varne died at the first. I have had it examined by the Lyceum. It is in Varne's hand. Crake will not say where he gets them.
+*He straightens.*
+SIR. I bought them anyway. I am a collector. It is not a virtue.
+(learn crake_impossible)
+---
+THING corvell_shelves: the empty shelves, at corvell_library
+BARE. Shelves, floor to ceiling, empty, and dusty in a particular way.
+---
+THING corvell_book: Sir Gideon's ledger, at corvell_hall
+KEPT. On a lectern by the door lies a fat ledger in red leather: ACQUISITIONS.
+---
+SCENE corvell-tell-crake with corvell
+> [id corvell_tell_crake] [once] [if you know collection_emigrated] [when not corvellTold(corvell)] Tell Sir Gideon his books went to Crake's
+SIR (says Sir Gideon) (white to the lips). I knew it. I knew it. Crake.
+*He does not hear the part about the coal hatch, or the dust, or the lamplighter; or he hears it and puts it aside, the way he would put aside a forged provenance.*
+SIR. The Imprimatur will hear of this before dark. Mistress Rhule has been wanting a reason to turn out Lantern Yard for a year.
+*He takes twenty crowns from a drawer and puts them in your hand without looking at them.*
+SIR. You have earned that. Good day.
+(Assert corvellTold(corvell).) (Assert raidCalled(lantern_yard).) (20 gold more) (Assert corvellPaid(corvell).)
+> [id corvell_tell_walked] [once] [if you know collection_emigrated] [when not corvellTold(corvell)] Tell Sir Gideon his books left of their own accord, and are beyond his reach
+*Sir Gideon listens to all of it, the bolt, the dust, the flock in Gutter Lane, with his magnifying glass held up in front of his face like a little shield. When you have finished he lowers it.*
+SIR. They walked. Of themselves.
+*He looks through the doors at the empty room.*
+SIR. I have collected books for thirty years. I have never once asked one if it wished to be collected.
+*He is quiet.*
+SIR. That is absurd. They are books.
+*And then, much more quietly:*
+SIR. Every one of them was the best copy in Calamy. I made sure. Of course they went somewhere better.
+*He does not pay you, and you do not ask.*
+(Assert corvellTold(corvell).)
+---
+PERSON quennell: Mrs. Amabel Quennell, at quennell_room
+Role "keeper of the subscription library". Ancestry human. Background librarian. Peaceable. Manner acerbic.
+Pronouns she. Wants treatise_kind.
+AMABEL (says the old lady without looking up). Subscription is two coin the quarter, (beat) books to be returned within the fortnight, fines a penny a week, no reading in the bath. Are you joining?
+---
+SITUATION subscribe
+> [id subscribe] [unless subscribed] [when at(quennell, site)] Pay Mrs. Quennell two coin for a quarter's subscription
+*Mrs. Quennell writes your name in the paving stone in a hand like a row of pins and gives you a pasteboard ticket.*
+AMABEL. Number four thousand one hundred and six. Do not lose it. People lose them.
+(2 minutes) (pay quennell 2 gold) (subscribed)
+---
+SCENE quennell-fines with quennell
+> [id quennell_fines] [once] Ask Mrs. Quennell about her fines
+AMABEL (says Mrs). Paid, mostly.
+*Quennell.*
+AMABEL. People are frightened of me. It is the only use of being small.
+*She turns the paving stone back, and back, and back, to a page gone yellow.*
+AMABEL. Except this one. Quarles, O., of the Lyceum, a Treatise of the Inward Reading, by Pollexfen, borrowed the ninth of Seedtime, forty-one years ago. A penny a week.
+*She runs her pen down a column of figures that goes off the bottom of the page.*
+AMABEL. She is the Archivist now. I write to her at every quarter day. She sends me back a card that says, I have not finished it.
+*Mrs. Quennell closes the ledger.*
+AMABEL. Forty-one years. Nobody reads that slowly. Not even at the Lyceum.
+(learn quarles_overdue)
+---
+PERSON gardener: Tobiah Mew, at physic_garden
+Role "the physic gardener". Ancestry human. Background gardener. Peaceable. Manner stoic. Pronouns he.
+*An old man on his knees in the feverfew sits back on his heels and wipes his hands.*
+TOBIAH (CONT'D). Garden's open. Don't pick anything. If you're ill, the apothecaries are in Newmarket.
+---
+THING orme_board: the painted-over board, at physic_garden
+PAINTED. The board at the bare bed has been painted over, and the paint has not quite taken.
+---
+SCENE gardener-bed with gardener
+> [id gardener_bed] [once] Ask Tobiah Mew about the bare bed
+TOBIAH (says the old man). The Orme Bed. Nothing in it since Pardoe's time. Censor-General Pardoe. He cut the bits out of the Orme he didn't like and sent men to dig up what grew from them, so nobody could make it out of the garden instead.
+*He gets up, slowly.*
+TOBIAH. My father raked it every week and so do I. You keep a bed ready.
+*He looks at it.*
+TOBIAH. Nobody's ever said for what.
+---
+SITUATION bed-replanted at physic_garden
+[when replanted(orme_board)] *The Orme Bed is planted. Tobiah Mew has put in calamus from the Calamies and feverfew from the next bed and a pot of bog-myrtle from somewhere, and a fourth thing, small and grey-green, that he will not name to anybody, and he has painted the board fresh: THE ORME BED, RESTORED.*

@@ -25,11 +25,6 @@ Module hume "Half the Hive" {
     Says "'Ordinary bees. Lowland bees, the little brown sort.' He almost smiles. 'He bought them to practise on. Twelve years. He's never once been stung, he says, because he's never once been rough.' He scratches his neck. 'I have. Plenty.'".
   }
   Relation corveGives(group). Relation corveConfronted(group). Relation flaskGone(group).
-  Thing flask_case "the squire's oak case" at corve_study {
-    Holds.
-    State locked closed "On a shelf by the window, a small case of polished oak with a brass lock, the only locked thing in the room.".
-    State open "The oak case on the shelf stands open.".
-  }
   Action pick_case(actor: group, site: place) "Pick the lock of the squire's oak case" {
     Description "While he is not in the room.".
     Requires at(actor, site) and able(actor) and company(actor) and at(actor, corve_study) and not at(corve, corve_study) and state(flask_case, locked).
@@ -44,7 +39,6 @@ Module hume "Half the Hive" {
   Rule corve_wakes when hour(clock) >= 7 and hour(clock) < 21 and at(corve, limbo) and not flaskGone(corve) { Assert at(corve, corve_study). }
   Rule halse_sleeps when (hour(clock) >= 22 or hour(clock) < 6) and at(halse, chantry_yard) { Assert at(halse, limbo). }
   Rule halse_wakes when hour(clock) >= 6 and hour(clock) < 22 and at(halse, limbo) { Assert at(halse, chantry_yard). }
-
   Topic corve_drawings with corve "Ask Squire Corve about his drawings" when true once {
     Says "He shows you. He cannot help it. Sisters from above, from below, in flight; a leg under the glass, every hair; a wing; the sting, the barb, the venom-sac; a Sister feeding a larva; the Mother, from a description, wrong in a dozen ways he does not know about. 'Twelve years,' he says. 'I came up the drove road at twenty-eight on a walking tour and saw them go over and never went home.' He touches the drawing of the Mother. 'I've never seen her. I've written to the keeper every spring since I came. Old Garnock wrote back, kindly. He sent me a wing.' The framed wing on the wall. 'And every spring the Scent-warden says no.'".
     On discuss { Assert knows(actor, corve_refused). }
@@ -85,7 +79,4 @@ Module hume "Half the Hive" {
   Entity corve_dawn: fact "the flask on the tower".
   Rule flask_word at dancing_hall when flaskAt(?s) and not committed() and not spread(flask_word) says "On the upper slope of the Dancing Hall the Sisters' own scouts have gone mad. They are all dancing the same line, over and over, frantic, butting each other out of the way to dance it, and it is not the line of any place a Searcher danced. Kestrel Dunn stands at the foot of the slope with her face like a shut door." { Assert spread(flask_word). }
   Entity flask_word: fact "the scouts gone mad".
-  Topic corve_after with corve "Ask Squire Corve whether he has been up the stair" when corveGives(corve) and leavingBegun() once {
-    Says "'Yesterday.' He looks ten years younger and has not slept. 'She put her fingers on my forehead and my throat and my wrists, the keeper, and said something under her breath, and I went up the stair, and a Sister landed on my sleeve and tasted me and walked away.' He laughs, helplessly. 'She walked away. As if I were nobody. As if I were family.' He looks at his drawing of the Mother. 'I got her wrong,' he says. 'Every single thing. I'm going to do it again.'".
-  }
 }

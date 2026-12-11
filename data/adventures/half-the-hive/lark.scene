@@ -1,0 +1,19 @@
+---
+cast: corve (Squire Lucian Corve)
+id: hume
+title: Half the Hive
+---
+THING flask_case: the squire's oak case, at corve_study
+Holds.
+LOCKED (closed). On a shelf by the window, a small case of polished oak with a brass lock, the only locked thing in the room.
+OPEN. The oak case on the shelf stands open.
+---
+SCENE corve-after with corve
+> [id corve_after] [once] [when corveGives(corve) and leavingBegun()] Ask Squire Corve whether he has been up the stair
+SQUIRE (CONT'D). Yesterday.
+*He looks ten years younger and has not slept.*
+SQUIRE. She put her fingers on my forehead and my throat and my wrists, the keeper, and said something under her breath, and I went up the stair, and a Sister landed on my sleeve and tasted me and walked away.
+*He laughs, helplessly.*
+SQUIRE. She walked away. As if I were nobody. As if I were family.
+*He looks at his drawing of the Mother.*
+SQUIRE (he says). I got her wrong. Every single thing. I'm going to do it again.

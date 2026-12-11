@@ -1,0 +1,106 @@
+---
+id: sennet
+title: The Grand Tour
+---
+PERSON bethan: Old Bethan, at quay
+Role "an eel-wife, at a barrow of live eels" when not bethanAtPeace(bethan).
+Role "an eel-wife, who has slept" when bethanAtPeace(bethan). Ancestry human. Peaceable. Pronouns she.
+Manner acerbic. Sells rations for 1 coin from 6. Sells eel_basket_kind for 2 coin from 4.
+*A small old woman in three shawls looks up from a barrow of live eels, and looks at your boots, and says:*
+OLD. Eel pie. A penny. You'll not get better in Sennet and you'll get worse up there.
+*She jerks her head at the sky without looking at it.*
+AGAIN:
+*'Eel pie,' says Old Bethan, which is how she says good morning, and then, because she has had time to think: 'There's a boy been asking after you up the steps. Ate two. Didn't pay for either. I said you'd settle.'*
+---
+EVENT bell_rung_away when bellForNed(sennet_bay) and hour(clock) == 18 and not bethanWaiting(bethan) and not bellRungForNed(sennet_bay)
+(Assert bellRungForNed(sennet_bay).) (Assert bellStopped(sennet_bay).)
+---
+SITUATION bethan-asleep-after at quay
+[if bethan is at quay] [when bethanAtPeace(bethan)] *Old Bethan is asleep on an upturned crate behind her barrow, with her mouth open, in the sun. The harbour is stepping round her.*
+---
+// ── Peg Arklow and the Sounding Line ───────────────────────────────────────────────────────────────────────────────
+PERSON peg: Peg Arklow, at taproom
+Role "the landlady of the Sounding Line". Profession innkeeper. Ancestry human. Peaceable. Pronouns she.
+Manner jovial. Sells rations for 2 coin from 8.
+*A broad woman with her sleeves rolled pulls you a pint before you ask for it.*
+PEG (CONT'D). There. You've the look of the coast road.
+*She jerks her head at the window and Cloudgate in it.*
+PEG. Not going up there, are you? Nobody goes up there but the laundry and the Tourists, and the laundry comes back.
+AGAIN:
+PEG ARKLOW (and pulls you a pint, and pushes a folded paper along the bar under the glass without looking at it). There you are. Left by a man in a good coat. He said you would know. I said I did not hold with notes. I held it anyway.
+---
+// ── Ha'penny and the third step ───────────────────────────────────────────────────────────────────────────────────
+// A merfolk child comes up the Fish Stairs at the morning and evening tides to sell cockles to the harbour children,
+// to the third step, which is as far as the Bylaw lets her. She wants to go to the Glass Market and buy a present.
+PERSON hapenny: Ha'penny, at drowned_street
+Role "a merfolk child with a basket of cockles" when not hapennyUp(hapenny).
+Role "a merfolk child in a fish-basket, delighted with everything" when hapennyUp(hapenny). Ancestry undine.
+Peaceable. Pronouns she. Manner cheerful.
+Leaves "Ha'penny flicks her tail once and is gone into the green, the way the merfolk go: not leaving, just not there." to drowned_street.
+*A merfolk child is sitting on the third step from the bottom of the dry ones, with her tail in the sea and a basket of cockles in her lap: green-skinned, freckled with silver, with gills under her ears like the gills of a fish, which open and shut when she is interested, which is always.*
+HA'PENNY (she says). Cockles. Ha'penny a scoop. That's my name too. Ha'penny. What's yours?
+AGAIN:
+HA'PENNY (and her gills go). It's you!
+JOINS:
+*Ha'penny grips the rim of the basket with both hands, like a queen in a carriage.*
+HA'PENNY. Go on, then. Before the fat man looks.
+---
+EVENT hapenny_up_stairs when stairsTide() and begun() and not hapennyUp(hapenny) and not following(hapenny, party) and not at(hapenny, fish_stairs)
+(hapenny to fish_stairs)
+---
+EVENT hapenny_down when not stairsTide() and not hapennyUp(hapenny) and not following(hapenny, party) and not at(hapenny, drowned_street)
+(hapenny to drowned_street)
+---
+SITUATION hapenny-on-step at fish_stairs
+[if hapenny is at fish_stairs] [when not hapennyUp(hapenny)] *On the third step from the bottom, exactly on the brass plate, as if to make a point, a merfolk child sits with a basket of cockles and her tail in the water.*
+---
+// ── Mr. Pumphrey, the Harbourmaster ───────────────────────────────────────────────────────────────────────────────
+PERSON pumphrey: Mr. Josiah Pumphrey, at pumphrey_office
+Role "the Harbourmaster of Sennet, with a brass telescope and the Bylaws under his arm". Ancestry human.
+Peaceable. Pronouns he. Manner proud.
+*A stout man in a blue coat with brass buttons, a brass telescope and a bound copy of the Harbour Bylaws, looks at you through the telescope from four feet away, and then lowers it.*
+JOSIAH (he says). Josiah Pumphrey. Harbourmaster. If you have business on the Quay, I am the Quay.
+AGAIN:
+JOSIAH (says Mr). Ah.
+*Pumphrey, and consults the Bylaws, in case.*
+JOSIAH (he says) (with pride and a hint of dread). There is a new bylaw. About boats that arrive from nowhere. It was drafted on your account, in a sense. I have not been able to find the clause that says what to do about you.
+---
+EVENT pumphrey_office_hours when hour(clock) >= 8 and hour(clock) < 12 and not at(pumphrey, pumphrey_office)
+(pumphrey to pumphrey_office)
+---
+EVENT pumphrey_patrol when hour(clock) >= 13 and hour(clock) < 18 and not at(pumphrey, fish_stairs)
+(pumphrey to fish_stairs)
+---
+EVENT pumphrey_dines when ((hour(clock) >= 12 and hour(clock) < 13) or (hour(clock) >= 18 and hour(clock) < 21)) and not at(pumphrey, taproom)
+(pumphrey to taproom)
+---
+EVENT pumphrey_bed when (hour(clock) >= 21 or hour(clock) < 8) and not at(pumphrey, offstage)
+(pumphrey to offstage)
+---
+EVENT hapenny_fined when hapennyUp(hapenny) and not pumphreyRelents(pumphrey) and not fined(party) and pumphreyWatching()
+*Behind you on the Quay a whistle goes, and Mr. Pumphrey comes along it at a pace he has not used in years, with the Bylaws open.*
+JOSIAH. Bylaw Eleven-oh-Nine! Five coin!
+*And he holds out his hand, and the Quay, which loves a fine as it loves a wedding, watches you pay.*
+(fined) (Decrease quantity(party, gold) by 5 or to nothing.)
+---
+SITUATION hapenny-market at glass_market
+[when hapennyUp(hapenny) and following(hapenny, party) and not hapennyShopped(hapenny)] *In her fish-basket Ha'penny is looking at everything at once: the bottles with the light in them, the glass floats, a stall of hand-mirrors, the crier's board, a dog. The stallholders have stopped crying their wares to look at her, and she at them.*
+---
+// At Prue Quickly's she buys her present with her pearl (lamp.kyr), and on the way back says what it is for.
+SCENE hapenny-gossip with hapenny
+> [id hapenny_gossip] [once] [unless you know sky_man] [when hapennyShopped(hapenny)] Ask Ha'penny why Mercy needs a present
+HA'PENNY (CONT'D). Because she's gone soft.
+*Ha'penny holds the mirror up and looks at herself in it and makes a face.*
+HA'PENNY. She caught a man. Out of the sky. He came down through the cloud in the fog like a gannet, twelve nights ago, and she caught him before the bottom got him, and took him to the air-bell, and she keeps him there, and feeds him, and he's broken his leg, and he reads books, and she won't come to the shoals.
+*She puts the mirror against her chest.*
+HA'PENNY. Gran says he's a dry man and no good. I've seen him. He's all right. He talks to me.
+*She looks at you sideways.*
+HA'PENNY. Don't tell. It's a secret. Everybody knows.
+(learn sky_man)
+> [id hapenny_home] [once] [when hapennyUp(hapenny) and hapennyShopped(hapenny)] Take Ha'penny back down to the Fish Stairs
+*She is quiet on the way back, holding the mirror. At the third step she slides out of the basket and into the water to the shoulders and turns round.*
+HA'PENNY (she says). You can come to supper. In the Guildhall. Gran won't mind. She will, but she won't.
+*She looks at the stairs going down into the dark.*
+HA'PENNY. You need breath to come. I can give you some. Mine doesn't last long. I'm little.
+*And she ducks, and is gone, and the mirror flashes once, going down.*
+(Retract hapennyUp(hapenny).) (Retract following(hapenny, party).) (hapenny to drowned_street) (Assert hapennyInvites(hapenny).) (Retract at(actor, glass_market).) (actor to fish_stairs) (learn supper_asked)

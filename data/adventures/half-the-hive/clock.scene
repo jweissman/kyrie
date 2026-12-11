@@ -1,0 +1,37 @@
+---
+id: hume
+title: Half the Hive
+---
+// ── Chapters ──────────────────────────────────────────────────────────────────────────────────────────────────────
+CHAPTER hum_drops: The Hum Drops a Note when inWold()
+*In the Wold of Hume the limes are in flower, the queen-cells in the Comb were capped six days ago, and every household under the Brow is deciding who goes. The hum has dropped a note. Anyone in the Wold can hear it, if they know what it sounded like before.*
+---
+CHAPTER searching: The Searching when day(clock) >= 2 and hour(clock) >= 6 and inWold() and not leavingBegun()
+*All over the Wold the Searchers are out: walking the lindens, the moor, the chalk, looking into every hollow big enough to hold two hundred people and a cloud of bees. In the Dancing Hall the dances have begun to lean one way, then another. The Mother will not go before the Calling, tonight. After that she will go when five dance for one place, and not before; unless something else decides it.*
+---
+CHAPTER calling: The Calling when occasionBegun(the_calling) and not occasionOver(the_calling) and within(party, comb)
+*At six the hum in the Dancing Hall is drowned out for once by people: the whole of Hume Brow crowded onto the tilted floor, standing, sitting, holding on to each other so as not to slide. The Calling. Every household, in turn, will say aloud who goes with the Mother, and who stays.*
+---
+CHAPTER leaving_ch: The Leaving when leavingBegun() and inWold()
+*She goes.*
+---
+CHAPTER daughters_ch: The Daughters when leavingBegun() and leftNight() and inComb()
+*In the half-empty Comb, in the royal gallery, something is moving inside the wax.*
+---
+CHAPTER turning_ch: The Turning-out when flightDay() and inWold()
+*Two days after the Leaving the new queen flies, and the Escort walks behind her in yellow; and at dusk, by a custom older than the Comb, the Escort is turned out.*
+---
+EVENT sisters_taste when inComb() and not scented() and not smoking() and not tasted(party) and not leftNight()
+*A Sister lands on the wall beside you, as big as a hound, and turns her head; and then she is on your shoulder, light as a cat, and her feelers are going over your face and hair, quick, quick, tasting. The hum near you goes up half a note. Someone in the gallery says sharply, 'You're not scented. Get out, or get smoke.'*
+(tasted) (Set tastedAt(party) to watch(clock).)
+---
+EVENT sisters_sting when at(party, ?p) and combRoom(?p) and not scented() and not smoking() and tasted(party) and watch(clock) > tastedAt(party) and not leftNight()
+*The Sisters come for you. One, then three, then the air is full of them, and a sting goes in like a hot nail driven, and there is a smell like bananas, sharp and sudden, and more come to it. A Sister that stings dies of it, tearing; you see her drop and crawl. You get your arms over your head and run, down and down, out of the Comb into the light of the Apron, with the hum roaring after you.*
+(Assert strikes(sting, party).) (Set tastedAt(party) to watch(clock).) (Retract at(party, ?p).) (party to apron)
+---
+EVENT sisters_forget when tasted(party) and not inComb()
+(no longer tasted)
+---
+EVENT scent_fades when inWold() and anointed(party) and scentUntil(party) <= watch(clock) + 6 and not named(party) and not spread(scent_faded)
+*You catch the smell of yourself, as the air moves: your own smell, coming back through the Mother's, like a stone coming up through snow. The anointing is wearing off. Within the hour you will smell of nothing but yourself.*
+(Assert spread(scent_faded).)

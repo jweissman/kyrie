@@ -29,7 +29,6 @@ Module sennet "The Grand Tour" {
     On discuss { Assert perrinMoved(party). Assert at(perrin, guildhall). }
   }
   Rule leave_given when leaveTerms(party) and (perrinMoved(party) or perrinUp(party) or perrinDead(party)) and not engineLeave(party) { Assert engineLeave(party). }
-  Observe engine_waiting at engine_room when engineLeave(party) and not engineRunning(sennet_bay) "The merfolk are here, all of them, the whole Whelm, holding the paddles of the great wheel in silence, waiting for you.".
   // With every hand of the Whelm on it: anyone can, given leave.
   Action start_engine_together "Put your hands on the great wheel beside the merfolk, and turn the tide-engine over" at engine_room {
     Requires engineLeave(actor) and not engineRunning(sennet_bay) and not openedBelow(sennet_bay).
@@ -58,8 +57,6 @@ Module sennet "The Grand Tour" {
   Rule bell_empties_told at air_bell when engineRunning(sennet_bay) and drownedByEngine(party) and not drownTold(party)
     says "Somewhere above you, through the rock, the air-bells are emptying: you hear them, one after another, a long gulp and a rush of bubbles. One of them is the bell off the Guildhall where Mercy keeps what she caught." { Assert drownTold(party). }
   Relation drownTold(group).
-  Observe whelm_dark at drowned_street when engineRunning(sennet_bay) "The lamps of the Whelm are out. Chandlers' Row is black, and full of the sound of the merfolk calling to each other in the dark.".
-  Rule engine_stops when engineRunning(sennet_bay) and watch(clock) >= engineSince(sennet_bay) + 144 { Retract engineRunning(sennet_bay). }
   // The cage, at the foot of the shaft, goes up while the wheel turns, into the Nexus.
   Action ride_cage "Step into the Aenean cage, and ride it up the shaft" at shaft_foot {
     Requires engineRunning(sennet_bay).
@@ -67,5 +64,4 @@ Module sennet "The Grand Tour" {
     On success { Assert at(actor, nexus). Assert openedBelow(sennet_bay). Assert doorOpen(sennet_bay). Set openedAt(sennet_bay) to watch(clock). }
     Result "The cage goes up. It goes up through black rock for a long time, out of the water and into air, cold, then dry, rattling, with the chain running somewhere beside you and the tide working the whole of it from below like a heart; and stops; and the roof of the cage opens like a hatch, and you climb out of the floor of a round room at the top of a tower, beside a door standing by itself with nothing behind it. As you watch, the Door of Doors swings open on its own, pushed from below by the whole weight of the sea, and on the other side of it there is everywhere.".
   }
-  Observe shaft_waiting at shaft_foot when engineRunning(sennet_bay) "The cage at the foot of the shaft is humming, and its door stands open.".
 }

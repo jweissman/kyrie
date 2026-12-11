@@ -1,0 +1,105 @@
+---
+id: hume
+title: Half the Hive
+---
+// ── Smoke End ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// The outsiders' street at the mouth of the gorge: an inn, a smith of smokers and veils, a perfumer, and the
+// Chandlers' yard, where this week the Leavers' things are bought at a fifth of what they are worth.
+// Martin Sayle, who keeps the Smoker's Rest.
+PERSON martin: Martin Sayle, at taproom
+Role "the keeper of the Smoker's Rest: a grey, square, careful man who turns his head to listen with his left ear".
+Profession innkeeper. Ancestry human. Peaceable. Pronouns he. Manner stoic. Sells rations for 2 coin from 8.
+Buys wax_cake for 2 coin. Buys wild_comb for 3 coin.
+*The man behind the board turns his head to bring his left ear round to you.*
+MARTIN (CONT'D). Speak up on that side. The right's been no use since a Sister put a sting in it, twenty years back, the first week I came up here.
+*He pours you something without asking.*
+MARTIN. Mead. Mine. It isn't as good as Huw Penry's up the Comb, and I'll tell you why before you ask: he's got the heather honey and I've got what he sells me. Bed's two coin. Welcome to the Wold.
+AGAIN:
+*Martin turns his good ear to you and reaches for a cup.*
+---
+// Hild Thorle, smith of smokers and veils.
+PERSON hild: Hild Thorle, at forge
+Role "the smith of Smoke End: a broad dwarf woman in a leather apron, with a bee-veil pushed up on her head like a bonnet".
+Ancestry dwarf. Peaceable. Pronouns she. Manner jovial. Sells bee_smoker for 3 coin from 4.
+Sells bee_veil for 2 coin from 4. Sells sister_sting for 2 coin from 3.
+*A dwarf woman looks up from a tin can she is riveting a spout onto.*
+HILD (CONT'D). Smoker? Veil? Both? You'll want both, if you're going up. The scent's the thing, but scent wears off and smoke doesn't lie.
+*She hands you the can to admire.*
+HILD. Three coin. And I pull stings, a coin a sting, if you come back down with any in you.
+AGAIN:
+*Hild waves a hammer at you.*
+---
+// Nell Quarrie, perfumer: who was refused, and forged it.
+PERSON nell: Nell Quarrie, at nell_shop
+Role "the perfumer of Smoke End: a tall woman in black, fifty, very upright, who smells faintly of the Comb".
+Ancestry human. Peaceable. Pronouns she. Manner proud. Sells nell_oil for 1 coin from 6.
+*A tall woman in black looks up from a row of little bottles. The shop smells of roses, of resin, of musk, and under it all, faint and impossible, of warm wax and summer fields.*
+NELL (she says). Rosewater, (beat) lavender, attar, civet, and a few things of my own.
+*She watches you notice the smell under the smells.*
+NELL (she says). Yes, (beat) that too. One coin. Half a day.
+AGAIN:
+*Nell Quarrie inclines her head.*
+---
+// Crispin Polglaze, factor of the Chandlers' Company, and the Leavers' Market.
+PERSON penhallow: Crispin Polglaze, at leavers_yard
+Role "the factor of the Chandlers' Company: a pleasant, soft-voiced man in a black coat, with a boy and a slate".
+Ancestry human. Peaceable. Pronouns he. Manner cheerful. Buys wax_cake for 1 coin. Buys wild_comb for 2 coin.
+Buys fine_candles for 3 coin.
+*The man in the black coat smiles at you, a real smile, sympathetic.*
+CRISPIN (he says). Sad week. Sad week for them. They can't carry it, you see. The Leaving takes what it stands up in, and the ones staying have no money to buy it off them, because they never do, so it comes to us.
+*He gestures at the rows of wax and chests and cradles.*
+CRISPIN. We give them what we can.
+*What he can is one coin for a cake of wax that the Company sells in the lowland for six.*
+AGAIN:
+*Crispin Polglaze nods to you pleasantly.*
+---
+// The Drewes, going with the Mother, selling the best of what they made.
+PERSON drewes: the Drewes, at leavers_yard
+Role "a family of chandlers of the Comb going with the Mother: a mother, a father, two girls, standing by a table of fine candles".
+Ancestry human. Numbers 4. Peaceable. Pronouns they.
+*The mother of the family watches you look at the candles: tall, white, fluted, the best work you have seen. 'Thirty years of my mother's moulds,' she says. 'Master Polglaze says two coin the bundle.' She does not look at Master Polglaze.*
+---
+// ── Smoke End, the week after ──────────────────────────────────────────────────────────────────────────────────
+// The street that sold veils and scent to the Searchers and wax-prices to the Leavers has, once the sky has gone brown
+// and come back, a good deal to say for itself, and each of its people says a different thing.
+SCENE hild-after with hild
+> [id hild_after] [once] [when leavingBegun()] Ask Hild whether the Leaving has been good for trade
+*Hild has the veil off her head and is turning it inside out, looking for a hole.*
+HILD. Best week of my life and the worst. I sold forty smokers to people who will never need one again. Half the Comb has walked off with a smoker in its pack, and I am the one who will be asked for a spare by the half that stayed.
+*She finds the hole, and puts her thumb through it.*
+HILD. They come down now and stand in the door and don't buy. They look at the stings in the jar. Then they say, how many, and I know somebody has died of being too fond.
+---
+SCENE nell-after-named with nell
+> [id nell_after_named] [once] [when leavingBegun() and nellNamed(nell)] Ask Nell Quarrie how she found the stair by daylight
+NELL QUARRIE. Cold. He is colder than I thought, and drier, and the little smile they all have is a bit less than I told myself.
+*She is arranging bottles that do not need it.*
+NELL. I sat the whole of the afternoon. With the light coming down the arch.
+*She turns a bottle to the window, and the light goes through it the colour of weak tea.*
+NELL. I have stopped making the oil. I find I would rather smell of roses and know it.
+> [id nell_after_barred] [once] [when leavingBegun() and nellBarred(nell)] Ask Nell Quarrie how she is, now the Comb is half empty
+NELL QUARRIE. The mark is still on my door. Nobody has come to see if I mind it.
+*She does not look at you.*
+NELL. Half the Hum-keepers have gone with the Mother, and the half who stayed are the half who do not remember me, and I think Aldo is nearer than he has ever been.
+*A bottle rolls against another on the shelf, and she stops it with one finger.*
+NELL. I am not going to climb that stair again. I am not sure that I shall not.
+> [id nell_after_forger] [once] [when leavingBegun() and not nellNamed(nell) and not nellBarred(nell)] Ask Nell Quarrie what she makes now
+NELL (CONT'D). The same.
+*She puts a finger on the cork of the nearest phial.*
+NELL. Lavender for the lowland. A little of the Comb for anybody who asks nicely.
+*The corner of her mouth moves.*
+NELL. The Leavers took bottles of it with them. They say a new comb smells of nothing at all for a season. They will want to smell of home.
+*She stoppers the phial.*
+NELL. I never thought to be anyone's home.
+---
+SCENE polglaze-after with penhallow
+> [id polglaze_after] [once] [when leavingBegun()] Ask Crispin Polglaze what the Company made of the week
+*He is counting crocks, and the boy is counting after him, and neither has hurried.*
+CRISPIN POLGLAZE. Eleven carts. To the lowland, on the south road, under oilcloth. Brow wax for the chandlers at the fair, honey for the monasteries, and a hundred and forty bundles of fluted candles that burn three nights, which will be in your inns by the first frost at nine times what I paid.
+*He is not smiling.*
+CRISPIN. There is a woman at an inn on the south road who will light one at her window and call it a Merrowdale candle, or a Corran candle, or nothing at all, because who would believe it came out of a hill under a cliff?
+*He straightens a crock.*
+CRISPIN. I am not a bad man. I have said so. It does not seem to carry.
+---
+SCENE drewes-after with drewes
+> [id drewes_after] [once] [if drewesPaid] [when leavingBegun()] Ask the mother of the Drewes how the new comb sits
+*'The goat is in the lee of the wall,' she says, 'and the girls have named it Polglaze, which I have forbidden and shall not enforce.' She looks up at the half-built comb, at the first white sheets. 'We took the moulds, six dozen, wrapped in my mother's shawl. They will want waxing. They will want a year.' She smiles, which she did not do at the table. 'A year is quite a thing to want, after thirty.'*

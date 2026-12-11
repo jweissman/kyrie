@@ -1,0 +1,11 @@
+---
+id: quittance
+title: Quittance
+description: What each of the company makes of the city, by what they are: the ranger on the ground, the warrior in the yard, the cleric at the Queue and the hearth. One way through the Gasket Yard that only a ranger sees, one that only a cleric can give the Fire, one that only a warrior can put to six men, and the quarrel at the Yard that the company has to settle with itself.
+---
+// ═══ A way through that only a ranger sees: the Yard's dry well ═════════════════════════════════════════
+// Dolly Orrimer pumps a dry well on principle. The notice calls the Yard a hazard, and the Ordinance defines a hazard by
+// its want of water. A ranger reads the ground and finds that the well is not dry: someone closed the cock, in the
+// autumn, with a key. Opened, it gives water, and the abatement has no premise.
+SITUATION qv-gasket-damp at gasket_yard
+[unless qv_cistern] [when not burned(gasket_yard)] *Under the dry well, where the cobbles meet the slab, there is a ring of ground a shade darker than the rest. Dolly Orrimer's pump-handle goes up and down above it with a dry gasp.*

@@ -1,0 +1,105 @@
+---
+cast: nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+PERSON vail: a sergeant of the Masked Watch, at gate_square
+Role "a sergeant of the Masked Watch, in the black hound-domino" when not knows(party, vail_name).
+Role "Sergeant Ottoline Vail of the Masked Watch" when knows(party, vail_name).
+Known as "a sergeant of the Masked Watch" when not knows(party, vail_name). Ancestry human. Calling warrior.
+Level 4. Peaceable. Pronouns she. Manner stoic.
+*A woman in the black hound-domino of the Masked Watch stands on the wet flags at the head of the Customs Steps with her hands behind her, as the Watch does, and does not look at you as the others come up past her. The rain makes a small music on her mask. When the last of the Bare has gone by she turns and looks at you, and only you.*
+SERGEANT. You. Bare. Fair-sized, no mask, no name the city can hear. Good.
+*It does not sound like a compliment.*
+SERGEANT. I am the Watch. I will not tell you what else I am. The Watch has a use for a stranger, if you have a minute and no opinion of us.
+AGAIN:
+SERGEANT (says the Watch) (and nods, which from the Watch is a sentence). Bare.
+---
+// By day the sergeant is at the Square till she has her stranger; after, at the Gatehouse by day and in the Chapel at
+// dusk, and where she is by night is her own business (but she opens the door of the Gatehouse to a bare knock).
+EVENT vail_square when begun() and not warrantHeld(party) and not warrantRefused(party) and not at(vail, gate_square)
+(vail to gate_square)
+---
+EVENT vail_hall when (warrantHeld(party) or warrantRefused(party)) and publicHours() and not at(vail, gate_hall)
+(vail to gate_hall)
+---
+EVENT vail_night when (warrantHeld(party) or warrantRefused(party)) and privateHours() and not at(vail, gate_hall)
+(vail to gate_hall)
+---
+// The first speeches. Each teaches a rule of the city by showing it.
+SCENE vail-use with vail
+> [id vail_use] [once] [unless warrantHeld] [unless warrantRefused] Ask what use the Watch has for a stranger
+SERGEANT (says the Watch). The Registrar of Ombra is dead, (beat) in the bier-room of the Chapel of the Bare Face, in the white mask of her office, and the Book of Faces is not on its lectern.
+*She says it without any weight at all, the way a clerk reads out a bridge toll.*
+SERGEANT. A Registrar's mask may be lifted by her successor-designate and nobody else, and the successor-designate is in the Book. So nobody may lawfully say who is dead. Nobody may say the Office is vacant. In nine days the Drawing must be read by a Registrar, and if it is not, every Office in this city dissolves at midnight, being only masks.
+*She turns her head very slightly.*
+SERGEANT. The seventy-first article says the Concord may hire a stranger to look. Look.
+*She tips her head down the Cuff, towards a bell being rung for no one in particular.*
+SERGEANT. Start where she lies. You will find the Chapel by the people not looking at it.
+(learn marrick_dead) (learn warrant_terms)
+> [id vail_pay] [once] [unless warrantHeld] [unless warrantRefused] Ask what the Warrant pays
+SERGEANT (CONT'D). Lodging at the Hospice, nine days, under Mother Tibb. Five coin now.
+*She counts it onto the strip of paper.*
+SERGEANT. At the end, if there is an end, the Concord offers the Bare who served a face of their own. A trade. A place in the next Urn.
+*She might be reading it off the inside of her mask.*
+SERGEANT. Sixty-two years, no one has taken it. The last one went home. Noted.
+(faceOffered)
+> [id vail_why] [once] [unless warrantHeld] [unless warrantRefused] Ask why a Bare, and why you
+SERGEANT (CONT'D). Why a Bare: because every other face in this city is a person who might be Named for what they saw.
+*The rain ticks on the hound's black brow.*
+SERGEANT. Why you: I was told to take the first who came off the road after the Third Bell and could stand up.
+*A very small pause.*
+SERGEANT. I was told it would not matter who.
+*You have the distinct impression that she was told a great deal more than that, and does not agree with it.*
+---
+SITUATION take-warrant with vail
+> [id take_warrant] [unless warrantHeld] [if you know marrick_dead] Take the Stranger's Warrant
+*She puts a strip of grey paper into your hand, with five coin under it, and a sealed packet under that, and closes your fingers over the lot.*
+SERGEANT (CONT'D). The Warrant. You are the Concord's eyes. You are not its mouth. If it comes to saying, I will say for you, or the Chaplain will.
+*She takes her hand away.*
+SERGEANT. Do not lift a mask in the street. There is a bier-room for that.
+(2 minutes) (warrantHeld) (learn warrant_terms) (+1 warrant_paper) (+1 rounds_ledger) (+1 marrick_letter) (ledgerHeld) (5 gold more) (Assert met(vail).)
+> [id refuse_warrant] [unless warrantHeld] [unless warrantRefused] Tell the sergeant that you will not be the Concord's eyes
+SERGEANT (says the Watch) (without any heat at all). Then you are only a Bare, (beat) and the Hospice has nine beds.
+*She turns her face back to the road.*
+SERGEANT. The Warrant stays where I put it, in my glove, until the third day. It is a very long way to Chapel Island if one has to go without it.
+(1 minutes) (warrantRefused)
+// A refusal can be mended for two days.
+> [id take_warrant_late] [if warrantRefused] [unless warrantHeld] [if by day 3] Ask the sergeant for the Warrant after all
+SERGEANT (says the Watch) (and gives it to you, with no comment, and no five coin). Third day.
+(1 minutes) (no longer warrantRefused) (warrantHeld) (+1 warrant_paper) (+1 rounds_ledger) (+1 marrick_letter) (ledgerHeld) (learn warrant_terms)
+---
+// After the Warrant. Her trust is a measure: the Watch's help is bought with candour, not with coin.
+SCENE vail-ledger with vail
+> [id vail_ledger] [once] [if warrantHeld] [unless you know rounds_known] Ask about the sealed packet
+SERGEANT (CONT'D). I have not read it.
+*It is the first thing she has said that sounds like hers.*
+SERGEANT. Her instruction was the Watch should give it to the Bare who took the Warrant, and nobody else, and not open it. I have a hand and a Warrant of my own, and I have done as the instruction said.
+*A beat.*
+SERGEANT. She was a person who left good instructions.
+> [id vail_name_ask] [once] [if warrantHeld] [unless you know vail_name] [when privateHours() and vailTrust(actor) >= 2] Ask her what she is called
+*She has taken the hound-domino off, at last, in the Gatehouse after the Ninth Bell, and put it on the table, and it looks smaller there. A square, closed face, fortyish, a scar through one eyebrow.*
+SERGEANT (she says). Vail. Ottoline. It is a very long time since I have said it to someone who could not repeat it.
+*She looks at you, and then, with a difficulty you can see, away.*
+SERGEANT. You may be the only person in Ombra I can say it to.
+(learn vail_name) (Increase vailTrust(actor) by 1.)
+> [id vail_candour] [once] [if warrantHeld] [unless vailTold] [when (knows(actor, pip_saw) or knows(actor, lacke_taxed) or knows(actor, pell_hid_book) or knows(actor, serene_saw))] Tell the Watch honestly what you have found, and what you have not
+*She listens in the Gatehouse with her mask in her lap, which is how you know it is serious. When you have done she turns the mask in her lap a quarter-turn, and back.*
+SERGEANT (she says). If I take that to the Watch-house they will say I asked a Bare to Unface a Warden. So I have not heard it.
+*She puts the mask back on.*
+SERGEANT. But I know where to stand on the ninth night, now. That is not nothing.
+(vailTold) (Increase vailTrust(actor) by 1.)
+---
+SITUATION vail-confide with vail
+> [id vail_confide] [if warrantHeld] [unless vailSat] [when privateHours()] Sit with the sergeant in the Gatehouse after the Ninth Bell, and say nothing in particular
+*She does not take the mask off and you do not ask her to. At the Tenth Bell she says that the Hospice kettle is better than the Watch-house one, and you drink from it in silence, and when you go she says, to the door,*
+SERGEANT. Thank you for not being clever.
+(time 60) (vailSat) (Increase vailTrust(actor) by 1.)
+---
+SITUATION gate-hall-scene at gate_hall
+[id gate_hall_scene] [when publicHours()] *A long low hall with a counter down one side and a stove at the end, smelling of wet wool, lamp-oil and the paper of a very great many forms. On the wall behind the counter is a board of pegs and on each peg a black hound-domino, one for each of the Watch's twenty, and nineteen of them are always out in the rain. A grille at the end of the counter says BARE: PLEASE WAIT.*
+[id gate_hall_night] [when privateHours()] *The Gatehouse at night is a stove and a lamp and the pegs of hound-dominoes, all but one empty. The rain has stopped talking on the roof and gone to muttering. Somebody has left a kettle on the stove that is not quite boiling.*
+---
+// A Bare at the Gate with no Warrant has nothing in particular to do there but wait: the Watch, being the Watch, notes it.
+SITUATION vail-waiting at gate_square
+[unless warrantHeld] [unless warrantRefused] [if vail is at gate_square] [when begun()] *At the head of the Customs Steps the sergeant of the Watch is still standing with her hands behind her, as the rain runs off the brim of the hound's brow, waiting for you to finish looking at the city.*

@@ -1,0 +1,163 @@
+---
+cast: rill (Rill Ketch), tibb (Mother Tibb), dr_ley (Hobart Ley), nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+// Goody Pallet, mother of the Rain-Wives. Seventy. Keeper of the Tally-cloth: thirty-one feet of linen, a foot a year.
+PERSON rainmother: Goody Pallet, at rain_hall_floor
+Role "the mother of the Rain-Wives, who keeps the Tally-cloth". Ancestry human. Pronouns she. Manner jovial.
+Peaceable.
+*A small round woman of seventy, in a grey linen domino with the strings tied in a bow like a child's, sits at the end of the Tally-cloth with a needle going in her hand and her chin on her chest. She looks asleep. She is counting. When you come up she says, without opening her eyes, how many steps you took from the door.*
+AGAIN:
+*Goody Pallet tells you, with her eyes shut, how many steps you took.*
+---
+PERSON dr_tansy: Tansy Ruddock, at rain_hall_floor
+Role "a Rain-Wife, the cloth's second stitcher". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+Sells dr_supper_kind for 2 coin from 6.
+*A thin woman of forty with forearms like cable, her grey domino pushed up on her forehead like a pair of spectacles, is sitting under the Tally-cloth with a lamp and a stick of chalk, doing sums on the floor.*
+AGAIN:
+*Tansy Ruddock looks up from her sums.*
+---
+// Jory Wickham, steward of the Owls; and his brother Hal, who took the Owls' wage-box.
+PERSON steward: Jory Wickham, at lamp_yard
+Role "the steward of the lamp-trimmers, the Owls' steward". Ancestry human. Pronouns he. Manner grim.
+Peaceable.
+*A heavy-shouldered man with a ring of brass keys at his belt is standing in the middle of the yard with his arms folded, watching his Owls cut wicks. He has the stillness of a man holding something up with his back. He looks at you, and at your hands, and decides what sort of hands they are before you have said anything at all.*
+AGAIN:
+*The steward of the Owls looks at your hands.*
+---
+PERSON dr_hal: Hal Dunne, at offstage
+Role "the steward's younger brother, a runner for the Hall of Weights". Ancestry human. Pronouns he.
+Manner jovial. Peaceable.
+*A young man of twenty-five sits at the back of the lamp-house in a corner nobody else is using, with a jug between his feet. He has the large, friendly, ruined face of one who has done a thing, and is being agreeable to everybody so that nobody will ask what.*
+AGAIN:
+*Hal Dunne looks up, over-pleased.*
+---
+// The bread-woman. She weighs with the market's pound, and has since her mother did.
+PERSON dr_gammon: Mother Gammon, at bread_market
+Role "the bread-woman". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+Sells rations for 2 coin from 12.
+*A woman built like a doorframe, in the Cockle's flour-white domino, stands behind a board of round loaves with her arms folded in a cloud of her own steam. On the corner of her board is the market's pound in brass, and she touches it from time to time as a person touches a relative's shoulder.*
+AGAIN:
+*Mother Gammon nods you a loaf's worth.*
+---
+// Joining it: the Owls make you one. The city goes dark.
+SITUATION dr-join-walk
+> [id dr_join_walk] [if you are at lamp_yard] [when dr_strike_on(party) and wears(actor, face_owl) and publicHours() and not dr_strike_joined(party) and not dr_strike_broken(party)] Stand in the yard with the Owls in the Owl's domino, and do not work
+*You stand in the yard from the Third Bell to the Ninth in a round-eyed domino with your hands in your sleeves, not working, and it is harder than any work you have done in Ombra. The rain runs off the poles. Nobody tells you what to think. At dusk the steward comes down the line, and at the end of it he stops in front of you, and takes the brass key from his own belt-ring, and gives it you: the key to the yard's gate. 'We make you one,' says {steward}. It is not a thanks. It is the thing that comes after one.*
+(time 36) (Assert dr_strike_joined(party).) (Assert dr_jory_trusts(party).) (Increase goodwill(face_owl) by 2.)
+---
+// ── Later effects that cross the threads ──────────────────────────────────────────────────────────────────────────────
+// Rill's morning bakers' leavings, to the Saint, by the Patience, once she trusts the company's hands.
+SCENE dr-rill-leavings with rill
+> [id dr_rill_leavings] [once] [if masked] [when roundDone(party, r_ferry) and not dr_pot_secured(party) and not dr_kitchen_shut(party) and not dr_pot_by_rill(party) and publicHours()] Ask {rill} whether the Row bakers' leavings could come across on the Patience for the Saint's pot
+*'The ends,' says {rill}. 'The Cockles on the Row throw out forty loaves a day, the crusts and the ends and the ones that burned. Cosimo's lot, the clerks, have them for the pigeons.' She spits over the side, with precision. 'They can have them for the Saint's pot. It costs me nothing to carry. It is not a kindness; it is a cargo.' The cup goes in. 'I will have it in the Account, and the Account will say Saint, and she will never know whom to thank. That is the right way round.'*
+(Assert dr_pot_by_rill(party).) (Increase dr_supply(party) by 3.)
+> [id dr_rill_davit] [once] [unless masked] [when roundDone(party, r_ferry) and dr_rill_bailed(party) and privateHours()] Ask {rill} what Davit did when he came to the end of the count
+*{rill} turns the cup in her hands, a long time.*
+RILL (she says). He started again. That is all it is. You get to the end of the strokes, and you start again from one. I said it was a stupid way to live, and he said it was the only way he had found, and then he was in the Cuff on the fourth of the Deepening, and I was in the boat.
+*She puts a penny in the tin, and the tin says what it says.*
+RILL. I have been counting since. Not strokes. Years. It is a good deal easier when somebody is bailing.
+> [id dr_rill_about_wives] [once] [if masked] [when publicHours() and dr_petition_asked(party) and not dr_petition_answered(party)] Ask {rill} what the Drip says about the Rain-Wives' cloth
+RILL (CONT'D). The Drip says the Wives have found something and are too frightened to say what, and that the Wives are never frightened, and that therefore it must be something to do with the water.
+*{rill} bails.*
+RILL. My mother was in that cloth, I think. One of the black stitches. I have never asked which.
+---
+EVENT dr_fate_rill_guild once when newsHour() and dr_boat_how_guild(party) and dr_rill_indebted(party) and roundDone(party, r_ferry)
+*Of Rill Ketch: she signed for the Guild's planks with her chin out, and owes a farthing in the penny till Michaelmas, and has never loved a boat as well as one she owes for. She will pay it off a week early. She will tell the steward so, and the steward will write it in the ledger as the Guild's good fortune, which it is.*
+---
+EVENT dr_fate_rill_right once when newsHour() and dr_boat_how_right(party) and roundDone(party, r_ferry) and not named(dr_ley)
+*Of Rill Ketch: the Guild was very sorry, in writing, and she has had the surveyor's berth-money for the year, which she calls her due and nothing else. The Patience is sound, and her hull is the only one on the landing that has had its own Articles read over it. She is, for a Gull, almost talkative about it.*
+---
+EVENT dr_fate_rill_named_ley once when newsHour() and dr_boat_how_right(party) and named(dr_ley)
+*Of Rill Ketch: the Patience is sound, and the man who laid her green was Named in the landing's hearing, and every grudge he ever escaped came home to roost on him by sundown. She does not say she is sorry. She stands at the stage with her cup and watches the water where his name went, for a good while, with the expression of one who has been given a thing she did not ask for, and has had to pay for it, and is not sure to whom.*
+---
+EVENT dr_fate_rill_hired once when newsHour() and dr_rill_hired(party)
+*Of Rill Ketch: she is your hired Gull, and says 'Master' to you at both ends of every sentence, with a precision of diction that could cut glass. The Patience is sound, and in your name. She is, by every account, the best servant the Drip has ever had, and has not once looked at you since the day of the sale.*
+---
+EVENT dr_fate_rill_sold once when newsHour() and dr_berth_sold(party) and not dr_boat_sound(party)
+*Of Rill Ketch: the Patience was condemned on the seventh day by a surveyor's mallet and her berth let to his brother-in-law; she hires a Gull's oar on another woman's boat now, and has been seen on the landing at night with a tin and a cup and nothing to bail, bailing it.*
+---
+EVENT dr_fate_rill_insulted once when newsHour() and dr_rill_insulted(party)
+*Of Rill Ketch: the Patience is sound, and has been since a night in the Novena when somebody she did not ask mended her in the dark. She has said nothing to that person, then or since. She keeps the silence like a good tool, oiled and in its place; and every day, with a bad conscience, she looks at her new strakes.*
+---
+EVENT dr_fate_nobody_named once when newsHour() and named(nobody)
+*Of Sister Nobody: she lives in the Hospice now, bare, in a bed that is the tenth of nine, and was Named in a square. She does not go out. Mother Tibb has given her the bed by the stove and a task, which is counting the linen. She counts it every hour, with two fingers on each fold, as one counts a pulse.*
+---
+EVENT dr_fate_nobody_shut once when newsHour() and dr_kitchen_shut(party) and not named(nobody)
+*Of Sister Nobody: the kitchen shut at noon on the sixth day. Nobody was fed in the soup-room for three days, and the Drip went to the Rain-Wives' copper and the Gulls' rations and Mother Gammon's back door, and said nothing about it, which is how the Drip says what it thinks of a thing. She sits in the cold room with her mask on. She has been seen to sit.*
+---
+EVENT dr_fate_nobody_seated once when newsHour() and dr_pot_secured(party) and dr_nobody_seated(party)
+*Of Sister Nobody: the pot is full to the Drawing and past it, and on the ninth night, for the first time in twelve years, she sat down at her own table and ate the supper somebody else had brought. She takes the grey cloth off in the evenings now and leaves it on its nail. She is the Saint by day, and by night an old woman in a good chair with a bowl, and she says that she prefers it. She has not smiled. She has been observed to be about to.*
+---
+EVENT dr_fate_nobody_laughed once when newsHour() and dr_pot_secured(party) and dr_nobody_laughed(party)
+*Of Sister Nobody: the pot is full to the Drawing and past it, and every so often, in the middle of a queue, over the copper, she says to nobody 'The Pound has dropped a Pound', and stops, and says 'Next,' with her shoulders shaking. The Drip thinks it is a cough, and has begun to say so in the street. She has not smiled. That is not what a laugh is for.*
+---
+EVENT dr_fate_nobody_plain once when newsHour() and dr_pot_secured(party) and not dr_nobody_moved(party) and not dr_pot_by_coin(party) and not named(nobody) and not dr_nobody_unhooded(party)
+*Of Sister Nobody: the pot is full to the Drawing and past it, and she does not know why, and will not ask. She ladles. A bowl, and a bowl, and a bowl. She does not know whom to thank, and has made that the whole of her thanks. It is the Saint.*
+---
+EVENT dr_fate_nobody_coin once when newsHour() and dr_pot_by_coin(party) and not dr_nobody_moved(party) and not named(nobody) and not dr_nobody_unhooded(party)
+*Of Sister Nobody: the pot is full to the Drawing and past it, on thirty coin that came into her tin box one night with a noise like a cough, bare-handed and not by a face. She does not know whom to thank, and has made that the whole of her thanks. She ladles. She is, you are told, ladling rather more slowly; as a woman does who has begun to count how many days there are.*
+---
+EVENT dr_fate_nobody_unhooded once when newsHour() and dr_nobody_unhooded(party) and not named(nobody)
+*Of Sister Nobody: somebody lifted her mask, in the queue, in the rain, with leave or without it. She tied it on again with a surgeon's care and has said to that person nothing but Next. She goes on, because three hundred of the Drip must be fed whoever has seen her face.*
+---
+EVENT dr_fate_tansy once when newsHour() and dr_cloth_counting(party)
+*Of Tansy Ruddock: she has the sum on the hall floor in chalk, and has not scrubbed it. Four hundred and two of five hundred and eighty-nine. She stands on it in the evenings with her domino on her forehead like a pair of spectacles and says, to anybody, that she should have liked to be wrong. Nobody, in the Drip, has ever seen her so happy.*
+---
+EVENT dr_fate_pallet_chance once when newsHour() and dr_marchers(party) and dr_wives_chance(party)
+*Of Goody Pallet: the Rain-Wives stood at the foot of the Chapel steps with the Tally-cloth between them for a jar, and the banner, in a hand that has had a good deal of practice at keeping quiet, said so. She stayed in the hall and stitched, and when the news came to her she stitched one more pink knot, at the end of the thirty-first foot, in the place where the Drawing was to be.*
+GOODY (to the cloth). A jar. Whatever it holds.
+---
+EVENT dr_fate_pallet_deferred once when newsHour() and dr_marchers(party) and (dr_deferred(party) or dr_wives_waiting(party)) and not dr_wives_chance(party)
+*Of Goody Pallet: she held the Wives for two days, as she said she would, and on the Eighth Day she was at the head of them, because she had said she would be, an old woman of seventy in a grey domino with the strings in a bow, at a pace she set herself. Nobody came out of the Chapel to say whose the wash was. They are still, they say, waiting.*
+---
+EVENT dr_fate_pallet_marched once when newsHour() and dr_marchers(party) and not dr_wives_chance(party) and not dr_deferred(party) and not dr_wives_waiting(party)
+*Of Goody Pallet: the Rain-Wives marched on the Sixth Day with forty damp sleeves and no reason that could be written down, and stood at the foot of the Chapel steps till the Ninth Bell. She says it was not nothing. She says a thing that is stood before is a thing that has been answered, even by silence. She is not sure she is right. She keeps a space on the cloth.*
+---
+EVENT dr_fate_pallet_kept once when newsHour() and dr_wives_keep(party) and not dr_marchers(party)
+*Of Goody Pallet: she put out the lamp with two fingers and told the street the Wives had read the cloth and found it good. She has not stitched since. She sits at the end of it with the needle in the linen, and does not draw it through; and sometimes at night, in her own face, she says to the Wives, 'It was a good girl they picked,' and nobody asks who.*
+---
+EVENT dr_fate_pallet_lied once when newsHour() and dr_wives_lied(party) and not dr_marchers(party) and not dr_wives_keep(party)
+*Of Goody Pallet: the lamp went out on the Fourth Day on the word of a Bare, and the Wives have been very kind to one another since. She counts steps. She counts forty-one from the door to the cloth, and she has begun to count a second number, under her breath, that she has told nobody. It is the number of the years since the cloth was last wrong.*
+---
+EVENT dr_fate_jory_returned once when newsHour() and dr_strike_settled(party) and dr_box_returned(party) and not dr_hal_told(party)
+*Of Jory Wickham: the box was in the lamp-house on the Eighth Day, thirty-eight and twenty-two. He swore on his key-ring that he did not ask where the thirty-eight was found, and he has kept it. He and his brother go home at night down the same lane, not speaking, and on the ninth night they lit the lamps of the Drip side by side, each on his own pole, and the Owls say it is the best they have ever burned.*
+---
+EVENT dr_fate_jory_told once when newsHour() and dr_strike_settled(party) and dr_hal_told(party)
+*Of Jory Wickham: the box was in the lamp-house, and Hal Dunne went down the delta road on the Ninth Day with a purse his brother had made up out of his own pocket, and a letter to a cousin in the Marsh, and a lamp. Jory trimmed the Drip's lamps that night alone, in his own face, and did not say who he was trimming them for.*
+---
+EVENT dr_fate_jory_paid once when newsHour() and dr_arrears_paid(party) and not dr_box_returned(party) and not dr_hal_told(party)
+*Of Jory Wickham: the wage was in the box on the Eighth Day, from a stranger's purse that he took for the Owls and not for himself, and he said so, in the yard, in front of everybody. The Weights have still not said where the other box went. Hal sits in the corner with the jug and a face like a letter nobody has answered.*
+---
+EVENT dr_fate_jory_broken once when newsHour() and dr_strike_broken(party)
+*Of Jory Wickham: the lamps of the Drip were lit by strangers in an Owl's domino, and the Owls did not forgive it. He stands in the yard with the key-ring in his hands, and when somebody asks him who it was he says the Hospice, and that is all he says. He has not struck anybody. He has not been asked. The Owls who stayed do not look at the lamp-house door, where the chalk was rubbed off with a sleeve.*
+---
+EVENT dr_fate_jory_joined once when newsHour() and dr_dark(party) and dr_strike_joined(party)
+*Of Jory Wickham: the Owls stood in the yard on the Ninth Day with a stranger among them in a round-eyed domino, and the Drip was dark. He says it was the longest night of his life. It is also, he says, the one he is proudest of. He gave the stranger the yard's gate-key, and has not asked for it back.*
+---
+EVENT dr_fate_jory_dark once when newsHour() and dr_dark(party) and not dr_strike_joined(party)
+*Of Jory Wickham: the Owls did not go back, and nobody made them, and the city was dark on the ninth night. He stood at the gate in the rain with the poles racked behind him, and when the Drawing began, a mile away, he took off his domino and held it in his hands and watched the black water, and was not ashamed. He will say the strike was just. He will not say it was wise.*
+---
+// ── More of the Drip's people, in their two registers ──────────────────────────────────────────────────────────────────
+// Jory by night, bare, in the lamp-house: the oath, and the brother.
+SCENE dr-jory-night with steward
+> [id dr_jory_night] [once] [unless masked] [when privateHours() and not dr_strike_on(party)] Knock at the lamp-house door, bare, and ask to sit by the stove
+*The lamp-house is one room, hot as an oven, and eleven men in their shirts round a stove with their boots off and their dominoes hung on pegs. Nobody in it is an owl. {steward} sits at the head of them with the key-ring in his lap, turning it, and he does not get up.*
+JORY (he says) (quite mildly). Bare. Then you may sit. It is not often a stranger comes to the Owls at night.
+*A man passes you a tin cup of something hot.*
+JORY. We are owed sixty coin, since the quarter-day, and I swore on this ring to the yard that it would be in the box by the Eighth.
+*He looks at the ring.*
+JORY. I do not know where it is. That is a thing I should not say in the day.
+*In the corner at the back, a young man laughs too loudly at nothing.*
+(learn dr_arrears_known) (learn dr_jory_name) (learn dr_hal_name)
+---
+SCENE dr-gammon-cold with dr_gammon
+> [id dr_gammon_cold] [unless masked] [when publicHours()] Speak to the bread-woman
+*Mother Gammon looks over your bare face at the awning, and says to it,*
+MOTHER. Loaves are a penny. Not to the dry. Not because I am hard. Because I have forty customers in the wet, and every one of them has a face, and I have only the one pair of hands.
+> [id dr_gammon_pound] [once] [if masked] [when publicHours()] Ask the bread-woman about the brass pound on her board
+*'The pound.' She lays one flat hand on it. It is worn to a pale gold at the middle, as a doorstep is. 'My mother weighed with it and her mother. It is the market's pound, and a pound is what it says, and nobody has ever asked it for its papers.' She weighs a loaf on it, quite slowly, and looks at the pan. 'The Weights come down once in a long while and look at it. Then they go back up the Row. It is a very good pound. It is a very old one. I have never known a loaf go short on it.' The loaf goes in the bag. 'Have you?'*
+---
+SITUATION dr-wives-at-steps at chapel_steps
+[if dr_marchers] [if from 12 o'clock] [when day(clock) >= dr_march_day(party) and hour(clock) < 20] *At the foot of the steps, in the rain, forty women in grey linen stand with a long strip of embroidered cloth laid out flat on the stones in front of them, and do not say anything to anybody who goes up.*

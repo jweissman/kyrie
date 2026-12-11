@@ -1,0 +1,51 @@
+---
+cast: cook (Hal Brack), wakefolk (the people of Hornwake), lene (Lene Tallow), ruth (Ruth Teake), kin (the Unfolded)
+id: corrow
+title: The Road the Star Came Down
+description: Act III, the Kin Fall: the new star breaks over the Teskarn, and the Unfolded come down the bearing toward the horn and the Well.
+---
+EVENT star_breaks when watch(clock) >= 5904 and not starFell(corrow)
+*In the small hours of the forty-second night the slow star in the north-east breaks. It does not fall like a star: it opens, like a seed-case, and the pieces come down over the Teskarn in long slow lines of fire, and the snow on the massif goes up in steam. Every dog in the Corrow howls at once. The horn, at Hornwake, swings round in its furrow by a hand's breadth, toward the Teskarn, and back.*
+(Assert starFell(corrow).) (Set kinStage(corrow) to 0.) (Set kinNext(corrow) to watch(clock) + 144.) (kin to star_crater)
+---
+EVENT kin_advance when starFell(corrow) and not kinLost(corrow) and kinStage(corrow) < 8 and watch(clock) >= kinNext(corrow)
+(Increase kinStage(corrow) by 1.) (If not unsaidCrossed(margin), Set kinNext(corrow) to kinNext(corrow) + 288.) (If unsaidCrossed(margin), Set kinNext(corrow) to kinNext(corrow) + 144.)
+---
+EVENT kin_move when starFell(corrow) and not kinLost(corrow) and kinRoute(?p) and routeStage(?p) == kinStage(corrow) and not at(kin, ?p) and able(kin)
+(Assert at(kin, ?p).)
+---
+EVENT hornwake_flees when kinStage(corrow) >= 3 and not hornwakeFled(corrow) and not kinLost(corrow)
+*The Unfolded come into Hornwake at dawn, walking in step, and do not stop. They walk through the wagons and the hoist-towers without turning aside, over a hen coop and across a cook's table, to the horn, and stand round it a long time with their closed-hand heads bowed toward it, and then walk on south along the furrow. Hornwake runs to the Stake ruins with what it can carry.*
+(Assert hornwakeFled(corrow).) (wakefolk to chimneys) (lene to chimneys) (ruth to chimneys)
+---
+EVENT stake_flees once when kinStage(corrow) >= 6 and not kinLost(corrow)
+*The Unfolded reach the Stake ruins and walk through them to the rim, and the salvagers and the people of Hornwake go out the other side and down the Peleth road in the dark, a whole town and a half on the Scarp bends at once.*
+---
+EVENT band_read when kinStage(corrow) >= 8 and not bandBroken(corrow) and not bandRead(corrow) and not kinLost(corrow)
+*Word comes up out of the Well, from the Registry, in a tone it has never used: the Unfolded went down the open shaft without ropes and through the Breach and down the low road, and stood at the Seam a night and a day with their hands on the newest band on the wall. Then they came up again, and went north-north-east across the plateau without stopping, and up. They know where she went.*
+(Assert bandRead(corrow).) (kin to limbo)
+---
+EVENT kin_baffled when kinStage(corrow) >= 8 and bandBroken(corrow) and not bandRead(corrow) and not kinLost(corrow)
+*Word comes up out of the Well: the Unfolded went down to the Seam and found the newest band on the wall broken in three, and stood there, and stand there still, with their heads bowed over the empty cup, as if they could not think where to go next.*
+(Assert kinLost(corrow).) (kin to seam)
+---
+SITUATION hornwake-empty at horn_foot
+[when hornwakeFled(corrow)] *Hornwake is empty. The wagons stand where they were left, doors open; the hoist-towers have been walked through and lean at angles. Round the horn the frozen ground is printed with enormous feet in a ring.*
+---
+EVENT kin_wander when kinLost(corrow) and riteHeld(corrow) and not at(kin, limbo) and not at(kin, seam)
+(kin to limbo)
+---
+SITUATION kin-frozen at socket_south
+[when kinLost(corrow) and riteHeld(corrow)] *Out on the plateau, here and there, a figure of black iron as tall as a house stands quite still in the snow, facing nowhere, the way the old story says the raiders of 300 BB stood until they died.*
+---
+SITUATION kin-frozen-drag at askew_gate
+[when kinLost(corrow) and riteHeld(corrow)] *Two of the Unfolded stand in Jory Askew's field facing different ways, quite still, with snow on their shoulders. Jory has hung his gate on the nearer one.*
+---
+SITUATION stranger-company at inn_room
+[when companyLet(corrow)] *Agnes Ruddle looks up as you come in, smiles the smile she keeps for strangers, and asks if you want a room.*
+---
+SITUATION blank-names at cemetery
+[when namesLet(corrow)] *The grave-caller walks the rows with his book open at a blank page, and a Keld girl walks beside him, reading the stones aloud for him, one by one.*
+---
+SITUATION band-gone at seam
+[when bandBroken(corrow)] *Where the newest band was, the flowstone is broken back to the older bands under it, and three pieces lie in the shallows.*

@@ -2,16 +2,25 @@
   "version": 1,
   "source": [
     "places.kyr",
-    "scenes.kyr",
+    "scenes.scene",
     "sea.kyr",
+    "sea.scene",
     "caller.kyr",
+    "caller.scene",
     "folk.kyr",
+    "folk.scene",
     "night.kyr",
+    "night.scene",
     "morning.kyr",
+    "morning.scene",
     "wake.kyr",
+    "wake.scene",
     "lore.kyr",
+    "lore.scene",
     "count.kyr",
-    "placed.kyr"
+    "count.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"

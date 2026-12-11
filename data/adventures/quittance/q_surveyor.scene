@@ -1,0 +1,159 @@
+---
+id: quittance
+title: Quittance
+description: The Surveyor's Daughter: Ianthe Corbett of the Lamprey's friends has measured the Pargeters' house in Dyers' Alley twice and has not written the Decline. Tobias Pargeter of the Phoenix's brigade has not been told. Three assignations are to be contrived, and a rule to be bent or kept.
+---
+THING sd_rungs: the way up to the lantern gallery, at belvedere
+DRAWN-UP. A drainpipe, a ledge, and above them the lantern gallery with its rail, ten feet over the parapet. There are no rungs on the pipe.
+SET. A ladder stands against the lantern gallery's rail.
+Change climb "Go up the drainpipe to the lantern gallery and let a line down" from drawn_up to set needing climbing.
+Change ladder "Set the Guild's ladder against the lantern gallery" from drawn_up to set needing sd_ladder_k.
+---
+THING sd_pin: the drill ladder's foot-pin, at hill_street
+FAST. A long drill ladder lies along the Corbetts' railing, its foot pinned to an iron shoe with a pin no thicker than a cork.
+SLIPPED. The ladder has been taken from its shoe: the pin lies in the gutter where it was dropped.
+Change slip "Draw the pin from the drill ladder's shoe, while the sergeant looks at the sky" from fast to slipped needing stealth.
+---
+THING sd_pump: the drill engine's pump-handle, at hill_street
+STEADY. The Phoenix pump stands at the kerb with its handle chained to a stanchion, and a hose, as thick as a man's leg, coiled at its foot. A notice on the Corbetts' railing: HOUSEHOLDERS' DRILL, THE THIRD DAY, AT TEN. NOT TO BE TOUCHED.
+BURST. The hose has split from end to end, and the street is wet to the Corbetts' step.
+Change wrench "Throw your weight on the pump-handle against the sergeant's count" from steady to burst needing brawn.
+---
+THING sd_flue: the Pargeters' flue, at dyers_alley
+CRACKED. Along the party wall of 4 Dyers' Alley, where the die-works fire-pot stands against it, the brick has cracked from cornice to coping, and a pencil line has been run alongside it by someone who has measured it twice.
+MENDED. The Pargeters' flue has been relined in firebrick, with new mortar still green. A pencilled date has been added by the old line: MENDED.
+Change rebuild "Take down the cracked course of the party wall and rebuild it in firebrick" from cracked to mended needing brawn.
+Change reline "Re-line the flue with a sleeve of sheet iron and lute it with clay" from cracked to mended needing trapwork.
+---
+THING sd_survey: the Pargeters' survey, at corbett_study
+BLANK. On the plan-chest lies the survey of 4 Dyers' Alley, in a clean hand, measured twice, with one line in the verdict left blank, and a pencil laid across it.
+DECLINED. The Pargeters' survey lies on the plan-chest, the verdict written: DECLINED, and signed.
+RIDER. The Pargeters' survey lies on the plan-chest: PASSED, subject to repair, on the Hargreave Rider, and signed.
+FORGED. The Pargeters' survey lies on the plan-chest: PASSED, in a hand that is very nearly hers.
+---
+// ── The people ───────────────────────────────────────────────────────────────────────────────────────────
+PERSON sd_clerk: Mr Tinniswood, at guild_hall
+Role "clerk of the Surveyors' Guild". Ancestry human. Calling bard. Level 2. Peaceable. Manner acerbic.
+Pronouns he.
+*A small man with a full moustache and a very empty desk looks up. 'Tinniswood,' he says. 'Clerk. The Guild is open to the public, and the model is closed to everyone. The two statements are not in conflict.'*
+AGAIN:
+MR TINNISWOOD. The model, (beat) is still closed.
+---
+PERSON sd_father: Septimus Corbett, at corbett_study
+Role "Ianthe's father, a retired ship's surveyor of the Lamprey's friends". Ancestry human. Calling warrior.
+Level 2. Peaceable. Manner proud. Pronouns he.
+*A heavy old man with a wooden leg sits by the plan-chest with a glass of rum and a pipe he is not allowed to light.*
+SEPTIMUS (he says). Corbett. Septimus. Forty years in the Lamprey's good opinion. You'll excuse me getting up.
+AGAIN:
+SEPTIMUS CORBETT. Ah. The adjusters.
+---
+PERSON sd_mother: Lettice Corbett, at corbett_study
+Role "Ianthe's mother". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate.
+Pronouns she.
+*A small woman with the family's grey eyes is sewing a button on a rope-coat that is not hers.*
+LETTICE (she says). Lettice Corbett. Ianthe's mother. I'd offer you tea, but she is not here and she makes the tea.
+AGAIN:
+LETTICE CORBETT. Hello again. Do sit. She'll want to see you.
+---
+PERSON sd_pargeter: Nathaniel Pargeter, at drill_yard
+Role "Tobias's father, a veteran engineer of the Phoenix brigade". Ancestry human. Calling warrior. Level 3.
+Trait toughness. Peaceable. Manner proud. Pronouns he. Plans 14 steps. Uses go.
+*A square grey man in the Phoenix's blue, with a helmet under his arm and the bark of someone who has been shouting over steam for thirty years, looks you over.*
+NATHANIEL (he says). Pargeter. Nathaniel. Engineer. Whoever you are, you are standing on my hose.
+AGAIN:
+NATHANIEL PARGETER. You. Mind the hose.
+---
+PERSON sd_pargeter_m: Hephzibah Pargeter, at drill_yard
+Role "Tobias's mother". Ancestry human. Calling cleric. Level 2. Peaceable. Manner stoic. Pronouns she.
+Plans 14 steps. Uses go.
+*A stout woman in an apron stamped with a gilt bird has a tin of sandwiches under one arm for nine men.*
+HEPHZIBAH (she says). Mrs Pargeter. Hephzibah. If you are from the Guild, I know what you've come for and I'd rather have it told me to my face.
+AGAIN:
+HEPHZIBAH (says Mrs Pargeter) (with a sandwich already in her hand). Tea?
+---
+EVENT sd_repin when hour(clock) < 7 and state(sd_pin, slipped)
+(sd_pin is fast)
+---
+EVENT sd_repump when hour(clock) < 7 and state(sd_pump, burst)
+(sd_pump is steady)
+---
+EVENT sd_drill_over when day(clock) == 3 and hour(clock) >= 12 and state(sd_pump, burst)
+(sd_pump is steady)
+---
+EVENT sd_drill_over_b when day(clock) == 3 and hour(clock) >= 12 and state(sd_pin, slipped)
+(sd_pin is fast)
+---
+// The Guild's list closes at noon on the fifth day. If she has not decided, she writes it alone.
+EVENT sd_time when day(clock) >= 5 and hour(clock) >= 12 and arc(ianthe) == 0 and not sd_gone(party) and not sd_end_forged(party)
+*At the Guild's noon bell Ianthe Corbett, who has been measuring a flue for twelve days, writes DECLINED on a clean sheet in a clear unhesitating hand, signs it, blots it and takes it across the hall to Mr Tinniswood without having consulted anyone. It is the first thing she has done all week with her whole attention.*
+(Set arc(ianthe) to 1.) (sd_survey is declined) (sd_end_apart) (sd_pargeters_uncovered)
+---
+SITUATION sd-hire-lighter
+> [id sd_hire_lighter] [if you are at lighter_stairs] [if sd_elope_plan] [if from 17 o'clock] [unless sd_gone] [when hour(clock) < 20] "Hire a lighterman at the Water-Stair to take two passengers down the river at dusk (8 coin)"
+*They come down the Water-Stair at the end of the light, he with a bag and she with a rope-coat that is not hers, and neither with anything to say. The lighterman takes the lines in.*
+IANTHE (to nobody, and then, to you, and quickly, as the lighter swings out). Mind the tide, (beat) It's in the left pocket.
+*It is: a clean copy of a page of the Roll, with the Guild's stamp. The lighter goes down the brown river toward a bend it will take twenty minutes to reach. On the top step you are left with a stamped sheet, and a coat that was your own.*
+(30 minutes) (pay 8 gold) (sd_gone) (sd_end_exiled) (Set arc(ianthe) to 1.) (Retract at(ianthe, corbett_study).) (Retract at(ianthe, sd_lantern).) (Retract at(ianthe, guild_hall).) (ianthe to nowhere) (Retract at(tobias, pargeter_front).) (Retract at(tobias, hill_street).) (Retract at(tobias, belvedere).) (Retract at(tobias, sd_lantern).) (tobias to nowhere) (+1 sd_extract)
+> [id sd_forge] [if you are at corbett_study] [if sd_survey is blank] [if you know sd_unwritten] [unless sd_caught] "Add one word to the Pargeters' survey, in Ianthe's hand: PASSED"
+*You copy her P from the plan beside it, and her S, and the flourish under the D that is not a D. The word looks back at you from the page in a hand so like hers that you check it for her ink. It is very quiet in the study, and Septimus Corbett is asleep with the pipe in his mouth. In the morning she will read what she has written.*
+(check deception hard) (20 minutes) (sd_survey is forged) (sd_end_forged) (sd_slighted_guild) (Decrease regard(city) by 1 or to nothing.) (tobiasWilling)
+OTHERWISE:
+*A wooden leg thumps twice on the boards behind you.*
+SEPTIMUS CORBETT (quite gently). That, (beat) is not my daughter's P.
+*He does not raise his voice. He rings the bell for his wife, and she comes, and looks at the sheet, and then at you, and then she goes to find her daughter.*
+(sd_caught) (sd_slighted_guild)
+---
+EVENT sd_forged_found when state(sd_survey, forged) and hour(clock) >= 8 and day(clock) >= 1 and not sd_end_apart(party) and arc(ianthe) == 0
+*In the morning Ianthe sits down at the plan-chest with a cup of tea and finds the word. She reads it twice. Then she picks up the pencil, and initials it, in the margin, once, and puts the pencil down, and goes out and does not come back to the study till night. She has taken her rope off the hook; her mother does not ask where to.*
+(sd_end_forged)
+---
+EVENT sd_caught_cold when sd_caught(party) and sd_warmth(ianthe) > 0
+(Set sd_warmth(ianthe) to 0.)
+---
+// The families
+SCENE sd-corbett-f with sd_father
+> [id sd_corbett_f] [once] Ask Septimus Corbett about the Pargeters
+*'Phoenix,' says Septimus Corbett, as another man might say pox. 'Blue coats. They put out a fire in a house with a fish over it in '19 and sent us the bill. I have nothing against the young man. I have something against nine of them in a portrait.'*
+---
+SCENE sd-corbett-m with sd_mother
+> [id sd_corbett_m] [once] Ask Mrs Corbett how Ianthe is
+LETTICE CORBETT. She's up and down the gutters like a cat. She has not eaten properly since the third. I don't ask. She'll come to it.
+*She bites a thread.*
+LETTICE. I was a Lamprey girl and I married a Lamprey man, and I'd have married the Phoenix for a good laugh if anybody had offered.
+---
+SITUATION sd-hearth-corbett with sd_mother
+> [id sd_hearth_corbett] [when (sd_end_honest(actor) or sd_end_declined(actor)) and sd_warmth(ianthe) >= 2 and not keeper(hill)] Ask Mrs Corbett whether the study's grate might be lit on the Night, against the Ordinance
+LETTICE CORBETT. The Ordinance, (beat) says a house may not have an open fire, and says nothing about a grate that has never been used, in a study, for a hobby.
+*She looks at the cold iron.*
+LETTICE. I shall light it at dusk on the Night and I shall keep it in. Ianthe can carry the coals.
+*She looks down at her button.*
+LETTICE. It's been a long time since there was anything in this house worth burning for.
+(10 minutes) (Assert keeper(hill).)
+---
+SCENE sd-parg-f with sd_pargeter
+> [id sd_parg_f] [once] [when knows(party, sd_unwritten)] Ask Nathaniel Pargeter about the Guild's survey of his house
+NATHANIEL PARGETER. The wall's cracked. I know it's cracked. I put my thumb in it. I've said nothing to the wife.
+*He looks at the pump.*
+NATHANIEL. A man who has pulled children out of a bad flue is not going to stand in front of an adjuster and say the flue is sound. If it's Declined it's Declined. I would only ask it be done to my face.
+---
+SCENE sd-parg-m with sd_pargeter_m
+> [id sd_parg_m] [once] Ask Mrs Pargeter about the house in Dyers' Alley
+HEPHZIBAH PARGETER. Nine Pargeters have lived in it, (beat) and the nine of them have had the same opinion of that wall, which is that it has never given anyone cause.
+*She looks at the tin of sandwiches.*
+HEPHZIBAH. If it was Declined I should have to take the sign down, and I do not know what I should do with my hands.
+---
+// ── What follows ─────────────────────────────────────────────────────────────────────────────────────────
+EVENT sd_forged_tobias when sd_end_forged(party)
+(tobiasWilling)
+---
+SITUATION sd-after-honest at corbett_study
+[id sd_after_honest] [if sd_end_honest] *The Pargeters' survey lies on the plan-chest with a Rider on it, and a pressed flower, newly added by someone who did not think anyone would look, in the corner.*
+[id sd_after_declined] [if sd_end_declined] *The Pargeters' survey lies on the plan-chest, DECLINED, and signed, and beside it a slate pencil worn to an inch, as if somebody had written something in a hurry.*
+[id sd_after_apart] [if sd_end_apart] *On the plan-chest the Pargeters' survey lies signed, DECLINED, in a clear hand, and Septimus Corbett's pipe has been laid across it, unlit, to stop it blowing away.*
+[id sd_after_forged] [if sd_end_forged] *The Pargeters' survey lies on the plan-chest, PASSED, with an initial in the margin like a thumbprint. Ianthe's rope has gone from its hook.*
+[id sd_after_exiled] [if sd_end_exiled] *The rope is gone from its hook. A note is pinned in its place, in a clear hand, to two parents: GONE TO LOOK AT SOME ROOFS. Lettice Corbett has read it a great many times.*
+---
+SITUATION sd-parg-honest at pargeter_front
+[id sd_parg_honest] [if sd_end_honest] *The sideboard has a fresh piece of green mortar on the corner where somebody's thumb has been, and a Guild stamp on the Rider, framed beside the portrait of the nine.*
+[id sd_parg_declined] [if sd_pargeters_uncovered] [unless sd_end_forged] *The gilt bird has been taken down from over the Pargeters' door, and the pale square it leaves is cleaner than the rest.*
+[id sd_parg_exiled] [if sd_end_exiled] *The nine Pargeters in blue look down on the room, and a space is left on the end of the row for a tenth that has not been painted.*

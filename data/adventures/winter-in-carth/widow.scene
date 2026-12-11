@@ -1,0 +1,39 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+// ── The widow's thoughts ──────────────────────────────────────────────────────────────────────────────────────────
+// Mistress Joan Pickersgill, a tanner's widow, rich, fifty, hires Abel Lumb every week to fast for her impure
+// thoughts. Her thoughts are about Abel Lumb. Abel Lumb is starving. Neither can say it. She is Hugh Thackray's
+// cousin, and the only person in Gaunt who laughs at him.
+PERSON joan: Mistress Joan Pickersgill, at pickersgill_parlour
+Role "a tanner's widow of fifty in plum silk, with a laugh like a dropped tray and a book of devotion on her knee that is not a book of devotion".
+Ancestry human. Peaceable. Pronouns she. Manner jovial.
+*Mistress Pickersgill peers at you over the top of her book and closes it on her thumb.*
+MISTRESS. Oh, good. A stranger. Sit down. Strangers don't count. Have a fig.
+AGAIN:
+*'You again!' says Mistress Pickersgill, delighted, and has the fig on the table before you have sat. 'Strangers don't count, I said, and you have been twice, and I am beginning to wonder if I have been miscounting strangers. Have another.'*
+---
+EVENT joan_to_lamb when licence() and hour(clock) < 23 and not at(joan, fat_lamb) and (joanKnows(joan) or joanThinksHarder(joan))
+(joan to fat_lamb)
+---
+EVENT abel_to_lamb when licence() and hour(clock) < 23 and not at(abel, fat_lamb) and (abelKnows(abel) or abelFed(abel) or joanKnows(joan))
+(abel to fat_lamb) (Assert abelAway(abel).)
+---
+EVENT joan_home when (not licence() or hour(clock) >= 23) and at(joan, fat_lamb)
+(joan to pickersgill_parlour)
+---
+EVENT abel_home when (not licence() or hour(clock) >= 23) and abelAway(abel) and not betrothed(joan)
+(Retract abelAway(abel).)
+---
+EVENT abel_wed when betrothed(joan) and not licence() and at(abel, fat_lamb)
+(Assert abelAway(abel).) (abel to pickersgill_parlour)
+---
+SCENE joan-cousin with joan
+> [id joan_cousin] [once] Ask Mistress Pickersgill about her cousin Hugh Thackray
+*'Hugh!' She laughs her dropped-tray laugh. 'Top of the Ladder. Holiest man in Gaunt, by the gold. He was a fat little boy who cried when he trod on a beetle, and he grew into a fat big man who cries when he puts the price of wood up.' She stops laughing. 'He's been strange all winter. Since the frost. He comes to dinner and doesn't eat and doesn't say anything. I thought it was his liver.'*
+(learn thackray_strange)
+// Betrothed, she has a good deal of courage to spare, and spends some of it on her cousin.
+> [id joan_tell_hugh] [once] [if you know thackray_vigil] [when betrothed(joan) and not joanLaughed(thackray)] Ask Mistress Pickersgill to tell her cousin Hugh to do his own penance
+*'Forty nights,' says Joan Pickersgill, when you have told her, 'of a cold farm, for the Row he froze. Bought. By Hugh.' She stands up. Abel stands up too, because she has. 'I shall go round,' she says, 'and laugh at him. I've not laughed at Hugh since he was nine and it did him good then.' She puts on her cloak. At the door she turns. 'Abel. Come and watch. You're good at watching penance.'*
+(Assert joanLaughed(thackray).)

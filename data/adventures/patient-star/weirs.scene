@@ -1,0 +1,36 @@
+---
+id: season
+title: The Patient Star
+---
+PERSON coombe: Coombe, at counter_platform
+Role "the Counter, who counts the cranes". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*On the counter platform a man is speaking to the air in a flat singsong, twelve words and twelve again, and cutting a notch in a slate at the end of each round. He finishes the round before he looks at you.*
+COOMBE (he says). Do not wait for the notch. It will not come sooner.
+---
+PERSON lio: Lio, at lio_house
+Role "a young fisher of the Weirs". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+Sells lio_plate_kind for 40 coin from 1.
+---
+EVENT throat_takes when tookWay(?c, wade) and company(?c) and not knows(?c, safe_line) and not throated(?c)
+*Off the line, the mud goes soft, and the turning water has you by the legs.*
+(Assert strikes(throat, ?c).) (Assert throated(?c).)
+---
+EVENT throat_clears when throated(?c) and not tookWay(?c, wade)
+(Retract throated(?c).)
+---
+THING calendar_wall: the carved wall, at landing_hall
+SLIMED. The carved wall is black with slime; you can see there is carving under it, and no more.
+SCRUBBED. The wall is scrubbed: a calendar of crane arrivals and eel runs, year on year, two hundred years of it, cut by people who had no letters, only signs.
+Change scrub "Scrub the carved wall clean" from slimed to scrubbed.
+---
+THING landing_plates: the racked plates, at landing_side
+RACKED. Dozens of voice-plates stand racked in the side room.
+PLAYED. One of the racked plates has been played; it stands a little out of line.
+Change play_landing "Draw a stylus along one of the racked plates" from racked to played needing stylus.
+---
+SITUATION niche-scene at niche_211
+*A niche inside the new glass, lit through its own walls. On the bench lie twelve slate tablets ruled in tables of angles.*
+---
+SITUATION dane-scene at dane_tomb
+[id dane_scene] [when not reanchored(fourth_dane)] *A niche like the others, its bench bare. A name is carved over it, and your eye goes past it every time, as if there were nothing there.*
+[id dane_scene_anchored] [when reanchored(fourth_dane)] *The fourth Dane's tomb: his name, which everyone now can read, and fresh walnuts on the bench.*

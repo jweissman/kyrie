@@ -1,0 +1,62 @@
+---
+cast: webb (Corin Webb)
+id: corrow
+title: The Road the Star Came Down
+description: Act II, the Grey Country: the Margin, entered by being forgotten and left by being remembered.
+---
+EVENT tally_base when watch(clock) >= 5600 and not tallied(margin)
+(Assert tallied(margin).) (Set gathered(margin) to 2.) (Assert tallyWebb(margin).)
+---
+EVENT tally_webb when tallyWebb(margin) and not webbNamed(webb) and able(webb)
+(Retract tallyWebb(margin).) (Increase gathered(margin) by syllables(webb).) (Assert tallyStrays(margin).)
+---
+EVENT tally_no_webb when tallyWebb(margin) and (webbNamed(webb) or not able(webb))
+(Retract tallyWebb(margin).) (Assert tallyStrays(margin).)
+---
+EVENT tally_strays when tallyStrays(margin) and strayTaken(keld) and not namedStrays(keld)
+(Retract tallyStrays(margin).) (Increase gathered(margin) by 3.) (Assert tallyStirred(margin).)
+---
+EVENT tally_no_strays when tallyStrays(margin) and (not strayTaken(keld) or namedStrays(keld))
+(Retract tallyStrays(margin).) (Assert tallyStirred(margin).)
+---
+EVENT tally_stirred when tallyStirred(margin)
+(Retract tallyStirred(margin).) (If unsaidStirred(corrow), Increase gathered(margin) by 1.)
+---
+EVENT open_hand_rite when watch(clock) >= 5616 and gathered(margin) >= 7 and not turned(ferran) and not unsaidCrossed(margin) and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin)
+*On the fortieth day the Open Hand go down the Peleth stair in grey, thirty of them, with Ferran Cosk at their head carrying a book. Three days later the Registry enters a line in a tone it has never used:*
+OPEN. Arrival, unlicensed, from below.
+*What came up the stair that night wore a hundred lost coats and a hundred lost hats and walked like nobody at all, and went north-north-east across the plateau without stopping, toward the road the star went up.*
+(Assert unsaidCrossed(margin).) (unsaid to limbo)
+---
+EVENT open_hand_short once when watch(clock) >= 5616 and gathered(margin) < 7 and not turned(ferran) and not unsaidCrossed(margin) and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin)
+*On the fortieth day the Open Hand go down to the Seam and say what they have, all of it, in the dark, for a night and a day. The lake steams. The grey shore comes so close you could step onto it. Nothing crosses. Ferran Cosk comes up the stair with his book and sits on the rim until the lamps are lit.*
+---
+// The days in the grey, counted by the anchors' voices.
+EVENT into_the_grey when at(party, ?p) and inMargin(?p) and not crossing(party)
+(crossing) (Set nextAnchor(margin) to watch(clock) + 144.)
+---
+EVENT out_of_the_grey when crossing(party) and at(party, ?p) and not inMargin(?p)
+(no longer crossing)
+---
+EVENT anchors_tire when crossing(party) and watch(clock) >= nextAnchor(margin) and anchorDays(margin) > 0
+(Decrease anchorDays(margin) by 1.) (Set nextAnchor(margin) to nextAnchor(margin) + 144.)
+---
+EVENT anchors_fall_silent when crossing(party) and anchorDays(margin) == 0 and not stranded(party)
+*Somewhere very far off, a voice that has been saying your name for days says it once more, hoarsely, and stops. Nobody takes it up. The grey is very quiet, and you find you cannot remember what the shore looked like, or which way it was.*
+(stranded)
+---
+// Iniry Calde, forgotten in the Short Grey of 2604.
+PERSON iniry: Iniry Calde, at short_grey_fog
+Role "a Calvessan mnemonist of 590 AB, forgotten in the Short Grey". Ancestry human. Calling mage. Level 9.
+Peaceable.
+State forgotten "A woman in a Calvessan robe sits on a milestone in the fog with her hands in her lap. She is young-looking and very old at once, and furious, and patient.".
+State returned "Iniry Calde is in the Corrow again, and does not like the weather.".
+---
+// ── The Unsaid ───────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON unsaid: the Unsaid, at unsaid_court
+Role "a name without its thing, wearing forgotten things". Peaceable.
+---
+// Everything the Unsaid took goes home at once: the mountain's place among them.
+EVENT place_returns once when unsaidSlain(margin) and not crashed(hightown) and not lost(hightown) and not grounded(hightown)
+*In the Corrow, at the same hour, every Counterweight on Hightown stops what they are doing and looks north, at the lake, and knows it, all at once, as if they had always known.*
+(Increase heard(hightown) by 600.)

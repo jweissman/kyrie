@@ -1,0 +1,45 @@
+---
+id: season
+title: The Patient Star
+---
+EVENT hail_resumes when touched(hail)
+*The stone turns slowly under your stick, and then it is gone downward at the speed of a hailstone, and the one below it, and the one below that.*
+(Retract touched(hail).) (Assert strikes(hailstone, party).)
+---
+EVENT lightning_strikes when touched(lightning)
+*For the length of your touch the bolt finishes its stroke, and you are in the middle of it.*
+(Retract touched(lightning).) (Assert strikes(green_bolt, party).)
+---
+EVENT sea_swum when tookWay(?c, upright_sea) and company(?c) and not swum(?c)
+(Assert strikes(drowning, ?c).) (Assert swum(?c).)
+---
+EVENT sea_dry when swum(?c) and not tookWay(?c, upright_sea)
+(Retract swum(?c).)
+---
+THING rail_course: the brightest rail-course, at rail
+GRIPPING. The brightest course grips the pillar of light like a finger.
+UNLAID-R. Where the brightest course gripped the light there is a gap, and Masons are already climbing toward it.
+Change unlay_rail "Unlay the brightest rail-course with the trowel" from gripping to unlaid_r needing trowel_kind.
+---
+EVENT rail_slips when state(rail_course, unlaid_r) and railRepair(rail_course) == 0
+*The Corbel slips two metres down the light with a sound like the whole sky clearing its throat. Anyone on its outside falls.*
+(Set railRepair(rail_course) to 30.) (Increase corbelHeight(corbel_site) by 60.)
+---
+EVENT rail_mends when state(rail_course, unlaid_r) and railRepair(rail_course) > 0 and hour(clock) == 0
+(Decrease railRepair(rail_course) by 1.)
+---
+EVENT rail_mended when state(rail_course, unlaid_r) and railRepair(rail_course) == 1
+(rail_course is gripping) (Set railRepair(rail_course) to 0.)
+---
+PERSON interlocutor: the Interlocutor, at interlocutor_room
+Role "the Masonry's voice, from the walls". Ancestry human. Peaceable. Pronouns it.
+*The walls of the chamber take a breath that is your own breath, from the stair.*
+---
+SITUATION seam-scene at seam
+*The light leaves the sky. The stars are close and do not twinkle. The cold is like nothing on earth, because heat does not move here at all. The building goes on upward into black.*
+---
+EVENT seam_cold_bites when at(party, seam) and not seamBitten(party)
+(Assert strikes(seam_cold, party).) (seamBitten)
+---
+EVENT seam_leaves when seamBitten(party) and not at(party, seam)
+(no longer seamBitten)

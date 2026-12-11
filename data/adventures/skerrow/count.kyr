@@ -1,6 +1,5 @@
 Module skerrow "The Light on Scarth Holm" {
   Relation skrDangerSettled(group). Relation skrRiHelped(group).
-
   Person skr_counting_leader "Sergeant Torrin Chale" nowhere {
     Role "a causeway sergeant sent to make a fishing line into an Ash boundary". Ancestry human. Calling ranger. Level 4.
     Temperament proud. Uses go, assail. Plans 5 steps.
@@ -41,9 +40,4 @@ Module skerrow "The Light on Scarth Holm" {
     On success { Assert skrDangerSettled(actor). Retract at(skr_counting_party, shore_road). Retract at(skr_counting_leader, shore_road). }
     Result "The keeper-line holds across the wet posts. The rangers cannot cross without breaking their own mark, so the party takes the far side of the causeway.".
   }
-  Topic skr_ri_help with orrin "Ask Edmund Seddon to lay the keeper’s line for the Rì" when befell(company_sworn_ri) and not skrRiHelped(actor) once {
-    Says "Edmund Seddon coils a length of line around his palm. “I know every post by touch. If the Ash wants a boundary, let them find me standing on it.”".
-    On discuss { Assert skrRiHelped(actor). Assert lined(actor). }
-  }
-
 }

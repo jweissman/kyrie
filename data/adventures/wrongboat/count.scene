@@ -1,0 +1,9 @@
+---
+cast: bess (Bess Lowther)
+id: wrongboat
+title: The Wrong Boat
+---
+SCENE wbt-ri-help with bess
+> [id wbt_ri_help] [once] [unless wbtRiHelped] [when befell(company_sworn_ri)] Ask Bess Lowther to open the towpath for the Rì
+*Bess Lowther unhooks the toll chain. “The Mary has work still to do. I will not let the Ash count her hands here.”*
+(wbtRiHelped) (bessAlly)

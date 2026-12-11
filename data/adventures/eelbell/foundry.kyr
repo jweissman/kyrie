@@ -11,6 +11,7 @@ Module eelbell "The Eel Bell" {
   Measure temper(entity). Measure bulk(entity). Measure coals(entity). Measure litAt(entity). Measure pouredAt(entity).
   Measure strike(entity). Measure hum(entity). Measure rope(entity). Measure turns(entity).
   Relation inIron(entity). Relation silvered(entity). Relation leaded(entity).
+  Relation grandamBorrowed(group). Relation grandamCompared(group). Relation borrowedTold(group).
   Relation brittle(entity). Relation cracked(entity). Relation sounded(entity).
   Relation shapedStrike(entity). Relation shapedHum(entity).
   Relation cutNames(entity). Relation cutBiscuit(entity). Relation cutPlain(entity). Relation cutSet(entity).
@@ -50,6 +51,16 @@ Module eelbell "The Eel Bell" {
     Result "Under the strike a long low note remains, and it is close to Posy's, but a stair too low still." when hum(bell) == 1 and knows(actor, hum_known).
     Result "Under the strike the long low note settles, and it is Posy's: the floor under it, the one she hummed to the cat. You feel it in your breastbone." when hum(bell) == 2 and knows(actor, hum_known).
     Result "Under the strike a long low note remains, and it is a stair too high for Posy's. The waist is too thin for that voice now." when hum(bell) >= 3 and knows(actor, hum_known).
+  }
+  Action compare_grandam(actor: group, site: place) "Strike the new bell beside the Grandam's cradled lip, and compare their voices" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(bell, site) and at(grandam, site)
+      and state(bell, bare) and state(grandam, cradled) and knows(actor, hum_known) and not grandamCompared(actor).
+    Time 6.
+    On success { Assert grandamCompared(actor). }
+    Result "The Grandam and the new bell agree: the clear strike sits above the same low floor. Dyce holds both ropes still while Sount puts a hand on each bronze back." when strike(bell) == 2 and hum(bell) == 2 and not brittle(bell).
+    Result "The strike goes where it should, but the Grandam keeps a lower floor beneath it. More of the new bell's waist must come away." when strike(bell) == 2 and hum(bell) < 2 and not brittle(bell).
+    Result "The low voices agree, but the new strike runs thin above the Grandam. Raise the sound-bow's curve, or the boats will hear the wrong bell." when strike(bell) < 2 and hum(bell) == 2 and not brittle(bell).
+    Result "The two bells do not answer the same part of the air. One voice is low, the other high, and Sount asks you to strike and listen once more before anyone takes bronze away.".
   }
   Action hang_bell(actor: group, site: place) "Raise the bell into the tower and hang it" {
     Requires able(actor) and company(actor) and at(actor, site) and at(bell, site) and state(bell, bare) and (dyceHelps(party) or rushbyKnows(party)).

@@ -8,34 +8,19 @@ Module sennet "The Grand Tour" {
   Initially Assert wet(drowned_stair). Initially Assert wet(drowned_street). Initially Assert wet(drowned_church). Initially Assert wet(belfry).
   Initially Assert wet(guildhall). Initially Assert wet(undercroft). Initially Assert wet(engine_room). Initially Assert wet(shaft_foot).
   Hazard drowning "Water in the lungs" means { Deal (2d6) physical damage to ally unless constitution save against (12). }
-  Rule drowns when at(party, ?p) and wet(?p) and not capable(party, breath)
-    says "Your breath is gone. The green goes black at the edges; you kick, and kick, and the stairs are somewhere above you in the dark, and then a hand that is not yours has you by the collar and is hauling, and you come up out of the bay onto the Fish Stairs on your face, coughing up half of it." {
-    Assert strikes(drowning, party). Assert at(party, fish_stairs). }
-  Rule breath_going when at(party, ?p) and wet(?p) and granted(party, breath) and breathUntil(party) >= 1 and breathUntil(party) - watch(clock) == 1 and not warnedBreath(party)
-    says "There is a tightness coming in your chest, very gentle, like a hand. What breath you were given is running out." { Assert warnedBreath(party). }
   Relation warnedBreath(group).
-  Rule breath_renewed when warnedBreath(party) and breathUntil(party) - watch(clock) > 1 { Retract warnedBreath(party). }
-
   Observe dstair_scene at drowned_stair when not visitedBefore(drowned_stair) "Green. Everything is green, and slow, and the light comes down from above in long wavering ropes. The Fish Stairs go down out of the sky into a street: a real street, cobbled, with houses on both sides of it with their doors open and their windows open and weed growing out of their chimneys, and lamps lit in some of the windows, white lamps, burning steady under the sea. A shoal of little silver fish goes up the street like a crowd going home.".
   Observe dstair_again at drowned_stair when visitedBefore(drowned_stair) "The foot of the Fish Stairs, in the green, where the stairs come down out of the light into the drowned street.".
   Observe dstreet_scene at drowned_street when true "Chandlers' Row, under the water: shopfronts with their glass long gone and their signs still up, the gilt letters furred with weed, CHANDLER, TALLOW AND WAX, ROOMS TO LET, CASH ONLY, SHUTTERS, HA'PENNY A SCOOP. The merfolk live in the shops. Through the open doors you see them at their lives: a woman combing a child's hair, an old man asleep in a drowned armchair, two boys fighting over a teapot.".
   Observe dchurch_scene at drowned_church when true "Lir's church stands at the bottom of the street with its tower going up into the green and its door open. The nave is full of fish. On the porch, cut deep into the oak of the door with something sharp and in a great hurry, letters you can still read: MERCY ON US.".
   Discovery door_words "On the door of Lir's church, under the water, someone cut MERCY ON US with something sharp, in a hurry.".
   Observe dchurch_words at drowned_church when not knows(party, door_words) "The letters on the door are cut deep and badly, and the last one runs off down the grain, as if whoever cut it had not had time to finish." teaches door_words.
-  Observe dchurch_bell at drowned_church when true "High in the tower, if you look up the shaft of it through the water, the bell hangs on its beam, green, with a rope going down from it that sways in the current like a weed.".
   Action muffle_bell "Swim up the drowned tower and tie up the bell's clapper with your rope" at belfry {
     Requires holding(actor, rope) and not bellMuffled(sennet_bay) and not bellStopped(sennet_bay).
     Time 3.
     On success { Spend rope from actor. Assert bellMuffled(sennet_bay). }
     Result "The bell is green and enormous and nearer than you wanted, and its clapper as big as a man. You lash it to the frame with every turn of rope you have, and knot it, and it hangs there trussed like a ham. Below you, at the foot of the tower, three merfolk children are watching with their mouths open, and one of them, who has a sign over his house that says CASH ONLY, begins to cry.".
   }
-  Observe guild_scene at guildhall when true "The Guildhall of old Sennet: a great room with a hammer-beam roof, where the merchants met, full now of the merfolk. White Aenean lamps hang from the beams on chains. At the far end, in the drowned mayor's chair, sits an old woman with a crown of shells.".
-  Observe guild_sign at guildhall when true "Over the small door at the back of the Guildhall, in old gilt letters furred with weed, a sign: NO ADMITTANCE.".
-  Observe bell_scene at air_bell when true "You come up out of the water through a round hole in a floor, into air. Real air, cool and stale and smelling of copper. You are inside a dome of something like glass, as big as a room, set on the bottom of the sea, with the green light outside it on every side and fish looking in. An Aenean lamp burns on a hook. On the floor: a mattress of weed, a heap of books drying in a row, a broken chair, and a young man with his leg in splints made of an oar.".
-  Observe undercroft_scene at undercroft when true "Below the Guildhall the merfolk's town stops and something much older begins: walls of black stone fitted without mortar, tall arches, everything square and plain and cut with a precision that hurts the eye. The Aeneans called it theirs, and cut their plaque on it, and put their lamps in it. The lamps here are the same white lamps, but there are hundreds of them, in rows, and they hum.".
-  Observe engine_scene at engine_room when true "The tide-engine fills a hall the size of a church: a great wheel of black metal, standing on its edge, half in a pit, with paddles on it the size of doors, and round it a confusion of shafts and chains and copper, all green, all still. A plaque in the wall is cut in letters you half know.".
-  Observe shaft_scene at shaft_foot when true "The passage ends at the foot of a shaft, square, black, going straight up into the rock, with a cage of black metal standing at the bottom of it on rails, like a lift in a mine, waiting.".
-
   // ── No Admittance ─────────────────────────────────────────────────────────────────────────────────────────────────
   Person admittance "No Admittance" at guildhall {
     Role "the merfolk's matriarch, in a crown of shells with something green in it". Ancestry undine. Level 5. Peaceable. Pronouns she. Manner proud.
@@ -44,13 +29,11 @@ Module sennet "The Grand Tour" {
   }
   Relation admitted(group). Relation ateWith(group). Relation admittanceLaughed(group). Relation admittanceTrusts(group).
   Relation whelmWarned(group). Relation whelmHostile(group). Relation blessed(group). Relation waterGiven(group).
-  Rule admittance_trusts when (admittanceLaughed(admittance) or blessed(admittance)) and ateWith(party) and not admittanceTrusts(admittance) { Assert admittanceTrusts(admittance). }
   Person guard "the Admittance's guard" at drowned_street {
     Role "two merfolk with eel-spears, at the foot of the Guildhall steps". Ancestry undine. Numbers 2. Calling cleric. Trait oceanist. Level 2. Peaceable. Pronouns they.
     State posted blocking "Two merfolk with eel-spears keep the Guildhall steps, floating, watching who comes.".
     Guards guild_way.
   }
-  Rule guard_admits when admitted(party) and not tolerates(guard, party) and not whelmHostile(party) { Assert tolerates(guard, party). }
   Topic guard_invited with guard "Tell the guards Ha'penny asked you to supper" when hapennyInvites(hapenny) and not admitted(actor) once {
     Says "The two guards look at each other. One of them says something to the other in bubbles, and the other laughs, also in bubbles. 'Ha'penny,' the first says. 'She brings us everything. Last week a cat.' He moves his spear aside. 'Supper is at the turn of the evening.' He leans close and breathes on you, which is how the Whelm says come in; the water in your chest goes soft and easy. 'Go up. Eat what you are given.'".
     On discuss { Assert admitted(actor). Assert granted(actor, breath). Set grantedUntil(actor, breath) to 0. Set breathUntil(actor) to watch(clock) + 18. }
@@ -71,7 +54,6 @@ Module sennet "The Grand Tour" {
     On success { Assert ateWith(actor). }
     Result "Supper in the Whelm is laid on the old merchants' table, under the white lamps: raw things, in brine, on drowned plates with the arms of the Glovers' Company on them. Eels. Something with too many legs that is still deciding whether to be dead. Weed in long green ribbons. A soup of nothing you can name that tastes of the inside of a shell. The merfolk watch you eat it, every mouthful, in a silence like a theatre. No Admittance watches longest. When you have eaten it all she picks something off her own plate, a little white thing like a pearl, and holds it out to you on her palm. You eat that too. The Guildhall breathes out. 'Well,' says No Admittance. 'Well. That is how it is done.'".
   }
-  Observe sailor_supper at guildhall when ateWith(party) and craft(party, craft_water) and not visitedBefore(guildhall) "One of the merfolk at table says, loudly, that you eat like a fisherman, and the table laughs, and you understand it is the highest compliment the Whelm has.".
   Topic admittance_crown with admittance "Ask No Admittance about the green petal in her crown" when true once {
     Says "'The Court of Waters gave it my grandmother when we came through, to keep.' She does not touch it. 'Not to give, not to use. To keep. They gave keeping to us because we are good at it. We kept the street. We kept the lamps lit. We kept the dry men's bell.' She looks at you. 'Now every dry child in Sennet with a bear-leader comes to the third step and shouts down that they want it. For a door.' She snorts a stream of bubbles. 'Keeping is the whole of it.'".
     On discuss { Assert knows(actor, water_kept). }
@@ -91,7 +73,6 @@ Module sennet "The Grand Tour" {
     On discuss { Assert stepTold(admittance). Assert blessed(admittance). }
   }
   Relation stepTold(group).
-
   // ── The Water petal ───────────────────────────────────────────────────────────────────────────────────────────────
   // Keeping is the whole of it. She gives it, in the end, for a reason that is not a door: because a dry one asked a
   // dry one for one of hers, at the third step; or as the gift of the house to the guest who stood with her
@@ -111,7 +92,6 @@ Module sennet "The Grand Tour" {
     On discuss { Assert mercyAsks(mercy). }
   }
   Event mercy_blessing at guildhall when mercyAsks(mercy) and at(party, guildhall) and at(mercy, guildhall) and at(admittance, guildhall) and hour(clock) >= 17 and not matchBlessed(admittance) "Mercy swims up the length of the merchants' table with the whole Whelm watching, and stops in front of the drowned mayor's chair, and says, loud enough for the bell to hear, that she has caught a dry man out of the sky and means to keep him, and asks her grandmother's blessing on it. Nobody breathes, if that is the word. No Admittance looks at her granddaughter for a long time; and then, for longer, at you, standing beside her. 'A dry man,' she says. 'Under my roof. Eating my fish.' She turns the crown in her hands. 'Who reads books to the children, Ha'penny says, and lets them sit on his bad leg.' A very long pause. 'Keep him, then,' says No Admittance. 'Keeping is the whole of it.' The Guildhall goes up like a fountain." then { Assert matchBlessed(admittance). Assert admittanceTrusts(admittance). }
-
   // ── Mercy ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // Named from the words on the church door; caught a man falling out of the sky twelve nights ago, and has kept him.
   // She wants to go up and see the lanterns of Cloudgate go up alive, which she has only ever seen come down dead.
@@ -125,10 +105,7 @@ Module sennet "The Grand Tour" {
     Leaves "Mercy goes home to the Whelm before the tide turns, as merfolk must.".
   }
   Relation mercyTrusts(group). Relation mercyKissed(group). Relation mercyNamed(group). Relation mercyWish(group). Relation mercySawLanterns(group).
-  Rule mercy_supper when hour(clock) >= 17 and hour(clock) < 21 and not following(mercy, party) and not at(mercy, guildhall) and not perrinDead(party) and not mercyUp(mercy) { Assert at(mercy, guildhall). }
-  Rule mercy_bell when (hour(clock) >= 21 or hour(clock) < 17) and not following(mercy, party) and not at(mercy, air_bell) and not mercyUp(mercy) and not perrinUp(party) { Assert at(mercy, air_bell). }
   Relation mercyUp(group).
-  Rule mercy_trusts when (ateWith(party) or admittanceTrusts(admittance) or following(aubrey, party)) and not mercyTrusts(mercy) { Assert mercyTrusts(mercy). }
   Action mercy_breath(actor: group, site: place) "Ask Mercy for breath" {
     Speaker mercy.
     Requires able(actor) and company(actor) and at(actor, site) and at(mercy, site) and mercyTrusts(mercy) and not perrinDead(party) and not (granted(actor, breath) and breathUntil(actor) - watch(clock) > 6).
@@ -162,7 +139,6 @@ Module sennet "The Grand Tour" {
     Says "She listens without moving at all, the way the merfolk listen, with her gills still. 'A prayer,' she says. 'Somebody's prayer. A girl's, with a fish-knife, while the water came.' She puts her hand flat against her own chest. 'And it worked.' She looks at you, astonished. 'It worked, didn't it. I was mercy on him. Nobody up there had any, and I was.' She is quiet for a while. 'Is her family still up there? On the Quay?' You tell her about Old Bethan, and the eels. 'I'd like to meet her,' says Mercy. 'I'd like to tell her it worked.'".
     On discuss { Assert mercyNamed(mercy). }
   }
-
   // ── Perrin Halyard ────────────────────────────────────────────────────────────────────────────────────────────────
   // Pushed in the fog, by hands he did not see, with keys ringing. He has decided it was his brother, whom he can
   // forgive, rather than either of the two people who wear keys; and would rather stay dead than accuse him. He has
@@ -227,16 +203,10 @@ Module sennet "The Grand Tour" {
     Says "'Yes.' He is already pulling himself toward the hole in the floor. 'Mercy will bring me, she'll have to, I'm a stone in the water with this leg.' He looks at you over his shoulder. 'Where? Not Mother's. Not yet. Somewhere she'd come to.' He thinks. 'Somewhere very public, Isadora would say. She always said, if you've something to say, say it where it can't be unsaid.'".
     On discuss { Assert following(perrin, party). Assert perrinMoved(party). }
   }
-  // Once he is up the Fish Stairs and on dry stone, he is up: the city will know him.
-  Rule perrin_surfaces when following(perrin, party) and inSennet() and not perrinUp(party)
-    says "Perrin Halyard comes up the Fish Stairs out of the bay on Mercy's shoulder, dripping, with his leg out stiff in front of him, a dead man in a wet shirt in the middle of the Quay, and the Quay stops. Somebody drops a lobster. Old Bethan, if she is anywhere about, says Mercy on us, and means it." {
-    Assert perrinUp(party). }
-
   // ── The brothers ──────────────────────────────────────────────────────────────────────────────────────────────────
   // Aubrey brought to the Fish Stairs after dark; Mercy brings Perrin up to the third step to meet him.
   Event brothers_meet at fish_stairs when at(party, fish_stairs) and following(aubrey, party) and dark() and not perrinDead(party) and not perrinUp(party) and not brothersMet(party) "Aubrey Halyard goes down the Fish Stairs in the dark, past the brass plate, and down, until he is standing in the bay up to his waist in his good coat, and stands there. For a while nothing. Then the water by the third step bulges, and a merfolk girl comes up out of it with a young man on her shoulder, and the young man says, 'You great fool, you're ruining Father's coat.' Aubrey makes a noise like nothing you have heard a man make. He gets hold of his brother, coat, splints, merfolk girl and all, and holds on. 'I thought I'd,' he says. 'I thought.' 'You were being sick on the gravel,' says Perrin, into his shoulder. 'I heard you. You've always been sick on gravel. Mother despairs.' It is some time before either of them lets go." then {
     Assert brothersMet(party). Assert perrinForgives(perrin). Assert aubreyFreed(aubrey). Set conviction(aubrey, aubrey_guilt) to 0. Assert aubreyFriend(aubrey). Retract following(aubrey, party). }
-
   // ── The water-butt ────────────────────────────────────────────────────────────────────────────────────────────────
   // How to take a mermaid up to Cloudgate for the Night of Lanterns: a water-butt, a barrow, the basket, and nerve.
   Relation buttGot(group). Relation mercyComing(group).
@@ -265,6 +235,4 @@ Module sennet "The Grand Tour" {
     Result "Mother Kittiwake looks at the barrow for a long time. Then she blows her whistle, and the gang, which has heard, puts its backs into the bars and sings, and you go up through the cloud with a mermaid in a water-butt with her chin on the rim, saying 'Oh. Oh. Oh,' all the way, at every turn of the chain, and when you come up out of the top of the cloud she stops saying anything at all.".
   }
   Relation mercyAloft(group).
-  // If she cannot be paid for, the gang will take her up free once it knows the company; else ten coin, for two.
-  Rule mercy_fare when mercyAloft(mercy) and not gangFriend(party) once { Decrease quantity(party, gold) by 10 or to nothing. }
 }

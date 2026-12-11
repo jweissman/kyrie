@@ -33,6 +33,12 @@ SOUNT. Forty years at the furnace mouth. Above the fourth fret I hear nothing. A
 *She does not look at you.*
 PERPETUA. The bishop of Wenlow took it on trust too.
 (learn sount_deaf)
+> [id sount_bell_mark] [once] [when knows(actor, bell_borrowing) and knows(actor, bell_road)] Show Sount Cavel's rubbing of the borrowed bell
+*Sount lays the rubbing beside the Grandam's surviving lip. She turns neither of them.*
+SOUNT. That tooth is in the Grandam's bronze. The star is not. Another hand put it there to make the piece pass whole.
+*She presses her palm to the cracked shoulder.*
+SOUNT. This bell was already borrowed when Dyce rang it. Go on being careful who says it belongs to them.
+(grandamBorrowed)
 > [id sount_wenlow] [once] [when knows(party, sount_deaf)] Ask Sount about Wenlow
 PERPETUA (CONT'D). It cracked at the first stroke. The bishop was holding the rope.
 *Sount looks at the pit.*

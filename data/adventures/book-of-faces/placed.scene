@@ -1,0 +1,6 @@
+---
+id: ombra
+title: The Book of Faces
+---
+EVENT word_old when drawingOver(ombra_delta) and not stale(word)
+(Assert stale(word).)

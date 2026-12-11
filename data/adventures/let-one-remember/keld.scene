@@ -1,0 +1,88 @@
+---
+cast: bede (Bede Orrisk), teshen (Teshen), saska (Mother Saska), webb (Corin Webb)
+id: corrow
+title: Let One Remember
+description: Keld: thirty corbelled houses in a cluster of sinkholes, whose people came back from the Margin in 2606 and cannot be forgotten.
+---
+SITUATION keld-road-scene at keld_road
+*The drove road comes over the last rise and there is Keld: no village to be seen at all, only turf roofs in the bottoms of a cluster of sinkholes, with smoke coming up out of the ground.*
+---
+SITUATION keld-green-scene at keld_green
+*The sinkhole green: a bowl of short turf with houses sunk round its rim, corbelled stone roofed with turf, juniper on every sill. Children in wool cut in a fashion two thousand years old are playing with a ball from Wendmouth. Every face that turns to look at you, you will remember. You can feel it happening.*
+---
+SITUATION west-field-scene at west_field
+*A walled field on the west side of Keld, sheep-cropped, the wall walked aloud every spring. Its gate is tied with juniper.*
+---
+SITUATION chapel-k-scene at keld_chapel
+*A Concord chapel of the Hold: a corbelled room with skulls in niches round its wall, each with a name scratched above it and a fresh sprig of juniper. The newest skull is ninety years old. People are looked at here.*
+---
+SITUATION saska-scene at saska_hearth
+[id saska_scene] *A corbelled hall with a central hearth and skulls in the north wall. An old woman sits by the fire in a chair with arms, very upright, with a girl of nineteen sitting on the hearthstone at her feet with a book she is not reading.*
+[id saska_settling] [when settling(saska_hearth)] *There is a man sitting in the second chair by the fire, quite at home, mending a harness. Nobody remarks on him. When you look at him you cannot quite remember when he came in, or whether he was always there.*
+---
+SITUATION forge-scene-k at bede_forge
+*A cold forge: no hearth fire, because what Bede Orrisk works does not soften in fire. A water-hammer, idle. Drifts and punches in racks, all of them worn bright. On a hook by the bed, where he can reach it in the night, a smith's hammer of black iron that drinks the lamplight.*
+---
+// The Strays, at dawn, at the edge of the west field.
+PERSON strays: the Strays, at limbo
+Role "people who came back from the grey with nothing". Ancestry human. Numbers 3. Peaceable.
+---
+EVENT strays_come when hour(clock) >= 6 and hour(clock) < 9 and at(strays, limbo) and not namedStrays(keld) and not strayTaken(keld)
+(strays to west_field)
+---
+EVENT strays_go when (hour(clock) < 6 or hour(clock) >= 9) and at(strays, west_field)
+(strays to limbo)
+---
+// In the fourth week the Open Hand come for the Strays at Keld, with ropes and kindness, and take them to the Grey
+// Mile to listen to them.
+EVENT strays_taken when watch(clock) >= 3168 and not namedStrays(keld) and not strayTaken(keld) and not turned(ferran)
+*Word comes up the drove road: grey-coated people from the Open Hand were at Keld at dawn with a cart, and took the three Strays out of the west field, gently, the way you would take a lost child home, and the Keld stood at their doors and let them.*
+(Assert strayTaken(keld).) (strays to grey_mile)
+---
+SITUATION strays-scene at west_field
+[if strays is at west_field] *At the edge of the west field, just inside the wall, three people stand in the grass and look at the houses of Keld. Their clothes are of no fashion at all. Their faces are of no family. Your eye slides off them the way a hand slides off wet glass. Each is saying something under his breath, over and over.*
+---
+SITUATION strays-named at keld_green
+[when namedStrays(keld)] *Three newcomers are being shown how a Keld house is kept: Tam, Ollo and Mag, whom nobody knew this morning and everyone now greets by name.*
+---
+// Bede Orrisk, and Drevka's hammer.
+SCENE bede-hammer with bede
+> [id bede_hammer] [once] Ask Bede Orrisk about the hammer by his bed
+BEDE. Drevka's. She made it in the Binding and closed the last rivet with it in 2601 and gave it to me in 2667 with her last breath, more or less.
+*He does not look at it.*
+BEDE. It opens a scarf weld clean. It breaks a laid band in one blow. Nothing else in the world does either.
+*His hands shake on his knees.*
+BEDE. I've had nine come asking to learn. I sent them all home. You don't learn this. You give your life to it, and then you're eighty-four.
+> [id bede_link] [once] [if you know forge_contract] Ask Bede Orrisk whether the link in the Well could be split
+*Bede's head comes up. 'Who told you there was a scarf?' You tell him: the contract of 1210. 'Ah,' he says, and something in his face wakes. 'A third along the near limb. I'd want to see it. Forty days, with drifts, and a lad to hold them, and the Ninepans off my back.' He looks at his hands. 'I'm eighty-four. That's forty days I'd not get back.' A long pause. 'Ask me again in the spring.'*
+---
+EVENT webb_comes_to_keld once when watch(clock) >= 2592 and not webbNamed(webb) and able(webb) and not settling(saska_hearth)
+*Word comes, the way word comes on the drove roads: the consul's secretary was at Keld yesterday, asking Mother Saska again about the grey, and went away without what he came for.*
+(Assert settling(saska_hearth).)
+---
+SCENE teshen-chair with teshen
+> [id teshen_chair] [once] [when settling(saska_hearth) and not namedStrays(keld)] Ask Teshen what is troubling her
+TESHEN. Grandmother's chair. The second one, by the fire. Everyone at home has started calling it Rab's chair, as if Rab had always sat there.
+*Her voice is very steady.*
+TESHEN. There's no Rab. I'd remember. I remember everyone.
+*She looks toward the west field.*
+TESHEN. One of them's come in.
+---
+EVENT settler_named when namedStrays(keld) and settling(saska_hearth)
+(Retract settling(saska_hearth).)
+---
+// After Teshen has gone, and what the settled chair says to a house that cannot forget anyone.
+SCENE saska-teshen-gone with saska
+> [id saska_teshen_gone] [once] [when travelsWith(teshen, actor)] Tell Mother Saska that Teshen is travelling with you
+*'I know,' says Mother Saska. 'The dogs told me; they had gone to the gate before she said a word.' The chair-arms creak. 'I gave her the book. It has nothing in it. She will fill it, and write down every face, and bring it back, and I shall read it by this fire and it will not be a stranger's.' She turns her head toward the empty hearthstone. 'You are to keep her from being forgotten, you know. No. The other thing. You are to let her.'*
+---
+SCENE bede-apprentice with bede
+> [id bede_apprentice] [once] Ask Bede Orrisk whether he ever took anyone on
+BEDE ORRISK. Nine came, (beat) and I sent nine home. One of them I did not mean to.
+*He opens one hand on his knee and shuts it.*
+BEDE. A girl. Not a Keld girl; nobody would know her face, which was why she came. I told her it would take a life. She said, whose, and I had no answer, because it was hers.
+*His eyes go to the hammer on its hook.*
+BEDE. She did not come back. I have not minded the forge as I did.
+---
+SITUATION keld-dogs at keld_green
+[when settling(saska_hearth)] [as ambience] *The Keld dogs lie across the mouth of Saska's door, all of them, with their chins on their paws. They do not growl at anything. They watch the second chair.*
