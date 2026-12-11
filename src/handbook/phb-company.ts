@@ -46,7 +46,8 @@ export class CompanyChapters {
         kind: c.spellcasting ? `calling; casts with ${c.spellcasting.attribute}` : 'calling',
         abilities: c.attributes, facts: CallingPage.statbox(c, items), levels: CallingPage.levels(id, c),
         ways: CallingPage.ways(c), rules: c.practice ? [c.practice] : [],
-        text: c.defined ? [c.defined] : [c.description, ...c.life ? [c.life] : []], parts: CallingPage.parts(c),
+        // One continuous account, its place among folk woven after its definition, never under heads (OR-8552).
+        text: [...c.defined ? [c.defined] : [c.description, ...c.life ? [c.life] : []], ...CallingPage.account(c)],
         ...figure ? { figure } : {}, notes: HandbookStatus.notes(c),
         // Not Defend, every calling's (OR-2513: what all have alike is not said on each).
         refs: [...c.abilities.filter(a => a !== 'defend').map(a => `ability:${a}`), ...(c.specializations ?? []).map(s => `trait:${s}`),

@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Creation } from '../../../web/engine/creation';
 import { EngineCreation } from '../../../web/engine/engine-creation';
 import { CreationCards } from '../../../web/reader/creation/creation-cards';
+import { Typography } from '../../../src/presentation/typography';
+import { CallingPage } from '../../../src/handbook/calling-page';
 import { Canon } from '../../../src/canon/canon';
 import { CanonVocabulary } from '../../../src/canon/canon-vocabulary';
 import { CatalogContext } from '../../../src/item-catalog';
@@ -25,7 +27,8 @@ const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'pages', names)],
   offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'] } };
-const heads = ['Who becomes one', 'How they are seen', 'Where they gather', 'What they are paid'];
+// Its place among folk, one continuous account after its definition, never under heads (OR-8552).
+const account = (id: string) => CallingPage.account(Canon.classes[id]!);
 const lines = ['Hit die', 'Leans on', 'Saves', 'Armour', 'Weapons', 'Carries', 'Coin'];
 const step = () => { const e = new EngineCreation(); e.begun(core, { campaign: 'generated', seed: 'pages' }); return e; };
 
@@ -44,9 +47,10 @@ describe('Character › Each calling\'s page, a page deep', () => {
       const levels = Array.from({ length: top }, (_, i) => i + 1);
       expect([card.id, entry.levels!.map(l => l.level)]).toEqual([card.id, levels]);
       expect(entry.levels![0]!.gains[0]).toMatch(/^Begins knowing /);
-      // Its definition, then its place among folk, each under its head; each paragraph short.
+      // Its definition, then its place among folk, one account, never under heads; each paragraph short.
       expect(entry.text![0]).toEqual({ text: c.defined! });
-      expect([card.id, entry.text!.slice(1).map(p => p.heading)]).toEqual([card.id, heads]);
+      expect([card.id, entry.text!.slice(1)]).toEqual([card.id, account(card.id).map(text => ({ text }))]);
+      expect([card.id, account(card.id).length]).toEqual([card.id, 4]);
       for (const p of entry.text!) {
         expect([card.id, p.text.split(/\s+/).length <= 70]).toEqual([card.id, true]);
         expect(p.text).not.toMatch(/\b(someone|something)\b/i);
@@ -62,7 +66,8 @@ describe('Character › Each calling\'s page, a page deep', () => {
         back: () => undefined, before: card, after: card, page: () => undefined, out: 'All the callings' }));
       expect(html).toContain('data-region="statbox"');
       expect((html.match(/<tr data-level="\d"/g) ?? []).length).toBe(card.entry!.levels!.length);
-      for (const h of heads) { expect(html).toContain(`<b class="run-in">${h}. </b>`); }
+      expect(html).not.toContain('run-in');
+      expect(html).toContain(`<p class="book-para">${Typography.curl(account(card.id)[0]!)}`);
       expect(html.includes('data-region="ways"')).toBe((card.entry!.ways ?? []).length > 0);
       expect(html).toContain('All the callings');
     }
@@ -76,7 +81,7 @@ describe('Character › Each calling\'s page, a page deep', () => {
       expect(article).toContain('<div class="statblock">');
       expect(article).toContain('<table class="levels">');
       for (const line of lines) { expect([id, article.includes(`<b>${line}.</b>`)]).toEqual([id, true]); }
-      for (const h of heads) { expect([id, article.includes(`<b class="run-in">${h}.</b>`)]).toEqual([id, true]); }
+      expect([id, article.includes('run-in')]).toEqual([id, false]);
       expect(article).toContain(Canon.classes[id]!.defined!.replace(/'/g, '&#39;').slice(0, 30));
     }
   });

@@ -122,11 +122,10 @@ export class CallingPage {
       return [{ id: t, name: trait.name, line: (rule || trait.description || '').trim() }];
     });
   }
-  // Its account: what it is in the world, then its place among folk, each under its head.
-  static parts(c: CharacterClass): [string, string][] {
-    const heads: [string, string | undefined][] = [['Who becomes one', c.becomes], ['How they are seen', c.regard],
-      ['Where they gather', c.gather], ['What they are paid', c.paid]];
-    return heads.filter((h): h is [string, string] => !!h[1]);
+  // Its account after its definition: who becomes one, how they are seen, where they gather and what they are paid, in
+  // that order, one continuous telling (OR-8552: never under heads).
+  static account(c: CharacterClass): string[] {
+    return [c.becomes, c.regard, c.gather, c.paid].filter((p): p is string => !!p);
   }
   // As the encyclopedia sets it, a page deep (OR-2513): its figure by its name, what it is, the statbox (its six, then
   // its lines), its levels, what it is in play, its definition, its place among folk under their heads, its ways.
