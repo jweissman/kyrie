@@ -188,6 +188,16 @@ export class TalkStage {
   // (round 5: "A new aim" fell below the room for talk, and was seen only in the notes).
   // How deep the fade over what was said before is (talk.css .lines[data-above]).
   static readonly fade = 48;
+  static scroll(target: HTMLElement | null, start: boolean) {
+    if (!target) { return; }
+    let box = target.parentElement;
+    while (box && !['auto', 'scroll'].includes(getComputedStyle(box).overflowY)) { box = box.parentElement; }
+    if (!box) { return; }
+    const item = target.getBoundingClientRect(), view = box.getBoundingClientRect();
+    const delta = start ? item.top - view.top : item.top < view.top ? item.top - view.top
+      : item.bottom > view.bottom ? item.bottom - view.bottom : 0;
+    box.scrollTop += delta;
+  }
   static Lines({ lines, pending, ready, app }: { lines: TalkLine[]; pending?: string; ready?: string; app?: ReaderApp }) {
     const end = useRef<HTMLDivElement>(null), newest = useRef<HTMLParagraphElement>(null);
     const aim = useRef<HTMLParagraphElement>(null), answer = useRef<HTMLParagraphElement>(null);
@@ -203,7 +213,7 @@ export class TalkStage {
     useLayoutEffect(() => {
       // One page (OR-149): what you said last brought to the head of the view, the answer under it; the page
       // scrolls, not a box of its own.
-      (newest.current ?? end.current)?.scrollIntoView({ block: newest.current ? 'start' : 'nearest' });
+      TalkStage.scroll(newest.current ?? end.current, !!newest.current);
       const box = end.current?.parentElement, first = newest.current;
       if (box && first && first.getBoundingClientRect().top < box.getBoundingClientRect().top) {
         box.scrollTop -= box.getBoundingClientRect().top - first.getBoundingClientRect().top;
