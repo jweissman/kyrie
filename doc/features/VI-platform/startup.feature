@@ -620,6 +620,18 @@ Feature: Start-up and loading
       even a fourth in one process. The cut: the compiled module's checks kept beside it in the store, and an
       instantiated copy passed on its original's notes in an unjoined pass too, held by the oracle
       (CheckedActions.oracle) and check-packs. About 60 ms of every start, the kept and the fresh alike
+    Note: within a process, 10 Dec (checks-1210): measured call by call first (scripts/performance/validate-calls.ts,
+      s0's fourth life in one process): the country's own module (1,253 acts, 4,598 declarations) and the circus's
+      (1,418) checked whole at every start, 92-96 and 40-43 ms, their declarations new objects each time (read from a
+      store that copies, lowered afresh), neither their own check nor an original's to pass on. Now a declaration the
+      same as one checked before (by its content's hash) is passed on that check where each lookup it made answers as
+      it did, by the same rule or a laxer (CheckedActions.alike; kept under the caches' budget); and a copy is passed on
+      its original's check in an unjoined pass too, where the original was checked unjoined (its parameters looked
+      up as entities among its notes). Validation of the fourth life 215/223 ms to 133/132 (alternated, --before),
+      the country's module 92-96 to 45, the circus's 40-43 to 15; held by test/small/check-alike (passed again,
+      refused as the oracle refuses where a lookup answers otherwise, checked whole under the oracle) and
+      check-packs. Left: the first install in a new process (the kept start this row names): the checks are not kept
+      beside the country on disk, so it is still checked whole there
 
   @OR-8387 @P3 @requirement
   Scenario: A join that adds remedies reprojects only what relieves those it would help
