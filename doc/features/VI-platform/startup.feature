@@ -739,3 +739,18 @@ Feature: Start-up and loading
     How: the kept start's snapshot carrying ReckonedAhead's results for its first room (scripts/site-snapshots.ts); the
       browser begin measured before and after; told words held equal by the snapshot's own spec
     When: M22-beta, Instruments
+
+  @OR-8563 @P1 @requirement
+  Scenario: The start measured with the whole world placed, and nothing placed later contradicting it
+    Wanted: "It does feel like we're cheating on our perf goals if we're hiding 90% of the content from the engine
+      entirely … I'm fine with doing deferred generation, ie only the plot hooks for the adventures need to be
+      completely drawn into the world, _but_ … we'd need to run at least some kind of initial placement so that there
+      aren't contradictions later." The start's measures (scripts/quality, start-stages) read with every adventure's
+      hook placed (OR-8562), never with the content held back; a site's interior realised later is checked by the
+      contradiction census (src/autoplay/contradictions.ts) against what was placed | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md)
+    Status: open (14 Dec)
+    How: the placement pass first, measured; then the deferred interiors, each realised in a walk that runs the
+      contradiction census before and after it; acceptance: start and first-act baselines held with all hooks placed,
+      no contradiction from a realisation
+    When: M22-beta, Instruments
+

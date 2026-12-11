@@ -277,6 +277,11 @@ Feature: Openings
       cast, make, lever, stand, rest, listen; a way is going, whatever its words), 4 kinds of page asked from (the
       place, a journey, a talk, a trade), 2 kinds counted in the purse (coin, rations). Left: the fifth expedition's
       reading (the reference loop's walk), the beta gate naming the measure, and the cuts themselves
+    Note: what simplicity means, 14 December: "primarily information architecture, interaction design and economics
+      (ie making five quasi-abstract resources to gate things, limiting actions per day with fatigue). Counting verbs
+      is not the worst way to think about whether there's unification possible at the prose/narrative level" | the
+      owner (asks/2026-12-14-one-world-simplicity.md). So the gate's measure is first the surfaces and the economy (OR-7715's five, fatigue a day's
+      budget); the verb count stays as the prose's signal of acts that could be one
     When: M22-beta, Game
 
   Scenario: Every new life in the reference game begins constrained, never on the debt or no opening (OR-7910)

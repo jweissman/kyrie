@@ -1126,3 +1126,19 @@ Feature: Adventures and their endings
       lines that plug into the broader universe rather than fetch quests | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-8562 @P1 @direction
+  Scenario: One world: every adventure a place in the home hex
+    Wanted: "If you can't use the world map, and most adventures don't land in the home hex, are we really in one
+      world? … all adventures now create POIs in the single starting hex, organized topologically and displaying in a
+      new hex-at-once 'meso' view between the world map and the local environment/resting scene." Every adventure's
+      hook drawn into the world at the start as a place in the home hex, joined to the rest by ways (above, below,
+      beyond), its interior generated when first entered; the hex at once (OR-8128) shows them as the character knows
+      them | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md)
+    Status: open (14 Dec)
+    How: a placement pass at the country's start over every installed adventure: its entrance a place in the home
+      hex by its terrain and its kin (a barrow under the wood, a cellar under the mill), its hook's people and facts
+      written whole, its interior a deferred site; the adventures census counts those reachable from the town on
+      foot, and the 45 unreached of 1 December fall to none
+    When: M22-beta, World
+
