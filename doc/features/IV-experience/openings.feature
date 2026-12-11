@@ -733,3 +733,7 @@ Feature: Openings
     Status: open (13 Dec)
     When: M22-beta, Game
 
+  Scenario: drops a company that loses the yard back in the pit, to hear the noon hanging and be let out
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: drops a company that loses the yard back in the pit, to hear the noon hanging and be let out
