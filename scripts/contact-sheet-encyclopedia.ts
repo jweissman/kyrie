@@ -17,6 +17,8 @@ export class SheetEncyclopedia {
     ['bestiary', 'bestiary.html', 'The Bestiary apart: its subjects'],
     ['calling', 'callings.html#class-warrior', 'The encyclopedia: a calling\'s page'],
     ['creature', 'creatures.html#species-tyrant', 'The encyclopedia: a creature, its plate whole'],
+    ['spell', 'magic.html#ability-charm', 'The encyclopedia: a spell, its facts first (the owner\'s OSR manual)'],
+    ['ancestry', 'peoples.html#ancestry-elf', 'The encyclopedia: an ancestry, its stat block and one account'],
     ['order', 'creatures.html#species-beast', 'The encyclopedia: an order of creatures by its emblem'],
     ['items', 'arms.html#wonders-kept-items-ring', 'The encyclopedia: a kind of thing of power, the rings'],
     ['weapons', 'arms.html#weapons', 'The encyclopedia: the weapons, each variant under its base'],
