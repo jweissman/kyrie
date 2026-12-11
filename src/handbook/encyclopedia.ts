@@ -7,6 +7,7 @@ import { EncyclopediaLore } from './encyclopedia-lore';
 import { EncyclopediaParts } from './encyclopedia-parts';
 import { EncyclopediaKinds } from './encyclopedia-kinds';
 import { EncyclopediaBooks } from './encyclopedia-books';
+import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { Canon } from '../canon/canon';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
@@ -85,7 +86,9 @@ export class Encyclopedia {
         + 'for whoever goes.'] },
     ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? []).map(s => Encyclopedia.filed(s))
       // Each section and entry named its category by the owner's emblems, the wonders worn grouped by kind (OR-7171).
-      .map(s => EncyclopediaParts.named(s.id === 'wonders-kept' ? EncyclopediaParts.grouped(s) : s)) }))
+      .map(s => EncyclopediaParts.named(s.id === 'wonders-kept' ? EncyclopediaParts.grouped(s) : s))
+      // And every entry left without one its emblem by what it is, where it stands (OR-8505).
+      .map(s => EncyclopediaEmblems.named(s, c.id)) }))
       .filter(c => c.sections.length);
     Encyclopedia.peoples(this.chapters);
   }

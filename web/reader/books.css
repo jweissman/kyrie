@@ -57,3 +57,7 @@
 .enc-overlay[data-books] > [data-books].page-frame { box-sizing: border-box; width: 100%; height: 100%; margin: 0;
   display: grid; grid-template-rows: minmax(0, 1fr); overflow: hidden; padding-bottom: var(--safe-b);
   background: #E2D3B4; }
+/* A line glyph where an entry's emblem is one (OR-8505): drawn in the paper's ink at the emblem's size. */
+[data-books].book-page .book-glyph { display: inline-flex; align-items: center; justify-content: center; filter: none; }
+[data-books].book-page .book-glyph svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round; }

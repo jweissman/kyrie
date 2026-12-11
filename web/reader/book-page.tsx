@@ -12,6 +12,7 @@ import { Figures } from './creation/figures';
 import { CreationCards } from './creation/creation-cards';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
 import { BooksSeasoned } from './books-seasoned';
+import { Glyphs } from './creation/glyphs';
 
 // How a row of the books is taken: by its act (PageActs) in the books' own pages; over the game (EncyclopediaOverlay),
 // a page of the book is opened where the overlay stands, and the way out of the books puts it away.
@@ -54,9 +55,15 @@ export class BookPage {
   }
   // What an entry is, under its name: its category's emblem and what the book calls it.
   private static kind(leaf: BookLeaf) {
-    const emblem = DrawnEmblems.of(leaf.emblem);
-    return <p className="book-kind" data-region="kind">{emblem && <img className="book-kind-emblem" src={emblem.src}
-      alt="" data-emblem={emblem.id} />}{Typography.curl(leaf.kind!)}</p>;
+    return <p className="book-kind" data-region="kind">{BookPage.emblem(leaf.emblem, 'book-kind-emblem')}
+      {Typography.curl(leaf.kind!)}</p>;
+  }
+  // An emblem from the one language (OR-8505): the owner's drawing where it is one, else its line glyph.
+  private static emblem(id: string | undefined, className: string) {
+    const drawn = DrawnEmblems.of(id);
+    return drawn ? <img className={className} src={drawn.src} alt="" data-emblem={drawn.id} />
+      : id && Glyphs.has(id) ? <span className={`${className} book-glyph`} data-emblem={id}><Glyphs.View id={id} /></span>
+        : null;
   }
   // A page a page deep: a calling's statbox, else what a people or a perk gives (OR-2901), as creation's book draws
   // them; an entry's plate printed in ink, its words and parts, its facts, and what it does in play.
@@ -75,9 +82,8 @@ export class BookPage {
   // A row drawn as a card, as the engine's hint says: its category's drawn emblem, its words, the figures it holds up,
   // what it is for and how many, sending its act.
   private static card(row: PageRow, take: BookGo) {
-    const emblem = DrawnEmblems.of(row.emblem);
     const inside = <>
-      {emblem && <img className="book-card-emblem" src={emblem.src} alt="" data-emblem={emblem.id} />}
+      {BookPage.emblem(row.emblem, 'book-card-emblem')}
       <h2>{Typography.curl(row.label)}</h2>
       {row.figures?.length ? <span className="book-card-figures" aria-hidden="true">{row.figures.map(f =>
         <Figures.View key={f.at} figure={f} size="icon" apart="card" />)}</span> : null}

@@ -293,8 +293,30 @@ Feature: Lore, history and the codex
   @OR-8505 @P1 @defect
   Scenario: Everything in the encyclopedia has its emblem
     Wanted: Many entries draw no emblem. Acceptance: a census of every entry's emblem, its ratchet falling to none missing; an emblem chosen from the emblem language by what the thing is, never a blank | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
-    Status: open (13 Dec)
-    How: a census spec (entries without an emblem) and a ratchet, then the emblems
+    Spec: test/small/encyclopedia-emblem-census.test.ts
+    In: the emblem census
+    Test: gives every entry of the book its emblem from the one language, never a blank
+    Status: closed (10 Dec, encyc2-1210): every entry its emblem by what it is (EncyclopediaEmblems): the owner's drawn
+      emblem of its category, a part's generic one giving way to a nearer sign; else its line glyph (a people's, a
+      calling's, a gift's, a kind of life's by its group, a spell's by its school or domain, a god's and a domain's by
+      the cleric's way that answers in it, a condition's and a creature's power by what it does); else the drawn emblem
+      of what it is a kind of; last its part's. None without (1,384 had none); 584 stand on their part's alone, held by
+      a ratchet that only falls (the rope, the lands, the subtler conditions), their own signs OR-8511's. Drawn in the
+      frame (a line glyph in the paper's ink beside the drawings) and apart. Also proved by › stands no more entries on
+      their part's emblem alone than it did (it only falls)
+    When: M22-beta, Game
+
+  @OR-8511 @P2 @requirement
+  Scenario: The emblem language holds a sign for the things that stand on their part's alone
+    Wanted: 584 entries of the book are marked only by the emblem of the part they stand in: the gear an expedition
+      lives by (237: rope, crowbar, bedroll, ladder), the lands of rumour (58, by their country), the subtler
+      conditions (109), the creatures' traits (36), the techniques, the skills. Each wants a sign of what it is: a sheet
+      of tools and gear from the owner as the nine sheets were drawn, the places' glyphs for a land by its terrain, and
+      the spells' for the rest. Split from OR-8505; beside OR-2534 (items' icon language) | the encyclopedia's builder,
+      10 December
+    Status: open (10 Dec, encyc2-1210)
+    How: the census (test/small/encyclopedia-emblem-census) and its ratchet falling as each sign lands; the sheet is the
+      owner's to draw
     When: M22-beta, Game
 
   @OR-8506 @P1 @requirement

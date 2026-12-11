@@ -29,7 +29,8 @@ export class EncyclopediaData {
     const refs = [...new Set([...e.refs ?? [], ...said.flatMap(x => x.links), ...rules.flatMap(x => x.links)])]
       .filter(id => id !== e.id && this.where.has(id)).map(id => HandbookHtml.anchor(id));
     return { id: HandbookHtml.anchor(e.id), title: e.title, ...e.kind ? { kind: e.kind } : {},
-      ...e.category ? { category: e.category } : {}, ...said.length ? { text: said.map(x => x.text) } : {},
+      ...e.category ? { category: e.category } : {},
+      ...said.length ? { text: said.map(x => x.text) } : {},
       ...e.parts?.length ? { parts: e.parts.map(([h, p]) => [h, this.plain(p).text] as [string, string]) } : {},
       ...e.facts?.length ? { facts: e.facts } : {}, ...rules.length ? { rules: rules.map(x => x.text) } : {},
       ...refs.length ? { refs } : {}, ...e.painting ? { plate: EncyclopediaPlates.ink(e.painting) } : {},

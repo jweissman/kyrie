@@ -88,23 +88,29 @@ export class BookEntries {
   }
   // A subject: its sections as cards (where one section is the whole subject, its groups), back to its book.
   private static subject(c: BookChapter): Omit<EnginePage, 'hints'> {
-    // A section under the subject's own name stands for the subject: its groups are the subject's (the creatures'
-    // orders), as the book's index sets them (OR-8552).
-    const sections = c.sections.flatMap(s => BookEntries.lifted(s, c) ? s.sections! : [s]);
-    const rows = sections.map(s => BookEntries.card(s, 'Sections')), book = Books.book(c.id);
-    return { id: 'book', ask: c.title, chosen: rows[0]?.id ?? 'back', back: 'back',
+    // A section under the subject's own name stands for the subject (OR-8552, as the book's index sets it): its groups
+    // are the subject's cards (the creatures' orders), and its entries the subject's own rows (the callings, each a
+    // press from the subject, never a card more to pass through).
+    const own = c.sections.find(s => s.title === c.title);
+    const sections = c.sections.flatMap(s => s === own ? s.sections ?? [] : [s]);
+    const cards = sections.map(s => BookEntries.card(s, 'Sections')), book = Books.book(c.id);
+    const members = BookEntries.members(own?.entries ?? []);
+    return { id: 'book', ask: c.title, chosen: (members[0] ?? cards[0])?.id ?? 'back', back: 'back',
       line: Books.subject(c.id)?.line ?? c.lede[0] ?? '',
-      rows: [...rows, { id: 'back', label: book?.title ?? 'The books',
+      rows: [...cards, ...members, { id: 'back', label: book?.title ?? 'The books',
         act: { kind: 'book', at: book ? `book:${book.id}` : 'books' } }] };
   }
-  private static lifted(s: BookSection, c: BookChapter): boolean {
-    return s.title === c.title && !!s.sections?.length && !s.entries?.length;
+  // A section's entries as rows, each by its name and what it is, to its own page.
+  private static members(entries: readonly BookEntry[]): PageRow[] {
+    return entries.map(e => ({ id: e.id, label: e.title, act: { kind: 'book', at: BookEntries.entry(e.id) },
+      ...e.kind ? { aside: e.kind } : {} }));
   }
+  // A section under its subject's own name, which stands for the subject.
+  private static lifted(s: BookSection, c: BookChapter): boolean { return s.title === c.title; }
   // A section: its groups as cards, then its entries as rows, each by its kind; back to where it stands.
   private static section(s: BookSection, c: BookChapter, parent?: BookSection): Omit<EnginePage, 'hints'> {
     const groups = (s.sections ?? []).map(x => BookEntries.card(x, 'Groups'));
-    const entries: PageRow[] = (s.entries ?? []).map(e => ({ id: e.id, label: e.title,
-      act: { kind: 'book', at: BookEntries.entry(e.id) }, ...e.kind ? { aside: e.kind } : {} }));
+    const entries = BookEntries.members(s.entries ?? []);
     const up = parent && !BookEntries.lifted(parent, c) ? { label: parent.title, at: `section:${parent.id}` }
       : { label: c.title, at: `chapter:${c.id}` };
     return { id: 'book', ask: s.title, chosen: (groups[0] ?? entries[0])?.id ?? 'back', back: 'back',
@@ -119,7 +125,9 @@ export class BookEntries {
     return { id: 'book', ask: e.title, chosen: named[0]?.id ?? (list.length > 1 ? 'next' : 'back'), back: 'back',
       leaf: BookEntries.leafOf(e),
       rows: [...named, ...BookEntries.turn(p, 1), ...BookEntries.turn(p, -1),
-        { id: 'back', label: p.section.title, act: { kind: 'book', at: `section:${p.section.id}` } }] };
+        BookEntries.lifted(p.section, p.chapter)
+          ? { id: 'back', label: p.chapter.title, act: { kind: 'book', at: BookEntries.chapter(p.chapter.id) } }
+          : { id: 'back', label: p.section.title, act: { kind: 'book', at: `section:${p.section.id}` } }] };
   }
   // The entry either side of one in its section, by its name.
   private static turn(p: Placed, by: 1 | -1): PageRow[] {
