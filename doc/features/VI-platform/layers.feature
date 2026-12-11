@@ -1088,6 +1088,48 @@ Feature: Architecture and layers
       acts, rules closed over, the receipts), the runtime's campaign and session left where they are; after the 28
       cyclic edges are at zero (ratchets.json cycles.*) and the semantic spine has settled (OR-8131) | the owner, 14
       December (asks/2026-12-14-perf-kyr-platform.md)
+    Status: open (14 Dec). Re-scoped the same day (the lead's research, doc/architecture/mission-22/beta/language-path-2026-12-14.md): only 3 of the 28 cyclic edges
+      are under the runtime's core; what blocks it is the core reading its setting (30 runtime->setting edges, 21 of
+      them to src/canon/canon). Its gate is the core's closure free of the setting (OR-8590, OR-8593), and it is
+      OR-8593's last step; the reference and the runtime's core converge, measured by the oracle's worlds outside.
+    When: M23, Instruments
+
+  @OR-8590 @P2 @requirement
+  Scenario: The catalog a port the setting gives, as the reckoning and the sky are
+    Wanted: CatalogPort beside SettingPort, given by the setting at Kyrie.boot: what the runtime asks of Canon (resolve
+      7, creature 6, ancestries 5, isSpecies 4, backgrounds 3, temperament, materials, isAncestry, coins). The runtime
+      imports no src/canon; up to 21 of the layer lint's 30 runtime->setting edges retired, and the canon (with its
+      edge to the paintings) out of the core's closure (189 -> 173 files). Held by the layer baseline falling | the
+      lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+    Status: open (14 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8591 @P2 @requirement
+  Scenario: The kernel's ontology declared in Kyr, where the reference can read it
+    Wanted: the relations and kinds the runtime's kernel declares outside Kyr, which put tiny worlds outside the
+      reference (sells 25, temperament 20, the kind service 13, the catalog's kinds 13, a verb suits names 14, the
+      spatial parent imbar 20), declared in a Kyr kernel module the runtime and the reference both read: Mercy's first
+      role, the ontology. Measured by the nightly oracle's worlds outside for unknown functions and kinds falling to
+      none | the lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+    Status: open (14 Dec)
+    When: M23, Instruments
+
+  @OR-8592 @P2 @requirement
+  Scenario: An act resolved by a check offered by the reference, its draw keyed by the act's identity
+    Wanted: the oracle's largest host reason (72 tiny worlds outside: an act resolved by a check) brought into the
+      reference: the act offered, its outcome drawn from a dice port keyed by the act's identity, so the host and the
+      reference agree draw for draw. Then time (39) and staging (55), each a slice of its own. Measured by the
+      oracle's agreeing rising, none differing | the lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+    Status: open (14 Dec)
+    When: M23, Instruments
+
+  @OR-8593 @P3 @direction
+  Scenario: Realising the world asked of a port, then the runtime's core a package
+    Wanted: the runtime realises the world lazily, extending its modules while it plays (ten runtime files reach
+      module-bundle and the composition); that asked of a realiser port the setting's composition gives, the core's
+      closure holds no setting file (about 139 files: campaign, rules, the ports), and it moves to
+      packages/kyrie-runtime in platform-separation.md's order. OR-8583 is its last step | the lead, 14 December
+      (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
     Status: open (14 Dec)
     When: M23, Instruments
 
