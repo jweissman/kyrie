@@ -933,6 +933,17 @@ Feature: Authoring forms and their lint
       converted by codemod, proved by the corpus digest | kyr-corpus-anatomy-1201.md §5.4
     Status: open (1 Dec)
     Note: 13 Dec, re-counted: 2 119 Requires clauses write at(<someone>, …) by hand; the form goes in Kyr, where they are (the lead's call), first slice in language-unblock-2026-12-13.md
+    Note: first slice, 10 Dec (with-1210): `Action <id> "…" at <place> with <someone> { … }` (Kyr.ohm's ActionWith),
+      lowered by ActPlace to the act that wrote it by hand: at(<someone>, <place>) after the company's guard, before
+      its own Requires, and its Speaker (one naming another refused; one with no place refused). The codemod
+      (scripts/kyr-with.ts) says so where an act wrote both the presence first and the same Speaker, each file proved
+      to make what it made but for where its parts stand (spans) and the place of the Speaker among its fields;
+      Gosse's Company converted (rep_prince 5 acts, act3 2, rep_three 1), the corpus digest written again for those
+      three files alone. The hand-written presences counted (Requires clauses writing at(<someone>, …) of anyone but
+      the company, data/ and its templates: 1,641 to 1,633 by this census, which counts a clause once; the 13 Dec count
+      of 2,119 counted otherwise), held by ratchets.json (presences.handwritten) and test/small/act-with. Left: the
+      acts that write the presence but name no Speaker (133 more with the presence first at their place): `with`
+      speaks with them too, so converting them changes what they are, each a call of its own
     When: M22-beta, Instruments
 
   @OR-6504 @P3 @requirement

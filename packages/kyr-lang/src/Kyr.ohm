@@ -394,10 +394,13 @@ Kyr <: KyrEffect {
   // parameters (actor: group, site: place) where none are written.
   // An act done once (`Action mend_roof "Mend the roof" once {…}`): offered until it succeeds, and its success kept as
   // the world's receipt, read by `done(mend_roof)` anywhere a condition is written.
-  Action = "Action" ident ActionParameters? string ActionOnce? ActionPlace? "{" ActionPart* "}"
+  // An act done with someone there (`Action ask_tess "Ask Tess" at yard with tess {…}`, OR-6503): they must be at its
+  // place, and they are who it is spoken with (its Speaker), as a topic is with its keeper.
+  Action = "Action" ident ActionParameters? string ActionOnce? ActionPlace? ActionWith? "{" ActionPart* "}"
   ActionOnce = "once"
   ActionParameters = "(" ListOf<Parameter, ","> ")"
   ActionPlace = "at" ident
+  ActionWith = "with" ident
   ActionPart = Requires | Success | Failure | Cost | Time | Resolve | Description | Result | Otherwise | Speaker | Seen | Grave | Press
     | Interruption | Watchful | Meanwhile | Perceived | ActionCalled
   // What it is called while something holds, in place of its label (OR-8203): Called "Put {cargo} on {box}" when

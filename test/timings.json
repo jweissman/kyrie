@@ -15,6 +15,7 @@
     "test/small/tribute-named.test.ts": 1140,
     "test/small/leads-past-keeper.test.ts": 860,
     "test/small/no-parchment.test.ts": 430,
+    "test/small/act-with.test.ts": 686,
     "test/small/adventure-census.test.ts": 940,
     "test/small/asserted-facts.test.ts": 514,
     "test/small/journey-ledger.test.ts": 420,

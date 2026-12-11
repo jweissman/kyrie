@@ -389,8 +389,8 @@ export class ModuleParser {
     return { field: 'entity', value: { id: id.sourceString, type: type.sourceString, name: ModuleParser.ast(name),
       ...(binding.children.length ? { creatureId: ModuleParser.ast(binding.children[0]!) } : {}) } };
   }
-  static Action(_action: Node, id: Node, parameters: Node, name: Node, once: Node, place: Node, _open: Node,
-    parts: Node, _close: Node): Field {
+  static Action(_action: Node, id: Node, parameters: Node, name: Node, once: Node, place: Node, along: Node,
+    _open: Node, parts: Node, _close: Node): Field {
     const action: Operator = { id: id.sourceString, name: ModuleParser.ast(name) as string, description: '',
       requires: { kind: 'boolean', value: true }, success: [], failure: [], cost: 1, time: 1 };
     const at = place.children[0]?.children[1]?.sourceString;
@@ -408,7 +408,7 @@ export class ModuleParser {
       // A resolve tried once (`… once.`) is latched on its action: WorldConstructs.tried.
       Object.assign(action, { [field]: value }, once ? { tried: true } : {});
     }
-    if (at) { ActPlace.lower(action, at, seen.has('requires')); }
+    ActPlace.placed(action, at, seen.has('requires'), along.children[0]?.children[1]?.sourceString);
     if (once.children.length) { Object.assign(action, { done: true }); }
     const bound = new Set((action.parameters ?? []).map(p => p.name));
     for (const c of [action.success, action.failure]) { Guards.read(`Action ${action.id}`, c, bound); }

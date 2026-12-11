@@ -110,9 +110,8 @@ Module pentrice "Gosse's Company" {
   Relation caughtBurying(place). Relation buriedUnseen(place). Relation ysoltExiled(place). Relation verrallShamed(place). Relation gosseBanned(place).
   Relation ysoltStopped(group). Relation lucanHeldGate(group). Relation verrallHardened(group). Relation ambrosGrieves(group). Relation bodyRiver(place).
   // 2. Persuade the Warden himself, on the second night, at the Dust Gate. Needs the prophecy and a plea.
-  Action beg_verrall "Tell the Warden what the blind man said, and what his son said, at the Dust Gate" at dust_gate {
-    Speaker dray.
-    Requires at(dray, dust_gate) and edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and not verrallSoftened(actor) and not verrallHardened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
+  Action beg_verrall "Tell the Warden what the blind man said, and what his son said, at the Dust Gate" at dust_gate with dray {
+    Requires edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and not verrallSoftened(actor) and not verrallHardened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
     Time 5.
     Resolve check(actor, persuasion, dc_formidable).
     On failure { Assert verrallRefused(rierdan). Retract at(lucan, dust_gate). Assert at(lucan, king_court). }
@@ -120,9 +119,8 @@ Module pentrice "Gosse's Company" {
     Result "Verrall hears it to the end, standing, in the lamp of the Gate. When you have finished he is silent for so long that Lucan, behind him, takes a step. 'I wrote it,' the Warden says. 'I wrote it as a just man.' He puts his hand into his coat and takes out the seal of the Warden of the Realm, and looks at it, and gives it to his son. 'You will take it to the King in the morning,' he says. 'And you will tell him I am an old man who has found the limit of what he can do. And then you will go and tell that girl she may bury her father.' He does not wait for an answer. He goes down the Dust Road, past the sextons, who stand aside, and sits on the wall of the Field in the dark with his back to the body, like a guard, until morning.".
     Otherwise "The Warden listens with his head bowed. 'I know,' he says. 'I know what it will cost. I would rather it cost my house than my word.' He sends Lucan off the Gate that night to the King's Court, under guard of a pretext. It is the first thing the refusal costs; there will be others.".
   }
-  Action beg_verrall_heard "Remind the Warden what he heard you say, and tell him what the blind man said, at the Dust Gate" at dust_gate {
-    Speaker dray.
-    Requires at(dray, dust_gate) and edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and verrallSoftened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
+  Action beg_verrall_heard "Remind the Warden what he heard you say, and tell him what the blind man said, at the Dust Gate" at dust_gate with dray {
+    Requires edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and verrallSoftened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
     Time 5.
     Resolve check(actor, persuasion, dc_formidable).
     On failure { Assert verrallRefused(rierdan). Retract at(lucan, dust_gate). Assert at(lucan, king_court). }

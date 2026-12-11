@@ -431,6 +431,7 @@
   "page-template.placements": {"direction":"min","value":198},
   "perk-map.boosted": {"direction":"max","value":56},
   "perk-map.tradedOff": {"direction":"max","value":17},
+  "presences.handwritten": {"direction":"min","value":1633},
   "quality.ci.answer": {"direction":"min","value":3.6},
   "quality.ci.breaches": {"direction":"min","value":0},
   "quality.ci.ci": {"direction":"min","value":6.1},
