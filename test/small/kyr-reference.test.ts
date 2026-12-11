@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { KyrCommand, KyrInterpreter, type Module, type World } from 'kyr-lang';
+import { KyrCommand, KyrInterpreter, type KyrDice, type Module, type World } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // Kyr's reference interpreter (OR-2221; packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md,
@@ -78,6 +78,41 @@ describe('Kyr\'s reference interpreter', () => {
     const checked = KyrInterpreter.check(restless);
     if ('error' in checked) { throw new Error(checked.error); }
     expect(() => KyrInterpreter.start(checked.module).take('Light the lamps')).toThrow('glow, dim still firing');
+  });
+  // An act resolved by a check (OR-8592): offered as any act, its outcome the dice's, drawn by the act's identity and
+  // its attempt; failed, its On failure made and its Otherwise said; and on the host, forced either way, the same
+  // facts.
+  it('makes a check by its dice: the stuck door, failed and then forced', async () => {
+    const m = module('stuck.kyr'), drawn: string[] = [];
+    const dice = (outcomes: boolean[]): KyrDice => ({ check: (act, attempt, call) => {
+      drawn.push(`${act}#${attempt} ${call.name}(${call.args.join(', ')})`); return outcomes[attempt]!;
+    } });
+    const run = KyrInterpreter.start(m, undefined, dice([false, true]));
+    expect(run.offered().map(a => a.label)).toEqual(['Put your shoulder to the door']);
+    const failed = run.take('force(party)');
+    expect([failed.trace.came, failed.trace.said, failed.trace.changed]).toEqual(['not off',
+      'The door holds, and your shoulder aches.', ['+ bruises(party) = 1']]);
+    const forced = failed.next.take('force(party)');
+    expect([forced.trace.came, forced.trace.changed]).toEqual(['off', ['- stuck(party)']]);
+    expect(drawn).toEqual(['force(party)#0 check(party, brawn, dc_hard)', 'force(party)#1 check(party, brawn, dc_hard)']);
+    // The reference's own dice: the same draw for the same act and attempt, every time.
+    expect(KyrCommand.main(['run', 'stuck.kyr', 'force(party)'], read).lines.slice(1, 3)).toEqual([
+      `> force(party) (the check came ${KyrInterpreter.start(m).take('force(party)').trace.came})`,
+      expect.stringMatching(/^ {2}The door (gives|holds)/)]);
+    const drawnOwn = () => KyrInterpreter.start(m).take('force(party)').trace.came;
+    expect(drawnOwn()).toBe(drawnOwn());
+    // The host, its checks forced as the reference's dice fell, by the kernel's capability and difficulty.
+    const host = await Tiny.start(read('stuck.kyr').replace(/ {2}Kind capability\.[^\n]*\n/, ''), { horizon: [] });
+    let ref = KyrInterpreter.start(m, undefined, dice([false, true]));
+    for (const roll of ['fail', 'pass'] as const) {
+      host.journey.roll(roll);
+      await host.play('Put your shoulder to the door');
+      ref = ref.take('force(party)').next;
+      expect(own(m, host.world, `${m.id}__`)).toEqual(own(m, ref.world));
+    }
+    host.journey.roll(undefined);
+    await host.play('Go out into the yard');
+    expect(own(m, host.world, `${m.id}__`)).toEqual(own(m, ref.take('leave(party)').next.world));
   });
   // The manual's first chapter's cell (packages/kyr-lang/doc/manual/tutorial.md) both ways: out quietly, and heard and
   // caught.

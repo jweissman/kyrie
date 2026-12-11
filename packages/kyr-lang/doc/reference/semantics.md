@@ -1,7 +1,7 @@
 # What a Kyr module does: the reference semantics
 
 Kyr's reference interpreter (packages/kyr-lang/src/kyr-interpreter.ts, `KyrInterpreter`; OR-2221) says what a module does on the
-language alone, without Kyrie. A host's runtime (Kyrie's, today) may do more: time, dice, fighters, what a character
+language alone, without Kyrie. A host's runtime (Kyrie's, today) may do more: time, fighters, what a character
 perceives. Where the reference speaks, the host agrees with it, and test/small/kyr-reference holds it so, act by act,
 over the examples below. Every example on this page is a file in packages/kyr-lang/src/examples and is run by that spec. To
 learn the language by growing one example into a small story, begin with [the first chapter](../manual/tutorial.md).
@@ -34,13 +34,36 @@ at the act's line, and that is the same rule. Its `Result` is what it says.
 In lamps.kyr, `Light the lamps` writes `If lit(tin), Increase light(hall) by 5.` above `Assert lit(tin).`. The tin lamp
 is not lit as the act begins, so the hall gets no five.
 
-An act resolved by a check (`Resolve check(…)`) is a host's: the reference never offers it, and `check` says so.
-
 An act that runs under a watch says what may break it off (`Interrupted when …`), whether it notices more (`Watchful.`)
 and what holds while it runs and not after (`Meanwhile …`). One that may be broken off and has no check is done by one
 of two means: it ran its course while its watch kept, and its `On success` changes are made; or it was broken off, and
 its `On failure` changes are made instead. Its condition is read as it begins, not again as it ends. Whether the watch
 kept is a host's to say, whose clock runs it; the reference keeps no clock, and there nothing breaks an act off.
+
+## A check
+
+An act resolved by a check (`Resolve check(company, capability, difficulty)`) is offered as any act is: once for each
+binding for which its `Requires` holds and its `On success` changes are admitted. Taken, it comes off or it does not,
+as the dice say. Come off, its `On success` changes are made and its `Result` said; not, its `On failure` changes and
+its `Otherwise`. The trace says which (`came`).
+
+The dice are a port (`KyrDice`), asked with the act's identity as the reference names it (`force(party)`), how many
+times that act has been taken before in the run (0 the first), and the check bound (`check(party, brawn, dc_hard)`).
+A host gives its own, keyed by the same identity, so that the two agree draw for draw: a draw is keyed by what is
+drawn for, never taken from one stream in turn. Given none, the reference rolls its own d20 from the identity and the
+attempt, and the check comes off at 11 or more. The same act, taken the same time in a run, always draws the same.
+What a capability and a difficulty are, and what a company brings to them, the module declares (its kinds) and the
+host weighs; the reference reads none of it.
+
+In stuck.kyr, `Put your shoulder to the door` is a check of brawn against a hard door. Failed, the company takes a
+bruise and the door holds; forced, the door is no longer stuck, and the yard is open.
+
+```
+bin/kyrie kyr run packages/kyr-lang/src/examples/stuck.kyr "force(party)" "force(party)"
+```
+
+An act resolved by anything else (a fight, `combat(…)`; a purchase; a spell, `invoke(…)`) is a host's: the reference
+never offers it, and `check` says so.
 
 ## A rule
 

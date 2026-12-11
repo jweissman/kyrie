@@ -72,6 +72,11 @@ export class Tiny {
   // What it does, a read beyond its horizon said as one (see Horizon).
   private within<T>(work: () => Promise<T>): Promise<T> { return this.horizon ? this.horizon.within(work) : work(); }
   get session(): PlaySession { return this.journey.session; }
+  // Whether the host's last act came off (its event's result), for the reference's check beside it.
+  private get came(): boolean | undefined {
+    const result = this.campaign.history.at(-1)?.result;
+    return result === undefined ? undefined : result === 'success';
+  }
   get campaign() { return this.journey.campaign; }
   get world() { return this.campaign.world; }
   get glance(): Glance { return this.leaf.glance!; }
@@ -88,7 +93,7 @@ export class Tiny {
     const oracle = this.oracle;
     if (oracle) {
       return this.within(async () => {
-        for (const step of steps) { await this.journey.play(step); oracle.step(step, this.world); }
+        for (const step of steps) { await this.journey.play(step); oracle.step(step, this.world, this.came); }
         return this.look();
       });
     }
@@ -97,7 +102,7 @@ export class Tiny {
   // A command by its id, as the page sends it, told as the page tells it.
   async perform(command: string): Promise<this> {
     const c = this.campaign, before = PlayerView.observe(c), event = await this.within(() => this.session.leg(command));
-    this.oracle?.performed(command, this.world);
+    this.oracle?.performed(command, this.world, this.came);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     // Charted, as the page's frame is (Itineraries.charted): the page draws the map from it.
     this.screen = Itineraries.charted(c, ScreenModel.build(c));

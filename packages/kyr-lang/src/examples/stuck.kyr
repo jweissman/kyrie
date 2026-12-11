@@ -1,0 +1,23 @@
+// A stuck door forced by a check: an act that may not come off, its outcome drawn by the dice (KyrDice), its On success
+// or its On failure made. Read and run by the reference interpreter alone (bin/kyrie kyr run).
+Module stuck "A stuck door" {
+  Place hall "the hall" is room at 0, 0 indoors.
+  Place yard "the yard" is room at 1, 0 outdoors.
+  Company party "You" of 1 at hall.
+  Kind capability. Kind difficulty. Entity brawn: capability "Brawn". Entity dc_hard: difficulty "hard".
+  Relation stuck(group). Relation out(group). Measure bruises(group).
+  Initially Assert stuck(party). Initially Set bruises(party) to 0.
+  Action force(actor: group) "Put your shoulder to the door" {
+    Requires at(actor, hall) and stuck(actor).
+    Resolve check(actor, brawn, dc_hard).
+    On success { Retract stuck(actor). }
+    On failure { Increase bruises(actor) by 1. }
+    Result "The door gives with a shriek of wood.".
+    Otherwise "The door holds, and your shoulder aches.".
+  }
+  Action leave(actor: group) "Go out into the yard" {
+    Requires at(actor, hall) and not stuck(actor).
+    On success { Assert at(actor, yard). Assert out(actor). }
+  }
+  Goal out(party).
+}

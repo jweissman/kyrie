@@ -1,8 +1,8 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CampaignAssembly } from '../../src/campaign/campaign-assembly';
-import { KyrInterpreter, ModuleCompiler, ModuleParser, VocabularyContext, type Module, type World,
-  type WorldState } from 'kyr-lang';
+import { KyrInterpreter, type KyrAct, type KyrDice, ModuleCompiler, ModuleParser, VocabularyContext, type Module,
+  type World, type WorldState } from 'kyr-lang';
 
 // Kyr's reference interpreter beside Kyrie's runtime over the fragment corpus (OR-2561): with KYR_ORACLE set to a
 // file, every tiny world a spec starts (Tiny) is begun on the reference too, among the kernel's declarations (its
@@ -22,7 +22,7 @@ export class KyrOracle {
   private hosted = false;
   private left = false;
   private constructor(private readonly at: { out: string; spec: string; n: number }, private readonly module: Module,
-    private run: KyrInterpreter) {}
+    private run: KyrInterpreter, private readonly host: { came?: boolean }) {}
   // Asked before a tiny world starts, where KYR_ORACLE names a file: the host keeps the world each game began in.
   static ready() {
     KyrOracle.before = undefined;
@@ -57,21 +57,30 @@ export class KyrOracle {
     const module = this.withMembers(declared, world);
     // Begun in the world the host began in, before its rules (CampaignAssembly.begin): the reference fires them itself.
     const begun = this.before ?? world;
+    // A check comes off on the reference as it came off on the host (OR-8592): the host's draw for the act, keyed by
+    // its identity, given as the reference's dice.
+    const host = { came: undefined as boolean | undefined };
+    const dice: KyrDice = { check: act => {
+      if (host.came === undefined) { throw new Error(`${act}: a check the host did not make`); }
+      return host.came;
+    } };
     let run: KyrInterpreter;
-    try { run = KyrInterpreter.start(module, this.state(module, begun)); } catch (e) {
+    try { run = KyrInterpreter.start(module, this.state(module, begun), dice); } catch (e) {
       verdict(this.reason((e as Error).message), parsed.id); return;
     }
-    const oracle = new KyrOracle({ out, spec, n }, module, run);
+    const oracle = new KyrOracle({ out, spec, n }, module, run, host);
     oracle.compare(world, 'the start');
     return oracle;
   }
   // A step played on the host, taken on the reference where it is the fragment's own act (by its words); another (the
   // host's wait, a way of the kernel's) is the host's alone.
-  step(label: string, world: World) {
+  // came: whether the host's act came off (its event's result), which a check of the reference's is drawn as.
+  step(label: string, world: World, came?: boolean) {
     if (this.differs) { return; }
+    this.host.came = came;
     const act = this.run.offered().find(a => a.label === label);
     try {
-      if (act) { this.run = this.run.take(act.id).next; }
+      if (act) { this.take(act); }
       else if (this.module.actions.some(a => a.name === label && (a.topic || a.speaker))) {
         // A topic is asked within the talk the host opens (who is spoken with), which the reference has not.
         this.differs = 'talk the host opens'; this.left = true;
@@ -86,18 +95,27 @@ export class KyrOracle {
   }
   // A command the host performed (as the page sends it): the fragment's act where it is one, by its id as the
   // reference names it; else a walk, as a step's.
-  performed(command: string, world: World) {
+  performed(command: string, world: World, came?: boolean) {
     if (this.differs) { return; }
+    this.host.came = came;
     const plain = command.replaceAll(`${this.module.id}__own_`, '').replaceAll(`${this.module.id}__`, '');
     try {
       // By its bound id, or by its name alone where the host grounds an act of one binding so (t__take_bell).
       const offered = this.run.offered(), named = offered.filter(a => a.action === plain);
       const act = offered.find(a => a.id.replaceAll(' ', '') === plain) ?? (named.length === 1 ? named[0] : undefined);
-      if (act) { this.run = this.run.take(act.id).next; } else { this.walk(world, command); }
+      if (act) { this.take(act); } else { this.walk(world, command); }
     } catch (e) { this.differs = `${command}: ${KyrOracle.reason((e as Error).message)}`; }
     this.steps++;
     this.compare(world, command);
   }
+  // The fragment's act taken on the reference. A topic is asked within the talk the host opens (who is spoken with,
+  // met: the kernel's), which the reference has not: where what it did differs, that is why.
+  private take(act: KyrAct) {
+    const declared = this.module.actions.find(a => a.id === act.action);
+    this.talked = !!(declared?.topic || declared?.speaker);
+    this.run = this.run.take(act.id).next;
+  }
+  private talked = false;
   // A step the host took that is not the fragment's act: where it moved one of the fragment's companies (a way, or
   // several on one itinerary), the reference walks it there by the kernel's go, the fewest ways first; where none
   // takes it there, the two differ. A step that moves nobody (the host's wait) is the host's alone.
@@ -146,12 +164,13 @@ export class KyrOracle {
   // fragment's, no way walked) changed the fragment's facts, the fragment is outside the reference from then on, which
   // cannot say what a host's act does; any other difference is one.
   private compare(world: World, after: string) {
-    const hosted = this.hosted;
+    const hosted = this.hosted, talked = this.talked;
     this.hostedBefore ||= hosted;
-    this.hosted = false;
+    this.hosted = this.talked = false;
     if (!this.differs) {
       this.differs = this.difference(world, after);
       if (this.differs && hosted) { this.differs = "the host's own act"; this.left = true; }
+      if (this.differs && talked) { this.differs = 'talk the host opens'; this.left = true; }
     }
     const verdict = this.left ? 'outside' : this.differs ? 'differ' : 'agree';
     const v: Verdict = { n: this.at.n, spec: this.at.spec, module: this.module.id, verdict, steps: this.steps,
@@ -196,7 +215,10 @@ export class KyrOracle {
   }
   // What the reference cannot say of a module: what only a host does.
   private static outside(m: Module): string | undefined {
-    if (m.actions.some(a => a.resolve)) { return 'an act resolved by a check'; }
+    // An act resolved by a check is the reference's (its dice the host's draw); by anything else (a fight, a purchase,
+    // a spell), the host's.
+    const hosted = m.actions.find(a => !KyrInterpreter.offers(a));
+    if (hosted) { return `an act resolved by ${hosted.resolve!.name}`; }
     // Talk is the fragment's acts (its topics), the host's opening of it a step of its own.
     if ((m.observations ?? []).some(o => o.teaches)) { return 'an observation that teaches'; }
     // A person is an entity where it stands, its facts the module's; a staging (a situation of the library installed
@@ -272,7 +294,7 @@ export class KyrOracle {
   // reference's (the host fires them, as the kernel's), and their facts are not compared (own).
   private static declared(m: Module): Module {
     for (let tries = 0; ; tries++) {
-      try { new ModuleCompiler().validate(m); return m; } catch (e) {
+      try { new ModuleCompiler(KyrInterpreter.capabilities).validate(m); return m; } catch (e) {
         const message = (e as Error).message, name = KyrOracle.unknown.exec(message)?.slice(1).find(Boolean);
         const found = name && tries < 24 ? this.sharedDeclaration(name, m) : undefined;
         if (!found) { throw e; }

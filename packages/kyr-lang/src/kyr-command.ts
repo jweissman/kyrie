@@ -30,9 +30,9 @@ export class KyrCommand {
     return { lines: [...lines, ...offered.length ? ['Offered:', ...offered.map(a => `  ${a.id}  ${a.label}`)]
       : ['Nothing is offered.']], status: 0 };
   }
-  // What one act did: its words, its changes, and each rule after it with why.
+  // What one act did: whether its check came off, its words, its changes, and each rule after it with why.
   static told(trace: KyrTrace): string[] {
-    return [`> ${trace.act}`, ...trace.said ? [`  ${trace.said}`] : [], ...trace.changed.map(c => `  ${c}`),
+    return [`> ${trace.act}${trace.came ? ` (the check came ${trace.came})` : ''}`, ...trace.said ? [`  ${trace.said}`] : [], ...trace.changed.map(c => `  ${c}`),
       ...trace.fired.flatMap(f => [`  ${f.rule} fired, because ${f.because.join(' and ')}`,
         ...f.said ? [`    ${f.said}`] : [], ...f.changed.map(c => `    ${c}`)])];
   }

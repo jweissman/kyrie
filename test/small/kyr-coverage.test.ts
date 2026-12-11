@@ -27,7 +27,7 @@ const fields = (form: string): string[] => {
 const silent: Record<string, string> = {};
 const dropped: Record<string, string> = {};
 // The ratchet on what the host alone executes: lowered as fields move to the reference or are lowered.
-const hostOnly = 74;
+const hostOnly = 72;
 const filed = (row: string) => readFileSync('doc/architecture/bugs.md', 'utf8').includes(`| ${row} |`);
 describe('what executes each field of Kyr', () => {
   it('has an entry for every field of every declaration form, and none for a field that is not', () => {
@@ -78,12 +78,13 @@ describe('what executes each field of Kyr', () => {
     const checked = KyrInterpreter.check(text);
     if ('error' in checked) { throw new Error(checked.error); }
     const [host] = KyrCoverage.notes(checked.module);
-    for (const f of ['Operator.failure', 'WorldRule.anchor', 'WorldRule.place']) {
+    for (const f of ['WorldRule.anchor', 'WorldRule.place']) {
       expect(host).toContain(f);
     }
     // An act's writes and (lang5-1201) a module's observations are the reference's; its time and (lang6-1201) its watch
-    // are its transition's.
-    for (const f of ['Operator.success', 'Module.observations', 'Operator.time', 'Operator.interrupt']) {
+    // are its transition's; and (OR-8592) its failure, made where its check does not come off.
+    for (const f of ['Operator.success', 'Operator.failure', 'Module.observations', 'Operator.time',
+      'Operator.interrupt']) {
       expect(host).not.toContain(f);
     }
     const check = KyrCommand.main(['check', 'w.kyr'], () => text).lines.slice(1).map(l => l.trim());
