@@ -18,6 +18,7 @@
     "test/small/act-price.test.ts": 469,
     "test/small/act-with.test.ts": 686,
     "test/small/adventure-census.test.ts": 940,
+    "test/small/check-alike.test.ts": 453,
     "test/small/asserted-facts.test.ts": 514,
     "test/small/journey-ledger.test.ts": 420,
     "test/small/stand-witness.test.ts": 2590,

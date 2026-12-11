@@ -1,4 +1,6 @@
 import type { Signature } from './module';
+import { TextHash } from './text-hash';
+import { Caches } from './caches';
 
 // An action, a rule or an observation checked once, and not again where nothing it was checked by has changed
 // (AX-04's validator split; the architecture's start profile, 21 November: each module installed checked the shared
@@ -28,6 +30,8 @@ export interface Pack {
   notes: Set<string>; sealed: boolean;
   verdicts: WeakMap<Pack, { renamed: WeakMap<Rename, { asked: number; held?: boolean }> }>;
 }
+// A check kept: the rule it was made by and what it looked up.
+interface Kept { joined: boolean; capabilities: Signature[]; noted: string[] }
 export class CheckedActions {
   private static readonly kept = new WeakMap<object,
     { joined: boolean; capabilities: Signature[]; noted: string[] }>();
@@ -37,10 +41,43 @@ export class CheckedActions {
     if (this.oracle) { return false; }
     const was = this.kept.get(action);
     if (was) {
-      return (at.joined || !was.joined) && was.capabilities === at.capabilities
+      const held = (at.joined || !was.joined) && was.capabilities === at.capabilities
         && (this.packed(action, at, answer) || was.noted.every(n => this.asked(answer, n) === n));
+      this.counts[held ? 'kept' : 'unkept']++;
+      return held;
     }
-    return at.joined && this.copied(action, at, answer);
+    if (this.copied(action, at, answer)) { return true; }
+    if (this.origins.has(action)) { return false; }
+    return this.alike(action, at, answer);
+  }
+  // A declaration met with no check of its own nor its original's, but the same as one checked before (OR-8386): read
+  // from a store that copies, or lowered afresh at every start from what was (a country's own module, its 1,253 acts
+  // made anew from the kept parse each start, 4,598 declarations checked whole), it is passed on that one's check where
+  // every lookup it made answers as it did, as its own would be: the same declaration checked by the same rule.
+  private static alike(action: object, at: At, answer: (note: string) => string): boolean {
+    if (!this.alikeKept) { this.counts.fresh++; return false; }
+    const was = this.byContent.get(this.contentOf(action));
+    const held = !!was && (at.joined || !was.joined) && was.capabilities === at.capabilities
+      && was.noted.every(n => this.asked(answer, n) === n);
+    // Kept as checked in this pass, as its own check would be (its copies passed with the pass as a whole: packed).
+    if (held) { this.keep(action, at, was!.noted); this.counts.alike++; } else { this.counts.fresh++; }
+    return held;
+  }
+  // Off, a declaration is passed only on its own check or its original's, as before (the measure's baseline).
+  static alikeKept = true;
+  // A declaration's content, as its check is kept by it: the last worked out kept for the check that follows it.
+  private static last?: { action: object; content: string };
+  private static contentOf(action: object): string {
+    if (this.last?.action === action) { return this.last.content; }
+    const content = TextHash.of(JSON.stringify(action));
+    this.last = { action, content };
+    return content;
+  }
+  // The checks kept by content, under the caches' one budget (a world's declarations, a few thousand of them).
+  private static readonly byContent = Caches.make<string, Kept>({ name: 'checks by content', layer: 'kyr',
+    scope: 'process', weigh: CheckedActions.weight, most: 1 << 15 });
+  private static weight(this: void, key: string, kept: Kept): number {
+    return Caches.text(key) + 16 + kept.noted.length * 8;
   }
   // The checks kept in one pass, as a whole (OR-5411): every lookup any of them made, each once. Where each answers as
   // it did (renamed, for copies named into an installation alike), every check of the pass holds, and none is asked
@@ -76,7 +113,9 @@ export class CheckedActions {
   // as it did.
   private static copied(action: object, at: At, answer: (note: string) => string): boolean {
     const from = this.origins.get(action), was = from && this.kept.get(from.root);
-    if (!was || was.capabilities !== at.capabilities) { return false; }
+    // Passed by the rule its original passed, or a laxer: an original checked unjoined looked up each of its
+    // parameters as an entity (none may shadow one), which its notes keep, so its copy is passed unjoined on them too.
+    if (!was || was.capabilities !== at.capabilities || (!at.joined && was.joined)) { return false; }
     const whole = from.renames.length === 1 && this.packed(from.root, at, answer, from.renames[0]);
     const held = whole || was.noted.every(n => {
       const renamed = this.renamed(n, from.renames);
@@ -87,7 +126,9 @@ export class CheckedActions {
   }
   // Copies passed on their originals' lookups, and copies whose lookups answered otherwise, checked whole.
   // And how many lookups were asked again of the module to pass a kept check (OR-5411's measure).
-  static readonly counts = { held: 0, checked: 0, answered: 0 };
+  // And of the rest: those passed on their own check kept (kept), those whose kept check no longer held (unkept),
+  // and those met with no check of their own or their original's (fresh), each checked whole.
+  static readonly counts = { held: 0, checked: 0, answered: 0, kept: 0, unkept: 0, fresh: 0, alike: 0 };
   private static asked(answer: (note: string) => string, note: string): string {
     this.counts.answered++;
     return answer(note);
@@ -129,8 +170,10 @@ export class CheckedActions {
   }
   static keep(action: object, at: At, noted: string[]) {
     if (noted.includes(CheckedActions.unknown)) { return; }
-    const kept = noted.map(n => this.note(n));
-    this.kept.set(action, { joined: at.joined, capabilities: at.capabilities, noted: kept });
+    const kept = noted.map(n => this.note(n)), entry: Kept = { joined: at.joined, capabilities: at.capabilities,
+      noted: kept };
+    this.kept.set(action, entry);
+    if (this.alikeKept) { this.byContent.set(this.contentOf(action), entry); }
     if (at.pass && !at.pass.sealed) {
       for (const n of kept) { at.pass.notes.add(n); }
       this.packs.set(action, at.pass);
