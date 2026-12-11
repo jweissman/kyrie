@@ -141,13 +141,50 @@ gain on routes is incremental, not demand: the known ways grown by the place jus
 views no turn draws (trade, the journal's, the backstage's) cost nothing, and those are most of the screen's breadth.
 The spike proves the mechanism (a view laid by the host, kept by KeptParts, held by its oracle) on the cheapest case.
 
+## The second step: the counters and the town's services, drawn by the step that draws them
+
+- **Who asks.** `ScreenViews.drawing(focus)` is the engine's demand list: a talk draws `trade` (the counters where
+  the company stands, whose wares the talk's question reads: TalkQuestion), the place's page none. It is laid for
+  every client alike as the question is asked (`QuestionAsked.drawn`: the page's host through EngineAside, the
+  terminal and the runner through `settle`, the runner's own talk through `Runner.asking`), and the question carries
+  it as its render hint (`Question.views`, TB-09). The page's host lays the rooms' plan alone besides
+  (`ScreenViews.paged`). A screen that holds a view already is given back as it is, so a talk turned a page with
+  nothing done keeps its screen and its menu.
+- **trade** left `ScreenModel.build`: read now only in a talk (`Services.counters`, kept by KeptParts as `trade:`).
+- **services** left it too, and no step draws it: its only readers, the page's `HerePane.Services` and
+  `Wayfinder.View`'s keepers, are mounted nowhere. It stays registered, laid by a spec's whole page (Glanced) and the
+  oracle's walk alone. (Services moved to src/presentation, beside the view that lays it.)
+- **Oracles.** `ScreenViews.oracle` reads each view laid whole beside the kept one; test/small/trade-drawn holds the
+  counters: none read at the place, laid with their wares in a talk, the same screen for a talk asked again, held to
+  the whole, and a kept counter that is not the whole thrown. test/screen-oracle lays every view kept and afresh at
+  every turn of the golden walk.
+
+Measured, three interleaved pairs on a machine other builders were loading (`still-turns.ts`, three walks a run, the
+parts each a still turn's mean):
+
+| pair | base: still mean | build | TradeModel.at | Services.of | branch: still mean | build | TradeModel.at | Services.of |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 93.5 ms | 30.4 | 1.32 | 1.48 | 109.7 ms | 34.1 | 0.01 | 0.00 |
+| 2 | 110.1 | 35.4 | 1.56 | 1.78 | 122.8 | 39.8 | 0.01 | 0.00 |
+| 3 | 93.8 | 30.8 | 1.38 | 1.58 | 92.9 | 29.2 | 0.01 | 0.00 |
+
+The parts moved are about 2.9 ms of a still turn (3 %), now nothing on a still turn; the whole turn moved within
+the load's noise, as the first step's did. Readings a still turn: **224 → 223** (11,198 → 11,157 over the walk:
+7,009 held, 4,148 worked out, 3,444 checks missed): the services' one kept part in a town, the counters never kept.
+
+**What the step found.** The journal's and the backstage's fields are not where the breadth is: knowledge, deeds,
+formations and bonds together are under 0.2 ms a still turn, capabilities and deadlines a part of
+`PlayerView.observe`'s 0.5. And they are not undrawn: the question's books (`SheetTree.books`, the notes:
+knowledge, deeds, deadlines; the pack; each member's sheet) are built in every menu (`MenuTree.of`) for every client.
+Moving them means the books becoming a step of their own (the engine knowing a book is open: a focus), a TB-09
+change, not a view; it saves under a millisecond. The screen's cost is elsewhere: `PlayerView.observe` (about 13 ms,
+most of it the frame's rows: PlayerFrame), the party (2.2), the itineraries (2.6) and talk's weight (1.6).
+
 ## What is left open
 
-- The demand list taken from the question: today the page's host lays every registered view (there is one); the
-  question's render hints should name them, the step by step list above.
-- The views to move next, largest first by the readings they check: trade and services, the journal's (knowledge,
-  deeds), the backstage's (sheets, items in full, formations, capabilities), the town plan. Each lands with its
-  oracle and moves `quality.local.readings` down.
+- The books (the notes, the pack, the members' sheets) as a step of their own, asked only where a book is open:
+  the journal's and the backstage's views come with it (under a millisecond; see above).
+- The town plan (0.4 ms), and services deleted or drawn (no client mounts its panes).
 - The world woken by what changed (the watch loop's rules by read set and due time) and the legal actions by their
   guards' read sets: the engine's breadth, after the page's.
 - A CI baseline for `readings`, from a night's log (`quality.ts --update --from=<run id>`).
