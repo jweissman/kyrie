@@ -382,3 +382,17 @@ Feature: Lore, history and the codex
     Status: open (13 Dec)
     How: with OR-8504 (the encyclopedia agent's round 2)
     When: M22-beta, Game
+
+  @OR-8554 @P1 @requirement
+  Scenario: Reference prose says plainly what it means
+    Wanted: The encyclopedia has some of the worst lines yet: "Blood gives a human life nothing but a quickness to learn. No door is shut on the face, and the market's talk is a human's own tongue", where "Humans learn quickly and speak Common, the language of traders" is what an encyclopedia says. Acceptance: reference prose (the books) written directly, a fact a sentence, no figure standing for a fact | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md)
+    Status: open (13 Dec)
+    How: the encyclopedia's generated sentences rewritten plain (with OR-8508); a lint for figures in reference prose
+    When: M22-beta, World
+
+  @OR-8555 @P2 @direction
+  Scenario: Prose linted for its sound, not only its words
+    Wanted: Prose's mouthfeel is uniformly horrendous: tin-eared, grimy doggerel. Beyond a denylist of fixations and words reserved to at most once an adventure, something deeper: an experiment analysing prosody (stress, rhythm, vowel and consonant texture), read against lines the owner calls good and bad, then a census held by a ratchet | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md)
+    Status: open (13 Dec)
+    How: an experiment first (a scorer over stress patterns and phoneme clusters, checked against labelled lines); the denylist and the at-most-once words as prose ratchets
+    When: M22-beta, World
