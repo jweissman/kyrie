@@ -371,7 +371,8 @@ Feature: Paintings and portraits
       move between the place, the other place, the talk and the character page in the browser, by press and key. It
       is this mission's MWE, kept under its name; each mission after keeps one, so that the lookbook remembers them.
       More game than webapp: what is drawn is the game's own page, never a mock | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md)
-    Status: open (14 Dec)
+    Status: deferred (14 Dec): behind the reference route (the external review's hold on new presentation surface,
+      asks/2026-12-14-external-review.md); the inventory's own example (OR-8572) goes on, on the route
     How: the fragment beside the lookbook's rows (src/cli/lookbook-rows.ts), served live by the page's worker host;
       a page-object spec headless (each press moves the frame where the engine says) and one browser spec walking the
       four pages at 1280 and 390
