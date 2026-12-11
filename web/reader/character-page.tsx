@@ -153,7 +153,7 @@ export class CharacterPage {
               style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}
           <CharacterPage.Standing member={m} />
         </div>
-        {b && <p className="armour"><span className="label">Armour</span><b>{b.armour}</b>
+        {b && <p className="armour"><span className="label">Armour Class</span><b>{b.armour}</b>
           <span className="worn">{b.worn ?? 'none worn'}</span></p>}
       </div>
     );

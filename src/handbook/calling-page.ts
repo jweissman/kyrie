@@ -122,6 +122,15 @@ export class CallingPage {
       return [{ id: t, name: trait.name, line: (rule || trait.description || '').trim() }];
     });
   }
+  private static feats(id: string, esc: (s: string) => string): string {
+    const rows = Object.entries(Canon.traits).filter(([, t]) => t.category === 'feat'
+      && (t.requires?.class === id || t.requires?.classes?.includes(id)))
+      .sort(([, a], [, b]) => (a.requires?.level ?? 1) - (b.requires?.level ?? 1) || a.name.localeCompare(b.name))
+      .map(([trait, t]) => `<tr><td>${t.requires?.level ?? 1}</td><td>${esc(t.name)}</td><td>${esc(
+        HandbookText.trait(trait).join(' ') || t.description || '—')}</td></tr>`).join('');
+    return rows ? `<h4 class="feats-head">Feats</h4><div class="scroll"><table class="feats"><thead><tr><th>Level</th><th>Feat</th>`
+      + `<th>What it gives</th></tr></thead><tbody>${rows}</tbody></table></div>` : '';
+  }
   // Its account after its definition: who becomes one, how they are seen, where they gather and what they are paid, in
   // that order, one continuous telling (OR-8552: never under heads).
   static account(c: CharacterClass): string[] {
@@ -136,6 +145,7 @@ export class CallingPage {
     const levels = (e.levels ?? []).map(l => `<tr><td>${l.level}</td><td>${l.experience}</td>${
       e.levels!.some(x => x.casts) ? `<td>${esc(l.casts ?? '')}</td>` : ''}<td>${esc(l.gains.join('; ') || '—')}</td></tr>`).join('');
     const casts = e.levels?.some(x => x.casts) ? `<th>${e.levels.some(x => /power/.test(x.casts ?? '')) ? 'Powers' : 'Slots'}</th>` : '';
+    const classId = e.id.startsWith('class:') ? e.id.slice('class:'.length) : '';
     const text = (e.text ?? []).map(p => `<p class="text">${esc(p)}</p>`).join('');
     const parts = (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${esc(h)}.</b> ${esc(p)}</p>`).join('');
     const ways = e.ways?.length ? `<div class="ways"><p class="label">Its ways</p>${e.ways.map(w => `<p><b>${esc(w.name)}.</b> ${
@@ -144,6 +154,7 @@ export class CallingPage {
       + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : '')) + (StatBlock.html(e, esc) ?? '')
       + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th></tr>`
       + `</thead><tbody>${levels}</tbody></table></div>`
+      + (classId ? CallingPage.feats(classId, esc) : '')
       + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : '')
       + text + parts + ways + see + '</article>';
   }
@@ -154,6 +165,9 @@ export class CallingPage {
 .calling-page h3 { gap: 12px; font: 400 30px/1.15 var(--told); } .calling-page .entry-figure { color: var(--ink); }
 .calling-page .text:first-of-type { font-size: 1.06em; }
 .calling-page .levels { width: 100%; font-size: 14.5px; } .calling-page .levels td:first-child { width: 3.5em; }
+.calling-page .feats { width: 100%; font-size: 14.5px; }
+.calling-page .feats-head { margin: 18px 0 4px; font: 600 16px/1.3 var(--told); letter-spacing: 0;
+  text-transform: none; color: var(--rubric); }
 .calling-page .ways { margin-top: 12px; padding-top: 8px; border-top: 1px dotted var(--rule); font-size: 16px; }
 .calling-page .ways p { margin: 4px 0; }
 ${FigureMark.css}`;

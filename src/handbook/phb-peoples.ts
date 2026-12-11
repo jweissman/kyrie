@@ -2,6 +2,7 @@ import tongues from 'languages';
 import peoples from '../../data/generation/tables/peoples.json';
 import folk from '../../data/generation/scenes/folk.json';
 import { Canon } from '../canon/canon';
+import { HandbookText } from './text';
 import { CommonNames } from '../world/common-names';
 import { PlaceNames } from '../world/place-names';
 
@@ -14,7 +15,15 @@ interface Settled { majority: string; others: string[] }
 export class PeopleFacts {
   static of(id: string): [string, string][] {
     const a = Canon.ancestries[id]!, lives = this.lives(id), tongue = this.tongue(id), names = this.names(id);
-    return [...a.build ? [['Build', a.build] as [string, string]] : [], ...a.ages ? [['Ages', a.ages] as [string, string]] : [],
+    const weapons = Object.entries(a.natural ?? {}).map(([name, damage]) =>
+      `${HandbookText.capital(name.replaceAll('_', ' '))} (${damage})`);
+    const languages = (a.tongues?.length ? a.tongues : ['common'])
+      .map(name => HandbookText.capital(name.replaceAll('_', ' '))).join(', ');
+    return [['Size', HandbookText.capital(a.size ?? 'medium')],
+      ['Natural armour', a.hide ? `${a.hide > 0 ? '+' : ''}${a.hide}` : 'None'],
+      ...weapons.length ? [['Natural weapons', weapons.join('; ')] as [string, string]] : [],
+      ['Languages', languages], ...a.build ? [['Build', a.build] as [string, string]] : [],
+      ...a.ages ? [['Ages', a.ages] as [string, string]] : [],
       ...lives, ...tongue ? [['Tongue', tongue] as [string, string]] : [], ...names ? [['Names', names] as [string, string]] : []];
   }
   // The country it is the folk of, and where it lives among another folk, by terrain.
