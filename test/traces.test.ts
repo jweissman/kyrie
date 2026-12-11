@@ -22,6 +22,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // the climb to its view) go nowhere near them, and it comes where it came.
 // Re-pinned again, 11 December (arcana-1219, OR-8179): a lesser arcanum, Autumn, rolled in the grand treasure tier,
 // moves the world's key at the first step; the three steps go nowhere near a grand hoard, and it comes where it came.
+// Re-pinned again, 11 December (suite-1211): the SRD's dazzled condition and Flare (0a9287d52), new to the catalog,
+// move the world's key at the first step; the three steps cast nothing and dazzle no one, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
