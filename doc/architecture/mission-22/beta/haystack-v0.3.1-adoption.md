@@ -76,14 +76,17 @@ as regression.
 ### Local Kyrie checks
 
 - `bun run typecheck:fast`: passed.
-- focused ESLint on the provider and adoption spec: passed.
-- The generated focused adoption spec was exercised repeatedly (4.4–6.3 seconds) and then removed: merely adding a
-  file under `test/` changes Kyrie's modulo-based full-suite shards and exposed broad unrelated order/isolation
-  failures. The dedicated shadow workflow now owns the same provider-contract check without perturbing test lanes.
+- focused ESLint on the provider: passed.
+- The generated focused adoption spec was exercised repeatedly (4.4–6.3 seconds) and then removed. The dedicated
+  shadow workflow owns the same provider-contract check without adding a second test-lane obligation.
 - `bun run test:small`: passed all three shards under Kyrie's machine guard.
 - `bun run check:fast`: Haystack, both typechecks, and ultrafast checks passed. Repository-wide ESLint exhausted
   Node's 2 GB heap after 88.6 seconds, so the aggregate command did not complete; its changed-file lint was rerun
   separately and passed. This is machine-capacity evidence, not a green `check:fast` result.
+- GitHub's passive `haystack-shadow` job passed repeatedly on clean runners. CI lint/types, player contracts, images,
+  and page boot passed. The full 16-shard suite remained red across attempts in broad, unrelated world/corpus tests,
+  despite the final diff containing no runtime, data, test, or timing change. Current `main` was green. This PR must
+  not land while that required check is red; its failures need independent triage or a demonstrably green rerun.
 
 ## Blockers to active gating
 
@@ -144,18 +147,17 @@ the full parity matrix took about 75 seconds.
 Mitigation: keep bootstrap explicit and cached where safe. Needlestack should report setup and provider time
 separately, so users can tell repository preparation from hs evaluation and choose an appropriate CI lane.
 
-### 5. The generated focused test did not preserve Kyrie's test topology
+### 5. The generated focused test assumed a smaller provider
 
 The generated provider-contract test initially hit Bun's default five-second timeout and then attempted to parse
-empty stdout, hiding the timeout behind a JSON error. Kyrie's final spec sets a ten-second ceiling and asserts the
-child exit code with stderr before parsing. That version passed locally, but adding any file under `test/` changed
-Kyrie's modulo-based CI shards and exposed unrelated order-dependent failures across the corpus and world specs.
-The experiment therefore removed the generated spec and kept the contract check in its dedicated shadow job.
+empty stdout, hiding the timeout behind a JSON error. A revised spec set a ten-second ceiling and asserted the child
+exit code with stderr before parsing; it passed locally. The experiment ultimately removed the spec and kept the
+contract check in its dedicated shadow job, avoiding a redundant push-lane obligation.
 
 Mitigation in Needlestack: generated tests should check subprocess exit status before parsing, and the generator
-should accept or infer a repository-compliant timeout and test location. Adoption must not silently change an
-existing lane's membership or sharding. Parity itself is intentionally opt-in; at roughly 75 seconds it belongs in
-passive CI, not Kyrie's push suite.
+should accept or infer a repository-compliant timeout and test location. It should show which lane a generated test
+would join before writing it. Parity itself is intentionally opt-in; at roughly 75 seconds it belongs in passive CI,
+not Kyrie's push suite.
 
 ## Evolutionary pathways
 
@@ -191,6 +193,7 @@ much of this surface and should remain the coordination point.
 ## Promotion checklist
 
 - [ ] Passive workflow is green and cached across at least five representative revisions.
+- [ ] Kyrie's required CI is green on the candidate revision.
 - [ ] Missing item, pin, and capability cases each run and agree.
 - [ ] Provider contract continues to hold in a clean sparse worktree.
 - [ ] Supported-slice scenarios have authored stable ids, with the remaining identity debt reported explicitly.
