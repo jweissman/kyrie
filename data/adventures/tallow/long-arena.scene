@@ -23,6 +23,9 @@ SCENE lc-ring-rules with lc_ring_keeper
 > [id lc_ring_rules] [once] [unless you know lc_field_known] Ask the keeper what is beyond the ring
 *'Two fighters keep the arch. They yield when they have had enough, or die if they do not. The old balance can open it too. Beyond them is a dragon, and beyond that a door. The field behind the door gives its fallen back. It has never given me a reason.'*
 (learn lc_field_known)
+> [id lc_champion_tell] [once] [when lcArenaWon(party) and not lcChampionStarted(party)] Ask the keeper how Brack wants to be fought
+*The keeper looks at the old champion, then at your sword-hand. 'To the body, not the blade. Her sword-side still dips when the floor is wet.' She takes a length of chalked sailcloth from the rim and holds it out. 'And do not let the grip move. Brack notices that before blood.'*
+(+1 lc_ring_wrap)
 > [id lc_return_question] [once] [if you know lc_field_known] [unless you know lc_return_request] Ask why the keeper watches the field
 *'They rise, but I have never seen the same face twice. I want to know whether the fighting changes them or only me. Put them down three times, then tell me what you saw. I will pay five coin for the account.'*
 (learn lc_return_request)

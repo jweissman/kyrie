@@ -10,7 +10,9 @@ describe('the way through the ring', () => {
     const j = await Journey.start(campaign, 'long-champion');
     Placed.at(j, 'tallow__lc_ring');
     j.assert('lcArenaWon', 'party');
-    await j.play('Wait a while', 'Call Champion Edda Brack into the ring');
+    await j.play('Wait a while', 'Ask the keeper how Brack wants to be fought');
+    expect(j.holds('carries', 'party', 'tallow__lc_ring_wrap')).toBe(true);
+    await j.play('Call Champion Edda Brack into the ring');
     expect(j.holds('lcChampionStarted', 'party')).toBe(true);
 
     const yielded = await Journey.start(campaign, 'long-champion-yield');

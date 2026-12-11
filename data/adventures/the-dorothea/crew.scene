@@ -48,6 +48,7 @@ RUNE. Sixty crowns of the Orsett factor's money in her keel, and every penny's g
 *He laughs without sound.*
 TOBIAS. You'd think a woman could sell enough salt.
 *He looks, for just a moment, at the after hatch.*
+(learn rune_debt)
 ---
 SCENE mab-rune with mab
 > [id mab_rune] [once] Ask Mab what she thinks of the mate
@@ -64,6 +65,7 @@ NIPPER (CONT'D). It's a swivel. Brass. It's under the tarpaulin on the starboard
 NIPPER. It's fired for the Combs, and for funerals, and once for a bishop. It's not for fighting. The Captain says a gun's not for killing anyone, it's for telling the whole sea you are here.
 *He scratches his ankle with the other foot.*
 NIPPER. I'd like to hear it once when it isn't somebody dead.
+(learn kestrel_signal)
 ---
 SCENE quint-rod with quint
 > [id quint_rod] [once] Ask Odile Quint what the Collegium wants with the Pharos

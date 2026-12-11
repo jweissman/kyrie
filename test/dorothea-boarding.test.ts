@@ -54,6 +54,24 @@ describe('The Kestrel, Jago Pendry and the casks', () => {
     expect(boarded.holds('at', k('kestrel_hands'), k('deck'))).toBe(true);
   }, 400000);
 
+  it('turns the shipboard conversations into a warning shot and a way to send the hands back', async () => {
+    const warned = await aboardAtHail('kestrel-warning-shot');
+    const hold = cargo(warned);
+    await warned.play('Ask Nipper about the gun');
+    expect(warned.holds('knows', 'party', k('kestrel_signal'))).toBe(true);
+    await warned.play('Fire the Dorothea.s swivel gun across the Kestrel.s bow as a warning');
+    expect(warned.holds(k('gunFired'), k('hull'))).toBe(true);
+    expect(warned.holds(k('kestrelEvaded'), k('hull'))).toBe(true);
+    expect(cargo(warned)).toBe(hold);
+
+    const spoken = await aboardAtHail('rune-debt-told');
+    await spoken.play('Ask Rune how the Dorothea does for money');
+    spoken.put(k('kestrel_hands'), k('deck'));
+    expect(spoken.holds(k('indebted'), k('rune'), 'party')).toBe(false);
+    await spoken.play('Have Rune speak to the Kestrel.s hands');
+    expect(spoken.holds(k('handsSent'), 'party')).toBe(true);
+  }, 400000);
+
   it('lets the company take Jago\'s eight coin: the casks go, the company is bribed, nobody is told', async () => {
     const j = await aboardAtHail();
     const before = gold(j), hold = cargo(j);

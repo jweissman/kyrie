@@ -18,6 +18,9 @@ Module tallow "Tallow Deep" {
   Discovery lc_return_request "The keeper will pay five coin for an account of putting the returning fighters down three times.".
   Discovery lc_stones_rules "The keeper's tile game pays three coin for a total of five or six; more than six loses.".
   Relation lcStonesPlaying(group). Relation lcStonesDrawing(group). Measure lcStonesTotal(group). Measure lcStonesAgain(group).
+  Kind lc_ring_wrap_kind "a champion's chalked wrist-wrap" is gear worth 0 weighing 0 granting brawn
+    described "A narrow strip of sailcloth chalked white, rolled round Edda Brack's left wrist for ten years. It closes a hand that has learned to grip too loosely, and makes the grip feel settled.".
+  Item lc_ring_wrap "Brack's chalked wrist-wrap" is lc_ring_wrap_kind nowhere.
   Action lc_find_ring "Follow the marks behind the Quiet Gallery" at quiet_gallery {
     Requires not knows(actor, lc_ring_known).
     Time 30 minutes.
