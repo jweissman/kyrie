@@ -3,6 +3,9 @@ import { Earned, ModuleWriter } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { Undertakings } from '../src/presentation/undertakings';
+import { AdventureCensus } from '../scripts/adventure-census';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Ratchets } from '../scripts/ratchet-ledger';
 
 // No aim lies dead: the gold leads every live aim, or says what stands (the lead's ruling, 2 December). A way across
 // the hex is the map's alone (the owner, 25 November) and the map is hidden till one is carried (Earned), so an aim
@@ -17,9 +20,24 @@ const live = (s: Said): boolean => {
   const rows = all.flatMap(o => [o.id, o.does ?? o.id, (o.does ?? '').replace(/^view:map:/, 'travel:')]);
   return !s.going?.act || rows.includes(s.going.act) || !!s.going.said;
 };
+// One s0 world for the file, begun once: what is present as it starts is read before anyone travels (a journey
+// installs an adventure as it nears it).
+const begun = PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
+// The adventures not yet present in the reference hex as the world starts (OR-8125; the owner, 14 December: "a
+// ratchet on how many adventures are _not_ fully present … loaded just to the point of 'initial hooks and key
+// places/faces' so that the topological connections within the hex are immutable from the jump"), a count that only
+// falls (AdventureCensus.absent; adventure-census.s0.absent).
+describe('the adventures present as the world starts', () => {
+  it('leaves no more absent than it did', async () => {
+    const { journey } = await begun;
+    const absent = AdventureCensus.absent(await AdventureCensus.hexes('s0', NodeBundleSource.shared),
+      journey.session.campaign.module.entities.map(e => e.id));
+    expect(absent.length).toBeLessThanOrEqual(Ratchets.group('adventure-census.s0').absent!);
+  }, 60000);
+});
 describe('an aim across the hex', () => {
   it('is said while no map is carried, never gold on a row no one draws, and led by the map once one is', async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
+    const { journey } = await begun;
     const s = journey.session, c = s.campaign, r = new Runner(s);
     const sought = (c.module.objectives ?? []).filter(o => /_sought$/.test(o.id));
     c.commitWorld(c.world.apply(sought.map(o => ({ kind: 'assert' as const,

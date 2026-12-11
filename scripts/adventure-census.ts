@@ -18,6 +18,12 @@ import { Countries } from '../src/world/countries';
 //   findable: those the first town gives an entry to, a lead asked of one of its three (RegionGates.leads, after the
 //             first return, one at a time);
 //   open:     those of them given at once, with no other province's way in reached first.
+// And absent (the owner, 14 December: "a ratchet on how many adventures are _not_ fully present … loaded just to the
+// point of 'initial hooks and key places/faces' so that the topological connections within the hex are immutable from
+// the jump"): those not present in the world as it starts, present meaning its key place (countries.json's marker, as
+// the frontier knows an installed country: Frontier.holds) is in the world before anyone plays and its way in is in
+// the reference hex. Read of a world started (AdventureCensus.absent), so held by test/aims-across-the-hex in CI's
+// suite, a count that only falls (adventure-census.<seed>.absent).
 // Entered (a led life's), the census's third count, is walked (test/gold-rounds). Held by test/small/adventure-census
 // as ratchets that only rise (ratchets.json, adventure-census.<seed>.<count>).
 //   bun scripts/adventure-census.ts [seed ...]
@@ -32,6 +38,18 @@ export class AdventureCensus {
     const led = RegionGates.led(region, first);
     return { corpus: Countries.provinces.length, placed: provinces.length, inHex: hexes.filter(h => h === 0).length,
       near: hexes.filter(h => h <= 2).length, findable: led.length, open: Math.min(1, led.length) };
+  }
+  // The adventures not present as the world starts (see above): of the world's entities at its start (ids), those whose
+  // key place is not among them, or whose way in is not in the reference hex.
+  static absent(hexes: ReadonlyMap<string, number>, ids: readonly string[]): string[] {
+    const markers = new Set(ids.map(id => id.slice(id.lastIndexOf('__') + 2)));
+    return Countries.provinces.filter(c => !markers.has(c.marker) || hexes.get(c.id) !== 0).map(c => c.id);
+  }
+  // Each province's distance in hexes from the first town, by its way in.
+  static async hexes(seed: string, base: BundleSource): Promise<Map<string, number>> {
+    const { region } = await WorldDrawings.of(seed, base), atlas = RegionGeography.atlas(region);
+    const town = atlas.seats[0]!.cell;
+    return new Map((region.provinces ?? []).map(p => [p.country, Terrain.hexes(atlas.land, town, p.gate.cell)]));
   }
   // The provinces a life has entered: each installed the first time the company stands at its way in
   // (Frontier.province), by its installation's id.

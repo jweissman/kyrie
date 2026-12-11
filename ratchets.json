@@ -1,4 +1,5 @@
 {
+  "adventure-census.s0.absent": {"direction":"min","value":59},
   "adventure-census.s0.entered": {"direction":"max","value":0},
   "adventure-census.s0.findable": {"direction":"max","value":58},
   "adventure-census.s0.inHex": {"direction":"max","value":0},
