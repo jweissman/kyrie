@@ -269,7 +269,7 @@ Feature: Lore, history and the codex
     In: every entity its own entry
     Test: opens whatever play links to: every creature, every thing and every name in the told words
     Status: closed (10 Dec, encyc2-1210): every entry of the book a page of its own in the frame (BookEntries, read
-      from encyclopedia/book.json: EncyclopediaData, 2,361 entries, 150 KB gzipped), by the anchor play links with; a
+      from encyclopedia/book.js: EncyclopediaData, 2,361 entries, 150 KB gzipped), by the anchor play links with; a
       subject its sections as cards, a section its entries, an entry its kind by its emblem, its plate in ink, its
       words, what it does in play, the entries it names and the way back. In play a link opens the entity's own page
       over the game (EncyclopediaOverlay draws BookPage; its way back to the place a row of the frame's), never a

@@ -42,8 +42,10 @@ export class HandbookPublisher {
     const html = new EncyclopediaHtml(HandbookPublisher.book(handbooks));
     for (const c of html.book.chapters) { await writeFile(join(out, `${c.id}.html`), html.chapter(c)); }
     for (const b of EncyclopediaBooks.books) { await writeFile(join(out, `${b.id}.html`), html.bookPage(b)); }
-    // The same content for the book in the frame, every entry a page of its own (OR-8504).
-    await writeFile(join(out, 'book.json'), JSON.stringify(new EncyclopediaData(html.book).data()));
+    // The same content for the book in the frame, every entry a page of its own (OR-8504): a script setting it, so that
+    // a page opened from its file (the contact sheets', a reader's own copy) reads it as a page served does.
+    await writeFile(join(out, 'book.js'), `self.kyrieBook=${JSON.stringify(new EncyclopediaData(html.book).data())
+      .replace(/</g, '\\u003c')};\n`);
     await writeFile(join(out, 'index.html'), html.landing());
   }
   // Who speaks each tongue (src/world/place-names.ts names the land's tongue by its people; Aenean is the makers' old

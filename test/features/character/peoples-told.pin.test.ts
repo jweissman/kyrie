@@ -7,8 +7,9 @@ import type { Setting } from '../../../src/creation/protocol';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The encyclopedia's peoples carry what matters (the
 // owner, 27 November: "The details from the encyclopedia don't cover anything interesting or important (demography,
 // sociology…?)"; OR-1802): where each people lives, how many and in what settlements; how it lives together and how it
-// is seen; and for the peoples a life may begin as, what that means for one. Written in data, terse and concrete, read
-// by the encyclopedia and by creation's book alike, each part under its head.
+// is seen; and for the peoples a life may begin as, what that means for one. Since the owner's play of 13 December
+// ("prose still broken apart by 'how they are seen' and 'life begun as one'"; OR-8552) it is one continuous account,
+// woven, never under heads. Written in data, terse and concrete, read by the encyclopedia and creation's book alike.
 const peoples = CompanyChapters.ancestries().entries ?? [];
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -17,22 +18,20 @@ const counted = new RegExp('\\b(few|fewer|dozen|hundreds?|thousand|twenty|thirty
   + 'counted|numerous|one)\\b', 'i');
 
 describe('Character › Each people told by where it lives, how it lives, and a life begun as one', () => {
-  it('says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means', () => {
+  it('tells every people as one account, where it lives and how many among it, never under heads', () => {
     for (const e of peoples) {
-      const parts = new Map(e.parts);
-      expect([e.id, counted.test(parts.get('Where they live') ?? '')]).toEqual([e.id, true]);
-      if (e.kind !== 'playable ancestry') { continue; }
-      expect([e.id, [...parts.keys()]]).toEqual([e.id, ['How they look', 'Where they live', 'How they live',
-        'How they are seen', 'A life begun as one']]);
+      const account = (e.text ?? []).slice(1);
+      expect([e.id, account.length >= 2, counted.test(account.join(' ')), e.parts ?? []]).toEqual([e.id, true, true, []]);
+      // A people a life may begin as is told to the end: how others see it, and what a life begun as one is.
+      if (e.kind === 'playable ancestry') { expect([e.id, account.length >= 3]).toEqual([e.id, true]); }
     }
   });
   it('says it tersely, in plain words', () => {
-    const told = ['Where they live', 'How they are seen', 'A life begun as one'];
     for (const e of peoples) {
-      for (const [head, words] of (e.parts ?? []).filter(([h]) => told.includes(h))) {
+      for (const words of (e.text ?? []).slice(1)) {
         const sentences = words.split(/(?<=[.!?])\s+/);
-        expect([e.id, head, sentences.length <= 3 && words.length <= 300]).toEqual([e.id, head, true]);
-        expect([e.id, head, /\bsome(one|thing|body)\b|, and [^,.;]+, and /i.test(words)]).toEqual([e.id, head, false]);
+        expect([e.id, sentences.length <= 6 && words.length <= 700]).toEqual([e.id, true]);
+        expect([e.id, /\bsome(one|thing|body)\b|, and [^,.;]+, and /i.test(words)]).toEqual([e.id, false]);
       }
     }
   });
@@ -40,8 +39,7 @@ describe('Character › Each people told by where it lives, how it lives, and a 
     const elf = new CreationFlow(setting, Creation.catalog()).steps().find(x => x.id === 'you')!.cards
       .find(c => c.id === 'elf')!.entry!;
     expect(elf.book).toBe('Ancestries');
-    expect(elf.text?.map(p => p.heading)).toEqual([undefined, 'How they look', 'Where they live', 'How they live',
-      'How they are seen', 'A life begun as one']);
-    expect(elf.text?.at(-1)?.text).toMatch(/^An elf who leaves the woods young has still lived a hundred years/);
+    expect(elf.text?.map(p => p.heading)).toEqual([undefined, undefined, undefined, undefined]);
+    expect(elf.text?.at(-1)?.text).toMatch(/^Humans think them proud/);
   });
 });

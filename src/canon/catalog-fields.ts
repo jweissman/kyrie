@@ -28,7 +28,7 @@ const fields = {
   weapon: ['damage', 'type', 'kind', 'weight', 'missile', 'intercept', 'natural', 'tags', 'triggers'],
   armor: ['ac', 'weight', 'type'],
   ancestry: ['name', 'description', 'nameGroup', 'classes', 'playable', 'attributes', 'traits', 'forbiddenTraits',
-    'techniques', 'feature', 'source', 'appearance', 'society', 'build', 'ages', 'demography', 'regard', 'life',
+    'techniques', 'feature', 'source', 'account', 'build', 'ages',
     'homeland', 'size', 'hide', 'natural', 'portrait', 'tongues', 'difficult'],
   class: ['name', 'description', 'life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'hitDie', 'attributes',
     'gold', 'abilities', 'playable', 'adventuring', 'standing', 'skills', 'learns', 'practice', 'specializations', 'weapons', 'armor',

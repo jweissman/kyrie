@@ -135,11 +135,11 @@ export interface Ability {
 // Arcana to creation's draw (CardDraw; doc/design/direction-2026-12-01-perks.md).
 export interface Ancestry {
   name: string; description: string; nameGroup: string; classes: string[]; playable?: boolean; difficult?: string;
-  // How they look, how they live together, how they are built, and when they are grown and old, in words: the
-  // encyclopedia's (OR-83). And where they live, how many and in what settlements (demography), how other peoples see
-  // them (regard), and what that means for a life begun as one (life): the owner, 27 November, OR-1802.
-  appearance?: string; society?: string; build?: string; ages?: string; demography?: string; regard?: string;
-  life?: string;
+  // How they are built, and when they are grown and old, in words: the encyclopedia's (OR-83). And their account, one
+  // continuous telling after the description, its paragraphs in order (how they look, where and how they live, how
+  // others see them and what a life begun as one is), woven, never set out under heads (the owner, 13 December:
+  // "prose still broken apart by 'how they are seen' and 'life begun as one'"; OR-8552; before it OR-1802's five).
+  build?: string; ages?: string; account?: string[];
   // The principal terrain a people is from, whose demonym names its home subancestry (Wood elves, Deep dwarves): the
   // owner, 28 November (doc/design/direction-2026-11-28-peoples.md). Its attributes are that subancestry's.
   homeland?: Homeland;

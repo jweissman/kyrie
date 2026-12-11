@@ -31,7 +31,7 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     expect(entries('wonders').filter(page => page.id.startsWith('wonder:'))
       .filter(page => !page.facts?.some(([label]) => label === 'Approached')).map(page => page.id)).toEqual([]);
     expect(entries('peoples').filter(page => page.id.startsWith('ancestry:') && page.kind === 'playable ancestry')
-      .filter(page => (page.parts?.length ?? 0) < 5).map(page => page.id)).toEqual([]);
+      .filter(page => (page.text?.length ?? 0) < 4 || page.parts?.length).map(page => page.id)).toEqual([]);
     expect(entries('callings').filter(page => page.id.startsWith('class:'))
       .filter(page => (page.parts?.length ?? 0) < 4).map(page => page.id)).toEqual([]);
     expect(entries('lives').filter(page => page.id.startsWith('background-kind:')).length).toBeGreaterThanOrEqual(14);
