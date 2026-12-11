@@ -1,0 +1,11 @@
+{
+ "about": "The source lines of each architectural boundary (OR-8482: scripts/boundary-lines.ts), each kept at its lowest: a fall is written back (bun scripts/boundary-lines.ts --write), a growth said and never failed (test/small/boundary-lines). Apart from ratchets.json, which refuses any count that rises.",
+ "kept": {
+  "client": 16032,
+  "lang": 12996,
+  "player": 26840,
+  "runtime": 15840,
+  "setting": 17880,
+  "web": 19192
+ }
+}

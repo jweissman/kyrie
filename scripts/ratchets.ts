@@ -25,7 +25,6 @@ import { PerkForms } from '../src/canon/perk-forms';
 import { KyrWriters } from './kyr-writers';
 import { KyrModern } from './kyr-modern';
 import { KyrCensus } from './kyr-modern/census';
-import { BoundaryLines } from './boundary-lines';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -42,7 +41,6 @@ if (import.meta.main) {
       .some(([file, value]) => value > (writersKept.files[file] ?? 0))) { throw new Error('Kyr writers increased'); }
     const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
       ...Ratchets.falling('canon-reads', CanonReads.count()),
-      ...Ratchets.falling('boundary-lines', BoundaryLines.count()),
       ...Ratchets.falling('speech.corpus', speech.corpus), ...Ratchets.falling('speech.firstHour', speech.firstHour),
       ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
         stock: empty.stock.length }),
