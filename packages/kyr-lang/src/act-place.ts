@@ -1,4 +1,5 @@
 import type { Call, Operator, Predicate } from './module';
+import { ActPrice } from './act-price';
 
 // An act of the company where it stands, at one place of its module (OR-2601): `Action lift_trap "Lift the weir's trap"
 // at weir { … }`. The clause is the form's commonest guard said once (1,333 acts of the corpus had written it out), and
@@ -8,10 +9,13 @@ import type { Call, Operator, Predicate } from './module';
 export class ActPlace {
   static readonly parameters: readonly { name: string; type: string }[] = [{ name: 'actor', type: 'group' },
     { name: 'site', type: 'place' }];
-  // An act at a place, if it is at one; one with someone is at one.
-  static placed(action: Operator, place: string | undefined, required: boolean, along?: string): void {
-    if (place) { this.lower(action, place, required, along); return; }
-    if (along) { throw new Error(`Action ${action.id} is with ${along}, and wants a place (at …)`); }
+  // An act at a place, if it is at one; one with someone is at one. Its price, where it has one, paid to them
+  // (ActPrice).
+  static placed(action: Operator, place: string | undefined, required: boolean,
+    o: { payee?: string; gold?: string } = {}): void {
+    if (o.gold) { ActPrice.lower(action, Number(o.gold), o.payee, required); }
+    if (place) { this.lower(action, place, required || !!o.gold, o.payee); return; }
+    if (o.payee) { throw new Error(`Action ${action.id} is with ${o.payee}, and wants a place (at …)`); }
   }
   // The act given its place's guard; written, its own Requires comes after it. Done with someone (`with tess`,
   // OR-6503), they are there too, after the company (at(tess, weir), as 2,119 Requires had written by hand), and it is

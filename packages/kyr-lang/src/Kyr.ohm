@@ -396,11 +396,13 @@ Kyr <: KyrEffect {
   // the world's receipt, read by `done(mend_roof)` anywhere a condition is written.
   // An act done with someone there (`Action ask_tess "Ask Tess" at yard with tess {…}`, OR-6503): they must be at its
   // place, and they are who it is spoken with (its Speaker), as a topic is with its keeper.
-  Action = "Action" ident ActionParameters? string ActionOnce? ActionPlace? ActionWith? "{" ActionPart* "}"
+  // And its price, said once (`… for 12 gold`, OR-8483): paid to the one it is with, or spent.
+  Action = "Action" ident ActionParameters? string ActionOnce? ActionPlace? ActionWith? ActionPrice? "{" ActionPart* "}"
   ActionOnce = "once"
   ActionParameters = "(" ListOf<Parameter, ","> ")"
   ActionPlace = "at" ident
   ActionWith = "with" ident
+  ActionPrice = "for" integer "gold"
   ActionPart = Requires | Success | Failure | Cost | Time | Resolve | Description | Result | Otherwise | Speaker | Seen | Grave | Press
     | Interruption | Watchful | Meanwhile | Perceived | ActionCalled
   // What it is called while something holds, in place of its label (OR-8203): Called "Put {cargo} on {box}" when

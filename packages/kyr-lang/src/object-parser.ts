@@ -26,6 +26,8 @@ export class ObjectParser {
     return { states: spec.states, changes: spec.changes };
   }
   static At(_at: Node, id: Node) { return { anchor: 'at', id: id.sourceString }; }
+  // The word an optional clause of a keyword and one word says (`with tess`, `for 12 gold`), if it is there.
+  static word(clause: Node): string | undefined { return clause.children[0]?.children[1]?.sourceString; }
   // A part of a view from up high (ObservationView).
   static View(_view: Node, part: Node) { return ModuleParser.ast(part); }
   static view(view: Node) { return view.children.length ? { view: ModuleParser.ast(view.children[0]!) } : {}; }

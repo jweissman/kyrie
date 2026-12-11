@@ -53,11 +53,11 @@ Module dorothea "The Dorothea" {
     Otherwise "The lock bites, and the lid thuds, and Pym says, in a high small voice, 'Factor!' Ysolde Stannard's step is on the stair before the echo. 'The door,' she says, in a voice you will remember, 'will be bolted behind this company.' You are on the Row, with the door shut at your back, before you have decided to be.".
   }
   Relation missingBond(group).
-  Action take_the_lighter "Take a place on the salt lighter back to Tolleth, four coin" at ness_quay {
+  Action take_the_lighter "Take a place on the salt lighter back to Tolleth, four coin" at ness_quay for 4 gold {
     Description "A black flat barge loaded to the gunwale with white. You will be the third-worst-smelling thing on her.".
-    Requires not at(hull, ness_quay) and quantity(actor, gold) >= 4.
+    Requires not at(hull, ness_quay).
     Time 24.
-    On success { Decrease quantity(actor, gold) by 4. Retract at(actor, ness_quay). Assert at(actor, quay). Retract strandedNess(actor). }
+    On success { Retract at(actor, ness_quay). Assert at(actor, quay). Retract strandedNess(actor). }
     Result "The lighter goes out on the ebb and comes in on the flood, white to the gunwale and salt to the eyebrows. The Tolleth quay is exactly where you left it.".
   }
   // ── The Port Ness leaf: the Clerk's day-book ────────────────────────────────────────────────────────────────────
