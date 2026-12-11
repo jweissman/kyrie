@@ -1,5 +1,5 @@
 {
- "why": "OR-2561: the tiny worlds the fragment specs start (test/small, test/features) that the reference interpreter plays beside the runtime and agrees with after every step; the agreeing may only rise, the differing stay none",
- "agree": 301,
+ "why": "OR-2561: the tiny worlds the fragment specs start (test/small, test/features) that the reference interpreter plays beside the runtime and agrees with after every step; the agreeing may only rise, the differing stay none; raised 14 December (oracle-1214) from a local run of 787, held 2 under it: the nightly had read 547 where the same commit read 549 here",
+ "agree": 785,
  "differ": 0
 }
