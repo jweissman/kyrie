@@ -40,6 +40,9 @@ export class PlayChapters {
     return Math.max(0, ...Object.values(Canon.classes)
       .flatMap(c => c.spellcasting?.slots.map(row => row.length) ?? []));
   }
+  private static saveLine(kind: string | undefined, difficulty: Parameters<typeof MechanicsText.amount>[0]): string {
+    return `${HandbookText.capital(kind ?? 'saving throw')} (DC ${MechanicsText.amount(difficulty)})`;
+  }
   static magic(): Section {
     const casters = Object.entries(Canon.classes).filter(([, c]) => c.playable && c.spellcasting);
     const tables = casters.map(([id, c]): Section => ({ id: `slots-${id}`, title: `${c.name}: spell slots`,
@@ -67,7 +70,24 @@ export class PlayChapters {
     const playable = HandbookStatus.of(a);
     const status: Status = playable !== 'unsupported' && level > reach ? 'unreachable' : playable;
     const mechanics = HandbookText.mechanics(id);
-    return { id: `ability:${id}`, title: a.name, status,
+    const runtime = Content.abilities.find(ability => ability.id === id), effects = runtime?.effects ?? [];
+    const saves = new Set(effects.flatMap(effect => effect.save
+      ? [this.saveLine(effect.save.stat ?? effect.save.kind, effect.save.difficulty)] : []));
+    if (!saves.size && runtime?.resist) {
+      saves.add(this.saveLine(runtime.resist.kind, runtime.resist.difficulty));
+    }
+    const touches = [...new Set(effects.flatMap(effect => effect.touch
+      ? [effect.touch === 'melee' ? 'Melee' : 'Ranged'] : []))];
+    const durations = [...new Set(effects.flatMap(effect => effect.kind === 'apply'
+      ? [MechanicsText.duration(effect.duration, effect.clock)] : []))];
+    const facts: [string, string][] = [
+      ['Saving throw', saves.size ? [...saves].join('; ') : 'None'],
+      ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance) ? 'Yes' : 'No'],
+      ...touches.length ? [['Touch attack', touches.join(' or ')] as [string, string]] : [],
+      ...runtime?.area ? [['Area', HandbookText.capital(runtime.area)] as [string, string]] : [],
+      ...durations.length ? [['Duration', durations.join('; ')] as [string, string]] : [],
+    ];
+    return { id: `ability:${id}`, title: a.name, status, facts,
       kind: `${level ? `level ${level}` : 'cantrip'} ${a.spell!.tradition} spell${a.spell!.school ? `, ${a.spell!.school}` : ''}`
         + `${a.spell!.domain ? `, ${a.spell!.domain} domain` : ''}`,
       ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { text: [a.description] } : {},

@@ -54,6 +54,7 @@ describe('Interface › The character and the body', () => {
     expect(m.sheet!.battle!.armour).toBe(ac);
     const html = renderToStaticMarkup(createElement(CharacterPage.Body, { member: m as MemberRow }));
     expect(html).toContain(`<b>${ac}</b>`);
+    expect(html).toContain('<span class="label">Armour Class</span>');
     expect(html).toMatch(/class="bar"[^>]*><i[^>]*style="width:100%"/);
   });
 });

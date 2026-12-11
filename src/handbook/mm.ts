@@ -64,18 +64,26 @@ export class MonsterManual {
     const armor = st?.armor ? this.items.definition(st.armor) : undefined;
     const worth = s.worth ? `${s.worth.base ? `${s.worth.base} + ` : ''}${s.worth.perLevel} experience a level`
       : `${Advancement.table.species[s.type ?? ''] ?? Advancement.table.species.monster!} experience a level`;
+    const saves: [string, string][] = st?.saves ? [['Saves', Object.entries(st.saves).map(([kind, bonus]) =>
+      `${HandbookText.capital(kind)} ${MonsterManual.signed(bonus)}`).join(', ')]] : [];
+    const tongues: [string, string][] = s.tongues?.length
+      ? [['Tongues', s.tongues.map(t => HandbookText.capital(t.replaceAll('_', ' '))).join(', ')]] : [];
     const facts: [string, string][] = [['Type', `${s.type ?? '—'} (${s.kind ?? 'monster'})`],
+      ...armor?.armor ? [['Wears', `${armor.name}, armour ${armor.armor.ac}`] as [string, string]] : [],
+      ...st?.hide ? [['Natural armour', MonsterManual.signed(st.hide)] as [string, string]] : [],
       ...st ? [['Hit points', MonsterManual.hitPoints(st)] as [string, string],
         ...st.actions && st.actions > 1 ? [['Actions a turn', String(st.actions)] as [string, string]] : [],
         ['Qualities', st.attributes === 'rolled' ? 'rolled (3d6 each)' : MonsterManual.scores(st.attributes)] as [string, string],
-        ['Attack', this.attacks(st.attacks?.length ? st.attacks : [st.weapon])] as [string, string]] : [],
-      ...armor?.armor ? [['Hide', `${armor.name}, armour ${armor.armor.ac}`] as [string, string]] : [],
+        ['Attack', this.attacks(st.attacks?.length ? st.attacks : [st.weapon])] as [string, string],
+        ...saves] : [],
       ...Object.keys(Defenses.fractions(s.defenses)).length ? [['Resists',
         MonsterManual.resistances(Defenses.fractions(s.defenses))] as [string, string]] : [],
       ...MonsterManual.defenses(s.defenses).length ? [['Defenses', MonsterManual.defenses(s.defenses)] as
         [string, string]] : [],
       ...(s.abilities ?? []).some(a => Canon.abilities[a]?.spell) ? [['Spells a day', MonsterManual.castings()] as
         [string, string]] : [],
+      ...s.material ? [['Made of', HandbookText.capital(s.material.replaceAll('_', ' '))] as [string, string]] : [],
+      ...tongues,
       ...s.temperament ? [['Temperament', s.temperament] as [string, string]] : [],
       ...s.habitats?.length ? [['Found in', s.habitats.map(h => h.replace(/_/g, ' ')).join(', ')] as [string, string]] : [],
       ['Worth', worth]];
