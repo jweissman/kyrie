@@ -581,10 +581,10 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: meets a failed slip: Morrow sees, and the company is pitched into the ford
 
-  Scenario: pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more
+  Scenario: drops the company back in the pit after a bout lost in the yard, and offers the attack on Morrow no more
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: pitches the company into the ford after a bout lost in the yard, and offers the attack on Morrow no more
+    Test: drops the company back in the pit after a bout lost in the yard, and offers the attack on Morrow no more
 
   @OR-8322 @P1 @requirement
   Scenario: The oubliette rewritten as an introduction to the world, its onboarding beats kept
