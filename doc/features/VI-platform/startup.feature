@@ -757,7 +757,7 @@ Feature: Start-up and loading
   @OR-8587 @P1 @requirement
   Scenario: A decision measured apart from the screen, toward microseconds
     Wanted: "I don't get why decisions aren't microseconds for this engine." The world's transition reads 22.6 µs (the
-      quality gate's move), a still turn about 90 ms: it touches 663 source files, its costliest function 1.9 ms; the
+      quality gate's move), a still turn about 90 ms: it touches 376 source files, its costliest function 1.9 ms; the
       kept readings are honest (32% missed, 77% of them of `at`, mostly the company's own move), so the cost is
       breadth, every view the page might draw worked out every turn (doc/architecture/mission-22/beta/turn-breadth-
       2026-12-14.md). In order: a decision kernel measured apart (the act, its consequences, the legal actions after
@@ -767,5 +767,10 @@ Feature: Start-up and loading
     Status: open (14 Dec)
     How: the kernel measure first (walk-timings: the act's execute and the legal actions after it, timed apart), its
       baseline the reading; each step after it behind an oracle against the full recompute, as the checks were
+    Note: the owner, 14 December: "maybe inversion-of-control could help; ie a high-level framework for constructing
+      the ply flow? … can we please do less than 600 things a turn" (asks/2026-12-14-less-a-turn.md). The ply driven by
+      one framework that owns its order (the act, the world woken by what changed, the page's views), each view
+      registered with what it reads and worked out only when the page draws it; and "fewer things a turn" a measure,
+      the readings a turn asks for (about 280 a still turn), held by the experience gate as a count that only falls
     When: M22-beta, Instruments
 

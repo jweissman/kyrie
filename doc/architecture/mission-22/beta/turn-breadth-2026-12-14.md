@@ -13,8 +13,10 @@ of state is not the cost.
 A CPU profile, its samples counted only inside the 50 turns' windows (a marker spin aligning the profile's clock with
 the walk's, as scripts/performance/leg-profile.ts does), each sample charged to the deepest frame of our own source:
 
-- **The turn touches 663 of our source files**, and the costliest single function is 1.9 ms of a 93 ms turn (query
-  solving, `World.solve`). There is no hotspot: the cost is breadth.
+- **The turn touches 376 of our source files** (counted within the turns' windows: 663 had been the whole profile's,
+  the start among it): about 218 of the screen's (presentation 164, ui 20, frame 16, cli 10, narrative 8), 69 of the
+  runtime's, 40 of the language's. The costliest single function is 1.9 ms of a 93 ms turn (query solving,
+  `World.solve`). There is no hotspot: the cost is breadth.
 - By path, per turn: the runner's `saying`, the frame the page is given, about 53 ms (a third of it the screen's
   reading of the world: CampaignReading, WorldReads, KeptReading); the act itself (`perform` → `campaign.complete`)
   about 15 ms (the watch loop 8, the rules 4.7); the legal actions (`CampaignGrounding.offered`) about 7.5 ms; route
@@ -45,5 +47,10 @@ turn works out every view the page might draw, and checks some 280 readings, wha
    not read.
 3. **Then the engine's own breadth:** the watch loop and the rules woken by what changed (due time, read sets), and the
    legal actions kept by the guards' read sets (the delta evaluator of 4 December, delta-evaluator-2026-12-04.md).
+
+The owner, after reading it: "maybe inversion-of-control could help; ie a high-level framework for constructing the
+ply flow? … can we please do less than 600 things a turn" (asks/2026-12-14-less-a-turn.md): the ply driven by one
+framework, the page's views registered with what they read and worked out only when drawn; and the readings a turn
+asks for held as a count that only falls.
 
 Row: OR-8587.
