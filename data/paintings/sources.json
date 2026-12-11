@@ -281,6 +281,10 @@
    "path": "assets/bg/commandery.png",
    "sha1": "82d49711c337caa992b4423510946319641595c1"
   },
+  "scene-cosmos": {
+   "path": "assets/bg/cosmos.png",
+   "sha1": "85413986cd4b1112522e9427464d2c19fce6bc71"
+  },
   "scene-counting-house": {
    "path": "assets/bg/counting-house.png",
    "sha1": "a218ce0ee019cea25acc5332a54c98b47359e5d0"
@@ -1527,6 +1531,61 @@
    "sha1": "066d3054625c4b165aa15402b75c3f7ce873d71b",
    "terrain": "jungle"
   },
+  "scene-moon-basin": {
+   "path": "assets/bg/terrain/moon/basin.png",
+   "sha1": "8554b37df7b32f49239849ac0cfe93967eb0eb16",
+   "terrain": "moon"
+  },
+  "scene-moon-cenotaph": {
+   "path": "assets/bg/terrain/moon/cenotaph.png",
+   "sha1": "e145defd8b8b5ae8f3b6ed39abe24fb03239cd94",
+   "terrain": "moon"
+  },
+  "scene-moon-city": {
+   "path": "assets/bg/terrain/moon/city.png",
+   "sha1": "3300955ef4698c7c0e764f3c2baaa16f1e3d4210",
+   "terrain": "moon"
+  },
+  "scene-moon-garden": {
+   "path": "assets/bg/terrain/moon/garden.png",
+   "sha1": "24ab10586a8fd9cfe3af903ca45a86487c5bdda9",
+   "terrain": "moon"
+  },
+  "scene-moon-gate": {
+   "path": "assets/bg/terrain/moon/gate.png",
+   "sha1": "0dd255e0802946201ec4029ea0a3c59f8cc005cb",
+   "terrain": "moon"
+  },
+  "scene-moon-harbor": {
+   "path": "assets/bg/terrain/moon/harbor.png",
+   "sha1": "c556765df9a465358cca3edba211400b1aba7627",
+   "terrain": "moon"
+  },
+  "scene-moon-house": {
+   "path": "assets/bg/terrain/moon/house.png",
+   "sha1": "d0190062511d0b26592042016acc7fed27a6eab6",
+   "terrain": "moon"
+  },
+  "scene-moon-overview": {
+   "path": "assets/bg/terrain/moon/overview.png",
+   "sha1": "0c43c900aa66f8f134220c33303ab7a5c6dce753",
+   "terrain": "moon"
+  },
+  "scene-moon-regolith": {
+   "path": "assets/bg/terrain/moon/regolith.png",
+   "sha1": "3be2622d79feaf1c743040d83348b54fdd541688",
+   "terrain": "moon"
+  },
+  "scene-moon-shrine": {
+   "path": "assets/bg/terrain/moon/shrine.png",
+   "sha1": "042750121d34b91dac03952ab1d92cebd7b611c3",
+   "terrain": "moon"
+  },
+  "scene-moon-tribunal": {
+   "path": "assets/bg/terrain/moon/tribunal.png",
+   "sha1": "8c443bae1ae67d568f8ed2d5ad1b48b2652a4e08",
+   "terrain": "moon"
+  },
   "scene-eyrie": {
    "path": "assets/bg/terrain/mountain/eyrie.png",
    "sha1": "0584d9c9404f89c082a5ffe3a9dffe5cfe33dcea",
@@ -1715,6 +1774,11 @@
   "scene-valley-fields": {
    "path": "assets/bg/terrain/valley/fields.png",
    "sha1": "1e57e2ab391c7a4610a4f276a46e6fe65946daff",
+   "terrain": "valley"
+  },
+  "scene-valley-firmament": {
+   "path": "assets/bg/terrain/valley/firmament.png",
+   "sha1": "f2e6d46e8e3448e720fe81066d1934e235830b4a",
    "terrain": "valley"
   },
   "scene-valley-garden": {

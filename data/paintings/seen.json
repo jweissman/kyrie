@@ -9664,6 +9664,85 @@
    "light": "overcast",
    "season": "winter",
    "weather": "snow"
+  },
+  "scene-cosmos": {
+   "form": "landscape",
+   "shows": "the open sky of space, a band of stars and dust drifting across darkness",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-valley-firmament": {
+   "form": "landscape",
+   "shows": "a dry grass plain under a vast starry night, the galaxy across the sky, a bare tree at the edge",
+   "era": "late",
+   "light": "night",
+   "weather": "clear"
+  },
+  "scene-moon-basin": {
+   "form": "landscape",
+   "shows": "a wide crater basin on the moon, its grey floor pocked with small craters under a black sky",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-moon-cenotaph": {
+   "form": "exterior",
+   "shows": "a great stepped stone monument on the grey lunar plain, craters before it, a black sky",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-moon-city": {
+   "form": "landscape",
+   "shows": "a domed city with a slender tower beside a dark lunar sea, grey hills behind it",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-moon-garden": {
+   "form": "interior",
+   "shows": "a garden under glass arches, a flowering tree and lilies by a still pool, a little bridge, lamps along the walls",
+   "era": "late",
+   "light": "lamplit"
+  },
+  "scene-moon-gate": {
+   "form": "exterior",
+   "shows": "a vast rusted gate cut into a cliff of ruined works, a stair climbing beside it, a small lander in the dust",
+   "era": "late",
+   "light": "dim"
+  },
+  "scene-moon-harbor": {
+   "form": "interior",
+   "shows": "a lit hall of arches open on a launch tower and a tall silver rocket, grey hills and the Earth beyond",
+   "era": "late",
+   "light": "lamplit"
+  },
+  "scene-moon-house": {
+   "form": "landscape",
+   "shows": "a small domed dwelling and a glowing greenhouse alone on the grey plain, the Earth in a black sky",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-moon-overview": {
+   "form": "object",
+   "shows": "the moon gibbous in a black sky, its seas and craters plain",
+   "era": "modern",
+   "light": "night"
+  },
+  "scene-moon-regolith": {
+   "form": "landscape",
+   "shows": "the moon's cratered ground seen close from above, a large crater in shadow",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-moon-shrine": {
+   "form": "interior",
+   "shows": "a hushed shrine under glass vaults, a bronze armillary on an altar before a pale disc, candles and white blossom",
+   "era": "late",
+   "light": "lamplit"
+  },
+  "scene-moon-tribunal": {
+   "form": "interior",
+   "shows": "a round tribunal under glass vaults, a bench of judges' seats before a crescent emblem, a lectern on the floor, tiered benches",
+   "era": "late",
+   "light": "lamplit"
   }
  }
 }
