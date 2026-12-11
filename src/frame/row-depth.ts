@@ -155,7 +155,7 @@ export class RowDepth {
     return words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
   }
   private static readonly particles = new Set(['down', 'up', 'out', 'in', 'off', 'away', 'back', 'across', 'over',
-    'through', 'about', 'around', 'round', 'along', 'there', 'here', 'it', 'them', 'him', 'her', 'went', 'come',
+    'through', 'about', 'around', 'round', 'along', 'there', 'here', 'it', 'them', 'him', 'her', 'you', 'us', 'me', 'went', 'come',
     'came', 'go', 'is', 'are']);
   private static readonly articles = /^(the|a|an|his|her|their|its|your|our|my|some|any|this|that|[\w-]+['’]s)$/i;
   private static readonly hanging = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'but', 'is', 'are', 'was',
@@ -165,7 +165,8 @@ export class RowDepth {
   // matter is", "Ask where the boat was"), where a telling does not ("Tell Holgar the fuel boat is").
   private static whole(t: string): boolean {
     const words = t.trim().split(/\s+/), last = words.at(-1)!.toLowerCase();
-    return words.length >= 2 && (!this.hanging.has(last) || this.asking(words));
+    return words.length >= 2 && (!this.hanging.has(last) || this.asking(words)
+      || /\blet (?:you|us|me|him|her|them) by$/i.test(t));
   }
   private static readonly copulas = new Set(['is', 'are', 'was', 'were']);
   private static asking(words: readonly string[]): boolean {

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColourCensus } from '../support/colour-census';
+import { RowDepths } from '../../scripts/row-depths';
+import type { Question } from '../../src/frame/talk-question';
 
 // A row's words are never cut short (the owner's play, 27 November, OR-1681: "three blue items that are all
 // conversation options … I can't tell what any of them actually are because they're cut off"). The one choice row
@@ -16,6 +18,15 @@ const rules = sheets.flatMap(([f, css]) => [...css.replace(/@media[^{]*\{/g, '')
   .map(m => ({ f, selector: m[1]!.trim(), body: m[2]! })));
 const cut = /text-overflow:\s*ellipsis|line-clamp|white-space:\s*nowrap/;
 describe('a row\'s words', () => {
+  it('counts intents ending on an object pronoun in the row-depth census', () => {
+    const census = new RowDepths();
+    census.take({ place: { depths: {
+      first: { title: 'Ask about you', intent: 'Ask about you' },
+      second: { title: 'Let them by', intent: 'Let them by' },
+      third: { title: 'Talk to him', intent: 'Talk to him' },
+    } } } as unknown as Question);
+    expect(census.read().pronounEnds).toEqual(['Ask about you', 'Talk to him']);
+  });
   it('are cut short by no rule, at any width', () => {
     expect(rules.filter(r => /\.row-label(?![-\w])(?!\s*(small|>|\.))/.test(r.selector) && cut.test(r.body))
       .map(r => `${r.f}: ${r.selector}`)).toEqual([]);

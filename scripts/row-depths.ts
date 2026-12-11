@@ -10,7 +10,8 @@ import { writeFileSync } from 'node:fs';
 import type { Question } from '../src/frame/talk-question';
 import { RowDepth, type Depth } from '../src/frame/row-depth';
 
-export interface DepthCensus { width: number; rows: number; titles: number; intents: number; wide: string[] }
+export interface DepthCensus { width: number; rows: number; titles: number; intents: number; wide: string[];
+  pronounEnds: string[] }
 export class RowDepths {
   static readonly file = 'doc/architecture/mission-22/beta/row-depths.json';
   private readonly seen = new Map<string, Depth>();
@@ -23,7 +24,9 @@ export class RowDepths {
   read(): DepthCensus {
     const all = [...this.seen.values()], wide = all.filter(d => RowDepth.wide(d.intent));
     return { width: RowDepth.width, rows: all.length, titles: all.filter(d => RowDepth.wide(d.title)).length,
-      intents: wide.length, wide: wide.map(d => d.intent).sort() };
+      intents: wide.length, wide: wide.map(d => d.intent).sort(),
+      pronounEnds: all.map(d => d.intent)
+        .filter(intent => /\b(?:me|you|him|her|it|us|them)[.!?…]*$/i.test(intent)).sort() };
   }
   // The census over one replay of the golden walk through the runner.
   static async walked(): Promise<{ census: DepthCensus; depths: Depth[] }> {
@@ -47,7 +50,9 @@ export class RowDepths {
       for (const d of depths) { console.log(`${String(d.title.length).padStart(3)} ${d.title}\n    → ${d.intent}`); }
     }
     for (const w of census.wide) { console.log(`wide  ${w}`); }
+    for (const p of census.pronounEnds) { console.log(`pronoun  ${p}`); }
     console.log(`${census.rows} rows; wider than ${census.width}: ${census.titles} titles, ${census.intents} intents`);
+    console.log(`${census.pronounEnds.length} intents end on an object pronoun`);
     if (args.includes('--write')) {
       writeFileSync(this.file, `${JSON.stringify({ about: 'The four\'s intents wider than a line of one of them on a '
         + 'phone, over the golden walk (scripts/row-depths.ts); intents may only fall (scripts/quality: wide).',
