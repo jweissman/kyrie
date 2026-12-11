@@ -1,6 +1,8 @@
 Module dorothea "The Dorothea" {
   Initially Assert acceptsEscort(quint, party).
   Discovery rune_sells "The mate, Tobias Rune, has been selling the Pharos's lamp-oil out of the Dorothea's hold, two casks at a time, to make up the Captain's debt before she finds out how deep it is.".
+  Discovery rune_debt "Captain Bascom owes sixty crowns on the Dorothea's keel, and Rune's stolen oil has gone toward a debt it can never clear.".
+  Discovery kestrel_signal "The Dorothea's brass swivel gun is kept for warning, not killing: its shot across a sea lane tells every ship nearby that the Dorothea has chosen to be seen.".
   Relation hailed(entity). Relation sold(entity). Relation told(group). Relation bribed(group). Relation shamed(group). Relation looked(group).
   Relation kestrelEvaded(entity). Relation kestrelBoarding(entity).
   Measure hailAt(entity).
@@ -37,6 +39,15 @@ Module dorothea "The Dorothea" {
     Result "Bascom puts the wheel over without asking which hand has called the turn. The Dorothea comes round hard and the Kestrel's boat snaps taut on its line; to keep his cutter off the Dorothea's stern, Pendry must let go. He does. The dark closes on him, and the casks do not move.".
     Otherwise "The Dorothea's turn comes half a point too late. Her boom sweeps the Kestrel's boat and the line parts; for one hard moment the two hulls touch, wood to wood. The cutter's hands are over the rail before the sound has finished, and the Dorothea lies shivering with her voyage stopped.".
   }
+  Action fire_kestrel_signal "Fire the Dorothea's swivel gun across the Kestrel's bow as a warning" at deck {
+    Description "It is a declaration, not a broadside. Bascom may ask why her gun has spoken, but the Kestrel cannot keep a quiet trade against open water.".
+    Requires at(jago, deck) and knows(actor, kestrel_signal) and not sold(hull)
+      and not kestrelEvaded(hull) and not kestrelBoarding(hull).
+    Time 1.
+    On success { Assert gunFired(hull). Assert kestrelEvaded(hull). Assert sold(hull). Retract at(jago, deck). }
+    Result "The brass gun goes off, and the shot skips once across the Kestrel's bow, white and hard, and vanishes into the dark. Every deckhand on every unseen ship within the night has heard it. Pendry does not wait for the cutter's name to be asked. The Kestrel falls astern, and the casks remain under the hatch.".
+  }
+  Relation gunFired(entity).
   Relation handsPaid(group). Relation handsSent(group). Relation handsBeaten(group).
   Action pay_the_hands "Pay the Kestrel's hands eight coin to go back over the rail" at deck {
     Description "It is cheaper than a head. It is also eight coin that will be spent on drink by the next watch.".
@@ -47,7 +58,7 @@ Module dorothea "The Dorothea" {
   }
   Action rune_speaks "Have Rune speak to the Kestrel's hands, who drank with him in Orsett" at deck {
     Description "He has sold them four casks and a good deal of rum. They like him.".
-    Requires at(kestrel_hands, site) and indebted(rune, actor) and not handsSent(actor).
+    Requires at(kestrel_hands, site) and (indebted(rune, actor) or knows(actor, rune_debt)) and not handsSent(actor).
     Time 1.
     On success { Assert handsSent(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). Retract troubled(hull). }
     Result "'Davy,' says Rune. 'Pike. Hobb.' He is not loud. 'She has a keel and a debt and one cask less than I have wronged her for. Go home.' There is a short and terrible silence in which three hard men look at a mate they have known for ten years, and at the company he has chosen, and then at each other. 'Aye,' says the one called Davy, with something not quite like shame, and they go.".

@@ -103,3 +103,19 @@ These are deliberately local verbs, not a common "conflict won" relation.
 Large-force, ship and public conflicts currently agree on consequences, not on
 a single mechanism. Extracting one now would lose the different recovery and
 failure states that make the four encounters legible.
+
+## FC-12. Acquaintance keeps the census floor but does not prepare a fight
+
+The zero-inert ratchet proves that a Topic leaves a fact the engine can carry;
+it does not prove that the words help the player succeed. The final pass
+therefore turned encounter-adjacent conversation into authored preparation:
+
+- Brack's keeper lends a wrist-wrap the combat catalog reads as brawn;
+- Nipper's account of the swivel gun opens a warning shot that changes the
+  Kestrel encounter without a body-combat;
+- Rune's debt becomes a way to send the Kestrel's hands away even when the
+  company has not first shamed him into its debt.
+
+The mechanical lesson is narrow: one Topic should answer a concrete
+opportunity with an item, relation or alternative act. It should not manufacture
+a generic "combat bonus" that later prose merely claims.
