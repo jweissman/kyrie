@@ -20,7 +20,7 @@ export class Withheld {
       ...(reading.uses.has(r.action.id) ? { by: reading.uses.get(r.action.id)! } : {}) })),
     ...reading.wanting.map(w => ({ choice: { ...w.choice, time: w.choice.time ?? 1 }, action: w.action,
       wanting: this.wanting(w) })),
-    ...CoinReading.read(campaign).filter(s => Withheld.browsed.has(s.action.schema ?? ''))
+    ...CoinReading.read(campaign, Withheld.browsed)
       .map(s => ({ choice: { ...s.choice, time: s.choice.time ?? 1 }, action: s.action, wanting: CoinReading.why(s) })),
     ...RefusalReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
       wanting: RefusalReading.why(campaign, r) })),

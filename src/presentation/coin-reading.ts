@@ -20,13 +20,16 @@ export class CoinReading {
     if (p.kind === 'and' || p.kind === 'or') { this.prices(p.left, out); this.prices(p.right, out); }
     return out;
   }
-  // Kept for the player's revision it was read in.
-  static read(campaign: Campaign): Short[] {
-    return PlayerRevision.of(campaign).reading('coin short', () => this.short(campaign));
+  // Kept for the player's revision it was read in. schemas: the kinds of act asked for (a counter's wares), the rest
+  // never grounded: grounding every priced act in a world rich enough for each had cost a still turn 1.8 ms, for rows
+  // only the counter's were kept of. None named, every priced act.
+  static read(campaign: Campaign, schemas?: ReadonlySet<string>): Short[] {
+    return PlayerRevision.of(campaign).reading(`coin short ${schemas ? [...schemas].join(' ') : '*'}`,
+      () => this.short(campaign, schemas));
   }
-  private static short(campaign: Campaign): Short[] {
+  private static short(campaign: Campaign, schemas?: ReadonlySet<string>): Short[] {
     const world = campaign.world, actor = campaign.playerActor;
-    const priced = this.priced(campaign.module.actions);
+    const priced = this.priced(campaign.module.actions, schemas);
     if (!actor || !priced.size || !world.module.measures.some(m => m.name === 'quantity')) { return []; }
     const have = world.number(ModuleWriter.call('quantity', actor, 'gold'));
     const rich = world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', actor, 'gold'),
@@ -41,13 +44,14 @@ export class CoinReading {
     return short;
   }
   // The actions with a price, found once for a module's actions (again where they grow), not for every page.
-  private static readonly pricing = new WeakMap<readonly Operator[], { length: number; priced: Set<string> }>();
-  private static priced(actions: readonly Operator[]): Set<string> {
-    const had = this.pricing.get(actions);
-    if (had?.length === actions.length) { return had.priced; }
-    const priced = new Set(actions.filter(a => this.prices(a.requires).length).map(a => a.id));
-    this.pricing.set(actions, { length: actions.length, priced });
-    return priced;
+  private static readonly pricing = new WeakMap<readonly Operator[], { length: number; priced: Operator[] }>();
+  private static priced(actions: readonly Operator[], schemas?: ReadonlySet<string>): Set<string> {
+    let had = this.pricing.get(actions);
+    if (had?.length !== actions.length) {
+      had = { length: actions.length, priced: actions.filter(a => this.prices(a.requires).length) };
+      this.pricing.set(actions, had);
+    }
+    return new Set(had.priced.filter(a => !schemas || schemas.has(a.schema ?? a.id)).map(a => a.id));
   }
   // Why it cannot be done: "It costs 6 coin, and you have 5."
   static why(s: Short): string { return `It costs ${s.cost} coin, and you have ${s.have}.`; }
