@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Placed } from './support/placed';
 import { Sennet, steps } from './support/sennet';
 
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
@@ -9,6 +10,20 @@ import { Sennet, steps } from './support/sennet';
 // answer to the fall, carried to the Watch.
 const whelm = () => steps('outcomes', 'undertow').slice(0, steps('outcomes', 'undertow').indexOf('Tell the guards Ha\'penny') + 1);
 describe('The Grand Tour, second pass', () => {
+  it('lets the company buy Miss Sone a month away from the Mottram race', async () => {
+    const g = await Sennet.start();
+    g.j.coin(20);
+    g.j.assert('soneAsked', 'sone');
+    Placed.at(g.j, 'sennet__glass_market');
+    g.j.put('sennet__sone', 'sennet__glass_market');
+    g.j.roll('pass');
+    await g.play('Offer Miss Sone twelve coin to turn the Mottram Tour into a holiday');
+    g.j.roll();
+    expect(g.holds('soneHired', 'sone')).toBe(true);
+    expect(g.holds('florianStopped', 'florian')).toBe(true);
+    expect(g.gold()).toBe(8);
+  }, 10000);
+
   // In the shared world a company is warned of what lies in wait before it goes in (GTR-25), so it meets the Sexton
   // ready: up the tower at the wrong hour is a fight to the death, the company's or the Sexton's.
   it('the Sexton: up the tower at the wrong hour it fights; at the turn, while the bell rings, it lies still', async () => {

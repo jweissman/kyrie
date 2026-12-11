@@ -34,6 +34,26 @@ const handsOnDeck = async (seed = 's1') => {
 };
 
 describe('The Kestrel, Jago Pendry and the casks', () => {
+  it('can turn a ship-to-ship standoff cleanly across the Kestrel.s bow, or bring the hands aboard', async () => {
+    const clean = await aboardAtHail('kestrel-turn-clean');
+    const hold = cargo(clean);
+    clean.roll('pass');
+    await clean.play('Put the Dorothea across the Kestrel.s bow');
+    clean.roll();
+    expect(clean.holds(k('kestrelEvaded'), k('hull'))).toBe(true);
+    expect(clean.holds(k('sold'), k('hull'))).toBe(true);
+    expect(clean.holds(k('troubled'), k('hull'))).toBe(false);
+    expect(cargo(clean)).toBe(hold);
+
+    const boarded = await aboardAtHail('kestrel-turn-boarded');
+    boarded.roll('fail');
+    await boarded.play('Put the Dorothea across the Kestrel.s bow');
+    boarded.roll();
+    expect(boarded.holds(k('kestrelBoarding'), k('hull'))).toBe(true);
+    expect(boarded.holds(k('troubled'), k('hull'))).toBe(true);
+    expect(boarded.holds('at', k('kestrel_hands'), k('deck'))).toBe(true);
+  }, 400000);
+
   it('lets the company take Jago\'s eight coin: the casks go, the company is bribed, nobody is told', async () => {
     const j = await aboardAtHail();
     const before = gold(j), hold = cargo(j);

@@ -12,6 +12,9 @@ HONOURABLE (he says) (going red). One doesn't. Papa would. One doesn't.
 *Behind him Miss Sone looks at him, for a moment, as if she had never seen him before.*
 (Assert florianStopped(florian).)
 ---
+SITUATION rivals-holiday at glass_market
+[when soneHired(sone)] *Florian Mottram is buying a second glass float for no purpose but its colour. Miss Sone has her umbrella hooked over her arm and is looking, for the first time, at the sea.*
+---
 EVENT florian_digs_out when day(clock) == 4 and hour(clock) >= 11 and not petalTaken(earth_petal) and not florianStopped(florian)
 (Assert rivalHas(earth_petal).) (Assert petalTaken(earth_petal).) (Assert keeps(florian, earth_petal).) (Retract florianDigging(florian).)
 ---

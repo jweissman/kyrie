@@ -35,8 +35,34 @@ Role "two armed fighters waiting beside the ring". Ancestry human. Calling warri
 Peaceable.
 *Two fighters stand on the far side of the ring with their helmets under their arms. One rubs the other's shoulder where a strap has chafed it.*
 ---
+PERSON lc_ring_champion: Champion Edda Brack, at lc_ring
+Role "the old champion of the drowned ring, in a mail coat polished the colour of rain". Ancestry human. Calling warrior. Level 6. Peaceable. Pronouns she. Manner proud.
+WARNS:
+*Edda Brack rolls the battered crown of her helmet under one palm. 'The fighters go in. Then whoever still wants the crown.'*
+PLEADS:
+*Brack sets her sword flat on the wet stone and takes one hand off the hilt. 'That is enough. The ring remembers.'*
+---
 EVENT lc_arena_result when not lcArenaWon(party) and (not able(lc_fencers) or routed(lc_fencers))
 (lcArenaWon)
+---
+SCENE lc-ring-champion with lc_ring_keeper
+> [id lc_champion_challenge] [once] [when lcArenaWon(party) and able(lc_ring_champion) and not lcChampionStarted(party)] Call Champion Edda Brack into the ring
+*The keeper lifts her purse out of the pool and sets it on the rim. Edda Brack puts on her old helmet, very carefully, and steps over the worn white line.*
+CHAMPION. The field gets stronger when it is put down. So do I.
+(Assert lcChampionStarted(party).) (Retract peaceable(lc_ring_champion).) (Assert assails(lc_ring_champion, party).)
+---
+EVENT lc_champion_yields when lcChampionStarted(party) and able(lc_ring_champion) and routed(lc_ring_champion) and not lcChampionBeaten(party)
+*Edda Brack goes down on one knee, turns the point of her sword into the water, and does not let go of it. 'Yielded,' she says. 'Not beaten. I dislike being beaten before supper.' The keeper smiles at the distinction.*
+(Assert lcChampionBeaten(party).) (Assert lcChampionYielded(party).) (Retract assails(lc_ring_champion, party).) (Assert tolerates(lc_ring_champion, party).)
+---
+EVENT lc_champion_slain when lcChampionStarted(party) and not able(lc_ring_champion) and not lcChampionBeaten(party)
+*The old champion falls inside the line she has kept for twenty years. The keeper comes out of the pool and closes Brack's eyes, and turns the scored helmet so its crown faces the door. 'That,' she says, 'is what the ring asks its champions not to make necessary.'*
+(Assert lcChampionBeaten(party).) (Assert lcChampionSlain(party).)
+---
+SITUATION lc-champion-prize at lc_ring
+> [id lc_champion_prize] [once] [when lcChampionBeaten(party) and not lcChampionRewarded(party) and quantity(lc_ring_keeper, gold) >= 7] Collect the old champion's seven-coin purse
+*The keeper drops seven coins into your hand, one after another. 'For putting down the last thing the ring could ask of you,' she says. 'Whether it yielded or died is between you and the field.'*
+(Decrease quantity(lc_ring_keeper, gold) by 7.) (7 gold more) (lcChampionRewarded)
 ---
 SITUATION lc-report-returns
 > [id lc_report_returns] [if you know lc_return_request] [unless lcReturnRewarded] [when at(lc_ring_keeper, site) and able(lc_ring_keeper) and lcReturnsOvercome(actor) >= 3 and quantity(lc_ring_keeper, gold) >= 5 and (not lcStonesPlaying(actor) or quantity(lc_ring_keeper, gold) >= 8)] Tell the keeper how the fighters fell three times

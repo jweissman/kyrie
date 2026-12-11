@@ -21,6 +21,7 @@ Module sennet "The Grand Tour" {
   Initially Assert passesTo(florian, quance).
   Relation florianChanged(group). Relation soneAsked(group). Relation soneWithholds(group). Relation soneKnows(group).
   Relation florianReclaims(group). Relation florianConfessed(group). Relation florianStopped(group).
+  Relation soneHired(group). Relation soneRefused(group).
   // ── Where they are ────────────────────────────────────────────────────────────────────────────────────────────────
   Query rivalsFree() means not florianChanged(florian) or not soneWithholds(sone).
   Query rivalsFire() means day(clock) == 2 and hour(clock) >= 10 and hour(clock) < 13.
@@ -45,4 +46,18 @@ Module sennet "The Grand Tour" {
   Observe florian_petal near florian when rivalHas(fire_petal) and keeps(florian, fire_petal) "Florian Mottram has a petal of red glass in his breast pocket, warm, with the light moving in it, and keeps taking it out to look at it.".
   Discovery florian_wish "Florian Mottram's great-grandfather brought home the ember in Cabinet Fourteen; Florian goes to look at it on Sundays. He would like, once, to bring home something he had actually seen himself.".
   Relation florianTraded(group).
+  Action hire_sone_off_the_race "Offer Miss Sone twelve coin to turn the Mottram Tour into a holiday" at glass_market {
+    Description "A rival's competence is a thing that can be bought; an independent bear-leader may sell a month of unhurried guidance instead of winning two courts in four days.".
+    Requires at(sone, glass_market) and soneAsked(sone) and not soneHired(sone) and not soneRefused(sone)
+      and not florianStopped(florian) and quantity(actor, gold) >= 12.
+    Time 5.
+    Resolve check(actor, persuasion, dc_hard).
+    On success {
+      Decrease quantity(actor, gold) by 12. Increase quantity(sone, gold) by 12.
+      Assert soneHired(sone). Assert florianStopped(florian).
+    }
+    On failure { Assert soneRefused(sone). }
+    Result "'Twelve is a month,' says Miss Sone, and does the sum without looking at the coin. She takes it, goes to Florian, and says three words. He looks disappointed for half a breath and then enormously relieved. He has not, it seems, enjoyed being behind every parcel. 'A holiday,' he says. 'Sone, may I have a float?' Miss Sone closes her umbrella. The Grand Tour can no longer be a race with a Mottram in it.".
+    Otherwise "'Twelve is a month,' says Miss Sone. 'And I have been paid by eleven families to bring their boys home with one thing they could not buy.' She looks at the young man in the coat like a sunset. 'This one has not won it yet. I shall not sell him his excuse.'".
+  }
 }
