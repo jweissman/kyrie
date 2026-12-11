@@ -329,3 +329,17 @@ Feature: Paintings and portraits
       diffusion, the ground let go), for the light page the owner's ask of 13 December made the books (OR-8507); the
       dark page's inverse this row asked for is retired with the photo negative
     When: M22-beta, Game
+
+  @OR-8556 @P1 @requirement
+  Scenario: Every portrait's figure cut out once, to rest on any scene
+    Wanted: Huge portraits of the characters, ideally easily cut out so they rest against the background. Acceptance: each portrait's figure separated from its painted ground (an alpha mask kept beside the portrait, made once by a script), drawn on any scene in TV, the conversation page and the sheet | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md)
+    Status: open (13 Dec)
+    How: a cut-out script over the portraits (segmentation, then a hand-checked sheet), its masks served beside them; the images lane's spec
+    When: M22-beta, Game
+
+  @OR-8557 @P2 @direction
+  Scenario: Big heads while speaking, in every renderer
+    Wanted: TV's staging (the one who speaks large on the scene) taken back into the other renderers as a dialogue modality, above all for several speakers; the two-party conversation page, one of the only screens the owner truly likes, kept and evolved from, never replaced | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md)
+    Status: open (13 Dec)
+    How: after OR-8556; a design pass on the conversation page with several speakers
+    When: M22-beta, Game
