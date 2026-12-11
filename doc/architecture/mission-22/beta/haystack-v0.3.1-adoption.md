@@ -80,6 +80,10 @@ as regression.
 - focused ESLint on the provider and adoption spec: passed.
 - `bun test test/haystack-adoption.test.ts`: provider contract passed; opt-in parity test skipped by design.
 - The focused spec took 4.8–6.3 seconds across measured runs; the kept timing is 6,280 ms.
+- `bun run test:small`: passed all three shards under Kyrie's machine guard.
+- `bun run check:fast`: Haystack, both typechecks, and ultrafast checks passed. Repository-wide ESLint exhausted
+  Node's 2 GB heap after 88.6 seconds, so the aggregate command did not complete; its changed-file lint was rerun
+  separately and passed. This is machine-capacity evidence, not a green `check:fast` result.
 
 ## Blockers to active gating
 
