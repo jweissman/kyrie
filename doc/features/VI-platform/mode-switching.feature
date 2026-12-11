@@ -25,3 +25,36 @@ Feature: Switching between a run, an inspection and a rendering, keeping one's p
       in Your Hands): "Frictionless switching between views, states, and modes"
     Note: focus and rendering are met; snapshots and inspection are this row
     When: M22-beta, feature map
+
+  @OR-8597 @P2 @requirement
+  Scenario: No hidden switch to an adventure, a world or a mode: each has a way in the player
+    Wanted: "We really should avoid hidden flags and switches unless there's also some means _in the player_ to switch
+      between adventures." Met for worlds the same evening: a campaign that is a world of its own is a row of New Game,
+      page and terminal alike (FirstChoice's worlds; test/terminal-begin). Remaining, the address's switches, each
+      given a way in the player or retired: ?world, ?campaign, ?dev (the campaigns page), ?origin, ?terrain, ?earned,
+      ?opening, ?oracle, ?safe, ?stock, ?ident, ?look, ?face, ?sound | the owner, 14 December
+      (asks/2026-12-14-cqs-switches.md)
+    Status: open (14 Dec)
+    When: M22-beta, Game
+
+  @OR-8598 @P2 @requirement
+  Scenario: The world chosen before its console boots, each by a square-cut scene of it
+    Wanted: "since the adventure decision makes the player choice, it has to come 'before' the boot of the fantasy
+      console -- I just imagine a page with nice square-cut images of an actual scene rendered in both (rocketships or
+      swords?)". An engine page before any world's title: its rows the worlds (FirstChoice's worlds), each a square-cut
+      painting of a scene in it and its name (Tethys's the moon harbor's rocket); then that world's title, then New
+      Game. New Game's "Another world" row then retired, one way in to each world. Acceptance: the chooser's contact
+      sheet at 1280 and 390, page and terminal alike | the owner, 14 December (asks/2026-12-14-cqs-switches.md)
+    Status: open (14 Dec)
+    When: M22-beta, Game
+
+  @OR-8599 @P3 @direction
+  Scenario: The untheme: the player's own look before any world's, and Cosmopolite's
+    Wanted: "It's kind of an interesting question what the 'themeless theme' of the pre-fantasy console is; and maybe
+      we could explore that 'untheme' as the player for Cosmopolite (intentionally already very stark/text-oriented)".
+      The platform's own look, no setting's: one neutral type and ink, plain rules, no colour, no embers, no painting
+      but the chooser's squares; the theme a world that declares none is given, as a global engine hint. Cosmopolite
+      played on it with no theme work, as the proof that the player stands without Westernesse's look | the owner, 14
+      December (asks/2026-12-14-cqs-switches.md)
+    Status: open (14 Dec)
+    When: M23, Instruments

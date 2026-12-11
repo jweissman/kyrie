@@ -719,3 +719,16 @@ Feature: Incremental computation
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
+
+  @OR-8596 @P2 @direction
+  Scenario: The frame a graph of keyed queries, a still turn costing what changed
+    Wanted: "more formal CQS -- or at least a cached presenter layer for the world … something fundamental we need to
+      do architecturally to lift performance out of the doldrums". The world keeps half of it (acts as commands,
+      stamped names, kept readings); the presenter is the other half: the frame a graph of memoized queries, each keyed
+      by what varies (the place, the member, the act), held by the stamps of what it read, with early cutoff, demanded
+      by the step's views (TB-09); the legal actions kept by their guards' read sets alike. Spike first: the largest
+      nodes of ScreenModel.build (the offered rows and their grouping, the chart, the people present) as keyed nodes,
+      the still turn and readings a turn measured against main | the owner, 14 December
+      (asks/2026-12-14-cqs-switches.md)
+    Status: open (14 Dec)
+    When: M22-beta, Instruments
