@@ -43,8 +43,8 @@ describe('the books\' material', () => {
   it('sets the books\' theme once, for every page of them, and the Spectrum\'s dress over it', () => {
     const now = { size: 'usual', rolls: 'shown', render: 'painted' } as const;
     for (const at of ['books', 'book:players', 'callings', 'calling:warrior', 'peoples']) {
-      expect([at, BookPages.page(at, undefined, now, true).hints.theme]).toEqual([at, 'books']);
+      expect([at, BookPages.page(at, {}, now, true).hints.theme]).toEqual([at, 'books']);
     }
-    expect(BookPages.page('books', undefined, { ...now, render: 'spectrum' }).hints.theme).toBe('spectrum');
+    expect(BookPages.page('books', {}, { ...now, render: 'spectrum' }).hints.theme).toBe('spectrum');
   });
 });

@@ -1,3 +1,4 @@
+import type { BookData } from '../../src/presentation/books';
 import { BooksSeasoned } from './books-seasoned';
 import type { BallFrom } from '../../src/creation/opening-pages';
 import { Failure } from './failure';
@@ -73,6 +74,8 @@ export interface AppState {
   entry?: string;
   // Where in the encyclopedia's own pages the book phase stands, as the engine's act said (BookPages.page).
   book?: string;
+  // The encyclopedia's content, every entry a page of its own, once fetched (BookContent, OR-8504).
+  bookData?: BookData;
   // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
   ball?: { report: string[]; done?: 'copy' | 'record'; from?: BallFrom };
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.

@@ -40,3 +40,20 @@
 :root [data-books] .choice-row.choice-row :is(.row-aside, .aside) { color: var(--dim); }
 :root [data-books] .choice-row .row-glyph, :root [data-books] .choice-row svg { color: var(--ink); stroke: currentColor; }
 :root [data-books] :is(h1, h2, h3, p, li, span, b, dt, dd, th, td) { text-shadow: none; }
+/* An entry's own page (OR-8504): what it is under its name, by its category's emblem; its plate printed in ink at the
+   leaf's right, laid as it is (no blend, no filter, no frame); what it does in play under a rubricated head. */
+[data-books].book-page .book-kind { display: flex; align-items: center; gap: 8px; margin: -2px 0 14px;
+  font: 600 var(--fs-caption)/1.3 var(--do); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+[data-books].book-page .book-kind-emblem { width: 30px; height: 30px; filter: brightness(.55) sepia(.6); }
+[data-books].book-page .book-plate { float: right; width: 200px; height: 200px; margin: 0 0 12px 22px; }
+@media (max-width: 640px) { [data-books].book-page .book-plate { width: 120px; height: 120px; margin-left: 12px; } }
+[data-books].book-page .book-rules { clear: none; margin: 14px 0 0; padding-top: 10px; border-top: 1px dotted var(--edge-strong); }
+[data-books].book-page .book-rules h3 { margin: 0 0 6px; font: 600 var(--fs-caption)/1.3 var(--do); letter-spacing: .2em;
+  text-transform: uppercase; color: var(--rubric); }
+[data-books].book-page .book-rules p { margin: 0 0 6px; font: 400 var(--fs-body)/1.5 var(--told); color: var(--ink); }
+[data-books].book-page .book-sheet::after { content: ''; display: block; clear: both; }
+/* Over the game: the books' page fills the overlay as it fills the frame, on the same paper. */
+.enc-overlay[data-books] { display: block; background: #E2D3B4; }
+.enc-overlay[data-books] > [data-books].page-frame { box-sizing: border-box; width: 100%; height: 100%; margin: 0;
+  display: grid; grid-template-rows: minmax(0, 1fr); overflow: hidden; padding-bottom: var(--safe-b);
+  background: #E2D3B4; }

@@ -1,3 +1,4 @@
+import { BookContent } from '../book-content';
 import { BooksSeasoned } from '../books-seasoned';
 import type { ChangeEvent } from 'react';
 import type { ReaderApp } from '../reader-app';
@@ -45,7 +46,7 @@ export class ZxPages {
   // a calling's page a page deep as lines (its line in play, its six, its statbox, its levels, its account, its ways).
   static book(app: ReaderApp): ZxParts {
     const at = app.state.book ?? BookPages.shelf;
-    const page = BookPages.page(at, app.state.catalog, app.state.options, BooksSeasoned.read());
+    const page = BookPages.page(at, BookContent.sources(app), app.state.options, BooksSeasoned.read());
     const rows: ZxRow[] = page.rows.map(row => ({ id: row.id, label: ZxPages.plain(row.label),
       ...row.aside ? { aside: ZxPages.plain(row.aside) } : {}, ...row.say ? { say: ZxPages.plain(row.say) } : {},
       ...row.act.kind === 'read' ? { href: row.act.href } : {}, go: PageActs.take(app, row) }));

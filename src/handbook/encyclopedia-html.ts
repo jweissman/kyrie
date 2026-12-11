@@ -1,7 +1,6 @@
 import type { Entry, Section, Table } from './model';
 import type { Chapter, Encyclopedia } from './encyclopedia';
 import { HandbookHtml } from './render-html';
-import { Identity } from '../presentation/identity';
 import { Folio } from './folio';
 import { Signs } from '../presentation/signs';
 import { Emblems } from '../presentation/emblems';
@@ -44,15 +43,15 @@ export class EncyclopediaHtml {
     const nav = [EncyclopediaHtml.tab('index.html', 'The Encyclopedia', !current),
       ...book ? [EncyclopediaHtml.tab(`${book.id}.html`, book.title, current === book.id)] : [],
       ...subjects.map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title, c.id === current))].join('');
-    // Its head on the table, as the Book's is: the way back to the game, then its pages; opened over the game, the
-    // game's head holds the way back (.within).
+    // Its head on the table, as the Book's is: the way back to the game (said plainly, never the game's name on every
+    // page: OR-8549), then its pages; opened over the game, the game's head holds the way back (.within).
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
       + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}${Folio.plates}${
         EncyclopediaShelf.css}</style>`
       + '<script>if (self !== top) { document.documentElement.classList.add(\'within\'); }</script></head><body>' + Folio.keys
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
-        Signs.whither.Out}</span>${Identity.spoken()}</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
+        Signs.whither.Out}</span>The game</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`
       + `<script>${EncyclopediaHtml.script}</script></body></html>\n`;
   }
