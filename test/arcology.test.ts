@@ -230,3 +230,25 @@ describe('the Bridge of Weights', () => {
     expect(shed.at('party')).toMatch(/bridge_mid$/);
   }, 420000);
 });
+// The grasshopper mathematician (data/situations/arcology/moon.kyr; the owner's moonhopper, 14 December): Neri, a
+// moonhopper on an anthropological mission to old Terra, stranded at the Numbered House for want of a three-fingered
+// copper spring; given it, his ship flies the company to the Moon in six days. On the file's one kahitude world.
+describe('the grasshopper mathematician', () => {
+  it('repairs his ship and takes the company to the Moon in six days', async () => {
+    const journey = await House.start();
+    Placed.at(journey, journey.at('hopper')!);
+    await journey.play('Ask the grasshopper what he wants');
+    await journey.play('Into the Landing');
+    expect(journey.holds('state', 'arcology__hopper', 'arcology__revealed')).toBe(true);
+    await journey.play('the copper contact: Take');
+    await journey.play('Talk to the grasshopper');
+    await journey.play('Give Neri the copper contact');
+    expect(journey.holds('state', 'arcology__ship', 'arcology__ready')).toBe(true);
+    const before = journey.measure('watch', 'clock');
+    await journey.play('Into the Moon');
+    expect(journey.measure('watch', 'clock') - before).toBe(864);
+    expect(journey.at('party')).toMatch(/moon_shelf$/);
+    await journey.play('Ask the Moon-King about his people');
+    expect(journey.latest).toContain('grasshopper-folk');
+  }, 20000);
+});

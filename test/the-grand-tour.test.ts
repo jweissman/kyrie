@@ -10,6 +10,18 @@ import { Journey } from '../src/session/journey';
 // player sees from the steps in test/fixtures/sennet.
 describe('The Grand Tour', () => {
 
+  it('shows a dark green ship on the Moon through the opened Door', async () => {
+    const journey = await Sennet.start();
+    journey.j.assert('doorOpen', 'sennet_bay');
+    journey.j.put('party', 'sennet__nexus');
+    expect(journey.j.seen()).toContain('long-legged figure works at an open panel');
+    journey.j.put('party', 'sennet__museum');
+    expect(journey.j.seen()).toContain('Cabinet Fifteen');
+    journey.j.assert('knows', 'party', 'moonship_note');
+    await journey.j.play('?Talk to Dr. Cole', 'Ask Dr. Cole about the copper contact from the Numbered House');
+    expect(journey.j.holds('knows', 'party', 'cole_moonship')).toBe(true);
+  }, 30000);
+
   it('is kept, mid-Tour, and taken up again in a fresh page to the same Sennet and the same end', async () => {
     const g = await Sennet.start();
     await g.fixture('tour', 'fire', 'fabian_earth', 'whelm');

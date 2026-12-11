@@ -37,6 +37,15 @@ describe('The Patient Star', () => {
     expect(findings.filter(f => f.level === 'error')).toEqual([]);
   }, 60000);
 
+  it('Ezh knows of the grasshopper and the green ship at the Numbered House', async () => {
+    const journey = await Journey.start();
+    journey.j.put('party', 'season__split_ear_camp');
+    journey.j.assert('travelsWith', 'season__ezh', 'party');
+    await journey.play('?Talk to Ezh', 'Ask Ezh about the green ship on the old road');
+    expect(journey.knows('ezh_ship_tale')).toBe(true);
+    expect(journey.page).toContain('three-fingered copper spring');
+  }, 30000);
+
   it('S1, the Hour: the hour-names put together from two sources open the archive; the Wall names the murderers', async () => {
     const j = await Journey.start();
     await j.phase('quell_to_hour');

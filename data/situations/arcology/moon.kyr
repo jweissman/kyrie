@@ -1,0 +1,49 @@
+Module arcology "The Numbered House" {
+  Place moon "the Moon" is site within land at 4, 4.
+  Place moon_shelf "the lunar landing ground" is room within moon at 0, 0 outdoors.
+
+  Passage lunar_flight "the six-day flight to the Moon" is path between landing and moon_shelf taking 6 days
+    opening when state(ship, ready).
+
+  Thing ship "the spaceship" at landing {
+    State waiting "A narrow craft rests in the grass beside the Landing, its dull green shell patched with brass and old road-signs. A line of small lights runs along one side, all dark.".
+    State ready "The craft's lights are on. A quiet pulse passes through its patched green shell, and the door stands open.".
+  }
+  Initially Assert state(ship, waiting).
+
+  Person hopper "the grasshopper" at outside {
+    Role "a moonhopper mathematician on an anthropological mission to old Terra". Level 1. Peaceable. Pronouns he.
+    State disguised "A grasshopper the length of your hand sits on the milestone, rubbing its forelegs together.".
+    State revealed "A small upright figure stands where the grasshopper was, green-plated, long-legged and antennaed.".
+    Greets "A grasshopper the length of your hand sits on the milestone, rubbing its forelegs together. You wonder whether someone has enchanted it, or arranged a practical joke. It looks up at you with an air of expectation.".
+  }
+  Initially Assert state(hopper, disguised).
+
+  Topic hopper_invite with hopper "Ask the grasshopper what he wants" when true once {
+    Says "The grasshopper points up the old road. 'My ship is up at the Landing. I need a witness who can hold a straight face. Come along; the walk is short, and the explanation is better there.'".
+    On discuss { Retract at(hopper, outside). Assert at(hopper, landing). }
+  }
+
+  Rule hopper_reveals when at(party, landing) and at(hopper, landing)
+    says "At the Landing, the grasshopper's green outline shivers, then folds away like a reflection disturbed by a stone. A small upright figure stands where it was, green-plated, long-legged, antennae bent beneath the lintel. 'I am Neri,' he says. 'Mathematics, by training; anthropology, by commission. Terra is my field site. The grasshopper was a disguise. I see it has not survived the local architecture.'" {
+    Retract state(hopper, disguised). Assert state(hopper, revealed).
+  }
+
+  Kind copper_contact_kind "the copper contact" is gear worth 0 weighing 0 described "A short strip of copper with three spring-fingers, scraped bright at the tips. Its proportions look deliberate.".
+  Item copper_contact "the copper contact" is copper_contact_kind at landing.
+  Observe contact_marker at landing when true "A short copper strip lies in the grass under a fallen survey marker, its three spring-fingers worn but unbroken.".
+
+  Topic hopper_contact with hopper "Give Neri the copper contact" when state(hopper, revealed) and holding(party, copper_contact_kind) and state(ship, waiting) once {
+    Says "Neri turns the strip over twice. 'Yes. This is the bit I could not reproduce. The replicator makes copper; it does not make this spring. I came down to resupply, and instead spent three days measuring an empty socket.' He fits the contact into the ship. The lights wake one by one. 'You have saved me another week of arithmetic. The Moon is six days from here, if you would care to see where I live.'".
+    On discuss { Assert state(ship, ready). Spend copper_contact_kind from actor. }
+  }
+
+  Observe moon_arrival at moon_shelf when true "The ship settles on a plain of grey dust. Six days have passed since the Numbered House slipped behind you. Ahead, a low city catches the Earthlight in thousands of glass facets.".
+  Person moon_king "the Moon-King" at moon_shelf {
+    Role "king of the moon-men, of the grasshopper-folk". Level 8. Peaceable. Pronouns he.
+    Greets "The Moon-King waits beside the landing ground in a mantle of silver mesh. His antennae lift when he sees Neri. 'You have brought company from Terra,' he says. 'Welcome. We have been arguing about your roads for a century.'".
+  }
+  Topic king_people with moon_king "Ask the Moon-King about his people" when true once {
+    Says "'Moon-men, the Terrans say,' he says. 'Though we are all grasshopper-folk, and no one here has ever thought that contradicted it. Neri studies Earth because we left before its histories began. Tell me what you have learned of it.'".
+  }
+}

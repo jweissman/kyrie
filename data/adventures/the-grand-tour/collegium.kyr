@@ -56,6 +56,11 @@ Module sennet "The Grand Tour" {
     Greets "A small gentleman in a frock-coat with dust in all its creases comes out from behind a cabinet with a feather duster. 'Cole. Curator. Two centuries of the Tour, and not one Tourist in fifty looks at any of it.' He dusts a bell jar. 'They look at the labels, to see whose name is on it.'".
     Greets again "'Ah,' says Dr. Cole, and dusts something, and the something is a medal he has never dusted before. 'Two centuries of the Tour, and you are the first Tourist to come back and ask a second question. I took the liberty of putting it in the catalogue.'".
   }
+  Discovery cole_moonship "Dr. Cole's catalogue says the Numbered House's green ship had a missing copper contact. Its owner was a grasshopper mathematician studying old Terra; the Moon was six days away, and no return was recorded.".
+  Topic cole_ship_note with cole "Ask Dr. Cole about the copper contact from the Numbered House" when knows(actor, moonship_note) once {
+    Says "Dr. Cole turns the card over. 'The back is better. A visitor called the owner a grasshopper, then corrected himself: a mathematician on an anthropological mission to Terra. The ship was no relic: one spring in its contact had stranded it. The note says six days to the Moon. The return column is blank.'".
+    On discuss { Assert knows(actor, cole_moonship). }
+  }
   Relation emberFreed(place). Relation coleAgrees(group). Relation emberAsked(group).
   Discovery ember_alive "The ember in Cabinet Fourteen of the Museum of the Tour is a living child of the Hour Court, carried off in a warming-pan by Thomas Mottram in 1210. Dr. Cole has learned a little of its sparks: it asks whether it is the next hour yet.".
   Discovery ember_ways "Dr. Cole cannot give up the ember; it is the Museum's, or the Mottrams' in law, and a Mottram could take it back. The Rector will not. He has said, looking away from the lock on Cabinet Fourteen, that he always goes home at seven.".

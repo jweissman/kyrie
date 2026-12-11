@@ -135,6 +135,11 @@ Module season "The Patient Star" {
     Role "a young rider". Ancestry human. Calling ranger. Peaceable. Pronouns he. Manner cheerful.
   }
   Initially Set hire(ezh) to 2.
+  Discovery ezh_ship_tale "Ezh rode to the Numbered House on the old road. He saw a grasshopper beside a green ship with dead lights; its owner needed a three-fingered copper spring and said the Moon was six days away.".
+  Topic ezh_ship with ezh "Ask Ezh about the green ship on the old road" when travelsWith(ezh, actor) once {
+    Says "Ezh looks up from his saddle. 'I rode south two winters ago, under the brass doors of the Landing. A grasshopper sat on the milestone beside a green ship with dead lights. He said the ship was his, and that he needed a three-fingered copper spring. He could reach the Moon in six days, he said. I thought it a joke until one lamp came on while I was riding away.'".
+    On discuss { Assert knows(actor, ezh_ship_tale). }
+  }
   Discovery moot_count "The Split Ear moot song's beat: the count the drum at the fair was playing when the Sixty were held.".
   Person halu "Halu" at last_hour {
     Role "a woman of the old people, speaking Old Seridan". Ancestry human. Peaceable. Pronouns she.
