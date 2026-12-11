@@ -1139,3 +1139,24 @@ Feature: Rows, lenses and the frame
     Status: open (13 Dec)
     How: a census of the name on the frames of the golden walk
     When: M22-beta, Game
+
+  @OR-8550 @P1 @defect
+  Scenario: The way back says where it goes, and stands last
+    Wanted: "The way back" is ambiguous and can lead in a circle. Acceptance: its label names where it takes the company; it never leads to where the company just came from in a loop; it stands last of the four | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Status: open (13 Dec)
+    How: the way back's label from its destination; a walk that follows it twice and is not where it began
+    When: M22-beta, Game
+
+  @OR-8551 @P1 @defect
+  Scenario: Gold leads somewhere, never in circles
+    Wanted: Gold led the owner back to the shrine of Danu with nothing there, then elsewhere; and back and forth between the barrow and the standing stones three times (tazegoze, a warrior of origin map, day 2). Acceptance: a gold-follower on that life reaches what the gold promised, never the same two places three times; an aim whose gold has nowhere to lead says so | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Status: open (13 Dec)
+    How: the gold-follower (test/support/gold-follower) on tazegoze to day 2, its places visited counted; the circling's cause found and fixed at the aim's route
+    When: M22-beta, Game
+
+  @OR-8553 @P1 @requirement
+  Scenario: The crystal ball says what a long session needs
+    Wanted: Some acts took a really long time (one of 11.2 s in 214 decisions, median 218 ms), and the crystal ball said neither which nor why. Acceptance: it names the slowest acts with their parts (engine, screen, telling, page, the crossing), the decisions' median by stretch of the session (the trend), and the worker's heap | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Status: open (13 Dec)
+    How: the oracle's report (Oracle) and the page's timings (Timings), each act kept with its id
+    When: M22-beta, Game

@@ -378,4 +378,7 @@ Feature: Lore, history and the codex
       sections and groups nested; a navigational read from the question walks 2,475 pages of the frame, reaches every
       member and has no dead end. Also proved by › has no dead end: every page its way back, and every way back leads
       home to the question
+
+    Status: open (13 Dec)
+    How: with OR-8504 (the encyclopedia agent's round 2)
     When: M22-beta, Game
