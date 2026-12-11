@@ -441,9 +441,15 @@ Feature: Spellcasting
       cast figments, and simulacrum the ladder's top (OR-8573). Minor image is in the catalog today marked unsupported
       ("Summoning with the phantasmal aspect is not modelled") | the lead's research of 14 December (doc/design/research-2026-12-14-light-sound.md), for the
       owner's Fun Friday light and sound magic
-    Status: open (14 Dec)
-    How: the relation and its duration in the shared rules; ghost sound and silent image as the first two; held by a
-      fragment like test/small/two-sense-labyrinth, its walls cast
+    Spec: test/small/figments.test.ts
+    In: a figment, by the senses it fools
+    Test: is just as it seems to a sense it fools, and seen through by one it does not, the way it hid opened
+    Status: closed (14 Dec, figment-1214): data/rules/figments.kyr, a shared package a module names (StandardRules'
+      names, not every world's): fools(thing, sense) of sight, hearing and touch; tried by probing's looking,
+      listening, prodding or pushing, a figment is seen through by a sense it does not fool (seenThrough, kept), its
+      tries withdrawn, and a way opening on it opens; tried by a sense it fools, it is just as it seems; one fooling
+      every sense is not seen through by trying. The spells that cast a figment, and the SRD's disbelief, split to
+      OR-8588
     When: M23, Game
 
   @OR-8586 @P3 @direction
@@ -454,4 +460,14 @@ Feature: Spellcasting
       can begin in a spell's side effect | the lead's research of 14 December (doc/design/research-2026-12-14-light-sound.md; OR-8573)
     Status: open (14 Dec)
     When: M24, Game
+
+  @OR-8588 @P2 @requirement
+  Scenario: A figment cast: ghost sound and silent image, and the SRD's disbelief
+    Wanted: The illusions as spells that make a figment where they are cast (data/rules/figments.kyr's fools, OR-8585):
+      ghost sound fooling hearing alone and silent image sight alone, then minor and major image; lasting their
+      duration and gone after it; and the SRD's disbelief, a Will save when a figment is interacted with, for one that
+      fools every sense. The engine's part: a spell's effect making a thing in the world, which today's effects
+      (apply, remove, gain, learn) cannot | split from OR-8585 (14 Dec)
+    Status: open (14 Dec)
+    When: M23, Game
 

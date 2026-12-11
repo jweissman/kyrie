@@ -1,0 +1,21 @@
+Module figments "Figments: illusions, by the senses they fool" {
+  // An illusion as the SRD makes one (OR-8585; the lead's research of 14 December,
+  // doc/design/research-2026-12-14-light-sound.md): a thing that fools the senses it was made for and no other. Ghost
+  // sound fools hearing alone, silent image sight alone, minor image both, major image every sense; the Hologram
+  // Mage's simulacrum is the ladder's top (OR-8573). Tried by a way whose sense it does not fool (probing's looking, listening, prodding and
+  // pushing), it is seen through, as the SRD's illusions are by whoever interacts with them, and stays so.
+  Kind sense. Entity sight: sense "sight". Entity hearing: sense "hearing". Entity feeling: sense "touch".
+  Relation fools(entity, sense). Relation senseOf(verb, sense). Relation seenThrough(entity).
+  Initially Assert senseOf(looking, sight). Initially Assert senseOf(listening, hearing).
+  Initially Assert senseOf(prodding, feeling). Initially Assert senseOf(pushing, feeling).
+  // A figment can be tried in every way a sense has, whatever its author placed it as, until it is seen through.
+  Rule figment_tried when fools(?t, ?f) and senseOf(?w, ?s) and not suits(?t, ?w) and not seenThrough(?t) {
+    Assert probeable(?t). Assert suits(?t, ?w). Assert answers(?t, ?w). }
+  // Tried by a sense it does not fool, it is seen through.
+  Rule seen_through when tried(?t, ?w) and senseOf(?w, ?s) and fools(?t, ?f) and not fools(?t, ?s)
+    and not seenThrough(?t) says "It is not there: what fooled one sense could not fool this one." {
+    Assert seenThrough(?t). }
+  // Seen through, it is nothing to try: what was there is not.
+  Rule nothing_there when seenThrough(?t) and suits(?t, ?w) and senseOf(?w, ?s) { Retract suits(?t, ?w). }
+  Goal false.
+}

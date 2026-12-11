@@ -154,6 +154,7 @@ import kept from '../../ratchets.json';
 // +1: the two-sense labyrinth, each wall lying to one sense, on the kernel (feel-1214, OR-8573).
 // +1: whoever joins the company told once, on the kernel, and a spell learned, on the fantasy (spine-1214, OR-8574,
 // OR-8575).
+// +1: a figment seen through by a sense it does not fool, on the figments (figment-1214, OR-8585).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

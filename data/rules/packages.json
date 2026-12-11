@@ -56,6 +56,9 @@
       "care": "quality, by_one, companion: what a card teaches, kept (endow); the Hermit's companions counted",
       "belongings": "wearing: the card worn is a table's leader"
     },
-    "bonds": {}
+    "bonds": {},
+    "figments": {
+      "probing": "looking, listening, prodding, pushing: the ways a figment is tried"
+    }
   }
 }
