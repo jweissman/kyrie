@@ -1,6 +1,9 @@
 import { RuleConstants } from '../ports/rule-constants';
+import { Callings } from '../ports/callings';
+import { Traits } from '../ports/traits';
+import { CharacterFacts } from '../rules/character-facts';
+import { Identities } from '../rules/identities';
 import type { ItemCatalog } from '../item-catalog';
-import { Canon } from '../canon/canon';
 import { Content } from '../content';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
@@ -209,7 +212,7 @@ export class CharacterSheets {
   // A gift by name and what it does, the name said once: a gift whose one perk is called as it is ("Lamplit eye:
   // +2 to searching") already begins with it (OR-258).
   private static gift(id: string): string {
-    const trait = Canon.traits[id], name = trait?.name ?? id;
+    const trait = Traits.table()[id], name = trait?.name ?? id;
     const modifiers = MechanicsText.modifiers(trait?.modifiers ?? {});
     const perks = (trait?.perks ?? []).filter(p => p.environment || p.weapon || p.triggers || p.bonuses)
       .map(p => PerkText.of(p));
@@ -221,7 +224,7 @@ export class CharacterSheets {
   // What a specialist is, by its school or domain: a cleric of the death domain prays curses and drains, which the
   // Bushweald play met under nothing but the calling's "Prayers that heal and protect".
   private static specialty(c: Creature): Pick<CharacterSheet, 'specialty'> {
-    const t = (c.traits ?? []).map(id => Canon.traits[Canon.resolve('traits', id)]).find(x => x?.spellAccess);
+    const t = (c.traits ?? []).map(id => Traits.table()[Identities.given.resolve('traits', id)]).find(x => x?.spellAccess);
     const access = t?.spellAccess, of = access?.domain ?? access?.school;
     return t && access && of && of !== 'all' ? { specialty: { name: t.name, about: t.description ?? '', of,
       prayers: access.tradition === 'divine' } } : {};
@@ -252,7 +255,7 @@ export class CharacterSheets {
       // What they can carry, and what they do (Burden: ten and twice their strength; a belt, a card of Summer, a perk
       // that raises it showed nowhere on the sheet: the sheet census's capacity, OR-8179).
       { label: 'Can carry', value: `${Burden.capacity(catalog, c)}, carrying ${Burden.load(catalog, c)}` },
-      { label: 'Each level adds', value: `1d${Canon.classes[c.classId ?? '']?.hitDie ?? 6}`
+      { label: 'Each level adds', value: `1d${Callings.table()[c.classId ?? '']?.hitDie ?? 6}`
         + `${Fighting.statMod(c.base.constitution) ? ` ${this.signed(Fighting.statMod(c.base.constitution))}` : ''}`
         + ' hit points' }];
   }
@@ -324,7 +327,7 @@ export class CharacterSheets {
   static readonly harms: Record<string, string> = MechanicsText.harms;
   // The skills the member brings, where each comes from, and what a check on it adds.
   static skills(catalog: ItemCatalog, c: Creature): SkillRow[] {
-    return Object.entries(Canon.skills).filter(([id]) => PartyCapabilities.brings(catalog, id, c))
+    return Object.entries(CharacterFacts.given.skills()).filter(([id]) => PartyCapabilities.brings(catalog, id, c))
       .map(([id, s]) => ({ id, name: s.name, text: s.description, from: this.from(c, id),
         ...s.means ? { means: true } : {},
         ...Checks.qualities[id] ? { check: Checks.total(catalog, c, id) } : {} }));
@@ -333,7 +336,7 @@ export class CharacterSheets {
     if ((c.state.skills ?? []).includes(id)) { return 'taken up'; }
     if (Overlays.skills(c).includes(id)) { return 'background'; }
     if (PartyCapabilities.gifted(id, c)) { return 'sign'; }
-    return (Canon.classes[c.classId ?? '']?.skills ?? []).includes(id) ? 'calling' : 'gear';
+    return (Callings.table()[c.classId ?? '']?.skills ?? []).includes(id) ? 'calling' : 'gear';
   }
   // A level's development: what is left to spend, and each way of spending it with what it would change; where the
   // engine offers it now, the command that spends it (`offered`: the member's commands, by id), and where it does
@@ -357,18 +360,18 @@ export class CharacterSheets {
     after.base[q]++;
     const changes = this.compare(catalog, c, after);
     // Every check resting on the quality moves together: its modifier, before any training.
-    const resting = Object.entries(Checks.qualities).filter(([id, at]) => at === q && Canon.skills[id])
+    const resting = Object.entries(Checks.qualities).filter(([id, at]) => at === q && CharacterFacts.given.skills()[id])
       .map(([id]) => id);
     const [was, now] = [c.base[q], after.base[q]].map(score => Math.floor((score - 10) / 2));
     if (resting.length && was !== now) {
-      changes.push(`Checks on ${this.list(resting.map(id => Canon.skills[id]!.name.toLowerCase()))}: `
+      changes.push(`Checks on ${this.list(resting.map(id => CharacterFacts.given.skills()[id]!.name.toLowerCase()))}: `
         + `${this.signed(was!)} → ${this.signed(now!)}`);
     }
     return { kind: 'quality', id: q, name: this.names[q], text: `${c.base[q]} → ${c.base[q] + 1}`,
       changes: changes.length ? changes : ['Nothing yet: the next point after it will tell'] };
   }
   private static skill(catalog: ItemCatalog, c: Creature, id: string): DevelopmentOption {
-    const after = structuredClone(c), skill = Canon.skills[id]!;
+    const after = structuredClone(c), skill = CharacterFacts.given.skills()[id]!;
     after.state.skills = [...after.state.skills ?? [], id];
     return { kind: 'skill', id, name: skill.name, text: skill.description,
       changes: [`A check on it: ${this.signed(Checks.total(catalog, c, id))} → ${this.signed(Checks.total(catalog, after, id))}`] };

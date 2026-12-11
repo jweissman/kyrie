@@ -1,5 +1,7 @@
 import type { Creature, ItemInstance } from '../creature';
-import { Canon } from '../canon/canon';
+import { Callings } from '../ports/callings';
+import { CharacterFacts } from '../rules/character-facts';
+import { Identities } from '../rules/identities';
 import { Overlays } from '../overlays';
 import type { ItemCatalog } from '../item-catalog';
 
@@ -19,11 +21,11 @@ export class ItemStow {
   // What a journey uses up that the catalog does not call consumable: food, fire, the means of a camp.
   private static readonly supplies = new Set(['rations', 'firewood', 'bedroll', 'flask', 'waterskin', 'lamp_oil']);
   private static packed(catalog: ItemCatalog, c: Creature, kind: string): string {
-    const calling = c.classId ? Canon.classes[Canon.resolve('classes', c.classId)] : undefined;
+    const calling = c.classId ? Callings.table()[Identities.given.resolve('classes', c.classId)] : undefined;
     if (Overlays.classGear(catalog, c).includes(kind)) {
       return `Packed when you set out: ${calling ? `${this.an(calling.name.toLowerCase())}'s` : 'your'} kit.`;
     }
-    const life = c.backgroundId ? Canon.backgrounds[c.backgroundId] : undefined;
+    const life = c.backgroundId ? CharacterFacts.given.backgrounds()[c.backgroundId] : undefined;
     return life ? `Yours from your days as ${this.an(life.name.toLowerCase())}.` : 'Yours when you set out.';
   }
   // "an explorer", not "a explorer" (round 5).

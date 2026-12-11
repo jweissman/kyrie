@@ -1,4 +1,5 @@
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
+import { CharacterFacts } from '../rules/character-facts';
 import { Narration, type Tidied } from './narration';
 import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
@@ -13,7 +14,6 @@ import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../campaign/fictional-time';
 import { type Operator, type Predicate, ObservationText } from 'kyr-lang';
-import { Canon } from '../canon/canon';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words';
@@ -189,7 +189,7 @@ export class ActionFeedbackView {
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
       const o = this.observation(campaign, p.id);
       if (!o?.teaches || !learned.has(o.teaches)) { return []; }
-      const credit = FeedbackSights.credit(campaign, o.when, s => Canon.skills[s]?.name);
+      const credit = FeedbackSights.credit(campaign, o.when, s => CharacterFacts.given.skills()[s]?.name);
       return [{ id: p.id, text: p.text }, ...credit ? [{ id: `${p.id}:credit`, text: credit, credit: true as const }] : []];
     });
   }

@@ -1,6 +1,6 @@
 import type { ItemCatalog } from '../item-catalog';
+import { CharacterFacts } from '../rules/character-facts';
 import { LevelDrain } from '../rules/level-drain';
-import { Canon } from '../canon/canon';
 import { Battle } from '../battle';
 import { Beside } from '../campaign/beside';
 import { ArrivingBeside } from '../campaign/arriving-beside';
@@ -429,7 +429,7 @@ export class DangerSense {
     // One who is of a people is spoken of as they are, as a band is: not "it"; one person alone, by name ("Sir Hamo
     // Ashdown is more than you can take", where a challenge to single combat had read "They are more than the company
     // can take" to one who had come alone).
-    const people = foes.length > 1 || foes.some(f => !!Canon.ancestries[f.raceId]);
+    const people = foes.length > 1 || foes.some(f => !!CharacterFacts.given.ancestries()[f.raceId]);
     const one = foes.length === 1 && people ? foes[0]!.name.split(', ')[0] : undefined;
     const they = one ? `${one} is` : people ? 'they are' : 'it is', them = one ?? (people ? 'them' : 'it');
     // Alone, a fight lost is the end of the game, so "likely" is three in four, not three in five (a lone warrior told

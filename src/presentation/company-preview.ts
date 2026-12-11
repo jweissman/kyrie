@@ -1,5 +1,8 @@
-import { Canon } from '../canon/canon';
 import { Overlays } from '../overlays';
+import { Callings } from '../ports/callings';
+import { Traits } from '../ports/traits';
+import { CharacterFacts } from '../rules/character-facts';
+import { Identities } from '../rules/identities';
 import type { CreatureGenerationContext } from '../content';
 import { Formations } from '../rules/formations';
 import { PerkText } from './perk-text';
@@ -17,12 +20,12 @@ export interface MemberPreview {
 export class CompanyPreview {
   static readonly heard: Record<string, string> = { tavern: 'taproom', temple: 'shrine', market: 'market', road: 'road' };
   static member(c: CreatureGenerationContext, catalog: ItemCatalog): MemberPreview {
-    const klass = Canon.classes[Canon.resolve('classes', c.classId ?? '')];
+    const klass = Callings.table()[Identities.given.resolve('classes', c.classId ?? '')];
     const background = c.backgroundId && Overlays.has(c.backgroundId) ? Overlays.get(c.backgroundId) : undefined;
     const skills = [...(klass?.skills ?? []).map(id => ({ id, from: klass!.name })),
       ...(background?.skills ?? []).map(id => ({ id, from: background!.name }))]
       .filter((s, i, all) => all.findIndex(o => o.id === s.id) === i)
-      .map(s => ({ ...s, name: Canon.skills[s.id]?.name ?? s.id }));
+      .map(s => ({ ...s, name: CharacterFacts.given.skills()[s.id]?.name ?? s.id }));
     return { calling: klass?.name ?? '', practice: klass?.practice ?? klass?.description ?? '',
       skills, gear: (background?.gear ?? []).map(g => catalog.find(g)?.name ?? g),
       ...(background?.contact ? { contact: `an old friend who hears ${this.heard[background.contact.channel]} news` } : {}),
@@ -36,7 +39,7 @@ export class CompanyPreview {
     covered: { name: string; who: string[] }[]; missing: string[];
   } {
     const members = party.map(c => ({ name: c.name ?? '', preview: this.member(c, catalog) }));
-    const covered = this.telling.map(id => ({ id, name: Canon.skills[id]?.name ?? id,
+    const covered = this.telling.map(id => ({ id, name: CharacterFacts.given.skills()[id]?.name ?? id,
       who: members.filter(m => m.preview.skills.some(s => s.id === id)).map(m => m.name) }));
     return { covered: covered.filter(c => c.who.length).map(({ name, who }) => ({ name, who })),
       missing: covered.filter(c => !c.who.length).map(c => c.name.toLowerCase()) };
@@ -48,11 +51,11 @@ export class CompanyPreview {
         needs: `Make ${party[n.spare[0]!]?.name || 'one companion'} ${this.a(n.missing[0]!)}` })) };
   }
   private static formation(id: string): FormationPreview {
-    const t = Canon.traits[id]!;
+    const t = Traits.table()[id]!;
     return { id, name: t.name, perks: (t.perks ?? []).map(p => PerkText.of(p)) };
   }
   private static a(id: string): string {
-    const name = (Canon.classes[id]?.name ?? Canon.ancestries[id]?.name ?? id).toLowerCase();
+    const name = (Callings.table()[id]?.name ?? CharacterFacts.given.ancestries()[id]?.name ?? id).toLowerCase();
     return `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
   }
 }

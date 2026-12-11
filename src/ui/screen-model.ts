@@ -1,4 +1,6 @@
 import { PresentationResources } from '../ports/presentation-resources';
+import { Traits } from '../ports/traits'; import { Abilities } from '../ports/abilities';
+import { CharacterFacts } from '../rules/character-facts'; import { Identities } from '../rules/identities';
 import { Band } from './band'; import { Costs } from '../costs';
 import { Emblems } from '../presentation/emblems'; import { EncyclopediaEntry } from './encyclopedia-entry';
 import { CharacterSheets } from '../presentation/character-sheet'; import { Itineraries } from '../presentation/itinerary';
@@ -9,8 +11,7 @@ import { MechanicsText } from '../presentation/mechanics-text';
 import { AbilityRows } from './ability-rows'; import { SpellSchools } from '../presentation/spell-schools';
 import { Portraits } from './portraits'; import { Treasure } from '../presentation/treasure'; import { Owed } from '../presentation/owed'; import { BackgroundCatalog } from '../rules/background-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
-import { Canon } from '../canon/canon'; import { Bodies } from '../ports/bodies';
-import { Content } from '../content';
+import { Bodies } from '../ports/bodies'; import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
 import type { ItemCatalog } from '../item-catalog';
 import { FictionalTime } from '../campaign/fictional-time'; import { ScreenPurse } from './screen-purse';
@@ -22,8 +23,7 @@ import { CompanyRecall } from '../presentation/company-recall'; import { DangerS
 import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { ChartModel } from '../presentation/chart-model'; import { Carriers } from '../presentation/carriers';
-import { CarriedFlame } from './carried-flame';
-import { WornSlots } from '../presentation/worn-slots';
+import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
@@ -203,7 +203,7 @@ export class ScreenModel {
   // What a spell or technique does, in its own words and then in the rules' terms.
   // Why a choice cannot be made: the skill it needs, and anything else that would do, which the company lacks.
   static tell(this: void, id: string): string | undefined {
-    const ability = Content.abilities.find(a => a.id === id), feat = Canon.traits[id];
+    const ability = Content.abilities.find(a => a.id === id), feat = Traits.table()[id];
     // A feat: what each of its perks does, and the abilities it brings.
     if (!ability && feat?.category === 'feat') {
       const perks = (feat.perks ?? [{ name: feat.name, description: '', modifiers: feat.modifiers }]).map(p => PerkText.of(p));
@@ -212,7 +212,7 @@ export class ScreenModel {
       return [...perks, brings.length ? `Brings ${brings.join(', ')}.` : ''].filter(Boolean).join(' ');
     }
     if (!ability) { return undefined; }
-    const prose = Canon.abilities[id]?.effects ? ability.description : '';
+    const prose = Abilities.of(id)?.effects ? ability.description : '';
     return [prose, MechanicsText.full(ability)].filter(Boolean).join(' ');
   }
   // Things standing on a passage from here (a door, a ladder) are acted on from that exit.
@@ -292,7 +292,7 @@ export class ScreenModel {
     if (p.type === 'group') {
       const member = p.members?.[0];
       // Anyone of a people (an ancestry, whether or not a player may be one) is a person; anything else a creature.
-      const playable = member && (!!Canon.ancestries[member.raceId]
+      const playable = member && (!!CharacterFacts.given.ancestries()[member.raceId]
         || (Content.playableRaces as string[]).includes(member.raceId));
       // A person's ancestry is in their look; their note is what is going on with them (a creature's, what it is).
       // A creature that keeps the peace (a dog on a doorstep, a goat on a tether) is an animal about the place, not a
@@ -356,7 +356,7 @@ export class ScreenModel {
   // The formations the company was formed as: every member holds them, so the first living one says.
   private static formations(campaign: Campaign): Screen['formations'] {
     const ids = campaign.readout.partyIds, member = campaign.readout.creatures.find(c => ids.includes(c.id));
-    return (member?.traits ?? []).map(id => Canon.traits[Canon.resolve('traits', id)]).filter(t => t?.category === 'party')
+    return (member?.traits ?? []).map(id => Traits.table()[Identities.given.resolve('traits', id)]).filter(t => t?.category === 'party')
       .map(t => ({ name: t!.name, perks: (t!.perks ?? []).map(p => PerkText.of(p)) }));
   }
   // Where they stand is unlit or not: a flame borne burns there, and is put out and carried elsewhere (OR-8008).
@@ -371,7 +371,7 @@ export class ScreenModel {
       const own = campaign.readout.creatures.find(c => c.id === m.id)?.likeness, met = own ? undefined
         : Portraits.met(campaign, ref), likeness = own ?? met;
       const portraits = PresentationResources.companyPortraits(), likenesses = PresentationResources.likeness();
-      const pronoun = ref ? portraits.said(campaign.world, ref) : undefined, trade = Canon.backgrounds[m.backgroundId ?? ''];
+      const pronoun = ref ? portraits.said(campaign.world, ref) : undefined, trade = CharacterFacts.given.backgrounds()[m.backgroundId ?? ''];
       const background = trade && BackgroundCatalog.called(trade, pronoun);
       const face = portraits.member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));

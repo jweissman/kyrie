@@ -1,5 +1,10 @@
-import { Canon } from '../canon/canon';
 import { FirstSpells } from './first-spells';
+import { Callings } from '../ports/callings';
+import { Traits } from '../ports/traits';
+import { CharacterFacts } from '../rules/character-facts';
+import { Abilities } from '../ports/abilities';
+import { Identities } from '../rules/identities';
+import type { CharacterClass } from '../rules/catalog-schema';
 import { Words } from '../presentation/words';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
@@ -44,7 +49,7 @@ export class CreationEntries {
   // callings: the catalog's, which name the callings open to it and the ways shut to it.
   static people(a: Catalog['ancestries'][number], callings: Calling[] = []): CreationEntry | undefined {
     return CreationEntries.once(`ancestry:${a.id}`, () => {
-      const found = a.entry, traits = Canon.ancestries[a.id]?.traits ?? [];
+      const found = a.entry, traits = CharacterFacts.given.ancestries()[a.id]?.traits ?? [];
       if (!found) { return undefined; }
       const ways = callings.flatMap(c => c.specializations);
       const shut = a.forbids.map(t => ways.find(w => w.id === t)?.name ?? t);
@@ -63,9 +68,9 @@ export class CreationEntries {
   // (OR-2513): its six, its statbox's lines, its levels and its ways, and its words under their heads.
   static calling(c: Calling): CreationEntry | undefined {
     return CreationEntries.once(`class:${c.id}`, () => {
-      const found = c.entry, k = Canon.classes[c.id];
+      const found = c.entry, k = Callings.table()[c.id];
       if (!found || !k) { return undefined; }
-      const knows = k.abilities.map(a => Canon.resolve('abilities', a)).filter(a => a !== 'defend');
+      const knows = k.abilities.map(a => Identities.given.resolve('abilities', a)).filter(a => a !== 'defend');
       // What its later levels bring in kind, as its page sets them out (the reference's, OR-2513).
       const later = (found.levels ?? []).slice(1).flatMap(l => l.gains.map(g => `${g} (${l.level})`));
       const plain = c.armour === 'clothing' ? 'no armour' : c.armour === 'any armour' ? c.armour : undefined;
@@ -85,8 +90,8 @@ export class CreationEntries {
   }
   // Where a calling's first spells come from a way chosen next (a god's domain, a mage's art), so it is said: the
   // cleric's card listed no prayer under "Prayers of the god they are sworn to" (OR-256, the first cold play's P25).
-  private static given(k: NonNullable<(typeof Canon.classes)[string]>): string {
-    const way = (k.specializations ?? []).map(t => Canon.traits[t]?.spellAccess).find(Boolean);
+  private static given(k: CharacterClass): string {
+    const way = (k.specializations ?? []).map(t => Traits.table()[t]?.spellAccess).find(Boolean);
     if (!way) { return ''; }
     return way.tradition === 'divine' ? 'Its first prayers are its god\'s, chosen next.'
       : 'More first spells come with its art, chosen next.';
@@ -96,10 +101,11 @@ export class CreationEntries {
   // calling it is kept for.
   static trade(b: Catalog['backgrounds'][number]): CreationEntry {
     return CreationEntries.once(`background:${b.id}`, () => {
-      const skills = (Canon.backgrounds[b.id]?.skills ?? []).map(s => Canon.skills[s]?.name ?? s);
+      const known = CharacterFacts.given.skills();
+      const skills = (CharacterFacts.given.backgrounds()[b.id]?.skills ?? []).map(s => known[s]?.name ?? s);
       const facts: [string, string][] = [...skills.length ? [['Brings', skills.join(', ')] as [string, string]] : [],
         ...b.gear.length ? [['Carries', Words.upper(b.gear.join(', '))] as [string, string]] : [],
-        ...b.calling ? [['For', `${Canon.classes[b.calling]?.name ?? b.calling} only`] as [string, string]] : []];
+        ...b.calling ? [['For', `${Callings.table()[b.calling]?.name ?? b.calling} only`] as [string, string]] : []];
       return { play: [CreationEntries.stats(b.qualities), ...b.coin ? [`${b.coin} coin`] : []].filter(Boolean).join(' · '),
         facts, rules: [] };
     })!;
@@ -109,7 +115,7 @@ export class CreationEntries {
   }
   // A gift by birth by its name and what it does: its rule, where the rules say it shortly, else its words.
   private static trait(id: string): Row {
-    const t = Canon.traits[id], name = t?.name ?? id;
+    const t = Traits.table()[id], name = t?.name ?? id;
     // A modifier in plain words ("foes need 1 more to hit you", not "1 harder to hit": CardLines.plain).
     const modifiers = CardLines.plain(MechanicsText.modifiers(t?.modifiers ?? {})).map((x, i) => i ? x.replace(/\.$/, '')
       .replace(/^./, c => c.toLowerCase()) : x.replace(/\.$/, ''));
@@ -123,7 +129,7 @@ export class CreationEntries {
   }
   // A first ability by its name and the first clause of its words; a spell with the emblem of what it is for.
   private static ability(id: string): Row {
-    const a = Canon.abilities[id], words = a?.description ?? '';
+    const a = Abilities.of(id), words = a?.description ?? '';
     const line = /^[^:;.,]+/.exec(words)?.[0]?.trim() ?? words;
     const emblem = a?.spell ? FirstSpells.spell(id).kind : undefined;
     const name = a ? a.unsupported ? `${a.name} (not playable)` : a.name : id;

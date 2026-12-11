@@ -1,5 +1,8 @@
-import { Canon } from '../canon/canon';
 import { Content } from '../content';
+import { Callings } from '../ports/callings';
+import { Traits } from '../ports/traits';
+import { Abilities } from '../ports/abilities';
+import { Identities } from '../rules/identities';
 import type { Trait } from '../rules/catalog-schema';
 import { SpellSelection } from '../rules/spell-selection';
 import { SpellKinds } from '../presentation/spell-kinds';
@@ -19,7 +22,7 @@ export class FirstSpells {
     'move', 'craft'];
   // The spells a calling teaches of its own, whatever its school (a mage's Light, a bard's two).
   static own(classId: string): string[] {
-    return (Canon.classes[Canon.resolve('classes', classId)]?.abilities ?? []).filter(a => Canon.abilities[a]?.spell);
+    return (Callings.table()[Identities.given.resolve('classes', classId)]?.abilities ?? []).filter(a => Abilities.of(a)?.spell);
   }
   // The picks a specialist of the calling sets out with: legal by SpellSelection, or this throws.
   static picks(id: string, own: string[]): string[] {
@@ -51,14 +54,14 @@ export class FirstSpells {
     return [...new Set([...cantrips, ...own, ...picks])].map(s => this.spell(s, own.includes(s)));
   }
   private static trait(id: string): Trait {
-    const t = Canon.traits[id];
+    const t = Traits.table()[id];
     if (!t?.spellAccess) { throw new Error(`${id} opens no spells`); }
     return t;
   }
   // A spell as creation shows it: what it does in a line and in whole, read from its effects (an inherited description
   // had said 1d3 where Magic Missile rolls 1d4), what its conditions do, and its emblem.
   static spell(id: string, owned = false): FirstSpell {
-    const a = Content.abilities.find(x => x.id === id), c = Canon.abilities[id];
+    const a = Content.abilities.find(x => x.id === id), c = Abilities.of(id);
     if (!a || !c) { throw new Error(`No spell ${id}`); }
     return { id, name: c.name, line: SpellLines.of(a), does: SpellLines.of(a, true), rules: SpellLines.rules(a),
       level: a.spell?.level ?? 0, kind: SpellKinds.emblem(a), ...owned ? { own: true } : {} };

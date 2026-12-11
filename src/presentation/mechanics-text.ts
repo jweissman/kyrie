@@ -1,4 +1,7 @@
 import { RuleConstants } from '../ports/rule-constants';
+import { Traits } from '../ports/traits';
+import { Abilities } from '../ports/abilities';
+import { Bodies } from '../ports/bodies';
 import { Lasting, type Duration } from '../rules/lasting';
 import { Conditions } from '../ports/conditions';
 import { Spellcasting } from '../rules/spellcasting';
@@ -93,10 +96,10 @@ export class MechanicsText {
         case 'damage': return `${amount} ${e.damageType} damage to ${to}`;
         case 'heal': return `heal ${to} for ${amount}`;
         case 'revive': return `raise ${to} with ${e.percent ? `${e.percent}% of their health` : `${amount} health`}`
-          + `${e.traits?.length ? `, ${e.traits.map(t => Canon.traits[t]?.name.toLowerCase() ?? t).join(' and ')} now` : ''}`;
+          + `${e.traits?.length ? `, ${e.traits.map(t => Traits.table()[t]?.name.toLowerCase() ?? t).join(' and ')} now` : ''}`;
         case 'random': return `on ${to}, one of these, drawn at random: ${MechanicsText.inner(e.effects, actor)}`;
         case 'cycle': return `on ${to}, each the next of these in turn: ${MechanicsText.inner(e.effects, actor)}`;
-        case 'cast': return `${Canon.abilities[e.ability]?.name ?? e.ability}, at no cost`;
+        case 'cast': return `${Abilities.of(e.ability)?.name ?? e.ability}, at no cost`;
         case 'drain': return `drain ${amount} health from ${to}`;
         case 'enervate': return `take ${amount === '1' ? 'a level' : `${amount} levels`} from ${to}, until a restoration`;
         case 'defend': return 'guard until your next turn';
@@ -109,7 +112,7 @@ export class MechanicsText {
           : (e.pattern ?? 'what holds them').toLowerCase().split('|').join(', ').replace(/, ([^,]*)$/, ' or $1')} on ${to}`;
         case 'kill': return `slay ${to}`;
         case 'gain': return `give ${to} ${amount} ${e.resource}`;
-        case 'learn': return `teach ${to} ${Canon.abilities[e.ability]?.name ?? e.ability}`;
+        case 'learn': return `teach ${to} ${Abilities.of(e.ability)?.name ?? e.ability}`;
         case 'summon': return MechanicsText.summon(e, actor);
         case 'travel': return 'leave the fight';
         case 'try': return `try ${e.verb} on ${to}`;
@@ -179,14 +182,14 @@ export class MechanicsText {
     if (minutes % 60 === 0) { return `${minutes / 60} hour${minutes === 60 ? '' : 's'}`; }
     return minutes > 60 ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : `${minutes} minutes`;
   }
-  static conditionName(id: string): string { return (Canon.conditions[id]?.name ?? id).toLowerCase(); }
+  static conditionName(id: string): string { return (Conditions.exact(id)?.name ?? id).toLowerCase(); }
   // What a condition does, from its modifiers: "Blessed: +1 to hit, +1 damage."
   static condition(id: string, actor?: Record<string, number>): string | undefined {
-    const c = Canon.conditions[id];
+    const c = Conditions.exact(id);
     if (!c) { return undefined; }
     // What it binds its holder to, said with what it gives (Preparing to Charge: the next turn is the charge).
     const gives = this.modifiers(c.modifiers ?? {}, actor).join(', ');
-    const binds = [c.compel ? `the next turn can only be ${Canon.abilities[c.compel]?.name ?? c.compel}, nothing else` : '',
+    const binds = [c.compel ? `the next turn can only be ${Abilities.of(c.compel)?.name ?? c.compel}, nothing else` : '',
       c.forceTarget ? 'whoever has it can strike at nobody but whoever gave it' : ''].filter(Boolean).join('; ');
     const said = [gives, binds, ...this.hooks(id, actor)].filter(Boolean).join('; and ');
     // What it does that no figure says (someone takes the blows meant for them), in its own words.
@@ -205,7 +208,7 @@ export class MechanicsText {
   static readonly others: Record<string, string> = { onAttackHit: 'the one struck', onAttack: 'the one attacked',
     onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
   private static hooks(id: string, actor?: Record<string, number>): string[] {
-    const c = Canon.conditions[id]!, { reactions, ...own } = c.hooks ?? {};
+    const c = Conditions.exact(id)!, { reactions, ...own } = c.hooks ?? {};
     return Object.entries({ ...own, ...reactions }).flatMap(([when, effects]) => this.moments[when] && effects?.length
       ? [`${this.moments[when]}, ${effects.map(e => e.kind === 'remove' && !e.status ? 'it ends'
         : this.effect(e, actor, e.target === 'self' ? 'whoever has it' : this.others[when] ?? 'that enemy'))
@@ -281,7 +284,7 @@ export class MechanicsText {
     return effects.map(x => this.effect(x, actor, x.target === 'self' ? 'yourself' : 'it')).join(' / ');
   }
   static species(ids: string[]): string[] {
-    return ids.map(id => Canon.isSpecies(id) ? Canon.creature(id).name.toLowerCase() : id);
+    return ids.map(id => Bodies.isCreature(id) ? Canon.creature(id).name.toLowerCase() : id);
   }
   // A die a caster level, to a cap (roll(cappedLevel(10), 6)): said as the SRD says it, "1d6 per caster level, to
   // 10d6", with whatever the rest adds; a cap alone (cappedLevel(5)) as "1 per caster level, to 5".
