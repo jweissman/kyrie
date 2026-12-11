@@ -328,6 +328,11 @@ Feature: Paintings and portraits
     Status: closed (10 Dec, encyc-1210): the plates are converted to one bit (scripts/ink-plates.py, Atkinson
       diffusion, the ground let go), for the light page the owner's ask of 13 December made the books (OR-8507); the
       dark page's inverse this row asked for is retired with the photo negative
+    Note: 13 December (ink-1210): a painting cut out on nothing (the items', the plants') had its lights let go with
+      an assumed ground, so its plate read sliced (the owner: "slicer is leaving weird artifacts on some items in the
+      encyclopedia"); it is printed with no ground lifted, its lightest tones drawn in to a stipple, and the printer
+      refuses a cut-out plate that leaves over 3% of its subject without ink near (15 of 314 before, the chalk 75%; none
+      under 99.8% since); the plates 2.6 to 3.5 MB
     When: M22-beta, Game
 
   @OR-8556 @P1 @requirement
@@ -343,3 +348,13 @@ Feature: Paintings and portraits
     Status: open (13 Dec)
     How: after OR-8556; a design pass on the conversation page with several speakers
     When: M22-beta, Game
+
+  @OR-8561 @P3 @requirement
+  Scenario: The cloak's painting whole, its hood not cut flat
+    Wanted: web/reader/paintings/gear/cloak.webp is cut flat across the top of its hood in the painting itself, so its
+      plate in the encyclopedia's Arms reads sliced (the owner, 13 December: "slicer is leaving weird artifacts on some
+      items"; the rest of those artifacts were the printer's, mended by ink-1210). A painting of the cloak whole, or the
+      painting moved down within its frame where the source has the hood | asks/2026-12-13-priest-plates-simplicity.md
+    Status: open (13 Dec)
+    When: M22-beta, World
+

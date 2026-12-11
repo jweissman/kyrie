@@ -260,6 +260,18 @@ Feature: Openings
     How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
     When: M22-beta, Game
 
+  @OR-8559 @P1 @direction
+  Scenario: The game simpler as a whole, the gate's own measure, not only clicks to a milestone
+    Wanted: "The core things to focus on would be simplicity; maybe this is even part of the mission gate. Not just
+      click-counts for specific milestones! We need a broader simplification." A measure of the whole: how many kinds of
+      thing a player must hold (resources, currencies, menus, surfaces, verbs) over the first hour and the fifth
+      expedition, each a count that may only fall on main; the five quasi-abstract resources (OR-7715) the economy's
+      whole vocabulary | the owner, 13 December (asks/2026-12-13-priest-plates-simplicity.md)
+    Status: open (13 Dec)
+    How: a census over the golden walk and the reference loop: distinct resources and currencies named, distinct
+      surfaces opened, distinct verbs offered; a ratchet in scripts/quality, then the beta gate names it
+    When: M22-beta, Game
+
   Scenario: Every new life in the reference game begins constrained, never on the debt or no opening (OR-7910)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill

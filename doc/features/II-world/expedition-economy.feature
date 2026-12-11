@@ -115,6 +115,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: open (7 Dec, register-1207)
     How: a design note mapping it to the engine first, then stages; held for the next sprint
     When: M23, Game
+    Note: 13 December, the owner: the five as the core of a simpler game (OR-8559): "gold or [local currency],
+      meat/rations, herbs/also rations sometimes, ancient coins, 'rumors' … a number of economic engines which involve
+      their transformation, cost daily fatigue points, and make possible economic development" (asks/2026-12-13-priest-plates-simplicity.md)
 
   Scenario: holds the debt and half again on each of the page's seeds, and less than half the second level
     Spec: test/features/world/the-first-level-pays.pin.test.ts

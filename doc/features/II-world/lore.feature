@@ -351,7 +351,7 @@ Feature: Lore, history and the codex
       luminance .66, books.css held equal), a slow mottle and grain, never a glow; the theme `books` the engine's hint
       for every page of them (BookPages.hints), drawn as the folio's form with data-books; red rubrics on a page's
       name, a section's head, its kicker, a rule's label and an initial alone (test/small/encyclopedia-register); the
-      449 plates the books show printed in one-bit ink by Atkinson diffusion (scripts/ink-plates.py, 2.6 MB), no filter
+      449 plates the books show printed in one-bit ink by Atkinson diffusion (scripts/ink-plates.py, 3.5 MB since its cut-outs' lights were kept), no filter
       or negative; the dark glass gone from the book apart. AGENTS.md's two rulings updated to the owner's. Also proved
       by › prints every plate the books show in the book's ink, one bit, its paper clear; › sets the books' theme
       once, for every page of them, and the Spectrum's dress over it. Contact sheets at 1280, 390 and 1920 looked at;
