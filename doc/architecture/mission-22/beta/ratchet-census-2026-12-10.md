@@ -90,7 +90,8 @@ For a falling ratchet, its gap to zero is its value.
   computation. Zero is every memo keyed by what it reads, and every grounding read only when its inputs change.
   These are measures of a design still under way, not targets with a ready cut.
 
-- **boundary-lines** (OR-8482, added after this census was taken): the source lines of each boundary (the language
+- **boundary-lines** (OR-8482, added after this census was taken; kept in doc/architecture/boundary-lines.json, not
+  ratchets.json, whose update refuses any count that rises): the source lines of each boundary (the language
   12,996, the runtime 15,841, the player 26,840, the setting's code 17,880, the clients in src 16,032, the web
   19,192, on 10 December). Zero is not a target. A fall is written back and kept; a growth is reported, not failed
   (`bun scripts/boundary-lines.ts --files=<boundary>` lists each boundary's largest files).

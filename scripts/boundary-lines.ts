@@ -4,13 +4,14 @@
 // (scripts/layers.ts): the language (packages/kyr-lang/src), the runtime, the player, the setting modules (their
 // code, not their data), the clients in src (the terminal, autoplay, the handbook, the composition root), and the web
 // (web/engine and web/reader). A source line is a line of code: not blank, not a comment (as the lint's max-lines
-// counts them). A fall is written back (`bun scripts/boundary-lines.ts --write`) so that the count holds the gain; a
-// growth is said (test/small/boundary-lines), not failed: a boundary's size is no defect.
+// counts them). Kept in a ledger of their own (doc/architecture/boundary-lines.json), never in ratchets.json, which
+// refuses any count that rises (scripts/ratchets.ts update, on every landing): a fall is written back (`bun
+// scripts/boundary-lines.ts --write`, the fallen alone) so that the count holds the gain; a growth is said
+// (test/small/boundary-lines), never failed, and never written: a boundary's size is no defect.
 //   bun scripts/boundary-lines.ts [--write] [--files=<boundary>]
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Layers } from './layers';
-import { Ratchets } from './ratchet-ledger';
 
 export type Boundary = 'lang' | 'runtime' | 'player' | 'setting' | 'client' | 'web';
 export class BoundaryLines {
@@ -44,6 +45,19 @@ export class BoundaryLines {
     }
     return out;
   }
+  static readonly ledger = 'doc/architecture/boundary-lines.json';
+  // The counts kept, each at its lowest.
+  static kept(file = this.ledger): Record<string, number> {
+    return (JSON.parse(readFileSync(file, 'utf8')) as { kept: Record<string, number> }).kept;
+  }
+  // What is kept after a count: each that fell at its fall, each that grew as it was, a boundary new at its count.
+  static fallen(kept: Record<string, number>, now: Record<string, number>): Record<string, number> {
+    return Object.fromEntries(Object.entries(now).map(([k, n]) => [k, Math.min(n, kept[k] ?? n)]));
+  }
+  static write(now: Record<string, number>, file = this.ledger): void {
+    const ledger = JSON.parse(readFileSync(file, 'utf8')) as { about: string; kept: Record<string, number> };
+    writeFileSync(file, `${JSON.stringify({ ...ledger, kept: this.fallen(ledger.kept, now) }, null, 1)}\n`);
+  }
   static count(): Record<Boundary, number> {
     const out = Object.fromEntries(this.boundaries.map(b => [b, 0])) as Record<Boundary, number>;
     for (const f of this.files()) { out[f.boundary] += f.lines; }
@@ -51,7 +65,7 @@ export class BoundaryLines {
   }
 }
 if (import.meta.main) {
-  const args = process.argv.slice(2), counts = BoundaryLines.count(), kept = Ratchets.group('boundary-lines');
+  const args = process.argv.slice(2), counts = BoundaryLines.count(), kept = BoundaryLines.kept();
   const asked = args.find(a => a.startsWith('--files='))?.slice(8);
   for (const b of BoundaryLines.boundaries) {
     console.log(`${b.padEnd(8)} ${String(counts[b]).padStart(7)}  (kept ${kept[b] ?? '—'})`);
@@ -60,5 +74,5 @@ if (import.meta.main) {
     const largest = BoundaryLines.files().filter(f => f.boundary === asked).sort((a, b) => b.lines - a.lines);
     for (const f of largest.slice(0, 40)) { console.log(`${String(f.lines).padStart(6)}  ${f.file}`); }
   }
-  if (args.includes('--write')) { Ratchets.update(Ratchets.falling('boundary-lines', counts)); }
+  if (args.includes('--write')) { BoundaryLines.write(counts); }
 }
