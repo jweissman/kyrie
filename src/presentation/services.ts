@@ -1,9 +1,9 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, Spatial, type World, EntityIndex } from 'kyr-lang';
-import { TradeModel, type Counter } from '../presentation/trade-model';
-import type { Screen } from '../presentation/screen-types';
-import type { Names } from '../presentation/known-names';
-import { KeptParts } from '../presentation/kept-parts';
+import { TradeModel, type Counter } from './trade-model';
+import type { Screen } from './screen-types';
+import type { Names } from './known-names';
+import { KeptParts } from './kept-parts';
 import type { ItemCatalog } from '../item-catalog';
 
 // Where in the settlement the company is in it can find what it needs (Mission 18, the owner's fifth priority:
@@ -27,11 +27,22 @@ export class Services {
   // Kept from one world to the next while nothing it read has been written and every name it words is as it was
   // (see KeptParts): every counter of the town read for every page, a seventh of it (OR-91).
   static of(campaign: Campaign, names: Names): NonNullable<Screen['services']> {
-    return KeptParts.named(campaign.world, `services:${campaign.playerActor ?? 'party'}`, { from: '', names },
-      asked => this.read(campaign, asked));
+    const world = campaign.world;
+    return KeptParts.named(world, `services:${campaign.playerActor ?? 'party'}`, { from: '', names },
+      asked => this.read(campaign, world, asked));
   }
-  private static read(campaign: Campaign, names: Names): NonNullable<Screen['services']> {
-    const world = campaign.world, here = world.one('at', campaign.playerActor ?? 'party');
+  // The counters where the company stands (the trade view: ScreenViews), kept from one world to the next while
+  // nothing they read is written and every name they word is as it was; whole, read afresh (its oracle's).
+  static counters(campaign: Campaign, here: string, names: Names, whole = false): Counter[] {
+    const world = campaign.world, read = this.sold.bind(this, world, { here, catalog: campaign.catalog });
+    return whole ? read(names)
+      : KeptParts.named(world, `trade:${campaign.playerActor ?? 'party'}`, { from: here, names }, read);
+  }
+  private static sold(world: World, at: { here: string; catalog: ItemCatalog }, names: Names): Counter[] {
+    return TradeModel.at(world, at.here, names, at.catalog);
+  }
+  private static read(campaign: Campaign, world: World, names: Names): NonNullable<Screen['services']> {
+    const here = world.one('at', campaign.playerActor ?? 'party');
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const town = here && Spatial.ancestry(byId, here).find(e => e.space?.kind === 'settlement');
     if (!town) { return []; }

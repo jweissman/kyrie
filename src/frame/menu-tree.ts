@@ -20,6 +20,7 @@ import { PlayerRevision } from '../presentation/player-revision';
 import { Costs } from '../costs';
 import type { Focus, Conversation } from '../session/focus';
 import type { Campaign } from '../campaign/campaign';
+import { ScreenViews } from '../presentation/screen-views';
 
 // The resting scene's menu, as the frame holds it (OR-1071; the owner, 26 November: "we definitely need to move
 // everything to scanning one tree"): the engine works it out once a frame, and every client reads it, never building
@@ -100,7 +101,8 @@ export class MenuTree {
     const focused = fighting ? { focus } : this.ofFocus(frame, menu, { focus, conversation, campaign });
     // The resting scene's menu, its marks, its ways and its books, whatever the focus (OR-2803): read from the
     // question by every client.
-    const question = menu ? { ...focused, ...this.rested(menu) } : focused;
+    const views = ScreenViews.drawing(focus);
+    const question = { ...menu ? { ...focused, ...this.rested(menu) } : focused, ...views.length ? { views } : {} };
     const asked = frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
     // The grave act chosen once, where it is still offered (OR-2802).
     const armed = ArmedRow.of(focus.armed, asked);

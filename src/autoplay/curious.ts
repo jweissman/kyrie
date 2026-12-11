@@ -1,4 +1,5 @@
 import { Journey, type Offered } from '../session/journey';
+import { ScreenViews } from '../presentation/screen-views';
 import type { Operator } from 'kyr-lang';
 
 // What a curious player came upon in an adventure, against what its author wrote (see Curious).
@@ -101,7 +102,9 @@ export class Curious {
       r.firstMet ??= clock;
     }
     for (const o of sc.observed) { r.observed.add(o.id); }
-    for (const t of sc.trade) {
+    // Every counter here, as a talk with its keeper draws it (the trade, a view: ScreenViews), where the screen has
+    // none laid on it.
+    for (const t of sc.trade ?? ScreenViews.drawn(this.j.campaign, sc, ['trade']).trade ?? []) {
       if (t.sells.length) { r.trade.set(t.id, t.sells.map(s => s.name)); }
       else { r.buyers.set(t.id, t.buys.map(b => b.name)); }
     }

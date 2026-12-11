@@ -17,6 +17,7 @@ import { Journey } from '../../src/session/journey';
 import { CharacterSheet } from '../../src/frame/character-sheet';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { ScreenViews } from '../../src/presentation/screen-views';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
 
@@ -76,8 +77,11 @@ export class Glanced {
   }
   // The page's frame, as the host sends it, and what it offers to choose among where the company stands.
   frame(): Frame {
-    // Charted, as the host charts the page's frame (Itineraries.charted).
-    return MenuTree.framed({ title: '', screen: Itineraries.charted(this.s.campaign, this.screen), entries: [],
+    // Charted, as the host charts the page's frame (Itineraries.charted), and with every view a step can draw laid on
+    // it (ScreenViews: the rooms' plan, the counters here, the town's services), so that any question asked of it (a
+    // talk with anyone here) is asked as the step that draws it asks it.
+    const screen = ScreenViews.drawn(this.s.campaign, Itineraries.charted(this.s.campaign, this.screen));
+    return MenuTree.framed({ title: '', screen, entries: [],
       leaf: this.leaf, opening: [], chronicle: [], transcript: { steps: [] } as unknown as Frame['transcript'] });
   }
   // What the page draws to choose among; in a town or a site its ways out into the country among them, drawn as

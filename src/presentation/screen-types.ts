@@ -257,8 +257,9 @@ export interface Screen {
   deadlines: string[]; capabilities: string[];
   // The formations the company makes (Orsino's party traits), and what each perk does.
   formations: { name: string; perks: string[] }[];
-  // Merchants here: what each sells, at what price and stock, and what each buys.
-  trade: Counter[];
+  // Merchants here: what each sells, at what price and stock, and what each buys; laid only where a step draws it
+  // (ScreenViews: a talk), never by every turn's screen.
+  trade?: Counter[];
   // Lines of this scene the company has not seen before, at a place it has been before: what has changed.
   fresh: string[];
   map: { id: string; name: string; zone: string; visited: boolean; here: boolean }[];
@@ -324,7 +325,7 @@ export interface Screen {
   // Every other place the map draws that the company knows a way to (see Itineraries.mapped), to set out for from it.
   mapped?: NonNullable<Screen['destinations']>;
   // Where in the settlement the company is in what anyone needs is found (see Services): each need, who meets it,
-  // where, whether that is here, and what of it they have.
+  // where, whether that is here, and what of it they have; a view no step draws now (ScreenViews).
   services?: { need: string; who: string; place: PlaceRef; here: boolean; has: string[] }[];
 }
 // The plan of the town or the building the company is in (see TownPlan): each place a cell on its grid, by its id

@@ -11,9 +11,10 @@ import { SceneBudget } from '../../src/presentation/scene-budget';
 export class EngineAside {
   private shown?: Frame;
   static focus(command: string): boolean { return Focusing.is(command); }
-  // The frame with the question asked of it (its resting scene's menu among it: MenuTree), kept as the last told.
+  // The frame with the question asked of it (its resting scene's menu among it: MenuTree), the views its step draws
+  // laid on its screen (QuestionAsked.drawn: a talk's counters), kept as the last told.
   asked(session: PlaySession, frame: Frame): Frame {
-    return this.shown = { ...frame, question: QuestionAsked.settle(session, frame) };
+    return this.shown = QuestionAsked.drawn(session, frame);
   }
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.
   // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the
@@ -27,7 +28,7 @@ export class EngineAside {
       ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } } : shown;
     const was = left && said && session.focus.kind === 'place' ? EngineAside.spoken(left, said) : left;
     if (!was) { return undefined; }
-    return this.shown = { ...was, question: QuestionAsked.settle(session, was), transcript: session.transcript };
+    return this.shown = { ...QuestionAsked.drawn(session, was), transcript: session.transcript };
   }
   // A fight that has ended is held on the frame that ended it alone, until the player goes on: told again with the
   // frame for a command of the focus, the fight's page came back after it was left (the owner's play on the

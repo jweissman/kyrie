@@ -7,6 +7,7 @@ import { Outfitters } from '../src/world/outfitters';
 import { RegionShops } from '../src/world/region-shops';
 import { GeneratedWorld } from './support/generated';
 import type { Region } from '../src/world/region-writer';
+import { ScreenViews } from '../src/presentation/screen-views';
 
 // Rations, light, rope and a crowbar, found from a typical starting place without searching blindly through many
 // shops (the owner's review of Mission 18): every village and town of a generated country has a chandler, its own
@@ -23,7 +24,7 @@ describe('the outfitters of a generated country', () => {
       const keeper = `region__${t.id}_${Outfitters.needed(t) ? 'chandler' : 'merchant'}`;
       GeneratedWorld.put(s, s.campaign.world.one('at', keeper)!.replace(/^region__/, ''));
       await s.leg('wait');
-      const sold = ScreenModel.build(s.campaign).trade.find(c => c.id === keeper)?.sells.map(x => x.name) ?? [];
+      const sold = ScreenViews.drawn(s.campaign, ScreenModel.build(s.campaign), ['trade']).trade!.find(c => c.id === keeper)?.sells.map(x => x.name) ?? [];
       expect([t.name, sold]).toEqual([t.name, expect.arrayContaining(['Ration', 'Torch', 'Lantern',
         'Flask of lamp oil', 'Coil of rope', 'Crowbar'])]);
     }

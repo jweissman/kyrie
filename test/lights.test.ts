@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter } from 'kyr-lang';
+import { ScreenViews } from '../src/presentation/screen-views';
 
 // No one sets out without a light (a candle, which weighs nothing), and a light can be had where travellers are
 // kept: the cold evaluation's ranger went down into a pitch-dark barrow with none, then asked an herb-wife, an
@@ -20,7 +21,7 @@ describe('a light', () => {
       commit(x: unknown): void };
     held.commit(held.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', held.world.one('at', 'party')) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', `region__${town}_taproom`) }]));
-    const sold = ScreenModel.build(c).trade.find(t => t.id === `region__${town}_innkeeper`);
+    const sold = ScreenViews.drawn(c, ScreenModel.build(c), ['trade']).trade!.find(t => t.id === `region__${town}_innkeeper`);
     const wares = JSON.stringify(sold ?? {}).toLowerCase();
     expect(wares).toContain('torch');
     expect(wares).toContain('candle');

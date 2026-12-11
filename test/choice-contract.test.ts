@@ -40,7 +40,7 @@ describe('the choices on the page', () => {
         if (!own && !c.id.startsWith('trade:')) { expect([c.label, !!c.does]).toEqual([c.label, true]); }
       }
     }
-    const talk = menus[1]!.talk!, counter = frame.screen.trade.find(c => c.id === 'region__s2_merchant')!;
+    const talk = menus[1]!.talk!, counter = frame.screen.trade!.find(c => c.id === 'region__s2_merchant')!;
     const { wares } = Wares.of(counter, talk.replies);
     expect(wares.filter(x => x.stock > 0).every(x => x.buy && x.buy.targets?.includes(x.kind))).toBe(true);
   }, 120000);

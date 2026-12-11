@@ -25,7 +25,7 @@ import { ChartModel } from '../presentation/chart-model'; import { Carriers } fr
 import { CarriedFlame } from './carried-flame';
 import { WornSlots } from '../presentation/worn-slots';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
-import { Services } from './services'; import { Headings } from '../presentation/headings'; import { TradeModel } from '../presentation/trade-model';
+import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
 import { Seats } from '../world/seats'; import { TalkWeight } from '../presentation/talk-weight';
 import { Stakes } from '../presentation/stakes'; import { Quarters } from '../presentation/quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
@@ -103,7 +103,7 @@ export class ScreenModel {
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
       capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`),
       formations: this.formations(campaign),
-      trade: here ? TradeModel.at(world, here, names, catalog) : [], services: Services.of(campaign, names),
+      // Not the counters here nor the town's services: views, worked out only where a step draws them (ScreenViews).
       ...Undertakings.shown(campaign, view.objectives ?? [], here), ...Owed.shown(campaign),
       ...TalkWeight.shown(campaign, frame), ...stakes.size ? { aimed: [...stakes] } : {},
       ...charted, expedition: this.expedition(world, view, items, unlit),

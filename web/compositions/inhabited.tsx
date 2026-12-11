@@ -135,7 +135,7 @@ export class Inhabited {
   }
   static Talk({ kit }: { kit: Kit }) {
     const { frame, offer } = kit, subject = offer.subject!, x = frame.leaf.exchange;
-    const counter = frame.screen.trade.find(t => t.id === subject.id), coin = frame.screen.purse.coin;
+    const counter = frame.screen.trade?.find(t => t.id === subject.id), coin = frame.screen.purse.coin;
     return <>
       <p className="band">{Typography.curl(Words.upper(frame.screen.place.name))}</p>
       {!subject.portrait && <h1 className="subject">{Typography.curl(Words.short(subject.name))}

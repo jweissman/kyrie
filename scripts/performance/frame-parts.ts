@@ -15,7 +15,7 @@ import { KeptParts } from '../../src/presentation/kept-parts';
 import { Quarters } from '../../src/presentation/quarters';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ScreenPrices } from '../../src/ui/screen-prices';
-import { Services } from '../../src/ui/services';
+import { Services } from '../../src/presentation/services';
 import { TownPlan } from '../../src/ui/town-plan';
 import { Withheld } from '../../src/ui/withheld';
 import { KeptReading, World } from 'kyr-lang';

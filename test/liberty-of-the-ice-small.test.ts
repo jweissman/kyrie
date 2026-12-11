@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Pellam, home } from './support/pellam';
+import { ScreenViews } from '../src/presentation/screen-views';
 
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a walk that ends only by the support's own router (OR-5872: 1 test), a support's
@@ -63,7 +64,7 @@ describe('The Liberty of the Ice: the Fair', () => {
   it('meets a stranger at the foot of the stairs with a chandler, and at the Glove Post with its crowd', async () => {
     const g = await Pellam.start();
     await g.play('go:swan_lane', 'Ask the watermen what a penny a stair buys', 'Shake on a penny a stair', 'go:swan_foot');
-    const sold = g.j.screen().trade.find(c => c.id === 'pellam__gage')?.sells.map(s => s.name);
+    const sold = ScreenViews.drawn(g.j.campaign, g.j.screen(), ['trade']).trade!.find(c => c.id === 'pellam__gage')?.sells.map(s => s.name);
     expect(sold).toEqual(expect.arrayContaining(['Lantern', 'Coil of rope', 'Crowbar', 'Flask of lamp oil']));
     await g.play('Ask Mother Gage what a stranger ought to know', '=9:00', 'go:freezeland');
     expect(g.knows('fair_known')).toBe(true);

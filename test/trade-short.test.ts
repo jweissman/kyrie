@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
+import { ScreenViews } from '../src/presentation/screen-views';
 
 // What a trader would buy and has not the coin for is said, not left out (round 6: a dead man's box, a string of rings
 // and thieves' tools dropped off a trader's list after four sales, still in the pack, and nothing said why).
@@ -17,7 +18,7 @@ describe('a trader short of coin', () => {
       { kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__s1_shop') },
       { kind: 'assert', call: ModuleWriter.call('ownedItem', mirror, member) },
       { kind: 'set', call: gold, value: ModuleWriter.number(0) }]));
-    const counter = () => ScreenModel.build(c).trade.find(t => t.id === dealer)!;
+    const counter = () => ScreenViews.drawn(c, ScreenModel.build(c), ['trade']).trade!.find(t => t.id === dealer)!;
     expect(counter().short).toEqual([expect.objectContaining({ pays: 12 })]);
     c.commitWorld(c.world.apply([{ kind: 'set', call: gold, value: ModuleWriter.number(100) }]));
     expect(counter().short).toBeUndefined();

@@ -3,6 +3,7 @@ import type { PlaySession } from '../session/play-session';
 import type { Choice } from '../presentation/choice-list';
 import { SceneModel } from '../presentation/scene';
 import { MenuTree, type Told } from './menu-tree';
+import { ScreenViews } from '../presentation/screen-views';
 import { Typography } from '../presentation/typography';
 import { TalkLines, type TalkLine } from './talk-lines';
 import type { Question } from './talk-question';
@@ -10,9 +11,15 @@ import type { Question } from './talk-question';
 // The question asked of a frame a client tells (its screen and its leaf), from the session's focus (OR-1451): the
 // conversation's lines told from it first, once for each step (what they were doing as the company came over, what was
 // said and what came of it), then the question (MenuTree.question), which the session keeps as what was there to say.
-// Every client tells its frames by this one way: the page's host, the terminal and the runner.
+// Every client tells its frames by this one way: the page's host, the terminal and the runner. The views of the
+// screen the step draws (ScreenViews.drawing: a talk, the counters where it is held) are laid on the frame's screen
+// first, for every client alike, and the question asked of it (OR-8587: worked out only where a step draws them).
 export class QuestionAsked {
-  static settle(session: PlaySession, frame: Told): Question {
+  static settle(session: PlaySession, frame: Told): Question { return this.drawn(session, frame).question; }
+  // The frame with the views its step draws laid on its screen, and the question asked of it.
+  static drawn<F extends Told>(session: PlaySession, told: F): F & { question: Question } {
+    const screen = ScreenViews.drawn(session.campaign, told.screen, ScreenViews.drawing(session.focus));
+    const frame: F = screen === told.screen ? told : { ...told, screen }, asked: Told = frame;
     const c = session.conversation, untold = c?.untold;
     if (c && untold) {
       const says = untold.opening ? SceneModel.build(session.told?.screen ?? frame.screen).subjects
@@ -23,13 +30,13 @@ export class QuestionAsked {
       const choice = { id: turning ? `${c.with}#talk` : '', label: untold.said ?? '', tone: 'person' } as Choice;
       const greeted = (untold.greeted ?? []).map(text => ({ kind: 'telling' as const, text: Typography.curl(text) }));
       session.tell([...says ? [{ kind: 'telling' as const, text: says }] : [], ...greeted, ...untold.exchange
-        ? TalkLines.lines(frame as Frame, choice, untold.said ?? '', c.lines).filter(l => this.said(l)) : []]);
+        ? TalkLines.lines(asked as Frame, choice, untold.said ?? '', c.lines).filter(l => this.said(l)) : []]);
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
     session.owe(frame.leaf.exchange);
     const question = MenuTree.question(frame, session.focus, session.conversation, session.campaign);
     session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question });
-    return question;
+    return { ...frame, question };
   }
   // A line with words (the company's own, where nothing was said by it, is none).
   private static said(l: TalkLine): boolean { return l.kind !== 'you' || !!l.text; }

@@ -42,7 +42,7 @@ import { RunnerEnding } from './runner-ending';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Obituary } from '../narrative/obituary';
 import { FightBegun } from '../presentation/fight-begun';
-import { ChoiceIds } from '../presentation/choice-ids';
+import { ChoiceIds } from '../presentation/choice-ids'; import { ScreenViews } from '../presentation/screen-views';
 import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../presentation/four-why';
 
 // One choice as the runner offers it: its id is the command that does it, the real choice id (PlayerView), so that an
@@ -472,8 +472,11 @@ export class Runner {
   }
   // The question the turn as it stands asks (the session's focus), its frame told as the turn was.
   private asking(screen: Screen): Question | undefined {
-    return this.with ? MenuTree.question({ screen, leaf: this.leafed ?? { glance: this.glanced() } as Leaf,
-      rest: false }, this.session.focus, this.session.conversation, this.session.campaign) : undefined;
+    if (!this.with) { return undefined; }
+    // With the views its step draws laid on the screen, as every client asks it (QuestionAsked: a talk's counters).
+    const focus = this.session.focus, laid = ScreenViews.drawn(this.campaign, screen, ScreenViews.drawing(focus));
+    return MenuTree.question({ screen: laid, leaf: this.leafed ?? { glance: this.glanced() } as Leaf, rest: false },
+      focus, this.session.conversation, this.session.campaign);
   }
   private opened(opener: Offered, screen: Screen): Said {
     const rows = opener.opens ?? [], g = this.glanced(), says = opener.says ? [Typography.plain(opener.says)] : [];

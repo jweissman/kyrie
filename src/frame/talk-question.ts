@@ -23,6 +23,7 @@ import type { OpeningAsked } from './opening-question';
 import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
 import type { ToldPart } from './scene-told';
+import type { ViewName } from '../presentation/screen-views';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -49,6 +50,9 @@ export interface Question {
   // At the place, what the scene tells, part by part in the order it is told (SceneTold, OR-2413): every client draws
   // it as it is.
   told?: ToldPart[];
+  // The views of the screen its step draws (ScreenViews.drawing: a talk, the counters where it is held), laid on the
+  // frame's screen as it is asked (QuestionAsked), for every client alike: the step's render hint (TB-09, OR-8587).
+  views?: ViewName[];
 }
 export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn
@@ -104,7 +108,7 @@ export class TalkQuestion {
     context: { talk: Talk; conversation?: Conversation; campaign?: Campaign }): TalkAsked {
     const { talk, conversation, campaign } = context;
     const screen = frame.screen, g = frame.leaf.glance, who = talk.subject.id;
-    const counter = screen.trade.find(c => c.id === who), { wares, rest } = Wares.of(counter, talk.replies);
+    const counter = screen.trade?.find(c => c.id === who), { wares, rest } = Wares.of(counter, talk.replies);
     const all = Attending.all(TalkFocus.simple(rest)), asked = this.ids(all, conversation?.asked ?? []);
     const heard = conversation?.heard && this.ids(all, conversation.heard);
     const led = g?.acts.find(a => a.subject === who)?.for;

@@ -92,7 +92,7 @@ These are examples, not an exhaustive audit of every cache's test coverage.
 | `PassageModel.lasting`, same file | Weak module key, then actor/place; retains dependency-tracked way results across worlds. | Part of the same family: hit checks names and `KeptReading.holds`. |
 | `WaysInto.kept`, `src/ui/ways-into.ts:9-17` | Weak connects-array key; stores by-ID map and “ways into place” index. | Checks `byId` map identity when the connects array hits. No content recomputation otherwise. |
 | `Passages.entered`, `src/ui/passages.ts:100-110` | Weak entity-array key; enclosure → count of all entering ways. | Identity-only; count computed lazily once per enclosure. |
-| `Services.towns`, `src/ui/services.ts:57-69` | Weak entity-array key; stores entity-list length and town → rooms. | **Length-only** invalidation/rebuild. Same-length edits evade it. |
+| `Services.towns`, `src/presentation/services.ts` | Weak entity-array key; stores entity-list length and town → rooms. | **Length-only** invalidation/rebuild. Same-length edits evade it. |
 | `LandModel.going`, `src/ui/land-model.ts:191-202` | Weak chart key; frozen cell → nearest place record. | Chart identity only; no fresh nearest-place calculation on hit. |
 | `Stakes.sayings`, `src/ui/stakes.ts:60-75` | Weak module key; objective ID → IDs named in text/condition. | Module identity and objective-ID lookup; no freshness check for edits to a module in place. |
 | `KnownWays` tree `within`, `src/ui/known-ways.ts:…` | Stored on the tree; retains `byId` identity and first-descendant map. | Rebuilds if `byId` identity changes. |
