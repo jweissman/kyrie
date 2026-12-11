@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
-import { ModuleParser, ModuleSource, ParseCache } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, ModuleSource, ParseCache } from 'kyr-lang';
 import { KyrTemplates } from '../../src/world/kyr-template';
 
 // A template's section is read by its declarations, each kept by its own holed text with its holes numbered from the
@@ -48,5 +48,23 @@ describe('a template section read by its declarations', () => {
     // the module's fields, and read again for nothing.
     expect(reads(() => fields(section, b))).toBe(1);
     expect(reads(() => fields(section, { ...b, id: 'tx3', fact: q('A pedlar.') }))).toBe(0);
+  });
+});
+// Several declarations on one line (`Initially Assert a(x). Initially Assert b(x).`) are that line's values together,
+// each the field its text parses to, and the line kept as one: what follows keeps its line, and the file put back
+// whole is the filled text (ModuleSource.parted, .whole).
+describe('declarations that share a line', () => {
+  const lines = ['  Entity {id}_seen: fact "Seen.".', '  Initially Assert knows({who}, {id}_seen). Initially Assert at({id}_x,',
+    '    {town}_green). Initially Set worth({id}_x) to {n}.', '  Observe {id}_sign at {town}_green as sign when true "A sign.".'];
+  const v = { id: 'sh1', who: 's1_innkeeper', town: 's1', n: '4' };
+  it('makes each its field, on the one line they share', () => {
+    const made = filled(lines, v);
+    expect(made.length).toBe(3);
+    const all = made.flatMap(l => ModuleSource.is(l) ? DeclaredLines.all(l) : []);
+    const parsedFields = parsed(lines, v);
+    expect(all.map(d => 'field' in d ? d.field : undefined)).toEqual(parsedFields);
+    const { text, source } = ModuleSource.parted('f', [...made, '}']);
+    expect(text.length).toBe(lines.length + 1);
+    expect(ModuleSource.whole(text.join('\n'), source)).toBe([...KyrTemplates.fill(lines, v), '}'].join('\n'));
   });
 });

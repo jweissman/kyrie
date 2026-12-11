@@ -29,7 +29,7 @@ export class TemplateShapes {
   private static readonly mark = /qz(\d+)zq/g;
   private static readonly numbered = /90909(\d{4})/g;
   private static readonly base = 909090000;
-  private static readonly key = '\u0001template shapes 2\u0000';
+  private static readonly key = '\u0001template shapes 4\u0000';
   // Of each holed text, its declarations, by their lines; null where its lines are not each a declaration's own.
   static readonly known = new Map<string, Held[] | null>();
   static readonly most = 20000;
@@ -48,27 +48,44 @@ export class TemplateShapes {
   // of a fresh s0's 420 sections had been read twice, most for a Relation or a Kind alone, 3 December).
   static declared(lines: readonly string[], values: Record<string, string>): Held[] | undefined {
     const worded = this.made(lines, values, true);
-    const held = worded ? worded.map(h => h.field || h.together ? h : this.alone(lines, values, h) ?? h)
-      : this.made(lines, values, false);
+    const held = worded ? this.grouped(worded).flatMap(g => g.every(h => h.field) || g.some(h => h.together) ? g
+      : this.alone(lines, values, g) ?? g) : this.made(lines, values, false);
     this.fills += held?.filter(h => h.field).length ?? 0;
     return held;
   }
-  // One declaration's lines read plain, its field where they are one declaration filled whole.
-  private static alone(lines: readonly string[], values: Record<string, string>, h: Held): Held | undefined {
-    const one = this.made(lines.slice(h.from, h.to + 1), values, false);
-    return one?.length === 1 && one[0]!.field ? { from: h.from, to: h.to, field: one[0]!.field } : undefined;
+  // The declarations held by the lines they share (several on one line: `Relation a(group). Relation b(group).`), in
+  // their order; each alone where it has lines of its own.
+  static grouped(held: readonly Held[]): Held[][] {
+    const groups: Held[][] = [];
+    for (const h of held) {
+      const last = groups.at(-1);
+      if (last && h.from <= Math.max(...last.map(x => x.to))) { last.push(h); } else { groups.push([h]); }
+    }
+    return groups;
   }
+  // The lines of declarations (one, or several sharing lines) read plain, their fields where they are those
+  // declarations filled whole.
+  private static alone(lines: readonly string[], values: Record<string, string>, g: Held[]): Held[] | undefined {
+    const from = g[0]!.from, to = Math.max(...g.map(h => h.to));
+    const read = this.made(lines.slice(from, to + 1), values, false);
+    return read?.length === g.length && read.every(r => r.field)
+      ? g.map((h, i) => ({ from: h.from, to: h.to, field: read[i]!.field! })) : undefined;
+  }
+  // Each declaration's field filled from the holes where its lines' holes are all of those it holds: a group of
+  // declarations that share lines is filled together, or none of it.
   private static made(lines: readonly string[], values: Record<string, string>, worded: boolean): Held[] | undefined {
     const holed = this.holed(lines, values, worded);
     if (!holed) { return undefined; }
     const shape = this.shape(holed.lines);
     if (!shape) { return undefined; }
-    return shape.map(h => {
-      if (!h.field) { return { from: h.from, to: h.to, ...h.together ? { together: true } : {} }; }
-      const used = new Set<number>(), field = this.walk(h.field, holed.marks, used) as Field;
-      const wanted = new Set(holed.used.slice(h.from, h.to + 1).flatMap(u => [...u]));
-      const whole = used.size === wanted.size && [...used].every(i => wanted.has(i));
-      return whole ? { from: h.from, to: h.to, field } : { from: h.from, to: h.to };
+    return this.grouped(shape).flatMap(g => {
+      const used = new Set<number>();
+      const fields = g.map(h => h.field ? this.walk(h.field, holed.marks, used) as Field : undefined);
+      const from = g[0]!.from, to = Math.max(...g.map(h => h.to));
+      const wanted = new Set(holed.used.slice(from, to + 1).flatMap(u => [...u]));
+      const whole = fields.every(f => f) && used.size === wanted.size && [...used].every(i => wanted.has(i));
+      return g.map((h, i) => whole ? { from: h.from, to: h.to, field: fields[i]! }
+        : { from: h.from, to: h.to, ...h.together ? { together: true as const } : {} });
     });
   }
   // The lines with their holes marked: a value as a mark (the same mark for the same value), or as its text.
@@ -168,20 +185,24 @@ export class TemplateShapes {
     const fields = this.fields(split.head, split.chunks.map(c => c.text));
     held.forEach((h, i) => {
       const f = fields[i];
-      if (f && !this.together.has(f.field) && !this.capability(f)) { h.field = { field: f.field, value: f.value }; }
-      else if (f) { h.together = true; }
+      if (f && !this.together.has(f.field) && !this.capability(f) && !this.spanned(f)) {
+        h.field = { field: f.field, value: f.value };
+      } else if (f) { h.together = true; }
     });
     return held;
   }
   // The lines each declaration is on (where the first line begins: start), each declaration beginning on the line after
-  // the last one's and the last ending on the last line; none where they do not.
+  // the last one's (or on its last line, several to a line) and the last ending on the last line; none where they do
+  // not.
   private static spans(lines: string[], start: number, chunks: { text: string; at: number }[]): Held[] | undefined {
     const starts: number[] = [], held: Held[] = [];
     let at = start, line = 0;
     for (const l of lines) { starts.push(at); at += l.length + 1; }
     for (const c of chunks) {
       const from = this.on(starts, line, c.at), to = this.on(starts, from, c.at + c.text.length - 1);
-      if (from !== (held.at(-1)?.to ?? -1) + 1) { return undefined; }
+      // On the line after the last declaration's, or on its last line with it (several to a line).
+      const last = held.at(-1)?.to ?? -1;
+      if (from !== last + 1 && !(held.length && from === last)) { return undefined; }
       held.push({ from, to }); line = to;
     }
     return (held.at(-1)?.to ?? -1) === lines.length - 1 ? held : undefined;
@@ -191,6 +212,9 @@ export class TemplateShapes {
     while (line + 1 < starts.length && starts[line + 1]! <= p) { line++; }
     return line;
   }
+  // A declaration that keeps where it was written (a riddle's span, for its semantic record) is read where it is: its
+  // holed reading would keep the line and column of the template's text.
+  private static spanned(f: Field): boolean { return /"span":\{"line":/.test(JSON.stringify(f.value)); }
   // A capability is read with the module's own kinds (CatalogParser.declare).
   private static capability(f: Field): boolean {
     return f.field === 'entity' && (f.value as { type?: string }).type === 'capability';
