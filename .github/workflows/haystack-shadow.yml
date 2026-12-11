@@ -1,0 +1,37 @@
+# Written by hs adopt provider: hs watches beside the repository's own gate and decides nothing. This job is
+# informational (continue-on-error); hs shadow report --gate-readiness says when the evidence is enough.
+name: haystack-shadow
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun install --global github:jweissman/needlestack#5df7901   # hs 0.3.1, pinned
+      - run: hs --version
+      # The window's observations, kept between runs (they live in .git/haystack, outside the working tree).
+      - uses: actions/cache/restore@v4
+        with:
+          path: .git/haystack/*.ndjson
+          key: haystack-shadow-${{ github.run_id }}
+          restore-keys: haystack-shadow-
+      - run: hs provider check --name native --no-worktree
+      - run: hs shadow --adoption   # hs verify and the native gate at this revision, both kept
+      - if: github.event_name == 'push'
+        run: hs adopt parity   # the mutation matrix, in a throwaway worktree
+      - run: hs shadow report --gate-readiness || true
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .git/haystack/*.ndjson
+          key: haystack-shadow-${{ github.run_id }}
