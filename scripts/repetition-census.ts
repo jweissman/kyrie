@@ -123,7 +123,10 @@ export class RepetitionCensus {
     let said: Said = r.said('look');
     for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
       const since = s.campaign.history.length;
-      const at = said.at ?? '', four = said.offer.primary.map(o => o.label), aimed = this.aimed(r, said);
+      // The four, less a focus's own controls (focus:place, a talk's Take your leave; focus:page, its Something else…):
+      // ways about the page, standing in every talk by design, never an offer passed over.
+      const at = said.at ?? '', four = said.offer.primary.filter(o => !o.id.startsWith('focus:')).map(o => o.label);
+      const aimed = this.aimed(r, said);
       been.add(at);
       let chose = '', fight = false;
       const engaged = this.engaged(s);
