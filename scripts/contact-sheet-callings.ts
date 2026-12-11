@@ -12,7 +12,8 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // Callings chapter, the Wonders and the Perks.
 //   bun scripts/contact-sheets.ts --walks title,callings --sizes 1280x800,390x844
 export class SheetCallings {
-  static readonly five = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
+  // The six offered (the cleric back, the owner, 13 December).
+  static readonly five = ['warrior', 'mage', 'thief', 'cleric', 'monk', 'ranger'];
   static async walk(run: SheetRun): Promise<void> {
     const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=s0',
       reduced: run.reduced });
@@ -32,7 +33,7 @@ export class SheetCallings {
       if (where === 'go' || seen.has(where)) { break; }
       seen.add(where);
       if (presses > 0) { await cam.shot(where, `Creation: ${where}`); }
-      if (where === 'calling') { await SheetCallings.read(cam, page); }
+      if (where === 'calling') { await SheetCallings.read(cam, page); await SheetCallings.shown(page, 'ranger'); }
       const pick = where === 'calling' ? '[data-option="ranger"]' : where === 'standing' ? '[data-option="hero"]'
         : '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
       await MonoDriver.enter(page, pick);
@@ -47,14 +48,25 @@ export class SheetCallings {
   // read to its foot.
   private static async read(cam: SheetCamera, page: Page): Promise<void> {
     for (const id of SheetCallings.five) {
-      if (!await page.locator(`[data-option="${id}"]`).count()) { continue; }
+      if (!await SheetCallings.shown(page, id)) { continue; }
       await page.click(`[data-option="${id}"]`);
-      await page.waitForSelector(`.calling-note[data-note="${id}"]`);
+      // Its note by its id where the page names one (the note beside the rows names none since OR-8367's frame).
+      await page.waitForSelector(`[data-note="${id}"]`, { timeout: 3000 }).catch(() => undefined);
       await page.waitForTimeout(1000);
       await cam.shot(`calling-${id}`, `Creation: the ${id} read from its row, the wheel turned to it, its note`);
-      await page.evaluate(() => { const b = document.querySelector('.calling-note')!; b.scrollTop = b.scrollHeight; });
+      await page.evaluate(() => { const b = document.querySelector('.calling-note'); if (b) { b.scrollTop = b.scrollHeight; } });
       await cam.shot(`calling-${id}-end`, `Creation: the ${id}'s note, read to its foot`);
     }
+  }
+  // A calling's row brought into the menu: More… pressed until it shows, the rows being four a page (OR-8098).
+  private static async shown(page: Page, id: string): Promise<boolean> {
+    for (let turns = 0; turns < 4; turns++) {
+      if (await page.locator(`[data-option="${id}"]`).count()) { return true; }
+      if (!await page.locator('[data-option="more"]').count()) { return false; }
+      await page.click('[data-option="more"]');
+      await page.waitForTimeout(400);
+    }
+    return false;
   }
   private static at(site: string, file: string): string { return `file://${join(site, 'encyclopedia', file)}`; }
   private static async book(run: SheetRun): Promise<void> {
