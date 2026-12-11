@@ -24,6 +24,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // moves the world's key at the first step; the three steps go nowhere near a grand hoard, and it comes where it came.
 // Re-pinned again, 11 December (suite-1211): the SRD's dazzled condition and Flare (0a9287d52), new to the catalog,
 // move the world's key at the first step; the three steps cast nothing and dazzle no one, and it comes where it came.
+// Re-pinned again, 14 December (feel-1214): the adventure corpus raised and deepened (0a4dde19d, a fifty-ninth
+// adventure among them) moves the world's key at the first step; it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
