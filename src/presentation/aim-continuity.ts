@@ -27,6 +27,7 @@ import { CompanyBed } from './company-bed';
 import { AimStandoff } from './aim-standoff';
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
+import { AimKindle } from './aim-kindle';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -53,7 +54,12 @@ type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; help?: { who: s
 export class AimContinuity {
   static readonly grave = ['grave', 'fight', 'trap', 'one-way'];
   static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
+  // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
+  // lead is had (AimKindle).
   static of(campaign: Campaign, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
+    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
+  }
+  private static aimed(campaign: Campaign, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
     const { acts, cands } = at, lead = AimLeading.of(campaign, screen);
     if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at) ?? { acts }; }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to

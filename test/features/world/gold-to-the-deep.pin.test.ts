@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldFollower } from '../../support/gold-follower';
+import { EngineHost } from '../../../web/engine/engine-host';
+import { Walked } from '../../support/walked';
 import type { Frame } from '../../../src/creation/protocol';
 import { QuantityExpeditions } from '../../../scripts/quantity/expeditions';
 import type { Choice } from '../../../src/presentation/choice-list';
@@ -81,3 +83,23 @@ class Unmapped {
     return Unmapped.offered(f).filter(Unmapped.opens).map(c => `${seed} ${origin} at ${f.screen.place.name}: ${c.label}`);
   }
 }
+
+// Past the stair (OR-8551, the owner, 13 December: on tazegoze the gold led down the stair from the stones, nothing
+// was gold at the stair in the dark, and the way back up and the gold down again went round three times): in the dark
+// with a light carried, lighting it is the gold step (AimKindle), and the gold goes on into the barrow, never back up.
+describe('World › Gold to the deep', () => {
+  it('lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones', async () => {
+    const host = new EngineHost(() => undefined), places: string[] = [];
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'tazegoze', origin: 'map', opening: 'none',
+      party: [{ name: 'Randal', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    for (let i = 0; i < 12 && !/barrow_passage$/.test(f.screen.place.id); i++) {
+      places.push(f.screen.place.id);
+      const pick = GoldFollower.pick(f);
+      expect(pick?.command, `nothing led at ${f.screen.place.id}`).toBeDefined();
+      f = await Walked.fought(host, pick!.command!);
+    }
+    expect(f.screen.place.id).toMatch(/barrow_passage$/);
+    const below = places.slice(places.findIndex(p => /_ud$/.test(p)));
+    expect(below.some(p => /wood_stones$/.test(p)), places.join(' ')).toBe(false);
+  }, 120000);
+});

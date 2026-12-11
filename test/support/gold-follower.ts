@@ -61,7 +61,7 @@ export class GoldFollower {
     const full = new Map(this.flat(all).filter(c => c.children?.length || c.command).map(c => [c.id, c]));
     return this.flat(rows).map(r => ({ row: full.get(r.id) ?? r, tone: Fold.mark(marks[r.id] ?? [], true)?.tone }));
   }
-  private static pick(f: Frame): Choice | undefined {
+  static pick(f: Frame): Choice | undefined {
     const rows = this.rows(f), gold = rows.filter(x => x.tone === 'gold');
     const act = gold.find(x => x.row.command && !x.row.command.startsWith('focus:'))?.row;
     const opener = gold.find(x => !x.row.command && x.row.children?.length)?.row;
