@@ -36,12 +36,18 @@ export class Consequence {
   private static again(id: string, ids: Set<string>): boolean {
     return id.endsWith('_again') && ids.has(id.slice(0, -'_again'.length));
   }
-  // A latch alone is not a consequence, but one that opens an answer or changes a later act is.
+  // A latch alone is not a consequence, but one that opens an answer or changes a later act is. Nor is the memory the
+  // language gives every topic of its speaker (acquainted(speaker, actor), PutQuestions): written whatever was said,
+  // it would count a talk of the weather as changing the world (the empty-talk census, test/small/conversation-
+  // consequence: "talk whose words are all it does").
   private static written(a: Operator, census?: Census): Call[] {
     const cut = a.id.indexOf('__') + 2, ns = a.id.slice(0, cut), bare = a.id.slice(cut);
     const latches = new Set([`${ns}said_${bare}`, `${ns}tried_${bare}`]);
-    return [...a.success, ...a.failure].map(c => c.call).filter(c => !latches.has(c.name)
-      || census && this.readers(census, c).some(r => r.origin !== a.id));
+    return [...a.success, ...a.failure].map(c => c.call).filter(c => !this.memory(a, c) && (!latches.has(c.name)
+      || census && this.readers(census, c).some(r => r.origin !== a.id)));
+  }
+  private static memory(a: Operator, c: Call): boolean {
+    return !!a.topic && c.name === 'acquainted' && c.args[0] === a.speaker && c.args[1] === 'actor';
   }
   private static inertia(a: Operator, census: Census): Inertia | undefined {
     // Moving, searching, or resolved by the rules (endow, acquire, drop…, any but a bare check) is a change.
