@@ -8,6 +8,7 @@ export * from './candidates';
 export * from './query-proposals';
 export * from './chapters';
 export * from './checked-actions';
+export * from './checks-kept';
 export * from './computed-relations';
 export * from './consequence';
 export * from './declaration-parses';

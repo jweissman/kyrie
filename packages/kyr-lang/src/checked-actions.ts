@@ -1,6 +1,7 @@
 import type { Signature } from './module';
 import { TextHash } from './text-hash';
 import { Caches } from './caches';
+import { ChecksKept } from './checks-kept';
 
 // An action, a rule or an observation checked once, and not again where nothing it was checked by has changed
 // (AX-04's validator split; the architecture's start profile, 21 November: each module installed checked the shared
@@ -56,11 +57,15 @@ export class CheckedActions {
   // every lookup it made answers as it did, as its own would be: the same declaration checked by the same rule.
   private static alike(action: object, at: At, answer: (note: string) => string): boolean {
     if (!this.alikeKept) { this.counts.fresh++; return false; }
-    const was = this.byContent.get(this.contentOf(action));
-    const held = !!was && (at.joined || !was.joined) && was.capabilities === at.capabilities
-      && was.noted.every(n => this.asked(answer, n) === n);
+    const content = this.contentOf(action), was = this.byContent.get(content), stored = was ? undefined
+      : ChecksKept.get(content);
+    // Or read back from disk (ChecksKept), its capabilities by their content.
+    const same = was ? was.capabilities === at.capabilities
+      : !!stored && stored.cap === ChecksKept.cap(at.capabilities);
+    const noted = was?.noted ?? stored?.noted, joined = was?.joined ?? stored?.joined;
+    const held = !!noted && same && (at.joined || !joined) && noted.every(n => this.asked(answer, n) === n);
     // Kept as checked in this pass, as its own check would be (its copies passed with the pass as a whole: packed).
-    if (held) { this.keep(action, at, was!.noted); this.counts.alike++; } else { this.counts.fresh++; }
+    if (held) { this.keep(action, at, noted); this.counts.alike++; } else { this.counts.fresh++; }
     return held;
   }
   // Off, a declaration is passed only on its own check or its original's, as before (the measure's baseline).
@@ -173,7 +178,11 @@ export class CheckedActions {
     const kept = noted.map(n => this.note(n)), entry: Kept = { joined: at.joined, capabilities: at.capabilities,
       noted: kept };
     this.kept.set(action, entry);
-    if (this.alikeKept) { this.byContent.set(this.contentOf(action), entry); }
+    if (this.alikeKept) {
+      const content = this.contentOf(action);
+      this.byContent.set(content, entry);
+      ChecksKept.add(content, { joined: at.joined, cap: ChecksKept.cap(at.capabilities), noted: kept });
+    }
     if (at.pass && !at.pass.sealed) {
       for (const n of kept) { at.pass.notes.add(n); }
       this.packs.set(action, at.pass);

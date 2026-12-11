@@ -632,6 +632,14 @@ Feature: Start-up and loading
       refused as the oracle refuses where a lookup answers otherwise, checked whole under the oracle) and
       check-packs. Left: the first install in a new process (the kept start this row names): the checks are not kept
       beside the country on disk, so it is still checked whole there
+    Note: across processes, 10 Dec (persist-1210): the checks kept by content written beside the parses, under the
+      language's edition (ChecksKept, in ParseCache.store: a table of their notes and a row for each declaration, its
+      capabilities by their content's hash), read once at a process's first miss and written back once its turn ends,
+      an entry read back and passed again not written anew. A kept start in a fresh process, steady runs alternated:
+      validation 102 to 65 ms, the load 285 to 254, the start ~1,250 to ~1,235; all 1,822 declarations of the region
+      bundle passed from disk. Held by test/small/checks-kept (passed in a process begun with only the store,
+      checked afresh under other capabilities, refused in the oracle's words where a lookup answers otherwise).
+      Left: the browser's store (IndexedDB, ParseKeep) is given the same table by the port, unmeasured there
 
   @OR-8387 @P3 @requirement
   Scenario: A join that adds remedies reprojects only what relieves those it would help
