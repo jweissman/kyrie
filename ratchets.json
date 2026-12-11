@@ -71,7 +71,7 @@
   "canon-reads.runtime skills": {"direction":"min","value":11},
   "canon-reads.runtime species": {"direction":"min","value":3},
   "canon-reads.runtime temperament": {"direction":"min","value":2},
-  "canon-reads.runtime traits": {"direction":"min","value":25},
+  "canon-reads.runtime traits": {"direction":"min","value":24},
   "canon-reads.runtime variations": {"direction":"min","value":3},
   "canon-reads.tools abilities": {"direction":"min","value":5},
   "canon-reads.tools ancestries": {"direction":"min","value":3},

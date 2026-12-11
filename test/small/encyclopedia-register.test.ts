@@ -28,7 +28,9 @@ describe('the encyclopedia in the one register', () => {
       .map(m => [sel, m[1]!.trim()] as const));
     const inks = new Set(['var(--ink)', 'var(--dim)', 'var(--faint)', 'inherit']);
     const rubricated = new RegExp(['h1', 'h2', '\\.over, \\.label',
-      '\\.entry \\.text:first-of-type::first-letter, #book > \\.lede:first-of-type::first-letter'].map(x => `^${x}$`)
+      '\\.entry \\.text:first-of-type::first-letter, #book > \\.lede:first-of-type::first-letter',
+      // A calling's feats under their rubricated head (the owner's OSR manual, 10 December).
+      '\\.calling-page \\.feats-head'].map(x => `^${x}$`)
       .join('|'));
     expect(coloured.filter(([sel, c]) => !inks.has(c) && !(c === 'var(--rubric)' && rubricated.test(sel)))).toEqual([]);
     expect(EncyclopediaHtml.css).not.toMatch(/--link|Folio\.ink\.link|#6B2418/i);
