@@ -21,9 +21,10 @@ const cleric = (): Fighter => ({ ...hardy(c.character('cleric', 'cleric', 'fight
 const fire = (amount: number, statuses: string[]) => Defenses.mitigate({ amount, bonus: 0, type: 'fire', physical },
   ModifierSet.sum(statuses.map(s => Canon.conditions[s]!.modifiers ?? {}))).amount;
 describe('Resist Energy against fire, by the SRD\'s resolution', () => {
-  it('is a second-level abjuration of Life, on the caster or one ally, for the fight', () => {
+  it('is a second-level abjuration of Life, on the caster or one ally, for ten minutes a level', () => {
     expect(resist.spell).toEqual({ tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
-    expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant', duration: 20, target: 'ally' }]);
+    expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant',
+      duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'ally' }]);
   });
   it('takes ten off each blow of fire, after any fraction, the better of two and never both', () => {
     expect([fire(14, ['fire_resistant']), fire(7, ['fire_resistant']), fire(14, [])]).toEqual([4, 0, 14]);
@@ -43,7 +44,7 @@ describe('Resist Energy against fire, by the SRD\'s resolution', () => {
       .toEqual(['cleric', 'warrior']);
     b.step(b.legalCommands().find(x => x.ability === 'resist_fire' && x.target === 'warrior')!);
     const warrior = b.state.combatants.find(f => f.id === 'warrior')!;
-    expect(warrior.statuses.find(s => s.id === 'fire_resistant')?.remaining).toBe(20);
+    expect(warrior.statuses.find(s => s.id === 'fire_resistant')?.remaining).toBe(300);
     const events: CombatEvent[] = [], before = warrior.hp;
     Effects.damage(warrior, { amount: 13, type: 'fire' }, { fighters: b.state.combatants, turn: 1, events,
       content: c, abilities: [], retreat: false, location: null, expressions: new Expressions('resist'),
