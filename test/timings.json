@@ -1804,6 +1804,7 @@
     "test/small/books-material.test.ts": 714,
     "test/small/book-entries.test.ts": 1471,
     "test/small/book-walk.test.ts": 1740,
+    "test/small/encyclopedia-emblem-census.test.ts": 696,
     "test/small/ending-page.test.ts": 428,
     "test/small/engine-prebuilt.test.ts": 1675,
     "test/small/every-adventure-placed.test.ts": 227,

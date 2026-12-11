@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import emblems from '../../data/paintings/emblems.json';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
+import { Emblems } from '../../src/presentation/emblems';
 import { EmblemCategories } from '../../src/presentation/emblem-categories';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { CatalogContext } from '../../src/item-catalog';
@@ -56,10 +57,11 @@ describe('the owner\'s emblems, cut and registered (OR-7170)', () => {
     // No emblem's id is an entry's: none names one thing of the book.
     const where = book.where();
     expect(DrawnEmblems.ids().filter(id => where.has(id))).toEqual([]);
-    // Each category the book names is one a drawn emblem stands for, and those it names hold several things or a kind.
+    // Each category the book names is one a drawn emblem stands for, or since OR-8505 a line glyph of the same
+    // language (a people's, a spell's), and those it names hold several things or a kind.
     const named = Walk.all(book.chapters.flatMap(c => c.sections)).flatMap(s => [s.category,
       ...(s.entries ?? []).map(e => e.category)]).filter((c): c is string => !!c);
-    expect([...new Set(named)].filter(c => !DrawnEmblems.of(c))).toEqual([]);
+    expect([...new Set(named)].filter(c => !DrawnEmblems.of(c) && !Emblems.has(c))).toEqual([]);
   });
   it('names a thing\'s kind by a word of its name, and a creature\'s order by its type', () => {
     expect(['Ring of Thorns', 'Longsword of Flames', 'Darkwood Staff', 'Cloak of Invisibility', 'Ring Mail', 'Fish hook',

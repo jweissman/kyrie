@@ -4,13 +4,13 @@ import { HandbookHtml } from './render-html';
 import { Folio } from './folio';
 import { Signs } from '../presentation/signs';
 import { Emblems } from '../presentation/emblems';
-import { SpellSchools } from '../presentation/spell-schools';
 import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
 import { EncyclopediaContents } from './encyclopedia-contents';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { EncyclopediaShelf } from './encyclopedia-shelf';
 import { EncyclopediaPlates } from './encyclopedia-plates';
+import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 
@@ -100,16 +100,17 @@ export class EncyclopediaHtml {
   // A people's, a calling's, a way's or a kind of life's emblem beside its name, drawn as creation and play draw it
   // (the owner, 5 November: the Encyclopedia teaches the same signs); a spell's, its school's or domain's (OR-92).
   private static emblem(id: string, className?: string): string {
-    const spell = /^ability:(.+)$/.exec(id)?.[1];
-    const of = /^(?:ancestry|class|trait):(.+)$/.exec(id)?.[1] ?? /^backgrounds-(.+)$/.exec(id)?.[1]?.replace(/^/, 'life_')
-      ?? (spell && SpellSchools.emblem(spell));
+    const of = EncyclopediaEmblems.glyph(id);
     return of ? Emblems.svg(of, className) : '';
   }
   // An entry's kind line: its category's emblem and word, a link to the group it heads, then what the book says it is
   // ("[beast] Beast · large"; OR-7171).
   private kind(e: Entry): string {
     const d = DrawnEmblems.of(e.category), href = this.contents.group(e.category);
-    if (!d) { return e.kind ? `<p class="kind">${EncyclopediaHtml.esc(e.kind)}</p>` : ''; }
+    if (!d) {
+      const mark = EncyclopediaContents.mark(e.category);
+      return e.kind || mark ? `<p class="kind">${mark}${EncyclopediaHtml.esc(e.kind ?? '')}</p>` : '';
+    }
     const word = `${EncyclopediaContents.mark(d.id)}${EncyclopediaHtml.esc(d.word)}`;
     const said = e.kind && e.kind.toLowerCase() !== d.word.toLowerCase() ? ` · ${EncyclopediaHtml.esc(e.kind)}` : '';
     return `<p class="kind">${href ? `<a href="${href}">${word}</a>` : word}${said}</p>`;

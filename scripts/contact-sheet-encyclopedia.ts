@@ -55,7 +55,8 @@ export class SheetEncyclopedia {
       await SheetEncyclopedia.press(page, '[data-action="callings"], [data-row="callings"]'); await page.waitForTimeout(900);
     });
     await cam.step('calling', `The book: a calling's page (${render})`, async () => {
-      await SheetEncyclopedia.press(page, '[data-action="warrior"], [data-row="warrior"]'); await page.waitForTimeout(900);
+      await SheetEncyclopedia.press(page, '[data-action="class-warrior"], [data-row="class-warrior"]');
+      await page.waitForTimeout(900);
     });
     // The ancestries and the perks in the frame too (OR-2901): each chapter and a page of it, back by the handbook;
     // painted alone, since the Spectrum pages a book's subjects four at a time and these stand under More.
@@ -87,8 +88,8 @@ export class SheetEncyclopedia {
   static readonly entity: [string, string, number][] = [['bestiary', 'The Bestiary: its subjects', 1],
     ['creatures', 'The creatures, by their orders', 0], ['species-beast', 'The beasts', 0],
     ['species-rat', 'A creature\'s own page: the rat, its plate in ink', 0]];
-  static readonly chapters: [string, string, string][] = [['peoples', 'elf', 'ancestries'],
-    ['perks', 'haggler', 'perks']];
+  static readonly chapters: [string, string, string][] = [['peoples', 'ancestry-elf', 'ancestries'],
+    ['perks', 'trait-haggler', 'perks']];
   // Back by the page's own way back, so many times (a thing's page to its chapter, its chapter to the four); on the
   // Spectrum by its key, Escape, as its rows are paged four at a time and the way back may stand under More.
   private static async back(page: Page, times: number, render: string): Promise<void> {
