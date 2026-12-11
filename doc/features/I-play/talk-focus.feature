@@ -176,6 +176,19 @@ Feature: Conversation held to its focus
     Status: open (12 Dec)
     When: M23, Game
 
+  @OR-8595 @P3 @direction
+  Scenario: A language of intentions, contexts and sensible interactions, people the world's query layer
+    Wanted: "use people as a general world query layer ('the nearest X' is the simplest version …) … individual
+      objects in certain cases could be instruments (clairvoyant spells too). However the real thing here would be a
+      more general language around intentions, contexts and sensible possible interactions. It would be nice to have
+      simulationism be one of the 'shocking depths' here overall." Beyond OR-8358's question asked of anyone: what a
+      company means to do (an intention), where and with whom (a context), and what may sensibly be done there,
+      worked out by the world from what it holds rather than authored row by row; voiced by setting and social
+      class; asked of a person, an instrument or a spell alike | the owner, 14 December
+      (asks/2026-12-14-perf-pins-intentions.md)
+    Status: open (14 Dec)
+    When: M24, Game
+
   @OR-8374 @P2 @requirement
   Scenario: The hero's own portrait large in conversation, subject and field composed
     Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
