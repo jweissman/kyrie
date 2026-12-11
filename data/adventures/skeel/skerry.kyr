@@ -100,4 +100,9 @@ Module skeel "Fair Weather" {
     Result "You sit on the cold rock with your arms round your knees while the light goes out of the sky, and the seals sing. It is not like anything. It rises and falls and breaks off and is taken up further along the slab, one voice and then many, and dies away, and begins again; and out on the dark water, very far off, something answers it. You understand why Skeel says what it says about the seal-women. You understand why Ewan Marrock sits out here every night and has never once told anyone whether he believes it.".
   }
   Relation heardSeals(group).
+  Relation sealsShared(group).
+  Topic ewan_heard_seals with ewan "Ask Ewan Marrock what the seals were answering" when heardSeals(actor) and not sealsShared(actor) once {
+    Says "He looks at you with the surprise of a man who has been caught in an honest room. 'There is a cow that calls from below the west cut. It did that before Morva went, and after.' He rubs his thumb on the edge of the rock. 'I can tell you the voice is gone. I cannot tell you where.'".
+    On discuss { Assert sealsShared(actor). Increase ewanTrust(ewan) by 1. }
+  }
 }

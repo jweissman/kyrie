@@ -29,7 +29,7 @@ SITUATION move-charity
 (time 1) (Assert moved(motion_charity).) (Assert clauseCharity(wray).)
 > [id move_toll] [if canMove] [when not moved(motion_toll)] Rise, and move that the toll be lifted
 *The Bench laughs. Not unkindly: the way you laugh at a child who has asked why the sea is salt. Alderman Pocock wipes his eyes. 'The Company,' says Gidley, 'is the city's shield against the toll,' and the motion is not put. On the carters' benches a man says something very short, and is not hushed.*
-(time 1) (Assert moved(motion_toll).)
+(time 1) (Assert moved(motion_toll).) (Increase temper(wray) by 1.)
 > [id move_audit] [if canMove] [if you know fire_pinch] [when not moved(motion_audit)] Rise, and move that the Company's accounts of the toll be laid open to the city
 *You say why: the oil flask in the ash, the shirt, the day-book. The hall goes so quiet you can hear the clock. Gidley stands up, purple, and says that the Company has nothing to hide, nothing, and that if its servant has robbed it the Company will be the first to know, and the motion is carried, and only afterwards, in the arcade, does he seem to understand what he has voted for. The carters' benches empty into the Market shouting PINCH.*
 (time 1) (Assert moved(motion_audit).) (Assert clauseAudit(wray).) (Assert pinchExposed(wray).) (Increase temper(wray) by 1.)

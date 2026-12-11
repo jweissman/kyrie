@@ -83,6 +83,7 @@ SCENE elland-count with elland
 TIB ELLAND (and breathes). Ninety, ninety, ninety. Sixty people. Ninety sacks. A person eats a sack and a half in a winter, and it is not enough, and the Margrave takes a third.
 *He looks small.*
 TIB. It is a sum I can do. I cannot, I cannot do the other sum.
+(ellandCounted)
 > [id elland_stand] [once] Say that he can hold a door with a stick, like anyone
 *He takes a tally-stick in each hand and looks at them as though for the first time.*
 TIB (he says). It is a stick. I could hold a door with a stick.

@@ -8,6 +8,7 @@ facts: the bell-mark (A curved tooth beside a seven-pointed star marks a piece o
 ---
 ## Glossary
 the loan is heard: heardOf(you, loan)
+the return is understood: knows(you, loan_terms)
 the shard is set: state(bell_shard, set)
 the shard is loose: state(bell_shard, loose)
 the shard is carried: state(bell_shard, carried)
@@ -43,6 +44,7 @@ MARA. This piece holds the market's rule: no keeper in the chair may alter its m
 MARA. The measures change. The promises go back to folk. So does the cheating.
 *She opens the scrap of vellum. Half of the names on it have been cut away.*
 MARA. I will take the shard if the town says what stands in its place. I will not carry away an answer it has not chosen.
+(learn loan_terms)
 > [id witness_mark] [when the loan is heard] [once] Copy the bell-mark with Mara, and put your name under hers
 MARA. Tooth, star, threshold. A person must be able to say later what was taken and why.
 *She gives you the charcoal. You put your name under hers.*
@@ -51,7 +53,7 @@ MARA. Tooth, star, threshold. A person must be able to say later what was taken 
 MARA. Cavel kept the tooth wrong, but the star agrees. He sent the way onward before he sent the truth.
 *She writes the market and the threshold on the vellum.*
 (the shard has a witness)
-> [id renew_measure] [when the shard is loose and the shard has a witness] Promise to call a weighing before the next market, with witnesses from every stall
+> [id renew_measure] [when the shard is loose and the shard has a witness and the return is understood] Promise to call a weighing before the next market, with witnesses from every stall
 MARA. That is a start, not a cure.
 *She makes a mark on the vellum.*
 (the new promise is sworn)

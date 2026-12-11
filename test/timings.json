@@ -2,8 +2,11 @@
   "version": 1,
   "files": {
     "data/adventures/borrowedbell/specs": 3520,
+    "data/adventures/book-of-faces/specs": 1400,
     "data/adventures/eelbell/specs": 3430,
+    "data/adventures/hollins/specs": 500,
     "data/adventures/romance/specs": 4690,
+    "data/adventures/sallowfield/specs": 1100,
     "test/flare.test.ts": 1000,
     "test/gold-rounds.test.ts": 283072,
     "test/gold-rounds-b.test.ts": 255839,

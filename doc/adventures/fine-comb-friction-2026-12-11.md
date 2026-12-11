@@ -1,0 +1,58 @@
+# Fine-comb corpus friction, 11 December
+
+## FC-1. A page can be atmospheric but still mechanically opaque
+
+The inert census classified `sit_with_lady`, `listen_seals` and `pet_admiral`
+as words-only even when they clearly occupied time or changed the reader's
+understanding. The census is intentionally narrow: it asks whether another
+rule reads the act's state.
+
+The pass therefore kept the prose and added a downstream reader. It did not
+claim that every atmospheric act must create a quest.
+
+## FC-2. Trust and intimacy use measures, but repeated acts need their own meter
+
+Petting Admiral could not simply raise `dogTrust`: the existing forced-catch
+rule intentionally resets that measure whenever a caught dog is not a friend.
+
+The repair uses `dogKindness` as a separate meter. Catching still costs the
+existing trust, while repeated acts of care can repair the relationship.
+
+## FC-3. Scene act phrases cannot imply facts the situation never reads
+
+Sallowfield's three short conversations were easy to write in Scene, but
+their relations must be declared in ordinary Kyr and read by later actions or
+rules. A phrase like `(ellandCounted)` only becomes useful because a ration
+action and defence resource consume it.
+
+## FC-4. Failure is a better conversation hook than a generic "tried" flag
+
+Quittance's tinder action became useful when failure changed Hob's available
+conversation. A separate `ll_tinderTried` flag was not enough by itself; the
+player also needed a response from the person who owns the taper.
+
+## FC-5. Public acts have better leverage through existing world measures
+
+Wrayford's denied toll motion did not need a private "anger" relation. It now
+raises `temper(wray)`, which already gates the mothers' march and civic
+settlement rules. This is cheaper and more legible than a new incident.
+
+## FC-6. A witness demonstration can become a precondition without becoming a quest
+
+The Book of Faces' Fitting-frame action already contained the decisive failure.
+The mask conversation now waits for that witness. The result is a clearer
+evidence chain, not an extra objective or item.
+
+## FC-7. Consequence state and news still split by file
+
+The Grand Tour's shop-book burning is written in `fire.kyr`, while Fabian
+reads it in `murrey.kyr` and news belongs elsewhere. The language can carry
+that relation across files, but the author must still remember to maintain the
+whole chain by dependency search.
+
+## FC-8. The inert census is a ratchet, not an editorial verdict
+
+A removed row means the fact has a reader; it does not prove the resulting
+scene is good. Conversely, remaining word-only rows may be deliberate respite.
+The focused specs are needed to distinguish a useful consequence from a
+mechanical reader.

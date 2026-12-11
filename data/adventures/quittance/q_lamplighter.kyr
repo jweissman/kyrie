@@ -221,6 +221,10 @@ Module quittance "Quittance" {
     Result "You strike the tinder-box and hold the flame to the mantle. It takes, glows, and goes out, three times, and the third time the glow in the shed brightens for a moment, as if looking up. The lamp does not light.".
   }
   Relation ll_tinderTried(group).
+  Topic ll_tinder_hob with hob "Ask Hob what the tinder proves about the glazier's flame" when ll_tinderTried(hob) and not ll_handed(hob) once {
+    Says "'That I was right to wait,' says Hob. He takes the small taper out of his coat and looks at the cold end. 'Ordinary fire goes out. That one gives back.' He offers you the taper. 'You saw it answer.'".
+    On discuss { Assert ll_handed(hob). }
+  }
   // The Furnace Wharf: the child in the lamp.
   Observe ll_nan_sign at round_furnace when state(ll_lamp_f, occupied) and not knows(party, ll_nan_hid) "From the lamp-house comes the sound of someone breathing very carefully, and then of someone not breathing at all." teaches ll_nan_hid.
   Topic ll_t_nan with nan "Ask Nan why she is in the lamp" when state(ll_lamp_f, occupied) once {

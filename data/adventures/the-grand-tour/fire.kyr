@@ -84,9 +84,10 @@ Module sennet "The Grand Tour" {
   Action show_shop_book(actor: group, site: place) "Show the Hour Court a copy of Murrey's Handbook from the shop" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, handbook_kind) and not shown(handbook_kind).
     Time 1 minute.
-    On success { Assert shown(handbook_kind). }
+    On success { Assert shown(handbook_kind). Assert handbookBurned(party). }
     Result "They look at it politely. It is new paper, printed last spring. They have seen paper. One of them takes it, and it is ash in their hand before they have opened it, and they blow the ash away, and look past you for something else.".
   }
+  Relation handbookBurned(group).
   Action sing_court(actor: group, site: place) "Sing the Hour Court something nobody has ever sung" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and not sangToCourt(actor) and reign(fire_land) < 5.
     Time 1 minute.

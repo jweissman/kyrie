@@ -53,7 +53,8 @@ EVENT bd_clerk_withdraws once when day(clock) == 4 and hour(clock) >= 12 and not
 ---
 EVENT bd_ludd_petitions once when bd_revoked(wet_stage) and not bd_restored(wet_stage) and bd_ludd_regard(party) >= 3 and day(clock) >= 5 and hour(clock) >= 12
 *Master Orlick, in his own face, in his own coat, walks to the Warden's house at noon with the Wet Stage's season under his arm and the Seventh Codicil open at its footnote. He is gone an hour. He comes back to the green room, hangs up the licence on its nail, and says, to the wall,*
-MASTER. He did not like it. I have explained it to him as one would to a child. It is the first time in twenty-two years I have been rude to a Warden, and I find it very bracing.
+MASTER. He disliked it. I explained it as one does to a child.
+MASTER. For the first time in twenty-two years I was rude to a Warden. I find it bracing.
 (Assert bd_restored(wet_stage).)
 ---
 // The morning after: the Moths have the Joke, the Warden has a clerk, and the Reader has a hat.

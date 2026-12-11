@@ -35,7 +35,7 @@ PERPETUA. The bishop of Wenlow took it on trust too.
 (learn sount_deaf)
 > [id sount_bell_mark] [once] [when knows(actor, bell_borrowing) and knows(actor, bell_road)] Show Sount Cavel's rubbing of the borrowed bell
 *Sount lays the rubbing beside the Grandam's surviving lip. She turns neither of them.*
-SOUNT. That tooth is in the Grandam's bronze. The star is not. Another hand put it there to make the piece pass whole.
+SOUNT. That tooth is in the Grandam's bronze. The star is not. A later owner put it there to make the piece pass whole.
 *She presses her palm to the cracked shoulder.*
 SOUNT. This bell was already borrowed when Dyce rang it. Go on being careful who says it belongs to them.
 (grandamBorrowed)
@@ -159,7 +159,7 @@ SCENE rushby-run with rushby
 > [id rushby_run] [once] Ask Rushby about the eels
 RUSHBY. The silver eels. They go out to the sea once in a year, in the dark of the autumn, all the eels in all the fens, in a river of them, all in one night, on the highest tide. That is the Silver Run. It is the only night that pays for the year, and it is the third night from now.
 *He glances at the sky, in which nothing is happening.*
-TOBIAS. You would not credit the number. Thirty boats. Every hand in Quillet. All of them out on the washes in the dark, and a tide coming.
+TOBIAS. You would not credit the number. Thirty boats. Every crew in Quillet. All of them out on the washes in the dark, and a tide coming.
 (learn run_known)
 > [id rushby_bell] [once] [when knows(party, run_known)] Ask Rushby about the Grandam
 RUSHBY. Racket. It rang the tide, and it hummed the eels in. Under the strike it had a note like a cow in a cellar, and the eels came to it, down the weir-channel, in a line. Everyone knows that.
@@ -194,7 +194,7 @@ BREAM (CONT'D). Boats home, and eels without a man's grave under the price. The 
 BREAM. My father followed it. I have spent two winters mending the boat he did not bring home.
 (learn bream_father)
 > [id bream_mouth] [once] [when oldMouthMarked(party)] Ask Bream what lies beyond the east weirs
-BREAM. A route. The Exchange will own it by noon, and a boat will drown in it by spring. I want the first chart in the family's hand before Eve Rasp seals it and the Exchange tolls it.
+BREAM. A route. The Exchange will own it by noon, and a boat will drown in it by spring. I want our family to see the chart before Eve Rasp seals it and the Exchange tolls it.
 (learn bream_chart)
 ---
 // ── Posy ─────────────────────────────────────────────────────────────────────────────────────────────────────────

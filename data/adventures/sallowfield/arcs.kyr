@@ -4,6 +4,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Relation craggKin(group). Relation craggKilled(group). Relation craggBow(group). Relation craggGave(group).
   Relation mowbrayPeace(group). Relation mowbrayArms(group). Relation plateGiven(group). Relation plateKept(group). Relation mowbrayRaised(group).
   Relation wadsworthRan(group). Relation ellandFights(group).
+  Relation noticeAnswered(group). Relation ellandCounted(group). Relation coachRouteKnown(group).
+  Relation ellandRationsMarked(group).
   Topic pinn_young with pinn "Yes. Stay with your mother" answering pinn_talk when true {
     Says "Davy goes red to the hair, and says, 'Oh,' and goes back to his pin. After a minute: 'I'll be on the green, then. If anybody needs me.' He does not look round.".
     On discuss { Assert pinnSent(actor). }
@@ -101,5 +103,23 @@ Module sallowfield "Three Nights at Sallowfield" {
     Time 54.
     On success { Assert caltrops(party). Increase defence(ford_stones) by 3. Increase defence(bridge) by 1. }
     Result "Nine hours of it. The bellows is a lung as big as a boy and it takes all of you in turn. By dusk the floor of the forge is a field of black points, and Peg Kersey is sweeping them into sacks with her hands, and not a drop of blood on her.".
+  }
+  Action elland_posts "Ask Tib Elland to mark a ration bundle for every post" at granary {
+    Requires ellandCounted(actor) and not ellandRationsMarked(actor).
+    Time 12.
+    On success {
+      Assert ellandRationsMarked(actor).
+      Increase defence(ford_stones) by 1.
+      Increase defence(bridge) by 1.
+      Increase defence(mill_yard) by 1.
+      Increase defence(nave) by 1.
+    }
+    Result "Tib writes a post on every sack, then a count in the corner. He has not become a soldier. He has made it possible for the soldier with an empty hand to find the cook without being told twice.".
+  }
+  Action send_coach_out "Send Teasdale's coach ahead with the helpless while its axle still holds" at green {
+    Requires coachRouteKnown(actor) and coachMended(actor) and not evacuated(actor) and not coachGone(actor).
+    Time 18.
+    On success { Assert evacuated(actor). Assert coachGone(actor). }
+    Result "Teasdale takes the old road before dark with two goats, three children, and the people who cannot carry a staff. The coach is slow. It is moving, which is more than a wall can do for them.".
   }
 }

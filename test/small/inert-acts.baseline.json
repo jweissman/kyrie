@@ -270,7 +270,6 @@
    "topic words season__train_foreman"
   ],
   "hollins": [
-   "act self hollins__sit_with_lady",
    "topic self hollins__faith_enter",
    "topic self hollins__lady_small_house",
    "topic words hollins__bet_hearth",
@@ -572,7 +571,6 @@
    "topic words calamy__two_books_calamy"
   ],
   "quittance": [
-   "act unread quittance__ll_glaze_tinder",
    "topic self quittance__bk_g_tell_dead",
    "topic self quittance__trendle_warn_no",
    "topic words quittance__an_cray_knows",
@@ -704,14 +702,7 @@
    "topic words quittance__wk_w_cheat",
    "topic words quittance__wk_w_sister"
   ],
-  "sallowfield": [
-   "topic words sallowfield__elland_count",
-   "topic words sallowfield__stansfield_notice",
-   "topic words sallowfield__teasdale_leave"
-  ],
   "skeel": [
-   "act self skeel__listen_seals",
-   "act words skeel__pet_admiral",
    "topic words skeel__ask_hender_dog",
    "topic words skeel__bartle_lead",
    "topic words skeel__cuddy_wet",
@@ -766,7 +757,6 @@
    "topic words tallow__wick_hobb"
   ],
   "the-book-of-faces": [
-   "act self ombra__mg_engine",
    "act words ombra__rv_search_case",
    "topic self ombra__bd_orme_after_flop",
    "topic self ombra__cm_tibb_notes",
@@ -1023,7 +1013,6 @@
    "topic words dorothea__wen_pots"
   ],
   "the-grand-tour": [
-   "act self sennet__show_shop_book",
    "topic self sennet__mercy_name",
    "topic words sennet__aubrey_alive_told",
    "topic words sennet__bethan_register",
@@ -1190,8 +1179,6 @@
    "topic words larum__torold_edith_after"
   ],
   "the-third-night": [
-   "act self wrayford__give_jennet_bread",
-   "act self wrayford__move_toll",
    "topic self wrayford__kit_accused",
    "topic words wrayford__corbin_ten",
    "topic words wrayford__crouch_claim",

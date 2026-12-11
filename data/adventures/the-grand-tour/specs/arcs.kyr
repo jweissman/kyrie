@@ -29,4 +29,14 @@ Module sennet_arcs "Sennet, its character arcs" {
     Play "Show Tolley Cavel's rubbing beside the line over the House gate".
     Expect knows(party, tolley_borrowing).
   }
+
+  Spec fabian_burned "Fabian turns a burned shop copy into the first sentence of his own edition"
+    seed "sennet-fabian-burned" {
+    Put party at murrey_shop.
+    Put fabian at murrey_shop.
+    Given handbookBurned(party).
+    Play "Tell Fabian Murrey the Hour Court burned a shop copy to ash".
+    Expect fabianBurnedTold(fabian).
+    Expect knows(party, fabian_wish).
+  }
 }

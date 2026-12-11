@@ -12,7 +12,7 @@ Module romance "The Rose of Orlane" {
       Assert dragonBargained(actor). Assert dragonSpared(actor). Assert prisonersFreed(actor).
       Assert state(iron_screen, open). Assert peaceable(avarrax).
     }
-    Result "You lay the sword on the hoard and show the empty hand. For a while the only sound is the fire moving in Avarrax. 'Arda offered the open hand to the bound,' the dragon says at last. 'She did not offer it to thieves.' The iron screen below opens with a groan. 'Take the people, if that is the promise you came to keep.'".
+    Result "You lay the sword on the hoard and show Arda's unarmed sign. For a while the only sound is the fire moving in Avarrax. 'Arda opened her gates to the bound,' the dragon says at last. 'She did not open them to thieves.' The iron screen below opens with a groan. 'Take the prisoners, if that is the promise you came to keep.'".
   }
   Rule dragon_falls at tower when dead(avarrax) once says "Avarrax falls across the broken rim of the tower. For a moment its wings fill the high valley; then they settle, red and still, and below, in Orlane, the empty bell-rope begins to stir in the wind." { }
   Objective dragon_stands when knows(party, dragon_tale) and at(party, tower) and able(avarrax) and not dead(avarrax) "Avarrax stands between you and the hoard of Saint Arda's.".

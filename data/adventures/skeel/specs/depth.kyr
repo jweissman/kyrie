@@ -1,0 +1,18 @@
+Module skeel_depth "Skeel, trust won in small acts" {
+  Spec repeated_kindness "petting a caught Admiral can repair the trust force cost him" seed "skeel-pet" {
+    Put party at flats.
+    Put admiral at flats.
+    Given following(admiral, party).
+    Play "Make much of Admiral", "Make much of Admiral", "Make much of Admiral".
+    Expect dogFriend(party).
+  }
+
+  Spec shared_song "Ewan trusts a listener who can name the seals' song without claiming Morva" seed "skeel-song" {
+    Put party at haulout.
+    Put ewan at haulout.
+    Given heardSeals(party).
+    Play "Ask Ewan Marrock what the seals were answering".
+    Expect sealsShared(party).
+    Expect ewanTrust(ewan) >= 1.
+  }
+}

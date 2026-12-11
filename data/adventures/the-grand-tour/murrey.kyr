@@ -27,6 +27,11 @@ Module sennet "The Grand Tour" {
     Says "'Magnificent.' He says it at once. 'She wore a fire-cloak to dinner. She was crowned in the Hour Court twice, once for showing them a snowball and once for being rude to them, which they'd never had. She called the sylphs a pack of fishwives to their faces and they loved her.' He looks at the portrait. 'She never once in her life asked anybody what they thought of anything. I used to bring her my essays and she'd correct the commas.' He laughs. 'I do the commas now. In her book.' And then, as if he had not meant to say it: 'I'd like to write one sentence she didn't.'".
     On discuss { Increase fondness(fabian) by 1. Assert knows(actor, fabian_wish). }
   }
+  Topic fabian_burned_handbook with fabian "Tell Fabian Murrey the Hour Court burned a shop copy to ash" when handbookBurned(actor) and not fabianBurnedTold(fabian) once {
+    Says "Fabian goes very still. Then he takes the sixth edition from the pile and opens it to the title page. 'She would have said it was because paper lies,' he says. 'It did lie. I have copied it for forty years without going through the door.' He turns to a clean page. 'The seventh edition begins: a book is not the thing it describes.' He looks at you, waiting to be told whether that is a sentence.".
+    On discuss { Assert fabianBurnedTold(fabian). Increase fondness(fabian) by 1. Assert knows(actor, fabian_wish). }
+  }
+  Relation fabianBurnedTold(group).
   Discovery fabian_wish "Fabian Murrey would like to write one sentence of the Handbook that his grandmother did not.".
   // ── Florian at Murrey's ───────────────────────────────────────────────────────────────────────────────────────────
   // On the first afternoon the Honourable Florian Mottram comes into the shop with Miss Sone to buy the Handbook, and

@@ -104,6 +104,7 @@ SCENE stansfield-notice with stansfield
 ALDRED. It is a great deal. I had thought of THE VILLAGE WILL REMAIN CALM.
 *He lays down the pen.*
 ALDRED. I do not know that it will.
+(noticeAnswered)
 > [id stansfield_pay] Ask the reeve what the village could pay
 STANSFIELD. Sixty, (beat) in coin, at the outside, if every house is turned out. And the plate, which is the priest's, and the grain, which is the Margrave's. I have no right to offer either.
 *He is pale.*
@@ -115,3 +116,4 @@ SCENE teasdale-leave with teasdale
 TEASDALE. When the iron comes. Peg's got a strap in the coals she says will do. Three days. Two, if she doesn't take it for something else.
 *He looks up at the hills for the first time.*
 AMOS. Why?
+(coachRouteKnown)

@@ -6,6 +6,8 @@ Module borrowedbell_specs "The Borrowed Bell, its endings" {
       "Copy the bell-mark with Mara, and put your name under hers".
     Expect choice "Work the bell-shard free".
     Play "Work the bell-shard free".
+    Expect no choice "Promise to call a weighing before the next market, with witnesses from every stall".
+    Play "Ask Mara what happens if the shard comes out".
     Expect no choice "Give Mara Venn the bell-shard".
     Play "Promise to call a weighing before the next market, with witnesses from every stall".
     Expect no choice "Give Mara Venn the bell-shard".
@@ -18,6 +20,7 @@ Module borrowedbell_specs "The Borrowed Bell, its endings" {
       "Ask Mara Venn what was borrowed",
       "Copy the bell-mark with Mara, and put your name under hers",
       "Work the bell-shard free",
+      "Ask Mara what happens if the shard comes out",
       "Promise to call a weighing before the next market, with witnesses from every stall",
       "Tell Mara the living witness must not belong to the priory for ever",
       "Ask Mara Venn what a returned bell teaches a king",
@@ -33,6 +36,7 @@ Module borrowedbell_specs "The Borrowed Bell, its endings" {
       "Ask Mara Venn what was borrowed",
       "Copy the bell-mark with Mara, and put your name under hers",
       "Work the bell-shard free",
+      "Ask Mara what happens if the shard comes out",
       "Promise to call a weighing before the next market, with witnesses from every stall",
       "Ask Mara to carry the duty until all nine fragments have new keepers",
       "Give Mara Venn the bell-shard".

@@ -1,0 +1,9 @@
+Module hollins_depth "Hollins, a last sitting" {
+  Spec last_sitting "the Lady's last sitting leaves its own fate after the accounting" seed "hollins-last-sitting" {
+    Put party at counterpane.
+    Given satWith(party).
+    Given ladyDead(lady).
+    Play "=+1".
+    Expect fateTold(f_lady).
+  }
+}
