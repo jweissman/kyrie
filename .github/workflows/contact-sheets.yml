@@ -48,6 +48,8 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/information/**', 'kyrie/src/canon/**', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/information/**', 'kyrie/src/canon/**', 'kyrie/data/catalog/**') }}-
       - run: bunx playwright-core install --with-deps chromium
+      - run: bun test test/title-geometry-browser.test.ts test/frame-browser.test.ts
+        env: { KYRIE_BROWSER: "1" }
       - run: bun scripts/contact-sheets.ts --out "${{ runner.temp }}/contact-sheets" --sizes "${{ inputs.sizes || '390x844,820x1180' }}" --motion "${{ inputs.motion || 'full' }}" ${{ inputs.walks && format('--walks {0}', inputs.walks) || '' }}
       # The key pages at a large desk's size too, each night (the owner, 13 December: "add 1920x1440 to the contact sheets
       # nightly job, at least for key pages"): the title, creation, the first hour, a fight and the rail, in a folder of
