@@ -5,6 +5,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
+import { ScreenViews } from '../src/presentation/screen-views';
 import { WrenRecord } from './support/wren-record';
 
 // The plan of a deep site's level knows the site has others: the levels the company has stood on, top to bottom, and
@@ -20,7 +21,7 @@ describe('the plan of a level', () => {
       const c = (await Quartered.choice(s, new RegExp(step, 'i')))!;
       await s.leg(c.choice.id);
     }
-    const chart = ScreenModel.build(s.campaign).chart!;
+    const chart = ScreenViews.drawn(s.campaign, ScreenModel.build(s.campaign)).chart!;
     expect(chart.levels).toEqual([{ name: 'the adit level', here: false }, { name: 'the deep galleries', here: true }]);
     expect(chart.places.filter(p => p.external && p.rise === 'up').map(p => p.name)).toContain('the shaft head');
   }, 120000);

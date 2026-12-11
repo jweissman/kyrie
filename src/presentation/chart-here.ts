@@ -41,13 +41,14 @@ export class ChartHere {
       ...plan.region.land && land ? { land: land.placed(plan.region.land, stands.place) } : {} };
     return { ...chart ? { chart } : {}, ...region ? { region } : {} };
   }
-  // The chart and the region as last drawn for this actor, where what is drawn now is just what they were.
-  static same(module: Module, actor: string, drawn: Drawn): Drawn {
+  // The chart and the region as last drawn for this actor (by: the actor and the part drawn, the rooms or the
+  // region, each drawn when it is asked: ChartModel.kept, rooms), where what is drawn now is just what they were.
+  static same(module: Module, by: string, drawn: Drawn): Drawn {
     const kept = this.last.get(module) ?? new Map<string, Said>();
     this.last.set(module, kept);
-    const was = kept.get(actor) ?? {}, chart = this.kept(drawn.chart, was.chart);
+    const was = kept.get(by) ?? {}, chart = this.kept(drawn.chart, was.chart);
     const region = this.kept(drawn.region, was.region);
-    kept.set(actor, { ...chart ? { chart } : {}, ...region ? { region } : {} });
+    kept.set(by, { ...chart ? { chart } : {}, ...region ? { region } : {} });
     return { ...chart ? { chart: chart[0] } : {}, ...region ? { region: region[0] } : {} };
   }
   private static kept<T>(now: T | undefined, was: [T, string] | undefined): [T, string] | undefined {

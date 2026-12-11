@@ -17,7 +17,7 @@ import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';
 import { EngineStarts, type Starting } from './engine-starts';
 import { EngineForesight } from './engine-foresight';
-import { EngineTakeUp } from './engine-take-up';
+import { EngineTakeUp } from './engine-take-up'; import { ScreenViews } from '../../src/presentation/screen-views';
 import { FirstChoice } from '../../src/creation/first-choice';
 import { Frontier } from '../../src/world/frontier';
 import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
@@ -485,7 +485,8 @@ export class EngineHost {
     const session = this.session!, campaign = session.campaign;
     // The page draws the map from its frame: charted where the map is earned, and with no road nor anything for the
     // map where it is not (Itineraries.framed, OR-7965), its leaf asked the map's question (leaf).
-    this.screen = Itineraries.framed(campaign, this.screen ?? ScreenModel.build(campaign));
+    // And the views only the page draws (ScreenViews: the rooms' plan), laid here, never on every turn's screen.
+    this.screen = ScreenViews.drawn(campaign, Itineraries.framed(campaign, this.screen ?? ScreenModel.build(campaign)));
     // A generated world is named on the page for the region the company is in, as it goes on past the first.
     const region = this.frontier && this.screen.path.find(p => p.kind === 'region')?.name;
     // In a fight, the company's own by their one face, as on their pages and on the scene (Portraits.member, OR-1070).

@@ -148,19 +148,40 @@ export class ChartModel {
     const m = ActionTime.passage(this.world, passage);
     return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m}m`;
   }
-  // The page's chart, kept from one world to the next while nothing it read has been written and the company has been
-  // where it had been, standing on the same plan (the same level or area, above or below ground, in the same country:
-  // see KeptParts); where on it the company stands is marked on the plan kept (ChartHere). A step within a town had
-  // drawn the whole chart again (OR-1601).
-  static kept(world: World, actor: string, entities: Map<string, Entity>, at: { visited: Set<string>; here: string }) {
-    const model = new ChartModel(world, actor, entities), stands = model.standing(at.here);
-    if (entities !== ObservationText.presented(world)) { return model.marked(model.plan(at.visited, stands), stands); }
-    const from = [stands.home?.id, stands.below, stands.region, stands.across, stands.dark, ...at.visited]
-      .join('\u0000');
-    const plan = KeptParts.of(world, `chart:${actor}`, from,
-      () => new ChartModel(world, actor, ObservationText.presented(world)).plan(at.visited, stands));
-    return ChartHere.same(world.module, actor, model.marked(plan, stands));
+  // The country's chart the screen gives every turn (its areas, the ways between them, the land: the menu, the
+  // scenery and the facets read it), kept from one world to the next while nothing it read has been written and the
+  // company has been where it had been, in the same country (see KeptParts); where on it the company stands is marked
+  // on the plan kept (ChartHere). A step within a town had drawn the whole chart again (OR-1601).
+  static kept(world: World, actor: string, entities: Map<string, Entity>, at: { visited: Set<string>; here: string }):
+    { region?: RegionChart } {
+    return this.part(world, actor, entities, { ...at, part: 'region' });
   }
+  // The plan of the rooms about the company (the level or area it is on, above or below ground), which only the page
+  // draws, and only in some scenes (a site's rooms, a level's plan): a view worked out when a client draws it
+  // (ScreenViews), never for every turn's screen (OR-8587: about 0.7 ms of a still turn's 5 for the chart, which the
+  // runner and the terminal never drew).
+  static rooms(world: World, actor: string, entities: Map<string, Entity>, at: { visited: Set<string>; here: string }):
+    { chart?: Chart } {
+    return this.part(world, actor, entities, { ...at, part: 'rooms' });
+  }
+  // A part of the chart kept by what it was drawn from: the rooms by the plan the company stands on, the region by
+  // the country; each by where the company has been and whether it is in the dark.
+  private static part(world: World, actor: string, entities: Map<string, Entity>,
+    at: { visited: Set<string>; here: string; part: 'rooms' | 'region' }): { chart?: Chart; region?: RegionChart } {
+    const model = new ChartModel(world, actor, entities), stands = model.standing(at.here), part = at.part;
+    if (entities !== ObservationText.presented(world)) {
+      return model.marked(model.charting(part, at.visited, stands), stands);
+    }
+    const from = [...part === 'rooms' ? [stands.home?.id, stands.below] : [stands.region], stands.across, stands.dark,
+      ...at.visited].join('\u0000');
+    const plan = KeptParts.of(world, `${part === 'rooms' ? 'chart' : 'region'}:${actor}`, from,
+      () => new ChartModel(world, actor, ObservationText.presented(world)).charting(part, at.visited, stands));
+    return ChartHere.same(world.module, `${actor}:${part}`, model.marked(plan, stands));
+  }
+  private charting(part: 'rooms' | 'region', visited: Set<string>, stands: Standing) {
+    return part === 'rooms' ? this.rooms(visited, stands) : this.regional(visited, stands);
+  }
+  // The chart whole, drawn afresh: the rooms' plan and the region (the chart view's oracle: ScreenViews).
   build(visited: Set<string>, here: string): { chart?: Chart; region?: RegionChart } {
     const stands = this.standing(here);
     return this.marked(this.plan(visited, stands), stands);
@@ -179,7 +200,17 @@ export class ChartModel {
   }
   // The chart as it is drawn from where the company stands, with nowhere on it marked as where it is (see marked).
   private plan(visited: Set<string>, stands: Standing): { chart?: Chart; region?: RegionChart } {
-    if (!this.world.module.relations.some(r => r.name === 'connects')) { return {}; }
+    return { ...this.rooms(visited, stands), ...this.regional(visited, stands) };
+  }
+  private regional(visited: Set<string>, stands: Standing): { region?: RegionChart } {
+    if (!this.connected()) { return {}; }
+    return this.region(this.ways(visited, false, { home: stands.across, dark: stands.dark }), visited, stands);
+  }
+  // Whether the world has ways at all: a world of no passages draws no chart.
+  private connected(): boolean { return this.world.module.relations.some(r => r.name === 'connects'); }
+  // The plan of the rooms about where the company stands, and the ways out of it (see plan).
+  private rooms(visited: Set<string>, stands: Standing): { chart?: Chart } {
+    if (!this.connected()) { return {}; }
     const ways = this.ways(visited, false, { home: stands.across, dark: stands.dark }), home = stands.home;
     const known = new Set([...visited, ...ways.map(w => w.to), ...ways.map(w => w.from)]);
     // Below ground in no level of a site (a cellar, a crypt under a town), the plan is of what is below: the ways up
@@ -213,7 +244,7 @@ export class ChartModel {
       edges.push({ ...this.edge(w, visited), from: inside.id, to: id });
     }
     const level = home?.space?.kind === 'level' ? { level: home.name, levels: this.levels(home, visited) } : {};
-    return { ...(places.length ? { chart: { places, edges, ...level } } : {}), ...this.region(ways, visited, stands) };
+    return places.length ? { chart: { places, edges, ...level } } : {};
   }
   private under(id: string): boolean { return this.entities.get(id)?.space?.shelter === 'underground'; }
   // A site's levels, top to bottom, as the company knows them: each it has stood on.

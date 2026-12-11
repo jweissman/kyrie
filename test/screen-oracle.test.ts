@@ -15,6 +15,7 @@ import { GoldenWalk } from './support/golden-walk';
 import type { Campaign } from '../src/campaign/campaign';
 import { Journey } from '../src/session/journey';
 import { Itineraries } from '../src/presentation/itinerary';
+import { ScreenViews } from '../src/presentation/screen-views';
 import { Ombra } from './support/ombra';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
@@ -34,11 +35,13 @@ const afresh = <T>(f: () => T): T => {
     Outcome.carrying = true; WorldMemo.carrying = true;
   }
 };
+// And the views only the page draws laid on it (ScreenViews.drawn: the rooms' plan, OR-8587).
 // And the screen as the map charts it (Itineraries.charted), as the page's host charts every frame: its searches kept
 // on as the company comes somewhere new, where what that adds changes none of them (KnownWays.grown).
 const seen = (c: Campaign) => {
   const screen = ScreenModel.build(c);
-  return { screen, leaf: Narrator.leaf(c, screen), charted: Itineraries.charted(c, screen) };
+  return { screen, leaf: Narrator.leaf(c, screen), charted: Itineraries.charted(c, screen),
+    drawn: ScreenViews.drawn(c, screen) };
 };
 function same(c: Campaign) {
   if (c.command && !c.fighting) { return; }

@@ -1767,7 +1767,7 @@
     "test/small/carried-together.test.ts": 1892,
     "test/small/character-within-reach.test.ts": 1341,
     "test/small/charge-situated.test.ts": 270,
-    "test/small/chart-kept-here.test.ts": 1672,
+    "test/small/chart-kept-here.test.ts": 1256,
     "test/small/charted-on-demand.test.ts": 2285,
     "test/small/check-evidence.test.ts": 2008,
     "test/small/check-packs.test.ts": 2228,

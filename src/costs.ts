@@ -27,6 +27,8 @@ export type Stage =
   // share is what it is less the campaign's. And the frame's menu tree worked out (MenuTree, once for each screen and
   // glance a client frames: OR-2060).
   | 'campaign' | 'session' | 'screen' | 'leaf' | 'menu'
+  // A view of the screen laid where a client draws it (ScreenViews, OR-8587: the rooms' plan), by its name.
+  | 'view'
   // A start into a country kept (OR-7850), by its parts: the country drawn (WorldDrawings), its kits placed against
   // its files (RegionHeld), the country taken up (read, restored and copied: CountryCache.take), who comes installed
   // into it (the company's part, the start's modules, the kits), everyone's facts settled once the last is in, and the

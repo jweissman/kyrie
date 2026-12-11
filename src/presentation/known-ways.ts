@@ -7,7 +7,7 @@ import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
 import type { WayInfo } from './passage-model';
-import type { Screen } from './screen-types';
+import type { Chart, Screen } from './screen-types';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
@@ -124,6 +124,16 @@ export class KnownWays {
       if (!edges.has(key)) { edges.set(key, w); }
     }
     return edges;
+  }
+  // The plan of the rooms about the company, as it knows their ways (ChartModel.rooms, the page's view: ScreenViews);
+  // whole, the chart drawn afresh, nothing kept but what the asker keeps (the view's oracle).
+  static rooms(campaign: Campaign, at: { visited: Set<string>; here: string }, whole = false): { chart?: Chart } {
+    const actor = campaign.playerActor, world = campaign.world;
+    if (!actor) { return {}; }
+    const entities = ObservationText.presented(world);
+    const { chart } = whole ? new ChartModel(world, actor, entities).build(at.visited, at.here)
+      : ChartModel.rooms(world, actor, entities, at);
+    return chart ? { chart } : {};
   }
   // Each way by the name the company knows it by, as the page names it.
   private static chart(campaign: Campaign): ChartModel {

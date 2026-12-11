@@ -262,6 +262,8 @@ export interface Screen {
   // Lines of this scene the company has not seen before, at a place it has been before: what has changed.
   fresh: string[];
   map: { id: string; name: string; zone: string; visited: boolean; here: boolean }[];
+  // chart: the rooms' plan, laid only where a client draws it (ScreenViews.drawn: the page's host), never by
+  // ScreenModel.build; region: the country's chart, every turn's.
   chart?: Chart; region?: RegionChart; plan?: Plan;
   // What the company means to do, in words, the aim followed first; and each by its id: the one followed (see
   // Undertakings), whether the player chose it, and the company's own errand.
