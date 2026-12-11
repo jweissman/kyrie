@@ -2349,7 +2349,6 @@
     "test/small/gold-out-townward.test.ts": 890,
     "test/small/encyclopedia-depth.test.ts": 630,
     "test/small/asserted-facts.test.ts": 514,
-    "test/small/two-sense-labyrinth.test.ts": 889,
-    "test/haystack-adoption.test.ts": 6280
+    "test/small/two-sense-labyrinth.test.ts": 889
   }
 }

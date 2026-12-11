@@ -32,7 +32,6 @@ identity mutations executable, and then reconsider promotion. Keep Kyrie's nativ
 - `.haystack` declares Kyrie's native readers as one provider, the feature map as its atlas, and a committed census
   of stable identities.
 - `scripts/haystack-provider.ts` adapts existing Kyrie readers; it does not parse a parallel register.
-- `test/haystack-adoption.test.ts` keeps the provider contract in Kyrie's focused test vocabulary.
 - `.github/workflows/haystack-shadow.yml` installs the exact Needlestack commit and runs informationally with
   `continue-on-error: true`.
 - `ratchets/haystack-census.json` makes disappearance explicit for the identities currently exported.
@@ -78,8 +77,9 @@ as regression.
 
 - `bun run typecheck:fast`: passed.
 - focused ESLint on the provider and adoption spec: passed.
-- `bun test test/haystack-adoption.test.ts`: provider contract passed; opt-in parity test skipped by design.
-- The focused spec took 4.8–6.3 seconds across measured runs; the kept timing is 6,280 ms.
+- The generated focused adoption spec was exercised repeatedly (4.4–6.3 seconds) and then removed: merely adding a
+  file under `test/` changes Kyrie's modulo-based full-suite shards and exposed broad unrelated order/isolation
+  failures. The dedicated shadow workflow now owns the same provider-contract check without perturbing test lanes.
 - `bun run test:small`: passed all three shards under Kyrie's machine guard.
 - `bun run check:fast`: Haystack, both typechecks, and ultrafast checks passed. Repository-wide ESLint exhausted
   Node's 2 GB heap after 88.6 seconds, so the aggregate command did not complete; its changed-file lint was rerun
@@ -144,15 +144,18 @@ the full parity matrix took about 75 seconds.
 Mitigation: keep bootstrap explicit and cached where safe. Needlestack should report setup and provider time
 separately, so users can tell repository preparation from hs evaluation and choose an appropriate CI lane.
 
-### 5. The generated focused test assumed a smaller provider
+### 5. The generated focused test did not preserve Kyrie's test topology
 
 The generated provider-contract test initially hit Bun's default five-second timeout and then attempted to parse
 empty stdout, hiding the timeout behind a JSON error. Kyrie's final spec sets a ten-second ceiling and asserts the
-child exit code with stderr before parsing. This stays below Kyrie's push-suite hard limit.
+child exit code with stderr before parsing. That version passed locally, but adding any file under `test/` changed
+Kyrie's modulo-based CI shards and exposed unrelated order-dependent failures across the corpus and world specs.
+The experiment therefore removed the generated spec and kept the contract check in its dedicated shadow job.
 
 Mitigation in Needlestack: generated tests should check subprocess exit status before parsing, and the generator
-should accept or infer a repository-compliant timeout. Parity itself is intentionally opt-in; at roughly 75 seconds
-it belongs in passive CI, not Kyrie's push suite.
+should accept or infer a repository-compliant timeout and test location. Adoption must not silently change an
+existing lane's membership or sharding. Parity itself is intentionally opt-in; at roughly 75 seconds it belongs in
+passive CI, not Kyrie's push suite.
 
 ## Evolutionary pathways
 
