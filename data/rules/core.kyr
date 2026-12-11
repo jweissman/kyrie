@@ -290,7 +290,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Action attack(actor: group, opponent: group, site: place) "Attack {opponent}" {
     Description "Once it starts it goes on until one side is down or runs, and whoever falls may not get up.".
     Requires able(actor) and able(opponent) and distinct(actor, opponent) and at(actor, site) and reaches(actor, opponent)
-      and not peaceable(opponent) and not spares(actor, opponent).
+      and not peaceable(opponent) and not routed(opponent) and not spares(actor, opponent).
     Resolve combat(opponent).
   }
 }

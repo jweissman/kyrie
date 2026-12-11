@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
 import { Doable } from '../../src/presentation/doable';
 import { Promises } from '../../src/presentation/promises';
+import { EngineRepeat } from '../../web/engine/engine-repeat';
 
 // One with nothing to be said to them but a blow is not someone to talk to (OR-698, cold plays 1 and 4: goblins
 // talked round, then talked to, held "Attack the goblins" alone, drawn twice under their talk's id). The blow stands
@@ -21,6 +24,26 @@ describe('one with nothing to be said to them but a blow', () => {
     const said = rows(t);
     expect(said.filter(r => /#talk/.test(r))).toEqual([]);
     expect(said.filter(r => /^attack\(t__gobs\)/.test(r)).length).toBe(1);
+  });
+});
+
+describe('a routed opponent', () => {
+  it('is not offered as an attack target, while an active opponent still is', async () => {
+    const active = await Tiny.start(yard, { horizon: ['inhabitants'] });
+    const routed = await Tiny.start(`${yard}\nInitially Assert routed(gobs).`, { horizon: ['inhabitants'] });
+    const attacks = (tiny: Tiny) => tiny.journey.choices().filter(choice => choice.command?.startsWith('attack(t__gobs'));
+    expect(attacks(active).length).toBeGreaterThan(0);
+    expect(attacks(routed)).toEqual([]);
+    const frame = MenuTree.framed({ screen: active.screen, leaf: active.leaf } as unknown as Frame);
+    const first = MenuTree.question(frame, { kind: 'place', page: 0 }).place!;
+    const pages = Array.from({ length: first.page.of }, (_, page) =>
+      MenuTree.question(frame, { kind: 'place', page }).place!.rows).flat();
+    const attack = pages.find(choice => choice.command?.startsWith('attack(t__gobs'));
+    expect(attack?.label).toMatch(/goblins/i);
+    active.session.repeats.answered(attack!.command!);
+    new EngineRepeat(() => active.session, () => frame).hint(frame);
+    expect(frame.repeat?.command).toBe(attack!.command);
+    expect(pages.find(choice => choice.command === frame.repeat?.command)?.label).toMatch(/goblins/i);
   });
 });
 
