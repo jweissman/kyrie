@@ -81,8 +81,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title page geometry', () => {
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-      await page.locator('[data-choice="exit:region__s2_green"], [data-pick="exit:region__s2_green"]').first().click();
-      await page.waitForTimeout(5000);
+      await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 60000 });
       await page.goto(`${base}?render=painted`);
       await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
       await Title.ready(page);
