@@ -35,7 +35,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Relation greeted(group, group). Relation petted(group, group).
   // What drives it off (sunlight, flame), and the price a proud one names.
   Relation fears(group, capability). Measure tribute(group).
-  Relation warned(group, group). Relation yielded(group, group).
+  Relation warned(group, group).
   // What a company has entered into that is not a threat (a hand of cards, a riddle, a performance): asserted as it
   // begins and retracted as it ends; while it stands the frame offers only its own moves and the ways out (Engaged).
   Relation engaged_in(group, entity).
