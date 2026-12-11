@@ -40,8 +40,8 @@ describe('Interface › The place-mark is a place\'s', () => {
   it('is drawn only where the engine names the physical place: the place\'s head, and the way back to it', () => {
     const drawers = [...new Glob('web/**/*.tsx').scanSync('.')].sort()
       .filter(f => /PlaceMark\.(View|Dash)/.test(readFileSync(f, 'utf8')));
-    expect(drawers).toEqual(['web/reader/encyclopedia-overlay.tsx', 'web/reader/stage/book-stage.tsx',
-      'web/reader/stage/stage.tsx']);
+    // (The encyclopedia over the game no longer: its way back to the place is a row of the frame's, OR-8504.)
+    expect(drawers).toEqual(['web/reader/stage/book-stage.tsx', 'web/reader/stage/stage.tsx']);
     for (const f of drawers) { expect([f, /screen\.place/.test(readFileSync(f, 'utf8'))]).toEqual([f, true]); }
     // No other rule draws a short horizontal dash (a bar 3 px or less high and longer than it is high, up to 24 px)
     // but the place-mark's own and the line of where the company stands where no mark leads it (Stage.When).
