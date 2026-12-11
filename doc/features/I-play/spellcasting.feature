@@ -367,6 +367,10 @@ Feature: Spellcasting
     How: after the light and sound first slices (OR-8334, OR-8348) and their conditions (OR-8345 to OR-8347); maze
       from the SRD and simulacrum as Kyrie's own ninth-level illusion; a companion able to be the second caster; the
       arcane prestige mechanism
+    Note: the epic tier, 14 December: "Maybe epic holologers get _greater illusion_, _sublime simulacrum_ which
+      increase potency (permanency, duplicate count etc)" | the owner: past simulacrum, greater illusion (an illusion
+      made permanent) and sublime simulacrum (more duplicates, nearer their originals, lasting without upkeep), what
+      potency buys written as the world's
     When: M24, Game
 
   @OR-8339 @P3 @direction

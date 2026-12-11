@@ -44,4 +44,11 @@ catalog; a companion able to be a second caster; and the prestige mechanism the 
 (asks/2026-12-12-arcane-prestige.md). It is late-game, behind the reference route (the external review of this
 morning): filed as a direction, M24.
 
+**The epic tier,** the owner after: "Maybe epic holologers get _greater illusion_, _sublime simulacrum_ which increase
+potency (permanency, duplicate count etc)". So the line climbs past the ninth level: *simulacrum* the Hologram Mage's
+crown; then, for the epic holologer, *greater illusion* (an illusion made permanent, its figment and glamer held for
+good) and *sublime simulacrum* (more duplicates at once, each more nearly the one it copies, lasting without upkeep).
+What potency buys is written as the world's (how many there are, how long they last, what they can do), never only
+told.
+
 Row: OR-8573.
