@@ -11,7 +11,7 @@ Kyrie's native gate or become a required CI check.
 
 The provider contract, deterministic replay, clean-worktree execution, intrinsic verification, cold/warm state,
 failure handling, and unchanged-source comparison all held. `hs adopt parity` found no disagreement with
-`bun scripts/haystack.ts verify --json`. The experiment projects 3,466 register items and all 322 feature-map
+`bun scripts/haystack.ts verify --json`. The rebased experiment projects 3,467 register items and all 322 feature-map
 capabilities without creating a second source of truth.
 
 Two pieces of evidence are still missing before promotion:
@@ -58,7 +58,7 @@ It does **not** add `hs verify` to `check:fast`, change a branch protection rule
 - deterministic content and ordering; and
 - execution from a clean linked worktree.
 
-The provider reports 3,466 items, 200 pins, and 322 capabilities. Its JSON is about 1.9 MB. Warm local provider
+The provider reports 3,467 items, 200 pins, and 322 capabilities. Its JSON is about 1.9 MB. Warm local provider
 runs were about 2.0–2.5 seconds in the final contract check. The whole check took about 29 seconds because it runs
 the provider repeatedly and prepares a clean worktree.
 
