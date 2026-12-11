@@ -107,7 +107,7 @@ export class Attention {
     if (e.kind === 'answered') { return { phase: 'consequence-presented', available: [...e.available] }; }
     if (e.kind !== 'released') { return s; }
     const out = Attention.without(s, 'committed');
-    return { ...out, phase: Attention.shown(s) ? 'focused' : 'attended' };
+    return { ...out, phase: Attention.shown(s) ? 'focused' : out.attended ? 'attended' : 'available' };
   }
   // The offer changed: what is still offered is kept, attention, focus and all; what is gone is let go.
   private static recompose(s: AttentionState, available: readonly string[]): AttentionState {

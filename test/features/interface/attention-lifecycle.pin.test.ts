@@ -63,6 +63,7 @@ class Model {
     for (const k of ['attended', 'focus', 'soft'] as const) {
       if (after[k] !== undefined && !after.available.includes(after[k])) { out.push(`${k} ${after[k]} is not offered`); }
     }
+    if (after.phase === 'attended' && !after.attended) { out.push('attended with nothing attended'); }
     if (Attention.focusing.has(after.phase) && !after.focus) { out.push(`${after.phase} with nothing focused`); }
     if (after.phase === 'focused' && before.phase !== 'focused' && before.phase !== 'committed'
       && !(before.phase === 'transitioning' && e.kind === 'arrived')) {
@@ -142,6 +143,18 @@ describe('Interface › The lifecycle of attention and commitment', () => {
     expect([s.phase, s.available]).toEqual(['consequence-presented', ['p', 'q']]);
     expect(go(s, { kind: 'settled' }).phase).toBe('next-available');
     expect(go(s, { kind: 'attend', id: 'q' }).phase).toBe('attended');
+  });
+
+  it('returns to available when an unanswered commitment is no longer offered', () => {
+    for (const instrument of [true, false]) {
+      const go = (s: AttentionState, ...events: AttentionEvent[]) =>
+        events.reduce((state, event) => Attention.step(state, event, { instrument }), s);
+      const focus: AttentionEvent[] = instrument ? [{ kind: 'dwell', id: 'a' }, { kind: 'arrived', id: 'a' }] : [];
+      const state = go(Attention.start(['a']), { kind: 'attend', id: 'a' }, ...focus,
+        { kind: 'commit', id: 'a' }, { kind: 'recompose', available: ['b'] }, { kind: 'released' });
+      expect([state.phase, state.attended, state.focus, state.committed]).toEqual(['available', undefined, undefined, undefined]);
+      expect(go(state, { kind: 'attend', id: 'b' }).attended).toBe('b');
+    }
   });
 
   it('catches a page that undoes its own focus (the sky\'s old return after three seconds over no row)', () => {
