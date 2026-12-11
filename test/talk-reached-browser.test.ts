@@ -5,13 +5,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import type { Page } from 'playwright-core';
 import { Rail } from './support/rail';
 
 // Talk is reached from the resting scene by pointer and by key, at a desk and on a phone, with the lenses folded behind
 // their diamond (OR-1084), which refuses presses until it is taken up. A builder's walk had timed out on a talk row
 // after Rail.open (26 November); the walk below found every way through, and Rail.open now leaves a lens already open
 // as it is, a second press on its mark having put it away. Who is shown on the painting stands clear of the place's
-// name, its hour and the purse (at 390 the likeness had been drawn over the purse: nothing floats over text).
+// name, its hour and the purse (at 390 the likeness had been drawn over the purse: nothing floats over text). A talk
+// led for a word says the word at the same press (OR-2324): where that word ends the talk (a1's boy held for the
+// keeper), the talk was reached all the same, its own act committed first (the receipts' acts), and the page is back
+// at the place.
 describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -21,6 +25,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   const talkRow = '[data-choice$="#talk"]';
+  // Where the press went: the talk open, or the talk opened and its led word said in it, which ended it.
+  const reached = async (page: Page, mode: string) => {
+    type Receipt = { id: string; act?: { declaration: string } };
+    const acts = await page.evaluate(async () => ((await (window as unknown as { kyrieMono: {
+      receipts(): Promise<Receipt[]> } }).kyrieMono.receipts()) ?? []).map(r => r.act?.declaration ?? r.id));
+    const said = acts.indexOf('talk_to');
+    return mode === 'talk' || (said >= 0 && said < acts.length - 1) ? 'talk' : `${mode} ${acts.join(', ')}`;
+  };
   // earned: the lenses taken up as a find earns them (OR-1245: there are none on the rail until then, the one menu
   // alone), for the ways that go through them.
   const begun = async (width: number, height: number, touch: boolean, earned = false) => {
@@ -46,7 +58,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
       expect(face!.y).toBeGreaterThanOrEqual(head!.y + head!.height - 1);
       if (touch) { await likeness.tap(); } else { await likeness.click(); }
       await driver.settle();
-      expect((await driver.inspect()).mode).toBe('talk');
+      expect(await reached(page, (await driver.inspect()).mode)).toBe('talk');
       expect(errors).toEqual([]);
     }, 120000);
     it(`by the menu's row, by its number, and by the arrows at ${width}`, async () => {
@@ -62,7 +74,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
           await page.keyboard.press('Enter');
         }
         await driver.settle();
-        expect(`${how}: ${(await driver.inspect()).mode}`).toBe(`${how}: talk`);
+        expect(`${how}: ${await reached(page, (await driver.inspect()).mode)}`).toBe(`${how}: talk`);
         await page.close();
       }
     }, 180000);

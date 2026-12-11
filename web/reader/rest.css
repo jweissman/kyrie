@@ -630,7 +630,7 @@
 .shell.scene-full .world-page.scale-scene .focus .told-col:not(:has(p, h1, h2, h3, li, figure, img)) {
   padding: 0; background: none; }
 .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"] { margin-top: 10px; display: flex;
-  flex-direction: column; gap: 6px; background: none; }
+  flex-direction: column; gap: var(--row-gap); background: none; }
 :root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
   .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--ground) 74%, transparent); }

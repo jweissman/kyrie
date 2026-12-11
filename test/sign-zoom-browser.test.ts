@@ -8,10 +8,12 @@ import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
 import { SkyDrift } from '../web/reader/creation/sky-drift';
 
-// The sky of the signs drawn up to the sign whose row is gone to, and let go back to the whole wheel after a few
-// seconds over no row (the owner, 18 November, OR-78: "zoom in the sky to the constellation if we hover over the menu
-// action item for that sign; we can zoom back out if we spend a few seconds not hovering over any option"). On a phone
-// a touch on a row is its hover. The page comes up whole: the row lit as it comes is not a row gone to.
+// The sky of the signs drawn up to the sign whose row is gone to (the owner, 18 November, OR-78: "zoom in the sky to
+// the constellation if we hover over the menu action item for that sign"), and held there off the rows: no timer of
+// the page lets the focus go, only a deliberate return (All twelve, Escape, a touch on the sky), since the owner's
+// playtest of 2 December ("It should not automatically undo its own focus state", OR-7180; the idle return of OR-78
+// had snapped the sign back as the hand went to the sky to look at it). On a phone a touch on a row is its hover. The
+// page comes up whole: the row lit as it comes is not a row gone to.
 const zoom = (page: Page) => page.evaluate(() => document.querySelector('.observatory')?.getAttribute('data-zoom') ?? null);
 const toSign = async (page: Page) => {
   await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
@@ -34,7 +36,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it('follows the row under the hand, the sign large and in view, and lets go after idling', async () => {
+  it('follows the row under the hand, the sign large and in view, and holds it off the rows', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: true, query: '?world=kite' });
     await toSign(page);
     expect(await zoom(page)).toBe('');
@@ -52,11 +54,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
       expect([box.x >= 0, box.x + box.width <= 1280, box.y >= 0, box.y + box.height <= 800])
         .toEqual([true, true, true, true]);
     }
-    // Still over a row, it holds; off the rows, it goes back to the twelve.
+    // Still over a row, it holds; off the rows, past the old idle return's three seconds, it holds still (OR-7180).
     await page.waitForTimeout(3500);
-    expect(await zoom(page)).not.toBe('');
+    const held = await zoom(page);
+    expect(held).not.toBe('');
     await page.mouse.move(8, 792);
-    await settled(page, '');
+    await page.waitForTimeout(4000);
+    expect(await zoom(page)).toBe(held);
     expect(errors).toEqual([]);
     await page.close();
   }, 200000);

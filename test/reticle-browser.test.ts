@@ -85,9 +85,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pointer is the reticle', () => 
       .map(r => getComputedStyle(r).getPropertyValue('--row-tone').trim()), row);
     expect(tones.length).toBeGreaterThan(0);
     expect(tones.filter(own => own !== 'rgb(236, 230, 217)')).toEqual([]);
-    // One click commits it.
+    // One click commits a row taken at a press (a row the engine holds, data-press="hold", is taken by a hold:
+    // OR-1975; the oubliette's first row, its aim, is one).
     const told = (await d.inspect()).log.length;
-    await page.locator(`${row}[data-act]:not([aria-expanded]):not([data-act^="follow:"])`).first().click(); await d.settle();
+    await page.locator(`${row}[data-act]:not([aria-expanded]):not([data-act^="follow:"]):not([data-press="hold"])`).first()
+      .click(); await d.settle();
     expect((await d.inspect()).log.length).toBeGreaterThan(told);
     expect(errors).toEqual([]);
     await page.close();

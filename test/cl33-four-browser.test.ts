@@ -47,10 +47,11 @@ class Turn {
   }
   // The wall of rows the cold play met, counted as test/foreground-browser counts it: the visible acts drawn, the
   // likenesses of who is here and a closed fold apart, and Something else…, which turns the menu's page and does
-  // nothing (PlaceQuestion's place:more, under the four in the same list: OR-1490). At most four, the gold among them.
+  // nothing (PlaceQuestion's place:more, under the four in the same list: OR-1490), and the rail's marks, which are not
+  // of the four (Back and Yourself on the rail since OR-8198). At most four, the gold among them.
   static async drawn(page: Page): Promise<string[]> {
     return page.evaluate(() => [...document.querySelectorAll('[data-act]')]
-      .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open])')
+      .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open]), .rail-mark')
         && !/^(place:more|focus:page:)/.test(e.getAttribute('data-act') ?? ''))
       .map(e => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 60)));
   }

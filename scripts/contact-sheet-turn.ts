@@ -7,6 +7,7 @@ import { ItemCatalog } from '../src/item-catalog';
 import { ModuleWriter, World } from 'kyr-lang';
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
+import { FightSave } from '../test/support/fight-save';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
 // The fight's turn (OR-1971; cold round F6: the hall of the bones' three swift banshees fought some 27 rounds, the way
@@ -55,15 +56,16 @@ export class SheetTurn {
     return page.locator('[data-region="grind"], [data-choice="onward"]').count();
   }
   // The save: a new life in s0, Ulf the warrior, put in the hall of the bones with the long gallery's banshees there,
-  // its keeper gone.
+  // its keeper gone; Ulf given a candle, as a warrior made since carries none (OR-8379).
   private static async save(): Promise<string> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 's0',
       party: [{ name: 'Ulf', raceId: 'human', classId: 'warrior' }] });
     const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
     const halls = 'region__s1_ud_halls', room = `${halls}_bone_hall`, band = `${halls}_gallery_dwellers`;
+    const candle = FightSave.candled(save, new World(save.module, save.state.world));
     const before = new World(save.module, save.state.world);
-    const world = before.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) },
+    const world = before.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) }, ...candle,
       { kind: 'retract', call: ModuleWriter.call('at', `${room}_dwellers`, room) },
       { kind: 'retract', call: ModuleWriter.call('at', band, before.one('at', band) ?? '') },
       { kind: 'assert', call: ModuleWriter.call('at', band, room) }]);

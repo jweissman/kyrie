@@ -85,7 +85,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
       const { page } = await MonoBrowser.page(browser, { width, height }, { site, query: '' });
       await page.waitForSelector('.beat-ready');
       expect(Targets.faults(await Targets.boxes(page, '.title-menu .way-in'))).toEqual([]);
-      if (tablet) { expect(await Targets.size(page, '.title-menu .way-in .row-label')).toBeGreaterThanOrEqual(17); }
+      // The title's ways in are restrained at every size, a tablet's too (the owner, 2 December, OR-7192: the name's
+      // small type and a little more; test/title-restraint-browser), where the rest of a tablet's page is scaled up.
+      if (tablet) { expect(await Targets.size(page, '.title-menu .way-in .row-label')).toBeLessThanOrEqual(14); }
       await page.click('[data-action="options"]'); await page.waitForSelector('[data-mode="options"]');
       expect(Targets.faults(await Targets.boxes(page, `.options-page :is(${rows})`))).toEqual([]);
       if (tablet) { expect(await Targets.size(page, '.options-page .choice-row')).toBeGreaterThanOrEqual(17); }

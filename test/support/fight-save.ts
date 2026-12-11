@@ -9,7 +9,7 @@ import { ModuleWriter, World } from 'kyr-lang';
 // in the reference dungeon's hall of the bones with a band of one, three, five or six of its dwellers there, its keeper
 // gone; a candle lit there brings the banshees on at once, and the others are attacked. The owner's fight of 29
 // November (a thief and an elf ranger against three zombies) had run off the window's right edge; one warrior alone
-// had fit.
+// had fit. A life begins with no candle since its kit was thinned (OR-8379), so the first of the company is given one.
 export class FightSave {
   static readonly people = [{ name: 'Dunstan', raceId: 'human', classId: 'thief' },
     { name: 'Naivara', raceId: 'elf', classId: 'ranger' }, { name: 'Hild', raceId: 'dwarf', classId: 'cleric' },
@@ -24,6 +24,16 @@ export class FightSave {
     const key = `${company}x${foes}`;
     if (!FightSave.kept.has(key)) { FightSave.kept.set(key, FightSave.make(company, foes)); }
     return FightSave.kept.get(key)!;
+  }
+  // A candle given to the first of the company, as the banshees' fight begins by lighting one: carried, an item of
+  // the module as the riders' candles are, and of their kind. What to assert of the world is returned.
+  static candled(save: { module: { entities: { id: string; type?: string; name?: string }[] };
+    creatures: { id: string; state: { inventory?: { id: string; definition: string }[] } }[] }, world: World) {
+    const carrier = save.creatures.find(c => c.id === 'region__party_1')!, id = `${carrier.id}__candle`;
+    const like = save.module.entities.find(e => e.type === 'item' && /__candle$/.test(e.id))!;
+    save.module.entities.push({ id, type: 'item', name: 'a candle' });
+    carrier.state.inventory = [...carrier.state.inventory ?? [], { id, definition: 'candle' }];
+    return [{ kind: 'assert' as const, call: ModuleWriter.call('itemKind', id, world.one('itemKind', like.id) ?? '') }];
   }
   private static async make(company: number, foes: number): Promise<string> {
     const host = new EngineHost(() => undefined);
@@ -40,11 +50,12 @@ export class FightSave {
       save.module.entities.push({ ...structuredClone(entity), id: `${entity.id}_${n + 1}`, creatureId: id, name });
       actor.members.push(id); save.state.inhabitants[band]?.push(id);
     }
+    const unlit = new World(save.module, save.state.world), candle = FightSave.candled(save, unlit);
     const before = new World(save.module, save.state.world);
     const moved = band === keeper ? [] : [{ kind: 'retract' as const, call: ModuleWriter.call('at', keeper, room) },
       { kind: 'retract' as const, call: ModuleWriter.call('at', band, before.one('at', band) ?? '') },
       { kind: 'assert' as const, call: ModuleWriter.call('at', band, room) }];
-    const world = before.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) }, ...moved]);
+    const world = before.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) }, ...candle, ...moved]);
     save.state.world = CreatureFacts.project(world, save.definition!.actors,
       new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
     held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);

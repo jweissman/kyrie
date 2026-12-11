@@ -136,17 +136,19 @@ export class ComposedCreation {
     };
     // Pressed again where it is already read, a held choice is taken (ReadTwice), as by a hold: no row of its own.
     const reads = ReadTwice.use(step?.id, !!step && Presses.held(step.press), read, choose);
+    const calling = CallingStep.useParts({ app, step, lit, consider, choose, narrow,
+      rows: told => step && <ComposedCreation.Options committed={app.state.waiting} offer={offer}
+        page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit} list
+        consider={told.consider} choose={choose} read={told.read} press={step.press} after={told.after} /> });
     if (shown !== step?.id) {
       show(step?.id); flared(undefined); open(undefined); change(false); leaving.current = false;
     }
     // Setting out drawn in this same frame, the page the node it was (FM-01).
     if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change, narrow })} />; }
-    // The callings' emblems, the step's instrument (CallingStep): its rows the same rows, read and taken the same way.
+    // The callings' emblems, the step's instrument (CallingStep): its rows the same rows, read and taken the same way,
+    // on the same page frame as every step's.
     if (step.hints?.instrument === 'emblems') {
-      return <CallingStep.View app={app} step={step} lit={lit} consider={consider} choose={choose} frame={frame}
-        narrow={narrow} rows={told => <ComposedCreation.Options committed={app.state.waiting} offer={offer}
-          page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit} list
-          consider={told.consider} choose={choose} read={told.read} press={step.press} after={told.after} />} />;
+      return <PageFrame.View kind="creation" {...frame} body="composed-step" column="composed-col" {...calling()} />;
     }
     const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
     // The entry says what is read; it takes nothing: a held choice is taken on the choice itself, by a hold or a second
