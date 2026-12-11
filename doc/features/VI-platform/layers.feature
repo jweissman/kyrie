@@ -1144,6 +1144,21 @@ Feature: Architecture and layers
       its own paintings and portraits (the Spectrum needs them too) and its own classes and emblems, and its TV
       episode; then the endless serial, a Tethys generator, as the separation's last mile | the owner, 14
       December (doc/design/tethys-mode-2026-12-14.md: how it went, what blocks it, what is viable now)
+    Status: open (14 Dec). Its first episode playable the same day (the owner: "it would be nice to play with
+      Tethys"): The Ship That Answered, a canonless campaign (data/campaigns/tethys.campaign.json, opened by
+      ?campaign=tethys&render=spectrum), held by test/tethys-halcyon from a clamped hatch to its cliffhanger. Still
+      wanted of this row: the world chosen before the title, Tethys's classes and emblems, its paintings and portraits,
+      a fight, its TV episode; and its travel told as flight (OR-8594)
+    When: M24, Game
+
+  @OR-8594 @P2 @requirement
+  Scenario: A passage's travel told in its setting's words, a shuttle's run never a walk
+    Wanted: Tethys's six-hour shuttle run to Tethys IV is told as Westernesse tells a road ("You leave Halcyon Station
+      with the sun low behind you and the dew still on the grass … you walk the rest by the pale line of the road"):
+      the journey's narration is the fantasy setting's, keyed to a passage's kind, with no kind for a flight and no
+      way for a setting to give its own. Wanted: a passage's travel told by its setting (a flight, a burn, a jump),
+      the platform's journey unchanged, a canonless campaign never told in Imbar's weather and roads | the lead,
+      playing Tethys's first episode, 14 December
     Status: open (14 Dec)
     When: M24, Game
 

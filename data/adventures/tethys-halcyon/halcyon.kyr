@@ -1,0 +1,102 @@
+Module halcyon "Tethys: The Ship That Answered" {
+  // Tethys's first episode (OR-8589; doc/design/tethys-mode-2026-12-14.md, "Tethys, one episode"): BX-01's expedition
+  // (test/fixtures/boundary/tethys.kyr) grown into a serial's first night. A rival captain, a liner lost thirty years
+  // that has begun to answer hails, a dead outpost that knows why, a broker who sells you out, and a cliffhanger.
+  // Played on the platform's own places, passages, talk and checks; no fight yet (a foe is still the fantasy
+  // bestiary's), and the company still made by the fantasy rules' creation (Tethys's own classes are OR-8589's).
+  Place system "the Tethys system" is region.
+  Place halcyon "Halcyon Station" is settlement within system.
+  Place dock "Halcyon's docking ring" is room within halcyon at 0, 0 indoors.
+  Place concourse "the station concourse" is room within halcyon at 1, 0 indoors.
+  Place comet "the Gilded Comet" is room within halcyon at 1, 1 indoors.
+  Place ops "station operations" is room within halcyon at 2, 0 indoors.
+  Place tethys4 "the surface of Tethys IV" is wilderness within system.
+  Place pad "the landing pad on Tethys IV" is room within tethys4 at 0, 0 outdoors.
+  Place outpost "the survey outpost" is site within tethys4.
+  Place airlock "the outpost airlock" is room within outpost at 0, 0 indoors.
+  Place lab "the outpost laboratory" is room within outpost at 1, 0 indoors.
+  Passage ring "the ring corridor" is passage between dock and concourse.
+  Passage bar_door "the Comet's brass door" is door between concourse and comet.
+  Passage lift "the ops lift" is passage between concourse and ops.
+  Passage shuttle_run "the shuttle run to Tethys IV" is passage between dock and pad taking 6 hours
+    opening when not state(shuttle, clamped) "A docking clamp the size of a coffin is bolted across your shuttle's hatch, stencilled MALVANE.".
+  Passage approach "the approach to the outpost" is passage between pad and airlock.
+  Passage inner "the inner hatch" is door between airlock and lab.
+  Company party "You" of 1 at dock.
+
+  Thing shuttle "your shuttle" at dock {
+    State clamped "Your shuttle sits in its berth with a docking clamp bolted across the hatch, stencilled MALVANE in red.".
+    State free "Your shuttle sits in its berth, hatch open, fuelled and ready.".
+    State hailed "Your shuttle sits dark in its berth. Every light on the ring has gone out.".
+  }
+  Relation reported(group). Relation sold(group).
+  Entity outpost_dark: fact "The survey outpost on Tethys IV has been silent for nine days.".
+  Entity gloriana_hail: fact "The liner Gloriana, lost with all hands thirty years ago, has begun to answer hails.".
+  Entity relay_found: fact "The Gloriana's hail is relayed through the dead outpost on Tethys IV, on a timer someone set.".
+  Entity fault_found: fact "The outpost's core logged a seismic fault under the colony site before it went dark.".
+  Initially Assert state(shuttle, clamped).
+  Initially Assert established(outpost_dark). Initially Assert knows(party, outpost_dark).
+  Initially Assert established(gloriana_hail). Initially Assert established(relay_found). Initially Assert established(fault_found).
+
+  Person malvane "Captain Rook Malvane" at dock {
+    Role "captain of the Black Lantern, and no friend of yours". Ancestry human. Peaceable. Pronouns he.
+    Greets "Captain Malvane leans on the clamp he has just had bolted to your hatch. 'Berth fees,' he says. 'Overdue. Funny how paperwork finds a person.' He smiles. 'Or tell me what you know about the Gloriana, and the clamp comes off.'".
+  }
+  Topic malvane_gloriana with malvane "Ask Malvane what the Gloriana has to do with anything" when true once {
+    Says "'Thirty years dead, and last week she answered a hail. Every salvage crew in the system is fuelling.' He taps the clamp. 'Except you.'".
+    On discuss { Assert knows(actor, gloriana_hail). }
+  }
+  Action pay_clamp "Pay Malvane's berth fees, ten coin, to have the clamp taken off" at dock for 10 gold {
+    Requires state(shuttle, clamped).
+    Time 1.
+    On success { Retract state(shuttle, clamped). Assert state(shuttle, free). }
+    Result "Malvane counts the coin twice, then has his crew unbolt the clamp. 'Pleasure,' he says, and means the opposite.".
+  }
+  Action cut_clamp(actor: group, site: place) "Cut the clamp's lock before Malvane's crew comes back" {
+    Requires able(actor) and at(actor, site) and at(actor, dock) and state(shuttle, clamped).
+    Time 1. Resolve check(actor, mending, dc_fair).
+    On success { Retract state(shuttle, clamped). Assert state(shuttle, free). }
+    Result "The lock gives with a crack like a pistol shot. Somewhere down the ring, someone starts running.".
+    Otherwise "The lock is station-grade. It does not care how you feel about it.".
+  }
+
+  Person chief "Chief Okafor" at ops { Role "the station's operations chief". Ancestry human. Peaceable. Pronouns she.
+    Greets "Okafor does not look up from three screens at once. 'If it's about the Gloriana, get in line. If it's about my outpost, talk.'".
+  }
+  Topic okafor_outpost with chief "Ask Okafor about her outpost" when true once {
+    Says "'Nine days silent. The same nine days that liner started talking.' She finally looks at you. 'I don't believe in ghosts. I believe in timers.'".
+  }
+
+  Person broker "Ilse Varga" at comet { Role "a data broker, at the corner table". Ancestry human. Peaceable. Pronouns she.
+    Greets "Ilse Varga pours a second glass before you sit, as if she expected you. 'Everyone wants the Gloriana,' she says. 'I want what you find, before anyone else has it.'".
+  }
+  Person barkeep "Sully" at comet { Role "the Comet's barkeep". Ancestry human. Peaceable. Pronouns he.
+    Greets "Sully polishes a glass that has been clean since the war. 'Varga drinks with Malvane on Tuesdays,' he says, to nobody. 'Today is Tuesday.'".
+  }
+
+  Objective outpost when knows(party, outpost_dark) and not knows(party, relay_found) toward lab "Find out why the survey outpost on Tethys IV went silent.".
+  Objective report when knows(party, relay_found) and not reported(party) toward chief "Tell Chief Okafor who is making the Gloriana talk.".
+  Observe lab_dark at lab when not powered(lab) "The lab is dark but for the red standby light on the core, and frost on the inside of the glass.".
+  Relation powered(place).
+  Action restart_core(actor: group, site: place) "Bring the outpost's core back up" {
+    Requires able(actor) and at(actor, site) and at(actor, lab) and not powered(lab).
+    Time 3. Resolve check(actor, mending, dc_fair).
+    On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
+    Result "The core hums awake. Its log scrolls: a seismic fault under the colony site, then a relay patched in by hand, on a timer, playing the Gloriana's last hail into the dark. The patch is signed with a ship's code: BLACK LANTERN.".
+    Otherwise "The core will not take the restart.".
+  }
+  Topic report_relay with chief "Tell Okafor the Gloriana's hail is Malvane's relay" when knows(actor, relay_found) and not reported(actor) once {
+    Says "Okafor reads the log twice. 'He faked a ghost to empty the system of salvagers,' she says, 'so he could have the fault to himself.' She authorizes your fee, and a warrant.".
+    On discuss { Assert reported(actor). Increase quantity(actor, gold) by 40. }
+  }
+  Topic sell_log with broker "Sell Ilse Varga a copy of the outpost's log" when knows(actor, relay_found) and not sold(actor) once {
+    Says "Varga pays without haggling, which tells you what it is worth. When she leaves, she leaves by the door that goes to Malvane's berth.".
+    On discuss { Increase quantity(actor, gold) by 25. Assert sold(actor). }
+  }
+  // The cliffhanger: once the relay is reported, the dead liner's hail changes, and this time no timer explains it.
+  Rule the_hail_changes when reported(party) and not state(shuttle, hailed)
+    says "Every speaker on the ring crackles at once. The Gloriana's hail again, but not the recording: a new voice, thirty years too young, reading out your shuttle's registry. Then the docking ring's lights go out. To be continued." {
+    Assert state(shuttle, hailed).
+  }
+  Goal state(shuttle, hailed).
+}

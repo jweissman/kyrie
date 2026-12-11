@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Tethys: The Ship That Answered",
+  "pitch": {
+    "heading": "Tethys: The Ship That Answered",
+    "text": "The liner Gloriana went down with all hands thirty years ago. Last week she answered a hail. Every salvage crew in the system is fuelling, and Captain Rook Malvane has just bolted a clamp across your hatch."
+  },
+  "canon": false,
+  "modules": [
+    {
+      "id": "halcyon",
+      "bundle": "../adventures/tethys-halcyon/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Ama Reyes",
+      "raceId": "human",
+      "classId": "noble",
+      "backgroundId": "sailor"
+    }
+  ]
+}

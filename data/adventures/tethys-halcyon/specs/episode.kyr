@@ -1,0 +1,23 @@
+Module halcyon_episode "Tethys: The Ship That Answered, from a clamped hatch to its cliffhanger" {
+  Spec clamped "the shuttle run to Tethys IV is shut while Malvane's clamp is on the hatch, open once it is paid off"
+    seed "halcyon-clamped" {
+    Expect no choice "To the landing pad on Tethys IV".
+    Coin 12.
+    Play "Pay Malvane's berth fees".
+    Expect state(shuttle, free).
+    Play "To the landing pad on Tethys IV".
+    Expect at(party, pad).
+  }
+  Spec episode "the clamp cut, the dead outpost's core brought back up, and Okafor told who made the Gloriana talk"
+    seed "halcyon-episode" {
+    Roll pass.
+    Play "Ask Malvane what the Gloriana has to do with anything", "Cut the clamp's lock",
+      "To the landing pad on Tethys IV", "Into the survey outpost", "To the outpost laboratory",
+      "Bring the outpost's core back up".
+    Expect knows(party, relay_found).
+    Play "To the outpost airlock", "Out to the landing pad on Tethys IV", "To Halcyon's docking ring",
+      "To the station concourse", "To station operations", "Talk to Chief Okafor", "Tell Okafor".
+    Expect reported(party).
+    Expect state(shuttle, hailed).
+  }
+}

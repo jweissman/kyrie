@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "source": [
+    "halcyon.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "exports": {
+    "party": "party"
+  }
+}
