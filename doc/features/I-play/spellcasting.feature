@@ -361,11 +361,12 @@ Feature: Spellcasting
       solid and gives no echo; a true wall made to sound open), so that neither mage passes alone and one alone is
       turned back told why; the guru overcome, not slain, teaching that a figment of sight and one of sound held
       together are a thing; the path a prestige path of the Lantern (OR-8337) and the Bellwright (OR-8349), crowned by
-      the SRD's simulacrum, a duplicate the world keeps as a companion | the owner, 14 December
-      (asks/2026-12-14-hologram-mage.md)
+      simulacrum as a ninth-level spell, "sort of a greater _illusion_" (the SRD's is seventh-level; Kyrie's departs
+      on purpose), a duplicate the world keeps as a companion | the owner, 14 December (asks/2026-12-14-hologram-mage.md)
     Status: open (14 Dec)
     How: after the light and sound first slices (OR-8334, OR-8348) and their conditions (OR-8345 to OR-8347); maze
-      and simulacrum from the SRD; a companion able to be the second caster; the arcane prestige mechanism
+      from the SRD and simulacrum as Kyrie's own ninth-level illusion; a companion able to be the second caster; the
+      arcane prestige mechanism
     When: M24, Game
 
   @OR-8339 @P3 @direction

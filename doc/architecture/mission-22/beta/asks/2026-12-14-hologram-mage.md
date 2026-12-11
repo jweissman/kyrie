@@ -31,14 +31,17 @@ recruit, or a second life of the company.
 
 **What the guru teaches.** Overcome, not slain: the guru shows the two that a figment of sight and one of sound, laid
 together and held by both, is no longer a figment but a thing. That is the Hologram Mage's path, a prestige path
-that takes one level each of the Lantern (OR-8337) and the Bellwright (OR-8349). Its crown is *simulacrum*, the SRD's
-seventh-level illusion: a duplicate of a creature, partly real, lasting until destroyed, at a cost in materials the
-world reckons (powdered ruby; and the snow and ice of the SRD read here as light frozen in sound, the labyrinth's own
-stuff). A simulacrum the world keeps is a companion: it acts, it can be lost, and it is never quite the one it copies.
+that takes one level each of the Lantern (OR-8337) and the Bellwright (OR-8349). Its crown is *simulacrum*, made
+here a ninth-level spell, a greater *illusion* (the owner, after: "the idea is that _simulacrum_ would be a 9th level
+spell, sort of a greater _illusion_"; the SRD's is seventh-level, and Kyrie's departs from it on purpose): a duplicate of
+a creature, partly real and lasting until destroyed, at a cost in materials the world reckons (powdered ruby; and the
+snow and ice of the SRD read here as light frozen in sound, the labyrinth's own stuff). A simulacrum the world keeps is
+a companion: it acts, it can be lost, and it is never quite the one it copies.
 
 **What it needs first.** The light and sound first slices (OR-8334, OR-8348); the conditions they impose
-(OR-8345 to OR-8347); *maze* and *simulacrum* from the SRD into the catalog; a companion able to be a second caster;
-and the prestige mechanism the arcane prestige ask set out (asks/2026-12-12-arcane-prestige.md). It is late-game,
-behind the reference route (the external review of this morning): filed as a direction, M24.
+(OR-8345 to OR-8347); *maze* from the SRD and *simulacrum* as Kyrie's own ninth-level illusion, into the
+catalog; a companion able to be a second caster; and the prestige mechanism the arcane prestige ask set out
+(asks/2026-12-12-arcane-prestige.md). It is late-game, behind the reference route (the external review of this
+morning): filed as a direction, M24.
 
 Row: OR-8573.
