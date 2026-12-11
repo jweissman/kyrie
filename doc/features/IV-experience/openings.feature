@@ -270,6 +270,13 @@ Feature: Openings
     Status: open (13 Dec)
     How: a census over the golden walk and the reference loop: distinct resources and currencies named, distinct
       surfaces opened, distinct verbs offered; a ratchet in scripts/quality, then the beta gate names it
+    Note: first slice, 11 December (simple-1211): the census over the screen census's four first hours (warrior,
+      mage, monk, thief; forty moves each), held by the experience gate as three counts that may only fall
+      (scripts/quality/simplicity-census.ts), read from the menu the page draws and what its rows unfold to: 23 verbs
+      (resolve, go, talk, wait, watch, look, take, say, pay, light, search, put, gather, attack, steal, help, prepare,
+      cast, make, lever, stand, rest, listen; a way is going, whatever its words), 4 kinds of page asked from (the
+      place, a journey, a talk, a trade), 2 kinds counted in the purse (coin, rations). Left: the fifth expedition's
+      reading (the reference loop's walk), the beta gate naming the measure, and the cuts themselves
     When: M22-beta, Game
 
   Scenario: Every new life in the reference game begins constrained, never on the debt or no opening (OR-7910)

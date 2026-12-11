@@ -27,6 +27,9 @@
 //              November: "a screen shouldn't give you that much at once"): crowded, the screens past four lines or ten
 //              clauses; lines and clauses, the most on one; doubled, an aim narrated that the menu offers; updates, an
 //              engine update in the flow; unsensed and mixed, sentences of no sense and of more than one. Counts.
+//   verbs, surfaces, resources: how much four first hours ask a player to hold (scripts/quality/simplicity-census.ts;
+//              the owner, 13 December, OR-8559: "a broader simplification"): the distinct verbs the rows offer, the
+//              kinds of page asked from, the kinds counted in the purse. Counts.
 //   fight:     a rehearsed fight whole, a company of three against three gnolls, and duel, a warrior against a rat, in
 //              ms a fight (scripts/quality/fight-timings.ts: what the yard's ladder and every reckoning pay a fight)
 //   legMove, legRules, legSchedule, legWorld, legDerived: a journey leg's five parts apart, in ms a leg (the middle
@@ -58,15 +61,17 @@ import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
 import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
+import { SimplicityCensus } from './simplicity-census';
 import { GeneratedText } from './generated-text';
 import { type Fought, FightTimings } from './fight-timings';
 import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | 'breaches' | 'ci' | 'text';
+type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'ci' | 'text';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
+type Held = typeof SimplicityCensus.measures[number];
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
 
 export class Quality {
@@ -79,6 +84,7 @@ export class Quality {
   static readonly fought: Fought[] = ['fight', 'duel'];
   static readonly journeyed: Journeyed[] = [...QualityBands.journeyed];
   static readonly screened: Screened[] = [...ScreenCensus.measures];
+  static readonly held: Held[] = [...SimplicityCensus.measures];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
   static readonly labels: Record<Measure, string> = QualityBands.labels;
@@ -141,6 +147,10 @@ export class Quality {
     if (this.screened.some(m => this.want(only, m))) {
       const screened = await ScreenCensus.played();
       for (const m of this.screened.filter(w => this.want(only, w))) { read[m] = screened[m]; }
+    }
+    if (this.held.some(m => this.want(only, m))) {
+      const held = await SimplicityCensus.played();
+      for (const m of this.held.filter(w => this.want(only, w))) { read[m] = held[m]; }
     }
     if (this.want(only, 'breaches')) { read.breaches = await this.breaches(); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
