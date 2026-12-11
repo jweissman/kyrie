@@ -1135,7 +1135,8 @@ Feature: Adventures and their endings
       hook drawn into the world at the start as a place in the home hex, joined to the rest by ways (above, below,
       beyond), its interior generated when first entered; the hex at once (OR-8128) shows them as the character knows
       them | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md)
-    Status: open (14 Dec)
+    Status: duplicate (14 Dec): of OR-8125 (the buglist, P1, in the slice since 9 December, its census
+      scripts/adventure-census.ts reading inHex 0 on s0, s4 and s7); this morning's words and findings are noted there
     How: a placement pass at the country's start over every installed adventure: its entrance a place in the home
       hex by its terrain and its kin (a barrow under the wood, a cellar under the mill), its hook's people and facts
       written whole, its interior a deferred site; the adventures census counts those reachable from the town on
