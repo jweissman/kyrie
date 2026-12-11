@@ -2,7 +2,7 @@ import { TerminalColour } from './terminal-colour';
 import { EngineHost } from '../../web/engine/engine-host';
 import { CheckpointStore } from '../session/checkpoint-store';
 import { PlaySession, type SessionCheckpoint } from '../session/play-session';
-import type { CampaignSave } from '../campaign/campaign';
+import { Campaign, type CampaignSave } from '../campaign/campaign';
 import { Frontier } from '../world/frontier';
 import { FreshSeeds } from '../world/fresh-seeds';
 import { FirstChoice } from '../creation/first-choice';
@@ -30,7 +30,7 @@ export class TerminalPlay {
     if (page.told) { say(page.told); }
     TerminalAhead.open(); TerminalAhead.countries();
     const host = new EngineHost(() => undefined);
-    let begun: { rolled: boolean } | undefined;
+    let begun: { rolled: boolean } | { campaign: string } | undefined;
     while (!begun) {
       const way = (await TerminalPlay.way(page, creation)).kind;
       if (way === 'quit') { input.close(); return 0; }
@@ -48,6 +48,10 @@ export class TerminalPlay {
       if (!begun && !TerminalPlay.asks(page)) { input.close(); return 0; }
     }
     TerminalPlay.waiting();
+    if ('campaign' in begun) {
+      await Terminal.playCampaign(await Campaign.load(begun.campaign, 'campaign', NodeBundleSource.shared), input);
+      return 0;
+    }
     await host.handle({ kind: 'set-out', ...begun.rolled ? { rolled: true } : {} });
     await Terminal.play(host.played!, { input, ...played });
     return 0;

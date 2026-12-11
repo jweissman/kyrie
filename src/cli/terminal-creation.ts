@@ -26,14 +26,19 @@ export class TerminalCreation {
   // drawn while the question is read, and the start Set out now asks made ready behind it (see EngineForesight).
   // named: the country asked for (--world); kept: the seed of the one kept here, which the acts that set out say they
   // replace (OR-1271); a new life always begins in a country never seen. Back is the title again (undefined).
-  async begin(host: EngineHost, named?: string, kept?: string): Promise<{ rolled: boolean } | undefined> {
-    const where: Where = kept ? { kept } : {};
+  async begin(host: EngineHost, named?: string, kept?: string):
+    Promise<{ rolled: boolean } | { campaign: string } | undefined> {
+    const asked: Where = kept ? { kept } : {};
     // A new life's seed is the engine's (a world made ahead where there is one: TerminalAhead), drawn ahead as asked.
     const seed = named ?? await host.handle({ kind: 'seed' }) as string;
     if (named) { await host.handle({ kind: 'ahead', seed }); }
     // The card taken is the engine's row of New Game, and what it does that row's act (PageAct, OR-2410).
-    const id = (await this.card(await host.handle({ kind: 'beginning', ...where }) as FirstStep)).id;
+    const step = await host.handle({ kind: 'beginning', ...asked }) as FirstStep;
+    const where: Where = { ...asked, ...step.worlds ? { worlds: step.worlds } : {} };
+    const id = (await this.card(step)).id;
     const act = OpeningPages.begin(where).rows.find(r => r.id === id)?.act;
+    // Another world: its campaign, played as `bin/kyrie campaign` plays it.
+    if (act?.kind === 'world') { return { campaign: act.campaign }; }
     if (act?.kind !== 'begin') { return undefined; }
     if (act.how === 'build') { await this.choose(host, seed); return { rolled: false }; }
     await host.handle({ kind: 'world', seed });

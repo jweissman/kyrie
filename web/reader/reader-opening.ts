@@ -344,7 +344,9 @@ export class ReaderOpening {
   // What New Game says of the game kept here (FirstChoice.step): a new life always begins in a country never seen.
   where(): Where {
     const kept = this.kept()?.seed;
-    return kept && !this.released ? { kept } : {};
+    const worlds = (this.app.state.catalog?.campaigns ?? [])
+      .flatMap(c => c.standalone ? [{ id: c.id, ...c.standalone }] : []);
+    return { ...kept && !this.released ? { kept } : {}, ...worlds.length ? { worlds } : {} };
   }
   private released = false;
   // The seed a new game will use, named as the title shows, and its country drawn for it in the engine while the

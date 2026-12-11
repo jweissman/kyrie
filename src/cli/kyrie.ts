@@ -173,13 +173,17 @@ export class KyrieCli {
     if (create) {
       const host = new EngineHost(() => undefined);
       // How the game begins is asked first, as the page asks it: Build a character, or Set out now (OR-120).
-      let begun: { rolled: boolean } | undefined;
+      let begun: { rolled: boolean } | { campaign: string } | undefined;
       try { begun = await new TerminalCreation(input).begin(host, options.world!); } catch (error) {
         if (error instanceof Error && error.message === TerminalCreation.left) { input.close(); return 0; }
         throw error;
       }
       // Back, with no title behind it here: leaving.
       if (!begun) { input.close(); return 0; }
+      if ('campaign' in begun) {
+        await Terminal.playCampaign(await Campaign.load(begun.campaign, 'campaign', NodeBundleSource.shared), input);
+        return 0;
+      }
       TerminalPlay.waiting();
       await host.handle({ kind: 'set-out', ...begun.rolled ? { rolled: true } : {} });
       await Terminal.play(host.played!, { input, profile: options.profile, ...played });

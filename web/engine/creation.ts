@@ -79,7 +79,7 @@ export class Creation {
         facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...x.carries ? { carries: x.carries } : {},
         ...x.calling ? { calling: x.calling } : {}, ...Creation.difficult(x.difficult) })),
       campaigns: [...Scenarios.list.map(s => ({ id: s.manifest, title: s.title, note: s.note, detail: s.detail,
-        seed: s.seed, ...s.recommended ? { recommended: true } : {} })),
+        seed: s.seed, ...s.recommended ? { recommended: true } : {}, ...s.world ? { standalone: s.world } : {} })),
       { id: this.generated, title: 'A generated region', seed: 'thorn',
         note: 'Deem draws a region (its towns, people, faith and wild places) and the assembler sets adventures in it.',
         detail: 'Three settlements and three adventures' }],

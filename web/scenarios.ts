@@ -1,15 +1,27 @@
 import bundled from './bundles.generated.json';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
+import type { WorldChoice } from '../src/creation/first-choice';
 
 export interface ScenarioEntry {
   manifest: string; title: string; seed: string; note: string; detail: string; recommended?: boolean;
+  // A world of its own, offered on New Game beside the country drawn here: its name there and its line.
+  world?: { name: string; line: string };
 }
 // Build-time snapshot of the authored files; keys are the same repo-relative paths the CLI reads.
 export class Scenarios {
   static readonly files: Record<string, string> = bundled;
+  // The worlds of their own New Game offers (FirstChoice's Where), by their campaigns.
+  static get worlds(): WorldChoice[] {
+    return Scenarios.list.flatMap(s => s.world ? [{ id: s.manifest, name: s.world.name, line: s.world.line }] : []);
+  }
   // The authored campaigns the game offers. The old corpus (the Serewater March, the Varrow and the rest) was
   // retired in Mission 8; what of it the tests still use lives in test/fixtures/march.
   static readonly list: ScenarioEntry[] = [
+    // Tethys's first episode (OR-8589), a world of its own setting: no canon, its own people and places.
+    { manifest: 'data/campaigns/tethys.campaign.json', title: 'Tethys: The Ship That Answered', seed: 'halcyon',
+      note: 'The liner Gloriana went down with all hands thirty years ago. Last week she answered a hail.',
+      detail: 'A station, a dead outpost on Tethys IV and a rival captain',
+      world: { name: 'Another world: Tethys', line: 'A retro-space serial. A liner lost thirty years answers a hail.' } },
     { manifest: 'data/campaigns/the-long-man.campaign.json', title: 'The Long Man', seed: 'merrow',
       note: 'A long straight ridge lies across the head of Merrowdale, and the village under it says a giant king is buried there. Something tall walks its crest at night, and the steward has posted forty crowns to have it laid.',
       detail: 'A dale, a wall, a lake and three days before the storm', recommended: true },

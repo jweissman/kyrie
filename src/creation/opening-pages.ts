@@ -1,4 +1,4 @@
-import { FirstChoice, type Beginning, type Kept, type Where } from './first-choice';
+import { FirstChoice, type Beginning, type FirstStep, type Kept, type Where } from './first-choice';
 import { Identity } from '../presentation/identity';
 import { Presses, type Press } from '../presentation/press';
 import { Prologue } from '../presentation/prologue';
@@ -41,6 +41,7 @@ export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; headi
 // from play (OpeningPages.game, OR-4480). A new life let go of (letGo) was asked for by a hold already: it is not asked
 // again on the page of how it begins.
 export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
+  | { kind: 'world'; campaign: string }
   | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
   | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'game' }
@@ -142,12 +143,17 @@ export class OpeningPages {
     const step = FirstChoice.step(where);
     return { id: 'begin', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers' },
       rows: step.cards.map(c => ({ id: c.id, label: c.name,
-        act: c.id === 'back' ? { kind: 'title' } as const : { kind: 'begin', how: c.id } as const,
+        act: OpeningPages.beginning(c.id),
         say: `${c.say ?? c.line ?? ''}${c.id === 'set-out-now' && where.kept ? ' Hold it to set out.' : ''}`,
         ...c.aside ? { aside: c.aside, said: `${c.name}: ${c.aside}` } : {},
         ...c.id === 'build' ? { every: true as const } : {},
         // Setting out at once over a game kept here replaces it there and then: held, a press reading what it does.
         ...c.id === 'set-out-now' && where.kept ? { press: Presses.hold('Set out, and let the kept game go') } : {} })) };
+  }
+  // What a row of New Game does: back to the title, into another world (its campaign), or a beginning here.
+  private static beginning(id: FirstStep['cards'][number]['id']): PageAct {
+    if (id === 'back') { return { kind: 'title' }; }
+    return id.startsWith('world:') ? { kind: 'world', campaign: id.slice('world:'.length) } : { kind: 'begin', how: id as Beginning };
   }
   // The way out of play (the owner, 29 November, night, OR-4480: "I got pretty frustrated not being able to find the
   // options page or 'start a new life' for a character; resorted to hard-refresh which we really don't want to train

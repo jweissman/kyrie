@@ -27,6 +27,8 @@ export interface Entry {
 
 export interface CampaignChoice {
   id: string; title: string; note: string; detail: string; seed: string; recommended?: boolean;
+  // A world of its own, offered on New Game (FirstChoice's Where).
+  standalone?: { name: string; line: string };
 }
 export interface Setting {
   title: string; pitch: { heading: string; text: string }; party: Member[]; generated: boolean;

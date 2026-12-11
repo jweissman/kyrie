@@ -17,6 +17,7 @@ export class PageActs {
       case 'continue': opening.way('continue'); return;
       case 'new': if (act.letGo) { opening.anew(undefined, true); } else { opening.anew(); } return;
       case 'begin': opening.beginAs(act.how); return;
+      case 'world': void opening.pick(act.campaign); return;
       case 'again': opening.again(); return;
       case 'options': app.setState({ phase: 'options' }); return;
       case 'quit': opening.quit(); return;

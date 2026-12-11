@@ -12,12 +12,17 @@ export type Beginning = 'build' | 'set-out-now';
 // The rest of New Game's rows (OR-1072): Back to the title, a row as every page's way back is. Which map a new life is
 // drawn on is no longer asked (the owner's playtest, 26 November, OR-1271: "Map (your saved game's)" said neither what
 // stays nor what changes): every new life begins in a country never seen.
-export type BeginRow = Beginning | 'back';
+export type BeginRow = Beginning | 'back' | `world:${string}`;
 // Where a game is kept here (its seed): said on the acts that set out, which replace it.
-export interface Where { kept?: string }
+// A world of its own a new game may begin in, beside the country drawn here (the owner, 14 December: "we really should
+// avoid hidden flags and switches unless there's also some means _in the player_ to switch between adventures"): its
+// campaign, named and said in a line, as the setting's list gives it (web/scenarios.ts).
+export interface WorldChoice { id: string; name: string; line: string }
+export interface Where { kept?: string; worlds?: readonly WorldChoice[] }
 export interface FirstStep {
   id: 'begin'; ask: string; present: CreationPresent; all: true; chosen: Beginning;
   cards: (CreationCard & { id: BeginRow })[];
+  worlds?: readonly WorldChoice[];
 }
 // The title's ways in (the owner, 26 November, OR-1072: "keep 'Continue / New Game / Options / Quit' as the core
 // four"): Continue the game kept here (only where it is still going and has not been refused), and New Game, which asks
@@ -48,7 +53,9 @@ export class FirstChoice {
       // Its label short and literal (OR-301: the owner, 24 November, "far too long"); the literary words its line's.
       { id: 'set-out-now', name: 'A new life, at once', line: 'We enter the world as we are: whole, able and ready.',
         say: `We enter the world as we are: a life of this country, whole as the world would make it.${replaced}` },
-      { id: 'back', name: 'Back', say: 'Back to the title.' }] };
+      // Each other world after this one's two ways in, said by its line.
+      ...(where.worlds ?? []).map(w => ({ id: `world:${w.id}` as const, name: w.name, line: w.line, say: w.line })),
+      { id: 'back', name: 'Back', say: 'Back to the title.' }], ...where.worlds?.length ? { worlds: where.worlds } : {} };
   }
   // The title's ways in: New Game always, first (the owner's play, 27 November, OR-1683: "'New Game' needs to be at
   // the top"), then Continue where the kept game is going and not refused. The keys are on the first offered.
