@@ -43,10 +43,10 @@ describe('two fights in one', () => {
     expect(lines.some(l => l.toLowerCase().includes(keeper.replace(/s$/, '').toLowerCase()))).toBe(true);
     expect(lines.filter(l => /^The fight is won/.test(l))).toEqual(['The fight is won.']);
   }, 60000);
-  // The fight's own page closes as its last blow lands, so the account after it keeps the blow that felled each who
-  // fell: the strike on whoever took the damage, and not whatever else came just before (Mabon missing a hound). Each
-  // line is known by its event (LineMoments: from, fell, hit, hurt, turning), never by its words (OR-5203).
-  it('keeps the blow that felled each who fell, and not what happened just before it', () => {
+  // The account after a fight tells how it turned out: who fell and how it ended, never the blows, which its own page
+  // showed (OR-8564: the blow that felled each who fell had been kept, so that two wisps came back as seven lines).
+  // Each line is known by its event (LineMoments: from, fell, hit, hurt, turning), never by its words (OR-5203).
+  it('tells who fell and how it ended, and none of its blows', () => {
     const pack = 'the first of the pack';
     const lines = [{ text: 'Initiative: Wenna, the first of the pack, Mabon.', from: 'initiative' as const },
       { text: 'Mabon misses the first of the pack.', from: 'attack' as const },
@@ -56,8 +56,7 @@ describe('two fights in one', () => {
       { text: 'The first of the pack takes 1 slashing damage.', from: 'damage' as const, hurt: pack },
       { text: 'The first of the pack falls.', from: 'death' as const, fell: pack, turning: true as const },
       { text: 'The fight is won.', from: 'end' as const, concluded: true as const, turning: true as const }];
-    expect(Narration.tidy(lines, lines.length)).toEqual(['Wenna takes 3 bludgeoning damage (0 HP left).', 'Wenna falls.',
-      'Rharash hits the first of the pack.', 'The first of the pack takes 1 slashing damage.',
-      'The first of the pack falls.', 'The fight is won.']);
+    expect(Narration.tidy(lines, lines.length)).toEqual(['Wenna falls.', 'The first of the pack falls.',
+      'The fight is won.']);
   });
 });

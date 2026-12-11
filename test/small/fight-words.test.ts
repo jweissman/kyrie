@@ -21,7 +21,8 @@ describe('a fight, as it is told', () => {
       await t.perform(t.journey.choices().find(c => /^attack\(/.test(c.command))!.command);
       said.push(...(t.leaf.exchange?.lines ?? []).map(l => l.text));
     }
-    expect(said.some(l => /wolf.* takes \d+/.test(l))).toBe(true);
+    // Told: by how it turned out, since its own page showed the blows (OR-8564).
+    expect(said.some(l => /wol(f|ves) falls?\.$|The fight is won/.test(l))).toBe(true);
     expect(said.filter(l => /wolf.* takes \d+ .*\(\d+ HP/.test(l))).toEqual([]);
     expect(said.filter(l => /\(roll \d+|against \d+\)|rolled \d+, needed \d+|^Initiative:/.test(l))).toEqual([]);
   });

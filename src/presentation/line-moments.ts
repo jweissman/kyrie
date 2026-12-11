@@ -25,10 +25,12 @@ export type SightPart = { part: 'sight'; bearing: string; distance: string; plac
 export type Reach = 'near' | 'off' | 'far' | 'glass';
 // concluded: a line that says how a fight ended, as the fight says it once (OR-5203): set from its end event, never
 // read from its sentence ("The fight is won."). A band's yielding and a foe's flight are their own lines, not the end.
-// fell: who fell, the line of their fall (a death event); down: those of the company down after a fight, the line
+// fell: who fell, the line of their fall (a death event), and ours where they were of the company; down: those of the
+// company down after a fight, the line
 // that says so (ActionFeedback.downed): what says a fall twice is known by these, never by the words (OR-5203).
 export interface Typed {
-  ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; down?: string[];
+  ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; ours?: true;
+  down?: string[];
   // got: one thing got, who and the thing in its line's words (CombatPresenter.got): said already, not said again.
   got?: { who: string; what: string };
   // from: the kind of event the line was made from (a blow, a fall, the end); turning: a turning point of a fight, told
@@ -88,7 +90,9 @@ export class LineMoments {
   private static made(e: CombatEvent, state: BattleState): Typed {
     const roll = this.thrown(e, state);
     if (e.type === 'death') {
-      return { fell: [...state.combatants, ...state.departed ?? []].find(f => f.id === e.actor)?.name ?? e.actor };
+      const who = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.actor);
+      const ours = state.combatants.find(f => f.id === e.actor)?.team === 'fighters';
+      return { fell: who?.name ?? e.actor, ...ours ? { ours: true as const } : {} };
     }
     if (e.type === 'gain') {
       const target = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
