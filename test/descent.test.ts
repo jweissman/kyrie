@@ -6,6 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { Quartered } from './support/quartered';
 
 // The principal demonstration, kept four times over: deep sites played to their hearts by the page's own choices
 // (test/fixtures/descent/<seed>.choices, one choice's words a line, matched as test/long-expedition matches them). In
@@ -58,7 +59,8 @@ class Descent {
     const lease = store.acquire(s.campaign.state.partyIds);
     try { lease.creatures[0]!.state.gold += 120; lease.commit(lease.creatures); } finally { lease.release(); }
     for (const [i, step] of this.choices(seed).entries()) {
-      const re = new RegExp(step, 'i'), c = PlayerView.choices(s.campaign).find(x => re.test(x.choice.name));
+      // Taken as a player would where the town's ways follow its quarters (OR-8098): by the quarter's heart.
+      const c = await Quartered.choice(s, new RegExp(step, 'i'));
       const offered = () => PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ');
       if (!c) { throw new Error(`Choice ${i + 1}, ${step}, is not offered: ${offered()}`); }
       await s.leg(c.choice.id);
