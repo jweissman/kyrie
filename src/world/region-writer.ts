@@ -19,6 +19,7 @@ import { FirstAims } from './first-aims';
 import { RegionOutskirts } from './region-outskirts';
 import { RegionPractitioners } from './region-practitioners';
 import { RegionPleasures } from './region-pleasures';
+import { RegionWaterside } from './region-waterside';
 import { RegionAfoot } from './region-afoot';
 import { RegionEncounters } from './region-encounters';
 import { RegionRoom } from './region-room';
@@ -359,6 +360,8 @@ export class RegionWriter {
         : [...RegionRoom.lines(region, home), ...RegionOutskirts.lines(region, home, company.size)],
       // A few pleasant things to do on every settlement's green (see RegionPleasures).
       ...ReferenceSettlement.others(region).flatMap(t => RegionPleasures.lines(region, t, home.id)),
+      // And at a waterside, a boat lent, a riddle chalked and a view to draw (see RegionWaterside).
+      ...ReferenceSettlement.others(region).flatMap(t => RegionWaterside.lines(region, t)),
       // And something going on there that moves on by the days, with or without the company (see RegionAfoot).
       ...ReferenceSettlement.others(region).flatMap(t => RegionAfoot.lines(region, t)),
       // And, rarely, a happening on a drawn day, uncovered by asking, the first town's too (see RegionEncounters).

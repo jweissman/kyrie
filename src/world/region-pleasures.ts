@@ -13,8 +13,9 @@ import { RegionPractitioners } from './region-practitioners';
 export class RegionPleasures {
   static readonly template = KyrTemplates.parse(text);
   static readonly per = 3;
-  // The pool: each group of the template is one pleasure.
-  static readonly pool = [...new Set(RegionPleasures.template.sections.map(s => s.group))];
+  // The pool: each group of the template is one pleasure, but the waterside's own (ws_*: see RegionWaterside).
+  static readonly pool = [...new Set(RegionPleasures.template.sections.map(s => s.group))]
+    .filter(g => !g.startsWith('ws_'));
   // The first town's own, where it has them: their kin are not drawn there.
   static readonly kept = ['pump', 'fiddle', 'cards'];
   // Where someone who lives there practises tinkering, the old pump is theirs (the tinker kit's resident): a second

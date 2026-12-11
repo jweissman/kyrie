@@ -234,3 +234,99 @@
   Relation {s}_pl_conkers_left(group) private.
   Rule {s}_pl_conkers_gone when state({s}_pl_conkers, struck) and not at(party, {s}_green) and not {s}_pl_conkers_left(party) { Assert {s}_pl_conkers_left(party). }
   Observe {s}_pl_conkers_after at {s}_green when {s}_pl_conkers_left(party) "The boy with the conkers has a new one. He holds it up as you pass: this one has never lost either.".
+--- ws_waterside
+  // The waterside's own, written apart from the green's draw (groups ws_*, not in RegionPleasures' pool) for every
+  // generated settlement with a waterside of its own (see src/world/region-waterside.ts). Fun Fridays (the owner, 14
+  // December: "at least a few activity/experience pins for fun friday from the pleasant activities list"). Besides {s}
+  // and {town}: {r} the one of its people who works at the waterside (there from seven in the morning to six), {inn}
+  // the room its innkeeper keeps, {question} and {answer} the riddle chalked on the shed door. Each is met by the
+  // ordinary rows, and each leaves the waterside or the inn changed for a later visit.
+--- ws_boat
+  // Boating (#31), fishing (#124), being by the water (#12): a boat lent by whoever works at the waterside, while they
+  // are there to lend it; rowed out, the water as the hour has it, the evening best; a line over the side once, and
+  // the fish left on the jetty for them. Once lent, the boat is the company's to take out without asking again.
+  Relation {s}_ws_lent(group). Relation {s}_ws_rowed(group). Relation {s}_ws_fished(group).
+  Action {s}_ws_borrow "Ask {{r}} for the loan of a boat" at {s}_waterside {
+    Requires at({r}, {s}_waterside) and not {s}_ws_lent(actor).
+    Time 10 minutes.
+    On success { Assert {s}_ws_lent(actor). }
+    Result "{{r}} looks at your hands, then at the sky. 'Take the little one. She weeps at the third plank. Bail when it wets your boots.' The best of the water is in the evening.".
+  }
+  Action {s}_ws_row "Row out from the jetty" at {s}_waterside {
+    Requires {s}_ws_lent(actor) and not dark().
+    Time 1 hours.
+    On success { Assert {s}_ws_rowed(actor). }
+    Result "You pull out past the end of the jetty into water as smooth as oil. The sun goes down behind {town}, and its roofs turn black against the sky. Out here the air is cool and clean. You rest on the oars and drift home in the dusk." when hour(clock) >= 17.
+    Result "Mist lies on the water. You pull out into it, and {town} is gone behind you. There is only the creak of the oars and a bird you cannot see. Then the sun burns through, and the town is there again, nearer than you thought." when hour(clock) < 10.
+    Result "You pull out past the end of the jetty. The little boat is lighter than she looks, and the third plank weeps. You bail with your hat. Further out the water is green and clear, and weed waves on the bottom. You row back slowly.".
+  }
+  Action {s}_ws_line "Row out with a line over the side" at {s}_waterside {
+    Requires {s}_ws_rowed(actor) and not {s}_ws_fished(actor) and not dark().
+    Time 1 hours.
+    On success { Assert {s}_ws_fished(actor). }
+    Result "You row out to where the water darkens and let down a line with a feather on the hook. For a long time nothing comes. Then the line jumps in your fingers. You bring up a fish as long as your hand, green and silver. You row it home and lay it on the jetty for {{r}}.".
+  }
+  Observe {s}_ws_boat_kept at {s}_waterside when {s}_ws_rowed(party) "The little boat lies keel-down by the jetty with her oars inside. {{r}} leaves her there for you now.".
+  Observe {s}_ws_fish_kept at {s}_waterside when {s}_ws_fished(party) and at({r}, {s}_waterside) "Your fish hangs split on {{r}}'s drying-rack. 'That one's yours,' says {{r}}, and nods at it.".
+--- ws_chalk
+  // Solving a puzzle (#43), writing notes (#223), thinking about an interesting question (#247): a riddle chalked on a
+  // boat-shed door (one of Orsino's, drawn for each waterside by its seed, with two wrong answers of its kind),
+  // answered in chalk. Stopped to read, it is an engagement (engaged_in, as the old woman's riddle on the green): its
+  // answers together and the ways off, nothing else; walked off from, it waits. Every answer is chalked alike, and
+  // nobody says which was right; a day later a reply is chalked under it, by a girl at the nets with chalky fingers.
+  Thing {s}_ws_chalk "the riddle on the shed door" at {s}_waterside {
+    State asked "A riddle is chalked on a boat-shed door in round, careful capitals. A stub of chalk hangs beside it on a string.".
+    State read "The riddle on the shed door says: ‘{question}’ Under it is room for an answer.".
+    State answered "Your answer is chalked on the shed door, under the riddle.".
+  }
+  Relation {s}_ws_chalk_right(group). Measure {s}_ws_chalk_at(group).
+  Action {s}_ws_chalk_read "Read the riddle on the shed door" at {s}_waterside {
+    Requires state({s}_ws_chalk, asked).
+    Time 1.
+    On success { Assert state({s}_ws_chalk, read). Assert engaged_in(actor, {s}_ws_chalk). }
+  }
+  Action {s}_ws_chalk_leave(actor: group, site: place) "Leave the riddle for another day" {
+    Requires able(actor) and at(actor, site) and engaged_in(actor, {s}_ws_chalk).
+    Time 1.
+    On success { Assert state({s}_ws_chalk, asked). Retract engaged_in(actor, {s}_ws_chalk). }
+    Result "You hang the chalk back on its string. The riddle will keep.".
+  }
+  Rule {s}_ws_chalk_off when engaged_in(party, {s}_ws_chalk) and not at(party, {s}_waterside) { Retract engaged_in(party, {s}_ws_chalk). Assert state({s}_ws_chalk, asked). }
+  Observe {s}_ws_chalk_tick at {s}_waterside when {s}_ws_chalk_right(party) and watch(clock) >= {s}_ws_chalk_at(party) + 144 "Under your answer on the shed door is a chalked tick, and a small fish with a smile. A girl mending nets nearby has chalk on her fingers. She will not look at you.".
+  Observe {s}_ws_chalk_cross at {s}_waterside when state({s}_ws_chalk, answered) and not {s}_ws_chalk_right(party) and watch(clock) >= {s}_ws_chalk_at(party) + 144 "Your answer on the shed door is crossed out. Under it is chalked ‘{answer}’, with a face poking its tongue out. A girl mending nets nearby has chalk on her fingers. She will not look at you.".
+--- ws_chalkright
+  // A word chalked, the right one: {n} its place among the three, {word} the word. Told as the wrong ones are.
+  Action {s}_ws_chalk{n}(actor: group, site: place) "Chalk “{word}” under it" {
+    Requires able(actor) and at(actor, site) and engaged_in(actor, {s}_ws_chalk).
+    Time 1.
+    On success { Assert state({s}_ws_chalk, answered). Assert {s}_ws_chalk_right(actor). Set {s}_ws_chalk_at(actor) to watch(clock). Retract engaged_in(actor, {s}_ws_chalk). }
+    Result "You chalk ‘{word}’ under the riddle in your best capitals, and hang the chalk back on its string.".
+  }
+--- ws_chalkwrong
+  // A word chalked, a wrong one.
+  Action {s}_ws_chalk{n}(actor: group, site: place) "Chalk “{word}” under it" {
+    Requires able(actor) and at(actor, site) and engaged_in(actor, {s}_ws_chalk).
+    Time 1.
+    On success { Assert state({s}_ws_chalk, answered). Set {s}_ws_chalk_at(actor) to watch(clock). Retract engaged_in(actor, {s}_ws_chalk). }
+    Result "You chalk ‘{word}’ under the riddle in your best capitals, and hang the chalk back on its string.".
+  }
+--- ws_sketch
+  // Doing artwork (#13), making art (#74), giving gifts (#111): the waterside drawn from the end of the jetty, in
+  // charcoal on a board from the scrap pile, and kept. Whoever works the waterside finds their own boat in it; the
+  // innkeeper sees it when the company comes in carrying it, asks for it, and hangs it; and the next day it is there,
+  // over the fire, talked about.
+  Kind {s}_ws_sketch_kind "your drawing of the waterside" is document worth 0 weighing 1 described "A board from the scrap pile at {town}'s waterside, drawn on in charcoal: the jetty and the boats on the bank, with three ticks for gulls. The boats are wrong. The jetty is right.".
+  Relation {s}_ws_sketched(group). Relation {s}_ws_hung(group). Measure {s}_ws_hung_at(group).
+  Action {s}_ws_draw "Draw the waterside from the end of the jetty" at {s}_waterside {
+    Requires not {s}_ws_sketched(actor) and not dark().
+    Time 1 hours.
+    On success { Assert {s}_ws_sketched(actor). Give {s}_ws_sketch_kind to actor. }
+    Result "You take a board from the scrap pile by the sheds, and a stick of charcoal from the tar-fire. From the end of the jetty you draw what you see. The boats come out wrong twice. The jetty comes out right the first time. A gull lands on the post beside you to watch.".
+  }
+  Observe {s}_ws_sketch_known at {s}_waterside when holding(party, {s}_ws_sketch_kind) and at({r}, {s}_waterside) "{{r}} looks at your drawing and puts a finger on the little boat in it. 'That one's mine. You drew her keel true.'".
+  Observe {s}_ws_sketch_noticed at {inn} when holding(party, {s}_ws_sketch_kind) and at({s}_innkeeper, {inn}) and not {s}_ws_hung(party) "{{s}_innkeeper} sees the board under your arm. 'Is that our waterside? Give it here.'".
+  Topic {s}_ws_sketch_give with {s}_innkeeper "Give {{s}_innkeeper} your drawing of the waterside" when holding(actor, {s}_ws_sketch_kind) and not {s}_ws_hung(actor) once {
+    Says "{{s}_innkeeper} holds the board at arm's length. 'I know those gulls.' It goes up on a nail over the fire.".
+    On discuss { Spend {s}_ws_sketch_kind from actor. Assert {s}_ws_hung(actor). Set {s}_ws_hung_at(actor) to watch(clock). }
+  }
+  Observe {s}_ws_sketch_hung at {inn} when {s}_ws_hung(party) and watch(clock) >= {s}_ws_hung_at(party) + 144 "Your drawing of the waterside hangs over the fire. Two carters stand under it, arguing over which boat is which.".
