@@ -84,3 +84,22 @@ mechanics:
 
 The distinction matters: a generic engine consequence must not turn every act
 into a prompt or friendship.
+
+## FC-11. Conflict still needs a local vocabulary
+
+The conflict pass could use the existing bout, hazard, relation, route and
+measure machinery. It did not need a parallel combat engine:
+
+- the drowned ring keeps champion yield apart from a slain champion because
+  `routed` and `able` answer different questions;
+- the Dorothea uses ordinary `troubled(hull)` state, so a failed ship manoeuvre
+  actually stops the voyage until the boarding is settled;
+- Carth's strike needs authored public terms as well as `strikeCalled`, because
+  a won strike and a negotiated settlement should leave different history;
+- the Grand Tour's rival withdrawal reads the same `florianStopped` fact as
+  its existing court rules.
+
+These are deliberately local verbs, not a common "conflict won" relation.
+Large-force, ship and public conflicts currently agree on consequences, not on
+a single mechanism. Extracting one now would lose the different recovery and
+failure states that make the four encounters legible.

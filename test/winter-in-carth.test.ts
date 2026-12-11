@@ -1,15 +1,36 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { Gaunt, alone, build, phases, steps } from './support/gaunt';
+import { Placed } from './support/placed';
 
 // A Winter in Carth's principal journeys and what each must leave behind; the helper and the calendar are in
 // test/support/gaunt.ts, the steps in test/fixtures/gaunt. The smaller journeys (Carth's ways through the night, the
 // city's strands) are in test/winter-in-carth-small.test.ts; the generated world in
 // test/winter-in-carth-placed.test.ts.
 describe('A Winter in Carth: the road, the farm, the city and the Consistory', () => {
+  it('lets the Row and the Wood-reeve settle the Ash Day strike in public terms', async () => {
+    const g = await Gaunt.start();
+    Placed.at(g.j, 'gaunt__wood_exchange');
+    g.j.assert('knows', 'party', 'gaunt__row_terms');
+    const world = g.j.campaign.world.apply([{
+      kind: 'set',
+      call: ModuleWriter.call('gaunt__thackrayMoved', 'gaunt__thackray'),
+      value: ModuleWriter.number(2),
+    }]);
+    g.j.campaign.commitWorld(world);
+    g.j.roll('pass');
+    await g.play('Carry Bess Ackroyd.s terms to the Wood-reeve');
+    g.j.roll();
+    expect(g.holds('rowSettlement', 'barefoot')).toBe(true);
+    expect(g.holds('rowWagesPaid', 'barefoot')).toBe(true);
+    expect(g.holds('woodOpened', 'thackray')).toBe(true);
+    expect(g.holds('strikeCalled', 'barefoot')).toBe(false);
+  }, 10000);
+
   it('lints clean as a recommended campaign', async () => {
     const findings = await KyrLint.campaign(alone, new NodeBundleSource());
     expect(findings.filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);

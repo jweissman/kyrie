@@ -2,6 +2,7 @@ Module dorothea "The Dorothea" {
   Initially Assert acceptsEscort(quint, party).
   Discovery rune_sells "The mate, Tobias Rune, has been selling the Pharos's lamp-oil out of the Dorothea's hold, two casks at a time, to make up the Captain's debt before she finds out how deep it is.".
   Relation hailed(entity). Relation sold(entity). Relation told(group). Relation bribed(group). Relation shamed(group). Relation looked(group).
+  Relation kestrelEvaded(entity). Relation kestrelBoarding(entity).
   Measure hailAt(entity).
   Relation quiet(entity).
   Action watch_the_hatch "Watch what passes at the after hatch" at deck {
@@ -26,19 +27,29 @@ Module dorothea "The Dorothea" {
     Result "Rune lifts the first cask back onto his shoulder and carries it to the hatch, and Jago Pendry watches him do it, and watches the company's faces, and does a sum. 'Another time,' he says, with real regret, and steps over the rail. The cutter's light goes out as it left, one thing at a time.".
     Otherwise "Pendry only smiles, and holds out his hand for the purse he has already paid, and Rune cannot give it back because he has already spent it.".
   }
+  Action force_kestrel_under_the_stern "Put the Dorothea across the Kestrel's bow and make the cutter fall astern" at deck {
+    Description "A ship can fight without ever firing a gun. If the turn is clean, the Kestrel cannot keep her boat against the Dorothea; if it is not, the cutter's hands will have a rail to climb.".
+    Requires at(jago, deck) and not sold(hull) and not kestrelEvaded(hull) and not kestrelBoarding(hull).
+    Time 2.
+    Resolve check(actor, wayfinding, dc_hard).
+    On success { Assert kestrelEvaded(hull). Assert sold(hull). Retract at(jago, deck). }
+    On failure { Assert kestrelBoarding(hull). Assert troubled(hull). Retract at(kestrel_hands, nowhere). Assert at(kestrel_hands, deck). }
+    Result "Bascom puts the wheel over without asking which hand has called the turn. The Dorothea comes round hard and the Kestrel's boat snaps taut on its line; to keep his cutter off the Dorothea's stern, Pendry must let go. He does. The dark closes on him, and the casks do not move.".
+    Otherwise "The Dorothea's turn comes half a point too late. Her boom sweeps the Kestrel's boat and the line parts; for one hard moment the two hulls touch, wood to wood. The cutter's hands are over the rail before the sound has finished, and the Dorothea lies shivering with her voyage stopped.".
+  }
   Relation handsPaid(group). Relation handsSent(group). Relation handsBeaten(group).
   Action pay_the_hands "Pay the Kestrel's hands eight coin to go back over the rail" at deck {
     Description "It is cheaper than a head. It is also eight coin that will be spent on drink by the next watch.".
     Requires at(kestrel_hands, site) and quantity(actor, gold) >= 8 and not handsPaid(actor).
     Time 1.
-    On success { Decrease quantity(actor, gold) by 8. Assert handsPaid(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). Decrease cargo(hull) by 4 or to nothing. }
+    On success { Decrease quantity(actor, gold) by 8. Assert handsPaid(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). Retract troubled(hull). Decrease cargo(hull) by 4 or to nothing. }
     Result "The tallest looks at the coin, and at the company, and does a sum his face is not used to doing. 'Eight,' he says. 'For the trouble.' He pockets it with the dignity of a man being paid a fee. They go back over the rail one at a time, and the cutter takes her boat in, and four casks are not in the hold in the morning.".
   }
   Action rune_speaks "Have Rune speak to the Kestrel's hands, who drank with him in Orsett" at deck {
     Description "He has sold them four casks and a good deal of rum. They like him.".
     Requires at(kestrel_hands, site) and indebted(rune, actor) and not handsSent(actor).
     Time 1.
-    On success { Assert handsSent(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). }
+    On success { Assert handsSent(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). Retract troubled(hull). }
     Result "'Davy,' says Rune. 'Pike. Hobb.' He is not loud. 'She has a keel and a debt and one cask less than I have wronged her for. Go home.' There is a short and terrible silence in which three hard men look at a mate they have known for ten years, and at the company he has chosen, and then at each other. 'Aye,' says the one called Davy, with something not quite like shame, and they go.".
   }
   // ── The Dorothea's leaf: the House form on the cabin shelf ──────────────────────────────────────────────────────

@@ -90,7 +90,7 @@ EVENT kestrel_hails when at(hull, open_sea) and progress(hull) >= 66 and not hai
 (Assert hailed(hull).) (jago to deck) (Set hailAt(hull) to watch(clock).)
 ---
 // Left alone, Pendry takes what Rune sells and goes: the casks are the Captain's loss by morning.
-EVENT jago_leaves when at(jago, deck) and watch(clock) >= hailAt(hull) + 24 and not sold(hull)
+EVENT jago_leaves when at(jago, deck) and watch(clock) >= hailAt(hull) + 24 and not sold(hull) and not kestrelBoarding(hull)
 *Jago Pendry finishes his business with the mate, nods to the company as to old acquaintances, and goes back over the rail with two casks on a line. The cutter slides off to leeward, and Rune goes below to count something.*
 (Retract at(jago, deck).) (Assert sold(hull).) (Decrease cargo(hull) by 4 or to nothing.) (Assert quiet(hull).)
 ---
@@ -147,6 +147,7 @@ COMES:
 EVENT hands_beaten when at(kestrel_hands, deck) and not able(kestrel_hands) and not handsBeaten(party)
 *The last of them sits down on the hatch-cover with a hand to his head and says, with great fairness, that he has had enough. Jago Pendry steps over the rail without his coat, which Rune picks up, and the cutter's boat takes them off into the dark. The casks are where they were.*
 (handsBeaten) (Assert sold(hull).) (Retract at(jago, deck).) (Retract at(kestrel_hands, deck).) (kestrel_hands to nowhere)
+(Retract troubled(hull).)
 ---
 SCENE bascom-note with bascom
 > [id bascom_note] [once] [when told(actor) or shamed(actor) or wheelTaken(actor)] Ask Bascom to show you the House's paper on her keel

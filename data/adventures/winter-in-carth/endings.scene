@@ -122,6 +122,10 @@ EVENT fate_row_struck when accounting() and struck(barefoot) and not spread(fate
 *The Stand reopened on the Thursday, at the old rates. Nobody in the Row has stopped talking about Ash Day, and nobody in the Middle Town has started.*
 (Assert spread(fate_row).)
 ---
+EVENT fate_row_settled when accounting() and rowSettlement(barefoot) and not spread(fate_row)
+*The Ash books kept every wage, the dead-wood right stands open in the Exchange ledger, and Bess Ackroyd has a copy of the no-dismissal clause folded into the heel of her shoe. The Row says it did not win a strike. It says it made Thackray learn the word settlement.*
+(Assert spread(fate_row).)
+---
 EVENT fate_row_wood when accounting() and woodOpened(thackray) and not spread(fate_row)
 *The dead-wood right is open in the Bishop's Wood, and every child in the Row is out there with a sledge, and the Barefoot Hall's stove is lit, and on the wall the forty-one pegs have the forty-one names on them, painted, in white.*
 (Assert spread(fate_row).)
