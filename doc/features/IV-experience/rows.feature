@@ -1098,6 +1098,20 @@ Feature: Rows, lenses and the frame
     Status: open (13 Dec; with OR-125)
     When: M22-beta, Game
 
+  @OR-8579 @P1 @direction
+  Scenario: Game feel on the route: an act committed, its consequence felt
+    Wanted: "What do you think would broadly help things feel more like a game than a webapp?" The first hour's own
+      acts made to feel like moves, not clicks, in this order: a row's commit speed its character and the press
+      satisfying (OR-7270, OR-8488, OR-7454); every consequence told (the semantic spine, OR-8131); a sound for gain and
+      loss driven by the typed consequences, so it never says what did not happen (OR-8142); a fight with energy
+      (OR-7942, with OR-8129); then the world before the interface (OR-8556, OR-8374, OR-3178) and the chrome cut (the
+      Options page, the scrolling note, the body plan by drag and drop) | the owner, 14 December
+      (asks/2026-12-14-game-feel.md)
+    Status: open (14 Dec)
+    How: on the reference route alone, no new surface (the external review's hold): the commit and press slice first
+      on the menu rows, held by the press hint's spec and a contact sheet; the sound of gain and loss after the spine
+    When: M22-beta, Game
+
   @OR-8542 @P1 @defect
   Scenario: Scattered coins are gathered in one act, in the scene
     Wanted: Collecting scattered coins is not a single action, and their taking goes to the item focus page, which is forbidden since it is not the resting scene. Acceptance: a heap or a scatter of coins gathered by one act from the scene's menu, its count told; no focus page for it | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
