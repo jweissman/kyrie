@@ -326,6 +326,8 @@ Feature: Spellcasting
   Scenario: The lights, a first slice: dancing, glaring, blinding, inspiring and soothing lights, and the Illuminationist start
     Wanted: The stem and four of its family as spells a caster knows and the reference game gives occasion to cast: each lights spell sets the place's light level; a lights effect is undone by darkness of higher level. Then the Illuminationist perk (dancing lights and a homologue known, a scroll of another, the place lit a step brighter) played through the oubliette. Acceptance: a pin for each spell's defining behaviour; the Illuminationist's oubliette walked to the cellar without a match struck | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
     Status: open (12 Dec)
+    Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md): its first spells color spray and glitterdust beside dancing lights and flare
+      (in), on blinded mended to the SRD and fascinated added (OR-8345, OR-8346); after figments by sense (OR-8585)
     When: M23, Game
 
   @OR-8335 @P3 @direction
@@ -412,6 +414,9 @@ Feature: Spellcasting
   Scenario: The sonic caster, a first slice: ghost sound, keening, jarring and still tones, shout; the Resonant start
     Wanted: The stem and four of the family met in the reference game, each heard: a sonic spell carries through its place and beyond (the build that can't sneak); silence ends the family. Then the Resonant start through the oubliette. Needs the conditions (OR-8345, OR-8346) and hearing as a state. Acceptance: each spell's defining behaviour pinned; a sonic spell cast in the cellar heard in the yard | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
     Status: open (12 Dec)
+    Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md): the catalog holds only silence and command of sound; its first spells sound
+      burst and shatter, on deafened mended to the SRD and objects as targets (shatter's broken things); ghost sound is a
+      figment (OR-8585)
     When: M23, Game
 
   @OR-8349 @P3 @direction
@@ -425,3 +430,28 @@ Feature: Spellcasting
     Wanted: The foci (voice, bell, drum, horn, strings, pipe), each favouring a tone family with a tone of its own; the chords (stunning, shattering, countering, binding, resonant) and anthems; thunderclap and the knell; the Lost Chord's seven notes, sounded once to retune a hex for a season, written to the world. Acceptance: each piece pinned as it comes; the Lost Chord's season read by the world | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
     Status: open (12 Dec)
     When: M25, Game
+
+  @OR-8585 @P2 @requirement
+  Scenario: A figment, by the senses it fools
+    Wanted: An illusion as a thing in the world perceived by some senses and not others (fools(figment, sight)), at
+      the place it was cast, for its duration; an act that sounds, touches or looks hard tests a sense it does not fool,
+      and what is found false is written as known (what the world keeps); disbelief the SRD's Will save when it is
+      interacted with. The SRD's illusions then data by their senses: ghost sound hearing alone, silent image sight
+      alone, minor image both, major image every sense, permanent image for good; the Hologram Mage's labyrinth walls
+      cast figments, and simulacrum the ladder's top (OR-8573). Minor image is in the catalog today marked unsupported
+      ("Summoning with the phantasmal aspect is not modelled") | the lead's research of 14 December (doc/design/research-2026-12-14-light-sound.md), for the
+      owner's Fun Friday light and sound magic
+    Status: open (14 Dec)
+    How: the relation and its duration in the shared rules; ghost sound and silent image as the first two; held by a
+      fragment like test/small/two-sense-labyrinth, its walls cast
+    When: M23, Game
+
+  @OR-8586 @P3 @direction
+  Scenario: The maze's demiplane, a place the world keeps
+    Wanted: Maze sends its target to a place, not only a status (mazed, up to ten minutes, nowhere today): the tangled
+      dimension the owner's labyrinth resembles ("designed to resemble the tangled dimension that _maze_ sends you
+      into"), so that a creature mazed in a fight is somewhere the company can later find, and the Hologram Mage's quest
+      can begin in a spell's side effect | the lead's research of 14 December (doc/design/research-2026-12-14-light-sound.md; OR-8573)
+    Status: open (14 Dec)
+    When: M24, Game
+
