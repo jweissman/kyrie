@@ -9,7 +9,7 @@ interface Placed { entry: BookEntry; chapter: BookChapter; section: BookSection;
 // still can't see an individual entity's entries"): a subject its sections as cards, a section its groups as cards and
 // its entries as rows, and every entry its own page, a page deep (what it is, its plate, its words, what it does in
 // play), the entries either side of it, the entries it names (the wandering the owner keeps, as cross-links), and the
-// way back to its section. Read from the book's content (BookData, encyclopedia/book.json), by the anchors the pages of
+// way back to its section. Read from the book's content (BookData, encyclopedia/book.js), by the anchors the pages of
 // play link with (entry:species-rat), so that whatever play names opens its own page.
 export class BookEntries {
   static chapter(id: string): string { return `chapter:${id}`; }
@@ -88,20 +88,25 @@ export class BookEntries {
   }
   // A subject: its sections as cards (where one section is the whole subject, its groups), back to its book.
   private static subject(c: BookChapter): Omit<EnginePage, 'hints'> {
-    const only = c.sections.length === 1 ? c.sections[0]! : undefined;
-    const sections = only?.sections?.length && !only.entries?.length ? only.sections : c.sections;
+    // A section under the subject's own name stands for the subject: its groups are the subject's (the creatures'
+    // orders), as the book's index sets them (OR-8552).
+    const sections = c.sections.flatMap(s => BookEntries.lifted(s, c) ? s.sections! : [s]);
     const rows = sections.map(s => BookEntries.card(s, 'Sections')), book = Books.book(c.id);
     return { id: 'book', ask: c.title, chosen: rows[0]?.id ?? 'back', back: 'back',
       line: Books.subject(c.id)?.line ?? c.lede[0] ?? '',
       rows: [...rows, { id: 'back', label: book?.title ?? 'The books',
         act: { kind: 'book', at: book ? `book:${book.id}` : 'books' } }] };
   }
+  private static lifted(s: BookSection, c: BookChapter): boolean {
+    return s.title === c.title && !!s.sections?.length && !s.entries?.length;
+  }
   // A section: its groups as cards, then its entries as rows, each by its kind; back to where it stands.
   private static section(s: BookSection, c: BookChapter, parent?: BookSection): Omit<EnginePage, 'hints'> {
     const groups = (s.sections ?? []).map(x => BookEntries.card(x, 'Groups'));
     const entries: PageRow[] = (s.entries ?? []).map(e => ({ id: e.id, label: e.title,
       act: { kind: 'book', at: BookEntries.entry(e.id) }, ...e.kind ? { aside: e.kind } : {} }));
-    const up = parent ? { label: parent.title, at: `section:${parent.id}` } : { label: c.title, at: `chapter:${c.id}` };
+    const up = parent && !BookEntries.lifted(parent, c) ? { label: parent.title, at: `section:${parent.id}` }
+      : { label: c.title, at: `chapter:${c.id}` };
     return { id: 'book', ask: s.title, chosen: (groups[0] ?? entries[0])?.id ?? 'back', back: 'back',
       ...s.intro?.[0] ? { line: s.intro[0] } : {},
       rows: [...groups, ...entries, { id: 'back', label: up.label, act: { kind: 'book', at: up.at } }] };

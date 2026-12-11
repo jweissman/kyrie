@@ -1797,6 +1797,7 @@
     "test/small/encyclopedia-register.test.ts": 235,
     "test/small/books-material.test.ts": 714,
     "test/small/book-entries.test.ts": 1471,
+    "test/small/book-walk.test.ts": 1740,
     "test/small/ending-page.test.ts": 428,
     "test/small/engine-prebuilt.test.ts": 1675,
     "test/small/every-adventure-placed.test.ts": 227,

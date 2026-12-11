@@ -1,7 +1,7 @@
 import type { Figure } from '../creation/protocol';
 
 // The encyclopedia's whole content as the book in the frame reads it (OR-8504: every entity its own page), written
-// at the site's build beside the book apart (encyclopedia/book.json: EncyclopediaData) and fetched as the books open.
+// at the site's build beside the book apart (encyclopedia/book.js: EncyclopediaData) and read as the books open.
 // Every id is the entry's anchor (what a link from play names: species-rat, item-lantern); its words plain, each
 // wikilink's label kept and its entry among its refs; its plate the ink print (EncyclopediaPlates).
 export interface BookEntry { id: string; title: string; kind?: string; category?: string; text?: string[];

@@ -57,7 +57,17 @@ export class BookPages {
     return { ...page, back: 'out', rows: [...page.rows.filter(r => r.act.kind !== 'title'),
       { id: 'out', label: `Back to ${place}`, act: { kind: 'play' } }] };
   }
-  private static inner(at: string, from: BookSources, now: Settings, seasoned: boolean): EnginePage {
+  // A member a life's making holds (a calling, a people, a perk), linked by its entry's anchor (entry:class-mage),
+  // opens its own page as creation's book draws it (its statbox and levels, what it is born with).
+  private static member(at: string, catalog: Catalog | undefined): string | undefined {
+    const id = /^entry:(class|ancestry|trait)-(.+)$/.exec(at);
+    if (!id || !catalog) { return undefined; }
+    const [, kind, name] = id, list = kind === 'class' ? catalog.callings : kind === 'ancestry' ? catalog.ancestries
+      : catalog.perks, found = list.find(x => x.id.replace(/[^a-zA-Z0-9]+/g, '-') === name);
+    return found && BookPages.at(found.id, kind === 'class' ? BookPages.callings : kind === 'ancestry' ? 'peoples' : 'perks');
+  }
+  private static inner(asked: string, from: BookSources, now: Settings, seasoned: boolean): EnginePage {
+    const at = BookPages.member(asked, from.catalog) ?? asked;
     const hints = BookPages.hints(now), book = BookPages.bookAt(at, seasoned), catalog = from.catalog;
     if (book) { return { ...BookPages.book(book, from), hints: { ...hints, present: 'cards' } }; }
     // Every subject, section and entry of the book's content its own page (OR-8504), its cards as cards.
@@ -135,9 +145,12 @@ export class BookPages {
       const n = BookEntries.held(id, from.book);
       return { ...base, act: { kind: 'book', at: BookEntries.chapter(id) }, ...n ? { aside: `${n} entries` } : {} };
     }
-    const items = BookPages.chapter(id, from.catalog).items;
-    return { ...base, act: { kind: 'book', at: id },
-      ...items.length ? { aside: `${items.length} ${label.toLowerCase()}` } : {},
+    // The book's whole subject where its content has come (every people met, every perk and feat: OR-8552's "no
+    // individual 'member' pages"), the members a life's making holds opening as creation's book draws them; else the
+    // catalog's own chapter.
+    const items = BookPages.chapter(id, from.catalog).items, n = BookEntries.held(id, from.book);
+    return { ...base, act: { kind: 'book', at: n ? BookEntries.chapter(id) : id },
+      ...n ? { aside: `${n} entries` } : items.length ? { aside: `${items.length} ${label.toLowerCase()}` } : {},
       ...id === BookPages.callings ? { figures: items.flatMap(x => x.figure ? [x.figure] : []) } : {} };
   }
   // A chapter's things, each by its figure or its line, opening its page; back to its book.

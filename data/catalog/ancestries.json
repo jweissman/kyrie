@@ -4,8 +4,11 @@
     "human": {
       "name": "Human",
       "description": "Humans of the settled riverlands: farmers, carters, clerks and soldiers, quick to take up a new trade and to turn a hand to whatever is wanted.",
-      "appearance": "Their skin runs from the pale of the north to the brown of the river country, their hair from flax to black. They age quickly beside elves and dwarves, and there are many of them.",
-      "society": "Humans live in villages and market towns along the rivers and roads, under a lord or a reeve, a town council or a guild. A family holds land or a trade from one generation to the next. Most never go further than the next market; those who do are carters, soldiers and pilgrims. They marry young, quarrel over boundaries, and keep the old feasts.",
+      "account": [
+        "Humans are the most numerous of the peoples and the greater part of most countries. Their skin runs from the pale of the north to the brown of the river country, their hair from flax to black, and they age quickly beside elves and dwarves.",
+        "Most live in villages of thirty to a hundred households, a day's walk from a market town, under a lord or a reeve, a town council or a guild; a town of two thousand souls is a great place. A family holds its land or its trade from one generation to the next. They marry young, quarrel over boundaries and keep the old feasts, and most never go further than the next market. Those who do are carters, soldiers and pilgrims.",
+        "Other peoples find them hasty and short-lived, always building and always moving the boundary stones. Yet their coin and their law are the ones most others deal in, so a human is seldom a stranger anywhere. Blood gives a human life nothing but a quickness to learn: no door is shut on the face, the market's talk is a human's own tongue, and what sets one apart is the trade and the calling, not the people."
+      ],
       "build": "Of middling height, five and a half feet or so, and of every build.",
       "ages": "Grown at sixteen; old at seventy.",
       "nameGroup": "hero",
@@ -40,16 +43,16 @@
         "orsino": "ancestry:human",
         "fidelity": "faithful",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry."
-      },
-      "demography": "The most numerous of the peoples, and the greater part of most countries. Most humans live in villages of thirty to a hundred households, a day's walk from a market town; a town of two thousand souls is a great place.",
-      "regard": "Other peoples find them hasty and short-lived, always building and always moving the boundary stones. Their coin and their law are the ones most others deal in, so a human is seldom a stranger anywhere.",
-      "life": "Blood gives a human life nothing but a quickness to learn. No door is shut on the face, and the market's talk is a human's own tongue. What sets one apart is the trade and the calling, not the people."
+      }
     },
     "elf": {
       "name": "Elf",
       "description": "Elves of the frontier woods, long-lived and light on their feet: little escapes their eyes, and magic finds them hard to hold.",
-      "appearance": "Pale or nut-brown, with pointed ears, fine features and no beard. Their eyes are large, and often of a colour humans do not have: green-gold, violet, the grey of rain.",
-      "society": "Elves live in small households scattered through the old woods, kin by blood and by long friendship, with no lord but the eldest who will take the trouble. An elf may keep one craft for a century. They are slow to trust the short-lived, and slower to forget a wrong done to a tree.",
+      "account": [
+        "Elves are few, and fewer in the open country. Pale or nut-brown, with pointed ears, fine features and no beard, they look out of large eyes, often of a colour humans do not have: green-gold, violet, the grey of rain.",
+        "They live in small households of five to a dozen souls, scattered through the old woods a morning's walk apart, and some keep reed-halls in the marshes. A household is kin by blood and by long friendship, with no lord but the eldest who will take the trouble. An elf may keep one craft for a century, and an elf child is born about once in a human generation. They are slow to trust the short-lived, and slower to forget a wrong done to a tree.",
+        "Humans think them proud, and are half right: an elf has seen a town founded and seen it fail. They are welcome as guides and bowyers, less so as neighbours, for they remember every boundary as it once ran. An elf who leaves the woods young has still lived a hundred years. The eyes are keen, the step light, and spells take poorly on them; in a human town an elf is noticed, remembered, and seldom asked to stay."
+      ],
       "build": "A little taller than humans and lighter: slender, long in the limb.",
       "ages": "Grown at a hundred; old at seven hundred.",
       "nameGroup": "hero",
@@ -84,16 +87,16 @@
         "orsino": "ancestry:elf",
         "fidelity": "adapted",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 elf, its high elf: +2 Dexterity, +1 Intelligence (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "Few, and fewer in the open country. A household is five to a dozen souls; an old wood may hold three or four households a morning's walk apart, and some keep reed-halls in the marshes. An elf child is born about once in a human generation.",
-      "regard": "Humans think them proud, and are half right: an elf has seen a town founded and seen it fail. They are welcome as guides and bowyers, less so as neighbours, for they remember every boundary as it once ran.",
-      "life": "An elf who leaves the woods young has still lived a hundred years. The eyes are keen, the step light, and spells take poorly on them. In a human town an elf is noticed and remembered, and seldom asked to stay."
+      }
     },
     "dwarf": {
       "name": "Dwarf",
       "description": "Dwarves of the frontier hills, slow to anger and slower to die: poison, sickness and hardship take a long time to wear them down.",
-      "appearance": "Weathered skin, deep-set eyes, and beards that women as well as men may wear, braided long. Their hands are hard from stone.",
-      "society": "Dwarves live in holds cut into the hills, by clans, each with its hall, its forge and its dead in the deep rooms. A clan is ruled by its elders and its debts: what a dwarf owes is remembered by the whole hold. They trade iron and stonework with the valleys and rarely sell anything they made themselves.",
+      "account": [
+        "Dwarves are the folk of the mountains, the frost country and the desert saltworks. Their skin is weathered, their eyes deep-set, and their hands hard from stone; women as well as men may wear the beard, braided long.",
+        "A hold is a clan of two or three hundred cut into one hill, with steadings in the valleys below it, its hall, its forge and its dead in the deep rooms. A clan is ruled by its elders and its debts, for what a dwarf owes is remembered by the whole hold. Holds trade iron and stonework with the valleys and rarely sell anything a dwarf made for itself. Elsewhere dwarves come as smiths and traders, a few to a town.",
+        "Valley folk trust a dwarf's weights and fear a dwarf's memory: a debt to a hold outlives the debtor, passes to the children, and the hold sends a collector. A dwarf stands up to poison, sickness and hard knocks better than any other people, and hardens with every fight survived. Only two callings are open to one, arms and a god's service, and a dwarf abroad is still of a hold. Its debts and grudges travel with it."
+      ],
       "build": "Four to five feet tall and as heavy as a tall man, broad and thick in the bone.",
       "ages": "Grown at fifty; old at three hundred and fifty.",
       "nameGroup": "hero",
@@ -122,17 +125,17 @@
         "orsino": "ancestry:dwarf",
         "fidelity": "adapted",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "A hold is a clan of two or three hundred under one hill, with steadings in the valleys below it. Dwarves are the folk of the mountains, the frost country and the desert saltworks; elsewhere they come as smiths and traders, a few to a town.",
-      "regard": "Valley folk trust a dwarf's weights and fear a dwarf's memory. A debt to a hold outlives the debtor: it passes to the children, and the hold sends a collector.",
-      "life": "A dwarf stands up to poison, sickness and hard knocks better than any other people, and hardens with every fight survived. Two callings only are open: arms and a god's service. A dwarf abroad is still of a hold, and its debts and grudges travel too."
+      }
     },
     "goblin": {
       "name": "Goblin",
       "difficult": "goblin blood",
       "description": "A small, sharp-fanged person of the dark places, dangerous in numbers.",
-      "appearance": "Among the smallest of the humanoids: a flat face, a broad nose, pointed ears and a wide mouth with small, sharp fangs. The forehead slopes back. The eyes are dull and glazed, sometimes red or yellow. Their clothing is drab.",
-      "society": "Goblins are more than a nuisance to most, and always underfoot. Their strength is their numbers: they breed fast, and a goblin brood left unchecked can lay waste a settled country in weeks. Small and weak, they are the runts of the monster world, picked on by their own larger kin. They work for anyone at any time, beside hobgoblins, orcs, ogres and even trolls, and evil humans hire them as well. Goblins come cheap, being so many, and a small band led by a clever strategist is lethal. They do not believe in fair fights. They are not above ambushes, overwhelming odds or dirty tricks, nor whatever else they or their leaders can devise. They ride wargs. They make their homes wherever they can: dark caves, dungeons, ruined keeps, sewers. Their god bids them grow in number. They speak Goblin, and the cleverer know Common as well.",
+      "account": [
+        "Goblins are among the smallest of the humanoids: flat-faced and broad-nosed, with pointed ears, a sloping forehead and a wide mouth of small, sharp fangs. Their eyes are dull and glazed, sometimes red or yellow, and their clothing is drab.",
+        "They are counted by the warren, not the head. A warren in a cave, a sewer or a ruined keep may hold two hundred, and twice that by the next season if it is left alone, for their god bids them grow in number and a brood left unchecked can lay waste a settled country in weeks. Small and weak, they are the runts of the monster world, picked on by their larger kin.",
+        "Goblins work for anyone at any time, beside hobgoblins, orcs, ogres and even trolls, and evil humans hire them too, since they come cheap. A small band led by a clever strategist is lethal. They do not believe in fair fights: ambushes, overwhelming odds and dirty tricks are their way, and they ride wargs to them. They speak Goblin, and the cleverer know Common as well."
+      ],
       "build": "Three feet or a little more, thin and slight.",
       "ages": "Grown at eight; old at sixty.",
       "nameGroup": "goblin",
@@ -159,15 +162,17 @@
         "orsino": "ancestry:goblin",
         "fidelity": "faithful",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino marks goblins evil and not a player race."
-      },
-      "demography": "Goblins are counted by the warren, not the head. A warren in a cave or a ruined keep may hold two hundred, and twice that by the next season if it is left alone."
+      }
     },
     "gnoll": {
       "name": "Gnoll",
       "difficult": "gnoll blood",
       "description": "A hyena-featured person of the plains' edge, strong and enduring, who hunts in packs.",
-      "appearance": "A spotted coat, long muzzle, rounded ears and a stiff mane, marked differently in every person.",
-      "society": "Gnolls are a laughing people of the plains' edge. They live in clans ruled by their mothers, which hunt as one and eat what others leave. Other peoples fear them and need them: in Menagerie Ecumenon they are the butchers, the guards and the gravediggers. A gnoll's laugh means nothing about joy, and a stranger who hears it should count the pack. Some clans raid under the strongest, taking herds, stores and travellers. A pack that finds old workings or a barrow near a town may make its den there until driven off.",
+      "account": [
+        "Gnolls are a laughing people of the plains' edge, spotted, long-muzzled and stiff-maned, with rounded ears, every one marked differently. They range the dry hills and the edges of the woods in households of a few families, and a band on the move may be thirty.",
+        "Their clans are ruled by their mothers, hunt as one and eat what others leave. A gnoll's laugh means nothing about joy, and a stranger who hears it should count the pack. Some clans raid under the strongest, taking herds, stores and travellers, and a pack that finds old workings or a barrow near a town may make its den there until driven off; a band that dens near a town is soon known to the whole country.",
+        "Other peoples fear them and need them. In Menagerie Ecumenon they are the butchers, the guards and the gravediggers."
+      ],
       "build": "Tall and strongly built, long-armed.",
       "ages": "Grown in their late teens.",
       "nameGroup": "hero",
@@ -197,15 +202,16 @@
         "orsino": "ancestry:gnoll",
         "fidelity": "faithful",
         "notes": "Orsino racialModifier attributes, occupation options and racial traits (tough, resilient); humanoid is given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Gnolls are people with varied lives; some raiding packs move into a first dungeon's way in once its first dwellers are dealt with (OR-1236)."
-      },
-      "demography": "A household is a few families; a band on the move may be thirty. Gnolls range the dry hills and the edges of the woods, and a band that dens near a town is soon known to the whole country."
+      }
     },
     "glimmerkin": {
       "name": "Glimmerkin",
       "difficult": "glimmerkin blood",
       "description": "A small, soft-footed person of the deep caves, with eyes that shine like a cat's in lamplight and a trader's patience.",
-      "appearance": "Pale from a life under the ground, with large dark eyes that catch a lamp's light and throw it back, and long careful fingers.",
-      "society": "Glimmerkin live in the deep caves, in clans that trade lamp-oil, crystal and news between the dwarf holds and the surface. A bargain is a sacred thing to them, and a guest under the ground is safe for three days. Few come up into the light, and those who do keep their eyes shaded.",
+      "account": [
+        "Glimmerkin are a small, soft-footed people of the deep caves, pale from a life under the ground, with long careful fingers and large dark eyes that catch a lamp's light and throw it back like a cat's.",
+        "A clan is a few hundred, living between the dwarf holds and the surface and trading lamp-oil, crystal and news between them. A bargain is a sacred thing to them, and a guest under the ground is safe for three days. Few come up into the light, and those who do keep their eyes shaded; a town seldom has more than one."
+      ],
       "build": "About three feet tall, slight and soft-footed.",
       "ages": "Grown at twenty; old at a hundred and fifty.",
       "nameGroup": "glimmerkin",
@@ -230,14 +236,16 @@
       "source": {
         "kyr": true,
         "notes": "Kyr's cave traders of the Varrow, who keep and sell bottled light. Not a player ancestry."
-      },
-      "demography": "A clan of glimmerkin is a few hundred in the deep caves, between the dwarf holds and the surface. Few come up into the light at once, and a town seldom has more than one."
+      }
     },
     "halfling": {
       "name": "Halfling",
       "description": "A small, lucky person of the low plains.",
-      "appearance": "Curly brown hair, ruddy cheeks, and broad bare feet that seldom need boots. They dress well when they can, and eat often.",
-      "society": "Halflings are the most comfortable people in the land, and they mean to stay that way. They farm the low plains in snug villages and keep six meals a day. Their memories are long for who brought what to whose wedding. They count adventure a kind of bad weather. Yet in every generation one of them goes off, and comes back with a story nobody believes. They are lucky beyond reason and quiet on their feet, hard to see when they would rather not be seen. They make excellent cooks, innkeepers and burglars, often all three.",
+      "account": [
+        "Halflings are the most comfortable people in the land, and they mean to stay that way. Curly-haired and ruddy-cheeked, they go on broad bare feet that seldom need boots, dress well when they can, and eat six meals a day.",
+        "They farm the low plains in snug villages of forty or fifty households, never more than a day from the next, and live as a few families among the dykers, the field-folk and the well-towns. Their memories are long for who brought what to whose wedding, and they count adventure a kind of bad weather.",
+        "Yet in every generation one of them goes off, and comes back with a story nobody believes. They are lucky beyond reason and quiet on their feet, hard to see when they would rather not be seen, and make excellent cooks, innkeepers and burglars, often all three."
+      ],
       "build": "About three feet tall, round-faced and solid.",
       "ages": "Grown at twenty; old at a hundred and fifty.",
       "nameGroup": "hero",
@@ -267,14 +275,16 @@
         "orsino": "ancestry:halfling",
         "fidelity": "adapted",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 halfling, its lightfoot: +2 Dexterity, +1 Charisma (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "Halflings live in villages of forty or fifty households in the pastoral country, and as a few families among the dykers, the field-folk and the well-towns. A halfling village is never more than a day from the next."
+      }
     },
     "gnome": {
       "name": "Gnome",
       "description": "A small person, inventive and curious, with a knack for tinkering and illusion.",
-      "appearance": "Brown or tan skin, a large nose and quick hands, and hair that goes white early and stands up as it likes.",
-      "society": "Gnomes are tinkers, and tellers of jokes that take a week to land. They live in burrows in rocky hills, around a forge that is banked every night and never let go out. They love gems, clockwork, small illusions and long pranks. Their curiosity outruns their caution, which is why so many gnome inventions are named after their inventors' widows. They are generous, but they keep score in favours. The kobolds hate them above all living things, and the feud is older than either people remembers.",
+      "account": [
+        "Gnomes are tinkers, and tellers of jokes that take a week to land. They are brown or tan, large-nosed and quick of hand, and their hair goes white early and stands up as it likes.",
+        "A burrow is one family and its apprentices, a dozen souls, in the rocky hills or beside a dwarf hold, around a forge that is banked every night and never let go out; some keep a workshop in a human town instead, and a large town may have three. They love gems, clockwork, small illusions and long pranks. Their curiosity outruns their caution, which is why so many gnome inventions are named after their inventors' widows.",
+        "They are generous, but they keep score in favours. The kobolds hate them above all living things, and the feud is older than either people remembers."
+      ],
       "build": "Three feet or a little more, small and wiry.",
       "ages": "Grown at forty; old at four hundred.",
       "nameGroup": "hero",
@@ -312,14 +322,15 @@
         "orsino": "ancestry:gnome",
         "fidelity": "adapted",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 gnome, its rock gnome: +2 Intelligence, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "A burrow is one family and its apprentices, a dozen souls, in the rocky hills or beside a dwarf hold. Some keep a workshop in a human town instead; a large town may have three."
+      }
     },
     "half_elf": {
       "name": "Half-elf",
       "description": "A person of human and elven blood, at home between the two peoples and a bridge between them.",
-      "appearance": "Their elven parent's pointed ears, smaller, and their human parent's face: taken for either, by those who want to.",
-      "society": "Half-elves have no country of their own. They grow up in a human town or an elven wood, belonging to neither quite, and often leave both. Many become go-betweens: interpreters, traders, envoys. They make friends easily and keep them a long time, outliving the human ones.",
+      "account": [
+        "Half-elves are few, born where elves and humans live close: on the edges of the old woods, by the springs and in the field-folk's villages, most of them one to a family. They have their elven parent's pointed ears, smaller, and their human parent's face; either people takes them for its own when it wants to.",
+        "They have no country of their own. A half-elf grows up in a human town or an elven wood, belonging to neither quite, and often leaves both. Many become go-betweens, as interpreters, traders and envoys; they make friends easily and keep them a long time, outliving the human ones."
+      ],
       "build": "Of human height, a little more slender.",
       "ages": "Grown at twenty; old at a hundred and eighty.",
       "nameGroup": "hero",
@@ -352,14 +363,15 @@
         "orsino": "ancestry:half_elf",
         "fidelity": "adapted",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-elf: +2 Charisma and +1 to two others, here Dexterity and Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "Half-elves are few, born where elves and humans live close: on the edges of the old woods, by the springs and in the field-folk's villages. Most grow up one to a family."
+      }
     },
     "half_orc": {
       "name": "Half-orc",
       "description": "A person of orcish and human blood, strong and hardy, and often met with prejudice among humans.",
-      "appearance": "Grey-green skin, a heavy brow, and lower teeth that push forward like small tusks. Many carry scars, and not all of them from fighting.",
-      "society": "Half-orcs live where they can: at the edges of human towns, in mining camps and soldiers' quarters, with a mother's or a father's people. They are hired for strength and doubted for their faces. A half-orc who has earned a town's trust has earned it twice.",
+      "account": [
+        "Half-orcs have grey-green skin, a heavy brow and lower teeth that push forward like small tusks. Many carry scars, and not all of them from fighting.",
+        "They live a few to a place, where they can: in the drovers' towns, the frost steadings, the saltworks and the caravan camps, at the edges of human towns and in soldiers' quarters, with a mother's or a father's people. Strength is paid for there, and faces are not asked about. A half-orc is hired for strength and doubted for the face, so one who has earned a town's trust has earned it twice."
+      ],
       "build": "Taller and heavier than most humans, six feet and more.",
       "ages": "Grown at fourteen; old at seventy-five.",
       "nameGroup": "hero",
@@ -388,14 +400,16 @@
         "orsino": "ancestry:half_orc",
         "fidelity": "adapted",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-orc: +2 Strength, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "Half-orcs live a few to a place: in the drovers' towns, the frost steadings, the saltworks and the caravan camps, where strength is paid for and faces are not asked about."
+      }
     },
     "lizardfolk": {
       "name": "Lizardfolk",
       "description": "A reptilian person of the swamps and the water's edge.",
-      "appearance": "Scaled in greens and browns, with a blunt snout and a crest along the skull. They keep still a long time, and then are quick.",
-      "society": "Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary. Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt.",
+      "account": [
+        "Lizardfolk are a reptilian people of the swamps and the water's edge, scaled in greens and browns, blunt-snouted, with a crest along the skull. They keep still a long time, and then are quick.",
+        "A tribe is fifty to a hundred, on the islands and causeways of the marsh, and is seldom seen a day from water. It holds to one end above every other, the survival of the group whole and healthy. Tribes differ in how far they have come: many make weapons and shields and build shelters, while others live in caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary.",
+        "Dykers and fishers trade with a tribe they know and keep clear of one they do not, for a lizardfolk bargain is kept to the letter, and so is a lizardfolk hunt. Townsfolk lock up their geese when one comes in, and are slow to sell it a bed. Strong, hardy and at home in the water, a lizardfolk speaks Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter."
+      ],
       "build": "Of human height and heavier, with a thick tail.",
       "ages": "Grown at fourteen; old at sixty.",
       "playable": true,
@@ -432,17 +446,17 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its bite and claws are the SRD's (1d4 each), its own beside any weapon it holds; it bites after a weapon's blow, at -2 (Blade and bite, the SRD's Multiattack). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
-      },
-      "regard": "Dykers and fishers trade with a tribe they know, and keep clear of one they do not. Townsfolk lock up their geese when a lizardfolk comes in, and are slow to sell it a bed.",
-      "life": "Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.",
-      "demography": "A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water."
+      }
     },
     "catfolk": {
       "name": "Catfolk",
       "difficult": "catfolk blood",
       "description": "An agile, stealthy person with feline traits, often a hunter.",
-      "appearance": "Short fur in the colours of a cat's coat, tufted ears, slit eyes, and a long tail that tells more of their mood than their face does.",
-      "society": "Catfolk are curious, proud and restless. They are hunters who sleep half the day, and they grow bored of whatever they have already won. Most rove in small bands that hunt the open country and the forest edges, and come into towns to trade furs and hire out as scouts. The rest keep the largest and loudest quarter of Menagerie Ecumenon, the great city of the plains. They gamble on everything and keep their oaths by the moon: a promise made at the full is kept, and one made at the dark is a game.",
+      "account": [
+        "Catfolk are curious, proud and restless. Their short fur takes the colours of a cat's coat; their ears are tufted, their eyes slit, and a long tail tells more of their mood than their face does.",
+        "There are no catfolk towns. A band is two or three families, a dozen or twenty souls, hunting the forest edges beside elves or travelling the desert roads with human caravans, and sleeping half the day. Most towns see a band twice a year, at the fur markets, where it trades and hires out its scouts. The rest keep the largest and loudest quarter of Menagerie Ecumenon, the great city of the plains. They gamble on everything and keep their oaths by the moon: a promise made at the full is kept, and one made at the dark is a game.",
+        "Townsfolk count the spoons when a band comes in, and hire its scouts anyway; a catfolk scout who keeps a promise is talked of for years, as if it were rare. It is not. Catfolk are the quickest of the peoples, hard to hit and lucky in a fall, and every calling is open to them. A life begun in a town is begun as an outsider, welcome for a story or a hunt and watched at the market."
+      ],
       "build": "Of human height, lean and light.",
       "ages": "Grown at fifteen; old at sixty.",
       "nameGroup": "hero",
@@ -476,17 +490,16 @@
         "orsino": "ancestry:catfolk",
         "fidelity": "adapted",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race and opens it to the thief, the ranger and the bard; Kyr makes it playable (Mission 19: the studio painted catfolk of every calling, assets/pcs/catfolk*.png) and opens it to every calling, as a human's. Its people also live in generated regions and may be met and recruited there."
-      },
-      "demography": "There are no catfolk towns. A band is two or three families, a dozen or twenty souls, ranging the forest edges and the caravan roads: in the woods they hunt beside elves, in the desert they travel with human caravans. Most towns see a band twice a year, at the fur markets.",
-      "regard": "Townsfolk count the spoons when a band comes in, and hire its scouts anyway. A catfolk scout who keeps a promise is talked of for years, as if it were rare. It is not.",
-      "life": "Catfolk are the quickest of the peoples, hard to hit and lucky in a fall, and every calling is open to them. A catfolk life begun in a town is begun as an outsider: welcome for a story or a hunt, watched at the market."
+      }
     },
     "sylph": {
       "name": "Sylph",
       "difficult": "sylph blood",
       "description": "An airy, elusive person of the winds and the high places.",
-      "appearance": "Pale skin with a cast of blue or grey, hair that stirs when there is no wind, and a voice like breath over the mouth of a bottle.",
-      "society": "Sylphs live in the high places, a few to a peak or a windy ridge, and come down rarely. They have no rulers, only friendships. In the lowlands they are taken for spirits, and many let the mistake stand.",
+      "account": [
+        "Sylphs are an airy, elusive people of the winds and the high places, very few: two or three to a peak or a windy ridge of the frost country, and none in the lowlands unless they choose to be. Their skin is pale with a cast of blue or grey, their hair stirs when there is no wind, and their voices are like breath over the mouth of a bottle.",
+        "They have no rulers, only friendships, and come down rarely. In the lowlands they are taken for spirits, and many let the mistake stand."
+      ],
       "build": "Of human height, slight, and lighter than they look.",
       "ages": "Grown at twenty; old at a hundred and fifty.",
       "nameGroup": "hero",
@@ -514,15 +527,16 @@
         "orsino": "ancestry:sylph",
         "fidelity": "faithful",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
-      },
-      "demography": "Sylphs are very few: two or three to a peak or a windy ridge of the frost country, and none in the lowlands unless they choose to be."
+      }
     },
     "undine": {
       "name": "Undine",
       "difficult": "undine blood",
       "description": "A person of the water, deeply bound to it and its mysteries.",
-      "appearance": "Skin with a cast of blue or green and cool to the touch, hair the colour of deep water, and a damp look even in summer.",
-      "society": "Undines live near springs, lakes and the sea, a few to a shore, often among human fisherfolk. They keep the water's secrets and the old water-rites. They are calm until the water is fouled, and then they are not calm at all.",
+      "account": [
+        "Undines are a people of the water, bound to it and its mysteries. Their skin has a cast of blue or green and is cool to the touch, their hair is the colour of deep water, and they look damp even in summer.",
+        "They live a few to a spring, a lake or a shore, in the marsh country and by the sea, often within a fishing village that knows them by name. They keep the water's secrets and its old rites, and are calm until the water is fouled. Then they are not calm at all."
+      ],
       "build": "Of human height.",
       "ages": "Grown at twenty; old at a hundred and fifty.",
       "nameGroup": "hero",
@@ -550,15 +564,17 @@
         "orsino": "ancestry:undine",
         "fidelity": "faithful",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
-      },
-      "demography": "Undines live a few to a spring or a shore, in the marsh country and by the sea, often within a fishing village that knows them by name."
+      }
     },
     "birdfolk": {
       "name": "Birdfolk",
       "difficult": "birdfolk blood",
       "description": "An avian person with keen eyes, who can glide on the wind.",
-      "appearance": "A feathered head with a hooked beak and round keen eyes, and wings folded at the back, with hands at the joint of each wing.",
-      "society": "Birdfolk are map-makers and messengers of the high places. They keep eyries on the cliffs and high crags, a few families to a flock. They see farther than anyone and stay nowhere long. Their ward in Menagerie Ecumenon is a rookery tower, and its trade is news, sold by the word and dearer if it is true. Ground-dwellers seem slow and heavy to them, and their towns airless.",
+      "account": [
+        "Birdfolk are the map-makers and messengers of the high places. A feathered head with a hooked beak looks out of round, keen eyes, and their wings fold at the back, with hands at the joint of each.",
+        "An eyrie is a few families on one crag, forty souls at most, and the next may be three days' flight off. They keep to the mountains and the windward heights of the frost country, often above a dwarf hold or a herders' pasture they trade with. They see farther than anyone and stay nowhere long. Their ward in Menagerie Ecumenon is a rookery tower whose trade is news, sold by the word and dearer if it is true.",
+        "Herders pay them for news of weather and wolves. Townsfolk find them strange to look at and stranger to house, for a birdfolk guest will not sleep under a low roof, and to them the ground-dwellers seem slow and heavy and their towns airless. A birdfolk life is short and quick, grown at ten and old at forty. Weak in the arm and quick of wit, they see far and are hard to hit, and every calling is open to them; few begin a life on the ground who were not curious about it."
+      ],
       "build": "A little shorter than humans, and light in the bone: they weigh less than a child.",
       "ages": "Grown at ten; old at forty.",
       "nameGroup": "hero",
@@ -592,17 +608,17 @@
         "orsino": "ancestry:birdfolk",
         "fidelity": "adapted",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race and opens it to the warrior, the ranger and the mage; Kyr makes it playable (Mission 19: the studio painted birdfolk of every calling, assets/pcs/birdfolk*.png) and opens it to every calling, as a human's. Its people also live in generated regions and may be met and recruited there."
-      },
-      "demography": "An eyrie is a few families on one crag, forty souls at most, and the next eyrie may be three days' flight off. Birdfolk keep to the mountains and the windward heights of the frost country, often above a dwarf hold or a herders' pasture they trade with.",
-      "regard": "Herders pay them for news of weather and wolves. Townsfolk find them strange to look at and stranger to house: a birdfolk guest will not sleep under a low roof.",
-      "life": "A birdfolk life is short and quick: grown at ten, old at forty. Weak in the arm and quick of wit, they see far and are hard to hit, and every calling is open to them. Few begin a life on the ground who were not curious about it."
+      }
     },
     "fae": {
       "name": "Fae",
       "difficult": "fae blood",
       "description": "A mystical person bound to the magic of the world, enigmatic and whimsical.",
-      "appearance": "Too fair, or too strange, to be taken for anyone else for long. Something about them is always the colour of the season.",
-      "society": "The fae keep their courts in the high places and the deepest woods, and they wake with the year. They sleep through the winter and come out at the thaw, hungry for games and bargains. They cannot lie, and they never tell the truth plainly. A bargain with the fae binds both sides absolutely, and they will read its letter. Iron burns them, and a true name gives power over them. They love music, riddles, mortal food and the children of others. They are not evil, but they are not kind. Every gift they give has its cost.",
+      "account": [
+        "The fae are bound to the magic of the world, too fair or too strange to be taken for anyone else for long, their colouring always the season's. They have never been counted. Their courts keep the high places and the deepest of the old woods, and the ones met on the road are met one at a time.",
+        "They wake with the year: they sleep through the winter and come out at the thaw, hungry for games and bargains. They cannot lie, and they never tell the truth plainly. A bargain with the fae binds both sides absolutely, and they will read its letter. Iron burns them, and a true name gives power over them.",
+        "They love music, riddles, mortal food and the children of others. They are not evil, but they are not kind, and every gift they give has its cost."
+      ],
       "build": "Of no one height: as high as a child, or as a man, as they choose to be seen.",
       "ages": "They do not grow old as others do.",
       "nameGroup": "hero",
@@ -641,15 +657,16 @@
         "orsino": "ancestry:fae",
         "fidelity": "faithful",
         "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
-      },
-      "demography": "The fae have never been counted. Their courts keep the high places and the deepest of the old woods, and the ones met on the road are met one at a time."
+      }
     },
     "minotaur": {
       "name": "Minotaur",
       "difficult": "minotaur blood",
       "description": "A bull-headed person, powerful and patient, a keeper of difficult ways.",
-      "appearance": "A bull's head on a broad body taller than a door is made for, with horns that are mended, banded or carved, and never cut.",
-      "society": "Minotaurs are keepers of difficult ways. They build mazes as other peoples build temples, and they guard whatever lies at the centre. A keeper lives alone or with one other, keeping a maze, a ford or a mill-race, and takes a toll for keeping the way open. Slow to anger and terrible in it, they keep their oaths past death. Their ward in Menagerie Ecumenon is a labyrinth no one else may map.",
+      "account": [
+        "Minotaurs are the keepers of difficult ways, fewer than any people a traveller is likely to meet. A bull's head sits on a broad body taller than a door is made for, and its horns are mended, banded or carved, never cut.",
+        "A keeper lives alone or with one other, and the next may be a country away. Each keeps a maze, a ford or a mill-race and takes a toll for keeping the way open; they build mazes as other peoples build temples, and guard whatever lies at the centre. Slow to anger and terrible in it, they keep their oaths past death. Their ward in Menagerie Ecumenon is a labyrinth no one else may map."
+      ],
       "build": "Seven feet tall and heavy in the shoulder.",
       "ages": "Grown at twenty; a keeper may hold one way for a century.",
       "nameGroup": "hero",
@@ -679,15 +696,17 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "Kyr's keepers of difficult ways, met in the long campaign's hall of angles. The SRD minotaur's +8 Strength, +4 Constitution, -4 Intelligence and -2 Charisma, halved to this scale; its charge is the warrior's. A people rather than a catalogued monster until a minotaur is painted (every monster is painted by its own picture). Not a player ancestry."
-      },
-      "demography": "A minotaur keeps one way, alone or with one other, and the next keeper may be a country away. They are fewer than any people a traveller is likely to meet."
+      }
     },
     "ogre": {
       "name": "Ogre",
       "difficult": "ogre blood",
       "description": "A huge, idle person of the waste, quick to anger and slow to forget.",
-      "appearance": "Half again a man's height, heavy-jawed, with hands too large for a needle or a string.",
-      "society": "Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed. Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance.",
+      "account": [
+        "Ogres are half again a man's height and heavy-jawed, with hands too large for a needle or a string. A family of three to six keeps a cave or a ruin in the waste and the hills above it, and they are seldom more than a handful together, except where a chief has gathered them.",
+        "They are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and pay back a wrong done to one swiftly. Yet they talk without end, of food and of stories; their humour is bawdy, their boasts long and their tales crude. Every people keeps clear of an ogre, and pays for it later if it does not, but its stories are worth hearing, from a distance.",
+        "An ogre mage is another creature: a master of wit and high culture, at home in most societies, and able with polymorph to pass among humans unnoticed."
+      ],
       "build": "Nine or ten feet tall and broad to match.",
       "ages": "Grown at fifteen; old at sixty.",
       "nameGroup": "hero",
@@ -720,14 +739,16 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "A family of three to six keeps a cave or a ruin in the waste and the hills above it. Ogres are seldom more than a handful together, except where a chief has gathered them."
+      }
     },
     "merfolk": {
       "name": "Merfolk",
       "description": "A graceful, playful person of the sea, human above and fish below.",
-      "appearance": "Human to the waist and fish below it, scaled in silver, green or blue, with hair worn long and threaded with shell.",
-      "society": "Merfolk live for grace and play. They forsake their duties to frolic in the waves, are easily distracted, and would rather play hide and seek in the seaweed forests than finish a task. Pods of porpoises gather near their communities to play with children and adults alike. They prefer underwater caves and now and then build shelters of stone, but they seldom improve a place for good: they rarely mean to stay long. They fashion shell, coral and lapis lazuli into beautiful jewellery, and their music carries a tragic pathos. Sailors call them good luck and lose a week's work to their games. Their jewellery fetches a high price in any port.",
+      "account": [
+        "Merfolk are human to the waist and fish below it, scaled in silver, green or blue, with their hair worn long and threaded with shell. A pod is twenty to sixty, in the caves under a coast or a reef, and moves on within a generation.",
+        "They live for grace and play. They forsake their duties to frolic in the waves, would rather play hide and seek in the seaweed forests than finish a task, and porpoises gather near their pods to play with children and adults alike. They now and then build shelters of stone, but seldom improve a place for good, since they rarely mean to stay long.",
+        "They fashion shell, coral and lapis lazuli into beautiful jewellery that fetches a high price in any port, and their music carries a tragic pathos. Sailors call them good luck, and lose a week's work to their games."
+      ],
       "build": "Of human length from crown to tail-fin, and light in the water.",
       "ages": "Grown at eighteen; old at a hundred and twenty.",
       "nameGroup": "hero",
@@ -760,14 +781,15 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "The SRD merfolk's +2 Dexterity, +2 Constitution and +2 Charisma, halved to this scale. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "A pod is twenty to sixty, in the caves under a coast or a reef, and moves on within a generation."
+      }
     },
     "fishfolk": {
       "name": "Fishfolk",
       "description": "A nomadic fish-like person of the warm coastal waters.",
-      "appearance": "Humanoid in shape but more fish than human: scaled, finned at the elbow and skull, with round, lidless eyes.",
-      "society": "Fishfolk are nomads of the warm coasts: taciturn and clannish, hunting the shoals and gone by the next season. A band builds nothing that will not move with it. The ones who stay in Menagerie Ecumenon keep its cisterns, and they know every drain under the city. Fishers count fishfolk rivals for the same shoals. Few have heard one speak.",
+      "account": [
+        "Fishfolk are nomads of the warm coasts, humanoid in shape but more fish than human: scaled, finned at the elbow and the skull, with round, lidless eyes.",
+        "A band is twenty to forty, taciturn and clannish, hunting the shoals along one coast and gone from it by the next season; it builds nothing that will not move with it. Fishers count them rivals for the same shoals, and few have heard one speak. The ones who stay in Menagerie Ecumenon keep its cisterns, and know every drain under the city."
+      ],
       "build": "Of human height, lean and finned.",
       "ages": "Grown at twelve; old at fifty.",
       "nameGroup": "hero",
@@ -799,15 +821,17 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "A band is twenty to forty, along a warm coast, and is gone from it by the next season."
+      }
     },
     "kobold": {
       "name": "Kobold",
       "difficult": "kobold blood",
       "description": "A small, cowardly reptile person of the dark places, cruel and a maker of traps.",
-      "appearance": "A scaly hide from brown to black, and a rat's tail that cannot grasp.",
-      "society": "Kobolds are cowardly, with a name for unimaginable cruelty. Most peoples count them foul beasts, owed little thought and no respect. Be wary of them all the same, for all their size: they hate every living thing, and they take an exceptional pleasure in hurting and tormenting gnomes and sprites. They revel in spite and trickery. They are excellent trapmakers, and spend much of their time fortifying their homes. Ambushes and long odds are popular among them too. Vindictive and embittered, they have few allies, and have trouble getting along even with one another. Their mines are of surprising scale and shockingly chaotic. A kobold mine suffers collapse after collapse, each patiently mined around.",
+      "account": [
+        "Kobolds are a small reptile people of the dark places, their scaly hide brown to black, with a rat's tail that cannot grasp. A warren is fifty to a few hundred, in a place easily defended: a deep cave under the desert, a cavern or an overgrown wood.",
+        "They are cowardly, with a name for unimaginable cruelty, and most peoples count them foul beasts owed little thought and no respect. They should be feared all the same, for they hate every living thing and take an exceptional pleasure in tormenting gnomes and sprites. They revel in spite and trickery, set excellent traps, and spend much of their time fortifying their homes; ambushes and long odds are their way of fighting.",
+        "Vindictive and embittered, they have few allies and trouble getting along even with one another. Their mines run farther than their numbers need, of surprising scale and shockingly chaotic, and suffer collapse after collapse, each patiently mined around."
+      ],
       "build": "About eight hands tall, light and wiry.",
       "ages": "Grown at six; old at a hundred and twenty.",
       "nameGroup": "hero",
@@ -840,15 +864,17 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "The SRD kobold's -4 Strength, +2 Dexterity and -2 Constitution, halved to this scale; its trapmaking is the inventive lineage. Not a player ancestry. Its homeland is the desert, its own the Sand kobolds (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "A warren is fifty to a few hundred, in a place easily defended: a deep cave under the desert, a cavern or an overgrown wood. Its mines run farther than its numbers need."
+      }
     },
     "troll": {
       "name": "Troll",
       "difficult": "troll blood",
       "description": "A tall, rubbery person of the cold woods, always hungry and hard to kill.",
-      "appearance": "Tall and rubbery, grey-green and long in the arm, with a nose like a root.",
-      "society": "Trolls are hunger given a body. A troll lives alone or with one mate under a bridge, in a fen or in the cold woods. It claims a crossing as its own and takes its toll in meat. Trolls heal from almost any wound but fire and acid, and they know it. They are not clever, but they are patient and they keep grudges: a troll will wait at a ford all winter for the one who cheated it. They fear fire above everything and hate the smell of smoke. In frost they are at their strongest, for a frozen river is a troll's road. Old trolls grow stony and slow, and the hill folk say some of them become hills. Travellers pay the toll or go a long way round.",
+      "account": [
+        "Trolls are hunger given a body: tall, rubbery and grey-green, long in the arm, with a nose like a root. There is one to a crossing, or a pair, and seldom another within a day, in the cold woods and along the rivers that freeze through them.",
+        "A troll claims a bridge, a ford or a fen as its own and takes its toll in meat. It heals from almost any wound but fire and acid, and knows it. Trolls are not clever, but they are patient and they keep grudges: one will wait at a ford all winter for the one who cheated it. They fear fire above everything and hate the smell of smoke, and in frost they are at their strongest, for a frozen river is a troll's road.",
+        "Old trolls grow stony and slow, and the hill folk say some of them become hills. Travellers pay the toll or go a long way round."
+      ],
       "build": "Nine feet tall, long-armed and lean.",
       "ages": "Grown at forty; the oldest are older than the bridges they keep.",
       "nameGroup": "hero",
@@ -880,8 +906,7 @@
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
         "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
-      },
-      "demography": "One troll to a crossing, or a pair, and seldom another within a day. They keep the cold woods and the rivers that freeze through them."
+      }
     }
   }
 }
