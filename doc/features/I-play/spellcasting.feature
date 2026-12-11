@@ -352,6 +352,22 @@ Feature: Spellcasting
     Status: open (12 Dec)
     When: M25, Game
 
+  @OR-8573 @P3 @direction
+  Scenario: The Hologram Mage: a labyrinth only a light mage and a sound mage overcome together
+    Wanted: "A paragon illusionist quest maybe where there's an illusions guru in a labyrinth (designed to resemble the
+      tangled dimension that _maze_ sends you into). Only a light and sound mage working together can overcome it to
+      uncover the magical path combining them -- the Hologram Mage which can cast _simulacrum_." The labyrinth a place
+      the world keeps, each of its illusions deceiving one sense and leaving the other true (a false wall that looks
+      solid and gives no echo; a true wall made to sound open), so that neither mage passes alone and one alone is
+      turned back told why; the guru overcome, not slain, teaching that a figment of sight and one of sound held
+      together are a thing; the path a prestige path of the Lantern (OR-8337) and the Bellwright (OR-8349), crowned by
+      the SRD's simulacrum, a duplicate the world keeps as a companion | the owner, 14 December
+      (asks/2026-12-14-hologram-mage.md)
+    Status: open (14 Dec)
+    How: after the light and sound first slices (OR-8334, OR-8348) and their conditions (OR-8345 to OR-8347); maze
+      and simulacrum from the SRD; a companion able to be the second caster; the arcane prestige mechanism
+    When: M24, Game
+
   @OR-8339 @P3 @direction
   Scenario: Tracer lights: motes that strike far foes unrolled and trace them for the bow
     Wanted: A 1st-level evocation (wizard, sorcerer, ranger): motes to a seen creature at long range, 1d4 radiant each without a roll (one per two levels, at most five), the creature traced a minute (it glows, cannot hide, and ranged attacks ignore range penalties, concealment and darkness against it). Needs the fight to read range, not only positions. Acceptance: a fragment where an archer's attacks against a traced far foe lose their penalties | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
