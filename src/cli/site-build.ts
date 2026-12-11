@@ -13,6 +13,8 @@ import { Ident } from '../../web/reader/ident';
 import { EngineClient } from '../../web/reader/engine-client';
 import { OpeningPages } from '../creation/opening-pages';
 import { Identity } from '../presentation/identity';
+import { WorldDoor } from './world-door';
+import { Scenarios } from '../../web/scenarios';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { CatalogContext } from '../item-catalog';
 
@@ -117,6 +119,8 @@ export class SiteBuild {
     await mkdir(out, { recursive: true });
     const size = await this.reader(out, true, options.fixtures ? ['test/fixtures'] : []);
     await this.page(out, '');
+    // The site's front page is the door before any world's console (WorldDoor, OR-8598); the console is mono.html.
+    await writeFile(join(out, 'index.html'), WorldDoor.html(WorldDoor.doors(Scenarios.worlds)));
     await this.health(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);

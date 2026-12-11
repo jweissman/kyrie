@@ -54,7 +54,8 @@ export class FirstChoice {
       { id: 'set-out-now', name: 'A new life, at once', line: 'We enter the world as we are: whole, able and ready.',
         say: `We enter the world as we are: a life of this country, whole as the world would make it.${replaced}` },
       // Each other world after this one's two ways in, said by its line.
-      ...(where.worlds ?? []).map(w => ({ id: `world:${w.id}` as const, name: w.name, line: w.line, say: w.line })),
+      ...(where.worlds ?? []).map(w => ({ id: `world:${w.id}` as const, name: `Another world: ${w.name}`, line: w.line,
+        say: w.line })),
       { id: 'back', name: 'Back', say: 'Back to the title.' }], ...where.worlds?.length ? { worlds: where.worlds } : {} };
   }
   // The title's ways in: New Game always, first (the owner's play, 27 November, OR-1683: "'New Game' needs to be at
