@@ -2136,8 +2136,8 @@
    "name": "Bell Landing",
    "topic": "Bell Landing, where a bell sounds from an empty belfry",
    "terrain": "marsh",
-   "rumour": "'East, past the alder road,' says {keeper}, 'there is a market at Bell Landing where a bell sounds every sunset though no bell hangs in the tower. Mara Venn, a barefoot novice from the old priory, is asking who borrowed the pieces.'",
-   "heard": "East at Bell Landing a bell sounds at sunset from an empty belfry, and a novice of the drowned priory has come to collect what the town borrowed.",
+   "rumour": "'East, past the alder road,' says {keeper}, 'there is a market at Bell Landing where a bell sounds every sunset though no bell hangs in the tower. Word from Dun Rì is that the succession is open, and the Ash is buying up bell-bronze. Mara Venn, a barefoot novice from the old priory, is asking who borrowed the pieces.'",
+   "heard": "East at Bell Landing a bell sounds at sunset from an empty belfry, and a novice of the drowned priory has come to collect what the town borrowed. The Rì's succession is open, and the Ash wants the bronze.",
    "skyline": "a low belfry over wet alder, with no bell in its open arch",
    "far": "a bell rings from a belfry with nothing hanging in it",
    "herald": {
