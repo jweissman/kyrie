@@ -117,7 +117,8 @@ export class EncyclopediaHtml {
   private kind(e: Entry): string {
     const d = DrawnEmblems.of(e.category), href = this.contents.group(e.category);
     if (!d) {
-      const mark = EncyclopediaContents.mark(e.category);
+      // A line glyph the name already bears (a people's, a spell's) is not drawn twice.
+      const mark = EncyclopediaHtml.named(e.id) ? '' : EncyclopediaContents.mark(e.category);
       return e.kind || mark ? `<p class="kind">${mark}${EncyclopediaHtml.esc(e.kind ?? '')}</p>` : '';
     }
     const word = `${EncyclopediaContents.mark(d.id)}${EncyclopediaHtml.esc(d.word)}`;
