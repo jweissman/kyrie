@@ -216,16 +216,14 @@
 .mode-talk .corner:hover, .mode-talk .corner:focus-visible { opacity: 1; }
 /* Upright, the likeness above and the conversation under it are one page, scrolled as one. */
 @media (max-width: 1023px), (orientation: portrait) {
-  .talk { overflow-y: auto; grid-template-rows: auto auto; }
+  .talk { overflow-y: auto; grid-template-rows: auto auto; margin-top: var(--page-safe-t, 0px);
+    height: calc(var(--frame-h) - var(--page-safe-t, 0px) - var(--page-safe-b, 0px)); }
   /* The likeness a little over a quarter of the screen, so that a speaker's opening words and the four rows under
      them stand inside the safe zone before anything is scrolled (test/safe-zone-browser: Bask, painted now, had put
      Something else… 37 px past it at 390). */
   .talk .sitter { height: clamp(160px, 28vh, 420px); }
   .talk:has(.sitter.unpainted) .sitter { height: auto; }
   .talk .dialogue { max-height: none; overflow: visible; }
-}
-@media (max-width: 699px) {
-  .talk { margin-top: var(--safe-t); height: calc(var(--frame-h) - var(--safe-t)); }
 }
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */

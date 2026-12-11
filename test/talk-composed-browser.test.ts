@@ -59,9 +59,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
           lines.append(extra);
           talk.scrollTop = talk.scrollHeight;
           const zone = document.createElement('div');
-          zone.style.cssText = 'position:fixed;top:var(--safe-t);height:1px';
+          zone.style.cssText = 'position:fixed;inset:var(--safe-t) 0 var(--safe-b)';
           document.body.append(zone);
-          const result = { top: talk.getBoundingClientRect().top, safe: zone.getBoundingClientRect().top,
+          const result = { top: talk.getBoundingClientRect().top, bottom: talk.getBoundingClientRect().bottom,
+            safe: zone.getBoundingClientRect().top, safeBottom: zone.getBoundingClientRect().bottom,
             scrolled: talk.scrollTop, overflow: getComputedStyle(talk).overflowY };
           zone.remove(); extra.remove();
           return result;
@@ -69,6 +70,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
         expect(scroll.overflow).toBe('auto');
         expect(scroll.scrolled).toBeGreaterThan(0);
         expect(scroll.top).toBeGreaterThanOrEqual(scroll.safe - 0.5);
+        expect(scroll.bottom).toBeLessThanOrEqual(scroll.safeBottom + 0.5);
       }
       expect(errors).toEqual([]);
       await page.close();

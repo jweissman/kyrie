@@ -63,7 +63,7 @@ html, body { overflow: hidden; }
 @media (max-width: 1279px) { .shell { --gx: clamp(20px, 4.5vw, 64px); --gy: clamp(14px, 3.4vh, 40px); } }
 @media (max-width: 1023px) { .shell { --gx: clamp(16px, 3.5vw, 36px); --gy: clamp(14px, 2.6vh, 32px); } }
 @media (max-width: 699px) {
-  .shell { --gx: 0px; --gy: 0px; }
+  .shell { --gx: 0px; --gy: 0px; --page-safe-t: var(--safe-t); --page-safe-b: var(--safe-b); }
   .frame { border: 0; box-shadow: none; background: var(--surface); }
   .frame::after { display: none; }
 }
