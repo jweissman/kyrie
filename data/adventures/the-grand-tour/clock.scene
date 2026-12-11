@@ -1,0 +1,44 @@
+---
+cast: watch (the Watch of the Remainder)
+id: sennet
+title: The Grand Tour
+---
+CHAPTER day_one: The Coast Road when begun() and day(clock) == 1
+*The bells of the House of Doors ring eight across the bay, and the gulls go up off the Quay all at once, and over all of it, over the cloud, a hill of houses catches the sun.*
+---
+CHAPTER day_two: The Courts when day(clock) == 2 and hour(clock) >= 6
+*Sennet wakes to the winch-gang's horn at the foot of the Ascent and the smell of the glass-houses lighting their furnaces from the Fire Door.*
+---
+CHAPTER day_three: The Letting-Down when day(clock) == 3 and hour(clock) >= 6
+*It is the day Cloudgate lets Perrin Halyard's coffin down off the Balustrade. All morning the Quay looks up.*
+---
+CHAPTER day_four: Ascension Day when day(clock) == 4 and hour(clock) >= 6
+*Ascension Day. Cloudgate has hung out its bunting; you can see it from the Quay, very small, in the sun above the cloud. On the Quay the harbour is buying candles.*
+---
+CHAPTER day_five: The Morning After when day(clock) == 5 and hour(clock) >= 6
+*The morning after the Lanterns. Paper lanterns that went up from Cloudgate last night are coming down all over Sennet, burnt out, on roofs and in gutters and on the water.*
+---
+CHAPTER day_six: The Divers when day(clock) == 6 and hour(clock) >= 6
+*A grey morning, with the wind off the sea. The fishing boats stay in.*
+---
+CHAPTER day_seven: The Keel when day(clock) == 7 and hour(clock) >= 6
+*The seventh day of the Tour since you came. In the Glass Market a man is selling a print of the Door of Doors, opened, with a Rector going through it in a halo.*
+---
+EVENT breath_ends when granted(party, breath) and breathUntil(party) >= 1 and watch(clock) >= breathUntil(party)
+(Set breathUntil(party) to 0.)
+---
+EVENT breath_lost when granted(party, breath) and breathUntil(party) == 0 and not holding(party, brine_helm_kind)
+(Retract granted(party, breath).)
+---
+// Whoever follows the company is carried with it by the basket, the cage and the stairs, as by the ways.
+EVENT followers_keep_up when following(?x, party) and at(party, ?p) and not at(?x, ?p)
+(Assert at(?x, ?p).)
+---
+EVENT meets when addressed(?p, party) and not met(?p)
+(Assert met(?p).)
+---
+EVENT arrives_at when at(party, ?p) and not visitedNow(?p)
+(Assert visitedNow(?p).)
+---
+EVENT leaves_from when visitedNow(?p) and not at(party, ?p)
+(Retract visitedNow(?p).) (Assert visitedBefore(?p).)

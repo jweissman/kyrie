@@ -1,0 +1,82 @@
+---
+id: quittance
+title: Quittance
+description: Tolliver's bakery: an oven that fails the Smokeless Ordinance because it draws, and the reason it draws.
+---
+// ── The people ──────────────────────────────────────────────────────────────────────────────────────────
+PERSON bk_gwen: Gwen Tolliver, at bakehouse
+Role "baker, widow of Hal Tolliver". Ancestry human. Calling monk. Level 2. Peaceable. Manner stoic.
+Pronouns she.
+*A tall woman in a floury apron is turning loaves out of the peel onto a rack with the speed of habit. She has a Brick Lane voice laid carefully over something older, and it slips on the vowels when she is tired.*
+GWEN (she says) (not stopping). Gwen Tolliver. If you're from the Phoenix the flue is in the back. If you're from the Lamprey, I haven't any ships.
+AGAIN:
+GWEN TOLLIVER (and moves a tray out of your way without looking). Mind the peel.
+---
+PERSON bk_granny: Old Mother Tolliver, at bakehouse
+Role "Hal Tolliver's mother, in the chimney-corner". Ancestry human. Calling cleric. Level 1. Peaceable.
+Manner compassionate. Pronouns she.
+*In the chimney-corner beside the oven sits a very small old woman in four shawls, with her hands held out to the brick, as to a person.*
+OLD (she says) (quite loud). Mind. It's resting.
+*Then, to the oven,*
+OLD. They're nobody. They'll go.
+AGAIN:
+OLD MOTHER TOLLIVER (to you, not unkindly). It's resting.
+---
+PERSON bk_gudgeon: Mr Gudgeon, at phoenix_floor
+Role "Inspector of Flues for the Phoenix". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic.
+Pronouns he.
+*A small round man with a ten-foot rule under one arm, a ledger under the other and a candle in his hat is writing something in the margin of a form with the gravity of a man signing a treaty. 'Gudgeon,' he says. 'Flues. Chimneys also, but flues chiefly. I have been in four hundred and eleven kitchens this year, and I have not been offered a seat in one.'*
+AGAIN:
+MR GUDGEON (in a voice from which hope has been removed by degrees). You.
+---
+PERSON bk_brundle: Mr Brundle, at phoenix_floor
+Role "Secretary of the Committee of Exceptions". Ancestry human. Calling bard. Level 2. Peaceable.
+Manner stoic. Pronouns he.
+*A very neat clerk at a small desk, under a brass plate that says EXCEPTIONS, has before him a form, a blotter and a single dried pea. 'Brundle,' he says. 'Secretary. The Committee sits on the last Thursday of each month, and has not sat since the Ordinance. I do, however, receive applications. It is the pleasure of my life.'*
+AGAIN:
+MR BRUNDLE (and squares the pea). Ah.
+---
+// ── Cooking for the Inspector ───────────────────────────────────────────────────────────────────────────
+SITUATION bk-bake
+> [id bk_bake] [if you are at bakehouse] [when watch(clock) < 312 and not bk_bread(party)] "Spend the morning at the ovens with Gwen Tolliver, baking, and pay for the flour (3 coin)"
+*You are given an apron and a bowl, and a place at the board where the floor is worn to the shape of a boot. You knead until you stop thinking about the kneading. The first batch comes out of the oven with the crust crackling and Gwen Tolliver, after a moment, tears a heel off one and gives it to you without a word.*
+GWEN. That, (beat) is what he wants. He doesn't know it. I'll tell you what I tell the lane: if you can't taste it, you can't mark it.
+*There are twelve loaves under a cloth, still warm, and you may carry one wherever it is needed.*
+(3 hours) (pay 3 gold) (Assert bk_bread(party).) (Assert bk_helped(party).)
+// ── The mark of one's own ───────────────────────────────────────────────────────────────────────────────
+> [id bk_nail_plate] [if you are at tolliver_shop] [when bk_lapsed(bk_bakery) and not bk_own_mark(party)] Nail one of Ma Gedge's plates over Tolliver's door, where the Phoenix's was
+*You nail it up with the apprentice holding the ladder. It is a Phoenix bird, correct to the last feather, and the whole of Brick Lane is looking out of its windows and not looking at it. Gwen Tolliver, in the doorway, says 'It's lovely' in a voice that has not decided what it means.*
+(10 minutes) (-1 fg_plate_kind) (Assert bk_own_mark(party).) (Assert bk_helped(party).)
+---
+EVENT bk_ianthe_stamps when watch(clock) >= 306 and watch(clock) < 384 and bk_ianthe(party) and not bk_ianthe_there(bk_bakery) and not bk_lapsed(bk_bakery)
+*A shape comes over the roof opposite the bakehouse and down a rope, and a woman in a roped coat swings in at the flue-door with her boots first, eating an apple. 'Corbett,' says Ianthe, upside down, to the Inspector. 'Guild. Don't stop on my account.' She goes up the flue with a candle and comes back with soot to the elbow and the look of a person who has found something she hopes to be allowed to say. 'It draws by a cause outside the flue,' she announces. 'The Guild so certifies. The Ordinance is silent.' Mr Gudgeon, white as the loaf, writes it down.*
+(ianthe to bakehouse) (Assert bk_ianthe_there(bk_bakery).) (Assert bk_pass(bk_bakery).) (bk_by_ianthe) (bk_helped)
+---
+EVENT bk_ianthe_home when bk_ianthe_there(bk_bakery) and watch(clock) >= 324 and at(ianthe, bakehouse)
+(ianthe to corbett_study)
+---
+EVENT bk_noon_pass when watch(clock) >= 312 and not bk_judged(bk_bakery) and bk_pass(bk_bakery) and at(bk_gudgeon, bakehouse)
+*Mr Gudgeon closes his ledger, and stamps the cover with the Phoenix's bird, and says to the oven, in the sombre voice of a man making a note for posterity,*
+MR. Sufficient.
+*He goes out into Brick Lane and looks for a moment at the sky.*
+(Assert bk_judged(bk_bakery).) (bk_gudgeon to phoenix_floor)
+---
+EVENT bk_noon_fail when watch(clock) >= 312 and not bk_judged(bk_bakery) and not bk_pass(bk_bakery) and at(bk_gudgeon, bakehouse)
+*Mr Gudgeon holds a candle up the flue and watches the flame lean, steadily, toward the oven as though drawn by the sleeve.*
+MR (with satisfaction). It draws, (beat) in the face of the Ordinance.
+*He writes a word in the margin of the form, in capitals, and Gwen Tolliver closes her eyes.*
+MR GUDGEON. The cover lapses, (beat) the day after tomorrow, at midnight. Good day.
+*At the door, he looks over his shoulder at the loaves, and appears to find something there to forgive. He does not, however, forgive it.*
+(Assert bk_judged(bk_bakery).) (Assert bk_failed(bk_bakery).) (bk_gudgeon to phoenix_floor)
+---
+EVENT bk_reprieve when bk_failed(bk_bakery) and bk_pass(bk_bakery) and not bk_reprieved(bk_bakery) and not bk_lapsed(bk_bakery)
+*A boy from Phoenix House runs into Tolliver's with a slip for Gwen Tolliver, who reads it twice and puts it behind the till without a word, and then, to the apprentice's alarm, takes it out and kisses it.*
+(Assert bk_reprieved(bk_bakery).)
+---
+EVENT bk_lapse when watch(clock) >= 384 and not bk_pass(bk_bakery) and not bk_lapsed(bk_bakery)
+*Two men in blue come to Tolliver's at first light on the third day with a ladder and a screwdriver, and take the bird down from over the door, with great politeness, and leave.*
+(Assert bk_lapsed(bk_bakery).)
+---
+EVENT bk_flash when watch(clock) >= 564 and bk_coal_dead(bk_bakery) and not bk_flash_told(bk_bakery)
+*At six on the fourth morning a chimney goes up in Brick Lane: Tolliver's. The Phoenix comes with its engine, the crew sing out the street, and in twenty minutes the bakehouse is a black wet room and the loaves are in the road. The Office pays, with a cheque for the ceiling, and the Inspector of Flues, who is made to attend, writes in his ledger the single word UNAVOIDABLE.*
+(Assert bk_flash_told(bk_bakery).)

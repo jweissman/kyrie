@@ -1,0 +1,69 @@
+---
+id: corrow
+title: Let One Remember
+description: The Corrow in 2731, ninety years after the Unfall: a mountain on a chain drifting toward the hole it came out of, a country whose stones are going blank, and a people who cannot be forgotten.
+---
+EVENT air_chills when watch(clock) >= nextChill(hightown) and hightownLift(hightown) < 158500
+(Increase hightownLift(hightown) by 250.) (Set nextChill(hightown) to nextChill(hightown) + 144.)
+---
+EVENT reckon_heard when heardWeight(hightown) != heard(hightown) * 1000
+(Set heardWeight(hightown) to heard(hightown) * 1000.)
+---
+EVENT reckon_rest when restingWeight(hightown) != tailLinks(hightown) * 1100 + 3000 + heardWeight(hightown) + ballast(hightown) - hightownLift(hightown)
+(Set restingWeight(hightown) to tailLinks(hightown) * 1100 + 3000 + heardWeight(hightown) + ballast(hightown) - hightownLift(hightown).)
+---
+EVENT sinks_with_heard when sunk(hightown) != heard(hightown) * 16 and heard(hightown) < 150
+(Set sunk(hightown) to heard(hightown) * 16.)
+---
+EVENT horn_bites when heard(hightown) >= 20 and heard(hightown) < 150 and not bitten(hightown) and not crashed(hightown) and not lost(hightown)
+*Up on the plateau, the horn stops dragging. It has gone into the frozen ground to the root of its curve, and the Chain above it hangs nearly straight. Hightown is lower in the sky than anyone in Hornwake has ever seen it.*
+(Assert bitten(hightown).)
+---
+EVENT gale_blows when gale(?g) and galeDue(?g) <= watch(clock) and not galeBlown(?g) and not crashed(hightown) and not lost(hightown)
+*A great gale comes over the Teskarn out of the south-west and lies on the plateau for a day and a night. Nothing moves in it but the mountain and the horn.*
+(Assert galeBlown(?g).) (Increase galesBlown(hightown) by 1.) (Set lastGale(hightown) to watch(clock).) (Assert driven(hightown).)
+---
+EVENT drift_heavy when driven(hightown) and not bitten(hightown) and restingWeight(hightown) >= 4000
+(Retract driven(hightown).) (Set driftBy(hightown) to 400.)
+---
+EVENT drift_middling when driven(hightown) and not bitten(hightown) and restingWeight(hightown) >= 1000 and restingWeight(hightown) < 4000
+(Retract driven(hightown).) (Set driftBy(hightown) to 800.)
+---
+EVENT drift_light when driven(hightown) and not bitten(hightown) and restingWeight(hightown) < 1000
+(Retract driven(hightown).) (Set driftBy(hightown) to 1400.)
+---
+EVENT drift_on when driftBy(hightown) > 0 and socketDistance(hightown) >= driftBy(hightown)
+(Decrease socketDistance(hightown) by driftBy(hightown).) (Set driftBy(hightown) to 0.)
+---
+EVENT drift_ashore when driftBy(hightown) > 0 and socketDistance(hightown) < driftBy(hightown)
+(Set socketDistance(hightown) to 0.) (Set driftBy(hightown) to 0.)
+---
+EVENT driven_held when driven(hightown) and bitten(hightown)
+(Retract driven(hightown).)
+---
+EVENT over_the_socket when socketDistance(hightown) <= 0 and not overSocket(hightown)
+*When the gale drops, Hightown is not where it was. It hangs over the south shore of the Socket, and its shadow lies on the water: a long dark bowl on a lake the same shape.*
+(Assert overSocket(hightown).)
+---
+// Nothing rests: up it goes, Chain, horn and all.
+EVENT hightown_lost when restingWeight(hightown) <= 0 and not lost(hightown) and not crashed(hightown)
+*In the night the sound of the horn stops. In the morning it is not in its furrow. It is a hundred metres up, turning slowly at the end of the Chain, with clods of frozen earth falling off it; by noon it is a black speck under a mountain that is smaller every hour; by evening Hightown is a star that moves, going up, and nobody below will ever see its lights again.*
+(Assert lost(hightown).)
+---
+// Half of Hightown at once: the relation closes, and the mountain falls like the granite it is.
+EVENT hightown_falls when heard(hightown) >= 450 and not crashed(hightown) and not lost(hightown)
+*It does not sink. It drops. For a long breath the whole sky over the plateau is granite, and then the ground jumps under you like a struck table, and the sound comes, and goes on. When the dust lies down there is a mountain where the sky was, tilted, broken at its rim, and the Chain lies slack across the plateau for two kilometres like a dropped necklace.*
+(Assert crashed(hightown).)
+---
+EVENT fell_on_shore when crashed(hightown) and overSocket(hightown) and not fellOnShore(hightown)
+(Assert fellOnShore(hightown).)
+---
+EVENT midwinter_comes when watch(clock) >= 4032 and not midwinter(corrow)
+*It is midwinter. The gale season has another three months to run, but the shortest day is a day the Corrow keeps: the bounds are walked in the dark, the names are read at every grave, and everyone says aloud what they mean to keep.*
+(Assert midwinter(corrow).)
+---
+// ── The mountain gone up (the one ending the Corrow's first season can reach by itself) ───────────────────────────
+// If the tail is cut past the number the Registry gives, nothing rests, and the mountain goes up with its whole Chain
+// and does not stop. Nothing in the later acts can be done without a mountain to bring down, so the book closes.
+ENDING e_lost: The Mountain Goes Up when lost(hightown)
+*Hightown went up in the night with nine hundred people on it, and the Chain after it like a string off a spool. In Hornwake they stood round the furrow until the frost came. Ruth Teake filed no more; she walked the length of the empty tail with her hand on the iron and said the names of the links to the sky, one by one. The Hartmark envoy struck his pavilion on the third day and rode south without a word to anyone, and was a long time on the road. In Keld, the Strays go on saying their syllables to a sky with nothing in it. Nobody comes up the Peleth road to ask about a name. No one will ever see the lights of Hightown from the Corrow again, and in the Corrow they have begun to say it never was.*

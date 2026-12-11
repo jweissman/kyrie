@@ -1,0 +1,74 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+// Gaff's road. The cheeses are bound inland: the people who keep the roads and the inns know the cart.
+SCENE gaff-road with gaff
+> [id gaff_road] [once] Ask Gaff what he is doing on a causeway with forty-two cheeses
+*'Selling 'em where nobody else will,' says Gaff, loudly, and lowers it.*
+GAFF (CONT'D). Coast road's a long road and a cheese ages on it. I take them up from the dairies in the hills to the market in the first town off the main road, where the innkeeper has a contract, and I come back the long way round with whatever the fishing villages will pay in salt.
+*He taps the side of his nose.*
+GAFF. This rock I do for love. The keeper's tea is the best on four counties, and nobody else will buy a cheese off me with a straight face.
+---
+// ── What leaves the rock ─────────────────────────────────────────────────────────────────────────────────────────
+// Told by the lamp-keepers and the pilots of other coasts (Skeel's Loveday Kitto reads both in her night log).
+EVENT scarth_kept_word when crossed(party) and not hettieTaken(party) and not orrinTaken(party) and not befell(scarth_kept)
+(Assert befell(scarth_kept).)
+---
+EVENT scarth_lost_word when crossed(party) and (hettieTaken(party) or orrinTaken(party)) and not befell(scarth_lost)
+(Assert befell(scarth_lost).)
+---
+// And what the rock hears. The Board's clerk is the only man on it with a list of the coast's other business.
+SITUATION lore-piers-list at kitchen
+[unless piersLost] [if piers is at kitchen] [when befell(remainder_kept)] *Piers has a second paper under the Board's notice, a printed list of vessels reported overdue, and one entry on it is ruled through in red with a note in the margin in a clerk's hand: LEFT, NOT LOST. 'Which is not a column the Board has,' he says. 'Someone has added one. I should like very much to know who is allowed to do that.'*
+---
+// ── The other end of the works ──────────────────────────────────────────────────────────────────────────────────
+// The Scarth light and the Pharos on Skerrow (data/adventures/the-dorothea) are one works from its two ends: the same
+// oil, a cistern that keeps the tide, a keeper who counts. A company that has been to the Reach can tell the keeper
+// what became of the other lamp; a company that has not hears of it as oil and rope. See
+// doc/history/activation/corpus/dorothea-skerrow.md.
+SCENE orrin-oil with orrin
+> [id orrin_oil] [once] Ask Seddon where the oil in the store comes from
+SEDDON. Cutter. Kestrel. Out of Tolleth.
+*He turns the cup.*
+EDMUND. Leaves it on the slip in flasks. Clean. No smoke.
+*He considers whether to say the next thing, and does.*
+EDMUND. Burns longer than the Board's. I do not ask that, either.
+---
+SCENE corrie-ketch with corrie
+> [id corrie_ketch] [once] Ask Corrie Fenwether who else she sells line to
+CORRIE. Tolleth. Ketches. One of them takes forty fathom a voyage and sails to a rock with a lamp on it that none of them will name, and her mate pays cash on the quay and looks pleased about it.
+*She puts a coil down.*
+CORRIE. I have never been paid so quickly by a man who looked so well. I stopped asking the price of a clean conscience when I found I could afford it.
+---
+SCENE orrin-pharos-lit with orrin
+> [id orrin_pharos_lit] [once] [when befell(pharos_lit)] Tell Seddon the lamp on Skerrow was left burning
+SEDDON. Lit.
+*He looks at the window, which has nothing in it.*
+EDMUND. My father wrote to theirs at Michaelmas. One word. Then I did. Their answer was always one word, too.
+*He takes the pencil from behind his ear and looks at it.*
+EDMUND. I have never known whose hand it was in. I have never asked.
+*He puts it back.*
+EDMUND. Boots by the range.
+> [id orrin_pharos_dark] [once] [when befell(pharos_dark)] Tell Seddon the lamp on Skerrow went dark
+*Seddon says nothing for the length of the tea.*
+EDMUND (when it is cold). Dark. That is a word.
+*He puts the pencil away unused.*
+EDMUND. There were two on the coast that kept the old hours. Now there is one, and it is on a rock, and it has a bell.
+*He stands up and checks the wick, which does not need it.*
+> [id orrin_pharos_fed] [once] [when befell(pharos_fed)] Tell Seddon a green light shows on the Reach at night
+SEDDON. Green.
+*He goes to the window that looks at nothing and stands there.*
+EDMUND (he says). The glass has hummed forty years. There is something under the hum I took for the sea.
+*He does not say what he takes it for now.*
+EDMUND. You will want your boots by the range.
+*It is the kindest thing he has said all night.*
+---
+// The gallery rail: a notch for each Michaelmas, and beside it the answer.
+SITUATION pharos-rail-lit at gallery
+[id pharos_rail_lit] [when befell(pharos_lit)] *Along the top of the rail, seaward, a row of small notches, forty years of them, each with a shorter cut beside it. The newest has its shorter cut, made this autumn, deep and clean.*
+[id pharos_rail_dark] [when befell(pharos_dark)] *Along the top of the rail, seaward, a row of small notches, forty years of them, each with a shorter cut beside it. The newest has none. Somebody has pressed a thumbnail into the place where it would go, and left it.*
+[id pharos_rail_fed] [when befell(pharos_fed)] *Along the top of the rail, seaward, a row of small notches, forty years of them, each with a shorter cut beside it. The newest has its shorter cut, and a third, crossways, that no other year has, as if the answer had been longer than the question.*
+---
+SITUATION pharos-tick at lamp_room
+[if lamp is bright] [when befell(pharos_fed)] *Under the hum of the glass, newly heard or newly there, a slow tick, one to a breath.*

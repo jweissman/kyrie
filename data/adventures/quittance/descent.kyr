@@ -1,29 +1,23 @@
 Module quittance "Quittance" {
-  Description "The Descent: the cellar stair and the flue, the heat of the Glass City, the glass men who audit, the Strongroom and the Founders' Policy, and the Fire at the Hearth Below.".
-
   // ══ THE DESCENT (prefix ds_) ═══════════════════════════════════════════════════════════════════════════════
   // Writes: fireHeard fireFed fireTerms fireTermKeeper fireTermNight fireTermAverage fireSlain fireWrathful.
   // Declares: returnSaid(party) (the lead's Auberon asserts it). Reads: cellarLeave queueOpen coalNamed* witnessCount.
-
   Relation returnSaid(group).
   Relation ds_leave(group). Relation ds_alarm(group). Relation ds_apologist(group). Relation ds_apologised(group).
   Relation ds_stays(group). Relation ds_night_witnessed(group). Relation ds_termsAsked(group). Relation ds_returned(group).
   Relation ds_gallery(place). Relation ds_seal_read(group). Relation ds_searched(group).
   Relation ds_coal_fed(group). Relation ds_coals_given(group).
   Relation ds_flue_asked(group).
-
   // ── What the company carries out of it ──────────────────────────────────────────────────────────────────
   Item ds_key "the Exchange cellar key" is cellar_key at nowhere.
   Kind ds_cuffs "an auditor's cuffs of heat-glass" is treasure worth 3 weighing 0 described "Two cuffs of smoky glass, still warm, such as the glass clerks wear against their own heat. Worn, they keep the worst of a gallery off the wrist and the blood.".
   Item ds_cuffs_item "an auditor's cuffs of heat-glass" is ds_cuffs at nowhere.
-
   // ── The Slate ───────────────────────────────────────────────────────────────────────────────────────────
   Discovery ds_claim "The Slate carries an old claim, in no one's hand and with no date, on the cellars of the Old Exchange: an account unpaid, claimant 'the occupier'.".
   Observe ds_slate_claim at slip_room when true "At the bottom of CLAIMS OPEN, below a rust-coloured stain that has been wiped many times, a line has been chalked so long that the chalk has become part of the slate: EXCHANGE CELLARS. AN ACCOUNT, UNPAID. CLAIMANT: THE OCCUPIER. REWARD: TO BE AGREED." teaches ds_claim.
   Objective ds_obj_claim when knows(party, ds_claim) and not knows(party, d_fire_is_real) toward exchange_court "The Slate has an undated claim on the Exchange cellars, filed by 'the occupier'. The cellar door is in the Exchange court.".
   Objective ds_obj_speak when knows(party, d_fire_is_real) and not fireHeard(party) toward hearth_below "Something under the Exchange has been waiting ninety-four years to be paid. The Glass City lies below the Queue, and the Hearth Below at the end of it.".
   Objective ds_obj_terms when fireHeard(party) and not fireTerms(party) and not fireWrathful(party) and not fireSlain(party) toward hearth_below "The Fire has been spoken to. What it counts as payment, and what it would take instead of the Burning, remains to be learned.".
-
   // ══ THE FIRST WAY DOWN: the Exchange cellar stair ═══════════════════════════════════════════════════════
   Hazard ds_splinter "the bar of the cellar door, coming apart" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Thing ds_cellar_gate "the cellar door" on cellar_stair {
@@ -39,7 +33,6 @@ Module quittance "Quittance" {
   Event ds_gate_alarm when state(ds_cellar_gate, ds_splintered) and not ds_alarm(party) "The bar goes with a crack that runs down the whole stair. Far below, in the dark, something in glass turns its head." then {
     Assert ds_alarm(party). Assert strikes(ds_splinter, party). }
   Observe ds_gate_looked near cellar_stair when tried(ds_cellar_gate, looking) and state(ds_cellar_gate, ds_locked) "The keyhole is a stamped bird, wings out, the key's bow the exact twin of it. The bar behind the door is oak the colour of iron, and has been oiled this year by someone."  .
-
   // ══ HEAT ═══════════════════════════════════════════════════════════════════════════════════════════════
   // The company's heat, 0 to 12, in the galleries. It rises for every watch spent in a hot place at that place's rate,
   // and falls in the shade rooms and with water. At nine, it scalds. The salamander-glass lantern, the Fire's leave
@@ -83,7 +76,6 @@ Module quittance "Quittance" {
     On success { Decrease ds_skins(actor) by 1. Decrease ds_heat(actor) by 4 or to nothing. }
     Result "The water goes over you and turns to steam where it lands. For a few minutes, you can think.".
   }
-
   // ══ THE GLASS CITY ═════════════════════════════════════════════════════════════════════════════════════
   Thing ds_table "the glass table" at glass_street {
     State ds_laid "A table of glass is laid in a window for four: four plates, four glasses, a tureen with its lid on, all of glass, all fused to the cloth, which is also glass. One chair is pushed back.".
@@ -118,7 +110,6 @@ Module quittance "Quittance" {
   }
   Rule ds_lamp_wakes when day(clock) >= 7 and state(ds_lamp, ds_asleep) { Assert state(ds_lamp, ds_lit). }
   Rule ds_lamp_gives when state(ds_lamp, ds_empty) once says "The coal comes out of the glass warm and heavy and docile, as a thing does that has been waiting to be asked." { Increase quantity(party, coal) by 1. Set coalExpires(party) to watch(clock) + 144. }
-
   // ══ THE GLASS MEN ══════════════════════════════════════════════════════════════════════════════════════
   // Clerical constructs: they audit the Last Stair. They want papers, or their fee; they are fought if nothing else
   // will do, and slipped past if the company is quiet.
@@ -179,7 +170,6 @@ Module quittance "Quittance" {
     Result "Under the smoking cuffs of the one who spoke, the glass is double: a second skin, cut thin as a bubble. You take the cuffs off it. They are still warm.".
   }
   Observe ds_men_dead near ds_glassmen when dead(ds_glassmen) "The glass men lie in the Row in heaps of bright gravel, their ledgers open under them. Whatever they were auditing, they have finished.".
-
   // ══ THE STRONGROOM AND THE FOUNDERS' POLICY ═══════════════════════════════════════════════════════════
   Thing ds_vault_lock "the notarial lock" on vault_in {
     State ds_sealed blocking "The Strongroom door is shut under a notary's seal. Beneath it is a slot, at the height of a mouth, and the door is listening.".
@@ -227,7 +217,6 @@ Module quittance "Quittance" {
   }
   Rule ds_lock_deafens when ds_wrong(party) >= 3 and state(ds_vault_lock, ds_sealed) says "At the third wrong sentence the seal's glow goes out, all at once. The door has stopped listening; it will not be argued with now." {
     Assert state(ds_vault_lock, ds_deaf). }
-
   // The Policy: five clauses on the table, read one at a time in any order. Together they teach the company what the
   // city has forgotten; none of them says it all.
   Discovery ds_clause_1 "The first clause of the Founders' Policy sets out its parties: Honora Quill, notary, for the City; and, for the other part, 'the Guest of the Hearth'.".
@@ -285,13 +274,11 @@ Module quittance "Quittance" {
     says "A form of words, marked for saying aloud: the Return." teaches d_return { }
   Rule ds_policy_debt when knows(party, ds_clause_4) and not knows(party, d_tithe_debt)
     says "It is not a premium. It is a debt of hospitality, owed to someone who is not dead." teaches d_tithe_debt { }
-
   // ══ THE FIRST FLUE ══════════════════════════════════════════════════════════════════════════════════════
   Thing ds_flue_gate "the damper of the First Flue" on flue_up {
     State ds_damper blocking "A great iron damper, rusted into its frame, stops the flue a man's height above the glass. It is stuck from below as well as above; and it is warm, as the inside of a bell is warm.".
     State ds_drawn "The damper of the First Flue has drawn back on its own, like a lid lifted off a pot, and the flue stands open above: a ladder of glass cogs, and a pinpoint of light.".
   }
-
   // ══ THE FIRE ═══════════════════════════════════════════════════════════════════════════════════════════
   // A courteous creditor, as precise as a bailiff. Its mood is the game: attended, it warms; slighted, it counts.
   Species ds_fire_kind "the Fire" like red_dragon temperament defensive described "A fire that has outlived its landlords: a red coal in a bed of white ash, and around it, a shape that is only the way the heat stands.".
@@ -303,15 +290,7 @@ Module quittance "Quittance" {
   }
   Initially Assert tolerates(ds_fire, party).
   Observe ds_fire_sight at hearth_below when true "The coal in the ash is looking at you. It has no eyes, and it is the most attentive thing you have ever stood in front of." teaches d_fire_is_real.
-  Thing ds_mood "the Fire's temper" at hearth_below is scenery {
-    State ds_owed "The Fire holds still, as a creditor does who has opened his book on the table. The heat in the hall is the heat of a sum.".
-    State ds_lonely "The coal has drawn in, and the heat with it. The Fire is not weighing you now; it is listening, and it has not done that in a long time.".
-    State ds_tender "The ash is soft and low and the coal is rosy, like a hearth at the end of a night with company. The Fire has put its ledger away.".
-    State ds_wary "The Fire has stopped looking at your faces. It is looking at the walls, and the doors, and the stair you came by, and the heat has begun to climb.".
-    State ds_wrathful "The white ash is lifting off the floor of the hall. The Fire has stood up.".
-  }
   Measure ds_accord(group). Measure ds_slight(group). Measure ds_sat(group). Measure ds_satcounted(group). Measure ds_read(group).
-
   // The parley: what is said to it, and what is laid before it.
   Topic ds_t_speak with ds_fire "Tell the Fire that you have come to speak with it" when not fireWrathful(party) once {
     Says "'Who keeps you?' says the Fire. It is not a pleasantry. It is the first line of a form.".
@@ -331,8 +310,6 @@ Module quittance "Quittance" {
     On success { Increase ds_sat(actor) by 1. Decrease ds_slight(actor) by 1 or to nothing. }
     Result "You sit. The Fire does not speak. After a while the heat settles on you not as an attack, but as a hand on the back, and you understand that you are being counted, one by one, as present.".
   }
-  Rule ds_sit_counts when ds_sat(party) > ds_satcounted(party) and ds_satcounted(party) < 3 { Increase ds_accord(party) by 1. Increase ds_satcounted(party) by 1. }
-  Rule ds_sit_fed when ds_sat(party) >= 3 and not fireFed(party) says "'Three hours,' says the Fire, to itself. 'Present for three hours.' It writes it down somewhere, and you cannot see where." { Assert fireFed(party). }
   Action ds_say_return(actor: group, site: place) "Say the Return, over the ash: let it be home, as it was lent" {
     Speaker ds_fire.
     Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and not ds_returned(actor)
@@ -370,21 +347,8 @@ Module quittance "Quittance" {
     On success { Increase ds_read(actor) by 1. }
     Result "You read a hundred names, and the date against each. The Fire does not stir, but at every name, the coal, very faintly, ticks.".
   }
-  Rule ds_read_a_counts when ds_read(party) >= 4 once
-    says "'Four hundred,' says the Fire. 'I knew the Aldens. I had not known they were four.'" { Increase ds_accord(party) by 2. Assert fireFed(party). }
-  Rule ds_read_b_counts when ds_read(party) >= 11 once
-    says "The last name is read. The Fire is quiet for as long as it takes a candle to burn down. 'Eleven hundred and four,' it says. 'You have missed one. It is the clerk. He is behind you.'" { Increase ds_accord(party) by 3. }
-  Rule ds_m_wrath when ds_slight(party) >= 3 and not fireWrathful(party)
-    says "'Enough,' says the Fire. It does not raise its voice. The ash goes up in a column to the roof, and the hall is full of the light of a city burning. The Burning has begun." {
-    Assert fireWrathful(party). Assert state(ds_mood, ds_wrathful). Retract tolerates(ds_fire, party). Assert assails(ds_fire, party). }
-  Rule ds_m_wary when ds_slight(party) >= 1 and ds_slight(party) < 3 and not fireWrathful(party) and not state(ds_mood, ds_wary) { Assert state(ds_mood, ds_wary). }
-  Rule ds_m_tender when ds_slight(party) == 0 and ds_accord(party) >= 5 and not fireWrathful(party) and not state(ds_mood, ds_tender) { Assert state(ds_mood, ds_tender). }
-  Rule ds_m_lonely when ds_slight(party) == 0 and ds_accord(party) >= 2 and ds_accord(party) < 5 and not fireWrathful(party) and not state(ds_mood, ds_lonely) { Assert state(ds_mood, ds_lonely). }
-  Rule ds_m_owed when ds_slight(party) == 0 and ds_accord(party) < 2 and not fireWrathful(party) and not state(ds_mood, ds_owed) { Assert state(ds_mood, ds_owed). }
-  Rule ds_accord_cap when ds_accord(party) > 10 { Set ds_accord(party) to 10. }
   Observe ds_slight_one near ds_fire when ds_slight(party) == 1 and not fireWrathful(party) "'Careful,' says the Fire.".
   Observe ds_slight_two near ds_fire when ds_slight(party) == 2 and not fireWrathful(party) "'I am counting,' says the Fire. The hall is hot enough to hurt.".
-
   Action ds_apology_prewitt(actor: group, site: place) "Let Sedley Prewitt say what he has done in the Fire's name" {
     Speaker ds_fire.
     Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and following(prewitt, actor) and not ds_apologised(prewitt).
@@ -432,7 +396,6 @@ Module quittance "Quittance" {
     On success { Increase ds_slight(actor) by 1. }
     Result "The Fire hears you out. It has, you realise, heard this before, from better armed. 'You have a great deal to say,' it says, 'about an account that is not yours.'".
   }
-
   // Terms.
   Action ds_term_night(actor: group, site: place) "Promise the Fire a Night: once every year, the city to come to it, and bring its coals" {
     Grave "A promise made to the Fire is a debt to it. It will be collected from whoever lives in the city.".
@@ -488,33 +451,5 @@ Module quittance "Quittance" {
     On success { Assert fireTermKeeper(actor). Assert fireTerms(actor). Assert ds_stays(auberon). Retract following(auberon, actor). Assert at(auberon, hearth_below). }
     Result "'Honora?' says Auberon, and then, with the clarity that comes to him for a moment at a time, 'No. It is not Honora. It is the other one.' He sits down by the coal, and puts his hands to it. 'Here you are,' he says. 'I am so sorry we were so long.'".
   }
-  // What the Fire gives, and lets.
-  Action ds_ask_leave(actor: group, site: place) "Ask the Fire for leave to go through its house unburned" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
-      and ds_accord(actor) >= 3 and not ds_leave(actor).
-    Time 2 minutes.
-    On success { Assert ds_leave(actor). }
-    Result "'You have sat in my house,' says the Fire. 'A guest does not burn in it.' The heat goes off your skin as though a door had been shut. It will not hurt you in the Glass City now.".
-  }
-  Action ds_ask_flue(actor: group, site: place) "Ask the Fire to let you climb the First Flue" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
-      and ds_accord(actor) >= 2 and not ds_flue_asked(actor).
-    Time 2 minutes.
-    On success { Assert ds_flue_asked(actor). Assert state(ds_flue_gate, ds_drawn). }
-    Result "'Go up,' says the Fire. 'It is my flue. It was the way my guests came and went.' High above, in the flue, an iron damper that has been shut for ninety-four years draws back with a sound like a long breath let out.".
-  }
-  Action ds_ask_coals(actor: group, site: place) "Ask the Fire for coals to carry home to the hearths" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and day(clock) >= 7
-      and (fireTerms(actor) or fireFed(actor)) and not ds_coals_given(actor).
-    Time 5 minutes.
-    On success { Assert ds_coals_given(actor). Increase quantity(actor, coal) by 2. Set coalExpires(actor) to watch(clock) + 144. }
-    Result "The Fire draws two coals out of itself like a man taking coins from a purse. 'Lent,' it says. 'To be returned. Do not let them out. It will know, and it will mind.'".
-  }
-  Rule ds_slain when dead(ds_fire) and not fireSlain(party)
-    says "The Fire goes out. It goes out as a hearth does at the end of a long day, patiently, the last coal last: and all through the city, in a thousand grates, a red eye closes." {
-    Assert fireSlain(party). }
   Goal false.
 }

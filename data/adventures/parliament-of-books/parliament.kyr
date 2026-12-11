@@ -1,6 +1,4 @@
 Module calamy "A Parliament of Books" {
-  Description "The Parliament of the Bound in session on the floor of the Roll: the order paper, the putting of a clause, the poll, the walking out, the seal; and what stands at the Kindling if nothing is sealed.".
-
   Relation sits(group). Relation walkedOut(group). Relation sessionOpen(place). Relation sessionBroken(place). Relation colophonSealed(place).
   Relation putting(clause). Relation polling(place). Relation polled(group). Relation sealed(clause). Relation decided(article). Relation lost(clause).
   Measure seated(place). Measure ayes(place). Measure nays(place). Measure support(clause). Relation counted(group, clause).
@@ -8,20 +6,6 @@ Module calamy "A Parliament of Books" {
   Rule support_add when favours(?m, ?o) and voter(?m) and not walkedOut(?m) and not lexiconSilent(?m) and not counted(?m, ?o) { Increase support(?o) by 1. Assert counted(?m, ?o). }
   Rule support_drop when counted(?m, ?o) and (not favours(?m, ?o) or walkedOut(?m) or lexiconSilent(?m)) { Decrease support(?o) by 1. Retract counted(?m, ?o). }
   Query lexiconSilent(m: group) means lexiconBound(m).
-  Observe order_paper at chamber when not colophonSealed(chamber) "THE ORDER PAPER. Seated: {seated(chamber)}. Of the Sleep: the Sewing of all, {support(sew_all)}, the Sleep by leave, {support(sew_leave)}, the Unsewing, {support(sew_none)}. Of the Fire: no burning but by leave, {support(fire_leave)}, burning only by judgment, {support(fire_plea)}, the Censors' discretion, {support(fire_free)}. Of the Reading: the Lyceum's Rounds, {support(read_rounds)}, reading by request, {support(read_asked)}, no reading owed, {support(read_none)}. Of the Door: the Founders' door only, {support(door_shut)}, Crake's door under licence, {support(door_licensed)}, open doors, {support(door_open)}. Four carry, or three and the clerk.".
-  Observe carried_sew_all at chamber when sealed(sew_all) "Carried, of the Sleep: the Sewing of all.".
-  Observe carried_sew_leave at chamber when sealed(sew_leave) "Carried, of the Sleep: the Sleep by leave.".
-  Observe carried_sew_none at chamber when sealed(sew_none) "Carried, of the Sleep: the Unsewing.".
-  Observe carried_fire_leave at chamber when sealed(fire_leave) "Carried, of the Fire: no burning but by leave.".
-  Observe carried_fire_plea at chamber when sealed(fire_plea) "Carried, of the Fire: burning only by judgment.".
-  Observe carried_fire_free at chamber when sealed(fire_free) "Carried, of the Fire: the Censors' discretion.".
-  Observe carried_read_rounds at chamber when sealed(read_rounds) "Carried, of the Reading: the Lyceum's Rounds.".
-  Observe carried_read_asked at chamber when sealed(read_asked) "Carried, of the Reading: reading by request.".
-  Observe carried_read_none at chamber when sealed(read_none) "Carried, of the Reading: no reading owed.".
-  Observe carried_door_shut at chamber when sealed(door_shut) "Carried, of the Door: the Founders' door only.".
-  Observe carried_door_licensed at chamber when sealed(door_licensed) "Carried, of the Door: Crake's door under licence.".
-  Observe carried_door_open at chamber when sealed(door_open) "Carried, of the Door: open doors.".
-
   // The chamber sits when a reader with standing asks the Speaker to call it. Whoever has walked out does not come.
   Action call_session "Ask the Speaker to call the Parliament of the Bound to sit" at chamber {
     Requires standing(actor) and heardStance(roll)
@@ -56,7 +40,6 @@ Module calamy "A Parliament of Books" {
   Rule no_quorum at chamber when sessionOpen(chamber) and spokeOpening(roll) and seated(chamber) < 4
     says "'There is no quorum,' says the floor heavily. 'The Parliament cannot sit with so few. The motion of the Speaker stands for the Kindling.' The seats empty, one by one." {
     Retract sessionOpen(chamber). Assert sessionBroken(chamber). }
-
   // A reading is put; the members are polled aloud, each in turn; four carry it, or three and the clerk.
   Action put_reading(actor: group, motion: clause, art: article, site: place) "Put to the Parliament: {motion}" at chamber {
     Requires sessionOpen(chamber) and standing(actor)
@@ -87,14 +70,12 @@ Module calamy "A Parliament of Books" {
   Rule lost_reopens when lost(?o) and favours(?m, ?o) and sits(?m) and not wasFor(?m, ?o) { Retract lost(?o). Assert wasFor(?m, ?o). }
   Relation wasFor(group, clause).
   Rule lost_remembers when lost(?o) and favours(?m, ?o) and not wasFor(?m, ?o) { Assert wasFor(?m, ?o). }
-
   // What the chamber says back when a reading is lost: its own counter-proposals.
   Rule counter_sleep at chamber when lost(sew_leave) once says "From the floor, heavily: 'The chair reminds the reader that the Sewing of all carries as the chamber stands. It would be carried now, if put.'" { }
   Rule counter_unsew at chamber when lost(sew_none) once says "From the heap of loose pages, the Canto, cheerfully: 'Well, it was worth asking. Put it by leave, then, and see who'll have that.'" { }
   Rule counter_fire at chamber when (lost(fire_plea) or lost(fire_free)) once says "From the bed of herbs, the old woman of leaves: 'No knives. Put it by leave, as the old Colophon has it. That'll carry.'" { }
   Rule counter_reading at chamber when lost(read_asked) once says "From the stool, the little primer: 'The big school. Put the big school. That is how it was.'" { }
   Rule counter_door at chamber when (lost(door_licensed) or lost(door_open) or lost(door_shut)) once says "The floor: 'The Door is divided three ways. The chair suggests the reader find the chamber a fourth.'" { }
-
   // The seal: everything settled, or what is settled and the rest on the old terms.
   Query allSettled() means decided(art_sleep) and decided(art_fire) and decided(art_reading) and decided(art_door).
   Action seal_colophon "Ask the Speaker to seal the Colophon as it now stands" at chamber {
@@ -105,13 +86,5 @@ Module calamy "A Parliament of Books" {
     On success { Assert colophonSealed(chamber). Retract sessionOpen(chamber). }
     Result "'The chair will seal,' says the floor. The drawer beside the order paper slides out, all the way, for the first time, and in it lies a single sheet, and on the sheet the carried articles are already written in Calam-ink, and under them a space. 'What is not carried stands on the motion of the Speaker,' says the Roll. 'Members will sign.' And they do, each in its way: a thumbprint of brown ink, a line of pencil, a scorch-mark from the black slab, a pressed leaf, a little cut A.".
   }
-  // Whatever is unsettled at the seal, or at the Kindling, falls to the Speaker's motion: the Recall.
-  Rule default_sleep when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_sleep) { Assert sealed(sew_all). Assert decided(art_sleep). Assert byDefault(art_sleep). }
-  Rule default_fire when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_fire) { Assert sealed(fire_leave). Assert decided(art_fire). Assert byDefault(art_fire). }
-  Rule default_reading when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_reading) { Assert sealed(read_rounds). Assert decided(art_reading). Assert byDefault(art_reading). }
-  Rule default_door when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_door) { Assert sealed(door_shut). Assert decided(art_door). Assert byDefault(art_door). }
   Relation byDefault(article). Relation kindlingCome(place).
-  Rule members_home when colophonSealed(chamber) and sits(?m) { Retract sits(?m). }
-  Rule session_after when colophonSealed(chamber) and at(housebook, chamber) { Assert at(housebook, hb_kitchen). Assert at(canto, draft_fields). Assert at(hornbook, foxing_deep). Assert at(physick, orme_garden). Assert at(catalogue, reading_room). }
-
 }

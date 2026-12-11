@@ -1,6 +1,5 @@
 Module wrongboat "The Wrong Boat" {
   Relation wbtDangerSettled(group). Relation wbtRiHelped(group).
-
   Person wbt_counting_leader "Scout Pellen" nowhere {
     Role "a fen scout who tracks the Mary by the mud on her towline". Ancestry human. Calling ranger. Level 4.
     Temperament wary. Uses go, assail. Plans 5 steps.
@@ -41,9 +40,4 @@ Module wrongboat "The Wrong Boat" {
     On success { Assert wbtDangerSettled(actor). Retract at(wbt_counting_party, road). Retract at(wbt_counting_leader, road). }
     Result "Bess keeps the chain unhooked. The Mary’s crew pass the count on their own towpath.".
   }
-  Topic wbt_ri_help with bess "Ask Bess Lowther to open the towpath for the Rì" when befell(company_sworn_ri) and not wbtRiHelped(actor) once {
-    Says "Bess Lowther unhooks the toll chain. “The Mary has work still to do. I will not let the Ash count her hands here.”".
-    On discuss { Assert wbtRiHelped(actor). Assert bessAlly(actor). }
-  }
-
 }

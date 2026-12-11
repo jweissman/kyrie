@@ -1,0 +1,27 @@
+---
+cast: lr_charge_holder (a Hightown charge-holder), charge (the Charge), lr_engineer (Master Iselt Brann), lr_riggers (Brann's chain-riggers)
+id: corrow
+title: Let One Remember
+---
+SITUATION lr-coin-hint at hoist_house
+[unless lrCoinFound] *Under the hoist-house's oldest bolt, a scrap of green bronze is caught in the frozen grease.*
+---
+SITUATION lr-count-chain at chain
+[id lr_count_chain] [when befell(ash_count_begun) and not befell(ash_broken)] *The Ash's grey board is fastened to a Chain link. Its columns record each town that has held the mountain down.*
+[id lr_ash_broken] [when befell(ash_broken)] *The board has been cut free. The old chain keeps its own weight without a tally.*
+[id lr_ash_triumphs] [when befell(ash_triumphs)] *The Ash's board hangs from the Chain's horn. A clerk counts each person who holds the mountain in place.*
+---
+EVENT lr_engineer_falls when at(lr_engineer, chain) and not able(lr_engineer) and (not able(lr_riggers) or routed(lr_riggers)) and assails(lr_riggers, party)
+*The hooks fall from the Chain. Brann goes down the plateau, and the mountain keeps its own slow balance.*
+(Assert befell(engineer_broken).)
+---
+SCENE lr-ri-oath with lr_charge_holder
+> [id lr_ri_oath] [once] [unless lrGift] [when befell(company_sworn_ri)] Tell the Arbiter the company is sworn to the Rì
+*The Arbiter marks the company as a counterweight. 'You are counted among those who hold,' she says. The Chain's next shift is entered against your names.*
+(lrGift) (3 gold more)
+> [id lr_ash_oath] [once] [unless lrRejected] [when befell(company_sworn_ash)] Tell the charge-holders the company is sworn to the Ash
+*The charge-holders remove your names from the ballast roll. 'The mountain will not be held by the hand that lets go,' one says.*
+(lrRejected) (Assert refusesService(lr_charge_holder, actor).)
+> [id lr_board] [once] [if you hold ash_tally] [unless lrBoardRead] Show the Arbiter the company's grey board
+*The Arbiter sets the grey board against the Chain's horn. The twelfth column weighs nothing. She breaks the slate against the link and gives you the pieces.*
+(lrBoardRead) (Spend ash_tally from actor.)

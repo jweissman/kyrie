@@ -1,0 +1,156 @@
+---
+id: quittance
+title: Quittance
+description: Ma Gedge's back-shop in Dyers' Alley: counterfeit Phoenix plates for the unmarked poor, a mark-hunter with a sister, and the reason the plates work.
+---
+// ── The people ──────────────────────────────────────────────────────────────────────────────────────────
+PERSON fg_gedge: Ma Gedgewick, at gedge_back
+Role "die-sinker, retired by the Phoenix". Ancestry human. Calling thief. Level 3. Peaceable. Manner acerbic.
+Pronouns she.
+*A broad old woman in a leather apron looks up from a tray of sand with a face like a clenched fist that has been told a joke. She has a file in one hand and she does not put it down.*
+MA (she says). Gedgewick. Nobody has called me that since the Works. It's Ma Gedge in the alley. The door's for customers, which you aren't. I make door-knockers.
+*A cough takes her, and she waits for it as for a tradesman.*
+MA. And the hundred on the wall are for the collection of a gentleman who has not yet been born.
+AGAIN:
+MA (says Ma Gedge) (to you, in the tone of a woman handing in her notice). Door-knockers.
+---
+PERSON fg_dabney: Mr Dabney, at dyers_alley
+Role "mark-hunter, hired by the Phoenix". Ancestry human. Calling ranger. Level 3. Peaceable. Manner grim.
+Pronouns he.
+*A lean man in a brown coat is standing at the mouth of the alley with a plate in one hand and a magnifying glass in the other, examining the plate as though it had been rude. He has a very tidy beard and the stoop of a person who has spent a great many years looking at the bottoms of doors. 'Dabney,' he says. 'Mark Office. I am retained to find who is casting these.' He turns the plate. 'Do not trouble to say you have seen nothing. Nobody sees anything in the Wards, and the Wards are where they all are.'*
+AGAIN:
+MR DABNEY (putting the glass in his pocket). Ah. The adjusters.
+---
+SITUATION fg-shop-raided at gedge_back
+[if fg_gedge is at engine_room] [when fg_raided(fg_shop)] *The back-shop has been turned over by men with their boots on. The bench is bare, the rack is gone, and a Phoenix seal is pasted across the fire-pot.*
+---
+// ── Ma Gedge ────────────────────────────────────────────────────────────────────────────────────────────
+SCENE fg-g-wall with fg_gedge
+> [id fg_g_wall] [once] Ask Ma Gedge about the plates on her wall
+MA (says Ma Gedge). Samples. From my days.
+*She does not say which days.*
+MA. Thirty-one years I was die-sinker to the Mark Works. I cut the master of that bird, with my own hands, from a drawing by a man who had never seen a feather. Then they put in a steam press and a contractor, and I was told that a person of no registered mark can't draw a pension.
+*She files a rivet.*
+MA. So I make door-knockers.
+> [id fg_g_hunter] [once] [if you know fg_hunter_known] [when not fg_warned(party) and not fg_hostile(party) and not fg_raided(fg_shop)] Warn Ma Gedge that a Phoenix hunter in Dyers' Alley is looking for her plates
+*Ma Gedge sets the file down. It is the first time, you think, in some while.*
+MA. Dabney. The one with the glass.
+*She looks at the rack, the bench, the dies, and then at you with an expression of intense, unwilling calculation.*
+MA (she says). You could've had twelve coin from him this morning. Why didn't you?
+*When you do not answer she wraps the three dies in their chamois, one by one, and goes out with them through the back, and comes in again without.*
+MA (she says). Sit down. There's tea. It's terrible.
+(Assert fg_warned(party).) (Assert fg_trusted(party).) (fg_dies is fg_dies_hidden)
+> [id fg_g_past] [once] [when fg_trusted(party)] Ask Ma Gedge how she came to cast for the Wards
+MA (says Ma Gedge). The Wards bought my doors. The Mark Works never did. Three winters ago a boy came to me with a tin of his mother's pewter. His house had burned the week before and the Phoenix had stood in the road and watched it, because it had no plate. I made him a bird. I thought: it's tin, and a nail. A bird's a bird.
+*She looks at her hands.*
+MA. He nailed it up, and the next fire in his street, the lads came.
+> [id fg_g_why] [once] [when fg_trusted(party)] Ask Ma Gedge why a plate nobody cast should keep a house
+MA (says Ma Gedge). Because of who's looking. Nine in ten of the lads in the Phoenix's blue were born within a mile of Salt Lane. They know what a bird is and what it isn't. A man in a Phoenix coat looks at a tin bird nailed up over a poor man's door and thinks: Mum's got one of those. He can't do much, you see. He's not allowed to put water on an unmarked house. But he's allowed to read a plate.
+*She wipes her face with a sooty wrist.*
+MA. Not every time. Not when a captain is by. But some. Enough that I keep working.
+(learn d_marks_work)
+> [id fg_g_ledger] [once] [when fg_trusted(party) and not fg_sister_asked(party)] Ask Ma Gedge who her best customers are
+MA (says Ma Gedge). There's a book, (beat) and nobody's to have it.
+*She opens it to the Ds.*
+MA. A Cissie Dabney, in Salt Lane. Four birds in a year; a girl who wanted the biggest bird I had. She said she had a brother in the Office, who'd never look at the bottom of a door he hadn't been told about.
+*Ma Gedge looks up.*
+MA. I thought it was funny.
+(learn fg_sister) (Assert fg_sister_asked(party).)
+---
+SITUATION fg-join with fg_gedge
+> [id fg_join] [if you are at gedge_back] [if fg_gedge is at gedge_back] [when fg_trusted(party) and not fg_network(party) and not fg_raided(fg_shop) and not fg_hostile(party)] Ask Ma Gedge to show you how a plate is cast, and how a writ is sealed
+*Ma Gedge shows you the sand, the sprue, the pour and the file, in the order, she says, that they bite you. By dusk you can cast a bird that no one would call round. She takes a sheet of Lamprey foolscap from under the bench, signs a captain's name across it without looking, drops a blot on the corner and blots the blot, and slides it over.*
+MA. For the diving-bell. Dree's men never read what they sign. Don't use it on the Wharf, use it on the bell. And you don't know me.
+*It is, she explains, her pension.*
+(time 3) (Assert fg_network(party).) (Increase fg_doors(party) by 12.) (+1 fg_writ) (learn d_marks_work)
+> [id fg_buy_plate] [if you are at gedge_back] [if fg_gedge is at gedge_back] [when fg_trusted(party) and not fg_plate_taken(party)] "Buy a finished bird from Ma Gedge's rack (3 coin)"
+MA (says Ma Gedge) (and gives you a bird with the wet still a little in the feathers). For the tin. Nail it up. Don't polish it, they like it duller.
+(5 minutes) (pay 3 gold) (+1 fg_plate) (Assert fg_plate_taken(party).)
+> [id fg_improve_lore] [if you are at gedge_back] [if fg_gedge is at gedge_back] [when fg_trusted(party) and not fg_better(party) and not fg_hostile(party) and capable(actor, lore)] Show Ma Gedge what is wrong with her feathers, from the true bird on the fire-house wall
+*You tell her, from the fire-house wall and your memory of the plate over Mark Street, that the true bird has seven tail-feathers and that she has cast eight, because the man who drew the original had never seen a bird. Ma Gedge says nothing for a full minute. Then she takes down the master, turns it in the light, and says a word that she does not repeat in front of company.*
+MA. Thirty-one years. Nobody told me.
+*The next tray comes out with seven.*
+(check lore hard) (time 2) (Assert fg_better(party).) (Increase fg_doors(party) by 8.)
+OTHERWISE:
+*You say that the feathers are wrong and cannot say how. Ma Gedge looks at you with great patience.*
+MA. Some of them. Do go on.
+> [id fg_improve_mend] [if you are at gedge_back] [if fg_gedge is at gedge_back] [when fg_trusted(party) and not fg_better(party) and not fg_hostile(party) and capable(actor, mending)] Take the file from Ma Gedge and put right the crooked bevel on the master bird
+*You take a quarter-inch off the left shoulder of the bird with a file the shape of a tongue, and the plate that comes out of the next pour sits flat against the wall for the first time in its life. Ma Gedge holds it to the lamp.*
+MA. I'd know that a mile off. It's better.
+*She does not sound entirely pleased.*
+(check mending fair) (time 3) (Assert fg_better(party).) (Increase fg_doors(party) by 8.)
+OTHERWISE:
+*The file skates and you take a corner off the mould. Ma Gedge looks at the corner and at you.*
+MA. It'll cast, (beat) with an air.
+> [id fg_extort] [if you are at gedge_back] [if fg_gedge is at gedge_back] [when not fg_extorted(party) and not fg_trusted(party) and not fg_raided(fg_shop) and capable(actor, intimidation)] Tell Ma Gedge that Mr Dabney would pay twelve coin for her address, and that you could be talked out of it
+*Ma Gedge listens, as she listens to a tradesman with a bill, and counts fifteen coin out of a tin on the shelf, slowly, onto the sand. She does not say anything. 'This is for knowing the shop,' she says finally, 'not for keeping the secret. I won't be using you again.' The coins are quite warm.*
+(check intimidation fair) (5 minutes) (Assert fg_extorted(party).) (Assert fg_hostile(party).) (15 gold more) (Decrease regard(wardsfolk) by 1 or to nothing.)
+OTHERWISE:
+MA (says Ma Gedge). Twelve coin. You'd get a better price for your boots.
+*She turns her back, and the file in her hand begins to move again, steadily, a quarter-inch from the table.*
+MA (she says). Door-knockers. Next.
+(Assert fg_hostile(party).)
+---
+SCENE fg-g-after with fg_gedge
+> [id fg_g_after] [once] [when fg_network(party)] Ask Ma Gedge how her pension is coming on
+MA (says Ma Gedge). Forty-one doors by the end of next week, (beat) if nobody burns before then.
+*She nods, once, at the rack.*
+MA. There's a woman in Candlewick Court who's paid in advance for her fourth. I told her the lads would come. She said it's not the lads she's paying for. It's the nail.
+> [id fg_g_paid] [once] [when fg_bailed(party)] Ask Ma Gedge what it was like in the fire-house cell
+MA (says Ma Gedge). Quiet. They gave me a blanket with a mark on it. I looked at it a good while. It was a very bad bird.
+*She wipes her hands on her apron.*
+MA. I owe you ten coin and the use of my bench. Come when you need it.
+---
+SITUATION fg-bail with fg_gedge
+> [id fg_bail] [if you are at engine_room] [if fg_gedge is at engine_room] [when fg_raided(fg_shop)] "Pay Ma Gedge's fine at the fire-house desk (10 coin)"
+*The desk-sergeant, a Pargeter by the look of the chin, writes the sum in a book, rubs it out, and writes it again.*
+TOBIAS. Fined for a nuisance. Door-knockers.
+*Ma Gedge comes out of the back with her apron over her arm, and does not look at you until the street, where she says, with a rough, incomplete courtesy,*
+MA. I'll want my dies.
+(10 minutes) (pay 10 gold) (fg_gedge to gedge_back) (Assert fg_bailed(party).) (Assert fg_trusted(party).) (Retract fg_raided(fg_shop).) (fg_dies is fg_dies_hidden)
+---
+// ── Mr Dabney ───────────────────────────────────────────────────────────────────────────────────────────
+SCENE fg-d-hunt with fg_dabney
+> [id fg_d_hunt] [once] Ask Mr Dabney what he is hunting
+*'Plates,' says Mr Dabney. 'A bird with eight tail-feathers, where the Office's has seven, and a fish with a crooked eye. The same hand every time. I have forty-one in a drawer.' He turns the plate over. 'The Office pays me a farthing a door, and a bounty at the founder. I am told she is a woman.' He looks, briefly, down Dyers' Alley, at a hundred and fifty years of die-works. 'I expect to know by Wednesday.'*
+(learn fg_hunter_known) (learn fg_plates)
+> [id fg_d_why] [once] [if you know fg_plates] Ask Mr Dabney why the Office minds, if nobody is hurt
+*'Because a plate is a promise,' says Mr Dabney, 'and the Office does not honour promises made by people it did not make them to. If a house with a false plate burns and the brigade turns out, the Office has been defrauded of a hose.' He pauses. 'Though I have never in my career seen the brigade refuse.'*
+---
+SITUATION fg-read-dabney with fg_dabney
+> [id fg_read_dabney] [unless you know fg_sister] [if you know fg_hunter_known] [when not fg_read_dabney(party)] Watch Mr Dabney's face while he talks about the Wards, and see what he is not saying
+*He talks about the Wards the way a man talks about a country he left: very exactly. And when he reaches Salt Lane, he stops, and looks at his own thumb for a moment, and goes on; and you understand that somebody lives in Salt Lane, and that it matters what is nailed over her door.*
+(check insight fair) (10 minutes) (learn fg_sister) (Assert fg_read_dabney(party).)
+OTHERWISE:
+*Mr Dabney talks for ten minutes about plates and mouldings, and gives away precisely as much as a closed door.*
+(Assert fg_read_dabney(party).)
+> [id fg_report] [if you know fg_forger] [when not fg_informed(party) and not fg_turned(party) and not fg_raid_done(fg_shop)] Tell Mr Dabney where the plates are cast, and take the Office's twelve coin
+*Mr Dabney writes the name in the small book. He does not look pleased. 'Gedge,' he says. 'Dyers' Alley. A woman I should think I walked past forty times.' He takes twelve coin out of an envelope and counts it into your palm like a man paying for something he has already eaten. By nightfall, the shop is shut, and a long row of Phoenix seals is across its door.*
+(5 minutes) (Assert fg_informed(party).) (Assert fg_raided(fg_shop).) (Assert fg_raid_done(fg_shop).) (fg_gedge to engine_room) (12 gold more) (Increase regard(phoenix) by 1.) (Decrease regard(wardsfolk) by 1 or to nothing.) (fg_dabney to phoenix_floor)
+---
+SCENE fg-d-sister with fg_dabney
+> [id fg_d_sister] [once] [if you know fg_sister] [when not fg_turned(party) and not fg_informed(party)] Ask Mr Dabney whether the door of his sister's house in Salt Lane has a bird on it, and whose
+*Mr Dabney has stopped turning the plate. For some time he does not seem to be anywhere. 'Cissie,' he says. 'She put it up in the spring. She said it was a present.' His thumb moves over the eighth feather of the plate he has been holding for a month, and then, slowly, his glass goes into his pocket. 'I shall report,' says Mr Dabney, 'that the founder is a tinsmith, deceased. It's a very common trade. It has a very large list of deceased.' He puts the plate in his coat. 'I did not,' he says, 'ask who looked.'*
+(Assert fg_turned(party).) (Assert fg_protected(fg_shop).) (Assert witness(fg_dabney).)
+> [id fg_d_after] [once] [when fg_turned(party)] Ask Mr Dabney how the hunt is going
+*'Wednesday,' says Mr Dabney, 'has been postponed.' He considers. 'Indefinitely. I have found three new tinsmiths.'*
+---
+// ── The complication: why the marks work ───────────────────────────────────────────────────────────────
+SCENE fg-tob-plates with tobias
+> [id fg_tob_plates] [once] [if you know fg_plates] Ask Tobias Pargeter whether he has ever turned out for a plate he knew was false
+*Tobias Pargeter turns his helmet round once before he answers.*
+TOBIAS. Not knew. Wondered.
+*He looks at the black fish nailed backwards on his sideboard.*
+TOBIAS. There's a bird up in Candlewick that hasn't got the right feathers. We turned out for the house two years ago. Captain Garrity said nothing at all about it. She stood beside the pump and looked at the plate, and I thought, she knows, she knows, she's going to say it. And she said, Water.
+*He sets the fish straight, and then back.*
+TOBIAS. Half the lads are from the Wards. We don't look hard. It's a thing you can not-see, if you're brought up to it. You'd be surprised how often.
+(learn d_marks_work)
+---
+// ── The hunt's clock ────────────────────────────────────────────────────────────────────────────────────
+EVENT fg_raid_empty when watch(clock) >= 336 and fg_warned(party) and not fg_protected(fg_shop) and not fg_raid_done(fg_shop)
+*At four on the second afternoon Mr Dabney goes down Dyers' Alley with two men in blue and a warrant and comes out of the die-works twenty minutes later with a door-knocker, in the shape of a hand, and a face that suggests that he has been given something to think about.*
+(Assert fg_raid_done(fg_shop).)
+---
+EVENT fg_raid_full when watch(clock) >= 336 and not fg_protected(fg_shop) and not fg_raid_done(fg_shop)
+*At four on the second afternoon Mr Dabney goes down Dyers' Alley with two men in blue and a warrant. By five the shop is shut, the fire-pot has a seal on it, and an old woman in a leather apron is being walked up Brick Lane to the fire-house, still holding her file.*
+(Assert fg_raid_done(fg_shop).) (Assert fg_raided(fg_shop).) (fg_gedge to engine_room) (fg_dabney to phoenix_floor)

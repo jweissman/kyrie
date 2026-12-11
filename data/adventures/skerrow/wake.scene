@@ -1,0 +1,6 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+EVENT crossed_back when been(party, landing) and at(party, shore_road) and not crossed(party)
+(crossed)

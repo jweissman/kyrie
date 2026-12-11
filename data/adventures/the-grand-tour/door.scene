@@ -1,0 +1,71 @@
+---
+cast: admittance (No Admittance), mercy (Mercy), perrin (Perrin Halyard), watch (the Watch of the Remainder)
+id: sennet
+title: The Grand Tour
+---
+// ── The petal in the keel ─────────────────────────────────────────────────────────────────────────────────────────
+THING keel_rose: the petal in the keel, at keel
+SET. In a socket cut into the rock of the keel, at the end of the ledge, a petal of clear glass is set, point downward, and wind pours out of it, steady and cold, smelling of snow. Leaning on the rail beside it you can feel the whole hill above you lean on it, the way a house leans on a beam.
+TAKEN. The socket at the end of the ledge is empty. The rock round it is wet with thaw.
+REPLACED. In the socket at the end of the ledge, a petal of Lamp Street glass with a fern of frost in it, pouring wind. The hill leans on it as it leaned on the other.
+---
+// Given again, by leave, it is a keepsake and not a key: it does not come out of the rock for anyone.
+SITUATION keel-kept at keel
+[if keel_rose is set] [when giftRenewed(sennet_bay)] *The petal in the rock at the end of the ledge pours its cold wind down as it always has; but there is frost on the rock round it now, in the shape of a fern, and when you put your hand to it, it does not move at all, as a ring does not that has been worn too long to come off.*
+---
+// ── The coming down ───────────────────────────────────────────────────────────────────────────────────────────────
+// Without its petal Cloudgate comes down where it came from, over the next hour, into the bay, on the Whelm. The
+// merfolk can go home through the Water Door, if somebody tells them in time.
+EVENT descent_goes when descending(sennet_bay) and not cloudgateFell(sennet_bay) and descent(sennet_bay) < 6
+(Increase descent(sennet_bay) by 1.)
+---
+EVENT descent_one once when descending(sennet_bay) and descent(sennet_bay) == 1
+*All over Sennet the windows rattle, and the dogs begin. Over the bay, in the sun above the cloud, Cloudgate has begun, very slowly, to tilt.*
+---
+SITUATION falling-promenade at promenade
+[when descending(sennet_bay) and not cloudgateFell(sennet_bay)] *The Promenade is tilting. The gravel is running toward the Balustrade in little streams, and the orange trees in their tubs are sliding after it, and the people of Cloudgate are standing very still in their pale clothes, holding on to things, looking down, at the cloud coming up.*
+---
+SITUATION falling-quay at quay
+[when descending(sennet_bay) and not cloudgateFell(sennet_bay)] *Over the bay Cloudgate is coming down through the cloud, slowly, tilted, the size of a hill, with its gardens hanging off it and its windows flashing, and the whole Quay is standing looking up at it with its mouth open, and the chain from the Ascent is going slack in great loops into the water.*
+---
+SITUATION warn-whelm
+> [id warn_whelm] [when at(admittance, site) and (descending(sennet_bay) or knows(actor, keel_petal)) and not whelmEmptied(sennet_bay) and not cloudgateFell(sennet_bay)] Tell No Admittance that Cloudgate is coming down on the Whelm, and the merfolk must go home through the Water Door
+*No Admittance hears you without moving. Then she takes the crown of shells off her head, and holds it in her lap, and looks round her Guildhall at the white lamps and the drowned tables and the arms of the Glovers' Company, for a long time.*
+NO. Home. Through the Water Door. Where my grandmother came from.
+*She stands up out of the mayor's chair, which nobody has seen her do.*
+NO. Well. We kept it a long time.
+*And she raises her voice, and the Whelm comes out of its doors.*
+(1 minutes) (Assert whelmEmptied(sennet_bay).)
+---
+EVENT cloudgate_lands when descending(sennet_bay) and descent(sennet_bay) >= 6 and not cloudgateFell(sennet_bay)
+(Assert cloudgateFell(sennet_bay).) (Retract descending(sennet_bay).) (Set openedAt(sennet_bay) to watch(clock).)
+---
+EVENT cloudgate_lands_told when cloudgateFell(sennet_bay) and not landedTold(sennet_bay) and (within(party, sennet_town) or at(party, coast_road) or inWhelm())
+*Cloudgate comes down into the bay. It comes down slowly, slower than you would believe, into the hole it came out of two hundred years ago; and the sea goes up round it in a wall, white, higher than the Quay, and comes in over the Quay and up the Haul and into the Glass Market to the knees, and goes out again, taking a great deal with it. When it has gone, Halyard Hill is standing in the bay where it always stood, wet to the first floor, with its gardens dripping, a little island, a hundred yards off the end of the Fish Stairs.*
+(Assert landedTold(sennet_bay).)
+---
+// Aboard, it is another thing: the ride down.
+EVENT cloudgate_lands_aboard when cloudgateFell(sennet_bay) and not landedTold(sennet_bay) and within(party, cloudgate)
+*Cloudgate comes down. From on it, it is not slow at all. The cloud comes up past the railings like a white wall and then you are in it, grey, wet, blind, with every bell in the hill ringing on its own and the dressers of Halyard House going over one after another like a long applause; and then you are out under it, in Sennet's light, and the bay is coming up, and the Quay, and every face on the Quay; and the hill sits down into the sea with a sound you feel in your back teeth, and the sea goes up all round it in a white wall, and comes down on you.*
+(Assert landedTold(sennet_bay).)
+---
+EVENT cloudgate_crushes when cloudgateFell(sennet_bay) and not whelmEmptied(sennet_bay) and not whelmCrushed(sennet_bay)
+(Assert whelmCrushed(sennet_bay).)
+---
+EVENT perrin_crushed when whelmCrushed(sennet_bay) and at(perrin, air_bell) and not perrinDead(party)
+(perrinDead) (Retract at(perrin, air_bell).) (perrin to offstage)
+---
+EVENT merfolk_gone when cloudgateFell(sennet_bay) and whelmEmptied(sennet_bay) and at(admittance, guildhall)
+(Retract at(admittance, guildhall).) (admittance to offstage) (Retract at(mercy, air_bell).) (hapenny to offstage)
+---
+EVENT keel_drowned when cloudgateFell(sennet_bay) and at(party, keel)
+(party to landing_stage)
+---
+EVENT rides_down when cloudgateFell(sennet_bay) and within(party, cloudgate) and not rode(party) and not holding(party, feather_kind)
+(rode) (Assert strikes(landing, party).)
+---
+EVENT thrown_up when cloudgateFell(sennet_bay) and inWhelm() and not rode(party)
+(rode) (Assert strikes(landing, party).) (party to fish_stairs)
+---
+// Once it is down, there is no more Ascent: the Landing Stage is a step off a boat, and the keel is under the sea.
+EVENT chain_slack once when cloudgateFell(sennet_bay)

@@ -1,0 +1,84 @@
+---
+cast: assessor (Hanne Orrow), pavane (Madame Pavane), lacke (Ser Corvin Lacke), nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+// The Watch: Vail concurs for a Bare who has been straight with her.
+SITUATION watch-concurs with vail
+> [id watch_concurs] [when warrantLive() and vailTrust(actor) >= 2 and not concurs(g_watch)] Ask Sergeant Vail for the Watch's concurrence, as one who has told her the truth
+SERGEANT (she says) (and the black hound-domino looks very slightly less like armour). The Watch concurs. In writing, the Watch concurs with whoever is the Warrant, on the ground that the Warrant has not once lied to it.
+*She writes it on the grey paper and stamps it, with a stamp that is also a bare oval.*
+SERGEANT. I shall have to explain it to the Captain. I hope to be able to.
+(time 10) (Assert concurs(g_watch).)
+> [id watch_pleaded] [when warrantLive() and vailTrust(actor) < 2 and not concurs(g_watch)] Ask Sergeant Vail for the Watch's concurrence, on the Warrant's word alone
+SERGEANT (she says) (and then a long silence). I know no reason I should, (beat) and I know no reason I should not. The Watch concurs.
+*She does not look happy. She looks as if she has had a thing taken from her that she was quite attached to refusing.*
+(check persuasion hard) (time 10) (Assert concurs(g_watch).)
+OTHERWISE:
+SERGEANT (says the sergeant). The Watch does not concur, (beat) with a stranger it does not know. I am sorry. Know it first.
+---
+// The Exchange: the Assessor of the Pound signs for it, if the short pound is mended; else she must be argued.
+SITUATION exchange-concurs with assessor
+> [id exchange_concurs] [when warrantLive() and marked(r_pound) and not concurs(g_exchange)] Ask the Assessor of the Pound for the Exchange's concurrence, as one who put the true Pound back
+*She does not say anything for a time, and then she signs the paper with a pen she has plainly used for forty years to sign things that were true.*
+HANNE (she says). Somebody weighed the pound. I could not. It is not allowed, you see, to say who has been cheated.
+*She blots it.*
+HANNE. The Exchange concurs. It will not have been the Exchange that thought of it.
+(time 10) (Assert concurs(g_exchange).)
+> [id exchange_pleaded] [when warrantLive() and not marked(r_pound) and not concurs(g_exchange)] Ask the Assessor of the Pound for the Exchange's concurrence, by argument
+*You lay the case as you would lay a table of weights: first the thing, then the measure, then the ounce that is not there. She watches your hands.*
+HANNE (she says). A Hearing costs the Exchange a day. It will cost it less than the Drawing not being held. The Exchange concurs, God help it.
+(check lore hard) (time 10) (Assert concurs(g_exchange).)
+OTHERWISE:
+HANNE (says the Assessor). The Exchange does not move for an argument, however well weighed. It moves for a deed. Do us one, and ask again.
+---
+// The Maskers: Pavane concurs for a face she has seen: one she cast, or one she was asked to cut for no one.
+SITUATION maskers-concurs with pavane
+> [id maskers_concurs] [if castTaken] [when warrantLive() and not concurs(g_maskers)] Ask Madame Pavane for the Maskers' concurrence, as one whose face is on her Wall
+MADAME (says the Fitter). I have your face, (beat) which is not a thing I say lightly.
+*She is not unkind.*
+MADAME. A woman should be willing to sign for a person whose face she holds. The Maskers concur. I shall want it on the record that I did not make you a mask for it.
+(time 10) (Assert concurs(g_maskers).)
+> [id maskers_pleaded] [unless castTaken] [when warrantLive() and not concurs(g_maskers)] Ask Madame Pavane for the Maskers' concurrence, and argue it
+PAVANE. The Maskers do not concur with a thing they have not made, (beat) but I take it that is a rule for a better kind of Hearing.
+*She signs.*
+MADAME. A face nobody wants. That is the work of the Wall: it is the only thing in Ombra that says every face is worth having.
+(check persuasion hard) (time 10) (Assert concurs(g_maskers).)
+OTHERWISE:
+MADAME PAVANE. A Bare who will not be cast, (beat) has not yet decided what a face is for.
+---
+// The calling and the sitting.
+SITUATION call-hearing
+> [id call_hearing] [if from day 6] [unless hearingHeld] [when at(chaplain, site) and warrantLive() and allConcur()] Call the Hearing of the Unseen
+*At the Third Bell of the afternoon the Chapel's doors are left open on the rain and the nave fills with faces: the Watch's hounds against one wall, the Exchange's herons and magpies against the other, and between them the Maskers in their grey half-masks, three hundred strong. Father Ansel stands before the lectern.*
+FATHER (he says). The Hearing of the Unseen, (beat) is called by the Warrant. It has been sixty-two years. Let it be heard.
+*And they look at you. They are all looking at you, and it is the oddest thing: it is the first time since you came down the road that a room full of Ombra has looked at you as at a person. The Registry door swings open behind you without a hand on it.*
+(time 120) (hearingHeld) (registryOpened)
+---
+SCENE ansel-hearing with chaplain
+> [id ansel_hearing] [once] [if warrantHeld] Ask Father Ansel what a Hearing is for
+FATHER (CONT'D). What is it for? For saying a thing in front of those it concerns.
+*The Chaplain rubs his eyes under the half-mask.*
+FATHER. In Ombra that is forbidden; it is what a mask is. So the Concord kept one room where it is not. Four times, in all the years it has stood.
+*He holds up a finger for each.*
+FATHER. Three Guilds must stand behind whoever calls it, so that no one party can use it on another. Is that a safeguard or a lock? I have asked myself for twenty years.
+*He lowers the hand.*
+FATHER. Both, I think.
+---
+// Laying the case: whom to Name. A Bare is not bound by Unfacing, and a Named man is Peck.
+SITUATION hearing-name-lacke
+> [id hearing_name_lacke] [if hearingHeld] [unless hearingLaid] [if you know lacke_unfaced] [if you know lacke_taxed] [when at(chaplain, site)] Lay the case against the Warden of Locks, and Name him
+*You say it. You say who was in the lamp-room, and what he said there, and whose name he said, and what he has been taking from the locks of Ombra for eleven years, and then you say his name, which a Bare may do. The nave makes a sound like a great many people breathing out. In the Drip by dusk they will be crying it, and every grudge of a decade will go looking for the house of Corvin Lacke. You have done to him what was once done to a man in the Hospice. It is not clear to you that it is not just.*
+(check persuasion fair) (time 30) (hearingLaid) (lackeNamedAtHearing) (Assert named(lacke).) (Assert roundDone(actor, r_lacke).)
+OTHERWISE:
+*You say it in the wrong order, or with the wrong word, or the proofs are not enough; and the Chaplain, who must be fair, says that the Hearing cannot hold a man on a Bare's say-so alone. Lacke is not Named. The Key will walk out of the Chapel on its own two legs, in daylight, in the face of a hundred people, and nobody will be able to say why.*
+(hearingLaid) (lackeSparedAtHearing)
+> [id hearing_spend_lacke] [if hearingHeld] [unless hearingLaid] [if you know lacke_unfaced] [if you know lacke_taxed] [when at(chaplain, site)] Lay the case, and offer the Warden of Locks a graceful Spending
+*You lay the case, but not the name. You say the Key is to be Spent, this night, with his mask in the Urn Hall and the Lock-tax paid back out of his own purse; that nothing else be said by anybody in this room; and that he walk out of the Chapel a cooper, or a clock-mender, with a face and a name nobody may say. You see his hands, in the herons' benches, stop moving. It is not mercy. It is the only thing in the whole city that costs him more than being Named: it takes the thing he had that was his own.*
+(check insight fair) (time 30) (hearingLaid) (lackeSpentAtHearing) (Assert roundDone(actor, r_lacke).)
+OTHERWISE:
+*He sees you coming, and speaks first, and the Hearing, which loves a man who speaks first, is on his side before you have drawn a breath.*
+(hearingLaid) (lackeSparedAtHearing)
+> [id hearing_spare_lacke] [if hearingHeld] [unless hearingLaid] [when at(chaplain, site)] Say nothing of the Warden of Locks, and lay only the Registrar's death
+*You tell the Hearing only what is certain: that the Registrar died of her heart, and that her mask was put straight by a frightened hand. It is all quite true. It is received with the relief of a very large room that has been told it may go home. Somewhere on the Warden's bench a pen is put down. You can hear it.*
+(time 20) (hearingLaid) (lackeSparedAtHearing)

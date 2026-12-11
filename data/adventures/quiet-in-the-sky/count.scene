@@ -1,0 +1,53 @@
+---
+cast: lq_herald (Ulpian Sarre), lq_lancers (Sarre's lancers)
+id: larum
+title: The Quiet in the Sky
+---
+SITUATION lq-tokens at halt_cross
+[if lq_herald is at banner_lanes] [when haltStands()] *On Trophy Row the swapping has changed. Nobody will trade the little notched tokens. They are carried in fists, and looked at, and put away again.*
+---
+SITUATION lq-marched-halt at banner_lanes
+[if lqMarched] [when haltStands()] *A third of the banner tents in the lanes stand empty, their flaps tied back. On each tent-pole someone has cut twelve notches.*
+---
+SITUATION lq-marched-larum at larum_street
+[if lqMarched] *Larum heard boots on the Pass the night of the Testing: a long column, going down, very quiet. Nobody in the street will say what they saw. Every door has salt across its sill.*
+---
+// Or give them an ending of their own: Halvard taken off his bier, the Field has seen a death that was not sold.
+EVENT lq_halvard_answers when not state(halvard, lying) and at(lq_herald, banner_lanes) and not lqHeraldGone(party)
+(lqHeraldGone) (Retract at(lq_herald, banner_lanes).) (Retract at(lq_lancers, banner_lanes).)
+---
+SITUATION lq-halvard-answered at banner_lanes
+[if lqHeraldGone] [unless lqMarched] [unless halvard is lying] [when not dead(lq_herald)] *The herald's tokens lie in the trodden snow of the lanes. After Halvard went, nobody wanted one; Sarre counted the tents twice, and went down.*
+---
+SCENE lq-carry with lq_herald
+> [id lq_carry] [once] [unless lqHelped] [when befell(company_sworn_ash)] Carry Sarre's tokens to the halls for the Ash
+*Sarre fills your pack with tokens and counts out silver for the trouble. 'Living hands,' he says. 'They trust what steams.'*
+(lqHelped) (4 gold more)
+---
+SITUATION lq-helped-known at morrow_yard
+[if lqHelped] *Mab Treloar is sparring with nobody and will not look round. A token lies on the chopping block, split neatly in two.*
+---
+SITUATION lq-broken at hark
+[when befell(ash_broken)] *Behind Bet Garside's bar, on a nail, hangs a little wooden token with twelve notches. 'Came down off the Pass on its own,' she says. 'In the thaw.'*
+---
+SITUATION lq-triumph at pass_foot
+[when befell(ash_triumphs)] *Grey lancers keep a post at the foot of the Pass, with a brazier and a slate. They write down who goes up, and nobody comes down.*
+---
+SCENE lq-ri-bet with bet
+> [id lq_ri_bet] [once] [unless lqSheepskin] [when befell(company_sworn_ri)] Tell Bet Garside the company is sworn to the Rì
+BET (and laughs). The King in the West. My grandmother would have curtseyed.
+*She curtseys, rather well, and pushes a parcel of bread and dripping across the bar.*
+BET. For the White. It's cold for kings up there.
+(lqSheepskin) (Increase quantity(actor, rations) by 2.)
+---
+SCENE lq-ash-nance with nance
+> [id lq_ash_nance] [once] [unless lqNanceShut] [when befell(company_sworn_ash)] Tell Nance Pellett the company is sworn to the Ash
+*Nance goes on kneading. When she has finished the loaf she covers it with a cloth, as if from weather.*
+NANCE. There's no bread today. There's no bread for you any day.
+(lqNanceShut) (Assert refusesService(nance, actor).)
+---
+SCENE lq-tally-saltash with saltash
+> [id lq_tally_saltash] [once] [if you hold ash_tally] [unless lqSaltashCounter] Show Old Saltash the Ash's tally-board
+*Saltash turns it over, and over again, and lays it on two helms in front of his blanket.*
+OLD (with enormous satisfaction). A counter. Nine hundred years, and now I am a shop.
+(lqSaltashCounter) (Spend ash_tally from actor.)

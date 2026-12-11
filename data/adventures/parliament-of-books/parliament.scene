@@ -1,0 +1,39 @@
+---
+cast: housebook (the Annery Housebook), canto (the Second Canto of the Lantern-Bearers), hornbook (Dame Tibbet's Primer), physick (Mother Orme's Physick)
+id: calamy
+title: A Parliament of Books
+description: The Parliament of the Bound in session on the floor of the Roll: the order paper, the putting of a clause, the poll, the walking out, the seal; and what stands at the Kindling if nothing is sealed.
+---
+SITUATION order-paper at chamber
+[id order_paper] [when not colophonSealed(chamber)] *THE ORDER PAPER. Seated: {seated(chamber)}. Of the Sleep: the Sewing of all, {support(sew_all)}, the Sleep by leave, {support(sew_leave)}, the Unsewing, {support(sew_none)}. Of the Fire: no burning but by leave, {support(fire_leave)}, burning only by judgment, {support(fire_plea)}, the Censors' discretion, {support(fire_free)}. Of the Reading: the Lyceum's Rounds, {support(read_rounds)}, reading by request, {support(read_asked)}, no reading owed, {support(read_none)}. Of the Door: the Founders' door only, {support(door_shut)}, Crake's door under licence, {support(door_licensed)}, open doors, {support(door_open)}. Four carry, or three and the clerk.*
+[id carried_sew_all] [when sealed(sew_all)] *Carried, of the Sleep: the Sewing of all.*
+[id carried_sew_leave] [when sealed(sew_leave)] *Carried, of the Sleep: the Sleep by leave.*
+[id carried_sew_none] [when sealed(sew_none)] *Carried, of the Sleep: the Unsewing.*
+[id carried_fire_leave] [when sealed(fire_leave)] *Carried, of the Fire: no burning but by leave.*
+[id carried_fire_plea] [when sealed(fire_plea)] *Carried, of the Fire: burning only by judgment.*
+[id carried_fire_free] [when sealed(fire_free)] *Carried, of the Fire: the Censors' discretion.*
+[id carried_read_rounds] [when sealed(read_rounds)] *Carried, of the Reading: the Lyceum's Rounds.*
+[id carried_read_asked] [when sealed(read_asked)] *Carried, of the Reading: reading by request.*
+[id carried_read_none] [when sealed(read_none)] *Carried, of the Reading: no reading owed.*
+[id carried_door_shut] [when sealed(door_shut)] *Carried, of the Door: the Founders' door only.*
+[id carried_door_licensed] [when sealed(door_licensed)] *Carried, of the Door: Crake's door under licence.*
+[id carried_door_open] [when sealed(door_open)] *Carried, of the Door: open doors.*
+---
+// Whatever is unsettled at the seal, or at the Kindling, falls to the Speaker's motion: the Recall.
+EVENT default_sleep when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_sleep)
+(Assert sealed(sew_all).) (Assert decided(art_sleep).) (Assert byDefault(art_sleep).)
+---
+EVENT default_fire when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_fire)
+(Assert sealed(fire_leave).) (Assert decided(art_fire).) (Assert byDefault(art_fire).)
+---
+EVENT default_reading when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_reading)
+(Assert sealed(read_rounds).) (Assert decided(art_reading).) (Assert byDefault(art_reading).)
+---
+EVENT default_door when (colophonSealed(chamber) or kindlingCome(ashpit)) and not decided(art_door)
+(Assert sealed(door_shut).) (Assert decided(art_door).) (Assert byDefault(art_door).)
+---
+EVENT members_home when colophonSealed(chamber) and sits(?m)
+(Retract sits(?m).)
+---
+EVENT session_after when colophonSealed(chamber) and at(housebook, chamber)
+(housebook to hb_kitchen) (canto to draft_fields) (hornbook to foxing_deep) (physick to orme_garden) (catalogue to reading_room)

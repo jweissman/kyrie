@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DeclaredLines, MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneNames, SymbolTable,
   VocabularyContext, type Vocabulary } from 'kyr-lang';
 import { KyrDeclarations as K } from '../../scripts/scene-raise/kyr-declarations';
+import { RaisedActs } from '../../scripts/scene-raise/raised-acts';
 import { RaisedPages } from '../../scripts/scene-raise/raised-pages';
 import { SceneRaise } from '../../scripts/scene-raise';
 
@@ -56,6 +57,26 @@ describe('the raise writes what its lowering reads', () => {
     expect(scene).toContain('TAVI. I buy food.');
     expect(lowered(scene)).toContain('Person lc_factor "Tavi, the Ferryman\'s factor" nowhere {');
   });
+  it('finds a speaker by a part of a punctuated cast alias', () => {
+    const scene = `---\nid: m\ntitle: M\ncast: tolley (Mr. Edwin Tolley)\n---\n`
+      + `SCENE study with tolley\nEDWIN. The line is mine.\n`;
+    const names = SceneNames.of([{ file: 'm.scene', front: { cast: 'tolley (Mr. Edwin Tolley)' }, pages: [],
+      lead: [] }]);
+    expect(names.speaker('EDWIN')?.id).toBe('tolley');
+    expect(() => SceneLowering.texts([{ file: 'm.scene', text: scene }], phrases)).not.toThrow();
+  });
+  it('does not bind a descriptive speaker to another cast member with the same part', () => {
+    const kyr = '  Person clerks "the Clerks of the Bronze Citadel" at gate {\n'
+      + '    Role "the administration".\n'
+      + '    Greets "\'Name?\' says the first. \'You are not on the list,\' says the second.". }\n'
+      + '  Person canto "the Second Canto" at fields { Role "a book". }';
+    const cast = SceneNames.of([{ file: 'k', front: {}, pages: [], lead: [{ kind: 'fence', line: 0, lines: 0,
+      text: kyr }] }]);
+    const page = RaisedPages.raise(K.split(`Module m "M" {\n${kyr}\n}`).declarations[0]!, cast)!;
+    expect(page.lines).toContain("CLERKS (says the first). Name?");
+    expect(page.lines).toContain("CLERKS (says the second). You are not on the list.");
+    expect(page.lines.join('\n')).not.toContain('THE SECOND.');
+  });
   it('a saying tagged by a name the world fills in ({steward}) is kept narration, not cued', () => {
     const cast = SceneNames.of([{ file: 'k', front: {}, pages: [], lead: [{ kind: 'fence', line: 0, lines: 0,
       text: 'Person steward "the steward of the Owls" at yard { Role "a steward". }' }] }]);
@@ -64,6 +85,10 @@ describe('the raise writes what its lowering reads', () => {
     const scene = page.lines.join('\n');
     expect(scene).not.toContain('{STEWARD}');
     expect(scene).toContain("*'A face at night,' says {steward}, and his hand is on the key-ring.*");
+  });
+  it('pays one person with one continuous phrase, not a debit and a second credit', () => {
+    expect(RaisedActs.raise('Decrease quantity(actor, gold) by 6. Increase quantity(jonah, gold) by 6.',
+      'actor', ['quantity(actor, gold) >= 6']).acts).toEqual(['(pay jonah 6 gold)']);
   });
   it('a topic put once only keeps it as its guard, and lowers to it (OR-7828)', () => {
     const scene = raised('  Topic rags with aubrey "Ask about the rags" when knows(party, f_rags) and not out(party) '

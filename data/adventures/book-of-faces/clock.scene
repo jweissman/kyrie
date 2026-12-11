@@ -1,0 +1,36 @@
+---
+id: ombra
+title: The Book of Faces
+---
+CHAPTER day_one: The Gate of Strangers when begun() and day(clock) == 1
+*The Third Bell rings across the water as you come down the last of the delta road, and all along the Customs Steps people are putting their faces on.*
+---
+CHAPTER day_two: The Fitting when day(clock) == 2 and hour(clock) >= 6
+*The second morning of the Novena. The rain has settled in the way a tenant does.*
+---
+CHAPTER day_three: The Deepening when day(clock) == 3 and hour(clock) >= 6
+*The rain doubles. In the Drip they are putting boards across the bottom steps and calling it the Deepening, as if it were an honour.*
+---
+CHAPTER day_four: The Tally when day(clock) == 4 and hour(clock) >= 6
+*The fourth day. The Rain-Wives' hall has put a lamp in its window, which it does only when it has something to say.*
+---
+CHAPTER day_five: The Swap when day(clock) == 5 and hour(clock) >= 6
+*The fifth day of the Novena, the day of the Swap. Everyone in Ombra is carrying a spare face in a bag, and looks as if they have been told a joke they have not yet understood.*
+---
+CHAPTER day_six: The Flood when day(clock) == 6 and hour(clock) >= 6
+*Grey water stands in the cisterns' mouths and the gutters of the Drip run uphill. The Hearing of the Unseen may be called today, if anyone dares to call it.*
+---
+CHAPTER day_seven: The Dinner of Spoons when day(clock) == 7 and hour(clock) >= 6
+*The seventh day. Quiet Hill has opened its shutters, which it does once a year, to be seen being quiet.*
+---
+CHAPTER day_eight: The Strike when day(clock) == 8 and hour(clock) >= 6
+*The eighth day. There is the sound of a great many people not doing something.*
+---
+CHAPTER day_nine: The Drawing when day(clock) == 9 and hour(clock) >= 6
+*The ninth morning, and the Dead Letter Office's chimney is already smoking. At dusk the Urn Hall opens, if there is anyone left with the right to open it.*
+---
+EVENT meets when addressed(?p, party) and not met(?p)
+(Assert met(?p).)
+---
+EVENT followers_keep_up when following(?x, party) and at(party, ?p) and not at(?x, ?p)
+(Assert at(?x, ?p).)

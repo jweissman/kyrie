@@ -1,0 +1,38 @@
+---
+id: corrow
+title: The Road the Star Came Down
+description: Act V, the Road the Star Came Down: beyond the gates of being, where nothing is woven of the prima materium, and a woman has been thinking of elsewhere for ninety years.
+---
+EVENT name_finds_body when (unsaidSent(margin) or unsaidCrossed(margin)) and not reunited(beyond)
+(Assert reunited(beyond).)
+---
+PERSON nail: the Nail, at nail_wake
+Role "the Varakiiri that fell on the Corrow, one thought behind the jewel". Peaceable.
+---
+// Wenna Coyle, aged a hundred and fifty-nine, who has thought of nothing but elsewhere for ninety years.
+PERSON wenna: the old woman at the end of the road, at wennas_stop
+Role "an old woman holding something that lights her hands". Ancestry human. Peaceable.
+State keeping "An old woman stands at the very end of the road, where it stops at nothing, with her two hands cupped round something that lights them from inside: something the size of a child's fist, with nine faces. She is very old, older than anyone should be, and she is not looking at you, or at anything. Her lips are moving. She is saying, over and over, the way the Strays say their syllables: elsewhere, elsewhere, elsewhere.".
+State herself "Wenna Coyle stands at the end of the road with the Hush in her hands and her lens in her pocket, and looks at you, and her face goes through hope, and then through caution, and stops there.".
+---
+EVENT home_marked when endedOne(beyond) and carries(party, absence) and not mountainHome(beyond)
+(Assert mountainHome(beyond).)
+---
+// The places afterwards, told wherever the company stands there, in a world that goes on.
+SITUATION after-home-socket at socket_south
+[when mountainHome(beyond)] *The south shore of the Socket has a mountain on it, tilted a little, with its terraces whole and its washing out. Children are being told not to climb the rim, and are climbing it. A ferryman has a boat tied to the foot of a stair that goes up into a cloud of someone else's cooking.*
+---
+SITUATION after-home-wagons at wagons
+[id after_home_wagons] [when mountainHome(beyond)] *The horseshoe of Hornwake has stopped being a horseshoe: the wagons are drawn in a ring, as people draw them who mean to stay. The horn is cold and a hen is sitting on it. Nobody asks the hen to move.*
+[id after_one_wagons] [when endedOne(beyond) and not mountainHome(beyond)] *Hornwake has pulled its wagons into the shade of the mountain and is already complaining about it. The shade is the only thing the Corrow has not had to share before.*
+---
+SITUATION after-given-green at keld_green
+[id after_given_green] [when endedGiven(beyond)] *The sinkhole green is quiet. Half of Keld has gone up to Wendhead to look at the houses in the field. The other half is sitting on the doorsteps, very upright, watching the road.*
+[id after_none_green] [when endedNone(beyond) and namedStrays(keld)] *The green has chairs on it again, and the chairs have people in them. The three who were Strays are called by their names across it, over and over, by children who like the sound.*
+[id after_none_green_loose] [when endedNone(beyond) and not namedStrays(keld)] *There are people on the green who do not know whose chair they were taken from. Mother Saska is going among them with a pencil, writing names on their sleeves, and making a face at each.*
+---
+SITUATION after-followed-square at well_square
+[when endedFollowed(beyond)] *In the well square at Wendmouth the grave-callers have come in off their rounds and are standing in a ring reading a list. It is a list of names that are not on any stone. A Keld girl is holding the paper, and does not read it any faster for being watched.*
+---
+SITUATION after-given-hightown at rim_walk
+[when endedGiven(beyond) and not crashed(hightown) and not lost(hightown)] *Hightown hangs lower than it did, and the net-menders have stopped looking at the lake. They are looking north-east, where eight stars are not moving together.*

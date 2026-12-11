@@ -1,0 +1,16 @@
+---
+id: calamy
+title: A Parliament of Books
+description: The realms beyond the Commonplace that its doors open on: the Bronze Citadel, the furnace-city of the damned on the plane of Cthelll, which is administered; and the lowest terrace of the Mount of the Exalted, whose libraries are of true books.
+---
+PERSON clerks: the Clerks of the Bronze Citadel, at cthelll_gate
+Role "the administration of the damned". Species fiend. Level 6. Numbers 2. Peaceable. Pronouns they.
+Manner stoic.
+*Two clerks at the nearest counter look up together. They are tall, and very thin, and grey, and the pens in their long hands are lit at the nib like tapers.*
+TWO (says the first). Name?
+CLERKS (says the second) (turning a page). You are not on the list. That can be corrected.
+---
+PERSON terrace_librarian: the Librarian of the First Terrace, at celestia_terrace
+Role "a keeper of true books". Species deva. Level 9. Peaceable. Pronouns they. Manner compassionate.
+*Someone tall in a grey that is nearly white is shelving a book at the end of the terrace, without hurry, and turns, and is glad to see you, as if you were a book they had been meaning to read.*
+LIBRARIAN (they say). You came up through the white one. It doesn't open for many. Sit, if you like. Nothing here is urgent.

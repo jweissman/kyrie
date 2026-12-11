@@ -1,0 +1,6 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+EVENT word_old when bookClosed() and not stale(word)
+(Assert stale(word).)

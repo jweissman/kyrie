@@ -8,3 +8,15 @@ This branch is a deliberately traditional adventure romance: visible treasure, c
 - Returning a heavy bell is holding one item, not a carrying problem shared by the company. Expedition logistics deserve a later proof slice, not a special case.
 
 The inscription opens the prison, the prisoners identify the spellbook, the book teaches usable magic, and the returned bell changes Orlane. None is decorative talk leading nowhere.
+
+## Phase II, 10 December
+
+- A rescue bargain can reuse ordinary `Action`, `Resolve` state and the screen's
+  states; no combat resolver was added. Saint Arda's clue now changes who may be
+  hurt before the dragon fight begins.
+- The three rescued treasure-seekers are still one group. The language's
+  `Rescue` semantics remain missing, so their release, travel and bell-carrying
+  are expressed by a relation, a world move and an ordinary item transfer.
+- A spared dragon is mechanically distinct from a dead one at the ending, but
+  the ordinary take action can still put the hoard in play. Deeper ownership and
+  theft semantics remain outside this slice.

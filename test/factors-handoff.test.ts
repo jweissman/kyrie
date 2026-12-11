@@ -51,6 +51,27 @@ describe('the factor who buys old bronze', () => {
     expect(s.campaign.module.entities.some(e => e.id === 'plowwater__carter')).toBe(false);
   }, 240000);
 
+  it('carries Cavel\'s choice into Bell Landing without making a second witness', async () => {
+    const { w, s, frontier } = await World.start('a1');
+    const town = (w.report.placements.find(p => p.scenario === 'factors')!.bindings as { town: string }).town;
+    await GeneratedWorld.travel(s, `${town}_taproom`);
+    await World.choose(s, /Ask Brother Cavel what the rubbing came off/);
+    await World.choose(s, /Ask Cavel where the pieces went/);
+    await World.choose(s, /Tell Cavel to go with you to Bell Landing/);
+    expect(World.holds(s, 'knows', 'party', 'factors__cavel_returns')).toBe(true);
+    await GeneratedWorld.travel(s, 'gate_borrowedbell');
+    await frontier.expand(s.campaign);
+    expect(s.campaign.module.entities.some(e => e.id === 'factors__cavel')).toBe(true);
+    expect(s.campaign.module.entities.some(e => e.id === 'pborrowedbell__cavel_returns')).toBe(false);
+    const entry = PlayerView.choices(s.campaign).find(x => x.choice.id.startsWith('go(')
+      && x.choice.id.includes(',pborrowedbell__'));
+    if (!entry) { throw new Error('No road into Bell Landing'); }
+    await s.leg(entry.choice.id);
+    await GeneratedWorld.travel(s, 'pborrowedbell__square');
+    const choices = PlayerView.choices(s.campaign).map(x => x.choice.name);
+    expect(choices.some(name => /what Cavel's return frees her from/.test(name))).toBe(true);
+  }, 240000);
+
   it('takes the Long Man\'s bronze off the barge, ships it south while the company is away, and puts it in Halm\'s tray', async () => {
     const { w, s, frontier } = await World.start();
     const j = Journey.of(s);

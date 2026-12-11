@@ -1,0 +1,20 @@
+Module eelbell_deepened "The Eel Bell, deepened" {
+  Spec borrowed_mark "Cavel's two clues give Sount a use for the Grandam's old ownership" seed "eelbell-borrowed-mark" {
+    Put party at green.
+    Given knows(party, bell_borrowing).
+    Given knows(party, bell_road).
+    Play "Show Sount Cavel's rubbing".
+    Expect grandamBorrowed(party).
+  }
+
+  Spec voices_compared "the cradled Grandam becomes an instrument in the tuning puzzle" seed "eelbell-voices-compared" {
+    Put party at gate_foot.
+    Put bell at gate_foot.
+    Put grandam at gate_foot.
+    Given state(bell, bare).
+    Given state(grandam, cradled).
+    Given knows(party, hum_known).
+    Play "Strike the new bell beside the Grandam's cradled lip".
+    Expect grandamCompared(party).
+  }
+}

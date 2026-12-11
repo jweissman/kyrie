@@ -1,0 +1,156 @@
+---
+cast: nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+// ── The people of the Chapel ──────────────────────────────────────────────────────────────────────────────────────
+// Father Ansel keeps the Chapel and has heard its confessions for forty years behind a veil. Two days before she died
+// the Registrar confessed to him, and he cannot say what it was; and an hour before she died he stood in the nave
+// and heard a man in the lamp-room say her name aloud. He has said nothing since. He is kind, and afraid, and ashamed of both.
+PERSON chaplain: Father Ansel, at nave
+Role "the Hearer of the Chapel of the Bare Face". Ancestry human. Peaceable. Pronouns he.
+Manner compassionate.
+*A tall stooped man of sixty-four in a grey coat looks up, with the tilt of the head of someone who has spent his life listening through a grille and has not learned to stop. He has hands like a boatman's, and the ink-stain of the Chapel's ledger up the side of one.*
+FATHER ANSEL. The Chapel is open. It is always open. I am sorry that it has not much to give, this week.
+AGAIN:
+*Father Ansel looks up from the lamps, and then at the place where your face is, and then at a point slightly to the left of it, out of kindness.*
+---
+PERSON ch_verger: Jonas Heddle, at nave
+Role "the Chapel's verger". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+*A broad man in a brown apron stands on a stool with a taper, pushing a wick up into a lamp with the care of someone forcing a cork. He does not look round.*
+JONAS HEDDLE. Mind the floor by the lamp-room door. Father says leave it. I've swept round it nine days and I don't know what I'm sweeping round.
+AGAIN:
+*Jonas Heddle, on his stool, says to the lamp,*
+JONAS. Mind the floor.
+---
+PERSON ch_corrow: Mistress Odell, at nave
+Role "the choir-mistress, who rehearses the Nineteen Offices". Ancestry human. Peaceable. Pronouns she.
+Manner acerbic.
+*A thin woman with a tuning-fork and a voice like a drawn nail stands in front of nine children in grey smocks, and does not turn. 'From the Locks,' she says to them. 'Again. From the Locks.' To you, over her shoulder, with no change of tone: 'If you are going to stand there, stand there quietly.'*
+AGAIN:
+MISTRESS ODELL (to the children, and then to you). From the Locks, (beat) Quietly.
+---
+PERSON ch_choir: the children of the choir, at nave
+Role "the nine children of the Chapel's choir, in grey smocks". Ancestry human. Numbers 9. Peaceable.
+Pronouns they. Manner cheerful.
+*Nine children in grey smocks stand in a row facing the Registry doors and sing, in the flat voice of children who have been told that the melody is not the point, the Nineteen Offices of Ombra. They sing the Treasurer and the Warden of Locks, the Master of Measures; and then there is a gap in the row of faces as wide as a door, and they go on, bravely, with the Physician-General.*
+AGAIN:
+*The children look at you sideways without moving their heads.*
+---
+THING lamp_table: the lamp-table, at lamp_room
+AS-FOUND. A long table of black oak for trimming wicks, scarred with the rings of cups, with a high-backed chair at its head and a plain visitor's chair pulled out in front of it, square, as for someone who was expected. Wax has run over the table's edge in long falls and set, layer on layer, like candlework on a cake.
+---
+THING ch_tapers: three candle-stubs in the visitors' holders, at lamp_room
+AS-FOUND. Three iron holders stand in a row on the table's end, and in each the stub of a taper: one burned very low, one hardly at all, one halfway.
+---
+THING ch_hooks: the mask-hooks by the door, at lamp_room
+AS-FOUND. Two iron hooks by the bier-room door, where a visitor might hang a mask who had been asked to be received bare. One is worn bright. On the other, a thread hangs.
+---
+THING ch_floor: the floor by the door, at lamp_room
+AS-FOUND. The boards by the door are cleaner than the rest of the floor. Somebody has swept here, once, and then been stopped.
+---
+THING ch_under: the dark under the lamp-table, at lamp_room
+AS-FOUND. Under the table, where the wax has run down the leg in a long fall and pooled on the boards, the dark is thicker than it need be.
+---
+THING ch_cord: a cut end of white silk cord, at lamp_room
+AS-FOUND. At the foot of the high-backed chair lies a short end of white silk cord, cut clean, with a flat black knot at one end.
+---
+SITUATION ch-hooks-look at lamp_room
+[id ch_hooks_look] [unless you know serene_saw] [when tried(ch_hooks, looking)] *The thread on the second hook is red-gold, silk, the thickness of a hair, and looks like something torn from the edge of a ribbon. It has nothing to say that you can find.*
+[id ch_floor_look] [unless you know ch_cooper] [when tried(ch_floor, looking)] *Between two boards, where the broom did not go, there is a little pale grit: wood, or what was once wood.*
+[id ch_under_look] [unless you know ch_child] [when tried(ch_under, looking)] *Wax lies in a flat white pool on the boards beneath the table, and in its skin there is a mark you take at first for a dropped glove.*
+[id ch_table_look] [unless you know ch_glove] [when tried(lamp_table, looking)] *Along the table's edge at the head, in the layers of old wax, there is a scratch: four small points in a row, each cut deep, close as the teeth of a comb.*
+[id ch_cord_look] [unless you know ch_knot] [when tried(ch_cord, looking)] *A silk cord with a flat black clerk's tape tied round one end. It might be nothing; it is the sort of thing a room has.*
+[id ch_evening_known] [if you know ch_evening] *You know the room now. The visitor's chair is a clerk's chair, the table a Warden's, the doorway a cooper's, and the dark under the table a child's, and you cannot look at any of them without seeing the person who was there.*
+---
+SITUATION ch-body-laid at chapel_steps
+[id ch_body_laid] [if ch_body is at chapel_steps] [when publicHours()] *Under the lee of the third step, where the water stairs begin, a long shape lies in a grey Hospice sheet, tagged NINE, with the rain running off it in lines. The masked people on the steps have arranged themselves so that none of them is standing within a yard of it.*
+[id ch_body_night] [if ch_body is at chapel_steps] [when privateHours()] *Someone has put a saucer with a stub of tallow on the step by the sheet, and the rain has put it out.*
+[id ch_body_gone] [if ch_buried] [unless ch_body is at chapel_steps] *The lowest step is clean, and a darker patch where the sheet lay is already going pale.*
+---
+EVENT ch_porter when day(clock) == 4 and hour(clock) >= 6 and at(ch_body, chapel_steps) and not ch_buried(party) and not ch_cuffed(party)
+*At first light a Hospice porter in a cape comes down the Chapel steps with a hand-barrow and does what the Concord's usage asks: he tips the stranger off the bottom step into the Cuff, tag and all, as one empties a bucket, and walks away. No one on the steps looks up. Father Ansel stands in the Chapel door in his veil, and does not move, and does not speak.*
+(Retract at(ch_body, chapel_steps).) (ch_cuffed)
+---
+EVENT ch_reeds_float when day(clock) >= 6 and ch_burial_way(party) == 2 and not ch_firm(party) and not ch_floated(party)
+*On the sixth day, in the Flood, a reed-cutter finds a grey sheet at the edge of the Heronry, tagged NINE, as clean as a pebble, and without a word fetches it back to the Hospice by the water-gate, on a hurdle. The Hospice porter will tip him in the Cuff tomorrow. It is not your fault, and it is.*
+(ch_floated)
+---
+EVENT ch_cry_heat once when ch_name_cried(party) and masked(party)
+*A domino of the Watch has come up the steps, and stands looking at you, and writes something, and goes away. A name said aloud by a masked face is a name said aloud, and the Watch has no way to tell a stranger's from a neighbour's. It will count it.*
+(Increase heat(party) by 1.)
+---
+SITUATION ch-candle-steps at chapel_steps
+[if ch_name_cried] [when privateHours()] *On the lowest step, in a saucer, a taper burns for Edric Salt; and another has been lit from it beside it. Nobody is there. The rain has not got them out.*
+---
+SITUATION ch-candle-nave at nave
+[id ch_candle_nave] [if ch_name_cried] [when publicHours()] *Someone has hung a plain oval of unpainted wood on the wall of the nave, among the rest, with a ribbon on it, and written nothing on it at all.*
+// ── The Offices the children forget ───────────────────────────────────────────────────────────────────────────────
+// The Chapel's choir rehearses the Nineteen Offices for the ninth night. Every child forgets the Assessor of Weights,
+// whose Office is the Pound and is addressed by it, and so has no line of its own; the litany goes from the Key to
+// the Measures in a gap like a missing tooth. Mistress Odell has tried everything except noticing.
+[id ch_choir_rehearsal] [if ch_choir is at nave] [unless ch_choir_ready] *The children sing the Offices in the flat voice of a drill: the Treasurer, the Warden of Locks, the Key, the Master of Measures; and in the place between the Key and the Measures, where the Assessor of Weights should be, there is a rest of exactly the length of a held breath. The smallest of them moves her lips on it, hopefully, and gives up.*
+[id ch_choir_ready_scene] [if ch_choir is at nave] [if ch_choir_ready] *The children sing the Offices from the Treasurer to the Registrar, all nineteen, and the Pound comes in its place between the Key and the Measures, short, a quarter-beat, and the smallest of them takes it on the nose. Mistress Odell does not look up from her fork.*
+---
+SCENE ch-corrow-gap with ch_corrow
+> [id ch_corrow_gap] [once] [if masked] [if ch_corrow is at nave] [unless ch_corrow_asked] [when publicHours()] Ask Mistress Odell why the children skip a line of the litany
+*'They don't skip it.' She strikes the fork on the pulpit. 'They have never been taught it. The Assessor of Weights is the Pound. The Offices are addressed by their masks, and the Pound is a thing a child can hold in her hand and has never seen. They are asked to sing a Pound.' She stops. 'Nobody has been able to tell me what it sounds like, and I am not a woman to guess. The Drawing is in nine days. The Offices sing to the Urn; an Office that is not sung is not, I am told, strictly drawn.'*
+(ch_corrow_asked) (learn ch_litany_gap)
+---
+SITUATION ch-teach-pound with ch_corrow
+> [id ch_teach_pound] [if ch_corrow_asked] [unless ch_choir_ready] "Tell the children what a Pound is: an ounce short, and everyone knows it"
+*You tell them what the Pound is: that it is a lump of brass in a locked room, and has been wrong, to anyone who has weighed against it, since before their grandmothers. That the bakers curse it, and love it, and it is short by a very little. 'So the Pound is a short beat,' says the smallest one, at once. 'A quarter.' Mistress Odell strikes the fork on the pulpit, and it does not make a noise she approves of, and the children sing the whole of the Offices from the Treasurer to the Registrar without a gap, and she says nothing for a long moment. 'A quarter,' she says, as though it had been her own idea.*
+(check lore fair) (time 6) (ch_choir_ready) (learn ch_pound_sung)
+OTHERWISE:
+*You explain it, and it is an explanation: weights, and measures, and a standard. The children listen with the faces of children being told how much their dinner cost. The smallest of them says, 'Is it big?', and Mistress Odell says 'From the Locks,' and they sing the gap again.*
+> [id ch_sweeten_choir] [if ch_corrow_asked] [unless ch_choir_ready] Promise the children honeyed almonds from the Row, if they get through the Offices once without a gap
+*Nine faces turn to you with a unanimity the Offices have never got from them.*
+MISTRESS ODELL (without waiting). Anyone who does it without a gap, (beat) may name what is in the bag.
+*They do it on the third try, with the Assessor sung as a gasp, and the smallest, who has been shown the Pound as a thing you gasp at, gasps it so hard she is sick in the font. It is not what she meant. It is correct.*
+(time 3) (pay 2 gold) (ch_choir_ready) (learn ch_pound_sung)
+---
+// ── Later effects ─────────────────────────────────────────────────────────────────────────────────────────────────
+// What the Chapel does for a company that has been kind in it, and what it learns of one that has not.
+SITUATION ch-ansel-warm at nave
+[if chaplain is at nave] [if ch_ansel_trusts] [when publicHours()] *Father Ansel, when he sees you come in under the arch, inclines his veil to you, which is an honour: he does it to the lamps.*
+---
+SCENE ch-ansel-thanks with chaplain
+> [id ch_ansel_thanks] [once] [if masked] [when publicHours() and ch_burial_way(actor) == 1] Thank Father Ansel for the stole
+FATHER (CONT'D). There is nothing to thank.
+*He lowers his voice below the nave's.*
+FATHER. I should like it entered somewhere, in a hand that is not mine, that for one hour on the ninth day of the Novena a man called Edric Salt was buried with an office read over him by someone who knew his name. The ledger is for the Chapel's own. I shall put it in the margin, in pencil. A margin is a thing the Concord does not regulate.
+---
+// ── What became of them ───────────────────────────────────────────────────────────────────────────────────────────
+EVENT ch_fate_stranger_rite once when newsHour() and ch_burial_way(party) == 1
+*Of Edric Salt, a chandler of Wennick: he is in the Cuff off the Chapel steps, with an office read over him by someone who had his name, and the Chaplain has written it in pencil in the margin of the Chapel's ledger, where the Concord does not look.*
+---
+EVENT ch_fate_stranger_reeds once when newsHour() and ch_burial_way(party) == 2 and not ch_floated(party)
+*Of Edric Salt, a chandler of Wennick: he lies in the Heronry on the ground a heron stands on, with a card in his boot. The reeds have come over him. The herons stand there for no reason that anyone can give.*
+---
+EVENT ch_fate_stranger_floated once when newsHour() and ch_floated(party)
+*Of Edric Salt, a chandler of Wennick: the reeds gave him up in the Flood, and the Hospice porter tipped him into the Cuff on the seventh morning, as the usage required. Somebody had dug him a grave; and it is true that he was not nobody for a little while.*
+---
+EVENT ch_fate_stranger_ferry once when newsHour() and ch_rill_carried(party) and ch_burial_way(party) == 3
+*Of Edric Salt, a chandler of Wennick: Rill Ketch took him past the bar on the ebb, and the ferrymen are said to have cried his name from the Gull's stern as the boat went out, in turn, quietly. She has told nobody that she did, and the Gulls have not forgotten.*
+---
+EVENT ch_fate_stranger_cuffed once when newsHour() and ch_cuffed(party)
+*Of the dead stranger on the Chapel steps, called Nine: the porter tipped him into the Cuff on the fourth morning, and the Chapel's door stayed open on the nave, and nobody ever learned what was in his boot.*
+---
+EVENT ch_fate_name once when newsHour() and ch_name_cried(party)
+*Of the name cried on the Chapel steps: it is said in the Drip, by people who were not there, that on the ninth day a name was shouted in the open and nobody was Named for it, and that this is the only time anyone in Ombra has heard it.*
+---
+EVENT ch_fate_choir_sung once when newsHour() and ch_choir_ready(party)
+*Of the children of the Chapel's choir: they sang the Nineteen Offices at the Drawing without a gap. The Pound came in a quarter-beat short, as it should, and the Assessor's mask, in the front row, was seen to flinch, and then to nod. Mistress Odell has been told by someone that it was the best she has ever done, and has said it was adequate.*
+---
+EVENT ch_fate_choir_gap once when newsHour() and not ch_choir_ready(party)
+*Of the children of the Chapel's choir: they sang the Nineteen Offices at the Drawing with a gap between the Key and the Measures the width of a door, and the city, which had not been told, assumed it was part of the form.*
+---
+EVENT ch_fate_jonas once when newsHour() and ch_jonas_helped(party)
+*Of Jonas Heddle, the Chapel's verger: he has swept the lamp-room floor, at last. Father Ansel stood in the door while he did it and did not say a word, and when he had finished said only,*
+JONAS. Thank you, Jonas.
+---
+EVENT ch_fate_ansel_warm once when newsHour() and ch_ansel_trusts(party) and not cl_seal_broken(party)
+*Of Father Ansel, Hearer of the Chapel of the Bare Face: he went into the Drawing in his veil and came out of it without, and is said to be hearing again, from the bare side of the grille, in the evening, with the door open.*
+---
+EVENT ch_fate_ansel_cold once when newsHour() and not ch_ansel_trusts(party) and not cl_seal_broken(party)
+*Of Father Ansel, Hearer of the Chapel of the Bare Face: he is hearing again, behind the veil. The Novena lamps were kept lit by the verger, and the Chaplain lit nine candles of his own, one for each of the days, and said no prayer over them, for the first time in forty years.*

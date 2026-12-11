@@ -1,0 +1,42 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+SITUATION shore-road-scene at shore_road
+*The coast road stops at a slipway and a notice-board. Beyond the slipway there is no sand and no sea, only a flat grey light, and out in it, evenly spaced, black posts going away to a white tower the height of a church. A board under the notice says: THE CAUSEWAY DRIES FROM ELEVEN TO TWO. DO NOT START AFTER TWELVE.*
+---
+SITUATION sands-mid-scene at sands_mid
+*Posts to either side, each with a number painted on it in white, and mud between them as smooth as a tray. The tower is no nearer. Behind you the land is a low line. Somewhere under the mud something ticks, as water does when it is thinking of coming back.*
+---
+SITUATION landing-scene at landing
+*A stone landing, slimed to the second step, with iron rings and a winch. The tower stands up out of the rock behind it, whitewashed, streaked rust-red at every seam. A lamp is already lit in the lantern, though it is the middle of the day. A bell hangs from a gallows on the rock to the east.*
+---
+SITUATION boat-shed-scene at boat_shed
+*A boat shed with no boat in it. A keel-block, oars on pegs, a barrel of tar. The floor slopes to a slip where the sea comes in under the door. It is colder here than outside.*
+---
+SITUATION bell-hut-scene at bell_hut
+*A roofed frame on the rock's eastern point, open on three sides, with a bronze bell on a beam, and a tarred cord that runs from the beam to a hole in the tower wall at the height of the lamp room. The keeper's logbook lies in a box nailed to the post. Every page of it says the same two words.*
+---
+SITUATION kitchen-scene at kitchen
+*A kitchen with a range, a table scrubbed white, and a smell of tea and lamp-oil and wet wool. Seven pegs by the door, one coat on each. A clock that has stopped at four. The window looks east at the bell and west at nothing.*
+---
+SITUATION store-scene at store
+*Oil in drums and in flasks on slatted shelves, lamp-glasses wrapped in sacking, spare wicks in a box, a coil of rope. On the top shelf, by the wicks, a flask stoppered with wax and labelled BLESSED in a clerk's hand. Salt crusts the floor. In the corner, a hatch with an iron ring, and the ring is wet.*
+---
+SITUATION keeper-room-scene at keeper_room
+*A narrow bed made like a bunk in a ship. A shelf of tide-tables. A woman's glove on the window-sill, put there so long ago that it has taken the shape of the sill, and has never once been dry. The window is open an inch and the sea is in the room.*
+---
+SITUATION kitchen-lamp-low at kitchen
+[id kitchen_lamp_low] [if lamp is low] *Through the window the glow of the lantern has gone from white to yellow, and sunk.*
+[id kitchen_lamp_out] [if lamp is out] *Through the window, where the lantern was, there is nothing at all.*
+---
+SITUATION lamp-room-scene at lamp_room
+[id lamp_room_scene] [if lamp is bright] *The lamp room is a glass cage round a brass lamp taller than a man, and the lens throws a white spoke out over the water once every six seconds, and the glass hums with it. A tarred cord comes in through the wall by the funnel and ends in a wooden handle. It is warm here. Everything else in the world is on the other side of the panes.*
+[id lamp_room_low] [if lamp is low] *The flame has sunk to a blue bead. The lens throws a yellow smear, and the room is full of shadows that move when you do not.*
+[id lamp_room_out] [if lamp is out] *The lamp is out. The glass is black on every side and shows the room back to itself, and, behind it, a pale shape on the stair that has not come up yet.*
+---
+SITUATION gallery-scene at gallery
+*An iron ring of walkway round the lantern, at the top of the world, with a rail to the chest. Wind, and under it the sea, and over it the beam going round. In fog the beam is a wall.*
+---
+SITUATION cistern-scene at cistern
+*A vaulted tank under the rock, half full. The water is black and perfectly still. It rises and falls with the tide, and the iron ladder to the store has a green high-water line on every rung.*

@@ -1,0 +1,48 @@
+---
+id: hume
+title: Half the Hive
+---
+// ── The Dancing Hall, as it leans ─────────────────────────────────────────────────────────────────────────────────
+SITUATION hall-far at dancing_hall
+[id hall_far] [when not leavingBegun() and tally(far_brow) > 0] [as sign] *For the Far Brow, east over the moor, a long waggling run straight toward the window and a little left, a day's distance: {tally(far_brow) in words} dancing it.*
+[id hall_dell] [when not leavingBegun() and tally(chalk_dell) > 0] [as sign] *For the Chalk Dell, south-east: {tally(chalk_dell) in words}.*
+[id hall_gallow] [when not leavingBegun() and tally(gallowtree) > 0] [as sign] *For the Gallowtree, a short run west, two hours: {tally(gallowtree) in words}.*
+[id hall_lark] [when not leavingBegun() and tally(larkhill) > 0] [as sign] *For Larkhill, west, toward the lowland: {tally(larkhill) in words}.*
+[id hall_sisters] [when not leavingBegun()] [as feature] *The Searchers do not dance alone. On the upper slope, where the wax is darkest, Sisters dance too, the bees' own scouts, huge and fast and silent, running their lines and turning; and where a Sister dances, the people watching go quiet and lean to read her.*
+[id hall_quorum] [when committed() and not leavingBegun()] [as sign] *Something has changed in the hall. The dancers have stopped arguing. Every run on the slope, bee and human, goes the same way now, over and over, and the hum has gone up and up until the wax buzzes under your bare feet. She will go at noon.*
+[id hall_empty] [when leavingBegun()] *The Dancing Hall is empty. The marks of this week's dances are the newest on the walls, pale and sharp among the old ones.*
+---
+// ── Hannet Coke ───────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON hannet: Hannet Coke, at dancing_hall
+Role "the oldest of the Searchers, small and brown and bent, sitting on the slope with her stick across her knees" when not walked(hannet).
+Role "the oldest of the Searchers, small and brown and bent, sitting on a fleece with her stick across her knees and two wax bees on a cord round her neck" when walked(hannet).
+Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+*A tiny old woman sitting on the slope pats the wax beside her.*
+HANNET (CONT'D). Sit, sit, you'll slide. You're Kestrel's new legs? Good. Mine are seventy and they've struck. Two hours and then they sit down wherever they are and won't get up for anybody.
+*She laughs, a startling young laugh.*
+AGAIN:
+*Hannet pats the wax beside her.*
+HANNET (CONT'D). Sit.
+---
+// ── Moss Ashdown ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON moss: Moss Ashdown, at dancing_hall
+Role "a Searcher, nineteen, freckled, with a boar-spear he will not put down" when not mossHurt(moss).
+Role "a Searcher, nineteen, freckled, with his arm and side bound up in bloody linen" when mossHurt(moss).
+Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. Manner jovial.
+*A freckled boy with a boar-spear grins at you.*
+MOSS (CONT'D). You're the lowlander? I'm Moss. I'm dancing for the Dell. Best place in the Wold, the Dell: dry as a bone, warm as an oven, faces south, and the brocks are in it, which means there's nothing else is.
+*He hefts the spear.*
+MOSS. There'll be nothing in it at all, once I've been.
+AGAIN:
+*Moss raises his spear to you.*
+---
+EVENT she_goes when calledTo(?s) and hour(clock) >= 11 and hour(clock) < 15 and watch(clock) >= calledAt(hume_wold) + 3 and not leavingBegun()
+(Assert left(?s).) (Set leftDay(hume_wold) to day(clock).)
+---
+EVENT leaving_seen when leavingBegun() and within(party, hume_brow) and not spread(leaving_seen)
+*It begins as a change in the hum: up, and up, a whole octave, until the gorge rings with it like a struck bell. Then out of every door and crack and window of the Comb at once, the Sisters pour. Not in streams: in a flood, a brown roaring flood, filling the air of the gorge from wall to wall, so many and so loud that the sun goes dim and you cannot hear yourself shout. They boil up over the lip of the Brow in a column a quarter of a mile wide. Somewhere in the middle of it, invisible, is the Mother. And down the foot stair, out of the doors, with bundles on their backs and veils on their heads and little bells tied on their wrists so as not to lose each other, come the people who are going: two hundred of them, walking fast, not looking back, while the people who are staying stand at the troughs and on the Apron and in the doorways and watch them go. At the foot of the stair the keeper of the Leaving looks back once, at you, and lifts a hand: come, if you are coming. Behind you, up in the Comb, three cells hang in a quiet gallery with a night to wake in.*
+(Assert spread(leaving_seen).)
+---
+EVENT leaving_heard when leavingBegun() and inWold() and not within(party, hume_brow) and not spread(leaving_seen)
+*From the direction of the gorge comes a sound like the sea getting up, and then the whole sky over the Brow goes brown, and moves.*
+(Assert spread(leaving_seen).)

@@ -1,0 +1,40 @@
+---
+id: quittance
+title: Quittance
+description: Pip's Tin: a child on the top landing of a Salt Lane stair keeps a Lent coal that is going out; to sit up with it, or to carry it where a fire will love it, and what it is to be called.
+---
+PERSON pt_pip: Pip, at pip_stair
+Role "nine years old, who keeps a coal in a tin". Ancestry human. Peaceable. Manner proud. Pronouns she.
+*A child sits on the boards of the top landing with her knees up and her back against the doorpost, and a tin between her feet. She has the look of someone who has been told to guard a thing and has guarded it for a very long time.*
+PIP. It's not for sale, (beat) and you can't have a look unless you say please.
+AGAIN:
+PIP (and moves her feet a little further round the tin). You.
+---
+PERSON pt_gran: Hester Tamsett, at pip_stair
+Role "Pip's grandmother, who has not left her chair in a month". Ancestry human. Peaceable. Manner stoic.
+Pronouns she.
+*An old woman sits in a kitchen chair set across the open door, wrapped to the chin in a blanket the colour of porridge.*
+HESTER TAMSETT. I am not dead, (beat) though the stair has been told so. The child will not talk to you unless you say please. I mention it as a kindness.
+AGAIN:
+HESTER TAMSETT. Ah, (beat) the polite ones.
+---
+THING pt_tin: the tin, at pip_stair
+LIT. A flat tin with a loose lid stands on the boards of the landing, and in it, under a skin of ash, a coal the size of a plum gives a dull red light that swells and shrinks as if it were being breathed. The tin is warm. The wood under it is not scorched.
+LOW. The tin on the boards has a coal in it the size of a thumb-joint. It is the colour of a plum, and when the draught moves it, it goes out of the corners of your eye and has to be looked for.
+STEADY. The tin on the landing holds a coal of a clear steady red, and a hand held over it feels warmth that does not come from fire alone. Pip has taken to sitting a little nearer to it.
+OUT. The tin on the boards holds a little grey ash, and a small black cinder that was a coal. There is no heat in it. Pip has not shut the lid.
+AWAY. There is a pale square on the boards of the landing where a tin stood.
+---
+EVENT pt_goes_out when watch(clock) >= pt_dies_at(pt_pip) and (state(pt_tin, low) or state(pt_tin, lit))
+(pt_tin is out) (pt_lost)
+---
+EVENT pt_dies_carried when pt_carried(party) and watch(clock) >= pt_carry_until(party)
+*The lid of the tin has stopped being warm. When you lift it the coal is a grey cinder, and the draught takes its ash. You were too slow with it.*
+(no longer pt_carried) (pt_lost)
+---
+EVENT pt_promise_broken when pt_promised(party) and (pt_kept_hearn(party) or pt_kept_glass(party) or pt_kept_gas(party)) and not pt_wronged(party)
+(pt_wronged)
+---
+// ── Afterwards ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT pt_trust_earned when pt_saved(party) and pt_named(party) and not pt_wronged(party) and not pt_trusted(party)
+(pt_trusted)

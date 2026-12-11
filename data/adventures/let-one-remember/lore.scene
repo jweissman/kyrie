@@ -1,0 +1,18 @@
+---
+id: corrow
+title: Let One Remember
+description: Links outward from the Corrow: a man given out for dead who is alive, and the Finder shown a letter from the Lesser Instruments.
+---
+// ── A world event, read: a name struck from the dead ────────────────────────────────────────────────────────────
+SITUATION lore-registry-perrin at counting_house
+[when befell(perrin_lives)] *A clerk has pinned a slip to the end of a row, in a southern hand that is not the Registry's: PERRIN HALYARD, ENTERED AMONG THE DEAD, IS ALIVE. STRIKE. The head clerk reads it twice. 'We do not strike the dead,' he says. 'We have no mark for it.' The slip stays on the board all week.*
+---
+SCENE lore-finder-letter with finder
+> [id lore_finder_letter] [once] [if you hold collegium_letter] Show the Finder the letter of the Lesser Instruments
+*Pannick holds the letter at arm's length, as if it might be contagious.*
+ODO. Corran. Collects. They collect brass off me every year and pay in thanks. I hold it for its owner, you understand. It is on the label.
+*He taps one of his eleven pockets.*
+ODO. Lesser Instruments. Greater instruments are all broken, so they say. It is a joke. I do not understand it. I have found four of them in the lost-and-found.
+*He reads on, and frowns, and refolds it with the fastidious care of a man who has found a thing that does not belong to him and has decided what to do about it.*
+ODO. Keep it by you. If Corran writes to say it wants anything back, I will say it was held.
+(learn lore_finder_collects)

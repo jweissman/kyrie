@@ -1,0 +1,44 @@
+---
+id: hume
+title: Half the Hive
+---
+// ── The seventh run, on the wall of the Dancing Hall ───────────────────────────────────────────────────────────────
+// Foreshadow, in plain sight; and its payoff, for whoever has been to the Gallowtree and comes back to look.
+SITUATION seventh-run at dancing_hall
+[id seventh_run] [unless you know lost_leaving] [when not leavingBegun()] [as feature] *Low by the door, where the wax is smoothed by children's hands, the oldest dances are cut. Seven long runs, each ending in a place: you can read the Far Brow in the sixth, by its handprints. The seventh runs out east, farther than all the rest, and ends in a smear, as if someone wiped it out with a thumb while it was still soft.*
+[id seventh_run_read] [if you know lost_leaving] [as feature] *Low by the door, the seventh run. Knowing where to look you can read under the smear: the line did not go east at all. It was cut west, two hours, a short run to a tree, and a hand has turned it round and dragged it out long, east, with a thumb, and then wiped the end. The hand that did that knew exactly what the first line said.*
+---
+// ── The Cappers' board ─────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION cappers-board at capped_gallery
+[id cappers_board] [unless you know merrit_found] [as feature] *Beside the board that forbids flame, another is pegged, with names burnt into it in a column, one beneath another: the Cappers of the Brow, by their years. Six are cut clean. The seventh place is smooth wax, rubbed flat with a thumb, with nothing on it at all; the eighth is Tobit Mellor, and a long line of Mellors below.*
+[id cappers_board_read] [if you know merrit_found] [as feature] *Beside the board that forbids flame, the Cappers' names in their column. Six are cut clean. In the seventh place, knowing what to feel for, you press your thumb into the smooth wax and under it, small and square, you find it: M. COKE. Somebody smoothed it over, carefully, not to destroy it, and the Cappers have kept the board that way, a name shut under wax, for eighty-one years.*
+---
+SCENE polglaze-beam with penhallow
+> [id polglaze_beam] [once] [if you know beam_filed] [unless beamHushed] [unless drewesTold] Tell Crispin Polglaze you have seen the file-marks under his near pan
+*He does not look at the beam. He looks at the boy, and the boy looks at the slate.*
+CRISPIN POLGLAZE (pleasantly). Everyone files a little. It is the carriage.
+*He takes four coin from his coat, as someone might take out a handkerchief, and holds them where only you can see.*
+CRISPIN (he says). I am a price. I did tell you.
+(Assert offeredHush(penhallow).)
+> [id polglaze_take] [once] [unless beamHushed] [unless drewesTold] [when offeredHush(penhallow)] Take Crispin Polglaze's four coin
+*The coin is warm from his pocket.*
+CRISPIN (he says) (and the boy goes on writing numbers). Sensible.
+*At the table of fine candles the mother of the Drewes watches you take it, and watches the beam, and works out what she was not told.*
+(beamHushed) (4 gold more)
+---
+SCENE drewes-beam with drewes
+> [id drewes_beam] [once] [if you know beam_filed] [unless drewesTold] [unless beamHushed] Tell the mother of the Drewes about the filed pan
+*She puts a finger under the near pan, the way you did, and takes it away. 'Thirty years of my mother's moulds,' she says. 'I have been selling them a sixth short to the Company for six years, and I thought it was me.' She picks up the bundle of fluted candles, and then the next, and begins, without hurry, to pack them in the cloth. 'We'll carry them ourselves,' she says to the girls. 'They'll sell new, where we go.' Crispin Polglaze looks up from his slate, and sees the table empty, and does not ask.*
+(drewesTold)
+---
+SITUATION drewes-gone at leavers_yard
+[if drewesTold] [when not leavingBegun()] [as sign] *The Drewes' table is bare, and the family sits by their bundles at the end of the row, in the sun, not selling.*
+---
+// ── Where the drovers sleep ────────────────────────────────────────────────────────────────────────────────────────
+SITUATION bothy-fire at bothy
+[id bothy_fire] [as feature] *The peat in the grate is banked: ash drawn over a core of red, as someone does who means to come back. A notched stick on a nail by the hearth has a splinter taken out of it at every stop, and a rule cut in the lintel under the names: BANK IT FOR THE NEXT. Nobody in the Wold can tell you who the next is meant to be. The shepherds say their grandfathers' grandfathers did it, and so do they.*
+[id bothy_quarrel] [as feature] *Low on the lintel two names are cut side by side, with the same date, two hundred and some years gone: HOB TREWIN, and next to him GABRIEL FENN. Someone has scored out FENN with a knife, and under it, in a rounder hand, scratched: HE WAS RIGHT ABOUT THE SHEEP.*
+---
+// ── Where the Wold's wax goes ──────────────────────────────────────────────────────────────────────────────────────
+SITUATION polglaze-slate at leavers_yard
+[when daytime()] [as feature] *The factor's boy holds his slate where you can read it over his arm: the Company's carts for the week, and where. SIXWAYS, the Haskett cart, six bundles of fluted candles, and a note that the Sixways trade asks for them unlit, because they keep better so. LARUM, below the Pass, nine bundles for the parson's vigil, no questions asked about the Pass. And the stamp on the beam, which the boy is polishing with his sleeve: COLLEGIUM OF MEASURES · PROVED.*

@@ -1,0 +1,29 @@
+---
+cast: perrin (Perrin Halyard)
+id: sennet
+title: The Grand Tour
+---
+SCENE bethan-register with bethan
+> [id bethan_register] [once] [if you know register_known] [when bethanFriend(bethan)] Tell Old Bethan about the names in the register on the drowned lectern
+OLD (CONT'D). Forty-one.
+*She does not ask whether Jinny is among them.*
+OLD. Saltash is Ned's name. They say there was a Saltash in the church that night, and that's why we've always been on the water and never up the chain, any of us.
+*She is quiet.*
+OLD. They put a plaque up in Cloudgate for the Lifting. To the Glory of God and the House of Halyard. Nobody put one up for the church.
+---
+// Where the merfolk got their English: off the drowned shop-signs, and Lir's hymn-books.
+SCENE perrin-signs with perrin
+> [id perrin_signs] [once] Ask Perrin Halyard where the merfolk learned to speak Common
+PERRIN (CONT'D). Off the signs!
+*He is delighted to be asked.*
+PERRIN. They came through the Water Door two lifetimes after the Whelming and found a town with its signs still up and nobody to read them. So the old woman is No Admittance, and the boys are Cash Only and Shutters, and Ha'penny's mother is called Rooms To Let.
+*He grins.*
+PERRIN. They got the rest out of the hymn-books in Lir's. So they all talk like the Book of Common Prayer in a hurry. Listen to the old woman some time. Keeping is the whole of it. That's a collect, very nearly.
+---
+// The Nexus floor: a square of black metal nobody has opened (the top of the Aenean shaft; undertow.kyr).
+SITUATION nexus-hatch at nexus
+[when not openedBelow(sennet_bay)] *Set into the boards beside the Door of Doors is a square of black metal the size of a trapdoor, flush with the floor, with no handle and no hinge. It is cold, and if you lay your hand on it, very faintly, it hums, the way the chain hums in the Ascent yard.*
+---
+// The cold in the cellar, before anyone tells you why.
+SITUATION cellar-cold at wine_cellar
+[unless you know keel_petal] [unless you know keel_ladder_known] *The bottles nearest the end of the racks are frosted, in June. A draught comes from somewhere behind them that smells, for no reason anyone has given, of snow.*

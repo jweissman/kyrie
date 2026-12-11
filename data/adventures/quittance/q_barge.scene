@@ -1,0 +1,99 @@
+---
+cast: bg_skell (Josiah Skell), bg_sons (Skell's sons), bg_girl (Kitty Spratling)
+id: quittance
+title: Quittance
+description: The Scuttled Barge: the Prudent Margaret sunk at the Mere Wharf, two salvor crews, a calm owner, an adjuster who has been paid, a girl in a cellar; and the hatch of the diving-bell, the Reach's way down to the Sunk City.
+---
+EVENT bg_sons_bunk when dark() and at(bg_sons, skell_yard) and not routed(bg_sons) and tolerates(bg_sons, party)
+(Retract at(bg_sons, skell_yard).) (bg_sons to skell_loft)
+---
+EVENT bg_sons_up when not dark() and at(bg_sons, skell_loft) and not routed(bg_sons) and tolerates(bg_sons, party)
+(Retract at(bg_sons, skell_loft).) (bg_sons to skell_yard)
+---
+EVENT bg_sons_fallen when dead(bg_sons) and not bg_killed_sons(party)
+*It is all along the Reach by the next tide that three of Skell's crew went down in his yard to a company with a licence to do no such thing. The Lamprey brigade is made to write it up.*
+(bg_killed_sons) (Assert bg_skell_out(bg_skell).) (Decrease regard(lamprey) by 1 or to nothing.) (bg_slighted_dree)
+---
+// ── The Lamprey's counting-floor: Orpwood, the manifest, the table of Averages ─────────────────────────────
+THING bg_manifest: the Margaret's manifest, at lamprey_floor
+FILED. The Margaret's manifest is pinned to the claims-rail in a clerk's copperplate: a barge, a master, and a cargo of COLD-LAMPS, SEALED, 400 JARS.
+---
+THING bg_tally: the Stairs tally-board, at lighter_stairs
+CHALKED. A tally-board hangs by the Stair, chalked with every barge that has come up past it this month and what each said she carried.
+---
+THING bg_averages: the Lamprey's table of Averages, at lamprey_floor
+HUNG. A framed table of Averages hangs by the stair: PARTICULAR AVERAGE, GENERAL AVERAGE, JETTISON. The glass is spotted, and the frame is the only part that has been cleaned.
+---
+EVENT bg_default_call when watch(clock) >= 312 and bg_ruling(lamprey) == 0
+*At noon on the second day Mr Orpwood signs a Total Loss on the Prudent Margaret, and the lightermen along the Reach read it from a distance and agree that it is a pity.*
+(Set bg_ruling(lamprey) to 1.)
+---
+EVENT bg_dree_leaves when arc(dree) >= 1 and not dree_leave(party)
+(dree_leave)
+---
+EVENT bg_dree_leaves_quest when bg_ruling(lamprey) >= 2 and bg_ruling(lamprey) != 4 and not dree_leave(party)
+(dree_leave)
+---
+// ── Consequences the world carries ──────────────────────────────────────────────────────────────────────
+EVENT bg_girl_moved when watch(clock) >= 516 and at(bg_girl, bg_cellar) and not bg_staying(bg_girl) and not bg_girl_listed(bg_girl)
+*On the night of the third day a lighter drops down the river with a shawled child in the stern and a lighterman at the sweep, and the Reach, which sees everything, sees nothing.*
+(Retract at(bg_girl, bg_cellar).) (Assert bg_girl_gone(bg_girl).)
+---
+EVENT bg_pellow_dismissed when bg_veasey_ruined(party) and knows(party, d_barge_girl) and not bg_pellow_told(party)
+*It goes round the Wards by the washing-lines: Annis Spratling has lost her place, and the lady who gave it her is said to have lost her barge for a reason nobody can explain.*
+(bg_pellow_told) (Decrease regard(wardsfolk) by 1 or to nothing.)
+---
+EVENT bg_girl_taken when bg_girl_listed(bg_girl) and at(bg_girl, bg_cellar)
+*Before the next morning's tide two men in good coats come up the Water-Stair, one with a rent-book, and go into the Sluice-tap, and come out of it with a small figure in a cut-down lighterman's coat between them. Nobody on the Stair looks round.*
+(Retract at(bg_girl, bg_cellar).)
+---
+EVENT bg_girl_witness when bg_staying(bg_girl) and bg_girl_met(party) and (bg_ruling(lamprey) == 3 or bg_ruling(lamprey) == 5) and not witness(bg_girl)
+(Assert witness(bg_girl).)
+---
+EVENT bg_auction_total when watch(clock) >= 600 and bg_ruling(lamprey) == 1 and not bg_auctioned(lamprey)
+*At noon on the fourth day a bell is rung on the Mere Wharf and the Margaret's cold-lamps are sold in lots to the trade. Skell and Sons buy most of them, cheap, and are seen to be pleased.*
+(Assert bg_auctioned(lamprey).)
+---
+EVENT bg_auction_other when watch(clock) >= 600 and bg_ruling(lamprey) >= 2 and not bg_auctioned(lamprey)
+*At noon on the fourth day a bell is rung on the Mere Wharf, and the Margaret's lamps are sold or shared as the Lamprey called them. The lightermen, who have been told something, are less loud about it than usual.*
+(Assert bg_auctioned(lamprey).)
+---
+EVENT bg_tam_comes when bg_ruling(lamprey) >= 2 and bg_ruling(lamprey) != 4 and at(ridd, towpath)
+(Retract at(ridd, towpath).) (ridd to lighter_stairs)
+---
+THING bg_hatch: the bell's hatch, on bell_shaft_way
+SHUT (blocking). The bell's hatch is dogged shut at the bottom of the cradle's well, a round plate of black iron with the Lamprey's fish riveted on it and a number-plate below, six dials that do not belong to any clock.
+OPEN (dangerous). The hatch stands open on a round dark shaft, and the air that comes up it smells like a cellar that has been shut a hundred years and has just remembered you.
+AIRED. The shaft has been aired by the first of you down it, and the air that comes up it now is only cold. A hundred rungs of ladder go down into the dark.
+WRECKED (blocking). The bell's hatch hangs by one dog, its plate buckled, the chain that held the bell snapped off short. Nothing will come up this shaft, and nothing will go down it.
+Hurts with bg_foul when open then aired.
+---
+SITUATION bg-dive-crank
+> [id bg_dive_crank] [if you are at cradle] [unless bg_hatch is wrecked] [when bg_lowwater() and capable(actor, brawn)] Crank the diving-bell down over the Margaret's hatch yourselves
+*The crank is a wheel the height of a man and it wants three. You take it on your own: the bell comes off its pawls, swings, and goes down over the quay's edge with a sound like a church dropping its voice. The water takes the glass and goes black, and then green. The Margaret's hatch comes up to meet the bell's lip, and the bell fits it as a cup does a saucer.*
+(check brawn fair) (time 3) (actor to margaret_hold) (bg_dived)
+OTHERWISE:
+*The pawls slip. The bell drops a yard, hangs, and goes up again on a shout from the gantry. You lose the tide and your temper.*
+> [id bg_dive_hired] [if you are at cradle] [unless bg_hatch is wrecked] [when bg_lowwater()] Pay the lightermen six coin to turn the crank, and go down in the bell
+*Three lightermen take the crank without having to be told twice, and a fourth keeps the time. The bell goes down with you in it, sitting very still on the bench, and settles over the Margaret's hatch like a hand over a candle.*
+(time 3) (pay 6 gold) (actor to margaret_hold) (bg_dived)
+> [id bg_surface] [if you are at margaret_hold] Rap on the bell for the lightermen to wind you up
+*Three raps on the bell's iron, and a pause, and the crank takes up. You rise through the green and the black and into the afternoon with your ears ringing.*
+(time 2) (actor to cradle)
+---
+EVENT bg_hold_floods when at(party, margaret_hold) and not bg_lowwater()
+*The tide has turned. Water comes in round the bell's lip in a grey sheet, and the lightermen up top, who have been counting, haul without being asked.*
+(party to cradle)
+---
+EVENT bg_slight_charged when bg_dived(party) and not bg_bell_ok(party) and not bg_slighted_dree(party)
+*Word of a company that took the Lamprey's bell down without so much as a chit goes up Policy Row with the morning rolls.*
+(bg_slighted_dree) (Decrease regard(lamprey) by 1 or to nothing.)
+---
+THING bg_crates: the cold-lamp crates, at margaret_hold
+STOWED. Nine crates are stacked in the waist, two of them burst and drifting, the rest tumbled against each other in their straw, each jar sealed with wax and a little stamp.
+---
+THING bg_bunk: the berth in the straw, at margaret_hold
+MADE. In the lee of the cuddy bulkhead a berth has been made in the straw, lengthways, the length of a child: a blanket, a heel of bread gone to paste, and a candle-end in a saucer.
+---
+THING bg_hull: the Margaret's planking, at margaret_hold
+HOLED. The planking of the waist is split in a star, low on the starboard side, and the water comes through it in a slow brown braid.

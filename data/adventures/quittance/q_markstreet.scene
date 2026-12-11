@@ -1,0 +1,265 @@
+---
+id: quittance
+title: Quittance
+description: Mark Street: a house on fire wearing the wrong Office's plate, two brigades arguing the mark, and a family in the road.
+---
+// ── The people in the street ────────────────────────────────────────────────────────────────────────────
+PERSON ms_mrs: Ada Peascod, at ms_kitchen
+Role "Aubrey Peascod's wife". Ancestry human. Calling bard. Level 1. Peaceable. Manner stoic. Pronouns she.
+*A woman in an apron is wiping a table that is already clean.*
+ADA PEASCOD. You'll be from the Offices. Everyone is. My husband is on the Wharf and has not been told, and I have been meaning to put the kettle on since seven.
+AGAIN:
+ADA PEASCOD (putting down the cloth). Oh. It's you.
+---
+PERSON ms_kids: the Peascod children, at ms_kitchen
+Role "three children, one with a cat". Ancestry human. Peaceable. Numbers 3. Manner cheerful. Pronouns they.
+*Three children are at the scrubbed table with a slate between them, doing sums on it. The smallest has a cat in her lap who is doing none. 'We're insured,' says the eldest, not looking up. 'It's on the door.'*
+AGAIN:
+*'The cat's called Premium,' says the smallest.*
+---
+PERSON ms_mate: Mate Marchbanks, at lamprey_floor
+Role "mate of the Lamprey & River brigade, under Captain Dree". Ancestry human. Calling warrior. Level 2.
+Trait toughness. Peaceable. Manner acerbic. Pronouns he.
+*A heavy man in an oilskin, with a black fish on his helmet and an expression of long unforced patience, is checking a coil of hose against a list.*
+MATE (he says). Marchbanks. Mate. The Captain's compliments, and he is at the Reach, and he says it is none of ours until the policy says it is, and the policy says it is, and I am not to mention it.
+AGAIN:
+MATE MARCHBANKS (to the hose). It's the adjusters.
+---
+PERSON ms_tapley: Mr Tapley, at hen_taproom
+Role "surveyor of the Guild, lately of the Brickfields marks". Ancestry human. Calling thief. Level 1.
+Peaceable. Manner grim. Pronouns he.
+*A man in a good coat that has been slept in has his head on the bar and a hammer by his elbow.*
+MR TAPLEY (without lifting it). The light, (beat) was very poor. Do not ask me about the light.
+AGAIN:
+MR TAPLEY. I have a very clear memory of it. Of the nail.
+---
+PERSON ms_quennell: Master Voakes, at salvor_yard
+Role "master of the Salvors' Yard". Ancestry human. Calling warrior. Level 3. Peaceable. Manner jovial.
+Pronouns he.
+*A man with a barrel chest and a boathook is directing six others in the loading of a handcart with hooks, ropes and a very large sack. 'Voakes,' he says. 'Salvage. If it is wet, burning or lost, we are already on our way to it.'*
+AGAIN:
+MASTER VOAKES. Ah. Mind the cart.
+---
+EVENT ms_burns when state(ms_house, ms_alight) and ms_worth(ms_nine) > 0
+(Decrease ms_worth(ms_nine) by 1.)
+---
+EVENT ms_burnt when state(ms_house, ms_alight) and ms_worth(ms_nine) <= 0
+*The roof of Number Nine goes in with a long soft sound, like a sigh let out by something that has been holding it. Both captains take their hats off. Neither takes the other's.*
+(ms_house is ms_closing) (Assert ms_v_none(ms_nine).) (ms_door is ms_charred)
+---
+EVENT ms_salvors_come when state(ms_house, ms_alight) and state(ms_plate, ms_bare) and watch(clock) >= ms_pulled_at(ms_nine) + 3
+*A handcart comes round the corner of Mark Street at a trot, with six men in leather aprons and a boathook in front. 'Unmarked!' cries Master Voakes, from a long way off, with the joy of a man who has heard a rumour confirmed. 'Salvage! Nobody touch it!' The two brigades, who have been standing at ease for some time, watch him go by with the expression of men who have been robbed of a thing they did not want.*
+(ms_house is ms_closing) (Assert ms_v_salvors(ms_nine).) (Increase ms_worth(ms_nine) by 2.) (ms_quennell to mark_street)
+---
+// What is left of the house when the dispute is closed. The rules run in order: the first that fits takes the house out of "closing".
+EVENT ms_tier_saved when state(ms_house, ms_closing) and ms_worth(ms_nine) >= 8
+(Set ms_tier(ms_nine) to 3.) (ms_house is ms_saved)
+---
+EVENT ms_tier_half when state(ms_house, ms_closing) and ms_worth(ms_nine) >= 4
+(Set ms_tier(ms_nine) to 2.) (ms_house is ms_half)
+---
+EVENT ms_tier_shell when state(ms_house, ms_closing) and ms_worth(ms_nine) >= 1
+(Set ms_tier(ms_nine) to 1.) (ms_house is ms_shell)
+---
+EVENT ms_tier_gutted when state(ms_house, ms_closing)
+(Set ms_tier(ms_nine) to 0.) (ms_house is ms_gutted)
+---
+// The verdicts. Each says what the street makes of it, once, and writes what the Hearing and the people will read.
+EVENT ms_end_buckets when ms_over() and ms_v_buckets(ms_nine) and not ms_ended(ms_nine)
+*The line breaks up in the way a line does when it is over, with men sitting on the kerb and buckets everywhere. Captain Garrity walks the length of Mark Street with her helmet under her arm, and at the end of it says, loudly enough to be heard at the Lamprey's end,*
+CAPTAIN. Phoenix mark. Phoenix house. Phoenix saved.
+*Mate Marchbanks writes something in a small book. Mrs Peascod, who has been holding a clock throughout, puts it on the step.*
+(Assert ms_ended(ms_nine).) (ms_precedent_mark) (ms_unpaid) (Increase regard(phoenix) by 1.) (Increase regard(brigades) by 1.)
+---
+EVENT ms_end_phoenix when ms_over() and ms_v_phoenix(ms_nine) and not ms_ended(ms_nine)
+*The Phoenix pump goes in with nothing across the road from it, which is what a pump is for. Captain Garrity does not ask what has become of the opposition. She puts the fire out as if it had been rude to her, and then she says, to the street at large,*
+THREE. Phoenix mark. Phoenix house.
+*And nobody says otherwise.*
+(Assert ms_ended(ms_nine).) (ms_precedent_mark) (ms_unpaid) (ms_slighted_lamprey) (Increase regard(phoenix) by 1.) (Decrease regard(lamprey) by 1 or to nothing.)
+---
+EVENT ms_end_lamprey when ms_over() and ms_v_lamprey(ms_nine) and not ms_swapped(party) and not ms_ended(ms_nine)
+*Mate Marchbanks reads the number from the policy-book aloud, to the Lamprey, to the Phoenix and to Mark Street, and the Lamprey's hose goes in at the front door like a thing let off a lead. Captain Garrity stands where she is. She is looking at the plate, and then at you, and then at the ground; she says, finally, to nobody,*
+MATE. It's what the Office says.
+*She puts her helmet on and she does not take it off again until she is back in the yard.*
+(Assert ms_ended(ms_nine).) (Assert ms_paid(ms_nine).) (ms_garrity_shamed) (ms_slighted_phoenix) (Increase regard(lamprey) by 2.) (Decrease regard(phoenix) by 1 or to nothing.)
+---
+EVENT ms_end_swapped when ms_over() and ms_v_lamprey(ms_nine) and ms_swapped(party) and not ms_ended(ms_nine)
+*Captain Garrity looks at the door with the face of a woman reading a bill.*
+CAPTAIN. That's a fish.
+*There is a silence in which a good many people decide not to remember a bird.*
+CAPTAIN GARRITY (says Captain Garrity) (heavily). A mark on the door is the policy, (beat) and that is a mark.
+*She steps back, and the Lamprey's hose goes in under Mate Marchbanks's astonished eye. Nobody says a word about the other side of the street, where Number Ten has a pale square over its own door.*
+(Assert ms_ended(ms_nine).) (Assert ms_paid(ms_nine).) (Increase regard(lamprey) by 1.)
+---
+EVENT ms_end_third when ms_over() and ms_v_third(ms_nine) and not ms_ended(ms_nine)
+*You write it out on the back of the Peascods' own policy-book, with your licence open beside it on the step: THIS HOUSE WEARS THE MARK OF THE PHOENIX AND HOLDS THE POLICY OF THE LAMPREY; THE BRIGADE OF THE MARK SHALL ATTEND, THE OFFICE OF THE POLICY SHALL PAY, AND THE SALVAGE BE SHARED. Mate Marchbanks reads it twice. Captain Garrity reads it once, holding it a little away, as a woman looks at a bill from a trade she did not know she had. Then she signs, slowly, beneath you, 'Garrity, for the mark', and Marchbanks 'Marchbanks, for the policy', and the two hoses go in together.*
+(Assert ms_ended(ms_nine).) (ms_rule) (Assert ms_paid(ms_nine).) (Increase regard(phoenix) by 1.) (Increase regard(lamprey) by 1.) (Increase regard(brigades) by 2.)
+---
+EVENT ms_end_salvors when ms_over() and ms_v_salvors(ms_nine) and not ms_ended(ms_nine)
+*Master Voakes sets his men at the house like a gang at a regatta and gets the better part of it out of the fire in a quarter of an hour, with a quarter of the better part going onto his cart. 'A third,' he tells Mrs Peascod, kindly, and writes it on his cuff. 'Of what is saved. Of what is not, a sixth, as agreed.' The Phoenix and the Lamprey stand side by side at the end of the street, in complete agreement, for the first time in their histories.*
+(Assert ms_ended(ms_nine).) (ms_unpaid) (ms_slighted_brigades) (Decrease regard(brigades) by 1 or to nothing.)
+---
+EVENT ms_end_none when ms_over() and ms_v_none(ms_nine) and not ms_ended(ms_nine)
+(Assert ms_ended(ms_nine).) (ms_unpaid) (ms_burned)
+---
+// Everyone goes home, one way or another.
+EVENT ms_home_saved when ms_ended(ms_nine) and not ms_dispersed(ms_nine) and ms_tier(ms_nine) >= 2
+(Assert ms_dispersed(ms_nine).) (ms_mrs to ms_kitchen) (ms_kids to ms_kitchen) (garrity to drill_yard) (ms_mate to lamprey_floor) (ms_tapley to hen_taproom) (ms_quennell to salvor_yard) (ms_door is ms_charred)
+---
+EVENT ms_home_lost when ms_ended(ms_nine) and not ms_dispersed(ms_nine)
+(Assert ms_dispersed(ms_nine).) (ms_mrs to pargeter_front) (ms_kids to pargeter_front) (garrity to drill_yard) (ms_mate to lamprey_floor) (ms_tapley to hen_taproom) (ms_quennell to salvor_yard) (ms_door is ms_charred)
+---
+EVENT ms_tobias_home when ms_dispersed(ms_nine) and not travelsWith(tobias, party) and at(tobias, mark_street)
+(tobias to pargeter_front)
+---
+EVENT ms_tobias_thanks when ms_ended(ms_nine) and (ms_tier(ms_nine) >= 2 or ms_contents(ms_nine)) and not ms_v_salvors(ms_nine) and not tobiasWilling(party)
+(tobiasWilling)
+---
+// ── At the fire: what the company can ask, and who answers ──────────────────────────────────────────────
+SCENE ms-mrs-policy with ms_mrs
+> [id ms_mrs_policy] [once] [when ms_open()] Ask Mrs Peascod whose cover the house is under
+ADA PEASCOD (not taking her eyes off the front wall). The Lamprey's. Aubrey's firm takes it for all the clerks, the way they take the tea. It's in the policy-book, in the bureau in the front room, in the tin drawer; I could show you the page. And it's the Phoenix has come, with a bird the Guild's man put up on Monday, and I said at the time, I said, Mr Tapley, that's a bird. And he said it was a very good fish.
+(learn ms_lamprey_cover)
+> [id ms_mrs_clock] [once] [when ms_open()] Ask Mrs Peascod why she is holding the clock
+ADA PEASCOD. Because it was the first thing to hand, (beat) and I thought if I put it down I should have to decide about the rest.
+---
+SCENE ms-kids-what with ms_kids
+> [id ms_kids_what] [once] [when ms_open()] Ask the children what they have saved
+*'Premium,' says the smallest, holding the cat up. 'And the slate. And Papa's best hat, but only the box.' The eldest shows you the slate. On it, in careful chalk: IF A HOUSE IS INSURED AND IT BURNS, WHO.*
+---
+SCENE ms-tapley-plate with ms_tapley
+> [id ms_tapley_plate] [once] [when ms_open()] Ask Mr Tapley about the plate
+*'There were two bags,' says Mr Tapley, to the cobbles. 'One of birds and one of fish. They were in the dark, by the door, and I was, I admit, a little merry. I took a bird. I took it with great confidence. Nobody has ever said that I lacked confidence.' He puts a hand to his eyes. 'The Lamprey's policy was on the schedule. I read the schedule. I simply did not let it detain me.'*
+(learn ms_nailed_wrong)
+> [id ms_tapley_swear] [once] [if you know ms_nailed_wrong] [if ms_house is ms_alight] Ask Mr Tapley to say so to the captains
+*Mr Tapley rises, with dignity, goes four steps toward the captains, hears the word 'Guild' used in the sense of a pit, and sits down. 'Not,' he says, 'for any sum.'*
+---
+SCENE ms-ruddle-cover with ms_mate
+> [id ms_ruddle_cover] [once] [when ms_open()] Ask Mate Marchbanks what the Lamprey says about the mark
+*Mate Marchbanks opens his small book.*
+MATE (CONT'D). Lamprey and River, Household, number four-one-one-seven. Peascod. No. 9. It was a fish in the schedule and it is a bird on the door, and the Captain's standing order is that we do not put the Office's water into a house that the plate says is the Phoenix's, for if the plate is right we are out the water and if the plate is wrong we are out the argument.
+*He looks at the house.*
+MATE. I should very much like to be told I was wrong.
+(learn ms_lamprey_cover)
+> [id ms_ruddle_price] [once] [when ms_open()] Ask Mate Marchbanks what would send the Lamprey home
+*'Eight coin for the hose-boys' beer,' says Mate Marchbanks,*
+MATE. would have the hose-boys convinced it was a Phoenix matter, and me convinced that I had not been asked. I am not saying that. I am saying what a hose-boy might say.
+---
+SCENE ms-quennell-share with ms_quennell
+> [id ms_quennell_share] [once] Ask Master Voakes what the Salvors take
+MASTER VOAKES. One third of a total loss. One half of a salvage. Of a case you do not ask about, as agreed. The Reach does not hold with a house being nobody's, you understand. It is a waste of a house.
+---
+SCENE ms-pudsey-fire with pudsey
+> [id ms_pudsey_fire] [once] [when watch(clock) < 28] Ask Mrs Pudsey if anything is happening in the Brickfields this morning
+MRS PUDSEY. There's always something happening in the Brickfields. It's what they have instead of weather. Go up Brick Lane toward ten. If there's a house on fire, it'll be Mark Street, and if there's two captains, it'll be Garrity and the Lamprey's man, and if there's a family in the road, ask them about the book.
+---
+// ── Captain Garrity: asked, and not argued with ─────────────────────────────────────────────────────────
+SCENE ms-g-argue with garrity
+> [id ms_g_argue] [once] [if ms_house is ms_alight] Put it to Captain Garrity that a plate is only as good as the man who nailed it
+CAPTAIN GARRITY. A plate, (beat) is a plate. If it says Phoenix then the Phoenix has the house, and if I start taking the word of a householder over the word of the door, I shall be putting out fires by appointment for the rest of my life. I hear you. I have heard you. You can say it again if you like. It is not going to be any different.
+> [id ms_g_bribe] [once] [if ms_house is ms_alight] [when quantity(actor, gold) >= 10 and not ms_g_insulted(party)] Slip Captain Garrity ten coin to let the Lamprey's hose in
+*Captain Garrity looks at the hand and then at the coin and then at the hand.*
+CAPTAIN. I have been offered money, (beat) by better men, and refused it at longer odds. You may take that back.
+*She puts it, with some precision, in the top of your coat.*
+(Assert ms_g_insulted(party).) (Decrease regard(phoenix) by 1 or to nothing.)
+> [id ms_g_sorry] [once] [when ms_g_insulted(party)] Beg Captain Garrity's pardon for the ten coin
+CAPTAIN GARRITY. I do not accept apologies, (beat) on duty. But I notice you have made one.
+(Retract ms_g_insulted(party).)
+> [id ms_g_ask] [once] [if ms_house is ms_alight] [when arc(garrity) == 0 and not ms_g_insulted(party)] Tell Captain Garrity that you are not here to order her; ask her, as a favour to you, to let Mate Marchbanks's hose lie beside hers
+*Captain Garrity opens her mouth, and shuts it. She is a woman who has been told things by a great many people in the last quarter of an hour.*
+CAPTAIN. Nobody asks. They tell me. They send a boy, or a form.
+*She looks at the house.*
+CAPTAIN. I'll not move my crew off the plate. A plate's a plate. But I'll let Marchbanks's hose lie alongside, and I'll not call it a trespass, and if the policy's his then I'll sign beneath whatever the Office says it is, if it's a thing a woman can sign.
+*She jerks her head at the Lamprey line.*
+CAPTAIN. Go on, then. Do whatever you do.
+(Set arc(garrity) to 1.) (Increase ms_worth(ms_nine) by 2.) (Assert ms_asked(party).)
+> [id ms_g_late] [once] [when ms_over() and arc(garrity) == 0 and not ms_g_insulted(party) and not ms_rule(party)] Ask Captain Garrity, as a favour, to put her name to a certification of the Peascods' house after the fact
+*Captain Garrity takes her time.*
+CAPTAIN. After the fact. It was a house, and it's a heap, and you want me to say the heap had two owners.
+*She looks at the yard.*
+CAPTAIN. Nobody asks, you know. I'll sign if the book's good. I'll not sign if it's only talk.
+(Set arc(garrity) to 1.) (Assert ms_asked(party).)
+> [id ms_g_after_won] [once] [when ms_v_buckets(ms_nine) or ms_v_phoenix(ms_nine)] Ask Captain Garrity how Mark Street sits with the Office
+CAPTAIN GARRITY. The Office is pleased. It says the plate held. I have been told twice. The Lamprey has not said anything, which is how I know they will.
+> [id ms_g_after_lost] [once] [when ms_garrity_shamed(party)] Ask Captain Garrity how Mark Street sits with the Office
+CAPTAIN GARRITY. It sits, (beat) on my desk, in writing, with your name beside it. A plate is a plate. Until a man with a book says it isn't.
+*She turns a hose over and over.*
+CAPTAIN. You were right. I should like that to be a thing I could say with pleasure.
+> [id ms_g_after_both] [once] [when ms_rule(party)] Ask Captain Garrity what the Office makes of the certification
+CAPTAIN GARRITY. They call it the Mark Street Rule. The Lamprey say it was theirs. We say it was ours. It is on a card in both fire-houses. There's a clause I'd have put otherwise.
+*She does not say which.*
+---
+// ── The company's own doings at the fire ────────────────────────────────────────────────────────────────
+SITUATION ms-buckets
+> [id ms_buckets] [if you are at nine_yard] [if ms_house is ms_alight] [if ms_plate is ms_bird] Form a bucket-line from the pump in the yard and pass until the fire is out
+*You find the pump, a coal-hole and every pail in the Brickfields, and put your backs into a line with the Peascods' neighbours and half the lane. It is a good line, and hot work. By the time the roof stops spitting nobody remembers who stood in the middle of the street.*
+(30 minutes) (Increase ms_worth(ms_nine) by 2.) (ms_house is ms_closing) (Assert ms_v_buckets(ms_nine).)
+> [id ms_buckets_strong] [if you are at nine_yard] [if ms_house is ms_alight] [if ms_plate is ms_bird] [when capable(actor, brawn)] Take the head of the bucket-line yourselves, and carry the water to the kitchen window
+*You take the head of the line, where the pails are heaviest and the heat is on your face, and a woman from number six calls the time in a voice that could stop a ship. It is the straightforward thing, and it works; you go over the sill of the kitchen window with the last pail and what is behind you is steaming, and standing.*
+(30 minutes) (Increase ms_worth(ms_nine) by 5.) (ms_house is ms_closing) (Assert ms_v_buckets(ms_nine).)
+> [id ms_furniture] [if you are at nine_yard] [if ms_house is ms_alight] [when not ms_contents(ms_nine)] Carry the Peascods' furniture out through the yard while the captains talk
+*You carry out what there is: the table, the clock's spare weights, a sideboard through a window, a bed in four parts, the canary's spare cage, the kitchen chairs one at a time, and the bureau's contents in your arms, tied up in a sheet, in the confusion. The children make a line of themselves and the cat.*
+(30 minutes) (Assert ms_contents(ms_nine).)
+> [id ms_front_entry] [if you are at ms_front] [unless you hold ms_book_kind] [when not ms_book_taken(ms_nine)] Take the Peascods' policy-book from the bureau in the front room
+*The bureau's lid is too hot to touch, and you do not touch it; you break the brass lock with the butt of a knife and drag the tin-lined drawer out on its runners. Inside, tied in tape, lies a black oilcloth book, dry as a bone, with a fish stamped on its cover. You have it under your coat before your eyebrows have decided what to do.*
+(4 minutes) (+1 ms_book) (Assert ms_book_taken(ms_nine).)
+> [id ms_read_book] [if you hold ms_book_kind] [unless you know ms_proof] Read the Peascods' policy-book through
+*Policy No. 4,117, Domestic and Household: the Lamprey & River Office insures the house at No. 9, Mark Street, in the name of Aubrey Peascod, against fire, flood, and the act of an enemy. In the margin, in the Lamprey's clerk's best hand: This house to be marked with the Fish. Beneath, in a different ink: Schedule received, plate not yet fixed. The Guild's surveyor is to be informed. He was.*
+(5 minutes) (learn ms_proof) (learn ms_lamprey_cover)
+> [id ms_certify_lamprey] [if you are at mark_street] [if ms_house is ms_alight] [if you hold adjuster_licence] [if you hold ms_book_kind] [if you know ms_proof] Certify the mark false, on your licence, and the policy the Lamprey's
+*You open your licence in one hand and the Peascods' book in the other and read the number out to Mark Street.*
+(10 minutes) (ms_house is ms_closing) (Assert ms_v_lamprey(ms_nine).)
+> [id ms_certify_third] [if you are at mark_street] [if ms_house is ms_alight] [if you hold adjuster_licence] [if you hold ms_book_kind] [if you know ms_proof] [when arc(garrity) >= 1] "Certify a third thing on your licence: the Phoenix's mark, the Lamprey's policy, one fire, two hoses"
+*It is not in any book you have read, and you make it up in the street, with a licence and a policy-book and two captains' attention. Garrity said she would sign if it was a thing a woman could sign. It is.*
+(10 minutes) (ms_house is ms_closing) (Assert ms_v_third(ms_nine).)
+> [id ms_certify_after] [if you are at drill_yard] [if you hold adjuster_licence] [if you hold ms_book_kind] [if you know ms_proof] [if garrity is at drill_yard] [when ms_over() and not ms_rule(party) and not ms_paid(ms_nine) and arc(garrity) >= 1] Certify the dead house after the fact, with the Peascods' book, and the Phoenix's name beside the Lamprey's
+*You write it out on the lid of a water-butt: THE MARK WAS THE PHOENIX'S, THE POLICY WAS THE LAMPREY'S, THE LOSS IS SHARED. Garrity signs it standing, as though it were an oath. A boy takes it to the Reach at a run, and returns with a note in Dree's hand that says only, in capitals, ABOUT TIME.*
+(20 minutes) (Assert ms_rule(party).) (Assert ms_paid(ms_nine).) (Retract ms_unpaid(party).) (Increase regard(phoenix) by 1.) (Increase regard(lamprey) by 1.) (Increase regard(brigades) by 1.)
+> [id ms_pull_plate] [if you are at mark_street] [if ms_house is ms_alight] [if ms_plate is ms_bird] [when not ms_caught(party)] Prise the gilt bird off Number Nine's door while both captains are looking at each other
+*The nails come out of the new wood like teeth out of a child. You have the bird under your coat before Captain Garrity has finished her sentence. The house is, in a moment, nobody's; and the captains, who have both been given what each wanted, are stranded in it.*
+(check stealth fair) (6 minutes) (ms_plate is ms_bare) (Set ms_pulled_at(ms_nine) to watch(clock).)
+OTHERWISE:
+*Captain Garrity's hand closes on your collar from behind.*
+CAPTAIN. That, (beat) is the Office's bird.
+*For the first time that morning she and Mate Marchbanks are in complete agreement, and the thing they agree about is you.*
+(Assert ms_caught(party).) (Decrease ms_worth(ms_nine) by 2 or to nothing.) (Decrease regard(brigades) by 1 or to nothing.) (Assert ms_slighted_brigades(party).)
+> [id ms_swap_plate] [if you are at mark_street] [if ms_house is ms_alight] [if ms_plate is ms_bird] [when not ms_caught(party)] Swap Number Ten's black fish for Number Nine's gilt bird, while both captains are looking at each other
+*A fish is a good deal lighter than a bird, and Number Ten's neighbour is looking the other way. You are on the step, and off it, and a black fish is hanging a little crooked over Number Nine's door with the paint of a different house on its tail, before anyone has so much as drawn breath.*
+(check stealth hard) (6 minutes) (ms_plate is ms_fish) (Assert ms_swapped(party).) (ms_house is ms_closing) (Assert ms_v_lamprey(ms_nine).)
+OTHERWISE:
+*Mate Marchbanks, who is looking at you for the first time, says in a conversational voice, 'That is the Lamprey's fish,' and Captain Garrity says, 'That is the Phoenix's bird,' and the two of them take hold of an arm each. You have lost a quarter of an hour and a good deal of Mark Street's regard.*
+(Assert ms_caught(party).) (Decrease ms_worth(ms_nine) by 2 or to nothing.) (Decrease regard(brigades) by 1 or to nothing.) (Assert ms_slighted_brigades(party).)
+---
+SITUATION ms-bribe-ruddle with ms_mate
+> [id ms_bribe_ruddle] [if you are at mark_street] [if ms_mate is at mark_street] [if ms_house is ms_alight] [if ms_plate is ms_bird] Press eight coin into Mate Marchbanks's hand for the hose-boys' beer, and let the Phoenix have the house
+*Mate Marchbanks does not look at the coin. He looks at the sky, and says to the hose-boys that the Lamprey has no standing on a Phoenix mark and that anybody who thinks otherwise can say so to Captain Dree. It is, you realise, the position he has been maintaining all morning.*
+(5 minutes) (pay 8 gold) (Increase ms_worth(ms_nine) by 4.) (ms_house is ms_closing) (Assert ms_v_phoenix(ms_nine).)
+> [id ms_scare_ruddle] [if you are at mark_street] [if ms_mate is at mark_street] [if ms_house is ms_alight] [if ms_plate is ms_bird] [when capable(actor, intimidation)] Tell Mate Marchbanks what the Lamprey's pump will look like at the bottom of the river
+*Mate Marchbanks listens to a description of his pump and the river with the patience of a man who has been threatened by experts, and then he tells his hose-boys, quietly, to go home. You do not like how little it cost.*
+(check intimidation hard) (5 minutes) (Increase ms_worth(ms_nine) by 4.) (ms_house is ms_closing) (Assert ms_v_phoenix(ms_nine).)
+OTHERWISE:
+MATE MARCHBANKS (in the tone of a man reading the weather). Captain Dree, (beat) was threatened by a harbour-master once. The harbour-master has since retired.
+*He writes your description into the small book.*
+(Assert ms_slighted_lamprey(party).) (Decrease regard(lamprey) by 1 or to nothing.)
+---
+SCENE ms-tob-fetch with tobias
+> [id ms_tob_fetch] [once] [if ms_house is ms_alight] [when not ms_book_taken(ms_nine)] Ask Tobias Pargeter to run in at the front and bring out the Peascods' policy-book
+*Tobias Pargeter looks at Captain Garrity, who is not looking at him, and at the front door, which is.*
+TOBIAS (and goes in with his coat over his head). Nobody told me not to.
+*He comes out a long minute later with his eyebrows gone and a black oilcloth book held to his chest.*
+TOBIAS (he says) (rather surprised, and gives it to you). It's got a fish on it.
+(+1 ms_book) (Assert ms_book_taken(ms_nine).) (Decrease ms_worth(ms_nine) by 2 or to nothing.)
+> [id ms_tob_blankets] [once] [when ms_over() and ms_tier(ms_nine) <= 1] Ask Tobias Pargeter how the Peascods are
+TOBIAS PARGETER. My mother's coming with the broth. They'll have our back room. Mrs Peascod won't sit down, so I put the kettle where she can see it.
+*He looks at the heap, and does not say anything more.*
+> [id ms_tob_thanks] [once] [if tobiasWilling] [when not ms_burned(party)] Ask Tobias Pargeter what he made of Mark Street
+TOBIAS PARGETER. I put out my share, (beat) and carried more than my share, and I'd not have had it done any other way. I think the Office had better learn what the Lamprey knew. I'd like to come with you, if you're going on with it. I've the evenings.
+> [id ms_tob_join] [once] [if tobiasWilling] Ask Tobias Pargeter to come along with the company
+*Tobias Pargeter takes his helmet off its peg, puts it on, takes it off, and hangs it up again.*
+TOBIAS. Right. Mother will insure the dinner.
+(you can recruit tobias) (Set hire(tobias) to 0.)
+---
+SCENE ms-mrs-witness with ms_mrs
+> [id ms_mrs_witness] [once] [when ms_paid(ms_nine) or ms_rule(party)] Ask Mrs Peascod whether she would say what happened before the Five
+ADA PEASCOD. I should think so. I've been waiting for someone to ask me something that was not whether I was covered.
+(Assert witness(ms_mrs).)

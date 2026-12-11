@@ -1,0 +1,172 @@
+---
+cast: mallow (Ned Mallow)
+id: quittance
+title: Quittance
+description: The Queue: the dead of the Burning, in line in the Exchange cellars to file claims ninety-four years late, the junior clerk who takes them down in secret, and the slag stair that every way down but the Flue must pass.
+---
+// ── The gate: the slag stair ────────────────────────────────────────────────────────────────────────────
+THING qu_line: the Queue on the slag stair, on down_glass
+CLOSED (blocking). The dead stand on the head of the slag stair three abreast, politely, to the full width of it, and each holds out a scrap of paper. There is no pushing past them that does not go through someone.
+OPEN. The dead have drawn aside to the walls of the stair, as people do for a funeral, and a gap runs down the middle of them to the glass.
+---
+EVENT qu_line_opens when queueOpen(party) and state(qu_line, closed)
+(qu_line is open)
+---
+SITUATION qu-arcade-note at cellar_arcade
+[unless queueOpen] *Past the pillars the arch to the Queue's hall is open, and from it comes a sound you take for the draught, and which turns out, when you stop, to be several hundred people not coughing.*
+---
+SITUATION qu-pushed-scene at queue_hall
+[id qu_pushed_scene] [if qu_pushed] *The Queue has closed up behind you into a silence like a held breath. They are not hurt. They are offended, which is a great deal quieter.*
+[id qu_released_scene] [if qu_released] *The hall is empty to the walls, and swept, as a church is after a funeral. The scraps of paper lie in a neat pile by the clerk's desk, tied, and a smell of candle-smoke goes slowly out through the arch.*
+[id qu_settled_scene] [when qu_way(party) == 2] *The line is thinner than it was. The settled stand in a ring along the wall, tidy, in the manner of people who have had their affairs put in order and are not yet certain what to do with their hands.*
+[id qu_desk] [when qu_nerve(party) >= 2] *The clerk's chair at the far end is not empty. Dobbin Tench sits in it, upright, with the ledger open, and a pen that he is no longer apologising with.*
+---
+// ── Dobbin Tench, who grows a spine ─────────────────────────────────────────────────────────────────────
+// qu_nerve: 0 apologetic . 1 asked, and answered . 2 sits in the chair, and will stand up in a Hall.
+EVENT qu_tench_comes when qu_nerve(party) >= 1 and at(tench, cellar_arcade)
+(tench to queue_hall) (Retract at(tench, cellar_arcade).)
+---
+EVENT qu_register_nerve when qu_register_given(party) and qu_nerve(party) == 0
+(Set qu_nerve(party) to 1.)
+---
+EVENT qu_called_rule when qu_ticket(party) and watch(clock) >= qu_called(party) and not queueOpen(party)
+*At the far end of the hall, where the chair is empty, a voice that is nobody's calls: 'Eleven hundred and four.' The line parts as for a bride, and the dead, who have nothing in the world to do but wait, look at you with real affection.*
+(queueOpen) (Set qu_way(party) to 4.) (no longer qu_ticket)
+---
+EVENT qu_adjusted when qu_fairs(party) >= 4 and qu_way(party) == 0 and not queueOpen(party)
+*The line gives a sound like a page turning.*
+MRS GORRINGE. Mr Tench, (beat) they have done it properly.
+*At the foot of the slag stair the dead step back to the wall.*
+(queueOpen) (Set qu_way(party) to 2.) (Increase regard(sovereign) by 1.)
+---
+// ── The claimants ───────────────────────────────────────────────────────────────────────────────────────
+PERSON qu_gorringe: Mrs Gorringe, at queue_hall
+Role "a widow of the Burning, with a claim for furniture". Ancestry human. Peaceable. Manner stoic.
+Pronouns she.
+*A woman in black bombazine, quite upright, holds out a long claim in a hand that does not shake because it has nothing in it to shake with. 'Gorringe,' she says. 'Lettice, relict of Josiah. Furniture. I have been waiting since the fourth of October.'*
+AGAIN:
+MRS GORRINGE (with some dignity). Still here.
+---
+PERSON qu_ned: Ned Pounceby, at queue_hall
+Role "a boy of seven, with a claim for boots". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
+*A very small boy at the front of the line looks at you with enormous interest and holds up a piece of paper by one corner. 'I'm Ned,' he says. 'My mother says I'm to wait for the Phoenix. It's about my boots.'*
+AGAIN:
+NED. Hello.
+---
+PERSON qu_fluellen: Mr Fluellen, at queue_hall
+Role "a claimant for a house". Ancestry human. Peaceable. Manner proud. Pronouns he.
+*A broad man in a velvet collar says, without being asked, 'Fluellen. Freeholder. Number nine, Cutler's Row. I shall want the Phoenix's man, or the Phoenix's man's superior. Is that you?'*
+AGAIN:
+MR FLUELLEN. You again. Have you the Phoenix's man?
+---
+PERSON qu_crumpe: Mr Crumpe, at queue_hall
+Role "a claimant for his own death, in good health". Ancestry human. Peaceable. Manner acerbic. Pronouns he.
+*A thin, vigorous old man in a very good muffler is stamping his feet to keep warm. This is an eccentric thing to do in a line of the dead, and his breath is showing, which theirs does not. 'Crumpe,' he says. 'Policy forty-four seventeen. Death benefit. You'll be the Sovereign, I hope.'*
+AGAIN:
+MR CRUMPE. Ah. The Sovereign, at last?
+---
+PERSON qu_creditor: the Creditor, at queue_hall
+Role "a claimant from further down, who is last in the line". Ancestry human. Peaceable. Manner stoic.
+Pronouns it. Seen when knows(viewer, d_unpaid_ledger).
+*At the very end of the line, after the last of the dead, there is a figure that is not the colour of candle-smoke. It is the colour of the inside of a stove. It holds out a claim, with the same patience as the rest, and the paper in its hand is faintly brown at the corners.*
+AGAIN:
+*The figure at the end of the line holds out the claim again, with the same patience.*
+---
+// Mrs Gorringe, widow: the claim is for furniture, the grievance is for the name on the policy.
+SCENE qu-gor-ask with qu_gorringe
+> [id qu_gor_ask] [once] Ask Mrs Gorringe what she is claiming
+*'Forty pounds,' says Mrs Gorringe. 'A sideboard, six chairs, a clock, the table where I laid out my own dead.' She considers. 'I do not want the sideboard. It was my mother's and it was ugly. The policy was in Josiah's name, and when they came to pay, the Phoenix paid his brother, who had not sat at that table in ten years. I should like it written that it was my house.' She says it lightly, as one says the thing one has been practising for ninety-four years.*
+(Assert qu_asked(qu_gorringe).) (learn d_unpaid_ledger)
+> [id qu_gor_full] [once] [when qu_asked(qu_gorringe) and not qu_done(qu_gorringe)] "Allow the claim in full: forty pounds, for the furniture"
+MRS GORRINGE (in a voice of ice). Forty pounds. For a sideboard I called ugly. I do not wish to be bought a sideboard. I wished to be believed about a table.
+*She withdraws the claim and folds it small. The line behind her says nothing, with great conviction.*
+(Assert qu_done(qu_gorringe).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_gor_valued] [once] [when qu_asked(qu_gorringe) and not qu_done(qu_gorringe)] Allow the furniture at the valuer's twelve pounds
+*'The valuer,' says Mrs Gorringe, 'was a Phoenix man. I am happy to be told it is twelve pounds. I am not happy to be told by him.' She looks at you without expression. 'You have settled a claim, I see. It is the one I do not have.'*
+(Assert qu_done(qu_gorringe).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_gor_name] [once] [when qu_asked(qu_gorringe) and not qu_done(qu_gorringe)] Enter her as the householder of record, and allow the claim in her own name
+*You write it, in the margin of her claim, in your own hand: LETTICE GORRINGE, HOUSEHOLDER. The ink takes. 'Ah,' says Mrs Gorringe. Her mouth moves, once, as a mouth does that has been shut on a word since the Burning. 'I shall not want the forty pounds,' she says. 'A shilling for the table, if you would. For the principle.' You pay it, and she folds the claim into her glove with a look of rather terrible satisfaction.*
+(Assert qu_done(qu_gorringe).) (Assert qu_fair(qu_gorringe).) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.)
+> [id qu_gor_kin] [once] [if you know qu_descendant] [when not qu_done(qu_gorringe)] Tell Mrs Gorringe that her great-granddaughter, Mother Mawdsley, keeps the almshouse day-room at Mortmain, and has not forgotten her
+*'Mawdsley,' says Mrs Gorringe. 'Which Mawdsley? Ah.' She sits down on nothing, in the way of the dead, with a movement that has a good deal of the ordinary in it. 'And she has a stove, and a day-room, and she tells people about me.' The claim comes out of her glove and is held a little away. 'Then it is paid,' she says. 'I wished to be told that I was somebody's. I have been told.'*
+(Assert qu_done(qu_gorringe).) (Assert qu_fair(qu_gorringe).) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.)
+> [id qu_gor_tench] [once] [when qu_nerve(party) == 1 and not qu_done(qu_gorringe) and not qu_pushed(party)] Ask Tench to settle Mrs Gorringe's claim himself
+*Tench takes the claim in both hands.*
+DOBBIN. I couldn't. I'm only a junior.
+*Nobody tells him he isn't. He goes up the hall, past eleven hundred of the dead, and sits down in the clerk's chair at the far end, which has been empty since the fire, and picks up a pen.*
+DOBBIN (he says). Mrs Gorringe, (beat) I have your claim. I find that the policy was in your husband's name, and that the house was yours.
+*His voice shakes on the last word and then does not.*
+DOBBIN. Lettice Gorringe, householder. It is allowed.
+*It goes through the Queue like a thaw.*
+(Assert qu_done(qu_gorringe).) (Assert qu_fair(qu_gorringe).) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.) (Set qu_nerve(party) to 2.)
+---
+// Ned Pounceby, seven, boots.
+SCENE qu-ned-ask with qu_ned
+> [id qu_ned_ask] [once] Ask Ned about his boots
+NED. They were new. I had them on on the Saturday, for the first time, and my mother said not to go out in them, and I did, and then the fire came.
+*He looks down at his feet. They are bare, and the colour of candle-smoke.*
+NED. The Phoenix is going to give me some more. I've got a paper.
+*He holds it up by its corner. It has a number on it and a drawing of a boot.*
+(Assert qu_asked(qu_ned).) (learn d_unpaid_ledger)
+> [id qu_ned_away] [once] [when qu_asked(qu_ned) and not qu_done(qu_ned)] Tell him a claim is no matter for a child, and send him back to his mother
+NED. She's behind the lady in the green. She said I'm not to move.
+*He looks at the paper, and then at you, and goes back to the line with it folded very small, and his shoulders go in the way of a child who has been told that this is not a place for him.*
+(Assert qu_done(qu_ned).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_ned_schedule] [once] [when qu_asked(qu_ned) and not qu_done(qu_ned)] Allow the claim at the Phoenix's schedule for juvenile footwear, twelve shillings, to be paid to his mother
+*'Twelve shillings,' says Ned, who does not know what they are. 'I don't want shillings. I want boots.' Behind the lady in the green, a woman's voice, thin with the effort of not interrupting, says, 'Ned, mind your manners,' and he says 'Thank you,' to you, and goes quiet.*
+(Assert qu_done(qu_ned).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_ned_boots] [once] [when qu_asked(qu_ned) and not qu_done(qu_ned) and quantity(actor, gold) >= 1] Pay a coin for the boots, and set the pair down at his feet
+*You put the coin on his paper, and say that it is for the boots, and the paper fills, quietly, with the drawing of a boot. And there they are on the floor: small, brown, a little scuffed at the toes, with the laces already done up.*
+NED. Oh.
+*He sits down on the stone and puts them on, one at a time, with the concentration of a child, and stands up in them and stamps.*
+NED (he says). They fit.
+*Behind the lady in the green a woman is crying, slowly, in the manner of someone who has been waiting to.*
+(Decrease quantity(actor, gold) by 1.) (Assert qu_done(qu_ned).) (Assert qu_fair(qu_ned).) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.)
+---
+// Mr Fluellen, who claims a house that was never his.
+SCENE qu-flu-ask with qu_fluellen
+> [id qu_flu_ask] [once] Ask Mr Fluellen what he is claiming
+*'Number nine, Cutler's Row,' says Mr Fluellen, 'freehold, four hundred pounds, with a view.' From further down the line, at about the volume of a remark not meant to be overheard, a stout woman in curl-papers says, 'He was my lodger.' 'The first floor,' Fluellen says, without turning, 'was in my keeping.' 'A pound a quarter,' the woman says. 'And a clock that was mine.'*
+(Assert qu_asked(qu_fluellen).) (learn d_unpaid_ledger)
+> [id qu_flu_full] [once] [when qu_asked(qu_fluellen) and not qu_done(qu_fluellen)] Allow the house at four hundred pounds, and let the landlady make what she can of it
+*'Four hundred,' says Mr Fluellen, and takes a step back, and looks at the stout woman, who has stopped speaking. A sound goes through the line like a rustle in a hedge. 'I do not think,' he says, after a time, very quietly, 'that I could take that.' He leaves the claim on the floor, and walks to the wall, and stands there with his collar up.*
+(Assert qu_done(qu_fluellen).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_flu_refuse] [once] [when qu_asked(qu_fluellen) and not qu_done(qu_fluellen)] Refuse the claim, and tell him he is not the householder
+MR FLUELLEN (and his chin goes up, and he looks past you at the arch, with the particular expression of a man who has lost a house for the second time). I see. I had expected rather more of the Phoenix.
+(Assert qu_done(qu_fluellen).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_flu_lease] [once] [when qu_asked(qu_fluellen) and not qu_done(qu_fluellen)] "Allow him the tenant's interest: a quarter's rent and the cost of removing a clock"
+*You write: FLUELLEN, O., TENANT OF THE FIRST FLOOR, ONE QUARTER, ONE CLOCK. Mr Fluellen reads it three times, with his lips moving. 'It was a good first floor,' he says at last. 'It had a view.' He folds the claim. 'I shall tell people that I had the freehold,' he says, 'in the proper place.' The stout woman, nine places down, says 'He was always a gentleman, mind,' with great warmth. 'The clock was a good clock.'*
+(Assert qu_done(qu_fluellen).) (Assert qu_fair(qu_fluellen).) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.)
+---
+// Mr Crumpe, who is not dead.
+SCENE qu-cru-ask with qu_crumpe
+> [id qu_cru_ask] [once] Ask Mr Crumpe what he is claiming
+*'Death benefit,' says Mr Crumpe. 'Policy forty-four seventeen, the Sovereign Mutual. I have paid the premium on the quarter-day since the year of the Jubilee. I came to the Exchange to inquire about the cover, and was told there was a queue, and joined it, and I will say this for the dead: they are the most civil people I have ever stood in a line with. No one has called my number.' He stops stamping. 'I believe,' he says, 'that I have a pulse.'*
+(Assert qu_asked(qu_crumpe).) (learn d_unpaid_ledger)
+> [id qu_cru_pay] [once] [when qu_asked(qu_crumpe) and not qu_done(qu_crumpe)] Allow the death benefit, and pay it
+*'In the event of my decease,' reads Mr Crumpe, slowly. He looks at the sum. He looks at his hands, which are shaking with cold. The Queue behind him makes a sound like a pew full of people not saying anything. 'I do not think I can take it,' he says, 'while I am still using it.' He gives the claim back and goes to stand against the wall, with the air of a man who has been offered his own funeral.*
+(Assert qu_done(qu_crumpe).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_cru_wait] [once] [when qu_asked(qu_crumpe) and not qu_done(qu_crumpe)] Take his number from him, and tell him his turn will come
+MR CRUMPE (with great restraint). It has been forty years, (beat) and my turn has not come, and I do not think it will, and I think you know that.
+*He gives you the number. It is still warm from his hand.*
+(Assert qu_done(qu_crumpe).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
+> [id qu_cru_home] [once] [when qu_asked(qu_crumpe) and not qu_done(qu_crumpe)] Tell Mr Crumpe he is not dead, and show him the stair
+*'Not,' says Mr Crumpe. He sits down. The Queue, to a man, has taken a half-step toward him, and the lady beside him puts a hand that is not there on his sleeve. 'Forty years,' he says. 'I have been thinking I was a very patient man.' He stands, and shakes your hand, and the dead shake it after him, one by one, some of them twice. 'I shall go to Mortmain,' says Mr Crumpe at the arch, 'and ask a Mr Cray what a living man is owed, on policy forty-four seventeen. I believe I shall enjoy it.'*
+(Assert qu_done(qu_crumpe).) (Assert qu_fair(qu_crumpe).) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.) (qu_crumpe to cellar_arcade)
+---
+// The Creditor: the Fire files a claim, as a creditor, for hospitality given and not repaid.
+SCENE qu-fire-read with qu_creditor
+> [id qu_fire_read] [once] [if you know d_unpaid_ledger] Take the claim the Creditor holds out, and read it
+*The paper is warm, and the hand is a clerk's hand, round and wasting nothing. FOR HOSPITALITY GIVEN AND NOT REPAID: ONE HEARTH, THROUGH NINETY-FOUR WINTERS; TO THE HOUSE OF THE FOUNDERS, AND THE CITY THAT WAS BUILT ON IT, AND THE POLICY THAT SAYS SO. THE SUM IS LEFT TO THE DEBTOR. A hot thumb-print, as for a seal, sits at the foot of it. It reads like a policy turned inside out: not what is owed to the burned, but by whom.*
+(qu_fire_read) (learn d_tithe_debt)
+> [id qu_fire_refuse] [once] [if qu_fire_read] [when not qu_done(qu_creditor)] Refuse the claim as ninety-four years out of time
+*The Creditor takes the claim back. It does not argue. Where its thumb was, the paper has curled and blackened, and a smell of singed cloth goes down the line to the stair, and all the dead turn their heads, once, in the direction of the floor.*
+(Assert qu_done(qu_creditor).) (qu_slighted_fire)
+> [id qu_fire_penny] [once] [if qu_fire_read] [when not qu_done(qu_creditor) and quantity(actor, gold) >= 1] Offer a penny on the claim, to be going on with
+*The Creditor looks at the coin, and then at you, and there is a long moment during which the nearest of the dead take a step back. The penny, when you look, has run flat on the stone, and is red, and cooling.*
+CREDITOR (says a voice from a long way under the floor) (mildly). It is noted.
+*It does not sound pleased.*
+(Decrease quantity(actor, gold) by 1.) (Assert qu_done(qu_creditor).) (qu_slighted_fire)
+> [id qu_fire_receipt] [once] [if qu_fire_read] [when not qu_done(qu_creditor)] "Write a receipt: 'Received of the Hearth, one claim for hospitality; not refused; to be answered at the Night'"
+*You write it, and sign it, and the Creditor reads it with its head on one side. It is the first receipt anyone has given it. It folds the paper and holds it against its chest, and for a moment the whole hall is warm, and the dead, who have not felt the heat of anything in ninety-four years, make a sound like people who have just been let into the kitchen. 'It will be answered,' the Creditor says, in a voice like an oven door. It goes down the slag stair ahead of you, and its footprints, in the glass, are faintly lit.*
+(Assert qu_done(qu_creditor).) (Assert qu_fair(qu_creditor).) (qu_fire_receipted) (Increase qu_fairs(actor) by 1.) (Increase qu_regard(actor) by 1.)

@@ -1,6 +1,4 @@
 Module quittance "Quittance" {
-  Description "The Lamplighter's Round: Hob Tansy's last dusk in the Glass Quarter, four lamps each dark for a different reason, a way to retire an old man, and the pilot-flames that go out and come back together.".
-
   // ── Clocks ──────────────────────────────────────────────────────────────────────────────────────────────
   // The lamps are lit from five until nine. The gas-lamps of the Foundry come out of Hob's hands on the night of the fifth day,
   // whatever the Offices think of cold-lamps: the Gas Company's lease on the Row's brackets runs out, and the
@@ -8,11 +6,9 @@ Module quittance "Quittance" {
   // fifty steps long.
   Query ll_dusk() means hour(clock) >= 17 and hour(clock) < 21.
   Query ll_lastNight() means (day(clock) == 5 and hour(clock) >= 21) or day(clock) >= 7.
-
   Discovery ll_claim "On the Slate: the Lamplighters' Hall asks for hands to walk the Foundry Round with Hob Tansy, who is retired when the cold-lamps come in.".
   Discovery ll_nan_hid "A child is hiding in the lamp-house on the Furnace Wharf: there is a boot-toe under its door.".
   Discovery ll_glow_seen "In a glaziers' shed off the Glaziers' Passage a flame stands on a slab with nothing to burn, and the lamp over the corner is out.".
-
   // ── People ──────────────────────────────────────────────────────────────────────────────────────────────
   Person hob "Hob Tansy" at lamplighters_hall {
     Role "lamplighter of the Foundry Round". Ancestry human. Calling ranger. Level 2. Peaceable. Manner stoic. Pronouns he.
@@ -58,7 +54,6 @@ Module quittance "Quittance" {
     Greets "A man with a glazier's diamond on a string round his neck is eating his dinner off a window-sill. 'The lamp's out,' says Master Hune, before you can ask. 'Went out in the spring. We don't relight it. Not that it can't be.'".
     Greets again "'Still out,' says Master Hune, comfortably.".
   }
-
   // ── The Slate, and the way Hob is met ───────────────────────────────────────────────────────────────────
   Observe ll_slate at slip_room when day(clock) >= 1 and day(clock) <= 5 "Chalked low on the Slate, in a hand that is not the boy's: WANTED, TWO PAIRS OF EYES FOR AN OLD LAMPLIGHTER. LAST ROUND, FIFTH NIGHT, DUSK. APPLY LAMPLIGHTERS' HALL, FOUNDRY ROW. NO FEE; THE ROUND IS ITS OWN." teaches ll_claim.
   Objective ll_obj_round when knows(party, ll_claim) and not ll_ended(hob) "Walk Hob Tansy's last round with him at dusk: four lamps in the Glass Quarter, and then decide how an old lamplighter is to be retired.".
@@ -68,13 +63,11 @@ Module quittance "Quittance" {
   Relation ll_howPension(group). Relation ll_howPlace(group). Relation ll_howFinish(group). Relation ll_howPlain(group). Relation ll_howHearth(group). Relation ll_howFell(group).
   Relation ll_sideSteps(group). Relation ll_sideShop(group). Relation ll_sideBoth(group). Relation ll_mantled(group). Relation ll_slighted_gasco(group). Relation ll_shedTaper(group).
   Measure ll_lit(group). Measure ll_breathAt(group).
-
   // Hob is on Foundry Row from five to eight, the rest of the day in the Hall; ended, in the Hall at all times but
   // for the one night, and not at all on a night the company has him by the arm.
   Rule ll_hob_to_row when ll_dusk() and at(hob, lamplighters_hall) and not ll_ended(hob) and not ll_hurt(hob) { Retract at(hob, lamplighters_hall). Assert at(hob, foundry_row). }
   Rule ll_hob_to_hall when not ll_dusk() and at(hob, foundry_row) and not following(hob, party) { Retract at(hob, foundry_row). Assert at(hob, lamplighters_hall). }
   Observe ll_hob_row at foundry_row when at(hob, foundry_row) and not ll_ended(hob) "The lamps along the Row are dark, and an old man stands at the corner with his pole upright in both hands, his face turned up toward each bracket in turn, as if reading.".
-
   // ── Hob's talk ──────────────────────────────────────────────────────────────────────────────────────────
   Topic ll_t_met with hob "Ask Hob what he is doing with that pole" when not ll_ended(hob) once {
     Says "'Lighting,' says Hob. 'Forty-one years at it. Tinkers' Court, the Stokers' Steps, the Glaziers' Passage, the Furnace Wharf. Four, at the end; there were thirty when I started and I knew them by their smell.' He lowers the pole. 'Friday the Company turns them off at the main, and puts a cold thing on the bracket, or a tap, or nothing. I don't ask which. I've the one more round.'".
@@ -106,7 +99,6 @@ Module quittance "Quittance" {
     Says "'To the Five,' says Hob. 'With my eyes.' He considers it. 'I can say what I heard. I can say it in forty-one years of dusks. They can look at me and decide what that's worth.'".
     On discuss { Assert witness(hob). }
   }
-
   // ── What Hob says afterwards (the world remembers how he was retired) ───────────────────────────────────
   Topic ll_a_pension with hob "Ask Hob how he does" when ll_howPension(hob) {
     Says "'The time,' says Hob. 'What's the time?' You tell him. 'Ah,' he says, and nods, as if the answer had been a favour done him, and he does not ask again for a quarter of an hour.".
@@ -129,7 +121,6 @@ Module quittance "Quittance" {
   Topic ll_a_drift with hob "Ask Hob what became of the Round" when ll_howDrift(hob) {
     Says "'The Company turned them off at the main on Friday,' says Hob, 'and I was told afterward, by a boy.' He thinks about it. 'It was a decent Round.'".
   }
-
   // ── The Warden, the foreman, the offers ─────────────────────────────────────────────────────────────────
   Topic ll_t_hall with quoyle "Ask Warden Quoyle what the Hall will do for Hob when the Round ends" when knows(party, ll_hob_met) and not ll_placeOffer(hob) once {
     Says "'We will give him a chair,' says Warden Quoyle. 'By the window. A title: Keeper of the Tinder-boxes. He will be asked to show new men how to hold a pole, and there will be no new men, because there will be no poles.' She polishes. 'He will hate it. I would, in his place. I should add that I am very sorry.'".
@@ -147,7 +138,6 @@ Module quittance "Quittance" {
     Says "'The Benevolent,' says Gudgeon. 'Six coin a quarter, to a man with forty years in the Company's books, on his own signature. Tansy's name is in them. I've sent the form to the Hall twice.' He looks at his pencil. 'He tore the second. He's a man who would rather be hungry in his own way.'".
     On discuss { Assert ll_pensionOffer(hob). }
   }
-
   // ── The four lamps ──────────────────────────────────────────────────────────────────────────────────────
   Kind ll_mantle "a gas mantle" is gear worth 2 weighing 0 described "A little white bag of knitted ash, knotted at the neck, that glows when you put a flame to it and crumbles when you look at it hard.".
   Relation ll_lamp(thing).
@@ -180,17 +170,8 @@ Module quittance "Quittance" {
   // The lamps are put out at dawn, as Hob always did.
   Rule ll_dawn when hour(clock) >= 6 and hour(clock) < 17 and ll_lamp(?l) and state(?l, lit) { Assert state(?l, ready). Decrease ll_lit(hob) by 1 or to nothing. }
   Rule ll_late when not ll_dusk() and ll_lit(hob) < 4 and ll_walking(hob) and not ll_roundDone(hob) and not ll_ended(hob) says "The dusk is gone and the lamps that are lit will stand till morning. 'Tomorrow, then,' says Hob, and takes his pole back from you, and goes up the Row toward the Hall by the wall." { Retract ll_walking(hob). Retract following(hob, party). Assert at(hob, lamplighters_hall). }
-
-  // Tinkers' Court: the mantle, bought from Mrs Oddy, or got from the Hall's locker, which is locked.
-  Thing ll_locker "the lamplighters' locker" at lamplighters_hall {
-    Holds.
-    State locked closed "A tall locker of black tin, labelled in gold LAMPLIGHTERS' STORES, is locked.".
-    State open "The locker stands open; the shelves are empty but for dust and a single tin.".
-    Change pick "Pick the stores locker's lock" from locked to open needing lockwork.
-  }
   Item ll_spare "a spare mantle" is ll_mantle in ll_locker.
   Observe ll_mantle_hint at round_tinkers when state(ll_lamp_t, dead) and not holding(party, ll_mantle) "From the shuttered shop-front opposite, a hand shakes out a tray of white bags like gloves and draws them in again.".
-
   // The Stokers' Steps: whose is the lamp?
   Topic ll_t_strood with strood "Ask Mrs Strood what the quarrel is" when state(ll_lamp_s, quarrel) once {
     Says "'My Joe went down these steps at six in the morning in the dark,' says Mrs Strood, 'because the lamp was swung to light that man's window, and he is on the cemetery side of Foundry Row now, and I have to climb them every day to look at him. Fifty steps. Turn it to the Steps. A lamp is for the street.'".
@@ -226,12 +207,6 @@ Module quittance "Quittance" {
     Otherwise "They agree on one thing: that you are a stranger, and that it is none of your business. It is a sound agreement and they leave it there.".
   }
   Relation ll_shareTried(group).
-
-  // The Glaziers' Passage: the shed, and what is in it.
-  Thing ll_shed "the glaziers' shed" at round_glaziers {
-    State glowing "A tarred shed with a ventilator in its roof. Through the ventilator comes the light of a flame the size of a thumbnail, standing on a bench between stacks of window-glass, with nothing under it.".
-    State given "The shed is dim; a flame the size of a thumbnail stands on its bench, as before, and leans a very little toward the lamp on the corner.".
-  }
   Observe ll_glow at round_glaziers when state(ll_shed, glowing) "A glow of some sort shows inside one of the sheds. It does not flicker." teaches ll_glow_seen.
   Action ll_taper(actor: group, site: place) "Hold Hob's taper to the flame in the glaziers' shed, and carry what it gives to the corner lamp" {
     Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_g, site) and state(ll_lamp_g, out) and state(ll_shed, glowing) and (ll_walking(hob) or ll_handed(hob)).
@@ -246,7 +221,6 @@ Module quittance "Quittance" {
     Result "You strike the tinder-box and hold the flame to the mantle. It takes, glows, and goes out, three times, and the third time the glow in the shed brightens for a moment, as if looking up. The lamp does not light.".
   }
   Relation ll_tinderTried(group).
-
   // The Furnace Wharf: the child in the lamp.
   Observe ll_nan_sign at round_furnace when state(ll_lamp_f, occupied) and not knows(party, ll_nan_hid) "From the lamp-house comes the sound of someone breathing very carefully, and then of someone not breathing at all." teaches ll_nan_hid.
   Topic ll_t_nan with nan "Ask Nan why she is in the lamp" when state(ll_lamp_f, occupied) once {
@@ -283,7 +257,6 @@ Module quittance "Quittance" {
     Result "Hob puts his face against the iron, where she is, and tells her in his flat voice that it is over, and that it is over whether she is in it or not, and that a lamplighter who has been prevented from lighting a lamp by a child has been paid the highest wage there is. A bolt slides. Nan comes out and takes the pole from him, and holds it, and he lets her.".
   }
   Relation ll_childOut(group). Relation ll_coaxTried(group). Relation ll_climbTried(group).
-
   // ── The lighting ────────────────────────────────────────────────────────────────────────────────────────
   Rule ll_trust when ll_lit(hob) >= 2 and not ll_trusts(hob) { Assert ll_trusts(hob). }
   Action ll_light(actor: group, site: place, lamp: thing) "Light {lamp} with Hob's taper" {
@@ -295,7 +268,6 @@ Module quittance "Quittance" {
   }
   Rule ll_tinkers_ready when state(ll_lamp_t, fitted) { Assert state(ll_lamp_t, ready). }
   Rule ll_round_done when ll_lit(hob) >= 4 and not ll_roundDone(hob) says "Behind you, at the end of the Row, the fourth lamp of the Round comes up white. Hob stops. 'That's the four,' he says. 'Stay where you are, if you want to see something.'" { Assert ll_roundDone(hob). Assert ll_breathing(hob). Set ll_breathAt(hob) to watch(clock) + 2. }
-
   // The Pilots' Breath: the watched event. Everything lit goes out together, and comes back together.
   Rule ll_breath_out when ll_breathing(hob) and not ll_breathed(hob) and watch(clock) >= ll_breathAt(hob) and within(party, glass)
     says "Every lamp in the Quarter goes out in the same instant. Not the flames; the glow in the mantles stays. The gulls on the Furnace Wharf stand up. In the Gasworks yard the gasometer, which was rising, stops. Nobody speaks. The pigeons come down off the roofs of the Row and walk about, which they never do at dusk."
@@ -304,7 +276,6 @@ Module quittance "Quittance" {
     says "And all of them are lit again, together, as if nothing had happened. The gulls sit down. The gasometer, which has been waiting, rises. Hob, beside you, lets out a long breath that he seems to have held for forty years."
     teaches d_pilots_step
     { Retract ll_breathing(hob). Assert state(ll_lamp_t, lit). Assert state(ll_lamp_s, lit). Assert state(ll_lamp_g, lit). Assert state(ll_lamp_f, lit). }
-
   // ── How the old man is retired ──────────────────────────────────────────────────────────────────────────
   Action ll_r_pension(actor: group, site: place) "Put the Gas Company's pension papers into Hob's hands" {
     Speaker hob.
@@ -336,37 +307,5 @@ Module quittance "Quittance" {
     On success { Assert ll_handed(hob). Assert ll_howPlain(hob). Assert ll_hallClosed(hob). Assert ll_told(hob). Assert ll_trusts(hob). Retract ll_walking(hob). Retract following(hob, actor). Assert ll_slighted_gasco(party). }
     Result "'Your eyes have retired you, Mr Tansy,' you say, 'and not the Company. You can't see the mantle.' There is a long silence. 'No,' says Hob. 'I can't.' He puts the tinder-box in your hand and closes your fingers on it, one at a time. 'Then you'll do it,' he says, 'and I'll stand where I'm told. I would sooner be told that than carried.' He tells you, then, more than he meant to. At the Hall the Warden hears of it before you have got your boots off, and does not say a word, and puts the book away.".
   }
-  Action ll_r_hearth(actor: group, site: place) "Ask Hob to light the Hall's old hearth, with the Warden watching, and keep it" {
-    Speaker hob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hob, site) and at(quoyle, site) and ll_flueClear(hob) and ll_moved(hob) and ll_hearthWarden(hob) and ll_roundDone(hob) and not ll_ended(hob) and not ll_hallClosed(hob).
-    Time 20 minutes.
-    On success { Assert ll_ended(hob). Assert ll_howHearth(hob). Retract following(hob, actor). Retract ll_walking(hob). Assert keeper(glass). Assert witness(hob). }
-    Result "Hob kneels at the old grate with the tinder-box, and strikes it once, and it lights; he has lit nothing so well. The flue draws with a low steady note, and the Hall's old brickwork, which has not been warm in sixty years, begins to tick. Warden Quoyle stands with her hands behind her. 'Keeper,' she says, and her voice goes in the middle. 'Of the Hearth of the Lamplighters. For the Night, and for any other.' Hob lays the pole across the fender. 'I never could keep a thing alight,' he says, 'that wasn't on a pole.' He is lying; he does not stop kneeling.".
-  }
-  Action ll_sweep(actor: group, site: place) "Sweep the Lamplighters' Hall's old flue and unbrick the throat" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_locker, site) and not ll_flueClear(hob).
-    Time 36.
-    Resolve check(actor, brawn, dc_easy).
-    On success { Assert ll_flueClear(hob). }
-    Result "You take down a century of soot, and forty years of ladders, and a Gas Company stopper stamped OUR COMFORT IS GUARANTEED, which you leave on the mantel. The hearth behind the ladders is a plain brick one with an iron fender. It draws. The sooty light that comes down the flue is, you notice, the first daylight to have reached that grate since the Ordinance.".
-    Otherwise "The brick is the Company's, and the Company is thorough. You get an hour of soot and one stopper out and no further.".
-  }
-  Rule ll_broken when ll_lastNight() and ll_everWalked(hob) and not ll_roundDone(hob) and not ll_ended(hob) says "The night is gone and the Round is not done. At the Gasworks the lamp-rate is a day in arrears, and Foreman Gudgeon has a list of what is dark." {
-    Decrease regard(gasco) by 1 or to nothing. Assert ll_slighted_gasco(party).
-  }
-  Rule ll_fell when ll_lastNight() and not ll_roundDone(hob) and not ll_ended(hob) says "In the Stokers' Steps, in the dark, an old man misses the fiftieth step. By the morning it is all over the Foundry: Hob Tansy lit his last lamp, and fell off the world with the pole in his hand. He is in the Hall with his wrist in a splint and nobody who was with him." {
-    Assert ll_ended(hob). Assert ll_howFell(hob). Assert ll_hurt(hob). Assert at(hob, lamplighters_hall). Retract following(hob, party). Retract ll_walking(hob).
-  }
-  Rule ll_drift when ll_lastNight() and ll_roundDone(hob) and not ll_ended(hob) says "The Gas Company's notice runs out at the hour, with nobody to receive it. Hob Tansy hangs up the pole in the Hall, himself, and sits where the Warden puts him." { Assert ll_ended(hob). Assert ll_howDrift(hob). Assert ll_bitter(hob). Assert at(hob, lamplighters_hall). Retract following(hob, party). Retract ll_walking(hob). }
   Relation ll_howDrift(group).
-
-  // ── What the Round leaves behind ────────────────────────────────────────────────────────────────────────
-  Observe ll_hall_bitter at lamplighters_hall when ll_bitter(hob) "Hob Tansy sits in the chair by the window, with his white eyes toward it, and does not move his head when you come in.".
-  Observe ll_hall_hurt at lamplighters_hall when ll_hurt(hob) and not ll_bitter(hob) "Hob Tansy sits in the chair by the window, his arm splinted across his chest, with the brass pole upright against his shoulder, and a look on his face like a man who has stopped being afraid of something.".
-  Observe ll_hall_hearth at lamplighters_hall when keeper(glass) "A hearth burns in the corner behind the ladders, and an old man sits by it with his hands out, his face turned a little to the heat.".
-  Observe ll_hall_cold at lamplighters_hall when ll_hallClosed(hob) "Warden Quoyle has taken the book from beside the door, and put a small card there: THE HALL IS NOT OPEN TO VISITORS TONIGHT.".
-  Observe ll_steps_after at round_steps when ll_sideSteps(hob) "A woman is sitting on the top step with her shawl off, in the light of the lamp, shelling peas.".
-  Observe ll_steps_after2 at round_steps when ll_sideShop(hob) "The lamp lights the pawnbroker's window, and a row of fiddles hangs in it like hanged men.".
-  Observe ll_steps_after3 at round_steps when ll_sideBoth(hob) "Two lamps on the Steps; two people on the Steps, not speaking, each in a separate light.".
-  Observe ll_nan_after at round_furnace when ll_childOut(hob) "A very small girl sits on the bottom rung of the lamp-house ladder, being a child who is not in it.".
 }

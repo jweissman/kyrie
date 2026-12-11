@@ -11,7 +11,6 @@ Module gaunt "A Winter in Carth" {
   Query vigilOn() means not vigilEnded(carth_vigil).
   Measure vigilNight(group).
   Initially Set vigilNight(carth_vigil) to 23.
-
   // The hearth: what the vigil is, and what the Ash-reeve tests.
   Thing hearth "the hearth at Carth" at house_place {
     State cold "The hearth is dead: a bed of grey ash swept flat, and over it on the chain an empty pot. Beside it, on a cloth on the floor, a bowl and a spoon laid for somebody.".
@@ -31,50 +30,11 @@ Module gaunt "A Winter in Carth" {
   Entity cold_light: fact "a cold light at Carth".
   Rule byre_lit when (byreFire(carth_vigil) or not nightfall()) and unlit(carth_byre) { Retract unlit(carth_byre). }
   Rule byre_dark when not byreFire(carth_vigil) and nightfall() and not unlit(carth_byre) { Assert unlit(carth_byre). }
-
-  // ── The household ─────────────────────────────────────────────────────────────────────────────────────────────────
-  Person will "Will Scaife" at house_place {
-    Role "a big silent man sitting on the settle in the dark with a billhook across his knees, because he has to hold something" when nightfall() and not state(hearth, ablaze).
-    Role "a big silent man on the settle, with his hands open on his knees and his face to the fire" when state(hearth, ablaze).
-    Role "a big silent man with a shovel, grey-faced, who does not look at anyone" when not nightfall() and not state(hearth, ablaze).
-    Ancestry human. Peaceable. Pronouns he. Manner grim.
-    Greets "A man's voice, out of the dark, low: 'Sit down where you are. Don't walk about. There's a child.'".
-    Greets again "Will Scaife says nothing, and shifts the shovel to his other hand so that the blade is behind him. You can hear him breathing: the breath of a man who has kept a vigil one day longer than a man can, and has not been told whether to stop.".
-  }
-  Person annis "Annis Scaife" at house_place {
-    Role "the farmer's wife, a sharp voice in the dark, never still" when nightfall() and not state(hearth, ablaze).
-    Role "the farmer's wife, thin as a lath, with her sleeves rolled and her mouth set" when state(hearth, ablaze) or not nightfall().
-    Ancestry human. Peaceable. Pronouns she. Manner acerbic.
-    Greets "'You'll be the ones the snow brought,' says a woman's voice. 'There's oatmeal in water and there's a turnip, and you're welcome to your share of both, and of the dark. Sit on the floor by the wall. Don't touch the hearth.'".
-    Greets again "'Shut the door,' says Annis Scaife, with her back to the fire as if it might be taken from her. 'It is lit now. Whatever the Ash-reeve says of it, he will say it to all of us.'" when state(hearth, ablaze).
-    Greets again "'Well?' says Annis Scaife, not turning from the pot. 'Is there news from the road? I do not ask for good news. I ask whether the road is still there.'".
-  }
-  Person granny "Old Mother Scaife" at house_place {
-    Role "an old woman in a shawl, a shape by the dead hearth that rocks a little" when not at(granny, carth_byre).
-    Role "an old woman in the byre in the dark, sitting on a milking-stool by the hurdle, talking to someone" when at(granny, carth_byre).
-    Ancestry human. Peaceable. Pronouns she. Manner compassionate.
-    Greets "'Is that the Guest?' says an old voice by the hearth, quite calmly. Then: 'No. The Guest doesn't talk. Sit down, love. Ralph's in the byre. He'll not mind you.'".
-    Greets again "'Is that you, love?' says Old Mother Scaife, to the dark by the hearth. 'You were quiet on the stair. You were always quiet on the stair. Ralph never was.' She has the habit of speaking to whoever has just come in as though it were someone she had been waiting for since before the snow.".
-  }
-  Person dowsie "Dowsie Scaife" at house_place {
-    Role "a child in the box-bed, under every blanket in the house, coughing" when not dowsieDead(dowsie) and not nightOver(party).
-    Role "a thin child in the box-bed with her hair stuck to her forehead, cool now, and very interested in you" when not dowsieDead(dowsie) and nightOver(party).
-    Ancestry human. Peaceable. Pronouns she. Manner cheerful.
-    Greets "A small hoarse voice from the wall: 'Are you from Gaunt? Is it true the Minster's so tall you can't see the top? Is it true they've a man there that's all stone, carrying another man?' A cough. 'Grandad walks at night. I've heard him. Mam says I haven't.'".
-    Greets again "'You didn't go,' says Dowsie, pleased, and coughs, and counts the cough on her fingers as it passes. 'That's the third today. Mam says three is good. I think three is just three.'".
-    Seen when not dowsieDead(dowsie).
-  }
-  Person fly "Fly" at house_place {
-    Role "the Scaifes' collie bitch, thin, who presses against your legs in the dark and shivers". Species dog. Peaceable. Pronouns she.
-    Greets "Fly stays where she is, against your legs, and goes on shivering, which is as much welcome as you are going to get.".
-    Greets again "Fly's tail goes once against the floor, and then, because she is a collie, she gets up and puts herself between you and the door, to be sure you will not leave without telling her where.".
-  }
   Relation dowsieSafe(group). Relation dowsieBurning(group). Relation dowsieDead(group).
   Relation grannyIn(group). Relation grannyCold(group). Relation ralphLaid(group).
   Relation beastsIn(group). Relation sharedBed(group). Relation nursed(group). Relation hernCoat(group).
   Relation scaifesConsent(group). Relation hernConfessed(group). Relation litWithoutLeave(group).
   Relation brokeVigil(group). Relation reeveDeceived(group).
-
   // ── Coming in out of the snow ─────────────────────────────────────────────────────────────────────────────────────
   Relation stayingAtCarth(group). Relation nightOver(group).
   Measure carthArrived(group). Measure carthDay(group).
@@ -82,7 +42,6 @@ Module gaunt "A Winter in Carth" {
     says "THE FIRST NIGHT. The door shuts behind you, and the dark is complete. Not the dark of a night outdoors, which has a sky in it; the dark of a shut room with no fire, which has nothing. Somebody takes your arm, a hard small hand, and puts you down on the floor against a wall, which is stone, and cold through your clothes in a moment. You hear: a child coughing, close; someone breathing slow by where the hearth must be; a clock; the cow, through the wall; a dog, which comes and presses itself against your legs. And the cold. Not the cold outside, which moves. A cold that has been sitting in this room for twenty-three days, and has settled." {
     Assert stayingAtCarth(party). Set carthArrived(party) to watch(clock). Set carthDay(party) to dayN(gaunt_town). }
   Query carthNight() means stayingAtCarth(party) and not nightOver(party).
-
   // ── Talk in the dark ──────────────────────────────────────────────────────────────────────────────────────────────
   Topic annis_why with annis "Ask Annis Scaife why there is no fire" when vigilOn() once {
     Says "'Because we're keeping a vigil,' says Annis. 'A cold one. Forty nights. For somebody in Gaunt that's done something, and is sorry, and paid the Penitentiary to have it kept.' A pause. 'Two shillings a night. Half in advance. It's the rent. We're two years behind with the Fabric and they'd have had us out at Lady Day.' Another pause, longer. 'It's the twenty-third. Seventeen to go. Ralph died on the fourteenth. He's in the byre. The ground won't take a spade.' She says it all in the same voice, the voice of someone reading out a list.".
@@ -121,7 +80,6 @@ Module gaunt "A Winter in Carth" {
   Topic dowsie_grandad with dowsie "Ask Dowsie what she has heard at night" when not dowsieDead(dowsie) once {
     Says "'Grandad.' A whisper. 'In the byre. Talking, like he did. And somebody comes in in the night, every night, and kneels down by the fire that isn't, and goes out again. Mam says it's the man from the Penitentiary. I've never seen him.' The cough. 'I think it's the Guest.'".
   }
-
   // ── The night ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Relation coughHeard(group). Relation grannyGone(group).
   Rule night_cough at house_place when carthNight() and at(party, house_place) and hour(clock) >= 21 and not coughHeard(party) and not state(hearth, ablaze)
@@ -140,7 +98,6 @@ Module gaunt "A Winter in Carth" {
   // has, and gets into the box-bed with her, and holds her, and is cold all night.
   Rule hern_gives at house_place when carthNight() and hour(clock) >= 2 and hour(clock) < 6 and not dowsieSafe(dowsie) and at(hern, house_place) once
     says "In the dark Hern gets up. You hear him take off his coat, the frieze coat that is the only warm thing he has, and you hear Annis begin to say something and Hern say, 'Hush. I've done forty nights cold for worse people than her.' The box-bed creaks. 'Shift up, chick. I've done this before. I'm the best there is at it, ask anybody in the Row.' The child laughs, a cracked small laugh, and then coughs, and then is quiet; and for the rest of the night you hear his breathing, and hers, and his is the worse." { Assert dowsieSafe(dowsie). Assert hernFailing(hern). Assert hernCoat(hern). Retract dowsieBurning(dowsie). }
-
   // What can be done. In the dark a hearth is felt for, not looked at; what is done here is done by hand.
   Action light_hearth "Strike a light from the tinderbox on the mantel and light the peat on the hearth" at house_place {
     Description "There is peat by the hearth, dry, and thorn; and a tinderbox on the mantel. Twenty-three nights' cold would go out of the room in an hour.".
@@ -248,7 +205,6 @@ Module gaunt "A Winter in Carth" {
     Says "The old woman is quiet a moment. 'The child?' Then the stool scrapes. 'Ralph,' she says, 'I'll be back. Don't you go anywhere.' She comes through with her hand on your arm, and sits on the edge of the box-bed and takes the child's hot hand in her two cold ones, and begins to sing under her breath, a song with no tune; and stays there.".
     On discuss { Assert grannyIn(carth_vigil). Retract at(granny, carth_byre). Assert at(granny, house_place). }
   }
-
   // ── The Ash-reeve ─────────────────────────────────────────────────────────────────────────────────────────────────
   // At three, unannounced, he comes in, kneels, and puts his bare hand into the ash of the hearth. He holds it there a
   // watch; in that time the company, if it is awake and there, can speak to him.
@@ -292,7 +248,6 @@ Module gaunt "A Winter in Carth" {
   Rule reeve_kept_byre within carth_house when reeveFoundCold(carth_vigil) and byreFire(carth_vigil) and inHouse() and not spread(reeve_kept)
     says "From the byre, where the whole household lies in the straw by the fire-pit, you can hear him kneeling at the dead hearth, and nothing else but the cow shifting her feet. Then he sniffs. Smoke: the whole house smells of it. You hear him stand up. Then you hear him kneel down again, and put his hand back in the ash, and hold it there; and stand; and say 'Kept,' in a voice like a man putting down something heavy; and go." { Assert spread(reeve_kept). }
   Entity reeve_kept: fact "kept".
-
   // ── Morning ───────────────────────────────────────────────────────────────────────────────────────────────────────
   // The first six o'clock after the night: what happened is told plainly.
   Rule morning_comes when carthNight() and hour(clock) >= 7 and dayN(gaunt_town) > carthDay(party) { Assert nightOver(party). Assert morningDue(carth_vigil). Set morningAt(carth_vigil) to watch(clock). }
@@ -322,35 +277,9 @@ Module gaunt "A Winter in Carth" {
   Rule morning_wet within carth when morningDue(carth_vigil) and atCarth() and quenched(carth_vigil) and state(hearth, snowed) and vigilOn() and spread(morning_told) and watch(clock) > morningAt(carth_vigil) and not spread(morning_wet)
     says "Will Scaife looks at the hearth, black and wet, with the ash in it gone to a paste. Then he looks at you. 'Kept,' he says; and says it again, to see whether it will hold; and goes out to dig." { Assert spread(morning_wet). }
   Entity morning_wet: fact "the wet hearth".
-  // Whoever lit the hearth without leave and broke the vigil has taken its debt: seventeen nights, in the Register.
-  Rule debt_taken when vigilBroken(carth_vigil) and litWithoutLeave(party) and not brokeVigil(party) { Assert brokeVigil(party). }
-
   // ── After: the vigil goes on, a night at a time ───────────────────────────────────────────────────────────────────
   // Each morning after the first, while it is kept, another night is counted. The old woman who sleeps in the byre
   // with no one to stop her does not see the twenty-sixth morning.
   Relation nightCounted(group).
-  Rule vigil_counts when vigilOn() and morningDue(carth_vigil) and hour(clock) == 6 and not nightCounted(carth_vigil) and dayN(gaunt_town) >= 3 { Increase vigilNight(carth_vigil) by 1. Assert nightCounted(carth_vigil). }
-  Rule vigil_count_resets when nightCounted(carth_vigil) and hour(clock) != 6 { Retract nightCounted(carth_vigil). }
   Relation grannyDead(group).
-  Rule granny_dies when vigilOn() and grannyCold(carth_vigil) and not grannyWatched(carth_vigil) and not ralphLaid(carth_vigil) and vigilNight(carth_vigil) >= 26 and not grannyDead(granny) { Assert grannyDead(granny). Assert at(granny, limbo). }
-  // Raistrick keeps every night of it: at three, in the house, whether anyone is there or not.
-  Rule reeve_again when vigilOn() and hour(clock) == 3 and morningDue(carth_vigil) and not at(raistrick, house_place) and not reeveKneeling(raistrick) { Assert at(raistrick, house_place). }
-  Rule reeve_again_goes when hour(clock) == 4 and at(raistrick, house_place) and not reeveKneeling(raistrick) { Assert at(raistrick, reeve_hut). }
-  // Released, the vigil ends: the fire is lit, and stays lit.
-  Rule released_lit when vigilReleased(carth_vigil) and not state(hearth, ablaze) { Assert state(hearth, ablaze). Assert vigilEnded(carth_vigil). Assert grannyIn(carth_vigil). }
-  Rule granny_comes_home when vigilEnded(carth_vigil) and at(granny, carth_byre) and not grannyDead(granny) { Assert at(granny, house_place). }
-  Observe house_after at house_place when morningDue(carth_vigil) and vigilOn() and not state(hearth, ablaze) and nightfall() "The house-place at Carth, dark again for the night: the cold has come back into it and sat down.".
-  Observe granny_gone_scene at carth_byre when grannyDead(granny) "The byre at Carth, and along the far wall two long shapes on two hurdles under two sheets.".
-  Observe released_scene at house_place when vigilReleased(carth_vigil) "There is a fire on the hearth at Carth that nobody is afraid of, and a pot on it, and steam; and by the hearth, on the cloth, the place laid for the Guest has been taken up, and the bowl put back on the dresser.".
-
-  // ── People at Carth by day ────────────────────────────────────────────────────────────────────────────────────────
-  Topic annis_morning with annis "Ask Annis what will happen to them now" when morningDue(carth_vigil) and vigilBroken(carth_vigil) once {
-    Says "'Nothing,' says Annis. 'Nothing happens. That's what happens.' She is cutting bread very thin. 'We give back the twenty. We haven't got it; it went to the Fabric for the rent. So the Fabric has us out at Lady Day anyway, and the Penitentiary has us for twenty shillings, and we go to the Row and do penances for the people that paid for this one.' She puts the knife down. 'You'd think somebody had arranged it.'".
-  }
-  Topic annis_kept with annis "Ask Annis whether the vigil was kept" when morningDue(carth_vigil) and vigilOn() once {
-    Says "'Kept,' says Annis. 'Twenty-four. Sixteen to go.' She does not thank you or blame you. She is cutting bread very thin. 'He'll be back tonight. And the next. You've a city to go to.' Then, not looking up: 'If you see the man that's sorry, in Gaunt, you might tell him it's cold.'".
-  }
-  Topic will_morning with will "Speak to Will Scaife" when morningDue(carth_vigil) once {
-    Says "Will Scaife leans on his shovel in the yard and looks at the fell, where the road is, under the snow. 'Two years behind,' he says, to the fell. 'My father farmed it fifty years and never was behind. Then the Fabric put the rent up for the tower.' He looks at you. 'They're building a tower,' he says, as if it were the strangest thing he knew. 'Two hundred years.' He goes back to digging.".
-  }
 }

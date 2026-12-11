@@ -1,0 +1,171 @@
+---
+cast: pavane (Madame Pavane), th_slee (Obadiah Slee), lacke (Ser Corvin Lacke), nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+EVENT th_slee_barrow when hour(clock) >= 11 and hour(clock) < 17 and not at(th_slee, maskers_lane)
+(th_slee to maskers_lane)
+---
+EVENT th_slee_loft when (hour(clock) >= 20 or hour(clock) < 3) and not at(th_slee, mk_loft)
+(th_slee to mk_loft)
+---
+EVENT th_slee_bed when ((hour(clock) >= 3 and hour(clock) < 11) or (hour(clock) >= 17 and hour(clock) < 20)) and not at(th_slee, offstage)
+(th_slee to offstage)
+---
+SITUATION th-slee-loft-scene at mk_loft
+[if th_slee is at mk_loft] *At the end of the loft, among the masks on their lines, a man sits on a crate in his shirtsleeves with a brass scale between his feet. Beside it, in a row, are the weights: little brass things, in sizes, each with a word stamped on it in a language that is only letters.*
+---
+THING th_skylight: the parlour skylight, on roof_parlour
+BOLTED (blocking). The parlour skylight is a small hinged window set in the pitch, bolted on the inside; through the glass, far below, a stove-glow and the edge of a table.
+UNBOLTED (blocking). The skylight stands unbolted, a hand's breadth ajar, and the warm air coming up through it smells of plaster and kettle. The drop is the height of a tall man.
+---
+EVENT th_skylight_crewed when (th_crew_dov(party) or th_crew_slee(party)) and state(th_skylight, bolted) and (hour(clock) >= 23 or hour(clock) < 5)
+(Retract state(th_skylight, bolted).) (th_skylight is unbolted) (th_on_slates)
+---
+EVENT th_rebolt when state(th_skylight, unbolted) and hour(clock) >= 7 and hour(clock) < 12 and not at(party, pavane_parlour)
+(Retract state(th_skylight, unbolted).) (th_skylight is bolted) (no longer th_on_slates)
+---
+EVENT th_guest_ends when th_via_guest(party) and hour(clock) >= 7 and hour(clock) < 12
+(no longer th_via_guest)
+---
+SITUATION th-bells-seen at pavane_parlour
+[if mk_cellar_lock is open] [unless th_bells_off] [when not mk_guiding(pavane)] *Across the head of the cellar stair, a hand above the third step, runs a line of cord, and on the cord, at intervals, little tin bells the size of thimbles. They are quite still. A cord goes up from the line to the dark of the ceiling and away toward the bedroom, which is the other side of the wall.*
+---
+EVENT th_bells_ring once when at(party, cast_cellar) and th_intruder(party) and not th_bells_off(party)
+*The bells at the stair-head speak as you go down, all together, a little silver peal, and you hear the bed above you creak, and a bare foot find the floor.*
+(th_seen) (th_bells_off)
+---
+// The Fitter wakes at five and sleeps lightly: nobody who stays is unseen.
+EVENT th_caught_early once when th_intruder(party) and at(party, pavane_parlour) and at(pavane, pavane_parlour) and not th_via_guest(party) and not th_caught_said(party)
+*The parlour is not empty. A woman in a quilted gown is at the stove with a poker in one hand, and has been for some time, and says, quite mildly, 'I have been expecting you since half past nine. You are not good at roofs.' You are in the lane before you know that you moved.*
+(th_caught_said) (th_seen) (th_alerted) (party to maskers_lane) (no longer th_intruder)
+---
+EVENT th_caught_late once when th_intruder(party) and hour(clock) == 6 and (at(party, pavane_parlour) or at(party, cast_cellar) or at(party, fitting_room)) and not th_caught_said(party)
+*The Fitter is up with the grey light, as she has been up with it thirty-nine years, and the parlour is not empty. She stands in the doorway with a lamp held high enough to light you and low enough to light her own jaw, measuring your face against a face she remembers. 'I think,' she says, 'you had better be in the lane.'*
+(th_caught_said) (th_seen) (party to maskers_lane) (no longer th_intruder)
+---
+EVENT th_clear_intruder when th_intruder(party) and at(party, maskers_lane)
+(no longer th_intruder)
+---
+// The lock is the Fitter's: it is shut again, with a new pin if the company was seen, in the morning.
+EVENT th_relock when mk_picked_open(party) and hour(clock) >= 7 and hour(clock) < 12 and not at(party, cast_cellar)
+(no longer mk_picked_open) (Retract state(mk_cellar_lock, open).) (mk_cellar_lock is locked)
+---
+// A burglary seen is two heat on the face and the Watch's patience.
+EVENT th_seen_heat when th_seen(party) and not th_heat_paid(party)
+*By morning the Lane is saying it, at the top of its voice, to nobody: that somebody was in the Fitter's house in the night. The Watch hears it by the Third Bell.*
+(th_heat_paid) (Increase heat(party) by 2.)
+---
+SITUATION th-rack at cast_cellar
+[id th_rack] [unless th_took_keys] *By the stair foot, on a rack of its own like a gunsmith's, nineteen casts stand with a mask-blank on each brow, ready for the spring; the first four have brass tags on string: KEY. POUND. SERENE. WHITE.*
+[id th_named] [unless th_took_owed] *Low by the stair a short shelf has been set apart, whose casts are turned face to the wall, which is the Fitter's courtesy to the Named. There are eleven. A plate on the end one can be read from the side: A. PECK. SERENE.*
+[id th_bench] [when not carries(party, mk_fitters_picks)] *On the Fitter's bench by the lamp, in a saucer, a ring of steel picks lies beside a stub of chalk and a spoon.*
+[id th_gap_proof] [if th_took_proof] *On the Menders' shelf there is a gap, a hand's width and then a row of plaster blanks, grey and rough, standing in the faces' places like teeth in a mouth that has been struck.*
+[id th_gap_keys] [if th_took_keys] *On the Offices' rack four hooks hang bare, and the fifteen casts that are left look at nothing, like people who have been told to wait.*
+---
+// ── Consequences: she finds out ───────────────────────────────────────────────────────────────────────────────────
+// At seven she wakes. Unless something stands in the faces' places, or something was bought, she finds the gaps.
+EVENT th_morning_found once when th_took_any(party) and hour(clock) >= 9 and hour(clock) < 14 and not th_blanks(party) and not th_silenced(party) and not th_cast_back(party) and not th_was_guest(party) and not th_found(party) and not th_heat_paid(party)
+*In Maskers' Lane, at seven, a woman in a quilted gown goes down a cellar stair with a lamp, and does not come up for a long time. By eight the lamp in the Fitter's window is out, and a boy has been sent to the Watch-house with a note. The note, they say, was not polite.*
+(th_found) (Increase heat(party) by 2.)
+---
+EVENT th_morning_found_seen once when th_took_any(party) and hour(clock) >= 9 and hour(clock) < 14 and not th_blanks(party) and not th_silenced(party) and not th_cast_back(party) and not th_was_guest(party) and not th_found(party) and th_heat_paid(party)
+*In Maskers' Lane, at seven, a woman in a quilted gown goes down a cellar stair with a lamp. She does not take long. By eight a boy has been sent to the Watch-house with a note, and the note names no one; it does not need to.*
+(th_found) (Increase heat(party) by 1.)
+---
+EVENT th_late_found once when th_took_any(party) and th_blanks(party) and not th_cast_back(party) and not th_found(party) and day(clock) >= th_taken_day(party) + 3 and hour(clock) >= 9
+*On the third morning after, in Maskers' Lane, the Fitter takes a lamp down to the Wall, and stands before the Menders' shelf for an hour, and then, very gently, picks up one of the blanks, and holds it up to the light and breaks it in two. 'Dov,' she says, to the empty cellar. 'Dov.'*
+(th_found) (Increase heat(party) by 2.)
+---
+EVENT th_dov_blamed once when th_found(party) and th_crew_dov(party) and not th_dov_clear(party) and not mk_dov_dismissed(party)
+*The Fitter has put Dov Ashe out of her house with his things in a pillowcase. It was his key. There is only one other. She said nothing about it; she did not need to. She only looked at him, and he knew she knew, and she did not tell him that she was sorry.*
+(mk_dov_dismissed) (th_dov_failed)
+---
+EVENT th_guest_found once when th_took_any(party) and th_was_guest(party) and hour(clock) >= 9 and hour(clock) < 14 and not th_cast_back(party) and not th_found(party)
+*She knows by the chain. The key was on her neck all night, and it was warm when she woke, and the cup beside her chair was empty, and there was somebody who stayed. She does not send a boy to the Watch about that. She shuts the shutters instead, and puts out the lamp, and sits in the dark of her parlour with the stove ticking, and does not put on her mask for three days.*
+(th_found) (th_pavane_hurt) (no longer mk_pavane_trust) (mk_pavane_cold)
+---
+// ── Ombra's own end of it: what the Warden does, and what the Hands do ──────────────────────────────────────────────
+EVENT th_squeezes_taken when th_took_any(party) and th_crew_slee(party) and not th_cut_waived(party) and not th_hands_squeezed(party)
+(th_hands_squeezed)
+---
+EVENT th_hands_swap once when th_hands_squeezed(party) and not th_squeezes_back(party) and swapNight() and not th_swap_said(party)
+*On the night of the Swap, in four squares, a Warden of Locks in a rented Key buys drinks for a whole tavern with the Watch's own purse, and an Assessor of Weights is seen to give away a pound of bread, free, in the rain. Somebody has been wearing faces that fit rather too well. By midnight the Key's name in the Row is a thing the Row will not say.*
+(th_swap_said) (Increase faceHeat(face_key) by 2.) (Increase faceHeat(face_pound) by 2.)
+---
+EVENT th_lacke_betrays once when named(lacke) and (th_proof_lacke(party) or th_keys_lacke(party))
+*The Warden's clerk has put the Fitter's cellar on a paper in the Watch-house, with a description. It is very exact. It has your nose.*
+(Increase heat(party) by 3.)
+---
+EVENT th_hand_ready when th_took_any(party) and (th_loot_held(party) or th_cast_vane(party) or th_cast_lacke(party)) and not handReady(party, hand_cast)
+(Assert handReady(party, hand_cast).)
+---
+EVENT th_hand_gone when handReady(party, hand_cast) and not handPlayed(party, hand_cast) and not th_loot_held(party) and not th_cast_vane(party) and not th_cast_lacke(party)
+(Retract handReady(party, hand_cast).)
+---
+EVENT th_arc_begun when (th_cased(party) or th_crew_slee(party) or th_crew_dov(party) or th_crew_alone(party)) and not arcBegun(party, hand_cast)
+(Assert arcBegun(party, hand_cast).)
+---
+// ── The news ──────────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT th_fate_slee_paid once when newsHour() and th_crew_slee(party) and th_hands_name(party)
+*Of Obadiah Slee: he has been seen at the Row quay in a clean Magpie's domino, weighing nothing, which is as near as he comes to happiness. The Hands say a Pale Sparrow flew over the Fitter's roof in the Novena and left no feather. Nobody has told the Watch, as you were not to.*
+---
+EVENT th_fate_slee_squeezed once when newsHour() and th_hands_squeezed(party) and not th_squeezes_back(party)
+*Of the Many Hands: they hold, in a flat parcel in the lining of a crate, the faces of the Offices, in squeezes, and are in no hurry. A Key-mask that fits has been seen, on the Row, once, at midnight, opening a door that was the Warden's own. Slee says he did not see it. He is a very honest liar.*
+---
+EVENT th_fate_slee_secret once when newsHour() and th_slee_secret_given(party)
+*Of Obadiah Slee: he has stopped paying the Warden of Locks his two coin on every lock, on the ground that a man who skims has no standing to tax. The Hands have been told why. They have not been told by whom. It has been a very good week for the Row's locksmiths.*
+---
+EVENT th_fate_slee_nothing once when newsHour() and not th_crew_slee(party) and knows(party, th_slee_name)
+*Of Obadiah Slee: he is at his barrow in Maskers' Lane, with his scale, weighing a Gull against a brass weight, and the Gull goes up.*
+---
+EVENT th_fate_dov_used once when newsHour() and th_dov_failed(party) and th_dov_used(party) and not mk_maule_took_dov(party) and not th_confessed(party)
+*Of Dov Ashe: he gave the key as one gives a glass of water, and asked no questions, and was put out of the Fitter's house for it with his things in a pillowcase. He has never been told why the person he was kind to was not a friend. He has gone to his mother's, in the Drip, with his hands in his pockets, and has not, they say, been up on a roof since.*
+---
+EVENT th_fate_dov_blamed once when newsHour() and th_dov_failed(party) and not th_dov_used(party) and not mk_maule_took_dov(party) and not th_confessed(party)
+*Of Dov Ashe: he said nothing, for four days, about the key. On the fifth, somebody in the Lane remarked that a boy who has been put out of a Fitter's house for the loss of a key is a boy who has been told what he is. He has gone to his mother's, in the Drip, with his hands in his pockets.*
+---
+EVENT th_fate_dov_clear once when newsHour() and th_confessed(party) and th_crew_dov(party)
+*Of Dov Ashe: he is at his broom in the Fitter's fitting-room, and has been told, in the Fitter's kindest voice, that a boy who lends a key to a person who is not a thief is a boy who does not yet know whom to trust. It is a learning. It is the beginning of one.*
+---
+EVENT th_fate_wall_back once when newsHour() and th_cast_back(party)
+*Of the Wall of Faces: it stands where it stood. Somebody has been at the Menders' shelf; the Fitter says nothing of it, and the Watch has not been told, and the black wool has been laid, not pinned, over the face on the shelf of Lamps.*
+---
+EVENT th_fate_wall_vane once when newsHour() and th_proof_vane(party) and not th_cast_back(party)
+*Of the Wall of Faces: its Menders are on a long table in the Candid Reading-room, with the year-chalks showing, and the Reading-room has not closed since the Novena. The Fitter has put up her shutters. The Wall's gaps are filled with grey blanks, which the Lane says look like teeth.*
+---
+EVENT th_fate_wall_vane_keys once when newsHour() and th_keys_vane(party) and not th_cast_back(party)
+*Of the Offices' casts: four faces lie in straw in the Candid Reading-room, with their brass tags, and the people of Ombra go past them in a line, in their masks, with their eyes carefully down. Nobody has said a name. It is generally agreed that it was the quietest thing the Candid has ever done.*
+---
+EVENT th_fate_wall_lacke once when newsHour() and th_cast_lacke(party) and not th_cast_back(party)
+*Of the Wall of Faces: the Warden of Locks has a cellar of his own now, which was not in the plans, and a Fitter he is on very good terms with, in the Lane, whose name nobody will say. The Wall has gaps. Nobody has been told.*
+---
+EVENT th_fate_wall_broken once when newsHour() and th_proof_broken(party) and not th_cast_back(party) and not th_hands_squeezed(party)
+*Of the Wall of Faces: the shelf of Menders is a row of grey blanks, and the Fitter has not replaced the faces, since it is a thing one cannot do. Nobody in Ombra can now say, with plaster, who it was that was trusted with the Offices. Some people are quite relieved.*
+---
+EVENT th_fate_keys_broken once when newsHour() and th_keys_broken(party) and not th_cast_back(party)
+*Of the Offices' casts: they are in the Cuff, off the low islands, in a white slick that has long since spread. The Fitter will cut the Offices for the Drawing to measure, as she has always done; the faces she measures them to are no longer anywhere but on the faces.*
+---
+EVENT th_fate_wall_room once when newsHour() and th_cast_room(party)
+*Of the Wall of Faces: for one night its faces stood on the floor of the Urn Hall, and Ombra read them. It has not spoken of it since, as is its way; but every shutter in the Lane is down by the Ninth Bell, and the Fitter has been seen at the mouth of the cellar stair, with a lamp, standing as a woman stands who is waiting to be asked a question.*
+---
+EVENT th_fate_wall_fire once when newsHour() and th_cast_fire(party)
+*Of the Wall of Faces: some of it went into the Urn Hall's brazier on the ninth night, and rose as white dust, and nobody in the hall knew what they had been watching. The Fitter, who did, has begun a new Wall, a face at a time, by hand, from nothing; it will take her thirty years, and she says she does not mind.*
+---
+EVENT th_fate_vane_read once when newsHour() and th_vane_read(party)
+*Of Orsolya Hart: she opened the sack at the foot of the Urn in a plain brown coat and said nine words, and has not said a tenth. The faces she showed were, by morning, the only thing in Ombra that anyone could think about, and none of them were named.*
+---
+EVENT th_fate_lacke_used once when newsHour() and th_lacke_used(party)
+*Of the Offices drawn: the Treasurer, the Warden, the Assessor and the Serene are four people whom a Fitter would have cut a mask to this morning. The Warden of Locks has been seen to smile at a ceiling.*
+---
+EVENT th_fate_wall_untouched once when newsHour() and not th_took_any(party) and not th_cast_back(party) and knows(party, th_routine)
+*Of the Wall of Faces: nobody has been at it. A Fitter's lock was looked at, once, in the Novena, by somebody, and left alone.*
+---
+EVENT th_fate_peck once when newsHour() and th_peck_cast(party)
+*Of Absalom Peck: he has a face on his blanket, a boy's, sixteen, ready to laugh, and sits with it most evenings. He says it is not the same as being forgiven. It is, he says, a thing he can look at.*
+---
+EVENT th_fate_pavane_found once when newsHour() and th_found(party) and not th_confessed(party) and not th_pavane_hurt(party)
+*Of Madame Pavane: she knows that there was a thief, and not who, and has added a second lock, and a second bell-line, and a very large dog, which is a thing the Fitter's house has never kept. She cuts the Offices without a word, and in the evening she sits with the Wall, in the lamp, among the gaps.*
+---
+EVENT th_fate_pavane_guest once when newsHour() and th_pavane_hurt(party)
+*Of Madame Pavane: she has not been seen at her stove at night since the Novena, and the lamp on the sill of the fitting-room is not lit. The Lane say she has taken to bolting the door at the Ninth Bell, as a householder does. She has been in the Lane a long time, and had thought, once, that she was not a householder.*

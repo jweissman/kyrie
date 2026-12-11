@@ -1,0 +1,22 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+SCENE dib-line with dib
+> [id dib_line] [once] [if tide is low] [when dibWatched(party) and not dibTaken(party) and not lined(party)] Ask Dib to take you out along the posts
+DIB. The posts? Course. Eleven to a hundred and four, and the bad ones are the odd ones, because the mud's soft there. You count them out loud, you don't look. I did it with Mr Seddon the first week.
+*He wipes his nose on his wrist.*
+DIB. Dad would've hated it. He was always for the boat.
+(Assert lined(party).)
+---
+SCENE orrin-comes-t with orrin
+> [id orrin_comes_t] [once] [when orrinDeclared(party) and hettieKept(party) and not orrinComes(party) and not orrinTaken(party)] Ask Seddon to come over the sands with Mrs Marram
+*Seddon has kept the lamp twenty-six years. He looks at Hettie, who has her hand on his sleeve.*
+EDMUND. I held it the night Tam went. I've held it every night since.
+*He puts his hand over hers.*
+EDMUND. It'll keep a day.
+*He fetches his coat, and his tide-tables, and then, after a moment, he puts the tide-tables back.*
+(Assert orrinComes(party).) (Retract orrinPost(orrin).) (Assert following(orrin, party).) (Assert following(hettie, party).)
+---
+SITUATION fog-morning at kitchen
+[if fog is thick] [when reachedAt(tide) > 0 and watch(clock) >= reachedAt(tide) + 90] *It is morning by the clock, and the window shows a wall. The bell is still going, somewhere, patient.*

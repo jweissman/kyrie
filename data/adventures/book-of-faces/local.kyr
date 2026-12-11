@@ -12,7 +12,6 @@ Module ombra "The Book of Faces" {
   //           Drip landing (see lc_swap_stage), since the Swap is the one night a ferrywoman's place is fixed by law.
   //   asserts roundDone(party, r_lovers), loversMet, loversRevealed, loversTogether, goodwill(face_magpie),
   //           and the lc_ relations below, which the integrator may read.
-
   // ── What the company has done, and what the city has done about it ───────────────────────────────────────────────
   // The Heron and the Lamp.
   Relation lcCosOpen(group). Relation lcCosWaited(group). Relation lcCosWilling(group). Relation lcCosEscorted(group).
@@ -38,7 +37,6 @@ Module ombra "The Book of Faces" {
   Relation lcSweetLost(group). Relation lcSweetBack(group). Relation lcSweetNew(group). Relation lcSweetSlate(group).
   Relation lcSweetTallied(group). Relation lcRaceFixed(group). Relation lcRaceRun(group). Relation lcRematch(group).
   Relation lcGudgeKept(group). Relation lcSweetAsked(group). Relation lcGudgeHeard(group).
-
   Query lcWarOver() means lcMerged(party) or lcWedded(party) or lcPatentO(party) or lcPatentP(party).
   Query lcSweetBareNow() means lcSweetLost(party) and not lcSweetBack(party) and not lcSweetNew(party) and not lcSweetSlate(party).
   Query lcRowQuiet() means lcWarOver() or lcTruce(party) or lcQuiet(party).
@@ -49,7 +47,6 @@ Module ombra "The Book of Faces" {
   Query lcBoatOut() means lcPaired(party) and swapNight() and not lcOutcome(party).
   Query lcTrialOn() means day(clock) == 3 and hour(clock) >= 14 and hour(clock) < 17.
   Query lcRaceOn() means day(clock) == 3 and hour(clock) >= 18 and hour(clock) < 20.
-
   // ── Rooms of my own ───────────────────────────────────────────────────────────────────────────────────────────────
   // Lyle's booth is behind her stall in the arcade; Cosimo has a room over the umbrella-shops; and the Swap puts two
   // masks in a boat in the middle of the Cuff, which is a room for one night.
@@ -61,7 +58,6 @@ Module ombra "The Book of Faces" {
   Passage lc_booth_door "the booth's curtain" is doorway between arcade and lc_booth.
   Passage lc_dray_stair "the stair to the lodging" is stair between umbrella_row and lc_dray_room.
   Passage lc_cuff_way "the Swap ferry" is ferry between drip_landing and lc_cuff opening when lcBoatOut() "A ferry-stage with a chain across it, and a board: THE SWAP. FOR PAIRS ONLY, AT THE NINTH BELL OF THE FIFTH DAY.".
-
   // ── Scenes: Umbrella Row and the two shops ────────────────────────────────────────────────────────────────────────
   Observe lc_row_day at umbrella_row when publicHours() "Umbrella Row is the one street in the Drip that is never entirely wet. It is roofed, after a fashion, by what it sells: umbrellas hung from every sill and hook and line, open, bobbing on their cords, red oilskin and green and the colour of weak tea, so that you walk in a long tent made of other people's wares and the rain makes the sound of a drum being brushed. At the two ends of the lane two shops stand eleven paces apart, door to door, and over each door hangs an umbrella as big as a cartwheel and a board that says THE FIRST. The boards do not agree which of them is lying.".
   Observe lc_row_night at umbrella_row when privateHours() "The Row at night is a tunnel of shut umbrellas, folded like bats, dripping. The two shops have their shutters up and their lamps out, and from between them, eleven paces of dark, comes the sound of two people not sleeping. A stair goes up beside Penhallow's to a lodging under the slates, with a candle in its window, late.".
@@ -74,19 +70,16 @@ Module ombra "The Book of Faces" {
   Observe lc_row_wed at umbrella_row when lcWedded(party) "The Row has been hung with ribbons, red oilcloth ribbons, in two shades that were chosen, you can see, by two different committees and have been made to agree. The two boards still say THE FIRST, but someone has run a line of paint between them, from one to the other, like a stitch.".
   Observe lc_row_patent_o at umbrella_row when lcPatentO(party) "Ostler's has a new board, THE FIRST BY THE ROW'S OWN JUDGEMENT, with a ribbon on it, and a queue. Penhallow's has the shutters half down and a boy sweeping nothing off the step.".
   Observe lc_row_patent_p at umbrella_row when lcPatentP(party) "Penhallow's has a new board, THE FIRST BY THE ROW'S OWN JUDGEMENT, with a ribbon on it, and a queue. Ostler's has the shutters half down and a girl standing in the door with her arms folded over her apron, looking at nothing.".
-
   Observe lc_ostler_day at ostler_shop when publicHours() "Ostler's is a long low room that smells of hot wax and wet wool, and every flat thing in it is covered in ribs: whalebone, cane, and a pale split wood that {ostler} will not name, laid out in fans like the bones of some enormous hand. Oilcloth hangs from the rafters in bolts. Over the bench, in a glass case with brass corners, THE FIRST: an umbrella the colour of old tea, so patched that it is more patch than umbrella, with a card pinned under it in a hand like a row of fence-posts: OSTLER'S, 1251, RIBBED, OILED, AND NEVER LEAKED.".
   Observe lc_ostler_night at ostler_shop when privateHours() "The shop is dark and smells of cooling wax. In the case over the bench THE FIRST hangs very still, like a thing that has heard its name in the next room.".
   Observe lc_penhallow_day at penhallow_shop when publicHours() "Penhallow's smells of linseed and hot pitch and is so tidy it looks like a grievance. Every rib hangs by its length, every bolt of oilcloth by its shade, every ferrule on its own nail. Over the counter, in a glass case with brass corners, THE FIRST: an umbrella the colour of old tea, so patched that it is more patch than umbrella, with a card pinned under it in a copperplate hand: PENHALLOW'S, 1250, RIBBED, OILED, AND NEVER LEAKED.".
   Observe lc_penhallow_night at penhallow_shop when privateHours() "The shop is dark and orderly, and above the ceiling a floorboard creaks at intervals, as a floorboard does under a man who is walking the length of a small room and turning round.".
-
   // ── Scenes: the eel-pond ──────────────────────────────────────────────────────────────────────────────────────────
   Observe lc_pond_day at eel_pond when publicHours() "The eel-pond is a brown square of water the size of a threshing-floor, walled with slats, at the foot of the lane where the Drip gives up pretending to be a street. Nine flumes of planking run into it, each with a grating at its end and a number burnt into its post, and along the far side stands a shed with a hundred little doors, in each of which something is thinking. An old man in a patched Cockle sits on an upturned tub with a long-handled net across his knees. The Drip's eels are raced, bet on, and eaten, in that order, and not by the same people.".
   Observe lc_pond_night at eel_pond when privateHours() "The pond is black and ticking with rain. In the shed a hundred doors are shut on a hundred eels, and the smell of the place, mud and fish and lamp-oil, is the smell of the Drip's whole supper.".
   Observe lc_pond_lovers at eel_pond when hour(clock) >= 17 and hour(clock) < 20 and not lcChildrenMet(party) "At the far corner, where the last flume meets the wall, two Cockles stand a decent yard apart: a girl in an oilcloth hood, a boy with a cane. They are looking, with great attention, at an eel. They are not looking at each other, with even greater attention, and every so often one of them says something and the other does not answer for a long time, in the manner of people who have said it all before and are saving the rest." teaches lc_children_known.
   Observe lc_pond_race at eel_pond when lcRaceOn() and not lcRaceRun(party) "Half the Drip has come down to the pond with its umbrellas, and the pond has been railed, and nine lane-boards set, and odds chalked on a slate that is being rubbed out faster than it is written. At the near end a lanky tallyman in a Magpie is arguing happily with the air, with one hand on his own mask as though to keep it on.".
   Observe lc_pond_after at eel_pond when lcSweetLost(party) and not lcSweetBack(party) and not lcSweetNew(party) and not lcSweetSlate(party) "Under the shed's eaves, with his back to the slats and his knees up, a bare man sits on a lobster-pot. Nobody has told him to go. Nobody has spoken to him either: the pond has done what the Drip does with a face that has been lost, which is to walk round it, carefully, as round a puddle that might be deeper than it looks.".
-
   // ── Scenes: the arcade, and Lyle's booth ──────────────────────────────────────────────────────────────────────────
   Observe lc_arcade_day at arcade when publicHours() "The letter-writers' arcade is a row of stalls under one long awning of tarred canvas, every stall a desk and a stool and a stove the size of a hat, and above each a painted board: LETTERS WRITTEN, READ, FAIR-COPIED, ANSWERED. The Crows sit in their dominoes with their sleeves pinned back, and the rain comes off the awning in a fringe, and nobody under it raises their voice. Ombra is a city in which nobody is anybody, and it has to write to somebody.".
   Observe lc_arcade_night at arcade when privateHours() "The awning drips on the shut boards of the stalls. One lamp is lit at the far end, behind a curtain, and under the curtain a line of yellow, and the small dry sound of a pen that does not hurry.".
@@ -94,10 +87,8 @@ Module ombra "The Book of Faces" {
   Observe lc_arcade_shut at arcade when publicHours() and (lcSurrendered(party) or lcBurned(party)) "The last stall under the awning has its board turned to the wall. The stool is gone in. The curtain has been let down, and tied.".
   Observe lc_booth_scene at lc_booth when true "A room the size of a confessional with a stove in it, and a desk that has taken most of the room and is not giving it back. Pens in a jar, sand in a box, a drift of fair copies under a stone. On the shelf over the stove two wool-tied baskets, a lamp on one lid and a heron on the other. Against the wall, in a sailcloth binding gone black at the edges with thumbs, stands the thickest book you have seen outside the Chapel: the Book of Hands, in which, it is said, there is no secret in Ombra that has ever been written down that is not also written there, in a smaller hand, with a price.".
   Observe lc_keyman_here at arcade when publicHours() and at(lc_keyman, arcade) "A man in a domino the grey of a key stands at the head of Lyle's stall with his back to the rain and his hands behind him, not buying anything. The Crows on either side have found something to write.".
-
   // ── Scenes: Cosimo's room ─────────────────────────────────────────────────────────────────────────────────────────
   Observe lc_dray_scene at lc_dray_room when true "A room under the slates over Penhallow's, reached by a stair so narrow it has opinions. A bed made with a clerk's corners, a table, a stool, a window on the Row so that the whole of the umbrella war can be followed from the pillow. A candle trimmed too short, a cut quill, a sandbox, and a japanned tin box the size of a loaf, with a lock in it that has never been turned. On the wall a card in a neat hand: ENTER NOTHING UNTIL IT BALANCES.".
-
   // ══ THE UMBRELLA WAR ═════════════════════════════════════════════════════════════════════════════════════════════════
   // Ostler's and Penhallow's have fought forty years over which made the first ribbed oiled umbrella: a Feud in
   // miniature, of the kind the Concord abolished three hundred years ago and could not quite make go away. The Concord
@@ -114,14 +105,12 @@ Module ombra "The Book of Faces" {
   Discovery lc_children_known "A girl and a boy, both in Cockles, meet at the eel-pond in the evenings and say very little; neither has told the other whose child they are, and the Concord would not have let them ask.".
   Discovery lc_same_hand "THE FIRST in Ostler's case and THE FIRST in Penhallow's are ribbed alike, with a clove-hitch whipped three times at the third rib, and leak at the same seam: one hand made both.".
   Discovery lc_margery "The hand that made both Firsts was Margery Ostler's, who married a Penhallow: the ribbed umbrella is one family's, divided by a son and a nephew forty years ago over a year's difference on a card.".
-
   Kind lc_umbrella_kind "an oiled umbrella" is gear worth 4 weighing 2 described "A ribbed umbrella of oiled red cloth with a ferrule of brass, bought on Umbrella Row, where an umbrella is not a tool but a position. It keeps the rain off, which is more than most positions do.".
   Kind lc_founders_kind "a Founders' umbrella" is gear worth 9 weighing 2 described "Double-oiled, ribbed with a clove-hitch whipped three times at the third rib, and sold under a board that says only OSTLER & PENHALLOW. It is the best umbrella in Ombra, and it was made by two people who could not stand one another, which is the best reason for anything.".
   Item lc_umb_o "an umbrella from Ostler's" is lc_umbrella_kind at offstage.
   Item lc_umb_p "an umbrella from Penhallow's" is lc_umbrella_kind at offstage.
   Item lc_umb_f "a Founders' umbrella" is lc_founders_kind at offstage.
   Item lc_umb_w "the wedding umbrella" is lc_founders_kind at offstage.
-
   // ── Maud Orrell ───────────────────────────────────────────────────────────────────────────────────────────────────
   Person ostler "Maud Orrell" at ostler_shop {
     Role "umbrella-maker, of Ostler's". Ancestry human. Peaceable. Pronouns she. Manner proud.
@@ -154,7 +143,6 @@ Module ombra "The Book of Faces" {
   Topic lc_ost_night with ostler "Knock on the stair, and ask Maud Orrell to say what she wants of the Row" when not masked(actor) and privateHours() and at(ostler, ostler_shop) once {
     Says "A lamp comes down the stair ahead of a woman in a nightgown and a shawl, with her face bare and her hair in a plait, which is how you can tell that a bare knock at night is a thing the Drip still receives. 'What I want?' says {ostler}. 'I want my husband to have lived to see her face when the Row says Ostler's was first.' She sets the lamp on the bench. 'He never did think much of it. He said an umbrella was an umbrella.' A silence. 'He was right, and I could have killed him.'".
   }
-
   // ── Silas Haskew ───────────────────────────────────────────────────────────────────────────────────────────────
   Person penhallow "Silas Haskew" at penhallow_shop {
     Role "umbrella-maker, of Penhallow's". Ancestry human. Peaceable. Pronouns he. Manner grim.
@@ -179,7 +167,6 @@ Module ombra "The Book of Faces" {
   Topic lc_pen_night with penhallow "Knock on the stair, and ask Silas Haskew what he is doing up" when not masked(actor) and privateHours() and at(penhallow, penhallow_shop) once {
     Says "He comes down in his shirt with a rule in his hand, as another man might come down with a poker, and sees a bare face, and puts the rule down. 'Sleeping,' says {penhallow}. 'I am doing a great deal of sleeping.' He sits on the counter. 'My wife used to say that a quarrel is a thing you keep warm for somebody who has gone. She said it of her father. She meant me.'".
   }
-
   // ── Wyn Orrell and Tam Haskew ──────────────────────────────────────────────────────────────────────────────────
   // Nineteen and twenty. They have met in the eel-pond lane every evening since the Rains began, each in a Cockle, which
   // is the humblest face in the Drip and worn by two hundred. Each took the other for some Cockle from the far end of the
@@ -220,7 +207,6 @@ Module ombra "The Book of Faces" {
   Topic lc_tam_cold with lc_tam "Say good evening to the boy with the cane" when not masked(actor) and publicHours() once {
     Says "The boy with the cane has been told that a Bare is not there, and he is a boy who does as he is told, and he tries, hard. It takes some effort. He is looking at the pavement as though it had a figure in it.".
   }
-
   // ── The cousins ───────────────────────────────────────────────────────────────────────────────────────────────────
   Person lc_ned "Ned Orrell" at offstage {
     Role "Maud Orrell's cousin, hired". Ancestry human. Peaceable. Pronouns he. Manner jovial.
@@ -247,7 +233,6 @@ Module ombra "The Book of Faces" {
   Topic lc_kit_talk with lc_kit "Ask the lean man why he took the money" when masked(actor) and at(lc_kit, umbrella_row) once {
     Says "'I was a Second. Four years on the Hill.' The ferrule stops. 'A Second is hired to stand in for a man who has something to lose. I stood in for a Hill widow who wished to have her husband's brother killed, and I did not, and was struck off.' A short laugh. 'This is a better war. Nobody wants anybody dead. They only want it to be settled, and they cannot bear that it should be settled by them.'".
   }
-
   // ── Buying an umbrella ────────────────────────────────────────────────────────────────────────────────────────────
   // The Row's umbrellas, a real thing to carry, are sold masked; what a shop sells says how the war ended.
   Action lc_buy_ost(actor: group, site: place) "Buy an umbrella from Ostler's, four coin" {
@@ -271,12 +256,10 @@ Module ombra "The Book of Faces" {
     On success { Decrease quantity(actor, gold) by 9. Increase quantity(ostler, gold) by 9. Give lc_umb_f to actor. }
     Result "Two people wrap it between them, one doing the oilcloth and the other the string, with a faint air of two people who have discovered that they have, after all, the same opinion of knots.".
   }
-
   // ══ The ways it may end ══════════════════════════════════════════════════════════════════════════════════════════════
   // One: the Trial, called honestly. Two: rigged. Three: the two old people asked, one at a time, to be the first to
   // put down an umbrella. Four: the two children, brought to say what they have not been asked. Five: the cousins.
   Rule lc_war_clock when day(clock) == 3 and hour(clock) >= 14 and hour(clock) < 15 and at(party, umbrella_row) and not lcWarOver() and not lcDuelOff(party) and not lcJudging(party) once says "The Row has set out its stools. There is a third, under the Board, and nobody is sitting on it: and nobody, in the way of the Row, has so much as glanced at it in twenty minutes." { }
-
   // The Judge's stool: only a bare judge will do, and so only a Bare will. The Row answers a bare judge. It has to.
   Action lc_take_stool(actor: group, site: place) "Take the Judge's stool under the Board, bare, and call the Trial of Umbrellas" {
     Requires able(actor) and company(actor) and at(actor, site) and not masked(actor) and lcTrialOn() and at(ostler, site) and at(penhallow, site) and not lcJudging(party) and not lcWarOver() and not lcDuelOff(party) and knows(actor, lc_usages).
@@ -319,7 +302,6 @@ Module ombra "The Book of Faces" {
     Result "You read the Board, from the first Usage to the ninth, in the rain, in the plain voice of somebody who has been told to do it by a rule, which is to say, with no expression at all. Nobody leaves. The Row does not walk out of a Usage. At the Third, somebody puts up an umbrella; at the Fifth, somebody puts one over somebody else; and by the Ninth the two oldest people in the lane are standing under the same canopy, looking straight ahead, in an ice-cold fury that has begun, very slightly, to thaw, as a pond does under a hand.".
   }
   Rule lc_merge_result when lcMerged(party) and not lcStood(party) says "By the Ninth Bell, they say, a door had been cut in the wall between the two shops; by the morning after, it had a lintel." { Assert lcStood(party). Increase goodwill(face_cockle) by 1. }
-
   // Rigged: the Trial can be won. It is, after all, only an umbrella.
   Action lc_rig_for_ostler(actor: group, site: place) "Slip a rib in Penhallow's First before it is pitched" {
     Requires able(actor) and company(actor) and at(actor, site) and lcJudging(party) and not lcTrialDraw(party) and not lcRigged(party) and not lcWarOver().
@@ -340,7 +322,6 @@ Module ombra "The Book of Faces" {
     Otherwise "Under the Judge's stool, with a rib in your hand, you find that {lc_wyn} has been watching your hands since you sat. 'That is ours,' she says, quietly; and then, a good deal louder, 'that is ours.' The Row turns round.".
   }
   Rule lc_riot_starts when lcRiot(party) and not lcDuelling(party) and not lcDuelled(party) and not lcFuneral(party) says "The Row's patience, which has been forty years in the making, takes about four seconds to be spent. Somebody throws an umbrella, and somebody else, with a cousin's sense of occasion, throws it back; and then the two men in the oilskin hoods are in the chalk, and the ferrules are not capped." { Assert lcDuelling(party). }
-
   // Asked, not told: each is given the right to be first to put an umbrella down.
   Action lc_ask_ostler_first(actor: group, site: place) "Ask Maud Orrell to be the first to send her cousin home" {
     Speaker ostler.
@@ -362,7 +343,6 @@ Module ombra "The Book of Faces" {
   }
   Rule lc_quiet_settles when lcOstlerYields(party) and lcPenYields(party) and not lcQuiet(party) and not lcChildrenMet(party) says "Neither cousin has done anything. At ten to five, in front of two shut doors, the big one lifts his hood and looks at the lean one, and the lean one shrugs. It is the first thing the two of them have ever agreed on. They go to the same public-house, and no one remarks on it, because no one has been told." { Assert lcQuiet(party). Assert lcDuelOff(party). }
   Rule lc_one_yields when (lcOstlerYields(party) or lcPenYields(party)) and not (lcOstlerYields(party) and lcPenYields(party)) and day(clock) == 3 and hour(clock) >= 17 and not lcDuelled(party) and not lcWarOver() and not lcDuelOff(party) { Assert lcDuelled(party). }
-
   // The children: nobody has said whose child the other is. The company is Bare, and a Bare may say it.
   Action lc_unmask_children(actor: group, site: place) "Ask the two Cockles to take their masks off, together, at the Ninth Bell" {
     Speaker lc_wyn.
@@ -374,7 +354,6 @@ Module ombra "The Book of Faces" {
     Otherwise "'It's not done,' says the girl, very fast, 'we don't say.' The boy says nothing, and holds the cane. It is the sort of refusal that is made by people who would like to be argued with, and you have not, tonight, the argument.".
   }
   Rule lc_children_plan when lcChildrenMet(party) and day(clock) <= 3 once says "{lc_wyn} and {lc_tam} go off down the lane together, a decent yard apart, in the dark, bareheaded, talking low and fast. At the corner the girl takes the boy's cane away from him, as if it were evidence." { }
-
   // A parent's blessing is a thing asked. When both are asked, and both say yes, the war is a wedding.
   Action lc_bless_ostler(actor: group, site: place) "Ask Maud Orrell what she would give for her daughter to be in the Row's care when she is old" {
     Speaker ostler.
@@ -395,7 +374,6 @@ Module ombra "The Book of Faces" {
     Otherwise "He hears you out with his rule in his hand. 'You are asking me to enter a thing I have not seen the figures for,' says {penhallow}, and the rule taps once. 'Bring me the figures.'".
   }
   Rule lc_wed_settles when lcChildrenMet(party) and lcOstlerYields(party) and lcPenYields(party) and not lcWedded(party) and not lcMerged(party) and not lcWarOver() says "On the Row the shutters of both shops are up at once, which they have not been in the history of the lane; and, in the eleven paces between, two umbrellas are being held over two young heads by two old hands, at arm's length, as one holds a thing one has been told is not dangerous." { Assert lcWedded(party). Assert lcDuelOff(party). Give lc_umb_w to party. }
-
   // ── The duel, if it comes ─────────────────────────────────────────────────────────────────────────────────────────
   // At five on the Deepening the cousins take the Row, unless the war has been ended or the company has not come. Where
   // the company is on the Row, it sees it: and may stop it, or bind what it cannot stop. A cousin dies only in front of
@@ -427,7 +405,6 @@ Module ombra "The Book of Faces" {
     Otherwise "Your hands are not quick enough for the place they are on; the cloth comes away dark and you have not stopped it. 'Again,' somebody says, quite near. 'Again, press harder.'".
   }
   Rule lc_duel_after when lcBound(party) and lcDuelled(party) and not lcStood(party) and not lcWarOver() says "It is, you reflect, an unusual way for a feud to end: with the bleeding stopped and nothing settled, and two people on a street who have just seen what it is they have been quarrelling with. For the first time in forty years neither of them will say whose fault it was." { Assert lcTruce(party). }
-
   // ══ BARNABY SWEET'S WAGER ════════════════════════════════════════════════════════════════════════════════════════════
   // Barnaby Sweet, a tallyman, a Magpie, thirty-five, cheerful, who owes the Coffee-house twelve coin, has staked the face
   // he earns his bread in against Old Gudge's champion eel, at the Deepening's race. He will lose. Gudge has not lost a
@@ -442,7 +419,6 @@ Module ombra "The Book of Faces" {
   Kind lc_newmagpie_kind "a new Magpie" is gear worth 8 weighing 1 described "A tallyman's domino, black and white, from the Annex's own stock, signed for three times. It has not been worn. It does not sit like a face yet, and the lacquer smells of a shop.".
   Item lc_magpie_old "Sweet's Magpie" is lc_magpie_kind at offstage owned by lc_gudge.
   Item lc_magpie_new "a new Magpie" is lc_newmagpie_kind at offstage.
-
   Person sweet "Barnaby Sweet" at coffee_room {
     Role "a tallyman of the Exchange". Ancestry human. Peaceable. Pronouns he. Manner jovial.
     Known as "a lanky tallyman in the Magpie with one hand always at his cheek" when publicHours() and not knows(party, lc_sweet_face) and not lcSweetBareNow().
@@ -477,7 +453,6 @@ Module ombra "The Book of Faces" {
     Says "He leans in, and so, with great effort, does the Exchange's gossip. 'The surveyors for the Heronry,' he says. 'The ones with the chains. They lodge at the Coffee-house on the seventh night, in the long room. Their chain-man owes the tallymen eleven coin; I hold the paper. If you wanted a word with a man about a reed-garden, I know where he drinks.' He grins. 'It is the only thing I have that is worth anything to anyone, now, and I give it to you with my hand on my heart. Both hands, if I could.'".
     On discuss { Assert knows(actor, lc_survey_tip). }
   }
-
   // ── Old Gudge ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Person lc_gudge "Old Gudge" at eel_pond {
     Role "keeper of the Drip's eel-pond". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
@@ -499,7 +474,6 @@ Module ombra "The Book of Faces" {
     Says "A lantern, and a man in a coat made of sacks with his face bare, which is smaller than you expected and has no teeth to speak of. He lets you in. In the shed, between the hundred little doors, a wall is hung with masks: thirty-one of them, a row of ten and a row of ten and another, every one with a tag in a spidery hand. Under each, the name of an eel. 'The pond is exact,' he says, 'and it is also very quiet at night.' He touches a Cockle with a patch on the cheek. 'That one,' he says, 'wrote to me in the spring. Not to ask for it back. To say that he had been asked if he knew me, and had said no.'".
     On discuss { Assert knows(actor, lc_gudge_wall). Assert lcGudgeHeard(actor). }
   }
-
   // Before the race: the stake. Four ways to stop it (the Bare's Objection; a word to Sweet; a rigged lane; a rigged eel).
   Query lcRacePending() means (day(clock) == 3 and hour(clock) < 19 and not lcSweetLost(party) and not lcSweetBack(party) and not lcRaceRun(party)) or (lcRematch(party) and day(clock) == 4 and hour(clock) < 19 and not lcRematchRun(party)).
   Relation lcRematchRun(group). Relation lcGudgeAngry(group). Relation lcGudgeBeaten(group). Relation lcSweetSaved(group).
@@ -547,7 +521,6 @@ Module ombra "The Book of Faces" {
     If not lcSweetBack(party) and not lcRaceFixed(party) { Assert lcSweetLost(party). Assert lcGudgeKept(party). Assert at(lc_magpie_old, eel_pond). }
     If not lcSweetBack(party) and lcRaceFixed(party) { Assert lcSweetBack(party). Assert lcGudgeBeaten(party). }
   }
-
   // ── After the race: a face lost, and four ways home ───────────────────────────────────────────────────────────────
   // A rematch (stake matched, at the next ninth-hour race); a price (the Pond is exact: a face is redeemable at the
   // weight of its eel in coin); an evening with Gudge; a new face (the Annex needs three signatures); the Warrant; or
@@ -594,7 +567,6 @@ Module ombra "The Book of Faces" {
     Result "He takes it in both hands, and looks at it, the way a man looks at the first thing of his that has come back to him; and does not put it on. He turns it over. He finds the thing inside the brow, the little scratch of tallies, with his thumb, and holds the thumb there. 'You know,' says {sweet}, 'I was a man for twelve years, and I believe I was a Magpie for eleven of them.' Then he puts it on, and straightens his back, and is at once, to the whole pond, somebody; and goes on looking at you through the eyeholes as if it were not at all the same thing.".
   }
   Rule lc_magpie_credit when lcSweetBack(party) and lcSweetLost(party) and wears(party, face_magpie) once says "It is remarked on the Row, in the careful way of the Row, that a Magpie was seen at the pond, putting a face back on a man; and the tallymen of the Coffee-house, who are not sentimental, put a mark against it in the book that they keep for such things." { Increase goodwill(face_magpie) by 1. }
-
   // A new face: the Annex needs three signatures on a Bare's form, and nobody wants to be the first. The Pond's keeper
   // must say that the old one is not coming back; a Crow must say whose hand it is that tallies; and then the clerk.
   Relation lcSigGudge(group). Relation lcSigLamb(group).
@@ -630,7 +602,6 @@ Module ombra "The Book of Faces" {
     On success { Spend lc_magpie_new from actor. Assert lcSweetNew(actor). }
     Result "He puts it on, and it is wrong: it sits an inch high on the cheekbone, like a stranger's hat. He stands there in it, a tallyman in a Magpie that nobody has ever seen, in front of an eel-pond that no longer knows him by his face. 'Well,' says {sweet}, and the voice, behind the lacquer, is almost his own. 'Now I shall have to be very good, until it fits.'".
   }
-
   // The Warrant: a Bare may tally. It is not the mask that does the sum. The Exchange does not like it, and cannot say so.
   Action lc_tally_for_sweet(actor: group) "Tally at the Coffee-house in Sweet's stead, bare, under the Warrant" {
     Requires able(actor) and company(actor) and at(actor, coffee_room) and not masked(actor) and warrantLive() and lcSweetLost(party) and not lcSweetBack(party) and not lcSweetTallied(party).
@@ -640,7 +611,6 @@ Module ombra "The Book of Faces" {
     Result "The Magpies' bench does not answer you; it has been told by the Warrant that it may not refuse, which is not the same as being willing. For five hours you tally for a man who is not there, bare, at his stool, as the sums are put to you across the table by people who look at the wall. Nobody says anything. At the end of it the bench has paid, in coin, to a Bare, a tallyman's morning's wage and a deal more, without a word, and the oldest of them, passing, mutters the figure of an eleven-coin debt as though to the air; and then, in the way of the place, never speaks of it again. The Watch will count this against you. It was, you suppose, an unusual use of a Warrant.".
     Otherwise "You carry the wrong figure down a column and the bench, which has not been spoken to by a Bare in its life, finds it at once, and is grateful for the opportunity.".
   }
-
   // Bare work: nobody answers a Bare. Nothing in the Concord says nobody answers a sum.
   Relation lcSweetNeeded(group).
   Topic lc_sweet_need with sweet "Ask him to tally the company's money, bare, because nobody else will" when lcSweetAsked(actor) and lcSweetLost(party) and not lcSweetBack(party) and not lcSweetNew(party) and not lcSweetSlate(party) and not lcSweetNeeded(party) once {
@@ -656,7 +626,6 @@ Module ombra "The Book of Faces" {
     Result "You set the sums down together, his hand and yours, on a roofing slate from the shed: the price of tallow, the weight of a bale, what a ferry owes a quay. His hand is not what it was; it improves with every line, like a man's gait on a road he knows. By dusk it is right. By the next morning it is hung on a nail outside the Tally Coffee-house, where nobody says a word to the bare man standing beside it, and a good many people stop, and read it, and drop coin into the pot without saying a word either. It is the first transaction in the history of the Exchange in which nobody has spoken to anybody; and it works perfectly.".
     Otherwise "You set a figure wrong and he sets a worse, and you both look at the slate, which says that four and four is nine; and {sweet}, who has not laughed in six hours, laughs. It is an honest, hopeless, hiccuping laugh, and it does him more good than the sums would have.".
   }
-
   // ══ HESTER LAMB AND THE BOOK OF HANDS ════════════════════════════════════════════════════════════════════════════════
   // A letter-writer writes what is said, and no more, and keeps what is said. In fifty-eight years Hester Lyle has written
   // four hundred people's secrets into a ledger in sailcloth, in a hand she calls the Book of Hands, and she has never let
@@ -670,7 +639,6 @@ Module ombra "The Book of Faces" {
   Discovery lc_ledger_nf "In the Book of Hands there is a page headed N. F., in a clerk's careful hand, that sets down, item by item, what the Lock-tax takes; the only client of Lyle's who writes about it, and the one the Warden's man is looking for.".
   Kind lc_hands_kind "the Book of Hands" is gear worth 0 weighing 3 described "A ledger bound in sailcloth gone black at the edges with thumbs, four hundred clients deep, the spine mended with a stitch that is not a clerk's. It is ruled in columns: NAME, DAY, WHAT WAS SAID, WHAT WAS PAID. It is the heaviest thing in the arcade, and the only one that is not for sale.".
   Item lc_hands "the Book of Hands" is lc_hands_kind at lc_booth owned by lamb.
-
   Person lamb "Hester Lyle" at arcade {
     Role "letter-writer, of the arcade". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
     Known as "a tall woman in the Crow's domino with ink to the wrist" when publicHours() and not knows(party, lc_lamb_face).
@@ -683,7 +651,6 @@ Module ombra "The Book of Faces" {
   Rule lamb_booth when (privateHours() or lcSurrendered(party)) and not at(lamb, lc_booth) { Assert at(lamb, lc_booth). }
   Query lcResolved() means lcWarned(party) or lcDecoyPassed(party) or lcIndexGiven(party) or lcSealed(party) or lcBurned(party) or lcSurrendered(party).
   Query lcDemandOpen() means day(clock) >= 4 and not lcResolved().
-
   // The keyman: the Warden's, in the key-grey, from the fourth morning; he comes and goes with the Masked Hours.
   Person lc_keyman "a man of the Warden's" at offstage {
     Role "the Warden of Locks' keyman, with a writ". Ancestry human. Peaceable. Pronouns he. Manner stoic.
@@ -703,7 +670,6 @@ Module ombra "The Book of Faces" {
     Says "'To find a person,' he says, and then, as if hearing himself, 'to find whoever has been writing, through a hand in this arcade, to the Chapel of the Bare Face, regarding the Warden's Lock-tax. Somebody has put in the Warden's possession that the Chapel has been written to. It was a hand in the arcade; the hand has a client list. I am not told what it says.' A very small, very civil cough. 'I was told: four hundred pages, and a lot of Crows. I believe it to be, in the usual way of the Key, an inconvenient task given to a man who has not been consulted.'".
     On discuss { Assert knows(actor, lc_demand_known). }
   }
-
   // Her register by day: she does not write for the bare; for a customer she is a trade; for a Crow she is a colleague.
   Topic lc_lamb_cold with lamb "Say good morning to the Crow at the last stall" when not masked(actor) and publicHours() once {
     Says "'A Crow does not take dictation from a bare face,' says {lamb}, and the pen does not stop; it is, you see, writing for somebody else, one clean line after another, in a hand you could have set a ruler by. 'My pen is a mask's. It writes for what is said by somebody, and a bare face is nobody.' She dips it. 'I say it kindly. It is the kindest thing that anyone will say to you today.'".
@@ -719,7 +685,6 @@ Module ombra "The Book of Faces" {
     Says "She looks up from the desk with her face bare, which is a longer face than you would have expected and has more tiredness in it than temper, and does not reach for the mask on its nail. 'I do not take dictation after the Ninth Bell,' says Hester Lyle. 'But there is a kettle for those who come through the curtain at night. It is the Crow's rule. By day we write what is said; by night we are said to.' She moves a pile of fair copies off the stool. 'Sit. The stove is the only thing in the arcade that is warm.'".
   }
   Rule lc_burglary when masked(party) and privateHours() and (at(party, lc_booth) or at(party, lc_dray_room) or at(party, ostler_shop) or at(party, penhallow_shop)) once says "A masked face in a house at night is a burglar, and it is the one thing in the Concord that is not mentioned, because it needs no mention. Somebody in the street has seen the shape on the stair, and is saying nothing, rapidly, to the nearest Watch domino." { Increase heat(party) by 1. }
-
   // Opening her: by the favour of her ledger; by an hour in her booth; or by reading what is in her hands.
   Action lc_lamb_sit(actor: group) "Sit in the booth while she fair-copies, and say nothing, for an hour" {
     Speaker lamb.
@@ -742,7 +707,6 @@ Module ombra "The Book of Faces" {
   Relation lcBetrayed(group).
   Rule lc_lamb_favour when lcLedgerSafe(party) and not lcLambOpen(party) and not lcBetrayed(party) { Assert lcLambOpen(party). }
   Rule lc_ledger_safe_any when (lcWarned(party) or lcDecoyPassed(party) or lcIndexGiven(party) or lcSealed(party) or lcBurned(party)) and not lcLedgerSafe(party) { Assert lcLedgerSafe(party). Increase lcBlessing(party) by 1. }
-
   // What she will say, once she is open. She will not say whose they are. She will say what the baskets are, and what
   // she is afraid of, and what the Swap is for.
   Topic lc_lamb_baskets with lamb "Ask Hester Lyle about the two baskets" when lcLambOpen(party) and not masked(actor) once {
@@ -763,7 +727,6 @@ Module ombra "The Book of Faces" {
   Discovery lc_pair_known "The Lamp is Rill Ketch and the Heron is Cosimo Dray: the ferrywoman and the clerk who quarrel about the fare every morning. Neither has the least idea.".
   Discovery lc_ferry_quarrel "Cosimo Dray, third clerk of the Weights, and the ferrywoman Rill Ketch quarrel about the fare every morning and every evening, at the Drip landing and the Row quay, over two coin against three and the drip from his umbrella.".
   Rule lc_pair_deduced when knows(party, lc_ferry_quarrel) and knows(party, lc_heron_writes) and knows(party, lc_lamp_writes) and not knows(party, lc_pair_known) says "You lay the three side by side, as you would lay three odd stitches: the clerk who counts out his coppers, the ferrywoman who writes by a lantern, the two baskets. A man who has never met the woman he writes to; a woman who has never met the man. And in the Drip, every morning at eight, a Gull and a Heron in a boat, quarrelling about an umbrella. They make one shape." teaches lc_pair_known { }
-
   // ── What the company may do about the writ ────────────────────────────────────────────────────────────────────────
   // Five roads. Each costs something different, and each leaves Lyle a different woman.
   // One: tell the clients, by night, before the book goes. A long walk; the Watch counts it.
@@ -841,7 +804,6 @@ Module ombra "The Book of Faces" {
   Rule lc_keyman_after_burn when lcBurned(party) and day(clock) >= 5 and not lcDecoyPassed(party) says "On the stall in the arcade there is now a notice, in the best Crow's script, that the Book of Hands was lost in a stove fire on the fourth night, and that the Crow regrets it. Under it a clerk of the Warden's has written, in a grey hand, that he has noted this; and, in the margin, in the same hand, a word that is not a legal one." { }
   Rule lc_book_surrenders when day(clock) == 6 and hour(clock) >= 20 and not lcResolved() says "At the Ninth Bell of the sixth day a man in the key-grey comes to the last stall of the arcade, with two others, who are not Crows, and {lamb} gives him the Book of Hands. She does not look at it as it goes. The arcade stays very quiet. In the morning her board will be turned to the wall." { Assert lcSurrendered(party). Assert lcLettersStopped(party). }
   Rule lc_stopped_when_surrendered when lcSurrendered(party) and not lcLettersStopped(party) { Assert lcLettersStopped(party). }
-
   // ══ THE HERON AND THE LAMP (Round 2) ═════════════════════════════════════════════════════════════════════════════════
   // Cosimo Dray, forty-one, third clerk of the Weights, and Rill Ketch, thirty-eight, who rows the Row ferry, have written
   // to one another for eleven years through a letter-writer's baskets, never meeting, each in love with the other's
@@ -857,7 +819,6 @@ Module ombra "The Book of Faces" {
   Discovery lc_rill_fear "Rill Ketch believes that the sentences the Heron loves are Hester Lyle's and not hers: that she says a thing like a wet rope, and Lyle sets it down like what she meant, and he is in love with the one Lyle made.".
   Discovery lc_cosimo_fear "Cosimo Dray has let the Lamp think he is a man of leisure who keeps herons, because he is afraid that a third clerk of the Weights, who does not tip, is a column and not a person.".
   Discovery lc_swap_hint "A Witness at the Swap holds the lantern for the Pair, and at the ninth stroke may hold it up, or lower it: the dark is kinder to a Pair who are not yet ready, the light to a Pair who are.".
-
   Person cosimo "Cosimo Dray" at weights_floor {
     Role "third clerk of the Hall of Weights". Ancestry human. Peaceable. Pronouns he. Manner stoic.
     Known as "a thin man in the Heron's cowl counting under his breath" when publicHours() and not knows(party, lc_cosimo_face).
@@ -873,7 +834,6 @@ Module ombra "The Book of Faces" {
   Rule cosimo_home when (hour(clock) == 19 or privateHours()) and not (day(clock) == 5 and lcCosEscorted(party) and hour(clock) >= 19) and not lcCuffOut() and not at(cosimo, lc_dray_room) { Assert at(cosimo, lc_dray_room). }
   Query lcMorningAfter() means lcOutcome(party) and day(clock) == 6 and hour(clock) < 8.
   Query lcCuffOut() means lcPaired(party) and not lcOutcome(party) and day(clock) == 5.
-
   // The ferry, morning and evening. What the company sees depends on how the Swap went.
   Observe lc_quarrel_am at drip_landing when hour(clock) == 8 and at(cosimo, drip_landing) and not lcOutcome(party) and not lcEstranged(party) "Eight o'clock at the Drip landing, and the Row ferry is waiting with its lantern lit in the rain and a Gull in the stern, a broad woman in a patched domino with her sleeves rolled and her chin out. A thin man in a Heron's cowl counts something into her palm, coin by coin, as if weighing each against his conscience. 'Two,' he says. 'Four,' she says. 'The umbrella is open.' 'It is raining.' 'The Twelfth says a passenger. An open one eats room.' He opens his purse again. It is, you gather, a thing that has happened every morning for eleven years, and has gone neither better nor worse." teaches lc_ferry_quarrel.
   Observe lc_quarrel_pm at row_quay when hour(clock) == 17 and at(cosimo, row_quay) and not lcOutcome(party) and not lcEstranged(party) "At the Row quay at five the ferry comes in, and the thin Heron from the Weights is first down the steps, with his umbrella open over a pile of ledgers; and the Gull at the oars, without a word, holds out her palm. He counts into it. She counts again, with her thumb. He says, quite quietly, that it is a Penhallow's umbrella and does not drip, and she looks, with extreme deliberation, at the thread of water running from the rib on to her thwart." teaches lc_ferry_quarrel.
@@ -881,7 +841,6 @@ Module ombra "The Book of Faces" {
   Observe lc_quarrel_after_civil at drip_landing when hour(clock) == 8 and lcOutcome(party) and lcCivil(party) and day(clock) >= 6 "Eight o'clock at the Drip landing, and the Heron counts his coppers into the Gull's palm. 'Two,' he says. 'Four,' she says. 'The umbrella.' 'It is open,' he says, 'because it is raining.' There is, in the exchange, an extraordinary new quality of care, as there would be in a duel between two people who have agreed what they are fighting about; and under the rim of the Heron's cowl the tip of one ear has gone quite pink.".
   Observe lc_quarrel_after_estranged at drip_landing when hour(clock) == 8 and lcEstranged(party) and at(cosimo, drip_landing) "Eight o'clock at the Drip landing, and the Row ferry goes out with a Gull in the stern and a thin man in a Heron's cowl on the farthest thwart, with his umbrella furled, wet to the skin. Nobody says anything about the fare. It is not paid; it is not asked. She rows him across with her back to him, and the Cuff has never looked so wide.".
   Observe lc_dray_present at lc_dray_room when at(cosimo, lc_dray_room) and privateHours() "{cosimo} sits at the table in his shirtsleeves with his face bare, which is smaller than the Heron's and a good deal more worried, writing; and at your step on the stair, his pen rises, and a drop of ink hangs on it and falls, and he does not notice." teaches lc_cosimo_face.
-
   // By day: bare, a colleague, a customer.
   Topic lc_cos_cold with cosimo "Say good morning to the clerk at the counter" when not masked(actor) and publicHours() once {
     Says "The Third Clerk of the Weights goes on entering a figure. It is a long figure, and requires, evidently, the whole of him; you have seen men use a sum like that, as another man uses a door, to be on the other side of it. A bare face is a thing a Heron is not trained for. He is, you see, extremely embarrassed on your behalf.".
@@ -977,7 +936,6 @@ Module ombra "The Book of Faces" {
     Result "He is in his best cowl, as it turns out, and has been for an hour, and has a spare mask in a handkerchief, and a form of words written on a card. 'I shall go ahead,' says {cosimo}. 'One is early for the Usage.' At the door he stops. 'If it goes badly, you will not be able to say you were not warned. I wished to say it.' He goes down the stair as a man goes to an examination.".
   }
   Rule lc_cos_to_landing when lcCosEscorted(party) and day(clock) == 5 and hour(clock) >= 19 and not lcOutcome(party) and not at(cosimo, drip_landing) { Assert at(cosimo, drip_landing). }
-
   // ── Rill's side ───────────────────────────────────────────────────────────────────────────────────────────────────
   // She is declared in drip.kyr; what she says of the Heron, and of the Lamp, is said here.
   Topic lc_rill_cold with rill "Say good morning to the ferrywoman" when not masked(actor) and publicHours() once {
@@ -1049,26 +1007,13 @@ Module ombra "The Book of Faces" {
     Says "She does not move. The lantern goes on swinging. 'The Heron.' She says it as one repeats a figure to see if it is the right one. 'The Heron is the man with the umbrella.' She laughs, short, and it is nothing like the sheet. 'Eleven years I've been writing to him about the lamp, and I've been taking his coppers for it.' She takes up the oar, and does not use it. 'You'll oblige me by getting off my boat.'".
     On discuss { Assert lcTold(actor). Assert lcEstranged(actor). Increase heat(actor) by 1. }
   }
-
   // ── Ferris Moll knows the Swap as a form ──────────────────────────────────────────────────────────────────────────
   Topic lc_moll_swap with moll "Ask Ferris Moll what the Swap is" when true once {
     Says "'The Swap is a form.' He says it with relief, as a man does who has been asked a thing that has a procedure. 'There is a Usage. Spares are lodged at the Annex, the plain tallow ones, for a penny, that are not a trade's and not an Office's. At the Ninth Bell on the fifth day each citizen puts one on, and exchanges it with the first stranger who asks. The two are a Pair; they cross the Cuff in one boat, nine strokes, a sentence of one's own for each.' He looks at the pegs. 'At the ninth the Witness may lower the lantern or hold it, and the Pair may lift. Nobody does the strokes any more. Everyone should.'".
     On discuss { Assert knows(actor, lc_pair_rule). Assert knows(actor, lc_swap_hint). }
   }
-
-  // ══ THE SWAP ═════════════════════════════════════════════════════════════════════════════════════════════════════════
-  // The fifth night. At the Ninth Bell the city puts on a second face: a plain tallow mask from the Annex, lettered
-  // inside the brow by its owner, and gives it to the first stranger who asks. The two are a Pair. They cross the Cuff in
-  // one boat, nine strokes, a sentence of their own for each; and at the ninth the Witness, who holds the lantern and says
-  // nothing, may hold it up or let it down, and the Pair may lift. It is how the city has always found out who it has been
-  // talking to, and the reason, they say, that so many of Ombra's children are born in the autumn.
-  Observe lc_swap_landing at drip_landing when swapNight() "The Ninth Bell has gone, and the whole Drip has put on its second face. The Cuff is full of boats. Every one has a lantern in the bow and two plain masks in it, the colour of tallow, hand-lettered inside the brow; every one is rowing, nine strokes, to the sound of two people whispering, so that from boat to boat across the black water, in every voice of the city, come the sentences: nobody's, anybody's. I have never liked the sound of the sluice. The fog has a face and it is mine. A woman is laughing at the end of the pier. A man is crying in a boat, quietly, with great dignity, as in a pew. For the length of the Cuff, everyone is somebody's Pair.".
-  Observe lc_swap_masked at drip_landing when swapNight() and masked(party) "A girl in a tallow mask comes up the steps with her spare held out in both hands, like a loaf. 'Pair?' she says, and is gone, because somebody else has said it first, and she has gone off in the boat with him as if she had been fired from a gun.".
-  Observe lc_swap_bare at drip_landing when swapNight() and not masked(party) "Nobody offers you a spare. It is not, you understand, that a Bare is barred; it is that you are not on the list, being no one's stranger. The Usage has a place for you all the same. A Pair needs a Witness, to hold the lantern, who may be anyone who asks; and it has long been held that the best Witness is the one who has no side.".
-  Observe lc_swap_quay at row_quay when swapNight() "Over on the Row side the quay is hung with paper lamps, and the strangers wait on the steps with their spares in their hands, like new bread, looking at one another with great politeness, as at a party where nobody has been introduced and everyone has agreed to be.".
   Rule lc_swap_stage when swapNight() and lcCosEscorted(party) and not lcPaired(party) and not lcOutcome(party) and not at(rill, drip_landing) { Assert at(rill, drip_landing). }
   Rule lc_swap_default_told at drip_landing when swapNight() and hour(clock) >= 22 and not lcPaired(party) and not lcCosEscorted(party) and not lcSwapPassed(party) once says "Out on the Cuff, in the dark, a ferrywoman in a stranger's spare is rowing a man she does not know across the water, and, half a mile away, a clerk in a stranger's spare is being rowed by a man he does not know. The two boats pass within a length of each other, lantern to lantern, in the fog; and in the one a woman says a sentence, and in the other a man; and neither is heard. By the morning each will have crossed the Cuff once, in the Usage, and each will have been, as the Usage requires, somebody's Pair." { }
-  Rule lc_swap_default when swapNight() and hour(clock) >= 22 and not lcPaired(party) and not lcCosEscorted(party) and not lcSwapPassed(party) { Assert lcSwapPassed(party). }
   Relation lcSwapPassed(group). Relation lcCastOff(group). Relation lcMiddle(group). Relation lcSteady(group). Relation lcCuffRead(group). Relation lcOutcome(group).
   Query lcFine() means lcPrep() and not lcSour().
   Query lcWarm() means lcPrepHigh() and not lcSour().
@@ -1079,9 +1024,6 @@ Module ombra "The Book of Faces" {
     On success { Assert lcPaired(actor). }
     Result "He is already there, of course: in a tallow mask with his own initial, a C, in the brow, a clerk who has been early for the Usage since the Ninth Bell, with a card in his hand. He reads from it. 'By the Ferrymen's Usage,' says the clerk, in the whisper that the Swap allows, 'a ferrywoman's Pair is whoever steps into the boat first and asks for her spare.' He steps into the boat. He holds out his hand. 'May I have your spare, ma'am?' A silence on the landing; and the Gull in the stern, in a mask that is a Gull's no longer, but a tallow face with a lamp-black smear across the brow, puts it into his hand without a word, and takes his. She has no idea who he is. He has no idea who she is: in the tallow, a ferrywoman is any stranger, and a clerk any clerk, and it is dark. You take the lantern. Nobody in the boat asks you to say anything, and you do not.".
   }
-
-  // The crossing: three beats; the Witness may help it, and must choose at the end.
-  Observe lc_cuff_scene at lc_cuff when true "The Cuff at night, in the Swap: black water lapping at a boat that is a yard too short, and out beyond the bow the lanterns of a hundred other Pairs, each a small gold coin on the dark, going over and coming back. In the stern a clerk in a plain mask sits very upright, with a folded umbrella across his knees. At the oars, with her back to the way she is going, a woman in another, with a smear of lamp-black on her brow, rows, and counts, under her breath, as a ferryman does. You are in the bow, with the lantern, and no part in it.".
   Action lc_cuff_cast_off(actor: group) "Hold the lantern high, and say nothing, while she rows" {
     Requires able(actor) and company(actor) and at(actor, lc_cuff) and lcPaired(party) and not lcCastOff(party) and not lcOutcome(party).
     Time 3.
@@ -1110,12 +1052,6 @@ Module ombra "The Book of Faces" {
     On success { Assert lcMiddle(actor). }
     Result "Five, six, seven, eight. Not a word is said by you; and they say, between them, a good deal. It is not the sort of conversation that has a shape, only the sort that grows one: a sentence, and a longer silence, and another sentence in answer, as two people come down opposite sides of a hill and find, near the bottom, that they have been walking to the same stream.".
   }
-  Observe lc_cuff_warm at lc_cuff when lcMiddle(party) and not lcLifted(party) and lcWarm() "'A lamp is a small argument against the dark,' says the woman at the oars, in the whisper, to the black water ahead of her, 'and I have never seen it lose.' There is a stroke's silence. 'Only seen it tired,' says the clerk, very low, from the stern; and the oars stop. They have been, you see, quoting; and neither has noticed that what is being quoted came out of the other's letters. You do not move the lantern. You do not breathe.".
-  Observe lc_cuff_mid at lc_cuff when lcMiddle(party) and not lcLifted(party) and lcFine() and not lcWarm() "The sentences are getting better, and each is more cautious than the last. 'I have been told,' says the clerk, 'that I have the personality of a column.' 'I have been told,' says the woman at the oars, 'that I laugh like a sheet being torn down the middle.' They have both stopped, as people do who have said a thing that a stranger could not know to say; and neither pursues it. The oars go on.".
-  Observe lc_cuff_cold at lc_cuff when lcMiddle(party) and not lcLifted(party) and not lcFine() "The sentences go back and forth, and are all politer than the people. 'It is a fine night,' says the clerk, and hears it. 'It is wet,' says the oarswoman, which is also a Usage: and neither of them can bring a sentence of their own to the surface of the boat. They row on in a decent, dreadful silence, as two people who do not wish to have been paired go across a river.".
-  Observe lc_cuff_hint_warm at lc_cuff when lcCuffRead(party) and lcMiddle(party) and not lcLifted(party) and lcWarm() "They want, you judge, to be seen. His hands are quite still; her stroke is easy. They would, you think, rather have a lantern than not.".
-  Observe lc_cuff_hint_mid at lc_cuff when lcCuffRead(party) and lcMiddle(party) and not lcLifted(party) and lcFine() and not lcWarm() "They are afraid, a little, of being seen, and a great deal more of not being; you judge that the light would be a risk, and the dark a mercy that could go either way.".
-  Observe lc_cuff_hint_cold at lc_cuff when lcCuffRead(party) and lcMiddle(party) and not lcLifted(party) and not lcFine() "They are not ready; the one is afraid of the other, and does not know why. The dark would be kinder. The dark is, in any case, what the Usage is for.".
   Action lc_lower_lantern(actor: group) "At the ninth stroke, lower the lantern: let the Pair lift in the dark" {
     Requires able(actor) and company(actor) and at(actor, lc_cuff) and lcMiddle(party) and not lcLifted(party).
     Grave "A Pair that lifts in the dark has not been seen; and a Pair that lifts in the light cannot unsee.".
@@ -1130,43 +1066,6 @@ Module ombra "The Book of Faces" {
     On success { Assert lcLanternHigh(actor). Assert lcLifted(actor). }
     Result "Nine. You hold the lantern up at arm's length, as the Witness may, and the gold falls across the boat from the bow, on two plain masks, a yard apart, on a clerk's folded umbrella, on an oarswoman's cracked hands. For a moment nothing moves. Then, together, as if they had been told, they lift.".
   }
-  Rule lc_out_dark_together when lcLanternLow(party) and not lcOutcome(party) and lcFine() says "Nobody says anything for a long time. Then he says, in the whisper the Usage allows, 'You said once that you were told you laugh like a sheet being torn down the middle.' A stroke of silence. 'I have never heard it,' says the man in the stern. 'I should like to.' And in the dark, from the oars, a woman starts to laugh: a short, dreadful, torn sound, a sheet going from top to bottom; and she cannot stop; and neither, when he has understood what he is hearing and what he has said, can he. They sit in the dark of the Cuff in each other's spares, a clerk and a ferrywoman, in a boat that is going nowhere, laughing like two people who have found that the thing they feared is also the thing they hoped. When you raise the lantern, as the Usage allows, it is only the two of them, with their masks in their laps, and an umbrella that is dripping on the thwarts. 'An umbrella with two under it,' says {rill}, wiping her eyes, 'is one fare.'" { Assert lcOutcome(party). Assert lcByLaugh(party). Assert loversMet(party). Assert loversRevealed(party). Assert loversTogether(party). }
-  Rule lc_out_dark_unmet when lcLanternLow(party) and not lcOutcome(party) and not lcFine() says "In the dark two strangers in plain masks sit a yard apart, and each, by the Usage, lifts; and feels, with the back of a wrist, a face, which is only a face. Nothing is found, which is what the Concord designed it to find. 'Thank you,' says a man, to a woman he does not know. 'It was a good crossing.' 'It's the best we've had,' says the ferrywoman, who has had a very great number. They part on the landing as the lanterns come up, each to a stranger's face, each carrying home, to a tin box or a lantern, what the other said, and not who." { Assert lcOutcome(party). Assert lcMetDark(party). Assert loversMet(party). }
-  Rule lc_out_light_together when lcLanternHigh(party) and not lcOutcome(party) and lcWarm() says "Under the first mask is {cosimo}; under the second is {rill}; and the Heron and the Gull of the eight o'clock ferry look at one another across a yard of lantern-light with the faces they know best in the city. 'You,' says Rill. 'You,' says Cosimo. A held, long silence, in which the Cuff goes on lapping the boat. 'The umbrella,' says Rill, at last, very low. 'It is open,' says Cosimo, faintly. 'It's raining.' And she begins, by degrees, to laugh, the short torn sound of a sheet going; and he has heard it described, and knows it; and says 'oh,' as a man does who has put his foot on a stair that is, after all, there. 'By the Twelfth,' says {rill}, wiping her eyes, 'an umbrella with two under it is one fare.'" { Assert lcOutcome(party). Assert loversMet(party). Assert loversRevealed(party). Assert loversTogether(party). }
-  Rule lc_out_light_civil when lcLanternHigh(party) and not lcOutcome(party) and lcPrep() and not lcWarm() and not lcTold(party) and not lcEstranged(party) says "They look at each other for as long as it takes to count nine, and a man's face and a woman's, in the light of one lantern, go through something it would be unkind to describe: dismay; recognition; a kind of exhausted tenderness, like that of two people who have been introduced at last at a funeral. 'Well,' says {cosimo}. 'That is a thing.' 'It is,' says {rill}. 'I do not think I could bear to be disappointed in you,' says the clerk. 'Nor me,' says the ferrywoman. 'Then let us not be,' says the clerk, 'on the ferry. We shall quarrel as before. I propose it as a matter of form.' 'And write.' 'And write.' 'I'll have the fare out of you for the umbrella,' says the Lamp, 'mind.'" { Assert lcOutcome(party). Assert lcCivil(party). Assert loversMet(party). Assert loversRevealed(party). }
-  Rule lc_out_light_cold when lcLanternHigh(party) and not lcOutcome(party) and not lcWarm() and not (lcPrep() and not lcTold(party) and not lcEstranged(party)) says "'You.' 'You.' It is a bad thing to say, in the light, with the masks off; the words have been said every morning for eleven years in another sense. 'Eleven years,' says {rill}, 'and I have been writing to a man who counts out the coppers.' 'And I,' says {cosimo}, white, 'to a woman who charges for an umbrella.' It goes from there. It goes to the leak, and the tip, and by the ninth stroke the lantern in your hand is the only thing in the boat that has not been shouted at. She rows the last yards with her back to him. At the landing he takes his spare off and drops it in the water; and she does not look to see where it went." { Assert lcOutcome(party). Assert lcEstranged(party). Assert loversMet(party). Assert loversRevealed(party). }
-  Rule lc_round_lovers when lcOutcome(party) and not roundDone(party, r_lovers) { Assert roundDone(party, r_lovers). }
-  Rule lc_cuff_ashore when lcOutcome(party) and at(party, lc_cuff) { Assert at(party, drip_landing). Assert at(rill, drip_landing). Assert at(cosimo, drip_landing). }
-
-  // ── The morning after ─────────────────────────────────────────────────────────────────────────────────────────────
-  Topic lc_cos_after_together with cosimo "Ask the Heron how the crossing was" when lcOutcome(party) and loversTogether(party) and day(clock) >= 6 and (masked(actor) or privateHours()) once {
-    Says "'I have been trying,' says {cosimo}, 'to enter it.' He shows you a page: a column, ruled, and under it a line that says only, in his best hand, Debit: nothing. Credit: all. He has crossed out all, and written everything, and crossed it out, and written a word that is not accountancy. 'It does not balance,' he says. He is, you can see through the Heron's cowl, entirely happy. 'I have never been so glad of an error.'".
-  }
-  Topic lc_cos_after_civil with cosimo "Ask the Heron how the crossing was" when lcOutcome(party) and lcCivil(party) and day(clock) >= 6 and (masked(actor) or privateHours()) once {
-    Says "'It was,' says {cosimo}, carefully, 'a very good crossing.' He enters nothing. 'I have decided to say so only to you. We have agreed, she and I, to go on exactly as before; it is the only way to keep it from being any worse.' A slight smile. 'She does not write the way she talks. Nor I. I find, rather to my surprise, that this is the better arrangement: two persons, and a third who is better than either, who is the letters.'".
-  }
-  Topic lc_cos_after_estranged with cosimo "Ask the Heron how he is" when lcEstranged(party) and masked(actor) and publicHours() once {
-    Says "'I am a column,' says {cosimo}, to the page. 'It has been put to me, and I find it is borne out.' He does not look up. 'I have not written to the Lamp. I have not been written to. A person who is told what a person is, by a person, is not, I think, obliged to reply.' A long silence. 'I should be glad, if you do not mind, to be left to my figures.'".
-  }
-  Topic lc_rill_after_together with rill "Ask the ferrywoman how the crossing was" when lcOutcome(party) and loversTogether(party) and day(clock) >= 6 and (masked(actor) or privateHours()) once {
-    Says "'It was the Usage.' She does not look round; the oars go in, twice, harder than they need to. 'I'll not say more than that. I'll say this: I had thought the sentences were Hester's.' A stroke. 'They weren't.' Another. 'Nor were his.' A third, and she laughs, the sheet, short, at the Cuff, which has not been laughed at before. 'He tipped me,' says {rill}, with deep suspicion, 'a penny. For the umbrella.'".
-  }
-  Topic lc_rill_after_civil with rill "Ask the ferrywoman how the crossing was" when lcOutcome(party) and lcCivil(party) and day(clock) >= 6 and (masked(actor) or privateHours()) once {
-    Says "'We've agreed,' says {rill}, 'to go on as before.' She shifts the oar. 'He's still a man who counts out his coppers. I'm still a woman who'll charge for an umbrella. It's more or less what I'd have wanted.' She does not say any more. After a while she says, to the water, 'He's got a nice way of being annoyed.'".
-  }
-  Topic lc_rill_after_estranged with rill "Ask the ferrywoman how she is" when lcEstranged(party) and masked(actor) and publicHours() once {
-    Says "'Don't.' She does not turn her head. 'I've rowed this boat since I was nine. I know what's under it. I did not know,' a stroke, 'that I could be told what I was by a man who has never in his life asked.' She says nothing for a stroke or two. 'I'll thank you to take your coin to the other end of the landing.'".
-  }
-  Topic lc_lamb_after_together with lamb "Ask Hester Lyle whether she has had a letter" when lcOutcome(party) and loversTogether(party) and day(clock) >= 6 and (masked(actor) or privateHours()) once {
-    Says "'Neither,' says {lamb}. She has a face that was made for sparing. 'Neither has sent me a letter. They have written one another nothing since the Swap, I am told, not a line; I believe they find they have nothing to say that is not better said on the ferry.' She puts the stone on the empty baskets. 'It is the most disastrous thing that has ever happened to my trade,' says the Crow, 'and I have not been so pleased in thirty years.'".
-  }
-  Topic lc_lamb_after_other with lamb "Ask Hester Lyle whether she has had a letter" when lcOutcome(party) and not loversTogether(party) and not lcEstranged(party) and day(clock) >= 6 and (masked(actor) or privateHours()) once {
-    Says "'Both,' says {lamb}. 'The one on Tuesday and the other on Thursday. Neither says a word of it. Neither is a worse letter than before.' She sets the stone on them, as one puts a hand on a head. 'It appears that a person can be a column and a rope in the daytime and still be a Heron and a Lamp by the post. I had not known it was allowed. It is an odd thing to be wrong about, at my age.'".
-  }
-  Topic lc_lamb_after_estranged with lamb "Ask Hester Lyle whether she has had a letter" when lcEstranged(party) and day(clock) >= 2 and (masked(actor) or privateHours()) once {
-    Says "'No,' says {lamb}. She is quite white. 'Neither of them. It is, I think, the first time in eleven years that both baskets have been empty on a Thursday.' She looks at you, and does not accuse you of anything, which is worse. 'I told you what they would find on the ferry. I did not say that I wished to be wrong.'".
-  }
-
   // ══ What became of them ══════════════════════════════════════════════════════════════════════════════════════════════
   Milestone lc_ms_lovers "The Heron and the Lamp" worth 50 when lcOutcome(party).
   Milestone lc_ms_together "Two sentences, one boat" worth 25 when loversTogether(party).
@@ -1174,53 +1073,4 @@ Module ombra "The Book of Faces" {
   Milestone lc_ms_row "Peace on Umbrella Row" worth 50 when lcMerged(party) or lcWedded(party) or lcPatentO(party) or lcPatentP(party) or lcQuiet(party) or lcBound(party).
   Milestone lc_ms_row_whole "One umbrella, two shops" worth 25 when lcMerged(party) or lcWedded(party).
   Milestone lc_ms_sweet "A face, or a slate" worth 50 when lcSweetBack(party) or lcSweetNew(party) or lcSweetSlate(party).
-
-  // ── Cosimo ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Rule lc_fate_cosimo_laugh when newsHour() and loversTogether(party) and lcByLaugh(party) once says "Of Cosimo Dray: he was married in the spring, by the Chaplain, in a Heron's cowl that he removed at the door of the Chapel as the Concord allows. His wife, who rows the Row ferry, took the oars the next morning. He pays two, and she charges two, for one umbrella and two persons: it is, they say on the Row, the only fare in Ombra that was ever settled by a laugh. He has entered the sound of it, once, in the Hall's margin, in a column that has no heading. Nobody has been able to make the figure balance." { }
-  Rule lc_fate_cosimo_light when newsHour() and loversTogether(party) and not lcByLaugh(party) once says "Of Cosimo Dray: he has not entered the crossing in any book. He keeps the tin box on the table with the lock turned for the first time, for it is empty, and he takes a Penhallow's umbrella to the ferry every morning, and holds it, by the Twelfth, over two. The Hall's Standard Room has a clerk who now says, of the third desk, that it is the only one in the building that is more than it weighs." { }
-  Rule lc_fate_cosimo_civil when newsHour() and lcCivil(party) once says "Of Cosimo Dray: he quarrels with the ferrywoman at eight and at six about whether an open umbrella is a passenger, and loses, and pays. At night in his room he writes to the Lamp that he is a better man by post. She writes him that he is no such thing, and that she will have the fare. He considers it, on the whole, the best arrangement of his life, and has been heard to say so, once, to a Heron who will not repeat it." { }
-  Rule lc_fate_cosimo_dark when newsHour() and lcMetDark(party) once says "Of Cosimo Dray: he crossed the Cuff in the Swap with a stranger who said the best thing he has ever heard anyone say in a boat, and never knew who. He thinks of it at night. He writes to the Lamp that he met a person, once, a little like her. She writes back that she, too, once crossed with a man whose sentences were a little like his. Neither says what is plain to the Crow in the arcade, who sets both letters down, and says nothing." { }
-  Rule lc_fate_cosimo_estranged when newsHour() and lcEstranged(party) once says "Of Cosimo Dray: he rides the ferry with his umbrella furled, and pays a fare that is not asked, and has stopped writing. He is a very good third clerk, and is spoken of at the Hall as a man who has found his figures at last. The tin box is under the bed. It is locked." { }
-  Rule lc_fate_cosimo_unmet when newsHour() and not lcOutcome(party) and not lcEstranged(party) once says "Of Cosimo Dray: he went to the Row quay on the Swap with a spare in his handkerchief, and gave it to a stranger who was kind, and crossed, and came home, and entered nothing. He writes to the Lamp on Thursday. He does not know that on the eight o'clock ferry he is paying her fare. It is, the Crow in the arcade has decided, still a great deal." { }
-
-  // ── Rill ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Rule lc_fate_rill_together when newsHour() and loversTogether(party) once says "Of Rill Ketch: she dictates no more letters. She says what she has to say to a clerk in a Heron's cowl, in the boat, on the Cuff, and he says what he has to say to her, and neither has needed a Crow since. She laughs, now, in public. The Cuff, which has been listening for years for the sound of a sheet being torn, is said to have grown fond of it." { }
-  Rule lc_fate_rill_civil when newsHour() and lcCivil(party) once says "Of Rill Ketch: she charges the Heron for his umbrella every morning, and he pays. She writes him on Tuesdays, in the Crow's hand, in a style she has begun to claim, in the face of all the evidence, as her own. She has a good deal of the evidence. She is, the Drip says, perfectly insufferable about it." { }
-  Rule lc_fate_rill_dark when newsHour() and lcMetDark(party) once says "Of Rill Ketch: she rowed a stranger across the Cuff in the Swap, and has told nobody what he said. She writes to the Heron that she met a man, once, a little like him; she signs it with a lamp. She has not changed her fare." { }
-  Rule lc_fate_rill_estranged when newsHour() and lcEstranged(party) once says "Of Rill Ketch: she goes on rowing the Row ferry. She goes on taking his coin, which is the fare, and not a farthing over, and does not look at his hands. The lantern in the stern burns every night; she does not write by it." { }
-  Rule lc_fate_rill_unmet when newsHour() and not lcOutcome(party) and not lcEstranged(party) once says "Of Rill Ketch: she crossed the Swap as the Usage requires, in a stranger's spare, and gave it back to the stranger, and has gone on. She writes by the lantern on Tuesdays. She tells the Crow what to say, and the Crow puts it right. Every morning at eight a clerk with an umbrella pays her his fare, and every morning she says four." { }
-
-  // ── Hester Lyle ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Rule lc_fate_lamb_gone_half when newsHour() and lcSurrendered(party) and lcWarnedHalf(party) once says "Of Hester Lyle: she gave the Book of Hands to the Warden's man at the Ninth Bell on the sixth day, with half its pages cut away by clients who had been warned in the night; and he read what was left, and found, among the baker's brothers and the widow's hats, a good deal that he could not use. Her board is turned to the wall. She writes, now, only for those who come to the booth after dark. It is, she says, a smaller trade, and an honester." { }
-  Rule lc_fate_lamb_gone when newsHour() and lcSurrendered(party) and not lcWarnedHalf(party) once says "Of Hester Lyle: she gave the Book of Hands to the Warden's man at the Ninth Bell on the sixth day, and her board is turned to the wall. The stool is gone in. Four hundred people read, that week, in the Warden's house, by a man who was not trained to understand them; and four hundred did not come to her again. She writes nothing. In the arcade it is thought that a Crow who has been read is a Crow who has been unfaced." { }
-  Rule lc_fate_lamb_burned when newsHour() and lcBurned(party) once says "Of Hester Lyle: she burned the Book of Hands in her own stove, and keeps what was in it by heart, and writes on at the last stall under the awning, one letter at a time, with no ledger at all, as the first of the Crows did. The man in the key-grey called twice, and went away twice. 'It is a worse place for them,' she says, 'and a safer.' She has taken, it is said, a prentice, a girl who cannot spell, to whom she is teaching nothing in the world but what a letter is for." { }
-  Rule lc_fate_lamb_sealed_read when newsHour() and lcSealed(party) and lcRead(party) once says "Of Hester Lyle: she got the Book of Hands back, and knew at once, by the way the sailcloth lay, that it had been read. She did not say so. She put it on the shelf behind the baskets. She writes on, in the last stall, with a certain reserve; and has been seen, at night, in her booth, to turn it, now and then, face to the wall." { }
-  Rule lc_fate_lamb_sealed when newsHour() and lcSealed(party) and not lcRead(party) once says "Of Hester Lyle: she got the Book of Hands back across her own stall, sealed as it had left her, and put it on the shelf behind the baskets, and did not open it to see. The man in the key-grey, who had no writ to bring to a Warrant, was recalled to the Key. The Warden has taken it as the greatest insult of his year, and has made it, in a long and quiet way, her fault." { }
-  Rule lc_fate_lamb_warned when newsHour() and lcWarned(party) and not lcSealed(party) and not lcBurned(party) and not lcSurrendered(party) once says "Of Hester Lyle: four hundred people, who had been told by a bare face in the night that the Warden wanted their secrets, cut the pages out of her book with their own knives, and her ledger went to the Warden's man on the sixth day thin as a prayer-book. She has had, since, a great many callers. They say nothing; they stand a while in the arcade; they order a letter, and when it is written, tell her the whole of the thing again, as if it had never been said." { }
-  Rule lc_fate_lamb_decoy when newsHour() and lcDecoyPassed(party) and not lcSealed(party) and not lcBurned(party) and not lcSurrendered(party) and not lcWarned(party) once says "Of Hester Lyle: she did not know until the Chapel's last bell that the Warden's man had been given a book of landladies and hats, by a hand that was not hers. She has since been seen to look at the spine of every book in her stall with a thoughtful eye, and to say of one, aloud, to nobody, that there is a place in it where the sand does not come out." { }
-  Rule lc_fate_lamb_index when newsHour() and lcIndexGiven(party) and not lcSealed(party) and not lcBurned(party) and not lcSurrendered(party) and not lcWarned(party) and not lcDecoyPassed(party) once says "Of Hester Lyle: she gave the Warden's man her index, the names without the words, and kept her book. Four hundred doors were knocked at in the Row that week by the Key's clerks, who were met, at every one of them, by a person with nothing to say. She says she did not betray a secret. She does not say that four hundred people learned that their names were in the Warden's pocket, and several have stopped coming." { }
-
-  // ── The umbrella-makers ───────────────────────────────────────────────────────────────────────────────────────────
-  Rule lc_fate_row_merged when newsHour() and lcMerged(party) once says "Of Maud Orrell and Silas Haskew: they have cut a door through the wall between the shops, and sold, since the Deepening, four thousand umbrellas under a single board. They agree on nothing; they have agreed on this, and on very little else, with great vehemence, over a tray of oilcloth. It is said that when the bell rings for the Row's Trial they sit on the judge's stool together, bare, and the stool holds." { }
-  Rule lc_fate_row_wed when newsHour() and lcWedded(party) once says "Of Maud Orrell and Silas Haskew: they will be, in the spring, a mother of the bride and a father of the groom, and have been heard to say so, without ceasing, in the same breath, to every person on the Row. The board over each shop still says THE FIRST. Under both of them, in a fresh hand, somebody has added a pair of initials joined by a stitch." { }
-  Rule lc_fate_row_patent_o when newsHour() and lcPatentO(party) once says "Of Maud Orrell and Silas Haskew: Ostler's has the ribbon, and the queue; Penhallow's has the shutters half down and a boy sweeping nothing. Maud Orrell does not mention it. She has taken to walking past her rival's door at six in the evening with her umbrella furled, as one walks past a house in which there has been a death." { }
-  Rule lc_fate_row_patent_p when newsHour() and lcPatentP(party) once says "Of Maud Orrell and Silas Haskew: Penhallow's has the ribbon, and the queue; Ostler's has the shutters half down and a girl in the door with her arms folded over her apron. Silas Haskew has entered the judgement in his register, in full, in a hand that does not shake, and drawn a line under it. He has not drawn the other line." { }
-  Rule lc_fate_row_funeral when newsHour() and lcFuneral(party) once says "Of Maud Orrell and Silas Haskew: Ned Orrell was buried from the Drip chapel in the rain, with an umbrella over his coffin from each shop, which nobody remarked on, because nobody on the Row had the heart. The Concord ended the Feud three hundred years ago. It has not ended on Umbrella Row, which has just discovered that it was not as long ago as it had thought." { }
-  Rule lc_fate_row_hurt when newsHour() and lcDuelled(party) and not lcFuneral(party) and not lcWarOver() once says "Of Maud Orrell and Silas Haskew: Ned Orrell carries his arm in a sling to this day, and Kit Haskew has a scar on the side of his head like a mask he did not choose. Neither shop sells to anyone who has been in the other. The boards still say THE FIRST. The Row, which has been waiting forty years to see what a duel would be like, has seen one, and does not, on the whole, wish to again." { }
-  Rule lc_fate_row_quiet when newsHour() and lcQuiet(party) and not lcDuelled(party) and not lcWarOver() once says "Of Maud Orrell and Silas Haskew: the cousins were paid off and went home. The boards still say THE FIRST, and the two shops are still eleven paces apart, door to door; but there is, since the Deepening, a stool under the Usages, bare, and a rule that on the Third Day somebody sits on it. It is generally held that a quarrel which has a stool is half a quarrel." { }
-  Rule lc_fate_children_wed when newsHour() and lcWedded(party) once says "Of Wyn Orrell and Tam Haskew: they will marry at the Chapel in the spring. Each has taken off the Cockle in the lane, in the dark, at the Ninth Bell, and looked at a face she or he had known since they could walk and had never looked at. They say it is the only time in their lives they have been introduced." { }
-  Rule lc_fate_children_met when newsHour() and lcChildrenMet(party) and not lcWedded(party) once says "Of Wyn Orrell and Tam Haskew: they know, now, whose children they are, and have gone on meeting at the pond. They stand a good deal nearer. They have said nothing at home, and each is waiting for the other's family to be the first to see sense, which, by the habit of both families, may take some time." { }
-  Rule lc_fate_children_unknown when newsHour() and not lcChildrenMet(party) and not lcWedded(party) once says "Of Wyn Orrell and Tam Haskew: they go on meeting at the eel-pond at six, in their Cockles, a yard apart, looking at an old eel in the sixth flume. Neither has asked the other's name. It will be, the Drip has decided, a long courtship, and a short one if anybody has the sense to cough." { }
-
-  // ── Barnaby Sweet and Old Gudge ───────────────────────────────────────────────────────────────────────────────────
-  Rule lc_fate_sweet_saved when newsHour() and lcSweetBack(party) and lcSweetSaved(party) once says "Of Barnaby Sweet: he did not lose his face. He does not entirely know why; he has been told that a Bare read a Usage, and has put it down to an unusual form of luck. He tallies at the Coffee-house in his Magpie, and pays his twelve coin, in installments, and has been seen to stop at the eel-pond on the way home, and take his hand from his cheek, and look at his reflection a while." { }
-  Rule lc_fate_sweet_won when newsHour() and lcSweetBack(party) and lcGudgeBeaten(party) and not lcSweetSaved(party) once says "Of Barnaby Sweet: his silver won the race, and is on the Coffee-house's bill of fare, on Fridays, with a mark in the margin that nobody has ever explained. He is a Magpie of the Exchange, and a legend on the Row, and he says, to anyone who will listen, that it was the best bet of his life, and that he would not do it again for a kingdom." { }
-  Rule lc_fate_sweet_redeemed when newsHour() and lcSweetBack(party) and not lcSweetSaved(party) and not lcGudgeBeaten(party) once says "Of Barnaby Sweet: he has his face back, from the wall of the shed, with the tag still on the string; he keeps the tag. It is the only face in the Drip that has been lost and returned, and he wears it with a kind of attention, as a man wears a coat that has been mended. He tallies to a hair, and is very rarely heard to laugh." { }
-  Rule lc_fate_sweet_new when newsHour() and lcSweetNew(party) and not lcSweetBack(party) once says "Of Barnaby Sweet: he tallies at the Coffee-house in a Magpie that nobody has seen before. It sits an inch high, and is wearing in. The Exchange has been very decent about it, and has, in the manner of the Exchange, not mentioned it once. He still has his hand at his cheek, a little, as if to see where the old one went." { }
-  Rule lc_fate_sweet_slate when newsHour() and lcSweetSlate(party) and not lcSweetBack(party) and not lcSweetNew(party) once says "Of Barnaby Sweet: the slate outside the Tally Coffee-house is the Exchange's most consulted instrument. A bare man stands beside it, answering nobody, and the Bare of the Hospice queue at his elbow with their purses, and the Magpies, who have always been jealous of an honest sum, say that he is the only tallyman in the Row who has ever been trusted by a stranger. There is talk of letting it become a custom." { }
-  Rule lc_fate_sweet_tallied when newsHour() and lcSweetTallied(party) and not lcSweetBack(party) and not lcSweetNew(party) and not lcSweetSlate(party) once says "Of Barnaby Sweet: his debt was paid, by a Bare, from the Coffee-house's own coin; he has no face, and nine days at the Hospice, and nothing in the world he knows how to do. Mother Tibb has given him a bed and a list of reasons, and he has been seen on the Hospice steps, counting the Bare as they come in, under his breath, by the head, for something to count." { }
-  Rule lc_fate_sweet_lost when newsHour() and lcSweetLost(party) and not lcSweetBack(party) and not lcSweetNew(party) and not lcSweetSlate(party) and not lcSweetTallied(party) once says "Of Barnaby Sweet: he went to the Hospice on the fourth day, as a man must who has no face, and out at the Gate on the thirteenth. Nobody is sure where. There is a tallyman, they say, in a river town to the south, who does sums for nothing, bare, in a market, and is, apparently, never wrong." { }
-  Rule lc_fate_gudge_beaten when newsHour() and lcGudgeBeaten(party) once says "Of Old Gudge: he took the first defeat of his life on the tub with the net across his knees, and has since hung a new tag on the wall of the shed, which says, in the spidery hand, in place of the weight of an eel, WON. The pond is, he says, exact. He has been heard, once, to add that it is a good thing to be reminded." { }
-  Rule lc_fate_gudge_kept when newsHour() and lcGudgeKept(party) and not lcSweetBack(party) once says "Of Old Gudge: he hung the thirty-second face on the wall of the shed, with the weight of its eel written under it, and sits under it, at night, with a lantern. The pond is exact. There is, he says, nothing to be said against exactness, except that it makes a very quiet house." { }
-  Rule lc_fate_gudge_returned when newsHour() and lcGudgeKept(party) and lcSweetBack(party) and not lcGudgeBeaten(party) once says "Of Old Gudge: there is a space on the wall of the shed where the thirty-second face used to hang, and he has not filled it. People say it is the Drip's single oddest monument. He says nothing of it. He has been known to look at the space for a long time, at night, in the light of a lantern, and then take the net down off its nail and go out to the pond, and stand a while, in the rain, with the eels." { }
 }

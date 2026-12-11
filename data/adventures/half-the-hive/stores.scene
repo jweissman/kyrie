@@ -1,0 +1,19 @@
+---
+cast: deathshead (the Deathshead), huw (Huw Penry)
+id: hume
+title: Half the Hive
+---
+EVENT moth_slain when not able(deathshead) and not mothDead(deathshead)
+(Assert mothDead(deathshead).)
+---
+SITUATION tobit-drained at capped_gallery
+[if mothPassed] [if tobit_bier is waiting] [when not night()] *On the sheet over Tobit Mellor's hands there are small brown marks, like footprints of dust, and the honey-wax on his sealing-iron has been licked clean.*
+---
+EVENT huw_sleeps when (hour(clock) >= 22 or hour(clock) < 6) and at(huw, honey_vaults)
+(huw to limbo)
+---
+EVENT huw_wakes when hour(clock) >= 6 and hour(clock) < 22 and at(huw, limbo) and not leavingBegun()
+(huw to honey_vaults)
+---
+EVENT mead_works when meadSaved(huw) and state(mead_barrel, stuck)
+(mead_barrel is working)

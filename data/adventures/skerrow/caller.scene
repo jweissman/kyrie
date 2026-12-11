@@ -1,0 +1,90 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+EVENT caller_sea when not hunting() and not at(caller, open_water) and at(caller, ?p)
+(Retract at(caller, ?p).) (caller to open_water) (caller is below)
+---
+EVENT caller_hunts when hunting() and exposed() and at(party, ?q) and not at(caller, ?q) and at(caller, ?p)
+(Retract at(caller, ?p).) (Assert at(caller, ?q).) (caller is here) (Set cArr(tide) to watch(clock).)
+---
+EVENT caller_cistern when hunting() and not exposed() and not state(lamp, low) and not at(caller, cistern) and at(caller, ?p)
+(Retract at(caller, ?p).) (caller to cistern) (caller is below) (Set cArr(tide) to watch(clock).)
+---
+EVENT caller_stair when hunting() and not exposed() and state(lamp, low) and not at(caller, keeper_room) and at(caller, ?p)
+(Retract at(caller, ?p).) (caller to keeper_room) (caller is stair) (Set cArr(tide) to watch(clock).)
+---
+// Evenings, a knocking. From midnight, voices, five of them. They come whatever the lamp is doing, and they are why
+// Gaff, Dib, Corrie and Hettie are lost or kept.
+EVENT knocks when hunting() and not calling() and within(party, holm) and watch(clock) >= lastKnock(tide) + 6
+(Set lastKnock(tide) to watch(clock).)
+---
+EVENT the_call when calling() and within(party, holm) and watch(clock) >= lastCall(tide) + 6
+(Increase callN(tide) by 1.) (Set lastCall(tide) to watch(clock).)
+---
+EVENT caller_takes_cistern when hunting() and exposed() and at(party, cistern) and at(caller, cistern) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The water does not move. The hands open, along the whole grey back, together. A voice you know says your name from close by, and somebody has gone down the ladder to it before you have turned.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_keeper_room when hunting() and exposed() and at(party, keeper_room) and at(caller, keeper_room) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The glove on the sill is wet through. Something has come up the stair and stands in the doorway with its hands open, and says one name. One of you answers it before they have decided to.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_store when hunting() and exposed() and at(party, store) and at(caller, store) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The shelves are running with water. Something stands among the flasks with its hands open, and says a name, and a flask rolls off the shelf and breaks. One of you has gone to it.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_kitchen when hunting() and exposed() and at(party, kitchen) and at(caller, kitchen) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The range ticks as it cools. The cistern door is open, and nobody opened it, and the thing in the doorway has its hands open. It says a name, and a chair goes back.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_lamp_room when hunting() and exposed() and at(party, lamp_room) and at(caller, lamp_room) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The black glass shows the room back to itself, and in it a grey shape stands at your shoulder with its hands open. It says a name, close to your ear. Somebody answers it before they have decided to.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_gallery when hunting() and exposed() and at(party, gallery) and at(caller, gallery) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*Over the rail, climbing the outside of the glass, come the grey hands, one after another. It says a name into the wind, and one of you leans out to answer.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_boat_shed when hunting() and exposed() and at(party, boat_shed) and at(caller, boat_shed) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The sea has come in under the door to your ankles, and the thing stands in it with its hands open. It says a name from close by, and somebody wades to it.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_landing when hunting() and exposed() and at(party, landing) and at(caller, landing) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The thing is on the steps, to its waist in the water, with its hands open. It says a name, and somebody goes down to it.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+EVENT caller_takes_bell_hut when hunting() and exposed() and at(party, bell_hut) and at(caller, bell_hut) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
+*The bell hangs still. The grey length has come up the rock to the beam with its hands open, and says a name, and somebody steps out from under the roof.*
+(Assert strikes(taken_by_the_sea, party).) (Set lastTake(tide) to watch(clock).)
+---
+SITUATION answer-voice
+> [id answer_voice] [when (at(actor, landing) or at(actor, gallery)) and calling() and watch(clock) < lastCall(tide) + 3] Answer the voice by your own name
+*You say it. It is a relief to say it. The voice is glad. When the cold has gone one of you is on the stones with their eyes open, and the voice has stopped.*
+(time 0) (Assert strikes(taken_by_the_sea, actor).)
+> [id answer_false] [unless answeredFalse] [when (at(actor, landing) or at(actor, gallery)) and calling() and watch(clock) < lastCall(tide) + 3] Answer the voice with someone else's name, and make it sound afraid
+*You say a name that is not yours, in a voice that is not yours, and put into it everything you have been afraid of. A long silence. The water turns over once, like a sleeper changing sides, and goes out.*
+(check deception hard) (time 0) (answeredFalse) (Set repelUntil(tide) to watch(clock) + 8.)
+OTHERWISE:
+*You say the false name. The voice stops. Then it says your own.*
+(answeredFalse) (Assert strikes(taken_by_the_sea, actor).)
+---
+THING hettie_basket: Hettie's basket, at kitchen
+COVERED (closed). A basket with a cloth over it stands by the range. It smells of a loaf and, faintly, of a chapel.
+OPEN. The basket stands open: a loaf, a jar, a candle-end, and a small flask stoppered with wax.
+Change open_basket "Look in Hettie's basket" from covered to open.
+Holds.
+---
+SITUATION splash-caller
+> [id splash_caller] [when at(caller, site)] Throw holy water where the hands are opening
+*The flask breaks on the grey back, and where the water runs there is a sound like fat on a griddle. The hands close. Every one of them. The thing goes down without turning, lamp or no lamp, and the water in the cistern goes still for two hours.*
+(time 0) (-1 holy_water) (Set repelUntil(tide) to watch(clock) + 12.)
+> [id drive_it_off] [when at(caller, site) and capable(actor, light) and not torchTried(party)] Take a torch to it
+*You hold the flame out at the full length of the arm. The hands fold, one at a time. It goes back down, step by step, facing you.*
+(check intimidation hard) (time 0) (Set repelUntil(tide) to watch(clock) + 6.)
+OTHERWISE:
+*You hold the flame out. It does not mind. It says your name again, in the voice of the person you would least like to refuse.*
+(Assert torchTried(party).)
+---
+EVENT torch_rests when torchTried(party) and hour(clock) >= 12 and hour(clock) < 13
+(no longer torchTried)

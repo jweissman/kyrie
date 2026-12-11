@@ -1,0 +1,155 @@
+---
+cast: nobody (Sister Nobody), sweet (Barnaby Sweet)
+id: ombra
+title: The Book of Faces
+---
+THING ci_water: the water in the Siphon, on ci_siphon_way is scenery
+CI-LOW. The Siphon is a low black arch with a hand's breadth of air under it and water to the wrists: it can be crawled.
+CI-HIGH (dangerous). The Siphon is full to the roof: whoever goes through goes through under water, by feel, holding what breath they have.
+Hurts with ci_drowning when ci_high then ci_high.
+---
+// The Flood. From the sixth morning the foot of the cistern steps is under, and what was below is a cistern full
+// to the arch. The boys have gone to higher ground before it comes; whoever is below is thrown out of it.
+THING ci_flood: the water on the cistern steps, on cistern_down is scenery
+CI-SHALLOW. The cistern steps go down into the dark between wet walls.
+CI-DROWNED (blocking) (dangerous). Grey water stands in the stairwell to the fourth step from the top, with the Drip's rain falling into it in rings. Nothing goes down here for a week.
+---
+THING ci_fumes: the fumes in the oil gallery, at ci_slick is scenery
+CI-HEAVY. The air in the gallery is thick with lamp-oil, sweet and cold, standing in layers.
+CI-CLEAR. The air in the gallery is only damp. The smell has gone off it, and the skin on the water has broken into islands.
+CI-BURNT. The gallery is black along its roof, and bitter with smoke, and the oil that lay on its water is gone. The water is only water.
+---
+// ── The leak that feeds it ────────────────────────────────────────────────────────────────────────────────────────
+THING ci_leak: the leak at the third pillar, at cistern_hall
+CI-SEEPING. Oil seeps out of the opened mortar at the foot of the third pillar, a bead at a time.
+CI-SEALED. The leak at the third pillar is stopped with a plug of clay.
+Change ci_plug "Stop the leak with pitched rag and clay" from ci_seeping to ci_sealed needing mending.
+Change ci_dig_plug "Dig clay from the floor of the aisle and pack the leak with it" from ci_seeping to ci_sealed needing digging.
+Change ci_drive "Drive a wooden bung into the opened mortar" from ci_seeping to ci_sealed needing brawn.
+---
+PERSON ci_eel: the cistern eel, at ci_eelrun
+Role "an eel as long as a ladder, in the run". Species ci_eel_kind. Level 1. Temperament territorial.
+Pronouns she. Lair ci_eelrun.
+State ci_watching blocking "The Siphon is the eel's: she lies in the run with her head to its lip, still as a stone in a well, and whoever crosses it crosses over her.".
+Guards ci_siphon_way.
+WARNS:
+*The water at the foot of the Siphon bellies up, and the eel's head comes out of it to the level of your knee, and stays there, with the whole slow weight of her behind it. She is not in a hurry. She has not been in a hurry for forty years.*
+COMES:
+*The Warden comes up out of the run in one long dark piece, with her mouth open.*
+---
+THING ci_plate: the slab before the Aenean door, on ci_door_way
+CI-PRIMED (dangerous). In the floor at the Aenean door one slab is a shade paler than the rest, and the joints around it are clean.
+CI-SPRUNG. The Aenean door's slab has been trodden down into the floor, and the counterweight lies split in the doorway, with the dust still settling.
+CI-SAFE. The Aenean door's slab has been made safe, its chain wedged.
+Change ci_wedge "Wedge the counterweight's chain, and stand on the slab" from ci_primed to ci_safe needing trapwork after learning ci_plate_known.
+Hurts with ci_stone when ci_primed then ci_sprung.
+Tries prodding.
+---
+THING ci_pump: the Aenean pump, at pump_chamber
+CI-SILTED. The wheel stands in its pit, locked in silt to the hub, with its piston down.
+CI-CLEARED. The silt is out of the wheel's pit. The wheel turns a hand's breadth when pushed, and stops, and is dry as a bone.
+CI-PRIMED. The wheel's bearings shine with lamp-oil, and the piston's jacket is wet to the top.
+CI-RUNNING. The wheel turns in its pit, slowly, and the piston goes up and down in its jacket.
+CI-DROWNED. The pump stands in a hall full of black water, and does not turn.
+Change ci_clear_silt "Clear the silt out of the wheel's pit" from ci_silted to ci_cleared needing digging or brawn.
+Change ci_clear_bind "Free the wheel's pawl and work the silt out of its bearings" from ci_silted to ci_cleared needing mending.
+Change ci_prime "Prime the bearings and the piston's jacket with lamp-oil" from ci_cleared to ci_primed consuming lamp_oil.
+Change ci_start_wheel "Put your shoulder to the spokes and start the wheel" from ci_primed to ci_running needing brawn.
+Change ci_start_pawl "Lift the pawl, and let the wheel take the weight of the stair" from ci_primed to ci_running needing lockwork or mending.
+---
+THING ci_valve: the pump's valve-wheel, at pump_chamber
+CI-LAGOON. The valve-wheel's arrow points to a drawing of a reed-bed: the lagoon, and the Heronry's reeds on the way to it.
+CI-CUT. The valve-wheel's arrow points to a drawing of a square: the Brewers' cut, and the Weighhouse Yard on the Row.
+Change ci_to_cut "Turn the valve-wheel to the Brewers' cut" from ci_lagoon to ci_cut needing brawn.
+Change ci_to_lagoon "Turn the valve-wheel to the lagoon" from ci_cut to ci_lagoon needing brawn.
+---
+THING ci_plaque: the plaque in the wall, at pump_chamber
+CI-CUT. The plaque is cut in the black stone, four lines of square Aenean, with a drawing at the foot of a wheel and a drop.
+---
+// The spine's own stair, from mouth to pump, is shut by the sump until the pump has run.
+THING ci_sump: the sump on the pump stair, on pump_way
+CI-FLOODED (blocking) (dangerous). The stair from the Drain's mouth goes down into black water to the roof, and stays there. It has been this way since the Brewers.
+CI-DRAINED. The stair from the Drain's mouth down to the pump is dry, and slimed, and shines.
+---
+// ── The shaft to the cellar, and the cellar below the Urn ─────────────────────────────────────────────────────────
+THING ci_shaft: the shaft to the cellar, on cellar_way
+CI-SHEER (blocking). The shaft goes down from the pump-chamber's floor into the dark, and the iron ladder in it has rusted to stumps. There is not a handhold below the first.
+CI-RIGGED. A rope hangs down the shaft, tied off round the pump's pillar, with a knot every arm's length.
+Change ci_rig "Tie a rope off round the pillar and let it down the shaft" from ci_sheer to ci_rigged needing rope.
+Change ci_free_climb "Go down the shaft by the rust-stumps, without a rope" from ci_sheer to ci_rigged needing climbing.
+---
+SITUATION ci-cellar-scene at urn_cellar
+[id ci_cellar_scene] *A cellar of black stone, square, dry, and very quiet, with the shaft in one wall and in the other a ladder of iron staples going up into a round trapdoor. Over your head, in the middle of the ceiling, a bronze plate the size of a cartwheel is let into the stone, green with the damp, with a slot in its middle like a mouth. Under it, on the floor, a shallow bronze bowl on three feet, and nothing in it but a fur of dust, undisturbed, as even as a mould.*
+[id ci_cellar_dust] [unless you know lie_urn] [as feature] *The dust in the bowl has not been touched in a very long time. It has no marks in it at all, no tessera-edge, no print of a hand.*
+---
+THING ci_hatch: the cellar hatch, on cellar_hatch
+CI-BOLTED (blocking). The trapdoor over the ladder is bolted on the far side: you can see the line of the bolt through the seam, and a thread of light, which is the Urn Hall.
+CI-OPEN. The cellar hatch stands open on the Urn Hall, and the ladder goes up into light.
+CI-SEATED. The hatch lies down on its seat, unbolted, with a gasket of old pitch round it, and keeps the water out.
+Change ci_work_bolt "Work the bolt back with a blade through the seam" from ci_bolted to ci_open needing lockwork.
+Change ci_heave_hatch "Heave the hatch against its bolt, until the bolt gives" from ci_bolted to ci_open needing brawn.
+Change ci_lift_pins "Lift the hatch off its hinge-pins with the bar" from ci_bolted to ci_open needing crowbar.
+Change ci_seat_down "Let the hatch down on its seat, and tread it home" from ci_open to ci_seated.
+Change ci_raise_again "Lift the hatch on its seat" from ci_seated to ci_open.
+---
+SITUATION ci-hatch-wet at urn_hall
+[id ci_hatch_wet] [if ci_hatch is ci_open] [if ci_flood is ci_drowned] *Water stands on the Urn Hall's floor in a black skin, coming up round the cellar hatch in slow rings, and the Hall smells of the Drain.*
+[id ci_hatch_hole] [if ci_hatch is ci_open] [if ci_flood is ci_shallow] *In the floor of the Hall a round hatch stands open on the dark, with a ladder going down.*
+---
+PERSON ci_rats: the lamp-rats, at ci_weir
+Role "four lamp-rats at the weir, big as terriers". Species ci_rat_kind. Level 1. Numbers 4. Pronouns they.
+Temperament defensive. Lair ci_weir. Refuge cistern_hall. Fears flame.
+Flinches "The rats are gone off the weir in a long brown ripple, back into the walls, with the light in their eyes.".
+WARNS:
+*The holes in the walls are full of eyes, and the eyes have all come forward. A long thin noise starts somewhere low in the brick, like a lot of small wet wheels, and the nearest rat sits up on the rail and shows you exactly how many teeth a rat has.*
+COMES:
+*The rats pour off the weir at you.*
+---
+PERSON pip: Pip Treen, at lamp_boys_den
+Role "a lamp-boy, nine, with a candle-stub in both hands". Ancestry human. Peaceable. Pronouns he.
+Manner cheerful. Known as "a small figure in a cut-down Owl" when not knows(party, ci_pip_named).
+Seen when knows(viewer, ci_boys_found).
+*The smallest of them comes forward on his knees as far as the end of the sacking and no further. His Owl is a man's, cut down with a pair of shears and tied on with bootlace, the eyeholes too big, so that he looks out of the corners of them like something in a hedge. In both hands, against his chest, the way you would hold a wren, he has a candle-stub no longer than a thumb.*
+PIP (he says). Bares don't come down here. Bares don't go nowhere. You're lost.
+AGAIN:
+*The boy in the cut-down Owl watches you from the end of the sacking with the stub held against his chest.*
+JOINS:
+*Pip tucks the stub into his hat, takes hold of the back of your coat in his fist, and does not look up at the Drip's rain.*
+LEAVES:
+*Pip lets go of your coat and does not say anything.*
+---
+PERSON ci_nell: Nell, at lamp_boys_den
+Role "a lamp-boy's sister, eleven, who has appointed herself the rest". Ancestry human. Peaceable.
+Pronouns she. Manner acerbic. Seen when knows(viewer, ci_boys_found).
+*A girl of eleven in a man's coat to her ankles gets between you and the smallest without appearing to move. She has a boy's trimming-knife and the look of someone who has been left in charge of a thing too large for her and has decided to do it anyway.*
+NELL. No.
+AGAIN:
+NELL (with less conviction). Still no.
+---
+PERSON ci_tobit: Tobit, at lamp_boys_den
+Role "a lamp-boy, six, who does not speak". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+Seen when knows(viewer, ci_boys_found).
+*The smallest of all sits on the sail-cloth with his knees up, regarding you gravely, and says nothing, and goes on saying it.*
+AGAIN:
+*Tobit looks at you for a while longer.*
+---
+EVENT ci_fate_pip_taken once when newsHour() and ci_pip_taken(party)
+*Of Pip Treen: a witness in the keeping of the Masked Watch, in a small white domino with a ribbon, which he has not been seen to put on. He answers when he is spoken to, politely, that he is nobody. The Watch is kind to him. It does not know that this is the worst of it.*
+---
+EVENT ci_fate_pip_left once when newsHour() and not ci_pip_settled(party) and not ci_pip_taken(party) and not ci_bribed(party)
+*Of Pip Treen: the Flood put him on the roof of the pigeon-loft at the Post, with Nell and Tobit, three small wet nobodies among the white birds. An old man who is deaf on the left side found them in the morning, and did not tell anybody, and did not send them away. They are there still. Nobody has asked the boy what he wants. The pigeons, it is said, have been told.*
+---
+EVENT ci_fate_pip_bribed once when newsHour() and ci_bribed(party) and not ci_pip_settled(party)
+*Of Pip Treen: he took the money, and went, as a boy would, and was found at the loft, where the pigeons are, by an old man who is deaf in one ear. He keeps the three coin in a boot. He told you the little that three coin buys, and nobody has ever told him that it was not enough.*
+---
+EVENT ci_fate_pell_forgiven once when newsHour() and ci_pip_forgave(party)
+*Of Tomas Pell: he has had a message, by a stranger, from a nine-year-old, which said that he need not have. He has not been able to say what he made of it. He has kept the Book's keys in the same pocket as the candle-end a boy sent him, and in the Dead Letter Office they say he has not been heard to mutter since.*
+---
+EVENT ci_fate_oil once when newsHour() and ci_oil_burnt(party)
+*Of the Drip's lamp-oil: the gallery of the Drain burned, one blue evening, and the lamp-trimmers found the cistern's oil a hand lower than it was and accounted for it, in the Owls' book, as rats. The steward, who knows better, has said nothing, and counts the candle-ends twice. The Drip's lamps were lit on the ninth night, in the end, a little yellower than their custom, which the Drip put down to the Flood.*
+---
+EVENT ci_fate_eel once when newsHour() and ci_eel_fed(party)
+*Of the Warden of the Drain: she was fed, or she was fought, or she was passed in the dark; the eel in the eel-run has, in any case, the whole Drain to herself, to the arch, and the Flood has put the sea in it. She will have been astonished.*
+---
+EVENT ci_fate_hall_wet once when newsHour() and ci_hall_wet(party)
+*Of the Urn Hall: the Drawing was held, as the Concord says it must be, in four inches of the Drain, which came up through a hatch that somebody forgot to shut; the Urn stood in it as it had stood for ninety years, and did not rattle; and the Assessor of Weights, who had to read the lots, did so in galoshes.*

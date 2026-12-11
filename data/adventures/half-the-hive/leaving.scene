@@ -1,0 +1,6 @@
+---
+id: hume
+title: Half the Hive
+---
+EVENT brocks_assail_camp when raided(brocks) and at(brocks, dell_floor) and at(party, dell_floor) and able(brocks) and not assails(brocks, party) and not tolerates(brocks, party) and night()
+(Assert assails(brocks, party).)

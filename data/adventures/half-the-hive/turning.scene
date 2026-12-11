@@ -1,0 +1,9 @@
+---
+id: hume
+title: Half the Hive
+---
+SITUATION escort-out at smoke_street
+[if escort is at smoke_street] [when turnedOut(escort)] *A dozen people in dusty yellow coats sit along the bench outside the Smoker's Rest with brown cloaks over their knees, eating their loaves very slowly.*
+---
+SITUATION ivo-at-edge at drove_end
+[if ivo is at drove_end] [when ivoTurnedOut(ivo)] *Where the turf meets the hedges a tall man in a dusty yellow coat is sitting on a milestone with a loaf on his knee, looking down the road.*

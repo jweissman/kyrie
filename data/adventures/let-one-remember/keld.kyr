@@ -1,6 +1,4 @@
 Module corrow "Let One Remember" {
-  Description "Keld: thirty corbelled houses in a cluster of sinkholes, whose people came back from the Margin in 2606 and cannot be forgotten.".
-
   Place saska_b "Mother Saska's hearth" is building within keld.
   Place bede_b "Bede Orrisk's forge" is building within keld.
   Place keld_green "the sinkhole green" is room within keld at 1, 1.
@@ -9,22 +7,12 @@ Module corrow "Let One Remember" {
   Place keld_chapel "the Hold chapel at Keld" is room within keld at 1, 0.
   Place saska_hearth "Mother Saska's hearth" is room within saska_b at 1, 2.
   Place bede_forge "Bede Orrisk's forge" is room within bede_b at 2, 2.
-
   Passage keld_drove "the drove road over the sinkhole country" is road between drove_gate and keld_road taking 6 hours.
   Passage keld_in "the way down into the green" is steps between keld_road and keld_green.
   Passage field_gate "the west field gate" is gate between keld_green and west_field.
   Passage chapel_steps "the chapel steps" is steps between keld_green and keld_chapel.
   Passage saska_door "Mother Saska's door" is door between keld_green and saska_hearth.
   Passage forge_door "the forge door" is door between keld_green and bede_forge.
-
-  Observe keld_road_scene at keld_road when true "The drove road comes over the last rise and there is Keld: no village to be seen at all, only turf roofs in the bottoms of a cluster of sinkholes, with smoke coming up out of the ground.".
-  Observe keld_green_scene at keld_green when true "The sinkhole green: a bowl of short turf with houses sunk round its rim, corbelled stone roofed with turf, juniper on every sill. Children in wool cut in a fashion two thousand years old are playing with a ball from Wendmouth. Every face that turns to look at you, you will remember. You can feel it happening.".
-  Observe west_field_scene at west_field when true "A walled field on the west side of Keld, sheep-cropped, the wall walked aloud every spring. Its gate is tied with juniper.".
-  Observe chapel_k_scene at keld_chapel when true "A Concord chapel of the Hold: a corbelled room with skulls in niches round its wall, each with a name scratched above it and a fresh sprig of juniper. The newest skull is ninety years old. People are looked at here.".
-  Observe saska_scene at saska_hearth when true "A corbelled hall with a central hearth and skulls in the north wall. An old woman sits by the fire in a chair with arms, very upright, with a girl of nineteen sitting on the hearthstone at her feet with a book she is not reading.".
-  Observe saska_settling at saska_hearth when settling(saska_hearth) "There is a man sitting in the second chair by the fire, quite at home, mending a harness. Nobody remarks on him. When you look at him you cannot quite remember when he came in, or whether he was always there.".
-  Observe forge_scene_k at bede_forge when true "A cold forge: no hearth fire, because what Bede Orrisk works does not soften in fire. A water-hammer, idle. Drifts and punches in racks, all of them worn bright. On a hook by the bed, where he can reach it in the night, a smith's hammer of black iron that drinks the lamplight.".
-
   Person saska "Mother Saska" at saska_hearth {
     Role "eldest of Keld". Ancestry human. Peaceable.
   }
@@ -42,7 +30,6 @@ Module corrow "Let One Remember" {
     Says "A man with juniper in his hatband laughs. 'Every pedlar who ever sold us a needle knows us by name till he dies. Every creditor too, which is the bad side of it.' A woman beside him looks you in the face. 'We came back from the Margin, and the Margin came back with us. Go on: try and forget me.' You try. You cannot. She looks pleased, and then a little sorry for you.".
   }
   Initially Set hire(teshen) to 2.
-
   Topic saska_kept with saska "Ask Mother Saska how the Keld speak of the past" when true once {
     Says "'Carefully,' says Mother Saska. 'When I say a thing was kept, I saw it. When I say it was laid, it is in stone and I have read it. When I say it was let, somebody told me, or I have let it go, and you may weigh it as you like.' She looks at you. 'The Calvessa spoke so. We came back from the grey still speaking so. It makes us bad liars and good witnesses, and the valley does not love us for either.'".
     On discuss { Assert knows(actor, evidential_known). }
@@ -64,7 +51,6 @@ Module corrow "Let One Remember" {
     Says "Saska is quiet while the peat settles in the grate. 'So you know,' she says. 'Then you had better know the rest, or you will do harm with it.' She speaks in the flat voice of a thing learned by heart. 'It was kept, by my grandmother's grandmother, who had it from hers, who lived in 412, when the Lift was three lifetimes back and the Concord Warden's engineers still walked the Drag: if ever the mountain must come down, it comes down as its people come to know their place. Not all at once. Let one remember at a time.' She lets out her breath. 'Kept, not let.'".
     On discuss { Assert knows(actor, method_known). }
   }
-
   // Teshen: the restless child, who cannot be forgotten, and who met the real secretary.
   Topic teshen_stranger with teshen "Ask Teshen what she wants" when not travelsWith(teshen, actor) once {
     Says "'To be a stranger,' says Teshen. 'Do you know what it's like to never be a stranger? Everyone I have ever met remembers my face for life. If I went to the Hartmark I'd be the girl from Keld by the second day and they'd remember me at ninety.' She shuts the book. 'I'd give an arm to be forgotten for a week. Failing that, I'd go anywhere with anyone who's going somewhere.'".
@@ -75,25 +61,10 @@ Module corrow "Let One Remember" {
     On discuss { Assert knows(actor, webb_wrong_face). }
   }
   Discovery webb_wrong_face "Teshen of Keld, who cannot forget a face, witnessed a deal at the Lusk consulate in 2729 before a secretary called Absalom, tall, with a cough; Corin Webb is short and does not cough.".
-
   Topic teshen_grey with teshen "Ask Teshen whether she still wants to be forgotten" when travelsWith(teshen, actor) and knows(actor, open_hand_plan) once {
     Says "Teshen walks a while without answering. 'There's one place I'd be a stranger,' she says. 'Across the lake at the bottom of the low road. Over there nobody remembers anybody; that's what it is.' She glances at you. 'My great-great-grandmother came back from it with the rest of the Hollow, and none of us has been forgettable since. If I went in, I'd be the first Keld in a hundred and twenty years that nobody could see.' She shrugs, too carefully. 'If I came out, I'd be the same as ever. If I didn't, I'd be a stranger for good.'".
   }
-
-  // The Strays, at dawn, at the edge of the west field.
-  Person strays "the Strays" at limbo {
-    Role "people who came back from the grey with nothing". Ancestry human. Numbers 3. Peaceable.
-  }
-  Rule strays_come when hour(clock) >= 6 and hour(clock) < 9 and at(strays, limbo) and not namedStrays(keld) and not strayTaken(keld) { Assert at(strays, west_field). }
-  Rule strays_go when (hour(clock) < 6 or hour(clock) >= 9) and at(strays, west_field) { Assert at(strays, limbo). }
   Relation namedStrays(place). Relation strayTaken(place).
-  // In the fourth week the Open Hand come for the Strays at Keld, with ropes and kindness, and take them to the Grey
-  // Mile to listen to them.
-  Rule strays_taken when watch(clock) >= 3168 and not namedStrays(keld) and not strayTaken(keld) and not turned(ferran)
-    says "Word comes up the drove road: grey-coated people from the Open Hand were at Keld at dawn with a cart, and took the three Strays out of the west field, gently, the way you would take a lost child home, and the Keld stood at their doors and let them." {
-    Assert strayTaken(keld). Assert at(strays, grey_mile).
-  }
-  Observe strays_scene at west_field when at(strays, west_field) "At the edge of the west field, just inside the wall, three people stand in the grass and look at the houses of Keld. Their clothes are of no fashion at all. Their faces are of no family. Your eye slides off them the way a hand slides off wet glass. Each is saying something under his breath, over and over.".
   Topic strays_listen with strays "Listen to what the Strays are saying" when at(strays, west_field) once {
     Says "You stand close enough to hear. Each of them is saying one syllable, over and over, as a child says a word to keep from losing it. Three different syllables. None of them is a word. When you step closer the nearest one turns to you, and looks at you as a hungry man looks at a lit window.".
     On discuss { Assert knows(actor, stray_syllables). }
@@ -107,32 +78,6 @@ Module corrow "Let One Remember" {
     On success { Assert namedStrays(keld). Assert at(strays, keld_green). }
     Result "Teshen walks up to the first of them and takes his hands, and he lets her. 'You're Tam,' she says. 'Tam of the west field. You sleep in the byre at Hallows' and you help with the lambing.' The man's face does something, slowly, like water settling. She does it three times, three names, three places. When she is done, three people walk into Keld behind her, and one of them is crying, and none of them is muttering anything at all.".
   }
-  Observe strays_named at keld_green when namedStrays(keld) "Three newcomers are being shown how a Keld house is kept: Tam, Ollo and Mag, whom nobody knew this morning and everyone now greets by name.".
-
-  // Bede Orrisk, and Drevka's hammer.
-  Topic bede_hammer with bede "Ask Bede Orrisk about the hammer by his bed" when true once {
-    Says "'Drevka's,' says Bede. 'She made it in the Binding and closed the last rivet with it in 2601 and gave it to me in 2667 with her last breath, more or less.' He does not look at it. 'It opens a scarf weld clean. It breaks a laid band in one blow. Nothing else in the world does either.' His hands shake on his knees. 'I've had nine come asking to learn. I sent them all home. You don't learn this. You give your life to it, and then you're eighty-four.'".
-  }
-  Topic bede_link with bede "Ask Bede Orrisk whether the link in the Well could be split" when knows(actor, forge_contract) once {
-    Says "Bede's head comes up. 'Who told you there was a scarf?' You tell him: the contract of 1210. 'Ah,' he says, and something in his face wakes. 'A third along the near limb. I'd want to see it. Forty days, with drifts, and a lad to hold them, and the Ninepans off my back.' He looks at his hands. 'I'm eighty-four. That's forty days I'd not get back.' A long pause. 'Ask me again in the spring.'".
-  }
-
   // Corin Webb comes for Saska's syllable in the third week. She refuses; and one of the Strays begins to settle into her household.
   Relation settling(place).
-  Rule webb_comes_to_keld when watch(clock) >= 2592 and not webbNamed(webb) and able(webb) and not settling(saska_hearth) once
-    says "Word comes, the way word comes on the drove roads: the consul's secretary was at Keld yesterday, asking Mother Saska again about the grey, and went away without what he came for." { Assert settling(saska_hearth).
-  }
-  Topic teshen_chair with teshen "Ask Teshen what is troubling her" when settling(saska_hearth) and not namedStrays(keld) once {
-    Says "'Grandmother's chair,' says Teshen. 'The second one, by the fire. Everyone at home has started calling it Rab's chair, as if Rab had always sat there.' Her voice is very steady. 'There's no Rab. I'd remember. I remember everyone.' She looks toward the west field. 'One of them's come in.'".
-  }
-  Rule settler_named when namedStrays(keld) and settling(saska_hearth) { Retract settling(saska_hearth). }
-
-  // After Teshen has gone, and what the settled chair says to a house that cannot forget anyone.
-  Topic saska_teshen_gone with saska "Tell Mother Saska that Teshen is travelling with you" when travelsWith(teshen, actor) once {
-    Says "'I know,' says Mother Saska. 'The dogs told me; they had gone to the gate before she said a word.' The chair-arms creak. 'I gave her the book. It has nothing in it. She will fill it, and write down every face, and bring it back, and I shall read it by this fire and it will not be a stranger's.' She turns her head toward the empty hearthstone. 'You are to keep her from being forgotten, you know. No. The other thing. You are to let her.'".
-  }
-  Topic bede_apprentice with bede "Ask Bede Orrisk whether he ever took anyone on" when true once {
-    Says "'Nine came,' says Bede Orrisk, 'and I sent nine home. One of them I did not mean to.' He opens one hand on his knee and shuts it. 'A girl. Not a Keld girl; nobody would know her face, which was why she came. I told her it would take a life. She said, whose, and I had no answer, because it was hers.' His eyes go to the hammer on its hook. 'She did not come back. I have not minded the forge as I did.'".
-  }
-  Observe keld_dogs at keld_green as ambience when settling(saska_hearth) "The Keld dogs lie across the mouth of Saska's door, all of them, with their chins on their paws. They do not growl at anything. They watch the second chair.".
 }

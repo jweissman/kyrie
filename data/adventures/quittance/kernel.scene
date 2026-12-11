@@ -1,0 +1,14 @@
+---
+id: quittance
+title: Quittance
+description: What every part of Quittance shares: the Offices and what they think of the company, the arcs of its principal people, what the company can come to know, and what a Lent coal is.
+---
+EVENT witness_counted when witness(?w) and not witnessCounted(?w)
+(Assert witnessCounted(?w).) (Increase witnessCount(city) by 1.)
+---
+EVENT ward_counted when coaled(?w) and keeper(?w) and not counted(?w)
+(Assert counted(?w).) (Increase wardsLit(city) by 1.)
+---
+EVENT coal_gutters when quantity(party, coal) > 0 and watch(clock) >= coalExpires(party)
+*The Lent coal in its tin has shrunk to a red thread, and then to ash. You were too slow with it.*
+(Set quantity(party, coal) to 0.)

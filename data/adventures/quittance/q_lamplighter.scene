@@ -1,0 +1,60 @@
+---
+cast: hob (Hob Tansy), quoyle (Warden Quoyle), nan (Nan Rudge)
+id: quittance
+title: Quittance
+description: The Lamplighter's Round: Hob Tansy's last dusk in the Glass Quarter, four lamps each dark for a different reason, a way to retire an old man, and the pilot-flames that go out and come back together.
+---
+// Tinkers' Court: the mantle, bought from Mrs Oddy, or got from the Hall's locker, which is locked.
+THING ll_locker: the lamplighters' locker, at lamplighters_hall
+Holds.
+LOCKED (closed). A tall locker of black tin, labelled in gold LAMPLIGHTERS' STORES, is locked.
+OPEN. The locker stands open; the shelves are empty but for dust and a single tin.
+Change pick "Pick the stores locker's lock" from locked to open needing lockwork.
+---
+// The Glaziers' Passage: the shed, and what is in it.
+THING ll_shed: the glaziers' shed, at round_glaziers
+GLOWING. A tarred shed with a ventilator in its roof. Through the ventilator comes the light of a flame the size of a thumbnail, standing on a bench between stacks of window-glass, with nothing under it.
+GIVEN. The shed is dim; a flame the size of a thumbnail stands on its bench, as before, and leans a very little toward the lamp on the corner.
+---
+SITUATION ll-r-hearth with hob
+> [id ll_r_hearth] [when at(quoyle, site) and ll_flueClear(hob) and ll_moved(hob) and ll_hearthWarden(hob) and ll_roundDone(hob) and not ll_ended(hob) and not ll_hallClosed(hob)] Ask Hob to light the Hall's old hearth, with the Warden watching, and keep it
+*Hob kneels at the old grate with the tinder-box, and strikes it once, and it lights; he has lit nothing so well. The flue draws with a low steady note, and the Hall's old brickwork, which has not been warm in sixty years, begins to tick. Warden Quoyle stands with her hands behind her.*
+WARDEN (she says) (and her voice goes in the middle). Keeper. Of the Hearth of the Lamplighters. For the Night, and for any other.
+*Hob lays the pole across the fender.*
+HOB. I never could keep a thing alight, (beat) that wasn't on a pole.
+*He is lying; he does not stop kneeling.*
+(20 minutes) (Assert ll_ended(hob).) (Assert ll_howHearth(hob).) (Retract following(hob, actor).) (Retract ll_walking(hob).) (Assert keeper(glass).) (Assert witness(hob).)
+---
+SITUATION ll-sweep
+> [id ll_sweep] [when at(ll_locker, site) and not ll_flueClear(hob)] Sweep the Lamplighters' Hall's old flue and unbrick the throat
+*You take down a century of soot, and forty years of ladders, and a Gas Company stopper stamped OUR COMFORT IS GUARANTEED, which you leave on the mantel. The hearth behind the ladders is a plain brick one with an iron fender. It draws. The sooty light that comes down the flue is, you notice, the first daylight to have reached that grate since the Ordinance.*
+(check brawn easy) (time 36) (Assert ll_flueClear(hob).)
+OTHERWISE:
+*The brick is the Company's, and the Company is thorough. You get an hour of soot and one stopper out and no further.*
+---
+EVENT ll_broken when ll_lastNight() and ll_everWalked(hob) and not ll_roundDone(hob) and not ll_ended(hob)
+*The night is gone and the Round is not done. At the Gasworks the lamp-rate is a day in arrears, and Foreman Gudgeon has a list of what is dark.*
+(Decrease regard(gasco) by 1 or to nothing.) (ll_slighted_gasco)
+---
+EVENT ll_fell when ll_lastNight() and not ll_roundDone(hob) and not ll_ended(hob)
+*In the Stokers' Steps, in the dark, an old man misses the fiftieth step. By the morning it is all over the Foundry: Hob Tansy lit his last lamp, and fell off the world with the pole in his hand. He is in the Hall with his wrist in a splint and nobody who was with him.*
+(Assert ll_ended(hob).) (Assert ll_howFell(hob).) (Assert ll_hurt(hob).) (hob to lamplighters_hall) (Retract following(hob, party).) (Retract ll_walking(hob).)
+---
+EVENT ll_drift when ll_lastNight() and ll_roundDone(hob) and not ll_ended(hob)
+*The Gas Company's notice runs out at the hour, with nobody to receive it. Hob Tansy hangs up the pole in the Hall, himself, and sits where the Warden puts him.*
+(Assert ll_ended(hob).) (Assert ll_howDrift(hob).) (Assert ll_bitter(hob).) (hob to lamplighters_hall) (Retract following(hob, party).) (Retract ll_walking(hob).)
+---
+// ── What the Round leaves behind ────────────────────────────────────────────────────────────────────────
+SITUATION ll-hall-bitter at lamplighters_hall
+[id ll_hall_bitter] [when ll_bitter(hob)] *Hob Tansy sits in the chair by the window, with his white eyes toward it, and does not move his head when you come in.*
+[id ll_hall_hurt] [when ll_hurt(hob) and not ll_bitter(hob)] *Hob Tansy sits in the chair by the window, his arm splinted across his chest, with the brass pole upright against his shoulder, and a look on his face like a man who has stopped being afraid of something.*
+[id ll_hall_hearth] [when keeper(glass)] *A hearth burns in the corner behind the ladders, and an old man sits by it with his hands out, his face turned a little to the heat.*
+[id ll_hall_cold] [when ll_hallClosed(hob)] *Warden Quoyle has taken the book from beside the door, and put a small card there: THE HALL IS NOT OPEN TO VISITORS TONIGHT.*
+---
+SITUATION ll-steps-after at round_steps
+[id ll_steps_after] [when ll_sideSteps(hob)] *A woman is sitting on the top step with her shawl off, in the light of the lamp, shelling peas.*
+[id ll_steps_after2] [when ll_sideShop(hob)] *The lamp lights the pawnbroker's window, and a row of fiddles hangs in it like hanged men.*
+[id ll_steps_after3] [when ll_sideBoth(hob)] *Two lamps on the Steps; two people on the Steps, not speaking, each in a separate light.*
+---
+SITUATION ll-nan-after at round_furnace
+[when ll_childOut(hob)] *A very small girl sits on the bottom rung of the lamp-house ladder, being a child who is not in it.*

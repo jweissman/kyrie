@@ -1,0 +1,32 @@
+Module sennet_arcs "Sennet, its character arcs" {
+  Spec tolley_publishes "Tolley can make the Rector's altered chapter public under his own name"
+    seed "sennet-tolley-publishes" {
+    Put party at taproom.
+    Put tolley at taproom.
+    Given tolleyFriend(tolley).
+    Given knows(party, chapter_rewritten).
+    Play "Tell Tolley to print the four versions at the Courant under his own name".
+    Expect tolleyPublished(tolley) and tolleyChose(tolley).
+    Expect not tolleyStayed(tolley).
+  }
+
+  Spec tolley_stays "Tolley can remain in the House and make his witness a signature" seed "sennet-tolley-stays" {
+    Put party at taproom.
+    Put tolley at taproom.
+    Given tolleyFriend(tolley).
+    Given knows(party, chapter_rewritten).
+    Play "Ask Tolley to stay in the House and sign the witness account in his own hand".
+    Expect tolleyStayed(tolley) and tolleyChose(tolley).
+    Expect not tolleyPublished(tolley).
+  }
+
+  Spec tolley_bell "Cavel's bell-mark changes Tolley's reading of the House's sentence" seed "sennet-tolley-bell" {
+    Put party at taproom.
+    Put tolley at taproom.
+    Given knows(party, bell_borrowing).
+    Given knows(party, bell_road).
+    Given knows(party, tolley_line).
+    Play "Show Tolley Cavel's rubbing beside the line over the House gate".
+    Expect knows(party, tolley_borrowing).
+  }
+}

@@ -1,0 +1,25 @@
+---
+cast: quance (Magistra Isadora Quance)
+id: sennet
+title: The Grand Tour
+---
+SITUATION courant-33 at taproom
+[id courant_33] [if from day 5] [if from 8 o'clock] [when rectorFree() and not doorOpen(sennet_bay)] [as sign] *The Courant on the bar. THRESHOLDS, Chapter the Thirty-Third: The Door. 'Every door is a promise to someone on the other side of it. I have kept every promise I ever made to a door.'*
+[id courant_stopped] [if from 8 o'clock] [when rectorTaken(quance)] [as sign] *The Courant on the bar has a blank column where THRESHOLDS should be, and a line at the foot: The editor regrets.*
+---
+// The eel-wife on the next barrow: Old Bethan knew her mother.
+SCENE bethan-isa with bethan
+> [id bethan_isa] [once] [when knows(actor, thresholds_plate) or knows(actor, thresholds_second)] Ask Old Bethan whether she knew the Rector when she was a girl on Fish Street
+OLD (CONT'D). Isa Quance.
+*She says it the way you say a name off a gravestone.*
+OLD. Her mother had the barrow next to mine forty years. Good eels. Clever girl, Isa. Too clever for the Quay, and knew it, and so did the Quay.
+*She kills an eel.*
+OLD. She used to stand in the Ascent yard with her arms round the chain and her eyes shut, to feel it hum. Never went up it. Never asked. Then one day she went up the Headland Steps with a bucket, and that was Isa gone.
+*She wipes the knife.*
+OLD. She comes down, Ascension Eve, every year. In that gown. Sits on my crate an hour and says nothing, and goes up to the Lanterns.
+*A pause.*
+OLD. Brings me nothing. I'd not take it.
+(learn isa_quance)
+---
+SITUATION isa-visit at quay
+[if quance is at quay] [if bethan is at quay] [when isaEve()] *Behind Old Bethan's barrow, on an upturned crate, a tall woman in a gown of four colours is sitting with her hands in her lap, looking at the Fish Stairs. Neither of them is saying anything. After a while the woman gets up, and touches the old one's shoulder, and goes off toward the Ascent.*

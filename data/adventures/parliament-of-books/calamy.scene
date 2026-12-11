@@ -1,0 +1,7 @@
+---
+id: calamy
+title: A Parliament of Books
+description: Calamy, a tidal city of paper at the mouth of the Calam: its wards and streets, its houses and trades, its tide and its days.
+---
+EVENT familiar_place when been(party, ?p) and not at(party, ?p) and not familiar(?p)
+(Assert familiar(?p).)

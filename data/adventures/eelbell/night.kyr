@@ -42,6 +42,7 @@ Module eelbell "The Eel Bell" {
   Milestone m_night "heard what Dyce did that night" worth 150 when knows(party, dyce_rang).
   Milestone m_cast "poured a bell" worth 250 when state(bell, cast).
   Milestone m_true "tuned a bell both true and sweet" worth 300 when state(bell, bare) and strike(bell) == 2 and hum(bell) == 2 and not cracked(bell).
+  Milestone m_compared "heard the new bell against the Grandam's surviving lip" worth 75 when grandamCompared(party).
   Milestone m_hung "hung the bell in the Warden's tower" worth 200 when state(bell, hung).
   Milestone m_run "brought the boats home" worth 400 when reached(silver) or reached(older_mouth_bream) or reached(older_mouth_eve) or reached(older_mouth_closed) or reached(older_mouth) or reached(two_voices) or reached(home_poor) or reached(cracked_rung) or reached(cresset_night).
   Milestone m_names "cut the seven names on the bell" worth 100 when cutNames(bell).

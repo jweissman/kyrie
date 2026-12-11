@@ -1,0 +1,11 @@
+---
+id: borrowedbell
+title: The shard in the weighing house
+description: A material state page for the market's borrowed bell-fragment.
+---
+THING bell_shard: a shard of green bell-metal, at square
+SET. A thumb's length of bell-metal is mortared under the weighing house threshold, dull green around a curved tooth and a seven-pointed star.
+LOOSE. Green mortar falls away. The shard lies in a shallow print under the threshold, and the market's old bell-like note is gone.
+CARRIED. The empty print remains under the weighing-house threshold. The green shard has gone in folded vellum.
+Change work_shard "Work the bell-shard free" from set to loose when heardOf(party, loan).
+Change give_shard "Give Mara Venn the bell-shard" from loose to carried when promiseRenewed(party) and maraChosen(party).

@@ -21,10 +21,6 @@ Module sennet "The Grand Tour" {
     Says "She does not ask how you know. 'Harpoons.' She looks at her people at their supper, the children, the old man in the drowned armchair. 'In my Guildhall.' Her hand goes up to the crown. 'We have never been hunted. We came through the Door to a town already drowned; nobody was left to hunt us.' She stands up out of the mayor's chair. 'Then we will be awake.' She gives orders, in bubbles, low and quick, and the merfolk get up from the table and go, and you hear, through the water, all down Chandlers' Row, doors being shut.".
     On discuss { Assert whelmWarned(admittance). }
   }
-  Person house_divers "the House's divers" at offstage {
-    Role "six men in brine-glass helms with harpoons". Ancestry human. Calling warrior. Level 3. Numbers 3. Pronouns they.
-    Arrives "Down the drowned street, out of the green, come men in brine-glass helms with harpoons, walking along the bottom in lead boots, slow, with the bladders on their backs hissing.".
-  }
   Rule raid_down when day(clock) == 6 and hour(clock) >= 5 and rectorFree() and not petalTaken(water_petal) and not raided(quance) and at(party, guildhall) and not whelmWarned(admittance) {
     Assert at(house_divers, guildhall). Assert assails(house_divers, party). Assert raided(quance). Assert raidFought(party). }
   Relation raidFought(group).
@@ -43,9 +39,7 @@ Module sennet "The Grand Tour" {
   Rule repulse_news within sennet_town when raidRepulsed(quance) and not raidNews(party)
     says "On the Quay they are saying that men in helms came up the Fish Stairs at six this morning without their harpoons, and one of them bitten through the leg, and would not say what by." { Assert raidNews(party). }
   Relation raidNews(group).
-  Observe whelm_after_raid at guildhall when whelmRaided(admittance) and at(admittance, guildhall) "No Admittance sits in the mayor's chair with her arm bound up in weed, and no crown. The Guildhall is very quiet. Nobody looks at you.".
   Rule raided_hostile when whelmRaided(admittance) and not admittanceTrusts(admittance) and not whelmHostile(party) { Assert whelmHostile(party). Retract tolerates(guard, party). Retract admitted(party). }
-
   // ── What she does when she hears Perrin Halyard is alive ──────────────────────────────────────────────────────────
   // At two in the morning after she hears it, she goes down into the Whelm in the House's helm, to the air-bell.
   Query perrinGuarded() means perrinUp(party) or perrinMoved(party) or whelmWarned(admittance) or at(party, air_bell) or not at(perrin, air_bell).
@@ -59,7 +53,6 @@ Module sennet "The Grand Tour" {
     Assert huntTried(quance). Assert perrinDead(party). Assert rectorHunted(quance). Retract at(perrin, air_bell). Assert at(perrin, offstage). }
   Rule perrin_found_dead at fish_stairs when rectorHunted(quance) and perrinDead(party) and hour(clock) >= 7 and at(party, fish_stairs) once
     says "A merfolk child is sitting on the third step of the Fish Stairs, not selling anything, with her face in her hands. When you come near, Ha'penny looks up. 'Somebody came into the air-bell in the night,' she says. 'Mercy's sky-man. He's on the bottom now. She won't come out.'" { }
-
   // ── The keel, on the seventh night, or as soon as she knows she is known ─────────────────────────────────────────
   Query keelNight() means (day(clock) == 7 and hour(clock) >= 22) or (heardOf(quance, quance_pushed) and hour(clock) >= 22).
   // A keepsake renewed does not come out for her: she goes down the ladder with her case and comes up with it empty.
@@ -100,7 +93,6 @@ Module sennet "The Grand Tour" {
   Rule rector_beaten when refusedRector(party) and not able(quance) and not rectorTaken(quance)
     says "The Rector lies on the ledge with her gown spread round her and her keys under her hand, breathing, looking up at the underside of Cloudgate. 'I was very good,' she says. 'I was very, very good, you know.' Footsteps on the ladder: Halyard footmen, and behind them, for some reason, Sergeant Bassett of the Watch, who has never been up the chain in his life and is green." {
     Assert rectorTaken(quance). Retract rectorHas(fire_petal). Retract rectorHas(earth_petal). Retract rectorHas(water_petal). Give fire_petal to party. Give earth_petal to party. Give water_petal to party. Assert at(quance, offstage). }
-
   // ── The Rector with four petals sets the Rose and goes through ───────────────────────────────────────────────────
   Rule rector_sets_rose when rectorAll() and rectorFree() and at(quance, nexus) and not doorOpen(sennet_bay) {
     Assert doorOpen(sennet_bay). Assert roseMade(sennet_bay). Set openedAt(sennet_bay) to watch(clock). Assert socketed(fire_petal). Assert socketed(earth_petal). Assert socketed(water_petal). Assert socketed(air_petal). Set socketCount(nexus) to 4. }

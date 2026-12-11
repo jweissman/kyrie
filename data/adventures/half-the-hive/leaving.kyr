@@ -24,13 +24,11 @@ Module hume "Half the Hive" {
   Rule pim_stays_home when leavingBegun() and goes(linnet) and not walked(pim) { Assert at(pim, royal_gallery). Assert walked(pim). }
   // Agnes carries him: the bier is empty.
   Rule tobit_carried when goes(agnes) and linnetPermitsDead(linnet) and at(tobit_bier, capped_gallery) { Assert at(tobit_bier, limbo). }
-
   // ── Crossed, on the Apron ─────────────────────────────────────────────────────────────────────────────────────────
   Rule lovers_cross at apron when leavingBegun() and goes(eben) and not goes(linnet) and not spread(lovers_cross) says "At the foot of the stair two people pass each other in the crowd: a long-faced man in a travelling cloak with a Waxwright's roll of blades on his back, going out after the bees, not looking back; and a young woman with a shaved head and Sisters on her arms, coming in, not looking at anyone. They do not see each other. The crowd closes between them." { Assert spread(lovers_cross). }
   Entity lovers_cross: fact "the lovers crossed".
   Rule pim_goes_told at apron when leavingBegun() and goes(pim) and not spread(pim_goes_told) says "At the head of the going, beside Kestrel, walks the keeper's novice, Pim Garnock, seventeen, with his shaved head sunburnt and his arms held out stiffly from his sides because they are covered in Sisters, and his face set like a boy's at his first funeral." { Assert spread(pim_goes_told). }
   Entity pim_goes_told: fact "Pim at the head of it".
-
   // ── The founding night ────────────────────────────────────────────────────────────────────────────────────────────
   // Wherever she went, the first evening, told to a company that is there.
   Query atCamp() means left(?s) and siteRoom(?s, ?r) and at(party, ?r).
@@ -68,5 +66,4 @@ Module hume "Half the Hive" {
   Rule brocks_raid at dell_floor when left(chalk_dell) and not brocksSafe() and able(brocks) and night() and day(clock) >= leftDay(hume_wold) and not raided(brocks) says "In the small hours the brocks come back for their cave. Two grey shapes out of the dark at the back of the Dell, low and fast, into the sleeping Leaving, and the screaming starts." {
     Assert raided(brocks). Assert at(brocks, dell_floor). Retract peaceable(brocks). }
   Relation raided(group).
-  Rule brocks_assail_camp when raided(brocks) and at(brocks, dell_floor) and at(party, dell_floor) and able(brocks) and not assails(brocks, party) and not tolerates(brocks, party) and night() { Assert assails(brocks, party). }
 }

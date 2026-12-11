@@ -3,5 +3,8 @@ Module sennet "The Grand Tour" {
   // thirteenth day after the Rector proclaimed the Grand Tour. (placed.kyr is the world's own company, come in by the
   // same road.)
   Company party "You" of 1 to 3 at coast_road.
+  Entity cavel: group "Brother Cavel, a copyist of old metal.".
+  Entity bell_borrowing: fact "A copyist carried the mark of borrowed bell-metal.".
+  Entity bell_road: fact "The borrowed pieces went toward an old priory road.".
   Initially Set quantity(party, gold) to 18. Initially Set quantity(party, rations) to 2.
 }

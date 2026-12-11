@@ -1,0 +1,112 @@
+---
+cast: nobody (Sister Nobody), sweet (Barnaby Sweet)
+id: ombra
+title: The Book of Faces
+---
+PERSON cl_cooper: the first penitent, at offstage
+Role "a cooper, who is the Serene". Ancestry human. Peaceable. Pronouns he. Manner stoic.
+Known as "a masked penitent, smelling of brine and burnt oak" when not knows(party, cl_hobb_1) and not knows(party, ch_cooper).
+*A big man kneels on the penitent's side, a darkness the width of two shoulders on the other side of a hand's breadth of lead. You smell oak, and brine, and a fire made of shavings. He kneels as if he were holding something up.*
+AGAIN:
+*The big man kneels again on the penitent's side. The smell of brine and shavings comes through the grille ahead of him.*
+---
+PERSON cl_warden: the second penitent, at offstage
+Role "a Warden of Locks, who is wearing the Key". Ancestry human. Peaceable. Pronouns he. Manner jovial.
+Known as "a masked penitent in grey leather gloves" when not knows(party, cl_lacke_1) and not knows(party, ch_glove).
+*Someone kneels on the penitent's side with a great deal of rustle, and settles his coat, and lays one hand on the ledge under the grille, gloved in grey leather. He has a lovely voice, which he knows. 'Do begin when you like,' he says, as if he were the one being heard.*
+AGAIN:
+*The gloved hand comes down on the ledge under the grille. 'Hearer,' says the lovely voice, 'again.'*
+---
+PERSON cl_clerk: the third penitent, at offstage
+Role "a clerk of the Registry, who keeps what he took". Ancestry human. Peaceable. Pronouns he. Manner grim.
+Known as "a masked penitent smelling of ink" when not knows(party, cl_clerk_1) and not knows(party, ch_knot).
+*A narrow man kneels on the penitent's side and does not touch the ledge. Ink, and tallow smoke, and a sweet note of old paper. He wipes his right thumb against his forefinger, over and over, as a man does who is trying to take something off it.*
+AGAIN:
+*The narrow man kneels again. His thumb is at work against his forefinger before he is settled.*
+---
+EVENT cl_cooper_arrives when penitentsCome() and cl_stage(cl_cooper) < 3 and cl_lastnight(cl_cooper) != day(clock) and not at(cl_cooper, confessionals)
+(cl_cooper to confessionals)
+---
+EVENT cl_warden_arrives when penitentsCome() and cl_stage(cl_warden) < 3 and cl_lastnight(cl_warden) != day(clock) and (hour(clock) >= 21 or cl_lastnight(cl_cooper) == day(clock) or cl_stage(cl_cooper) >= 3) and not at(cl_warden, confessionals)
+(cl_warden to confessionals)
+---
+EVENT cl_clerk_arrives when penitentsCome() and cl_stage(cl_clerk) < 3 and cl_lastnight(cl_clerk) != day(clock) and (hour(clock) >= 22 or cl_lastnight(cl_warden) == day(clock) or cl_stage(cl_warden) >= 3) and not at(cl_clerk, confessionals)
+(cl_clerk to confessionals)
+---
+EVENT cl_cooper_leaves when at(cl_cooper, confessionals) and (not penitentsCome() or cl_lastnight(cl_cooper) == day(clock) or cl_stage(cl_cooper) >= 3)
+(cl_cooper to offstage)
+---
+EVENT cl_warden_leaves when at(cl_warden, confessionals) and (not penitentsCome() or cl_lastnight(cl_warden) == day(clock) or cl_stage(cl_warden) >= 3)
+(cl_warden to offstage)
+---
+EVENT cl_clerk_leaves when at(cl_clerk, confessionals) and (not penitentsCome() or cl_lastnight(cl_clerk) == day(clock) or cl_stage(cl_clerk) >= 3)
+(cl_clerk to offstage)
+---
+SITUATION cl-box-waiting at confessionals
+[id cl_box_waiting] [when penitentsWaiting()] *Someone has put the candle out in the penitent's tin shade and lit it again, which is the Chapel's way of saying that the box is wanted.*
+[id cl_box_masked] [if masked] [when hearingOn()] *You hear someone come into the penitent's box, and stop. The curtain does not move; nobody kneels. A masked Hearer is a penitent, and a penitent does not sit the grille. The footsteps go away.*
+---
+EVENT cl_penitents_gone when cl_seal_broken(party) and cl_wrath_noted(party) == 0
+*In the confessionals, the taper in the penitent's tin shade has been left to gutter. Nobody kneels. Word goes through a city that has no names in it faster than anything else does, and the penitents have heard.*
+(Set cl_wrath_noted(party) to 1.)
+---
+// If the Book is carried out of the Dead Letter Office by someone who had the place from a penitent who did not let
+// go of it: the Chapel will not say it, but the clerk will know.
+EVENT cl_pell_betrayed when carries(party, book_of_faces) and knows(party, cl_pell_said) and not cl_pell_released(party) and not cl_pell_felt(party)
+(cl_pell_felt)
+---
+// ── The Drawing: the blessing ─────────────────────────────────────────────────────────────────────────────────────
+// On the ninth night Father Ansel asks the Hearer to bless the Draw. He has blessed it forty times and cannot bless
+// a forty-first; he cannot refuse, either, for if the Draw is refused the Offices dissolve and the sluices go
+// unwatched, and it is he who will have done it. He knows what the Urn holds, and cannot say. Three things may be done.
+// To bless the Draw is to bless the lie, and the city is governed well and does not know. To refuse is to stop it
+// on the Chapel's word, at a price. To bless what is true (the people, not the Urn) needs the Urn's secret
+// (deduced, or from the box) and the form, and a Hearer who has not broken the seal.
+EVENT cl_blessing_ready when hearer(party) and drawingNight() and not handReady(party, hand_blessing)
+(Assert handReady(party, hand_blessing).)
+---
+// ── What became of them ───────────────────────────────────────────────────────────────────────────────────────────
+EVENT cl_fate_hobb_free once when newsHour() and cl_hobb_unburdened(party)
+*Of Hobb, the Serene: he took the mask off in the cooperage on the morning of the ninth, with nobody looking, and held it up to the window, and put it on again to go to the Drawing, because it was his Office and he had said he would; he says that it is not so heavy, now, as it was.*
+---
+EVENT cl_fate_hobb_eased once when newsHour() and cl_hobb_eased(party) and not cl_hobb_unburdened(party)
+*Of Hobb, the Serene: he knows now that she was dead when he came to the door, and has said so to his wife, who said it was a great thing to learn at his age. He is still in the mask. He has stopped running from it.*
+---
+EVENT cl_fate_hobb_absolved once when newsHour() and cl_absolved(cl_cooper) and not cl_hobb_unburdened(party) and not cl_hobb_eased(party)
+*Of Hobb, the Serene: he was absolved in the box, in the form, and kept the mask on, and will, they say in the Drip, keep it on until it is taken off him at the end of the year, like a man holding his breath underwater with a smile.*
+---
+EVENT cl_fate_hobb_unheard once when newsHour() and cl_stage(cl_cooper) == 0 and cl_assigned(party)
+*Of the cooper in the Serene's mask: he came to the confessional on the third night and the fifth and the seventh, and nobody was there to hear him. The Chapel says only that someone came.*
+---
+EVENT cl_fate_lacke_spent once when newsHour() and cl_lacke_spent(party)
+*Of the Warden of Locks: he laid the Key down at the grille in the Chapel's form, before the Drawing, and goes into his year of silence without a name cried in any square; it is generally put about that he was taken ill. He sent the Chapel a ham.*
+---
+EVENT cl_fate_lacke_reports once when newsHour() and cl_lacke_reporting(party) and not cl_seal_broken(party)
+*Of the Warden of Locks: he went to the Gate at the third bell, on the ninth day, and said it to Sergeant Vail in his own voice, in a good coat, standing; and what the Watch has done with it, nobody has said. He is still, as far as the Row knows, the Warden. It is a very odd thing to see a man trying not to look relieved.*
+---
+EVENT cl_fate_lacke_betrayed once when newsHour() and cl_seal_broken(party) and cl_lacke_reported(party)
+*Of the Warden of Locks: he was sent for from the Watch-house on the morning after the Hearer carried the box's word out. He did not deny it. It is said that what he cannot forgive is not the Watch, but the Chapel; that he will not go into it again; and that he sent a note by the verger, which said, in a good hand: I believed it kept.*
+---
+EVENT cl_fate_lacke_absolved once when newsHour() and cl_absolved(cl_warden) and not cl_lacke_reporting(party) and not cl_lacke_spent(party) and not cl_lacke_reported(party)
+*Of the Warden of Locks: absolved in the box, and nothing more. He is in his office on the Row in the Key, and has been seen to pay the baker. The Lock-tax is, it is said, a little closer to what it should be, as though a conscience were a draught that did not quite shut.*
+---
+EVENT cl_fate_pell_released once when newsHour() and cl_pell_released(party)
+*Of Tomas Pell, the Registry's clerk: he has slept, for the first time in nine nights, with a whole night's rest on both sides of it, and is told by his landlady that he looks ten years younger. He asked the Chapel's verger whether the box had a way of letting a man in, and was told that it had; and went in.*
+---
+EVENT cl_fate_pell_absolved once when newsHour() and cl_absolved(cl_clerk) and not cl_pell_released(party)
+*Of Tomas Pell, the Registry's clerk: he was absolved in the box and walked out of the Chapel with his thumb at work. What he did with what he took, he has not told the Chapel; and the Chapel did not ask.*
+---
+EVENT cl_fate_pell_felt once when newsHour() and cl_pell_felt(party)
+*Of Tomas Pell, the Registry's clerk: he went to the third rack in the sorting-hall of the Dead Letter Office on the morning of the ninth, and the parcel was not there. He stood in front of it for some time. It is said that he did not ask who had it, because he knew; and that he walked away down the Wet Post saying, to nobody, the form for a confession.*
+---
+EVENT cl_fate_ansel_lie once when newsHour() and cl_blessed_lie(party)
+*Of Father Ansel: he heard the old words said over the Urn in the Chapel's name, by someone who said them well, and thanked them; he has been seen at the lamps every evening since, trimming wicks that were not in need of it, for a very long time.*
+---
+EVENT cl_fate_ansel_refused once when newsHour() and cl_refused(party)
+*Of Father Ansel: the Chapel refused the Draw, and he stood beside the one who said it, and the Hall did not riot, which no one expected; he says that in forty years he has never been so afraid, and never so little ashamed.*
+---
+EVENT cl_fate_ansel_true once when newsHour() and cl_blessed_true(party)
+*Of Father Ansel: it is said that the people of Ombra, on the ninth night, were blessed and not the Urn, and that nobody could say afterward why it had seemed the right way round. He has had the verger fetch the Hearer's grille out of storage, and put it in the nave, where people may see through it.*
+---
+EVENT cl_fate_seal once when newsHour() and cl_seal_broken(party)
+*Of the Chapel's confessionals: the taper in the penitent's tin shade has not been lit since the night the box's word was carried out. The people who came to it have found, in the nine days, that Ombra has no other place that will let a masked person kneel to a bare one; some say the Chapel was a fiction; some say it was the only true thing in the city, and the Hearer broke it for the sake of a Warden's name.*

@@ -1,0 +1,83 @@
+---
+cast: ct_tally (a Magpie tallyman), nobody (Sister Nobody)
+id: ombra
+title: The Book of Faces
+---
+// ── The Bursar ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Perpetua Gaunt keeps the Collegium's purse, its rail of hooks and its door. WANTS the quarter's assay of the Pound to
+// come out even. FEARS that it will not, by a grain, and that she is the only one who has weighed it honestly. Her LIE
+// is that a measure has no opinion. Pressed, she SURPRISES: she is the twelfth, the only Assayer alive, and has been
+// keeping a hook oiled for a successor she is not allowed to appoint.
+PERSON rv_bursar: Bursar Perpetua Gaunt, at collegium_hall
+Role "the Bursar of the Collegium of Measures". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+*A woman in an ink-coloured gown sits at a counting-table inside the door with a ledger open, a pen in one hand and the other hand flat on the page as if the page might leave. She does not look up until the column has been added twice. 'Fees are by the Collegium's schedule,' she says to the ledger. 'Visitors are owed courtesy. Which are you?'*
+AGAIN:
+BURSAR (says the Bursar) (and moves her hand a finger's breadth from the column). Bare.
+*It is as close as she comes to a welcome.*
+---
+PERSON rv_counterpoise: the Counterpoise, at rv_landing
+Role "a bronze Weight at the Pound's door". Species rv_counterpoise_kind. Level 4. Temperament territorial.
+Pronouns it. Lair rv_landing.
+State rv_cp_watching blocking "The Counterpoise stands before the black door with its pans held level, and nothing goes by it that has not been weighed.".
+Guards rv_pound_door.
+WARNS:
+*The pointer in the Counterpoise's face swings to you and stops. Both pans tilt, very slightly, toward the nearest of you, and the grey pebble in the left one rolls to the edge and does not fall.*
+COMES:
+*The Counterpoise steps off its mark. The sound is that of a very heavy thing being exact.*
+---
+EVENT rv_news_forced once when newsHour() and rv_mould_broken(party)
+*Of the Collegium of Measures: the Pound's mould is found cracked in its case, and the Bursar has entered it in the quarter's book as OWED, in a hand not quite her own. The twelfth hook has been taken down.*
+---
+SCENE rv-vail-kettle-t with vail
+> [id rv_vail_kettle_t] [once] [if warrantHeld] [unless rv_vail_kettle] Ask her what she does with the Gatehouse kettle at night
+SERGEANT (says the Watch) (and then, as you wait, with the patience of a stranger who has no mask to hide it). It is procedure, (beat) It is a kettle. I put it on at the third hour and stand by it, and it boils, and I take off the domino.
+*She does it, now, with one hand, and the face under it is a plain tired woman of forty, not unlike a baker.*
+SERGEANT. Nobody is in the Gatehouse. It is the only place in Ombra where I am not looked at by a hound.
+*She puts the domino back on, quite deliberately.*
+SERGEANT (she says). You may tell no one.
+(rv_vail_kettle) (Increase vailTrust(actor) by 1.)
+---
+// Hart WANTS a name on a lock. FEARS the Book's names are small. LIES that she wants the city to be less safe, not hurt.
+// Pressed with the Pound's first leaf she asks not to be given it.
+SCENE rv-vane-leaf with vane
+> [id rv_vane_leaf] [once] [if you hold rv_page_kind] [unless rv_vane_leaf_t] Show Orsolya Hart the first leaf of the Pound's book
+*She reads it standing, and then sits.*
+ORSOLYA (she says). KEPT. Not owned.
+*She turns it over to the blank back, as every reader does. When she looks up, her long furious face is the face of someone who has been offered, for the first time in eleven years, a thing she wanted and found she could not use.*
+ORSOLYA (she says). Do not give it to me. I shall print it. Everybody will have it. And then it will be owed, by the third edition, because a thing in a pamphlet is a thing the city must have.
+*She folds the leaf and gives it back.*
+ORSOLYA (she says). Keep it. Hand it on. It is the only thing I have ever been shown that is made to be handed on and not read out.
+(rv_vane_leaf_t)
+---
+// ── Links outward ────────────────────────────────────────────────────────────────────────────────────────────────
+// By item: a keeper's tally from the Marches is read at the Tally Coffee-house; the Corran letter opens the Bursar
+// (above). By world event: the coffee-house's board changes when the Rose of the Winds is made whole, wherever that
+// was: Ombra sees only that a price has moved. A visitor from elsewhere would come to Ombra by the Watch's notice in
+// any town, for the Drawing, or with a standard to be sealed against the Pound.
+SCENE rv-tally-read with ct_tally
+> [id rv_tally_read] [once] [if you hold tally_rubbing] [unless rv_tally_read_t] Show the tallyman the rubbing of a keeper's tally
+*He takes the rubbing, wipes his slate, and reads it as a man reads a menu he used to know.*
+MAGPIE (he says). Stroke for a ship, strokes beneath for the dead on her. This long one at the head, then three, then a flame. And here, the oldest, a hand I cannot read, though the notation is a tally, not a letter.
+*He taps the margin.*
+MAGPIE. The Row keeps its tallies in three notations. We have lost the oldest. I should be glad of the loan of your bench.
+*It is the first time in your hearing that a Magpie has said I.*
+(rv_tally_read_t)
+---
+SITUATION rv-board-rose at coffee_room
+[when befell(rose_made_whole) and publicHours()] *On the long blackboard a new price has been chalked, in an unfamiliar hand, for a commodity nobody can name. Under it a boy has written, in a child's capitals: CARRIED BY SEA. The Magpies are being careful not to be seen to look at it.*
+---
+// ── What the Row says, the hour before ───────────────────────────────────────────────────────────────────────────
+EVENT rv_news_kept once when newsHour() and rv_told_bursar(party)
+*Of the Collegium of Measures: the Bursar entered in her own hand, in the quarter's book and signed, that the Pound is KEPT. The Hall of Weights has not replied. The twelfth hook has been seen to have a tag on it, with a name that is not yet engraved.*
+---
+EVENT rv_news_leaf_taken once when newsHour() and rv_page_kept(party)
+*Of the Pound: the Bursar has found the drawer in the Pound's table empty, and the seam in the stone as clean as it was, and has said nothing to anyone. She has sat the quarter's vigil with the Counterpoise, and when she came up the pebble in its pan was in the other pan.*
+---
+EVENT rv_news_broken once when newsHour() and rv_cp_broken(party)
+*Of the Collegium of Measures: a Counterpoise was found in the cellar in pieces, and the Bursar has entered it in the book as OWED, and has not said to whom. The twelfth hook is polished, and has been seen to have a tag on it with nothing engraved.*
+---
+EVENT rv_news_thole_masked once when newsHour() and rv_thole_masked(party)
+*Of Dr Thole: he does his arithmetic in a mask now, and has been seen to correct a student's slate in one. The Collegium is said to be considering a rule.*
+---
+EVENT rv_news_vigil once when newsHour() and rv_vigil(party)
+*Of the assay cellar: the Counterpoise, was seen on the ninth morning holding the cellar door, and on being asked what it weighed, said it weighed the night.*

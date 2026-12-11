@@ -1,27 +1,7 @@
 Module sennet "The Grand Tour" {
-  // ── Fabian Murrey ─────────────────────────────────────────────────────────────────────────────────────────────────
-  // Grandson of Dame Philippa Murrey, who did the Tour nine times and wrote the Handbook. Thirty-four. He has written
-  // four hundred pages of the seventh edition out of the sixth, in the room over the shop, and has never been through
-  // a door: at twelve his grandmother took him to the Fire Door and he fainted in the heat, and she said he had the
-  // soul of an index. Frightened, funny, warm; he notices everything and believes none of it is worth writing down
-  // unless somebody more important saw it first. If he comes on the Tour he writes the seventh edition as he goes,
-  // and what it says depends on what he was shown.
-  Person fabian "Fabian Murrey" at murrey_shop {
-    Role "a bookseller, long and thin, with ink on his cuffs and a pencil behind each ear" when not travelsWith(fabian, party).
-    Role "a guidebook man, with a pencil behind each ear" when travelsWith(fabian, party).
-    Ancestry human. Calling commoner. Background scholar. Level 2. Peaceable. Pronouns he. Manner compassionate.
-    Greets "A long thin man unfolds himself from behind a counter stacked with the same red book, knocks a pile of them over, catches two, and says, 'Murrey's. Handbook for Travellers through the Doors. Sixth edition. Three coin.' He looks at the pile on the floor. 'It's a bit out of date. Forty years. But the planes don't change much, do they?' A pause. 'I wouldn't know.'".
-    Greets again "'Oh! You,' says Fabian Murrey, and drops a pencil, and gets down on all fours after it and talks from under the counter. 'Seventh edition. In preparation. I wondered if I might have your account of the Fire. I would give you a credit on the title-page. In very small type. Smaller than Murrey's.'".
-    Joins "Fabian Murrey puts on his hat, and takes it off, and puts it on again, and puts a second pencil behind his other ear. 'I'll come,' he says. 'I've a notebook. I'll be no use at all in a fight, I want that understood.' He turns the sign on the shop door to CLOSED, and then, after a moment, turns it back to OPEN. 'Somebody might want a book.'".
-    Leaves "'I'll be at the shop,' says Fabian Murrey. 'Writing it down. Come and tell me the rest.'".
-  }
   Measure fondness(group).
   Relation fabianAsked(group). Relation fabianDefended(group). Relation fabianShamed(group). Relation fabianWilling(group).
   Relation fabianHome(group). Relation fabianLost(group). Relation beloved(group). Relation fabianTold(group).
-  Rule fabian_shop when openHours() and not travelsWith(fabian, party) and not at(fabian, murrey_shop) { Assert at(fabian, murrey_shop). }
-  Rule fabian_upstairs when not openHours() and not travelsWith(fabian, party) and not at(fabian, offstage) { Assert at(fabian, offstage). }
-  Observe murrey_scene at murrey_shop when true "Murrey's: a narrow shop with a gilt key over the door, every wall shelved to the ceiling with the same red book, MURREY'S HANDBOOK FOR TRAVELLERS THROUGH THE DOORS, and over the counter a portrait of a formidable old woman in a fire-cloak, with one foot on a stone that is plainly from somewhere else.".
-
   Kind handbook_kind "Murrey's Handbook, sixth edition" is gear worth 3 weighing 1 described "MURREY'S HANDBOOK FOR TRAVELLERS THROUGH THE DOORS, BY DAME PHILIPPA MURREY. SIXTH EDITION. A fat red book on thin paper, with folding maps of planes that do not hold still, and a great many opinions. This copy is a new printing, of last spring, of the edition of forty years ago.".
   Kind philippa_kind "Dame Philippa's own Handbook" is gear worth 0 weighing 1 described "A red book gone brown, swollen, scorched at one corner and stained with salt, that has been through the Doors nine times in a fire-cloak's pocket: the sixth edition, forty years old, the first copy ever printed, with Dame Philippa's own corrections in the margins in green ink, and a pressed flower from the Plane of Air that crumbles if you breathe on it.".
   Item philippa_copy "Dame Philippa's own Handbook" is philippa_kind at offstage.
@@ -33,7 +13,6 @@ Module sennet "The Grand Tour" {
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(fabian, gold) by 3. Assert lends(fabian, shop_copy, actor). Give shop_copy to actor. }
     Result "He wraps it in brown paper, though you are going to carry it under your arm, and ties the string in a bow, and then unties it again to show you the folding map of the Plane of Fire, which does not hold still.".
   }
-
   Topic fabian_book with fabian "Ask Fabian Murrey about the Handbook" when true once {
     Says "'My grandmother's.' He glances up at the portrait. 'Dame Philippa Murrey. She did the Tour nine times, when it was the fashion, before the fashion went to the spas. She wrote the sixth edition in a single winter, after her ninth, and it's never been out of print.' He touches a copy. 'I'm doing the seventh. I've done four hundred pages.' He clears his throat. 'Out of the sixth. Correcting the commas. I've not been through a door myself, as such.'".
     On discuss { Assert knows(actor, handbook_known). }
@@ -49,7 +28,6 @@ Module sennet "The Grand Tour" {
     On discuss { Increase fondness(fabian) by 1. Assert knows(actor, fabian_wish). }
   }
   Discovery fabian_wish "Fabian Murrey would like to write one sentence of the Handbook that his grandmother did not.".
-
   // ── Florian at Murrey's ───────────────────────────────────────────────────────────────────────────────────────────
   // On the first afternoon the Honourable Florian Mottram comes into the shop with Miss Sone to buy the Handbook, and
   // finds out what its author's grandson has not done (rivals.kyr has them).
@@ -59,8 +37,6 @@ Module sennet "The Grand Tour" {
     Says "Florian Mottram stops laughing, with his mouth still open. He looks at you, and at Fabian, and at the four red books in his arms. 'Oh,' he says. 'Oh, I say. I didn't mean.' He goes pink to the ears. 'I'm sure he does. I haven't read it. Sone reads it.' Behind him Miss Sone opens her eyes and looks at you with something like interest. When they have gone Fabian Murrey picks a pencil up off the floor that he did not drop, and puts it behind his ear, where there is one already. 'Nobody,' he says, carefully, 'has said anything like that about me in my life.'".
     On discuss { Assert fabianDefended(fabian). Increase fondness(fabian) by 1. }
   }
-  Observe fabian_crushed at murrey_shop when fabianShamed(fabian) and not fabianDefended(fabian) and not travelsWith(fabian, party) and at(fabian, murrey_shop) "Fabian Murrey is correcting commas in a proof with great concentration, and does not look up.".
-
   // ── Asked to come ─────────────────────────────────────────────────────────────────────────────────────────────────
   // He will not go through a door for a stranger's asking. For someone who has been through one, and promises to
   // bring him back, he will.
@@ -80,15 +56,8 @@ Module sennet "The Grand Tour" {
   Promise fabian_home "to bring Fabian Murrey home from the Tour" to fabian
     kept when fabianHome(party) "Fabian Murrey sits down on his own stool behind his own counter, and puts both hands flat on it, as if it might go somewhere."
     broken when fabianLost(party) "Somewhere a line is drawn through a promise you wrote in a notebook." { }.
-  // Home: back in the shop from wherever the Tour took him, with the Tour behind him.
-  Rule fabian_home_again when fabianWilling(fabian) and beenWith() and at(party, murrey_shop) and not travelsWith(fabian, party) and at(fabian, murrey_shop) and not fabianHome(party) { Assert fabianHome(party). }
-  Rule fabian_back_through when fabianWilling(fabian) and travelsWith(fabian, party) and beenWith() and at(party, murrey_shop) and not fabianHome(party) and doorOpen(sennet_bay) { Assert fabianHome(party). }
   Relation wentWith(group).
   Query beenWith() means wentWith(fabian).
-  Rule fabian_went when travelsWith(fabian, party) and inPlanes() and not wentWith(fabian) { Assert wentWith(fabian). }
-  // A member slain leaves the company, and is a member of their own again (memberOf), not joinedAs: either holds.
-  Rule fabian_falls when (joinedAs(?m, fabian) or memberOf(?m, fabian)) and slain(?m) and not fabianLost(party) { Assert fabianLost(party). }
-
   // ── On the road ───────────────────────────────────────────────────────────────────────────────────────────────────
   Topic fabian_how with fabian travelling "Ask Fabian how he is bearing up" when inPlanes() once {
     Says "'I haven't fainted.' He sounds astonished. 'I keep waiting to. I've been holding the notebook ready, in case.' He looks round him at the place, at all of it, with his mouth a little open. 'She said vulgar,' he says. 'It's not vulgar. It's the least vulgar thing I've ever seen.' And he writes that down.".
@@ -98,10 +67,4 @@ Module sennet "The Grand Tour" {
     Says "He shows you. Short, in pencil, crossed out: places, people, including you. He covers that part. 'It's not ready. It's only true.' From a margin he copies a door's load diagram, eleven marks with an interval left blank. 'Grandmother filled that in. It wasn't a missing comma.' He gives you the copy. 'If a king asks how many soldiers fit through a door, ask who is on the other side first.'".
     On discuss { Give fabian_rubbing to actor. }
   }
-
-  // His fondness, shown where he shows everything: in what he writes.
-  Rule fabian_we when travelsWith(fabian, party) and fondness(fabian) >= 3 once
-    says "Fabian is writing in his notebook as you walk, and you see over his shoulder that he has stopped writing 'the traveller', as his grandmother did, in every line for four hundred pages. He has started writing 'we'." { }
-  Rule fabian_signed when travelsWith(fabian, party) and fondness(fabian) >= 5 once
-    says "At the foot of a page, under 'we', Fabian has written your name, and crossed it out, and written it again." { }
 }

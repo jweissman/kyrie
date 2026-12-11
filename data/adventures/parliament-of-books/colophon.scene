@@ -1,0 +1,44 @@
+---
+cast: nance (Goody Nance)
+id: calamy
+title: A Parliament of Books
+description: What the company comes to understand about Calamy's books, put together from what it finds; and what it is trying to do.
+---
+// Without the chapter, the painted-over board in the physic garden and a healer's hands may still get close.
+SCENE nance-board with nance
+> [id nance_board] [once] [if you know orme_bed] [when not nanceHasPages(nance) and not nanceTried(nance)] Tell Goody Nance what is painted under the paint on the Orme Bed's board
+GOODY NANCE. Calamus, feverfew, honey of the bog-myrtle, (beat) and an H.
+*She sits down.*
+GOODY. An H.
+*She stares at the kettle.*
+GOODY. Hyssop. Hellebore, God forbid. Horehound. Henbane, God forbid twice.
+*She looks at you.*
+GOODY. If you know herbs, say so, because I'm too tired to be sure.
+(Assert nanceTried(nance).)
+---
+SITUATION nance-guess
+> [id nance_guess] [when at(nance, site) and nanceTried(nance) and not nanceHasPages(nance) and (capable(actor, mending) or craft(actor, craft_healing) or craft(actor, craft_wild)) and not cured(nance)] Tell Goody Nance it must be horehound, and why
+*Hellebore and henbane would kill a child, hyssop does nothing for a shaking fever, and horehound is bitter and cooling and every grandmother in the world gives it for a cough. Nance hears you out and nods slowly.*
+GOODY (CONT'D). Horehound. It'll be horehound.
+*She writes it on the wall by the hearth in charcoal, under the other three.*
+(5 minutes) (Assert nanceHasPages(nance).)
+---
+EVENT nance_cures when nanceHasPages(nance) and nanceHasRoot(nance) and not cured(nance)
+*Goody Nance boils the calamus twice with the rest, the whole kitchen full of a smell like oranges and church, and doses the child in the truckle bed, and then goes up and down Pudding Lane with the jar.*
+(Assert cured(nance).) (Set curedAt(nance) to watch(clock).)
+---
+SITUATION ague-mending at pudding_lane
+[when cured(nance) and watch(clock) >= curedAt(nance) + 36] *The girl who was shivering on the step is sitting up in the sun eating bread and dripping, and complaining about it.*
+---
+EVENT orme_bed_planted when cured(nance) and knows(party, orme_bed) and not replanted(orme_board) and watch(clock) >= curedAt(nance) + 72
+(Assert replanted(orme_board).)
+---
+SCENE rhule-cure with rhule
+> [id rhule_cure] [once] [when cured(nance) and pagesGiven(rhule) and not toldCure(rhule)] Tell Hester Rhule that Orme's chapter has cured the ague in Pudding Lane
+*Rhule closes her eyes. When she opens them she looks at the grey door of the Cupboard.*
+HESTER. Two hundred years. Two hundred years of the ague in the Hithe, and the cure in a drawer in this room.
+*She takes off her grey coat and puts it over the back of her chair, slowly, as if it were heavier than it had been.*
+HESTER. Pardoe was right about seventeen. He was not right about fifteen. And nobody, in two hundred years, came in and opened the drawer and looked.
+*She sits.*
+HESTER. I did. Every night. And I did not take it to the Hithe.
+(Assert toldCure(rhule).) (Increase doubt(rhule) by 1.)

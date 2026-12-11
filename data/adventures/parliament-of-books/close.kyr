@@ -1,35 +1,14 @@
 Module calamy "A Parliament of Books" {
-  Description "The Close: the Church of the Lamp and a funeral for a book; the Court of Pleas and a suit brought by a treatise on sheep; the Stationers' Hall and the Sewing Ordinance.".
-
   Observe green_scene at close_green when true "A lawn inside the old city, with paths across it worn by nine hundred years of the same short cuts. On one side the Church of the Lamp, low and old, with a great door; through the door, a light. An arch in the far wall goes down to the river. Elsewhere, the black square of the Ashpit with its bonfire going up, and on the hill above the roofs a tower.".
-
   // ── The Church of the Lamp. ──
   Observe nave_scene at nave when true "A long low nave, dark, with round pillars like the trunks of trees, and hanging from the roof in the middle on a chain as thick as your arm, a single great lamp of brass and horn, burning. It has burned, the verger will tell you, since the first Kindling, nine hundred years, relit from itself every year. Under it, chained to a lectern carved like a heron, an old book lies open." teaches church_named.
   Discovery pardoe_known "Set in the floor of the nave of the Lamp is Censor-General Robert Pardoe's slab: he cut that Calamy might be whole, and at his own order his body and his Index were given to the Kindling of 1140. In the Hithe, children are told that Pardoe will get them if they scribble in a book.".
   Observe pardoe_slab at nave when true "Before the altar, let into the floor where everyone must walk over it, a black slab worn grey in the middle by feet: ROBERT PARDOE CENSOR GENERAL OF CALAMY 1098-1140. HE CUT THAT WE MIGHT BE WHOLE. And under it, in a different cutting, shallower, as if added in a hurry: AT HIS OWN ORDER HIS BODY AND HIS INDEX WERE GIVEN TO THE KINDLING. Somebody has left a penny almanack on it, face down." teaches pardoe_known.
   Discovery ambery_exemplar "The Church's chained exemplar of the Life of Saint Ambery, older than the Lyceum's copy by two hundred years, reads: AND THE BOOKS BESOUGHT AMBERY THAT THEY MIGHT SLEEP, AND AMBERY BOUND THEM THAT THEY SHOULD SLEEP, AND MADE WITH THEM A COLOPHON.".
-  Thing exemplar "the chained book on the heron lectern" at nave {
-    State open "An old book lies open on the heron lectern, chained.".
-  }
   Observe exemplar_read at nave of exemplar as reading when tried(exemplar, looking) "The Life of Saint Ambery, in a round old hand, open at the founding. You find the line the scribes are quarrelling over: AND THE BOOKS BESOUGHT AMBERY THAT THEY MIGHT SLEEP, AND AMBERY BOUND THEM THAT THEY SHOULD SLEEP, AND MADE WITH THEM A COLOPHON. Both halves. And a word neither scribe quoted: colophon, the line at the end of a book that says who made it and when, and on what terms." teaches ambery_exemplar.
   Rule exemplar_settles when knows(party, ambery_exemplar) and knows(party, scribes_quarrel) and not knows(party, ambery_variant)
     says "So both scribes are right, and both are wrong: the Lyceum's copy has lost the half of the line between the first AMBERY and the second." teaches ambery_variant { }
-  Person abery "Canon Ruth Abery" at vestry {
-    Role "Canon of the Lamp". Ancestry human. Calling cleric. Level 4. Profession priest. Peaceable. Manner compassionate. Pronouns she.
-    Greets "A tall grey woman in a cassock with the sleeves pinned back is sitting on a vestment chest eating an apple. 'Ruth Abery. Canon. Don't mind the apple, I've been up since four with a funeral that won't settle.'".
-  }
   Observe vestry_scene at vestry when true "A cramped vestry with cassocks on pegs, a chest, a window onto the churchyard, and on the table a stack of books: commentaries, a Lamp psalter, and on top, open, a book called ON THE SOUL, with a bookmark of grass.".
-
-  // Martha Tansley, her husband's funeral, and his commonplace book.
-  Person martha "Martha Tansley" at nave {
-    Role "a widow". Ancestry human. Peaceable. Manner grim. Pronouns she.
-    Greets "A small woman in new black sits on the front bench under the lamp with a fat book in her lap, holding it shut with both hands. 'I'm waiting for the Canon,' she says. 'For Harry. He's to be buried Thursday.'".
-  }
-  Person harrybook "Harry Tansley's commonplace book" at nave {
-    Role "a fat book in a widow's lap, quietly talking". Peaceable. Pronouns it. Manner compassionate.
-    Seen when not bookBuried(harrybook).
-    Greets "The book in Martha Tansley's lap says, quietly, so that only someone close could hear: 'Read me. Please. Someone. She can't.'".
-  }
   Relation bookBuried(group). Relation canonRuled(group). Relation readWhole(group). Relation readKind(group).
   Discovery coyle_book "Martha Tansley means to bury her husband Harry's commonplace book with him on the third day, because he loved it. Thirty years of his writing are in it, and it has woken and does not want to be buried. Martha cannot read, and has never known what he wrote.".
   Topic martha_book with martha "Ask Martha Tansley about the book in her lap" when true once {
@@ -62,21 +41,9 @@ Module calamy "A Parliament of Books" {
     Assert canonRuled(abery). }
   Observe grave_voice at close_green when bookBuried(harrybook) and dark() "From the churchyard under the north wall, faint, if you stand still, a voice like someone reading in the next room.".
   Rule martha_home when canonRuled(abery) and at(martha, nave) and day(clock) >= 3 and hour(clock) == 12 { Assert at(martha, nowhere_wedding). Assert at(harrybook, nowhere_wedding). }
-
   // ── The Court of Pleas. ──
   Observe court_scene at court_hall when not pleasAwake(doble) "A high hall of dark wood, with a bench at one end under a canopy, and benches for the parties, and benches for the public, mostly empty. Behind the bench, on a wooden drum as big as a cart wheel, the Great Roll of Pleas is wound, a vast scroll of yellowed skin, unrolled a little way across a table and chained there. On the plaintiff's bench, all alone on a red cushion, lies a small thin book with a woodcut of a ram on its cover.".
-  Person haddon "Recorder Haddon" at court_hall {
-    Role "Recorder of the Court of Pleas". Ancestry human. Background judge. Peaceable. Manner acerbic. Pronouns he.
-    Greets "A round man in a black gown and a skullcap looks up from a heap of papers on the bench. 'Recorder Haddon. If you are a litigant, you are early; if you are a witness, you are late; if you are a lawyer, I am out.'".
-  }
-  Person snow "Abel Snow" at court_hall {
-    Role "clerk of the Court". Ancestry human. Background scribe. Peaceable. Manner stoic. Pronouns he.
-    Greets "An old clerk at the table by the Roll lifts his head. 'Readings of the Roll, a coin. Copies, a coin a membrane. Certificates, two.'".
-  }
   Discovery ninth_plea "The Ninth Plea of the Great Roll, in the old hand: THAT EVERY BOOK OF THE CITY'S KEEPING BE READ ONCE IN EVERY GENERATION OF MEN, BY THE LYCEUM, THAT IT FADE NOT; FOR SO THE CITY IS BOUND BY THE COLOPHON.".
-  Thing roll_body "the Great Roll on its drum" at court_hall {
-    State chained "The Great Roll lies chained across the table, unrolled at the Pleas.".
-  }
   Observe roll_lore at court_hall of roll_body as reading when tried(roll_body, looking) and capable(party, lore) "The hand is old and crabbed, and the spelling worse, but you can read it. Pleas of tolls, of moorings, of inheritance by the Housebook. And the Ninth: THAT EVERY BOOK OF THE CITY'S KEEPING BE READ ONCE IN EVERY GENERATION OF MEN, BY THE LYCEUM, THAT IT FADE NOT; FOR SO THE CITY IS BOUND BY THE COLOPHON." teaches ninth_plea.
   Observe roll_unread at court_hall of roll_body when tried(roll_body, looking) and not capable(party, lore) "The hand is old and the letters strange to you, packed close, with red capitals at the head of each Plea. You count down to the Ninth and can make out nothing but the red I and X at its head, and a word near its end with a great flourish on it.".
   Action snow_reads(actor: group, site: place) "Pay Abel Snow a coin to read you the Ninth Plea" {
@@ -84,12 +51,6 @@ Module calamy "A Parliament of Books" {
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(snow, gold) by 1. Assert knows(actor, ninth_plea). }
     Result "Abel Snow puts on a second pair of spectacles over the first and reads it to you in a high clear voice, without looking, as a man says a prayer he has said every day since he was a boy: 'The Ninth. That every book of the city's keeping be read once in every generation of men, by the Lyceum, that it fade not; for so the city is bound by the Colophon.' He takes the spectacles off. 'Nobody knows what the Colophon is. I have been asked that question forty years. I say, it is what the Roll says it is, and the Roll does not say.'".
-  }
-
-  // The suit of Pask's Treatise against Doble, heard on the fourth day at ten.
-  Person pask "Pask's Treatise on the Diseases of Sheep" at court_hall {
-    Role "a small thin printed book on a red cushion; the plaintiff". Peaceable. Pronouns it. Manner grim.
-    Greets "The little book on the cushion clears its throat, which is a sound like a page being turned carefully. 'Pask's Treatise on the Diseases of Sheep, Doble's edition, plaintiff. I am told I may not speak in my own cause. I am speaking now only because nobody has stopped me.'".
   }
   Discovery pask_suit "Pask's Treatise on the Diseases of Sheep, as Doble printed it, has a writ before the Court of Pleas against Doble for misprinting it: on page thirty-one it says a pound of bluestone where Pask wrote a pennyweight, and shepherds who trust it are poisoning their flocks. The hearing is at ten on the fourth day, and the Treatise has no one to plead for it.".
   Topic pask_cause with pask "Ask the Treatise what its cause is" when true once {
@@ -143,26 +104,6 @@ Module calamy "A Parliament of Books" {
     says "Recorder Haddon gathers his papers. 'There is no case,' he says, not unkindly. 'A book is a chattel. It cannot plead. If Mr. Doble's book is wrong, Mr. Doble may answer to the shepherds, and the shepherds may sue him if they like.' He looks at the little book on its cushion and away again. 'The plaintiff is to be given into the keeping of the Imprimatur.' Somebody carries the red cushion out, with the book on it, saying nothing." {
     Assert paskFailed(court). Assert paskHeard(court). Retract hearingNow(court). Assert at(doble, doble_office). Assert at(pask, imp_cells). }
   Rule pask_unheard at court_hall when day(clock) == 4 and hour(clock) == 11 and not paskHeard(court) and not hearingNow(court) { Assert paskFailed(court). Assert paskHeard(court). Assert at(pask, imp_cells). }
-
-  // ── The Stationers' Hall, and the Sewing Ordinance on the fifth day at noon. ──
-  Observe guild_scene at guild_chamber when true "A panelled chamber with a horseshoe table and five high chairs, the middle one higher, and the arms of the city painted over it: a reed and a quill, crossed, and the motto WE WRITE IT DOWN.".
-  Person prowse "Alderman Prowse" at guild_chamber {
-    Role "alderman for Newmarket". Ancestry human. Background politician. Peaceable. Manner proud. Pronouns he.
-    Wants ballad_kind.
-    Greets "A large pink alderman in a fur collar looks at you narrowly. 'If you have come to sing to me, I warn you, I have had the Watch called on the last three.'".
-  }
-  Person dunnock "Alderwoman Dunnock" at guild_chamber {
-    Role "alderwoman for the Hithe". Ancestry human. Background merchant. Peaceable. Manner stoic. Pronouns she.
-    Greets "A weathered woman with a tally-stick in her belt nods at you. 'Dunnock, for the Hithe. If you're from the Hithe, say so; if you're not, say what you want.'".
-  }
-  Person baines "Alderman Baines" at guild_chamber {
-    Role "alderman for the Gardens". Ancestry human. Background aristocrat. Peaceable. Manner proud. Pronouns he.
-    Greets "A thin alderman with a very good wig looks you up and down. 'Baines. I sit for the Gardens. I am told I am to vote for the Ordinance, and I shall.'".
-  }
-  Person thrale "Alderwoman Thrale" at guild_chamber {
-    Role "alderwoman for Stitchgate". Ancestry human. Background scholar. Peaceable. Manner acerbic. Pronouns she.
-    Greets "A small old woman with ink on her fingers and the Canon's long face looks up from a book she is reading under the table. 'Thrale. Stitchgate. I am against it. Go and bother the others.'".
-  }
   Discovery prowse_wants "Alderman Prowse will vote for the Sewing Ordinance, to silence the Ballad that sings about him, unless the Ballad is dealt with first.".
   Topic prowse_ballad with prowse "Ask Alderman Prowse why he favours the Ordinance" when true once {
     Says "'Because,' says Prowse, going pinker, 'there is a song.' He lowers his voice. 'Four hundred copies of a scurrilous song, about me, which sings itself, in every taproom in Calamy, nightly. Verse seven.' He shudders. 'If every book in the city must be Sewn, and Sewing shuts them up, then that song shuts up. I would vote to Sew the Lamp psalter shut to silence verse seven.' He adds: 'I did fall in the river. That is not the point.'".
@@ -186,7 +127,6 @@ Module calamy "A Parliament of Books" {
     says "The Stationers' Hall bell rings for noon and for the vote." {
     Assert ordinanceOpen(guildhall). Assert at(mott, guild_chamber). Assert at(doble, guild_chamber). Set ordinanceAt(guildhall) to watch(clock) + 3. }
   Measure ordinanceAt(place). Measure ayesO(place). Measure naysO(place).
-  Observe guild_sitting at guild_chamber when ordinanceOpen(guildhall) "The chamber is full. The Lord Mayor sits in the high chair with the city's mace in front of him; the four aldermen in theirs; Warden Mott on one side in his leather apron with half the Company of Binders behind him, and Ambrose Doble on the other with half of Newmarket. People are standing on the window ledges.".
   Action speak_against "Speak to the aldermen against the Ordinance" at guild_chamber {
     Requires ordinanceOpen(guildhall) and not spokeAtGuild(actor).
     Time 1.
@@ -224,7 +164,4 @@ Module calamy "A Parliament of Books" {
   Rule ordinance_fails at guild_chamber when countedO(guildhall) and ordinanceOpen(guildhall) and not ordinanceAmended(guildhall) and ayesO(guildhall) < naysO(guildhall)
     says "The Ordinance fails. Newmarket cheers so loudly the Lord Mayor's mace falls off the table. Warden Mott sits quite still for a moment among his Binders, and then gets up and goes out without speaking to anyone, with his silver needle in his fist." {
     Assert ordinanceFailed(guildhall). Retract ordinanceOpen(guildhall). Assert at(mott, hall_floor). Assert at(doble, doble_office). }
-  Rule ordinance_unwitnessed when countedO(guildhall) and not ordinanceOpen(guildhall) and not at(party, guild_chamber) and (ordinancePassed(guildhall) or ordinanceFailed(guildhall)) once { }
-  Observe ordinance_news_p at needle_street when ordinancePassed(guildhall) "Every binder's door on Needle Street has a sprig of green over it: the Ordinance has passed.".
-  Observe ordinance_news_f at newmarket when ordinanceFailed(guildhall) "Every printer's window in Newmarket has a candle in it, by day: the Ordinance failed.".
 }

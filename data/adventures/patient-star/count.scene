@@ -1,0 +1,42 @@
+---
+cast: ps_factor (Factor Wendel Orrage), honey_seller (Ezh's aunt), wenda (Sister Wenda), ness (Ness Oakum), pike (Halloran Pike), cutters, ps_cutters (Orrage's cutters)
+id: season
+title: The Patient Star
+---
+SITUATION ps-crowded-yard at weighing
+[if psCrowded] *The licence board at the weighing-yard gate has twelve names for the month, all in one hand. Pike will not look at it.*
+---
+SITUATION ps-cutters-below at watch_room
+[if ps_cutters is at watch_room] *Three hooded lanterns are set on the floor in a row with their shutters to the wall, and in their little light three grey-felted cutters are sawing a pane out of the old glass. They do not stop for you, except to look.*
+---
+SCENE ps-sell with ps_factor
+> [id ps_sell] [once] [if entered] [unless psSold] [when befell(company_sworn_ash)] Sell Orrage the company's name in the draw
+*Orrage copies your names onto a slip in his good hand and pays for them twice what Pike charged.*
+HALLORAN (he says). Now you are in it twice. And out of it once.
+(psSold) (no longer entered) (20 gold more)
+---
+SITUATION ps-broken at square
+[when befell(ash_broken)] *The barrow boy is selling grey felt cheap, very cheap, and will not say where he got so much of it.*
+---
+SITUATION ps-triumph at well_head
+[when befell(ash_triumphs)] *There is a second chain on the North Well now, grey, and the man who keeps it is not Hal Brewin, and does not sleep at midnight.*
+---
+SCENE ps-ri-aunt with honey_seller
+> [id ps_ri_aunt] [once] [unless psHoney] [when befell(company_sworn_ri)] Tell Ezh's aunt the company is sworn to the Rì
+EZH'S AUNT. The Tovash have no king. We have bees.
+*She considers.*
+EZH'S. But the bees would like him, I think.
+*She wraps a heel of black bread round a comb of night honey and will not take money for it.*
+(psHoney) (Increase quantity(actor, rations) by 2.)
+---
+SCENE ps-ash-wenda with wenda
+> [id ps_ash_wenda] [once] [unless psWendaShut] [when befell(company_sworn_ash)] Tell Sister Wenda the company is sworn to the Ash
+*Sister Wenda goes on stirring.*
+SISTER. The Arbitrals take in anyone. If you come back held, I will feed you broth through a reed for as long as it takes.
+*She does not offer you any now.*
+(psWendaShut) (Assert refusesService(wenda, actor).)
+---
+SCENE ps-tally-ness with ness
+> [id ps_tally_ness] [once] [if you hold ash_tally] [unless psRunner] Show Ness Oakum the Ash's tally-board
+*Ness Oakum weighs the board, flexes it over her knee and listens to it creak. 'Runner,' she tells her pole. 'For the sledge. The old one split on the Ramp.' She takes it.*
+(psRunner) (Spend ash_tally from actor.)

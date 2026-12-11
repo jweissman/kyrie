@@ -60,20 +60,12 @@ Module sennet "The Grand Tour" {
     On success { Assert at(actor, nexus). }
     Result "You knock three times on the door, any door, and open it, and there is the round room at the top of the tower in Sennet, and the Door of Doors standing in it, and a wind of everywhere. You step through, and the door you came by shuts itself behind you.".
   }
-
   // Chert, who is the size of a cat, goes where the House's cat goes, and draws the bolt from inside.
   Action chert_flap "Ask Chert to roll through the cat-flap and draw the bolt of the tower door from inside" at tower_stair {
     Requires travelsWith(chert, actor) and state(tower_lock, locked).
     Time 1 minute.
     On success { Assert state(tower_lock, open). }
     Result "Chert looks at the cat-flap, and at you, and says that he has been waiting six hundred and forty years for somebody to ask him to do something disreputable. He rolls through it, flap and all. There is a long pause, and the sound of a small stone person climbing a large wooden door, and then the bolt goes back with a clank, and the tower door swings open on the round room, and Chert, hanging off the bolt by both arms, says, 'There's a cat's dish.'".
-  }
-
-  // ── The petal in the keel ─────────────────────────────────────────────────────────────────────────────────────────
-  Thing keel_rose "the petal in the keel" at keel {
-    State set "In a socket cut into the rock of the keel, at the end of the ledge, a petal of clear glass is set, point downward, and wind pours out of it, steady and cold, smelling of snow. Leaning on the rail beside it you can feel the whole hill above you lean on it, the way a house leans on a beam.".
-    State taken "The socket at the end of the ledge is empty. The rock round it is wet with thaw.".
-    State replaced "In the socket at the end of the ledge, a petal of Lamp Street glass with a fern of frost in it, pouring wind. The hill leans on it as it leaned on the other.".
   }
   Observe keel_feel at keel when state(keel_rose, set) and not knows(party, keel_petal) "There is something set in the rock at the end of the ledge. You can feel the wind of it from here." teaches keel_seen.
   Discovery keel_seen "Something is set in the rock at the end of the ledge under Cloudgate, and a cold wind pours out of it downward.".
@@ -84,8 +76,6 @@ Module sennet "The Grand Tour" {
     On success { Assert state(keel_rose, taken). Give air_petal to actor. Assert petalTaken(air_petal). Assert descending(sennet_bay). Set descent(sennet_bay) to 0. Assert tookKeel(actor). }
     Result "It comes out of the rock into your hand, pulling upward, cold, and the wind stops. In the silence you hear the hill above you settle, all at once, the way a sleeper turns over; and then the ledge under your feet is not quite where it was.".
   }
-  // Given again, by leave, it is a keepsake and not a key: it does not come out of the rock for anyone.
-  Observe keel_kept at keel when giftRenewed(sennet_bay) and state(keel_rose, set) "The petal in the rock at the end of the ledge pours its cold wind down as it always has; but there is frost on the rock round it now, in the shape of a fern, and when you put your hand to it, it does not move at all, as a ring does not that has been worn too long to come off.".
   Relation tookKeel(group). Relation rectorTookKeel(group).
   Action swap_keel "Take the Air petal out of the keel, and set Prue Quickly's petal in its place" at keel {
     Requires state(keel_rose, set) and carries(actor, made_petal) and not giftRenewed(sennet_bay).
@@ -93,44 +83,11 @@ Module sennet "The Grand Tour" {
     On success { Assert state(keel_rose, replaced). Spend made_petal_kind from actor. Give air_petal to actor. Assert petalTaken(air_petal). Assert madeSet(sennet_bay). }
     Result "You have to do it in one movement, the old out and the new in, with your hands numb and your heart going. For the length of a breath the wind stops and the hill leans on nothing, and the ledge tilts under you, and somewhere above you a great many plates fall off a great many dressers. Then the Lamp Street petal takes the weight, and the wind comes out of it, steady, cold, smelling of snow; and Cloudgate holds. In your other hand the true petal pulls upward, toward home.".
   }
-
-  // ── The coming down ───────────────────────────────────────────────────────────────────────────────────────────────
-  // Without its petal Cloudgate comes down where it came from, over the next hour, into the bay, on the Whelm. The
-  // merfolk can go home through the Water Door, if somebody tells them in time.
-  Rule descent_goes when descending(sennet_bay) and not cloudgateFell(sennet_bay) and descent(sennet_bay) < 6 { Increase descent(sennet_bay) by 1. }
-  Rule descent_one when descending(sennet_bay) and descent(sennet_bay) == 1 once
-    says "All over Sennet the windows rattle, and the dogs begin. Over the bay, in the sun above the cloud, Cloudgate has begun, very slowly, to tilt." { }
-  Observe falling_promenade at promenade when descending(sennet_bay) and not cloudgateFell(sennet_bay) "The Promenade is tilting. The gravel is running toward the Balustrade in little streams, and the orange trees in their tubs are sliding after it, and the people of Cloudgate are standing very still in their pale clothes, holding on to things, looking down, at the cloud coming up.".
-  Observe falling_quay at quay when descending(sennet_bay) and not cloudgateFell(sennet_bay) "Over the bay Cloudgate is coming down through the cloud, slowly, tilted, the size of a hill, with its gardens hanging off it and its windows flashing, and the whole Quay is standing looking up at it with its mouth open, and the chain from the Ascent is going slack in great loops into the water.".
-  Action warn_whelm(actor: group, site: place) "Tell No Admittance that Cloudgate is coming down on the Whelm, and the merfolk must go home through the Water Door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(admittance, site) and (descending(sennet_bay) or knows(actor, keel_petal)) and not whelmEmptied(sennet_bay) and not cloudgateFell(sennet_bay).
-    Time 1 minute.
-    On success { Assert whelmEmptied(sennet_bay). }
-    Result "No Admittance hears you without moving. Then she takes the crown of shells off her head, and holds it in her lap, and looks round her Guildhall at the white lamps and the drowned tables and the arms of the Glovers' Company, for a long time. 'Home,' she says. 'Through the Water Door. Where my grandmother came from.' She stands up out of the mayor's chair, which nobody has seen her do. 'Well. We kept it a long time.' And she raises her voice, and the Whelm comes out of its doors.".
-  }
-  Rule cloudgate_lands when descending(sennet_bay) and descent(sennet_bay) >= 6 and not cloudgateFell(sennet_bay) {
-    Assert cloudgateFell(sennet_bay). Retract descending(sennet_bay). Set openedAt(sennet_bay) to watch(clock). }
-  Rule cloudgate_lands_told when cloudgateFell(sennet_bay) and not landedTold(sennet_bay) and (within(party, sennet_town) or at(party, coast_road) or inWhelm())
-    says "Cloudgate comes down into the bay. It comes down slowly, slower than you would believe, into the hole it came out of two hundred years ago; and the sea goes up round it in a wall, white, higher than the Quay, and comes in over the Quay and up the Haul and into the Glass Market to the knees, and goes out again, taking a great deal with it. When it has gone, Halyard Hill is standing in the bay where it always stood, wet to the first floor, with its gardens dripping, a little island, a hundred yards off the end of the Fish Stairs." {
-    Assert landedTold(sennet_bay). }
-  // Aboard, it is another thing: the ride down.
-  Rule cloudgate_lands_aboard when cloudgateFell(sennet_bay) and not landedTold(sennet_bay) and within(party, cloudgate)
-    says "Cloudgate comes down. From on it, it is not slow at all. The cloud comes up past the railings like a white wall and then you are in it, grey, wet, blind, with every bell in the hill ringing on its own and the dressers of Halyard House going over one after another like a long applause; and then you are out under it, in Sennet's light, and the bay is coming up, and the Quay, and every face on the Quay; and the hill sits down into the sea with a sound you feel in your back teeth, and the sea goes up all round it in a white wall, and comes down on you." {
-    Assert landedTold(sennet_bay). }
   Relation landedTold(place).
-  Rule cloudgate_crushes when cloudgateFell(sennet_bay) and not whelmEmptied(sennet_bay) and not whelmCrushed(sennet_bay) {
-    Assert whelmCrushed(sennet_bay). }
   Relation whelmCrushed(place).
-  Rule perrin_crushed when whelmCrushed(sennet_bay) and at(perrin, air_bell) and not perrinDead(party) { Assert perrinDead(party). Retract at(perrin, air_bell). Assert at(perrin, offstage). }
-  Rule merfolk_gone when cloudgateFell(sennet_bay) and whelmEmptied(sennet_bay) and at(admittance, guildhall) { Retract at(admittance, guildhall). Assert at(admittance, offstage). Retract at(mercy, air_bell). Assert at(hapenny, offstage). }
   // The company on Cloudgate rides it down; under the bay, it is thrown up the stairs.
   Hazard landing "Cloudgate coming down" means { Deal (2d8) physical damage to ally unless dexterity save against (13). }
-  Rule keel_drowned when cloudgateFell(sennet_bay) and at(party, keel) { Assert at(party, landing_stage). }
-  Rule rides_down when cloudgateFell(sennet_bay) and within(party, cloudgate) and not rode(party) and not holding(party, feather_kind) { Assert rode(party). Assert strikes(landing, party). }
-  Rule thrown_up when cloudgateFell(sennet_bay) and inWhelm() and not rode(party) { Assert rode(party). Assert strikes(landing, party). Assert at(party, fish_stairs). }
   Relation rode(group).
-  // Once it is down, there is no more Ascent: the Landing Stage is a step off a boat, and the keel is under the sea.
-  Rule chain_slack when cloudgateFell(sennet_bay) once { }
   Passage hill_ferry "the ferry to Halyard Hill" is ferry between quay and landing_stage taking 10 minutes
     opening when cloudgateFell(sennet_bay) "No ferry runs between the Quay and Halyard Hill while the hill is in the sky.".
 }

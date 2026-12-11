@@ -1,0 +1,8 @@
+---
+id: gaunt
+title: A Winter in Carth
+---
+SCENE car-ri-help with hern
+> [id car_ri_help] [once] [unless carRiHelped] [when befell(company_sworn_ri)] Ask Hern to lead the Rì’s company past the deadfall
+*Ninian Hern takes his stick from the snow. “I know the fell paths where a man can walk barefoot and leave no sound. Stay close.”*
+(carRiHelped) (Assert following(hern, actor).)

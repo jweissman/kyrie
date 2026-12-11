@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr",
+    "placed.kyr",
+    "shard.scene",
+    "story.scene",
+    "cavel.scene"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road",
+    "mara": "mara"
+  },
+  "imports": [
+    "party",
+    "cavel",
+    "bell_borrowing",
+    "bell_road",
+    "cavel_returns",
+    "cavel_keeps"
+  ],
+  "optional": [
+    "cavel",
+    "bell_borrowing",
+    "bell_road",
+    "cavel_returns",
+    "cavel_keeps"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  }
+}

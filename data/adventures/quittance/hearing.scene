@@ -1,0 +1,110 @@
+---
+id: quittance
+title: Quittance
+description: The Hearing of the Five, at two on Reckoning day: the Tables, the Ordinance, the Appointed Losses and the motion; how each Office votes, and what carries it.
+---
+PERSON chairmen: the Chairmen, at hall_five
+Role "one to each Office, on the dais". Ancestry human. Peaceable. Numbers 5. Pronouns they.
+*Five chairs stand on the dais and five people sit in them, in the attitudes of a family that has been told it has to talk about money. The Phoenix's is empty, with a clerk's stool beside it; the Lamprey's is a wet-coated man looking at his hands; the Sovereign's is a sleepy figure in a black sun; the Providence's is plump, rosy and cheerful as a hot-water bottle; the Residuary's is a small bald gentleman who has brought sandwiches.*
+AGAIN:
+*The Five look up and then, with some relief, down again.*
+---
+EVENT hall_gathers when watch(clock) >= 1182 and not at(prewitt, hall_five) and not appointedHalted(city) and arc(prewitt) < 3
+(prewitt to hall_five) (gaunt to hall_five)
+---
+EVENT hall_gathers_turned when watch(clock) >= 1182 and arc(prewitt) >= 3 and not at(prewitt, hall_five)
+(prewitt to hall_five) (gaunt to hall_five)
+---
+EVENT hearing_over when occasionOver(hearing) and not hearingOver(city)
+(Assert hearingOver(city).)
+---
+EVENT hearing_over_unseen when watch(clock) >= 1230 and not hearingOver(city)
+(Assert hearingOver(city).) (Assert decided(h_motion).)
+---
+// ── The Ordinance ───────────────────────────────────────────────────────────────────────────────────────
+SITUATION gaunt-speaks at hall_five
+[id gaunt_speaks] [when matterOpen(h_ordinance) and arc(gaunt) == 0] *Lord Gaunt-Halloran is on his feet, and so is his chandelier. 'The future is a gas,' he is saying, 'and a gas does not go out.' He pauses for the cheering, which does not come.*
+[id gaunt_speaks_bought] [when matterOpen(h_ordinance) and arc(gaunt) >= 1] *Lord Gaunt-Halloran is on his feet, and in a quite different voice than he began with. 'The Company,' he is saying, 'has always been sensible of the public interest, and it may be that the public interest is, on the night in question, a warm one.' He looks, over the top of the paper, at you.*
+// ── The Appointed Losses ────────────────────────────────────────────────────────────────────────────────
+[id prest_enters] [if aliased] [unless aliasAmended] [when matterOpen(h_losses)] *At the back of the Hall, in a dark coat, a clerk has appeared from the Arch with the Roll of Entrances under his arm. It is Mr Prest, and he is looking at the company with an expression of the deepest regret.*
+---
+EVENT prest_testifies once when matterOpen(h_losses) and aliased(party) and not aliasAmended(party)
+MR PREST (to the Hall). I am obliged to report, (beat) that the persons addressing the Five are entered in the Roll as wool-factors, come to buy fleeces. The Bell was silent at the time. I draw no conclusion; the Bell is not to be reasoned with.
+*He sits down. The Chairman of the Providence has stopped smiling.*
+(Decrease argued(city) by 1 or to nothing.)
+---
+EVENT prewitt_confesses when matterOpen(h_losses) and prewittTurned(party) and not confessed(city)
+*Sedley Prewitt rises before the Residuary can finish.*
+SEDLEY. There is a list, (beat) and it is mine. Six years of it. The Bare Wards, one block a year, at the Appointed Night. I have the dates. I have the sums. I have not, until this week, had the nerve to say what they were for.
+*He lays a thin ledger on the dais.*
+SEDLEY. Four hundred a year, I told myself, against eighty thousand.
+*He takes off his spectacles.*
+SEDLEY. I should like the Hall to know that I was wrong, and that I am quite certain that I was right.
+*And out in the city, a mile away, under the Arch, the Honest Bell tolls once, softly, like a sigh.*
+(Assert confessed(city).) (Increase argued(city) by 4.) (Assert decided(h_losses).)
+---
+EVENT prewitt_denies when matterOpen(h_losses) and not prewittTurned(party) and not confessed(city) and not bellRung(city)
+*'There is no such list,' says Sedley Prewitt, evenly. 'There is a prudent reserve against a catastrophe, of which the Five have been aware for six years and which I have audited myself.' And a mile away, under the Arch, the Honest Bell tolls once. Every head in the Hall turns toward the windows. The small bald gentleman of the Residuary writes something down. 'The Chairman asks,' he says mildly, 'whether the Bell may be entered as testimony.' 'The Bell,' says the Chairman of the Sovereign, waking, 'is not to be reasoned with.' 'No,' says the Residuary. 'But it is, I think, to be noted.'*
+(Assert bellRung(city).) (Increase argued(city) by 1.)
+---
+// ── The motion ──────────────────────────────────────────────────────────────────────────────────────────
+EVENT vote_phoenix when matterOpen(h_motion) and not voted(phoenix)
+*The Phoenix's clerk, standing in for an empty chair, looks at the door of the Chief Underwriter's room and then at the floor.*
+(Assert voted(phoenix).)
+---
+EVENT phoenix_aye when voted(phoenix) and not aye(phoenix) and (prewittTurned(party) or (arc(prewitt) >= 2 and not prewittHardened(party)))
+(Assert aye(phoenix).) (Increase ayes(city) by 1.)
+---
+EVENT vote_lamprey when matterOpen(h_motion) and not voted(lamprey)
+(Assert voted(lamprey).)
+---
+EVENT lamprey_aye when voted(lamprey) and not aye(lamprey) and (arc(dree) >= 1 or regard(lamprey) >= 2)
+(Assert aye(lamprey).) (Increase ayes(city) by 1.)
+---
+EVENT vote_sovereign when matterOpen(h_motion) and not voted(sovereign)
+(Assert voted(sovereign).)
+---
+EVENT sovereign_aye when voted(sovereign) and not aye(sovereign) and (arc(cray) >= 1 or regard(sovereign) >= 2)
+(Assert aye(sovereign).) (Increase ayes(city) by 1.)
+---
+EVENT vote_providence when matterOpen(h_motion) and not voted(providence)
+(Assert voted(providence).)
+---
+EVENT providence_aye when voted(providence) and not aye(providence) and (regard(providence) >= 1 or argued(city) >= 3) and not (prewittHardened(party) and regard(providence) < 2)
+(Assert aye(providence).) (Increase ayes(city) by 1.)
+---
+EVENT vote_residuary when matterOpen(h_motion) and not voted(residuary)
+(Assert voted(residuary).)
+---
+EVENT residuary_aye when voted(residuary) and not aye(residuary) and (witnessCount(city) >= 3 or argued(city) >= 4)
+(Assert aye(residuary).) (Increase ayes(city) by 1.)
+---
+EVENT motion_carried when voted(residuary) and voted(providence) and voted(sovereign) and voted(lamprey) and voted(phoenix) and not motionCarried(city) and not motionLost(city) and ((arc(gaunt) == 0 and ayes(city) >= 4) or (arc(gaunt) >= 1 and ayes(city) >= 3))
+*The Chairman of the Residuary counts aloud, with a pencil, and reaches the number. 'Carried,' he says, rather surprised. 'I believe that is the first time.' The Hall has not yet decided whether to cheer. The Chairman of the Providence has, and does.*
+(Assert motionCarried(city).) (Assert decided(h_motion).)
+---
+EVENT motion_lost when voted(residuary) and voted(providence) and voted(sovereign) and voted(lamprey) and voted(phoenix) and not motionCarried(city) and not motionLost(city) and ((arc(gaunt) == 0 and ayes(city) < 4) or (arc(gaunt) >= 1 and ayes(city) < 3))
+*The Chairman of the Residuary counts, and counts again, and sets down his pencil. 'Lost,' he says. The Hall is quiet. 'The Five regret that the matter is not within the Five's competence.' Somebody laughs, once, without any amusement at all.*
+(Assert motionLost(city).) (Assert decided(h_motion).)
+---
+SITUATION hall-aftermath at hall_five
+[id hall_aftermath] [when motionCarried(city)] *The Hall empties slowly, in knots of clerks arguing about where to find a coal.*
+[id hall_aftermath_lost] [when motionLost(city)] *The Hall empties quickly. Nobody is saying anything that could be quoted.*
+---
+// ── What the small adventures lend the Hearing ──────────────────────────────────────────────────────────
+EVENT mark_street_rule_cited once when matterOpen(h_ordinance) and ms_rule(party)
+*The Chairman of the Lamprey, to everyone's surprise, rises on a point of order. 'The Mark Street Rule,' he says, 'provides that where two brigades quarrel over a plate, a third certification stands. It was devised by these persons, on the day, in front of a burning house. I propose that it stand for the Night.' The Chairman of the Phoenix's clerk writes it down, rather than not.*
+(Increase argued(city) by 1.)
+---
+EVENT forged_doors_cited once when matterOpen(h_losses) and fg_network(party)
+*The Chairman of the Providence has been handed a plate. It is a gilt bird, correct to the feather and not quite round. 'There are a dozen doors in the Wards,' he says, 'with one of these on them, and the brigades have been putting them out for a month. I cannot find that anybody has been defrauded.' He turns it over. 'I find that it is a rather good plate.'*
+(Increase argued(city) by 1.)
+---
+// ── The Chairmen, a face each ───────────────────────────────────────────────────────────────────────────
+SCENE chair-residuary with chairmen
+> [id chair_residuary] [once] Ask the Chairman of the Residuary what the sixth stool is for
+*The small bald gentleman puts down his sandwich. 'The Residuary,' he says, 'is the Office for what the others will not cover. It was a joke. We have had it a hundred years.' He looks at the stool. 'Dame Honora left a seat for the Guest. We dust it on Thursdays. I am afraid it is the only part of my duties that I have ever understood.'*
+> [id chair_lamprey] [once] Ask the Chairman of the Lamprey how his fish is
+*The wet-coated man looks up from his hands. 'Dree says it is the best brigade in the city,' he says. 'Dree is wrong. It is the second best. The best is whichever one is not the Phoenix. It saves a great deal of arguing.'*
+> [id chair_providence] [once] Ask the Chairman of the Providence whether he is ever frightened
+*The plump rosy Chairman beams. 'I insure against falling off ladders,' he says. 'Every day. For people who then do not fall off them, because they are insured, and are careful, because they have paid.' The beam falters for a moment. 'Twice a week somebody falls off one anyway, and I pay, and the week after there are two more people on ladders.'*

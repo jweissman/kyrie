@@ -46,7 +46,6 @@ Module wrongboat "The Wrong Boat" {
     Says "She stands still. 'In the lock-up,' she says. 'For a bill.' She laughs once, a little, through her nose. 'Then he will keep,' she says. She does not ask for the box. She asks you the way to the Magpie.".
     On discuss { Assert bessPitied(actor). Assert hobTold(actor). }
   }
-
   // ── The Highfoot ferry, and the last chance to lose it ──────────────────────────────────────────────────────────
   Person una "Una Rendle" at ferry_hut {
     Role "the ferrywoman at Highfoot". Ancestry human. Peaceable. Pronouns she. Manner stoic.
@@ -91,11 +90,6 @@ Module wrongboat "The Wrong Boat" {
     Otherwise "The chain swings. You swing with it, and then the pack does, and the box in it, and there is a moment when you see it all clearly: the hamper, the strap, the water. You hold on to the chain. The box does not.".
   }
   Relation chained(group). Relation chainFell(group).
-  Rule chain_drops_box when chainFell(party) and holding(party, music_box) { Spend music_box from party. Assert dropped(party). }
-  Rule chain_drops_hamper when chainFell(party) and holding(party, hamper_kind) { Spend hamper_kind from party. }
-  // The ferry is the company's, and goes back to being Una's the moment it has crossed.
-  Rule ferry_returns when ferryPaid(party) and at(party, far_bank) { Retract ferryPaid(party). }
-
   // ── Pelham on fair-day ──────────────────────────────────────────────────────────────────────────────────────────
   Person dealer "Joel Sunderland" at horse_lines {
     Role "a horse-dealer". Ancestry human. Peaceable. Pronouns he. Manner jovial.
@@ -195,7 +189,6 @@ Module wrongboat "The Wrong Boat" {
     Otherwise "'Cuckold Lane,' says the warden. 'There's no Cuckold Lane.' He takes out his bell.".
   }
   Relation wardenBluffed(group).
-
   // ── The fen ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Person noll "Noll Fairley" at bell_cot {
     Role "the fen bell-ringer". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
@@ -228,7 +221,6 @@ Module wrongboat "The Wrong Boat" {
     On success { Assert hiding(actor). Decrease quantity(actor, rations) by 1. }
     Result "The loft smells of tallow and cold iron. The rope passes inches from your ear. Noll has not looked up.".
   }
-
   // ── The mill, the weir, and the lads ────────────────────────────────────────────────────────────────────────────
   Person tabitha "Tabitha Auster" at millyard {
     Role "the miller's wife". Ancestry human. Peaceable. Pronouns she. Manner jovial.
@@ -268,22 +260,12 @@ Module wrongboat "The Wrong Boat" {
     Result "It takes all three of you. The wheel goes round with a noise like a cart on stones, and the water answers, a long way below, with a note you feel in your feet. Nobody has told you what is standing on the apron.".
     Otherwise "The wheel screams. Down at the weir two heads turn to look up the path, and then the grey coats are coming up it, not hurrying, because it is a dead end.".
   }
-  Rule sluice_sweeps when sluiceOpen(party) and at(lads, weir) and not ladsSwept(party) {
-    Assert ladsSwept(party). Retract at(lads, weir). }
-  Observe sluice_news at weir when ladsSwept(party) "Below the apron the water has taken back a stretch of bank. One grey coat is on the far shingle, on all fours, being sick; the other is not there. Wilfred Auster is coming down the path with a boathook, looking at the water.".
   Action pay_lads(actor: group, site: place) "Pay the lads fifteen coin to find the wrong woman" {
     Speaker lads.
     Requires able(actor) and company(actor) and at(actor, site) and at(lads, site) and quantity(actor, gold) >= 15 and ladsMetAt(party) > 0 and not ladsPaid(actor) and not ladsRouted(actor) and not ladsSwept(actor) and not caught(actor) and not verseSung(actor).
     Time 2.
     On success { Decrease quantity(actor, gold) by 15. Assert ladsPaid(actor). Retract at(lads, site). }
     Result "The larger lad counts them, twice, in his palm. 'There's a woman at Highfoot,' he says, without conviction, 'who's got the look.' They go off along the bank, arguing about who will say what to the sergeant.".
-  }
-
-  // ── The Last Pint, and the man who was to have bought it ────────────────────────────────────────────────────────
-  Person quill "Barnaby Fosse" at inn_room {
-    Role "innkeeper, and a mender of clocks". Ancestry human. Peaceable. Pronouns he. Manner grim.
-    Greets "A thin man with a cough and a loupe on a string looks up from a clock with its back off. 'You've brought it,' he says. 'Garrod's message said a box. I've been expecting it a month.'".
-    Greets again "Barnaby Fosse has the clock's back off and a spring in his teeth. 'You have the face of a man who has delivered a box,' he says, round the spring. 'Or lost one. I never could tell the two faces apart.'".
   }
   Topic quill_ask with quill "Ask Mr Fosse what he wants with a music box" when true once {
     Says "'Movement,' says Fosse. 'Forty. The question is not the price.' He coughs. 'Who are you to sell it?'".

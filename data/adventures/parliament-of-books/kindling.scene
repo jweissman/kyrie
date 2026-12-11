@@ -1,0 +1,82 @@
+---
+cast: almanack (the Almanack), heron (a grey heron), housebook (the Annery Housebook), canto (the Second Canto of the Lantern-Bearers), lexicon (the Black Lexicon of Oddny Vask)
+id: calamy
+title: A Parliament of Books
+description: The ways between Calamy and the Commonplace; and Kindling night on the Ashpit, when the city burns the old year, and the bargain is kept, or broken, or remade; and Calamy after.
+---
+SITUATION kindling-crowd at ashpit
+[id kindling_crowd] [when kindlingBegun(ashpit) and not kindlingDone(ashpit)] *The Ashpit is packed to the walls with Calamy: millers and binders and printers and fishwives, students on the Stationers' Hall steps, the Lord Mayor on a cart. The great pile stands in the middle, unlit, taller than the Stationers' Hall door. Everyone has an unlit lantern. Almost everyone has an almanack. And the almanacks, all of them, in all their hands, are quite silent.*
+[id rhule_advocate_fire] [when rhuleAdvocate(rhule) and kindlingBegun(ashpit) and not kindlingDone(ashpit)] *Hester Rhule stands on the Imprimatur's steps in her grey coat, bareheaded, with the Imprimatur's brass lamp in her hand, and beside her on the step a basket, empty.*
+[id rhule_burner_fire] [when rhuleBurner(rhule) and kindlingBegun(ashpit) and not kindlingDone(ashpit)] *Hester Rhule stands at the foot of the pile in grey with a lit torch, very straight, as she stands every Thursday at the brazier.*
+---
+SITUATION rhule-binder-note at rhule_room
+[when rhuleBinder(rhule)] *The Deputy Censor's room is bare. The cot is stripped. On the plain table lies a brass lamp-stamp and a key on a cord, and a note in a square clear hand: TO THE CENSOR-GENERAL. I HAVE GONE BACK TO MY FATHER'S TRADE. H. RHULE.*
+---
+SCENE almanack-plead with almanack
+> [id almanack_plead] [once] [if almanack is at ashpit] [when kindlingBegun(ashpit) and not kindlingDone(ashpit) and not almanackPleads(almanack)] Ask the Almanack to speak, from every nail and every hand, before the city throws it on the fire
+*The almanack in your pocket is silent for a long moment. Then it speaks, and so do all the others: three thousand small papery voices from three thousand hands and aprons and children's fists all over the Ashpit, all at once, quite quietly, so that the whole square has to stop to hear it.*
+THE ALMANACK. Good evening. I have been on your nails all year. I know your tides and your birthdays and who is ill. I have never asked you for anything.
+*A pause that the whole Ashpit holds.*
+CROWD (CONT'D). I am asking now. I don't want to go in the fire. I'd like to see the spring. I have the whole of it in me, and I'd like to see if I was right.
+(Assert almanackPleads(almanack).)
+---
+EVENT renewed when yearBookBurned(effusions) and not colophonBroken(ashpit) and not colophonRenewed(ashpit)
+(Assert colophonRenewed(ashpit).)
+---
+EVENT recall_comes once when kindlingDone(ashpit) and recall() and day(clock) >= 10
+*In the night, all over Calamy, quietly, something goes from kitchen to kitchen: small red figures with pen-nibs for hands, and needles of red ink, Sewing. In the morning the almanacks on the nails do not say the tides. The penny Pleas lie on their shelves like law. The Quick have been called home.*
+(Assert almanackGone(almanack).)
+---
+EVENT unsewing_comes once when kindlingDone(ashpit) and unsewing() and not ashYear() and day(clock) >= 10
+*Some time after midnight every book in Calamy wakes. You hear it begin in the Close, a murmur from the Court and the Lamp and the Imprimatur's cellar, and spread outward: the Lyceum, Needle Street, the Gardens, the Hithe, every Housebook on every dresser in every kitchen clearing its throat at once. By dawn the city is full of voices. Somebody's will is reading itself aloud in Orchard Walk. The Great Roll in the Court of Pleas is saying WHEREAS, steadily, through the shut doors. The Year of Voices has come again.*
+---
+EVENT stacks_seal when kindlingDone(ashpit) and sealed(door_shut) and not stacksSealed(crake_stacks)
+(Assert stacksSealed(crake_stacks).)
+---
+SITUATION after-lamb-speaks at taproom
+[id after_lamb_speaks] [when after() and not almanackGone(almanack) and not almanackPrimer(almanack)] *On the nail by the chimney the almanack is reading out the tides for the new year, March, April, May, with enormous satisfaction, to a taproom that has stopped telling it to hush.*
+[id after_lamb_primer] [when after() and not almanackGone(almanack) and almanackPrimer(almanack)] *Every morning at seven, on the nail by the chimney, the almanack says the letters, A to Z, slowly, and Moll Garrow's nephew's little girl says them after it, and on three thousand nails in Calamy so do three thousand other children.*
+[id after_lamb_silent] [when after() and almanackGone(almanack)] *On the nail by the chimney hangs a new almanack, next year's, Doble's, with a woodcut of the sun. It says nothing. Moll Garrow does not look at it.*
+---
+SITUATION after-ashpit at ashpit
+[when after()] *The Ashpit is black and cold, with a great round of ash where the Kindling was. Children are already drawing on it with sticks.*
+---
+SITUATION after-court-advocate at court_hall
+[when after() and rhuleAdvocate(rhule) and sealed(fire_plea)] *In the Court of Pleas there is a new bench, on the plaintiff's side, with a red cushion on it; and behind it, in grey, Hester Rhule, Advocate of Books, with a treatise on sheep at her elbow, waiting for her first cause.*
+---
+SITUATION after-imp-advocate at imp_office
+[when after() and rhuleAdvocate(rhule)] *The UNQUIET VOLUMES box has been taken off the wall. In its place, in a square clear hand: THE IMPRIMATUR KEEPS NO KNIVES. BOOKS MAY APPLY. H. RHULE.*
+---
+SITUATION after-needle-binder at needle_street
+[when after() and rhuleBinder(rhule)] *In the doorway of a binder's shop halfway down Needle Street a woman in a leather apron sits at a frame in the good light, Sewing, saying something under her breath with every pull of the thread. She has very square hands. It is Hester Rhule.*
+---
+SITUATION after-imp-burner at imp_office
+[when after() and rhuleBurner(rhule)] *The UNQUIET VOLUMES box is still on the wall, and full. Behind the counter, through the open door, Hester Rhule sits very straight at her plain table, writing, and does not look up.*
+---
+SITUATION after-stacks-licensed at crake_stacks
+[id after_stacks_licensed] [when after() and sealed(door_licensed)] *At the far end of the back stacks there is a new brass plate on the last bay: LICENSED PASSAGE. ENTERED BY THE CATALOGUE. A. CRAKE, KEEPER. Beside it a ledger on a chain, and a dish of sugared almonds.*
+[id after_stacks_shut] [when after() and sealed(door_shut)] *The back stacks end at the seventh bay, against old stone: the city wall, cold under your hand. There is nothing beyond it at all.*
+---
+SITUATION after-rounds at quad
+[when after() and sealed(read_rounds) and hour(clock) == 6] *At six in the morning the Rounds are kept on the Lyceum lawn, and the students are holding books: each one reading aloud, all at once, a different book, so that the quad sounds like a market; and the proctor walks up and down with the long scroll, ticking.*
+---
+SITUATION after-quennell at quennell_room
+[when after() and sealed(read_asked)] *Over Mrs. Quennell's desk there is a new board in her hand like a row of pins: THE READING HOUSE OF CALAMY. ANY BOOK MAY ASK. READERS SUPPLIED. And a queue, out of the door, of people waiting to be given a book that has asked.*
+---
+SITUATION after-tower at quarles_room
+[when after() and sealed(read_rounds)] *In the room at the top of the Tower of Rounds, Ottoline Quarles sits by the south window with three students on the floor round her, reading aloud to her in turn, and she is correcting their pronunciation of every second word, and smiling.*
+---
+SITUATION after-garret-read at jonquil_garret
+[when after() and housebookGoesHome(housebook) and (byLeave() or unsewing())] *On the chest by Jonquil Annery's bed there is a narrow old book with a brown binding and a hand holding a pen tooled on its spine, open; and Jonquil, propped on his pillows, is reading it, with his finger on the line, slowly, and every now and then the book says something in an old woman's sharp voice, and he laughs until he coughs.*
+---
+SITUATION after-lexicon at chained_room
+[when after() and lexiconFreed(lexicon)] *The iron cage in the corner of the Chained Room stands open. Its padlock lies on the floor, and its three chains. The book that was in it is not there. The students say that something walks the hill at night now, and leaves its pages open on the steps for whoever comes by, and they do not go out after dark.*
+---
+SITUATION after-unsewing-hithe at quay
+[when after() and unsewing()] *The Hithe is loud with books. A ledger in the customs house is arguing with Mr. Sallis. Somebody's Housebook is singing a hymn in a kitchen window. Bet Kettering is shouting at a cookery book that has told her she is boiling her eels wrong.*
+---
+SITUATION after-canto at draft_fields
+[when after() and cantoBegun(canto)] *The Second Canto sits in the Draft-Fields in brown ink to the knee and pencil below, writing its own next line, and crossing it out, and writing it again.*
+---
+SITUATION after-renewed at nave
+[when after() and colophonRenewed(ashpit)] *The great lamp of the Lamp burns, relit from the Kindling as it has been for nine hundred years; and on the heron lectern, beside the Life of Ambery, the Canon has laid a sheet in her own hand: THE KINDLING RHYME, WITH ITS MEANING.*

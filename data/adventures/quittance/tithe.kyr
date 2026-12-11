@@ -1,8 +1,5 @@
 Module quittance "Quittance" {
-  Description "The Great Tithe: the Cinder Ward on Reckoning night, six men with oil and a cart, and five ways the night can go that are not the fire. And the Phoenix's wardens, who come for a company that has made an enemy of the Chief Underwriter.".
-
   Relation titheStopped(group). Relation titheEvacuated(group). Relation wardensPaid(group).
-
   // ── The burners ─────────────────────────────────────────────────────────────────────────────────────────
   Person tithe_burners "the Tithe men" at skelter_room {
     Role "six men with oil-cans, a handcart and a foreman who has done this before". Ancestry human. Calling warrior. Level 3. Numbers 6. Pronouns they.
@@ -15,13 +12,6 @@ Module quittance "Quittance" {
     Lair cinder_ward.
   }
   Initially Assert tolerates(tithe_burners, party).
-  Rule tithe_men_come when watch(clock) >= 1236 and tithePrepared(city) and not titheStopped(city) and not at(tithe_burners, cinder_ward) { Assert at(tithe_burners, cinder_ward). }
-  Rule tithe_men_beaten when (routed(tithe_burners) or dead(tithe_burners)) and not titheStopped(city) { Assert titheStopped(city). }
-  Observe tithe_men_seen at cinder_ward when at(tithe_burners, cinder_ward) and not titheStopped(city) and not burned(cinder_ward) "A handcart stands at the foot of the black chimney with six men round it in the dark, waiting for a clock. The oil-cans are the sort that are sold for lamps, and there are a great many of them. All round the Ward the windows are lit, and nobody has gone to bed.".
-  Observe tithe_stopped_scene at cinder_ward when titheStopped(city) and not burned(cinder_ward) "The Ward is lit and standing. A handcart lies on its side in a pool of lamp-oil that a boy is carefully, one handful at a time, fencing off with ash.".
-  // The Great Tithe stopped, by whichever hand, is one the burn does not happen to.
-  Rule tithe_burn_checks when watch(clock) >= 1248 and titheStopped(city) once { }
-
   // ── Five ways round it ──────────────────────────────────────────────────────────────────────────────────
   Action evacuate_ward "Call the Ward out of its houses, street by street, and stand it on the Cinderwall" at cinder_ward {
     Requires tithePrepared(city) and not titheEvacuated(actor) and not burned(cinder_ward)
@@ -41,43 +31,5 @@ Module quittance "Quittance" {
     Time 30 minutes.
     On success { Assert titheStopped(city). Increase argued(city) by 1. }
     Result "You begin with Candlewick Court and the date. You say the nineteen names, which Skelter has written down. The Ward comes out of its doors to listen, one house at a time, until the whole of the black ground is full, and at the thirty-first name a man in the crowd says, quite quietly, 'That's my brother,' and the foreman puts down his can. 'I never knew the names,' he says. 'He said they were empty.'".
-  }
-  Action turn_the_foreman(actor: group, site: place) "Take the foreman aside, and ask him what his own hearth is" {
-    Speaker tithe_burners.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tithe_burners, site) and tithePrepared(city) and not titheStopped(city).
-    Time 15 minutes.
-    Resolve check(actor, insight, dc_hard).
-    On success { Assert titheStopped(city). }
-    On failure { Retract tolerates(tithe_burners, actor). }
-    Result "He turns his cap over twice. 'A stove,' he says. 'Iron. With a door. My mother had a coal in a tin and the Ordinance took it off her the winter she died, and I held the shovel.' He does not say anything more; he turns the handcart round, and the others, after a moment, push.".
-    Otherwise "'You've a good voice,' says the foreman, not unkindly. 'I've heard it before. It's the voice of someone who doesn't live here.'".
-  }
-
-  // ── The Phoenix's wardens ───────────────────────────────────────────────────────────────────────────────
-  // A company that has made an enemy of the Chief Underwriter is looked for. Three wardens of the Phoenix, blue-coated,
-  // courteous and armed, are sent for it when the threat has been made.
-  Person wardens "three wardens of the Phoenix" at nowhere {
-    Role "three wardens with staves and a warrant". Ancestry human. Calling warrior. Level 3. Numbers 3. Pronouns they.
-    Temperament territorial.
-    Warns "Three men in the Phoenix's blue come through the crowd with their staves held crossways, politely, as one carries a rail. 'You'll be the adjusters,' says the sergeant. 'We've a paper that says you're no longer. It's the Chief Underwriter's. You're to come and discuss it.'".
-    Comes "The sergeant sighs, and the staves come down. 'Don't make us explain it to the Chief,' he says.".
-    Flinches "The wardens withdraw down the Row with dignity, taking their warrant with them, and their sergeant's hat is left behind on the cobbles.".
-    Pleads "'You'll not tell Ottoline,' says the sergeant, sitting down on the kerb. 'She taught my daughter to read.'".
-    Refuge nowhere.
-  }
-  Rule wardens_sent when prewittHardened(party) and hour(clock) >= 8 and hour(clock) < 18 once { Assert at(wardens, row_street). }
-  Action pay_the_wardens(actor: group, site: place) "Pay the wardens' fee for the warrant's inconvenience, and ask them to lose it (12 coin)" {
-    Speaker wardens.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wardens, site) and quantity(actor, gold) >= 12 and not wardensPaid(actor).
-    Time 10 minutes.
-    On success { Decrease quantity(actor, gold) by 12. Assert wardensPaid(actor). Assert tolerates(wardens, actor). Assert at(wardens, nowhere). }
-    Result "The sergeant counts it with his thumb in the palm of his hand. 'The warrant,' he says, 'is a very delicate paper. It has a way of going missing in a wet coat.' He tips his hat, and they go.".
-  }
-  Action ottoline_calls_them_off(actor: group, site: place) "Ask Ottoline to tell the sergeant the warrant is hers to withdraw" {
-    Speaker wardens.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wardens, site) and travelsWith(ottoline, actor) and not wardensPaid(actor).
-    Time 5 minutes.
-    On success { Assert wardensPaid(actor). Assert tolerates(wardens, actor). Assert at(wardens, nowhere). }
-    Result "Ottoline Prewitt steps between you and the staves with her pencil behind her ear and says, in an even voice, 'Sergeant. Whose daughter do you think taught yours her letters?' The staves go up. 'It's not for me to say, miss,' says the sergeant. 'No,' says Ottoline. 'It's for me.' They go back down the Row at a march, not looking round.".
   }
 }

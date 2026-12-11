@@ -5,7 +5,6 @@ Module ombra "The Book of Faces" {
   // Registrar's Rounds lie here: the short pound (Round 5) and the Lock-tax (Round 6). The mage's research (mage.kyr)
   // runs through the Collegium and the Standard Room. A reckoning, a weight and a lock are all things that can be
   // wrong by a little and by a custom; that is the Row's whole morality, and the Row has never been caught at it.
-
   // What a person of the Row makes of the company: the company is met as its face, by day; and at home, by night, as
   // whoever knocks.
   Query ctBare(a: group) means publicHours() and not masked(a).
@@ -13,7 +12,6 @@ Module ombra "The Book of Faces" {
   Query ctNight(a: group) means privateHours() and not masked(a).
   Query ctBurglar(a: group) means privateHours() and masked(a).
   Query ctHeard(a: group) means ctDay(a) or ctNight(a).
-
   // ── Rooms of our own ──────────────────────────────────────────────────────────────────────────────────────────────
   // The Warden lives over his office, the Assessor in the Hall's lodging, and Ashlin over a chandler's: by night the
   // company may knock at each, and by day the stairs are chained.
@@ -27,7 +25,6 @@ Module ombra "The Book of Faces" {
     opening when privateHours() or at(party, ct_assessor_kitchen) "A rope across a doorway behind the rail, and on the rope a card: THE ASSESSOR IS NOT AN OFFICE AFTER THE NINTH BELL.".
   Passage ct_fenn_door "the chandler's stair" is stair between row_street and ct_fenn_room
     opening when privateHours() or at(party, ct_fenn_room) "The chandler's stair beside his shop is shuttered by day: a lodgers' stair, and the lodgers are all at their desks.".
-
   // ── Scenes ────────────────────────────────────────────────────────────────────────────────────────────────────────
   Observe ct_row_day at row_street when publicHours() "Counting Row runs under its arcades with the shutters up and its faces on: Magpies in pairs, Herons with ledgers under their cowls, a Crow reading a bill aloud to a Cockle who is pretending to be deaf. Nobody hurries. Haste, on the Row, is a form of confession. At every door a brass plate says what is done inside and not by whom, and the rain, which respects no Office, comes down the plates in threads.".
   Observe ct_row_night at row_street when privateHours() "At night the Row is shut doors with the sums still audible behind them: a clerk reciting a total to himself in a bare voice, a bolt shot, and from some upper room the small patient ticking of a clock being wound a quarter-turn at a time. Nobody is anybody out here. Behind the shutters everybody is somebody, in a nightshirt.".
@@ -51,14 +48,12 @@ Module ombra "The Book of Faces" {
   Observe ct_coffee_night at coffee_room when privateHours() "The coffee-house at night is a smell and a shape: slates stacked, the urn cooling to a tick, and one price left on the wall that nobody has had the nerve to rub out.".
   Observe ct_kitchen_scene at ct_assessor_kitchen when true "A kitchen from another life, set down in a Hall of Weights: a brick oven too big for the room, a trough, a peel on the wall, a flour-bin with a lid cut to a child's reach. The Hall lodges its Assessor in a suite of eleven rooms with a view of the Standard Room's roof. She has lived, since the Drawing, in this one.".
   Observe ct_fenn_scene at ct_fenn_room when true "A room over a chandler's: bed, stove, one chair, one table under the window, and on it a lamp trimmed low beside a ledger of the cheap sort, open. The room smells of tallow, the cheap kind, which the chandler downstairs sells his lodgers by the stub.".
-
   // ── What the Row keeps ────────────────────────────────────────────────────────────────────────────────────────────
   Kind ct_pound_kind "a copy of the Pound" is gear worth 0 weighing 1 described "A drum of bronze with a ring on its head, the colour of strong tea; the weight of a pound, or near it. On its base the Hall's stamp, a bare oval.".
   Kind ct_loaf_kind "a penny-loaf of the Drip" is gear worth 0 weighing 1 described "A round brown loaf, warm, with a cross cut in its top and the Drip's baker's thumb in the crust. Whether it weighs what it says is a question the Hall of Weights has been asked, and has not been asked in the right way.".
   Kind ct_book_kind "Naomi Ashlin's other book" is gear worth 0 weighing 1 described "A cheap ledger bound in an old recipe-book's boards, so that on the front a faded hand says Ginger Cake for Feast Days. Inside, in a small clerk's hand, every Lock-tax quarter for eleven years, in two columns: the sum the Warden's book says, and the sum it should.".
   Kind ct_key_kind "the strongroom key" is gear worth 0 weighing 0 described "A short iron key, filed down to be small enough to hide in a sleeve, and worn bright where a thumb has held it.".
   Kind ct_clock_kind "a travelling clock that gains" is gear worth 6 weighing 1 described "A brass carriage clock with a cracked glass and a loud, clear tick. It gains eleven minutes a day and has always gained eleven minutes a day, which makes it, a hawker would say, the only honest clock on the Row.".
-
   // ── The Warden of Locks ───────────────────────────────────────────────────────────────────────────────────────────
   // Ser Corvin Lacke has been the Key for eleven months and skimmed the Lock-tax for nineteen years, in the Key or out of
   // it: the Warden of Locks is an Office, but its book has been kept by the same hand since before the mask was
@@ -91,7 +86,6 @@ Module ombra "The Book of Faces" {
   Observe ct_lacke_chain at locks_office when privateHours() and not ct_lacke_gone(lacke) "A line of light under the stair-door at the back; he has not gone to bed.".
   // At home he has no brass to hide in: the company that finds the keyhole's owner in a nightcap knows who he is.
   Observe ct_lacke_bare near lacke when privateHours() and at(lacke, ct_locks_parlour) "Without the brass he is a face you have seen only as a keyhole: Ser Corvin Lacke, plump, well-shaven, with a great deal of forehead, who has the manners to introduce himself as if you had been expected." teaches ct_lacke_face.
-
   // The day register: the Warden of Locks as the Office is met. By day the Office is exact, pious, and never lies in
   // a sentence that has not first been washed.
   Topic ct_lacke_locks with lacke "Ask the Warden how the city's locks are kept" when ctDay(actor) and at(lacke, locks_office) once {
@@ -112,7 +106,6 @@ Module ombra "The Book of Faces" {
   Topic ct_lacke_burglar with lacke "Knock again" when ctBurglar(actor) and at(lacke, ct_locks_parlour) once {
     Says "The clocks tick on the other side of the door. After a time the voice says, with immense weariness, 'You will take your mask off, or you will go away. It is quite simple. I have a window and I am not above it.'".
   }
-
   // The night register.
   Topic ct_lacke_clocks with lacke "Ask him about the clocks" when ctNight(actor) and at(lacke, ct_locks_parlour) once {
     Says "'Forty-one,' he says, 'if you count the one in my pocket, which I do not.' He lifts the candle toward the nearest. 'The Sleeves keep each their own hour, you know. The Concord has no common noon; a common noon would be a common face. So the Row's clocks say one thing, the Drip's another, the Hill's a third, and I have bought, in nineteen years, every honest estimate of the time in Ombra.' He winds one a quarter-turn. 'It is the only form of collecting that has never made me feel clever. I should like to know what hour it is. Only that.'".
@@ -126,7 +119,6 @@ Module ombra "The Book of Faces" {
     Says "The candle does not shake. That is what is terrible: it is as steady as if it were stone. 'I was angry,' he says. 'I said a thing. In the white mask she was a figure of law, and I was a thief in front of her, and it came to me that she was only Ysolde Marrick with a ledger, and I said her name. Aloud. In a chapel, to her face, which was not hers.' He looks at his forty clocks, one by one. 'I have been trying to find the hour it happened. They will not agree on it. Is it not absurd? They will not agree.'".
     On discuss { Assert ct_lacke_cracked(lacke). }
   }
-
   // The five things that can be done to a man in a nightcap who has been found out; each has a different price.
   // 1. Look at him: the clocks are the only part of him that is true (insight).
   Action ct_lacke_read(actor: group, site: place) "Look at what the clocks are for, not what they say" {
@@ -203,7 +195,6 @@ Module ombra "The Book of Faces" {
     Result "'I will tell you what it costs,' he says, 'to be the Key.' He takes the brass mask from the shelf where he keeps it with the clocks and holds it in both hands. 'It costs your name. Not at once. One morning you find you are saying what the Office would say, and then one morning there is nobody to say anything else. You would wear it better; you have a face to come back to.' He puts it into your hands. 'Take it. Say the book was in order, if anyone asks, and I shall say you were a visiting Office, and we shall neither of us be asked to be exact.'".
   }
   Rule ct_key_worn when wears(party, face_key) once says "The Key sits on your face with a faint, particular weight, as a hand does that is not yours. The Row's pavement seems to be one degree more even under it; people look at the keyhole where your mouth is, and look away, and do not quite know why they stand aside." { Increase heat(party) by 1. Increase faceHeat(face_key) by 1. }
-
   // The Key opens what the Key keeps: the strongroom gives way to its wearer without a pick or a clerk.
   Rule ct_key_opens when wears(party, face_key) and state(ct_strong_lock, locked) says "The seal across the strongroom's keyhole, wired by the Office, has the grace to look the other way." { Retract state(ct_strong_lock, locked). Assert state(ct_strong_lock, open). }
   // The default: a man who has not been come to burns what he can, at noon on the sixth day.
@@ -212,7 +203,6 @@ Module ombra "The Book of Faces" {
   Rule ct_lacke_named_end when named(lacke) and ct_lacke_end(lacke) == 0 once says "By dusk the name is in every Sleeve; by the Ninth Bell the Key has been taken off the hook in the Warden's office, where nobody will put it on again. Lacke's debts, Lacke's grudges and Lacke's nineteen years come up the Row after the news like gulls after a net." { Set ct_lacke_end(lacke) to 1. Assert ct_lacke_gone(lacke). }
   Rule ct_lacke_laughed_end when bd_lacke_laughed(party) and ct_lacke_end(lacke) == 0 once says "The Row has had the Wet Stage's lampoon by heart since dinner. The Warden of Locks is described in it as a man who winds forty clocks in order to be late. By evening the Exchange has left a gap about the Key on its floor, a yard wide, in which nobody stands; and a note goes up the stair from the Board: THE WARDEN IS UNWELL, AND WILL BE SO UNTIL FURTHER NOTICE." { Set ct_lacke_end(lacke) to 2. }
   Rule ct_round_lacke when ct_lacke_end(lacke) >= 1 and not roundDone(party, r_lacke) { Assert roundDone(party, r_lacke). }
-
   // ── The Short Pound (Round 5) ─────────────────────────────────────────────────────────────────────────────────────
   // The Drip's bread-market weighs by a copy of the Standard Pound that is an ounce light. The brokers on the Row weigh
   // the millers' flour in against it and pay for fifteen ounces what they sell at sixteen; the Drip's bakers, who bake
@@ -236,7 +226,6 @@ Module ombra "The Book of Faces" {
   Item ct_market_pound "the market's pound" is ct_pound_kind at offstage.
   Item ct_second_pound "the Hall's Second Pound" is ct_true_pound_kind at offstage.
   Item ct_hers_loaf "the Assessor's own loaf" is ct_hers_kind at offstage.
-
   // The Hall of Weights.
   Person assessor "Hanne Orrow" at weights_floor {
     Role "the Assessor of the Pound".
@@ -267,7 +256,6 @@ Module ombra "The Book of Faces" {
     Says "'Weighed a loaf of mine at the Drip's beam,' she says at once, which means she has thought of it for months. 'The same loaf: sixteen here, and whatever it says there. If the beam is right, it says sixteen. Take it, and do not tell the market whose.' She wraps a loaf in a cloth with the quick neatness of a hand that has wrapped ten thousand. 'And do not eat it. It is a witness.'".
     On discuss { Give ct_hers_loaf to actor. }
   }
-
   // Weighing what has been bought, at the Honest Beam, which is free to any mask.
   Action ct_weigh_loaf "Weigh the Drip's loaf on the Honest Beam" at weights_floor {
     Requires ctDay(actor) and holding(actor, ct_loaf_kind) and not knows(actor, ct_loaf_short).
@@ -292,7 +280,6 @@ Module ombra "The Book of Faces" {
     On success { Assert knows(actor, ct_pound_short). }
     Result "Cob sets it in the pan with a flourish, as a man does with someone else's good work, and the bronze drum goes up, and the loaf down, with a thump. 'Seventeen,' says Cob, delighted. 'A pound and an ounce, and a cross on it you could moor a boat to. Whoever bakes this is giving it away.' He does not, you see, hear it. He weighs the loaf again, to enjoy it. The ounce is in his own hook.".
   }
-
   // Getting hold of the two pounds. The Second Pound is the Hall's reserve copy, kept in a case in the Standard Room; the
   // market's, in its net on its hook by the beam.
   Action ct_take_second "Open the Hall's reserve case and take the Second Pound" at standard_room {
@@ -316,7 +303,6 @@ Module ombra "The Book of Faces" {
     Says "She hears you out with no movement at all. 'The Second Pound,' she says, 'is hanging, or it is in your pack. It is not for me to ask which. If it is in the Drip's market, then I have a copy short and a market right, and I can live with a copy short; I have lived with worse. If it is in your pack, it is the Hall's.' She folds her hands. 'I have not noticed anything. I count on Thursdays.'".
     On discuss { Assert ct_assessor_told(actor). }
   }
-
   // The Drip's bread-market. The pound hangs in a net of old twine on a hook by the beam, and is held by Cob Hallard.
   Person ct_cob "Cob Hallard" at bread_market {
     Role "the beam-keeper of the Drip bread-market".
@@ -383,7 +369,6 @@ Module ombra "The Book of Faces" {
     Result "He does not argue. He takes it off its hook and puts it in your hand, and you feel it be an ounce wrong. His face under the domino does not do anything at all. Then, slowly, he takes the Cockle off, and holds it by its string, in the open, in the rain, in front of the whole market, which is in Ombra as near as a man gets to taking off his skin. 'I will walk it to the Hall myself,' he says. 'And I will give the Assessor the pound, and the beam, and my own, and say that I was weighing by it forty years and sold the Drip an ounce short, and I did not know. And then I will put on the right one.' He does, that afternoon. The market is quite silent when he goes by.".
     Otherwise "'My father hung that pound,' says Cob, quietly, 'and he was a man you could set a church by.' He has gone the colour of dough. He will not hear it, and you see that he will not hear it from anyone not wearing the Hall's bronze; and that he will go home and weigh a loaf by it, to be certain.".
   }
-
   // The Hall's way: a Complaint of Short Weight, by a mask in good standing.
   Action ct_complain_proof(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight, with the market's pound laid on the rail" {
     Speaker assessor.
@@ -411,7 +396,6 @@ Module ombra "The Book of Faces" {
     Otherwise "She puts the form back under the rail. 'The Hall does not,' she says, with real pain, 'act on being told it is being asked to act.' You have the sense of a door being closed gently, to spare the hinge.".
   }
   Rule ct_cob_shamed_rule when ct_pound_exposed(party) and not ct_cob_owned(party) once says "In the Drip, at noon, the beam-keeper is seen to take his domino off and look at it for a long time. It is not understood what has been done to him, only that something has, by the Hall, in a form that did not leave a space for his name." { Assert ct_cob_shamed(party). }
-
   // The brokers, who profit by the ounce, and the tallymen, who know it. Squeeze or bluff the one; learn from the others.
   Discovery ct_marl_face "The stout Magpie at the corner table of the Tally Coffee-house is Ambrose Tebbit, the largest grain-broker on Counting Row.".
   Person ct_marl "Ambrose Tebbit" at coffee_room {
@@ -465,7 +449,6 @@ Module ombra "The Book of Faces" {
     On success { Decrease quantity(actor, gold) by 25. Assert ct_fund_given(actor). Retract ct_loaf_dear(bread_market). Assert ct_rain_thanks(actor). }
     Result "They count it twice. Nobody says a word to you, being Faced; but one of them, as you go, puts a hand flat on the slate by the door, over a column headed SOMEBODY, as a woman puts a hand on a child's head. You will be remembered here by what you did and not by anything you wore.".
   }
-
   // The Tally Coffee-house: a Magpie tallyman, who talks.
   Person ct_tally "a Magpie tallyman" at coffee_room {
     Role "a tallyman, with a wet slate". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
@@ -485,7 +468,6 @@ Module ombra "The Book of Faces" {
   Topic ct_tally_cold with ct_tally "Say something to the tallyman" when ctBare(actor) once {
     Says "'Seventeen,' says the tallyman, to the street, in a voice of such neutrality that you are not sure whether it is a price, a remark about the weather, or the cold thing he has to say to the Bare.".
   }
-
   // The hawker of clocks on the Exchange floor, who answers anyone, having never had the luxury of a rule.
   Person ct_hawker "a clock-hawker" at exchange_floor {
     Role "a hawker of second-hand clocks, with a tray round his neck". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
@@ -495,12 +477,9 @@ Module ombra "The Book of Faces" {
   }
   Rule ct_hawker_floor when hour(clock) >= 9 and hour(clock) < 18 and not at(ct_hawker, exchange_floor) { Assert at(ct_hawker, exchange_floor). }
   Rule ct_hawker_home when (hour(clock) >= 18 or hour(clock) < 9) and not at(ct_hawker, offstage) { Assert at(ct_hawker, offstage). }
-
   // The day-four slate: if nothing is done, the Rain-Wives put the arithmetic on the wall of the market, where
   // everyone can read it and nobody is to blame.
   Rule ct_pound_slate at bread_market when day(clock) >= 4 and hour(clock) >= 9 and not ct_pound_true(party) once says "In chalk on the Rain-Wives' door, in the market, someone has written 16, and under it, smaller, 15, and nothing else. The bakers walk by it with their eyes on their feet. Nobody has rubbed it out, and nobody has dared to explain it." { }
-  Rule ct_pound_rides when day(clock) >= 7 and hour(clock) >= 9 and not ct_pound_true(party) once says "The Drip's bread has been light for a year, and cheap, and the Drip has decided, on the whole, to be glad of it. A woman at the end of the Row says that it is not cheating if everyone has agreed not to look. She is, in her way, quite right; and the hook goes on swinging." { }
-
   // ── The Lock-tax (Round 6): the strongroom, the ledger, and Naomi Ashlin ─────────────────────────────────────────────────
   // The Warden's book is kept in the strongroom, in one hand, exact. Naomi Ashlin, his clerk, copies the true sums every
   // quarter into a second book she carries in her sleeve, and signs the false ones. She has been the signing hand for
@@ -525,14 +504,8 @@ Module ombra "The Book of Faces" {
     Greets again "Naomi Ashlin turns a page, or does not.".
   }
   Initially Assert unmaskTeaches(fenn, ct_fenn_face).
-  Rule ct_fenn_office when hour(clock) >= 8 and hour(clock) < 20 and not ct_fenn_leaves() and not at(fenn, locks_office) { Assert at(fenn, locks_office). }
-  Rule ct_fenn_home when (hour(clock) >= 20 or hour(clock) < 8) and not ct_fenn_leaves() and not at(fenn, ct_fenn_room) { Assert at(fenn, ct_fenn_room). }
-  Rule ct_fenn_away when ct_fenn_leaves() and not at(fenn, offstage) { Assert at(fenn, offstage). }
-  Rule ct_fenn_returns when ct_fenn_bolted(fenn) and day(clock) >= ct_fenn_back(fenn) and hour(clock) >= 8 { Retract ct_fenn_bolted(fenn). }
-  Rule ct_calms when hour(clock) >= 8 and hour(clock) < 9 and (ct_fenn_wary(fenn) or ct_fenn_stiff(fenn) or ct_lacke_stiff(lacke)) { Retract ct_fenn_wary(fenn). Retract ct_fenn_stiff(fenn). Retract ct_lacke_stiff(lacke). }
   Observe ct_fenn_bare near fenn when at(fenn, ct_fenn_room) and privateHours() "Without the cowl she is smaller and younger than the Heron: Naomi Ashlin, thirty-four, in a shawl with a pen in her hand, who has, for the first time since the Third Bell, a face that is listening." teaches ct_fenn_face.
   Observe ct_fenn_cowl near fenn when at(fenn, locks_office) and publicHours() and at(lacke, locks_office) "The Heron clerk writes with her left hand and keeps the right in her lap, under the desk, in a fist.".
-
   // The day register: a clerk in a cowl by a Warden's chair says what the Office permits, which is nothing.
   Topic ct_fenn_front with fenn "Ask the clerk about the quarter's receipts" when ctDay(actor) and at(lacke, locks_office) once {
     Says "She does not look up. 'The Warden receives on Tuesdays,' says the Heron, to her ledger, and turns a page she has already turned. Behind you the green chair creaks, a small leather sound. In a room with the Key in it, you understand, nothing a clerk says is hers.".
@@ -559,7 +532,6 @@ Module ombra "The Book of Faces" {
     Result "She reaches for each page with the left hand, always, because the right keeps going to the cuff; and when the cuff rides up, you see the edge of cheap boards, the corner of a small book, a ribbon. She is carrying a second ledger up her sleeve every day of her life. Her fingers close on it each time the green chair creaks, as a hand closes on a bird.".
     Otherwise "She sees you look. The cowl turns, once, with a clerk's great economy, and the sleeve goes back down, and she writes for an hour a column that does not, you suspect, need an hour. Nothing you say to her till tomorrow will find an answer.".
   }
-
   // The night register: a clerk at her own table, with a kettle.
   Topic ct_fenn_polite with fenn "Ask Naomi Ashlin how she comes to be up so late" when ctNight(actor) and at(fenn, ct_fenn_room) and not knows(actor, ct_fenn_copies) once {
     Says "'Work,' she says. She has not asked you to sit. She has not, either, closed the door. 'A clerk's work is only ever caught up the night after the last.' She looks at the book open on the table, and, with a small, practised movement, closes it on her thumb, as if to keep a place. 'Is there something the Office wants, at this hour?'".
@@ -615,16 +587,6 @@ Module ombra "The Book of Faces" {
     Says "'The Warden's key is on the Warden's ribbon,' she says, 'and it was never the only one.' She takes a small iron thing out of the lining of her shawl, worn bright by a thumb. 'This opens the door from the office side. It has been in my sleeve eleven years, and I never once used it, which I have lately begun to think was the point.' She lays it in your hand. 'At noon. Not before.'".
     On discuss { Give ct_strong_key to actor. Assert ct_fenn_gave_key(fenn). }
   }
-
-  // The strongroom lock; picked, or opened with Ashlin's key. By day, with the Warden in his office, it is a bad place to
-  // be found.
-  Thing ct_strong_lock "the strongroom lock" on strongroom_door {
-    State locked blocking "The strongroom's small door is locked, a brass lock the size of a hymn-book, with the Office's seal wired across the keyhole.".
-    State open "The strongroom's small door stands open.".
-    Change pick "Pick the strongroom lock" from locked to open needing lockwork.
-    Change unlock "Unlock the strongroom with Ashlin's key" from locked to open needing ct_strong_key.
-  }
-  Rule ct_caught_in_strongroom when at(party, locks_strongroom) and at(lacke, locks_office) and publicHours() once says "The small door opens behind you. 'The Office,' says the Key, in the keyhole voice, 'does not receive in its strongroom.' The brass face regards you without any expression at all, and a bell is rung, in the office, by someone who has been waiting a long time to ring it." { Increase heat(party) by 2. }
   Action ct_read_ledger "Read the Lock-tax book against its receipts" at locks_strongroom {
     Requires not ct_lacke_burned(lacke) and not knows(actor, ct_ledger_false) and not benighted(actor).
     Time 3.
@@ -633,47 +595,10 @@ Module ombra "The Book of Faces" {
     Result "It is the loveliest book in the city: every column in a single hand, every total exact. That is the first thing wrong with it. In the Sleeve books the owners' slips are pinned beside the sums, and the slips are in a dozen hands, a quarter-penny each; and the sums, after the ninth year, are in a smaller pen, and every quarter comes out a half. A quarter-penny is a quarter-penny. A half is a custom.".
     Otherwise "The figures swim, as figures do in a cell with one candle. You have the sense of having been shown something and of not having seen it. An hour goes by, in which the strongroom does you the courtesy of not minding.".
   }
-  Observe ct_strong_burned at locks_strongroom when ct_lacke_burned(lacke) "On the shelf where the Lock-tax of the last nine years stood, there is a heap of grey flakes, and a smell of leather. Whoever did it was careful not to hurry.".
-  Observe ct_office_empty at locks_office when ct_lacke_end(lacke) >= 1 and not at(lacke, locks_office) and publicHours() "The green chair is empty. On its arm the brass lock is open, and the Key hangs on its peg beside the chair, where a clerk has hung it with a duster over it, as one covers a mirror.".
-
-  // What follows from the Lock-tax's end, for Ashlin and for the Office.
-  Rule ct_fenn_unburdened when ct_lacke_end(lacke) >= 1 and ct_lacke_end(lacke) != 3 and ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn) once says "In the Warden's office a Heron is seen to take the green chair, by right of the Board, for the length of a morning, to see how it feels; and to get up again, and take her own stool, and her own pen. It is understood that she has been offered the desk, and has said she will think." { }
-
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone ct_m_ledger "learned how the Lock-tax is skimmed" worth 25 when knows(party, lacke_taxed).
   Milestone ct_m_pound "put the true Pound back on the Drip's hook" worth 50 when ct_pound_true(party).
   Milestone ct_m_fund "had the Row pay the Drip's farthing" worth 25 when ct_fund_given(party).
   Milestone ct_m_fenn "gave Naomi Ashlin a way to say it that is not a name" worth 50 when ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn).
   Milestone ct_m_lacke "stopped the Warden of Locks' hand in the Lock-tax" worth 75 when ct_lacke_end(lacke) >= 1.
-
-  // ── What became of them ───────────────────────────────────────────────────────────────────────────────────────────────
-  Rule ct_fate_lacke_named when newsHour() and ct_lacke_end(lacke) == 1 once says "Of Ser Corvin Lacke: Named at noon in the Row, with every grudge of nineteen years come up the street after the name like gulls after a net. He has kept the clocks. They are, in the room he has been let, in agreement for the first time: there is only one of them, and it is wrong by eleven minutes." { }
-  Rule ct_fate_lacke_laughed when newsHour() and ct_lacke_end(lacke) == 2 once says "Of Ser Corvin Lacke: laughed off the floor of the Exchange by a lampoon in the Wet Stage's own pen, and gone home on the Board's note that he was unwell. He winds the clocks still. It is said he laughs, sometimes, in the middle of it, alone, like a man hearing a joke told about someone he used to know." { }
-  Rule ct_fate_lacke_fled when newsHour() and ct_lacke_end(lacke) == 3 once says "Of Ser Corvin Lacke: gone from the Row before light on the seventh day with a travelling-trunk, and the stair-door open on forty clocks, which stopped, one by one, over the week, each at its own hour. The last, a gilt heron, struck a quarter to, and did not go on." { }
-  Rule ct_fate_lacke_resigned when newsHour() and ct_lacke_end(lacke) == 4 once says "Of Ser Corvin Lacke: wrote his letter to the Board on the ninth night, with a ribbon on the right thing, and made the Lock-tax good as far as his means ran. He was Spent with his face on. On the tenth morning he was seen in the Collegium, buying a clock that gains eleven minutes a day, and showing it to everyone." { }
-  Rule ct_fate_lacke_key when newsHour() and ct_lacke_end(lacke) == 5 once says "Of Ser Corvin Lacke: has no Office now, and no brass to hide in, and does not appear to know what to do with his face. The Key hangs wherever the Bare keeps it. He sits among forty clocks and is, for the first time in his life, exactly the age on his forehead." { }
-  Rule ct_fate_lacke_unmet when newsHour() and ct_lacke_end(lacke) == 0 once says "Of Ser Corvin Lacke: the strongroom's chimney smoked on the sixth day, and the Key sat the ninth night in its green chair, and the nineteen years went on. He is a man who has not been come to, and has gone on being himself with great punctuality." { }
-  Rule ct_fate_fenn_cowed when newsHour() and ct_fenn_cowed(fenn) once says "Of Naomi Ashlin: left the Row on the day after, with one case, and her mother's ginger-cake book in no one's hands but yours. Nobody could say which coach. The Warden's office has a new Heron, who signs what she is given." { }
-  Rule ct_fate_fenn_free when newsHour() and ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn) and ct_lacke_end(lacke) >= 1 once says "Of Naomi Ashlin: the Board has offered her the desk, and she has said she will think. She has begun to take her cowl off at the door of her own room on her own stair, and to leave the true sums, in a clear hand, on the Warden's desk, with a note: A SUM HAS NO FACE." { }
-  Rule ct_fate_fenn_waits when newsHour() and ct_fenn_yields(fenn) and not ct_fenn_cowed(fenn) and ct_lacke_end(lacke) == 0 once says "Of Naomi Ashlin: she gave the book, and the Key sat on, and she goes in every morning in the Heron, to a green chair with someone in it, and signs. It is worse than before, and also easier. She has stopped hiding the pen." { }
-  Rule ct_fate_fenn_told when newsHour() and not ct_fenn_yields(fenn) and ct_fenn_trust(fenn) once says "Of Naomi Ashlin: she told you what she could, and no more, and goes on copying the true sums into her mother's book at night, a column at a time. She says it is the only form of prayer a clerk is allowed. Someone, she says, sat with her once." { }
-  Rule ct_fate_fenn_unmet when newsHour() and not ct_fenn_yields(fenn) and not ct_fenn_trust(fenn) once says "Of Naomi Ashlin: still the signing hand. She copies, by night, and does not say. She will be the clerk who knew, if it is ever asked, for as long as nobody asks her." { }
-  Rule ct_fate_assessor_exposed when newsHour() and ct_pound_exposed(party) once says "Of Hanne Orrow: she lodged the first Complaint of Short Weight the Hall has accepted in thirty years, over a Mask's name, on a form that did not leave a space for a man. She bakes still, in her own face, at four, and weighs the Drip's bread on Thursdays on the Honest Beam, where it is, now, exact." { }
-  Rule ct_fate_assessor_true when newsHour() and ct_pound_true(party) and not ct_pound_exposed(party) once says "Of Hanne Orrow: the Hall did nothing. The hook corrected itself, the way a tide does, and she wrote 'noted' on a Thursday in her flat bronze hand. She has been seen, on the Drip side of the quay, standing very still before a loaf." { }
-  Rule ct_fate_assessor_untold when newsHour() and not ct_pound_true(party) once says "Of Hanne Orrow: weighs the Drip's bread by hand on Thursdays, fifteen ounces, and has told nobody. She will go on being the woman in the bronze, on a high stool, until she is Spent; and be remembered, at the end of her year, for a very clean beam." { }
-  Rule ct_fate_cob_owned when newsHour() and ct_cob_owned(party) once says "Of Cob Hallard: he walked the pound to the Hall in the rain with his domino in his hand, and was given a new one, with the Hall's stamp, and told it was not his fault. He did not believe it. He weighs the Drip's bread to the ounce now, and shouts the weight out, to show anyone who will look that he is not hiding it." { }
-  Rule ct_fate_cob_shamed when newsHour() and ct_cob_shamed(party) once says "Of Cob Hallard: told by the Hall that he has been mistaken, in a form with no space for his name, and he has been a very quiet man since. His father's pound is a thing he sometimes sits and looks at, in the evenings, in a shop where it hangs in a net on a nail with its stamp taken off." { }
-  Rule ct_fate_cob_swapped when newsHour() and ct_pound_swapped(party) once says "Of Cob Hallard: found the pound true on its hook one morning, and has said nothing about it to anyone, and pats it, from time to time, a little more carefully than he used to." { }
-  Rule ct_fate_cob_mended when newsHour() and ct_pound_true(party) and not ct_pound_swapped(party) and not ct_cob_owned(party) and not ct_cob_shamed(party) once says "Of Cob Hallard: the pound on his hook was seen to in the night by hands he never learned, and he has taken the beam apart twice since, to find what the brokers did to it, and found nothing; he is not a man who will ever know what was the matter, and is the better for it." { }
-  Rule ct_fate_rainwives when newsHour() and ct_rain_thanks(party) once says "Of the Rain-Wives: they kept a column on their door, in chalk, headed SOMEBODY, for the Bare who put twenty-five coin on their board and would not be told what face to be thanked in; and they will not rub it out, whoever it was." { }
-  Rule ct_fate_cob_unmet when newsHour() and not ct_pound_true(party) once says "Of Cob Hallard: he pats the market's pound on its hook, and weighs the Drip's bread by it, to the last loaf, and not a loaf has gone out under; he believes it to the end." { }
-  Rule ct_fate_marl_paid when newsHour() and ct_marl_paid(party) and ct_fund_given(party) once says "Of Ambrose Tebbit: paid twenty-five coin for his weather, and saw it, in chalk, in the Drip's bakers' column, headed SOMEBODY. He eats his cake at the corner table of the Tally with a certain care, as of a man who has had a lesson in what a farthing is for." { }
-  Rule ct_fate_marl_kept when newsHour() and ct_marl_paid(party) and not ct_fund_given(party) once says "Of Ambrose Tebbit: paid his twenty-five and did not forget whom to. A note went round the Row, with no hand, about a Bare who took the Exchange's coin; and the Drip's loaf is a farthing dearer by the Hall's order, and the Drip knows nothing of him." { }
-  Rule ct_fate_marl_bluffed when newsHour() and ct_marl_bluff_won(party) once says "Of Ambrose Tebbit: saw to the hook by morning, and said nothing, and was never named, and has been, ever since, a little too polite to you in any street." { }
-  Rule ct_fate_marl_rides when newsHour() and not ct_pound_true(party) once says "Of Ambrose Tebbit: weighs the millers' flour in against the Drip's pound, an ounce on the pound, as he has for ten years. He calls it weather, and believes, with great sincerity, that it is." { }
-  Rule ct_fate_marl_lost when newsHour() and ct_pound_true(party) and not ct_marl_paid(party) and not ct_marl_bluffed(party) once says "Of Ambrose Tebbit: lost his ounce to nobody he could name, and has had to find another weather. He is said to have opened a dispute with the sky." { }
-  Rule ct_fate_drip_dear when newsHour() and ct_loaf_dear(bread_market) once says "Of the Drip's bread: a loaf is a penny and a farthing by the Hall's own beam, and the Drip says that it was cheaper to be cheated. It says so in the Drip's way, which is to bake very well, and to charge for it." { }
-  Rule ct_fate_drip_paid when newsHour() and ct_pound_true(party) and not ct_loaf_dear(bread_market) once says "Of the Drip's bread: a loaf is a penny, to the ounce, and sixteen; and nobody in the Sleeve can say who has paid the difference, and a column in chalk on the Rain-Wives' door says SOMEBODY." { }
-
-  // ── END ──
 }

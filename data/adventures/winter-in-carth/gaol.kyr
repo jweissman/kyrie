@@ -85,7 +85,6 @@ Module gaunt "A Winter in Carth" {
   Rule hern_dies_told when hernDead(hern) and inTown() and not spread(hern_dies_told)
     says "At midnight the tenor bell of the Minster rings the Fast in over the city, one stroke, and then another, and the masks come off all over the Middle Town. In the Consistory gaol, in the warmest room he had slept in since he was a boy, Ninian Hern is dead, of the night he gave a child at Carth, with his feet to the fire. The serjeant who finds him says he looked pleased." { Assert spread(hern_dies_told). }
   Entity hern_dies_told: fact "Hern dead".
-
   // ── The rescue ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Hal Metcalfe, a printer's apprentice and Hern's loudest follower, means to be under the gaol window at eleven on
   // Fastens' Eve with a ladder and a file. Prudence Garth, who listens to Hern on the Steps and believes him, has been
@@ -129,13 +128,6 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert rescueOff(hal). }
   }
   Rule pru_informs when informs(prudence) and eveDay() and hour(clock) >= 20 and not informed(prudence) and not rescueOff(hal) and not hernFled(hern) and hernGaoled(hern) { Assert informed(prudence). Retract informs(prudence). }
-  // The serjeants: at the window from half past ten, if they were told.
-  Person serjeants "the Consistory's serjeants" at limbo {
-    Role "two serjeants of the Consistory in grey, with staves, waiting in the shadow of the lane". Ancestry human. Calling commoner. Level 1. Numbers 2. Pronouns they.
-    Temperament territorial.
-    Warns "Two men in the Consistory's grey step out of a doorway in Gaol Lane with staves. 'In the Consistory's name,' says the elder, without much interest. 'Whoever's for the window, go home. It's Fastens' Eve. Nobody wants this.'".
-    Pleads "The serjeants back off down the lane, one helping the other. 'Fastens' Eve,' says the elder. 'We never saw a thing.'".
-  }
   Rule serjeants_wait when informed(prudence) and eveDay() and hour(clock) >= 22 and at(serjeants, limbo) and able(serjeants) and not routed(serjeants) { Assert at(serjeants, gaol_lane). }
   Rule serjeants_go when (not eveDay() or hour(clock) < 22) and at(serjeants, gaol_lane) { Assert at(serjeants, limbo). }
   Rule hal_comes when eveDay() and hour(clock) >= 23 and not rescueOff(hal) and not halTaken(hal) and hernGaoled(hern) and not hernFled(hern) and not hernDead(hern) { Assert halHere(hal). Assert at(hal, gaol_lane). }
@@ -152,12 +144,5 @@ Module gaunt "A Winter in Carth" {
     On success { Assert barsOut(hern). }
     Result "Up the ladder with the file, the lane below full of masks going by who see nothing because it is Fastens' Eve: lead dug out of the stone, a bar bent back, and another, until there is a hole a thin old man could go through. Inside, by the fire, Hern is sitting on the bed with his hands on his knees, looking at the hole.".
   }
-  Rule hern_comes_out when barsOut(hern) and hernWillLive(hern) and not hernHeardHawise(hern) and not hernFled(hern)
-    says "Hern looks at the hole for a long time. Then he gets up, and buttons the Penitentiary's grey coat up to the neck, and comes to the window, and puts one bare foot through it, and then the other. 'I'd thought I'd go out of the Gate of Ash,' he says, on the ladder, 'like a man in a story.' He comes down into Gaol Lane among the masks. 'This is a better story. Nobody'll believe it.' Hal Metcalfe takes one arm and you take the other, and the three of you go down to Bow Gate and out through the Row, and nobody stops anybody, because it is Fastens' Eve; and at the Fell Gate, which is never shut, he stops, and shakes your hand for the last time, and goes off into the Levels on his bare feet in the dark, toward the fell and the drovers' road, with Hal beside him carrying the ladder for no reason." {
-    Assert hernFled(hern). Assert escapedWindow(hern). Retract hernGaoled(hern). Assert at(hern, limbo). Assert at(hal, limbo). Retract halHere(hal).
-    Assert at(party, fell_gate). }
   Relation escapedWindow(group).
-  Rule hern_stays_in when barsOut(hern) and not hernFled(hern) and not hernRefusedWindow(hern) and (not hernWillLive(hern) or hernHeardHawise(hern))
-    says "Hern looks at the hole, and at the night through it, and does not get up. 'No,' he says. 'Thank you, Hal. Thank you.' He comes to the window and puts his hand through and pats Hal's face, on the ladder. 'I didn't walk forty miles to go out of a window. Put the bars back, if you can, and go home, and be at the Minster on Wednesday.'" {
-    Assert hernRefusedWindow(hern). Retract halHere(hal). Assert at(hal, limbo). }
 }

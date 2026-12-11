@@ -60,8 +60,9 @@ export class SceneRaise {
       // Whom its pages are with, and whom its lines cue (CAPTAIN. for Captain Morrow, kept Kyr).
       const cued = [...x.scene.matchAll(/^([A-Z][A-Z' -]*[A-Z])(?= ?\(|\.|:)/gm)]
         .flatMap(m => names.speaker(m[1]!)?.id ?? []);
+      const used = names.cast.filter(n => new RegExp(String.raw`\b${n.id}\b`).test(x.scene)).map(n => n.id);
       const kept = [...new Set([...[...x.scene.matchAll(/^(?:SCENE|SITUATION) \S+ with (\w+)/gm)].map(m => m[1]!),
-        ...cued])]
+        ...cued, ...used])]
         .filter(id => !paged.has(id)).flatMap(id => {
           // A person, or a group the Kyr declares as an entity (tallow's `Entity elland: group "Tib Elland"`).
           const n = names.cast.find(c => c.id === id)?.name

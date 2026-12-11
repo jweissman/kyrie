@@ -1,0 +1,48 @@
+---
+id: corrow
+title: Let One Remember
+description: The Emptied Well: the Registry, the Ruined Ring, the Glass Floor, the Underfloor, the low road and the Seam.
+---
+EVENT goes_below when at(party, ?p) and below_registry(?p) and not below(party)
+(below) (Set wentDown(party) to watch(clock).) (no longer backByStair)
+---
+EVENT comes_up_stair when below(party) and at(party, fourth_gate)
+(no longer below) (backByStair)
+---
+// Up out of the Wendhead pool, or by the ropes, the Registry never closes the line.
+EVENT up_another_way when below(party) and at(party, ?p) and above_ground(?p)
+(no longer below) (unclosed)
+---
+EVENT swarm_comes when at(party, diggings) and capable(party, light) and state(swarm, drifting)
+(swarm is gathering)
+---
+EVENT swarm_breathed when at(party, diggings) and state(swarm, gathering) and capable(party, light) and not shuttered(party)
+(Assert strikes(glass_breath, party).)
+---
+EVENT swarm_settles when state(swarm, gathering) and not at(party, diggings)
+(swarm is drifting)
+---
+EVENT unshutter when shuttered(party) and not at(party, diggings)
+(no longer shuttered)
+---
+EVENT air_gives_out when at(party, ?p) and airless(?p)
+(Assert strikes(no_air, party).)
+---
+SITUATION root-scene at root
+*The Root: the oldest galleries of the Commonplace, low and wet, their flowstone grown for ten thousand years. Water moves across the walls in patterns, slowly, and stops, and moves again, like a hand writing and rubbing out.*
+---
+SITUATION bright-scene at bright_galleries
+*The bright galleries of the Commonplace, where six centuries of the March laid their weddings and wills in the wet stone. They are blank. You lay a hand on the wall and feel cold calcite and nothing else, gallery after gallery.*
+---
+// The Seam.
+SITUATION seam-scene at seam
+*A domed chamber thirty metres across, half filled with a still lake. A pillar of stone rises from the water, and on it sits a cup of calcite shaped around something that is not there: a hollow the size of a child's fist, with nine faces. The walls are flowstone, banded, every band laid by a keeper who stood here.*
+---
+EVENT lights_again when lightsOut(party) and not at(party, seam)
+(no longer lightsOut)
+---
+SITUATION seam-stirred at seam
+[when unsaidStirred(corrow)] *The lake steams without heat. When the light flickers, the far wall is not always there.*
+---
+THING seam_wall: the wet flowstone of the Seam, at seam is scenery
+DRIPPING. The wall streams with water, cold and slow.

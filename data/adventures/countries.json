@@ -719,6 +719,14 @@
     "talk": "The proclamation of the Grand Tour at Sennet still hangs where travellers will see it, curling at the corners. The word up the coast road is that the Tour is settled, one way or another, and nobody tells it the same way twice.",
     "told": "{keeper} hears you out, all of it, from the coast road to the Door of Doors, and once, at the part about the hill, puts down the glass. 'We heard some of it,' {keeper} says then. 'Up the coast road. Not the half.' {keeper} takes the proclamation down, and folds it in four, and puts it behind the bar with the things worth keeping."
    },
+   "herald": {
+    "scenario": "factors.scenario.json",
+    "exports": [
+    "cavel",
+    "bell_borrowing",
+    "bell_road"
+    ]
+   },
    "covers": [
     "meadow",
     "fen",
@@ -1102,6 +1110,14 @@
    "heard": "East along the sea-bank lies Quillet on the washes, an eel town under a sea higher than its fields. Its church tower has no bell, and its bell-founder no metal. The Rì's succession is open as the Ash advances. Perpetua Sount says the missing bell matters more than a claimant's seal.",
    "skyline": "a church tower with no bell over flat shining washes, and the sea above them",
    "far": "an eel town under a sea higher than its fields has a bell-founder and no bell",
+   "herald": {
+    "scenario": "factors.scenario.json",
+    "exports": [
+     "cavel",
+     "bell_borrowing",
+     "bell_road"
+    ]
+   },
    "lead": {
     "seen": "A bell-founder's wagon stands on {heart} with an empty mould on it. Its driver is asking at every door for old bronze.",
     "ask": "merchant",
@@ -2095,6 +2111,51 @@
     "about": "the wedding perry",
     "says": "'Gorsedown perry,' says {who}. 'There is a wedding over the Skirl. The only bridge is one the cantor sings up out of the wind, and this year it came up thin.'",
     "aim": "Go south to Gorsedown, on the lip of the Skirl."
+   }
+  },
+  {
+   "id": "borrowedbell",
+   "province": true,
+   "late": true,
+   "bundle": "borrowedbell/placed.json",
+   "entry": "road",
+   "marker": "mara",
+   "side": "east",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fen",
+    "wood"
+   ],
+   "name": "Bell Landing",
+   "topic": "Bell Landing, where a bell sounds from an empty belfry",
+   "terrain": "marsh",
+   "rumour": "'East, past the alder road,' says {keeper}, 'there is a market at Bell Landing where a bell sounds every sunset though no bell hangs in the tower. Mara Venn, a barefoot novice from the old priory, is asking who borrowed the pieces.'",
+   "heard": "East at Bell Landing a bell sounds at sunset from an empty belfry, and a novice of the drowned priory has come to collect what the town borrowed.",
+   "skyline": "a low belfry over wet alder, with no bell in its open arch",
+   "far": "a bell rings from a belfry with nothing hanging in it",
+   "herald": {
+    "scenario": "factors.scenario.json",
+    "exports": [
+     "cavel",
+     "bell_borrowing",
+     "bell_road",
+     "cavel_returns",
+     "cavel_keeps"
+    ]
+   },
+   "lead": {
+    "seen": "A copyist's wet rubbing hangs on the shrine's rail: one curved tooth and a seven-pointed star, marked EAST.",
+    "ask": "priest",
+    "about": "the bell-mark rubbing",
+    "says": "'Bell Landing, on the alder way east,' says {who}. 'Mara Venn has gone there to name every piece of a bell her priory lent.'",
+    "aim": "Follow the old priory way east to Bell Landing."
    }
   }
  ]

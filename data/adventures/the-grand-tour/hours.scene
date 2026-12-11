@@ -1,0 +1,29 @@
+---
+cast: watch (the Watch of the Remainder)
+id: sennet
+title: The Grand Tour
+description: The black square in the Nexus floor, which three keys open; the shaft under it; the Slack, where the count has a pause; and the ship that lies in the pause.
+---
+SITUATION fellows-at-square at nexus
+[id fellows_at_square] [if black_square is sealed] [when squareTalk(sennet_bay)] *Two Fellows of the Collegium of Measures are sitting on the floor of the Nexus a respectful distance from the black square, not touching it, and not leaving.*
+[id nexus_open] [if black_square is unsealed] *The black square stands open in the Nexus floor, and a pale light comes up out of it onto the Door of Doors, which does not seem to mind.*
+---
+SITUATION slack-shaft-scene at shaft_head
+*The foot of a very long stair. The light here has no source: it is level, pale and shadowless, like the light inside a page. The walls are the black metal of the square, ruled with fine lines at a spacing that your eye keeps trying to read as writing, and above, a great way up, a square of ordinary gold lamplight.*
+---
+SITUATION slack-quay-scene at hours_quay
+[id slack_quay_scene] *A quay of black metal under a ruled sky: not stars, lines, pale on pale, ruling the dome from edge to edge and very slowly sliding. There is no water. Where the water should be there is a level surface of something like slack tide, still, bright and without depth, in which the ruled sky is reflected exactly, so that you seem to stand on the lip of a second sky.*
+[id quay_ship] [if remainder is at hours_quay] *A ship lies against the quay. She is long and low and the colour of old paper, with a single mast and sails that are not cloth; and along her side, in marks no one reads, and under them in Aenean capitals, a name: RELIQUA.*
+[id quay_gone] [unless remainder is at hours_quay] *The quay is bare. A ring in it, big as a wheel, has had a rope on it recently.*
+---
+SITUATION rem-deck-scene at rem_deck
+*The deck is level metal, scoured, with a round-edged mast rising from the middle of it and a deck-bell hanging from the mast by a cord of something that is not rope. The rail is waist high and warm. There are marks on it, notches, rows and rows, and the rows are in elevens.*
+---
+SITUATION rem-count-scene at rem_count
+*A round room, low, with a table in the middle of it, and on the table a set of rods and beads and slates, arranged by hand and re-arranged, with the drudged patience of something that is always being corrected. On the wall a great ruled chart, and on the chart a single pin, and the pin is not moving.*
+---
+SITUATION rem-watch-scene at rem_watch
+*The crew live here: twenty-odd bunks in tiers, the bedding patched and patched, a long table, a stove that does not burn anything, a slate on which each day's tally is chalked and then wiped to chalk again. There are children's drawings pinned over one bunk, of people on a shore. Nobody in the drawings has a face.*
+---
+SITUATION rem-hold-scene at rem_hold
+*The hold is lit from the floor. It is not a large hold, and it is not full: it is, you think, the right size for what is in it. Racks and cages and sealed jars and long locked chests, each with a card. The cards are in a hand that has been copied and copied. REMAINDER, each says, and a number.*

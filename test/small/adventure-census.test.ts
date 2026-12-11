@@ -15,7 +15,7 @@ describe('the corpus in the reference hex', () => {
   for (const seed of AdventureCensus.seeds) {
     it(`${seed}: placed, in the hex, near, findable and open no fewer than kept`, async () => {
       const now = await AdventureCensus.placed(seed, NodeBundleSource.shared);
-      expect(now.corpus).toBe(58);
+      expect(now.corpus).toBe(59);
       for (const count of AdventureCensus.counts) {
         expect([count, now[count]]).toEqual([count, Math.max(now[count], ledger[`adventure-census.${seed}.${count}`]!.value)]);
       }

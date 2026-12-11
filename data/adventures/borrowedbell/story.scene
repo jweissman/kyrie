@@ -1,0 +1,88 @@
+---
+id: borrowedbell
+title: The Borrowed Bell
+description: The first keeper, the bell-market and a promise that has outlived the harvest it was made for.
+cast: mara (Mara Venn)
+claims: the loan (The borrowed bell-fragments must be returned to the priory when the people who borrowed them are ready; held by Mara Venn, firmly)
+facts: the bell-mark (A curved tooth beside a seven-pointed star marks a piece of the borrowed bell)
+---
+## Glossary
+the loan is heard: heardOf(you, loan)
+the shard is set: state(bell_shard, set)
+the shard is loose: state(bell_shard, loose)
+the shard is carried: state(bell_shard, carried)
+you saw Cavel's rubbing: knows(you, bell_borrowing)
+you heard the old road: knows(you, bell_road)
+the new promise is sworn: promiseRenewed(you)
+the shard has a witness: shardNamed(you)
+the market is left to choose without a witness: marketLeft(you)
+Mara has chosen: maraChosen(you)
+Mara has laid down the duty: maraReleased(you)
+Mara keeps the duty: maraKeepsDuty(you)
+---
+SITUATION road-scene at road
+*The road comes down through wet alder to Bell Landing. At sunset a bell sounds from the empty belfry. Nothing hangs there but rain.*
+---
+SITUATION market-scene at square
+*A market square of black stones and empty stalls. A thumb-sized piece of green bronze is mortared into the threshold of the weighing house. Every door on the square is shut toward it.*
+[when you heard the old road] *Cavel's direction was exact: the green mark lies one turn off the priory road, under a market threshold.*
+---
+PERSON mara: Mara Venn, at square
+Role "the last novice of the drowned priory". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+GREETS:
+*Mara Venn stands barefoot in the market with a folded scrap of vellum under one arm.*
+MARA. The bell rang from nine different thresholds. Only this one rang back at me.
+---
+SCENE market-talk with mara
+> [id ask_loan] [once] Ask Mara Venn what was borrowed
+MARA. One bell, nine pieces. My sisters lent them through a famine so each family could hold one thing in place.
+*She touches the weighing house with two fingers.*
+MARA. This piece holds the market's rule: no keeper in the chair may alter its measures.
+(you hear the loan)
+> [id ask_return] [when the loan is heard] [once] Ask Mara what happens if the shard comes out
+MARA. The measures change. The promises go back to folk. So does the cheating.
+*She opens the scrap of vellum. Half of the names on it have been cut away.*
+MARA. I will take the shard if the town says what stands in its place. I will not carry away an answer it has not chosen.
+> [id witness_mark] [when the loan is heard] [once] Copy the bell-mark with Mara, and put your name under hers
+MARA. Tooth, star, threshold. A person must be able to say later what was taken and why.
+*She gives you the charcoal. You put your name under hers.*
+(the shard has a witness)
+> [id name_borrowing] [when you saw Cavel's rubbing and you heard the old road] [once] Show Mara the bell-mark from Cavel's rubbing
+MARA. Cavel kept the tooth wrong, but the star agrees. He sent the way onward before he sent the truth.
+*She writes the market and the threshold on the vellum.*
+(the shard has a witness)
+> [id renew_measure] [when the shard is loose and the shard has a witness] Promise to call a weighing before the next market, with witnesses from every stall
+MARA. That is a start, not a cure.
+*She makes a mark on the vellum.*
+(the new promise is sworn)
+> [id mara_release] [when the new promise is sworn and not Mara has chosen] Tell Mara the living witness must not belong to the priory for ever
+MARA. I have spent all my life being the person who remembers to come back.
+*She folds the last blank corner of the vellum.*
+MARA. Then I should like to know what happens when I do not.
+(Mara has chosen) (Mara has laid down the duty)
+> [id mara_duty] [when the new promise is sworn and not Mara has chosen] Ask Mara to carry the duty until all nine fragments have new keepers
+MARA. That is the work I know. It is not the same as believing it holy.
+*She opens the vellum to the next page.*
+MARA. I will carry it while it can still be handed on.
+(Mara has chosen) (Mara keeps the duty)
+> [id leave_market] [when the shard is loose] [once] Leave the market to find its new measures without a common witness
+MARA. You have removed the market's rule. You have not made another.
+*She folds the vellum, but does not stop you.*
+(the market is left to choose without a witness)
+> [id seat_reflection] [when the new promise is sworn] [once] Ask Mara Venn what a returned bell teaches a king
+MARA. A promise kept beyond its season becomes debt. Whoever uses it must say what sustains it.
+*She closes the vellum around the shard.*
+(learn seat_witness)
+---
+SITUATION priory-scene at priory
+*Below the old priory the landing stones descend into black water. There is no belfry to see, but a round foundation waits under the surface.*
+[when the shard is carried] *On the water, ripples arrive from eight directions and make one low circle.*
+---
+ENDING bell_restored: The Bell Goes On when the shard is carried and the new promise is sworn and Mara has laid down the duty
+*Bell Landing keeps its market by a written promise witnessed in the square. Mara takes the shard to the drowned landing. Then she leaves the empty vellum on the steps and walks toward the road without asking permission of any dead sister. Eight other thresholds are still answering at sunset.*
+---
+ENDING bell_duty: The Witness Goes On when the shard is carried and the new promise is sworn and Mara keeps the duty
+*Bell Landing keeps its market by a written promise witnessed in the square. Mara ties the shard into her vellum and starts east for the next keeper. She has chosen the duty, but now every town knows the page on which it is handed over.*
+---
+ENDING bell_left: The Promise At The Threshold when the market is left to choose without a witness
+*The market has its irregular measures back and no common rule. The weighing house stays shut while its folk argue, loudly enough at last to be heard from the priory road.*

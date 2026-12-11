@@ -55,7 +55,6 @@ Module hume "Half the Hive" {
     Result "You go up the old grey comb with your knife in your teeth, careful where you put your hands and feet, because the hands and feet are not all wax; and the white comb comes away under your knife in one sheet, light as paper.".
     Otherwise "Halfway up, the grey comb crumbles under your foot like stale bread, and you come down among the capped, hard.".
   }
-  Rule white_cut when state(white_comb, cut) and not whiteTaken(party) { Assert whiteTaken(party). Give white_slab to party. }
   Relation whiteTaken(group).
   Item white_slab "a slab of white comb" is white_wax at limbo.
   Initially Assert suits(gallow_heart, listening). Initially Assert suits(gallow_heart, pushing). Initially Assert suits(gallow_heart, prodding).

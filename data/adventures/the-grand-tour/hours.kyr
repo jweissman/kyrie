@@ -1,6 +1,4 @@
 Module sennet "The Grand Tour" {
-  Description "The black square in the Nexus floor, which three keys open; the shaft under it; the Slack, where the count has a pause; and the ship that lies in the pause.".
-
   // ── What this is ────────────────────────────────────────────────────────────────────────────────────────────────
   // The Aeneans' House of Doors was built over the top of something they found: a square of black metal, flush with the
   // Nexus floor, that hums, and has no handle. Nobody in the House has opened it, and the House has had no wish to ask
@@ -14,7 +12,6 @@ Module sennet "The Grand Tour" {
   Initially Assert state(black_square, sealed).
   Relation squareRead(group). Relation squareMeasured(group). Relation squareVouched(group).
   Relation squareTalk(place). Measure inkDay(place).
-
   // 1. The reading. A line of Aenean capitals, cut in later, and under it a longer row of marks that are not Aenean.
   Action read_by_lore "Read the line cut on the black square" at nexus {
     Description "Aenean capitals, much worn, and under them a row of marks older than the Aeneans' letters.".
@@ -37,8 +34,6 @@ Module sennet "The Grand Tour" {
     On success { Decrease quantity(actor, gold) by 30. Assert squareRead(actor). Assert squareTalk(sennet_bay). }
     Result "Two young Fellows with ink on their cuffs and a manner of enormous tact copy the plate on their knees for a day and a night, and read it out to you at dawn in a way that shows they have read it to each other all night. HORARIUM. They do not say what they think it is. They look at you as people look at the person who has just told them that a door in their own house leads somewhere.".
   }
-  Observe fellows_at_square at nexus when squareTalk(sennet_bay) and state(black_square, sealed) "Two Fellows of the Collegium of Measures are sitting on the floor of the Nexus a respectful distance from the black square, not touching it, and not leaving.".
-
   // 2. The measure. The square is cut with a scale along its edges: a unit the House has never used.
   Action measure_by_rod "Lay the dyke-reeve's rod along the edge of the black square" at nexus {
     Description "A rod of black wood shod in notched bronze, from a dale in the north.".
@@ -65,7 +60,6 @@ Module sennet "The Grand Tour" {
     Result "You go along the edge a notch at a time, with your fingers, and your breath smoking, for the better part of a day, and come at the end to a number you can trust.".
     Otherwise "The plate bites. You come away with your hands white to the wrist and a number you do not believe.".
   }
-
   // 3. The standing. The square will open to a keeper, or to anyone a keeper's House vouches for. It does not care which House.
   Action vouch_by_writ "Say the keeper's formula over the black square, from the Prefect's writ" at nexus {
     Description "NON DOMINIUM SED CUSTODIA. A keeping is not an ownership; whoever claims one in the formula is heard.".
@@ -97,7 +91,6 @@ Module sennet "The Grand Tour" {
     On success { Assert squareVouched(actor). }
     Result "Perrin Halyard kneels by the black square on his one good knee and lays his hand flat on it, and says in the tone of someone introducing a friend: 'It's all right. They're with me.' The hum changes, so that for a moment you hear it as music. 'I've been saying that to the plaque in the Undercroft for a week,' Perrin says. 'I think it's the right grammar.'".
   }
-
   Action open_the_square "Open the black square" at nexus {
     Description "A reading, a measure, and a standing. All three, and the plate will turn.".
     Requires state(black_square, sealed) and squareRead(actor) and squareMeasured(actor) and squareVouched(actor).
@@ -106,8 +99,6 @@ Module sennet "The Grand Tour" {
     Result "You lay your hands on the square where the notches meet. It does not open as a door opens. It stops being a floor. A line of light runs round its four edges like the line round a page when the page is held up to a lamp, and the square swings down and away, and under it a black stair goes down into a pale and level light. The hum has stopped. In the quiet you can hear, from a very long way below, the sound of a ship's bell being struck, once, and then again, exactly eleven times.".
   }
   Passage square_way "the black stair" is shaft between nexus and shaft_head opening when state(black_square, unsealed) "".
-  Observe nexus_open at nexus when state(black_square, unsealed) "The black square stands open in the Nexus floor, and a pale light comes up out of it onto the Door of Doors, which does not seem to mind.".
-
   // ── The Slack ────────────────────────────────────────────────────────────────────────────────────────────────────
   Place slack "the Slack" is plane.
   Place slack_region "the Slack" is region within slack.
@@ -126,13 +117,4 @@ Module sennet "The Grand Tour" {
   Passage rem_hold_way "the hold hatch" is ladder between rem_deck and rem_hold.
   Passage rem_gangway "the Remainder's gangway" is steps between rem_deck and hours_quay opening when at(remainder, hours_quay) "".
   Passage rem_gangway_out "the Remainder's gangway on Mechanus" is steps between rem_deck and outer_mechanus_threshold opening when at(remainder, outer_mechanus_threshold) "".
-
-  Observe slack_shaft_scene at shaft_head when true "The foot of a very long stair. The light here has no source: it is level, pale and shadowless, like the light inside a page. The walls are the black metal of the square, ruled with fine lines at a spacing that your eye keeps trying to read as writing, and above, a great way up, a square of ordinary gold lamplight.".
-  Observe slack_quay_scene at hours_quay when true "A quay of black metal under a ruled sky: not stars, lines, pale on pale, ruling the dome from edge to edge and very slowly sliding. There is no water. Where the water should be there is a level surface of something like slack tide, still, bright and without depth, in which the ruled sky is reflected exactly, so that you seem to stand on the lip of a second sky.".
-  Observe quay_ship at hours_quay when at(remainder, hours_quay) "A ship lies against the quay. She is long and low and the colour of old paper, with a single mast and sails that are not cloth; and along her side, in marks no one reads, and under them in Aenean capitals, a name: RELIQUA.".
-  Observe quay_gone at hours_quay when not at(remainder, hours_quay) "The quay is bare. A ring in it, big as a wheel, has had a rope on it recently.".
-  Observe rem_deck_scene at rem_deck when true "The deck is level metal, scoured, with a round-edged mast rising from the middle of it and a deck-bell hanging from the mast by a cord of something that is not rope. The rail is waist high and warm. There are marks on it, notches, rows and rows, and the rows are in elevens.".
-  Observe rem_count_scene at rem_count when true "A round room, low, with a table in the middle of it, and on the table a set of rods and beads and slates, arranged by hand and re-arranged, with the drudged patience of something that is always being corrected. On the wall a great ruled chart, and on the chart a single pin, and the pin is not moving.".
-  Observe rem_watch_scene at rem_watch when true "The crew live here: twenty-odd bunks in tiers, the bedding patched and patched, a long table, a stove that does not burn anything, a slate on which each day's tally is chalked and then wiped to chalk again. There are children's drawings pinned over one bunk, of people on a shore. Nobody in the drawings has a face.".
-  Observe rem_hold_scene at rem_hold when true "The hold is lit from the floor. It is not a large hold, and it is not full: it is, you think, the right size for what is in it. Racks and cages and sealed jars and long locked chests, each with a card. The cards are in a hand that has been copied and copied. REMAINDER, each says, and a number.".
 }

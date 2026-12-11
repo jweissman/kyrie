@@ -1,6 +1,4 @@
 Module quittance "Quittance" {
-  Description "The Scuttled Barge: the Prudent Margaret sunk at the Mere Wharf, two salvor crews, a calm owner, an adjuster who has been paid, a girl in a cellar; and the hatch of the diving-bell, the Reach's way down to the Sunk City.".
-
   // ══ THE SCUTTLED BARGE (prefix bg_) ═════════════════════════════════════════════════════════════════════
   // Truth: the Margaret was holed from inside by her owner to hide a passenger, Kitty Spratling of the Bare Wards,
   // a girl of twelve sent out of the Wards in the hold the week before an Appointed block burned. Mr Orpwood of the
@@ -9,15 +7,12 @@ Module quittance "Quittance" {
   // eighty-nine jars under a tarpaulin. The call is Orpwood's, at noon on day 2; the cargo is auctioned at noon on
   // day 4; Kitty is shipped to an aunt on the night of day 3. The company can change what is called until the bell.
   //   bg_ruling(lamprey):  0 not yet called . 1 Total Loss . 2 Salvage . 3 As agreed . 4 Fraud handed in . 5 General Average
-
   Measure bg_ruling(group).
-
   // ── Places of my own ────────────────────────────────────────────────────────────────────────────────────
   Place skell_loft "Skell's bunkhouse" is room within reach at 3, 2.
   Place bg_cellar "the Sluice-tap's cellar" is room within sluice_b at 0, 2 underground.
   Passage bg_loft_door "the bunkhouse door" is door between skell_yard and skell_loft.
   Passage bg_trap "the trap under the sluice-wheel" is crawl between sluice_room and bg_cellar hidden until bg_cellar_known.
-
   // ── The tide ────────────────────────────────────────────────────────────────────────────────────────────
   // The Reach keeps its low water at five and at five, morning and evening: a bad tide-table and a good clock.
   Query bg_lowwater() means (hour(clock) >= 5 and hour(clock) < 8) or (hour(clock) >= 17 and hour(clock) < 20).
@@ -27,7 +22,6 @@ Module quittance "Quittance" {
   Observe bg_bell_dry at cradle when not bg_lowwater() "The diving-bell hangs dry in its gantry. A lighterman sitting under it says that nobody goes down to the Margaret except at low water, when her hatch is a fathom up and the bell can find it.".
   Observe bg_bell_ruined at cradle when state(bg_hatch, wrecked) "The diving-bell lies on its side on the quay in the wreck of its gantry, its chain parted a fathom above the ring. A lighterman is using it as a seat. He says the Lamprey has been told, and that the Lamprey has said nothing, which is worse.".
   Observe bg_bell_wet at cradle when bg_lowwater() and not state(bg_hatch, wrecked) "The tide is out, and the diving-bell hangs over the water with its crank slack. Below it, a long way down, is the Margaret's hatch, a fathom under.".
-
   // ── What the company can know ───────────────────────────────────────────────────────────────────────────
   Discovery bg_claim "The Slate asks an adjuster to settle the Prudent Margaret: Total Loss or Salvage, the Lamprey & River to pay.".
   Discovery bg_manifest_read "The Prudent Margaret's manifest enters four hundred sealed jars of cold-lamps.".
@@ -44,7 +38,6 @@ Module quittance "Quittance" {
   Discovery bg_cellar_known "Under the sluice-wheel in the Sluice-tap there is a trap, and a cellar below it with a child in it." {
     Found by searching sluice_room "Under the wheel, in the wet plank, a trap-ring with the rust worn off it by use. The trap is no bigger than a tea-tray. Below it somebody has set a candle on a barrel, and somebody has been sitting very still beside the candle.".
   }
-
   // ── The people ──────────────────────────────────────────────────────────────────────────────────────────
   Person bg_orpwood "Mr Orpwood" at lamprey_floor {
     Role "adjuster of the Lamprey & River". Ancestry human. Calling bard. Level 2. Peaceable. Manner stoic. Pronouns he.
@@ -83,16 +76,13 @@ Module quittance "Quittance" {
     Greets "A girl is sitting on an upturned bucket by a candle, in a coat that has been cut down from a bigger one, with her feet off the floor so that she does not have to feel the damp. She looks at the trap, and at you, and at the trap again. 'Cob said nobody comes down,' she says. 'So you are either nobody, or Cob said it wrong.'".
     Greets again "'Oh,' says Kitty Spratling. 'You.'".
   }
-
   // ── The Slate: the claim, and other doors in ────────────────────────────────────────────────────────────
   Observe bg_slate at slip_room when day(clock) <= 3 and not bg_settled() "CLAIMS OPEN: THE PRUDENT MARGARET, barge, sunk at the Mere Wharf with a cargo of cold-lamps. Total Loss or Salvage; two crews, one owner. The Lamprey & River will pay a fee of twelve coin to whoever settles it before the cargo is sold. TAKEN: no one."
     teaches bg_claim.
   Objective obj_bg when knows(party, bg_claim) and not bg_settled() and watch(clock) < 600 toward mere_wharf "The Prudent Margaret lies at the Mere Wharf, and Mr Orpwood of the Lamprey will call her a Total Loss at noon on the second day; the cargo is sold at noon on the fourth.".
-
   // ── The Water-Stair and the Wharf: what the lightermen think, before and after ─────────────────────────────
   Observe bg_wharf_crowd at mere_wharf when day(clock) <= 1 and bg_ruling(lamprey) == 0 "A crowd stands along the edge, divided by a rope into the Salvors' Yard on the left and Skell & Sons on the right, each telling the other which of them is going to be paid.".
   Observe bg_wharf_called at mere_wharf when bg_ruling(lamprey) == 1 and watch(clock) < 600 "A paper is nailed to the bollard nearest the wreck: TOTAL LOSS. Beneath it, in a smaller hand, THE CARGO IS TO BE SOLD ON THE FOURTH DAY, NOON.".
-
   // ── The Salvors' Yard ───────────────────────────────────────────────────────────────────────────────────
   Thing bg_board "the tariff board" at salvor_yard {
     State chalked "The tariff board hangs by the gate: ONE THIRD, ONE HALF, AS AGREED. Somebody has underlined the third clause twice, and somebody else has scratched the underlining out.".
@@ -109,13 +99,8 @@ Module quittance "Quittance" {
   Topic bg_grindle_after with bg_grindle "Ask Nan Grindle how the Yard is faring" when bg_settled() once {
     Says "'The Yard,' says Nan Grindle, and considers. 'Is paid as the Lamprey called it. I have asked the lightermen what they say. They say what lightermen say.' It is not clear that she is displeased.".
   }
-
   // ── Skell's yard, and the fight ─────────────────────────────────────────────────────────────────────────
   Initially Assert tolerates(bg_sons, party).
-  Rule bg_sons_bunk when dark() and at(bg_sons, skell_yard) and not routed(bg_sons) and tolerates(bg_sons, party) {
-    Retract at(bg_sons, skell_yard). Assert at(bg_sons, skell_loft). }
-  Rule bg_sons_up when not dark() and at(bg_sons, skell_loft) and not routed(bg_sons) and tolerates(bg_sons, party) {
-    Retract at(bg_sons, skell_loft). Assert at(bg_sons, skell_yard). }
   Observe bg_tarp at skell_yard when not knows(party, bg_skell_dived) "Something under the tarpaulin in the corner of the yard is dripping steadily into a bucket that has been emptied recently, and a fish has not been the cause.".
   Observe bg_yard_night at skell_yard when dark() "The yard is shut for the night. The crew has gone into the bunkhouse, and the cards lie where they were left, under a lantern turned low. The tarpaulin drips.".
   Observe bg_bunk_snore at skell_yard as sound when dark() "Behind the bunkhouse door, a good many men are asleep in a good many keys.".
@@ -154,9 +139,6 @@ Module quittance "Quittance" {
   }
   // A fight won is a fight that kills: three of Skell's crew fall in the yard, and the Reach hears of it.
   Relation bg_killed_sons(group).
-  Rule bg_sons_fallen when dead(bg_sons) and not bg_killed_sons(party)
-    says "It is all along the Reach by the next tide that three of Skell's crew went down in his yard to a company with a licence to do no such thing. The Lamprey brigade is made to write it up." {
-    Assert bg_killed_sons(party). Assert bg_skell_out(bg_skell). Decrease regard(lamprey) by 1 or to nothing. Assert bg_slighted_dree(party). }
   Observe bg_yard_fallen at skell_yard when dead(bg_sons) "The cards are where they were left. Josiah Skell sits on the hatch among his remaining crew with his small hat in his hands, and does not look up when you come.".
   Topic bg_skell_claim with bg_skell "Ask Josiah Skell about his claim to the Margaret" when true once {
     Says "'Total Loss,' says Josiah Skell. 'A third to the first crew with the nerve, and that's us: nine crates up before the Yard had its kettle on. Ask on the quay.' He deals a card face up. 'Evens they say we were first. Two to one they weren't looking.'".
@@ -172,7 +154,6 @@ Module quittance "Quittance" {
   Topic bg_skell_after with bg_skell "Ask Skell how Skell and Sons are faring" when bg_settled() once {
     Says "'Faring,' says Josiah Skell. 'Five to four on, if you want the odds. We've been seen to fare.' He deals. 'I don't complain. Man who complains is a man who has jars.'".
   }
-
   // ── The Mere Wharf: Mistress Veasey ─────────────────────────────────────────────────────────────────────
   Relation bg_veasey_cold(group). Relation bg_veasey_yielded(group). Relation bg_veasey_consents(group). Relation bg_veasey_read(group).
   Topic bg_veasey_ask with bg_veasey "Ask Mistress Veasey about the Margaret" when true once {
@@ -213,16 +194,8 @@ Module quittance "Quittance" {
   Topic bg_veasey_after with bg_veasey "Ask Mistress Veasey how she stands now" when bg_settled() once {
     Says "'I stand,' says Mistress Veasey. She has taken up the knitting again, and the stitches, for the first time, are even. 'A person may be said to stand at several prices.'".
   }
-
-  // ── The Lamprey's counting-floor: Orpwood, the manifest, the table of Averages ─────────────────────────────
-  Thing bg_manifest "the Margaret's manifest" at lamprey_floor {
-    State filed "The Margaret's manifest is pinned to the claims-rail in a clerk's copperplate: a barge, a master, and a cargo of COLD-LAMPS, SEALED, 400 JARS.".
-  }
   Observe bg_manifest_seen at lamprey_floor when tried(bg_manifest, looking) and not knows(party, bg_manifest_read) "You read it down. The master is Absalom Tuck, a name nobody on the floor is able to place. The cargo is entered at four hundred jars, in nine crates. The draught is entered at three feet four."
     teaches bg_manifest_read.
-  Thing bg_tally "the Stairs tally-board" at lighter_stairs {
-    State chalked "A tally-board hangs by the Stair, chalked with every barge that has come up past it this month and what each said she carried.".
-  }
   Observe bg_tally_seen at lighter_stairs when tried(bg_tally, looking) and not knows(party, bg_tally_read) "Against the Margaret, eleven days back, in the lighterman's own hand: three hundred and eleven jars, nine crates. Beside it, in another hand, somebody has written a small neat question mark and then rubbed it out."
     teaches bg_tally_read.
   Relation bg_compared(group).
@@ -234,9 +207,6 @@ Module quittance "Quittance" {
     On failure { Assert bg_compared(actor). }
     Result "You lay one figure under the other and go down the column. Four hundred entered; three hundred and eleven counted. The draught is entered for a full lading, and a full lading would have sunk her a hand deeper than she sank. Eighty-nine jars, and a barge lightened to carry something else. The loss is not total. It is arranged.".
     Otherwise "You go down the column twice and come to a different figure each time. It is possible that this is a clerk's error. It is possible that it is something else. You are not able to say which, and a Lamprey clerk looks at you, helpfully, and does not.".
-  }
-  Thing bg_averages "the Lamprey's table of Averages" at lamprey_floor {
-    State hung "A framed table of Averages hangs by the stair: PARTICULAR AVERAGE, GENERAL AVERAGE, JETTISON. The glass is spotted, and the frame is the only part that has been cleaned.".
   }
   Relation bg_table_read(group).
   Action bg_read_averages(actor: group) "Read the Lamprey's table of Averages for a hull given up on purpose" {
@@ -259,10 +229,8 @@ Module quittance "Quittance" {
   Topic bg_orp_after with bg_orpwood "Ask Mr Orpwood how the Margaret stands" when bg_settled() once {
     Says "'As called,' says Mr Orpwood. He looks, for once, like a man whose handwriting has been the same size all day. 'It makes a difference, I am told, when it is the right size.'".
   }
-
   // The call itself. Each is said to Mr Orpwood, and each is done before the bell, or not at all.
   Query bg_open() means bg_ruling(lamprey) <= 1 and watch(clock) < 600.
-  Rule bg_default_call when watch(clock) >= 312 and bg_ruling(lamprey) == 0 says "At noon on the second day Mr Orpwood signs a Total Loss on the Prudent Margaret, and the lightermen along the Reach read it from a distance and agree that it is a pity." { Set bg_ruling(lamprey) to 1. }
   Action bg_call_salvage(actor: group) "Put it to Mr Orpwood that she was not lost but laid down, and call her a Salvage" {
     Speaker bg_orpwood.
     Requires able(actor) and company(actor) and at(actor, lamprey_floor) and at(bg_orpwood, lamprey_floor) and bg_open() and not bg_orp_set(actor)
@@ -294,7 +262,6 @@ Module quittance "Quittance" {
     Result "Mr Orpwood reads Mistress Veasey's mark, and Captain Dree's, which is a capital D like a man standing on one leg. He does not ask who. 'General Average,' he says, 'on account of the saving of life. Owner, insurer and salvors in their proportions.' He blots it. 'It is the only entry in this book I have made in eleven years,' he says, 'that I would show my mother.' The Yard has half of what it would have had and Skell and Sons nothing, and the owner pays for her barge and is still, in some sense, her own person. You are paid ten coin. The Lamprey writes you down as a friend.".
   }
   Relation bg_staying(group).
-
   // ── Captain Dree: out-bargained, and named generous ─────────────────────────────────────────────────────
   Relation bg_dree_stiff(group). Relation bg_bell_ok(group). Relation bg_dree_gave(group).
   Topic bg_dree_bell with dree "Ask Captain Dree for the use of the diving-bell" when true once {
@@ -327,8 +294,6 @@ Module quittance "Quittance" {
     Result "You tell Captain Dree that AS AGREED wants his name at the foot of it, and that a Captain whose name is at the foot of nothing is a Captain who has not been asked. He sets the bung down. 'Sixpence,' he says, 'and I will see my name on something at last.' It is not clear whether he is more pleased at the price or the clause. The bell is yours.".
     Otherwise "Captain Dree listens, nods at the clause, and says, 'Twelve coin.' It seems the clause was known to him, and he thought less of it than you did.".
   }
-  Rule bg_dree_leaves when arc(dree) >= 1 and not dree_leave(party) { Assert dree_leave(party). }
-  Rule bg_dree_leaves_quest when bg_ruling(lamprey) >= 2 and bg_ruling(lamprey) != 4 and not dree_leave(party) { Assert dree_leave(party). }
   Action bg_dree_deal(actor: group) "Strike a bargain with Captain Dree: the Margaret to be called as agreed, the brigade to take the lamps" {
     Speaker dree.
     Requires able(actor) and company(actor) and at(actor, dree_room) and at(dree, dree_room) and arc(dree) >= 1 and bg_open()
@@ -350,7 +315,6 @@ Module quittance "Quittance" {
   Observe bg_dree_lamps_seen near dree when bg_dree_lamps(dree) and arc(dree) < 2 "A crate of wet cold-lamp jars stands in the corner of the room under a sheet, with the air of a crate that has been explained to nobody.".
   Observe bg_dree_writ near dree when bg_writ_caught(party) "On the desk, flattened under a bung, is a sheet of Lamprey foolscap with a fish on it that has never met a river. Captain Dree does not mention it. He moves the bung a little, so that you can see.".
   Observe bg_dree_bargained near dree when arc(dree) == 1 and not bg_dree_gave(party) "Captain Dree is whittling a bung down to nothing, with the air of a man who has been caught out once and means to enjoy it.".
-
   // ── The Sluice-tap: Jessop, Kitty, and the hearth ───────────────────────────────────────────────────────
   Relation bg_jessop_vouches(group). Relation bg_jessop_cold(group). Relation bg_girl_met(group).
   Topic bg_jessop_tam with bg_jessop "Tell Cob Jessop that Tam Ridd let you up the Stair" when entered_water(actor) and knows(actor, bg_cellar_known) and not bg_jessop_vouches(actor) once {
@@ -397,25 +361,9 @@ Module quittance "Quittance" {
   Topic bg_jessop_after with bg_jessop "Ask Cob Jessop what the Sluice says of the Margaret" when bg_ruling(lamprey) >= 1 and not bg_staying(bg_girl) once {
     Says "'It says what it says,' says Cob Jessop. 'Brown or brown.'".
   }
-
-  // ── Consequences the world carries ──────────────────────────────────────────────────────────────────────
-  Rule bg_girl_moved when watch(clock) >= 516 and at(bg_girl, bg_cellar) and not bg_staying(bg_girl) and not bg_girl_listed(bg_girl)
-    says "On the night of the third day a lighter drops down the river with a shawled child in the stern and a lighterman at the sweep, and the Reach, which sees everything, sees nothing." {
-    Retract at(bg_girl, bg_cellar). Assert bg_girl_gone(bg_girl). }
   Relation bg_girl_gone(group).
   Observe bg_cellar_gone at sluice_room when bg_girl_gone(bg_girl) "The trap under the wheel has been nailed down, and a small candle-end stands on the barrel beside it, burned to nothing.".
-  Rule bg_pellow_dismissed when bg_veasey_ruined(party) and knows(party, d_barge_girl) and not bg_pellow_told(party)
-    says "It goes round the Wards by the washing-lines: Annis Spratling has lost her place, and the lady who gave it her is said to have lost her barge for a reason nobody can explain." { Assert bg_pellow_told(party). Decrease regard(wardsfolk) by 1 or to nothing. }
   Relation bg_pellow_told(group).
-  Rule bg_girl_taken when bg_girl_listed(bg_girl) and at(bg_girl, bg_cellar)
-    says "Before the next morning's tide two men in good coats come up the Water-Stair, one with a rent-book, and go into the Sluice-tap, and come out of it with a small figure in a cut-down lighterman's coat between them. Nobody on the Stair looks round." {
-    Retract at(bg_girl, bg_cellar). }
-  Rule bg_girl_witness when bg_staying(bg_girl) and bg_girl_met(party) and (bg_ruling(lamprey) == 3 or bg_ruling(lamprey) == 5) and not witness(bg_girl) {
-    Assert witness(bg_girl). }
-  Rule bg_auction_total when watch(clock) >= 600 and bg_ruling(lamprey) == 1 and not bg_auctioned(lamprey)
-    says "At noon on the fourth day a bell is rung on the Mere Wharf and the Margaret's cold-lamps are sold in lots to the trade. Skell and Sons buy most of them, cheap, and are seen to be pleased." { Assert bg_auctioned(lamprey). }
-  Rule bg_auction_other when watch(clock) >= 600 and bg_ruling(lamprey) >= 2 and not bg_auctioned(lamprey)
-    says "At noon on the fourth day a bell is rung on the Mere Wharf, and the Margaret's lamps are sold or shared as the Lamprey called them. The lightermen, who have been told something, are less loud about it than usual." { Assert bg_auctioned(lamprey). }
   Relation bg_auctioned(group).
   Query bg_settled() means bg_ruling(lamprey) >= 2.
   Observe bg_wharf_total at mere_wharf when bg_auctioned(lamprey) and bg_ruling(lamprey) == 1 "Skell and Sons' sign has been repainted a size larger. The Margaret lies where she sank, with a notice on her mast: SOLD.".
@@ -426,14 +374,12 @@ Module quittance "Quittance" {
   Observe bg_stairs_fraud at lighter_stairs when bg_ruling(lamprey) == 4 "The lightermen at the head of the Stair look past you at the river. One of them spits, not at you, but not far from you either.".
   Observe bg_stairs_friends at lighter_stairs when (bg_ruling(lamprey) == 3 or bg_ruling(lamprey) == 5) "A lighterman nods to you as you pass, and then, after a moment, a second does. It is not much. It is the Reach's whole vocabulary of thanks.".
   Observe bg_sluice_fire at sluice_room when keeper(reach) "A fire has been laid in the Sluice's long-unlit grate, and a pot hangs over it that nobody has been permitted to ask about. The lightermen sit nearer the wall than the wheel.".
-  Rule bg_tam_comes when bg_ruling(lamprey) >= 2 and bg_ruling(lamprey) != 4 and at(ridd, towpath) { Retract at(ridd, towpath). Assert at(ridd, lighter_stairs). }
   Topic bg_tam_after with ridd "Ask Tam Ridd how the Stair takes the Margaret" when bg_settled() and entered_water(actor) once {
     Says "'You,' says Tam Ridd. He has moved from the bollard to the head of the Stair, and his boathook is on his shoulder instead of across the way. 'The ones who carried the winch. I said to Cob, Lamprey men don't pay handling, and then I find you've been at the Lamprey's business all week.' He considers. 'No handling,' he says. 'Not on you. I do not say it twice.'".
   }
   Topic bg_tam_other with ridd "Ask Tam Ridd how the Stair takes the Margaret" when bg_settled() and not entered_water(actor) once {
     Says "'Takes it,' says Tam Ridd. 'The Stair takes everything. It did not take to being asked.' He looks at the water, which is the nearest thing to an opinion he has.".
   }
-
   // ══ THE DIVING-BELL (the Reach's way down) ══════════════════════════════════════════════════════════════
   // The bell goes two places: down onto the Margaret's hatch (workable at low water, brawn on the crank or coin to the
   // lightermen who turn it, and Captain Dree's blessing or none), and down the shaft to the foot of the Sunk City, behind
@@ -441,13 +387,6 @@ Module quittance "Quittance" {
   // The first crossing of the opened shaft is bad air: it hurts, drives the company back to the cradle, and airs the shaft;
   // after that the way is twenty minutes of ladder (a plain cost; the Descent may read the state of bg_hatch).
   Hazard bg_foul "the foul air of the diving shaft" means { Deal (1d4) physical damage to ally unless constitution save against (11). }
-  Thing bg_hatch "the bell's hatch" on bell_shaft_way {
-    State shut blocking "The bell's hatch is dogged shut at the bottom of the cradle's well, a round plate of black iron with the Lamprey's fish riveted on it and a number-plate below, six dials that do not belong to any clock.".
-    State open dangerous "The hatch stands open on a round dark shaft, and the air that comes up it smells like a cellar that has been shut a hundred years and has just remembered you.".
-    State aired "The shaft has been aired by the first of you down it, and the air that comes up it now is only cold. A hundred rungs of ladder go down into the dark.".
-    State wrecked blocking "The bell's hatch hangs by one dog, its plate buckled, the chain that held the bell snapped off short. Nothing will come up this shaft, and nothing will go down it.".
-    Hurts with bg_foul when open then aired.
-  }
   Action bg_hatch_leave(actor: group) "Show the bellman Captain Dree's leave and have the hatch dogged back" {
     Requires able(actor) and company(actor) and at(actor, cradle) and state(bg_hatch, shut) and dree_leave(actor).
     Time 4.
@@ -482,49 +421,13 @@ Module quittance "Quittance" {
   Relation bg_slighted_dree(group). Relation bg_bell_wrecked(group).
   Observe bg_shaft_up at bell_foot when state(bg_hatch, open) or state(bg_hatch, aired) "The ladder rises into the dark shaft, a hundred rungs, to a hatch you cannot see. A little bad air comes down it in breaths.".
   Observe bg_shaft_wrecked at bell_foot when state(bg_hatch, wrecked) "The shaft above is choked with the buckled plate of the hatch and a coil of snapped chain. The way you came is no way at all.".
-
   // The Margaret, and the way down to her.
   Relation bg_dived(group).
-  Action bg_dive_crank(actor: group) "Crank the diving-bell down over the Margaret's hatch yourselves" {
-    Requires able(actor) and company(actor) and at(actor, cradle) and bg_lowwater() and not state(bg_hatch, wrecked) and capable(actor, brawn).
-    Time 3.
-    Resolve check(actor, brawn, dc_fair).
-    On success { Assert at(actor, margaret_hold). Assert bg_dived(actor). }
-    Result "The crank is a wheel the height of a man and it wants three. You take it on your own: the bell comes off its pawls, swings, and goes down over the quay's edge with a sound like a church dropping its voice. The water takes the glass and goes black, and then green. The Margaret's hatch comes up to meet the bell's lip, and the bell fits it as a cup does a saucer.".
-    Otherwise "The pawls slip. The bell drops a yard, hangs, and goes up again on a shout from the gantry. You lose the tide and your temper.".
-  }
-  Action bg_dive_hired(actor: group) "Pay the lightermen six coin to turn the crank, and go down in the bell" {
-    Requires able(actor) and company(actor) and at(actor, cradle) and bg_lowwater() and not state(bg_hatch, wrecked) and quantity(actor, gold) >= 6.
-    Time 3.
-    On success { Decrease quantity(actor, gold) by 6. Assert at(actor, margaret_hold). Assert bg_dived(actor). }
-    Result "Three lightermen take the crank without having to be told twice, and a fourth keeps the time. The bell goes down with you in it, sitting very still on the bench, and settles over the Margaret's hatch like a hand over a candle.".
-  }
-  Action bg_surface(actor: group) "Rap on the bell for the lightermen to wind you up" {
-    Requires able(actor) and company(actor) and at(actor, margaret_hold).
-    Time 2.
-    On success { Assert at(actor, cradle). }
-    Result "Three raps on the bell's iron, and a pause, and the crank takes up. You rise through the green and the black and into the afternoon with your ears ringing.".
-  }
-  Rule bg_hold_floods when at(party, margaret_hold) and not bg_lowwater()
-    says "The tide has turned. Water comes in round the bell's lip in a grey sheet, and the lightermen up top, who have been counting, haul without being asked." {
-    Assert at(party, cradle). }
-  Rule bg_slight_charged when bg_dived(party) and not bg_bell_ok(party) and not bg_slighted_dree(party)
-    says "Word of a company that took the Lamprey's bell down without so much as a chit goes up Policy Row with the morning rolls." {
-    Assert bg_slighted_dree(party). Decrease regard(lamprey) by 1 or to nothing. }
   Observe bg_hold_light at margaret_hold when true "The jars that are still alight make a green dusk the size of a room. Their glow does not so much lighten the water as agree with it.".
-  Thing bg_crates "the cold-lamp crates" at margaret_hold {
-    State stowed "Nine crates are stacked in the waist, two of them burst and drifting, the rest tumbled against each other in their straw, each jar sealed with wax and a little stamp.".
-  }
   Observe bg_crates_counted at margaret_hold when tried(bg_crates, looking) "You count them off by their own light, crate by crate: three hundred and eleven jars. The upper tiers of the straw are bone dry, where the crates have been moved, and then moved back by someone who was quick."
     teaches bg_counted.
-  Thing bg_bunk "the berth in the straw" at margaret_hold {
-    State made "In the lee of the cuddy bulkhead a berth has been made in the straw, lengthways, the length of a child: a blanket, a heel of bread gone to paste, and a candle-end in a saucer.".
-  }
   Observe bg_berth_seen at margaret_hold when tried(bg_bunk, looking) "The blanket has been folded with a mother's corners. Near the saucer, scratched on a cask-end with a nail, are four tally-marks, a row of crooked letters that spell KITTY, and, underneath, a small drawing of a fish with legs."
     teaches bg_berth.
-  Thing bg_hull "the Margaret's planking" at margaret_hold {
-    State holed "The planking of the waist is split in a star, low on the starboard side, and the water comes through it in a slow brown braid.".
-  }
   Observe bg_hull_seen at margaret_hold when tried(bg_hull, looking) "You put your lamp to the split. The planks are driven outwards, not in: the splinters stand away from the hull like the petals of a flower. A pair of ship's augers lies in the bilge below it, bright where the rust has been rubbed off by a hand."
     teaches bg_holed.
 }

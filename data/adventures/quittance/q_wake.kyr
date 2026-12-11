@@ -1,6 +1,4 @@
 Module quittance "Quittance" {
-  Description "Mr Teague's wake on Lantern Hill: two Rosalinds, four hundred from the Providence, a cold ham, and a parrot who says what he heard in the order he heard it.".
-
   // ══ Mr Teague's Wake (prefix wk_) ═══════════════════════════════════════════════════════════════════════════
   // The Providence pays at four on the afternoon of the third day (watch 336), or the sum goes to the Residuary Office.
   // Fusby, the parrot, has a repertoire he says in the order he heard it (wk_pos 0..7). He speaks when he is fed and
@@ -9,12 +7,10 @@ Module quittance "Quittance" {
   //   the tea" (the wife, or the lodger) . 4 the Fire, lit below . 5 the last words (the hatch) . 6 what was planted.
   // Writes: d_way_teague, teagueCombination, witness(wk_fusby), keeper(hill), regard(providence), regard(lamprey).
   // Reads: holding(actor, adjuster_licence) (a shorter road to Mr Fettiplace), day(clock), hour(clock).
-
   Place wk_kitchen "the Teagues' kitchen" is room within teague_b at 2, 2.
   Place wk_landing "the lodger's landing" is room within teague_b at 1, 3.
   Passage wk_kitchen_door "the kitchen door" is door between teague_front and wk_kitchen.
   Passage wk_stair "the back stair to the landing" is passage between teague_front and wk_landing.
-
   Species wk_parrot "a grey parrot" like hen tame.
   Measure wk_pos(group). Measure wk_mood(group). Measure wk_cue(group). Measure wk_run(group). Measure wk_asleep(group).
   Measure wk_just(group). Measure wk_attend_until(group).
@@ -25,7 +21,6 @@ Module quittance "Quittance" {
   Relation wk_wifeAgrees(group). Relation wk_lodgerAgrees(group). Relation wk_sat(group). Relation wk_friend_wife(group).
   Relation wk_friend_lodger(group). Relation wk_testified(group). Relation wk_slighted_providence(group).
   Relation wk_slighted_lamprey(group). Relation wk_argued(group). Relation wk_fee_taken(group). Relation wk_hall_set(group).
-
   Discovery wk_claim "The late Ambrose Teague, cellar-diver, died insured with the Providence for four hundred, 'to my beloved Rosalind'. There are two Rosalinds in his house. The Providence pays on the afternoon of the third day, or the Residuary Office has it.".
   Discovery wk_two "Mr Teague left a wife named Rosalind and a lodger named Rosalind, and the policy does not say which.".
   Discovery wk_order "Fusby says what he heard in the order he heard it, beginning with the Admiral; and whatever he has said, he does not say again until he has slept on it under the cloth.".
@@ -34,7 +29,6 @@ Module quittance "Quittance" {
   Discovery wk_trunk "The lodger's trunk is packed and corded on her landing. She does not expect to be kept.".
   Discovery wk_hands "The lodger's hands are rope-burned across both palms: she worked Mr Teague's line.".
   Discovery wk_meant "Mr Teague meant the lodger: his wife has a house and a sister's money, and the lodger has a trunk. He called her Ros; he called his wife the Admiral.".
-
   // ── The house ──────────────────────────────────────────────────────────────────────────────────────────────
   Person wk_rosalind "Rosalind Teague" at teague_front {
     Role "the widow of the house". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she.
@@ -74,7 +68,6 @@ Module quittance "Quittance" {
     wake "going up to the wake for the widows' statements" at teague_front from watch 162.
     row "going home to write it up" at provid_counter from watch 336.
   }
-
   Thing wk_cage "Fusby's cage" at teague_front {
     State covered "The cage on its stand has a green baize cloth over it, and under the cloth something is cracking seeds with deliberation.".
     State open "The cage on its stand stands bare, and Fusby sits in it.".
@@ -82,7 +75,6 @@ Module quittance "Quittance" {
     Change cover "Put the cloth back over Fusby's cage" from open to covered.
   }
   Initially Set wk_mood(wk_fusby) to 0.
-
   Observe wk_front_scene at teague_front when watch(clock) < 204 "A heavy coffin lies on trestles between the windows with its lid beside it, because Mr Teague asked to go in with his boots on and the undertaker is not yet satisfied about the boots. A cold ham stands on the sideboard with a knife in it. Both Rosalinds are in the room, as far apart as the furniture allows.".
   Observe wk_front_after at teague_front when watch(clock) >= 204 "The trestles have been folded against the wall and the coffin has gone, boots and all. The ham is a bone with a knife in it. The crape is still on the clock, the mirror and the cat. Both Rosalinds are in the room, and have each taken a chair, and the chairs are as far apart as the room allows.".
   Observe wk_kitchen_scene at wk_kitchen when true "A cold range, a scrubbed table, and a tea-tray with two cups on it, set for two and not for the mourners. The cat, in a bow of black crape, sleeps on the warm end of nothing.".
@@ -91,11 +83,8 @@ Module quittance "Quittance" {
   Observe wk_bill at hill_street when day(clock) >= 1 and day(clock) <= 3 "A bill is pasted over the Teagues' door: AUCTION OF THE EFFECTS OF THE LATE A. TEAGUE, CELLAR-DIVER, POSTPONED PENDING THE PROVIDENCE. Someone has written under it in pencil, 'Which Rosalind?'." teaches wk_claim.
   Observe wk_slate at slip_room when day(clock) >= 1 and day(clock) <= 3 "CLAIMS OPEN: Providence v. a parrot. TEAGUE, A., deceased, four hundred, to my beloved Rosalind; two claimants; payable the third day at four, failing which to the Residuary. A third of the saving to the adjuster who settles it.".
   Observe wk_slate_k at slip_room when day(clock) >= 1 and day(clock) <= 3 "Under the Teague claim a hand has chalked: it is a mercy the policy is not on the parrot." teaches wk_claim.
-  Observe wk_fusby_asleep at teague_front when state(wk_cage, covered) and wk_asleep(wk_fusby) > 0 "The cloth rises and falls a little, regularly.".
-
   Objective wk_obj when knows(party, wk_claim) and not wk_settled(party) toward teague_front "Settle Mr Teague's four hundred before four on the third day: two Rosalinds, a parrot, and the Providence's pencil.".
   Objective wk_obj_hatch when knows(party, wk_last) and not knows(party, d_way_teague) toward teague_front "Make sense of Mr Teague's last words, which are not about Rosalind.".
-
   // ── What people say ──────────────────────────────────────────────────────────────────────────────────────
   Topic wk_u_wake with wk_undertaker "Ask Mr Skillicorn who is waking whom" when true once {
     Says "'Ambrose Teague,' says Mr Skillicorn. 'Cellar-diver. Four hundred from the Providence, to a Rosalind, and the house has two. The lid goes on at six this second evening, with the boots in, and not an hour after. After that I am obliged to send the bill to the Residuary.'".
@@ -139,7 +128,6 @@ Module quittance "Quittance" {
   Topic wk_k_diet with wk_keeper "Ask Tabitha Ormerod what Fusby eats" when true once {
     Says "'Walnuts,' says Tabitha. 'In the dish on the mantel. He won't have almonds and he'll have a finger if you offer him ham. Don't uncover him if you want to be quiet. Don't leave him covered if you want to be told anything.'".
   }
-
   // ── Fusby ────────────────────────────────────────────────────────────────────────────────────────────────
   Action wk_feed(actor: group, site: place) "Give Fusby a walnut from the dish on the mantel" {
     Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_mood(wk_fusby) < 2.
@@ -203,7 +191,6 @@ Module quittance "Quittance" {
     Result "You say it to him nine times, with feeling, and on the tenth he says it back in Mr Teague's own breathy bass. It would not stand up in a court. It will stand up in a front room.".
     Otherwise "You say it nine times and on the tenth Fusby says it back in your voice. It is quite unmistakably your voice. He is delighted with it.".
   }
-
   // The whim: easy, uncovered, in company, Fusby may speak of his own accord; coaxed, he speaks at once; showy, he runs.
   Rule wk_whim when at(party, teague_front) and state(wk_cage, open) and wk_mood(wk_fusby) >= 2 and wk_pos(wk_fusby) < 7 and wk_cue(wk_fusby) == 0 and dice(clock) <= 22 { Increase wk_cue(wk_fusby) by 1. }
   Rule wk_showy_runs when at(party, teague_front) and state(wk_cage, open) and wk_mood(wk_fusby) == 3 and wk_run(wk_fusby) > 0 and wk_cue(wk_fusby) == 0 and wk_pos(wk_fusby) < 7 { Increase wk_cue(wk_fusby) by 1. Decrease wk_run(wk_fusby) by 1 or to nothing. }
@@ -211,7 +198,6 @@ Module quittance "Quittance" {
   Rule wk_dozes when state(wk_cage, covered) and wk_pos(wk_fusby) > 0 { Increase wk_asleep(wk_fusby) by 1. }
   Rule wk_wakes_fresh when state(wk_cage, covered) and wk_asleep(wk_fusby) >= 36 { Set wk_pos(wk_fusby) to 0. Set wk_asleep(wk_fusby) to 0. Set wk_mood(wk_fusby) to 1. Set wk_run(wk_fusby) to 0. Set wk_cue(wk_fusby) to 0. }
   Rule wk_stirs when state(wk_cage, open) and wk_asleep(wk_fusby) > 0 { Set wk_asleep(wk_fusby) to 0. }
-
   Rule wk_say0 at teague_front when at(party, teague_front) and state(wk_cage, open) and wk_cue(wk_fusby) >= 1 and wk_pos(wk_fusby) == 0 says "'Admiral on deck,' says Fusby, in a man's voice, with a cough. And then, in the same voice, a good deal quieter: 'Admiral off deck.' Mrs Teague, at the ham, does not look round." { Increase wk_pos(wk_fusby) by 1. Set wk_cue(wk_fusby) to 0. Set wk_just(wk_fusby) to 1. }
   Rule wk_say1 at teague_front when at(party, teague_front) and state(wk_cage, open) and wk_cue(wk_fusby) >= 1 and wk_pos(wk_fusby) == 1 says "'Ros!' says Fusby, in a diver's shout across water. 'Hold the line, Ros! The other hand! The OTHER hand!' By the coffin, Miss Harbottle's palms close slowly on nothing." { Increase wk_pos(wk_fusby) by 1. Set wk_cue(wk_fusby) to 0. Set wk_just(wk_fusby) to 2. }
   Rule wk_say2 at teague_front when at(party, teague_front) and state(wk_cage, open) and wk_cue(wk_fusby) >= 1 and wk_pos(wk_fusby) == 2 says "'Four hundred at the Providence, Ros,' says Fusby, rubbing his hands, which he has not got. 'Four hundred, and not a farthing to the Fish. Ha.'" { Increase wk_pos(wk_fusby) by 1. Set wk_cue(wk_fusby) to 0. Set wk_just(wk_fusby) to 3. }
@@ -222,7 +208,6 @@ Module quittance "Quittance" {
   Rule wk_say6b at teague_front when at(party, teague_front) and state(wk_cage, open) and wk_cue(wk_fusby) >= 1 and wk_pos(wk_fusby) == 6 and wk_plantW(party) and not wk_exposed(party) says "'To the Admiral,' says Fusby, 'all of it, Rosalind,' in Mr Teague's own breathy bass. By the ham Mrs Teague puts down her knife." { Increase wk_pos(wk_fusby) by 1. Set wk_cue(wk_fusby) to 0. Set wk_just(wk_fusby) to 8. }
   Rule wk_say6c at teague_front when at(party, teague_front) and state(wk_cage, open) and wk_cue(wk_fusby) >= 1 and wk_pos(wk_fusby) == 6 and wk_exposed(party) says "Fusby clears his throat and says, in the voice of whoever it was that taught him, 'To the lodger, all of it, no questions,' in an accent that is unmistakably not Mr Teague's. It is yours. Everybody in the room looks at the company." { Increase wk_pos(wk_fusby) by 1. Set wk_cue(wk_fusby) to 0. Set wk_just(wk_fusby) to 9. }
   Rule wk_say6d at teague_front when at(party, teague_front) and state(wk_cage, open) and wk_cue(wk_fusby) >= 1 and wk_pos(wk_fusby) == 6 and not wk_plantL(party) and not wk_plantW(party) and not wk_exposed(party) says "Fusby has said it all. He sits and looks at the room with a sort of grey satisfaction, and then he says 'Pieces of eight', which no one in the house has ever understood." { Set wk_cue(wk_fusby) to 0. }
-
   // What reached Mr Fettiplace's ears: only what Fusby said while the adjuster was sitting by the cage.
   Rule wk_hears_L when wk_just(wk_fusby) == 2 and watch(clock) < wk_attend_until(wk_fettiplace) and at(wk_fettiplace, teague_front) { Assert wk_heardL(party). }
   Rule wk_hears_W when wk_just(wk_fusby) == 4 and watch(clock) < wk_attend_until(wk_fettiplace) and at(wk_fettiplace, teague_front) { Assert wk_heardW(party). }
@@ -231,7 +216,6 @@ Module quittance "Quittance" {
   Rule wk_hears_PW when wk_just(wk_fusby) == 8 and watch(clock) < wk_attend_until(wk_fettiplace) and at(wk_fettiplace, teague_front) { Assert wk_heardPW(party). }
   Rule wk_hears_X when wk_just(wk_fusby) == 9 and watch(clock) < wk_attend_until(wk_fettiplace) and at(wk_fettiplace, teague_front) { Assert wk_heardX(party). }
   Rule wk_just_clear when wk_just(wk_fusby) > 0 { Set wk_just(wk_fusby) to 0. }
-
   Action wk_attend(actor: group, site: place) "Ask Mr Fettiplace to take a chair beside the cage for a quarter of an hour" {
     Speaker wk_fettiplace.
     Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and not wk_closed(actor).
@@ -239,7 +223,6 @@ Module quittance "Quittance" {
     On success { Set wk_attend_until(wk_fettiplace) to watch(clock) + 9. }
     Result "'A parrot,' says Mr Fettiplace, sitting, and taking a pencil from behind the left ear. 'I have been shown a good many worse witnesses.' He opens the notebook at the ribbon, and looks at the cage with the patient face of a man being offered a hymn.".
   }
-
   // Arguing, reading, and the settlement
   Action wk_read_widows(actor: group, site: place) "Watch the two Rosalinds receive the mourners, and the mourners receive them" {
     Requires able(actor) and company(actor) and at(actor, site) and at(wk_rosalind, site) and at(wk_lodger, site) and not knows(actor, wk_meant).
@@ -250,7 +233,6 @@ Module quittance "Quittance" {
     Otherwise "You watch for twenty minutes. Two women in black accept sympathy and sherry. You could not swear to a thing.".
   }
   Rule wk_put_together when knows(party, wk_tea) and knows(party, wk_trunk) and knows(party, wk_hands) and not knows(party, wk_meant) says "The tea nobody drank, the trunk nobody unpacked, and the hands: put together, they say the same thing, and it is not what the sherry says. He meant the lodger." teaches wk_meant { }
-
   Action wk_argue_lodger(actor: group, site: place) "Put it to Mr Fettiplace that Mr Teague meant the lodger, and why" {
     Speaker wk_fettiplace.
     Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and knows(actor, wk_meant) and not wk_closed(actor) and not wk_argued(actor).
@@ -291,7 +273,6 @@ Module quittance "Quittance" {
     Result "'Now?' says Mr Fettiplace. 'Very well.' He licks the pencil, and the room, which was talking, stops.".
   }
   Rule wk_deadline when watch(clock) >= 336 and not wk_closed(party) { Assert wk_closed(party). }
-
   // The verdicts, in order of precedence; each writes once.
   Rule wk_v_exposed when wk_closed(party) and not wk_settled(party) and wk_heardX(party) says "Mr Fettiplace looks at the cage, and at you, and at the cage. 'That,' he says, 'is a very good imitation of the Teague voice, and a very bad one of yours.' The claim is struck. The money goes to the Residuary Office, and the Providence is not at home to you." { Assert wk_settled(party). Assert wk_paid_none(party). Assert wk_slighted_providence(party). Decrease regard(providence) by 2 or to nothing. }
   Rule wk_v_plant_l when wk_closed(party) and not wk_settled(party) and wk_heardPL(party) says "Mr Fettiplace writes it down, nodding, and underlines it. The lodger is paid four hundred, on the strength of a thing that Mr Teague never said." { Assert wk_settled(party). Assert wk_paid_lodger(party). Assert wk_friend_lodger(party). Increase regard(providence) by 1. }
@@ -300,7 +281,6 @@ Module quittance "Quittance" {
   Rule wk_v_lodger when wk_closed(party) and not wk_settled(party) and wk_heardL(party) says "'The deceased,' says Mr Fettiplace, reading it back, 'in his own voice. The lodger.' He signs. Miss Harbottle is paid four hundred, and does not cry, and then does." { Assert wk_settled(party). Assert wk_paid_lodger(party). Assert wk_friend_lodger(party). Increase regard(providence) by 1. }
   Rule wk_v_wife when wk_closed(party) and not wk_settled(party) and wk_heardW(party) says "'The deceased,' says Mr Fettiplace, reading it back, 'asking for his tea. The wife.' He signs. Mrs Teague is paid four hundred, and puts it away with the air of one who was always going to be." { Assert wk_settled(party). Assert wk_paid_wife(party). Assert wk_friend_wife(party). }
   Rule wk_v_none when wk_closed(party) and not wk_settled(party) says "Mr Fettiplace closes his book. 'Nothing I can take down,' he says. 'I am so sorry. The sum goes to the Residuary Office, which is mourning, I believe, at some length.' The widows do not look at each other, and then do." { Assert wk_settled(party). Assert wk_paid_none(party). }
-
   // ── What Mr Teague said ──────────────────────────────────────────────────────────────────────────────────
   Action wk_work_out(actor: group, site: place) "Work out what Mr Teague's last words are directions to" {
     Requires able(actor) and company(actor) and at(actor, site) and knows(actor, wk_last) and not knows(actor, d_way_teague).
@@ -345,11 +325,6 @@ Module quittance "Quittance" {
     On success { Assert witness(wk_fusby). }
     Result "'Him?' says Tabitha. 'In a hall? With the great people?' She looks at the cage. 'He'll say what he heard. I can't stop him, and neither can you. That's the only thing he's good for.' She whistles the three notes through her teeth, softly, and Fusby, under his cloth, mutters, 'Admiral on deck.'".
   }
-
-  // ── Afterward ─────────────────────────────────────────────────────────────────────────────────────────────
-  Observe wk_afterglow_w at teague_front when wk_friend_wife(party) "On the sideboard stands a bottle with three glasses beside it, and the ham, wrapped in cloth, has the company's initial pencilled on the corner.".
-  Observe wk_afterglow_l at teague_front when wk_friend_lodger(party) and not wk_friend_wife(party) "Miss Harbottle's trunk is gone from the landing and her boots are on the hearth-rug. She is, apparently, staying.".
-  Observe wk_fusby_fates at teague_front when wk_settled(party) and not witness(wk_fusby) "Fusby has been given the tall perch by the window. He says nothing today to anybody, which Tabitha says is a sign.".
   Rule wk_fusby_to_hall when day(clock) >= 7 and witness(wk_fusby) and at(wk_fusby, teague_front) { Retract at(wk_fusby, teague_front). Assert at(wk_fusby, hall_five). }
   Rule wk_testifies at hall_five when at(party, hall_five) and at(wk_fusby, hall_five) and witness(wk_fusby) and not wk_testified(party) and not wk_fraud(party) says "Tabitha sets the cage on the bare dais among the five chairs and takes off the cloth. Fusby looks at the Five. He says, in a dead cellar-diver's voice, 'Ros! Hold the line!', and then, with great sweetness, 'It's lit down there. Somebody's feeding it.' And then, 'Fish, fish, fish-bone.' The Lamprey's chair is the first to move. He cannot be bribed, and cannot be asked a question; he can only be heard." { Assert wk_testified(party). Assert wk_slighted_lamprey(party). Decrease regard(lamprey) by 1 or to nothing. }
   Rule wk_testifies_fraud at hall_five when at(party, hall_five) and at(wk_fusby, hall_five) and witness(wk_fusby) and not wk_testified(party) and wk_fraud(party) says "Tabitha sets the cage on the bare dais among the five chairs and takes off the cloth. Fusby looks at the Five. He says, in a dead cellar-diver's voice, 'Ros! Hold the line!', and 'It's lit down there. Somebody's feeding it.' And 'Fish, fish, fish-bone.' And then, in the voice of the company's own liar, 'To the lodger, all of it, no questions,' which is the one thing in his repertoire that Mr Teague never said. The Providence's chair turns slowly to look at you." { Assert wk_testified(party). Assert wk_slighted_lamprey(party). Assert wk_slighted_providence(party). Decrease regard(lamprey) by 1 or to nothing. Decrease regard(providence) by 2 or to nothing. }

@@ -1,0 +1,79 @@
+---
+cast: index (the Index of Pardoe)
+id: calamy
+title: A Parliament of Books
+description: The Stacks: the Library proper, behind the Reading Room and beyond the Remainder Market, hexagon after hexagon without end. Its law: what is written here does not stay written. Its books: histories that contradict each other, an encyclopedia of a country that is not, a bestiary of beings not yet imagined, an index of the realms beyond, and the doors to two of them.
+---
+THING guide: "a small book chained at the vestibule, worn soft", at hex_first
+CHAINED. A little book hangs on a chain at the mouth of the vestibule, worn soft as a glove by hands.
+---
+PERSON ladder: the library ladder, at hex_first
+Role "a library ladder on a brass rail, very old, which remembers every reader who has climbed it". Peaceable.
+Pronouns it. Manner compassionate.
+*The ladder on its rail rolls a foot toward you, of its own accord, and its rungs creak in a way that is almost a word.*
+LIBRARY (it says). Up? Or are you only looking? Most are only looking.
+---
+THING beings_book: the fat book with a green ribbon, at hex_bestiary
+OPEN. On the lectern a fat green-ribboned book lies open, its margins walking.
+---
+THING cyclopaedia: the forty-sixth volume of the Cyclopaedia of Ys, at hex_cyclopaedia
+OPEN. The forty-sixth volume of the Cyclopaedia of Ys lies open on the reading-shelf.
+---
+THING history_made: a grey history with a gold title, at hex_chronicles
+OPEN. A grey history with a gold title lies open on the reading-shelf.
+---
+THING history_grown: a brown history with no title, at hex_chronicles
+OPEN. A brown history with no title lies open beside it.
+---
+THING chronology: a thin red Chronology of Calamy, at hex_chronicles
+OPEN. A thin red book lies open at the end of the shelf: A CHRONOLOGY OF CALAMY, CORRECTED.
+---
+// ── The Two Books. ──
+PERSON two_books: the Two Books, at hex_two_books
+Role "a grammar and a book of tides, shelved together so long they have become a household". Peaceable.
+Pronouns they. Manner cheerful.
+*On a shelf by itself in a narrow hexagon stand two old books, spine to spine, leaning on each other: a small grammar in green and a fat book of tides in brown.*
+TWO (says the grammar). Visitors.
+TWO (says the book of tides) (at the same moment, in exactly the same voice, and they both laugh). Visitors.
+TWO (they say). He always does that.
+---
+PERSON silverfish: the silverfish, at hex_untitled
+Role "the eaters of paste and margins". Species silverfish_kind. Level 1. Numbers 3.
+WARNS:
+*Out of the bottom shelves, quick as spilled water, come three silverfish each as long as your forearm, scaled like fish, glinting; they stop in a fan in front of you with their feelers going, and the nearest opens a mouth full of half-eaten letters.*
+COMES:
+*The silverfish pour over the floor at you.*
+PLEADS:
+*The silverfish flicker back into the bottom shelves and are gone.*
+---
+THING book_damned: a book bound in something black that is not leather, at hex_doors
+CASED. Behind the first glass, a book bound in something black that is not leather, warm to look at. Plate: LIBER DAMNATORUM. THE BOOK OF THE DAMNED. ITS LAST LINE IS A DOOR.
+---
+THING book_exalted: a book bound in white vellum that gives off a faint light, at hex_doors
+CASED. Behind the second glass, a book in white vellum, very plain, that gives off a faint light of its own. Plate: LIBER EXALTATORUM. IT IS READ BY THOSE IT READS FIRST.
+---
+THING book_realms: a long narrow index bound in blue, at hex_doors
+CASED. Behind the third glass, a long narrow book in blue. Plate: AN INDEX OF THE PLANES AND REALMS BEYOND, AND OF THE LIBRARIES THEREIN.
+---
+THING inscription: the gilt inscription across the mirrors, at mirror_hex
+GILT. A gilt inscription runs across the far mirror, backwards in every reflection.
+---
+// ── The lending desk: a short way, for a name. ──
+THING lending_desk: the lending desk at the end of the lamps, at gallery_lamps
+WAITING. At the far end of the Gallery of Lamps a lending desk stands with a slip on it, and beside the slip a pen, inked, as if somebody had only just put it down.
+---
+SCENE catalogue-rename with catalogue
+> [id catalogue_rename] [once] [if misnamed] Ask the Catalogue to enter you again, under your own name
+CATALOGUE (says the Catalogue) (with the weariness of a clerk who has seen it a great many times). You signed the slip.
+*A drawer opens and a card comes out with a name on it that is nearly yours.*
+CATALOGUE (says the Catalogue). Say it. Aloud. All of it. The Stacks cannot alter what is said; only what is written.
+*You say your name. The card hears it, and is corrected, and goes back.*
+CATALOGUE (says the Catalogue). Entered. Again. Do not sign things down there.
+(no longer misnamed)
+---
+SCENE fenwick-slip with fenwick
+> [id fenwick_slip] [once] [if you know fenwick_met] Ask Dr. Fenwick about the lending desk
+*Fenwick goes pale.*
+AURELIAN. I signed it, (beat) in my first week. It gave me the shortest way to the Hexagon of Doors, and I went there, and it was exactly as short as it said.
+*He looks at his hands.*
+AURELIAN. I have not been entirely sure of my name since. The Catalogue would fix it if I asked. I have not liked to ask. It might be right.

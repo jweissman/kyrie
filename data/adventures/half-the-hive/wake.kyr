@@ -4,10 +4,8 @@ Module hume "Half the Hive" {
   // Cappers, once; Tobit Mellor, lately) was handed the book without its first page, and the Wold has been quietly
   // lying about one line of it for eighty-one years. Everything below is what a company of several callings finds when
   // it goes looking, and none of it is on the road to any ending.
-
   // ── Voices: the company, by what it is ───────────────────────────────────────────────────────────────────────────────
   Relation heardBeam(group). Relation heardWalls(group).
-
   Use voice(capped_gallery, calling_cleric,
     "{?m} stops at the end of the first row and does not go on. 'Standing,' {?m} says, low. 'In every office I know the dead are laid down, because the dead are resting. These are kept on their feet with their hands folded, like people in a room waiting to be called.' {?m} looks along the clear wax, four hundred years of it. 'Whoever made this custom did not think death was a rest. Who says the words over them? Somebody must; the hands are all done the same way.'") as voice_rows.
   Use voice(gallow_knoll, calling_ranger, lesson: east_staged,
@@ -20,16 +18,6 @@ Module hume "Half the Hive" {
     "{?m} lays a hand flat against the highest of the grooves, well above {?m}'s own head, and measures it with the span of the other. 'She stood to this,' {?m} says. 'Sow, on her back legs, to scratch. That puts the first blow at the height of a man's neck, and a boar-spear's reach is no more than hers.' {?m} takes the hand away and looks at the dark mouth. 'Moss is nineteen and it is a very good spear,' {?m} says. 'I would not go in there with a spear for anything that could be had by some other road.'") as voice_sett.
   Use voice_kept(dancing_hall, calling_bard, heardWalls,
     "{?m} tips an ear to the slope while the Searchers argue, and then hums a little under the breath, a figure and a loop and a figure and a loop, to see how it goes. 'It scans,' {?m} says, surprised. 'Every dance on this wall is the same measure: a run, a waggle, a loop, a rest of one breath. The old ones are cut deep and the new ones shallow, but the breath is always in the same place.' {?m} walks down to the lowest marks, by the door, where the children's hands reach. 'Count them. Six of these are a song. The seventh has had its breath taken out.'") as voice_walls.
-
-  // ── The seventh run, on the wall of the Dancing Hall ───────────────────────────────────────────────────────────────
-  // Foreshadow, in plain sight; and its payoff, for whoever has been to the Gallowtree and comes back to look.
-  Observe seventh_run at dancing_hall as feature when not leavingBegun() and not knows(party, lost_leaving) "Low by the door, where the wax is smoothed by children's hands, the oldest dances are cut. Seven long runs, each ending in a place: you can read the Far Brow in the sixth, by its handprints. The seventh runs out east, farther than all the rest, and ends in a smear, as if someone wiped it out with a thumb while it was still soft.".
-  Observe seventh_run_read at dancing_hall as feature when knows(party, lost_leaving) "Low by the door, the seventh run. Knowing where to look you can read under the smear: the line did not go east at all. It was cut west, two hours, a short run to a tree, and a hand has turned it round and dragged it out long, east, with a thumb, and then wiped the end. The hand that did that knew exactly what the first line said.".
-
-  // ── The Cappers' board ─────────────────────────────────────────────────────────────────────────────────────────────
-  Observe cappers_board at capped_gallery as feature when not knows(party, merrit_found) "Beside the board that forbids flame, another is pegged, with names burnt into it in a column, one beneath another: the Cappers of the Brow, by their years. Six are cut clean. The seventh place is smooth wax, rubbed flat with a thumb, with nothing on it at all; the eighth is Tobit Mellor, and a long line of Mellors below.".
-  Observe cappers_board_read at capped_gallery as feature when knows(party, merrit_found) "Beside the board that forbids flame, the Cappers' names in their column. Six are cut clean. In the seventh place, knowing what to feel for, you press your thumb into the smooth wax and under it, small and square, you find it: M. COKE. Somebody smoothed it over, carefully, not to destroy it, and the Cappers have kept the board that way, a name shut under wax, for eighty-one years.".
-
   // ── Capping Merrit Coke ────────────────────────────────────────────────────────────────────────────────────────────
   // The one by the door was never capped, because nobody was left to do it. A company that has a cleric can say the
   // Capper's office over her, and must decide in what wax: the seventh Leaving's own white comb, or Brow wax. The white
@@ -89,7 +77,6 @@ Module hume "Half the Hive" {
   Rule fate_merrit_b within hume_wold when accounting() and merritBrow(party) and not merritUnsaid(party) and not spread(fate_merrit) says "By the door of the Gallowtree a woman stands in yellow wax with her hands folded. It is Brow wax, and the Brow has not been told whose, and the Cappers' board has a smooth place in its seventh line that one day someone will read." { Assert spread(fate_merrit). }
   Rule fate_merrit_u within hume_wold when accounting() and merritUnsaid(party) and not spread(fate_merrit) says "By the door of the Gallowtree a woman stands in wax with her hands folded and the seams showing, capped by someone who did not know the words and did it anyway. Hannet Coke knows, and keeps two bees on a cord." { Assert spread(fate_merrit). }
   Entity fate_merrit: fact "Merrit".
-
   // ── A cleric's way through: the carrying office ───────────────────────────────────────────────────────────────────
   // Linnet's reason for refusing Agnes is that nobody ever wrote down that the dead may go, only that they stay. A
   // company that has a cleric knows the lowland office, which does write it, and which the Brow's keeper has never
@@ -103,32 +90,11 @@ Module hume "Half the Hive" {
     On success { Assert linnetPermitsDead(linnet). }
     Result "{c} does not argue. {c} says it, in the plain low voice for it, with a hand on the Mother's cold flank because that is where the keeper's hand is: the office for carrying the dead, with its three lines. We take you. You will not be left. We carry what is ours. Linnet Amory's hands stop on the old queen's back. 'That is written down?' she says. 'Somewhere that is written down?' {c} says it is written in every parish below the march. 'We kept the dead because nobody ever told us we could take them,' Linnet says, not to you. 'Tell Agnes. Tell her I will walk beside the litter.'".
   }
-
   // ── Polglaze's beam ───────────────────────────────────────────────────────────────────────────────────────────────
   // The thief sees it; what the company does about it is its own. Crispin Polglaze offers a hush; the Drewes would
   // sooner know. Taking his coin costs nothing but the Drewes; telling them costs him his table.
   Relation beamHushed(group). Relation drewesTold(group).
-  Topic polglaze_beam with penhallow "Tell Crispin Polglaze you have seen the file-marks under his near pan" when knows(actor, beam_filed) and not beamHushed(actor) and not drewesTold(actor) once {
-    Says "He does not look at the beam. He looks at the boy, and the boy looks at the slate. 'Everyone files a little,' says Crispin Polglaze, pleasantly. 'It is the carriage.' He takes four coin from his coat, as someone might take out a handkerchief, and holds them where only you can see. 'I am a price,' he says. 'I did tell you.'".
-    On discuss { Assert offeredHush(penhallow). }
-  }
   Relation offeredHush(group).
-  Topic polglaze_take with penhallow "Take Crispin Polglaze's four coin" when offeredHush(penhallow) and not beamHushed(actor) and not drewesTold(actor) once {
-    Says "The coin is warm from his pocket. 'Sensible,' he says, and the boy goes on writing numbers. At the table of fine candles the mother of the Drewes watches you take it, and watches the beam, and works out what she was not told.".
-    On discuss { Assert beamHushed(actor). Increase quantity(actor, gold) by 4. }
-  }
-  Topic drewes_beam with drewes "Tell the mother of the Drewes about the filed pan" when knows(actor, beam_filed) and not drewesTold(actor) and not beamHushed(actor) once {
-    Says "She puts a finger under the near pan, the way you did, and takes it away. 'Thirty years of my mother's moulds,' she says. 'I have been selling them a sixth short to the Company for six years, and I thought it was me.' She picks up the bundle of fluted candles, and then the next, and begins, without hurry, to pack them in the cloth. 'We'll carry them ourselves,' she says to the girls. 'They'll sell new, where we go.' Crispin Polglaze looks up from his slate, and sees the table empty, and does not ask.".
-    On discuss { Assert drewesTold(actor). }
-  }
-  Observe drewes_gone at leavers_yard as sign when drewesTold(party) and not leavingBegun() "The Drewes' table is bare, and the family sits by their bundles at the end of the row, in the sun, not selling.".
   Rule fate_drewes_own within hume_wold when accounting() and drewesTold(party) and not spread(fate_drewes) says "The Drewes carried their own moulds out of the Brow, and light their own candles in the new comb, and the Chandlers' Company in the lowland has noticed that the best fluted candles have stopped coming and asks, courteously, why." { Assert spread(fate_drewes). }
   Entity fate_drewes: fact "the Drewes".
-
-  // ── Where the drovers sleep ────────────────────────────────────────────────────────────────────────────────────────
-  Observe bothy_fire at bothy as feature when true "The peat in the grate is banked: ash drawn over a core of red, as someone does who means to come back. A notched stick on a nail by the hearth has a splinter taken out of it at every stop, and a rule cut in the lintel under the names: BANK IT FOR THE NEXT. Nobody in the Wold can tell you who the next is meant to be. The shepherds say their grandfathers' grandfathers did it, and so do they.".
-  Observe bothy_quarrel at bothy as feature when true "Low on the lintel two names are cut side by side, with the same date, two hundred and some years gone: HOB TREWIN, and next to him GABRIEL FENN. Someone has scored out FENN with a knife, and under it, in a rounder hand, scratched: HE WAS RIGHT ABOUT THE SHEEP.".
-
-  // ── Where the Wold's wax goes ──────────────────────────────────────────────────────────────────────────────────────
-  Observe polglaze_slate at leavers_yard as feature when daytime() "The factor's boy holds his slate where you can read it over his arm: the Company's carts for the week, and where. SIXWAYS, the Haskett cart, six bundles of fluted candles, and a note that the Sixways trade asks for them unlit, because they keep better so. LARUM, below the Pass, nine bundles for the parson's vigil, no questions asked about the Pass. And the stamp on the beam, which the boy is polishing with his sleeve: COLLEGIUM OF MEASURES · PROVED.".
 }

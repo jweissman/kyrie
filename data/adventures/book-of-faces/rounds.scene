@@ -1,0 +1,14 @@
+---
+id: ombra
+title: The Book of Faces
+---
+SITUATION read-ledger
+> [id read_ledger] [if ledgerHeld] [unless you know rounds_known] Read the Registrar's Rounds
+*Nine pages in one small upright hand, each a person and a street and a line: not a list of offences or of debts but of things that wanted mending. At the end the oilcloth has been rubbed paler by a thumb. She read this a great deal. Whoever she was, she did not think of it as a duty; she thought of it, you suspect, as the only reading she liked.*
+(time 20) (learn rounds_known) (learn round_ferry_known) (learn round_lovers_known) (learn round_peck_known) (learn round_soup_known) (learn round_pound_known) (learn round_lacke_known) (learn round_pip_known) (learn round_heronry_known) (learn round_gaspar_known)
+> [id break_seal] [if you hold marrick_letter_kind] [unless you know letter_read] [when not (day(clock) == 9 and hour(clock) >= 12)] Break the Registrar's seal before the Ninth Day
+*The wax is a bare oval and it comes away clean, which is a very polite thing for wax to do. You read it standing up, in the wet, with the ink beginning to run from your own thumbs, and when you have done you read it again, slower, and then you fold it as it was and put it away; and the city, when you look up, has a different shape.*
+(time 5) (learn letter_read) (learn urn_hollow) (learn marrick_was_treasurer) (sealBroken)
+> [id open_seal_at_noon] [if you hold marrick_letter_kind] [unless you know letter_read] [if on day 9] [if from 12 o'clock] [when within(actor, chapel)] Open the Registrar's letter, as she asked, in the Chapel on the Ninth Day at noon
+*You open it in the nave at noon, with the rain on the Chapel's roof like a very large audience clearing its throat, and read it at the pace she asked. It is shorter than you feared. It does not accuse anyone, and it does not apologise for the one thing it should; and at the foot of it, in smaller writing, it says: I have kept the pot.*
+(time 10) (learn letter_read) (learn urn_hollow) (learn marrick_was_treasurer) (sealWaited)

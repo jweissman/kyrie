@@ -8,12 +8,25 @@ export interface Raised { acts: string[]; needs: string[]; kyr: number }
 export class RaisedActs {
   static raise(block: string, who: string, required: readonly string[]): Raised {
     const out: Raised = { acts: [], needs: [], kyr: 0 };
-    for (const s of KyrDeclarations.sentences(block)) {
+    const statements = KyrDeclarations.sentences(block);
+    for (let i = 0; i < statements.length; i++) {
+      const paid = this.payment(statements[i]!, statements[i + 1], who, required);
+      if (paid) { out.acts.push(paid.act); out.needs.push(paid.need); i++; continue; }
+      const s = statements[i]!;
       const phrase = this.phrase(s.replace(/\.$/, ''), who, required);
       if (phrase) { out.acts.push(phrase.act); if (phrase.need) { out.needs.push(phrase.need); } continue; }
       out.acts.push(`(${s})`); out.kyr++;
     }
     return out;
+  }
+  private static payment(from: string, to: string | undefined, who: string, required: readonly string[]):
+    { act: string; need: string } | undefined {
+    if (!to) { return undefined; }
+    const w = who.replace(/[()]/g, '');
+    const out = new RegExp(String.raw`^Decrease quantity\(${w}, gold\) by (\d+)\.$`).exec(from);
+    const got = out && new RegExp(String.raw`^Increase quantity\((\w+), gold\) by ${out[1]}\.$`).exec(to);
+    const need = out && `quantity(${w}, gold) >= ${out[1]}`;
+    return out && got && need && required.includes(need) ? { act: `(pay ${got[1]} ${out[1]} gold)`, need } : undefined;
   }
   private static phrase(s: string, who: string, required: readonly string[]):
     { act: string; need?: string } | undefined {

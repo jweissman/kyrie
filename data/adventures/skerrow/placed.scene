@@ -1,0 +1,9 @@
+---
+id: skerrow
+title: The Light on Scarth Holm
+---
+EVENT word_old when crossed(party) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_dark_old when crossed(party) and (hettieTaken(party) or orrinTaken(party)) and not stale(word_dark)
+(Assert stale(word_dark).)

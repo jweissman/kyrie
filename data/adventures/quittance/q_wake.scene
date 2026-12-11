@@ -1,0 +1,12 @@
+---
+cast: wk_fusby (Fusby)
+id: quittance
+title: Quittance
+description: Mr Teague's wake on Lantern Hill: two Rosalinds, four hundred from the Providence, a cold ham, and a parrot who says what he heard in the order he heard it.
+---
+SITUATION wk-fusby-asleep at teague_front
+[id wk_fusby_asleep] [if wk_cage is covered] [when wk_asleep(wk_fusby) > 0] *The cloth rises and falls a little, regularly.*
+// ── Afterward ─────────────────────────────────────────────────────────────────────────────────────────────
+[id wk_afterglow_w] [if wk_friend_wife] *On the sideboard stands a bottle with three glasses beside it, and the ham, wrapped in cloth, has the company's initial pencilled on the corner.*
+[id wk_afterglow_l] [if wk_friend_lodger] [unless wk_friend_wife] *Miss Harbottle's trunk is gone from the landing and her boots are on the hearth-rug. She is, apparently, staying.*
+[id wk_fusby_fates] [if wk_settled] [when not witness(wk_fusby)] *Fusby has been given the tall perch by the window. He says nothing today to anybody, which Tabitha says is a sign.*

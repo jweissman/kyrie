@@ -1,0 +1,24 @@
+Module romance_combat "The Rose of Orlane, combat and rescue" {
+  Spec open_hand "the saint's inscription can free the prisoners without killing the dragon" seed "romance-open-hand" {
+    Put party at tower.
+    Given knows(party, arda_mercy).
+    Play "Lay down steel and offer Avarrax Saint Arda's open hand".
+    Expect dragonSpared(party) and dragonBargained(party).
+    Expect prisonersFreed(party) and state(iron_screen, open).
+    Expect peaceable(avarrax).
+  }
+
+  Spec carried_home "the freed treasure-seekers make the bell's weight a shared rescue consequence"
+    seed "romance-carried-home" {
+    Put party at rose_road.
+    Given prisonersFreed(party).
+    Given dragonSpared(party).
+    Given bookRead(party).
+    Play "Ask the freed treasure-seekers to help carry Orlane's bell down".
+    Expect holding(party, bell_kind).
+    Expect bellBorneByPrisoners(party).
+    Play "Return the bell of Orlane to Maelin".
+    Expect bellReturned(party).
+    Expect reached(open_hand_end) and count(reached(?ending)) == 1.
+  }
+}

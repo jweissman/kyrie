@@ -1,0 +1,105 @@
+---
+id: quittance
+title: Quittance
+description: The Bare Wards: the Penny Mutual's empty box and its forgiven treasurer, the stamped notice she was paid to keep quiet about, and the Night Market, which sells second-hand marks, eel-pie and other people's hats, and says what it thinks of the Offices.
+---
+// ── The hall ────────────────────────────────────────────────────────────────────────────────────────────
+PERSON pm_trendle: Keturah Trendle, at penny_hall
+Role "chair of the Penny Mutual, a laundress". Ancestry human. Peaceable. Manner proud. Pronouns she.
+*A broad woman with red forearms is standing at the long table with the club's ledger open in front of her, going down a column with a wet thumb.*
+KETURAH (she says). Trendle. Chair. If you've come about the box, it is empty; if you've come to be sorry, we've had our fill; if you've come to say we are a fine thing, sit down, because we are.
+AGAIN:
+KETURAH TRENDLE (and turns the ledger a quarter-turn toward you, which is as much as she gives anyone). Ah.
+---
+PERSON pm_garrowby: Josiah Garrowby, at penny_hall
+Role "a cooper of seventy, whose name is on the NEXT board". Ancestry human. Peaceable. Manner jovial.
+Pronouns he.
+*A very thin old man is propped on a bench by the hearth with his boots off and a shawl to his chin. 'Garrowby,' he says, with the pleasure of a man who has stopped minding. 'Top of the board, third name, which I take as a compliment. I'm a cooper. I've made forty of the coffins on that other board and I've not the least idea what mine will be.'*
+AGAIN:
+JOSIAH GARROWBY. Still here. Ask me again tomorrow.
+---
+THING pm_box: the Mutual's box, at penny_hall
+EMPTY. A box of black oak on the long table, bound in iron, with three locks of three different makes, each with its own key on a different chain. The lid stands open. Inside is a ring of damp where the money sat, and a button.
+---
+PERSON pm_larkworth: Fenwick Larkworth, at salt_lane
+Role "deputy to the Wards' rent-collector". Ancestry human. Calling thief. Level 2. Peaceable. Manner acerbic.
+Pronouns he.
+*A young man in a bad hat is standing in the middle of Salt Lane with a ledger under his arm, being walked round by everyone. He has the look of someone who has been told that a person who is hated is a person who is working.*
+FENWICK (he says). Larkworth. Deputy. I collect for Mr Skelter. If it's rent, give it to me; if it's a complaint, give it to the lane. It's quicker.
+AGAIN:
+LARKWORTH (hopefully). Rent?
+---
+// ── The Night Market ────────────────────────────────────────────────────────────────────────────────────
+SITUATION pm-gap-trusted at wards_gate
+[if entered_gap] *The woman at the first brazier lifts her chin at you. 'Remembered,' she says to the lane at large. A boy runs ahead of you down Salt Lane crying something that sounds like 'Mutual's own!', and doors open a hand's breadth as you pass, and are not closed.*
+---
+SITUATION pm-wards-nodded at salt_lane
+[id pm_wards_nodded] [when regard(wardsfolk) >= 2] *People in the lane nod to you, which is not a thing they do. A woman at a window hands out a pie on a hook, with an air of having been about to do so anyway.*
+[id pm_wards_cold] [if pm_slighted_wards] *Salt Lane goes on, as it does; but the conversations at the doors stop as you pass and start again behind. Someone has chalked a small fish on a wall at the height of a child's hand, and then, thinking better of it, rubbed it out.*
+---
+SITUATION pm-market-gas at night_market
+[id pm_market_gas] [when hour(clock) >= 17 or hour(clock) < 5] *Two men in Gas Company grey are carrying an open oil-lamp across the square at arm's length, with the expression of men who have been told to confiscate it, while the stall-keeper they have confiscated it from is already selling it, at a small discount, from the back of the next stall to a third man in grey.*
+[id pm_market_hats] [when hour(clock) >= 17 or hour(clock) < 5] *A man goes by with six hats on his head, one on top of the other, each a different Office's, and a long face. He does not appear to be selling them. He appears to be wearing them until someone claims one.*
+---
+PERSON pm_gammidge: Mother Gammidge, at night_market
+Role "who sells eel-pie from a brazier". Ancestry human. Peaceable. Manner jovial. Pronouns she.
+Seen when hour(clock) >= 17 or hour(clock) < 5. Sells rations for 1 coin from 20.
+*A stout woman behind a brazier on trestles turns pies with her bare fingers.*
+MOTHER GAMMIDGE. Eel. There is nothing else. There is eel, and there is eel with a bit of onion, and there is the last thing, which is what the Offices call a meat pie. A penny, or a story, and I prefer the story.
+AGAIN:
+MOTHER GAMMIDGE (with satisfaction). Back for another.
+---
+PERSON pm_ferrule: Old Ferrule, at night_market
+Role "who sells second-hand fire-marks off a tray". Ancestry human. Peaceable. Manner acerbic. Pronouns he.
+Seen when hour(clock) >= 17 or hour(clock) < 5. Sells pm_old_mark for 2 coin from 6.
+*A bent old man behind a tray of cast plates, each tied to its neighbour by a string, looks up with a face like a nut.*
+OLD FERRULE. Marks. Bird, fish, hand, sun. Slightly used, none stolen. All of them have been on a door, and some of them have saved one.
+AGAIN:
+OLD FERRULE (comfortably). Marks.
+---
+PERSON pm_pennifold: Hannah Pennifold, at night_market
+Role "who sells other people's hats". Ancestry human. Peaceable. Manner cheerful. Pronouns she.
+Seen when hour(clock) >= 17 or hour(clock) < 5. Sells pm_hat for 3 coin from 4.
+*A girl of sixteen, wearing three hats, stands behind a clothes-line hung with forty.*
+HANNAH PENNIFOLD. Hats. Bowlers, caps, a bishop's. A clerk's, a captain's, a mourner's. If you want to be somebody for an evening I can have you somebody in a minute. If you want to be nobody, I'm afraid that's cheaper.
+AGAIN:
+HANNAH PENNIFOLD. Hats. Hello again.
+---
+// ── The garret ──────────────────────────────────────────────────────────────────────────────────────────
+SITUATION pm-garret-scene at pm_garret
+*A slope-ceilinged room over a yard, warm from the oven below, with a bed made tight, a kettle that is much too new and a carpet-bag packed and standing by the door like a dog that has been told to wait. On the back of the door, at eye level, someone has pinned a half-sheet of grey paper, face in.*
+---
+PERSON pm_ouseley: Prudence Ouseley, at pm_garret
+Role "treasurer of the Penny Mutual, lodging as Mrs Ames". Ancestry human. Peaceable. Manner stoic.
+Pronouns she.
+*A thin woman in a good grey dress is sitting upright on the end of the bed with her hands in her lap, as if she were waiting for a verdict.*
+PRUDENCE OUSELEY. You'll be the Mutual. Or the Office. I'd rather you were the Mutual. I've a boat on the evening of the second day and I've packed.
+*She does not look at the bag.*
+PRUDENCE. I'd as soon be told I was a thief by someone who loved me.
+AGAIN:
+PRUDENCE OUSELEY. You. Please sit.
+---
+SCENE ouseley-witness with pm_ouseley
+> [id ouseley_witness] [once] [if pm_told_club] [if pm_ouseley is at penny_hall] [unless pm_ouseley_speaks] Ask Prudence Ouseley whether she will say before the Five what she was paid
+PRUDENCE OUSELEY. In the Hall, (beat) with the five chairs.
+*She is quiet. Behind her the Mutual has gone silent, to a woman, and forty-one of them have looked up.*
+PRUDENCE (she says). Forty-one to one. I think I might.
+*She holds out her hands to the hall as if asking it to take them.*
+PRUDENCE. But if I am to be believed by the Offices, I shall want the club in the room. And a hat of my own.
+(Assert witness(pm_ouseley).) (pm_ouseley_speaks)
+---
+// The warning. It is believed as the company is trusted. The date is the second night.
+SCENE trendle-warn-yes with pm_trendle
+> [id trendle_warn_yes] [if you know d_candlewick_next] [unless pm_court_warned] [when (entered_gap(actor) or pm_fund_home(actor) or regard(wardsfolk) >= 1)] Tell Mrs Trendle that Candlewick Court has a stamped notice, for the second night
+KETURAH TRENDLE (and she is across the room before you have finished, with her shawl, and two of the Mutual's men behind her, who have not been asked). Candlewick. Seven houses. My sister's boy lives at Number Four.
+*She turns at the door.*
+KETURAH. We have a cart, and a lane, and a blanket for every shoulder in the Mutual. We will have them out by dusk and in our own halls by midnight, and they may curse us in the morning for waking them.
+*She looks at you.*
+KETURAH (she says). It is a great thing, to be believed. I would not have done it for the Phoenix.
+(pm_court_warned) (Increase regard(wardsfolk) by 1.)
+> [id trendle_warn_no] [once] [if you know d_candlewick_next] [unless pm_court_warned] [unless pm_disbelieved] [unless entered_gap] [unless pm_fund_home] [when regard(wardsfolk) < 1] Tell Mrs Trendle that Candlewick Court has a stamped notice, for the second night
+*Keturah Trendle goes still.*
+KETURAH. You know the date. You know the court, and the night. I have been in the Wards for sixty years, and the people who know the date of a fire beforehand are the people who set it.
+*She does not shout.*
+KETURAH. I do not say that you did. I say that I do not know you, and that is not a night on which to learn. Do something for the club. Then say it again.
+(pm_disbelieved)

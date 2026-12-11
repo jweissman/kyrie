@@ -4,7 +4,6 @@ Module season "Hold One Season" {
   Place gallery "the West Gallery" is level within tamaun.
   Place shallows "the Shallows" is level within tamaun.
   Place granaries "the Granaries" is level within tamaun.
-
   Place well_foot "the foot of the North Well" is room within gallery at 0, 0 underground.
   Place before_neck "the West Gallery, at the Neck" is room within gallery at 1, 0 underground.
   Place west_gate "the West Gate" is room within shallows at 0, 1 underground.
@@ -19,7 +18,6 @@ Module season "Hold One Season" {
   Place waking_ward "the Waking Ward" is room within granaries at 0, 1 underground.
   Place flood_line "the Flood Line" is room within granaries at 1, 2 underground.
   Place sluice_head "the Sluice" is room within granaries at 2, 2 underground.
-
   Passage well_stair "the North Well stair" is stair between well_head and well_foot.
   Passage west_gallery "the West Gallery" is tunnel between well_foot and before_neck taking 3 hours.
   Passage neck "the Neck" is crawl between before_neck and west_gate taking 20 minutes.
@@ -35,25 +33,19 @@ Module season "Hold One Season" {
   Passage ward_door "the Waking Ward door" is doorway between ring and waking_ward.
   Passage flood_slope "the slope to the flood" is passage between ring and flood_line taking 3 minutes.
   Passage sluice_tunnel "the sluice tunnel" is passage between flood_line and sluice_head taking 5 minutes.
-
   // Dark, unless a mirror throws light here. The galleries a mirror serves are lit while it is aimed at them.
   Relation darkRoom(place).
   Initially Assert darkRoom(well_foot). Initially Assert darkRoom(before_neck). Initially Assert darkRoom(west_gate).
   Initially Assert darkRoom(road_north). Initially Assert darkRoom(road_south). Initially Assert darkRoom(bunks).
   Initially Assert darkRoom(plate_hall). Initially Assert darkRoom(ring). Initially Assert darkRoom(waking_ward).
   Initially Assert darkRoom(flood_line). Initially Assert darkRoom(sluice_head).
-  Rule unlit_here when darkRoom(?p) and not bright(?p) and not unlit(?p) { Assert unlit(?p). }
-  Rule lit_here when darkRoom(?p) and bright(?p) and unlit(?p) { Retract unlit(?p). }
-
   Observe well_foot_scene at well_foot when true "The stair comes down into a round chamber at the water's edge. The well water is warm as a bath. A tunnel two metres wide runs off east beside it, with a channel along one side.".
   Observe gallery_scene at before_neck when true "The West Gallery runs on east, wet underfoot, the water in its channel very still. Ahead, the roof comes down to meet the water.".
-
   // The Neck: the roof drops until there is a metre of air under it in late summer. The water in the West Gallery is
   // falling a hand a month, because the growth under the Late Sun is opening a channel that drains it (S1).
   Entity neck_water: scenery "the water at the Neck".
   Measure airGap(entity).
   Initially Set airGap(neck_water) to 100.
-  Rule neck_falls when hour(clock) == 4 and dice(neck_water) <= 13 { Increase airGap(neck_water) by 1. }
   Observe neck_scene at before_neck when airGap(neck_water) < 110 "The ceiling drops until you wade with your face near the stone; under the Neck there is about a metre of air. On the wall a line of white crust shows where the water stood a season ago, a hand above where it stands now.".
   Observe neck_scene_low at before_neck when airGap(neck_water) >= 110 "Under the Neck there is more than a metre of air now. The white crust of the old waterline stands well above the water.".
   // Whoever marks the water and comes back to it learns it is falling.
@@ -67,9 +59,7 @@ Module season "Hold One Season" {
   }
   Discovery water_falling "The water in the West Gallery is falling, faster than any season accounts for: the mark at the Neck is dry above it within days. Something below is drawing it off." .
   Observe mark_dry at before_neck when marked(party) and airGap(neck_water) >= markedAt(party) + 2 "The line you scratched at the waterline is dry now, two fingers above the water." teaches water_falling.
-
   Observe gate_scene at west_gate when true "Beyond the Neck a cut-stone arch opens on a gallery. Chalk on the arch reads J.H. 341.".
-
   // The Mirror Road and the third lamp-chamber. The chamber's mirror throws safe, bounced light down one of three
   // galleries: the north stretch, the south stretch, or the Bunks. The chamber itself is a straight room: the Late Sun
   // is behind its window, and every minute there is dose (S4).
@@ -92,13 +82,10 @@ Module season "Hold One Season" {
   Discovery mirrors_ending "The lamp-chamber mirrors are at the end of their travel. Their scales were set for a Late Sun that sank four centimetres a year; whatever they are aimed at now, they will not reach for long." {
     Found by searching lamp_chamber "The pointer on the cradle's brass scale stands two finger-widths from its stop. Below the last scratched mark, someone recently has scratched another, and another below that.".
   }
-
   // The gardens walk with the light: where bounced light has lain a long while, moss and fern and grass; where it has
   // left, they brown and die (S2). Greenness is reckoned by the watch, from none to a thousand.
   Measure green(place).
   Initially Set green(road_north) to 1000. Initially Set green(road_south) to 300. Initially Set green(bunks) to 0.
-  Rule greening when darkRoom(?p) and bright(?p) and green(?p) < 1000 and dice(?p) <= 50 { Increase green(?p) by 1. }
-  Rule browning when darkRoom(?p) and not bright(?p) and green(?p) > 0 { Decrease green(?p) by 1. }
   Observe north_lit at road_north when bright(road_north) "A ring gallery four metres wide. A bronze disc as big as a cartwheel is set in a ceiling niche, throwing grey-gold light along the passage. Swallows nest on its rim.".
   Observe north_dark at road_north when not bright(road_north) "A ring gallery four metres wide. A bronze disc as big as a cartwheel sits dull in its ceiling niche, and the swallows on its rim are quiet.".
   Observe north_garden at road_north when green(road_north) >= 600 "Moss covers the floor, ferns grow out of the cracks in the left-hand wall, and pale grass stands up to your knees.".
@@ -108,7 +95,6 @@ Module season "Hold One Season" {
   Observe south_dark at road_south when not bright(road_south) "The south stretch of the Mirror Road is dark. A disc hangs dull in the ceiling niche.".
   Observe south_garden at road_south when green(road_south) >= 600 "A garden has come up here: moss, fern, and pale grass to the knee.".
   Observe south_shoots at road_south when green(road_south) < 600 and green(road_south) >= 100 "New green shoots, very small, come up between the stones in a band as straight as the edge of a shadow.".
-
   // A leak: a crack in the plaster where the Mirror Road meets the Plate Hall throws a blade of direct light across
   // the doorway. It is the commonest hazard in the city; it moves only when the plaster falls.
   Thing leak "a blade of white light" on hall_way {
@@ -117,8 +103,6 @@ Module season "Hold One Season" {
     Change shade "Hang felt over the crack" from shining to shaded consuming felt_scrap.
   }
   Initially Set wayDose(hall_way) to 2.
-  Rule leak_shaded when state(leak, shaded) and wayDose(hall_way) > 0 { Set wayDose(hall_way) to 0. }
-
   // The Bunks: the Mutual's unlicensed crews, and their cold hearth.
   Observe bunks_scene at bunks when true "Rooms off the ring: bed niches cut in the rock, reading mirrors on pegs, tally marks by the doors. In one block, bedrolls, a cold hearth, Mutual tallies and a wine jar. One of the bed niches is yours.".
   Observe bunks_lit at bunks when bright(bunks) "Grey-gold light falls into the Bunks from the low slot in the ceiling. Someone has hung a shirt up to dry in it.".
@@ -139,7 +123,6 @@ Module season "Hold One Season" {
   }
   Entity felt_scrap: good "scrap of felt".
   Discovery outfall_known "The Outfall, the Seridane's drain, runs nine kilometres from the Granaries' flood line to a spring cave in the cliff above Ennick; it is shut by the flood from Sowing to the end of summer.".
-
   // The Plate Hall: voice-plates in racks, a stylus on a cord, and Halu's stack by the door (S5).
   Observe plate_hall_scene at plate_hall when true "A long hall of racks for thin stillglass plates, most of the slots empty. By the door, twelve plates are stacked neatly, edges squared, as if someone meant to carry them away and will be back for them.".
   Thing tally_plate "a plate from the granary racks" at plate_hall {
@@ -157,23 +140,18 @@ Module season "Hold One Season" {
     State playing "A woman's voice, a Coverer's: 'It was not given. Nothing gives a thing it cannot see. It fell, as a stone falls from a sling, and the lake wrote it down.' And a man, an Answerer, louder, threatening her by name.".
     Change play_debate "Draw a stylus along the debate plate" from silent to playing needing stylus.
   }
-  Rule debate_ends when state(debate_plate, playing) and not at(party, plate_hall) { Assert state(debate_plate, silent). }
   Discovery coverer_case "The Coverers argued, on the debate plates, that the hour was not given but fell, and that the lake's own records said so.".
   Observe debate_heard at plate_hall when state(debate_plate, playing) "The Coverers said it fell." teaches coverer_case.
-  Rule tally_ends when state(tally_plate, playing) and not at(party, plate_hall) { Assert state(tally_plate, silent). }
-  Rule song_ends when state(song_plate, playing) and not at(party, plate_hall) { Assert state(song_plate, silent). }
   Discovery song_heard "The Plate Hall's counting song: children count twelve words in a ring, each on its own note.".
   Observe song_learned at plate_hall when state(song_plate, playing) "Each of the twelve words has its own note." teaches song_heard.
   Discovery tally_words "A Seridane granary clerk, counting jars into a vault, said the same line over each: 'Seri amar ka, dane tamaun eth. Seri amar ka, ithel sonne.'".
   Observe tally_heard at plate_hall when state(tally_plate, playing) "The same line, over each jar." teaches tally_words.
-
   // The Granary Ring and its vaults. Each vault has an umber shutter on a pulley; open, a bar of direct light comes
   // down its channel from the Pit wall and holds whatever is under it; shut, it lets whatever it held go (G2). The
   // pulley's cord is made off on a cleat by the doorway, so that the shutter is worked from outside the beam.
   Observe ring_scene at ring when true "A curving passage with forty vaults off it, numbered in Seridane signs over their doorways. In some, a bar of hard white light comes straight down from the ceiling onto the floor.".
   Discovery jars_painted "Every jar in the Granary Ring is painted with the same line of Seridane writing, and holds black dust.".
   Observe jars_seen at ring when not benighted(party) "Every jar in every vault is red-glazed and painted with the same line of words, and every jar you can see into holds black dust." teaches jars_painted.
-
   Thing shutter "the ninth vault's shutter" on vault_door {
     State open "In the ceiling of the ninth vault an umber shutter hangs open on its pulley, and a bar of white light comes down through the channel above it onto the floor.".
     State shut "The ninth vault's shutter is down. The vault is dark.".
@@ -181,16 +159,12 @@ Module season "Hold One Season" {
     Change open_nine "Let the shutter cord run" from shut to open at ring.
   }
   Initially Assert litGround(vault).
-  Rule vault_lit when state(shutter, open) and not litGround(vault) { Assert litGround(vault). }
-  Rule vault_unlit when state(shutter, shut) and litGround(vault) { Retract litGround(vault). Assert unlit(vault). }
-  Rule vault_bright when state(shutter, open) and unlit(vault) { Retract unlit(vault). }
   Observe cleat_seen at ring when state(shutter, open) "Beside the ninth vault's doorway, a cord comes down out of the ceiling and is made off on a bronze cleat.".
   Observe vault_scene at vault when state(shutter, open) "Rows of red-glazed jars stand under the beam, each painted with the same line of words. In the middle of them a man in a cutter's felt hood stands with one hand out toward a jar, his eyes open.".
   Observe vault_dark_scene at vault when state(shutter, shut) "Rows of red-glazed jars, and the smell of old dust.".
   Kind granary_jars "a sack's worth of umber-glazed jars" is treasure worth 12 weighing 8
     described "Red-glazed Seridane grain jars, not a crack in one, each painted with the same line of writing and holding black dust. A collector in Sorne pays three crowns a jar.".
   Item jars "the ninth vault's jars" is granary_jars at vault.
-
   // The fourth vault holds a fox.
   Thing fox_shutter "the fourth vault's shutter" on fox_door {
     State open "An umber shutter hangs open in the ceiling, and the light comes down onto a fox that stands in it with its tail half lifted.".
@@ -200,26 +174,20 @@ Module season "Hold One Season" {
   Initially Assert litGround(fox_vault).
   Person fox "a fox" at fox_vault { Role "a dog fox, held in the light mid-step". Species fox. Pronouns he. }
   Initially Assert asleep(fox). Initially Assert slowable(fox). Initially Set dose(fox) to 2400.
-  Rule fox_unlit when state(fox_shutter, shut) and litGround(fox_vault) { Retract litGround(fox_vault). }
-  Rule fox_wakes when asleep(fox) and dose(fox) < 288 { Retract asleep(fox). }
   Event fox_runs near fox when not asleep(fox) and at(fox, fox_vault) "The fox finishes its step, and the next. It looks round at the dark with its ears flat, and is gone down the ring like smoke." then {
     Retract at(fox, fox_vault). Assert at(fox, flood_line). }
-
   // The Waking Ward: where the Seridane held their sick, and where they woke in the dark when the light was cut (G3).
   Observe ward_scene_t at waking_ward when true "Long rooms of stone beds with leather straps rotted to threads. The ceiling channels are shuttered and dark.".
   Observe ward_walls at waking_ward when not benighted(party) "The writing starts at the door, scratched into the stone at the height of someone sitting up. Further in it is everywhere: walls, bed-edges, floor. Some is neat; some runs downhill. Near the far end it is low, at the height of someone lying down, and the scratches are shallow. You cannot read it, but you can tell that it was written in the dark. One word near the door has the same shape as the line on the granary jars.".
   Discovery ward_written "The Seridane held their sick in the Waking Ward. When the light was cut, the held woke in the dark and wrote on the walls until they died: names, and words over and over." {
     Found by searching waking_ward "Among the scratches, the same few words come again and again, low down and shallow at the end. One of them has been written so many times that the stone is worn smooth around it.".
   }
-
   // The Flood Line and the Sluice: the outer passages slope into warm clear water. In autumn the flood falls; from
   // Sowing to Haying it closes the Outfall's last stretch (G4). The Sluice lowers it, and sends it all down to Ennick.
   Measure flood(entity).
   Entity flood_water: scenery "the flood in the Granaries".
   Initially Set flood(flood_water) to 100.
   Relation sluiced(entity).
-  Rule flood_falls when season(clock) == 3 and hour(clock) == 3 and flood(flood_water) > 40 { Decrease flood(flood_water) by 15. }
-  Rule flood_sluiced when sluiced(flood_water) and hour(clock) == 3 and flood(flood_water) > 0 { Decrease flood(flood_water) by 20. }
   Observe flood_scene at flood_line when flood(flood_water) >= 60 "The passages slope down into still, warm, clear water. White shrimp scatter from your light. Where the Outfall goes on west, the water stands to the roof.".
   Observe flood_scene_low at flood_line when flood(flood_water) < 60 "The water has drawn back down the slope. Where the Outfall goes on west, there is air above the water now, a hand of it, then more.".
   Species outfall_eel "an Outfall eel" like great_pike temperament ambush
@@ -236,12 +204,8 @@ Module season "Hold One Season" {
     Change open_sluice "Wind the Sluice open" from closed to opened.
     Change close_sluice "Wind the Sluice shut" from opened to closed.
   }
-  Rule sluice_runs when state(sluice, opened) and not sluiced(flood_water) { Assert sluiced(flood_water). }
-  Rule sluice_stops when state(sluice, closed) and sluiced(flood_water) { Retract sluiced(flood_water). }
   Entity quell_wells: scenery "Quell's wells".
   Relation drained(entity). Relation washedOut(entity).
-  Rule wells_drop when sluiced(flood_water) and flood(flood_water) < 40 and not drained(quell_wells) { Assert drained(quell_wells). }
-
   // Garret, held eleven months at about a hundredth, in the beam among the jars.
   Person garret "Garret" at vault {
     Role "a cutter of the Mutual, held in the light". Ancestry human. Peaceable. Plans 14 steps. Uses go, change_thing. Pronouns he. Manner cheerful.
@@ -253,14 +217,9 @@ Module season "Hold One Season" {
     Says "Garret does not answer. His eyes are open and on the jar in front of him, and they do not come round to you. You wait for him to breathe, and count your own breaths while you wait, and get to forty before his chest moves. Whatever you said, he will hear it, if he hears it, some time next week.".
   }
   Measure watchedFor(entity).
-  Rule watching_garret when at(party, vault) and heldDeep(garret) and at(garret, vault) and not benighted(party) { Increase watchedFor(garret) by 1. }
   Observe garret_moved at vault when heldDeep(garret) and at(garret, vault) and watchedFor(garret) >= 6 "You have watched him for an hour. His hand is a finger's width nearer the jar than it was, and his chest is higher.".
   Observe garret_slowing at vault when not heldDeep(garret) and asleep(garret) and at(garret, vault) "Garret's eyes are moving. They come round to you over a long time, and his lips part.".
   Observe garret_ring at ring when asleep(garret) and at(garret, ring) and not heldDeep(garret) "Garret lies on the floor of the Ring where he was dragged, his eyes moving very slowly from one thing to the next.".
-  Rule garret_wakes when asleep(garret) and dose(garret) < 288 { Retract asleep(garret). Assert acceptsEscort(garret, party). }
-  // He comes round whether or not anyone is there to see. What it was like is told to whoever first sees him awake:
-  // an event would be spent unseen, so it is an observation that teaches its own having been seen (ledger, 4).
-  Rule garret_willing when not asleep(garret) and not willing(garret, party) and not travelsWith(garret, party) and not cameUp(garret) { Assert willing(garret, party). }
   Entity garret_woke: fact "Garret has come round from eleven months in the light.".
   Observe garret_comes_round near garret as event when not asleep(garret) and not cameUp(garret) and not knows(party, garret_woke) "Garret finishes the reach he began eleven months ago, closes his hand on nothing, and sits down hard. 'Where's the light gone?' he says. 'Ness was just there.' He looks at you as at a stranger's child. 'You were never this tall. What month is it?' Told, he says nothing for a while. 'I'm hungry,' he says at last, as if that settled it." teaches garret_woke.
   Topic garret_month with garret "Tell Garret how long he stood there" when not asleep(garret) once {
@@ -281,20 +240,10 @@ Module season "Hold One Season" {
   }
   Relation dragged(group).
   Relation cameUp(group).
-  // Joined, he is a member of the company with a body of his own, and the dose was on the person he was: it is
-  // carried over by hand (ledger, 6).
-  Rule garret_dose_joins when travelsWith(garret, party) and dose(garret) > 0 {
-    Set dose(member_garret_person) to dose(garret). Set dose(garret) to 0. }
   // Once he can walk, and nobody leads him, he makes his own slow way home to the Mutual's hall.
   Pursuit go_home for garret "making his slow way up to Quell" priority 20 when not asleep(garret) and not following(garret, party) and not travelsWith(garret, party) and not cameUp(garret) seeks at(garret, mutual_hall).
   Pursuit stay_close for garret "keeping close to you" priority 30 when following(garret, party) seeks together(garret, party).
-  Rule garret_home when at(garret, mutual_hall) and not cameUp(garret) { Assert cameUp(garret). }
-  Rule garret_brought when travelsWith(garret, party) and at(party, mutual_hall) and not cameUp(garret) { Assert cameUp(garret). }
   Initially Assert keyholder(garret, chain_gate).
-
-  // Dagny's crew goes down on the fourth morning, when it has the felt, and Ness with them. At the Ring they argue; the crew pull the cord,
-  // and Ness takes the jars.
-  Rule crew_sets_out when day(clock) >= 4 and hour(clock) == 6 and not descended(crew) { Assert descended(crew). }
   Initially Assert keyholder(crew, chain_gate). Initially Assert keyholder(ness, chain_gate).
   Pursuit go_down for crew "going down after Garret" priority 20 when descended(crew) and asleep(garret) seeks at(crew, ring).
   Pursuit go_down for ness "going down with the crew" priority 20 when descended(crew) and not keeps(ness, jars) seeks at(ness, ring).

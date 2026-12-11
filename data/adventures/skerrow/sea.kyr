@@ -5,7 +5,6 @@ Module skerrow "The Light on Scarth Holm" {
   // takes whoever answers, and whoever it finds in a dark room. The causeway dries from eleven to two, every day, and
   // is fogged all hours but one to two.
   Place open_water "the open water" is room within sands at 3, 3 outdoors.
-
   Thing tide "the tide" at sands_mid is scenery {
     State low "The sea is out. Mud, posts, a wet shine to the horizon.".
     State high "The sea is over the causeway, brown and quick, and the posts stand in it like a drowned fence.".
@@ -17,7 +16,6 @@ Module skerrow "The Light on Scarth Holm" {
   Rule tide_falls when state(tide, high) and hour(clock) >= 11 and hour(clock) < 14 { Assert state(tide, low). }
   Rule tide_rises when state(tide, low) and (hour(clock) >= 14 or hour(clock) < 11) { Assert state(tide, high). }
   Rule marks_arrival when at(party, landing) and reachedAt(tide) == 0 { Set reachedAt(tide) to watch(clock). }
-
   // The fog is thick at every hour but one to two; a party on the sands in it is lost unless it has a line.
   Thing fog "the fog" at landing is scenery {
     State thick "The fog has come in off the sea and stands against the tower like a wall. The bell is the only direction there is.".
@@ -54,7 +52,6 @@ Module skerrow "The Light on Scarth Holm" {
     Result "The bell tolls once, a long way off and to the left of where it ought to be. Twice more. You pace it out against the posts. After that you know where the line of the posts is, which is the same as having a rope.".
     Otherwise "The bell comes from the right, and then the left, and then both. You cannot say where it is.".
   }
-
   // The lamp: oil is time. Orrin fills it while he keeps his post; when he does not, someone must.
   Thing lamp "the lamp" at lamp_room is scenery {
     State bright "The lamp burns white.".
@@ -63,13 +60,6 @@ Module skerrow "The Light on Scarth Holm" {
   }
   Initially Assert state(lamp, bright). Initially Set oil(lamp) to 10. Initially Set flasks(store) to 7. Initially Set refills(lamp) to 1.
   Relation orrinPost(group). Initially Assert orrinPost(orrin).
-  Rule oil_burns when reachedAt(tide) > 0 and watch(clock) >= oilTick(lamp) + 6 and oil(lamp) > 0 { Decrease oil(lamp) by 1 or to nothing. Set oilTick(lamp) to watch(clock). }
-  Rule lamp_goes_low when oil(lamp) < 4 and oil(lamp) > 0 and not state(lamp, low) { Assert state(lamp, low). Set lowSince(lamp) to watch(clock). }
-  Rule lamp_goes_out when oil(lamp) <= 0 and not state(lamp, out) { Assert state(lamp, out). }
-  Rule lamp_brightens when oil(lamp) >= 4 and not state(lamp, bright) { Assert state(lamp, bright). }
-  Rule orrin_fills when orrinPost(orrin) and oil(lamp) < 6 and refills(lamp) > 0 {
-    Increase oil(lamp) by 4. Decrease refills(lamp) by 1.
-  }
   Action fill_lamp "Fill the lamp from a flask out of the store" at lamp_room {
     Requires (not lampForbidden(party) or not orrinPost(orrin)) and flasks(store) > 0 and oil(lamp) < 10.
     Time 1.
@@ -82,7 +72,6 @@ Module skerrow "The Light on Scarth Holm" {
     On success { Decrease flasks(store) by 2. Increase oil(lamp) by 8. }
     Result "Two flasks, one under each arm, up the dark stair. You pour them in together, and stand with your hands wet, listening to the lens turn.".
   }
-
   // The bell: an hour under the bell, the Caller is put back to sea. Seddon rings it from the lamp room, by a cord, in the
   // first four watches of every ten of the dark.
   Thing fog_bell "the fog-bell" at bell_hut is scenery {
@@ -95,19 +84,10 @@ Module skerrow "The Light on Scarth Holm" {
   Query hunting() means dark() and state(tide, high) and not repelled() and (not bellRecent() or state(lamp, out)).
   // The voices come from midnight to six, whatever the lamp is doing.
   Query calling() means hunting() and hour(clock) < 6.
-  Observe seddon_store at lamp_room when at(orrin, lamp_room) and orrinPost(orrin) and oil(lamp) < 3 "Seddon turns the empty oil-can in his hands. 'I don't go in the store after dark,' he says. 'The hatch.' He does not say whose errand that makes it.".
-  Observe cord_pulled at lamp_room when at(orrin, lamp_room) and bellRecent() and lastRang(tide) > 0 "Seddon has the bell-cord in his fist, and pulls to a count he does not say. Far out on the east point the bell answers.".
-  // The company may ring once between noons: the weights that drive the lens drive the bell, and the oil goes with it.
-  Rule bell_rested when hour(clock) >= 12 and hour(clock) < 13 and ringN(tide) > 0 { Set ringN(tide) to 0. }
-  Rule orrin_rings when orrinPost(orrin) and dark() and state(tide, high) and watch(clock) >= lastRang(tide) + 10 and not bellRecent()
-    says "From the east point the bell begins: slow, evenly, a stroke to every breath." {
-    Set bellUntil(tide) to watch(clock) + 4. Set lastRang(tide) to watch(clock).
-  }
   Action ring_bell "Take the bell-cord and ring the fog-bell for an hour" at lamp_room {
     Requires not bellRecent() and ringN(tide) < 1 and oil(lamp) > 2.
     Time 2.
     On success { Set bellUntil(tide) to watch(clock) + 6. Increase ringN(tide) by 1. Decrease oil(lamp) by 2. }
     Result "The cord is warm where a hand has worn it, and it pulls back. The lens slows a little, as the weights are shared, and the bell goes out over the fog, a long bronze note and a long silence, and the sea, which has been listening, goes a little further off.".
   }
-
 }

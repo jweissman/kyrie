@@ -1,9 +1,18 @@
 Module romance "The Rose of Orlane" {
-  Relation dragonChallenged(group).
+  Relation dragonChallenged(group). Relation dragonBargained(group). Relation dragonSpared(group).
   Action challenge_dragon "Challenge Avarrax for the bell and the prisoners" at tower {
     Requires at(avarrax, tower) and able(avarrax) and not dead(avarrax) and not dragonChallenged(actor). Time 0.
     On success { Assert dragonChallenged(actor). Retract peaceable(avarrax). }
     Result "'For a bell?' Avarrax asks. 'For strangers?' The dragon laughs, and every coin on the floor jumps. Then the fire comes.".
+  }
+  Action bargain_dragon "Lay down steel and offer Avarrax Saint Arda's open hand" at tower {
+    Requires at(avarrax, tower) and able(avarrax) and not dead(avarrax) and knows(actor, arda_mercy)
+      and not dragonBargained(actor) and not prisonersFreed(actor). Time 1 minute.
+    On success {
+      Assert dragonBargained(actor). Assert dragonSpared(actor). Assert prisonersFreed(actor).
+      Assert state(iron_screen, open). Assert peaceable(avarrax).
+    }
+    Result "You lay the sword on the hoard and show the empty hand. For a while the only sound is the fire moving in Avarrax. 'Arda offered the open hand to the bound,' the dragon says at last. 'She did not offer it to thieves.' The iron screen below opens with a groan. 'Take the people, if that is the promise you came to keep.'".
   }
   Rule dragon_falls at tower when dead(avarrax) once says "Avarrax falls across the broken rim of the tower. For a moment its wings fill the high valley; then they settle, red and still, and below, in Orlane, the empty bell-rope begins to stir in the wind." { }
   Objective dragon_stands when knows(party, dragon_tale) and at(party, tower) and able(avarrax) and not dead(avarrax) "Avarrax stands between you and the hoard of Saint Arda's.".

@@ -1,0 +1,12 @@
+---
+cast: tibby (Tibby Breck), duke (Duke)
+id: hume
+title: Half the Hive
+---
+SCENE tibby-where with tibby
+> [id tibby_where] [once] [unless you know duke_where] [when not dukeHome(duke)] Ask Tibby to show you where Duke went
+*Tibby stands up, very serious, and shows you with a dance, the way Hume children do: a little run toward where the sun would be, and then off to one side, waggling his bottom for all he is worth, and then a loop, and again. He is very bad at it and very proud.*
+(learn duke_where)
+> [id tibby_secret] [once] [unless you know breck_spoon] [when dukeHome(duke)] Ask Tibby whether anything strange happens in the royal gallery
+*Tibby looks round to see if anyone is listening, and then puts his mouth up to your ear, and Duke's enormous eye comes round too, as if he wants to hear. 'Gran comes at night,' Tibby whispers. 'When everyone's gone to sleep. With the big spoon and the jelly-pot. And she puts jelly in our princess's cell through a little hole, lots of it. I followed her, looking for Duke.' He thinks. 'She said if I told, the princess would be sad.' He looks worried. 'Is it a secret if you tell a lowlander?'*
+(learn breck_spoon)

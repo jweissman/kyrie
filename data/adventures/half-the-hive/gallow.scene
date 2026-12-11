@@ -1,0 +1,6 @@
+---
+id: hume
+title: Half the Hive
+---
+EVENT white_cut when state(white_comb, cut) and not whiteTaken(party)
+(whiteTaken) (+1 white_slab)
