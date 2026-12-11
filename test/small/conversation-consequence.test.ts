@@ -22,9 +22,10 @@ const hall = `
 describe('conversations that open a consequential answer', () => {
   it('counts the invitation and proves its answer changes the world', async () => {
     const t = await Tiny.start(hall, { horizon: [] });
-    expect(Consequence.census(t.campaign.module).map(a => a.id)).toEqual(['t__respite']);
+    expect(Consequence.census(t.campaign.module)).toEqual([]);
     expect(t.journey.offers('Agree to stand beside Nell')).toBe(false);
     await t.perform('t__invitation');
+    expect(t.journey.holds('acquainted', 'keeper', 'party')).toBe(true);
     expect(t.journey.offers('Agree to stand beside Nell')).toBe(true);
     expect(t.journey.holds('admitted', 'party')).toBe(false);
     await t.perform('t__accept');
@@ -39,8 +40,9 @@ describe('conversations that open a consequential answer', () => {
       Topic weather with keeper "Ask Nell about the weather" when true once {
         Says "'Wet,' she says." again "'Still wet.'".
       }`, { horizon: [] });
-    expect(Consequence.census(t.campaign.module).map(a => a.id)).toEqual(['t__weather']);
+    expect(Consequence.census(t.campaign.module)).toEqual([]);
     await t.perform('t__weather');
+    expect(t.journey.holds('acquainted', 'keeper', 'party')).toBe(true);
     expect(t.journey.offers('Ask Nell again about the weather')).toBe(true);
   });
   it('counts a failed attempt when spending the try opens another course of action', async () => {

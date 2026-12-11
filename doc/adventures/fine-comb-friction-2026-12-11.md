@@ -56,3 +56,31 @@ A removed row means the fact has a reader; it does not prove the resulting
 scene is good. Conversely, remaining word-only rows may be deliberate respite.
 The focused specs are needed to distinguish a useful consequence from a
 mechanical reader.
+
+## FC-9. A topic's first word was already a kernel fact
+
+The people rules own `acquainted(person, company)`: it is why someone first
+called by a description is known by name after the greeting or first direct
+word. Pure Topics were not committing it when the page offered a topic without
+the explicit Talk action.
+
+`PutQuestions.lower` now appends the acquaintance write to every Topic's
+success and failure. A check that fails still happened: the speaker remembers
+being spoken with, and the player retains the name. This retires the whole
+words-only Topic class without inventing quest flags or increasing regard.
+
+## FC-10. The remaining action entries required authored readers, not kernel memory
+
+Automatic acquaintance is correct for Topics, but not for acts that wait,
+count, search or watch. The last five census entries were closed in their local
+mechanics:
+
+- sitting the watch now gates keeping it;
+- counting bare numbers teaches why names are needed;
+- searching the Pound case reveals what a warrior can force;
+- watching the Lull writes a witnessed turn;
+- the remaining repaired civic and preparation actions were already mended
+  by the preceding pass.
+
+The distinction matters: a generic engine consequence must not turn every act
+into a prompt or friendship.

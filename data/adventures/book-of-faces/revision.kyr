@@ -94,10 +94,12 @@ Module ombra "The Book of Faces" {
   Kind rv_page_kind "the first leaf of the Pound's book" is gear worth 0 weighing 0 granting lore described "A single leaf of rag paper, folded in four and dry as bone, in the hand of the first Assayer: a list of seven weights and a drawing of a drum, and under it, in a larger hand: THIS IS NOT A WEIGHT. IT IS KEPT. WHOEVER HOLDS IT KEEPS IT FOR THE REST, AND IS NOT ITS OWNER. The Collegium has never copied it; it would have had to say who was keeping.".
   Item rv_page "the first leaf of the Pound's book" is rv_page_kind at offstage.
   Relation rv_page_taken(group). Relation rv_page_returned(group). Relation rv_page_kept(group). Relation rv_quarrelled(group).
+  Discovery rv_case_plain "The Pound's case is plain on every visible face; its honest lock and unmarked plinth leave a warrior no honest grip but the table's black lip.".
   Discovery rv_first_page "The first page of the Pound's book says: THIS IS NOT A WEIGHT. IT IS KEPT. WHOEVER HOLDS IT KEEPS IT FOR THE REST, AND IS NOT ITS OWNER.".
   Action rv_search_case "Look the Pound's case over for another way in" at rv_assay {
     Requires not rv_page_taken(actor).
     Time 6.
+    On success { Assert knows(actor, rv_case_plain). }
     Result "It is a good plain case with one lock, which is open, and there is nothing in it but the print of a drum. You tap the base, the glass, the table: all honest, all what they seem. If there is a second thing here, you have not the eye for it. You have only the weight of a bar and a good arm, and the table's black flank, where a drawer would be, has no seam you can find and one you could make.".
   }
   Action rv_open_case(actor: group, who: member, site: place) "Have {who} feel under the pan of the Pound's case for a lock without a keyhole" at rv_assay {
@@ -133,7 +135,8 @@ Module ombra "The Book of Faces" {
   Relation rv_mould_broken(group).
   Action rv_force_case(actor: group, who: member, site: place) "Have {who} force the Pound's case with a bar" at rv_assay {
     Description "A case, a table and a drawer that must be somewhere. It can be found by a hand that is gentle or by a bar that is not.".
-    Requires memberOf(who, actor) and awake(who) and hasCalling(who, calling_warrior) and not rv_page_taken(actor).
+    Requires memberOf(who, actor) and awake(who) and hasCalling(who, calling_warrior) and knows(actor, rv_case_plain)
+      and not rv_page_taken(actor).
     Time 8.
     On success { Assert rv_page_taken(actor). Assert rv_mould_broken(actor). Assert knows(actor, rv_first_page). Give rv_page to actor. }
     Result "{who} sets the bar under the lip of the black table and leans. The stone does not break. The mould does: the glass goes, the bronze drum rolls off its plinth and strikes the drain with a flat, a ruined note, and where it struck there is a split down its flank you could lay a finger in. The drawer, which was behind it all the time, comes out in two pieces. In it is one leaf, folded in four. Overhead, faintly, in the hall, a pen stops.".

@@ -32,4 +32,16 @@ describe('acts that change nothing that matters', () => {
     expect(l.findings.map(f => `${f.level} ${f.check}`)).toEqual(Array(4).fill('advice inert'));
     expect(l.findings[1]!.message).toMatch(/Action t__stroke writes only what nothing asks after \(t__stroked\)/);
   });
+  it('records a speaker as acquainted on every topic, even when its check fails', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+      Person bran "Bran" at yard { Role "a hearer". Peaceable. }
+      Topic ask with bran "Ask Bran the way" when true { Resolve check(actor, woodcraft, dc_hard).
+        Says "North.". Otherwise "He does not know.". } Goal false.`, { horizon: [], seed: 'topic-memory' });
+    const topic = t.campaign.module.actions.find(a => a.topic)!;
+    expect(topic.success).toContainEqual({ kind: 'assert',
+      call: { kind: 'call', name: 'acquainted', args: ['t__bran', 'actor'] } });
+    expect(topic.failure).toContainEqual({ kind: 'assert',
+      call: { kind: 'call', name: 'acquainted', args: ['t__bran', 'actor'] } });
+    expect(Consequence.census(t.campaign.module).some(x => x.id === 't__ask')).toBe(false);
+  }, 60000);
 });

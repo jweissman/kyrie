@@ -112,8 +112,10 @@ Module season "The Patient Star" {
   Action count_numbers "Count the steps in numbers" at counting_stair {
     Requires state(ringing, uncounted).
     Time 18.
+    On success { Assert knows(actor, stair_refrain). }
     Result "Somewhere past four thousand the notes run together, and you find you have said a number twice. You are standing at the top again, and three hours have gone.".
   }
+  Discovery stair_refrain "A counting stair cannot be held in bare numbers: its notes repeat an order of names, and the repeated number leaves the ear nowhere to set the next step.".
   Observe relief_scene at separation_gallery when true "A relief two kilometres long, carved by no hand you know: a war across a sky divided, figures with light for wings and figures made of darkness and hooks, struck and striking; and below them tall figures in white, in a ring, holding the world apart like the pages of a book.".
   Relation wroteDown(group).
   Action write_as_you_walk "Walk the relief writing down only what you see" at separation_gallery {

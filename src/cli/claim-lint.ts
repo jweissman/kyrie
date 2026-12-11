@@ -45,7 +45,11 @@ export class ClaimLint {
   }
   // The adventure's own acts whose claims are not written, each once by its claim.
   static census(module: Module): Claimed[] {
-    const inert = new Set(Consequence.census(module).map(x => x.id)), readers = this.readers(module);
+    const withoutTopicMemory = module.actions.map(a => ({ ...a,
+      success: a.success.filter(c => c.call.name !== 'acquainted'),
+      failure: a.failure.filter(c => c.call.name !== 'acquainted') }));
+    const inert = new Set(Consequence.census({ ...module, actions: withoutTopicMemory }).map(x => x.id));
+    const readers = this.readers(module);
     return module.actions.filter(a => Consequence.own(a.id) && !a.movement && !a.searchPlace).flatMap(a => [
       ...this.learning(a, module, readers) ? [] : [{ claim: 'learning' as const, id: a.id, topic: !!a.topic }],
       ...this.will(a, inert) ? [] : [{ claim: 'will' as const, id: a.id, topic: !!a.topic }]]);

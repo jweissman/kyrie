@@ -63,7 +63,7 @@ describe('the tally-board', () => {
       await t.play('^(Tell|Give) Finnan');
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + job.pay);
       // What to do next, between one job paid and the next taken: an aim toward the keeper.
-      expect(T.aims(t)).toContain('Ask Finnan, herb-wife at Oakhythe, what work is chalked on the board.');
+      expect(T.aims(t)).toContain('Ask Finnan what work is chalked on the board.');
     }
     expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(3);
     // Three deeds recorded and the first level reached: a delver, chalked at the board, and the work a level down.
