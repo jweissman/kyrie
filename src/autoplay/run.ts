@@ -12,6 +12,7 @@ import { ModuleWriter } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign';
 import { AutoPlayer, type Move, type PolicyName, type Situation } from './player';
 import { Draw } from './draw';
+import { Contradictions, type Contradiction } from './contradictions';
 import { Invariants, type Violation } from './invariants';
 import { Widening } from './widening';
 import { DangerSense } from '../presentation/danger-sense';
@@ -34,6 +35,8 @@ export interface RunSpec {
   chain?: string;
   // A stock opening begun in ahead of the origin (the adit: StockOpenings), as creation begins one.
   opening?: string;
+  // The world's contradictions gathered at every step, never failing the run (Contradictions: the census's).
+  contradictions?: boolean;
 }
 export interface Failure { kind: string; message: string; step: number; move?: Move; stack?: string }
 export interface Metrics {
@@ -48,6 +51,8 @@ export interface RunResult {
   spec: RunSpec; steps: TranscriptStep[]; metrics: Metrics; failure?: Failure; ended: boolean;
   // The game as last kept whole, from which the failure can be played forward.
   kept?: SessionCheckpoint;
+  // Each contradiction met, once, with the step it was first met at (spec.contradictions).
+  contradictions?: (Contradiction & { step: number })[];
 }
 
 // One run of the autoplay laboratory: a generated world drawn for a protagonist, played by a player of one temper (or
@@ -71,6 +76,7 @@ export class AutoplayRun {
     const player = new AutoPlayer(spec.policy, new Draw(`${spec.seed}:${spec.origin}:${spec.policy}`));
     const from = this.watch(s);
     let kept: SessionCheckpoint | undefined = s.checkpoint(), failure: Failure | undefined;
+    const met = new Map<string, Contradiction & { step: number }>();
     for (let step = 0; step < spec.steps && c.running && !failure; step++) {
       if (spec.policy === 'gold') { await Guidance.follow(s); }
       const guided = Guidance.guided(s);
@@ -89,6 +95,7 @@ export class AutoplayRun {
         ...Invariants.faces(s),
         ...event ? [...Invariants.told(event), ...Invariants.time(said, this.minutes(s) - from, event)] : [],
         ...keep ? Invariants.roundtrip(s) : []];
+      if (spec.contradictions) { this.contradicted(c, step, met); }
       if (violations.length) { failure = { kind: violations[0]!.kind, message: violations[0]!.message, step, move }; }
       else if (keep) { kept = s.checkpoint(); }
       metrics.steps = step + 1;
@@ -96,7 +103,11 @@ export class AutoplayRun {
     if (!failure && spec.replay) { failure = await this.replayed(spec, s); }
     Object.assign(metrics, { places: VisitedPlaces.of(c, c.playerActor!).size, watches: this.watch(s) - from,
       ms: Date.now() - began });
-    return { spec, steps: s.transcript.steps, metrics, ended: !c.running, ...failure ? { failure, kept } : {} };
+    return { spec, steps: s.transcript.steps, metrics, ended: !c.running, ...failure ? { failure, kept } : {},
+      ...spec.contradictions ? { contradictions: [...met.values()] } : {} };
+  }
+  private static contradicted(c: PlaySession['campaign'], step: number, met: Map<string, Contradiction & { step: number }>) {
+    for (const x of Contradictions.of(c)) { if (!met.has(x.message)) { met.set(x.message, { ...x, step }); } }
   }
   static watch(s: PlaySession): number { return s.campaign.world.number(ModuleWriter.call('watch', 'clock')); }
   static minutes(s: PlaySession): number {
