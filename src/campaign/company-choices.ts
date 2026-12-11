@@ -6,7 +6,7 @@ import { PresentationResources } from '../ports/presentation-resources';
 import { Creation } from '../rules/creation';
 import type { ModuleDraft } from './module-namespace';
 import { Formations } from '../rules/formations';
-import { Canon } from '../canon/canon';
+import { CharacterFacts } from '../rules/character-facts';
 import { CreatureSchema } from '../creature';
 import { ModuleWriter } from 'kyr-lang';
 
@@ -29,7 +29,7 @@ export class CompanyChoices {
     const callings = own ? Object.keys(Callings.table()) : [...Content.playableClasses, ...born.map(([id]) => id)];
     return this.one(c, 'ancestry', c.raceId!, Content.playableRaces)
       ?? this.one(c, 'calling', Creation.classId(c.classId!), callings)
-      ?? (c.backgroundId ? this.one(c, 'background', c.backgroundId, Object.keys(Canon.backgrounds)) : undefined)
+      ?? (c.backgroundId ? this.one(c, 'background', c.backgroundId, Object.keys(CharacterFacts.given.backgrounds())) : undefined)
       ?? (c.perk !== undefined ? this.one(c, 'perk', c.perk,
         Object.entries(Traits.table()).filter(([, trait]) => trait.category === 'perk').map(([id]) => id)) : undefined);
   }

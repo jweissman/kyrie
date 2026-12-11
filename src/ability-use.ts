@@ -17,7 +17,7 @@ import type { ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { Fighter } from './model';
 import { Fighting } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';
-import { Canon } from './canon/canon';
+import { Identities } from './rules/identities';
 import { Perks } from './rules/perks';
 import { PerkTriggers } from './rules/perk-triggers';
 
@@ -301,7 +301,7 @@ export class AbilityUse {
   }
   // The conditions a list of effects lays on itself, by their canonical ids.
   static lays(effects: readonly Effect[]): ReadonlySet<string> {
-    return new Set(effects.flatMap(e => e.kind === 'apply' ? [Canon.resolve('conditions', e.status)] : []));
+    return new Set(effects.flatMap(e => e.kind === 'apply' ? [Identities.given.resolve('conditions', e.status)] : []));
   }
   // What the blow that landed carries (its kind's riders: the SRD adaptation briefing, §4): each on what it struck, as
   // the attack's own consequence, after its harm and only on a hit; saved against as the rider says.

@@ -1,6 +1,9 @@
 import { ItemNames, type Instance, ModuleWriter } from 'kyr-lang';
 import { Callings } from './ports/callings';
-import { Canon } from './canon/canon';
+import { CharacterFacts } from './rules/character-facts';
+import { Coinage } from './rules/coinage';
+import { Identities } from './rules/identities';
+import type { CompiledBackground } from './rules/background-catalog';
 import { ItemCatalog, type ItemDefinition } from './item-catalog';
 import { ItemTraits } from './item-traits';
 import { PartyCapabilities } from './rules/party-capabilities';
@@ -18,11 +21,21 @@ export interface Contribution { kind: 'skill' | 'gear' | 'gold' | 'attribute' | 
 // Professions and backgrounds adapted from Orsino's backgroundModifier table. An overlay contributes typed effects to
 // one canonical character, each tagged with its source; it never defines a second kind of actor.
 export class Overlays {
-  static readonly catalog: Record<string, Overlay> = Object.fromEntries(Object.entries(Canon.backgrounds)
-    .map(([id, b]) => [id, { role: b.use, name: b.name, attributes: b.attributes, gold: b.gold,
-      ...b.requiredClass ? { requiredClass: b.requiredClass } : {}, ...b.skills ? { skills: b.skills } : {},
-      ...b.gear ? { gear: b.gear } : {}, ...b.offers ? { offers: b.offers } : {},
-      ...b.routine ? { routine: b.routine } : {}, ...b.contact ? { contact: b.contact } : {} }]));
+  // Made from the setting's backgrounds when first asked (the setting gives them at boot, not as this loads), and
+  // again if it gives others.
+  static get catalog(): Record<string, Overlay> {
+    const backgrounds = CharacterFacts.given.backgrounds();
+    if (this.made?.from !== backgrounds) { this.made = { from: backgrounds, catalog: Overlays.overlays(backgrounds) }; }
+    return this.made.catalog;
+  }
+  private static made?: { from: Readonly<Record<string, CompiledBackground>>; catalog: Record<string, Overlay> };
+  private static overlays(backgrounds: Readonly<Record<string, CompiledBackground>>): Record<string, Overlay> {
+    return Object.fromEntries(Object.entries(backgrounds)
+      .map(([id, b]) => [id, { role: b.use, name: b.name, attributes: b.attributes, gold: b.gold,
+        ...b.requiredClass ? { requiredClass: b.requiredClass } : {}, ...b.skills ? { skills: b.skills } : {},
+        ...b.gear ? { gear: b.gear } : {}, ...b.offers ? { offers: b.offers } : {},
+        ...b.routine ? { routine: b.routine } : {}, ...b.contact ? { contact: b.contact } : {} }]));
+  }
   static has(id: string, role?: Overlay['role']): boolean {
     const o = this.catalog[id];
     return !!o && (!role || o.role === role);
@@ -40,9 +53,9 @@ export class Overlays {
   // small foe's), which no id read as Kyr can hold, and a fallen kobold's bow could not be taken ("Invalid predicate":
   // OR-4703, found by the escape walkers). Each slash is an underscore (test/small/gear-ids holds every kind so).
   static gearId(creatureId: string, kind: string): string { return `${creatureId}__${kind.replaceAll('/', '_')}`; }
-  // A coin for every ten of Orsino's gold pieces (Canon.coins).
-  static readonly coinScale = Canon.coinScale;
-  static coins(o: Overlay): number { return Canon.coins(o.gold); }
+  // A coin for every ten of Orsino's gold pieces (the setting's coinage, as Canon.coins reckons it).
+  static get coinScale(): number { return Coinage.given.scale(); }
+  static coins(o: Overlay): number { return Math.round(o.gold / this.coinScale); }
   // Conflicts are errors: wrong role, a class requirement the character lacks, unknown gear.
   static validate(context: { classId?: string; backgroundId?: string; professionId?: string }, who: string,
     catalog: ItemCatalog) {
@@ -90,7 +103,7 @@ export class Overlays {
   // cold evaluation); a torch too was a load that slowed a companion carrying weight-stones.
   static classGear(catalog: ItemCatalog, c: { raceId?: string; classId?: string; outfit?: 'own' }): string[] {
     if (!c.classId || c.outfit === 'own' || (c.raceId && catalog.isBody(c.raceId))) { return []; }
-    const klass = Callings.of(Canon.resolve('classes', c.classId));
+    const klass = Callings.of(Identities.given.resolve('classes', c.classId));
     const light = klass && klass.adventuring !== false ? ['candle'] : [];
     return [...new Set([...klass?.startingGear ?? [], ...light])].filter(k => catalog.has(k));
   }
@@ -100,7 +113,7 @@ export class Overlays {
     catalog: ItemCatalog, c: { raceId?: string; classId?: string; weapon?: string; armor?: string },
   ): string[] {
     if (c.raceId && catalog.isBody(c.raceId)) { return []; }
-    const named = c.classId ? Callings.of(Canon.resolve('classes', c.classId)) : undefined;
+    const named = c.classId ? Callings.of(Identities.given.resolve('classes', c.classId)) : undefined;
     if (c.classId && !named) { throw new Error(`No calling ${c.classId}: it is none of ${Object.keys(Callings.table()).join(', ')}`); }
     const classes = named ? [named] : Object.values(Callings.table()).filter(k => k.adventuring !== false);
     const held = (c.weapon ? [c.weapon] : classes.flatMap(k => k.weapons)).map(w => ItemCatalog.wielded(c.raceId, w));

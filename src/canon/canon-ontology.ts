@@ -16,6 +16,7 @@ export class CanonOntology {
   static background(this: void, id: string): CompiledBackground | undefined {
     return Object.hasOwn(Canon.backgrounds, id) ? Canon.backgrounds[id] : undefined;
   }
+  static backgrounds(this: void): Readonly<Record<string, CompiledBackground>> { return Canon.backgrounds; }
   static skills(this: void): Readonly<Record<string, Skill>> { return Canon.skills; }
   static hitDice(this: void, actor: { raceId: string; level: number }): number { return CanonRuntime.hitDice(actor); }
   static wielded(this: void, raceId: string | undefined, kind: string): string {

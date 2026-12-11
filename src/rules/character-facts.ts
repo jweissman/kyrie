@@ -8,6 +8,7 @@ import type { CompiledBackground } from './background-catalog';
 export interface CharacterFactsDomain {
   ancestries(): Readonly<Record<string, Ancestry>>;
   background(id: string): CompiledBackground | undefined;
+  backgrounds(): Readonly<Record<string, CompiledBackground>>;
   skills(): Readonly<Record<string, Skill>>;
   hitDice(actor: { raceId: string; level: number }): number;
   wielded(raceId: string | undefined, kind: string): string;

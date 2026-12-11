@@ -2,7 +2,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { Overlays } from '../overlays';
 import { WorldConstructs, ModuleWriter, type Module, type Person } from 'kyr-lang';
 import { Content, type CreatureGenerationContext } from '../content';
-import { Canon } from '../canon/canon';
+import { CharacterFacts } from '../rules/character-facts';
 
 export type Provenance = Record<string, 'authored' | 'generated' | 'default'>;
 export interface CastMember { id: string; context: CreatureGenerationContext; gold: number; provenance?: Provenance }
@@ -35,7 +35,7 @@ export class Cast {
     }
     // A people drawn for them that cannot follow the calling written for them gives way to it, as an author's field
     // wins: the walk's curate, drawn of an elf country's people, could not be a cleric (CI on the integration branch).
-    const ancestry = Canon.ancestries[context.raceId as string];
+    const ancestry = CharacterFacts.given.ancestries()[context.raceId as string];
     if (provenance.raceId === 'generated' && authored.has('classId') && ancestry
       && !ancestry.classes.includes(context.classId as string)) {
       context.raceId = (p as unknown as Record<string, unknown>).raceId ?? 'human'; provenance.raceId = 'default';

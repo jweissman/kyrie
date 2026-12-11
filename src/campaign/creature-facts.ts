@@ -2,7 +2,7 @@ import { ModuleLine } from 'kyr-lang';
 import { RuleConstants } from '../ports/rule-constants';
 import { Lasting } from '../rules/lasting';
 import { Tended } from '../rules/tended';
-import { Canon } from '../canon/canon';
+import { CharacterFacts } from '../rules/character-facts';
 import { Spellcasting } from '../rules/spellcasting';
 import type { ItemCatalog } from '../item-catalog';
 import { Fighting } from '../rules/fighting';
@@ -125,7 +125,7 @@ export class CreatureFacts {
     // ("the rats … is here … stands its ground": M19-149).
     const many = members.length > 1 || this.plural(EntityIndex.of(world.module.entities).byId.get(group)?.name ?? '');
     // One who is of a people is someone, not something: not "it stands its ground" (a robbers' captain).
-    const person = !many && members.some(c => !!Canon.ancestries[c.raceId]);
+    const person = !many && members.some(c => Object.hasOwn(CharacterFacts.given.ancestries(), c.raceId));
     const said = scripted ? [] : (['warning', 'onslaught', 'flinch', 'withdraw', 'sign'] as const).flatMap(name => {
       // The shared words live in whichever installation joined the inhabitants rules first. A band of more than one
       // is spoken of as many ("the wolves come at you"), where the words differ.
@@ -219,7 +219,8 @@ export class CreatureFacts {
     return changes;
   }
   private static done(members: Creature[]): Set<unknown> {
-    return new Set(members.map(c => c.backgroundId && Canon.backgrounds[c.backgroundId]?.kind).filter(Boolean)); }
+    return new Set(members.map(c => c.backgroundId && CharacterFacts.given.background(c.backgroundId)?.kind)
+      .filter(Boolean)); }
   // The surfaces the player's company has earned (Earned): asserted once earned, never retracted.
   private static earning(actor: CampaignActor, members: Creature[], { has, world }: Scope): Change[] {
     if (!has.has('earned') || !actor.player) { return []; }
