@@ -18,11 +18,12 @@ import { Earned } from 'kyr-lang';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../../src/session/start-snapshots';
 import { StartSnapshotPlan } from '../start-snapshots';
+import { type Asked, ReadingsAsked } from './readings-asked';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
   | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
-  | 'compose';
+  | 'compose' | 'readings';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -30,7 +31,7 @@ type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
 // command's receipt says (PlaySession.receipts' timings), the frame after it and what is reckoned ahead included.
 // fights: the turn's act began a fight (the runner's fight was not on before it and is after).
 interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; spent: Timings[]; legSpent: Timings[][];
-  fights?: true }
+  fights?: true; asked: Asked }
 
 // The experience gate's times, read from one replay of the warrior's golden walk through the runner (scripts/quality):
 // the world started and its first frame told, then every turn timed whole and by its parts. One walk serves them all,
@@ -61,6 +62,9 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //   bind:       within the start, the installations' symbols bound (Costs' bind, ModuleSymbols.bind): binding's budget
 //   country:    within the start, the country drawn (Costs' world); compose, the campaign composed around it (Costs'
 //               campaign, its installs within it): the start's stages, beside its headline (OR-7711)
+//   readings:   a count, not a time: the kept readings a still turn asks of the world, held or worked out, on the mean
+//               (scripts/quality/readings-asked.ts; the owner, 14 December: "can we please do less than 600 things a
+//               turn", OR-8587), counted within the turn alone, not between turns
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
@@ -76,6 +80,7 @@ export class WalkTimings {
     this.timing(journey.session.campaign);
     const step = this.stepping();
     depths.take(journey.session.told?.question);
+    this.asked = new ReadingsAsked().begin();
     try {
       for (const line of GoldenWalk.lines()) {
         turns.push(await this.turn(r, line));
@@ -83,12 +88,13 @@ export class WalkTimings {
         depths.take(journey.session.told?.question);
         if (turns.length === 1) { held.push(this.heap()); }
       }
-    } finally { step.restore(); }
+    } finally { step.restore(); this.asked.end(); }
     held.push(this.heap());
     const wide = depths.read();
     return { ...this.started(begun, turns, costs), ...this.takenAhead(ahead.dir), ...this.turned(turns),
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
-      ...this.compiled(costs), heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
+      ...this.compiled(costs), ...this.read(turns), heap: this.kept(held, turns.length), ...this.held(held),
+      ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
   // Between turns, as the page's host between frames while the player reads (DangerAhead): the fights an act here
@@ -100,13 +106,14 @@ export class WalkTimings {
     this.reading += performance.now() - t;
   }
   private static session?: PlaySession;
+  private static asked = new ReadingsAsked();
   private static legSpent: Timings[][] = [];
   private static async turn(r: Runner, line: string): Promise<Turn> {
     const t = performance.now(), mark = Costs.mark(), from = this.legs.length, receipts = r.session.receipts.length;
-    const fighting = this.fighting(r);
+    const fighting = this.fighting(r), asking = this.asked.mark();
     await AsMeant.ask(r, line);
-    const ms = performance.now() - t, { act, legal } = Costs.since(mark);
-    return { ms, legs: this.legs.slice(from), spent: r.session.receipts.slice(receipts).map(x => x.timings),
+    const ms = performance.now() - t, { act, legal } = Costs.since(mark), asked = this.asked.since(asking);
+    return { ms, asked, legs: this.legs.slice(from), spent: r.session.receipts.slice(receipts).map(x => x.timings),
       legSpent: this.legSpent.slice(from), ...act ? { act: { n: act.n, ms: act.ms + (legal?.ms ?? 0) } } : {},
       ...!fighting && this.fighting(r) ? { fights: true as const } : {} };
   }
@@ -176,6 +183,16 @@ export class WalkTimings {
         + `target 30; by its receipts: ${this.where(turns.filter(t => !t.legs.length).map(t => t.spent))}` },
       still95: { value: Math.round(this.at(still, 0.95)), note: `the slowest ${Math.round(still.at(-1)!)} ms; ${Math.round(this.reading)} ms reckoned ahead between turns` } };
   }
+  // The kept readings a still turn asks, on the mean: held, and worked out afresh (a check missed, or none kept).
+  private static read(turns: Turn[]): Pick<Record<Walked, Reading>, 'readings'> {
+    const still = turns.filter(t => !t.legs.length), n = Math.max(1, still.length);
+    const held = this.summed(still, 'held'), worked = this.summed(still, 'workedOut');
+    const missed = this.summed(still, 'missed');
+    return { readings: { value: Math.round((held + worked) / n), note: `over ${still.length} still turns, ${held + worked}`
+      + ` asked: ${held} held, ${worked} worked out (${missed} checks missed); a still turn's most `
+      + `${Math.max(0, ...still.map(t => ReadingsAsked.asked(t.asked)))}` } };
+  }
+  private static summed(turns: Turn[], k: keyof Asked): number { return turns.reduce((a, t) => a + t.asked[k], 0); }
   private static decided(turns: Turn[]): Pick<Record<Walked, Reading>, 'decision' | 'decision95'> {
     const acts = this.sorted(turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.act!.ms));
     const spent = turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.spent);

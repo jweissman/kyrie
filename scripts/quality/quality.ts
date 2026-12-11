@@ -11,6 +11,9 @@
 //     leg        one leg of a journey whole, median, and leg95 its p95 (budget 5: BRIEF.md §4)
 //   case:      one corpus case of the play-driven specs, its six steps, in ms, and case80 the eighty watches waited
 //              after (scripts/quality/case-timings.ts: a page built every hour waited, which is what the suite pays)
+//   readings:  a count from the same walk: the kept readings a still turn asks of the world, held or worked out, on
+//              the mean (scripts/quality/readings-asked.ts; the owner, 14 December: "can we please do less than 600
+//              things a turn", OR-8587), which may only fall
 //   heap:      what a turn of that walk keeps, in KB: the heap after its last turn less the heap after its first, each
 //              after a full collection, over the turns between (25 November: a walk had kept 1.5 MB a step, readings
 //              kept with the worlds they were made in; test/small/kept-holds-no-world)

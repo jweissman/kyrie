@@ -24,7 +24,7 @@ export class QualityBands {
     country: 1.75, compose: 1.75 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
-    'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose'] as const;
+    'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings'] as const;
   static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
     'commitment'] as const;
   // What each measure is, as the gate's table says it.
@@ -47,6 +47,7 @@ export class QualityBands {
     bind: 'Installations bound within the start, warrior walk (headless ms)',
     country: 'The country drawn within the start, warrior walk (headless ms)',
     compose: 'The campaign composed within the start, its installs within it, warrior walk (headless ms)',
+    readings: 'Kept readings a still turn asks of the world, held or worked out (mean), warrior walk',
     begun: 'Heap after the start and first act, warrior walk (MB)',
     plateau: 'Heap after the last turn, warrior walk (MB)',
     words: 'Words a first hour reads, warrior on the reference seed',
@@ -70,10 +71,11 @@ export class QualityBands {
     commitment: 'A thousand journey commitments in one transaction (µs each)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)',
     text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0' } as const;
-  // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
-  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'),
-    ...this.journeyed, 'case',
-    'case80', 'fight', 'duel', 'ci']);
+  // Of the walk's readings, the counts: the four's intents wider than a phone's line (OR-2223), and the readings a
+  // still turn asks of the world (OR-8587), which may not rise.
+  static readonly counted: ReadonlySet<string> = new Set<string>(['wide', 'readings']);
+  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => !this.counted.has(m)),
+    ...this.journeyed, 'case', 'case80', 'fight', 'duel', 'ci']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value === null || base === undefined) { return true; }
     return value <= this.band(m, base);
