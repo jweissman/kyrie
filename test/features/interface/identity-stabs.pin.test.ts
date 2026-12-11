@@ -37,7 +37,7 @@ describe('Interface › The studio\'s stab, the prismatic wizard', () => {
   it('draws the mage\'s figure alone, in the five tones, the game\'s name under it and no studio\'s mark', () => {
     const mage = Creation.catalog().callings.find(c => c.id === 'mage')!.figure!;
     expect(Identity.figure).toEqual(mage);
-    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="384">`);
+    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="448">`);
     expect(html).toContain(`fill="url(#${Ident.prism}-0)"`);
     expect(html).toContain(`<p class="game" style="animation-delay:${Ident.at.game}ms">${Identity.game}</p>`);
     expect(html).not.toMatch(/class="(indicator|facet|spark|studio)"/);

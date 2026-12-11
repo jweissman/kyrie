@@ -47,7 +47,8 @@ export class FirstSpells {
   // The spells shown for a specialization, in the order known: cantrips, the calling's own, then the picks by level.
   static shown(id: string, own: string[], picks: string[]): FirstSpell[] {
     const cantrips = SpellSelection.plan(this.trait(id)).cantrips;
-    return [...cantrips, ...own, ...picks].map(s => this.spell(s, own.includes(s)));
+    // Each once: a calling's own its way also gives (the cleric's Cure Minor Wounds, a cantrip of Life) is its own.
+    return [...new Set([...cantrips, ...own, ...picks])].map(s => this.spell(s, own.includes(s)));
   }
   private static trait(id: string): Trait {
     const t = Canon.traits[id];
