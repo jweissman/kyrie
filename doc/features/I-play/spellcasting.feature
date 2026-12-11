@@ -371,6 +371,11 @@ Feature: Spellcasting
       increase potency (permanency, duplicate count etc)" | the owner: past simulacrum, greater illusion (an illusion
       made permanent) and sublime simulacrum (more duplicates, nearer their originals, lasting without upkeep), what
       potency buys written as the world's
+    Note: first approach, 14 December (feel-1214): the labyrinth's mechanism proved alone in a tiny world
+      (test/small/two-sense-labyrinth): a wall that looks solid and gives back no echo found only by one who hears
+      truly, a wall that sounds open and is stone only by one who sees truly, each a passage opening on what was found;
+      a company with both reaches the guru, one with a single sense is turned back where the other is wanted and told
+      why, at either wall. The senses are the fragment's facts; the light and sound spells give them (OR-8334, OR-8348)
     When: M24, Game
 
   @OR-8339 @P3 @direction

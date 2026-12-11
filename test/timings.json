@@ -2345,6 +2345,7 @@
     "test/small/quarter-imports.test.ts": 402,
     "test/small/gold-out-townward.test.ts": 890,
     "test/small/encyclopedia-depth.test.ts": 630,
-    "test/small/asserted-facts.test.ts": 514
+    "test/small/asserted-facts.test.ts": 514,
+    "test/small/two-sense-labyrinth.test.ts": 889
   }
 }
