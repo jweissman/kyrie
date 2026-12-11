@@ -6,10 +6,11 @@ import { KyrInterpreter, ModuleCompiler, ModuleParser, VocabularyContext, type M
 
 // Kyr's reference interpreter beside Kyrie's runtime over the fragment corpus (OR-2561): with KYR_ORACLE set to a
 // file, every tiny world a spec starts (Tiny) is begun on the reference too, among the kernel's declarations (its
-// kinds, relations, measures and queries; none of its rules), and after each step the spec plays, the facts and
-// measures of the fragment's own are compared. Each fragment's verdict is a line of the file: outside the reference's
-// semantics (and why), agreeing so far, or differing (and where), written again after each step (the last line of each
-// is its verdict). Read by scripts/kyr-oracle.ts. Off, it does nothing.
+// kinds, relations, measures and queries; none of its rules) and what it reads of the other shared packages' (OR-8591),
+// and after each step the spec plays, the facts and measures of the fragment's own are compared. Each fragment's
+// verdict is a line of the file: outside the reference's semantics (and why), agreeing so far, or differing (and
+// where), written again after each step (the last line of each is its verdict). Read by scripts/kyr-oracle.ts. Off,
+// it does nothing.
 type Verdict = { n: number; spec: string; module: string; verdict: 'outside' | 'agree' | 'differ'; why?: string;
   steps: number };
 export class KyrOracle {
@@ -49,13 +50,18 @@ export class KyrOracle {
       rules: [...parsed.rules ?? [], this.kernelPart('been_there').rule] };
     // Checked as the compiler checks a module, before the host's members are joined to it (the compiler binds a
     // member to a creature, which the reference has none of).
-    try { new ModuleCompiler().validate(walked); } catch (e) {
+    let declared: Module;
+    try { declared = this.declared(walked); } catch (e) {
       verdict(this.reason((e as Error).message), parsed.id); return;
     }
-    const module = this.withMembers(walked, world);
+    const module = this.withMembers(declared, world);
     // Begun in the world the host began in, before its rules (CampaignAssembly.begin): the reference fires them itself.
     const begun = this.before ?? world;
-    const oracle = new KyrOracle({ out, spec, n }, module, KyrInterpreter.start(module, this.state(module, begun)));
+    let run: KyrInterpreter;
+    try { run = KyrInterpreter.start(module, this.state(module, begun)); } catch (e) {
+      verdict(this.reason((e as Error).message), parsed.id); return;
+    }
+    const oracle = new KyrOracle({ out, spec, n }, module, run);
     oracle.compare(world, 'the start');
     return oracle;
   }
@@ -102,10 +108,20 @@ export class KyrOracle {
       if (!there || there === here) { continue; }
       this.hosted = false;
       const path = this.path(g, there);
+      if (!path && this.unseen(label)) { this.differs = "the host's own act"; this.left = true; return; }
       if (!path) { this.differs = `${label}: the host took ${g} to ${there}, which no way of the reference reaches`; return; }
       this.run = path;
     }
   }
+  // Whether a company taken where no way of the reference reaches was taken by what the reference cannot see: a host's
+  // act that is no way's walk (a talk that brings someone in), or a way opened by an earlier act of the host's alone
+  // (a wheel turned by the kernel's change, whose facts are the kernel's and not compared). A walk by the kernel's go
+  // with nothing of the host's before it differs.
+  private unseen(label: string): boolean {
+    return this.hostedBefore || /^\w+\(/.test(label) && !label.startsWith('go(');
+  }
+  // Whether a step before this one was the host's alone (no act of the fragment's, no company moved).
+  private hostedBefore = false;
   private where(facts: string[], g: string): string | undefined {
     return facts.find(f => f.startsWith(`at(${g}, `))?.slice(`at(${g}, `.length, -1);
   }
@@ -131,6 +147,7 @@ export class KyrOracle {
   // cannot say what a host's act does; any other difference is one.
   private compare(world: World, after: string) {
     const hosted = this.hosted;
+    this.hostedBefore ||= hosted;
     this.hosted = false;
     if (!this.differs) {
       this.differs = this.difference(world, after);
@@ -152,10 +169,10 @@ export class KyrOracle {
   private own(world: World, prefix = ''): string[] {
     const plain = (s: string) => prefix && s.startsWith(`${prefix}own_`) ? s.slice(prefix.length + 4)
       : prefix && s.startsWith(prefix) ? s.slice(prefix.length) : s;
-    const m = this.module, own = new Set(m.entities.filter(e => !KyrOracle.kernelNames().entities.has(e.id))
+    const m = this.module, own = new Set(m.entities.filter(e => !KyrOracle.sharedNames().entities.has(e.id))
       .map(e => e.id));
     const names = new Set([...m.relations, ...m.measures].map(s => s.name)
-      .filter(n => !KyrOracle.kernelNames().functions.has(n)));
+      .filter(n => !KyrOracle.sharedNames().functions.has(n)));
     const { relations, measures } = world.snapshot;
     return [...relations.map(r => ({ name: plain(r.name), args: r.args.map(plain) }))
       .filter(r => names.has(r.name) || (r.name === 'at' && own.has(r.args[0]!)))
@@ -247,9 +264,52 @@ export class KyrOracle {
     return this.kernel ??= names.map(n => ModuleParser.parseWithin(VocabularyContext.none.fork(),
       readFileSync(join(root, `${n}.kyr`), 'utf8')));
   }
+  // A fragment checked as the compiler checks a module, with what it reads of the shared rules beyond the kernel
+  // declared beside it (OR-8591: `sells` and the kind `service` are services.kyr's, `temperament` inhabitants.kyr's,
+  // `looking` probing.kyr's): each name the check finds unknown that a package declares, its kind, relation, measure,
+  // query or entity joined, and checked again, as the runtime installs them. A name its horizon does not install fails
+  // on the host before the oracle begins, so whatever the fragment reads of them is installed. Their rules are not the
+  // reference's (the host fires them, as the kernel's), and their facts are not compared (own).
+  private static declared(m: Module): Module {
+    for (let tries = 0; ; tries++) {
+      try { new ModuleCompiler().validate(m); return m; } catch (e) {
+        const message = (e as Error).message, name = KyrOracle.unknown.exec(message)?.slice(1).find(Boolean);
+        const found = name && tries < 24 ? this.sharedDeclaration(name, m) : undefined;
+        if (!found) { throw e; }
+        m = found;
+      }
+    }
+  }
+  private static readonly unknown = /Unknown kind (\w+)|Unknown function or arity: (\w+)|Invalid argument (\w+)/;
+  // The module with a shared package's declaration of a name joined, where one declares it and the module has not.
+  private static sharedDeclaration(name: string, m: Module): Module | undefined {
+    for (const k of this.sharedModules()) {
+      if (k.kinds.includes(name) && !m.kinds.includes(name)) { return { ...m, kinds: [...m.kinds, name] }; }
+      const of = <T extends { name: string }>(own: T[], theirs: T[]) => !own.some(s => s.name === name)
+        && theirs.find(s => s.name === name);
+      const r = of(m.relations, k.relations), x = of(m.measures, k.measures), q = of(m.queries, k.queries);
+      if (r) { return { ...m, relations: [...m.relations, r] }; }
+      if (x) { return { ...m, measures: [...m.measures, x] }; }
+      if (q) { return { ...m, queries: [...m.queries, q] }; }
+      const e = !m.entities.some(e => e.id === name) && k.entities.find(e => e.id === name);
+      if (e) { return { ...m, entities: [...m.entities, e] }; }
+    }
+    return undefined;
+  }
+  // Every package of the shared rules, the kernel's first, in the order packages.json names them.
+  private static shared?: Module[];
+  private static sharedModules(): Module[] {
+    if (this.shared) { return this.shared; }
+    const root = join(import.meta.dir, '../../data/rules');
+    const declared = JSON.parse(readFileSync(join(root, 'packages.json'), 'utf8')) as
+      { kernel: string[]; packages: Record<string, unknown> };
+    const others = Object.keys(declared.packages).filter(n => !declared.kernel.includes(n));
+    return this.shared = [...this.kernelModules(), ...others.map(n => ModuleParser.parseWithin(
+      VocabularyContext.none.fork(), readFileSync(join(root, `${n}.kyr`), 'utf8')))];
+  }
   private static names?: { entities: Set<string>; functions: Set<string> };
-  private static kernelNames() {
-    const k = this.kernelModules();
+  private static sharedNames() {
+    const k = this.sharedModules();
     return this.names ??= { entities: new Set(k.flatMap(m => m.entities.map(e => e.id))),
       functions: new Set(k.flatMap(m => [...m.relations, ...m.measures].map(s => s.name))) };
   }
