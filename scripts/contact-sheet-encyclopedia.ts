@@ -75,8 +75,18 @@ export class SheetEncyclopedia {
     await cam.step('referee', `The Referee's Guide: its subjects (${render})`, async () => {
       await SheetEncyclopedia.press(page, '[data-action="referee"], [data-row="referee"]'); await page.waitForTimeout(900);
     });
+    // Every entity its own page (OR-8504): the Bestiary's creatures by their orders, the beasts, the rat's own page.
+    for (const [id, said, back] of render === 'painted' ? SheetEncyclopedia.entity : []) {
+      await cam.step(`entity-${id}`, `${said} (${render})`, async () => {
+        if (back) { await SheetEncyclopedia.back(page, back, render); }
+        await SheetEncyclopedia.press(page, `[data-action="${id}"], [data-row="${id}"]`); await page.waitForTimeout(1200);
+      });
+    }
     await page.close();
   }
+  static readonly entity: [string, string, number][] = [['bestiary', 'The Bestiary: its subjects', 1],
+    ['creatures', 'The creatures, by their orders', 0], ['species-beast', 'The beasts', 0],
+    ['species-rat', 'A creature\'s own page: the rat, its plate in ink', 0]];
   static readonly chapters: [string, string, string][] = [['peoples', 'elf', 'ancestries'],
     ['perks', 'haggler', 'perks']];
   // Back by the page's own way back, so many times (a thing's page to its chapter, its chapter to the four); on the

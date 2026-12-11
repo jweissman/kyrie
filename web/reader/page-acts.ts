@@ -1,3 +1,4 @@
+import { BookContent } from './book-content';
 import type { ReaderApp } from './reader-app';
 import { ReaderOptions, type Options } from './reader-options';
 import { OpeningPages, type PageAct, type PageRow } from '../../src/creation/opening-pages';
@@ -27,7 +28,8 @@ export class PageActs {
       // Drawn as a link, which opens it apart; sent, it is opened so too.
       case 'read': window.open(act.href, '_blank', 'noopener'); return;
       // A page of the encyclopedia in the frame (BookPages, OR-2514): where in it, the engine's to say.
-      case 'book': app.setState({ phase: 'book', book: act.at }); return;
+      // Its content fetched as the books open (BookContent, OR-8504).
+      case 'book': BookContent.load(app); app.setState({ phase: 'book', book: act.at }); return;
       case 'wait': return;
       // The game's own page, from play (OpeningPages.game, OR-4480).
       case 'game': app.setState({ phase: 'game', help: false }); return;

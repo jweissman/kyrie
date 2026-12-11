@@ -1,3 +1,16 @@
+import type { Figure } from '../creation/protocol';
+
+// The encyclopedia's whole content as the book in the frame reads it (OR-8504: every entity its own page), written
+// at the site's build beside the book apart (encyclopedia/book.json: EncyclopediaData) and fetched as the books open.
+// Every id is the entry's anchor (what a link from play names: species-rat, item-lantern); its words plain, each
+// wikilink's label kept and its entry among its refs; its plate the ink print (EncyclopediaPlates).
+export interface BookEntry { id: string; title: string; kind?: string; category?: string; text?: string[];
+  parts?: [string, string][]; facts?: [string, string][]; rules?: string[]; refs?: string[]; plate?: string;
+  figure?: Figure }
+export interface BookSection { id: string; title: string; category?: string; intro?: string[]; entries?: BookEntry[];
+  sections?: BookSection[] }
+export interface BookChapter { id: string; title: string; lede: string[]; sections: BookSection[] }
+export interface BookData { chapters: BookChapter[] }
 // A part of the book: one of the owner's ontology emblems and the chapters it holds.
 export interface Part { id: string; title: string; emblem: string; chapters: string[] }
 // A book of the encyclopedia: its title, what it is for, its emblem, and its subjects (the chapters it holds), most

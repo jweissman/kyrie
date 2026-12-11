@@ -259,14 +259,35 @@ Feature: Lore, history and the codex
       order of urgency (Books, the one source); the callings, ancestries and perks opened in the frame, the rest apart.
       The book apart opens the same way (EncyclopediaShelf: the question, a book's page of subject cards over its
       whole index, the search after the question). Also proved by › sets out a book's subjects as cards, most urgent
-      first, opened here or apart, and back to the books. Contact sheets at 1280, 390 and 1920 (encyclopedia walk)
+      first, each opened here, and back to the books. Contact sheets at 1280, 390 and 1920 (encyclopedia walk)
     When: M22-beta, Game
 
   @OR-8504 @P1 @defect
   Scenario: Every entity named in play opens its own entry
     Wanted: An individual entity's entry cannot be seen: a person, a place, a thing, a kind or a rule the player meets has no page of its own to open. Acceptance: every entity of a census of the golden walk's frames opens an entry, which says what the company knows of it (knowledge belongs to characters) | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
-    Status: open (13 Dec)
-    How: the encyclopedia's entries keyed by entity, read through the one query layer over the known (OR-7718); a census spec over the walk
+    Spec: test/small/book-entries.test.ts
+    In: every entity its own entry
+    Test: opens whatever play links to: every creature, every thing and every name in the told words
+    Status: closed (10 Dec, encyc2-1210): every entry of the book a page of its own in the frame (BookEntries, read
+      from encyclopedia/book.json: EncyclopediaData, 2,361 entries, 150 KB gzipped), by the anchor play links with; a
+      subject its sections as cards, a section its entries, an entry its kind by its emblem, its plate in ink, its
+      words, what it does in play, the entries it names and the way back. In play a link opens the entity's own page
+      over the game (EncyclopediaOverlay draws BookPage; its way back to the place a row of the frame's), never a
+      chapter in a frame apart. Every creature (135), every thing the game plays (506, a thing now linked to its kind
+      of item; a variant opens its kind's page) and every wikilinked name (2,156) opens its entry; a link to nothing
+      the book tells of says so. Also proved by › gives every entry of the book a page of its own, its name, its words
+      and the way back to its section. The people and places named in play, with what the company knows of them, split
+      to OR-8510
+    When: M22-beta, Game
+
+  @OR-8510 @P1 @requirement
+  Scenario: The people and places named in play each open an entry of what the company knows
+    Wanted: A person or a place met in play opens an entry of its own, saying what the company knows of it and no more
+      (knowledge belongs to characters, truth to the world): today only the book's kinds, things and named words do.
+      Split from OR-8504 | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Status: open (10 Dec, encyc2-1210)
+    How: read through the one query layer over the known (OR-7718); a census over the golden walk's frames, its count
+      of the named without an entry held by a ratchet that only falls
     When: M22-beta, Game
 
   @OR-8505 @P1 @defect

@@ -56,14 +56,14 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
   // OR-8503 (the owner, 13 December: "when you enter, we ask which book are you after (maybe we gate the dmg
   // _slightly_ …) then bring you in, where you can navigate the various subjects as card selection").
   it('asks which book first, the referee\'s guide once a life has gone past its first few scenes, in both clients', () => {
-    const fresh = BookPages.page('books', catalog, settings('painted'));
+    const fresh = BookPages.page('books', { catalog }, settings('painted'));
     expect(fresh.ask).toBe('Which book are you after?');
     expect(fresh.hints.present).toBe('cards');
     expect(fresh.rows.filter(r => r.group).map(r => [r.id, r.label])).toEqual([['players', 'The Player’s Handbook'],
       ['bestiary', 'The Bestiary']]);
     expect(fresh.line).toBe('The Referee’s Guide opens once a life has gone past its first few scenes.');
-    expect(BookPages.page('book:referee', catalog, settings('painted')).ask).toBe('Which book are you after?');
-    const seasoned = BookPages.page('books', catalog, settings('painted'), true);
+    expect(BookPages.page('book:referee', { catalog }, settings('painted')).ask).toBe('Which book are you after?');
+    const seasoned = BookPages.page('books', { catalog }, settings('painted'), true);
     expect(seasoned.rows.filter(r => r.group).map(r => r.act)).toEqual(['players', 'bestiary', 'referee']
       .map(id => ({ kind: 'book', at: `book:${id}` })));
     expect(Books.past(Books.scenes - 1)).toBe(false);
@@ -77,15 +77,15 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
     const zx = ZxPages.book(app('books', 'spectrum'));
     expect(zx.rows.map(r => r.id)).toEqual(fresh.rows.map(r => r.id));
   });
-  it('sets out a book\'s subjects as cards, most urgent first, opened here or apart, and back to the books', () => {
-    const page = BookPages.page('book:players', catalog, settings('painted'));
+  it('sets out a book\'s subjects as cards, most urgent first, each opened here, and back to the books', () => {
+    const page = BookPages.page('book:players', { catalog }, settings('painted'));
     const cards = page.rows.filter(r => r.group);
     expect(cards.map(r => r.id)).toEqual(Books.byId('players')!.chapters);
     expect(cards.find(r => r.id === 'callings')!.act).toEqual({ kind: 'book', at: 'callings' });
-    expect(cards.find(r => r.id === 'conditions')!.act).toEqual({ kind: 'read', href: 'encyclopedia/conditions.html' });
+    expect(cards.find(r => r.id === 'conditions')!.act).toEqual({ kind: 'book', at: 'chapter:conditions' });
     expect(cards.find(r => r.id === 'callings')!.figures!.length).toBe(catalog.callings.filter(c => c.figure).length);
     expect(page.rows.find(r => r.id === page.back)!.act).toEqual({ kind: 'book', at: 'books' });
-    expect(BookPages.page('peoples', catalog, settings('painted')).rows.at(-1)!.act)
+    expect(BookPages.page('peoples', { catalog }, settings('painted')).rows.at(-1)!.act)
       .toEqual({ kind: 'book', at: 'book:players' });
     // The book apart opens the same way: the question, then a book's subjects as cards.
     const book = new Encyclopedia(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon), []);
@@ -101,27 +101,27 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
   // and each thing's page a page deep, the pages either side and the way back to the chapter.
   it('opens the ancestries and the perks in the frame, each a chapter and each thing a page', () => {
     for (const [chapter, all] of [['peoples', catalog.ancestries], ['perks', catalog.perks]] as const) {
-      const list = BookPages.page(chapter, catalog, settings('painted'));
+      const list = BookPages.page(chapter, { catalog }, settings('painted'));
       expect(list.rows.filter(r => r.id !== 'back').map(r => r.id)).toEqual(all.map(x => x.id));
       const first = list.rows[0]!, at = (first.act as { at: string }).at;
       expect(at).toBe(`${chapter}:${all[0]!.id}`);
-      const leaf = BookPages.page(at, catalog, settings('painted'));
+      const leaf = BookPages.page(at, { catalog }, settings('painted'));
       expect(leaf.ask).toBe(all[0]!.name);
       expect(leaf.leaf?.entry).toBeDefined();
       expect(leaf.rows.map(r => r.id)).toEqual(['next', 'before', 'back']);
       expect(leaf.rows.at(-1)!.act).toEqual({ kind: 'book', at: chapter });
     }
-    const elf = BookPages.page('peoples:elf', catalog, settings('painted'));
+    const elf = BookPages.page('peoples:elf', { catalog }, settings('painted'));
     expect(elf.leaf!.entry.scores).toBeDefined();
     const html = renderToStaticMarkup(createElement(BookPage.View, { app: app('peoples:elf') }));
     expect(html).toContain('data-region="gives"');
   });
   it('gives each calling its page a page deep in the frame, drawn by both clients', () => {
-    const list = BookPages.page('callings', catalog, settings('painted'));
+    const list = BookPages.page('callings', { catalog }, settings('painted'));
     expect(list.rows.slice(0, -1).map(r => r.act)).toEqual(catalog.callings.map(c => ({ kind: 'book',
       at: `calling:${c.id}` })));
     for (const c of catalog.callings) {
-      const page = BookPages.page(`calling:${c.id}`, catalog, settings('painted'));
+      const page = BookPages.page(`calling:${c.id}`, { catalog }, settings('painted'));
       expect([c.id, page.ask, !!page.leaf?.entry.statbox, (page.leaf?.entry.levels?.length ?? 0) > 0]).toEqual(
         [c.id, c.name, true, true]);
       const html = renderToStaticMarkup(createElement(BookPage.View, { app: app(`calling:${c.id}`) }));
