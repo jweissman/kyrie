@@ -8,6 +8,8 @@ import { ComposedCreation } from '../../../web/reader/creation/composed-creation
 import { CallingWheel } from '../../../web/reader/creation/calling-wheel';
 import { CallingNote } from '../../../web/reader/creation/calling-note';
 import { StagesRail } from '../../../web/reader/stages-rail';
+import { CallingPage } from '../../../src/handbook/calling-page';
+import { Canon } from '../../../src/canon/canon';
 import { LifeCard } from '../../../web/reader/creation/life-card';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
@@ -65,12 +67,13 @@ describe('Character › The calling as an instrument', () => {
     expect(note).toMatch(/^<aside class="calling-note" data-region="note" data-note="monk"/);
     expect(note).toContain('<span>The Encyclopedia of Imbar</span><span>Callings</span>');
     expect(note).toContain('data-region="statbox"');
-    // Brief, never scrolled (OR-8371): its six alone, no lines nor levels, its account one paragraph without heads.
+    // Its six alone, no lines nor levels (OR-8371), and its whole account without heads, as the encyclopedia tells it
+    // (the owner, 13 December: "much more encyclopedia content … as notes on the class selection page").
     expect(note).toContain('class="book-scores"');
     expect(note).not.toContain('data-region="levels"');
     expect(note).not.toContain('book-lines');
     expect(note).not.toContain('run-in');
-    expect(note.match(/class="book-(lede|para)"/g)).toHaveLength(1);
+    expect(note.match(/class="book-(lede|para)"/g)).toHaveLength(1 + CallingPage.account(Canon.classes.monk!).length);
   });
   it('once taken, stands for the life tiny in the rail, and at its icon size in the life made', () => {
     const e = made();

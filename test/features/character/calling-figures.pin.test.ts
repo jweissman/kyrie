@@ -22,12 +22,12 @@ const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: ''
 describe('Character › The callings\' figures', () => {
   it('gives each calling offered its cell of the sheet, the mage first, the mystic\'s its fifth', () => {
     const figures = Object.fromEntries(Creation.catalog().callings.map(c => [c.id, c.figure]));
-    expect(figures.mage).toEqual({ sheet: 'callings', at: 0, of: 6 });
-    expect(making.callings.map(id => figures[id]?.at)).toEqual([2, 0, 1, 3, 5]);
+    expect(figures.mage).toEqual({ sheet: 'callings', at: 0, of: 7 });
+    expect(making.callings.map(id => figures[id]?.at)).toEqual([2, 0, 1, 6, 3, 5]);
     // The mystic, one calling with the monk and offered by no drawn country (the owner, 9 December), keeps its cell.
     expect(figures.mystic?.at).toBe(4);
-    // The callings not offered to a new life have no figure.
-    expect([figures.cleric, figures.bard]).toEqual([undefined, undefined]);
+    // The cleric, offered again, the seventh (the owner's priest, 10 December); the bard, not offered, none.
+    expect([figures.cleric, figures.bard]).toEqual([{ sheet: 'callings', at: 6, of: 7 }, undefined]);
   });
   // The step is still the figures' (every calling its figure, all at once), its instrument now the owner's emblems
   // (OR-7190): the rows its names alone, the figure kept for the rail and the life made (calling-instrument.pin).
@@ -42,6 +42,6 @@ describe('Character › The callings\' figures', () => {
   it('draws a calling\'s figure as the design system\'s, the sheet read as a mask', () => {
     const figure = Creation.catalog().callings.find(c => c.id === 'mage')!.figure!;
     const html = renderToStaticMarkup(createElement(Figures.View, { figure, size: 'icon' }));
-    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="384">`);
+    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="448">`);
   });
 });

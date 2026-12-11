@@ -42,7 +42,7 @@ describe('Interface › The phases of creation', () => {
     expect(e.state().stages.find(s => s.id === 'calling')!.figure).toBeUndefined();
     e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('calling', 'thief');
     const stages = e.state().stages;
-    expect(stages.find(s => s.id === 'calling')!.figure).toEqual({ sheet: 'callings', at: 1, of: 6 });
+    expect(stages.find(s => s.id === 'calling')!.figure).toEqual({ sheet: 'callings', at: 1, of: 7 });
     expect(stages.filter(s => s.figure).map(s => s.id)).toEqual(['calling']);
     const html = renderToStaticMarkup(createElement(StagesRail.View, { stages, label: 'stages', go: () => undefined }));
     // A tick for each step of each phase, two lit done, one here; the figure in the calling's phase, by its own mask.

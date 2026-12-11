@@ -82,7 +82,7 @@ describe('Character › Each calling\'s page, a page deep', () => {
       expect(article).toContain('<table class="levels">');
       for (const line of lines) { expect([id, article.includes(`<b>${line}.</b>`)]).toEqual([id, true]); }
       expect([id, article.includes('run-in')]).toEqual([id, false]);
-      expect(article).toContain(Canon.classes[id]!.defined!.replace(/'/g, '&#39;').slice(0, 30));
+      expect(article).toContain(Canon.classes[id]!.defined!.slice(0, 30));
     }
   });
 });

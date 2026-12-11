@@ -26,8 +26,8 @@ describe('Character › The core\'s making', () => {
   it('asks no ancestry and no perk, and offers the callings', () => {
     const flow = new CreationFlow(core, Creation.catalog()), steps = flow.steps();
     expect(steps.map(s => s.id).filter(id => id === 'you' || id === 'perk')).toEqual([]);
-    expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'ranger',
-      'monk']);
+    expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'cleric',
+      'ranger', 'monk']);
     // How a choice is taken, said where each way is first asked: a press at the first, a hold at the stars (OR-2228).
     expect(steps.filter(s => s.how).map(s => [s.id, s.how])).toEqual([['presenting', CreationReview.hows.tap],
       ['sign', CreationReview.hows.hold]]);

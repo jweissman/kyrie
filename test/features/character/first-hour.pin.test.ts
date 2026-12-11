@@ -22,7 +22,7 @@ const unled = (h: Awaited<ReturnType<typeof made>>) => h.log
   .filter(l => /\] (Ask .+ to let you by|Warn .+ off|Tell .+ you are after)/.test(l) && !/ · (sure|likely)\b/.test(l));
 const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect(h.asked.filter(id => id === 'you' || id === 'perk')).toEqual([]);
-  expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'ranger', 'monk']);
+  expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'cleric', 'ranger', 'monk']);
   expect(h.stair).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);
   expect(h.standing).toBe(true);

@@ -509,7 +509,8 @@
       },
       "gold": 15,
       "abilities": [
-        "defend"
+        "defend",
+        "cure_minor"
       ],
       "playable": true,
       "skills": [

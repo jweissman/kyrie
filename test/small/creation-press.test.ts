@@ -56,7 +56,7 @@ describe('the press each choice of creation is taken by', () => {
     expect(review.slice(0, 4)).toEqual([{ step: 'presenting', head: 'Presents', name: 'A woman' },
       { step: 'you', head: 'Ancestry', name: 'Elf' }, { step: 'sign', head: 'Born under', name: 'The Fox' },
       // The calling with its figure, where the sheet has one (OR-2512).
-      { step: 'calling', head: 'Calling', name: 'Warrior', figure: { sheet: 'callings', at: 2, of: 6 } }]);
+      { step: 'calling', head: 'Calling', name: 'Warrior', figure: { sheet: 'callings', at: 2, of: 7 } }]);
     expect(review.at(-1)).toEqual({ step: 'name', head: 'Name', name: e.state().member.name! });
     e.choose('to', 'sign');
     expect([e.state().at, e.state().on]).toEqual(['sign', 'go']);
