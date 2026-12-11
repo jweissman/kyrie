@@ -111,9 +111,8 @@ Module pentrice "Gosse's Company" {
   Topic marit_asks with marit "Ask Lady Marit how the Warden is to be received" when e2StroudComes(rierdan) and not e2Done(rierdan) once {
     Says "'He is old,' says Lady Marit, ruling a line. 'He will want to be left alone and to be thought well of. I would put the guard on the gate, where they can be seen, and let him sleep without a soldier on his stair; he will take it as a courtesy. And someone he does not know should bring him the cup. It is a family cup, and spiced.'".
   }
-  Action carry_invitation "Take Lady Marit's covered cup up to the Warden's room, as she asks" at ck_hall {
-    Speaker marit.
-    Requires at(marit, ck_hall) and e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan).
+  Action carry_invitation "Take Lady Marit's covered cup up to the Warden's room, as she asks" at ck_hall with marit {
+    Requires e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan).
     Time 1.
     On success { Assert e2Carried(rierdan). Increase c2(rierdan) by 1. }
     Result "You carry it up the stair yourself. The cup is warm. Under the spice there is something you know from sick-rooms: poppy, and a bitterness behind it. The Warden thanks you and sets it by the bed. 'Tell the Lady,' he says, 'that it is a good cup.'".

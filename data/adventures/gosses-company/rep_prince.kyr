@@ -220,9 +220,8 @@ Module pentrice "Gosse's Company" {
   Rule rp_road_night at hm_road when e3Letter(rierdan) and at(party, hm_road) and (hour(clock) >= 21 or hour(clock) < 5) and dice(clock) <= 9 once
     says "Two men step out of the hedge with the sort of cudgels that are carried for effect, and mean it." { Assert strikes(road_cutpurse, party). }
   // At Orlay: what the Margravine does with what she is handed. Five shapes of arrival.
-  Action confront_margrave "Lay the Margrave's own letter, sealed, on the table before him in front of the court" at hm_hall {
-    Speaker rolf.
-    Requires at(rolf, hm_hall) and e3Read(rierdan) and e3Kept(rierdan) and holding(actor, rolf_letter) and not e3Done(rierdan) and not f_conf(rierdan).
+  Action confront_margrave "Lay the Margrave's own letter, sealed, on the table before him in front of the court" at hm_hall with rolf {
+    Requires e3Read(rierdan) and e3Kept(rierdan) and holding(actor, rolf_letter) and not e3Done(rierdan) and not f_conf(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e3Exposed(rierdan). Assert e3Done(rierdan). Spend rolf_letter from actor. }
@@ -232,9 +231,8 @@ Module pentrice "Gosse's Company" {
   }
   Observe e3_exposed_told near rolf when e3Exposed(rierdan) "The Margrave has not come out of his rooms. The Chancellor says the court is in mourning for something it cannot name, and has paid the company in full, in advance, to be gone by dawn.".
   Observe e3_dismissed_told at hm_hall when e3Dismissed(rierdan) "The hall is cold and the Prince is not in it. The Chancellor will not meet your eye as he counts out the fee.".
-  Action present_forged_letter "Hand the Margravine of Orlay the letter that Swale wrote" at or_hall {
-    Speaker berengar.
-    Requires at(berengar, or_hall) and e3Forged(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
+  Action present_forged_letter "Hand the Margravine of Orlay the letter that Swale wrote" at or_hall with berengar {
+    Requires e3Forged(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert e3Delivered(rierdan). Spend rolf_letter from actor. }
@@ -242,16 +240,14 @@ Module pentrice "Gosse's Company" {
     Result "The Margravine reads it twice. You stand straight and look like people who have been sent with a letter.".
     Otherwise "She reads it, and then holds the signature against a letter of the Margrave's she keeps in her sleeve. The two hands do not agree about the loop of an R.".
   }
-  Action present_letter "Hand the Margravine of Orlay the letter you were given" at or_hall {
-    Speaker berengar.
-    Requires at(berengar, or_hall) and e3Letter(rierdan) and holding(actor, rolf_letter) and not e3Forged(rierdan) and not e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan) and not e3Burned(rierdan).
+  Action present_letter "Hand the Margravine of Orlay the letter you were given" at or_hall with berengar {
+    Requires e3Letter(rierdan) and holding(actor, rolf_letter) and not e3Forged(rierdan) and not e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan) and not e3Burned(rierdan).
     Time 0.
     On success { Assert e3Delivered(rierdan). Spend rolf_letter from actor. }
     Result "The Margravine reads it twice, with her lips moving. She looks up. Her face does not alter. 'Leave it with me,' she says.".
   }
-  Action present_the_basket "Present what the carrier brings: the basket of parcels" at or_hall {
-    Speaker berengar.
-    Requires at(berengar, or_hall) and e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
+  Action present_the_basket "Present what the carrier brings: the basket of parcels" at or_hall with berengar {
+    Requires e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
     Time 0.
     On success { Assert e3Misdelivered(rierdan). Assert e3Done(rierdan). }
     Result "The Margravine opens the first parcel and reads the laundry list, and the second and reads Kit's love-poem aloud, with feeling, and the third. 'My neighbour,' she says, 'has written me the most remarkable letter of my life. I do not understand a word of it, but I think I am being courted.' She sends a ham.".
@@ -262,9 +258,8 @@ Module pentrice "Gosse's Company" {
   Observe e3_forged_told at or_hall when e3Seized(rierdan) "The Margravine reads it, and looks at the two young men in the doorway, who are smiling at her, and says: 'Seize them.' She looks at you. 'The Margrave my neighbour has never been so definite.'".
   Observe e3_blown_told at or_hall when e3ForgeBlown(rierdan) "The Margravine folds the letter in four, and then in eight. 'That is a clever hand,' she says, 'but I have had thirty years of his R. I do not like to be written to by a boy.' She makes a small sign, and the guards close the door.".
   Observe e3_genuine_told at or_hall when e3Bellerophon(rierdan) and not e3ForgeBlown(rierdan) "The Margravine reads it twice, with her lips moving. Her face does not alter. 'My neighbour is clear,' she says. 'I don't like it. I'd like it less if I disobeyed him.' She makes a small sign, and the guards close the door.".
-  Action explain_no_letter "Tell the Margravine you come without the Margrave's letter, and why the Prince is with you" at or_hall {
-    Speaker berengar.
-    Requires at(berengar, or_hall) and e3Burned(rierdan) and not e3Done(rierdan).
+  Action explain_no_letter "Tell the Margravine you come without the Margrave's letter, and why the Prince is with you" at or_hall with berengar {
+    Requires e3Burned(rierdan) and not e3Done(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e3Explained(rierdan). Assert e3Escape(rierdan). Assert e3Done(rierdan). }

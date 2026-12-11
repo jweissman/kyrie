@@ -25,6 +25,7 @@ import { PerkForms } from '../src/canon/perk-forms';
 import { KyrWriters } from './kyr-writers';
 import { KyrModern } from './kyr-modern';
 import { KyrCensus } from './kyr-modern/census';
+import { KyrWith } from './kyr-with';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -62,7 +63,8 @@ if (import.meta.main) {
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
-      'creation.presses': { direction: 'min' as const, value: CreationPresses.total() } };
+      'creation.presses': { direction: 'min' as const, value: CreationPresses.total() },
+      'presences.handwritten': { direction: 'min' as const, value: KyrWith.count() } };
     Ratchets.update(measured);
     await QualityBaseline.write();
     await QuantityBaseline.write();

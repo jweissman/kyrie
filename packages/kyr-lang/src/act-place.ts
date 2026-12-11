@@ -8,8 +8,15 @@ import type { Call, Operator, Predicate } from './module';
 export class ActPlace {
   static readonly parameters: readonly { name: string; type: string }[] = [{ name: 'actor', type: 'group' },
     { name: 'site', type: 'place' }];
-  // The act given its place's guard; written, its own Requires comes after it.
-  static lower(action: Operator, place: string, required: boolean): void {
+  // An act at a place, if it is at one; one with someone is at one.
+  static placed(action: Operator, place: string | undefined, required: boolean, along?: string): void {
+    if (place) { this.lower(action, place, required, along); return; }
+    if (along) { throw new Error(`Action ${action.id} is with ${along}, and wants a place (at …)`); }
+  }
+  // The act given its place's guard; written, its own Requires comes after it. Done with someone (`with tess`,
+  // OR-6503), they are there too, after the company (at(tess, weir), as 2,119 Requires had written by hand), and it is
+  // spoken with them (its Speaker, where it names none: one naming another is refused).
+  static lower(action: Operator, place: string, required: boolean, along?: string): void {
     const given = action.parameters ?? [];
     const missing = this.parameters.filter(p => !given.some(g => g.name === p.name && g.type === p.type));
     if (missing.length) {
@@ -17,7 +24,11 @@ export class ActPlace {
         + `wants the parameters ${missing.map(p => `${p.name}: ${p.type}`).join(', ')}`);
     }
     const guard: Predicate[] = [this.call('able', 'actor'), this.call('company', 'actor'),
-      this.call('at', 'actor', 'site'), this.call('at', 'actor', place)];
+      this.call('at', 'actor', 'site'), this.call('at', 'actor', place), ...along ? [this.call('at', along, place)] : []];
+    if (along && action.speaker && action.speaker !== along) {
+      throw new Error(`Action ${action.id} is with ${along}, and spoken with ${action.speaker}: say one`);
+    }
+    if (along) { action.speaker = along; }
     action.requires = guard.reduceRight<Predicate | undefined>((right, left) => right ? { kind: 'and', left, right }
       : left, required ? action.requires : undefined)!;
   }
