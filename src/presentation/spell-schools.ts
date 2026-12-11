@@ -30,6 +30,11 @@ export class SpellSchools {
   static among(ids?: string[]): string | undefined {
     return [...ids ?? []].reverse().map(id => SpellSchools.emblem(id)).find(Boolean);
   }
+  // A domain's glyph (the cleric's way that answers in it): a god's, a domain's own (OR-8505).
+  static domain(domain: string): string | undefined {
+    const id = SpellSchools.map().get(`domain:${domain}`);
+    return id && Emblems.has(id) ? id : undefined;
+  }
   private static map(): Map<string, string> {
     SpellSchools.ways ??= new Map(Object.entries(Traits.table()).flatMap(([id, t]) => {
       const a = t.spellAccess;

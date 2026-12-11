@@ -44,14 +44,16 @@ describe('every entity its own entry', () => {
     expect(BookPages.page(BookEntries.entry('item-nothing-at-all'), { book: data }, now).line)
       .toBe('The book does not tell of it.');
   });
-  it('opens every subject in the frame: its sections as cards, a section its entries, each way back one up', () => {
+  it('opens every subject in the frame: its sections as cards or its members, a section its entries, each way back one up', () => {
     for (const b of Books.books) {
       const page = BookPages.page(BookPages.of(b.id), { book: data }, now, true);
       // (The callings, ancestries and perks are read from the catalog of a life's making: encyclopedia-four.pin.)
       for (const row of page.rows.filter(r => r.group === 'Subjects' && !BookPages.framed.includes(r.id))) {
         const subject = BookPages.page((row.act as { at: string }).at, { book: data }, now, true);
-        const sections = subject.rows.filter(r => r.group);
-        expect([row.id, sections.length > 0, subject.hints.present]).toEqual([row.id, true, 'cards']);
+        // Its sections as cards, or where one section stands for the subject, its members as rows.
+        const cards = subject.rows.filter(r => r.group);
+        expect([row.id, subject.rows.length > 1, cards.length ? subject.hints.present : 'rows']).toEqual([row.id, true,
+          cards.length ? 'cards' : 'rows']);
       }
     }
     const beasts = BookPages.page('section:species-beast', { book: data }, now);

@@ -4,6 +4,7 @@ import { EncyclopediaParts, type Part } from './encyclopedia-parts';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { HandbookHtml } from './render-html';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
+import { Emblems } from '../presentation/emblems';
 
 // The encyclopedia's contents (doc/design/encyclopedia-architecture.md; the owner, 2 December: "Most of the time major
 // headings/groups aren't even in a TOC"): the book read top-down by the owner's ontology emblems, every part, every
@@ -22,8 +23,10 @@ export class EncyclopediaContents {
   }
   // Where the group a category heads is (the beasts' order, the rings), for a kind line's cross-reference.
   group(category: string | undefined): string | undefined { return category ? this.at.get(category) : undefined; }
+  // A drawn emblem, else a line glyph by its id (OR-8505: every entry its emblem from the one language).
   static mark(category: string | undefined, size = 'mark'): string {
-    return DrawnEmblems.html(category, '../', size);
+    return DrawnEmblems.of(category) ? DrawnEmblems.html(category, '../', size)
+      : category && Emblems.has(category) ? Emblems.svg(category, `emblem ${size}`) : '';
   }
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private static head(c: Chapter, s: Section): string {
