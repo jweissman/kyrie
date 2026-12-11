@@ -63,7 +63,8 @@ Module wrayford "The Third Night" {
   }
   Action give_jennet_bread_held "Give Jennet Hobday a loaf of Maudie Pardoe's bread, and say who sent it" at hobday_room {
     Requires at(jennet, hobday_room) and maudieBread(actor)
-      and quantity(actor, rations) >= 1 and not jennetBread(jennet) and jennetTrust(jennet) >= 2.
+      and quantity(actor, rations) >= 1 and not jennetBread(jennet)
+      and jennetTrust(jennet) >= 2 and (not breadRefused(jennet) or jennetSat(actor)).
     Time 2 minutes.
     On success { Decrease quantity(actor, rations) by 1. Assert jennetBread(jennet). Increase jennetTrust(jennet) by 1. }
     Result "She takes it in both hands, and holds it in her lap, and does not eat it, and does not give it back. 'She bakes when she can't think,' she says after a long time. 'I've heard that about her. Thirty years across the bridge and I never spoke to her.' She looks at the loaf. 'It's still warm.'".

@@ -11,6 +11,7 @@ Module borrowedbell "The Borrowed Bell" {
   Relation shardNamed(group).
   Relation marketLeft(group).
   Relation maraChosen(group). Relation maraReleased(group). Relation maraKeepsDuty(group).
+  Entity loan_terms: fact "The shard can leave only after the town names what will stand in the promise's place.".
   Milestone common_weighing "gave Bell Landing a promise it could keep without the shard" worth 50 when promiseRenewed(party) and shardNamed(party).
   Entity seat_witness: fact "Mara Venn says a claim on Dun Rì's seat is a borrowed bell: the people under it must name when it returns, and to whom.".
 }

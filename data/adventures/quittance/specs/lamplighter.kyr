@@ -65,7 +65,7 @@ Module quittance_lamplighter_specs "Quittance: the Lamplighter's Round" {
     Play lamplighter_row, "=day 2 17:00", walk, ">quittance__round_glaziers", "Light the corner lamp from the tinder-box".
     Expect state(ll_lamp_g, out).
     Expect ll_tinderTried(hob).
-    Play "Hold Hob's taper".
+    Play "Ask Hob what the tinder proves", "Hold Hob's taper".
     Expect state(ll_lamp_g, ready).
     Expect state(ll_shed, given).
   }

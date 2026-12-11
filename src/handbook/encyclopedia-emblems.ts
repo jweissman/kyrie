@@ -30,7 +30,8 @@ export class EncyclopediaEmblems {
     [/rage|fury|battle|valou?r|might|strength|endurance|war/i, 'harm'],
     [/augur|foresight|insight|wisdom|know|mind|clever|cunning/i, 'sight'],
     [/water|wave|flood|tide|drench|aquatic|ocean/i, 'frost'], [/air|wind|gust|storm/i, 'thunder'],
-    [/earth|quake|dust/i, 'craft'], [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse']];
+    [/earth|quake|dust/i, 'craft'], [/bell|bronze|forge|foundry/i, 'craft'],
+    [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse']];
   // The drawn emblem of what a thing of no category of its own is a kind of, by its section.
   private static readonly kinds: [RegExp, string][] = [[/^devices$/, 'orders:construct'],
     [/^tongues-all$/, 'mundane:scroll'], [/^(?:makers|successors|traditions)$/, 'ontology:god'],
@@ -57,6 +58,10 @@ export class EncyclopediaEmblems {
       const domain = /^domain:(.+)$/.exec(e.id)?.[1] ?? e.facts?.[0]?.[0]?.toLowerCase();
       const sign = domain ? SpellSchools.domain(domain) : undefined;
       if (sign) { return sign; }
+    }
+    if (chapter === 'lands') {
+      const land = EncyclopediaEmblems.comes.find(([re]) => re.test(`${e.title} ${e.id}`))?.[1];
+      if (land) { return land; }
     }
     if (chapter === 'conditions' || chapter === 'magic' || chapter === 'planes' || section === 'natural-abilities') {
       const said = EncyclopediaEmblems.comes.find(([re]) => re.test(`${e.title} ${e.id}`))?.[1];

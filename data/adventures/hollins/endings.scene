@@ -50,6 +50,10 @@ EVENT fate_clock_known when accounting() and ladyKnows(lady) and not fateTold(f_
 *The Long Clock goes on striking. The Winders wind it now, every Sunday, forty turns, with a team on the key, because she said it was today, and so it is.*
 (Assert fateTold(f_clock).)
 ---
+EVENT fate_lady_sitting when accounting() and satWith(party) and not fateTold(f_lady)
+*On the counterpane a place is still pressed flat where someone sat through the last light. Dame Honor sets the little chair back under the bed and says it will not be used for a debt again.*
+(Assert fateTold(f_lady).)
+---
 EVENT fate_nursery when accounting() and smoked(hollins) and not evacuated(hollins) and refugeesHoused(hollins) and not fateTold(f_kit)
 *The Nursery was spared. The colliers the Moot had sent up to the Small House came down the ladder in the summer, with the Laceys, and went away over the moor together.*
 (Assert fateTold(f_kit).)

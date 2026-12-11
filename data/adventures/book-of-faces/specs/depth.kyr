@@ -1,0 +1,14 @@
+Module ombra_depth "The Book of Faces, its frame and its witness" {
+  Spec frame_witness "the Fitting-frame's public failure must be seen before Thole will speak of the masks"
+    seed "ombra-frame-witness" {
+    Put party at collegium_study.
+    Put thole at collegium_study.
+    Given mg_audience(party).
+    Given knows(party, mg_theory).
+    Expect no choice "Ask him about the masks on the walls".
+    Play "Ask him to run the Fitting-frame on a plaster face",
+      "Ask him about the masks on the walls".
+    Expect mg_engine_seen(party).
+    Expect knows(party, mg_failure).
+  }
+}

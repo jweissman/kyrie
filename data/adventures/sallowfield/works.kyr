@@ -60,6 +60,9 @@ Module sallowfield "Three Nights at Sallowfield" {
     On success { Assert bellRung(party). Increase defence(ford_stones) by 2. Increase defence(bridge) by 2. Increase defence(mill_yard) by 2. Increase defence(nave) by 2. }
     Result "The bell goes out over the vale like a great hand laid on every roof. In every house a door opens. You can hear, under the last note, forty of them finding their feet.".
   }
+  Rule notice_changes_defence when noticeAnswered(party) and battleOn() once {
+    Increase defence(green) by 1.
+  }
   Action scout_the_road "Count the column from the Scar" at lookout {
     Requires watch(clock) >= 120 and not knowsNumbers(party) and not scouted(party).
     Time 6.

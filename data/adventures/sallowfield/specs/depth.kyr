@@ -1,0 +1,27 @@
+Module sallowfield_depth "Sallowfield, its conversations at the battle" {
+  Spec counted_rations "Elland's count becomes a ration bundle at every post" seed "sallowfield-rations" {
+    Put party at granary.
+    Given ellandCounted(party).
+    Play "Ask Tib Elland to mark a ration bundle for every post".
+    Expect ellandRationsMarked(party).
+    Expect defence(ford_stones) >= 1.
+    Expect defence(bridge) >= 1.
+  }
+
+  Spec coach_choice "the coachman's route can carry the helpless before the wall takes the coach"
+    seed "sallowfield-coach" {
+    Put party at green.
+    Given coachRouteKnown(party).
+    Given coachMended(party).
+    Play "Send Teasdale's coach ahead with the helpless while its axle still holds".
+    Expect evacuated(party) and coachGone(party).
+  }
+
+  Spec public_notice "the reeve's honest notice changes the green's defence once battle begins"
+    seed "sallowfield-notice" {
+    Put party at green.
+    Given noticeAnswered(party).
+    Play "==300".
+    Expect defence(green) >= 1.
+  }
+}

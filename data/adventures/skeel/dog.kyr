@@ -23,6 +23,7 @@ Module skeel "Fair Weather" {
   Observe dog_at_haulout at haulout when at(admiral, haulout) and dogFree() "Among the seals, absurdly, a black dog lies on a rock with his chin on his paws, looking at the bothy.".
   // Winning him: food, thrown, and patience; three times and he will come to a hand.
   Measure dogTrust(group). Initially Set dogTrust(admiral) to 0.
+  Measure dogKindness(group). Initially Set dogKindness(party) to 0.
   Measure fedDog(group). Initially Set fedDog(party) to 0.
   Action feed_dog(actor: group, site: place) "Throw the black dog something to eat" {
     Description "From a distance, and then sit down, and look away.".
@@ -72,8 +73,11 @@ Module skeel "Fair Weather" {
   Action pet_admiral(actor: group, site: place) "Make much of Admiral" {
     Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and (following(admiral, actor) or travelsWith(admiral, actor) or dogHidden(admiral) or dogWithNye(admiral)).
     Time 0.
+    On success { Increase dogKindness(actor) by 1. }
     Result "You scratch him behind the ears and he groans and leans on you and his eyes close.".
   }
+  Rule pet_wins_dog when dogKindness(party) >= 3 and (following(admiral, party) or travelsWith(admiral, party))
+    and not dogFriend(party) { Assert dogFriend(party). }
   Rule lads_out when secondDay() and lowWater() and hour(clock) >= 10 and hour(clock) < 14 and not huntOver(reach) and not at(lads, flats) and dogFree() { Retract at(lads, limbo). Assert at(lads, flats). }
   Relation huntOver(place).
   Rule lads_catch when at(lads, flats) and dogFree() and hour(clock) >= 12 and not huntOver(reach) says "Out on the Strand there is a shout, and a yelp, and then the sound of a dog that has been caught in a net and is fighting it, which goes on a long time." { Assert huntOver(reach). Assert dogPenned(admiral). Retract at(admiral, flats). Assert at(admiral, wreck_house). Retract at(lads, flats). Assert at(lads, limbo). }

@@ -49,7 +49,7 @@ Module ombra "The Book of Faces" {
     Says "'The Held Shape.' He is already pulling a leather roll from under the rug, though you have not asked him in any form that he could have read. 'A face is a shape that is held. Held, you see, by the structure: bone, muscle, the long habit of the nerve. A mask cut to that shape must hold on it as a cork holds in a bottle. The Frame takes the measure of the shape to a sixty-fourth of an inch, and the mask cut by it must hold.' He taps the roll. 'It does not hold. The Frame is warped. It has been warped since 1269, and will be corrected when the Bursar sends the brass.'".
     On discuss { Assert knows(actor, mg_theory). }
   }
-  Topic mg_thole_wall with thole "Ask him about the masks on the walls" when mg_audience(actor) and knows(actor, mg_theory) once {
+  Topic mg_thole_wall with thole "Ask him about the masks on the walls" when mg_audience(actor) and knows(actor, mg_theory) and mg_engine_seen(actor) once {
     Says "'A hundred and four,' says Thole. 'Perfect. Perfect. They are perfectly, perfectly, perfectly in error.' He pats the nearest; it swings on its ear-hole, empty. 'One for every Collegiate head since the Frame was made. Not one has stayed on. It is a rule of the house that nobody shall do arithmetic in a mask, and I have begun, lately, to wonder, at night, whether the rule is in the habit of the house, or in the Frame.' He looks, quickly, at your face, and away. 'You did not hear that. I said it to the slate.'".
     On discuss { Assert knows(actor, mg_failure). }
   }

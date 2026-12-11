@@ -5,7 +5,7 @@ Module hollins "Behind the Wainscot" {
   // whether the ratcatcher did what they were hired to. A line is told for each that applies, and then the ending.
   Relation fateTold(entity).
   Entity f_hearth: fact "the Hearth". Entity f_pye: fact "Mrs Pyecroft". Entity f_jarl: fact "the Jarl". Entity f_regiment: fact "the Regiment".
-  Entity f_kit: fact "Kit and Nan". Entity f_clock: fact "the clock". Entity f_stone: fact "the stone". Entity f_under: fact "the Under-folk". Entity f_sorrel: fact "Sorrel".
+  Entity f_kit: fact "Kit and Nan". Entity f_clock: fact "the clock". Entity f_stone: fact "the stone". Entity f_under: fact "the Under-folk". Entity f_sorrel: fact "Sorrel". Entity f_lady: fact "the Lady's last sitting".
   Query accounting() means ladyDead(lady).
   // ── The endings, from the most particular ─────────────────────────────────────────────────────────────────────────
   Ending ratcatcher "The Ratcatcher" over tea, smoking when ladyDead(lady) and soldOut(party) and not ladyKnows(lady) "She died on the tenth night, in a quiet house. Mrs Pyecroft paid the ratcatcher's account in full, with a bonus, and wrote a character for them in a fair hand: thorough, discreet, and successful. It is quite true. What the Wainscot calls them, those of it who are left, is not written anywhere; but it is said in Bootscrape, at the Mat, to children, as a warning.".
