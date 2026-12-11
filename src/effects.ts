@@ -7,7 +7,7 @@ import { Lesson, type Effect } from 'kyr-lang';
 import { LevelDrain } from './rules/level-drain'; import { Flames } from './rules/flames';
 import { Summoning } from './summoning';
 import { Content } from './content';
-import { Canon } from './canon/canon';
+import { Bodies } from './ports/bodies';
 import { Perks } from './rules/perks';
 import type { Condition, HookKey } from './rules/catalog-schema';
 import type { Fighter } from './model';
@@ -129,7 +129,7 @@ export class Effects {
       throw new Error('A raising restores between 1 and 100 percent of health');
     }
     if (effect.kind === 'summon' && [effect.creature, ...effect.from ?? [], ...Object.values(effect.byAncestry ?? {}).flat()]
-      .some(s => !Canon.isSpecies(s))) { throw new Error('Unknown summoned creature'); }
+      .some(s => !Bodies.isCreature(s))) { throw new Error('Unknown summoned creature'); }
   }
   // Damage that reaches a creature is soaked by its conditions' temporary hit points first (Commands.handleHit).
   static hp(target: Fighter, amount: number, context: EffectContext, healing = false) {
@@ -241,7 +241,7 @@ export class Effects {
   private static triggered(type: string): [string, Condition][] {
     let found = Effects.triggers.get(type);
     if (!found) { found = Object.entries(Content.statuses).filter(([id, c]) => c.trigger === type
-      && Canon.resolve('conditions', id) === id); Effects.triggers.set(type, found); }
+      && Conditions.resolve(id) === id); Effects.triggers.set(type, found); }
     return found;
   }
   // World-time conditions tick with the clock: their turn-end effects happen and their remaining time runs down,
@@ -300,7 +300,7 @@ export class Effects {
   // What a condition is known by, for a cure that names it: its id, the id it stands for, its kind of harm, its name.
   static names(id: string): string[] {
     const status = Effects.status(id);
-    return [id, Canon.resolve('conditions', id), ...status.saveKind ? [status.saveKind] : [], status.name];
+    return [id, Conditions.resolve(id), ...status.saveKind ? [status.saveKind] : [], status.name];
   }
   // Whether a remove effect lifts this condition: the one it names, or any its pattern names.
   static removes(effect: Extract<Effect, { kind: 'remove' }>, id: string): boolean {

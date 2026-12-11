@@ -3,6 +3,7 @@ import { Persona } from './ports/persona';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
 import { Canon } from './canon/canon';
+import { Bodies } from './ports/bodies';
 import { DailyUses, type Daily } from './rules/daily-uses';
 import { ActorValues } from './rules/actor-values';
 export type Attribute = 'strength' | 'dexterity' | 'intelligence' | 'wisdom' | 'constitution' | 'charisma';
@@ -105,7 +106,7 @@ export class CreatureSchema {
     }
     CreatureSchema.marks(creature);
     if (catalog.isBody(creature.raceId) ? creature.classId !== undefined
-      : !Canon.isAncestry(creature.raceId) || typeof creature.classId !== 'string' || !Callings.of(creature.classId)) {
+      : !Bodies.isPerson(creature.raceId) || typeof creature.classId !== 'string' || !Callings.of(creature.classId)) {
       throw new Error(`${creature.id}: a person has an ancestry and a class; a species creature has no class`);
     }
     const values = [creature.base.level, creature.base.maxHp, creature.base.maxMana, creature.base.speed,

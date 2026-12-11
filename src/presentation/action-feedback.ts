@@ -1,5 +1,6 @@
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { Narration, type Tidied } from './narration';
+import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
 import { BandNames } from '../narrative/band-names';
@@ -307,7 +308,7 @@ export class ActionFeedbackView {
   // Whether the next event is the same law felt again by the same one, in the same way.
   private static felt(e: CampaignEvent['combat'][number], next: CampaignEvent['combat'][number] | undefined): boolean {
     if (!next || (e.type !== 'damage' && e.type !== 'heal') || next.type !== e.type) { return false; }
-    return !!Canon.conditions[e.actor]?.law && next.actor === e.actor && next.target === e.target
+    return !!Conditions.exact(e.actor)?.law && next.actor === e.actor && next.target === e.target
       && next.damageType === e.damageType && !next.stoppedBy;
   }
   // What lasting conditions ran out in an event, in the words they are told by (a leg of a journey: see Travel).
@@ -332,7 +333,7 @@ export class ActionFeedbackView {
   private static lapsed(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]):
     { lapsed?: string[] } {
     const lapsed = event.combat.filter(e => e.type === 'expire'
-      && Canon.conditions[Canon.resolve('conditions', e.detail)]?.lifetime === 'persistent')
+      && Conditions.of(e.detail)?.lifetime === 'persistent')
       .map(e => CombatPresenter.format(e, names)).filter(Boolean);
     return lapsed.length ? { lapsed } : {};
   }

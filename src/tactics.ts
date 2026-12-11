@@ -1,6 +1,6 @@
 import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
-import { Canon } from './canon/canon';
+import { Bodies } from './ports/bodies';
 import { Content } from './content';
 import { Effects } from './effects';
 import { ItemCatalog } from './item-catalog';
@@ -166,7 +166,7 @@ export class Tactics {
     const actor = state.combatants.find(f => f.id === state.actor)!;
     // A device does what it was made to do whenever it can (a bomb's fuse, a ward's silence), as Orsino's do; it has
     // no judgement to weigh a blow against it.
-    const powers = Canon.isDevice(actor.raceId) ? all.filter(c => !['melee', 'ranged', 'wait'].includes(c.ability)) : [];
+    const powers = Bodies.isDevice(actor.raceId) ? all.filter(c => !['melee', 'ranged', 'wait'].includes(c.ability)) : [];
     // Words are the player's to try, never the tactics' (see Parley): a turn left to them is fought. And the high
     // ground is the player's to take (OR-2630): a fight the tactics fight is fought as it was.
     const fought = all.filter(c => c.ability !== 'demand' && c.ability !== 'take_high_ground');

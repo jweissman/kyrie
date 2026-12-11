@@ -1,5 +1,6 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { Lasting, type Duration } from '../rules/lasting';
+import { Conditions } from '../ports/conditions';
 import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
 import { Deem } from 'deem';
@@ -134,7 +135,7 @@ export class MechanicsText {
     if (e.triggers === false) { return []; }
     const type = e.kind === 'damage' || e.kind === 'drain' ? e.damageType : undefined;
     return type ? Object.entries(Content.statuses)
-      .filter(([id, c]) => c.trigger === type && Canon.resolve('conditions', id) === id) : [];
+      .filter(([id, c]) => c.trigger === type && Conditions.resolve(id) === id) : [];
   }
   // What each kind of save holds out against, in words; the categories (fortitude, will) are said by their harms.
   static readonly harms: Record<string, string> = { poison: 'poison', disease: 'disease', death: 'death', stun: 'stunning',

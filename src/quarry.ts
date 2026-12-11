@@ -1,4 +1,4 @@
-import { Canon } from './canon/canon';
+import { Bodies } from './ports/bodies';
 import { Effects } from './effects';
 import { Fighting } from './rules/fighting';
 import { Targeting } from './rules/targeting';
@@ -9,7 +9,7 @@ import type { BattleState, CombatEvent, Command, Fighter } from './model';
 // whoever had the fewest hit points (the audit's SLIP-07), so the mage behind a warrior was cut down first whatever
 // the warrior did. Now a beast goes for whoever struck it last, or else the nearest: whoever stands in front (one
 // guarding another, then whoever fights hand to hand, the best armoured first). A band of people goes for whoever has
-// done it the most harm, or else for the company's leader. A coward (a kind that slinks away: Canon.temperament's
+// done it the most harm, or else for the company's leader. A coward (a kind that slinks away: its temperament
 // wary) goes for the weakest only once those stronger than itself are down, and until then as a beast does. Every
 // choice is read from the fight as it stands, and ties go to the company's own order, so a seed fights as before.
 export type Kind = 'band' | 'beast' | 'coward';
@@ -26,7 +26,7 @@ export class Quarry {
   }
   static kind(actor: Fighter): Kind {
     const body = FighterBody.of(actor);
-    if (Canon.isAncestry(actor.raceId)) { return 'band'; }
+    if (Bodies.isPerson(actor.raceId)) { return 'band'; }
     return body?.temperament === 'wary' ? 'coward' : 'beast';
   }
   // The one the actor would rather strike, of those it could.

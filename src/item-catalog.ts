@@ -1,5 +1,6 @@
 import { CanonRuntime, type RuntimeItem } from './canon/canon-runtime';
 import { Canon } from './canon/canon';
+import { Bodies } from './ports/bodies';
 import type { HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
 import type { Defense } from './rules/defenses';
 import { StatExpressions } from './rules/stat-expressions';
@@ -145,9 +146,9 @@ export class CatalogContext {
   isSpecies(id: string): boolean {
     const [base, ...variations] = CanonRuntime.resolve('species', id).split('/');
     return !!base && Object.hasOwn(this.species, base) && variations.every(v => CanonRuntime.isVariation(v))
-      || Canon.isSpecies(id);
+      || Bodies.isCreature(id);
   }
-  isBody(id: string): boolean { return this.isSpecies(id) || Canon.isBody(id); }
+  isBody(id: string): boolean { return this.isSpecies(id) || Bodies.isBody(id); }
   creature(id: string, seen: string[] = []): Species {
     const named = CanonRuntime.resolve('species', id);
     const cached = this.resolvedSpecies.get(named);

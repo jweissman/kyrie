@@ -9,7 +9,8 @@ import { MechanicsText } from '../presentation/mechanics-text';
 import { AbilityRows } from './ability-rows'; import { SpellSchools } from '../presentation/spell-schools';
 import { Portraits } from './portraits'; import { Treasure } from '../presentation/treasure'; import { Owed } from '../presentation/owed'; import { BackgroundCatalog } from '../rules/background-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
-import { Canon } from '../canon/canon'; import { Content } from '../content';
+import { Canon } from '../canon/canon'; import { Bodies } from '../ports/bodies';
+import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
 import type { ItemCatalog } from '../item-catalog';
 import { FictionalTime } from '../campaign/fictional-time'; import { ScreenPurse } from './screen-purse';
@@ -298,7 +299,7 @@ export class ScreenModel {
       // danger; what it is, its role says. One of the dead or a spirit who keeps it, and is a he or a she, is someone
       // (a drowned girl in a cell had been among the animals: play 8).
       const peaceable = !playable && w.test(ModuleWriter.call('peaceable', p.id));
-      const soul = peaceable && p.members?.length === 1 && Canon.soul(member!.raceId, w.one('pronouns', p.id));
+      const soul = peaceable && p.members?.length === 1 && Bodies.soul(member!.raceId, w.one('pronouns', p.id));
       const animal = peaceable && !soul;
       // A creature its author gave a role is said by it ("the tall grey figure that walks the Long Man"), not by its
       // kind, which may be what the company has yet to find out (an automaton). In the dark neither is seen: a
@@ -324,7 +325,7 @@ export class ScreenModel {
       const entry = !playable && member && !dark ? EncyclopediaEntry.creature(catalog, member.raceId) : undefined;
       return { id: p.id, kind: playable || soul ? 'person' : animal ? 'animal' : 'creature', name, ...(note ? { note } : {}),
         ...portrait ? { portrait } : {}, ...emblem ? { emblem } : {}, ...entry ? { entry } : {},
-        ...Band.standing(p) > 1 ? { many: true } : {}, ...Canon.isDevice(member?.raceId ?? '') && { device: true },
+        ...Band.standing(p) > 1 ? { many: true } : {}, ...Bodies.isDevice(member?.raceId ?? '') && { device: true },
         ...(!dark && !p.state && p.activity ? { activity: p.activity } : {}), ...(look ? { look } : {}),
         ...(p.state ? { state: p.state === 'dead' ? 'dead' as const : 'down' as const } : {}), acts };
     }

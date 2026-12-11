@@ -1,5 +1,6 @@
 import abilities from '../../data/catalog/abilities.json';
 import { Installed, type InstalledDomain } from '../ports/installed';
+import type { BodyKind } from '../ports/bodies';
 import { FantasyVerbs } from './fantasy-verbs';
 import type { Call, Change, Effect, World } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
@@ -378,6 +379,10 @@ export class Canon {
     if (this.rules.physicalDamage.includes(damageType)) { return undefined; }
     return this.rules.elements[damageType] ?? damageType;
   }
+  // What kind of body an id is, for the bodies' port (src/ports/bodies.ts): a people's, the bestiary's or a device's.
+  static bodyKind(id: string): BodyKind | undefined {
+    return this.isAncestry(id) ? 'person' : this.isDevice(id) ? 'device' : this.isSpecies(id) ? 'creature' : undefined;
+  }
   static soul(id: string, pronoun?: string): boolean {
     return this.isSpecies(id) && ['monster', 'spirit'].includes(this.creature(id).kind ?? '')
       && !!pronoun && pronoun !== 'pron_it';
@@ -390,6 +395,7 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   id: 'fantasy-rules',
   conditions: { condition: Canon.conditionOf.bind(Canon), exact: Canon.conditionExact.bind(Canon),
     resolve: Canon.conditionKey.bind(Canon) },
+  bodies: { kind: Canon.bodyKind.bind(Canon), soul: Canon.soul.bind(Canon) },
   abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon) },
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },
