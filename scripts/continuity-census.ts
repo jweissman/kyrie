@@ -218,6 +218,8 @@ export class ContinuityCensus {
     for (const e of event.combat) {
       const m = (e as { milestone?: string }).milestone;
       if (m) { out.set(`achieved:${m}`, `gain:${m}`); }
+      // A spell or art taught, told by its lesson's line ("Wenna learns Meteor Swarm.").
+      if (e.type === 'learn') { out.set(`learned:${e.detail}`, 'fight:learn'); }
     }
     for (const e of event.combat) {
       // A fighter as the fight names it (a creature's instance, adit__badger#1; its person, gate__conger_person) and

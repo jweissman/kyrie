@@ -24,7 +24,7 @@ export class ToldConsequences {
     const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
-      ...this.held(left), ...this.people(left), ...this.ways(left)];
+      ...this.held(left), ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const text = parts.join('; ');
     return { text: `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, told: [...folded, ...left],
       folds: folded.map(c => c.item) };
@@ -57,6 +57,18 @@ export class ToldConsequences {
     const parted = left.flatMap(c => c.kind === 'parted' ? [c.name] : []);
     return [...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : []];
+  }
+  // A spell or art no line said was learned, by whoever has it now: "you learn Meteor Swarm" (OR-8575).
+  private static learned(campaign: Campaign, left: readonly ActConsequence[], solo: boolean): string[] {
+    const by = new Map<string, { owner: string; names: string[] }>();
+    for (const c of left) {
+      if (c.kind === 'learned') { by.set(c.who, { owner: c.owner ?? c.who, names: [...by.get(c.who)?.names ?? [], c.name ?? c.what] }); }
+    }
+    const first = campaign.readout.partyIds[0];
+    return [...by].map(([who, { owner, names }]) => {
+      const you = solo || campaign.module.entities.find(e => e.id === who)?.creatureId === first;
+      return `${you ? 'you learn' : `${owner} learns`} ${Words.listed(names)}`;
+    });
   }
   private static ways(left: readonly ActConsequence[]): string[] {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);

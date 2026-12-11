@@ -7,17 +7,20 @@ import type { CombatEvent } from '../model';
 // what came of an act, defined here once:
 // - acquired, spent: a thing come into the company or gone out of it (ownedItem of a member; one passed between two of
 //   them is neither), or what it holds of a kind (quantity: coin and goods) risen or fallen, by so much;
-// - joined, parted: someone come into the company or gone (memberOf);
+// - joined, parted: someone come into the company or gone (travelsWith, the act's own write, of whoever joined it;
+//   memberOf, of a member's body, where nothing of theirs travelling says it already);
 // - condition: a condition come on one of the company, or gone (a status, its end; weariness);
 // - opened: a way the company could not pass before and can now;
-// - learned: something the company knows now (knows), or a spell or art one of them has (learned);
+// - learned: something the company knows now (knows), or a spell or art one of them has (learned), by its typed
+//   identity: told by the engine unless its lesson's line (a learn event, "Wenna learns Meteor Swarm.") or the act's
+//   own words naming it say it already;
 // - moved: the company come somewhere (at);
 // - fight-ended: a fight over, and how (its end event).
 // Each carries how it is told (handled, see ConsequencePolicy): told by the engine's sentence after the act's own
 // (ToldConsequences), or covered by a line that tells it already (the fall, the end, the arrival, "learns", a
-// condition's words, the act's own words naming the thing, what is seen of a way opened). The census holds that
-// nothing told goes untold (scripts/continuity-census.ts). name: as the world calls it now (or, of what has gone, as it
-// did); owner: the member's, the same; left: what the company holds of a count after it.
+// condition's words, the act's own words naming the thing or the one who joins, what is seen of a way opened). The
+// census holds that nothing told goes untold (scripts/continuity-census.ts). name: as the world calls it now (or, of
+// what has gone, as it did); owner: the member's, the same; left: what the company holds of a count after it.
 export type Handling = 'told' | 'covered';
 export type ActConsequence = (
   | { kind: 'acquired' | 'spent'; item: string; name: string; by: string; owner: string }
@@ -25,23 +28,27 @@ export type ActConsequence = (
   | { kind: 'joined' | 'parted'; who: string; name: string }
   | { kind: 'opened'; way: string; name: string; through?: string[] }
   | { kind: 'condition'; who: string; condition: string; gained: boolean }
-  | { kind: 'learned'; who: string; what: string }
+  | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
   | { kind: 'moved'; to: string }
   | { kind: 'fight-ended'; outcome: string }) & { handled: Handling };
 export type ActConsequenceKind = ActConsequence['kind'];
 export type Thing = Extract<ActConsequence, { item: string }>;
+export type Person = Extract<ActConsequence, { kind: 'joined' | 'parted' }>;
 export type Held = Extract<ActConsequence, { of: string }>;
-// What of the act is read beside its writes: its events, and the things its own words name (said).
-export interface Act { combat?: readonly CombatEvent[]; said?: readonly string[] }
+// What of the act is read beside its writes: its events, the things its own words name (said), and the relations it
+// wrote where it said words of its own (wrote: a topic's "Sib stays at the tally room" retracting travelsWith).
+export interface Act { combat?: readonly CombatEvent[]; said?: readonly string[]; wrote?: readonly string[] }
 export class ActConsequences {
   static of(company: string | undefined, before: World, after: World, act: Act = {}): ActConsequence[] {
     if (!company) { return []; }
     const changes = after.changesSince(before), members = this.members(company, before, after);
-    const combat = act.combat ?? [], said = new Set(act.said ?? []);
+    const combat = act.combat ?? [], said = new Set(act.said ?? []), worded = act.wrote?.includes('travelsWith');
     return [...this.things(changes, members, before, after).map(c => 'item' in c && said.has(c.item)
       ? { ...c, handled: 'covered' as const } : c), ...this.counted(changes, members, before, after),
-      ...this.people(changes, company, before, after), ...this.opened(changes, company, before, after),
-      ...this.conditions(changes, members, combat), ...this.learned(changes, members),
+      ...this.people(changes, company, before, after).map(c => worded || said.has(c.who)
+        ? { ...c, handled: 'covered' as const } : c),
+      ...this.opened(changes, company, before, after),
+      ...this.conditions(changes, members, combat), ...this.learned(changes, members, after, { combat, said }),
       ...this.moved(changes, company), ...this.ended(combat)];
   }
   // As the committed event carries them: none, where the act did nothing to the company.
@@ -64,6 +71,17 @@ export class ActConsequences {
       .map(t => t.text)];
     return texts.flatMap(t => t ? ObservationText.names(t) : []);
   }
+  // What of the act's own words is read beside its writes (said, wrote), as Act carries them.
+  static words(action: Operator, success: boolean): Pick<Act, 'said' | 'wrote'> {
+    return { said: this.said(action, success), wrote: this.wrote(action, success) };
+  }
+  // The relations the act wrote, where it has words of its own to say (its Result, its Otherwise, the words told in
+  // their place): what those words tell of whoever joins or leaves, the author's (see people).
+  static wrote(action: Operator, success: boolean): string[] {
+    const words = success ? action.report || action.told?.some(t => !t.failed) : action.otherwise
+      || action.told?.some(t => t.failed);
+    return words ? (success ? action.success : action.failure).map(c => c.call.name) : [];
+  }
   // A way opened that the company saw open, by what is seen of it or of what barred it as it is now (an observation
   // about either, perceived as the act was told: "Where the arch was bricked there is a doorway"), is covered by those
   // words. Read as the act's perceptions are settled, and set on it (Campaign.execute).
@@ -72,6 +90,13 @@ export class ActConsequences {
     if (!perceptions) { return; }
     event.perceptions = perceptions;
     const ids = new Set(perceptions.map(p => p.id.split('@')[0]!));
+    // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
+    // them.
+    const ruled = (module.rules ?? []).some(r => ids.has(r.id) && r.effects.some(c => c.call.name === 'travelsWith'));
+    if (ruled && event.consequences) {
+      event.consequences = event.consequences.map(c => c.kind === 'joined' || c.kind === 'parted'
+        ? { ...c, handled: 'covered' as const } : c);
+    }
     const about = new Set((module.observations ?? []).filter(o => ids.has(o.id) && o.about).map(o => o.about!));
     if (!about.size || !event.consequences) { return; }
     event.consequences = event.consequences.map(c => c.kind === 'opened' && [c.way, ...c.through ?? []]
@@ -136,13 +161,25 @@ export class ActConsequences {
     of?: ReadonlySet<string>): Change[] {
     return changes.filter(c => c.kind === kind && c.call.name === name && (!of || of.has(c.call.args[0]!)));
   }
-  private static people(changes: readonly Change[], company: string, before: World, after: World): ActConsequence[] {
-    return [...this.came(changes, 'assert', 'memberOf').filter(c => c.call.args[1] === company).map(c => ({
-      kind: 'joined' as const, who: c.call.args[0]!, name: ObservationText.label(after, c.call.args[0]!),
-      handled: 'told' as const })),
-    ...this.came(changes, 'retract', 'memberOf').filter(c => c.call.args[1] === company).map(c => ({
-      kind: 'parted' as const,
-      who: c.call.args[0]!, name: ObservationText.label(before, c.call.args[0]!), handled: 'told' as const }))];
+  // Someone come into the company or gone: whoever travels with it now, by the act's own write (recruit's travelsWith:
+  // Dai in the adit had joined unsaid, OR-8574), and a member's body come or gone (memberOf) where whoever it is one of
+  // (joinedAs) is not told already, so that none is told twice.
+  private static people(changes: readonly Change[], company: string, before: World, after: World): Person[] {
+    const travelling = (['assert', 'retract'] as const).flatMap(k => this.came(changes, k, 'travelsWith')
+      .filter(c => c.call.args[1] === company).map(c => this.person(k, c.call.args[0]!, before, after)));
+    const told = new Set(travelling.map(c => c.who));
+    const bodies = (['assert', 'retract'] as const).flatMap(k => this.came(changes, k, 'memberOf')
+      .filter(c => c.call.args[1] === company && ![before, after].some(w => told.has(this.whose(w, c.call.args[0]!))))
+      .map(c => this.person(k, c.call.args[0]!, before, after)));
+    return [...travelling, ...bodies].sort((a, b) => Number(a.kind === 'parted') - Number(b.kind === 'parted'));
+  }
+  private static person(k: 'assert' | 'retract', who: string, before: World, after: World): Person {
+    return k === 'assert' ? { kind: 'joined', who, name: ObservationText.label(after, who), handled: 'told' }
+      : { kind: 'parted', who, name: ObservationText.label(before, who), handled: 'told' };
+  }
+  // Whoever a member's body is one of, having joined (joinedAs).
+  private static whose(w: World, reference: string): string {
+    return (w.relates('joinedAs') ? w.one('joinedAs', reference) : undefined) ?? '';
   }
   // A condition come on one of the company or gone, by its event (a status, its removal, its end) or the world's
   // (weary): covered by its own line, which says it (CombatPresenter: "Wenna gains poisoned …"; the narrator's
@@ -156,11 +193,22 @@ export class ActConsequences {
       kind: 'condition' as const, who: c.call.args[0]!, condition: 'weary', gained: k === 'assert',
       handled: 'covered' as const })))];
   }
-  // Something come to be known (the journal's, noted) or a spell or art had (its line: "learns").
-  private static learned(changes: readonly Change[], members: Set<string>): ActConsequence[] {
-    return [...this.came(changes, 'assert', 'knows', members), ...this.came(changes, 'assert', 'learned', members)]
-      .map(c => ({ kind: 'learned' as const, who: c.call.args[0]!, what: c.call.args[1]!,
-        handled: 'covered' as const }));
+  // Something come to be known (the journal's, noted), or a spell or art had: covered by its lesson's line (a learn
+  // event of the member it was taught to, of that ability: CombatPresenter's "learns") or by the act's own words naming
+  // it; else the engine's to tell (a wonder's lesson had been assumed told: OR-8575).
+  private static learned(changes: readonly Change[], members: Set<string>, after: World,
+    act: { combat: readonly CombatEvent[]; said: ReadonlySet<string> }): ActConsequence[] {
+    const lessons = new Set(act.combat.flatMap(e => e.type === 'learn' && e.visibility !== 'private' ? [`${e.target}:${e.detail}`] : []));
+    return [...this.came(changes, 'assert', 'knows', members).map(c => ({ kind: 'learned' as const,
+      who: c.call.args[0]!, what: c.call.args[1]!, handled: 'covered' as const })),
+    ...this.came(changes, 'assert', 'learned', members).map(c => {
+      const [who, what] = c.call.args as [string, string];
+      const body = after.module.entities.find(e => e.id === who)?.creatureId ?? who;
+      const said = act.said.has(what) || lessons.has(`${body}:${what}`) || lessons.has(`${who}:${what}`);
+      return said ? { kind: 'learned' as const, who, what, handled: 'covered' as const } : { kind: 'learned' as const,
+        who, what, name: ObservationText.label(after, what), owner: ObservationText.label(after, who),
+        handled: 'told' as const };
+    })];
   }
   // The company come somewhere: covered by the place it comes to (the arrival's own telling).
   private static moved(changes: readonly Change[], company: string): ActConsequence[] {

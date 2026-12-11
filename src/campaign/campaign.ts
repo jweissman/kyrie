@@ -355,7 +355,7 @@ export class Campaign implements WatchHost {
     const after = this.world;
     if (action.resolve) { this.encounter++; }
     this.updateOutcome();
-    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, said: ActConsequences.said(action, success) }),
+    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, ...ActConsequences.words(action, success) }),
       changes: CampaignTick.diff(before, after), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };

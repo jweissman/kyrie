@@ -148,6 +148,12 @@ export class ConsequencePolicy {
       case 'quantity': return consequences.some(c => ActConsequences.held(c) && c.of === args[1]) ? 'told' : 'silent';
       case 'memberOf': return consequences.some(c => (c.kind === 'joined' || c.kind === 'parted') && c.who === args[0])
         ? 'told' : 'silent';
+      // Whoever joins or leaves, told by the engine (or its own line), else as the act's bookkeeping (merged).
+      case 'travelsWith': return consequences.some(c => (c.kind === 'joined' || c.kind === 'parted') && c.who === args[0])
+        ? 'told' : undefined;
+      // A spell or art the engine tells (no lesson's line said it), else the kernel's, witnessed by that line.
+      case 'learned': return consequences.some(c => c.kind === 'learned' && c.handled === 'told' && c.who === args[0]
+        && c.what === args[1]) ? 'told' : undefined;
       case 'state': return consequences.some(c => c.kind === 'opened') ? 'told' : 'covered';
       case 'at': return args[0] === company ? 'covered' : things.some(c => c.item === args[0]) ? 'merged' : 'silent';
       default: return undefined;

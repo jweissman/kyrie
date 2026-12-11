@@ -2001,6 +2001,7 @@
     "test/small/item-variation-says.test.ts": 295,
     "test/small/joined-check-held.test.ts": 440,
     "test/small/joined-check.test.ts": 2394,
+    "test/small/joining-and-lessons-told.test.ts": 1349,
     "test/small/country-checked.test.ts": 2390,
     "test/small/ledger-restore.test.ts": 1056,
     "test/small/populate-newcomers.test.ts": 1147,
