@@ -4,6 +4,7 @@ import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-continuity';
 import { Undertakings } from './undertakings';
+import { EntityIndex, Spatial } from 'kyr-lang';
 
 // Standing in the dark with a light carried and not lit, lighting it is the aim's step, gold: the way on is not seen
 // until it is, so no lead is had there (the owner, 13 December, OR-8551: on tazegoze the deep's aim led down the stair
@@ -18,10 +19,17 @@ export class AimKindle {
     // into the dark has its light gilded already, by the glance's reading (why 'dark': test/small/dark-first).
     const held = Undertakings.held(campaign).length > 0 && !Undertakings.followed(campaign);
     const light = held ? at.cands.find(c => c.kind === 'light' && !c.held) : undefined;
-    if (!light || !screen.dark) { return undefined; }
+    if (!light || !screen.dark || !AimKindle.within(campaign, screen.place.id)) { return undefined; }
     const rest = at.acts.filter(a => a.choice !== light.choice).map(a => AimKindle.plain(a));
     return { acts: Promotion.continued([Promotion.gild(light), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: light.choice, said: AimKindle.said } };
+  }
+  // Whether the dark stands within a place a held aim names (its site, its room), never the country it is all in: only
+  // there does the aim's way go on into it. An opening's confinement (the hole, the ravine's scree, the undercroft) is no
+  // part of the errand the life holds, and its light is the senses' to find, not the errand's gold.
+  private static within(campaign: Campaign, here: string): boolean {
+    const held = new Set(Undertakings.aimed(campaign).held), byId = EntityIndex.of(campaign.module.entities).byId;
+    return Spatial.ancestry(byId, here).some(e => !['plane', 'region'].includes(e.space?.kind ?? '') && held.has(e.id));
   }
   // Not the aim's: its own undertaking's mark taken off (as AimContinuity's plain).
   private static plain(a: Promoted): Promoted {
