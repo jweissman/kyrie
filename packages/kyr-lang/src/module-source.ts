@@ -145,6 +145,17 @@ export class ModuleSource {
     return [ModuleSource.line({ ...t.once ? { field: { field: 'action' as const, value: action } } : { action },
       kyr: kyr.join('\n'), provenance })];
   }
+  // Declarations a generator writes on one line (`Initially Assert a(x). Initially Set b(x) to 3.`), as that one line
+  // (DeclaredLines.several): each its value, the first carrying the line's Kyr, so every line after keeps its number.
+  static sharing(ds: readonly Declared[]): string {
+    const kyr = ds.map((d, i) => i ? DeclaredLines.kyr(d).trim() : DeclaredLines.kyr(d)).join(' ');
+    return ModuleSource.asText ? kyr : DeclaredLines.several(ds.map((d, i) => i ? { ...d, kyr: '', joined: true as const }
+      : { ...d, kyr }));
+  }
+  // An initial value, as the parser makes `Initially Set <name>(<args>) to <n>.`
+  static set(name: string, args: string[], n: number): Change {
+    return { kind: 'set', call: { kind: 'call', name, args }, value: { kind: 'number', value: n } } as Change;
+  }
   // A change of one fact, as the parser makes `Assert <name>(<args>).` (or Retract).
   static change(kind: 'assert' | 'retract', name: string, ...args: string[]): Change {
     return { kind, call: { kind: 'call', name, args } };

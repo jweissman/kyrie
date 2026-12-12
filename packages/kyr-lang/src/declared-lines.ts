@@ -47,13 +47,18 @@ export class DeclaredLines {
   // What a declaration stands for, as Kyr: its own, or a fact's written now (see fact).
   static kyr(d: Declared): string {
     if (d.kyr !== undefined) { return d.kyr; }
-    const call = (d as { initial: Change }).initial.call as { name: string; args: string[] };
-    return `  Initially Assert ${call.name}(${call.args.join(', ')}).`;
+    const initial = (d as { initial: Change }).initial, call = initial.call as { name: string; args: string[] };
+    // An initial value (ModuleSource.set), or a fact.
+    const value = (initial as { value?: { kind: string; value: number } }).value;
+    return initial.kind === 'set' && value?.kind === 'number'
+      ? `  Initially Set ${call.name}(${call.args.join(', ')}) to ${value.value}.`
+      : `  Initially Assert ${call.name}(${call.args.join(', ')}).`;
   }
   // How many lines its Kyr takes, and how wide it is on them all, without writing a fact's.
   static lines(d: Declared): number { return d.joined ? 0 : d.kyr === undefined ? 1 : d.kyr.split('\n').length; }
   static width(d: Declared): number {
     if (d.kyr !== undefined) { return d.kyr.replace(/\n/g, '').length; }
+    if ((d as { initial: Change }).initial.kind === 'set') { return DeclaredLines.kyr(d).length; }
     const { name, args } = (d as { initial: Change }).initial.call as { name: string; args: string[] };
     return '  Initially Assert '.length + name.length + 2 + args.reduce((n, a) => n + a.length, 0)
       + Math.max(0, args.length - 1) * 2 + 1;

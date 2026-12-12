@@ -12,6 +12,7 @@ import zonesText from '../../data/generation/wild/zones.kyrt' with { type: 'text
 import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
 import { Vantage } from './vantage';
+import { ModuleSource } from './kyr-values';
 
 interface Kind { id: string; name: string; scene: string; ambience: string; view?: boolean; things?: Feature[] }
 interface Table {
@@ -273,20 +274,25 @@ export class RegionZones {
   // Leaving the trails: from a landmark, straight across the country to another the company has been to, quicker but
   // risked. Somewhere with a view, or someone who reads wild country, keeps you right; otherwise you may lose the
   // way. Lost, running water leads to the crossing, and casting about finds the edge again, in time.
+  private static readonly provenance = { generator: 'region-zones', construct: 'Initially' };
   private static astray(zone: Wilds, region: Region, marks: Landmark[]): string[] {
     const z = zone.id, t = this.table[zone.wild], name = zone.naming.name;
     const land = RegionGeography.atlas(region).land;
     const joined = new Set(this.tree(land, marks).map(([a, b]) => [a.id, b.id].sort().join('|')));
     // Straight across is about three-quarters of the way round by the trails, and is risked.
+    // Each pair's two facts on its one line, as values (ModuleSource.sharing).
     const across = marks.flatMap(a => marks.filter(b => b !== a && !joined.has([a.id, b.id].sort().join('|')))
-      .map(b => `  Initially Assert ${z}_across(${a.id}, ${b.id}). Initially Set ${z}_span(${a.id}, ${b.id}) to ${Math.max(3, Terrain.distance(land, a.cell, b.cell) * 3)}.`));
+      .map(b => ModuleSource.sharing([
+        { initial: ModuleSource.change('assert', `${z}_across`, a.id, b.id), provenance: this.provenance },
+        { initial: ModuleSource.set(`${z}_span`, [a.id, b.id], Math.max(3, Terrain.distance(land, a.cell, b.cell) * 3)),
+          provenance: this.provenance }])));
     const water = marks.find(l => l.water), edge = marks[0]!;
     const at = { z, zone: name, lostname: this.fill(t.lost.name, { zone: name }),
       lostscene: this.fill(t.lost.scene, { zone: name }), guided: t.lost.guided, astray: t.lost.astray,
       edge: edge.id, edgename: edge.name,
       ...water ? { water: water.id, watername: water.name, stream: water.water! } : {} };
     // Its paths are ways the company can set out along, as if it had walked them (leadsVia).
-    const paths = this.passages(region, zone).map(w => `  Initially Assert leadsVia(${z}_mapped, ${w}).`);
+    const paths = this.passages(region, zone).map(w => ModuleSource.asserted(this.provenance, 'leadsVia', `${z}_mapped`, w));
     return [...this.section('lost', at), ...paths, ...this.section('heading', at), ...across, ...this.section('strike', at), ...water ? this.section('water', at) : []];
   }
   static readonly named: Record<Wild, Record<'edge' | 'deep' | 'heart', string>> = {
