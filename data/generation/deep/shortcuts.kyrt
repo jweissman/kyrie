@@ -2,7 +2,7 @@
 // A Kyr template (see src/world/kyr-template.ts), written for each level below a deep site's first (see
 // src/world/deep/deep-shortcuts.ts, which finds the room it serves and the gear that must be working first). {id} is
 // the thing made, {known} what knowing the way is, {room} the room it hangs into, {site} the site's way in; {told},
-// {thing}, {unmade}, {made}, {make} and {way} its words, {!kind} and {!minutes} the way's; {needs} what making it needs,
+// {thing}, {unmade}, {made}, {make} and {way} its words, {kind} and {minutes} the way's; {needs} what making it needs,
 // consumes, or waits on, as Kyr.
 --- shortcut
   Discovery {known} "{told}".
@@ -14,4 +14,4 @@
   Observe {id}_made at {room} when state({id}, made) and not knows(party, {known}) "{told}" teaches {known}.
   // Made, it secures the room it hangs into: a staging point gone down to from above in one act (Descents).
   Initially Assert securedBy({id}, {room}). Initially Assert secureWhen({id}, made).
-  Passage {id}_way "{way}" is {!kind} between {site} and {room} taking {!minutes} minutes hidden until {known}.
+  Passage {id}_way "{way}" is {kind} between {site} and {room} taking {minutes} minutes hidden until {known}.

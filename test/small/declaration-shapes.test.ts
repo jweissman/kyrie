@@ -45,10 +45,8 @@ describe('a declaration filled from its shape', () => {
     expect(differ).toEqual([]);
     expect(texts).toBeGreaterThan(20);
     // Shapes became known, and were filled in the second country (fewer since a template's sections are filled as
-    // values, never parsed: TemplateShapes, OR-1900; 268 on 28 November). Fewer filled since the country's writers
-    // hand nearly all their declarations as values (OR-8360, 14 December: 100 here, where it had been over 1000):
-    // what is left as text is the country's head, its own kinds and the reference town's own lines.
+    // values, never parsed: TemplateShapes, OR-1900; 268 on 28 November).
     expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(200);
-    expect(filled).toBeGreaterThan(50);
+    expect(filled).toBeGreaterThan(1000);
   }, 60000);
 });

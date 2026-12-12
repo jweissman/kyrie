@@ -17,13 +17,13 @@
     State turning "{turning}".
     Change free "{free}" from seized to turning needing brawn or crowbar.
   }
-  Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes opening when state({gear}, turning) "{shut}".
+  Passage {id} "{name}" is {kind} between {a} and {b} taking {minutes} minutes opening when state({gear}, turning) "{shut}".
   Passage {id}_chain "{climb}" is climb between {a} and {b} taking 10 minutes needing climbing or rope.
   // Set working, the gear secures the foot of its way: a staging point gone down to from above in one act
   // (Descents), while it turns.
   Initially Assert securedBy({gear}, {b}). Initially Assert secureWhen({gear}, turning).
 --- seal
-  Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes.
+  Passage {id} "{name}" is {kind} between {a} and {b} taking {minutes} minutes.
   Thing {wall} "{thing}" on {id} {
     State standing blocking "{standing}".
     State broken "{broken}".
@@ -57,7 +57,7 @@
   Initially Set deepWater({level}) to 12.
   Relation {level}_dry().
 --- drownedway
-  Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes opening when deepWater({level}) == 0 "{flooded}".
+  Passage {id} "{name}" is {kind} between {a} and {b} taking {minutes} minutes opening when deepWater({level}) == 0 "{flooded}".
 --- drownedarrival
   Observe {level}_deep at {arrival} when deepWater({level}) > 6 "{deep}".
   Observe {level}_going at {arrival} when deepWater({level}) > 0 and deepWater({level}) <= 6 "{going}".
