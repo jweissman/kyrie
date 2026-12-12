@@ -746,6 +746,19 @@ Feature: Architecture and layers
       (mere and wren had moved under slices 1 and 2 before the pad: those two slices' files parted elsewhere there).
       Text on s0 162 -> 111. Left: origin.kyr (40) and arrival.kyr (11), the towns' Persons (15) and the works'
       denned Persons, the deep's own lines, the borders' notices (Discovery and leadsTo, filled as a template's parts)
+    Note: slice 4 (15 Dec, lang-1215): every townsperson and denned beast a Person value (ModuleSource.person, of
+      PersonParts: each part's word, of which its field and its Kyr twin are both made); the borders' notices (a
+      Discovery with its Sources, its leadsTo a fact), each site's Milestone, the sky a Thing with its states, the
+      threads' Measure, the rovers' and meetings' Relations; a template's capability Entity filled from its shape and
+      read with the module's own kinds (DeclaredValues.capabilities). Text on s0 111 -> 55; read back (world) 61 -> 50
+    Note: slice 5 (15 Dec, lang-1215): the origin's module and the arrival as values. The author's Kyr is filled as
+      before, and each run of its declarations is made from the template's shape (KyrTemplates.runs); the prologue and
+      the inn's Place are values too, and an opening's after-words are still text. Text on s0 55 -> 4. What is left is
+      the deep's Riddle and Stage, with the two lines that share their template section; by design they are read where
+      they were written, since a riddle keeps its span. Values equal the text path, and every world is main's module and
+      canonical game, on the nine seeds; across the other origins too, but for kin, whose saved definition keeps its
+      origin's sites, which now name their generator, not a line and column. Left: the text writer and its parse and
+      cache path deleted, and the fresh start measured again
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

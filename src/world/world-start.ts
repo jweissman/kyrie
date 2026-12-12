@@ -70,6 +70,7 @@ export class WorldStart {
     if (!arrival) { return; }
     at.files[`${at.root}/arrival/module.json`] = JSON.stringify(arrival.manifest);
     at.files[`${at.root}/arrival/arrival.kyr`] = arrival.source;
+    if (arrival.ir) { at.files[`${at.root}/arrival/arrival.kyr.ir.json`] = arrival.ir; }
     at.modules.push({ id: 'arrival', bundle: `${at.root}/arrival/module.json`, imports: arrival.imports });
   }
 }

@@ -64,6 +64,17 @@ export class KyrTemplates {
   static declared(lines: string[], values: Record<string, string>, generator: string): string[] {
     return ModuleSource.filled(lines, values, this.fill(lines, values), { generator, construct: 'template' });
   }
+  // Lines declared so in runs (an author's whole module: an origin's, its prologue's): each run of declarations
+  // declared, the comments and blank lines between them kept as they are, so that every line keeps its number.
+  static runs(lines: string[], values: Record<string, string>, generator: string): string[] {
+    const runs: string[][] = [];
+    for (const l of lines) {
+      const last = runs.at(-1);
+      if (last && this.apart(last[0]!) === this.apart(l)) { last.push(l); } else { runs.push([l]); }
+    }
+    return runs.flatMap(run => this.apart(run[0]!) ? this.fill(run, values) : this.declared(run, values, generator));
+  }
+  private static apart(line: string): boolean { return /^\s*(\/\/.*)?$/.test(line); }
   // A group's lines in the order written, of the sections whose condition the values meet.
   static met(template: KyrTemplate, group: string, values: Record<string, string>): string[] {
     return template.sections.filter(s => s.group === group && (!s.when || values[s.when])

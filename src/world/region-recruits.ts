@@ -6,6 +6,7 @@ import type { Contact, Region, Settlement } from './region-writer';
 import travellers from '../../data/generation/scenes/travellers.json';
 import text from '../../data/generation/scenes/travellers.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
+import { ModuleSource } from './kyr-values';
 import { RegionKey } from './region-key';
 
 // Who in a generated region would go along with a company: the traveller at each inn, whose calling is a class (a
@@ -20,6 +21,7 @@ export class RegionRecruits {
   // the author's (data/generation/scenes/travellers.json).
   static readonly table = travellers as { callings: Record<string, { class: string; brings: string }>;
     near: Record<string, string[]>; passing: string; hire: string; hiring: string };
+  static readonly file = 'arrival.kyr';
   static readonly classes: Record<string, string> = Object.fromEntries(Object.entries(this.table.callings)
     .map(([k, v]) => [k, v.class]));
   static readonly near = this.table.near;
@@ -51,15 +53,18 @@ export class RegionRecruits {
       return c.concern ? `${c.member} came because ${who}, sent word of ${c.concern}.`
         : `${c.member} came to see ${who}, an old friend.`;
     });
-    const alone = company.size === 1 ? this.alone(region, town, imports) : [];
+    const alone = company.size === 1 ? ModuleSource.written(() => this.alone(region, town, imports)) : [];
     if (!said.length && !alone.length) { return undefined; }
     const names = Object.keys(imports), places = ['start', 'inn'];
-    const source = [...this.lines('arrival'), ...names.filter(n => n !== 'party' && !places.includes(n))
-      .flatMap(name => this.lines('contact', { name })),
-    ...said.length ? this.lines('told', { said: JSON.stringify(said.join(' ')) }) : [],
-    ...alone, ...this.lines('end')].join('\n');
-    return { source, imports, manifest: { version: 1, source: 'arrival.kyr', rules: ['world'], globals: ['party'],
-      imports: names, roles: Object.fromEntries(names.map(n => [n, { type: places.includes(n) ? 'place' : 'group' }])) } };
+    // Its declarations as values beside its text (arrival.kyr.ir.json, which its manifest names: ModuleSource).
+    const { text, source } = ModuleSource.parted(this.file, ModuleSource.written(() => [...this.lines('arrival'),
+      ...names.filter(n => n !== 'party' && !places.includes(n)).flatMap(name => this.lines('contact', { name })),
+      ...said.length ? this.lines('told', { said: JSON.stringify(said.join(' ')) }) : [], ...alone,
+      ...this.lines('end')]));
+    const ir = source.declared.length ? JSON.stringify(source) : undefined;
+    return { source: text.join('\n'), imports, ...ir ? { ir } : {}, manifest: { version: 1, source: this.file,
+      rules: ['world'], globals: ['party'], imports: names, ...ir ? { ir: { [this.file]: `${this.file}.ir.json` } } : {},
+      roles: Object.fromEntries(names.map(n => [n, { type: places.includes(n) ? 'place' : 'group' }])) } };
   }
   // One who comes alone knows before they set out who at the inn of the town they begin in is looking for work, by
   // name, and its keeper says so there, in the telling of the room, until that one has been asked: a lone mage, thief
@@ -81,8 +86,14 @@ export class RegionRecruits {
     return [...known, ...this.lines('hiring', { hiring: JSON.stringify(this.table.hiring) })];
   }
   // A group of the template, filled: lines of a module written whole (the arrival's).
+  // A group's lines filled: its declarations as values (KyrTemplates.declared, OR-8067), the module's head and its
+  // closing brace as their text (as ScenarioWord's).
   private static lines(group: string, values: Record<string, string> = {}): string[] {
-    return KyrTemplates.fill(this.template.sections.filter(s => s.group === group).flatMap(s => s.lines), values);
+    const lines = this.template.sections.filter(s => s.group === group).flatMap(s => s.lines);
+    const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.at(-1)?.trim() === '}' ? 1 : 0;
+    return [...KyrTemplates.fill(lines.slice(0, head), values),
+      ...KyrTemplates.declared(lines.slice(head, lines.length - end), values, `arrival ${group}`),
+      ...KyrTemplates.fill(lines.slice(lines.length - end), values)];
   }
   // Whether one of a people may follow a calling.
   static allows(ancestry: string, calling: string): boolean {

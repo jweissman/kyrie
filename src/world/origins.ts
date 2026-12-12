@@ -16,6 +16,7 @@ import tables from '../../data/origins/tables.json';
 import arrivals from '../../data/origins/wanderer/arrivals.json';
 import incidents from '../../data/origins/wanderer/incident.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
+import { ModuleSource } from './kyr-values';
 import { OriginPrologue } from './origin-prologue';
 import { SettlementWriter } from './settlement-writer';
 import { RegionUndertown } from './region-undertown';
@@ -140,28 +141,48 @@ export class Origins {
     const bound = this.bind(o.manifest.binder, at.region, at.placements);
     if (!bound) { return undefined; }
     const values = { ...bound.values, protagonist: Origins.said(at.protagonist) };
-    const prologue = this.prologue(bound, at.region, this.meeting(at.region, o.manifest.id, at.life));
+    const prologue = ModuleSource.written(() => this.prologue(bound, at.region,
+      this.meeting(at.region, o.manifest.id, at.life)));
     if (prologue) { bound.imports.inn = prologue.inn; }
     const surveyed = this.surveyed(o.manifest, bound, at.region);
     const names = Object.keys(bound.imports), dir = `${at.root}/origin`;
+    const written = ModuleSource.written(() => this.declared(o, values, at.opening, { bound, prologue, surveyed }));
+    const { text, source } = ModuleSource.parted('origin.kyr', written);
+    at.files[`${dir}/origin.kyr`] = text.join('\n');
+    if (source.declared.length) { at.files[`${dir}/origin.kyr.ir.json`] = JSON.stringify(source); }
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'origin.kyr', rules: ['world'],
+      ...source.declared.length ? { ir: { 'origin.kyr': 'origin.kyr.ir.json' } } : {},
       globals: ['party'], imports: ['party', ...names], ...o.manifest.experience ? { experience: o.manifest.experience } : {},
       // A relation imported (KX-03: the gate's letThrough) is bound by its name, and is no entity to hold a role to.
       roles: Object.fromEntries([['party', { type: 'group' }],
         ...names.filter(n => bound.imports[n]![1] !== 'relation').map(n => [n, { type: bound.imports[n]![1] }])]) });
-    // The inn, wherever whoever was met on the road goes on to or the origin's aim sends the company, is the origin's
-    // once, however many ask for it.
-    const more = at.opening ? StockOpenings.after(at.opening, o.manifest.id, values) : [];
-    const lines = [...bound.imports.inn ? ['  Place inn "the inn" is room.'] : [], ...prologue?.lines ?? [], ...more,
-      ...surveyed];
-    // A life begun elsewhere first knows nothing yet of what its origin begins knowing: it learns it as it is told
-    // (an opening's after-template teaches it), not under the fallen roof of the opening.
-    const filled = this.fill(o.source, values);
-    const source = more.length ? filled.replace(/Initially Assert knows\(party, \w+\)\.\s*/g, '') : filled;
-    at.files[`${dir}/origin.kyr`] = lines.length ? source.replace(/\}\s*$/, `${lines.join('\n')}\n}\n`) : source;
     return { request: { id: 'origin', bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, bound.imports[n]![0]])) } },
     start: bound.start, coin: o.manifest.coin ?? 10 };
+  }
+  // The origin's module as its writer's lines (OR-8067): the author's Kyr filled as Origins.fill fills it (each word in
+  // as it is, and a word's own words filled once more), each of its declarations a value where it is one
+  // (KyrTemplates.declared), its head and its closing brace their text; the prologue, an opening's after-words and the
+  // surveyor's stair before that brace. A word that is its line's whole (`{incident}`, `{out}`: lines of Kyr) is put in
+  // first, as its lines.
+  private static declared(o: Loaded, values: Record<string, string>, opening: StockOpening | undefined,
+    at: { bound: Bound; prologue?: { lines: string[] }; surveyed: string[] }): string[] {
+    const filled = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, this.fill(v, values, 1)]));
+    let text = o.source.replace(/^\{(\w+)\}$/gm, (whole, key: string) => filled[key] ?? whole);
+    const more = opening ? StockOpenings.after(opening, o.manifest.id, values) : [];
+    // A life begun elsewhere first knows nothing yet of what its origin begins knowing: it learns it as it is told
+    // (an opening's after-template teaches it), not under the fallen roof of the opening.
+    if (more.length) { text = text.replace(/Initially Assert knows\(party, (?:\w+|\{\w+\})\)\.\s*/g, ''); }
+    const lines = text.replace(/\n?\}\s*$/, '').split('\n'), head = lines[0]!;
+    // (A template's words are named in small letters alone: any other is put in here, as it is.)
+    const body = lines.slice(1).map(l => l.replace(/\{(\w+)\}/g, (whole, key: string) =>
+      filled[key] === undefined ? whole : /^[a-z]+$/.test(key) ? `{!${key}}` : filled[key]));
+    // The inn, wherever whoever was met on the road goes on to or the origin's aim sends the company, is the origin's
+    // once, however many ask for it.
+    return [this.fill(head, values), ...KyrTemplates.runs(body, filled, `origin ${o.manifest.id}`),
+      ...at.bound.imports.inn ? [ModuleSource.place({ generator: 'origins', construct: 'Place' },
+        { id: 'inn', name: 'the inn', kind: 'room' })] : [], ...at.prologue?.lines ?? [], ...more, ...at.surveyed,
+      '}', ''];
   }
   // A life begun outside the reference game's country is sent across the hex (the drover's ruts, the makers' works,
   // the next town), where no way is drawn while no map is carried (the owner, 2 December: "openings stay in the hex
@@ -214,9 +235,9 @@ export class Origins {
   // review's A12).
   static said(name: string): string { return name.replace(/[{}]/g, '').replace(/["\\]/g, '\\$&'); }
   // Template words are filled in before the module is read; anything else in braces is the module's own.
-  private static fill(text: string, values: Record<string, string>): string {
+  private static fill(text: string, values: Record<string, string>, passes = 2): string {
     let out = text;
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < passes; pass++) {
       out = out.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole);
     }
     return out;

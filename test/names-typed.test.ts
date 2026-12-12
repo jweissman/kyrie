@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
+import { ModuleSource } from 'kyr-lang';
 
 // A name the player types goes into the world as a name, never as Kyr (the architecture review's A12, from its probe
 // persist-name-injection: Wen"na and Back\slash broke Begin, {creditor} named an entity, and {homename} was filled in
@@ -21,7 +22,9 @@ describe('a name typed at Begin', () => {
     for (const name of ['Wen"na', '{homename}']) {
       const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared, { origin: 'order',
         party: [{ name, raceId: 'human', classId: 'warrior' }] });
-      const origin = await w.source.read(w.source.resolve('world-thorn/origin/origin.kyr'));
+      // (As its writer wrote it: what was declared beside it as values put back as its Kyr, ModuleSource.whole.)
+      const read = (f: string) => w.source.read(w.source.resolve(`world-thorn/origin/${f}`));
+      const origin = ModuleSource.whole(await read('origin.kyr'), JSON.parse(await read('origin.kyr.ir.json')));
       expect(origin).not.toContain('{homename}');
       expect(origin).not.toContain('Wen"na');
       expect(PlaySession.start(w.path, 'thorn', w.source)).rejects.toThrow('may not have braces, quotes or a backslash');
