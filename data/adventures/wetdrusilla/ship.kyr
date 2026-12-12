@@ -24,11 +24,9 @@ Module wetdrusilla "Wet Drusilla" {
     says "The Steady comes up as it came the day before, like a hand under a blanket. The plank is hauled in, the sail drops, and the Magnanimous slides back and away until it is a toy on its side in the glare. Ahead the sand begins to heave in long pale ranks." {
     Set leg() to 3. Assert state(plank_t, stowed).
   }
-  Rule anchor_in_bowl heard within mary when leg() == 3 and day(clock) == 2 and hour(clock) >= 17 and not anchored(party) once
+  Rule anchor_in_bowl heard within mary when leg() == 3 and day(clock) == 2 and hour(clock) >= 17 once
     says "In the late light the Captain swings the Mary into a bowl between three dunes, and drops the sand-anchor, and furls. 'Not a step further till dawn,' she says. 'You'll hear why.'" {
-    Assert anchored(party).
   }
-  Relation anchored(group).
   Rule reach_silver when leg() == 3 and day(clock) >= 3 and hour(clock) >= 5 and within(party, mary)
     says "Before dawn the Mary is under way again, in the cold, on a wind that has turned round and blows from the Silver. The dunes fall away behind. The sand goes white. Then the runners stop hissing, and the sound under the keel is a flat small ticking like a clock, and the light comes up." teaches silver_seen {
     Set leg() to 4. Assert state(silver_ladder_t, dropped). Assert state(dune_ladder_t, stowed).
