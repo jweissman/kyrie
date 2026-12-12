@@ -29,9 +29,10 @@ export class ReadoutReads {
   static readonly counted = { held: 0, workedOut: 0 };
   private static readonly open: Open[] = [];
   // Each reading kept by its key, with the module it was read of (a reading of another module's world is none), in
-  // the caches' one budget (OR-7971): a few hundred bytes each, the lately asked kept.
+  // the caches' one budget (OR-7971): the lately asked kept, eight at most. A reading's value is a place's whole view,
+  // far more than its weight says; 256 had held a walk's every place (OR-8641).
   private static readonly kept = Caches.make<string, { module: Module; kept: ReadoutKept<unknown> }>({
-    name: 'readout readings', layer: 'runtime', scope: 'process', weigh: this.weighed, most: 256 });
+    name: 'readout readings', layer: 'runtime', scope: 'process', weigh: this.weighed, most: 8 });
   // A kept reading's weight: its names, stamps and parts, a few hundred bytes (its value is the frame's own).
   private static weighed(this: void): number { return 512; }
   // The creatures by id, for the list of them last indexed (one list for a store's revision: CreatureStore.live).
