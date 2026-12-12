@@ -32,6 +32,7 @@ import { Expressions } from '../rules/expressions';
 import { Persona } from '../ports/persona';
 import { Installed } from '../ports/installed';
 import { GenerationSetting } from './generation-setting';
+import { FantasyCreatures } from './fantasy-creatures';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
 // signs, and how its creatures and arms look as they come at the company (data/catalog/telegraphs.json); and the
@@ -59,6 +60,9 @@ export class SettingInstall {
     Installed.provide('generation', { tables: SettingInstall.generationTables,
       templates: SettingInstall.generationTemplates });
     Persona.give(GenerationSetting.tables, GenerationSetting.templates.persona as Record<string, unknown>);
+    // And how the content makes a creature of the fantasy rules (src/ports/creatures.ts: the lead's decision of 15
+    // December, OR-8590), given here for the same reason.
+    Installed.provide('creatures', FantasyCreatures.domain);
   }
   private static generationTables(this: void): Record<string, unknown> { return GenerationSetting.tables; }
   private static generationTemplates(this: void): Record<string, unknown> { return GenerationSetting.templates; }

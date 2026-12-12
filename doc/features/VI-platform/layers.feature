@@ -1118,14 +1118,16 @@ Feature: Architecture and layers
       287 -> 268 files (canon 14 -> 13, the generation setting and the loot tables out; data 66 -> 48). The
       bestiary's port asks whether an id is a kind and its own id (Bestiary.isSpecies, resolve): summoning, the voice's
       context, the encyclopedia's entry and content's species read it; canon-ports' resolution 8 -> 1, canon-reads
-      player 5 -> 0 and runtime 134 -> 131, layers 22 -> 19. Left: the closure's 13 canon files, reached through
-      content.ts (Canon's ancestries, playable peoples and items' resolve; CanonRuntime's statuses, abilities, wielded
-      arms; CanonValidation.assert; TraitGrants), the item catalog and the gathered modifiers (CanonRuntime: items,
-      passives). That is a design question, not a port per read: Content is the fantasy rules' creature generator (a
-      creature from a people, a calling, traits and spells), so either a creatures port the setting answers (make,
-      statuses, arena) with the runtime keeping the generic Creature, or Content moved into the setting and the campaign
-      asking it through one; CanonRuntime likewise is the catalog lowered for play, an items port on the installation
-      (OR-8590's CatalogPort as written)
+      player 5 -> 0 and runtime 134 -> 131, layers 22 -> 19. Decided by the lead (15 December): the setting answers a
+      CreaturesPort and the runtime keeps the generic Creature, since SRD/Orsino is an installable domain beside the
+      kernel (AGENTS.md, Layers) and a port leaves content.ts's callers unchanged while its fantasy reads go behind it.
+      Done: src/ports/creatures.ts (a people, the playable peoples, the statuses and abilities as a fight resolves them,
+      the arms sized to a body, the catalogs' check, a creature's traits, formations and granted abilities), answered by
+      FantasyCreatures (src/canon/fantasy-creatures.ts, from the canon, CanonRuntime, CanonValidation and TraitGrants)
+      and given at boot by SettingInstall; content.ts imports no src/canon (test/small/creatures-port). canon-ports 4 ->
+      0, canon-reads runtime 131 -> 127, layers 19 -> 15, the campaign's closure 268 -> 251 files (canon 13 -> 8, data
+      48 -> 36). Next: CanonRuntime's items (the item catalog) and passives (the gathered modifiers) behind a
+      CatalogPort, the closure's last canon files
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

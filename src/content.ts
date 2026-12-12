@@ -8,10 +8,8 @@ import type { DeemValue } from 'deem';
 import { Expressions } from './rules/expressions';
 import { Effects } from './effects';
 import type { ArenaAbility, VocabularyContext } from 'kyr-lang';
-import { Canon } from './canon/canon';
-import { CanonRuntime } from './canon/canon-runtime';
-import { TraitGrants } from './canon/trait-grants';
-import { CanonValidation } from './canon/canon-validation';
+import { Creatures } from './ports/creatures';
+import type { Condition } from './rules/catalog-schema';
 import { Vocabularies } from './ports/vocabulary';
 import { CreatureSchema, type Attribute, type Creature } from './creature';
 import { CombatProjection } from './combat-projection';
@@ -80,15 +78,16 @@ export class Content {
   static readonly classes: Record<string, { name: string; playable?: boolean }> = { ...Callings.table() };
   // A people or a kind of creature by its id, as the catalogs have it now (an adventure's own species among them).
   static race(catalog: ItemCatalog, id: string): { name: string; classes?: string[]; playable?: boolean } | undefined {
-    return Canon.ancestries[id] ?? (catalog.isBody(id) ? catalog.creature(id) : undefined);
+    return Creatures.ancestry(id) ?? (catalog.isBody(id) ? catalog.creature(id) : undefined);
   }
   static readonly playableClasses = Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
-  static readonly playableRaces = Object.entries(Canon.ancestries).filter(([, a]) => a.playable).map(([id]) => id);
-  static readonly statuses = CanonRuntime.statusTable();
+  // The peoples a life may be begun as, and every condition as a fight resolves it: the installation's.
+  static get playableRaces(): string[] { return Creatures.playable; }
+  static get statuses(): Record<string, Condition> { return Creatures.statuses; }
   // Every ability as the fight resolves it, made when first asked for: made as the module was loaded, it had parsed the
   // fantasy rules' verbs at the engine's start, 0.2 s of the worker's before the title's first question (OR-1138).
   // The same list at every asking.
-  static get abilities(): ArenaAbility[] { return CanonRuntime.arena(); }
+  static get abilities(): ArenaAbility[] { return Creatures.abilities; }
   // One of them by id, the first of it, as find would give it: indexed once (a fight's tactics had searched the four
   // hundred for every command they weighed).
   static ability(id: string): ArenaAbility | undefined {
@@ -132,7 +131,7 @@ export class Content {
   private static checked = false;
   static validate() {
     if (Content.checked) { return; }
-    CanonValidation.assert();
+    Creatures.validate();
     const ids = Content.abilities.map(a => a.id);
     for (const ability of Content.abilities) {
       for (const effect of ability.effects) {
@@ -220,7 +219,7 @@ export class Content {
       context.population ? { population: context.population } : {}).raceId as string, CreatureVariants.borne(context));
     const species = catalog.isBody(raceId);
     if (species && context.classId !== undefined) { throw new Error(`${id}: ${Creation.a(raceId)} is a species and takes no class`); }
-    const ancestry = Canon.ancestries[raceId];
+    const ancestry = Creatures.ancestry(raceId);
     const classId = species ? undefined : Creation.classId(context.classId
       ?? stream('class').pick(ancestry!.classes.filter(c => Callings.of(c)?.adventuring !== false
         && Callings.of(c)?.drawn !== false)));
@@ -250,9 +249,9 @@ export class Content {
     for (const key of CreatureSchema.attributes) {
       if (context[key] !== undefined) { creature.base[key] = context[key]!; }
     }
-    creature.traits = [...new Set([...chassis.traits, ...TraitGrants.choose(creature, context.traits, stream('traits')),
-      ...TraitGrants.formations(context.formations), ...Content.borne(creature, context)])];
-    const granted = TraitGrants.abilities(creature, { spells: context.spells, prepared: context.prepared }, stream('spells'));
+    creature.traits = [...new Set([...chassis.traits, ...Creatures.traits(creature, context.traits, stream('traits')),
+      ...Creatures.formations(context.formations), ...Content.borne(creature, context)])];
+    const granted = Creatures.granted(creature, { spells: context.spells, prepared: context.prepared }, stream('spells'));
     creature.base.abilities = [...new Set([...chassis.abilities, ...granted,
       ...context.abilities ?? []])].filter(a => Creation.executable(a));
     // What its stat block's expressions read as it is made: its level, and the company it is made to meet.
@@ -309,12 +308,12 @@ export class Content {
     const inventory = creature.state.inventory ??= [];
     for (const [choice, table] of [[context.weapon, chassis.weapons], [context.armor, chassis.armor]] as const) {
       // A weapon or armour the author gave the person replaces the draw from the class's table.
-    const authored = (context.gear ?? []).map(g => Canon.resolve('items', g))
+    const authored = (context.gear ?? []).map(g => catalog.itemId(g))
       .find(g => {
         const item = catalog.find(g);
         return table === chassis.weapons ? !!item?.weapon && !!item.slot : !!item?.armor;
       });
-    const kind = (choice && CanonRuntime.wielded(creature.raceId, choice)) ?? authored ?? (table.length ? new Content(RandomStreams.key(this.seed, table === chassis.weapons ? 'weapon' : 'armor', randomIdentity), this.setting).pick([...table]) : undefined);
+    const kind = (choice && Creatures.wielded(creature.raceId, choice)) ?? authored ?? (table.length ? new Content(RandomStreams.key(this.seed, table === chassis.weapons ? 'weapon' : 'armor', randomIdentity), this.setting).pick([...table]) : undefined);
     if (!kind || catalog.find(kind)?.weapon?.natural) { continue; }
     if (!catalog.has(kind)) { throw new Error(`${creature.id}: unknown starting equipment ${kind}`); }
       // A background that already gave one (an outlaw's dagger) has it in hand: there is one of each kind.

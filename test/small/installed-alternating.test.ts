@@ -24,8 +24,8 @@ class Asked {
   // The fantasy rules under another name, every question put to them written down by that name; some define the
   // grey sleep besides.
   static domain(id: string, greySleep = false): InstalledDomain {
-    const parts = ['conditions', 'bodies', 'bestiary', 'materials', 'belief', 'vocabulary', 'generation', 'abilities',
-      'traits', 'callings', 'effects'] as const;
+    const parts = ['conditions', 'bodies', 'bestiary', 'materials', 'belief', 'vocabulary', 'generation', 'creatures',
+      'abilities', 'traits', 'callings', 'effects'] as const;
     const domain: Record<string, unknown> = { id };
     for (const part of parts) { domain[part] = this.spied(id, part, Installed.current()[part] as object); }
     // The rule constants are numbers, not questions: given as they are.

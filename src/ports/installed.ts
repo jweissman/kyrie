@@ -4,6 +4,7 @@ import type { BestiaryDomain } from './bestiary';
 import type { BodiesDomain } from './bodies';
 import type { CallingsDomain } from './callings';
 import type { ConditionDomain } from './conditions';
+import type { CreaturesDomain } from './creatures';
 import type { EffectDomain } from './effects';
 import type { GenerationDomain } from './generation';
 import type { MaterialsDomain } from './materials';
@@ -25,6 +26,7 @@ export interface InstalledDomain {
   readonly belief?: BeliefDomain;
   readonly vocabulary?: VocabularyDomain;
   readonly generation?: GenerationDomain;
+  readonly creatures?: CreaturesDomain;
   readonly abilities?: AbilityDomain;
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;
