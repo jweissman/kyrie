@@ -29,15 +29,16 @@ export class TemplateShapes {
   private static readonly mark = /qz(\d+)zq/g;
   private static readonly numbered = /90909(\d{4})/g;
   private static readonly base = 909090000;
-  private static readonly key = '\u0001template shapes 4\u0000';
+  private static readonly key = '\u0001template shapes 5\u0000';
   // Of each holed text, its declarations, by their lines; null where its lines are not each a declaration's own.
   static readonly known = new Map<string, Held[] | null>();
   static readonly most = 20000;
   // How many declarations were filled from their holes (what test/generated-ir reads).
   static fills = 0;
-  // Read with the module's fields (ModuleMade, CatalogParser.declare, Endings.rank, DeclarationParses.placedAt), or
-  // kept with where its line is (a relation's signature types): never declared alone.
-  private static readonly together = new Set(['localkind', 'localspecies', 'ending', 'situation', 'relation']);
+  // Read with the module's fields (ModuleMade, CatalogParser.declare, Endings.rank, DeclarationParses.placedAt): never
+  // declared alone. (A relation is declared alone, as a scene's are: a fault in its types is said by its generator,
+  // as every value's is, not by its line's column.)
+  private static readonly together = new Set(['localkind', 'localspecies', 'ending', 'situation']);
   // The declarations of lines filled from a template with these values, each over its lines (from, to), with its
   // field where it is filled from its holes; none where the lines are not each a declaration's own.
   // A piece put in as it is that is one whole string ("{!ask}") is read as a value in a string is, its words a hole;

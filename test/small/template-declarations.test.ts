@@ -5,7 +5,7 @@ import { KyrTemplates } from '../../src/world/kyr-template';
 // A template's section is read by its declarations, each kept by its own holed text with its holes numbered from the
 // first (TemplateShapes; 3 December): a section whose values are alike in one place and not in another, or that a
 // piece put in as it is varies, reads only the declarations no section had, and each field is the one its filled text
-// parses to. And a section whose only declarations not filled are read with the module's fields (a Relation) is not
+// parses to. And a section whose only declarations not filled are read with the module's fields (a local Kind) is not
 // read again plain for them (a fresh s0 had read some 350 of its 420 sections twice).
 const filled = (lines: string[], values: Record<string, string>) => ModuleSource.written(() =>
   ModuleSource.filled(lines, values, KyrTemplates.fill(lines, values), { generator: 'test', construct: 'template' }));
@@ -38,14 +38,13 @@ describe('a template section read by its declarations', () => {
     const section = of('x');
     for (const v of [a, b]) {
       const made = fields(section, v).filter(f => typeof f !== 'string');
-      expect(made).toEqual(parsed(section, v).filter(f => f.field !== 'relation'));
+      expect(made).toEqual(parsed(section, v));
     }
   });
   it('reads again only the declaration no section had', () => {
     const section = of('y');
     fields(section, a);
-    // The second section's Entity and Objective are the first's in canon; its Observe is new; its Relation is read with
-    // the module's fields, and read again for nothing.
+    // The second section's Relation, Entity and Objective are the first's in canon; its Observe is new.
     expect(reads(() => fields(section, b))).toBe(1);
     expect(reads(() => fields(section, { ...b, id: 'tx3', fact: q('A pedlar.') }))).toBe(0);
   });
