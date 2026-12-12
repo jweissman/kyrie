@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 // The knowledge boundary's one door (OR-527; platform-separation.md, the trust thread, point 3, adopted by the owner
 // on 25 November): only the projector reads the authoritative world for what the company knows and perceives
-// (src/presentation/knowing.ts, with the parts the manifest names), and the player, the presentation, the page and
-// the terminal read what it gives them. Every other read of the world as it is, from those layers, is counted here
-// by file and by kind, and each count may only fall (test/small/knowledge-door, against ratchets.json):
+// (src/presentation/knowing.ts, with the parts the manifest names), and the player (every folder of its layer), the
+// page and the terminal read what it gives them. Every other read of the world as it is, from those layers, is
+// counted here by file and by kind, and each count may only fall (test/small/knowledge-door, against ratchets.json):
 //   world      the campaign's world reached for (`campaign.world`, `c.world`, `context.world`)
 //   facts      a world asked a question (`world.test(…)`, `w.related(…)`, `world.one(…)`)
 //   creatures  the creature store read (`tickState.creatures`, `readout.creatures`)
@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { Glob } from 'bun';
 import { Ratchets } from './ratchet-ledger';
 import { KnowledgeRatchets } from './knowledge-ratchets';
+import { Layers } from './layers';
 
 export type DoorKind = 'world' | 'facts' | 'creatures' | 'rules';
 export type DoorCounts = Record<string, Partial<Record<DoorKind, number>>>;
@@ -28,9 +29,24 @@ export interface DoorFile {
 }
 export class KnowledgeDoor {
   static readonly file = 'ratchets.json';
-  // The player layer: the presentation, the screen's model, the terminal's client parts and the page.
-  static readonly scope = ['src/presentation/**/*.ts', 'src/ui/**/*.ts', 'src/cli/runner*.ts', 'src/cli/play-*.ts',
-    'src/cli/playtext.ts', 'web/**/*.{ts,tsx}'];
+  // The player layer, every folder of it as scripts/layers.ts places them (session, presentation, ui, frame,
+  // narrative, creation: OR-8610), the terminal's client parts and the page. It had been presentation and ui alone,
+  // so that a reading moved to narrative left the count without being mended.
+  static readonly scope = ['src/cli/runner*.ts', 'src/cli/play-*.ts', 'src/cli/playtext.ts', 'web/**/*.{ts,tsx}'];
+  // Readings the runtime makes only for the screen, counted as the player layer's (OR-8610): each sits beneath the
+  // player so that the screen and the narrator ask it one way (test/small/cycles), and only the player layer and the
+  // clients import it (test/small/knowledge-door holds that). Its reads are counted at its own file, the one place
+  // every screen that asks it reaches the world through.
+  static readonly forScreen: Record<string, string> = {
+    'src/campaign/night-sky.ts': 'the night sky as the company reads it, for the sky instrument and the night\'s telling',
+    'src/campaign/place-shelter.ts': 'a place\'s shelter, for the narrator and the tellings',
+    'src/campaign/valuable.ts': 'whether a thing is a treasure, for the projector and what is owed the company',
+  };
+  static files(root = '.'): string[] {
+    const player = [...new Glob('src/*/**/*.ts').scanSync(root)].filter(f => Layers.of(f) === 'player');
+    const clients = this.scope.flatMap(g => [...new Glob(g).scanSync(root)]);
+    return [...new Set([...player, ...Object.keys(this.forScreen), ...clients])].sort();
+  }
   static readonly kinds: Record<DoorKind, RegExp> = {
     world: /\b(?:campaign|c|context)\.world\b(?!\s*[(:])/g,
     facts: /\b(?:world|w)\.(?:test|one|related|relatedTo|relates|measured|measuresOf|of|number|apply)\(/g,
@@ -75,8 +91,7 @@ export class KnowledgeDoor {
   // Each file's reads outside comments, by kind: "src/presentation/glance.ts" → { world: 12, facts: 3 }.
   static count(root = '.', manifest = this.read(root).manifest): DoorCounts {
     const out: DoorCounts = {};
-    const files = [...new Set(this.scope.flatMap(g => [...new Glob(g).scanSync(root)]))].sort();
-    for (const f of files.filter(f => !(f in manifest))) {
+    for (const f of this.files(root).filter(f => !(f in manifest))) {
       const lines = readFileSync(`${root}/${f}`, 'utf8').split('\n').filter(l => !l.trim().startsWith('//'));
       const counts: Partial<Record<DoorKind, number>> = {};
       for (const [kind, re] of Object.entries(this.kinds) as [DoorKind, RegExp][]) {
@@ -86,6 +101,16 @@ export class KnowledgeDoor {
       if (Object.keys(counts).length) { out[f] = counts; }
     }
     return out;
+  }
+  // Who imports a reading made for the screen from beneath the player layer, as "importer -> reading": none may, or
+  // it is no longer the screen's alone and its reads leave the door's count.
+  static beneath(root = '.'): string[] {
+    const sources = [...new Glob('{src,web/engine}/**/*.{ts,tsx}').scanSync(root)];
+    return Object.keys(this.forScreen).flatMap(reading => {
+      const name = reading.replace(/^.*\//, '').replace(/\.ts$/, ''), importing = new RegExp(`from '[./]*(?:campaign/)?${name}'`);
+      return sources.filter(f => f !== reading && !(f in this.forScreen) && !['player', 'client'].includes(Layers.of(f) ?? '')
+        && importing.test(readFileSync(`${root}/${f}`, 'utf8'))).map(f => `${f} -> ${reading}`);
+    });
   }
   static total(counts: DoorCounts, kind?: DoorKind): number {
     return Object.values(counts).reduce((a, c) => a + Object.entries(c)
