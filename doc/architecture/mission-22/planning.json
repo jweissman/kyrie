@@ -281,7 +281,12 @@
    "OR-8300",
    "OR-8303",
    "OR-8304",
-   "OR-8306", "OR-8564", "OR-8570", "OR-8578", "OR-8574", "OR-8575"
+   "OR-8306",
+   "OR-8564",
+   "OR-8570",
+   "OR-8578",
+   "OR-8574",
+   "OR-8575"
   ],
   "outside": {
    "OR-7632": "Gate 3's compile/bind budget: the Instruments maturity track, not a defect a first-hour player meets",
@@ -354,7 +359,9 @@
    "OR-7123": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
    "OR-7129": "the browser lane's own walks, mended against the rulings that moved them (nightly-1202): the lane's health, not the slice's play",
    "OR-7113": "s7's first dungeon, a reference seed of the world gate, not the slice's s0 start; filed by reckon-1202 (2 Dec) on the gate's five-expedition lives, the lead to place it on reading",
-   "OR-6306": "found on the runner's pressed-on telling of a test world's fight (Atlas 'danger', green); whether the supported first fifteen minutes' press-on drops a fight's last act is not yet seen (the lead to place it on reading: yard-1201, 1 Dec)", "OR-8566": "a grave act from the look lens; met by its spec in a1, not on the reference first hour's path", "OR-8620": "Tethys, a world of its own reached at the door, not the supported first hour in Westernesse; P1 for Tethys's own playability (the owner's play of 15 December)", "OR-8641": "the heap a turn keeps over a whole walk, the quality gate's measure of the engine, not a defect a player meets in the first hour"
+   "OR-6306": "found on the runner's pressed-on telling of a test world's fight (Atlas 'danger', green); whether the supported first fifteen minutes' press-on drops a fight's last act is not yet seen (the lead to place it on reading: yard-1201, 1 Dec)",
+   "OR-8566": "a grave act from the look lens; met by its spec in a1, not on the reference first hour's path",
+   "OR-8620": "Tethys, a world of its own reached at the door, not the supported first hour in Westernesse; P1 for Tethys's own playability (the owner's play of 15 December)", "OR-8641": "the heap a turn keeps over a whole walk, the quality gate's measure of the engine, not a defect a player meets in the first hour"
   }
  },
  "active": {
@@ -365,49 +372,54 @@
   "blockers": [
    {
     "id": "OR-8094",
-    "owner": "Game: the topo builder, after topo-1216",
+    "owner": "Game stream (next revision): the lead at the deep's mouth first, proved by gold continuity on talirawe (spikes and critical path of 15 Dec)",
     "accept": "the owner kind of life replayed never goes round or stops without a word; the silent stop on seed owner10 pinned; the night loop closed (wages-1214 AimPlaces)"
    },
    {
+    "id": "OR-8098",
+    "owner": "Game stream (next revision): doc/design/menu-items.md, its census first",
+    "accept": "no page over four selectable rows and no Back/More row; a town hub a handful of ways (the reachability census); pages per place ratchet lowered"
+   },
+   {
+    "id": "OR-7850",
+    "owner": "The lead (performance): fewer modules installed up front by the lazy hold (perf/spikes-2026-12-15.md)",
+    "accept": "kept-country start stages (restore, drawing, company install, joined check, settle, first frame) measured in CI; then the dominant stage cut; first frame under 1 s"
+   },
+   {
+    "id": "OR-7614",
+    "owner": "The lead (performance): the cast's seating wants a sitters' index (perf/spikes-2026-12-15.md)",
+    "accept": "test/input-answered-browser FEEL p95 under 300 ms at 1280 and 390; first act, first way and ordinary tail measured apart"
+   },
+   {
     "id": "OR-8131",
-    "owner": "Instruments: the told builder (told-1215; with OR-5203 as one spine)",
+    "owner": "Language builder, after OR-8067: one consequence vocabulary (one spine with OR-5203)",
     "accept": "every committed change classified (told, silent, covered, merged, deferred) in one consequence vocabulary; every player-relevant consequence told on every client; no sentence matching in migrated families; browser p95 not regressed"
    },
    {
     "id": "OR-5203",
-    "owner": "Instruments: the told builder (one spine with OR-8131)",
+    "owner": "Language builder, after OR-8067 (one spine with OR-8131)",
     "accept": "fight end, fall, gain, roll and save by event kind; Narration.tidy and shared rewrite no sentence of a migrated family"
    },
    {
-    "id": "OR-8098",
-    "owner": "Game: the topo builder (four-1215 queued; topo-1216)",
-    "accept": "no page over four selectable rows and no Back/More row; a town hub a handful of ways (the reachability census); pages per place ratchet lowered"
-   },
-   {
     "id": "OR-8133",
-    "owner": "Game: the topo builder, after OR-8098 and OR-8131",
+    "owner": "Game stream (next revision): with OR-8098 (rows) and OR-8632 (focus no separate path)",
     "accept": "the item focus page in the one frame; a pile in one press, its count told through the consequence pipeline"
    },
    {
     "id": "OR-8097",
-    "owner": "Instruments: the dialect builder (dialect2-1215)",
+    "owner": "Language builder, after OR-6503 (the dialect's fence allowlist)",
     "accept": "the whole oubliette in the script dialect, zero Kyr on any page, the fence allowlist falling, pins unchanged; read aloud"
-   },
-   {
-    "id": "OR-7614",
-    "owner": "Instruments: after the spine (p95-1215 parked)",
-    "accept": "test/input-answered-browser FEEL p95 under 300 ms at 1280 and 390; first act, first way and ordinary tail measured apart"
-   },
-   {
-    "id": "OR-7850",
-    "owner": "Instruments",
-    "accept": "kept-country start stages (restore, drawing, company install, joined check, settle, first frame) measured in CI; then the dominant stage cut; first frame under 1 s"
    }
   ],
   "platform": [
    {
+    "id": "OR-8067",
+    "owner": "Language builder (lang-1215): the generated families as values, s0's text 297 → 162 in two slices; the country's Kinds next",
+    "accept": "no generated declaration handed to the bundle as text; the text writer and its parse path deleted; the fresh start measured again"
+   },
+   {
     "id": "OR-8432",
-    "owner": "the maturity builder (turn-1210, 10 Dec)",
+    "owner": "The lead (performance), with the presenter graph (OR-8596)",
     "accept": "a journey leg of the golden walk under 5 ms median (walk-timings, the quality gate's leg on CI), kept traces and the corpus oracle unchanged, its baseline lowered only after a measured fall"
    }
   ],

@@ -1219,3 +1219,13 @@ Feature: Rows, lenses and the frame
       and 9), and the same principle wherever a list would otherwise be long | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8650 @P1 @requirement
+  Scenario: Heal, rest and sleep shown beside the rows that offer them
+    Wanted: "we do need heal/rest icons (when relevant to your party); maybe even a campfire for places to sleep. This
+      has proven really challenging in the game": a small grey indicator beside a row that heals, lets the company rest,
+      or is a place to sleep (a campfire), drawn only when it matters to the company (someone hurt, the company tired,
+      night coming), as the companions' indicator is, and never in the label's words (OR-8547) | the owner, 15 December
+      (asks/2026-12-15-indicators-housekeeping.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game

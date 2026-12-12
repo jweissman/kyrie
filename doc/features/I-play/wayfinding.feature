@@ -70,7 +70,7 @@ Feature: Wayfinding and bearings
       map, and a hex view of the places within a hex; is said alike by the terminal and the page, by the way's own
       command) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability pinned that no request asked
       for)
-    Status: open (24 Nov)
+    Status: deferred (15 Dec: the world map hidden while compactification holds; reopened with the map)
     How: 1 of 2 pins met; open: a strategic map of countries above the hex map, and a hex view of the places within a
       hex
     When: M22-beta, feature map

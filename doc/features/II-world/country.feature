@@ -363,7 +363,8 @@ Feature: Countries and regions
       first country. Deletes the engine's slowest transition (OR-5320) and about a dozen crossing specs. A choice of
       the world's shape: the owner's call (doc/architecture/perf/country-beyond-1201.md) | the owner, 1 December; the
       meter-1201 builder
-    Status: open (1 Dec)
+    Status: deferred (15 Dec: ruled out by the owner's infinite hexcrawl of 1 December, "no hard barriers but ocean and
+      mountains"; kept as the record of the choice of the world's shape)
 
   @OR-5910 @P2 @requirement
   Scenario: Room in the first country for the provinces still to come
