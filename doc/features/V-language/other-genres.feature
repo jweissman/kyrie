@@ -27,5 +27,28 @@ Feature: A world of ships, engines, instruments and crews without Westernesse's 
       succession), each with its holdings as Westernesse's are; arms, a ship, jobs and crew found by play; the galaxy
       flown; and the same story's shape (an overextended empire's succession, a dark enemy rising). Acceptance: a seeded
       headless walk from the door earns, takes a job and leaves the first station within the first expedition | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+
+  Scenario: Tethys painted from the moon terrain, high science fiction from its first frame
+    Spec: test/small/tethys-paintings.test.ts
+    In: Tethys's places
+    Test: are each painted from the moon terrain
+    Status: closed (15 Dec, heap-1215, OR-8642): every place the episode declares bound in data/paintings/scenery.json's
+      places to a painting of the moon terrain (the docking ring the harbor's arched hall and rocket, the station the
+      domed city, the surface the regolith, the outpost the rusted gate with its lander), looked at in the painted page
+      and the Spectrum at 1280 and 390 | the owner, 15 December (asks/2026-12-15-tethys-paintings-readiness.md)
+
+  @OR-8643 @P3 @direction
+  Scenario: The moon terrain reachable in Westernesse
+    Wanted: A region of the moon terrain somewhere Westernesse can reach (a plane, a legend's place), painted by the moon
+      views now in data/paintings/scenery.json (moon, settlement:moon, wild:moon) | the owner, 15 December (asks/2026-12-15-tethys-paintings-readiness.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8644 @P2 @requirement
+  Scenario: The owner's nine new moon paintings checked in and bound
+    Wanted: academy, campfire, deepworks, pool, promenade, quarters, ruins, salon and temple (assets/bg/terrain/moon,
+      untracked in the owner's checkout) checked in byte for byte from a worktree, registered and seen, and bound where
+      they fit better than today's: the concourse to the promenade, the Gilded Comet to the salon, the lab to the
+      deepworks | the owner, 15 December (asks/2026-12-15-tethys-paintings-readiness.md)
     Status: open (15 Dec)
     When: M22-beta, World

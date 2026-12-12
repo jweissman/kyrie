@@ -26,7 +26,10 @@
     "volcanic": ["scene-volcanic-isle"],
     "wild:volcanic": ["scene-volcanic-isle"],
     "archipelago": ["scene-archipelago", "scene-volcanic-isle"],
-    "wild:archipelago": ["scene-archipelago", "scene-volcanic-isle"]
+    "wild:archipelago": ["scene-archipelago", "scene-volcanic-isle"],
+    "moon": ["scene-moon-overview", "scene-moon-regolith", "scene-moon-basin"],
+    "settlement:moon": ["scene-moon-city", "scene-moon-house"],
+    "wild:moon": ["scene-moon-regolith", "scene-moon-basin", "scene-moon-gate"]
   },
   "approaches": {
     "forest": ["forest", "herd", "chapel"],
@@ -45,6 +48,17 @@
     "underground:site": ["dissolution", "meditation", "scene-underground-passage", "scene-undercroft-dark"]
   },
   "places": {
+    "halcyon__system": "scene-moon-overview",
+    "halcyon__halcyon": "scene-moon-city",
+    "halcyon__dock": "scene-moon-harbor",
+    "halcyon__concourse": "scene-moon-garden",
+    "halcyon__comet": "scene-moon-shrine",
+    "halcyon__ops": "scene-moon-tribunal",
+    "halcyon__tethys4": "scene-moon-regolith",
+    "halcyon__pad": "scene-moon-basin",
+    "halcyon__outpost": "scene-moon-gate",
+    "halcyon__airlock": "scene-moon-gate",
+    "halcyon__lab": "scene-moon-house",
     "house_upper": "scene-great-house",
     "house_upper_region": "scene-great-house",
     "fellowship__hall_a": "scene-great-house",
