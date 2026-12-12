@@ -502,3 +502,19 @@ Feature: Lore, history and the codex
     Test: never says "in play"
     Status: closed (15 Dec, books2-1215): no chapter, entry, part or rule of the books says "in play"; a section of rules is named for what it holds (EncyclopediaHtml.rulesNamed: Special abilities, Use, Effect; Rules on a calling's page)
     When: M22-beta, World
+
+  @OR-8639 @P3 @requirement
+  Scenario: The encyclopedia's front cards each drawn alike
+    Wanted: The calling icons on one card of the encyclopedia's front page make the others look empty (the owner, 5
+      December, inside OR-7720): each card drawn with its own emblem, or none with any, so that no card reads as
+      unfinished | the owner, 5 December (asks/2026-12-05-encyclopedia.md); found unticketed by the lead's sweep
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  Scenario: The encyclopedia opens over the game, as its own page, with links that are links
+    Spec: test/encyclopedia-overlay.test.ts
+    In: the encyclopedia, from a game
+    Test: opens an entry over the game in play, the encyclopedia's own page at it
+    Status: closed (14 Dec, 636414a67): the owner's navigation of 14 December (asks/2026-12-14-encyclopedia-navigation.md:
+      no menu-driven navigation, the group view and top rail kept, a link to the front door), delivered by
+      EncyclopediaOverlay and EncyclopediaHtml.within, met here since it had been only a note on OR-8504

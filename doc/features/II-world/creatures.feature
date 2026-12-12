@@ -48,3 +48,11 @@ Feature: Creatures with lore
       (handoff-beta.md) and never filed | mission-22/handoff-beta.md; srd-proving-cases.md
     Status: open (25 Nov)
     When: rules
+
+  @OR-8638 @P2 @requirement
+  Scenario: A dragon's breath as the SRD models it, and each shortfall a row
+    Wanted: "Do we even model breath weapons faithfully? Aren't there dragon families?": breath weapons read against
+      the SRD (shape, damage by age, save, recharge), each place the engine falls short filed as a row of its own
+      (OR-8604 asks for the page; this asks for the rules beneath it) | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md); found unticketed by the lead's sweep of the encyclopedia asks
+    Status: open (15 Dec)
+    When: M22-beta, Game

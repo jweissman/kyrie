@@ -157,3 +157,10 @@ Feature: Each calling with something of its own
       feats and completed the monk's paragon quest; the Teacher's discipline at its height | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
     Status: open (10 Dec)
 
+  @OR-8637 @P2 @requirement
+  Scenario: Feats modelled as what they are and what they grant
+    Wanted: "(ie merge with the feats table, which also suggests that we haven't really modelled feats very
+      effectively)": a feat a thing of its own (what it is, what it grants, its prerequisites), read by the calling's
+      page and by play alike, in place of a table's lines | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md); found unticketed by the lead's sweep of the encyclopedia asks
+    Status: open (15 Dec)
+    When: M22-beta, Game
