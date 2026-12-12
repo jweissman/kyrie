@@ -56,3 +56,12 @@ Feature: Creatures with lore
       (OR-8604 asks for the page; this asks for the rules beneath it) | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md); found unticketed by the lead's sweep of the encyclopedia asks
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8656 @P2 @requirement
+  Scenario: Creatures with no clear concept cut or reconceived
+    Wanted: "there's some creatures we should just remove (what is the 'Tide-Caller' supposed to be anyway?). We could
+      reconceptualize as a plesiosaur perhaps": a pass over the bestiary for creatures no one could picture, each cut
+      or given a body and a place (the Tide-caller, "a thing that lives in the sea … and calls, in the voices of the
+      drowned", as a plesiosaur that hunts by mimicry), the encyclopedia's pages and the corpus's uses kept true | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md)
+    Status: open (15 Dec)
+    When: M22-beta, World

@@ -389,3 +389,17 @@ Feature: Countries and regions
       writing itself | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-8657 @P1 @direction
+  Scenario: Compactification rounded, then lifted: an infinite world with a well-defined start
+    Wanted: Compactification's own exit stated and met: the corpus combined safely into one shared world, one hex
+      filled deeply, its points of interest drawn as a topological map. Then compactification is lifted.
+      Reconcile two goals:
+      - infinite exploration;
+      - a well-defined start ("even if you start on a different terrain type, you're not on Mars").
+      The start is railroaded at most for a very brief introduction, and the player is free within 20 to 30 presses.
+      Far places reachable: the southern continent and its dinosaurs, the enchanted isles over the sea westward.
+      The endless reach comes from the planes, Explore's dynamic generation, other planets among the planes, or a
+      mathematical-era starship found buried deep and started, opening a new phase | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
