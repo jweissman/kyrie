@@ -284,6 +284,10 @@ export class Reckon {
     if (!t) { return { value: null, note: 'not read' }; }
     return { value: t.prose + t.dialogue, note: `${t.prose} prose, ${t.dialogue} dialogue; ${t.words} words` };
   }
+  static words(r: Readings): Reading {
+    const t = r.texts;
+    return t ? { value: t.words, note: `goal 1,000,000; ${t.prose + t.dialogue} texts` } : { value: null, note: 'not read' };
+  }
   static stranded(r: Readings): Reading {
     const s = r.stranded;
     if (!s) { return { value: null, note: 'not read' }; }

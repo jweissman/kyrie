@@ -37,7 +37,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
-  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts';
+  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -149,6 +149,12 @@ export class QuantityMeasures {
       why: 'the corpus had grown to 21,159 texts and 1.17 million words, most of it met by no walk; held to fall, '
         + 'toward ten thousand (targets.json), by cutting and by stories decomposed into reusable situations',
       read: 'texts' },
+    // The same corpus in words (the owner, 14 December: "1 million words overall does seem like a reasonable upper
+    // limit, for a ratchet but also maybe for Kyrie itself? We could balk on anything larger"): held to fall toward a
+    // million, the balk armed once under it (OR-8602).
+    { id: 'words', label: '10. Words of the adventures, prose and dialogue', kind: 'down',
+      why: 'a million words is the upper limit of the corpus and, once under it, of what Kyrie will install: the start '
+        + 'and the heap pay for every word installed, and most of the corpus is met by no walk', read: 'words' },
     { id: 'stranded', label: '10. Authored content no played world reaches', kind: 'down',
       why: 'an executable spell offered by an installed calling’s SpellSelection plan is reachable without an authored '
         + 'text mention; other content no world reaches is cost without return, so this may only fall', read: 'stranded' },

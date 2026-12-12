@@ -56,10 +56,12 @@ export class StatsTool {
   // display wc of prose including dialogue lines specifically"); the texts held by the world gate to fall toward
   // StatsTool.goal (scripts/quantity, `texts`).
   static readonly goal = 10000;
+  // A million words: the corpus's upper limit, and Kyrie's once under it (OR-8602).
+  static readonly ceiling = 1000000;
   static prose(all: Pick<Work, 'counts'>): string[] {
     const { prose, dialogue } = all.counts!, texts = prose.lines + dialogue.lines;
     return [`Prose and dialogue: ${this.n(texts)} texts, ${this.n(prose.words + dialogue.words)} words`
-      + ` (toward ${this.n(StatsTool.goal)} texts)`,
+      + ` (toward ${this.n(StatsTool.goal)} texts and under ${this.n(StatsTool.ceiling)} words)`,
     `  prose     ${this.n(prose.lines).padStart(8)} texts ${this.n(prose.words).padStart(10)} words`,
     `  dialogue  ${this.n(dialogue.lines).padStart(8)} texts ${this.n(dialogue.words).padStart(10)} words`];
   }

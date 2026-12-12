@@ -8,6 +8,7 @@
   "handed": { "goal": 0, "zero": 100, "source": "AGENTS.md, the starting world: the first town's jobs are uncovered by investigation, not handed out (the owner, 24 November)" },
   "colours": { "goal": 5, "zero": 0, "source": "OR-1500: opportunities of each of the five Atlas kinds where the company can find them, the town and the woods too" },
   "aimless": { "goal": 0, "zero": 14, "source": "OR-1502: every place shows what in reach is worth going to, no stretch blank; zero at its first reading, 14 (27 November)" },
-  "texts": {"goal": 10000, "zero": 21159, "source": "the owner, 14 December: \"50k+ lines of prose? \u2026 we should target _maybe_ 10k, I think it's a ratchet for now\"; the adventures' prose and dialogue texts as kyrie stats counts them, 21,159 at its first reading"}
+  "texts": {"goal": 10000, "zero": 21159, "source": "the owner, 14 December: \"50k+ lines of prose? \u2026 we should target _maybe_ 10k, I think it's a ratchet for now\"; the adventures' prose and dialogue texts as kyrie stats counts them, 21,159 at its first reading"},
+  "words": {"goal": 1000000, "zero": 1165193, "source": "the owner, 14 December: \"1 million words overall does seem like a reasonable upper limit, for a ratchet but also maybe for Kyrie itself? We could balk on anything larger\"; 1,165,193 at its first reading"}
  }
 }

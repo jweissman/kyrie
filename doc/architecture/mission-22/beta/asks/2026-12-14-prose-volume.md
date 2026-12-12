@@ -30,3 +30,19 @@ about 6 MB of heap each.
   test/adventure-library (the world canary, CI). They stay as the stress test while the corpus is cut.
 
 Row: OR-8600, the corpus cut toward ten thousand texts.
+
+## Then: a million words, the limit
+
+Verbatim:
+
+> 1 million words overall does seem like a reasonable upper limit, for a ratchet but also maybe for Kyrie itself? We
+> could balk on anything larger now that we've demonstrated we _can_ run it even with imperformant engine
+
+The lead's call:
+- **Now:** a words ratchet beside the texts one (`words`, quantity.words, 1,165,193, only falling), its goal
+  1,000,000 (targets.json); `kyrie stats` says "under 1,000,000 words".
+- **Armed once under it:** the world gate and `bin/kyrie lint` refuse a corpus, or one campaign's installed modules,
+  over a million words, saying what is over and by how much. A limit of the platform (honest limits), not only a
+  target.
+
+Row: OR-8602.

@@ -12,3 +12,13 @@ Feature: The machine's limits declared and held: budgets, capacities and modes
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
       in Your Hands): "Crisp machine boundaries and honest limits"
     Note: crosses IV rows
+
+  @OR-8602 @P2 @requirement
+  Scenario: Kyrie balks at more than a million words
+    Wanted: "1 million words overall does seem like a reasonable upper limit, for a ratchet but also maybe for Kyrie
+      itself? We could balk on anything larger now that we've demonstrated we _can_ run it". Held now as the world
+      gate's `words` ratchet (1,165,193, only falling, its goal a million). Once the corpus is under a million: the
+      world gate and `bin/kyrie lint` refuse a corpus, or one campaign's installed modules, over a million words, said
+      plainly (what is over, by how much) | the owner, 14 December (asks/2026-12-14-prose-volume.md)
+    Status: open (14 Dec)
+    When: M22-beta, Instruments

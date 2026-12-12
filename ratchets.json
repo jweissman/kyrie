@@ -528,6 +528,7 @@
   "quantity.texts": {"direction":"min","value":21159},
   "quantity.unwitnessed": {"direction":"min","value":0},
   "quantity.variety": {"direction":"max","value":6},
+  "quantity.words": {"direction":"min","value":1165193},
   "reads-census.attackUnmet": {"direction":"max","value":40},
   "reads-census.groundings": {"direction":"min","value":2925},
   "reads-census.held.max": {"direction":"max","value":585},
