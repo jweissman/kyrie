@@ -401,5 +401,11 @@ Feature: Countries and regions
       Far places reachable: the southern continent and its dinosaurs, the enchanted isles over the sea westward.
       The endless reach comes from the planes, Explore's dynamic generation, other planets among the planes, or a
       mathematical-era starship found buried deep and started, opening a new phase | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md)
+    Note: 15 Dec, measured (scripts/adventure-census.ts on main; ratchets.json): of 59 authored adventures, all are
+      placed in the first country and findable as town leads (after the first return, one at a time), 1 is open at
+      once, 3–5 are within two hexes, none is in the reference hex, none is present as the world starts (absent 59),
+      and a led life enters 0 (s0, s4) or 1 (s7). The leads cross hexes while compactification hides the map, so the
+      standard experience reaches almost none. The lead's recommendation: bring the nearest dozen into the hex first
+      (inHex, absent and entered as the measure), then lift compactification and unhide the map for the rest.
     Status: open (15 Dec)
     When: M22-beta, World
