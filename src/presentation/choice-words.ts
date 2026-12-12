@@ -12,8 +12,11 @@ export class ChoiceWords {
     'prepare_spell', 'raise_quality', 'learn_skill', 'learn_spell', 'take_feat', 'take_perk']);
   static joined(label: string, rest: string): string {
     const article = /^(A|An|The|Some) /.test(rest);
-    const runs = /\b(on|for|to|with|by|at|from|into)$/i.test(label) || !/^[A-Z]/.test(rest) || article;
-    return `${label}${runs ? ' ' : ' — '}${article ? `${rest.charAt(0).toLowerCase()}${rest.slice(1)}` : rest}`;
+    return `${label}${this.runs(label, rest) ? ' ' : ' — '}${article ? `${rest.charAt(0).toLowerCase()}${rest.slice(1)}` : rest}`;
+  }
+  // Whether the words run on into the act's own, else stand apart from them by a dash (see Act.apart).
+  static runs(label: string, rest: string): boolean {
+    return /\b(on|for|to|with|by|at|from|into)$/i.test(label) || !/^[A-Z]/.test(rest) || /^(A|An|The|Some) /.test(rest);
   }
   // Only a fight, a store and creation unfold (PB-29): a group of acts anywhere else (a thing's tries on a way) is laid
   // out, each act a row of its own in whole words, by its own name standing alone or said with the group's ("Look at
@@ -25,7 +28,17 @@ export class ChoiceWords {
   }
   private static leaves(acts: Act[]): Act[] { return acts.flatMap(k => k.children ? this.leaves(k.children) : [k]); }
   static parts(a: Act): Act[] {
-    return a.children!.map(k => ({ ...k, label: k.alone ?? this.joined(a.label, k.label) }));
+    return a.children!.map(k => {
+      const after = k.alone ? undefined : this.runs(a.label, k.label) ? k.apart : k.label;
+      return { ...this.called(k, k.alone ?? this.joined(a.label, k.label)), ...after ? { apart: after } : {} };
+    });
+  }
+  // A choice said in other words: what it was said as apart from words joined before it (Act.apart) is let go with
+  // the words it was apart from.
+  static called<C extends { label: string; apart?: string }>(c: C, label = c.label): C {
+    const said = { ...c, label };
+    delete said.apart;
+    return said;
   }
   static whole(name: string): string {
     return name.split('; ').reduce((said, part) => this.joined(said, part));

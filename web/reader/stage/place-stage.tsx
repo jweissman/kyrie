@@ -169,10 +169,9 @@ export class PlaceStage {
   // decides it (see Glance.aimed): the page had matched an aim's words against places' names.
   // The ways of the aim followed: only those are gilded (other aims' ways are not, nor all of them when it has none).
   static aimed(app: ReaderApp): string[] { return app.state.frame?.leaf.glance?.following ?? []; }
-  static also(label: string): string { return / — (.+)$/.exec(label)?.[1] ?? label; }
   // What is at a way, by its own name: the corn-store padlock, not "To the old corn-store — look at the corn-store
-  // padlock".
-  static thing(label: string): string { return Words.upper(PlaceStage.also(label).replace(/^(Look at|Examine) /i, '')); }
+  // padlock" (its words apart from the way's, Choice.apart: OR-5201).
+  static thing(said: string): string { return Words.upper(said.replace(/^(Look at|Examine) /i, '')); }
   static route(way: string, to: string): string {
     const m = /^(.+?)\s+(?:out into|out onto|up onto|into|onto|to|across|over|through)\s+(.+)$/.exec(way);
     const place = m?.[2]!.replace(/^(the|a|an) /i, '');

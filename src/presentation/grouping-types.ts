@@ -22,6 +22,8 @@ export interface Rule {
   alone?: string; aloneOnWay?: string;
   // The binding who does it, said beside the choice rather than in it ("using the Abbess's Eye", by Elen).
   doer?: string;
+  // The binding it is done in place of (a spell prepared in place of another: see Act.instead).
+  instead?: string;
 }
 export type Filling = { choice: string; b: Record<string, string>; context: GroupingContext };
 export interface Grouped {

@@ -23,6 +23,12 @@ export interface Act {
   roused?: string;
   // What it is called standing alone, out of the group it is under ("Push and pull at the padlock", not "… at it").
   alone?: string;
+  // What it is said as apart from what it is said with, where its words are joined to them by a dash: "Heave it" of
+  // "Look at the iron grate — Heave it" (ChoiceWords.parts), never cut out of the words (OR-5201).
+  apart?: string;
+  // What it is done in place of, by id: the spell a preparing puts out of its slot (prepare_spell's outgoing), by
+  // which the character page sets each swap beside its slot, never by "In place of X" in its group's words (OR-5201).
+  instead?: string;
   // One question standing for many it folds (NewsFold: someone's news), drawn by its own words, never the act's it
   // does now (CL-67).
   folds?: true;

@@ -16,8 +16,12 @@ export interface Choice {
   command?: string; children?: Choice[];
   note?: string; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;
-  // What it is called standing alone, out of its group (see Act.alone).
-  alone?: string;
+  // What it is called standing alone, out of its group (see Act.alone); what it is said as apart from the words
+  // joined before it by a dash, a way's or a group's ("Look at the corn-store padlock" of "To the old corn-store — look
+  // at the corn-store padlock"), set where the engine joins them, never cut out of the label (OR-5201).
+  alone?: string; apart?: string;
+  // What it is done in place of (see Act.instead).
+  instead?: string;
   // One question standing for many it folds (see Act.folds).
   // opens: turning to talk to someone, or to look at a thing, the opener of it (Attending.opener), never its id's
   // spelling (OR-5200).
@@ -131,8 +135,8 @@ export class ChoiceList {
   private static preparing(screen: Screen): Choice[] {
     return screen.party.flatMap(m => m.acts.filter(a => ['Advance', 'Prepare spells'].includes(a.label))
       .sort((a, b) => a.label.localeCompare(b.label))
-      .map(a => this.scored({ ...this.choice(a, `${a.label === 'Advance' ? 'advance' : 'prepare'}:${m.id}`, 'spell'),
-        label: `${m.name}: ${a.label.toLowerCase()}` }, m)));
+      .map(a => this.scored(ChoiceWords.called(this.choice(a, `${a.label === 'Advance' ? 'advance' : 'prepare'}:${m.id}`, 'spell'),
+        `${m.name}: ${a.label.toLowerCase()}`), m)));
   }
   // A quality to raise says what it is now and what it would be.
   private static scored(c: Choice, m: Screen['party'][number]): Choice {
@@ -226,26 +230,19 @@ export class ChoiceList {
   // the way through first, as the page leads with it; a risk taken on something not yet looked at closely says so.
   // Play 9 risked a hidden switch whose answer, the cleric's insight, would have shown on a closer look (M17-56).
   private static tries(e: ExitRow, label: string, about: string): Choice[] {
-    const unlooked = this.unlooked(e.acts);
+    const unlooked = ChoiceTries.unlooked(e.acts);
     const acts = e.acts.flatMap(a => ChoiceWords.laid(a, !!e.blocked) ? ChoiceWords.parts(a).map(k => ({ a: k, id: `${e.id}/${a.key}` }))
       : [{ a, id: e.id }]);
     return acts.map(({ a, id }) => {
-      const c = this.choice(a, id, 'way');
+      const c = ChoiceWords.called(this.choice(a, id, 'way')), going = this.moves(a) || a.label.startsWith('Go by ');
       const how = this.moves(a) && !a.label.startsWith('Go by ') ? label : a.label.startsWith('Go by ') ? `${label}, ${a.label.slice(3)}`
         : `${label} — ${c.label.charAt(0).toLowerCase()}${c.label.slice(1)}`;
-      const blind = this.risky(a) && this.leaves([a]).some(k => (k.targets ?? []).some(t => unlooked.has(t)));
-      return { ...c, label: how, about: c.about ?? about,
+      const blind = ChoiceTries.risky(a) && this.leaves([a]).some(k => (k.targets ?? []).some(t => unlooked.has(t)));
+      return { ...c, label: how, ...going ? {} : { apart: c.label }, about: c.about ?? about,
         ...blind ? { note: [c.note, ChoiceList.unexamined].filter(Boolean).join(' · ') } : {} };
     });
   }
   static readonly unexamined = 'not looked at closely';
-  private static risky(a: Act): boolean {
-    return !!a.risk || (!!a.children?.length && a.children.every(k => this.risky(k)));
-  }
-  // What could still be looked at closely, by its id.
-  private static unlooked(acts: Act[]): Set<string> {
-    return new Set(this.leaves(acts).flatMap(a => a.command && a.does === 'look_closely' ? a.targets ?? [] : []));
-  }
   // Whether an act at a way is going by it: its action moves the company (Act.moves), never its label's word.
   private static moves(a: Act): boolean { return !!a.moves; }
   // A place whose name says where it is ("among the trees of Beorquudu", "under the bridge") is gone to without a
@@ -292,8 +289,9 @@ export class ChoiceList {
     if (a.children?.length === 1) {
       // A list of one is no choice: "Take › for Bran" is "Take for Bran", "Buy › A ration" is "Buy a ration", and
       // "Lift it › Bran takes the weight" is "Lift it — Bran takes the weight".
-      const only = this.choice(a.children[0]!, id, tone);
-      return { ...only, id, label: ChoiceWords.joined(a.label, only.label) };
+      const only = this.choice(a.children[0]!, id, tone), said = ChoiceWords.joined(a.label, only.label);
+      const after = ChoiceWords.runs(a.label, only.label) ? only.apart : only.label;
+      return { ...ChoiceWords.called(only, said), id, ...after ? { apart: after } : {} };
     }
     if (a.children) {
       return { id, label: a.label, tone, children: a.children.map(c => this.choice(c, id, tone)),
@@ -323,6 +321,7 @@ export class ChoiceList {
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
+      ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
       ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
       ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
   }

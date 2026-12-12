@@ -61,7 +61,7 @@ export class AtHand {
         {s.pending ? <Told.Working pending={s.pending} /> : told && <Told.Happened exchange={told} said app={app} />}
         {shown.length > 0 && <ul className="acts column">{shown.map(c => <li key={c.id}>
           <Act.View choice={c} draw={draw} marked>{bar(c) && <span className="prism-bar" aria-hidden="true"
-            style={{ '--prism': bar(c) } as CSSProperties} />}{Typography.curl(c.alone || Words.upper(PlaceStage.also(c.label)))}</Act.View>
+            style={{ '--prism': bar(c) } as CSSProperties} />}{Typography.curl(c.alone || Words.upper(c.apart ?? c.label))}</Act.View>
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>)}</ul>}
       </section>
@@ -90,7 +90,7 @@ export class AtHand {
     const ways = PlaceStage.ways(frame.screen, SceneSurface.choices(app)).filter(w => w.choices.length > 1 && !w.exit.keyed)
       .map(w => {
         const acts = w.choices.slice(1), thing = acts.find(c => c.children?.length);
-        return { id: w.exit.id, name: PlaceStage.thing(thing?.label ?? w.exit.way ?? w.exit.destination.name),
+        return { id: w.exit.id, name: PlaceStage.thing(thing ? thing.apart ?? thing.label : w.exit.way ?? w.exit.destination.name),
           note: Words.upper(`${w.exit.way ?? 'the way'} to ${w.exit.destination.name}`),
           seen: w.exit.blocked ? [w.exit.blocked] : w.exit.keyed ? ['It is locked, and you have the key: the way through it is open to you.'] : [],
           choices: acts.flatMap(c => c.children?.length ? c.children : [c]),

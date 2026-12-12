@@ -77,7 +77,7 @@ export class CharacterDoes {
     return <section className="spell-level"><h4>{Words.upper(CharacterDoes.ordinal(l.level))} level
       <span className="count">{l.ready} of {l.ready + l.spent} ready</span></h4>
       <ul className="slots" aria-label={`${l.ready} of ${l.ready + l.spent} slots ready`}>{l.slots.map((s, i) => {
-        const swap = swaps.find(c => c.label.startsWith(`In place of ${s.name} (`) && !offered.has(c));
+        const swap = swaps.find(c => !offered.has(c) && (c.instead ?? c.children?.[0]?.instead) === s.id);
         if (swap) { offered.add(swap); }
         return <li key={`${s.id}${i}`} className={s.ready ? 'ready' : 'spent'}>
           <span className="circle" aria-hidden="true">{s.ready ? '●' : '○'}</span>

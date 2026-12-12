@@ -118,7 +118,7 @@ export class ChoiceGrouping {
     put_item: { slot: 'item', param: 'cargo', path: ['Set down here'] },
     field_spell: { slot: 'member', param: 'caster', path: ['{technique}', 'on {recipient}'] },
     prepare_spell: { slot: 'member', param: 'caster', path: ['Prepare spells', 'In place of {outgoing} ({tier})', '{incoming}'],
-      tells: 'incoming' },
+      tells: 'incoming', instead: 'outgoing' },
     raise_quality: { slot: 'member', param: 'member', path: ['Advance', 'Raise a quality', '{quality}'] },
     learn_skill: { slot: 'member', param: 'member', path: ['Advance', 'Take up a skill', '{skill}'] },
     learn_spell: { slot: 'member', param: 'member', path: ['Advance', 'Learn a spell', '{spell}'], tells: 'spell' },
@@ -292,7 +292,7 @@ export class ChoiceGrouping {
     if (!ChoiceWords.unfolds.has(schema)) { path.splice(0, path.length, ...this.whole(path)); }
     const subject = rule.param ? b[rule.param] : undefined;
     const risky = { ...leaf, ...(rule.risk ? { risk: true } : {}), ...this.alone(rule, subject, data),
-      ...this.price(rule, data) };
+      ...this.price(rule, data), ...rule.instead && b[rule.instead] ? { instead: b[rule.instead] } : {} };
     const also = rule.also ? b[rule.also.param] : undefined;
     if (rule.also && also) {
       this.insert(this.slot(out.targets, also), rule.also.path.map(t => this.fill(t, data)), risky);
