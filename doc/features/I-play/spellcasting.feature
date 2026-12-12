@@ -44,6 +44,11 @@ Feature: Spellcasting
     In: the SRD fidelity census
     Test: compares durations at four casting levels instead of calling every long duration equal
 
+  Scenario: The executable effects of the five ordinary Cure spells agree with their SRD amounts and targets
+    Spec: test/srd-fidelity.test.ts
+    In: the SRD fidelity census
+    Test: grades the executable effects of spells authored in Kyr text, including the whole ordinary Cure family
+
   @OR-1328 @P1 @requirement
   Scenario: The effect language cannot refer back to what a sentence did
     Wanted: The effect language cannot refer back to what a sentence did: "heal half the damage dealt" (vampiric

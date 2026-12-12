@@ -19,7 +19,7 @@ export interface Spell {
   // How it is aimed, as its text says: an ordinary attack, a touch in melee, a ranged touch (a ray), or none.
   attack: 'none' | 'melee touch' | 'ranged touch' | 'attack';
   damage?: { dice: string; per?: 'level' | 'two levels'; max?: string; type: string; plus?: string };
-  heal?: { dice: string; plus?: string; max?: string };
+  heal?: { dice?: string; amount?: number; plus?: string; max?: string };
 }
 export interface SrdFeat {
   name: string; types: string[]; prerequisites: string; repeatable: boolean; fighterBonus: boolean;
@@ -176,12 +176,14 @@ export class SrdPages {
   static harm(body: string, descriptors: string[]): Pick<Spell, 'damage' | 'heal'> {
     const per = '(?: ?\\+ ?1 point per caster level \\(maximum \\+(\\d+)\\))?';
     const h = body.match(new RegExp(`cures? (\\d+d\\d+)(?:\\+(\\d+))? points of damage${per}`));
+    const fixedHeal = body.match(/cures? (\d+) points? of damage/i);
     const d = body.match(new RegExp('(\\d+d\\d+)(?: ?\\+ ?(\\d+))?(?: points?)?(?: of)? ?([a-z]+)? damage'
       + `(?: per (?:caster )?level| per two caster levels)?${per}(?:[^.(]*?\\(maximum (\\d+d\\d+)\\))?`));
     const types = ['fire', 'cold', 'electricity', 'acid', 'sonic', 'force', 'negative', 'positive'];
     const said = d?.[3] && types.includes(d[3]) ? d[3] : descriptors.find(x => types.includes(x)) ?? 'untyped';
     const levelled = d?.[0].replace(/ ?\+ ?1 point per caster level.*$/, '').match(/ per (caster )?level| per two caster levels/)?.[0];
     if (h) { return { heal: { dice: h[1]! + (h[2] ? `+${h[2]}` : ''), ...h[3] ? { plus: `level, maximum ${h[3]}` } : {} } }; }
+    if (fixedHeal) { return { heal: { amount: Number(fixedHeal[1]) } }; }
     return d ? { damage: { dice: d[1]! + (d[2] ? `+${d[2]}` : ''), type: said,
       ...levelled ? { per: levelled.includes('two') ? 'two levels' : 'level' } : {},
       ...d[5] ? { max: d[5] } : {}, ...d[4] ? { plus: `level, maximum ${d[4]}` } : {} } } : {};

@@ -88,6 +88,9 @@ describe('the SRD fidelity census', () => {
       .toEqual({ verdict: 'exact', ours: '100/500/1000/2000 rounds', theirs: '100/500/1000/2000 rounds' });
     expect(SpellFidelity.row('armor', 'mage-armor').duration.verdict).toBe('converted');
     expect(SpellFidelity.row('calm_emotions', 'calm-emotions').duration.verdict).toBe('converted');
+    const acidArrow = SpellFidelity.row('acid_arrow', 'acid-arrow');
+    expect(acidArrow.duration).toEqual({ verdict: 'exact', ours: '1/2/4/7 rounds', theirs: '1/2/4/7 rounds' });
+    expect(acidArrow.grades).toEqual({ structural: 'pass', resolution: 'pass', identity: 'proved' });
   });
   it('does not borrow a level or save difficulty from an unrelated class or domain', () => {
     const cloudkill = SpellFidelity.row('cloudkill', 'cloudkill');
@@ -124,6 +127,9 @@ describe('the SRD fidelity census', () => {
     expect(SpellFidelity.row('weakness', 'ray-of-enfeeblement').attack)
       .toEqual({ verdict: 'exact', ours: 'ranged touch', theirs: 'ranged touch' });
     expect(SpellFidelity.row('magic_missile', 'magic-missile').dc.verdict).toBe('n/a');
+    const flare = SpellFidelity.row('flare', 'flare');
+    expect(flare.target).toEqual({ verdict: 'exact', ours: 'one', theirs: 'one' });
+    expect(flare.grades).toEqual({ structural: 'pass', resolution: 'pass', identity: 'proved' });
     // A burst made a cone is seen.
     const coned = { ...Canon.abilities.cloudkill!, area: 'cone' as const };
     expect(SpellFidelity.row('cloudkill', 'cloudkill', coned).target.verdict).toBe('differs');
@@ -135,11 +141,11 @@ describe('the SRD fidelity census', () => {
     const rows = [...SpellFidelity.rows(), ...CreatureFidelity.rows()];
     // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's and the midden rat's
     // (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40, 42, 44, 45, 48 to
-    // 50, 52, 55 and 58.
+    // 50, 52, 55 and 58, and Flare's focused fight.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       'burning_hands',
-      'calm_emotions', 'centipede/long', 'chain_lightning', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'disrupt_undead', 'divine_favor',
-      'entangle', 'fireball', 'flesh_to_stone', 'hold_animal', 'hold_person', 'life_drain', 'lightning_bolt', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_evil', 'rat/cellar', 'rat/midden', 'ray_of_frost', 'remove_fear', 'resist_fire', 'shield',
+      'calm_emotions', 'centipede/long', 'chain_lightning', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_minor', 'cure_moderate', 'cure_serious', 'disrupt_undead', 'divine_favor',
+      'entangle', 'fireball', 'flare', 'flesh_to_stone', 'hold_animal', 'hold_person', 'life_drain', 'lightning_bolt', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_evil', 'rat/cellar', 'rat/midden', 'ray_of_frost', 'remove_fear', 'resist_fire', 'shield',
       'shocking_grasp', 'sleep', 'terror', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });
@@ -170,5 +176,21 @@ describe('the SRD fidelity census', () => {
     expect(CreatureFidelity.damage(missingMinimum, CreatureFidelity.monsters.rat!)).toEqual({
       verdict: 'differs', ours: '1d3-4 (no minimum)', theirs: '1d3-4',
     });
+  });
+});
+
+describe('the SRD fidelity census over executable spell effects', () => {
+  it('grades the executable effects of spells authored in Kyr text, including the whole ordinary Cure family', () => {
+    for (const [id, srd] of [
+      ['cure_minor', 'cure-minor-wounds'], ['cure', 'cure-light-wounds'], ['cure_moderate', 'cure-moderate-wounds'],
+      ['cure_serious', 'cure-serious-wounds'], ['cure_critical', 'cure-critical-wounds'],
+    ] as const) {
+      const row = SpellFidelity.row(id, srd);
+      expect(row.grades).toEqual({ structural: 'pass', resolution: 'pass', identity: 'proved' });
+      expect([row.dice.verdict, row.target.verdict, row.duration.verdict]).toEqual(['exact', 'exact', 'exact']);
+    }
+    for (const id of ['armor', 'calm_emotions', 'command', 'flesh_to_stone']) {
+      expect(SpellFidelity.row(id, SpellFidelity.map[id]!).grades.resolution).toBe('pass');
+    }
   });
 });

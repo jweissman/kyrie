@@ -12,7 +12,8 @@ import { WorldAssembler } from '../src/world/world-assembler';
 // +20), where Orsino's healed the same at every level. Each is at its SRD level. This spec is their play-identity test.
 const mean = (id: string, castingLevel: number) => {
   const e = Content.abilities.find(a => a.id === id)!.effects[0]!;
-  return Amounts.mean(e.kind === 'heal' && e.amount.kind === 'deem' ? e.amount.expression : '', { castingLevel });
+  if (e.kind !== 'heal') { throw new Error(`${id} does not heal`); }
+  return e.amount.kind === 'literal' ? e.amount.value : Amounts.mean(e.amount.expression, { castingLevel });
 };
 const cleric = (level: number) => {
   const c = new Content('cure').createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'], level,
@@ -23,6 +24,13 @@ const cleric = (level: number) => {
 const healed = (level: number, seed: string) => FieldUse.perform(cleric(level), ['dori'],
   { ability: 'cure', caster: 'dori', target: 'dori', seed }).flatMap(e => e.type === 'heal' ? [e.amount] : []);
 describe('the cure family, by the SRD\'s numbers', () => {
+  it('mends one point with Cure Minor Wounds, no more and no less', () => {
+    expect(mean('cure_minor', 1)).toBe(1);
+    const store = cleric(1), before = store.get('dori').state.hp;
+    const events = FieldUse.perform(store, ['dori'], { ability: 'cure_minor', caster: 'dori', target: 'dori', seed: 'minor' });
+    expect(events.flatMap(e => e.type === 'heal' ? [e.amount] : [])).toEqual([1]);
+    expect(store.get('dori').state.hp).toBe(before + 1);
+  });
   it('heals its dice and a point a casting level, to its cap', () => {
     expect([1, 4, 5, 6, 20].map(l => mean('cure', l))).toEqual([5.5, 8.5, 9.5, 9.5, 9.5]);
     expect([1, 10, 11].map(l => mean('cure_moderate', l))).toEqual([10, 19, 19]);

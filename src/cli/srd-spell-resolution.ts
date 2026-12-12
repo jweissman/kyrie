@@ -50,6 +50,8 @@ export class SpellResolution {
   private static shape(s: Srd): string {
     const t = s.targets.toLowerCase();
     if (/^personal/i.test(s.range) || t === 'you') { return 'self'; }
+    // Flare's header says what appears before the one creature ("Burst of light"), not an area of effect.
+    if (t === 'burst of light') { return 'one'; }
     if (/cone/.test(t)) { return 'cone'; }
     if (/line/.test(t)) { return 'line'; }
     if (/spread|burst|radius|emanation|cylinder|cloud/.test(t)) { return 'burst'; }

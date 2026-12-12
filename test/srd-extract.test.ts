@@ -49,3 +49,11 @@ describe('SRD feat extraction', () => {
       benefit: 'You gain a +1 bonus with it.', normal: '', special: 'You can gain this feat multiple times.' }]]);
   });
 });
+
+describe('SRD spell extraction', () => {
+  it('keeps a fixed healing amount as faithfully as healing dice', () => {
+    expect(SrdPages.harm('This spell cures 1 point of damage.', [])).toEqual({ heal: { amount: 1 } });
+    expect(SrdPages.harm('This spell cures 2d8 points of damage + 1 point per caster level (maximum +10).', []))
+      .toEqual({ heal: { dice: '2d8', plus: 'level, maximum 10' } });
+  });
+});
