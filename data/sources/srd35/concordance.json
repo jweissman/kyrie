@@ -426,6 +426,7 @@
   "burning_hands": "test/burning-hands-fireball.test.ts",
   "fireball": "test/burning-hands-fireball.test.ts",
   "flare": "test/flare.test.ts",
+  "polar_ray": "test/polar-ray.test.ts",
   "sleep": "test/sleep.test.ts",
   "chain_lightning": "test/chain-lightning.test.ts",
   "cure": "test/cure-wounds.test.ts",
