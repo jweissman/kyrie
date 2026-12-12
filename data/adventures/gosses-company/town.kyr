@@ -17,9 +17,9 @@ Module pentrice "Gosse's Company" {
   Topic fallow_campaign with fallow "Ask Fallow what he thinks he is doing to Gosse's Company" when not royalCall(pentrice) and (garlickHired(garlick) or watermenPaid(ferriby) or informed(fallow) or dorcasGone(dorcas)) once {
     Says "Fallow does not pretend not to understand. 'Winning,' he says. 'I have won eleven Trials, and not one of them by luck. A heckler is a cost of business; so is a boatman; so is a wardrobe-mistress.' He looks at you quite kindly. 'Absalom would do the same, if he had ever had a shilling at the right moment. He never has. That is the whole difference between us, and it is the only one he will not forgive.' He opens the door for you. 'Come and see the Siege. It is very good. It is always very good.'".
   }
-  Action watch_fallow(actor: group, site: place) "Watch Fallow's face while he talks of what he has offered Dorcas Quaile" {
-    Speaker fallow. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fallow, site) and fallowOffered(dorcas) and not knows(actor, fallow_wardrobe)
+  Action watch_fallow(actor: group, site: place) "Watch Fallow's face while he talks of what he has offered Dorcas Quaile" with fallow {
+    Time 2 minutes.
+    Requires fallowOffered(dorcas) and not knows(actor, fallow_wardrobe)
       and not triedWatch(actor).
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, fallow_wardrobe). }
@@ -88,17 +88,17 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert bowleTold(bowle). }
   }
   Relation bowleTold(group).
-  Action ask_bowle(actor: group, site: place) "Ask Bowle to let Maud's cub go home, for Maud's sake" {
-    Speaker bowle. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bowle, site) and bowleTold(bowle) and at(the_bear, bear_pen) and state(bear_pen_gate, penned).
+  Action ask_bowle(actor: group, site: place) "Ask Bowle to let Maud's cub go home, for Maud's sake" with bowle {
+    Time 2 minutes.
+    Requires bowleTold(bowle) and at(the_bear, bear_pen) and state(bear_pen_gate, penned).
     Resolve check(actor, persuasion, dc_easy).
     On success { Assert bowleLet(bowle). Assert state(bear_pen_gate, open). }
     Result "Bowle doesn't answer. He goes down to the end pen with his keys and unlocks it and stands back, and Patience comes out and puts her nose against his apron, and he puts his scarred hand on her head, just for a moment. 'Go on, then,' he says, to her, not you. 'Go on home.'".
     Otherwise "'Maud's dead,' says Bowle. 'Twelve coin.'".
   }
-  Action buy_bear(actor: group, site: place) "Pay Bowle twelve coin for Patience" {
-    Speaker bowle. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bowle, site) and at(the_bear, bear_pen) and quantity(actor, gold) >= 12
+  Action buy_bear(actor: group, site: place) "Pay Bowle twelve coin for Patience" with bowle {
+    Time 2 minutes.
+    Requires at(the_bear, bear_pen) and quantity(actor, gold) >= 12
       and state(bear_pen_gate, penned).
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(bowle, gold) by 12. Assert bowleLet(bowle). Assert state(bear_pen_gate, open). }
     Result "Bowle counts it twice and goes and unlocks the end pen without a word.".
@@ -171,9 +171,9 @@ Module pentrice "Gosse's Company" {
   }
   Discovery merriman_banns "Dick Merriman, the Moon's ostler, wants to ask Sukey Rowe, a maid at the Orde house, to marry him, and cannot get the words in order." { Known by merriman. }
   Relation speechWritten(group). Relation gosseSpeech(group). Relation sukeyAsked(group). Relation sukeyYes(group).
-  Action write_speech(actor: group, site: place) "Write Merriman a speech to ask Sukey Rowe with" {
-    Speaker merriman. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(merriman, site) and knows(actor, merriman_banns) and not speechWritten(merriman)
+  Action write_speech(actor: group, site: place) "Write Merriman a speech to ask Sukey Rowe with" with merriman {
+    Time 3.
+    Requires knows(actor, merriman_banns) and not speechWritten(merriman)
       and not gosseSpeech(merriman) and not triedSpeech(actor).
     Resolve check(actor, lore, dc_fair).
     On success { Assert speechWritten(merriman). }
@@ -182,9 +182,9 @@ Module pentrice "Gosse's Company" {
     Otherwise "You write him something lovely, and he reads it, and says politely that it is very fine, and that he doesn't know what half the words mean.".
   }
   Relation triedSpeech(group).
-  Action coach_merriman(actor: group, site: place) "Make Merriman say it to you, in his own words, until he can say it to her" {
-    Speaker merriman. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(merriman, site) and knows(actor, merriman_banns) and not speechWritten(merriman)
+  Action coach_merriman(actor: group, site: place) "Make Merriman say it to you, in his own words, until he can say it to her" with merriman {
+    Time 3.
+    Requires knows(actor, merriman_banns) and not speechWritten(merriman)
       and not gosseSpeech(merriman) and not triedCoach(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert speechWritten(merriman). }
@@ -213,9 +213,9 @@ Module pentrice "Gosse's Company" {
     Says "Sukey goes pink. 'My old one,' she says. 'My lady borrowed it on Tuesday night. She said a woman in a good cloak in the Westgate after dark is a story, and a woman in a servant's hood is nobody.' She scours the pan very hard. 'She came back without the parcel she went out with. I'm not to say. She's been different since, sort of lighter, and she sings in the bath now, which her father did.' She looks up. 'You'll not say I said. Dick says you're kind.'".
     On discuss { Assert knows(actor, sukey_carried). }
   }
-  Action ask_sukey_hood(actor: group, site: place) "Ask Sukey, gently, who borrowed her old brown hood on Tuesday night" {
-    Speaker sukey. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sukey, site) and knows(actor, hooded_lady) and not knows(actor, sukey_carried)
+  Action ask_sukey_hood(actor: group, site: place) "Ask Sukey, gently, who borrowed her old brown hood on Tuesday night" with sukey {
+    Time 2 minutes.
+    Requires knows(actor, hooded_lady) and not knows(actor, sukey_carried)
       and not sukeyAsked(sukey) and not triedSukey(actor).
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, sukey_carried). }
@@ -251,9 +251,9 @@ Module pentrice "Gosse's Company" {
   Item conduit_key "the conduit house key" is cundy_key at guildhall_square hidden until key_lent.
   Discovery key_lent "Wat Cundy has lifted his master's conduit house key off his watch-chain for you.".
   Initially Assert lends(cundy, conduit_key, party).
-  Action ask_key(actor: group, site: place) "Ask Wat Cundy to get you his master's key" {
-    Speaker cundy. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cundy, site) and knows(actor, fountain_known) and not knows(actor, key_lent)
+  Action ask_key(actor: group, site: place) "Ask Wat Cundy to get you his master's key" with cundy {
+    Time 6.
+    Requires knows(actor, fountain_known) and not knows(actor, key_lent)
       and not fountainRuns(pentrice) and not triedKey(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert knows(actor, key_lent). }
@@ -298,15 +298,15 @@ Module pentrice "Gosse's Company" {
   }
   Discovery meg_wants "Meg Garlick, the heckler's daughter, wants to act, and does her father to the life." { Known by meg. }
   Relation garlickHome(group). Relation garlickOurs(group). Relation garlickHired(group). Relation garlickPlant(group). Relation puddingReady(group). Relation megCast(group).
-  Action pay_garlick(actor: group, site: place) "Pay Garlick four coin to stay at home on Gosse's night" {
-    Speaker garlick. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(garlick, site) and quantity(actor, gold) >= 4 and not garlickHome(garlick) and not garlickOurs(garlick) and week().
+  Action pay_garlick(actor: group, site: place) "Pay Garlick four coin to stay at home on Gosse's night" with garlick {
+    Time 1 minute.
+    Requires quantity(actor, gold) >= 4 and not garlickHome(garlick) and not garlickOurs(garlick) and week().
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(garlick, gold) by 4. Assert garlickHome(garlick). }
     Result "'Four!' roars Garlick. 'Better than Fallow's half-crown!' He pockets it. 'I'll stay home with my feet up and imagine it. I'll imagine it was very bad.'".
   }
-  Action frighten_garlick(actor: group, site: place) "Tell Garlick, quietly, what will become of his stall if he heckles Gosse's Company" {
-    Speaker garlick. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(garlick, site) and not garlickHome(garlick) and not garlickOurs(garlick) and week() and not triedFrighten(actor).
+  Action frighten_garlick(actor: group, site: place) "Tell Garlick, quietly, what will become of his stall if he heckles Gosse's Company" with garlick {
+    Time 1 minute.
+    Requires not garlickHome(garlick) and not garlickOurs(garlick) and week() and not triedFrighten(actor).
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert garlickHome(garlick). Increase slight(gammage) by 1. }
     On failure { Assert triedFrighten(actor). }
@@ -314,9 +314,9 @@ Module pentrice "Gosse's Company" {
     Otherwise "Garlick laughs so loud the gulls go up off the roof.".
   }
   Relation triedFrighten(group).
-  Action cast_meg(actor: group, site: place) "Offer Meg Garlick a walk-on among the mourners in the funeral procession" {
-    Speaker meg. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(meg, site) and at(garlick, site) and inCompany(actor) and knows(actor, meg_wants)
+  Action cast_meg(actor: group, site: place) "Offer Meg Garlick a walk-on among the mourners in the funeral procession" with meg {
+    Time 2 minutes.
+    Requires at(garlick, site) and inCompany(actor) and knows(actor, meg_wants)
       and not megCast(meg) and week().
     On success { Assert megCast(meg). Assert garlickOurs(garlick). Retract garlickHired(garlick). }
     Result "Meg Garlick drops her gutting knife. Her father opens his mouth, and shuts it, and opens it again, and for once nothing comes out. Then: 'A mourner,' he says. 'At the Wheel. My Meg.' He puts an eel down very carefully. 'Then I'll be in the yard,' he says, 'and God help anybody who says a word against Gosse's Company.' He thinks. 'Except me. I'll say a few. On cue, if you like. Tell your clown.'".
@@ -340,15 +340,15 @@ Module pentrice "Gosse's Company" {
   }
   Discovery watermen_grievance "The watermen of the Water Stairs row the whole City to the Soke in Trial week for the penny fare the Bridge Wardens fixed in a cold winter nobody can date, and are ripe to strike for one night if anybody makes it worth their while." { Known by ferriby. }
   Relation watermenPaid(group). Relation watermenOurs(group). Relation crowdLed(place).
-  Action pay_watermen(actor: group, site: place) "Pay the watermen the second penny for Gosse's night yourself, eight coin to Ferriby" {
-    Speaker ferriby. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ferriby, site) and quantity(actor, gold) >= 8 and not watermenOurs(ferriby) and week().
+  Action pay_watermen(actor: group, site: place) "Pay the watermen the second penny for Gosse's night yourself, eight coin to Ferriby" with ferriby {
+    Time 2 minutes.
+    Requires quantity(actor, gold) >= 8 and not watermenOurs(ferriby) and week().
     On success { Decrease quantity(actor, gold) by 8. Increase quantity(ferriby, gold) by 8. Assert watermenOurs(ferriby). Retract watermenPaid(ferriby). Retract watermenStrike(pentrice). }
     Result "Ferriby weighs the coins in his palm and grins. 'Tuppence a head,' he says. 'For one night. The Wardens will have a fit.' He stands and shouts down the Stairs: 'Gosse's night, lads! We row!' A cheer goes up from the boats.".
   }
-  Action persuade_ferriby(actor: group, site: place) "Tell Ferriby that Gosse's Company is the watermen's own kind, playing for the penny, and that Fallow's coin is the Wardens'" {
-    Speaker ferriby. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ferriby, site) and knows(actor, watermen_grievance) and not watermenOurs(ferriby) and week()
+  Action persuade_ferriby(actor: group, site: place) "Tell Ferriby that Gosse's Company is the watermen's own kind, playing for the penny, and that Fallow's coin is the Wardens'" with ferriby {
+    Time 5 minutes.
+    Requires knows(actor, watermen_grievance) and not watermenOurs(ferriby) and week()
       and not triedFerriby(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert watermenOurs(ferriby). Retract watermenPaid(ferriby). Retract watermenStrike(pentrice). }
@@ -423,9 +423,9 @@ Module pentrice "Gosse's Company" {
     On success { Assert bailiffDone(grimsditch). }
     Result "Gosse understands at once. He has the wooden throne carried down into the yard, and the king's cloak put on Grimsditch's shoulders, and the paste crown on his head, and then he kneels on the cobbles, Absalom Gosse, sixty-three, and gives the bailiff the King's speech to his daughters as if Grimsditch were the King and he the Fool. The yard goes silent. The ostlers stop. When it is done Grimsditch sits on the throne for a long time with the crown on. Then he takes it off and gives it back with both hands, and writes on his paper, very slowly: FOUND NO GOODS BUT THE KING'S OWN. He goes away up the Westgate humming.".
   }
-  Action pay_tailor(actor: group, site: place) "Pay Grimsditch the tailor's thirty crowns" {
-    Speaker grimsditch. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(grimsditch, site) and quantity(actor, gold) >= 30 and not bailiffDone(grimsditch).
+  Action pay_tailor(actor: group, site: place) "Pay Grimsditch the tailor's thirty crowns" with grimsditch {
+    Time 2 minutes.
+    Requires quantity(actor, gold) >= 30 and not bailiffDone(grimsditch).
     On success { Decrease quantity(actor, gold) by 30. Increase quantity(grimsditch, gold) by 30. Assert bailiffDone(grimsditch). }
     Result "Grimsditch counts it, writes PAID on the writ, and tears it across with a flourish.".
   }
@@ -468,23 +468,23 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert shadDown(shad). }
   }
   Relation shadDown(group).
-  Action send_shad(actor: group, site: place) "Wipe Shad's tablet smooth and send him home to Inchbald with nothing" {
-    Speaker shad. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(shad, site) and shadDown(shad) and not shadStopped(shad).
+  Action send_shad(actor: group, site: place) "Wipe Shad's tablet smooth and send him home to Inchbald with nothing" with shad {
+    Time 1 minute.
+    Requires shadDown(shad) and not shadStopped(shad).
     On success { Assert shadStopped(shad). Retract at(shad, moon_loft). Assert at(shad, press_room). }
     Result "You hold out your hand, and after a moment he gives you the tablet. The shorthand is very good; Hepzibah would say better than her own. You wipe the wax smooth with your thumb, give him a penny for his trouble, and send him home to Inchbald with nothing.".
   }
   Discovery quarto_known "Inchbald has printed a pirate quarto of the first acts of The Alderman's Ghost, and it is selling in the Chepe.".
-  Action buy_forme(actor: group, site: place) "Buy the forme of the pirate quarto off Inchbald before he prints, six coin" {
-    Speaker inchbald. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(inchbald, site) and knows(actor, shad_seen) and not quartoPrinted(pentrice) and not shadStopped(shad)
+  Action buy_forme(actor: group, site: place) "Buy the forme of the pirate quarto off Inchbald before he prints, six coin" with inchbald {
+    Time 2 minutes.
+    Requires knows(actor, shad_seen) and not quartoPrinted(pentrice) and not shadStopped(shad)
       and quantity(actor, gold) >= 6.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(inchbald, gold) by 6. Assert shadStopped(shad). Retract at(shad, moon_loft). Assert at(shad, press_room). }
     Result "Inchbald laughs, and takes the money, and unlocks the forme on the stone, and pies the type into a heap with one sweep of his inky hand. 'Easy come,' he says. 'I'd have sold three hundred.' He calls Shad home.".
   }
-  Action offer_bills(actor: group, site: place) "Offer Inchbald the printing of Gosse's Company's playbills, if he gives up the quarto" {
-    Speaker inchbald. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(inchbald, site) and inCompany(actor) and knows(actor, shad_seen) and not quartoPrinted(pentrice)
+  Action offer_bills(actor: group, site: place) "Offer Inchbald the printing of Gosse's Company's playbills, if he gives up the quarto" with inchbald {
+    Time 3.
+    Requires inCompany(actor) and knows(actor, shad_seen) and not quartoPrinted(pentrice)
       and not shadStopped(shad) and not triedBills(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert shadStopped(shad). Assert playbills(inchbald). Retract at(shad, moon_loft). Assert at(shad, press_room). }

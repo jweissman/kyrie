@@ -30,9 +30,8 @@ Module pentrice "Gosse's Company" {
   Kind writ_kind "the King's writ" is document described "A writ sealed in blue wax with a crowned tower: COME TO DUN RIERDAN BY THE KING'S ROAD, BEING FOUND SUFFICIENT, AND PLAY. In a different hand: BRING THE BEAR.".
   Rule writ_given when writHeld(party) once { Give writ_kind to party. }
   // The Marchants' house: Kit Arden is brought, and is received.
-  Action bring_kit(actor: group, site: place) "Take Kit Arden along to the Marchants' house" {
-    Speaker kit.
-    Requires able(actor) and company(actor) and at(actor, site) and at(kit, site) and royalCall(pentrice) and not following(kit, actor).
+  Action bring_kit(actor: group, site: place) "Take Kit Arden along to the Marchants' house" with kit {
+    Requires royalCall(pentrice) and not following(kit, actor).
     Time 0.
     On success { Assert following(kit, actor). }
     Result "Kit looks at the Row, the towers and the pie stall in one glance, and takes hold of your sleeve.".

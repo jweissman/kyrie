@@ -68,9 +68,9 @@ Module tessary "What Tessary Owes" {
     Says "The Copyist goes quite still. 'An indictment,' she says. 'Before the Assembly. Any of us may bring one against any other, even the least against the greatest. It is in the second chapter.' She swallows. 'It has happened twice. The Assembly sits in the Weighing Chamber at a Settlement, and the Notary comes out of the Holding to sit with it, and what is found is found. Both times, the one indicted...' She stops, and makes a small gesture of something coming apart. 'Why do you ask?'".
     On discuss { Assert knows(actor, assembly_law). }
   }
-  Action copyist_files(actor: group, site: place) "Ask the Copyist to file for the Room of Defaults to be opened to you" {
-    Speaker copyist. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(copyist, site) and copyistFriend(actor)
+  Action copyist_files(actor: group, site: place) "Ask the Copyist to file for the Room of Defaults to be opened to you" with copyist {
+    Time 6.
+    Requires copyistFriend(actor)
       and state(defaults_lock, locked).
     On success { Assert state(defaults_lock, open). }
     Result "The Copyist fills out a form requesting the form for a request, and then the request, and takes them up the hall to a desk, and from that desk to another, and comes back an hour later with the iron key on a ribbon. 'An inspection of records in the course of an inventory,' she says. 'The Ninth Valuer's inventory. They will not mind. They are very thorough.' She looks at the key. 'Nobody has asked to see that room in my lifetime.'".
@@ -160,10 +160,10 @@ Module tessary "What Tessary Owes" {
   Topic comptroller_spare with comptroller "Ask the Comptroller to strike Sergeant Durrance from the next page" when knows(actor, durrance_next) and night(ossel) < 8 and not durranceSpared(ossel) and not heldNow(durrance) once {
     Says "'The page will be read,' says the Comptroller. 'Twelve oaths. The weight is the weight.' He considers you. 'But the order of the roll is a convenience, not a term. I can have the sergeant passed over. Elcock, who is next, will go in her place, and the one after Jessup in his.' He lets that sit. 'I will do it for a promise, made here, where it is held: that you will bring me, before the Settlement, the Factor's bid in her own hand.'".
   }
-  Action promise_comptroller(actor: group, site: place) "Promise the Comptroller the Factor's letter before the Settlement, so that Durrance is passed over" {
-    Speaker comptroller. Time 1 minute.
+  Action promise_comptroller(actor: group, site: place) "Promise the Comptroller the Factor's letter before the Settlement, so that Durrance is passed over" with comptroller {
+    Time 1 minute.
     Grave "A promise made to the Comptroller is held by the Balance. If it is not kept by the Feast, it is broken; and Elcock goes into the sea in Durrance's place.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(comptroller, site) and knows(actor, durrance_next)
+    Requires knows(actor, durrance_next)
       and night(ossel) < 8 and not durranceSpared(ossel) and not heldNow(durrance) and not keeps(comptroller, sault_letter).
     On success { Assert durranceSpared(ossel). Assert promisedLetter(actor). Assert registered(actor). }
     Result "The Comptroller takes a pen and writes one line on the black glass, and the glass takes the ink. 'Durrance, A., passed over,' he says. 'Elcock, R., to be called in her place.' He does not look up. 'Elcock is nineteen. He was a drummer. I mention it because you will want to know what you have done, and I do not say things that are not so.'".
@@ -176,10 +176,10 @@ Module tessary "What Tessary Owes" {
     Says "The Comptroller listens to the end. He cannot say it is not so, and he does not try. 'I swore the compact,' he says. 'I was younger than your Valuer. The sea came over the old city in one night and the ledger did not keep, and I wrote the default in my own hand, as one must.' He lays his ruled hand flat on the glass, as if keeping something down. 'I have been filling the hole honestly ever since. One cannot. Nobody owes that much.' He looks up. 'Then your city came down the stair, poor and frightened, with six signatures and no silver. I drew the note so that it would fail. Eight thousand sleepers, unharmed, against a hole I made.' A pause, exact. 'I would draw it again.'".
     On discuss { Assert comptrollerConfronted(actor). Assert silenceOffered(actor). }
   }
-  Action swear_silence(actor: group, site: place) "Promise the Comptroller your silence, and take Davy Teazle out of the Holding for it" {
-    Speaker comptroller. Time 1 minute.
+  Action swear_silence(actor: group, site: place) "Promise the Comptroller your silence, and take Davy Teazle out of the Holding for it" with comptroller {
+    Time 1 minute.
     Grave "A promise of silence made here is held. If you speak of the reckoning to anyone after, you are forsworn.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(comptroller, site) and silenceOffered(actor)
+    Requires silenceOffered(actor)
       and not swornSilence(actor) and heldNow(davy) and not indictmentFiled(ossel).
     On success { Assert swornSilence(actor). Assert registered(actor). Assert redeemedByComptroller(davy). }
     Result "'Then it is held,' says the Comptroller, and writes on the black glass. 'Teazle, D., private, redeemed from the Holding by order of the Comptroller.' He does not look up. 'He will wake on the Watersteps at the night ebb, with his boots beside him. Go home. You have done a good thing for one family, and nothing at all for the rest, and you knew that when you chose.'".

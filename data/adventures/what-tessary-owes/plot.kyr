@@ -327,9 +327,9 @@ Module tessary "What Tessary Owes" {
   Rule deeds_casket at seals_inner when deedsSealed(ossel) and not knows(party, deeds_for_held)
     says "On the Keeper's table, apart from the rest, stands a cedar casket. 'The deeds of the ones who are not here,' says Deckle. 'The Settlement says every hand. I cannot put these into a hand.' He looks at you. 'I am told that somebody may know where those hands are.'" teaches deeds_for_held { }
   Initially Assert lends(deckle, held_deeds, party).
-  Action take_deeds(actor: group, recipient: member, site: place) "Take the casket of the deeds of the called from the Keeper" {
-    Speaker deckle. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(deckle, site) and knows(actor, deeds_for_held)
+  Action take_deeds(actor: group, recipient: member, site: place) "Take the casket of the deeds of the called from the Keeper" with deckle {
+    Time 1 minute.
+    Requires knows(actor, deeds_for_held)
       and memberOf(recipient, actor) and awake(recipient) and at(held_deeds, site).
     Resolve acquire(held_deeds, deeds_kind, recipient).
     On success { Retract at(held_deeds, site). }

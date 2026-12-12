@@ -18,18 +18,18 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert knows(actor, hooded_lady). }
   }
   Discovery hooded_lady "The woman who left the parcel at the Painted Moon wore a servant's old brown hood, but was no servant, and had ink on her second finger." { Known by merriman. }
-  Action show_bill(actor: group, recipient: member, site: place) "Show Merriman Gosse's old playbill from the riot night, with his name on it as the Fool" {
-    Speaker merriman. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(merriman, site) and carries(actor, gosse_bill)
+  Action show_bill(actor: group, recipient: member, site: place) "Show Merriman Gosse's old playbill from the riot night, with his name on it as the Fool" with merriman {
+    Time 2 minutes.
+    Requires carries(actor, gosse_bill)
       and knows(actor, parcel_waiting) and not knows(actor, parcel_freed) and not bookCome(pentrice)
       and memberOf(recipient, actor) and awake(recipient).
     Resolve acquire(parcel, parcel_kind, recipient).
     On success { Assert knows(actor, parcel_freed). Retract at(parcel, moon_yard). }
     Result "Merriman takes the playbill to the light of the stable door and reads it with his lips moving. 'The Fool: Mister A. Gosse,' he says. 'Well, I'm damned. It was him.' He goes into the tack-room and comes out with a flat parcel done up in oilcloth, and gives it to you with both hands. 'Tell him I'm sorry I put him in with the goat-herd. I didn't say it to his face.'".
   }
-  Action lie_merriman(actor: group, recipient: member, site: place) "Tell Merriman you were the Fool at the Wheel the night of the riot yourself" {
-    Speaker merriman. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(merriman, site) and knows(actor, parcel_waiting)
+  Action lie_merriman(actor: group, recipient: member, site: place) "Tell Merriman you were the Fool at the Wheel the night of the riot yourself" with merriman {
+    Time 2 minutes.
+    Requires knows(actor, parcel_waiting)
       and not knows(actor, parcel_freed) and not bookCome(pentrice) and not triedLie(actor)
       and memberOf(recipient, actor) and awake(recipient).
     Resolve check(actor, deception, dc_formidable).
@@ -138,9 +138,9 @@ Module pentrice "Gosse's Company" {
   }
   // The licence: the book sent in, and struck.
   Relation submitted(place). Relation ghostRestored(place). Relation tunstallBought(place). Relation libertyChosen(place).
-  Action submit_book(actor: group, site: place) "Give Tunstall the fair copy of The Alderman's Ghost for licence" {
-    Speaker tunstall. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tunstall, site) and at(actor, office_hall) and state(book, copy_fair)
+  Action submit_book(actor: group, site: place) "Give Tunstall the fair copy of The Alderman's Ghost for licence" with tunstall {
+    Time 6.
+    Requires at(actor, office_hall) and state(book, copy_fair)
       and inCompany(actor) and week() and not libertyChosen(pentrice).
     On success { Assert state(book, copy_struck). Assert submitted(pentrice). }
     Result "Tunstall reads it at his desk with the ruler, while you wait on a bench. It takes an hour. Every few minutes the ruler comes down and the pen goes through a line. Once, on the third act, he stops and reads a page twice, and his face does something you cannot read, and the pen goes through it. At the end he blots the book and turns it round. 'Forty-one lines,' he says. '“I rise” and its family, under the Fourth, of indecency. 'Concord', each time, under the Sixth, touching the City's works. Who walks first, under the Seventh, touching the Book of Precedence. The Tallyman's part entire, under the Ninth, touching this Office.' He closes it. 'Cut them, and it may be licensed. A woman may play in it, the Wheel being in the Soke: the charter reaches the words, not the mouths.' He hesitates. 'It is a very good play.'".
@@ -157,16 +157,16 @@ Module pentrice "Gosse's Company" {
     Otherwise "Three hundred rulings and a clerk's Old Imbric. By the end of the hour the words have stopped meaning anything, and a clerk is standing beside you saying the lectern is wanted.".
   }
   Relation triedOrdinance(group).
-  Action argue_dead(actor: group, site: place) "Argue the Ghost's struck lines back under the Eighth Ordinance, of the dead" {
-    Speaker tunstall. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tunstall, site) and at(actor, office_hall) and state(book, copy_struck)
+  Action argue_dead(actor: group, site: place) "Argue the Ghost's struck lines back under the Eighth Ordinance, of the dead" with tunstall {
+    Time 3.
+    Requires at(actor, office_hall) and state(book, copy_struck)
       and knows(actor, ordinance_dead) and not ghostRestored(pentrice).
     On success { Assert ghostRestored(pentrice). }
     Result "Tunstall hears you out with the ruler flat on the desk. Then he goes to the lectern and reads the Eighth Ordinance himself, twice, and the ruling under it. He comes back. 'The Ghost is dead,' he says. 'He is the dead, speaking as the dead.' Something in his narrow face is very nearly delighted. 'Nineteen lines. The Ghost's. Restored, under the Eighth.' He goes through the book putting little red ticks beside the red strokes. 'It was made for gravestones,' he says. 'Nobody has read it in thirty years.'".
   }
-  Action bribe_tunstall(actor: group, site: place) "Put ten coin on Tunstall's desk and ask him to read the book again" {
-    Speaker tunstall. Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tunstall, site) and at(actor, office_hall) and state(book, copy_struck)
+  Action bribe_tunstall(actor: group, site: place) "Put ten coin on Tunstall's desk and ask him to read the book again" with tunstall {
+    Time 2.
+    Requires at(actor, office_hall) and state(book, copy_struck)
       and quantity(actor, gold) >= 10 and not tunstallBought(pentrice) and not tunstallMourned(pentrice) and not tunstallShaken(pentrice) and not triedBribe(actor).
     Resolve check(actor, deception, dc_fair).
     On success { Decrease quantity(actor, gold) by 10. Increase quantity(tunstall, gold) by 10. Assert tunstallBought(pentrice). Assert ghostRestored(pentrice). Assert state(book, copy_licensed). }
@@ -175,15 +175,15 @@ Module pentrice "Gosse's Company" {
     Otherwise "Tunstall looks at the coins, and at you, and pushes them back across the desk with the end of his ruler. 'I will forget you did that,' he says, 'by the Ordinances, which oblige me to remember everything else.'".
   }
   Relation triedBribe(group).
-  Action accept_licence(actor: group, site: place) "Tell Tunstall the company will play the book as the Office has struck it, and take the licence" {
-    Speaker tunstall. Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tunstall, site) and at(actor, office_hall) and state(book, copy_struck) and week().
+  Action accept_licence(actor: group, site: place) "Tell Tunstall the company will play the book as the Office has struck it, and take the licence" with tunstall {
+    Time 2.
+    Requires at(actor, office_hall) and state(book, copy_struck) and week().
     On success { Assert state(book, copy_licensed). }
     Result "Tunstall presses the Office's seal into a wafer of grey wax on the last page, and blots it, and gives you the licensed book. 'Spoken as licensed,' he says, 'it is fined at nothing. Every word that is not, at a crown a line.' He almost smiles. 'I shall be on the grey bench.'".
   }
-  Action choose_liberty(actor: group, site: place) "Tell Gosse to play The Alderman's Ghost whole, under the Soke's law, and let the Office count" {
-    Speaker gosse. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gosse, site) and inCompany(actor) and bookCome(pentrice) and week()
+  Action choose_liberty(actor: group, site: place) "Tell Gosse to play The Alderman's Ghost whole, under the Soke's law, and let the Office count" with gosse {
+    Time 5 minutes.
+    Requires inCompany(actor) and bookCome(pentrice) and week()
       and not libertyChosen(pentrice) and (state(book, copy_fair) or state(book, copy_struck)).
     On success { Assert libertyChosen(pentrice). Assert state(book, copy_fair). }
     Result "Gosse puts both hands on your shoulders. 'Whole,' he says. 'As it is written. In the Soke, where the City's writ runs not, and the Office may sit on its grey bench and cut its little notches until its knives are blunt.' He turns to the company. 'We play it whole!' Pudding cheers. Kit cheers. Somebody says, 'They will fine us into the Arle,' and Hepzibah says, 'Yes,' and writes it down.".
@@ -206,10 +206,10 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert clemTold(clemency). Increase clemTrust(clemency) by 1. Assert knows(actor, riot_clemency). }
   }
   Discovery riot_clemency "Clemency Orde was the four-year-old on her father's knee in the gallery of the Wheel on the riot night: she laughed with the house, and her father laughed too, until the City took up the song; then he made the Office. She wrote The Alderman's Ghost as he was, and gave it to the fool.".
-  Action threaten_clemency(actor: group, site: place) "Tell the Master that unless she warrants the play whole, the City will learn who wrote it" {
-    Speaker clemency. Time 5 minutes.
+  Action threaten_clemency(actor: group, site: place) "Tell the Master that unless she warrants the play whole, the City will learn who wrote it" with clemency {
+    Time 5 minutes.
     Grave "She will do it, if she does it, because you made her; and she will never forgive it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(clemency, site) and knows(actor, author_known)
+    Requires knows(actor, author_known)
       and (state(book, copy_struck) or state(book, copy_fair)) and not clemCold(clemency) and week() and not triedThreat(actor).
     Resolve check(actor, intimidation, dc_hard).
     On success { Assert clemCold(clemency). Assert state(book, copy_warranted). Assert submitted(pentrice). }

@@ -73,9 +73,9 @@ Module pentrice "Gosse's Company" {
   Item note_gammage "a note 'from Ambrose Swale'" is gull_note at moon_loft hidden until notes_taken.
   Item note_swale "a note 'from Thalia Gammage'" is gull_note at moon_loft hidden until notes_taken.
   Discovery notes_taken "Pudding has given you the two forged notes, one for Swale and one for Dame Gammage.".
-  Action take_notes(actor: group, recipient: member, site: place) "Take Pudding's two notes, to carry them" {
-    Speaker pudding. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pudding, site) and gullOffered(pudding)
+  Action take_notes(actor: group, recipient: member, site: place) "Take Pudding's two notes, to carry them" with pudding {
+    Time 1 minute.
+    Requires gullOffered(pudding)
       and memberOf(recipient, actor) and awake(recipient) and not knows(actor, notes_taken).
     Resolve acquire(note_gammage, gull_note, recipient).
     On success { Assert knows(actor, notes_taken). Retract at(note_gammage, moon_loft). }
@@ -121,9 +121,9 @@ Module pentrice "Gosse's Company" {
     Assert gullExposed(gammage). }
   Event swale_reads_note near swale when keeps(swale, note_swale) "Swale reads it standing, at the window, as if it were a part. You watch him read it twice, and his ears go red, and the beautiful ruined face does something you have not seen it do on any stage. 'Fifteen years,' he says, to the window. 'Every notice. Every single one.' He folds it. 'Tomorrow, at four,' he says. 'I shall want my good coat.'" then {
     Assert swaleGulled(swale). }
-  Action tell_swale_truth(actor: group, site: place) "Tell Swale the note was Pudding's, and tell him about Dame Gammage's scrapbook and its flowers" {
-    Speaker swale. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(swale, site) and swaleGulled(swale) and knows(actor, gammage_loves)
+  Action tell_swale_truth(actor: group, site: place) "Tell Swale the note was Pudding's, and tell him about Dame Gammage's scrapbook and its flowers" with swale {
+    Time 5 minutes.
+    Requires swaleGulled(swale) and knows(actor, gammage_loves)
       and not truthTold(swale) and not understanding(swale) and not humiliated(swale).
     On success { Assert truthTold(swale). }
     Result "Swale hears it all, the forged note, Pudding's thumb, the scrapbook under the ballad stall, the flowers. He does not interrupt. When you have finished he sits down on a hamper. 'A pansy,' he says. 'Against the Walking Cathedral.' He puts his face in his hands, and his shoulders shake, and you see he is laughing. 'Very well,' he says at last, wiping his eyes. 'I shall go to the Owl at four, as the comedy requires, and I shall take her a flower.'".

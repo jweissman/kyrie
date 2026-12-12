@@ -88,9 +88,9 @@ Module tessary "What Tessary Owes" {
   Kind soldier_coat "a red coat of the Long Muster" like cloak worth 0 weighing 2
     described "A soldier's coat, red gone brown at the shoulders, with the Muster's brass buttons and a darn at the elbow in someone's careful wool.".
   Discovery coat_given "Nan Teazle has given you Davy's coat to take to him.".
-  Action take_coat(actor: group, recipient: member, site: place) "Take Davy's coat from Nan" {
-    Speaker nan. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(nan, site) and toldNan(actor)
+  Action take_coat(actor: group, recipient: member, site: place) "Take Davy's coat from Nan" with nan {
+    Time 1 minute.
+    Requires toldNan(actor)
       and memberOf(recipient, actor) and awake(recipient) and not knows(actor, coat_given).
     Resolve acquire(davy_coat, soldier_coat, recipient).
     On success { Assert knows(actor, coat_given). Retract at(davy_coat, teazle_room). }
@@ -201,9 +201,9 @@ Module tessary "What Tessary Owes" {
   Kind draft_kind "a scrivener's draft" is gear worth 1 weighing 0
     described "Six closely written pages of reed-paper, foxed and folded, the draft of a fair copy: a contract between the city of Tessary and a party named only as the Ledger Below.".
   Discovery draft_bought "Pounce has sold you his twelve-year-old draft of the Board's secret instrument.".
-  Action buy_draft(actor: group, recipient: member, site: place) "Pay Pounce six coin for his old draft" {
-    Speaker pounce. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pounce, site) and pounceOffered(actor)
+  Action buy_draft(actor: group, recipient: member, site: place) "Pay Pounce six coin for his old draft" with pounce {
+    Time 2 minutes.
+    Requires pounceOffered(actor)
       and memberOf(recipient, actor) and awake(recipient)
       and not knows(actor, draft_bought) and quantity(actor, gold) >= 6.
     Resolve acquire(pounce_draft, draft_kind, recipient).
@@ -217,9 +217,9 @@ Module tessary "What Tessary Owes" {
     On success { Assert knows(actor, note_terms). }
     Result "You read it through twice. The city's half is plain Tessarine legal hand: the city of Tessary, as heir to the Aenean emperors in the matter of oaths, borrows the calling of an oath sworn by the house of Hethra, &c. The other half is in a script Pounce copied by shape, ruled like a ledger; but the terms are restated in the city's hand at the foot, as terms are. The Long Muster's oaths as surety. Silver monthly. And at the Feast of Settlement in the twelfth year, the principal, to be paid in a kept promise of equal weight. The Treasurer's signature. Five councillors'. And a sixth mark that is not a signature at all, only a set of ruled lines.".
   }
-  Action explain_draft(actor: group, site: place) "Pay Pounce two coin to explain the clause about equal weight" {
-    Speaker pounce. Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pounce, site) and carries(actor, pounce_draft)
+  Action explain_draft(actor: group, site: place) "Pay Pounce two coin to explain the clause about equal weight" with pounce {
+    Time 1.
+    Requires carries(actor, pounce_draft)
       and knows(actor, note_terms) and not knows(actor, promise_weight) and quantity(actor, gold) >= 2.
     On success { Decrease quantity(actor, gold) by 2. Increase quantity(pounce, gold) by 2. Assert knows(actor, promise_weight). Assert knows(actor, enlist_promise). }
     Result "Pounce puts on a second pair of spectacles over the first. 'Equal weight,' he says. 'Weight of what? Not silver, or it would say silver. A promise of equal weight to an oath that bound a royal house for nine hundred years.' He taps the page. 'A people's promise, then, to a people. Has this city ever made one?' He answers himself before you can. 'Land and a pension for every man who comes home. I drew the recruiting bills. So if the city keeps that, it pays this.' He takes off both pairs of spectacles. 'And if it doesn't, it doesn't. That will be two coin. I did say nobody likes what I tell them.'".

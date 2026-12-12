@@ -177,9 +177,8 @@ Module pentrice "Gosse's Company" {
     On success { Give second_sheet to actor. Assert e3SheetTaken(rierdan). }
     Result "The Prince watches you take it. After a moment he pushes the ink an inch toward you.".
   }
-  Action tell_prince_letter(actor: group, site: place) "Tell the Prince what his uncle's letter says, and what you might do with it" {
-    Speaker tiernan.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tiernan, site) and e3Read(rierdan) and not e3PrinceKnows(rierdan).
+  Action tell_prince_letter(actor: group, site: place) "Tell the Prince what his uncle's letter says, and what you might do with it" with tiernan {
+    Requires e3Read(rierdan) and not e3PrinceKnows(rierdan).
     Time 0.
     On success { Assert e3PrinceKnows(rierdan). }
     Result "He reads it over your arm. 'Ask for them,' he says, evenly. 'Dunmow and Cullen. If it must be somebody's name, let it be somebody I know.' He gives a short laugh. 'Do not tell me it is not what you meant.'".

@@ -117,9 +117,8 @@ Module pentrice "Gosse's Company" {
     On success { Assert e2Carried(rierdan). Increase c2(rierdan) by 1. }
     Result "You carry it up the stair yourself. The cup is warm. Under the spice there is something you know from sick-rooms: poppy, and a bitterness behind it. The Warden thanks you and sets it by the bed. 'Tell the Lady,' he says, 'that it is a good cup.'".
   }
-  Action refuse_cup(actor: group, site: place) "Tell Lady Marit that the company does not carry cups to guests it has not tasted for" {
-    Speaker marit.
-    Requires able(actor) and company(actor) and at(actor, site) and at(marit, site) and e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan).
+  Action refuse_cup(actor: group, site: place) "Tell Lady Marit that the company does not carry cups to guests it has not tasted for" with marit {
+    Requires e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert e2CupRefused(rierdan). }
@@ -127,9 +126,8 @@ Module pentrice "Gosse's Company" {
     Result "'As you like,' says Lady Marit. She does not move, and she does not say it again. After a while the steward comes for the cup, and the cup goes down to the kitchen with a cloth over it, and you do not see it again.".
     Otherwise "'You are particular for a hired company,' says Lady Marit. She gives the cup to the steward, who takes it up the stair on the company's authority, because a cup, once refused by the people who were told to carry it, has had the company's name put on it.".
   }
-  Action warn_stroud(actor: group, site: place) "Tell the Warden he is not safe in this keep, and why" {
-    Speaker stroud.
-    Requires able(actor) and company(actor) and at(actor, site) and at(stroud, site) and e2StroudComes(rierdan) and not e2Warned(rierdan) and not e2Done(rierdan) and not f_warn(rierdan).
+  Action warn_stroud(actor: group, site: place) "Tell the Warden he is not safe in this keep, and why" with stroud {
+    Requires e2StroudComes(rierdan) and not e2Warned(rierdan) and not e2Done(rierdan) and not f_warn(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert e2Warned(rierdan). Assert e2GuardDoor(rierdan). }
@@ -151,9 +149,8 @@ Module pentrice "Gosse's Company" {
   Observe e2_murder_after near valtry when e2Murder(rierdan) "Lord Valtry is the Warden of the March. He has not slept since the night. He has had the cups taken out of the keep, and the women sent for, and not found.".
   Observe e2_survive_told at ck_hall when e2Left(rierdan) and not e2Quiet(rierdan) "In the grey, someone tries the Warden's stair. Two soldiers stand at the door with their spears crossed, as they were told, and the footstep stops, and goes down again. Nobody says who it was. At breakfast the Warden eats his egg with great attention and Lord Valtry does not come down. Lady Marit pours the tea. You leave on the stroke of ten.".
   // The two ways out of the loop that take nerve: expose the Lady's purse, or turn the Lord.
-  Action show_purse(actor: group, site: place) "Put the Lady's purse on the table in front of the Lord, and the ribbon, and the seal" {
-    Speaker valtry.
-    Requires able(actor) and company(actor) and at(actor, site) and at(valtry, site) and e2Boots(rierdan) and e2On(rierdan) and not e2Revealed(rierdan) and not e2Turned(rierdan) and not e2Rebuffed(rierdan) and not e2Done(rierdan).
+  Action show_purse(actor: group, site: place) "Put the Lady's purse on the table in front of the Lord, and the ribbon, and the seal" with valtry {
+    Requires e2Boots(rierdan) and e2On(rierdan) and not e2Revealed(rierdan) and not e2Turned(rierdan) and not e2Rebuffed(rierdan) and not e2Done(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e2Revealed(rierdan). Assert e2Done(rierdan). }
@@ -161,9 +158,8 @@ Module pentrice "Gosse's Company" {
     Result "He looks at it. He picks up the ribbon and puts it down. 'She said,' he says at last, to nobody, 'that I had always had the hands for it.' He sits. He keeps his back to the door, behind which, you can hear, his sister is not listening. 'I think I would rather be a tired man,' he says, 'than the thing I had been told.' He sends for the Warden to be told that his chamber is warm. In the morning the Lady is not at the table, and her accounts are balanced.".
     Otherwise "'You say that,' says Valtry, 'because you are afraid of what I might be.' He is quiet. 'Go, before I decide whether you are right.' He will not hear it from you again.".
   }
-  Action turn_the_lord(actor: group, site: place) "Say to the Lord, alone, that a man told he will be a king is not told to do anything" {
-    Speaker valtry.
-    Requires able(actor) and company(actor) and at(actor, site) and at(valtry, site) and knows(actor, e2_loop_known) and not e2Revealed(rierdan) and not e2Turned(rierdan) and not e2Rebuffed(rierdan) and not e2Done(rierdan).
+  Action turn_the_lord(actor: group, site: place) "Say to the Lord, alone, that a man told he will be a king is not told to do anything" with valtry {
+    Requires knows(actor, e2_loop_known) and not e2Revealed(rierdan) and not e2Turned(rierdan) and not e2Rebuffed(rierdan) and not e2Done(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e2Turned(rierdan). Assert e2Done(rierdan). }

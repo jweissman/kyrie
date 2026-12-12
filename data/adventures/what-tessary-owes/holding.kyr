@@ -98,26 +98,26 @@ Module tessary "What Tessary Owes" {
     Says "The Valuer looks at you for a long time. 'It is held,' they say. 'In the ninth row of the avenue of tags. I have never seen it. One is not shown one's name.' A pause. 'I find, since the Room of Defaults, that I would like to know what it is. I note that. I do not know what to do with it.'".
     On discuss { Assert knows(actor, tally_name_known). }
   }
-  Action pledge_for_davy(actor: group, site: place) "Lay your name and everything you carry of worth on the Notary's desk, to redeem Davy Teazle" {
-    Speaker notary. Time 1 minute.
+  Action pledge_for_davy(actor: group, site: place) "Lay your name and everything you carry of worth on the Notary's desk, to redeem Davy Teazle" with notary {
+    Time 1 minute.
     Grave "A name pledged to the Holding is held. It is not given back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(notary, site) and knows(actor, redeem_by_pledge)
+    Requires knows(actor, redeem_by_pledge)
       and heldNow(davy) and not pledgedSelf(actor) and not discharged(ossel).
     On success { Assert pledgedSelf(actor). Assert redeemedBy(davy, actor). Set quantity(actor, gold) to 0. Assert registered(actor). }
     Result "You say your name, the whole of it, and the Notary writes it on a tag, and ties the tag to the rail with the others, and it hangs there stirring. 'Held,' it says. 'Teazle, D., redeemed.' Your purse is empty; you did not see it go. When you try to think of your own name it is there, still, but at a distance, like a word in a language you used to speak. 'You will be called something,' says the Notary. 'People always are.'".
   }
-  Action pledge_for_durrance(actor: group, site: place) "Lay your name and everything you carry of worth on the Notary's desk, to redeem Thomasin Durrance" {
-    Speaker notary. Time 1 minute.
+  Action pledge_for_durrance(actor: group, site: place) "Lay your name and everything you carry of worth on the Notary's desk, to redeem Thomasin Durrance" with notary {
+    Time 1 minute.
     Grave "A name pledged to the Holding is held. It is not given back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(notary, site) and knows(actor, redeem_by_pledge)
+    Requires knows(actor, redeem_by_pledge)
       and heldNow(durrance) and not pledgedSelf(actor) and not discharged(ossel).
     On success { Assert pledgedSelf(actor). Assert redeemedBy(durrance, actor). Set quantity(actor, gold) to 0. Assert registered(actor). }
     Result "You say your name, the whole of it, and the Notary writes it on a tag and ties it to the rail. 'Held,' it says. 'Durrance, A., redeemed.' Your purse is empty. Your own name, when you reach for it, is there, but at a distance, like the name of a town you passed through once.".
   }
-  Action pledge_for_tally(actor: group, site: place) "Lay your name and everything you carry of worth on the Notary's desk, to redeem the Valuer's name" {
-    Speaker notary. Time 1 minute.
+  Action pledge_for_tally(actor: group, site: place) "Lay your name and everything you carry of worth on the Notary's desk, to redeem the Valuer's name" with notary {
+    Time 1 minute.
     Grave "A name pledged to the Holding is held. It is not given back. The Valuer's, redeemed, is theirs.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(notary, site) and knows(actor, redeem_by_pledge)
+    Requires knows(actor, redeem_by_pledge)
       and knows(actor, tally_name_known) and not tallyFreed(ossel) and not pledgedSelf(actor) and not tallyUnravelled(ossel).
     On success { Assert pledgedSelf(actor). Assert tallyFreed(ossel). Set quantity(actor, gold) to 0. Assert registered(actor). }
     Result "The Notary goes down the avenue of tags without seeming to walk, and comes back with one small white tag in the lines of its hand, and lays it on the desk, and ties yours in its place. 'A Scruple's name, redeemed,' it says. 'That has not happened before.' Its lines move. 'They will not be able to lie any more easily than they could. But they will be able to leave.'".

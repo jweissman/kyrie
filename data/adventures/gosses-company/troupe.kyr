@@ -71,10 +71,10 @@ Module pentrice "Gosse's Company" {
   Topic gosse_pension with gosse "Ask Gosse about Corin Fallow's offer" when fallowOffered(gosse) and not pensionTaken(gosse) once {
     Says "'A pension,' says Gosse, with great contempt. 'Thirty crowns a year from the Mayor's Servants, for as long as I live, to put my name to a paper saying I retire from the profession. A little house by the Ise. A garden.' He is quiet a moment. 'He means it kindly, the devil. That is what I cannot forgive.' He looks round the loft. 'And what becomes of them? Swale to Fallow, to carry a spear. Dorcas to the wardrobe. Pudding to the fairs. Kit to whatever boys become. Hepzibah —' He stops.".
   }
-  Action advise_pension(actor: group, site: place) "Tell Gosse to take Fallow's pension, and stop walking" {
-    Speaker gosse. Time 5 minutes.
+  Action advise_pension(actor: group, site: place) "Tell Gosse to take Fallow's pension, and stop walking" with gosse {
+    Time 5 minutes.
     Grave "If Gosse puts his name to Fallow's paper, Gosse's Company is finished: there will be no play, and the players will go their ways.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(gosse, site) and fallowOffered(gosse) and not pensionTaken(gosse)
+    Requires fallowOffered(gosse) and not pensionTaken(gosse)
       and week() and not playingTonight(pentrice).
     On success { Assert pensionTaken(gosse). }
     Result "Gosse hears you out without a word, which you have never seen him do. Then he sits down on the wooden throne and puts his big hands on his knees. 'Yes,' he says, at last. 'Yes. I am tired. I have been tired for a long time.' He looks at Hepzibah, who does not look up from the book. 'Fetch me a pen, somebody. I shall want it to have a speech in it.'".
@@ -96,9 +96,9 @@ Module pentrice "Gosse's Company" {
     described "A folded letter, soft with keeping, addressed in a big careful hand: For my son Ambrose, after.".
   Item swale_letter "the letter from Swale's mother" is mothers_letter at moon_loft hidden until letter_given.
   Discovery letter_given "Hepzibah has given you Mrs Swale's letter for her son.".
-  Action ask_letter(actor: group, recipient: member, site: place) "Ask Hepzibah for Mrs Swale's letter, to give to Swale" {
-    Speaker hepzibah. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and knows(actor, mother_letter_known)
+  Action ask_letter(actor: group, recipient: member, site: place) "Ask Hepzibah for Mrs Swale's letter, to give to Swale" with hepzibah {
+    Time 1 minute.
+    Requires knows(actor, mother_letter_known)
       and memberOf(recipient, actor) and awake(recipient) and not knows(actor, letter_given) and not reconciled(swale) and not swaleGone(swale).
     Resolve acquire(swale_letter, mothers_letter, recipient).
     On success { Assert knows(actor, letter_given). Retract at(swale_letter, moon_loft). }
@@ -154,25 +154,25 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert knows(actor, swale_innocent). }
   }
   Discovery swale_innocent "Ambrose Swale does not hear the double meanings in the Ghost's lines, which are the bluest in the play: he thinks them pathetic, and plays them so." { Known by pudding, dorcas, hepzibah, gosse. }
-  Action tell_swale(actor: group, site: place) "Tell Swale what the Ghost's lines mean" {
-    Speaker swale. Time 5 minutes.
+  Action tell_swale(actor: group, site: place) "Tell Swale what the Ghost's lines mean" with swale {
+    Time 5 minutes.
     Grave "Once he knows, he will never hear the lines the same way again.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(swale, site) and knows(actor, swale_innocent)
+    Requires knows(actor, swale_innocent)
       and not swaleKnows(swale) and week().
     On success { Assert swaleKnows(swale). }
     Result "You tell him. You have to explain three of them twice. Ambrose Swale goes red from his collar to his hair and stays that way. 'Every one,' he says at last. 'Every one of them.' He turns to the loft, where nobody is looking at him. 'You knew. All of you knew.' He sits down very straight on a hamper. 'I will not say them. I will not stand on the stage of the Wheel before the City and say them. They must come out, or I do.'".
   }
   Relation swaleKnows(group). Relation linesCut(group). Relation swaleKnowing(group). Relation swaleGone(group). Relation reconciled(group).
-  Action cut_lines(actor: group, site: place) "Sit down with Hepzibah and Swale and cut the Ghost's blue lines" {
-    Speaker hepzibah. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and at(swale, site) and swaleKnows(swale)
+  Action cut_lines(actor: group, site: place) "Sit down with Hepzibah and Swale and cut the Ghost's blue lines" with hepzibah {
+    Time 6.
+    Requires at(swale, site) and swaleKnows(swale)
       and not linesCut(swale) and not swaleKnowing(swale) and week().
     On success { Assert linesCut(swale). }
     Result "It takes an hour. Hepzibah reads each line aloud in a voice like a cold spoon and Swale says 'Out' or, rarely, 'That one I will keep,' and you find a new word where a new word will go. 'I rise' becomes 'I stand'. 'Member' becomes 'councillor'. The Ghost comes out of it cleaner, prouder and less funny, and Swale shakes your hand afterward as if you had saved his life.".
   }
-  Action persuade_swale(actor: group, site: place) "Tell Swale the Ghost's lines are tragic, whatever else they are, and that only he can play them so" {
-    Speaker swale. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(swale, site) and swaleKnows(swale)
+  Action persuade_swale(actor: group, site: place) "Tell Swale the Ghost's lines are tragic, whatever else they are, and that only he can play them so" with swale {
+    Time 5 minutes.
+    Requires swaleKnows(swale)
       and not linesCut(swale) and not swaleKnowing(swale) and week() and not triedSwale(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert swaleKnowing(swale). }
@@ -192,9 +192,9 @@ Module pentrice "Gosse's Company" {
   Rule swale_walks_told when swaleGone(swale) and not spread(swale_gone_known) and inCity()
     says "Word goes round the Moon within the hour: Ambrose Swale has packed his cloak and his crown and gone to sit in the Owl, and says he has left the profession." { Assert spread(swale_gone_known). }
   Discovery swale_gone_known "Ambrose Swale has walked out of Gosse's Company over the Ghost's lines.".
-  Action fetch_swale(actor: group, site: place) "Ask Swale to come back, on his own terms: with the lines cut" {
-    Speaker swale. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(swale, site) and swaleGone(swale) and week() and not triedFetch(actor).
+  Action fetch_swale(actor: group, site: place) "Ask Swale to come back, on his own terms: with the lines cut" with swale {
+    Time 5 minutes.
+    Requires swaleGone(swale) and week() and not triedFetch(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Retract swaleGone(swale). Assert linesCut(swale). Assert troupe(swale). Retract at(swale, owl_room). Assert at(swale, moon_loft). }
     On failure { Assert triedFetch(actor). }
@@ -227,9 +227,9 @@ Module pentrice "Gosse's Company" {
     Says "'Bell,' says Dorcas. 'The daughter. Nineteen.' She does not look up from the stocking. 'I have played the daughter for twenty-five years, in every play Absalom ever bought, and I will play her one more season, at the Wheel, in front of the Bench, because after this season there won't be another.' The needle goes in and out. 'The Widow is a part for an old woman. I know what the Widow is. Don't tell me what the Widow is.'".
   }
   Relation dorcasWidow(group). Relation dorcasStays(group). Relation dorcasGone(group). Relation gosseLied(group).
-  Action persuade_dorcas(actor: group, site: place) "Tell Dorcas the Widow is the best part in the play, and the only one in it worth her" {
-    Speaker dorcas. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dorcas, site) and bookCome(pentrice) and not dorcasWidow(dorcas)
+  Action persuade_dorcas(actor: group, site: place) "Tell Dorcas the Widow is the best part in the play, and the only one in it worth her" with dorcas {
+    Time 5 minutes.
+    Requires bookCome(pentrice) and not dorcasWidow(dorcas)
       and not dorcasGone(dorcas) and week() and not triedDorcas(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert dorcasWidow(dorcas). Assert dorcasStays(dorcas). }
@@ -265,9 +265,9 @@ Module pentrice "Gosse's Company" {
     Says "Dorcas listens without moving. Then she gets up, and puts her darning down on the hamper very gently, and goes to the window, and looks down into the yard as if Corin Fallow were in it. 'His wardrobe,' she says. 'Twenty-five years at the top of the bill, and Corin Fallow wants me to sew his boys into their stays.' She turns round. 'Give me a part,' she says, 'and I'll make him eat his Siege.'".
     On discuss { Assert dorcasStays(dorcas). }
   }
-  Action ask_dorcas_stay(actor: group, site: place) "Ask Dorcas to stay with the company for the Trial" {
-    Speaker dorcas. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dorcas, site) and fallowOffered(dorcas) and not dorcasStays(dorcas)
+  Action ask_dorcas_stay(actor: group, site: place) "Ask Dorcas to stay with the company for the Trial" with dorcas {
+    Time 5 minutes.
+    Requires fallowOffered(dorcas) and not dorcasStays(dorcas)
       and not dorcasGone(dorcas) and not triedStay(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert dorcasStays(dorcas). }
@@ -291,9 +291,9 @@ Module pentrice "Gosse's Company" {
   }
   Discovery kit_fear "Kit Arden's voice is breaking: it goes in the middle of a line, and he is afraid it will go on the night." { Known by kit. }
   Relation kitCracked(group). Relation kitVoiceHeld(group).
-  Action dose_kit(actor: group, site: place) "Make Kit Canon Mallory's draught of honey and horehound, and tell him what the Canon said" {
-    Speaker kit. Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(kit, site) and quantity(actor, honey) >= 1 and knows(actor, mallory_trick)
+  Action dose_kit(actor: group, site: place) "Make Kit Canon Mallory's draught of honey and horehound, and tell him what the Canon said" with kit {
+    Time 2.
+    Requires quantity(actor, honey) >= 1 and knows(actor, mallory_trick)
       and not kitVoiceHeld(kit) and week().
     On success { Decrease quantity(actor, honey) by 1. Assert kitVoiceHeld(kit). }
     Result "You make it as the Canon said, with the horehound bruised and the honey stirred in off the boil, and you tell Kit what the Canon said, word for word: sing under the voice, not over it; never reach for the top of a line, let it come down to you. Kit drinks it making faces. Then he says Bell's first speech, very carefully, under the voice, and it holds, all of it, low and clear and a little husky, like a girl who has been crying. He looks at you with his mouth open.".
@@ -306,31 +306,31 @@ Module pentrice "Gosse's Company" {
   Relation plays(group, part).
   Initially Assert plays(dorcas, part_bell). Initially Assert plays(kit, part_widow). Initially Assert plays(hepzibah, part_tapwell).
   Initially Assert plays(swale, part_ghost).
-  Action cast_dorcas_widow(actor: group, site: place) "Have Hepzibah put Dorcas down for the Widow, and Kit for Bell" {
-    Speaker hepzibah. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and dorcasWidow(dorcas) and not dorcasGone(dorcas)
+  Action cast_dorcas_widow(actor: group, site: place) "Have Hepzibah put Dorcas down for the Widow, and Kit for Bell" with hepzibah {
+    Time 2 minutes.
+    Requires dorcasWidow(dorcas) and not dorcasGone(dorcas)
       and not plays(dorcas, part_widow) and week() and not plays(kit, part_tapwell).
     On success { Retract plays(dorcas, part_bell). Retract plays(kit, part_widow). Assert plays(dorcas, part_widow). Assert plays(kit, part_bell). }
     Result "Hepzibah rubs out two names and writes two, and blows on the page. 'Better,' she says. 'Much better. Kit, you're nineteen and in love. Dorcas, you're a widow and you've buried two and you'll bury a third.' 'With pleasure,' says Dorcas.".
   }
-  Action cast_kit_tapwell(actor: group, site: place) "Have Hepzibah put Kit down for Master Tapwell, his first man's part" {
-    Speaker hepzibah. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and knows(actor, kit_fear) and not plays(kit, part_tapwell) and week()
+  Action cast_kit_tapwell(actor: group, site: place) "Have Hepzibah put Kit down for Master Tapwell, his first man's part" with hepzibah {
+    Time 2 minutes.
+    Requires knows(actor, kit_fear) and not plays(kit, part_tapwell) and week()
       and (plays(hepzibah, part_tapwell) or plays(party, part_tapwell)).
     On success { Retract plays(kit, part_widow). Retract plays(kit, part_bell). Retract plays(hepzibah, part_tapwell). Retract plays(party, part_tapwell).
       Assert plays(kit, part_tapwell). }
     Result "Hepzibah looks at Kit over her spectacles. 'Master Tapwell,' she says. 'The lover. Twenty, a fountain-builder's apprentice, with a voice like a cart going over cobbles, which is what you have.' Kit stares at her. 'A man's part,' he says, and his voice goes down into his boots, and for once he doesn't mind.".
   }
-  Action cast_self_tapwell(actor: group, site: place) "Tell Hepzibah you will play Master Tapwell yourself" {
-    Speaker hepzibah. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and inCompany(actor) and plays(hepzibah, part_tapwell)
+  Action cast_self_tapwell(actor: group, site: place) "Tell Hepzibah you will play Master Tapwell yourself" with hepzibah {
+    Time 2 minutes.
+    Requires inCompany(actor) and plays(hepzibah, part_tapwell)
       and not tallyman(actor) and week() and bookCome(pentrice) and not plays(party, part_ghost).
     On success { Retract plays(hepzibah, part_tapwell). Assert plays(actor, part_tapwell). }
     Result "Hepzibah writes your name beside Tapwell's without comment, and then, with comment: 'Learn it. All of it. Tapwell has the kiss in the garden, and the Tallyman counts it, and if you dry in the middle of a kiss the Wheel will never let you forget it.' She hands you the part, copied out in her small hand, with your cues underlined.".
   }
-  Action cast_self_ghost(actor: group, site: place) "Tell Hepzibah you will play the Ghost yourself, now Swale has gone" {
-    Speaker hepzibah. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and inCompany(actor) and swaleGone(swale) and not plays(party, part_ghost)
+  Action cast_self_ghost(actor: group, site: place) "Tell Hepzibah you will play the Ghost yourself, now Swale has gone" with hepzibah {
+    Time 2 minutes.
+    Requires inCompany(actor) and swaleGone(swale) and not plays(party, part_ghost)
       and not plays(party, part_tapwell) and not tallyman(actor) and week().
     On success { Retract plays(swale, part_ghost). Assert plays(party, part_ghost). }
     Result "Hepzibah's pencil, which was moving, stops. 'The Ghost,' she says. 'Nineteen speeches and a complaint.' She writes your name. 'He is dead in every line. Remember that, and the rest will look after itself.'".
@@ -345,9 +345,9 @@ Module pentrice "Gosse's Company" {
   Rule widow_from_gosse when plays(gosse, part_widow) and plays(dorcas, part_widow) { Retract plays(gosse, part_widow). }
   Rule widow_back_to_kit when plays(gosse, part_widow) and not plays(dorcas, part_widow) and kitFree() { Retract plays(gosse, part_widow). Assert plays(kit, part_widow). }
   Query atMoon(n: group) means nedRuns(n) or nedLent(n).
-  Action cast_ned_bell(actor: group, site: place) "Have Hepzibah put Ned Cherry down for Bell" {
-    Speaker hepzibah. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hepzibah, site) and atMoon(ned) and not plays(ned, part_bell) and week()
+  Action cast_ned_bell(actor: group, site: place) "Have Hepzibah put Ned Cherry down for Bell" with hepzibah {
+    Time 2 minutes.
+    Requires atMoon(ned) and not plays(ned, part_bell) and week()
       and not plays(dorcas, part_bell).
     On success { Retract plays(kit, part_bell). Retract plays(tam, part_bell). Assert plays(ned, part_bell). }
     Result "Hepzibah hears Ned read Bell's first speech in a voice like a blackbird's, and puts down her pencil, and picks it up again, and writes him in. 'The Close taught you to sing,' she says. 'Now unlearn half of it.'".
@@ -367,18 +367,18 @@ Module pentrice "Gosse's Company" {
   // An hour in the loft for each act, with the company that is in it. What a rehearsal shows (Gosse's ear, Swale's
   // innocence, Kit's voice) is seen there; what it makes is a scene the company knows.
   Relation rehearsedI(place). Relation rehearsedII(place). Relation rehearsedIII(place).
-  Action rehearse_one "Rehearse the first act in the loft: the Prologue, the funeral, the Widow's suitor" at moon_loft {
-    Speaker hepzibah. Time 6.
-    Requires at(hepzibah, moon_loft) and at(gosse, moon_loft)
+  Action rehearse_one "Rehearse the first act in the loft: the Prologue, the funeral, the Widow's suitor" at moon_loft with hepzibah {
+    Time 6.
+    Requires at(gosse, moon_loft)
       and bookCome(pentrice) and daytime() and week() and not rehearsedI(pentrice) and not pensionTaken(gosse).
     On success { Assert rehearsedI(pentrice). Assert knows(actor, act_one_known). }
     Result "Gosse gives the Prologue to the hampers as if they were the City, and gets it word-perfect, and you see him do it. Then the funeral: mourners in a line, quarrelling about who walks first, until the coffin is left in the middle of the floor and the Ghost climbs out of it, which is a hamper and a great deal of dignity. Then the Widow and her suitor over the funeral meats. Twice, when Hepzibah throws a cue from the left, Gosse takes it a beat late, from Pudding, as if he had meant to.".
   }
   Observe deaf_rehearsal at moon_loft noticed by insight when rehearsedI(pentrice) and not knows(party, deaf_seen) "You saw it, in the first act: Hepzibah gave Gosse his line from the left, twice, and he did not hear it, and covered with a bit of business, and took it from Pudding on his right. He has been standing a little to the right of everyone since you came." teaches deaf_seen.
   Discovery act_one_known "You have rehearsed the first act of The Alderman's Ghost with the company.".
-  Action rehearse_two "Rehearse the second act in the loft: the Council, the lovers, the Ghost's complaint" at moon_loft {
-    Speaker hepzibah. Time 6.
-    Requires at(hepzibah, moon_loft) and at(kit, moon_loft)
+  Action rehearse_two "Rehearse the second act in the loft: the Council, the lovers, the Ghost's complaint" at moon_loft with hepzibah {
+    Time 6.
+    Requires at(kit, moon_loft)
       and bookCome(pentrice) and daytime() and week() and not rehearsedII(pentrice) and not pensionTaken(gosse).
     On success { Assert rehearsedII(pentrice). Assert knows(actor, swale_innocent). }
     Result "The Council sits on hampers, and the Ghost rises to speak against the sale of his statue. Then the lovers in the garden, Bell and Tapwell under the moon, with Tam as the Tallyman counting their kisses on a notched stick. Then the Ghost's complaint, the long one, which is either the funniest thing in the play or the saddest, and nobody in the loft can tell which.".
@@ -396,9 +396,9 @@ Module pentrice "Gosse's Company" {
     says "Between scenes, cueing the lovers for Hepzibah, Kit reaches for the top of Bell's line about the moon and his voice goes straight up through the roof and comes down a man's. Nobody laughs. Kit sits down on the floor with his hands over his face. 'And I'm the Widow,' he says, through them. 'For now.'" teaches kit_fear { Assert kitCracked(kit). }
   Rule kit_holds at moon_loft when rehearsedII(pentrice) and plays(kit, part_bell) and kitVoiceHeld(kit) and not kitCracked(kit) once
     says "In the garden scene Kit takes Bell's line about the moon under his voice, as the Canon said, low and husky, and it holds; and Hepzibah, at the book, says 'Well,' very softly." { }
-  Action rehearse_three "Rehearse the third act in the loft: the Fountain, the bear, who walks first" at moon_loft {
-    Speaker hepzibah. Time 6.
-    Requires at(hepzibah, moon_loft) and at(gosse, moon_loft)
+  Action rehearse_three "Rehearse the third act in the loft: the Fountain, the bear, who walks first" at moon_loft with hepzibah {
+    Time 6.
+    Requires at(gosse, moon_loft)
       and bookCome(pentrice) and daytime() and week() and not rehearsedIII(pentrice) and not pensionTaken(gosse).
     On success { Assert rehearsedIII(pentrice). }
     Result "The Fountain is a bucket and Tam Hautboy with a watering-can. The bear is Pudding on all fours. Who walks first: the whole company in a line round the loft, the Ghost at the head of it, then Pomfret, then everyone. At the end Gosse turns, as Pomfret, for the epilogue, and opens his mouth, and then says: 'I shall do the epilogue on the night. I know it.' Hepzibah, at the book, says nothing at all.".

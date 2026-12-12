@@ -31,9 +31,9 @@ Module tessary "What Tessary Owes" {
     On discuss { Assert knows(actor, hollow_want). }
   }
   Discovery hollow_want "Saint Evenhand used to give the Forsworn the weight of a kept promise from his chapel, and they would stand aside for him.".
-  Action ask_weight(actor: group, recipient: member, site: place) "Ask Brother Ancel for the weight of a kept promise" {
-    Speaker tolley. Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tolley, site) and knows(actor, hollow_want)
+  Action ask_weight(actor: group, recipient: member, site: place) "Ask Brother Ancel for the weight of a kept promise" with tolley {
+    Time 1.
+    Requires knows(actor, hollow_want)
       and memberOf(recipient, actor) and awake(recipient) and at(kept_weight, chapel).
     Resolve acquire(kept_weight, votive_weight, recipient).
     On success { Assert knows(actor, weight_given). Retract at(kept_weight, chapel). }

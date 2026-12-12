@@ -85,9 +85,9 @@ Module tessary "What Tessary Owes" {
     Source runners_board "the chalked slate on the post by the tunnel" at landing readable by party.
   }
   Relation slakeLetsPass(group).
-  Action pay_slake(actor: group, site: place) "Pay Bettany Slake five coin for the use of her quay" {
-    Speaker slake. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(slake, site) and able(slake)
+  Action pay_slake(actor: group, site: place) "Pay Bettany Slake five coin for the use of her quay" with slake {
+    Time 2 minutes.
+    Requires able(slake)
       and not tolerates(slake, actor) and not hostile(slake, actor) and quantity(actor, gold) >= 5.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(slake, gold) by 5. Assert tolerates(slake, actor). Assert tolerates(runners, actor). Assert slakeLetsPass(actor). }
     Result "Bettany weighs the coins in her palm, and bites one, and pockets them. 'Quay's yours,' she says. 'Don't touch the crates.'".

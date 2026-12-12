@@ -16,10 +16,9 @@ Module tessary "What Tessary Owes" {
   // on it is one of the quay's, and is let by without a word. Anyone may stand and look at the slate. It is a thief who
   // can read what it is for.
   Relation chalkedSign(group).
-  Action chalk_the_sign(actor: group, site: place, c: member) "Chalk the quay's own sign on the board by the tunnel mouth" {
+  Action chalk_the_sign(actor: group, site: place, c: member) "Chalk the quay's own sign on the board by the tunnel mouth" with slake {
     Description "Read the slate for what it is, a tally of who may pass, and answer it in the same cant.".
-    Speaker slake.
-    Requires able(actor) and company(actor) and at(actor, site) and at(slake, site) and able(slake) and memberOf(c, actor)
+    Requires able(slake) and memberOf(c, actor)
       and hasCalling(c, calling_thief) and awake(c) and not tolerates(slake, actor) and not hostile(slake, actor) and not chalkedSign(actor).
     Time 2 minutes.
     On success { Assert chalkedSign(actor). Assert tolerates(slake, actor). Assert tolerates(runners, actor). Assert slakeLetsPass(actor). }

@@ -4,9 +4,9 @@ Module pentrice "Gosse's Company" {
   // Master who wrote the play has torn them up, if she bowed; otherwise the Owl may pay them, or Corin Fallow, who owes
   // the company a tower, or whoever pays them at the Office; or Gosse goes to the Clink of the Soke.
   Relation finesPaid(place). Relation gosseClink(group).
-  Action pay_fines(actor: group, site: place) "Pay the company's fines to the Office, {fines(pentrice)} coin" {
-    Speaker tunstall. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tunstall, site) and playEnded(pentrice) and fines(pentrice) > 0 and not finesPaid(pentrice)
+  Action pay_fines(actor: group, site: place) "Pay the company's fines to the Office, {fines(pentrice)} coin" with tunstall {
+    Time 2 minutes.
+    Requires playEnded(pentrice) and fines(pentrice) > 0 and not finesPaid(pentrice)
       and not verdictRead(pentrice) and quantity(actor, gold) >= fines(pentrice).
     On success { Decrease quantity(actor, gold) by fines(pentrice). Increase quantity(tunstall, gold) by fines(pentrice). Assert finesPaid(pentrice). }
     Result "Tunstall counts it twice and writes a receipt in his small grey hand, and blots it, and gives it to you. 'Paid,' he says. He hesitates, and then says, not as a clerk: 'It was worth every line.'".
@@ -52,9 +52,9 @@ Module pentrice "Gosse's Company" {
     Says "Gosse takes the crown of paste off his own head, the gilt tin and the glass, and holds it a moment, and then writes something in the band with Hepzibah's pencil. 'Forty-one years,' he says. 'It goes to whoever stood on the boards with us when it mattered.' He holds it out to you. 'Look inside.'".
     On discuss { Assert crownOffered(gosse). }
   }
-  Action take_crown(actor: group, recipient: member, site: place) "Take Gosse's crown of paste" {
-    Speaker gosse. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gosse, site) and crownOffered(gosse) and memberOf(recipient, actor) and awake(recipient)
+  Action take_crown(actor: group, recipient: member, site: place) "Take Gosse's crown of paste" with gosse {
+    Time 1 minute.
+    Requires crownOffered(gosse) and memberOf(recipient, actor) and awake(recipient)
       and not knows(actor, crown_given).
     Resolve acquire(crown, paste_crown, recipient).
     On success { Assert knows(actor, crown_given). Retract at(crown, wheel). }
@@ -69,9 +69,9 @@ Module pentrice "Gosse's Company" {
     Says "'Write,' says the Master. 'At night. As before. Only now with the door open.' She takes a sheet of the Office's paper and writes four lines on it, and seals it, and holds it out. 'A licence,' she says, 'for whatever you say, on any stage, in any city. It is worthless outside Pentrice and you must never tell anyone that.' She almost smiles. 'What is said is done. Go and say something.'".
     On discuss { Assert licenceOffered(clemency). }
   }
-  Action take_licence(actor: group, recipient: member, site: place) "Take the Master's licence" {
-    Speaker clemency. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(clemency, site) and licenceOffered(clemency) and memberOf(recipient, actor) and awake(recipient)
+  Action take_licence(actor: group, recipient: member, site: place) "Take the Master's licence" with clemency {
+    Time 1 minute.
+    Requires licenceOffered(clemency) and memberOf(recipient, actor) and awake(recipient)
       and not knows(actor, licence_given).
     Resolve acquire(licence, master_licence, recipient).
     On success { Assert knows(actor, licence_given). Retract at(licence, wheel). }
