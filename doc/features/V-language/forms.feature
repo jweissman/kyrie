@@ -944,6 +944,15 @@ Feature: Authoring forms and their lint
       of 2,119 counted otherwise), held by ratchets.json (presences.handwritten) and test/small/act-with. Left: the
       acts that write the presence but name no Speaker (133 more with the presence first at their place): `with`
       speaks with them too, so converting them changes what they are, each a call of its own
+    Note: second slice, 15 Dec (with-1215): `Action … with <someone>` at no place of its own is the company's where it
+      stands with them there (able, company, at(actor, site), at(<someone>, site), and its Speaker), the row's own
+      at(<person>, site); the codemod converts that guard too, and 562 acts in 88 files were converted in five batches
+      (book-of-faces, quittance, circus, gosses-company with what-tessary-owes, the rest), each file proved and the
+      digest written again for those files alone: the hand-written presences 1,546 to 1,011. Left, each a call: 541
+      acts of the form's shape that name no Speaker (`with` would speak with them; many are things or bands: lamps,
+      sentries, wolves), 315 more with no Speaker otherwise written, 46 whose guard has no company(actor), 51 with the
+      one there at another place, 10 at a place writing at(<someone>, site), and 3 in data/origins/prologue.kyrt (a
+      template the codemod does not prove)
     When: M22-beta, Instruments
 
   @OR-6504 @P3 @requirement
