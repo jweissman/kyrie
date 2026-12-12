@@ -137,10 +137,10 @@ export class FightMoves {
       extra={<kbd className="row-key">Esc</kbd>} />;
   }
   // The blow as the engine names it ("Shoot with the dart"), as the Spectrum's first row says it: "Attack" had said
-  // nothing of what was in hand (the owner, 30 November: the zx fight more satisfying).
+  // nothing of what was in hand (the owner, 30 November: the zx fight more satisfying). Said "Attack" where the engine
+  // names it nothing; no blow is named "Attack…" (OR-5201: the page had matched it, a name no rule nor catalog gives).
   private static attack(c: Choice): string {
-    const said = Words.shown(c.label).replace(/^Strike/, 'Attack');
-    return said && !/^Attack…?$/.test(said) ? said : 'Attack';
+    return Words.shown(c.label).replace(/^Strike/, 'Attack') || 'Attack';
   }
   private static verb(c: Choice): string { return Words.shown(c.label).replace(/^Strike/, 'Attack').toLowerCase(); }
   // A kind's choices; Other is the other ways of striking (a bow besides the blade) and the rest (defend, withdraw).
